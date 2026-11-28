@@ -142,11 +142,6 @@
       "negative": "tiles, tile grid, cobblestones, bricks, plates, slabs, paving, lava, glow, orange, fire, object, character, frame, border"
     }
   ],
-  "outputs": [
-    {
-      "path": "public/assets/terrain/grounds/volcanic-cracks.png",
-      "from": "pixen-a#0"
-    }
-  ],
-  "_outputs": "Since bead bzc.138 the ground texture and swatch are baked by tools/art/ground-bake.mjs (art/bake/grounds.json), not derived here."
+  "outputs": [],
+  "_outputs": "Since bead bzc.138 the ground texture and swatch are baked by tools/art/ground-bake.mjs (art/bake/grounds.json), and since bead bzc.177 the glow overlay too, from set grounds-lava: nothing is derived here."
 }

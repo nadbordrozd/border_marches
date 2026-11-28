@@ -237,20 +237,15 @@ describe("massifs (bead xaj.32)", () => {
     }
   });
 
-  it("gives volcanic ranges their own massifs and the wasteland's small tiers", () => {
+  it("gives volcanic ranges every tier of their own (bead bzc.177)", () => {
     const peaks = peaksOf("volcanic");
-    expect(
-      peaks
-        .filter((p) => p.tier === "massif")
-        .every((p) => p.terrain === "volcanic"),
-    ).toBe(true);
-    for (const tier of ["foothill", "peak", "summit"] as const)
+    expect(peaks.every((p) => p.terrain === "volcanic")).toBe(true);
+    for (const tier of ["foothill", "peak", "summit", "massif"] as const)
       expect(
-        peaks.filter((p) => p.tier === tier && p.terrain === "wasteland")
-          .length,
+        peaks.filter((p) => p.tier === tier).length,
         tier,
-      ).toBeGreaterThan(0);
-    // The wasteland keeps its own massifs.
+      ).toBeGreaterThanOrEqual(3);
+    // The wasteland keeps its own mountains.
     expect(peaksOf("wasteland").every((p) => p.terrain === "wasteland")).toBe(
       true,
     );
@@ -379,10 +374,9 @@ describe("peak placement", () => {
     for (const terrain of GROUND_TERRAINS) {
       const peaks = place(rangeMap(RANGE, terrain));
       expect(peaks.length).toBeGreaterThan(0);
-      // Volcanic ground borrows the wasteland's basalt (bead bzc.83) for
-      // all but its own massifs (bead bzc.140); the desert sand has its own
-      // sandstone (bead bzc.88), the frosting its gumdrop hills (bead
-      // bzc.115).
+      // The volcanic ground has every tier of its own (bead bzc.177), as
+      // have the desert's sandstone (bead bzc.88) and the frosting's
+      // gumdrop hills (bead bzc.115).
       const family = PEAK_FAMILY[terrain];
       const lender = PEAK_BORROW[family];
       for (const peak of peaks)

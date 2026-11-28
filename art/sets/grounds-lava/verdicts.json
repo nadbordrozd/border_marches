@@ -1,0 +1,47 @@
+{
+  "rubble-a#0": {
+    "verdict": "REJECTED",
+    "notes": "candidate A: pancake cobbles of half a cell, a single large feature",
+    "at": "2026-11-28T22:38:09.832Z"
+  },
+  "plates-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "candidate B: cracked crust plates, gaps make a connected network for the lava",
+    "at": "2026-11-28T22:04:34.083Z"
+  },
+  "ropes-a#0": {
+    "verdict": "REJECTED",
+    "notes": "candidate C: busy camouflage in the game, the glow turns to speckle",
+    "at": "2026-11-28T22:38:14.632Z"
+  },
+  "gravel-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "fine angular clinker on dark soil, the grain of the reference",
+    "at": "2026-11-28T22:07:17.927Z"
+  },
+  "scree-a#0": {
+    "verdict": "REJECTED",
+    "notes": "candidate D: reads as a cobbled street",
+    "at": "2026-11-28T22:38:14.940Z"
+  },
+  "gravel-b#0": {
+    "verdict": "ACCEPTED",
+    "notes": "sparser clinker, mixed with gravel-a for variation",
+    "at": "2026-11-28T22:09:48.082Z"
+  },
+  "rubble-b#0": {
+    "verdict": "REJECTED",
+    "notes": "big stumps, not ground",
+    "at": "2026-11-28T22:38:15.245Z"
+  },
+  "plates-b#0": {
+    "verdict": "REJECTED",
+    "notes": "square paving slabs",
+    "at": "2026-11-28T22:38:15.519Z"
+  },
+  "ropes-b#0": {
+    "verdict": "REJECTED",
+    "notes": "swirl and ring motifs that repeat",
+    "at": "2026-11-28T22:38:15.915Z"
+  }
+}

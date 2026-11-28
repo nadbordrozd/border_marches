@@ -283,102 +283,52 @@ export function isHot(r: number, g: number, b: number): boolean {
   return r >= 160 && r - b >= 120 && r >= g;
 }
 
-/**
- * Whether a texture pixel belongs to a crack at all: hot, or the dark
- * blood red of a crack's own edge (red well above green and blue).
- */
-export function isCrack(r: number, g: number, b: number): boolean {
-  return isHot(r, g, b) || (r >= 40 && r - b >= 40 && r >= 3 * g);
-}
-
-/** The dark rim drawn round each kept crack (one pixel wide). */
-export const CRACK_RIM: readonly [number, number, number] = [30, 21, 20];
-
 /** A ground overlay ready to paint: its pixels and its glow groups. */
-export interface CrackOverlay {
-  /** RGBA, transparent except the kept cracks and their rims. */
+export interface GlowOverlay {
+  /** RGBA: the lava and the light it throws, transparent elsewhere. */
   readonly image: PixelImage;
-  /** Per pixel: 0, or 1 + the pulse group of a hot crack pixel. */
+  /** Per pixel: 0, or 1 + the pulse group of a hot pixel. */
   readonly hot: Uint8Array;
 }
 
 /**
- * The crack overlay of a volcanic ground from a studio take full of lava
- * cracks (bead bzc.83): only its crack pixels (isCrack), grouped into
- * cracks (8-connected, wrapping round the edges); a share `keep` of the
- * cracks of 8 pixels or more is kept (by a hash of the crack's first pixel, so the result is
- * fixed) and drawn with a one-pixel dark rim, everything else left
- * transparent. The hot pixels of each kept crack fall into one of
- * `groups` pulse groups.
+ * The glowing overlay of a volcanic ground (bead bzc.177), as the ground
+ * bake made it (tools/art/ground-bake.mjs `glow`): drawn as it is, its hot
+ * pixels ({@link isHot}) grouped into veins (8-connected, wrapping round the
+ * edges), and each vein given one of `groups` pulse groups by a hash of its
+ * first pixel, so neighbouring veins breathe out of step.
  */
-export function crackOverlay(
+export function glowOverlay(
   image: PixelImage,
-  keep = 0.55,
   groups: number = MOTION.magma.groups,
-): CrackOverlay {
+): GlowOverlay {
   const { width: w, height: h, data } = image;
   const n = w * h;
-  /** 0 rock, 1 crack edge, 2 hot. */
-  const kind = new Uint8Array(n);
-  for (let p = 0; p < n; p += 1) {
-    if ((data[p * 4 + 3] ?? 0) === 0) continue;
-    const r = data[p * 4] ?? 0;
-    const g = data[p * 4 + 1] ?? 0;
-    const b = data[p * 4 + 2] ?? 0;
-    kind[p] = isHot(r, g, b) ? 2 : isCrack(r, g, b) ? 1 : 0;
-  }
-  const kept = new Uint8Array(n);
-  const mask = new Uint8Array(n);
-  const seen = new Uint8Array(n);
+  const isLava = (p: number): boolean =>
+    data[p * 4 + 3] === 255 &&
+    isHot(data[p * 4] ?? 0, data[p * 4 + 1] ?? 0, data[p * 4 + 2] ?? 0);
+  const hot = new Uint8Array(n);
   const stack: number[] = [];
-  const members: number[] = [];
-  const around = (p: number, fn: (q: number) => void): void => {
-    const x = p % w;
-    const y = Math.floor(p / w);
-    for (let dy = -1; dy <= 1; dy += 1)
-      for (let dx = -1; dx <= 1; dx += 1)
-        if (dx !== 0 || dy !== 0)
-          fn(((y + dy + h) % h) * w + ((x + dx + w) % w));
-  };
   for (let s = 0; s < n; s += 1) {
-    if (kind[s] === 0 || seen[s] === 1) continue;
-    const roll = hash4(s % w, Math.floor(s / w), 0x3a, 0x9e);
-    const keepIt = (roll % 1000) / 1000 < keep;
-    const group = 1 + ((roll >>> 10) % groups);
-    members.length = 0;
-    seen[s] = 1;
+    if (hot[s] !== 0 || !isLava(s)) continue;
+    const group = 1 + (hash4(s % w, Math.floor(s / w), 0x3a, 0x9e) % groups);
+    hot[s] = group;
     stack.push(s);
     while (stack.length > 0) {
       const p = stack.pop() as number;
-      members.push(p);
-      around(p, (q) => {
-        if (kind[q] !== 0 && seen[q] === 0) {
-          seen[q] = 1;
-          stack.push(q);
+      const x = p % w;
+      const y = Math.floor(p / w);
+      for (let dy = -1; dy <= 1; dy += 1)
+        for (let dx = -1; dx <= 1; dx += 1) {
+          const q = ((y + dy + h) % h) * w + ((x + dx + w) % w);
+          if (hot[q] === 0 && isLava(q)) {
+            hot[q] = group;
+            stack.push(q);
+          }
         }
-      });
-    }
-    if (!keepIt || members.length < 8 || !members.some((p) => kind[p] === 2))
-      continue;
-    for (const p of members) {
-      kept[p] = 1;
-      if (kind[p] === 2) mask[p] = group;
     }
   }
-  const out = new Uint8ClampedArray(n * 4);
-  for (let p = 0; p < n; p += 1) {
-    if (kept[p] === 0) continue;
-    for (let c = 0; c < 3; c += 1) out[p * 4 + c] = data[p * 4 + c] ?? 0;
-    out[p * 4 + 3] = 255;
-    around(p, (q) => {
-      if (kept[q] !== 0 || out[q * 4 + 3] !== 0) return;
-      out[q * 4] = CRACK_RIM[0];
-      out[q * 4 + 1] = CRACK_RIM[1];
-      out[q * 4 + 2] = CRACK_RIM[2];
-      out[q * 4 + 3] = 255;
-    });
-  }
-  return { image: { width: w, height: h, data: out }, hot: mask };
+  return { image, hot };
 }
 
 // --------------------------------------------------------- living things

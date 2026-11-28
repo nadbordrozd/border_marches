@@ -625,7 +625,7 @@ export function createMapView(
   for (const tree of TREE_ASSETS) {
     const image = images.get(tree.key);
     if (image === undefined) continue;
-    const toned = toneTree(image, tree.w, tree.h, tree.terrain);
+    const toned = toneTree(image, tree.w, tree.h, tree.terrain, tree.species);
     if (treeScale === 1) {
       images.set(tree.key, toned);
       continue;
@@ -1150,7 +1150,7 @@ export function createMapView(
           image.data[o] = MAGMA_GLOW[0];
           image.data[o + 1] = MAGMA_GLOW[1];
           image.data[o + 2] = MAGMA_GLOW[2];
-          image.data[o + 3] = Math.min(255, Math.round(s * 22));
+          image.data[o + 3] = Math.min(150, Math.round(s * 9));
         }
       ctx.putImageData(image, 0, 0);
       return surface;

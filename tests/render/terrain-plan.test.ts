@@ -136,12 +136,13 @@ describe("volcanic ground in the terrain plan (bead bzc.83)", () => {
     expect(layout.ranks[border!]?.at(-1)).toBe(rank);
   });
 
-  it("grows the wasteland's trees and the volcanic peaks on volcanic ground", () => {
+  it("grows the volcanic woods and the volcanic peaks on volcanic ground", () => {
     const plan = planTerrain(map);
-    // GROUNDS index of the wasteland in canopy.ts; since bead bzc.140 the
-    // volcanic ranges are a peak family of their own (index 9 in peaks.ts),
-    // with their own massifs and the wasteland's smaller tiers.
-    const wasteland = 4;
+    // GROUNDS index of the volcanic woods in canopy.ts (bead bzc.177: the
+    // charred woods of bead bzc.125, not the wasteland's); since bead
+    // bzc.140 the volcanic ranges are a peak family of their own (index 9 in
+    // peaks.ts).
+    const volcanicWoods = 9;
     const volcanicPeaks = 9;
     let woods = 0;
     let rock = 0;
@@ -149,7 +150,7 @@ describe("volcanic ground in the terrain plan (bead bzc.83)", () => {
       const cell = map.cells[i]!;
       if (cell.obstacle === "forest") {
         woods += 1;
-        expect(plan.canopyField.set[i]).toBe(wasteland);
+        expect(plan.canopyField.set[i]).toBe(volcanicWoods);
       }
       if (cell.obstacle === "mountain" && plan.peakField.rock[i] === 1) {
         rock += 1;

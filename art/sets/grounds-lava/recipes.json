@@ -1,0 +1,38 @@
+{
+  "set": "grounds-lava",
+  "bead": "border_marches-bzc.177",
+  "class": "grounds",
+  "exploration": false,
+  "_doc": "Volcanic ground redone (bead bzc.177, docs/art/classes/grounds.md): three directions tried as pixen takes (cinder rubble, crust plates, ropy flows) and glowing fissure networks; the accepted ones are mapped to a luminance colour ramp and baked by tools/art/ground-bake.mjs (art/bake/grounds.json). Never the words texture, tile or volcanic. Recipes are never edited after generation: add a new id (new seed) instead. '@name' values come from shared.",
+  "shared": {
+    "opts": {
+      "outline": "lineless",
+      "detail": "highly detailed",
+      "view": "high top-down"
+    },
+    "rubble": "Subject: looking straight down at a deep bed of small rough cinder stones: only stones and grit, nothing else, filling the whole picture edge to edge. Many small lumpy grey rocks, each about the same small size, with a bright upper left face and a dark lower right shadow, packed in dark brown-black grit, a few smaller pebbles between them. Lit from the bottom left. Painterly 16-bit strategy-game map ground.",
+    "plates": "Subject: looking straight down at an old dried crust broken into many small irregular slabs of different sizes: only cracked crust, nothing else, filling the whole picture edge to edge. Dark brown-grey slabs with bright bevelled edges on one side and deep black gaps between them, small loose chips in the gaps. Lit from the bottom left. Painterly 16-bit strategy-game map ground.",
+    "ropes": "Subject: looking straight down at rippled dark mud with many soft folded wrinkles that curve and swirl: only wrinkled ground, nothing else, filling the whole picture edge to edge. Each wrinkle has a bright crest and a dark trough, the folds bending in different directions, a few tiny pebbles. Lit from the bottom left. Painterly 16-bit strategy-game map ground.",
+    "gravel": "Subject: looking straight down from high above at a wide field of fine gravel and clinker: only countless tiny jagged pebbles, nothing else, filling the whole picture edge to edge. Hundreds of very small angular stones only a few pixels across, of mixed shapes, each with a light speck on one side, lying close together on dark soil with dark gaps between them. Painterly 16-bit strategy-game map ground.",
+    "scree": "Subject: looking straight down from high above at a wide field of broken scree: only many small sharp angular rock shards of different sizes, nothing else, filling the whole picture edge to edge, unevenly heaped with dark gaps between them. Each small shard has a bright upper left facet and a dark lower right side. Painterly 16-bit strategy-game map ground."
+  },
+  "defaults": {
+    "endpoint": "create-image-pixen",
+    "fragments": [],
+    "noBackground": false,
+    "options": "@opts",
+    "negative": "tiles, tile grid, bricks, paving, path, road, wall, object, character, animal, building, tree, big boulder, water, lava, frame, border, horizon, sky, perspective, text, circles, stripes, polka dots, repeating motif, mountain"
+  },
+  "recipes": [
+    { "id": "rubble-a", "concept": "CINDER RUBBLE", "width": 400, "height": 400, "seed": 177101, "subject": "@rubble" },
+    { "id": "rubble-b", "concept": "CINDER RUBBLE", "width": 400, "height": 400, "seed": 177102, "subject": "@rubble" },
+    { "id": "plates-a", "concept": "CRUST PLATES", "width": 400, "height": 400, "seed": 177201, "subject": "@plates" },
+    { "id": "plates-b", "concept": "CRUST PLATES", "width": 400, "height": 400, "seed": 177202, "subject": "@plates" },
+    { "id": "ropes-a", "concept": "ROPY FLOWS", "width": 400, "height": 400, "seed": 177301, "subject": "@ropes" },
+    { "id": "ropes-b", "concept": "ROPY FLOWS", "width": 400, "height": 400, "seed": 177302, "subject": "@ropes" },
+    { "id": "gravel-a", "concept": "FINE CLINKER", "width": 400, "height": 400, "seed": 177401, "subject": "@gravel" },
+    { "id": "gravel-b", "concept": "FINE CLINKER", "width": 400, "height": 400, "seed": 177402, "subject": "@gravel" },
+    { "id": "scree-a", "concept": "SHARD SCREE", "width": 400, "height": 400, "seed": 177501, "subject": "@scree" }
+  ],
+  "outputs": []
+}

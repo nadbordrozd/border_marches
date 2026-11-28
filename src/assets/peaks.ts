@@ -12,10 +12,11 @@ import type { PeakTier } from "../render/map/peaks";
 
 /**
  * The mountain family of a ground: its art family (ground-family.ts), except
- * that the volcanic ground has massifs of its own (bead bzc.140), whose
- * lower slopes are its dark cinder; the wasteland's massifs stood on a pale
- * ash foot that read as a grey rim on the dark volcanic plain. The tiers a
- * family has none of come from the family it borrows ({@link PEAK_BORROW}).
+ * that the volcanic ground has mountains of its own, every tier (beads
+ * bzc.140, bzc.177): warm dark basalt on dark cinder, some with glowing
+ * craters; the wasteland's cool grey rock read as another world on it. The
+ * tiers a family has none of come from the family it borrows
+ * ({@link PEAK_BORROW}).
  */
 export type PeakFamily = ArtGround | "volcanic";
 
@@ -25,9 +26,7 @@ export const PEAK_FAMILY: Readonly<Record<GroundTerrain, PeakFamily>> = {
 };
 
 /** The family whose sprites fill the tiers a family has none of. */
-export const PEAK_BORROW: Readonly<Partial<Record<PeakFamily, ArtGround>>> = {
-  volcanic: "wasteland",
-};
+export const PEAK_BORROW: Readonly<Partial<Record<PeakFamily, ArtGround>>> = {};
 
 export interface PeakAsset extends ImageAsset {
   readonly category: "peak";
@@ -375,8 +374,8 @@ const PEAK_ROWS: readonly (readonly [
   ["jungle", "massif", 2, 140, 80],
   ["jungle", "massif", 3, 156, 89],
   // Bead bzc.140: the families that had none. Gumdrop massifs whose icing
-  // skirt is the frosting's pink, mossy peat massifs on mud-coloured slopes,
-  // and volcanic basalt massifs on dark cinder (PEAK_FAMILY).
+  // skirt is the frosting's pink and mossy peat massifs on mud-coloured
+  // slopes (the volcanic ones are redone below, bead bzc.177).
   ["frosting", "massif", 1, 140, 87],
   ["frosting", "massif", 2, 140, 83],
   ["frosting", "massif", 3, 143, 74],
@@ -388,10 +387,6 @@ const PEAK_ROWS: readonly (readonly [
   ["swamp", "massif", 4, 143, 56],
   ["swamp", "massif", 5, 139, 62],
   ["swamp", "massif", 6, 143, 57],
-  ["volcanic", "massif", 1, 151, 73],
-  ["volcanic", "massif", 2, 148, 72],
-  ["volcanic", "massif", 3, 148, 83],
-  ["volcanic", "massif", 4, 148, 79],
   // Great massifs (bead bzc.145, set great-massifs): three or four summits
   // on one body about three cells wide, laid before every other tier so a
   // range reads as a few big mountains (scene.ts CHUNKY_MOUNTAINS_DEFAULT).
@@ -419,8 +414,43 @@ const PEAK_ROWS: readonly (readonly [
   ["swamp", "great", 1, 256, 160],
   ["swamp", "great", 2, 256, 165],
   ["swamp", "great", 3, 256, 142],
-  ["volcanic", "great", 1, 256, 164],
-  ["volcanic", "great", 2, 256, 155],
+  // Volcanic (bead bzc.177, set volcanic-peaks): warm dark basalt on the
+  // cinder plain, some cones with glowing craters and lava streaks.
+  ["volcanic", "foothill", 1, 38, 34],
+  ["volcanic", "foothill", 2, 38, 34],
+  ["volcanic", "foothill", 3, 38, 31],
+  ["volcanic", "foothill", 4, 47, 28],
+  ["volcanic", "foothill", 5, 48, 28],
+  ["volcanic", "foothill", 6, 48, 29],
+  ["volcanic", "foothill", 7, 46, 28],
+  ["volcanic", "foothill", 8, 46, 27],
+  ["volcanic", "peak", 1, 68, 51],
+  ["volcanic", "peak", 2, 68, 47],
+  ["volcanic", "peak", 3, 58, 51],
+  ["volcanic", "peak", 4, 68, 47],
+  ["volcanic", "peak", 5, 68, 48],
+  ["volcanic", "peak", 6, 64, 51],
+  ["volcanic", "peak", 7, 63, 50],
+  ["volcanic", "peak", 8, 64, 46],
+  ["volcanic", "peak", 9, 66, 49],
+  ["volcanic", "summit", 1, 102, 65],
+  ["volcanic", "summit", 2, 98, 69],
+  ["volcanic", "summit", 3, 84, 71],
+  ["volcanic", "summit", 4, 98, 69],
+  ["volcanic", "summit", 5, 92, 68],
+  ["volcanic", "summit", 6, 98, 68],
+  ["volcanic", "massif", 1, 160, 86],
+  ["volcanic", "massif", 2, 160, 89],
+  ["volcanic", "massif", 3, 139, 72],
+  ["volcanic", "massif", 4, 139, 77],
+  ["volcanic", "massif", 5, 140, 75],
+  ["volcanic", "massif", 6, 141, 75],
+  ["volcanic", "massif", 7, 140, 80],
+  ["volcanic", "massif", 8, 141, 78],
+  ["volcanic", "massif", 9, 140, 82],
+  ["volcanic", "great", 1, 256, 157],
+  ["volcanic", "great", 2, 256, 134],
+  ["volcanic", "great", 3, 256, 152],
   // Swamp (bead bzc.126, set swamp-peaks): mossy peat hummocks and crags
   // under thick olive moss, some with roots down their faces.
   ["swamp", "foothill", 1, 40, 25],

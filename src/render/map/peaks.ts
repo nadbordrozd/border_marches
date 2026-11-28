@@ -178,7 +178,7 @@ const GROUNDS: readonly GroundTerrain[] = [
   "sand",
   "frosting",
   "swamp",
-  // Volcanic ranges have massifs of their own (bead bzc.140, PEAK_FAMILY).
+  // Volcanic ranges have mountains of their own (beads bzc.140, bzc.177).
   "volcanic",
 ];
 
@@ -1224,7 +1224,7 @@ export const PEAK_UNDER: Readonly<
   steppe: [132, 106, 68],
   badlands: [140, 74, 48],
   wasteland: [58, 54, 60],
-  volcanic: [58, 54, 60],
+  volcanic: [62, 46, 42],
   snow: [110, 118, 132],
   sand: [154, 108, 60],
   frosting: [166, 70, 112],

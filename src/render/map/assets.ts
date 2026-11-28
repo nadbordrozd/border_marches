@@ -34,8 +34,8 @@ import { TREE_ASSETS } from "../../assets/trees";
 import { GROUND_CALM, calmTexture } from "./ground";
 import type { EdgeMask, GroundCalm, GroundSources, PixelImage } from "./ground";
 import { groundReview, scaleContrast } from "./ground-review";
-import { crackOverlay } from "./terrain-motion";
-import type { CrackOverlay } from "./terrain-motion";
+import { glowOverlay } from "./terrain-motion";
+import type { GlowOverlay } from "./terrain-motion";
 
 export interface MapAssets {
   /** Every loaded image by manifest key. */
@@ -173,14 +173,12 @@ export async function loadMapAssets(base = "/"): Promise<MapAssets> {
       ];
     }),
   ) as Record<GroundTerrain, PixelImage>;
-  // The glowing cracks over a ground (bead bzc.83).
-  const overlays: Partial<Record<GroundTerrain, CrackOverlay>> = {};
+  // The lava glowing in a ground's cracks (beads bzc.83, bzc.177).
+  const overlays: Partial<Record<GroundTerrain, GlowOverlay>> = {};
   for (const terrain of GROUND_TERRAINS) {
     const asset = GROUND_OVERLAYS[terrain];
     if (asset !== undefined)
-      overlays[terrain] = crackOverlay(
-        readPixels(get(asset), asset.w, asset.h),
-      );
+      overlays[terrain] = glowOverlay(readPixels(get(asset), asset.w, asset.h));
   }
   // The border brush (bead bzc.138): one byte per pixel, from its grey.
   const edgePixels = readPixels(

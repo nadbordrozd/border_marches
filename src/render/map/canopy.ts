@@ -193,7 +193,14 @@ const GROUNDS: readonly GroundTerrain[] = [
   "sand",
   "frosting",
   "swamp",
+  // Not an art family of its own (it borrows the wasteland's), but its woods
+  // are its own (bead bzc.125; drawn since bead bzc.177).
+  "volcanic",
 ];
+
+/** The ground whose species a Forest cell of `terrain` grows. */
+const woodsOf = (terrain: GroundTerrain): GroundTerrain =>
+  terrain === "volcanic" ? terrain : GROUND_FAMILY[terrain];
 
 /** The canopy facts of a map; `featured` are the cells under objects. */
 export function buildCanopyField(
@@ -212,7 +219,7 @@ export function buildCanopyField(
     if (cell.terrain === "water") return;
     if (cell.obstacle === "forest") {
       forest[i] = 1;
-      set[i] = GROUNDS.indexOf(GROUND_FAMILY[cell.terrain]);
+      set[i] = GROUNDS.indexOf(woodsOf(cell.terrain));
     } else if (cell.obstacle === "none" && !cell.road && !featured.has(i))
       open[i] = 1;
   });

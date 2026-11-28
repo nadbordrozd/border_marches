@@ -1,6 +1,6 @@
 /**
  * Animated terrain (bead border_marches-bzc.83): the clock, the glints, the
- * magma pulse, the poses of living decorations and the sprite and crack
+ * magma pulse, the poses of living decorations and the sprite and glow
  * helpers behind them.
  */
 import { describe, expect, it } from "vitest";
@@ -13,13 +13,12 @@ import {
 } from "../../src/render/map/ground.ts";
 import type { GroundSources, PixelImage } from "../../src/render/map/ground.ts";
 import {
-  CRACK_RIM,
   LIVING_MOTION,
   MOTION,
   cellGlintSlots,
   cellPhase,
   cellSparkleSlots,
-  crackOverlay,
+  glowOverlay,
   frameDue,
   glintLevel,
   glowAlpha,
@@ -214,31 +213,31 @@ describe("magma", () => {
     expect(isHot(168, 100, 70)).toBe(false);
   });
 
-  it("keeps whole cracks with a dark rim, groups them, and wraps round", () => {
-    // Two long cracks, one across the right edge (wrapping to the left).
+  it("takes the baked glow as it is and groups its hot veins, wrapping round", () => {
+    // Two veins, one across the right edge (wrapping to the left); a dead
+    // black fissure and a half-clear halo pixel that never pulse.
     const src = image(40, 40, (x, y) =>
       y === 10 && x >= 5 && x < 20
         ? [255, 133, 19]
         : y === 30 && (x >= 30 || x < 6)
-          ? [252, 37, 4]
+          ? [188, 54, 26]
           : y === 20 && x === 20
-            ? [255, 245, 70] // a single hot speck: dropped
-            : [60, 50, 48],
+            ? [22, 14, 15]
+            : y === 11 && x === 8
+              ? [249, 114, 28, 150]
+              : null,
     );
-    const all = crackOverlay(src, 1);
-    expect(all.hot[10 * 40 + 8]).toBeGreaterThan(0);
-    expect(all.hot[20 * 40 + 20]).toBe(0);
-    // The wrapped crack is one crack: one group on both sides.
-    expect(all.hot[30 * 40 + 35]).toBe(all.hot[30 * 40 + 2]);
-    expect(alpha(all.image, 8, 11)).toBe(255);
-    expect([
-      ...all.image.data.slice((11 * 40 + 8) * 4, (11 * 40 + 8) * 4 + 3),
-    ]).toEqual([...CRACK_RIM]);
-    // Rock is transparent.
-    expect(alpha(all.image, 25, 20)).toBe(0);
-    for (const g of all.hot) expect(g).toBeLessThanOrEqual(MOTION.magma.groups);
-    // keep 0: nothing.
-    expect(crackOverlay(src, 0).hot.every((g) => g === 0)).toBe(true);
+    const glow = glowOverlay(src);
+    expect(glow.image).toBe(src);
+    expect(glow.hot[10 * 40 + 8]).toBeGreaterThan(0);
+    expect(glow.hot[10 * 40 + 8]).toBe(glow.hot[10 * 40 + 19]);
+    expect(glow.hot[20 * 40 + 20]).toBe(0);
+    expect(glow.hot[11 * 40 + 8]).toBe(0);
+    // The wrapped vein is one vein: one group on both sides.
+    expect(glow.hot[30 * 40 + 35]).toBe(glow.hot[30 * 40 + 2]);
+    expect(alpha(glow.image, 25, 20)).toBe(0);
+    for (const g of glow.hot)
+      expect(g).toBeLessThanOrEqual(MOTION.magma.groups);
   });
 
   it("paints the overlay over the volcanic ground only and flags its hot pixels", () => {
@@ -256,15 +255,21 @@ describe("magma", () => {
     };
     const flat = (r: number, g: number, b: number): PixelImage =>
       image(80, 80, () => [r, g, b]);
-    const cracks = crackOverlay(
-      image(80, 80, (_, y) => (y % 20 === 5 ? [255, 133, 19] : [60, 50, 48])),
-      1,
+    // A lava line every 20 px, and below one a half-clear halo row.
+    const glow = glowOverlay(
+      image(80, 80, (_, y) =>
+        y % 20 === 5
+          ? [255, 133, 19]
+          : y % 20 === 6
+            ? [255, 133, 19, 128]
+            : null,
+      ),
     );
     const sources: GroundSources = {
       textures: Object.fromEntries(
         GROUND_RANK.map((t) => [t, flat(30, 30, 30)]),
       ) as Record<GroundTerrain, PixelImage>,
-      overlays: { volcanic: cracks },
+      overlays: { volcanic: glow },
       water: { shallow: [flat(0, 0, 200)], deep: [flat(0, 0, 100)] },
     };
     const w = n * CELL_PX;
@@ -275,6 +280,10 @@ describe("magma", () => {
     expect(at(300, 5)).toBeGreaterThan(0);
     expect(out[(5 * w + 300) * 4]).toBe(255);
     expect(at(20, 5)).toBe(0);
+    // The halo is blended into the rock and does not pulse.
+    expect(at(300, 6)).toBe(0);
+    expect(out[(6 * w + 300) * 4]).toBeGreaterThan(100);
+    expect(out[(6 * w + 300) * 4]).toBeLessThan(200);
     // The grass, give or take the colour drift (bead bzc.138).
     expect(Math.abs((out[(5 * w + 20) * 4] ?? 0) - 30)).toBeLessThanOrEqual(2);
   });

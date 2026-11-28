@@ -196,12 +196,25 @@ const BADLANDS_MESAS: readonly ImageAsset[] = PEAK_ASSETS.filter(
   (peak) => peak.terrain === "badlands" && peak.tier === "peak",
 );
 
+/** The volcanic field's trees (bead bzc.177): the map's dead woods. */
+const VOLCANIC_CLUMPS: readonly ImageAsset[] = [
+  "ashen",
+  "emberleaf",
+  "cindersnag",
+].flatMap((species) => treesOf("volcanic", species));
+
+/** The volcanic field's rocks (bead bzc.177): the small basalt crags. */
+const VOLCANIC_CRAGS: readonly ImageAsset[] = PEAK_ASSETS.filter(
+  (peak) => peak.terrain === "volcanic" && peak.tier === "peak",
+);
+
 /**
- * The cracked badlands fill the battlefield 1:1, where their dark cracks
- * fight the hex grid: the share of their own mean colour washed over them.
+ * The cracked badlands and the volcanic cinders (bead bzc.177) fill the
+ * battlefield 1:1 at full contrast, where they fight the hex grid and the
+ * stacks: the share of their own mean colour washed over them.
  */
 const BATTLE_CALM: Readonly<Partial<Record<GroundTerrain, [string, number]>>> =
-  { badlands: ["#b06e38", 0.45] };
+  { badlands: ["#b06e38", 0.45], volcanic: ["#433635", 0.4] };
 
 /** A ground texture calmed for the battlefield ({@link BATTLE_CALM}). */
 function calmed(
@@ -233,7 +246,8 @@ export interface ObstacleArt {
  * terrain's forest seam clumps (small single clumps) and the low single
  * mountain pieces, drawn 1:1. Two thirds trees, one third rocks. The
  * badlands stand their own lone trees and small mesas instead (bead
- * bzc.178).
+ * bzc.178), and the volcanic field its own dead trees and small basalt
+ * crags (bead bzc.177; the pale pieces read as snow on its dark cinder).
  */
 export function obstacleArt(
   terrain: GroundTerrain,
@@ -242,9 +256,17 @@ export function obstacleArt(
 ): ObstacleArt {
   const roll = hashInts(seed, hexIndex(h), 0xb47);
   const seams: readonly ImageAsset[] =
-    terrain === "badlands" ? BADLANDS_CLUMPS : FOREST_SETS[terrain].seams;
+    terrain === "badlands"
+      ? BADLANDS_CLUMPS
+      : terrain === "volcanic"
+        ? VOLCANIC_CLUMPS
+        : FOREST_SETS[terrain].seams;
   const rocks: readonly ImageAsset[] =
-    terrain === "badlands" ? BADLANDS_MESAS : mountainPieces("low-single");
+    terrain === "badlands"
+      ? BADLANDS_MESAS
+      : terrain === "volcanic"
+        ? VOLCANIC_CRAGS
+        : mountainPieces("low-single");
   if (roll % 3 !== 0 && seams.length > 0) {
     const asset = seams[(roll >>> 4) % seams.length] as ImageAsset;
     return { asset, kind: "trees" };

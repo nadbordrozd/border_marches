@@ -1,0 +1,917 @@
+{
+  "crater-massif-a": {
+    "id": "crater-massif-a",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "d1141d0d-4cbe-4e59-bc5d-a43910ebb479",
+    "submittedAt": "2026-11-28T22:13:07.992Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-massif.txt",
+          "text": "Class: one big mountain massif for a strategy map, a broad range of two or three joined summits, drawn as a standing object seen from the front with the camera only slightly above it, like a tree or a building on the same map: we see its front face, ridgelines and gullies rising up and its summits against the empty background, never its top from above. Calm and less saturated than units, a thin dark outline along the summits and upper ridges only, soft inner lines, big simple flat facets with one shadow tone. Its lower slopes spread wide and low and flatten out at the bottom edge of the image. It stands alone on the empty transparent background: nothing under it, no ground patch, no shadow."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: one broad volcano massif, each image a different one of these: a tall cone with a jagged broken crater rim glowing orange inside and two lava streaks running down its front gullies, beside a lower sharp summit. Rock warm dark basalt #4c3a38, shadow #2a1d1e, lit #80645a on the left faces; lava orange #f9721c, yellow #ffc548 cores. Lower slopes dark cinder #43312c, tapering to points at both sides. Fills the full image width and nearly its full height."
+        }
+      ],
+      "image_size": {
+        "width": 160,
+        "height": 112
+      },
+      "no_background": true,
+      "seed": 177601,
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one big mountain massif for a strategy map, a broad range of two or three joined summits, drawn as a standing object seen from the front with the camera only slightly above it, like a tree or a building on the same map: we see its front face, ridgelines and gullies rising up and its summits against the empty background, never its top from above. Calm and less saturated than units, a thin dark outline along the summits and upper ridges only, soft inner lines, big simple flat facets with one shadow tone. Its lower slopes spread wide and low and flatten out at the bottom edge of the image. It stands alone on the empty transparent background: nothing under it, no ground patch, no shadow. Subject: one broad volcano massif, each image a different one of these: a tall cone with a jagged broken crater rim glowing orange inside and two lava streaks running down its front gullies, beside a lower sharp summit. Rock warm dark basalt #4c3a38, shadow #2a1d1e, lit #80645a on the left faces; lava orange #f9721c, yellow #ffc548 cores. Lower slopes dark cinder #43312c, tapering to points at both sides. Fills the full image width and nearly its full height. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, terraces, steps, flat top, trees, smoke, separate rocks, rocks floating."
+    },
+    "at": "2026-11-28T22:14:41.554Z",
+    "usageUsd": 0.11600108718872071,
+    "candidates": [
+      {
+        "file": "crater-massif-a-0.png",
+        "sha256": "1a3cbe7ba73b66408e35485855634b8cfa21cba8cd0833d2487ef6c58122021d",
+        "width": 160,
+        "height": 112
+      },
+      {
+        "file": "crater-massif-a-1.png",
+        "sha256": "febe182eda97336c7eea72d1bd4404336bdedb43827df8e66ae19eabcd43100e",
+        "width": 160,
+        "height": 112
+      },
+      {
+        "file": "crater-massif-a-2.png",
+        "sha256": "306deee6e06fc48ade6567ab3f00d5cbb7adcc2a5d267b0269714e2e45479117",
+        "width": 160,
+        "height": 112
+      },
+      {
+        "file": "crater-massif-a-3.png",
+        "sha256": "0340334d523296270ca7b45b9755f8d4187dbc6cd18833b0699a4403d8528694",
+        "width": 160,
+        "height": 112
+      }
+    ]
+  },
+  "ridge-massif-a": {
+    "id": "ridge-massif-a",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "2d8b2bd7-f219-4a28-99c5-63b8027e7084",
+    "submittedAt": "2026-11-28T22:14:41.672Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-massif.txt",
+          "text": "Class: one big mountain massif for a strategy map, a broad range of two or three joined summits, drawn as a standing object seen from the front with the camera only slightly above it, like a tree or a building on the same map: we see its front face, ridgelines and gullies rising up and its summits against the empty background, never its top from above. Calm and less saturated than units, a thin dark outline along the summits and upper ridges only, soft inner lines, big simple flat facets with one shadow tone. Its lower slopes spread wide and low and flatten out at the bottom edge of the image. It stands alone on the empty transparent background: nothing under it, no ground patch, no shadow."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: one broad dark mountain massif, each image a different one of these: two sharp jagged summits on a long ridge with deep gullies, a craggy mountain with long spurs and one thin glowing lava vein. Rock warm dark basalt #4c3a38, shadow #2a1d1e, strongly lit #8a6c5e on the left faces, a few thin glowing cracks #f9721c. Lower slopes dark cinder #43312c, tapering to points at both sides. Fills the full image width and nearly its full height."
+        }
+      ],
+      "image_size": {
+        "width": 160,
+        "height": 112
+      },
+      "no_background": true,
+      "seed": 177611,
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one big mountain massif for a strategy map, a broad range of two or three joined summits, drawn as a standing object seen from the front with the camera only slightly above it, like a tree or a building on the same map: we see its front face, ridgelines and gullies rising up and its summits against the empty background, never its top from above. Calm and less saturated than units, a thin dark outline along the summits and upper ridges only, soft inner lines, big simple flat facets with one shadow tone. Its lower slopes spread wide and low and flatten out at the bottom edge of the image. It stands alone on the empty transparent background: nothing under it, no ground patch, no shadow. Subject: one broad dark mountain massif, each image a different one of these: two sharp jagged summits on a long ridge with deep gullies, a craggy mountain with long spurs and one thin glowing lava vein. Rock warm dark basalt #4c3a38, shadow #2a1d1e, strongly lit #8a6c5e on the left faces, a few thin glowing cracks #f9721c. Lower slopes dark cinder #43312c, tapering to points at both sides. Fills the full image width and nearly its full height. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, terraces, steps, flat top, crater, trees, smoke, separate rocks."
+    },
+    "at": "2026-11-28T22:16:10.063Z",
+    "usageUsd": 0.11600076662169563,
+    "candidates": [
+      {
+        "file": "ridge-massif-a-0.png",
+        "sha256": "d225b1896b0745b86926c9af8ac13495494fb0b53e8ffa762f51e78a579d3464",
+        "width": 160,
+        "height": 112
+      },
+      {
+        "file": "ridge-massif-a-1.png",
+        "sha256": "7ce3481f87edbd816569c55005b6a0e8a989f38186466ebb424cba4f9df92273",
+        "width": 160,
+        "height": 112
+      },
+      {
+        "file": "ridge-massif-a-2.png",
+        "sha256": "42faded8eb5b97f4997c1591e7f117eadd6de6b2403c73d805b4c0585d209f20",
+        "width": 160,
+        "height": 112
+      },
+      {
+        "file": "ridge-massif-a-3.png",
+        "sha256": "fbeb3d9d2fc7da7425f4648699be6ea4c8dad29a32bfcac262db55dea905d0be",
+        "width": 160,
+        "height": 112
+      }
+    ]
+  },
+  "great-crater-a": {
+    "id": "great-crater-a",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "fd5e4b1e-38c2-4988-80af-1b34689d1fdc",
+    "submittedAt": "2026-11-28T22:16:10.182Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-great-massif.txt",
+          "text": "Class: one great mountain for a strategy map, a long massive range of three or four joined summits of different heights on one broad body, seen from the front with the camera slightly above it, like a tree or a building on the same map: we see its front face, ridges and gullies and its summits against the empty background, never its top from above. Calm, less saturated than units, a thin dark outline along the summits and upper ridges only, soft inner lines, big flat facets with one shadow tone. Its lower slopes spread wide and low, taper out to points at both sides and flatten out at the bottom edge. Alone on the empty transparent background: no ground patch, no shadow."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: one great volcano range: a tall central cone with a jagged glowing orange crater rim and lava streaks running down it, a lower sharp summit at each side. Rock warm dark basalt #4c3a38, shadow #2a1d1e, lit #80645a; lava #f9721c, yellow #ffc548 cores. Lower slopes dark cinder #43312c. All well below the top edge."
+        }
+      ],
+      "image_size": {
+        "width": 256,
+        "height": 160
+      },
+      "no_background": true,
+      "seed": 177621,
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one great mountain for a strategy map, a long massive range of three or four joined summits of different heights on one broad body, seen from the front with the camera slightly above it, like a tree or a building on the same map: we see its front face, ridges and gullies and its summits against the empty background, never its top from above. Calm, less saturated than units, a thin dark outline along the summits and upper ridges only, soft inner lines, big flat facets with one shadow tone. Its lower slopes spread wide and low, taper out to points at both sides and flatten out at the bottom edge. Alone on the empty transparent background: no ground patch, no shadow. Subject: one great volcano range: a tall central cone with a jagged glowing orange crater rim and lava streaks running down it, a lower sharp summit at each side. Rock warm dark basalt #4c3a38, shadow #2a1d1e, lit #80645a; lava #f9721c, yellow #ffc548 cores. Lower slopes dark cinder #43312c. All well below the top edge. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, terraces, steps, flat top, trees, smoke, separate rocks, flat cut bottom."
+    },
+    "at": "2026-11-28T22:17:22.682Z",
+    "usageUsd": 0.08048696896764967,
+    "candidates": [
+      {
+        "file": "great-crater-a-0.png",
+        "sha256": "ea94c8e98e925ec722a29e1df319626dafeb58745884ea56189ee6da3172813f",
+        "width": 256,
+        "height": 160
+      }
+    ]
+  },
+  "great-caldera-a": {
+    "id": "great-caldera-a",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "830c2302-b93c-4933-9698-f818b6d19940",
+    "submittedAt": "2026-11-28T22:17:22.779Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-great-massif.txt",
+          "text": "Class: one great mountain for a strategy map, a long massive range of three or four joined summits of different heights on one broad body, seen from the front with the camera slightly above it, like a tree or a building on the same map: we see its front face, ridges and gullies and its summits against the empty background, never its top from above. Calm, less saturated than units, a thin dark outline along the summits and upper ridges only, soft inner lines, big flat facets with one shadow tone. Its lower slopes spread wide and low, taper out to points at both sides and flatten out at the bottom edge. Alone on the empty transparent background: no ground patch, no shadow."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: one great broken volcano: a wide split caldera whose two jagged horns frame a glowing lava notch, one wide lava fall running down the middle gully, and long dark ridges. Rock warm dark basalt #4c3a38, shadow #2a1d1e, lit #80645a; lava #f9721c, yellow #ffc548. Lower slopes dark cinder #43312c. All well below the top edge."
+        }
+      ],
+      "image_size": {
+        "width": 256,
+        "height": 160
+      },
+      "no_background": true,
+      "seed": 177631,
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one great mountain for a strategy map, a long massive range of three or four joined summits of different heights on one broad body, seen from the front with the camera slightly above it, like a tree or a building on the same map: we see its front face, ridges and gullies and its summits against the empty background, never its top from above. Calm, less saturated than units, a thin dark outline along the summits and upper ridges only, soft inner lines, big flat facets with one shadow tone. Its lower slopes spread wide and low, taper out to points at both sides and flatten out at the bottom edge. Alone on the empty transparent background: no ground patch, no shadow. Subject: one great broken volcano: a wide split caldera whose two jagged horns frame a glowing lava notch, one wide lava fall running down the middle gully, and long dark ridges. Rock warm dark basalt #4c3a38, shadow #2a1d1e, lit #80645a; lava #f9721c, yellow #ffc548. Lower slopes dark cinder #43312c. All well below the top edge. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, terraces, steps, flat top, trees, smoke, separate rocks, flat cut bottom."
+    },
+    "at": "2026-11-28T22:18:42.674Z",
+    "usageUsd": 0.08032407609621683,
+    "candidates": [
+      {
+        "file": "great-caldera-a-0.png",
+        "sha256": "fbe7f8b73e83f472fd23af97ee8614df996dbb167d444f21a7a5018889d68fb3",
+        "width": 256,
+        "height": 160
+      }
+    ]
+  },
+  "great-ridge-a": {
+    "id": "great-ridge-a",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "71d63cda-bfb4-495e-842e-7797ee77ffac",
+    "submittedAt": "2026-11-28T22:18:42.812Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-great-massif.txt",
+          "text": "Class: one great mountain for a strategy map, a long massive range of three or four joined summits of different heights on one broad body, seen from the front with the camera slightly above it, like a tree or a building on the same map: we see its front face, ridges and gullies and its summits against the empty background, never its top from above. Calm, less saturated than units, a thin dark outline along the summits and upper ridges only, soft inner lines, big flat facets with one shadow tone. Its lower slopes spread wide and low, taper out to points at both sides and flatten out at the bottom edge. Alone on the empty transparent background: no ground patch, no shadow."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: one great jagged basalt mountain range: four sharp summits of different heights on one long ridge, deep shadowed gullies, a few thin glowing lava veins. Rock warm dark basalt #4c3a38, shadow #2a1d1e, strongly lit #8a6c5e on the left faces; veins #f9721c. Lower slopes dark cinder #43312c. All well below the top edge."
+        }
+      ],
+      "image_size": {
+        "width": 256,
+        "height": 160
+      },
+      "no_background": true,
+      "seed": 177641,
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one great mountain for a strategy map, a long massive range of three or four joined summits of different heights on one broad body, seen from the front with the camera slightly above it, like a tree or a building on the same map: we see its front face, ridges and gullies and its summits against the empty background, never its top from above. Calm, less saturated than units, a thin dark outline along the summits and upper ridges only, soft inner lines, big flat facets with one shadow tone. Its lower slopes spread wide and low, taper out to points at both sides and flatten out at the bottom edge. Alone on the empty transparent background: no ground patch, no shadow. Subject: one great jagged basalt mountain range: four sharp summits of different heights on one long ridge, deep shadowed gullies, a few thin glowing lava veins. Rock warm dark basalt #4c3a38, shadow #2a1d1e, strongly lit #8a6c5e on the left faces; veins #f9721c. Lower slopes dark cinder #43312c. All well below the top edge. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, terraces, steps, crater, flat top, trees, smoke, separate rocks, flat cut bottom."
+    },
+    "at": "2026-11-28T22:19:50.698Z",
+    "usageUsd": 0.08043743507067362,
+    "candidates": [
+      {
+        "file": "great-ridge-a-0.png",
+        "sha256": "dfbba313439ee544788ebf56b443ad73ef8b2a6d790309598100f1dc67257f83",
+        "width": 256,
+        "height": 160
+      }
+    ]
+  },
+  "summit-a": {
+    "id": "summit-a",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "437e0547-6f28-4169-8aba-69b670b9c062",
+    "submittedAt": "2026-11-28T22:19:50.798Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-peak.txt",
+          "text": "Class: one single mountain for a dense mountain range on a strategy map, drawn as a standing object seen from the front with the camera only slightly above it, exactly like a tree or a building on the same map: we see its front face rising up and its summit against the empty background, never its top from above. Calmer and less saturated than units, a thin dark outline on the outer silhouette, soft inner lines, a few big simple flat facets with one shadow tone: left faces lit, right faces in shadow. Its base is an uneven bottom edge at the bottom of the image. It stands alone on the empty transparent background: nothing is drawn under it, no ground patch, no soil disc and no shadow."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: a tall dark volcanic peak, each image a different one of these: a steep cone with a glowing broken crater rim and a lava streak, a sharp twin-pointed basalt horn with one glowing vein, a jagged spire mountain, a craggy pointed peak with deep gullies. Warm dark basalt #4c3a38, shadow #2a1d1e, lit #80645a on the left faces; lava #f9721c with #ffc548."
+        }
+      ],
+      "image_size": {
+        "width": 120,
+        "height": 88
+      },
+      "no_background": true,
+      "seed": 177651,
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one single mountain for a dense mountain range on a strategy map, drawn as a standing object seen from the front with the camera only slightly above it, exactly like a tree or a building on the same map: we see its front face rising up and its summit against the empty background, never its top from above. Calmer and less saturated than units, a thin dark outline on the outer silhouette, soft inner lines, a few big simple flat facets with one shadow tone: left faces lit, right faces in shadow. Its base is an uneven bottom edge at the bottom of the image. It stands alone on the empty transparent background: nothing is drawn under it, no ground patch, no soil disc and no shadow. Subject: a tall dark volcanic peak, each image a different one of these: a steep cone with a glowing broken crater rim and a lava streak, a sharp twin-pointed basalt horn with one glowing vein, a jagged spire mountain, a craggy pointed peak with deep gullies. Warm dark basalt #4c3a38, shadow #2a1d1e, lit #80645a on the left faces; lava #f9721c with #ffc548. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, top-down view, aerial view, map view, contour lines, ground plate, pedestal, slab, soil disc, cast shadow, second mountain, mountain range, sky, clouds, background, face, eyes, building, terraces, steps, flat top, smoke, trees."
+    },
+    "at": "2026-11-28T22:21:04.095Z",
+    "usageUsd": 0.08227270107799106,
+    "candidates": [
+      {
+        "file": "summit-a-0.png",
+        "sha256": "3720ae09f1d91e52efaa37c88d7836eba2602604b6292cc1ef5e03efcba5769b",
+        "width": 120,
+        "height": 88
+      },
+      {
+        "file": "summit-a-1.png",
+        "sha256": "fea0061b81351f759cdcc842e7e18a182913b658649ba4902dfb318eae4c2b88",
+        "width": 120,
+        "height": 88
+      },
+      {
+        "file": "summit-a-2.png",
+        "sha256": "6ca6bc5c826bea126fdffb5c35d98225b541ac2815ab06968c26607b2d5079a4",
+        "width": 120,
+        "height": 88
+      },
+      {
+        "file": "summit-a-3.png",
+        "sha256": "f9fae6cc7f416d29d862c3937661701ca86ae9674e14d2bdb2b0868ebacefc79",
+        "width": 120,
+        "height": 88
+      }
+    ]
+  },
+  "peak-a": {
+    "id": "peak-a",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "b3d6e0fc-b866-4187-92d4-7c058213bca5",
+    "submittedAt": "2026-11-28T22:21:04.291Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-peak.txt",
+          "text": "Class: one single mountain for a dense mountain range on a strategy map, drawn as a standing object seen from the front with the camera only slightly above it, exactly like a tree or a building on the same map: we see its front face rising up and its summit against the empty background, never its top from above. Calmer and less saturated than units, a thin dark outline on the outer silhouette, soft inner lines, a few big simple flat facets with one shadow tone: left faces lit, right faces in shadow. Its base is an uneven bottom edge at the bottom of the image. It stands alone on the empty transparent background: nothing is drawn under it, no ground patch, no soil disc and no shadow."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: a small dark volcanic peak, each image a different one of these: a little cone with a glowing crater rim, a sharp jagged basalt peak, a twin-pointed crag with a glowing crack, a steep pointed rock with deep gullies. Warm dark basalt #4c3a38, shadow #2a1d1e, lit #80645a on the left faces; lava #f9721c."
+        }
+      ],
+      "image_size": {
+        "width": 80,
+        "height": 64
+      },
+      "no_background": true,
+      "seed": 177661,
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one single mountain for a dense mountain range on a strategy map, drawn as a standing object seen from the front with the camera only slightly above it, exactly like a tree or a building on the same map: we see its front face rising up and its summit against the empty background, never its top from above. Calmer and less saturated than units, a thin dark outline on the outer silhouette, soft inner lines, a few big simple flat facets with one shadow tone: left faces lit, right faces in shadow. Its base is an uneven bottom edge at the bottom of the image. It stands alone on the empty transparent background: nothing is drawn under it, no ground patch, no soil disc and no shadow. Subject: a small dark volcanic peak, each image a different one of these: a little cone with a glowing crater rim, a sharp jagged basalt peak, a twin-pointed crag with a glowing crack, a steep pointed rock with deep gullies. Warm dark basalt #4c3a38, shadow #2a1d1e, lit #80645a on the left faces; lava #f9721c. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, top-down view, aerial view, map view, contour lines, ground plate, pedestal, slab, soil disc, cast shadow, second mountain, mountain range, sky, clouds, background, face, eyes, building, terraces, steps, flat top, smoke, trees."
+    },
+    "at": "2026-11-28T22:22:23.272Z",
+    "usageUsd": 0.11619501429133945,
+    "candidates": [
+      {
+        "file": "peak-a-0.png",
+        "sha256": "eb73530e471fde9cf18369516b92422d6a1809961e32111ad8398539a26cbfc9",
+        "width": 80,
+        "height": 64
+      },
+      {
+        "file": "peak-a-1.png",
+        "sha256": "b7e0644a10716d417d0d04b34130673cb5975f516890b95ebef94f769a33d195",
+        "width": 80,
+        "height": 64
+      },
+      {
+        "file": "peak-a-2.png",
+        "sha256": "39d4083258bac5b05fb5b2dccf6edf4072e8bd21ece32655c5c2b9e04334215e",
+        "width": 80,
+        "height": 64
+      },
+      {
+        "file": "peak-a-3.png",
+        "sha256": "ca9760ab68fe19384f681610aa01f708a4a206acc2448c08bac1b849eaa5c47b",
+        "width": 80,
+        "height": 64
+      },
+      {
+        "file": "peak-a-4.png",
+        "sha256": "d4d39d3a6fef1d2247e22c8d9f4acf5d4714e9be8860aebadc60b2f3af12e49b",
+        "width": 80,
+        "height": 64
+      },
+      {
+        "file": "peak-a-5.png",
+        "sha256": "a48f97a0c3696d66bf82d74bd0e43c23e8cb8d87e44ae6279aea5ffea0e3ac2f",
+        "width": 80,
+        "height": 64
+      },
+      {
+        "file": "peak-a-6.png",
+        "sha256": "91633e35636a0b7678c846fe0da47f1627ce013aa1c15f91d11afa2f5cbfbfc8",
+        "width": 80,
+        "height": 64
+      },
+      {
+        "file": "peak-a-7.png",
+        "sha256": "4a8462da570e35b1e3f3b3a06863c86576cfb8f0153f8c5de580bdff53e5cdcb",
+        "width": 80,
+        "height": 64
+      },
+      {
+        "file": "peak-a-8.png",
+        "sha256": "a88a68aed7870e72bfe2a93713aac9a8e9c3ab986aab43f7ed9a758c75aa32ed",
+        "width": 80,
+        "height": 64
+      }
+    ]
+  },
+  "foothill-a": {
+    "id": "foothill-a",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "1af9218b-b3fe-4d56-ac52-86b21b79ee83",
+    "submittedAt": "2026-11-28T22:22:23.377Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-peak.txt",
+          "text": "Class: one single mountain for a dense mountain range on a strategy map, drawn as a standing object seen from the front with the camera only slightly above it, exactly like a tree or a building on the same map: we see its front face rising up and its summit against the empty background, never its top from above. Calmer and less saturated than units, a thin dark outline on the outer silhouette, soft inner lines, a few big simple flat facets with one shadow tone: left faces lit, right faces in shadow. Its base is an uneven bottom edge at the bottom of the image. It stands alone on the empty transparent background: nothing is drawn under it, no ground patch, no soil disc and no shadow."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: a low dark volcanic rock mound, each image a different one of these: a jagged lump of basalt, a small pointed crag, a cracked rocky hump with one glowing ember crack, a low ridge of sharp rocks. Warm dark basalt #4c3a38, shadow #2a1d1e, lit #80645a on the left faces; ember #f9721c."
+        }
+      ],
+      "image_size": {
+        "width": 56,
+        "height": 44
+      },
+      "no_background": true,
+      "seed": 177671,
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one single mountain for a dense mountain range on a strategy map, drawn as a standing object seen from the front with the camera only slightly above it, exactly like a tree or a building on the same map: we see its front face rising up and its summit against the empty background, never its top from above. Calmer and less saturated than units, a thin dark outline on the outer silhouette, soft inner lines, a few big simple flat facets with one shadow tone: left faces lit, right faces in shadow. Its base is an uneven bottom edge at the bottom of the image. It stands alone on the empty transparent background: nothing is drawn under it, no ground patch, no soil disc and no shadow. Subject: a low dark volcanic rock mound, each image a different one of these: a jagged lump of basalt, a small pointed crag, a cracked rocky hump with one glowing ember crack, a low ridge of sharp rocks. Warm dark basalt #4c3a38, shadow #2a1d1e, lit #80645a on the left faces; ember #f9721c. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, top-down view, aerial view, map view, contour lines, ground plate, pedestal, slab, soil disc, cast shadow, second mountain, mountain range, sky, clouds, background, face, eyes, building, terraces, steps, crystals, smoke, trees."
+    },
+    "at": "2026-11-28T22:23:57.143Z",
+    "usageUsd": 0.08198651197221545,
+    "candidates": [
+      {
+        "file": "foothill-a-0.png",
+        "sha256": "37ea1054dc013af02f49dcc713de12c333a6e2ea2863f6a93f9fb053d3ba09af",
+        "width": 56,
+        "height": 44
+      },
+      {
+        "file": "foothill-a-1.png",
+        "sha256": "a8569a04b2e4adfb970381e1e0b5141f595a29585077a11dc00a1741eb353ce3",
+        "width": 56,
+        "height": 44
+      },
+      {
+        "file": "foothill-a-2.png",
+        "sha256": "0209d820c1c59c4f593e5d94ea66b79dc794f1e25b906176cb81cbb44b9aa925",
+        "width": 56,
+        "height": 44
+      },
+      {
+        "file": "foothill-a-3.png",
+        "sha256": "e605535886890ab22db1e970dda121fce671cbf0c4feb088011ff714cd3343d7",
+        "width": 56,
+        "height": 44
+      },
+      {
+        "file": "foothill-a-4.png",
+        "sha256": "02270f52a70b3887944c67197d8ceb5d9d33f6857aa84d7746a536dd126b1f9c",
+        "width": 56,
+        "height": 44
+      },
+      {
+        "file": "foothill-a-5.png",
+        "sha256": "bec52fb891f99e1d9a057a78eee0c6ba20a2645f88fb35676053c40318e45eb9",
+        "width": 56,
+        "height": 44
+      },
+      {
+        "file": "foothill-a-6.png",
+        "sha256": "ae882239f2cfeebfe7cdd3ab065c09c2f6a265997b8394a2df791791da9cac5e",
+        "width": 56,
+        "height": 44
+      },
+      {
+        "file": "foothill-a-7.png",
+        "sha256": "3fa2400c1638e4b1a148126183e48ea8abd067ee0bb56952d290c19b730d7880",
+        "width": 56,
+        "height": 44
+      },
+      {
+        "file": "foothill-a-8.png",
+        "sha256": "4000338a980281d6ce03a50e49f45aa125fdfdd0891c6d0a44f1885ba693285b",
+        "width": 56,
+        "height": 44
+      },
+      {
+        "file": "foothill-a-9.png",
+        "sha256": "3729619fd3c46485cab84cf9576798370a1263fd06608b761bc2209cc1892526",
+        "width": 56,
+        "height": 44
+      },
+      {
+        "file": "foothill-a-10.png",
+        "sha256": "f6075d5c097ca399ab1485331399865d05d093a238b2e834ee9d838c10ae2eb7",
+        "width": 56,
+        "height": 44
+      },
+      {
+        "file": "foothill-a-11.png",
+        "sha256": "0a3b4762b48b09607f55b3a48724762375906424dc45c07805ab47e9b00c1fb5",
+        "width": 56,
+        "height": 44
+      },
+      {
+        "file": "foothill-a-12.png",
+        "sha256": "6506bff684a166ea3ad65be7f20843324a14d30851e530f790f99952f4a63ffa",
+        "width": 56,
+        "height": 44
+      },
+      {
+        "file": "foothill-a-13.png",
+        "sha256": "707e0016ea067e65b9b53531fd94f3ecebd6cfc0f162bb67c1272e6776558234",
+        "width": 56,
+        "height": 44
+      },
+      {
+        "file": "foothill-a-14.png",
+        "sha256": "82864c7f8085ea762a1f48933f639d7fa73d0730da87d14a74f541385f122996",
+        "width": 56,
+        "height": 44
+      },
+      {
+        "file": "foothill-a-15.png",
+        "sha256": "f4e61db0f0ed48371ed4643923487bd586cc26a0dc4d8571f95d6a83ceb39f02",
+        "width": 56,
+        "height": 44
+      },
+      {
+        "file": "foothill-a-16.png",
+        "sha256": "0bf3c6c874a33349a10a96f0fe9d31a58da9d54abbe004226f197bd068a9211e",
+        "width": 56,
+        "height": 44
+      },
+      {
+        "file": "foothill-a-17.png",
+        "sha256": "66668f523c15a6fe23386754072b3f25e8343fb654797ba5a8d5f049c2751e22",
+        "width": 56,
+        "height": 44
+      },
+      {
+        "file": "foothill-a-18.png",
+        "sha256": "9c377eb7e87655f90d59141f7acebbc3a1fca001b4a405580b5c73844dd48f37",
+        "width": 56,
+        "height": 44
+      },
+      {
+        "file": "foothill-a-19.png",
+        "sha256": "ec027f43acaa549c6643b82ba839eea65d684d30ced8143304302f079b93c11f",
+        "width": 56,
+        "height": 44
+      },
+      {
+        "file": "foothill-a-20.png",
+        "sha256": "a49aadfe9ea18c003e8bc0ad37f68e9748d4a858f42dc61f3ab2e581796630f4",
+        "width": 56,
+        "height": 44
+      },
+      {
+        "file": "foothill-a-21.png",
+        "sha256": "b8c5c2ada1deb0ecb879a529e9457530f44d89a0b02101b114c43ac1f513c6b8",
+        "width": 56,
+        "height": 44
+      },
+      {
+        "file": "foothill-a-22.png",
+        "sha256": "1d61fac4b9688511e3ead83f087d6ed4bfa5210a831fb0a564da4877a30b7437",
+        "width": 56,
+        "height": 44
+      },
+      {
+        "file": "foothill-a-23.png",
+        "sha256": "a4758aa77409d3f6063e03ce1bebb9b4d4cdc8abd5c7d84c9a5f647b5a20c6fd",
+        "width": 56,
+        "height": 44
+      },
+      {
+        "file": "foothill-a-24.png",
+        "sha256": "7fa8e71ed5ebadfb00d4873f65d6a0d9690899d19c7d45d206806358e5b7109b",
+        "width": 56,
+        "height": 44
+      }
+    ]
+  },
+  "great-caldera-b": {
+    "id": "great-caldera-b",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "9fb0fd41-3adb-429a-9145-fb1e8683a803",
+    "submittedAt": "2026-11-28T22:25:12.133Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-great-massif.txt",
+          "text": "Class: one great mountain for a strategy map, a long massive range of three or four joined summits of different heights on one broad body, seen from the front with the camera slightly above it, like a tree or a building on the same map: we see its front face, ridges and gullies and its summits against the empty background, never its top from above. Calm, less saturated than units, a thin dark outline along the summits and upper ridges only, soft inner lines, big flat facets with one shadow tone. Its lower slopes spread wide and low, taper out to points at both sides and flatten out at the bottom edge. Alone on the empty transparent background: no ground patch, no shadow."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: one great broken volcano: two jagged black horns round a notched summit glowing orange inside, two thin lava streaks down the gullies ending halfway, a lower sharp ridge beside it. Rock warm dark basalt #4c3a38, shadow #2a1d1e, lit #80645a; lava #f9721c, yellow #ffc548. Lower slopes dark cinder #43312c, tapering to points. All well below the top edge. Fine one pixel detail."
+        }
+      ],
+      "image_size": {
+        "width": 256,
+        "height": 160
+      },
+      "no_background": true,
+      "seed": 177632,
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one great mountain for a strategy map, a long massive range of three or four joined summits of different heights on one broad body, seen from the front with the camera slightly above it, like a tree or a building on the same map: we see its front face, ridges and gullies and its summits against the empty background, never its top from above. Calm, less saturated than units, a thin dark outline along the summits and upper ridges only, soft inner lines, big flat facets with one shadow tone. Its lower slopes spread wide and low, taper out to points at both sides and flatten out at the bottom edge. Alone on the empty transparent background: no ground patch, no shadow. Subject: one great broken volcano: two jagged black horns round a notched summit glowing orange inside, two thin lava streaks down the gullies ending halfway, a lower sharp ridge beside it. Rock warm dark basalt #4c3a38, shadow #2a1d1e, lit #80645a; lava #f9721c, yellow #ffc548. Lower slopes dark cinder #43312c, tapering to points. All well below the top edge. Fine one pixel detail. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, terraces, steps, flat top, trees, smoke, separate rocks, flat cut bottom, large pixels."
+    },
+    "at": "2026-11-28T22:26:42.251Z",
+    "usageUsd": 0.08063214903407627,
+    "candidates": [
+      {
+        "file": "great-caldera-b-0.png",
+        "sha256": "d605b05828f7c8e70ee8ac9882111bdff81cb59828de493789f579f9f2daf04f",
+        "width": 256,
+        "height": 160
+      }
+    ]
+  },
+  "cold-peak-b": {
+    "id": "cold-peak-b",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "c41da6fb-13f1-4211-88a4-237ad9e1e7c1",
+    "submittedAt": "2026-11-28T22:28:16.220Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-peak.txt",
+          "text": "Class: one single mountain for a dense mountain range on a strategy map, drawn as a standing object seen from the front with the camera only slightly above it, exactly like a tree or a building on the same map: we see its front face rising up and its summit against the empty background, never its top from above. Calmer and less saturated than units, a thin dark outline on the outer silhouette, soft inner lines, a few big simple flat facets with one shadow tone: left faces lit, right faces in shadow. Its base is an uneven bottom edge at the bottom of the image. It stands alone on the empty transparent background: nothing is drawn under it, no ground patch, no soil disc and no shadow."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: a small dark rock mountain, each image a different one of these: a sharp jagged basalt peak, a twin-pointed crag with deep shadowed gullies, a steep leaning pointed rock, a broad craggy peak with ridges. No lava, no fire, no glow. Warm dark basalt #4c3a38, shadow #2a1d1e, lit #80645a on the left faces."
+        }
+      ],
+      "image_size": {
+        "width": 80,
+        "height": 64
+      },
+      "no_background": true,
+      "seed": 177662,
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one single mountain for a dense mountain range on a strategy map, drawn as a standing object seen from the front with the camera only slightly above it, exactly like a tree or a building on the same map: we see its front face rising up and its summit against the empty background, never its top from above. Calmer and less saturated than units, a thin dark outline on the outer silhouette, soft inner lines, a few big simple flat facets with one shadow tone: left faces lit, right faces in shadow. Its base is an uneven bottom edge at the bottom of the image. It stands alone on the empty transparent background: nothing is drawn under it, no ground patch, no soil disc and no shadow. Subject: a small dark rock mountain, each image a different one of these: a sharp jagged basalt peak, a twin-pointed crag with deep shadowed gullies, a steep leaning pointed rock, a broad craggy peak with ridges. No lava, no fire, no glow. Warm dark basalt #4c3a38, shadow #2a1d1e, lit #80645a on the left faces. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, top-down view, aerial view, map view, contour lines, ground plate, pedestal, slab, soil disc, cast shadow, second mountain, mountain range, sky, clouds, background, face, eyes, building, lava, glow, orange, crater, terraces, steps, flat top, smoke, trees."
+    },
+    "at": "2026-11-28T22:29:28.463Z",
+    "usageUsd": 0.1162075911362966,
+    "candidates": [
+      {
+        "file": "cold-peak-b-0.png",
+        "sha256": "aab5b9248067c1242decc061f841f64a614296024a9d7a3fe6b5183a18d51701",
+        "width": 80,
+        "height": 64
+      },
+      {
+        "file": "cold-peak-b-1.png",
+        "sha256": "113ecccaea2292a1097c546b28ba3ba2a03cec2df2771dea7ae9d5fc28368843",
+        "width": 80,
+        "height": 64
+      },
+      {
+        "file": "cold-peak-b-2.png",
+        "sha256": "c3cb4e74732874b3632c765b741c02f74abec6d2b55f572efa4490af25c680af",
+        "width": 80,
+        "height": 64
+      },
+      {
+        "file": "cold-peak-b-3.png",
+        "sha256": "0a03b7e393481d367ec4f83b83324fc7407aad689852bcf4e1a1e897574e5341",
+        "width": 80,
+        "height": 64
+      },
+      {
+        "file": "cold-peak-b-4.png",
+        "sha256": "5ea9178382db9498f1436d25c9420afefc0525e442f3f2dbeb10eb3a4bba707b",
+        "width": 80,
+        "height": 64
+      },
+      {
+        "file": "cold-peak-b-5.png",
+        "sha256": "cfa33de605b77c2d5963ce1a599f24e3c7e7deb91fbd1280d1285c49c935fb99",
+        "width": 80,
+        "height": 64
+      },
+      {
+        "file": "cold-peak-b-6.png",
+        "sha256": "de1c8e285870fcfff436d237f8fc4e08906efdfcbe5059d46f744d80a0eff6e0",
+        "width": 80,
+        "height": 64
+      },
+      {
+        "file": "cold-peak-b-7.png",
+        "sha256": "936d67fe87e4bfdb1febbf97947c6ec304c560f3a683892c1c276921852feab7",
+        "width": 80,
+        "height": 64
+      },
+      {
+        "file": "cold-peak-b-8.png",
+        "sha256": "e61e7a3f84500919ba113699ed18c4f44202aaa7a3075a7d2b3f48a6d8d29825",
+        "width": 80,
+        "height": 64
+      }
+    ]
+  },
+  "great-ridge-b": {
+    "id": "great-ridge-b",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "edbc0a03-73f5-408b-8779-71436247242f",
+    "submittedAt": "2026-11-28T22:29:27.377Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-great-massif.txt",
+          "text": "Class: one great mountain for a strategy map, a long massive range of three or four joined summits of different heights on one broad body, seen from the front with the camera slightly above it, like a tree or a building on the same map: we see its front face, ridges and gullies and its summits against the empty background, never its top from above. Calm, less saturated than units, a thin dark outline along the summits and upper ridges only, soft inner lines, big flat facets with one shadow tone. Its lower slopes spread wide and low, taper out to points at both sides and flatten out at the bottom edge. Alone on the empty transparent background: no ground patch, no shadow."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: one great dark rock mountain range: a long jagged ridge with three sharp summits of different heights and deep shadowed gullies, no lava, no fire. Rock warm dark basalt #4c3a38, shadow #2a1d1e, lit #80645a on the left faces, lower slopes dark cinder #43312c tapering to points. All well below the top edge. Fine one pixel detail."
+        }
+      ],
+      "image_size": {
+        "width": 256,
+        "height": 160
+      },
+      "no_background": true,
+      "seed": 177642,
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one great mountain for a strategy map, a long massive range of three or four joined summits of different heights on one broad body, seen from the front with the camera slightly above it, like a tree or a building on the same map: we see its front face, ridges and gullies and its summits against the empty background, never its top from above. Calm, less saturated than units, a thin dark outline along the summits and upper ridges only, soft inner lines, big flat facets with one shadow tone. Its lower slopes spread wide and low, taper out to points at both sides and flatten out at the bottom edge. Alone on the empty transparent background: no ground patch, no shadow. Subject: one great dark rock mountain range: a long jagged ridge with three sharp summits of different heights and deep shadowed gullies, no lava, no fire. Rock warm dark basalt #4c3a38, shadow #2a1d1e, lit #80645a on the left faces, lower slopes dark cinder #43312c tapering to points. All well below the top edge. Fine one pixel detail. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, lava, glow, orange, crater, terraces, steps, flat top, trees, smoke, flat cut bottom."
+    },
+    "at": "2026-11-28T22:30:35.094Z",
+    "usageUsd": 0.08048813417222765,
+    "candidates": [
+      {
+        "file": "great-ridge-b-0.png",
+        "sha256": "08fd7ffab492c49afdf2db72adb305e268bf6553285a097c06dd5855fa232c77",
+        "width": 256,
+        "height": 160
+      }
+    ]
+  },
+  "cold-massif-b": {
+    "id": "cold-massif-b",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "e6bcbed5-d574-4766-94cb-1656bddec796",
+    "submittedAt": "2026-11-28T22:29:28.583Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-massif.txt",
+          "text": "Class: one big mountain massif for a strategy map, a broad range of two or three joined summits, drawn as a standing object seen from the front with the camera only slightly above it, like a tree or a building on the same map: we see its front face, ridgelines and gullies rising up and its summits against the empty background, never its top from above. Calm and less saturated than units, a thin dark outline along the summits and upper ridges only, soft inner lines, big simple flat facets with one shadow tone. Its lower slopes spread wide and low and flatten out at the bottom edge of the image. It stands alone on the empty transparent background: nothing under it, no ground patch, no shadow."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: one broad dark mountain massif, each image a different one of these: two sharp jagged summits joined by a long broken ridge, a wide massif with three pointed crags and deep shadowed gullies. No lava, no fire, no glow. Rock warm dark basalt #4c3a38, shadow #2a1d1e, lit #80645a on the left faces. Lower slopes dark cinder #43312c, tapering to points at both sides. Fills the full image width."
+        }
+      ],
+      "image_size": {
+        "width": 160,
+        "height": 112
+      },
+      "no_background": true,
+      "seed": 177612,
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one big mountain massif for a strategy map, a broad range of two or three joined summits, drawn as a standing object seen from the front with the camera only slightly above it, like a tree or a building on the same map: we see its front face, ridgelines and gullies rising up and its summits against the empty background, never its top from above. Calm and less saturated than units, a thin dark outline along the summits and upper ridges only, soft inner lines, big simple flat facets with one shadow tone. Its lower slopes spread wide and low and flatten out at the bottom edge of the image. It stands alone on the empty transparent background: nothing under it, no ground patch, no shadow. Subject: one broad dark mountain massif, each image a different one of these: two sharp jagged summits joined by a long broken ridge, a wide massif with three pointed crags and deep shadowed gullies. No lava, no fire, no glow. Rock warm dark basalt #4c3a38, shadow #2a1d1e, lit #80645a on the left faces. Lower slopes dark cinder #43312c, tapering to points at both sides. Fills the full image width. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, lava, glow, orange, crater, terraces, steps, flat top, trees, smoke, separate rocks."
+    },
+    "at": "2026-11-28T22:30:53.662Z",
+    "usageUsd": 0.1159386502371894,
+    "candidates": [
+      {
+        "file": "cold-massif-b-0.png",
+        "sha256": "eff0996e3cbefa0e6a0f3c276a0583a72b79ffc6cb3255f24f0aa68c76a3a08d",
+        "width": 160,
+        "height": 112
+      },
+      {
+        "file": "cold-massif-b-1.png",
+        "sha256": "fb8dc8d893de9151704a6eed4558b38370b0f5b5dd7a9d0678466d2ea8763e89",
+        "width": 160,
+        "height": 112
+      },
+      {
+        "file": "cold-massif-b-2.png",
+        "sha256": "441ae348b45780fe714dfb2d6f5b302e742af74cfb548a6eae644e36a22fe3e6",
+        "width": 160,
+        "height": 112
+      },
+      {
+        "file": "cold-massif-b-3.png",
+        "sha256": "b5857726993c416e8ac056d75dd2dc980d3948360f5babe89a992fad8a0b7c23",
+        "width": 160,
+        "height": 112
+      }
+    ]
+  },
+  "cold-summit-b": {
+    "id": "cold-summit-b",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "2ae9c84b-b873-4684-bb41-5fdc641934f4",
+    "submittedAt": "2026-11-28T22:36:18.452Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-peak.txt",
+          "text": "Class: one single mountain for a dense mountain range on a strategy map, drawn as a standing object seen from the front with the camera only slightly above it, exactly like a tree or a building on the same map: we see its front face rising up and its summit against the empty background, never its top from above. Calmer and less saturated than units, a thin dark outline on the outer silhouette, soft inner lines, a few big simple flat facets with one shadow tone: left faces lit, right faces in shadow. Its base is an uneven bottom edge at the bottom of the image. It stands alone on the empty transparent background: nothing is drawn under it, no ground patch, no soil disc and no shadow."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: a tall dark rock mountain, each image a different one of these: a steep pointed basalt peak with deep gullies, a mountain with two sharp horns, a jagged leaning summit with a long shoulder, a broad craggy peak. No lava, no fire, no glow, no snow. Warm dark basalt #4c3a38, shadow #2a1d1e, lit #80645a on the left faces."
+        }
+      ],
+      "image_size": {
+        "width": 120,
+        "height": 88
+      },
+      "no_background": true,
+      "seed": 177652,
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one single mountain for a dense mountain range on a strategy map, drawn as a standing object seen from the front with the camera only slightly above it, exactly like a tree or a building on the same map: we see its front face rising up and its summit against the empty background, never its top from above. Calmer and less saturated than units, a thin dark outline on the outer silhouette, soft inner lines, a few big simple flat facets with one shadow tone: left faces lit, right faces in shadow. Its base is an uneven bottom edge at the bottom of the image. It stands alone on the empty transparent background: nothing is drawn under it, no ground patch, no soil disc and no shadow. Subject: a tall dark rock mountain, each image a different one of these: a steep pointed basalt peak with deep gullies, a mountain with two sharp horns, a jagged leaning summit with a long shoulder, a broad craggy peak. No lava, no fire, no glow, no snow. Warm dark basalt #4c3a38, shadow #2a1d1e, lit #80645a on the left faces. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, top-down view, aerial view, map view, contour lines, ground plate, pedestal, slab, soil disc, cast shadow, second mountain, mountain range, sky, clouds, background, face, eyes, building, lava, glow, orange, crater, snow, terraces, steps, flat top, smoke, trees."
+    },
+    "at": "2026-11-28T22:37:25.756Z",
+    "usageUsd": 0.08222255722681682,
+    "candidates": [
+      {
+        "file": "cold-summit-b-0.png",
+        "sha256": "5e19158fddef02593ba2dc4fee3f9e752c89a3378230372ecfc87a81025054ed",
+        "width": 120,
+        "height": 88
+      },
+      {
+        "file": "cold-summit-b-1.png",
+        "sha256": "786e25a7671fd45947b26d1f9b9f3d394fa57674110edaffc48b1ed4e4970fc9",
+        "width": 120,
+        "height": 88
+      },
+      {
+        "file": "cold-summit-b-2.png",
+        "sha256": "9eec5254d01b2c034452c05099b02fea4227f69b18f0b1c00a4c2a988f3c3c4a",
+        "width": 120,
+        "height": 88
+      },
+      {
+        "file": "cold-summit-b-3.png",
+        "sha256": "5f11b47352b9269ad111d5101f12a35da562de56b7e8615d1c75140055794439",
+        "width": 120,
+        "height": 88
+      }
+    ]
+  }
+}

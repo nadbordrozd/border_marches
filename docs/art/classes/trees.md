@@ -21,7 +21,7 @@ Studio set `art/sets/trees`, derived files in
 | Snow (bzc.87) | spruce (5), fir (2.4), larch (2, in drifts only), birch (0.9) | set `winter-trees`: `snow-conifer-a`, `snow-mixed-a` |
 | Swamp (bzc.126) | cypress (4: flat-topped bald cypresses hung with moss), mossoak (3: gnarled oaks draped with moss), mangrove (2.2: round crowns on stilt roots), bush (1: low mossy trees), willow (1.6, in drifts only: pale weeping willows) | set `swamp-trees`: `willow-a`, `mangrove-a` (33 of 50 takes, 2 calls; plain conifer cones and thin-branched crowns rejected) |
 | Frosting (bzc.115) | frosted (4: pink frosting crowns on gingerbread trunks), cotton (3.4: cotton candy), lollipop (2), gumdrop (1: low bushes), cane (1.4, in drifts only: candy canes) | set `candy-trees`: `fluff-a`, `cane-a` (34 of 50 takes, 2 calls) |
-| Volcanic (bzc.125) | charred (4: black trees with ember cracks), ashen (2.2: ash-grey dead trees), cindersnag (1.2: broken trunks with ember tips), emberleaf (0.8: a few red-orange leaves); files in the wasteland folder, drawn only by the lava | set `volcanic-trees`: `charred-a` (19 of 25 takes, 1 call) |
+| Volcanic (bzc.125, drawn since bzc.177) | ashen (4: ash-grey dead trees), emberleaf (2.2: a few red-orange leaves), cindersnag (1.4: broken trunks with ember tips), charred (1.4: black trees with ember cracks); files in the wasteland folder, drawn only by the lava | set `volcanic-trees`: `charred-a` (19 of 25 takes, 1 call) |
 
 Bead bzc.165 replaced every game file above with `x15-*` takes at about
 1.5x (see Geometry and Recipe); the first takes stay as accepted masters and
@@ -75,6 +75,15 @@ conifer mass; colour comes in clumps, not confetti.
   bigger crowns overlap into one canopy (as in the T1.5 preview, which kept
   12 x 8) without piling into a blob. Passability is untouched: trees are
   drawn on the Forest cells and the free ground beside them only.
+
+## Volcanic woods (bead bzc.177)
+
+Until bzc.177 the canopy took a cell's art family (the wasteland for the
+lava), so the volcanic species of bzc.125 were never drawn in woods; the
+canopy now gives Volcanic cells their own set (`woodsOf` in `canopy.ts`).
+On the dark cinder ground the volcanic species are lifted rather than toned
+down (`ASH_LIFT` in `canopy-paint.ts`) and weighted toward the pale ashen
+trunks, so a wood reads light against the ground with ember sparks in it.
 
 ## Readability
 

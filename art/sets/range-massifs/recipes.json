@@ -222,10 +222,6 @@
     {"path": "public/assets/terrain/peaks/swamp/massif-6.png", "from": "swamp-b#3", "width": 143, "height": 57, "steps": [{"op": "crop", "x": 12, "y": 23, "width": 143, "height": 57}]},
     {"path": "public/assets/terrain/peaks/swamp/massif-1.png", "from": "swamp-a#0", "width": 137, "height": 58, "steps": [{"op": "crop", "x": 11, "y": 31, "width": 137, "height": 58}]},
     {"path": "public/assets/terrain/peaks/swamp/massif-2.png", "from": "swamp-a#1", "width": 137, "height": 74, "steps": [{"op": "crop", "x": 12, "y": 19, "width": 137, "height": 74}]},
-    {"path": "public/assets/terrain/peaks/swamp/massif-3.png", "from": "swamp-a#3", "width": 137, "height": 70, "steps": [{"op": "crop", "x": 12, "y": 22, "width": 137, "height": 70}]},
-    {"path": "public/assets/terrain/peaks/volcanic/massif-1.png", "from": "volcanic-a#0", "width": 151, "height": 73, "steps": [{"op": "crop", "x": 3, "y": 17, "width": 151, "height": 73}]},
-    {"path": "public/assets/terrain/peaks/volcanic/massif-2.png", "from": "volcanic-a#1", "width": 148, "height": 72, "steps": [{"op": "crop", "x": 7, "y": 23, "width": 148, "height": 72}]},
-    {"path": "public/assets/terrain/peaks/volcanic/massif-3.png", "from": "volcanic-a#2", "width": 148, "height": 83, "steps": [{"op": "crop", "x": 6, "y": 15, "width": 148, "height": 83}]},
-    {"path": "public/assets/terrain/peaks/volcanic/massif-4.png", "from": "volcanic-a#3", "width": 148, "height": 79, "steps": [{"op": "crop", "x": 6, "y": 17, "width": 148, "height": 79}]}
+    {"path": "public/assets/terrain/peaks/swamp/massif-3.png", "from": "swamp-a#3", "width": 137, "height": 70, "steps": [{"op": "crop", "x": 12, "y": 22, "width": 137, "height": 70}]}
   ]
 }

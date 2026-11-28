@@ -354,7 +354,7 @@ export const TREE_SPECIES_WEIGHTS: Readonly<
   // Bead bzc.125: the lava grows its own dead woods (charred trees most,
   // ash-grey ones between, a few ember snags and ember-leaved trees), from
   // the wasteland family's folder; the wasteland itself never draws them.
-  volcanic: { charred: 4, ashen: 2.2, cindersnag: 1.2, emberleaf: 0.8 },
+  volcanic: { ashen: 4, emberleaf: 2.2, cindersnag: 1.4, charred: 1.4 },
 };
 
 /**

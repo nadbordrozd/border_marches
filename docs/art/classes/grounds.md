@@ -25,8 +25,9 @@ Since bead bzc.138 every land ground's `<ground>.png` and
 `<ground>-swatch.png` are baked (see [the rollout](#rollout-bead-bzc138)):
 960 x 960, a 12-cell period, but the frosting (its icing take at 400 x 400,
 5 cells). `edge-mask.png` (1200 x 1200) is the border brush. The table and
-notes below record what each ground was before; the volcanic cracks
-overlay is unchanged.
+notes below record what each ground was before; the volcanic ground and its
+lava overlay `volcanic-cracks.png` (1280 x 1280) were redone in bead
+bzc.177 (see [Volcanic ground](#volcanic-ground-bead-bzc177)).
 
 | Ground | Files (public/assets/terrain/grounds/) | Period | Source |
 | --- | --- | --- | --- |
@@ -89,13 +90,9 @@ bubble slots per swamp cell (`MOTION.bubble`, `cellBubbleSlots` in
 little ring and pops, out of step, only where the ground shows; nothing
 shows when the terrain is still.
 
-The volcanic texture is two layers: the calm basalt base (take `base-b`) and
-an overlay of lava cracks (take `pixen-a`) drawn at its own period, so the
-two repeat together only every 30 cells. The overlay file is the whole take;
-the renderer keeps only its crack pixels at load (`crackOverlay` in
-`src/render/map/terrain-motion.ts`: lava and the cracks' own dark red edge,
-cracks of 8 px or more, 55% of them by a fixed hash, with a one-pixel dark
-rim) and gives each crack one of three glow groups, which pulse out of step.
+The volcanic texture of beads bzc.83 to bzc.176 was a calm basalt base (take
+`base-b`) under stamped lava cracks cut out of take `pixen-a` at load; the
+user found it weak and bead bzc.177 replaced both (below).
 
 - Frosting (bzc.115): pixflux 400 x 400, flat shading, no fragments,
   8 takes. "Smooth pale pink icing ... broad soft swirls and gentle spread
@@ -129,8 +126,12 @@ torus).
 Painterly but background (ART_DIRECTION, "Ground is background", bead
 bzc.138): fine 2-6 px detail in the ground's identity colour, luma spread
 about 5-16% (the snow and frosting at the low end), no single large
-feature; units, towns and sites read first. The volcanic cracks cover under
-1% of the ground; the rest is basalt so units and pieces stand out.
+feature; units, towns and sites read first. Judge a dark ground by its
+absolute contrast, not by the share of its mean: the old volcanic ground's
+7% was a luma deviation of 4 levels against the meadow's 12 and read as a
+flat carpet; the volcanic ground is now 21 levels (about 16 on the map at the
+intensity knob), and its lava gathers in fields that cover a small part of
+it, so most of it is still quiet dark rock.
 
 ## Recipe
 
@@ -430,3 +431,83 @@ game with `?regolith=1` and it is drawn in place of the badlands ground
 badlands ones). Making it a biome of its own is the user's call.
 PixelLab's regolith takes (3, rejected) were tile grids and cratered
 scenes.
+
+## Volcanic ground (bead bzc.177)
+
+The user found the volcanic terrain weak (2026-11-28) and pointed to the
+Heroes II tileset as fantastic (inspiration only: its tiles are never
+copied, sampled, committed or sent anywhere).
+
+**What was wrong.** The ground was one flat plum-grey (luma deviation 4
+levels, a third of the other grounds') with only darker hairlines: no lit
+side, no stones, nothing to read. Its cool hue was the mountains' and the
+wasteland's too, so all of it merged into one muddy field. The cracks were
+small cut-outs of one take, the same few shapes stamped evenly everywhere:
+they read as confetti sitting on the ground, not cracks in it, and competed
+with pickups. The mountains were cool lavender basalt with a few hairline
+embers and no focal point. The woods drew the wasteland's trees: a code bug
+(the canopy took the art family, so bead bzc.125's charred woods were never
+drawn) and black trunks on a black-plum ground were a scribble.
+
+**Candidates** (all baked and tried in the game):
+
+| Direction | Takes (set `grounds-lava`) | Verdict |
+| --- | --- | --- |
+| A big cobbles | `rubble-a` | pancake-sized stones: a single large feature per half cell |
+| B cracked crust plates | `plates-a` | a lovely connected glow, but a regular honeycomb that reads as paving |
+| C ropy flows | `ropes-a` | busy camouflage; the glow turns to speckle |
+| D broken scree | `scree-a` | reads as a cobbled street |
+| **A2 fine clinker with fissure fields** | `gravel-a`, `gravel-b`; fissure net from `plates-a` | picked: fine angular cinders in warm soil, lava only where it gathers |
+
+Rounds on A2: (1) two gravel takes, a warmer ramp and wobbled fissure lines;
+(2) lit and shaded stones (`relief`) and a calmer ramp (deviation 31 to 21
+levels); (3) a 1280 px overlay so the lava fields return every 16 cells, not
+every 12, smaller and more varied fields; the pulse's halo softened; (4)
+beside the reference again, the glow was too yellow and its webs too large
+and loud next to pickups: smaller fields, redder fire, a rare orange heart,
+more stray embers.
+
+**The look.** Small cool-grey cinders, each lit on its lower left with a
+shadow to the upper right, in warm umber soil; a sprinkle of dim embers;
+fields where a net of fissures glows (red at the rim, orange and yellow at
+the heart, lighting the rock beside it); here and there the same net lying
+cold and black. The ground stays dark and the glow local, so the lava lakes
+and streams of bead bzc.183 can sit beside it as the brighter thing.
+
+**The bake** (`art/bake/grounds.json`, `volcanic`), three new steps of
+`tools/art/ground-bake.mjs`:
+
+- `ramp`: each take's pixels, ranked by luma (after a 3 x 3 median), get six
+  flat colours in fixed shares, so the value structure is the recipe's.
+- `relief`: the stones (ramp colours from `from` up) get a lit lower-left
+  edge and cast a shadow to the upper right (the sun is south-west).
+- `glow`: writes the overlay. `network` is a take of cracked rock bombed on
+  its own torus (`period`), of which the darkest `share` is the fissure net,
+  read through a `wobble`; `heat` is a slow periodic field that says where
+  lava fills it (`share`, and the hot `core`); `dead` where it lies black;
+  `embers` the share of stray sparks.
+
+**At run time.** The overlay is drawn as baked (`glowOverlay` in
+`terrain-motion.ts` only groups its hot veins for the pulse; half-clear
+halo pixels are blended). On a lower ground beside the lava
+(`scorchAt` in `ground.ts`, `SCORCH`) a 16 px fringe is burnt brown in an
+ordered dither and strewn with crumbs of the cinder bed: the ragged brown
+edge of the Heroes II tiles, over the brush cut. The trodden patches are a
+warm brown.
+
+**Elsewhere.** Battle fields tile the texture without the glow, washed
+40% toward its mean (`BATTLE_CALM` in `render/battle/assets.ts`, as the
+badlands' is: the intensity knob does not cover battles); the volcanic
+field stands the map's dead trees and small basalt crags. The review switches
+`?groundReview=G0` and `G5` (old spill borders) draw no scorched fringe.
+
+**Cost.** 9 pixen calls (US$0.09) for the ground; the mountains are in
+[mountains.md](mountains.md#volcanic-mountains-bead-bzc177). Memory: the
+1280 px overlay is 6.5 MB as read pixels plus 1.6 MB of pulse groups.
+
+**Recipe notes.** Pixen draws what it is asked at the size it likes:
+"fine gravel and clinker ... countless tiny jagged pebbles ... only a few
+pixels across" gave the 8-15 px cinders; "small rough cinder stones" gave
+40 px cobbles; "dried crust broken into many small irregular slabs" a crack
+net that works as a fissure mask; "rippled dark mud with folded wrinkles"
+ropes. The takes' colours do not matter: the ramp replaces them.

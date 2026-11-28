@@ -650,7 +650,7 @@ export const GROUND_SOURCES: Readonly<Record<GroundTerrain, string>> = {
   steppe: "GOBLIN",
   badlands: "none: PixelLab grain and drawn cracks (bead bzc.178)",
   wasteland: "UNDEAD",
-  volcanic: "none: PixelLab set grounds-volcanic (bead bzc.83)",
+  volcanic: "none: PixelLab set grounds-lava (bead bzc.177)",
   snow: "none: PixelLab set grounds-snow (bead bzc.87)",
   sand: "none: PixelLab set grounds-sand (bead bzc.88)",
   frosting: "none: PixelLab set grounds-frosting (bead bzc.115)",
@@ -713,11 +713,12 @@ export const GROUND_SWATCHES: Readonly<
 ) as Record<GroundTerrain, GroundSwatchAsset>;
 
 /**
- * A ground's overlay (bead bzc.83): a second periodic image whose glowing
- * pixels the renderer lays over the ground texture at its own period, so
- * the two repeat together only every lcm of the periods. The volcanic
- * cracks: the hot lava pixels of studio take grounds-volcanic/pixen-a,
- * picked out (and thinned) at load by render/map/ground.ts crackOverlay.
+ * A ground's overlay (bead bzc.83): a second periodic image the renderer
+ * lays over the ground texture at its own period, so the two repeat
+ * together only every lcm of the periods. The volcanic lava (bead bzc.177):
+ * fields of glowing and dead fissures, baked by tools/art/ground-bake.mjs
+ * (art/bake/grounds.json, `glow`); its hot veins pulse
+ * (render/map/terrain-motion.ts glowOverlay).
  */
 export interface GroundOverlayAsset extends ImageAsset {
   readonly category: "ground-overlay";
@@ -730,8 +731,8 @@ export const GROUND_OVERLAYS: Readonly<
   volcanic: {
     key: "ground-volcanic-cracks",
     path: "assets/terrain/grounds/volcanic-cracks.png",
-    w: 480,
-    h: 480,
+    w: 1280,
+    h: 1280,
     category: "ground-overlay",
     terrain: "volcanic",
   },

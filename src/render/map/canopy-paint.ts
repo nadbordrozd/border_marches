@@ -44,12 +44,25 @@ const GROUND_DARK: Readonly<Record<string, readonly [number, number, number]>> =
     wasteland: [40, 36, 34],
   };
 
+/**
+ * The volcanic dead woods (bead bzc.177) stand on dark cinder: instead of
+ * being calmed toward a dark tone they are lifted, their greys warmed and
+ * brightened, so a wood reads as pale scorched trunks over the dark plain.
+ */
+const ASH_LIFT: Readonly<Record<string, number>> = {
+  ashen: 1.22,
+  emberleaf: 1.15,
+  cindersnag: 1.3,
+  charred: 1.45,
+};
+
 /** A toned copy of a tree image (key "tree-<terrain>-..."). */
 export function toneTree(
   image: CanvasImageSource,
   w: number,
   h: number,
   terrain: string,
+  species?: string,
 ): Surface {
   const surface = createSurface(w, h);
   const ctx = context2d(surface);
@@ -63,6 +76,15 @@ export function toneTree(
     const g = px[o + 1] ?? 0;
     const b = px[o + 2] ?? 0;
     const grey = 0.3 * r + 0.59 * g + 0.11 * b;
+    const lift = species === undefined ? undefined : ASH_LIFT[species];
+    if (lift !== undefined) {
+      // The outline stays; the bark and leaves brighten, warm side first.
+      if (grey < 30) continue;
+      px[o] = r * lift * 1.04;
+      px[o + 1] = g * lift;
+      px[o + 2] = b * lift * 0.96;
+      continue;
+    }
     if (grey < 40) continue; // the outline
     const tone = (c: number, d: number): number => {
       const flat = c + (grey - c) * TREE_TONE.desaturate;

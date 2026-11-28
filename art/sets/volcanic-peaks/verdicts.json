@@ -1,0 +1,342 @@
+{
+  "crater-massif-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "volcano with a jagged glowing rim and two lava streaks; the range's focal accent",
+    "at": "2026-11-28T22:24:54.979Z"
+  },
+  "crater-massif-a#1": {
+    "verdict": "REJECTED",
+    "notes": "a third glowing massif made the range a field of candles",
+    "at": "2026-11-28T22:43:42.087Z"
+  },
+  "crater-massif-a#2": {
+    "verdict": "ACCEPTED",
+    "notes": "tall glowing cone with one streak and a sharp neighbour",
+    "at": "2026-11-28T22:24:55.550Z"
+  },
+  "crater-massif-a#3": {
+    "verdict": "REJECTED",
+    "notes": "two flat wide lava bands to the foot: reads as orange paint",
+    "at": "2026-11-28T22:24:55.705Z"
+  },
+  "ridge-massif-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "warm basalt twin summits with thin ember veins",
+    "at": "2026-11-28T22:24:56.077Z"
+  },
+  "ridge-massif-a#1": {
+    "verdict": "ACCEPTED",
+    "notes": "long jagged ridge with one lightning lava vein",
+    "at": "2026-11-28T22:24:56.280Z"
+  },
+  "ridge-massif-a#2": {
+    "verdict": "ACCEPTED",
+    "notes": "craggy massif with long spurs and a few embers",
+    "at": "2026-11-28T22:24:56.575Z"
+  },
+  "ridge-massif-a#3": {
+    "verdict": "REJECTED",
+    "notes": "stacked ledges: terraces",
+    "at": "2026-11-28T22:24:57.036Z"
+  },
+  "great-crater-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "great volcano: glowing broken rim and streaks between two lower summits",
+    "at": "2026-11-28T22:24:57.522Z"
+  },
+  "great-caldera-a#0": {
+    "verdict": "REJECTED",
+    "notes": "drawn at half resolution (doubled pixels) and a flat lava foot",
+    "at": "2026-11-28T22:24:57.969Z"
+  },
+  "great-ridge-a#0": {
+    "verdict": "REJECTED",
+    "notes": "pinkish tan lit faces and a cool grey skirt: another palette beside the other volcanic rock",
+    "at": "2026-11-28T22:31:54.283Z"
+  },
+  "summit-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "cone with a small glowing crater and streaks",
+    "at": "2026-11-28T22:24:58.725Z"
+  },
+  "summit-a#1": {
+    "verdict": "ACCEPTED",
+    "notes": "twin horn with one glowing vein",
+    "at": "2026-11-28T22:24:59.049Z"
+  },
+  "summit-a#2": {
+    "verdict": "ACCEPTED",
+    "notes": "jagged spire mountain, cold",
+    "at": "2026-11-28T22:24:59.393Z"
+  },
+  "summit-a#3": {
+    "verdict": "ACCEPTED",
+    "notes": "ridged pointed peak, cold",
+    "at": "2026-11-28T22:24:59.930Z"
+  },
+  "peak-a#0": {
+    "verdict": "REJECTED",
+    "notes": "little crater cone repeats as candles",
+    "at": "2026-11-28T22:43:43.811Z"
+  },
+  "peak-a#1": {
+    "verdict": "ACCEPTED",
+    "notes": "sharp peak with a glowing crack",
+    "at": "2026-11-28T22:25:00.379Z"
+  },
+  "peak-a#2": {
+    "verdict": "ACCEPTED",
+    "notes": "twin crag with a glowing notch",
+    "at": "2026-11-28T22:25:00.778Z"
+  },
+  "peak-a#3": {
+    "verdict": "ACCEPTED",
+    "notes": "jagged crag with a few embers",
+    "at": "2026-11-28T22:25:01.103Z"
+  },
+  "peak-a#4": {
+    "verdict": "REJECTED",
+    "notes": "crater drum seen from above",
+    "at": "2026-11-28T22:25:01.451Z"
+  },
+  "peak-a#5": {
+    "verdict": "REJECTED",
+    "notes": "terraced column",
+    "at": "2026-11-28T22:25:01.647Z"
+  },
+  "peak-a#6": {
+    "verdict": "REJECTED",
+    "notes": "terraced cake",
+    "at": "2026-11-28T22:25:02.052Z"
+  },
+  "peak-a#7": {
+    "verdict": "REJECTED",
+    "notes": "split lava cone repeats as candles",
+    "at": "2026-11-28T22:43:45.145Z"
+  },
+  "peak-a#8": {
+    "verdict": "REJECTED",
+    "notes": "stairs cut into the side",
+    "at": "2026-11-28T22:25:02.548Z"
+  },
+  "foothill-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "small pointed crag",
+    "at": "2026-11-28T22:25:02.811Z"
+  },
+  "foothill-a#3": {
+    "verdict": "ACCEPTED",
+    "notes": "dark pointed rock",
+    "at": "2026-11-28T22:25:03.008Z"
+  },
+  "foothill-a#4": {
+    "verdict": "ACCEPTED",
+    "notes": "two-point crag",
+    "at": "2026-11-28T22:25:03.314Z"
+  },
+  "foothill-a#10": {
+    "verdict": "REJECTED",
+    "notes": "glowing little crater repeats along every range edge like candles",
+    "at": "2026-11-28T22:35:07.723Z"
+  },
+  "foothill-a#12": {
+    "verdict": "REJECTED",
+    "notes": "glowing foothills repeat along range edges",
+    "at": "2026-11-28T22:43:42.852Z"
+  },
+  "foothill-a#15": {
+    "verdict": "ACCEPTED",
+    "notes": "low jagged twin rocks",
+    "at": "2026-11-28T22:25:03.985Z"
+  },
+  "foothill-a#16": {
+    "verdict": "ACCEPTED",
+    "notes": "low three-point ridge",
+    "at": "2026-11-28T22:25:04.290Z"
+  },
+  "foothill-a#17": {
+    "verdict": "ACCEPTED",
+    "notes": "low sharp ridge",
+    "at": "2026-11-28T22:25:04.496Z"
+  },
+  "foothill-a#18": {
+    "verdict": "ACCEPTED",
+    "notes": "three small sharp points",
+    "at": "2026-11-28T22:25:04.752Z"
+  },
+  "foothill-a#19": {
+    "verdict": "ACCEPTED",
+    "notes": "low ridge of sharp rocks",
+    "at": "2026-11-28T22:25:05.114Z"
+  },
+  "foothill-a#1": {
+    "verdict": "REJECTED",
+    "notes": "stacked terraces",
+    "at": "2026-11-28T22:25:05.315Z"
+  },
+  "foothill-a#2": {
+    "verdict": "REJECTED",
+    "notes": "stacked terraces",
+    "at": "2026-11-28T22:25:05.609Z"
+  },
+  "foothill-a#5": {
+    "verdict": "REJECTED",
+    "notes": "tiny mound, unreadable",
+    "at": "2026-11-28T22:25:05.815Z"
+  },
+  "foothill-a#6": {
+    "verdict": "REJECTED",
+    "notes": "stacked terraces",
+    "at": "2026-11-28T22:25:05.986Z"
+  },
+  "foothill-a#7": {
+    "verdict": "REJECTED",
+    "notes": "stacked blocks",
+    "at": "2026-11-28T22:25:06.180Z"
+  },
+  "foothill-a#8": {
+    "verdict": "REJECTED",
+    "notes": "flat slab",
+    "at": "2026-11-28T22:25:06.457Z"
+  },
+  "foothill-a#9": {
+    "verdict": "REJECTED",
+    "notes": "flat slab",
+    "at": "2026-11-28T22:25:06.753Z"
+  },
+  "foothill-a#11": {
+    "verdict": "REJECTED",
+    "notes": "a glowing little volcano too many: foothills must stay quiet",
+    "at": "2026-11-28T22:25:07.026Z"
+  },
+  "foothill-a#13": {
+    "verdict": "REJECTED",
+    "notes": "glowing crater mound: too loud for a foothill",
+    "at": "2026-11-28T22:25:07.234Z"
+  },
+  "foothill-a#14": {
+    "verdict": "REJECTED",
+    "notes": "flat mound with a spot",
+    "at": "2026-11-28T22:25:07.488Z"
+  },
+  "foothill-a#20": {
+    "verdict": "REJECTED",
+    "notes": "loose boulders",
+    "at": "2026-11-28T22:25:07.646Z"
+  },
+  "foothill-a#21": {
+    "verdict": "REJECTED",
+    "notes": "loose boulders",
+    "at": "2026-11-28T22:25:07.857Z"
+  },
+  "foothill-a#22": {
+    "verdict": "REJECTED",
+    "notes": "two tiny points",
+    "at": "2026-11-28T22:25:08.092Z"
+  },
+  "foothill-a#23": {
+    "verdict": "REJECTED",
+    "notes": "round knobbly heap, reads as a bush",
+    "at": "2026-11-28T22:25:08.227Z"
+  },
+  "foothill-a#24": {
+    "verdict": "REJECTED",
+    "notes": "round knobbly heap, reads as a bush",
+    "at": "2026-11-28T22:25:08.369Z"
+  },
+  "great-caldera-b#0": {
+    "verdict": "ACCEPTED",
+    "notes": "broken horned caldera with a glowing notch and thin streaks over long dark ridges",
+    "at": "2026-11-28T22:28:02.261Z"
+  },
+  "cold-massif-b#0": {
+    "verdict": "ACCEPTED",
+    "notes": "cold jagged basalt massif",
+    "at": "2026-11-28T22:31:21.662Z"
+  },
+  "cold-massif-b#1": {
+    "verdict": "ACCEPTED",
+    "notes": "cold three-point massif",
+    "at": "2026-11-28T22:31:21.846Z"
+  },
+  "cold-massif-b#2": {
+    "verdict": "ACCEPTED",
+    "notes": "cold broken ridge",
+    "at": "2026-11-28T22:31:21.980Z"
+  },
+  "cold-massif-b#3": {
+    "verdict": "ACCEPTED",
+    "notes": "cold triple crag",
+    "at": "2026-11-28T22:31:22.168Z"
+  },
+  "cold-peak-b#0": {
+    "verdict": "ACCEPTED",
+    "notes": "cold sharp basalt peak",
+    "at": "2026-11-28T22:31:22.414Z"
+  },
+  "cold-peak-b#1": {
+    "verdict": "ACCEPTED",
+    "notes": "cold twin crag",
+    "at": "2026-11-28T22:31:22.567Z"
+  },
+  "cold-peak-b#2": {
+    "verdict": "ACCEPTED",
+    "notes": "cold leaning point",
+    "at": "2026-11-28T22:31:22.710Z"
+  },
+  "cold-peak-b#5": {
+    "verdict": "ACCEPTED",
+    "notes": "cold craggy pair",
+    "at": "2026-11-28T22:31:22.836Z"
+  },
+  "cold-peak-b#7": {
+    "verdict": "ACCEPTED",
+    "notes": "cold broad point",
+    "at": "2026-11-28T22:31:23.076Z"
+  },
+  "cold-peak-b#8": {
+    "verdict": "ACCEPTED",
+    "notes": "cold needle cluster",
+    "at": "2026-11-28T22:31:23.273Z"
+  },
+  "cold-peak-b#3": {
+    "verdict": "REJECTED",
+    "notes": "stacked blocks",
+    "at": "2026-11-28T22:31:23.586Z"
+  },
+  "cold-peak-b#4": {
+    "verdict": "REJECTED",
+    "notes": "notched like stairs",
+    "at": "2026-11-28T22:31:23.815Z"
+  },
+  "cold-peak-b#6": {
+    "verdict": "REJECTED",
+    "notes": "terraced drum",
+    "at": "2026-11-28T22:31:23.950Z"
+  },
+  "great-ridge-b#0": {
+    "verdict": "ACCEPTED",
+    "notes": "cold great ridge; its pale snow-like tips are repainted in the lit rock colour by recorded edits",
+    "at": "2026-11-28T22:31:35.874Z"
+  },
+  "cold-summit-b#0": {
+    "verdict": "ACCEPTED",
+    "notes": "cold pointed summit with a deep gully",
+    "at": "2026-11-28T22:37:54.429Z"
+  },
+  "cold-summit-b#1": {
+    "verdict": "ACCEPTED",
+    "notes": "cold twin horns",
+    "at": "2026-11-28T22:37:54.696Z"
+  },
+  "cold-summit-b#2": {
+    "verdict": "REJECTED",
+    "notes": "stairs cut into the shoulder: terraces",
+    "at": "2026-11-28T22:37:54.961Z"
+  },
+  "cold-summit-b#3": {
+    "verdict": "REJECTED",
+    "notes": "stepped blocks: terraces",
+    "at": "2026-11-28T22:37:55.289Z"
+  }
+}

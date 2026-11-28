@@ -86,18 +86,26 @@ const STUDIO: ReadonlyMap<string, StudioOutput> = new Map(
 );
 
 /**
- * The baked grounds (bead bzc.138): every land ground's texture and swatch
- * and the border brush, derived from studio masters by
- * tools/art/ground-bake.mjs as art/bake/grounds.json records.
+ * The baked grounds (bead bzc.138): every land ground's texture and swatch,
+ * the volcanic glow overlay (bead bzc.177) and the border brush, derived
+ * from studio masters by tools/art/ground-bake.mjs as art/bake/grounds.json
+ * records.
  */
 const BAKED: ReadonlySet<string> = (() => {
   const recipe = readJson<{
-    grounds: Record<string, { output: string; swatch: string }>;
+    grounds: Record<
+      string,
+      { output: string; swatch: string; glow?: { output: string } }
+    >;
     surfaces: Record<string, { output: string }>;
     edge: { output: string };
   }>(join(ROOT, "art/bake/grounds.json"));
   const paths = [
-    ...Object.values(recipe.grounds).flatMap((g) => [g.output, g.swatch]),
+    ...Object.values(recipe.grounds).flatMap((g) => [
+      g.output,
+      g.swatch,
+      ...(g.glow === undefined ? [] : [g.glow.output]),
+    ]),
     ...Object.values(recipe.surfaces).map((s) => s.output),
     recipe.edge.output,
   ];

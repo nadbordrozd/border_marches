@@ -56,7 +56,7 @@ import {
   roadSegments,
 } from "./road";
 import type { RoadSegment } from "./road";
-import type { CrackOverlay } from "./terrain-motion";
+import type { GlowOverlay } from "./terrain-motion";
 
 const CELL = CELL_PX;
 const TURN = (2 * Math.PI) / (CELL * 3);
@@ -169,9 +169,9 @@ export interface GroundSources {
   readonly textures: Readonly<Record<GroundTerrain, PixelImage>>;
   /**
    * Overlays laid over a ground's texture at their own period (bead
-   * bzc.83: the volcanic cracks, terrain-motion.ts crackOverlay).
+   * bzc.83: the volcanic lava, terrain-motion.ts glowOverlay).
    */
-  readonly overlays?: Readonly<Partial<Record<GroundTerrain, CrackOverlay>>>;
+  readonly overlays?: Readonly<Partial<Record<GroundTerrain, GlowOverlay>>>;
   /**
    * The brush that cuts the borders between grounds and frays the trodden
    * patches (bead bzc.138, {@link EdgeMask}). Without it the borders are the
@@ -409,6 +409,59 @@ export function groundRankAt(
   mask?: EdgeMask,
 ): number {
   return groundEdgeAt(atLeast, width, height, ranks, wx, wy, mask) & 15;
+}
+
+/**
+ * The scorched fringe round volcanic ground (bead bzc.177, after the ragged
+ * brown edges of Heroes II): out to `width` px past the lava field's cut,
+ * the ground under it is burnt toward `ash` in an ordered dither that thins
+ * with the distance, and near the cut whole crumbs of the cinder bed (blocks
+ * of `crumb` px of the volcanic texture) lie scattered on it.
+ */
+export const SCORCH = {
+  width: 16,
+  ash: [64, 42, 34],
+  mix: 0.55,
+  crumb: 4,
+} as const;
+
+const VOLCANIC_RANK = GROUND_RANK.indexOf("volcanic");
+
+export type ScorchKind = "none" | "ash" | "crumb";
+
+/**
+ * What the scorched fringe puts on world pixel (wx, wy) of a lower ground
+ * beside volcanic ground (the same cut as {@link groundEdgeAt}).
+ */
+export function scorchAt(
+  atLeast: readonly ArrayLike<number>[],
+  width: number,
+  height: number,
+  wx: number,
+  wy: number,
+  mask?: EdgeMask,
+): ScorchKind {
+  const values = atLeast[VOLCANIC_RANK];
+  if (values === undefined) return "none";
+  const px = wx + 0.5;
+  const py = wy + 0.5;
+  const field = cellField(values, width, height, px, py);
+  const out = -(
+    (field.f - borderLevel(px, py, VOLCANIC_RANK)) /
+      Math.max(1e-4, Math.sqrt(field.gx * field.gx + field.gy * field.gy)) +
+    EDGE.base +
+    EDGE.amp * edgeValue(mask, wx, wy, VOLCANIC_RANK)
+  );
+  if (out < 0 || out >= SCORCH.width) return "none";
+  const near = 1 - out / SCORCH.width;
+  const block = hash4(
+    Math.floor(wx / SCORCH.crumb),
+    Math.floor(wy / SCORCH.crumb),
+    0x5c,
+    0x0c,
+  );
+  if ((block % 1000) / 1000 < (near - 0.45) * 0.8) return "crumb";
+  return bayer(wx, wy) + 0.5 < near * 1.25 - 0.1 ? "ash" : "none";
 }
 
 /**
@@ -693,7 +746,7 @@ const PATCH: Readonly<
   badlands: { earth: [170, 120, 88], mix: 0.4 },
   wasteland: { earth: [134, 124, 114], mix: 0.4 },
   snow: { earth: [198, 202, 210], mix: 0.4 },
-  volcanic: { earth: [104, 94, 92], mix: 0.4 },
+  volcanic: { earth: [108, 90, 80], mix: 0.42 },
   sand: { earth: [206, 176, 124], mix: 0.4 },
   frosting: { earth: [228, 190, 176], mix: 0.4 },
   swamp: { earth: [108, 94, 66], mix: 0.5 },
@@ -1010,6 +1063,9 @@ export function paintGround(
       const ranks = layout.ranks[i] ?? [];
       const links = layout.roads[i] ?? [];
       patchList = review.patches ? (layout.patchCells[i] ?? []) : [];
+      // Not with the old spill borders of the review (G0, G5).
+      const scorching =
+        !review.spill && ranks.length > 1 && ranks.includes(VOLCANIC_RANK);
       const water = kind === WATER;
       const deep = layout.deep[i] === 1;
       const v = (layout.variant[i] ?? 0) % 2;
@@ -1113,11 +1169,20 @@ export function paintGround(
                 const img = over.image;
                 const s =
                   modulo(wy, img.height) * img.width + modulo(wx, img.width);
-                if ((img.data[s * 4 + 3] ?? 0) > 0) {
+                const alpha = img.data[s * 4 + 3] ?? 0;
+                if (alpha === 255) {
                   out[o] = img.data[s * 4] ?? 0;
                   out[o + 1] = img.data[s * 4 + 1] ?? 0;
                   out[o + 2] = img.data[s * 4 + 2] ?? 0;
                   if (hot !== undefined) hot[o >> 2] = over.hot[s] ?? 0;
+                  lit = false;
+                } else if (alpha > 0) {
+                  // The light the lava throws on the rock (bead bzc.177).
+                  for (let c = 0; c < 3; c += 1)
+                    out[o + c] =
+                      (out[o + c] ?? 0) +
+                      ((img.data[s * 4 + c] ?? 0) - (out[o + c] ?? 0)) *
+                        (alpha / 255);
                   lit = false;
                 }
               }
@@ -1126,6 +1191,22 @@ export function paintGround(
             if (rim !== RIM_NONE) {
               const r = RIM[ground];
               tint(o, rim === RIM_LINE ? r.line : r.band);
+            }
+            let scorch: ScorchKind = "none";
+            if (scorching && rank < VOLCANIC_RANK)
+              scorch = scorchAt(
+                layout.atLeast,
+                layout.width,
+                layout.height,
+                wx,
+                wy,
+                sources.edge,
+              );
+            if (scorch === "ash") blend(o, SCORCH.ash, SCORCH.mix);
+            else if (scorch === "crumb") {
+              const tex = textures[VOLCANIC_RANK];
+              if (tex !== undefined) sample(o, tex, wx, wy);
+              lit = false;
             }
             if (lit && review.drift > 0) {
               // The colour drift: three palettes with a dithered edge.

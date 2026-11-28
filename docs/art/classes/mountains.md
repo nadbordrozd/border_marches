@@ -67,7 +67,7 @@ Studio set `art/sets/peaks`, derived files in
 | Steppe | dry crags | jagged tan and brown rock peaks |
 | Badlands | buttes | red-orange flat-topped strata, mesas and hoodoos |
 | Wasteland | basalt | dark jagged spires with thin ember cracks |
-| Volcanic (bzc.140) | basalt | the wasteland's foothills, peaks and summits, and massifs of its own (`PEAK_FAMILY`, `PEAK_BORROW` in `src/assets/peaks.ts`) |
+| Volcanic (bzc.177) | warm dark basalt | every tier of its own (set `volcanic-peaks`), some summits with glowing craters and lava; see [Volcanic mountains](#volcanic-mountains-bead-bzc177) |
 | Snow (bzc.87) | alpine | blue-grey rock under snow caps and snowfields; set `winter-peaks` (10 foothills, 12 peaks, 7 summits; 6 calls) |
 | Frosting (bzc.115) | candy | strawberry gumdrop hills and rock-candy crags under poured royal icing (the snow caps' candy answer); set `candy-peaks` (24 foothills, 16 peaks, 7 summits; 7 calls, see [Pixel size](#pixel-size-bead-bzc179)) |
 | Swamp (bzc.126) | mossy peat | dark peat rock under thick olive moss, mossy hummocks and crags with roots; set `swamp-peaks` (see its verdicts) |
@@ -94,7 +94,7 @@ cropped to about 131-161 x 45-89.
 | Jungle | 3 | limestone towers under moss on a jungle-green foot |
 | Frosting (bzc.140) | 5 | one, two or three strawberry gumdrop summits under dripping icing on a wide pale pink frosting skirt that vanishes into the plain |
 | Swamp (bzc.140) | 6 | rounded and craggy peat summits under olive moss over long mud-coloured slopes |
-| Volcanic (bzc.140) | 4 | sharp basalt ridges, one broken cone, ember cracks, over dark cinder slopes |
+| Volcanic (bzc.177) | 9 | set `volcanic-peaks` (replaced the bzc.140 four): two glowing volcanoes, three ember-veined ridges, four cold ridges |
 
 The fifth tier, `great` (bead bzc.145), is the studio set
 `art/sets/great-massifs` (layer `class-great-massif`), files
@@ -121,7 +121,7 @@ by a few rows of `pad` plus the summit's own colours and outline.
 | Jungle | 2 | moss-capped limestone towers on a jungle-green foot |
 | Frosting | 2 | iced gumdrop summits on a pale pink skirt |
 | Swamp | 3 | mossy peat summits over mud slopes |
-| Volcanic | 2 | a broken cone and a basalt ridge over dark cinder |
+| Volcanic | 3 | bzc.177, set `volcanic-peaks`: a glowing cone, a broken horned caldera, a cold ridge |
 
 Rejected on sight for great massifs, besides the lists here: a round snow
 dome (reads as a moon), stacked round table rocks or banded domes (a cake),
@@ -301,6 +301,34 @@ tapered in the outputs.
 - Reviewed per recipe at native size and enlarged on light and dark, then in
   a whole-map poster (`npm run map:poster -- --seed N --size M --out file.png`)
   beside trees, units and buildings.
+
+## Volcanic mountains (bead bzc.177)
+
+The borrowed wasteland basalt was cool lavender-grey with a few hairline
+embers: on the volcanic plain it read flat and bland. The volcanic family now
+has every tier of its own (set `volcanic-peaks`, generate-image-v2 at native
+size, layers `style`, `light-south-west`, the tier's class): 8 foothills, 9
+peaks, 6 summits, 9 massifs and 3 great massifs, warm dark basalt `#4c3a38`
+(shadow `#2a1d1e`, lit `#80645a`) on dark cinder `#43312c`. The bzc.140
+volcanic massif outputs are retired (their masters stay).
+
+- **Focal points, not candles.** Only some sprites carry fire (2 of 9
+  massifs with craters and 3 with thin veins, 2
+  of 3 greats, 2 of 6 summits, 3 of 9 peaks, no foothill). A first mix with
+  glowing craters in a third of the small tiers read as a field of candles:
+  foothills and small peaks repeat along every edge.
+- **Toning** (`VOLCANIC_ROCK` in `peak-paint.ts`): the rock is pulled 34%
+  toward grey and 24% toward its line colour so it sits on the ground's
+  value; hot pixels keep all their colour.
+- **Edits.** Side skirts cut by the canvas are tapered (massifs 18 px,
+  greats 30 px); `great-ridge-b`'s pale tips, which read as snow, are
+  repainted in the lit rock.
+- **Rejected:** terraced or stepped forms (many takes), crater drums seen
+  from above, wide flat lava bands, a caldera drawn at half resolution
+  (`great-caldera-a`, flagged by `art/review/pixel-size.mjs`), and a ridge
+  with pink-tan lit faces.
+
+13 calls, US$1.23.
 
 ## Retired renderers
 

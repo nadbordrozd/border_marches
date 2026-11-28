@@ -5,6 +5,7 @@
  * ("terrain pieces: inner outlines softened", ART_DIRECTION.md): the lines
  * between overlapping peaks then sit back and a range reads as one mass.
  */
+import { isHot } from "./terrain-motion";
 import type { GroundTerrain } from "../../assets/manifest";
 import { context2d, createSurface } from "./assets";
 import type { Surface } from "./assets";
@@ -28,12 +29,19 @@ export const PEAK_DARKEN: Readonly<Record<GroundTerrain, number>> = {
   steppe: 0.06,
   badlands: 0.06,
   wasteland: 0.06,
-  volcanic: 0.06,
+  volcanic: 0.14,
   snow: 0.06,
   sand: 0.08,
   frosting: 0.12,
   swamp: 0.08,
 };
+
+/**
+ * The volcanic rock (bead bzc.177), every tier: pulled toward grey and the
+ * line colour so it is dark basalt of the cinder plain's tone, while its
+ * lava (`isHot`) keeps all its fire, the range's focal points.
+ */
+export const VOLCANIC_ROCK = { desaturate: 0.34, darken: 0.24 } as const;
 
 /** The outline colour of each family. */
 export const PEAK_LINE: Readonly<
@@ -44,7 +52,7 @@ export const PEAK_LINE: Readonly<
   steppe: [78, 58, 34],
   badlands: [84, 40, 24],
   wasteland: [34, 30, 38],
-  volcanic: [34, 30, 38],
+  volcanic: [34, 22, 24],
   snow: [44, 52, 66],
   sand: [92, 62, 32],
   frosting: [96, 34, 66],
@@ -146,8 +154,17 @@ export function toneRgba(
   const line = [0, 1, 2].map(
     (c) => (dark[c] ?? 0) + ((under[c] ?? 0) - (dark[c] ?? 0)) * soft,
   ) as [number, number, number];
-  const desaturate = massif ? MASSIF_TONE.desaturate : PEAK_TONE.desaturate;
-  const darken = massif ? 0 : PEAK_DARKEN[terrain];
+  const volcanic = terrain === "volcanic";
+  const desaturate = volcanic
+    ? VOLCANIC_ROCK.desaturate
+    : massif
+      ? MASSIF_TONE.desaturate
+      : PEAK_TONE.desaturate;
+  const darken = volcanic
+    ? VOLCANIC_ROCK.darken
+    : massif
+      ? 0
+      : PEAK_DARKEN[terrain];
   const lift = massif ? undefined : GROUND_LIFT[terrain];
   const hueGrey =
     lift === undefined
@@ -186,6 +203,7 @@ export function toneRgba(
       px[o + 2] = line[2];
       continue;
     }
+    if (volcanic && isHot(r, g, b)) continue;
     const tone = (c: number, d: number): number => {
       const flat = c + (grey - c) * desaturate;
       return flat + (d - flat) * darken;

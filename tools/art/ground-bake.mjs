@@ -19,6 +19,12 @@
 // dithered seam between regions. Everything is periodic in `period`, so the
 // texture tiles. The swatch is the texture's first cell.
 //
+// A ground with a `ramp` (bead bzc.177, the volcanic) is mapped to flat
+// colours by luma rank instead of `mean` and `spread`; `relief` then lights
+// its stones from the bottom left, and `glow` writes the lava overlay drawn
+// over it: a net of fissures (a take of cracked rock) that glows in slow
+// periodic heat fields, lies black in others, and a few embers.
+//
 // A ground may then draw `layers` over the bombed grain (bead bzc.178,
 // tools/art/ground-layers.mjs: cracked plates, ripples, stones, craters),
 // moved back to its mean colour.
@@ -133,6 +139,7 @@ function prepareTake(spec, ground) {
     for (let p = 0; p < n; p += 1)
       for (let c = 0; c < 3; c += 1) px[p * 3 + c] -= (local[p * 3 + c] - mean[c]) * flatten.amount;
   }
+  if (ground.ramp !== undefined) return { width: w, height: h, px: toRamp(px, w, h, ground.ramp) };
   const mean = [0, 0, 0];
   for (let p = 0; p < n; p += 1) for (let c = 0; c < 3; c += 1) mean[c] += px[p * 3 + c] / n;
   const ml = luma(...mean);
@@ -147,6 +154,50 @@ function prepareTake(spec, ground) {
   for (let p = 0; p < n; p += 1)
     for (let c = 0; c < 3; c += 1) px[p * 3 + c] = target[c] + (px[p * 3 + c] - mean[c]) * k;
   return { width: w, height: h, px };
+}
+
+/**
+ * A take mapped to a ramp of flat colours (bead bzc.177, the volcanic
+ * ground): its pixels ranked by luma (after `median` passes of a 3 x 3
+ * median, which drop single-pixel noise) and handed out darkest first, each
+ * colour taking its `share` of the take. So the value structure is the
+ * recipe's, whatever tones the take was painted in.
+ */
+function toRamp(px, w, h, ramp) {
+  const n = w * h;
+  let l = new Float64Array(n);
+  for (let p = 0; p < n; p += 1) l[p] = luma(px[p * 3], px[p * 3 + 1], px[p * 3 + 2]);
+  for (let pass = 0; pass < (ramp.median ?? 0); pass += 1) {
+    const next = new Float64Array(n);
+    const around = new Array(9);
+    for (let y = 0; y < h; y += 1)
+      for (let x = 0; x < w; x += 1) {
+        for (let k = 0; k < 9; k += 1) {
+          const xx = Math.min(w - 1, Math.max(0, x + (k % 3) - 1));
+          const yy = Math.min(h - 1, Math.max(0, y + Math.floor(k / 3) - 1));
+          around[k] = l[yy * w + xx];
+        }
+        around.sort((a, b) => a - b);
+        next[y * w + x] = around[4];
+      }
+    l = next;
+  }
+  const sorted = Float64Array.from(l).sort();
+  const total = ramp.colours.reduce((sum, [, share]) => sum + share, 0);
+  const tops = [];
+  let upTo = 0;
+  for (const [, share] of ramp.colours) {
+    upTo += share / total;
+    tops.push(sorted[Math.min(n - 1, Math.max(0, Math.round(upTo * n) - 1))]);
+  }
+  const colours = ramp.colours.map(([hex]) => parseHex(hex));
+  const out = new Float64Array(n * 3);
+  for (let p = 0; p < n; p += 1) {
+    let k = 0;
+    while (k < tops.length - 1 && l[p] > tops[k]) k += 1;
+    for (let c = 0; c < 3; c += 1) out[p * 3 + c] = colours[k][c];
+  }
+  return out;
 }
 
 function parseHex(hex) {
@@ -255,13 +306,180 @@ function bakeGround(name, ground) {
       clamped[o + 3] = 255;
     }
   out.data.set(clamped);
+  if (ground.relief !== undefined) lightStones(out, ground);
   // Drawn features over the bombed grain (bead bzc.178: ground-layers.mjs).
   if (ground.layers !== undefined)
     recentre(out.data, applyLayers(out.data, period, ground.layers, ground.salt), ground.mean);
   const files = [{ path: ground.output, raster: out, what: `${name} texture` }];
+  if (ground.glow !== undefined) files.push({ path: ground.glow.output, raster: bakeGlow(ground.glow), what: `${name} glow` });
   // A battle surface (bead bzc.160) has no swatch.
   if (ground.swatch !== undefined) files.push({ path: ground.swatch, raster: crop(out, 0, 0, 80, 80), what: `${name} swatch` });
   return files;
+}
+
+/**
+ * The sun on a ramp ground's stones (bead bzc.177; the light is at the
+ * bottom left, ART_DIRECTION "One light"): the stones are the pixels of the
+ * ramp colours from `from` up. A stone's lower left edge (the pixel down and
+ * left of it is not stone) takes colour `lit`; the ground up and right of a
+ * stone, `depth` px out, takes colour `shade`, its shadow. So every pebble
+ * of a flat-painted take gets a bright side and a cast shadow.
+ */
+function lightStones(texture, ground) {
+  const { relief, ramp } = ground;
+  const { width: w, height: h, data } = texture;
+  const colours = ramp.colours.map(([hex]) => parseHex(hex));
+  const level = new Uint8Array(w * h);
+  for (let p = 0; p < w * h; p += 1) {
+    const k = colours.findIndex((c) => c[0] === data[p * 4] && c[1] === data[p * 4 + 1] && c[2] === data[p * 4 + 2]);
+    level[p] = Math.max(0, k);
+  }
+  const stone = (x, y) => level[modulo(y, h) * w + modulo(x, w)] >= relief.from;
+  const set = (p, c) => {
+    data[p * 4] = c[0];
+    data[p * 4 + 1] = c[1];
+    data[p * 4 + 2] = c[2];
+  };
+  for (let y = 0; y < h; y += 1)
+    for (let x = 0; x < w; x += 1) {
+      const p = y * w + x;
+      if (stone(x, y)) {
+        if (!stone(x - 1, y + 1)) set(p, colours[relief.lit]);
+        continue;
+      }
+      for (let d = 1; d <= relief.depth; d += 1)
+        if (stone(x - d, y + d)) {
+          set(p, colours[relief.shade]);
+          break;
+        }
+    }
+}
+
+/**
+ * Where the lava may show: the darkest `share` of a take of cracked rock
+ * (`glow.network`, its gaps: a connected net of fissures) bombed onto a
+ * torus of `period` px. `wobble` reads the lines through a fine periodic
+ * warp, so the take's cells do not show as a regular honeycomb.
+ */
+function fissureNet(glow, period) {
+  const { network } = glow;
+  const two = { ramp: { colours: [["#000000", network.share], ["#ffffff", 1 - network.share]] } };
+  const images = network.takes.map((t) => prepareTake(t, two));
+  const bomb = torusBomber(images, { period, spacing: network.spacing, warp: 10, seam: 0, salt: glow.salt + 50 });
+  const lattice = Math.round(period / 32);
+  const wx = periodicNoise(period, lattice, glow.salt + 61);
+  const wy = periodicNoise(period, lattice, glow.salt + 62);
+  const mask = new Uint8Array(period * period);
+  for (let y = 0; y < period; y += 1)
+    for (let x = 0; x < period; x += 1) {
+      const { img, p } = bomb(
+        x + Math.round(network.wobble * (wx(x, y) * 2 - 1)),
+        y + Math.round(network.wobble * (wy(x, y) * 2 - 1)),
+      );
+      if (img.px[p * 3] === 0) mask[y * period + x] = 1;
+    }
+  return mask;
+}
+
+/**
+ * The glowing overlay of the volcanic ground (bead bzc.177): lava shows in a
+ * net of fissures ({@link fissureNet}) only where a slow periodic heat field
+ * is high, so the glow gathers in fields and most of the ground is cold
+ * rock. In a field's `core` share the fissures run orange, yellow where they
+ * are wide, and light the rock beside them (a hard-stepped halo); in the
+ * rest of its `share` they glow red, breaking up at the rim. Where a second
+ * field is high the net lies cold and black (`dead`), and a few dim embers
+ * are left. Transparent elsewhere. `glow.period` is the overlay's own, so
+ * its fields come back less often than the ground's pattern.
+ */
+function bakeGlow(glow) {
+  const { period } = glow;
+  const w = period;
+  const h = period;
+  const n = w * h;
+  const crevice = fissureNet(glow, period);
+  const at = (x, y) => modulo(y, h) * w + modulo(x, w);
+  const { heat, salt } = glow;
+  const cells = (spacing) => Math.max(1, Math.round(period / spacing));
+  const big = periodicNoise(period, cells(heat.spacing), salt + 1);
+  const mid = periodicNoise(period, cells(heat.spacing / 2.3), salt + 2);
+  const fine = periodicNoise(period, cells(heat.spacing / 7), salt + 3);
+  const field = new Float64Array(n);
+  for (let y = 0; y < h; y += 1)
+    for (let x = 0; x < w; x += 1) field[y * w + x] = big(x, y) + 0.55 * mid(x, y) + 0.22 * fine(x, y);
+  const sorted = Float64Array.from(field).sort();
+  const above = (share) => sorted[Math.min(n - 1, Math.max(0, Math.floor((1 - share) * n)))];
+  const rim = above(heat.share);
+  const core = above(heat.core);
+  const top = sorted[n - 1];
+  const colour = Object.fromEntries(Object.entries(glow.colours).map(([k, hex]) => [k, parseHex(hex)]));
+  const out = blank(w, h, [0, 0, 0, 0]);
+  const lit = new Uint8Array(n); // 1 red, 2 orange, 3 yellow
+  const set = (p, rgb, alpha = 255) => {
+    out.data[p * 4] = rgb[0];
+    out.data[p * 4 + 1] = rgb[1];
+    out.data[p * 4 + 2] = rgb[2];
+    out.data[p * 4 + 3] = alpha;
+  };
+  for (let y = 0; y < h; y += 1)
+    for (let x = 0; x < w; x += 1) {
+      const p = y * w + x;
+      if (crevice[p] === 0) continue;
+      const f = field[p];
+      const roll = unit(x, y, salt + 9);
+      const inner = crevice[at(x - 1, y)] + crevice[at(x + 1, y)] + crevice[at(x, y - 1)] + crevice[at(x, y + 1)];
+      if (f > core) {
+        const deep = (f - core) / Math.max(1e-9, top - core);
+        if (inner >= glow.yellowAt && deep > glow.yellowDeep) {
+          lit[p] = 3;
+          set(p, colour.yellow);
+        } else {
+          lit[p] = 2;
+          set(p, inner >= 2 ? colour.orange : colour.red);
+        }
+      } else if (f > rim) {
+        const t = (f - rim) / Math.max(1e-9, core - rim);
+        if (t < 0.4 && roll > t * 2) set(p, colour.ember);
+        else {
+          lit[p] = 1;
+          set(p, t > 0.7 ? colour.red : colour.ember);
+        }
+      }
+    }
+  // Dead fissures: where a second slow field is high and the lava's is not,
+  // the same net lies cold and black.
+  const old = periodicNoise(period, cells(glow.dead.spacing), salt + 4);
+  const older = periodicNoise(period, cells(glow.dead.spacing / 2.5), salt + 5);
+  const values = new Float64Array(n);
+  for (let y = 0; y < h; y += 1)
+    for (let x = 0; x < w; x += 1) values[y * w + x] = old(x, y) + 0.5 * older(x, y);
+  const order = Float64Array.from(values).sort();
+  const cut = order[Math.floor((1 - glow.dead.share) * (n - 1))];
+  for (let p = 0; p < n; p += 1)
+    if (crevice[p] === 1 && values[p] > cut && field[p] <= rim) set(p, colour.dead);
+  // Embers: a few dim sparks, a pixel or two, in the cold rock's crevices.
+  for (let y = 0; y < h; y += 1)
+    for (let x = 0; x < w; x += 1) {
+      const p = y * w + x;
+      if (crevice[p] === 0 || field[p] > rim || unit(x, y, salt + 11) >= glow.embers) continue;
+      set(p, unit(x, y, salt + 12) < 0.3 ? colour.red : colour.ember);
+      for (const q of [at(x + 1, y), at(x, y + 1)]) if (crevice[q] === 1) set(q, colour.ember);
+    }
+  // The light the hot crevices throw on the rock beside them.
+  const near = (x, y, r) => {
+    let best = 0;
+    for (let dy = -r; dy <= r; dy += 1)
+      for (let dx = -r; dx <= r; dx += 1) if (dx * dx + dy * dy <= r * r) best = Math.max(best, lit[at(x + dx, y + dy)]);
+    return best;
+  };
+  for (let y = 0; y < h; y += 1)
+    for (let x = 0; x < w; x += 1) {
+      const p = y * w + x;
+      if (crevice[p] === 1 || field[p] <= core) continue;
+      if (near(x, y, 1) >= 2) set(p, colour.halo, glow.halo[0]);
+      else if ((x + y) % 2 === 0 && near(x, y, 3) >= 2) set(p, colour.halo, glow.halo[1]);
+    }
+  return out;
 }
 
 function bakeEdge(edge) {

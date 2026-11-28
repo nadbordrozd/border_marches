@@ -1,0 +1,326 @@
+{
+  "rubble-a": {
+    "id": "rubble-a",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-0d0ff142-a91a-47bd-b8fa-9e55e5c9c05b",
+    "submittedAt": "2026-11-28T21:59:36.963Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "Subject: looking straight down at a deep bed of small rough cinder stones: only stones and grit, nothing else, filling the whole picture edge to edge. Many small lumpy grey rocks, each about the same small size, with a bright upper left face and a dark lower right shadow, packed in dark brown-black grit, a few smaller pebbles between them. Lit from the bottom left. Painterly 16-bit strategy-game map ground."
+        }
+      ],
+      "image_size": {
+        "width": 400,
+        "height": 400
+      },
+      "no_background": false,
+      "seed": 177101,
+      "outline": "lineless",
+      "detail": "highly detailed",
+      "view": "high top-down",
+      "description": "Subject: looking straight down at a deep bed of small rough cinder stones: only stones and grit, nothing else, filling the whole picture edge to edge. Many small lumpy grey rocks, each about the same small size, with a bright upper left face and a dark lower right shadow, packed in dark brown-black grit, a few smaller pebbles between them. Lit from the bottom left. Painterly 16-bit strategy-game map ground. Must not include: tiles, tile grid, bricks, paving, path, road, wall, object, character, animal, building, tree, big boulder, water, lava, frame, border, horizon, sky, perspective, text, circles, stripes, polka dots, repeating motif, mountain."
+    },
+    "at": "2026-11-28T21:59:36.969Z",
+    "usageUsd": 0.009703840891520182,
+    "candidates": [
+      {
+        "file": "rubble-a-0.png",
+        "sha256": "d2d2979b139a0b7f5044aa70b9a61cf7970be91d9fca62451104591f49010f70",
+        "width": 400,
+        "height": 400
+      }
+    ]
+  },
+  "rubble-b": {
+    "id": "rubble-b",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-7a6204ea-187c-4e6c-b2f7-c92603110701",
+    "submittedAt": "2026-11-28T22:00:19.336Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "Subject: looking straight down at a deep bed of small rough cinder stones: only stones and grit, nothing else, filling the whole picture edge to edge. Many small lumpy grey rocks, each about the same small size, with a bright upper left face and a dark lower right shadow, packed in dark brown-black grit, a few smaller pebbles between them. Lit from the bottom left. Painterly 16-bit strategy-game map ground."
+        }
+      ],
+      "image_size": {
+        "width": 400,
+        "height": 400
+      },
+      "no_background": false,
+      "seed": 177102,
+      "outline": "lineless",
+      "detail": "highly detailed",
+      "view": "high top-down",
+      "description": "Subject: looking straight down at a deep bed of small rough cinder stones: only stones and grit, nothing else, filling the whole picture edge to edge. Many small lumpy grey rocks, each about the same small size, with a bright upper left face and a dark lower right shadow, packed in dark brown-black grit, a few smaller pebbles between them. Lit from the bottom left. Painterly 16-bit strategy-game map ground. Must not include: tiles, tile grid, bricks, paving, path, road, wall, object, character, animal, building, tree, big boulder, water, lava, frame, border, horizon, sky, perspective, text, circles, stripes, polka dots, repeating motif, mountain."
+    },
+    "at": "2026-11-28T22:00:19.338Z",
+    "usageUsd": 0.009523712052239312,
+    "candidates": [
+      {
+        "file": "rubble-b-0.png",
+        "sha256": "dad9ed59494d47c28916a1a10398db531c766bafd8ebaa6e94f62bc1ffeb8e97",
+        "width": 400,
+        "height": 400
+      }
+    ]
+  },
+  "plates-a": {
+    "id": "plates-a",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-2d3a83e9-ec13-4cc1-b1ab-0d0d1319e739",
+    "submittedAt": "2026-11-28T22:01:09.633Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "Subject: looking straight down at an old dried crust broken into many small irregular slabs of different sizes: only cracked crust, nothing else, filling the whole picture edge to edge. Dark brown-grey slabs with bright bevelled edges on one side and deep black gaps between them, small loose chips in the gaps. Lit from the bottom left. Painterly 16-bit strategy-game map ground."
+        }
+      ],
+      "image_size": {
+        "width": 400,
+        "height": 400
+      },
+      "no_background": false,
+      "seed": 177201,
+      "outline": "lineless",
+      "detail": "highly detailed",
+      "view": "high top-down",
+      "description": "Subject: looking straight down at an old dried crust broken into many small irregular slabs of different sizes: only cracked crust, nothing else, filling the whole picture edge to edge. Dark brown-grey slabs with bright bevelled edges on one side and deep black gaps between them, small loose chips in the gaps. Lit from the bottom left. Painterly 16-bit strategy-game map ground. Must not include: tiles, tile grid, bricks, paving, path, road, wall, object, character, animal, building, tree, big boulder, water, lava, frame, border, horizon, sky, perspective, text, circles, stripes, polka dots, repeating motif, mountain."
+    },
+    "at": "2026-11-28T22:01:09.637Z",
+    "usageUsd": 0.010346874554951986,
+    "candidates": [
+      {
+        "file": "plates-a-0.png",
+        "sha256": "13bc5c69580398bcdc89d9b091c441dda20610be2a410f703bf6d9d84ccb8118",
+        "width": 400,
+        "height": 400
+      }
+    ]
+  },
+  "plates-b": {
+    "id": "plates-b",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-c097d6e0-0496-4230-90f0-8db7e7b61fee",
+    "submittedAt": "2026-11-28T22:01:52.262Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "Subject: looking straight down at an old dried crust broken into many small irregular slabs of different sizes: only cracked crust, nothing else, filling the whole picture edge to edge. Dark brown-grey slabs with bright bevelled edges on one side and deep black gaps between them, small loose chips in the gaps. Lit from the bottom left. Painterly 16-bit strategy-game map ground."
+        }
+      ],
+      "image_size": {
+        "width": 400,
+        "height": 400
+      },
+      "no_background": false,
+      "seed": 177202,
+      "outline": "lineless",
+      "detail": "highly detailed",
+      "view": "high top-down",
+      "description": "Subject: looking straight down at an old dried crust broken into many small irregular slabs of different sizes: only cracked crust, nothing else, filling the whole picture edge to edge. Dark brown-grey slabs with bright bevelled edges on one side and deep black gaps between them, small loose chips in the gaps. Lit from the bottom left. Painterly 16-bit strategy-game map ground. Must not include: tiles, tile grid, bricks, paving, path, road, wall, object, character, animal, building, tree, big boulder, water, lava, frame, border, horizon, sky, perspective, text, circles, stripes, polka dots, repeating motif, mountain."
+    },
+    "at": "2026-11-28T22:01:52.270Z",
+    "usageUsd": 0.009536171913146974,
+    "candidates": [
+      {
+        "file": "plates-b-0.png",
+        "sha256": "ddda2ea16feddd3112718067d129987644464c01aecbaab72ec212f84bc956ac",
+        "width": 400,
+        "height": 400
+      }
+    ]
+  },
+  "ropes-a": {
+    "id": "ropes-a",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-cb1c66e2-195f-4ed4-8e57-0ee41376aeb0",
+    "submittedAt": "2026-11-28T22:02:40.506Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "Subject: looking straight down at rippled dark mud with many soft folded wrinkles that curve and swirl: only wrinkled ground, nothing else, filling the whole picture edge to edge. Each wrinkle has a bright crest and a dark trough, the folds bending in different directions, a few tiny pebbles. Lit from the bottom left. Painterly 16-bit strategy-game map ground."
+        }
+      ],
+      "image_size": {
+        "width": 400,
+        "height": 400
+      },
+      "no_background": false,
+      "seed": 177301,
+      "outline": "lineless",
+      "detail": "highly detailed",
+      "view": "high top-down",
+      "description": "Subject: looking straight down at rippled dark mud with many soft folded wrinkles that curve and swirl: only wrinkled ground, nothing else, filling the whole picture edge to edge. Each wrinkle has a bright crest and a dark trough, the folds bending in different directions, a few tiny pebbles. Lit from the bottom left. Painterly 16-bit strategy-game map ground. Must not include: tiles, tile grid, bricks, paving, path, road, wall, object, character, animal, building, tree, big boulder, water, lava, frame, border, horizon, sky, perspective, text, circles, stripes, polka dots, repeating motif, mountain."
+    },
+    "at": "2026-11-28T22:02:40.508Z",
+    "usageUsd": 0.010038609796100193,
+    "candidates": [
+      {
+        "file": "ropes-a-0.png",
+        "sha256": "f307b27da8ea23a37c3c56561fff7de0b1e9afd157e8addf178bc22f28f9c8ed",
+        "width": 400,
+        "height": 400
+      }
+    ]
+  },
+  "ropes-b": {
+    "id": "ropes-b",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-7464ea18-ab1c-401c-81c3-c4170f0f8dec",
+    "submittedAt": "2026-11-28T22:03:22.096Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "Subject: looking straight down at rippled dark mud with many soft folded wrinkles that curve and swirl: only wrinkled ground, nothing else, filling the whole picture edge to edge. Each wrinkle has a bright crest and a dark trough, the folds bending in different directions, a few tiny pebbles. Lit from the bottom left. Painterly 16-bit strategy-game map ground."
+        }
+      ],
+      "image_size": {
+        "width": 400,
+        "height": 400
+      },
+      "no_background": false,
+      "seed": 177302,
+      "outline": "lineless",
+      "detail": "highly detailed",
+      "view": "high top-down",
+      "description": "Subject: looking straight down at rippled dark mud with many soft folded wrinkles that curve and swirl: only wrinkled ground, nothing else, filling the whole picture edge to edge. Each wrinkle has a bright crest and a dark trough, the folds bending in different directions, a few tiny pebbles. Lit from the bottom left. Painterly 16-bit strategy-game map ground. Must not include: tiles, tile grid, bricks, paving, path, road, wall, object, character, animal, building, tree, big boulder, water, lava, frame, border, horizon, sky, perspective, text, circles, stripes, polka dots, repeating motif, mountain."
+    },
+    "at": "2026-11-28T22:03:22.098Z",
+    "usageUsd": 0.009467727952533297,
+    "candidates": [
+      {
+        "file": "ropes-b-0.png",
+        "sha256": "1192956aa5ed3effcba198b82dfa9e9e18d0e0a4d7d6ffba551f24d3059b4d8a",
+        "width": 400,
+        "height": 400
+      }
+    ]
+  },
+  "gravel-a": {
+    "id": "gravel-a",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-835d1716-a7c4-44d1-ac32-1fe01a6b3515",
+    "submittedAt": "2026-11-28T22:04:45.600Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "Subject: looking straight down from high above at a wide field of fine gravel and clinker: only countless tiny jagged pebbles, nothing else, filling the whole picture edge to edge. Hundreds of very small angular stones only a few pixels across, of mixed shapes, each with a light speck on one side, lying close together on dark soil with dark gaps between them. Painterly 16-bit strategy-game map ground."
+        }
+      ],
+      "image_size": {
+        "width": 400,
+        "height": 400
+      },
+      "no_background": false,
+      "seed": 177401,
+      "outline": "lineless",
+      "detail": "highly detailed",
+      "view": "high top-down",
+      "description": "Subject: looking straight down from high above at a wide field of fine gravel and clinker: only countless tiny jagged pebbles, nothing else, filling the whole picture edge to edge. Hundreds of very small angular stones only a few pixels across, of mixed shapes, each with a light speck on one side, lying close together on dark soil with dark gaps between them. Painterly 16-bit strategy-game map ground. Must not include: tiles, tile grid, bricks, paving, path, road, wall, object, character, animal, building, tree, big boulder, water, lava, frame, border, horizon, sky, perspective, text, circles, stripes, polka dots, repeating motif, mountain."
+    },
+    "at": "2026-11-28T22:04:45.610Z",
+    "usageUsd": 0.0098553483221266,
+    "candidates": [
+      {
+        "file": "gravel-a-0.png",
+        "sha256": "ff1a45365f3eee6a2ab5212e626054c66b5fc37440194b504737e71690f5db42",
+        "width": 400,
+        "height": 400
+      }
+    ]
+  },
+  "gravel-b": {
+    "id": "gravel-b",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-6880f7fd-07ab-4408-80cc-36670a8e5fd2",
+    "submittedAt": "2026-11-28T22:05:30.582Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "Subject: looking straight down from high above at a wide field of fine gravel and clinker: only countless tiny jagged pebbles, nothing else, filling the whole picture edge to edge. Hundreds of very small angular stones only a few pixels across, of mixed shapes, each with a light speck on one side, lying close together on dark soil with dark gaps between them. Painterly 16-bit strategy-game map ground."
+        }
+      ],
+      "image_size": {
+        "width": 400,
+        "height": 400
+      },
+      "no_background": false,
+      "seed": 177402,
+      "outline": "lineless",
+      "detail": "highly detailed",
+      "view": "high top-down",
+      "description": "Subject: looking straight down from high above at a wide field of fine gravel and clinker: only countless tiny jagged pebbles, nothing else, filling the whole picture edge to edge. Hundreds of very small angular stones only a few pixels across, of mixed shapes, each with a light speck on one side, lying close together on dark soil with dark gaps between them. Painterly 16-bit strategy-game map ground. Must not include: tiles, tile grid, bricks, paving, path, road, wall, object, character, animal, building, tree, big boulder, water, lava, frame, border, horizon, sky, perspective, text, circles, stripes, polka dots, repeating motif, mountain."
+    },
+    "at": "2026-11-28T22:05:30.585Z",
+    "usageUsd": 0.00981162166595459,
+    "candidates": [
+      {
+        "file": "gravel-b-0.png",
+        "sha256": "3a4a6c1eabbfa2b5df804c918757b9c31121b19892af6a3b51dadfbfc307bf62",
+        "width": 400,
+        "height": 400
+      }
+    ]
+  },
+  "scree-a": {
+    "id": "scree-a",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-d81a6500-6ca7-41ce-bd81-5dc7d20b188e",
+    "submittedAt": "2026-11-28T22:06:31.898Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "Subject: looking straight down from high above at a wide field of broken scree: only many small sharp angular rock shards of different sizes, nothing else, filling the whole picture edge to edge, unevenly heaped with dark gaps between them. Each small shard has a bright upper left facet and a dark lower right side. Painterly 16-bit strategy-game map ground."
+        }
+      ],
+      "image_size": {
+        "width": 400,
+        "height": 400
+      },
+      "no_background": false,
+      "seed": 177501,
+      "outline": "lineless",
+      "detail": "highly detailed",
+      "view": "high top-down",
+      "description": "Subject: looking straight down from high above at a wide field of broken scree: only many small sharp angular rock shards of different sizes, nothing else, filling the whole picture edge to edge, unevenly heaped with dark gaps between them. Each small shard has a bright upper left facet and a dark lower right side. Painterly 16-bit strategy-game map ground. Must not include: tiles, tile grid, bricks, paving, path, road, wall, object, character, animal, building, tree, big boulder, water, lava, frame, border, horizon, sky, perspective, text, circles, stripes, polka dots, repeating motif, mountain."
+    },
+    "at": "2026-11-28T22:06:31.902Z",
+    "usageUsd": 0.011407771958245171,
+    "candidates": [
+      {
+        "file": "scree-a-0.png",
+        "sha256": "4cc178727ce699443a0e3fc8a136f813301efcd5b507735bfa1cbdfc7a6075fd",
+        "width": 400,
+        "height": 400
+      }
+    ]
+  }
+}
