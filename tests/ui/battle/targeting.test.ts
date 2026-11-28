@@ -59,9 +59,9 @@ function hordeField(): BattleState {
       {
         hero: { ...HERO, command: "heave-ho", commandC: 1 },
         stacks: [
-          unit("ogre", 2, at(4, 5)),
+          unit("ogre", 2, at(4, 5), { abilities: ["hurl"] }),
           unit("goblin", 30, at(2, 2)),
-          unit("bomb-chucker", 10, at(1, 8)),
+          unit("bomb-chucker", 10, at(1, 8), { abilities: ["bomb"] }),
         ],
       },
       {
@@ -141,7 +141,7 @@ describe("an activated ability that may walk first (Hurl)", () => {
   it("says when no target exists", () => {
     const far = giveTurn(
       battle(
-        { stacks: [unit("ogre", 1, at(0, 5))] },
+        { stacks: [unit("ogre", 1, at(0, 5), { abilities: ["hurl"] })] },
         { stacks: [unit("man-at-arms", 10, at(14, 5))] },
       ),
       "a0",

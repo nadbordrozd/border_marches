@@ -6,14 +6,15 @@
 import { describe, expect, it } from "vitest";
 import {
   actionError,
+  chooseAiAction,
   getStack,
   legalActions,
+  previewAttack,
 } from "../../../src/core/battle/index.ts";
-import type { BattleState } from "../../../src/core/battle/index.ts";
+import type { BattleState, Hex } from "../../../src/core/battle/index.ts";
 import {
   at,
   battle,
-  countTop,
   kinds,
   remains,
   strikes,
@@ -561,53 +562,273 @@ describe("The Horde's abilities", () => {
     expect(getStack(after, "a0").hex).toEqual(at(7, 5));
   });
 
-  it("Hurl refuses a stack over 40 HP per Ogre", () => {
-    const s = battle(
-      { stacks: [unit("ogre", 1, at(7, 5))] },
-      { stacks: [unit("orc-brute", 2, at(8, 5))] },
-    );
-    const ready = until(s, "a0");
-    expect(
-      actionError(ready, {
-        type: "ability",
+  it("Gang Up: +3 Attack per other native next to the target, at most +9", () => {
+    const pile = (friends: number): number => {
+      const beside = [at(9, 5), at(8, 4), at(8, 6), at(9, 4)];
+      const s = battle(
+        {
+          birthright: "gang-up",
+          stacks: [
+            unit("orc-warboss", 1, at(6, 5), { native: true }),
+            ...beside
+              .slice(0, friends)
+              .map((h) => unit("goblin", 5, h, { native: true })),
+            // A guest adds nothing.
+            unit("squire", 5, at(9, 6)),
+          ],
+        },
+        { stacks: [unit("orc-brute", 20, at(8, 5))] },
+      );
+      const p = previewAttack(until(s, "a0"), {
+        type: "attack",
         stackId: "a0",
-        ability: "hurl",
-        targets: [{ stack: "d0" }],
-      }),
-    ).toBe("limit 40 HP, the stack has 56");
+        targetId: "d0",
+        from: at(7, 5),
+      });
+      return (
+        p.strike?.breakdown.attackModifiers.find((m) => m.label === "Gang Up")
+          ?.amount ?? 0
+      );
+    };
+    expect([0, 1, 2, 3, 4].map(pile)).toEqual([0, 3, 6, 9, 9]);
   });
 
-  it("Bomb at a friendly Goblin: it flies 3 hexes toward the enemy, unhurt", () => {
+  it("Gang Up counts for shots and retaliations too", () => {
     const s = battle(
       {
-        birthright: "launched",
+        birthright: "gang-up",
         stacks: [
-          unit("goblin", 10, at(4, 5), { native: true }),
-          unit("bomb-chucker", 10, at(0, 0), { native: true }),
+          unit("bomb-chucker", 6, at(0, 0), { native: true }),
+          unit("goblin", 10, at(9, 5), { native: true }),
+          unit("ogre", 1, at(7, 5), { native: true }),
         ],
       },
-      { stacks: [unit("orc-brute", 5, at(14, 5))] },
+      { stacks: [unit("orc-brute", 20, at(8, 5))] },
     );
-    const ready = until(s, "a1");
-    const { state, events } = play(ready, {
-      type: "shootHex",
-      stackId: "a1",
-      at: at(4, 5),
+    const gang = (state: BattleState, kind: string): number[] =>
+      play(state, { type: "shoot", stackId: "a0", targetId: "d0" })
+        .events.flatMap((e) =>
+          e.type === "damage" && e.kind === kind
+            ? [e.breakdown.attackModifiers]
+            : [],
+        )
+        .map((m) => m.find((x) => x.label === "Gang Up")?.amount ?? 0);
+    expect(gang(until(s, "a0"), "shot")).toEqual([6]);
+    // The Brutes attack the Ogres; the Ogres' reply is ganged up on them.
+    const turn = until(s, "d0");
+    const hit = play(turn, {
+      type: "attack",
+      stackId: "d0",
+      targetId: "a2",
+      from: at(8, 5),
     });
-    expect(strikes(events)).toEqual([]);
-    expect(getStack(state, "a0").hex).toEqual(at(7, 5));
-    expect(countTop(state, "a0")).toEqual([10, 10]);
+    const back = hit.events.find(
+      (e) => e.type === "damage" && e.kind === "retaliation",
+    );
+    expect(
+      back?.type === "damage" &&
+        back.breakdown.attackModifiers.map((m) => [m.label, m.amount]),
+    ).toEqual([["Gang Up", 3]]);
   });
 
-  it("Fire Pots: the centre stack Burns 2 per Bomb Chucker", () => {
+  it("Dirty Fighting: no retaliation while another native is by the target", () => {
+    const fight = (friendNative: boolean, friendHex: Hex) => {
+      const s = battle(
+        {
+          birthright: "gang-up",
+          stacks: [
+            unit("goblin", 20, at(6, 5), { native: true }),
+            unit("goblin", 5, friendHex, { native: friendNative }),
+          ],
+        },
+        { stacks: [unit("orc-brute", 20, at(8, 5))] },
+      );
+      return strikes(
+        play(until(s, "a0"), {
+          type: "attack",
+          stackId: "a0",
+          targetId: "d0",
+          from: at(7, 5),
+        }).events,
+      ).map((x) => x[2]);
+    };
+    expect(fight(true, at(9, 5))).toEqual(["melee"]);
+    // A guest, or a friend not next to the target, does not help.
+    expect(fight(false, at(9, 5))).toEqual(["melee", "retaliation"]);
+    expect(fight(true, at(11, 5))).toEqual(["melee", "retaliation"]);
+  });
+
+  it("Dirty Fighting never works for the map's Goblins (no Gang Up)", () => {
+    const s = battle(
+      { stacks: [unit("squire", 20, at(8, 5))] },
+      {
+        stacks: [unit("goblin", 20, at(7, 5)), unit("goblin", 20, at(9, 5))],
+      },
+    );
+    const hit = play(until(s, "d0"), {
+      type: "attack",
+      stackId: "d0",
+      targetId: "a0",
+      from: at(7, 5),
+    });
+    expect(strikes(hit.events).map((x) => x[2])).toEqual([
+      "melee",
+      "retaliation",
+    ]);
+  });
+
+  it("the AI walks up beside the enemy its slower friend will strike", () => {
+    const choose = (mode: "full" | "fast", gang: boolean) => {
+      const s = battle(
+        {
+          ...(gang ? { birthright: "gang-up" } : {}),
+          stacks: [
+            unit("goblin", 20, at(5, 5), { native: true }),
+            unit("ogre", 4, at(4, 9), { native: true }),
+          ],
+        },
+        {
+          stacks: [
+            unit("orc-brute", 20, at(8, 2)),
+            unit("orc-brute", 20, at(8, 8)),
+          ],
+        },
+      );
+      expect(s.activeStackId).toBe("a0");
+      return chooseAiAction(s, { mode });
+    };
+    for (const mode of ["full", "fast"] as const) {
+      // Next to the Brutes the Ogres can reach, so the Ogres get +3.
+      expect(choose(mode, true)).toMatchObject({
+        type: "move",
+        to: at(7, 8),
+      });
+      expect(choose(mode, false)).not.toMatchObject({ to: at(7, 8) });
+    }
+  });
+
+  it("Sharp Sticks ignores half of the target's Defense", () => {
+    const s = battle(
+      { stacks: [unit("goblin", 20, at(6, 5), { extra: ["sharp-sticks"] })] },
+      { stacks: [unit("orc-brute", 20, at(8, 5))] },
+    );
+    const p = previewAttack(until(s, "a0"), {
+      type: "attack",
+      stackId: "a0",
+      targetId: "d0",
+      from: at(7, 5),
+    });
+    expect(p.strike?.breakdown.defense).toBe(3);
+    expect(p.strike?.breakdown.defenseModifiers).toContainEqual({
+      source: "sharp-sticks",
+      label: "Sharp Sticks",
+      amount: -3,
+    });
+  });
+
+  it("Splash Bomb hits the enemies by the target for half, never a friend", () => {
+    const s = battle(
+      {
+        stacks: [
+          unit("bomb-chucker", 10, at(0, 0)),
+          unit("goblin", 10, at(9, 5)),
+        ],
+      },
+      {
+        stacks: [
+          unit("orc-brute", 20, at(8, 5)),
+          unit("orc-brute", 20, at(8, 4)),
+          unit("orc-brute", 20, at(11, 5)),
+        ],
+      },
+    );
+    const { events } = play(until(s, "a0"), {
+      type: "shoot",
+      stackId: "a0",
+      targetId: "d0",
+    });
+    expect(strikes(events).map((x) => [x[1], x[2]])).toEqual([
+      ["d0", "shot"],
+      ["d1", "shot"],
+    ]);
+    const [full, half] = strikes(events);
+    expect(half?.[3]).toBe(Math.floor((full?.[3] ?? 0) / 2));
+    // The old shot at a hex is gone.
+    expect(
+      actionError(until(s, "a0"), {
+        type: "shootHex",
+        stackId: "a0",
+        at: at(9, 4),
+      }),
+    ).not.toBeNull();
+  });
+
+  it("Fire Pots: only the stack hit directly Burns, 2 per Bomb Chucker", () => {
     const s = battle(
       { stacks: [unit("bomb-chucker", 6, at(0, 0), { extra: ["fire-pots"] })] },
-      { stacks: [unit("orc-brute", 20, at(10, 5))] },
+      {
+        stacks: [
+          unit("orc-brute", 20, at(10, 5)),
+          unit("orc-brute", 20, at(10, 4)),
+        ],
+      },
     );
     const { state } = play(s, { type: "shoot", stackId: "a0", targetId: "d0" });
     expect(
       getStack(state, "d0").conditions.map((c) => [c.kind, c.size, c.clock]),
     ).toEqual([["burning", 12, 3]]);
+    expect(getStack(state, "d1").conditions).toEqual([]);
+  });
+
+  it("Smash: +50% in melee against a stack that has retaliated", () => {
+    const s = battle(
+      { stacks: [unit("ogre", 2, at(6, 5))] },
+      { stacks: [unit("orc-brute", 20, at(8, 5))] },
+    );
+    const attack = {
+      type: "attack" as const,
+      stackId: "a0",
+      targetId: "d0",
+      from: at(7, 5),
+    };
+    const fresh = until(s, "a0");
+    const smash = (state: BattleState) =>
+      previewAttack(state, attack).strike?.breakdown.abilityMultipliers.find(
+        (m) => m.label === "Smash",
+      )?.percent ?? 100;
+    expect(smash(fresh)).toBe(100);
+    expect(smash(patchStack(fresh, "d0", { retaliatedThisRound: true }))).toBe(
+      150,
+    );
+  });
+
+  it("Cleave hits every other enemy next to the Warboss for half", () => {
+    const s = battle(
+      {
+        stacks: [
+          unit("orc-warboss", 2, at(6, 5)),
+          unit("goblin", 14, at(5, 5)),
+        ],
+      },
+      {
+        stacks: [
+          unit("orc-brute", 20, at(7, 5)),
+          unit("orc-brute", 20, at(6, 4)),
+        ],
+      },
+    );
+    const { events } = play(until(s, "a0"), {
+      type: "attack",
+      stackId: "a0",
+      targetId: "d0",
+      from: at(6, 5),
+    });
+    // The goblins next to him are untouched; only the target retaliates.
+    expect(strikes(events).map((x) => [x[0], x[1], x[2]])).toEqual([
+      ["a0", "d0", "melee"],
+      ["a0", "d1", "special"],
+      ["d0", "a0", "retaliation"],
+    ]);
   });
 
   it("Thunderclap is an area effect: natives of the caster's side fly", () => {

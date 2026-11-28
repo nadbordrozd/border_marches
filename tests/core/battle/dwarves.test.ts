@@ -312,7 +312,7 @@ describe("Ram (Steam Tank)", () => {
   });
 });
 
-describe("Lob (Mortar)", () => {
+describe("Lob (cut; old saves)", () => {
   // The Mortars at (1, 5); enemy Tanks at T and east of it; a friendly
   // Gyrocopter west of T (it spots, and it is in the splash).
   const T = at(10, 5);
@@ -320,7 +320,7 @@ describe("Lob (Mortar)", () => {
     battle(
       {
         stacks: [
-          unit("mortar", 4, at(1, 5), { extra }),
+          unit("mortar", 4, at(1, 5), { abilities: ["lob", ...extra] }),
           unit("gyrocopter", 3, stepHex(T, W)),
         ],
       },
@@ -434,6 +434,143 @@ describe("Lob (Mortar)", () => {
     });
     const plain = toRound(play(until(lobBattle(), "a0"), lob).state, 2).state;
     expect(groundAt(plain, T)).toBeNull();
+  });
+});
+
+describe("Shellburst, Armour Piercing and Full Toolbox", () => {
+  const T = at(10, 5);
+  const field = (extra: string[] = []) =>
+    battle(
+      {
+        stacks: [
+          unit("mortar", 4, at(1, 5), { extra }),
+          unit("gyrocopter", 3, stepHex(T, W)),
+        ],
+      },
+      {
+        stacks: [
+          unit("steam-tank", 2, T),
+          unit("steam-tank", 1, stepHex(T, E)),
+        ],
+      },
+    );
+  const shoot: BattleAction = {
+    type: "shoot",
+    stackId: "a0",
+    targetId: "d0",
+  };
+
+  it("Shellburst: an ordinary shot at once, half on the enemies next to it", () => {
+    const ready = until(field(), "a0");
+    expect(
+      actionError(ready, { type: "shootHex", stackId: "a0", at: T }),
+    ).not.toBeNull();
+    const { state, events } = play(ready, shoot);
+    // The friendly Gyrocopter stands next to the target and is not hit.
+    expect(strikes(events).map((x) => [x[1], x[2]])).toEqual([
+      ["d0", "shot"],
+      ["d1", "shot"],
+    ]);
+    expect(pendingShells(state)).toEqual([]);
+    expect(getStack(state, "a0").shotsLeft).toBe(5);
+  });
+
+  it("the steamed blow bursts with the Steam on every stack it hits", () => {
+    const ready = until(steam(field(), "a0", 2), "a0");
+    const { state, events } = play(ready, shoot);
+    const steamed = events.flatMap((e) =>
+      e.type === "damage"
+        ? [e.breakdown.abilityMultipliers.map((m) => m.label)]
+        : [],
+    );
+    expect(steamed).toHaveLength(2);
+    for (const labels of steamed) expect(labels).toContain("Steam 2");
+    expect(steamOf(state, "a0")).toBe(null);
+  });
+
+  it("Armour Piercing ignores half of the Defense, on the splash too", () => {
+    const plain = play(until(field(), "a0"), shoot).events;
+    const sharp = play(until(field(["armour-piercing"]), "a0"), shoot).events;
+    const defense = (events: typeof plain): number[] =>
+      events.flatMap((e) => (e.type === "damage" ? [e.breakdown.defense] : []));
+    expect(defense(sharp)).toEqual(
+      defense(plain).map((d) => d - Math.floor(d / 2)),
+    );
+  });
+
+  it("Full Toolbox: Patch Up heals 8 HP per Tinker", () => {
+    const s = patchStack(
+      battle(
+        {
+          stacks: [
+            unit("tinker", 20, C, { extra: ["full-toolbox"] }),
+            unit("steam-tank", 3, stepHex(C, E), { topHp: 30 }),
+          ],
+        },
+        { stacks: [unit("orc-brute", 5, at(13, 5))] },
+      ),
+      "a1",
+      { count: 1, initialCount: 3 },
+    );
+    const { events } = play(until(s, "a0"), {
+      type: "ability",
+      stackId: "a0",
+      ability: "patch-up",
+      targets: [{ stack: "a1" }],
+    });
+    expect(events.find((e) => e.type === "heal")).toMatchObject({
+      amount: 160,
+    });
+  });
+});
+
+describe("FACTION_DWARVES 6.2: spot and burst", () => {
+  it("fly over, spot, rivet, then burst among them", () => {
+    const s = battle(
+      {
+        ...STOKE,
+        hero: { attack: 1, defense: 3 },
+        stacks: [
+          unit("gyrocopter", 8, at(5, 5), native),
+          unit("rivet-gunner", 15, at(0, 3), native),
+          unit("mortar", 4, at(0, 7), native),
+        ],
+      },
+      {
+        stacks: [
+          unit("bomb-chucker", 14, at(11, 5)),
+          unit("orc-brute", 10, at(10, 5)),
+        ],
+      },
+    );
+    const flown = play(s, {
+      type: "attack",
+      stackId: "a0",
+      targetId: "d0",
+      from: at(12, 5),
+    });
+    expect(strikes(flown.events)).toEqual([
+      ["a0", "d0", "melee", 52, 4],
+      ["d0", "a0", "retaliation", 13, 0],
+    ]);
+    const riveted = play(until(flown.state, "a1"), {
+      type: "shoot",
+      stackId: "a1",
+      targetId: "d0",
+    });
+    expect(strikes(riveted.events)).toEqual([["a1", "d0", "shot", 64, 5]]);
+    const burst = play(until(riveted.state, "a2"), {
+      type: "shoot",
+      stackId: "a2",
+      targetId: "d0",
+    });
+    // The Gyrocopters next to the target are friends: not hit.
+    expect(strikes(burst.events)).toEqual([
+      ["a2", "d0", "shot", 39, 3],
+      ["a2", "d1", "shot", 13, 0],
+    ]);
+    expect(getStack(burst.state, "d0").count).toBe(1);
+    expect(getStack(burst.state, "a0").count).toBe(8);
   });
 });
 
@@ -690,11 +827,15 @@ describe("The Great Boiler", () => {
 
 describe("Commands", () => {
   it("Ramming Speed: pushed in a line until it stops next to the enemy, then an unanswered Strike", () => {
-    // Doc 6.3: 16 guest Goblins five hexes from 14 Bomb Chuckers, C = 1.
+    // 16 Goblins five hexes from 14 Bomb Chuckers, C = 1.
     const s = battle(
       {
         hero: { attack: 1, defense: 3, command: "ramming-speed", commandC: 1 },
-        stacks: [unit("goblin", 16, at(2, 5)), unit("tinker", 5, at(2, 9))],
+        stacks: [
+          // The Great Flinger's Cannonball.
+          unit("goblin", 16, at(2, 5), { extra: ["cannonball"] }),
+          unit("tinker", 5, at(2, 9)),
+        ],
       },
       {
         stacks: [

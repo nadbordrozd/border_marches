@@ -124,7 +124,7 @@ describe("Long Shadow reaches faction abilities", () => {
 
   it("Hurl reaches a stack 2 hexes away", () => {
     const s = battle(
-      { stacks: [unit("ogre", 2, at(7, 5))] },
+      { stacks: [unit("ogre", 2, at(7, 5), { abilities: ["hurl"] })] },
       { stacks: [unit("goblin", 2, at(9, 5))] },
     );
     const act = {

@@ -177,7 +177,10 @@ describe("condition users (bzc.40)", () => {
 
   it("Ogres: Hurl never works on a Shielded stack", () => {
     const s = until(
-      battle({ stacks: [unit("ogre", 2, at(5, 5))] }, { stacks: [goblins()] }),
+      battle(
+        { stacks: [unit("ogre", 2, at(5, 5), { abilities: ["hurl"] })] },
+        { stacks: [goblins()] },
+      ),
       "a0",
     );
     const hurl: BattleAction = {

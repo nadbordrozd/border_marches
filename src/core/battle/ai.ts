@@ -40,21 +40,16 @@
  * - **Candy Kingdom** (bead bzc.116; docs/design/AI.md "Candy Kingdom"):
  *   a stack that cannot walk (Stuck) threatens only what stands next to
  *   it, and its Stuck is worth most on a shooter held beside an enemy; a
- *   Dragon's reach counts two Strikes (Afters), plus the round-end Strike
- *   still due on what stands next to it once its turn is over; a shooter
- *   within a puller's walk and pull range (Reel In, `aiPull`) is exposed,
- *   and one a Sticky stack reaches doubly so; a place on the timeline
- *   (Hastened, Delayed) is worth a round less on a stack that has acted;
- *   pulls walk into range first, and walks onto remains a stack feeds on
- *   (the Larder, `aiWalkOnto`) are always rehearsed.
+ *   shooter a Sticky stack reaches counts its exposure twice; a place on
+ *   the timeline (Hastened, Delayed) is worth a round less on a stack that
+ *   has acted; walks onto remains a stack feeds on (the Larder,
+ *   `aiWalkOnto`) are always rehearsed.
  * - **Deepforge** (bead bzc.134; docs/design/AI.md "Deepforge"): Steam is
  *   worth the share `steam` of what it adds to its bearer's best Strike,
  *   plus, for a stack whose steamed blow pushes (Ram, `aiSteamPush`), the
  *   retaliation it spares, so natives Stoke while nothing is in reach and
- *   strike when it pays; shells in the air (Lob, `aiShell`) count on the
- *   stacks on and around their hexes, in full for one whose turn is over
- *   and by half for one still to act (it may step off), friend or foe;
- *   spotters (`aiSpotPercent`) multiply their side's shots by position
+ *   strike when it pays; spotters (`aiSpotPercent`) multiply their side's
+ *   shots by position
  *   (the rates leave them out); a stack that shoots point-blank (Turret)
  *   shoots with an enemy next to it and is not silenced by one.
  * - **Tuning.** The weights ({@link DEFAULT_AI_WEIGHTS}) were set with the
@@ -106,7 +101,6 @@ import {
   manaCost,
   touchedStacks,
 } from "./magic.ts";
-import { pendingShells } from "./factions/dwarves.ts";
 import { DECK_GUN_EFFECT } from "./naval-field.ts";
 import {
   ability,
@@ -669,6 +663,9 @@ class Context {
     let damage = bd.damage;
     for (const m of bd.abilityMultipliers)
       if (spotPercentOf(m.source) > 0) damage /= m.percent / 100;
+    for (const m of bd.attackModifiers)
+      if (hasAbility(m.source) && ability(m.source).aiPileOn !== undefined)
+        damage /= pileFactor(m.amount);
     const r = damage / Math.max(1, a.count);
     row.set(key, r);
     if (memoKeyAB !== null) this.memo?.rates.set(memoKeyAB, r);
@@ -678,6 +675,31 @@ class Context {
 
 // ---------------------------------------------------------------------------
 // Evaluation
+
+/** About what `attack` more Attack does to a Strike (5% a point). */
+function pileFactor(attack: number): number {
+  return 1 + attack / 20;
+}
+
+/**
+ * The multiplier of striker `s`'s pile-on bonus (Gang Up) against a target
+ * standing on `bHex`, from the friends standing next to that hex.
+ */
+function pileOn(s: Striker, bHex: Hex): number {
+  const pile = s.traits.pile;
+  if (pile === null) return 1;
+  let n = 0;
+  for (const x of s.board)
+    if (
+      x.id !== s.a.id &&
+      x.side === s.a.side &&
+      isAlive(x) &&
+      isAdjacent(x.hex, bHex) &&
+      pile.counts(x, s.a)
+    )
+      n++;
+  return pileFactor(Math.min(pile.max, n * pile.per));
+}
 
 /** Spotter percents by ability id (0: not a spotter, or not an ability). */
 const spotPercents = new Map<string, number>();
@@ -863,7 +885,7 @@ function threat(
     const enemyNear = alive.some(
       (e) => e.side !== side && isAdjacent(e.hex, a.hex),
     );
-    const s = striker(a, a.hex, enemyNear, spots);
+    const s = striker(a, a.hex, enemyNear, alive, spots);
     let best = 0;
     for (const b of alive) {
       if (b.side === side) continue;
@@ -871,33 +893,8 @@ function threat(
       if (v > best) best = v;
     }
     total += best;
-    if (aftersPending(state, a)) {
-      // The round-end turn still to come strikes what stands next to it.
-      let extra = 0;
-      for (const b of alive) {
-        if (b.side === side || !isAdjacent(b.hex, a.hex)) continue;
-        extra = Math.max(extra, strikeOnly(ctx, state, s, b, 1));
-      }
-      total += extra;
-    }
   }
   return total;
-}
-
-/**
- * `a` still takes its round-end turn this round (Afters, FACTION_CANDY 5)
- * after its own turn is over: one more Strike, without a walk, on a stack
- * next to it.
- */
-function aftersPending(state: BattleState, a: BattleStack): boolean {
-  return (
-    traitsOf(a.creature).afters &&
-    a.extraTurnRound !== state.round &&
-    a.aftersRound !== state.round &&
-    !bears(a, "hold") &&
-    !bears(a, "cannotAct") &&
-    hasActed(state, a)
-  );
 }
 
 /** A stack that could strike next turn, from `hex`. */
@@ -921,6 +918,8 @@ interface Striker {
    * shots there are multiplied; Spotter), or null.
    */
   readonly spots: SpotMap | null;
+  /** The stacks as they stand, for a bonus counted by the target (Gang Up). */
+  readonly board: readonly BattleStack[];
 }
 
 /** Hex index -> the best spotter percent on that hex (Spotter). */
@@ -932,21 +931,17 @@ interface Traits {
   readonly teleport: boolean;
   /** It is a Swimmer: it walks through the sea (NAVAL.md 3.1). */
   readonly swims: boolean;
-  /** It takes a round-end turn (Afters): a second Strike on what it reaches. */
-  readonly afters: boolean;
   /** Its melee Strikes leave a "cannot walk" condition (Sticky). */
   readonly sticks: boolean;
-  /** Pull abilities (Reel In): reach and HP limit against a target. */
-  readonly pulls: readonly NonNullable<AbilityDef["aiPull"]>[];
   /** Friendly shots at a stack next to it are x this percent (0: none). */
   readonly spot: number;
   /** Its melee Strike that spends Steam denies the retaliation (Ram). */
   readonly steamPush: boolean;
-  /** Its shot is a shell landing next round (Lob): the splash percent. */
-  readonly shellSplash: number | null;
   /** Its melee attacks, its shots strike twice. */
   readonly twiceMelee: boolean;
   readonly twiceShot: boolean;
+  /** Attack per friend next to its target (Gang Up), or null. */
+  readonly pile: NonNullable<AbilityDef["aiPileOn"]> | null;
 }
 
 /** Memoised traits by creature record (records are never mutated). */
@@ -956,24 +951,19 @@ function traitsOf(creature: BattleCreatureStats): Traits {
   const hit = traitsCache.get(creature);
   if (hit !== undefined) return hit;
   const defs = creature.abilities.map((x) => ability(x));
-  const pulls: NonNullable<AbilityDef["aiPull"]>[] = [];
-  for (const d of defs) if (d.aiPull) pulls.push(d.aiPull);
   const t: Traits = {
     teleport: defs.some((d) => d.teleportWalk === true),
     swims: defs.some((d) => d.swimmer === true),
-    afters: defs.some((d) => d.roundEndTurn === true),
     sticks: defs.some(
       (d) =>
         d.aiMeleeMakes !== undefined &&
         conditionKind(d.aiMeleeMakes).cannotWalk === true,
     ),
-    pulls,
     spot: Math.max(0, ...defs.map((d) => d.aiSpotPercent ?? 0)),
     steamPush: defs.some((d) => d.aiSteamPush === true),
-    shellSplash:
-      defs.find((d) => d.aiShell !== undefined)?.aiShell?.splashPercent ?? null,
     twiceMelee: strikesTwice(creature, "melee"),
     twiceShot: strikesTwice(creature, "shot"),
+    pile: defs.find((d) => d.aiPileOn !== undefined)?.aiPileOn ?? null,
   };
   traitsCache.set(creature, t);
   return t;
@@ -1000,7 +990,7 @@ function areaValue(
       if (!hexes.some((h) => sameAt(e, h))) continue;
       v +=
         ((def.aiAreaPercent ?? 100) / 100) *
-        strikeOnly(ctx, state, s, e, 1, e.hex);
+        strikeOnly(ctx, state, s, e, e.hex);
     }
   }
   return v;
@@ -1045,6 +1035,7 @@ function striker(
   a: BattleStack,
   hex: Hex,
   enemyNear: boolean,
+  board: readonly BattleStack[],
   spots: SpotMap | null = null,
 ): Striker {
   // A stack that shoots point-blank (Turret) shoots with an enemy next to
@@ -1066,6 +1057,7 @@ function striker(
     stuck: stuckRounds(a),
     traits,
     spots,
+    board,
   };
 }
 
@@ -1080,31 +1072,6 @@ function liveShooter(b: BattleStack): boolean {
  */
 function silenceable(b: BattleStack): boolean {
   return liveShooter(b) && !shootsPointBlank(b.creature);
-}
-
-/**
- * What striker `s` is worth against shooter `b` on `bHex` by pulling it
- * out of shooting (Reel In) instead of striking: the shooter's exposure,
- * when `b` is within the striker's walk plus the pull's range and under
- * its HP limit; else 0.
- */
-function pullValue(
-  ctx: Context,
-  s: Striker,
-  b: BattleStack,
-  bHex: Hex,
-): number {
-  if (s.traits.pulls.length === 0 || !silenceable(b)) return 0;
-  const d = hexDistance(s.hex, bHex);
-  if (d <= 1) return 0;
-  const walk = s.stuck > 0 ? 0 : s.speed;
-  const hp = totalHp({ count: b.count, hp: b.creature.hp, topHp: b.topHp });
-  for (const pull of s.traits.pulls) {
-    const lim = pull(s.a, b);
-    if (d <= lim.range + walk && hp <= lim.hp)
-      return ctx.w.shooterExposure * stackValue(b);
-  }
-  return 0;
 }
 
 /**
@@ -1127,17 +1094,13 @@ function strikeValue(
     // farther target waits until it can walk again.
     const reach = s.stuck > 0 ? 1 : s.reach;
     if (d > reach) {
-      const pv = pullValue(ctx, s, b, bHex);
-      if (far <= 0 || d === 255) return pv;
+      if (far <= 0 || d === 255) return 0;
       const turns = s.stuck + Math.max(0, d - s.reach) / s.speed;
       const factor = far ** Math.min(6, turns);
-      return Math.max(
-        pv,
-        factor * strikeOnly(ctx, state, s, b, undefined, bHex),
-      );
+      return factor * strikeOnly(ctx, state, s, b, bHex);
     }
   }
-  let v = strikeOnly(ctx, state, s, b, undefined, bHex);
+  let v = strikeOnly(ctx, state, s, b, bHex);
   // A shooter reached in melee loses its shots too, and one that cannot
   // walk clear of its striker (Sticky) loses them twice over; not one that
   // shoots point-blank (Turret).
@@ -1148,20 +1111,17 @@ function strikeValue(
 
 /**
  * The damage value of striker `s` striking `b` standing on `bHex` (no
- * reach or exposure terms); a melee stack with a round-end turn (Afters)
- * strikes twice, and a shot at a stack its side's spotter stands next to
- * is multiplied (Spotter).
+ * reach or exposure terms); a shot at a stack its side's spotter stands
+ * next to is multiplied (Spotter).
  */
 function strikeOnly(
   ctx: Context,
   state: BattleState,
   s: Striker,
   b: BattleStack,
-  strikes = s.traits.afters && !s.shooter ? 2 : 1,
   bHex: Hex = b.hex,
 ): number {
   let dmg = ctx.rate(state, s.a, b, s.shooter) * s.a.count;
-  if (strikes !== 1) dmg *= strikes;
   // Strikes twice (a shooter needs a shot for each).
   if (s.shooter ? s.traits.twiceShot && s.a.shotsLeft > 1 : s.traits.twiceMelee)
     dmg *= 2;
@@ -1169,6 +1129,7 @@ function strikeOnly(
     const p = s.spots.get(hexIndex(bHex));
     if (p !== undefined) dmg *= p / 100;
   }
+  dmg *= pileOn(s, bHex);
   if (b.defending) dmg *= 0.8;
   const hp = totalHp({
     count: b.count,
@@ -1214,9 +1175,6 @@ function evaluate(ctx: Context, state: BattleState): number {
   }
   const alive = state.stacks.filter(isAlive);
   let v = staticValue(ctx, state, alive);
-  const shells = liveShells(state, alive);
-  for (const s of alive)
-    v += shellsOn(ctx, state, shells, s, s.hex, shellPresence(state, s));
   const them = enemySide(me);
   const { fear, own } = threatWeights(ctx, state);
   v -= fear * threat(ctx, state, them, alive, 0);
@@ -1258,88 +1216,6 @@ function steamWorth(
     if (gain > best) best = gain;
   }
   return ctx.w.steam * best;
-}
-
-// ---------------------------------------------------------------------------
-// Shells in the air (Lob, FACTION_DWARVES 5 and 12)
-
-/**
- * The share of a stack still to act this round counted as standing where
- * it stands when a shell lands at the next round's start: it may step
- * off the marked hex.
- */
-const SHELL_STAY = 0.5;
-
-/** A shell in the air whose shooter lives (a dead shooter's is a dud). */
-interface LiveShell {
-  readonly m: BattleStack;
-  readonly hex: Hex;
-  /** Percent of the shell's Strike on the stacks next to its hex. */
-  readonly splash: number;
-  /** The shooter's side's spotters (Spotter, read when it lands). */
-  readonly spots: SpotMap | null;
-}
-
-function liveShells(
-  state: BattleState,
-  alive: readonly BattleStack[],
-  moved: { readonly id: string; readonly hex: Hex } | null = null,
-): LiveShell[] {
-  if (state.scheduled.length === 0) return [];
-  const out: LiveShell[] = [];
-  for (const sh of pendingShells(state)) {
-    const m = alive.find((x) => x.id === sh.stackId);
-    if (m === undefined) continue;
-    out.push({
-      m,
-      hex: sh.hex,
-      splash: traitsOf(m.creature).shellSplash ?? 0,
-      spots: spotMap(alive, m.side, moved),
-    });
-  }
-  return out;
-}
-
-/**
- * The share of `s` counted where it stands when the shells land: in full
- * for a stack whose turn this round is over and one that cannot walk;
- * `SHELL_STAY` for one still to act, the active stack included (a
- * rehearsed walk ends its turn, so the stack then counts in full where it
- * went).
- */
-function shellPresence(state: BattleState, s: BattleStack): number {
-  if (hasActed(state, s)) return 1;
-  if (bears(s, "cannotWalk") || bears(s, "hold") || bears(s, "cannotAct"))
-    return 1;
-  return SHELL_STAY;
-}
-
-/**
- * What the shells in the air do to `s` standing on `hex`, for `ctx.me`
- * (positive when an enemy is hit): the shooter's shot Strike on the hex,
- * the splash next to it, friend or foe, times `presence`.
- */
-function shellsOn(
-  ctx: Context,
-  state: BattleState,
-  shells: readonly LiveShell[],
-  s: BattleStack,
-  hex: Hex,
-  presence: number,
-): number {
-  let v = 0;
-  for (const sh of shells) {
-    const d = hexDistance(hex, sh.hex);
-    if (d > 1) continue;
-    let dmg = ctx.rate(state, sh.m, s, true) * sh.m.count;
-    if (d === 1) dmg *= sh.splash / 100;
-    const p = sh.spots?.get(hexIndex(hex));
-    if (p !== undefined) dmg *= p / 100;
-    if (s.defending) dmg *= 0.8;
-    const hp = totalHp({ count: s.count, hp: s.creature.hp, topHp: s.topHp });
-    v += Math.min(dmg, hp) * aiValuePerHp(s.creature) * presence;
-  }
-  return s.owner === ctx.me ? -v : v;
 }
 
 // ---------------------------------------------------------------------------
@@ -1512,14 +1388,19 @@ function placedEstimator(
     return d;
   };
   // A spotter's hex changes what its side's shots are worth (Spotter):
-  // with a spotting mover, the own shooters' strikes and the shells are
-  // recomputed per hex.
+  // with a spotting mover, the own shooters' strikes are recomputed per
+  // hex. So are the strikes of friends whose bonus counts
+  // the stacks next to their target (Gang Up), when the mover is one.
   const moverSpots = traitsOf(m.creature).spot > 0;
+  const moverPiles = traitsOf(m.creature).pile !== null;
+  const boardAt = (hex: Hex): readonly BattleStack[] =>
+    moverPiles ? alive.map((x) => (x.id === m.id ? { ...x, hex } : x)) : alive;
   const mySpots = spotMap(alive, me);
   const theirSpots = spotMap(alive, them);
   const spotsAt = (hex: Hex): SpotMap | null =>
     moverSpots ? spotMap(alive, me, { id: m.id, hex }) : mySpots;
-  const ownShooters: BattleStack[] = [];
+  // Own stacks whose best strike depends on where the mover stands.
+  const ownMoving: BattleStack[] = [];
   const bestStrike = (s: Striker): number => {
     let best = 0;
     for (const b of alive) {
@@ -1534,17 +1415,11 @@ function placedEstimator(
   for (const a of alive) {
     if (a.side !== me || a.id === m.id || bears(a, "cannotAct")) continue;
     const near = alive.some((e) => e.side !== me && isAdjacent(e.hex, a.hex));
-    const s = striker(a, a.hex, near, mySpots);
-    if (moverSpots && s.shooter) ownShooters.push(a);
+    const s = striker(a, a.hex, near, alive, mySpots);
+    const moves =
+      (moverSpots && s.shooter) || (moverPiles && s.traits.pile !== null);
+    if (moves) ownMoving.push(a);
     else ownFixed += bestStrike(s);
-    if (aftersPending(state, a)) {
-      let extra = 0;
-      for (const b of alive) {
-        if (b.side === me || !isAdjacent(b.hex, a.hex)) continue;
-        extra = Math.max(extra, strikeOnly(ctx, state, s, b, 1));
-      }
-      ownFixed += extra;
-    }
   }
   const targets = alive.filter((b) => b.side !== me);
   // Enemy side: each stack's best strike at stacks other than the mover,
@@ -1556,18 +1431,14 @@ function placedEstimator(
     readonly melee: Striker;
     readonly bestShoot: number;
     readonly bestMelee: number;
-    /** Its Afters strike is still due this round. */
-    readonly afters: boolean;
-    /** That strike's best value on stacks other than the mover. */
-    readonly aftersExcl: number;
   }[] = [];
   for (const e of alive) {
     if (e.side !== them || bears(e, "cannotAct")) continue;
     const nearExcl = alive.some(
       (x) => x.side !== them && x.id !== m.id && isAdjacent(x.hex, e.hex),
     );
-    const shoot = striker(e, e.hex, nearExcl, theirSpots);
-    const melee = striker(e, e.hex, true, theirSpots);
+    const shoot = striker(e, e.hex, nearExcl, alive, theirSpots);
+    const melee = striker(e, e.hex, true, alive, theirSpots);
     let bestShoot = 0;
     let bestMelee = 0;
     for (const b of alive) {
@@ -1580,15 +1451,6 @@ function placedEstimator(
           : strikeValue(ctx, state, melee, b, b.hex, 0);
       if (vm > bestMelee) bestMelee = vm;
     }
-    const afters = aftersPending(state, e);
-    let aftersExcl = 0;
-    if (afters) {
-      for (const b of alive) {
-        if (b.side === them || b.id === m.id || !isAdjacent(b.hex, e.hex))
-          continue;
-        aftersExcl = Math.max(aftersExcl, strikeOnly(ctx, state, melee, b, 1));
-      }
-    }
     enemies.push({
       hex: e.hex,
       nearExcl,
@@ -1596,39 +1458,8 @@ function placedEstimator(
       melee,
       bestShoot,
       bestMelee,
-      afters,
-      aftersExcl,
     });
   }
-  // Shells in the air: the other stacks' share is fixed unless the mover
-  // spots for them.
-  const shells = liveShells(state, alive);
-  let shellsFixed = 0;
-  if (shells.length > 0 && !moverSpots)
-    for (const s of alive)
-      if (s.id !== m.id)
-        shellsFixed += shellsOn(
-          ctx,
-          state,
-          shells,
-          s,
-          s.hex,
-          shellPresence(state, s),
-        );
-  const shellsAt = (hex: Hex): number => {
-    if (shells.length === 0) return 0;
-    const presence = shellPresence(state, m);
-    if (!moverSpots)
-      return shellsFixed + shellsOn(ctx, state, shells, m, hex, presence);
-    const moved = liveShells(state, alive, { id: m.id, hex });
-    let v = 0;
-    for (const s of alive)
-      v +=
-        s.id === m.id
-          ? shellsOn(ctx, state, moved, m, hex, presence)
-          : shellsOn(ctx, state, moved, s, s.hex, shellPresence(state, s));
-    return v;
-  };
   return (hex) => {
     let enemyThreat = 0;
     for (const e of enemies) {
@@ -1637,20 +1468,17 @@ function placedEstimator(
       const best = near ? e.bestMelee : e.bestShoot;
       const v = strikeValue(ctx, state, near ? e.melee : e.shoot, m, hex, 0);
       enemyThreat += v > best ? v : best;
-      if (e.afters) {
-        const on = adjacent ? strikeOnly(ctx, state, e.melee, m, 1) : 0;
-        enemyThreat += on > e.aftersExcl ? on : e.aftersExcl;
-      }
     }
     let mine = ownFixed;
     const spots = spotsAt(hex);
-    for (const a of ownShooters) {
+    const board = boardAt(hex);
+    for (const a of ownMoving) {
       const near = alive.some((e) => e.side !== me && isAdjacent(e.hex, a.hex));
-      mine += bestStrike(striker(a, a.hex, near, spots));
+      mine += bestStrike(striker(a, a.hex, near, board, spots));
     }
     if (moverActs) {
       const near = targets.some((e) => isAdjacent(e.hex, hex));
-      const s = striker(m, hex, near, spots);
+      const s = striker(m, hex, near, board, spots);
       let best = 0;
       for (const b of targets) {
         const v = strikeValue(ctx, state, s, b, b.hex, ctx.w.far);
@@ -1659,7 +1487,7 @@ function placedEstimator(
       mine += best;
     }
     const pinned = pins.length === 0 ? 0 : pinDelta(hex);
-    return base + pinned + shellsAt(hex) - fear * enemyThreat + own * mine;
+    return base + pinned - fear * enemyThreat + own * mine;
   };
 }
 
@@ -1744,44 +1572,6 @@ function castTargets(
   return all.filter((targets, i) => keep.has(i) || worth(targets) < 0);
 }
 
-/**
- * Walk-first hexes for a pull (Reel In) at a target out of range from where
- * the stack stands: the reachable hex in range (not next to the target)
- * with the shortest walk, and the one farthest from the target (the
- * longest pull, toward the stack's own lines). Empty when the target is in
- * range already or out of the pull's HP limit.
- */
-function pullHexes(
-  self: BattleStack,
-  target: BattleStack,
-  pull: NonNullable<AbilityDef["aiPull"]>,
-  reach: ReadonlyMap<number, number>,
-): Hex[] {
-  const lim = pull(self, target);
-  const hp = totalHp({
-    count: target.count,
-    hp: target.creature.hp,
-    topHp: target.topHp,
-  });
-  if (hp > lim.hp || hexDistance(self.hex, target.hex) <= lim.range) return [];
-  let near: { h: Hex; walk: number } | null = null;
-  let long: { h: Hex; walk: number; d: number } | null = null;
-  for (const [i, walk] of reach) {
-    if (walk === 0) continue;
-    const h = hexFromIndex(i);
-    const d = hexDistance(h, target.hex);
-    if (d <= 1 || d > lim.range) continue;
-    if (near === null || walk < near.walk) near = { h, walk };
-    if (long === null || d > long.d || (d === long.d && walk < long.walk))
-      long = { h, walk, d };
-  }
-  const out: Hex[] = [];
-  if (near !== null) out.push(near.h);
-  if (long !== null && (near === null || !sameAt({ hex: near.h }, long.h)))
-    out.push(long.h);
-  return out;
-}
-
 /** Activated abilities, creature casts and area shots of the active stack. */
 function extraActions(state: BattleState, self: BattleStack): BattleAction[] {
   const out: BattleAction[] = [];
@@ -1806,14 +1596,6 @@ function extraActions(state: BattleState, self: BattleStack): BattleAction[] {
       const target = state.stacks.find((x) => x.id === t.stack);
       if (!target) continue;
       reach ??= reachableHexes(state, self.id);
-      if (ab.aiPull) {
-        // A pull walks into range, not next to the target.
-        for (const n of pullHexes(self, target, ab.aiPull, reach)) {
-          const a: BattleAction = { ...base, from: n };
-          if (actionError(state, a) === null) out.push(a);
-        }
-        continue;
-      }
       for (const n of neighbors(target.hex)) {
         const d = reach.get(hexIndex(n));
         if (d === undefined || d === 0) continue;
@@ -1936,13 +1718,10 @@ function scoreStackOptions(ctx: Context, state: BattleState): Scored[] {
     // estimate; the targets (and shots) by that plus the strike's own
     // damage value; the best few rehearsed.
     const est = (estimate ??= placedValue(state));
-    const shells = traitsOf(self.creature).shellSplash !== null;
     const gain = (target: string, from: Hex, shot: boolean): number => {
       const b = state.stacks.find((x) => x.id === target);
       if (b === undefined) return 0;
-      // A shell lands on the target's hex next round (Lob).
-      if (shot && shells) return shellAim(ctx, state, self, b.hex);
-      const s = striker(self, from, !shot);
+      const s = striker(self, from, !shot, state.stacks);
       return (
         strikeValue(ctx, state, s, b, b.hex, 0) +
         areaValue(ctx, state, s, b, shot)
@@ -2008,10 +1787,7 @@ function scoreStackOptions(ctx: Context, state: BattleState): Scored[] {
       areaShots.push({
         a: action,
         i: areaShots.length,
-        v:
-          traitsOf(self.creature).shellSplash === null
-            ? around(state, self.side, action.at)
-            : shellAim(ctx, state, self, action.at),
+        v: around(state, self.side, action.at),
       });
       continue;
     }
@@ -2046,29 +1822,6 @@ function scoreStackOptions(ctx: Context, state: BattleState): Scored[] {
     }
   }
   return out;
-}
-
-/**
- * A shell lobbed by `self` on `at` (Lob), as the evaluation will count it
- * once in the air: fast mode ranks the shooter's hexes by it.
- */
-function shellAim(
-  ctx: Context,
-  state: BattleState,
-  self: BattleStack,
-  at: Hex,
-): number {
-  const alive = state.stacks.filter(isAlive);
-  const shell: LiveShell = {
-    m: self,
-    hex: at,
-    splash: traitsOf(self.creature).shellSplash ?? 0,
-    spots: spotMap(alive, self.side),
-  };
-  let v = 0;
-  for (const s of alive)
-    v += shellsOn(ctx, state, [shell], s, s.hex, shellPresence(state, s));
-  return v;
 }
 
 /**

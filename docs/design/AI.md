@@ -1247,14 +1247,14 @@ tools/sim/match.ts --size M --players 3 --seeds 11,12,13 --days 84
 ## Candy Kingdom (bead bzc.116)
 
 Both AIs play the Candy Kingdom ([FACTION_CANDY.md](FACTION_CANDY.md)
-section 12) and play against it. The changes are data-driven: three
-battle AI hints on abilities (`aiPull`, `aiMeleeMakes`, `aiWalkOnto` in
+section 12) and play against it. The changes are data-driven: two battle
+AI hints on abilities (`aiMeleeMakes`, `aiWalkOnto` in
 `src/core/battle/registry.ts`) and the rules' own flags (`cannotWalk`,
-`roundEndTurn`, `timelineClass`), so no other faction's choices change
-unless it meets a Candy army or a Stuck stack. Tests on hand-built
-states: `tests/core/battle/ai-candy.test.ts` and
-`tests/core/ai/candy-ai.test.ts`. No simulation was run; the balance
-bead (FACTION_CANDY 14, bead 8) measures the Kingdom with the sims.
+`timelineClass`), so no other faction's choices change unless it meets a
+Candy army or a Stuck stack. Tests on hand-built states:
+`tests/core/battle/ai-candy.test.ts` and `tests/core/ai/candy-ai.test.ts`.
+No simulation was run. The Reel In and Afters hints were removed with those
+abilities (bead bzc.189).
 
 ### Battle AI
 
@@ -1264,32 +1264,21 @@ bead (FACTION_CANDY 14, bead 8) measures the Kingdom with the sims.
 - **Stuck in the evaluation** (per round left, times the bearer's value
   and the tempo weight): 0.6 on a shooter held beside an enemy (it can
   neither shoot nor walk clear), 0.3 on a melee stack with nothing next
-  to it, 0.1 on one in contact, 0.05 on a shooter in the clear. So the
-  Sugarplums Wind a held shooter's Stuck up, and a hero Passes On or
-  Winds down a Stuck that keeps its stack from the fight (the Echo of a
-  Hush or Accord page keeps the passed Stuck a round longer).
+  to it, 0.1 on one in contact, 0.05 on a shooter in the clear. So a hero
+  Passes On or Winds down a Stuck that keeps its stack from the fight (the
+  Echo of a Hush or Accord page keeps the passed Stuck a round longer).
 - **Sticky reach.** A shooter that a Sticky stack can reach counts its
   exposure (`shooterExposure`) twice.
-- **Reel In.** A shooter within a puller's walk plus pull range and
-  under its HP limit counts its exposure in the puller's threat, so an
-  enemy shooter keeps out of the Wranglers' reach where it can. The
-  Wranglers pull enemies, and own stacks only when the pull does what
-  their walk could not (Stuck, turn over, or a rule that answers being
-  pulled, like guest Goblins' Cannonball). Out of range, they walk first
-  to the reachable hex in range with the shortest walk and to the one
-  farthest from the target (the longest pull).
-- **Afters.** A Dragon's melee reach counts two Strikes; once its turn of
-  the round is over, the round-end Strike still due counts on the best
-  stack next to it, so the Wranglers pull an own Dragon into contact and
-  an enemy keeps clear of one before its Afters.
-- **Sugar Rush and Late Bell.** Hastened and Delayed (the timeline
-  kinds) are worth a round less on a stack that has had its turn this
-  round, so Sugar Rush goes to the heavy stack still to act.
+- **Late Bell.** Delayed (a timeline kind) is worth a round less on a
+  stack that has had its turn this round.
 - **The Larder.** Walks onto sweets are always rehearsed for a stack
   with the Larder (the placed estimate cannot see the meal).
-- Sitting Ducks, Chewy, Crack! and Come In, Dear needed no change: the
-  rehearsal sees the x150% shot, the halved first blow, the Command's
-  Strikes and the pull and Stuck.
+- Run, Run, Lasso, Crystal Breath, Flies, Sitting Ducks, Chewy, Crack! and
+  Come In, Dear need nothing more: the rehearsal sees the walk home, the
+  missing reply, the breath, the x150% shot, the halved first blow, the
+  Command's Strikes and the pull and Stuck. Fast mode ranks a raider's
+  attack hexes by where it ends (its own hex) and adds the stacks the
+  breath would hit.
 
 ### Adventure AI
 
@@ -1310,16 +1299,14 @@ bead (FACTION_CANDY 14, bead 8) measures the Kingdom with the sims.
 ## Deepforge (bead bzc.134)
 
 Both AIs play the Deepforge ([FACTION_DWARVES.md](FACTION_DWARVES.md)
-section 12) and play against it. The changes are data-driven: three
-battle AI hints on abilities (`aiShell` on Lob, `aiSpotPercent` on
-Spotter, `aiSteamPush` on Ram, in `src/core/battle/registry.ts`), the
-rules' own `pointBlank` flag (Turret), the Steam condition and the
-shells in the air (`pendingShells`). No other faction's choices change
-unless it meets a stack bearing Steam, a shell in the air, a spotter or a
-Turret. Tests on hand-built states: `tests/core/battle/ai-dwarves.test.ts`
-and `tests/core/ai/dwarves-ai.test.ts`; each new term was checked by
-undoing it and seeing its tests fail. No simulation was run; the balance
-bead (FACTION_DWARVES 14, bead 8) measures the Deepforge with the sims.
+section 12) and play against it. The changes are data-driven: two battle
+AI hints on abilities (`aiSpotPercent` on Spotter, `aiSteamPush` on Ram, in
+`src/core/battle/registry.ts`), the rules' own `pointBlank` flag (Turret)
+and the Steam condition. No other faction's choices change unless it meets
+a stack bearing Steam, a spotter or a Turret. Tests on hand-built states:
+`tests/core/battle/ai-dwarves.test.ts` and
+`tests/core/ai/dwarves-ai.test.ts`. No simulation was run. The hint for
+Lob's delayed shells was removed with it (bead bzc.189).
 
 ### Battle AI
 
@@ -1336,25 +1323,17 @@ bead (FACTION_DWARVES 14, bead 8) measures the Deepforge with the sims.
   Steam 3 and then walks; Gunners with a target shoot; Steam Tanks beside
   20 Brutes Stoke rather than trade blows, and with Steam 2 ram them (x
   200%, no retaliation, doc 6.1).
-- **Shells in the air** (Lob). Every board counts each pending shell whose
-  Mortars live: their shot Strike on the stack on the hex and the splash
-  percent on the stacks next to it, friend or foe, at the Mortars' rate,
-  Spotter by position. A stack whose turn this round is over, or that
-  cannot walk, counts in full; one still to act (the active stack
-  included) counts half (`SHELL_STAY`), since it may step off. So the
-  Mortars lob at stacks that have acted and keep their own stacks out of
-  the splash; a stack still to act walks off a marked hex, or attacks from
-  a hex outside its splash, when that costs less than the shell; a dud
-  counts nothing. Fast mode ranks the Mortars' shots and hexes by that
-  shell value instead of the stacks' raw value round the hex.
+- **Shellburst.** Nothing special: shots are rehearsed with the splash, and
+  fast mode adds the enemies next to a target when it ranks shots.
 - **Spotter.** Strike rates leave a spotter's multiplier out (it is read
   from the breakdown and divided away), and the threat map applies it by
   where the stacks stand on the board being judged: a shot at a stack
   next to a friendly spotter is x its percent. Before, the multiplier was
   baked into the rate of the first board a decision asked about, so a
   Gyrocopter's flight never changed the Gunners' worth. The fast estimate
-  recomputes the own shooters and the shells per hex for a spotting mover.
-  Rotors needed nothing new (Mist's teleport walk).
+  recomputes the own shooters per hex for a spotting mover. Dividing the
+  multiplier out can be a point or two off by rounding. Rotors needed
+  nothing new (Mist's teleport walk).
 - **Turret.** A stack that shoots point-blank stays a shooter in the threat
   map with an enemy next to it, and reaching it in melee no longer counts
   as silencing it (`silenceable`): enemies stop parking next to Ironclads
@@ -1379,6 +1358,21 @@ bead (FACTION_DWARVES 14, bead 8) measures the Deepforge with the sims.
 - Recruiting with ore, hiring, hero skills and the guild need nothing new:
   recruits pay ore from what is not kept back for a building being saved
   for, and the Artificer leans to magic.
+
+## Gang Up (bead bzc.189)
+
+The Horde's trait is a flat Attack per friend next to the target
+(`aiPileOn`, set by `adjacentBonus` in `creature-abilities.ts`). Real
+attacks are rehearsed on the engine, so their bonus is exact. For the
+threat map, strike rates leave the bonus out and apply about 5% a point by
+where the stacks stand on the board being judged (as for a spotter), and
+the fast estimate recomputes the friends' strikes per hex for a mover that
+counts. So the AI prefers to attack what its friends already touch, walks
+up beside the enemy a slower friend is about to strike, and keeps clear of
+being surrounded by a Horde army. Not foreseen: Dirty Fighting's denied
+retaliation before the attack itself is rehearsed, the turn order (it does
+not Wait for friends to arrive first), and splash or Cleave beyond fast
+mode's ranking of targets.
 
 ## The naval AI (bead bzc.156)
 

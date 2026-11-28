@@ -5,7 +5,9 @@ Status: in the game and playable since the integration bead
 `border_marches-bzc.128`; the beads of
 [section 14](#14-implementation-beads) built it (beads 5 and 7 as one).
 Not yet balanced: the balance bead (8, bzc.136, simulations on the user's
-go-ahead) may move any number here. Written in the terms of [RULES_V2.md](RULES_V2.md), which
+go-ahead) may move any number here. Traits and abilities revised by
+[CREATURES_V3.md](CREATURES_V3.md) (bead `border_marches-bzc.189`,
+2026-11-28). Written in the terms of [RULES_V2.md](RULES_V2.md), which
 governs. Damage and kills follow
 [GAME_DESIGN.md section 9](GAME_DESIGN.md#9-battle-rules-deterministic).
 Prices shared by every faction are in
@@ -33,23 +35,22 @@ oiling things that were not squeaking. Riggers find them useful; Winders
 resent them, because the dwarves are sure they could build a better
 Winder.
 
-| Property       | Value                                                                                                                                                                                       |
-| -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Faction id     | `dwarves`                                                                                                                                                                                   |
-| Native terrain | Volcanic (100 per straight step instead of 150; section 11)                                                                                                                                 |
-| Faction colour | `#3aa38f` (verdigris)                                                                                                                                                                       |
-| Hero classes   | Thane (might), Artificer (magic)                                                                                                                                                            |
-| Remains, tags  | Dwarves (Tinker, Rivet Gunner) leave `corpse`; machines (Gyrocopter, Mortar, Steam Tank, Ironclad) leave `wreck`; the Mortar, Steam Tank and Ironclad cannot bear Heartened or Shaken       |
-| Play style     | Stand still and let it build. Natives Stoke when they Defend and strike with the steam; Mortars lob shells that land next round; Gyrocopters spot for the guns; Tinkers repair the machines |
+| Property       | Value                                                                                                                                                                                 |
+| -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Faction id     | `dwarves`                                                                                                                                                                             |
+| Native terrain | Volcanic (100 per straight step instead of 150; section 11)                                                                                                                           |
+| Faction colour | `#3aa38f` (verdigris)                                                                                                                                                                 |
+| Hero classes   | Thane (might), Artificer (magic)                                                                                                                                                      |
+| Remains, tags  | Dwarves (Tinker, Rivet Gunner) leave `corpse`; machines (Gyrocopter, Mortar, Steam Tank, Ironclad) leave `wreck`; the Mortar, Steam Tank and Ironclad cannot bear Heartened or Shaken |
+| Play style     | Stand still and let it build. Natives Stoke when they Defend and strike with the steam; Mortars burst among crowds; Gyrocopters spot for the guns; Tinkers repair the machines        |
 
 How it differs from the other four: the Realm wins with extra turns and
 pairs, the Restless by losing first and getting up, the Horde by blowing
 everything apart, and the Candy Kingdom by holding the enemy where it is.
 The Deepforge wins by **standing still**: it digs in behind slow, armoured
-machines, builds steam while the enemy walks up, shells the ground the enemy
-will stand on next round and repairs what breaks. It plans a round ahead
-(shells land next round), where the Candy Kingdom plays with who acts first
-this round.
+machines, builds steam while the enemy walks up, bursts shells among its
+crowds and repairs what breaks. It plans a few turns ahead (steam is banked),
+where the Candy Kingdom plays with where the enemy may go.
 
 **A machine** is a creature that leaves a `wreck`. This is the game's word
 already: the Vow of Flesh and Blood bars "creatures that leave a wreck
@@ -115,9 +116,9 @@ Strike the bearer makes in its next attack, shot or retaliation is x (100 +
   is attacked hits back with the steam: Steam 2 is a retaliation at x 200%.
   The rehearsal shows it, so an enemy that can read it shoots the boiler
   instead, or goes round it. A special Strike made by an ability or a
-  Command (Ramming Speed, a Cannonball) is an attack; a lobbed shell (5)
-  spends the Mortars' Steam when it lands. All Strikes of that one action
-  are multiplied (a shell's centre and its splash alike), then Steam ends.
+  Command (Ramming Speed, a Cannonball) is an attack. All Strikes of that
+  one action are multiplied (a Mortar's burst and its splash alike), then
+  Steam ends.
 - **Clockless.** Steam does not cool: a stack stoked in round 1 still has it
   in round 6 if nothing has struck. It is never Echoed (no clock); Set off
   counts it as three rounds.
@@ -156,15 +157,16 @@ Strike the bearer makes in its next attack, shot or retaliation is x (100 +
 |    1 | Tinker       |  11 |   3 |   5 |   2 |     4 |     - |          14 | 46 gold                       |   66 | `corpse` | Patch Up        |
 |    2 | Rivet Gunner |  12 |   5 |   5 |   3 |     4 |     8 |           9 | 120 gold                      |  113 | `corpse` | Hot Rivets      |
 |    3 | Gyrocopter   |  20 |   8 |   5 |   5 |     7 |     - |           7 | 230 gold                      |  165 | `wreck`  | Rotors, Spotter |
-|    4 | Mortar       |  28 |   8 |   8 |   6 |     3 |     6 |           4 | 480 gold + 1 ore              |  292 | `wreck`  | Lob             |
+|    4 | Mortar       |  28 |   8 |   8 |   6 |     3 |     6 |           4 | 480 gold + 1 ore              |  292 | `wreck`  | Shellburst      |
 |    5 | Steam Tank   |  90 |  13 |  17 |  14 |     3 |     - |           2 | 1150 gold + 2 ore             |  887 | `wreck`  | Ram             |
 |    6 | Ironclad     | 160 |  18 |  18 |  28 |     4 |     8 |           1 | 4000 gold + 4 ore + 2 essence | 2343 | `wreck`  | Turret          |
 
 One week of all six dwellings: 11,554 gold, 12 ore, 2 essence; fight value
 8381 on paper. Gold per FV follows ECONOMY 8.1: 0.70, 1.06, 1.39, 1.64 for
 the Mortar, 1.30 and 1.71. The fight value formula counts the Mortar and the
-Ironclad as shooters (x 1.25) but sees neither the Mortar's delay and
-friendly splash nor Steam, Ram, Spotter or Turret. At the sim's prices
+Ironclad as shooters (x 1.25) but sees neither the Mortar's splash nor
+Steam, Ram, Spotter or Turret. Stats, costs and growth are still those from
+before CREATURES_V3; its section 5.2 changes them in a later work item. At the sim's prices
 (wood and ore 150, essence 400) the week is 592 FV per 1000 gold, the Realm's
 596 and the Horde's 592; the Ironclad is 434 (Realm 479, Restless 425, Horde
 512, Candy 354).
@@ -184,15 +186,15 @@ stray Rigger, Winder and Tin Titan.
 
 "Adjacent" means sharing a hex edge. Counts are read when the ability acts.
 
-| Unit         | Ability        | Exact rule                                                                                                                                                                                                                                                                                                                                         |
-| ------------ | -------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Tinker       | **Patch Up**   | Activated, once per battle, in place of an attack (the Tinkers may walk first): one adjacent friendly machine is healed 4 x the Tinkers' count, reviving.                                                                                                                                                                                          |
-| Rivet Gunner | **Hot Rivets** | A stack hit by the Rivet Gunners' shot gains Burning of size half their count, rounded down (at least 1, at most 15), clock 2.                                                                                                                                                                                                                     |
-| Gyrocopter   | **Rotors**     | The Gyrocopters' walk is a teleport to any free hex within their Speed, as the Vampires' Mist.                                                                                                                                                                                                                                                     |
-| Gyrocopter   | **Spotter**    | Shot Strikes by friendly stacks against a stack adjacent to the Gyrocopters are x 125%. Several Spotters do not stack (`stackKey` spotter).                                                                                                                                                                                                        |
-| Mortar       | **Lob**        | The Mortars' shot is lobbed at any hex (only when no enemy is adjacent to them, as every shot): it uses a shot and schedules, for the start of the next round, a shot Strike by the Mortars on the stack on that hex and a shot Strike at x 50% on every stack adjacent to it, friend or foe. If the Mortars are dead by then, the shell is a dud. |
-| Steam Tank   | **Ram**        | When a melee Strike by the Steam Tanks spends Steam, the stack struck is then pushed 1 hex directly away from them for each point of that Steam's size, before it retaliates; a stack no longer adjacent does not retaliate.                                                                                                                       |
-| Ironclad     | **Turret**     | The Ironclads may shoot while an enemy stack is adjacent to them, and none of their Strikes is halved for a shooter in melee. Bends GAME_DESIGN 9.3.                                                                                                                                                                                               |
+| Unit         | Ability        | Exact rule                                                                                                                                                                                                                   |
+| ------------ | -------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Tinker       | **Patch Up**   | Activated, once per battle, in place of an attack (the Tinkers may walk first): one adjacent friendly machine is healed 4 x the Tinkers' count, reviving.                                                                    |
+| Rivet Gunner | **Hot Rivets** | A stack hit by the Rivet Gunners' shot gains Burning of size half their count, rounded down (at least 1, at most 15), clock 2.                                                                                               |
+| Gyrocopter   | **Rotors**     | The Gyrocopters' walk is a teleport to any free hex within their Speed, as the Vampires' Mist.                                                                                                                               |
+| Gyrocopter   | **Spotter**    | Shot Strikes by friendly stacks against a stack adjacent to the Gyrocopters are x 125%. Several Spotters do not stack (`stackKey` spotter).                                                                                  |
+| Mortar       | **Shellburst** | An ordinary shot at a stack, plus a shot Strike at x 50% on every enemy stack adjacent to the target, at once. Never a friend.                                                                                               |
+| Steam Tank   | **Ram**        | When a melee Strike by the Steam Tanks spends Steam, the stack struck is then pushed 1 hex directly away from them for each point of that Steam's size, before it retaliates; a stack no longer adjacent does not retaliate. |
+| Ironclad     | **Turret**     | The Ironclads may shoot while an enemy stack is adjacent to them, and none of their Strikes is halved for a shooter in melee. Bends GAME_DESIGN 9.3.                                                                         |
 
 - **Patch Up is repair, not healing.** It reaches only machines: the
   Deepforge's four, and any machine guest (a Tin Titan from a Landfall Wreck,
@@ -211,17 +213,11 @@ stray Rigger, Winder and Tin Titan.
   shooters' shots included. Spotter is read when the Strike is made, so a
   shell is spotted if the Gyrocopters still stand beside its target when it
   lands.
-- **Lob, exactly.** The shell is drawn on its hex and on the timeline from
-  the moment it is lobbed (a scheduled event, RULES_V2 1.6; it counts toward
-  the 12 pending events). It lands before any stack acts in the next round.
-  The Strikes use the Mortars' state when it lands: their count, Attack, the
-  hero's Attack, Steam, Spotter. A stack that has already acted this round
-  cannot step off the marked hex; one that has yet to act (a faster stack
-  that waited, a slower one) can, and the stack AI sees the shell. The hex is
-  the target, not the stack: whatever stands there when it lands is hit,
-  friend or foe, and an empty hex takes only the splash round it. It is an
-  area effect centred on that hex, so Horde natives fighting for the side
-  that lobbed it are Launched. Shots are never retaliated.
+- **Shellburst** is the Mortar's splash: the stacks next to the target are
+  hit by shot Strikes, so Bony halves them, Spotter reads each of them and
+  a stoked Mortar's Steam multiplies all of them before it is spent. It is
+  an area effect centred on the target. The Mortars are shooters like any
+  other: an enemy next to them stops the shot.
 - **Ram** is Steam's payoff for the melee machines: a Steam Tank with Steam 2
   attacks at x 200%, throws its target 2 hexes back and takes no
   retaliation. The push follows RULES_V2 1.7: it stops before a blocking
@@ -239,17 +235,13 @@ stray Rigger, Winder and Tin Titan.
 A Drill is bought once per player and then applies to all of that player's
 stacks of the creature (ECONOMY 6.3).
 
-| Drill building  | Unit         | Ability               | Exact rule                                                                                                                                         |
-| --------------- | ------------ | --------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Scrap Heap      | Tinker       | **Salvage**           | Patch Up may be used again on every later turn on which a wreck lies on or adjacent to the Tinkers' hex; each further use consumes one such wreck. |
-| Rivet Forge     | Rivet Gunner | **Red-Hot Rivets**    | The Rivet Gunners' shots are x 125% against a stack that bears Burning or stands in fire.                                                          |
-| Powder Magazine | Mortar       | **Incendiary Shells** | After a shell's Strikes, its centre hex receives fire of size equal to the Mortars' count (at most 30), clock 2.                                   |
+| Drill building  | Unit         | Ability             | Exact rule                                                                                                             |
+| --------------- | ------------ | ------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| Scrap Heap      | Tinker       | **Full Toolbox**    | Patch Up heals 8 x the Tinkers' count instead of 4.                                                                    |
+| Rivet Forge     | Rivet Gunner | **Red-Hot Rivets**  | The Rivet Gunners' shots are x 125% against a stack that bears Burning or stands in fire.                              |
+| Powder Magazine | Mortar       | **Armour Piercing** | The Mortars' Strikes, splash included, ignore half of the target's Defense (rounded down, before Defend). Replies too. |
 
-Salvage turns wrecks (of any owner: a dead enemy Tin Titan is spare parts)
-into repairs, and competes with every spell that raises remains. Red-Hot
-Rivets and Incendiary Shells meet in the fire: a stack shelled into fire
-stands in it at its turn start (Harm), and the Gunners' next shot on it is
-x 125%, then x 125% again while Hot Rivets keeps it burning.
+Cut by CREATURES_V3: Salvage, Lob and Incendiary Shells.
 
 ### 5.2 New content outside the faction
 
@@ -290,49 +282,28 @@ again. Both turns of waiting were Defends: an enemy that had attacked the
 Tanks instead would have met Defense 26 (20 + 30%) and the steam in the
 retaliation.
 
-### 6.2 Spot and shell (Rotors, Spotter, Hot Rivets, Lob)
+### 6.2 Spot and burst (Rotors, Spotter, Hot Rivets, Shellburst)
 
 Round 1, the Deepforge attacking. 8 Gyrocopters, 15 Rivet Gunners and 4
-Mortars against 14 neutral Bomb Chuckers sheltering behind 10 Orc Brutes.
-Order: Gyrocopters (7); the Gunners (4, attacker first); the Brutes and the
-Chuckers (4); the Mortars (3).
+Mortars against 14 neutral Bomb Chuckers sheltering behind 10 Orc Brutes,
+the two stacks touching. The neutrals wait on their turns.
 
-| Step                                                               | Calculation                                    | Result                                                                            |
-| ------------------------------------------------------------------ | ---------------------------------------------- | --------------------------------------------------------------------------------- |
-| The Gyrocopters fly over the Brutes and attack the Chuckers        | A 9, D 3, M 1.30; 8 x 5 x 1.30 = 52            | 52: 4 kills. **Chuckers 10, top 8**. They can no longer shoot                     |
-| The Chuckers retaliate (ranged in melee, half)                     | A 6, D 8, M 20/22; 10 x 3 x 20/22 x 0.5 = 13.6 | 13: the Gyrocopters' top 7/20                                                     |
-| The Gunners shoot: Spotter x 125%                                  | A 6, D 3, M 1.15; 15 x 3 x 1.15 x 1.25 = 64.7  | 64: 5 kills. **Chuckers 5, top 4**. Hot Rivets: Burning 7, clock 2                |
-| The Brutes walk toward the Gunners                                 | -                                              | -                                                                                 |
-| The Chuckers' turn: Burning, then melee at half on the Gyrocopters | Harm 7; 4 x 3 x 20/22 x 0.5 = 5.5              | 1 dies (**Chuckers 4, top 9**); 5 to the Gyrocopters (top 2), no retaliation left |
-| The Mortars lob a shell on the Chuckers' hex                       | -                                              | Drawn on the hex and the timeline                                                 |
-| Round 2 starts: the shell lands, Spotter x 125%                    | A 9, D 3, M 1.30; 4 x 6 x 1.30 x 1.25 = 39     | 39: 3 kills. **Chuckers 1, top 6**                                                |
-| The splash, x 50%, on the Gyrocopters beside it                    | A 9, D 8, M 1.05; 4 x 6 x 1.05 x 0.5 = 12.6    | 12: 1 Gyrocopter. Friendly fire is the price                                      |
+| Step                                                        | Calculation                                    | Result                                             |
+| ----------------------------------------------------------- | ---------------------------------------------- | -------------------------------------------------- |
+| The Gyrocopters fly over the Brutes and attack the Chuckers | A 9, D 3, M 1.30; 8 x 5 x 1.30 = 52            | 52: 4 kills. **Chuckers 10, top 8**. No more shots |
+| The Chuckers retaliate (ranged in melee, half)              | A 6, D 8, M 20/22; 10 x 3 x 20/22 x 0.5 = 13.6 | 13: no Gyrocopter falls                            |
+| The Gunners shoot: Spotter x 125%                           | A 6, D 3, M 1.15; 15 x 3 x 1.15 x 1.25 = 64.7  | 64: 5 kills. **Chuckers 4, top 9**. Burning 7      |
+| The Mortars shoot the Chuckers: Spotter x 125%              | A 9, D 3, M 1.30; 4 x 6 x 1.30 x 1.25 = 39     | 39: 3 kills. **Chuckers 1**                        |
+| Shellburst on the Brutes beside them                        | x 50%                                          | 13. The Gyrocopters beside them are not touched    |
 
-Without the combo the Chuckers shoot first (14 x 3 x 20/22 = 38: three
-Gunners die) and keep shooting every round. With it, thirteen of fourteen
-are gone before round 2 starts and none of them ever fired. The Chuckers had
-acted when the shell was lobbed, so they could not step off its hex.
+Without the combo the Chuckers shoot first and keep shooting every round.
 
-### 6.3 Cross-faction: Ramming Speed (guest Goblins)
+### 6.3 Ramming Speed (Steam, Ram)
 
-A Thane hires 16 Goblins at a Horde outpost (40 gold each,
-[FACTION_GOBLINS.md](FACTION_GOBLINS.md#5-abilities): **Cannonball**, a
-special Strike at +25% per hex after being pushed or pulled to a stop beside
-an enemy). Round 1: the Goblins stand five hexes from 14 enemy Bomb
-Chuckers, in a straight hex line. The Thane uses his Command, **Ramming
-Speed** (section 7; C = 1, reach 5).
-
-| Step                                        | Calculation                                        | Result                                                      |
-| ------------------------------------------- | -------------------------------------------------- | ----------------------------------------------------------- |
-| The Goblins are pushed 5 hexes, beside them | -                                                  | The Chuckers can no longer shoot                            |
-| The Command's Strike, not retaliated        | A 5, D 3, M 1.10; 16 x 2 x 1.10 = 35.2             | 35: 2 kills. **Chuckers 12, top 1**                         |
-| Cannonball (a reaction to the push), +125%  | 16 x 2 x 1.10 x 2.25 = 79.2                        | 79: 7 kills, no retaliation. **Chuckers 5, top 6**          |
-| The same Goblins walking there instead      | 35 and a retaliation of 12 x 3 x 1.05 x 0.5 = 18.9 | 35 (2 kills) for a dead Goblin, and the shooters fire first |
-
-Goblins are guests: they do not Stoke, and they are not Launched. The price
-is 640 gold of guests, a slot and the battle's Command. The same Command
-delivers a stoked Steam Tank (Speed 3) to the enemy line in round 1: the
-Command's Strike spends the Steam, and Ram throws the target back.
+A Thane's Command (section 7) delivers a stoked Steam Tank (Speed 3) to the
+enemy line in round 1: the Command's Strike spends the Steam (x 200% with
+Steam 2), and Ram throws the target 2 hexes back, so the Tank is not
+retaliated against at all.
 
 ## 7. Hero classes
 
@@ -430,9 +401,9 @@ building per day. Costs marked "common" are in
 | Mortar Yard (T4)                 | 2000 gold, 5 wood, 8 ore, 1 essence   | Rivet Range               | Mortars                                                                                                                                                                                                         |
 | Boiler Works (T5)                | 4000 gold, 5 wood, 10 ore             | Gyro Hangar               | Steam Tanks                                                                                                                                                                                                     |
 | Great Foundry (T6)               | 8000 gold, 10 wood, 15 ore, 4 essence | Boiler Works, Mortar Yard | Ironclads                                                                                                                                                                                                       |
-| Scrap Heap (Drill)               | 800 gold, 5 ore                       | Tinkers' Workshop         | Tinkers gain Salvage                                                                                                                                                                                            |
+| Scrap Heap (Drill)               | 800 gold, 5 ore                       | Tinkers' Workshop         | Tinkers gain Full Toolbox                                                                                                                                                                                       |
 | Rivet Forge (Drill)              | 1000 gold, 5 ore                      | Rivet Range               | Rivet Gunners gain Red-Hot Rivets                                                                                                                                                                               |
-| Powder Magazine (Drill)          | 1500 gold, 5 wood, 5 ore              | Mortar Yard               | Mortars gain Incendiary Shells                                                                                                                                                                                  |
+| Powder Magazine (Drill)          | 1500 gold, 5 wood, 5 ore              | Mortar Yard               | Mortars gain Armour Piercing                                                                                                                                                                                    |
 | Deep Shaft (special)             | 1500 gold, 10 wood                    | Marketplace               | +1 ore a day                                                                                                                                                                                                    |
 | Repair Yard (special)            | 3000 gold, 10 ore, 2 essence          | Boiler Works              | While its owner holds it: after each battle won by a hero of that player, each machine stack in that hero's army gets back a third of the creatures it lost in that battle, rounded down. One counts per player |
 | The Great Boiler (Keystone Hall) | the Keystone                          | City Hall                 | Common Keystone effects, and every native stack in its owner's armies starts each battle bearing Steam 1                                                                                                        |
@@ -659,18 +630,12 @@ Kingdom on frosting.
     coming Stokes rather than walking into range alone. Attacking a stoked
     stack needs no change: the rehearsal shows the multiplied retaliation,
     so enemies shoot the boilers or go round.
-  - **Lob.** Score each hex by the stacks expected on it at the next round
-    start: a stack that has acted this round, or cannot walk (Stuck, a
-    Hold), counts in full; one still to act counts at a fraction (it may
-    step off); friendly stacks in the splash count against. Prefer hexes
-    next to friendly Gyrocopters (Spotter). The threat map adds the shells
-    due next round, so a stack still to act steps off a marked hex when its
-    turn allows, and a friendly stack does not end its walk in a splash.
+  - **Shellburst.** The rehearsal sees the splash; fast mode counts the
+    enemies next to a target when ranking shots.
   - **Rotors and Spotter.** The Gyrocopters' flight is Mist's; landing beside
     an enemy shooter both silences it and spots it, so it scores twice.
-  - **Patch Up and Salvage.** As the Friars' Mend: the friendly machine with
-    the most HP missing (revives count most); with Salvage, a wreck in reach
-    is a reason to walk.
+  - **Patch Up.** As the Friars' Mend: the friendly machine with the most
+    HP missing (revives count most).
   - **Ram and Turret.** The rehearsal sees Ram's push and the lost
     retaliation; Turret removes the Ironclads from "blocked shooter" in the
     move generator and the threat map, so enemies stop parking next to them
@@ -693,31 +658,23 @@ The numbers above are hand-set to the existing scales (ECONOMY 8.1, BALANCE
 6). Confirming them needs the simulation runs of BALANCE.md section 1,
 which under the standing rule need the **user's go-ahead** before they run.
 
-**Expected matchups**, from the rules alone:
+**Expected matchups** and the numbers to tune were written for the
+abilities before CREATURES_V3 (Lob). CREATURES_V3 sections 4 and 5 give the
+measured targets for the new set; the stat changes of its section 5.2 are a
+later work item, and matchups need the sims (on the user's go-ahead).
 
-| Against           | Expectation           | Why                                                                                                                                                                                                                                         |
-| ----------------- | --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| The Horde         | Slightly behind (45%) | Area Harm ignores the Deepforge's Defense, and Launched Goblins land on the gunline; Wolf Riders' Venomed strips the armour. In return Bombs splash slow, high-Defense machines for little, and Launched Goblins land in shells             |
-| The Realm         | Even (50%)            | Accord 4 burns Steam as Fuel; Knights' Charge reaches the guns. But Sworn pairs swapping in front of a Turret still meet the shots, and Paragon gains nothing against a stack that never bears the Realm's boons                            |
-| The Restless      | Slightly behind (45%) | Bony halves the gunline against Skeletons; Hush pages jam the guns; getting up undoes shell kills. Machines refuse Shaken, and Patch Up keeps the Tanks standing                                                                            |
-| The Candy Kingdom | Even (50%)            | Reel In drags Gunners and Mortars into melee and Clock 4 burns Steam; Stuck holds Deepforge stacks in place for the Candy and Candy stacks in place for the shells (a Stuck stack cannot step off a marked hex). Chewy halves the first Ram |
-
-**What to measure and tune, in order:**
+**What to measure next, in order:**
 
 1. Steam: x (100 + 50 x size), at most 3, clockless, spent by a retaliation
    too. Levers: 25% a point; a maximum of 2; a clock of 3; not spent by (and
    not boosting) retaliations.
 2. The Repair Yard (a third of lost machines) and the Great Boiler (Steam 1
    on every native at battle start).
-3. Lob: the x 50% splash on friends, the landing at the next round start
-   and the shell's dud rule; the Mortar's price (480 + 1 ore) and Speed 3.
-4. The Ironclad: Turret and its price (4000 + 4 ore + 2 essence, 434 FV per
-   1000 gold at the sim's prices).
+3. Shellburst with Spotter and Steam, and Armour Piercing on top.
+4. The Ironclad: Turret and its price.
 5. Speed 3 on the Mortar and the Steam Tank: a 1450 army on the map against
    the 1500 of every other faction.
-6. Guild weights and cap (Storm 4, cap 4: the Weatherwitch with three or
-   four Storm damage pages won four battles in five in balance round 3, so
-   the Artificer is the first magic hero to watch); both Commands' reach.
+6. Guild weights and cap, and both Commands' reach.
 
 **Method.** The sim harness gains the Deepforge (`tests/sim/armies.ts`),
 then `npm run sim:battles -- --mode report --seeds 20 --matrix` over the
@@ -763,7 +720,8 @@ bzc.125 publishes first.
 | Storm 4, Hush 3, Clock 2, Bloom 1, Accord 0; guild cap 4                                                     | The empty Hush to Storm arc of the wheel (247.6 degrees); Storm stays the heaviest; steam, wrecks and clockwork; Storm and Accord opposed so Accord 0 costs nothing                                                                                                                                                                                                                                                                                                 |
 | A machine is a creature that leaves a wreck                                                                  | The game's word already (the Vow of Flesh and Blood); repair works on stray machines too, so a Tin Titan guest is a Deepforge find                                                                                                                                                                                                                                                                                                                                  |
 | The Mortar, Steam Tank and Ironclad cannot bear Heartened or Shaken; the Gyrocopter can                      | The constructs' tags of CONTENT_CREATURES (Winder, Tin Titan, Bellhop); the Gyrocopter has a pilot                                                                                                                                                                                                                                                                                                                                                                  |
-| Shells land at the next round start and hit the hex, friend or foe                                           | The concept's "planning two rounds ahead and being right": a visible threat on the board that a stack still to act can dodge; it uses Appointment's schedule and the Bomb's splash, no new verb                                                                                                                                                                                                                                                                     |
+| Shells burst at once and spare friends (bead bzc.189, replaces Lob)                                          | CREATURES_V3 3.5: no delayed shells, no friendly fire; Lob, its markers and timeline tile stay in the code for old saves                                                                                                                                                                                                                                                                                                                                            |
+| Shells land at the next round start and hit the hex, friend or foe (cut)                                     | The concept's "planning two rounds ahead and being right": a visible threat on the board that a stack still to act can dodge; it uses Appointment's schedule and the Bomb's splash, no new verb                                                                                                                                                                                                                                                                     |
 | Three shooters (Rivet Gunner, Mortar, Ironclad) and Speed 3 on two machines                                  | The siege and artillery faction the user's theme asks for; the Gyrocopter (Speed 7, flying) is its reach                                                                                                                                                                                                                                                                                                                                                            |
 | The tier 6 is a walking gun whose bent rule is shooting point-blank                                          | A gunline's answer to being reached; Hushed still stops it                                                                                                                                                                                                                                                                                                                                                                                                          |
 | The tier 5 pushes (Ram) only when it spends Steam                                                            | Pushing is Storm's and the Horde's verb; here it is a payoff of the birthright, not the faction's verb                                                                                                                                                                                                                                                                                                                                                              |

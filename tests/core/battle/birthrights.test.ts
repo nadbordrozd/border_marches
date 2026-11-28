@@ -7,6 +7,7 @@
 
 import { describe, expect, it } from "vitest";
 import {
+  engineSetupFromGame,
   gameResultFromEngine,
   getStack,
   legalActions,
@@ -262,7 +263,7 @@ describe("Not Done Yet (the Restless)", () => {
   });
 });
 
-describe("Launched (the Horde)", () => {
+describe("Launched (the Horde's Launch Ramp)", () => {
   function horde(flags: string[] = []): BattleState {
     return battle(
       {
@@ -313,12 +314,47 @@ describe("Launched (the Horde)", () => {
     expect(kinds(state, "a0")).toEqual(["lucky"]);
   });
 
+  it("the Launch Ramp makes a Horde army's natives Launched", () => {
+    const army = (specials: string[]) =>
+      engineSetupFromGame({
+        seed: 1,
+        terrain: "grass",
+        attacker: {
+          owner: 0,
+          hero: null,
+          faction: "goblins",
+          stacks: [{ creature: "goblin", count: 10 }],
+          defenseBonus: 0,
+          specials,
+        },
+        defender: {
+          owner: null,
+          hero: null,
+          stacks: [{ creature: "goblin", count: 10 }],
+          defenseBonus: 0,
+        },
+        battle: { kind: "monster", objectId: "m", heroId: "h" },
+      });
+    const abilities = (specials: string[]) => {
+      const s = army(specials);
+      return [s.attacker, s.defender].map(
+        (side) => side.stacks[0]?.creature.abilities,
+      );
+    };
+    expect(abilities([])).toEqual([["dirty-fighting"], ["dirty-fighting"]]);
+    expect(abilities(["launch-ramp"])).toEqual([
+      ["dirty-fighting", "launched"],
+      ["dirty-fighting"],
+    ]);
+    expect(army([]).attacker.birthright).toBe("gang-up");
+  });
+
   it("an enemy push sets off Cannonball (Follow Through on Goblins)", () => {
     let s = battle(
       { stacks: [unit("knight", 2, at(2, 5), { extra: ["follow-through"] })] },
       {
         stacks: [
-          unit("goblin", 20, at(7, 5)),
+          unit("goblin", 20, at(7, 5), { extra: ["cannonball"] }),
           unit("orc-brute", 1, at(8, 4)),
           unit("squire", 5, at(9, 5)),
         ],

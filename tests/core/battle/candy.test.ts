@@ -10,6 +10,7 @@ import {
   actionError,
   aftersDue,
   canShoot,
+  conditionKind,
   getStack,
   hexDistance,
   legalActions,
@@ -127,7 +128,7 @@ describe("Stuck (FACTION_CANDY 3)", () => {
           unit("vampire", 2, at(2, 2)),
           unit("squire", 5, at(2, 6)),
           unit("squire", 5, at(2, 8)),
-          unit("taffy-wrangler", 6, at(2, 4)),
+          unit("taffy-wrangler", 6, at(2, 4), { abilities: ["reel-in"] }),
         ],
       },
       { stacks: [unit("orc-brute", 3, at(8, 4))] },
@@ -262,10 +263,14 @@ describe("Sticky (birthright)", () => {
   });
 });
 
-describe("Afters (Rock Candy Dragon)", () => {
+describe("Afters (cut; old saves)", () => {
   it("takes a round-end turn before the round-end events, without walking", () => {
     const s = battle(
-      { stacks: [unit("rock-candy-dragon", 1, at(3, 5))] },
+      {
+        stacks: [
+          unit("rock-candy-dragon", 1, at(3, 5), { abilities: ["afters"] }),
+        ],
+      },
       { stacks: [unit("orc-brute", 10, at(12, 5))] },
     );
     expect(s.activeStackId).toBe("a0");
@@ -290,7 +295,11 @@ describe("Afters (Rock Candy Dragon)", () => {
 
   it("is the one extra turn of the round: none after Heartened's", () => {
     const s0 = battle(
-      { stacks: [unit("rock-candy-dragon", 1, at(3, 5))] },
+      {
+        stacks: [
+          unit("rock-candy-dragon", 1, at(3, 5), { abilities: ["afters"] }),
+        ],
+      },
       { stacks: [unit("orc-brute", 10, at(12, 5))] },
     );
     const s = patchStack(s0, "a0", { conditions: [cond("heartened")] });
@@ -311,7 +320,11 @@ describe("Afters (Rock Candy Dragon)", () => {
     // The Dragon takes its turn, then is Frozen before the round ends.
     const played = defend(
       battle(
-        { stacks: [unit("rock-candy-dragon", 1, at(3, 5))] },
+        {
+          stacks: [
+            unit("rock-candy-dragon", 1, at(3, 5), { abilities: ["afters"] }),
+          ],
+        },
         { stacks: [unit("orc-brute", 10, at(12, 5))] },
       ),
     ).state;
@@ -327,7 +340,7 @@ describe("Afters (Rock Candy Dragon)", () => {
 
   it("a second attack for the same one retaliation (FACTION_CANDY 6.2)", () => {
     const s = battle(
-      { stacks: [unit("rock-candy-dragon", 2, C)] },
+      { stacks: [unit("rock-candy-dragon", 2, C, { abilities: ["afters"] })] },
       { stacks: [unit("orc-brute", 20, stepHex(C, E))] },
     );
     const first = play(s, {
@@ -355,8 +368,8 @@ describe("Afters (Rock Candy Dragon)", () => {
     const s = battle(
       {
         stacks: [
-          unit("rock-candy-dragon", 1, at(3, 3)),
-          unit("rock-candy-dragon", 1, at(3, 7)),
+          unit("rock-candy-dragon", 1, at(3, 3), { abilities: ["afters"] }),
+          unit("rock-candy-dragon", 1, at(3, 7), { abilities: ["afters"] }),
         ],
       },
       { stacks: [unit("orc-brute", 10, at(12, 5))] },
@@ -365,6 +378,169 @@ describe("Afters (Rock Candy Dragon)", () => {
     for (let i = 0; i < 3; i++) cur = defend(cur).state;
     expect(cur.activeStackId).toBe("a0");
     expect(cur.extraTurns).toEqual(["a1"]);
+  });
+});
+
+describe("Run, Run, Lasso, Tight Knot and Crystal Breath", () => {
+  const melee = (from: Hex) => ({
+    type: "attack" as const,
+    stackId: "a0",
+    targetId: "d0",
+    from,
+  });
+
+  it("Run, Run: strikes, takes the reply and runs back; the target stays Stuck", () => {
+    const s = battle(
+      { ...STICKY, stacks: [unit("gingerbread-man", 10, at(4, 5), native)] },
+      { stacks: [unit("orc-brute", 10, at(8, 5))] },
+    );
+    const t = until(s, "a0");
+    expect(previewAttack(t, melee(at(7, 5))).returnsTo).toEqual(at(4, 5));
+    const { state, events } = play(t, melee(at(7, 5)));
+    expect(strikes(events).map((x) => x[2])).toEqual(["melee", "retaliation"]);
+    expect(getStack(state, "a0").hex).toEqual(at(4, 5));
+    expect(kinds(state, "d0")).toEqual(["stuck"]);
+  });
+
+  it("Lasso: no retaliation; its Stuck lasts 2 rounds, 3 with Tight Knot", () => {
+    for (const [extra, clock] of [
+      [[], 2],
+      [["tight-knot"], 3],
+    ] as const) {
+      const s = battle(
+        {
+          ...STICKY,
+          stacks: [
+            unit("taffy-wrangler", 6, at(4, 5), {
+              native: true,
+              extra: [...extra],
+            }),
+          ],
+        },
+        { stacks: [unit("orc-brute", 20, at(8, 5))] },
+      );
+      const { state, events } = play(until(s, "a0"), melee(at(7, 5)));
+      expect(strikes(events).map((x) => x[2])).toEqual(["melee"]);
+      expect(clockOf(state, "d0", "stuck")).toBe(clock);
+    }
+  });
+
+  it("Stuck's clock reads in rounds a player can count", () => {
+    const text = (clock: number) =>
+      conditionKind("stuck").text(cond("stuck", { clock }, 1));
+    expect(text(1)).toMatch(/^Cannot walk until the end of this round;/);
+    expect(text(2)).toMatch(/^Cannot walk until the end of the next round;/);
+    expect(text(3)).toMatch(/^Cannot walk for 3 rounds;/);
+  });
+
+  it("Crystal Breath: the Dragon flies and hits the enemy behind, never a friend", () => {
+    const s = battle(
+      {
+        ...STICKY,
+        stacks: [
+          unit("rock-candy-dragon", 1, at(2, 5), native),
+          unit("gingerbread-man", 5, at(4, 5), native),
+          unit("gingerbread-man", 5, at(7, 4), native),
+        ],
+      },
+      {
+        stacks: [
+          unit("orc-brute", 20, at(6, 5)),
+          unit("orc-brute", 20, at(7, 5)),
+        ],
+      },
+    );
+    const t = until(s, "a0");
+    // Flight: over the friend to the hex beside the target.
+    const { events } = play(t, melee(at(5, 5)));
+    expect(events.find((e) => e.type === "move")).toMatchObject({
+      mode: "teleport",
+    });
+    expect(strikes(events).map((x) => [x[1], x[2]])).toEqual([
+      ["d0", "melee"],
+      ["d1", "special"],
+      ["a0", "retaliation"],
+    ]);
+    // The breath does not stick: only the stack hit in melee.
+    const after = play(t, melee(at(5, 5))).state;
+    expect(kinds(after, "d0")).toEqual(["stuck"]);
+    expect(kinds(after, "d1")).toEqual([]);
+    // Afters is gone: one turn a round.
+    expect(aftersDue(t)).toEqual([]);
+  });
+});
+
+describe("FACTION_CANDY 6: the worked combos", () => {
+  const hero = { attack: 2, defense: 2 };
+
+  it("6.1: raid, run home and shoot the stuck", () => {
+    const s = battle(
+      {
+        ...STICKY,
+        hero,
+        stacks: [
+          unit("gingerbread-man", 15, at(5, 5), native),
+          unit("peppermint-archer", 15, at(1, 3), native),
+        ],
+      },
+      { stacks: [unit("bomb-chucker", 14, at(10, 5))] },
+    );
+    const raid = play(until(s, "a0"), {
+      type: "attack",
+      stackId: "a0",
+      targetId: "d0",
+      from: at(9, 5),
+    });
+    expect(strikes(raid.events)).toEqual([
+      ["a0", "d0", "melee", 34, 2],
+      ["d0", "a0", "retaliation", 18, 2],
+    ]);
+    expect(getStack(raid.state, "a0").hex).toEqual(at(5, 5));
+    const volley = play(until(raid.state, "a1"), {
+      type: "shoot",
+      stackId: "a1",
+      targetId: "d0",
+    });
+    expect(strikes(volley.events)).toEqual([["a1", "d0", "shot", 87, 8]]);
+    expect(getStack(volley.state, "d0").count).toBe(4);
+  });
+
+  it("6.2: the Dragons breathe through two stacks, the lasso follows", () => {
+    const s = battle(
+      {
+        ...STICKY,
+        hero,
+        stacks: [
+          unit("taffy-wrangler", 8, at(6, 5), native),
+          unit("rock-candy-dragon", 2, at(2, 5), native),
+        ],
+      },
+      {
+        stacks: [
+          unit("orc-brute", 12, at(9, 5)),
+          unit("orc-brute", 12, at(10, 5)),
+        ],
+      },
+    );
+    const breathed = play(until(s, "a1"), {
+      type: "attack",
+      stackId: "a1",
+      targetId: "d0",
+      from: at(8, 5),
+    });
+    expect(strikes(breathed.events)).toEqual([
+      ["a1", "d0", "melee", 95, 3],
+      ["a1", "d1", "special", 95, 3],
+      ["d0", "a1", "retaliation", 37, 0],
+    ]);
+    const lasso = play(until(breathed.state, "a0"), {
+      type: "attack",
+      stackId: "a0",
+      targetId: "d0",
+      from: at(9, 4),
+    });
+    expect(strikes(lasso.events)).toEqual([["a0", "d0", "melee", 48, 2]]);
+    expect(kinds(lasso.state, "d0")).toEqual(["stuck"]);
   });
 });
 
@@ -471,7 +647,7 @@ describe("Chewy (Gummy Bear)", () => {
   });
 });
 
-describe("Reel In (Taffy Wrangler)", () => {
+describe("Reel In (cut; old saves)", () => {
   const reel = (target: string, from?: Hex): BattleAction => ({
     type: "ability",
     stackId: "a0",
@@ -483,7 +659,11 @@ describe("Reel In (Taffy Wrangler)", () => {
   it("pulls a stack within 6 hexes until it is next to the Wranglers", () => {
     // Doc 6.1: limit 30 x 6 = 180; 14 Bomb Chuckers have 168.
     const s = battle(
-      { stacks: [unit("taffy-wrangler", 6, at(2, 5))] },
+      {
+        stacks: [
+          unit("taffy-wrangler", 6, at(2, 5), { abilities: ["reel-in"] }),
+        ],
+      },
       { stacks: [unit("bomb-chucker", 14, at(8, 5))] },
     );
     const { state, events } = play(s, reel("d0"));
@@ -500,7 +680,11 @@ describe("Reel In (Taffy Wrangler)", () => {
 
   it("re-aims at each hex: a stack off the straight lines still ends next to them", () => {
     const s = battle(
-      { stacks: [unit("taffy-wrangler", 6, at(2, 5))] },
+      {
+        stacks: [
+          unit("taffy-wrangler", 6, at(2, 5), { abilities: ["reel-in"] }),
+        ],
+      },
       { stacks: [unit("bomb-chucker", 10, at(6, 1))] },
     );
     expect(hexDistance(at(2, 5), at(6, 1))).toBeLessThanOrEqual(6);
@@ -510,12 +694,20 @@ describe("Reel In (Taffy Wrangler)", () => {
 
   it("refuses a stack out of range or above the HP limit", () => {
     const far = battle(
-      { stacks: [unit("taffy-wrangler", 6, at(2, 5))] },
+      {
+        stacks: [
+          unit("taffy-wrangler", 6, at(2, 5), { abilities: ["reel-in"] }),
+        ],
+      },
       { stacks: [unit("bomb-chucker", 10, at(9, 5))] },
     );
     expect(actionError(far, reel("d0"))).toBe("it must be within 6 hexes");
     const heavy = battle(
-      { stacks: [unit("taffy-wrangler", 6, at(2, 5))] },
+      {
+        stacks: [
+          unit("taffy-wrangler", 6, at(2, 5), { abilities: ["reel-in"] }),
+        ],
+      },
       { stacks: [unit("bomb-chucker", 16, at(8, 5))] },
     );
     expect(actionError(heavy, reel("d0"))).toBe(
@@ -529,7 +721,7 @@ describe("Reel In (Taffy Wrangler)", () => {
     const s = battle(
       {
         stacks: [
-          unit("taffy-wrangler", 6, at(2, 5)),
+          unit("taffy-wrangler", 6, at(2, 5), { abilities: ["reel-in"] }),
           unit("goblin", 16, at(2, 9)),
         ],
       },
@@ -553,7 +745,11 @@ describe("Reel In (Taffy Wrangler)", () => {
       source: "battlefield",
     };
     const blocked = battle(
-      { stacks: [unit("taffy-wrangler", 6, at(2, 5))] },
+      {
+        stacks: [
+          unit("taffy-wrangler", 6, at(2, 5), { abilities: ["reel-in"] }),
+        ],
+      },
       { stacks: [unit("bomb-chucker", 10, at(8, 5))] },
       [rock],
     );
@@ -564,7 +760,11 @@ describe("Reel In (Taffy Wrangler)", () => {
   it("Long Pull: 8 hexes, and the limit doubled against a Slowed stack", () => {
     const s = battle(
       {
-        stacks: [unit("taffy-wrangler", 6, at(2, 5), { extra: ["long-pull"] })],
+        stacks: [
+          unit("taffy-wrangler", 6, at(2, 5), {
+            abilities: ["reel-in", "long-pull"],
+          }),
+        ],
       },
       { stacks: [unit("bomb-chucker", 25, at(10, 5))] },
     );
@@ -603,7 +803,7 @@ describe("Sitting Ducks, Sugar Rush and the Drills", () => {
     const s = battle(
       {
         stacks: [
-          unit("gingerbread-man", 10, C),
+          unit("gingerbread-man", 10, C, { abilities: ["sugar-rush"] }),
           unit("gummy-bear", 2, stepHex(C, E)),
           unit("gummy-bear", 3, stepHex(C, 3)),
           unit("orc-brute", 3, at(1, 1)),
@@ -837,7 +1037,7 @@ describe("A battle with Candy armies", () => {
       { ai: "fast" },
     );
     expect(result.winner).not.toBeNull();
-    // Sticky landed and Afters gave the Dragon its round-end turn.
+    // Sticky landed and the Gingerbread Men ran back after a blow.
     expect(
       events.some(
         (e) =>
@@ -848,8 +1048,7 @@ describe("A battle with Candy armies", () => {
     ).toBe(true);
     expect(
       events.some(
-        (e) =>
-          e.type === "extraTurn" && e.granted && e.rule === "ability:afters",
+        (e) => e.type === "move" && e.rule === "engine:strike-and-return",
       ),
     ).toBe(true);
   });

@@ -6,15 +6,19 @@
  * are hero rules read by the engine's Defend (engine.ts) and by Steam here.
  *
  * Engine pieces they lean on: Lucky's shape for Steam (a Strike multiplier
- * spent by a reaction), the feed operation (steam.ts `stoke`), scheduled
- * events for the Mortars' shells (Appointment's), the Bomb's splash, Mist's
+ * spent by a reaction), the feed operation (steam.ts `stoke`), the shared
+ * splash and pierce (creature-abilities.ts, for the Mortars), Mist's
  * teleport walk (Rotors), the push and its "no longer adjacent, no
  * retaliation" (Follow Through's, for Ram), `stackKey` on multipliers
  * (Spotter), and the abilities' `pointBlank` flag (Turret).
+ *
+ * The cut Lob (with its scheduled shell), Salvage and Incendiary Shells
+ * stay registered: old battle saves carry them.
  */
 
 import { COMMANDS } from "../../../data/classes.ts";
 import { withinReach } from "../abilities.ts";
+import { pierce, splash } from "../creature-abilities.ts";
 import { hexDistance, isAdjacent, neighbors, sameHex } from "../hex.ts";
 import type { Hex } from "../hex.ts";
 import {
@@ -54,6 +58,8 @@ import { lineDirection } from "./goblins.ts";
 
 /** Patch Up: HP healed per Tinker (FACTION_DWARVES 5). */
 export const PATCH_UP_PER_TINKER = 4;
+/** Full Toolbox: Patch Up's HP per Tinker. */
+export const FULL_TOOLBOX_PER_TINKER = 8;
 /** Hot Rivets: Burning of half the Gunners (at least 1, at most 15). */
 export const HOT_RIVETS_MAX = 15;
 /** Red-Hot Rivets and Spotter: the shot Strike's percentage. */
@@ -178,7 +184,7 @@ export function registerDwarves(): void {
     id: "stoke",
     name: "Stoke",
     description:
-      "When this native stack Defends, it also gains Steam 1, or its Steam grows by 1, to at most 3.",
+      "Defend to build steam: the next blow hits 50% harder per Defend, up to 150%.",
     onDefend(fx, owner) {
       stoke(fx, owner);
     },
@@ -223,7 +229,10 @@ export function registerDwarves(): void {
         const h = wreckNear(fx.state, me.hex);
         if (h !== null) fx.useRemains(h);
       }
-      fx.heal(targetStack(t[0]) as StackId, PATCH_UP_PER_TINKER * me.count, {
+      const each = me.creature.abilities.includes("full-toolbox")
+        ? FULL_TOOLBOX_PER_TINKER
+        : PATCH_UP_PER_TINKER;
+      fx.heal(targetStack(t[0]) as StackId, each * me.count, {
         revive: true,
       });
     },
@@ -290,12 +299,19 @@ export function registerDwarves(): void {
   });
 
   registerAbility({
+    id: "shellburst",
+    name: "Shellburst",
+    description: "Also hits enemies next to the target for half.",
+    ...splash({ label: "Shellburst", on: "shot" }),
+  });
+
+  // Cut (old saves): the shot lobbed at a hex.
+  registerAbility({
     id: "lob",
     name: "Lob",
     description:
       "The shot is lobbed at any hex. At the next round's start the shell lands: a shot at the stack there and a half-damage shot at every stack next to it, friend or foe (an area effect). Dead Mortars' shells are duds.",
     shootAnyHex: true,
-    aiShell: { splashPercent: SHELL_SPLASH_PERCENT },
     shotArea: (_state, centre) => blastHexes(centre),
     shot(fx, ownerId, centre) {
       const args: ShellArgs = {
@@ -374,6 +390,20 @@ export function registerDwarves(): void {
   });
 
   // --- Drills --------------------------------------------------------------
+  // Read by Patch Up above.
+  registerAbility({
+    id: "full-toolbox",
+    name: "Full Toolbox",
+    description: "Patch Up heals twice as much.",
+  });
+
+  registerAbility({
+    id: "armour-piercing",
+    name: "Armour Piercing",
+    description: "Ignores half of the target's Defense.",
+    ...pierce(50),
+  });
+
   registerAbility({
     id: "salvage",
     name: "Salvage",

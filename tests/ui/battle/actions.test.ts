@@ -52,7 +52,10 @@ function ogres(): BattleState {
           commandC: 2,
           itemActs: ["a-pinch-of-sand"],
         },
-        stacks: [unit("ogre", 2, at(4, 5)), unit("goblin", 30, at(2, 2))],
+        stacks: [
+          unit("ogre", 2, at(4, 5), { abilities: ["hurl"] }),
+          unit("goblin", 30, at(2, 2)),
+        ],
       },
       { stacks: [unit("squire", 5, at(6, 5))] },
     ),
@@ -205,7 +208,9 @@ describe("the action bar", () => {
   it("offers the Bomb's shot at a hex and says why it cannot shoot", () => {
     const s = giveTurn(
       battle(
-        { stacks: [unit("bomb-chucker", 8, at(1, 5))] },
+        {
+          stacks: [unit("bomb-chucker", 8, at(1, 5), { abilities: ["bomb"] })],
+        },
         { stacks: [unit("squire", 10, at(13, 5))] },
       ),
       "a0",

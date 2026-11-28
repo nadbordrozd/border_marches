@@ -409,7 +409,7 @@ export const KEYWORDS: readonly KeywordDef[] = [
     id: "launched",
     term: "Launched",
     forms: ["Launched"],
-    text: "Goblin birthright: a native caught in its own side's area effect takes nothing and is pushed 3 hexes away from the centre.",
+    text: "From the Horde's Launch Ramp: a native caught in its own side's area effect takes nothing and is pushed 3 hexes away from the centre.",
   },
   {
     id: "drill",

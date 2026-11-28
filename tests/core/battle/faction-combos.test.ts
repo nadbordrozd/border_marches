@@ -5,11 +5,7 @@
  */
 
 import { describe, expect, it } from "vitest";
-import {
-  actionError,
-  getStack,
-  rehearse,
-} from "../../../src/core/battle/index.ts";
+import { getStack, rehearse } from "../../../src/core/battle/index.ts";
 import type { BattleState } from "../../../src/core/battle/index.ts";
 import {
   at,
@@ -456,119 +452,139 @@ describe("The Restless, 6.2: Last Rites for an Ogre", () => {
 
 const WARLORD = { attack: 3, defense: 1 };
 
-describe("The Horde, 6.1: bomb the pile", () => {
-  it("one Bomb: 51 on the Brutes, Goblins Launched, a 50 Cannonball", () => {
+describe("The Horde, 6.1: everyone on that one", () => {
+  it("draw the retaliation, pile on, then Smash", () => {
     let s = battle(
       {
         hero: WARLORD,
-        birthright: "launched",
+        birthright: "gang-up",
         stacks: [
-          unit("goblin", 12, at(8, 5), { native: true }), // a0: A
-          unit("goblin", 12, at(6, 5), { native: true }), // a1: B
-          unit("bomb-chucker", 15, at(1, 1), { native: true }), // a2
+          unit("wolf-rider", 10, at(5, 4), { native: true }), // a0
+          unit("goblin", 20, at(5, 6), { native: true }), // a1
+          unit("ogre", 2, at(5, 5), { native: true }), // a2
+          unit("goblin", 20, at(8, 4), { native: true }), // a3
+        ],
+      },
+      { stacks: [unit("orc-brute", 12, at(8, 5))] },
+    );
+    expect(s.activeStackId).toBe("a0");
+    const riders = play(s, {
+      type: "attack",
+      stackId: "a0",
+      targetId: "d0",
+      from: at(9, 5),
+    });
+    expect(strikes(riders.events)).toEqual([
+      ["a0", "d0", "melee", 54, 1],
+      ["d0", "a0", "retaliation", 75, 4],
+    ]);
+    s = riders.state;
+    while (s.activeStackId !== "a1")
+      s = play(s, {
+        type: "defend",
+        stackId: s.activeStackId as string,
+      }).state;
+    const goblins = play(s, {
+      type: "attack",
+      stackId: "a1",
+      targetId: "d0",
+      from: at(7, 5),
+    });
+    // Dirty Fighting: no retaliation, with friends by the target.
+    expect(strikes(goblins.events)).toEqual([["a1", "d0", "melee", 60, 3]]);
+    s = goblins.state;
+    while (s.activeStackId !== "a2")
+      s = play(s, {
+        type: "defend",
+        stackId: s.activeStackId as string,
+      }).state;
+    const ogres = play(s, {
+      type: "attack",
+      stackId: "a2",
+      targetId: "d0",
+      from: at(8, 6),
+    });
+    // A 14 + 3 hero + 9 Gang Up against D 3 (Venomed), Smashed, and no
+    // retaliation is left.
+    expect(strikes(ogres.events)).toEqual([["a2", "d0", "melee", 103, 3]]);
+    expect(getStack(ogres.state, "d0").count).toBe(5);
+  });
+});
+
+describe("The Horde, 6.2: into the crowd", () => {
+  it("Splash Bomb with Fire Pots on three stacks, Gang Up on the marked one", () => {
+    const s = battle(
+      {
+        hero: WARLORD,
+        birthright: "gang-up",
+        stacks: [
+          unit("bomb-chucker", 15, at(1, 1), {
+            native: true,
+            extra: ["fire-pots"],
+          }), // a0
+          unit("goblin", 12, at(6, 5), { native: true }), // a1
         ],
       },
       {
         stacks: [
           unit("orc-brute", 10, at(7, 5)), // d0
-          unit("bomb-chucker", 12, at(12, 5)), // d1
+          unit("orc-brute", 10, at(8, 5)), // d1
+          unit("orc-brute", 10, at(7, 4)), // d2
         ],
       },
     );
-    s = play(
-      s,
-      { type: "defend", stackId: "a0" },
-      { type: "defend", stackId: "a1" },
-    ).state;
-    expect(s.activeStackId).toBe("a2");
-    const { state, events } = play(s, {
+    let cur = s;
+    while (cur.activeStackId !== "a0")
+      cur = play(cur, {
+        type: "defend",
+        stackId: cur.activeStackId as string,
+      }).state;
+    const { state, events } = play(cur, {
       type: "shoot",
-      stackId: "a2",
+      stackId: "a0",
       targetId: "d0",
     });
     expect(strikes(events)).toEqual([
-      ["a2", "d0", "shot", 51, 1],
-      ["a0", "d1", "special", 50, 4],
+      ["a0", "d0", "shot", 58, 2],
+      ["a0", "d1", "shot", 25, 0],
+      ["a0", "d2", "shot", 29, 1],
     ]);
-    expect(countTop(state, "d0")).toEqual([9, 5]);
-    // Unhurt, thrown 3 hexes each way.
-    expect(countTop(state, "a0")).toEqual([12, 10]);
-    expect(getStack(state, "a0").hex).toEqual(at(11, 5));
-    expect(getStack(state, "a1").hex).toEqual(at(3, 5));
-    expect(countTop(state, "d1")).toEqual([8, 10]);
+    expect(kinds(state, "d0")).toEqual(["burning"]);
+    expect(kinds(state, "d1")).toEqual([]);
   });
 });
 
-describe("The Horde, 6.2: fastball, then the boss", () => {
-  it("four Ogres hurl 15 Goblins: Cannonball +150% kills 7 of 14", () => {
-    let s = battle(
-      {
-        hero: WARLORD,
-        birthright: "launched",
-        stacks: [
-          unit("goblin", 15, at(4, 5), { native: true }), // a0
-          unit("ogre", 4, at(3, 5), { native: true }), // a1
-        ],
-      },
-      { stacks: [unit("bomb-chucker", 14, at(11, 5))] },
-    );
-    s = play(s, { type: "defend", stackId: "a0" }).state;
-    // Bomb Chuckers act before the Ogres (Speed 4, attacker first).
-    expect(s.activeStackId).toBe("a1");
-    expect(
-      actionError(s, {
-        type: "ability",
-        stackId: "a1",
-        ability: "hurl",
-        targets: [{ stack: "a0" }],
-      }),
-    ).toBeNull();
-    const { state, events } = play(s, {
-      type: "ability",
-      stackId: "a1",
-      ability: "hurl",
-      targets: [{ stack: "a0" }],
-    });
-    expect(getStack(state, "a0").hex).toEqual(at(10, 5));
-    expect(strikes(events)).toEqual([["a0", "d0", "special", 90, 7]]);
-    expect(getStack(state, "d0").count).toBe(7);
-  });
-
-  it("two Warbosses Stomp: 112 and 56; Goblins Launched into Brutes: 51", () => {
+describe("The Horde, 6.3: the boss in the middle", () => {
+  it("two Warbosses Cleave three stacks for one retaliation", () => {
     const s = battle(
       {
         hero: WARLORD,
-        birthright: "launched",
+        birthright: "gang-up",
         stacks: [
           unit("orc-warboss", 2, at(6, 5), { native: true }), // a0
-          unit("goblin", 14, at(5, 5), { native: true }), // a1
+          unit("goblin", 14, at(8, 4), { native: true }), // a1
         ],
       },
       {
         stacks: [
           unit("orc-brute", 20, at(7, 5)), // d0
-          unit("orc-brute", 20, at(6, 4)), // d1, beside the Warbosses
-          unit("orc-brute", 20, at(1, 5)), // d2, where the Goblins land
+          unit("orc-brute", 20, at(6, 4)), // d1
+          unit("orc-brute", 20, at(5, 5)), // d2
         ],
       },
     );
     expect(s.activeStackId).toBe("a0");
-    const { state, events } = play(s, {
+    const { events } = play(s, {
       type: "attack",
       stackId: "a0",
       targetId: "d0",
       from: at(6, 5),
     });
-    const hits = strikes(events);
-    expect(hits[0]).toEqual(["a0", "d0", "melee", 112, 4]);
-    expect(hits[1]).toEqual(["a0", "d1", "special", 56, 2]);
-    // The Goblins take nothing and fly 3 hexes west, beside the Brutes.
-    expect(getStack(state, "a1").hex).toEqual(at(2, 5));
-    expect(countTop(state, "a1")).toEqual([14, 10]);
-    expect(hits).toContainEqual(["a1", "d2", "special", 51, 1]);
-    // Only the target retaliated.
-    expect(hits.filter((h) => h[2] === "retaliation").map((h) => h[0])).toEqual(
-      ["d0"],
-    );
+    expect(strikes(events)).toEqual([
+      ["a0", "d0", "melee", 121, 4],
+      ["a0", "d1", "special", 56, 2],
+      ["a0", "d2", "special", 56, 2],
+      ["d0", "a0", "retaliation", 71, 0],
+    ]);
   });
 });

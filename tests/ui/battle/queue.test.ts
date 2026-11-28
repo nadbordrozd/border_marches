@@ -96,8 +96,15 @@ describe("turnQueue", () => {
   });
 
   it("draws Afters as the Dragons' second slot at the end of the round (bzc.117)", () => {
+    // Afters is cut from the Dragons (CREATURES_V3); old battle saves have it.
+    const dragons = unit("rock-candy-dragon", 2, at(3, 5));
     const s = battle(
-      [unit("rock-candy-dragon", 2, at(3, 5))],
+      [
+        {
+          ...dragons,
+          creature: { ...dragons.creature, abilities: ["afters"] },
+        },
+      ],
       [unit("orc-brute", 10, at(12, 5))],
     );
     // The Dragons act, the Brutes act, then the Dragons' Afters; round 2.

@@ -1,6 +1,10 @@
 /**
- * The Goblin Horde (FACTION_GOBLINS.md): Launched (birthright), the six
- * units' abilities, the three Drills and the two Commands.
+ * The Goblin Horde (FACTION_GOBLINS.md): Gang Up (birthright), the six
+ * units' abilities, the three Drills, Launched (the Launch Ramp's, granted
+ * to natives by the battle resolver) and the two Commands.
+ *
+ * Cannonball (the Great Flinger's), and the cut Bomb, Hurl and Stomp, stay
+ * registered: old battle saves carry them.
  */
 
 import {
@@ -13,7 +17,8 @@ import {
 } from "../hex.ts";
 import type { Hex } from "../hex.ts";
 import { COMMANDS } from "../../../data/classes.ts";
-import { withinReach } from "../abilities.ts";
+import { isAlive, withinReach } from "../abilities.ts";
+import { adjacentBonus, pierce, splash } from "../creature-abilities.ts";
 import { registerAbility, registerAct } from "../registry.ts";
 import type { AreaRef } from "../registry.ts";
 import { stackTotalHp } from "../resolve.ts";
@@ -32,6 +37,13 @@ import {
 
 /** Side flag: Launch Ramp (a Launched native gains Lucky). */
 export const LAUNCH_RAMP = "launch-ramp";
+
+/** Gang Up: Attack for each other Horde native next to the target. */
+export const GANG_UP_ATTACK = 3;
+/** Gang Up adds at most this. */
+export const GANG_UP_MAX = 9;
+/** Smash: the Strike percentage against a stack that has retaliated. */
+export const SMASH_PERCENT = 150;
 
 /** Hex direction (0 E .. 5 NE) toward the enemy's deployment column. */
 function towardEnemy(side: BattleSide): number {
@@ -58,6 +70,21 @@ export function lineDirection(from: Hex, to: Hex): number | null {
 export function registerGoblins(): void {
   // --- Birthright ----------------------------------------------------------
   registerAbility({
+    id: "gang-up",
+    name: "Gang Up",
+    description:
+      "+3 Attack for each other goblin stack next to the target (at most +9).",
+    ...adjacentBonus({
+      id: "gang-up",
+      label: "Gang Up",
+      stat: "attack",
+      per: GANG_UP_ATTACK,
+      max: GANG_UP_MAX,
+    }),
+  });
+
+  // --- Launch Ramp (town) --------------------------------------------------
+  registerAbility({
     id: "launched",
     name: "Launched",
     description:
@@ -79,6 +106,53 @@ export function registerGoblins(): void {
   });
 
   // --- Units ---------------------------------------------------------------
+  // "Goblin stack" is a Horde native, one that has Gang Up: guests and the
+  // neutral Goblins of the map have none, so no guard denies a retaliation
+  // (CREATURES_V3 3.6). A creature ability, so Long Shadow stretches it.
+  registerAbility({
+    id: "dirty-fighting",
+    name: "Dirty Fighting",
+    description:
+      "No retaliation if another goblin stack is next to the target.",
+    preventsRetaliation(ctx, owner) {
+      if (owner.id !== ctx.attacker.id) return false;
+      return ctx.state.stacks.some(
+        (s) =>
+          isAlive(s) &&
+          s.id !== owner.id &&
+          s.side === owner.side &&
+          s.creature.abilities.includes("gang-up") &&
+          withinReach(ctx.state, owner, s, ctx.defender),
+      );
+    },
+  });
+
+  registerAbility({
+    id: "splash-bomb",
+    name: "Splash Bomb",
+    description: "Also hits enemies next to the target for half.",
+    ...splash({ label: "Splash Bomb", on: "shot" }),
+  });
+
+  registerAbility({
+    id: "smash",
+    name: "Smash",
+    description: "+50% damage to a stack that has already retaliated.",
+    damageMultiplier(ctx, owner) {
+      if (owner.id !== ctx.attacker.id || ctx.kind !== "melee") return null;
+      return ctx.defender.retaliatedThisRound
+        ? { source: "smash", label: "Smash", percent: SMASH_PERCENT }
+        : null;
+    },
+  });
+
+  registerAbility({
+    id: "cleave",
+    name: "Cleave",
+    description: "Also hits every other enemy next to him for half.",
+    ...splash({ label: "Cleave", on: "melee", around: "self" }),
+  });
+
   registerAbility({
     id: "cannonball",
     name: "Cannonball",
@@ -148,9 +222,9 @@ export function registerGoblins(): void {
 
   registerAbility({
     id: "worry",
-    name: "Worry",
+    name: "Savage Bite",
     description:
-      "A stack the Wolf Riders strike in melee (attacking or retaliating) gains Venomed 3 for 2 rounds.",
+      "What it bites in melee is Venomed (-3 Defense) until the end of the next round.",
     onStrike(ctx, owner) {
       if (owner.id !== ctx.attacker.id) return null;
       if (ctx.kind !== "melee" && ctx.kind !== "retaliation") return null;
@@ -238,10 +312,34 @@ export function registerGoblins(): void {
 
   // --- Drills --------------------------------------------------------------
   registerAbility({
+    id: "sharp-sticks",
+    name: "Sharp Sticks",
+    description: "Ignores half of the target's Defense.",
+    ...pierce(50),
+  });
+
+  registerAbility({
     id: "fire-pots",
     name: "Fire Pots",
     description:
-      "The stack a Bomb hits directly also gains Burning (2 per Bomb Chucker) for 3 rounds.",
+      "The stack a shot hits directly also gains Burning (2 per Bomb Chucker) for 3 rounds.",
+    // The first shot Strike of a step is the direct one: the splash comes
+    // after it, and a reaction fires once a step. The old Bomb (old saves)
+    // applies its own pots.
+    onStrike(ctx, owner) {
+      if (owner.id !== ctx.attacker.id || ctx.kind !== "shot") return null;
+      if (owner.creature.abilities.includes("bomb")) return null;
+      const target = ctx.defender.id;
+      const size = 2 * ctx.attacker.count;
+      return (fx) => {
+        fx.addCondition(target, {
+          kind: "burning",
+          size,
+          clock: 3,
+          source: "fire-pots",
+        });
+      };
+    },
   });
 
   registerAbility({

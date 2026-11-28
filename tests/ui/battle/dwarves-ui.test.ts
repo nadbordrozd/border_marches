@@ -50,7 +50,10 @@ function until(s: BattleState, id: string): BattleState {
 /** Mortars at (1, 5) lob a shell at Steam Tanks on T. */
 function lobbed(): BattleState {
   const s = battle(
-    { stacks: [unit("mortar", 4, at(1, 5))] },
+    {
+      // Lob is cut from the Mortars (CREATURES_V3); old battle saves have it.
+      stacks: [unit("mortar", 4, at(1, 5), { abilities: ["lob"] })],
+    },
     { stacks: [unit("steam-tank", 2, T), unit("orc-brute", 6, at(12, 1))] },
   );
   return play(until(s, "a0"), { type: "shootHex", stackId: "a0", at: T });

@@ -460,6 +460,18 @@ export interface AbilityDef {
   strikeArea?(from: Hex, target: Hex, kind: StrikeKind): Hex[];
   /** AI hint: the percentage of the Strikes on `strikeArea`. */
   readonly aiAreaPercent?: number;
+  /**
+   * AI hint (Gang Up): the owner's Strikes have `per` Attack for each other
+   * stack of its side next to the target that `counts`, to at most `max`.
+   * The AI's strike rates leave the bonus out and its threat map applies it
+   * by where the stacks stand, so walking up beside an enemy counts for the
+   * friends who strike it.
+   */
+  readonly aiPileOn?: {
+    readonly per: number;
+    readonly max: number;
+    counts(ally: BattleStack, owner: BattleStack): boolean;
+  };
   /** The owner retaliates against every melee attack (Stand Fast). */
   readonly unlimitedRetaliation?: boolean;
   /**
@@ -521,16 +533,6 @@ export interface AbilityDef {
   // Battle AI hints (core/battle/ai.ts; read only by the AI's evaluation
   // and candidate lists, never by the rules)
   /**
-   * The owner pulls a stack next to it in place of an attack (Reel In):
-   * its reach in hexes and HP limit against `target`. The AI counts an
-   * enemy shooter within the owner's walk plus this range as one it could
-   * pull out of shooting, and walks the owner into range before pulling.
-   */
-  aiPull?(
-    owner: BattleStack,
-    target: BattleStack,
-  ): { readonly range: number; readonly hp: number };
-  /**
    * The condition kind the owner's melee Strikes leave on what they strike
    * (Sticky: "stuck"). A shooter such a stack reaches cannot walk clear of
    * it, so the AI counts the shooter's exposure twice.
@@ -541,14 +543,6 @@ export interface AbilityDef {
    * the AI always tries the owner's walks onto them.
    */
   readonly aiWalkOnto?: readonly string[];
-  /**
-   * The owner's shot is a shell that lands at the next round's start
-   * (Lob): a shot Strike on the hex and one at `splashPercent` on every
-   * stack next to it, friend or foe. The AI values the shells in the air
-   * by the stacks expected on and around their hexes, and ranks the
-   * owner's shots at hexes so.
-   */
-  readonly aiShell?: { readonly splashPercent: number };
   /**
    * Shots by the owner's side at a stack next to the owner are x this
    * percent (Spotter). The AI's strike rates leave it out and its threat

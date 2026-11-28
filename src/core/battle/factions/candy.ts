@@ -4,14 +4,19 @@
  * Four O'Clock (granted to natives by the battle resolver while their owner
  * holds the building), and the two Commands.
  *
- * Engine pieces they lean on: the "cannot walk" condition flag and the
- * round-end turn (engine.ts `cannotWalk`, `aftersDue`), the per-round
- * "struck in melee" flag (`meleeStruckRound`), the re-aimed pull
- * (`pull(..., { reaim })`) and the abilities' battle-start hook.
+ * Engine pieces they lean on: the "cannot walk" condition flag, strike and
+ * return (`strikeAndReturn`), the teleport walk (flight), the shared breath
+ * (creature-abilities.ts), the per-round "struck in melee" flag
+ * (`meleeStruckRound`), the re-aimed pull (`pull(..., { reaim })`) and the
+ * abilities' battle-start hook.
+ *
+ * The cut Sugar Rush, Reel In, Afters and Long Pull stay registered: old
+ * battle saves carry them.
  */
 
 import { COMMANDS } from "../../../data/classes.ts";
 import { withinReach } from "../abilities.ts";
+import { breath } from "../creature-abilities.ts";
 import { hexDistance, sameHex } from "../hex.ts";
 import {
   ability,
@@ -38,6 +43,8 @@ import {
 
 /** Stuck's clock as Sticky, Come In, Dear and the Flypaper Ribbon make it. */
 export const STUCK_CLOCK = 2;
+/** Tight Knot: the clock of a Taffy Wrangler's own Stuck. */
+export const TIGHT_KNOT_CLOCK = 3;
 /** Reel In: range and HP per Wrangler (FACTION_CANDY 5, 5.1). */
 export const REEL_IN_RANGE = 6;
 export const LONG_PULL_RANGE = 8;
@@ -64,8 +71,20 @@ function turnOver(state: BattleState, id: StackId): boolean {
   );
 }
 
-function stick(fx: Effects, id: StackId, source: string): void {
-  fx.addCondition(id, { kind: "stuck", clock: STUCK_CLOCK, source });
+function stick(
+  fx: Effects,
+  id: StackId,
+  source: string,
+  clock: number = STUCK_CLOCK,
+): void {
+  fx.addCondition(id, { kind: "stuck", clock, source });
+}
+
+/** Stuck's clock in words. */
+function stuckClockText(clock: number | null): string {
+  if (clock === 1) return "until the end of this round";
+  if (clock === 2) return "until the end of the next round";
+  return clockText(clock);
 }
 
 /** Pulls a stack toward a hex until it is next to it (re-aimed each hex). */
@@ -98,7 +117,7 @@ export function registerCandy(): void {
     defaultClock: STUCK_CLOCK,
     cannotWalk: true,
     text: (c) =>
-      `Cannot walk ${clockText(c.clock)}; it may still attack a stack next to it, shoot, cast and act, and other rules may still move it.`,
+      `Cannot walk ${stuckClockText(c.clock)}; it may still attack a stack next to it, shoot, cast and act, and other rules may still move it.`,
   });
 
   // --- Birthright ----------------------------------------------------------
@@ -106,17 +125,51 @@ export function registerCandy(): void {
     id: "sticky",
     name: "Sticky",
     description:
-      "A stack this native stack strikes in melee, attacking or retaliating, becomes Stuck for 2 rounds: it cannot walk.",
+      "What it hits in melee cannot walk until the end of the next round.",
     aiMeleeMakes: "stuck",
     onStrike(ctx, owner) {
       if (owner.id !== ctx.attacker.id) return null;
       if (ctx.kind !== "melee" && ctx.kind !== "retaliation") return null;
       const target = ctx.defender.id;
-      return (fx) => stick(fx, target, owner.id);
+      const clock = owner.creature.abilities.includes("tight-knot")
+        ? TIGHT_KNOT_CLOCK
+        : STUCK_CLOCK;
+      return (fx) => stick(fx, target, owner.id, clock);
     },
   });
 
   // --- Units ---------------------------------------------------------------
+  registerAbility({
+    id: "run-run",
+    name: "Run, Run",
+    description: "Strikes and runs back to where he started.",
+    strikeAndReturn: true,
+  });
+
+  registerAbility({
+    id: "lasso",
+    name: "Lasso",
+    description: "What he attacks cannot retaliate.",
+    preventsRetaliation(ctx, owner) {
+      return owner.id === ctx.attacker.id;
+    },
+  });
+
+  registerAbility({
+    id: "crystal-breath",
+    name: "Crystal Breath",
+    description: "Also hits the stack behind the target.",
+    ...breath({ label: "Crystal Breath" }),
+  });
+
+  registerAbility({
+    id: "flight",
+    name: "Flies",
+    description:
+      "It flies to any free hex within its Speed, over anything in the way.",
+    teleportWalk: true,
+  });
+
   registerAct({
     id: "sugar-rush",
     name: "Sugar Rush",
@@ -215,7 +268,6 @@ export function registerCandy(): void {
     act: "reel-in",
     moveFirst: true,
     everyTurn: true,
-    aiPull: reelInLimits,
   });
 
   registerAbility({
@@ -241,6 +293,13 @@ export function registerCandy(): void {
   });
 
   // --- Drills --------------------------------------------------------------
+  // Read by Sticky above.
+  registerAbility({
+    id: "tight-knot",
+    name: "Tight Knot",
+    description: "His Stuck lasts 3 rounds.",
+  });
+
   registerAbility({
     id: "hot-from-the-oven",
     name: "Hot from the Oven",

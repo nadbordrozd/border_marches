@@ -5,7 +5,9 @@ Status: in the game and playable since the integration bead
 `border_marches-bzc.109`; the beads of
 [section 14](#14-implementation-beads) built it. Not yet balanced: the
 balance bead (8, bzc.118, simulations on the user's go-ahead) may move any
-number here. Written in the terms of
+number here. Traits and abilities revised by
+[CREATURES_V3.md](CREATURES_V3.md) (bead `border_marches-bzc.189`,
+2026-11-28). Written in the terms of
 [RULES_V2.md](RULES_V2.md), which governs. Damage and kills follow
 [GAME_DESIGN.md section 9](GAME_DESIGN.md#9-battle-rules-deterministic).
 Prices shared by every faction are in
@@ -31,14 +33,14 @@ stopped at four. It treats the rest of the Marches as guests who have not
 been asked in yet. Winders call it the best-kept landfall in the Marches.
 Sextons will not go in.
 
-| Property       | Value                                                                                                                                                                                           |
-| -------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Faction id     | `candy`                                                                                                                                                                                         |
-| Native terrain | Frosting, the Kingdom's own candy ground (100 per straight step instead of 125; section 11, bead bzc.115)                                                                                       |
-| Faction colour | `#e2589b` (strawberry pink)                                                                                                                                                                     |
-| Hero classes   | Nutcracker (might), Confectioner (magic)                                                                                                                                                        |
-| Remains, tags  | Every Candy creature leaves `sweets`, the first creatures that do (RULES_V2 1.5); none has an excluded condition                                                                                |
-| Play style     | Come in and stay. Taffy Wranglers reel enemies in, every native touch leaves them Stuck, Peppermint Archers shoot the stuck; Gingerbread Men hasten the heavy pieces, and the Dragon has afters |
+| Property       | Value                                                                                                                                                                                       |
+| -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Faction id     | `candy`                                                                                                                                                                                     |
+| Native terrain | Frosting, the Kingdom's own candy ground (100 per straight step instead of 125; section 11, bead bzc.115)                                                                                   |
+| Faction colour | `#e2589b` (strawberry pink)                                                                                                                                                                 |
+| Hero classes   | Nutcracker (might), Confectioner (magic)                                                                                                                                                    |
+| Remains, tags  | Every Candy creature leaves `sweets`, the first creatures that do (RULES_V2 1.5); none has an excluded condition                                                                            |
+| Play style     | Come in and stay. Every native touch leaves the enemy Stuck; Gingerbread Men raid and run home, Peppermint Archers shoot the stuck, and the Dragon flies in and breathes through two stacks |
 
 How it differs from the other three: the Realm wins with extra turns and
 pairs, the Restless by losing first and getting up, the Horde by blowing
@@ -58,7 +60,7 @@ damage or numbers.
   can always learn, so no second guarantee is needed. The level 2 condition
   tool is Wind, Share, Pass on or Feed (never Set off). Tier 5 pages
   (Double Time among them) come only from shrines and scrolls: a whole army
-  Heartened beside a Dragon with Afters is the strongest round the Kingdom
+  Heartened beside its Dragons is the strongest round the Kingdom
   could play, and it should be found, not built.
 - **Where it sits on the wheel.** The wheel places a faction at the
   direction of its weights summed as vectors (`leaningAngle`,
@@ -84,7 +86,8 @@ damage or numbers.
 ## 3. Birthright: Sticky
 
 > **Sticky.** A stack struck in melee by a native stack, by an attack or a
-> retaliation, gains **Stuck** with clock 2.
+> retaliation, gains **Stuck** with clock 2: it cannot walk until the end of
+> the next round. (A Taffy Wrangler with Tight Knot makes clock 3.)
 
 Attachment: on a native's Strike (RULES_V2 3.8), adding a condition rather
 than a Strike. The rule it bends: GAME_DESIGN 9.3, "Move: up to Speed hexes"
@@ -97,7 +100,7 @@ the walk of a move or a move and attack, nor any rule that replaces its walk
 open: attacking an adjacent stack, shooting (only with no enemy adjacent,
 as ever), casting, abilities that do not walk, Wait and Defend. Other rules
 may still move it: pushes, pulls, swaps and teleports (Launched, Hurl,
-Heave-Ho, the Change Places page, Reel In).
+Heave-Ho, the Change Places page, Come In, Dear).
 
 - **It is "you cannot leave", never "you cannot come".** Stuck comes from
   melee, so a stuck stack is always one already in contact, and it can
@@ -129,77 +132,60 @@ Heave-Ho, the Change Places page, Reel In).
 
 ## 4. Roster
 
-| Tier | Unit              |  HP | Atk | Def | Dmg | Speed | Shots | Growth/week | Cost                          |   FV | Abilities               |
-| ---: | ----------------- | --: | --: | --: | --: | ----: | ----: | ----------: | ----------------------------- | ---: | ----------------------- |
-|    1 | Gingerbread Man   |   9 |   4 |   3 |   2 |     6 |     - |          15 | 40 gold                       |   57 | Sugar Rush              |
-|    2 | Peppermint Archer |  11 |   7 |   3 |   3 |     5 |    10 |           9 | 120 gold                      |  108 | Sitting Ducks           |
-|    3 | Taffy Wrangler    |  24 |   8 |   6 |   5 |     6 |     - |           7 | 240 gold                      |  186 | Reel In                 |
-|    4 | Sugarplum         |  30 |   7 |   7 |   6 |     6 |     - |           4 | 430 gold + 1 essence          |  228 | Caster: Late Bell, Wind |
-|    5 | Gummy Bear        |  95 |  12 |  15 |  14 |     4 |     - |           2 | 1100 gold + 1 essence         |  857 | Chewy                   |
-|    6 | Rock Candy Dragon | 150 |  18 |  16 |  28 |     7 |     - |           1 | 3600 gold + 1 ore + 3 essence | 1750 | Afters                  |
+| Tier | Unit              |  HP | Atk | Def | Dmg | Speed | Shots | Growth/week | Cost                          |   FV | Abilities             |
+| ---: | ----------------- | --: | --: | --: | --: | ----: | ----: | ----------: | ----------------------------- | ---: | --------------------- |
+|    1 | Gingerbread Man   |   9 |   4 |   3 |   2 |     6 |     - |          15 | 40 gold                       |   57 | Run, Run              |
+|    2 | Peppermint Archer |  11 |   7 |   3 |   3 |     5 |    10 |           9 | 120 gold                      |  108 | Sitting Ducks         |
+|    3 | Taffy Wrangler    |  24 |   8 |   6 |   5 |     6 |     - |           7 | 240 gold                      |  186 | Lasso                 |
+|    4 | Sugarplum         |  30 |   7 |   7 |   6 |     6 |     - |           4 | 430 gold + 1 essence          |  228 | Caster: Late Bell     |
+|    5 | Gummy Bear        |  95 |  12 |  15 |  14 |     4 |     - |           2 | 1100 gold + 1 essence         |  857 | Chewy                 |
+|    6 | Rock Candy Dragon | 150 |  18 |  16 |  28 |     7 |     - |           1 | 3600 gold + 1 ore + 3 essence | 1750 | Crystal Breath, Flies |
 
 One week of all six dwellings: 10,880 gold, 1 ore, 9 essence; fight value
-7505 on paper, the lowest of the four on purpose: Afters (a second attack
-every round), Chewy (half of one blow a round), Reel In and Sticky are not
-in the fight value formula. Gold per FV follows ECONOMY 8.1: 0.70, 1.11,
-1.29, 1.89 for the caster, 1.28, and 2.06 for the Dragon, whose price pays
-for Afters. The slowest creature has Speed 4 (Gummy Bears), so a full army
-moves 1500 a day; an early army of Gingerbread Men and Peppermint Archers
-moves 1550.
+7505 on paper: Crystal Breath, Chewy (half of one blow a round), Lasso and
+Sticky are not in the fight value formula. Stats, costs and growth are still
+those from before CREATURES_V3; its section 5.2 changes them in a later work
+item. The slowest creature has Speed 4 (Gummy Bears), so a full army moves
+1500 a day; an early army of Gingerbread Men and Peppermint Archers moves 1550.
 
 The Gingerbread Man is the fastest tier 1 (Speed 6): it reaches the enemy
-first and starts the sticking. The Gummy Bear is a slow wall: its Defense
+first, sticks it and runs home. The Gummy Bear is a slow wall: its Defense
 15 is the highest of the playable tier 5s. Every creature is new art
 (section 10).
 
 ## 5. Abilities
 
-"Adjacent" means sharing a hex edge. Gates are fixed when the condition is
-made, from the maker's count at that moment.
+"Adjacent" means sharing a hex edge.
 
-| Unit              | Ability           | Exact rule                                                                                                                                                                                                                                                                                   |
-| ----------------- | ----------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Gingerbread Man   | **Sugar Rush**    | Activated, once per battle, in place of an attack (the Gingerbread Men may walk first): one other friendly stack adjacent to them gains Hastened with clock 2 and gate `{ hp, max: 20 x the Gingerbread Men's count }`.                                                                      |
-| Peppermint Archer | **Sitting Ducks** | The Peppermint Archers' shots are x 150% against a Stuck stack.                                                                                                                                                                                                                              |
-| Taffy Wrangler    | **Reel In**       | Activated, usable every turn, in place of an attack (the Wranglers may walk first): choose a stack of any side within 6 hexes whose total HP is at most 30 x the Wranglers' count. It is pulled toward the Wranglers until it is adjacent to them, as the Rigger's Tow pulls (RULES_V2 1.7). |
-| Sugarplum         | **Caster**        | Pages: **Late Bell** and **Wind**. `castPower` 1, `castDivisor` 2, `castCap` 8.                                                                                                                                                                                                              |
-| Gummy Bear        | **Chewy**         | The first melee Strike against the Gummy Bears each round, an attack or a retaliation, is x 50%.                                                                                                                                                                                             |
-| Rock Candy Dragon | **Afters**        | At the end of each round, before round-end events, the Dragons take an extra turn if they have taken none this round and bear no Hold; in it they cannot walk. Bends RULES_V2 1.6 (an extra turn follows at once).                                                                           |
+| Unit              | Ability            | Exact rule                                                                                                                                                |
+| ----------------- | ------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Gingerbread Man   | **Run, Run**       | After their melee attack, the retaliation and every reaction, the Gingerbread Men walk back to the hex they started the attack on (CREATURES_V3 3.8, P3). |
+| Peppermint Archer | **Sitting Ducks**  | The Peppermint Archers' shots are x 150% against a Stuck stack.                                                                                           |
+| Taffy Wrangler    | **Lasso**          | Stacks the Wranglers attack cannot retaliate.                                                                                                             |
+| Sugarplum         | **Caster**         | One page: **Late Bell**, cast once. `castPower` 1, `castDivisor` 2, `castCap` 8.                                                                          |
+| Gummy Bear        | **Chewy**          | The first melee Strike against the Gummy Bears each round, an attack or a retaliation, is x 50%.                                                          |
+| Rock Candy Dragon | **Crystal Breath** | The Dragons' melee attack also strikes the enemy on the hex behind the target, in a straight line, at full damage. Never a friend; it does not stick.     |
+| Rock Candy Dragon | **Flies**          | Their walk goes to any free hex within Speed, whatever is in the way.                                                                                     |
 
+- **Run, Run** needs no choice: it takes the place of a walk after the
+  attack. They stay where they struck if they are Stuck or the start hex is
+  taken.
 - **Late Bell** is the Clock tier 1 page (end Hastened on the target, then
-  Delayed, clock 2) and **Wind** the Clock tool (RULES_V2 2.7). Four
-  Sugarplums cast at Power 3; Wind adds 2 rounds to a Stuck or takes 2 from
-  an enemy's boon.
-- **Afters is the Dragons' one extra turn of the round** (RULES_V2 1.11):
-  a Dragon stack that ended Heartened earlier in the round, or took Double
-  Time's turn, has no Afters. It is drawn on the timeline as a second Dragon
-  slot at the end of the bar; several Dragon stacks take it in timeline
-  order. Like any extra turn it repeats no turn-start effects and restores
-  no retaliation. With no enemy adjacent, the Dragons defend.
-- **Reel In works on any side** (law 5): six Wranglers can pull one of
-  their own Dragons (150 HP) into the melee before Afters. The pull stops
-  before a blocking feature, a stack or the edge, and hazards on the way
-  apply; a stack already adjacent is not moved (the use is still spent for
-  the turn).
-- Chewy reads a per-round "struck in melee" flag; a Bomb or a shot does not
-  use it up.
-- Hastened from Sugar Rush moves a stack that has not acted this round to
-  the front of the queue (RULES_V2 1.6), and lasts the next round too.
+  Delayed, clock 2).
+- Chewy reads a per-round "struck in melee" flag; a shot does not use it up.
+- Cut by CREATURES_V3: Sugar Rush, Reel In, Wind and Afters (time tricks and
+  clicks).
 
 ### 5.1 Drills
 
 A Drill is bought once per player and then applies to all of that player's
 stacks of the creature (ECONOMY 6.3).
 
-| Drill building | Unit              | Ability               | Exact rule                                                                   |
-| -------------- | ----------------- | --------------------- | ---------------------------------------------------------------------------- |
-| Bread Oven     | Gingerbread Man   | **Hot from the Oven** | The Gingerbread Men start each battle Hastened, clock 1.                     |
-| Mint Press     | Peppermint Archer | **Cool Mint**         | A stack hit by the Peppermint Archers' shot gains Slowed 1, clock 2.         |
-| Pulling Hooks  | Taffy Wrangler    | **Long Pull**         | Reel In reaches 8 hexes, and its HP limit is doubled against a Slowed stack. |
-
-Cool Mint and Long Pull meet on Slowed, which Treacle, Whiteout and the
-Hedge-Clipper Shears also make: a Slowed stack of 60 HP per Wrangler comes
-in from 8 hexes.
+| Drill building | Unit              | Ability               | Exact rule                                                                    |
+| -------------- | ----------------- | --------------------- | ----------------------------------------------------------------------------- |
+| Bread Oven     | Gingerbread Man   | **Hot from the Oven** | The Gingerbread Men start each battle Hastened, clock 1.                      |
+| Mint Press     | Peppermint Archer | **Cool Mint**         | A stack hit by the Peppermint Archers' shot gains Slowed 1, clock 2.          |
+| Pulling Hooks  | Taffy Wrangler    | **Tight Knot**        | The Stuck the Wranglers' own Sticky makes has clock 3, attacking or replying. |
 
 ### 5.2 New content outside the faction
 
@@ -214,70 +200,34 @@ Stuck needs makers and users outside the Kingdom (section 3):
 
 Hero: a Nutcracker with Attack 2 and Defense 2. Enemies are MVP neutrals:
 Orc Brutes (HP 28, Atk 9, Def 6, Dmg 6, Speed 4) and neutral Bomb Chuckers
-(HP 12, Atk 6, Def 3, Dmg 3, Speed 4).
+(HP 12, Atk 6, Def 3, Dmg 3, Speed 4). Each is reproduced by
+`tests/core/battle/candy.test.ts`.
 
-### 6.1 Come in and sit down (Reel In, Sticky, Sitting Ducks)
+### 6.1 Raid and run home (Run, Run, Sticky, Sitting Ducks)
 
-Round 2. Taffy Wranglers (6) stand six hexes from 14 enemy Bomb Chuckers,
-who shelter behind 10 Orc Brutes. Gingerbread Men (12) and Peppermint
-Archers (15) are close by. Order: Wranglers and Gingerbread Men (Speed 6,
-slot order), Archers (5), then the neutrals (4).
+15 Gingerbread Men stand four hexes from 14 enemy Bomb Chuckers; 15
+Peppermint Archers wait behind.
 
-| Step                                           | Calculation                                         | Result                                                          |
-| ---------------------------------------------- | --------------------------------------------------- | --------------------------------------------------------------- |
-| Wranglers Reel In the Bomb Chuckers            | Limit 30 x 6 = 180; the Chuckers have 14 x 12 = 168 | Pulled 5 hexes, beside the Wranglers: they can no longer shoot  |
-| Gingerbread Men walk up and attack             | A 6, D 3, M 1.15; 12 x 2 x 1.15 = 27.6              | 27: 2 kills. **Chuckers 12, top 9**                             |
-| Sticky                                         | -                                                   | The Chuckers are Stuck until the end of round 3                 |
-| The Chuckers retaliate (ranged in melee, half) | A 6, D 5, M 1.05; 12 x 3 x 1.05 x 0.5 = 18.9        | 18: 2 kills. Gingerbread Men 10                                 |
-| Peppermint Archers shoot: Sitting Ducks x 150% | A 9, D 3, M 1.30; 15 x 3 x 1.30 x 1.50 = 87.75      | 87: 7 kills. **Chuckers 5, top 6**                              |
-| The Chuckers' turn                             | Stuck, beside two enemy stacks                      | They cannot walk clear to shoot; they hit back in melee at half |
+| Step                                     | Result                                        |
+| ---------------------------------------- | --------------------------------------------- |
+| The Gingerbread Men walk up and attack   | 34: 2 kills. The Chuckers are Stuck           |
+| The Chuckers retaliate (ranged in melee) | 18: 2 Gingerbread Men                         |
+| Run, Run                                 | The Gingerbread Men are back on their own hex |
+| The Archers shoot, Sitting Ducks x 150%  | 87: 8 kills. **Chuckers 4**                   |
 
-Without the combo the Chuckers shoot first (14 x 3 x 1.05 = 44: four
-Archers die) and the Archers answer for 58 (four kills). With it, nine of
-fourteen are gone in one round and the rest never shoot again while a
-native stands beside them.
+The raiders end where nothing can reach them first, and the shooters fire
+into a stack that cannot walk away.
 
-### 6.2 Afters (Sugar Rush, Chewy, Afters)
+### 6.2 Breathe and lasso (Crystal Breath, Flies, Lasso)
 
-The Kingdom attacks (so it moves first on a Speed tie). Army: Rock Candy
-Dragons (2), Gummy Bears (3), Gingerbread Men (15). Enemy: 20 Orc Brutes in
-one stack. Round 1: the Gingerbread Men walk up to
-the Dragons and Sugar Rush them: gate 20 x 15 = 300 HP, and two Dragons
-have exactly 300, so they are Hastened until the end of round 2.
+2 Dragons and 8 Taffy Wranglers face two stacks of 12 Brutes, one behind the
+other.
 
-| Step                                                                                        | Calculation                                             | Result                                                    |
-| ------------------------------------------------------------------------------------------- | ------------------------------------------------------- | --------------------------------------------------------- |
-| Round 2. The Dragons act first (Hastened), walk up and attack                               | A 20, D 6, M 1.70; 2 x 28 x 1.70 = 95.2                 | 95: 3 kills. **Brutes 17, top 17**, Stuck                 |
-| The Brutes retaliate                                                                        | A 9, D 18, M 20/29; 17 x 6 x 20/29 = 70.3               | 70: no kill. Dragons' top 80/150                          |
-| The Gummy Bears step in beside the Brutes                                                   | -                                                       | -                                                         |
-| The Brutes' turn: stuck, they cannot reach the Gingerbread Men; they attack the Gummy Bears | A 9, D 17, M 20/28; 17 x 6 x 20/28 x 0.5 (Chewy) = 36.4 | 36 (72 without Chewy): no kill. Gummy Bears' top 59/95    |
-| The Gummy Bears retaliate                                                                   | A 14, D 6, M 1.40; 3 x 14 x 1.40 = 58.8                 | 58: 2 kills. **Brutes 15, top 15**                        |
-| Round end: Afters. The Dragons attack again without walking                                 | 2 x 28 x 1.70 = 95.2                                    | 95: 3 kills, no retaliation (spent). **Brutes 12, top 4** |
-
-The Dragons alone deal 95 and take 70. With the combo they deal 190 for
-the same one retaliation, the Brutes cannot walk away to the soft
-Gingerbread Men, and the one blow they land is halved.
-
-### 6.3 Cross-faction: taffy-pulled goblins (guest Goblins)
-
-A Nutcracker hires 16 Goblins at a Horde outpost (40 gold each,
-[FACTION_GOBLINS.md](FACTION_GOBLINS.md#5-abilities): **Cannonball**, a
-special Strike at +25% per hex after being pushed or pulled to a stop
-beside an enemy). Six Taffy Wranglers stand beside 10 Orc Brutes; the
-Goblins are six hexes behind them.
-
-| Step                                    | Calculation                                         | Result                                                        |
-| --------------------------------------- | --------------------------------------------------- | ------------------------------------------------------------- |
-| The Wranglers Reel In their own Goblins | Limit 180; 16 Goblins have 160                      | Pulled 5 hexes; they stop beside the Wranglers and the Brutes |
-| Cannonball, +125%                       | A 6, D 6, M 1.00; 16 x 2 x 1.00 x 2.25 = 72         | 72: 2 kills, no retaliation. **Brutes 8, top 12**             |
-| The same Goblins walking there instead  | 16 x 2 x 1.00 = 32; retaliation 9 x 6 x 1.25 = 67.5 | 32 (1 kill) for 6 dead Goblins                                |
-
-Goblins are guests: they do not stick, and they are not Launched. A
-Gingerbread stack beside the Brutes does the sticking. The price: 640 gold
-of guests, a slot, and the Wranglers' action that turn. The same pull
-answers the Horde's own trick from the other side: a Horde army that Hurls
-its Goblins at the Kingdom's Archers lands them beside natives, who stick
-them there.
+| Step                                    | Result                                         |
+| --------------------------------------- | ---------------------------------------------- |
+| The Dragons fly in and attack the first | 95 on each stack: 3 kills each                 |
+| One retaliation                         | 37: no Dragon falls                            |
+| The Wranglers attack the same stack     | 48: 2 kills, **no retaliation** (Lasso), Stuck |
 
 ## 7. Hero classes
 
@@ -372,7 +322,7 @@ building per day. Costs marked "common" are in
 | Rock Candy Grotto (T6)           | 8000 gold, 10 wood, 5 ore, 8 essence | Gummy Den, Sugarplum Bower  | Rock Candy Dragons                                                                                                                                                                                  |
 | Bread Oven (Drill)               | 800 gold, 5 wood                     | Gingerbread House           | Gingerbread Men gain Hot from the Oven                                                                                                                                                              |
 | Mint Press (Drill)               | 1000 gold, 5 wood, 1 essence         | Mint Range                  | Peppermint Archers gain Cool Mint                                                                                                                                                                   |
-| Pulling Hooks (Drill)            | 1500 gold, 10 wood                   | Taffy Ranch                 | Taffy Wranglers gain Long Pull                                                                                                                                                                      |
+| Pulling Hooks (Drill)            | 1500 gold, 10 wood                   | Taffy Ranch                 | Taffy Wranglers gain Tight Knot                                                                                                                                                                     |
 | Bakery (special)                 | 1000 gold, 5 wood                    | Gingerbread House           | +8 Gingerbread Men a week in this town (the Gingerbread House grows 23)                                                                                                                             |
 | Larder (special)                 | 3000 gold, 5 wood, 3 essence         | Sugarplum Bower             | While its owner holds it, in that player's battles: when a native stack ends a walk on sweets, the sweets are consumed and the stack gains Hastened, clock 2, and is healed 5 x its count, reviving |
 | The Four O'Clock (Keystone Hall) | the Keystone                         | City Hall                   | Common Keystone effects, and every native stack in its owner's armies starts each battle Hastened, clock 1                                                                                          |
@@ -392,8 +342,8 @@ lightest on ore and the hungriest for essence of the four.
   in the middle game.
 - **The Larder is the Kingdom eating its own.** Its dead leave sweets; a
   native that walks onto them gets the sugar rush and the healing. The same
-  sweets feed a Restless Ghoul's Feast and a Banshee's Keen, so the Restless
-  deny it by eating first.
+  sweets are remains the Restless's raising uses too, so the Restless can
+  deny them.
 - Lean: **essence**, then gold. The Restless lean on ore and essence, the
   Realm on gold and wood, the Horde on wood.
 
@@ -581,14 +531,9 @@ zone (the last try of `preferFrosting`).
     no change; the evaluation should count "becomes Stuck" as a cost for
     an enemy shooter or caster walking next to a native, and as a gain for
     a native reaching one.
-  - Reel In: score each target within range and limit like the Ogre's Hurl,
-    preferring shooters and casters (a pulled shooter cannot shoot) and,
-    after the Long Pull drill, Slowed stacks; consider pulling an own
-    Dragon into contact.
-  - Sugar Rush: give Hastened to the strongest adjacent friendly stack that
-    has not acted and fits the gate; Sitting Ducks: prefer Stuck targets.
-  - Afters: the round-end turn is an ordinary turn without a walk (attack
-    an adjacent stack, else defend).
+  - Run, Run, Lasso, Crystal Breath and Flies need nothing new: the
+    rehearsal plays them, and the threat map reads the teleport walk.
+  - Sitting Ducks: prefer Stuck targets.
   - Chewy: an attacker choosing between Gummy Bears and a neighbour should
     see the halved blow in the rehearsal, as it already sees every modifier.
 - **Hero AI.** Crack! when two or more friendly stacks stand beside a stuck
@@ -607,29 +552,20 @@ The numbers above are hand-set to the existing scales (ECONOMY 8.1, BALANCE
 6). Confirming them needs the simulation runs of BALANCE.md section 1,
 which under the standing rule need the **user's go-ahead** before they run.
 
-**Expected matchups**, from the rules alone:
+**Expected matchups** and the numbers to tune were written for the
+abilities before CREATURES_V3 (Reel In, Afters). CREATURES_V3 sections 4 and
+5 give the measured targets for the new set; the stat changes of its section
+5.2 are a later work item, and matchups need the sims (on the user's
+go-ahead).
 
-| Against      | Expectation           | Why                                                                                                                                                                                                                                            |
-| ------------ | --------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| The Horde    | Slightly behind (45%) | Launched pushes stuck Goblins free and Bombs punish a Candy melee; the Horde's guild (Bloom 4, Storm 2) burns Stuck as Fuel. In return the Horde's shooters and Boomshamans are the easiest Reel In targets                                    |
-| The Realm    | Even (50%)            | Stuck stops Knights repositioning after a charge and Sworn swaps (a swap replaces the walk); but the Dragonslayer's Stand Fast answers Afters, and the Realm's Change Places page frees a stuck stack                                          |
-| The Restless | Even (50%)            | Skeletons want to stand and die, so Stuck costs them little; Banshees get silenced by contact; Pass on hands Stuck back; Ghouls and Keen feed on Candy sweets. Hush is allied to Clock, so neither side gets Fuel from the other's main school |
+**What to measure next, in order:**
 
-**What to measure and tune, in order:**
-
-1. The Rock Candy Dragon: price (3600 gold) and Damage (28) against
-   Afters. It is the lowest value per gold of the four tier 6 creatures on
-   paper (FV 354 per 1000 gold at the sim's prices; Realm 479, Restless
-   425, Horde 512) because Afters doubles its attacks; tier duels and the
-   late stage will show whether that is right.
+1. The Rock Candy Dragon: Crystal Breath at full damage against its price.
 2. Stuck's clock (2) and Sticky's reach (melee only). Clock 1 is the first
    lever if the Kingdom locks melee armies too well.
-3. Reel In: the limit of 30 HP per Wrangler, range 6, usable every turn.
-   Once per battle is the lever if shooters cannot live against it.
+3. Run, Run on a tier 1 that also sticks what it raids.
 4. Sitting Ducks (x 150%; x 125% is the step down) and Chewy (x 50%).
-5. The Gingerbread Man in tier 1 duels (Speed 6 on 9 HP) and the weekly
-   FV (7505, the lowest; the Restless have 7700).
-6. Guild weights and cap, the Bakery, and both Commands' reach (C + 4
+5. Guild weights and cap, the Bakery, and both Commands' reach (C + 4
    hexes for Come In, Dear).
 
 **Method.** The sim harness gains the Kingdom (`tests/sim/armies.ts`), then
@@ -677,6 +613,8 @@ and "cannot walk", round-end extra turns, the per-round melee flag) and 1b
 | Candy creatures leave sweets; the Larder eats them                                | Law 6 at last has its sweets; the sinister note lives in a special building                                                                                                                                                |
 | The Bakery grows creatures instead of paying income                               | A Heroes horde building gives the town its own economy; flagged for the balance bead                                                                                                                                       |
 | Native terrain Frosting, a candy ground of its own (bead bzc.115)                 | The orchestrator called the optional bead; supersedes "Snow as icing, no new ground". Frosting costs 125 (as the sand), 100 for Candy natives                                                                              |
+| Tight Knot lengthens the Wranglers' replies' Stuck too (bead bzc.189)             | "His Stuck lasts 3 rounds": one rule for every Stuck they make                                                                                                                                                             |
+| The Dragon's flight is its own ability, Flies (bead bzc.189)                      | Mist and Rotors are other creatures' names for the same teleport walk                                                                                                                                                      |
 | Eight named heroes, not six                                                       | The other factions have eight; the hero pool and the portrait list keep one shape                                                                                                                                          |
 | Appointment, not Late Bell, as the Confectioner's page                            | The battle AI casts damage better than set-up (BALANCE 7)                                                                                                                                                                  |
 | Flypaper Ribbon and the Pile On change are added outside the faction              | The admission rule needs makers and users of Stuck beyond the Kingdom                                                                                                                                                      |

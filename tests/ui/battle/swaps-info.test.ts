@@ -78,7 +78,7 @@ describe("previews of positional acts and clocks", () => {
       battle(
         {
           hero: { attack: 0, defense: 0, itemActs: ["a-pinch-of-sand"] },
-          stacks: [unit("ogre", 2, at(5, 5))],
+          stacks: [unit("ogre", 2, at(5, 5), { abilities: ["hurl"] })],
         },
         { stacks: [unit("squire", 5, at(6, 5))] },
       ),
@@ -125,16 +125,16 @@ describe("the info panel's abilities", () => {
     const s = createBattle(sc.engine).state;
     const info = stackInfo(s, getStack(s, "a2"));
     expect(info.abilities.map((a) => [a.name, a.source, a.activated])).toEqual([
-      ["Worry", "ability", null],
+      ["Savage Bite", "ability", null],
       ["Hit and Run", "drill", null],
-      ["Launched", "birthright", null],
+      ["Gang Up", "birthright", null],
     ]);
-    expect(info.birthright?.name).toBe("Launched");
+    expect(info.birthright?.name).toBe("Gang Up");
     expect(info.drills).toEqual(["Racing Track"]);
     const ogres = stackInfo(s, getStack(s, "a4"));
     expect(ogres.abilities[0]).toMatchObject({
-      name: "Hurl",
-      activated: "Every turn, instead of attacking. It may walk first.",
+      name: "Smash",
+      activated: null,
     });
   });
 

@@ -1,9 +1,9 @@
 /**
  * The battle AI with and against the Deepforge (FACTION_DWARVES.md
  * section 12, bead bzc.134), on hand-built boards: Stoke and Steam's
- * worth (when to Defend for Steam and when to strike), Ram, Lob's aim and
- * friendly splash, stepping off a marked hex, Turret, Spotter, Patch Up,
- * both Commands, and playing against stoked stacks (Set Off).
+ * worth (when to Defend for Steam and when to strike), Ram, Shellburst's
+ * aim, Turret, Spotter, Patch Up, both Commands, and playing against
+ * stoked stacks (Set Off). The Lob hints went with Lob (bead bzc.189).
  */
 import { describe, expect, it } from "vitest";
 import {
@@ -12,10 +12,7 @@ import {
   chooseAiAction,
   evaluateFor,
   getStack,
-  hexDistance,
   isAdjacent,
-  pendingShells,
-  scoreActions,
   stepHex,
 } from "../../../src/core/battle/index.ts";
 import type {
@@ -98,14 +95,6 @@ function ownThreat(s: BattleState, side: BattleSide): number {
 function heroAct(a: BattleAction) {
   expect(a.type).toBe("heroAct");
   return a as Extract<BattleAction, { type: "heroAct" }>;
-}
-
-/** The hex a shot or lob lands on. */
-function aim(s: BattleState, a: BattleAction): Hex {
-  if (a.type === "shootHex") return a.at;
-  expect(a.type).toBe("shoot");
-  if (a.type !== "shoot") throw new Error("not a shot");
-  return getStack(s, a.targetId).hex;
 }
 
 describe("Stoke and Steam", () => {
@@ -229,220 +218,26 @@ describe("Ram (doc 6.1)", () => {
   });
 });
 
-describe("Lob", () => {
-  it("lobs at an enemy that has acted rather than one still to act", () => {
-    // The Brutes (Speed 4) act before the Mortars (Speed 3): d0 waits and
-    // may still step off a marked hex, d1 walks a hex. Alike otherwise,
-    // the earlier stack would be the target.
-    const s0 = battle(
-      { ...STOKE, stacks: [unit("mortar", 4, at(1, 5), native)] },
-      {
-        stacks: [
-          unit("orc-brute", 10, at(12, 2)),
-          unit("orc-brute", 10, at(12, 8)),
-        ],
-      },
-    );
-    let s = play(s0, { type: "wait", stackId: "d0" }).state;
-    s = play(s, { type: "move", stackId: "d1", to: at(13, 8) }).state;
-    expect(s.activeStackId).toBe("a0");
-    for (const mode of MODES) {
-      const a = chooseAiAction(s, { mode });
-      expect(aim(s, a)).toEqual(at(13, 8));
-      const after = applyAction(s, a).state;
-      expect(pendingShells(after)).toHaveLength(1);
-    }
-  });
-
-  it("finds that target among many in fast mode too", () => {
-    // Four Brute stacks wait; the fifth has walked. Fast mode rehearses
-    // only its best few shots, ranked by the shell's worth.
-    const s0 = battle(
-      { ...STOKE, stacks: [unit("mortar", 4, at(1, 5), native)] },
-      {
-        stacks: [0, 2, 4, 6, 8].map((r) => unit("orc-brute", 10, at(12, r))),
-      },
-    );
-    let s = s0;
-    for (const id of ["d0", "d1", "d2", "d3"])
-      s = play(s, { type: "wait", stackId: id }).state;
-    s = play(s, { type: "move", stackId: "d4", to: at(13, 8) }).state;
-    expect(s.activeStackId).toBe("a0");
-    for (const mode of MODES)
-      expect(aim(s, chooseAiAction(s, { mode }))).toEqual(at(13, 8));
-  });
-
-  it("keeps its own stacks out of the splash", () => {
-    // Two like Brute stacks; Tinkers hold the larger one in melee.
-    const B = at(10, 3);
-    const s = until(
-      battle(
-        {
-          ...STOKE,
-          stacks: [
-            unit("mortar", 4, at(1, 5), native),
-            unit("tinker", 20, stepHex(B, W), native),
-          ],
-        },
-        {
-          stacks: [unit("orc-brute", 12, B), unit("orc-brute", 10, at(10, 8))],
-        },
-      ),
-      "a0",
-    );
-    for (const mode of MODES) {
-      const a = chooseAiAction(s, { mode });
-      const hex = aim(s, a);
-      expect(hexDistance(hex, getStack(s, "a1").hex)).toBeGreaterThan(1);
-      expect(hexDistance(hex, at(10, 8))).toBeLessThanOrEqual(1);
-    }
-  });
-
-  it("a shell in the air is worth its Strikes, and nothing once its Mortars are dead", () => {
+describe("Shellburst", () => {
+  it("the Mortars shoot into the crowd rather than at the loner", () => {
     const s = until(
       battle(
         { ...STOKE, stacks: [unit("mortar", 4, at(1, 5), native)] },
-        { stacks: [unit("orc-brute", 10, at(12, 5))] },
+        {
+          stacks: [
+            unit("orc-brute", 10, at(12, 1)),
+            unit("orc-brute", 10, at(12, 7)),
+            unit("orc-brute", 10, stepHex(at(12, 7), W)),
+          ],
+        },
       ),
       "a0",
     );
-    const lobbed = applyAction(s, {
-      type: "shoot",
-      stackId: "a0",
-      targetId: "d0",
-    }).state;
-    expect(pendingShells(lobbed)).toHaveLength(1);
-    const unlobbed = { ...lobbed, scheduled: [] };
-    expect(evaluateFor(lobbed, "attacker")).toBeGreaterThan(
-      evaluateFor(unlobbed, "attacker") + 50,
-    );
-    // The Brutes see it too.
-    expect(evaluateFor(lobbed, "defender")).toBeLessThan(
-      evaluateFor(unlobbed, "defender") - 50,
-    );
-    const dud = (b: BattleState) => patchStack(b, "a0", { count: 0 });
-    expect(evaluateFor(dud(lobbed), "defender")).toBeCloseTo(
-      evaluateFor(dud(unlobbed), "defender"),
-      6,
-    );
-  });
-});
-
-describe("stepping off a marked hex", () => {
-  /** A shell lands on `hex` next round, lobbed by attacker stack a0. */
-  function shelled(s: BattleState, hex: Hex): BattleState {
-    return {
-      ...s,
-      scheduled: [
-        ...s.scheduled,
-        {
-          id: 77,
-          round: s.round + 1,
-          phase: "start",
-          effect: {
-            id: "dwarves:shell",
-            args: { stackId: "a0", hex: { col: hex.col, row: hex.row } },
-          },
-          source: "ability:lob",
-          side: "attacker",
-        },
-      ],
-    };
-  }
-
-  it("a stack still to act walks off the shell's hex and splash", () => {
-    const B = at(12, 5);
-    const s = shelled(
-      battle(
-        { ...STOKE, stacks: [unit("mortar", 6, at(0, 5), native)] },
-        { stacks: [unit("orc-brute", 10, B)] },
-      ),
-      B,
-    );
-    expect(s.activeStackId).toBe("d0");
     for (const mode of MODES) {
       const a = chooseAiAction(s, { mode });
-      const after = applyAction(s, a).state;
-      expect(hexDistance(getStack(after, "d0").hex, B)).toBeGreaterThan(1);
+      expect(a).toMatchObject({ type: "shoot", stackId: "a0" });
+      expect(a.type === "shoot" && a.targetId).not.toBe("d0");
     }
-    // Staying put (a Defend) now costs about the shell's Strike.
-    const gap = (b: BattleState): number => {
-      const scored = scoreActions(b);
-      const stay = scored.find((x) => x.action.type === "defend")?.score ?? 0;
-      const off = Math.max(
-        ...scored
-          .filter(
-            (x) => x.action.type === "move" && hexDistance(x.action.to, B) > 1,
-          )
-          .map((x) => x.score),
-      );
-      return off - stay;
-    };
-    const plain = { ...s, scheduled: [] };
-    expect(gap(s)).toBeGreaterThan(gap(plain) + 50);
-  });
-
-  it("attacks from a hex outside the splash when one is free", () => {
-    // Brutes beside Tinkers, a shell due on the Brutes' own hex.
-    const B = at(8, 5);
-    const s = until(
-      shelled(
-        battle(
-          {
-            ...STOKE,
-            stacks: [
-              unit("mortar", 6, at(0, 9), native),
-              unit("tinker", 8, stepHex(B, W), native),
-            ],
-          },
-          { stacks: [unit("orc-brute", 10, B)] },
-        ),
-        B,
-      ),
-      "d0",
-    );
-    for (const mode of MODES) {
-      const a = chooseAiAction(s, { mode });
-      expect(a).toMatchObject({ type: "attack", targetId: "a1" });
-      if (a.type !== "attack") continue;
-      expect(hexDistance(a.from, B)).toBeGreaterThan(1);
-    }
-    // The blow from where they stand now costs about the shell's Strike.
-    const gap = (b: BattleState): number => {
-      const scored = scoreActions(b).filter((x) => x.action.type === "attack");
-      const from = (inside: boolean) =>
-        Math.max(
-          ...scored
-            .filter(
-              (x) =>
-                x.action.type === "attack" &&
-                hexDistance(x.action.from, B) > 1 !== inside,
-            )
-            .map((x) => x.score),
-        );
-      return from(false) - from(true);
-    };
-    const plain = { ...s, scheduled: [] };
-    expect(gap(s)).toBeGreaterThan(gap(plain) + 50);
-  });
-
-  it("an own stack is worth less standing in its own shell's splash", () => {
-    const X = at(10, 5);
-    const s = shelled(
-      battle(
-        {
-          ...STOKE,
-          stacks: [
-            unit("mortar", 6, at(0, 5), native),
-            unit("tinker", 20, at(2, 2), native),
-          ],
-        },
-        { stacks: [unit("orc-brute", 10, X)] },
-      ),
-      X,
-    );
-    const v = (h: Hex) => evaluateFor(moved(s, "a1", h), "attacker");
-    expect(v(stepHex(X, W))).toBeLessThan(v(stepHex(stepHex(X, W), W)) - 20);
   });
 });
 
@@ -550,14 +345,15 @@ describe("Spotter and Rotors", () => {
     }
   });
 
-  it("the fast estimate matches the evaluation with a spotter, shells and a Turret", () => {
+  it("the fast estimate matches the evaluation with a spotter and a Turret", () => {
     const s0 = battle(
       {
         ...STOKE,
         stacks: [
+          // Counts at which dividing Spotter out of a rate rounds exactly.
           unit("gyrocopter", 8, at(2, 5), native),
-          unit("rivet-gunner", 15, at(0, 5), native),
-          unit("mortar", 4, at(0, 8), native),
+          unit("rivet-gunner", 20, at(0, 5), native),
+          unit("mortar", 6, at(0, 8), native),
         ],
       },
       {
@@ -569,13 +365,7 @@ describe("Spotter and Rotors", () => {
         ],
       },
     );
-    let s = until(s0, "a2");
-    s = applyAction(s, { type: "shootHex", stackId: "a2", at: at(8, 4) }).state;
-    // The defenders' Mortars lob back, onto the Gunners.
-    s = until(s, "d2");
-    s = applyAction(s, { type: "shoot", stackId: "d2", targetId: "a1" }).state;
-    expect(pendingShells(s)).toHaveLength(2);
-    s = until(s, "a0");
+    const s = until(s0, "a0");
     const hexes = [at(3, 5), at(8, 5), at(8, 4), at(11, 2), at(1, 4)];
     for (const side of [s, steam(s, "d0", 2)]) {
       const fast = placedEstimates(side, hexes);
@@ -815,7 +605,7 @@ describe("Steam as Fuel", () => {
 
 describe("creature data the AI reads", () => {
   it("the Deepforge's AI hints sit on its abilities", () => {
-    expect(stats("mortar").abilities).toContain("lob");
+    expect(stats("mortar").abilities).toContain("shellburst");
     expect(stats("gyrocopter").abilities).toContain("spotter");
     expect(stats("steam-tank").abilities).toContain("ram");
   });

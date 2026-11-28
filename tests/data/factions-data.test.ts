@@ -122,11 +122,13 @@ describe("v0.2 faction data", () => {
 
   it("the casters' pages are the magic catalogue's spells", () => {
     registerSpells();
-    for (const id of ["friar", "gravecaller", "boomshaman"] as const) {
+    for (const id of ["friar", "gravecaller"] as const) {
       const pages = getCreature(id).caster?.pages ?? [];
       expect(pages, id).toHaveLength(2);
       for (const p of pages) expect(hasAct(p), p).toBe(true);
     }
     expect(getCreature("friar").caster?.pages).toEqual(["mend", "share"]);
+    expect(getCreature("boomshaman").caster?.pages).toEqual(["thunderclap"]);
+    expect(hasAct("thunderclap")).toBe(true);
   });
 });

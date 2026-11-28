@@ -52,7 +52,7 @@ describe("stackInfo", () => {
       ["Shots", "8/8", ""],
     ]);
     // The Bomb Chucker is the Horde's since v0.2 (FACTION_GOBLINS 5).
-    expect(info.ability?.name).toBe("Bomb");
+    expect(info.ability?.name).toBe("Splash Bomb");
   });
 });
 

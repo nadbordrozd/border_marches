@@ -65,12 +65,12 @@ describe("Candy Kingdom roster (section 4)", () => {
   it("abilities registered, sweets for remains, sprites as section 10.2", () => {
     const abilities = CANDY_CREATURES.map((c) => c.abilities ?? []);
     expect(abilities).toEqual([
-      ["sugar-rush"],
+      ["run-run"],
       ["sitting-ducks"],
-      ["reel-in"],
+      ["lasso"],
       [],
       ["chewy"],
-      ["afters"],
+      ["crystal-breath", "flight"],
     ]);
     for (const c of CANDY_CREATURES) {
       for (const a of c.abilities ?? []) expect(() => ability(a)).not.toThrow();
@@ -79,12 +79,12 @@ describe("Candy Kingdom roster (section 4)", () => {
       expect(c.faction).toBe("candy");
     }
     expect(getCreature("sugarplum").caster).toEqual({
-      pages: ["late-bell", "wind"],
+      pages: ["late-bell"],
       castPower: 1,
       castDivisor: 2,
       castCap: 8,
     });
-    for (const p of ["late-bell", "wind"]) expect(hasAct(p)).toBe(true);
+    expect(hasAct("late-bell")).toBe(true);
   });
 });
 
@@ -191,9 +191,9 @@ describe("The Confectionery (section 9)", () => {
     ).toEqual([
       { creature: "gingerbread-man", ability: "hot-from-the-oven" },
       { creature: "peppermint-archer", ability: "cool-mint" },
-      { creature: "taffy-wrangler", ability: "long-pull" },
+      { creature: "taffy-wrangler", ability: "tight-knot" },
     ]);
-    for (const id of ["hot-from-the-oven", "cool-mint", "long-pull"])
+    for (const id of ["hot-from-the-oven", "cool-mint", "tight-knot"])
       expect(() => ability(id)).not.toThrow();
     expect(b("bakery").growthExtra).toEqual({
       creature: "gingerbread-man",

@@ -139,8 +139,10 @@ function armyFromGame(
   const flinger = specials.includes(SPECIALS.greatFlinger);
   // Candy Kingdom specials ride on the natives as abilities (FACTION_CANDY
   // 9): the Larder eats sweets, The Four O'Clock starts them Hastened; so
-  // does the Deepforge's Great Boiler (FACTION_DWARVES 9): Steam 1.
+  // does the Deepforge's Great Boiler (FACTION_DWARVES 9): Steam 1. The
+  // Horde's Launch Ramp makes natives Launched (FACTION_GOBLINS 9).
   const nativeExtras = [
+    ...(specials.includes(SPECIALS.launchRamp) ? ["launched"] : []),
     ...(flinger ? ["cannonball"] : []),
     ...(specials.includes(SPECIALS.larder) ? ["larder"] : []),
     ...(specials.includes(SPECIALS.fourOClock) ? ["the-four-oclock"] : []),

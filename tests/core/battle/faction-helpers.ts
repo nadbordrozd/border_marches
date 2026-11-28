@@ -38,10 +38,20 @@ export function unit(
   id: CreatureId,
   count: number,
   hex: Hex,
-  opts: { native?: boolean; extra?: string[]; topHp?: number } = {},
+  opts: {
+    native?: boolean;
+    extra?: string[];
+    topHp?: number;
+    /** Replaces the creature's abilities (a cut one, as old saves have). */
+    abilities?: string[];
+  } = {},
 ): BattleStackSetup {
+  const creature = stats(id, ...(opts.extra ?? []));
   return {
-    creature: stats(id, ...(opts.extra ?? [])),
+    creature:
+      opts.abilities === undefined
+        ? creature
+        : { ...creature, abilities: [...opts.abilities] },
     count,
     hex,
     ...(opts.native !== undefined ? { native: opts.native } : {}),

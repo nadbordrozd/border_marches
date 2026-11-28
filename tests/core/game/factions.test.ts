@@ -170,7 +170,7 @@ describe.each(FACTIONS)("%s", (faction) => {
         : {
             birthright: {
               undead: "not-done-yet",
-              goblins: "launched",
+              goblins: "gang-up",
               candy: "sticky",
               dwarves: "stoke",
             }[faction as "undead" | "goblins" | "candy" | "dwarves"],

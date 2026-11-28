@@ -93,7 +93,7 @@ describe("Deepforge roster (section 4)", () => {
       ["patch-up"],
       ["hot-rivets"],
       ["rotors", "spotter"],
-      ["lob"],
+      ["shellburst"],
       ["ram"],
       ["turret"],
     ]);
@@ -112,9 +112,9 @@ describe("Deepforge roster (section 4)", () => {
     ]);
     // The three Drills' abilities and the Keystone's.
     for (const id of [
-      "salvage",
+      "full-toolbox",
       "red-hot-rivets",
-      "incendiary-shells",
+      "armour-piercing",
       "the-great-boiler",
       "stoke",
     ])
@@ -222,9 +222,9 @@ describe("The Steamworks (section 9)", () => {
     expect(
       ["scrap-heap", "rivet-forge", "powder-magazine"].map((id) => b(id).drill),
     ).toEqual([
-      { creature: "tinker", ability: "salvage" },
+      { creature: "tinker", ability: "full-toolbox" },
       { creature: "rivet-gunner", ability: "red-hot-rivets" },
-      { creature: "mortar", ability: "incendiary-shells" },
+      { creature: "mortar", ability: "armour-piercing" },
     ]);
     expect(b("deep-shaft").income).toEqual({ ore: 1 });
     expect(b("repair-yard").special).toBe("repair-yard");

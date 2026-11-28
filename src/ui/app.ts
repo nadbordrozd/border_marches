@@ -253,9 +253,9 @@ function createMapGame(setup: GameSetup): GameState {
 const PLAY_STYLE: Readonly<Partial<Record<FactionId, string>>> = {
   humans: "Steady: paired stacks share heals and swap places.",
   undead: "Attrition: the fallen rise once; outlast the enemy.",
-  goblins: "Explosive: bomb freely; your own goblins fly off unhurt.",
-  candy: "Clinging: what you strike stays put; reel it in, shoot it.",
-  dwarves: "Siege: Defend to stoke steam; shell where they will stand.",
+  goblins: "Swarm: surround one target; every friend by it adds Attack.",
+  candy: "Clinging: what you strike stays put; then shoot or run.",
+  dwarves: "Siege: Defend to stoke steam; let them come to you.",
 };
 
 /**
