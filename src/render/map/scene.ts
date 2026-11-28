@@ -65,6 +65,7 @@ import type { GroundLayout } from "./ground";
 import { peaksOf } from "../../assets/peaks";
 import { buildPeakField, placePeaks } from "./peaks";
 import type { PeakField, PeakSprite, PeakTable, PlacedPeak } from "./peaks";
+import type { PlacedReef } from "./reefs";
 import { CREATURES, isCreatureId } from "../../data/creatures";
 
 const CELL = CELL_PX;
@@ -386,6 +387,30 @@ export function doodadEntry(d: DoodadPlacement): SceneEntry {
       dh: d.h,
     },
   ]);
+}
+
+/**
+ * A rock of a sea reef (reefs.ts, bead bzc.176), sorted by its waterline;
+ * the water round it is painted with the ground.
+ */
+export function reefEntry(rock: PlacedReef): SceneEntry {
+  return entry(
+    "TALL_BODY",
+    (rock.baseY - 1) / CELL,
+    rock.baseX / CELL,
+    LAYER.TERRAIN,
+    [
+      {
+        key: rock.key,
+        sx: 0,
+        sy: 0,
+        sw: rock.w,
+        sh: rock.h,
+        dx: rock.x,
+        dy: rock.y,
+      },
+    ],
+  );
 }
 
 /**

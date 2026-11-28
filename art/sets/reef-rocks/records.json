@@ -1,0 +1,653 @@
+{
+  "cluster-a": {
+    "id": "cluster-a",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "b183e26f-70d4-4dfa-b2f6-fd20dba0b1b9",
+    "submittedAt": "2026-11-28T21:34:01.078Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-reef.txt",
+          "text": "Class: one small cluster of reef rocks standing in the sea on a turn-based adventure map, cute and chunky, seen from the front with the camera slightly above it: we see its front faces and a little of its top, never a plan from straight above. Rounded, smooth, weathered sea rocks with big simple facets, thick single-colour black outline, flat colours with one shadow tone, low detail. The sea is not drawn: the bottom of the rocks is a flat waterline, the lowest thing in the image, and all around is the empty transparent background."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: each image a different small cluster of two to four reef rocks of light blue-grey stone #93a6ae with #607882 shadows and pale #c3d0d0 lit tops, of different shapes: a tall rounded one with two small ones, a pair of leaning boulders, a flat wide ledge with a knob, a trio of pointed stubs. Some carry one small thing: a tuft of green seaweed #4f9a5a, a little pink coral #f07aa0, a little orange coral #f39a4a, a few pale barnacles or an orange starfish; others are bare stone. About four fifths of the image wide and about half of its height."
+        }
+      ],
+      "style_image": {
+        "source": "file art/masters/sea-objects/pearl-bed-a-0.png sha256 3e7fd09c490fff00852e11637c9ff52bb9e7e1ca061dfd250c1bea63c506dae5",
+        "usage": "copy only the thick black outline, the pixel size, the chunky rounded rock shapes with flat shading and one shadow tone and the slightly-from-above front viewing angle; not the clams, pearls or starfish, not the foam and not the layout"
+      },
+      "image_size": {
+        "width": 64,
+        "height": 64
+      },
+      "no_background": true,
+      "seed": 176201,
+      "style_options": {
+        "color_palette": false,
+        "outline": true,
+        "detail": true,
+        "shading": true
+      },
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one small cluster of reef rocks standing in the sea on a turn-based adventure map, cute and chunky, seen from the front with the camera slightly above it: we see its front faces and a little of its top, never a plan from straight above. Rounded, smooth, weathered sea rocks with big simple facets, thick single-colour black outline, flat colours with one shadow tone, low detail. The sea is not drawn: the bottom of the rocks is a flat waterline, the lowest thing in the image, and all around is the empty transparent background. Subject: each image a different small cluster of two to four reef rocks of light blue-grey stone #93a6ae with #607882 shadows and pale #c3d0d0 lit tops, of different shapes: a tall rounded one with two small ones, a pair of leaning boulders, a flat wide ledge with a knob, a trio of pointed stubs. Some carry one small thing: a tuft of green seaweed #4f9a5a, a little pink coral #f07aa0, a little orange coral #f39a4a, a few pale barnacles or an orange starfish; others are bare stone. About four fifths of the image wide and about half of its height. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, water, sea surface, waves, foam, ripples, island, sand, beach, grass, tree, palm, mountain, snow, lava, pedestal, ground plate, platform, terrain slab, cast shadow, background, sky, person, creature, fish, face, ship, lighthouse."
+    },
+    "at": "2026-11-28T21:35:24.816Z",
+    "usageUsd": 0.0816798164844513,
+    "candidates": [
+      {
+        "file": "cluster-a-0.png",
+        "sha256": "5bc0d058083119a3fddb6af0d4858704a63849938f77d3aa685854eeccd7b536",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "cluster-a-1.png",
+        "sha256": "384e32085b7c1a51c45dd3e4cc77d3d26adef4865ba69c38df1f4d84cf1444f7",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "cluster-a-2.png",
+        "sha256": "e666046df8c02172808554097b9b1222719ed2c19b4ea06640f2025b47b0d956",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "cluster-a-3.png",
+        "sha256": "9ed10fb0f5778b92a0c456f36d5edd69f7578c0357fe00f8a67a0d5cadd3d460",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "cluster-a-4.png",
+        "sha256": "064c7089c9aad891beb39f27d81357238b5e475e4b2ef0df88fe1e58152d321a",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "cluster-a-5.png",
+        "sha256": "ce14caaff3b51b6440fbde81afe14cbbbd541fdfaec3ae2607e7f4dd0561d29b",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "cluster-a-6.png",
+        "sha256": "52a52938461b972b716d5aa37a438593caeaa2d11a7bca2cbb242b0535b9dd83",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "cluster-a-7.png",
+        "sha256": "561329e4cea1448ba1377bf28d625b0326401f6d54c347a45dbdd706d4a4f8b0",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "cluster-a-8.png",
+        "sha256": "4b120b6de3e62228921a8a6a961ed3a3601d0b2516a109e5fbc9c121fdd55432",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "cluster-a-9.png",
+        "sha256": "d320538d79f94b92106f2fb5255e3a21cef40440b838a0414db422418805a6c9",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "cluster-a-10.png",
+        "sha256": "35b1312406286346e3de7d2dfcbfe00244b5847d3ed6038c17d427df10f86e5c",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "cluster-a-11.png",
+        "sha256": "780e9f3aa7b05020b1c639052cc008ddabb51aa1e06133558e21c1efa54dd333",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "cluster-a-12.png",
+        "sha256": "2da1c106510415c253568706f06c3d422d75295bfcbed843d6ed1acd9828dc3d",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "cluster-a-13.png",
+        "sha256": "e63a08d929efd97566768f1855fd1bc6b60fc4beaabc133a91ef60b66adf59a0",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "cluster-a-14.png",
+        "sha256": "8d28309bd3c783723e66bb9cbc3598a5e2ad138ae4ed15c3e60a62ebecdcdf60",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "cluster-a-15.png",
+        "sha256": "7d5c73f414734792afe49b222f0e163bb9cf3011c6299644f673d0e169361d2b",
+        "width": 64,
+        "height": 64
+      }
+    ]
+  },
+  "stub-a": {
+    "id": "stub-a",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "cf2c748e-0983-4f86-b291-05d72c0c91b9",
+    "submittedAt": "2026-11-28T21:35:40.484Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-reef.txt",
+          "text": "Class: one small cluster of reef rocks standing in the sea on a turn-based adventure map, cute and chunky, seen from the front with the camera slightly above it: we see its front faces and a little of its top, never a plan from straight above. Rounded, smooth, weathered sea rocks with big simple facets, thick single-colour black outline, flat colours with one shadow tone, low detail. The sea is not drawn: the bottom of the rocks is a flat waterline, the lowest thing in the image, and all around is the empty transparent background."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: each image a different single small low sea rock or a pair of tiny ones, of light blue-grey stone #93a6ae with #607882 shadows and a pale #c3d0d0 lit top: low angular and rounded stubs, wider than tall, bare stone. About four fifths of the image wide."
+        }
+      ],
+      "style_image": {
+        "source": "file art/masters/sea-objects/pearl-bed-a-0.png sha256 3e7fd09c490fff00852e11637c9ff52bb9e7e1ca061dfd250c1bea63c506dae5",
+        "usage": "copy only the thick black outline, the pixel size, the chunky rounded rock shapes with flat shading and one shadow tone and the slightly-from-above front viewing angle; not the clams, pearls or starfish, not the foam and not the layout"
+      },
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "seed": 176202,
+      "style_options": {
+        "color_palette": false,
+        "outline": true,
+        "detail": true,
+        "shading": true
+      },
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one small cluster of reef rocks standing in the sea on a turn-based adventure map, cute and chunky, seen from the front with the camera slightly above it: we see its front faces and a little of its top, never a plan from straight above. Rounded, smooth, weathered sea rocks with big simple facets, thick single-colour black outline, flat colours with one shadow tone, low detail. The sea is not drawn: the bottom of the rocks is a flat waterline, the lowest thing in the image, and all around is the empty transparent background. Subject: each image a different single small low sea rock or a pair of tiny ones, of light blue-grey stone #93a6ae with #607882 shadows and a pale #c3d0d0 lit top: low angular and rounded stubs, wider than tall, bare stone. About four fifths of the image wide. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, water, sea surface, waves, foam, ripples, island, sand, beach, grass, tree, palm, mountain, snow, lava, pedestal, ground plate, platform, terrain slab, cast shadow, background, sky, person, creature, fish, face, ship, lighthouse."
+    },
+    "at": "2026-11-28T21:37:09.503Z",
+    "usageUsd": 0.08176779426468743,
+    "candidates": [
+      {
+        "file": "stub-a-0.png",
+        "sha256": "e76b4826a5c74c3b0d15581a0a2c594734a733ccaa0df2c164b43eb9342620f8",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "stub-a-1.png",
+        "sha256": "00e5fd82bc39d5cb54ec24d21d88d4637ca82c639be9aecb8275c6f42b5cefb2",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "stub-a-2.png",
+        "sha256": "84d56c5b314c53da8a908129d2b01438b53c64363e410a1342c646a82de5fb46",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "stub-a-3.png",
+        "sha256": "731aeb687e9b5270f1ab51f00a991ae698fc3d8fb9a4246b0eb2ad5f6e09c2f1",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "stub-a-4.png",
+        "sha256": "708f1507c142176ecf81450b65722f1b99434f39f0610b1a8b349432f635f344",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "stub-a-5.png",
+        "sha256": "5d81103af2e240db718999cc6aaeed31e303cd4725ed62659f83a4e9d3a8d4ec",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "stub-a-6.png",
+        "sha256": "bd25c59749a9d14726253f8d7f2b81d3d9393b9ba29a6a7c40a22826d0aa1689",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "stub-a-7.png",
+        "sha256": "8cf86d67733a5a87c25f6aa8da32ce99d98fed7a02896f5c1be9c86f2ef1398c",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "stub-a-8.png",
+        "sha256": "5c4d1c9f7b4243955777ebd8579f113dd5c668025e7cade4c232805443252727",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "stub-a-9.png",
+        "sha256": "38700e1854ab268b4e2e0cebf9a3554f24d1f0548d6f79d5099035346d76cbed",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "stub-a-10.png",
+        "sha256": "9de21faf0669857f1e289faa8d2f5a68c2b410493ecb9500593cb2a1f03b4c36",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "stub-a-11.png",
+        "sha256": "83f7c4bef1ad22caa45da839f5951659e100f1a3b7cd40e673d9304504305ba1",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "stub-a-12.png",
+        "sha256": "faf130df9943f6cd22f0f35c379da00089b185bcc7fef657b4392cf353e16323",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "stub-a-13.png",
+        "sha256": "3ee36be0d1c1d4ea3339ea19c8ed337cbbfdc682b28fdb8517892e8f3c827ff5",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "stub-a-14.png",
+        "sha256": "b24f54a142b5441af56f78fd61be0ead0ee7f20117274eeff76c858700d793a8",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "stub-a-15.png",
+        "sha256": "1c62222080b0939de33bd177a03bed578a7ef54cfc6355667a2b0c50e2d04573",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "stub-a-16.png",
+        "sha256": "3b84579b2442c1c31b258763b8a7bd9d0288e916f564b7d8be74cea630363424",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "stub-a-17.png",
+        "sha256": "418c21be637053cf52888d1922797ca7f87636765146b54d85c302014fb760f5",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "stub-a-18.png",
+        "sha256": "56afb92fbe0a8115dc9df0e31a6fdb44a495644eab357e04e18c891b22e220d7",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "stub-a-19.png",
+        "sha256": "89b68aac0be870cebb462bfad91365a036eb83042640273b3731dde5bf3f8608",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "stub-a-20.png",
+        "sha256": "e4a16cba2fa20a2f30452c95401aa5a102cb42bf891a63a46bf1432174ef9665",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "stub-a-21.png",
+        "sha256": "1004fa4956f9fdec528efa7d07dce9455d6694ba645faa21eae4e7846897c15c",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "stub-a-22.png",
+        "sha256": "633a3ef7413661663e7a1ca6b9523843e86a7008fe150650462fe272fbaabd4a",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "stub-a-23.png",
+        "sha256": "0cdf49d5e1dcacad932baa62d1c86b621454fc318407d8c0ac0ae612d6cd3198",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "stub-a-24.png",
+        "sha256": "f58bb996f237edcd1b78adac5de0a7bd8c2f785527a9a862e3015b74bfb95e5c",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "stub-a-25.png",
+        "sha256": "e71d9ba0dcf6571ce5068a31f8e63f22b4543f07c9e246b626c663db6fa6d30e",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "stub-a-26.png",
+        "sha256": "2ef2e9a5747ca8ef86754c0edf053a0928607512e9cd7e6aaa885cc7e96f3ad6",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "stub-a-27.png",
+        "sha256": "2908a6963a5e6f8bd7dd3e25071d3542e2edbe67da63d89124d2fa4bcb174ebc",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "stub-a-28.png",
+        "sha256": "f34bcf47ff84f6822472efdc119b4810dd7918e4e92f5498d9326fc070c8f6e1",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "stub-a-29.png",
+        "sha256": "7b178c4d03a3c198e6ef4a14f0ebeac3276beb603dbc6f1d6402e8706d22f790",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "stub-a-30.png",
+        "sha256": "5a9a51186f599fe09b9b5beb2409ad973ad17d454d5f69b706111f1016d3b713",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "stub-a-31.png",
+        "sha256": "f6ce1b1e71041aa1ec50e45b94faabd8006d4e7bee4d4f734d9d07c8d6d367f9",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "stub-a-32.png",
+        "sha256": "2c65c0483f32877c7ab3f9919255c3944e55c96b39a4a8efc5efe824374ae261",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "stub-a-33.png",
+        "sha256": "0f8c57daf76a61017963d0edc112cd6719b353485d27689094f2efe1b50e56b4",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "stub-a-34.png",
+        "sha256": "58726fd2769f2b25ba25392dd25a502bbc1672085742002a8e6c71ae66ff950a",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "stub-a-35.png",
+        "sha256": "504920049f0e4748e3e4050f0638474dda97433306ccafa7e49b90a56ee96f92",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "stub-a-36.png",
+        "sha256": "54aff71287b0879c1253e9a600d205c854f3b0287807fedb65b1a23c727b2d99",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "stub-a-37.png",
+        "sha256": "b3a699640d6ac716b2c6b968f118c79a92f133d6171b66a20db64cd559cafe3c",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "stub-a-38.png",
+        "sha256": "6da1a938d772db39da5c85c4b5c974e348a1d2669630fec14f2e8a19676996ee",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "stub-a-39.png",
+        "sha256": "bdae142c74601afa3b1646b3f04660b300c43e25d2adcd628d5db69c932301b9",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "stub-a-40.png",
+        "sha256": "4fdb43effcce6e0248a10662ef71c54031a18427668eecb1c9a2d04271553c66",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "stub-a-41.png",
+        "sha256": "33335a181d8eaad6668697cef711f20869f992bcb7fea48ee0ef3e85a5b2e9f6",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "stub-a-42.png",
+        "sha256": "544150e687119e10453fa00722b5f9f493d3f9d96a2815f0e4eaa4af601cbb67",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "stub-a-43.png",
+        "sha256": "8336a4be566f41fa654606baefab48bb322fa472c4a9b602295149cb5e24bbd5",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "stub-a-44.png",
+        "sha256": "d2eb7d8862c80968fb109b7aa416bb90375ad0c3d7c73eed511be1a3ab4d60e0",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "stub-a-45.png",
+        "sha256": "376c7ba2e266fdcbd874c8bf7fed5c8df112a43c6c68db45a759a6b04e1275ed",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "stub-a-46.png",
+        "sha256": "b99435f98c81d2b5e57201b99d5d7f5be66125f78f7ab128bd38c4b2ef329700",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "stub-a-47.png",
+        "sha256": "d982ca8d5bff97017956bcc3f458d5205f8a38ab7c38f959429102acb9004429",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "stub-a-48.png",
+        "sha256": "50e929fcaf3e270197b68ec69408ca5c3969958a80570029dba21f67127ffb08",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "stub-a-49.png",
+        "sha256": "17fe42685f75ab677adbeb84560ef3a6e5666d49464216f78f92b4669f6225b2",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "stub-a-50.png",
+        "sha256": "7bbc0d71b0e7ba492f247f52457402230e7967dcbfc040e5f8c8e8d226e55d60",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "stub-a-51.png",
+        "sha256": "d7da769d52b09726212ad34d7d1a40fabd293e229a878531bb5725f864faac86",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "stub-a-52.png",
+        "sha256": "61d6c783fde3781cc79812da3d3b0de94892de14f22ccc27915e5c3b3665a6d6",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "stub-a-53.png",
+        "sha256": "c65953c785b06a200d460b090c638c01e816010c7de26969779c47c993d0eea4",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "stub-a-54.png",
+        "sha256": "03136798395c09d1a24473c0106ae0f2e364083998f1ef68447a530990c2da2c",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "stub-a-55.png",
+        "sha256": "9e5dda024ddcbe07328e2bac11af3f3117779896128945180515fa9ef31915fc",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "stub-a-56.png",
+        "sha256": "e9c2bba5ff81a537f6d51c3f61dff133f9efbfbfbc16f1ec76139e1e60f38a9a",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "stub-a-57.png",
+        "sha256": "96122be9b730468cca984d29bfa82ed63e94b1822995a88edecf0350970679f2",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "stub-a-58.png",
+        "sha256": "d7b9437ec95b881ccc682adcb8ad60694ab3432e971259c63e888f8e1e97c948",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "stub-a-59.png",
+        "sha256": "9dbedfe676266c302f0831925a16661a7939691ce68bffe77e7040720d3901eb",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "stub-a-60.png",
+        "sha256": "aa9d2b2989389a7cd5ab308e2f03173b8f2e280767775121750882d880334194",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "stub-a-61.png",
+        "sha256": "87956455e3911ed96a1400368271c8069e9b1b3e0728dbec6cf4a58a0590dc5f",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "stub-a-62.png",
+        "sha256": "7d31f259104ca0cdfdce83ac2140b60d1dfc716a007c01291b7d2342ef7db093",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "stub-a-63.png",
+        "sha256": "08b778e524012ac6d40e5f81f81135d8149eabde51aee0a30c1185cc760a948a",
+        "width": 32,
+        "height": 32
+      }
+    ]
+  },
+  "stack-a": {
+    "id": "stack-a",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "83b644d5-9c0c-40e4-9b45-e408b6ecca61",
+    "submittedAt": "2026-11-28T21:37:09.611Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-reef.txt",
+          "text": "Class: one small cluster of reef rocks standing in the sea on a turn-based adventure map, cute and chunky, seen from the front with the camera slightly above it: we see its front faces and a little of its top, never a plan from straight above. Rounded, smooth, weathered sea rocks with big simple facets, thick single-colour black outline, flat colours with one shadow tone, low detail. The sea is not drawn: the bottom of the rocks is a flat waterline, the lowest thing in the image, and all around is the empty transparent background."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: each image a different chunky sea stack of light blue-grey stone #93a6ae with #607882 shadows and pale #c3d0d0 lit tops, with two or three small rocks at its foot: one fat rounded pinnacle with a green tuft of sea grass on top, a natural rock arch with a hole through it, two leaning pillars, a stepped knobbly crag with pink coral #f07aa0 at its foot. About three quarters of the image wide and three quarters of its height."
+        }
+      ],
+      "style_image": {
+        "source": "file art/masters/sea-objects/pearl-bed-a-0.png sha256 3e7fd09c490fff00852e11637c9ff52bb9e7e1ca061dfd250c1bea63c506dae5",
+        "usage": "copy only the thick black outline, the pixel size, the chunky rounded rock shapes with flat shading and one shadow tone and the slightly-from-above front viewing angle; not the clams, pearls or starfish, not the foam and not the layout"
+      },
+      "image_size": {
+        "width": 96,
+        "height": 96
+      },
+      "no_background": true,
+      "seed": 176203,
+      "style_options": {
+        "color_palette": false,
+        "outline": true,
+        "detail": true,
+        "shading": true
+      },
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one small cluster of reef rocks standing in the sea on a turn-based adventure map, cute and chunky, seen from the front with the camera slightly above it: we see its front faces and a little of its top, never a plan from straight above. Rounded, smooth, weathered sea rocks with big simple facets, thick single-colour black outline, flat colours with one shadow tone, low detail. The sea is not drawn: the bottom of the rocks is a flat waterline, the lowest thing in the image, and all around is the empty transparent background. Subject: each image a different chunky sea stack of light blue-grey stone #93a6ae with #607882 shadows and pale #c3d0d0 lit tops, with two or three small rocks at its foot: one fat rounded pinnacle with a green tuft of sea grass on top, a natural rock arch with a hole through it, two leaning pillars, a stepped knobbly crag with pink coral #f07aa0 at its foot. About three quarters of the image wide and three quarters of its height. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, water, sea surface, waves, foam, ripples, island, sand, beach, grass, tree, palm, mountain, snow, lava, pedestal, ground plate, platform, terrain slab, cast shadow, background, sky, person, creature, fish, face, ship, lighthouse."
+    },
+    "at": "2026-11-28T21:38:33.283Z",
+    "usageUsd": 0.08056072574191624,
+    "candidates": [
+      {
+        "file": "stack-a-0.png",
+        "sha256": "0bbcd38a8ced723c90683ee758758fcf4745c528805b27925ec6807896d59f5e",
+        "width": 96,
+        "height": 96
+      },
+      {
+        "file": "stack-a-1.png",
+        "sha256": "065405760e8ba946f7e20ee933dc2ed2c4963df8ea24147cf29b489c726f76de",
+        "width": 96,
+        "height": 96
+      },
+      {
+        "file": "stack-a-2.png",
+        "sha256": "8167ca32cdca3e34eebec6bea42ab1aad72223f07b9103ab62ad4b319a20cfb1",
+        "width": 96,
+        "height": 96
+      },
+      {
+        "file": "stack-a-3.png",
+        "sha256": "9154f4992a4615dfcaeead203c44ba3d7ae3b96131cb21d551d2d420b1879067",
+        "width": 96,
+        "height": 96
+      }
+    ]
+  }
+}

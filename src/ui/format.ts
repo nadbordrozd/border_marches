@@ -8,6 +8,7 @@ import { pickupInfo } from "../core/game/newGame.ts";
 import type { GameState } from "../core/game/types.ts";
 import { propAt } from "../core/map/types.ts";
 import type { MapObject, Terrain } from "../core/map/types.ts";
+import { reefCells } from "../render/map/reefs.ts";
 import { decorationKind } from "../data/decorations.ts";
 import { describeObject, objectName } from "../core/game/sites.ts";
 import { mineIncome, mineName, objectTypeOf } from "../core/game/site-state.ts";
@@ -278,6 +279,8 @@ export function describeCell(
   const prop = propAt(map, x, y);
   const kind = prop === undefined ? undefined : decorationKind(prop.id);
   if (kind !== undefined) return `${kind.name}\n${kind.text}\nBlocks the way.`;
+  // A naval map's sea reef (bead bzc.176): rocks in the water, not land.
+  if (reefCells(map)[y * map.width + x] === 1) return "Reef\nBlocks the way.";
   if (cell.obstacle === "mountain") return "Mountains";
   if (cell.obstacle === "forest")
     return `${TERRAIN_NAMES[cell.terrain]} forest`;

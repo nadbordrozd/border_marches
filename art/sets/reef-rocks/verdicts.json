@@ -1,0 +1,422 @@
+{
+  "cluster-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "one fat round boulder with two pebbles",
+    "at": "2026-11-28T21:39:32.109Z"
+  },
+  "cluster-a#1": {
+    "verdict": "ACCEPTED",
+    "notes": "two leaning boulders with an orange starfish",
+    "at": "2026-11-28T21:39:32.323Z"
+  },
+  "cluster-a#2": {
+    "verdict": "ACCEPTED",
+    "notes": "flat ledge with a knob and pink coral",
+    "at": "2026-11-28T21:39:32.496Z"
+  },
+  "cluster-a#3": {
+    "verdict": "ACCEPTED",
+    "notes": "trio of pointed stubs with barnacles",
+    "at": "2026-11-28T21:39:32.635Z"
+  },
+  "cluster-a#4": {
+    "verdict": "ACCEPTED",
+    "notes": "three boulders with a tuft of green weed",
+    "at": "2026-11-28T21:39:32.795Z"
+  },
+  "cluster-a#5": {
+    "verdict": "REJECTED",
+    "notes": "stacked two stones read as a man-made cairn",
+    "at": "2026-11-28T21:39:32.996Z"
+  },
+  "cluster-a#6": {
+    "verdict": "ACCEPTED",
+    "notes": "two craggy knobs with barnacles",
+    "at": "2026-11-28T21:39:33.198Z"
+  },
+  "cluster-a#7": {
+    "verdict": "ACCEPTED",
+    "notes": "slanted boulder with orange coral",
+    "at": "2026-11-28T21:39:33.347Z"
+  },
+  "cluster-a#8": {
+    "verdict": "ACCEPTED",
+    "notes": "tall pointed rock with two blocks",
+    "at": "2026-11-28T21:39:33.525Z"
+  },
+  "cluster-a#9": {
+    "verdict": "ACCEPTED",
+    "notes": "four round boulders, bare",
+    "at": "2026-11-28T21:39:33.677Z"
+  },
+  "cluster-a#10": {
+    "verdict": "ACCEPTED",
+    "notes": "boulder and step rock with weed",
+    "at": "2026-11-28T21:39:33.852Z"
+  },
+  "cluster-a#11": {
+    "verdict": "ACCEPTED",
+    "notes": "low holed reef ledge with pink and orange coral",
+    "at": "2026-11-28T21:39:34.033Z"
+  },
+  "cluster-a#12": {
+    "verdict": "ACCEPTED",
+    "notes": "two upright rocks with a starfish",
+    "at": "2026-11-28T21:39:34.236Z"
+  },
+  "cluster-a#13": {
+    "verdict": "REJECTED",
+    "notes": "a heap of smooth balls reads as marbles",
+    "at": "2026-11-28T21:39:34.414Z"
+  },
+  "cluster-a#14": {
+    "verdict": "REJECTED",
+    "notes": "slanted slab with hanging weed reads as floating in the air",
+    "at": "2026-11-28T21:39:34.560Z"
+  },
+  "cluster-a#15": {
+    "verdict": "ACCEPTED",
+    "notes": "two smooth rocks with pink coral",
+    "at": "2026-11-28T21:39:34.702Z"
+  },
+  "stub-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "single low ledge",
+    "at": "2026-11-28T21:39:34.841Z"
+  },
+  "stub-a#1": {
+    "verdict": "ACCEPTED",
+    "notes": "two small rounded stubs",
+    "at": "2026-11-28T21:39:34.972Z"
+  },
+  "stub-a#2": {
+    "verdict": "REJECTED",
+    "notes": "sound, but not needed: six stubs chosen for variety",
+    "at": "2026-11-28T21:39:35.139Z"
+  },
+  "stub-a#3": {
+    "verdict": "REJECTED",
+    "notes": "sound, but not needed: six stubs chosen for variety",
+    "at": "2026-11-28T21:39:35.275Z"
+  },
+  "stub-a#4": {
+    "verdict": "REJECTED",
+    "notes": "sound, but not needed: six stubs chosen for variety",
+    "at": "2026-11-28T21:39:35.463Z"
+  },
+  "stub-a#5": {
+    "verdict": "ACCEPTED",
+    "notes": "small pointed pair",
+    "at": "2026-11-28T21:39:35.608Z"
+  },
+  "stub-a#6": {
+    "verdict": "REJECTED",
+    "notes": "sound, but not needed: six stubs chosen for variety",
+    "at": "2026-11-28T21:39:35.814Z"
+  },
+  "stub-a#7": {
+    "verdict": "REJECTED",
+    "notes": "sound, but not needed: six stubs chosen for variety",
+    "at": "2026-11-28T21:39:35.974Z"
+  },
+  "stub-a#8": {
+    "verdict": "REJECTED",
+    "notes": "sound, but not needed: six stubs chosen for variety",
+    "at": "2026-11-28T21:39:36.183Z"
+  },
+  "stub-a#9": {
+    "verdict": "REJECTED",
+    "notes": "sound, but not needed: six stubs chosen for variety",
+    "at": "2026-11-28T21:39:36.334Z"
+  },
+  "stub-a#10": {
+    "verdict": "REJECTED",
+    "notes": "sound, but not needed: six stubs chosen for variety",
+    "at": "2026-11-28T21:39:36.472Z"
+  },
+  "stub-a#11": {
+    "verdict": "REJECTED",
+    "notes": "sound, but not needed: six stubs chosen for variety",
+    "at": "2026-11-28T21:39:36.659Z"
+  },
+  "stub-a#12": {
+    "verdict": "REJECTED",
+    "notes": "sound, but not needed: six stubs chosen for variety",
+    "at": "2026-11-28T21:39:36.839Z"
+  },
+  "stub-a#13": {
+    "verdict": "REJECTED",
+    "notes": "sound, but not needed: six stubs chosen for variety",
+    "at": "2026-11-28T21:39:36.972Z"
+  },
+  "stub-a#14": {
+    "verdict": "REJECTED",
+    "notes": "sound, but not needed: six stubs chosen for variety",
+    "at": "2026-11-28T21:39:37.173Z"
+  },
+  "stub-a#15": {
+    "verdict": "REJECTED",
+    "notes": "sound, but not needed: six stubs chosen for variety",
+    "at": "2026-11-28T21:39:37.306Z"
+  },
+  "stub-a#16": {
+    "verdict": "REJECTED",
+    "notes": "sound, but not needed: six stubs chosen for variety",
+    "at": "2026-11-28T21:39:37.491Z"
+  },
+  "stub-a#17": {
+    "verdict": "REJECTED",
+    "notes": "sound, but not needed: six stubs chosen for variety",
+    "at": "2026-11-28T21:39:37.641Z"
+  },
+  "stub-a#18": {
+    "verdict": "ACCEPTED",
+    "notes": "three small rounded stubs",
+    "at": "2026-11-28T21:39:37.783Z"
+  },
+  "stub-a#19": {
+    "verdict": "REJECTED",
+    "notes": "sound, but not needed: six stubs chosen for variety",
+    "at": "2026-11-28T21:39:37.945Z"
+  },
+  "stub-a#20": {
+    "verdict": "REJECTED",
+    "notes": "sound, but not needed: six stubs chosen for variety",
+    "at": "2026-11-28T21:39:38.092Z"
+  },
+  "stub-a#21": {
+    "verdict": "REJECTED",
+    "notes": "sound, but not needed: six stubs chosen for variety",
+    "at": "2026-11-28T21:39:38.226Z"
+  },
+  "stub-a#22": {
+    "verdict": "REJECTED",
+    "notes": "sound, but not needed: six stubs chosen for variety",
+    "at": "2026-11-28T21:39:38.367Z"
+  },
+  "stub-a#23": {
+    "verdict": "REJECTED",
+    "notes": "sound, but not needed: six stubs chosen for variety",
+    "at": "2026-11-28T21:39:38.501Z"
+  },
+  "stub-a#24": {
+    "verdict": "REJECTED",
+    "notes": "sound, but not needed: six stubs chosen for variety",
+    "at": "2026-11-28T21:39:38.668Z"
+  },
+  "stub-a#25": {
+    "verdict": "REJECTED",
+    "notes": "sound, but not needed: six stubs chosen for variety",
+    "at": "2026-11-28T21:39:38.803Z"
+  },
+  "stub-a#26": {
+    "verdict": "ACCEPTED",
+    "notes": "small angular pair",
+    "at": "2026-11-28T21:39:38.946Z"
+  },
+  "stub-a#27": {
+    "verdict": "REJECTED",
+    "notes": "sound, but not needed: six stubs chosen for variety",
+    "at": "2026-11-28T21:39:39.106Z"
+  },
+  "stub-a#28": {
+    "verdict": "REJECTED",
+    "notes": "sound, but not needed: six stubs chosen for variety",
+    "at": "2026-11-28T21:39:39.291Z"
+  },
+  "stub-a#29": {
+    "verdict": "REJECTED",
+    "notes": "sound, but not needed: six stubs chosen for variety",
+    "at": "2026-11-28T21:39:39.435Z"
+  },
+  "stub-a#30": {
+    "verdict": "REJECTED",
+    "notes": "sound, but not needed: six stubs chosen for variety",
+    "at": "2026-11-28T21:39:39.585Z"
+  },
+  "stub-a#31": {
+    "verdict": "REJECTED",
+    "notes": "sound, but not needed: six stubs chosen for variety",
+    "at": "2026-11-28T21:39:39.746Z"
+  },
+  "stub-a#32": {
+    "verdict": "REJECTED",
+    "notes": "sound, but not needed: six stubs chosen for variety",
+    "at": "2026-11-28T21:39:39.930Z"
+  },
+  "stub-a#33": {
+    "verdict": "REJECTED",
+    "notes": "sound, but not needed: six stubs chosen for variety",
+    "at": "2026-11-28T21:39:40.090Z"
+  },
+  "stub-a#34": {
+    "verdict": "REJECTED",
+    "notes": "sound, but not needed: six stubs chosen for variety",
+    "at": "2026-11-28T21:39:40.250Z"
+  },
+  "stub-a#35": {
+    "verdict": "REJECTED",
+    "notes": "sound, but not needed: six stubs chosen for variety",
+    "at": "2026-11-28T21:39:40.432Z"
+  },
+  "stub-a#36": {
+    "verdict": "REJECTED",
+    "notes": "sound, but not needed: six stubs chosen for variety",
+    "at": "2026-11-28T21:39:40.604Z"
+  },
+  "stub-a#37": {
+    "verdict": "REJECTED",
+    "notes": "sound, but not needed: six stubs chosen for variety",
+    "at": "2026-11-28T21:39:40.784Z"
+  },
+  "stub-a#38": {
+    "verdict": "REJECTED",
+    "notes": "sound, but not needed: six stubs chosen for variety",
+    "at": "2026-11-28T21:39:40.928Z"
+  },
+  "stub-a#39": {
+    "verdict": "ACCEPTED",
+    "notes": "low cracked dome",
+    "at": "2026-11-28T21:39:41.094Z"
+  },
+  "stub-a#40": {
+    "verdict": "REJECTED",
+    "notes": "sound, but not needed: six stubs chosen for variety",
+    "at": "2026-11-28T21:39:41.229Z"
+  },
+  "stub-a#41": {
+    "verdict": "REJECTED",
+    "notes": "sound, but not needed: six stubs chosen for variety",
+    "at": "2026-11-28T21:39:41.371Z"
+  },
+  "stub-a#42": {
+    "verdict": "REJECTED",
+    "notes": "sound, but not needed: six stubs chosen for variety",
+    "at": "2026-11-28T21:39:41.568Z"
+  },
+  "stub-a#43": {
+    "verdict": "REJECTED",
+    "notes": "sound, but not needed: six stubs chosen for variety",
+    "at": "2026-11-28T21:39:41.702Z"
+  },
+  "stub-a#44": {
+    "verdict": "REJECTED",
+    "notes": "sound, but not needed: six stubs chosen for variety",
+    "at": "2026-11-28T21:39:41.864Z"
+  },
+  "stub-a#45": {
+    "verdict": "REJECTED",
+    "notes": "sound, but not needed: six stubs chosen for variety",
+    "at": "2026-11-28T21:39:42.024Z"
+  },
+  "stub-a#46": {
+    "verdict": "REJECTED",
+    "notes": "sound, but not needed: six stubs chosen for variety",
+    "at": "2026-11-28T21:39:42.213Z"
+  },
+  "stub-a#47": {
+    "verdict": "REJECTED",
+    "notes": "sound, but not needed: six stubs chosen for variety",
+    "at": "2026-11-28T21:39:42.391Z"
+  },
+  "stub-a#48": {
+    "verdict": "REJECTED",
+    "notes": "sound, but not needed: six stubs chosen for variety",
+    "at": "2026-11-28T21:39:42.564Z"
+  },
+  "stub-a#49": {
+    "verdict": "REJECTED",
+    "notes": "sound, but not needed: six stubs chosen for variety",
+    "at": "2026-11-28T21:39:42.694Z"
+  },
+  "stub-a#50": {
+    "verdict": "REJECTED",
+    "notes": "sound, but not needed: six stubs chosen for variety",
+    "at": "2026-11-28T21:39:42.875Z"
+  },
+  "stub-a#51": {
+    "verdict": "REJECTED",
+    "notes": "sound, but not needed: six stubs chosen for variety",
+    "at": "2026-11-28T21:39:43.042Z"
+  },
+  "stub-a#52": {
+    "verdict": "REJECTED",
+    "notes": "sound, but not needed: six stubs chosen for variety",
+    "at": "2026-11-28T21:39:43.172Z"
+  },
+  "stub-a#53": {
+    "verdict": "REJECTED",
+    "notes": "sound, but not needed: six stubs chosen for variety",
+    "at": "2026-11-28T21:39:43.340Z"
+  },
+  "stub-a#54": {
+    "verdict": "REJECTED",
+    "notes": "sound, but not needed: six stubs chosen for variety",
+    "at": "2026-11-28T21:39:43.522Z"
+  },
+  "stub-a#55": {
+    "verdict": "REJECTED",
+    "notes": "sound, but not needed: six stubs chosen for variety",
+    "at": "2026-11-28T21:39:43.662Z"
+  },
+  "stub-a#56": {
+    "verdict": "REJECTED",
+    "notes": "sound, but not needed: six stubs chosen for variety",
+    "at": "2026-11-28T21:39:43.807Z"
+  },
+  "stub-a#57": {
+    "verdict": "REJECTED",
+    "notes": "sound, but not needed: six stubs chosen for variety",
+    "at": "2026-11-28T21:39:43.953Z"
+  },
+  "stub-a#58": {
+    "verdict": "REJECTED",
+    "notes": "sound, but not needed: six stubs chosen for variety",
+    "at": "2026-11-28T21:39:44.103Z"
+  },
+  "stub-a#59": {
+    "verdict": "REJECTED",
+    "notes": "sound, but not needed: six stubs chosen for variety",
+    "at": "2026-11-28T21:39:44.235Z"
+  },
+  "stub-a#60": {
+    "verdict": "REJECTED",
+    "notes": "sound, but not needed: six stubs chosen for variety",
+    "at": "2026-11-28T21:39:44.370Z"
+  },
+  "stub-a#61": {
+    "verdict": "REJECTED",
+    "notes": "sound, but not needed: six stubs chosen for variety",
+    "at": "2026-11-28T21:39:44.521Z"
+  },
+  "stub-a#62": {
+    "verdict": "REJECTED",
+    "notes": "sound, but not needed: six stubs chosen for variety",
+    "at": "2026-11-28T21:39:44.663Z"
+  },
+  "stub-a#63": {
+    "verdict": "REJECTED",
+    "notes": "sound, but not needed: six stubs chosen for variety",
+    "at": "2026-11-28T21:39:44.938Z"
+  },
+  "stack-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "fat sea stack with a tuft of sea grass",
+    "at": "2026-11-28T21:39:45.094Z"
+  },
+  "stack-a#1": {
+    "verdict": "ACCEPTED",
+    "notes": "natural rock arch, the reef's landmark",
+    "at": "2026-11-28T21:39:45.225Z"
+  },
+  "stack-a#2": {
+    "verdict": "REJECTED",
+    "notes": "two capped cylinders read as man-made pipes",
+    "at": "2026-11-28T21:39:45.362Z"
+  },
+  "stack-a#3": {
+    "verdict": "ACCEPTED",
+    "notes": "stepped crag with pink coral at its foot",
+    "at": "2026-11-28T21:39:45.538Z"
+  }
+}

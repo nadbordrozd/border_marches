@@ -1,0 +1,388 @@
+{
+  "set": "reef-rocks",
+  "bead": "border_marches-bzc.176",
+  "class": "map-objects",
+  "exploration": false,
+  "_doc": "The adventure map's reef rocks (bead bzc.176, docs/art/classes/reefs.md): the strait reefs of the naval maps, drawn as rocks standing in the water (src/render/map/reefs.ts). generate-image-v2 at native display size with the Pearl Bed (sea-objects/pearl-bed-a#0) as style image for the chunky rounded sea rocks, outline and pixel size only. Layers: style, light-south-west, class-reef, subject. The rocks carry no water or foam: code draws the foam ring at each waterline. Recipes are never edited after generation: add a new id (new seed) instead.",
+  "shared": {
+    "styleRocks": {
+      "file": "art/masters/sea-objects/pearl-bed-a-0.png",
+      "usage": "copy only the thick black outline, the pixel size, the chunky rounded rock shapes with flat shading and one shadow tone and the slightly-from-above front viewing angle; not the clams, pearls or starfish, not the foam and not the layout"
+    },
+    "styleOpts": {
+      "color_palette": false,
+      "outline": true,
+      "detail": true,
+      "shading": true
+    }
+  },
+  "defaults": {
+    "endpoint": "generate-image-v2",
+    "fragments": [
+      "style",
+      "light-south-west",
+      "class-reef"
+    ],
+    "noBackground": true,
+    "styleImage": "@styleRocks",
+    "styleOptions": "@styleOpts"
+  },
+  "recipes": [
+    {
+      "id": "cluster-a",
+      "concept": "REEF CLUSTERS (one reef cell, 64 x 64)",
+      "width": 64,
+      "height": 64,
+      "seed": 176201,
+      "subject": "Subject: each image a different small cluster of two to four reef rocks of light blue-grey stone #93a6ae with #607882 shadows and pale #c3d0d0 lit tops, of different shapes: a tall rounded one with two small ones, a pair of leaning boulders, a flat wide ledge with a knob, a trio of pointed stubs. Some carry one small thing: a tuft of green seaweed #4f9a5a, a little pink coral #f07aa0, a little orange coral #f39a4a, a few pale barnacles or an orange starfish; others are bare stone. About four fifths of the image wide and about half of its height."
+    },
+    {
+      "id": "stub-a",
+      "concept": "REEF STUBS (small rocks between the clusters, 32 x 32)",
+      "width": 32,
+      "height": 32,
+      "seed": 176202,
+      "subject": "Subject: each image a different single small low sea rock or a pair of tiny ones, of light blue-grey stone #93a6ae with #607882 shadows and a pale #c3d0d0 lit top: low angular and rounded stubs, wider than tall, bare stone. About four fifths of the image wide."
+    },
+    {
+      "id": "stack-a",
+      "concept": "SEA STACKS (the tall landmarks of a long reef, 96 x 96)",
+      "width": 96,
+      "height": 96,
+      "seed": 176203,
+      "subject": "Subject: each image a different chunky sea stack of light blue-grey stone #93a6ae with #607882 shadows and pale #c3d0d0 lit tops, with two or three small rocks at its foot: one fat rounded pinnacle with a green tuft of sea grass on top, a natural rock arch with a hole through it, two leaning pillars, a stepped knobbly crag with pink coral #f07aa0 at its foot. About three quarters of the image wide and three quarters of its height."
+    }
+  ],
+  "outputs": [
+    {
+      "path": "public/assets/reefs/cluster-1.png",
+      "from": "cluster-a#0",
+      "width": 49,
+      "height": 51,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 8,
+          "y": 7,
+          "width": 49,
+          "height": 51
+        }
+      ]
+    },
+    {
+      "path": "public/assets/reefs/cluster-2.png",
+      "from": "cluster-a#1",
+      "width": 56,
+      "height": 42,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 4,
+          "y": 11,
+          "width": 56,
+          "height": 42
+        }
+      ]
+    },
+    {
+      "path": "public/assets/reefs/cluster-3.png",
+      "from": "cluster-a#2",
+      "width": 57,
+      "height": 41,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 4,
+          "y": 11,
+          "width": 57,
+          "height": 41
+        }
+      ]
+    },
+    {
+      "path": "public/assets/reefs/cluster-4.png",
+      "from": "cluster-a#3",
+      "width": 55,
+      "height": 49,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 5,
+          "y": 9,
+          "width": 55,
+          "height": 49
+        }
+      ]
+    },
+    {
+      "path": "public/assets/reefs/cluster-5.png",
+      "from": "cluster-a#4",
+      "width": 57,
+      "height": 43,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 4,
+          "y": 9,
+          "width": 57,
+          "height": 43
+        }
+      ]
+    },
+    {
+      "path": "public/assets/reefs/cluster-6.png",
+      "from": "cluster-a#6",
+      "width": 60,
+      "height": 36,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 2,
+          "y": 14,
+          "width": 60,
+          "height": 36
+        }
+      ]
+    },
+    {
+      "path": "public/assets/reefs/cluster-7.png",
+      "from": "cluster-a#7",
+      "width": 54,
+      "height": 47,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 5,
+          "y": 9,
+          "width": 54,
+          "height": 47
+        }
+      ]
+    },
+    {
+      "path": "public/assets/reefs/cluster-8.png",
+      "from": "cluster-a#8",
+      "width": 53,
+      "height": 50,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 6,
+          "y": 7,
+          "width": 53,
+          "height": 50
+        }
+      ]
+    },
+    {
+      "path": "public/assets/reefs/cluster-9.png",
+      "from": "cluster-a#9",
+      "width": 56,
+      "height": 46,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 4,
+          "y": 9,
+          "width": 56,
+          "height": 46
+        }
+      ]
+    },
+    {
+      "path": "public/assets/reefs/cluster-10.png",
+      "from": "cluster-a#10",
+      "width": 55,
+      "height": 49,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 5,
+          "y": 8,
+          "width": 55,
+          "height": 49
+        }
+      ]
+    },
+    {
+      "path": "public/assets/reefs/cluster-11.png",
+      "from": "cluster-a#11",
+      "width": 56,
+      "height": 38,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 4,
+          "y": 12,
+          "width": 56,
+          "height": 38
+        }
+      ]
+    },
+    {
+      "path": "public/assets/reefs/cluster-12.png",
+      "from": "cluster-a#12",
+      "width": 55,
+      "height": 50,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 5,
+          "y": 7,
+          "width": 55,
+          "height": 50
+        }
+      ]
+    },
+    {
+      "path": "public/assets/reefs/cluster-13.png",
+      "from": "cluster-a#15",
+      "width": 58,
+      "height": 39,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 3,
+          "y": 13,
+          "width": 58,
+          "height": 39
+        }
+      ]
+    },
+    {
+      "path": "public/assets/reefs/stub-1.png",
+      "from": "stub-a#0",
+      "width": 26,
+      "height": 13,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 3,
+          "y": 11,
+          "width": 26,
+          "height": 13
+        }
+      ]
+    },
+    {
+      "path": "public/assets/reefs/stub-2.png",
+      "from": "stub-a#1",
+      "width": 28,
+      "height": 19,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 2,
+          "y": 6,
+          "width": 28,
+          "height": 19
+        }
+      ]
+    },
+    {
+      "path": "public/assets/reefs/stub-3.png",
+      "from": "stub-a#5",
+      "width": 26,
+      "height": 18,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 3,
+          "y": 6,
+          "width": 26,
+          "height": 18
+        }
+      ]
+    },
+    {
+      "path": "public/assets/reefs/stub-4.png",
+      "from": "stub-a#18",
+      "width": 26,
+      "height": 18,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 3,
+          "y": 6,
+          "width": 26,
+          "height": 18
+        }
+      ]
+    },
+    {
+      "path": "public/assets/reefs/stub-5.png",
+      "from": "stub-a#26",
+      "width": 26,
+      "height": 18,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 3,
+          "y": 6,
+          "width": 26,
+          "height": 18
+        }
+      ]
+    },
+    {
+      "path": "public/assets/reefs/stub-6.png",
+      "from": "stub-a#39",
+      "width": 26,
+      "height": 15,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 3,
+          "y": 8,
+          "width": 26,
+          "height": 15
+        }
+      ]
+    },
+    {
+      "path": "public/assets/reefs/stack-1.png",
+      "from": "stack-a#0",
+      "width": 60,
+      "height": 70,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 18,
+          "y": 13,
+          "width": 60,
+          "height": 70
+        }
+      ]
+    },
+    {
+      "path": "public/assets/reefs/stack-2.png",
+      "from": "stack-a#1",
+      "width": 72,
+      "height": 49,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 12,
+          "y": 25,
+          "width": 72,
+          "height": 49
+        }
+      ]
+    },
+    {
+      "path": "public/assets/reefs/stack-3.png",
+      "from": "stack-a#3",
+      "width": 71,
+      "height": 66,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 12,
+          "y": 15,
+          "width": 71,
+          "height": 66
+        }
+      ]
+    }
+  ]
+}

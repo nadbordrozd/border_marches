@@ -1,6 +1,7 @@
 /**
  * The adventure screen's minimap: one pixel block per cell with terrain
- * colours, obstacles (impassable props among them, as forest or rock), roads,
+ * colours, obstacles (impassable props among them, as forest or rock), sea
+ * reefs (rock dots in the water), roads,
  * towns and mines in owner colours, the heroes,
  * dark parchment over unexplored cells inside a one-pixel map border, and
  * the viewport rectangle.
@@ -10,6 +11,7 @@
  */
 import type { GameState } from "../core/game/types.ts";
 import type { Terrain } from "../core/map/types.ts";
+import { reefCells } from "../render/map/reefs.ts";
 import { PLAYER_COLOURS as PLAYER_COLOUR_DEFS } from "../data/players.ts";
 
 type Rgb = readonly [number, number, number];
@@ -60,6 +62,8 @@ export const TERRAIN_COLOURS: Readonly<Record<Terrain, Rgb>> = {
 const DEEP_WATER: Rgb = [0x1d, 0x3f, 0x72];
 const MOUNTAIN: Rgb = [0x6a, 0x5a, 0x4a];
 const FOREST: Rgb = [0x1d, 0x45, 0x1d];
+/** A sea reef (bead bzc.176): pale rock dots in the water, no land colour. */
+export const REEF_ROCK: Rgb = [0x93, 0xa6, 0xae];
 const ROAD: Rgb = [0xc8, 0xb0, 0x80];
 
 export function ownerColour(owner: number | null): Rgb {
@@ -107,9 +111,16 @@ export function minimapPixels(
     out[i * 4 + 2] = c[2];
     out[i * 4 + 3] = 255;
   };
+  const reef = reefCells(map);
   for (let i = 0; i < n; i++) {
     const cell = map.cells[i];
     if (cell === undefined) continue;
+    if (reef[i] === 1) {
+      // A checker of rock and water: rocks standing in the sea.
+      const odd = ((i % map.width) + Math.floor(i / map.width)) % 2 === 1;
+      put(i, odd ? TERRAIN_COLOURS.water : REEF_ROCK);
+      continue;
+    }
     let c: Rgb = TERRAIN_COLOURS[cell.terrain];
     if (cell.terrain === "water" && cell.deep === true) c = DEEP_WATER;
     if (cell.obstacle === "mountain") c = MOUNTAIN;

@@ -28,6 +28,7 @@ import {
 } from "../../assets/map-objects";
 import { OWNER_FLAG } from "../../assets/owner-flag";
 import { PEAK_ASSETS } from "../../assets/peaks";
+import { REEF_ASSETS } from "../../assets/reefs";
 import { TREE_ASSETS } from "../../assets/trees";
 import { GROUND_CALM, calmTexture } from "./ground";
 import type { EdgeMask, GroundCalm, GroundSources, PixelImage } from "./ground";
@@ -100,6 +101,8 @@ export function mapAssetList(): ImageAsset[] {
     ...DECORATION_ASSETS,
     ...TREE_ASSETS,
     ...PEAK_ASSETS,
+    // The reef rocks of the naval maps (bzc.176).
+    ...REEF_ASSETS,
     ...TOWN_ASSETS,
     ...UNIT_ASSETS,
     ...HERO_ASSETS,

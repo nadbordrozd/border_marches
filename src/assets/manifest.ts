@@ -44,6 +44,7 @@ import { BATTLE_PIECE_ASSETS } from "./battle-pieces";
 import { ARTIFACT_CLOTH, MAP_OBJECT_ASSETS, SHIP_ASSETS } from "./map-objects";
 import { OWNER_FLAG } from "./owner-flag";
 import { PEAK_ASSETS } from "./peaks";
+import { REEF_ASSETS } from "./reefs";
 import { TREE_ASSETS } from "./trees";
 import { BUILDING_ART_ASSETS, TOWN_BACKDROP_ASSETS } from "./town-buildings";
 import {
@@ -86,7 +87,8 @@ export type AssetCategory =
   | "town-backdrop"
   | "icon"
   | "frame"
-  | "battle-piece";
+  | "battle-piece"
+  | "reef";
 
 /** One PNG under public/. */
 export interface ImageAsset {
@@ -1420,6 +1422,7 @@ export const ALL_ASSETS: readonly ImageAsset[] = [
   ...ALL_ICON_ASSETS,
   ...SPELL_FRAME_ASSETS,
   ...BATTLE_PIECE_ASSETS,
+  ...REEF_ASSETS,
 ];
 
 const BY_KEY: ReadonlyMap<string, ImageAsset> = new Map(

@@ -14,6 +14,9 @@
  * their sprites. Before this bead the plan followed the live objects
  * (bead xaj.31), and a pickup taken beside a range placed the peaks round it
  * again, often with other sprites.
+ *
+ * A naval map's sea reefs (bead bzc.176, reefs.ts) are land in the map but
+ * planned as water, with rocks standing in it.
  */
 import type { GameMap, MapObject } from "../../core/map/types";
 import { buildCanopyField, canopyBands, placeCanopySet } from "./canopy";
@@ -30,12 +33,15 @@ import { groundReview } from "./ground-review";
 import type { GroundLayout } from "./ground";
 import { buildPeakField, placePeakSet } from "./peaks";
 import type { PeakField, PeakPlacement } from "./peaks";
+import { placeReefs, reefView } from "./reefs";
+import type { ReefField } from "./reefs";
 import {
   PEAK_SPRITES,
   TREE_SPECIES,
   bandEntry,
   doodadEntry,
   featuredCells,
+  reefEntry,
   treeEntry,
 } from "./scene";
 import type { SceneEntry } from "./scene";
@@ -62,9 +68,11 @@ export interface TerrainPlan {
   readonly canopy: CanopyPlacement;
   readonly peaks: PeakPlacement;
   readonly doodads: DoodadSet;
+  /** The rocks of the sea reefs (none off naval maps). */
+  readonly reefs: ReefField;
   /** Crown bands of trees and peaks together (canopy.ts). */
   readonly bands: readonly CanopyBand[];
-  /** TALL_BODY entries in draw order: trees, peaks and doodads. */
+  /** TALL_BODY entries in draw order: trees, peaks, doodads, reef rocks. */
   readonly bodies: readonly SceneEntry[];
   /** The terrain's FOREGROUND entries (the crown bands) in draw order. */
   readonly foreground: readonly SceneEntry[];
@@ -163,10 +171,13 @@ export function reviewTreeScale(
 export function planTerrain(map: GameMap): TerrainPlan {
   const objects = terrainObjects(map);
   const featured = featuredCells(map, objects);
-  const canopyField = buildCanopyField(map, featured);
-  const peakField = buildPeakField(map, featured);
+  // Sea reefs are water to every piece of the land (bead bzc.176).
+  const land = reefView(map);
+  const reefs = placeReefs(map);
+  const canopyField = buildCanopyField(land, featured);
+  const peakField = buildPeakField(land, featured);
   const base = buildGroundLayout(
-    map,
+    land,
     roadEnds(map, objects),
     featured,
     objects,
@@ -177,7 +188,7 @@ export function planTerrain(map: GameMap): TerrainPlan {
     groundReview().treeScale,
   );
   const peaks = placePeakSet(peakField, PEAK_SPRITES);
-  const doodads = placeDoodadSet(map, layout, featured);
+  const doodads = placeDoodadSet(land, layout, featured);
   // Peaks share the crown bands with the trees, in one base order (trees
   // first on a tie), so what rises over an open cell covers only a unit's
   // feet.
@@ -186,6 +197,7 @@ export function planTerrain(map: GameMap): TerrainPlan {
     ...canopy.trees.map(treeEntry),
     ...peaks.peaks.map(treeEntry),
     ...doodads.doodads.map(doodadEntry),
+    ...reefs.rocks.map(reefEntry),
   ].sort(drawOrder);
   const foreground = bands.map(bandEntry).sort(drawOrder);
   return {
@@ -198,6 +210,7 @@ export function planTerrain(map: GameMap): TerrainPlan {
     canopy,
     peaks,
     doodads,
+    reefs,
     bands,
     bodies,
     foreground,

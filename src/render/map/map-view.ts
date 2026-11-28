@@ -76,6 +76,8 @@ import { doodadSpecs } from "./doodads";
 import { tonePeak } from "./peak-paint";
 import { paintPeakUnder } from "./peaks";
 import type { PeakField } from "./peaks";
+import { paintReefWater } from "./reefs";
+import type { ReefField } from "./reefs";
 import {
   decorationCells,
   mapDecorations,
@@ -665,6 +667,7 @@ export function createMapView(
       );
   }
   let peakField: PeakField | null = null;
+  let reefField: ReefField | null = null;
 
   let map: GameMap | null = null;
   let objects: readonly MapObject[] = [];
@@ -789,6 +792,7 @@ export function createMapView(
     patches.clear();
     if (map === null) {
       peakField = null;
+      reefField = null;
       layout = null;
       bodies = [];
       terrainForeground = [];
@@ -796,6 +800,7 @@ export function createMapView(
     }
     const plan = planTerrain(map);
     peakField = plan.peakField;
+    reefField = plan.reefs;
     layout = plan.layout;
     bodies = plan.bodies;
     terrainForeground = plan.foreground;
@@ -1159,6 +1164,8 @@ export function createMapView(
     paintGround(layout, assets.ground, x0, y0, w, h, image.data, hot);
     const ground = moves ? image.data.slice() : null;
     if (peakField !== null) paintPeakUnder(peakField, x0, y0, w, h, image.data);
+    if (reefField !== null)
+      paintReefWater(reefField, layout, x0, y0, w, h, image.data);
     ctx.putImageData(image, 0, 0);
     ctx.imageSmoothingEnabled = true;
     ctx.imageSmoothingQuality = "high";
@@ -1222,6 +1229,10 @@ export function createMapView(
     paintGround(layout, assets.ground, x0, y0, x1 - x0, y1 - y0, image.data);
     if (peakField !== null)
       paintPeakUnder(peakField, x0, y0, x1 - x0, y1 - y0, image.data);
+    if (reefField !== null) {
+      const [bw, bh] = [x1 - x0, y1 - y0];
+      paintReefWater(reefField, layout, x0, y0, bw, bh, image.data);
+    }
     ctx.putImageData(image, x0 - ox, y0 - oy);
     ctx.save();
     ctx.setTransform(1, 0, 0, 1, 0, 0);
