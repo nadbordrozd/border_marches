@@ -235,23 +235,63 @@
     "at": "2026-11-27T00:52:02.806Z"
   },
   "big-b#0": {
-    "verdict": "ACCEPTED",
-    "notes": "candy summit: a big iced gumdrop or rock-candy massif, wide at the base",
-    "at": "2026-11-27T00:52:02.857Z"
+    "verdict": "REJECTED",
+    "notes": "bead bzc.179: drawn at a lower resolution and enlarged 7/3 inside the canvas (pixels 2.34 wide); replaced by big-d",
+    "at": "2026-11-28T22:01:40.684Z"
   },
   "big-b#1": {
-    "verdict": "ACCEPTED",
-    "notes": "candy summit: a big iced gumdrop or rock-candy massif, wide at the base",
-    "at": "2026-11-27T00:52:02.909Z"
+    "verdict": "REJECTED",
+    "notes": "bead bzc.179: drawn at a lower resolution and enlarged 7/3 inside the canvas (pixels 2.34 wide); replaced by big-d",
+    "at": "2026-11-28T22:01:40.876Z"
   },
   "big-b#2": {
-    "verdict": "ACCEPTED",
-    "notes": "candy summit: a big iced gumdrop or rock-candy massif, wide at the base",
-    "at": "2026-11-27T00:52:02.961Z"
+    "verdict": "REJECTED",
+    "notes": "bead bzc.179: drawn at a lower resolution and enlarged 7/3 inside the canvas (pixels 2.34 wide); replaced by big-d",
+    "at": "2026-11-28T22:01:41.155Z"
   },
   "big-b#3": {
+    "verdict": "REJECTED",
+    "notes": "bead bzc.179: drawn at a lower resolution and enlarged 7/3 inside the canvas (pixels 2.34 wide); replaced by big-d",
+    "at": "2026-11-28T22:01:41.440Z"
+  },
+  "big-d#0": {
     "verdict": "ACCEPTED",
-    "notes": "candy summit: a big iced gumdrop or rock-candy massif, wide at the base",
-    "at": "2026-11-27T00:52:03.014Z"
+    "notes": "native pixel grid; a cluster of rounded iced gumdrops, the form of summit-4 at its size",
+    "at": "2026-11-28T22:01:38.681Z"
+  },
+  "big-d#1": {
+    "verdict": "ACCEPTED",
+    "notes": "native pixel grid; a rock-candy crag under icing drips, the form of summit-5 at its size",
+    "at": "2026-11-28T22:01:38.864Z"
+  },
+  "big-d#2": {
+    "verdict": "ACCEPTED",
+    "notes": "native pixel grid; a broad pointed gumdrop peak under icing, the form of summit-6 at its size",
+    "at": "2026-11-28T22:01:39.038Z"
+  },
+  "big-d#3": {
+    "verdict": "ACCEPTED",
+    "notes": "native pixel grid; two iced peaks on one broad crag, the form of summit-7 at its size",
+    "at": "2026-11-28T22:01:39.397Z"
+  },
+  "big-c#0": {
+    "verdict": "REJECTED",
+    "notes": "native grid, but narrower than the summits it would replace (75-98 px against 98-109)",
+    "at": "2026-11-28T22:01:39.653Z"
+  },
+  "big-c#1": {
+    "verdict": "REJECTED",
+    "notes": "native grid, but narrower than the summits it would replace (75-98 px against 98-109)",
+    "at": "2026-11-28T22:01:39.890Z"
+  },
+  "big-c#2": {
+    "verdict": "REJECTED",
+    "notes": "native grid, but narrower than the summits it would replace (75-98 px against 98-109)",
+    "at": "2026-11-28T22:01:40.058Z"
+  },
+  "big-c#3": {
+    "verdict": "REJECTED",
+    "notes": "native grid, but narrower than the summits it would replace (75-98 px against 98-109)",
+    "at": "2026-11-28T22:01:40.201Z"
   }
 }

@@ -1528,5 +1528,140 @@
         "height": 160
       }
     ]
+  },
+  "snow-e": {
+    "id": "snow-e",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "1e315c10-b787-4c92-b805-f9084a1fd5cc",
+    "submittedAt": "2026-11-28T21:53:03.136Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-great-massif.txt",
+          "text": "Class: one great mountain for a strategy map, a long massive range of three or four joined summits of different heights on one broad body, seen from the front with the camera slightly above it, like a tree or a building on the same map: we see its front face, ridges and gullies and its summits against the empty background, never its top from above. Calm, less saturated than units, a thin dark outline along the summits and upper ridges only, soft inner lines, big flat facets with one shadow tone. Its lower slopes spread wide and low, taper out to points at both sides and flatten out at the bottom edge. Alone on the empty transparent background: no ground patch, no shadow."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: one great snowy alpine range: a high jagged snow-capped summit left of centre and two lower sharp snowy peaks to its right on one broad body, rock ribs between snowfields. Rock blue-grey #6e7684, shadow #474e5c, lit #949cab on left faces; snow #eef4fa, shadow #b4c4d8 on right faces; its lower slopes are snow like the snowfield around it, #d5e2f5. Fills the full image width and nearly its full height."
+        }
+      ],
+      "image_size": {
+        "width": 256,
+        "height": 160
+      },
+      "no_background": true,
+      "seed": 179302,
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one great mountain for a strategy map, a long massive range of three or four joined summits of different heights on one broad body, seen from the front with the camera slightly above it, like a tree or a building on the same map: we see its front face, ridges and gullies and its summits against the empty background, never its top from above. Calm, less saturated than units, a thin dark outline along the summits and upper ridges only, soft inner lines, big flat facets with one shadow tone. Its lower slopes spread wide and low, taper out to points at both sides and flatten out at the bottom edge. Alone on the empty transparent background: no ground patch, no shadow. Subject: one great snowy alpine range: a high jagged snow-capped summit left of centre and two lower sharp snowy peaks to its right on one broad body, rock ribs between snowfields. Rock blue-grey #6e7684, shadow #474e5c, lit #949cab on left faces; snow #eef4fa, shadow #b4c4d8 on right faces; its lower slopes are snow like the snowfield around it, #d5e2f5. Fills the full image width and nearly its full height. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, terraces, steps, crater, trees, forest, flat cut bottom, straight bottom edge, line under it, separate rocks, lumps, flat top, rectangular base, snow plate."
+    },
+    "at": "2026-11-28T21:54:16.948Z",
+    "usageUsd": 0.08050046306186252,
+    "candidates": [
+      {
+        "file": "snow-e-0.png",
+        "sha256": "6070def039cf586b5d27d82390a865c82bbdcab4cd1cd31c2cc2ebdc03271445",
+        "width": 256,
+        "height": 160
+      }
+    ]
+  },
+  "jungle-c": {
+    "id": "jungle-c",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "18307db2-0857-481b-b7ac-b1e6d63747a3",
+    "submittedAt": "2026-11-28T21:54:17.081Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-great-massif.txt",
+          "text": "Class: one great mountain for a strategy map, a long massive range of three or four joined summits of different heights on one broad body, seen from the front with the camera slightly above it, like a tree or a building on the same map: we see its front face, ridges and gullies and its summits against the empty background, never its top from above. Calm, less saturated than units, a thin dark outline along the summits and upper ridges only, soft inner lines, big flat facets with one shadow tone. Its lower slopes spread wide and low, taper out to points at both sides and flatten out at the bottom edge. Alone on the empty transparent background: no ground patch, no shadow."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: one great jungle karst range: three steep rounded limestone towers of different heights joined on one mossy body, under moss and vines. Limestone #a8a48c, shadow #6e6e5c; moss and vines #3f8a4e, shadow #24603f; its lower slopes are the mossy jungle ground around it, #65a25a, shadow #3f7a45. Fills the full image width and nearly its full height."
+        }
+      ],
+      "image_size": {
+        "width": 256,
+        "height": 160
+      },
+      "no_background": true,
+      "seed": 179303,
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one great mountain for a strategy map, a long massive range of three or four joined summits of different heights on one broad body, seen from the front with the camera slightly above it, like a tree or a building on the same map: we see its front face, ridges and gullies and its summits against the empty background, never its top from above. Calm, less saturated than units, a thin dark outline along the summits and upper ridges only, soft inner lines, big flat facets with one shadow tone. Its lower slopes spread wide and low, taper out to points at both sides and flatten out at the bottom edge. Alone on the empty transparent background: no ground patch, no shadow. Subject: one great jungle karst range: three steep rounded limestone towers of different heights joined on one mossy body, under moss and vines. Limestone #a8a48c, shadow #6e6e5c; moss and vines #3f8a4e, shadow #24603f; its lower slopes are the mossy jungle ground around it, #65a25a, shadow #3f7a45. Fills the full image width and nearly its full height. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, terraces, steps, crater, trees, forest, flat cut bottom, straight bottom edge, line under it, separate rocks, lumps, palm trees, separate pillars."
+    },
+    "at": "2026-11-28T21:55:41.374Z",
+    "usageUsd": 0.080372944911321,
+    "candidates": [
+      {
+        "file": "jungle-c-0.png",
+        "sha256": "e42fc4e25dfe1a383f8b34bb1662cdf78a2ddec9e19de3e789651c1ca292857c",
+        "width": 256,
+        "height": 160
+      }
+    ]
+  },
+  "snow-f": {
+    "id": "snow-f",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "218708e1-0de0-4321-a160-965779cc2c9c",
+    "submittedAt": "2026-11-28T21:55:25.283Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-great-massif.txt",
+          "text": "Class: one great mountain for a strategy map, a long massive range of three or four joined summits of different heights on one broad body, seen from the front with the camera slightly above it, like a tree or a building on the same map: we see its front face, ridges and gullies and its summits against the empty background, never its top from above. Calm, less saturated than units, a thin dark outline along the summits and upper ridges only, soft inner lines, big flat facets with one shadow tone. Its lower slopes spread wide and low, taper out to points at both sides and flatten out at the bottom edge. Alone on the empty transparent background: no ground patch, no shadow."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: one great snowy alpine range: a high jagged snow-capped summit left of centre and two lower sharp snowy peaks to its right on one broad body, rock ribs between snowfields. Rock blue-grey #6e7684, shadow #474e5c, lit #949cab on left faces; snow #eef4fa, shadow #b4c4d8 on right faces; its lower slopes are snow like the snowfield around it, #d5e2f5. Fills the full image width and nearly its full height."
+        }
+      ],
+      "image_size": {
+        "width": 256,
+        "height": 160
+      },
+      "no_background": true,
+      "seed": 179304,
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one great mountain for a strategy map, a long massive range of three or four joined summits of different heights on one broad body, seen from the front with the camera slightly above it, like a tree or a building on the same map: we see its front face, ridges and gullies and its summits against the empty background, never its top from above. Calm, less saturated than units, a thin dark outline along the summits and upper ridges only, soft inner lines, big flat facets with one shadow tone. Its lower slopes spread wide and low, taper out to points at both sides and flatten out at the bottom edge. Alone on the empty transparent background: no ground patch, no shadow. Subject: one great snowy alpine range: a high jagged snow-capped summit left of centre and two lower sharp snowy peaks to its right on one broad body, rock ribs between snowfields. Rock blue-grey #6e7684, shadow #474e5c, lit #949cab on left faces; snow #eef4fa, shadow #b4c4d8 on right faces; its lower slopes are snow like the snowfield around it, #d5e2f5. Fills the full image width and nearly its full height. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, terraces, steps, crater, trees, forest, flat cut bottom, straight bottom edge, line under it, separate rocks, lumps, flat top, rectangular base, snow plate."
+    },
+    "at": "2026-11-28T21:56:23.246Z",
+    "usageUsd": 0.08034027454588148,
+    "candidates": [
+      {
+        "file": "snow-f-0.png",
+        "sha256": "40eb04023895b46d0ee9a7fedacc38d6f0398491180ffec5f59b5addf5806f40",
+        "width": 256,
+        "height": 160
+      }
+    ]
   }
 }

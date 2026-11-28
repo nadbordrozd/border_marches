@@ -90,9 +90,9 @@
     "at": "2026-11-27T11:54:53.979Z"
   },
   "jungle-a#0": {
-    "verdict": "ACCEPTED",
-    "notes": "three moss-capped limestone towers joined on one body over a jungle-green foot",
-    "at": "2026-11-27T11:54:54.239Z"
+    "verdict": "REJECTED",
+    "notes": "bead bzc.179: drawn at half resolution and doubled (pixels 2 wide); replaced by jungle-c",
+    "at": "2026-11-28T22:01:41.970Z"
   },
   "jungle-b#0": {
     "verdict": "ACCEPTED",
@@ -120,9 +120,9 @@
     "at": "2026-11-27T11:57:35.508Z"
   },
   "snow-d#0": {
-    "verdict": "ACCEPTED",
-    "notes": "three snow-capped peaks on one body over a snowfield foot; summit tip runs 2 rows off the top (closed by a recorded cap)",
-    "at": "2026-11-27T12:03:34.140Z"
+    "verdict": "REJECTED",
+    "notes": "bead bzc.179: drawn at half resolution and doubled (pixels 2 wide); replaced by snow-f",
+    "at": "2026-11-28T22:01:41.740Z"
   },
   "sand-d#0": {
     "verdict": "ACCEPTED",
@@ -168,5 +168,20 @@
     "verdict": "ACCEPTED",
     "notes": "a high mossy peat summit with two lower knobs on one craggy body, mud foot tapering out",
     "at": "2026-11-27T12:07:50.331Z"
+  },
+  "snow-f#0": {
+    "verdict": "ACCEPTED",
+    "notes": "native pixel grid; high snow summit left of centre and two sharp peaks to its right on one body, the composition of snow-d, top complete",
+    "at": "2026-11-28T22:00:23.638Z"
+  },
+  "snow-e#0": {
+    "verdict": "REJECTED",
+    "notes": "native grid but a heavy 3 px outline and the summit tip runs off the top",
+    "at": "2026-11-28T22:00:24.072Z"
+  },
+  "jungle-c#0": {
+    "verdict": "ACCEPTED",
+    "notes": "native pixel grid; three moss-capped limestone towers on one jungle-green foot; tip of the middle tower closed by a recorded cap",
+    "at": "2026-11-28T22:00:24.559Z"
   }
 }

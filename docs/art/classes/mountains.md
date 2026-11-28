@@ -69,7 +69,7 @@ Studio set `art/sets/peaks`, derived files in
 | Wasteland | basalt | dark jagged spires with thin ember cracks |
 | Volcanic (bzc.140) | basalt | the wasteland's foothills, peaks and summits, and massifs of its own (`PEAK_FAMILY`, `PEAK_BORROW` in `src/assets/peaks.ts`) |
 | Snow (bzc.87) | alpine | blue-grey rock under snow caps and snowfields; set `winter-peaks` (10 foothills, 12 peaks, 7 summits; 6 calls) |
-| Frosting (bzc.115) | candy | strawberry gumdrop hills and rock-candy crags under poured royal icing (the snow caps' candy answer); set `candy-peaks` (24 foothills, 16 peaks, 7 summits; 5 calls) |
+| Frosting (bzc.115) | candy | strawberry gumdrop hills and rock-candy crags under poured royal icing (the snow caps' candy answer); set `candy-peaks` (24 foothills, 16 peaks, 7 summits; 7 calls, see [Pixel size](#pixel-size-bead-bzc179)) |
 | Swamp (bzc.126) | mossy peat | dark peat rock under thick olive moss, mossy hummocks and crags with roots; set `swamp-peaks` (see its verdicts) |
 
 Each family has three tiers: `foothill` (from 56 x 44 requests), `peak` (from
@@ -99,13 +99,14 @@ cropped to about 131-161 x 45-89.
 The fifth tier, `great` (bead bzc.145), is the studio set
 `art/sets/great-massifs` (layer `class-great-massif`), files
 `public/assets/terrain/peaks/<family>/great-<n>.png`: 26 accepted of 34
-takes in 34 calls (US$2.74). `generate-image-v2` returns one candidate a call
+takes in 34 calls (US$2.74; bead bzc.179 added 3 calls, US$0.24, and
+replaced two takes). `generate-image-v2` returns one candidate a call
 at 256 x 160, so each recipe names a single form. Every take fills its
 canvas, so the outputs are cropped to the full 256 px width, and two kinds of
 recorded hand edits (`edits` steps) follow: the skirt that runs off each side
 is tapered to a point with transparent pixels (otherwise a 15-37 px vertical
 cut shows against the plain), and a summit cut flat by the top edge
-(seven takes: snow-d, wasteland-a and -c, jungle-a, frosting-b, swamp-c,
+(six takes: wasteland-a and -c, jungle-c, frosting-b, swamp-c,
 volcanic-a) is closed
 by a few rows of `pad` plus the summit's own colours and outline.
 
@@ -133,6 +134,31 @@ a heap of separate lumps or blocks (also stacked square boulders and loose
 gumdrops beside the form), a cake on a plate, a lone dome on a stump base
 (reads as a mushroom), pyramids, and bare rock lower slopes that
 sit on the ground as a block.
+
+## Pixel size (bead bzc.179)
+
+Every sprite is drawn 1:1, so the map has one pixel grid only if every take
+was drawn on its own canvas's grid. PixelLab does not always do that: a call
+can come back drawn at a lower resolution and enlarged inside the requested
+canvas. The user saw this as pixelated Candy Kingdom mountains: all four
+summits of `candy-peaks/big-b` were enlarged 7/3 (about 51 x 38 drawn into
+120 x 88), and the great massifs `snow-d` and `jungle-a` were doubled. The
+renderer was not at fault (`CHUNKY_MOUNTAINS_DEFAULT` only picks the great
+tier; nothing scales a peak). They were replaced by `big-d` (asked for at
+136 x 96, so the native forms keep the old summits' size), `snow-f` and
+`jungle-c`.
+
+A fractional enlargement is easy to miss by eye in a contact sheet and has no
+exact pixel blocks, so check every take before accepting it:
+
+```sh
+node art/review/pixel-size.mjs <raw take or directory>...
+```
+
+It prints the rasters whose colour edges fall on a coarser lattice (with no
+argument it checks all of `public/assets`).
+`tests/assets/pixel-size.test.ts` holds every sprite folder to it. Known and
+left alone: two imported Pulp Wars badlands clumps (battle obstacles).
 
 ## Geometry
 
