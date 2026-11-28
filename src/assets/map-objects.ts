@@ -16,6 +16,7 @@
  * pickups, the chest, the wishing well) and falls back to a placeholder.
  */
 import type { ImageAsset, Point } from "./manifest.ts";
+import type { FlagAnchor } from "./owner-flag.ts";
 
 /** Every catalogued object type, by id. */
 export const MAP_OBJECT_TYPE_IDS = [
@@ -558,17 +559,13 @@ export interface ShipArt {
   readonly foot: Point;
   readonly source: string;
   /**
-   * The owner-colour key (NAVAL.md 10.1, RULES_V2 5.10): pixels of exactly
-   * these colours at x >= `minX` are the sail and pennant (white, with a pale
-   * grey shadow) to recolour to the owner's colour, grey for neutral. The
-   * same colours left of `minX` are the stern lantern's glass and one
-   * highlight at the stern, which stay. Null: not recoloured (the pirate's black
-   * sail is its own).
+   * Where the owner flag is planted at the masthead (NAVAL.md 10.1, bead
+   * bzc.192): its pole's columns run down the art's mast to the yard, so
+   * the flag is the top of the mast. The sail is never recoloured and the
+   * art flies no pennant of its own. Null: the ship is never owned (the
+   * pirate keeps its black sail and skull pennant).
    */
-  readonly ownerKey: {
-    readonly colours: readonly string[];
-    readonly minX: number;
-  } | null;
+  readonly mast: FlagAnchor | null;
 }
 
 const shipAsset = (file: string, w: number, h: number): ImageAsset => ({
@@ -594,24 +591,21 @@ export const SHIP_ART: Readonly<Record<ShipLook, ShipArt>> = {
     asset: SAILING_SHIP,
     foot: { x: 48, y: 84 },
     source: "ships/sailing-b#2",
-    ownerKey: { colours: ["#f5f1ea", "#e6e1d8", "#cdc7be"], minX: 26 },
+    mast: { x: 50, y: 14, pole: 3 },
   },
   moored: {
     look: "moored",
     asset: MOORED_SHIP,
     foot: MOORED_SHIP.foot,
     source: MOORED_SHIP.source,
-    ownerKey: {
-      colours: ["#fcf9f7", "#f5f1ea", "#d8d0c5", "#cdc7be"],
-      minX: 26,
-    },
+    mast: { x: 47, y: 14, pole: 3 },
   },
   pirate: {
     look: "pirate",
     asset: PIRATE_SHIP,
     foot: { x: 47, y: 85 },
     source: "ships/pirate-a#0",
-    ownerKey: null,
+    mast: null,
   },
 };
 

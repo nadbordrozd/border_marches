@@ -34,7 +34,11 @@ import type {
   UnitAsset,
 } from "../../assets/manifest";
 import { townArt } from "../../assets/town-art";
-import { OWNER_FLAG, ownerFlagAnchor } from "../../assets/owner-flag";
+import {
+  OWNER_FLAG,
+  ownerFlagAnchor,
+  type FlagAnchor,
+} from "../../assets/owner-flag";
 import { artFor, placeArt, SEAT_PX } from "../../assets/object-art";
 import { iconFor } from "../../assets/icons";
 import { ARTIFACT_CLOTH } from "../../assets/map-objects";
@@ -951,19 +955,20 @@ export function objectEntries(objects: readonly MapObject[]): SceneEntry[] {
  * after it, so it is drawn right over its building and under everything
  * in front of it (a hero at the entrance among them). Null when the
  * building has no sprite.
+ *
+ * A ship flies the same flag from its masthead (bead bzc.192): `at` is
+ * then the mast's anchor, and the flag moves with its ship (objectId).
  */
 export function ownerFlagEntry(
   building: SceneEntry,
   colour: string,
   cell: string,
+  at?: FlagAnchor,
 ): SceneEntry | null {
   const sprite = building.sprites[0];
   if (sprite === undefined) return null;
-  const anchor = ownerFlagAnchor({
-    key: sprite.key,
-    w: sprite.sw,
-    h: sprite.sh,
-  });
+  const anchor =
+    at ?? ownerFlagAnchor({ key: sprite.key, w: sprite.sw, h: sprite.sh });
   const rows = Math.min(OWNER_FLAG.h, OWNER_FLAG.clothBottom + 1 + anchor.pole);
   return entry(
     building.pass,
@@ -983,7 +988,12 @@ export function ownerFlagEntry(
       },
     ],
     [],
-    building.cells === undefined ? {} : { cells: building.cells },
+    {
+      ...(building.cells === undefined ? {} : { cells: building.cells }),
+      ...(building.objectId === undefined
+        ? {}
+        : { objectId: building.objectId }),
+    },
   );
 }
 

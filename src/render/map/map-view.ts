@@ -119,8 +119,6 @@ import {
   placeholderSprite,
   shipEntries,
   shipLook,
-  tintedShip,
-  tintedShipKey,
   type ShipSprite,
 } from "./ship-art";
 import type { PathMarker } from "./path-markers";
@@ -185,15 +183,15 @@ export interface PathStep {
 }
 
 /**
- * A ship on the map (bead bzc.149): its sprite by key (shipSpriteKey, the
- * art of bead 9b when it is loaded, else a code-drawn placeholder) with
- * the owner's sail colour.
+ * A ship on the map (bead bzc.149): its art when loaded, else a
+ * code-drawn placeholder, flying its owner's flag from the masthead
+ * (bead bzc.192; the sail keeps its own colour).
  */
 export interface MapShip {
   readonly id: string;
   readonly x: number;
   readonly y: number;
-  /** Owner's colour (CSS); absent for a neutral boat (grey sail). */
+  /** Owner's colour (CSS); absent for a neutral boat (no flag). */
   readonly colour?: string;
   /**
    * The hero aboard (its id): the ship moves with that hero's walk and
@@ -682,6 +680,8 @@ export function createMapView(
   let objects: readonly MapObject[] = [];
   let heroes: readonly MapHero[] = [];
   let ships: readonly MapShip[] = [];
+  /** Heroes whose ship flies their flag (no pennant of their own). */
+  const flaggedAboard = new Set<string>();
   /** The map's current cells (bead bzc.173). */
   let currents: readonly CurrentCell[] = [];
   let path: readonly PathMarker[] | null = null;
@@ -818,18 +818,12 @@ export function createMapView(
     installCanopyBands(images, plan.bands);
   };
 
-  /** A ship's sprite: its art tinted to the owner, else the placeholder. */
+  /** A ship's sprite: its art, else the placeholder. */
   const shipSprite = (ship: MapShip): ShipSprite => {
     const look = shipLook(ship.heroId !== undefined);
     const art = SHIP_ART[look];
-    const image = images.get(art.asset.key);
-    if (image !== undefined) {
-      const key = tintedShipKey(look, ship.colour ?? null);
-      if (!images.has(key))
-        images.set(key, tintedShip(image, art, ship.colour ?? null));
-      return artSprite(art, key);
-    }
-    const drawn = placeholderShip(look === "sailing", ship.colour ?? null);
+    if (images.has(art.asset.key)) return artSprite(art);
+    const drawn = placeholderShip(look === "sailing");
     if (!images.has(drawn.key)) images.set(drawn.key, drawn.surface);
     if (!images.has(drawn.frontKey)) images.set(drawn.frontKey, drawn.front);
     return placeholderSprite(drawn);
@@ -851,13 +845,22 @@ export function createMapView(
       const flag = ownerFlagEntry(building, f.colour, `${f.x},${f.y}`);
       if (flag !== null) entries.push(flag);
     }
-    // Ships (beads bzc.149, bzc.158): the art tinted to the owner, else
-    // the placeholder with the hero on its deck.
+    // Ships (beads bzc.149, bzc.158): the art, else the placeholder with
+    // the hero on its deck; the owner flag at the masthead (bzc.192). A
+    // hero shown aboard flies its own colour, also mid-walk, before the
+    // state has handed it the ship.
     const hidden = new Set<string>();
+    flaggedAboard.clear();
     for (const ship of ships) {
       const art = shipSprite(ship);
       if (ship.heroId !== undefined && !art.heroOnDeck) hidden.add(ship.heroId);
-      entries.push(...shipEntries(art, ship.x, ship.y, ship.heroId));
+      const captain = heroes.find((h) => h.id === ship.heroId);
+      const colour = captain?.colour ?? ship.colour;
+      if (captain !== undefined && colour !== undefined)
+        flaggedAboard.add(captain.id);
+      const flag =
+        colour === undefined ? undefined : { colour, cell: `ship:${ship.id}` };
+      entries.push(...shipEntries(art, ship.x, ship.y, ship.heroId, flag));
     }
     for (const hero of heroes) {
       const key = hero.unit ?? DEFAULT_HERO;
@@ -1445,10 +1448,14 @@ export function createMapView(
     ctx.stroke();
   };
 
-  /** The heroes' pennants (owner flags are sprites, bead bzc.146). */
+  /**
+   * The heroes' pennants (owner flags are sprites, bead bzc.146). A hero
+   * aboard has none: its ship's flag shows the owner (bead bzc.192).
+   */
   const drawFlags = (ctx: Context): void => {
     for (const h of heroes) {
       if (h.colour === undefined || !isExplored(h.x, h.y)) continue;
+      if (flaggedAboard.has(h.id)) continue;
       const off = heroOffsets.get(h.id);
       drawPennant(
         ctx,

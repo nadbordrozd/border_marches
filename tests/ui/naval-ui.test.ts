@@ -14,10 +14,11 @@ import {
   LANDING_LABEL,
 } from "../../src/render/map/path-markers.ts";
 import { SHIP_ART } from "../../src/assets/map-objects.ts";
-import type { PixelImage } from "../../src/render/map/ground.ts";
+import { OWNER_FLAG } from "../../src/assets/owner-flag.ts";
+import { compareEntries } from "../../src/render/map/scene.ts";
 import {
-  NEUTRAL_SAIL,
-  recolourShip,
+  artSprite,
+  shipEntries,
   shipLook,
 } from "../../src/render/map/ship-art.ts";
 import { pathSummary } from "../../src/ui/hints.ts";
@@ -178,30 +179,51 @@ describe("the log line of Call the Boat (bead bzc.159)", () => {
   });
 });
 
-describe("the ship art's owner colours (bead bzc.158)", () => {
-  /** A 30 x 1 strip: key white at x 10 (stern, kept) and x 28 (the sail). */
-  function strip(): PixelImage {
-    const data = new Uint8ClampedArray(30 * 4);
-    for (const x of [10, 28]) data.set([0xf5, 0xf1, 0xea, 255], x * 4);
-    data.set([0xcd, 0xc7, 0xbe, 255], 29 * 4);
-    return { width: 30, height: 1, data };
-  }
+describe("the ship's owner flag (bead bzc.192)", () => {
+  const flown = { colour: "#d8402f", cell: "ship:ship-1" };
 
-  it("recolours the key colours right of minX only", () => {
-    const out = recolourShip(strip(), SHIP_ART.sailing.ownerKey, "#d03030");
-    expect([...out.data.slice(40, 44)]).toEqual([0xf5, 0xf1, 0xea, 255]);
-    const sail = [...out.data.slice(28 * 4, 28 * 4 + 3)];
-    expect(sail[0]!).toBeGreaterThan(sail[1]! + 40);
-    const shadow = [...out.data.slice(29 * 4, 29 * 4 + 3)];
-    expect(shadow[0]!).toBeLessThan(sail[0]!);
+  it("flies the owner flag from the masthead, sailing and moored", () => {
+    for (const look of ["sailing", "moored"] as const) {
+      const art = SHIP_ART[look];
+      const mast = art.mast;
+      if (mast === null) throw new Error(`${look}: no mast`);
+      const [ship, flag] = shipEntries(artSprite(art), 5, 6, undefined, flown);
+      const hull = ship?.sprites[0];
+      const op = flag?.sprites[0];
+      if (hull === undefined || op === undefined) throw new Error("no flag");
+      // The art as it is: no tinted copy, the sail keeps its colour.
+      expect(hull.key).toBe(art.asset.key);
+      expect(op.key).toBe(OWNER_FLAG.key);
+      expect(op.flag).toEqual(flown);
+      expect(op.dx + OWNER_FLAG.poleX).toBe(hull.dx + mast.x);
+      expect(op.dy + op.sh - 1).toBe(hull.dy + mast.y);
+      // The flag rises over its own ship.
+      expect(op.dy).toBeLessThan(hull.dy);
+      expect(
+        [...shipEntries(artSprite(art), 5, 6, undefined, flown)]
+          .sort(compareEntries)
+          .map((e) => e.sprites[0]?.key),
+      ).toEqual([art.asset.key, OWNER_FLAG.key]);
+    }
   });
 
-  it("keeps the pirate's own colours and greys a neutral boat", () => {
-    const pirate = recolourShip(strip(), SHIP_ART.pirate.ownerKey, "#d03030");
-    expect([...pirate.data]).toEqual([...strip().data]);
-    const grey = recolourShip(strip(), SHIP_ART.moored.ownerKey, NEUTRAL_SAIL);
-    const [r, g, b] = [...grey.data.slice(28 * 4, 28 * 4 + 3)];
-    expect(Math.max(r!, g!, b!) - Math.min(r!, g!, b!)).toBeLessThan(16);
+  it("moves with the hero aboard", () => {
+    const entries = shipEntries(
+      artSprite(SHIP_ART.sailing),
+      5,
+      6,
+      "hero-0",
+      flown,
+    );
+    expect(entries.map((e) => e.objectId)).toEqual(["hero-0", "hero-0"]);
+  });
+
+  it("flies none on an unowned boat or the pirate ship", () => {
+    expect(shipEntries(artSprite(SHIP_ART.moored), 5, 6)).toHaveLength(1);
+    expect(SHIP_ART.pirate.mast).toBeNull();
+    expect(
+      shipEntries(artSprite(SHIP_ART.pirate), 5, 6, undefined, flown),
+    ).toHaveLength(1);
   });
 
   it("looks sailing with a hero aboard, moored without", () => {

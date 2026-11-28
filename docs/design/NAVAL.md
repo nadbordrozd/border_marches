@@ -179,8 +179,8 @@ creatures, unless the hero has Seafaring rank 2.
 
 A ship never fights on its own: a moored ship cannot be attacked, only
 boarded or scuttled. Ships are seen like heroes: a ship on an explored cell
-is drawn with its owner's sail colour (RULES_V2 5.10), and a moored ship
-remembers nothing about who last sailed it.
+is drawn flying its owner's flag (RULES_V2 5.10; section 10.1), and a moored
+ship remembers nothing about who last sailed it.
 
 ### 2.6 What a hero afloat can do
 
@@ -840,11 +840,17 @@ horror). Ids are the names above in kebab case.
 
 ### 10.1 Ships
 
-| Asset         | Canvas (px) | Notes                                                                                                                                                                                                                               |
-| ------------- | ----------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Ship, sailing | 96 x 88     | A plump little sloop seen from the low three-quarter view, round hull, one fat white sail and a pennant; a tiny captain at the wheel. The sail and pennant are recoloured to the player colour in code (as the planned flag sprite) |
-| Ship, moored  | 96 x 88     | The same hull with the sail furled and an anchor line; pennant recoloured, grey for neutral                                                                                                                                         |
-| Pirate ship   | 96 x 88     | A darker, patched sloop with a black sail and a skull pennant, a few crew peeking over the rail (the Corsair guard on the map)                                                                                                      |
+| Asset         | Canvas (px) | Notes                                                                                                                                      |
+| ------------- | ----------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| Ship, sailing | 96 x 88     | A plump little sloop seen from the low three-quarter view, round hull, one fat white sail and a bare masthead; a tiny captain at the wheel |
+| Ship, moored  | 96 x 88     | The same hull with the sail furled and an anchor line; a bare masthead                                                                     |
+| Pirate ship   | 96 x 88     | A darker, patched sloop with a black sail and a skull pennant, a few crew peeking over the rail (the Corsair guard on the map)             |
+
+A sail keeps its own colour (cream white; the pirate's black): ownership is
+shown only by the waving owner flag of towns and mines, flown from the
+masthead sailing or moored; an unowned boat flies none, like an unowned mine
+(bead bzc.192, user: "I don't love that boat's sails change color too. just
+have the flag").
 
 The hero is not drawn aboard (the captain stands in for it), as in Heroes;
 the hero's portrait shows on hover. One facing only; the bob and the wake
@@ -1132,7 +1138,7 @@ Numbers live in `src/data/naval.ts`.
 | 5 Naval battlefield       | Choose the layout from `isAfloat(state, attacker)` and `isSeaCell(map, defender cell)`; the field still uses the defender cell's terrain (water draws as grass) until then. Ship results are already applied by `heroLost`                                                                                                                                                                        |
 | 6 Spells, skill           | Seafaring: skill id `"seafaring"` with `sea-movement-percent` effects; Tricorne and Locket: `sea-movement-percent`; Fair Wind: add to `hero.mp` when `isAfloat`; Call the Boat: `addShip` or move a moored ship; Scuttle: `scuttleShip`; sight bonuses afloat in `sightRadius`                                                                                                                    |
 | 8 Naval AI                | `src/core/ai/reach.ts` still plans on land only (its own search over `canEnter`); use `navalStepKind` / `navalStepCost` or `findPath`. `SimpleAi` already plans with `findPath` and may board                                                                                                                                                                                                     |
-| 9b Ship art (bzc.158, in) | `src/render/map/ship-art.ts` draws `SHIP_ART.sailing` (a hero aboard) and `SHIP_ART.moored`, their `ownerKey` colours at x >= `minX` recoloured onto the owner's colour ramp (`NEUTRAL_SAIL` grey for a neutral boat; the pirate keeps its colours), and hides the hero aboard (the art's captain stands in). The code placeholder is only a fallback when the image is missing                   |
+| 9b Ship art (bzc.158, in) | `src/render/map/ship-art.ts` draws `SHIP_ART.sailing` (a hero aboard) and `SHIP_ART.moored` in their own colours, with the owner flag at `SHIP_ART[look].mast` (bzc.192; none on an unowned boat), and hides the hero aboard (the art's captain stands in). The code placeholder is only a fallback when the image is missing                                                                     |
 
 ### 16.5 Calls made in bead 1
 

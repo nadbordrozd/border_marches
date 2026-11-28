@@ -168,14 +168,14 @@ as style image keeps the ships in the map objects' style. Ships are 96 px
 wide on their one cell (8 px over each side), the foot at the bottom
 centre on the waterline.
 
-Owner colour: the sailing and moored ships' sail and pennant are plain
-white `#f5f1ea` (light `#fcf9f7`, `#e6e1d8`) with a pale grey shadow
-(`#cdc7be`, `#d8d0c5`). `SHIP_ART[look].ownerKey` in
-`src/assets/map-objects.ts` lists the exact colours; the renderer recolours
-those pixels at x >= 26 to the owner's colour (grey for neutral), keeping
-the shadow tone darker. The same colours left of x = 26 are the stern
-lantern's glass and one highlight at the stern, and stay. The pirate's black
-sail is not recoloured.
+Owner (bead bzc.192): a sail is never recoloured. The sailing and moored
+takes came with a plain white pennant; a recorded `edits` step in
+`art/sets/ships/recipes.json` cuts it off and repaints the bare mast, and a
+player's ship flies the [owner flag](#owner-flags) from it, anchored at
+`SHIP_ART[look].mast` in `src/assets/map-objects.ts` (the flag's pole lies
+exactly on the mast's columns down to the yard, so it is the top of the
+mast). An unowned boat flies none. A hero aboard has no pennant of its own
+over the ship. The pirate keeps its black sail and skull pennant.
 
 ### Artifacts on the map and the Mystery Bag (bead bzc.105)
 
@@ -290,7 +290,8 @@ Bead bzc.146 (user: the old flags were "a bit too small and too ugly";
 "generate a nice pixel sprite for it and programmatically change color";
 placing it must not be "jarring"). One sprite flies on every owned town,
 mine and flagged dwelling (faction outposts, stray huts, caretaker lodges,
-walrus rookeries); unowned buildings fly none.
+walrus rookeries) and at the masthead of every owned ship; unowned buildings
+and boats fly none.
 
 - **Sprite.** Set `owner-flags`, take `flag-a#62`: a chunky rectangular
   flag in a gentle wave on a dark brown pole with a gold knob, thick black

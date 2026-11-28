@@ -150,28 +150,28 @@ describe("ships (bzc.158)", () => {
     expect(SHIP_ART.moored.asset).toBe(artFor("moored-boat")?.asset);
   });
 
-  it("key the white sail and pennant for the owner colour", () => {
-    for (const ship of Object.values(SHIP_ART)) {
-      if (ship.ownerKey === null) continue;
-      const { w, h, px } = rgbaOf(ship.asset.path);
-      const keys = new Set(ship.ownerKey.colours);
-      let sail = 0;
-      for (let y = 0; y < h; y += 1)
-        for (let x = ship.ownerKey.minX; x < w; x += 1) {
-          const i = (y * w + x) * 4;
-          if ((px[i + 3] ?? 0) === 0) continue;
-          const hex = `#${[px[i], px[i + 1], px[i + 2]]
-            .map((v) => (v ?? 0).toString(16).padStart(2, "0"))
-            .join("")}`;
-          if (keys.has(hex)) sail += 1;
-        }
-      // A real sail, not a few stray pixels.
-      expect({ look: ship.look, big: sail > 120 }).toEqual({
-        look: ship.look,
-        big: true,
-      });
+  it("leave a bare mast for the owner flag, with no pennant (bzc.192)", () => {
+    for (const ship of [SHIP_ART.sailing, SHIP_ART.moored]) {
+      const mast = ship.mast;
+      if (mast === null) throw new Error(`${ship.look}: no mast`);
+      const { w, px } = rgbaOf(ship.asset.path);
+      const alpha = (x: number, y: number): number =>
+        px[(y * w + x) * 4 + 3] ?? 0;
+      // The flag's pole (2 px of wood in a 1 px outline either side)
+      // continues the art's mast.
+      for (let y = 3; y <= mast.y; y += 1) {
+        for (let dx = -2; dx <= 1; dx += 1)
+          expect(alpha(mast.x + dx, y), `${ship.look} ${dx},${y}`).toBe(255);
+      }
+      // Nothing beside the mast above the yard: the old pennant is gone.
+      let beside = 0;
+      for (let y = 0; y <= 10; y += 1)
+        for (let x = 0; x < w; x += 1)
+          if ((x < mast.x - 2 || x > mast.x + 1) && alpha(x, y) > 0)
+            beside += 1;
+      expect(beside, ship.look).toBe(0);
     }
-    expect(SHIP_ART.pirate.ownerKey).toBeNull();
+    expect(SHIP_ART.pirate.mast).toBeNull();
   });
 });
 

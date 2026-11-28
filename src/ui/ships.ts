@@ -1,6 +1,6 @@
 /**
  * Ships as the adventure map draws them (bead bzc.149): where each ship
- * is, its sail colour, and who is aboard, also while a hero walks (the
+ * is, its flag colour, and who is aboard, also while a hero walks (the
  * ship it boards goes along; a landing leaves it moored). Pure
  * (unit-tested).
  */
