@@ -417,6 +417,16 @@ and its two-player starts can be 27 days apart and a start's nearest neutral
 town 7 days off (seed 3, four players). A follow-up can compact the save
 (the explored flags and cells) and tune XL's start spacing, then offer it.
 
+## 10. Bead bzc.161: the Saltglass Isles, the naval showcase
+
+The fifth named map (`saltglass-isles`, Medium, two players: the Realm
+north-west, the Candy Kingdom south-east) is drawn on today's generator with
+Water Islands (seed 3174) and edited as [NAVAL.md](NAVAL.md) section 9 asks;
+section 23 there lists what is on it, the calls and its fairness numbers. A
+`current` named map may now ask for water (`gen.water`), and its edits may
+repaint the sea (`terrain`) and place sea objects and sea guards. The other
+named maps set none of this and build byte for byte as before.
+
 [rmg]: https://vcmi.eu/developers/RMG_Description/
 [tpl]: https://vcmi.eu/modders/Random_Map_Template
 [tp]: https://sources.debian.org/src/vcmi/1.6.5%2Bdfsg-2/lib/rmg/modificators/TreasurePlacer.cpp

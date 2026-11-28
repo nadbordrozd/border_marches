@@ -217,7 +217,9 @@ describe(
       // them, as a random map does.
       for (const def of NAMED_MAPS) {
         const bags = buildNamedMap(def).objects.filter(isMystery).length;
-        if (def.gen?.current === true) expect(bags, def.id).toBeGreaterThan(3);
+        // The Saltglass Isles (bead bzc.161) are half water, so fewer.
+        if (def.gen?.current === true)
+          expect(bags, def.id).toBeGreaterThanOrEqual(3);
         else expect(bags, def.id).toBe(0);
       }
     });

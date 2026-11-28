@@ -6,8 +6,12 @@
  * Victory on every named map is elimination (RULES_V2 5.9): the last player
  * standing wins.
  */
-import type { MapSize, PlayerCount } from "../core/map/gen/config.ts";
-import type { Obstacle } from "../core/map/types.ts";
+import type {
+  MapSize,
+  PlayerCount,
+  WaterMode,
+} from "../core/map/gen/config.ts";
+import type { Obstacle, Terrain } from "../core/map/types.ts";
 import type { MapZoneKind } from "./mapObjects.ts";
 import type { ObjectTypeId } from "./objectTypes.ts";
 import type { FactionId } from "./types.ts";
@@ -42,7 +46,21 @@ export type MapEdit =
   /** Merges data into a generated object, which must stand at `at`. */
   | { op: "set"; id: string; at: XY; data: Data; note: string }
   /** Raises or clears obstacles on land cells. */
-  | { op: "ground"; cells: readonly XY[]; obstacle: Obstacle; note: string };
+  | { op: "ground"; cells: readonly XY[]; obstacle: Obstacle; note: string }
+  /**
+   * Repaints cells on a naval map (bead bzc.161): water (shallow, or deep
+   * with `deep`) or land of a terrain, with an obstacle (a reef is
+   * `wasteland` with `mountain` in 2x2 blocks). A cell that ends up water
+   * or blocked must be free of objects.
+   */
+  | {
+      op: "terrain";
+      cells: readonly XY[];
+      terrain: Terrain;
+      obstacle?: Obstacle;
+      deep?: boolean;
+      note: string;
+    };
 
 /** A landscape a named map can ask the generator for (bead bzc.89). */
 export type NamedLandscape =
@@ -98,6 +116,21 @@ export interface NamedMapGen {
    * landscape in one piece.
    */
   secondaryShare?: readonly [number, number];
+  /**
+   * The generator's water mode (bead bzc.161, NAVAL 9), on a `current` map
+   * only: the map is generated with its seas and its edits may then place
+   * sea objects, sea guards and reefs.
+   */
+  water?: WaterMode;
+  /** Main ground of each start zone, in player order (`current` only). */
+  startTerrains?: readonly Terrain[];
+  /** Main grounds the middle zones draw from (`current` only). */
+  middleTerrains?: readonly Terrain[];
+  /**
+   * Fill weights of the sea fill that differ from the generator's (0 leaves
+   * a type out, for the edits to place by hand), `current` maps with water.
+   */
+  seaWeights?: Readonly<Record<string, number>>;
 }
 
 export interface NamedMapDef {
@@ -1955,9 +1988,697 @@ const CARTOGRAPHERS_FOLLY: NamedMapDef = {
   ],
 };
 
+/**
+ * The naval showcase (bead bzc.161, docs/design/NAVAL.md section 9).
+ */
+const SALTGLASS_ISLES: NamedMapDef = {
+  id: "saltglass-isles",
+  name: "The Saltglass Isles",
+  intro:
+    "A bright sea strewn with sea glass, and eight islands round a ninth. The Realm wakes in the north-west and the Candy Kingdom in the south-east, each with a harbour and a boat at the dock. Round them lie a pirate island, a reef island where sirens sing, a jungle, a lighthouse town with a shipwright, a snowy islet with walruses and a swamp with a ferry of its own. Three wrecks rot in the south-western graveyard. In the middle sits the Warlord's Hold, reached by ship only past a Kraken, or on lily pads from the swamp. Victory: be the last lord standing.",
+  size: "M",
+  players: 2,
+  seed: 3174,
+  gen: {
+    current: true,
+    water: "islands",
+    middleZones: 6,
+    neutralTowns: [2, 2],
+    townsBesideStarts: true,
+    landscapes: { winter: 1, swamp: 1 },
+    startTerrains: ["grass", "frosting"],
+    middleTerrains: ["jungle", "grass", "steppe", "badlands", "wasteland"],
+    seaWeights: {
+      "pirate-cove": 0,
+      "fishing-village": 0,
+      "siren-grotto": 0,
+      "coral-grotto": 0,
+      shipwreck: 0,
+      "shrine-of-the-tides": 0,
+      "message-in-a-bottle": 0,
+    },
+  },
+  factions: ["humans", "candy"],
+  setup:
+    "A sea map: you as The Realm in the north-west against the Candy Kingdom (computer) in the south-east; any faction can take either seat.",
+  edits: [
+    // The ring's two neutral towns.
+    {
+      op: "set",
+      id: "town-3",
+      at: [61, 32],
+      data: { faction: "dwarves", name: "Lamp Quay" },
+      note: "The lighthouse island's town in the east, a Deepforge port.",
+    },
+    {
+      op: "set",
+      id: "town-4",
+      at: [36, 16],
+      data: { faction: "goblins", name: "Parrotwhistle" },
+      note: "The jungle island's town in the north, a Goblin one.",
+    },
+    // The Hold's island has one way in by ship: the generator's other
+    // straits into its waters become reef.
+    {
+      op: "remove",
+      id: "monster-69",
+      at: [29, 48],
+      note: "The southern strait into the Hold's waters closes.",
+    },
+    {
+      op: "remove",
+      id: "monster-70",
+      at: [38, 44],
+      note: "The south-eastern strait closes.",
+    },
+    {
+      op: "remove",
+      id: "monster-71",
+      at: [23, 29],
+      note: "The north-western strait closes.",
+    },
+    {
+      op: "remove",
+      id: "monster-77",
+      at: [31, 61],
+      note: "The long southern arm of the water does not reach the Hold: no guard needed at its mouth.",
+    },
+    {
+      op: "remove",
+      id: "whirlpool-1",
+      at: [34, 42],
+      note: "A whirlpool inside the Hold's waters was a back door past the strait.",
+    },
+    {
+      op: "remove",
+      id: "whirlpool-2",
+      at: [19, 41],
+      note: "Its twin goes with it; a new pair is placed north and south.",
+    },
+    {
+      op: "terrain",
+      terrain: "wasteland",
+      obstacle: "mountain",
+      cells: [
+        [28, 47],
+        [29, 47],
+        [28, 48],
+        [29, 48],
+        [28, 49],
+        [29, 49],
+        [37, 43],
+        [38, 43],
+        [37, 44],
+        [38, 44],
+        [37, 45],
+        [38, 45],
+        [23, 29],
+        [24, 29],
+        [27, 25],
+        [28, 25],
+        [29, 25],
+        [27, 26],
+        [28, 26],
+        [29, 26],
+        [44, 29],
+        [25, 41],
+      ],
+      note: "Reef rock in the closed channels, across the northern strait that also opened into the Hold's waters, and squaring off the rocks beside the new channel and the lagoon.",
+    },
+    // The Kraken's strait, north-east of the Hold, as far from both docks.
+    {
+      op: "terrain",
+      terrain: "water",
+      cells: [
+        [42, 26],
+        [43, 26],
+        [42, 27],
+        [43, 27],
+        [44, 27],
+      ],
+      note: "The one channel into the Hold's waters, cut through the north-eastern reef.",
+    },
+    {
+      op: "guard",
+      id: "monster-kraken-strait",
+      at: [42, 26],
+      creature: "kraken",
+      count: 8,
+      value: 14000,
+      guards: [],
+      note: "8 krakens (13832) fill the channel: the strongest guard on the sea.",
+    },
+    {
+      op: "set",
+      id: "monster-kraken-strait",
+      at: [42, 26],
+      data: { strait: true, holdStrait: true, ring: 1 },
+      note: "Marked as the strait into the Hold's waters, as the generator marks them.",
+    },
+    {
+      op: "add",
+      id: "krakens-deep-saltglass",
+      type: "krakens-deep",
+      at: [45, 24],
+      data: {
+        guard: [
+          { creature: "kraken", count: 2 },
+          { creature: "hammerhead", count: 7 },
+          { creature: "hammerhead", count: 7 },
+        ],
+        prize: {
+          artifacts: ["the-gloves-lining", "conch-of-the-deep"],
+          gold: 5000,
+        },
+      },
+      note: "The Kraken's Deep just outside the strait: 2 krakens and 14 hammerheads for a Marvel piece, the Conch of the Deep and 5000 gold.",
+    },
+    // The Lily Road lagoon on the Hold's far side, from the swamp.
+    {
+      op: "ground",
+      cells: [
+        [19, 49],
+        [19, 50],
+        [19, 51],
+        [19, 52],
+      ],
+      obstacle: "none",
+      note: "A path through the wood joins the swamp island's north-eastern arm (the lagoon's side) to the rest of it.",
+    },
+    {
+      op: "terrain",
+      terrain: "swamp",
+      cells: [
+        [23, 45],
+        [23, 44],
+        [24, 44],
+        [24, 43],
+        [25, 43],
+        [26, 43],
+      ],
+      note: "A tongue of swamp reaches north-east from the swamp island into the reef.",
+    },
+    {
+      op: "terrain",
+      terrain: "water",
+      cells: [
+        [26, 41],
+        [27, 41],
+        // (25, 41) above is reef.
+        [28, 41],
+        [26, 42],
+        [27, 42],
+        [28, 42],
+        [29, 42],
+        [27, 43],
+        [28, 43],
+        [29, 43],
+        [27, 44],
+        [28, 44],
+        [29, 44],
+        [27, 45],
+        [28, 45],
+        [29, 45],
+      ],
+      note: "Shallow water between the spit and the Hold's island: three lily pads for a Bloom hero (600 movement points).",
+    },
+    // The pirate island (west).
+    {
+      op: "remove",
+      id: "shipwright-1",
+      at: [17, 37],
+      note: "The Shipwright moves to the lighthouse island.",
+    },
+    {
+      op: "add",
+      id: "pirate-cove-saltglass",
+      type: "pirate-cove",
+      at: [18, 34],
+      data: { creature: "corsair", guardCreature: "corsair" },
+      note: "The pirate island's Pirate Cove.",
+    },
+    {
+      op: "guard",
+      id: "monster-pirate-cove",
+      at: [17, 35],
+      creature: "corsair",
+      count: 10,
+      value: 3000,
+      guards: ["pirate-cove-saltglass"],
+      note: "10 corsairs (1920) keep watch beside it.",
+    },
+    {
+      op: "add",
+      id: "fishing-village-saltglass",
+      type: "fishing-village",
+      at: [6, 30],
+      data: { resource: "gold" },
+      note: "A Fishing Village on the pirate island's north shore (500 gold a day).",
+    },
+    {
+      op: "guard",
+      id: "monster-fishing-village",
+      at: [5, 31],
+      creature: "corsair",
+      count: 12,
+      value: 4000,
+      guards: ["fishing-village-saltglass"],
+      note: "12 corsairs (2304) hold the village.",
+    },
+    // The reef island (south).
+    {
+      op: "add",
+      id: "coral-grotto-saltglass",
+      type: "coral-grotto",
+      at: [32, 55],
+      data: {
+        size: "medium",
+        value: 6500,
+        guard: [
+          { creature: "giant-crab", count: 18 },
+          { creature: "siren", count: 11 },
+        ],
+        prize: { essence: 6, ore: 10, gold: 2000 },
+      },
+      note: "A medium Coral Grotto off the reef island: 18 giant crabs and 11 sirens (3939).",
+    },
+    {
+      op: "add",
+      id: "siren-grotto-saltglass",
+      type: "siren-grotto",
+      at: [22, 70],
+      data: { creature: "siren" },
+      note: "A Siren Grotto south of the reef island.",
+    },
+    {
+      op: "guard",
+      id: "monster-siren-grotto",
+      at: [21, 70],
+      creature: "siren",
+      count: 11,
+      value: 3000,
+      guards: ["siren-grotto-saltglass"],
+      note: "11 sirens (1815) sing before it.",
+    },
+    {
+      op: "add",
+      id: "mermaid-rock-saltglass",
+      type: "mermaid-rock",
+      at: [36, 63],
+      note: "A Mermaid Rock off the reef island.",
+    },
+    // The lighthouse island (east): the Shipwright and a Lighthouse.
+    {
+      op: "add",
+      id: "shipwright-saltglass",
+      type: "shipwright",
+      at: [64, 26],
+      data: { dock: [64, 24] },
+      note: "The lighthouse island's Shipwright, its dock on the north shore.",
+    },
+    {
+      op: "remove",
+      id: "monster-81",
+      at: [45, 20],
+      note: "The northern lighthouse and its watch move east (by the Kraken's Deep now).",
+    },
+    {
+      op: "remove",
+      id: "lighthouse-4",
+      at: [44, 21],
+      note: "Moved to the lighthouse island.",
+    },
+    {
+      op: "add",
+      id: "lighthouse-saltglass",
+      type: "lighthouse",
+      at: [67, 22],
+      note: "The lighthouse off the lighthouse island's north-eastern point.",
+    },
+    {
+      op: "guard",
+      id: "monster-lighthouse-saltglass",
+      at: [66, 22],
+      creature: "siren",
+      count: 7,
+      value: 1500,
+      guards: ["lighthouse-saltglass"],
+      note: "7 sirens (1155) keep it.",
+    },
+    // The snowy islet (north-east).
+    {
+      op: "add",
+      id: "walrus-rookery-saltglass",
+      type: "walrus-rookery",
+      at: [55, 6],
+      data: {
+        creature: "rime-walrus",
+        weekly: 2,
+        hire: 1300,
+        guardCreature: "rime-walrus",
+      },
+      note: "The sea's cold corner: a Walrus Rookery.",
+    },
+    {
+      op: "guard",
+      id: "monster-walrus",
+      at: [54, 7],
+      creature: "rime-walrus",
+      count: 3,
+      value: 4500,
+      guards: ["walrus-rookery-saltglass"],
+      note: "3 rime walruses (2604) keep watch beside it.",
+    },
+    // The swamp island's Ferry Landing to the reef island.
+    {
+      op: "add",
+      id: "ferry-landing-swamp",
+      type: "ferry-landing",
+      at: [17, 56],
+      data: { pair: "ferry-saltglass" },
+      note: "The swamp island's end of the ferry to the reef island.",
+    },
+    {
+      op: "add",
+      id: "ferry-landing-reef",
+      type: "ferry-landing",
+      at: [23, 60],
+      data: { pair: "ferry-saltglass" },
+      note: "The reef island's end.",
+    },
+    // The Shipwreck Graveyard in the south-western waters.
+    {
+      op: "remove",
+      id: "monster-88",
+      at: [8, 47],
+      note: "The pearl bed in the graveyard moves to the north-eastern waters.",
+    },
+    {
+      op: "remove",
+      id: "pearl-bed-1",
+      at: [9, 48],
+      note: "The pearl bed in the graveyard moves away.",
+    },
+    {
+      op: "add",
+      id: "shipwreck-small",
+      type: "shipwreck",
+      at: [4, 47],
+      data: {
+        size: "small",
+        value: 2500,
+        guard: [
+          { creature: "drowned-sailor", count: 10 },
+          { creature: "jellyfish", count: 10 },
+        ],
+        prize: { gold: 2000, wood: 5 },
+      },
+      note: "The graveyard's small wreck.",
+    },
+    {
+      op: "add",
+      id: "shipwreck-medium",
+      type: "shipwreck",
+      at: [13, 47],
+      data: {
+        size: "medium",
+        value: 6500,
+        guard: [
+          { creature: "drowned-sailor", count: 19 },
+          { creature: "drowned-sailor", count: 19 },
+        ],
+        prize: { artifacts: ["brass-sextant"], gold: 3500, wood: 10 },
+      },
+      note: "Its medium wreck, with the Brass Sextant.",
+    },
+    {
+      op: "add",
+      id: "shipwreck-large",
+      type: "shipwreck",
+      at: [7, 50],
+      data: {
+        size: "large",
+        value: 15000,
+        guard: [
+          { creature: "drowned-sailor", count: 43 },
+          { creature: "hammerhead", count: 10 },
+        ],
+        prize: {
+          artifacts: ["ships-anchor", "captains-tricorne"],
+          gold: 6000,
+          wood: 20,
+        },
+      },
+      note: "Its large wreck, with the Ship's Anchor and the Captain's Tricorne.",
+    },
+    {
+      op: "guard",
+      id: "monster-wreck-small",
+      at: [3, 48],
+      creature: "drowned-sailor",
+      count: 12,
+      value: 2500,
+      guards: ["shipwreck-small"],
+      note: "Drowned sailors keep watch over the small wreck (1248).",
+    },
+    {
+      op: "guard",
+      id: "monster-wreck-medium",
+      at: [12, 48],
+      creature: "drowned-sailor",
+      count: 30,
+      value: 6500,
+      guards: ["shipwreck-medium"],
+      note: "And over the medium one (3120).",
+    },
+    {
+      op: "guard",
+      id: "monster-wreck-large",
+      at: [6, 51],
+      creature: "drowned-sailor",
+      count: 45,
+      value: 9000,
+      guards: ["shipwreck-large"],
+      note: "And over the large one (4680).",
+    },
+    {
+      op: "terrain",
+      terrain: "wasteland",
+      obstacle: "mountain",
+      cells: [
+        [0, 49],
+        [1, 49],
+        [0, 50],
+        [1, 50],
+        [9, 44],
+        [10, 44],
+        [9, 45],
+        [10, 45],
+        [16, 49],
+        [17, 49],
+        [16, 50],
+        [17, 50],
+      ],
+      note: "Reefs among the wrecks.",
+    },
+    {
+      op: "add",
+      id: "pearl-bed-saltglass",
+      type: "pearl-bed",
+      at: [69, 30],
+      data: { resource: "essence" },
+      note: "The pearl bed moved to the eastern waters.",
+    },
+    {
+      op: "guard",
+      id: "monster-pearl-bed",
+      at: [68, 31],
+      creature: "siren",
+      count: 30,
+      value: 5000,
+      guards: ["pearl-bed-saltglass"],
+      note: "30 sirens (4950), as the pearl bed it replaces had.",
+    },
+    // One whirlpool pair, north to south.
+    {
+      op: "add",
+      id: "whirlpool-north",
+      type: "whirlpool",
+      at: [28, 1],
+      data: { pair: "whirlpool-saltglass" },
+      note: "The northern whirlpool.",
+    },
+    {
+      op: "add",
+      id: "whirlpool-south",
+      type: "whirlpool",
+      at: [42, 70],
+      data: { pair: "whirlpool-saltglass" },
+      note: "Its twin in the south.",
+    },
+    // A Shrine of the Tides and a Message in a Bottle on each half.
+    {
+      op: "add",
+      id: "shrine-of-the-tides-north-west",
+      type: "shrine-of-the-tides",
+      at: [10, 26],
+      data: { spell: "lily-road" },
+      note: "The Realm half's sea shrine teaches Lily Road, for the lagoon.",
+    },
+    {
+      op: "guard",
+      id: "monster-shrine-north-west",
+      at: [11, 26],
+      creature: "jellyfish",
+      count: 20,
+      value: 1500,
+      guards: ["shrine-of-the-tides-north-west"],
+      note: "20 jellyfish (900).",
+    },
+    {
+      op: "add",
+      id: "shrine-of-the-tides-south-east",
+      type: "shrine-of-the-tides",
+      at: [62, 45],
+      data: { spell: "lily-road" },
+      note: "The Candy half's sea shrine, the same spell.",
+    },
+    {
+      op: "guard",
+      id: "monster-shrine-south-east",
+      at: [61, 45],
+      creature: "jellyfish",
+      count: 20,
+      value: 1500,
+      guards: ["shrine-of-the-tides-south-east"],
+      note: "20 jellyfish (900).",
+    },
+    {
+      op: "add",
+      id: "message-in-a-bottle-north-west",
+      type: "message-in-a-bottle",
+      at: [27, 8],
+      note: "A bottle in the north-western waters, pointing at a buried cache.",
+    },
+    {
+      op: "add",
+      id: "message-in-a-bottle-south-east",
+      type: "message-in-a-bottle",
+      at: [45, 63],
+      note: "And one in the south-eastern waters.",
+    },
+    // Signs at each start's dock, the graveyard and the lagoon.
+    {
+      op: "add",
+      id: "sign-dock-realm",
+      type: "sign",
+      at: [18, 20],
+      data: {
+        text: "REALM HARBOUR. Your boat is at the dock. Pirates west, jungle and Parrotwhistle east, the Kraken beyond the north-eastern reef.",
+      },
+      note: "A sign by the Realm's dock.",
+    },
+    {
+      op: "add",
+      id: "sign-dock-candy",
+      type: "sign",
+      at: [50, 51],
+      data: {
+        text: "SUGAR HARBOUR. Your boat is at the dock. Lamp Quay and its lighthouse north-east, the reef island west. Do not feed the Kraken.",
+      },
+      note: "A sign by the Candy Kingdom's dock.",
+    },
+    {
+      op: "add",
+      id: "sign-graveyard",
+      type: "sign",
+      at: [7, 41],
+      data: {
+        text: "SOUTH: the Shipwreck Graveyard. Three wrecks, plenty of salvage, and a crew that has not been told it sank.",
+      },
+      note: "A sign on the pirate island's south shore, over the graveyard.",
+    },
+    {
+      op: "add",
+      id: "sign-lagoon",
+      type: "sign",
+      at: [19, 46],
+      data: {
+        text: "THE LILY LAGOON. Shallow all the way to the Hold, for anyone who can walk on lily pads. The rest of you: there is a Kraken in front.",
+      },
+      note: "A sign by the swamp's spit.",
+    },
+    // Finds: one near each start, one guarded at the Hold.
+    {
+      op: "add",
+      id: "event-tile-realm",
+      type: "event-tile",
+      at: [13, 21],
+      data: {
+        text: "A drift of green glass and a sailor's chest, washed up by the Saltglass tide.",
+        prize: { gold: 750, wood: 5 },
+        value: 1250,
+      },
+      note: "A small find by the Realm's start.",
+    },
+    {
+      op: "add",
+      id: "event-tile-candy",
+      type: "event-tile",
+      at: [55, 48],
+      data: {
+        text: "A drift of green glass and a sailor's chest, washed up by the Saltglass tide.",
+        prize: { gold: 750, wood: 5 },
+        value: 1250,
+      },
+      note: "The same find by the Candy Kingdom's start.",
+    },
+    {
+      op: "add",
+      id: "event-tile-hold",
+      type: "event-tile",
+      at: [29, 37],
+      data: {
+        text: "The Hold's harbour master keeps the old tide tables under lock and key, and his clockwork stevedores keep him.",
+        prize: { gold: 2000, xp: 1500 },
+        guard: [{ creature: "winder", count: 14 }],
+        value: 3950,
+      },
+      note: "A guarded event on the Hold's island: 14 winders (2870).",
+    },
+    // Fair starts: the Realm's start had 4650 free gold-equivalent within
+    // two days against 3650 for the Candy Kingdom's.
+    {
+      op: "add",
+      id: "pickup-gold-sugar-harbour",
+      type: "resource-pile",
+      at: [58, 50],
+      data: { resource: "gold", amount: 800, value: 800 },
+      note: "A pile of 800 gold by the Candy Kingdom's start.",
+    },
+    // Two generated strait guards (10 sirens, 1650) stood before 4000 of
+    // value, below the named maps' guard proportion.
+    {
+      op: "set",
+      id: "monster-74",
+      at: [37, 68],
+      data: { value: 3600 },
+      note: "The southern strait's watch in proportion.",
+    },
+    {
+      op: "set",
+      id: "monster-75",
+      at: [1, 35],
+      data: { value: 3600 },
+      note: "The western strait's watch in proportion.",
+    },
+  ],
+};
+
 export const NAMED_MAPS: readonly NamedMapDef[] = [
   KEEPERS_TOLL,
   HOURGLASS_MARCHES,
   NINEFOLD_LANDFALL,
   CARTOGRAPHERS_FOLLY,
+  SALTGLASS_ISLES,
 ];

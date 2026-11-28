@@ -233,6 +233,20 @@ const SNAPSHOT: Record<
       ["town-6", 34, 35, "Warlord's Hold"],
     ],
   },
+  // Bead bzc.161: the naval showcase, drawn on today's generator with
+  // Water Islands (tests/core/map/saltglass.test.ts).
+  "saltglass-isles": {
+    base: "32715f64",
+    built: "202e22ae",
+    objects: 465,
+    towns: [
+      ["town-1", 16, 18, null],
+      ["town-2", 52, 49, null],
+      ["town-3", 61, 32, "Lamp Quay"],
+      ["town-4", 36, 16, "Parrotwhistle"],
+      ["town-5", 31, 35, "Warlord's Hold"],
+    ],
+  },
 };
 
 /** Each map's puzzles: the gated vault valley and the Marvel cleft. */
@@ -272,12 +286,13 @@ const PUZZLES: Record<
 };
 
 describe("named maps", { timeout: HEAVY_TIMEOUT }, () => {
-  it("ships two two-player maps and two three-player Realm, Restless, Horde maps", () => {
+  it("ships three two-player maps and two three-player Realm, Restless, Horde maps", () => {
     expect(NAMED_MAPS.map((m) => [m.id, m.players, m.size])).toEqual([
       ["keepers-toll", 2, "SM"],
       ["hourglass-marches", 3, "M"],
       ["ninefold-landfall", 3, "M"],
       ["cartographers-folly", 2, "M"],
+      ["saltglass-isles", 2, "M"],
     ]);
     for (const id of ["hourglass-marches", "ninefold-landfall"]) {
       expect(def(id).factions).toEqual(["humans", "undead", "goblins"]);
@@ -445,6 +460,16 @@ describe("named maps", { timeout: HEAVY_TIMEOUT }, () => {
         Math.max(...pairs) / Math.min(...pairs),
         who("pairs"),
       ).toBeLessThan(1.2);
+      // Naval maps (NAVAL 8.4, bead bzc.161; measured over land and sea):
+      // open sea within half a day, the first strait's guard within 25%.
+      if (mapOf(m.id).naval !== true) continue;
+      expect(spread(s.map((x) => x.openSea!)), who("open sea")).toBeLessThan(
+        0.5,
+      );
+      expect(
+        ratio(s.map((x) => x.firstStrait!)),
+        who("strait"),
+      ).toBeGreaterThan(0.75);
     }
   });
 
@@ -468,7 +493,12 @@ describe("named maps", { timeout: HEAVY_TIMEOUT }, () => {
         map.objects.filter((o) => isPickup(o)).map((o) => o.y * w + o.x),
       );
       for (const t of startTownsOf(map)) {
-        const d = travelCosts(map, t.x, t.y, { gatesOpen: true, avoid: walls });
+        // A naval map (the Saltglass Isles) is crossed by sea too.
+        const d = travelCosts(map, t.x, t.y, {
+          gatesOpen: true,
+          avoid: walls,
+          sail: true,
+        });
         for (const o of map.objects) {
           const cells = walls.has(o.y * w + o.x)
             ? DIRECTIONS_8.map(([dx, dy]) => [o.x + dx, o.y + dy] as const)
@@ -487,7 +517,7 @@ describe("named maps", { timeout: HEAVY_TIMEOUT }, () => {
     for (const m of NAMED_MAPS) {
       const map = mapOf(m.id);
       for (const t of startTownsOf(map)) {
-        const d = travelCosts(map, t.x, t.y, { gatesOpen: true });
+        const d = travelCosts(map, t.x, t.y, { gatesOpen: true, sail: true });
         const lost = map.objects.filter(
           (o) => !Number.isFinite(costAt(d, map, o)),
         );

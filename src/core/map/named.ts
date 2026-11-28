@@ -20,9 +20,12 @@ import {
   type NamedMapDef,
 } from "../../data/named-maps.ts";
 import { OBJECT_TYPES } from "../../data/objectTypes.ts";
+import { SEA_GUARD_IDS } from "../../data/sea.ts";
+import { SEA_OBJECT_TYPE_IDS } from "../../data/sea-objects.ts";
 import { decorateMap } from "./decorate.ts";
 import { keepWaysRound } from "./passages.ts";
 import { relayRoads, roadMayCross } from "./gen/objects.ts";
+import { clearDockWays } from "./gen/sea.ts";
 import { LEGACY_COMPOSITION, everySize } from "./gen/config.ts";
 import {
   DEFAULT_GEN_CONFIG,
@@ -41,7 +44,7 @@ import {
   objectCells,
   validateMap,
 } from "./types.ts";
-import type { GameMap, MapObject } from "./types.ts";
+import type { GameMap, MapCell, MapObject } from "./types.ts";
 
 export type { MapEdit, NamedMapDef } from "../../data/named-maps.ts";
 export { NAMED_MAPS } from "../../data/named-maps.ts";
@@ -194,7 +197,20 @@ export function namedConfig(def: NamedMapDef): ConfigOverrides {
     // (its plazas, rare sites first, ways round buildings, Mystery Bags and
     // every landscape's sites); only its landscapes and zones are its own.
     const middle = gen.middleZones;
+    // Bead bzc.161: the showcase of the seas sets its starts' and middle
+    // zones' grounds and leaves some sea objects to its edits.
+    const ground = DEFAULT_GEN_CONFIG.terrain;
     return {
+      ...(gen.seaWeights !== undefined
+        ? {
+            sea: {
+              weights: {
+                ...DEFAULT_GEN_CONFIG.sea.weights,
+                ...gen.seaWeights,
+              },
+            },
+          }
+        : {}),
       ...(towns !== undefined ? { neutralTowns: everySize(towns) } : {}),
       ...(middle !== undefined
         ? {
@@ -215,6 +231,12 @@ export function namedConfig(def: NamedMapDef): ConfigOverrides {
         ...terrain,
         ...(gen.secondaryShare !== undefined
           ? { secondaryShare: gen.secondaryShare }
+          : {}),
+        ...(gen.startTerrains !== undefined
+          ? { start: { ...ground.start, main: gen.startTerrains } }
+          : {}),
+        ...(gen.middleTerrains !== undefined
+          ? { middle: { ...ground.middle, main: gen.middleTerrains } }
           : {}),
       },
       objects: {
@@ -277,6 +299,7 @@ function generateNamedBaseWithInfo(def: NamedMapDef): {
     activePlayers: def.players,
     decorations: false,
     config: namedConfig(def),
+    ...(def.gen?.water !== undefined ? { water: def.gen.water } : {}),
   });
   return { map, corridors: corridorCells(info) };
 }
@@ -351,12 +374,19 @@ function applyEdit(map: GameMap, edit: MapEdit, k: number): void {
     }
     return out;
   };
-  const free = (cells: ReadonlyArray<[number, number]>): void => {
+  const isWater = (x: number, y: number): boolean =>
+    cellAt(map, x, y)?.terrain === "water";
+  /** Every cell on the map, open (or `wet` water) and free of objects. */
+  const free = (
+    cells: ReadonlyArray<[number, number]>,
+    wet: (x: number, y: number) => boolean = () => false,
+  ): void => {
     const taken = occupied();
     for (const [x, y] of cells) {
       const cell = cellAt(map, x, y);
       if (cell === undefined) fail(`(${x},${y}) is off the map`);
-      else if (!isPassable(cell)) fail(`(${x},${y}) is not open ground`);
+      else if (!isPassable(cell) && !wet(x, y))
+        fail(`(${x},${y}) is not open ${isWater(x, y) ? "water" : "ground"}`);
       const other = taken.get(cellIndex(map, x, y));
       if (other !== undefined) fail(`(${x},${y}) is taken by ${other}`);
     }
@@ -376,7 +406,19 @@ function applyEdit(map: GameMap, edit: MapEdit, k: number): void {
       const def = OBJECT_TYPES[edit.type];
       const [x, y] = edit.at;
       const { blocked, footprint } = footprintAt(def.w, def.h, x, y);
-      free([[x, y], ...blocked]);
+      // Bead bzc.161: on a naval map a sea object stands on the water, a
+      // coastal one with its door on land and its back to the sea or not.
+      const sea =
+        map.naval === true &&
+        (SEA_OBJECT_TYPE_IDS as readonly string[]).includes(edit.type);
+      if (sea && !COASTAL_TYPES.has(edit.type)) {
+        for (const [cx, cy] of [[x, y] as [number, number], ...blocked])
+          if (!isWater(cx, cy)) fail(`(${cx},${cy}) is not open water`);
+        free([[x, y], ...blocked], isWater);
+      } else {
+        free([[x, y]]);
+        free(blocked, sea ? isWater : undefined);
+      }
       map.objects.push({
         id: edit.id,
         kind: def.kind,
@@ -393,7 +435,12 @@ function applyEdit(map: GameMap, edit: MapEdit, k: number): void {
       if (!isCreatureId(edit.creature)) fail(`unknown ${edit.creature}`);
       for (const g of edit.guards) if (!ids.has(g)) fail(`no object ${g}`);
       const [x, y] = edit.at;
-      free([[x, y]]);
+      // A sea guardian keeps watch on the water (NAVAL 2.7).
+      if (map.naval === true && isWater(x, y)) {
+        if (!(SEA_GUARD_IDS as readonly string[]).includes(edit.creature))
+          fail(`${edit.creature} cannot stand on water`);
+        free([[x, y]], isWater);
+      } else free([[x, y]]);
       map.objects.push({
         id: edit.id,
         kind: "monster",
@@ -453,7 +500,55 @@ function applyEdit(map: GameMap, edit: MapEdit, k: number): void {
       }
       return;
     }
+    case "terrain": {
+      if (map.naval !== true) fail("only on a naval map");
+      const taken = occupied();
+      const obstacle = edit.obstacle ?? "none";
+      const water = edit.terrain === "water";
+      for (const [x, y] of edit.cells) {
+        if (!inBounds(map, x, y)) fail(`(${x},${y}) is off the map`);
+        const i = cellIndex(map, x, y);
+        const cell = map.cells[i];
+        if (cell === undefined) return;
+        if ((water || obstacle !== "none") && taken.has(i))
+          fail(`(${x},${y}) is taken by ${String(taken.get(i))}`);
+        const next: MapCell = {
+          terrain: edit.terrain,
+          obstacle: water ? "none" : obstacle,
+          road: !water && obstacle === "none" && cell.road,
+        };
+        if (water && edit.deep === true) next.deep = true;
+        map.cells[i] = next;
+      }
+      return;
+    }
   }
+}
+
+/** The sea objects whose door is on land (NAVAL 5). */
+const COASTAL_TYPES: ReadonlySet<string> = new Set([
+  "fishing-village",
+  "pirate-cove",
+  "shipwright",
+  "ferry-landing",
+]);
+
+/**
+ * Bead bzc.161: after the edits repainted the shores of a naval map, water
+ * that now touches land is shallow again (gen/water.ts: deep water has no
+ * land among its eight neighbours).
+ */
+function shoalShores(map: GameMap): void {
+  map.cells.forEach((cell, i) => {
+    if (cell.deep !== true) return;
+    const x = i % map.width;
+    const y = (i - x) / map.width;
+    const shore = DIRECTIONS_8.some(([dx, dy]) => {
+      const next = cellAt(map, x + dx, y + dy);
+      return next !== undefined && next.terrain !== "water";
+    });
+    if (shore) delete cell.deep;
+  });
 }
 
 /** How far (Chebyshev) a one-cell site steps off a road (bead bzc.95). */
@@ -568,6 +663,7 @@ export function buildNamedMap(defOrId: NamedMapDef | string): GameMap {
     }
   }
   def.edits.forEach((edit, k) => applyEdit(map, edit, k));
+  if (map.naval === true) shoalShores(map);
   // Bead bzc.95: sites step off the roads, and the roads bend round the
   // few that cannot.
   stepOffRoads(map);
@@ -575,11 +671,21 @@ export function buildNamedMap(defOrId: NamedMapDef | string): GameMap {
   keepWaysRound(map);
   relayRoads(map, resolveConfig(namedConfig(def)), def.size);
   // Decorations last, seeded from the map, round the edited objects too
-  // (bead bzc.72).
-  decorateMap(map, { corridors });
+  // (bead bzc.72). Open ground the edits painted (a spit, bead bzc.161)
+  // stays clear, as a corridor does.
+  const painted = def.edits.flatMap((e) =>
+    e.op === "terrain" && e.terrain !== "water" && e.obstacle === undefined
+      ? e.cells.map(([x, y]) => cellIndex(map, x, y))
+      : [],
+  );
+  decorateMap(map, { corridors: [...corridors, ...painted] });
+  // A naval start keeps its way to the dock (bead bzc.155).
+  if (map.naval === true) clearDockWays(map);
   const problems = validateMap(map);
   if (problems.length > 0) {
     throw new Error(`named map ${def.id}: ${problems.slice(0, 3).join("; ")}`);
   }
-  return map;
+  // A new map object: the game caches a map's seas and docks by object
+  // (game/naval.ts), and the generator read them before the edits.
+  return { ...map };
 }

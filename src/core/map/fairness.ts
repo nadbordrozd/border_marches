@@ -230,9 +230,12 @@ export function startFairness(map: GameMap): FairnessReport {
   const stacks = map.objects.filter((o) => o.kind === "monster");
   const report: FairnessReport = { starts: [], pairs: [] };
   const costs: Float64Array[] = [];
+  // A naval map is measured over land and sea (bead bzc.161): on Islands
+  // everything off the home island lies across the water.
+  const sail = isNavalMap(map);
   for (const t of starts) {
-    const d = travelCosts(map, t.x, t.y);
-    const free = travelCosts(map, t.x, t.y, { avoid: zoc });
+    const d = travelCosts(map, t.x, t.y, { sail });
+    const free = travelCosts(map, t.x, t.y, { avoid: zoc, sail });
     costs.push(d);
     const mine = {} as Record<ResourceId, number>;
     for (const r of RESOURCES) {

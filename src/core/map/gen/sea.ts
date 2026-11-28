@@ -1661,25 +1661,7 @@ export function placeSea(st: GenState): SeaReport {
  */
 export function settleSeaMap(map: GameMap, sea: SeaReport): void {
   if (sea.mode !== "islands" && sea.mode !== "inland") return;
-  // No prop stands on a start town's way down to its dock.
-  const w = map.width;
-  const starts = map.objects.filter(
-    (o) => o.kind === "town" && typeof o.data["start"] === "number",
-  );
-  const near = (x: number, y: number): boolean =>
-    starts.some((t) => Math.max(Math.abs(t.x - x), Math.abs(t.y - y)) <= 4);
-  if (map.decorations !== undefined) {
-    map.decorations = map.decorations.filter((d) => {
-      if (decorationKind(d.id)?.passable !== false) return true;
-      const cells = decorationCells(d);
-      if (!cells.some(([x, y]) => near(x, y))) return true;
-      for (const [x, y] of cells) {
-        const c = map.cells[y * w + x];
-        if (c !== undefined) delete c.prop;
-      }
-      return false;
-    });
-  }
+  clearDockWays(map);
   if (sea.mode !== "islands") return;
   let n = map.objects.filter((o) => o.kind === BOAT_KIND).length;
   for (const o of map.objects.filter(
@@ -1704,5 +1686,27 @@ export function settleSeaMap(map: GameMap, sea: SeaReport): void {
       data: { type: "moored-boat", value: 1000, dock: o.id },
     });
     sea.placed["moored-boat"] = (sea.placed["moored-boat"] ?? 0) + 1;
+  }
+}
+
+/** No prop stands on a start town's way down to its dock. */
+export function clearDockWays(map: GameMap): void {
+  const w = map.width;
+  const starts = map.objects.filter(
+    (o) => o.kind === "town" && typeof o.data["start"] === "number",
+  );
+  const near = (x: number, y: number): boolean =>
+    starts.some((t) => Math.max(Math.abs(t.x - x), Math.abs(t.y - y)) <= 4);
+  if (map.decorations !== undefined) {
+    map.decorations = map.decorations.filter((d) => {
+      if (decorationKind(d.id)?.passable !== false) return true;
+      const cells = decorationCells(d);
+      if (!cells.some(([x, y]) => near(x, y))) return true;
+      for (const [x, y] of cells) {
+        const c = map.cells[y * w + x];
+        if (c !== undefined) delete c.prop;
+      }
+      return false;
+    });
   }
 }

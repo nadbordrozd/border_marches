@@ -812,6 +812,8 @@ Fairness bounds as the named-map test (section 8.4's two new measures
 included). The map is the naval layer's browser smoke target (muted, under
 the standing rule) and its screenshot set.
 
+Built in bead bzc.161 (section 23 says how and where it differs).
+
 ## 10. Art
 
 Direction: [ART_DIRECTION.md](../art/ART_DIRECTION.md) (bold chibi, black
@@ -1321,3 +1323,59 @@ Calls made in bead 8:
 | Scuttle only a rival player's ship within 15 cells of our towns or with its owner's hero within 4                                                                | Section 12's denial; a neutral boat may still be ours to take                                                                                                   |
 | Sea guards advance as a new weight (`seaGuardsAdvance`): no fear of reach                                                                                        | Bead 5 left it to "guards press", but a Swimmer kept out of a deck's reach to the round limit (a fixed open-water battle ended in round 15, now in round 3)     |
 | Whirlpools and Ferry Landings are not planned as travel                                                                                                          | A ferry needs 300 points left on arrival and a whirlpool takes troops; a follow-up can add them to the reach as waystones are                                   |
+
+## 23. Bead 10 (bzc.161): the Saltglass Isles
+
+`saltglass-isles` in `src/data/named-maps.ts`: seed 3174 on today's
+generator with Water Islands, six middle zones (two of them neutral towns,
+one beside each start), one winter and one swamp zone, plus hand edits.
+Tests: `tests/core/map/saltglass.test.ts` and the named-map tests.
+
+| Item                                                                 | Where                      | Meaning                                                                                                                                                                    |
+| -------------------------------------------------------------------- | -------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `NamedMapGen.water`, `startTerrains`, `middleTerrains`, `seaWeights` | `src/data/named-maps.ts`   | A `current` named map may ask for a water mode, its starts' grounds, the middle zones' grounds and sea fill weights. The other named maps set none and build byte for byte |
+| Edit op `terrain`                                                    | `src/core/map/named.ts`    | Repaints cells on a naval map (reef, channel, spit, lagoon); painted open ground gets no decoration; deep water touching land turns shallow                                |
+| `add`, `guard` on water                                              | `src/core/map/named.ts`    | Sea objects and sea guardians on a naval map; a coastal object may keep its back on the water                                                                              |
+| A fresh map object                                                   | `buildNamedMap`            | Seas and docks are cached per map object, and the generator reads them before the edits                                                                                    |
+| `startFairness` on naval maps                                        | `src/core/map/fairness.ts` | Every measure sails (a ship at hand assumed): on Islands everything off the home island lies across water                                                                  |
+| `clearDockWays`                                                      | `gen/sea.ts`               | Shared by the generator and the named builder                                                                                                                              |
+
+**What is on it.** The Realm (grass, north-west) and the Candy Kingdom
+(frosting and steppe, south-east), each with its Shipyard, a boat at the
+dock and a sign. Round the Hold: a jungle island with Parrotwhistle (Goblin),
+the snowy islet with a Walrus Rookery (north-east), the lighthouse island
+with Lamp Quay (Deepforge), the Shipwright and a Lighthouse (east), the
+reef island with a medium Coral Grotto, a Siren Grotto and Mermaid Rocks
+(south), the swamp island (south-west) with a Ferry Landing to the reef
+island, and the pirate island with a Pirate Cove and a Fishing Village
+(west). Three Shipwrecks and their Drowned Sailor watches among reefs in the
+south-western waters; the Kraken (8, 13832) in the one channel into the
+Hold's waters, north-east, with the Kraken's Deep outside it; the Lily
+lagoon south-west of the Hold, three pads (600 movement points) from a spit
+of the swamp island; a whirlpool pair (north and south); a Shrine of the
+Tides (Lily Road) and a Message in a Bottle on each half; three event
+tiles, one guarded at the Hold.
+
+**Fairness** (`startFairness`, sailing; named-map bounds in brackets),
+Realm / Candy: nearest neutral town 1.67 / 1.53 days (< 2); mines wood
+0.43 / 0.50, ore 0.75 / 0.53, gold 1.08 / 1.44, essence 0.94 / 0.72 days
+(spreads at most 0.36, < 0.75); free loot ratio 0.96 (> 0.85); free mines 1
+and 1; sites ratio 0.82 (> 0.75); fights ratio 0.94 (> 0.85); start to start
+3.9 days (> 3); open sea 0.45 / 0.39 days (spread < 0.5); first strait 1650
+and 1650 (within 25%); the Kraken 1.95 / 1.94 days. 45% water, 465 objects,
+98 neutral stacks, 15 banks, 3 or more landings on every island.
+
+Calls made in bead 10:
+
+| Call                                                                                                                                | Why                                                                                                                                           |
+| ----------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| Currents are not on the map                                                                                                         | The game has no currents yet (sections 16.4, 19, 21: a stretch item with no data or movement rule); a follow-up adds them and this map's ring |
+| Two neutral towns, on the jungle and the lighthouse islands                                                                         | Section 9 names none, but the named maps want a neutral town within two days of each start                                                    |
+| The Realm's ground is grass and the Candy Kingdom's frosting                                                                        | A showcase map; the other grounds come from the middle islands                                                                                |
+| One channel into the Hold's waters, north-east; the generator's other straits there are reef                                        | "Behind the Kraken's Deep strait" reads as one door, and north-east is as far from one dock as from the other                                 |
+| The generator's whirlpool pair is moved: its end inside the Hold's waters was a back door                                           | One door by ship                                                                                                                              |
+| The Kraken's Deep is a bank beside the strait (a Medium map's generator places none) and its guard is a Kraken stack in the channel | Both halves of "the Kraken's Deep strait"                                                                                                     |
+| The swamp island gets a path to its north-eastern arm and a spit into the reef; the lagoon is three cells                           | The generator's swamp lies too far from the Hold for one day's pads (200 a cell)                                                              |
+| Both Shrines of the Tides teach Lily Road                                                                                           | Alike for both starts, and the lagoon needs the spell                                                                                         |
+| The Ferry Landing pair spans about five cells of water between the swamp and the reef island                                        | The islands' facing shores (8.6's 2-5 cells is the generator's rule)                                                                          |
+| The starts' free loot is evened with 800 gold by the Candy Kingdom's town; two generated strait watches take a smaller prize value  | The named maps' fairness and guard-proportion bounds                                                                                          |
