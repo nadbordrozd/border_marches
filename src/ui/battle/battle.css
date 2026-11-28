@@ -332,6 +332,12 @@
   font-weight: bold;
 }
 
+/* A Strike on another stack (splash, breath, Bodyguard). */
+.bm-tip-other {
+  color: #ffd27a;
+  font-size: 12px;
+}
+
 /* The status line (UI2-05): one sentence, what a click does now, coloured
    by what it does; the last battle event dim at the right. 30 px + 2 px
    border, so the field keeps the room the old bottom panel took. */

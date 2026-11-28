@@ -1460,3 +1460,35 @@ simulation was run; the naval balance bead (NAVAL 14, bead 11) measures it.
 decide call measured): 14-95 ms of decide calls per player turn, the
 slowest single call 40 ms; Water None M on the same seeds 18-115 ms and
 38 ms.
+
+## Melee standoffs and the last rounds (bead bzc.187)
+
+Two defects let a battle run to the round limit with nothing happening
+(duel tool, [CREATURES_V3.md](CREATURES_V3.md) section 9):
+
+1. The side ahead on the round-limit verdict kept its full fear of reach,
+   so a faster stack stayed out of reach for the whole battle (Ghouls
+   against Skeletons: no Strike in most such fights).
+2. The side behind kept refusing slightly bad trades although its
+   survivors are worth nothing at the limit.
+
+Two rules in the evaluation fix them (`ai.ts`):
+
+- **Standoff** (`standoffRounds`, 2): when no living stack on either side
+  has a shot left, both sides press from round 3, so the fear of reach
+  fades for both and the pull toward the enemy grows.
+- **Last stand** (`lastStand`, 0.5; `lastStandRounds`, 7): in the last 7
+  rounds the side that would lose on the clock counts the enemy's material
+  x (1 + 0.5 x the rounds gone into that window).
+
+Measured with the game's own creatures, the AI on both sides (fast mode):
+
+| Measure                                     | Before | After |
+| ------------------------------------------- | -----: | ----: |
+| Same-tier melee duels with no Strike at all |  49/76 |  0/76 |
+| Same-tier melee duels at the round limit    |  64/76 | 17/76 |
+| Week-of-six armies at the round limit       |  28/60 | 15/60 |
+
+The duel tool's army-against-guard losses moved by at most 3 points. Most
+battles still reaching the limit are already decided: the loser's only
+Strike would lose it the battle at once, or one big stack each is left.

@@ -345,6 +345,34 @@ function dedupeMultipliers(
   return out;
 }
 
+/** The creature's attacks of this kind strike twice (P1). */
+export function strikesTwice(
+  creature: BattleCreatureStats,
+  kind: "melee" | "shot",
+): boolean {
+  return creature.abilities.some((a) => {
+    const twice = ability(a).strikesTwice;
+    return twice === "attack" || twice === kind;
+  });
+}
+
+/** The creature walks back after its melee attack (strike and return). */
+export function strikesAndReturns(creature: BattleCreatureStats): boolean {
+  return creature.abilities.some((a) => ability(a).strikeAndReturn === true);
+}
+
+/**
+ * Hexes the creature may choose to walk after its melee attack (Hit and
+ * Run), 0 for none; strike and return leaves no choice.
+ */
+export function walkAfterSteps(creature: BattleCreatureStats): number {
+  if (strikesAndReturns(creature)) return 0;
+  return Math.max(
+    0,
+    ...creature.abilities.map((a) => ability(a).walkAfterAttack ?? 0),
+  );
+}
+
 /**
  * The stack's Strikes are never halved for a shooter in melee, and it may
  * shoot with an enemy next to it (Turret, FACTION_DWARVES 5).
@@ -446,6 +474,83 @@ export function retaliationPrevented(ctx: StrikeContext): boolean {
   return false;
 }
 
+/**
+ * The defender of `ctx` may retaliate to this Strike at all (apart from how
+ * often it has this round): no rule cancels it and nothing stops the
+ * defender.
+ */
+function mayRetaliate(
+  state: Pick<BattleState, "sides">,
+  ctx: StrikeContext,
+): boolean {
+  return (
+    !retaliationPrevented(ctx) &&
+    !bears(ctx.defender, "cannotRetaliate") &&
+    !ruleBarsRetaliation(state, ctx)
+  );
+}
+
+/**
+ * Retaliations the stack's own abilities give it each round: 1, more for
+ * "retaliates twice", Infinity for Stand Fast.
+ */
+function ownRetaliations(stack: BattleStack): number {
+  let n = 1;
+  for (const id of stack.creature.abilities) {
+    const def = ability(id);
+    if (def.unlimitedRetaliation === true) return Infinity;
+    n = Math.max(n, def.retaliations ?? 1);
+  }
+  return n;
+}
+
+/**
+ * Retaliations the stack may make each round: its abilities' or the hero
+ * rules' (Riposte, Shield Wall), whichever is more.
+ */
+export function retaliationsPerRound(
+  state: Pick<BattleState, "sides" | "stacks">,
+  stack: BattleStack,
+): number {
+  return Math.max(ownRetaliations(stack), retaliationLimit(state, stack));
+}
+
+/** Retaliations the stack has made this round. */
+export function retaliationsMade(stack: BattleStack): number {
+  return stack.retaliationsThisRound ?? (stack.retaliatedThisRound ? 1 : 0);
+}
+
+/** Retaliations the stack still has this round (0 while it cannot). */
+export function retaliationsLeft(
+  state: Pick<BattleState, "sides" | "stacks">,
+  stack: BattleStack,
+): number {
+  if (bears(stack, "cannotRetaliate")) return 0;
+  return Math.max(
+    0,
+    retaliationsPerRound(state, stack) - retaliationsMade(stack),
+  );
+}
+
+/**
+ * Pierce: what the attacker's ability takes off `defense`, the target's
+ * Defense with every other modifier (null: nothing).
+ */
+function piercing(
+  attacker: BattleCreatureStats,
+  defense: number,
+): FlatModifier | null {
+  let best: { id: string; name: string; percent: number } | null = null;
+  for (const id of attacker.abilities) {
+    const def = ability(id);
+    const percent = def.ignoresDefense ?? 0;
+    if (percent > (best?.percent ?? 0)) best = { id, name: def.name, percent };
+  }
+  if (best === null) return null;
+  const off = Math.floor((Math.max(0, defense) * best.percent) / 100);
+  return off > 0 ? { source: best.id, label: best.name, amount: -off } : null;
+}
+
 /** The full damage computation for one strike (no state change). */
 export function computeBreakdown(
   ctx: StrikeContext,
@@ -470,6 +575,11 @@ export function computeBreakdown(
     });
   }
   defenseModifiers.push(...collectDefenseModifiers(ctx));
+  const pierced = piercing(
+    attacker.creature,
+    defender.creature.defense + heroDefense + sum(defenseModifiers),
+  );
+  if (pierced !== null) defenseModifiers.push(pierced);
   const defenseBeforeDefend = Math.max(
     0,
     defender.creature.defense + heroDefense + sum(defenseModifiers),
@@ -745,6 +855,11 @@ export class Draft {
     });
     this.incoming = [];
     this.pending.push(...batch);
+  }
+
+  /** Marks a reaction as already fired in this step (First strike). */
+  spendReaction(ownerId: StackId, rule: string): void {
+    this.fired.add(`${rule}@${ownerId}`);
   }
 
   /** Drops a dead stack's pending reactions, except its on-death ones. */
@@ -1082,12 +1197,7 @@ export class Resolver implements Effects {
       (ctx.kind === "special" && options.retaliable === true);
     // A stack that cannot retaliate when struck (a Hold, Jinxed) does not,
     // even if the Strike ends that condition (Frozen thaws).
-    if (
-      retaliable &&
-      !retaliationPrevented(ctx) &&
-      !bears(ctx.defender, "cannotRetaliate") &&
-      !ruleBarsRetaliation(d, ctx)
-    ) {
+    if (retaliable && mayRetaliate(d, ctx)) {
       const targetId = ctx.defender.id;
       const attackerId = ctx.attacker.id;
       d.trigger(
@@ -1100,24 +1210,50 @@ export class Resolver implements Effects {
     }
   }
 
-  /** Whether a stack retaliates against every melee attack (Stand Fast). */
-  private unlimited(stack: BattleStack): boolean {
-    return stack.creature.abilities.some(
-      (id) => ability(id).unlimitedRetaliation === true,
+  /**
+   * First strike (CREATURES_V3 3.8, P4): the target of a melee blow with
+   * this ability retaliates before it, if it could retaliate to it at all.
+   * That is its retaliation to the blow: none follows. True when it struck.
+   */
+  firstStrike(
+    attackerId: StackId,
+    targetId: StackId,
+    hexesMoved: number,
+  ): boolean {
+    const d = this.d;
+    if (!this.isAlive(attackerId) || !this.isAlive(targetId)) return false;
+    const defender = d.get(targetId);
+    if (!defender.creature.abilities.some((a) => ability(a).firstStrike))
+      return false;
+    const ctx: StrikeContext = {
+      state: d.toState(),
+      attacker: d.get(attackerId),
+      defender,
+      kind: "melee",
+      hexesMoved,
+    };
+    if (!mayRetaliate(d, ctx)) return false;
+    const struck = d.within(null, "first-strike", () =>
+      this.retaliate(targetId, attackerId),
     );
+    if (!struck) return false;
+    // The blow's own retaliation is spent: this was it.
+    d.spendReaction(targetId, "retaliation");
+    this.resolveReactions();
+    return true;
   }
 
-  private retaliate(retaliatorId: StackId, targetId: StackId): void {
+  private retaliate(retaliatorId: StackId, targetId: StackId): boolean {
     const d = this.d;
-    if (!this.isAlive(retaliatorId) || !this.isAlive(targetId)) return;
+    if (!this.isAlive(retaliatorId) || !this.isAlive(targetId)) return false;
     const r = d.get(retaliatorId);
-    if (bears(r, "cannotRetaliate")) return;
-    // Riposte and Shield Wall raise the limit (core/battle/rules.ts).
-    const made = r.retaliationsThisRound ?? (r.retaliatedThisRound ? 1 : 0);
-    if (made >= retaliationLimit(d, r) && !this.unlimited(r)) return;
+    // One a round; more with Stand Fast, "retaliates twice" or a hero rule
+    // (Riposte, Shield Wall: core/battle/rules.ts).
+    if (retaliationsLeft(d, r) <= 0) return false;
+    const made = retaliationsMade(r);
     // A retaliation needs its target adjacent when it resolves (a push in
     // between, e.g. Follow Through, cancels it).
-    if (!isAdjacent(r.hex, d.get(targetId).hex)) return;
+    if (!isAdjacent(r.hex, d.get(targetId).hex)) return false;
     d.update(retaliatorId, {
       retaliatedThisRound: true,
       retaliationsThisRound: made + 1,
@@ -1140,6 +1276,7 @@ export class Resolver implements Effects {
       d.within(idx, "flypaper-ribbon", () =>
         this.addCondition(targetId, { kind: "stuck", clock: 2 }),
       );
+    return true;
   }
 
   spendShot(id: StackId): boolean {
@@ -1154,8 +1291,17 @@ export class Resolver implements Effects {
     if (!this.isAlive(id)) return false;
     const s = this.d.get(id);
     if (bears(s, "cannotRetaliate")) return false;
-    if (s.retaliatedThisRound && !this.unlimited(s)) return false;
-    this.d.update(id, { retaliatedThisRound: true });
+    // The stack's own limit (a hero's Riposte does not give it a second
+    // one to spend this way).
+    const limit = ownRetaliations(s);
+    const made = retaliationsMade(s);
+    if (made >= limit) return false;
+    const counts =
+      s.retaliationsThisRound !== undefined || (limit > 1 && limit < Infinity);
+    this.d.update(id, {
+      retaliatedThisRound: true,
+      ...(counts ? { retaliationsThisRound: made + 1 } : {}),
+    });
     return true;
   }
 

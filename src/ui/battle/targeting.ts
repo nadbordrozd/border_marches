@@ -27,6 +27,7 @@ import {
   reachableHexes,
   rehearse,
   sameHex,
+  walkAfterSteps,
 } from "../../core/battle/index.ts";
 import type {
   ActDef,
@@ -416,6 +417,24 @@ export function shotAreaHexes(
   return null;
 }
 
+/**
+ * The extra hexes the stack's attack from `from` on a stack at `target`
+ * also strikes (splash, breath), for the outline; empty for most.
+ */
+export function strikeAreaHexes(
+  stack: BattleStack,
+  from: Hex,
+  target: Hex,
+  kind: "melee" | "shot",
+): Hex[] {
+  const out: Hex[] = [];
+  for (const a of stack.creature.abilities) {
+    for (const h of abilityDef(a).strikeArea?.(from, target, kind) ?? [])
+      if (!out.some((x) => sameHex(x, h))) out.push(h);
+  }
+  return out;
+}
+
 const NOUN: Readonly<Record<StepKind, string>> = {
   stack: "a stack",
   hex: "a hex",
@@ -460,10 +479,7 @@ export function modePrompt(state: BattleState, mode: ActMode): string {
 
 /** Hexes a stack may walk after its melee attack (Hit and Run), 0 if none. */
 export function walkAfterRange(stack: BattleStack): number {
-  return Math.max(
-    0,
-    ...stack.creature.abilities.map((a) => abilityDef(a).walkAfterAttack ?? 0),
-  );
+  return walkAfterSteps(stack.creature);
 }
 
 /** Where the walk after an attack could end, with its path. */

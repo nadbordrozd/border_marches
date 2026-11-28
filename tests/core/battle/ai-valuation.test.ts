@@ -64,12 +64,15 @@ describe("battle AI: the side well ahead presses at the end", () => {
       ...b,
       stacks: b.stacks.map((x) => (x.id === "d0" ? { ...x, count: 10 } : x)),
     };
+    // The board has no shooter, where the standoff rule would make both
+    // sides press anyway: it is switched off to see this rule alone.
     const diff = (round: number, side: "attacker" | "defender"): number => {
       const at = { ...s, round };
-      return (
-        evaluateFor(at, side, { weights: { aheadRounds: 3 } }) -
-        evaluateFor(at, side, { weights: { aheadRounds: 0 } })
-      );
+      const value = (aheadRounds: number): number =>
+        evaluateFor(at, side, {
+          weights: { aheadRounds, standoffRounds: 0 },
+        });
+      return value(3) - value(0);
     };
     // The attacker (2 Ogres and 30 Pikemen) is well ahead of 10 Pikemen.
     expect(diff(5, "attacker")).toBe(0);

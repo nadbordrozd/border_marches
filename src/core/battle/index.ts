@@ -83,6 +83,13 @@ export {
   reelInLimits,
 } from "./factions/index.ts";
 export type { PendingShell } from "./factions/index.ts";
+export { adjacentBonus, breath, pierce, splash } from "./creature-abilities.ts";
+export type {
+  AdjacentBonusOptions,
+  AttackKind,
+  BreathOptions,
+  SplashOptions,
+} from "./creature-abilities.ts";
 export { STEAM, STEAM_MAX, steamOf, stokesOnDefend } from "./steam.ts";
 export { GET_UP_EFFECT, GET_UP_HALF } from "./resolve.ts";
 export {
@@ -106,6 +113,12 @@ export {
   isRangedCreature,
   legalActions,
   previewAttack,
+  retaliationPrevented,
+  retaliationsLeft,
+  retaliationsPerRound,
+  strikesAndReturns,
+  strikesTwice,
+  walkAfterSteps,
   reachableHexes,
   turnOrder,
 } from "./engine.ts";

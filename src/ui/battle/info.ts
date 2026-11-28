@@ -28,6 +28,8 @@ import {
   fightValueLeft,
   isAdjacent,
   isAlive,
+  retaliationsLeft,
+  retaliationsPerRound,
   isRangedCreature,
   roundLimitOf,
   roundLimitWinner,
@@ -264,11 +266,21 @@ export function stackInfo(state: BattleState, stack: BattleStack): StackInfo {
   if (stack.defending)
     statuses.push("Defending: +30% Defense until its next turn");
   if (isAlive(stack)) {
-    statuses.push(
-      stack.retaliatedThisRound
-        ? "Has retaliated this round"
-        : "Can retaliate this round",
-    );
+    // "Retaliates twice" says how many are left.
+    const per = retaliationsPerRound(state, stack);
+    const left = retaliationsLeft(state, stack);
+    if (per === 2 && left > 0)
+      statuses.push(
+        left === 2
+          ? "Can retaliate twice this round"
+          : "Can retaliate once more this round",
+      );
+    else
+      statuses.push(
+        stack.retaliatedThisRound
+          ? "Has retaliated this round"
+          : "Can retaliate this round",
+      );
   }
   if (stack.waitedThisRound) statuses.push("Waited this round");
   if (!isAlive(stack)) statuses.push("Destroyed");

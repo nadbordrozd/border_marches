@@ -316,7 +316,8 @@ export class Animator {
         return;
       case "retaliation": {
         const u = this.unit(e.stackId);
-        if (u && deco) this.text("Counter", "#ffe0a0", { x: u.x, y: u.y - 70 });
+        const label = e.rule === "first-strike" ? "First strike" : "Counter";
+        if (u && deco) this.text(label, "#ffe0a0", { x: u.x, y: u.y - 70 });
         await this.lunge(beat, e.stackId, e.targetId);
         return;
       }

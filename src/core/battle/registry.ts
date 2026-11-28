@@ -428,6 +428,13 @@ export interface AbilityDef {
    * 3) adds Steam.
    */
   onDefend?(fx: Effects, owner: StackId): void;
+  /**
+   * Strikes twice (CREATURES_V3 3.8, P1): after the owner's attack and
+   * everything it caused (the retaliation), a second Strike on the same
+   * target if both still live. "melee": melee attacks; "shot": shots, each
+   * using a shot; "attack": both.
+   */
+  readonly strikesTwice?: "melee" | "shot" | "attack";
   /** Activated: the act id (kind "ability") this ability performs. */
   readonly act?: string;
   /** Activated: usable every turn instead of once per battle (Hurl). */
@@ -440,8 +447,33 @@ export interface AbilityDef {
   readonly repeatByCheck?: boolean;
   /** Activated: the stack may walk first (`from` on the action). */
   readonly moveFirst?: boolean;
+  /**
+   * Percent of the target's Defense the owner's Strikes ignore (pierce,
+   * creature-abilities.ts). The largest of a stack's abilities counts.
+   */
+  readonly ignoresDefense?: number;
+  /**
+   * The extra hexes the owner's attack of this kind from `from` on a stack
+   * at `target` also strikes (splash, breath): the interface outlines them
+   * and the AI's fast ranking counts the enemies there.
+   */
+  strikeArea?(from: Hex, target: Hex, kind: StrikeKind): Hex[];
+  /** AI hint: the percentage of the Strikes on `strikeArea`. */
+  readonly aiAreaPercent?: number;
   /** The owner retaliates against every melee attack (Stand Fast). */
   readonly unlimitedRetaliation?: boolean;
+  /**
+   * Retaliations the owner may make each round (CREATURES_V3 3.8, P2:
+   * "retaliates twice" is 2). Default 1; the largest of the stack's
+   * abilities and of the hero rules counts.
+   */
+  readonly retaliations?: number;
+  /**
+   * First strike (P4): when melee-attacked, the owner's retaliation
+   * resolves before the blow. It is its retaliation to that blow (none
+   * follows) and counts against the round's limit.
+   */
+  readonly firstStrike?: boolean;
   /** The owner's walk is a teleport within its Speed (Mist). */
   readonly teleportWalk?: boolean;
   /**
@@ -457,6 +489,13 @@ export interface AbilityDef {
   readonly swimmer?: boolean;
   /** The owner may walk again after its melee attack (Hit and Run). */
   readonly walkAfterAttack?: number;
+  /**
+   * Strike and return (CREATURES_V3 3.8, P3): after its melee attack and
+   * the retaliation, the owner walks back to the hex it started on, if it
+   * can (not Stuck, the way open). No choice is made; it takes the place of
+   * a walk after the attack.
+   */
+  readonly strikeAndReturn?: boolean;
   /**
    * The owner's shot may target any hex (`shootHex`); with `shot` the
    * whole shot is this rule (Bomb).

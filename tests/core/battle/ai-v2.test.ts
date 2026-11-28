@@ -177,6 +177,38 @@ describe("battle AI v2: positional sense", () => {
   });
 });
 
+describe("battle AI v2: melee standoffs (bead bzc.187)", () => {
+  /** Plays the AI on both sides; the rounds in which a Strike landed. */
+  function strikeRounds(state: BattleState): number[] {
+    const rounds: number[] = [];
+    let s = state;
+    while (s.winner === null) {
+      const step = applyAction(s, chooseAiAction(s));
+      if (step.events.some((e) => e.type === "damage")) rounds.push(s.round);
+      s = step.state;
+    }
+    return rounds;
+  }
+
+  it.each([
+    // The faster stack used to stay out of reach until the round limit.
+    ["ghoul", 9, "skeleton", 15],
+    ["man-at-arms", 7, "skeleton", 15],
+    ["skeleton", 15, "ghoul", 9],
+  ] as const)(
+    "%s %i against %s %i: the stacks close in and fight",
+    (a, n, b, m) => {
+      const s = factionBattle(
+        { stacks: [unit(a, n, at(0, 5), { native: false })] },
+        { stacks: [unit(b, m, at(14, 5), { native: false })] },
+      );
+      const rounds = strikeRounds(s);
+      expect(rounds.length).toBeGreaterThanOrEqual(3);
+      expect(rounds[0]).toBeLessThanOrEqual(8);
+    },
+  );
+});
+
 describe(
   "battle AI v2: determinism and a fixed-seed smoke",
   { timeout: HEAVY_TIMEOUT },

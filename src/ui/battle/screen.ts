@@ -168,6 +168,7 @@ import {
   pickFrom,
   pickStack,
   shotAreaHexes,
+  strikeAreaHexes,
   startMode,
   stepKind,
   walkAfterRange,
@@ -1069,6 +1070,17 @@ class BattleScreen {
         } else if (active) {
           area = shotAreaHexes(this.state, active, target.hex) ?? [];
         }
+        // Splash and breath: outline what else the blow hits.
+        if (active)
+          area = [
+            ...area,
+            ...strikeAreaHexes(
+              active,
+              it.action.type === "attack" ? it.action.from : active.hex,
+              target.hex,
+              it.action.type === "attack" ? "melee" : "shot",
+            ),
+          ];
         if (it.action.swapWith !== undefined) {
           const p = getStack(this.state, it.action.swapWith);
           marks.set(hexIndex(p.hex), "swap");
@@ -1147,6 +1159,17 @@ class BattleScreen {
     const target = getStack(this.state, it.action.targetId);
     this.tip.replaceChildren();
     const struck = s.strike;
+    const back = s.retaliation;
+    const backLine =
+      back === null
+        ? null
+        : el(
+            "div",
+            "bm-tip-ret",
+            `${s.firstStrike ? "first " : ""}↩ −${back.damage}, ${back.after === 0 ? "all" : back.kills === 0 ? "none" : back.kills} of yours slain`,
+          );
+    // A first striker's reply comes above the blow it precedes.
+    if (s.firstStrike && backLine !== null) this.tip.append(backLine);
     if (struck === null) {
       // The attacker dies on the way (fire ground, say): no strike lands.
       this.tip.append(
@@ -1168,20 +1191,16 @@ class BattleScreen {
       );
       this.tip.append(dealt);
     }
-    if (struck === null) {
-      // Nothing to retaliate against.
-    } else if (s.retaliation) {
-      const r = s.retaliation;
-      this.tip.append(
-        el(
-          "div",
-          "bm-tip-ret",
-          `\u21a9 \u2212${r.damage}, ${r.after === 0 ? "all" : r.kills === 0 ? "none" : r.kills} of yours slain`,
-        ),
-      );
-    } else {
+    if (backLine !== null) {
+      if (!s.firstStrike) this.tip.append(backLine);
+    } else if (struck !== null) {
       this.tip.append(el("div", "bm-tip-none", "no retaliation"));
     }
+    // Splash, breath and the like: what else the blow hits.
+    for (const line of s.others)
+      this.tip.append(el("div", "bm-tip-other", line));
+    if (s.returns)
+      this.tip.append(el("div", "bm-tip-other", "↺ then runs back"));
     // The why, small (UI2-05: the bottom panel that carried it is now the
     // status line, which names the conditions the attack leaves).
     if (struck !== null)

@@ -30,7 +30,10 @@ import {
   groundAt,
   isRangedCreature,
   shootsPointBlank,
+  strikesAndReturns,
+  strikesTwice,
   timelineClass,
+  walkAfterSteps,
 } from "./resolve.ts";
 import {
   BATTLE_HEX_COUNT,
@@ -76,6 +79,14 @@ import type {
 
 export { enemySide, isRangedCreature } from "./resolve.ts";
 export { computeBreakdown } from "./resolve.ts";
+export {
+  retaliationPrevented,
+  retaliationsLeft,
+  retaliationsPerRound,
+  strikesAndReturns,
+  strikesTwice,
+  walkAfterSteps,
+} from "./resolve.ts";
 
 export function getStack(state: BattleState, id: StackId): BattleStack {
   const s = state.stacks.find((x) => x.id === id);
@@ -1014,6 +1025,71 @@ function performShot(
   });
 }
 
+/**
+ * Whether a second blow may follow (strikes twice, P1): everything the
+ * first one caused resolves first (the retaliation), then the battle must
+ * go on, the attacker live and be able to act and the target (if named)
+ * live. The second blow is a step of its own, so a stack with a retaliation
+ * left answers it and on-strike rules fire again.
+ */
+function secondBlow(
+  d: Draft,
+  fx: Resolver,
+  attackerId: StackId,
+  targetId: StackId | null,
+): boolean {
+  fx.resolveReactions();
+  if (d.winner !== null || !fx.isAlive(attackerId)) return false;
+  if (targetId !== null && !fx.isAlive(targetId)) return false;
+  if (bears(d.get(attackerId), "cannotAct")) return false;
+  d.beginStep({
+    actorId: attackerId,
+    targetIds: targetId === null ? [] : [targetId],
+  });
+  return true;
+}
+
+/** A shot at a stack, twice for a stack whose shots strike twice. */
+function shootAt(
+  d: Draft,
+  fx: Resolver,
+  shooterId: StackId,
+  targetId: StackId,
+): void {
+  performShot(d, fx, shooterId, targetId, d.get(targetId).hex);
+  if (
+    strikesTwice(d.get(shooterId).creature, "shot") &&
+    secondBlow(d, fx, shooterId, targetId) &&
+    // A shot left and nothing that stops shooting.
+    canShoot(d.toState(), shooterId)
+  )
+    performShot(d, fx, shooterId, targetId, d.get(targetId).hex);
+}
+
+/**
+ * One melee blow of an attack: a first striker's reply (P4), then the event
+ * and the Strike, unless that reply stopped the blow.
+ */
+function meleeBlow(
+  d: Draft,
+  fx: Resolver,
+  attackerId: StackId,
+  targetId: StackId,
+  moved: number,
+): void {
+  if (fx.firstStrike(attackerId, targetId, moved)) {
+    if (d.winner !== null) return;
+    if (!fx.isAlive(attackerId) || !fx.isAlive(targetId)) return;
+    const a = d.get(attackerId);
+    if (bears(a, "cannotAct")) return;
+    if (!isAdjacent(a.hex, d.get(targetId).hex)) return;
+  }
+  const idx = d.emit({ type: "attack", stackId: attackerId, targetId });
+  d.within(idx, null, () =>
+    fx.strikeKind(attackerId, targetId, "melee", moved),
+  );
+}
+
 /** Runs an attack or shot on the draft (legality already checked). */
 function performAttack(d: Draft, fx: Resolver, action: AttackAction): number {
   if (action.swapWith !== undefined) {
@@ -1021,7 +1097,7 @@ function performAttack(d: Draft, fx: Resolver, action: AttackAction): number {
   }
   if (action.type === "shoot") {
     const t = d.get(action.targetId);
-    performShot(d, fx, action.stackId, action.targetId, t.hex);
+    shootAt(d, fx, action.stackId, action.targetId);
     // Seed Bombs: each shooter's first shot leaves brambles 6, clock 3.
     const side = d.get(action.stackId).side;
     if (
@@ -1039,14 +1115,15 @@ function performAttack(d: Draft, fx: Resolver, action: AttackAction): number {
       ? 0
       : walkTo(d, fx, action.stackId, action.from);
   if (!fx.isAlive(action.stackId) || !fx.isAlive(action.targetId)) return moved;
-  const idx = d.emit({
-    type: "attack",
-    stackId: action.stackId,
-    targetId: action.targetId,
-  });
-  d.within(idx, null, () =>
-    fx.strikeKind(action.stackId, action.targetId, "melee", moved),
-  );
+  const { stackId, targetId } = action;
+  meleeBlow(d, fx, stackId, targetId, moved);
+  if (
+    strikesTwice(d.get(stackId).creature, "melee") &&
+    secondBlow(d, fx, stackId, targetId) &&
+    // Pushed apart in between: no second blow.
+    isAdjacent(d.get(stackId).hex, d.get(targetId).hex)
+  )
+    meleeBlow(d, fx, stackId, targetId, moved);
   return moved;
 }
 
@@ -1054,14 +1131,28 @@ function performAttack(d: Draft, fx: Resolver, action: AttackAction): number {
 function walkAfter(d: Draft, fx: Resolver, id: StackId, to: Hex): void {
   if (!fx.isAlive(id)) return;
   const s = d.get(id);
-  const n = Math.max(
-    0,
-    ...s.creature.abilities.map((a) => ability(a).walkAfterAttack ?? 0),
-  );
+  const n = walkAfterSteps(s.creature);
   if (n <= 0 || sameHex(s.hex, to)) return;
   const path = findPath(d.toState(), id, to, n);
   if (!path) return;
   d.within(null, "engine:walk-after", () => fx.walk(id, path, "walk"));
+}
+
+/** The rule on the walk back's move event. */
+const STRIKE_AND_RETURN = "engine:strike-and-return";
+
+/**
+ * Strike and return (P3): once the attack and everything it caused are
+ * done, the attacker walks back to `home`, if it lives and can get there
+ * (Stuck, or the hex taken since: it stays).
+ */
+function returnHome(d: Draft, fx: Resolver, id: StackId, home: Hex): void {
+  if (!fx.isAlive(id) || !strikesAndReturns(d.get(id).creature)) return;
+  if (sameHex(d.get(id).hex, home) || checkWinner(d)) return;
+  if (!findPath(d.toState(), id, home)) return;
+  d.beginStep({ actorId: id, targetIds: [] });
+  d.within(null, STRIKE_AND_RETURN, () => walkTo(d, fx, id, home));
+  fx.resolveReactions();
 }
 
 /** Applies the active stack's action. Throws on an illegal action. */
@@ -1274,8 +1365,18 @@ export function applyAction(
       performAttack(d, fx, action);
       break;
     case "shootHex": {
-      const t = d.stacks.find((x) => isAlive(x) && sameHex(x.hex, action.at));
-      performShot(d, fx, id, t?.id ?? null, action.at);
+      const shoot = (): void => {
+        const t = d.stacks.find((x) => isAlive(x) && sameHex(x.hex, action.at));
+        performShot(d, fx, id, t?.id ?? null, action.at);
+      };
+      shoot();
+      // A shot at a hex that strikes twice lands there again.
+      if (
+        strikesTwice(d.get(id).creature, "shot") &&
+        secondBlow(d, fx, id, null) &&
+        canShoot(d.toState(), id)
+      )
+        shoot();
       break;
     }
     case "ability": {
@@ -1334,6 +1435,7 @@ export function applyAction(
       fx.resolveReactions();
     }
   }
+  if (action.type === "attack") returnHome(d, fx, id, getStack(state, id).hex);
   if (!checkWinner(d)) {
     // Heartened (RULES_V2 6): after the bearer finishes a turn, its side may
     // end Heartened to give it an extra turn. Default: it does.
@@ -1386,7 +1488,12 @@ export function previewAttack(
   d.beginStep({ actorId: action.stackId, targetIds: [action.targetId] });
   const hexesMoved = performAttack(d, fx, action);
   fx.resolveReactions();
+  if (action.type === "attack")
+    returnHome(d, fx, action.stackId, getStack(state, action.stackId).hex);
   const chain = d.events;
+  const home = chain.find(
+    (e) => e.type === "move" && e.rule === STRIKE_AND_RETURN,
+  );
   const strikes = chain.filter(
     (e): e is Extract<typeof e, { type: "damage" }> => e.type === "damage",
   );
@@ -1402,17 +1509,26 @@ export function previewAttack(
     targetTopHpAfter: e.topHpAfter,
     redirectedTo: e.redirectedTo,
   });
-  const first = strikes.find(
+  // The attacker's blows on its target and the target's retaliations.
+  const blows = strikes.filter(
     (e) =>
       e.sourceId === action.stackId &&
       e.targetId === action.targetId &&
       (e.kind === "melee" || e.kind === "shot"),
   );
-  const ret = first
-    ? (strikes.find(
-        (e) => e.kind === "retaliation" && e.sourceId === action.targetId,
-      ) ?? null)
-    : null;
+  const back = strikes.filter(
+    (e) =>
+      e.kind === "retaliation" &&
+      e.sourceId === action.targetId &&
+      e.targetId === action.stackId,
+  );
+  const others = strikes.filter((e) => !blows.includes(e) && !back.includes(e));
+  const total = (list: typeof strikes, key: "damage" | "kills"): number =>
+    list.reduce((t, e) => t + e[key], 0);
+  const at = (list: typeof strikes, i: number): StrikeResult | null => {
+    const e = list[i];
+    return e === undefined ? null : toResult(e);
+  };
   const conditionsApplied = chain.flatMap((e) =>
     e.type === "condition" && (e.change === "landed" || e.change === "merged")
       ? [
@@ -1425,18 +1541,27 @@ export function previewAttack(
         ]
       : [],
   );
-  const strike = first ? toResult(first) : null;
-  const retaliation = ret ? toResult(ret) : null;
   return {
     action,
     hexesMoved,
-    damage: strike?.damage ?? 0,
-    kills: strike?.kills ?? 0,
-    retaliationDamage: retaliation?.damage ?? 0,
-    retaliationKills: retaliation?.kills ?? 0,
-    strike,
-    noStrike: strike !== null ? null : noStrikeReason(chain, action),
-    retaliation,
+    damage: total(blows, "damage"),
+    kills: total(blows, "kills"),
+    retaliationDamage: total(back, "damage"),
+    retaliationKills: total(back, "kills"),
+    strike: at(blows, 0),
+    secondStrike: at(blows, 1),
+    noStrike: blows.length > 0 ? null : noStrikeReason(chain, action),
+    retaliation: at(back, 0),
+    secondRetaliation: at(back, 1),
+    firstStrike: chain.some(
+      (e) =>
+        e.type === "retaliation" &&
+        e.rule === "first-strike" &&
+        e.stackId === action.targetId &&
+        e.targetId === action.stackId,
+    ),
+    otherStrikes: others.map(toResult),
+    returnsTo: home?.type === "move" ? home.to : null,
     conditionsApplied,
     chain,
   };

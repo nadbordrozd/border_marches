@@ -4,15 +4,22 @@
  * Pure: the screen renders these strings; the tests pin them.
  */
 
-import { ABILITIES } from "../../data/abilities.ts";
 import { CREATURES, isCreatureId } from "../../data/creatures.ts";
-import { conditionKind, getStack } from "../../core/battle/index.ts";
+import {
+  ability,
+  conditionKind,
+  getStack,
+  retaliationsLeft,
+} from "../../core/battle/index.ts";
 import type {
   AttackPreview,
   BattleCreatureStats,
+  BattleStack,
   BattleState,
   DamageBreakdown,
   Rational,
+  StackId,
+  StrikeResult,
 } from "../../core/battle/index.ts";
 
 /** "Raptor" / "Raptors" for a count. */
@@ -76,6 +83,71 @@ export interface StrikeSummary {
   readonly bonuses: readonly string[];
 }
 
+/**
+ * One summary of a stack's strikes on another (one or two blows): the
+ * damage and kills of all of them and the modifiers that applied, with
+ * those only the second one has named apart. `twice` labels the split.
+ */
+function summarizeBlows(
+  first: StrikeResult,
+  second: StrikeResult | null,
+  twice: string,
+  struck: BattleStack,
+): StrikeSummary {
+  const bonuses = breakdownBonuses(first.breakdown);
+  const last = second ?? first;
+  if (second !== null) {
+    bonuses.push(`${twice}: ${first.damage} + ${second.damage}`);
+    for (const b of breakdownBonuses(second.breakdown))
+      if (!bonuses.includes(b)) bonuses.push(`2nd: ${b}`);
+  }
+  return {
+    damage: first.damage + (second?.damage ?? 0),
+    kills: first.kills + (second?.kills ?? 0),
+    before: struck.count,
+    after: last.targetCountAfter,
+    topAfter: last.targetTopHpAfter,
+    hp: struck.creature.hp,
+    victim: creatureName(struck.creature, struck.count),
+    attackLine: attackLine(first.breakdown),
+    bonuses,
+  };
+}
+
+/**
+ * Lines for the Strikes that are not on the hovered pair (splash, breath),
+ * one for each striker and victim, both blows together.
+ */
+function otherLines(
+  state: BattleState,
+  attackerId: StackId,
+  strikes: readonly StrikeResult[],
+): string[] {
+  const pairs = new Map<string, StrikeResult[]>();
+  for (const r of strikes) {
+    const key = `${r.attackerId}>${r.targetId}`;
+    pairs.set(key, [...(pairs.get(key) ?? []), r]);
+  }
+  return [...pairs.values()].map((list) => {
+    const first = list[0] as StrikeResult;
+    const by = getStack(state, first.attackerId);
+    const on = getStack(state, first.targetId);
+    const who =
+      first.attackerId === attackerId
+        ? "Also hits"
+        : `${creatureName(by.creature, by.count)} ${conjugate("strike", by.count)}`;
+    const damage = list.reduce((t, r) => t + r.damage, 0);
+    const kills = list.reduce((t, r) => t + r.kills, 0);
+    const killed =
+      list[list.length - 1]?.targetCountAfter === 0
+        ? ", all killed"
+        : kills === 0
+          ? ""
+          : `, ${kills} killed`;
+    return `${who} ${creatureName(on.creature, on.count)}: ${damage} damage${killed}`;
+  });
+}
+
 export interface PreviewSummary {
   readonly verb: "Attack" | "Shoot";
   readonly attacker: string;
@@ -84,14 +156,43 @@ export interface PreviewSummary {
   readonly hexesMoved: number;
   /** null when no strike lands; see `noStrike`. */
   readonly strike: StrikeSummary | null;
+  /** Other Strikes of the action (splash, breath, Bodyguard), as lines. */
+  readonly others: readonly string[];
   /** Why no strike lands, e.g. "Wolf Riders die on the way: no attack". */
   readonly noStrike: string | null;
   /** null when there is no retaliation; see `noRetaliation`. */
   readonly retaliation: StrikeSummary | null;
+  /** The retaliation comes before the attack (first strike). */
+  readonly firstStrike: boolean;
+  /** The attacker runs back to where it started (strike and return). */
+  readonly returns: boolean;
   /** Why there is no retaliation; null when there is one or no strike. */
   readonly noRetaliation: string | null;
   /** Conditions applied, e.g. "Venomed on Orc Brutes (−3 Def, 2 rounds)". */
   readonly statuses: readonly string[];
+}
+
+/** The name of the attacker's ability that denies the retaliation, or null. */
+function denies(
+  state: BattleState,
+  attacker: BattleStack,
+  target: BattleStack,
+  preview: AttackPreview,
+): string | null {
+  const action = preview.action;
+  const ctx = {
+    state,
+    attacker:
+      action.type === "attack" ? { ...attacker, hex: action.from } : attacker,
+    defender: target,
+    kind: "melee" as const,
+    hexesMoved: preview.hexesMoved,
+  };
+  for (const id of attacker.creature.abilities) {
+    const def = ability(id);
+    if (def.preventsRetaliation?.(ctx, ctx.attacker)) return def.name;
+  }
+  return null;
 }
 
 /** Everything the preview panel shows for an attack or shot. */
@@ -106,25 +207,18 @@ export function summarizePreview(
   const strike: StrikeSummary | null =
     s === null
       ? null
-      : {
-          damage: s.damage,
-          kills: s.kills,
-          before: target.count,
-          after: s.targetCountAfter,
-          topAfter: s.targetTopHpAfter,
-          hp: target.creature.hp,
-          victim: creatureName(target.creature, target.count),
-          attackLine: attackLine(s.breakdown),
-          bonuses: breakdownBonuses(s.breakdown),
-        };
+      : summarizeBlows(s, preview.secondStrike, "Strikes twice", target);
   const attackerName = creatureName(attacker.creature, attacker.count);
   const targetName = creatureName(target.creature, target.count);
   const none = action.type === "shoot" ? "no shot" : "no attack";
+  const where = preview.firstStrike
+    ? "to the first strike"
+    : action.type === "attack" && preview.hexesMoved > 0
+      ? "on the way"
+      : "first";
   const noStrike =
     preview.noStrike === "attackerDied"
-      ? action.type === "attack" && preview.hexesMoved > 0
-        ? `${attackerName} ${conjugate("die", attacker.count)} on the way: ${none}`
-        : `${attackerName} ${conjugate("die", attacker.count)} first: ${none}`
+      ? `${attackerName} ${conjugate("die", attacker.count)} ${where}: ${none}`
       : preview.noStrike === "targetDied"
         ? `${targetName} ${conjugate("die", target.count)} first: ${none}`
         : preview.noStrike === "averted"
@@ -133,30 +227,27 @@ export function summarizePreview(
   let retaliation: StrikeSummary | null = null;
   let noRetaliation: string | null = null;
   const r = preview.retaliation;
-  if (s === null) {
+  if (r !== null) {
+    retaliation = summarizeBlows(
+      r,
+      preview.secondRetaliation,
+      "Retaliates twice",
+      attacker,
+    );
+  } else if (s === null) {
     // No strike, nothing to retaliate against: `noStrike` says why.
-  } else if (r !== null) {
-    retaliation = {
-      damage: r.damage,
-      kills: r.kills,
-      before: attacker.count,
-      after: r.targetCountAfter,
-      topAfter: r.targetTopHpAfter,
-      hp: attacker.creature.hp,
-      victim: creatureName(attacker.creature, attacker.count),
-      attackLine: attackLine(r.breakdown),
-      bonuses: breakdownBonuses(r.breakdown),
-    };
   } else if (action.type === "shoot") {
     noRetaliation = "Shots are never retaliated";
   } else if (s.targetCountAfter === 0) {
     noRetaliation = "Target destroyed: no retaliation";
-  } else if (attacker.creature.abilities.includes("terror")) {
-    noRetaliation = `${ABILITIES.terror.name}: no retaliation`;
-  } else if (target.retaliatedThisRound) {
-    noRetaliation = "Already retaliated this round";
   } else {
-    noRetaliation = "No retaliation";
+    const denial = denies(state, attacker, target, preview);
+    noRetaliation =
+      denial !== null
+        ? `${denial}: no retaliation`
+        : target.retaliatedThisRound && retaliationsLeft(state, target) === 0
+          ? "Already retaliated this round"
+          : "No retaliation";
   }
   const statuses = preview.conditionsApplied.map((st) => {
     const holder = getStack(state, st.stackId);
@@ -177,8 +268,11 @@ export function summarizePreview(
     target: targetName,
     hexesMoved: preview.hexesMoved,
     strike,
+    others: otherLines(state, action.stackId, preview.otherStrikes),
     noStrike,
     retaliation,
+    firstStrike: preview.firstStrike,
+    returns: preview.returnsTo !== null,
     noRetaliation,
     statuses,
   };

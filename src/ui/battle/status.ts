@@ -193,20 +193,37 @@ function turnLine(
         const p = getStack(state, it.action.swapWith);
         head = `Swap with the ${creatureName(p.creature, p.count)}, then ${lowerFirst(head)}`;
       }
+      const target = getStack(state, it.action.targetId);
+      const they = target.count === 1 ? "it" : "they";
+      const strikes = conjugate("strike", target.count);
+      const opening =
+        s.firstStrike && s.retaliation
+          ? `${they} ${strikes} first: ${strikeHeadline(s.retaliation)}`
+          : null;
       if (s.strike === null) {
-        parts.push(head, s.noStrike ?? "it never lands");
+        parts.push(head);
+        if (opening !== null) parts.push(opening);
+        parts.push(s.noStrike ?? "it never lands");
         return { text: parts.join(" · "), tone: "warn" };
       }
-      parts.push(`${head}: ${strikeHeadline(s.strike)}`);
-      const target = getStack(state, it.action.targetId);
-      if (s.retaliation) {
-        const they = target.count === 1 ? "it" : "they";
-        parts.push(
-          `${they} ${conjugate("strike", target.count)} back: ${strikeHeadline(s.retaliation)}`,
-        );
-      } else parts.push(s.noRetaliation ?? "No retaliation");
+      if (opening !== null)
+        parts.push(head, opening, `then ${strikeHeadline(s.strike)}`);
+      else {
+        parts.push(`${head}: ${strikeHeadline(s.strike)}`);
+        if (s.retaliation)
+          parts.push(
+            `${they} ${strikes} back: ${strikeHeadline(s.retaliation)}`,
+          );
+        else parts.push(s.noRetaliation ?? "No retaliation");
+      }
+      // The status line is one line: several are only counted (the tooltip
+      // lists them).
+      if (s.others.length === 1) parts.push(...s.others);
+      else if (s.others.length > 1)
+        parts.push(`${s.others.length} more stacks struck`);
       const first = s.statuses[0];
       if (first !== undefined) parts.push(first);
+      if (s.returns) parts.push("then runs back");
       if (it.action.type === "attack" && mode.stepAfter > 0)
         parts.push("then choose where to step");
       return { text: parts.join(" · "), tone: "attack" };

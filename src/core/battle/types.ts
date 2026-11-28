@@ -679,20 +679,37 @@ export type NoStrikeReason = "attackerDied" | "targetDied" | "averted";
 export interface AttackPreview {
   readonly action: AttackAction;
   readonly hexesMoved: number;
-  /** The strike's damage and kills (0 when no strike lands). */
+  /**
+   * The attacker's damage and kills on its target, every blow together
+   * (0 when no strike lands).
+   */
   readonly damage: number;
   readonly kills: number;
+  /** The target's retaliations together. */
   readonly retaliationDamage: number;
   readonly retaliationKills: number;
   /**
-   * The attacker's strike on its target; null when none lands (the attacker
-   * dies on the way, say). `noStrike` then says why.
+   * The attacker's first strike on its target; null when none lands (the
+   * attacker dies on the way, say). `noStrike` then says why.
    */
   readonly strike: StrikeResult | null;
+  /** The second blow of a stack that strikes twice, or null. */
+  readonly secondStrike: StrikeResult | null;
   /** Why no strike landed; null when it did. */
   readonly noStrike: NoStrikeReason | null;
   /** null when there is no retaliation (shot, Terror, used, target dead). */
   readonly retaliation: StrikeResult | null;
+  /** A second retaliation (retaliates twice), or null. */
+  readonly secondRetaliation: StrikeResult | null;
+  /** The retaliation resolves before the attack (first strike). */
+  readonly firstStrike: boolean;
+  /**
+   * Every other Strike of the chain: on other stacks (splash, breath) or by
+   * other stacks (Bodyguard), in order.
+   */
+  readonly otherStrikes: readonly StrikeResult[];
+  /** Where strike and return takes the attacker back to, or null. */
+  readonly returnsTo: Hex | null;
   /** Conditions the chain put on stacks (e.g. Venomed). */
   readonly conditionsApplied: readonly AppliedCondition[];
   /** The full step chain of the action (rehearsal). */

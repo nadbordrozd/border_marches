@@ -682,9 +682,10 @@ the same code prints the same tables. No adventure map or game is played.
 
 Limits that distort results:
 
-- **The battle AI does not close in when each side is one melee stack.** Both
-  walk around until the round limit (seen with Ghouls against Skeletons).
-  Duels therefore use a scripted all-in fighter; it asks the AI only for
+- **The battle AI did not close in when each side was one melee stack** (both
+  walked around until the round limit, seen with Ghouls against Skeletons;
+  fixed by bead bzc.187, section 10.5). Duels still use a scripted all-in
+  fighter, so the numbers above stay comparable; it asks the AI only for
   casts and activated abilities. It does not swap, wait cleverly or kite.
 - **First strike and Speed weigh heavily in a duel** of two single stacks, so
   a duel is a pointer, not the worth of a creature in an army.
@@ -699,3 +700,106 @@ Limits that distort results:
   sets); the Drills are not measured.
 - **Sample size:** three obstacle seeds per duel and side, one per guard
   fight. Differences of a few points are noise.
+
+## 10. As built: plan items 0 to 4 (bead bzc.187)
+
+No creature uses any of this yet; the faction items assign it. Examples are
+in `tests/core/battle/primitives.test.ts`.
+
+### 10.1 Primitives: flags of `AbilityDef`
+
+| Flag                                        | Primitive             |
+| ------------------------------------------- | --------------------- |
+| `strikesTwice: "melee" / "shot" / "attack"` | P1, strikes twice     |
+| `retaliations: 2`                           | P2, retaliates twice  |
+| `firstStrike: true`                         | P4, first strike      |
+| `strikeAndReturn: true`                     | P3, strike and return |
+
+```ts
+registerAbility({
+  id: "two-claws",
+  name: "Two Claws",
+  description: "Attacks twice.",
+  strikesTwice: "melee",
+});
+```
+
+- **Strikes twice.** The second blow comes after everything the first one
+  caused, if both stacks live, the attacker can act and (melee) they are
+  still adjacent or (shot) it has a shot left and may shoot. It is a step of
+  its own: on-strike rules fire again (splash, Stuck, Bodyguard, a hook
+  like Covering Fire), and a defender with one retaliation answers only the
+  first blow. Charge counts for both blows. Double Shot is `"shot"`.
+- **Retaliates twice.** The larger of the ability and the hero rules
+  (Riposte) counts; they do not add. Bodyguard may spend both.
+- **First strike.** Melee attacks only, and only if the defender could
+  retaliate at all (not against Royal Dread, Lasso, a Hold). It uses one
+  retaliation and is the only reply to that blow. With two retaliations it
+  answers two blows first. It can kill the attacker before the blow.
+- **Strike and return.** After the attack, the retaliation and every
+  reaction, the stack walks back to where its turn's attack started, within
+  its Speed. It stays if it is Stuck or the hex is taken. It replaces a walk
+  after the attack (Hit and Run), so no choice is offered.
+
+### 10.2 Shared hooks: `core/battle/creature-abilities.ts`
+
+Spread the result into an ability; all are exported by
+`core/battle/index.ts`.
+
+| Helper                                                               | Gives                                                       |
+| -------------------------------------------------------------------- | ----------------------------------------------------------- |
+| `splash({ label, on, percent = 50, around = "target" })`             | Wail, Splash Bomb, Shellburst; `around: "self"` is Cleave   |
+| `breath({ label, on = "melee", percent = 100 })`                     | Crystal Breath, Fire Breath                                 |
+| `pierce(percent = 50)`                                               | Armour Piercing, Sharp Sticks                               |
+| `adjacentBonus({ id, label, stat, per, max, counts?, longShadow? })` | Shield Wall (`stat: "defense"`), Gang Up (`stat: "attack"`) |
+
+```ts
+registerAbility({
+  id: "wail",
+  name: "Wail",
+  description: "Its shot also hits enemies next to the target for half.",
+  ...splash({ label: "Wail", on: "shot" }),
+});
+```
+
+- Splash and breath hit **enemies only**. A shot's extra Strikes are shots
+  (Bony halves them); a melee attack's are `special` Strikes, never
+  retaliated. Retaliations do not spread. They are area effects, so a
+  Launched stack is thrown instead. Long Shadow does not widen them.
+- `pierce` takes its share of the Defense after every other modifier, before
+  Defend; the largest on a stack counts. It applies to all of its Strikes.
+- `adjacentBonus` counts other stacks of the owner's side that have the same
+  ability (so a trait on every native counts natives), unless `counts` says
+  otherwise; `max` may be a function (Chapel of Oaths). It reaches one hex
+  unless `longShadow` is set.
+- Everything else the abilities need is an existing hook:
+  `preventsRetaliation` (Dirty Fighting, Lasso), `damageMultiplier` (Smash
+  reads `defender.retaliatedThisRound`; Shield Bearer), `onStrike` with
+  `fx.spendShot` and `fx.strike` (Covering Fire).
+
+### 10.3 What the AI and auto-resolve know
+
+Auto-resolve and the AI run the real engine, so every rehearsed attack has
+the whole effect of all of the above. Their quicker estimates know less:
+strikes twice is counted in the threat map; splash and breath only in fast
+mode's ranking of targets; strike and return in its ranking of attack
+hexes. First strike, retaliates twice and adjacency are not foreseen in the
+threat map, so the AI does not yet manoeuvre for Gang Up or Shield Wall.
+
+### 10.4 Preview and animation
+
+`previewAttack` adds `secondStrike`, `secondRetaliation`, `firstStrike`,
+`otherStrikes` and `returnsTo`; `damage` and `kills` are the totals on the
+target. The tooltip shows both blows ("Strikes twice: 83 + 68"), one line
+for each other stack struck, "first" before a first strike's reply and
+"then runs back"; it names each modifier by the ability's label, and a
+retaliation denied by an ability by that ability. Hovering a target outlines
+the splash or breath hexes. The other lines also show for older area rules
+(Bomb Chucker, Many Arms, Bodyguard). A first striker floats "First
+strike"; the rest uses the ordinary lunge, shot and walk animations. The
+stack info card's standing Attack and Defense do not include
+`adjacentBonus` yet.
+
+### 10.5 The battle AI closing in (item 0)
+
+See [AI.md](AI.md), "Melee standoffs and the last rounds".

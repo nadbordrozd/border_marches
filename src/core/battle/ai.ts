@@ -30,6 +30,10 @@
  *   presses: it fears the enemy's reach less, that fear fades over the
  *   first rounds, and its own threat weighs more each round. In the last
  *   three rounds a side 1.5 times ahead presses too, to finish the fight.
+ *   In a standoff (no shot left on either side) both sides press from
+ *   round 3, and in the last 7 rounds the side that would lose on the
+ *   clock counts the enemy's material for more, so it takes bad trades
+ *   rather than waiting the battle out (bead bzc.187).
  * - **Links.** A Scapegoat is worth the value per HP it moves from the
  *   bearer to the far end (negative the wrong way round); Warded and
  *   Drenched only the share of damage that comes as Harm (bead bzc.36).
@@ -123,6 +127,9 @@ import {
   roundLimitOf,
   roundLimitWinner,
   shootsPointBlank,
+  strikesAndReturns,
+  strikesTwice,
+  walkAfterSteps,
 } from "./resolve.ts";
 import { STEAM, STEAM_PERCENT_PER_SIZE } from "./steam.ts";
 import type {
@@ -198,6 +205,19 @@ export interface AiWeights {
   readonly aheadRounds: number;
   /** The lead (fight value left, ahead / behind) for `aheadRounds`. */
   readonly aheadLead: number;
+  /**
+   * In a standoff (no stack on either side has a shot left) both sides
+   * press from the round after this one (0: never).
+   */
+  readonly standoffRounds: number;
+  /**
+   * In the last `lastStandRounds` rounds the side that would lose at the
+   * round limit counts the enemy's material x (1 + lastStand x the rounds
+   * gone into that window): a bad trade beats losing on the clock.
+   */
+  readonly lastStand: number;
+  /** The rounds at the end in which `lastStand` applies. */
+  readonly lastStandRounds: number;
   /** Fraction of a stack's value that a shooter in enemy reach loses. */
   readonly shooterExposure: number;
   /** Fraction of a stack's value it deals per round (condition values). */
@@ -241,6 +261,9 @@ export const DEFAULT_AI_WEIGHTS: AiWeights = {
   seaGuardsAdvance: 1,
   aheadRounds: 3,
   aheadLead: 1.5,
+  standoffRounds: 2,
+  lastStand: 0.5,
+  lastStandRounds: 7,
   shooterExposure: 0.15,
   tempo: 0.2,
   harmShare: 0.2,
@@ -477,6 +500,35 @@ function aheadPresses(
   return mine >= w.aheadLead * Math.max(1, theirs);
 }
 
+/**
+ * No living stack on either side has a shot left (bead bzc.187): nobody
+ * gains by waiting at a distance, so after `standoffRounds` both sides
+ * press. Without this the side ahead on the round-limit verdict stays out
+ * of reach for the whole battle (Ghouls against Skeletons).
+ */
+function meleeStandoff(state: BattleState, w: AiWeights): boolean {
+  return (
+    w.standoffRounds > 0 &&
+    state.round > w.standoffRounds &&
+    !state.stacks.some((s) => isAlive(s) && liveShooter(s))
+  );
+}
+
+/**
+ * The weight of the enemy's material for `me`: above 1 for the side that
+ * would lose on the clock in the last rounds (`lastStand`), whose
+ * survivors are worth nothing unless it changes the verdict.
+ */
+function enemyMaterialWeight(
+  state: BattleState,
+  me: BattleSide,
+  w: AiWeights,
+): number {
+  const into = state.round - (roundLimitOf(state) - w.lastStandRounds);
+  if (into <= 0 || roundLimitWinner(state) === me) return 1;
+  return 1 + w.lastStand * into;
+}
+
 /** A stand-in creature for the Swimmers' distance table. */
 const SWIMMER: BattleCreatureStats = {
   id: "ai:swimmer",
@@ -496,8 +548,13 @@ class Context {
   /** Walking distances for Swimmers (the sea open); `dist` without sea. */
   readonly swimDist: Uint8Array;
   readonly limits: Limits;
-  /** This side presses (behind at the limit, a guard, or the attacker). */
+  /**
+   * This side presses (behind at the limit, a guard, the attacker, or a
+   * melee standoff).
+   */
   readonly presses: boolean;
+  /** The weight of the enemy's material ({@link enemyMaterialWeight}). */
+  readonly enemyWeight: number;
   /**
    * A neutral guard with Swimmers on a field with sea (NAVAL.md 12): it
    * advances on the enemy's deck, fearing no reach (threatWeights).
@@ -549,7 +606,9 @@ class Context {
       (w.behindPresses > 0
         ? roundLimitWinner(state) !== me
         : me === "attacker") ||
-      aheadPresses(state, me, w);
+      aheadPresses(state, me, w) ||
+      meleeStandoff(state, w);
+    this.enemyWeight = enemyMaterialWeight(state, me, w);
   }
 
   /**
@@ -885,6 +944,9 @@ interface Traits {
   readonly steamPush: boolean;
   /** Its shot is a shell landing next round (Lob): the splash percent. */
   readonly shellSplash: number | null;
+  /** Its melee attacks, its shots strike twice. */
+  readonly twiceMelee: boolean;
+  readonly twiceShot: boolean;
 }
 
 /** Memoised traits by creature record (records are never mutated). */
@@ -910,9 +972,38 @@ function traitsOf(creature: BattleCreatureStats): Traits {
     steamPush: defs.some((d) => d.aiSteamPush === true),
     shellSplash:
       defs.find((d) => d.aiShell !== undefined)?.aiShell?.splashPercent ?? null,
+    twiceMelee: strikesTwice(creature, "melee"),
+    twiceShot: strikesTwice(creature, "shot"),
   };
   traitsCache.set(creature, t);
   return t;
+}
+
+/**
+ * What the extra Strikes of `s`'s attack on `b` (splash, breath) are
+ * worth: the enemies standing on the hexes they cover.
+ */
+function areaValue(
+  ctx: Context,
+  state: BattleState,
+  s: Striker,
+  b: BattleStack,
+  shot: boolean,
+): number {
+  let v = 0;
+  for (const id of s.a.creature.abilities) {
+    const def = ability(id);
+    if (!def.strikeArea) continue;
+    const hexes = def.strikeArea(s.hex, b.hex, shot ? "shot" : "melee");
+    for (const e of state.stacks) {
+      if (!isAlive(e) || e.side === s.a.side || e.id === b.id) continue;
+      if (!hexes.some((h) => sameAt(e, h))) continue;
+      v +=
+        ((def.aiAreaPercent ?? 100) / 100) *
+        strikeOnly(ctx, state, s, e, 1, e.hex);
+    }
+  }
+  return v;
 }
 
 /** Rounds `a` cannot walk for (the longest "cannot walk" clock), or 0. */
@@ -1071,6 +1162,9 @@ function strikeOnly(
 ): number {
   let dmg = ctx.rate(state, s.a, b, s.shooter) * s.a.count;
   if (strikes !== 1) dmg *= strikes;
+  // Strikes twice (a shooter needs a shot for each).
+  if (s.shooter ? s.traits.twiceShot && s.a.shotsLeft > 1 : s.traits.twiceMelee)
+    dmg *= 2;
   if (s.shooter && s.spots !== null) {
     const p = s.spots.get(hexIndex(bHex));
     if (p !== undefined) dmg *= p / 100;
@@ -1574,7 +1668,7 @@ function materialOf(ctx: Context, state: BattleState): number {
   for (const s of state.stacks) {
     if (!isAlive(s)) continue;
     const value = stackValue(s) * (s.summoned ? ctx.w.summonWeight : 1);
-    v += s.owner === ctx.me ? value : -value;
+    v += s.owner === ctx.me ? value : -value * ctx.enemyWeight;
   }
   return v;
 }
@@ -1849,12 +1943,17 @@ function scoreStackOptions(ctx: Context, state: BattleState): Scored[] {
       // A shell lands on the target's hex next round (Lob).
       if (shot && shells) return shellAim(ctx, state, self, b.hex);
       const s = striker(self, from, !shot);
-      return strikeValue(ctx, state, s, b, b.hex, 0);
+      return (
+        strikeValue(ctx, state, s, b, b.hex, 0) +
+        areaValue(ctx, state, s, b, shot)
+      );
     };
     const picks: { a: BattleAction; i: number; v: number }[] = [];
+    // A stack that strikes and returns ends where it started.
+    const returns = strikesAndReturns(self.creature);
     for (const list of strikes.values()) {
       const hexes = list
-        .map((a, i) => ({ a, i, v: est(a.from) }))
+        .map((a, i) => ({ a, i, v: est(returns ? self.hex : a.from) }))
         .sort((x, y) => y.v - x.v || x.i - y.i)
         .slice(0, lim.attackHexes);
       for (const h of hexes)
@@ -1923,10 +2022,7 @@ function scoreStackOptions(ctx: Context, state: BattleState): Scored[] {
   for (const s of areaShots.slice(0, lim.areaShots))
     out.push(rehearsed(ctx, state, s.a));
   // Hit and Run: the best attacks, each with its best walk afterwards.
-  const walk = Math.max(
-    0,
-    ...self.creature.abilities.map((a) => ability(a).walkAfterAttack ?? 0),
-  );
+  const walk = walkAfterSteps(self.creature);
   if (walk > 0) {
     const attacks = out
       .filter((s) => s.action.type === "attack")
