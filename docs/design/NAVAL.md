@@ -120,7 +120,7 @@ landings; the path preview draws an anchor on each boarding and a ring with
 | Step                            | Straight | Diagonal | Notes                                                                            |
 | ------------------------------- | -------: | -------: | -------------------------------------------------------------------------------- |
 | Sea (shallow or deep)           |      100 |      141 | The one cost at sea; no native terrain, no Trailcraft                            |
-| Along a current (stretch, 2.4)  |       50 |       71 | Both cells on the same current and the step in its direction                     |
+| Along a current (2.4)           |       50 |       71 | From a cell of a current to the next cell of it                                  |
 | Against or across a current     |      100 |      141 | Currents only ever help                                                          |
 | Lake, land, a moored ship       |        - |        - | Impassable to a ship (landing is a step off the ship, 2.3)                       |
 | Diagonal between two land cells |        - |        - | Not allowed: a ship never squeezes between two diagonal coasts (GAME_DESIGN 7.1) |
@@ -148,11 +148,18 @@ start of the day and fixed for it, so conversions are exact. Borrowed Day,
 Saved Hour and every other "gain or lose points now" rule act on the points
 the hero has in its current element.
 
-**Currents (stretch).** A current is a line of sea cells with a direction,
-drawn as faint moving arrows in code (no sprite). A step from one current
-cell to the next in its direction costs 50 (71 diagonally): a road at sea.
-The generator lays one or two per sea zone on Islands and Inland Sea maps
-(section 8.6).
+**Currents.** A current is a line of sea cells with a direction: a list of
+cells, each next to the one before it (straight or diagonal), stored on the
+map (`map.currents`). A step from a cell of a current to the next one costs
+50 (71 diagonally): a road at sea. Every other step, against it, across it,
+on or off it, costs as usual, so currents only ever help. Paths, the reach
+highlight and the computer heroes take them through those costs. On every
+explored current cell the map draws a thin streak with a small chevron head
+and a shorter ripple, drifting downstream as part of the water (code, no
+sprite), each off the middle and in its own time so they form no row; with
+animated terrain off or reduced motion they rest, the chevrons still pointing
+the way. Hovering a current says which way it runs and
+what it costs. Built in bead bzc.173 (section 24).
 
 **Whirlpools** are sea teleports (section 5.6): a ship that enters one
 comes out at its twin and the army's weakest stack loses half its
@@ -751,6 +758,14 @@ can land anywhere along a coast); the guards of an island's treasure stand
 on its land as usual. On Islands maps the strait into the Hold's sea zone is
 the strongest guard on the sea (a Kraken stack when the ring allows).
 
+A strait guard's door opens two sea zones and no more: with every other
+strait guard standing, beating one lets a ship from either of its two zones
+to the other and nowhere else. Where a channel would also open on a third
+zone (three zones meeting), the generator closes that side with reef rock
+(bead bzc.173). A guard's fight value is at least 0.45 of the value it is
+recorded as guarding; the straits that share the first-strait guard are all
+recorded at the value that guard was sized by.
+
 ### 8.6 Sea content
 
 After the land objects, a **sea fill** places sea objects by value in each
@@ -758,18 +773,18 @@ sea zone from their own random streams (`sea-objects`, `sea-place`), with
 the land rules for buildings (a way round every building, never on the
 only channel; beads bzc.95, bzc.110):
 
-| Item               | Rule                                                                                                                                                                             |
-| ------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Density            | About 1.5 visitable objects per 100 sea cells (land is about 3.5, CONTENT_MAP_OBJECTS 7): the sea is open water with islands of interest                                         |
-| Lighthouses        | One per sea zone that has a coast, on a rock islet near the shore                                                                                                                |
-| Shipwrights        | Section 8.4                                                                                                                                                                      |
-| Moored boats       | Section 8.4, plus one in each middle zone with a sea link                                                                                                                        |
-| Whirlpools         | In pairs on Inland Sea and Islands maps (M 1 pair, L 1-2, XL 2-3): both ends in different sea zones, the exit no deeper (tier) than the entrance, a day or more from every start |
-| Ferry Landings     | Pairs across a channel of 2-5 cells between two land zones that have no land link, on Coast and Inland Sea maps (M 0-1, L 1, XL 1-2)                                             |
-| Currents (stretch) | One or two per sea zone on Inland Sea and Islands maps, 6-12 cells long, along the zone's long axis                                                                              |
-| Kraken's Deep      | At most one per map, L and XL Islands or Inland Sea maps, in the deepest sea zone                                                                                                |
-| Pirate Coves       | On a coast of a middle zone, at most one per sea                                                                                                                                 |
-| Guards             | Every sea object worth 1500 or more gets a sea guard on its approach, sized as on land                                                                                           |
+| Item           | Rule                                                                                                                                                                             |
+| -------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Density        | About 1.5 visitable objects per 100 sea cells (land is about 3.5, CONTENT_MAP_OBJECTS 7): the sea is open water with islands of interest                                         |
+| Lighthouses    | One per sea zone that has a coast, on a rock islet near the shore                                                                                                                |
+| Shipwrights    | Section 8.4                                                                                                                                                                      |
+| Moored boats   | Section 8.4, plus one in each middle zone with a sea link                                                                                                                        |
+| Whirlpools     | In pairs on Inland Sea and Islands maps (M 1 pair, L 1-2, XL 2-3): both ends in different sea zones, the exit no deeper (tier) than the entrance, a day or more from every start |
+| Ferry Landings | Pairs across a channel of 2-5 cells between two land zones that have no land link, on Coast and Inland Sea maps (M 0-1, L 1, XL 1-2)                                             |
+| Currents       | One or two per sea zone on Inland Sea and Islands maps, 6-12 cells long, straight along the zone's long axis (2.4); clear of objects, sea guards, channels and docks             |
+| Kraken's Deep  | At most one per map, L and XL Islands or Inland Sea maps, in the deepest sea zone                                                                                                |
+| Pirate Coves   | On a coast of a middle zone, at most one per sea                                                                                                                                 |
+| Guards         | Every sea object worth 1500 or more gets a sea guard on its approach, sized as on land                                                                                           |
 
 Water cells keep the decorations stage clear (no props at sea); a few
 passable sea decorations (a gull on a post, floating kelp, a bottle) may
@@ -1109,15 +1124,15 @@ Numbers live in `src/data/naval.ts`.
 
 ### 16.4 For the later beads
 
-| Bead                      | Hook                                                                                                                                                                                                                                                                                                                                                                            |
-| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 2 Harbour                 | Use building id `"lighthouse"` (or change `HARBOUR_LIGHTHOUSE`); buy with `addShip(state, dock.x, dock.y, player)` when `shipAt(dock)` is undefined and no hero stands there; `townDock` for docks and "landlocked"                                                                                                                                                             |
-| 3 Sea objects             | Sea entrances already work (a ship sails onto them; stops, buildings and visits as on land). A whirlpool or other move of a hero afloat must move its ship too (`shipOfHero` before, then set `ship.x/y`). Currents: a cheaper `sail` in `navalStepCost` and a lower `hScale` in `findNavalPath`. Map Lighthouse: type `"lighthouse"`, flagged in `sites[id].owner`             |
-| 4 Sea guardians           | Sea stacks are monsters on sea cells; their zone already covers only sea cells                                                                                                                                                                                                                                                                                                  |
-| 5 Naval battlefield       | Choose the layout from `isAfloat(state, attacker)` and `isSeaCell(map, defender cell)`; the field still uses the defender cell's terrain (water draws as grass) until then. Ship results are already applied by `heroLost`                                                                                                                                                      |
-| 6 Spells, skill           | Seafaring: skill id `"seafaring"` with `sea-movement-percent` effects; Tricorne and Locket: `sea-movement-percent`; Fair Wind: add to `hero.mp` when `isAfloat`; Call the Boat: `addShip` or move a moored ship; Scuttle: `scuttleShip`; sight bonuses afloat in `sightRadius`                                                                                                  |
-| 8 Naval AI                | `src/core/ai/reach.ts` still plans on land only (its own search over `canEnter`); use `navalStepKind` / `navalStepCost` or `findPath`. `SimpleAi` already plans with `findPath` and may board                                                                                                                                                                                   |
-| 9b Ship art (bzc.158, in) | `src/render/map/ship-art.ts` draws `SHIP_ART.sailing` (a hero aboard) and `SHIP_ART.moored`, their `ownerKey` colours at x >= `minX` recoloured onto the owner's colour ramp (`NEUTRAL_SAIL` grey for a neutral boat; the pirate keeps its colours), and hides the hero aboard (the art's captain stands in). The code placeholder is only a fallback when the image is missing |
+| Bead                      | Hook                                                                                                                                                                                                                                                                                                                                                                                              |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 2 Harbour                 | Use building id `"lighthouse"` (or change `HARBOUR_LIGHTHOUSE`); buy with `addShip(state, dock.x, dock.y, player)` when `shipAt(dock)` is undefined and no hero stands there; `townDock` for docks and "landlocked"                                                                                                                                                                               |
+| 3 Sea objects             | Sea entrances already work (a ship sails onto them; stops, buildings and visits as on land). A whirlpool or other move of a hero afloat must move its ship too (`shipOfHero` before, then set `ship.x/y`). Currents (done in bzc.173, section 24): a cheaper `sail` in `navalStepCost` and a lower `hScale` in `findNavalPath`. Map Lighthouse: type `"lighthouse"`, flagged in `sites[id].owner` |
+| 4 Sea guardians           | Sea stacks are monsters on sea cells; their zone already covers only sea cells                                                                                                                                                                                                                                                                                                                    |
+| 5 Naval battlefield       | Choose the layout from `isAfloat(state, attacker)` and `isSeaCell(map, defender cell)`; the field still uses the defender cell's terrain (water draws as grass) until then. Ship results are already applied by `heroLost`                                                                                                                                                                        |
+| 6 Spells, skill           | Seafaring: skill id `"seafaring"` with `sea-movement-percent` effects; Tricorne and Locket: `sea-movement-percent`; Fair Wind: add to `hero.mp` when `isAfloat`; Call the Boat: `addShip` or move a moored ship; Scuttle: `scuttleShip`; sight bonuses afloat in `sightRadius`                                                                                                                    |
+| 8 Naval AI                | `src/core/ai/reach.ts` still plans on land only (its own search over `canEnter`); use `navalStepKind` / `navalStepCost` or `findPath`. `SimpleAi` already plans with `findPath` and may board                                                                                                                                                                                                     |
+| 9b Ship art (bzc.158, in) | `src/render/map/ship-art.ts` draws `SHIP_ART.sailing` (a hero aboard) and `SHIP_ART.moored`, their `ownerKey` colours at x >= `minX` recoloured onto the owner's colour ramp (`NEUTRAL_SAIL` grey for a neutral boat; the pirate keeps its colours), and hides the hero aboard (the art's captain stands in). The code placeholder is only a fallback when the image is missing                   |
 
 ### 16.5 Calls made in bead 1
 
@@ -1202,7 +1217,7 @@ What bead 3 built on beads 1 and 2, for the beads after it.
 | Until bead 6 adds the naval spells, a Shrine of the Tides teaches a Storm spell of tier 1-3                                                                            | Its seeded spell must exist; `seaContents` switches to the five naval spells as soon as they are in                      |
 | The Kraken's Deep's crew is Krakens (about 36% of the guard) and two stacks of Hammerheads                                                                             | 60% of 16000 in up to three stacks; one Kraken alone would be a third of the guard                                       |
 | Sea objects have no sounds of their own yet: crossings use the waystone's, finds the treasure's, flags the flag's                                                      | The naval sounds are bead 9d's                                                                                           |
-| Currents (stretch) are not in bead 3                                                                                                                                   | Nothing places them before the generator's bead; a follow-up adds them with the sea fill                                 |
+| Currents are not in bead 3                                                                                                                                             | Nothing places them before the generator's bead; bead bzc.173 added them (section 24)                                    |
 
 ## 20. Bead 6's API (bzc.154): naval spells, Seafaring and sea artifacts
 
@@ -1295,10 +1310,10 @@ Calls made in bead 7:
 | The waters off each start belong to one sea zone; a start's first straits share one guard                                                                                     | No reef across a dock; the 25% bound on the first strait                                                                                                                                                           |
 | Open sea is the first deep cell (no land beside it), not the first cell of another zone                                                                                       | Computable from the map alone, and fair to measure; the zone-based reading spread a day between starts                                                                                                             |
 | Shipwrights, moored boats, Ferry Landings and Whirlpools are never guarded                                                                                                    | They are the access guarantees of 8.4                                                                                                                                                                              |
-| A Shipwright that finds no room takes a second, looser try (over shore wood or rock, beside a landing); a sea without one keeps its boats                                     | 3x2 buildings on a crowded coast; 14 of 16 sampled Coast maps have one per sea                                                                                                                                     |
+| A Shipwright that finds no room takes a second, looser try (over shore wood or rock, beside a landing); a coast that still has none gets a short way cut to it (bead bzc.173) | 3x2 buildings on a crowded coast; every Coast sea has one                                                                                                                                                          |
 | A start town too far from its sea gets a 4-connected inlet up to three steps from its door                                                                                    | 8.4's dock for every Inland Sea and Islands start                                                                                                                                                                  |
 | A coast of a few cells of cliff is no coast link                                                                                                                              | 8.3; landings are counted for the zones whose coast had them                                                                                                                                                       |
-| Currents (stretch) and sea decorations are not placed                                                                                                                         | Follow-ups: the art has none yet                                                                                                                                                                                   |
+| Sea decorations are not placed (currents came in bzc.173)                                                                                                                     | Follow-up: the art has none yet                                                                                                                                                                                    |
 | Two starts never share an island on XL                                                                                                                                        | Simpler and fairer; XL islands are big enough                                                                                                                                                                      |
 
 ## 22. Bead 8's API (bzc.156): the naval AI
@@ -1367,15 +1382,49 @@ and 1650 (within 25%); the Kraken 1.95 / 1.94 days. 45% water, 465 objects,
 
 Calls made in bead 10:
 
-| Call                                                                                                                                | Why                                                                                                                                           |
-| ----------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
-| Currents are not on the map                                                                                                         | The game has no currents yet (sections 16.4, 19, 21: a stretch item with no data or movement rule); a follow-up adds them and this map's ring |
-| Two neutral towns, on the jungle and the lighthouse islands                                                                         | Section 9 names none, but the named maps want a neutral town within two days of each start                                                    |
-| The Realm's ground is grass and the Candy Kingdom's frosting                                                                        | A showcase map; the other grounds come from the middle islands                                                                                |
-| One channel into the Hold's waters, north-east; the generator's other straits there are reef                                        | "Behind the Kraken's Deep strait" reads as one door, and north-east is as far from one dock as from the other                                 |
-| The generator's whirlpool pair is moved: its end inside the Hold's waters was a back door                                           | One door by ship                                                                                                                              |
-| The Kraken's Deep is a bank beside the strait (a Medium map's generator places none) and its guard is a Kraken stack in the channel | Both halves of "the Kraken's Deep strait"                                                                                                     |
-| The swamp island gets a path to its north-eastern arm and a spit into the reef; the lagoon is three cells                           | The generator's swamp lies too far from the Hold for one day's pads (200 a cell)                                                              |
-| Both Shrines of the Tides teach Lily Road                                                                                           | Alike for both starts, and the lagoon needs the spell                                                                                         |
-| The Ferry Landing pair spans about five cells of water between the swamp and the reef island                                        | The islands' facing shores (8.6's 2-5 cells is the generator's rule)                                                                          |
-| The starts' free loot is evened with 800 gold by the Candy Kingdom's town; two generated strait watches take a smaller prize value  | The named maps' fairness and guard-proportion bounds                                                                                          |
+| Call                                                                                                                                | Why                                                                                                                                          |
+| ----------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| The ring current is eight 12-cell stretches clockwise along the outer waters (bead bzc.173)                                         | Section 9's "currents round the ring": one circuit round all the islands, clear of guards, objects and docks, alike in sense for both starts |
+| Two neutral towns, on the jungle and the lighthouse islands                                                                         | Section 9 names none, but the named maps want a neutral town within two days of each start                                                   |
+| The Realm's ground is grass and the Candy Kingdom's frosting                                                                        | A showcase map; the other grounds come from the middle islands                                                                               |
+| One channel into the Hold's waters, north-east; the generator's other straits there are reef                                        | "Behind the Kraken's Deep strait" reads as one door, and north-east is as far from one dock as from the other                                |
+| The generator's whirlpool pair is moved: its end inside the Hold's waters was a back door                                           | One door by ship                                                                                                                             |
+| The Kraken's Deep is a bank beside the strait (a Medium map's generator places none) and its guard is a Kraken stack in the channel | Both halves of "the Kraken's Deep strait"                                                                                                    |
+| The swamp island gets a path to its north-eastern arm and a spit into the reef; the lagoon is three cells                           | The generator's swamp lies too far from the Hold for one day's pads (200 a cell)                                                             |
+| Both Shrines of the Tides teach Lily Road                                                                                           | Alike for both starts, and the lagoon needs the spell                                                                                        |
+| The Ferry Landing pair spans about five cells of water between the swamp and the reef island                                        | The islands' facing shores (8.6's 2-5 cells is the generator's rule)                                                                         |
+| The starts' free loot is evened with 800 gold by the Candy Kingdom's town                                                           | The named maps' fairness bounds                                                                                                              |
+| The map's straits stay closed by its edits: `seaByHand` turns off the generator's strait sealing and its currents (bead bzc.173)    | Sealing the northern strait in the generator re-drew the whole sea fill the edits name by place; the hand-set rock is already there          |
+
+## 24. Bead bzc.173: currents and the generator follow-ups
+
+| Item                                        | Where                                             | Meaning                                                                                                                                                                                        |
+| ------------------------------------------- | ------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `GameMap.currents?: SeaCurrent[]`           | `src/core/map/types.ts`                           | Naval maps only; absent on dry maps and older saves (the save stays v4). `validateMap` wants open water, each cell next to the one before, none used twice                                     |
+| `currentNext`, `isWithCurrent`, `currentAt` | `src/core/game/naval.ts`                          | Cell to next cell downstream (cached per map); whether a step is along a current; the way it runs at a cell                                                                                    |
+| `CURRENT_STEP_COST` (50)                    | `src/data/naval.ts`                               | `navalStepCost` charges it on a sail step along a current; `findNavalPath` scales its heuristic by it on a map with currents; `travelCosts` (sailing) counts it                                |
+| `placeCurrents`                             | `src/core/map/gen/sea-currents.ts`                | Per sea zone on Inland Sea and Islands: `config.sea.<mode>.currents` (1-2) of `currentLength` (6-12) cells, along the long axis (turned when there is no room), from the `sea-currents` stream |
+| `sealStraits`                               | `src/core/map/gen/sea-straits.ts`                 | The strait rule of 8.5; draws no random number, so a map without a stray door is unchanged                                                                                                     |
+| `currentCells`, `currentMarks`              | `src/render/map/current-art.ts`                   | The drifting streaks and chevrons the map view draws over the water                                                                                                                            |
+| `NamedMapGen.seaByHand`, edit op `current`  | `src/data/named-maps.ts`, `src/core/map/named.ts` | A named map that sets its sea's straits and currents itself                                                                                                                                    |
+
+**What changed on generated maps** (Water None and dry named maps are byte
+for byte as before): Inland Sea and Islands maps gain currents; maps where a
+strait guard also opened a third sea zone (about 7 in 24 Medium Islands
+seeds, 2 in 8 Large) gain reef rock there, and their sea fill re-draws;
+the shared first-strait guards are recorded at the value they were sized by;
+a strait guard that rounding left under 0.45 of its value gains creatures;
+Coast seas without a Shipwright (about 1 in 15 Medium seeds) get one; an
+Inland Sea whose far start pushed it past its share (up to 40%) is narrowed
+away from its middle.
+
+Calls made:
+
+| Call                                                                                              | Why                                                                                                  |
+| ------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| A current is a list of cells, not a direction and a line: only the step to the next cell is cheap | One rule for straight, diagonal and bending currents                                                 |
+| No minimum depth or fog rule; a boat may lie on a current, an object may not stand on one         | Currents are water: seen once explored (2.8), sailed like any sea                                    |
+| A zone with no 6-cell run of open water gets no current                                           | Short currents would read as noise                                                                   |
+| A stray door is closed with rock rather than by moving the channel or adding a guard              | Changes only the maps that leaked; one door, one guard (8.5)                                         |
+| The first-strait guard keeps its strength; its recorded value drops to the one it was sized by    | Raising the shared guard to the deepest zone's value would triple the first fight on some Large maps |
+| The computer plans nothing special for currents                                                   | It takes them through the path costs                                                                 |

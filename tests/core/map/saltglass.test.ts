@@ -248,6 +248,50 @@ describe("The Saltglass Isles", { timeout: HEAVY_TIMEOUT }, () => {
     expect(Math.abs(days[0]! - days[1]!)).toBeLessThan(0.25);
   });
 
+  it("runs a current clockwise round the islands, clear of every guard and dock", () => {
+    const m = map();
+    const currents = m.currents ?? [];
+    expect(currents).toHaveLength(8);
+    const centre = (m.width - 1) / 2;
+    const guards = m.objects.filter((o) => o.kind === "monster");
+    const docks = startTownsOf(m).map((t) => townDock(m, t.id)!);
+    for (const { cells } of currents) {
+      expect(cells).toHaveLength(12);
+      cells.forEach(([x, y], k) => {
+        expect(isSeaCell(m, x, y), `${x},${y}`).toBe(true);
+        for (const g of guards)
+          expect(
+            Math.max(Math.abs(g.x - x), Math.abs(g.y - y)),
+            `${x},${y} ${g.id}`,
+          ).toBeGreaterThan(1);
+        for (const d of docks)
+          expect(
+            Math.max(Math.abs(d.x - x), Math.abs(d.y - y)),
+            `${x},${y}`,
+          ).toBeGreaterThan(3);
+        const next = cells[k + 1];
+        if (next === undefined) return;
+        // Clockwise on screen: east above the middle, south right of it.
+        const turn =
+          (x - centre) * (next[1] - y) - (y - centre) * (next[0] - x);
+        expect(turn, `${x},${y}`).toBeGreaterThan(0);
+      });
+    }
+    // A ship sails a stretch at half price.
+    const state = cloneState(game());
+    const hero = state.heroes[0]!;
+    const head = currents[0]!.cells[0]!;
+    const tail = currents[0]!.cells[11]!;
+    [hero.x, hero.y] = head;
+    hero.mp = 1500;
+    hero.seaMaxMp = 1500;
+    state.ships = [{ id: "ship-x", x: hero.x, y: hero.y, owner: hero.owner }];
+    const there = findPath(state, hero.id, tail[0], tail[1], {
+      ignoreFog: true,
+    });
+    expect(there?.total).toBe(11 * 50);
+  });
+
   it("keeps three or more landings on every island, and whirlpools a day from every start", () => {
     const m = map();
     const busy = new Set<number>();

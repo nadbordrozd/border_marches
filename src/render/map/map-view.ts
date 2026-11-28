@@ -22,6 +22,8 @@
  * doodad or a cached ground chunk; a change of the explored cells rebuilds
  * (and fades) only the fog chunks round them.
  *
+ * Currents (bead bzc.173, current-art.ts) drift over the water with the
+ * animated terrain, under everything standing on it.
  * Animated terrain (bead bzc.83, terrain-motion.ts): water glints, the
  * pulsing glow of volcanic cracks and the living decorations are overlays
  * drawn after the cached chunks and before the foreground, only for the
@@ -70,6 +72,13 @@ import {
   squashY,
 } from "./terrain-motion";
 import type { GlintSlot, LivingMotion, SparkleSlot } from "./terrain-motion";
+import {
+  CURRENT_LOOK,
+  currentCells,
+  currentMarks,
+  markStrokes,
+} from "./current-art";
+import type { CurrentCell } from "./current-art";
 import { hashUnit } from "./hash";
 import { doodadArt } from "./doodad-art";
 import { doodadSpecs } from "./doodads";
@@ -673,6 +682,8 @@ export function createMapView(
   let objects: readonly MapObject[] = [];
   let heroes: readonly MapHero[] = [];
   let ships: readonly MapShip[] = [];
+  /** The map's current cells (bead bzc.173). */
+  let currents: readonly CurrentCell[] = [];
   let path: readonly PathMarker[] | null = null;
   let flags: readonly MapFlag[] = [];
   let flagsSig = "";
@@ -1670,6 +1681,59 @@ export function createMapView(
     return any;
   };
 
+  /**
+   * The currents' drifting marks at clock `t` (0 = still) on the explored
+   * cells in view (bead bzc.173). Returns whether any is in view.
+   */
+  const drawCurrents = (
+    ctx: Context,
+    t: number,
+    vx0: number,
+    vy0: number,
+    vx1: number,
+    vy1: number,
+  ): boolean => {
+    const shown = currents.filter(
+      (c) =>
+        (c.x + 1) * CELL >= vx0 &&
+        (c.x - 1) * CELL <= vx1 &&
+        (c.y + 1) * CELL >= vy0 &&
+        (c.y - 1) * CELL <= vy1 &&
+        isExplored(c.x, c.y),
+    );
+    if (shown.length === 0) return false;
+    ctx.save();
+    ctx.lineCap = "round";
+    ctx.lineJoin = "round";
+    ctx.lineWidth = CURRENT_LOOK.width;
+    for (const cell of shown)
+      for (const mark of currentMarks(cell, t)) {
+        const { streak, arms } = markStrokes(mark);
+        const trail = new Path2D();
+        trail.moveTo(streak[0], streak[1]);
+        trail.lineTo(streak[2], streak[3]);
+        const chevron = new Path2D();
+        if (arms !== null) {
+          chevron.moveTo(arms[0][0], arms[0][1]);
+          chevron.lineTo(arms[0][2], arms[0][3]);
+          chevron.lineTo(arms[1][2], arms[1][3]);
+        }
+        ctx.globalAlpha = mark.alpha;
+        // A shade a pixel below, so it reads on pale shallows too.
+        ctx.translate(0, 1.5);
+        ctx.strokeStyle = CURRENT_LOOK.shade;
+        ctx.stroke(trail);
+        ctx.stroke(chevron);
+        ctx.translate(0, -1.5);
+        ctx.strokeStyle = CURRENT_LOOK.streakColour;
+        ctx.stroke(trail);
+        ctx.strokeStyle = CURRENT_LOOK.chevron;
+        ctx.stroke(chevron);
+      }
+    ctx.restore();
+    return true;
+  };
+
   /** The animation clock: a frame at MOTION.fps while anything moves. */
   const motionTick = (now: number): void => {
     motionLoopId = 0;
@@ -1766,6 +1830,9 @@ export function createMapView(
     // Animated terrain over the cached ground (bead bzc.83).
     const tm = motionOn ? Math.max(1, performance.now() - motionEpoch) : 0;
     animatedInView = drawTerrainMotion(ctx, anims, tm, vx0, vy0, vx1, vy1);
+    // The currents drift over the water (bead bzc.173).
+    const drifting = drawCurrents(ctx, tm, vx0, vy0, vx1, vy1);
+    animatedInView ||= drifting;
     // Foreground in row, column, layer order.
     // Every visible shadow first, then the sprites (bead bzc.97).
     const chipCell = selected ?? hovered;
@@ -1965,6 +2032,7 @@ export function createMapView(
       map = next;
       objects = next.objects;
       setDecorationLists(mapDecorations(next));
+      currents = currentCells(next.currents);
       explored = null;
       fogChunks.clear();
       fadingFog = null;

@@ -109,6 +109,72 @@ export function isShoreCell(map: GameMap, x: number, y: number): boolean {
   return DIRECTIONS_8.some(([dx, dy]) => isSeaCell(map, x + dx, y + dy));
 }
 
+// ------------------------------------------------------------ currents
+
+const currentCache = new WeakMap<GameMap, ReadonlyMap<number, number>>();
+
+/**
+ * The map's currents (NAVAL 2.4, bead bzc.173) as cell -> the next cell
+ * downstream (each current's last cell has none). Empty on a dry map or a
+ * map without currents (older saves). Cached per map.
+ */
+export function currentNext(map: GameMap): ReadonlyMap<number, number> {
+  let found = currentCache.get(map);
+  if (found === undefined) {
+    const next = new Map<number, number>();
+    if (isNavalMap(map)) {
+      for (const current of map.currents ?? []) {
+        for (let k = 1; k < current.cells.length; k++) {
+          const a = current.cells[k - 1];
+          const b = current.cells[k];
+          if (a === undefined || b === undefined) continue;
+          next.set(a[1] * map.width + a[0], b[1] * map.width + b[0]);
+        }
+      }
+    }
+    found = next;
+    currentCache.set(map, found);
+  }
+  return found;
+}
+
+/**
+ * Whether a step from (fx, fy) to (tx, ty) goes along a current: from one
+ * of its cells to the next in its direction.
+ */
+export function isWithCurrent(
+  map: GameMap,
+  fx: number,
+  fy: number,
+  tx: number,
+  ty: number,
+): boolean {
+  return currentNext(map).get(fy * map.width + fx) === ty * map.width + tx;
+}
+
+/**
+ * The current through (x, y), if any: the way it runs there (the step to
+ * the next cell; on the last cell, the step that brought it) and whether it
+ * ends there.
+ */
+export function currentAt(
+  map: GameMap,
+  x: number,
+  y: number,
+): { dx: number; dy: number; end: boolean } | null {
+  if (!isNavalMap(map)) return null;
+  for (const current of map.currents ?? []) {
+    const k = current.cells.findIndex((c) => c[0] === x && c[1] === y);
+    if (k < 0) continue;
+    const end = k === current.cells.length - 1;
+    const a = current.cells[end ? k - 1 : k];
+    const b = current.cells[end ? k : k + 1];
+    if (a === undefined || b === undefined) return null;
+    return { dx: b[0] - a[0], dy: b[1] - a[1], end };
+  }
+  return null;
+}
+
 // ------------------------------------------------------------ ships
 
 /** The state's ships (none on a dry map or an older save). */

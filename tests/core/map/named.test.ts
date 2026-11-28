@@ -234,10 +234,13 @@ const SNAPSHOT: Record<
     ],
   },
   // Bead bzc.161: the naval showcase, drawn on today's generator with
-  // Water Islands (tests/core/map/saltglass.test.ts).
+  // Water Islands (tests/core/map/saltglass.test.ts). Bead bzc.173 adds
+  // the ring current (eight current edits) and the generator records the
+  // two shared first-strait watches at the value they are sized by (1800,
+  // where two edits had set 3600).
   "saltglass-isles": {
-    base: "32715f64",
-    built: "202e22ae",
+    base: "c57b2130",
+    built: "7a9928e1",
     objects: 465,
     towns: [
       ["town-1", 16, 18, null],

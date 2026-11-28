@@ -42,11 +42,13 @@
  *   Seafaring; with it, the points are converted back and the step costs
  *   the ordinary land cost). Zones of control cover only cells of the
  *   stack's own element. Attacks and pickups reach across the shore both
- *   ways. The search counts sea steps in land-equivalent points (x landMax
- *   / seaMax) and a day-ending landing as the rest of that day, so a mixed
- *   path is ordered by time; findPath then replays it step by step with
- *   the exact conversions for the days and the points left. Dry maps take
- *   none of these branches and plan exactly as before.
+ *   ways. A sail step along a current (NAVAL 2.4, bead bzc.173: from one
+ *   of its cells to the next) costs 50 / 71; every other sail step is
+ *   unchanged. The search counts sea steps in land-equivalent points
+ *   (x landMax / seaMax) and a day-ending landing as the rest of that day,
+ *   so a mixed path is ordered by time; findPath then replays it step by
+ *   step with the exact conversions for the days and the points left. Dry
+ *   maps take none of these branches and plan exactly as before.
  *
  * A* with an admissible octile heuristic; ties break by insertion order, so
  * results are deterministic.
@@ -76,12 +78,15 @@ import {
 } from "../map/types.ts";
 import {
   BOARD_STEP_COST,
+  CURRENT_STEP_COST,
   LILY_ROAD_COST,
   SEA_STEP_COST,
 } from "../../data/naval.ts";
 import {
+  currentNext,
   isAfloat,
   isMoored,
+  isWithCurrent,
   isNavalMap,
   seaMask,
   seaMaxOf,
@@ -628,8 +633,9 @@ export function navalStepKind(
 
 /**
  * The cost of a step of a kind, in the points it is paid in: land points
- * for a walk or a boarding, sea points for sailing; a landing costs the
- * ordinary land cost with Seafaring and -1 ("all that is left") without.
+ * for a walk or a boarding, sea points for sailing (half along a current,
+ * bead bzc.173); a landing costs the ordinary land cost with Seafaring and
+ * -1 ("all that is left") without.
  */
 export function navalStepCost(
   ctx: MoveContext,
@@ -642,7 +648,10 @@ export function navalStepCost(
   const diagonal = fx !== tx && fy !== ty;
   if (kind === "lily") return lilyStepCost(ctx, fx, fy, tx, ty);
   if (kind === "sail") {
-    return diagonal ? diagonalCost(SEA_STEP_COST) : SEA_STEP_COST;
+    const base = isWithCurrent(ctx.map, fx, fy, tx, ty)
+      ? CURRENT_STEP_COST
+      : SEA_STEP_COST;
+    return diagonal ? diagonalCost(base) : base;
   }
   if (kind === "board") {
     return diagonal ? diagonalCost(BOARD_STEP_COST) : BOARD_STEP_COST;
@@ -1273,8 +1282,10 @@ function findNavalPath(
   }
   const ratio = seaToLand(nav);
   const mp0 = nav.afloat ? nav.mp * ratio : nav.mp;
-  // The heuristic at the cheapest step anywhere (a road, or the sea).
-  const hScale = Math.min(1, (SEA_STEP_COST * ratio) / ROAD_MOVE_COST);
+  // The heuristic at the cheapest step anywhere (a road, or the sea; a
+  // current's half step where the map has currents, bead bzc.173).
+  const seaStep = currentNext(map).size > 0 ? CURRENT_STEP_COST : SEA_STEP_COST;
+  const hScale = Math.min(1, (seaStep * ratio) / ROAD_MOVE_COST);
 
   // Search nodes: a cell index, or N + a cell index for the hero on foot
   // on that water cell's lily pads (Lily Road, bead bzc.154), so a sea

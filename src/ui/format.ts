@@ -2,7 +2,9 @@
  * Pure text helpers for the game screens: dates, costs, stack descriptions
  * and hover descriptions of map cells. No DOM here (unit-tested).
  */
-import { isSeaCell } from "../core/game/naval.ts";
+import { currentAt, isSeaCell } from "../core/game/naval.ts";
+import { diagonalCost } from "../core/game/pathfinding.ts";
+import { CURRENT_STEP_COST, SEA_STEP_COST } from "../data/naval.ts";
 import { calendar } from "../core/game/progression.ts";
 import { pickupInfo } from "../core/game/newGame.ts";
 import type { GameState } from "../core/game/types.ts";
@@ -153,6 +155,28 @@ export function monsterSpellLine(
   return `Out of reach of ${spells}: come within ${MONSTER_SPELL_RANGE} cells to cast.`;
 }
 
+/** "north-east": the way a step (dx, dy) runs on screen. */
+export function wayName(dx: number, dy: number): string {
+  const ns = dy < 0 ? "north" : dy > 0 ? "south" : "";
+  const ew = dx > 0 ? "east" : dx < 0 ? "west" : "";
+  return ns !== "" && ew !== "" ? `${ns}-${ew}` : `${ns}${ew}`;
+}
+
+/** The hover text of a current's cell (NAVAL 2.4, bead bzc.173). */
+export function describeCurrent(flow: {
+  dx: number;
+  dy: number;
+  end: boolean;
+}): string {
+  const way = wayName(flow.dx, flow.dy);
+  return [
+    "Current",
+    flow.end ? `Runs ${way} and ends here.` : `Runs ${way}. Ships sail here.`,
+    `A step along it costs ${CURRENT_STEP_COST} (${diagonalCost(CURRENT_STEP_COST)} diagonally), half the usual.`,
+    `Against or across it costs the usual ${SEA_STEP_COST}.`,
+  ].join("\n");
+}
+
 /**
  * What the player sees when hovering a cell: one or two short lines, or
  * null for unexplored cells.
@@ -284,6 +308,9 @@ export function describeCell(
   if (cell.obstacle === "mountain") return "Mountains";
   if (cell.obstacle === "forest")
     return `${TERRAIN_NAMES[cell.terrain]} forest`;
+  // A current (bead bzc.173): which way it runs and what it saves.
+  const flow = cell.terrain === "water" ? currentAt(map, x, y) : null;
+  if (flow !== null && isSeaCell(map, x, y)) return describeCurrent(flow);
   // A naval map's sea (bead bzc.149): ships sail it.
   if (cell.terrain === "water" && isSeaCell(map, x, y))
     return `${cell.deep === true ? "Deep sea" : "Sea"}\nShips sail here.`;

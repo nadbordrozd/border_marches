@@ -11,7 +11,8 @@
  *    cells wide, and a sea guard in it sized by the zone it opens; the
  *    strait into the Hold's waters holds the strongest guard (Krakens
  *    where the ring allows). Each start's first strait holds the same
- *    guard as every other start's.
+ *    guard as every other start's. Rock then seals every other way past a
+ *    strait's guard (gen/sea-straits.ts, bead bzc.173).
  * 3. **Landings**: every land zone with a coast keeps three or more landing
  *    cells (open shore, not an entrance, outside every land guard's zone
  *    of control); shore forest or rock is cleared where it seals no way
@@ -24,6 +25,7 @@
  *    weights with their seeded contents (gen/sea-contents.ts), and a guard
  *    for every object worth 1500 or more: a sea guard on a sea entrance's
  *    approach, a land guard beside a coastal one.
+ * 6. **Currents** on Inland Sea and Islands maps (gen/sea-currents.ts).
  *
  * Every draw comes from the sea's own streams ("sea-*"); Water None never
  * runs any of this.
@@ -40,6 +42,7 @@ import { townDock } from "../../game/naval.ts";
 import type { Rng } from "../../rng.ts";
 import type { GameMap, MapObject } from "../types.ts";
 import { decorationCells } from "../types.ts";
+import type { SeaCurrent } from "../types.ts";
 import { decorationKind } from "../../../data/decorations.ts";
 import type { WaterMode } from "./config.ts";
 import { inMountainBlock } from "./clusters.ts";
@@ -50,6 +53,8 @@ import { commit } from "./objects.ts";
 import { movementCost, reachable } from "./paths.ts";
 import { seaBodies } from "./sea-water.ts";
 import { seaContents } from "./sea-contents.ts";
+import { placeCurrents } from "./sea-currents.ts";
+import { sealStraits } from "./sea-straits.ts";
 import {
   O,
   T,
@@ -105,6 +110,8 @@ export interface SeaReport {
   landings: Record<number, number>;
   /** Each start town's dock cell (-1: landlocked), in player order. */
   docks: number[];
+  /** The currents (bead bzc.173; Inland Sea and Islands). */
+  currents: SeaCurrent[];
   /** Sea and coastal objects placed, by type. */
   placed: Record<string, number>;
   /** Sea guards placed (straits and objects). */
@@ -206,6 +213,15 @@ function bfs(
   }
   return d;
 }
+
+/** The longest way cut to a Shipwright's shore (bead bzc.173). */
+const CARVE_STEPS = 12;
+
+/** No current within this of a start's dock (Chebyshev). */
+const DOCK_CLEAR = 3;
+
+/** A strait guard's least fight value per value guarded (bead bzc.173). */
+const GUARD_FLOOR = 0.45;
 
 /** Landing cells set aside per coast before the land objects. */
 const SET_ASIDE = 5;
@@ -392,6 +408,7 @@ export function placeSea(st: GenState): SeaReport {
     straits: [],
     landings: {},
     docks: [],
+    currents: [],
     placed: {},
     seaGuards: 0,
     unplaced: 0,
@@ -765,6 +782,18 @@ export function placeSea(st: GenState): SeaReport {
       width: 1,
     });
   }
+  // No way past a strait's guard but between its two sea zones (bead
+  // bzc.173): rock closes a channel that also opens on a third.
+  if (sc.sealStraits) {
+    sealStraits({
+      st,
+      zoneOf,
+      water: (i) => inSea[i] === 1 && st.terrain[i] === T.water,
+      channel,
+      reef,
+      straits: pending,
+    });
+  }
   // Water cut off by a reef from its sea is no sea of it.
   const live = components(g, (i) => isSea(i), 4);
   live.cells.forEach((cells) => {
@@ -878,7 +907,13 @@ export function placeSea(st: GenState): SeaReport {
     }
     if (best >= 0) firstOf.add(best);
   });
-  let first: GuardStack | undefined;
+  let first: { stack: GuardStack; value: number } | undefined;
+  /** At least GUARD_FLOOR of the value guarded (bead bzc.173). */
+  const atLeast = (s: GuardStack, value: number): GuardStack => {
+    const each = CREATURES[s.creature as keyof typeof CREATURES].fightValue;
+    const count = Math.max(s.count, Math.ceil((value * GUARD_FLOOR) / each));
+    return { creature: s.creature, count, fv: count * each };
+  };
   pending.forEach((p, k) => {
     const za = zones[p.a];
     const zb = zones[p.b];
@@ -898,11 +933,16 @@ export function placeSea(st: GenState): SeaReport {
         hold && ring >= 3 ? "kraken" : undefined,
       );
     let s: GuardStack;
+    // The value the guard is priced for: a start's first straits share one
+    // guard, and so the value it was sized by (bead bzc.173: the shared
+    // stack of a first fight no longer claims a deeper zone's value).
+    let priced = value;
     if (firstOf.has(k) && !hold) {
-      first ??= sized();
-      s = first;
-    } else s = sized();
-    const guard = placeGuard(p.cell, s, value, [], {
+      first ??= { stack: atLeast(sized(), value), value };
+      s = first.stack;
+      priced = first.value;
+    } else s = atLeast(sized(), value);
+    const guard = placeGuard(p.cell, s, priced, [], {
       strait: true,
       ...(hold ? { holdStrait: true } : {}),
     });
@@ -1075,6 +1115,11 @@ export function placeSea(st: GenState): SeaReport {
    * stand on a road or beside a kept landing, never on one.
    */
   let loose = false;
+  /**
+   * The Shipwright's last try (bead bzc.173): it may also stand a little
+   * nearer a town than other buildings.
+   */
+  let forced = false;
   const landFree = (i: number): boolean =>
     st.terrain[i] !== T.water &&
     isWalkable(st, i) &&
@@ -1082,7 +1127,7 @@ export function placeSea(st: GenState): SeaReport {
     (corridor[i] ?? 0) === 0 &&
     (loose ? st.landing?.[i] !== 1 : keepLanding[i] !== 1) &&
     (loose || st.road[i] !== 1) &&
-    !nearTown(i);
+    (forced ? st.towns.every((t) => g.cheb(t.cell, i) > 2) : !nearTown(i));
   /** Blocking `foot` keeps the sea (or land) round it in one piece. */
   const waysRound = (
     foot: readonly number[],
@@ -1225,11 +1270,11 @@ export function placeSea(st: GenState): SeaReport {
       loose &&
       st.terrain[c] !== T.water &&
       st.obstacle[c] !== O.none &&
-      (st.spine[c] ?? 0) === 0 &&
+      (forced || (st.spine[c] ?? 0) === 0) &&
       (corridor[c] ?? 0) === 0 &&
       (st.occupied[c] ?? 0) === 0 &&
       reef[c] !== 1 &&
-      !nearTown(c);
+      (forced || !nearTown(c));
     for (const e of rng.shuffle(cells)) {
       if (!landFree(e) || (!loose && crowd[e] === 1) || !fit(e)) continue;
       const foot = footOf(row, e);
@@ -1364,7 +1409,11 @@ export function placeSea(st: GenState): SeaReport {
 
   // 5. Access (NAVAL 8.4). Shipwrights, with the dock in front.
   const arng = stageRng(st, "sea-access");
-  const shipwright = (z: number, fit: (e: number) => boolean): void => {
+  const shipwright = (
+    z: number,
+    fit: (e: number) => boolean,
+    last = false,
+  ): void => {
     const where = (e: number): boolean =>
       fit(e) &&
       g
@@ -1381,6 +1430,7 @@ export function placeSea(st: GenState): SeaReport {
       loose = false;
       if (obj !== undefined) report.unplaced--;
     }
+    if (obj === undefined && last) obj = carveShipwright(z, where);
     if (obj === undefined) return;
     const e = g.idx(obj.x, obj.y);
     // In front of its door, else beside the building.
@@ -1398,6 +1448,103 @@ export function placeSea(st: GenState): SeaReport {
     reserved[dock] = 1;
     for (const j of g.around(dock, N8)) if (isSea(j)) reserved[j] = 1;
   };
+  /**
+   * A coast that is all range (bead bzc.173): cut a short way to the shore
+   * from open ground, never joining two pieces of it, and stand the
+   * Shipwright at its end (the larger pieces first).
+   */
+  function carveShipwright(
+    z: number,
+    where: (e: number) => boolean,
+  ): MapObject | undefined {
+    const parts = components(g, (i) => isWalkable(st, i) && zoc[i] !== 1, 8);
+    const pieces = parts.cells
+      .map((cells, k) => ({ cells, k }))
+      .filter((p) => (reach[p.cells[0] ?? 0] ?? 0) === 1)
+      .sort((a, b) => b.cells.length - a.cells.length || a.k - b.k);
+    const missed = report.unplaced;
+    loose = true;
+    forced = true;
+    let obj: MapObject | undefined;
+    for (const piece of pieces) {
+      obj = carveFrom(piece.cells, piece.k, parts.label, z, where);
+      if (obj !== undefined) break;
+    }
+    loose = false;
+    forced = false;
+    report.unplaced = obj === undefined ? missed : missed - 2;
+    return obj;
+  }
+  function carveFrom(
+    from: readonly number[],
+    piece: number,
+    label: Int32Array,
+    z: number,
+    where: (e: number) => boolean,
+  ): MapObject | undefined {
+    const cuttable = (i: number): boolean =>
+      st.terrain[i] !== T.water &&
+      st.obstacle[i] !== O.none &&
+      reef[i] !== 1 &&
+      (corridor[i] ?? 0) === 0 &&
+      (st.occupied[i] ?? 0) === 0 &&
+      g.around(i, N8).every((j) => {
+        const l = label[j] ?? -1;
+        return l < 0 || l === piece || zoc[j] === 1;
+      });
+    const prev = new Map<number, number>();
+    let frontier = [...from];
+    for (const i of frontier) prev.set(i, -1);
+    const ends: number[] = [];
+    for (let d = 0; d <= CARVE_STEPS; d++) {
+      for (const i of frontier) {
+        if (g.around(i, N8).some((j) => (zoneOf[j] ?? -1) === z)) ends.push(i);
+      }
+      const next: number[] = [];
+      for (const i of frontier) {
+        for (const j of g.around(i, N4)) {
+          if (prev.has(j) || !cuttable(j)) continue;
+          prev.set(j, i);
+          next.push(j);
+        }
+      }
+      frontier = next;
+    }
+    for (const end of ends) {
+      const way: number[] = [];
+      for (let k = end; k >= 0 && (label[k] ?? -1) !== piece;) {
+        way.push(k);
+        k = prev.get(k) ?? -1;
+      }
+      const before = way.map((k) => [st.obstacle[k] ?? 0, reach[k] ?? 0]);
+      for (const k of way) {
+        st.obstacle[k] = O.none;
+        reach[k] = 1;
+      }
+      const obj = place(
+        arng,
+        "shipwright",
+        z,
+        {},
+        (e) => e === end && where(e),
+      );
+      if (obj !== undefined) {
+        for (const k of way) st.keepOpen[k] = 1;
+        // Rock left without its 2x2 block turns to wood (bead xaj.20).
+        for (let i = 0; i < g.n; i++) {
+          if (st.obstacle[i] === O.mountain && g.cheb(i, end) <= CARVE_STEPS) {
+            if (!inMountainBlock(st, i)) st.obstacle[i] = O.forest;
+          }
+        }
+        return obj;
+      }
+      way.forEach((k, n) => {
+        st.obstacle[k] = before[n]?.[0] ?? O.none;
+        reach[k] = before[n]?.[1] ?? 0;
+      });
+    }
+    return undefined;
+  }
   const inZoneRole =
     (roles: readonly string[]) =>
     (e: number): boolean =>
@@ -1410,11 +1557,18 @@ export function placeSea(st: GenState): SeaReport {
       const z = zones.find((s) => s.body === b);
       if (z === undefined) return;
       const before = report.placed["shipwright"] ?? 0;
+      const placed = (): boolean => (report.placed["shipwright"] ?? 0) > before;
       for (const roles of [["middle"], ["town", "hold"], ["start"]]) {
         shipwright(z.id, inZoneRole(roles));
-        if ((report.placed["shipwright"] ?? 0) > before) break;
+        if (placed()) return;
         report.unplaced--;
       }
+      const missed = report.unplaced;
+      for (const s of zones.filter((x) => x.body === b)) {
+        shipwright(s.id, () => true, true);
+        if (placed()) break;
+      }
+      report.unplaced = placed() ? missed - 3 : missed;
     });
   } else if (mode === "inland") {
     starts.forEach((t, k) => {
@@ -1628,7 +1782,36 @@ export function placeSea(st: GenState): SeaReport {
     }
   }
 
-  // 8. The report.
+  // 8. Currents (NAVAL 2.4 and 8.6, bead bzc.173), on open water away from
+  // objects, guards, channels and docks.
+  if (mode !== "coast" && sc.placeCurrents) {
+    const watched = new Uint8Array(g.n);
+    for (const o of st.objects) {
+      if (o.kind !== "monster") continue;
+      const c = g.idx(o.x, o.y);
+      if (!isSea(c)) continue;
+      watched[c] = 1;
+      for (const j of g.around(c, N8)) watched[j] = 1;
+    }
+    const docks = report.docks.filter((d) => d >= 0);
+    const cellsOf: number[][] = zones.map(() => []);
+    for (let i = 0; i < g.n; i++)
+      if (isSea(i)) cellsOf[zoneOf[i] ?? 0]?.push(i);
+    report.currents = placeCurrents(stageRng(st, "sea-currents"), {
+      g,
+      zones: cellsOf,
+      open: (i) =>
+        seaFree(i) &&
+        watched[i] !== 1 &&
+        st.objBlocked[i] !== 1 &&
+        docks.every((d) => g.cheb(d, i) > DOCK_CLEAR),
+      water: isSea,
+      perZone: mc.currents,
+      length: sc.currentLength,
+    });
+  }
+
+  // 9. The report.
   let wet = 0;
   for (let i = 0; i < g.n; i++) {
     if (st.terrain[i] === T.water) wet++;

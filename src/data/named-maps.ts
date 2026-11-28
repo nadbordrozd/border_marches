@@ -60,7 +60,12 @@ export type MapEdit =
       obstacle?: Obstacle;
       deep?: boolean;
       note: string;
-    };
+    }
+  /**
+   * A current (NAVAL 2.4, bead bzc.173) over open water, from the first
+   * cell to the last, each next to the one before (naval maps).
+   */
+  | { op: "current"; cells: readonly XY[]; note: string };
 
 /** A landscape a named map can ask the generator for (bead bzc.89). */
 export type NamedLandscape =
@@ -131,6 +136,12 @@ export interface NamedMapGen {
    * a type out, for the edits to place by hand), `current` maps with water.
    */
   seaWeights?: Readonly<Record<string, number>>;
+  /**
+   * Bead bzc.173: the edits set this sea's straits and currents by hand, so
+   * the generator neither seals straits nor places currents (`current` maps
+   * with water).
+   */
+  seaByHand?: boolean;
 }
 
 export interface NamedMapDef {
@@ -1995,7 +2006,7 @@ const SALTGLASS_ISLES: NamedMapDef = {
   id: "saltglass-isles",
   name: "The Saltglass Isles",
   intro:
-    "A bright sea strewn with sea glass, and eight islands round a ninth. The Realm wakes in the north-west and the Candy Kingdom in the south-east, each with a harbour and a boat at the dock. Round them lie a pirate island, a reef island where sirens sing, a jungle, a lighthouse town with a shipwright, a snowy islet with walruses and a swamp with a ferry of its own. Three wrecks rot in the south-western graveyard. In the middle sits the Warlord's Hold, reached by ship only past a Kraken, or on lily pads from the swamp. Victory: be the last lord standing.",
+    "A bright sea strewn with sea glass, and eight islands round a ninth. The Realm wakes in the north-west and the Candy Kingdom in the south-east, each with a harbour and a boat at the dock. Round them lie a pirate island, a reef island where sirens sing, a jungle, a lighthouse town with a shipwright, a snowy islet with walruses and a swamp with a ferry of its own. A current runs clockwise round the islands, and three wrecks rot in the south-western graveyard. In the middle sits the Warlord's Hold, reached by ship only past a Kraken, or on lily pads from the swamp. Victory: be the last lord standing.",
   size: "M",
   players: 2,
   seed: 3174,
@@ -2008,6 +2019,8 @@ const SALTGLASS_ISLES: NamedMapDef = {
     landscapes: { winter: 1, swamp: 1 },
     startTerrains: ["grass", "frosting"],
     middleTerrains: ["jungle", "grass", "steppe", "badlands", "wasteland"],
+    // The edits close the straits by hand and lay the ring's currents.
+    seaByHand: true,
     seaWeights: {
       "pirate-cove": 0,
       "fishing-village": 0,
@@ -2656,21 +2669,151 @@ const SALTGLASS_ISLES: NamedMapDef = {
       data: { resource: "gold", amount: 800, value: 800 },
       note: "A pile of 800 gold by the Candy Kingdom's start.",
     },
-    // Two generated strait guards (10 sirens, 1650) stood before 4000 of
-    // value, below the named maps' guard proportion.
+    // The ring current (bead bzc.173): eight stretches clockwise along the
+    // outer waters, round all the islands.
     {
-      op: "set",
-      id: "monster-74",
-      at: [37, 68],
-      data: { value: 3600 },
-      note: "The southern strait's watch in proportion.",
+      op: "current",
+      cells: [
+        [8, 0],
+        [9, 0],
+        [10, 0],
+        [11, 0],
+        [12, 0],
+        [13, 0],
+        [14, 0],
+        [15, 0],
+        [16, 0],
+        [17, 0],
+        [18, 0],
+        [19, 0],
+      ],
+      note: "The ring current along the north-western waters, eastward.",
     },
     {
-      op: "set",
-      id: "monster-75",
-      at: [1, 35],
-      data: { value: 3600 },
-      note: "The western strait's watch in proportion.",
+      op: "current",
+      cells: [
+        [49, 2],
+        [50, 2],
+        [51, 2],
+        [52, 2],
+        [53, 2],
+        [54, 2],
+        [55, 2],
+        [56, 2],
+        [57, 2],
+        [58, 2],
+        [59, 2],
+        [60, 2],
+      ],
+      note: "And on along the north-eastern waters.",
+    },
+    {
+      op: "current",
+      cells: [
+        [70, 6],
+        [70, 7],
+        [70, 8],
+        [70, 9],
+        [70, 10],
+        [70, 11],
+        [70, 12],
+        [70, 13],
+        [70, 14],
+        [70, 15],
+        [70, 16],
+        [70, 17],
+      ],
+      note: "Down the eastern edge, southward, past the snowy islet.",
+    },
+    {
+      op: "current",
+      cells: [
+        [70, 33],
+        [70, 34],
+        [70, 35],
+        [70, 36],
+        [70, 37],
+        [70, 38],
+        [70, 39],
+        [70, 40],
+        [70, 41],
+        [70, 42],
+        [70, 43],
+        [70, 44],
+      ],
+      note: "And on south past the lighthouse island.",
+    },
+    {
+      op: "current",
+      cells: [
+        [63, 71],
+        [62, 71],
+        [61, 71],
+        [60, 71],
+        [59, 71],
+        [58, 71],
+        [57, 71],
+        [56, 71],
+        [55, 71],
+        [54, 71],
+        [53, 71],
+        [52, 71],
+      ],
+      note: "Back westward along the south-eastern edge.",
+    },
+    {
+      op: "current",
+      cells: [
+        [19, 71],
+        [18, 71],
+        [17, 71],
+        [16, 71],
+        [15, 71],
+        [14, 71],
+        [13, 71],
+        [12, 71],
+        [11, 71],
+        [10, 71],
+        [9, 71],
+        [8, 71],
+      ],
+      note: "And on through the south-western waters.",
+    },
+    {
+      op: "current",
+      cells: [
+        [1, 65],
+        [1, 64],
+        [1, 63],
+        [1, 62],
+        [1, 61],
+        [1, 60],
+        [1, 59],
+        [1, 58],
+        [1, 57],
+        [1, 56],
+        [1, 55],
+        [1, 54],
+      ],
+      note: "North again up the western edge, past the swamp island.",
+    },
+    {
+      op: "current",
+      cells: [
+        [0, 19],
+        [0, 18],
+        [0, 17],
+        [0, 16],
+        [0, 15],
+        [0, 14],
+        [0, 13],
+        [0, 12],
+        [0, 11],
+        [0, 10],
+        [0, 9],
+        [0, 8],
+      ],
+      note: "And on north past the Realm's western shore, closing the ring.",
     },
   ],
 };

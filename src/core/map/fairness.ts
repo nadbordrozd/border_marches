@@ -8,7 +8,8 @@
  * (a guard is a fight, not a wall), but "free" counts only what is reachable
  * without stepping into any guard's zone of control.
  */
-import { isNavalMap, seaMask } from "../game/naval.ts";
+import { isNavalMap, isWithCurrent, seaMask } from "../game/naval.ts";
+import { CURRENT_STEP_COST, SEA_STEP_COST } from "../../data/naval.ts";
 import { DEFAULT_GEN_CONFIG } from "./gen/config.ts";
 import type { GameMap, MapObject, ResourceId } from "./types.ts";
 import { DIRECTIONS_8, cellAt, inBounds, isPassable } from "./types.ts";
@@ -69,7 +70,8 @@ export interface TravelOptions {
   gatesOpen?: boolean;
   /**
    * Sail the seas of a naval map too (bead bzc.155): a sea cell costs 100
-   * a step (141 diagonally), boarding and landing nothing extra.
+   * a step (141 diagonally; 50 and 71 along a current, bead bzc.173),
+   * boarding and landing nothing extra.
    */
   sail?: boolean;
 }
@@ -161,7 +163,9 @@ export function travelCosts(
       if (a === undefined || b === undefined) continue;
       const base =
         sea?.[ny * w + nx] === 1
-          ? 100
+          ? isWithCurrent(map, x, y, nx, ny)
+            ? CURRENT_STEP_COST
+            : SEA_STEP_COST
           : a.road && b.road
             ? road
             : (cost[b.terrain] ?? 100);

@@ -31,6 +31,8 @@ import { newGame } from "../../../src/core/game/newGame.ts";
 import { HARBOUR_SHIPYARD, NAVAL_ARTIFACTS } from "../../../src/data/naval.ts";
 import { SEA_GUARD_IDS, SEA_HOMES } from "../../../src/data/sea.ts";
 import { SEA_OBJECT_TYPE_IDS } from "../../../src/data/sea-objects.ts";
+import { getCreature, isCreatureId } from "../../../src/data/creatures.ts";
+import { strayDoors } from "./strait-doors.ts";
 
 const cache = new Map<string, { map: GameMap; info: GenerateInfo }>();
 function gen(
@@ -340,6 +342,134 @@ describe("naval maps (NAVAL 8)", { timeout: HEAVY_TIMEOUT }, () => {
     expect(homed / all).toBeGreaterThan(0.6);
   });
 });
+
+describe(
+  "currents and the generator follow-ups (bead bzc.173)",
+  { timeout: HEAVY_TIMEOUT },
+  () => {
+    it("lets a ship from one sea zone to another only past the guard of their strait", () => {
+      // M Islands 12, 14 and 16 and L Islands 4 and 5 had a stray door
+      // before the bead; 3174 is the Saltglass Isles' seed.
+      const cases: ReadonlyArray<[WaterMode, MapSize, readonly number[]]> = [
+        ["islands", "M", [1, 2, 3, 5, 12, 14, 16, 3174]],
+        ["inland", "M", [1, 2, 3]],
+        ["islands", "L", [4, 5]],
+        ["inland", "L", [1, 5]],
+      ];
+      let straits = 0;
+      const low: string[] = [];
+      for (const [water, size, seeds] of cases) {
+        for (const seed of seeds) {
+          const label = `${water} ${size} ${seed}`;
+          const { map, info } = gen(seed, size, water);
+          expect(validateMap(map), label).toEqual([]);
+          expect(info.sea, label).toBeDefined();
+          if (info.sea === undefined) continue;
+          straits += info.sea.straits.length;
+          expect(strayDoors(map, info.sea), label).toEqual([]);
+          // Every strait guard is in proportion to what it is priced for.
+          for (const s of info.sea.straits) {
+            const g = map.objects.find((o) => o.id === s.guard);
+            const creature = String(g?.data["creature"]);
+            if (g === undefined || !isCreatureId(creature)) continue;
+            const ratio =
+              (Number(g.data["count"]) * getCreature(creature).fightValue) /
+              Number(g.data["value"]);
+            if (ratio < 0.45) low.push(`${label} ${g.id} ${ratio.toFixed(2)}`);
+          }
+        }
+      }
+      expect(straits).toBeGreaterThan(80);
+      expect(low).toEqual([]);
+    });
+
+    it("gives every Coast sea its Shipwright", () => {
+      // Seeds 5, 13, 51, 53 and 78 (M) and 15 (L) had a coast without one.
+      const cases: ReadonlyArray<[MapSize, readonly number[]]> = [
+        ["M", [1, 2, 5, 13, 51, 53, 78]],
+        ["L", [15]],
+        ["S", [1, 2, 3, 4]],
+      ];
+      for (const [size, seeds] of cases) {
+        for (const seed of seeds) {
+          const { map, info } = gen(seed, size, "coast");
+          const label = `coast ${size} ${seed}`;
+          expect(validateMap(map), label).toEqual([]);
+          expect(
+            map.objects.filter((o) => typeOf(o) === "shipwright").length,
+            label,
+          ).toBeGreaterThanOrEqual(info.sea?.bodies ?? 0);
+          expect(map.currents, label).toBeUndefined();
+        }
+      }
+    });
+
+    it("keeps an Inland Sea to its share when a start lies far out", () => {
+      for (const seed of [2, 14]) {
+        const sea = gen(seed, "L", "inland").info.sea;
+        expect(sea?.share, `seed ${seed}`).toBeLessThanOrEqual(0.355);
+        expect(sea?.share, `seed ${seed}`).toBeGreaterThan(0.25);
+      }
+    });
+
+    it("lays one or two straight currents of 6-12 cells in the sea zones of Inland Sea and Islands maps", () => {
+      for (const water of ["inland", "islands"] as const) {
+        for (const size of ["M", "L"] as const) {
+          for (const seed of [1, 2]) {
+            const label = `${water} ${size} ${seed}`;
+            const { map, info } = gen(seed, size, water);
+            const currents = map.currents ?? [];
+            const zoneOf = info.sea?.seaZoneOf;
+            expect(currents.length, label).toBeGreaterThan(0);
+            if (zoneOf === undefined) continue;
+            const perZone = new Map<number, number>();
+            // Sea guards: their zones cover the sea (a land guard's does not).
+            const guards = map.objects.filter(
+              (o) => o.kind === "monster" && isSeaCell(map, o.x, o.y),
+            );
+            const docks = startTowns(map).map((t) => townDock(map, t.id));
+            for (const { cells } of currents) {
+              expect(cells.length, label).toBeGreaterThanOrEqual(6);
+              expect(cells.length, label).toBeLessThanOrEqual(12);
+              const zones = new Set(
+                cells.map(([x, y]) => zoneOf[y * map.width + x] ?? -1),
+              );
+              expect(zones.size, label).toBe(1);
+              const z = [...zones][0] ?? -1;
+              expect(z, label).toBeGreaterThanOrEqual(0);
+              perZone.set(z, (perZone.get(z) ?? 0) + 1);
+              // Straight: no cell strays from the line of its ends.
+              const [ax, ay] = cells[0] ?? [0, 0];
+              const [bx, by] = cells[cells.length - 1] ?? [0, 0];
+              const len = Math.hypot(bx - ax, by - ay);
+              for (const [x, y] of cells) {
+                const off = Math.abs(
+                  (bx - ax) * (y - ay) - (by - ay) * (x - ax),
+                );
+                expect(off / len, label).toBeLessThan(1.01);
+                expect(isSeaCell(map, x, y), label).toBe(true);
+                for (const g of guards)
+                  expect(
+                    Math.max(Math.abs(g.x - x), Math.abs(g.y - y)),
+                    `${label} ${g.id}`,
+                  ).toBeGreaterThan(1);
+                for (const d of docks)
+                  if (d !== null)
+                    expect(
+                      Math.max(Math.abs(d.x - x), Math.abs(d.y - y)),
+                      label,
+                    ).toBeGreaterThan(1);
+              }
+            }
+            for (const n of perZone.values())
+              expect(n, label).toBeLessThanOrEqual(2);
+          }
+        }
+      }
+      expect(gen(1, "M").map.currents).toBeUndefined();
+    });
+  },
+);
 
 describe("naval fairness (NAVAL 8.4)", { timeout: HEAVY_TIMEOUT }, () => {
   it("measures days to open sea and the first strait on naval maps only", () => {

@@ -70,6 +70,13 @@ function edgeDistance(st: GenState, i: number): number {
  */
 const CORE = { start: 6.5, hold: 5, middle: 3.5, town: 4.5 } as const;
 
+/**
+ * An Inland Sea over its share less this is narrowed where it runs out
+ * beyond this radius (a fraction of the map's side).
+ */
+const INLAND_SLACK = 0.005;
+const INLAND_MIDDLE = 0.2;
+
 /** Pick the threshold whose share of water is nearest `target`. */
 function searchShare(
   n: number,
@@ -194,7 +201,11 @@ function carveInland(st: GenState): void {
   }
   // The Hold's island: its zone ringed by a channel 3-4 cells wide.
   const ring = Math.min(4, Math.max(2.5, (most[hold] ?? 0) - CORE.hold));
-  const wetAt = (r: number): Uint8Array => {
+  /**
+   * The sea out to radius `r`; beyond `inner`, at most `deep` cells from a
+   * zone border.
+   */
+  const wetAt = (r: number, inner = Infinity, deep = Infinity): Uint8Array => {
     const wet = new Uint8Array(g.n);
     for (let i = 0; i < g.n; i++) {
       const z = st.zone[i] ?? 0;
@@ -203,12 +214,23 @@ function carveInland(st: GenState): void {
         continue;
       }
       if ((radius[i] ?? 0) >= r) continue;
-      if ((depth[i] ?? 0) > (most[z] ?? 0) - (core[z] ?? 0)) continue;
+      const limit = (most[z] ?? 0) - (core[z] ?? 0);
+      const far = (radius[i] ?? 0) >= inner ? deep : Infinity;
+      if ((depth[i] ?? 0) > Math.min(limit, far)) continue;
       wet[i] = 1;
     }
     return wet;
   };
-  const wet = searchShare(g.n, target, wetAt, reach, g.w * 0.48);
+  let wet = searchShare(g.n, target, wetAt, reach, g.w * 0.48);
+  // A start far from the centre makes the sea reach out to it, past the
+  // share of NAVAL 8.1 (bead bzc.173). Then the sea keeps its middle and
+  // runs out along the zone borders only, as thin as the share asks.
+  const share = (cells: Uint8Array): number =>
+    cells.reduce((n, v) => n + v, 0) / g.n;
+  const most8 = sc.share[1] - INLAND_SLACK;
+  for (let deep = 9; share(wet) > most8 && deep >= 1; deep -= 0.5) {
+    wet = wetAt(reach, g.w * INLAND_MIDDLE, deep);
+  }
   for (let i = 0; i < g.n; i++) if (wet[i] === 1) st.terrain[i] = T.water;
 }
 

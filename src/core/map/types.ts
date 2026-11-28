@@ -187,6 +187,16 @@ export interface MapDecoration {
   variant: number;
 }
 
+/**
+ * A current (NAVAL 2.4, bead bzc.173): a line of sea cells with a
+ * direction, from the first cell to the last. Each cell is next to the one
+ * before it (straight or diagonal). A ship's step from a cell of a current
+ * to the next one costs half; every other step is unchanged.
+ */
+export interface SeaCurrent {
+  cells: Array<[number, number]>;
+}
+
 export interface GameMap {
   width: number;
   height: number;
@@ -207,6 +217,8 @@ export interface GameMap {
    * and every rule is exactly as before.
    */
   naval?: boolean;
+  /** Currents (bead bzc.173), on naval maps only; absent: none. */
+  currents?: SeaCurrent[];
 }
 
 /** A cell with default values: `{ terrain, obstacle: "none", road: false }`. */
@@ -433,7 +445,50 @@ export function validateMap(map: GameMap): string[] {
       taken.set(i, obj.id);
     }
   }
+  problems.push(...currentProblems(map, taken));
   problems.push(...decorationProblems(map, taken));
+  return problems;
+}
+
+/**
+ * Currents: naval maps only, two cells or more, open water free of
+ * objects' footprints (a boat may lie on one), each cell next to the one
+ * before it, no cell in two places.
+ */
+function currentProblems(
+  map: GameMap,
+  taken: ReadonlyMap<number, string>,
+): string[] {
+  const problems: string[] = [];
+  if (map.currents === undefined) return problems;
+  if (map.naval !== true) problems.push("currents on a dry map");
+  const used = new Set<number>();
+  map.currents.forEach((current, k) => {
+    const at = `current ${k}`;
+    if (current.cells.length < 2) problems.push(`${at}: under two cells`);
+    current.cells.forEach(([x, y], n) => {
+      const cell = cellAt(map, x, y);
+      if (cell === undefined || cell.terrain !== "water") {
+        problems.push(`${at}: (${x},${y}) is not water`);
+        return;
+      }
+      const i = cellIndex(map, x, y);
+      if (used.has(i)) problems.push(`${at}: (${x},${y}) used twice`);
+      used.add(i);
+      const other = taken.get(i);
+      if (
+        other !== undefined &&
+        map.objects.find((o) => o.id === other)?.kind !== "boat"
+      )
+        problems.push(`${at}: (${x},${y}) is taken by ${other}`);
+      const prev = current.cells[n - 1];
+      if (
+        prev !== undefined &&
+        Math.max(Math.abs(prev[0] - x), Math.abs(prev[1] - y)) !== 1
+      )
+        problems.push(`${at}: (${x},${y}) does not follow (${prev.join(",")})`);
+    });
+  });
   return problems;
 }
 

@@ -10,6 +10,12 @@ export const SEA_MOVE_BASE = 1500;
 export const SEA_MOVE_MAX = 3000;
 /** A straight step at sea; a diagonal costs diagonalCost(100) = 141. */
 export const SEA_STEP_COST = 100;
+/**
+ * A straight step along a current, from one of its cells to the next in its
+ * direction (NAVAL 2.4, bead bzc.173); diagonally diagonalCost(50) = 71.
+ * Against or across a current a step costs SEA_STEP_COST.
+ */
+export const CURRENT_STEP_COST = 50;
 /** A boarding step from a shore cell, in land points (NAVAL 2.3). */
 export const BOARD_STEP_COST = 100;
 

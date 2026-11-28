@@ -200,17 +200,21 @@ export function namedConfig(def: NamedMapDef): ConfigOverrides {
     // Bead bzc.161: the showcase of the seas sets its starts' and middle
     // zones' grounds and leaves some sea objects to its edits.
     const ground = DEFAULT_GEN_CONFIG.terrain;
-    return {
+    const sea = {
       ...(gen.seaWeights !== undefined
         ? {
-            sea: {
-              weights: {
-                ...DEFAULT_GEN_CONFIG.sea.weights,
-                ...gen.seaWeights,
-              },
+            weights: {
+              ...DEFAULT_GEN_CONFIG.sea.weights,
+              ...gen.seaWeights,
             },
           }
         : {}),
+      ...(gen.seaByHand === true
+        ? { sealStraits: false, placeCurrents: false }
+        : {}),
+    };
+    return {
+      ...(Object.keys(sea).length > 0 ? { sea } : {}),
       ...(towns !== undefined ? { neutralTowns: everySize(towns) } : {}),
       ...(middle !== undefined
         ? {
@@ -325,6 +329,8 @@ export function mapFingerprint(map: GameMap): string {
     feed(`|${o.id}:${o.kind}@${o.x},${o.y}:${JSON.stringify(o.blocked)}`);
     feed(JSON.stringify(o.data));
   }
+  // Currents (bead bzc.173): only maps that have them feed anything.
+  for (const c of map.currents ?? []) feed(`~${JSON.stringify(c.cells)}`);
   // Decorations (bead bzc.72): absent on a base, so its hash is unchanged.
   for (const d of map.decorations ?? [])
     feed(`|${d.id}@${d.x},${d.y}:${d.variant}`);
@@ -520,6 +526,32 @@ function applyEdit(map: GameMap, edit: MapEdit, k: number): void {
         if (water && edit.deep === true) next.deep = true;
         map.cells[i] = next;
       }
+      return;
+    }
+    case "current": {
+      if (map.naval !== true) fail("only on a naval map");
+      const taken = occupied();
+      const used = new Set(
+        (map.currents ?? []).flatMap((c) =>
+          c.cells.map(([x, y]) => cellIndex(map, x, y)),
+        ),
+      );
+      edit.cells.forEach(([x, y], n) => {
+        const i = cellIndex(map, x, y);
+        if (!isWater(x, y) || taken.has(i) || used.has(i))
+          fail(`(${x},${y}) is not open water free of currents`);
+        used.add(i);
+        const prev = edit.cells[n - 1];
+        if (
+          prev !== undefined &&
+          Math.max(Math.abs(prev[0] - x), Math.abs(prev[1] - y)) !== 1
+        )
+          fail(`(${x},${y}) does not follow (${prev.join(",")})`);
+      });
+      map.currents = [
+        ...(map.currents ?? []),
+        { cells: edit.cells.map(([x, y]): [number, number] => [x, y]) },
+      ];
       return;
     }
   }

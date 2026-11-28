@@ -71,6 +71,11 @@ export interface SeaModeConfig {
   whirlpools: Record<MapSize, readonly [number, number]>;
   /** Ferry Landing pairs per size (inclusive range). */
   ferries: Record<MapSize, readonly [number, number]>;
+  /**
+   * Currents per sea zone (inclusive range; NAVAL 2.4 and 8.6, bead
+   * bzc.173). A zone with no room for one gets fewer.
+   */
+  currents: readonly [number, number];
 }
 
 export interface SeaConfig {
@@ -90,6 +95,15 @@ export interface SeaConfig {
   landingCells: number;
   /** Width (cells) of a strait's channel (inclusive range). */
   straitWidth: readonly [number, number];
+  /** Cells of a current (inclusive range; bead bzc.173). */
+  currentLength: readonly [number, number];
+  /**
+   * Seal every way past a strait's guard to a third sea zone, and place the
+   * currents (bead bzc.173). Only a named map whose edits set its sea by
+   * hand turns them off (named.ts).
+   */
+  sealStraits: boolean;
+  placeCurrents: boolean;
   /**
    * The generator's price of a landing in its movement costs (a landing
    * without Seafaring ends the day: about half a day on average).
@@ -844,22 +858,28 @@ export const DEFAULT_GEN_CONFIG: GenConfig = {
       seaZones: everySize([1, 1] as const),
       whirlpools: everySize([0, 0] as const),
       ferries: { S: [0, 0], SM: [0, 0], M: [0, 1], L: [1, 1], XL: [1, 2] },
+      currents: [0, 0],
     },
     inland: {
       share: [0.25, 0.35],
       seaZones: { S: [1, 1], SM: [1, 1], M: [1, 2], L: [2, 3], XL: [3, 3] },
       whirlpools: { S: [0, 0], SM: [0, 0], M: [1, 1], L: [1, 2], XL: [2, 3] },
       ferries: { S: [0, 0], SM: [0, 0], M: [0, 1], L: [1, 1], XL: [1, 2] },
+      currents: [1, 2],
     },
     islands: {
       share: [0.45, 0.6],
       seaZones: { S: [1, 1], SM: [2, 2], M: [4, 5], L: [8, 10], XL: [14, 17] },
       whirlpools: { S: [0, 0], SM: [0, 0], M: [1, 1], L: [1, 2], XL: [2, 3] },
       ferries: everySize([0, 0] as const),
+      currents: [1, 2],
     },
     density: 1.5,
     landingCells: 3,
     straitWidth: [1, 3],
+    currentLength: [6, 12],
+    sealStraits: true,
+    placeCurrents: true,
     landingCost: 750,
     weights: {
       "pearl-bed": 2,

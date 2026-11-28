@@ -320,7 +320,11 @@ function generateResolved(
     objects: st.objects,
     zones: Array.from(st.zone),
   };
-  if (sea !== undefined && sea.bodies > 0) map.naval = true;
+  if (sea !== undefined && sea.bodies > 0) {
+    map.naval = true;
+    // Bead bzc.173: currents on Inland Sea and Islands maps.
+    if (sea.currents.length > 0) map.currents = sea.currents;
+  }
   if (options.decorations !== false) {
     decorateMap(map, { corridors: corridorCells(st) });
     lap("decorations");
