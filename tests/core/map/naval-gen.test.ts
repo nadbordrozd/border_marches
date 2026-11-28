@@ -61,16 +61,17 @@ const startTowns = (map: GameMap): MapObject[] =>
 /**
  * Today's maps, pinned before bead bzc.155 (mapFingerprint of
  * generateMap(seed, { size })): Water None and no Water at all must still
- * make them byte for byte.
+ * make them byte for byte. Re-pinned by bead bzc.181 (stronger guards,
+ * bottleneck guards, more loose things and decorations on every map).
  */
 const DRY: Record<string, string> = {
-  "S:1": "af8e956c",
-  "S:2": "8668d1ec",
-  "S:3": "da87fed1",
-  "M:1": "c2672b23",
-  "M:2": "d388fbc9",
-  "M:3": "becbb3c9",
-  "L:1": "83ff39a6",
+  "S:1": "6c332ea3",
+  "S:2": "941c08b8",
+  "S:3": "0c8c876d",
+  "M:1": "b38422bb",
+  "M:2": "52315dd4",
+  "M:3": "4467bdba",
+  "L:1": "0a643a2d",
 };
 
 describe(

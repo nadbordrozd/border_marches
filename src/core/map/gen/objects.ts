@@ -50,6 +50,7 @@ import { desertSites } from "./desert.ts";
 import { volcanicSites } from "./volcanic.ts";
 import { swampContents, swampSites } from "./swamp.ts";
 import { carveHoards, hoardRate } from "./hoards.ts";
+import { fortifyObjects, strengthenGarrisons } from "./fortify.ts";
 import { assignQuests } from "./quests.ts";
 import { rollContents, strangeThing } from "./contents.ts";
 import type { MapObjectRow } from "../../../data/mapObjects.ts";
@@ -444,6 +445,8 @@ interface GuardRequest {
    * bzc.102: the starts' own clusters, guarded alike).
    */
   group?: string;
+  /** A start's own guard: never raised (bead bzc.181). */
+  home?: boolean;
 }
 
 export interface PlacementReport {
@@ -455,6 +458,8 @@ export interface PlacementReport {
   hoards: Array<{ guard: number; loot: number[] }>;
   /** Pockets that became treasure clearings (their gap cells). */
   clearings: number[];
+  /** Ids of the starts' own guards (bead bzc.181: never raised). */
+  homeGuards: string[];
 }
 
 /**
@@ -488,6 +493,7 @@ export function placeObjects(st: GenState): PlacementReport {
     unplaced: 0,
     hoards: [],
     clearings: [],
+    homeGuards: [],
   };
   const rng = stageRng(st, "objects");
 
@@ -1379,6 +1385,17 @@ export function placeObjects(st: GenState): PlacementReport {
     }
     const ids: string[] = [];
     let total = 0;
+    // Bead bzc.181: half the wild clusters hold a chest or a campfire in
+    // place of one pile, so they read as prizes.
+    const extraChance = cfg.hoards.extraChance;
+    const extras = ["chest", "campfire"].flatMap((id) => rowById(id) ?? []);
+    const extra =
+      site.start === undefined &&
+      extraChance > 0 &&
+      extras.length > 0 &&
+      lrng.chance(extraChance)
+        ? lrng.pick(extras)
+        : undefined;
     site.loot.forEach((cell, n) => {
       const same = site.start !== undefined ? startLoot[n] : undefined;
       const row =
@@ -1386,10 +1403,12 @@ export function placeObjects(st: GenState): PlacementReport {
           ? same.row
           : n < arts && artifactRow !== undefined
             ? artifactRow
-            : lrng.weighted(
-                resourceRows,
-                resourceRows.map((r) => r.weights[kind] ?? 0),
-              );
+            : n === arts && extra !== undefined
+              ? extra
+              : lrng.weighted(
+                  resourceRows,
+                  resourceRows.map((r) => r.weights[kind] ?? 0),
+                );
       const data =
         same !== undefined ? { ...same.data } : roll(lrng, row, tier);
       const value = valueOf(row, data);
@@ -1417,7 +1436,7 @@ export function placeObjects(st: GenState): PlacementReport {
       value: total,
       ringAt: site.guard,
       guards: ids,
-      ...(site.start !== undefined ? { group: "start-hoard" } : {}),
+      ...(site.start !== undefined ? { group: "start-hoard", home: true } : {}),
     });
   }
 
@@ -1637,6 +1656,8 @@ export function placeObjects(st: GenState): PlacementReport {
           value: req.value,
           ringAt: c.e,
           guards: [id],
+          // The start kit and start fill (bead bzc.181: never raised).
+          ...(req.from !== undefined ? { home: true } : {}),
           ...(typeof force === "string" ? { force } : {}),
         });
       }
@@ -1998,8 +2019,10 @@ export function placeObjects(st: GenState): PlacementReport {
       );
     if (r.group !== undefined && first === undefined)
       grouped.set(r.group, { s, ring });
+    const id = nextId("monster");
+    if (r.home === true) report.homeGuards.push(id);
     st.objects.push({
-      id: nextId("monster"),
+      id,
       kind: "monster",
       x: g.x(r.cell),
       y: g.y(r.cell),
@@ -2027,6 +2050,26 @@ export function placeObjects(st: GenState): PlacementReport {
       count: s.count,
     }));
     o.data["fv"] = Math.round(target);
+  }
+  // Bead bzc.181: guards and banks of valuable things are raised to their
+  // classes (before the quests, which name guards by their strength).
+  if (cfg.guards.fortify) {
+    const home = new Set(report.homeGuards);
+    fortifyObjects(st.objects, {
+      seed: st.seed,
+      exempt: (o) =>
+        home.has(o.id) ||
+        st.zones[st.zone[g.idx(o.x, o.y)] ?? 0]?.role === "start",
+      terrain: (o) => TERRAIN_OF[st.terrain[g.idx(o.x, o.y)] ?? 0] ?? "grass",
+      atSea: () => false,
+      ground: {
+        width: g.w,
+        height: g.h,
+        open: (i) => isWalkable(st, i),
+        from: homeCell(st),
+      },
+    });
+    strengthenGarrisons(st.objects);
   }
   // Bead bzc.110: some loose artifacts become Mystery Bags, more of them
   // in the treasure clusters and pockets (before the quests, which never

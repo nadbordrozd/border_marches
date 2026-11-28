@@ -231,6 +231,11 @@ Triceratops 849, T-Rex 2504. The starting army (18 Cavemen, 6 Spitters) is
 
 ### 8.3 Guard sizing
 
+Since bead bzc.181 this section is the base only: guards of valuable things,
+deeper passes and larger banks are raised to classes in numbers and tier, and
+bottlenecks are guarded
+([MAP_COMPOSITION.md section 11](MAP_COMPOSITION.md#11-bead-bzc181-stronger-guards-bottlenecks-more-stuff)).
+
 Distance is the movement cost of the shortest path from the player's town.
 
 | Ring | Distance           | Target guard FV | Typical guard                                 |

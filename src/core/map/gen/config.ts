@@ -581,6 +581,11 @@ export interface GenConfig {
     /** Chance of an artifact in a cluster, and then of a second one. */
     artifacts: readonly [number, number];
     /**
+     * Chance that one of a cluster's resource piles is a chest or campfire
+     * instead (bead bzc.181; 0 draws nothing).
+     */
+    extraChance: number;
+    /**
      * Richer clusters in the treasure zones (bead bzc.102): piles and
      * artifact chances of these zone kinds instead (the middle zones and
      * the Hold; the town zones keep the plain ones).
@@ -668,6 +673,61 @@ export interface GenConfig {
      * between middle zones) stays unguarded.
      */
     openPassChance: number;
+    /**
+     * Bead bzc.181: guards and banks of valuable things are raised to their
+     * classes (src/data/guardClasses.ts, gen/fortify.ts) and neutral towns'
+     * garrisons grow. A named map turns it off for its base and does it
+     * after its edits.
+     */
+    fortify: boolean;
+  };
+
+  /**
+   * Bead bzc.181 (gen/litter.ts): loose resource piles beside the roads,
+   * by the mines and in nooks, with chests and campfires, placed after
+   * everything else. A named map turns it off for its base and scatters
+   * after its edits.
+   */
+  litter: {
+    enabled: boolean;
+    /** Days from a start within which every start gets the same things. */
+    nearDays: number;
+    /** What each start gets within `nearDays`: piles and extras. */
+    start: { piles: number; extras: number };
+    /** Farther out, per 100 open cells: beside roads, and in nooks. */
+    roadside: number;
+    nooks: number;
+    /** Extras (`extraRows`) per 100 open cells, in nooks. */
+    extras: number;
+    /** Piles of its resource by each mine farther out (inclusive). */
+    minePiles: readonly [number, number];
+    /** Resource weights of a pile. */
+    pileWeights: Readonly<Record<string, number>>;
+    /** Table rows of the extras. */
+    extraRows: readonly string[];
+    /** Chance a roadside or nook pile has a second beside it. */
+    pairs: number;
+    /** Cells (Chebyshev) between two groups, where there is room. */
+    spacing: number;
+    /** Guards on bottlenecks (src/core/map/chokepoints.ts). */
+    bottlenecks: {
+      /** Share of the unguarded ways through that get a guard (0: none). */
+      share: number;
+      /** A way's guard by ring: sized like a guard of this value. */
+      values: readonly number[];
+      /** Largest dead end (open cells) that holds a cluster. */
+      deadEnd: number;
+      /** Things in a dead end's cluster (inclusive). */
+      things: readonly [number, number];
+      /** Chances of an artifact and of a chest among them. */
+      artifact: number;
+      chest: number;
+    };
+    /**
+     * Empty patches: every `side`-cell square with at least `open` open
+     * cells holds at least `things` objects.
+     */
+    patches: ReadonlyArray<{ side: number; open: number; things: number }>;
   };
 
   movement: {
@@ -1069,6 +1129,9 @@ export const DEFAULT_GEN_CONFIG: GenConfig = {
       middle: { piles: [3, 4], artifacts: [0.6, 0.3] },
       hold: { piles: [3, 4], artifacts: [0.75, 0.4] },
     },
+    // Bead bzc.181: a chest or campfire in place of one pile in half the
+    // wild clusters (0 on the named maps, whose edits name their loot).
+    extraChance: 0.5,
     start: { things: 3, days: [0.8, 1.4] },
     awayFromStarts: 0,
     most: 5,
@@ -1106,6 +1169,34 @@ export const DEFAULT_GEN_CONFIG: GenConfig = {
     jitter: 0.12,
     minFightValue: 300,
     openPassChance: 0.35,
+    fortify: true,
+  },
+
+  litter: {
+    enabled: true,
+    nearDays: 2,
+    start: { piles: 5, extras: 0 },
+    roadside: 1.2,
+    nooks: 1.2,
+    extras: 0.4,
+    minePiles: [1, 2],
+    pileWeights: { wood: 3, ore: 2.5, gold: 3, essence: 0.8 },
+    extraRows: ["chest", "campfire"],
+    pairs: 0.35,
+    spacing: 4,
+    bottlenecks: {
+      share: 0.95,
+      // Rings 0-3: about 550, 1200, 2500 and 4200 fight value.
+      values: [900, 1600, 2800, 4000],
+      deadEnd: 40,
+      things: [3, 6],
+      artifact: 0.6,
+      chest: 0.6,
+    },
+    patches: [
+      { side: 8, open: 40, things: 3 },
+      { side: 10, open: 60, things: 5 },
+    ],
   },
 
   movement: {

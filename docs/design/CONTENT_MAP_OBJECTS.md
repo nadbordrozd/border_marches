@@ -28,6 +28,10 @@ artifacts in [CONTENT_ARTIFACTS.md](CONTENT_ARTIFACTS.md).
 
 ## 2. Values and guards
 
+The guard strengths below are the base; bead bzc.181 raises the guards of
+valuable things, of medium and larger banks and of deeper passes to classes
+([MAP_COMPOSITION.md section 11](MAP_COMPOSITION.md#11-bead-bzc181-stronger-guards-bottlenecks-more-stuff)).
+
 Value is in gold-equivalents, on one scale with artifact values: 1 gold
 is 1, a wood 100, an ore 150, an essence 500, 1 XP 1.3, a +1 primary stat 1500. A site that gives something to every hero is valued for about two
 heroes.

@@ -427,6 +427,152 @@ section 23 there lists what is on it, the calls and its fairness numbers. A
 repaint the sea (`terrain`) and place sea objects and sea guards. The other
 named maps set none of this and build byte for byte as before.
 
+## 11. Bead bzc.181: stronger guards, bottlenecks, more stuff
+
+The user: "after 3 weeks I was able to beat any guardian despite the fact
+that i only had the first 3 tiers", "increase the amount of stuff on the map.
+e.g. loose resource piles", "the maps are way, too empty. There are big areas
+with little in them" (with a Heroes II map as the reference), "there should be
+more of them [guardians] and they should be placed at most bottlenecks", and
+"a group of resources, artifacts, other pickupables grouped in a tight cluster
+and guarded by a single strong guardian".
+
+### 11.1 Guard classes
+
+Guards below every class are as before (GAME_DESIGN 8.3: 0.75 of the prize,
+by ring). Exempt from the classes: start zones, the start kit, the starts' own
+clusters, each start's first strait, and on a named map everything within two
+days of a start (its balance as authored).
+
+A guard of a class is raised to the class's strength and to its creature
+tiers, never weakened (`src/data/guardClasses.ts`, `gen/fortify.ts`).
+Strength is in **recruit weeks**: the mean fight value a playable town's
+tiers 1-3 recruit in one week, read from the creature data (about 3200 today),
+so the classes keep their meaning through a creature rebalance. Each class is
+a requirement of strength and tiers; one function (`raiseStack`) turns it into
+a creature and count, which is where bead bzc.184 can choose the creature.
+
+| Guard class | What it holds (prize value)                                               | Before (fight value) | Now (ring 2)                   | Tiers | Who takes it                                        |
+| ----------- | ------------------------------------------------------------------------- | -------------------- | ------------------------------ | ----- | --------------------------------------------------- |
+| own, basic  | Start areas; under 3500: wood and ore mines, piles, chests, Trinkets      | 500-4500             | unchanged                      | any   | Week 1, tiers 1-3                                   |
+| bottleneck  | A way through with nothing behind it (new), by ring                       | -                    | about 550 / 1200 / 2500 / 4200 | any   | Week 1 at home, week 2-3 farther                    |
+| rich        | 3500-4999: Essence Springs away from home, rich clusters, tier 4 outposts | 2600-4700            | 3 weeks, about 9,700           | 3-4   | Week 2 tiers 1-3 with losses; week 3 easily         |
+| valuable    | 5000-6999: gold mines away from home, a lone Wonder or Marvel piece       | 3800-7000            | 4.5 weeks, about 14,500        | 4-5   | Week 3 tiers 1-3 with small losses; week 2 hardly   |
+| strong      | 7000-9999: a Wonder with resources, smaller clearings                     | 5300-9800            | 8 weeks, about 25,800          | 4-6   | Developed army from week 4; tiers 1-3 at week 3 no  |
+| great       | 10,000-14,999: two artifacts together, most clearings                     | 7500-15,600          | 9.5 weeks, about 30,600        | 5-6   | Developed army in weeks 4-5                         |
+| legendary   | 15,000 and more: Marvels, the richest clearings                           | 11,000 and more      | 10.5 weeks, about 34,000       | 5-6   | Developed army from week 5 (week 4 with heavy loss) |
+
+The ring factor on a class is 0.9, 0.95, 1, 1.1 (rings 0-3), and a guard
+keeps its own jitter. A prize guard whose zone of control also shuts the way
+to six or more other objects is raised no further than rich, so it never walls
+a land off. A site's own watch (a Haunted Mine's Sextons) and a named map's
+hand-drawn guards keep their creatures and only grow (hand-drawn ones to 2.5
+times at most).
+
+| Passes and straits (value of what they open) | Before      | Now                        |
+| -------------------------------------------- | ----------- | -------------------------- |
+| Out of a start (1800)                        | about 1100  | unchanged                  |
+| Second ring (4000)                           | 2600-4700   | 2 weeks, about 6,400 T3-4  |
+| Deep zones (7000)                            | 5500-8500   | 4 weeks, about 13,000 T4-5 |
+| The Hold's zone (14,000)                     | 9300-15,600 | 8 weeks, about 25,800 T5-6 |
+
+| Banks (the guard inside) | Before | Now                     |
+| ------------------------ | ------ | ----------------------- |
+| Small (2500)             | 1500   | unchanged               |
+| Medium (6500)            | 3900   | 3 weeks, about 9,700    |
+| Large, the Pyramid       | 9000   | 8 weeks, about 25,800   |
+| Keepers' Vault, the Deep | 9600   | 9.5 weeks, about 30,600 |
+
+A raised bank is led by a champion of a higher tier in its theme (a Prize
+Pumpkin in the Greenhouse, a Late King in the Pyramid). Neutral towns'
+garrisons are 1.4 times as large (open starts and the Hold unchanged).
+
+**Neutrals do not grow over time.** The classes already set the timing; weekly
+growth would compound them, change the rules and saves, and make the computer
+heroes' expansion harder. A follow-up can add it if late guards prove easy.
+
+**Fights checked** (focused battle resolutions, not games: a hero with the
+starting army and the given recruits against one guard deployed as the game
+does, both sides played by the battle AI, 10 battles a cell over the five
+factions). "Tiers 1-3" is three weeks of tiers 1-3 and a level 9 hero; "1.2x"
+a fifth more troops and a Wonder; "developed" recruits every tier. Share won
+(share of fight value lost in the wins):
+
+| Guard (fight value)       | Tiers 1-3, week 2 | Tiers 1-3, week 3 | Week 3, 1.2x | Developed, week 4 | Week 5    |
+| ------------------------- | ----------------- | ----------------- | ------------ | ----------------- | --------- |
+| 21 Lagoon Lurkers (9,800) | 100% (12%)        | 100% (2%)         | -            | -                 | -         |
+| 16 Tin Titans (14,400)    | 70% (47%)         | 100% (14%)        | -            | -                 | -         |
+| 30 Rime Walruses (26,000) | -                 | 20% (56%)         | 50% (39%)    | 100% (20%)        | -         |
+| 64 Sextons (25,700)       | -                 | 40% (63%)         | -            | -                 | -         |
+| 34 Tin Titans (30,500)    | -                 | 10% (62%)         | 20% (30%)    | 90% (31%)         | -         |
+| 20 Beanstalk (34,100)     | -                 | 10% (84%)         | -            | 80% (48%)         | 90% (15%) |
+
+Armies (fight value, means): week 2 8,200; week 3 11,400 (1.2x 13,300);
+week 4 21,500; week 5 31,000. A player may play better than the battle AI.
+
+### 11.2 Furnishing (`gen/litter.ts`)
+
+A last pass over the finished map (named maps: after their edits), from its
+own random streams; it moves and renames nothing.
+
+1. **Bottlenecks** (`src/core/map/chokepoints.ts`: a cell with walls within
+   two cells on both sides whose guard's zone of control splits the open
+   ground round it). Most are given a guard. A dead end behind one, more than
+   two days from every start, is filled with a tight cluster (3-6 things:
+   piles, a chest, often an artifact) behind that one guard, raised to its
+   class. A way through gets a guard by ring (`choke: true`, no class). Left
+   open: those in a town's yard, and those whose guard would take a mine or
+   loose pickup from a start's first two days.
+2. **Loose things:** five piles for every start within two days (the same
+   list), then by the mines (1-2), beside the roads and in nooks (1.2 per 100
+   open cells each), chests and campfires (0.4). Each is worth less than its
+   zone's free value, so it lies unguarded.
+3. **Empty patches:** an 8x8 square with 40 open cells has three things, a
+   10x10 with 60 has five, where a pickup can stand.
+
+Also: half the wild treasure clusters hold a chest or a campfire, and passable
+decorations are doubled (0.14 of the open land, groups two cells apart).
+
+**Terrain composition is unchanged.** Smaller rooms and masses were tried and
+dropped: they cost sites their room (a volcanic zone lost its forge, a start
+its kit item) and cut the clusters per zone.
+
+### 11.3 Measurements
+
+**Against the reference.** By count our maps were already denser than the
+Heroes II map. Six 20x20 crops of it, counted by eye, hold about 17-25
+non-monster things and 3-8 guards each, about 6-9 things and 2-3 guards per
+100 passable tiles. What makes it look full is large sprites, decoration and
+broken-up terrain, and no patch without something.
+
+| Per 100 passable land cells | Things        | Guards            | Decorations | 10x10 windows with 5 things or fewer |
+| --------------------------- | ------------- | ----------------- | ----------- | ------------------------------------ |
+| Reference (by eye)          | 6-9           | 2-3               | many        | -                                    |
+| S before / now              | 20.0 / 21.8   | 5.2 / 5.7         | 6.3 / 10.0  | 9.1 % / 2.1 %                        |
+| M before / now              | 22.6 / 24.1   | 6.0 / 6.7         | 5.7 / 9.2   | 4.0 % / 0.7 %                        |
+| L before / now              | 22.8 / 24.3   | 7.2 / 8.0         | 5.6 / 8.9   | 1.7 % / 0.4 %                        |
+| M Coast before / now        | 21.4 / 22.8   | 6.2 / 6.7         | 5.9 / 9.4   | 5.5 % / 1.1 %                        |
+| M Islands before / now      | 15.7 / 17.6   | 3.7 / 4.1         | 6.8 / 11.3  | 23.7 % / 11.5 %                      |
+| Named maps before / now     | 20-25 / 22-26 | 4.6-7.2 / 5.1-7.8 | 5-7 / 9-10  | 0.2-8.6 % / 0-0.9 %                  |
+
+| Means of seeds 1-8                             | S before / now | M before / now | L before / now |
+| ---------------------------------------------- | -------------- | -------------- | -------------- |
+| Resource piles                                 | 39.5 / 48.8    | 124.5 / 151.0  | 268.0 / 317.8  |
+| Chests                                         | 2.4 / 3.8      | 12.3 / 18.9    | 29.3 / 52.4    |
+| Campfires and scrolls                          | 5.5 / 7.1      | 33.3 / 38.8    | 83.5 / 103.1   |
+| Loose artifacts and bags                       | 8.5 / 8.5      | 27.1 / 27.9    | 71.5 / 74.0    |
+| Unguarded piles, chests, campfires (seeds 1-6) | 25.8 / 38.3    | 82.5 / 120.8   | 140.0 / 227.5  |
+| Neutral stacks                                 | 34.5 / 37.9    | 164.9 / 183.5  | 433.1 / 476.3  |
+| Bottlenecks guarded (seeds 1-6)                | 63 % / 81 %    | 67 % / 89 %    | 72 % / 94 %    |
+
+Bottlenecks away from towns: 90, 94 and 96 % now (72-74 % before); named maps
+76-93 %. A new four-player game state is about 0.60 M characters on Medium
+and 1.38 M on Large (0.59 M and 1.34 M before, +3 %).
+
+**Follow-ups:** Islands stay the sparsest (their shores take no pickup, so
+landings stay open); more and larger decoration art; terrain ribbons; neutral
+growth.
+
 [rmg]: https://vcmi.eu/developers/RMG_Description/
 [tpl]: https://vcmi.eu/modders/Random_Map_Template
 [tp]: https://sources.debian.org/src/vcmi/1.6.5%2Bdfsg-2/lib/rmg/modificators/TreasurePlacer.cpp

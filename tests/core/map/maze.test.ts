@@ -14,6 +14,8 @@ import {
 } from "../../../src/data/mapObjects.ts";
 import type { MapObjectRow } from "../../../src/data/mapObjects.ts";
 import { newGame } from "../../../src/core/game/index.ts";
+import { classFightValue } from "../../../src/data/guardClasses.ts";
+import { guardClass } from "../../../src/core/map/gen/fortify.ts";
 import { mapDensity, zoneDensity } from "../../../src/core/map/density.ts";
 import {
   DEFAULT_GEN_CONFIG,
@@ -130,26 +132,31 @@ describe(
             );
             expect(sum, `${label}: ${m.id} value`).toBe(value);
           } else {
-            expect(m.data["pass"], `${label}: ${m.id} guards nothing`).toBe(
-              true,
-            );
+            // A pass, or a bottleneck's guard (bead bzc.181).
+            expect(
+              m.data["pass"] === true || m.data["choke"] === true,
+              `${label}: ${m.id} guards nothing`,
+            ).toBe(true);
           }
           ids.forEach((id) => guardedIds.add(id));
           // Fight value roughly in proportion to the value: the ring factor
-          // (0.8-1.4), a 12% jitter and the count's rounding, nothing more.
+          // (0.8-1.4), a 12% jitter and the count's rounding, or its
+          // class's strength (bead bzc.181, guardClasses.ts), nothing more.
           if (
             value * GUARD_FV_PER_VALUE >=
             DEFAULT_GEN_CONFIG.guards.minFightValue
           ) {
-            const ratio = fv / (value * GUARD_FV_PER_VALUE);
-            expect(
-              ratio,
-              `${label}: ${m.id} fv ${fv} for ${value}`,
-            ).toBeGreaterThan(0.6);
-            expect(
-              ratio,
-              `${label}: ${m.id} fv ${fv} for ${value}`,
-            ).toBeLessThan(1.75);
+            const what = `${label}: ${m.id} fv ${fv} for ${value}`;
+            expect(fv / (value * GUARD_FV_PER_VALUE), what).toBeGreaterThan(
+              0.6,
+            );
+            const cls = guardClass(m);
+            expect(fv, what).toBeLessThan(
+              Math.max(
+                1.75 * value * GUARD_FV_PER_VALUE,
+                cls === undefined ? 0 : 1.25 * classFightValue(cls, 3),
+              ),
+            );
           }
         }
         // Everything worth at least its zone's free value has a guard.

@@ -22,6 +22,8 @@ import {
 } from "../../../src/data/objectTypes.ts";
 import { SEA_OBJECT_TYPE_IDS } from "../../../src/data/sea-objects.ts";
 import { GUARD_CREATURE_IDS } from "../../../src/data/strays.ts";
+import { classFightValue } from "../../../src/data/guardClasses.ts";
+import { guardClass } from "../../../src/core/map/gen/fortify.ts";
 import { getCreature } from "../../../src/data/creatures.ts";
 import { newGame } from "../../../src/core/game/index.ts";
 import { everySize } from "../../../src/core/map/gen/config.ts";
@@ -98,21 +100,28 @@ describe("catalogue placement", { timeout: HEAVY_TIMEOUT }, () => {
 
   it("guards are strays sized in proportion to what they guard", () => {
     const m = map(2, "SM");
-    const ratios: number[] = [];
+    let checked = 0;
     for (const o of m.objects) {
       if (o.kind !== "monster" || o.data["pass"] === true) continue;
+      if (o.data["choke"] === true) continue;
       expect(GUARD_CREATURE_IDS).toContain(o.data["creature"]);
       const fv =
         Number(o.data["count"]) *
         getCreature(String(o.data["creature"])).fightValue;
       const value = Number(o.data["value"]);
-      if (value >= 1500) ratios.push(fv / value);
+      if (value < 1500) continue;
+      checked++;
+      expect(fv / value).toBeGreaterThan(0.3);
+      // Up to its class's strength (bead bzc.181, guardClasses.ts).
+      const cls = guardClass(o);
+      expect(fv).toBeLessThan(
+        Math.max(
+          1.6 * value,
+          cls === undefined ? 0 : 1.25 * classFightValue(cls, 3),
+        ),
+      );
     }
-    expect(ratios.length).toBeGreaterThan(5);
-    for (const r of ratios) {
-      expect(r).toBeGreaterThan(0.3);
-      expect(r).toBeLessThan(1.6);
-    }
+    expect(checked).toBeGreaterThan(5);
   });
 
   it("never guards banks, seer huts or buried things on the map", () => {

@@ -89,10 +89,15 @@ describe("map composition (bzc.96)", { timeout: HEAVY_TIMEOUT }, () => {
         expect(guard.data["value"], label).toBe(sum);
         for (const o of loot) {
           expect(isPickup(o), `${label} ${o.id}`).toBe(true);
-          // A Mystery Bag (bead bzc.110) is an artifact in a bag.
-          expect(["resource-pile", "loose-artifact", "mystery-bag"]).toContain(
-            o.data["type"],
-          );
+          // A Mystery Bag (bead bzc.110) is an artifact in a bag; half the
+          // wild clusters hold a chest or a campfire (bead bzc.181).
+          expect([
+            "resource-pile",
+            "loose-artifact",
+            "mystery-bag",
+            "treasure-chest",
+            "campfire",
+          ]).toContain(o.data["type"]);
           if (o.kind === "artifact") artifacts++;
           // On the guard's back, every other cell beside it a wall, a
           // pickup or the guard's zone of control.

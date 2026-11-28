@@ -22,11 +22,16 @@ import {
 import { OBJECT_TYPES } from "../../data/objectTypes.ts";
 import { SEA_GUARD_IDS } from "../../data/sea.ts";
 import { SEA_OBJECT_TYPE_IDS } from "../../data/sea-objects.ts";
+import { FREE_VALUE } from "../../data/mapObjects.ts";
 import { decorateMap } from "./decorate.ts";
 import { keepWaysRound } from "./passages.ts";
 import { relayRoads, roadMayCross } from "./gen/objects.ts";
 import { clearDockWays } from "./gen/sea.ts";
 import { LEGACY_COMPOSITION, everySize } from "./gen/config.ts";
+import { openGround } from "./chokepoints.ts";
+import { DAY_MP, startTownsOf, travelCosts } from "./fairness.ts";
+import { fortifyObjects, strengthenGarrisons } from "./gen/fortify.ts";
+import { furnishMap } from "./gen/litter.ts";
 import {
   DEFAULT_GEN_CONFIG,
   corridorCells,
@@ -87,10 +92,17 @@ const NAMED_CONFIG: {
     | "lootWithout"
   >;
   clusters: Partial<GenConfig["clusters"]>;
-  hoards: Pick<GenConfig["hoards"], "rate">;
+  hoards: Pick<GenConfig["hoards"], "rate" | "extraChance">;
   clearings: Pick<GenConfig["clearings"], "enabled">;
   fields: Pick<GenConfig["fields"], "enabled" | "plazaRadius">;
+  guards: Pick<GenConfig["guards"], "fortify">;
+  litter: Pick<GenConfig["litter"], "enabled">;
 } = {
+  // Bead bzc.181: the stronger guards, the bottleneck guards, the loose
+  // things and the filled patches come after the edits (buildNamedMap), so
+  // the bases stay as authored and no edit's place moves.
+  guards: { fortify: false },
+  litter: { enabled: false },
   // Placed as authored (bead bzc.95): without the generator's off-road
   // rules and at the fill they were authored at (bead bzc.95 raised the
   // default to make up for the room those rules take). buildNamedMap
@@ -130,7 +142,7 @@ const NAMED_CONFIG: {
   // clusters, clearings, ponds or plazas, so their edits find every
   // generated object where they expect it.
   clusters: LEGACY_COMPOSITION.clusters,
-  hoards: LEGACY_COMPOSITION.hoards,
+  hoards: { ...LEGACY_COMPOSITION.hoards, extraChance: 0 },
   clearings: LEGACY_COMPOSITION.clearings,
   fields: LEGACY_COMPOSITION.fields,
   terrain: {
@@ -252,6 +264,11 @@ export function namedConfig(def: NamedMapDef): ConfigOverrides {
         outpostsWithout: NAMED_CONFIG.objects.outpostsWithout,
         lootWithout: NAMED_CONFIG.objects.lootWithout,
       },
+      // Bead bzc.181: no extras in its clusters, and guards and
+      // furnishing after the edits (see NAMED_CONFIG).
+      hoards: { extraChance: 0 },
+      guards: NAMED_CONFIG.guards,
+      litter: NAMED_CONFIG.litter,
     };
   }
   return {
@@ -266,6 +283,7 @@ export function namedConfig(def: NamedMapDef): ConfigOverrides {
           hoards: {
             rate: DEFAULT_GEN_CONFIG.hoards.rate,
             awayFromStarts: NAMED_AWAY_FROM_STARTS,
+            extraChance: 0,
           },
           clearings: { enabled: true },
           fields: { enabled: true, plazaRadius: 0 },
@@ -276,6 +294,8 @@ export function namedConfig(def: NamedMapDef): ConfigOverrides {
           fields: NAMED_CONFIG.fields,
         }),
     terrain,
+    guards: NAMED_CONFIG.guards,
+    litter: NAMED_CONFIG.litter,
     objects: {
       ...NAMED_CONFIG.objects,
       density: { ...NAMED_CONFIG.objects.density, ...gen.density },
@@ -292,10 +312,17 @@ export function namedConfig(def: NamedMapDef): ConfigOverrides {
  */
 const NAMED_AWAY_FROM_STARTS = 2;
 
-/** The base and its corridors; decorations come after the edits. */
+/**
+ * The base, its corridors, the starts' own guards and the zones'
+ * roles; decorations come after the edits.
+ */
 function generateNamedBaseWithInfo(def: NamedMapDef): {
   map: GameMap;
   corridors: number[];
+  /** Whether an object is a start's own (never raised, bead bzc.181). */
+  own(o: MapObject): boolean;
+  /** The zone's free value at a cell (loose things stay below it). */
+  freeBelow(cell: number): number;
 } {
   const { map, info } = generateMapWithInfo(def.seed, {
     size: def.size,
@@ -305,7 +332,12 @@ function generateNamedBaseWithInfo(def: NamedMapDef): {
     config: namedConfig(def),
     ...(def.gen?.water !== undefined ? { water: def.gen.water } : {}),
   });
-  return { map, corridors: corridorCells(info) };
+  const home = new Set(info.homeGuards);
+  const role = (i: number) => info.zones[info.zoneOf[i] ?? 0]?.role ?? "middle";
+  const own = (o: MapObject): boolean =>
+    home.has(o.id) || role(o.y * map.width + o.x) === "start";
+  const freeBelow = (i: number): number => FREE_VALUE[role(i)];
+  return { map, corridors: corridorCells(info), own, freeBelow };
 }
 
 /**
@@ -679,11 +711,23 @@ function stepOffRoads(map: GameMap): void {
   }
 }
 
+/** Ground a hero walks: passable and under no footprint. */
+function openTest(map: GameMap): (i: number) => boolean {
+  const open = openGround(map);
+  return (i) => open[i] === 1;
+}
+
+/** The first start town's entrance. */
+function startCell(map: GameMap): number {
+  const town = startTownsOf(map)[0];
+  return town === undefined ? 0 : town.y * map.width + town.x;
+}
+
 /** Builds a named map: generate, then apply the edits. Throws on drift. */
 export function buildNamedMap(defOrId: NamedMapDef | string): GameMap {
   const def = typeof defOrId === "string" ? findNamedMap(defOrId) : defOrId;
   if (def === undefined) throw new Error(`no named map ${String(defOrId)}`);
-  const { map, corridors } = generateNamedBaseWithInfo(def);
+  const { map, corridors, own, freeBelow } = generateNamedBaseWithInfo(def);
   // Start towns carry their seat's recommended faction, so the map (and
   // its poster) draws each start in its faction's art; a game re-seats
   // them from the actual setup (newGame).
@@ -702,15 +746,50 @@ export function buildNamedMap(defOrId: NamedMapDef | string): GameMap {
   // Bead bzc.110: and no building stands in a way.
   keepWaysRound(map);
   relayRoads(map, resolveConfig(namedConfig(def)), def.size);
-  // Decorations last, seeded from the map, round the edited objects too
-  // (bead bzc.72). Open ground the edits painted (a spit, bead bzc.161)
-  // stays clear, as a corridor does.
+  // Open ground the edits painted (a spit, bead bzc.161) stays clear, as
+  // a corridor does.
   const painted = def.edits.flatMap((e) =>
     e.op === "terrain" && e.terrain !== "water" && e.obstacle === undefined
       ? e.cells.map(([x, y]) => cellIndex(map, x, y))
       : [],
   );
-  decorateMap(map, { corridors: [...corridors, ...painted] });
+  const clear = [...corridors, ...painted];
+  // Bead bzc.181: as on a random map, guards and banks rise to their
+  // classes, neutral garrisons grow, and the map is furnished (bottleneck
+  // guards, dead-end clusters, loose things, no empty patches).
+  const cfg = resolveConfig();
+  // What a start reaches within the first days stays as the map was
+  // balanced, as do the starts' own.
+  const starts = startTownsOf(map).map((t) =>
+    travelCosts(map, t.x, t.y, { gatesOpen: true }),
+  );
+  const early = cfg.litter.nearDays * DAY_MP;
+  // Guards and banks the edits drew (or redrew) by hand.
+  const drawn = new Set(
+    def.edits.flatMap((e) =>
+      e.op === "guard" || e.op === "add" || e.op === "set" ? [e.id] : [],
+    ),
+  );
+  fortifyObjects(map.objects, {
+    seed: def.seed,
+    exempt: (o) =>
+      own(o) ||
+      starts.some((d) => (d[o.y * map.width + o.x] ?? Infinity) <= early),
+    terrain: (o) => cellAt(map, o.x, o.y)?.terrain ?? "grass",
+    atSea: (o) => cellAt(map, o.x, o.y)?.terrain === "water",
+    authored: (o) => drawn.has(o.id),
+    ground: {
+      width: map.width,
+      height: map.height,
+      open: openTest(map),
+      from: startCell(map),
+    },
+  });
+  strengthenGarrisons(map.objects);
+  furnishMap(map, cfg, clear, freeBelow);
+  // Decorations last, seeded from the map, round the edited objects too
+  // (bead bzc.72).
+  decorateMap(map, { corridors: clear });
   // A naval start keeps its way to the dock (bead bzc.155).
   if (map.naval === true) clearDockWays(map);
   const problems = validateMap(map);

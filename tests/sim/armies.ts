@@ -229,7 +229,8 @@ function levelUp(hero: HeroState, level: number, seed: number): HeroState {
     seed: deriveSeed(seed, "sim-hero"),
     status: "playing",
     heroes: [hero],
-    map: null,
+    // Only the naval flag is read (skill offers, bead bzc.154).
+    map: { naval: false },
   } as unknown as GameState;
   const cls = getHeroClass(hero.heroClass);
   for (let l = 2; l <= level; l++) {

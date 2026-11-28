@@ -164,7 +164,12 @@ describe("terrain stability under object changes (bead bzc.106)", () => {
         expect(terrainSprites(bare), "everything taken").toEqual(before);
 
         // A pickup beside rock or wood taken through the game's own command.
-        const pickup = ruggedFirst(shown.filter((o) => o.kind === "pickup"))[0];
+        // A pile, not a chest: a chest asks gold or experience first.
+        const pickup = ruggedFirst(
+          shown.filter(
+            (o) => o.kind === "pickup" && o.data["type"] === "resource-pile",
+          ),
+        )[0];
         const hero = state.heroes.find(
           (h) => h.alive && h.owner === state.currentPlayer,
         );

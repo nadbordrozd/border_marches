@@ -1,0 +1,168 @@
+/**
+ * Guard classes (bead bzc.181, docs/design/MAP_COMPOSITION.md section 11):
+ * how strong a guard is by what it holds. The user: "after 3 weeks I was
+ * able to beat any guardian despite the fact that i only had the first 3
+ * tiers of creatures. That's too weak."
+ *
+ * A guard below every class keeps the strength of GAME_DESIGN 8.3 (0.75 of
+ * the prize, by ring); so do the starts' own (start zones, the start kit,
+ * the starts' clusters and first straits). A guard of a class is raised to
+ * the class's strength and to creatures of its tiers, never weakened.
+ *
+ * Strength is in **recruit weeks**: the fight value a town's tiers 1-3
+ * recruit in one week ({@link recruitWeek}, from the creature data), so the
+ * classes keep their meaning when creature numbers change. A player with
+ * only tiers 1-3 has about 3.5 recruit weeks of army after three weeks.
+ */
+import { rosterOf } from "./factionCreatures.ts";
+import type { FactionId } from "./types.ts";
+
+export type GuardClassId =
+  "rich" | "valuable" | "strong" | "great" | "legendary";
+
+export interface GuardClass {
+  id: GuardClassId;
+  /** Least prize value (or pass or bank value) that is in the class. */
+  minValue: number;
+  /** Guard fight value in recruit weeks. */
+  weeks: number;
+  /** Creature tiers that guard it (inclusive). */
+  tiers: readonly [number, number];
+}
+
+const cls = (
+  id: GuardClassId,
+  minValue: number,
+  weeks: number,
+  tiers: readonly [number, number],
+): GuardClass => ({ id, minValue, weeks, tiers });
+
+/**
+ * Prizes: by the value the guard holds (a pocket's or cluster's things
+ * together). Ordered by `minValue`.
+ */
+export const PRIZE_GUARD_CLASSES: readonly GuardClass[] = [
+  // Essence springs away from home, rich clusters, tier 4 outposts.
+  cls("rich", 3500, 3, [3, 4]),
+  // A lone Wonder or Marvel piece, gold mines away from home.
+  cls("valuable", 5000, 4.5, [4, 5]),
+  // A Wonder with resources, smaller clearings.
+  cls("strong", 7000, 8, [4, 6]),
+  // Two artifacts together, most clearings.
+  cls("great", 10_000, 9.5, [5, 6]),
+  // Marvels and the richest clearings.
+  cls("legendary", 15_000, 10.5, [5, 6]),
+];
+
+/**
+ * Passes and straits, by the value of what they open (PASS_VALUE): the
+ * ways out of the starts (1800) stay as they were; the second ring, the
+ * deep zones and the Hold's waters get harder.
+ */
+export const PASS_GUARD_CLASSES: readonly GuardClass[] = [
+  cls("rich", 4000, 2, [3, 4]),
+  cls("valuable", 7000, 4, [4, 5]),
+  cls("great", 14_000, 8, [5, 6]),
+];
+
+/**
+ * Banks (the guard inside), by the bank's value: small banks stay as they
+ * were; medium, large and the vaults get harder.
+ */
+export const BANK_GUARD_CLASSES: readonly GuardClass[] = [
+  cls("rich", 5000, 3, [3, 4]),
+  cls("valuable", 10_000, 4.5, [4, 5]),
+  cls("strong", 15_000, 8, [4, 6]),
+  cls("great", 16_000, 9.5, [5, 6]),
+];
+
+/**
+ * The creature that leads a bank's guard once the bank is in a class
+ * (higher tiers, in the bank's theme).
+ */
+export const BANK_CHAMPIONS: Readonly<Record<string, string>> = {
+  "overgrown-greenhouse": "prize-pumpkin",
+  "sealed-registry": "tin-titan",
+  "stopped-belfry": "tin-titan",
+  "quiet-yard": "rime-walrus",
+  "thunderstruck-pylon-yard": "tin-titan",
+  "landfall-wreck": "rime-walrus",
+  "keepers-vault": "beanstalk-giant",
+  "frost-giants-barrow": "rime-walrus",
+  "brimstone-pit": "tin-titan",
+  "drowned-temple": "lagoon-lurker",
+  pyramid: "late-king",
+  "sunken-tomb": "vampire",
+  "gingerbread-cottage": "rock-candy-dragon",
+  shipwreck: "sea-serpent",
+  "coral-grotto": "sea-serpent",
+  "krakens-deep": "kraken",
+};
+
+/** The champion's share of a bank's guard (fight value), by class. */
+export const BANK_CHAMPION_SHARE: Readonly<Record<GuardClassId, number>> = {
+  rich: 0.35,
+  valuable: 0.5,
+  strong: 0.6,
+  great: 0.6,
+  legendary: 0.6,
+};
+
+/**
+ * A prize guard whose zone of control also shuts the way to this many
+ * other objects is a way through as much as a guard of its prize: it is
+ * raised no further than {@link WAY_CAP}, so it never walls a land off
+ * behind a fight for weeks later.
+ */
+export const WAY_OBJECTS = 6;
+export const WAY_CAP: GuardClassId = "rich";
+
+/** Factor on a class's strength by ring (distance from the nearest start). */
+export const CLASS_RING_FACTOR: readonly number[] = [0.9, 0.95, 1, 1.1];
+
+/** Factor on a neutral town's garrison (never a start or the Hold). */
+export const NEUTRAL_GARRISON_FACTOR = 1.4;
+
+/** The class of `value` in `table`, or undefined below every class. */
+export function guardClassOf(
+  table: readonly GuardClass[],
+  value: number,
+): GuardClass | undefined {
+  let out: GuardClass | undefined;
+  for (const c of table) if (value >= c.minValue) out = c;
+  return out;
+}
+
+const PLAYABLE: readonly FactionId[] = [
+  "humans",
+  "undead",
+  "goblins",
+  "candy",
+  "dwarves",
+];
+
+let week: number | undefined;
+
+/**
+ * One recruit week: the mean over the playable factions of a week's growth
+ * of tiers 1-3 in fight value (about 3200 when this was written).
+ */
+export function recruitWeek(): number {
+  if (week === undefined) {
+    let total = 0;
+    for (const f of PLAYABLE) {
+      for (const c of rosterOf(f)) {
+        if (c.tier <= 3) total += c.growth * c.fightValue;
+      }
+    }
+    week = total / PLAYABLE.length;
+  }
+  return week;
+}
+
+/** A class's guard fight value at `ring`, before the original jitter. */
+export function classFightValue(c: GuardClass, ring: number): number {
+  const f =
+    CLASS_RING_FACTOR[Math.min(ring, CLASS_RING_FACTOR.length - 1)] ?? 1;
+  return c.weeks * recruitWeek() * f;
+}

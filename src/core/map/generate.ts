@@ -55,6 +55,7 @@ import type {
   PlayerCount,
   WaterMode,
 } from "./gen/config.ts";
+import { FREE_VALUE } from "../../data/mapObjects.ts";
 import { at } from "./gen/grid.ts";
 import { decorateMap } from "./decorate.ts";
 import { buildRooms } from "./gen/rooms.ts";
@@ -68,6 +69,7 @@ import {
 } from "./gen/clusters.ts";
 import { placeCandy } from "./gen/candy.ts";
 import { placeSwamp } from "./gen/swamp.ts";
+import { furnishMap } from "./gen/litter.ts";
 import { placeObjects, placeTowns } from "./gen/objects.ts";
 import { withLootWithout } from "./gen/contents.ts";
 import { O, TERRAIN_OF, newState } from "./gen/state.ts";
@@ -162,6 +164,8 @@ export interface GenerateInfo {
   clearings: number[];
   /** Ponds put in clearings (bead bzc.96). */
   fields: FieldReport;
+  /** Ids of the starts' own guards (bead bzc.181: never raised). */
+  homeGuards: string[];
   /** The water mode made and its seas (bead bzc.155; absent on None). */
   sea?: SeaReport;
 }
@@ -325,6 +329,14 @@ function generateResolved(
     // Bead bzc.173: currents on Inland Sea and Islands maps.
     if (sea.currents.length > 0) map.currents = sea.currents;
   }
+  // Bottleneck guards, dead-end clusters, loose things and no empty
+  // patches (bzc.181).
+  furnishMap(
+    map,
+    cfg,
+    corridorCells(st),
+    (i) => FREE_VALUE[st.zones[st.zone[i] ?? 0]?.role ?? "middle"],
+  );
   if (options.decorations !== false) {
     decorateMap(map, { corridors: corridorCells(st) });
     lap("decorations");
@@ -345,6 +357,7 @@ function generateResolved(
       hoards: report.hoards,
       clearings: report.clearings,
       fields,
+      homeGuards: [...report.homeGuards, ...(sea?.homeGuards ?? [])],
       ...(sea !== undefined ? { sea } : {}),
     },
   };

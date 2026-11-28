@@ -124,7 +124,8 @@ describe("volcanic sites in the generator", () => {
       }
       for (const o of typeOf(map, "brimstone-pit")) {
         expect(["small", "medium", "large"]).toContain(o.data["size"]);
-        expect((o.data["guard"] as unknown[]).length).toBe(2);
+        // A third stack leads a raised pit (bead bzc.181).
+        expect([2, 3]).toContain((o.data["guard"] as unknown[]).length);
         expect(o.data["prize"]).toBeTypeOf("object");
       }
       for (const o of typeOf(map, "infernal-forge"))

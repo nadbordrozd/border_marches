@@ -43,8 +43,11 @@ import {
 
 /** Tunables of the placer (shares are of the open land cells). */
 export const DECORATE = {
-  /** Passable decorations per open land cell (a few per screen). */
-  passableShare: 0.07,
+  /**
+   * Passable decorations per open land cell. Bead bzc.181 doubled them
+   * (0.07 before): the user's maps looked empty next to Heroes II's.
+   */
+  passableShare: 0.14,
   /**
    * Winter (bead bzc.87): snow gets this many more passable decorations
    * per open snow cell, from their own random stream after the rest (a
@@ -54,7 +57,7 @@ export const DECORATE = {
   /** Cluster sizes 1, 2, 3 and their weights. */
   clusterWeights: [5, 4, 2],
   /** Cells between two clusters' first pieces (Chebyshev). */
-  clusterSpacing: 3,
+  clusterSpacing: 2,
   /** Props per open land cell (a couple per screen), both ways. */
   propShare: 0.026,
   /** Of those, the share that stands on open ground (the rest: edges). */

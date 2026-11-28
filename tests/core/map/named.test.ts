@@ -45,6 +45,13 @@ import { SWAMP_SITES } from "../../../src/core/map/gen/swamp.ts";
 import { VOLCANIC_SITES } from "../../../src/core/map/gen/volcanic.ts";
 import { moveCosts, walkable } from "./map-helpers.ts";
 import { everySize } from "../../../src/core/map/gen/config.ts";
+import {
+  BANK_GUARD_CLASSES,
+  PASS_GUARD_CLASSES,
+  PRIZE_GUARD_CLASSES,
+  classFightValue,
+  guardClassOf,
+} from "../../../src/data/guardClasses.ts";
 
 const built = new Map<string, GameMap>();
 function mapOf(id: string): GameMap {
@@ -168,12 +175,17 @@ const SNAPSHOT: Record<
   // pick of the neutral towns the edits name. Every edit pins those
   // factions as authored (the Keepers' Toll pins Tollbridge to undead and
   // Low Barrow to humans in this bead), so every built map is unchanged.
+  // Bead bzc.181: every built map moved (its base did not). After the
+  // edits, guards and banks beyond two days from every start rise to their
+  // classes, neutral garrisons grow, the map is furnished (bottleneck
+  // guards, dead-end clusters, loose things, empty patches) and the
+  // passable decorations doubled.
   "keepers-toll": {
     base: "939be4a1",
     // Bead bzc.110: buildings moved out of the ways (the oasis that had
     // no room removed by an edit).
-    built: "a277b33b",
-    objects: 353,
+    built: "7156a81d",
+    objects: 381,
     towns: [
       ["town-1", 7, 7, null],
       ["town-2", 35, 40, null],
@@ -185,8 +197,8 @@ const SNAPSHOT: Record<
   "hourglass-marches": {
     base: "25f9fd47",
     // Bead bzc.110: buildings moved out of the ways.
-    built: "0c878e82",
-    objects: 719,
+    built: "852a082d",
+    objects: 771,
     towns: [
       ["town-1", 30, 60, null],
       ["town-2", 11, 20, null],
@@ -205,8 +217,8 @@ const SNAPSHOT: Record<
     // lava fields' own decorations and props, and an Infernal Forge, a
     // Brimstone Pit and a Shrine of Embers added by the edits in place of
     // two learning stones (the base is unchanged).
-    built: "0353b608",
-    objects: 847,
+    built: "b38df1f9",
+    objects: 905,
     towns: [
       ["town-1", 62, 59, null],
       ["town-2", 14, 40, null],
@@ -222,8 +234,8 @@ const SNAPSHOT: Record<
   // (town-5, undead to humans), which its edits pin to humans.
   "cartographers-folly": {
     base: "4e33af42",
-    built: "1c7cee6c",
-    objects: 766,
+    built: "1def84a8",
+    objects: 832,
     towns: [
       ["town-1", 59, 8, null],
       ["town-2", 9, 54, null],
@@ -240,8 +252,8 @@ const SNAPSHOT: Record<
   // where two edits had set 3600).
   "saltglass-isles": {
     base: "c57b2130",
-    built: "7a9928e1",
-    objects: 465,
+    built: "b057337a",
+    objects: 493,
     towns: [
       ["town-1", 16, 18, null],
       ["town-2", 52, 49, null],
@@ -415,9 +427,23 @@ describe("named maps", { timeout: HEAVY_TIMEOUT }, () => {
           }>;
         }
         if (stacks === null) continue;
-        const ratio = fv(stacks) / Number(o.data["value"]);
-        expect(ratio, `${m.id} ${o.id}`).toBeGreaterThanOrEqual(0.45);
-        expect(ratio, `${m.id} ${o.id}`).toBeLessThanOrEqual(1.3);
+        const value = Number(o.data["value"]);
+        // Bead bzc.181: up to its class's strength (guardClasses.ts).
+        const table =
+          o.kind !== "monster"
+            ? BANK_GUARD_CLASSES
+            : o.data["pass"] === true || o.data["strait"] === true
+              ? PASS_GUARD_CLASSES
+              : PRIZE_GUARD_CLASSES;
+        const cls = guardClassOf(table, value);
+        const most = Math.max(
+          1.3 * value,
+          cls === undefined ? 0 : 1.25 * classFightValue(cls, 3),
+        );
+        expect(fv(stacks) / value, `${m.id} ${o.id}`).toBeGreaterThanOrEqual(
+          0.45,
+        );
+        expect(fv(stacks), `${m.id} ${o.id}`).toBeLessThanOrEqual(most);
       }
     }
   });
@@ -913,6 +939,8 @@ describe("The Cartographer's Folly", { timeout: HEAVY_TIMEOUT }, () => {
     expect(cfg.objects?.mystery).toBeUndefined();
     expect(cfg.objects?.swampSites).toBeUndefined();
     expect(cfg.clusters).toBeUndefined();
+    // Stronger guards and furnishing come after its edits (bead bzc.181).
+    expect(cfg.litter?.enabled).toBe(false);
     expect(cfg.zones?.townsBesideStarts).toBe(true);
     const { info } = generated();
     for (const main of ["volcanic", "snow", "sand", "frosting", "swamp"]) {

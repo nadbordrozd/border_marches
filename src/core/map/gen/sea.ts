@@ -47,6 +47,7 @@ import { decorationKind } from "../../../data/decorations.ts";
 import type { WaterMode } from "./config.ts";
 import { inMountainBlock } from "./clusters.ts";
 import { chamferDistance, components, N4, N8 } from "./grid.ts";
+import { fortifyObjects } from "./fortify.ts";
 import { guardTarget, ringOf, sizeGuard } from "./guards.ts";
 import type { GuardStack } from "./guards.ts";
 import { commit } from "./objects.ts";
@@ -118,6 +119,8 @@ export interface SeaReport {
   seaGuards: number;
   /** Requests that found no site. */
   unplaced: number;
+  /** The starts' first strait guards (bead bzc.181: never raised). */
+  homeGuards: string[];
 }
 
 const ROW = new Map<string, MapObjectRow>(SEA_ROWS.map((r) => [r.type, r]));
@@ -412,8 +415,11 @@ export function placeSea(st: GenState): SeaReport {
     placed: {},
     seaGuards: 0,
     unplaced: 0,
+    homeGuards: [],
   };
   if (mode === "none") return report;
+  // The sea stage's own guards and banks follow the land's (bead bzc.181).
+  const landObjects = st.objects.length;
   // The landings set aside before the land objects are free again.
   if (st.landing !== undefined) {
     for (let i = 0; i < g.n; i++) if (st.landing[i] !== 0) st.occupied[i] = 0;
@@ -946,6 +952,8 @@ export function placeSea(st: GenState): SeaReport {
       strait: true,
       ...(hold ? { holdStrait: true } : {}),
     });
+    // A start's first way out is its own (bead bzc.181: never raised).
+    if (firstOf.has(k) && !hold) report.homeGuards.push(guard);
     report.straits.push({ ...p, guard });
   });
 
@@ -1780,6 +1788,24 @@ export function placeSea(st: GenState): SeaReport {
       const obj = place(frng, type, z.id, {}, fit);
       if (obj !== undefined && type === "pirate-cove") coves.add(z.body);
     }
+  }
+
+  // The sea's guards and banks rise to their classes as the land's do
+  // (bead bzc.181), but for the starts' first straits.
+  if (cfg.guards.fortify) {
+    const own = new Set(report.homeGuards);
+    const cellOf = (o: MapObject): number => g.idx(o.x, o.y);
+    fortifyObjects(
+      st.objects.slice(landObjects),
+      {
+        seed: st.seed,
+        exempt: (o) =>
+          own.has(o.id) || st.zones[st.zone[cellOf(o)] ?? 0]?.role === "start",
+        terrain: (o) => TERRAIN_OF[st.terrain[cellOf(o)] ?? 0] ?? "grass",
+        atSea: (o) => st.terrain[cellOf(o)] === T.water,
+      },
+      new Map(st.objects.map((o) => [o.id, o])),
+    );
   }
 
   // 8. Currents (NAVAL 2.4 and 8.6, bead bzc.173), on open water away from
