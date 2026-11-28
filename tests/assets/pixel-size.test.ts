@@ -39,15 +39,6 @@ const SPRITE_DIRS = [
   "units",
 ];
 
-/**
- * Known and left alone: two imported Pulp Wars badlands clumps (the forest
- * pieces are battle obstacles only; the badlands art is bead bzc.178's).
- */
-const KNOWN = new Set([
-  "terrain/forest/badlands/piece-2x1-c.png",
-  "terrain/forest/badlands/seam-3.png",
-]);
-
 /** A block of noise whose "pixels" are `factor` raster pixels wide. */
 function noise(side: number, factor: number) {
   const data = new Uint8Array(side * side * 4);
@@ -87,7 +78,7 @@ describe("the map's pixel grid", () => {
         file: relative(ASSETS, file),
         size: pixelSizeOfFile(file).size,
       }))
-      .filter(({ file, size }) => size > 1 && !KNOWN.has(file))
+      .filter(({ size }) => size > 1)
       .map(({ file, size }) => `${file} (pixels ${size} wide)`);
     expect(found).toEqual([]);
   });

@@ -69,6 +69,24 @@ export const ROAD_COLOURS: readonly (readonly [number, number, number])[] = [
   DIRT_ROAD.pebble,
 ];
 
+/**
+ * The road over the cracked badlands (bead bzc.178): pale trodden dust with
+ * a dark edge, since a dirt-brown track is lost among the brown cracks.
+ * Same codes as {@link ROAD_COLOURS}.
+ */
+export const DUST_ROAD_COLOURS: readonly (readonly [number, number, number])[] =
+  [
+    [0, 0, 0],
+    [0x56, 0x2c, 0x16],
+    [0x7c, 0x4a, 0x2a],
+    [0x8a, 0x56, 0x32],
+    [0xca, 0x9e, 0x6e],
+    [0xb6, 0x88, 0x5a],
+    [0xda, 0xb4, 0x82],
+    [0x9c, 0x6e, 0x48],
+    [0xea, 0xd0, 0xa6],
+  ];
+
 const RUT_OFFSET = 1.9;
 const RUT_DASH = 9;
 const RUT_HUB = 14;

@@ -19,6 +19,7 @@ import {
   TOWN_3X2_ASSETS,
   type PixelBox,
 } from "../../src/assets/manifest";
+import { DOODAD_SPRITE_WEIGHT } from "../../src/render/map/doodads";
 
 const PUBLIC = join(import.meta.dirname, "..", "..", "public");
 
@@ -102,7 +103,10 @@ describe("3x2 towns (xaj.14)", () => {
 describe("doodads (xaj.14)", () => {
   it("give every land terrain 4-6 small decorations anchored at the foot", () => {
     for (const terrain of GROUND_TERRAINS) {
-      const set = doodadsOf(terrain);
+      // Retired sprites (weight 0, bead bzc.178) stay listed, never drawn.
+      const set = doodadsOf(terrain).filter(
+        (d) => DOODAD_SPRITE_WEIGHT[d.key] !== 0,
+      );
       // The desert sand (bead bzc.88) has none by design: its own
       // decorations (skull, tumbleweed) would repeat the doodad subjects.
       // Nor the frosting (bead bzc.115): nothing imported is candy. Nor

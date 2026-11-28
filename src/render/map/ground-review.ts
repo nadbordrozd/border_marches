@@ -23,6 +23,9 @@
  *                      bzc.164, -1..2; 0 is G2, 1 is G1); it overrides a
  *                      variant's intensity, so G4&groundIntensity=0.5 works
  *   ?treeScale=1.25    trees drawn 1.25x (nearest neighbour), feet kept
+ *   ?regolith=1        the Martian regolith (bead bzc.178) drawn in place of
+ *                      the badlands ground: a look to judge, not a terrain
+ *                      the maps have
  *
  * A leaf module (types only from ground.ts) so the painter can read it.
  */
@@ -54,6 +57,8 @@ export interface GroundReview {
   readonly edgeLine: boolean;
   /** Tree sprites drawn this many times larger (1: as made). */
   readonly treeScale: number;
+  /** The Martian regolith texture in place of the badlands (bead bzc.178). */
+  readonly regolith: boolean;
 }
 
 /** An intensity and the drift and contrast shares it gives. */
@@ -74,10 +79,11 @@ export const NO_REVIEW: GroundReview = {
   edgeAmp: 1,
   edgeLine: true,
   treeScale: 1,
+  regolith: false,
 };
 
 /** G1: the bzc.138 ground at full strength (intensity 1). */
-const G1: Omit<GroundReview, "treeScale"> = {
+const G1: Omit<GroundReview, "treeScale" | "regolith"> = {
   ...NO_REVIEW,
   name: "G1",
   ...atIntensity(1),
@@ -85,7 +91,7 @@ const G1: Omit<GroundReview, "treeScale"> = {
 
 /** The ground variants by name (see the module comment). */
 export const GROUND_REVIEW_VARIANTS: Readonly<
-  Record<string, Omit<GroundReview, "treeScale">>
+  Record<string, Omit<GroundReview, "treeScale" | "regolith">>
 > = {
   G0: {
     ...G1,
@@ -123,7 +129,13 @@ export function parseGroundReview(search: string): GroundReview {
   const scale = Number(params.get("treeScale") ?? "1");
   const treeScale =
     Number.isFinite(scale) && scale >= 0.5 && scale <= 3 ? scale : 1;
-  if (variant === undefined && intensity === undefined && treeScale === 1)
+  const regolith = params.get("regolith") === "1";
+  if (
+    variant === undefined &&
+    intensity === undefined &&
+    treeScale === 1 &&
+    !regolith
+  )
     return NO_REVIEW;
   const base = variant ?? NO_REVIEW;
   // The URL's intensity wins over the variant's (G0 has no drift to scale).
@@ -135,7 +147,7 @@ export function parseGroundReview(search: string): GroundReview {
           name: `${base.name}@${intensity}`,
           ...atIntensity(intensity),
         };
-  return { ...tuned, treeScale };
+  return { ...tuned, treeScale, regolith };
 }
 
 let current: GroundReview | null = null;

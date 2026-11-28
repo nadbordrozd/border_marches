@@ -68,7 +68,9 @@ const KIND_WEIGHTS: Readonly<
   },
   jungle: { bush: 3.4, tree: 2.2, rock: 1, flowers: 2.2, puddle: 0.3 },
   steppe: { bush: 2, tree: 0.8, rock: 2.6, boulder: 0.8, bones: 1, crack: 1 },
-  badlands: { rock: 3, boulder: 1.2, crack: 2, bones: 1, tree: 0.8 },
+  // Cracked badlands (bead bzc.178): sparse, and no code-drawn cracks on
+  // ground that is all cracks.
+  badlands: { rock: 2.4, boulder: 1, bones: 1, tree: 0.8 },
   wasteland: {
     rock: 2.6,
     boulder: 0.8,
@@ -103,7 +105,7 @@ export const DOODAD_DENSITY: Readonly<Record<GroundTerrain, number>> = {
   grass: 1.25,
   jungle: 1.35,
   steppe: 0.95,
-  badlands: 1.05,
+  badlands: 0.8,
   wasteland: 1.15,
   // Sparser, so the glowing cracks of the ground stay the detail.
   volcanic: 0.7,
@@ -126,6 +128,7 @@ const FLAT_SPRITES: ReadonlySet<string> = new Set([
   "leaves",
   "ash",
   "crater",
+  "chips",
 ]);
 
 /**
@@ -140,6 +143,13 @@ const FLAT_SPRITES: ReadonlySet<string> = new Set([
 export const DOODAD_SPRITE_WEIGHT: Readonly<Record<string, number>> = {
   "doodad-badlands-mesa-a": 0,
   "doodad-badlands-pillar-a": 0,
+  // Bead bzc.178: the red-planet crater and round boulders of the old
+  // regolith-derived ground are retired on the cracked badlands; the skull
+  // and ribs are rarer than the rest, so they never read as stamps.
+  "doodad-badlands-crater-a": 0,
+  "doodad-badlands-rocks-b": 0,
+  "doodad-badlands-skull-a": 0.5,
+  "doodad-badlands-ribs-a": 0.5,
   "doodad-steppe-skull-a": 0.3,
   "doodad-steppe-tumbleweed-a": 0.45,
   "doodad-steppe-grass-a": 0.25,

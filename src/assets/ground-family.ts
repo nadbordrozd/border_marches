@@ -56,14 +56,13 @@ export const GROUND_FAMILY: Readonly<Record<Land, ArtGround>> = {
 /** The art families with an imported (Pulp Wars) composed-forest set. */
 export type ForestGround = Exclude<
   ArtGround,
-  "snow" | "sand" | "frosting" | "swamp"
+  "badlands" | "snow" | "sand" | "frosting" | "swamp"
 >;
 
 export const FOREST_GROUNDS: readonly ForestGround[] = [
   "grass",
   "jungle",
   "steppe",
-  "badlands",
   "wasteland",
 ];
 
@@ -71,13 +70,16 @@ export const FOREST_GROUNDS: readonly ForestGround[] = [
  * The forest set (battle tree clumps) each art family uses: its own, or a
  * borrowed one (bead bzc.87: snow borrows the grass family's conifers; bead
  * bzc.88: sand the steppe's; bead bzc.115: frosting the grass family's;
- * bead bzc.126: the swamp the jungle's dense dark clumps).
+ * bead bzc.126: the swamp the jungle's dense dark clumps; bead bzc.178: the
+ * badlands the steppe's).
  */
 export const FOREST_FAMILY: Readonly<Record<ArtGround, ForestGround>> = {
   grass: "grass",
   jungle: "jungle",
   steppe: "steppe",
-  badlands: "badlands",
+  // Bead bzc.178: the imported badlands set (alien mushrooms) is gone; its
+  // battles stand the badlands' own trees (render/battle/assets.ts).
+  badlands: "steppe",
   wasteland: "wasteland",
   snow: "grass",
   sand: "steppe",

@@ -1,0 +1,328 @@
+{
+  "playa-a": {
+    "id": "playa-a",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-2d840579-ef87-4713-8898-421bc6e9e339",
+    "submittedAt": "2026-11-28T21:49:52.999Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "Subject: sun-baked dry cracked earth seen from straight above, the ground running off every edge of the picture with no frame, no rim and no plate. Dried mud broken into many irregular five and six sided flakes of different sizes by thin dark brown cracks #6e4630. Flat flakes of tan #c09062, ochre #b47c48 and rust #a86440, each flake slightly lighter along one edge. A few tiny pebbles. Evenly lit. Painterly 16-bit strategy-game map ground."
+        }
+      ],
+      "image_size": {
+        "width": 400,
+        "height": 400
+      },
+      "no_background": false,
+      "seed": 178101,
+      "outline": "lineless",
+      "detail": "highly detailed",
+      "view": "high top-down",
+      "description": "Subject: sun-baked dry cracked earth seen from straight above, the ground running off every edge of the picture with no frame, no rim and no plate. Dried mud broken into many irregular five and six sided flakes of different sizes by thin dark brown cracks #6e4630. Flat flakes of tan #c09062, ochre #b47c48 and rust #a86440, each flake slightly lighter along one edge. A few tiny pebbles. Evenly lit. Painterly 16-bit strategy-game map ground. Must not include: bricks, paving, cobblestones, flagstones, stone floor, path, road, object, character, animal, building, tree, bush, plant, grass, big rock, water, frame, border, horizon, sky, perspective, text, circles, stripes, polka dots, repeating motif."
+    },
+    "at": "2026-11-28T21:49:53.006Z",
+    "usageUsd": 0.010061726172765097,
+    "candidates": [
+      {
+        "file": "playa-a-0.png",
+        "sha256": "b9e1d3812b08fee4e333498560940d4c2803ad796d420cf767981153d4c851fe",
+        "width": 400,
+        "height": 400
+      }
+    ]
+  },
+  "playa-b": {
+    "id": "playa-b",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-ebefd1ca-16a7-45ad-a70a-7f65e5d612d3",
+    "submittedAt": "2026-11-28T21:50:45.599Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "Subject: sun-baked dry cracked earth seen from straight above, the ground running off every edge of the picture with no frame, no rim and no plate. Dried mud broken into many irregular five and six sided flakes of different sizes by thin dark brown cracks #6e4630. Flat flakes of tan #c09062, ochre #b47c48 and rust #a86440, each flake slightly lighter along one edge. A few tiny pebbles. Evenly lit. Painterly 16-bit strategy-game map ground."
+        }
+      ],
+      "image_size": {
+        "width": 400,
+        "height": 400
+      },
+      "no_background": false,
+      "seed": 178102,
+      "outline": "lineless",
+      "detail": "highly detailed",
+      "view": "high top-down",
+      "description": "Subject: sun-baked dry cracked earth seen from straight above, the ground running off every edge of the picture with no frame, no rim and no plate. Dried mud broken into many irregular five and six sided flakes of different sizes by thin dark brown cracks #6e4630. Flat flakes of tan #c09062, ochre #b47c48 and rust #a86440, each flake slightly lighter along one edge. A few tiny pebbles. Evenly lit. Painterly 16-bit strategy-game map ground. Must not include: bricks, paving, cobblestones, flagstones, stone floor, path, road, object, character, animal, building, tree, bush, plant, grass, big rock, water, frame, border, horizon, sky, perspective, text, circles, stripes, polka dots, repeating motif."
+    },
+    "at": "2026-11-28T21:50:45.604Z",
+    "usageUsd": 0.010552418205473158,
+    "candidates": [
+      {
+        "file": "playa-b-0.png",
+        "sha256": "6aab0843db39ba8dc9d74fe95bbe5bda0feaa018abd475abc9fae7779a331abf",
+        "width": 400,
+        "height": 400
+      }
+    ]
+  },
+  "mudflat-a": {
+    "id": "mudflat-a",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-070fa089-b297-4f98-88de-649d0b453c2d",
+    "submittedAt": "2026-11-28T21:51:35.967Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "Subject: looking straight down at a dry lake bed in a desert valley: only parched cracked clay, nothing else, filling the whole picture edge to edge. Irregular polygon plates of baked clay #b98a60 split by a network of narrow dark fissures #6a4532, big plates and small ones mixed, fine grain and soft patches of paler and rustier clay. Lit from the bottom left. Painterly 16-bit strategy-game map ground."
+        }
+      ],
+      "image_size": {
+        "width": 400,
+        "height": 400
+      },
+      "no_background": false,
+      "seed": 178111,
+      "outline": "lineless",
+      "detail": "highly detailed",
+      "view": "high top-down",
+      "description": "Subject: looking straight down at a dry lake bed in a desert valley: only parched cracked clay, nothing else, filling the whole picture edge to edge. Irregular polygon plates of baked clay #b98a60 split by a network of narrow dark fissures #6a4532, big plates and small ones mixed, fine grain and soft patches of paler and rustier clay. Lit from the bottom left. Painterly 16-bit strategy-game map ground. Must not include: bricks, paving, cobblestones, flagstones, stone floor, path, road, object, character, animal, building, tree, bush, plant, grass, big rock, water, frame, border, horizon, sky, perspective, text, circles, stripes, polka dots, repeating motif."
+    },
+    "at": "2026-11-28T21:51:35.973Z",
+    "usageUsd": 0.01037837502691481,
+    "candidates": [
+      {
+        "file": "mudflat-a-0.png",
+        "sha256": "ff1d6572aea4b5b8c425c8fa3ca563b1e75b9a725580f398875ff5a600ca8aa3",
+        "width": 400,
+        "height": 400
+      }
+    ]
+  },
+  "mudflat-b": {
+    "id": "mudflat-b",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-8e813a87-821e-4ba9-a9ed-5aea6f81081a",
+    "submittedAt": "2026-11-28T21:52:29.374Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "Subject: looking straight down at a dry lake bed in a desert valley: only parched cracked clay, nothing else, filling the whole picture edge to edge. Irregular polygon plates of baked clay #b98a60 split by a network of narrow dark fissures #6a4532, big plates and small ones mixed, fine grain and soft patches of paler and rustier clay. Lit from the bottom left. Painterly 16-bit strategy-game map ground."
+        }
+      ],
+      "image_size": {
+        "width": 400,
+        "height": 400
+      },
+      "no_background": false,
+      "seed": 178112,
+      "outline": "lineless",
+      "detail": "highly detailed",
+      "view": "high top-down",
+      "description": "Subject: looking straight down at a dry lake bed in a desert valley: only parched cracked clay, nothing else, filling the whole picture edge to edge. Irregular polygon plates of baked clay #b98a60 split by a network of narrow dark fissures #6a4532, big plates and small ones mixed, fine grain and soft patches of paler and rustier clay. Lit from the bottom left. Painterly 16-bit strategy-game map ground. Must not include: bricks, paving, cobblestones, flagstones, stone floor, path, road, object, character, animal, building, tree, bush, plant, grass, big rock, water, frame, border, horizon, sky, perspective, text, circles, stripes, polka dots, repeating motif."
+    },
+    "at": "2026-11-28T21:52:29.376Z",
+    "usageUsd": 0.010714414252175225,
+    "candidates": [
+      {
+        "file": "mudflat-b-0.png",
+        "sha256": "e2ba31083de7f537a9fbc843caeea120cdd858bc5de22629726925054dfbeaa4",
+        "width": 400,
+        "height": 400
+      }
+    ]
+  },
+  "flux-a": {
+    "id": "flux-a",
+    "status": "DONE",
+    "endpoint": "create-image-pixflux",
+    "jobId": "sync-e503246d-0558-4072-8415-15e788db9076",
+    "submittedAt": "2026-11-28T21:52:59.664Z",
+    "request": {
+      "endpoint": "create-image-pixflux",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "Subject: a wide flat field of dry cracked earth seen from directly above, filling the whole image edge to edge: irregular polygon flakes of sun-baked tan clay #c09062 with ochre and rust patches, separated by thin dark brown cracks, the same everywhere."
+        }
+      ],
+      "image_size": {
+        "width": 400,
+        "height": 400
+      },
+      "no_background": false,
+      "seed": 178121,
+      "outline": "lineless",
+      "detail": "highly detailed",
+      "view": "high top-down",
+      "shading": "flat shading",
+      "description": "Subject: a wide flat field of dry cracked earth seen from directly above, filling the whole image edge to edge: irregular polygon flakes of sun-baked tan clay #c09062 with ochre and rust patches, separated by thin dark brown cracks, the same everywhere. Must not include: bricks, paving, cobblestones, flagstones, stone floor, path, road, object, character, animal, building, tree, bush, plant, grass, big rock, water, frame, border, horizon, sky, perspective, text, circles, stripes, polka dots, repeating motif."
+    },
+    "at": "2026-11-28T21:52:59.667Z",
+    "usageUsd": 0.008138936916987102,
+    "candidates": [
+      {
+        "file": "flux-a-0.png",
+        "sha256": "47b0e73bd77fe26afa3f9c0049afee619de40e8fb5b2f92eca6d2dc8cf82ab84",
+        "width": 400,
+        "height": 400
+      }
+    ]
+  },
+  "flux-b": {
+    "id": "flux-b",
+    "status": "DONE",
+    "endpoint": "create-image-pixflux",
+    "jobId": "sync-78ed7977-5864-432e-be39-be97e1a42854",
+    "submittedAt": "2026-11-28T21:53:49.154Z",
+    "request": {
+      "endpoint": "create-image-pixflux",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "Subject: a wide flat field of dry cracked earth seen from directly above, filling the whole image edge to edge: irregular polygon flakes of sun-baked tan clay #c09062 with ochre and rust patches, separated by thin dark brown cracks, the same everywhere."
+        }
+      ],
+      "image_size": {
+        "width": 400,
+        "height": 400
+      },
+      "no_background": false,
+      "seed": 178122,
+      "outline": "lineless",
+      "detail": "highly detailed",
+      "view": "high top-down",
+      "shading": "flat shading",
+      "description": "Subject: a wide flat field of dry cracked earth seen from directly above, filling the whole image edge to edge: irregular polygon flakes of sun-baked tan clay #c09062 with ochre and rust patches, separated by thin dark brown cracks, the same everywhere. Must not include: bricks, paving, cobblestones, flagstones, stone floor, path, road, object, character, animal, building, tree, bush, plant, grass, big rock, water, frame, border, horizon, sky, perspective, text, circles, stripes, polka dots, repeating motif."
+    },
+    "at": "2026-11-28T21:53:49.159Z",
+    "usageUsd": 0.010263049867418078,
+    "candidates": [
+      {
+        "file": "flux-b-0.png",
+        "sha256": "c26b4522be50627de96831a215b7aaebd052281d05dae52851784363f3b4c22f",
+        "width": 400,
+        "height": 400
+      }
+    ]
+  },
+  "regolith-a": {
+    "id": "regolith-a",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-52aee766-e274-4485-b282-133d335a53ee",
+    "submittedAt": "2026-11-28T21:54:38.429Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "Subject: Martian ground seen from straight above, the ground running off every edge of the picture with no frame, no rim and no plate. Fine rust-red dust #a85632 with soft shallow wind ripples in darker #8e4428 and lighter #c06c40, many tiny dark red-brown pebbles each casting a small shadow, a very few small shallow craters. Evenly lit, calm. Painterly 16-bit strategy-game map ground."
+        }
+      ],
+      "image_size": {
+        "width": 400,
+        "height": 400
+      },
+      "no_background": false,
+      "seed": 178201,
+      "outline": "lineless",
+      "detail": "highly detailed",
+      "view": "high top-down",
+      "description": "Subject: Martian ground seen from straight above, the ground running off every edge of the picture with no frame, no rim and no plate. Fine rust-red dust #a85632 with soft shallow wind ripples in darker #8e4428 and lighter #c06c40, many tiny dark red-brown pebbles each casting a small shadow, a very few small shallow craters. Evenly lit, calm. Painterly 16-bit strategy-game map ground. Must not include: bricks, paving, cobblestones, flagstones, stone floor, path, road, object, character, animal, building, tree, bush, plant, grass, big rock, water, frame, border, horizon, sky, perspective, text, circles, stripes, polka dots, repeating motif."
+    },
+    "at": "2026-11-28T21:54:38.433Z",
+    "usageUsd": 0.010204773002200657,
+    "candidates": [
+      {
+        "file": "regolith-a-0.png",
+        "sha256": "6fab27fb6bcca1549aa6d271232e83a86e18a47d010a678146c1c68e15ffc650",
+        "width": 400,
+        "height": 400
+      }
+    ]
+  },
+  "regolith-b": {
+    "id": "regolith-b",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-a087e4de-4822-48b2-ab90-cf1250bb8823",
+    "submittedAt": "2026-11-28T21:55:26.831Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "Subject: Martian ground seen from straight above, the ground running off every edge of the picture with no frame, no rim and no plate. Fine rust-red dust #a85632 with soft shallow wind ripples in darker #8e4428 and lighter #c06c40, many tiny dark red-brown pebbles each casting a small shadow, a very few small shallow craters. Evenly lit, calm. Painterly 16-bit strategy-game map ground."
+        }
+      ],
+      "image_size": {
+        "width": 400,
+        "height": 400
+      },
+      "no_background": false,
+      "seed": 178202,
+      "outline": "lineless",
+      "detail": "highly detailed",
+      "view": "high top-down",
+      "description": "Subject: Martian ground seen from straight above, the ground running off every edge of the picture with no frame, no rim and no plate. Fine rust-red dust #a85632 with soft shallow wind ripples in darker #8e4428 and lighter #c06c40, many tiny dark red-brown pebbles each casting a small shadow, a very few small shallow craters. Evenly lit, calm. Painterly 16-bit strategy-game map ground. Must not include: bricks, paving, cobblestones, flagstones, stone floor, path, road, object, character, animal, building, tree, bush, plant, grass, big rock, water, frame, border, horizon, sky, perspective, text, circles, stripes, polka dots, repeating motif."
+    },
+    "at": "2026-11-28T21:55:26.834Z",
+    "usageUsd": 0.009951003074645998,
+    "candidates": [
+      {
+        "file": "regolith-b-0.png",
+        "sha256": "e115782b2683a27fd5053d2650f915efe7b2709e2ff0d2b1e06edd9153d0c3e2",
+        "width": 400,
+        "height": 400
+      }
+    ]
+  },
+  "regolith-c": {
+    "id": "regolith-c",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-445aaeed-7cb7-449a-82ad-c2a140449077",
+    "submittedAt": "2026-11-28T21:56:39.590Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "Subject: looking straight down at the surface of a red planet: only fine iron-red dust and scattered small angular stones, nothing else, filling the whole picture edge to edge. Dust #a4502e with soft drifts of darker #84382a and paler orange #c26e3e, small dark basalt pebbles of mixed sizes lit from the bottom left. Painterly 16-bit strategy-game map ground."
+        }
+      ],
+      "image_size": {
+        "width": 400,
+        "height": 400
+      },
+      "no_background": false,
+      "seed": 178211,
+      "outline": "lineless",
+      "detail": "highly detailed",
+      "view": "high top-down",
+      "description": "Subject: looking straight down at the surface of a red planet: only fine iron-red dust and scattered small angular stones, nothing else, filling the whole picture edge to edge. Dust #a4502e with soft drifts of darker #84382a and paler orange #c26e3e, small dark basalt pebbles of mixed sizes lit from the bottom left. Painterly 16-bit strategy-game map ground. Must not include: bricks, paving, cobblestones, flagstones, stone floor, path, road, object, character, animal, building, tree, bush, plant, grass, big rock, water, frame, border, horizon, sky, perspective, text, circles, stripes, polka dots, repeating motif."
+    },
+    "at": "2026-11-28T21:56:39.594Z",
+    "usageUsd": 0.012849606460995144,
+    "candidates": [
+      {
+        "file": "regolith-c-0.png",
+        "sha256": "bc7341c0f1e39faf1d805a1778618a9d5b56a75bfde8a680f69f2bd8be1c238b",
+        "width": 400,
+        "height": 400
+      }
+    ]
+  }
+}

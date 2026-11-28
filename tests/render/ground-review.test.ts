@@ -59,6 +59,16 @@ describe("ground review switch", () => {
     });
     expect(parseGroundReview("?treeScale=9").treeScale).toBe(1);
   });
+
+  it("swaps in the regolith only when asked (bead bzc.178)", () => {
+    expect(parseGroundReview("?regolith=1")).toMatchObject({
+      name: "default",
+      intensity: GROUND_INTENSITY,
+      regolith: true,
+    });
+    expect(parseGroundReview("?regolith=0")).toBe(NO_REVIEW);
+    expect(parseGroundReview("?groundReview=G2").regolith).toBe(false);
+  });
 });
 
 describe("ground intensity knob (bead bzc.164)", () => {

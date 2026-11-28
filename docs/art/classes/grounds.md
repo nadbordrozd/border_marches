@@ -248,7 +248,7 @@ ground is in `art/bake/grounds.json`:
 | grass | `ground-lab-pixen` grass-q, grass-s, grass-p | `#8bb95e`, 8% |
 | steppe | `grounds-pixen` steppe-c, steppe-d (flatten 0.7) | `#ccb86f`, 7% |
 | jungle | `ground-lab-pixen/grass-p` and `grounds-pixen/swamp-a` (its moss clumps) | `#65a25a`, 10% |
-| badlands | `grounds-pixen/badlands-b`: calm earth with hairline cracks, the calmer red earth asked for | `#b36a45`, 9% |
+| badlands | since bead bzc.178: [cracked earth](#cracked-badlands-bead-bzc178) drawn over grain from `grounds-pixen/badlands-b` and `ground-lab-pixen/sand-p` (was the calm red earth of badlands-b alone) | `#b06e38`, grain 3% before the drawn layers |
 | wasteland | `grounds-pixen` wasteland-d (ash, charred twigs) and badlands-b (cracks), flatten 0.6 | `#79726b`, 8% |
 | snow | `grounds-pixen/sand-a` (its wind ripples read as drifted snow), flatten 0.6 | `#d5e2f5`, 3.5% |
 | volcanic | `grounds-pixen/badlands-b` and `ground-lab-pixen/dirt-s` (cracked rock); cracks overlay kept | `#42373f`, 7% |
@@ -379,3 +379,54 @@ one named constant:
   textures at load is about 65 ms (a lookup table per channel).
 - **Not covered:** battle and town screens tile the ground texture files
   as they are, so they show the grounds at full contrast whatever the knob.
+
+## Cracked badlands (bead bzc.178)
+
+The user: "badlands more like the cracked ground from H2. death valley
+vibe" (the old badlands derived from Martian regolith). The ground is now
+dried earth in small polygonal plates: warm ochre-rust `#b06e38`, dark thin
+cracks with real contrast, a lit lip on each plate's bottom-left edge (the
+sun) and a shaded far edge, plates leaning to rust or pale tan in broad
+zones, a few broken hairlines and small stones.
+
+**Drawn, not generated.** PixelLab cannot draw a continuous crack network:
+6 takes (set `grounds-badlands`, all rejected) gave brick courses,
+cobblestones, a framed courtyard, stripes and a lattice, and the patch
+bomber would cut every crack at its region seams. So the bake draws
+`layers` over the bombed grain (`tools/art/ground-layers.mjs`): a warped,
+jittered Voronoi network on the same torus (plate pitch 30 px, 17% of the
+edges healed so plates differ in size, widths varying per edge), then
+hairlines and stones, and the result is moved back to `mean`. Everything
+tiles at the 12-cell period and has no feature large enough to show the
+repeat. `GROUND_INTENSITY` scales its contrast like any texture.
+
+**Round it.** Roads over badlands pixels use a pale dust palette
+(`DUST_ROAD_COLOURS`, road.ts): a dirt-brown track is lost among brown
+cracks. Doodads (set `badlands-doodads`): a bleached skull, ribs, dead
+thorn scrub, straw tufts and clay chips join `rocks-a`; the red-planet
+crater and round boulders are retired (weight 0), no code-drawn cracks, and
+the density is lower (0.8). The banded red mesas and buttes, the juniper
+groves and the decorations are unchanged: they suit it. In battle the
+ground fills the field 1:1, where the cracks fought the hex grid, so 45% of
+its mean colour is washed over it there (`BATTLE_CALM`,
+render/battle/assets.ts); badlands battles stand the map's gnarled trees,
+junipers and mesquites and its small mesas, in place of the removed alien
+mushroom clumps (two of them enlarged) and the snowy grey rocks.
+
+**Candidates.** Pale tan with large tone blotches (too pastel, patches that
+would repeat); 24 px plates (busy); 40-48 px plates (reads as flagstones);
+muted ochre and pale tan (close to the steppe and road); picked: the warm
+ochre-rust at 30 px pitch, judged against the user's Heroes II reference
+(technique only, nothing copied or sampled).
+
+## Martian regolith (bead bzc.178, review only)
+
+A second drawn ground: deep rust-red dust `#a04a30` with shallow wind
+ripples, small craters, dusky drifts and dark angular pebbles, over grain
+from the sand takes (`surfaces.regolith`,
+`public/assets/terrain/grounds/regolith.png`). No terrain uses it: open the
+game with `?regolith=1` and it is drawn in place of the badlands ground
+(only the ground texture changes; peaks, trees and doodads stay the
+badlands ones). Making it a biome of its own is the user's call.
+PixelLab's regolith takes (3, rejected) were tile grids and cratered
+scenes.

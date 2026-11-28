@@ -48,6 +48,7 @@ import { bayer, driftAt, driftGrid } from "./ground-noise";
 import { groundReview, scaleTint } from "./ground-review";
 import { hash4 } from "./hash";
 import {
+  DUST_ROAD_COLOURS,
   ROAD_COLOURS,
   ROAD_PIXEL,
   ROAD_REACH,
@@ -1027,6 +1028,8 @@ export function paintGround(
           // the smooth land field, wavering, so coasts round their corners.
           let land = !water;
           let shore = Infinity;
+          // Pale dust over the cracked badlands (bead bzc.178).
+          let roadColours = ROAD_COLOURS;
           if (coastBits !== 0) {
             const field = cellField(
               layout.land,
@@ -1095,6 +1098,7 @@ export function paintGround(
                   : kind;
             const rank = code & 15;
             const ground = GROUND_RANK[rank] ?? "grass";
+            if (ground === "badlands") roadColours = DUST_ROAD_COLOURS;
             let lit = true;
             if (patchList.length > 0 && inPatch(wx, wy)) {
               // Trodden earth under a building.
@@ -1147,7 +1151,7 @@ export function paintGround(
           if (links.length > 0) {
             const r = roadPixelAt(links, wx, wy);
             if (r !== ROAD_PIXEL.CLEAR) {
-              put(o, ROAD_COLOURS[r] ?? [0, 0, 0]);
+              put(o, roadColours[r] ?? [0, 0, 0]);
               if (hot !== undefined) hot[o >> 2] = 0;
             }
           }

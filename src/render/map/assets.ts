@@ -8,6 +8,7 @@ import {
   GROUND_OVERLAYS,
   GROUND_TERRAINS,
   GROUND_TEXTURES,
+  REGOLITH_REVIEW_TEXTURE,
   HERO_ASSETS,
   MOUNTAIN_PIECES,
   TOWN_3X2_ASSETS,
@@ -91,6 +92,8 @@ function readPixels(
 /** The manifest entries the map draws. */
 export function mapAssetList(): ImageAsset[] {
   return [
+    // Review only (bead bzc.178): the regolith, loaded when the URL asks.
+    ...(groundReview().regolith ? [REGOLITH_REVIEW_TEXTURE] : []),
     ...Object.values(GROUND_TEXTURES),
     ...Object.values(GROUND_OVERLAYS).filter((a) => a !== undefined),
     GROUND_EDGE_MASK,
@@ -146,7 +149,11 @@ export async function loadMapAssets(base = "/"): Promise<MapAssets> {
   const textures = Object.fromEntries(
     GROUND_TERRAINS.map((terrain) => {
       const asset = GROUND_TEXTURES[terrain];
-      const image = get(asset);
+      const image = get(
+        review.regolith && terrain === "badlands"
+          ? REGOLITH_REVIEW_TEXTURE
+          : asset,
+      );
       // G0 reads the pre-bzc.138 texture files (served by the review pack)
       // at their own size and calms the steppe as it was then.
       const legacy = review.legacy && image instanceof HTMLImageElement;

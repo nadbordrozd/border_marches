@@ -1,0 +1,41 @@
+{
+  "set": "grounds-badlands",
+  "bead": "border_marches-bzc.178",
+  "class": "grounds",
+  "exploration": false,
+  "_doc": "Cracked badlands ground and Martian regolith (bead bzc.178, docs/art/classes/grounds.md). See docs/art/PIPELINE.md. Recipes are never edited after generation: add a new id (new seed) instead. '@name' values come from shared.",
+  "shared": {
+    "pixen": {
+      "outline": "lineless",
+      "detail": "highly detailed",
+      "view": "high top-down"
+    },
+    "flux": {
+      "shading": "flat shading"
+    },
+    "playa": "Subject: sun-baked dry cracked earth seen from straight above, the ground running off every edge of the picture with no frame, no rim and no plate. Dried mud broken into many irregular five and six sided flakes of different sizes by thin dark brown cracks #6e4630. Flat flakes of tan #c09062, ochre #b47c48 and rust #a86440, each flake slightly lighter along one edge. A few tiny pebbles. Evenly lit. Painterly 16-bit strategy-game map ground.",
+    "mudflat": "Subject: looking straight down at a dry lake bed in a desert valley: only parched cracked clay, nothing else, filling the whole picture edge to edge. Irregular polygon plates of baked clay #b98a60 split by a network of narrow dark fissures #6a4532, big plates and small ones mixed, fine grain and soft patches of paler and rustier clay. Lit from the bottom left. Painterly 16-bit strategy-game map ground.",
+    "playaflux": "Subject: a wide flat field of dry cracked earth seen from directly above, filling the whole image edge to edge: irregular polygon flakes of sun-baked tan clay #c09062 with ochre and rust patches, separated by thin dark brown cracks, the same everywhere.",
+    "regolith": "Subject: Martian ground seen from straight above, the ground running off every edge of the picture with no frame, no rim and no plate. Fine rust-red dust #a85632 with soft shallow wind ripples in darker #8e4428 and lighter #c06c40, many tiny dark red-brown pebbles each casting a small shadow, a very few small shallow craters. Evenly lit, calm. Painterly 16-bit strategy-game map ground.",
+    "regolith2": "Subject: looking straight down at the surface of a red planet: only fine iron-red dust and scattered small angular stones, nothing else, filling the whole picture edge to edge. Dust #a4502e with soft drifts of darker #84382a and paler orange #c26e3e, small dark basalt pebbles of mixed sizes lit from the bottom left. Painterly 16-bit strategy-game map ground."
+  },
+  "defaults": {
+    "endpoint": "create-image-pixen",
+    "fragments": [],
+    "noBackground": false,
+    "options": "@pixen",
+    "negative": "bricks, paving, cobblestones, flagstones, stone floor, path, road, object, character, animal, building, tree, bush, plant, grass, big rock, water, frame, border, horizon, sky, perspective, text, circles, stripes, polka dots, repeating motif"
+  },
+  "recipes": [
+    { "id": "playa-a", "concept": "CRACKED EARTH", "width": 400, "height": 400, "seed": 178101, "subject": "@playa" },
+    { "id": "playa-b", "concept": "CRACKED EARTH", "width": 400, "height": 400, "seed": 178102, "subject": "@playa" },
+    { "id": "mudflat-a", "concept": "CRACKED LAKE BED", "width": 400, "height": 400, "seed": 178111, "subject": "@mudflat" },
+    { "id": "mudflat-b", "concept": "CRACKED LAKE BED", "width": 400, "height": 400, "seed": 178112, "subject": "@mudflat" },
+    { "id": "flux-a", "concept": "CRACKED EARTH (pixflux)", "endpoint": "create-image-pixflux", "options": "@flux", "width": 400, "height": 400, "seed": 178121, "subject": "@playaflux" },
+    { "id": "flux-b", "concept": "CRACKED EARTH (pixflux)", "endpoint": "create-image-pixflux", "options": "@flux", "width": 400, "height": 400, "seed": 178122, "subject": "@playaflux" },
+    { "id": "regolith-a", "concept": "MARTIAN REGOLITH", "width": 400, "height": 400, "seed": 178201, "subject": "@regolith" },
+    { "id": "regolith-b", "concept": "MARTIAN REGOLITH", "width": 400, "height": 400, "seed": 178202, "subject": "@regolith" },
+    { "id": "regolith-c", "concept": "MARTIAN REGOLITH (straight down)", "width": 400, "height": 400, "seed": 178211, "subject": "@regolith2" }
+  ],
+  "outputs": []
+}

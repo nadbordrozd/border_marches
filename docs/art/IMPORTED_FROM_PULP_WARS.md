@@ -77,7 +77,7 @@ All from Pulp Wars source at the commit above:
 | grass | NEUTRAL (default Grass) | default Forest |
 | jungle | DINOSAUR | DINOSAUR |
 | steppe | GOBLIN | GOBLIN |
-| badlands | MARTIAN | MARTIAN |
+| badlands | MARTIAN (replaced: bzc.138, bzc.178) | MARTIAN (removed: bzc.178) |
 | wasteland | UNDEAD | UNDEAD |
 
 ## Renames worth knowing
@@ -192,6 +192,16 @@ paths by grounds baked from PixelLab takes in bead bzc.138
 as the baked grounds' colours. The originals stay in Pulp Wars and in this
 repository's git history.
 
+### Badlands forest set
+
+None left. The imported MARTIAN forest pieces and seam clumps
+(`public/assets/chibi/forest/martian/` in Pulp Wars, here
+`terrain/forest/badlands/`) were removed in bead bzc.178: alien mushrooms on
+the cracked Death Valley ground, two of them enlarged twice. Badlands
+battles stand the badlands' own trees
+([classes/grounds.md](classes/grounds.md)); the originals stay in Pulp Wars
+and in this repository's git history.
+
 ### Water
 
 | Source | Destination | Size | sha256 |
@@ -305,26 +315,6 @@ repository's git history.
 | `public/assets/chibi/forest/goblin/chibi-forest-goblin-piece-l-sw-b.png` | `public/assets/terrain/forest/steppe/piece-l-sw-b.png` | 160x184 | `fe5c974573f6a5b37e492d225d6c219df89d3efbc2caf481a54ec438d4e9756f` |
 | `public/assets/chibi/forest/goblin/chibi-forest-goblin-piece-l-se-a.png` | `public/assets/terrain/forest/steppe/piece-l-se-a.png` | 160x184 | `33aeb63b98803fe9620c349ea635197bc7ec2d2f235273205219f7b03bd61dd7` |
 | `public/assets/chibi/forest/goblin/chibi-forest-goblin-piece-l-se-b.png` | `public/assets/terrain/forest/steppe/piece-l-se-b.png` | 160x184 | `f91bc0a9a62956a978838951c85992f6a10461ebf23ac6fb9f9a77f966188d13` |
-| `public/assets/chibi/forest/martian/chibi-forest-martian-piece-1x1-a.png` | `public/assets/terrain/forest/badlands/piece-1x1-a.png` | 80x104 | `02f324944a956c75e30933f1e8f7e57d2f588c83526d27be7d0a75f07646b3fd` |
-| `public/assets/chibi/forest/martian/chibi-forest-martian-piece-1x1-b.png` | `public/assets/terrain/forest/badlands/piece-1x1-b.png` | 80x104 | `2996addc66ec9c963cd5fac28a469116d54e58350fb9bca5668548792cdf9209` |
-| `public/assets/chibi/forest/martian/chibi-forest-martian-piece-1x1-c.png` | `public/assets/terrain/forest/badlands/piece-1x1-c.png` | 80x104 | `eff94e0b29e99b5d56dfe0997b5a82cfa9bd4849b3f432110e3280b957474bf0` |
-| `public/assets/chibi/forest/martian/chibi-forest-martian-piece-2x1-a.png` | `public/assets/terrain/forest/badlands/piece-2x1-a.png` | 160x104 | `72e0e04964a79be58512282b4d2ef31ecaafd23fd7ca3993e89bc0627205a83f` |
-| `public/assets/chibi/forest/martian/chibi-forest-martian-piece-2x1-b.png` | `public/assets/terrain/forest/badlands/piece-2x1-b.png` | 160x104 | `fe5379e3ba5e103d58e57f3bdec68d392b88e30aadfff845d962a91646434260` |
-| `public/assets/chibi/forest/martian/chibi-forest-martian-piece-2x1-c.png` | `public/assets/terrain/forest/badlands/piece-2x1-c.png` | 160x104 | `123fc8fad4b2c3c9a42c32247ca437b31f4ca3c86200015456131ce8ce95232e` |
-| `public/assets/chibi/forest/martian/chibi-forest-martian-piece-1x2-a.png` | `public/assets/terrain/forest/badlands/piece-1x2-a.png` | 80x184 | `86a5f8f05883647c9d668fc9b05e7ecc51be908e9d2b584e39be85e96b5ae756` |
-| `public/assets/chibi/forest/martian/chibi-forest-martian-piece-1x2-b.png` | `public/assets/terrain/forest/badlands/piece-1x2-b.png` | 80x184 | `9bb6a0115709f200d4dc228a7ca22dcc44f5768c34c523a7d264caf725c5bf63` |
-| `public/assets/chibi/forest/martian/chibi-forest-martian-piece-1x2-c.png` | `public/assets/terrain/forest/badlands/piece-1x2-c.png` | 80x184 | `0aa5106311c224aa9c183bda38d808b518c981b15dd4919f1eb59e781e57a5df` |
-| `public/assets/chibi/forest/martian/chibi-forest-martian-piece-2x2-a.png` | `public/assets/terrain/forest/badlands/piece-2x2-a.png` | 160x184 | `f87e14fb198b612566561e4e0b02564cf1171caa9916fe5eccfeba26653e215c` |
-| `public/assets/chibi/forest/martian/chibi-forest-martian-piece-2x2-b.png` | `public/assets/terrain/forest/badlands/piece-2x2-b.png` | 160x184 | `5cc895d52b04dd5300e23dc8cb8dfdb9acdd38b0dfa335b5abf548453f48876f` |
-| `public/assets/chibi/forest/martian/chibi-forest-martian-piece-2x2-c.png` | `public/assets/terrain/forest/badlands/piece-2x2-c.png` | 160x184 | `a1778a0c002cd3a74fef79669574139f90c8c167041467a8fe3106a7f1d73292` |
-| `public/assets/chibi/forest/martian/chibi-forest-martian-piece-l-nw-a.png` | `public/assets/terrain/forest/badlands/piece-l-nw-a.png` | 160x184 | `eb84b5343a0a1fa50d53eb1ff4390ed1fe55ef5e548c2a74b090d1a3a3a83bbf` |
-| `public/assets/chibi/forest/martian/chibi-forest-martian-piece-l-nw-b.png` | `public/assets/terrain/forest/badlands/piece-l-nw-b.png` | 160x184 | `c4cf9d036106ae4a56b006464844e557eec1c5f844ee0c7ed9e73f87e78a9741` |
-| `public/assets/chibi/forest/martian/chibi-forest-martian-piece-l-ne-a.png` | `public/assets/terrain/forest/badlands/piece-l-ne-a.png` | 160x184 | `ffec460cc2108207eb20a7dfbcd85cab13f5f5838baed37b39d68e7e54c49940` |
-| `public/assets/chibi/forest/martian/chibi-forest-martian-piece-l-ne-b.png` | `public/assets/terrain/forest/badlands/piece-l-ne-b.png` | 160x184 | `9d75d7a5b8ef826269451d740830d9bb0efb8dd32c5c39d90f9860360ffb1522` |
-| `public/assets/chibi/forest/martian/chibi-forest-martian-piece-l-sw-a.png` | `public/assets/terrain/forest/badlands/piece-l-sw-a.png` | 160x184 | `1f70f611f97f88843b312996d9b5bd9481c44942c70acc22330a86e52286e78e` |
-| `public/assets/chibi/forest/martian/chibi-forest-martian-piece-l-sw-b.png` | `public/assets/terrain/forest/badlands/piece-l-sw-b.png` | 160x184 | `cb2b0c945ccc5d7d3f52041e6167928ce9477d4b866ce037d94feb823f904e4b` |
-| `public/assets/chibi/forest/martian/chibi-forest-martian-piece-l-se-a.png` | `public/assets/terrain/forest/badlands/piece-l-se-a.png` | 160x184 | `9687dccd9816365ebe6f5043f9950880920d678f438b11d4d2e6460e908a2342` |
-| `public/assets/chibi/forest/martian/chibi-forest-martian-piece-l-se-b.png` | `public/assets/terrain/forest/badlands/piece-l-se-b.png` | 160x184 | `6bf19fd42d2096bcee3fb194c46bf77d430c5a97984a42c6fb2cda3e57802764` |
 | `public/assets/chibi/forest/undead/chibi-forest-undead-piece-1x1-a.png` | `public/assets/terrain/forest/wasteland/piece-1x1-a.png` | 80x104 | `1bfaf8fd20cd8c60f2e1dd25366b36d6c98cabfeaae68acd1b7a2e2b6f7cbb6d` |
 | `public/assets/chibi/forest/undead/chibi-forest-undead-piece-1x1-b.png` | `public/assets/terrain/forest/wasteland/piece-1x1-b.png` | 80x104 | `d39df71c4e980e95ed4a40d0c7172564fa1498c5955c863f8e9adf8add4c523d` |
 | `public/assets/chibi/forest/undead/chibi-forest-undead-piece-1x1-c.png` | `public/assets/terrain/forest/wasteland/piece-1x1-c.png` | 80x104 | `ec59c9a7f158c490323ba5084469e8c6da135f6e776b0ed05338e1f75d6e954e` |
@@ -361,9 +351,6 @@ repository's git history.
 | `public/assets/chibi/forest/goblin/chibi-forest-goblin-seam-2.png` | `public/assets/terrain/forest/steppe/seam-2.png` | 75x64 | `7edba2af6e54c3941e6244cbbce8887bb90cdbb124fcfef17450e29939ec04d1` |
 | `public/assets/chibi/forest/goblin/chibi-forest-goblin-seam-3.png` | `public/assets/terrain/forest/steppe/seam-3.png` | 69x84 | `3bf87dec4e3581dc4664c46def05181d485f3b296fa38c199dd3b99a527ea265` |
 | `public/assets/chibi/forest/goblin/chibi-forest-goblin-seam-4.png` | `public/assets/terrain/forest/steppe/seam-4.png` | 64x58 | `f55e2b4a80756578486947c8e65aa4532bdba82cbcc1b33882af668df0f98884` |
-| `public/assets/chibi/forest/martian/chibi-forest-martian-seam-1.png` | `public/assets/terrain/forest/badlands/seam-1.png` | 50x81 | `a5d6e96d63413402fed459d1e0743c66860e6129f22241799aaff150d38683cd` |
-| `public/assets/chibi/forest/martian/chibi-forest-martian-seam-2.png` | `public/assets/terrain/forest/badlands/seam-2.png` | 67x80 | `a9434296f539654a845e6e4ec974eeed3f1c4e9ee844986862698baed1bf65b2` |
-| `public/assets/chibi/forest/martian/chibi-forest-martian-seam-3.png` | `public/assets/terrain/forest/badlands/seam-3.png` | 62x80 | `122367ef2f71c6dff9e9945ee11d4d3a5d83ee0767bc7982499da723f5691913` |
 | `public/assets/chibi/forest/undead/chibi-forest-undead-seam-1.png` | `public/assets/terrain/forest/wasteland/seam-1.png` | 71x66 | `81ae80549478efba89a736ca3d814631923a4228be90bef43c085f70afeb5ca9` |
 | `public/assets/chibi/forest/undead/chibi-forest-undead-seam-2.png` | `public/assets/terrain/forest/wasteland/seam-2.png` | 72x56 | `73c0569943aebcff375c431af339b187cd1919d753205d77ad7fd3945391e253` |
 | `public/assets/chibi/forest/undead/chibi-forest-undead-seam-3.png` | `public/assets/terrain/forest/wasteland/seam-3.png` | 72x72 | `ff1e8872baa3f64972f719b1376eba8c60a68de7bc2dedb8efe09684e3113f27` |

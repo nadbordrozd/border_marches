@@ -872,6 +872,16 @@
 {"at":"2026-11-28T20:13:29.922Z","set":"chunky-buildings","id":"harbour-horde-r1","endpoint":"generate-image-v2","usd":0.0819654835065206}
 {"at":"2026-11-28T20:15:03.071Z","set":"chunky-buildings","id":"harbour-dwarves-r1","endpoint":"generate-image-v2","usd":0.08203684271706475}
 {"at":"2026-11-28T20:15:48.507Z","set":"icons-artifacts","id":"sea-cutlass-b","endpoint":"generate-image-v2","usd":0.08349120688438416}
+{"at":"2026-11-28T21:49:53.007Z","set":"grounds-badlands","id":"playa-a","endpoint":"create-image-pixen","usd":0.010061726172765097}
+{"at":"2026-11-28T21:50:45.605Z","set":"grounds-badlands","id":"playa-b","endpoint":"create-image-pixen","usd":0.010552418205473158}
+{"at":"2026-11-28T21:51:35.974Z","set":"grounds-badlands","id":"mudflat-a","endpoint":"create-image-pixen","usd":0.01037837502691481}
+{"at":"2026-11-28T21:52:29.387Z","set":"grounds-badlands","id":"mudflat-b","endpoint":"create-image-pixen","usd":0.010714414252175225}
+{"at":"2026-11-28T21:52:59.668Z","set":"grounds-badlands","id":"flux-a","endpoint":"create-image-pixflux","usd":0.008138936916987102}
+{"at":"2026-11-28T21:53:49.161Z","set":"grounds-badlands","id":"flux-b","endpoint":"create-image-pixflux","usd":0.010263049867418078}
+{"at":"2026-11-28T21:54:38.434Z","set":"grounds-badlands","id":"regolith-a","endpoint":"create-image-pixen","usd":0.010204773002200657}
+{"at":"2026-11-28T21:55:26.834Z","set":"grounds-badlands","id":"regolith-b","endpoint":"create-image-pixen","usd":0.009951003074645998}
+{"at":"2026-11-28T21:56:39.596Z","set":"grounds-badlands","id":"regolith-c","endpoint":"create-image-pixen","usd":0.012849606460995144}
+{"at":"2026-11-28T22:04:53.071Z","set":"badlands-doodads","id":"bleached-a","endpoint":"generate-image-v2","usd":0.08306825624571906}
 {"at":"2026-11-28T21:53:02.668Z","set":"candy-peaks","id":"big-c","endpoint":"generate-image-v2","usd":0.08185779245694479}
 {"at":"2026-11-28T21:54:16.949Z","set":"great-massifs","id":"snow-e","endpoint":"generate-image-v2","usd":0.08050046306186252}
 {"at":"2026-11-28T21:55:41.375Z","set":"great-massifs","id":"jungle-c","endpoint":"generate-image-v2","usd":0.080372944911321}

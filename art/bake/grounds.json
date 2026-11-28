@@ -110,25 +110,23 @@
       "swatch": "public/assets/terrain/grounds/jungle-swatch.png"
     },
     "badlands": {
-      "mean": "#b36a45",
-      "spread": 0.09,
-      "flatten": {
-        "radius": 24,
-        "amount": 0.5
-      },
+      "mean": "#b06e38",
+      "spread": 0.03,
+      "flatten": {"radius": 12, "amount": 0.9},
       "period": 960,
       "spacing": 96,
-      "salt": 13804,
+      "salt": 17801,
       "takes": [
-        {
-          "take": "grounds-pixen/badlands-b#0",
-          "crop": [
-            8,
-            8,
-            384,
-            384
-          ]
-        }
+        {"take": "grounds-pixen/badlands-b#0", "crop": [8, 8, 384, 384]},
+        {"take": "ground-lab-pixen/sand-p#0", "crop": [80, 70, 250, 250]}
+      ],
+      "layers": [
+        {"type": "grain", "size": 2, "light": 0.07, "dark": 0.09, "share": 0.2},
+        {"type": "patches", "size": 170, "tint": [1.0, 0.92, 0.86], "cut": 0.62, "dither": 0.08},
+        {"type": "patches", "size": 200, "tint": [1.03, 1.05, 1.06], "cut": 0.64, "dither": 0.08, "salt": 7},
+        {"type": "cracks", "spacing": 30, "jitter": 1.05, "warp": [5, 40, 11], "width": [0.8, 1.5], "healed": 0.17, "colour": "#6e3416", "core": "#4c220e", "alpha": 0.95, "lip": "#e39c56", "lipAlpha": 0.6, "shade": 0.13, "shadeWidth": 3, "tints": [[0.95, 0.89, 0.85], [0.98, 0.96, 0.94], [1.01, 1.0, 0.98], [1.04, 1.04, 1.03]], "step": 0.035, "dome": 0.09, "zone": 230},
+        {"type": "hairlines", "spacing": 15, "colour": "#6e3818", "alpha": 0.35, "share": 0.18},
+        {"type": "stones", "count": 200, "size": [1.2, 3.6], "colour": "#a06a42", "light": "#ecc088", "dark": "#6c3c20", "shadow": 0.26}
       ],
       "output": "public/assets/terrain/grounds/badlands.png",
       "swatch": "public/assets/terrain/grounds/badlands-swatch.png"
@@ -306,6 +304,27 @@
     }
   },
   "surfaces": {
+    "regolith": {
+      "mean": "#a04a30",
+      "spread": 0.035,
+      "flatten": {"radius": 20, "amount": 0.7},
+      "period": 960,
+      "spacing": 96,
+      "salt": 17802,
+      "takes": [
+        {"take": "grounds-pixen/sand-a#0", "crop": [80, 120, 320, 280]},
+        {"take": "ground-lab-pixen/sand-p#0", "crop": [80, 70, 250, 250]}
+      ],
+      "layers": [
+        {"type": "grain", "size": 2, "light": 0.08, "dark": 0.08, "share": 0.17},
+        {"type": "patches", "size": 130, "tint": [0.92, 0.89, 0.92], "cut": 0.6, "dither": 0.09},
+        {"type": "ripples", "waves": [28, 56], "light": 0.08, "dark": 0.08, "bare": 0.5},
+        {"type": "craters", "count": 26, "size": [5, 20], "depth": 0.34, "rim": 0.24, "apart": 80},
+        {"type": "stones", "count": 1100, "size": [0.9, 2.2], "colour": "#70342a", "light": "#c4745a", "dark": "#421a18", "shadow": 0.26, "clump": 120},
+        {"type": "stones", "count": 160, "size": [2.4, 5.5], "colour": "#6c3428", "light": "#cc8264", "dark": "#421c18", "shadow": 0.3, "salt": 5, "clump": 150}
+      ],
+      "output": "public/assets/terrain/grounds/regolith.png"
+    },
     "deck": {
       "mean": "#8e5f36",
       "spread": 0.17,

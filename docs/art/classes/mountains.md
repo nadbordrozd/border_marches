@@ -157,8 +157,9 @@ node art/review/pixel-size.mjs <raw take or directory>...
 
 It prints the rasters whose colour edges fall on a coarser lattice (with no
 argument it checks all of `public/assets`).
-`tests/assets/pixel-size.test.ts` holds every sprite folder to it. Known and
-left alone: two imported Pulp Wars badlands clumps (battle obstacles).
+`tests/assets/pixel-size.test.ts` holds every sprite folder to it, with no
+exceptions (bead bzc.178 removed the imported badlands forest clumps, two of
+them enlarged).
 
 ## Geometry
 

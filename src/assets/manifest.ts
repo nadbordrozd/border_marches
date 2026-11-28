@@ -648,7 +648,7 @@ export const GROUND_SOURCES: Readonly<Record<GroundTerrain, string>> = {
   grass: "NEUTRAL",
   jungle: "DINOSAUR",
   steppe: "GOBLIN",
-  badlands: "MARTIAN",
+  badlands: "none: PixelLab grain and drawn cracks (bead bzc.178)",
   wasteland: "UNDEAD",
   volcanic: "none: PixelLab set grounds-volcanic (bead bzc.83)",
   snow: "none: PixelLab set grounds-snow (bead bzc.87)",
@@ -953,11 +953,6 @@ const FOREST_SEAM_SIZES: Readonly<
     [75, 64],
     [69, 84],
     [64, 58],
-  ],
-  badlands: [
-    [50, 81],
-    [67, 80],
-    [62, 80],
   ],
   wasteland: [
     [71, 66],
@@ -1332,6 +1327,12 @@ const DOODAD_ROWS: readonly (readonly [
   ["badlands", "crater", "a", 37, 24],
   ["badlands", "mesa", "a", 38, 28],
   ["badlands", "pillar", "a", 27, 36],
+  // Cracked badlands (bead bzc.178, set badlands-doodads): sun-bleached.
+  ["badlands", "skull", "a", 34, 36],
+  ["badlands", "ribs", "a", 39, 29],
+  ["badlands", "scrub", "a", 36, 34],
+  ["badlands", "grass", "a", 35, 32],
+  ["badlands", "chips", "a", 35, 27],
   ["wasteland", "stump", "a", 31, 33],
   ["wasteland", "bones", "a", 31, 24],
   ["wasteland", "ash", "a", 36, 19],
@@ -1390,7 +1391,22 @@ export const SPELL_FRAME_ASSETS: readonly ImageAsset[] = FRAME_SCHOOLS.flatMap(
 // -------------------------------------------------------------- registry
 
 /** Every image in the manifest, once. */
+/**
+ * The Martian regolith (bead bzc.178): a ground no map has yet, drawn in
+ * place of the badlands only under the review switch `?regolith=1`
+ * (render/map/ground-review.ts). Baked like the grounds
+ * (art/bake/grounds.json, `surfaces.regolith`).
+ */
+export const REGOLITH_REVIEW_TEXTURE: ImageAsset = {
+  key: "ground-regolith-review",
+  path: "assets/terrain/grounds/regolith.png",
+  w: 960,
+  h: 960,
+  category: "ground-overlay",
+};
+
 export const ALL_ASSETS: readonly ImageAsset[] = [
+  REGOLITH_REVIEW_TEXTURE,
   ...UNIT_ASSETS,
   ...HERO_ASSETS,
   ...PORTRAIT_ASSETS,

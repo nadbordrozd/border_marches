@@ -1,0 +1,47 @@
+{
+  "playa-a#0": {
+    "verdict": "REJECTED",
+    "notes": "cracked flags laid in brick courses with mortar gaps: paving, not ground",
+    "at": "2026-11-28T22:14:14.884Z"
+  },
+  "playa-b#0": {
+    "verdict": "REJECTED",
+    "notes": "separate stacked pebbles in olive browns: a stone floor",
+    "at": "2026-11-28T22:14:15.442Z"
+  },
+  "mudflat-a#0": {
+    "verdict": "REJECTED",
+    "notes": "round cobblestones with black joints and corner colour blots: cobbles",
+    "at": "2026-11-28T22:14:15.746Z"
+  },
+  "mudflat-b#0": {
+    "verdict": "REJECTED",
+    "notes": "a framed courtyard of hexagon flags under a rim of rocks: a scene",
+    "at": "2026-11-28T22:14:16.143Z"
+  },
+  "flux-a#0": {
+    "verdict": "REJECTED",
+    "notes": "a vertical stripe motif on a period: no cracks",
+    "at": "2026-11-28T22:14:16.942Z"
+  },
+  "flux-b#0": {
+    "verdict": "REJECTED",
+    "notes": "a diamond lattice: a grid, no cracks",
+    "at": "2026-11-28T22:14:17.313Z"
+  },
+  "regolith-a#0": {
+    "verdict": "REJECTED",
+    "notes": "rocks and pits repeated in a square tile grid",
+    "at": "2026-11-28T22:14:17.673Z"
+  },
+  "regolith-b#0": {
+    "verdict": "REJECTED",
+    "notes": "a framed scene: craters and bumps on a regular spacing under corner cliffs",
+    "at": "2026-11-28T22:14:17.953Z"
+  },
+  "regolith-c#0": {
+    "verdict": "REJECTED",
+    "notes": "big rimmed craters, a cobble field and outcrops: a scene, far too busy",
+    "at": "2026-11-28T22:14:18.178Z"
+  }
+}

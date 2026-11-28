@@ -19,12 +19,17 @@
 // dithered seam between regions. Everything is periodic in `period`, so the
 // texture tiles. The swatch is the texture's first cell.
 //
+// A ground may then draw `layers` over the bombed grain (bead bzc.178,
+// tools/art/ground-layers.mjs: cracked plates, ripples, stones, craters),
+// moved back to its mean colour.
+//
 // The edge mask (`edge`): the ink-blot take bombed the same way, mixed with
 // a slow periodic noise, stored as a grey PNG whose value v means a reach of
 // (v / 255 * 2 - 1) * range: the brush that cuts the borders between
 // grounds (src/render/map/ground.ts).
 import fs from "node:fs";
 import path from "node:path";
+import { applyLayers, recentre } from "./ground-layers.mjs";
 import { loadConfig, readJson, sha256, writeFileAtomic } from "./lib/common.mjs";
 import { blank, composite, crop, decodePng, encodePng, pixelSha256 } from "./lib/png.mjs";
 
@@ -250,6 +255,9 @@ function bakeGround(name, ground) {
       clamped[o + 3] = 255;
     }
   out.data.set(clamped);
+  // Drawn features over the bombed grain (bead bzc.178: ground-layers.mjs).
+  if (ground.layers !== undefined)
+    recentre(out.data, applyLayers(out.data, period, ground.layers, ground.salt), ground.mean);
   const files = [{ path: ground.output, raster: out, what: `${name} texture` }];
   // A battle surface (bead bzc.160) has no swatch.
   if (ground.swatch !== undefined) files.push({ path: ground.swatch, raster: crop(out, 0, 0, 80, 80), what: `${name} swatch` });

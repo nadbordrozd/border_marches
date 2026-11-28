@@ -1,0 +1,191 @@
+{
+  "bleached-a": {
+    "id": "bleached-a",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "da1d62f0-7bbb-4330-82e5-cf8f8374ebbc",
+    "submittedAt": "2026-11-28T22:02:53.219Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-doodad.txt",
+          "text": "Class: one small calm terrain decoration for a strategy map, seen in three-quarter view looking slightly down, much smaller and less saturated than units, a thin dark outline, simple shapes, flat colours with one shadow tone, no face. It sits directly on the empty transparent background: nothing is drawn under it, no ground patch, no soil disc and no shadow."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: one small sun-bleached desert decoration, each image a different one of these: a bleached ox skull with two short horns, a few bleached white rib bones lying in a row, a dead dry grey-brown thorny scrub bush with bare twigs, a dry straw-tan tuft of dead grass, a small pile of flat broken tan and rust slabs of baked clay. Bone #e8dcc0 with tan shadows #b49a78, dead wood #8a6a4c, small and low, about half of the image wide."
+        }
+      ],
+      "image_size": {
+        "width": 48,
+        "height": 48
+      },
+      "no_background": true,
+      "seed": 178301,
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one small calm terrain decoration for a strategy map, seen in three-quarter view looking slightly down, much smaller and less saturated than units, a thin dark outline, simple shapes, flat colours with one shadow tone, no face. It sits directly on the empty transparent background: nothing is drawn under it, no ground patch, no soil disc and no shadow. Subject: one small sun-bleached desert decoration, each image a different one of these: a bleached ox skull with two short horns, a few bleached white rib bones lying in a row, a dead dry grey-brown thorny scrub bush with bare twigs, a dry straw-tan tuft of dead grass, a small pile of flat broken tan and rust slabs of baked clay. Bone #e8dcc0 with tan shadows #b49a78, dead wood #8a6a4c, small and low, about half of the image wide. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, pedestal, ground plate, soil disc, grass square, platform, background, badge, character, building, tree, cactus, flower, green leaves, person, animal, living creature, bright neon, ground patch, sand plate."
+    },
+    "at": "2026-11-28T22:04:53.067Z",
+    "usageUsd": 0.08306825624571906,
+    "candidates": [
+      {
+        "file": "bleached-a-0.png",
+        "sha256": "68b5e7d991c1d09d31885995018cc29e514a5e7e3350fc67ee6df81273aa6ba9",
+        "width": 48,
+        "height": 48
+      },
+      {
+        "file": "bleached-a-1.png",
+        "sha256": "caa4081902c0e7d59ee79a39ce57c2b04321c6f5e5a682916bad6c3ae12473d1",
+        "width": 48,
+        "height": 48
+      },
+      {
+        "file": "bleached-a-2.png",
+        "sha256": "884676345a15d72f24a6b5c57d44122c10cffd92d8d00b7903e2fca854c050c8",
+        "width": 48,
+        "height": 48
+      },
+      {
+        "file": "bleached-a-3.png",
+        "sha256": "dc870c40e4f065de443b1e4e6ce74716cc428b45bde1bdb0dbe2492843d3156a",
+        "width": 48,
+        "height": 48
+      },
+      {
+        "file": "bleached-a-4.png",
+        "sha256": "13cd8257118e6ecbd683b92e334f23d2c5967da18a8b724c53f026de43f7f27b",
+        "width": 48,
+        "height": 48
+      },
+      {
+        "file": "bleached-a-5.png",
+        "sha256": "fb95d7e8f71aa6e51a922d4ff19b14dd81aa41151f794ffb3d08082eb7f0e54a",
+        "width": 48,
+        "height": 48
+      },
+      {
+        "file": "bleached-a-6.png",
+        "sha256": "701db74533568bb0ea75393c2385ed34bbf41ed78549872de5ae63dc35b44fe6",
+        "width": 48,
+        "height": 48
+      },
+      {
+        "file": "bleached-a-7.png",
+        "sha256": "214d00d473cf3e5a40640b7eca480addba8b609bbd1df76cac55aeb15e602830",
+        "width": 48,
+        "height": 48
+      },
+      {
+        "file": "bleached-a-8.png",
+        "sha256": "91768621c7e471f55987ae9370dd8b0b66740a8446a68ae4dadc0a4985d43917",
+        "width": 48,
+        "height": 48
+      },
+      {
+        "file": "bleached-a-9.png",
+        "sha256": "57e28faf212f20b82aa5aeb6f5cc06eed1f342b2d3bbf173262762c2308bfe39",
+        "width": 48,
+        "height": 48
+      },
+      {
+        "file": "bleached-a-10.png",
+        "sha256": "141b86e67f0037ed2be5feeeb9443cdf352e4613b4a06db21d1a55fb282e3a96",
+        "width": 48,
+        "height": 48
+      },
+      {
+        "file": "bleached-a-11.png",
+        "sha256": "67f96e51e67285cb7cf47372f5be358386dd97b75bcdc930dab9c8717b7fec78",
+        "width": 48,
+        "height": 48
+      },
+      {
+        "file": "bleached-a-12.png",
+        "sha256": "e0dd0fce4a34036b01694d22a31ae42874e3c1ce1140464b08ac034a057f02eb",
+        "width": 48,
+        "height": 48
+      },
+      {
+        "file": "bleached-a-13.png",
+        "sha256": "33b73a643b6f9231874df9de62a33771f65188b9e9a28cb04b475650f7792106",
+        "width": 48,
+        "height": 48
+      },
+      {
+        "file": "bleached-a-14.png",
+        "sha256": "f51d02835bd515f908fa7a9724768f528fb8e19b65b3035a2646bad2de01f4bf",
+        "width": 48,
+        "height": 48
+      },
+      {
+        "file": "bleached-a-15.png",
+        "sha256": "e63c432c2c1562d3578995d5b4892c534be58bd573885a60b8bf63ea04bae427",
+        "width": 48,
+        "height": 48
+      },
+      {
+        "file": "bleached-a-16.png",
+        "sha256": "14096b5fbd965da47ec8139ecc4ca0c3f2632b5a9290c4015688a429873519ff",
+        "width": 48,
+        "height": 48
+      },
+      {
+        "file": "bleached-a-17.png",
+        "sha256": "4b18a91a84aa241ecc8551a6d292edd9a89d4d74f52a8cff3565fd1603c46537",
+        "width": 48,
+        "height": 48
+      },
+      {
+        "file": "bleached-a-18.png",
+        "sha256": "dddf010c8454502973e3daca1d9639ac78cf76070a70936b6c3367e49a9dfefa",
+        "width": 48,
+        "height": 48
+      },
+      {
+        "file": "bleached-a-19.png",
+        "sha256": "a54cdb6a7b2ad494f59d7a56314870d464008f94044f6daa2e5a85487c7420a4",
+        "width": 48,
+        "height": 48
+      },
+      {
+        "file": "bleached-a-20.png",
+        "sha256": "e381fec15a0994a93aec763c4811c5209e3ff990ff42cada4d6da97cd4e2daa0",
+        "width": 48,
+        "height": 48
+      },
+      {
+        "file": "bleached-a-21.png",
+        "sha256": "6725893f48ea2c35e19c2dd07339ab123d3c19c686fc7ae9f7aa24222fcc0b84",
+        "width": 48,
+        "height": 48
+      },
+      {
+        "file": "bleached-a-22.png",
+        "sha256": "6fe4d690a4cd68c0cd87eba943063f96f6e980da3eb5d424e93d81b5294a8327",
+        "width": 48,
+        "height": 48
+      },
+      {
+        "file": "bleached-a-23.png",
+        "sha256": "d7d85f11a3c6b298279571b3aa1d85c6f29174b7143a12f4436b51d2d1788bc4",
+        "width": 48,
+        "height": 48
+      },
+      {
+        "file": "bleached-a-24.png",
+        "sha256": "eb4912cc3de410103487c94f6dea4446eb2283867cc6fe6547547e87269500ae",
+        "width": 48,
+        "height": 48
+      }
+    ]
+  }
+}

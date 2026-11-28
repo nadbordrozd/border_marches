@@ -1,0 +1,105 @@
+{
+  "set": "badlands-doodads",
+  "bead": "border_marches-bzc.178",
+  "class": "doodads",
+  "exploration": false,
+  "_doc": "Sparse sun-bleached clutter of the cracked badlands (bead bzc.178): generate-image-v2 at 48 x 48, a mixed subject, cropped to the opaque box plus 1 px. Layers: style, light, class-doodad, subject. Recipes are never edited after generation: add a new id (new seed) instead.",
+  "shared": {},
+  "defaults": {
+    "endpoint": "generate-image-v2",
+    "fragments": [
+      "style",
+      "light-south-west",
+      "class-doodad"
+    ],
+    "noBackground": true
+  },
+  "recipes": [
+    {
+      "id": "bleached-a",
+      "concept": "BLEACHED BADLANDS DOODADS",
+      "width": 48,
+      "height": 48,
+      "seed": 178301,
+      "subject": "Subject: one small sun-bleached desert decoration, each image a different one of these: a bleached ox skull with two short horns, a few bleached white rib bones lying in a row, a dead dry grey-brown thorny scrub bush with bare twigs, a dry straw-tan tuft of dead grass, a small pile of flat broken tan and rust slabs of baked clay. Bone #e8dcc0 with tan shadows #b49a78, dead wood #8a6a4c, small and low, about half of the image wide.",
+      "negative": "tree, cactus, flower, green leaves, person, animal, living creature, bright neon, ground patch, sand plate"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "public/assets/terrain/doodads/badlands/skull-a.png",
+      "from": "bleached-a#0",
+      "width": 34,
+      "height": 36,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 9,
+          "y": 6,
+          "width": 34,
+          "height": 36
+        }
+      ]
+    },
+    {
+      "path": "public/assets/terrain/doodads/badlands/ribs-a.png",
+      "from": "bleached-a#7",
+      "width": 39,
+      "height": 29,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 5,
+          "y": 10,
+          "width": 39,
+          "height": 29
+        }
+      ]
+    },
+    {
+      "path": "public/assets/terrain/doodads/badlands/scrub-a.png",
+      "from": "bleached-a#10",
+      "width": 36,
+      "height": 34,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 6,
+          "y": 7,
+          "width": 36,
+          "height": 34
+        }
+      ]
+    },
+    {
+      "path": "public/assets/terrain/doodads/badlands/grass-a.png",
+      "from": "bleached-a#16",
+      "width": 35,
+      "height": 32,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 6,
+          "y": 9,
+          "width": 35,
+          "height": 32
+        }
+      ]
+    },
+    {
+      "path": "public/assets/terrain/doodads/badlands/chips-a.png",
+      "from": "bleached-a#21",
+      "width": 35,
+      "height": 27,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 7,
+          "y": 11,
+          "width": 35,
+          "height": 27
+        }
+      ]
+    }
+  ]
+}

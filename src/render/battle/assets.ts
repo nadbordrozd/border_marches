@@ -15,6 +15,8 @@ import type {
   ImageAsset,
   UnitAsset,
 } from "../../assets/manifest.ts";
+import { PEAK_ASSETS } from "../../assets/peaks.ts";
+import { treesOf } from "../../assets/trees.ts";
 import type { Terrain } from "../../core/map/types.ts";
 import { conditionKindIds, hexIndex } from "../../core/battle/index.ts";
 import type { Hex } from "../../core/battle/index.ts";
@@ -182,6 +184,44 @@ export function unitAssetFor(creatureId: string): UnitAsset {
   return unitArt(creatureId);
 }
 
+/** The badlands' battle trees: the gnarled trees, junipers and mesquites of the map. */
+const BADLANDS_CLUMPS: readonly ImageAsset[] = [
+  "gnarled",
+  "juniper",
+  "mesquite",
+].flatMap((species) => treesOf("badlands", species));
+
+/** The badlands' battle rocks: the small banded mesas of the map's ranges. */
+const BADLANDS_MESAS: readonly ImageAsset[] = PEAK_ASSETS.filter(
+  (peak) => peak.terrain === "badlands" && peak.tier === "peak",
+);
+
+/**
+ * The cracked badlands fill the battlefield 1:1, where their dark cracks
+ * fight the hex grid: the share of their own mean colour washed over them.
+ */
+const BATTLE_CALM: Readonly<Partial<Record<GroundTerrain, [string, number]>>> =
+  { badlands: ["#b06e38", 0.45] };
+
+/** A ground texture calmed for the battlefield ({@link BATTLE_CALM}). */
+function calmed(
+  terrain: GroundTerrain,
+  image: HTMLImageElement,
+): HTMLImageElement | HTMLCanvasElement {
+  const calm = BATTLE_CALM[terrain];
+  if (calm === undefined) return image;
+  const canvas = document.createElement("canvas");
+  canvas.width = image.naturalWidth;
+  canvas.height = image.naturalHeight;
+  const ctx = canvas.getContext("2d");
+  if (ctx === null) return image;
+  ctx.drawImage(image, 0, 0);
+  ctx.fillStyle = calm[0];
+  ctx.globalAlpha = calm[1];
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+  return canvas;
+}
+
 /** Art for one obstacle hex: a small tree clump or a lone low rock. */
 export interface ObstacleArt {
   readonly asset: ImageAsset;
@@ -191,7 +231,9 @@ export interface ObstacleArt {
 /**
  * Obstacle art by battle seed and hex (deterministic, rendering only): the
  * terrain's forest seam clumps (small single clumps) and the low single
- * mountain pieces, drawn 1:1. Two thirds trees, one third rocks.
+ * mountain pieces, drawn 1:1. Two thirds trees, one third rocks. The
+ * badlands stand their own lone trees and small mesas instead (bead
+ * bzc.178).
  */
 export function obstacleArt(
   terrain: GroundTerrain,
@@ -199,8 +241,10 @@ export function obstacleArt(
   h: Hex,
 ): ObstacleArt {
   const roll = hashInts(seed, hexIndex(h), 0xb47);
-  const seams = FOREST_SETS[terrain].seams;
-  const rocks = mountainPieces("low-single");
+  const seams: readonly ImageAsset[] =
+    terrain === "badlands" ? BADLANDS_CLUMPS : FOREST_SETS[terrain].seams;
+  const rocks: readonly ImageAsset[] =
+    terrain === "badlands" ? BADLANDS_MESAS : mountainPieces("low-single");
   if (roll % 3 !== 0 && seams.length > 0) {
     const asset = seams[(roll >>> 4) % seams.length] as ImageAsset;
     return { asset, kind: "trees" };
@@ -294,7 +338,7 @@ export async function loadBattleArt(
     ? dressNaval(naval.art, await loadNavalImages())
     : undefined;
   return {
-    ground: water ?? (await groundP),
+    ground: water ?? calmed(terrain, await groundP),
     ...(land !== undefined ? { land } : {}),
     ...(dressed ? { naval: dressed } : {}),
     units,
