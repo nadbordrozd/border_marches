@@ -51,6 +51,10 @@ function terrainSprites(state: GameState): string[] {
       (p) => `peak ${p.key} ${box(p)} foot ${p.baseX},${p.baseY}`,
     ),
     ...plan.doodads.doodads.map((d) => `doodad ${d.spec.key} ${box(d)}`),
+    // The scenery (bead bzc.194).
+    ...[...plan.scenery.patches, ...plan.scenery.clumps].map(
+      (s) => `scenery ${s.asset.key} ${box(s)}`,
+    ),
     ...plan.bands.map(
       (b) => `band ${b.key} ${box(b)} ${b.trees.map((t) => t.key).join("+")}`,
     ),

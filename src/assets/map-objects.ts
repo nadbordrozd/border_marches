@@ -304,8 +304,9 @@ export interface ReusedObjectArt {
 }
 
 /**
- * Types that already had art keep it: the resource pickups, the chest and
- * the wishing well. Each foot is the bottom centre of the image's opaque box.
+ * Types that already had art keep it: the wishing well (the resource
+ * pickups and the chest had their 40 px art here until bead bzc.194 drew
+ * them larger). Each foot is the bottom centre of the image's opaque box.
  * The four mines reused their older, smaller art (sawmill, mined mountain,
  * gold claim, essence spring) until bead bzc.30 gave them 2x2-scale studio
  * sprites; that older art stays in the manifest but is no longer drawn.
@@ -313,18 +314,6 @@ export interface ReusedObjectArt {
 export const REUSED_OBJECT_ART: readonly ReusedObjectArt[] = (
   [
     ["wishing-well", "", "wishing-well", "objects/wishing-well", 40, 66],
-    ["treasure-chest", "", "treasure", "objects/treasure", 20, 37],
-    ["resource-pile", "wood", "wood-pile", "objects/wood-pile", 20, 34],
-    ["resource-pile", "ore", "ore-pile", "objects/ore-pile", 20, 35],
-    ["resource-pile", "gold", "gold-pile", "objects/gold-pile", 19, 32],
-    [
-      "resource-pile",
-      "essence",
-      "essence-crystals",
-      "objects/essence-crystals",
-      20,
-      34,
-    ],
   ] as const
 ).map(([type, variant, key, file, x, y]) => ({
   type,
@@ -415,9 +404,15 @@ const ART_ROWS: readonly (readonly [
   ["landfall-wreck", "medium", 90, 78, "wreck-a#1"],
   ["landfall-wreck", "large", 121, 106, "wreck-a#2"],
   ["keepers-vault", "", 159, 105, "vault-a#0"],
-  ["campfire", "", 32, 30, "pickups-a#2"],
+  // The pickups redrawn larger (bead bzc.194, set big-pickups).
+  ["resource-pile", "wood", 56, 48, "@big-pickups/piles-a#0"],
+  ["resource-pile", "ore", 62, 35, "@big-pickups/piles-a#5"],
+  ["resource-pile", "gold", 55, 49, "@big-pickups/piles-a#8"],
+  ["resource-pile", "essence", 54, 53, "@big-pickups/piles-a#14"],
+  ["treasure-chest", "", 51, 58, "@big-pickups/treasures-a#0"],
+  ["campfire", "", 54, 49, "@big-pickups/treasures-a#4"],
   ["loose-artifact", "", 32, 31, "pickups-a#7"],
-  ["loose-scroll", "", 30, 26, "pickups-a#9"],
+  ["loose-scroll", "", 52, 38, "@big-pickups/treasures-a#8"],
   ["fallen-adventurer", "", 53, 48, "sites-d#7"],
   ["obelisk", "", 38, 60, "gates-a#0"],
   ["keymasters-tent", "red", 46, 53, "sites-e#8"],
@@ -444,10 +439,10 @@ const ART_ROWS: readonly (readonly [
   ["one-way-waystone", "", 50, 52, "sites-c#8"],
   ["pylon", "", 33, 62, "sites-c#12"],
   ["event-tile", "", 26, 24, "pickups-a#29"],
-  ["sealed-box", "", 30, 32, "pickups-a#10"],
+  ["sealed-box", "", 54, 48, "@big-pickups/treasures-a#14"],
   ["sign", "", 38, 50, "sites-e#0"],
   // The Mystery Bag (bead bzc.105, set artifact-pickups).
-  ["mystery-bag", "", 27, 31, "@artifact-pickups/mystery-a#15"],
+  ["mystery-bag", "", 46, 51, "@big-pickups/bags-a#0"],
   // Winter sites (bead bzc.87): studio set winter-objects.
   ["frost-giants-barrow", "small", 58, 51, "@winter-objects/barrow-a#0"],
   ["frost-giants-barrow", "medium", 85, 72, "@winter-objects/barrow-a#1"],
@@ -497,18 +492,19 @@ const ART_ROWS: readonly (readonly [
   ["coral-grotto", "large", 121, 108, "@sea-objects/coral-grotto-a#3"],
   ["krakens-deep", "", 146, 108, "@sea-objects/krakens-deep-a#0"],
   // Sea pickups float at the pickup seat; the bob and ripple are code.
-  ["flotsam", "", 31, 27, "@sea-objects/pickups-a#0"],
-  ["sea-chest", "", 26, 30, "@sea-objects/pickups-a#9"],
-  ["castaway", "", 31, 31, "@sea-objects/pickups-a#19"],
-  ["message-in-a-bottle", "", 30, 29, "@sea-objects/pickups-a#29"],
+  ["flotsam", "", 62, 48, "@big-pickups/sea-a#1"],
+  ["sea-chest", "", 50, 50, "@big-pickups/sea-a#5"],
+  ["castaway", "", 60, 51, "@big-pickups/sea-a#8"],
+  ["message-in-a-bottle", "", 54, 40, "@big-pickups/sea-a#12"],
   // The Moored Boat is the moored ship (set ships), 96 px wide on its cell.
   ["moored-boat", "", 96, 82, "@ships/moored-a#0"],
   ["whirlpool", "", 60, 50, "@sea-objects/tiny-a#15"],
 ];
 
 /**
- * The cloth a loose artifact's own 32 px icon rests on (bead bzc.105, set
- * artifact-pickups): not an object type of its own; the renderer
+ * The cushion a loose artifact's own 32 px icon rests on (bead bzc.105; a
+ * plump tasselled cushion since bead bzc.194, set big-pickups): not an
+ * object type of its own; the renderer
  * (`artifactPickupEntry` in src/render/map/scene.ts) draws it under the
  * icon, its foot on the pickup's seat.
  */
@@ -518,11 +514,11 @@ export const ARTIFACT_CLOTH: ImageAsset & {
 } = {
   key: "map-object-artifact-cloth",
   path: "assets/objects/map/artifact-cloth.png",
-  w: 38,
-  h: 17,
+  w: 60,
+  h: 29,
   category: "map-object",
-  foot: { x: 19, y: 16 },
-  source: "artifact-pickups/cloth-a#0",
+  foot: { x: 30, y: 28 },
+  source: "big-pickups/bags-a#5",
 };
 
 export const MAP_OBJECT_ASSETS: readonly MapObjectAsset[] = ART_ROWS.map(

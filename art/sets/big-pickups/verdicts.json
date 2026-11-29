@@ -1,0 +1,72 @@
+{
+  "piles-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "resource-pile-wood: clear silhouette at 1x, no ground plate (bzc.194)",
+    "at": "2026-11-28T23:58:59.014Z"
+  },
+  "piles-a#5": {
+    "verdict": "ACCEPTED",
+    "notes": "resource-pile-ore: clear silhouette at 1x, no ground plate (bzc.194)",
+    "at": "2026-11-28T23:58:59.109Z"
+  },
+  "piles-a#8": {
+    "verdict": "ACCEPTED",
+    "notes": "resource-pile-gold: clear silhouette at 1x, no ground plate (bzc.194)",
+    "at": "2026-11-28T23:58:59.223Z"
+  },
+  "piles-a#14": {
+    "verdict": "ACCEPTED",
+    "notes": "resource-pile-essence: clear silhouette at 1x, no ground plate (bzc.194)",
+    "at": "2026-11-28T23:58:59.321Z"
+  },
+  "treasures-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "treasure-chest: clear silhouette at 1x, no ground plate (bzc.194)",
+    "at": "2026-11-28T23:58:59.410Z"
+  },
+  "treasures-a#4": {
+    "verdict": "ACCEPTED",
+    "notes": "campfire: clear silhouette at 1x, no ground plate (bzc.194)",
+    "at": "2026-11-28T23:58:59.511Z"
+  },
+  "treasures-a#8": {
+    "verdict": "ACCEPTED",
+    "notes": "loose-scroll: clear silhouette at 1x, no ground plate (bzc.194)",
+    "at": "2026-11-28T23:58:59.607Z"
+  },
+  "treasures-a#14": {
+    "verdict": "ACCEPTED",
+    "notes": "sealed-box: clear silhouette at 1x, no ground plate (bzc.194)",
+    "at": "2026-11-28T23:58:59.717Z"
+  },
+  "bags-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "mystery-bag: clear silhouette at 1x, no ground plate (bzc.194)",
+    "at": "2026-11-28T23:58:59.818Z"
+  },
+  "bags-a#5": {
+    "verdict": "ACCEPTED",
+    "notes": "artifact-cloth: clear silhouette at 1x, no ground plate (bzc.194)",
+    "at": "2026-11-28T23:58:59.924Z"
+  },
+  "sea-a#1": {
+    "verdict": "ACCEPTED",
+    "notes": "flotsam: clear silhouette at 1x, no ground plate (bzc.194)",
+    "at": "2026-11-28T23:59:00.034Z"
+  },
+  "sea-a#5": {
+    "verdict": "ACCEPTED",
+    "notes": "sea-chest: clear silhouette at 1x, no ground plate (bzc.194)",
+    "at": "2026-11-28T23:59:00.129Z"
+  },
+  "sea-a#8": {
+    "verdict": "ACCEPTED",
+    "notes": "castaway: clear silhouette at 1x, no ground plate (bzc.194)",
+    "at": "2026-11-28T23:59:00.229Z"
+  },
+  "sea-a#12": {
+    "verdict": "ACCEPTED",
+    "notes": "message-in-a-bottle: clear silhouette at 1x, no ground plate (bzc.194)",
+    "at": "2026-11-28T23:59:00.323Z"
+  }
+}

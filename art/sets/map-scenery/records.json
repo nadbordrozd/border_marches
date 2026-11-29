@@ -1,0 +1,1982 @@
+{
+  "grass-clumps-a": {
+    "id": "grass-clumps-a",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "40ad9214-3e6a-44d9-9e10-f59801147fa6",
+    "submittedAt": "2026-11-28T23:51:05.069Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-doodad.txt",
+          "text": "Class: one small calm terrain decoration for a strategy map, seen in three-quarter view looking slightly down, much smaller and less saturated than units, a thin dark outline, simple shapes, flat colours with one shadow tone, no face. It sits directly on the empty transparent background: nothing is drawn under it, no ground patch, no soil disc and no shadow."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: one low leafy meadow decoration, each image a different one of these: a wide low round leafy green bush #4f8a34 made of a few big leaf clumps; a thick clump of tall green grass blades #6a9a3a with a few pale seed heads; two low mossy grey stones with grass blades growing round them; an old short cut tree stump of brown wood #7a5230 with a pale top and a few leaves sprouting from it. Wide and low, about three quarters of the image wide and half of it tall."
+        }
+      ],
+      "image_size": {
+        "width": 64,
+        "height": 64
+      },
+      "no_background": true,
+      "seed": 19501,
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one small calm terrain decoration for a strategy map, seen in three-quarter view looking slightly down, much smaller and less saturated than units, a thin dark outline, simple shapes, flat colours with one shadow tone, no face. It sits directly on the empty transparent background: nothing is drawn under it, no ground patch, no soil disc and no shadow. Subject: one low leafy meadow decoration, each image a different one of these: a wide low round leafy green bush #4f8a34 made of a few big leaf clumps; a thick clump of tall green grass blades #6a9a3a with a few pale seed heads; two low mossy grey stones with grass blades growing round them; an old short cut tree stump of brown wood #7a5230 with a pale top and a few leaves sprouting from it. Wide and low, about three quarters of the image wide and half of it tall. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, pedestal, ground plate, soil disc, grass square, platform, background, badge, character, building, person, animal, coins, gold, gem, chest, sack, flower pot, square tile."
+    },
+    "at": "2026-11-28T23:52:59.321Z",
+    "usageUsd": 0.08339580096138849,
+    "candidates": [
+      {
+        "file": "grass-clumps-a-0.png",
+        "sha256": "a90dce55f248d3bfc9868c99bf248755828e4aa5ecc8feec6a6a0622a3a80170",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "grass-clumps-a-1.png",
+        "sha256": "ecf397372011cc916abc5c7ac4e779839916666e63b3135052c479971d6d4f63",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "grass-clumps-a-2.png",
+        "sha256": "bff6d2f2a55f50dcc9db30f6cc0b26a3efcb03d8c90642baee1856294a9b4189",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "grass-clumps-a-3.png",
+        "sha256": "2162b8a507352fc3db64f8b945bea5e2f4dea5396368f76b850f256caa29bd7b",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "grass-clumps-a-4.png",
+        "sha256": "26d2996a6be5f4e3bf5b5fb256edd853481ff8bddf4535c0fee1c43d99b0228c",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "grass-clumps-a-5.png",
+        "sha256": "1610089da3ae30aafb988f0df77c4594d597c9f53388b94c76299aa4a860a021",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "grass-clumps-a-6.png",
+        "sha256": "1f8b1c83e3332c1fa50252908e12717f322892e11e6bd68fd9f568f85c512e3c",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "grass-clumps-a-7.png",
+        "sha256": "7becde643c3d5936d781a9daf42c55dc2f5cc6230759e7a1ff391472074379fc",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "grass-clumps-a-8.png",
+        "sha256": "d8506f6681ae110af11ec52ecef289fc79cfe0878b5ff611409d4917485fcb46",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "grass-clumps-a-9.png",
+        "sha256": "1098518b8885f614347b629206b1a2e8603e9ec02a46e8b38884bdf2f68ef54b",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "grass-clumps-a-10.png",
+        "sha256": "92d03775a61cf2eb990c7009f8e9f9dcd5e9441d6e8fb6225c6024c0f5e8ff12",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "grass-clumps-a-11.png",
+        "sha256": "e07a2787cee5853a662aa335e5b59210879c3f252ee74d1e5b81063e8421925d",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "grass-clumps-a-12.png",
+        "sha256": "3ab67b50820a7a21c086b99cb70f93ce14eff8b8dc2c5f6ff5bbefd582163fa5",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "grass-clumps-a-13.png",
+        "sha256": "9758346529c2aab1501190b1e4cb1f457c71382326ee5fcfd77eb6aeb7cf9763",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "grass-clumps-a-14.png",
+        "sha256": "2634d9256bf4ba3cf49906e0f431d4196d6015f368b69860ec5f60367d6f84ba",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "grass-clumps-a-15.png",
+        "sha256": "b68c9f9a366c6ce4488b6c90bf59f1d73a99ad5abf9bb640a1af9c2b6209c2c9",
+        "width": 64,
+        "height": 64
+      }
+    ]
+  },
+  "grass-patches-a": {
+    "id": "grass-patches-a",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "181e5f00-fa32-4054-8238-07fd4a2fcdb5",
+    "submittedAt": "2026-11-28T23:52:59.400Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-doodad.txt",
+          "text": "Class: one small calm terrain decoration for a strategy map, seen in three-quarter view looking slightly down, much smaller and less saturated than units, a thin dark outline, simple shapes, flat colours with one shadow tone, no face. It sits directly on the empty transparent background: nothing is drawn under it, no ground patch, no soil disc and no shadow."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: one wide, very flat, sparse meadow decoration seen from above and a little from the front, spread across the image from left to right with gaps between its parts, each image a different one of these: a drift of many tiny white and yellow wildflowers among short grass leaves; a wide spread of short dark-green grass tufts #5a8a30; a small irregular shallow blue puddle #6aa0c8 with a few grass blades and two little stones at its edge; a scatter of small grey pebbles and a few clover leaves. Nearly the full image wide and only about half of the image tall."
+        }
+      ],
+      "image_size": {
+        "width": 128,
+        "height": 64
+      },
+      "no_background": true,
+      "seed": 19502,
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one small calm terrain decoration for a strategy map, seen in three-quarter view looking slightly down, much smaller and less saturated than units, a thin dark outline, simple shapes, flat colours with one shadow tone, no face. It sits directly on the empty transparent background: nothing is drawn under it, no ground patch, no soil disc and no shadow. Subject: one wide, very flat, sparse meadow decoration seen from above and a little from the front, spread across the image from left to right with gaps between its parts, each image a different one of these: a drift of many tiny white and yellow wildflowers among short grass leaves; a wide spread of short dark-green grass tufts #5a8a30; a small irregular shallow blue puddle #6aa0c8 with a few grass blades and two little stones at its edge; a scatter of small grey pebbles and a few clover leaves. Nearly the full image wide and only about half of the image tall. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, pedestal, ground plate, soil disc, grass square, platform, background, badge, character, building, person, animal, coins, gold, gem, chest, sack, flower pot, square tile."
+    },
+    "at": "2026-11-28T23:54:17.770Z",
+    "usageUsd": 0.08078881846533882,
+    "candidates": [
+      {
+        "file": "grass-patches-a-0.png",
+        "sha256": "775ac09453726b2d787f0e20c00da7ddc5dca6df12ad147bbcb217affefefbde",
+        "width": 128,
+        "height": 64
+      },
+      {
+        "file": "grass-patches-a-1.png",
+        "sha256": "31845b291db660ab85a1071dad0a1c770997224b8d4a8643c29f45af2c94af4e",
+        "width": 128,
+        "height": 64
+      },
+      {
+        "file": "grass-patches-a-2.png",
+        "sha256": "d041ee80cf53654cd403e7e24e4f47217e17a375f4579c538909cdf543575160",
+        "width": 128,
+        "height": 64
+      },
+      {
+        "file": "grass-patches-a-3.png",
+        "sha256": "d2cf1e7bef20b545ac183fb675cd617d2bfd11897da27ee213452421eda5fd86",
+        "width": 128,
+        "height": 64
+      }
+    ]
+  },
+  "grass-clumps-b": {
+    "id": "grass-clumps-b",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "04154697-6461-495d-b7ff-375ecb7bd9b4",
+    "submittedAt": "2026-11-28T23:55:24.993Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-doodad.txt",
+          "text": "Class: one small calm terrain decoration for a strategy map, seen in three-quarter view looking slightly down, much smaller and less saturated than units, a thin dark outline, simple shapes, flat colours with one shadow tone, no face. It sits directly on the empty transparent background: nothing is drawn under it, no ground patch, no soil disc and no shadow."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: one low meadow decoration, each image a different one of these: a short rotten fallen log lying on its side, brown #7a5230 with green moss on top; a low spreading bush of small pink and white blossoms over dark green leaves; a clump of big curled green fern fronds lying low; a patch of tall purple lupin flower spikes among leaves. Wide and low, about three quarters of the image wide and half of it tall."
+        }
+      ],
+      "image_size": {
+        "width": 64,
+        "height": 64
+      },
+      "no_background": true,
+      "seed": 19503,
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one small calm terrain decoration for a strategy map, seen in three-quarter view looking slightly down, much smaller and less saturated than units, a thin dark outline, simple shapes, flat colours with one shadow tone, no face. It sits directly on the empty transparent background: nothing is drawn under it, no ground patch, no soil disc and no shadow. Subject: one low meadow decoration, each image a different one of these: a short rotten fallen log lying on its side, brown #7a5230 with green moss on top; a low spreading bush of small pink and white blossoms over dark green leaves; a clump of big curled green fern fronds lying low; a patch of tall purple lupin flower spikes among leaves. Wide and low, about three quarters of the image wide and half of it tall. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, pedestal, ground plate, soil disc, grass square, platform, background, badge, character, building, person, animal, coins, gold, gem, chest, sack, flower pot, square tile."
+    },
+    "at": "2026-11-28T23:56:58.314Z",
+    "usageUsd": 0.08292009740405612,
+    "candidates": [
+      {
+        "file": "grass-clumps-b-0.png",
+        "sha256": "f33aa2f9577a0d82f551fd0eb7d395963bac328b73aa9f4e8a16fda0f06020e4",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "grass-clumps-b-1.png",
+        "sha256": "bbd07d5228375eb52dd46fae1c07893421793d8025e88a4fc5d88a61407a260c",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "grass-clumps-b-2.png",
+        "sha256": "3435b001d556c50d02c3dea9dc666a9604413c3dc4af8f49e024522389351e99",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "grass-clumps-b-3.png",
+        "sha256": "2ce54e817e8808d5429b680d138ca42263ee5fe08a3cd557bdaae4051c1f312a",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "grass-clumps-b-4.png",
+        "sha256": "b2cc85ce2ea2b56c37de59eb1c7a94bd9a2875ff34840779438042eb5e431712",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "grass-clumps-b-5.png",
+        "sha256": "3e47ebf54ed42bc5b12b5b4c912c16f1b8cd87b3645012fbc885703578766d52",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "grass-clumps-b-6.png",
+        "sha256": "cbe9a13d0530b9390a996762b5b910c037de18ab5cc522d5f69b5e0407fd9391",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "grass-clumps-b-7.png",
+        "sha256": "d3e8efba8400c531e88374ed4bedebea14e22c5b985241942ebe81e9a96296e4",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "grass-clumps-b-8.png",
+        "sha256": "6cb440276eb55c52eed9996319fd6b2b4f14dd5a854f4d10dab4c9537eab679a",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "grass-clumps-b-9.png",
+        "sha256": "bff40d4e1ca41e83768cab45a19e28aa02e0adaa7cb134a0a1061edfe09de71d",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "grass-clumps-b-10.png",
+        "sha256": "44dfbec144b9bc94a34f0130d04bc3b8b570ab296aa774507eb1f9ae657a5666",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "grass-clumps-b-11.png",
+        "sha256": "96249393cfaa51df607f0c6f319e22a4496fc95bb1b917bb3d0ce451df25aa47",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "grass-clumps-b-12.png",
+        "sha256": "0bc228c265fe935bb6a5e83ba0f8888f873f4d4f5c1f10318a0ceee13f8dfe59",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "grass-clumps-b-13.png",
+        "sha256": "726c36e60930c27077379b278a6fee256a5fb8fed9d82295e44baa1dcdfd7239",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "grass-clumps-b-14.png",
+        "sha256": "7d09dfcdb53e1ea78fb4f942d8b8f14113edc885ddf12579de4a8311d102a243",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "grass-clumps-b-15.png",
+        "sha256": "0e7e42bc2b5bdb2670942bcf1e73b09815ab69c79ea29acb25397a8894b9ab3a",
+        "width": 64,
+        "height": 64
+      }
+    ]
+  },
+  "badlands-clumps-a": {
+    "id": "badlands-clumps-a",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "34e05224-a02e-4e23-badb-07a78ec4b997",
+    "submittedAt": "2026-11-28T23:55:25.254Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-doodad.txt",
+          "text": "Class: one small calm terrain decoration for a strategy map, seen in three-quarter view looking slightly down, much smaller and less saturated than units, a thin dark outline, simple shapes, flat colours with one shadow tone, no face. It sits directly on the empty transparent background: nothing is drawn under it, no ground patch, no soil disc and no shadow."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: one low badlands decoration, each image a different one of these: a cluster of low angular red-brown rocks #9a5030 with a shadow side #6a3020; a low grey-brown thorny dry scrub bush #8a7458; a low clump of flat prickly pear cactus pads #6a8a4a with two small red fruits; a dead twisted bleached branch lying on the ground #c8b090. Wide and low, about three quarters of the image wide and half of it tall."
+        }
+      ],
+      "image_size": {
+        "width": 64,
+        "height": 64
+      },
+      "no_background": true,
+      "seed": 19531,
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one small calm terrain decoration for a strategy map, seen in three-quarter view looking slightly down, much smaller and less saturated than units, a thin dark outline, simple shapes, flat colours with one shadow tone, no face. It sits directly on the empty transparent background: nothing is drawn under it, no ground patch, no soil disc and no shadow. Subject: one low badlands decoration, each image a different one of these: a cluster of low angular red-brown rocks #9a5030 with a shadow side #6a3020; a low grey-brown thorny dry scrub bush #8a7458; a low clump of flat prickly pear cactus pads #6a8a4a with two small red fruits; a dead twisted bleached branch lying on the ground #c8b090. Wide and low, about three quarters of the image wide and half of it tall. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, pedestal, ground plate, soil disc, grass square, platform, background, badge, character, building, person, animal, coins, gold, gem, chest, sack, flower pot, square tile."
+    },
+    "at": "2026-11-28T23:56:58.045Z",
+    "usageUsd": 0.08267158442073398,
+    "candidates": [
+      {
+        "file": "badlands-clumps-a-0.png",
+        "sha256": "cd39d4da374dae6aef10ee2abc3d037f95254be7d4113ea3e8ca5d8bc7a9d82c",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "badlands-clumps-a-1.png",
+        "sha256": "dc69c8034937ad80a3d84798d5155067e167fe378b025be2a86b7f8fdd85371a",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "badlands-clumps-a-2.png",
+        "sha256": "05158c11d3ca754be31dfb854aee69b0b1906b69c6f872a0754101a2685e42b3",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "badlands-clumps-a-3.png",
+        "sha256": "e6746e23fa63c48a6f22ccf823914af0088378abc0acd030f9012d1b2e5167d7",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "badlands-clumps-a-4.png",
+        "sha256": "326f059175d7bc1325c5719721e57f17e9781f5a0fb5783760cddc188a361658",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "badlands-clumps-a-5.png",
+        "sha256": "7699b9087f2f5fba187c13ce2afca30a441daebea1fefcf9cee4e781a23dc888",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "badlands-clumps-a-6.png",
+        "sha256": "0e36238de41382a12bcd04da431540c2ffb2da33d2fb3a3cf752edcdbe470339",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "badlands-clumps-a-7.png",
+        "sha256": "a4779c8cfe9c8c161e2466394213b8faf5a75ede6926ce0be9774d817c8d81b6",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "badlands-clumps-a-8.png",
+        "sha256": "a4b5287ca4cd9fe22afeb3ea1005664600dc55dddb2e602aff83d661ac2d5716",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "badlands-clumps-a-9.png",
+        "sha256": "db4b90bba4580f597d2336cca17b9562553c6ea14ce4e39d0f496b3612bc808a",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "badlands-clumps-a-10.png",
+        "sha256": "b4ee6dbeb6c5e80cada7a332a9f849b860b1c34dfb85b9779af2ebe1b5f331f4",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "badlands-clumps-a-11.png",
+        "sha256": "b8b15a54033e2c23ffa641ddf66aa1590b92cefbe6f3850ba2910feda9f3cfc6",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "badlands-clumps-a-12.png",
+        "sha256": "7b953fd4840c8ad9fa6a558c42e2e2fb10f10cfd71fbf3dea8ce418e5ec479a1",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "badlands-clumps-a-13.png",
+        "sha256": "b9a9ac7b1d841db31004c5b1ec9f5380ccac8458c9d9d4e1f902358e085566a2",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "badlands-clumps-a-14.png",
+        "sha256": "c2860bcdbe3c00b3082cc60b5b9327d987cfc3f386b5769ec57c639aaffec5c1",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "badlands-clumps-a-15.png",
+        "sha256": "90c39cc0473fe60fffad300541a5b03b34a9a08fe82e9a28fc41b2bd4600aa2d",
+        "width": 64,
+        "height": 64
+      }
+    ]
+  },
+  "jungle-clumps-a": {
+    "id": "jungle-clumps-a",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "26bbeecf-8128-4d05-85b7-96a5272c1a82",
+    "submittedAt": "2026-11-28T23:55:25.533Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-doodad.txt",
+          "text": "Class: one small calm terrain decoration for a strategy map, seen in three-quarter view looking slightly down, much smaller and less saturated than units, a thin dark outline, simple shapes, flat colours with one shadow tone, no face. It sits directly on the empty transparent background: nothing is drawn under it, no ground patch, no soil disc and no shadow."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: one low jungle undergrowth decoration, each image a different one of these: a wide low plant of huge broad dark green leaves #2f7a3a; a low clump of curling fern fronds #3f8a40; a short mossy fallen log #6a4a30 with bright moss and a few little leaves; a low tropical bush with a few orange-red blossoms #e0603a. Wide and low, about three quarters of the image wide and half of it tall."
+        }
+      ],
+      "image_size": {
+        "width": 64,
+        "height": 64
+      },
+      "no_background": true,
+      "seed": 19561,
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one small calm terrain decoration for a strategy map, seen in three-quarter view looking slightly down, much smaller and less saturated than units, a thin dark outline, simple shapes, flat colours with one shadow tone, no face. It sits directly on the empty transparent background: nothing is drawn under it, no ground patch, no soil disc and no shadow. Subject: one low jungle undergrowth decoration, each image a different one of these: a wide low plant of huge broad dark green leaves #2f7a3a; a low clump of curling fern fronds #3f8a40; a short mossy fallen log #6a4a30 with bright moss and a few little leaves; a low tropical bush with a few orange-red blossoms #e0603a. Wide and low, about three quarters of the image wide and half of it tall. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, pedestal, ground plate, soil disc, grass square, platform, background, badge, character, building, person, animal, coins, gold, gem, chest, sack, flower pot, square tile."
+    },
+    "at": "2026-11-28T23:56:48.978Z",
+    "usageUsd": 0.08202160787582398,
+    "candidates": [
+      {
+        "file": "jungle-clumps-a-0.png",
+        "sha256": "2be7c949cb594c7bdc56e938c8f6df6d8ef2e69544b0ebdee2576a74b7221adb",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "jungle-clumps-a-1.png",
+        "sha256": "092a606e0f52b2e2fc9c679bac49fbc37a781863f001891b9d25e994c5fc549e",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "jungle-clumps-a-2.png",
+        "sha256": "eb283c4ac963b68220c6f60cf7fb75e13a4b2ab2c02aafa6b56b02a83468031a",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "jungle-clumps-a-3.png",
+        "sha256": "61b7ab6c2866fb54289ecf39752a1a91041f00871d914d4b787fc2f94880fb16",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "jungle-clumps-a-4.png",
+        "sha256": "df578a95579e13c3960a644423fb88da91b49f4502a3eb91b02f9dbddb48f434",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "jungle-clumps-a-5.png",
+        "sha256": "ebd33aa1d1a02f4f6e2dfd7357ac364c3b86f0a73b76f96c519b4ffcfc4cf503",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "jungle-clumps-a-6.png",
+        "sha256": "497d90fb28e6f6cde03091754a87e1ccbdbd294c46bc47370086c53c2400c935",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "jungle-clumps-a-7.png",
+        "sha256": "4bbdd5175bc207bfd209b96e0e5186c2f1190c47fdef51f54e0827c3d3489622",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "jungle-clumps-a-8.png",
+        "sha256": "95fbc2a5a5af2cd6f284e2229235eebcda815d05757c34661fa36152652df5af",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "jungle-clumps-a-9.png",
+        "sha256": "dd54aafb81da384a36ab7050cb27ac95fee7e288818c72c9776cba2c70a9c32a",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "jungle-clumps-a-10.png",
+        "sha256": "04ec5c800fba50bbf62bbc988ca907881909b07388993b34a97f4956f51ed6e0",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "jungle-clumps-a-11.png",
+        "sha256": "ab9f52576662412ad45563336e72e0f0ea9826c36580c3318226db7ada31d990",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "jungle-clumps-a-12.png",
+        "sha256": "b5df149f6c5fe6469f8a56b9dcedf841b2391777a771f7064284d74faccde241",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "jungle-clumps-a-13.png",
+        "sha256": "547b2080cb3102d6574fc26db27b030088014d89ded4e2fd998bdd25b304a11b",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "jungle-clumps-a-14.png",
+        "sha256": "a739a6e4bd85b104956a14edcba4e9f713c953909f47cd7fee537dde785de40b",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "jungle-clumps-a-15.png",
+        "sha256": "5d5f15246a3994b2e4ff652b7f4a77b29925581d799c3b572e7b9a33786e5b68",
+        "width": 64,
+        "height": 64
+      }
+    ]
+  },
+  "jungle-patches-a": {
+    "id": "jungle-patches-a",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "51c2ecde-ad67-440e-972c-cbb2a471a772",
+    "submittedAt": "2026-11-28T23:56:49.088Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-doodad.txt",
+          "text": "Class: one small calm terrain decoration for a strategy map, seen in three-quarter view looking slightly down, much smaller and less saturated than units, a thin dark outline, simple shapes, flat colours with one shadow tone, no face. It sits directly on the empty transparent background: nothing is drawn under it, no ground patch, no soil disc and no shadow."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: one wide, very flat, sparse jungle floor decoration seen from above and a little from the front, spread across the image from left to right with gaps between its parts, each image a different one of these: a spread of small broad leaves and creeping vines #3a8a3a; a drift of tiny magenta and yellow jungle flowers among leaves; a small irregular teal puddle #4a98a0 with two lily pads; a scatter of fallen brown leaves and twigs. Nearly the full image wide and only about half of the image tall."
+        }
+      ],
+      "image_size": {
+        "width": 128,
+        "height": 64
+      },
+      "no_background": true,
+      "seed": 19562,
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one small calm terrain decoration for a strategy map, seen in three-quarter view looking slightly down, much smaller and less saturated than units, a thin dark outline, simple shapes, flat colours with one shadow tone, no face. It sits directly on the empty transparent background: nothing is drawn under it, no ground patch, no soil disc and no shadow. Subject: one wide, very flat, sparse jungle floor decoration seen from above and a little from the front, spread across the image from left to right with gaps between its parts, each image a different one of these: a spread of small broad leaves and creeping vines #3a8a3a; a drift of tiny magenta and yellow jungle flowers among leaves; a small irregular teal puddle #4a98a0 with two lily pads; a scatter of fallen brown leaves and twigs. Nearly the full image wide and only about half of the image tall. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, pedestal, ground plate, soil disc, grass square, platform, background, badge, character, building, person, animal, coins, gold, gem, chest, sack, flower pot, square tile."
+    },
+    "at": "2026-11-28T23:57:45.657Z",
+    "usageUsd": 0.08062010770373874,
+    "candidates": [
+      {
+        "file": "jungle-patches-a-0.png",
+        "sha256": "a4fd0c5327b96507031707a76c06e264179b3fbbe81ca5624d97f9b19d368563",
+        "width": 128,
+        "height": 64
+      },
+      {
+        "file": "jungle-patches-a-1.png",
+        "sha256": "ddb44c463b2f2c56244bdb7fb4d0cfcc5585df9281780ac06e4717d7150d9c08",
+        "width": 128,
+        "height": 64
+      },
+      {
+        "file": "jungle-patches-a-2.png",
+        "sha256": "aa3db1f05a2a73636cf5b93db1fd0ed2eb3777362010f03de165ae84b2f3cb2b",
+        "width": 128,
+        "height": 64
+      },
+      {
+        "file": "jungle-patches-a-3.png",
+        "sha256": "8f611dfd2fc8e6a6cc6df33117fe8af83c51daca282aa5c89198fc07656f10dc",
+        "width": 128,
+        "height": 64
+      }
+    ]
+  },
+  "badlands-patches-a": {
+    "id": "badlands-patches-a",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "93ae8cb8-a7c0-439f-a9ec-15a2a1c65f6b",
+    "submittedAt": "2026-11-28T23:56:58.128Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-doodad.txt",
+          "text": "Class: one small calm terrain decoration for a strategy map, seen in three-quarter view looking slightly down, much smaller and less saturated than units, a thin dark outline, simple shapes, flat colours with one shadow tone, no face. It sits directly on the empty transparent background: nothing is drawn under it, no ground patch, no soil disc and no shadow."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: one wide, very flat, sparse dry badlands decoration seen from above and a little from the front, spread across the image from left to right with gaps between its parts, each image a different one of these: a scatter of small angular red-brown pebbles #8a4428; a spread of thin pale dry grass tufts #d0b070; a few small curved broken slabs of dried clay #c88850; a few small bleached animal bones and a jaw bone. Nearly the full image wide and only about half of the image tall."
+        }
+      ],
+      "image_size": {
+        "width": 128,
+        "height": 64
+      },
+      "no_background": true,
+      "seed": 19532,
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one small calm terrain decoration for a strategy map, seen in three-quarter view looking slightly down, much smaller and less saturated than units, a thin dark outline, simple shapes, flat colours with one shadow tone, no face. It sits directly on the empty transparent background: nothing is drawn under it, no ground patch, no soil disc and no shadow. Subject: one wide, very flat, sparse dry badlands decoration seen from above and a little from the front, spread across the image from left to right with gaps between its parts, each image a different one of these: a scatter of small angular red-brown pebbles #8a4428; a spread of thin pale dry grass tufts #d0b070; a few small curved broken slabs of dried clay #c88850; a few small bleached animal bones and a jaw bone. Nearly the full image wide and only about half of the image tall. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, pedestal, ground plate, soil disc, grass square, platform, background, badge, character, building, person, animal, coins, gold, gem, chest, sack, flower pot, square tile."
+    },
+    "at": "2026-11-28T23:58:15.766Z",
+    "usageUsd": 0.08099475640720792,
+    "candidates": [
+      {
+        "file": "badlands-patches-a-0.png",
+        "sha256": "ae0039a475e7b7e2bc21ec4c8e49bb4ddf1a22796a32eeef2f066d4ba572e4c2",
+        "width": 128,
+        "height": 64
+      },
+      {
+        "file": "badlands-patches-a-1.png",
+        "sha256": "fc53fac0b15fe8d7e245bb124c54bc3aaa44f2b4f691a179c554c4705efad756",
+        "width": 128,
+        "height": 64
+      },
+      {
+        "file": "badlands-patches-a-2.png",
+        "sha256": "20711db0ba636f5253bbb4010ea6ca8cbb7aa2148237fe2937391a896b80522d",
+        "width": 128,
+        "height": 64
+      },
+      {
+        "file": "badlands-patches-a-3.png",
+        "sha256": "f30d54b4a9c38edcc04b65380704ee46109598d3efff34a73e7f38cfed2f965a",
+        "width": 128,
+        "height": 64
+      }
+    ]
+  },
+  "grass-patches-b": {
+    "id": "grass-patches-b",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "239f3586-ae01-4eb6-ba45-2233d155d43e",
+    "submittedAt": "2026-11-28T23:56:58.404Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-doodad.txt",
+          "text": "Class: one small calm terrain decoration for a strategy map, seen in three-quarter view looking slightly down, much smaller and less saturated than units, a thin dark outline, simple shapes, flat colours with one shadow tone, no face. It sits directly on the empty transparent background: nothing is drawn under it, no ground patch, no soil disc and no shadow."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: one wide, very flat, sparse meadow decoration seen from above and a little from the front, spread across the image from left to right with gaps between its parts, each image a different one of these: a drift of tiny pink and pale purple wildflowers among short grass leaves; a drift of small red poppies and grass blades; a few flat grey stepping stones half hidden among short grass tufts; scattered fallen twigs and small dry leaves. Nearly the full image wide and only about half of the image tall."
+        }
+      ],
+      "image_size": {
+        "width": 128,
+        "height": 64
+      },
+      "no_background": true,
+      "seed": 19504,
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one small calm terrain decoration for a strategy map, seen in three-quarter view looking slightly down, much smaller and less saturated than units, a thin dark outline, simple shapes, flat colours with one shadow tone, no face. It sits directly on the empty transparent background: nothing is drawn under it, no ground patch, no soil disc and no shadow. Subject: one wide, very flat, sparse meadow decoration seen from above and a little from the front, spread across the image from left to right with gaps between its parts, each image a different one of these: a drift of tiny pink and pale purple wildflowers among short grass leaves; a drift of small red poppies and grass blades; a few flat grey stepping stones half hidden among short grass tufts; scattered fallen twigs and small dry leaves. Nearly the full image wide and only about half of the image tall. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, pedestal, ground plate, soil disc, grass square, platform, background, badge, character, building, person, animal, coins, gold, gem, chest, sack, flower pot, square tile."
+    },
+    "at": "2026-11-28T23:57:59.950Z",
+    "usageUsd": 0.08098633956909179,
+    "candidates": [
+      {
+        "file": "grass-patches-b-0.png",
+        "sha256": "77375cf03073d15245515fab2e82b4059289802e363c4e3e3f14fdc39c5469cd",
+        "width": 128,
+        "height": 64
+      },
+      {
+        "file": "grass-patches-b-1.png",
+        "sha256": "b0f317bf0a8efe96939e97ff536bbff58d07f60aa6c57db05bf5d7389dc85d2a",
+        "width": 128,
+        "height": 64
+      },
+      {
+        "file": "grass-patches-b-2.png",
+        "sha256": "0c2cd196d347122de217ea310cb53146eaf24acb78cca76668c3e0fc4b46e4d2",
+        "width": 128,
+        "height": 64
+      },
+      {
+        "file": "grass-patches-b-3.png",
+        "sha256": "0fb39a649a3dec9c5597c75ce10a58bb9ae8b6978f1a340107540a70502da2ea",
+        "width": 128,
+        "height": 64
+      }
+    ]
+  },
+  "swamp-clumps-a": {
+    "id": "swamp-clumps-a",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "8475c4ec-62c6-43c5-a16b-79ea4ec742e8",
+    "submittedAt": "2026-11-28T23:57:45.747Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-doodad.txt",
+          "text": "Class: one small calm terrain decoration for a strategy map, seen in three-quarter view looking slightly down, much smaller and less saturated than units, a thin dark outline, simple shapes, flat colours with one shadow tone, no face. It sits directly on the empty transparent background: nothing is drawn under it, no ground patch, no soil disc and no shadow."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: one low swamp decoration, each image a different one of these: a clump of tall reeds and brown cattails #7a8a3a; a low olive-green tussock of drooping sedge grass #8a8a40; a short rotten mossy log #5a4a30 lying on its side; a low round bush of dull blue-green leaves #4a6a50. Wide and low, about three quarters of the image wide and half of it tall."
+        }
+      ],
+      "image_size": {
+        "width": 64,
+        "height": 64
+      },
+      "no_background": true,
+      "seed": 19571,
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one small calm terrain decoration for a strategy map, seen in three-quarter view looking slightly down, much smaller and less saturated than units, a thin dark outline, simple shapes, flat colours with one shadow tone, no face. It sits directly on the empty transparent background: nothing is drawn under it, no ground patch, no soil disc and no shadow. Subject: one low swamp decoration, each image a different one of these: a clump of tall reeds and brown cattails #7a8a3a; a low olive-green tussock of drooping sedge grass #8a8a40; a short rotten mossy log #5a4a30 lying on its side; a low round bush of dull blue-green leaves #4a6a50. Wide and low, about three quarters of the image wide and half of it tall. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, pedestal, ground plate, soil disc, grass square, platform, background, badge, character, building, person, animal, coins, gold, gem, chest, sack, flower pot, square tile."
+    },
+    "at": "2026-11-28T23:59:13.876Z",
+    "usageUsd": 0.0814447844558292,
+    "candidates": [
+      {
+        "file": "swamp-clumps-a-0.png",
+        "sha256": "319ea8a7043dffa500f634baf87912b6af7404759e3c761ed34f0f887e377d16",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "swamp-clumps-a-1.png",
+        "sha256": "ffa2b670147df4ee05c1220c5cab9905b590d9f577ae9fdeccda996e911b0394",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "swamp-clumps-a-2.png",
+        "sha256": "b3c499a374ff368546304e5733b6de537bf17746328e90e8f365b549403f822a",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "swamp-clumps-a-3.png",
+        "sha256": "2c45ff578aa0f59545411e87ea341ee79bbf6ff55d6c5b5d85fa01822b697ec7",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "swamp-clumps-a-4.png",
+        "sha256": "29ebfc308fc0c9b9267a5b2875b4bf4540f193fb8df27958fcbcf3472b120c67",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "swamp-clumps-a-5.png",
+        "sha256": "1a293db9f0c71aebc26418eb154d6eb79229469cfaf4c91b90b7f2374ec4d13f",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "swamp-clumps-a-6.png",
+        "sha256": "05777727daa369e14d91604ab348c088adb0db3871a7b4a8a4510bc29e031212",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "swamp-clumps-a-7.png",
+        "sha256": "e325711c9de4693c58f65008ae3f5d4d6e4a9c57942bed4fee180847132ec537",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "swamp-clumps-a-8.png",
+        "sha256": "46863a48cf14db266db75c654c1d8ff9798063d25e9b026e3431e19cb08de6e7",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "swamp-clumps-a-9.png",
+        "sha256": "0355add954d5d454981a31ebcdf88b0dca35c95e019781fb0ffe689fa2442bf5",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "swamp-clumps-a-10.png",
+        "sha256": "3825101f65e5f8a46cf00865e6f0cdcbdfce3d65c54e69b2814d2849699596fb",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "swamp-clumps-a-11.png",
+        "sha256": "d00abd1d22242687be962f3787c817f774d6ac693d354138fca859ecacdfd5ec",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "swamp-clumps-a-12.png",
+        "sha256": "d1a3cd547971f9d4c64df9277ce96e8d9e2161939a02a2a3ac81b304a28d3df6",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "swamp-clumps-a-13.png",
+        "sha256": "7d54cd6803a2d2c80d755c1bd3853dbddf38d43ea2e90cf97973334c3f2bc5d8",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "swamp-clumps-a-14.png",
+        "sha256": "43b312686c1a2f11f9369a5b243dcd1d3cebbf40981767dd3d89e9666c9cdd5d",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "swamp-clumps-a-15.png",
+        "sha256": "e917f49688f398de4d51834cdd3a1b7b1bbb770c78e3ac09925ea16cdccf9e07",
+        "width": 64,
+        "height": 64
+      }
+    ]
+  },
+  "snow-clumps-a": {
+    "id": "snow-clumps-a",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "ea128833-5d90-4440-afa1-1352c166dae2",
+    "submittedAt": "2026-11-28T23:58:00.077Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-doodad.txt",
+          "text": "Class: one small calm terrain decoration for a strategy map, seen in three-quarter view looking slightly down, much smaller and less saturated than units, a thin dark outline, simple shapes, flat colours with one shadow tone, no face. It sits directly on the empty transparent background: nothing is drawn under it, no ground patch, no soil disc and no shadow."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: one low snowy decoration, each image a different one of these: a wide low dark green bush #3f6a5a heaped with white snow; two low grey stones #8a92a0 capped with thick snow; a clump of tall frosted straw grass #b8a070 with snow at its foot; a short fallen log covered in snow along its top. Snow white #eef4fa with pale blue shadows #b4c4d8. Wide and low, about three quarters of the image wide and half of it tall."
+        }
+      ],
+      "image_size": {
+        "width": 64,
+        "height": 64
+      },
+      "no_background": true,
+      "seed": 19511,
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one small calm terrain decoration for a strategy map, seen in three-quarter view looking slightly down, much smaller and less saturated than units, a thin dark outline, simple shapes, flat colours with one shadow tone, no face. It sits directly on the empty transparent background: nothing is drawn under it, no ground patch, no soil disc and no shadow. Subject: one low snowy decoration, each image a different one of these: a wide low dark green bush #3f6a5a heaped with white snow; two low grey stones #8a92a0 capped with thick snow; a clump of tall frosted straw grass #b8a070 with snow at its foot; a short fallen log covered in snow along its top. Snow white #eef4fa with pale blue shadows #b4c4d8. Wide and low, about three quarters of the image wide and half of it tall. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, pedestal, ground plate, soil disc, grass square, platform, background, badge, character, building, person, animal, coins, gold, gem, chest, sack, flower pot, square tile."
+    },
+    "at": "2026-11-28T23:59:28.520Z",
+    "usageUsd": 0.08172964935832554,
+    "candidates": [
+      {
+        "file": "snow-clumps-a-0.png",
+        "sha256": "740e99cbe6d5c14cf505777960ffbaa13e28e4990227e28b920cd184926eb0d5",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "snow-clumps-a-1.png",
+        "sha256": "91f56e5c084dbb702c163faa7b4a1f2865a662df745b36103205ea516919de60",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "snow-clumps-a-2.png",
+        "sha256": "5d5727bbd92196f75c74503de12b76221b598a195943780ad17becf63cd2316b",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "snow-clumps-a-3.png",
+        "sha256": "de0d319a84c371a1b6c04290c8be0ab7af63a1f56be3c5f024c532c1286df497",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "snow-clumps-a-4.png",
+        "sha256": "758a6df5bd892119a346a5668a661bfde7f527afff636df7770453d7e4635c0c",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "snow-clumps-a-5.png",
+        "sha256": "21021c8a11b5006a9eceb4a1b35a6f3fe92ee200c71d625446e9a36beb95568b",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "snow-clumps-a-6.png",
+        "sha256": "0c7f65f0f874f3b41a8a8dbf8bbdf4eb30c9883cdea855e07566df13573a4f93",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "snow-clumps-a-7.png",
+        "sha256": "e6d56b843bd6b0a1681bd54e3929422ce25c051582af631898e0a1745310f7e3",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "snow-clumps-a-8.png",
+        "sha256": "d18cabeabd5c03b9c7412cc9f87332085a3c699a8608a541c1de4e0b06ca222c",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "snow-clumps-a-9.png",
+        "sha256": "ed543953192d4c04fe010b97e90e194188406381d6dca869cb11c75b5e4425f0",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "snow-clumps-a-10.png",
+        "sha256": "22b55930f1a808b7b9d17481d2d87792ffa72172ca8918d38b8be083c42fe084",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "snow-clumps-a-11.png",
+        "sha256": "b5ffc53bff2cbbc2324134dafc57f5cb829aaeb57788cb5b9bc6257ec3afafb5",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "snow-clumps-a-12.png",
+        "sha256": "5aa601dc4d43c2d751fd6b6613a1d1c3c2948a0d348a75be6a66d22ebad77cad",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "snow-clumps-a-13.png",
+        "sha256": "6085966f413a2ba560af73bdb2b26e92c2e26e65b0ad7d73ebaa2d5af7c1ec04",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "snow-clumps-a-14.png",
+        "sha256": "2e92be70f6eae092a0004df9ff4fec74169d9ec5c76ff94474d33a38705fbfa3",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "snow-clumps-a-15.png",
+        "sha256": "67ac19680666e82e0af6373d376617da507518ba794cc7b810132a3b801d500f",
+        "width": 64,
+        "height": 64
+      }
+    ]
+  },
+  "wasteland-clumps-a": {
+    "id": "wasteland-clumps-a",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "f89f70fe-aa6e-4803-8894-b0ea4d2b77b7",
+    "submittedAt": "2026-11-28T23:58:15.866Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-doodad.txt",
+          "text": "Class: one small calm terrain decoration for a strategy map, seen in three-quarter view looking slightly down, much smaller and less saturated than units, a thin dark outline, simple shapes, flat colours with one shadow tone, no face. It sits directly on the empty transparent background: nothing is drawn under it, no ground patch, no soil disc and no shadow."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: one low decoration of a grey dead wasteland, each image a different one of these: a low leafless dead bush of dark grey-brown twigs #5a504a; a cluster of low cracked grey rocks #7a767a with a shadow side #4a464c; a broken dead tree stump with jagged top #6a5a50; a fallen dead grey branch with a few dry leaves. Wide and low, about three quarters of the image wide and half of it tall."
+        }
+      ],
+      "image_size": {
+        "width": 64,
+        "height": 64
+      },
+      "no_background": true,
+      "seed": 19541,
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one small calm terrain decoration for a strategy map, seen in three-quarter view looking slightly down, much smaller and less saturated than units, a thin dark outline, simple shapes, flat colours with one shadow tone, no face. It sits directly on the empty transparent background: nothing is drawn under it, no ground patch, no soil disc and no shadow. Subject: one low decoration of a grey dead wasteland, each image a different one of these: a low leafless dead bush of dark grey-brown twigs #5a504a; a cluster of low cracked grey rocks #7a767a with a shadow side #4a464c; a broken dead tree stump with jagged top #6a5a50; a fallen dead grey branch with a few dry leaves. Wide and low, about three quarters of the image wide and half of it tall. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, pedestal, ground plate, soil disc, grass square, platform, background, badge, character, building, person, animal, coins, gold, gem, chest, sack, flower pot, square tile."
+    },
+    "at": "2026-11-28T23:59:39.332Z",
+    "usageUsd": 0.08156085501776801,
+    "candidates": [
+      {
+        "file": "wasteland-clumps-a-0.png",
+        "sha256": "26f7c5fd118790ac529e69ee067af4f50a4daf8e1b83bf34ea9256ded77e7f46",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "wasteland-clumps-a-1.png",
+        "sha256": "24451ca011ecf67e2ee4f0a4c10c194baef14eef85a2711386aa74207d74b37c",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "wasteland-clumps-a-2.png",
+        "sha256": "d1314ceda6b8d3b190ceccb4c5d1e957c44b04fcde0dfbbbbfd04986ee4e30a5",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "wasteland-clumps-a-3.png",
+        "sha256": "07927250dbbfe6851c2abff55622f03b6eba922bb26dd949505b24e5297428b4",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "wasteland-clumps-a-4.png",
+        "sha256": "be54cbe26bca203186157068cea3cfa864602e518c1185767328b6dbd968db32",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "wasteland-clumps-a-5.png",
+        "sha256": "81ab466f5c97c749ad8524a30a8af28a368b1ed95174d367809607cf110c2f52",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "wasteland-clumps-a-6.png",
+        "sha256": "7e557c8f4f71cca87440a554b3bd2a3d8711fea4ace27a77783688cbb7debe6b",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "wasteland-clumps-a-7.png",
+        "sha256": "90d569766cedcfd16dd95187e407214e35a1a54edfd45d17a3985fa63a745f7b",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "wasteland-clumps-a-8.png",
+        "sha256": "1a667f07e49a9b21aaf7855f531065f608b60826ee82845f95bb7339b8e4f3e4",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "wasteland-clumps-a-9.png",
+        "sha256": "5d1acd57ba2b44ef14bcfc1704e05746528ce0ec341dd6dad02a62bbef3d7a4c",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "wasteland-clumps-a-10.png",
+        "sha256": "4ecd5b606ec4ebe82307b26c6d64737f497a2dd15205c7953335e3b9c68257db",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "wasteland-clumps-a-11.png",
+        "sha256": "ca1b26a3a28c25f63e1de42678f82f8502d2d6f0c0a929e3b3e6e1e74daa35f1",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "wasteland-clumps-a-12.png",
+        "sha256": "ea66cc604ebcba59f2744c2d706240f397a1be07e5055100eced3be40d4b52c5",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "wasteland-clumps-a-13.png",
+        "sha256": "ee8e68ce65f657de351249c8e8b31a7f7f5ec6711b8308c43b80f89d07be734a",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "wasteland-clumps-a-14.png",
+        "sha256": "2a07d3139883d926074e66cb414d5213544a2c41a3fb35fe3744a1fe808642c3",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "wasteland-clumps-a-15.png",
+        "sha256": "507273717ec1b535c48fb73f4b1b5a9f78f9b18ad8cacae57800e16099fe5666",
+        "width": 64,
+        "height": 64
+      }
+    ]
+  },
+  "swamp-patches-a": {
+    "id": "swamp-patches-a",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "6cb8d053-f416-450d-8986-c61917dcf019",
+    "submittedAt": "2026-11-28T23:59:13.967Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-doodad.txt",
+          "text": "Class: one small calm terrain decoration for a strategy map, seen in three-quarter view looking slightly down, much smaller and less saturated than units, a thin dark outline, simple shapes, flat colours with one shadow tone, no face. It sits directly on the empty transparent background: nothing is drawn under it, no ground patch, no soil disc and no shadow."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: one wide, very flat, sparse swamp decoration seen from above and a little from the front, spread across the image from left to right with gaps between its parts, each image a different one of these: a small irregular dark murky water pool #3a5a50 with flecks of light green duckweed; a spread of bright moss cushions and short grass #7a9a3a; a small pool with three round lily pads and a few reed blades; a spread of thin marsh grass tufts #a0a050. Nearly the full image wide and only about half of the image tall."
+        }
+      ],
+      "image_size": {
+        "width": 128,
+        "height": 64
+      },
+      "no_background": true,
+      "seed": 19572,
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one small calm terrain decoration for a strategy map, seen in three-quarter view looking slightly down, much smaller and less saturated than units, a thin dark outline, simple shapes, flat colours with one shadow tone, no face. It sits directly on the empty transparent background: nothing is drawn under it, no ground patch, no soil disc and no shadow. Subject: one wide, very flat, sparse swamp decoration seen from above and a little from the front, spread across the image from left to right with gaps between its parts, each image a different one of these: a small irregular dark murky water pool #3a5a50 with flecks of light green duckweed; a spread of bright moss cushions and short grass #7a9a3a; a small pool with three round lily pads and a few reed blades; a spread of thin marsh grass tufts #a0a050. Nearly the full image wide and only about half of the image tall. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, pedestal, ground plate, soil disc, grass square, platform, background, badge, character, building, person, animal, coins, gold, gem, chest, sack, flower pot, square tile."
+    },
+    "at": "2026-11-29T00:00:10.445Z",
+    "usageUsd": 0.08079226790534126,
+    "candidates": [
+      {
+        "file": "swamp-patches-a-0.png",
+        "sha256": "c9ad599392ab4bda30661aa6f37ebbeacb7747a0df9f5fdf7c5e0a941f9e27a3",
+        "width": 128,
+        "height": 64
+      },
+      {
+        "file": "swamp-patches-a-1.png",
+        "sha256": "af4cc3ba2f2bba72b385c8abdadeafe0720e541dd90e26f52318f7640d3b29e8",
+        "width": 128,
+        "height": 64
+      },
+      {
+        "file": "swamp-patches-a-2.png",
+        "sha256": "c26e5120130ee0594317181c197dfccb37c5e5f1c745010b815643f33ca825d8",
+        "width": 128,
+        "height": 64
+      },
+      {
+        "file": "swamp-patches-a-3.png",
+        "sha256": "dc83f0f6cbc84b52b04c3c250a64577f456cb72baa24081dd7efa8b1c46ae7ca",
+        "width": 128,
+        "height": 64
+      }
+    ]
+  },
+  "snow-patches-a": {
+    "id": "snow-patches-a",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "89f7c90c-5888-4c1d-b9f2-28a83f70d32a",
+    "submittedAt": "2026-11-28T23:59:28.946Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-doodad.txt",
+          "text": "Class: one small calm terrain decoration for a strategy map, seen in three-quarter view looking slightly down, much smaller and less saturated than units, a thin dark outline, simple shapes, flat colours with one shadow tone, no face. It sits directly on the empty transparent background: nothing is drawn under it, no ground patch, no soil disc and no shadow."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: one wide, very flat, sparse decoration of a snowfield seen from above and a little from the front, spread across the image from left to right with gaps between its parts, each image a different one of these: a few low windblown snow ridges with pale blue shadows #a8bcd8; a small irregular frozen puddle of pale blue ice #9ac8e0 with white cracks; a spread of short dry tan grass blades poking out of the snow; scattered small dark grey pebbles and twigs half buried in snow. Nearly the full image wide and only about half of the image tall."
+        }
+      ],
+      "image_size": {
+        "width": 128,
+        "height": 64
+      },
+      "no_background": true,
+      "seed": 19512,
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one small calm terrain decoration for a strategy map, seen in three-quarter view looking slightly down, much smaller and less saturated than units, a thin dark outline, simple shapes, flat colours with one shadow tone, no face. It sits directly on the empty transparent background: nothing is drawn under it, no ground patch, no soil disc and no shadow. Subject: one wide, very flat, sparse decoration of a snowfield seen from above and a little from the front, spread across the image from left to right with gaps between its parts, each image a different one of these: a few low windblown snow ridges with pale blue shadows #a8bcd8; a small irregular frozen puddle of pale blue ice #9ac8e0 with white cracks; a spread of short dry tan grass blades poking out of the snow; scattered small dark grey pebbles and twigs half buried in snow. Nearly the full image wide and only about half of the image tall. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, pedestal, ground plate, soil disc, grass square, platform, background, badge, character, building, person, animal, coins, gold, gem, chest, sack, flower pot, square tile."
+    },
+    "at": "2026-11-29T00:00:36.243Z",
+    "usageUsd": 0.08087329729398092,
+    "candidates": [
+      {
+        "file": "snow-patches-a-0.png",
+        "sha256": "e13f024e3cbd28e026f3ce5257f3fb4987ab77de42b5e0bc6509f3e844c804bf",
+        "width": 128,
+        "height": 64
+      },
+      {
+        "file": "snow-patches-a-1.png",
+        "sha256": "6a0fe9e0f67ad1f25606cd549be33e4cf7a8eeb143fe0db4df82e3f5bd7d1022",
+        "width": 128,
+        "height": 64
+      },
+      {
+        "file": "snow-patches-a-2.png",
+        "sha256": "0ca15653edec4edd2e1a84524736471c5dab5f0170e357d6ef18bb296d6d29d3",
+        "width": 128,
+        "height": 64
+      },
+      {
+        "file": "snow-patches-a-3.png",
+        "sha256": "5c1fa2362193ee1c6bfd7b4be59996474a5c1fef3be75984b9a7dba4a419c86b",
+        "width": 128,
+        "height": 64
+      }
+    ]
+  },
+  "wasteland-patches-a": {
+    "id": "wasteland-patches-a",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "1add7f33-0fbd-4f89-9c7f-6e0d032d6b7f",
+    "submittedAt": "2026-11-28T23:59:39.478Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-doodad.txt",
+          "text": "Class: one small calm terrain decoration for a strategy map, seen in three-quarter view looking slightly down, much smaller and less saturated than units, a thin dark outline, simple shapes, flat colours with one shadow tone, no face. It sits directly on the empty transparent background: nothing is drawn under it, no ground patch, no soil disc and no shadow."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: one wide, very flat, sparse decoration of a grey dead wasteland seen from above and a little from the front, spread across the image from left to right with gaps between its parts, each image a different one of these: a spread of dead pale grey-yellow grass tufts #a89c7a; a small irregular murky dull green-grey puddle #5a6a5a with two small stones; a scatter of old pale bones and a small skull; a scatter of dark grey pebbles and broken twigs. Nearly the full image wide and only about half of the image tall."
+        }
+      ],
+      "image_size": {
+        "width": 128,
+        "height": 64
+      },
+      "no_background": true,
+      "seed": 19542,
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one small calm terrain decoration for a strategy map, seen in three-quarter view looking slightly down, much smaller and less saturated than units, a thin dark outline, simple shapes, flat colours with one shadow tone, no face. It sits directly on the empty transparent background: nothing is drawn under it, no ground patch, no soil disc and no shadow. Subject: one wide, very flat, sparse decoration of a grey dead wasteland seen from above and a little from the front, spread across the image from left to right with gaps between its parts, each image a different one of these: a spread of dead pale grey-yellow grass tufts #a89c7a; a small irregular murky dull green-grey puddle #5a6a5a with two small stones; a scatter of old pale bones and a small skull; a scatter of dark grey pebbles and broken twigs. Nearly the full image wide and only about half of the image tall. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, pedestal, ground plate, soil disc, grass square, platform, background, badge, character, building, person, animal, coins, gold, gem, chest, sack, flower pot, square tile."
+    },
+    "at": "2026-11-29T00:00:41.697Z",
+    "usageUsd": 0.08172889690928989,
+    "candidates": [
+      {
+        "file": "wasteland-patches-a-0.png",
+        "sha256": "cd96e9e8682703b951157b3911dbf5faa0b4d977701608386e244a82b09b502d",
+        "width": 128,
+        "height": 64
+      },
+      {
+        "file": "wasteland-patches-a-1.png",
+        "sha256": "216ce2b1a142116abd0dbcda08e81119b802d1acd6da6dd405598764156f8eba",
+        "width": 128,
+        "height": 64
+      },
+      {
+        "file": "wasteland-patches-a-2.png",
+        "sha256": "75291bedbb219f2bde4f278362321a20e055c33606383e997bef299f7ccf5e95",
+        "width": 128,
+        "height": 64
+      },
+      {
+        "file": "wasteland-patches-a-3.png",
+        "sha256": "1bb6cdc3797acc5dc806709efb6963c79d4dff749f6a77747fe8e68840326499",
+        "width": 128,
+        "height": 64
+      }
+    ]
+  },
+  "steppe-clumps-a": {
+    "id": "steppe-clumps-a",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "2199fc6a-fb77-4d3e-ba37-06745ee2f704",
+    "submittedAt": "2026-11-29T00:00:10.602Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-doodad.txt",
+          "text": "Class: one small calm terrain decoration for a strategy map, seen in three-quarter view looking slightly down, much smaller and less saturated than units, a thin dark outline, simple shapes, flat colours with one shadow tone, no face. It sits directly on the empty transparent background: nothing is drawn under it, no ground patch, no soil disc and no shadow."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: one low decoration of a dry golden steppe, each image a different one of these: a clump of tall golden dry grass with seed heads #d0a840; a wide low grey-green dry shrub #8a9a5a; two low tan rounded rocks #b0a080 with a shadow side; a bleached fallen log lying on its side #c8b48a. Wide and low, about three quarters of the image wide and half of it tall."
+        }
+      ],
+      "image_size": {
+        "width": 64,
+        "height": 64
+      },
+      "no_background": true,
+      "seed": 19581,
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one small calm terrain decoration for a strategy map, seen in three-quarter view looking slightly down, much smaller and less saturated than units, a thin dark outline, simple shapes, flat colours with one shadow tone, no face. It sits directly on the empty transparent background: nothing is drawn under it, no ground patch, no soil disc and no shadow. Subject: one low decoration of a dry golden steppe, each image a different one of these: a clump of tall golden dry grass with seed heads #d0a840; a wide low grey-green dry shrub #8a9a5a; two low tan rounded rocks #b0a080 with a shadow side; a bleached fallen log lying on its side #c8b48a. Wide and low, about three quarters of the image wide and half of it tall. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, pedestal, ground plate, soil disc, grass square, platform, background, badge, character, building, person, animal, coins, gold, gem, chest, sack, flower pot, square tile."
+    },
+    "at": "2026-11-29T00:01:48.190Z",
+    "usageUsd": 0.08316154842906529,
+    "candidates": [
+      {
+        "file": "steppe-clumps-a-0.png",
+        "sha256": "4a6b819a9676fcd2e42e1b4644ecd6c759a4d5b16449e091f2b22b6a1a97c36d",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "steppe-clumps-a-1.png",
+        "sha256": "d62301f84a396d9ca3a64a196fbdc93b2a7a3676e0b3b38381f06862f8aa4123",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "steppe-clumps-a-2.png",
+        "sha256": "d30a61d397b7ca4b5b46bf1425599cb855915f31f6ac46d0dd1beb28d44ce3ea",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "steppe-clumps-a-3.png",
+        "sha256": "a52207138a18cfb37b069e3ab6ece21ef998cf1089154737e396e2be98c268ad",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "steppe-clumps-a-4.png",
+        "sha256": "df67f981d79973d47e222e032057d60cacb04264444c963374fff07fefdbf309",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "steppe-clumps-a-5.png",
+        "sha256": "e0ffb86aa032c8182cb837b5cdb37a9e3fd25d05b0f314991e4cacdb6d7b055c",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "steppe-clumps-a-6.png",
+        "sha256": "0ee7dc4eeb456413637047e3478919f5f659b364ce58d15ed2a2fdf77e5cfef4",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "steppe-clumps-a-7.png",
+        "sha256": "ecd8bf0a30310fc6323b46c1063e23ce7cf56e2377c99e180e7bfa6fb0bc7d65",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "steppe-clumps-a-8.png",
+        "sha256": "73342a452f651732b92d6524a5a85ea11a9105f815ab9ec14bd391d7a3c6ba8b",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "steppe-clumps-a-9.png",
+        "sha256": "8666817992a62ed17bd25abf3fa885a893868e998720bc452c88a2308bcfe446",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "steppe-clumps-a-10.png",
+        "sha256": "8058df240e59ebe8e8cacc48f3ceff1ef281ee2ecc145b343fa3ebf45b497d58",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "steppe-clumps-a-11.png",
+        "sha256": "e98a8f0e3c6f681fdfe123938476d322a759207f89767c91821bbb46a6d42416",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "steppe-clumps-a-12.png",
+        "sha256": "5f4394e7121b22ea176da1007cdf451ddd2aaf8e5a7b130ab71f6bfb921fdac6",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "steppe-clumps-a-13.png",
+        "sha256": "f192b2a55c4d255e8c481527bc94efc63aed9fb0de20553a1c1e06daf6a6835d",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "steppe-clumps-a-14.png",
+        "sha256": "765d041d745fd634dea8898b0c6cbd95a1fa02bc64f50e9369dc1b08104bd559",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "steppe-clumps-a-15.png",
+        "sha256": "1b539c818dfc1909199a9aa87c286607f61c1ecb645fa392a3bfba18391547cc",
+        "width": 64,
+        "height": 64
+      }
+    ]
+  },
+  "sand-clumps-a": {
+    "id": "sand-clumps-a",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "8fad2f8e-0244-4b51-b934-2b5a4c3854f1",
+    "submittedAt": "2026-11-29T00:00:36.426Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-doodad.txt",
+          "text": "Class: one small calm terrain decoration for a strategy map, seen in three-quarter view looking slightly down, much smaller and less saturated than units, a thin dark outline, simple shapes, flat colours with one shadow tone, no face. It sits directly on the empty transparent background: nothing is drawn under it, no ground patch, no soil disc and no shadow."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: one low desert decoration, each image a different one of these: a wide low dry olive-brown scrub bush #8a8448; two low rounded tan sandstone rocks #c8945a with a shadow side #96643a; a low cluster of small round green cacti and a spiky succulent #5a8a4a; a bleached pale driftwood branch lying on its side #d8c8a0. Wide and low, about three quarters of the image wide and half of it tall."
+        }
+      ],
+      "image_size": {
+        "width": 64,
+        "height": 64
+      },
+      "no_background": true,
+      "seed": 19521,
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one small calm terrain decoration for a strategy map, seen in three-quarter view looking slightly down, much smaller and less saturated than units, a thin dark outline, simple shapes, flat colours with one shadow tone, no face. It sits directly on the empty transparent background: nothing is drawn under it, no ground patch, no soil disc and no shadow. Subject: one low desert decoration, each image a different one of these: a wide low dry olive-brown scrub bush #8a8448; two low rounded tan sandstone rocks #c8945a with a shadow side #96643a; a low cluster of small round green cacti and a spiky succulent #5a8a4a; a bleached pale driftwood branch lying on its side #d8c8a0. Wide and low, about three quarters of the image wide and half of it tall. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, pedestal, ground plate, soil disc, grass square, platform, background, badge, character, building, person, animal, coins, gold, gem, chest, sack, flower pot, square tile."
+    },
+    "at": "2026-11-29T00:02:00.737Z",
+    "usageUsd": 0.08218263358540005,
+    "candidates": [
+      {
+        "file": "sand-clumps-a-0.png",
+        "sha256": "32d9b21f885657c38f6f6eda53ca378fc2a5e88417c23d7cbb473b4c0b53158e",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "sand-clumps-a-1.png",
+        "sha256": "c4730a9e2c138e721c8301ee6942c7def5fa22002bce97a1ea2bc8b736109e2d",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "sand-clumps-a-2.png",
+        "sha256": "ca1e14adaa74bbffb1491ac282ee85226015b69e192ebd9fb8e86a2873362706",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "sand-clumps-a-3.png",
+        "sha256": "eaafdee9b32f2472de574e43c37ddb06d69595402e5e76cc665dea59192bacf3",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "sand-clumps-a-4.png",
+        "sha256": "53d94b81374c878b9233a2b6e66cc91379f949ec8bc0b194cb1ddb3630a10bd3",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "sand-clumps-a-5.png",
+        "sha256": "a68d65bb8e8c01e42d99c9e2136b3a6ceb7aab50762b3570d5733a0f00442299",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "sand-clumps-a-6.png",
+        "sha256": "03152661aa34d8c9264ac5ae953278cca45a5d6705af7fe0f8a6bf1e069e8ef7",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "sand-clumps-a-7.png",
+        "sha256": "b2bd452d3207258accd1732889cd6d9fdafad2d3d13f12fcfaffc6d1c3c0b571",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "sand-clumps-a-8.png",
+        "sha256": "6f1b3ff6b887e04333ef86fd8fdd71bc3c89479430e02e43678b218af00c83ca",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "sand-clumps-a-9.png",
+        "sha256": "4fd7f7634a391841b0fd938663779d4df4d32015f27468e467234e6fe9ca8914",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "sand-clumps-a-10.png",
+        "sha256": "251e6c67387c81458625fe25eb35b12ee0344cb31e7fffa4abb29bf263e2d65b",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "sand-clumps-a-11.png",
+        "sha256": "cad36eaa5abe5a8f9a0e86d3aaef9d4b9abafc374d38a71072f93b0a954825e7",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "sand-clumps-a-12.png",
+        "sha256": "3e0a7f0b9e94479b2103d6145d0d3962f2241ed459c4694fb6cd60a38c1fab6f",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "sand-clumps-a-13.png",
+        "sha256": "98fb8d3a0f5871002e1d1f93eae63d92a8b5ecc8f37e5164b5bd6d44b035384e",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "sand-clumps-a-14.png",
+        "sha256": "8e45d7c2d74a4e67ffddfd9b4b4af7d7bdc7e6c174f462f4b0296b84839fc689",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "sand-clumps-a-15.png",
+        "sha256": "651bfc6391e1ccbe47bb3a86d6eca45bc139ed0f7002d7b9a9f74942c454eca6",
+        "width": 64,
+        "height": 64
+      }
+    ]
+  },
+  "volcanic-clumps-a": {
+    "id": "volcanic-clumps-a",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "728e42db-d07d-4418-bc4f-4930250552b9",
+    "submittedAt": "2026-11-29T00:00:41.909Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-doodad.txt",
+          "text": "Class: one small calm terrain decoration for a strategy map, seen in three-quarter view looking slightly down, much smaller and less saturated than units, a thin dark outline, simple shapes, flat colours with one shadow tone, no face. It sits directly on the empty transparent background: nothing is drawn under it, no ground patch, no soil disc and no shadow."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: one low decoration of dark volcanic cinder ground, each image a different one of these: a cluster of low angular warm brown basalt rocks #6a504a with a lit side #8a6a60; a low burnt black dead bush with a few orange ember tips; a short charred black tree stump with a jagged top; a low heap of pale grey ash with a few small dark stones. Wide and low, about three quarters of the image wide and half of it tall."
+        }
+      ],
+      "image_size": {
+        "width": 64,
+        "height": 64
+      },
+      "no_background": true,
+      "seed": 19551,
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one small calm terrain decoration for a strategy map, seen in three-quarter view looking slightly down, much smaller and less saturated than units, a thin dark outline, simple shapes, flat colours with one shadow tone, no face. It sits directly on the empty transparent background: nothing is drawn under it, no ground patch, no soil disc and no shadow. Subject: one low decoration of dark volcanic cinder ground, each image a different one of these: a cluster of low angular warm brown basalt rocks #6a504a with a lit side #8a6a60; a low burnt black dead bush with a few orange ember tips; a short charred black tree stump with a jagged top; a low heap of pale grey ash with a few small dark stones. Wide and low, about three quarters of the image wide and half of it tall. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, pedestal, ground plate, soil disc, grass square, platform, background, badge, character, building, person, animal, coins, gold, gem, chest, sack, flower pot, square tile."
+    },
+    "at": "2026-11-29T00:02:04.000Z",
+    "usageUsd": 0.08167156502935621,
+    "candidates": [
+      {
+        "file": "volcanic-clumps-a-0.png",
+        "sha256": "66a5939ed71f18de9a54e125317d2fcf7c3140c2838cb3746a966d38c7bb8852",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "volcanic-clumps-a-1.png",
+        "sha256": "88c35642945eae6338816bee2ee55c34d5f92d7a540e4100fde44ed6a0ec4499",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "volcanic-clumps-a-2.png",
+        "sha256": "90fa7a95a7844ffffc157bc56aef884d11354724878ff1f9aa46dfd5ebd2865c",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "volcanic-clumps-a-3.png",
+        "sha256": "dec2239c0d26cbde03d69d3642f854102640d058c62f7d324974f02153637e3e",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "volcanic-clumps-a-4.png",
+        "sha256": "a7f601f42118815e12b701549c35fbe6697199dee7c4eabf3dd9536a74f2b232",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "volcanic-clumps-a-5.png",
+        "sha256": "b11c0cb673c3e3dee7335193ecde74319e2c4355ad371a0822a0625078155723",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "volcanic-clumps-a-6.png",
+        "sha256": "16eaf17a24d56de60736b9b0cb32bfb9df25c8f4a21a20dc78d77a774d4f964d",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "volcanic-clumps-a-7.png",
+        "sha256": "5a1d5062559fb514cad8788dd6a24c6550d3bef669fd14d10722d72e409c03ee",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "volcanic-clumps-a-8.png",
+        "sha256": "f51121371485dd0eed4046fab4d90701d7bab9bf2f64f35534171b9de5885385",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "volcanic-clumps-a-9.png",
+        "sha256": "35bfa9433a90dec52908be54c3c58b736f44c85f058bac5a0ce160d1f3bdb5e0",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "volcanic-clumps-a-10.png",
+        "sha256": "1b5b82f8c9c4577d9973969eb2834b28b895fc63260954074038bc65979eb0fa",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "volcanic-clumps-a-11.png",
+        "sha256": "ce0684815d3dc13183159ab2300fe9da619d58e214fd57c2629e035cb3f63d63",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "volcanic-clumps-a-12.png",
+        "sha256": "5813c58abd6acde4d87ecc7680101127dfaed47a7e1f98222b237bfd41009c6f",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "volcanic-clumps-a-13.png",
+        "sha256": "18fd1d24fdc9f87d6881da77868c60112dfd902d87f57367290f4b473ca4b54f",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "volcanic-clumps-a-14.png",
+        "sha256": "bd1f47c4bf90edf9df64f8f2a348486d671480247d68c8db074dda3144b65ebd",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "volcanic-clumps-a-15.png",
+        "sha256": "3a4c4c4a5343aacb3a939f6344ad92c28951e1e097e11192475b2428fc862df6",
+        "width": 64,
+        "height": 64
+      }
+    ]
+  },
+  "steppe-patches-a": {
+    "id": "steppe-patches-a",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "9e8f1148-3709-4cf8-9d57-670c0757eafe",
+    "submittedAt": "2026-11-29T00:01:48.308Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-doodad.txt",
+          "text": "Class: one small calm terrain decoration for a strategy map, seen in three-quarter view looking slightly down, much smaller and less saturated than units, a thin dark outline, simple shapes, flat colours with one shadow tone, no face. It sits directly on the empty transparent background: nothing is drawn under it, no ground patch, no soil disc and no shadow."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: one wide, very flat, sparse decoration of a dry golden steppe seen from above and a little from the front, spread across the image from left to right with gaps between its parts, each image a different one of these: a spread of short golden-olive grass tufts #a89838; a drift of small purple and white steppe flowers; a scatter of small tan pebbles; a patch of cracked bare earth with a few dry blades. Nearly the full image wide and only about half of the image tall."
+        }
+      ],
+      "image_size": {
+        "width": 128,
+        "height": 64
+      },
+      "no_background": true,
+      "seed": 19582,
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one small calm terrain decoration for a strategy map, seen in three-quarter view looking slightly down, much smaller and less saturated than units, a thin dark outline, simple shapes, flat colours with one shadow tone, no face. It sits directly on the empty transparent background: nothing is drawn under it, no ground patch, no soil disc and no shadow. Subject: one wide, very flat, sparse decoration of a dry golden steppe seen from above and a little from the front, spread across the image from left to right with gaps between its parts, each image a different one of these: a spread of short golden-olive grass tufts #a89838; a drift of small purple and white steppe flowers; a scatter of small tan pebbles; a patch of cracked bare earth with a few dry blades. Nearly the full image wide and only about half of the image tall. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, pedestal, ground plate, soil disc, grass square, platform, background, badge, character, building, person, animal, coins, gold, gem, chest, sack, flower pot, square tile."
+    },
+    "at": "2026-11-29T00:02:49.879Z",
+    "usageUsd": 0.08145629745059543,
+    "candidates": [
+      {
+        "file": "steppe-patches-a-0.png",
+        "sha256": "bebc6b57eaa890138ee3ef9c47dc01b5676b1d6d2f005c214d380fd301ed5805",
+        "width": 128,
+        "height": 64
+      },
+      {
+        "file": "steppe-patches-a-1.png",
+        "sha256": "116f3616f910430f032576f20ddfcaff8393025442ed925077d64860ec298f77",
+        "width": 128,
+        "height": 64
+      },
+      {
+        "file": "steppe-patches-a-2.png",
+        "sha256": "e834c963658460da3c079cb0ea88819c7dae8f1a7331c7aeaf8c39398c6053a5",
+        "width": 128,
+        "height": 64
+      },
+      {
+        "file": "steppe-patches-a-3.png",
+        "sha256": "d69d500a28e509ef28f4a272ecd9432bcbb9c77acf3c992c69a5046039d17aae",
+        "width": 128,
+        "height": 64
+      }
+    ]
+  },
+  "sand-patches-a": {
+    "id": "sand-patches-a",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "d7d58771-1795-4375-98a6-a8f4828a78f7",
+    "submittedAt": "2026-11-29T00:02:00.847Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-doodad.txt",
+          "text": "Class: one small calm terrain decoration for a strategy map, seen in three-quarter view looking slightly down, much smaller and less saturated than units, a thin dark outline, simple shapes, flat colours with one shadow tone, no face. It sits directly on the empty transparent background: nothing is drawn under it, no ground patch, no soil disc and no shadow."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: one wide, very flat, sparse desert sand decoration seen from above and a little from the front, spread across the image from left to right with gaps between its parts, each image a different one of these: a few short curved wind ripples of sand with shadow lines #c89048; a scatter of small tan and brown pebbles; a spread of thin dry yellow grass tufts #c8a850; a few small bleached bones half buried. Nearly the full image wide and only about half of the image tall."
+        }
+      ],
+      "image_size": {
+        "width": 128,
+        "height": 64
+      },
+      "no_background": true,
+      "seed": 19522,
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one small calm terrain decoration for a strategy map, seen in three-quarter view looking slightly down, much smaller and less saturated than units, a thin dark outline, simple shapes, flat colours with one shadow tone, no face. It sits directly on the empty transparent background: nothing is drawn under it, no ground patch, no soil disc and no shadow. Subject: one wide, very flat, sparse desert sand decoration seen from above and a little from the front, spread across the image from left to right with gaps between its parts, each image a different one of these: a few short curved wind ripples of sand with shadow lines #c89048; a scatter of small tan and brown pebbles; a spread of thin dry yellow grass tufts #c8a850; a few small bleached bones half buried. Nearly the full image wide and only about half of the image tall. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, pedestal, ground plate, soil disc, grass square, platform, background, badge, character, building, person, animal, coins, gold, gem, chest, sack, flower pot, square tile."
+    },
+    "at": "2026-11-29T00:04:06.462Z",
+    "usageUsd": 0.08148660821384854,
+    "candidates": [
+      {
+        "file": "sand-patches-a-0.png",
+        "sha256": "f67987b17d8421d3856d95cb072a8f9632295b3b636903aefb8eb293aff0e65e",
+        "width": 128,
+        "height": 64
+      },
+      {
+        "file": "sand-patches-a-1.png",
+        "sha256": "40074cf25ac147c5ced16ad83ab4bc5859a91717fe2bb5907f22ccf8b9dbd03f",
+        "width": 128,
+        "height": 64
+      },
+      {
+        "file": "sand-patches-a-2.png",
+        "sha256": "71b1f59987b73b57e8a2b939ab51be7478b76a057d9744c9ecf8f5b94709083a",
+        "width": 128,
+        "height": 64
+      },
+      {
+        "file": "sand-patches-a-3.png",
+        "sha256": "ee12535daa4a436d15e01931ae3cc81f6742bb4d710fffb9b5effe33c5f30143",
+        "width": 128,
+        "height": 64
+      }
+    ]
+  },
+  "volcanic-patches-a": {
+    "id": "volcanic-patches-a",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "60b80eee-e753-45eb-b8b1-1e96c07f3194",
+    "submittedAt": "2026-11-29T00:02:04.128Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-doodad.txt",
+          "text": "Class: one small calm terrain decoration for a strategy map, seen in three-quarter view looking slightly down, much smaller and less saturated than units, a thin dark outline, simple shapes, flat colours with one shadow tone, no face. It sits directly on the empty transparent background: nothing is drawn under it, no ground patch, no soil disc and no shadow."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: one wide, very flat, sparse decoration of dark volcanic ground seen from above and a little from the front, spread across the image from left to right with gaps between its parts, each image a different one of these: a scatter of small warm brown and black cinder pebbles #6a4a40; a spread of pale grey ash flakes and drifts #8a807a; a few small charred bones and burnt twigs; a few tufts of dry burnt orange-brown grass #a86a38. Nearly the full image wide and only about half of the image tall."
+        }
+      ],
+      "image_size": {
+        "width": 128,
+        "height": 64
+      },
+      "no_background": true,
+      "seed": 19552,
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one small calm terrain decoration for a strategy map, seen in three-quarter view looking slightly down, much smaller and less saturated than units, a thin dark outline, simple shapes, flat colours with one shadow tone, no face. It sits directly on the empty transparent background: nothing is drawn under it, no ground patch, no soil disc and no shadow. Subject: one wide, very flat, sparse decoration of dark volcanic ground seen from above and a little from the front, spread across the image from left to right with gaps between its parts, each image a different one of these: a scatter of small warm brown and black cinder pebbles #6a4a40; a spread of pale grey ash flakes and drifts #8a807a; a few small charred bones and burnt twigs; a few tufts of dry burnt orange-brown grass #a86a38. Nearly the full image wide and only about half of the image tall. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, pedestal, ground plate, soil disc, grass square, platform, background, badge, character, building, person, animal, coins, gold, gem, chest, sack, flower pot, square tile."
+    },
+    "at": "2026-11-29T00:03:38.271Z",
+    "usageUsd": 0.0819146134323544,
+    "candidates": [
+      {
+        "file": "volcanic-patches-a-0.png",
+        "sha256": "55ce1d083f72910357c9e95457f58e5cbdd7d1f048e7b0746b5675a02df23fa3",
+        "width": 128,
+        "height": 64
+      },
+      {
+        "file": "volcanic-patches-a-1.png",
+        "sha256": "10121ac4943800936ac488155be4227a14d85702d933e66b9bccf5f0a9f1de0a",
+        "width": 128,
+        "height": 64
+      },
+      {
+        "file": "volcanic-patches-a-2.png",
+        "sha256": "26c457a48d4b139705db9af66c9979dc616d1bdca46bacbffec2814ecaa7e5dc",
+        "width": 128,
+        "height": 64
+      },
+      {
+        "file": "volcanic-patches-a-3.png",
+        "sha256": "e59f5526e733f4d6ee9d51cc65036b7d71960858a4300c84472ff08691697c91",
+        "width": 128,
+        "height": 64
+      }
+    ]
+  }
+}

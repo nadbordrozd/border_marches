@@ -1313,21 +1313,6 @@
       ]
     },
     {
-      "path": "public/assets/objects/map/campfire.png",
-      "from": "pickups-a#2",
-      "width": 32,
-      "height": 30,
-      "steps": [
-        {
-          "op": "crop",
-          "x": 4,
-          "y": 5,
-          "width": 32,
-          "height": 30
-        }
-      ]
-    },
-    {
       "path": "public/assets/objects/map/loose-artifact.png",
       "from": "pickups-a#7",
       "width": 32,
@@ -1339,21 +1324,6 @@
           "y": 5,
           "width": 32,
           "height": 31
-        }
-      ]
-    },
-    {
-      "path": "public/assets/objects/map/loose-scroll.png",
-      "from": "pickups-a#9",
-      "width": 30,
-      "height": 26,
-      "steps": [
-        {
-          "op": "crop",
-          "x": 5,
-          "y": 7,
-          "width": 30,
-          "height": 26
         }
       ]
     },
@@ -16789,21 +16759,6 @@
           "y": 7,
           "width": 26,
           "height": 24
-        }
-      ]
-    },
-    {
-      "path": "public/assets/objects/map/sealed-box.png",
-      "from": "pickups-a#10",
-      "width": 30,
-      "height": 32,
-      "steps": [
-        {
-          "op": "crop",
-          "x": 5,
-          "y": 4,
-          "width": 30,
-          "height": 32
         }
       ]
     },

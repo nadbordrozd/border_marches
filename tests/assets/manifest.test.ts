@@ -6,6 +6,7 @@ import { describe, expect, it } from "vitest";
 import {
   ALL_ASSETS,
   assetByKey,
+  CELL_PX,
   assetUrl,
   FOREST_SETS,
   GROUND_TERRAINS,
@@ -276,14 +277,18 @@ describe("asset manifest", () => {
 
   it("names a pickup, a mine and a 32 px item for every resource", () => {
     for (const resource of ["wood", "ore", "gold", "essence"] as const) {
-      expect(assetByKey(RESOURCE_PICKUPS[resource]).category).toBe("object");
+      // Large studio piles (bead bzc.194), bigger than the old 40 px ones.
+      const pile = assetByKey(RESOURCE_PICKUPS[resource]);
+      expect(pile.category).toBe("map-object");
+      expect(pile.w).toBeGreaterThanOrEqual(CELL_PX * 0.6);
+      expect(pile.w).toBeLessThanOrEqual(CELL_PX);
       expect(assetByKey(RESOURCE_MINES[resource]).category).toMatch(
         /^(object|mountain)$/,
       );
       const item = RESOURCE_ITEMS[resource];
       expect([item.w, item.h, item.resource]).toEqual([32, 32, resource]);
     }
-    expect(assetByKey(TREASURE_PICKUP).category).toBe("object");
+    expect(assetByKey(TREASURE_PICKUP).category).toBe("map-object");
   });
 
   it("links units and portraits, and keeps anchors on the canvas", () => {

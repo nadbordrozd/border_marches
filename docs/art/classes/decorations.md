@@ -191,6 +191,47 @@ molehill), a narrow carved bog idol (36 px: a one-cell prop must fill over
 half its cell), a plain hollow stump and round boulders (repeats), thin
 root lines and spiky planks (noise at 1x).
 
+## Scenery (bead bzc.194)
+
+The user: the maps are "way, too empty" next to a Heroes II map. Bead
+bzc.181 found our object count per tile already higher; the fullness of the
+reference comes from large sprites, decoration and broken ground. Scenery is
+a second, renderer-only layer of larger non-blocking pieces (studio set
+`art/sets/map-scenery`, derived to
+`public/assets/terrain/scenery/<ground>/<name>.png`, listed in
+`src/assets/scenery.ts`). No map data, rules, saves, hit testing or hover
+know it.
+
+- **Clumps** (`layer: "clump"`, generated on 64 x 64, about 45-62 px wide):
+  low standing pieces, drawn with the trees and doodads, sorted by their
+  foot: bushes, ferns, tall grass and reeds, low rocks, stumps, fallen
+  branches and logs, cacti.
+- **Patches** (`layer: "patch"`, generated on 128 x 64, about 80-125 px
+  wide): wide flat pieces painted with the ground, under every shadow and
+  sprite: flower drifts, grass tufts, pebbles, twigs, bones, puddles and
+  pools (purely visual), snow drifts, sand ripples, ash, cinders.
+- Grounds: grass, jungle, steppe, badlands, wasteland, volcanic, snow,
+  sand, swamp. The candy frosting has none (its look is being redesigned).
+- **Calmer than pickups.** The renderer draws a toned copy
+  (`src/render/map/scenery-paint.ts`): the black outline becomes a dark tone
+  of the ground and colours move part of the way to the ground's mean. No
+  shadow, so a clump never looks like a prop in the way.
+- **Placement** (`src/render/map/scenery.ts`): one hashed candidate per grid
+  square with a noise field for thickets and bare stretches; only on open,
+  bare cells of the piece's own ground, never on water, a road, an obstacle,
+  an object or a map decoration; clumps stay a cell away from loose loot,
+  off the middle column of a cell (where pickups stand), apart from each
+  other and from the lone doodad trees; one look is not repeated near
+  itself. Small doodads under a clump are not drawn.
+
+Recipe: `generate-image-v2`, no background, layers `style`,
+`light-south-west`, `class-doodad`, subject; one call per ground for clumps
+(four subjects on 64 x 64, 16 candidates) and one for patches ("one wide,
+very flat, sparse ... decoration", four subjects on 128 x 64, one candidate
+each). "Spread across the image with gaps between its parts" gives open
+drifts that do not read as ground plates. Review sheet:
+[`../sheets/map-scenery.png`](../sheets/map-scenery.png).
+
 ## Placement (bead bzc.72)
 
 The art-free kinds (id, name, line, grounds, passable, footprint, number of

@@ -40,6 +40,7 @@ import {
   type FlagAnchor,
 } from "../../assets/owner-flag";
 import { artFor, placeArt, SEAT_PX } from "../../assets/object-art";
+import type { MapObjectArt } from "../../assets/object-art";
 import { iconFor } from "../../assets/icons";
 import { ARTIFACT_CLOTH } from "../../assets/map-objects";
 import { isMystery } from "../../core/map/mystery";
@@ -70,6 +71,7 @@ import { peaksOf } from "../../assets/peaks";
 import { buildPeakField, placePeaks } from "./peaks";
 import type { PeakField, PeakSprite, PeakTable, PlacedPeak } from "./peaks";
 import type { PlacedReef } from "./reefs";
+import type { SceneryPlacement } from "./scenery";
 import { CREATURES, isCreatureId } from "../../data/creatures";
 
 const CELL = CELL_PX;
@@ -394,6 +396,32 @@ export function doodadEntry(d: DoodadPlacement): SceneEntry {
 }
 
 /**
+ * A piece of scenery (scenery.ts, bead bzc.194), sorted by its foot like a
+ * tree. A patch's entry is painted with the ground instead, under every
+ * shadow and sprite (map-view.ts), so its order among patches is all that
+ * counts. Neither casts a shadow: they never look like a prop in the way.
+ */
+export function sceneryEntry(p: SceneryPlacement): SceneEntry {
+  return entry(
+    "TALL_BODY",
+    (p.y + p.h - 3) / CELL,
+    (p.x + p.w / 2) / CELL,
+    LAYER.TERRAIN,
+    [
+      {
+        key: p.asset.key,
+        sx: 0,
+        sy: 0,
+        sw: p.w,
+        sh: p.h,
+        dx: p.x,
+        dy: p.y,
+      },
+    ],
+  );
+}
+
+/**
  * A rock of a sea reef (reefs.ts, bead bzc.176), sorted by its waterline;
  * the water round it is painted with the ground.
  */
@@ -665,9 +693,19 @@ export function creatureAsset(creature: unknown): UnitAsset {
   );
 }
 
+/** The art of a resource pile, or of a treasure chest. */
+function pickupArt(resource: unknown, chest: boolean): MapObjectArt {
+  const art =
+    chest || typeof resource !== "string" || !(resource in RESOURCE_PICKUPS)
+      ? artFor("treasure-chest")
+      : artFor("resource-pile", resource);
+  if (art === null) throw new Error("no pickup art");
+  return art;
+}
+
 /**
- * The 40 x 40 pickup image of a resource (RESOURCE_PICKUPS), or of a
- * treasure chest (TREASURE_PICKUP).
+ * The pickup image of a resource (RESOURCE_PICKUPS), or of a treasure chest
+ * (TREASURE_PICKUP).
  */
 export function pickupKey(resource: unknown, chest = false): string {
   if (chest) return TREASURE_PICKUP;
@@ -697,15 +735,16 @@ export function artifactIconKey(id: string): string {
 }
 
 /**
- * Rows between the artifact cloth's foot and the icon's bottom edge: the
- * icon rests on the middle of the cloth (its few transparent margin rows
- * sink into it).
+ * Rows between the artifact cushion's foot and the icon's bottom edge: the
+ * icon rests on the cushion's top (its few transparent margin rows sink
+ * into it).
  */
-export const ARTIFACT_REST_PX = 4;
+export const ARTIFACT_REST_PX = 14;
 
 /**
  * A loose artifact lying on the map (bead bzc.105): its own 32 px icon at
- * 1:1 resting on a small cloth (studio set artifact-pickups), seated like
+ * 1:1 resting on a cushion (studio set big-pickups, bead bzc.194), seated
+ * like
  * every pickup ({@link SEAT_PX} above the cell's bottom), with the shared
  * ground shadow (bead bzc.97) under the cloth.
  */
@@ -743,7 +782,7 @@ export function artifactPickupEntry(obj: MapObject, id: string): SceneEntry {
         dy: iconY,
       },
     ],
-    groundShadows(footX, footY, cloth.w * 0.9, { depth: 4, cast: 0.5 }),
+    groundShadows(footX, footY, cloth.w * 0.85, { depth: 6, cast: 0.5 }),
     { cells: objectCells(obj), objectId: obj.id },
   );
 }
@@ -907,14 +946,15 @@ export function objectEntries(objects: readonly MapObject[]): SceneEntry[] {
             p.x + art.foot.x,
             p.y + art.foot.y,
             Math.min(art.asset.w * 0.9, box.w * CELL),
-            pickup ? { depth: 4, cast: 0.5 } : {},
+            pickup ? { depth: 6, cast: 0.5 } : {},
           ),
           { cells, objectId: obj.id },
         ),
       );
     } else if (obj.kind === "pickup") {
-      const left = obj.x * CELL + 20;
-      const top = obj.y * CELL + 20;
+      // A resource pile or a chest (bead bzc.194), seated like every pickup.
+      const art = pickupArt(obj.data["resource"], obj.data["chest"] === true);
+      const p = placeArt(art, obj.x, obj.y, 1, 1);
       out.push(
         entry(
           "FOREGROUND",
@@ -923,17 +963,24 @@ export function objectEntries(objects: readonly MapObject[]): SceneEntry[] {
           LAYER.RESOURCE,
           [
             {
-              key: pickupKey(obj.data["resource"], obj.data["chest"] === true),
+              key: art.asset.key,
               sx: 0,
               sy: 0,
-              sw: 40,
-              sh: 40,
-              dx: left,
-              dy: top,
+              sw: art.asset.w,
+              sh: art.asset.h,
+              dx: p.x,
+              dy: p.y,
             },
           ],
-          // The pickups' lowest opaque rows are 33-37 of their 40 x 40.
-          groundShadows(left + 20, top + 35, 28, { depth: 4, cast: 0.5 }),
+          groundShadows(
+            p.x + art.foot.x,
+            p.y + art.foot.y,
+            art.asset.w * 0.85,
+            {
+              depth: 6,
+              cast: 0.5,
+            },
+          ),
           { cells, objectId: obj.id },
         ),
       );

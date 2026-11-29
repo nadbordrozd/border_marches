@@ -442,66 +442,6 @@
       ]
     },
     {
-      "path": "public/assets/objects/map/flotsam.png",
-      "from": "pickups-a#0",
-      "width": 31,
-      "height": 27,
-      "steps": [
-        {
-          "op": "crop",
-          "x": 5,
-          "y": 7,
-          "width": 31,
-          "height": 27
-        }
-      ]
-    },
-    {
-      "path": "public/assets/objects/map/sea-chest.png",
-      "from": "pickups-a#9",
-      "width": 26,
-      "height": 30,
-      "steps": [
-        {
-          "op": "crop",
-          "x": 7,
-          "y": 4,
-          "width": 26,
-          "height": 30
-        }
-      ]
-    },
-    {
-      "path": "public/assets/objects/map/castaway.png",
-      "from": "pickups-a#19",
-      "width": 31,
-      "height": 31,
-      "steps": [
-        {
-          "op": "crop",
-          "x": 4,
-          "y": 5,
-          "width": 31,
-          "height": 31
-        }
-      ]
-    },
-    {
-      "path": "public/assets/objects/map/message-in-a-bottle.png",
-      "from": "pickups-a#29",
-      "width": 30,
-      "height": 29,
-      "steps": [
-        {
-          "op": "crop",
-          "x": 5,
-          "y": 6,
-          "width": 30,
-          "height": 29
-        }
-      ]
-    },
-    {
       "path": "public/assets/objects/map/whirlpool.png",
       "from": "tiny-a#15",
       "width": 60,

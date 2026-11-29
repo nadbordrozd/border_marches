@@ -30,6 +30,7 @@ import {
 import { OWNER_FLAG } from "../../assets/owner-flag";
 import { PEAK_ASSETS } from "../../assets/peaks";
 import { REEF_ASSETS } from "../../assets/reefs";
+import { SCENERY_ASSETS } from "../../assets/scenery";
 import { TREE_ASSETS } from "../../assets/trees";
 import { GROUND_CALM, calmTexture } from "./ground";
 import type { EdgeMask, GroundCalm, GroundSources, PixelImage } from "./ground";
@@ -101,6 +102,7 @@ export function mapAssetList(): ImageAsset[] {
     ...MOUNTAIN_PIECES,
     ...TOWN_3X2_ASSETS,
     ...DOODAD_ASSETS,
+    ...SCENERY_ASSETS,
     ...DECORATION_ASSETS,
     ...TREE_ASSETS,
     ...PEAK_ASSETS,

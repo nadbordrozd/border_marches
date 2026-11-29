@@ -34,6 +34,7 @@ const SPRITE_DIRS = [
   "terrain/forest",
   "terrain/mountains",
   "terrain/peaks",
+  "terrain/scenery",
   "terrain/trees",
   "towns",
   "units",

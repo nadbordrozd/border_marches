@@ -203,12 +203,37 @@ mark). 2 calls, US$0.24.
   the chest and the box, so the purple sack was chosen and the type named
   the Mystery Bag.
 
+### Larger pickups (bead bzc.194)
+
+The user: maps look "way, too empty" next to Heroes II, whose chest or
+resource pile is about 0.9 of a tile wide; ours were about 0.4 (30 px on an
+80 px cell). Studio set `art/sets/big-pickups` (the pickups' recipe on
+64 x 64, four subjects a call, 4 calls, US$0.33) redraws them at native size:
+about 0.6-0.75 of a cell wide, still well under the 2x2 buildings
+(100-125 px).
+
+| Pickup | Before | Now | Take |
+| --- | --- | --- | --- |
+| Wood, ore, gold, essence pile | about 26-34 px in a 40 x 40 canvas | 56 x 48, 62 x 35, 55 x 49, 54 x 53 | `piles-a#0`, `#5`, `#8`, `#14` |
+| Treasure chest | about 30 x 32 in 40 x 40 | 51 x 58 | `treasures-a#0` |
+| Campfire, scroll, sealed box | 32 x 30, 30 x 26, 30 x 32 | 54 x 49, 52 x 38, 54 x 48 | `treasures-a#4`, `#8`, `#14` |
+| Mystery Bag | 27 x 31 | 46 x 51 | `bags-a#0` |
+| Artifact cushion (under the 32 px icon) | 38 x 17 cloth | 60 x 29 cushion | `bags-a#5` |
+| Flotsam, Sea Chest, Castaway, Bottle | about 26-31 px | 62 x 48, 50 x 50, 60 x 51, 54 x 40 | `sea-a#1`, `#5`, `#8`, `#12` |
+
+They replace the older 40 px art on the map, the hover card and the gallery
+(`RESOURCE_PICKUPS`, `TREASURE_PICKUP`; the imported and `pickups` set
+files stay, no longer drawn). The artifact icon cannot be enlarged (1:1
+only), so its cloth became a plump tasselled cushion; its bottom rests 14 px
+above the cushion's foot. The pickup seat moved from 22 to 16 px above the
+cell's bottom.
+
 ## Geometry
 
 | Footprint | Generated on | Derived file | Seat |
 | --- | --- | --- | --- |
 | 1x1 site | 64 x 64 | opaque box + 1 px (about 30-56 x 40-62) | foot 4 px above the cell's bottom |
-| 1x1 pickup (campfire, loose artifact and scroll, sealed box, event shimmer) | 40 x 40 | opaque box + 1 px | foot 22 px above the cell's bottom (about mid-cell) |
+| 1x1 pickup (resource piles, chest, campfire, scroll, sealed box, Mystery Bag, artifact cushion, sea pickups) | 64 x 64 (bzc.194; the event shimmer and the older loose artifact stay 40 x 40) | opaque box + 1 px (about 46-62 wide, 35-58 tall) | foot 16 px above the cell's bottom (about mid-cell) |
 | 2x2 site | 128 x 128 | opaque box + 1 px (about 70-128 wide) | foot 4 px above the footprint's bottom |
 | 3x2 vault | 200 x 144 | opaque box + 1 px | foot 4 px above the footprint's bottom |
 

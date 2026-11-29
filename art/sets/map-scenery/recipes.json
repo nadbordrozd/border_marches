@@ -1,0 +1,1562 @@
+{
+  "set": "map-scenery",
+  "bead": "border_marches-bzc.194",
+  "class": "doodads",
+  "exploration": false,
+  "_doc": "Non-blocking map scenery (bead bzc.194, docs/art/classes/decorations.md 'Scenery'): larger renderer-placed pieces that break up bare ground. 'clumps' are low standing pieces (bushes, stumps, logs, low rocks, bones); 'patches' are wide flat pieces painted under everything (flowers, grass, pebbles, puddles). generate-image-v2 at native size; layers style, light, class-doodad, subject. The renderer tones them toward their ground, so they stay calmer than pickups. Recipes are never edited after generation: add a new id (new seed) instead.",
+  "shared": {},
+  "defaults": {
+    "endpoint": "generate-image-v2",
+    "fragments": [
+      "style",
+      "light-south-west",
+      "class-doodad"
+    ],
+    "noBackground": true,
+    "negative": "person, animal, building, coins, gold, gem, chest, sack, flower pot, ground plate, soil disc, square tile, frame, text"
+  },
+  "recipes": [
+    {
+      "id": "grass-clumps-a",
+      "concept": "GRASS CLUMPS (low standing scenery)",
+      "width": 64,
+      "height": 64,
+      "seed": 19501,
+      "subject": "Subject: one low leafy meadow decoration, each image a different one of these: a wide low round leafy green bush #4f8a34 made of a few big leaf clumps; a thick clump of tall green grass blades #6a9a3a with a few pale seed heads; two low mossy grey stones with grass blades growing round them; an old short cut tree stump of brown wood #7a5230 with a pale top and a few leaves sprouting from it. Wide and low, about three quarters of the image wide and half of it tall."
+    },
+    {
+      "id": "grass-patches-a",
+      "concept": "GRASS PATCHES (wide flat scenery)",
+      "width": 128,
+      "height": 64,
+      "seed": 19502,
+      "subject": "Subject: one wide, very flat, sparse meadow decoration seen from above and a little from the front, spread across the image from left to right with gaps between its parts, each image a different one of these: a drift of many tiny white and yellow wildflowers among short grass leaves; a wide spread of short dark-green grass tufts #5a8a30; a small irregular shallow blue puddle #6aa0c8 with a few grass blades and two little stones at its edge; a scatter of small grey pebbles and a few clover leaves. Nearly the full image wide and only about half of the image tall."
+    },
+    {
+      "id": "grass-clumps-b",
+      "concept": "GRASS CLUMPS B (more variety)",
+      "width": 64,
+      "height": 64,
+      "seed": 19503,
+      "subject": "Subject: one low meadow decoration, each image a different one of these: a short rotten fallen log lying on its side, brown #7a5230 with green moss on top; a low spreading bush of small pink and white blossoms over dark green leaves; a clump of big curled green fern fronds lying low; a patch of tall purple lupin flower spikes among leaves. Wide and low, about three quarters of the image wide and half of it tall."
+    },
+    {
+      "id": "grass-patches-b",
+      "concept": "GRASS PATCHES B (more variety)",
+      "width": 128,
+      "height": 64,
+      "seed": 19504,
+      "subject": "Subject: one wide, very flat, sparse meadow decoration seen from above and a little from the front, spread across the image from left to right with gaps between its parts, each image a different one of these: a drift of tiny pink and pale purple wildflowers among short grass leaves; a drift of small red poppies and grass blades; a few flat grey stepping stones half hidden among short grass tufts; scattered fallen twigs and small dry leaves. Nearly the full image wide and only about half of the image tall."
+    },
+    {
+      "id": "snow-clumps-a",
+      "concept": "SNOW CLUMPS",
+      "width": 64,
+      "height": 64,
+      "seed": 19511,
+      "subject": "Subject: one low snowy decoration, each image a different one of these: a wide low dark green bush #3f6a5a heaped with white snow; two low grey stones #8a92a0 capped with thick snow; a clump of tall frosted straw grass #b8a070 with snow at its foot; a short fallen log covered in snow along its top. Snow white #eef4fa with pale blue shadows #b4c4d8. Wide and low, about three quarters of the image wide and half of it tall."
+    },
+    {
+      "id": "snow-patches-a",
+      "concept": "SNOW PATCHES",
+      "width": 128,
+      "height": 64,
+      "seed": 19512,
+      "subject": "Subject: one wide, very flat, sparse decoration of a snowfield seen from above and a little from the front, spread across the image from left to right with gaps between its parts, each image a different one of these: a few low windblown snow ridges with pale blue shadows #a8bcd8; a small irregular frozen puddle of pale blue ice #9ac8e0 with white cracks; a spread of short dry tan grass blades poking out of the snow; scattered small dark grey pebbles and twigs half buried in snow. Nearly the full image wide and only about half of the image tall."
+    },
+    {
+      "id": "sand-clumps-a",
+      "concept": "DESERT CLUMPS",
+      "width": 64,
+      "height": 64,
+      "seed": 19521,
+      "subject": "Subject: one low desert decoration, each image a different one of these: a wide low dry olive-brown scrub bush #8a8448; two low rounded tan sandstone rocks #c8945a with a shadow side #96643a; a low cluster of small round green cacti and a spiky succulent #5a8a4a; a bleached pale driftwood branch lying on its side #d8c8a0. Wide and low, about three quarters of the image wide and half of it tall."
+    },
+    {
+      "id": "sand-patches-a",
+      "concept": "DESERT PATCHES",
+      "width": 128,
+      "height": 64,
+      "seed": 19522,
+      "subject": "Subject: one wide, very flat, sparse desert sand decoration seen from above and a little from the front, spread across the image from left to right with gaps between its parts, each image a different one of these: a few short curved wind ripples of sand with shadow lines #c89048; a scatter of small tan and brown pebbles; a spread of thin dry yellow grass tufts #c8a850; a few small bleached bones half buried. Nearly the full image wide and only about half of the image tall."
+    },
+    {
+      "id": "badlands-clumps-a",
+      "concept": "BADLANDS CLUMPS",
+      "width": 64,
+      "height": 64,
+      "seed": 19531,
+      "subject": "Subject: one low badlands decoration, each image a different one of these: a cluster of low angular red-brown rocks #9a5030 with a shadow side #6a3020; a low grey-brown thorny dry scrub bush #8a7458; a low clump of flat prickly pear cactus pads #6a8a4a with two small red fruits; a dead twisted bleached branch lying on the ground #c8b090. Wide and low, about three quarters of the image wide and half of it tall."
+    },
+    {
+      "id": "badlands-patches-a",
+      "concept": "BADLANDS PATCHES",
+      "width": 128,
+      "height": 64,
+      "seed": 19532,
+      "subject": "Subject: one wide, very flat, sparse dry badlands decoration seen from above and a little from the front, spread across the image from left to right with gaps between its parts, each image a different one of these: a scatter of small angular red-brown pebbles #8a4428; a spread of thin pale dry grass tufts #d0b070; a few small curved broken slabs of dried clay #c88850; a few small bleached animal bones and a jaw bone. Nearly the full image wide and only about half of the image tall."
+    },
+    {
+      "id": "wasteland-clumps-a",
+      "concept": "WASTELAND CLUMPS",
+      "width": 64,
+      "height": 64,
+      "seed": 19541,
+      "subject": "Subject: one low decoration of a grey dead wasteland, each image a different one of these: a low leafless dead bush of dark grey-brown twigs #5a504a; a cluster of low cracked grey rocks #7a767a with a shadow side #4a464c; a broken dead tree stump with jagged top #6a5a50; a fallen dead grey branch with a few dry leaves. Wide and low, about three quarters of the image wide and half of it tall."
+    },
+    {
+      "id": "wasteland-patches-a",
+      "concept": "WASTELAND PATCHES",
+      "width": 128,
+      "height": 64,
+      "seed": 19542,
+      "subject": "Subject: one wide, very flat, sparse decoration of a grey dead wasteland seen from above and a little from the front, spread across the image from left to right with gaps between its parts, each image a different one of these: a spread of dead pale grey-yellow grass tufts #a89c7a; a small irregular murky dull green-grey puddle #5a6a5a with two small stones; a scatter of old pale bones and a small skull; a scatter of dark grey pebbles and broken twigs. Nearly the full image wide and only about half of the image tall."
+    },
+    {
+      "id": "volcanic-clumps-a",
+      "concept": "VOLCANIC CLUMPS",
+      "width": 64,
+      "height": 64,
+      "seed": 19551,
+      "subject": "Subject: one low decoration of dark volcanic cinder ground, each image a different one of these: a cluster of low angular warm brown basalt rocks #6a504a with a lit side #8a6a60; a low burnt black dead bush with a few orange ember tips; a short charred black tree stump with a jagged top; a low heap of pale grey ash with a few small dark stones. Wide and low, about three quarters of the image wide and half of it tall."
+    },
+    {
+      "id": "volcanic-patches-a",
+      "concept": "VOLCANIC PATCHES",
+      "width": 128,
+      "height": 64,
+      "seed": 19552,
+      "subject": "Subject: one wide, very flat, sparse decoration of dark volcanic ground seen from above and a little from the front, spread across the image from left to right with gaps between its parts, each image a different one of these: a scatter of small warm brown and black cinder pebbles #6a4a40; a spread of pale grey ash flakes and drifts #8a807a; a few small charred bones and burnt twigs; a few tufts of dry burnt orange-brown grass #a86a38. Nearly the full image wide and only about half of the image tall."
+    },
+    {
+      "id": "jungle-clumps-a",
+      "concept": "JUNGLE CLUMPS",
+      "width": 64,
+      "height": 64,
+      "seed": 19561,
+      "subject": "Subject: one low jungle undergrowth decoration, each image a different one of these: a wide low plant of huge broad dark green leaves #2f7a3a; a low clump of curling fern fronds #3f8a40; a short mossy fallen log #6a4a30 with bright moss and a few little leaves; a low tropical bush with a few orange-red blossoms #e0603a. Wide and low, about three quarters of the image wide and half of it tall."
+    },
+    {
+      "id": "jungle-patches-a",
+      "concept": "JUNGLE PATCHES",
+      "width": 128,
+      "height": 64,
+      "seed": 19562,
+      "subject": "Subject: one wide, very flat, sparse jungle floor decoration seen from above and a little from the front, spread across the image from left to right with gaps between its parts, each image a different one of these: a spread of small broad leaves and creeping vines #3a8a3a; a drift of tiny magenta and yellow jungle flowers among leaves; a small irregular teal puddle #4a98a0 with two lily pads; a scatter of fallen brown leaves and twigs. Nearly the full image wide and only about half of the image tall."
+    },
+    {
+      "id": "swamp-clumps-a",
+      "concept": "SWAMP CLUMPS",
+      "width": 64,
+      "height": 64,
+      "seed": 19571,
+      "subject": "Subject: one low swamp decoration, each image a different one of these: a clump of tall reeds and brown cattails #7a8a3a; a low olive-green tussock of drooping sedge grass #8a8a40; a short rotten mossy log #5a4a30 lying on its side; a low round bush of dull blue-green leaves #4a6a50. Wide and low, about three quarters of the image wide and half of it tall."
+    },
+    {
+      "id": "swamp-patches-a",
+      "concept": "SWAMP PATCHES",
+      "width": 128,
+      "height": 64,
+      "seed": 19572,
+      "subject": "Subject: one wide, very flat, sparse swamp decoration seen from above and a little from the front, spread across the image from left to right with gaps between its parts, each image a different one of these: a small irregular dark murky water pool #3a5a50 with flecks of light green duckweed; a spread of bright moss cushions and short grass #7a9a3a; a small pool with three round lily pads and a few reed blades; a spread of thin marsh grass tufts #a0a050. Nearly the full image wide and only about half of the image tall."
+    },
+    {
+      "id": "steppe-clumps-a",
+      "concept": "STEPPE CLUMPS",
+      "width": 64,
+      "height": 64,
+      "seed": 19581,
+      "subject": "Subject: one low decoration of a dry golden steppe, each image a different one of these: a clump of tall golden dry grass with seed heads #d0a840; a wide low grey-green dry shrub #8a9a5a; two low tan rounded rocks #b0a080 with a shadow side; a bleached fallen log lying on its side #c8b48a. Wide and low, about three quarters of the image wide and half of it tall."
+    },
+    {
+      "id": "steppe-patches-a",
+      "concept": "STEPPE PATCHES",
+      "width": 128,
+      "height": 64,
+      "seed": 19582,
+      "subject": "Subject: one wide, very flat, sparse decoration of a dry golden steppe seen from above and a little from the front, spread across the image from left to right with gaps between its parts, each image a different one of these: a spread of short golden-olive grass tufts #a89838; a drift of small purple and white steppe flowers; a scatter of small tan pebbles; a patch of cracked bare earth with a few dry blades. Nearly the full image wide and only about half of the image tall."
+    }
+  ],
+  "outputs": [
+    {
+      "path": "public/assets/terrain/scenery/grass/bush.png",
+      "from": "grass-clumps-a#1",
+      "width": 52,
+      "height": 45,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 6,
+          "y": 9,
+          "width": 52,
+          "height": 45
+        }
+      ]
+    },
+    {
+      "path": "public/assets/terrain/scenery/grass/tall-grass.png",
+      "from": "grass-clumps-a#5",
+      "width": 50,
+      "height": 52,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 8,
+          "y": 5,
+          "width": 50,
+          "height": 52
+        }
+      ]
+    },
+    {
+      "path": "public/assets/terrain/scenery/grass/mossy-rocks.png",
+      "from": "grass-clumps-a#9",
+      "width": 59,
+      "height": 38,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 2,
+          "y": 12,
+          "width": 59,
+          "height": 38
+        }
+      ]
+    },
+    {
+      "path": "public/assets/terrain/scenery/grass/old-stump.png",
+      "from": "grass-clumps-a#12",
+      "width": 56,
+      "height": 41,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 5,
+          "y": 13,
+          "width": 56,
+          "height": 41
+        }
+      ]
+    },
+    {
+      "path": "public/assets/terrain/scenery/grass/fallen-branch.png",
+      "from": "grass-clumps-b#0",
+      "width": 56,
+      "height": 41,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 4,
+          "y": 10,
+          "width": 56,
+          "height": 41
+        }
+      ]
+    },
+    {
+      "path": "public/assets/terrain/scenery/grass/blossom-bush.png",
+      "from": "grass-clumps-b#5",
+      "width": 57,
+      "height": 47,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 4,
+          "y": 8,
+          "width": 57,
+          "height": 47
+        }
+      ]
+    },
+    {
+      "path": "public/assets/terrain/scenery/grass/ferns.png",
+      "from": "grass-clumps-b#9",
+      "width": 60,
+      "height": 40,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 2,
+          "y": 13,
+          "width": 60,
+          "height": 40
+        }
+      ]
+    },
+    {
+      "path": "public/assets/terrain/scenery/grass/lupins.png",
+      "from": "grass-clumps-b#12",
+      "width": 54,
+      "height": 60,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 5,
+          "y": 2,
+          "width": 54,
+          "height": 60
+        }
+      ]
+    },
+    {
+      "path": "public/assets/terrain/scenery/grass/daisies.png",
+      "from": "grass-patches-a#0",
+      "width": 96,
+      "height": 28,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 16,
+          "y": 20,
+          "width": 96,
+          "height": 28
+        }
+      ]
+    },
+    {
+      "path": "public/assets/terrain/scenery/grass/grass-tufts.png",
+      "from": "grass-patches-a#1",
+      "width": 95,
+      "height": 29,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 17,
+          "y": 19,
+          "width": 95,
+          "height": 29
+        }
+      ]
+    },
+    {
+      "path": "public/assets/terrain/scenery/grass/puddle.png",
+      "from": "grass-patches-a#2",
+      "width": 94,
+      "height": 30,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 18,
+          "y": 17,
+          "width": 94,
+          "height": 30
+        }
+      ]
+    },
+    {
+      "path": "public/assets/terrain/scenery/grass/pebbles.png",
+      "from": "grass-patches-a#3",
+      "width": 94,
+      "height": 26,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 17,
+          "y": 21,
+          "width": 94,
+          "height": 26
+        }
+      ]
+    },
+    {
+      "path": "public/assets/terrain/scenery/grass/pink-flowers.png",
+      "from": "grass-patches-b#0",
+      "width": 115,
+      "height": 32,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 7,
+          "y": 19,
+          "width": 115,
+          "height": 32
+        }
+      ]
+    },
+    {
+      "path": "public/assets/terrain/scenery/grass/poppies.png",
+      "from": "grass-patches-b#1",
+      "width": 115,
+      "height": 34,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 6,
+          "y": 17,
+          "width": 115,
+          "height": 34
+        }
+      ]
+    },
+    {
+      "path": "public/assets/terrain/scenery/grass/stepping-stones.png",
+      "from": "grass-patches-b#2",
+      "width": 117,
+      "height": 30,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 5,
+          "y": 18,
+          "width": 117,
+          "height": 30
+        }
+      ]
+    },
+    {
+      "path": "public/assets/terrain/scenery/grass/twigs.png",
+      "from": "grass-patches-b#3",
+      "width": 120,
+      "height": 31,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 4,
+          "y": 19,
+          "width": 120,
+          "height": 31
+        }
+      ]
+    },
+    {
+      "path": "public/assets/terrain/scenery/snow/snowy-bush.png",
+      "from": "snow-clumps-a#0",
+      "width": 60,
+      "height": 40,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 2,
+          "y": 12,
+          "width": 60,
+          "height": 40
+        }
+      ]
+    },
+    {
+      "path": "public/assets/terrain/scenery/snow/snowy-shrub.png",
+      "from": "snow-clumps-a#2",
+      "width": 61,
+      "height": 44,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 2,
+          "y": 9,
+          "width": 61,
+          "height": 44
+        }
+      ]
+    },
+    {
+      "path": "public/assets/terrain/scenery/snow/snowy-rocks.png",
+      "from": "snow-clumps-a#4",
+      "width": 60,
+      "height": 40,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 2,
+          "y": 11,
+          "width": 60,
+          "height": 40
+        }
+      ]
+    },
+    {
+      "path": "public/assets/terrain/scenery/snow/straw-grass.png",
+      "from": "snow-clumps-a#8",
+      "width": 58,
+      "height": 57,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 3,
+          "y": 3,
+          "width": 58,
+          "height": 57
+        }
+      ]
+    },
+    {
+      "path": "public/assets/terrain/scenery/snow/snowy-log.png",
+      "from": "snow-clumps-a#12",
+      "width": 62,
+      "height": 42,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 1,
+          "y": 14,
+          "width": 62,
+          "height": 42
+        }
+      ]
+    },
+    {
+      "path": "public/assets/terrain/scenery/snow/drifts.png",
+      "from": "snow-patches-a#0",
+      "width": 90,
+      "height": 31,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 19,
+          "y": 17,
+          "width": 90,
+          "height": 31
+        }
+      ]
+    },
+    {
+      "path": "public/assets/terrain/scenery/snow/ice-puddle.png",
+      "from": "snow-patches-a#1",
+      "width": 86,
+      "height": 39,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 20,
+          "y": 14,
+          "width": 86,
+          "height": 39
+        }
+      ]
+    },
+    {
+      "path": "public/assets/terrain/scenery/snow/dry-tufts.png",
+      "from": "snow-patches-a#2",
+      "width": 88,
+      "height": 39,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 22,
+          "y": 11,
+          "width": 88,
+          "height": 39
+        }
+      ]
+    },
+    {
+      "path": "public/assets/terrain/scenery/snow/pebbles.png",
+      "from": "snow-patches-a#3",
+      "width": 87,
+      "height": 31,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 21,
+          "y": 17,
+          "width": 87,
+          "height": 31
+        }
+      ]
+    },
+    {
+      "path": "public/assets/terrain/scenery/sand/dry-scrub.png",
+      "from": "sand-clumps-a#0",
+      "width": 60,
+      "height": 39,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 2,
+          "y": 11,
+          "width": 60,
+          "height": 39
+        }
+      ]
+    },
+    {
+      "path": "public/assets/terrain/scenery/sand/flat-scrub.png",
+      "from": "sand-clumps-a#2",
+      "width": 60,
+      "height": 35,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 2,
+          "y": 17,
+          "width": 60,
+          "height": 35
+        }
+      ]
+    },
+    {
+      "path": "public/assets/terrain/scenery/sand/sand-rocks.png",
+      "from": "sand-clumps-a#4",
+      "width": 57,
+      "height": 40,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 3,
+          "y": 11,
+          "width": 57,
+          "height": 40
+        }
+      ]
+    },
+    {
+      "path": "public/assets/terrain/scenery/sand/cacti.png",
+      "from": "sand-clumps-a#8",
+      "width": 55,
+      "height": 36,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 5,
+          "y": 14,
+          "width": 55,
+          "height": 36
+        }
+      ]
+    },
+    {
+      "path": "public/assets/terrain/scenery/sand/aloe.png",
+      "from": "sand-clumps-a#10",
+      "width": 51,
+      "height": 39,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 6,
+          "y": 12,
+          "width": 51,
+          "height": 39
+        }
+      ]
+    },
+    {
+      "path": "public/assets/terrain/scenery/sand/driftwood.png",
+      "from": "sand-clumps-a#13",
+      "width": 51,
+      "height": 39,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 7,
+          "y": 12,
+          "width": 51,
+          "height": 39
+        }
+      ]
+    },
+    {
+      "path": "public/assets/terrain/scenery/sand/ripples.png",
+      "from": "sand-patches-a#0",
+      "width": 86,
+      "height": 33,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 21,
+          "y": 17,
+          "width": 86,
+          "height": 33
+        }
+      ]
+    },
+    {
+      "path": "public/assets/terrain/scenery/sand/pebbles.png",
+      "from": "sand-patches-a#1",
+      "width": 81,
+      "height": 37,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 23,
+          "y": 14,
+          "width": 81,
+          "height": 37
+        }
+      ]
+    },
+    {
+      "path": "public/assets/terrain/scenery/sand/dry-tufts.png",
+      "from": "sand-patches-a#2",
+      "width": 85,
+      "height": 48,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 22,
+          "y": 7,
+          "width": 85,
+          "height": 48
+        }
+      ]
+    },
+    {
+      "path": "public/assets/terrain/scenery/sand/bones.png",
+      "from": "sand-patches-a#3",
+      "width": 72,
+      "height": 40,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 28,
+          "y": 13,
+          "width": 72,
+          "height": 40
+        }
+      ]
+    },
+    {
+      "path": "public/assets/terrain/scenery/badlands/red-rocks.png",
+      "from": "badlands-clumps-a#0",
+      "width": 58,
+      "height": 44,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 3,
+          "y": 9,
+          "width": 58,
+          "height": 44
+        }
+      ]
+    },
+    {
+      "path": "public/assets/terrain/scenery/badlands/red-boulders.png",
+      "from": "badlands-clumps-a#3",
+      "width": 57,
+      "height": 47,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 3,
+          "y": 8,
+          "width": 57,
+          "height": 47
+        }
+      ]
+    },
+    {
+      "path": "public/assets/terrain/scenery/badlands/thorn-bush.png",
+      "from": "badlands-clumps-a#4",
+      "width": 57,
+      "height": 44,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 4,
+          "y": 9,
+          "width": 57,
+          "height": 44
+        }
+      ]
+    },
+    {
+      "path": "public/assets/terrain/scenery/badlands/prickly-pear.png",
+      "from": "badlands-clumps-a#8",
+      "width": 60,
+      "height": 45,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 2,
+          "y": 8,
+          "width": 60,
+          "height": 45
+        }
+      ]
+    },
+    {
+      "path": "public/assets/terrain/scenery/badlands/dead-branch.png",
+      "from": "badlands-clumps-a#12",
+      "width": 59,
+      "height": 44,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 3,
+          "y": 9,
+          "width": 59,
+          "height": 44
+        }
+      ]
+    },
+    {
+      "path": "public/assets/terrain/scenery/badlands/pebbles.png",
+      "from": "badlands-patches-a#0",
+      "width": 106,
+      "height": 30,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 10,
+          "y": 21,
+          "width": 106,
+          "height": 30
+        }
+      ]
+    },
+    {
+      "path": "public/assets/terrain/scenery/badlands/dry-tufts.png",
+      "from": "badlands-patches-a#1",
+      "width": 103,
+      "height": 34,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 13,
+          "y": 18,
+          "width": 103,
+          "height": 34
+        }
+      ]
+    },
+    {
+      "path": "public/assets/terrain/scenery/badlands/clay-slabs.png",
+      "from": "badlands-patches-a#2",
+      "width": 86,
+      "height": 28,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 22,
+          "y": 21,
+          "width": 86,
+          "height": 28
+        }
+      ]
+    },
+    {
+      "path": "public/assets/terrain/scenery/badlands/bones.png",
+      "from": "badlands-patches-a#3",
+      "width": 85,
+      "height": 33,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 18,
+          "y": 18,
+          "width": 85,
+          "height": 33
+        }
+      ]
+    },
+    {
+      "path": "public/assets/terrain/scenery/wasteland/dead-bush.png",
+      "from": "wasteland-clumps-a#1",
+      "width": 56,
+      "height": 45,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 4,
+          "y": 10,
+          "width": 56,
+          "height": 45
+        }
+      ]
+    },
+    {
+      "path": "public/assets/terrain/scenery/wasteland/bare-twigs.png",
+      "from": "wasteland-clumps-a#2",
+      "width": 50,
+      "height": 46,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 8,
+          "y": 9,
+          "width": 50,
+          "height": 46
+        }
+      ]
+    },
+    {
+      "path": "public/assets/terrain/scenery/wasteland/grey-rocks.png",
+      "from": "wasteland-clumps-a#4",
+      "width": 58,
+      "height": 40,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 3,
+          "y": 11,
+          "width": 58,
+          "height": 40
+        }
+      ]
+    },
+    {
+      "path": "public/assets/terrain/scenery/wasteland/dead-stump.png",
+      "from": "wasteland-clumps-a#8",
+      "width": 56,
+      "height": 60,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 4,
+          "y": 2,
+          "width": 56,
+          "height": 60
+        }
+      ]
+    },
+    {
+      "path": "public/assets/terrain/scenery/wasteland/dead-branch.png",
+      "from": "wasteland-clumps-a#12",
+      "width": 57,
+      "height": 54,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 4,
+          "y": 5,
+          "width": 57,
+          "height": 54
+        }
+      ]
+    },
+    {
+      "path": "public/assets/terrain/scenery/wasteland/dead-tufts.png",
+      "from": "wasteland-patches-a#0",
+      "width": 78,
+      "height": 35,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 26,
+          "y": 15,
+          "width": 78,
+          "height": 35
+        }
+      ]
+    },
+    {
+      "path": "public/assets/terrain/scenery/wasteland/murk-puddle.png",
+      "from": "wasteland-patches-a#1",
+      "width": 55,
+      "height": 27,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 36,
+          "y": 19,
+          "width": 55,
+          "height": 27
+        }
+      ]
+    },
+    {
+      "path": "public/assets/terrain/scenery/wasteland/bones.png",
+      "from": "wasteland-patches-a#2",
+      "width": 76,
+      "height": 29,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 26,
+          "y": 18,
+          "width": 76,
+          "height": 29
+        }
+      ]
+    },
+    {
+      "path": "public/assets/terrain/scenery/wasteland/rubble.png",
+      "from": "wasteland-patches-a#3",
+      "width": 78,
+      "height": 27,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 25,
+          "y": 19,
+          "width": 78,
+          "height": 27
+        }
+      ]
+    },
+    {
+      "path": "public/assets/terrain/scenery/volcanic/basalt-rocks.png",
+      "from": "volcanic-clumps-a#1",
+      "width": 60,
+      "height": 47,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 2,
+          "y": 9,
+          "width": 60,
+          "height": 47
+        }
+      ]
+    },
+    {
+      "path": "public/assets/terrain/scenery/volcanic/basalt-heap.png",
+      "from": "volcanic-clumps-a#2",
+      "width": 60,
+      "height": 37,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 2,
+          "y": 17,
+          "width": 60,
+          "height": 37
+        }
+      ]
+    },
+    {
+      "path": "public/assets/terrain/scenery/volcanic/burnt-bush.png",
+      "from": "volcanic-clumps-a#5",
+      "width": 62,
+      "height": 43,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 1,
+          "y": 11,
+          "width": 62,
+          "height": 43
+        }
+      ]
+    },
+    {
+      "path": "public/assets/terrain/scenery/volcanic/ember-bush.png",
+      "from": "volcanic-clumps-a#7",
+      "width": 49,
+      "height": 42,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 8,
+          "y": 12,
+          "width": 49,
+          "height": 42
+        }
+      ]
+    },
+    {
+      "path": "public/assets/terrain/scenery/volcanic/black-bush.png",
+      "from": "volcanic-clumps-a#4",
+      "width": 50,
+      "height": 45,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 8,
+          "y": 9,
+          "width": 50,
+          "height": 45
+        }
+      ]
+    },
+    {
+      "path": "public/assets/terrain/scenery/volcanic/basalt-pair.png",
+      "from": "volcanic-clumps-a#3",
+      "width": 51,
+      "height": 33,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 6,
+          "y": 19,
+          "width": 51,
+          "height": 33
+        }
+      ]
+    },
+    {
+      "path": "public/assets/terrain/scenery/volcanic/charred-stump.png",
+      "from": "volcanic-clumps-a#8",
+      "width": 45,
+      "height": 47,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 10,
+          "y": 10,
+          "width": 45,
+          "height": 47
+        }
+      ]
+    },
+    {
+      "path": "public/assets/terrain/scenery/volcanic/cinders.png",
+      "from": "volcanic-patches-a#0",
+      "width": 112,
+      "height": 25,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 8,
+          "y": 28,
+          "width": 112,
+          "height": 25
+        }
+      ]
+    },
+    {
+      "path": "public/assets/terrain/scenery/volcanic/charred-bones.png",
+      "from": "volcanic-patches-a#2",
+      "width": 96,
+      "height": 24,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 16,
+          "y": 27,
+          "width": 96,
+          "height": 24
+        }
+      ]
+    },
+    {
+      "path": "public/assets/terrain/scenery/volcanic/burnt-grass.png",
+      "from": "volcanic-patches-a#3",
+      "width": 91,
+      "height": 28,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 19,
+          "y": 24,
+          "width": 91,
+          "height": 28
+        }
+      ]
+    },
+    {
+      "path": "public/assets/terrain/scenery/jungle/broad-leaves.png",
+      "from": "jungle-clumps-a#0",
+      "width": 62,
+      "height": 42,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 1,
+          "y": 13,
+          "width": 62,
+          "height": 42
+        }
+      ]
+    },
+    {
+      "path": "public/assets/terrain/scenery/jungle/big-leaves.png",
+      "from": "jungle-clumps-a#2",
+      "width": 60,
+      "height": 50,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 2,
+          "y": 7,
+          "width": 60,
+          "height": 50
+        }
+      ]
+    },
+    {
+      "path": "public/assets/terrain/scenery/jungle/curly-ferns.png",
+      "from": "jungle-clumps-a#5",
+      "width": 53,
+      "height": 53,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 5,
+          "y": 5,
+          "width": 53,
+          "height": 53
+        }
+      ]
+    },
+    {
+      "path": "public/assets/terrain/scenery/jungle/mossy-log.png",
+      "from": "jungle-clumps-a#8",
+      "width": 57,
+      "height": 47,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 4,
+          "y": 9,
+          "width": 57,
+          "height": 47
+        }
+      ]
+    },
+    {
+      "path": "public/assets/terrain/scenery/jungle/red-blossoms.png",
+      "from": "jungle-clumps-a#12",
+      "width": 56,
+      "height": 44,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 5,
+          "y": 14,
+          "width": 56,
+          "height": 44
+        }
+      ]
+    },
+    {
+      "path": "public/assets/terrain/scenery/jungle/creepers.png",
+      "from": "jungle-patches-a#0",
+      "width": 128,
+      "height": 37,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 0,
+          "y": 14,
+          "width": 128,
+          "height": 37
+        }
+      ]
+    },
+    {
+      "path": "public/assets/terrain/scenery/jungle/flowers.png",
+      "from": "jungle-patches-a#1",
+      "width": 114,
+      "height": 32,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 7,
+          "y": 18,
+          "width": 114,
+          "height": 32
+        }
+      ]
+    },
+    {
+      "path": "public/assets/terrain/scenery/jungle/lily-puddle.png",
+      "from": "jungle-patches-a#2",
+      "width": 96,
+      "height": 29,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 16,
+          "y": 16,
+          "width": 96,
+          "height": 29
+        }
+      ]
+    },
+    {
+      "path": "public/assets/terrain/scenery/jungle/leaf-litter.png",
+      "from": "jungle-patches-a#3",
+      "width": 123,
+      "height": 28,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 3,
+          "y": 18,
+          "width": 123,
+          "height": 28
+        }
+      ]
+    },
+    {
+      "path": "public/assets/terrain/scenery/swamp/cattails.png",
+      "from": "swamp-clumps-a#0",
+      "width": 48,
+      "height": 61,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 8,
+          "y": 1,
+          "width": 48,
+          "height": 61
+        }
+      ]
+    },
+    {
+      "path": "public/assets/terrain/scenery/swamp/reeds.png",
+      "from": "swamp-clumps-a#2",
+      "width": 49,
+      "height": 54,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 7,
+          "y": 8,
+          "width": 49,
+          "height": 54
+        }
+      ]
+    },
+    {
+      "path": "public/assets/terrain/scenery/swamp/low-sedge.png",
+      "from": "swamp-clumps-a#5",
+      "width": 56,
+      "height": 41,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 4,
+          "y": 17,
+          "width": 56,
+          "height": 41
+        }
+      ]
+    },
+    {
+      "path": "public/assets/terrain/scenery/swamp/sedge.png",
+      "from": "swamp-clumps-a#4",
+      "width": 54,
+      "height": 38,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 5,
+          "y": 17,
+          "width": 54,
+          "height": 38
+        }
+      ]
+    },
+    {
+      "path": "public/assets/terrain/scenery/swamp/rotten-log.png",
+      "from": "swamp-clumps-a#8",
+      "width": 56,
+      "height": 34,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 4,
+          "y": 13,
+          "width": 56,
+          "height": 34
+        }
+      ]
+    },
+    {
+      "path": "public/assets/terrain/scenery/swamp/blue-bush.png",
+      "from": "swamp-clumps-a#12",
+      "width": 54,
+      "height": 42,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 5,
+          "y": 12,
+          "width": 54,
+          "height": 42
+        }
+      ]
+    },
+    {
+      "path": "public/assets/terrain/scenery/swamp/duckweed-pool.png",
+      "from": "swamp-patches-a#0",
+      "width": 94,
+      "height": 32,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 17,
+          "y": 16,
+          "width": 94,
+          "height": 32
+        }
+      ]
+    },
+    {
+      "path": "public/assets/terrain/scenery/swamp/moss.png",
+      "from": "swamp-patches-a#1",
+      "width": 90,
+      "height": 31,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 19,
+          "y": 16,
+          "width": 90,
+          "height": 31
+        }
+      ]
+    },
+    {
+      "path": "public/assets/terrain/scenery/swamp/lily-pool.png",
+      "from": "swamp-patches-a#2",
+      "width": 52,
+      "height": 28,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 38,
+          "y": 16,
+          "width": 52,
+          "height": 28
+        }
+      ]
+    },
+    {
+      "path": "public/assets/terrain/scenery/swamp/marsh-grass.png",
+      "from": "swamp-patches-a#3",
+      "width": 85,
+      "height": 33,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 22,
+          "y": 14,
+          "width": 85,
+          "height": 33
+        }
+      ]
+    },
+    {
+      "path": "public/assets/terrain/scenery/steppe/golden-grass.png",
+      "from": "steppe-clumps-a#0",
+      "width": 56,
+      "height": 53,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 4,
+          "y": 3,
+          "width": 56,
+          "height": 53
+        }
+      ]
+    },
+    {
+      "path": "public/assets/terrain/scenery/steppe/dry-tussock.png",
+      "from": "steppe-clumps-a#2",
+      "width": 62,
+      "height": 38,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 1,
+          "y": 17,
+          "width": 62,
+          "height": 38
+        }
+      ]
+    },
+    {
+      "path": "public/assets/terrain/scenery/steppe/sage-pair.png",
+      "from": "steppe-clumps-a#6",
+      "width": 62,
+      "height": 37,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 1,
+          "y": 13,
+          "width": 62,
+          "height": 37
+        }
+      ]
+    },
+    {
+      "path": "public/assets/terrain/scenery/steppe/sage-bush.png",
+      "from": "steppe-clumps-a#4",
+      "width": 60,
+      "height": 43,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 2,
+          "y": 10,
+          "width": 60,
+          "height": 43
+        }
+      ]
+    },
+    {
+      "path": "public/assets/terrain/scenery/steppe/tan-rocks.png",
+      "from": "steppe-clumps-a#8",
+      "width": 60,
+      "height": 43,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 2,
+          "y": 9,
+          "width": 60,
+          "height": 43
+        }
+      ]
+    },
+    {
+      "path": "public/assets/terrain/scenery/steppe/bleached-log.png",
+      "from": "steppe-clumps-a#12",
+      "width": 60,
+      "height": 34,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 2,
+          "y": 14,
+          "width": 60,
+          "height": 34
+        }
+      ]
+    },
+    {
+      "path": "public/assets/terrain/scenery/steppe/olive-tufts.png",
+      "from": "steppe-patches-a#0",
+      "width": 109,
+      "height": 29,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 9,
+          "y": 22,
+          "width": 109,
+          "height": 29
+        }
+      ]
+    },
+    {
+      "path": "public/assets/terrain/scenery/steppe/flowers.png",
+      "from": "steppe-patches-a#1",
+      "width": 107,
+      "height": 27,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 10,
+          "y": 24,
+          "width": 107,
+          "height": 27
+        }
+      ]
+    },
+    {
+      "path": "public/assets/terrain/scenery/steppe/pebbles.png",
+      "from": "steppe-patches-a#2",
+      "width": 110,
+      "height": 21,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 9,
+          "y": 26,
+          "width": 110,
+          "height": 21
+        }
+      ]
+    },
+    {
+      "path": "public/assets/terrain/scenery/steppe/cracked-earth.png",
+      "from": "steppe-patches-a#3",
+      "width": 111,
+      "height": 31,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 8,
+          "y": 17,
+          "width": 111,
+          "height": 31
+        }
+      ]
+    }
+  ]
+}

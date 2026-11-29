@@ -42,9 +42,12 @@ import {
   doodadEntry,
   featuredCells,
   reefEntry,
+  sceneryEntry,
   treeEntry,
 } from "./scene";
 import type { SceneEntry } from "./scene";
+import { mapScenery, shownDoodads } from "./scenery";
+import type { Scenery } from "./scenery";
 import { mergeSorted } from "./sorted";
 
 /** A world rectangle, px: [x0, x1) x [y0, y1). */
@@ -70,9 +73,16 @@ export interface TerrainPlan {
   readonly doodads: DoodadSet;
   /** The rocks of the sea reefs (none off naval maps). */
   readonly reefs: ReefField;
+  /** The larger non-blocking pieces of the open ground (scenery.ts). */
+  readonly scenery: Scenery;
   /** Crown bands of trees and peaks together (canopy.ts). */
   readonly bands: readonly CanopyBand[];
-  /** TALL_BODY entries in draw order: trees, peaks, doodads, reef rocks. */
+  /** The scenery patches in draw order, painted with the ground. */
+  readonly flats: readonly SceneEntry[];
+  /**
+   * TALL_BODY entries in draw order: trees, peaks, doodads, scenery clumps,
+   * reef rocks.
+   */
   readonly bodies: readonly SceneEntry[];
   /** The terrain's FOREGROUND entries (the crown bands) in draw order. */
   readonly foreground: readonly SceneEntry[];
@@ -189,6 +199,10 @@ export function planTerrain(map: GameMap): TerrainPlan {
   );
   const peaks = placePeakSet(peakField, PEAK_SPRITES);
   const doodads = placeDoodadSet(land, layout, featured);
+  // Scenery (bead bzc.194), keeping off the lone trees of the doodad layer
+  // and hiding the small doodads under its clumps.
+  const scenery = mapScenery(land, layout, featured, objects, doodads.doodads);
+  const shown = shownDoodads(doodads.doodads, scenery);
   // Peaks share the crown bands with the trees, in one base order (trees
   // first on a tie), so what rises over an open cell covers only a unit's
   // feet.
@@ -196,9 +210,11 @@ export function planTerrain(map: GameMap): TerrainPlan {
   const bodies = [
     ...canopy.trees.map(treeEntry),
     ...peaks.peaks.map(treeEntry),
-    ...doodads.doodads.map(doodadEntry),
+    ...shown.map(doodadEntry),
+    ...scenery.clumps.map(sceneryEntry),
     ...reefs.rocks.map(reefEntry),
   ].sort(drawOrder);
+  const flats = scenery.patches.map(sceneryEntry).sort(drawOrder);
   const foreground = bands.map(bandEntry).sort(drawOrder);
   return {
     map,
@@ -211,7 +227,9 @@ export function planTerrain(map: GameMap): TerrainPlan {
     peaks,
     doodads,
     reefs,
+    scenery,
     bands,
+    flats,
     bodies,
     foreground,
   };

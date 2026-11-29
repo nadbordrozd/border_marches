@@ -35,11 +35,12 @@ export interface MapObjectArt {
 
 /**
  * Pixels between the footprint's bottom edge and the ground point: sites
- * stand just inside the footprint, pickups about mid-cell.
+ * stand just inside the footprint, pickups about mid-cell (lower since bead
+ * bzc.194, whose larger pickups are about 50 px tall).
  */
 export const SEAT_PX: Readonly<Record<MapObjectSeat, number>> = {
   site: 4,
-  pickup: 22,
+  pickup: 16,
 };
 
 /** The placeholder: the imported roadside shrine. */

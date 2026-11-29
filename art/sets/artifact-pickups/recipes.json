@@ -18,7 +18,10 @@
   },
   "defaults": {
     "endpoint": "generate-image-v2",
-    "fragments": ["style", "light-south-west"],
+    "fragments": [
+      "style",
+      "light-south-west"
+    ],
     "noBackground": true,
     "styleImage": "@styleSawmill",
     "styleOptions": "@styleOpts"
@@ -43,20 +46,5 @@
       "negative": "chest of coins, coins, person, ground, grass, shadow, smoke, words, other letters"
     }
   ],
-  "outputs": [
-    {
-      "path": "public/assets/objects/map/artifact-cloth.png",
-      "from": "cloth-a#0",
-      "width": 38,
-      "height": 17,
-      "steps": [{ "op": "crop", "x": 1, "y": 12, "width": 38, "height": 17 }]
-    },
-    {
-      "path": "public/assets/objects/map/mystery-bag.png",
-      "from": "mystery-a#15",
-      "width": 27,
-      "height": 31,
-      "steps": [{ "op": "crop", "x": 7, "y": 4, "width": 27, "height": 31 }]
-    }
-  ]
+  "outputs": []
 }

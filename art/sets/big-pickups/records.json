@@ -1,0 +1,566 @@
+{
+  "piles-a": {
+    "id": "piles-a",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "d36b9651-f3c0-4084-bbd1-6b2c78d17e0c",
+    "submittedAt": "2026-11-28T23:47:47.894Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: one resource pile lying on a board-game map, seen from the front with the camera slightly above it, chunky with a thick black outline. Each image a different one of these: a wide low stack of six chunky cut logs lying on their sides in a pyramid, pale cream-tan round cut ends facing the viewer, mid-brown bark #8a5a2c; a wide heap of big angular chunks of slate blue-grey iron ore #6f7f99 with #46536b shadows and a few silver-white glints; a wide heap of bright lemon-yellow gold coins #ffd23f with a plump cream cloth sack tied at the neck behind them; a cluster of four chunky pointed bright violet #a855f7 crystals growing out of a low dark basalt rock. Big: the pile fills nearly the full image width and about three quarters of its height, wider than it is tall, and is the only thing in the image."
+        }
+      ],
+      "style_image": {
+        "source": "file public/assets/objects/sawmill.png sha256 892baf84f8b04c51ed244cd71fe77831750aa9abbb7eb7cc58649a0a1947c4b9",
+        "usage": "copy only the thick black outline, the pixel size, the flat shading with one shadow tone and the slightly-from-above front viewing angle; not the subject, not the colours and not the layout"
+      },
+      "image_size": {
+        "width": 64,
+        "height": 64
+      },
+      "no_background": true,
+      "seed": 19401,
+      "style_options": {
+        "color_palette": false,
+        "outline": true,
+        "detail": true,
+        "shading": true
+      },
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Subject: one resource pile lying on a board-game map, seen from the front with the camera slightly above it, chunky with a thick black outline. Each image a different one of these: a wide low stack of six chunky cut logs lying on their sides in a pyramid, pale cream-tan round cut ends facing the viewer, mid-brown bark #8a5a2c; a wide heap of big angular chunks of slate blue-grey iron ore #6f7f99 with #46536b shadows and a few silver-white glints; a wide heap of bright lemon-yellow gold coins #ffd23f with a plump cream cloth sack tied at the neck behind them; a cluster of four chunky pointed bright violet #a855f7 crystals growing out of a low dark basalt rock. Big: the pile fills nearly the full image width and about three quarters of its height, wider than it is tall, and is the only thing in the image. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, person, creature, ground, ground patch, grass, soil disc, platform, shadow, smoke."
+    },
+    "at": "2026-11-28T23:49:32.628Z",
+    "usageUsd": 0.08268699635399712,
+    "candidates": [
+      {
+        "file": "piles-a-0.png",
+        "sha256": "b00e5b27f223b0375ed68292109af796993c542ecb1109df2ada73c78c9c81f2",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "piles-a-1.png",
+        "sha256": "4e90fdeda063502659ed1c7a0911abad5e21a583a65378018ae63329be3974c9",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "piles-a-2.png",
+        "sha256": "4e0d4276399effbc566d3177111be9921c7873ae8cb0821e0c27c86c747022d5",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "piles-a-3.png",
+        "sha256": "f20383815ea38d33114ab9f8cb617f29fc4e33d7e2fd2198fdcaa8ca28ab5642",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "piles-a-4.png",
+        "sha256": "2cb179d2d19c23cb7a3e6c2528f882de430fa8ec2b4c2517e65abf863e231943",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "piles-a-5.png",
+        "sha256": "4c9be6ebc194d1fce401efa5793608e271f0a6faceb40dbdd8a0cdb419db1a88",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "piles-a-6.png",
+        "sha256": "535c7e63d95f9adfa73ddcaac689cbf5392c01b9dbf669346f6aed59da1e7325",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "piles-a-7.png",
+        "sha256": "fe06f2f426f19530f4bf58d21d3d357021b970b760348ff9188a658c5a98dbb9",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "piles-a-8.png",
+        "sha256": "48d51c99755471af6b1e01cbd29d19468077687dfd14add26e8a8823fb80b514",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "piles-a-9.png",
+        "sha256": "c1ba553128f3b2abb4695cdaecd850a5780a66d2eb436723071b39cc31c1e32e",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "piles-a-10.png",
+        "sha256": "261545a30aef40e8bfccaf27787146b7ef7a1af3674aa0dc66c23fb3b20145b1",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "piles-a-11.png",
+        "sha256": "8a46662d16939a04f7c4c3105cabd53fac92dfdca289d0ed24fa82d4be099449",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "piles-a-12.png",
+        "sha256": "f7a4bfcf1ef28e63c82c6b86b19f3f3710350c4f73c0bef04bb330e64fc96f63",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "piles-a-13.png",
+        "sha256": "91e99d80be50b3fe864e5fc7f983ed9e6bedb8b3b427eb6823c6b5181f9d6392",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "piles-a-14.png",
+        "sha256": "da82f6d96d6c1f4a40fe592729c607ff6f481044d8b3822839708d6489192a43",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "piles-a-15.png",
+        "sha256": "753f514fc351355c9dc4459c96f8728e6b6614c1199645566dc1f0bf9e7fe80e",
+        "width": 64,
+        "height": 64
+      }
+    ]
+  },
+  "treasures-a": {
+    "id": "treasures-a",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "650004fb-02e6-4c33-9be1-b97d2766148b",
+    "submittedAt": "2026-11-28T23:49:32.729Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: one treasure lying on a board-game map, seen from the front with the camera slightly above it, chunky with a thick black outline. Each image a different one of these: an open wooden treasure chest #8a5a2e with gold bands, heaped full of bright gold coins #ffd23f; a campfire of crossed logs with big orange-yellow flames inside a ring of grey stones; a big rolled parchment scroll #efe3c2 lying flat, tied with a red ribbon and a red wax seal; a squat wooden box bound with iron bands and a chain, a big red wax seal on its lid. Big: it fills nearly the full image width and about three quarters of its height, and is the only thing in the image."
+        }
+      ],
+      "style_image": {
+        "source": "file public/assets/objects/sawmill.png sha256 892baf84f8b04c51ed244cd71fe77831750aa9abbb7eb7cc58649a0a1947c4b9",
+        "usage": "copy only the thick black outline, the pixel size, the flat shading with one shadow tone and the slightly-from-above front viewing angle; not the subject, not the colours and not the layout"
+      },
+      "image_size": {
+        "width": 64,
+        "height": 64
+      },
+      "no_background": true,
+      "seed": 19402,
+      "style_options": {
+        "color_palette": false,
+        "outline": true,
+        "detail": true,
+        "shading": true
+      },
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Subject: one treasure lying on a board-game map, seen from the front with the camera slightly above it, chunky with a thick black outline. Each image a different one of these: an open wooden treasure chest #8a5a2e with gold bands, heaped full of bright gold coins #ffd23f; a campfire of crossed logs with big orange-yellow flames inside a ring of grey stones; a big rolled parchment scroll #efe3c2 lying flat, tied with a red ribbon and a red wax seal; a squat wooden box bound with iron bands and a chain, a big red wax seal on its lid. Big: it fills nearly the full image width and about three quarters of its height, and is the only thing in the image. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, person, creature, ground, ground patch, grass, soil disc, platform, shadow, smoke."
+    },
+    "at": "2026-11-28T23:51:33.467Z",
+    "usageUsd": 0.08275880919562446,
+    "candidates": [
+      {
+        "file": "treasures-a-0.png",
+        "sha256": "1e1712e2f16b5eeff9890333083467387a49a80c595e51c747f6ec98e08b4ec8",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "treasures-a-1.png",
+        "sha256": "e3497d397d34434a05d502fa87373809cefd4eccb41529a8cb6f99cf0162dabe",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "treasures-a-2.png",
+        "sha256": "680bf709d9674447d53975a3a3ddb89bfa1ec1bfee75a10af05453e6e3f87a00",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "treasures-a-3.png",
+        "sha256": "60528c8c2e2fd4d94deb14db77bfbb9a03768e68ee6010b9ee104cf0f6176a8b",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "treasures-a-4.png",
+        "sha256": "081095861f0a122e2688bccefeb8cd1431a86062dd831a079988e1068e4b97ff",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "treasures-a-5.png",
+        "sha256": "b1971ba407c9197d792cf01d6230aa955b1b500d37fe159db4a5a0982d45f890",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "treasures-a-6.png",
+        "sha256": "370d8b97f6a4b8c62290e2df4c70a3fac63aee8d3661ea7f89d9c8254db3101d",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "treasures-a-7.png",
+        "sha256": "a2889c2c5339a8160e262a24d8c62b8720dec4462b593fc171a7d0e1c671a82f",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "treasures-a-8.png",
+        "sha256": "167533995702b673155312a347c44e7e2595b6565a45cedeb53b3ac2416ee02a",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "treasures-a-9.png",
+        "sha256": "47cc8d7580ba28449ee420cadb13cbe7b6a446d563efa01bbb601faf2c1439cc",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "treasures-a-10.png",
+        "sha256": "6a7351ecd7ce91b8d321166646bd26e302ea0086ee646c48ca4934570d788d17",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "treasures-a-11.png",
+        "sha256": "03ecd8ea928de7680e73f667d64b26da4382d2cee45f4f06be6d936e3f44fc11",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "treasures-a-12.png",
+        "sha256": "1bc7bb785b1bbac8cfa1503b19894a2b86bf9364b09ed06275a121acd70f285b",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "treasures-a-13.png",
+        "sha256": "133e19d7599c162c0366079de8c6d3e674bd31f1e9e48d9ed2ec46026131349e",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "treasures-a-14.png",
+        "sha256": "99a8174c67c25e3f5864d332e40afa3bcef8a7acde88fc07b90b7d01a6efe513",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "treasures-a-15.png",
+        "sha256": "33d8dc9b1e7ebc02299eee16fecd4b1dfbde78e14439a671e9dea5ccd3ec25ad",
+        "width": 64,
+        "height": 64
+      }
+    ]
+  },
+  "bags-a": {
+    "id": "bags-a",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "e01378cf-e046-4fb4-80ce-b75cc0982c3b",
+    "submittedAt": "2026-11-28T23:54:22.438Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: one thing lying on a board-game map, seen from the front with the camera slightly above it, chunky with a thick black outline. Each image a different one of these: a plump round sack of deep purple cloth #6a3fa0 tied at the neck with gold cord, a big bright gold #f2c230 question mark on its belly, filling about three quarters of the image wide and tall; an empty plump deep purple velvet cushion #6a3fa0 with a gold #f2c230 trim and four little gold tassels, lying flat, very wide and low, nearly the full image wide and one third of the image tall; an empty low wide round stone pedestal of pale grey stone #a8a8b4 with a gold rim, very wide and low, nearly the full image wide and one third of the image tall; an empty flat deep purple velvet mat with a gold fringe, very wide and low. Nothing lies on the cushion, pedestal or mat. It is the only thing in the image."
+        }
+      ],
+      "style_image": {
+        "source": "file public/assets/objects/sawmill.png sha256 892baf84f8b04c51ed244cd71fe77831750aa9abbb7eb7cc58649a0a1947c4b9",
+        "usage": "copy only the thick black outline, the pixel size, the flat shading with one shadow tone and the slightly-from-above front viewing angle; not the subject, not the colours and not the layout"
+      },
+      "image_size": {
+        "width": 64,
+        "height": 64
+      },
+      "no_background": true,
+      "seed": 19403,
+      "style_options": {
+        "color_palette": false,
+        "outline": true,
+        "detail": true,
+        "shading": true
+      },
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Subject: one thing lying on a board-game map, seen from the front with the camera slightly above it, chunky with a thick black outline. Each image a different one of these: a plump round sack of deep purple cloth #6a3fa0 tied at the neck with gold cord, a big bright gold #f2c230 question mark on its belly, filling about three quarters of the image wide and tall; an empty plump deep purple velvet cushion #6a3fa0 with a gold #f2c230 trim and four little gold tassels, lying flat, very wide and low, nearly the full image wide and one third of the image tall; an empty low wide round stone pedestal of pale grey stone #a8a8b4 with a gold rim, very wide and low, nearly the full image wide and one third of the image tall; an empty flat deep purple velvet mat with a gold fringe, very wide and low. Nothing lies on the cushion, pedestal or mat. It is the only thing in the image. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, person, creature, ground, ground patch, grass, soil disc, platform, shadow, smoke."
+    },
+    "at": "2026-11-28T23:56:01.260Z",
+    "usageUsd": 0.08164339314566718,
+    "candidates": [
+      {
+        "file": "bags-a-0.png",
+        "sha256": "5bbd6672c0a211ba050d8fb7bc839bfaec3e9ba7318022ce7cb4479fa14b04f4",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "bags-a-1.png",
+        "sha256": "9edf46fae092fade04be5366fdb04a0ebb14f57bfa5cf43555d96e1565f1a576",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "bags-a-2.png",
+        "sha256": "37dfb9122e6b5f66f4e86330e3bf2ecb4c90ee0fa63682384998dbc245ff2d2f",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "bags-a-3.png",
+        "sha256": "7e8124b194a1bbf53ebbdf037e1ed874e673d8d4e22c6069dbf30450ff5ed381",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "bags-a-4.png",
+        "sha256": "42941b11bdb2449b556ccfa49c5537532cdecd3536ed61e357dd4f63e89bac0a",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "bags-a-5.png",
+        "sha256": "515d53924976df0a291e098a4071d46f4723bbceaf78cdfd177fa98dd95f986b",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "bags-a-6.png",
+        "sha256": "08ddba04af9ac589f4e92737b5771a33fcd2597b0e3e610a6d88d2e108e74474",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "bags-a-7.png",
+        "sha256": "921fd0f97727e73087a2b47972e0692e8259489ac16db433ad8935e17765164b",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "bags-a-8.png",
+        "sha256": "e88ffe0e5cb5a7572a3771526c5ca86e267864691efa68029c16c3bc3b7d2520",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "bags-a-9.png",
+        "sha256": "492e39553911dde9cac67ace0b8ca11896ca87e318949ede841f4a5bd8f4ca13",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "bags-a-10.png",
+        "sha256": "b011808e6f03da875d077f4418d7338c71969ff9a2e9cf85df46cc43090f53da",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "bags-a-11.png",
+        "sha256": "b4fc0d6f63cf9a5a4e092284a11d67ff5ffea9360953c4f3edd791fdc065de6d",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "bags-a-12.png",
+        "sha256": "cc7321372489184d98c98cac3fbe9d23a854303fefc2c8e5dfb9d8b1ab9ba6f9",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "bags-a-13.png",
+        "sha256": "88f4ac8402a6b3fccaffd052f8f9add0e0f5aecc2cb46e0776884336525055bd",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "bags-a-14.png",
+        "sha256": "374421d131b1d6880ef070f471a66b129501164773bbd28835dd2e3c68be643a",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "bags-a-15.png",
+        "sha256": "3939e06f759bcd190a04c54a928ea33930bb8d6238e623ca0445af6436032ea1",
+        "width": 64,
+        "height": 64
+      }
+    ]
+  },
+  "sea-a": {
+    "id": "sea-a",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "d1d43288-d888-4944-8013-c5a8fb5438c2",
+    "submittedAt": "2026-11-28T23:56:01.366Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: one thing floating at sea, seen from the front with the camera slightly above it, chunky with a thick black outline, no water drawn. Each image a different one of these: floating wreckage, a few broken brown planks and a small barrel tied together with rope; a wooden treasure chest bound in gold with a tuft of green seaweed draped over its lid; a shipwrecked sailor waving with one arm, sitting on a small raft of logs tied with rope; a big green glass bottle lying on its side with a rolled paper message inside and a cork. Big: it fills nearly the full image width and about three quarters of its height, and is the only thing in the image."
+        }
+      ],
+      "style_image": {
+        "source": "file public/assets/objects/sawmill.png sha256 892baf84f8b04c51ed244cd71fe77831750aa9abbb7eb7cc58649a0a1947c4b9",
+        "usage": "copy only the thick black outline, the pixel size, the flat shading with one shadow tone and the slightly-from-above front viewing angle; not the subject, not the colours and not the layout"
+      },
+      "image_size": {
+        "width": 64,
+        "height": 64
+      },
+      "no_background": true,
+      "seed": 19404,
+      "style_options": {
+        "color_palette": false,
+        "outline": true,
+        "detail": true,
+        "shading": true
+      },
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Subject: one thing floating at sea, seen from the front with the camera slightly above it, chunky with a thick black outline, no water drawn. Each image a different one of these: floating wreckage, a few broken brown planks and a small barrel tied together with rope; a wooden treasure chest bound in gold with a tuft of green seaweed draped over its lid; a shipwrecked sailor waving with one arm, sitting on a small raft of logs tied with rope; a big green glass bottle lying on its side with a rolled paper message inside and a cork. Big: it fills nearly the full image width and about three quarters of its height, and is the only thing in the image. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, person, creature, ground, ground patch, grass, soil disc, platform, shadow, smoke, water, waves, foam, sand, island."
+    },
+    "at": "2026-11-28T23:57:29.241Z",
+    "usageUsd": 0.08210712668630812,
+    "candidates": [
+      {
+        "file": "sea-a-0.png",
+        "sha256": "643fe73311ba929224dba8ceca4c50c7c3f0d425a885f386fe85d6cf758215a2",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "sea-a-1.png",
+        "sha256": "1bd38c33b26509c07e691282bfac03b5dda25829cf673466c6105c628ad22d0e",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "sea-a-2.png",
+        "sha256": "b999fd36d5d659e5d61e6244a8f7dca66308cc996668b9601cc011da969de295",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "sea-a-3.png",
+        "sha256": "14c9f75f95d45617fa7eeaa6a3efc26f989a3c76bca629c972079a98956eab55",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "sea-a-4.png",
+        "sha256": "77c80bcb2dfbbb0228020925292ec24f3ac735d0306dd672193b92e7f00ca6bc",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "sea-a-5.png",
+        "sha256": "725d8301cc47178afdd0ed86c0c014946c0819304dd7af3f8adabab3d16bdd99",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "sea-a-6.png",
+        "sha256": "2711fc8926cc36aaa0c320af9fb7dab8fbe99b6e9cf496e1b9e7de80d53b800c",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "sea-a-7.png",
+        "sha256": "a5202b9ef293fe3546cd420fa175202ab21f68c32a2a4298f8f01bb65f149dd2",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "sea-a-8.png",
+        "sha256": "0a41467d9e724c323484974cddd54a3eaa39e0f94b4075f4351ca25d69763b10",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "sea-a-9.png",
+        "sha256": "3f142644b32625be20a377911847a75046f820460355959cf334a0f534f9cbac",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "sea-a-10.png",
+        "sha256": "d84c6a35fbb2de3aca5ffede8742f8d2170738a5437a84fabf8718efcb060c1d",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "sea-a-11.png",
+        "sha256": "add95bfe501724aff05e9704b1707abe6651280a28714a3347925fcc979727d1",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "sea-a-12.png",
+        "sha256": "64728c13a6fb304bd4f6795f97163d9194cb16429e8a12ba2e3357ab3f4cfe04",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "sea-a-13.png",
+        "sha256": "a1330570de58b25eaf21ee518634cd2c97a0324304f74ff920494172b6999489",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "sea-a-14.png",
+        "sha256": "21648e84a7e49f65b7481987816cbb740ecb21353d6ee936541960519b3e5722",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "sea-a-15.png",
+        "sha256": "c87c5900306b0609b5b3e464fc654873f6ddf0659fc51469c9e3663164bd8365",
+        "width": 64,
+        "height": 64
+      }
+    ]
+  }
+}

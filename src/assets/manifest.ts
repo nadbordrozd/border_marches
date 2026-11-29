@@ -45,6 +45,7 @@ import { ARTIFACT_CLOTH, MAP_OBJECT_ASSETS, SHIP_ASSETS } from "./map-objects";
 import { OWNER_FLAG } from "./owner-flag";
 import { PEAK_ASSETS } from "./peaks";
 import { REEF_ASSETS } from "./reefs";
+import { SCENERY_ASSETS } from "./scenery";
 import { TREE_ASSETS } from "./trees";
 import { BUILDING_ART_ASSETS, TOWN_BACKDROP_ASSETS } from "./town-buildings";
 import {
@@ -79,6 +80,7 @@ export type AssetCategory =
   | "resource-item"
   | "town-3x2"
   | "doodad"
+  | "scenery"
   | "decoration"
   | "tree"
   | "peak"
@@ -1084,15 +1086,15 @@ export const OBJECT_ASSETS: readonly ObjectAsset[] = [
 ];
 
 /**
- * The adventure-map pickup of each resource (docs/art/MVP_NEW_ART.md). The
- * imported copper `ore` is kept for other uses; its orange is too close to
- * the Lost World accent for the ore pile.
+ * The adventure-map pickup of each resource: the large piles of bead
+ * bzc.194 (studio set big-pickups, src/assets/map-objects.ts). The older
+ * 40 px pickups stay in OBJECT_ASSETS, no longer drawn on the map.
  */
 export const RESOURCE_PICKUPS: Readonly<Record<ResourceId, string>> = {
-  wood: "wood-pile",
-  ore: "ore-pile",
-  gold: "gold-pile",
-  essence: "essence-crystals",
+  wood: "map-object-resource-pile-wood",
+  ore: "map-object-resource-pile-ore",
+  gold: "map-object-resource-pile-gold",
+  essence: "map-object-resource-pile-essence",
 };
 
 /**
@@ -1108,8 +1110,8 @@ export const RESOURCE_MINES: Readonly<Record<ResourceId, string>> = {
   essence: "essence-spring",
 };
 
-/** A treasure chest pickup: the imported `treasure` reads as a chest. */
-export const TREASURE_PICKUP = "treasure";
+/** A treasure chest pickup (bead bzc.194). */
+export const TREASURE_PICKUP = "map-object-treasure-chest";
 
 // ------------------------------------------------------- resource items
 
@@ -1427,6 +1429,7 @@ export const ALL_ASSETS: readonly ImageAsset[] = [
   ...Object.values(RESOURCE_ITEMS),
   ...TOWN_3X2_ASSETS,
   ...DOODAD_ASSETS,
+  ...SCENERY_ASSETS,
   ...DECORATION_ASSETS,
   ...TREE_ASSETS,
   ...PEAK_ASSETS,

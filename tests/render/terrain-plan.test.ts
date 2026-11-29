@@ -11,15 +11,18 @@ import { generateMap } from "../../src/core/map/generate.ts";
 import type { GameMap, MapObject } from "../../src/core/map/types.ts";
 import { canopyBands } from "../../src/render/map/canopy.ts";
 import { GROUND_RANK, buildGroundLayout } from "../../src/render/map/ground.ts";
+import { placeDoodads } from "../../src/render/map/doodads.ts";
 import {
   compareEntries,
-  doodadEntries,
+  doodadEntry,
   featuredCells,
   mapCanopy,
   mapPeaks,
   peakEntries,
+  sceneryEntry,
   terrainEntries,
 } from "../../src/render/map/scene.ts";
+import { mapScenery, shownDoodads } from "../../src/render/map/scenery.ts";
 import type { SceneEntry } from "../../src/render/map/scene.ts";
 import {
   planTerrain,
@@ -50,9 +53,14 @@ function rebuiltInFull(map: GameMap, objects: readonly MapObject[]) {
     ...terrainEntries(map, objects, canopy),
     ...peakEntries(range.peaks),
   ];
-  const entries = [...terrain, ...doodadEntries(map, objects, layout)].sort(
-    compareEntries,
-  );
+  // The doodads beside the scenery's clumps (bead bzc.194).
+  const doodads = placeDoodads(map, layout, featured);
+  const scenery = mapScenery(map, layout, featured, objects, doodads);
+  const entries = [
+    ...terrain,
+    ...shownDoodads(doodads, scenery).map(doodadEntry),
+    ...scenery.clumps.map(sceneryEntry),
+  ].sort(compareEntries);
   return {
     bodies: entries.filter((e) => e.pass === "TALL_BODY"),
     foreground: entries.filter((e) => e.pass === "FOREGROUND"),

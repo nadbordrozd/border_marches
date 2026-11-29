@@ -199,7 +199,9 @@ describe("artFor (bzc.16)", () => {
       "gold",
       "essence",
     ]);
-    expect(artFor("resource-pile", "gold")?.asset.key).toBe("gold-pile");
+    expect(artFor("resource-pile", "gold")?.asset.key).toBe(
+      "map-object-resource-pile-gold",
+    );
     expect(artFor("resource-pile")?.variant).toBe("wood");
     expect(artFor("resource-pile", "nonsense")?.variant).toBe("wood");
     // The mines' 2x2-scale studio art (bzc.30), not the older reused sprites.

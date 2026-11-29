@@ -1,0 +1,277 @@
+{
+  "set": "big-pickups",
+  "bead": "border_marches-bzc.194",
+  "class": "map-objects",
+  "exploration": false,
+  "_doc": "Larger adventure-map pickups (bead bzc.194, docs/art/classes/map-objects.md 'Pickups'): the resource piles, chest, campfire, scroll, sealed box, Mystery Bag, artifact cushion and sea pickups redrawn on 64 x 64 (about 0.7 of a cell wide) so they read as things at normal zoom. generate-image-v2 at native display size; the imported sawmill is the style image for outline, pixel size and viewing angle only. Recipes are never edited after generation: add a new id (new seed) instead.",
+  "shared": {
+    "styleSawmill": {
+      "file": "public/assets/objects/sawmill.png",
+      "usage": "copy only the thick black outline, the pixel size, the flat shading with one shadow tone and the slightly-from-above front viewing angle; not the subject, not the colours and not the layout"
+    },
+    "styleOpts": {
+      "color_palette": false,
+      "outline": true,
+      "detail": true,
+      "shading": true
+    }
+  },
+  "defaults": {
+    "endpoint": "generate-image-v2",
+    "fragments": [
+      "style",
+      "light-south-west"
+    ],
+    "noBackground": true,
+    "styleImage": "@styleSawmill",
+    "styleOptions": "@styleOpts",
+    "negative": "person, creature, ground, ground patch, grass, soil disc, platform, shadow, smoke, text, letters, frame"
+  },
+  "recipes": [
+    {
+      "id": "piles-a",
+      "concept": "RESOURCE PILES (wood, ore, gold, essence)",
+      "width": 64,
+      "height": 64,
+      "seed": 19401,
+      "subject": "Subject: one resource pile lying on a board-game map, seen from the front with the camera slightly above it, chunky with a thick black outline. Each image a different one of these: a wide low stack of six chunky cut logs lying on their sides in a pyramid, pale cream-tan round cut ends facing the viewer, mid-brown bark #8a5a2c; a wide heap of big angular chunks of slate blue-grey iron ore #6f7f99 with #46536b shadows and a few silver-white glints; a wide heap of bright lemon-yellow gold coins #ffd23f with a plump cream cloth sack tied at the neck behind them; a cluster of four chunky pointed bright violet #a855f7 crystals growing out of a low dark basalt rock. Big: the pile fills nearly the full image width and about three quarters of its height, wider than it is tall, and is the only thing in the image."
+    },
+    {
+      "id": "treasures-a",
+      "concept": "TREASURES (chest, campfire, scroll, sealed box)",
+      "width": 64,
+      "height": 64,
+      "seed": 19402,
+      "subject": "Subject: one treasure lying on a board-game map, seen from the front with the camera slightly above it, chunky with a thick black outline. Each image a different one of these: an open wooden treasure chest #8a5a2e with gold bands, heaped full of bright gold coins #ffd23f; a campfire of crossed logs with big orange-yellow flames inside a ring of grey stones; a big rolled parchment scroll #efe3c2 lying flat, tied with a red ribbon and a red wax seal; a squat wooden box bound with iron bands and a chain, a big red wax seal on its lid. Big: it fills nearly the full image width and about three quarters of its height, and is the only thing in the image."
+    },
+    {
+      "id": "bags-a",
+      "concept": "MYSTERY BAG and ARTIFACT CUSHION",
+      "width": 64,
+      "height": 64,
+      "seed": 19403,
+      "subject": "Subject: one thing lying on a board-game map, seen from the front with the camera slightly above it, chunky with a thick black outline. Each image a different one of these: a plump round sack of deep purple cloth #6a3fa0 tied at the neck with gold cord, a big bright gold #f2c230 question mark on its belly, filling about three quarters of the image wide and tall; an empty plump deep purple velvet cushion #6a3fa0 with a gold #f2c230 trim and four little gold tassels, lying flat, very wide and low, nearly the full image wide and one third of the image tall; an empty low wide round stone pedestal of pale grey stone #a8a8b4 with a gold rim, very wide and low, nearly the full image wide and one third of the image tall; an empty flat deep purple velvet mat with a gold fringe, very wide and low. Nothing lies on the cushion, pedestal or mat. It is the only thing in the image."
+    },
+    {
+      "id": "sea-a",
+      "concept": "SEA PICKUPS",
+      "width": 64,
+      "height": 64,
+      "seed": 19404,
+      "subject": "Subject: one thing floating at sea, seen from the front with the camera slightly above it, chunky with a thick black outline, no water drawn. Each image a different one of these: floating wreckage, a few broken brown planks and a small barrel tied together with rope; a wooden treasure chest bound in gold with a tuft of green seaweed draped over its lid; a shipwrecked sailor waving with one arm, sitting on a small raft of logs tied with rope; a big green glass bottle lying on its side with a rolled paper message inside and a cork. Big: it fills nearly the full image width and about three quarters of its height, and is the only thing in the image.",
+      "negative": "water, waves, foam, sand, island, ground, shadow, text, letters, frame"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "public/assets/objects/map/resource-pile-wood.png",
+      "from": "piles-a#0",
+      "width": 56,
+      "height": 48,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 4,
+          "y": 15,
+          "width": 56,
+          "height": 48
+        }
+      ]
+    },
+    {
+      "path": "public/assets/objects/map/resource-pile-ore.png",
+      "from": "piles-a#5",
+      "width": 62,
+      "height": 35,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 1,
+          "y": 24,
+          "width": 62,
+          "height": 35
+        }
+      ]
+    },
+    {
+      "path": "public/assets/objects/map/resource-pile-gold.png",
+      "from": "piles-a#8",
+      "width": 55,
+      "height": 49,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 4,
+          "y": 14,
+          "width": 55,
+          "height": 49
+        }
+      ]
+    },
+    {
+      "path": "public/assets/objects/map/resource-pile-essence.png",
+      "from": "piles-a#14",
+      "width": 54,
+      "height": 53,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 5,
+          "y": 10,
+          "width": 54,
+          "height": 53
+        }
+      ]
+    },
+    {
+      "path": "public/assets/objects/map/treasure-chest.png",
+      "from": "treasures-a#0",
+      "width": 51,
+      "height": 58,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 8,
+          "y": 6,
+          "width": 51,
+          "height": 58
+        }
+      ]
+    },
+    {
+      "path": "public/assets/objects/map/campfire.png",
+      "from": "treasures-a#4",
+      "width": 54,
+      "height": 49,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 5,
+          "y": 14,
+          "width": 54,
+          "height": 49
+        }
+      ]
+    },
+    {
+      "path": "public/assets/objects/map/loose-scroll.png",
+      "from": "treasures-a#8",
+      "width": 52,
+      "height": 38,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 6,
+          "y": 20,
+          "width": 52,
+          "height": 38
+        }
+      ]
+    },
+    {
+      "path": "public/assets/objects/map/sealed-box.png",
+      "from": "treasures-a#14",
+      "width": 54,
+      "height": 48,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 5,
+          "y": 15,
+          "width": 54,
+          "height": 48
+        }
+      ]
+    },
+    {
+      "path": "public/assets/objects/map/mystery-bag.png",
+      "from": "bags-a#0",
+      "width": 46,
+      "height": 51,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 9,
+          "y": 9,
+          "width": 46,
+          "height": 51
+        }
+      ]
+    },
+    {
+      "path": "public/assets/objects/map/artifact-cloth.png",
+      "from": "bags-a#5",
+      "width": 60,
+      "height": 29,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 2,
+          "y": 27,
+          "width": 60,
+          "height": 29
+        }
+      ]
+    },
+    {
+      "path": "public/assets/objects/map/flotsam.png",
+      "from": "sea-a#1",
+      "width": 62,
+      "height": 48,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 2,
+          "y": 14,
+          "width": 62,
+          "height": 48
+        }
+      ]
+    },
+    {
+      "path": "public/assets/objects/map/sea-chest.png",
+      "from": "sea-a#5",
+      "width": 50,
+      "height": 50,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 7,
+          "y": 14,
+          "width": 50,
+          "height": 50
+        }
+      ]
+    },
+    {
+      "path": "public/assets/objects/map/castaway.png",
+      "from": "sea-a#8",
+      "width": 60,
+      "height": 51,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 2,
+          "y": 13,
+          "width": 60,
+          "height": 51
+        }
+      ]
+    },
+    {
+      "path": "public/assets/objects/map/message-in-a-bottle.png",
+      "from": "sea-a#12",
+      "width": 54,
+      "height": 40,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 5,
+          "y": 18,
+          "width": 54,
+          "height": 40
+        }
+      ]
+    }
+  ]
+}

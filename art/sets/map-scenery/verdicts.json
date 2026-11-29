@@ -1,0 +1,467 @@
+{
+  "grass-clumps-a#1": {
+    "verdict": "ACCEPTED",
+    "notes": "bush: clear silhouette at 1x, no ground plate (bzc.194)",
+    "at": "2026-11-29T00:04:22.266Z"
+  },
+  "grass-clumps-a#5": {
+    "verdict": "ACCEPTED",
+    "notes": "tall-grass: clear silhouette at 1x, no ground plate (bzc.194)",
+    "at": "2026-11-29T00:04:22.395Z"
+  },
+  "grass-clumps-a#9": {
+    "verdict": "ACCEPTED",
+    "notes": "mossy-rocks: clear silhouette at 1x, no ground plate (bzc.194)",
+    "at": "2026-11-29T00:04:22.521Z"
+  },
+  "grass-clumps-a#12": {
+    "verdict": "ACCEPTED",
+    "notes": "old-stump: clear silhouette at 1x, no ground plate (bzc.194)",
+    "at": "2026-11-29T00:04:22.641Z"
+  },
+  "grass-clumps-b#0": {
+    "verdict": "ACCEPTED",
+    "notes": "fallen-branch: clear silhouette at 1x, no ground plate (bzc.194)",
+    "at": "2026-11-29T00:04:22.779Z"
+  },
+  "grass-clumps-b#5": {
+    "verdict": "ACCEPTED",
+    "notes": "blossom-bush: clear silhouette at 1x, no ground plate (bzc.194)",
+    "at": "2026-11-29T00:04:22.880Z"
+  },
+  "grass-clumps-b#9": {
+    "verdict": "ACCEPTED",
+    "notes": "ferns: clear silhouette at 1x, no ground plate (bzc.194)",
+    "at": "2026-11-29T00:04:23.027Z"
+  },
+  "grass-clumps-b#12": {
+    "verdict": "ACCEPTED",
+    "notes": "lupins: clear silhouette at 1x, no ground plate (bzc.194)",
+    "at": "2026-11-29T00:04:23.127Z"
+  },
+  "grass-patches-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "daisies: clear silhouette at 1x, no ground plate (bzc.194)",
+    "at": "2026-11-29T00:04:23.224Z"
+  },
+  "grass-patches-a#1": {
+    "verdict": "ACCEPTED",
+    "notes": "grass-tufts: clear silhouette at 1x, no ground plate (bzc.194)",
+    "at": "2026-11-29T00:04:23.339Z"
+  },
+  "grass-patches-a#2": {
+    "verdict": "ACCEPTED",
+    "notes": "puddle: clear silhouette at 1x, no ground plate (bzc.194)",
+    "at": "2026-11-29T00:04:23.460Z"
+  },
+  "grass-patches-a#3": {
+    "verdict": "ACCEPTED",
+    "notes": "pebbles: clear silhouette at 1x, no ground plate (bzc.194)",
+    "at": "2026-11-29T00:04:23.570Z"
+  },
+  "grass-patches-b#0": {
+    "verdict": "ACCEPTED",
+    "notes": "pink-flowers: clear silhouette at 1x, no ground plate (bzc.194)",
+    "at": "2026-11-29T00:04:23.733Z"
+  },
+  "grass-patches-b#1": {
+    "verdict": "ACCEPTED",
+    "notes": "poppies: clear silhouette at 1x, no ground plate (bzc.194)",
+    "at": "2026-11-29T00:04:23.850Z"
+  },
+  "grass-patches-b#2": {
+    "verdict": "ACCEPTED",
+    "notes": "stepping-stones: clear silhouette at 1x, no ground plate (bzc.194)",
+    "at": "2026-11-29T00:04:23.947Z"
+  },
+  "grass-patches-b#3": {
+    "verdict": "ACCEPTED",
+    "notes": "twigs: clear silhouette at 1x, no ground plate (bzc.194)",
+    "at": "2026-11-29T00:04:24.043Z"
+  },
+  "snow-clumps-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "snowy-bush: clear silhouette at 1x, no ground plate (bzc.194)",
+    "at": "2026-11-29T00:04:24.144Z"
+  },
+  "snow-clumps-a#2": {
+    "verdict": "ACCEPTED",
+    "notes": "snowy-shrub: clear silhouette at 1x, no ground plate (bzc.194)",
+    "at": "2026-11-29T00:04:24.276Z"
+  },
+  "snow-clumps-a#4": {
+    "verdict": "ACCEPTED",
+    "notes": "snowy-rocks: clear silhouette at 1x, no ground plate (bzc.194)",
+    "at": "2026-11-29T00:04:24.390Z"
+  },
+  "snow-clumps-a#8": {
+    "verdict": "ACCEPTED",
+    "notes": "straw-grass: clear silhouette at 1x, no ground plate (bzc.194)",
+    "at": "2026-11-29T00:04:24.551Z"
+  },
+  "snow-clumps-a#12": {
+    "verdict": "ACCEPTED",
+    "notes": "snowy-log: clear silhouette at 1x, no ground plate (bzc.194)",
+    "at": "2026-11-29T00:04:24.645Z"
+  },
+  "snow-patches-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "drifts: clear silhouette at 1x, no ground plate (bzc.194)",
+    "at": "2026-11-29T00:04:24.758Z"
+  },
+  "snow-patches-a#1": {
+    "verdict": "ACCEPTED",
+    "notes": "ice-puddle: clear silhouette at 1x, no ground plate (bzc.194)",
+    "at": "2026-11-29T00:04:24.855Z"
+  },
+  "snow-patches-a#2": {
+    "verdict": "ACCEPTED",
+    "notes": "dry-tufts: clear silhouette at 1x, no ground plate (bzc.194)",
+    "at": "2026-11-29T00:04:24.957Z"
+  },
+  "snow-patches-a#3": {
+    "verdict": "ACCEPTED",
+    "notes": "pebbles: clear silhouette at 1x, no ground plate (bzc.194)",
+    "at": "2026-11-29T00:04:25.061Z"
+  },
+  "sand-clumps-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "dry-scrub: clear silhouette at 1x, no ground plate (bzc.194)",
+    "at": "2026-11-29T00:04:25.222Z"
+  },
+  "sand-clumps-a#4": {
+    "verdict": "ACCEPTED",
+    "notes": "sand-rocks: clear silhouette at 1x, no ground plate (bzc.194)",
+    "at": "2026-11-29T00:04:25.339Z"
+  },
+  "sand-clumps-a#8": {
+    "verdict": "ACCEPTED",
+    "notes": "cacti: clear silhouette at 1x, no ground plate (bzc.194)",
+    "at": "2026-11-29T00:04:25.508Z"
+  },
+  "sand-clumps-a#10": {
+    "verdict": "ACCEPTED",
+    "notes": "aloe: clear silhouette at 1x, no ground plate (bzc.194)",
+    "at": "2026-11-29T00:04:25.629Z"
+  },
+  "sand-clumps-a#13": {
+    "verdict": "ACCEPTED",
+    "notes": "driftwood: clear silhouette at 1x, no ground plate (bzc.194)",
+    "at": "2026-11-29T00:04:25.720Z"
+  },
+  "sand-patches-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "ripples: clear silhouette at 1x, no ground plate (bzc.194)",
+    "at": "2026-11-29T00:04:25.823Z"
+  },
+  "sand-patches-a#1": {
+    "verdict": "ACCEPTED",
+    "notes": "pebbles: clear silhouette at 1x, no ground plate (bzc.194)",
+    "at": "2026-11-29T00:04:25.950Z"
+  },
+  "sand-patches-a#2": {
+    "verdict": "ACCEPTED",
+    "notes": "dry-tufts: clear silhouette at 1x, no ground plate (bzc.194)",
+    "at": "2026-11-29T00:04:26.050Z"
+  },
+  "sand-patches-a#3": {
+    "verdict": "ACCEPTED",
+    "notes": "bones: clear silhouette at 1x, no ground plate (bzc.194)",
+    "at": "2026-11-29T00:04:26.149Z"
+  },
+  "badlands-clumps-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "red-rocks: clear silhouette at 1x, no ground plate (bzc.194)",
+    "at": "2026-11-29T00:04:26.264Z"
+  },
+  "badlands-clumps-a#3": {
+    "verdict": "ACCEPTED",
+    "notes": "red-boulders: clear silhouette at 1x, no ground plate (bzc.194)",
+    "at": "2026-11-29T00:04:26.395Z"
+  },
+  "badlands-clumps-a#4": {
+    "verdict": "ACCEPTED",
+    "notes": "thorn-bush: clear silhouette at 1x, no ground plate (bzc.194)",
+    "at": "2026-11-29T00:04:26.498Z"
+  },
+  "badlands-clumps-a#8": {
+    "verdict": "ACCEPTED",
+    "notes": "prickly-pear: clear silhouette at 1x, no ground plate (bzc.194)",
+    "at": "2026-11-29T00:04:26.609Z"
+  },
+  "badlands-clumps-a#12": {
+    "verdict": "ACCEPTED",
+    "notes": "dead-branch: clear silhouette at 1x, no ground plate (bzc.194)",
+    "at": "2026-11-29T00:04:26.731Z"
+  },
+  "badlands-patches-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "pebbles: clear silhouette at 1x, no ground plate (bzc.194)",
+    "at": "2026-11-29T00:04:26.831Z"
+  },
+  "badlands-patches-a#1": {
+    "verdict": "ACCEPTED",
+    "notes": "dry-tufts: clear silhouette at 1x, no ground plate (bzc.194)",
+    "at": "2026-11-29T00:04:26.931Z"
+  },
+  "badlands-patches-a#2": {
+    "verdict": "ACCEPTED",
+    "notes": "clay-slabs: clear silhouette at 1x, no ground plate (bzc.194)",
+    "at": "2026-11-29T00:04:27.103Z"
+  },
+  "badlands-patches-a#3": {
+    "verdict": "ACCEPTED",
+    "notes": "bones: clear silhouette at 1x, no ground plate (bzc.194)",
+    "at": "2026-11-29T00:04:27.210Z"
+  },
+  "wasteland-clumps-a#1": {
+    "verdict": "ACCEPTED",
+    "notes": "dead-bush: clear silhouette at 1x, no ground plate (bzc.194)",
+    "at": "2026-11-29T00:04:27.308Z"
+  },
+  "wasteland-clumps-a#4": {
+    "verdict": "ACCEPTED",
+    "notes": "grey-rocks: clear silhouette at 1x, no ground plate (bzc.194)",
+    "at": "2026-11-29T00:04:27.414Z"
+  },
+  "wasteland-clumps-a#8": {
+    "verdict": "ACCEPTED",
+    "notes": "dead-stump: clear silhouette at 1x, no ground plate (bzc.194)",
+    "at": "2026-11-29T00:04:27.525Z"
+  },
+  "wasteland-clumps-a#12": {
+    "verdict": "ACCEPTED",
+    "notes": "dead-branch: clear silhouette at 1x, no ground plate (bzc.194)",
+    "at": "2026-11-29T00:04:27.627Z"
+  },
+  "wasteland-patches-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "dead-tufts: clear silhouette at 1x, no ground plate (bzc.194)",
+    "at": "2026-11-29T00:04:27.776Z"
+  },
+  "wasteland-patches-a#1": {
+    "verdict": "ACCEPTED",
+    "notes": "murk-puddle: clear silhouette at 1x, no ground plate (bzc.194)",
+    "at": "2026-11-29T00:04:27.878Z"
+  },
+  "wasteland-patches-a#2": {
+    "verdict": "ACCEPTED",
+    "notes": "bones: clear silhouette at 1x, no ground plate (bzc.194)",
+    "at": "2026-11-29T00:04:27.984Z"
+  },
+  "wasteland-patches-a#3": {
+    "verdict": "ACCEPTED",
+    "notes": "rubble: clear silhouette at 1x, no ground plate (bzc.194)",
+    "at": "2026-11-29T00:04:28.099Z"
+  },
+  "volcanic-clumps-a#1": {
+    "verdict": "ACCEPTED",
+    "notes": "basalt-rocks: clear silhouette at 1x, no ground plate (bzc.194)",
+    "at": "2026-11-29T00:04:28.220Z"
+  },
+  "volcanic-clumps-a#2": {
+    "verdict": "ACCEPTED",
+    "notes": "basalt-heap: clear silhouette at 1x, no ground plate (bzc.194)",
+    "at": "2026-11-29T00:04:28.317Z"
+  },
+  "volcanic-clumps-a#5": {
+    "verdict": "ACCEPTED",
+    "notes": "burnt-bush: clear silhouette at 1x, no ground plate (bzc.194)",
+    "at": "2026-11-29T00:04:28.451Z"
+  },
+  "volcanic-clumps-a#7": {
+    "verdict": "ACCEPTED",
+    "notes": "ember-bush: clear silhouette at 1x, no ground plate (bzc.194)",
+    "at": "2026-11-29T00:04:28.563Z"
+  },
+  "volcanic-clumps-a#8": {
+    "verdict": "ACCEPTED",
+    "notes": "charred-stump: clear silhouette at 1x, no ground plate (bzc.194)",
+    "at": "2026-11-29T00:04:28.658Z"
+  },
+  "volcanic-patches-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "cinders: clear silhouette at 1x, no ground plate (bzc.194)",
+    "at": "2026-11-29T00:04:28.774Z"
+  },
+  "volcanic-patches-a#1": {
+    "verdict": "REJECTED",
+    "notes": "reads as smoke puffs on the dark cinder (bzc.194)",
+    "at": "2026-11-29T00:12:23.088Z"
+  },
+  "volcanic-patches-a#2": {
+    "verdict": "ACCEPTED",
+    "notes": "charred-bones: clear silhouette at 1x, no ground plate (bzc.194)",
+    "at": "2026-11-29T00:04:29.005Z"
+  },
+  "volcanic-patches-a#3": {
+    "verdict": "ACCEPTED",
+    "notes": "burnt-grass: clear silhouette at 1x, no ground plate (bzc.194)",
+    "at": "2026-11-29T00:04:29.103Z"
+  },
+  "jungle-clumps-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "broad-leaves: clear silhouette at 1x, no ground plate (bzc.194)",
+    "at": "2026-11-29T00:04:29.202Z"
+  },
+  "jungle-clumps-a#2": {
+    "verdict": "ACCEPTED",
+    "notes": "big-leaves: clear silhouette at 1x, no ground plate (bzc.194)",
+    "at": "2026-11-29T00:04:29.302Z"
+  },
+  "jungle-clumps-a#5": {
+    "verdict": "ACCEPTED",
+    "notes": "curly-ferns: clear silhouette at 1x, no ground plate (bzc.194)",
+    "at": "2026-11-29T00:04:29.420Z"
+  },
+  "jungle-clumps-a#8": {
+    "verdict": "ACCEPTED",
+    "notes": "mossy-log: clear silhouette at 1x, no ground plate (bzc.194)",
+    "at": "2026-11-29T00:04:29.521Z"
+  },
+  "jungle-clumps-a#12": {
+    "verdict": "ACCEPTED",
+    "notes": "red-blossoms: clear silhouette at 1x, no ground plate (bzc.194)",
+    "at": "2026-11-29T00:04:29.615Z"
+  },
+  "jungle-patches-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "creepers: clear silhouette at 1x, no ground plate (bzc.194)",
+    "at": "2026-11-29T00:04:29.798Z"
+  },
+  "jungle-patches-a#1": {
+    "verdict": "ACCEPTED",
+    "notes": "flowers: clear silhouette at 1x, no ground plate (bzc.194)",
+    "at": "2026-11-29T00:04:29.897Z"
+  },
+  "jungle-patches-a#2": {
+    "verdict": "ACCEPTED",
+    "notes": "lily-puddle: clear silhouette at 1x, no ground plate (bzc.194)",
+    "at": "2026-11-29T00:04:29.992Z"
+  },
+  "jungle-patches-a#3": {
+    "verdict": "ACCEPTED",
+    "notes": "leaf-litter: clear silhouette at 1x, no ground plate (bzc.194)",
+    "at": "2026-11-29T00:04:30.124Z"
+  },
+  "swamp-clumps-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "cattails: clear silhouette at 1x, no ground plate (bzc.194)",
+    "at": "2026-11-29T00:04:30.238Z"
+  },
+  "swamp-clumps-a#4": {
+    "verdict": "ACCEPTED",
+    "notes": "sedge: clear silhouette at 1x, no ground plate (bzc.194)",
+    "at": "2026-11-29T00:04:30.388Z"
+  },
+  "swamp-clumps-a#8": {
+    "verdict": "ACCEPTED",
+    "notes": "rotten-log: clear silhouette at 1x, no ground plate (bzc.194)",
+    "at": "2026-11-29T00:04:30.484Z"
+  },
+  "swamp-clumps-a#12": {
+    "verdict": "ACCEPTED",
+    "notes": "blue-bush: clear silhouette at 1x, no ground plate (bzc.194)",
+    "at": "2026-11-29T00:04:30.601Z"
+  },
+  "swamp-patches-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "duckweed-pool: clear silhouette at 1x, no ground plate (bzc.194)",
+    "at": "2026-11-29T00:04:30.696Z"
+  },
+  "swamp-patches-a#1": {
+    "verdict": "ACCEPTED",
+    "notes": "moss: clear silhouette at 1x, no ground plate (bzc.194)",
+    "at": "2026-11-29T00:04:30.793Z"
+  },
+  "swamp-patches-a#2": {
+    "verdict": "ACCEPTED",
+    "notes": "lily-pool: clear silhouette at 1x, no ground plate (bzc.194)",
+    "at": "2026-11-29T00:04:30.899Z"
+  },
+  "swamp-patches-a#3": {
+    "verdict": "ACCEPTED",
+    "notes": "marsh-grass: clear silhouette at 1x, no ground plate (bzc.194)",
+    "at": "2026-11-29T00:04:30.995Z"
+  },
+  "steppe-clumps-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "golden-grass: clear silhouette at 1x, no ground plate (bzc.194)",
+    "at": "2026-11-29T00:04:31.112Z"
+  },
+  "steppe-clumps-a#4": {
+    "verdict": "ACCEPTED",
+    "notes": "sage-bush: clear silhouette at 1x, no ground plate (bzc.194)",
+    "at": "2026-11-29T00:04:31.241Z"
+  },
+  "steppe-clumps-a#8": {
+    "verdict": "ACCEPTED",
+    "notes": "tan-rocks: clear silhouette at 1x, no ground plate (bzc.194)",
+    "at": "2026-11-29T00:04:31.363Z"
+  },
+  "steppe-clumps-a#12": {
+    "verdict": "ACCEPTED",
+    "notes": "bleached-log: clear silhouette at 1x, no ground plate (bzc.194)",
+    "at": "2026-11-29T00:04:31.482Z"
+  },
+  "steppe-patches-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "olive-tufts: clear silhouette at 1x, no ground plate (bzc.194)",
+    "at": "2026-11-29T00:04:31.605Z"
+  },
+  "steppe-patches-a#1": {
+    "verdict": "ACCEPTED",
+    "notes": "flowers: clear silhouette at 1x, no ground plate (bzc.194)",
+    "at": "2026-11-29T00:04:31.720Z"
+  },
+  "steppe-patches-a#2": {
+    "verdict": "ACCEPTED",
+    "notes": "pebbles: clear silhouette at 1x, no ground plate (bzc.194)",
+    "at": "2026-11-29T00:04:31.864Z"
+  },
+  "steppe-patches-a#3": {
+    "verdict": "ACCEPTED",
+    "notes": "cracked-earth: clear silhouette at 1x, no ground plate (bzc.194)",
+    "at": "2026-11-29T00:04:31.964Z"
+  },
+  "sand-clumps-a#2": {
+    "verdict": "ACCEPTED",
+    "notes": "flat-scrub: clear silhouette at 1x, no ground plate (bzc.194)",
+    "at": "2026-11-29T00:12:23.314Z"
+  },
+  "wasteland-clumps-a#2": {
+    "verdict": "ACCEPTED",
+    "notes": "bare-twigs: clear silhouette at 1x, no ground plate (bzc.194)",
+    "at": "2026-11-29T00:12:23.474Z"
+  },
+  "volcanic-clumps-a#4": {
+    "verdict": "ACCEPTED",
+    "notes": "black-bush: clear silhouette at 1x, no ground plate (bzc.194)",
+    "at": "2026-11-29T00:12:23.621Z"
+  },
+  "volcanic-clumps-a#3": {
+    "verdict": "ACCEPTED",
+    "notes": "basalt-pair: clear silhouette at 1x, no ground plate (bzc.194)",
+    "at": "2026-11-29T00:12:23.717Z"
+  },
+  "swamp-clumps-a#2": {
+    "verdict": "ACCEPTED",
+    "notes": "reeds: clear silhouette at 1x, no ground plate (bzc.194)",
+    "at": "2026-11-29T00:12:23.823Z"
+  },
+  "swamp-clumps-a#5": {
+    "verdict": "ACCEPTED",
+    "notes": "low-sedge: clear silhouette at 1x, no ground plate (bzc.194)",
+    "at": "2026-11-29T00:12:23.958Z"
+  },
+  "steppe-clumps-a#2": {
+    "verdict": "ACCEPTED",
+    "notes": "dry-tussock: clear silhouette at 1x, no ground plate (bzc.194)",
+    "at": "2026-11-29T00:12:24.058Z"
+  },
+  "steppe-clumps-a#6": {
+    "verdict": "ACCEPTED",
+    "notes": "sage-pair: clear silhouette at 1x, no ground plate (bzc.194)",
+    "at": "2026-11-29T00:12:24.153Z"
+  }
+}

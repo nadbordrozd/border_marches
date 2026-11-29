@@ -9,7 +9,7 @@
  * 2. the map in CHUNKS of 8 x 8 cells, each cached at master resolution:
  *    the ground layer (ground.ts: grounds, spill, water shelf, coast, forest
  *    shade, roads) and then every TALL_BODY entry (canopy trees, peaks,
- *    doodads, placed decorations and props) that overlaps the chunk, in
+ *    doodads, scenery, placed decorations and props) that overlaps the chunk, in
  *    pass order;
  * 3. the FOREGROUND entries in row, column, layer order: the bands above
  *    low rock, the cached crown bands of the canopy (canopy-paint.ts),
@@ -42,8 +42,10 @@ import type { GameMap, MapObject } from "../../core/map/types";
 import type { MapAssets, Surface } from "./assets";
 import { context2d, createSurface } from "./assets";
 import { PEAK_ASSETS } from "../../assets/peaks";
+import { SCENERY_ASSETS } from "../../assets/scenery";
 import { TREE_ASSETS } from "../../assets/trees";
 import { installCanopyBands, toneTree } from "./canopy-paint";
+import { toneScenery } from "./scenery-paint";
 import { paintFog } from "./fog";
 import { FxField, drawFx } from "../fx/field.ts";
 import type { FxClock } from "../fx/field.ts";
@@ -636,6 +638,12 @@ export function createMapView(
     bctx.drawImage(toned, 0, 0, w, h);
     images.set(tree.key, big);
   }
+  // The scenery, toned calmer than the pickups (scenery-paint.ts).
+  for (const a of SCENERY_ASSETS) {
+    const image = images.get(a.key);
+    if (image !== undefined)
+      images.set(a.key, toneScenery(image, a.w, a.h, a.terrain, a.layer));
+  }
   // The code-drawn doodads (doodad-art.ts).
   for (const list of Object.values(doodadSpecs()))
     for (const spec of list) {
@@ -698,6 +706,8 @@ export function createMapView(
 
   let layout: GroundLayout | null = null;
   let bodies: readonly SceneEntry[] = [];
+  /** The scenery patches (bead bzc.194), painted with the ground. */
+  let flats: readonly SceneEntry[] = [];
   /** Placed decorations and props (setDecorations, bead bzc.48). */
   let decorationBodies: readonly SceneEntry[] = [];
   /** The living decorations, drawn each frame (bead bzc.83). */
@@ -806,6 +816,7 @@ export function createMapView(
       reefField = null;
       layout = null;
       bodies = [];
+      flats = [];
       terrainForeground = [];
       return;
     }
@@ -814,6 +825,7 @@ export function createMapView(
     reefField = plan.reefs;
     layout = plan.layout;
     bodies = plan.bodies;
+    flats = plan.flats;
     terrainForeground = plan.foreground;
     installCanopyBands(images, plan.bands);
   };
@@ -1001,6 +1013,18 @@ export function createMapView(
     }
   };
 
+  /** The flat scenery over a world box: drawn under shadows and bodies. */
+  const drawFlats = (
+    ctx: Context,
+    x0: number,
+    y0: number,
+    x1: number,
+    y1: number,
+  ): void => {
+    for (const e of flats)
+      if (e.x1 > x0 && e.x0 < x1 && e.y1 > y0 && e.y0 < y1) drawSprites(ctx, e);
+  };
+
   /**
    * The bodies over a world box in draw order: the terrain plan's and the
    * placed decorations' (bead bzc.48), merged by foot.
@@ -1185,6 +1209,7 @@ export function createMapView(
     ctx.imageSmoothingQuality = "high";
     ctx.translate(-x0, -y0);
     const over = bodiesOver(x0, y0, x0 + w, y0 + h);
+    drawFlats(ctx, x0, y0, x0 + w, y0 + h);
     for (const e of over) drawShadows(ctx, e);
     for (const e of over) drawSprites(ctx, e);
     ctx.setTransform(1, 0, 0, 1, 0, 0);
@@ -1257,6 +1282,7 @@ export function createMapView(
     ctx.imageSmoothingQuality = "high";
     ctx.translate(-ox, -oy);
     const over = bodiesOver(x0, y0, x1, y1);
+    drawFlats(ctx, x0, y0, x1, y1);
     for (const e of over) drawShadows(ctx, e);
     for (const e of over) drawSprites(ctx, e);
     ctx.restore();

@@ -573,6 +573,12 @@ and 1.38 M on Large (0.59 M and 1.34 M before, +3 %).
 landings stay open); more and larger decoration art; terrain ribbons; neutral
 growth.
 
+**Looking full (bead bzc.194, render only).** The pickups were redrawn about
+twice as wide (0.6-0.75 of a cell, [map-objects](../art/classes/map-objects.md))
+and the renderer strews larger non-blocking scenery over the open ground
+([decorations, "Scenery"](../art/classes/decorations.md)). Map data,
+generation and rules are unchanged.
+
 ## 12. Bead bzc.184: guards drawn from every creature
 
 The user: "the guardians should be more diverse. any type of creature in the
