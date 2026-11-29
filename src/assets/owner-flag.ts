@@ -68,9 +68,39 @@ export const OWNER_FLAG_ANCHORS: Readonly<Record<string, FlagAnchor>> = {
   village: { x: 58, y: 28, pole: 4 }, // right cottage's roof
   // Mines.
   "map-object-sawmill": { x: 88, y: 12, pole: 4 }, // roof ridge, right gable
-  "map-object-ore-pit": { x: 78, y: 26, pole: 5 }, // rock's right shoulder
-  "map-object-essence-spring": { x: 84, y: 8, pole: 5 }, // rock arch top
-  "map-object-gold-mine": { x: 92, y: 16, pole: 5 }, // rock's right shoulder
+  // One look per biome (bead bzc.200): one pole column per type (the gold
+  // mine's rock shoulder right of the adit, the ore pit's back rim right of
+  // the pit, the spring's rock top), the row measured on each look.
+  "map-object-gold-mine-grass": { x: 78, y: 13, pole: 5 },
+  "map-object-gold-mine-jungle": { x: 78, y: 13, pole: 5 },
+  "map-object-gold-mine-steppe": { x: 78, y: 13, pole: 5 },
+  "map-object-gold-mine-badlands": { x: 78, y: 12, pole: 5 },
+  "map-object-gold-mine-wasteland": { x: 78, y: 15, pole: 5 },
+  "map-object-gold-mine-volcanic": { x: 78, y: 11, pole: 5 },
+  "map-object-gold-mine-snow": { x: 78, y: 12, pole: 5 },
+  "map-object-gold-mine-sand": { x: 78, y: 11, pole: 5 },
+  "map-object-gold-mine-frosting": { x: 78, y: 13, pole: 5 },
+  "map-object-gold-mine-swamp": { x: 83, y: 13, pole: 5 },
+  "map-object-ore-pit-grass": { x: 88, y: 24, pole: 5 },
+  "map-object-ore-pit-jungle": { x: 88, y: 24, pole: 5 },
+  "map-object-ore-pit-steppe": { x: 88, y: 24, pole: 5 },
+  "map-object-ore-pit-badlands": { x: 88, y: 28, pole: 5 },
+  "map-object-ore-pit-wasteland": { x: 88, y: 24, pole: 5 },
+  "map-object-ore-pit-volcanic": { x: 88, y: 24, pole: 5 },
+  "map-object-ore-pit-snow": { x: 88, y: 24, pole: 5 },
+  "map-object-ore-pit-sand": { x: 88, y: 28, pole: 5 },
+  "map-object-ore-pit-frosting": { x: 88, y: 29, pole: 5 },
+  "map-object-ore-pit-swamp": { x: 88, y: 27, pole: 5 },
+  "map-object-essence-spring-grass": { x: 86, y: 7, pole: 5 },
+  "map-object-essence-spring-jungle": { x: 92, y: 7, pole: 5 },
+  "map-object-essence-spring-steppe": { x: 86, y: 7, pole: 5 },
+  "map-object-essence-spring-badlands": { x: 86, y: 10, pole: 5 },
+  "map-object-essence-spring-wasteland": { x: 86, y: 6, pole: 5 },
+  "map-object-essence-spring-volcanic": { x: 86, y: 7, pole: 5 },
+  "map-object-essence-spring-snow": { x: 86, y: 7, pole: 5 },
+  "map-object-essence-spring-sand": { x: 86, y: 7, pole: 5 },
+  "map-object-essence-spring-frosting": { x: 86, y: 7, pole: 5 },
+  "map-object-essence-spring-swamp": { x: 89, y: 7, pole: 5 },
   "map-object-haunted-mine": { x: 86, y: 24, pole: 5 }, // rock's right shoulder
   // Ownable dwellings.
   "map-object-faction-outpost-humans": { x: 92, y: 27, pole: 4 }, // right tower

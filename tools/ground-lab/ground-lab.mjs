@@ -229,7 +229,7 @@ const SCENES = [
       [7, 3],
     ],
     pieces: [
-      { sprite: "objects/map/gold-mine.png", cell: [2, 1], kind: "site" },
+      { sprite: "objects/map/gold-mine-grass.png", cell: [2, 1], kind: "site" },
       { sprite: "objects/sawmill.png", cell: [5, 2], kind: "site" },
       { sprite: "objects/ore-pile.png", cell: [1, 4], kind: "pickup" },
       { sprite: "objects/gold-pile.png", cell: [6, 1], kind: "pickup" },

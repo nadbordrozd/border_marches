@@ -1,0 +1,1589 @@
+{
+  "gold-base-a": {
+    "id": "gold-base-a",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "94238388-c184-4b25-a30f-0a0d9a078964",
+    "submittedAt": "2026-11-29T22:25:06.681Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-map-object.txt",
+          "text": "Class: one adventure-map site, a chunky building or landmark seen from the front with the camera slightly above it, like the trees, mountains and towns of the same map: we see its front face and a little of its roof, never a plan from straight above. Thick single-colour black outline, big simple shapes, flat colours with one shadow tone, low detail. It stands alone on the empty transparent background with nothing under it: no ground patch, grass, soil disc, platform or shadow; its bottom is the lowest thing in the image."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: a gold mine cut into a rock outcrop: a big chunky rounded outcrop of grey rock #8e8a84, shadow #5e5a56, a green grass cap #5fa83a on top, bright gold veins #f2c230 in the rock; a timbered mine entrance of thick brown beams #8a5a2c, a square frame round a dark tunnel, in its front right, a lantern on the lintel; rails run out to a wooden mine cart heaped with lemon-yellow gold nuggets #f2c230 at the front. Nearly the full image wide and most of its height, front facing the viewer."
+        }
+      ],
+      "style_image": {
+        "source": "file art/masters/map-objects/inn-a-0.png sha256 0c1d4386c99ea64afa2c1e2d5a623215766597d81b0bbdc0a5394e24cba464cc",
+        "usage": "copy only the thick black outline, the pixel size, the chunky rounded shapes, the flat shading with one shadow tone and the slightly-from-above front viewing angle; not the subject, not the colours and not the layout"
+      },
+      "image_size": {
+        "width": 128,
+        "height": 128
+      },
+      "no_background": true,
+      "seed": 200101,
+      "style_options": {
+        "color_palette": false,
+        "outline": true,
+        "detail": true,
+        "shading": true
+      },
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one adventure-map site, a chunky building or landmark seen from the front with the camera slightly above it, like the trees, mountains and towns of the same map: we see its front face and a little of its roof, never a plan from straight above. Thick single-colour black outline, big simple shapes, flat colours with one shadow tone, low detail. It stands alone on the empty transparent background with nothing under it: no ground patch, grass, soil disc, platform or shadow; its bottom is the lowest thing in the image. Subject: a gold mine cut into a rock outcrop: a big chunky rounded outcrop of grey rock #8e8a84, shadow #5e5a56, a green grass cap #5fa83a on top, bright gold veins #f2c230 in the rock; a timbered mine entrance of thick brown beams #8a5a2c, a square frame round a dark tunnel, in its front right, a lantern on the lintel; rails run out to a wooden mine cart heaped with lemon-yellow gold nuggets #f2c230 at the front. Nearly the full image wide and most of its height, front facing the viewer. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, pedestal, ground plate, platform, terrain slab, isometric block, ground tile, grass square, soil disc, cast shadow, background, people, character, second building, person, shed, sacks, snow, smoke, ground, mountain range."
+    },
+    "at": "2026-11-29T22:26:08.870Z",
+    "usageUsd": 0.08061246628231472,
+    "candidates": [
+      {
+        "file": "gold-base-a-0.png",
+        "sha256": "328e53df30d5900e4148d8e2703240b42942a5734b19fda5e1dce2e604789ce5",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "file": "gold-base-a-1.png",
+        "sha256": "7399f1ff16ddcfba49df1ec3e7263a35e907226c0cfa56338e7db32698f06e57",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "file": "gold-base-a-2.png",
+        "sha256": "9c552cab02f6860f8c6bc29170227a3b769b4c52dea8b9996e22e1ad0d09a562",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "file": "gold-base-a-3.png",
+        "sha256": "33f98067aecf5e5874a492e3ac1db66fa1c3f29b752b9c7bddb9d8301f53cd8b",
+        "width": 128,
+        "height": 128
+      }
+    ]
+  },
+  "ore-base-a": {
+    "id": "ore-base-a",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "2abad9b7-ba49-451b-9daa-7f9204a51ee3",
+    "submittedAt": "2026-11-29T22:26:08.960Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-map-object.txt",
+          "text": "Class: one adventure-map site, a chunky building or landmark seen from the front with the camera slightly above it, like the trees, mountains and towns of the same map: we see its front face and a little of its roof, never a plan from straight above. Thick single-colour black outline, big simple shapes, flat colours with one shadow tone, low detail. It stands alone on the empty transparent background with nothing under it: no ground patch, grass, soil disc, platform or shadow; its bottom is the lowest thing in the image."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: an open-pit ore mine: a low wide mound of grey rock #8e8a84, shadow #5e5a56, green grass tufts #5fa83a on its rim, a big open pit in its middle with stepped rock terraces down to a dark bottom; a tall wooden A-frame winch #8a5a2c with a rope wheel over the pit; at the front left a big heap of dark iron ore #4a4a56 with rusty red #b0583a chunks and a pickaxe stuck in it. Nearly the full image wide and most of its height, front facing the viewer."
+        }
+      ],
+      "style_image": {
+        "source": "file art/masters/map-objects/inn-a-0.png sha256 0c1d4386c99ea64afa2c1e2d5a623215766597d81b0bbdc0a5394e24cba464cc",
+        "usage": "copy only the thick black outline, the pixel size, the chunky rounded shapes, the flat shading with one shadow tone and the slightly-from-above front viewing angle; not the subject, not the colours and not the layout"
+      },
+      "image_size": {
+        "width": 128,
+        "height": 128
+      },
+      "no_background": true,
+      "seed": 200201,
+      "style_options": {
+        "color_palette": false,
+        "outline": true,
+        "detail": true,
+        "shading": true
+      },
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one adventure-map site, a chunky building or landmark seen from the front with the camera slightly above it, like the trees, mountains and towns of the same map: we see its front face and a little of its roof, never a plan from straight above. Thick single-colour black outline, big simple shapes, flat colours with one shadow tone, low detail. It stands alone on the empty transparent background with nothing under it: no ground patch, grass, soil disc, platform or shadow; its bottom is the lowest thing in the image. Subject: an open-pit ore mine: a low wide mound of grey rock #8e8a84, shadow #5e5a56, green grass tufts #5fa83a on its rim, a big open pit in its middle with stepped rock terraces down to a dark bottom; a tall wooden A-frame winch #8a5a2c with a rope wheel over the pit; at the front left a big heap of dark iron ore #4a4a56 with rusty red #b0583a chunks and a pickaxe stuck in it. Nearly the full image wide and most of its height, front facing the viewer. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, pedestal, ground plate, platform, terrain slab, isometric block, ground tile, grass square, soil disc, cast shadow, background, people, character, second building, person, tunnel, mine cart, water, snow, smoke, ground, mountain range."
+    },
+    "at": "2026-11-29T22:27:05.537Z",
+    "usageUsd": 0.08056961181428697,
+    "candidates": [
+      {
+        "file": "ore-base-a-0.png",
+        "sha256": "d15353e283b995a8ece22f929d821f5f28d9d0352e5cadf33907b51188a5447b",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "file": "ore-base-a-1.png",
+        "sha256": "e48a25b17882ce4df1ee53463cc2e73ee0b1546734f28cb9dae900c34a81c286",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "file": "ore-base-a-2.png",
+        "sha256": "1d3d350cddadf6b6d4fde680da5d1bb2dc5dd279b8b43a8b1bca26a67140c7b5",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "file": "ore-base-a-3.png",
+        "sha256": "dba21d960843ab3c3a61bda57c5c0c905040deddadc1ac054bd89e2e1517fe41",
+        "width": 128,
+        "height": 128
+      }
+    ]
+  },
+  "spring-base-a": {
+    "id": "spring-base-a",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "97935b9d-3e44-4be8-908d-1538aefca819",
+    "submittedAt": "2026-11-29T22:27:05.784Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-map-object.txt",
+          "text": "Class: one adventure-map site, a chunky building or landmark seen from the front with the camera slightly above it, like the trees, mountains and towns of the same map: we see its front face and a little of its roof, never a plan from straight above. Thick single-colour black outline, big simple shapes, flat colours with one shadow tone, low detail. It stands alone on the empty transparent background with nothing under it: no ground patch, grass, soil disc, platform or shadow; its bottom is the lowest thing in the image."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: a magical essence spring: a wide round pool of bright violet water #8a5ad0, shadow #5e3a9a, ringed all round by tall pointed violet crystals #a77ae8, the tallest at the back left; behind the pool a chunky rounded outcrop of grey rock #8e8a84, shadow #5e5a56, with a green grass cap #5fa83a; flat stone steps down to the water at the front right. Nearly the full image wide and most of its height, front facing the viewer."
+        }
+      ],
+      "style_image": {
+        "source": "file art/masters/map-objects/inn-a-0.png sha256 0c1d4386c99ea64afa2c1e2d5a623215766597d81b0bbdc0a5394e24cba464cc",
+        "usage": "copy only the thick black outline, the pixel size, the chunky rounded shapes, the flat shading with one shadow tone and the slightly-from-above front viewing angle; not the subject, not the colours and not the layout"
+      },
+      "image_size": {
+        "width": 128,
+        "height": 128
+      },
+      "no_background": true,
+      "seed": 200301,
+      "style_options": {
+        "color_palette": false,
+        "outline": true,
+        "detail": true,
+        "shading": true
+      },
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one adventure-map site, a chunky building or landmark seen from the front with the camera slightly above it, like the trees, mountains and towns of the same map: we see its front face and a little of its roof, never a plan from straight above. Thick single-colour black outline, big simple shapes, flat colours with one shadow tone, low detail. It stands alone on the empty transparent background with nothing under it: no ground patch, grass, soil disc, platform or shadow; its bottom is the lowest thing in the image. Subject: a magical essence spring: a wide round pool of bright violet water #8a5ad0, shadow #5e3a9a, ringed all round by tall pointed violet crystals #a77ae8, the tallest at the back left; behind the pool a chunky rounded outcrop of grey rock #8e8a84, shadow #5e5a56, with a green grass cap #5fa83a; flat stone steps down to the water at the front right. Nearly the full image wide and most of its height, front facing the viewer. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, pedestal, ground plate, platform, terrain slab, isometric block, ground tile, grass square, soil disc, cast shadow, background, people, character, second building, person, glow halo, sparkles, waterfall, cave, snow, ground, mountain range."
+    },
+    "at": "2026-11-29T22:28:39.739Z",
+    "usageUsd": 0.08081336196263632,
+    "candidates": [
+      {
+        "file": "spring-base-a-0.png",
+        "sha256": "56d238668cc445df58f36e8d7449056233e0953d38e8bc004d1a88c3c930a3de",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "file": "spring-base-a-1.png",
+        "sha256": "3013e4dec63b8756fd5a445154d5a13c0711d9aae04647d9e3e184b1b85295ac",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "file": "spring-base-a-2.png",
+        "sha256": "785804f007c0c73b2738da9aac30385b6c1af5da8402d89ac4c107eca0ee9f79",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "file": "spring-base-a-3.png",
+        "sha256": "8af19f14bb11c2e1ded2b1c6bbb6c3d357b6f8e5eeb40ab646230b45db70bdd7",
+        "width": 128,
+        "height": 128
+      }
+    ]
+  },
+  "gold-snow-a": {
+    "id": "gold-snow-a",
+    "status": "DONE",
+    "endpoint": "edit-image-pixen",
+    "jobId": "78d4e0a0-f3e0-4ce0-b413-54c8dab5ff3d",
+    "submittedAt": "2026-11-29T22:30:35.108Z",
+    "request": {
+      "endpoint": "edit-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "Recolour this gold mine for snow land; only the rock and the grass on top change. Rock: cold blue-grey #7a8494, shadow #4e5664. Grass: a thick white snow cap #f4f8fc, pale blue shadow #b8c8dc. Keep the timber entrance, rails, gold cart and gold veins as they are. Same shapes, outline, pixel style, transparent background."
+        }
+      ],
+      "image": "take mine-biomes/gold-base-a#2 sha256 9c552cab02f6860f8c6bc29170227a3b769b4c52dea8b9996e22e1ad0d09a562",
+      "width": 128,
+      "height": 128,
+      "seed": 200405,
+      "no_background": true,
+      "description": "Recolour this gold mine for snow land; only the rock and the grass on top change. Rock: cold blue-grey #7a8494, shadow #4e5664. Grass: a thick white snow cap #f4f8fc, pale blue shadow #b8c8dc. Keep the timber entrance, rails, gold cart and gold veins as they are. Same shapes, outline, pixel style, transparent background. Must not include: text, face, ground plate."
+    },
+    "at": "2026-11-29T22:31:11.024Z",
+    "usageUsd": 0.008623671505186293,
+    "candidates": [
+      {
+        "file": "gold-snow-a-0.png",
+        "sha256": "6b81b3c0fd6b049c8210d97e7f2db8bec88a3900c378f95ad9025d6f6d78af69",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "file": "gold-snow-a-1.png",
+        "sha256": "6b81b3c0fd6b049c8210d97e7f2db8bec88a3900c378f95ad9025d6f6d78af69",
+        "width": 128,
+        "height": 128
+      }
+    ]
+  },
+  "gold-frosting-a": {
+    "id": "gold-frosting-a",
+    "status": "DONE",
+    "endpoint": "edit-image-pixen",
+    "jobId": "12104f5b-a76d-418f-8976-08ddc06e5f26",
+    "submittedAt": "2026-11-29T22:31:11.162Z",
+    "request": {
+      "endpoint": "edit-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "Recolour this gold mine for frosting land; only the rock and the grass on top change. Rock: milk chocolate #8a5236, lit #b0714a, shadow #4f2a1d. Grass: thick cream icing #fff3e4 dripping in round drops. Keep the timber entrance, rails, gold cart and gold veins as they are. Same shapes, outline, pixel style, transparent background."
+        }
+      ],
+      "image": "take mine-biomes/gold-base-a#2 sha256 9c552cab02f6860f8c6bc29170227a3b769b4c52dea8b9996e22e1ad0d09a562",
+      "width": 128,
+      "height": 128,
+      "seed": 200407,
+      "no_background": true,
+      "description": "Recolour this gold mine for frosting land; only the rock and the grass on top change. Rock: milk chocolate #8a5236, lit #b0714a, shadow #4f2a1d. Grass: thick cream icing #fff3e4 dripping in round drops. Keep the timber entrance, rails, gold cart and gold veins as they are. Same shapes, outline, pixel style, transparent background. Must not include: text, face, ground plate."
+    },
+    "at": "2026-11-29T22:31:36.781Z",
+    "usageUsd": 0.007612806426154243,
+    "candidates": [
+      {
+        "file": "gold-frosting-a-0.png",
+        "sha256": "73aff74dc5b7f74e36a54ef9a3f34ed409430f4b5c449e89699b78f954b89cf4",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "file": "gold-frosting-a-1.png",
+        "sha256": "73aff74dc5b7f74e36a54ef9a3f34ed409430f4b5c449e89699b78f954b89cf4",
+        "width": 128,
+        "height": 128
+      }
+    ]
+  },
+  "gold-volcanic-a": {
+    "id": "gold-volcanic-a",
+    "status": "DONE",
+    "endpoint": "edit-image-pixen",
+    "jobId": "b3bbc11c-ebb7-457a-a763-bbb9ba3e54d1",
+    "submittedAt": "2026-11-29T22:31:36.940Z",
+    "request": {
+      "endpoint": "edit-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "Recolour this gold mine for volcanic land; only the rock and the grass on top change. Rock: black-brown basalt #4a3a36, shadow #2a201e, thin glowing orange lava cracks #f07a2a. Grass: dark cinders, no plants. Keep the timber entrance, rails, gold cart and gold veins as they are. Same shapes, outline, pixel style, transparent background."
+        }
+      ],
+      "image": "take mine-biomes/gold-base-a#2 sha256 9c552cab02f6860f8c6bc29170227a3b769b4c52dea8b9996e22e1ad0d09a562",
+      "width": 128,
+      "height": 128,
+      "seed": 200404,
+      "no_background": true,
+      "description": "Recolour this gold mine for volcanic land; only the rock and the grass on top change. Rock: black-brown basalt #4a3a36, shadow #2a201e, thin glowing orange lava cracks #f07a2a. Grass: dark cinders, no plants. Keep the timber entrance, rails, gold cart and gold veins as they are. Same shapes, outline, pixel style, transparent background. Must not include: text, face, ground plate."
+    },
+    "at": "2026-11-29T22:32:12.870Z",
+    "usageUsd": 0.008619894954893324,
+    "candidates": [
+      {
+        "file": "gold-volcanic-a-0.png",
+        "sha256": "0b95c007b68b8753a4a171f9301420eadc407e5c128dcdb624fe46a4cadbf65c",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "file": "gold-volcanic-a-1.png",
+        "sha256": "0b95c007b68b8753a4a171f9301420eadc407e5c128dcdb624fe46a4cadbf65c",
+        "width": 128,
+        "height": 128
+      }
+    ]
+  },
+  "ore-snow-a": {
+    "id": "ore-snow-a",
+    "status": "DONE",
+    "endpoint": "edit-image-pixen",
+    "jobId": "58b91401-7030-4b4d-a692-4313a93d93ad",
+    "submittedAt": "2026-11-29T22:32:12.975Z",
+    "request": {
+      "endpoint": "edit-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "Recolour this ore pit for snow land; only the rock and the grass on top change. Rock: cold blue-grey #7a8494, shadow #4e5664. Grass: a thick white snow cap #f4f8fc, pale blue shadow #b8c8dc. Keep the wooden winch, dark pit, ore heap and pickaxe as they are. Same shapes, outline, pixel style, transparent background."
+        }
+      ],
+      "image": "take mine-biomes/ore-base-a#2 sha256 1d3d350cddadf6b6d4fde680da5d1bb2dc5dd279b8b43a8b1bca26a67140c7b5",
+      "width": 128,
+      "height": 128,
+      "seed": 200414,
+      "no_background": true,
+      "description": "Recolour this ore pit for snow land; only the rock and the grass on top change. Rock: cold blue-grey #7a8494, shadow #4e5664. Grass: a thick white snow cap #f4f8fc, pale blue shadow #b8c8dc. Keep the wooden winch, dark pit, ore heap and pickaxe as they are. Same shapes, outline, pixel style, transparent background. Must not include: text, face, ground plate."
+    },
+    "at": "2026-11-29T22:32:33.583Z",
+    "usageUsd": 0.0067640859021080866,
+    "candidates": [
+      {
+        "file": "ore-snow-a-0.png",
+        "sha256": "0aa00ba5d73d68cd1a4930e41a2cf0dd6411b06388c9f7aaeecfdf09444cdd2a",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "file": "ore-snow-a-1.png",
+        "sha256": "0aa00ba5d73d68cd1a4930e41a2cf0dd6411b06388c9f7aaeecfdf09444cdd2a",
+        "width": 128,
+        "height": 128
+      }
+    ]
+  },
+  "ore-badlands-a": {
+    "id": "ore-badlands-a",
+    "status": "DONE",
+    "endpoint": "edit-image-pixen",
+    "jobId": "ae80b551-2440-4b8b-a5ce-2dfb7aef5fac",
+    "submittedAt": "2026-11-29T22:32:33.751Z",
+    "request": {
+      "endpoint": "edit-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "Recolour this ore pit for badlands land; only the rock and the grass on top change. Rock: red-orange layered sandstone #c8643a, stripes #e08a50, shadow #8a3a22. Grass: bare red rock, a few dry twigs. Keep the wooden winch, dark pit, ore heap and pickaxe as they are. Same shapes, outline, pixel style, transparent background."
+        }
+      ],
+      "image": "take mine-biomes/ore-base-a#2 sha256 1d3d350cddadf6b6d4fde680da5d1bb2dc5dd279b8b43a8b1bca26a67140c7b5",
+      "width": 128,
+      "height": 128,
+      "seed": 200411,
+      "no_background": true,
+      "description": "Recolour this ore pit for badlands land; only the rock and the grass on top change. Rock: red-orange layered sandstone #c8643a, stripes #e08a50, shadow #8a3a22. Grass: bare red rock, a few dry twigs. Keep the wooden winch, dark pit, ore heap and pickaxe as they are. Same shapes, outline, pixel style, transparent background. Must not include: text, face, ground plate."
+    },
+    "at": "2026-11-29T22:32:59.424Z",
+    "usageUsd": 0.007041250599755182,
+    "candidates": [
+      {
+        "file": "ore-badlands-a-0.png",
+        "sha256": "a5d3c97f253c1ff41fb4808f72e7a48ea57b0c24b32df4456a5e1a88349f74bc",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "file": "ore-badlands-a-1.png",
+        "sha256": "a5d3c97f253c1ff41fb4808f72e7a48ea57b0c24b32df4456a5e1a88349f74bc",
+        "width": 128,
+        "height": 128
+      }
+    ]
+  },
+  "ore-jungle-a": {
+    "id": "ore-jungle-a",
+    "status": "DONE",
+    "endpoint": "edit-image-pixen",
+    "jobId": "e95012e1-040f-46fb-bfa6-e185f2175f78",
+    "submittedAt": "2026-11-29T22:32:59.545Z",
+    "request": {
+      "endpoint": "edit-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "Recolour this ore pit for jungle land; only the rock and the grass on top change. Rock: pale cream limestone #d2c9a8, shadow #9a9076. Grass: lush jungle moss and leaves #3f8f3a, shadow #24602a, a few hanging vines. Keep the wooden winch, dark pit, ore heap and pickaxe as they are. Same shapes, outline, pixel style, transparent background."
+        }
+      ],
+      "image": "take mine-biomes/ore-base-a#2 sha256 1d3d350cddadf6b6d4fde680da5d1bb2dc5dd279b8b43a8b1bca26a67140c7b5",
+      "width": 128,
+      "height": 128,
+      "seed": 200409,
+      "no_background": true,
+      "description": "Recolour this ore pit for jungle land; only the rock and the grass on top change. Rock: pale cream limestone #d2c9a8, shadow #9a9076. Grass: lush jungle moss and leaves #3f8f3a, shadow #24602a, a few hanging vines. Keep the wooden winch, dark pit, ore heap and pickaxe as they are. Same shapes, outline, pixel style, transparent background. Must not include: text, face, ground plate."
+    },
+    "at": "2026-11-29T22:33:25.247Z",
+    "usageUsd": 0.007332858403523763,
+    "candidates": [
+      {
+        "file": "ore-jungle-a-0.png",
+        "sha256": "170b23cf90ed6ddee2b389f54f78e957becd7751caec6dd3f3c82f5e04385180",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "file": "ore-jungle-a-1.png",
+        "sha256": "170b23cf90ed6ddee2b389f54f78e957becd7751caec6dd3f3c82f5e04385180",
+        "width": 128,
+        "height": 128
+      }
+    ]
+  },
+  "spring-swamp-a": {
+    "id": "spring-swamp-a",
+    "status": "DONE",
+    "endpoint": "edit-image-pixen",
+    "jobId": "91e94faa-1148-48ef-8bf8-a6504973d436",
+    "submittedAt": "2026-11-29T22:33:25.338Z",
+    "request": {
+      "endpoint": "edit-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "Recolour this essence spring for swamp land; only the rock and the grass on top change. Rock: dark wet mossy rock #5a6050, shadow #3a4034. Grass: thick dark swamp moss #4e7a2e, shadow #2e4e1e, drooping strands. Keep the violet pool and violet crystals as they are. Same shapes, outline, pixel style, transparent background."
+        }
+      ],
+      "image": "take mine-biomes/spring-base-a#2 sha256 785804f007c0c73b2738da9aac30385b6c1af5da8402d89ac4c107eca0ee9f79",
+      "width": 128,
+      "height": 128,
+      "seed": 200426,
+      "no_background": true,
+      "description": "Recolour this essence spring for swamp land; only the rock and the grass on top change. Rock: dark wet mossy rock #5a6050, shadow #3a4034. Grass: thick dark swamp moss #4e7a2e, shadow #2e4e1e, drooping strands. Keep the violet pool and violet crystals as they are. Same shapes, outline, pixel style, transparent background. Must not include: text, face, ground plate."
+    },
+    "at": "2026-11-29T22:33:45.839Z",
+    "usageUsd": 0.006942084153493245,
+    "candidates": [
+      {
+        "file": "spring-swamp-a-0.png",
+        "sha256": "a125759bf0ef753a2cc7c6e22a34a856daa294c1469610ebd08203e3b1d2bba1",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "file": "spring-swamp-a-1.png",
+        "sha256": "a125759bf0ef753a2cc7c6e22a34a856daa294c1469610ebd08203e3b1d2bba1",
+        "width": 128,
+        "height": 128
+      }
+    ]
+  },
+  "spring-sand-a": {
+    "id": "spring-sand-a",
+    "status": "DONE",
+    "endpoint": "edit-image-pixen",
+    "jobId": "51ed3bb1-c2f1-4ae4-8e62-d3f50427e26d",
+    "submittedAt": "2026-11-29T22:33:45.931Z",
+    "request": {
+      "endpoint": "edit-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "Recolour this essence spring for sand land; only the rock and the grass on top change. Rock: pale desert sandstone #e0c48a, bands #c4a06a, shadow #9a7a4a. Grass: smooth sand #ead29a, no plants. Keep the violet pool and violet crystals as they are. Same shapes, outline, pixel style, transparent background."
+        }
+      ],
+      "image": "take mine-biomes/spring-base-a#2 sha256 785804f007c0c73b2738da9aac30385b6c1af5da8402d89ac4c107eca0ee9f79",
+      "width": 128,
+      "height": 128,
+      "seed": 200424,
+      "no_background": true,
+      "description": "Recolour this essence spring for sand land; only the rock and the grass on top change. Rock: pale desert sandstone #e0c48a, bands #c4a06a, shadow #9a7a4a. Grass: smooth sand #ead29a, no plants. Keep the violet pool and violet crystals as they are. Same shapes, outline, pixel style, transparent background. Must not include: text, face, ground plate."
+    },
+    "at": "2026-11-29T22:34:06.458Z",
+    "usageUsd": 0.006956352419323391,
+    "candidates": [
+      {
+        "file": "spring-sand-a-0.png",
+        "sha256": "4a0c1a5c20c2779db94e14551f5e148795900034bd931d282f139c56d62cd3ad",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "file": "spring-sand-a-1.png",
+        "sha256": "4a0c1a5c20c2779db94e14551f5e148795900034bd931d282f139c56d62cd3ad",
+        "width": 128,
+        "height": 128
+      }
+    ]
+  },
+  "spring-wasteland-a": {
+    "id": "spring-wasteland-a",
+    "status": "DONE",
+    "endpoint": "edit-image-pixen",
+    "jobId": "1642cb65-54ab-4205-847b-d6c1585c9ed1",
+    "submittedAt": "2026-11-29T22:34:06.598Z",
+    "request": {
+      "endpoint": "edit-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "Recolour this essence spring for wasteland land; only the rock and the grass on top change. Rock: scorched dark charcoal #4e4a52, shadow #2e2a32. Grass: grey ash #9a969c with a few burnt black twigs. Keep the violet pool and violet crystals as they are. Same shapes, outline, pixel style, transparent background."
+        }
+      ],
+      "image": "take mine-biomes/spring-base-a#2 sha256 785804f007c0c73b2738da9aac30385b6c1af5da8402d89ac4c107eca0ee9f79",
+      "width": 128,
+      "height": 128,
+      "seed": 200421,
+      "no_background": true,
+      "description": "Recolour this essence spring for wasteland land; only the rock and the grass on top change. Rock: scorched dark charcoal #4e4a52, shadow #2e2a32. Grass: grey ash #9a969c with a few burnt black twigs. Keep the violet pool and violet crystals as they are. Same shapes, outline, pixel style, transparent background. Must not include: text, face, ground plate."
+    },
+    "at": "2026-11-29T22:34:27.216Z",
+    "usageUsd": 0.006850654469596015,
+    "candidates": [
+      {
+        "file": "spring-wasteland-a-0.png",
+        "sha256": "ca904d4ad608cef72bfe00e1d1664dd32815b76c239943cd2ca82bb9af374165",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "file": "spring-wasteland-a-1.png",
+        "sha256": "ca904d4ad608cef72bfe00e1d1664dd32815b76c239943cd2ca82bb9af374165",
+        "width": 128,
+        "height": 128
+      }
+    ]
+  },
+  "gold-jungle-a": {
+    "id": "gold-jungle-a",
+    "status": "DONE",
+    "endpoint": "edit-image-pixen",
+    "jobId": "a0206b9c-8422-4bf9-a1af-bfc308a85899",
+    "submittedAt": "2026-11-29T22:38:43.198Z",
+    "request": {
+      "endpoint": "edit-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "Recolour this gold mine for jungle land; only the rock and the grass on top change. Rock: pale cream limestone #d2c9a8, shadow #9a9076. Grass: lush jungle moss and leaves #3f8f3a, shadow #24602a, a few hanging vines. Keep the timber entrance, rails, gold cart and gold veins as they are. Same shapes, outline, pixel style, transparent background."
+        }
+      ],
+      "image": "take mine-biomes/gold-base-a#2 sha256 9c552cab02f6860f8c6bc29170227a3b769b4c52dea8b9996e22e1ad0d09a562",
+      "width": 128,
+      "height": 128,
+      "seed": 200400,
+      "no_background": true,
+      "description": "Recolour this gold mine for jungle land; only the rock and the grass on top change. Rock: pale cream limestone #d2c9a8, shadow #9a9076. Grass: lush jungle moss and leaves #3f8f3a, shadow #24602a, a few hanging vines. Keep the timber entrance, rails, gold cart and gold veins as they are. Same shapes, outline, pixel style, transparent background. Must not include: text, face, ground plate."
+    },
+    "at": "2026-11-29T22:39:03.911Z",
+    "usageUsd": 0.0069494288497500955,
+    "candidates": [
+      {
+        "file": "gold-jungle-a-0.png",
+        "sha256": "44ec4978ab4231d4d8c0ebf47a6d445611253d7a203ac738b27697982472e3e2",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "file": "gold-jungle-a-1.png",
+        "sha256": "44ec4978ab4231d4d8c0ebf47a6d445611253d7a203ac738b27697982472e3e2",
+        "width": 128,
+        "height": 128
+      }
+    ]
+  },
+  "spring-jungle-a": {
+    "id": "spring-jungle-a",
+    "status": "DONE",
+    "endpoint": "edit-image-pixen",
+    "jobId": "9095d43f-f1b7-4f96-96eb-dddff03794c6",
+    "submittedAt": "2026-11-29T22:38:43.312Z",
+    "request": {
+      "endpoint": "edit-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "Recolour this essence spring for jungle land; only the rock and the grass on top change. Rock: pale cream limestone #d2c9a8, shadow #9a9076. Grass: lush jungle moss and leaves #3f8f3a, shadow #24602a, a few hanging vines. Keep the violet pool and violet crystals as they are. Same shapes, outline, pixel style, transparent background."
+        }
+      ],
+      "image": "take mine-biomes/spring-base-a#2 sha256 785804f007c0c73b2738da9aac30385b6c1af5da8402d89ac4c107eca0ee9f79",
+      "width": 128,
+      "height": 128,
+      "seed": 200418,
+      "no_background": true,
+      "description": "Recolour this essence spring for jungle land; only the rock and the grass on top change. Rock: pale cream limestone #d2c9a8, shadow #9a9076. Grass: lush jungle moss and leaves #3f8f3a, shadow #24602a, a few hanging vines. Keep the violet pool and violet crystals as they are. Same shapes, outline, pixel style, transparent background. Must not include: text, face, ground plate."
+    },
+    "at": "2026-11-29T22:39:09.128Z",
+    "usageUsd": 0.007287134011586507,
+    "candidates": [
+      {
+        "file": "spring-jungle-a-0.png",
+        "sha256": "b2cb03bd1d2ec5dc4fce8aa03c0273f3e205c5d6c79a35478707ae0a0b3c453e",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "file": "spring-jungle-a-1.png",
+        "sha256": "b2cb03bd1d2ec5dc4fce8aa03c0273f3e205c5d6c79a35478707ae0a0b3c453e",
+        "width": 128,
+        "height": 128
+      }
+    ]
+  },
+  "gold-frosting-b": {
+    "id": "gold-frosting-b",
+    "status": "DONE",
+    "endpoint": "edit-image-pixen",
+    "jobId": "03af9f01-6dd3-428a-a3ce-40d5c34281f7",
+    "submittedAt": "2026-11-29T22:38:43.378Z",
+    "request": {
+      "endpoint": "edit-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "Recolour this gold mine for frosting land; only the rock and the grass on top change. Rock: milk chocolate #8a5236, lit #b0714a, shadow #4f2a1d. Grass: thick pure white royal icing #fffaf4, shadow #e6d8d2, dripping in round drops. Keep the timber entrance, rails, gold cart and gold veins as they are. Same shapes, outline, pixel style, transparent background."
+        }
+      ],
+      "image": "take mine-biomes/gold-base-a#2 sha256 9c552cab02f6860f8c6bc29170227a3b769b4c52dea8b9996e22e1ad0d09a562",
+      "width": 128,
+      "height": 128,
+      "seed": 200501,
+      "no_background": true,
+      "description": "Recolour this gold mine for frosting land; only the rock and the grass on top change. Rock: milk chocolate #8a5236, lit #b0714a, shadow #4f2a1d. Grass: thick pure white royal icing #fffaf4, shadow #e6d8d2, dripping in round drops. Keep the timber entrance, rails, gold cart and gold veins as they are. Same shapes, outline, pixel style, transparent background. Must not include: text, face, ground plate."
+    },
+    "at": "2026-11-29T22:39:03.996Z",
+    "usageUsd": 0.006514348189036052,
+    "candidates": [
+      {
+        "file": "gold-frosting-b-0.png",
+        "sha256": "e6871dcab3877bf4827298eb94d35d8f63b9564da7972bb9094402a6234455b5",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "file": "gold-frosting-b-1.png",
+        "sha256": "e6871dcab3877bf4827298eb94d35d8f63b9564da7972bb9094402a6234455b5",
+        "width": 128,
+        "height": 128
+      }
+    ]
+  },
+  "gold-swamp-a": {
+    "id": "gold-swamp-a",
+    "status": "DONE",
+    "endpoint": "edit-image-pixen",
+    "jobId": "26e9a60a-b79c-4e24-9323-7954d4b10368",
+    "submittedAt": "2026-11-29T22:38:43.414Z",
+    "request": {
+      "endpoint": "edit-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "Recolour this gold mine for swamp land; only the rock and the grass on top change. Rock: dark wet mossy rock #5a6050, shadow #3a4034. Grass: thick dark swamp moss #4e7a2e, shadow #2e4e1e, drooping strands. Keep the timber entrance, rails, gold cart and gold veins as they are. Same shapes, outline, pixel style, transparent background."
+        }
+      ],
+      "image": "take mine-biomes/gold-base-a#2 sha256 9c552cab02f6860f8c6bc29170227a3b769b4c52dea8b9996e22e1ad0d09a562",
+      "width": 128,
+      "height": 128,
+      "seed": 200408,
+      "no_background": true,
+      "description": "Recolour this gold mine for swamp land; only the rock and the grass on top change. Rock: dark wet mossy rock #5a6050, shadow #3a4034. Grass: thick dark swamp moss #4e7a2e, shadow #2e4e1e, drooping strands. Keep the timber entrance, rails, gold cart and gold veins as they are. Same shapes, outline, pixel style, transparent background. Must not include: text, face, ground plate."
+    },
+    "at": "2026-11-29T22:39:30.085Z",
+    "usageUsd": 0.009525644249386258,
+    "candidates": [
+      {
+        "file": "gold-swamp-a-0.png",
+        "sha256": "1880989f1d6b3f57df982eca52946c66d99abc428c31385d05c40b49c650bb6d",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "file": "gold-swamp-a-1.png",
+        "sha256": "1880989f1d6b3f57df982eca52946c66d99abc428c31385d05c40b49c650bb6d",
+        "width": 128,
+        "height": 128
+      }
+    ]
+  },
+  "gold-steppe-a": {
+    "id": "gold-steppe-a",
+    "status": "DONE",
+    "endpoint": "edit-image-pixen",
+    "jobId": "df7d399b-b380-464d-9661-109412dfb694",
+    "submittedAt": "2026-11-29T22:39:03.997Z",
+    "request": {
+      "endpoint": "edit-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "Recolour this gold mine for steppe land; only the rock and the grass on top change. Rock: warm tan-brown #b08a5a, shadow #7a5a36. Grass: dry straw-yellow steppe grass #c8b45a, shadow #8e7c34. Keep the timber entrance, rails, gold cart and gold veins as they are. Same shapes, outline, pixel style, transparent background."
+        }
+      ],
+      "image": "take mine-biomes/gold-base-a#2 sha256 9c552cab02f6860f8c6bc29170227a3b769b4c52dea8b9996e22e1ad0d09a562",
+      "width": 128,
+      "height": 128,
+      "seed": 200401,
+      "no_background": true,
+      "description": "Recolour this gold mine for steppe land; only the rock and the grass on top change. Rock: warm tan-brown #b08a5a, shadow #7a5a36. Grass: dry straw-yellow steppe grass #c8b45a, shadow #8e7c34. Keep the timber entrance, rails, gold cart and gold veins as they are. Same shapes, outline, pixel style, transparent background. Must not include: text, face, ground plate."
+    },
+    "at": "2026-11-29T22:39:24.468Z",
+    "usageUsd": 0.00699717034233941,
+    "candidates": [
+      {
+        "file": "gold-steppe-a-0.png",
+        "sha256": "aba2a11080b619eeb81d72b213d4f4a8ffd4872b5be7cdcb83ea757a1b25d0c0",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "file": "gold-steppe-a-1.png",
+        "sha256": "aba2a11080b619eeb81d72b213d4f4a8ffd4872b5be7cdcb83ea757a1b25d0c0",
+        "width": 128,
+        "height": 128
+      }
+    ]
+  },
+  "ore-volcanic-b": {
+    "id": "ore-volcanic-b",
+    "status": "DONE",
+    "endpoint": "edit-image-pixen",
+    "jobId": "daee13a1-ed02-48cf-acf5-34cee03acf46",
+    "submittedAt": "2026-11-29T22:39:04.127Z",
+    "request": {
+      "endpoint": "edit-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "Recolour this ore pit for volcanic land; only the rock and the grass on top change. Rock: black-brown basalt #4a3a36, lit #6a5450, shadow #2a201e. Grass: dark cinders #5a4640 with a few small glowing orange embers #f07a2a. Keep the wooden winch, dark pit, ore heap and pickaxe as they are. Same shapes, outline, pixel style, transparent background."
+        }
+      ],
+      "image": "take mine-biomes/ore-base-a#2 sha256 1d3d350cddadf6b6d4fde680da5d1bb2dc5dd279b8b43a8b1bca26a67140c7b5",
+      "width": 128,
+      "height": 128,
+      "seed": 200502,
+      "no_background": true,
+      "description": "Recolour this ore pit for volcanic land; only the rock and the grass on top change. Rock: black-brown basalt #4a3a36, lit #6a5450, shadow #2a201e. Grass: dark cinders #5a4640 with a few small glowing orange embers #f07a2a. Keep the wooden winch, dark pit, ore heap and pickaxe as they are. Same shapes, outline, pixel style, transparent background. Must not include: text, face, ground plate."
+    },
+    "at": "2026-11-29T22:39:30.649Z",
+    "usageUsd": 0.007274330218633016,
+    "candidates": [
+      {
+        "file": "ore-volcanic-b-0.png",
+        "sha256": "81e8afe49e3b28e60db53335ae486701e41f004ffad63da14b2ebb5bf19f67b4",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "file": "ore-volcanic-b-1.png",
+        "sha256": "81e8afe49e3b28e60db53335ae486701e41f004ffad63da14b2ebb5bf19f67b4",
+        "width": 128,
+        "height": 128
+      }
+    ]
+  },
+  "spring-steppe-a": {
+    "id": "spring-steppe-a",
+    "status": "DONE",
+    "endpoint": "edit-image-pixen",
+    "jobId": "b45dd036-605d-4bf5-bd1e-065560d86ee1",
+    "submittedAt": "2026-11-29T22:39:09.216Z",
+    "request": {
+      "endpoint": "edit-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "Recolour this essence spring for steppe land; only the rock and the grass on top change. Rock: warm tan-brown #b08a5a, shadow #7a5a36. Grass: dry straw-yellow steppe grass #c8b45a, shadow #8e7c34. Keep the violet pool and violet crystals as they are. Same shapes, outline, pixel style, transparent background."
+        }
+      ],
+      "image": "take mine-biomes/spring-base-a#2 sha256 785804f007c0c73b2738da9aac30385b6c1af5da8402d89ac4c107eca0ee9f79",
+      "width": 128,
+      "height": 128,
+      "seed": 200419,
+      "no_background": true,
+      "description": "Recolour this essence spring for steppe land; only the rock and the grass on top change. Rock: warm tan-brown #b08a5a, shadow #7a5a36. Grass: dry straw-yellow steppe grass #c8b45a, shadow #8e7c34. Keep the violet pool and violet crystals as they are. Same shapes, outline, pixel style, transparent background. Must not include: text, face, ground plate."
+    },
+    "at": "2026-11-29T22:39:34.843Z",
+    "usageUsd": 0.006996126042471991,
+    "candidates": [
+      {
+        "file": "spring-steppe-a-0.png",
+        "sha256": "012aefbcb3d00e6dc8505aa5cdbc7479ab5c9f60c122ef5fc1b2b60121b94369",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "file": "spring-steppe-a-1.png",
+        "sha256": "012aefbcb3d00e6dc8505aa5cdbc7479ab5c9f60c122ef5fc1b2b60121b94369",
+        "width": 128,
+        "height": 128
+      }
+    ]
+  },
+  "gold-badlands-a": {
+    "id": "gold-badlands-a",
+    "status": "DONE",
+    "endpoint": "edit-image-pixen",
+    "jobId": "de627051-98d4-451b-8ea3-45c4afdfe6fa",
+    "submittedAt": "2026-11-29T22:39:24.550Z",
+    "request": {
+      "endpoint": "edit-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "Recolour this gold mine for badlands land; only the rock and the grass on top change. Rock: red-orange layered sandstone #c8643a, stripes #e08a50, shadow #8a3a22. Grass: bare red rock, a few dry twigs. Keep the timber entrance, rails, gold cart and gold veins as they are. Same shapes, outline, pixel style, transparent background."
+        }
+      ],
+      "image": "take mine-biomes/gold-base-a#2 sha256 9c552cab02f6860f8c6bc29170227a3b769b4c52dea8b9996e22e1ad0d09a562",
+      "width": 128,
+      "height": 128,
+      "seed": 200402,
+      "no_background": true,
+      "description": "Recolour this gold mine for badlands land; only the rock and the grass on top change. Rock: red-orange layered sandstone #c8643a, stripes #e08a50, shadow #8a3a22. Grass: bare red rock, a few dry twigs. Keep the timber entrance, rails, gold cart and gold veins as they are. Same shapes, outline, pixel style, transparent background. Must not include: text, face, ground plate."
+    },
+    "at": "2026-11-29T22:39:45.677Z",
+    "usageUsd": 0.007196771621704102,
+    "candidates": [
+      {
+        "file": "gold-badlands-a-0.png",
+        "sha256": "ee8c16ce0cd25e91682ecab2e389aaa42f75e661947fbbc3919c6387194863b6",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "file": "gold-badlands-a-1.png",
+        "sha256": "ee8c16ce0cd25e91682ecab2e389aaa42f75e661947fbbc3919c6387194863b6",
+        "width": 128,
+        "height": 128
+      }
+    ]
+  },
+  "ore-steppe-a": {
+    "id": "ore-steppe-a",
+    "status": "DONE",
+    "endpoint": "edit-image-pixen",
+    "jobId": "79f2acc6-9233-4e5b-8f75-c8502153f0f7",
+    "submittedAt": "2026-11-29T22:39:30.219Z",
+    "request": {
+      "endpoint": "edit-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "Recolour this ore pit for steppe land; only the rock and the grass on top change. Rock: warm tan-brown #b08a5a, shadow #7a5a36. Grass: dry straw-yellow steppe grass #c8b45a, shadow #8e7c34. Keep the wooden winch, dark pit, ore heap and pickaxe as they are. Same shapes, outline, pixel style, transparent background."
+        }
+      ],
+      "image": "take mine-biomes/ore-base-a#2 sha256 1d3d350cddadf6b6d4fde680da5d1bb2dc5dd279b8b43a8b1bca26a67140c7b5",
+      "width": 128,
+      "height": 128,
+      "seed": 200410,
+      "no_background": true,
+      "description": "Recolour this ore pit for steppe land; only the rock and the grass on top change. Rock: warm tan-brown #b08a5a, shadow #7a5a36. Grass: dry straw-yellow steppe grass #c8b45a, shadow #8e7c34. Keep the wooden winch, dark pit, ore heap and pickaxe as they are. Same shapes, outline, pixel style, transparent background. Must not include: text, face, ground plate."
+    },
+    "at": "2026-11-29T22:40:01.685Z",
+    "usageUsd": 0.007870778587129382,
+    "candidates": [
+      {
+        "file": "ore-steppe-a-0.png",
+        "sha256": "414d5182c395f19a50a686d28364d8f800d07f38006945dadd665f13d41f7178",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "file": "ore-steppe-a-1.png",
+        "sha256": "414d5182c395f19a50a686d28364d8f800d07f38006945dadd665f13d41f7178",
+        "width": 128,
+        "height": 128
+      }
+    ]
+  },
+  "ore-frosting-b": {
+    "id": "ore-frosting-b",
+    "status": "DONE",
+    "endpoint": "edit-image-pixen",
+    "jobId": "53252fd5-aff2-4bb9-aa07-2f4c2315d51c",
+    "submittedAt": "2026-11-29T22:39:30.728Z",
+    "request": {
+      "endpoint": "edit-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "Recolour this ore pit for frosting land; only the rock and the grass on top change. Rock: milk chocolate #8a5236, lit #b0714a, shadow #4f2a1d. Grass: thick pure white royal icing #fffaf4, shadow #e6d8d2, dripping in round drops. Keep the wooden winch, dark pit, ore heap and pickaxe as they are. Same shapes, outline, pixel style, transparent background."
+        }
+      ],
+      "image": "take mine-biomes/ore-base-a#2 sha256 1d3d350cddadf6b6d4fde680da5d1bb2dc5dd279b8b43a8b1bca26a67140c7b5",
+      "width": 128,
+      "height": 128,
+      "seed": 200503,
+      "no_background": true,
+      "description": "Recolour this ore pit for frosting land; only the rock and the grass on top change. Rock: milk chocolate #8a5236, lit #b0714a, shadow #4f2a1d. Grass: thick pure white royal icing #fffaf4, shadow #e6d8d2, dripping in round drops. Keep the wooden winch, dark pit, ore heap and pickaxe as they are. Same shapes, outline, pixel style, transparent background. Must not include: text, face, ground plate."
+    },
+    "at": "2026-11-29T22:39:51.327Z",
+    "usageUsd": 0.006957547823588053,
+    "candidates": [
+      {
+        "file": "ore-frosting-b-0.png",
+        "sha256": "71acb461e52c7d5526eddab4011e87c7c9da837f5d412be1ec4c9cb769c51863",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "file": "ore-frosting-b-1.png",
+        "sha256": "71acb461e52c7d5526eddab4011e87c7c9da837f5d412be1ec4c9cb769c51863",
+        "width": 128,
+        "height": 128
+      }
+    ]
+  },
+  "spring-badlands-a": {
+    "id": "spring-badlands-a",
+    "status": "DONE",
+    "endpoint": "edit-image-pixen",
+    "jobId": "5dbf3094-e1cf-4267-92f5-d982d2e84c10",
+    "submittedAt": "2026-11-29T22:39:34.938Z",
+    "request": {
+      "endpoint": "edit-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "Recolour this essence spring for badlands land; only the rock and the grass on top change. Rock: red-orange layered sandstone #c8643a, stripes #e08a50, shadow #8a3a22. Grass: bare red rock, a few dry twigs. Keep the violet pool and violet crystals as they are. Same shapes, outline, pixel style, transparent background."
+        }
+      ],
+      "image": "take mine-biomes/spring-base-a#2 sha256 785804f007c0c73b2738da9aac30385b6c1af5da8402d89ac4c107eca0ee9f79",
+      "width": 128,
+      "height": 128,
+      "seed": 200420,
+      "no_background": true,
+      "description": "Recolour this essence spring for badlands land; only the rock and the grass on top change. Rock: red-orange layered sandstone #c8643a, stripes #e08a50, shadow #8a3a22. Grass: bare red rock, a few dry twigs. Keep the violet pool and violet crystals as they are. Same shapes, outline, pixel style, transparent background. Must not include: text, face, ground plate."
+    },
+    "at": "2026-11-29T22:40:06.489Z",
+    "usageUsd": 0.008009374300638835,
+    "candidates": [
+      {
+        "file": "spring-badlands-a-0.png",
+        "sha256": "c9808c4a19811ae87b767eb5262e3ecc659227b46be52eada1adc9304a906608",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "file": "spring-badlands-a-1.png",
+        "sha256": "c9808c4a19811ae87b767eb5262e3ecc659227b46be52eada1adc9304a906608",
+        "width": 128,
+        "height": 128
+      }
+    ]
+  },
+  "gold-wasteland-a": {
+    "id": "gold-wasteland-a",
+    "status": "DONE",
+    "endpoint": "edit-image-pixen",
+    "jobId": "ebce0586-798e-42b5-8c2b-3943eaf4429a",
+    "submittedAt": "2026-11-29T22:39:47.788Z",
+    "request": {
+      "endpoint": "edit-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "Recolour this gold mine for wasteland land; only the rock and the grass on top change. Rock: scorched dark charcoal #4e4a52, shadow #2e2a32. Grass: grey ash #9a969c with a few burnt black twigs. Keep the timber entrance, rails, gold cart and gold veins as they are. Same shapes, outline, pixel style, transparent background."
+        }
+      ],
+      "image": "take mine-biomes/gold-base-a#2 sha256 9c552cab02f6860f8c6bc29170227a3b769b4c52dea8b9996e22e1ad0d09a562",
+      "width": 128,
+      "height": 128,
+      "seed": 200403,
+      "no_background": true,
+      "description": "Recolour this gold mine for wasteland land; only the rock and the grass on top change. Rock: scorched dark charcoal #4e4a52, shadow #2e2a32. Grass: grey ash #9a969c with a few burnt black twigs. Keep the timber entrance, rails, gold cart and gold veins as they are. Same shapes, outline, pixel style, transparent background. Must not include: text, face, ground plate."
+    },
+    "at": "2026-11-29T22:40:39.978Z",
+    "usageUsd": 0.01021908982594808,
+    "candidates": [
+      {
+        "file": "gold-wasteland-a-0.png",
+        "sha256": "acc1fc2340674438187585bf525eb504732ced6dc6d19e4b37e9f724c9f0b8d8",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "file": "gold-wasteland-a-1.png",
+        "sha256": "acc1fc2340674438187585bf525eb504732ced6dc6d19e4b37e9f724c9f0b8d8",
+        "width": 128,
+        "height": 128
+      }
+    ]
+  },
+  "spring-volcanic-b": {
+    "id": "spring-volcanic-b",
+    "status": "DONE",
+    "endpoint": "edit-image-pixen",
+    "jobId": "8221b8a2-e32c-4b00-adb2-8e8c9c8f219c",
+    "submittedAt": "2026-11-29T22:39:51.442Z",
+    "request": {
+      "endpoint": "edit-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "Recolour this essence spring for volcanic land; only the rock and the grass on top change. Rock: black-brown basalt #4a3a36, lit #6a5450, shadow #2a201e. Grass: dark cinders #5a4640 with a few small glowing orange embers #f07a2a. Keep the violet pool and violet crystals as they are. Same shapes, outline, pixel style, transparent background."
+        }
+      ],
+      "image": "take mine-biomes/spring-base-a#2 sha256 785804f007c0c73b2738da9aac30385b6c1af5da8402d89ac4c107eca0ee9f79",
+      "width": 128,
+      "height": 128,
+      "seed": 200504,
+      "no_background": true,
+      "description": "Recolour this essence spring for volcanic land; only the rock and the grass on top change. Rock: black-brown basalt #4a3a36, lit #6a5450, shadow #2a201e. Grass: dark cinders #5a4640 with a few small glowing orange embers #f07a2a. Keep the violet pool and violet crystals as they are. Same shapes, outline, pixel style, transparent background. Must not include: text, face, ground plate."
+    },
+    "at": "2026-11-29T22:40:17.677Z",
+    "usageUsd": 0.007379608975516426,
+    "candidates": [
+      {
+        "file": "spring-volcanic-b-0.png",
+        "sha256": "b0c5fa87dd2a700e80a55c5536647c7a8f7811efda6cfe8dd55443f5f6ce45ae",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "file": "spring-volcanic-b-1.png",
+        "sha256": "b0c5fa87dd2a700e80a55c5536647c7a8f7811efda6cfe8dd55443f5f6ce45ae",
+        "width": 128,
+        "height": 128
+      }
+    ]
+  },
+  "ore-wasteland-a": {
+    "id": "ore-wasteland-a",
+    "status": "DONE",
+    "endpoint": "edit-image-pixen",
+    "jobId": "aff450ed-e4c3-485f-bd7a-dcf6bad41fae",
+    "submittedAt": "2026-11-29T22:40:01.779Z",
+    "request": {
+      "endpoint": "edit-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "Recolour this ore pit for wasteland land; only the rock and the grass on top change. Rock: scorched dark charcoal #4e4a52, shadow #2e2a32. Grass: grey ash #9a969c with a few burnt black twigs. Keep the wooden winch, dark pit, ore heap and pickaxe as they are. Same shapes, outline, pixel style, transparent background."
+        }
+      ],
+      "image": "take mine-biomes/ore-base-a#2 sha256 1d3d350cddadf6b6d4fde680da5d1bb2dc5dd279b8b43a8b1bca26a67140c7b5",
+      "width": 128,
+      "height": 128,
+      "seed": 200412,
+      "no_background": true,
+      "description": "Recolour this ore pit for wasteland land; only the rock and the grass on top change. Rock: scorched dark charcoal #4e4a52, shadow #2e2a32. Grass: grey ash #9a969c with a few burnt black twigs. Keep the wooden winch, dark pit, ore heap and pickaxe as they are. Same shapes, outline, pixel style, transparent background. Must not include: text, face, ground plate."
+    },
+    "at": "2026-11-29T22:40:35.096Z",
+    "usageUsd": 0.008009345875846015,
+    "candidates": [
+      {
+        "file": "ore-wasteland-a-0.png",
+        "sha256": "775fbb02e47ab1848f374a3717596b54489057d96fc57cf828bfa3d7239f237b",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "file": "ore-wasteland-a-1.png",
+        "sha256": "775fbb02e47ab1848f374a3717596b54489057d96fc57cf828bfa3d7239f237b",
+        "width": 128,
+        "height": 128
+      }
+    ]
+  },
+  "spring-snow-a": {
+    "id": "spring-snow-a",
+    "status": "DONE",
+    "endpoint": "edit-image-pixen",
+    "jobId": "26e79b94-a0ba-44c8-bc11-c091898cce73",
+    "submittedAt": "2026-11-29T22:40:06.580Z",
+    "request": {
+      "endpoint": "edit-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "Recolour this essence spring for snow land; only the rock and the grass on top change. Rock: cold blue-grey #7a8494, shadow #4e5664. Grass: a thick white snow cap #f4f8fc, pale blue shadow #b8c8dc. Keep the violet pool and violet crystals as they are. Same shapes, outline, pixel style, transparent background."
+        }
+      ],
+      "image": "take mine-biomes/spring-base-a#2 sha256 785804f007c0c73b2738da9aac30385b6c1af5da8402d89ac4c107eca0ee9f79",
+      "width": 128,
+      "height": 128,
+      "seed": 200423,
+      "no_background": true,
+      "description": "Recolour this essence spring for snow land; only the rock and the grass on top change. Rock: cold blue-grey #7a8494, shadow #4e5664. Grass: a thick white snow cap #f4f8fc, pale blue shadow #b8c8dc. Keep the violet pool and violet crystals as they are. Same shapes, outline, pixel style, transparent background. Must not include: text, face, ground plate."
+    },
+    "at": "2026-11-29T22:41:19.813Z",
+    "usageUsd": 0.012733827431996664,
+    "candidates": [
+      {
+        "file": "spring-snow-a-0.png",
+        "sha256": "1cfc31aa41de703fe7461d664954dcb7f26a50d01197e9fcd2894cad0764f1e7",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "file": "spring-snow-a-1.png",
+        "sha256": "1cfc31aa41de703fe7461d664954dcb7f26a50d01197e9fcd2894cad0764f1e7",
+        "width": 128,
+        "height": 128
+      }
+    ]
+  },
+  "spring-frosting-b": {
+    "id": "spring-frosting-b",
+    "status": "DONE",
+    "endpoint": "edit-image-pixen",
+    "jobId": "bdefd047-5a23-4171-992e-67642c55e56a",
+    "submittedAt": "2026-11-29T22:40:17.754Z",
+    "request": {
+      "endpoint": "edit-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "Recolour this essence spring for frosting land; only the rock and the grass on top change. Rock: milk chocolate #8a5236, lit #b0714a, shadow #4f2a1d. Grass: thick pure white royal icing #fffaf4, shadow #e6d8d2, dripping in round drops. Keep the violet pool and violet crystals as they are. Same shapes, outline, pixel style, transparent background."
+        }
+      ],
+      "image": "take mine-biomes/spring-base-a#2 sha256 785804f007c0c73b2738da9aac30385b6c1af5da8402d89ac4c107eca0ee9f79",
+      "width": 128,
+      "height": 128,
+      "seed": 200505,
+      "no_background": true,
+      "description": "Recolour this essence spring for frosting land; only the rock and the grass on top change. Rock: milk chocolate #8a5236, lit #b0714a, shadow #4f2a1d. Grass: thick pure white royal icing #fffaf4, shadow #e6d8d2, dripping in round drops. Keep the violet pool and violet crystals as they are. Same shapes, outline, pixel style, transparent background. Must not include: text, face, ground plate."
+    },
+    "at": "2026-11-29T22:40:38.400Z",
+    "usageUsd": 0.006986379994286432,
+    "candidates": [
+      {
+        "file": "spring-frosting-b-0.png",
+        "sha256": "cd9410f9f31d9c26d23a930a16789b3d09535a205bb83ba06724c302a4b77880",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "file": "spring-frosting-b-1.png",
+        "sha256": "cd9410f9f31d9c26d23a930a16789b3d09535a205bb83ba06724c302a4b77880",
+        "width": 128,
+        "height": 128
+      }
+    ]
+  },
+  "ore-sand-a": {
+    "id": "ore-sand-a",
+    "status": "DONE",
+    "endpoint": "edit-image-pixen",
+    "jobId": "832be968-5328-4523-a89c-0ea9ab51f8ac",
+    "submittedAt": "2026-11-29T22:40:35.184Z",
+    "request": {
+      "endpoint": "edit-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "Recolour this ore pit for sand land; only the rock and the grass on top change. Rock: pale desert sandstone #e0c48a, bands #c4a06a, shadow #9a7a4a. Grass: smooth sand #ead29a, no plants. Keep the wooden winch, dark pit, ore heap and pickaxe as they are. Same shapes, outline, pixel style, transparent background."
+        }
+      ],
+      "image": "take mine-biomes/ore-base-a#2 sha256 1d3d350cddadf6b6d4fde680da5d1bb2dc5dd279b8b43a8b1bca26a67140c7b5",
+      "width": 128,
+      "height": 128,
+      "seed": 200415,
+      "no_background": true,
+      "description": "Recolour this ore pit for sand land; only the rock and the grass on top change. Rock: pale desert sandstone #e0c48a, bands #c4a06a, shadow #9a7a4a. Grass: smooth sand #ead29a, no plants. Keep the wooden winch, dark pit, ore heap and pickaxe as they are. Same shapes, outline, pixel style, transparent background. Must not include: text, face, ground plate."
+    },
+    "at": "2026-11-29T22:41:06.188Z",
+    "usageUsd": 0.007808492263158162,
+    "candidates": [
+      {
+        "file": "ore-sand-a-0.png",
+        "sha256": "dd9ba01cf4dc057c52dc338f19ea71983c6ac653b8362d8192998104138526e5",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "file": "ore-sand-a-1.png",
+        "sha256": "dd9ba01cf4dc057c52dc338f19ea71983c6ac653b8362d8192998104138526e5",
+        "width": 128,
+        "height": 128
+      }
+    ]
+  },
+  "gold-sand-a": {
+    "id": "gold-sand-a",
+    "status": "DONE",
+    "endpoint": "edit-image-pixen",
+    "jobId": "d0001bf1-eb66-460f-a887-aa539774dc3d",
+    "submittedAt": "2026-11-29T22:40:40.073Z",
+    "request": {
+      "endpoint": "edit-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "Recolour this gold mine for sand land; only the rock and the grass on top change. Rock: pale desert sandstone #e0c48a, bands #c4a06a, shadow #9a7a4a. Grass: smooth sand #ead29a, no plants. Keep the timber entrance, rails, gold cart and gold veins as they are. Same shapes, outline, pixel style, transparent background."
+        }
+      ],
+      "image": "take mine-biomes/gold-base-a#2 sha256 9c552cab02f6860f8c6bc29170227a3b769b4c52dea8b9996e22e1ad0d09a562",
+      "width": 128,
+      "height": 128,
+      "seed": 200406,
+      "no_background": true,
+      "description": "Recolour this gold mine for sand land; only the rock and the grass on top change. Rock: pale desert sandstone #e0c48a, bands #c4a06a, shadow #9a7a4a. Grass: smooth sand #ead29a, no plants. Keep the timber entrance, rails, gold cart and gold veins as they are. Same shapes, outline, pixel style, transparent background. Must not include: text, face, ground plate."
+    },
+    "at": "2026-11-29T22:41:17.970Z",
+    "usageUsd": 0.00873026368353102,
+    "candidates": [
+      {
+        "file": "gold-sand-a-0.png",
+        "sha256": "6d35d2c2dfacff5fd281e3af7b9b9d014ca39044fdb7b381efd8069b96bb6716",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "file": "gold-sand-a-1.png",
+        "sha256": "6d35d2c2dfacff5fd281e3af7b9b9d014ca39044fdb7b381efd8069b96bb6716",
+        "width": 128,
+        "height": 128
+      }
+    ]
+  },
+  "ore-swamp-a": {
+    "id": "ore-swamp-a",
+    "status": "DONE",
+    "endpoint": "edit-image-pixen",
+    "jobId": "ad8eb3b9-4608-43e6-a2d0-c8198a6aa8c4",
+    "submittedAt": "2026-11-29T22:41:06.273Z",
+    "request": {
+      "endpoint": "edit-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "Recolour this ore pit for swamp land; only the rock and the grass on top change. Rock: dark wet mossy rock #5a6050, shadow #3a4034. Grass: thick dark swamp moss #4e7a2e, shadow #2e4e1e, drooping strands. Keep the wooden winch, dark pit, ore heap and pickaxe as they are. Same shapes, outline, pixel style, transparent background."
+        }
+      ],
+      "image": "take mine-biomes/ore-base-a#2 sha256 1d3d350cddadf6b6d4fde680da5d1bb2dc5dd279b8b43a8b1bca26a67140c7b5",
+      "width": 128,
+      "height": 128,
+      "seed": 200417,
+      "no_background": true,
+      "description": "Recolour this ore pit for swamp land; only the rock and the grass on top change. Rock: dark wet mossy rock #5a6050, shadow #3a4034. Grass: thick dark swamp moss #4e7a2e, shadow #2e4e1e, drooping strands. Keep the wooden winch, dark pit, ore heap and pickaxe as they are. Same shapes, outline, pixel style, transparent background. Must not include: text, face, ground plate."
+    },
+    "at": "2026-11-29T22:41:26.845Z",
+    "usageUsd": 0.006875296168857151,
+    "candidates": [
+      {
+        "file": "ore-swamp-a-0.png",
+        "sha256": "5e92b2a5cc02bb23f57c33dc613445d2fa5204134b5dfd9160758d0567d46013",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "file": "ore-swamp-a-1.png",
+        "sha256": "5e92b2a5cc02bb23f57c33dc613445d2fa5204134b5dfd9160758d0567d46013",
+        "width": 128,
+        "height": 128
+      }
+    ]
+  },
+  "gold-volcanic-b": {
+    "id": "gold-volcanic-b",
+    "status": "DONE",
+    "endpoint": "edit-image-pixen",
+    "jobId": "a3391b48-ee40-4d08-a5a1-3516377ad4c0",
+    "submittedAt": "2026-11-29T22:41:19.898Z",
+    "request": {
+      "endpoint": "edit-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "Recolour this gold mine for volcanic land; only the rock and the grass on top change. Rock: black-brown basalt #4a3a36, lit #6a5450, shadow #2a201e. Grass: dark cinders #5a4640 with a few small glowing orange embers #f07a2a. Keep the timber entrance, rails, gold cart and gold veins as they are. Same shapes, outline, pixel style, transparent background."
+        }
+      ],
+      "image": "take mine-biomes/gold-base-a#2 sha256 9c552cab02f6860f8c6bc29170227a3b769b4c52dea8b9996e22e1ad0d09a562",
+      "width": 128,
+      "height": 128,
+      "seed": 200500,
+      "no_background": true,
+      "description": "Recolour this gold mine for volcanic land; only the rock and the grass on top change. Rock: black-brown basalt #4a3a36, lit #6a5450, shadow #2a201e. Grass: dark cinders #5a4640 with a few small glowing orange embers #f07a2a. Keep the timber entrance, rails, gold cart and gold veins as they are. Same shapes, outline, pixel style, transparent background. Must not include: text, face, ground plate."
+    },
+    "at": "2026-11-29T22:41:46.161Z",
+    "usageUsd": 0.007307485924826728,
+    "candidates": [
+      {
+        "file": "gold-volcanic-b-0.png",
+        "sha256": "6e27c21fae64f37cd58cd5e9ae81f9066bdabe329b23b3c01b877df4a5a8e17b",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "file": "gold-volcanic-b-1.png",
+        "sha256": "6e27c21fae64f37cd58cd5e9ae81f9066bdabe329b23b3c01b877df4a5a8e17b",
+        "width": 128,
+        "height": 128
+      }
+    ]
+  },
+  "gold-sand-c": {
+    "id": "gold-sand-c",
+    "status": "DONE",
+    "endpoint": "edit-image-pixen",
+    "jobId": "3709cc9f-adc7-4248-8d2f-434a851074d3",
+    "submittedAt": "2026-11-29T22:42:46.785Z",
+    "request": {
+      "endpoint": "edit-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "Recolour this gold mine for desert land; only the grey rock and the grass on top change. Rock: pale desert sandstone #e0c48a with horizontal bands #c4a06a, shadow #9a7a4a. Grass: bare banded sandstone, no plants. Keep the timber entrance, rails, gold cart and yellow gold veins as they are. Nothing new under it. Same shapes, outline, pixel style, transparent background."
+        }
+      ],
+      "image": "take mine-biomes/gold-base-a#2 sha256 9c552cab02f6860f8c6bc29170227a3b769b4c52dea8b9996e22e1ad0d09a562",
+      "width": 128,
+      "height": 128,
+      "seed": 200601,
+      "no_background": true,
+      "description": "Recolour this gold mine for desert land; only the grey rock and the grass on top change. Rock: pale desert sandstone #e0c48a with horizontal bands #c4a06a, shadow #9a7a4a. Grass: bare banded sandstone, no plants. Keep the timber entrance, rails, gold cart and yellow gold veins as they are. Nothing new under it. Same shapes, outline, pixel style, transparent background. Must not include: text, letters, writing, sand patch, ground plate."
+    },
+    "at": "2026-11-29T22:43:07.942Z",
+    "usageUsd": 0.006865752617518107,
+    "candidates": [
+      {
+        "file": "gold-sand-c-0.png",
+        "sha256": "7e3b204e403f87f2d181cadeb0b9d200f707a521b53cbc19575788bff3697ce4",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "file": "gold-sand-c-1.png",
+        "sha256": "7e3b204e403f87f2d181cadeb0b9d200f707a521b53cbc19575788bff3697ce4",
+        "width": 128,
+        "height": 128
+      }
+    ]
+  },
+  "ore-frosting-c": {
+    "id": "ore-frosting-c",
+    "status": "DONE",
+    "endpoint": "edit-image-pixen",
+    "jobId": "74293dd5-f0b4-4523-bf47-3e1f118dceb5",
+    "submittedAt": "2026-11-29T22:42:48.298Z",
+    "request": {
+      "endpoint": "edit-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "Recolour this ore pit for chocolate land; only the grey rock and the grass on top change. Rock: milk chocolate #8a5236, lit #b0714a, shadow #4f2a1d. Grass: thick pure white royal icing #fffaf4, shadow #e6d8d2, dripping in round drops. The ore heap stays dark iron grey #4a4a56 with red chunks. Keep the wooden winch, dark pit and pickaxe as they are. Same shapes, outline, pixel style, transparent background."
+        }
+      ],
+      "image": "take mine-biomes/ore-base-a#2 sha256 1d3d350cddadf6b6d4fde680da5d1bb2dc5dd279b8b43a8b1bca26a67140c7b5",
+      "width": 128,
+      "height": 128,
+      "seed": 200603,
+      "no_background": true,
+      "description": "Recolour this ore pit for chocolate land; only the grey rock and the grass on top change. Rock: milk chocolate #8a5236, lit #b0714a, shadow #4f2a1d. Grass: thick pure white royal icing #fffaf4, shadow #e6d8d2, dripping in round drops. The ore heap stays dark iron grey #4a4a56 with red chunks. Keep the wooden winch, dark pit and pickaxe as they are. Same shapes, outline, pixel style, transparent background. Must not include: text, face, ground plate."
+    },
+    "at": "2026-11-29T22:43:08.913Z",
+    "usageUsd": 0.006995113452275594,
+    "candidates": [
+      {
+        "file": "ore-frosting-c-0.png",
+        "sha256": "e029a2094074f0771056dcbfc895ab1d600ee3815fbeaefc49d22e25a8e98e10",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "file": "ore-frosting-c-1.png",
+        "sha256": "e029a2094074f0771056dcbfc895ab1d600ee3815fbeaefc49d22e25a8e98e10",
+        "width": 128,
+        "height": 128
+      }
+    ]
+  },
+  "gold-volcanic-c": {
+    "id": "gold-volcanic-c",
+    "status": "DONE",
+    "endpoint": "edit-image-pixen",
+    "jobId": "23993fab-415d-47bf-8e11-1b390b48125e",
+    "submittedAt": "2026-11-29T22:43:08.071Z",
+    "request": {
+      "endpoint": "edit-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "Recolour this gold mine for volcanic land; only the grey rock and the grass on top change. Rock: dark brown basalt #5a463e, lit #806860, shadow #2e2420. Grass: dark grey cinders #4a403c, no plants. The gold veins stay bright lemon yellow #f2c230. Keep the timber entrance, rails and gold cart as they are. Same shapes, outline, pixel style, transparent background."
+        }
+      ],
+      "image": "take mine-biomes/gold-base-a#2 sha256 9c552cab02f6860f8c6bc29170227a3b769b4c52dea8b9996e22e1ad0d09a562",
+      "width": 128,
+      "height": 128,
+      "seed": 200602,
+      "no_background": true,
+      "description": "Recolour this gold mine for volcanic land; only the grey rock and the grass on top change. Rock: dark brown basalt #5a463e, lit #806860, shadow #2e2420. Grass: dark grey cinders #4a403c, no plants. The gold veins stay bright lemon yellow #f2c230. Keep the timber entrance, rails and gold cart as they are. Same shapes, outline, pixel style, transparent background. Must not include: text, lava, fire, orange, glow, ground plate."
+    },
+    "at": "2026-11-29T22:43:23.541Z",
+    "usageUsd": 0.006480221483442518,
+    "candidates": [
+      {
+        "file": "gold-volcanic-c-0.png",
+        "sha256": "c285d1bb45c2492030e5bed5dcf36bd5a4c464b3815192bda4d0928fa997cff0",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "file": "gold-volcanic-c-1.png",
+        "sha256": "c285d1bb45c2492030e5bed5dcf36bd5a4c464b3815192bda4d0928fa997cff0",
+        "width": 128,
+        "height": 128
+      }
+    ]
+  },
+  "spring-frosting-c": {
+    "id": "spring-frosting-c",
+    "status": "DONE",
+    "endpoint": "edit-image-pixen",
+    "jobId": "d3982851-0a2a-4a5b-9134-5cb8b1c863e8",
+    "submittedAt": "2026-11-29T22:43:08.999Z",
+    "request": {
+      "endpoint": "edit-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "Recolour this essence spring for chocolate land; only the grey rock and the grass on top change. Rock: milk chocolate #8a5236, lit #b0714a, shadow #4f2a1d. Grass: thick pure white royal icing #fffaf4, shadow #e6d8d2, dripping in round drops. Keep the violet pool clear and the violet crystals as they are. Same shapes, outline, pixel style, transparent background."
+        }
+      ],
+      "image": "take mine-biomes/spring-base-a#2 sha256 785804f007c0c73b2738da9aac30385b6c1af5da8402d89ac4c107eca0ee9f79",
+      "width": 128,
+      "height": 128,
+      "seed": 200604,
+      "no_background": true,
+      "description": "Recolour this essence spring for chocolate land; only the grey rock and the grass on top change. Rock: milk chocolate #8a5236, lit #b0714a, shadow #4f2a1d. Grass: thick pure white royal icing #fffaf4, shadow #e6d8d2, dripping in round drops. Keep the violet pool clear and the violet crystals as they are. Same shapes, outline, pixel style, transparent background. Must not include: text, face, ground plate, ice, white blob in the water."
+    },
+    "at": "2026-11-29T22:43:35.335Z",
+    "usageUsd": 0.007316174772050646,
+    "candidates": [
+      {
+        "file": "spring-frosting-c-0.png",
+        "sha256": "73bc3b80d3baf6410c1617ecd51f2a82b162fcd0f35e0838268a3ead9bc4b90a",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "file": "spring-frosting-c-1.png",
+        "sha256": "73bc3b80d3baf6410c1617ecd51f2a82b162fcd0f35e0838268a3ead9bc4b90a",
+        "width": 128,
+        "height": 128
+      }
+    ]
+  },
+  "ore-volcanic-c": {
+    "id": "ore-volcanic-c",
+    "status": "DONE",
+    "endpoint": "edit-image-pixen",
+    "jobId": "d0d42d92-8b6c-49b8-86c2-3f55f89328df",
+    "submittedAt": "2026-11-29T22:43:09.596Z",
+    "request": {
+      "endpoint": "edit-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "Recolour this ore pit for volcanic land; only the grey rock and the grass on top change. Rock: dark brown basalt #5a463e, lit #806860, shadow #2e2420. Grass: dark grey cinders #4a403c, no plants. Keep the wooden winch, dark pit, ore heap and pickaxe as they are. Same shapes, outline, pixel style, transparent background."
+        }
+      ],
+      "image": "take mine-biomes/ore-base-a#2 sha256 1d3d350cddadf6b6d4fde680da5d1bb2dc5dd279b8b43a8b1bca26a67140c7b5",
+      "width": 128,
+      "height": 128,
+      "seed": 200605,
+      "no_background": true,
+      "description": "Recolour this ore pit for volcanic land; only the grey rock and the grass on top change. Rock: dark brown basalt #5a463e, lit #806860, shadow #2e2420. Grass: dark grey cinders #4a403c, no plants. Keep the wooden winch, dark pit, ore heap and pickaxe as they are. Same shapes, outline, pixel style, transparent background. Must not include: text, lava, fire, glow, ground plate."
+    },
+    "at": "2026-11-29T22:43:30.162Z",
+    "usageUsd": 0.006717157814237807,
+    "candidates": [
+      {
+        "file": "ore-volcanic-c-0.png",
+        "sha256": "9266ae27b3d2f8abcb14c800b7a8b76f209ab08a035d9d6a8f5eeda7e037004a",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "file": "ore-volcanic-c-1.png",
+        "sha256": "9266ae27b3d2f8abcb14c800b7a8b76f209ab08a035d9d6a8f5eeda7e037004a",
+        "width": 128,
+        "height": 128
+      }
+    ]
+  },
+  "spring-volcanic-c": {
+    "id": "spring-volcanic-c",
+    "status": "DONE",
+    "endpoint": "edit-image-pixen",
+    "jobId": "d4f90778-cf2f-4bab-b60b-c8456638f2e4",
+    "submittedAt": "2026-11-29T22:43:30.308Z",
+    "request": {
+      "endpoint": "edit-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "Recolour this essence spring for volcanic land; only the grey rock and the grass on top change. Rock: dark brown basalt #5a463e, lit #806860, shadow #2e2420. Grass: dark grey cinders #4a403c, no plants. Keep the violet pool and violet crystals as they are. Same shapes, outline, pixel style, transparent background."
+        }
+      ],
+      "image": "take mine-biomes/spring-base-a#2 sha256 785804f007c0c73b2738da9aac30385b6c1af5da8402d89ac4c107eca0ee9f79",
+      "width": 128,
+      "height": 128,
+      "seed": 200606,
+      "no_background": true,
+      "description": "Recolour this essence spring for volcanic land; only the grey rock and the grass on top change. Rock: dark brown basalt #5a463e, lit #806860, shadow #2e2420. Grass: dark grey cinders #4a403c, no plants. Keep the violet pool and violet crystals as they are. Same shapes, outline, pixel style, transparent background. Must not include: text, lava, fire, glow, purple rock, ground plate."
+    },
+    "at": "2026-11-29T22:44:02.223Z",
+    "usageUsd": 0.008293367703755697,
+    "candidates": [
+      {
+        "file": "spring-volcanic-c-0.png",
+        "sha256": "4a8b335f0639645888d29d6c5067b2e2d74db4ab49c61af3c2594be6c41df63a",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "file": "spring-volcanic-c-1.png",
+        "sha256": "4a8b335f0639645888d29d6c5067b2e2d74db4ab49c61af3c2594be6c41df63a",
+        "width": 128,
+        "height": 128
+      }
+    ]
+  },
+  "gold-sand-d": {
+    "id": "gold-sand-d",
+    "status": "DONE",
+    "endpoint": "edit-image-pixen",
+    "jobId": "1e721970-9e0f-4602-bc93-913f025cd434",
+    "submittedAt": "2026-11-29T22:43:59.202Z",
+    "request": {
+      "endpoint": "edit-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "Recolour this gold mine for desert land; only the grey rock and the grass on top change. Rock: pale cream desert sandstone #ead6a0 with horizontal bands #c9a86c, shadow #a07e50. Grass: bare sandstone, no plants. The gold veins in the rock stay bright lemon yellow #f2c230. Keep the timber entrance, rails and gold cart as they are. Same shapes, outline, pixel style, transparent background."
+        }
+      ],
+      "image": "take mine-biomes/gold-base-a#2 sha256 9c552cab02f6860f8c6bc29170227a3b769b4c52dea8b9996e22e1ad0d09a562",
+      "width": 128,
+      "height": 128,
+      "seed": 200607,
+      "no_background": true,
+      "description": "Recolour this gold mine for desert land; only the grey rock and the grass on top change. Rock: pale cream desert sandstone #ead6a0 with horizontal bands #c9a86c, shadow #a07e50. Grass: bare sandstone, no plants. The gold veins in the rock stay bright lemon yellow #f2c230. Keep the timber entrance, rails and gold cart as they are. Same shapes, outline, pixel style, transparent background. Must not include: text, letters, sand patch, ground plate."
+    },
+    "at": "2026-11-29T22:44:25.162Z",
+    "usageUsd": 0.007358806689580282,
+    "candidates": [
+      {
+        "file": "gold-sand-d-0.png",
+        "sha256": "2f036e6bcaa98bd3bbde057253f48ee81cf3357ce189a8e46305ebc84a750a7b",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "file": "gold-sand-d-1.png",
+        "sha256": "2f036e6bcaa98bd3bbde057253f48ee81cf3357ce189a8e46305ebc84a750a7b",
+        "width": 128,
+        "height": 128
+      }
+    ]
+  }
+}

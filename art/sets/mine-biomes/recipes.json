@@ -1,0 +1,1441 @@
+{
+  "set": "mine-biomes",
+  "bead": "border_marches-bzc.200",
+  "class": "map-objects",
+  "exploration": false,
+  "_doc": "The gold mine, ore pit and essence spring, one look per land biome (bead bzc.200, docs/art/classes/map-objects.md#mines). One base composition per type (generate-image-v2 at native size, the chunky roadside inn map-objects/inn-a#0 as style image, its rock and grass the grass biome's), then each other biome as an edit-image-pixen restyle of that base take, which keeps every shape and moves only the rock, soil and plants to the biome's mountains. Recipes are never edited after generation: add a new id (new seed) instead.",
+  "shared": {
+    "styleInn": {
+      "file": "art/masters/map-objects/inn-a-0.png",
+      "usage": "copy only the thick black outline, the pixel size, the chunky rounded shapes, the flat shading with one shadow tone and the slightly-from-above front viewing angle; not the subject, not the colours and not the layout"
+    },
+    "styleOpts": {
+      "color_palette": false,
+      "outline": true,
+      "detail": true,
+      "shading": true
+    }
+  },
+  "defaults": {
+    "endpoint": "generate-image-v2",
+    "fragments": [
+      "style",
+      "light-south-west",
+      "class-map-object"
+    ],
+    "noBackground": true,
+    "styleImage": "@styleInn",
+    "styleOptions": "@styleOpts"
+  },
+  "recipes": [
+    {
+      "id": "gold-base-a",
+      "concept": "GOLD MINE base (grass biome): timbered adit in a rock outcrop, cart of gold",
+      "width": 128,
+      "height": 128,
+      "seed": 200101,
+      "subject": "Subject: a gold mine cut into a rock outcrop: a big chunky rounded outcrop of grey rock #8e8a84, shadow #5e5a56, a green grass cap #5fa83a on top, bright gold veins #f2c230 in the rock; a timbered mine entrance of thick brown beams #8a5a2c, a square frame round a dark tunnel, in its front right, a lantern on the lintel; rails run out to a wooden mine cart heaped with lemon-yellow gold nuggets #f2c230 at the front. Nearly the full image wide and most of its height, front facing the viewer.",
+      "negative": "person, shed, sacks, snow, smoke, ground, mountain range"
+    },
+    {
+      "id": "ore-base-a",
+      "concept": "ORE PIT base (grass biome): open pit in a rocky mound, ore heap and pick, winch frame",
+      "width": 128,
+      "height": 128,
+      "seed": 200201,
+      "subject": "Subject: an open-pit ore mine: a low wide mound of grey rock #8e8a84, shadow #5e5a56, green grass tufts #5fa83a on its rim, a big open pit in its middle with stepped rock terraces down to a dark bottom; a tall wooden A-frame winch #8a5a2c with a rope wheel over the pit; at the front left a big heap of dark iron ore #4a4a56 with rusty red #b0583a chunks and a pickaxe stuck in it. Nearly the full image wide and most of its height, front facing the viewer.",
+      "negative": "person, tunnel, mine cart, water, snow, smoke, ground, mountain range"
+    },
+    {
+      "id": "spring-base-a",
+      "concept": "ESSENCE SPRING base (grass biome): crystal-ringed pool before a rock outcrop",
+      "width": 128,
+      "height": 128,
+      "seed": 200301,
+      "subject": "Subject: a magical essence spring: a wide round pool of bright violet water #8a5ad0, shadow #5e3a9a, ringed all round by tall pointed violet crystals #a77ae8, the tallest at the back left; behind the pool a chunky rounded outcrop of grey rock #8e8a84, shadow #5e5a56, with a green grass cap #5fa83a; flat stone steps down to the water at the front right. Nearly the full image wide and most of its height, front facing the viewer.",
+      "negative": "person, glow halo, sparkles, waterfall, cave, snow, ground, mountain range"
+    },
+    {
+      "id": "gold-jungle-a",
+      "concept": "GOLD MINE jungle (edit of gold-base-a#2)",
+      "endpoint": "edit-image-pixen",
+      "fragments": [],
+      "styleImage": null,
+      "width": 128,
+      "height": 128,
+      "seed": 200400,
+      "edit": {
+        "take": "gold-base-a#2"
+      },
+      "subject": "Recolour this gold mine for jungle land; only the rock and the grass on top change. Rock: pale cream limestone #d2c9a8, shadow #9a9076. Grass: lush jungle moss and leaves #3f8f3a, shadow #24602a, a few hanging vines. Keep the timber entrance, rails, gold cart and gold veins as they are. Same shapes, outline, pixel style, transparent background.",
+      "negative": "text, face, ground plate"
+    },
+    {
+      "id": "gold-steppe-a",
+      "concept": "GOLD MINE steppe (edit of gold-base-a#2)",
+      "endpoint": "edit-image-pixen",
+      "fragments": [],
+      "styleImage": null,
+      "width": 128,
+      "height": 128,
+      "seed": 200401,
+      "edit": {
+        "take": "gold-base-a#2"
+      },
+      "subject": "Recolour this gold mine for steppe land; only the rock and the grass on top change. Rock: warm tan-brown #b08a5a, shadow #7a5a36. Grass: dry straw-yellow steppe grass #c8b45a, shadow #8e7c34. Keep the timber entrance, rails, gold cart and gold veins as they are. Same shapes, outline, pixel style, transparent background.",
+      "negative": "text, face, ground plate"
+    },
+    {
+      "id": "gold-badlands-a",
+      "concept": "GOLD MINE badlands (edit of gold-base-a#2)",
+      "endpoint": "edit-image-pixen",
+      "fragments": [],
+      "styleImage": null,
+      "width": 128,
+      "height": 128,
+      "seed": 200402,
+      "edit": {
+        "take": "gold-base-a#2"
+      },
+      "subject": "Recolour this gold mine for badlands land; only the rock and the grass on top change. Rock: red-orange layered sandstone #c8643a, stripes #e08a50, shadow #8a3a22. Grass: bare red rock, a few dry twigs. Keep the timber entrance, rails, gold cart and gold veins as they are. Same shapes, outline, pixel style, transparent background.",
+      "negative": "text, face, ground plate"
+    },
+    {
+      "id": "gold-wasteland-a",
+      "concept": "GOLD MINE wasteland (edit of gold-base-a#2)",
+      "endpoint": "edit-image-pixen",
+      "fragments": [],
+      "styleImage": null,
+      "width": 128,
+      "height": 128,
+      "seed": 200403,
+      "edit": {
+        "take": "gold-base-a#2"
+      },
+      "subject": "Recolour this gold mine for wasteland land; only the rock and the grass on top change. Rock: scorched dark charcoal #4e4a52, shadow #2e2a32. Grass: grey ash #9a969c with a few burnt black twigs. Keep the timber entrance, rails, gold cart and gold veins as they are. Same shapes, outline, pixel style, transparent background.",
+      "negative": "text, face, ground plate"
+    },
+    {
+      "id": "gold-volcanic-a",
+      "concept": "GOLD MINE volcanic (edit of gold-base-a#2)",
+      "endpoint": "edit-image-pixen",
+      "fragments": [],
+      "styleImage": null,
+      "width": 128,
+      "height": 128,
+      "seed": 200404,
+      "edit": {
+        "take": "gold-base-a#2"
+      },
+      "subject": "Recolour this gold mine for volcanic land; only the rock and the grass on top change. Rock: black-brown basalt #4a3a36, shadow #2a201e, thin glowing orange lava cracks #f07a2a. Grass: dark cinders, no plants. Keep the timber entrance, rails, gold cart and gold veins as they are. Same shapes, outline, pixel style, transparent background.",
+      "negative": "text, face, ground plate"
+    },
+    {
+      "id": "gold-snow-a",
+      "concept": "GOLD MINE snow (edit of gold-base-a#2)",
+      "endpoint": "edit-image-pixen",
+      "fragments": [],
+      "styleImage": null,
+      "width": 128,
+      "height": 128,
+      "seed": 200405,
+      "edit": {
+        "take": "gold-base-a#2"
+      },
+      "subject": "Recolour this gold mine for snow land; only the rock and the grass on top change. Rock: cold blue-grey #7a8494, shadow #4e5664. Grass: a thick white snow cap #f4f8fc, pale blue shadow #b8c8dc. Keep the timber entrance, rails, gold cart and gold veins as they are. Same shapes, outline, pixel style, transparent background.",
+      "negative": "text, face, ground plate"
+    },
+    {
+      "id": "gold-sand-a",
+      "concept": "GOLD MINE sand (edit of gold-base-a#2)",
+      "endpoint": "edit-image-pixen",
+      "fragments": [],
+      "styleImage": null,
+      "width": 128,
+      "height": 128,
+      "seed": 200406,
+      "edit": {
+        "take": "gold-base-a#2"
+      },
+      "subject": "Recolour this gold mine for sand land; only the rock and the grass on top change. Rock: pale desert sandstone #e0c48a, bands #c4a06a, shadow #9a7a4a. Grass: smooth sand #ead29a, no plants. Keep the timber entrance, rails, gold cart and gold veins as they are. Same shapes, outline, pixel style, transparent background.",
+      "negative": "text, face, ground plate"
+    },
+    {
+      "id": "gold-frosting-a",
+      "concept": "GOLD MINE frosting (edit of gold-base-a#2)",
+      "endpoint": "edit-image-pixen",
+      "fragments": [],
+      "styleImage": null,
+      "width": 128,
+      "height": 128,
+      "seed": 200407,
+      "edit": {
+        "take": "gold-base-a#2"
+      },
+      "subject": "Recolour this gold mine for frosting land; only the rock and the grass on top change. Rock: milk chocolate #8a5236, lit #b0714a, shadow #4f2a1d. Grass: thick cream icing #fff3e4 dripping in round drops. Keep the timber entrance, rails, gold cart and gold veins as they are. Same shapes, outline, pixel style, transparent background.",
+      "negative": "text, face, ground plate"
+    },
+    {
+      "id": "gold-swamp-a",
+      "concept": "GOLD MINE swamp (edit of gold-base-a#2)",
+      "endpoint": "edit-image-pixen",
+      "fragments": [],
+      "styleImage": null,
+      "width": 128,
+      "height": 128,
+      "seed": 200408,
+      "edit": {
+        "take": "gold-base-a#2"
+      },
+      "subject": "Recolour this gold mine for swamp land; only the rock and the grass on top change. Rock: dark wet mossy rock #5a6050, shadow #3a4034. Grass: thick dark swamp moss #4e7a2e, shadow #2e4e1e, drooping strands. Keep the timber entrance, rails, gold cart and gold veins as they are. Same shapes, outline, pixel style, transparent background.",
+      "negative": "text, face, ground plate"
+    },
+    {
+      "id": "ore-jungle-a",
+      "concept": "ORE PIT jungle (edit of ore-base-a#2)",
+      "endpoint": "edit-image-pixen",
+      "fragments": [],
+      "styleImage": null,
+      "width": 128,
+      "height": 128,
+      "seed": 200409,
+      "edit": {
+        "take": "ore-base-a#2"
+      },
+      "subject": "Recolour this ore pit for jungle land; only the rock and the grass on top change. Rock: pale cream limestone #d2c9a8, shadow #9a9076. Grass: lush jungle moss and leaves #3f8f3a, shadow #24602a, a few hanging vines. Keep the wooden winch, dark pit, ore heap and pickaxe as they are. Same shapes, outline, pixel style, transparent background.",
+      "negative": "text, face, ground plate"
+    },
+    {
+      "id": "ore-steppe-a",
+      "concept": "ORE PIT steppe (edit of ore-base-a#2)",
+      "endpoint": "edit-image-pixen",
+      "fragments": [],
+      "styleImage": null,
+      "width": 128,
+      "height": 128,
+      "seed": 200410,
+      "edit": {
+        "take": "ore-base-a#2"
+      },
+      "subject": "Recolour this ore pit for steppe land; only the rock and the grass on top change. Rock: warm tan-brown #b08a5a, shadow #7a5a36. Grass: dry straw-yellow steppe grass #c8b45a, shadow #8e7c34. Keep the wooden winch, dark pit, ore heap and pickaxe as they are. Same shapes, outline, pixel style, transparent background.",
+      "negative": "text, face, ground plate"
+    },
+    {
+      "id": "ore-badlands-a",
+      "concept": "ORE PIT badlands (edit of ore-base-a#2)",
+      "endpoint": "edit-image-pixen",
+      "fragments": [],
+      "styleImage": null,
+      "width": 128,
+      "height": 128,
+      "seed": 200411,
+      "edit": {
+        "take": "ore-base-a#2"
+      },
+      "subject": "Recolour this ore pit for badlands land; only the rock and the grass on top change. Rock: red-orange layered sandstone #c8643a, stripes #e08a50, shadow #8a3a22. Grass: bare red rock, a few dry twigs. Keep the wooden winch, dark pit, ore heap and pickaxe as they are. Same shapes, outline, pixel style, transparent background.",
+      "negative": "text, face, ground plate"
+    },
+    {
+      "id": "ore-wasteland-a",
+      "concept": "ORE PIT wasteland (edit of ore-base-a#2)",
+      "endpoint": "edit-image-pixen",
+      "fragments": [],
+      "styleImage": null,
+      "width": 128,
+      "height": 128,
+      "seed": 200412,
+      "edit": {
+        "take": "ore-base-a#2"
+      },
+      "subject": "Recolour this ore pit for wasteland land; only the rock and the grass on top change. Rock: scorched dark charcoal #4e4a52, shadow #2e2a32. Grass: grey ash #9a969c with a few burnt black twigs. Keep the wooden winch, dark pit, ore heap and pickaxe as they are. Same shapes, outline, pixel style, transparent background.",
+      "negative": "text, face, ground plate"
+    },
+    {
+      "id": "ore-snow-a",
+      "concept": "ORE PIT snow (edit of ore-base-a#2)",
+      "endpoint": "edit-image-pixen",
+      "fragments": [],
+      "styleImage": null,
+      "width": 128,
+      "height": 128,
+      "seed": 200414,
+      "edit": {
+        "take": "ore-base-a#2"
+      },
+      "subject": "Recolour this ore pit for snow land; only the rock and the grass on top change. Rock: cold blue-grey #7a8494, shadow #4e5664. Grass: a thick white snow cap #f4f8fc, pale blue shadow #b8c8dc. Keep the wooden winch, dark pit, ore heap and pickaxe as they are. Same shapes, outline, pixel style, transparent background.",
+      "negative": "text, face, ground plate"
+    },
+    {
+      "id": "ore-sand-a",
+      "concept": "ORE PIT sand (edit of ore-base-a#2)",
+      "endpoint": "edit-image-pixen",
+      "fragments": [],
+      "styleImage": null,
+      "width": 128,
+      "height": 128,
+      "seed": 200415,
+      "edit": {
+        "take": "ore-base-a#2"
+      },
+      "subject": "Recolour this ore pit for sand land; only the rock and the grass on top change. Rock: pale desert sandstone #e0c48a, bands #c4a06a, shadow #9a7a4a. Grass: smooth sand #ead29a, no plants. Keep the wooden winch, dark pit, ore heap and pickaxe as they are. Same shapes, outline, pixel style, transparent background.",
+      "negative": "text, face, ground plate"
+    },
+    {
+      "id": "ore-swamp-a",
+      "concept": "ORE PIT swamp (edit of ore-base-a#2)",
+      "endpoint": "edit-image-pixen",
+      "fragments": [],
+      "styleImage": null,
+      "width": 128,
+      "height": 128,
+      "seed": 200417,
+      "edit": {
+        "take": "ore-base-a#2"
+      },
+      "subject": "Recolour this ore pit for swamp land; only the rock and the grass on top change. Rock: dark wet mossy rock #5a6050, shadow #3a4034. Grass: thick dark swamp moss #4e7a2e, shadow #2e4e1e, drooping strands. Keep the wooden winch, dark pit, ore heap and pickaxe as they are. Same shapes, outline, pixel style, transparent background.",
+      "negative": "text, face, ground plate"
+    },
+    {
+      "id": "spring-jungle-a",
+      "concept": "ESSENCE SPRING jungle (edit of spring-base-a#2)",
+      "endpoint": "edit-image-pixen",
+      "fragments": [],
+      "styleImage": null,
+      "width": 128,
+      "height": 128,
+      "seed": 200418,
+      "edit": {
+        "take": "spring-base-a#2"
+      },
+      "subject": "Recolour this essence spring for jungle land; only the rock and the grass on top change. Rock: pale cream limestone #d2c9a8, shadow #9a9076. Grass: lush jungle moss and leaves #3f8f3a, shadow #24602a, a few hanging vines. Keep the violet pool and violet crystals as they are. Same shapes, outline, pixel style, transparent background.",
+      "negative": "text, face, ground plate"
+    },
+    {
+      "id": "spring-steppe-a",
+      "concept": "ESSENCE SPRING steppe (edit of spring-base-a#2)",
+      "endpoint": "edit-image-pixen",
+      "fragments": [],
+      "styleImage": null,
+      "width": 128,
+      "height": 128,
+      "seed": 200419,
+      "edit": {
+        "take": "spring-base-a#2"
+      },
+      "subject": "Recolour this essence spring for steppe land; only the rock and the grass on top change. Rock: warm tan-brown #b08a5a, shadow #7a5a36. Grass: dry straw-yellow steppe grass #c8b45a, shadow #8e7c34. Keep the violet pool and violet crystals as they are. Same shapes, outline, pixel style, transparent background.",
+      "negative": "text, face, ground plate"
+    },
+    {
+      "id": "spring-badlands-a",
+      "concept": "ESSENCE SPRING badlands (edit of spring-base-a#2)",
+      "endpoint": "edit-image-pixen",
+      "fragments": [],
+      "styleImage": null,
+      "width": 128,
+      "height": 128,
+      "seed": 200420,
+      "edit": {
+        "take": "spring-base-a#2"
+      },
+      "subject": "Recolour this essence spring for badlands land; only the rock and the grass on top change. Rock: red-orange layered sandstone #c8643a, stripes #e08a50, shadow #8a3a22. Grass: bare red rock, a few dry twigs. Keep the violet pool and violet crystals as they are. Same shapes, outline, pixel style, transparent background.",
+      "negative": "text, face, ground plate"
+    },
+    {
+      "id": "spring-wasteland-a",
+      "concept": "ESSENCE SPRING wasteland (edit of spring-base-a#2)",
+      "endpoint": "edit-image-pixen",
+      "fragments": [],
+      "styleImage": null,
+      "width": 128,
+      "height": 128,
+      "seed": 200421,
+      "edit": {
+        "take": "spring-base-a#2"
+      },
+      "subject": "Recolour this essence spring for wasteland land; only the rock and the grass on top change. Rock: scorched dark charcoal #4e4a52, shadow #2e2a32. Grass: grey ash #9a969c with a few burnt black twigs. Keep the violet pool and violet crystals as they are. Same shapes, outline, pixel style, transparent background.",
+      "negative": "text, face, ground plate"
+    },
+    {
+      "id": "spring-snow-a",
+      "concept": "ESSENCE SPRING snow (edit of spring-base-a#2)",
+      "endpoint": "edit-image-pixen",
+      "fragments": [],
+      "styleImage": null,
+      "width": 128,
+      "height": 128,
+      "seed": 200423,
+      "edit": {
+        "take": "spring-base-a#2"
+      },
+      "subject": "Recolour this essence spring for snow land; only the rock and the grass on top change. Rock: cold blue-grey #7a8494, shadow #4e5664. Grass: a thick white snow cap #f4f8fc, pale blue shadow #b8c8dc. Keep the violet pool and violet crystals as they are. Same shapes, outline, pixel style, transparent background.",
+      "negative": "text, face, ground plate"
+    },
+    {
+      "id": "spring-sand-a",
+      "concept": "ESSENCE SPRING sand (edit of spring-base-a#2)",
+      "endpoint": "edit-image-pixen",
+      "fragments": [],
+      "styleImage": null,
+      "width": 128,
+      "height": 128,
+      "seed": 200424,
+      "edit": {
+        "take": "spring-base-a#2"
+      },
+      "subject": "Recolour this essence spring for sand land; only the rock and the grass on top change. Rock: pale desert sandstone #e0c48a, bands #c4a06a, shadow #9a7a4a. Grass: smooth sand #ead29a, no plants. Keep the violet pool and violet crystals as they are. Same shapes, outline, pixel style, transparent background.",
+      "negative": "text, face, ground plate"
+    },
+    {
+      "id": "spring-swamp-a",
+      "concept": "ESSENCE SPRING swamp (edit of spring-base-a#2)",
+      "endpoint": "edit-image-pixen",
+      "fragments": [],
+      "styleImage": null,
+      "width": 128,
+      "height": 128,
+      "seed": 200426,
+      "edit": {
+        "take": "spring-base-a#2"
+      },
+      "subject": "Recolour this essence spring for swamp land; only the rock and the grass on top change. Rock: dark wet mossy rock #5a6050, shadow #3a4034. Grass: thick dark swamp moss #4e7a2e, shadow #2e4e1e, drooping strands. Keep the violet pool and violet crystals as they are. Same shapes, outline, pixel style, transparent background.",
+      "negative": "text, face, ground plate"
+    },
+    {
+      "id": "gold-volcanic-b",
+      "concept": "GOLD MINE volcanic (edit of gold-base-a#2)",
+      "endpoint": "edit-image-pixen",
+      "fragments": [],
+      "styleImage": null,
+      "width": 128,
+      "height": 128,
+      "seed": 200500,
+      "edit": {
+        "take": "gold-base-a#2"
+      },
+      "subject": "Recolour this gold mine for volcanic land; only the rock and the grass on top change. Rock: black-brown basalt #4a3a36, lit #6a5450, shadow #2a201e. Grass: dark cinders #5a4640 with a few small glowing orange embers #f07a2a. Keep the timber entrance, rails, gold cart and gold veins as they are. Same shapes, outline, pixel style, transparent background.",
+      "negative": "text, face, ground plate"
+    },
+    {
+      "id": "gold-frosting-b",
+      "concept": "GOLD MINE frosting (edit of gold-base-a#2)",
+      "endpoint": "edit-image-pixen",
+      "fragments": [],
+      "styleImage": null,
+      "width": 128,
+      "height": 128,
+      "seed": 200501,
+      "edit": {
+        "take": "gold-base-a#2"
+      },
+      "subject": "Recolour this gold mine for frosting land; only the rock and the grass on top change. Rock: milk chocolate #8a5236, lit #b0714a, shadow #4f2a1d. Grass: thick pure white royal icing #fffaf4, shadow #e6d8d2, dripping in round drops. Keep the timber entrance, rails, gold cart and gold veins as they are. Same shapes, outline, pixel style, transparent background.",
+      "negative": "text, face, ground plate"
+    },
+    {
+      "id": "ore-volcanic-b",
+      "concept": "ORE PIT volcanic (edit of ore-base-a#2)",
+      "endpoint": "edit-image-pixen",
+      "fragments": [],
+      "styleImage": null,
+      "width": 128,
+      "height": 128,
+      "seed": 200502,
+      "edit": {
+        "take": "ore-base-a#2"
+      },
+      "subject": "Recolour this ore pit for volcanic land; only the rock and the grass on top change. Rock: black-brown basalt #4a3a36, lit #6a5450, shadow #2a201e. Grass: dark cinders #5a4640 with a few small glowing orange embers #f07a2a. Keep the wooden winch, dark pit, ore heap and pickaxe as they are. Same shapes, outline, pixel style, transparent background.",
+      "negative": "text, face, ground plate"
+    },
+    {
+      "id": "ore-frosting-b",
+      "concept": "ORE PIT frosting (edit of ore-base-a#2)",
+      "endpoint": "edit-image-pixen",
+      "fragments": [],
+      "styleImage": null,
+      "width": 128,
+      "height": 128,
+      "seed": 200503,
+      "edit": {
+        "take": "ore-base-a#2"
+      },
+      "subject": "Recolour this ore pit for frosting land; only the rock and the grass on top change. Rock: milk chocolate #8a5236, lit #b0714a, shadow #4f2a1d. Grass: thick pure white royal icing #fffaf4, shadow #e6d8d2, dripping in round drops. Keep the wooden winch, dark pit, ore heap and pickaxe as they are. Same shapes, outline, pixel style, transparent background.",
+      "negative": "text, face, ground plate"
+    },
+    {
+      "id": "spring-volcanic-b",
+      "concept": "ESSENCE SPRING volcanic (edit of spring-base-a#2)",
+      "endpoint": "edit-image-pixen",
+      "fragments": [],
+      "styleImage": null,
+      "width": 128,
+      "height": 128,
+      "seed": 200504,
+      "edit": {
+        "take": "spring-base-a#2"
+      },
+      "subject": "Recolour this essence spring for volcanic land; only the rock and the grass on top change. Rock: black-brown basalt #4a3a36, lit #6a5450, shadow #2a201e. Grass: dark cinders #5a4640 with a few small glowing orange embers #f07a2a. Keep the violet pool and violet crystals as they are. Same shapes, outline, pixel style, transparent background.",
+      "negative": "text, face, ground plate"
+    },
+    {
+      "id": "spring-frosting-b",
+      "concept": "ESSENCE SPRING frosting (edit of spring-base-a#2)",
+      "endpoint": "edit-image-pixen",
+      "fragments": [],
+      "styleImage": null,
+      "width": 128,
+      "height": 128,
+      "seed": 200505,
+      "edit": {
+        "take": "spring-base-a#2"
+      },
+      "subject": "Recolour this essence spring for frosting land; only the rock and the grass on top change. Rock: milk chocolate #8a5236, lit #b0714a, shadow #4f2a1d. Grass: thick pure white royal icing #fffaf4, shadow #e6d8d2, dripping in round drops. Keep the violet pool and violet crystals as they are. Same shapes, outline, pixel style, transparent background.",
+      "negative": "text, face, ground plate"
+    },
+    {
+      "id": "gold-sand-c",
+      "concept": "GOLD MINE sand (edit of gold-base-a#2; re-roll: no sand plate, no glyphs)",
+      "endpoint": "edit-image-pixen",
+      "fragments": [],
+      "styleImage": null,
+      "width": 128,
+      "height": 128,
+      "seed": 200601,
+      "edit": {
+        "take": "gold-base-a#2"
+      },
+      "subject": "Recolour this gold mine for desert land; only the grey rock and the grass on top change. Rock: pale desert sandstone #e0c48a with horizontal bands #c4a06a, shadow #9a7a4a. Grass: bare banded sandstone, no plants. Keep the timber entrance, rails, gold cart and yellow gold veins as they are. Nothing new under it. Same shapes, outline, pixel style, transparent background.",
+      "negative": "text, letters, writing, sand patch, ground plate"
+    },
+    {
+      "id": "gold-volcanic-c",
+      "concept": "GOLD MINE volcanic (edit of gold-base-a#2; re-roll: keep gold veins, no lava)",
+      "endpoint": "edit-image-pixen",
+      "fragments": [],
+      "styleImage": null,
+      "width": 128,
+      "height": 128,
+      "seed": 200602,
+      "edit": {
+        "take": "gold-base-a#2"
+      },
+      "subject": "Recolour this gold mine for volcanic land; only the grey rock and the grass on top change. Rock: dark brown basalt #5a463e, lit #806860, shadow #2e2420. Grass: dark grey cinders #4a403c, no plants. The gold veins stay bright lemon yellow #f2c230. Keep the timber entrance, rails and gold cart as they are. Same shapes, outline, pixel style, transparent background.",
+      "negative": "text, lava, fire, orange, glow, ground plate"
+    },
+    {
+      "id": "ore-frosting-c",
+      "concept": "ORE PIT frosting (edit of ore-base-a#2; re-roll: keep the iron ore heap dark)",
+      "endpoint": "edit-image-pixen",
+      "fragments": [],
+      "styleImage": null,
+      "width": 128,
+      "height": 128,
+      "seed": 200603,
+      "edit": {
+        "take": "ore-base-a#2"
+      },
+      "subject": "Recolour this ore pit for chocolate land; only the grey rock and the grass on top change. Rock: milk chocolate #8a5236, lit #b0714a, shadow #4f2a1d. Grass: thick pure white royal icing #fffaf4, shadow #e6d8d2, dripping in round drops. The ore heap stays dark iron grey #4a4a56 with red chunks. Keep the wooden winch, dark pit and pickaxe as they are. Same shapes, outline, pixel style, transparent background.",
+      "negative": "text, face, ground plate"
+    },
+    {
+      "id": "spring-frosting-c",
+      "concept": "ESSENCE SPRING frosting (edit of spring-base-a#2; re-roll: no icing blob in the pool)",
+      "endpoint": "edit-image-pixen",
+      "fragments": [],
+      "styleImage": null,
+      "width": 128,
+      "height": 128,
+      "seed": 200604,
+      "edit": {
+        "take": "spring-base-a#2"
+      },
+      "subject": "Recolour this essence spring for chocolate land; only the grey rock and the grass on top change. Rock: milk chocolate #8a5236, lit #b0714a, shadow #4f2a1d. Grass: thick pure white royal icing #fffaf4, shadow #e6d8d2, dripping in round drops. Keep the violet pool clear and the violet crystals as they are. Same shapes, outline, pixel style, transparent background.",
+      "negative": "text, face, ground plate, ice, white blob in the water"
+    },
+    {
+      "id": "ore-volcanic-c",
+      "concept": "ORE PIT volcanic (edit of ore-base-a#2; brown basalt like the volcanic peaks, no lava)",
+      "endpoint": "edit-image-pixen",
+      "fragments": [],
+      "styleImage": null,
+      "width": 128,
+      "height": 128,
+      "seed": 200605,
+      "edit": {
+        "take": "ore-base-a#2"
+      },
+      "subject": "Recolour this ore pit for volcanic land; only the grey rock and the grass on top change. Rock: dark brown basalt #5a463e, lit #806860, shadow #2e2420. Grass: dark grey cinders #4a403c, no plants. Keep the wooden winch, dark pit, ore heap and pickaxe as they are. Same shapes, outline, pixel style, transparent background.",
+      "negative": "text, lava, fire, glow, ground plate"
+    },
+    {
+      "id": "spring-volcanic-c",
+      "concept": "ESSENCE SPRING volcanic (edit of spring-base-a#2; brown basalt like the volcanic peaks, no lava)",
+      "endpoint": "edit-image-pixen",
+      "fragments": [],
+      "styleImage": null,
+      "width": 128,
+      "height": 128,
+      "seed": 200606,
+      "edit": {
+        "take": "spring-base-a#2"
+      },
+      "subject": "Recolour this essence spring for volcanic land; only the grey rock and the grass on top change. Rock: dark brown basalt #5a463e, lit #806860, shadow #2e2420. Grass: dark grey cinders #4a403c, no plants. Keep the violet pool and violet crystals as they are. Same shapes, outline, pixel style, transparent background.",
+      "negative": "text, lava, fire, glow, purple rock, ground plate"
+    },
+    {
+      "id": "gold-sand-d",
+      "concept": "GOLD MINE sand (edit of gold-base-a#2; re-roll: keep the gold veins)",
+      "endpoint": "edit-image-pixen",
+      "fragments": [],
+      "styleImage": null,
+      "width": 128,
+      "height": 128,
+      "seed": 200607,
+      "edit": {
+        "take": "gold-base-a#2"
+      },
+      "subject": "Recolour this gold mine for desert land; only the grey rock and the grass on top change. Rock: pale cream desert sandstone #ead6a0 with horizontal bands #c9a86c, shadow #a07e50. Grass: bare sandstone, no plants. The gold veins in the rock stay bright lemon yellow #f2c230. Keep the timber entrance, rails and gold cart as they are. Same shapes, outline, pixel style, transparent background.",
+      "negative": "text, letters, sand patch, ground plate"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "public/assets/objects/map/gold-mine-grass.png",
+      "from": "gold-base-a#2",
+      "width": 108,
+      "height": 101,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 11,
+          "y": 10,
+          "width": 108,
+          "height": 101
+        }
+      ]
+    },
+    {
+      "path": "public/assets/objects/map/gold-mine-jungle.png",
+      "from": "gold-jungle-a#0",
+      "width": 108,
+      "height": 101,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 11,
+          "y": 10,
+          "width": 108,
+          "height": 101
+        }
+      ]
+    },
+    {
+      "path": "public/assets/objects/map/gold-mine-steppe.png",
+      "from": "gold-steppe-a#0",
+      "width": 108,
+      "height": 101,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 11,
+          "y": 10,
+          "width": 108,
+          "height": 101
+        }
+      ]
+    },
+    {
+      "path": "public/assets/objects/map/gold-mine-badlands.png",
+      "from": "gold-badlands-a#0",
+      "width": 108,
+      "height": 100,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 11,
+          "y": 11,
+          "width": 108,
+          "height": 100
+        }
+      ]
+    },
+    {
+      "path": "public/assets/objects/map/gold-mine-wasteland.png",
+      "from": "gold-wasteland-a#0",
+      "width": 108,
+      "height": 104,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 11,
+          "y": 8,
+          "width": 108,
+          "height": 104
+        }
+      ]
+    },
+    {
+      "path": "public/assets/objects/map/gold-mine-volcanic.png",
+      "from": "gold-volcanic-c#0",
+      "width": 108,
+      "height": 99,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 11,
+          "y": 12,
+          "width": 108,
+          "height": 99
+        }
+      ]
+    },
+    {
+      "path": "public/assets/objects/map/gold-mine-snow.png",
+      "from": "gold-snow-a#0",
+      "width": 108,
+      "height": 101,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 11,
+          "y": 10,
+          "width": 108,
+          "height": 101
+        }
+      ]
+    },
+    {
+      "path": "public/assets/objects/map/gold-mine-sand.png",
+      "from": "gold-sand-d#0",
+      "width": 108,
+      "height": 98,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 11,
+          "y": 13,
+          "width": 108,
+          "height": 98
+        }
+      ]
+    },
+    {
+      "path": "public/assets/objects/map/gold-mine-frosting.png",
+      "from": "gold-frosting-b#0",
+      "width": 108,
+      "height": 101,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 11,
+          "y": 10,
+          "width": 108,
+          "height": 101
+        }
+      ]
+    },
+    {
+      "path": "public/assets/objects/map/gold-mine-swamp.png",
+      "from": "gold-swamp-a#0",
+      "width": 115,
+      "height": 103,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 6,
+          "y": 10,
+          "width": 115,
+          "height": 103
+        }
+      ]
+    },
+    {
+      "path": "public/assets/objects/map/ore-pit-grass.png",
+      "from": "ore-base-a#2",
+      "width": 111,
+      "height": 101,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 9,
+          "y": 12,
+          "width": 111,
+          "height": 101
+        }
+      ]
+    },
+    {
+      "path": "public/assets/objects/map/ore-pit-jungle.png",
+      "from": "ore-jungle-a#0",
+      "width": 111,
+      "height": 101,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 9,
+          "y": 12,
+          "width": 111,
+          "height": 101
+        }
+      ]
+    },
+    {
+      "path": "public/assets/objects/map/ore-pit-steppe.png",
+      "from": "ore-steppe-a#0",
+      "width": 111,
+      "height": 101,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 9,
+          "y": 12,
+          "width": 111,
+          "height": 101
+        }
+      ]
+    },
+    {
+      "path": "public/assets/objects/map/ore-pit-badlands.png",
+      "from": "ore-badlands-a#0",
+      "width": 111,
+      "height": 101,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 9,
+          "y": 12,
+          "width": 111,
+          "height": 101
+        }
+      ]
+    },
+    {
+      "path": "public/assets/objects/map/ore-pit-wasteland.png",
+      "from": "ore-wasteland-a#0",
+      "width": 111,
+      "height": 101,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 9,
+          "y": 12,
+          "width": 111,
+          "height": 101
+        }
+      ]
+    },
+    {
+      "path": "public/assets/objects/map/ore-pit-volcanic.png",
+      "from": "ore-volcanic-c#0",
+      "width": 111,
+      "height": 101,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 9,
+          "y": 12,
+          "width": 111,
+          "height": 101
+        }
+      ]
+    },
+    {
+      "path": "public/assets/objects/map/ore-pit-snow.png",
+      "from": "ore-snow-a#0",
+      "width": 111,
+      "height": 101,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 9,
+          "y": 12,
+          "width": 111,
+          "height": 101
+        }
+      ]
+    },
+    {
+      "path": "public/assets/objects/map/ore-pit-sand.png",
+      "from": "ore-sand-a#0",
+      "width": 111,
+      "height": 101,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 9,
+          "y": 12,
+          "width": 111,
+          "height": 101
+        }
+      ]
+    },
+    {
+      "path": "public/assets/objects/map/ore-pit-frosting.png",
+      "from": "ore-frosting-c#0",
+      "width": 111,
+      "height": 101,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 9,
+          "y": 12,
+          "width": 111,
+          "height": 101
+        }
+      ]
+    },
+    {
+      "path": "public/assets/objects/map/ore-pit-swamp.png",
+      "from": "ore-swamp-a#0",
+      "width": 111,
+      "height": 101,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 9,
+          "y": 12,
+          "width": 111,
+          "height": 101
+        }
+      ]
+    },
+    {
+      "path": "public/assets/objects/map/essence-spring-grass.png",
+      "from": "spring-base-a#2",
+      "width": 108,
+      "height": 93,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 11,
+          "y": 17,
+          "width": 108,
+          "height": 93
+        }
+      ]
+    },
+    {
+      "path": "public/assets/objects/map/essence-spring-jungle.png",
+      "from": "spring-jungle-a#0",
+      "width": 114,
+      "height": 94,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 5,
+          "y": 17,
+          "width": 114,
+          "height": 94
+        }
+      ]
+    },
+    {
+      "path": "public/assets/objects/map/essence-spring-steppe.png",
+      "from": "spring-steppe-a#0",
+      "width": 108,
+      "height": 93,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 11,
+          "y": 17,
+          "width": 108,
+          "height": 93
+        }
+      ]
+    },
+    {
+      "path": "public/assets/objects/map/essence-spring-badlands.png",
+      "from": "spring-badlands-a#0",
+      "width": 108,
+      "height": 97,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 11,
+          "y": 13,
+          "width": 108,
+          "height": 97
+        }
+      ]
+    },
+    {
+      "path": "public/assets/objects/map/essence-spring-wasteland.png",
+      "from": "spring-wasteland-a#0",
+      "width": 108,
+      "height": 99,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 11,
+          "y": 11,
+          "width": 108,
+          "height": 99
+        }
+      ]
+    },
+    {
+      "path": "public/assets/objects/map/essence-spring-volcanic.png",
+      "from": "spring-volcanic-c#0",
+      "width": 108,
+      "height": 93,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 11,
+          "y": 17,
+          "width": 108,
+          "height": 93
+        }
+      ]
+    },
+    {
+      "path": "public/assets/objects/map/essence-spring-snow.png",
+      "from": "spring-snow-a#0",
+      "width": 108,
+      "height": 93,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 11,
+          "y": 17,
+          "width": 108,
+          "height": 93
+        }
+      ]
+    },
+    {
+      "path": "public/assets/objects/map/essence-spring-sand.png",
+      "from": "spring-sand-a#0",
+      "width": 108,
+      "height": 90,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 11,
+          "y": 20,
+          "width": 108,
+          "height": 90
+        }
+      ]
+    },
+    {
+      "path": "public/assets/objects/map/essence-spring-frosting.png",
+      "from": "spring-frosting-c#0",
+      "width": 108,
+      "height": 93,
+      "steps": [
+        {
+          "op": "edits",
+          "pixels": [
+            [
+              60,
+              70,
+              "#8e56e9"
+            ],
+            [
+              61,
+              70,
+              "#8e56e9"
+            ],
+            [
+              62,
+              70,
+              "#8e56e9"
+            ],
+            [
+              63,
+              70,
+              "#8e56e9"
+            ],
+            [
+              64,
+              70,
+              "#8e56e9"
+            ],
+            [
+              65,
+              70,
+              "#8e56e9"
+            ],
+            [
+              66,
+              70,
+              "#8e56e9"
+            ],
+            [
+              59,
+              71,
+              "#8e56e9"
+            ],
+            [
+              60,
+              71,
+              "#8e56e9"
+            ],
+            [
+              61,
+              71,
+              "#8e56e9"
+            ],
+            [
+              62,
+              71,
+              "#8e56e9"
+            ],
+            [
+              63,
+              71,
+              "#8e56e9"
+            ],
+            [
+              64,
+              71,
+              "#8e56e9"
+            ],
+            [
+              65,
+              71,
+              "#8e56e9"
+            ],
+            [
+              66,
+              71,
+              "#8e56e9"
+            ],
+            [
+              67,
+              71,
+              "#8e56e9"
+            ],
+            [
+              68,
+              71,
+              "#8e56e9"
+            ],
+            [
+              58,
+              72,
+              "#8e56e9"
+            ],
+            [
+              59,
+              72,
+              "#8e56e9"
+            ],
+            [
+              60,
+              72,
+              "#8e56e9"
+            ],
+            [
+              61,
+              72,
+              "#8e56e9"
+            ],
+            [
+              62,
+              72,
+              "#8e56e9"
+            ],
+            [
+              63,
+              72,
+              "#8e56e9"
+            ],
+            [
+              64,
+              72,
+              "#8e56e9"
+            ],
+            [
+              65,
+              72,
+              "#8e56e9"
+            ],
+            [
+              66,
+              72,
+              "#8e56e9"
+            ],
+            [
+              67,
+              72,
+              "#8e56e9"
+            ],
+            [
+              68,
+              72,
+              "#8e56e9"
+            ],
+            [
+              57,
+              73,
+              "#8e56e9"
+            ],
+            [
+              58,
+              73,
+              "#8e56e9"
+            ],
+            [
+              59,
+              73,
+              "#8e56e9"
+            ],
+            [
+              60,
+              73,
+              "#8e56e9"
+            ],
+            [
+              61,
+              73,
+              "#8e56e9"
+            ],
+            [
+              62,
+              73,
+              "#8e56e9"
+            ],
+            [
+              63,
+              73,
+              "#8e56e9"
+            ],
+            [
+              64,
+              73,
+              "#8e56e9"
+            ],
+            [
+              65,
+              73,
+              "#8e56e9"
+            ],
+            [
+              66,
+              73,
+              "#8e56e9"
+            ],
+            [
+              67,
+              73,
+              "#8e56e9"
+            ],
+            [
+              68,
+              73,
+              "#8e56e9"
+            ],
+            [
+              69,
+              73,
+              "#8e56e9"
+            ],
+            [
+              57,
+              74,
+              "#8e56e9"
+            ],
+            [
+              58,
+              74,
+              "#8e56e9"
+            ],
+            [
+              59,
+              74,
+              "#8e56e9"
+            ],
+            [
+              60,
+              74,
+              "#8e56e9"
+            ],
+            [
+              61,
+              74,
+              "#8e56e9"
+            ],
+            [
+              62,
+              74,
+              "#8e56e9"
+            ],
+            [
+              63,
+              74,
+              "#8e56e9"
+            ],
+            [
+              64,
+              74,
+              "#8e56e9"
+            ],
+            [
+              65,
+              74,
+              "#8e56e9"
+            ],
+            [
+              66,
+              74,
+              "#8e56e9"
+            ],
+            [
+              67,
+              74,
+              "#8e56e9"
+            ],
+            [
+              68,
+              74,
+              "#8e56e9"
+            ],
+            [
+              69,
+              74,
+              "#8e56e9"
+            ],
+            [
+              58,
+              75,
+              "#8e56e9"
+            ],
+            [
+              59,
+              75,
+              "#8e56e9"
+            ],
+            [
+              60,
+              75,
+              "#8e56e9"
+            ],
+            [
+              61,
+              75,
+              "#8e56e9"
+            ],
+            [
+              62,
+              75,
+              "#8e56e9"
+            ],
+            [
+              63,
+              75,
+              "#8e56e9"
+            ],
+            [
+              64,
+              75,
+              "#8e56e9"
+            ],
+            [
+              65,
+              75,
+              "#8e56e9"
+            ],
+            [
+              66,
+              75,
+              "#8e56e9"
+            ],
+            [
+              67,
+              75,
+              "#8e56e9"
+            ],
+            [
+              68,
+              75,
+              "#8e56e9"
+            ],
+            [
+              69,
+              75,
+              "#8e56e9"
+            ],
+            [
+              58,
+              76,
+              "#8e56e9"
+            ],
+            [
+              59,
+              76,
+              "#8e56e9"
+            ],
+            [
+              60,
+              76,
+              "#8e56e9"
+            ],
+            [
+              61,
+              76,
+              "#8e56e9"
+            ],
+            [
+              62,
+              76,
+              "#8e56e9"
+            ],
+            [
+              63,
+              76,
+              "#8e56e9"
+            ],
+            [
+              64,
+              76,
+              "#8e56e9"
+            ],
+            [
+              65,
+              76,
+              "#8e56e9"
+            ],
+            [
+              66,
+              76,
+              "#8e56e9"
+            ],
+            [
+              67,
+              76,
+              "#8e56e9"
+            ],
+            [
+              68,
+              76,
+              "#8e56e9"
+            ]
+          ]
+        },
+        {
+          "op": "crop",
+          "x": 11,
+          "y": 17,
+          "width": 108,
+          "height": 93
+        }
+      ]
+    },
+    {
+      "path": "public/assets/objects/map/essence-spring-swamp.png",
+      "from": "spring-swamp-a#0",
+      "width": 114,
+      "height": 93,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 8,
+          "y": 17,
+          "width": 114,
+          "height": 93
+        }
+      ]
+    }
+  ]
+}

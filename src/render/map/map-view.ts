@@ -104,6 +104,7 @@ import type { PlacedDecoration } from "./decorations";
 import {
   compareEntries,
   decorationEntries,
+  groundOf,
   objectEntries,
   ownerFlagEntry,
   unitEntry,
@@ -856,11 +857,9 @@ export function createMapView(
   };
 
   const rebuildForeground = (): void => {
-    const sea = map;
-    const built = objectEntries(
-      objects,
-      (x, y) => sea?.cells[y * sea.width + x]?.terrain === "water",
-    );
+    // The ground lookup serves both the sea monsters (bzc.201) and the
+    // mines' biome looks (bzc.200).
+    const built = objectEntries(objects, groundOf(map));
     const entries: SceneEntry[] = [...terrainForeground, ...built];
     // Owner flags (bead bzc.146) right after their buildings.
     for (const f of flags) {
@@ -2477,7 +2476,8 @@ export function createMapView(
     },
     flagPoint(x, y) {
       const obj = objects.find((o) => o.x === x && o.y === y);
-      const building = obj === undefined ? undefined : objectEntries([obj])[0];
+      const building =
+        obj === undefined ? undefined : objectEntries([obj], groundOf(map))[0];
       const flag =
         building === undefined
           ? null

@@ -14,6 +14,7 @@ import { decorationById, decorationLook } from "../assets/decorations.ts";
 import { assetByKey } from "../assets/manifest.ts";
 import { namedHeroPortrait } from "../assets/unit-art.ts";
 import { artFor } from "../assets/object-art.ts";
+import type { MapObjectArt } from "../assets/object-art.ts";
 import {
   describeSite,
   findPath,
@@ -30,7 +31,7 @@ import { dailyMaxOf, isAfloat, shipAt } from "../core/game/naval.ts";
 import { SEA_MOVE_BASE } from "../data/naval.ts";
 import { mineIncome, mineName, objectTypeOf } from "../core/game/site-state.ts";
 import { propAt } from "../core/map/types.ts";
-import type { MapObject } from "../core/map/types.ts";
+import type { GameMap, MapObject } from "../core/map/types.ts";
 import {
   findArtifact,
   gradeLabel,
@@ -49,7 +50,8 @@ import {
   artifactIconKey,
   artVariantOf,
   creatureAsset,
-  mineType,
+  groundOf,
+  mineArt,
   pickupKey,
   shownArtifact,
   town3x2Asset,
@@ -385,7 +387,7 @@ export function shipCard(
   return {
     title,
     subtitle: `${ownerWord(ship.owner, player)} · moored`,
-    picture: artPicture("moored-boat"),
+    picture: artPicture(artFor("moored-boat")),
     lines: lines.filter((l): l is CardLine => l !== null),
   };
 }
@@ -554,13 +556,12 @@ function mineCard(
   return {
     title: site?.name ?? mineName(obj, mine.resource),
     subtitle: mine.owner === null ? "Unclaimed" : ownerWord(mine.owner, player),
-    picture: artPicture(mineType(obj), artVariantOf(obj)),
+    picture: artPicture(mineArt(obj, groundOf(state.map))),
     lines: lines.filter((l): l is CardLine => l !== null),
   };
 }
 
-function artPicture(type: string, variant?: string): CardPicture | null {
-  const art = artFor(type, variant);
+function artPicture(art: MapObjectArt | null): CardPicture | null {
   return art === null ? null : picture(art.asset.key);
 }
 
@@ -688,7 +689,9 @@ function siteCard(
   return {
     title: site.name,
     subtitle: null,
-    picture: artPicture(String(obj.data["type"] ?? ""), artVariantOf(obj)),
+    picture: artPicture(
+      artFor(String(obj.data["type"] ?? ""), artVariantOf(obj)),
+    ),
     lines: lines.filter((l): l is CardLine => l !== null),
   };
 }
@@ -698,10 +701,11 @@ function siteCard(
  * card shows it; the site dialogs draw it enlarged (UI2-15). Null without
  * art.
  */
-export function objectPictureKey(obj: MapObject): string | null {
+export function objectPictureKey(obj: MapObject, map?: GameMap): string | null {
   if (obj.kind === "town") return (town3x2Asset(obj) ?? townAsset(obj)).key;
+  // A mine as drawn on its ground (bead bzc.200).
   if (obj.kind === "mine")
-    return artFor(mineType(obj), artVariantOf(obj))?.asset.key ?? null;
+    return mineArt(obj, groundOf(map))?.asset.key ?? null;
   if (obj.kind === "pickup")
     return pickupKey(obj.data["resource"], obj.data["chest"] === true);
   // A loose artifact is pictured as itself (bead bzc.105).

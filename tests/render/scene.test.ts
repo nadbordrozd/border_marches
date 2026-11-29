@@ -3,13 +3,15 @@ import {
   compareEntries,
   creatureAsset,
   groundShadows,
+  mineBiome,
   objectEntries,
   TOWN_SEAT_PX,
   terrainEntries,
   town3x2Asset,
   townAsset,
 } from "../../src/render/map/scene.ts";
-import type { MapObject } from "../../src/core/map/types.ts";
+import type { MapObject, Terrain } from "../../src/core/map/types.ts";
+import { MINE_BIOMES } from "../../src/assets/map-objects.ts";
 import type { SceneEntry } from "../../src/render/map/scene.ts";
 import { ALL_ASSETS } from "../../src/assets/manifest.ts";
 import { buildSmallMap } from "../fixtures/small-map.ts";
@@ -131,9 +133,10 @@ describe("object entries", () => {
     });
     const cases: [Record<string, unknown>, string][] = [
       [{ type: "sawmill", resource: "wood" }, "map-object-sawmill"],
-      [{ type: "ore-pit", resource: "ore" }, "map-object-ore-pit"],
-      [{ type: "gold-mine", resource: "gold" }, "map-object-gold-mine"],
-      [{ resource: "essence" }, "map-object-essence-spring"],
+      // Without a ground, the biome mines take their grass look (bzc.200).
+      [{ type: "ore-pit", resource: "ore" }, "map-object-ore-pit-grass"],
+      [{ type: "gold-mine", resource: "gold" }, "map-object-gold-mine-grass"],
+      [{ resource: "essence" }, "map-object-essence-spring-grass"],
       [{ type: "haunted-mine", resource: "gold" }, "map-object-haunted-mine"],
     ];
     for (const [data, key] of cases) {
@@ -145,6 +148,41 @@ describe("object entries", () => {
       expect(sprite.dy + sprite.sh - 1).toBe(3 * 80 - 4);
       expect(sprite.sh).toBeGreaterThan(80);
     }
+  });
+
+  it("draws the gold mine, ore pit and essence spring in the biome under their entrance (bzc.200)", () => {
+    const mine = (type: string): MapObject => ({
+      id: "m",
+      kind: "mine",
+      x: 4,
+      y: 2,
+      footprint: { w: 2, h: 1 },
+      blocked: [[3, 2]],
+      data: { type },
+    });
+    for (const biome of MINE_BIOMES) {
+      // The entrance (4, 2) decides, whatever the blocked cell stands on.
+      const ground = (x: number): Terrain => (x === 4 ? biome : "snow");
+      for (const type of ["gold-mine", "ore-pit", "essence-spring"]) {
+        const sprite = objectEntries([mine(type)], ground)[0]!.sprites[0]!;
+        expect(sprite.key).toBe(`map-object-${type}-${biome}`);
+      }
+    }
+    // Water under the entrance: the footprint's land; none: grass.
+    const m = mine("gold-mine");
+    expect(mineBiome(m, (x) => (x === 4 ? "water" : "sand"))).toBe("sand");
+    expect(mineBiome(m, () => "water")).toBeUndefined();
+    expect(objectEntries([m], () => "water")[0]!.sprites[0]!.key).toBe(
+      "map-object-gold-mine-grass",
+    );
+    // The sawmill and the haunted mine keep their one look on any ground.
+    expect(
+      objectEntries([mine("sawmill")], () => "snow")[0]!.sprites[0]!.key,
+    ).toBe("map-object-sawmill");
+    expect(
+      objectEntries([mine("haunted-mine")], () => "volcanic")[0]!.sprites[0]!
+        .key,
+    ).toBe("map-object-haunted-mine");
   });
 
   it("maps creatures to unit sprites and draws them on their cell", () => {

@@ -1,0 +1,422 @@
+{
+  "gold-base-a#2": {
+    "verdict": "ACCEPTED",
+    "notes": "tall rounded outcrop, timbered adit front right, cart of gold, gold veins: clearest gold-mine silhouette, distinct from the low ore pit",
+    "at": "2026-11-29T22:29:32.612Z"
+  },
+  "ore-base-a#2": {
+    "verdict": "ACCEPTED",
+    "notes": "low crater with stepped terraces, A-frame winch, ore heap with pick, steps at front right: reads as an open pit",
+    "at": "2026-11-29T22:29:32.660Z"
+  },
+  "spring-base-a#2": {
+    "verdict": "ACCEPTED",
+    "notes": "violet pool ringed in stone, crystals rising at back left, rock outcrop with grass cap behind, steps front right",
+    "at": "2026-11-29T22:29:32.707Z"
+  },
+  "gold-base-a#0": {
+    "verdict": "REJECTED",
+    "notes": "good but #2 is taller and more distinct from the ore pit; kept as alternative",
+    "at": "2026-11-29T22:29:32.756Z"
+  },
+  "gold-base-a#1": {
+    "verdict": "REJECTED",
+    "notes": "good but #2 is taller and more distinct from the ore pit; kept as alternative",
+    "at": "2026-11-29T22:29:32.804Z"
+  },
+  "gold-base-a#3": {
+    "verdict": "REJECTED",
+    "notes": "good but #2 is taller and more distinct from the ore pit; kept as alternative",
+    "at": "2026-11-29T22:29:32.850Z"
+  },
+  "ore-base-a#0": {
+    "verdict": "REJECTED",
+    "notes": "fine; #2 has the pickaxe clearer and steps at the entrance side",
+    "at": "2026-11-29T22:29:32.897Z"
+  },
+  "ore-base-a#1": {
+    "verdict": "REJECTED",
+    "notes": "square masonry tank reads as a cistern, not a pit",
+    "at": "2026-11-29T22:29:32.945Z"
+  },
+  "ore-base-a#3": {
+    "verdict": "REJECTED",
+    "notes": "all-grey ring, winch thin and far right; weaker than #2",
+    "at": "2026-11-29T22:29:32.995Z"
+  },
+  "spring-base-a#0": {
+    "verdict": "REJECTED",
+    "notes": "rock is a lone boulder; little of the local mountain to restyle",
+    "at": "2026-11-29T22:29:33.043Z"
+  },
+  "spring-base-a#1": {
+    "verdict": "REJECTED",
+    "notes": "small rock stack, crystals crowd the left; weaker composition than #2",
+    "at": "2026-11-29T22:29:33.093Z"
+  },
+  "spring-base-a#3": {
+    "verdict": "REJECTED",
+    "notes": "good; #2 has a cleaner rock cap and steps",
+    "at": "2026-11-29T22:29:33.141Z"
+  },
+  "gold-jungle-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "pale cream karst limestone with jungle moss and vines like the jungle peaks; adit, cart and veins intact",
+    "at": "2026-11-29T22:43:38.263Z"
+  },
+  "gold-jungle-a#1": {
+    "verdict": "REJECTED",
+    "notes": "byte-identical duplicate of #0 (edits return the same image twice)",
+    "at": "2026-11-29T22:43:38.358Z"
+  },
+  "gold-steppe-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "tan-brown rock with straw grass like the steppe hills; same silhouette, gold veins and cart intact",
+    "at": "2026-11-29T22:43:38.434Z"
+  },
+  "gold-steppe-a#1": {
+    "verdict": "REJECTED",
+    "notes": "byte-identical duplicate of #0 (edits return the same image twice)",
+    "at": "2026-11-29T22:43:38.516Z"
+  },
+  "gold-badlands-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "red-orange banded sandstone, bare with dry twigs, like the badlands mesas; shape intact",
+    "at": "2026-11-29T22:43:38.598Z"
+  },
+  "gold-badlands-a#1": {
+    "verdict": "REJECTED",
+    "notes": "byte-identical duplicate of #0 (edits return the same image twice)",
+    "at": "2026-11-29T22:43:38.672Z"
+  },
+  "gold-wasteland-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "scorched charcoal rock, ash cap and burnt twigs; gold still reads; shape intact",
+    "at": "2026-11-29T22:43:38.752Z"
+  },
+  "gold-wasteland-a#1": {
+    "verdict": "REJECTED",
+    "notes": "byte-identical duplicate of #0 (edits return the same image twice)",
+    "at": "2026-11-29T22:43:38.827Z"
+  },
+  "gold-snow-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "blue-grey rock under a snow cap lit from the left, like the snow peaks; shape intact",
+    "at": "2026-11-29T22:43:38.901Z"
+  },
+  "gold-snow-a#1": {
+    "verdict": "REJECTED",
+    "notes": "byte-identical duplicate of #0 (edits return the same image twice)",
+    "at": "2026-11-29T22:43:38.971Z"
+  },
+  "gold-swamp-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "dark wet rock under drooping swamp moss; shape intact (a little moss at the foot by the cart)",
+    "at": "2026-11-29T22:43:39.037Z"
+  },
+  "gold-swamp-a#1": {
+    "verdict": "REJECTED",
+    "notes": "byte-identical duplicate of #0 (edits return the same image twice)",
+    "at": "2026-11-29T22:43:39.108Z"
+  },
+  "ore-jungle-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "pale limestone ring with jungle moss and vines; winch, ore heap and pick intact",
+    "at": "2026-11-29T22:43:39.176Z"
+  },
+  "ore-jungle-a#1": {
+    "verdict": "REJECTED",
+    "notes": "byte-identical duplicate of #0 (edits return the same image twice)",
+    "at": "2026-11-29T22:43:39.240Z"
+  },
+  "ore-steppe-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "tan-brown ring with straw grass; winch, ore heap and pick intact",
+    "at": "2026-11-29T22:43:39.311Z"
+  },
+  "ore-steppe-a#1": {
+    "verdict": "REJECTED",
+    "notes": "byte-identical duplicate of #0 (edits return the same image twice)",
+    "at": "2026-11-29T22:43:39.383Z"
+  },
+  "ore-badlands-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "red-orange banded sandstone ring with twigs; winch, ore heap and pick intact",
+    "at": "2026-11-29T22:43:39.455Z"
+  },
+  "ore-badlands-a#1": {
+    "verdict": "REJECTED",
+    "notes": "byte-identical duplicate of #0 (edits return the same image twice)",
+    "at": "2026-11-29T22:43:39.523Z"
+  },
+  "ore-wasteland-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "charcoal ring with ash and burnt twigs; same composition",
+    "at": "2026-11-29T22:43:39.589Z"
+  },
+  "ore-wasteland-a#1": {
+    "verdict": "REJECTED",
+    "notes": "byte-identical duplicate of #0 (edits return the same image twice)",
+    "at": "2026-11-29T22:43:39.649Z"
+  },
+  "ore-snow-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "blue-grey ring under a snow rim; same composition",
+    "at": "2026-11-29T22:43:39.711Z"
+  },
+  "ore-snow-a#1": {
+    "verdict": "REJECTED",
+    "notes": "byte-identical duplicate of #0 (edits return the same image twice)",
+    "at": "2026-11-29T22:43:39.772Z"
+  },
+  "ore-sand-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "pale banded desert sandstone ring, no plants; same composition (low contrast on sand, like the sand mesas; the outline carries it)",
+    "at": "2026-11-29T22:43:39.834Z"
+  },
+  "ore-sand-a#1": {
+    "verdict": "REJECTED",
+    "notes": "byte-identical duplicate of #0 (edits return the same image twice)",
+    "at": "2026-11-29T22:43:39.893Z"
+  },
+  "ore-swamp-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "dark wet ring under drooping swamp moss; same composition",
+    "at": "2026-11-29T22:43:39.956Z"
+  },
+  "ore-swamp-a#1": {
+    "verdict": "REJECTED",
+    "notes": "byte-identical duplicate of #0 (edits return the same image twice)",
+    "at": "2026-11-29T22:43:40.014Z"
+  },
+  "spring-jungle-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "pale limestone outcrop with jungle moss and vines; violet pool and crystals intact",
+    "at": "2026-11-29T22:43:40.073Z"
+  },
+  "spring-jungle-a#1": {
+    "verdict": "REJECTED",
+    "notes": "byte-identical duplicate of #0 (edits return the same image twice)",
+    "at": "2026-11-29T22:43:40.135Z"
+  },
+  "spring-steppe-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "tan-brown rock with straw cap; violet pool and crystals intact",
+    "at": "2026-11-29T22:43:40.198Z"
+  },
+  "spring-steppe-a#1": {
+    "verdict": "REJECTED",
+    "notes": "byte-identical duplicate of #0 (edits return the same image twice)",
+    "at": "2026-11-29T22:43:40.264Z"
+  },
+  "spring-badlands-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "red-orange banded sandstone with dry twigs; pool and crystals intact",
+    "at": "2026-11-29T22:43:40.333Z"
+  },
+  "spring-badlands-a#1": {
+    "verdict": "REJECTED",
+    "notes": "byte-identical duplicate of #0 (edits return the same image twice)",
+    "at": "2026-11-29T22:43:40.402Z"
+  },
+  "spring-wasteland-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "charcoal rock with ash cap and burnt twigs; pool and crystals intact",
+    "at": "2026-11-29T22:43:40.472Z"
+  },
+  "spring-wasteland-a#1": {
+    "verdict": "REJECTED",
+    "notes": "byte-identical duplicate of #0 (edits return the same image twice)",
+    "at": "2026-11-29T22:43:40.539Z"
+  },
+  "spring-snow-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "blue-grey rock under snow; pool and crystals intact",
+    "at": "2026-11-29T22:43:40.609Z"
+  },
+  "spring-snow-a#1": {
+    "verdict": "REJECTED",
+    "notes": "byte-identical duplicate of #0 (edits return the same image twice)",
+    "at": "2026-11-29T22:43:40.676Z"
+  },
+  "spring-sand-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "pale desert sandstone, no plants; pool and crystals intact",
+    "at": "2026-11-29T22:43:40.746Z"
+  },
+  "spring-sand-a#1": {
+    "verdict": "REJECTED",
+    "notes": "byte-identical duplicate of #0 (edits return the same image twice)",
+    "at": "2026-11-29T22:43:40.811Z"
+  },
+  "spring-swamp-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "dark wet rock under drooping swamp moss; pool and crystals intact (the rock leans purple-dark)",
+    "at": "2026-11-29T22:43:40.880Z"
+  },
+  "spring-swamp-a#1": {
+    "verdict": "REJECTED",
+    "notes": "byte-identical duplicate of #0 (edits return the same image twice)",
+    "at": "2026-11-29T22:43:40.943Z"
+  },
+  "gold-frosting-b#0": {
+    "verdict": "ACCEPTED",
+    "notes": "milk-chocolate rock with white royal icing drips like the chocolate peaks; adit, cart and veins intact",
+    "at": "2026-11-29T22:43:41.010Z"
+  },
+  "gold-frosting-b#1": {
+    "verdict": "REJECTED",
+    "notes": "byte-identical duplicate of #0 (edits return the same image twice)",
+    "at": "2026-11-29T22:43:41.073Z"
+  },
+  "gold-frosting-a#0": {
+    "verdict": "REJECTED",
+    "notes": "cream icing #fff3e4 reads custard-yellow next to the gold; re-rolled as white royal icing (b)",
+    "at": "2026-11-29T22:43:41.140Z"
+  },
+  "gold-frosting-a#1": {
+    "verdict": "REJECTED",
+    "notes": "byte-identical duplicate of #0 (edits return the same image twice)",
+    "at": "2026-11-29T22:43:41.210Z"
+  },
+  "gold-volcanic-a#0": {
+    "verdict": "REJECTED",
+    "notes": "lava cracks replaced the gold veins and the rock is near black; re-rolled",
+    "at": "2026-11-29T22:43:41.277Z"
+  },
+  "gold-volcanic-a#1": {
+    "verdict": "REJECTED",
+    "notes": "byte-identical duplicate of #0 (edits return the same image twice)",
+    "at": "2026-11-29T22:43:41.345Z"
+  },
+  "gold-volcanic-b#0": {
+    "verdict": "REJECTED",
+    "notes": "embers still turned the gold veins into lava; re-rolled as brown basalt without lava (c)",
+    "at": "2026-11-29T22:43:41.418Z"
+  },
+  "gold-volcanic-b#1": {
+    "verdict": "REJECTED",
+    "notes": "byte-identical duplicate of #0 (edits return the same image twice)",
+    "at": "2026-11-29T22:43:41.484Z"
+  },
+  "gold-sand-a#0": {
+    "verdict": "REJECTED",
+    "notes": "added a sand plate under the foot, fake glyphs on the rock and a yellow blob on top; re-rolled (c)",
+    "at": "2026-11-29T22:43:41.559Z"
+  },
+  "gold-sand-a#1": {
+    "verdict": "REJECTED",
+    "notes": "byte-identical duplicate of #0 (edits return the same image twice)",
+    "at": "2026-11-29T22:43:41.637Z"
+  },
+  "ore-frosting-b#0": {
+    "verdict": "REJECTED",
+    "notes": "the iron ore heap turned chocolate brown; re-rolled (c)",
+    "at": "2026-11-29T22:43:41.760Z"
+  },
+  "ore-frosting-b#1": {
+    "verdict": "REJECTED",
+    "notes": "byte-identical duplicate of #0 (edits return the same image twice)",
+    "at": "2026-11-29T22:43:41.864Z"
+  },
+  "spring-frosting-b#0": {
+    "verdict": "REJECTED",
+    "notes": "a white icing blob floats in the violet pool; re-rolled (c)",
+    "at": "2026-11-29T22:43:41.940Z"
+  },
+  "spring-frosting-b#1": {
+    "verdict": "REJECTED",
+    "notes": "byte-identical duplicate of #0 (edits return the same image twice)",
+    "at": "2026-11-29T22:43:42.013Z"
+  },
+  "gold-sand-d#0": {
+    "verdict": "ACCEPTED",
+    "notes": "pale banded desert sandstone like the sand mesas, gold veins kept, no plate under it",
+    "at": "2026-11-29T22:44:43.766Z"
+  },
+  "gold-sand-d#1": {
+    "verdict": "REJECTED",
+    "notes": "byte-identical duplicate of #0 (edits return the same image twice)",
+    "at": "2026-11-29T22:44:43.852Z"
+  },
+  "gold-sand-c#0": {
+    "verdict": "REJECTED",
+    "notes": "clean sandstone and no plate, but the gold veins were lost; d keeps them",
+    "at": "2026-11-29T22:44:43.939Z"
+  },
+  "gold-sand-c#1": {
+    "verdict": "REJECTED",
+    "notes": "byte-identical duplicate of #0 (edits return the same image twice)",
+    "at": "2026-11-29T22:44:44.036Z"
+  },
+  "gold-volcanic-c#0": {
+    "verdict": "ACCEPTED",
+    "notes": "dark brown basalt under grey cinders like the volcanic peaks; gold veins stay yellow",
+    "at": "2026-11-29T22:44:44.136Z"
+  },
+  "gold-volcanic-c#1": {
+    "verdict": "REJECTED",
+    "notes": "byte-identical duplicate of #0 (edits return the same image twice)",
+    "at": "2026-11-29T22:44:44.232Z"
+  },
+  "ore-volcanic-c#0": {
+    "verdict": "ACCEPTED",
+    "notes": "brown basalt ring under grey cinders, matches the volcanic gold mine and spring; winch, ore heap and pick intact",
+    "at": "2026-11-29T22:44:44.318Z"
+  },
+  "ore-volcanic-c#1": {
+    "verdict": "REJECTED",
+    "notes": "byte-identical duplicate of #0 (edits return the same image twice)",
+    "at": "2026-11-29T22:44:44.406Z"
+  },
+  "spring-volcanic-c#0": {
+    "verdict": "ACCEPTED",
+    "notes": "brown basalt outcrop under grey cinders; pool and crystals intact",
+    "at": "2026-11-29T22:44:44.493Z"
+  },
+  "spring-volcanic-c#1": {
+    "verdict": "REJECTED",
+    "notes": "byte-identical duplicate of #0 (edits return the same image twice)",
+    "at": "2026-11-29T22:44:44.583Z"
+  },
+  "ore-volcanic-b#0": {
+    "verdict": "REJECTED",
+    "notes": "black rock speckled with embers: darker than the brown volcanic peaks and unlike the volcanic gold mine (c)",
+    "at": "2026-11-29T22:44:44.675Z"
+  },
+  "ore-volcanic-b#1": {
+    "verdict": "REJECTED",
+    "notes": "byte-identical duplicate of #0 (edits return the same image twice)",
+    "at": "2026-11-29T22:44:44.772Z"
+  },
+  "spring-volcanic-b#0": {
+    "verdict": "REJECTED",
+    "notes": "purple-black rock streaked with lava, unlike the volcanic peaks; c is brown basalt",
+    "at": "2026-11-29T22:44:44.859Z"
+  },
+  "spring-volcanic-b#1": {
+    "verdict": "REJECTED",
+    "notes": "byte-identical duplicate of #0 (edits return the same image twice)",
+    "at": "2026-11-29T22:44:44.946Z"
+  },
+  "ore-frosting-c#0": {
+    "verdict": "ACCEPTED",
+    "notes": "milk chocolate ring with white royal icing; ore heap stays dark iron (an icing drip runs down the winch rope)",
+    "at": "2026-11-29T22:44:45.037Z"
+  },
+  "ore-frosting-c#1": {
+    "verdict": "REJECTED",
+    "notes": "byte-identical duplicate of #0 (edits return the same image twice)",
+    "at": "2026-11-29T22:44:45.124Z"
+  },
+  "spring-frosting-c#0": {
+    "verdict": "ACCEPTED",
+    "notes": "milk chocolate outcrop with white royal icing; the white blob it put in the pool is painted out by a recorded edits step",
+    "at": "2026-11-29T22:44:45.211Z"
+  },
+  "spring-frosting-c#1": {
+    "verdict": "REJECTED",
+    "notes": "byte-identical duplicate of #0 (edits return the same image twice)",
+    "at": "2026-11-29T22:44:45.299Z"
+  }
+}

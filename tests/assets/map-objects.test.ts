@@ -8,8 +8,10 @@ import { inflateSync } from "node:zlib";
 import { describe, expect, it } from "vitest";
 import { ALL_ASSETS, assetByKey, CELL_PX } from "../../src/assets/manifest";
 import {
+  BIOME_MINE_TYPES,
   MAP_OBJECT_ASSETS,
   MAP_OBJECT_TYPE_IDS,
+  MINE_BIOMES,
   MAP_OBJECT_TYPES,
   REUSED_OBJECT_ART,
   SHIP_ART,
@@ -208,11 +210,17 @@ describe("artFor (bzc.16)", () => {
     );
     expect(artFor("resource-pile")?.variant).toBe("wood");
     expect(artFor("resource-pile", "nonsense")?.variant).toBe("wood");
-    // The mines' 2x2-scale studio art (bzc.30), not the older reused sprites.
-    for (const mine of ["sawmill", "ore-pit", "gold-mine", "essence-spring"]) {
-      const art = artFor(mine)!;
-      expect(art.asset.key).toBe(`map-object-${mine}`);
-      expect(art.asset.h).toBeGreaterThan(CELL_PX);
+    // The mines' 2x2-scale studio art (bzc.30), not the older reused sprites;
+    // the gold mine, ore pit and essence spring by biome, grass first (bzc.200).
+    expect(artFor("sawmill")?.asset.key).toBe("map-object-sawmill");
+    for (const mine of BIOME_MINE_TYPES) {
+      expect(artVariants(mine)).toEqual([...MINE_BIOMES]);
+      expect(artFor(mine)?.asset.key).toBe(`map-object-${mine}-grass`);
+      for (const biome of MINE_BIOMES) {
+        const art = artFor(mine, biome)!;
+        expect(art.asset.key).toBe(`map-object-${mine}-${biome}`);
+        expect(art.asset.h).toBeGreaterThan(CELL_PX);
+      }
     }
     expect(artFor("treasure-chest")?.seat).toBe("pickup");
     // The Candy Kingdom's outpost (bzc.112) and the Deepforge's (bzc.131),

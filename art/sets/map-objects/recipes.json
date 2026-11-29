@@ -458,51 +458,6 @@
       ]
     },
     {
-      "path": "public/assets/objects/map/ore-pit.png",
-      "from": "ore-pit-b#0",
-      "width": 102,
-      "height": 85,
-      "steps": [
-        {
-          "op": "crop",
-          "x": 13,
-          "y": 18,
-          "width": 102,
-          "height": 85
-        }
-      ]
-    },
-    {
-      "path": "public/assets/objects/map/essence-spring.png",
-      "from": "essence-spring-c#1",
-      "width": 111,
-      "height": 107,
-      "steps": [
-        {
-          "op": "crop",
-          "x": 10,
-          "y": 11,
-          "width": 111,
-          "height": 107
-        }
-      ]
-    },
-    {
-      "path": "public/assets/objects/map/gold-mine.png",
-      "from": "gold-mine-b#2",
-      "width": 120,
-      "height": 118,
-      "steps": [
-        {
-          "op": "crop",
-          "x": 3,
-          "y": 3,
-          "width": 120,
-          "height": 118
-        }
-      ]
-    },
-    {
       "path": "public/assets/objects/map/haunted-mine.png",
       "from": "haunted-mine-a#2",
       "width": 109,

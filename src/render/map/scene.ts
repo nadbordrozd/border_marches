@@ -42,10 +42,12 @@ import {
 import { artFor, placeArt, SEAT_PX } from "../../assets/object-art";
 import type { MapObjectArt } from "../../assets/object-art";
 import { iconFor } from "../../assets/icons";
-import { ARTIFACT_CLOTH } from "../../assets/map-objects";
+import { ARTIFACT_CLOTH, isMineBiome } from "../../assets/map-objects";
+import type { MineBiome } from "../../assets/map-objects";
 import { isMystery } from "../../core/map/mystery";
-import type { GameMap, MapObject } from "../../core/map/types";
+import type { GameMap, MapObject, Terrain } from "../../core/map/types";
 import {
+  cellAt,
   decorationCells as mapDecorationCells,
   objectBounds,
   objectCells,
@@ -847,6 +849,52 @@ export function mineType(obj: MapObject): string {
   return MINE_TYPES[typeof resource === "string" ? resource : ""] ?? "ore-pit";
 }
 
+/** The ground of map cell (x, y), or undefined off the map. */
+export type GroundAt = (x: number, y: number) => Terrain | undefined;
+
+/** The ground lookup of a map (undefined without one). */
+export function groundOf(
+  map: GameMap | null | undefined,
+): GroundAt | undefined {
+  return map === null || map === undefined
+    ? undefined
+    : (x, y) => cellAt(map, x, y)?.terrain;
+}
+
+/**
+ * The biome a mine is drawn for (bead bzc.200): the ground under its
+ * entrance, else the land biome most of its footprint stands on (the first
+ * in footprint order on a tie), else undefined, which draws the type's
+ * first look (grass). Only the gold mine, the ore pit and the essence
+ * spring have a look per biome; `artFor` ignores the variant for others.
+ */
+export function mineBiome(
+  obj: MapObject,
+  groundAt: GroundAt | undefined,
+): MineBiome | undefined {
+  if (groundAt === undefined) return undefined;
+  const entrance = groundAt(obj.x, obj.y);
+  if (entrance !== undefined && isMineBiome(entrance)) return entrance;
+  const counts = new Map<MineBiome, number>();
+  for (const [x, y] of obj.blocked) {
+    const t = groundAt(x, y);
+    if (t !== undefined && isMineBiome(t))
+      counts.set(t, (counts.get(t) ?? 0) + 1);
+  }
+  let best: MineBiome | undefined;
+  for (const [biome, n] of counts)
+    if (best === undefined || n > (counts.get(best) ?? 0)) best = biome;
+  return best;
+}
+
+/** The art of a mine: its type's look for its biome (bzc.200). */
+export function mineArt(
+  obj: MapObject,
+  groundAt?: GroundAt,
+): MapObjectArt | null {
+  return artFor(mineType(obj), mineBiome(obj, groundAt));
+}
+
 /** A unit sprite standing on cell (x, y): its anchor on the cell centre. */
 export function unitEntry(
   unit: UnitAsset,
@@ -934,12 +982,14 @@ export function seaMonsterEntry(
 
 /**
  * The entries of the map's objects (towns, mines, pickups, monsters).
- * `onWater` tells a sea cell (bead bzc.201): a monster there is drawn in
- * the water. Sea sites and pickups are known by their type.
+ * `groundAt` gives each cell's ground: a monster on a sea cell is drawn
+ * in the water (bead bzc.201) and a mine takes the look of the biome under
+ * its entrance (bead bzc.200, grass without it). Sea sites and pickups are
+ * known by their type.
  */
 export function objectEntries(
   objects: readonly MapObject[],
-  onWater: (x: number, y: number) => boolean = () => false,
+  groundAt?: GroundAt,
 ): SceneEntry[] {
   const out: SceneEntry[] = [];
   for (const obj of objects) {
@@ -1018,9 +1068,13 @@ export function objectEntries(
       // Catalogue objects (bead bzc.13) drawn with their type's art
       // (bead bzc.16); mines with their type's 2x2-scale art seated on the
       // 2x1 footprint (bead bzc.30); buried things are never drawn.
+      // A mine takes the look of the ground under its entrance (bzc.200).
       const type =
         obj.kind === "mine" ? mineType(obj) : String(obj.data["type"] ?? "");
-      const art = artFor(type, artVariantOf(obj));
+      const art =
+        obj.kind === "mine"
+          ? mineArt(obj, groundAt)
+          : artFor(type, artVariantOf(obj));
       if (art === null) continue;
       const p = placeArt(art, box.x, box.y, box.w, box.h);
       const pickup = art.seat === "pickup";
@@ -1112,7 +1166,7 @@ export function objectEntries(
           { cells, objectId: obj.id },
         ),
       );
-    } else if (obj.kind === "monster" && onWater(obj.x, obj.y)) {
+    } else if (obj.kind === "monster" && groundAt?.(obj.x, obj.y) === "water") {
       out.push(seaMonsterEntry(obj.data["creature"], obj.x, obj.y, obj.id));
     } else if (obj.kind === "monster") {
       out.push(

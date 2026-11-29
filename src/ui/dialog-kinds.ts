@@ -496,7 +496,7 @@ export function siteDialogModel(
         : site.reset !== ""
           ? site.reset
           : null;
-  const key = objectPictureKey(obj);
+  const key = objectPictureKey(obj, state.map);
   return {
     title,
     picture: key === null ? null : dialogPicture(key),

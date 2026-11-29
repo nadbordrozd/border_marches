@@ -48,7 +48,10 @@ PixelLab calls (US$2.87).
   `gold-mine-b`, `essence-spring-c`; 6 PixelLab calls, US$0.48). The
   sawmill was redrawn chunkier by bead bzc.97 (`sawmill-c#0`, the roadside
   inn as style image: a plump plank mill with a dormer and a saw blade
-  biting a log on a trestle, 108 x 88). The
+  biting a log on a trestle, 108 x 88). Bead bzc.200 replaced the ore
+  pit, gold mine and essence spring with one look per biome (set
+  `mine-biomes`, see [One look per biome](#one-look-per-biome-bead-bzc200));
+  their bzc.30 files were removed. The
   older art stays in the manifest (`RESOURCE_MINES`) but is no longer
   drawn; the haunted mine keeps `haunted-mine-a#2`, already at that
   scale (the remake `haunted-mine-b` had glow halos). See Mines below.
@@ -341,8 +344,72 @@ footprint's bottom centre `SEAT_PX` above the bottom edge, so it rises over
 the row behind like the other tall sites. The mine's door or steps are at
 the front right, over the entrance cell where the hero stands. The renderer
 (`objectEntries` in `src/render/map/scene.ts`) draws every `mine` object
-with `artFor(mineType(obj))`: its recorded type, else the mine of its
-resource.
+with `mineArt(obj, groundAt)`: its recorded type, else the mine of its
+resource, in the look of its biome.
+
+### One look per biome (bead bzc.200)
+
+The user: "Ore pit and gold mine and essence spring should have sprite
+matching the local biome. so one sprite per biome. The should have a
+similar shape so it's very clear that they are the same type of thing while
+also matching the local mountain type." The sawmill and the haunted mine
+keep their one look.
+
+- **Which look.** The ground under the mine's entrance (its right cell);
+  if that is not a land biome, the land biome most of its footprint stands
+  on; else (and wherever no map is at hand) the grass look, the type's
+  first. `mineBiome` in `src/render/map/scene.ts`; the hover card and the
+  site dialogs picture the same look (`objectPictureKey(obj, map)`). Map
+  generation is untouched: the look is read from the ground when drawn.
+- **One composition per type**, the same in every biome, all three clearly
+  apart in silhouette and colour:
+  - gold mine: a tall rounded rock outcrop with gold veins, a timbered adit
+    (square post-and-lintel frame, lantern) at the front right, rails and a
+    cart heaped with gold;
+  - ore pit: a low wide rock ring round an open pit with stepped terraces,
+    a wooden A-frame winch on the back left, a heap of dark iron ore with
+    red chunks and a pickaxe at the front left;
+  - essence spring: a violet pool in a stone ring, tall violet crystals at
+    the back left, a rock outcrop behind, steps down at the front right.
+- **Biome dressing** matches each biome's mountains (`public/assets/terrain/peaks/<biome>`):
+  grass grey rock with a grass cap; jungle pale cream karst limestone with
+  jungle moss and vines; steppe tan-brown rock with straw grass; badlands
+  red-orange banded sandstone, bare; wasteland scorched charcoal rock with
+  grey ash and burnt twigs; volcanic black-brown basalt with cinders and a
+  few embers; snow blue-grey rock under a snow cap; sand pale banded desert
+  sandstone; frosting (chocolate) milk-chocolate rock with white royal
+  icing; swamp dark wet rock under drooping swamp moss.
+- **Recipe** (set `art/sets/mine-biomes`): one base per type with
+  `generate-image-v2` on 128 x 128 (the chunky roadside inn as style image,
+  layers `style`, `light-south-west`, `class-map-object`), which is also
+  the grass look; every other biome is an `edit-image-pixen` restyle of that
+  base take ("Recolour this gold mine for snow land; only the rock and the
+  grass on top change. Rock: ... Grass: ... Keep the timber entrance, rails,
+  gold cart and gold veins as they are. Same shapes, outline, pixel style,
+  transparent background."). Edits keep every shape, so the ten looks of a
+  type share one silhouette. Edit descriptions are capped at 500
+  characters by the provider; each edit returns two identical candidates
+  (the second is rejected as a duplicate).
+- Did not work: lava cracks for volcanic turned the gold mine's gold veins
+  into lava, and the black lava rock was darker than the volcanic peaks
+  (all three re-rolled as dark brown basalt under grey cinders, no lava);
+  cream icing (`#fff3e4`) read custard-yellow next to the gold (re-rolled as
+  white royal icing, like the chocolate peaks' caps); "smooth sand" put a
+  sand plate and fake glyphs under the desert gold mine (re-rolled as bare
+  banded sandstone); the chocolate edits recoloured the ore heap and put an
+  icing blob in the spring's pool (ore re-rolled; the blob painted over in
+  pool violet by a recorded `edits` step). 39 calls, US$0.52.
+- Takes: grass `<type>-base-a#2`; volcanic `*-volcanic-c#0`; frosting
+  `gold-frosting-b#0`, `ore-frosting-c#0`, `spring-frosting-c#0`; desert
+  `gold-sand-d#0`; every other biome `<type>-<biome>-a#0`. The badlands
+  looks follow the badlands peaks as they were on 2026-11-29 (red-orange
+  banded mesas).
+- **Files**: `public/assets/objects/map/<type>-<biome>.png`, keys
+  `map-object-<type>-<biome>`, cropped to the opaque box plus 1 px; owner
+  flag anchors per file in `src/assets/owner-flag.ts` (the same pole column
+  per type on the rock's right shoulder, the row measured on each look).
+- Review: `node tests/ui/mine-biomes-check.mjs` (muted, the Tenfold Shore
+  with its mines recast as each type) crops every biome's mines in place.
 
 ## Owner flags
 

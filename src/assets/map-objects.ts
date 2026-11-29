@@ -323,6 +323,41 @@ export const REUSED_OBJECT_ART: readonly ReusedObjectArt[] = (
   foot: { x, y },
 }));
 
+/**
+ * The land biomes a mine has a look for (bead bzc.200): the gold mine, the
+ * ore pit and the essence spring are drawn in the rock, soil and plants of
+ * the mountains of the ground under their entrance, grass first (the look
+ * of any other ground). Each type keeps one composition in every biome.
+ */
+export const MINE_BIOMES = [
+  "grass",
+  "jungle",
+  "steppe",
+  "badlands",
+  "wasteland",
+  "volcanic",
+  "snow",
+  "sand",
+  "frosting",
+  "swamp",
+] as const;
+
+export type MineBiome = (typeof MINE_BIOMES)[number];
+
+/** The mine types with a look per biome (bzc.200). */
+export const BIOME_MINE_TYPES = [
+  "gold-mine",
+  "ore-pit",
+  "essence-spring",
+] as const;
+
+const MINE_BIOME_SET: ReadonlySet<string> = new Set(MINE_BIOMES);
+
+/** Whether a ground is one a mine has a look for. */
+export function isMineBiome(ground: string): ground is MineBiome {
+  return MINE_BIOME_SET.has(ground);
+}
+
 /** A studio sprite of one object type (and one of its variants). */
 export interface MapObjectAsset extends ImageAsset {
   readonly category: "map-object";
@@ -343,11 +378,41 @@ const ART_ROWS: readonly (readonly [
   number,
   string,
 ])[] = [
-  // The four mines at 2x2-site scale, drawn on their 2x1 footprint (bzc.30).
+  // The mines at 2x2-site scale, drawn on their 2x1 footprint (bzc.30).
   ["sawmill", "", 108, 88, "sawmill-c#0"],
-  ["ore-pit", "", 102, 85, "ore-pit-b#0"],
-  ["essence-spring", "", 111, 107, "essence-spring-c#1"],
-  ["gold-mine", "", 120, 118, "gold-mine-b#2"],
+  // The gold mine, ore pit and essence spring, one look per biome, grass
+  // first (bead bzc.200, set mine-biomes): each type one composition, its
+  // rock and plants those of the biome's mountains.
+  ["gold-mine", "grass", 108, 101, "@mine-biomes/gold-base-a#2"],
+  ["gold-mine", "jungle", 108, 101, "@mine-biomes/gold-jungle-a#0"],
+  ["gold-mine", "steppe", 108, 101, "@mine-biomes/gold-steppe-a#0"],
+  ["gold-mine", "badlands", 108, 100, "@mine-biomes/gold-badlands-a#0"],
+  ["gold-mine", "wasteland", 108, 104, "@mine-biomes/gold-wasteland-a#0"],
+  ["gold-mine", "volcanic", 108, 99, "@mine-biomes/gold-volcanic-c#0"],
+  ["gold-mine", "snow", 108, 101, "@mine-biomes/gold-snow-a#0"],
+  ["gold-mine", "sand", 108, 98, "@mine-biomes/gold-sand-d#0"],
+  ["gold-mine", "frosting", 108, 101, "@mine-biomes/gold-frosting-b#0"],
+  ["gold-mine", "swamp", 115, 103, "@mine-biomes/gold-swamp-a#0"],
+  ["ore-pit", "grass", 111, 101, "@mine-biomes/ore-base-a#2"],
+  ["ore-pit", "jungle", 111, 101, "@mine-biomes/ore-jungle-a#0"],
+  ["ore-pit", "steppe", 111, 101, "@mine-biomes/ore-steppe-a#0"],
+  ["ore-pit", "badlands", 111, 101, "@mine-biomes/ore-badlands-a#0"],
+  ["ore-pit", "wasteland", 111, 101, "@mine-biomes/ore-wasteland-a#0"],
+  ["ore-pit", "volcanic", 111, 101, "@mine-biomes/ore-volcanic-c#0"],
+  ["ore-pit", "snow", 111, 101, "@mine-biomes/ore-snow-a#0"],
+  ["ore-pit", "sand", 111, 101, "@mine-biomes/ore-sand-a#0"],
+  ["ore-pit", "frosting", 111, 101, "@mine-biomes/ore-frosting-c#0"],
+  ["ore-pit", "swamp", 111, 101, "@mine-biomes/ore-swamp-a#0"],
+  ["essence-spring", "grass", 108, 93, "@mine-biomes/spring-base-a#2"],
+  ["essence-spring", "jungle", 114, 94, "@mine-biomes/spring-jungle-a#0"],
+  ["essence-spring", "steppe", 108, 93, "@mine-biomes/spring-steppe-a#0"],
+  ["essence-spring", "badlands", 108, 97, "@mine-biomes/spring-badlands-a#0"],
+  ["essence-spring", "wasteland", 108, 99, "@mine-biomes/spring-wasteland-a#0"],
+  ["essence-spring", "volcanic", 108, 93, "@mine-biomes/spring-volcanic-c#0"],
+  ["essence-spring", "snow", 108, 93, "@mine-biomes/spring-snow-a#0"],
+  ["essence-spring", "sand", 108, 90, "@mine-biomes/spring-sand-a#0"],
+  ["essence-spring", "frosting", 108, 93, "@mine-biomes/spring-frosting-c#0"],
+  ["essence-spring", "swamp", 114, 93, "@mine-biomes/spring-swamp-a#0"],
   ["haunted-mine", "", 109, 104, "haunted-mine-a#2"],
   ["windmill", "", 73, 105, "windmill-s1#2"],
   ["water-wheel", "", 98, 89, "water-wheel-a#0"],

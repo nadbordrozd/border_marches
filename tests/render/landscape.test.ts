@@ -28,6 +28,7 @@ import { FOG_TEXTURE_SIZE, fogTone } from "../../src/render/map/fog.ts";
 import {
   doodadEntries,
   featuredCells,
+  groundOf,
   mineType,
   objectEntries,
   pickupKey,
@@ -366,12 +367,21 @@ describe("fog, objects", () => {
       "haunted-mine",
     );
     const map = generateMap(1, { size: "SM" });
-    const keys = objectEntries(map.objects).flatMap((e) =>
-      e.sprites.map((s) => s.key),
-    );
-    // The mines' 2x2-scale art (bead bzc.30), not the older RESOURCE_MINES.
-    for (const type of ["sawmill", "ore-pit", "gold-mine", "essence-spring"])
-      expect(keys).toContain(`map-object-${type}`);
+    const entries = objectEntries(map.objects, groundOf(map));
+    const keys = entries.flatMap((e) => e.sprites.map((s) => s.key));
+    // The mines' 2x2-scale art (bead bzc.30), not the older RESOURCE_MINES;
+    // the gold mine, ore pit and essence spring in the biome under their
+    // entrance (bzc.200).
+    expect(keys).toContain("map-object-sawmill");
+    for (const obj of map.objects) {
+      const type = obj.kind === "mine" ? mineType(obj) : "";
+      if (!["ore-pit", "gold-mine", "essence-spring"].includes(type)) continue;
+      const key = entries.find((e) => e.objectId === obj.id)?.sprites[0]?.key;
+      const ground = map.cells[obj.y * map.width + obj.x]?.terrain;
+      expect(key).toBe(`map-object-${type}-${ground}`);
+    }
+    for (const type of ["ore-pit", "gold-mine", "essence-spring"])
+      expect(keys.some((k) => k.startsWith(`map-object-${type}-`))).toBe(true);
     for (const key of Object.values(RESOURCE_MINES))
       expect(keys).not.toContain(key);
     expect(keys).toContain(RESOURCE_PICKUPS.wood);

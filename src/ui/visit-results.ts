@@ -452,7 +452,7 @@ export function siteResult(
     title,
     sentence,
     text,
-    picture: objectPictureKey(obj),
+    picture: objectPictureKey(obj, state.map),
     // What the site holds, and whatever the line says it gave (bead
     // bzc.108: every granted thing is an inspectable card); a Mystery Bag
     // shows its artifact only once opened (bead bzc.105).

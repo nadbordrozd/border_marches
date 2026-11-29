@@ -16,7 +16,7 @@ import { createMap, objectCells } from "../../src/core/map/types.ts";
 import type { MapObject } from "../../src/core/map/types.ts";
 import { SEA_OBJECT_TYPE_IDS } from "../../src/data/sea-objects.ts";
 import { mapAssetList } from "../../src/render/map/assets.ts";
-import { objectEntries } from "../../src/render/map/scene.ts";
+import { groundOf, objectEntries } from "../../src/render/map/scene.ts";
 import {
   PERCH_ROCKS,
   SEA_CREATURE_LOOKS,
@@ -153,9 +153,7 @@ describe("sea looks (bead bzc.201)", () => {
 
   it("draws no ground shadow under anything on the water", () => {
     const map = seaShowcase();
-    const water = (x: number, y: number): boolean =>
-      map.cells[y * map.width + x]?.terrain === "water";
-    const entries = objectEntries(map.objects, water);
+    const entries = objectEntries(map.objects, groundOf(map));
     expect(entries.length).toBe(map.objects.length);
     for (const e of entries) expect(e.shadows, e.objectId).toEqual([]);
   });
@@ -182,7 +180,7 @@ describe("sea looks (bead bzc.201)", () => {
       data: { creature, count: 5 },
     });
     const on = (creature: string, wet: boolean) =>
-      objectEntries([monster(creature)], () => wet)[0]!;
+      objectEntries([monster(creature)], () => (wet ? "water" : "grass"))[0]!;
     // On land a creature stands with its shadow, as before.
     expect(on("jellyfish", false).shadows.length).toBe(1);
     expect(on("jellyfish", false).sprites[0]!.sea).toBeUndefined();
