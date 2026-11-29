@@ -237,7 +237,7 @@ export type PreBattleChoice = "fight" | "auto" | "retreat";
 
 function bandView(army: PreBattleArmy, kind: "own" | "enemy"): HTMLElement {
   const slots: ArmySlots = army.stacks.map((s) => ({ ...s }));
-  const band = armyBand(slots);
+  const band = armyBand(slots, kind === "enemy" ? { drills: [] } : {});
   band.classList.add("gm-battle-band");
   band.style.setProperty("--slots", String(Math.max(1, slots.length)));
   const head = el(

@@ -77,20 +77,18 @@ hit, and an enemy one as a worse target.
 
 ## 4. Roster
 
-| Tier | Unit        |  HP | Atk | Def | Dmg | Speed | Shots | Growth/week | Cost                          |   FV | Remains  | Ability              |
-| ---: | ----------- | --: | --: | --: | --: | ----: | ----: | ----------: | ----------------------------- | ---: | -------- | -------------------- |
-|    1 | Skeleton    |   9 |   5 |   4 |   2 |     4 |     - |          15 | 42 gold                       |   62 | `bones`  | Bony                 |
-|    2 | Ghoul       |  16 |   6 |   5 |   3 |     6 |     - |           9 | 115 gold                      |  107 | `corpse` | Two Claws            |
-|    3 | Banshee     |  20 |   7 |   5 |   5 |     5 |     6 |           6 | 260 gold                      |  200 | `corpse` | Wail                 |
-|    4 | Gravecaller |  32 |   8 |   7 |   6 |     4 |     - |           4 | 500 gold + 1 essence          |  242 | `corpse` | Caster: Second Shift |
-|    5 | Vampire     |  70 |  14 |  13 |  14 |     8 |     - |           2 | 1200 gold + 1 essence         |  736 | `corpse` | Life Drain, Mist     |
-|    6 | Late King   | 170 |  19 |  18 |  34 |     6 |     - |           1 | 3000 gold + 2 ore + 3 essence | 2167 | `bones`  | Royal Dread          |
+| Tier | Unit        |  HP | Atk | Def | Dmg | Speed | Shots | Growth/week | Cost                  |   FV | Remains  | Ability              |
+| ---: | ----------- | --: | --: | --: | --: | ----: | ----: | ----------: | --------------------- | ---: | -------- | -------------------- |
+|    1 | Skeleton    |  13 |   6 |   4 |   2 |     4 |     - |          15 | 42 gold               |   76 | `bones`  | Bony                 |
+|    2 | Ghoul       |  17 |   7 |   5 |   3 |     6 |     - |           9 | 115 gold              |  114 | `corpse` | Two Claws            |
+|    3 | Banshee     |  20 |   7 |   6 |   4 |     5 |     8 |           7 | 220 gold              |  184 | `corpse` | Wail                 |
+|    4 | Gravecaller |  28 |  10 |   9 |  11 |     5 |     - |           4 | 400 gold              |  342 | `corpse` | Caster: Second Shift |
+|    5 | Vampire     |  60 |  10 |  10 |  17 |     8 |     - |           2 | 1000 gold             |  639 | `corpse` | Life Drain, Mist     |
+|    6 | Late King   | 142 |  15 |  12 |  28 |     6 |     - |           1 | 2200 gold + 1 essence | 1482 | `bones`  | Royal Dread          |
 
-One week of all six dwellings: 10,625 gold (prices tuned by the balance
-beads, [BALANCE.md](BALANCE.md) sections 5, 8 and 9), 2 ore, 9 essence; fight value 7700. The slowest creature has Speed 4, so a full army moves 1500 a day.
-Stats, prices and growth change with plan item 11 of
-[CREATURES_V3.md](CREATURES_V3.md) (bead `border_marches-bzc.191`); until
-then the Ghouls' Two Claws strike with their old damage of 3.
+One week of all six dwellings: 9005 gold, 1 essence; fight value 7582. The
+slowest creature has Speed 4, so a full army moves 1500 a day.
+Stats, costs and growth are those of [CREATURES_V3.md](CREATURES_V3.md) section 13 (bead `border_marches-bzc.191`).
 
 ## 5. Abilities
 
@@ -127,6 +125,10 @@ A save made before bead bzc.188 that already holds the Bone Yard or the
 Drawing Room keeps the old Spare Parts or Mesmerise flag.
 
 ## 6. Combos
+
+The worked numbers below were computed with the creature stats from before
+bead `border_marches-bzc.191` (the tests pin them,
+`tests/core/battle/pinned-stats.ts`); the rules they show are unchanged.
 
 Worked on the real engine in `tests/core/battle/faction-combos.test.ts`.
 Enemy: Orc Brutes (HP 28, Atk 9, Def 6, Dmg 6).
@@ -173,7 +175,7 @@ section 3.2; the content bead fixes the final names.
 | Starting stats  | Attack 3, Defense 1, Power 1, Lore 1 | Attack 1, Defense 1, Power 2, Lore 2                                                   |
 | Stat pattern    | A, D, A, P, A, D, L, A, D, P         | P, L, P, A, L, P, D, P, L, A                                                           |
 | Starting skills | Offence 1, Riposte 1                 | Hush 1, Wellspring 1; page: Last Breath (the Hush tier 1 single-stack Harm, 20 + 10 P) |
-| Starting army   | 20 Skeletons, 5 Ghouls (FV 1775)     | 14 Skeletons, 4 Ghouls, 2 Gravecallers (FV 1780)                                       |
+| Starting army   | 16 Skeletons, 5 Ghouls (FV 1786)     | 10 Skeletons, 3 Ghouls, 2 Gravecallers (FV 1786)                                       |
 | Native terrain  | Wasteland                            | Wasteland                                                                              |
 | Command         | One More Time                        | Last Rites                                                                             |
 
@@ -237,8 +239,8 @@ building per day. Costs marked "common" are in
 | Charnel Pit (T2)                  | 800 gold, 2 wood, 5 ore              | Potter's Field         | Ghouls                                                                                                                 |
 | Wailing Tower (T3)                | 1200 gold, 5 wood, 5 ore             | Iron Railings          | Banshees                                                                                                               |
 | Funeral Parlour (T4)              | 2000 gold, 5 ore, 3 essence          | Charnel Pit            | Gravecallers                                                                                                           |
-| Manor (T5)                        | 4000 gold, 5 wood, 10 ore, 2 essence | Wailing Tower          | Vampires                                                                                                               |
-| Royal Mausoleum (T6)              | 8000 gold, 5 wood, 10 ore, 6 essence | Manor, Funeral Parlour | Late Kings                                                                                                             |
+| Manor (T5)                        | 3000 gold, 5 wood, 5 ore, 2 essence  | Wailing Tower          | Vampires                                                                                                               |
+| Royal Mausoleum (T6)              | 6000 gold, 5 wood, 10 ore, 4 essence | Manor, Funeral Parlour | Late Kings                                                                                                             |
 | Bone Yard (Drill)                 | 1000 gold, 5 ore                     | Iron Railings          | Skeletons gain Well Stitched                                                                                           |
 | Rot Cellar (Drill)                | 1000 gold, 5 wood, 1 essence         | Charnel Pit            | Ghouls gain Grave Rot                                                                                                  |
 | Drawing Room (Drill)              | 2500 gold, 5 ore, 2 essence          | Manor                  | Vampires gain Charm                                                                                                    |
@@ -246,10 +248,10 @@ building per day. Costs marked "common" are in
 | Family Crypt (special)            | 3000 gold, 10 ore, 2 essence         | Funeral Parlour        | While its owner holds it, that player's native stacks get up with half the health they started with instead of a third |
 | Hall of Ancestors (Keystone Hall) | the Keystone                         | City Hall              | Common Keystone effects, and its owner's native stacks can rise twice a battle                                         |
 
-Every building: 56,000 gold, 117 wood, 132 ore, 34 essence (26 buildings
+Every building: 53,000 gold, 117 wood, 127 ore, 32 essence (26 buildings
 with the three the town starts with and the Hall of Ancestors). The tier 6
 chain (Charnel Pit, Iron Railings, Wailing Tower, Funeral Parlour, Manor,
-Royal Mausoleum) costs 18,000 gold, 32 wood, 35 ore and 11 essence.
+Royal Mausoleum) costs 15,000 gold, 32 wood, 30 ore and 9 essence.
 
 ## 10. Art
 

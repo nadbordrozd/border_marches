@@ -1272,8 +1272,8 @@ async function openRecruit(
     "div.hs-army-slot.gm-recruit-stage",
     ...armyFigure(creature, 0).slice(0, 2),
   );
-  setTip(stage, () => creatureTip(creature));
-  const card = creatureCardLines(creature);
+  setTip(stage, () => creatureTip(creature, undefined, player.drills ?? []));
+  const card = creatureCardLines(creature, player.drills ?? []);
   const body = el(
     "div.gm-recruit",
     el(
@@ -1294,7 +1294,7 @@ async function openRecruit(
           "div.gm-recruit-abilities",
           ...card.map((t) =>
             el(
-              "div",
+              t.greyed === true ? "div.gm-card-greyed" : "div",
               el("b", t.name),
               t.text === "" ? "" : ": ",
               t.text === "" ? null : rulesText(t.text, { hover: true }),

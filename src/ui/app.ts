@@ -638,7 +638,7 @@ function mainMenu(params: URLSearchParams): Promise<GameState> {
         factionDetail.append(
           el(
             "p.gm-faction-birthright",
-            el("b", `Birthright, ${chosen.birthright.name}: `),
+            el("b", `Faction trait, ${chosen.birthright.name}: `),
             chosen.birthright.text,
           ),
         );

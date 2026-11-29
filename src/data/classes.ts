@@ -246,7 +246,7 @@ export const CHIEFTAIN: HeroClassDef = {
   portrait: "portrait-dinosaur-chieftain",
 };
 
-/** Knight Errant (FACTION_HUMANS 7). Army: 16 Squires, 7 Longbowmen. */
+/** Knight Errant (FACTION_HUMANS 7). Army: 13 Squires, 6 Longbowmen. */
 export const KNIGHT_ERRANT: HeroClassDef = {
   id: "knight-errant",
   name: "Knight Errant",
@@ -287,14 +287,14 @@ export const KNIGHT_ERRANT: HeroClassDef = {
   startingSkills: ["banner", "bulwark"],
   command: "single-combat",
   startingArmy: [
-    { creature: "squire", count: 16 },
-    { creature: "longbowman", count: 7 },
+    { creature: "squire", count: 13 },
+    { creature: "longbowman", count: 6 },
   ],
   sprite: "hero-knight-errant",
   portrait: "portrait-hero-knight-errant",
 };
 
-/** Enchanter (FACTION_HUMANS 7). Army: 12 Squires, 5 Longbowmen, 2 Friars. */
+/** Enchanter (FACTION_HUMANS 7). Army: 9 Squires, 3 Longbowmen, 2 Friars. */
 export const ENCHANTER: HeroClassDef = {
   id: "enchanter",
   name: "Enchanter",
@@ -336,15 +336,15 @@ export const ENCHANTER: HeroClassDef = {
   startingPage: "mend",
   command: "swear-in",
   startingArmy: [
-    { creature: "squire", count: 12 },
-    { creature: "longbowman", count: 5 },
+    { creature: "squire", count: 9 },
+    { creature: "longbowman", count: 3 },
     { creature: "friar", count: 2 },
   ],
   sprite: "hero-enchanter",
   portrait: "portrait-hero-enchanter",
 };
 
-/** Revenant (FACTION_UNDEAD 7). Army: 20 Skeletons, 5 Ghouls. */
+/** Revenant (FACTION_UNDEAD 7). Army: 16 Skeletons, 5 Ghouls. */
 export const REVENANT: HeroClassDef = {
   id: "revenant",
   name: "Revenant",
@@ -385,14 +385,14 @@ export const REVENANT: HeroClassDef = {
   startingSkills: ["onslaught", "riposte"],
   command: "one-more-time",
   startingArmy: [
-    { creature: "skeleton", count: 20 },
+    { creature: "skeleton", count: 16 },
     { creature: "ghoul", count: 5 },
   ],
   sprite: "hero-revenant",
   portrait: "portrait-hero-revenant",
 };
 
-/** Mortician (FACTION_UNDEAD 7). Army: 14 Skeletons, 4 Ghouls, 2 Gravecallers. */
+/** Mortician (FACTION_UNDEAD 7). Army: 10 Skeletons, 3 Ghouls, 2 Gravecallers. */
 export const MORTICIAN: HeroClassDef = {
   id: "mortician",
   name: "Mortician",
@@ -434,15 +434,15 @@ export const MORTICIAN: HeroClassDef = {
   startingPage: "last-breath",
   command: "last-rites",
   startingArmy: [
-    { creature: "skeleton", count: 14 },
-    { creature: "ghoul", count: 4 },
+    { creature: "skeleton", count: 10 },
+    { creature: "ghoul", count: 3 },
     { creature: "gravecaller", count: 2 },
   ],
   sprite: "hero-mortician",
   portrait: "portrait-hero-mortician",
 };
 
-/** Warlord (FACTION_GOBLINS 7). Army: 20 Goblins, 6 Bomb Chuckers. */
+/** Warlord (FACTION_GOBLINS 7). Army: 19 Goblins, 5 Bomb Chuckers. */
 export const WARLORD: HeroClassDef = {
   id: "warlord",
   name: "Warlord",
@@ -483,14 +483,14 @@ export const WARLORD: HeroClassDef = {
   startingSkills: ["onslaught", "wayfaring"],
   command: "heave-ho",
   startingArmy: [
-    { creature: "goblin", count: 20 },
-    { creature: "bomb-chucker", count: 6 },
+    { creature: "goblin", count: 19 },
+    { creature: "bomb-chucker", count: 5 },
   ],
   sprite: "hero-warlord",
   portrait: "portrait-hero-warlord",
 };
 
-/** Weatherwitch (FACTION_GOBLINS 7). Army: 16 Goblins, 4 Bomb Chuckers, 2 Boomshamans. */
+/** Weatherwitch (FACTION_GOBLINS 7). Army: 12 Goblins, 4 Bomb Chuckers, 2 Boomshamans. */
 export const WEATHERWITCH: HeroClassDef = {
   id: "weatherwitch",
   name: "Weatherwitch",
@@ -532,7 +532,7 @@ export const WEATHERWITCH: HeroClassDef = {
   startingPage: "thunderclap",
   command: "kaboom",
   startingArmy: [
-    { creature: "goblin", count: 16 },
+    { creature: "goblin", count: 12 },
     { creature: "bomb-chucker", count: 4 },
     { creature: "boomshaman", count: 2 },
   ],
@@ -540,7 +540,7 @@ export const WEATHERWITCH: HeroClassDef = {
   portrait: "portrait-hero-weatherwitch",
 };
 
-/** Nutcracker (FACTION_CANDY 7). Army: 20 Gingerbread Men, 6 Peppermint Archers. */
+/** Nutcracker (FACTION_CANDY 7). Army: 15 Gingerbread Men, 5 Peppermint Archers. */
 export const NUTCRACKER: HeroClassDef = {
   id: "nutcracker",
   name: "Nutcracker",
@@ -582,15 +582,15 @@ export const NUTCRACKER: HeroClassDef = {
   startingSkills: ["bulwark", "vanguard"],
   command: "crack",
   startingArmy: [
-    { creature: "gingerbread-man", count: 20 },
-    { creature: "peppermint-archer", count: 6 },
+    { creature: "gingerbread-man", count: 15 },
+    { creature: "peppermint-archer", count: 5 },
   ],
   sprite: "hero-nutcracker",
   portrait: "portrait-hero-nutcracker",
 };
 
 /**
- * Confectioner (FACTION_CANDY 7). Army: 14 Gingerbread Men, 5 Peppermint
+ * Confectioner (FACTION_CANDY 7). Army: 8 Gingerbread Men, 3 Peppermint
  * Archers, 2 Sugarplums.
  */
 export const CONFECTIONER: HeroClassDef = {
@@ -634,15 +634,15 @@ export const CONFECTIONER: HeroClassDef = {
   startingPage: "appointment",
   command: "come-in-dear",
   startingArmy: [
-    { creature: "gingerbread-man", count: 14 },
-    { creature: "peppermint-archer", count: 5 },
+    { creature: "gingerbread-man", count: 8 },
+    { creature: "peppermint-archer", count: 3 },
     { creature: "sugarplum", count: 2 },
   ],
   sprite: "hero-confectioner",
   portrait: "portrait-hero-confectioner",
 };
 
-/** Thane (FACTION_DWARVES 7). Army: 19 Tinkers, 5 Rivet Gunners. */
+/** Thane (FACTION_DWARVES 7). Army: 15 Tinkers, 5 Rivet Gunners. */
 export const THANE: HeroClassDef = {
   id: "thane",
   name: "Thane",
@@ -683,7 +683,7 @@ export const THANE: HeroClassDef = {
   startingSkills: ["bulwark", "marksmanship"],
   command: "ramming-speed",
   startingArmy: [
-    { creature: "tinker", count: 19 },
+    { creature: "tinker", count: 15 },
     { creature: "rivet-gunner", count: 5 },
   ],
   sprite: "hero-thane",
@@ -691,7 +691,7 @@ export const THANE: HeroClassDef = {
 };
 
 /**
- * Artificer (FACTION_DWARVES 7). Army: 16 Tinkers, 4 Rivet Gunners, 1
+ * Artificer (FACTION_DWARVES 7). Army: 12 Tinkers, 4 Rivet Gunners, 1
  * Mortar.
  */
 export const ARTIFICER: HeroClassDef = {
@@ -735,7 +735,7 @@ export const ARTIFICER: HeroClassDef = {
   startingPage: "jolt",
   command: "overpressure",
   startingArmy: [
-    { creature: "tinker", count: 16 },
+    { creature: "tinker", count: 12 },
     { creature: "rivet-gunner", count: 4 },
     { creature: "mortar", count: 1 },
   ],

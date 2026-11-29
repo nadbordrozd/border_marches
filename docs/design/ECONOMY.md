@@ -190,61 +190,40 @@ pile (7), an ore pile (4) and essence crystals (3).
 ### 8.1 Creature costs across factions
 
 Fight value (FV) is GAME_DESIGN 8.2. Gold per FV is the gold price alone.
+Stats and prices are those of [CREATURES_V3.md](CREATURES_V3.md) section 13
+(bead `border_marches-bzc.191`); the economy call is there.
 
-| Tier | Realm                                | Restless                          | Horde                               | Candy                                     | Deepforge                        | Lost World (reference)        |
-| ---: | ------------------------------------ | --------------------------------- | ----------------------------------- | ----------------------------------------- | -------------------------------- | ----------------------------- |
-|    1 | Squire 46 (0.71)                     | Skeleton 42 (0.68)                | Goblin 40 (0.69)                    | Gingerbread Man 40 (0.70)                 | Tinker 46 (0.70)                 | Caveman 50 (0.83)             |
-|    2 | Longbowman 115 (1.06)                | Ghoul 115 (1.07)                  | Bomb Chucker 110 (1.01)             | Peppermint Archer 120 (1.11)              | Rivet Gunner 120 (1.06)          | Spitter 110 (0.90)            |
-|    3 | Man-at-Arms 240 (1.14)               | Banshee 260 (1.30)                | Wolf Rider 190 (1.40)               | Taffy Wrangler 240 (1.29)                 | Gyrocopter 230 (1.39)            | Raptor 220 (1.27)             |
-|    4 | Friar 400 + 1 e (1.70)               | Gravecaller 500 + 1 e (2.07)      | Boomshaman 380 + 1 e (1.78)         | Sugarplum 430 + 1 e (1.89)                | Mortar 480 + 1 o (1.64)          | Shaman 450 + 1 e (1.16)       |
-|    5 | Knight 1050 + 2 o (1.20)             | Vampire 1200 + 1 e (1.63)         | Ogre 950 + 3 w (1.09)               | Gummy Bear 1100 + 1 e (1.28)              | Steam Tank 1150 + 2 o (1.30)     | Triceratops 1100 + 2 o (1.30) |
-|    6 | Dragonslayer 4000 + 3 o + 2 e (1.76) | Late King 3000 + 2 o + 3 e (1.38) | Orc Warboss 2500 + 5 w + 3 o (1.32) | Rock Candy Dragon 3600 + 1 o + 3 e (2.06) | Ironclad 4000 + 4 o + 2 e (1.71) | T-Rex 3000 + 4 o + 2 e (1.20) |
+| Tier | Realm                          | Restless                    | Horde                         | Candy                               | Deepforge                        | Lost World (reference)        |
+| ---: | ------------------------------ | --------------------------- | ----------------------------- | ----------------------------------- | -------------------------------- | ----------------------------- |
+|    1 | Squire 45 (0.56)               | Skeleton 42 (0.55)          | Goblin 30 (0.50)              | Gingerbread Man 42 (0.56)           | Tinker 44 (0.56)                 | Caveman 50 (0.83)             |
+|    2 | Longbowman 115 (0.88)          | Ghoul 115 (1.01)            | Bomb Chucker 100 (0.77)       | Peppermint Archer 115 (0.88)        | Rivet Gunner 115 (0.94)          | Spitter 110 (0.90)            |
+|    3 | Man-at-Arms 220 (1.10)         | Banshee 220 (1.20)          | Wolf Rider 200 (1.40)         | Taffy Wrangler 210 (1.50)           | Gyrocopter 220 (1.45)            | Raptor 220 (1.27)             |
+|    4 | Friar 400 (1.19)               | Gravecaller 400 (1.17)      | Boomshaman 380 (1.35)         | Sugarplum 400 (1.03)                | Mortar 420 (1.13)                | Shaman 450 + 1 e (1.16)       |
+|    5 | Knight 1000 (1.52)             | Vampire 1000 (1.56)         | Ogre 950 (1.24)               | Gummy Bear 1000 (1.55)              | Steam Tank 1000 + 1 o (1.25)     | Triceratops 1100 + 2 o (1.30) |
+|    6 | Dragonslayer 2400 + 1 e (1.40) | Late King 2200 + 1 e (1.48) | Orc Warboss 2300 + 2 o (1.35) | Rock Candy Dragon 2300 + 1 e (1.36) | Ironclad 1600 + 2 o + 1 e (1.23) | T-Rex 3000 + 4 o + 2 e (1.20) |
 
 | Per week, all six dwellings |  Realm | Restless |  Horde |  Candy | Deepforge | Lost World |
 | --------------------------- | -----: | -------: | -----: | -----: | --------: | ---------: |
-| Fight value                 |   8335 |     7700 |   7836 |   7505 |      8381 |       8899 |
-| Gold                        | 11,059 |   10,625 |   9340 | 10,880 |    11,554 |     10,230 |
-| Gold-equivalent of the rest |   5350 |     5900 |   5900 |   5650 |      4200 |       5600 |
-| Tier 6 chain, gold          | 18,000 |   18,000 | 16,000 | 17,750 |    18,000 |     18,000 |
+| Fight value                 |   8083 |     7582 |   8008 |   7808 |      7667 |       8899 |
+| Gold                        |   9205 |     9005 |   8920 |   9035 |      8471 |     10,230 |
+| Gold-equivalent of all      |   9605 |     9405 |   9220 |   9435 |      9471 |     13,830 |
+| Tier 6 chain, gold          | 15,000 |   15,000 | 13,800 | 14,950 |    15,000 |     18,000 |
 
-- **The Candy Kingdom (bzc.111, playable since bzc.117)** is priced by hand
-  to these scales ([FACTION_CANDY.md](FACTION_CANDY.md#4-roster)) and not
-  yet through the balance runs; the Rock Candy Dragon (2.06 gold per FV)
-  pays for Afters, a second attack each round that the FV formula does not
-  count. Its balance bead (bzc.118) measures it first.
-- **The Deepforge (bzc.130, playable since bzc.135)** is priced by hand to
-  these scales ([FACTION_DWARVES.md](FACTION_DWARVES.md#4-roster)) and not
-  yet through the balance runs; the FV formula counts the Mortar and the
-  Ironclad as shooters but sees neither Steam, the shells' delay and
-  splash, Ram nor Turret. Its balance bead (bzc.136) measures Steam first.
+- **A full week costs about 9,400 gold-equivalent** (wood and ore 150,
+  essence 400), against about 14,200 before bead bzc.191. Casters cost no
+  essence; creature essence is one a week for the Realm, Restless, Candy
+  Kingdom and Deepforge (the tier 6) and none for the Horde. Creature ore:
+  the Horde 2 a week, the Deepforge 4, the others none.
+- Fight value per 1000 gold mostly falls with tier (about 1800, 1100, 750,
+  850, 650, 600), so cheap stacks are bought first; a week of a higher tier
+  still beats a week of the tier below in battle, which fight value
+  understates.
+- The Lost World is not playable and keeps its MVP numbers.
 
-- **Prices tuned by the balance bead (bzc.24).** Simulated equal-cost
-  battles ([BALANCE.md](BALANCE.md)) moved eight prices: Squire 55 to 45,
-  Goblin 35 to 40, Banshee 240 to 260, Knight 1200 to 1050, Ogre 1050 to
-  950, Dragonslayer 3000 to 3500, Late King 2900 to 3600, Orc Warboss 2800
-  to 2500.
-- **Round 2 (bzc.36)** moved four more: Goblin 40 to 38, Vampire 1100 to
-  1200, Late King 3600 to 3000, Dragonslayer 3500 to 4000 (BALANCE.md
-  section 8). **Round 3 (bzc.38)** moved four: Squire 45 to 46, Skeleton
-  45 to 42, Goblin 38 to 37, Gravecaller 420 to 500 (BALANCE.md section
-  9). **Round 4 (bzc.40)** moved the Goblin: 37 to 40 gold with HP 8 to
-  10 (FV 52 to 58; BALANCE.md section 10). The week 1 ledgers (8.2) and tier 6 dates (8.3) below are
-  recomputed with these prices by `node tests/sim/run.mjs
-./tests/sim/ledger.ts`.
-- The rule: tiers 1 to 3 cost 0.7 to 1.4 gold per FV, rising with tier;
-  tier 5 and 6 cost 1.2 to 1.5 plus resources; **a caster costs about 1.7
-  to 2.1 and an essence**, because its pages are not in its FV (the
-  Gravecaller is the dearest since round 3: its summons and Pass on carried
-  the Restless's middle game).
-- Weekly gold differs by up to 18% (the Realm pays most, for the
-  strongest late game) and total weekly cost in gold at marketplace buying
-  prices by up to 8% (16,409; 16,525; 15,240; the Candy Kingdom 16,530;
-  the Deepforge 15,754).
-- Weekly FV differs on purpose. The Restless get a third of each dead
-  stack back inside the fight; the Horde's area Strikes and unretaliated
-  Cannonballs are not in the formula; the Realm's edge (extra turns,
-  covering fire) needs set-up. These three gaps are the first thing the
-  balance bead should measure.
+The week 1 ledgers (8.2) and tier 6 dates (8.3) below were computed with
+the prices before bead bzc.191: prices and dwellings are cheaper now, so
+their paths still work and finish earlier. They have not been recomputed
+(that runs `tests/sim`, a simulation).
 
 ### 8.2 Week 1: build and recruit paths
 
@@ -341,18 +320,14 @@ need the spring; the Restless depend on it most.
 
 ### 8.4 Steady state
 
-- Full weekly recruitment costs about 10,000 gold for each faction. A City
-  Hall (14,000 a week) covers it alone; a Town Hall and a gold mine
-  (12,250) nearly do.
-- One ore pit (14 a week) covers every faction's creature ore. **One
-  essence spring (7 a week) covers the Realm (6) and the Horde (4) but not
-  the Restless (9)**: they need the Essence Still, crystals or a second
-  spring, which is their standing constraint.
-- Wood: the Horde spends 11 a week on creatures and 179 on buildings and
-  is the only faction that stays short of it. The Realm and the Restless
-  run a wood surplus once the forts and guilds stand. Guilds, forts
-  and Drills are the new wood sinks: a v0.2 town takes 117 to 179 wood
-  against the MVP town's 80.
+- Full weekly recruitment costs about 9,000 gold for each faction. A City
+  Hall (14,000 a week) covers it and saves towards the next building; a Town
+  Hall alone (7000 a week) covers the first four tiers.
+- One ore pit covers every faction's creature ore, and one essence spring (7
+  a week) covers every faction's creatures (at most 1 essence a week):
+  essence is now for dwellings, guilds and specials.
+- Wood is spent on buildings only. Guilds, forts and Drills are the wood
+  sinks: a v0.2 town takes 117 to 169 wood against the MVP town's 80.
 - New gold sinks beside creatures: heroes (2500 each, up to 8), the fort
   and guild chains (10,000 and 5000 to 11,000), Drills and specials (7300
   to 9500), drill yards, curse lifting and artifact traders. A player with

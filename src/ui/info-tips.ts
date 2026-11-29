@@ -75,13 +75,57 @@ export function abilityText(id: string): { name: string; text: string } {
   }
 }
 
+/** One line of a creature's card: an ability, its trait or a Drill's. */
+export interface CardLine {
+  readonly name: string;
+  readonly text: string;
+  /** A Drill not built yet: the card greys it. */
+  readonly greyed?: boolean;
+}
+
+let viewerDrills: (() => readonly string[]) | null = null;
+
+/**
+ * Whose Drills a creature card shows as built when its caller names none:
+ * the game screen sets the viewing player's (null outside a game).
+ */
+export function setViewerDrills(
+  source: (() => readonly string[]) | null,
+): void {
+  viewerDrills = source;
+}
+
+/** A creature's Drill lines: greyed, with the building, until built. */
+function drillLines(id: string, drills: readonly string[]): CardLine[] {
+  return FACTIONS.flatMap((f) => {
+    const tree = f.town;
+    if (tree === null) return [];
+    return tree.order.flatMap((b) => {
+      const building = tree.buildings[b];
+      const drill = building?.drill;
+      if (building === undefined || drill?.creature !== id) return [];
+      const built = drills.includes(`${id}:${drill.ability}`);
+      const { name, text } = abilityText(drill.ability);
+      return [
+        {
+          name: `${name} (${building.name}${built ? "" : ", not built"})`,
+          text,
+          ...(built ? {} : { greyed: true }),
+        },
+      ];
+    });
+  });
+}
+
 /**
  * What a creature's card says of it, in CREATURES_V3 8's order: its own
- * abilities (or what its caster's pages do), then its faction's trait.
+ * abilities (or what its caster's pages do), its faction's trait, then its
+ * Drill, greyed until `drills` (the owner's flags) holds it.
  */
 export function creatureCardLines(
   id: string,
-): ReadonlyArray<{ name: string; text: string }> {
+  drills: readonly string[] = viewerDrills?.() ?? [],
+): readonly CardLine[] {
   if (!isCreatureId(id)) return [];
   const def = getCreature(id);
   const trait = FACTIONS.find((f) => f.id === def.faction)?.birthright;
@@ -89,11 +133,16 @@ export function creatureCardLines(
     ...creatureAbilities(def).map((a) => abilityText(a)),
     ...(def.casterCard ? [def.casterCard] : []),
     ...(trait ? [{ name: trait.name, text: trait.text }] : []),
+    ...drillLines(id, drills),
   ];
 }
 
 /** A creature's card: tier, faction, stats, growth, cost and abilities. */
-export function creatureTip(id: string, count?: number): HTMLElement | string {
+export function creatureTip(
+  id: string,
+  count?: number,
+  drills?: readonly string[],
+): HTMLElement | string {
   if (!isCreatureId(id)) return id;
   const def = getCreature(id);
   const faction = FACTIONS.find((f) => f.id === def.faction)?.name;
@@ -112,13 +161,15 @@ export function creatureTip(id: string, count?: number): HTMLElement | string {
   );
   stats.style.gridTemplateColumns = "auto auto auto auto";
   const lines: Array<HTMLElement | string | null> = [stats];
-  const card = creatureCardLines(id);
+  const card = creatureCardLines(id, drills);
   if (card.length > 0) {
     lines.push(el("div.gm-tip-section", "Abilities"));
     for (const t of card) {
       lines.push(
         el(
-          "div.gm-tip-line",
+          t.greyed === true
+            ? "div.gm-tip-line.gm-card-greyed"
+            : "div.gm-tip-line",
           el("b.gm-tip-ability", t.name),
           t.text === "" ? "" : `: ${t.text}`,
         ),

@@ -132,25 +132,24 @@ Heave-Ho, the Change Places page, Come In, Dear).
 
 ## 4. Roster
 
-| Tier | Unit              |  HP | Atk | Def | Dmg | Speed | Shots | Growth/week | Cost                          |   FV | Abilities             |
-| ---: | ----------------- | --: | --: | --: | --: | ----: | ----: | ----------: | ----------------------------- | ---: | --------------------- |
-|    1 | Gingerbread Man   |   9 |   4 |   3 |   2 |     6 |     - |          15 | 40 gold                       |   57 | Run, Run              |
-|    2 | Peppermint Archer |  11 |   7 |   3 |   3 |     5 |    10 |           9 | 120 gold                      |  108 | Sitting Ducks         |
-|    3 | Taffy Wrangler    |  24 |   8 |   6 |   5 |     6 |     - |           7 | 240 gold                      |  186 | Lasso                 |
-|    4 | Sugarplum         |  30 |   7 |   7 |   6 |     6 |     - |           4 | 430 gold + 1 essence          |  228 | Caster: Late Bell     |
-|    5 | Gummy Bear        |  95 |  12 |  15 |  14 |     4 |     - |           2 | 1100 gold + 1 essence         |  857 | Chewy                 |
-|    6 | Rock Candy Dragon | 150 |  18 |  16 |  28 |     7 |     - |           1 | 3600 gold + 1 ore + 3 essence | 1750 | Crystal Breath, Flies |
+| Tier | Unit              |  HP | Atk | Def | Dmg | Speed | Shots | Growth/week | Cost                  |   FV | Abilities             |
+| ---: | ----------------- | --: | --: | --: | --: | ----: | ----: | ----------: | --------------------- | ---: | --------------------- |
+|    1 | Gingerbread Man   |   9 |   6 |   3 |   3 |     6 |     - |          15 | 42 gold               |   75 | Run, Run              |
+|    2 | Peppermint Archer |  16 |   7 |   3 |   3 |     5 |    10 |           9 | 115 gold              |  130 | Sitting Ducks         |
+|    3 | Taffy Wrangler    |  18 |   6 |   7 |   4 |     6 |     - |           7 | 210 gold              |  140 | Lasso                 |
+|    4 | Sugarplum         |  36 |   9 |  10 |  11 |     6 |     - |           4 | 400 gold              |  388 | Caster: Late Bell     |
+|    5 | Gummy Bear        |  90 |  11 |  12 |  10 |     4 |     - |           2 | 1000 gold             |  645 | Chewy                 |
+|    6 | Rock Candy Dragon | 167 |  14 |  13 |  31 |     7 |     - |           1 | 2300 gold + 1 essence | 1691 | Crystal Breath, Flies |
 
-One week of all six dwellings: 10,880 gold, 1 ore, 9 essence; fight value
-7505 on paper: Crystal Breath, Chewy (half of one blow a round), Lasso and
-Sticky are not in the fight value formula. Stats, costs and growth are still
-those from before CREATURES_V3; its section 5.2 changes them in a later work
-item. The slowest creature has Speed 4 (Gummy Bears), so a full army moves
-1500 a day; an early army of Gingerbread Men and Peppermint Archers moves 1550.
+One week of all six dwellings: 9035 gold, 1 essence; fight value 7808 on
+paper: Crystal Breath, Chewy (half of one blow a round), Lasso and Sticky
+are not in the fight value formula. Stats, costs and growth are those of [CREATURES_V3.md](CREATURES_V3.md) section 13 (bead `border_marches-bzc.191`).
+The slowest creature has Speed 4 (Gummy Bears), so a full army moves 1500 a
+day; an early army of Gingerbread Men and Peppermint Archers moves 1550.
 
 The Gingerbread Man is the fastest tier 1 (Speed 6): it reaches the enemy
-first, sticks it and runs home. The Gummy Bear is a slow wall: its Defense
-15 is the highest of the playable tier 5s. Every creature is new art
+first, sticks it and runs home. The Gummy Bear is a slow wall: 90
+health and Chewy. Every creature is new art
 (section 10).
 
 ## 5. Abilities
@@ -198,6 +197,10 @@ Stuck needs makers and users outside the Kingdom (section 3):
 
 ## 6. Combos
 
+The worked numbers below were computed with the creature stats from before
+bead `border_marches-bzc.191` (the tests pin them,
+`tests/core/battle/pinned-stats.ts`); the rules they show are unchanged.
+
 Hero: a Nutcracker with Attack 2 and Defense 2. Enemies are MVP neutrals:
 Orc Brutes (HP 28, Atk 9, Def 6, Dmg 6, Speed 4) and neutral Bomb Chuckers
 (HP 12, Atk 6, Def 3, Dmg 3, Speed 4). Each is reproduced by
@@ -240,7 +243,7 @@ section 3.2, as in the other faction documents. Weights are 0 to 10
 | Starting stats  | Attack 2, Defense 2, Power 1, Lore 1               | Attack 1, Defense 1, Power 2, Lore 2                                              |
 | Stat pattern    | D, A, D, P, A, D, L, A, D, P                       | L, P, L, D, P, L, A, P, L, D                                                      |
 | Starting skills | Armour 1, Tactics 1                                | Clock 1, Parley 1; page: Appointment (the Clock tier 1 scheduled Harm, 24 + 12 P) |
-| Starting army   | 20 Gingerbread Men, 6 Peppermint Archers (FV 1788) | 14 Gingerbread Men, 5 Peppermint Archers, 2 Sugarplums (FV 1794)                  |
+| Starting army   | 15 Gingerbread Men, 5 Peppermint Archers (FV 1775) | 8 Gingerbread Men, 3 Peppermint Archers, 2 Sugarplums (FV 1766)                   |
 | Native terrain  | Frosting                                           | Frosting                                                                          |
 | Command         | Crack!                                             | Come In, Dear                                                                     |
 | Mount (art)     | a candy-striped rocking horse                      | a marzipan pig                                                                    |
@@ -318,8 +321,8 @@ building per day. Costs marked "common" are in
 | Mint Range (T2)                  | 750 gold, 5 wood, 1 essence          | Gingerbread House           | Peppermint Archers                                                                                                                                                                                  |
 | Taffy Ranch (T3)                 | 1200 gold, 10 wood                   | Candy-Cane Fence            | Taffy Wranglers                                                                                                                                                                                     |
 | Sugarplum Bower (T4)             | 2000 gold, 5 wood, 4 essence         | Mint Range                  | Sugarplums                                                                                                                                                                                          |
-| Gummy Den (T5)                   | 3800 gold, 10 wood, 3 ore, 3 essence | Taffy Ranch                 | Gummy Bears                                                                                                                                                                                         |
-| Rock Candy Grotto (T6)           | 8000 gold, 10 wood, 5 ore, 8 essence | Gummy Den, Sugarplum Bower  | Rock Candy Dragons                                                                                                                                                                                  |
+| Gummy Den (T5)                   | 3000 gold, 10 wood, 3 ore, 2 essence | Taffy Ranch                 | Gummy Bears                                                                                                                                                                                         |
+| Rock Candy Grotto (T6)           | 6000 gold, 10 wood, 5 ore, 4 essence | Gummy Den, Sugarplum Bower  | Rock Candy Dragons                                                                                                                                                                                  |
 | Bread Oven (Drill)               | 800 gold, 5 wood                     | Gingerbread House           | Gingerbread Men gain Hot from the Oven                                                                                                                                                              |
 | Mint Press (Drill)               | 1000 gold, 5 wood, 1 essence         | Mint Range                  | Peppermint Archers gain Cool Mint                                                                                                                                                                   |
 | Pulling Hooks (Drill)            | 1500 gold, 10 wood                   | Taffy Ranch                 | Taffy Wranglers gain Tight Knot                                                                                                                                                                     |
@@ -327,10 +330,10 @@ building per day. Costs marked "common" are in
 | Larder (special)                 | 3000 gold, 5 wood, 3 essence         | Sugarplum Bower             | While its owner holds it, in that player's battles: when a native stack ends a walk on sweets, the sweets are consumed and the stack gains Hastened, clock 2, and is healed 5 x its count, reviving |
 | The Four O'Clock (Keystone Hall) | the Keystone                         | City Hall                   | Common Keystone effects, and every native stack in its owner's armies starts each battle Hastened, clock 1                                                                                          |
 
-Every building: 50,050 gold, 150 wood, 70 ore, 32 essence (25 buildings
+Every building: 47,250 gold, 150 wood, 70 ore, 27 essence (25 buildings
 with the three the town starts with and the Four O'Clock). The tier 6 chain
 (Mint Range, Candy-Cane Fence, Taffy Ranch, Sugarplum Bower, Gummy Den,
-Rock Candy Grotto) costs 17,750 gold, 55 wood, 8 ore and 16 essence: the
+Rock Candy Grotto) costs 14,950 gold, 55 wood, 8 ore and 11 essence: the
 lightest on ore and the hungriest for essence of the four.
 
 - **The Bakery is the one special that is not income.** The other three
@@ -347,12 +350,12 @@ lightest on ore and the hungriest for essence of the four.
 - Lean: **essence**, then gold. The Restless lean on ore and essence, the
   Realm on gold and wood, the Horde on wood.
 
-| Faction | Leans on      | All buildings (gold / wood / ore / essence) | One week of creatures         |
-| ------- | ------------- | ------------------------------------------- | ----------------------------- |
-| Candy   | Essence, gold | 50,050 / 150 / 70 / 32                      | 10,880 gold, 1 ore, 9 essence |
+| Faction | Leans on      | All buildings (gold / wood / ore / essence) | One week of creatures |
+| ------- | ------------- | ------------------------------------------- | --------------------- |
+| Candy   | Essence, gold | 47,250 / 150 / 70 / 27                      | 9035 gold, 1 essence  |
 
-Neutral garrison of a Candy town: 26 Gingerbread Men and 8 Peppermint
-Archers (FV 2346; the Restless's is 2344). Starting militia (RULES_V2 5.5):
+Neutral garrison of a Candy town: 20 Gingerbread Men and 7 Peppermint
+Archers (FV 2410; the Restless's is 2394). Starting militia (RULES_V2 5.5):
 15 Gingerbread Men. Town names, in order of use: Sugarloaf, Toffee Hollow,
 Marzipan Mews, Fudgecombe, Gumdrop Green.
 

@@ -83,8 +83,8 @@ export const LOST_WORLD_TOWN: TownTreeDef = {
 export const REALM_TOWN: TownTreeDef = {
   ...REALM_TREE,
   neutralGarrison: [
-    { creature: "squire", count: 20 },
-    { creature: "longbowman", count: 8 },
+    { creature: "squire", count: 16 },
+    { creature: "longbowman", count: 7 },
   ],
   townNames: ["Oathmere", "Kingsbridge", "Lancefold", "Brightwater", "Tilting"],
   // The MVP camp family, a fallback only: v0.2 towns draw townArt (bzc.15).
@@ -94,8 +94,8 @@ export const REALM_TOWN: TownTreeDef = {
 export const CHURCHYARD_TOWN: TownTreeDef = {
   ...CHURCHYARD_TREE,
   neutralGarrison: [
-    { creature: "skeleton", count: 24 },
-    { creature: "ghoul", count: 8 },
+    { creature: "skeleton", count: 21 },
+    { creature: "ghoul", count: 7 },
   ],
   townNames: [
     "Lychgate",
@@ -111,8 +111,8 @@ export const CHURCHYARD_TOWN: TownTreeDef = {
 export const WARCAMP_TOWN: TownTreeDef = {
   ...WARCAMP_TREE,
   neutralGarrison: [
-    { creature: "goblin", count: 30 },
-    { creature: "bomb-chucker", count: 8 },
+    { creature: "goblin", count: 28 },
+    { creature: "bomb-chucker", count: 7 },
   ],
   townNames: ["Grabbit", "Snotgully", "Boomtown", "Krak's Heap", "Muckmire"],
   art: "goblin",
@@ -121,8 +121,8 @@ export const WARCAMP_TOWN: TownTreeDef = {
 export const CONFECTIONERY_TOWN: TownTreeDef = {
   ...CONFECTIONERY_TREE,
   neutralGarrison: [
-    { creature: "gingerbread-man", count: 26 },
-    { creature: "peppermint-archer", count: 8 },
+    { creature: "gingerbread-man", count: 20 },
+    { creature: "peppermint-archer", count: 7 },
   ],
   townNames: [
     "Sugarloaf",
@@ -138,8 +138,8 @@ export const CONFECTIONERY_TOWN: TownTreeDef = {
 export const STEAMWORKS_TOWN: TownTreeDef = {
   ...STEAMWORKS_TREE,
   neutralGarrison: [
-    { creature: "tinker", count: 22 },
-    { creature: "rivet-gunner", count: 8 },
+    { creature: "tinker", count: 19 },
+    { creature: "rivet-gunner", count: 7 },
   ],
   townNames: [
     "Kettlehold",

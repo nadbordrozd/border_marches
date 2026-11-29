@@ -397,13 +397,13 @@ export const KEYWORDS: readonly KeywordDef[] = [
     id: "native",
     term: "Native",
     forms: [cap("natives?")],
-    text: "A stack whose creature belongs to the hero's faction. Natives get the faction's birthright.",
+    text: "A stack whose creature belongs to the hero's faction. Natives get the faction's trait.",
   },
   {
     id: "get-up",
     term: "Get up",
     forms: ["gets? up", "got up", "Rise Again", "Not Done Yet"],
-    text: "Undead birthright, Rise Again: a dead native stack that left remains returns at the next round start with a third of its starting health, once a battle. What rose stays after a battle won.",
+    text: "The Restless trait, Rise Again: a dead native stack that left remains returns at the next round start with a third of its starting health, once a battle. What rose stays after a battle won.",
   },
   {
     id: "launched",

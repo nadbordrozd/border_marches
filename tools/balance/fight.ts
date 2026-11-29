@@ -276,23 +276,6 @@ function scripted(state: BattleState, careful: boolean): BattleAction {
 // ---------------------------------------------------------------------------
 // The fight
 
-/**
- * The proposed Rise Again: a stack that gets up has a third of the health
- * it started with (the engine's own rule is a third of its count). Patched
- * onto the state after the engine's get-up.
- */
-function getUpByHealth(state: BattleState, id: string): BattleState {
-  return {
-    ...state,
-    stacks: state.stacks.map((s) => {
-      if (s.id !== id) return s;
-      const hp = Math.ceil((s.initialCount * s.creature.hp) / 3);
-      const count = Math.ceil(hp / s.creature.hp);
-      return { ...s, count, topHp: hp - (count - 1) * s.creature.hp };
-    }),
-  };
-}
-
 export function fight(
   rules: Rules,
   attacker: Army,
@@ -319,9 +302,6 @@ export function fight(
     const before = state;
     const step = applyAction(state, action);
     state = step.state;
-    if (rules.risenStay)
-      for (const e of step.events)
-        if (e.type === "getUp") state = getUpByHealth(state, e.stackId);
     for (const e of step.events) {
       if (e.type !== "damage" && e.type !== "harm") continue;
       const target = before.stacks.find((s) => s.id === e.targetId);
@@ -350,7 +330,6 @@ export function fight(
     for (const s of state.stacks) {
       if (s.owner !== side || s.summoned || s.count <= 0) continue;
       byHp += worth(s, (s.count - 1) * s.creature.hp + s.topHp);
-      if (s.risen === true && !rules.risenStay) continue;
       value += s.count * creatureFightValue(s.creature);
     }
     left[side] = value / Math.max(1, armyValue(army));

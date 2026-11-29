@@ -145,7 +145,7 @@ let week: number | undefined;
 
 /**
  * One recruit week: the mean over the playable factions of a week's growth
- * of tiers 1-3 in fight value (about 3200 when this was written).
+ * of tiers 1-3 in fight value (about 3470 since bead bzc.191).
  */
 export function recruitWeek(): number {
   if (week === undefined) {

@@ -10,11 +10,13 @@ import type {
   HeroBattleStats,
 } from "../../../src/core/battle/index.ts";
 import { getCreature } from "../../../src/data/creatures.ts";
+import { pinned } from "../../core/battle/pinned-stats.ts";
 
 export const at = (col: number, row: number): Hex => ({ col, row });
 
 export function unit(id: string, count: number, hex: Hex): BattleStackSetup {
-  return { creature: battleStatsFromCreature(getCreature(id)), count, hex };
+  const { id: known } = getCreature(id);
+  return { creature: battleStatsFromCreature(pinned(known)), count, hex };
 }
 
 /** A battle without obstacles from explicit stacks. */

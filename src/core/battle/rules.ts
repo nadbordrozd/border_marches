@@ -122,7 +122,7 @@ export function riposteReach(state: Sides, side: BattleSide): number {
 
 /**
  * Retaliations a stack may make this round (1 by default): Riposte gives
- * its side's strongest stacks 2; Shield Wall makes a Shielded stack
+ * its side's strongest stacks 2; Return in Kind (id shield-wall) makes a Shielded stack
  * unlimited.
  */
 export function retaliationLimit(

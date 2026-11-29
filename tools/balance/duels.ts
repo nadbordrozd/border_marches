@@ -6,18 +6,17 @@
  *
  *   node tools/sim/run-ts.mjs tools/balance/duels.ts [options]
  *
- *   --rules current,proposed   which roster to measure (default both)
+ *   --rules current,drilled    the game's creatures, without or with every
+ *                              Drill (default current)
  *   --section roster,values,tiers,peers,armies,guards   (default all but
  *                              roster)
  *   --seeds 3                  obstacle seeds per duel and side order
  *   --detail                   every duel of the tier ladder by creature
  *
- * `current` reads src/data; `proposed` is the prototype of
- * tools/balance/proposal.ts (nothing in the game changes).
+ * Everything is read from src/data, so the tables are the game as it is.
  */
 import { fight } from "./fight.ts";
 import type { Army, Fought, Loss, Policy } from "./fight.ts";
-import { proposedRules } from "./proposal.ts";
 import {
   FACTIONS,
   SHORT,
@@ -35,7 +34,7 @@ function option(name: string, fallback: string): string {
 const SECTIONS = option("section", "values,tiers,peers,armies,guards").split(
   ",",
 );
-const RULES = option("rules", "current,proposed").split(",");
+const RULES = option("rules", "current").split(",");
 const SEEDS = Array.from(
   { length: Number(option("seeds", "3")) },
   (_, i) => 11 + 17 * i,
@@ -482,7 +481,7 @@ function guardsSection(rules: Rules): void {
 
 const started = Date.now();
 for (const id of RULES) {
-  const rules = id === "proposed" ? proposedRules() : currentRules();
+  const rules = currentRules(id === "drilled");
   console.log(`## Rules: ${rules.id}\n`);
   if (SECTIONS.includes("roster")) rosterSection(rules);
   if (SECTIONS.includes("values")) valuesSection(rules);

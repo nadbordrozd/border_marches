@@ -377,7 +377,7 @@ function townCard(faction: string): TipBody {
         ? null
         : el(
             "div.gm-tip-line",
-            el("b.gm-tip-ability", `Birthright: ${f.birthright.name}`),
+            el("b.gm-tip-ability", `Faction trait: ${f.birthright.name}`),
             `: ${f.birthright.text}`,
           ),
       signedLine(
@@ -477,7 +477,7 @@ function resourceCard(id: string): TipBody {
 export function entryCard(entry: GalleryEntry): TipBody {
   switch (entry.kind) {
     case "creature":
-      return creatureTip(entry.id);
+      return creatureTip(entry.id, undefined, []);
     case "summon":
       return summonCard(entry.id);
     case "hero-class":

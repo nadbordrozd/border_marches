@@ -78,11 +78,11 @@ function rich(s: GameState): GameState {
 
 const TOTALS: Record<string, [number, number, number, number, number]> = {
   // [buildings, gold, wood, ore, essence] (FACTION_* section 9)
-  humans: [25, 52500, 155, 104, 22],
-  undead: [26, 56000, 117, 132, 34],
-  goblins: [24, 45800, 179, 72, 13],
-  candy: [25, 50050, 150, 70, 32],
-  dwarves: [25, 50800, 125, 128, 19],
+  humans: [25, 49500, 155, 99, 20],
+  undead: [26, 53000, 117, 127, 32],
+  goblins: [24, 43600, 169, 72, 13],
+  candy: [25, 47250, 150, 70, 27],
+  dwarves: [25, 47800, 125, 123, 19],
 };
 
 const FIRST_DWELLING: Record<string, [string, string, number]> = {

@@ -1514,6 +1514,11 @@ export interface ArmyBandOptions extends HeroArmyOptions {
    * bzc.61): every slot of this band is a place to put it.
    */
   pickedElsewhere?: ArmySlotView | null;
+  /**
+   * Whose Drills the creature cards show as built (an enemy's band passes
+   * none); unset, the viewing player's.
+   */
+  drills?: readonly string[];
 }
 
 /**
@@ -1550,7 +1555,9 @@ export function armyBand(
       const creature = v.creature;
       cell.append(...armyFigure(creature, v.count));
       cell.setAttribute("aria-label", `${v.count} ${v.name}`);
-      setTip(cell, () => withHint(creatureTip(creature, v.count), hint));
+      setTip(cell, () =>
+        withHint(creatureTip(creature, v.count, options.drills), hint),
+      );
     }
     if (picked === v.slot) cell.classList.add("hs-selected");
     if (onSlot !== undefined) {

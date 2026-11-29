@@ -205,16 +205,21 @@ There is no weekly neutral growth in the MVP.
 Stats are on the same scale as the [Lost World tiers](FACTION_LOST_WORLD.md#2-roster).
 Each has at most one simple, deterministic ability.
 
+The Goblin, Skeleton, Bomb Chucker, Wolf Rider, Ogre and Orc Warboss are
+the faction creatures' records; their numbers below are those of
+[CREATURES_V3.md](CREATURES_V3.md) section 13, and their abilities are the
+faction creatures' (CREATURES_V3 section 3), not those of this table.
+
 | Tier | Creature              |  HP | Atk | Def | Dmg | Speed | Shots | Ability                                                                    |   FV |
 | ---: | --------------------- | --: | --: | --: | --: | ----: | ----: | -------------------------------------------------------------------------- | ---: |
-|    1 | Goblin                |  10 |   4 |   2 |   2 |     5 |     - | -                                                                          |   58 |
-|    1 | Skeleton              |   9 |   5 |   4 |   2 |     4 |     - | **Bony**: ranged attacks deal half damage to it                            |   62 |
-|    2 | Bomb Chucker (ranged) |  12 |   6 |   3 |   3 |     4 |     8 | -                                                                          |  109 |
-|    2 | Wolf Rider            |  18 |   7 |   5 |   4 |     8 |     - | -                                                                          |  136 |
+|    1 | Goblin                |   8 |   6 |   4 |   2 |     5 |     - | -                                                                          |   60 |
+|    1 | Skeleton              |  13 |   6 |   4 |   2 |     4 |     - | **Bony**: ranged attacks deal half damage to it                            |   76 |
+|    2 | Bomb Chucker (ranged) |  15 |   7 |   4 |   3 |     4 |     8 | -                                                                          |  130 |
+|    2 | Wolf Rider            |  16 |   8 |   4 |   5 |     8 |     - | -                                                                          |  143 |
 |    3 | Orc Brute             |  28 |   9 |   6 |   6 |     4 |     - | **Bully**: +50% damage to a stack that has lost creatures                  |  227 |
 |    4 | Troll                 |  50 |  11 |   9 |  10 |     5 |     - | **Regenerate**: at the start of its turn its top creature heals to full HP |  447 |
-|    5 | Ogre                  |  90 |  14 |  12 |  16 |     4 |     - | -                                                                          |  873 |
-|    6 | Orc Warboss           | 140 |  17 |  15 |  30 |     6 |     - | **Warcry**: other friendly stacks adjacent to the Warboss get +2 Defense   | 1685 |
+|    5 | Ogre                  |  74 |  11 |  10 |  19 |     5 |     - | -                                                                          |  769 |
+|    6 | Orc Warboss           | 161 |  15 |  11 |  34 |     6 |     - | **Warcry**: other friendly stacks adjacent to the Warboss get +2 Defense   | 1702 |
 
 ### 8.2 Fight value (for sizing guards only)
 
@@ -275,12 +280,12 @@ The strongest force on the map: five stacks, defenders of a fortified town
 
 | Stack        | Count |        FV |
 | ------------ | ----: | --------: |
-| Orc Warboss  |     4 |      6740 |
-| Ogre         |     8 |      6984 |
+| Orc Warboss  |     4 |      6808 |
+| Ogre         |     8 |      6152 |
 | Troll        |    14 |      6258 |
 | Orc Brute    |    30 |      6810 |
-| Bomb Chucker |    30 |      3270 |
-| **Total**    |       | **30062** |
+| Bomb Chucker |    30 |      3900 |
+| **Total**    |       | **29928** |
 
 For scale: a Lost World army that recruited everything from the start through
 week 4 has an FV of about 33000 before losses

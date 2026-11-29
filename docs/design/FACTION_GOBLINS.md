@@ -90,26 +90,22 @@ does not stretch it.
 
 ## 4. Roster
 
-| Tier | Unit         |  HP | Atk | Def | Dmg | Speed | Shots | Growth/week | Cost                       |   FV | Abilities           |
-| ---: | ------------ | --: | --: | --: | --: | ----: | ----: | ----------: | -------------------------- | ---: | ------------------- |
-|    1 | Goblin       |  10 |   4 |   2 |   2 |     5 |     - |          20 | 40 gold                    |   58 | Dirty Fighting      |
-|    2 | Bomb Chucker |  12 |   6 |   3 |   3 |     4 |     8 |          10 | 110 gold                   |  109 | Splash Bomb         |
-|    3 | Wolf Rider   |  18 |   7 |   5 |   4 |     8 |     - |           8 | 190 gold                   |  136 | Savage Bite         |
-|    4 | Boomshaman   |  28 |   7 |   6 |   6 |     5 |     - |           4 | 380 gold + 1 essence       |  214 | Caster: Thunderclap |
-|    5 | Ogre         |  90 |  14 |  12 |  16 |     4 |     - |           2 | 950 gold + 3 wood          |  873 | Smash               |
-|    6 | Orc Warboss  | 160 |  18 |  15 |  32 |     6 |     - |           1 | 2500 gold + 5 wood + 3 ore | 1896 | Cleave              |
+| Tier | Unit         |  HP | Atk | Def | Dmg | Speed | Shots | Growth/week | Cost              |   FV | Abilities           |
+| ---: | ------------ | --: | --: | --: | --: | ----: | ----: | ----------: | ----------------- | ---: | ------------------- |
+|    1 | Goblin       |   8 |   6 |   4 |   2 |     5 |     - |          20 | 30 gold           |   60 | Dirty Fighting      |
+|    2 | Bomb Chucker |  15 |   7 |   4 |   3 |     4 |     8 |          10 | 100 gold          |  130 | Splash Bomb         |
+|    3 | Wolf Rider   |  16 |   8 |   4 |   5 |     8 |     - |           8 | 200 gold          |  143 | Savage Bite         |
+|    4 | Boomshaman   |  33 |  10 |   7 |   7 |     5 |     - |           4 | 380 gold          |  281 | Caster: Thunderclap |
+|    5 | Ogre         |  74 |  11 |  10 |  19 |     5 |     - |           2 | 950 gold          |  769 | Smash               |
+|    6 | Orc Warboss  | 161 |  15 |  11 |  34 |     6 |     - |           1 | 2300 gold + 2 ore | 1702 | Cleave              |
 
-One week of all six dwellings: 9340 gold (prices tuned by the balance beads,
-[BALANCE.md](BALANCE.md) sections 5, 8, 9 and 10), 11 wood, 3 ore, 4 essence; fight
-value 7836 on paper, before area damage, which the fight value formula does
-not see. The slowest creature has Speed 4, so a full army moves 1500 a day.
-Stats, costs and growth are still those from before CREATURES_V3; its
-section 5.2 changes them in a later work item.
+One week of all six dwellings: 8920 gold, 2 ore; fight value 8008 on paper,
+before area damage, which the fight value formula does not see. The slowest
+creature has Speed 4 (Bomb Chuckers), so a full army moves 1500 a day.
+Stats, costs and growth are those of [CREATURES_V3.md](CREATURES_V3.md) section 13 (bead `border_marches-bzc.191`).
 
-Bomb Chucker, Wolf Rider and Ogre keep their MVP neutral stats
-(GAME_DESIGN 8.1); the Warboss gains 20 HP and 1 Attack and trades Warcry
-for Cleave. The Goblin has 10 HP since balance round 4 (was 8; one record,
-so neutral Goblins on the map have it too).
+The Goblin, Bomb Chucker, Wolf Rider, Ogre and Orc Warboss are one record
+each, so the neutral stacks of them on the map have these numbers too.
 
 ## 5. Abilities
 
@@ -146,6 +142,10 @@ stacks of the creature (ECONOMY 6.3).
 | Racing Track   | Wolf Rider   | **Hit and Run**  | After the Wolf Riders' melee attack and its retaliation, they may walk up to 3 hexes.                                        |
 
 ## 6. Combos
+
+The worked numbers below were computed with the creature stats from before
+bead `border_marches-bzc.191` (the tests pin them,
+`tests/core/battle/pinned-stats.ts`); the rules they show are unchanged.
 
 Hero: a Warlord with Attack 3 and Defense 1. Enemies are MVP neutral Orc
 Brutes (HP 28, Atk 9, Def 6, Dmg 6). Each is reproduced by
@@ -193,7 +193,7 @@ section 3.2; the content bead fixes the final names.
 | Starting stats  | Attack 3, Defense 1, Power 1, Lore 1  | Attack 1, Defense 0, Power 3, Lore 2                 |
 | Stat pattern    | A, D, A, P, A, D, A, L, A, P          | P, L, P, A, P, L, A, P, L, D                         |
 | Starting skills | Offence 1, Logistics 1                | Storm 1, Scrollcraft 1; page: Thunderclap            |
-| Starting army   | 20 Goblins, 6 Bomb Chuckers (FV 1814) | 16 Goblins, 4 Bomb Chuckers, 2 Boomshamans (FV 1792) |
+| Starting army   | 19 Goblins, 5 Bomb Chuckers (FV 1790) | 12 Goblins, 4 Bomb Chuckers, 2 Boomshamans (FV 1802) |
 | Native terrain  | Badlands                              | Badlands                                             |
 | Command         | Heave-Ho                              | Kaboom                                               |
 
@@ -253,8 +253,8 @@ per day. Costs marked "common" are in
 | Powder Shed (T2)                  | 700 gold, 8 wood                      | Goblin Holes          | Bomb Chuckers                                                                                                                         |
 | Wolf Kennels (T3)                 | 1000 gold, 8 wood                     | Stakes                | Wolf Riders                                                                                                                           |
 | Hex Hut (T4)                      | 1800 gold, 10 wood, 2 essence         | Powder Shed           | Boomshamans                                                                                                                           |
-| Ogre Pit (T5)                     | 3500 gold, 15 wood, 5 ore             | Wolf Kennels          | Ogres                                                                                                                                 |
-| Boss Tent (T6)                    | 7000 gold, 20 wood, 10 ore, 3 essence | Ogre Pit, Hex Hut     | Orc Warbosses                                                                                                                         |
+| Ogre Pit (T5)                     | 2800 gold, 10 wood, 5 ore             | Wolf Kennels          | Ogres                                                                                                                                 |
+| Boss Tent (T6)                    | 5500 gold, 15 wood, 10 ore, 3 essence | Ogre Pit, Hex Hut     | Orc Warbosses                                                                                                                         |
 | Mosh Pit (Drill)                  | 800 gold, 5 wood                      | Stakes                | Goblins gain Sharp Sticks                                                                                                             |
 | Pitch Vats (Drill)                | 1000 gold, 8 wood                     | Powder Shed           | Bomb Chuckers gain Fire Pots                                                                                                          |
 | Racing Track (Drill)              | 1500 gold, 10 wood                    | Wolf Kennels          | Wolf Riders gain Hit and Run                                                                                                          |
@@ -267,10 +267,10 @@ more hexes and stops adjacent to an enemy stack, it makes a special Strike
 on the stack that stopped it, or else on the nearest adjacent enemy, at +25%
 for each hex it was moved (max +150%). It is not retaliated.
 
-Every building: 45,800 gold, 179 wood, 72 ore, 13 essence (24 buildings
+Every building: 43,600 gold, 169 wood, 72 ore, 13 essence (24 buildings
 with the three the town starts with and the Great Flinger). The tier 6
 chain (Powder Shed, Stakes, Wolf Kennels, Hex Hut, Ogre Pit, Boss Tent)
-costs 16,000 gold, 76 wood, 15 ore and 5 essence: the cheapest in gold and
+costs 13,800 gold, 66 wood, 15 ore and 5 essence: the cheapest in gold and
 the hungriest for wood.
 
 ## 10. Art
@@ -297,7 +297,7 @@ neutral guards and strays. Launched has a tumbling flight animation.
 | Launched also blocks conditions, and a native on the centre hex is thrown toward the enemy | "Unharmed" should mean it; bombing your own goblins forward is still a trick for a player with the Ramp                        |
 | The Warboss's bent rule is an area melee attack that spares friends                        | A boss in a crowd of goblins must be safe to use                                                                               |
 | Guild capped at 3; Accord weight 0                                                         | The might faction of the three; its magic is creature casters, Commands and scrolls (the Weatherwitch starts with Scrollcraft) |
-| The cheapest roster and tier 6 chain, with the lowest fight value on paper                 | Gang Up and area damage are not in the fight value formula                                                                     |
+| The cheapest roster and tier 6 chain                                                       | Gang Up and area damage are not in the fight value formula                                                                     |
 | The Loot Pile pays gold equal to battle XP                                                 | An income that rewards fighting instead of waiting; about 1100 gold in week 1 and 5000 in week 4 for one busy hero             |
 | Thunderclap is named here before the spell list exists                                     | The Boomshaman and the Weatherwitch need a page; it is defined by its RULES_V2 2.4 budget                                      |
 

@@ -18,6 +18,8 @@ import {
 import { townTree } from "../../../src/data/factions.ts";
 import { getCreature } from "../../../src/data/creatures.ts";
 import { readSave, saveGame } from "../../../src/ui/save.ts";
+import { RENAMED_DRILL_FLAGS } from "../../../src/core/game/migrate.ts";
+import { allDrills } from "../../../src/core/game/sites.ts";
 import { buildMap, errorOf, field, heroStart, ok, town } from "./helpers.ts";
 
 /** Human (undead) with towns t0 and t2, the AI (goblins) with t1. */
@@ -172,5 +174,41 @@ describe("saves", () => {
     const loaded = readSave(storage);
     expect(loaded.kind).toBe("ok");
     if (loaded.kind === "ok") expect(loaded.state).toEqual(s);
+  });
+
+  it("an old save's Drill flags become the building's new Drills", () => {
+    const s = start();
+    s.players[0]!.drills = [
+      "skeleton:spare-parts",
+      "vampire:mesmerise",
+      "ghoul:grave-rot",
+    ];
+    s.players[1]!.drills = ["goblin:mob"];
+    const data = new Map<string, string>();
+    const storage = {
+      getItem: (k: string) => data.get(k) ?? null,
+      setItem: (k: string, v: string) => void data.set(k, v),
+      removeItem: (k: string) => void data.delete(k),
+    };
+    expect(saveGame(storage, s)).toBe(true);
+    const loaded = readSave(storage);
+    expect(loaded.kind).toBe("ok");
+    if (loaded.kind !== "ok") return;
+    expect(loaded.state.players[0]!.drills).toEqual([
+      "skeleton:well-stitched",
+      "vampire:charm",
+      "ghoul:grave-rot",
+    ]);
+    expect(loaded.state.players[1]!.drills).toEqual(["goblin:sharp-sticks"]);
+  });
+
+  it("every renamed Drill flag is a Drill a town teaches today", () => {
+    const taught = new Set(allDrills().map((d) => d.flag));
+    const renamed = Object.entries(RENAMED_DRILL_FLAGS);
+    expect(renamed).toHaveLength(7);
+    for (const [old, now] of renamed) {
+      expect(taught.has(old), old).toBe(false);
+      expect(taught.has(now), now).toBe(true);
+    }
   });
 });

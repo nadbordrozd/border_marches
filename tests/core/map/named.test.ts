@@ -188,11 +188,14 @@ const SNAPSHOT: Record<
   // Bead bzc.186: every built map moved again (its base did not): after the
   // edits the ground settles into broad biomes (gen/settle.ts), which turns
   // a furnishing thing more or less on two of them.
+  // Bead bzc.191 (creature stats retuned): only guard creatures, counts and
+  // strengths and neutral garrisons changed; no ground or object moved.
+  // Three bases moved with their banks' guard counts.
   "keepers-toll": {
     base: "939be4a1",
     // Bead bzc.110: buildings moved out of the ways (the oasis that had
     // no room removed by an edit).
-    built: "1a6e9f34",
+    built: "eb202d74",
     objects: 381,
     towns: [
       ["town-1", 7, 7, null],
@@ -205,7 +208,7 @@ const SNAPSHOT: Record<
   "hourglass-marches": {
     base: "25f9fd47",
     // Bead bzc.110: buildings moved out of the ways.
-    built: "fbe22664",
+    built: "4012c95e",
     objects: 770,
     towns: [
       ["town-1", 30, 60, null],
@@ -220,12 +223,12 @@ const SNAPSHOT: Record<
   // Bead bzc.102: the Ninefold Landfall is generated with the map
   // composition (treasure clusters, clearings, ponds) and re-authored.
   "ninefold-landfall": {
-    base: "be968b02",
+    base: "8fef8771",
     // Bead bzc.110: buildings moved out of the ways. Bead bzc.125: the
     // lava fields' own decorations and props, and an Infernal Forge, a
     // Brimstone Pit and a Shrine of Embers added by the edits in place of
     // two learning stones (the base is unchanged).
-    built: "c19e91e7",
+    built: "6478b8b7",
     objects: 906,
     towns: [
       ["town-1", 62, 59, null],
@@ -241,8 +244,8 @@ const SNAPSHOT: Record<
   // bzc.135: its base moved only by the seeded faction of Compass Rose
   // (town-5, undead to humans), which its edits pin to humans.
   "cartographers-folly": {
-    base: "4e33af42",
-    built: "13dc9c41",
+    base: "c86a9445",
+    built: "5dcb26e1",
     objects: 832,
     towns: [
       ["town-1", 59, 8, null],
@@ -259,8 +262,8 @@ const SNAPSHOT: Record<
   // two shared first-strait watches at the value they are sized by (1800,
   // where two edits had set 3600).
   "saltglass-isles": {
-    base: "c57b2130",
-    built: "8065ece9",
+    base: "54cea494",
+    built: "9e879bd8",
     objects: 493,
     towns: [
       ["town-1", 16, 18, null],

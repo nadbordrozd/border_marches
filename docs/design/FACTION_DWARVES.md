@@ -154,29 +154,23 @@ Strike the bearer makes in its next attack, shot or retaliation is x (100 +
 
 | Tier | Unit         |  HP | Atk | Def | Dmg | Speed | Shots | Growth/week | Cost                          |   FV | Remains  | Abilities       |
 | ---: | ------------ | --: | --: | --: | --: | ----: | ----: | ----------: | ----------------------------- | ---: | -------- | --------------- |
-|    1 | Tinker       |  11 |   3 |   5 |   2 |     4 |     - |          14 | 46 gold                       |   66 | `corpse` | Patch Up        |
-|    2 | Rivet Gunner |  12 |   5 |   5 |   3 |     4 |     8 |           9 | 120 gold                      |  113 | `corpse` | Hot Rivets      |
-|    3 | Gyrocopter   |  20 |   8 |   5 |   5 |     7 |     - |           7 | 230 gold                      |  165 | `wreck`  | Rotors, Spotter |
-|    4 | Mortar       |  28 |   8 |   8 |   6 |     3 |     6 |           4 | 480 gold + 1 ore              |  292 | `wreck`  | Shellburst      |
-|    5 | Steam Tank   |  90 |  13 |  17 |  14 |     3 |     - |           2 | 1150 gold + 2 ore             |  887 | `wreck`  | Ram             |
-|    6 | Ironclad     | 160 |  18 |  18 |  28 |     4 |     8 |           1 | 4000 gold + 4 ore + 2 essence | 2343 | `wreck`  | Turret          |
+|    1 | Tinker       |  15 |   3 |   6 |   2 |     4 |     - |          14 | 44 gold                       |   79 | `corpse` | Patch Up        |
+|    2 | Rivet Gunner |  15 |   5 |   4 |   3 |     4 |     8 |           9 | 115 gold                      |  122 | `corpse` | Hot Rivets      |
+|    3 | Gyrocopter   |  15 |   8 |   4 |   6 |     7 |     - |           7 | 220 gold                      |  152 | `wreck`  | Rotors, Spotter |
+|    4 | Mortar       |  41 |  10 |   8 |   6 |     4 |     6 |           4 | 420 gold                      |  373 | `wreck`  | Shellburst      |
+|    5 | Steam Tank   |  93 |   9 |  14 |  15 |     4 |     - |           2 | 1000 gold + 1 ore             |  803 | `wreck`  | Ram             |
+|    6 | Ironclad     | 107 |  11 |  14 |  20 |     4 |     8 |           1 | 1600 gold + 2 ore + 1 essence | 1301 | `wreck`  | Turret          |
 
-One week of all six dwellings: 11,554 gold, 12 ore, 2 essence; fight value
-8381 on paper. Gold per FV follows ECONOMY 8.1: 0.70, 1.06, 1.39, 1.64 for
-the Mortar, 1.30 and 1.71. The fight value formula counts the Mortar and the
-Ironclad as shooters (x 1.25) but sees neither the Mortar's splash nor
-Steam, Ram, Spotter or Turret. Stats, costs and growth are still those from
-before CREATURES_V3; its section 5.2 changes them in a later work item. At the sim's prices
-(wood and ore 150, essence 400) the week is 592 FV per 1000 gold, the Realm's
-596 and the Horde's 592; the Ironclad is 434 (Realm 479, Restless 425, Horde
-512, Candy 354).
+One week of all six dwellings: 8471 gold, 4 ore, 1 essence; fight value 7667
+on paper. The fight value formula counts the Mortar and the Ironclad as
+shooters (x 1.25) but sees neither the Mortar's splash nor Steam, Ram,
+Spotter or Turret. Stats, costs and growth are those of [CREATURES_V3.md](CREATURES_V3.md) section 13 (bead `border_marches-bzc.191`).
 
-**Slow and armoured.** The Mortar and the Steam Tank have Speed 3, the
-slowest of any faction, so a full Deepforge army moves **1450** a day
-(RULES_V2 3.9: 1300 + 50 x 3); an early army of Tinkers and Rivet Gunners
-moves 1500. The Steam Tank's Defense 17 is the highest of the tier 5s, the
-Ironclad's 18 matches the Late King's, and the Tinker's 5 matches the
-Squire's. The Gyrocopter (Speed 7, flying) is the army's one fast piece.
+**Slow and armoured.** The dwarves, the Mortar, the Steam Tank and the
+Ironclad have Speed 4, so a Deepforge army moves 1500 a day. The Steam
+Tank's Defense 14 and the Ironclad's 14 are the highest of their tiers, and
+the Tinker's 6 is the highest of the tier 1s. The Gyrocopter (Speed 7,
+flying) is the army's one fast piece.
 
 Every creature is new art (section 10). The three Pulp Wars dwarf sprites
 (`dwarf-engineer`, `dwarf-clockwork-gunner`, `dwarf-brass-titan`) stay on the
@@ -257,6 +251,10 @@ Pocket Boiler gives any army Stoke; in a Deepforge army it is for the guests.
 
 ## 6. Combos
 
+The worked numbers below were computed with the creature stats from before
+bead `border_marches-bzc.191` (the tests pin them,
+`tests/core/battle/pinned-stats.ts`); the rules they show are unchanged.
+
 Hero: a Thane with Attack 1 and Defense 3. Enemies are MVP neutrals: Orc
 Brutes (HP 28, Atk 9, Def 6, Dmg 6, Speed 4) and neutral Bomb Chuckers
 (HP 12, Atk 6, Def 3, Dmg 3, Speed 4, shots 8).
@@ -316,7 +314,7 @@ section 3.2, as in the other faction documents. Weights are 0 to 10
 | Starting stats  | Attack 1, Defense 3, Power 1, Lore 1        | Attack 1, Defense 1, Power 2, Lore 2                              |
 | Stat pattern    | D, A, D, P, D, A, L, D, A, P                | P, L, P, D, P, L, A, P, L, D                                      |
 | Starting skills | Armour 1, Archery 1                         | Storm 1, Estates 1; page: Jolt (the Storm tier 1 Harm, 20 + 10 P) |
-| Starting army   | 19 Tinkers, 5 Rivet Gunners (FV 1819)       | 16 Tinkers, 4 Rivet Gunners, 1 Mortar (FV 1800)                   |
+| Starting army   | 15 Tinkers, 5 Rivet Gunners (FV 1795)       | 12 Tinkers, 4 Rivet Gunners, 1 Mortar (FV 1809)                   |
 | Native terrain  | Volcanic                                    | Volcanic                                                          |
 | Command         | Ramming Speed                               | Overpressure                                                      |
 | Mount (art)     | a clockwork mountain ram with a wind-up key | a walking copper kettle on two brass legs, steam from its spout   |
@@ -399,8 +397,8 @@ building per day. Costs marked "common" are in
 | Rivet Range (T2)                 | 800 gold, 5 wood, 3 ore               | Tinkers' Workshop         | Rivet Gunners                                                                                                                                                                                                   |
 | Gyro Hangar (T3)                 | 1200 gold, 5 wood, 5 ore              | Riveted Palisade          | Gyrocopters                                                                                                                                                                                                     |
 | Mortar Yard (T4)                 | 2000 gold, 5 wood, 8 ore, 1 essence   | Rivet Range               | Mortars                                                                                                                                                                                                         |
-| Boiler Works (T5)                | 4000 gold, 5 wood, 10 ore             | Gyro Hangar               | Steam Tanks                                                                                                                                                                                                     |
-| Great Foundry (T6)               | 8000 gold, 10 wood, 15 ore, 4 essence | Boiler Works, Mortar Yard | Ironclads                                                                                                                                                                                                       |
+| Boiler Works (T5)                | 3000 gold, 5 wood, 10 ore             | Gyro Hangar               | Steam Tanks                                                                                                                                                                                                     |
+| Great Foundry (T6)               | 6000 gold, 10 wood, 10 ore, 4 essence | Boiler Works, Mortar Yard | Ironclads                                                                                                                                                                                                       |
 | Scrap Heap (Drill)               | 800 gold, 5 ore                       | Tinkers' Workshop         | Tinkers gain Full Toolbox                                                                                                                                                                                       |
 | Rivet Forge (Drill)              | 1000 gold, 5 ore                      | Rivet Range               | Rivet Gunners gain Red-Hot Rivets                                                                                                                                                                               |
 | Powder Magazine (Drill)          | 1500 gold, 5 wood, 5 ore              | Mortar Yard               | Mortars gain Armour Piercing                                                                                                                                                                                    |
@@ -408,10 +406,10 @@ building per day. Costs marked "common" are in
 | Repair Yard (special)            | 3000 gold, 10 ore, 2 essence          | Boiler Works              | While its owner holds it: after each battle won by a hero of that player, each machine stack in that hero's army gets back a third of the creatures it lost in that battle, rounded down. One counts per player |
 | The Great Boiler (Keystone Hall) | the Keystone                          | City Hall                 | Common Keystone effects, and every native stack in its owner's armies starts each battle bearing Steam 1                                                                                                        |
 
-Every building: 50,800 gold, 125 wood, 128 ore, 19 essence (25 buildings
+Every building: 47,800 gold, 125 wood, 123 ore, 19 essence (25 buildings
 with the three the town starts with and the Great Boiler). The tier 6 chain
 (Rivet Range, Riveted Palisade, Gyro Hangar, Mortar Yard, Boiler Works,
-Great Foundry) costs 18,000 gold, 45 wood, 41 ore and 5 essence: the
+Great Foundry) costs 15,000 gold, 45 wood, 36 ore and 5 essence: the
 hungriest for ore of the five (the Restless's chain takes 35) and the
 lightest on wood after the Restless's.
 
@@ -420,7 +418,7 @@ lightest on wood after the Restless's.
   the market's buying price. Dwarves dig.
 - **The Repair Yard is repair at the scale of the campaign.** The Restless
   get their numbers back inside a fight; the Deepforge gets machines back
-  after one it won. Losing three Steam Tanks returns one (1150 gold); one
+  after one it won. Losing three Steam Tanks returns one (1000 gold and 1 ore); one
   lost Ironclad returns none (a third of 1, rounded down), so it favours the
   middle tiers. It adds to Field Surgeon's tenth. It is the second number the
   balance bead should look at, after Steam.
@@ -431,12 +429,12 @@ lightest on wood after the Restless's.
 - Lean: **ore**, then gold. The Restless lean on ore and essence, the Realm
   on gold and wood, the Horde on wood, the Candy Kingdom on essence.
 
-| Faction   | Leans on  | All buildings (gold / wood / ore / essence) | One week of creatures          |
-| --------- | --------- | ------------------------------------------- | ------------------------------ |
-| Deepforge | Ore, gold | 50,800 / 125 / 128 / 19                     | 11,554 gold, 12 ore, 2 essence |
+| Faction   | Leans on  | All buildings (gold / wood / ore / essence) | One week of creatures       |
+| --------- | --------- | ------------------------------------------- | --------------------------- |
+| Deepforge | Ore, gold | 47,800 / 125 / 123 / 19                     | 8471 gold, 4 ore, 1 essence |
 
-Neutral garrison of a Deepforge town: 22 Tinkers and 8 Rivet Gunners (FV
-2356; the Candy Kingdom's is 2346). Starting militia (RULES_V2 5.5): 14
+Neutral garrison of a Deepforge town: 19 Tinkers and 7 Rivet Gunners (FV
+2355; the Candy Kingdom's is 2410). Starting militia (RULES_V2 5.5): 14
 Tinkers (one week's growth). Town names, in order of use: Kettlehold, Cogsdeep, Brassbottom,
 Rivetrock, Old Smokestack.
 

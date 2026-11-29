@@ -43,12 +43,12 @@ describe("Candy Kingdom roster (section 4)", () => {
       c.fightValue,
     ]);
     expect(rows).toEqual([
-      ["gingerbread-man", 1, 9, 4, 3, 2, 6, 0, 15, 57],
-      ["peppermint-archer", 2, 11, 7, 3, 3, 5, 10, 9, 108],
-      ["taffy-wrangler", 3, 24, 8, 6, 5, 6, 0, 7, 186],
-      ["sugarplum", 4, 30, 7, 7, 6, 6, 0, 4, 228],
-      ["gummy-bear", 5, 95, 12, 15, 14, 4, 0, 2, 857],
-      ["rock-candy-dragon", 6, 150, 18, 16, 28, 7, 0, 1, 1750],
+      ["gingerbread-man", 1, 9, 6, 3, 3, 6, 0, 15, 75],
+      ["peppermint-archer", 2, 16, 7, 3, 3, 5, 10, 9, 130],
+      ["taffy-wrangler", 3, 18, 6, 7, 4, 6, 0, 7, 140],
+      ["sugarplum", 4, 36, 9, 10, 11, 6, 0, 4, 388],
+      ["gummy-bear", 5, 90, 11, 12, 10, 4, 0, 2, 645],
+      ["rock-candy-dragon", 6, 167, 14, 13, 31, 7, 0, 1, 1691],
     ]);
     const week = [0, 0, 0, 0, 0];
     for (const c of CANDY_CREATURES) {
@@ -59,7 +59,7 @@ describe("Candy Kingdom roster (section 4)", () => {
       week[3]! += c.growth * (c.cost.essence ?? 0);
       week[4]! += c.growth * c.fightValue;
     }
-    expect(week).toEqual([10880, 0, 1, 9, 7505]);
+    expect(week).toEqual([9035, 0, 0, 1, 7808]);
   });
 
   it("abilities registered, sweets for remains, sprites as section 10.2", () => {
@@ -168,12 +168,12 @@ describe("The Confectionery (section 9)", () => {
       ["sugarplum-bower", { gold: 2000, wood: 5, essence: 4 }, ["mint-range"]],
       [
         "gummy-den",
-        { gold: 3800, wood: 10, ore: 3, essence: 3 },
+        { gold: 3000, wood: 10, ore: 3, essence: 2 },
         ["taffy-ranch"],
       ],
       [
         "rock-candy-grotto",
-        { gold: 8000, wood: 10, ore: 5, essence: 8 },
+        { gold: 6000, wood: 10, ore: 5, essence: 4 },
         ["gummy-den", "sugarplum-bower"],
       ],
       ["bread-oven", { gold: 800, wood: 5 }, ["gingerbread-house"]],
@@ -232,7 +232,7 @@ describe("The Confectionery (section 9)", () => {
       total[2]! += c.ore ?? 0;
       total[3]! += c.essence ?? 0;
     }
-    expect(total).toEqual([17750, 55, 8, 16]);
+    expect(total).toEqual([14950, 55, 8, 11]);
   });
 
   it("the neutral garrison and town names", () => {
@@ -240,7 +240,7 @@ describe("The Confectionery (section 9)", () => {
       (n, g) => n + g.count * getCreature(g.creature).fightValue,
       0,
     );
-    expect(fv).toBe(2346);
+    expect(fv).toBe(2410);
     expect(TREE.townNames).toEqual([
       "Sugarloaf",
       "Toffee Hollow",
@@ -288,7 +288,7 @@ describe("Classes, Commands and named heroes (sections 7, 8)", () => {
         (n, s) => n + s.count * getCreature(s.creature).fightValue,
         0,
       );
-    expect([fv("nutcracker"), fv("confectioner")]).toEqual([1788, 1794]);
+    expect([fv("nutcracker"), fv("confectioner")]).toEqual([1775, 1766]);
   });
 
   it("both Commands are written and registered", () => {

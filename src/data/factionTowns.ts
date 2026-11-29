@@ -346,7 +346,7 @@ export const REALM_TREE: TreeData = assemble(
       "Stables",
       "knight",
       "Knights",
-      { gold: 4000, wood: 10, ore: 10 },
+      { gold: 3000, wood: 10, ore: 5 },
       ["barracks"],
     ),
     dwelling(
@@ -354,7 +354,7 @@ export const REALM_TREE: TreeData = assemble(
       "Slayers' Lodge",
       "dragonslayer",
       "Dragonslayers",
-      { gold: 8000, wood: 10, ore: 10, essence: 6 },
+      { gold: 6000, wood: 10, ore: 10, essence: 4 },
       ["stables", "friary"],
     ),
     drill(
@@ -455,7 +455,7 @@ export const CHURCHYARD_TREE: TreeData = assemble(
       "Manor",
       "vampire",
       "Vampires",
-      { gold: 4000, wood: 5, ore: 10, essence: 2 },
+      { gold: 3000, wood: 5, ore: 5, essence: 2 },
       ["wailing-tower"],
     ),
     dwelling(
@@ -463,7 +463,7 @@ export const CHURCHYARD_TREE: TreeData = assemble(
       "Royal Mausoleum",
       "late-king",
       "Late Kings",
-      { gold: 8000, wood: 5, ore: 10, essence: 6 },
+      { gold: 6000, wood: 5, ore: 10, essence: 4 },
       ["manor", "funeral-parlour"],
     ),
     drill(
@@ -557,7 +557,7 @@ export const WARCAMP_TREE: TreeData = assemble(
       "Ogre Pit",
       "ogre",
       "Ogres",
-      { gold: 3500, wood: 15, ore: 5 },
+      { gold: 2800, wood: 10, ore: 5 },
       ["wolf-kennels"],
     ),
     dwelling(
@@ -565,7 +565,7 @@ export const WARCAMP_TREE: TreeData = assemble(
       "Boss Tent",
       "orc-warboss",
       "Orc Warbosses",
-      { gold: 7000, wood: 20, ore: 10, essence: 3 },
+      { gold: 5500, wood: 15, ore: 10, essence: 3 },
       ["ogre-pit", "hex-hut"],
     ),
     drill(
@@ -668,7 +668,7 @@ export const CONFECTIONERY_TREE: TreeData = assemble(
       "Gummy Den",
       "gummy-bear",
       "Gummy Bears",
-      { gold: 3800, wood: 10, ore: 3, essence: 3 },
+      { gold: 3000, wood: 10, ore: 3, essence: 2 },
       ["taffy-ranch"],
     ),
     dwelling(
@@ -676,7 +676,7 @@ export const CONFECTIONERY_TREE: TreeData = assemble(
       "Rock Candy Grotto",
       "rock-candy-dragon",
       "Rock Candy Dragons",
-      { gold: 8000, wood: 10, ore: 5, essence: 8 },
+      { gold: 6000, wood: 10, ore: 5, essence: 4 },
       ["gummy-den", "sugarplum-bower"],
     ),
     drill(
@@ -779,7 +779,7 @@ export const STEAMWORKS_TREE: TreeData = assemble(
       "Boiler Works",
       "steam-tank",
       "Steam Tanks",
-      { gold: 4000, wood: 5, ore: 10 },
+      { gold: 3000, wood: 5, ore: 10 },
       ["gyro-hangar"],
     ),
     dwelling(
@@ -787,7 +787,7 @@ export const STEAMWORKS_TREE: TreeData = assemble(
       "Great Foundry",
       "ironclad",
       "Ironclads",
-      { gold: 8000, wood: 10, ore: 15, essence: 4 },
+      { gold: 6000, wood: 10, ore: 10, essence: 4 },
       ["boiler-works", "mortar-yard"],
     ),
     drill(

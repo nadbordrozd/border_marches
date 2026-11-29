@@ -86,16 +86,16 @@ Notes:
 
 ## 4. Roster
 
-| Tier | Unit         |  HP | Atk | Def | Dmg | Speed | Shots | Growth/week | Cost                          |   FV | Ability       |
-| ---: | ------------ | --: | --: | --: | --: | ----: | ----: | ----------: | ----------------------------- | ---: | ------------- |
-|    1 | Squire       |  10 |   4 |   5 |   2 |     4 |     - |          14 | 46 gold                       |   65 | Shield Bearer |
-|    2 | Longbowman   |  12 |   6 |   3 |   3 |     4 |    12 |           9 | 115 gold                      |  109 | Covering Fire |
-|    3 | Man-at-Arms  |  26 |   8 |   9 |   5 |     5 |     - |           7 | 240 gold                      |  211 | Guard         |
-|    4 | Friar        |  30 |   7 |   8 |   6 |     5 |     - |           4 | 400 gold + 1 essence          |  235 | Caster: Mend  |
-|    5 | Knight       |  85 |  15 |  14 |  15 |     8 |     - |           2 | 1050 gold + 2 ore             |  875 | Charge        |
-|    6 | Dragonslayer | 180 |  20 |  20 |  32 |     6 |     - |           1 | 4000 gold + 3 ore + 2 essence | 2277 | Stand Fast    |
+| Tier | Unit         |  HP | Atk | Def | Dmg | Speed | Shots | Growth/week | Cost                  |   FV | Ability       |
+| ---: | ------------ | --: | --: | --: | --: | ----: | ----: | ----------: | --------------------- | ---: | ------------- |
+|    1 | Squire       |  11 |   4 |   4 |   3 |     5 |     - |          14 | 45 gold               |   80 | Shield Bearer |
+|    2 | Longbowman   |  13 |   5 |   4 |   4 |     4 |    12 |           9 | 115 gold              |  131 | Covering Fire |
+|    3 | Man-at-Arms  |  21 |   6 |   7 |   7 |     5 |     - |           7 | 220 gold              |  200 | Guard         |
+|    4 | Friar        |  37 |   7 |   8 |  10 |     5 |     - |           4 | 400 gold              |  337 | Caster: Mend  |
+|    5 | Knight       |  72 |  12 |  11 |  13 |     8 |     - |           2 | 1000 gold             |  658 | Charge        |
+|    6 | Dragonslayer | 153 |  14 |  13 |  35 |     6 |     - |           1 | 2400 gold + 1 essence | 1720 | Stand Fast    |
 
-One week of all six dwellings: 11,059 gold, 7 ore, 6 essence; fight value 8335 (prices tuned by the balance beads, [BALANCE.md](BALANCE.md) sections 5, 8 and 9). The slowest creature has Speed 4, so a full army moves 1500 a day. Stats and prices change with plan item 11 of [CREATURES_V3.md](CREATURES_V3.md) (bead `border_marches-bzc.191`).
+One week of all six dwellings: 9205 gold, 1 essence; fight value 8083. Stats, costs and growth are those of [CREATURES_V3.md](CREATURES_V3.md) section 13 (bead `border_marches-bzc.191`). The slowest creature has Speed 4, so a full army moves 1500 a day.
 
 ## 5. Abilities
 
@@ -129,6 +129,10 @@ A save made before bead bzc.188 that already holds the Butts keeps the old
 Pin Down flag.
 
 ## 6. Combos
+
+The worked numbers below were computed with the creature stats from before
+bead `border_marches-bzc.191` (the tests pin them,
+`tests/core/battle/pinned-stats.ts`); the rules they show are unchanged.
 
 Hero: a Knight Errant with Attack 2 and Defense 2. Enemy: Orc Brutes (HP 28,
 Atk 9, Def 6, Dmg 6; GAME_DESIGN 8.1). These are worked on the real engine
@@ -183,7 +187,7 @@ section 3.2; the content bead fixes the final names. Weights are 0 to 10
 | Starting stats  | Attack 2, Defense 2, Power 1, Lore 1 | Attack 1, Defense 1, Power 2, Lore 2                                            |
 | Stat pattern    | D, A, D, P, A, D, L, A, D, L         | P, L, P, D, L, P, A, L, P, D                                                    |
 | Starting skills | Leadership 1, Armour 1               | Bloom 1, Wellspring 1; page: Mend (the faction heal, shared by a Swear In link) |
-| Starting army   | 16 Squires, 7 Longbowmen (FV 1803)   | 12 Squires, 5 Longbowmen, 2 Friars (FV 1795)                                    |
+| Starting army   | 13 Squires, 6 Longbowmen (FV 1826)   | 9 Squires, 3 Longbowmen, 2 Friars (FV 1787)                                     |
 | Native terrain  | Grass                                | Grass                                                                           |
 | Command         | Single Combat                        | Swear In                                                                        |
 
@@ -251,8 +255,8 @@ per day. Costs marked "common" are in
 | Archery Range (T2)          | 800 gold, 5 wood, 2 ore               | Squires' Hall   | Longbowmen                                                                  |
 | Barracks (T3)               | 1200 gold, 5 wood, 5 ore              | Palisade        | Men-at-Arms                                                                 |
 | Friary (T4)                 | 2000 gold, 10 wood, 2 essence         | Archery Range   | Friars                                                                      |
-| Stables (T5)                | 4000 gold, 10 wood, 10 ore            | Barracks        | Knights                                                                     |
-| Slayers' Lodge (T6)         | 8000 gold, 10 wood, 10 ore, 6 essence | Stables, Friary | Dragonslayers                                                               |
+| Stables (T5)                | 3000 gold, 10 wood, 5 ore             | Barracks        | Knights                                                                     |
+| Slayers' Lodge (T6)         | 6000 gold, 10 wood, 10 ore, 4 essence | Stables, Friary | Dragonslayers                                                               |
 | Butts (Drill)               | 1000 gold, 5 wood                     | Archery Range   | Longbowmen gain Double Shot                                                 |
 | Guardroom (Drill)           | 1500 gold, 5 ore                      | Barracks        | Men-at-Arms gain Bodyguard                                                  |
 | Tiltyard (Drill)            | 2500 gold, 10 wood, 5 ore             | Stables         | Knights gain Follow Through                                                 |
@@ -260,10 +264,10 @@ per day. Costs marked "common" are in
 | Chapel of Oaths (special)   | 3000 gold, 10 wood, 5 ore, 2 essence  | Friary          | While its owner holds it, in that player's battles Shield Wall may reach +9 |
 | Round Table (Keystone Hall) | the Keystone                          | City Hall       | Common Keystone effects, and every army of its owner has Morale +2          |
 
-Every building: 52,500 gold, 155 wood, 104 ore, 22 essence (25 buildings
+Every building: 49,500 gold, 155 wood, 99 ore, 20 essence (25 buildings
 with the three the town starts with and the Round Table). The tier 6 chain
 (Archery Range, Palisade, Barracks, Friary, Stables, Slayers' Lodge) costs
-18,000 gold, 55 wood, 27 ore and 8 essence.
+15,000 gold, 55 wood, 22 ore and 6 essence.
 
 ## 10. Art
 

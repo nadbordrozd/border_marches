@@ -535,7 +535,7 @@ describe("coordination (iteration 2)", () => {
       const lines = fast().explain(s, 0).join("\n");
       return Number(/meet:hero-\S+ value (\d+)/.exec(lines)?.[1] ?? 0);
     };
-    const tipped = meet(base(army(["vampire", 12])));
+    const tipped = meet(base(army(["vampire", 10])));
     const quiet = meet(base(army(["skeleton", 1])));
     expect(tipped).toBeGreaterThan(quiet + 3000);
   });

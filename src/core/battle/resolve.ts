@@ -506,7 +506,7 @@ function ownRetaliations(stack: BattleStack): number {
 
 /**
  * Retaliations the stack may make each round: its abilities' or the hero
- * rules' (Riposte, Shield Wall), whichever is more.
+ * rules' (Riposte, Return in Kind), whichever is more.
  */
 export function retaliationsPerRound(
   state: Pick<BattleState, "sides" | "stacks">,
@@ -1249,7 +1249,7 @@ export class Resolver implements Effects {
     if (!this.isAlive(retaliatorId) || !this.isAlive(targetId)) return false;
     const r = d.get(retaliatorId);
     // One a round; more with Stand Fast, "retaliates twice" or a hero rule
-    // (Riposte, Shield Wall: core/battle/rules.ts).
+    // (Riposte, Return in Kind: core/battle/rules.ts).
     if (retaliationsLeft(d, r) <= 0) return false;
     const made = retaliationsMade(r);
     // A retaliation needs its target adjacent when it resolves (a push in

@@ -447,7 +447,7 @@ days of a start (its balance as authored).
 A guard of a class is raised to the class's strength and to its creature
 tiers, never weakened (`src/data/guardClasses.ts`, `gen/fortify.ts`).
 Strength is in **recruit weeks**: the mean fight value a playable town's
-tiers 1-3 recruit in one week, read from the creature data (about 3200 today),
+tiers 1-3 recruit in one week, read from the creature data (about 3470 today),
 so the classes keep their meaning through a creature rebalance. Each class is
 a requirement of strength and tiers; one function (`raiseStack`) turns it into
 a creature and count, which is where bead bzc.184 can choose the creature.

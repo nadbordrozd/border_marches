@@ -68,12 +68,12 @@ describe("Deepforge roster (section 4)", () => {
       c.fightValue,
     ]);
     expect(rows).toEqual([
-      ["tinker", 1, 11, 3, 5, 2, 4, 0, 14, 66],
-      ["rivet-gunner", 2, 12, 5, 5, 3, 4, 8, 9, 113],
-      ["gyrocopter", 3, 20, 8, 5, 5, 7, 0, 7, 165],
-      ["mortar", 4, 28, 8, 8, 6, 3, 6, 4, 292],
-      ["steam-tank", 5, 90, 13, 17, 14, 3, 0, 2, 887],
-      ["ironclad", 6, 160, 18, 18, 28, 4, 8, 1, 2343],
+      ["tinker", 1, 15, 3, 6, 2, 4, 0, 14, 79],
+      ["rivet-gunner", 2, 15, 5, 4, 3, 4, 8, 9, 122],
+      ["gyrocopter", 3, 15, 8, 4, 6, 7, 0, 7, 152],
+      ["mortar", 4, 41, 10, 8, 6, 4, 6, 4, 373],
+      ["steam-tank", 5, 93, 9, 14, 15, 4, 0, 2, 803],
+      ["ironclad", 6, 107, 11, 14, 20, 4, 8, 1, 1301],
     ]);
     const week = [0, 0, 0, 0, 0];
     for (const c of DWARVES_CREATURES) {
@@ -84,8 +84,8 @@ describe("Deepforge roster (section 4)", () => {
       week[3]! += c.growth * (c.cost.essence ?? 0);
       week[4]! += c.growth * c.fightValue;
     }
-    // Section 4: 11,554 gold, 12 ore, 2 essence; fight value 8381.
-    expect(week).toEqual([11554, 0, 12, 2, 8381]);
+    // Section 4: 8,471 gold, 4 ore, 1 essence; fight value 7667.
+    expect(week).toEqual([8471, 0, 4, 1, 7667]);
   });
 
   it("abilities registered, remains and tags, sprites as section 10.2", () => {
@@ -204,10 +204,10 @@ describe("The Steamworks (section 9)", () => {
         { gold: 2000, wood: 5, ore: 8, essence: 1 },
         ["rivet-range"],
       ],
-      ["boiler-works", { gold: 4000, wood: 5, ore: 10 }, ["gyro-hangar"]],
+      ["boiler-works", { gold: 3000, wood: 5, ore: 10 }, ["gyro-hangar"]],
       [
         "great-foundry",
-        { gold: 8000, wood: 10, ore: 15, essence: 4 },
+        { gold: 6000, wood: 10, ore: 10, essence: 4 },
         ["boiler-works", "mortar-yard"],
       ],
       ["scrap-heap", { gold: 800, ore: 5 }, ["tinkers-workshop"]],
@@ -264,12 +264,12 @@ describe("The Steamworks (section 9)", () => {
         "boiler-works",
         "great-foundry",
       ]),
-    ).toEqual([18000, 45, 41, 5]);
+    ).toEqual([15000, 45, 36, 5]);
     // 25 buildings with the three the town starts with and the Keystone,
     // besides the shared harbour of naval maps (NAVAL 5.7).
     const own = TREE.order.filter((id) => b(id).harbour === undefined);
     expect(own).toHaveLength(25);
-    expect(sum(own)).toEqual([50800, 125, 128, 19]);
+    expect(sum(own)).toEqual([47800, 125, 123, 19]);
   });
 
   it("the neutral garrison and town names", () => {
@@ -277,7 +277,7 @@ describe("The Steamworks (section 9)", () => {
       (n, g) => n + g.count * getCreature(g.creature).fightValue,
       0,
     );
-    expect(fv).toBe(2356);
+    expect(fv).toBe(2355);
     expect(TREE.townNames).toEqual([
       "Kettlehold",
       "Cogsdeep",
@@ -323,7 +323,7 @@ describe("Classes, Commands and named heroes (sections 7, 8)", () => {
         (n, s) => n + s.count * getCreature(s.creature).fightValue,
         0,
       );
-    expect([fv("thane"), fv("artificer")]).toEqual([1819, 1800]);
+    expect([fv("thane"), fv("artificer")]).toEqual([1795, 1809]);
   });
 
   it("both Commands are written and registered", () => {

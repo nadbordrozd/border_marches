@@ -1,6 +1,7 @@
 /**
- * Hand-built battles with the v0.2 faction creatures from src/data (the
- * numbers are the faction documents'; tests/data checks them).
+ * Hand-built battles with the v0.2 faction creatures: abilities from
+ * src/data, battle numbers pinned (pinned-stats.ts) so the hand-worked
+ * values stay put across rebalances.
  */
 
 import { expect } from "vitest";
@@ -19,7 +20,7 @@ import type {
   GroundFeature,
   Hex,
 } from "../../../src/core/battle/index.ts";
-import { CREATURES } from "../../../src/data/creatures.ts";
+import { pinned } from "./pinned-stats.ts";
 import { registerSpells } from "../../../src/core/magic/spells.ts";
 import type { CreatureId } from "../../../src/data/types.ts";
 
@@ -30,7 +31,7 @@ export const at = (col: number, row: number): Hex => ({ col, row });
 
 /** Engine stats of a creature from src/data, with extra abilities (Drills). */
 export function stats(id: CreatureId, ...extra: string[]): BattleCreatureStats {
-  const base = battleStatsFromCreature(CREATURES[id]);
+  const base = battleStatsFromCreature(pinned(id));
   return { ...base, abilities: [...base.abilities, ...extra] };
 }
 

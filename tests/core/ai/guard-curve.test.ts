@@ -80,5 +80,27 @@ describe(
         for (const m of strong) expect(estimate(m.id).win, m.id).toBe(false);
       }
     });
+
+    it("three weeks of tiers 1-3 still do not beat the strongest", () => {
+      // The user's complaint behind bzc.181, re-checked after the creature
+      // retune (bzc.191): the classes are in recruit weeks of the data.
+      for (const seed of [1, 2]) {
+        const state = armed(seed, 3);
+        const hero = state.heroes.find((h) => h.owner === 1)!;
+        const oracle = new FightOracle(createBattleResolver());
+        const strong = state.map.objects.filter(
+          (o) => o.kind === "monster" && Number(o.data["fv"]) > 20_000,
+        );
+        expect(strong.length, `seed ${seed}`).toBeGreaterThan(0);
+        for (const m of strong) {
+          const e = oracle.estimate(state, {
+            kind: "monster",
+            objectId: m.id,
+            heroId: hero.id,
+          })!;
+          expect(e.win, m.id).toBe(false);
+        }
+      }
+    });
   },
 );

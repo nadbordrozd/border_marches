@@ -1,7 +1,9 @@
 # Creatures v3: faction tactics, abilities, attrition and tier value
 
-Status: design proposal (bead `border_marches-bzc.180`, 2026-11-28). No game
-rule or data has changed. Numbers come from `tools/balance/duels.ts`
+Status: built (plan items 0 to 12, beads `border_marches-bzc.187` to
+`bzc.191`; proposal `bzc.180`, 2026-11-28). Sections 1 to 9 are the proposal;
+sections 10 to 13 say what was built. **For stats, costs and measurements
+section 13 replaces 5.2 to 5.5.** Numbers come from `tools/balance/duels.ts`
 ([section 9](#9-the-measuring-tool-and-its-limits)): stack duels and
 army-against-guard fights through the real battle engine.
 
@@ -664,21 +666,24 @@ the extra hexes on hover, as area shots do today.
 
 ```text
 node tools/sim/run-ts.mjs tools/balance/duels.ts
-node tools/sim/run-ts.mjs tools/balance/duels.ts --rules proposed --section tiers,peers --detail
+node tools/sim/run-ts.mjs tools/balance/duels.ts --rules drilled --section tiers,peers --detail
 ```
 
-Options: `--rules current,proposed`, `--section
-roster,values,tiers,peers,armies,guards`, `--seeds 3`, `--detail`. The full
-run is about 3240 duels, 120 army battles and 480 guard fights, in 1.5 to 5
-minutes depending on load. Every battle runs from a fixed obstacle seed, so
-the same code prints the same tables. No adventure map or game is played.
+Options: `--rules current,drilled` (the game's creatures without or with
+every Drill), `--section roster,values,tiers,peers,armies,guards`,
+`--seeds 3`, `--detail`. The full run is about 1620 duels, 60 army battles
+and 240 guard fights, in well under a minute. Every battle runs from a fixed
+obstacle seed, so the same code prints the same tables. No adventure map or
+game is played.
 
-| File                        | Holds                                                  |
-| --------------------------- | ------------------------------------------------------ |
-| `tools/balance/duels.ts`    | The sections and tables                                |
-| `tools/balance/fight.ts`    | One battle, the scripted policies, loss accounting     |
-| `tools/balance/units.ts`    | The roster interface and today's rules from `src/data` |
-| `tools/balance/proposal.ts` | The proposed numbers and prototype abilities           |
+| File                     | Holds                                              |
+| ------------------------ | -------------------------------------------------- |
+| `tools/balance/duels.ts` | The sections and tables                            |
+| `tools/balance/fight.ts` | One battle, the scripted policies, loss accounting |
+| `tools/balance/units.ts` | The roster, read from `src/data`                   |
+
+The prototype of the proposal (`proposal.ts`) is deleted; the tables of
+sections 4 and 5 that it produced are kept as the record of the proposal.
 
 Limits that distort results:
 
@@ -694,10 +699,6 @@ Limits that distort results:
   army battles are likely low or noisy.
 - **Losses against guards are an upper bound.** The cautious script beat
   auto-combat only in a few fights; a person blocks, lures and casts.
-- **Prototype approximations:** "retaliates twice" is played as unlimited
-  retaliation; "strikes twice" lands both blows before the retaliation;
-  first strike is not played (no first-strike creature is in the guard
-  sets); the Drills are not measured.
 - **Sample size:** three obstacle seeds per duel and side, one per guard
   fight. Differences of a few points are noise.
 
@@ -826,7 +827,7 @@ today's stats, costs and growth (item 11). Rules settled while building:
 - **Conditions.** Mollified, Hushed and Slowed fall to two users
   (CONTENT_SPELLS 2): accepted.
 - **Name clash.** The hero feat "Shield Wall" (Shielded stacks retaliate
-  without limit) has the trait's name; renaming the feat is open.
+  without limit) had the trait's name; bead bzc.191 renamed it (13.1).
 - **AI.** [AI.md](AI.md), "Shield Wall and Rise Again".
 
 ## 12. As built: plan item 10 (bead bzc.190)
@@ -858,3 +859,178 @@ today's stats, costs and growth (item 11). Rules settled while building:
 guards`, good play, all factions): army lost to an easy guard 3 / 2 / 1 %
   (early / mid / late), to an equal one 46 / 20 / 17 %; easy shooting guards
   6 % (Crooner) and 7 % (Gumshoe). Item 11 measures again.
+
+## 13. As built: plan items 11 and 12 (bead bzc.191)
+
+Stats, growth, costs, dwellings, starting armies and card text are in, and
+measured with the same tool (`tools/balance/duels.ts`, now reading only the
+game's data; the prototype `proposal.ts` is deleted). These numbers replace
+the proposal of 5.2 to 5.4.
+
+### 13.1 Calls
+
+- **Tiers are only slightly stronger.** The Attack/Defense spread between
+  tiers is compressed: about 3 to 6 at tier 1 and 11 to 15 at tier 6
+  (proposal: 2 to 19, before: 2 to 20). Health and damage were then fitted
+  so each step wins its duel keeping about 15 to 40% of its value. A higher
+  week is therefore often worth little more, or less, in fight value: a
+  single big creature hits at full strength until it falls, which fight
+  value does not count.
+- **Growth** is the proposal's (only the Banshee changed, 6 to 7) and so are
+  **Speed** and **shots**.
+- **Economy: a full week costs about 9,400 gold-equivalent** (wood and ore
+  150, essence 400; proposal about 10,000, before about 14,200). Tiers 1 to
+  4 cost what 5.2 proposed. Tier 5 and 6 creatures are cheaper than proposed
+  (a tier 5 week about 2000, a tier 6 week 2300 to 2800) so that the price
+  steps match the small strength steps. Dwellings are as 5.4.
+- **Starting armies** keep their creatures with fewer of them (fight value
+  1766 to 1826). **Neutral town garrisons** are recounted to about their old
+  fight value (Squires 16 + Longbowmen 7, Skeletons 21 + Ghouls 7, Goblins
+  28 + Bomb Chuckers 7, Gingerbread Men 20 + Archers 7, Tinkers 19 + Gunners
+  7). The Hold keeps its counts (29,928).
+- **Recruit week** (guard classes, MAP_COMPOSITION 11) rose from about 3200
+  to 3470, so classed guards rose with the recruits. A hero with three weeks
+  of tiers 1 to 3 still cannot beat the strongest guards
+  (`tests/core/ai/guard-curve.test.ts`). Guard creatures, counts and
+  strengths moved on every map; no object or ground moved (map pins updated).
+- **Feat renamed.** The hero feat "Shield Wall" is now **Return in Kind**
+  (same id and rule).
+- **Old saves** get the new Drill flag for the seven changed Drill buildings
+  when loaded (`RENAMED_DRILL_FLAGS`, `core/game/migrate.ts`). The removed
+  abilities stay registered.
+- **Cards.** A creature's card shows its ability, then the faction trait,
+  then its Drill, greyed with the building's name until built. The screens
+  say "trait" where they said "birthright".
+
+### 13.2 Stats and costs
+
+| Creature          | Atk | Def | Dmg |  HP | Speed | Shots | Growth | Cost (gold)              |   FV |
+| ----------------- | --: | --: | --: | --: | ----: | ----: | -----: | ------------------------ | ---: |
+| Squire            |   4 |   4 |   3 |  11 |     5 |     - |     14 | 45                       |   80 |
+| Longbowman        |   5 |   4 |   4 |  13 |     4 |    12 |      9 | 115                      |  131 |
+| Man-at-Arms       |   6 |   7 |   7 |  21 |     5 |     - |      7 | 220                      |  200 |
+| Friar             |   7 |   8 |  10 |  37 |     5 |     - |      4 | 400                      |  337 |
+| Knight            |  12 |  11 |  13 |  72 |     8 |     - |      2 | 1000                     |  658 |
+| Dragonslayer      |  14 |  13 |  35 | 153 |     6 |     - |      1 | 2400 + 1 essence         | 1720 |
+| Skeleton          |   6 |   4 |   2 |  13 |     4 |     - |     15 | 42                       |   76 |
+| Ghoul             |   7 |   5 |   3 |  17 |     6 |     - |      9 | 115                      |  114 |
+| Banshee           |   7 |   6 |   4 |  20 |     5 |     8 |      7 | 220                      |  184 |
+| Gravecaller       |  10 |   9 |  11 |  28 |     5 |     - |      4 | 400                      |  342 |
+| Vampire           |  10 |  10 |  17 |  60 |     8 |     - |      2 | 1000                     |  639 |
+| Late King         |  15 |  12 |  28 | 142 |     6 |     - |      1 | 2200 + 1 essence         | 1482 |
+| Goblin            |   6 |   4 |   2 |   8 |     5 |     - |     20 | 30                       |   60 |
+| Bomb Chucker      |   7 |   4 |   3 |  15 |     4 |     8 |     10 | 100                      |  130 |
+| Wolf Rider        |   8 |   4 |   5 |  16 |     8 |     - |      8 | 200                      |  143 |
+| Boomshaman        |  10 |   7 |   7 |  33 |     5 |     - |      4 | 380                      |  281 |
+| Ogre              |  11 |  10 |  19 |  74 |     5 |     - |      2 | 950                      |  769 |
+| Orc Warboss       |  15 |  11 |  34 | 161 |     6 |     - |      1 | 2300 + 2 ore             | 1702 |
+| Gingerbread Man   |   6 |   3 |   3 |   9 |     6 |     - |     15 | 42                       |   75 |
+| Peppermint Archer |   7 |   3 |   3 |  16 |     5 |    10 |      9 | 115                      |  130 |
+| Taffy Wrangler    |   6 |   7 |   4 |  18 |     6 |     - |      7 | 210                      |  140 |
+| Sugarplum         |   9 |  10 |  11 |  36 |     6 |     - |      4 | 400                      |  388 |
+| Gummy Bear        |  11 |  12 |  10 |  90 |     4 |     - |      2 | 1000                     |  645 |
+| Rock Candy Dragon |  14 |  13 |  31 | 167 |     7 |     - |      1 | 2300 + 1 essence         | 1691 |
+| Tinker            |   3 |   6 |   2 |  15 |     4 |     - |     14 | 44                       |   79 |
+| Rivet Gunner      |   5 |   4 |   3 |  15 |     4 |     8 |      9 | 115                      |  122 |
+| Gyrocopter        |   8 |   4 |   6 |  15 |     7 |     - |      7 | 220                      |  152 |
+| Mortar            |  10 |   8 |   6 |  41 |     4 |     6 |      4 | 420                      |  373 |
+| Steam Tank        |   9 |  14 |  15 |  93 |     4 |     - |      2 | 1000 + 1 ore             |  803 |
+| Ironclad          |  11 |  14 |  20 | 107 |     4 |     8 |      1 | 1600 + 2 ore + 1 essence | 1301 |
+
+Costs are in gold unless named. Dwellings: as 5.4 (only tiers 5 and 6
+changed).
+
+### 13.3 Week values
+
+Fight value of a week / its price in gold-equivalent / fight value per 1000
+gold.
+
+| Tier | Realm              | Restless          | Horde              | Candy              | Deepforge          |
+| ---: | ------------------ | ----------------- | ------------------ | ------------------ | ------------------ |
+|    1 | 1120 / 630 / 1778  | 1140 / 630 / 1810 | 1200 / 600 / 2000  | 1125 / 630 / 1786  | 1106 / 616 / 1795  |
+|    2 | 1179 / 1035 / 1139 | 1026 / 1035 / 991 | 1300 / 1000 / 1300 | 1170 / 1035 / 1130 | 1098 / 1035 / 1061 |
+|    3 | 1400 / 1540 / 909  | 1288 / 1540 / 836 | 1144 / 1600 / 715  | 980 / 1470 / 667   | 1064 / 1540 / 691  |
+|    4 | 1348 / 1600 / 843  | 1368 / 1600 / 855 | 1124 / 1520 / 739  | 1552 / 1600 / 970  | 1492 / 1680 / 888  |
+|    5 | 1316 / 2000 / 658  | 1278 / 2000 / 639 | 1538 / 1900 / 809  | 1290 / 2000 / 645  | 1606 / 2300 / 698  |
+|    6 | 1720 / 2800 / 614  | 1482 / 2600 / 570 | 1702 / 2600 / 655  | 1691 / 2700 / 626  | 1301 / 2300 / 566  |
+| week | 8083 / 9605        | 7582 / 9405       | 8008 / 9220        | 7808 / 9435        | 7667 / 9471        |
+
+Weekly fight value per 1000 gold, counting the dwelling spread over four
+weeks plus that week's creatures (before bead bzc.191 in brackets):
+
+| Faction   | Tier 4    | Tier 5    | Tier 6    |
+| --------- | --------- | --------- | --------- |
+| Realm     | 504 (220) | 397 (393) | 316 (265) |
+| Restless  | 529 (211) | 384 (297) | 293 (283) |
+| Horde     | 442 (207) | 486 (395) | 327 (276) |
+| Candy     | 577 (207) | 375 (362) | 328 (210) |
+| Deepforge | 539 (324) | 445 (398) | 263 (268) |
+
+### 13.4 Tier duels (against 5.3)
+
+One week against one week, the winner's share of hit-point value left.
+
+| Pair    | Realm | Restless | Horde | Candy | Deepforge | Higher wins, any against any |
+| ------- | ----: | -------: | ----: | ----: | --------: | ---------------------------: |
+| T2 v T1 |   +28 |      +32 |   +24 |   +40 |       +21 |                        18/25 |
+| T3 v T2 |   +31 |      +16 |   +44 |   +32 |       +39 |                        24/25 |
+| T4 v T3 |   +38 |      +21 |   +36 |   +19 |       +38 |                        19/25 |
+| T5 v T4 |   +38 |      +38 |   +37 |   +33 |       +38 |                        24/25 |
+| T6 v T5 |   +30 |      +37 |   +29 |   +35 |       +38 |                        25/25 |
+
+All 25 same-faction pairs are won by the higher week (before: 19), mean +32,
+from +16 to +44 (one pair above 40: Wolf Riders over Bomb Chuckers). The
+cross-faction aim of 20 of 25 is missed by one or two in two rows, the price
+of small steps.
+
+**With every Drill built** on both sides 7 of 25 pairs go to the lower tier,
+because a strong Drill outweighs one tier: Double Shot (drilled Longbowmen
+beat drilled Men-at-Arms by 94), Sharp Sticks and Fire Pots, Charm, and
+tiers without a Drill facing drilled ones. Drills were not retuned here.
+
+### 13.5 Faction evenness
+
+Same-tier weeks against the other four factions (mean signed share left):
+
+|             Tier | Realm | Restless | Horde | Candy | Deepforge |
+| ---------------: | ----: | -------: | ----: | ----: | --------: |
+|                1 |   -31 |      -16 |    -6 |   +21 |       +33 |
+|                2 |   -10 |      +15 |    -2 |   +18 |       -21 |
+|                3 |    +8 |      -23 |   +26 |   -14 |        +2 |
+|                4 |   +16 |      -13 |   -33 |   +17 |       +13 |
+|                5 |    -8 |      -23 |   -21 |    +9 |       +42 |
+|                6 |    +1 |      +22 |    -5 |    -2 |       -16 |
+|             mean |    -4 |       -6 |    -7 |    +8 |        +9 |
+|    drilled, mean |    +9 |       +1 |    -4 |    -6 |        +2 |
+| before (bzc.190) |    -2 |      -13 |    -6 |    -3 |       +24 |
+
+A whole week of all six against another faction's (AI both sides, no hero):
+Realm -2, Restless +11, Horde +14, Candy +1, Deepforge -24 (before: -4, +9,
+-6, -11, +12; 14 of 60 battles reach the round limit). The AI does not stoke
+well, which is likely part of the Deepforge's figure; faction balance in
+armies still needs its own pass.
+
+### 13.6 Attrition (against 4.5)
+
+Auto / good, percent of army lost:
+
+| Stage, guard | Realm   | Restless | Horde   | Candy   | Deepforge | All     |
+| ------------ | ------- | -------- | ------- | ------- | --------- | ------- |
+| early 0.5    | 4 / 3   | 3 / 3    | 3 / 2   | 4 / 2   | 2 / 2     | 3 / 2   |
+| early 1.0    | 60 / 60 | 41 / 41  | 31 / 31 | 33 / 33 | 41 / 37   | 41 / 40 |
+| mid 0.5      | 2 / 2   | 2 / 1    | 4 / 2   | 4 / 4   | 4 / 3     | 3 / 2   |
+| mid 1.0      | 25 / 25 | 22 / 22  | 17 / 17 | 31 / 31 | 19 / 17   | 23 / 23 |
+| late 0.5     | 1 / 1   | 1 / 1    | 2 / 2   | 0 / 0   | 1 / 1     | 1 / 1   |
+| late 1.0     | 23 / 23 | 21 / 17  | 18 / 18 | 19 / 17 | 2 / 2     | 17 / 15 |
+
+| Target (good play)                  | Aim, early / mid / late | Measured                 |
+| ----------------------------------- | ----------------------- | ------------------------ |
+| Easy guard, all-faction mean        | 4 / 3 / 1 %             | 2 / 2 / 1 %              |
+| Easy guard, worst faction           | 6 / 4 / 2 %             | 3 / 4 / 2 %              |
+| Equal-value guard, all-faction mean | 45 / 25 / 20 %          | 40 / 23 / 15 %           |
+| Easy shooting guard                 | 8 / 8 / 3 %             | Crooner 8 %, Gumshoe 7 % |
+| Auto-combat at most this much worse | 5 points                | 2 at most (all-faction)  |
+
+No fight of the 120 is lost by both ways of playing (before: 2). The Realm's
+easy early guard costs 4 / 3 % and its late equal-value fight 23 % (before
+35 %).

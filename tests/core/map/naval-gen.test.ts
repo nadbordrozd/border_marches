@@ -67,16 +67,18 @@ const startTowns = (map: GameMap): MapObject[] =>
  * counts and strengths changed; without the draw the bzc.181 pins held),
  * by bead bzc.186 (the ground settled into broad biomes) and by bead
  * bzc.190 (shooting guard stacks are three quarters of their count, and a
- * neutral garrison near a start draws a start-area creature).
+ * neutral garrison near a start draws a start-area creature), and by bead
+ * bzc.191 (creature stats retuned: only guard creatures, counts and
+ * strengths and neutral garrisons changed).
  */
 const DRY: Record<string, string> = {
-  "S:1": "e2df6dc8",
-  "S:2": "bf6fd609",
-  "S:3": "4957f919",
-  "M:1": "23750034",
-  "M:2": "f55fa0cc",
-  "M:3": "5ca71eca",
-  "L:1": "0175362c",
+  "S:1": "6260094a",
+  "S:2": "cf7e7cc5",
+  "S:3": "4973a72a",
+  "M:1": "c09a7e3c",
+  "M:2": "92190abe",
+  "M:3": "62fa778e",
+  "L:1": "9707cd40",
 };
 
 describe(

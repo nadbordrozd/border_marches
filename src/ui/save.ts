@@ -11,11 +11,15 @@
  * version 1 save (the one-player MVP) into a one-player game; an
  * unreadable or unknown save is reported with a message and not loaded.
  *
+ * Drill flags of buildings whose Drill changed (bead bzc.191) are renamed
+ * on load; the version stays 4.
+ *
  * The naval layer (bead bzc.149) adds only optional fields inside v4
  * (`map.naval`, `ships`, `shipsMade`, a hero's `seaMaxMp`): a v4 save
  * without them is a dry game and loads unchanged, so the version stays 4.
  */
 import {
+  renameDrillFlags,
   upgradeV1State,
   upgradeV2State,
   upgradeV3State,
@@ -160,6 +164,7 @@ export function readSave(storage: SaveStorage | null): LoadResult {
   if (file.version === 2 && looksLikeV2(file.state)) {
     try {
       const state = upgradeV2State(file.state as unknown as V2State);
+      renameDrillFlags(state);
       if (state.status !== "playing") return { kind: "none" };
       return { kind: "ok", state, upgraded: true };
     } catch (error) {
@@ -172,6 +177,7 @@ export function readSave(storage: SaveStorage | null): LoadResult {
   if (file.version === 3 && looksLikeV3(file.state)) {
     try {
       const state = upgradeV3State(file.state as unknown as V3State);
+      renameDrillFlags(state);
       if (state.status !== "playing") return { kind: "none" };
       return { kind: "ok", state, upgraded: true };
     } catch (error) {
@@ -191,6 +197,7 @@ export function readSave(storage: SaveStorage | null): LoadResult {
   // Naval fields are optional within v4 (bead bzc.149): a naval state
   // always gets its ships list; a dry one is left exactly as saved.
   settleNavalState(file.state);
+  renameDrillFlags(file.state);
   return { kind: "ok", state: file.state, upgraded: false };
 }
 

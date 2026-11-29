@@ -180,3 +180,28 @@ export function upgradeV1State(v1: V1State): GameState {
   refreshTaverns(state);
   return state;
 }
+
+/**
+ * Drill flags whose town building now teaches another Drill (CREATURES_V3
+ * plan items 5 to 9). The building keeps its id, so a player who built it
+ * holds the old flag.
+ */
+export const RENAMED_DRILL_FLAGS: Readonly<Record<string, string>> = {
+  "longbowman:pin-down": "longbowman:double-shot",
+  "skeleton:spare-parts": "skeleton:well-stitched",
+  "vampire:mesmerise": "vampire:charm",
+  "goblin:mob": "goblin:sharp-sticks",
+  "taffy-wrangler:long-pull": "taffy-wrangler:tight-knot",
+  "tinker:salvage": "tinker:full-toolbox",
+  "mortar:incendiary-shells": "mortar:armour-piercing",
+};
+
+/** Gives every player the new Drill for each old flag it holds, in place. */
+export function renameDrillFlags(state: GameState): void {
+  for (const player of state.players) {
+    if (player.drills === undefined) continue;
+    player.drills = [
+      ...new Set(player.drills.map((f) => RENAMED_DRILL_FLAGS[f] ?? f)),
+    ];
+  }
+}

@@ -215,6 +215,8 @@ export {
   type PlayerController,
 } from "./controller.ts";
 export {
+  renameDrillFlags,
+  RENAMED_DRILL_FLAGS,
   upgradeV1State,
   upgradeV2State,
   upgradeV2Hero,

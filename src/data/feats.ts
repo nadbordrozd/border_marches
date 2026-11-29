@@ -155,7 +155,7 @@ export const FEAT_LIST: readonly FeatDef[] = [
   ),
   rule(
     "shield-wall",
-    "Shield Wall",
+    "Return in Kind",
     ["covenant", "bulwark", "riposte"],
     "Your Shielded stacks can retaliate any number of times each round.",
   ),

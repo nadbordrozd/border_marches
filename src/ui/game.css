@@ -2757,6 +2757,14 @@
   color: var(--gm-gold-dim);
 }
 
+/* A Drill not built yet on a creature card (CREATURES_V3 8). */
+.gm-card-greyed,
+.gm-card-greyed b,
+.gm-recruit-abilities .gm-card-greyed b {
+  color: var(--gm-dim);
+  opacity: 0.75;
+}
+
 .gm-tip-portrait {
   width: 40px;
   height: 40px;

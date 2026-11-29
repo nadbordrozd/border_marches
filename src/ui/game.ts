@@ -85,6 +85,8 @@ import { castAdventureSpell, registerSpells } from "../core/magic/index.ts";
 import { soundControl } from "./sound-control.ts";
 import { devSettings } from "./dev-panel.ts";
 import { armyRow } from "./army.ts";
+import { setViewerDrills } from "./info-tips.ts";
+import { playerDrills } from "../core/game/state.ts";
 import {
   button,
   el,
@@ -396,6 +398,8 @@ class GameScreen {
     registerSpells();
     this.state = initial;
     this.human = humanPlayer(initial);
+    // Creature cards show this player's built Drills (CREATURES_V3 8).
+    setViewerDrills(() => playerDrills(this.state, this.human));
     this.selectedId = heroesOf(initial, this.human)[0]?.id ?? null;
     this.mapWrap.append(this.canvas, this.banner);
     this.minimap = new Minimap((x, y) => {
@@ -2822,6 +2826,7 @@ class GameScreen {
   }
 
   private destroy(): void {
+    setViewerDrills(null);
     this.offMotion();
     this.offModal();
     delete window.__bmGame;

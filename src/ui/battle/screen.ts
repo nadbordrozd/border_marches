@@ -2920,7 +2920,7 @@ class BattleScreen {
     const TAG = {
       ability: null,
       drill: "Drill",
-      birthright: "Birthright",
+      birthright: "Trait",
       other: "Granted",
     } as const;
     if (info.abilities.length > 0) section("Abilities");
@@ -2950,7 +2950,7 @@ class BattleScreen {
       const head = el("div", "bm-info-ab-head");
       head.append(
         el("b", "", info.birthright.name),
-        el("span", "bm-tag bm-tag-birthright", "Birthright"),
+        el("span", "bm-tag bm-tag-birthright", "Trait"),
       );
       ab.append(
         head,

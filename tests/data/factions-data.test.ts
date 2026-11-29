@@ -29,10 +29,10 @@ describe("v0.2 faction data", () => {
   it("has six creatures per faction with the documented weekly totals", () => {
     // [gold, wood, ore, essence, fight value] for one week of all six.
     const week = {
-      // Prices tuned by the balance beads (BALANCE.md sections 5, 8, 9, 10).
-      humans: [11059, 0, 7, 6, 8335],
-      undead: [10625, 0, 2, 9, 7700],
-      goblins: [9340, 11, 3, 4, 7836],
+      // Stats and prices of CREATURES_V3 5 (bead bzc.191).
+      humans: [9205, 0, 0, 1, 8083],
+      undead: [9005, 0, 0, 1, 7582],
+      goblins: [8920, 0, 2, 0, 8008],
     };
     for (const [faction, roster] of Object.entries(ROSTERS)) {
       expect(roster.map((c) => c.tier)).toEqual([1, 2, 3, 4, 5, 6]);
@@ -86,12 +86,12 @@ describe("v0.2 faction data", () => {
 
   it("the classes' starting armies are the documents' (fight value about 1800)", () => {
     const fv = {
-      "knight-errant": 1803,
-      enchanter: 1795,
-      revenant: 1775,
-      mortician: 1780,
-      warlord: 1814,
-      weatherwitch: 1792,
+      "knight-errant": 1826,
+      enchanter: 1787,
+      revenant: 1786,
+      mortician: 1786,
+      warlord: 1790,
+      weatherwitch: 1802,
     };
     for (const [id, want] of Object.entries(fv)) {
       const army = getHeroClass(id).startingArmy;
