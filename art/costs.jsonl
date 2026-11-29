@@ -991,6 +991,14 @@
 {"at":"2026-11-29T16:53:35.944Z","set":"candy-looks","id":"a-great-6b","endpoint":"edit-image-pixen","usd":0.006455198261472914}
 {"at":"2026-11-29T16:53:41.029Z","set":"map-scenery","id":"frosting-patches-b","endpoint":"generate-image-v2","usd":0.08066105002827115}
 {"at":"2026-11-29T16:53:56.623Z","set":"candy-looks","id":"a-small-3","endpoint":"edit-image-pixen","usd":0.008032126294242012}
+{"at":"2026-11-29T22:29:14.011Z","set":"badlands-peaks","id":"summit-a","endpoint":"generate-image-v2","usd":0.08123260479503208}
+{"at":"2026-11-29T22:30:12.249Z","set":"badlands-peaks","id":"peak-a","endpoint":"generate-image-v2","usd":0.11664741245905559}
+{"at":"2026-11-29T22:31:39.764Z","set":"badlands-peaks","id":"foothill-a","endpoint":"generate-image-v2","usd":0.08342219172583686}
+{"at":"2026-11-29T22:33:01.917Z","set":"badlands-snags","id":"snag-a","endpoint":"generate-image-v2","usd":0.08164650848176744}
+{"at":"2026-11-29T22:33:51.508Z","set":"badlands-peaks","id":"peak-b","endpoint":"generate-image-v2","usd":0.11700644901063707}
+{"at":"2026-11-29T22:34:58.649Z","set":"badlands-peaks","id":"summit-b","endpoint":"generate-image-v2","usd":0.08105465322070651}
+{"at":"2026-11-29T22:36:15.678Z","set":"badlands-peaks","id":"summit-c","endpoint":"generate-image-v2","usd":0.08186252535714043}
+{"at":"2026-11-29T22:38:09.736Z","set":"badlands-peaks","id":"peak-c","endpoint":"generate-image-v2","usd":0.11638126998477512}
 {"at":"2026-11-29T22:26:08.870Z","set":"mine-biomes","id":"gold-base-a","endpoint":"generate-image-v2","usd":0.08061246628231472}
 {"at":"2026-11-29T22:27:05.537Z","set":"mine-biomes","id":"ore-base-a","endpoint":"generate-image-v2","usd":0.08056961181428697}
 {"at":"2026-11-29T22:28:39.740Z","set":"mine-biomes","id":"spring-base-a","endpoint":"generate-image-v2","usd":0.08081336196263632}

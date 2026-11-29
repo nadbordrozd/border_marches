@@ -65,7 +65,7 @@ Studio set `art/sets/peaks`, derived files in
 | Grass | green mountains | rounded grassy bodies with grey rock crests |
 | Jungle | karst | steep limestone towers under moss and vines |
 | Steppe | dry crags | jagged tan and brown rock peaks |
-| Badlands | buttes | red-orange flat-topped strata, mesas and hoodoos |
+| Badlands | buttes | red-orange flat-topped strata, mesas and hoodoos; since bzc.198 every small tier stands on a talus skirt in one view (set `badlands-peaks`, see [Badlands on the ground](#badlands-on-the-ground-bead-bzc198)) |
 | Wasteland | basalt | dark jagged spires with thin ember cracks |
 | Volcanic (bzc.177) | warm dark basalt | every tier of its own (set `volcanic-peaks`), some summits with glowing craters and lava; see [Volcanic mountains](#volcanic-mountains-bead-bzc177) |
 | Snow (bzc.87) | alpine | blue-grey rock under snow caps and snowfields; set `winter-peaks` (10 foothills, 12 peaks, 7 summits; 6 calls) |
@@ -354,6 +354,55 @@ volcanic massif outputs are retired (their masters stay).
   with pink-tan lit faces.
 
 13 calls, US$1.23.
+
+## Badlands on the ground (bead bzc.198)
+
+The user liked the cracked badlands ground and the buttes but saw them
+"float": the ground reads as seen from straight above, the mountains from
+the side, and the small tiers changed view from sprite to sprite (some flat
+tops seen from above, some cliffs seen from below, some at eye height).
+Grass, desert, snow and volcanic ranges did not have the problem.
+
+**Why they floated.** Measured against the great massifs and massifs (which
+sit well): every bead xaj.30 badlands foothill, peak and summit stood on a
+flat, black-outlined bottom edge with its banded cliff running straight down
+to it, in the rock's saturated red, with no talus; the cracked plain's dark
+polygon lines ran right up to that edge, and between the sprites the
+underlay was the same cracked texture at 40% contrast. The big forms have a
+talus skirt in the ground's own colour and an open foot.
+
+**What changed.**
+
+- All 36 small-tier sprites are retired (their `peaks` outputs; masters
+  stay) and redrawn in set `art/sets/badlands-peaks`: 10 foothills, 8 peaks,
+  11 summits (generate-image-v2, style image the accepted `great-1`). A new
+  class layer `class-butte` pins the view (camera a little above, the flat
+  top only a thin sliver, about a tenth of the height, never from above or
+  below) and stands every butte on a broad talus skirt of scree in the
+  plain's colours (`#b06e38`, shadow `#8a5530`, lit `#c88048`). Four peaks
+  whose skirts ran 4-7 px off the canvas sides are tapered by recorded
+  `edits`.
+- Every badlands tier is painted as a massif (`OPEN_FOOT_FAMILIES` in
+  `peak-paint.ts`): no outline along the lower 45%, the lighter tone.
+- The underlay between the buttes is scree, not cracks: tone `[150, 88,
+  50]` (the talus shade) at 0.85 (`PEAK_UNDER_MIX`), up from 0.6.
+- An apron (`PEAK_APRON`, 0.6): over the half cell of badlands ground beside
+  a range the plain eases into that underlay tone, so the cracks fade into
+  the talus instead of running up to a cliff. It is a product of bilinear
+  shares of the family's rock and of its own ground, so it has no cell
+  edges (objects, roads and woods included) and fades to nothing at the
+  edge of the badlands ground (a range beside the steppe leaves the steppe
+  alone).
+
+The ground texture itself is unchanged.
+
+**Takes.** 7 calls, US$0.76: foothill-a (25 takes, 10 accepted: low buttes
+and crumbling fins on talus; rejected mushroom-capped hoodoos, lone pillars
+on an outlined foot, boulder heaps), summit-a/b/c (12 takes, 11 accepted;
+rejected one flat dark cap at eye height), peak-a (9, all rejected: drawn
+over the 80 x 64 canvas), peak-b (9, 8 accepted; rejected a two-tier cake),
+peak-c (9, all rejected: "about two thirds of the image wide" made them
+bigger). Every take passed `art/review/pixel-size.mjs`.
 
 ## Retired renderers
 

@@ -120,6 +120,23 @@ export const GROUND_LIFT: Partial<Record<GroundTerrain, GroundLift>> = {
   },
 };
 
+/**
+ * Families whose every tier stands on a talus skirt in its ground's own
+ * colours and is painted as the massifs are (open foot, lighter tone).
+ * Badlands (bead bzc.198): the small buttes were redrawn on talus skirts
+ * (set `badlands-peaks`), so they sit on the cracked earth instead of
+ * floating over it on an outlined foot.
+ */
+export const OPEN_FOOT_FAMILIES: ReadonlySet<GroundTerrain> = new Set([
+  "badlands",
+]);
+
+/** Whether a sprite of this family and tier is painted as a massif. */
+export const paintsAsMassif = (
+  terrain: GroundTerrain,
+  tier: PeakTier,
+): boolean => isBigTier(tier) || OPEN_FOOT_FAMILIES.has(terrain);
+
 /** A toned copy of a peak image of `terrain`'s family. */
 export function tonePeak(
   image: CanvasImageSource,
@@ -145,8 +162,9 @@ export function toneRgba(
   terrain: GroundTerrain,
   tier: PeakTier,
 ): void {
-  // The great massifs (bead bzc.145) are painted as the massifs are.
-  const massif = isBigTier(tier);
+  // The great massifs (bead bzc.145) are painted as the massifs are, and so
+  // is every tier of an open-foot family (bead bzc.198).
+  const massif = paintsAsMassif(terrain, tier);
   if (massif) openFoot(px, w, h);
   const dark = PEAK_LINE[terrain];
   const under = PEAK_UNDER[terrain];

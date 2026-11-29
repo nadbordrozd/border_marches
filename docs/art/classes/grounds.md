@@ -415,9 +415,11 @@ the density is lower (0.8). The banded red mesas and buttes, the juniper
 groves and the decorations are unchanged: they suit it. In battle the
 ground fills the field 1:1, where the cracks fought the hex grid, so 45% of
 its mean colour is washed over it there (`BATTLE_CALM`,
-render/battle/assets.ts); badlands battles stand the map's gnarled trees,
-junipers and mesquites and its small mesas, in place of the removed alien
-mushroom clumps (two of them enlarged) and the snowy grey rocks.
+render/battle/assets.ts); badlands battles stand the map's own trees and
+small mesas, in place of the removed alien mushroom clumps (two of them
+enlarged) and the snowy grey rocks. Since bead bzc.198 those are the dead
+trees and the talus-skirted buttes of the map ([mountains](mountains.md#badlands-on-the-ground-bead-bzc198),
+[trees](trees.md)).
 
 **Candidates.** Pale tan with large tone blotches (too pastel, patches that
 would repeat); 24 px plates (busy); 40-48 px plates (reads as flagstones);

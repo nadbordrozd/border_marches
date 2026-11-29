@@ -1,0 +1,1269 @@
+{
+  "set": "badlands-peaks",
+  "bead": "border_marches-bzc.198",
+  "class": "mountains",
+  "exploration": false,
+  "_doc": "Badlands foothills, peaks and summits redrawn in one view (bead bzc.198, docs/art/classes/mountains.md 'Badlands on the ground'): the user saw the old ones float on the cracked earth and their view angle change from sprite to sprite. One class layer (class-butte) pins the view (camera a little above, a flat top only a thin sliver) and stands every butte on a talus skirt in the plain's own colour; the style image is the accepted great massif great-1, whose angle the user did not fault. generate-image-v2 at native display size, never downscaled or mirrored. Recipes are never edited after generation: add a new id (new seed) instead. '@name' values come from shared.",
+  "shared": {
+    "style": {
+      "file": "public/assets/terrain/peaks/badlands/great-1.png",
+      "usage": "copy this mountain's colour palette, thin dark outline, flat shading with one shadow tone, and exactly its camera angle: the flat tops are only a thin sliver and the cliffs rise out of a broad talus slope"
+    }
+  },
+  "defaults": {
+    "endpoint": "generate-image-v2",
+    "fragments": [
+      "style",
+      "light-south-west",
+      "class-butte"
+    ],
+    "noBackground": true,
+    "styleImage": "@style",
+    "negative": "terraces, steps, cake, pyramid, big flat top seen from above, view from below, flat cut bottom, line under it, ground plate, shadow, trees"
+  },
+  "recipes": [
+    {
+      "id": "summit-a",
+      "concept": "BADLANDS SUMMIT ON TALUS",
+      "width": 120,
+      "height": 88,
+      "seed": 198101,
+      "subject": "Subject: a big red rock butte, each image a different one of these: a tall flat-topped butte with banded cliffs and deep vertical gullies, a broad mesa with a fluted cliff face, a tall butte with a slender hoodoo spire beside it, two buttes of different heights joined on one talus slope. Red-orange rock #c46a3c, shadow #823f28, lit #e39a5c on the left faces, pale strata stripes #e8c07a. Talus: red-brown earth #b06e38, shadow #8a5530, lit #c88048."
+    },
+    {
+      "id": "peak-a",
+      "concept": "BADLANDS PEAK ON TALUS",
+      "width": 80,
+      "height": 64,
+      "seed": 198201,
+      "subject": "Subject: a red rock butte, each image a different one of these: a flat-topped butte with banded cliffs, a narrow butte with fluted gullies, a cluster of two or three hoodoo spires, a small mesa with a broken notched rim, a slender rock pillar. Red-orange rock #c46a3c, shadow #823f28, lit #e39a5c on the left faces, pale strata stripes #e8c07a. Talus: red-brown earth #b06e38, shadow #8a5530, lit #c88048."
+    },
+    {
+      "id": "foothill-a",
+      "concept": "BADLANDS FOOTHILL ON TALUS",
+      "width": 56,
+      "height": 44,
+      "seed": 198301,
+      "subject": "Subject: a small low red rock knob, each image a different one of these: a low flat-topped butte, a pair of short hoodoos, a single short pillar, a low crumbling rock ridge, a heap of red boulders. Red-orange rock #c46a3c, shadow #823f28, lit #e39a5c on the left faces, one pale stripe #e8c07a. Talus: red-brown earth #b06e38, shadow #8a5530, lit #c88048."
+    },
+    {
+      "id": "peak-b",
+      "concept": "BADLANDS PEAK ON TALUS, WHOLE INSIDE THE IMAGE (peak-a filled and overran its canvas)",
+      "width": 80,
+      "height": 64,
+      "seed": 198202,
+      "subject": "Subject: a medium red rock butte, the whole butte and its talus inside the image, nothing touching the image edges, each image a different one of these: a flat-topped butte with banded cliffs, a narrow fluted butte, two short spires on one talus slope, a small mesa with a notched rim, a butte and its shoulder. Red-orange rock #c46a3c, shadow #823f28, lit #e39a5c on the left faces, pale strata stripes #e8c07a. Talus: red-brown earth #b06e38, shadow #8a5530, lit #c88048."
+    },
+    {
+      "id": "summit-b",
+      "concept": "BADLANDS SUMMIT ON TALUS, MORE SHAPES",
+      "width": 120,
+      "height": 88,
+      "seed": 198102,
+      "subject": "Subject: a big red rock butte, the whole butte and its talus inside the image, each image a different one of these: a long mesa with a fluted cliff face and a notched rim, a tall butte with two slender hoodoo spires beside it, a tall narrow butte with a broken rim, a wide butte with a lower shoulder. Red-orange rock #c46a3c, shadow #823f28, lit #e39a5c on the left faces, pale strata stripes #e8c07a. Talus: red-brown earth #b06e38, shadow #8a5530, lit #c88048."
+    },
+    {
+      "id": "summit-c",
+      "concept": "BADLANDS SUMMIT ON TALUS, MORE SHAPES",
+      "width": 120,
+      "height": 88,
+      "seed": 198103,
+      "subject": "Subject: a big red rock butte, the whole butte and its talus inside the image, each image a different one of these: a tall banded butte with deep gullies, three buttes of different heights joined on one talus slope, a broad mesa with a crumbling corner, a tall butte beside a cluster of short spires. Red-orange rock #c46a3c, shadow #823f28, lit #e39a5c on the left faces, pale strata stripes #e8c07a. Talus: red-brown earth #b06e38, shadow #8a5530, lit #c88048."
+    },
+    {
+      "id": "peak-c",
+      "concept": "BADLANDS PEAK ON TALUS, NARROWER (four of peak-b's nine ran off the canvas sides)",
+      "width": 80,
+      "height": 64,
+      "seed": 198203,
+      "subject": "Subject: a medium red rock butte about two thirds of the image wide, its talus ending well inside the image, each image a different one of these: a tall narrow butte, a butte with a slender spire beside it, a small mesa with a crumbling corner, a fluted butte, a leaning rock fin. Red-orange rock #c46a3c, shadow #823f28, lit #e39a5c on the left faces, pale strata stripes #e8c07a. Talus: red-brown earth #b06e38, shadow #8a5530, lit #c88048."
+    }
+  ],
+  "outputs": [
+    {
+      "path": "public/assets/terrain/peaks/badlands/foothill-1.png",
+      "from": "foothill-a#0",
+      "width": 48,
+      "height": 29,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 4,
+          "y": 9,
+          "width": 48,
+          "height": 29
+        }
+      ]
+    },
+    {
+      "path": "public/assets/terrain/peaks/badlands/foothill-2.png",
+      "from": "foothill-a#1",
+      "width": 48,
+      "height": 28,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 4,
+          "y": 10,
+          "width": 48,
+          "height": 28
+        }
+      ]
+    },
+    {
+      "path": "public/assets/terrain/peaks/badlands/foothill-3.png",
+      "from": "foothill-a#2",
+      "width": 48,
+      "height": 29,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 4,
+          "y": 9,
+          "width": 48,
+          "height": 29
+        }
+      ]
+    },
+    {
+      "path": "public/assets/terrain/peaks/badlands/foothill-4.png",
+      "from": "foothill-a#3",
+      "width": 48,
+      "height": 31,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 4,
+          "y": 7,
+          "width": 48,
+          "height": 31
+        }
+      ]
+    },
+    {
+      "path": "public/assets/terrain/peaks/badlands/foothill-5.png",
+      "from": "foothill-a#4",
+      "width": 48,
+      "height": 29,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 4,
+          "y": 9,
+          "width": 48,
+          "height": 29
+        }
+      ]
+    },
+    {
+      "path": "public/assets/terrain/peaks/badlands/foothill-6.png",
+      "from": "foothill-a#15",
+      "width": 48,
+      "height": 32,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 4,
+          "y": 6,
+          "width": 48,
+          "height": 32
+        }
+      ]
+    },
+    {
+      "path": "public/assets/terrain/peaks/badlands/foothill-7.png",
+      "from": "foothill-a#16",
+      "width": 48,
+      "height": 32,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 4,
+          "y": 6,
+          "width": 48,
+          "height": 32
+        }
+      ]
+    },
+    {
+      "path": "public/assets/terrain/peaks/badlands/foothill-8.png",
+      "from": "foothill-a#17",
+      "width": 48,
+      "height": 33,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 4,
+          "y": 5,
+          "width": 48,
+          "height": 33
+        }
+      ]
+    },
+    {
+      "path": "public/assets/terrain/peaks/badlands/foothill-9.png",
+      "from": "foothill-a#18",
+      "width": 48,
+      "height": 32,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 4,
+          "y": 6,
+          "width": 48,
+          "height": 32
+        }
+      ]
+    },
+    {
+      "path": "public/assets/terrain/peaks/badlands/foothill-10.png",
+      "from": "foothill-a#19",
+      "width": 48,
+      "height": 32,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 4,
+          "y": 6,
+          "width": 48,
+          "height": 32
+        }
+      ]
+    },
+    {
+      "path": "public/assets/terrain/peaks/badlands/peak-1.png",
+      "from": "peak-b#1",
+      "width": 61,
+      "height": 53,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 9,
+          "y": 7,
+          "width": 61,
+          "height": 53
+        }
+      ]
+    },
+    {
+      "path": "public/assets/terrain/peaks/badlands/peak-2.png",
+      "from": "peak-b#3",
+      "width": 70,
+      "height": 41,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 5,
+          "y": 13,
+          "width": 70,
+          "height": 41
+        }
+      ]
+    },
+    {
+      "path": "public/assets/terrain/peaks/badlands/peak-3.png",
+      "from": "peak-b#4",
+      "width": 78,
+      "height": 47,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 1,
+          "y": 9,
+          "width": 78,
+          "height": 47
+        }
+      ]
+    },
+    {
+      "path": "public/assets/terrain/peaks/badlands/peak-4.png",
+      "from": "peak-b#7",
+      "width": 67,
+      "height": 61,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 6,
+          "y": 1,
+          "width": 67,
+          "height": 61
+        }
+      ]
+    },
+    {
+      "path": "public/assets/terrain/peaks/badlands/peak-5.png",
+      "from": "peak-b#0",
+      "width": 80,
+      "height": 55,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 0,
+          "y": 7,
+          "width": 80,
+          "height": 55
+        },
+        {
+          "op": "edits",
+          "pixels": [
+            [
+              0,
+              37,
+              "transparent"
+            ],
+            [
+              0,
+              38,
+              "transparent"
+            ],
+            [
+              0,
+              39,
+              "transparent"
+            ],
+            [
+              0,
+              40,
+              "transparent"
+            ],
+            [
+              1,
+              37,
+              "transparent"
+            ],
+            [
+              1,
+              38,
+              "transparent"
+            ],
+            [
+              1,
+              39,
+              "transparent"
+            ],
+            [
+              2,
+              36,
+              "transparent"
+            ],
+            [
+              2,
+              37,
+              "transparent"
+            ],
+            [
+              2,
+              38,
+              "transparent"
+            ],
+            [
+              3,
+              36,
+              "transparent"
+            ],
+            [
+              3,
+              37,
+              "transparent"
+            ],
+            [
+              4,
+              35,
+              "transparent"
+            ],
+            [
+              4,
+              36,
+              "transparent"
+            ],
+            [
+              5,
+              34,
+              "transparent"
+            ],
+            [
+              5,
+              35,
+              "transparent"
+            ],
+            [
+              6,
+              34,
+              "transparent"
+            ],
+            [
+              7,
+              33,
+              "transparent"
+            ],
+            [
+              8,
+              32,
+              "transparent"
+            ],
+            [
+              9,
+              31,
+              "transparent"
+            ],
+            [
+              79,
+              37,
+              "transparent"
+            ],
+            [
+              79,
+              38,
+              "transparent"
+            ],
+            [
+              79,
+              39,
+              "transparent"
+            ],
+            [
+              79,
+              40,
+              "transparent"
+            ],
+            [
+              78,
+              37,
+              "transparent"
+            ],
+            [
+              78,
+              38,
+              "transparent"
+            ],
+            [
+              78,
+              39,
+              "transparent"
+            ],
+            [
+              77,
+              36,
+              "transparent"
+            ],
+            [
+              77,
+              37,
+              "transparent"
+            ],
+            [
+              77,
+              38,
+              "transparent"
+            ],
+            [
+              76,
+              36,
+              "transparent"
+            ],
+            [
+              76,
+              37,
+              "transparent"
+            ],
+            [
+              75,
+              35,
+              "transparent"
+            ],
+            [
+              75,
+              36,
+              "transparent"
+            ],
+            [
+              74,
+              34,
+              "transparent"
+            ],
+            [
+              74,
+              35,
+              "transparent"
+            ],
+            [
+              73,
+              34,
+              "transparent"
+            ],
+            [
+              72,
+              33,
+              "transparent"
+            ],
+            [
+              71,
+              32,
+              "transparent"
+            ],
+            [
+              70,
+              31,
+              "transparent"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "path": "public/assets/terrain/peaks/badlands/peak-6.png",
+      "from": "peak-b#2",
+      "width": 80,
+      "height": 56,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 0,
+          "y": 7,
+          "width": 80,
+          "height": 56
+        },
+        {
+          "op": "edits",
+          "pixels": [
+            [
+              0,
+              40,
+              "transparent"
+            ],
+            [
+              0,
+              41,
+              "transparent"
+            ],
+            [
+              0,
+              42,
+              "transparent"
+            ],
+            [
+              0,
+              43,
+              "transparent"
+            ],
+            [
+              1,
+              40,
+              "transparent"
+            ],
+            [
+              1,
+              41,
+              "transparent"
+            ],
+            [
+              1,
+              42,
+              "transparent"
+            ],
+            [
+              2,
+              39,
+              "transparent"
+            ],
+            [
+              2,
+              40,
+              "transparent"
+            ],
+            [
+              2,
+              41,
+              "transparent"
+            ],
+            [
+              3,
+              39,
+              "transparent"
+            ],
+            [
+              3,
+              40,
+              "transparent"
+            ],
+            [
+              4,
+              38,
+              "transparent"
+            ],
+            [
+              4,
+              39,
+              "transparent"
+            ],
+            [
+              5,
+              38,
+              "transparent"
+            ],
+            [
+              5,
+              39,
+              "transparent"
+            ],
+            [
+              6,
+              37,
+              "transparent"
+            ],
+            [
+              6,
+              38,
+              "transparent"
+            ],
+            [
+              7,
+              37,
+              "transparent"
+            ],
+            [
+              8,
+              36,
+              "transparent"
+            ],
+            [
+              9,
+              35,
+              "transparent"
+            ],
+            [
+              79,
+              37,
+              "transparent"
+            ],
+            [
+              79,
+              38,
+              "transparent"
+            ],
+            [
+              78,
+              37,
+              "transparent"
+            ],
+            [
+              78,
+              38,
+              "transparent"
+            ],
+            [
+              77,
+              36,
+              "transparent"
+            ],
+            [
+              77,
+              37,
+              "transparent"
+            ],
+            [
+              76,
+              36,
+              "transparent"
+            ],
+            [
+              74,
+              35,
+              "transparent"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "path": "public/assets/terrain/peaks/badlands/peak-7.png",
+      "from": "peak-b#5",
+      "width": 80,
+      "height": 41,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 0,
+          "y": 14,
+          "width": 80,
+          "height": 41
+        },
+        {
+          "op": "edits",
+          "pixels": [
+            [
+              0,
+              26,
+              "transparent"
+            ],
+            [
+              0,
+              27,
+              "transparent"
+            ],
+            [
+              0,
+              28,
+              "transparent"
+            ],
+            [
+              0,
+              29,
+              "transparent"
+            ],
+            [
+              1,
+              26,
+              "transparent"
+            ],
+            [
+              1,
+              27,
+              "transparent"
+            ],
+            [
+              1,
+              28,
+              "transparent"
+            ],
+            [
+              2,
+              25,
+              "transparent"
+            ],
+            [
+              2,
+              26,
+              "transparent"
+            ],
+            [
+              2,
+              27,
+              "transparent"
+            ],
+            [
+              3,
+              25,
+              "transparent"
+            ],
+            [
+              3,
+              26,
+              "transparent"
+            ],
+            [
+              4,
+              24,
+              "transparent"
+            ],
+            [
+              4,
+              25,
+              "transparent"
+            ],
+            [
+              5,
+              24,
+              "transparent"
+            ],
+            [
+              5,
+              25,
+              "transparent"
+            ],
+            [
+              6,
+              23,
+              "transparent"
+            ],
+            [
+              6,
+              24,
+              "transparent"
+            ],
+            [
+              7,
+              22,
+              "transparent"
+            ],
+            [
+              7,
+              23,
+              "transparent"
+            ],
+            [
+              8,
+              22,
+              "transparent"
+            ],
+            [
+              9,
+              21,
+              "transparent"
+            ],
+            [
+              79,
+              26,
+              "transparent"
+            ],
+            [
+              79,
+              27,
+              "transparent"
+            ],
+            [
+              79,
+              28,
+              "transparent"
+            ],
+            [
+              79,
+              29,
+              "transparent"
+            ],
+            [
+              78,
+              25,
+              "transparent"
+            ],
+            [
+              78,
+              26,
+              "transparent"
+            ],
+            [
+              78,
+              27,
+              "transparent"
+            ],
+            [
+              78,
+              28,
+              "transparent"
+            ],
+            [
+              77,
+              25,
+              "transparent"
+            ],
+            [
+              77,
+              26,
+              "transparent"
+            ],
+            [
+              77,
+              27,
+              "transparent"
+            ],
+            [
+              76,
+              24,
+              "transparent"
+            ],
+            [
+              76,
+              25,
+              "transparent"
+            ],
+            [
+              76,
+              26,
+              "transparent"
+            ],
+            [
+              75,
+              24,
+              "transparent"
+            ],
+            [
+              75,
+              25,
+              "transparent"
+            ],
+            [
+              74,
+              23,
+              "transparent"
+            ],
+            [
+              74,
+              24,
+              "transparent"
+            ],
+            [
+              73,
+              22,
+              "transparent"
+            ],
+            [
+              73,
+              23,
+              "transparent"
+            ],
+            [
+              72,
+              22,
+              "transparent"
+            ],
+            [
+              71,
+              21,
+              "transparent"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "path": "public/assets/terrain/peaks/badlands/peak-8.png",
+      "from": "peak-b#6",
+      "width": 80,
+      "height": 57,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 0,
+          "y": 4,
+          "width": 80,
+          "height": 57
+        },
+        {
+          "op": "edits",
+          "pixels": [
+            [
+              0,
+              42,
+              "transparent"
+            ],
+            [
+              0,
+              43,
+              "transparent"
+            ],
+            [
+              0,
+              44,
+              "transparent"
+            ],
+            [
+              1,
+              41,
+              "transparent"
+            ],
+            [
+              1,
+              42,
+              "transparent"
+            ],
+            [
+              1,
+              43,
+              "transparent"
+            ],
+            [
+              2,
+              41,
+              "transparent"
+            ],
+            [
+              2,
+              42,
+              "transparent"
+            ],
+            [
+              3,
+              40,
+              "transparent"
+            ],
+            [
+              3,
+              41,
+              "transparent"
+            ],
+            [
+              4,
+              39,
+              "transparent"
+            ],
+            [
+              4,
+              40,
+              "transparent"
+            ],
+            [
+              5,
+              39,
+              "transparent"
+            ],
+            [
+              5,
+              40,
+              "transparent"
+            ],
+            [
+              6,
+              38,
+              "transparent"
+            ],
+            [
+              6,
+              39,
+              "transparent"
+            ],
+            [
+              7,
+              38,
+              "transparent"
+            ],
+            [
+              8,
+              37,
+              "transparent"
+            ],
+            [
+              79,
+              40,
+              "transparent"
+            ],
+            [
+              79,
+              41,
+              "transparent"
+            ],
+            [
+              79,
+              42,
+              "transparent"
+            ],
+            [
+              78,
+              39,
+              "transparent"
+            ],
+            [
+              78,
+              40,
+              "transparent"
+            ],
+            [
+              78,
+              41,
+              "transparent"
+            ],
+            [
+              77,
+              39,
+              "transparent"
+            ],
+            [
+              77,
+              40,
+              "transparent"
+            ],
+            [
+              76,
+              38,
+              "transparent"
+            ],
+            [
+              76,
+              39,
+              "transparent"
+            ],
+            [
+              75,
+              38,
+              "transparent"
+            ],
+            [
+              74,
+              37,
+              "transparent"
+            ],
+            [
+              74,
+              38,
+              "transparent"
+            ],
+            [
+              73,
+              37,
+              "transparent"
+            ],
+            [
+              72,
+              36,
+              "transparent"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "path": "public/assets/terrain/peaks/badlands/summit-1.png",
+      "from": "summit-a#0",
+      "width": 104,
+      "height": 63,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 8,
+          "y": 12,
+          "width": 104,
+          "height": 63
+        }
+      ]
+    },
+    {
+      "path": "public/assets/terrain/peaks/badlands/summit-2.png",
+      "from": "summit-a#1",
+      "width": 104,
+      "height": 57,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 8,
+          "y": 17,
+          "width": 104,
+          "height": 57
+        }
+      ]
+    },
+    {
+      "path": "public/assets/terrain/peaks/badlands/summit-3.png",
+      "from": "summit-a#2",
+      "width": 105,
+      "height": 67,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 8,
+          "y": 10,
+          "width": 105,
+          "height": 67
+        }
+      ]
+    },
+    {
+      "path": "public/assets/terrain/peaks/badlands/summit-4.png",
+      "from": "summit-a#3",
+      "width": 106,
+      "height": 68,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 7,
+          "y": 11,
+          "width": 106,
+          "height": 68
+        }
+      ]
+    },
+    {
+      "path": "public/assets/terrain/peaks/badlands/summit-5.png",
+      "from": "summit-b#1",
+      "width": 102,
+      "height": 69,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 9,
+          "y": 10,
+          "width": 102,
+          "height": 69
+        }
+      ]
+    },
+    {
+      "path": "public/assets/terrain/peaks/badlands/summit-6.png",
+      "from": "summit-b#2",
+      "width": 86,
+      "height": 69,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 17,
+          "y": 9,
+          "width": 86,
+          "height": 69
+        }
+      ]
+    },
+    {
+      "path": "public/assets/terrain/peaks/badlands/summit-7.png",
+      "from": "summit-b#3",
+      "width": 104,
+      "height": 65,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 8,
+          "y": 13,
+          "width": 104,
+          "height": 65
+        }
+      ]
+    },
+    {
+      "path": "public/assets/terrain/peaks/badlands/summit-8.png",
+      "from": "summit-c#0",
+      "width": 106,
+      "height": 69,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 7,
+          "y": 8,
+          "width": 106,
+          "height": 69
+        }
+      ]
+    },
+    {
+      "path": "public/assets/terrain/peaks/badlands/summit-9.png",
+      "from": "summit-c#1",
+      "width": 107,
+      "height": 57,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 7,
+          "y": 22,
+          "width": 107,
+          "height": 57
+        }
+      ]
+    },
+    {
+      "path": "public/assets/terrain/peaks/badlands/summit-10.png",
+      "from": "summit-c#2",
+      "width": 107,
+      "height": 54,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 7,
+          "y": 18,
+          "width": 107,
+          "height": 54
+        }
+      ]
+    },
+    {
+      "path": "public/assets/terrain/peaks/badlands/summit-11.png",
+      "from": "summit-c#3",
+      "width": 106,
+      "height": 72,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 7,
+          "y": 8,
+          "width": 106,
+          "height": 72
+        }
+      ]
+    }
+  ]
+}

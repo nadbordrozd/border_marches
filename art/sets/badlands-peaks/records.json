@@ -1,0 +1,729 @@
+{
+  "summit-a": {
+    "id": "summit-a",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "16bc27af-d41a-43ea-a3cb-5a2594a022f4",
+    "submittedAt": "2026-11-29T22:28:02.413Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-butte.txt",
+          "text": "Class: one red rock butte for a mountain range on a strategy map, in the same three-quarter view as every mountain on the map: the camera is a little above it, looking slightly down, so we see its front cliffs and its flat top only as a thin sliver, about a tenth of its height; never a big top seen from above, never seen from below. Calm, less saturated than units, a thin dark outline on the top and upper cliffs only, big simple flat facets with one shadow tone: left faces lit, right faces in shadow. The cliffs stand on a broad talus slope of scree, wider than the cliffs, flattening out at the bottom edge of the image and tapering to points at both sides. Alone on the empty transparent background: no ground plate, no shadow."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: a big red rock butte, each image a different one of these: a tall flat-topped butte with banded cliffs and deep vertical gullies, a broad mesa with a fluted cliff face, a tall butte with a slender hoodoo spire beside it, two buttes of different heights joined on one talus slope. Red-orange rock #c46a3c, shadow #823f28, lit #e39a5c on the left faces, pale strata stripes #e8c07a. Talus: red-brown earth #b06e38, shadow #8a5530, lit #c88048."
+        }
+      ],
+      "style_image": {
+        "source": "file public/assets/terrain/peaks/badlands/great-1.png sha256 dbf687415138b8cb8a5129ba8b9cda94efa6767f292c2808eadb99a9f33545db",
+        "usage": "copy this mountain's colour palette, thin dark outline, flat shading with one shadow tone, and exactly its camera angle: the flat tops are only a thin sliver and the cliffs rise out of a broad talus slope"
+      },
+      "image_size": {
+        "width": 120,
+        "height": 88
+      },
+      "no_background": true,
+      "seed": 198101,
+      "style_options": {
+        "color_palette": true,
+        "outline": true,
+        "detail": true,
+        "shading": true
+      },
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one red rock butte for a mountain range on a strategy map, in the same three-quarter view as every mountain on the map: the camera is a little above it, looking slightly down, so we see its front cliffs and its flat top only as a thin sliver, about a tenth of its height; never a big top seen from above, never seen from below. Calm, less saturated than units, a thin dark outline on the top and upper cliffs only, big simple flat facets with one shadow tone: left faces lit, right faces in shadow. The cliffs stand on a broad talus slope of scree, wider than the cliffs, flattening out at the bottom edge of the image and tapering to points at both sides. Alone on the empty transparent background: no ground plate, no shadow. Subject: a big red rock butte, each image a different one of these: a tall flat-topped butte with banded cliffs and deep vertical gullies, a broad mesa with a fluted cliff face, a tall butte with a slender hoodoo spire beside it, two buttes of different heights joined on one talus slope. Red-orange rock #c46a3c, shadow #823f28, lit #e39a5c on the left faces, pale strata stripes #e8c07a. Talus: red-brown earth #b06e38, shadow #8a5530, lit #c88048. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, terraces, steps, cake, pyramid, big flat top seen from above, view from below, flat cut bottom, line under it, ground plate, shadow, trees."
+    },
+    "at": "2026-11-29T22:29:14.010Z",
+    "usageUsd": 0.08123260479503208,
+    "candidates": [
+      {
+        "file": "summit-a-0.png",
+        "sha256": "b4fd1fbefea11158675f46825363cc01dd3c7517fc1a55d2a092ef1a2e4e63b7",
+        "width": 120,
+        "height": 88
+      },
+      {
+        "file": "summit-a-1.png",
+        "sha256": "a07aca669c53913ffca69372420b3202e311048df7b264848cf9c2ce9695b9fb",
+        "width": 120,
+        "height": 88
+      },
+      {
+        "file": "summit-a-2.png",
+        "sha256": "651bc2fbde587b5f4ebc0d111b543c03b90c9149c20f584dcda88580f9a6ac67",
+        "width": 120,
+        "height": 88
+      },
+      {
+        "file": "summit-a-3.png",
+        "sha256": "b4143cac675c7ba19f0e21b8765809c820bbdbbad13a66d2a358ed7c2947a279",
+        "width": 120,
+        "height": 88
+      }
+    ]
+  },
+  "peak-a": {
+    "id": "peak-a",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "0a4fc47a-c9b1-4402-96ce-965a4837ee91",
+    "submittedAt": "2026-11-29T22:29:14.333Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-butte.txt",
+          "text": "Class: one red rock butte for a mountain range on a strategy map, in the same three-quarter view as every mountain on the map: the camera is a little above it, looking slightly down, so we see its front cliffs and its flat top only as a thin sliver, about a tenth of its height; never a big top seen from above, never seen from below. Calm, less saturated than units, a thin dark outline on the top and upper cliffs only, big simple flat facets with one shadow tone: left faces lit, right faces in shadow. The cliffs stand on a broad talus slope of scree, wider than the cliffs, flattening out at the bottom edge of the image and tapering to points at both sides. Alone on the empty transparent background: no ground plate, no shadow."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: a red rock butte, each image a different one of these: a flat-topped butte with banded cliffs, a narrow butte with fluted gullies, a cluster of two or three hoodoo spires, a small mesa with a broken notched rim, a slender rock pillar. Red-orange rock #c46a3c, shadow #823f28, lit #e39a5c on the left faces, pale strata stripes #e8c07a. Talus: red-brown earth #b06e38, shadow #8a5530, lit #c88048."
+        }
+      ],
+      "style_image": {
+        "source": "file public/assets/terrain/peaks/badlands/great-1.png sha256 dbf687415138b8cb8a5129ba8b9cda94efa6767f292c2808eadb99a9f33545db",
+        "usage": "copy this mountain's colour palette, thin dark outline, flat shading with one shadow tone, and exactly its camera angle: the flat tops are only a thin sliver and the cliffs rise out of a broad talus slope"
+      },
+      "image_size": {
+        "width": 80,
+        "height": 64
+      },
+      "no_background": true,
+      "seed": 198201,
+      "style_options": {
+        "color_palette": true,
+        "outline": true,
+        "detail": true,
+        "shading": true
+      },
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one red rock butte for a mountain range on a strategy map, in the same three-quarter view as every mountain on the map: the camera is a little above it, looking slightly down, so we see its front cliffs and its flat top only as a thin sliver, about a tenth of its height; never a big top seen from above, never seen from below. Calm, less saturated than units, a thin dark outline on the top and upper cliffs only, big simple flat facets with one shadow tone: left faces lit, right faces in shadow. The cliffs stand on a broad talus slope of scree, wider than the cliffs, flattening out at the bottom edge of the image and tapering to points at both sides. Alone on the empty transparent background: no ground plate, no shadow. Subject: a red rock butte, each image a different one of these: a flat-topped butte with banded cliffs, a narrow butte with fluted gullies, a cluster of two or three hoodoo spires, a small mesa with a broken notched rim, a slender rock pillar. Red-orange rock #c46a3c, shadow #823f28, lit #e39a5c on the left faces, pale strata stripes #e8c07a. Talus: red-brown earth #b06e38, shadow #8a5530, lit #c88048. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, terraces, steps, cake, pyramid, big flat top seen from above, view from below, flat cut bottom, line under it, ground plate, shadow, trees."
+    },
+    "at": "2026-11-29T22:30:12.248Z",
+    "usageUsd": 0.11664741245905559,
+    "candidates": [
+      {
+        "file": "peak-a-0.png",
+        "sha256": "e3a3f1f9ab099a64adc8e2bb6fd9a3705f96a6f15194609f7c30b4cc9320299d",
+        "width": 80,
+        "height": 64
+      },
+      {
+        "file": "peak-a-1.png",
+        "sha256": "5e81d224d0b444e332994187d5bad7d6c25d2e6ea04477c4e1945954cae86d17",
+        "width": 80,
+        "height": 64
+      },
+      {
+        "file": "peak-a-2.png",
+        "sha256": "6b2d0e8885f1eb2d837b6207ac59373250e284eded16a2fc90a46ecad5ab5ee5",
+        "width": 80,
+        "height": 64
+      },
+      {
+        "file": "peak-a-3.png",
+        "sha256": "ed08d4a30e689d137755e6b572dfb524d7b0088b6d818bbedc73412a30a78d94",
+        "width": 80,
+        "height": 64
+      },
+      {
+        "file": "peak-a-4.png",
+        "sha256": "6ba272087b74430ce0fc30df0c8379f85bbeb5f6b9001e989502e08558a99f12",
+        "width": 80,
+        "height": 64
+      },
+      {
+        "file": "peak-a-5.png",
+        "sha256": "8a35f5c4ca8ae11aa1c115366ef5b98a9b734b60214791d646a01425e0f113b9",
+        "width": 80,
+        "height": 64
+      },
+      {
+        "file": "peak-a-6.png",
+        "sha256": "02be3803296e3bc5039a36524ccd8ed0cb8cc667a553ddefbfe29428469e6409",
+        "width": 80,
+        "height": 64
+      },
+      {
+        "file": "peak-a-7.png",
+        "sha256": "f00c803ec4c89832b3ac088bd151ae72a2e6d61e355d9f8ce17a97235f51ea61",
+        "width": 80,
+        "height": 64
+      },
+      {
+        "file": "peak-a-8.png",
+        "sha256": "967a090e8f48169affae3fc9b3c18267695d48471b74665ee9e2aded46b88d9e",
+        "width": 80,
+        "height": 64
+      }
+    ]
+  },
+  "foothill-a": {
+    "id": "foothill-a",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "eaf1889b-cd75-437c-bc06-8d1e3e041d94",
+    "submittedAt": "2026-11-29T22:30:12.384Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-butte.txt",
+          "text": "Class: one red rock butte for a mountain range on a strategy map, in the same three-quarter view as every mountain on the map: the camera is a little above it, looking slightly down, so we see its front cliffs and its flat top only as a thin sliver, about a tenth of its height; never a big top seen from above, never seen from below. Calm, less saturated than units, a thin dark outline on the top and upper cliffs only, big simple flat facets with one shadow tone: left faces lit, right faces in shadow. The cliffs stand on a broad talus slope of scree, wider than the cliffs, flattening out at the bottom edge of the image and tapering to points at both sides. Alone on the empty transparent background: no ground plate, no shadow."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: a small low red rock knob, each image a different one of these: a low flat-topped butte, a pair of short hoodoos, a single short pillar, a low crumbling rock ridge, a heap of red boulders. Red-orange rock #c46a3c, shadow #823f28, lit #e39a5c on the left faces, one pale stripe #e8c07a. Talus: red-brown earth #b06e38, shadow #8a5530, lit #c88048."
+        }
+      ],
+      "style_image": {
+        "source": "file public/assets/terrain/peaks/badlands/great-1.png sha256 dbf687415138b8cb8a5129ba8b9cda94efa6767f292c2808eadb99a9f33545db",
+        "usage": "copy this mountain's colour palette, thin dark outline, flat shading with one shadow tone, and exactly its camera angle: the flat tops are only a thin sliver and the cliffs rise out of a broad talus slope"
+      },
+      "image_size": {
+        "width": 56,
+        "height": 44
+      },
+      "no_background": true,
+      "seed": 198301,
+      "style_options": {
+        "color_palette": true,
+        "outline": true,
+        "detail": true,
+        "shading": true
+      },
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one red rock butte for a mountain range on a strategy map, in the same three-quarter view as every mountain on the map: the camera is a little above it, looking slightly down, so we see its front cliffs and its flat top only as a thin sliver, about a tenth of its height; never a big top seen from above, never seen from below. Calm, less saturated than units, a thin dark outline on the top and upper cliffs only, big simple flat facets with one shadow tone: left faces lit, right faces in shadow. The cliffs stand on a broad talus slope of scree, wider than the cliffs, flattening out at the bottom edge of the image and tapering to points at both sides. Alone on the empty transparent background: no ground plate, no shadow. Subject: a small low red rock knob, each image a different one of these: a low flat-topped butte, a pair of short hoodoos, a single short pillar, a low crumbling rock ridge, a heap of red boulders. Red-orange rock #c46a3c, shadow #823f28, lit #e39a5c on the left faces, one pale stripe #e8c07a. Talus: red-brown earth #b06e38, shadow #8a5530, lit #c88048. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, terraces, steps, cake, pyramid, big flat top seen from above, view from below, flat cut bottom, line under it, ground plate, shadow, trees."
+    },
+    "at": "2026-11-29T22:31:39.763Z",
+    "usageUsd": 0.08342219172583686,
+    "candidates": [
+      {
+        "file": "foothill-a-0.png",
+        "sha256": "61308bafb72836bba97bc747d7d7ce8f48a78b3e37ffd04cd87e43c717c706e2",
+        "width": 56,
+        "height": 44
+      },
+      {
+        "file": "foothill-a-1.png",
+        "sha256": "b51701611eb12db19cbd57863ef5985fa6c0804b0d0e83ea356d8dd8751ebb60",
+        "width": 56,
+        "height": 44
+      },
+      {
+        "file": "foothill-a-2.png",
+        "sha256": "01e9c29fd79ecda0d7e7922a63ca7a845528d36e6e2443866206b63ffa919523",
+        "width": 56,
+        "height": 44
+      },
+      {
+        "file": "foothill-a-3.png",
+        "sha256": "cb9fe0bc438b6cb0558b9951215f694fa8f7d4c6087fadc26773f4c0eec8c526",
+        "width": 56,
+        "height": 44
+      },
+      {
+        "file": "foothill-a-4.png",
+        "sha256": "a9a0738e8c725653f2c8735086128f98bf0e2263b63a7a12cf0ef16dc24e0285",
+        "width": 56,
+        "height": 44
+      },
+      {
+        "file": "foothill-a-5.png",
+        "sha256": "9fca943cd157f9f7cc30220c2b929f76cd722bd8f3bb7da2c49780e4f01134d0",
+        "width": 56,
+        "height": 44
+      },
+      {
+        "file": "foothill-a-6.png",
+        "sha256": "f6804097fafd02b3b974264ced51490d0b95693a0d8b2362ad68fde2606e1c2d",
+        "width": 56,
+        "height": 44
+      },
+      {
+        "file": "foothill-a-7.png",
+        "sha256": "674cd72369d364182b8968afef888f1e03acdfb95040c3cba38671d1029f6731",
+        "width": 56,
+        "height": 44
+      },
+      {
+        "file": "foothill-a-8.png",
+        "sha256": "abbfd9e76ff1f74bc7fc7b7fe6aa6eb815204c9f0f8df83075998f4d9fc9e4a3",
+        "width": 56,
+        "height": 44
+      },
+      {
+        "file": "foothill-a-9.png",
+        "sha256": "c29fcacd3b9d60da7d00e0fdd224cf3aa76a429aaae33eb771e9962f25a7376b",
+        "width": 56,
+        "height": 44
+      },
+      {
+        "file": "foothill-a-10.png",
+        "sha256": "3f31d1ab7f4d65f73d5fd6301a8b90c8038787660b0325b1d12ce424e3b68546",
+        "width": 56,
+        "height": 44
+      },
+      {
+        "file": "foothill-a-11.png",
+        "sha256": "0baa0dfc0f59c041ec21a3f627a17b588b92be8fc6085efe0eb4ab644e4ef742",
+        "width": 56,
+        "height": 44
+      },
+      {
+        "file": "foothill-a-12.png",
+        "sha256": "e036786c7eb84e4e36162b5da3b08b2d5dd7a7389db252b187fa4288e5fbaa72",
+        "width": 56,
+        "height": 44
+      },
+      {
+        "file": "foothill-a-13.png",
+        "sha256": "cb0422dedbb49145db30c8e332c6904175482d6a6f830d670bfc850e5d601dec",
+        "width": 56,
+        "height": 44
+      },
+      {
+        "file": "foothill-a-14.png",
+        "sha256": "eee90d72cfec35dead47c029e9643cb86eccbf2616fc5ea6604c893e6f19b194",
+        "width": 56,
+        "height": 44
+      },
+      {
+        "file": "foothill-a-15.png",
+        "sha256": "b48d9cfed46359d2e27fe3fcd972012091d6a883756b59c70cb4756ba30149f1",
+        "width": 56,
+        "height": 44
+      },
+      {
+        "file": "foothill-a-16.png",
+        "sha256": "fff06aed2457f01eb62cea35fcd9222ba94d115e6b2cb24798ceb5c63f791a6d",
+        "width": 56,
+        "height": 44
+      },
+      {
+        "file": "foothill-a-17.png",
+        "sha256": "9a77ffc907950b31395c0a198ee95893b7ce3d0aa83f521933476cf76d74102a",
+        "width": 56,
+        "height": 44
+      },
+      {
+        "file": "foothill-a-18.png",
+        "sha256": "43b588500d03d3af20050feb8d56f0cbc683b91d79ed604305461430b0d24f51",
+        "width": 56,
+        "height": 44
+      },
+      {
+        "file": "foothill-a-19.png",
+        "sha256": "b02b183ca0ed37762c4b9c87ce06728b4379b956c8ce25020e27e61f8aaea50c",
+        "width": 56,
+        "height": 44
+      },
+      {
+        "file": "foothill-a-20.png",
+        "sha256": "1bb59c394a3d3164ce6a9cfa02da22d4dcf5edd4db23c5efdaa271b6314c21a7",
+        "width": 56,
+        "height": 44
+      },
+      {
+        "file": "foothill-a-21.png",
+        "sha256": "abfe3227be626f7ffcb8afcfc145db8e2c97dab644c5268470cc46f1523f4670",
+        "width": 56,
+        "height": 44
+      },
+      {
+        "file": "foothill-a-22.png",
+        "sha256": "e71d3c584f8a9960864b90c06a7a53da6cf79888d8a9c0e25fb9d43441ad7746",
+        "width": 56,
+        "height": 44
+      },
+      {
+        "file": "foothill-a-23.png",
+        "sha256": "ea33111f65a1077a2ee7297ad846b312484dabccf9223a7b06f06141ee5530bf",
+        "width": 56,
+        "height": 44
+      },
+      {
+        "file": "foothill-a-24.png",
+        "sha256": "9c7934511be59c776e963437e2462f422bca09ba44100546bdd5d384c9b3a9b2",
+        "width": 56,
+        "height": 44
+      }
+    ]
+  },
+  "peak-b": {
+    "id": "peak-b",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "7d96d7a9-4296-483a-8b04-9a76249c6bd0",
+    "submittedAt": "2026-11-29T22:32:55.128Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-butte.txt",
+          "text": "Class: one red rock butte for a mountain range on a strategy map, in the same three-quarter view as every mountain on the map: the camera is a little above it, looking slightly down, so we see its front cliffs and its flat top only as a thin sliver, about a tenth of its height; never a big top seen from above, never seen from below. Calm, less saturated than units, a thin dark outline on the top and upper cliffs only, big simple flat facets with one shadow tone: left faces lit, right faces in shadow. The cliffs stand on a broad talus slope of scree, wider than the cliffs, flattening out at the bottom edge of the image and tapering to points at both sides. Alone on the empty transparent background: no ground plate, no shadow."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: a medium red rock butte, the whole butte and its talus inside the image, nothing touching the image edges, each image a different one of these: a flat-topped butte with banded cliffs, a narrow fluted butte, two short spires on one talus slope, a small mesa with a notched rim, a butte and its shoulder. Red-orange rock #c46a3c, shadow #823f28, lit #e39a5c on the left faces, pale strata stripes #e8c07a. Talus: red-brown earth #b06e38, shadow #8a5530, lit #c88048."
+        }
+      ],
+      "style_image": {
+        "source": "file public/assets/terrain/peaks/badlands/great-1.png sha256 dbf687415138b8cb8a5129ba8b9cda94efa6767f292c2808eadb99a9f33545db",
+        "usage": "copy this mountain's colour palette, thin dark outline, flat shading with one shadow tone, and exactly its camera angle: the flat tops are only a thin sliver and the cliffs rise out of a broad talus slope"
+      },
+      "image_size": {
+        "width": 80,
+        "height": 64
+      },
+      "no_background": true,
+      "seed": 198202,
+      "style_options": {
+        "color_palette": true,
+        "outline": true,
+        "detail": true,
+        "shading": true
+      },
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one red rock butte for a mountain range on a strategy map, in the same three-quarter view as every mountain on the map: the camera is a little above it, looking slightly down, so we see its front cliffs and its flat top only as a thin sliver, about a tenth of its height; never a big top seen from above, never seen from below. Calm, less saturated than units, a thin dark outline on the top and upper cliffs only, big simple flat facets with one shadow tone: left faces lit, right faces in shadow. The cliffs stand on a broad talus slope of scree, wider than the cliffs, flattening out at the bottom edge of the image and tapering to points at both sides. Alone on the empty transparent background: no ground plate, no shadow. Subject: a medium red rock butte, the whole butte and its talus inside the image, nothing touching the image edges, each image a different one of these: a flat-topped butte with banded cliffs, a narrow fluted butte, two short spires on one talus slope, a small mesa with a notched rim, a butte and its shoulder. Red-orange rock #c46a3c, shadow #823f28, lit #e39a5c on the left faces, pale strata stripes #e8c07a. Talus: red-brown earth #b06e38, shadow #8a5530, lit #c88048. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, terraces, steps, cake, pyramid, big flat top seen from above, view from below, flat cut bottom, line under it, ground plate, shadow, trees."
+    },
+    "at": "2026-11-29T22:33:51.507Z",
+    "usageUsd": 0.11700644901063707,
+    "candidates": [
+      {
+        "file": "peak-b-0.png",
+        "sha256": "01185b6ac406371c0d8abcd713fa5ffd628bd85c1e7489187f3c6da94ac410b4",
+        "width": 80,
+        "height": 64
+      },
+      {
+        "file": "peak-b-1.png",
+        "sha256": "352f3bba4c5d4a1c989cc57005cc127e0587771510fc8c6d50a9b6e1756f6bf4",
+        "width": 80,
+        "height": 64
+      },
+      {
+        "file": "peak-b-2.png",
+        "sha256": "25c070ee59a97da1a695b02f46af87614e7c238a08b0227fafa441c585fc83f5",
+        "width": 80,
+        "height": 64
+      },
+      {
+        "file": "peak-b-3.png",
+        "sha256": "cd603ef57bc936816d628b64711556587ad0dc0c0e1b948561f050e3eb422dbe",
+        "width": 80,
+        "height": 64
+      },
+      {
+        "file": "peak-b-4.png",
+        "sha256": "b6ef20b9c75c63ceeff3d570701c3719ad4d8171170e1a950de7305995bef8b1",
+        "width": 80,
+        "height": 64
+      },
+      {
+        "file": "peak-b-5.png",
+        "sha256": "34fc631ce31cad8ab3806d4b3c14e38338c0a5f9051f40413840afe66523e3df",
+        "width": 80,
+        "height": 64
+      },
+      {
+        "file": "peak-b-6.png",
+        "sha256": "5dfe44c1b563715aa90bed2c7de0294438283c892db8f2a0e172405e14f9085c",
+        "width": 80,
+        "height": 64
+      },
+      {
+        "file": "peak-b-7.png",
+        "sha256": "57ba0a7d5fbc2c7e574cd7eb00185519ca23210211f123a1395e8c886014c765",
+        "width": 80,
+        "height": 64
+      },
+      {
+        "file": "peak-b-8.png",
+        "sha256": "4dace5ab65a94ddf7f8b3b08888fc11ed07a48b183b035216fa0e73e0c034e34",
+        "width": 80,
+        "height": 64
+      }
+    ]
+  },
+  "summit-b": {
+    "id": "summit-b",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "de1258a4-cda5-4ec2-80ff-422b7a282907",
+    "submittedAt": "2026-11-29T22:33:51.611Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-butte.txt",
+          "text": "Class: one red rock butte for a mountain range on a strategy map, in the same three-quarter view as every mountain on the map: the camera is a little above it, looking slightly down, so we see its front cliffs and its flat top only as a thin sliver, about a tenth of its height; never a big top seen from above, never seen from below. Calm, less saturated than units, a thin dark outline on the top and upper cliffs only, big simple flat facets with one shadow tone: left faces lit, right faces in shadow. The cliffs stand on a broad talus slope of scree, wider than the cliffs, flattening out at the bottom edge of the image and tapering to points at both sides. Alone on the empty transparent background: no ground plate, no shadow."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: a big red rock butte, the whole butte and its talus inside the image, each image a different one of these: a long mesa with a fluted cliff face and a notched rim, a tall butte with two slender hoodoo spires beside it, a tall narrow butte with a broken rim, a wide butte with a lower shoulder. Red-orange rock #c46a3c, shadow #823f28, lit #e39a5c on the left faces, pale strata stripes #e8c07a. Talus: red-brown earth #b06e38, shadow #8a5530, lit #c88048."
+        }
+      ],
+      "style_image": {
+        "source": "file public/assets/terrain/peaks/badlands/great-1.png sha256 dbf687415138b8cb8a5129ba8b9cda94efa6767f292c2808eadb99a9f33545db",
+        "usage": "copy this mountain's colour palette, thin dark outline, flat shading with one shadow tone, and exactly its camera angle: the flat tops are only a thin sliver and the cliffs rise out of a broad talus slope"
+      },
+      "image_size": {
+        "width": 120,
+        "height": 88
+      },
+      "no_background": true,
+      "seed": 198102,
+      "style_options": {
+        "color_palette": true,
+        "outline": true,
+        "detail": true,
+        "shading": true
+      },
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one red rock butte for a mountain range on a strategy map, in the same three-quarter view as every mountain on the map: the camera is a little above it, looking slightly down, so we see its front cliffs and its flat top only as a thin sliver, about a tenth of its height; never a big top seen from above, never seen from below. Calm, less saturated than units, a thin dark outline on the top and upper cliffs only, big simple flat facets with one shadow tone: left faces lit, right faces in shadow. The cliffs stand on a broad talus slope of scree, wider than the cliffs, flattening out at the bottom edge of the image and tapering to points at both sides. Alone on the empty transparent background: no ground plate, no shadow. Subject: a big red rock butte, the whole butte and its talus inside the image, each image a different one of these: a long mesa with a fluted cliff face and a notched rim, a tall butte with two slender hoodoo spires beside it, a tall narrow butte with a broken rim, a wide butte with a lower shoulder. Red-orange rock #c46a3c, shadow #823f28, lit #e39a5c on the left faces, pale strata stripes #e8c07a. Talus: red-brown earth #b06e38, shadow #8a5530, lit #c88048. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, terraces, steps, cake, pyramid, big flat top seen from above, view from below, flat cut bottom, line under it, ground plate, shadow, trees."
+    },
+    "at": "2026-11-29T22:34:58.649Z",
+    "usageUsd": 0.08105465322070651,
+    "candidates": [
+      {
+        "file": "summit-b-0.png",
+        "sha256": "98fbb6be7b5f3ca012ea8860431366912b04897e62e5e0400e1b522e96bb7e73",
+        "width": 120,
+        "height": 88
+      },
+      {
+        "file": "summit-b-1.png",
+        "sha256": "00577a111b729751f0f4e552f7e3426b7da92a00136e0a5a996be1954e7ffbcd",
+        "width": 120,
+        "height": 88
+      },
+      {
+        "file": "summit-b-2.png",
+        "sha256": "9ec4e277a9890581f4ba1415037cc1648718a8ccd3e9b16ef217f88d304dbe06",
+        "width": 120,
+        "height": 88
+      },
+      {
+        "file": "summit-b-3.png",
+        "sha256": "bbe9d160e1d825cdbf601fd565b438eeeb08e1ae59d884873edd1fdb6a15e50c",
+        "width": 120,
+        "height": 88
+      }
+    ]
+  },
+  "summit-c": {
+    "id": "summit-c",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "be7c4e89-dc74-404b-ad38-6dd222aa052c",
+    "submittedAt": "2026-11-29T22:34:58.773Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-butte.txt",
+          "text": "Class: one red rock butte for a mountain range on a strategy map, in the same three-quarter view as every mountain on the map: the camera is a little above it, looking slightly down, so we see its front cliffs and its flat top only as a thin sliver, about a tenth of its height; never a big top seen from above, never seen from below. Calm, less saturated than units, a thin dark outline on the top and upper cliffs only, big simple flat facets with one shadow tone: left faces lit, right faces in shadow. The cliffs stand on a broad talus slope of scree, wider than the cliffs, flattening out at the bottom edge of the image and tapering to points at both sides. Alone on the empty transparent background: no ground plate, no shadow."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: a big red rock butte, the whole butte and its talus inside the image, each image a different one of these: a tall banded butte with deep gullies, three buttes of different heights joined on one talus slope, a broad mesa with a crumbling corner, a tall butte beside a cluster of short spires. Red-orange rock #c46a3c, shadow #823f28, lit #e39a5c on the left faces, pale strata stripes #e8c07a. Talus: red-brown earth #b06e38, shadow #8a5530, lit #c88048."
+        }
+      ],
+      "style_image": {
+        "source": "file public/assets/terrain/peaks/badlands/great-1.png sha256 dbf687415138b8cb8a5129ba8b9cda94efa6767f292c2808eadb99a9f33545db",
+        "usage": "copy this mountain's colour palette, thin dark outline, flat shading with one shadow tone, and exactly its camera angle: the flat tops are only a thin sliver and the cliffs rise out of a broad talus slope"
+      },
+      "image_size": {
+        "width": 120,
+        "height": 88
+      },
+      "no_background": true,
+      "seed": 198103,
+      "style_options": {
+        "color_palette": true,
+        "outline": true,
+        "detail": true,
+        "shading": true
+      },
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one red rock butte for a mountain range on a strategy map, in the same three-quarter view as every mountain on the map: the camera is a little above it, looking slightly down, so we see its front cliffs and its flat top only as a thin sliver, about a tenth of its height; never a big top seen from above, never seen from below. Calm, less saturated than units, a thin dark outline on the top and upper cliffs only, big simple flat facets with one shadow tone: left faces lit, right faces in shadow. The cliffs stand on a broad talus slope of scree, wider than the cliffs, flattening out at the bottom edge of the image and tapering to points at both sides. Alone on the empty transparent background: no ground plate, no shadow. Subject: a big red rock butte, the whole butte and its talus inside the image, each image a different one of these: a tall banded butte with deep gullies, three buttes of different heights joined on one talus slope, a broad mesa with a crumbling corner, a tall butte beside a cluster of short spires. Red-orange rock #c46a3c, shadow #823f28, lit #e39a5c on the left faces, pale strata stripes #e8c07a. Talus: red-brown earth #b06e38, shadow #8a5530, lit #c88048. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, terraces, steps, cake, pyramid, big flat top seen from above, view from below, flat cut bottom, line under it, ground plate, shadow, trees."
+    },
+    "at": "2026-11-29T22:36:15.678Z",
+    "usageUsd": 0.08186252535714043,
+    "candidates": [
+      {
+        "file": "summit-c-0.png",
+        "sha256": "2bc9d5d249947f02d90caf8d8352d2d7d99f407c79ca5f1e0016d50e9220f61e",
+        "width": 120,
+        "height": 88
+      },
+      {
+        "file": "summit-c-1.png",
+        "sha256": "a8935cc2b677ac44f52a8ec723bf27bdec2ec9a2d6ebcc1d1d0afa5df1c55b93",
+        "width": 120,
+        "height": 88
+      },
+      {
+        "file": "summit-c-2.png",
+        "sha256": "23ded8bc7ae2d31bc014e349702f30041f45e45ac56355237b4fc4a0685dfc52",
+        "width": 120,
+        "height": 88
+      },
+      {
+        "file": "summit-c-3.png",
+        "sha256": "cc31d131e8c83a8b5a7d78e7413ce5c111b9186e2e45786874fc75ad69844988",
+        "width": 120,
+        "height": 88
+      }
+    ]
+  },
+  "peak-c": {
+    "id": "peak-c",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "40dc101a-4adf-4665-98a4-192939bd2b9d",
+    "submittedAt": "2026-11-29T22:37:07.148Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-butte.txt",
+          "text": "Class: one red rock butte for a mountain range on a strategy map, in the same three-quarter view as every mountain on the map: the camera is a little above it, looking slightly down, so we see its front cliffs and its flat top only as a thin sliver, about a tenth of its height; never a big top seen from above, never seen from below. Calm, less saturated than units, a thin dark outline on the top and upper cliffs only, big simple flat facets with one shadow tone: left faces lit, right faces in shadow. The cliffs stand on a broad talus slope of scree, wider than the cliffs, flattening out at the bottom edge of the image and tapering to points at both sides. Alone on the empty transparent background: no ground plate, no shadow."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: a medium red rock butte about two thirds of the image wide, its talus ending well inside the image, each image a different one of these: a tall narrow butte, a butte with a slender spire beside it, a small mesa with a crumbling corner, a fluted butte, a leaning rock fin. Red-orange rock #c46a3c, shadow #823f28, lit #e39a5c on the left faces, pale strata stripes #e8c07a. Talus: red-brown earth #b06e38, shadow #8a5530, lit #c88048."
+        }
+      ],
+      "style_image": {
+        "source": "file public/assets/terrain/peaks/badlands/great-1.png sha256 dbf687415138b8cb8a5129ba8b9cda94efa6767f292c2808eadb99a9f33545db",
+        "usage": "copy this mountain's colour palette, thin dark outline, flat shading with one shadow tone, and exactly its camera angle: the flat tops are only a thin sliver and the cliffs rise out of a broad talus slope"
+      },
+      "image_size": {
+        "width": 80,
+        "height": 64
+      },
+      "no_background": true,
+      "seed": 198203,
+      "style_options": {
+        "color_palette": true,
+        "outline": true,
+        "detail": true,
+        "shading": true
+      },
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one red rock butte for a mountain range on a strategy map, in the same three-quarter view as every mountain on the map: the camera is a little above it, looking slightly down, so we see its front cliffs and its flat top only as a thin sliver, about a tenth of its height; never a big top seen from above, never seen from below. Calm, less saturated than units, a thin dark outline on the top and upper cliffs only, big simple flat facets with one shadow tone: left faces lit, right faces in shadow. The cliffs stand on a broad talus slope of scree, wider than the cliffs, flattening out at the bottom edge of the image and tapering to points at both sides. Alone on the empty transparent background: no ground plate, no shadow. Subject: a medium red rock butte about two thirds of the image wide, its talus ending well inside the image, each image a different one of these: a tall narrow butte, a butte with a slender spire beside it, a small mesa with a crumbling corner, a fluted butte, a leaning rock fin. Red-orange rock #c46a3c, shadow #823f28, lit #e39a5c on the left faces, pale strata stripes #e8c07a. Talus: red-brown earth #b06e38, shadow #8a5530, lit #c88048. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, terraces, steps, cake, pyramid, big flat top seen from above, view from below, flat cut bottom, line under it, ground plate, shadow, trees."
+    },
+    "at": "2026-11-29T22:38:09.736Z",
+    "usageUsd": 0.11638126998477512,
+    "candidates": [
+      {
+        "file": "peak-c-0.png",
+        "sha256": "7c321fca744990d70cf53ec23ba6669e17284eeb27284e9dba78e2717896bca5",
+        "width": 80,
+        "height": 64
+      },
+      {
+        "file": "peak-c-1.png",
+        "sha256": "5bda43e9448761ca45980c57bc0988a4c8f329088d38691be7eaf552e544fcc7",
+        "width": 80,
+        "height": 64
+      },
+      {
+        "file": "peak-c-2.png",
+        "sha256": "305ab86478eb0bff6c1e9e2918ecb784072d7057f7f94ae57db817c9b441aa51",
+        "width": 80,
+        "height": 64
+      },
+      {
+        "file": "peak-c-3.png",
+        "sha256": "77b48653c6e368c6ddfe7c8fc8fe71af1eb6ccfebc9d1d944154c4f9019fa4f3",
+        "width": 80,
+        "height": 64
+      },
+      {
+        "file": "peak-c-4.png",
+        "sha256": "a9b4f81cb3e32d485997feb5184b1d2b6ec24203e4819d174e5214469ebd8aed",
+        "width": 80,
+        "height": 64
+      },
+      {
+        "file": "peak-c-5.png",
+        "sha256": "bb5098d3804e54aa474a312e549c02be7e94c7fe6f73ecd255c4511c7eef9a26",
+        "width": 80,
+        "height": 64
+      },
+      {
+        "file": "peak-c-6.png",
+        "sha256": "e3118a11c8a1b161f7b6ec32fc18f9b35800caa2b39e1372c5270c5c8d0b6c7d",
+        "width": 80,
+        "height": 64
+      },
+      {
+        "file": "peak-c-7.png",
+        "sha256": "aca856857c57402c72416fff7d7b5488e7c34d270a8f23b9f9c1a68902dbcc34",
+        "width": 80,
+        "height": 64
+      },
+      {
+        "file": "peak-c-8.png",
+        "sha256": "74f07e0ad0c7bbdfa2ff6910112679f2120111c5b642498f3cf69f3cf655b1f4",
+        "width": 80,
+        "height": 64
+      }
+    ]
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "snag-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "bare grey-brown dead tree with crooked branches, no leaves; reads as a dead desert tree on the red earth",
+    "at": "2026-11-29T22:33:28.178Z"
+  },
+  "snag-a#1": {
+    "verdict": "ACCEPTED",
+    "notes": "bare grey-brown dead tree with crooked branches, no leaves; reads as a dead desert tree on the red earth",
+    "at": "2026-11-29T22:33:28.226Z"
+  },
+  "snag-a#3": {
+    "verdict": "ACCEPTED",
+    "notes": "bare grey-brown dead tree with crooked branches, no leaves; reads as a dead desert tree on the red earth",
+    "at": "2026-11-29T22:33:28.275Z"
+  },
+  "snag-a#5": {
+    "verdict": "ACCEPTED",
+    "notes": "bare grey-brown dead tree with crooked branches, no leaves; reads as a dead desert tree on the red earth",
+    "at": "2026-11-29T22:33:28.322Z"
+  },
+  "snag-a#7": {
+    "verdict": "ACCEPTED",
+    "notes": "bare grey-brown dead tree with crooked branches, no leaves; reads as a dead desert tree on the red earth",
+    "at": "2026-11-29T22:33:28.370Z"
+  },
+  "snag-a#12": {
+    "verdict": "ACCEPTED",
+    "notes": "bare grey-brown dead tree with crooked branches, no leaves; reads as a dead desert tree on the red earth",
+    "at": "2026-11-29T22:33:28.418Z"
+  },
+  "snag-a#14": {
+    "verdict": "ACCEPTED",
+    "notes": "bare grey-brown dead tree with crooked branches, no leaves; reads as a dead desert tree on the red earth",
+    "at": "2026-11-29T22:33:28.469Z"
+  },
+  "snag-a#2": {
+    "verdict": "ACCEPTED",
+    "notes": "broken weathered snag, split top and stubby branches; grey-brown, no leaves",
+    "at": "2026-11-29T22:33:28.517Z"
+  },
+  "snag-a#9": {
+    "verdict": "ACCEPTED",
+    "notes": "broken weathered snag, split top and stubby branches; grey-brown, no leaves",
+    "at": "2026-11-29T22:33:28.568Z"
+  },
+  "snag-a#13": {
+    "verdict": "ACCEPTED",
+    "notes": "broken weathered snag, split top and stubby branches; grey-brown, no leaves",
+    "at": "2026-11-29T22:33:28.618Z"
+  },
+  "snag-a#11": {
+    "verdict": "ACCEPTED",
+    "notes": "low dead shrub of bare twigs, a smaller form among the snags",
+    "at": "2026-11-29T22:33:28.668Z"
+  },
+  "snag-a#4": {
+    "verdict": "REJECTED",
+    "notes": "spiral-wrapped trunk with stumps reads as a carved post, not a tree",
+    "at": "2026-11-29T22:33:28.717Z"
+  },
+  "snag-a#6": {
+    "verdict": "REJECTED",
+    "notes": "bare Y fork reads as a slingshot",
+    "at": "2026-11-29T22:33:28.767Z"
+  },
+  "snag-a#8": {
+    "verdict": "REJECTED",
+    "notes": "fallen leaning trunk with finger-like branches reads as a hand",
+    "at": "2026-11-29T22:33:28.815Z"
+  },
+  "snag-a#10": {
+    "verdict": "REJECTED",
+    "notes": "upturned smooth arms read as a cactus or candelabra",
+    "at": "2026-11-29T22:33:28.868Z"
+  },
+  "snag-a#15": {
+    "verdict": "REJECTED",
+    "notes": "stubby upturned limbs read as an open hand",
+    "at": "2026-11-29T22:33:28.917Z"
+  }
+}

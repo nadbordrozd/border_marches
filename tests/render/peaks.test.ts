@@ -21,6 +21,8 @@ import { generateMap } from "../../src/core/map/generate.ts";
 import { canopyBands, treeRow } from "../../src/render/map/canopy.ts";
 import {
   PEAKS,
+  PEAK_APRON,
+  PEAK_UNDER_MIX,
   buildPeakField,
   paintPeakUnder,
   peakDepth,
@@ -36,7 +38,7 @@ import {
   featuredCells,
   peakTable,
 } from "../../src/render/map/scene.ts";
-import { toneRgba } from "../../src/render/map/peak-paint.ts";
+import { paintsAsMassif, toneRgba } from "../../src/render/map/peak-paint.ts";
 
 const CELL = CELL_PX;
 const PUBLIC = join(import.meta.dirname, "..", "..", "public");
@@ -218,6 +220,25 @@ describe("massifs (bead xaj.32)", () => {
     }
     // The top keeps its line on both.
     expect(grey(massif, 1, 0)).toBeLessThan(100);
+  });
+
+  it("paints every badlands tier with an open foot (bead bzc.198)", () => {
+    const px = new Uint8ClampedArray(4 * 4 * 4);
+    for (let y = 0; y < 4; y += 1)
+      for (let x = 0; x < 4; x += 1) {
+        const edge = x === 0 || y === 0 || x === 3 || y === 3;
+        px.set(edge ? [0, 0, 0, 255] : [196, 106, 60, 255], (y * 4 + x) * 4);
+      }
+    toneRgba(px, 4, 4, "badlands", "foothill");
+    for (const x of [1, 2]) {
+      const o = (3 * 4 + x) * 4;
+      expect(
+        0.3 * px[o]! + 0.59 * px[o + 1]! + 0.11 * px[o + 2]!,
+      ).toBeGreaterThan(100);
+    }
+    expect(paintsAsMassif("badlands", "peak")).toBe(true);
+    expect(paintsAsMassif("steppe", "peak")).toBe(false);
+    expect(paintsAsMassif("steppe", "great")).toBe(true);
   });
 
   it("opens the level top edge of a low skirt in the foot band (bead bzc.140)", () => {
@@ -470,7 +491,7 @@ describe("peak placement", () => {
   });
 
   it("paints the underlay only on rock, inside the outline", () => {
-    const map = rangeMap(RANGE, "badlands");
+    const map = rangeMap(RANGE, "steppe");
     const field = buildPeakField(map);
     const w = map.width * CELL;
     const h = map.height * CELL;
@@ -485,5 +506,61 @@ describe("peak placement", () => {
           PEAKS.underInset,
         );
       }
+  });
+
+  it("runs the badlands underlay out over its own ground beside the range (bead bzc.198)", () => {
+    const map = rangeMap(RANGE, "badlands");
+    const field = buildPeakField(map);
+    const w = map.width * CELL;
+    const h = map.height * CELL;
+    const data = new Uint8ClampedArray(w * h * 4);
+    expect(paintPeakUnder(field, 0, 0, w, h, data)).toBe(true);
+    let apron = 0;
+    for (let y = 0; y < h; y += 2)
+      for (let x = 0; x < w; x += 2) {
+        if (data[(y * w + x) * 4 + 3] === 0) continue;
+        const cx = Math.floor(x / CELL);
+        const cy = Math.floor(y / CELL);
+        if (field.rock[cy * map.width + cx] === 1) continue;
+        apron += 1;
+        // Only beside the range: a rock cell within one cell of it.
+        let near = false;
+        for (let dy = -1; dy <= 1; dy += 1)
+          for (let dx = -1; dx <= 1; dx += 1) {
+            const ax = cx + dx;
+            const ay = cy + dy;
+            if (ax < 0 || ay < 0 || ax >= map.width || ay >= map.height)
+              continue;
+            if (field.rock[ay * map.width + ax] === 1) near = true;
+          }
+        expect(near).toBe(true);
+      }
+    expect(apron).toBeGreaterThan(0);
+    // Its tone is the underlay's, at most PEAK_APRON of the way there.
+    expect(PEAK_APRON.badlands).toBeLessThan(PEAK_UNDER_MIX.badlands ?? 1);
+  });
+
+  it("keeps the badlands apron off another ground beside the range", () => {
+    const map = rangeMap(RANGE, "badlands");
+    // Every free cell becomes steppe; the Mountain cells stay badlands.
+    for (const cell of map.cells)
+      if (cell.obstacle !== "mountain" && cell.terrain !== "water")
+        cell.terrain = "steppe";
+    const field = buildPeakField(map);
+    const w = map.width * CELL;
+    const h = map.height * CELL;
+    // A white ground: what the apron paints shows as a pull toward red.
+    const data = new Uint8ClampedArray(w * h * 4).fill(255);
+    paintPeakUnder(field, 0, 0, w, h, data);
+    let worst = 0;
+    for (let y = 0; y < h; y += 2)
+      for (let x = 0; x < w; x += 2) {
+        const i = Math.floor(y / CELL) * map.width + Math.floor(x / CELL);
+        if (field.rock[i] === 1) continue;
+        worst = Math.max(worst, 255 - (data[(y * w + x) * 4 + 2] ?? 0));
+      }
+    // At most a faint fade in a steppe cell's corner between two sides of
+    // the range (none along a straight edge): under a third of the pull.
+    expect(worst).toBeLessThan(((255 - 50) * (PEAK_APRON.badlands ?? 0)) / 3);
   });
 });

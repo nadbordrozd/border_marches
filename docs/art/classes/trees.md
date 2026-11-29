@@ -16,7 +16,7 @@ Studio set `art/sets/trees`, derived files in
 | Grass | conifer (5), broadleaf (3), autumn (5, in drifts only) | `grass-conifer-a`, `grass-broadleaf-b`, `grass-autumn-a` |
 | Jungle | broadleaf (3), palm (2.4), banana (1) | `jungle-a` |
 | Steppe | oak (3.4), bent (1), birch (0.7) | `steppe-a` |
-| Badlands | pinyon (3.2), juniper (2), gnarled (0.8), mesquite (0.45) | `badlands-a`, `badlands-b` |
+| Badlands (bzc.198) | deadwood (4: bare grey-brown dead trees), snag (1.6: broken trunks), deadbrush (0.7: a low dead shrub) | set `badlands-snags`: `snag-a` (11 of 16 takes, 1 call); the junipers, pinyons, mesquites and gnarled trees of `badlands-a`, `badlands-b` are retired |
 | Wasteland | deadoak (3), pine (2), leafy (1.6), snag (0.6) | `wasteland-a`, `wasteland-b` |
 | Snow (bzc.87) | spruce (5), fir (2.4), larch (2, in drifts only), birch (0.9) | set `winter-trees`: `snow-conifer-a`, `snow-mixed-a` |
 | Swamp (bzc.126) | cypress (4: flat-topped bald cypresses hung with moss), mossoak (3: gnarled oaks draped with moss), mangrove (2.2: round crowns on stilt roots), bush (1: low mossy trees), willow (1.6, in drifts only: pale weeping willows) | set `swamp-trees`: `willow-a`, `mangrove-a` (33 of 50 takes, 2 calls; plain conifer cones and thin-branched crowns rejected) |
@@ -43,12 +43,18 @@ conifer mass; colour comes in clumps, not confetti.
 - Retired in xaj.27: all 13 lime "summer" takes of `grass-broadleaf-a` and
   the 5 olive yellow-green takes of `grass-autumn-a` (verdicts in
   `art/sets/trees/verdicts.json`): they read as loud lime confetti.
-- Badlands: fewer umbrella mesquites; `badlands-b` adds 11 dense olive-sage
-  pinyon/juniper crowns, warmer than the teal `badlands-a` junipers, so the
-  scrub sits on the red earth in patches of two greens.
+- Badlands (bead bzc.198): the green scrub looked out of place on the
+  cracked earth; the woods are dry dead trees, bare weathered grey-brown
+  wood (`#8c7866`, shadow `#56463c`, lit `#bba892`), styled on the volcanic
+  `ashen-1` with its palette off. They are lifted like the volcanic trees
+  (`DEAD_LIFT` in `canopy-paint.ts`, x1.18-1.22) instead of calmed toward
+  the red earth's dark tone, which turned them into a black bramble, and
+  stand apart like the wasteland's (spacing 1.25, tint 0.85). Rejected: a
+  spiral-wrapped trunk (a carved post), a bare Y fork (a slingshot), finger-
+  like limbs (a hand) and smooth upturned arms (a cactus).
 - Per-ground density and shade (`CANOPY_GROUND` in `canopy.ts`): green woods
-  and badlands scrub pack closer (spacing 0.8-0.9) with a deeper under-tint;
-  the see-through dead wasteland trees keep their spacing and a lighter one.
+  pack closer (spacing 0.8-0.9) with a deeper under-tint; the see-through
+  dead wasteland and badlands trees keep their spacing and a lighter one.
 
 ## Geometry
 

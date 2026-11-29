@@ -1,0 +1,208 @@
+{
+  "set": "badlands-snags",
+  "bead": "border_marches-bzc.198",
+  "class": "trees",
+  "exploration": false,
+  "_doc": "Badlands woods of dry dead trees (bead bzc.198, docs/art/classes/trees.md): the user found the green junipers and pinyons out of place on the cracked earth and asked for 'just dry dead trees'. Bare weathered grey-brown snags and a few dead shrubs, at the 1.5x size of bead bzc.165 (generated at native display size, cropped to the opaque box plus 1 px, never scaled or mirrored). The style image is the accepted volcanic dead tree ashen-1 (its outline, shading and chunky look, not its cool grey palette). Recipes are never edited after generation: add a new id (new seed) instead.",
+  "shared": {
+    "style": {
+      "file": "public/assets/terrain/trees/wasteland/ashen-1.png",
+      "usage": "copy this dead tree's dark outline, flat shading with one shadow tone and its chunky cute look, not its grey colour"
+    },
+    "styleOptions": {
+      "color_palette": false,
+      "outline": true,
+      "detail": true,
+      "shading": true
+    }
+  },
+  "defaults": {
+    "endpoint": "generate-image-v2",
+    "fragments": [
+      "style",
+      "light-south-west",
+      "class-tree"
+    ],
+    "noBackground": true,
+    "styleImage": "@style",
+    "styleOptions": "@styleOptions",
+    "negative": "leaves, green, needles, flowers, cactus, face, eyes, person, ground, grass, rocks, fire, snow"
+  },
+  "recipes": [
+    {
+      "id": "snag-a",
+      "concept": "DEAD DESERT TREES AND SNAGS",
+      "width": 64,
+      "height": 64,
+      "seed": 198401,
+      "subject": "Subject: one dry dead desert tree with no leaves at all, bare sun-bleached weathered wood, chunky and cute, each image a different one of these: a dead juniper skeleton with a twisted trunk and a few stubby bare crooked branches; a dead mesquite with a short trunk and a wide flat spread of bare crooked branches; a broken snag, a split trunk with two short dead branches; a gnarled dead tree with three crooked bare limbs. Weathered grey-brown wood #8c7866, shadow #56463c, lit #bba892 on the left side, a few darker cracks in the bark. A short trunk at the bottom. About two thirds of the image wide and most of the image tall."
+    }
+  ],
+  "outputs": [
+    {
+      "path": "public/assets/terrain/trees/badlands/deadwood-1.png",
+      "from": "snag-a#0",
+      "width": 44,
+      "height": 55,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 10,
+          "y": 4,
+          "width": 44,
+          "height": 55
+        }
+      ]
+    },
+    {
+      "path": "public/assets/terrain/trees/badlands/deadwood-2.png",
+      "from": "snag-a#1",
+      "width": 61,
+      "height": 49,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 2,
+          "y": 10,
+          "width": 61,
+          "height": 49
+        }
+      ]
+    },
+    {
+      "path": "public/assets/terrain/trees/badlands/deadwood-3.png",
+      "from": "snag-a#3",
+      "width": 41,
+      "height": 51,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 11,
+          "y": 8,
+          "width": 41,
+          "height": 51
+        }
+      ]
+    },
+    {
+      "path": "public/assets/terrain/trees/badlands/deadwood-4.png",
+      "from": "snag-a#5",
+      "width": 57,
+      "height": 48,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 7,
+          "y": 11,
+          "width": 57,
+          "height": 48
+        }
+      ]
+    },
+    {
+      "path": "public/assets/terrain/trees/badlands/deadwood-5.png",
+      "from": "snag-a#7",
+      "width": 47,
+      "height": 48,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 8,
+          "y": 11,
+          "width": 47,
+          "height": 48
+        }
+      ]
+    },
+    {
+      "path": "public/assets/terrain/trees/badlands/deadwood-6.png",
+      "from": "snag-a#12",
+      "width": 36,
+      "height": 53,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 15,
+          "y": 6,
+          "width": 36,
+          "height": 53
+        }
+      ]
+    },
+    {
+      "path": "public/assets/terrain/trees/badlands/deadwood-7.png",
+      "from": "snag-a#14",
+      "width": 60,
+      "height": 50,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 3,
+          "y": 9,
+          "width": 60,
+          "height": 50
+        }
+      ]
+    },
+    {
+      "path": "public/assets/terrain/trees/badlands/snag-1.png",
+      "from": "snag-a#2",
+      "width": 31,
+      "height": 49,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 17,
+          "y": 10,
+          "width": 31,
+          "height": 49
+        }
+      ]
+    },
+    {
+      "path": "public/assets/terrain/trees/badlands/snag-2.png",
+      "from": "snag-a#9",
+      "width": 48,
+      "height": 54,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 13,
+          "y": 5,
+          "width": 48,
+          "height": 54
+        }
+      ]
+    },
+    {
+      "path": "public/assets/terrain/trees/badlands/snag-3.png",
+      "from": "snag-a#13",
+      "width": 40,
+      "height": 56,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 16,
+          "y": 4,
+          "width": 40,
+          "height": 56
+        }
+      ]
+    },
+    {
+      "path": "public/assets/terrain/trees/badlands/deadbrush-1.png",
+      "from": "snag-a#11",
+      "width": 34,
+      "height": 37,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 15,
+          "y": 22,
+          "width": 34,
+          "height": 37
+        }
+      ]
+    }
+  ]
+}

@@ -149,7 +149,9 @@ export const CANOPY_GROUND: Readonly<Record<GroundTerrain, CanopyGround>> = {
   grass: { spacing: 0.86, tint: 1.25 },
   jungle: { spacing: 0.9, tint: 1.2 },
   steppe: { spacing: 0.92, tint: 1 },
-  badlands: { spacing: 0.86, tint: 1.45 },
+  // Badlands (bead bzc.198): dry dead trees, see-through like the
+  // wasteland's, so they keep their spacing and a lighter shade.
+  badlands: { spacing: 1.25, tint: 0.85 },
   wasteland: { spacing: 1, tint: 0.85 },
   // Volcanic ground grows its own charred woods (bead bzc.125, trees.ts).
   volcanic: { spacing: 1, tint: 0.85 },

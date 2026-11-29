@@ -166,6 +166,8 @@ export interface PeakField {
   readonly near: Uint8Array;
   /** Family (GROUNDS index) of the rock here or beside it, 255 none. */
   readonly family: Uint8Array;
+  /** Mountain family (GROUNDS index) of the cell's own ground, 255 water. */
+  readonly own: Uint8Array;
 }
 
 const GROUNDS: readonly GroundTerrain[] = [
@@ -207,9 +209,11 @@ export function buildPeakField(
   const inland = new Uint8Array(n);
   const near = new Uint8Array(n);
   const family = new Uint8Array(n).fill(255);
+  const own = new Uint8Array(n).fill(255);
   map.cells.forEach((cell, i) => {
     if (featured.has(i)) feat[i] = 1;
     if (cell.terrain === "water") return;
+    own[i] = GROUNDS.indexOf(PEAK_FAMILY[cell.terrain]);
     if (cell.obstacle === "mountain" && !featured.has(i)) {
       rock[i] = 1;
       family[i] = GROUNDS.indexOf(PEAK_FAMILY[cell.terrain]);
@@ -273,6 +277,7 @@ export function buildPeakField(
     inland,
     near,
     family,
+    own,
   };
 }
 
@@ -1222,7 +1227,9 @@ export const PEAK_UNDER: Readonly<
   grass: [72, 116, 60],
   jungle: [104, 108, 88],
   steppe: [132, 106, 68],
-  badlands: [140, 74, 48],
+  // Badlands (bead bzc.198): the talus skirts' shade, so what shows
+  // between the buttes is scree, not the cracked plain.
+  badlands: [150, 88, 50],
   wasteland: [58, 54, 60],
   volcanic: [62, 46, 42],
   snow: [110, 118, 132],
@@ -1232,9 +1239,71 @@ export const PEAK_UNDER: Readonly<
 };
 
 /**
+ * Families whose underlay hides more of the ground's texture than
+ * `PEAKS.underMix`. Badlands (bead bzc.198): the cracked plain's dark
+ * polygon lines read as a flat floor seen from straight above, under
+ * buttes seen from the side.
+ */
+export const PEAK_UNDER_MIX: Readonly<Partial<Record<GroundTerrain, number>>> =
+  {
+    badlands: 0.85,
+  };
+
+/**
+ * Families whose underlay runs out past the range's outline over the free
+ * ground beside it (about half a cell), at most this share of the way to
+ * the underlay's tone. Badlands (bead bzc.198): the buttes' talus fades
+ * into the cracked plain instead of the cracks running up to the foot of a
+ * cliff.
+ */
+export const PEAK_APRON: Readonly<Partial<Record<GroundTerrain, number>>> = {
+  badlands: 0.6,
+};
+
+/**
+ * The bilinear share, around a world point, of the cells of family index
+ * `set`: its rock cells, or (`ground`) the cells of its own ground.
+ */
+function familyShare(
+  field: PeakField,
+  wx: number,
+  wy: number,
+  set: number,
+  ground: boolean,
+): number {
+  const { width, height, rock, family, own } = field;
+  const fx = (wx - CELL / 2) / CELL;
+  const fy = (wy - CELL / 2) / CELL;
+  const i0 = Math.floor(fx);
+  const j0 = Math.floor(fy);
+  const tx = fx - i0;
+  const ty = fy - j0;
+  const at = (i: number, j: number): number => {
+    const ci = Math.max(0, Math.min(width - 1, i));
+    const cj = Math.max(0, Math.min(height - 1, j));
+    const k = cj * width + ci;
+    if (ground) return own[k] === set ? 1 : 0;
+    return rock[k] === 1 && family[k] === set ? 1 : 0;
+  };
+  const top = at(i0, j0) + (at(i0 + 1, j0) - at(i0, j0)) * tx;
+  const bottom = at(i0, j0 + 1) + (at(i0 + 1, j0 + 1) - at(i0, j0 + 1)) * tx;
+  return top + (bottom - top) * ty;
+}
+
+const APRONS = Object.entries(PEAK_APRON).map(
+  ([family, strength]) =>
+    [
+      family as GroundTerrain,
+      GROUNDS.indexOf(family as GroundTerrain),
+      strength,
+    ] as const,
+);
+
+/**
  * Paints the underlay into a chunk's RGBA pixels (2 px blocks), inside the
  * outline and inset from it, so it only ever shows through pinholes between
- * sprites. Returns whether anything was painted.
+ * sprites; and a family's apron (bead bzc.198) over its own ground beside
+ * the range. Returns whether anything was painted.
  */
 export function paintPeakUnder(
   field: PeakField,
@@ -1266,15 +1335,50 @@ export function paintPeakUnder(
       const cy = Math.floor(wy / CELL);
       if (cx < 0 || cy < 0 || cx >= field.width || cy >= field.height) continue;
       const i = cy * field.width + cx;
-      if (field.rock[i] !== 1) continue;
-      if (peakDepth(field, wx + 1, wy + 1) < PEAKS.underInset) continue;
-      const family = GROUNDS[field.family[i] ?? 255];
-      if (family === undefined) continue;
+      let family: GroundTerrain | undefined;
+      let k = 0;
+      if (field.rock[i] === 1) {
+        family = GROUNDS[field.family[i] ?? 255];
+        if (family === undefined) continue;
+        const depth = peakDepth(field, wx + 1, wy + 1);
+        const under = PEAK_UNDER_MIX[family] ?? PEAKS.underMix;
+        if (depth >= PEAKS.underInset) k = under;
+        else if (PEAK_APRON[family] !== undefined)
+          k = under * Math.max(0, depth / PEAKS.underInset);
+      } else if (field.own[i] === 255) continue;
+      // The apron (bead bzc.198): over the half cell beside the range the
+      // ground eases into the underlay, so the range's talus runs out into
+      // the plain instead of ending on its cracks. Shares of rock and of the
+      // family's own ground keep it smooth across cell edges, objects and
+      // roads, and off the next ground (a badlands range beside the steppe
+      // leaves the steppe's grass alone).
+      for (const [apronFamily, set, strength] of APRONS) {
+        if (family !== undefined && family !== apronFamily) continue;
+        const rock = familyShare(
+          field,
+          wx + 1,
+          wy + 1 - PEAKS.shift,
+          set,
+          false,
+        );
+        if (rock <= 0) continue;
+        const s = Math.min(1, rock / 0.5);
+        // 0 on the edge of its own ground, so none spills over the next.
+        const ground = Math.max(
+          0,
+          2 * familyShare(field, wx + 1, wy + 1, set, true) - 1,
+        );
+        const a = strength * s * s * ground * ground;
+        if (a > k) {
+          k = a;
+          family = apronFamily;
+        }
+      }
+      if (k <= 0 || family === undefined) continue;
       const [r, g, b] = PEAK_UNDER[family];
       // The ground's own texture pulled toward the slope's shadow tone
       // (bead xaj.32): what shows between the sprites reads as the same
       // ground in shade, not as a patch of paint.
-      const k = PEAKS.underMix;
       for (let dy = 0; dy < 2 && py + dy < h; dy += 1)
         for (let dx = 0; dx < 2 && px + dx < w; dx += 1) {
           const o = ((py + dy) * w + px + dx) * 4;

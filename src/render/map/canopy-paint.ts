@@ -56,6 +56,15 @@ const ASH_LIFT: Readonly<Record<string, number>> = {
   charred: 1.45,
 };
 
+/**
+ * The badlands' dry dead trees (bead bzc.198), per species: lifted like the
+ * volcanic ones instead of calmed toward the red earth's dark tone, which
+ * turned their grey-brown wood into a black bramble on the plain.
+ */
+const DEAD_LIFT: Readonly<Record<string, Readonly<Record<string, number>>>> = {
+  badlands: { deadwood: 1.22, snag: 1.22, deadbrush: 1.18 },
+};
+
 /** A toned copy of a tree image (key "tree-<terrain>-..."). */
 export function toneTree(
   image: CanvasImageSource,
@@ -76,7 +85,10 @@ export function toneTree(
     const g = px[o + 1] ?? 0;
     const b = px[o + 2] ?? 0;
     const grey = 0.3 * r + 0.59 * g + 0.11 * b;
-    const lift = species === undefined ? undefined : ASH_LIFT[species];
+    const lift =
+      species === undefined
+        ? undefined
+        : (DEAD_LIFT[terrain]?.[species] ?? ASH_LIFT[species]);
     if (lift !== undefined) {
       // The outline stays; the bark and leaves brighten, warm side first.
       if (grey < 30) continue;

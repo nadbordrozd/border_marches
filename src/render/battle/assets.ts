@@ -184,11 +184,14 @@ export function unitAssetFor(creatureId: string): UnitAsset {
   return unitArt(creatureId);
 }
 
-/** The badlands' battle trees: the gnarled trees, junipers and mesquites of the map. */
+/**
+ * The badlands' battle trees: the map's dry dead trees, snags and dead
+ * shrubs (bead bzc.198).
+ */
 const BADLANDS_CLUMPS: readonly ImageAsset[] = [
-  "gnarled",
-  "juniper",
-  "mesquite",
+  "deadwood",
+  "snag",
+  "deadbrush",
 ].flatMap((species) => treesOf("badlands", species));
 
 /** The badlands' battle rocks: the small banded mesas of the map's ranges. */

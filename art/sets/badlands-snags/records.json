@@ -1,0 +1,147 @@
+{
+  "snag-a": {
+    "id": "snag-a",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "220d06a2-9c2a-4a85-aca5-67d58a12ae22",
+    "submittedAt": "2026-11-29T22:31:50.197Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-tree.txt",
+          "text": "Class: one single small tree for a dense forest canopy on a strategy map, seen in three-quarter view looking slightly down, calmer and less saturated than units, a thin dark outline on the outer silhouette, soft inner lines, big simple flat shapes with one shadow tone, a short trunk at the bottom. It stands alone on the empty transparent background: nothing is drawn under it, no ground patch, no grass, no soil disc and no shadow."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: one dry dead desert tree with no leaves at all, bare sun-bleached weathered wood, chunky and cute, each image a different one of these: a dead juniper skeleton with a twisted trunk and a few stubby bare crooked branches; a dead mesquite with a short trunk and a wide flat spread of bare crooked branches; a broken snag, a split trunk with two short dead branches; a gnarled dead tree with three crooked bare limbs. Weathered grey-brown wood #8c7866, shadow #56463c, lit #bba892 on the left side, a few darker cracks in the bark. A short trunk at the bottom. About two thirds of the image wide and most of the image tall."
+        }
+      ],
+      "style_image": {
+        "source": "file public/assets/terrain/trees/wasteland/ashen-1.png sha256 150213482f277597c39a8cfc565529878c9c541150657826029d52c732009b9c",
+        "usage": "copy this dead tree's dark outline, flat shading with one shadow tone and its chunky cute look, not its grey colour"
+      },
+      "image_size": {
+        "width": 64,
+        "height": 64
+      },
+      "no_background": true,
+      "seed": 198401,
+      "style_options": {
+        "color_palette": false,
+        "outline": true,
+        "detail": true,
+        "shading": true
+      },
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one single small tree for a dense forest canopy on a strategy map, seen in three-quarter view looking slightly down, calmer and less saturated than units, a thin dark outline on the outer silhouette, soft inner lines, big simple flat shapes with one shadow tone, a short trunk at the bottom. It stands alone on the empty transparent background: nothing is drawn under it, no ground patch, no grass, no soil disc and no shadow. Subject: one dry dead desert tree with no leaves at all, bare sun-bleached weathered wood, chunky and cute, each image a different one of these: a dead juniper skeleton with a twisted trunk and a few stubby bare crooked branches; a dead mesquite with a short trunk and a wide flat spread of bare crooked branches; a broken snag, a split trunk with two short dead branches; a gnarled dead tree with three crooked bare limbs. Weathered grey-brown wood #8c7866, shadow #56463c, lit #bba892 on the left side, a few darker cracks in the bark. A short trunk at the bottom. About two thirds of the image wide and most of the image tall. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, ground plate, pedestal, soil disc, grass tuft, cast shadow, second tree, group of trees, forest, background, face, fruit, leaves, green, needles, flowers, cactus, eyes, person, ground, grass, rocks, fire, snow."
+    },
+    "at": "2026-11-29T22:33:01.917Z",
+    "usageUsd": 0.08164650848176744,
+    "candidates": [
+      {
+        "file": "snag-a-0.png",
+        "sha256": "2fa408c98c3a58e7c6a2951547c03a461634a72b14d3de3d0d8dba483f6c1909",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "snag-a-1.png",
+        "sha256": "17513a90a1dd6d9c09e67f70d1fed06223a785d0263ff5eb95b264ce86a3cc13",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "snag-a-2.png",
+        "sha256": "95293ac08f7a151d9fa63f99a4be8177960ddbf7f873f8f0613ab32e807309c7",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "snag-a-3.png",
+        "sha256": "3b9b2f9313acb41dbd819ac5de72f67a12654637f90c79900c7608c10413df72",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "snag-a-4.png",
+        "sha256": "e0dfb7dabfc210495455773e83adf78c9d7b5a385c79f63e41b155b26284ef75",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "snag-a-5.png",
+        "sha256": "1693d55d03adf08c7320343cc431fb3a3138984283699dfbe4900711e3709321",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "snag-a-6.png",
+        "sha256": "89a690036d0a74694c79dddfd875b596f3a86fa0cfa993770240e0a1e70ddc06",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "snag-a-7.png",
+        "sha256": "30757a1082380622558e1da778e2530479de8bff1809a5cfe26631a357195113",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "snag-a-8.png",
+        "sha256": "97308a6a69fbdc34f82abf75a0f772124c9f664ea46040e4cb29790379f77c50",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "snag-a-9.png",
+        "sha256": "24fedf430f12102c3485910822a32b928835b0dd6408b0b5784762bcc416462e",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "snag-a-10.png",
+        "sha256": "ed371cffa042c979bd3ff9285db10e2cfbe3e53145113c67d194496ed7c6dc4f",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "snag-a-11.png",
+        "sha256": "5bb8c3c5f084c43e61396128e5375e80cfeb5ee0e010aaa9090b1401e044f380",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "snag-a-12.png",
+        "sha256": "e021a83b7b98d7748a9ce1f06ab9162b36b3183280364d8f078945df026aa43f",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "snag-a-13.png",
+        "sha256": "1bda2c4286094026b7bece3122b6ca20151b03463381b5b64777ce7455005b79",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "snag-a-14.png",
+        "sha256": "6002f62849ec47cd27b659aadefb6791de839cab8fd6efb0c49d4b462eec6fcb",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "snag-a-15.png",
+        "sha256": "a982d21db3423777964b71105505c6b2eb587664342793ae76dc4ee15cbc5821",
+        "width": 64,
+        "height": 64
+      }
+    ]
+  }
+}
