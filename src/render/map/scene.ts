@@ -72,6 +72,16 @@ import { buildPeakField, placePeaks } from "./peaks";
 import type { PeakField, PeakSprite, PeakTable, PlacedPeak } from "./peaks";
 import type { PlacedReef } from "./reefs";
 import type { SceneryPlacement } from "./scenery";
+import type { SeaBake } from "./sea-paint";
+import type { SeaSceneryPlacement } from "./sea-scenery";
+import {
+  idSalt,
+  pirateShipSprite,
+  SEA_SITE_LOOKS,
+  seaCreatureSprite,
+  seaSiteSprite,
+  type SeaSprite,
+} from "./sea-look";
 import { CREATURES, isCreatureId } from "../../data/creatures";
 
 const CELL = CELL_PX;
@@ -139,6 +149,11 @@ export interface SpriteOp {
    * capture (raise) animation.
    */
   readonly flag?: { readonly colour: string; readonly cell: string };
+  /**
+   * A sprite on the water (bead bzc.201, sea-look.ts): `key` is a painted
+   * copy of `sea.base`, made on first draw by sea-paint.ts.
+   */
+  readonly sea?: SeaBake;
 }
 
 /** A flat shadow ellipse, world pixels. */
@@ -416,6 +431,31 @@ export function sceneryEntry(p: SceneryPlacement): SceneEntry {
         sh: p.h,
         dx: p.x,
         dy: p.y,
+      },
+    ],
+  );
+}
+
+/**
+ * A piece of sea scenery (sea-scenery.ts, bead bzc.201), sorted by its
+ * waterline like a reef rock; drawn in the water by sea-paint.ts.
+ */
+export function seaSceneryEntry(p: SeaSceneryPlacement): SceneEntry {
+  return entry(
+    "TALL_BODY",
+    (p.waterY - 1) / CELL,
+    p.waterX / CELL,
+    LAYER.TERRAIN,
+    [
+      {
+        key: p.key,
+        sx: 0,
+        sy: 0,
+        sw: p.w,
+        sh: p.h,
+        dx: p.x,
+        dy: p.y,
+        sea: p.bake,
       },
     ],
   );
@@ -840,8 +880,67 @@ export function unitEntry(
 /** How far above the footprint's bottom edge a town's ground line sits. */
 export const TOWN_SEAT_PX = 8;
 
-/** The entries of the map's objects (towns, mines, pickups, monsters). */
-export function objectEntries(objects: readonly MapObject[]): SceneEntry[] {
+/** A painted sea copy (sea-look.ts) as a sprite op. */
+function seaOp(s: SeaSprite): SpriteOp {
+  return {
+    key: s.key,
+    sx: 0,
+    sy: 0,
+    sw: s.w,
+    sh: s.h,
+    dx: s.x,
+    dy: s.y,
+    sea: s.bake,
+  };
+}
+
+/**
+ * A monster standing on the sea (bead bzc.201): half under water or on a
+ * rock (sea-look.ts), the Corsair as the pirate ship; never a shadow.
+ */
+export function seaMonsterEntry(
+  creature: unknown,
+  x: number,
+  y: number,
+  objectId?: string,
+): SceneEntry {
+  const id = typeof creature === "string" ? creature : "";
+  const unit = creatureAsset(creature);
+  const sea = seaCreatureSprite(
+    unit,
+    id,
+    x,
+    y,
+    idSalt(objectId ?? `${x},${y}`),
+  );
+  const ship = sea === null ? pirateShipSprite(x, y) : null;
+  const op: SpriteOp =
+    sea !== null
+      ? seaOp(sea)
+      : {
+          key: ship?.key ?? unit.key,
+          sx: 0,
+          sy: 0,
+          sw: ship?.w ?? unit.w,
+          sh: ship?.h ?? unit.h,
+          dx: ship?.x ?? x * CELL,
+          dy: ship?.y ?? y * CELL,
+        };
+  return entry("FOREGROUND", y, x, LAYER.UNIT, [op], [], {
+    cells: [[x, y]],
+    ...(objectId === undefined ? {} : { objectId }),
+  });
+}
+
+/**
+ * The entries of the map's objects (towns, mines, pickups, monsters).
+ * `onWater` tells a sea cell (bead bzc.201): a monster there is drawn in
+ * the water. Sea sites and pickups are known by their type.
+ */
+export function objectEntries(
+  objects: readonly MapObject[],
+  onWater: (x: number, y: number) => boolean = () => false,
+): SceneEntry[] {
   const out: SceneEntry[] = [];
   for (const obj of objects) {
     const box = objectBounds(obj);
@@ -925,6 +1024,35 @@ export function objectEntries(objects: readonly MapObject[]): SceneEntry[] {
       if (art === null) continue;
       const p = placeArt(art, box.x, box.y, box.w, box.h);
       const pickup = art.seat === "pickup";
+      // On the water (bead bzc.201): no shadow; sunk or collared.
+      const look = SEA_SITE_LOOKS[type];
+      if (look !== undefined) {
+        const sea = seaSiteSprite(art, look, p, bottom);
+        out.push(
+          entry(
+            "FOREGROUND",
+            row,
+            col,
+            pickup ? LAYER.RESOURCE : LAYER.SETTLEMENT,
+            [
+              sea !== null
+                ? seaOp(sea)
+                : {
+                    key: art.asset.key,
+                    sx: 0,
+                    sy: 0,
+                    sw: art.asset.w,
+                    sh: art.asset.h,
+                    dx: p.x,
+                    dy: p.y,
+                  },
+            ],
+            [],
+            { cells, objectId: obj.id },
+          ),
+        );
+        continue;
+      }
       out.push(
         entry(
           "FOREGROUND",
@@ -984,6 +1112,8 @@ export function objectEntries(objects: readonly MapObject[]): SceneEntry[] {
           { cells, objectId: obj.id },
         ),
       );
+    } else if (obj.kind === "monster" && onWater(obj.x, obj.y)) {
+      out.push(seaMonsterEntry(obj.data["creature"], obj.x, obj.y, obj.id));
     } else if (obj.kind === "monster") {
       out.push(
         unitEntry(creatureAsset(obj.data["creature"]), obj.x, obj.y, {

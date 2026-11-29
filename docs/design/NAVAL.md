@@ -1439,3 +1439,57 @@ Calls made:
 | A stray door is closed with rock rather than by moving the channel or adding a guard              | Changes only the maps that leaked; one door, one guard (8.5)                                         |
 | The first-strait guard keeps its strength; its recorded value drops to the one it was sized by    | Raising the shared guard to the deepest zone's value would triple the first fight on some Large maps |
 | The computer plans nothing special for currents                                                   | It takes them through the path costs                                                                 |
+
+## 25. Bead bzc.201: nothing floats above or stands on the water
+
+The user (round 13): flotsam's drop shadow "looks like it levitates above
+water"; "the buoy does this well", "the siren's rock is good ... and so does
+pearl bed"; the sea chest "looks nonsensical"; the siren grotto and the
+lighthouse lack "the white foamy line"; the lighthouse, shipwreck and
+whirlpool are too small; and "what we don't want to have is a jellyfish that
+appears to be standing on the surface of the water". Rule: every sprite on
+the sea sits **in** the water (cut at a waterline, foam and ripples round
+it) or stands on a rock or islet with a white foam line round it, and
+nothing on the water casts a ground shadow. Render only: maps, rules, saves
+and fingerprints are unchanged. Absorbs bzc.171's "foam ring under sea
+sites without a foam band".
+
+| Item                                   | Where                            | Meaning                                                                                                             |
+| -------------------------------------- | -------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| `SEA_SITE_LOOKS`, `SEA_CREATURE_LOOKS` | `src/render/map/sea-look.ts`     | The treatment of each sea object type and sea creature: `own`, `collar`, `sink` (depth, waterline), `perch`, `ship` |
+| `paintSea`, `seaBox`                   | `src/render/map/sea-paint.ts`    | Pure pixels: the painted copy of a sprite and where it lies; cached per key by the map view on first draw           |
+| `objectEntries(objects, onWater)`      | `src/render/map/scene.ts`        | A monster on a water cell is drawn by `seaMonsterEntry`; sea sites and pickups by their type; none has a shadow     |
+| `placeSeaScenery`                      | `src/render/map/sea-scenery.ts`  | Small things afloat on open water of naval maps (art class doc: decorations.md "Sea scenery")                       |
+| `?view=map&map=sea`                    | `src/render/map/sea-showcase.ts` | A review map with every sea site, pickup and sea-guarding creature                                                  |
+
+Audit of every sprite that can stand on water:
+
+| Sprite                                                                                                                                 | Before                                  | Now                                                                                                   |
+| -------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| Buoy, Mermaid Rock, Pearl Bed, Sirens' Rock                                                                                            | Own foam band; ground shadow            | Unchanged art, no shadow                                                                              |
+| Whirlpool                                                                                                                              | 60 x 50, own foam; shadow               | New art 95 x 64 (`whirlpool-b#0`), own foam rim, no shadow                                            |
+| Lighthouse                                                                                                                             | 55 x 80, no foam; shadow                | New art 69 x 103 (`lighthouse-b#2`) and a foam collar; no shadow                                      |
+| Siren Grotto, Shrine of the Tides, Coral Grotto (3 sizes), Kraken's Deep                                                               | No foam; shadow                         | Foam collar and ripple ring; no shadow                                                                |
+| Shipwreck (3 sizes)                                                                                                                    | 89-121 px, sitting on the water; shadow | New art 119-142 px (`shipwreck-b#1-3`), sunk to its deck with foam; no shadow                         |
+| Flotsam, Sea Chest, Castaway, Message in a Bottle                                                                                      | Drop shadow, on top of the water        | Half sunk at a waterline with foam and ripples (the chest about half, the raft a few rows); no shadow |
+| Jellyfish, Drowned Sailor, Hammerhead, Sea Serpent, Kraken, Bog Leech, Lagoon Lurker, Deep-Sea Diver; any other creature on a sea cell | Standing on the water with a shadow     | Half sunk (per-creature depth; others 30% of their height), foam and ripples, no shadow               |
+| Siren, Giant Crab, Hermit Crab                                                                                                         | Standing on the water                   | On a flat reef rock in its foam collar                                                                |
+| Corsair                                                                                                                                | A pirate standing on the water          | The pirate ship (10.1)                                                                                |
+| A bank's or site's own crew (Shipwreck, Kraken's Deep, Pirate Cove watch)                                                              | Not drawn                               | Not drawn                                                                                             |
+| Ships (sailing, moored, pirate)                                                                                                        | Hull cut at the waterline, no shadow    | Unchanged (the user: "fine as they are"); no wake is drawn yet                                        |
+| Currents                                                                                                                               | Streaks and chevrons on the water       | Unchanged: flat marks on the surface                                                                  |
+| Lily pads (Lily Road)                                                                                                                  | Flat on the water with a soft ring      | Unchanged                                                                                             |
+| Reef rocks                                                                                                                             | Foam band and ripple ring               | Unchanged ("Reef looks fine")                                                                         |
+| Coastal sites (Fishing Village, Pirate Cove, Shipwright, Ferry Landing)                                                                | Stand on the shore                      | Unchanged: on land, they keep their ground shadow                                                     |
+| Sea scenery (new)                                                                                                                      | -                                       | Planks, barrels, gulls sunk at a waterline; kelp under the surface; small reef rocks in foam          |
+
+Calls made:
+
+| Call                                                                            | Why                                                                                      |
+| ------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| Creatures are cut in the renderer, not redrawn                                  | "Done in the renderer so no new art is needed per creature"; battle sprites untouched    |
+| The Siren and the crabs sit on a rock, the rest sink                            | A mermaid on a rock and a crab on a rock read; a jellyfish or a shark reads in the water |
+| The Corsair is the pirate ship                                                  | The art exists for it (10.1); a pirate half under water reads as drowning                |
+| The lighthouse gets the collar over its own foam line                           | The new art's one-pixel foam line is lost on the pale shallows                           |
+| Sea scenery only on naval maps' open water, toned toward the water              | Lakes keep their look; nothing strewn may read as loot or crowd an object or a current   |
+| Sizes over the footprint are allowed (the whirlpool is 95 px on its 80 px cell) | The user: drawing bigger than the footprint is fine if it reads right                    |

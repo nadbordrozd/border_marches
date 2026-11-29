@@ -244,6 +244,32 @@ each). "Spread across the image with gaps between its parts" gives open
 drifts that do not read as ground plates. Review sheet:
 [`../sheets/map-scenery.png`](../sheets/map-scenery.png).
 
+## Sea scenery (bead bzc.201)
+
+The user: "On the sea there is not enough stuff. More flotsam and jetsam,
+small islands, that kind of stuff. don't go overboard". A render-only layer
+on the open water of naval maps (`src/render/map/sea-scenery.ts`, art in
+`src/assets/sea-scenery.ts`, files `public/assets/terrain/scenery/sea/`):
+
+- Pieces: two plank looks, a mossy barrel, a barrel half sunk, two gulls
+  sitting on the water, two kelp clumps just under the surface (studio set
+  `sea-objects`, recipe `sea-bits-a`, 64 x 64, one call, 16 candidates,
+  US$0.08), and the six small reef stubs in a foam collar.
+- Drawn in the water like the sea sites (sea-paint.ts): floating pieces
+  sunk a few rows at a waterline with foam, kelp faint and tinted under the
+  surface; every piece 22% of the way to the water's colour, so none reads
+  as a thing to take.
+- Placement: one hashed candidate per 140 x 120 px square, kept with a
+  share of 0.5 times a slow noise field; only on open water away from the
+  shore's foam, never on a reef, a current, an object or the cells round
+  it, and one look not twice within 400 px. A pure function of the map
+  (the objects as made), naval maps only: lakes and dry maps are unchanged.
+  The Saltglass Isles get 122 pieces on 2333 water cells, The Tenfold
+  Shore 455 on 5461 (about one per 12-19 water cells).
+- Rejected takes: square boards and a bundle of sticks (read as a raft or
+  the Flotsam pickup), the bright clean barrels (loot), a sleeping gull (a
+  lump), a crested gull, a single frond and an upright weed (land plants).
+
 ## Placement (bead bzc.72)
 
 The art-free kinds (id, name, line, grounds, passable, footprint, number of

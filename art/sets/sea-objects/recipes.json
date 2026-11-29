@@ -168,6 +168,46 @@
       "seed": 158213,
       "subject": "Subject: one small floating pickup of a board-game map, seen from the front with the camera slightly above it, thick black outline. Each image a different one of these: flotsam, three broken brown wooden planks #8a5a2c and a small barrel bunched together; a sea chest, a small wooden chest #7a4a24 with brass bands #d9a63a and a tuft of green seaweed on its lid; a castaway, a tiny log raft with a little chibi survivor in rags waving one arm; a message in a bottle, a fat green glass bottle #4fa07a lying on its side with a cork and a rolled paper scroll inside. Nearly the full image wide.",
       "negative": "water, waves, splash, ground, shadow, text, letters"
+    },
+    {
+      "id": "lighthouse-b",
+      "concept": "LIGHTHOUSE, bigger (bead bzc.201: the user found it too tiny; on 96 x 128, drawn over its 1x1 cell)",
+      "width": 96,
+      "height": 128,
+      "seed": 201101,
+      "subject": "Subject: a lighthouse on its own little rock islet at sea: a tall chunky round tower striped red #d84a3a and white #f4f1ea, a small dark wooden door at its foot, a lantern room at the top with a big warm yellow light #ffd24a and a dark red cap roof, standing on a wide rounded lump of grey rocks #7a8a94 with #4e5c66 shadows. The rock islet nearly the full image wide, its bottom edge a waterline hugged all along by a thin band of white foam #f2fbfc. The tower nearly the full image tall.",
+      "negative": "person, light beam, glow halo, sky, sea, waves"
+    },
+    {
+      "id": "shipwreck-b",
+      "concept": "SHIPWRECK, bigger (bead bzc.201: the user found it too tiny; on 160 x 120 for the 2x2 bank, sizes)",
+      "width": 160,
+      "height": 120,
+      "seed": 201102,
+      "subject": "Subject: a shipwreck at sea, a guarded treasure bank: a broken old wooden sailing ship #7a5230 with #4e331c shadows sunk up to its deck and tilted, its bow rising at the right, a snapped mast with a torn grey-green sail #8a9a88, seaweed and barnacles on its planks, a small open treasure chest with gold and a few barrels on its broken deck. Its hull ends in a flat waterline with a thin band of white foam #f2fbfc. Each image a different size of it: a small one, a medium one, a large grand one, another large grand one. Nearly the full image wide.",
+      "negative": "person, skeleton figure, creature, sky ship, sea, waves"
+    },
+    {
+      "id": "whirlpool-b",
+      "concept": "WHIRLPOOL rim, bigger (bead bzc.201: the user found it too tiny; on 96 x 80 over its 1x1 cell)",
+      "width": 96,
+      "height": 80,
+      "seed": 201103,
+      "subject": "Subject: a big whirlpool at sea seen from the front with the camera above it: a wide flat oval ring of small dark wet rocks #4e5c66 and churning white foam #f2fbfc swirling round, the water in its middle a dark blue #1c4a6a spiral funnel going down. The oval nearly the full image wide and about two thirds of its height.",
+      "negative": "person, creature, ship, sky, square tile, frame"
+    },
+    {
+      "id": "sea-bits-a",
+      "concept": "SEA SCENERY (bead bzc.201): small render-only things afloat on open water, 64 x 64",
+      "fragments": [
+        "style",
+        "light-south-west"
+      ],
+      "width": 64,
+      "height": 64,
+      "seed": 201104,
+      "subject": "Subject: one small calm thing floating in calm sea water that is not drawn, seen from the front with the camera slightly above it, thin dark outline, simple shapes, flat colours with one shadow tone, low detail. Its lower part is under the water and not drawn: it is cut off by a flat waterline hugged by a thin band of white foam #f2fbfc two pixels high, the lowest thing in the image. Each image a different one of these: a single broken wooden plank #8a5a2c floating flat; a small wooden barrel #8a5a2c with iron bands floating on its side; a white seagull #f4f1ea with grey wings sitting on the water; a floating clump of olive-brown kelp #6a7a3a with a few round bladders. About half of the image wide and a third of it tall.",
+      "negative": "sea area, waves, ground plate, square tile, shadow, text, coins, gold, chest, person"
     }
   ],
   "outputs": [
@@ -278,16 +318,16 @@
     },
     {
       "path": "public/assets/objects/map/lighthouse.png",
-      "from": "lighthouse-a#0",
-      "width": 55,
-      "height": 80,
+      "from": "lighthouse-b#2",
+      "width": 69,
+      "height": 103,
       "steps": [
         {
           "op": "crop",
-          "x": 5,
-          "y": 6,
-          "width": 55,
-          "height": 80
+          "x": 14,
+          "y": 13,
+          "width": 69,
+          "height": 103
         }
       ]
     },
@@ -338,46 +378,46 @@
     },
     {
       "path": "public/assets/objects/map/shipwreck-small.png",
-      "from": "shipwreck-a#0",
-      "width": 89,
-      "height": 71,
+      "from": "shipwreck-b#1",
+      "width": 119,
+      "height": 90,
       "steps": [
         {
           "op": "crop",
-          "x": 22,
-          "y": 33,
-          "width": 89,
-          "height": 71
+          "x": 24,
+          "y": 9,
+          "width": 119,
+          "height": 90
         }
       ]
     },
     {
       "path": "public/assets/objects/map/shipwreck-medium.png",
-      "from": "shipwreck-a#1",
-      "width": 109,
-      "height": 84,
+      "from": "shipwreck-b#2",
+      "width": 138,
+      "height": 99,
       "steps": [
         {
           "op": "crop",
-          "x": 11,
-          "y": 21,
-          "width": 109,
-          "height": 84
+          "x": 16,
+          "y": 3,
+          "width": 138,
+          "height": 99
         }
       ]
     },
     {
       "path": "public/assets/objects/map/shipwreck-large.png",
-      "from": "shipwreck-a#2",
-      "width": 121,
-      "height": 104,
+      "from": "shipwreck-b#3",
+      "width": 142,
+      "height": 99,
       "steps": [
         {
           "op": "crop",
-          "x": 5,
-          "y": 1,
-          "width": 121,
-          "height": 104
+          "x": 13,
+          "y": 3,
+          "width": 142,
+          "height": 99
         }
       ]
     },
@@ -443,16 +483,136 @@
     },
     {
       "path": "public/assets/objects/map/whirlpool.png",
-      "from": "tiny-a#15",
-      "width": 60,
-      "height": 50,
+      "from": "whirlpool-b#0",
+      "width": 95,
+      "height": 64,
       "steps": [
         {
           "op": "crop",
-          "x": 2,
+          "x": 1,
           "y": 7,
-          "width": 60,
-          "height": 50
+          "width": 95,
+          "height": 64
+        }
+      ]
+    },
+    {
+      "path": "public/assets/terrain/scenery/sea/planks.png",
+      "from": "sea-bits-a#0",
+      "width": 50,
+      "height": 33,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 7,
+          "y": 14,
+          "width": 50,
+          "height": 33
+        }
+      ]
+    },
+    {
+      "path": "public/assets/terrain/scenery/sea/plank.png",
+      "from": "sea-bits-a#2",
+      "width": 50,
+      "height": 32,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 7,
+          "y": 15,
+          "width": 50,
+          "height": 32
+        }
+      ]
+    },
+    {
+      "path": "public/assets/terrain/scenery/sea/barrel.png",
+      "from": "sea-bits-a#5",
+      "width": 45,
+      "height": 33,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 9,
+          "y": 15,
+          "width": 45,
+          "height": 33
+        }
+      ]
+    },
+    {
+      "path": "public/assets/terrain/scenery/sea/sunk-barrel.png",
+      "from": "sea-bits-a#7",
+      "width": 44,
+      "height": 37,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 10,
+          "y": 13,
+          "width": 44,
+          "height": 37
+        }
+      ]
+    },
+    {
+      "path": "public/assets/terrain/scenery/sea/gull.png",
+      "from": "sea-bits-a#8",
+      "width": 46,
+      "height": 36,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 7,
+          "y": 13,
+          "width": 46,
+          "height": 36
+        }
+      ]
+    },
+    {
+      "path": "public/assets/terrain/scenery/sea/gull-left.png",
+      "from": "sea-bits-a#9",
+      "width": 45,
+      "height": 32,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 11,
+          "y": 15,
+          "width": 45,
+          "height": 32
+        }
+      ]
+    },
+    {
+      "path": "public/assets/terrain/scenery/sea/kelp.png",
+      "from": "sea-bits-a#12",
+      "width": 37,
+      "height": 38,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 14,
+          "y": 13,
+          "width": 37,
+          "height": 38
+        }
+      ]
+    },
+    {
+      "path": "public/assets/terrain/scenery/sea/kelp-tangle.png",
+      "from": "sea-bits-a#15",
+      "width": 49,
+      "height": 44,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 8,
+          "y": 10,
+          "width": 49,
+          "height": 44
         }
       ]
     }

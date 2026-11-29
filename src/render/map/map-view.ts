@@ -94,6 +94,7 @@ import { paintPeakUnder } from "./peaks";
 import type { PeakField } from "./peaks";
 import { paintReefWater } from "./reefs";
 import type { ReefField } from "./reefs";
+import { paintSea, type Raster } from "./sea-paint";
 import {
   decorationCells,
   mapDecorations,
@@ -855,7 +856,11 @@ export function createMapView(
   };
 
   const rebuildForeground = (): void => {
-    const built = objectEntries(objects);
+    const sea = map;
+    const built = objectEntries(
+      objects,
+      (x, y) => sea?.cells[y * sea.width + x]?.terrain === "water",
+    );
     const entries: SceneEntry[] = [...terrainForeground, ...built];
     // Owner flags (bead bzc.146) right after their buildings.
     for (const f of flags) {
@@ -1004,13 +1009,51 @@ export function createMapView(
     );
   };
 
+  /** A raster of a loaded image (for the sea copies). */
+  const rasterOf = (key: string): Raster | null => {
+    const image = images.get(key);
+    if (image === undefined) return null;
+    const { width, height } = image as { width: number; height: number };
+    const surface = createSurface(width, height);
+    const sctx = context2d(surface);
+    sctx.drawImage(image, 0, 0);
+    return sctx.getImageData(0, 0, width, height);
+  };
+
+  /**
+   * A sprite on the water (bead bzc.201): its painted copy (sea-paint.ts),
+   * made on first draw from the loaded source and kept under its key.
+   */
+  const seaImage = (s: SpriteOp): CanvasImageSource | undefined => {
+    const cached = images.get(s.key);
+    if (cached !== undefined || s.sea === undefined) return cached;
+    const src = rasterOf(s.sea.base);
+    if (src === null) return undefined;
+    const rock =
+      s.sea.rock === undefined ? undefined : rasterOf(s.sea.rock.key);
+    if (rock === null) return undefined;
+    const painted = paintSea(src, s.sea, rock);
+    const surface = createSurface(painted.width, painted.height);
+    context2d(surface).putImageData(
+      new ImageData(
+        new Uint8ClampedArray(painted.data),
+        painted.width,
+        painted.height,
+      ),
+      0,
+      0,
+    );
+    images.set(s.key, surface);
+    return surface;
+  };
+
   const drawSprites = (ctx: Context, e: SceneEntry): void => {
     for (const s of e.sprites) {
       if (s.flag !== undefined) {
         drawFlagOp(ctx, s, s.flag);
         continue;
       }
-      const image = images.get(s.key);
+      const image = s.sea === undefined ? images.get(s.key) : seaImage(s);
       if (image === undefined) continue;
       ctx.drawImage(
         image,

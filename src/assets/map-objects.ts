@@ -480,25 +480,27 @@ const ART_ROWS: readonly (readonly [
   ["shipwright", "", 164, 105, "@sea-objects/shipwright-a#0"],
   ["buoy", "", 44, 60, "@sea-objects/tiny-a#0"],
   ["mermaid-rock", "", 62, 55, "@sea-objects/tiny-a#4"],
-  ["lighthouse", "", 55, 80, "@sea-objects/lighthouse-a#0"],
+  // Bigger since bead bzc.201 (the user: "way too tiny"), over their cells.
+  ["lighthouse", "", 69, 103, "@sea-objects/lighthouse-b#2"],
   ["sirens-rock", "", 106, 106, "@sea-objects/sirens-rock-a#0"],
   ["shrine-of-the-tides", "", 52, 60, "@sea-objects/tiny-a#10"],
   ["ferry-landing", "", 61, 58, "@sea-objects/ferry-landing-a#9"],
-  ["shipwreck", "small", 89, 71, "@sea-objects/shipwreck-a#0"],
-  ["shipwreck", "medium", 109, 84, "@sea-objects/shipwreck-a#1"],
-  ["shipwreck", "large", 121, 104, "@sea-objects/shipwreck-a#2"],
+  ["shipwreck", "small", 119, 90, "@sea-objects/shipwreck-b#1"],
+  ["shipwreck", "medium", 138, 99, "@sea-objects/shipwreck-b#2"],
+  ["shipwreck", "large", 142, 99, "@sea-objects/shipwreck-b#3"],
   ["coral-grotto", "small", 79, 58, "@sea-objects/coral-grotto-a#0"],
   ["coral-grotto", "medium", 104, 80, "@sea-objects/coral-grotto-a#1"],
   ["coral-grotto", "large", 121, 108, "@sea-objects/coral-grotto-a#3"],
   ["krakens-deep", "", 146, 108, "@sea-objects/krakens-deep-a#0"],
-  // Sea pickups float at the pickup seat; the bob and ripple are code.
+  // Sea pickups float at the pickup seat, half sunk by the renderer
+  // (src/render/map/sea-look.ts, bead bzc.201).
   ["flotsam", "", 62, 48, "@big-pickups/sea-a#1"],
   ["sea-chest", "", 50, 50, "@big-pickups/sea-a#5"],
   ["castaway", "", 60, 51, "@big-pickups/sea-a#8"],
   ["message-in-a-bottle", "", 54, 40, "@big-pickups/sea-a#12"],
   // The Moored Boat is the moored ship (set ships), 96 px wide on its cell.
   ["moored-boat", "", 96, 82, "@ships/moored-a#0"],
-  ["whirlpool", "", 60, 50, "@sea-objects/tiny-a#15"],
+  ["whirlpool", "", 95, 64, "@sea-objects/whirlpool-b#0"],
 ];
 
 /**

@@ -46,6 +46,7 @@ import { OWNER_FLAG } from "./owner-flag";
 import { PEAK_ASSETS } from "./peaks";
 import { REEF_ASSETS } from "./reefs";
 import { SCENERY_ASSETS } from "./scenery";
+import { SEA_SCENERY_IMAGES } from "./sea-scenery";
 import { TREE_ASSETS } from "./trees";
 import { BUILDING_ART_ASSETS, TOWN_BACKDROP_ASSETS } from "./town-buildings";
 import {
@@ -1429,6 +1430,7 @@ export const ALL_ASSETS: readonly ImageAsset[] = [
   ...TOWN_3X2_ASSETS,
   ...DOODAD_ASSETS,
   ...SCENERY_ASSETS,
+  ...SEA_SCENERY_IMAGES,
   ...DECORATION_ASSETS,
   ...TREE_ASSETS,
   ...PEAK_ASSETS,

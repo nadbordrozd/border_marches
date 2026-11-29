@@ -114,7 +114,11 @@ describe("map object sprites (bzc.16)", () => {
       const type = MAP_OBJECT_TYPES.find((t) => t.id === asset.type)!;
       // The Moored Boat is the moored ship, 96 px wide on one cell like every
       // ship (NAVAL.md 10.1): it overhangs its cell by 8 px a side.
-      const width = type.id === "moored-boat" ? 96 : type.cols * CELL_PX;
+      // The Whirlpool (bead bzc.201: "too tiny") spills over its cell too.
+      const width =
+        type.id === "moored-boat" || type.id === "whirlpool"
+          ? 96
+          : type.cols * CELL_PX;
       expect({ key: asset.key, fits: asset.w <= width }).toEqual({
         key: asset.key,
         fits: true,

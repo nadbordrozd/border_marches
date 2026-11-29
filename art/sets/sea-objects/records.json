@@ -1273,5 +1273,365 @@
         "height": 40
       }
     ]
+  },
+  "lighthouse-b": {
+    "id": "lighthouse-b",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "0f8bafcd-1551-40ed-b320-1208c8cf761f",
+    "submittedAt": "2026-11-29T22:27:05.921Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-sea-object.txt",
+          "text": "Class: one adventure-map site at sea, a chunky landmark seen from the front with the camera slightly above it, like the towns and sites of the same map: we see its front face and a little of its top, never a plan from straight above. Thick single-colour black outline, big simple shapes, flat colours with one shadow tone, low detail. It rises out of calm sea water that is not drawn: its bottom is a flat waterline hugged by a thin band of white foam #f2fbfc only two or three pixels high, the lowest thing in the image; all around it is the empty transparent background."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: a lighthouse on its own little rock islet at sea: a tall chunky round tower striped red #d84a3a and white #f4f1ea, a small dark wooden door at its foot, a lantern room at the top with a big warm yellow light #ffd24a and a dark red cap roof, standing on a wide rounded lump of grey rocks #7a8a94 with #4e5c66 shadows. The rock islet nearly the full image wide, its bottom edge a waterline hugged all along by a thin band of white foam #f2fbfc. The tower nearly the full image tall."
+        }
+      ],
+      "style_image": {
+        "source": "file art/masters/map-objects/inn-a-0.png sha256 0c1d4386c99ea64afa2c1e2d5a623215766597d81b0bbdc0a5394e24cba464cc",
+        "usage": "copy only the thick black outline, the pixel size, the chunky rounded shapes, the flat shading with one shadow tone and the slightly-from-above front viewing angle; not the subject, not the colours and not the layout"
+      },
+      "image_size": {
+        "width": 96,
+        "height": 128
+      },
+      "no_background": true,
+      "seed": 201101,
+      "style_options": {
+        "color_palette": false,
+        "outline": true,
+        "detail": true,
+        "shading": true
+      },
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one adventure-map site at sea, a chunky landmark seen from the front with the camera slightly above it, like the towns and sites of the same map: we see its front face and a little of its top, never a plan from straight above. Thick single-colour black outline, big simple shapes, flat colours with one shadow tone, low detail. It rises out of calm sea water that is not drawn: its bottom is a flat waterline hugged by a thin band of white foam #f2fbfc only two or three pixels high, the lowest thing in the image; all around it is the empty transparent background. Subject: a lighthouse on its own little rock islet at sea: a tall chunky round tower striped red #d84a3a and white #f4f1ea, a small dark wooden door at its foot, a lantern room at the top with a big warm yellow light #ffd24a and a dark red cap roof, standing on a wide rounded lump of grey rocks #7a8a94 with #4e5c66 shadows. The rock islet nearly the full image wide, its bottom edge a waterline hugged all along by a thin band of white foam #f2fbfc. The tower nearly the full image tall. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, water surface, sea area, waves, ripples, pedestal, ground plate, platform, sand disc, terrain slab, cast shadow, background, sky, second building, person, light beam, glow halo, sea."
+    },
+    "at": "2026-11-29T22:28:12.804Z",
+    "usageUsd": 0.08124339278539022,
+    "candidates": [
+      {
+        "file": "lighthouse-b-0.png",
+        "sha256": "09e5b85b867389f9d3556aab69e10483ab2789d58e5042b0c81d21ae84d09a2b",
+        "width": 96,
+        "height": 128
+      },
+      {
+        "file": "lighthouse-b-1.png",
+        "sha256": "2d5706658e296ce57bfd63f758d073c85c1ef8cd395443be9963b799227c43d2",
+        "width": 96,
+        "height": 128
+      },
+      {
+        "file": "lighthouse-b-2.png",
+        "sha256": "4ce5a09d3ac0d88b646d2e493dadb09168da7475a24bca68274b510b7837ac76",
+        "width": 96,
+        "height": 128
+      },
+      {
+        "file": "lighthouse-b-3.png",
+        "sha256": "4af6dca8ff3c9186e566997cbf529accb5cab6146665c51f0bef1fc56b93bbee",
+        "width": 96,
+        "height": 128
+      }
+    ]
+  },
+  "shipwreck-b": {
+    "id": "shipwreck-b",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "eaae7157-df02-4993-bdb6-1a04fa83ad73",
+    "submittedAt": "2026-11-29T22:28:13.142Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-sea-object.txt",
+          "text": "Class: one adventure-map site at sea, a chunky landmark seen from the front with the camera slightly above it, like the towns and sites of the same map: we see its front face and a little of its top, never a plan from straight above. Thick single-colour black outline, big simple shapes, flat colours with one shadow tone, low detail. It rises out of calm sea water that is not drawn: its bottom is a flat waterline hugged by a thin band of white foam #f2fbfc only two or three pixels high, the lowest thing in the image; all around it is the empty transparent background."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: a shipwreck at sea, a guarded treasure bank: a broken old wooden sailing ship #7a5230 with #4e331c shadows sunk up to its deck and tilted, its bow rising at the right, a snapped mast with a torn grey-green sail #8a9a88, seaweed and barnacles on its planks, a small open treasure chest with gold and a few barrels on its broken deck. Its hull ends in a flat waterline with a thin band of white foam #f2fbfc. Each image a different size of it: a small one, a medium one, a large grand one, another large grand one. Nearly the full image wide."
+        }
+      ],
+      "style_image": {
+        "source": "file art/masters/map-objects/inn-a-0.png sha256 0c1d4386c99ea64afa2c1e2d5a623215766597d81b0bbdc0a5394e24cba464cc",
+        "usage": "copy only the thick black outline, the pixel size, the chunky rounded shapes, the flat shading with one shadow tone and the slightly-from-above front viewing angle; not the subject, not the colours and not the layout"
+      },
+      "image_size": {
+        "width": 160,
+        "height": 120
+      },
+      "no_background": true,
+      "seed": 201102,
+      "style_options": {
+        "color_palette": false,
+        "outline": true,
+        "detail": true,
+        "shading": true
+      },
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one adventure-map site at sea, a chunky landmark seen from the front with the camera slightly above it, like the towns and sites of the same map: we see its front face and a little of its top, never a plan from straight above. Thick single-colour black outline, big simple shapes, flat colours with one shadow tone, low detail. It rises out of calm sea water that is not drawn: its bottom is a flat waterline hugged by a thin band of white foam #f2fbfc only two or three pixels high, the lowest thing in the image; all around it is the empty transparent background. Subject: a shipwreck at sea, a guarded treasure bank: a broken old wooden sailing ship #7a5230 with #4e331c shadows sunk up to its deck and tilted, its bow rising at the right, a snapped mast with a torn grey-green sail #8a9a88, seaweed and barnacles on its planks, a small open treasure chest with gold and a few barrels on its broken deck. Its hull ends in a flat waterline with a thin band of white foam #f2fbfc. Each image a different size of it: a small one, a medium one, a large grand one, another large grand one. Nearly the full image wide. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, water surface, sea area, waves, ripples, pedestal, ground plate, platform, sand disc, terrain slab, cast shadow, background, sky, second building, person, skeleton figure, creature, sky ship, sea."
+    },
+    "at": "2026-11-29T22:29:25.849Z",
+    "usageUsd": 0.11555061750941807,
+    "candidates": [
+      {
+        "file": "shipwreck-b-0.png",
+        "sha256": "4e6bd856820690a0bc126f29536a403cb115f62ca75e3d908e5d79af9a7d57d2",
+        "width": 160,
+        "height": 120
+      },
+      {
+        "file": "shipwreck-b-1.png",
+        "sha256": "a0c55139f9e675a254bc9a7ddeef8363b239aef2d03e7fe44aa473bf1e82cd4b",
+        "width": 160,
+        "height": 120
+      },
+      {
+        "file": "shipwreck-b-2.png",
+        "sha256": "cf1e9ae02c949e6f2906522ed0b3b55a1df68fda94639b144346fadba37c5d83",
+        "width": 160,
+        "height": 120
+      },
+      {
+        "file": "shipwreck-b-3.png",
+        "sha256": "e688ddc17b5ca06fc2b084401fbbb1ff2e0017e7d26bc1bcc29d4f3267aab105",
+        "width": 160,
+        "height": 120
+      }
+    ]
+  },
+  "whirlpool-b": {
+    "id": "whirlpool-b",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "fe44d857-c9a6-4e22-8cbe-58baf1e0e2e7",
+    "submittedAt": "2026-11-29T22:29:26.164Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-sea-object.txt",
+          "text": "Class: one adventure-map site at sea, a chunky landmark seen from the front with the camera slightly above it, like the towns and sites of the same map: we see its front face and a little of its top, never a plan from straight above. Thick single-colour black outline, big simple shapes, flat colours with one shadow tone, low detail. It rises out of calm sea water that is not drawn: its bottom is a flat waterline hugged by a thin band of white foam #f2fbfc only two or three pixels high, the lowest thing in the image; all around it is the empty transparent background."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: a big whirlpool at sea seen from the front with the camera above it: a wide flat oval ring of small dark wet rocks #4e5c66 and churning white foam #f2fbfc swirling round, the water in its middle a dark blue #1c4a6a spiral funnel going down. The oval nearly the full image wide and about two thirds of its height."
+        }
+      ],
+      "style_image": {
+        "source": "file art/masters/map-objects/inn-a-0.png sha256 0c1d4386c99ea64afa2c1e2d5a623215766597d81b0bbdc0a5394e24cba464cc",
+        "usage": "copy only the thick black outline, the pixel size, the chunky rounded shapes, the flat shading with one shadow tone and the slightly-from-above front viewing angle; not the subject, not the colours and not the layout"
+      },
+      "image_size": {
+        "width": 96,
+        "height": 80
+      },
+      "no_background": true,
+      "seed": 201103,
+      "style_options": {
+        "color_palette": false,
+        "outline": true,
+        "detail": true,
+        "shading": true
+      },
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one adventure-map site at sea, a chunky landmark seen from the front with the camera slightly above it, like the towns and sites of the same map: we see its front face and a little of its top, never a plan from straight above. Thick single-colour black outline, big simple shapes, flat colours with one shadow tone, low detail. It rises out of calm sea water that is not drawn: its bottom is a flat waterline hugged by a thin band of white foam #f2fbfc only two or three pixels high, the lowest thing in the image; all around it is the empty transparent background. Subject: a big whirlpool at sea seen from the front with the camera above it: a wide flat oval ring of small dark wet rocks #4e5c66 and churning white foam #f2fbfc swirling round, the water in its middle a dark blue #1c4a6a spiral funnel going down. The oval nearly the full image wide and about two thirds of its height. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, water surface, sea area, waves, ripples, pedestal, ground plate, platform, sand disc, terrain slab, cast shadow, background, sky, second building, person, creature, ship, square tile."
+    },
+    "at": "2026-11-29T22:30:12.392Z",
+    "usageUsd": 0.0810838851928711,
+    "candidates": [
+      {
+        "file": "whirlpool-b-0.png",
+        "sha256": "10f2800e0bcf118956338050b598929b1e95653a55da2dade1df5391ac375565",
+        "width": 96,
+        "height": 80
+      },
+      {
+        "file": "whirlpool-b-1.png",
+        "sha256": "0eba7fefcc9033b1069e3893e234447db2a4918e9265203a942b398a1e813fc2",
+        "width": 96,
+        "height": 80
+      },
+      {
+        "file": "whirlpool-b-2.png",
+        "sha256": "083bb4b3f64bf06850b5df3689cc3c2d88cb4699b7f2b134b963744076ab3d71",
+        "width": 96,
+        "height": 80
+      },
+      {
+        "file": "whirlpool-b-3.png",
+        "sha256": "ca2ef6a12bd9fde50758ee6214d24e958f125bfe7817c61201ecec21c094ff8b",
+        "width": 96,
+        "height": 80
+      }
+    ]
+  },
+  "sea-bits-a": {
+    "id": "sea-bits-a",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "1f163f46-59a3-4760-8e02-c61b8029eccc",
+    "submittedAt": "2026-11-29T22:30:12.624Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: one small calm thing floating in calm sea water that is not drawn, seen from the front with the camera slightly above it, thin dark outline, simple shapes, flat colours with one shadow tone, low detail. Its lower part is under the water and not drawn: it is cut off by a flat waterline hugged by a thin band of white foam #f2fbfc two pixels high, the lowest thing in the image. Each image a different one of these: a single broken wooden plank #8a5a2c floating flat; a small wooden barrel #8a5a2c with iron bands floating on its side; a white seagull #f4f1ea with grey wings sitting on the water; a floating clump of olive-brown kelp #6a7a3a with a few round bladders. About half of the image wide and a third of it tall."
+        }
+      ],
+      "style_image": {
+        "source": "file art/masters/map-objects/inn-a-0.png sha256 0c1d4386c99ea64afa2c1e2d5a623215766597d81b0bbdc0a5394e24cba464cc",
+        "usage": "copy only the thick black outline, the pixel size, the chunky rounded shapes, the flat shading with one shadow tone and the slightly-from-above front viewing angle; not the subject, not the colours and not the layout"
+      },
+      "image_size": {
+        "width": 64,
+        "height": 64
+      },
+      "no_background": true,
+      "seed": 201104,
+      "style_options": {
+        "color_palette": false,
+        "outline": true,
+        "detail": true,
+        "shading": true
+      },
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Subject: one small calm thing floating in calm sea water that is not drawn, seen from the front with the camera slightly above it, thin dark outline, simple shapes, flat colours with one shadow tone, low detail. Its lower part is under the water and not drawn: it is cut off by a flat waterline hugged by a thin band of white foam #f2fbfc two pixels high, the lowest thing in the image. Each image a different one of these: a single broken wooden plank #8a5a2c floating flat; a small wooden barrel #8a5a2c with iron bands floating on its side; a white seagull #f4f1ea with grey wings sitting on the water; a floating clump of olive-brown kelp #6a7a3a with a few round bladders. About half of the image wide and a third of it tall. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, sea area, waves, ground plate, square tile, shadow, coins, gold, chest, person."
+    },
+    "at": "2026-11-29T22:31:34.721Z",
+    "usageUsd": 0.08237770708401998,
+    "candidates": [
+      {
+        "file": "sea-bits-a-0.png",
+        "sha256": "d3e467ff01e111fbbbe9f4f2f9675af97a51149d20f4549ea8af6a16df73ba7e",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "sea-bits-a-1.png",
+        "sha256": "032197831394a438359504281d7ccc4d1998014be1ebd4129e4cef88bcffa326",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "sea-bits-a-2.png",
+        "sha256": "c1b2a1685d6aaa4c43f5cc4545e5b99e78092806a53b630b52687c193c5808f7",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "sea-bits-a-3.png",
+        "sha256": "59ca32525d8b661a029455f58adc45dc31c256337a4a3111debd0255833739a2",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "sea-bits-a-4.png",
+        "sha256": "f5448e4a6627497951daf51fff95635570450b2fcd80202bf0e6c1e97dab49e1",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "sea-bits-a-5.png",
+        "sha256": "f0fc80e37e6ea6afdc99bf9501f513991ae297dde4c8cc3b91ecced4b7919551",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "sea-bits-a-6.png",
+        "sha256": "a3bfdd65c35e25ea940651c3f61efe72331619f62c71c08dd106cf88cc127081",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "sea-bits-a-7.png",
+        "sha256": "206ee9efb103943a0a7441eb70f7a26290d738527b6b255f2c18d9ddafb44381",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "sea-bits-a-8.png",
+        "sha256": "747522735b937b197d515e7b53ea51bc6a58dc7fa524e33890bba79a58507155",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "sea-bits-a-9.png",
+        "sha256": "eea1a33a78f68c05bad477f05602dfe5fa8dfef47b2414fc95bf48f7f7a1e1f9",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "sea-bits-a-10.png",
+        "sha256": "3a9028890ad169a5f83f23e9010a73f1d2ae62d690f23c94b3cb366e60cca199",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "sea-bits-a-11.png",
+        "sha256": "c71d0a19c20a5f45de0946801283ca534b94c64ba3b81fae70a9cc038375963d",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "sea-bits-a-12.png",
+        "sha256": "7cf8686baa10ef03782ebb58077adb7f1f5016fdfb8966cb0b142e809f8d32f3",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "sea-bits-a-13.png",
+        "sha256": "e6f630fb77247fa072fc122ac773ffbd3f86e9968959f1351f59a828622c8b5d",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "sea-bits-a-14.png",
+        "sha256": "bcf93c0493249a89ebe502a9dd8eeb4a5ab3d1f8097f4c4e8ad722cb505e9447",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "sea-bits-a-15.png",
+        "sha256": "3287ff53616505177a40f3b8fe4ab86da8c7d3d790903706163b92fcf1ea88bc",
+        "width": 64,
+        "height": 64
+      }
+    ]
   }
 }

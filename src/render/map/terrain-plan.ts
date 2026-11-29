@@ -43,10 +43,13 @@ import {
   featuredCells,
   reefEntry,
   sceneryEntry,
+  seaSceneryEntry,
   treeEntry,
 } from "./scene";
 import type { SceneEntry } from "./scene";
 import { mapScenery, shownDoodads } from "./scenery";
+import { placeSeaScenery } from "./sea-scenery";
+import type { SeaSceneryPlacement } from "./sea-scenery";
 import type { Scenery } from "./scenery";
 import { mergeSorted } from "./sorted";
 
@@ -75,6 +78,8 @@ export interface TerrainPlan {
   readonly reefs: ReefField;
   /** The larger non-blocking pieces of the open ground (scenery.ts). */
   readonly scenery: Scenery;
+  /** The small things afloat on open water (sea-scenery.ts, bead bzc.201). */
+  readonly seaScenery: readonly SeaSceneryPlacement[];
   /** Crown bands of trees and peaks together (canopy.ts). */
   readonly bands: readonly CanopyBand[];
   /** The scenery patches in draw order, painted with the ground. */
@@ -203,6 +208,7 @@ export function planTerrain(map: GameMap): TerrainPlan {
   // and hiding the small doodads under its clumps.
   const scenery = mapScenery(land, layout, featured, objects, doodads.doodads);
   const shown = shownDoodads(doodads.doodads, scenery);
+  const seaScenery = placeSeaScenery(land, layout, featured, reefs.cells);
   // Peaks share the crown bands with the trees, in one base order (trees
   // first on a tie), so what rises over an open cell covers only a unit's
   // feet.
@@ -213,6 +219,7 @@ export function planTerrain(map: GameMap): TerrainPlan {
     ...shown.map(doodadEntry),
     ...scenery.clumps.map(sceneryEntry),
     ...reefs.rocks.map(reefEntry),
+    ...seaScenery.map(seaSceneryEntry),
   ].sort(drawOrder);
   const flats = scenery.patches.map(sceneryEntry).sort(drawOrder);
   const foreground = bands.map(bandEntry).sort(drawOrder);
@@ -228,6 +235,7 @@ export function planTerrain(map: GameMap): TerrainPlan {
     doodads,
     reefs,
     scenery,
+    seaScenery,
     bands,
     flats,
     bodies,

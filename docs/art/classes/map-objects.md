@@ -136,11 +136,12 @@ pickup seat; their bob and ripple ring are code (NAVAL.md 5.6).
 | Pearl Bed | 2x2 sea | `pearl-bed-a#0` | 117 x 69 |
 | Siren Grotto | 2x2 sea | `siren-grotto-a#0` | 110 x 91 |
 | Sirens' Rock | 2x2 sea | `sirens-rock-a#0` | 106 x 106 |
-| Shipwreck small / medium / large | 2x2 sea | `shipwreck-a#0`, `#1`, `#2` | 89 x 71, 109 x 84, 121 x 104 |
+| Shipwreck small / medium / large | 2x2 sea | `shipwreck-b#1`, `#2`, `#3` (bead bzc.201; was `shipwreck-a`) | 119 x 90, 138 x 99, 142 x 99 |
 | Coral Grotto small / medium / large | 2x2 sea | `coral-grotto-a#0`, `#1`, `#3` | 79 x 58, 104 x 80, 121 x 108 |
 | Kraken's Deep | 3x2 sea | `krakens-deep-a#0` | 146 x 108 |
-| Buoy, Mermaid Rock, Shrine of the Tides, Whirlpool | 1x1 sea | `tiny-a#0`, `#4`, `#10`, `#15` (one call, four subjects) | 44 x 60, 62 x 55, 52 x 60, 60 x 50 |
-| Lighthouse (on its islet) | 1x1 sea | `lighthouse-a#0` (64 x 96 canvas) | 55 x 80 |
+| Buoy, Mermaid Rock, Shrine of the Tides | 1x1 sea | `tiny-a#0`, `#4`, `#10` (one call, four subjects) | 44 x 60, 62 x 55, 52 x 60 |
+| Whirlpool | 1x1 sea | `whirlpool-b#0` (96 x 80 canvas, bead bzc.201; was `tiny-a#15`) | 95 x 64 |
+| Lighthouse (on its islet) | 1x1 sea | `lighthouse-b#2` (96 x 128 canvas, bead bzc.201; was `lighthouse-a#0`) | 69 x 103 |
 | Fishing Village | 2x2 coastal | `fishing-village-a#0` | 117 x 93 |
 | Pirate Cove | 2x2 coastal | `pirate-cove-a#3` | 112 x 100 |
 | Shipwright | 3x2 coastal | `shipwright-a#0` | 164 x 105 |
@@ -177,6 +178,39 @@ player's ship flies the [owner flag](#owner-flags) from it, anchored at
 exactly on the mast's columns down to the yard, so it is the top of the
 mast). An unowned boat flies none. A hero aboard has no pennant of its own
 over the ship. The pirate keeps its black sail and skull pennant.
+
+### On the water: nothing floats above or stands on it (bead bzc.201)
+
+The user: flotsam "shouldn't have a drop shadow cause than it looks like it
+levitates above water"; the siren grotto and the lighthouse lack "the white
+foamy line around the other rocks have"; a jellyfish must not appear to
+stand on the surface. Rule: every sprite on the sea either sits **in** the
+water or stands on a rock or islet with a white foam line round it. Nothing
+on the water casts a ground shadow. Done in code
+(`src/render/map/sea-look.ts` picks, `sea-paint.ts` paints a cached copy at
+the art's own pixel size, never scaled), so no creature needs new art:
+
+- **own**: the art carries its foam band (Buoy, Mermaid Rock, Pearl Bed,
+  Sirens' Rock, Whirlpool): drawn as it is, without the shadow.
+- **collar**: a frayed foam ellipse under the base, frayed foam over the
+  base's lowest pixels and a broken ripple ring, as the reef rocks
+  (Siren Grotto, Lighthouse, Shrine of the Tides, Coral Grotto, Kraken's
+  Deep).
+- **sink**: cut at a gently waving waterline; under it the sprite fades out
+  over 9 rows tinted by the water; foam across it at the line, a foam ring
+  and a broken ripple ring round it (back halves behind it, front halves
+  over it). The four sea pickups and the Shipwreck (a whole hull in the art,
+  sunk to its deck); every creature on a sea cell but the next two.
+- **perch**: the Siren, Giant Crab and Hermit Crab sit on a flat-topped reef
+  rock (`reef-cluster-3` or `-11`) in its foam collar.
+- The Corsair is drawn as the pirate ship (NAVAL.md 10.1). Battle sprites
+  are unchanged; a bank's or site's own crew stays undrawn.
+
+Bigger art (the user: lighthouse and shipwreck "way too tiny", whirlpool
+"too tiny"): `lighthouse-b` 96 x 128, `shipwreck-b` 160 x 120 (four sizes in
+one call), `whirlpool-b` 96 x 80, same recipe as before. Verdicts are in
+`art/sets/sea-objects/verdicts.json`; review sheet
+`.orchestration/review/bzc.201/art/big-takes.png` (local).
 
 ### Artifacts on the map and the Mystery Bag (bead bzc.105)
 

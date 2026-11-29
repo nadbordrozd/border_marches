@@ -31,6 +31,7 @@ import { OWNER_FLAG } from "../../assets/owner-flag";
 import { PEAK_ASSETS } from "../../assets/peaks";
 import { REEF_ASSETS } from "../../assets/reefs";
 import { SCENERY_ASSETS } from "../../assets/scenery";
+import { SEA_SCENERY_IMAGES } from "../../assets/sea-scenery";
 import { TREE_ASSETS } from "../../assets/trees";
 import { GROUND_CALM, calmTexture } from "./ground";
 import type { EdgeMask, GroundCalm, GroundSources, PixelImage } from "./ground";
@@ -103,6 +104,8 @@ export function mapAssetList(): ImageAsset[] {
     ...TOWN_3X2_ASSETS,
     ...DOODAD_ASSETS,
     ...SCENERY_ASSETS,
+    // Sea scenery (bzc.201): small things afloat on open water.
+    ...SEA_SCENERY_IMAGES,
     ...DECORATION_ASSETS,
     ...TREE_ASSETS,
     ...PEAK_ASSETS,

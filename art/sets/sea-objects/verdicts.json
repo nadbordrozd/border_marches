@@ -533,5 +533,145 @@
     "verdict": "REJECTED",
     "notes": "another bottle; seaweed sprigs or rope wraps add clutter beside #29",
     "at": "2026-11-27T12:20:01.519Z"
+  },
+  "lighthouse-b#2": {
+    "verdict": "ACCEPTED",
+    "notes": "bigger lighthouse (69x103 vs 55x80) with its own foam line at the islet's waterline; clean stripes",
+    "at": "2026-11-29T22:32:49.952Z"
+  },
+  "lighthouse-b#0": {
+    "verdict": "REJECTED",
+    "notes": "good but no foam band at the waterline; #2 has it",
+    "at": "2026-11-29T22:32:50.000Z"
+  },
+  "lighthouse-b#1": {
+    "verdict": "REJECTED",
+    "notes": "spiral stripes read twisted; no foam band",
+    "at": "2026-11-29T22:32:50.049Z"
+  },
+  "lighthouse-b#3": {
+    "verdict": "REJECTED",
+    "notes": "squat boxy tower, no foam band",
+    "at": "2026-11-29T22:32:50.098Z"
+  },
+  "shipwreck-b#0": {
+    "verdict": "REJECTED",
+    "notes": "98 px wide: no bigger than the old small wreck",
+    "at": "2026-11-29T22:32:50.146Z"
+  },
+  "shipwreck-b#1": {
+    "verdict": "ACCEPTED",
+    "notes": "small wreck at 119 px (old 89): two torn sails, chest on deck; hull cut at the waterline in code",
+    "at": "2026-11-29T22:32:50.198Z"
+  },
+  "shipwreck-b#2": {
+    "verdict": "ACCEPTED",
+    "notes": "medium wreck at 138 px (old 109): three masts, clear silhouette",
+    "at": "2026-11-29T22:32:50.251Z"
+  },
+  "shipwreck-b#3": {
+    "verdict": "ACCEPTED",
+    "notes": "large wreck at 142 px (old 121): darker, grander three-master with rigging",
+    "at": "2026-11-29T22:32:50.307Z"
+  },
+  "whirlpool-b#0": {
+    "verdict": "ACCEPTED",
+    "notes": "whirlpool 95x64 (old 60x50): dark spiral, wet rocks and its own white foam rim",
+    "at": "2026-11-29T22:32:50.364Z"
+  },
+  "whirlpool-b#1": {
+    "verdict": "REJECTED",
+    "notes": "no foam rim, the spiral fills the oval flat",
+    "at": "2026-11-29T22:32:50.416Z"
+  },
+  "whirlpool-b#2": {
+    "verdict": "REJECTED",
+    "notes": "foam rim too heavy, reads as a snow ring",
+    "at": "2026-11-29T22:32:50.468Z"
+  },
+  "whirlpool-b#3": {
+    "verdict": "REJECTED",
+    "notes": "busy rock ring, thin foam; #0 reads better",
+    "at": "2026-11-29T22:32:50.522Z"
+  },
+  "sea-bits-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "sea scenery: two mossy planks afloat",
+    "at": "2026-11-29T22:32:50.572Z"
+  },
+  "sea-bits-a#1": {
+    "verdict": "REJECTED",
+    "notes": "flat boards read as a raft or a pickup",
+    "at": "2026-11-29T22:32:50.623Z"
+  },
+  "sea-bits-a#2": {
+    "verdict": "ACCEPTED",
+    "notes": "sea scenery: one plank with nail holes",
+    "at": "2026-11-29T22:32:50.673Z"
+  },
+  "sea-bits-a#3": {
+    "verdict": "REJECTED",
+    "notes": "bundle of sticks reads as the flotsam pickup",
+    "at": "2026-11-29T22:32:50.725Z"
+  },
+  "sea-bits-a#4": {
+    "verdict": "REJECTED",
+    "notes": "bright clean barrel reads as loot; #5 is calmer",
+    "at": "2026-11-29T22:32:50.775Z"
+  },
+  "sea-bits-a#5": {
+    "verdict": "ACCEPTED",
+    "notes": "sea scenery: mossy barrel on its side",
+    "at": "2026-11-29T22:32:50.826Z"
+  },
+  "sea-bits-a#6": {
+    "verdict": "REJECTED",
+    "notes": "near duplicate of #4",
+    "at": "2026-11-29T22:32:50.876Z"
+  },
+  "sea-bits-a#7": {
+    "verdict": "ACCEPTED",
+    "notes": "sea scenery: barrel half sunk with its own foam line",
+    "at": "2026-11-29T22:32:50.927Z"
+  },
+  "sea-bits-a#8": {
+    "verdict": "ACCEPTED",
+    "notes": "sea scenery: gull sitting on the water, foam line at its waterline",
+    "at": "2026-11-29T22:32:50.978Z"
+  },
+  "sea-bits-a#9": {
+    "verdict": "ACCEPTED",
+    "notes": "sea scenery: gull facing left, foam line",
+    "at": "2026-11-29T22:32:51.027Z"
+  },
+  "sea-bits-a#10": {
+    "verdict": "REJECTED",
+    "notes": "gull asleep reads as a lump at map size",
+    "at": "2026-11-29T22:32:51.077Z"
+  },
+  "sea-bits-a#11": {
+    "verdict": "REJECTED",
+    "notes": "spiky crest, odd chick-like look",
+    "at": "2026-11-29T22:32:51.127Z"
+  },
+  "sea-bits-a#12": {
+    "verdict": "ACCEPTED",
+    "notes": "sea scenery: kelp clump with bladders",
+    "at": "2026-11-29T22:32:51.180Z"
+  },
+  "sea-bits-a#13": {
+    "verdict": "REJECTED",
+    "notes": "single kelp frond, thin and branchy like a land plant",
+    "at": "2026-11-29T22:32:51.230Z"
+  },
+  "sea-bits-a#14": {
+    "verdict": "REJECTED",
+    "notes": "upright bush, reads as a land shrub",
+    "at": "2026-11-29T22:32:51.280Z"
+  },
+  "sea-bits-a#15": {
+    "verdict": "ACCEPTED",
+    "notes": "sea scenery: floating tangle of kelp",
+    "at": "2026-11-29T22:32:51.330Z"
   }
 }

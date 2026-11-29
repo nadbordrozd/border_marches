@@ -33,6 +33,7 @@ import { buildNamedMap } from "../../core/map/named";
 import { playableFactions } from "../../data/factions";
 import { loadMapAssets } from "./assets";
 import { artifactShowcase } from "./artifact-showcase";
+import { seaShowcase } from "./sea-showcase";
 import { decorationShowcase } from "./decoration-showcase";
 import { DEFAULT_ZOOM, createMapView } from "./map-view";
 import type { MapView, PathStep } from "./map-view";
@@ -292,13 +293,15 @@ export async function startMapDebug(
           ? rangesMap()
           : which === "artifacts"
             ? artifactShowcase()
-            : generateMap(seed, {
-                size: MAP_SIZES.find((s) => s === size) ?? "M",
-                ...(players === 2 || players === 3 || players === 4
-                  ? { players }
-                  : {}),
-                ...(water !== undefined ? { water } : {}),
-              });
+            : which === "sea"
+              ? seaShowcase()
+              : generateMap(seed, {
+                  size: MAP_SIZES.find((s) => s === size) ?? "M",
+                  ...(players === 2 || players === 3 || players === 4
+                    ? { players }
+                    : {}),
+                  ...(water !== undefined ? { water } : {}),
+                });
   const source =
     named !== null
       ? `named ${named}`
@@ -308,7 +311,9 @@ export async function startMapDebug(
           ? "ranges test map"
           : which === "artifacts"
             ? "artifacts showcase"
-            : `seed ${seed}${route.seed === null ? " (default)" : ""}`;
+            : which === "sea"
+              ? "sea showcase"
+              : `seed ${seed}${route.seed === null ? " (default)" : ""}`;
   // A generated map's start towns are drawn in the faction a new game
   // would seat there (the playable factions in seat order, as in setup); a
   // named map already carries its recommended factions.
