@@ -260,6 +260,7 @@ export function decorateMap(map: GameMap, options: DecorateOptions = {}): void {
   const groundOk = (i: number): boolean =>
     walk(i) &&
     cell(i)?.road !== true &&
+    cell(i)?.stream !== true &&
     at(nearEntrance, i) >= DECORATE.entranceGap &&
     at(nearTown, i) >= DECORATE.townGap &&
     at(nearCorridor, i) >= 2 &&
@@ -338,6 +339,7 @@ export function decorateMap(map: GameMap, options: DecorateOptions = {}): void {
   const edgePass = (kind: "forest" | "mountain"): void => {
     const edgeOk = (i: number): boolean =>
       wall(i, kind) &&
+      cell(i)?.stream !== true &&
       i + W < n &&
       walk(i + W) &&
       at(nearEntrance, i) >= DECORATE.entranceGap &&
@@ -371,6 +373,7 @@ export function decorateMap(map: GameMap, options: DecorateOptions = {}): void {
   const smallOk = (i: number): boolean =>
     walk(i) &&
     cell(i)?.road !== true &&
+    cell(i)?.stream !== true &&
     at(nearLoot, i) >= DECORATE.lootGap &&
     at(nearTown, i) >= DECORATE.townYard &&
     corridor[i] === 0;

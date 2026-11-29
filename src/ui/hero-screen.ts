@@ -77,6 +77,7 @@ import { findFeat } from "../data/feats.ts";
 import {
   NATIVE_MOVE_COST,
   ROAD_MOVE_COST,
+  STREAM_WADE_COST,
   TERRAIN_MOVE_COST,
 } from "../data/movement.ts";
 import { MAX_SKILLS, findSkill } from "../data/skills.ts";
@@ -626,7 +627,7 @@ function stepCosts(): string {
   const parts = [...by.entries()]
     .sort((a, b) => a[0] - b[0])
     .map(([cost, names]) => `${cost} on ${names.join(" and ")}`);
-  return `A step costs ${ROAD_MOVE_COST} on a road, ${parts.join(", ")}; a diagonal step 1.4 times as much.`;
+  return `A step costs ${ROAD_MOVE_COST} on a road, ${parts.join(", ")}; wading a stream ${STREAM_WADE_COST} more (none over a bridge); a diagonal step 1.4 times as much.`;
 }
 
 /** Sources of a summed hero effect (morale, luck, sight) as card lines. */

@@ -56,6 +56,22 @@ export interface MapCell {
    * movement like a forest. Only on open land; absent means false.
    */
   prop?: boolean;
+  /**
+   * A stream runs over this land cell (bead bzc.182, one of
+   * {@link GameMap.streams}): passable, at the cost of wading it, or by a
+   * bridge where a road crosses. Absent means false.
+   */
+  stream?: boolean;
+}
+
+/**
+ * A stream (bead bzc.182): a winding line of land cells from its spring to
+ * its mouth, each orthogonally next to the one before (so no diagonal step
+ * slips across it). It rises at a mountain or a lake and ends beside water,
+ * at the map's edge or in another stream (whose cell it then ends on).
+ */
+export interface MapStream {
+  cells: Array<[number, number]>;
 }
 
 /**
@@ -219,6 +235,8 @@ export interface GameMap {
   naval?: boolean;
   /** Currents (bead bzc.173), on naval maps only; absent: none. */
   currents?: SeaCurrent[];
+  /** Streams (bead bzc.182); absent: none (older maps). */
+  streams?: MapStream[];
 }
 
 /** A cell with default values: `{ terrain, obstacle: "none", road: false }`. */
@@ -446,6 +464,7 @@ export function validateMap(map: GameMap): string[] {
     }
   }
   problems.push(...currentProblems(map, taken));
+  problems.push(...streamProblems(map));
   problems.push(...decorationProblems(map, taken));
   return problems;
 }
@@ -488,6 +507,46 @@ function currentProblems(
       )
         problems.push(`${at}: (${x},${y}) does not follow (${prev.join(",")})`);
     });
+  });
+  return problems;
+}
+
+/**
+ * Streams: land cells without mountains or props, each orthogonally next to
+ * the one before, and exactly the cells marked `stream`.
+ */
+function streamProblems(map: GameMap): string[] {
+  const problems: string[] = [];
+  const wet = new Set<number>();
+  (map.streams ?? []).forEach((stream, k) => {
+    const at = `stream ${k}`;
+    if (stream.cells.length < 2) problems.push(`${at}: under two cells`);
+    stream.cells.forEach(([x, y], n) => {
+      const cell = cellAt(map, x, y);
+      if (cell === undefined) {
+        problems.push(`${at}: (${x},${y}) off the map`);
+        return;
+      }
+      wet.add(cellIndex(map, x, y));
+      if (
+        cell.terrain === "water" ||
+        cell.obstacle === "mountain" ||
+        cell.prop === true
+      )
+        problems.push(`${at}: (${x},${y}) is not open land or wood`);
+      const prev = stream.cells[n - 1];
+      if (
+        prev !== undefined &&
+        Math.abs(prev[0] - x) + Math.abs(prev[1] - y) !== 1
+      )
+        problems.push(`${at}: (${x},${y}) does not follow (${prev.join(",")})`);
+    });
+  });
+  map.cells.forEach((cell, i) => {
+    if ((cell.stream === true) !== wet.has(i)) {
+      const at = `cell (${i % map.width},${Math.floor(i / map.width)})`;
+      problems.push(`${at}: stream flag does not match the streams`);
+    }
   });
   return problems;
 }

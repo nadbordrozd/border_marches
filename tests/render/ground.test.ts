@@ -3,6 +3,7 @@ import {
   BIT_N,
   BIT_NE,
   BIT_W,
+  COAST,
   GROUND_CALM,
   buildGroundLayout,
   calmTexture,
@@ -26,6 +27,7 @@ import {
 } from "../../src/render/map/ground-review.ts";
 import type { GroundReview } from "../../src/render/map/ground-review.ts";
 import { paintFog } from "../../src/render/map/fog.ts";
+import { BANK } from "../../src/render/map/stream.ts";
 import { createMap } from "../../src/core/map/types.ts";
 import type { MapObject } from "../../src/core/map/types.ts";
 import type { GroundTerrain } from "../../src/assets/manifest.ts";
@@ -142,7 +144,7 @@ describe("paintGround", () => {
       );
   });
 
-  it("rounds a lone water cell into a pond with a sand rim", () => {
+  it("rounds a lone water cell into a pond with its ground's bank", () => {
     const map = createMap(3, 3, 1, "grass");
     map.cells[4]!.terrain = "water";
     const out = new Uint8ClampedArray(240 * 240 * 4);
@@ -150,11 +152,24 @@ describe("paintGround", () => {
     // The centre is water; the cell's corner is not (convex water corner).
     expect(pixel(out, 240, 120, 120)).toEqual([140, 210, 220]);
     expect(pixel(out, 240, 81, 81)).not.toEqual([140, 210, 220]);
-    // Sand somewhere on the straight shore line.
-    let sand = false;
-    for (let x = 40; x < 120; x += 1)
-      if (pixel(out, 240, x, 120)[0] === 228) sand = true;
-    expect(sand).toBe(true);
+    // A lake (bead bzc.182) is banked in its ground's own earth, not sand.
+    const row = Array.from({ length: 80 }, (_, x) =>
+      pixel(out, 240, 40 + x, 120).join(),
+    );
+    expect(row).toContain(BANK.grass.wet.join());
+    expect(row).not.toContain(COAST.wet.join());
+  });
+
+  it("keeps the sandy beach of water as big as a sea", () => {
+    // Sixty cells of water: no lake.
+    const map = createMap(10, 10, 1, "grass");
+    for (let i = 0; i < 60; i += 1) map.cells[i]!.terrain = "water";
+    const out = new Uint8ClampedArray(800 * 800 * 4);
+    paintGround(buildGroundLayout(map), SOURCES, 0, 0, 800, 800, out);
+    const column = Array.from({ length: 80 }, (_, y) =>
+      pixel(out, 800, 400, 440 + y).join(),
+    );
+    expect(column).toContain(COAST.wet.join());
   });
 });
 

@@ -249,7 +249,15 @@ describe("map composition (bzc.96)", { timeout: HEAVY_TIMEOUT }, () => {
       let oldMasses = 0;
       let oldSmall = 0;
       for (const seed of SEEDS[size]) {
-        const now = mapComposition(gen(seed, size).map);
+        // Without the lakes and streams of bead bzc.182: a lake takes the
+        // place of woods afterwards, which splits a mass into its shores
+        // (tests/core/map/waters.test.ts).
+        const now = mapComposition(
+          generateMapWithInfo(seed, {
+            size,
+            config: { ...NO_CANDY, waters: { enabled: false } },
+          }).map,
+        );
         const old = mapComposition(
           generateMapWithInfo(seed, {
             size,

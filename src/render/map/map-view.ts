@@ -49,7 +49,7 @@ import { toneScenery } from "./scenery-paint";
 import { paintFog } from "./fog";
 import { FxField, drawFx } from "../fx/field.ts";
 import type { FxClock } from "../fx/field.ts";
-import { openWaterAt, paintGround } from "./ground";
+import { GROUND_RANK, openWaterAt, paintGround } from "./ground";
 import type { GroundLayout } from "./ground";
 import { groundReview } from "./ground-review";
 import {
@@ -81,6 +81,8 @@ import {
   markStrokes,
 } from "./current-art";
 import type { CurrentCell } from "./current-art";
+import { FLOW, flowLit, flowSlots } from "./stream";
+import type { FlowSlot } from "./stream";
 import { hashUnit } from "./hash";
 import { doodadArt } from "./doodad-art";
 import { doodadSpecs } from "./doodads";
@@ -341,6 +343,8 @@ interface ChunkAnim {
   readonly sparkles: readonly SparkleSlot[];
   /** Bog bubble slots on bare swamp (bead bzc.126). */
   readonly bubbles: readonly SparkleSlot[];
+  /** Moving light on bare stream water (bead bzc.182). */
+  readonly flows: readonly FlowSlot[];
 }
 
 const NO_ANIM: ChunkAnim = {
@@ -348,6 +352,7 @@ const NO_ANIM: ChunkAnim = {
   magma: [],
   sparkles: [],
   bubbles: [],
+  flows: [],
 };
 
 interface GroundChunk extends Chunk {
@@ -1044,8 +1049,8 @@ export function createMapView(
   };
 
   /**
-   * Whether a chunk can hold animated ground: water, or volcanic ground
-   * (or a cell next to it, whose cracks spill over) in or round it.
+   * Whether a chunk can hold animated ground: water, a stream, or volcanic
+   * ground (or a cell next to it, whose cracks spill over) in or round it.
    */
   const chunkMoves = (cx: number, cy: number): boolean => {
     if (map === null) return false;
@@ -1055,8 +1060,10 @@ export function createMapView(
     const yb = Math.min(map.height - 1, (cy + 1) * CHUNK_CELLS);
     for (let y = ya; y <= yb; y += 1)
       for (let x = xa; x <= xb; x += 1) {
-        const t = map.cells[y * map.width + x]?.terrain;
-        if (t === "water" || t === "volcanic") return true;
+        const cell = map.cells[y * map.width + x];
+        const t = cell?.terrain;
+        if (t === "water" || t === "volcanic" || cell?.stream === true)
+          return true;
       }
     return false;
   };
@@ -1092,6 +1099,9 @@ export function createMapView(
     for (let cy = Math.floor(y0 / CELL); cy <= cy1; cy += 1)
       for (let cx = Math.floor(x0 / CELL); cx <= cx1; cx += 1) {
         if (map.cells[cy * map.width + cx]?.terrain !== "water") continue;
+        // A frozen lake lies still under its ice (bead bzc.182).
+        const lake = lay.bank[cy * map.width + cx] ?? 0;
+        if (lake > 0 && GROUND_RANK[lake - 1] === "snow") continue;
         for (const slot of cellGlintSlots(cx, cy)) {
           // The line and the twinkle's pixels above and below its middle.
           const mid = slot.x + (slot.len >> 1);
@@ -1182,7 +1192,18 @@ export function createMapView(
       ctx.putImageData(image, 0, 0);
       return surface;
     });
-    return { glints, magma, sparkles, bubbles };
+    // Light running down the streams (bead bzc.182), only where nothing
+    // is drawn over the water.
+    const flows = flowSlots(lay.streamLines).filter(
+      (s) =>
+        s.x >= x0 &&
+        s.y >= y0 &&
+        s.x + 1 < x0 + w &&
+        s.y + 1 < y0 + h &&
+        bare(s.x, s.y) &&
+        bare(s.x + 1, s.y + 1),
+    );
+    return { glints, magma, sparkles, bubbles, flows };
   };
 
   const buildChunk = (cx: number, cy: number): GroundChunk => {
@@ -1632,6 +1653,16 @@ export function createMapView(
     ctx.fill(dim);
     ctx.fillStyle = MOTION.glint.bright;
     ctx.fill(bright);
+    // The streams' light, running downstream (bead bzc.182).
+    const flowing = new Path2D();
+    for (const { anim } of anims)
+      for (const s of anim.flows) {
+        if (s.x > vx1 || s.x + 2 < vx0 || s.y > vy1 || s.y + 2 < vy0) continue;
+        any = true;
+        if (flowLit(s, t)) flowing.rect(s.x, s.y, 2, 2);
+      }
+    ctx.fillStyle = FLOW.colour;
+    ctx.fill(flowing);
     // Sugar sparkles on the frosting: a pixel, then a small cross.
     const sugarDim = new Path2D();
     const sugarBright = new Path2D();

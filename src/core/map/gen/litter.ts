@@ -203,6 +203,8 @@ export function furnishMap(
   const corridor = new Set(corridors);
   for (let i = 0; i < n; i++) {
     if (ground[i] !== 1 || map.cells[i]?.road === true) banned[i] = 1;
+    // Nothing loose lies in a stream (bead bzc.182).
+    if (map.cells[i]?.stream === true) banned[i] = 1;
     // A naval map's shore keeps its landings and docks.
     if (naval && around(i).some((j) => map.cells[j]?.terrain === "water")) {
       banned[i] = 1;

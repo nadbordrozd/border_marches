@@ -37,10 +37,16 @@
  * ground (`groundEdgeAt`, the baked `EdgeMask`); a two-scale colour drift
  * in dithered palettes runs over every ground (`DRIFT`); and buildings stand
  * in trodden patches (`groundPatches`).
+ *
+ * Bead bzc.182: a lake (water too small to be a sea) has a calm shore of its
+ * ground's own bank instead of the sea's sand and surf, ice and floes on
+ * snow (core/map/lakes.ts); streams and their bridges (stream.ts) are
+ * painted over the ground.
  */
 import { CELL_PX } from "../../assets/manifest";
+import { lakeShores } from "../../core/map/lakes";
 import type { GroundTerrain } from "../../assets/manifest";
-import { objectBounds } from "../../core/map/types";
+import { TERRAINS, objectBounds } from "../../core/map/types";
 import type { GameMap, MapObject } from "../../core/map/types";
 import { buildCanopyField, canopyTint } from "./canopy";
 import type { CanopyField } from "./canopy";
@@ -56,6 +62,19 @@ import {
   roadSegments,
 } from "./road";
 import type { RoadSegment } from "./road";
+import {
+  BANK,
+  BRIDGE_COLOURS,
+  STREAM_LOOK,
+  STREAM_REACH,
+  bridgeAt,
+  pebbleAt,
+  streamBridges,
+  streamDistance,
+  streamLines,
+  streamSegments,
+} from "./stream";
+import type { Bridge, StreamPoint, StreamSegment } from "./stream";
 import type { GlowOverlay } from "./terrain-motion";
 
 const CELL = CELL_PX;
@@ -849,6 +868,13 @@ export interface GroundLayout {
   readonly forest: Uint8Array;
   /** Road segments that may reach each cell. */
   readonly roads: readonly (readonly RoadSegment[])[];
+  /** The streams' lines, and the pieces that may reach each cell. */
+  readonly streamLines: readonly (readonly StreamPoint[])[];
+  readonly streams: readonly (readonly StreamSegment[])[];
+  /** The bridge on a cell, where a road crosses a stream. */
+  readonly bridges: ReadonlyMap<number, Bridge>;
+  /** 0, or 1 + the GROUND_RANK of a lake's shore (on and round it). */
+  readonly bank: Uint8Array;
   /** Distinct land ranks in each cell's 3 x 3 neighbourhood, ascending. */
   readonly ranks: readonly (readonly number[])[];
   /** Per rank r: 1 on a land cell of rank r or higher (the spill fields). */
@@ -950,6 +976,29 @@ export function buildGroundLayout(
         if (j >= 0) roads[j]?.push(seg);
       }
   }
+  const lines = streamLines(map);
+  const streams: StreamSegment[][] = Array.from({ length: n }, () => []);
+  for (const seg of streamSegments(lines)) {
+    const reach = STREAM_REACH + 1;
+    const xa = Math.min(seg.ax, seg.ax + seg.cx) - reach;
+    const xb = Math.max(seg.ax, seg.ax + seg.cx) + reach;
+    const ya = Math.min(seg.ay, seg.ay + seg.cy) - reach;
+    const yb = Math.max(seg.ay, seg.ay + seg.cy) + reach;
+    for (let cy = Math.floor(ya / CELL); cy <= Math.floor(yb / CELL); cy += 1)
+      for (
+        let cx = Math.floor(xa / CELL);
+        cx <= Math.floor(xb / CELL);
+        cx += 1
+      ) {
+        const j = at(cx, cy);
+        if (j >= 0) streams[j]?.push(seg);
+      }
+  }
+  const bridges = new Map<number, Bridge>();
+  for (const b of streamBridges(map)) {
+    const j = at(Math.floor(b.x / CELL), Math.floor(b.y / CELL));
+    if (j >= 0) bridges.set(j, b);
+  }
   const patches = groundPatches(objects);
   const patchCells: number[][] = Array.from({ length: n }, () => []);
   patches.forEach((p, k) => {
@@ -972,6 +1021,15 @@ export function buildGroundLayout(
     depth,
     forest,
     roads,
+    streamLines: lines,
+    streams,
+    bridges,
+    // A lake's shore by the ground round it (core/map/lakes.ts).
+    bank: lakeShores(map).map((k) => {
+      const terrain = TERRAINS[k - 1];
+      if (terrain === undefined || terrain === "water") return 0;
+      return 1 + GROUND_RANK.indexOf(terrain);
+    }),
     ranks,
     atLeast,
     land,
@@ -982,6 +1040,50 @@ export function buildGroundLayout(
 }
 
 const modulo = (value: number, by: number): number => ((value % by) + by) % by;
+
+/** The frozen look of a lake on snow (bead bzc.182). */
+const FROZEN = {
+  /** Width of the shore ice, px, before its ragged edge. */
+  rim: 13,
+  ice: [206, 230, 246],
+  crack: [150, 190, 224],
+  edge: [236, 248, 255],
+  /** The dark cold water: the tile's channels times these. */
+  water: [0.72, 0.8, 0.9],
+  /** Floes: a grid of this size, this share of it holding one. */
+  floe: 30,
+  floes: 0.34,
+} as const;
+
+/**
+ * The ice of a frozen lake at a water pixel `shore` px from its land: 0
+ * open water, 1 ice, 2 the ice's bright edge, 3 a crack or shaded rim. Thin
+ * broken ice at the shore and drifting floes, dark water between: it never
+ * reads as a floor to walk on.
+ */
+export function iceAt(shore: number, wx: number, wy: number): 0 | 1 | 2 | 3 {
+  const reach =
+    FROZEN.rim +
+    4 * Math.sin(TURN * (6 * wx + 5 * wy) + 0.4) +
+    2.5 * Math.sin(TURN * (17 * wy - 13 * wx) + 2.7);
+  if (shore < reach) {
+    if (reach - shore < 2) return 2;
+    return Math.abs(Math.sin(TURN * (11 * wx - 23 * wy) + 1.4)) < 0.07 ? 3 : 1;
+  }
+  const size = FROZEN.floe;
+  const gx = Math.floor(wx / size);
+  const gy = Math.floor(wy / size);
+  const h = hash4(gx, gy, 0xf10e, 0x17);
+  if ((h % 1000) / 1000 >= FROZEN.floes) return 0;
+  const r = 5 + ((h >>> 10) % 7);
+  const ox = r + ((h >>> 14) % Math.max(1, size - 2 * r));
+  const oy = r + ((h >>> 20) % Math.max(1, size - 2 * r));
+  const dx = wx - gx * size - ox;
+  const dy = (wy - gy * size - oy) * 1.5;
+  const d = Math.hypot(dx, dy) + 1.6 * Math.sin(dx * 0.7 + dy * 0.45);
+  if (d > r) return 0;
+  return dy > 0 && d > r - 2.5 ? 3 : d > r - 1.5 ? 2 : 1;
+}
 
 /**
  * Paints the ground of world rectangle (x0, y0, w, h) (master pixels) into
@@ -1063,7 +1165,14 @@ export function paintGround(
       const wooded = layout.canopy?.near[i] === 1;
       const ranks = layout.ranks[i] ?? [];
       const links = layout.roads[i] ?? [];
-      patchList = review.patches ? (layout.patchCells[i] ?? []) : [];
+      const flowing = layout.streams[i] ?? [];
+      const bridge = layout.bridges.get(i);
+      const lake = layout.bank[i] ?? 0;
+      const shoreOf =
+        lake > 0 ? BANK[GROUND_RANK[lake - 1] ?? "grass"] : undefined;
+      const frozen = lake > 0 && GROUND_RANK[lake - 1] === "snow";
+      const patchList0 = layout.patchCells[i] ?? [];
+      patchList = review.patches ? patchList0 : [];
       // Not with the old spill borders of the review (G0, G5).
       const scorching =
         !review.spill && ranks.length > 1 && ranks.includes(VOLCANIC_RANK);
@@ -1130,12 +1239,33 @@ export function paintGround(
                     (deepTile.data[t + c] ?? 0) * share;
               }
             }
+            if (frozen) {
+              tint(o, FROZEN.water);
+              const ice = iceAt(shore, wx, wy);
+              if (ice === 1) put(o, FROZEN.ice);
+              else if (ice === 2) put(o, FROZEN.edge);
+              else if (ice === 3) put(o, FROZEN.crack);
+            }
             if (coastBits !== 0) {
               const k = coastAt(false, shore, wx + 0.5, wy + 0.5);
-              if (k === "wet") put(o, COAST.wet);
+              // A lake laps quietly: no foam, its bank's own mud.
+              if (shoreOf !== undefined) {
+                if (k === "wet") put(o, shoreOf.wet);
+                else if (k === "surf" && !frozen)
+                  blend(o, COAST.surf, COAST.surfAlpha / 2);
+              } else if (k === "wet") put(o, COAST.wet);
               else if (k === "surf") blend(o, COAST.surf, COAST.surfAlpha);
               else if (k === "foam") blend(o, COAST.foam, COAST.foamAlpha);
             }
+            // A stream's mouth breaks the shore and runs into the water.
+            if (
+              flowing.length > 0 &&
+              coastBits !== 0 &&
+              shallowTile !== undefined &&
+              !frozen &&
+              streamDistance(flowing, wx, wy) < 0
+            )
+              sample(o, shallowTile, lx, ly);
           } else {
             // The ground here: the cell's own, or where grounds meet (or a
             // water cell's corner the shore takes) the mask cut.
@@ -1219,9 +1349,38 @@ export function paintGround(
             if (coastBits !== 0) {
               const k = coastAt(true, shore, wx + 0.5, wy + 0.5);
               if (k !== "none" && hot !== undefined) hot[o >> 2] = 0;
-              if (k === "sand") put(o, COAST.sand);
+              if (shoreOf !== undefined) {
+                if (k === "sand") put(o, shoreOf.dry);
+                else if (k === "wet") put(o, shoreOf.wet);
+                else if (k === "lip") {
+                  put(o, shoreOf.dry);
+                  blend(o, shoreOf.wet, 0.6);
+                }
+              } else if (k === "sand") put(o, COAST.sand);
               else if (k === "wet") put(o, COAST.wet);
               else if (k === "lip") put(o, COAST.lip);
+            }
+            if (flowing.length > 0) {
+              const d = streamDistance(flowing, wx, wy);
+              if (d < 0) {
+                // Bright shallow water, pebbles showing through, a darker
+                // rim.
+                const tile = sources.water.shallow[0];
+                if (tile !== undefined) sample(o, tile, wx, wy);
+                blend(o, STREAM_LOOK.shallow, STREAM_LOOK.shallowMix);
+                if (d > -STREAM_LOOK.rimWidth) blend(o, STREAM_LOOK.rim, 0.75);
+                else {
+                  const p = pebbleAt(wx, wy);
+                  if (p === 1) blend(o, STREAM_LOOK.pebble, 0.8);
+                  else if (p === 2) blend(o, STREAM_LOOK.pebbleShade, 0.8);
+                }
+                if (hot !== undefined) hot[o >> 2] = 0;
+              } else if (d < STREAM_LOOK.bank) {
+                const beside = BANK[ground];
+                if (d < STREAM_LOOK.bank / 2) put(o, beside.wet);
+                else blend(o, beside.dry, 0.85);
+                if (hot !== undefined) hot[o >> 2] = 0;
+              }
             }
             // Under the canopy (bead xaj.26): a dark tone that follows the
             // wood's wobbled outline, not the cells.
@@ -1236,6 +1395,11 @@ export function paintGround(
               put(o, roadColours[r] ?? [0, 0, 0]);
               if (hot !== undefined) hot[o >> 2] = 0;
             }
+          }
+          if (bridge !== undefined) {
+            const b = bridgeAt(bridge, wx, wy);
+            if (b === "shadow") tint(o, [0.6, 0.62, 0.66]);
+            else if (b !== "none") put(o, BRIDGE_COLOURS[b]);
           }
         }
     }

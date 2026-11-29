@@ -46,6 +46,13 @@ export const ROAD_MOVE_COST = 70;
  */
 export const ROAD_CORNER_DIAGONAL_COST = 2 * ROAD_MOVE_COST + 1;
 
+/**
+ * Wading a stream (bead bzc.182): this much more for a straight step onto a
+ * stream cell, on top of what the ground there costs the hero (half a step
+ * on grass). A stream cell with a road is a bridge and costs nothing extra.
+ */
+export const STREAM_WADE_COST = 50;
+
 /** Straight step onto the hero's native terrain. */
 export const NATIVE_MOVE_COST = 100;
 

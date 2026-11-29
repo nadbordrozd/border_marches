@@ -39,6 +39,7 @@ import { openGround } from "./chokepoints.ts";
 import { DAY_MP, startTownsOf, travelCosts } from "./fairness.ts";
 import { fortifyObjects, strengthenGarrisons } from "./gen/fortify.ts";
 import { furnishMap } from "./gen/litter.ts";
+import { addWaters } from "./gen/waters.ts";
 import { settleGround } from "./gen/settle.ts";
 import {
   DEFAULT_GEN_CONFIG,
@@ -105,6 +106,7 @@ const NAMED_CONFIG: {
   fields: Pick<GenConfig["fields"], "enabled" | "plazaRadius">;
   guards: Pick<GenConfig["guards"], "fortify" | "diversify">;
   litter: Pick<GenConfig["litter"], "enabled">;
+  waters: Pick<GenConfig["waters"], "enabled">;
 } = {
   // Bead bzc.181: the stronger guards, the bottleneck guards, the loose
   // things and the filled patches come after the edits (buildNamedMap), so
@@ -112,6 +114,8 @@ const NAMED_CONFIG: {
   // Bead bzc.184: its guards are stated and rolled after the edits too.
   guards: { fortify: false, diversify: false },
   litter: { enabled: false },
+  // Bead bzc.182: lakes and streams are poured after the edits too.
+  waters: { enabled: false },
   // Placed as authored (bead bzc.95): without the generator's off-road
   // rules and at the fill they were authored at (bead bzc.95 raised the
   // default to make up for the room those rules take). buildNamedMap
@@ -278,6 +282,7 @@ export function namedConfig(def: NamedMapDef): ConfigOverrides {
       hoards: { extraChance: 0 },
       guards: NAMED_CONFIG.guards,
       litter: NAMED_CONFIG.litter,
+      waters: NAMED_CONFIG.waters,
     };
   }
   return {
@@ -305,6 +310,7 @@ export function namedConfig(def: NamedMapDef): ConfigOverrides {
     terrain,
     guards: NAMED_CONFIG.guards,
     litter: NAMED_CONFIG.litter,
+    waters: NAMED_CONFIG.waters,
     objects: {
       ...NAMED_CONFIG.objects,
       density: { ...NAMED_CONFIG.objects.density, ...gen.density },
@@ -375,6 +381,8 @@ export function mapFingerprint(map: GameMap): string {
     feed(`|${o.id}:${o.kind}@${o.x},${o.y}:${JSON.stringify(o.blocked)}`);
     feed(JSON.stringify(pinnedData(o.data)));
   }
+  // Streams (bead bzc.182): likewise.
+  for (const s of map.streams ?? []) feed(`=${JSON.stringify(s.cells)}`);
   // Currents (bead bzc.173): only maps that have them feed anything.
   for (const c of map.currents ?? []) feed(`~${JSON.stringify(c.cells)}`);
   // Decorations (bead bzc.72): absent on a base, so its hash is unchanged.
@@ -821,6 +829,9 @@ export function buildNamedMap(defOrId: NamedMapDef | string): GameMap {
   const repainted = def.edits.flatMap((e) =>
     e.op === "terrain" ? e.cells.map(([x, y]) => cellIndex(map, x, y)) : [],
   );
+  // Bead bzc.182: inland lakes as on a random map, keeping off the
+  // ground the edits painted, before the ground settles round them.
+  addWaters(map, cfg.waters, { keep: clear, lakes: true });
   settleGround(map, cfg.terrain.settle, {
     painted: repainted,
     reefs: reefs.filter((i) => map.cells[i]?.obstacle !== "none"),
@@ -853,6 +864,8 @@ export function buildNamedMap(defOrId: NamedMapDef | string): GameMap {
     },
   });
   strengthenGarrisons(map.objects);
+  // Bead bzc.182: and streams, as on a random map.
+  addWaters(map, cfg.waters, { keep: clear, streams: true });
   furnishMap(map, cfg, clear, freeBelow);
   // Bead bzc.184: every guard an edit did not draw by creature is stated as
   // a tier and a count; a new game rolls its creature (newGame).

@@ -9,6 +9,8 @@ import { calendar } from "../core/game/progression.ts";
 import { pickupInfo } from "../core/game/newGame.ts";
 import type { GameState } from "../core/game/types.ts";
 import { propAt } from "../core/map/types.ts";
+import { lakeShoreAt } from "../core/map/lakes.ts";
+import { STREAM_WADE_COST } from "../data/movement.ts";
 import type { MapObject, Terrain } from "../core/map/types.ts";
 import { reefCells } from "../render/map/reefs.ts";
 import { decorationKind } from "../data/decorations.ts";
@@ -314,8 +316,20 @@ export function describeCell(
   // A naval map's sea (bead bzc.149): ships sail it.
   if (cell.terrain === "water" && isSeaCell(map, x, y))
     return `${cell.deep === true ? "Deep sea" : "Sea"}\nShips sail here.`;
-  if (cell.terrain === "water")
-    return cell.deep === true ? "Deep water" : "Water";
+  // An inland lake (bead bzc.182), frozen where snow lies round it.
+  if (cell.terrain === "water") {
+    const bank = lakeShoreAt(map, x, y);
+    if (bank === null) return cell.deep === true ? "Deep water" : "Water";
+    return bank === "snow"
+      ? "Frozen lake\nThin ice and cold water: no way across."
+      : "Lake\nNo way across.";
+  }
+  // A stream (bead bzc.182): what wading it costs, or its bridge.
+  if (cell.stream === true) {
+    return cell.road
+      ? `Bridge (${TERRAIN_NAMES[cell.terrain]})\nThe road crosses the stream at no extra cost.`
+      : `Stream (${TERRAIN_NAMES[cell.terrain]})\nShallow water: wade across, +${STREAM_WADE_COST} movement a step.`;
+  }
   return cell.road
     ? `Road (${TERRAIN_NAMES[cell.terrain]})`
     : TERRAIN_NAMES[cell.terrain];

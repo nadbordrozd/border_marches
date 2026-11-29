@@ -31,6 +31,7 @@ import { cellField } from "./ground";
 import type { GroundLayout } from "./ground";
 import { hash4 } from "./hash";
 import { ROAD_REACH, drift } from "./road";
+import { streamDistance } from "./stream";
 
 const CELL = CELL_PX;
 
@@ -469,6 +470,9 @@ function doodadAt(
     cell.terrain === "water" ||
     cell.obstacle !== "none" ||
     cell.road ||
+    // Nor in a stream (bead bzc.182).
+    cell.stream === true ||
+    streamDistance(layout.streams[index] ?? [], bx, by) < 14 ||
     featured.has(index)
   )
     return null;

@@ -141,7 +141,7 @@ interface Field {
 
 /**
  * Whether every cell under `box` is bare ground of `terrain`: no road, no
- * object or decoration. Woods and rock are allowed at the rim (their trees
+ * stream, no object or decoration. Woods and rock are allowed at the rim (their trees
  * and peaks are drawn over a patch, and a bush at a forest's edge belongs);
  * the cell a piece stands in is always open (placeLayer).
  */
@@ -167,6 +167,7 @@ function clear(
         cell === undefined ||
         cell.terrain !== terrain ||
         cell.road ||
+        cell.stream === true ||
         featured.has(index)
       )
         return false;

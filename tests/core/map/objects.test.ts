@@ -281,12 +281,18 @@ describe(
         JSON.stringify(on),
       );
       // Decorations go round every object, waystones too (bead bzc.72), so
-      // the two are compared before them.
-      const bare = generateMap(2, { size: "SM", decorations: false });
+      // the two are compared before them; so do lakes and streams (bead
+      // bzc.182).
+      const dry = { waters: { enabled: false } };
+      const bare = generateMap(2, {
+        size: "SM",
+        decorations: false,
+        config: dry,
+      });
       const off = generateMap(2, {
         size: "SM",
         decorations: false,
-        config: { objects: { oneWayWaystones: everySize(0) } },
+        config: { ...dry, objects: { oneWayWaystones: everySize(0) } },
       });
       expect(ways(off)).toEqual([]);
       expect(JSON.stringify(off.cells)).toBe(JSON.stringify(bare.cells));

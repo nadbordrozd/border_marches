@@ -165,6 +165,14 @@ other three are Medium. How the generator scales with the size:
 A diagonal step between two impassable cells (cutting a corner) is not
 allowed.
 
+**Streams** (bead bzc.182). A stream is shallow running water over ordinary
+ground, one cell wide. Stepping onto a stream cell costs 50 more than the
+ground there (70 more diagonally), native terrain or not: wading. A stream
+cell with a road is a bridge and costs nothing extra. A stream's cells are
+orthogonally connected, so it cannot be crossed without wading or a bridge.
+Lakes stay impassable. See
+[MAP_COMPOSITION.md section 14](MAP_COMPOSITION.md#14-bead-bzc182-inland-lakes-and-streams).
+
 ### 7.2 Interaction
 
 | Object         | What happens                                                                                                                                                                                                                                                                                                                                                              |

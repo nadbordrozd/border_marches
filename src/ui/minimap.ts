@@ -1,7 +1,7 @@
 /**
  * The adventure screen's minimap: one pixel block per cell with terrain
  * colours, obstacles (impassable props among them, as forest or rock), sea
- * reefs (rock dots in the water), roads,
+ * reefs (rock dots in the water), roads, streams,
  * towns and mines in owner colours, the heroes,
  * dark parchment over unexplored cells inside a one-pixel map border, and
  * the viewport rectangle.
@@ -65,6 +65,8 @@ const FOREST: Rgb = [0x1d, 0x45, 0x1d];
 /** A sea reef (bead bzc.176): pale rock dots in the water, no land colour. */
 export const REEF_ROCK: Rgb = [0x93, 0xa6, 0xae];
 const ROAD: Rgb = [0xc8, 0xb0, 0x80];
+/** A stream (bead bzc.182): lighter than any lake; its bridges show as road. */
+export const STREAM: Rgb = [0x6c, 0xbc, 0xe4];
 
 export function ownerColour(owner: number | null): Rgb {
   return owner === null
@@ -127,6 +129,7 @@ export function minimapPixels(
     else if (cell.obstacle === "forest") c = FOREST;
     else if (cell.prop === true) c = propColour(state, i);
     else if (cell.road) c = ROAD;
+    else if (cell.stream === true) c = STREAM;
     put(i, c);
   }
   for (const obj of map.objects) {

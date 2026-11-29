@@ -9,6 +9,7 @@
 import { MAP_OBJECT_ROWS, RULE_ROWS } from "../../../data/mapObjects.ts";
 import type { MapObjectRow, MapZoneKind } from "../../../data/mapObjects.ts";
 import type { Terrain } from "../types.ts";
+import type { WatersConfig } from "./waters.ts";
 
 /**
  * Map sizes (bead bzc.147: the Heroes sizes). S 36x36, M 72x72 (the
@@ -674,6 +675,9 @@ export interface GenConfig {
     townGap: number;
   };
 
+  /** Inland lakes and streams (bead bzc.182, gen/waters.ts). */
+  waters: WatersConfig;
+
   guards: {
     /** Random factor on a guard's fight value (plus or minus). */
     jitter: number;
@@ -801,6 +805,7 @@ export const LEGACY_COMPOSITION: {
   hoards: Pick<GenConfig["hoards"], "rate" | "start">;
   clearings: Pick<GenConfig["clearings"], "enabled">;
   fields: Pick<GenConfig["fields"], "enabled" | "plazaRadius">;
+  waters: Pick<GenConfig["waters"], "enabled">;
   objects: Pick<GenConfig["objects"], "reserveRare" | "waysRound" | "mystery">;
 } = {
   clusters: LEGACY_CLUSTERS,
@@ -810,6 +815,7 @@ export const LEGACY_COMPOSITION: {
   },
   clearings: { enabled: false },
   fields: { enabled: false, plazaRadius: 0 },
+  waters: { enabled: false },
   // Nor the later placing rules of bead bzc.110 (ways round buildings,
   // Mystery Bags), so a map is as it was.
   objects: {
@@ -1181,6 +1187,19 @@ export const DEFAULT_GEN_CONFIG: GenConfig = {
     pond: 2.2,
     pondCells: [9, 13],
     townGap: 5,
+  },
+
+  waters: {
+    enabled: true,
+    cellsPerLake: 850,
+    cellsPerStream: 750,
+    lakeCells: [
+      [9, 13],
+      [14, 24],
+      [25, 46],
+    ],
+    lakeWeights: [0.35, 0.4, 0.25],
+    streamCells: [8, 48],
   },
 
   guards: {

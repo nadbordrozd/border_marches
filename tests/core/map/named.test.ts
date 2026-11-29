@@ -191,12 +191,16 @@ const SNAPSHOT: Record<
   // Bead bzc.191 (creature stats retuned): only guard creatures, counts and
   // strengths and neutral garrisons changed; no ground or object moved.
   // Three bases moved with their banks' guard counts.
+  // Bead bzc.182: every built map moved (its base did not): after the edits
+  // the land maps get inland lakes (where woods stood, and some open
+  // ground) and every map streams; nothing placed moved, and the loose
+  // things laid afterwards changed by one to three on four maps.
   "keepers-toll": {
     base: "939be4a1",
     // Bead bzc.110: buildings moved out of the ways (the oasis that had
     // no room removed by an edit).
-    built: "eb202d74",
-    objects: 381,
+    built: "a90c46bd",
+    objects: 380,
     towns: [
       ["town-1", 7, 7, null],
       ["town-2", 35, 40, null],
@@ -208,8 +212,8 @@ const SNAPSHOT: Record<
   "hourglass-marches": {
     base: "25f9fd47",
     // Bead bzc.110: buildings moved out of the ways.
-    built: "4012c95e",
-    objects: 770,
+    built: "0ad40cc3",
+    objects: 769,
     towns: [
       ["town-1", 30, 60, null],
       ["town-2", 11, 20, null],
@@ -228,7 +232,7 @@ const SNAPSHOT: Record<
     // lava fields' own decorations and props, and an Infernal Forge, a
     // Brimstone Pit and a Shrine of Embers added by the edits in place of
     // two learning stones (the base is unchanged).
-    built: "6478b8b7",
+    built: "e1ddd190",
     objects: 906,
     towns: [
       ["town-1", 62, 59, null],
@@ -245,8 +249,8 @@ const SNAPSHOT: Record<
   // (town-5, undead to humans), which its edits pin to humans.
   "cartographers-folly": {
     base: "c86a9445",
-    built: "5dcb26e1",
-    objects: 832,
+    built: "fb30ea05",
+    objects: 831,
     towns: [
       ["town-1", 59, 8, null],
       ["town-2", 9, 54, null],
@@ -263,8 +267,8 @@ const SNAPSHOT: Record<
   // where two edits had set 3600).
   "saltglass-isles": {
     base: "54cea494",
-    built: "9e879bd8",
-    objects: 493,
+    built: "bd64d29f",
+    objects: 490,
     towns: [
       ["town-1", 16, 18, null],
       ["town-2", 52, 49, null],

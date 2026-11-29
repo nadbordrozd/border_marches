@@ -700,6 +700,59 @@ named maps' start-to-start days moved by at most 0.05). Guards are drawn after
 the settling (bead bzc.184, `guard-roll.ts`), so a land's own creatures follow
 the ground they stand on.
 
+## 14. Bead bzc.182: inland lakes and streams
+
+The user: "add (passable) water streams as well as inland lakes." Code:
+`src/core/map/gen/waters.ts` (both), `src/render/map/stream.ts` and
+`ground.ts` (drawing), `src/core/map/lakes.ts` (which water is a lake).
+
+**When.** Both are poured on a finished map (a named map's after its edits),
+so no generated or authored object moves and every map base keeps its
+fingerprint. Lakes go in before the ground settles (section 13), streams
+after it; the loose things (section 11.2) are laid afterwards and keep off
+both.
+
+**Lakes** (maps without a sea; a naval map has its seas):
+
+- One per 850 map cells: S 2, SM 3, M 6, L 14, XL 24, on top of the earlier
+  coast, lakes and clearing ponds.
+- Three size classes, 9-13, 14-24 and 25-46 cells (35/40/25 %), each an
+  irregular blob, stretched and turned.
+- They lie mostly where woods stood (water blocks as the trees did, so
+  nothing changes underfoot) and take open ground only away from objects,
+  roads, corridors and town yards, and only if the open cells round each one
+  stay joined and no way gets narrower than two cells. Mountains are never
+  touched. Trees left alone, or a copse of up to 8 cells cut off from its
+  wood, go under too. No water on volcanic ground; rarely in the desert.
+
+**Streams** (every map, naval ones included):
+
+- One per 750 map cells: S 1-2, SM 2-3, M 6-7, L 16, XL 28; 8-48 cells,
+  one cell wide, orthogonally connected.
+- From a spring at a mountain or a lake's outflow to a lake, the sea, the
+  map's edge or another stream, over open ground (a little under woods),
+  winding by a noise field. They pass under guards but no other object.
+- A road is crossed straight, by a plank bridge, at most twice a stream.
+- They keep 12 cells from every start town (7 on S): wading close to home
+  would tell on the first days.
+- Crossing cost: GAME_DESIGN 7.1 (+50 a step onto the water, none on a
+  bridge).
+
+**Drawing.** All in code, no new art. A stream is a narrow ribbon of light
+shallow water with stones in its bed, low banks of the ground beside it and
+light running downstream (still with animated terrain off). A lake has a calm
+shore of its ground's own earth (no surf); on snow it has broken shore ice and
+floes over dark water, and reads as uncrossable. Water as big as a sea keeps
+its sandy beach. The minimap shows streams in a lighter blue than any lake;
+hovering names a stream, a bridge, a lake or a frozen lake and what it costs.
+
+**Old saves** have no `map.streams` and load as they were.
+
+**For lava (bead bzc.183).** Lakes and streams take a `Liquid` (where it may
+lie and how gladly a lake starts there). `GameMap.streams` would gain a liquid
+field (absent means water) and the renderer a second palette beside
+`STREAM_LOOK`.
+
 [rmg]: https://vcmi.eu/developers/RMG_Description/
 [tpl]: https://vcmi.eu/modders/Random_Map_Template
 [tp]: https://sources.debian.org/src/vcmi/1.6.5%2Bdfsg-2/lib/rmg/modificators/TreasurePlacer.cpp

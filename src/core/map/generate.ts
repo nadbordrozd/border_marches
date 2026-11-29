@@ -34,10 +34,17 @@
  *             start kits, pocket treasure (big pockets: treasure
  *             clearings), the rare big sites, zone fill, roads between
  *             towns, guards sized by the value they hold (gen/objects.ts)
- * 9. settle   the finished map's ground smoothed into broad biomes with no
+ * 9. lakes    on a map without a sea, more inland lakes of varied shapes,
+ *             in the woods and the open room the objects leave
+ *             (gen/waters.ts, bead bzc.182); they move nothing and close
+ *             no way
+ * 10. settle  the finished map's ground smoothed into broad biomes with no
  *             small enclaves (gen/settle.ts, bead bzc.186); only the
  *             ground changes
- * 10. decorations  passable decorations and impassable props, clear of
+ * 11. streams  one-cell streams (gen/waters.ts, bead bzc.182) before the
+ *             loose things of the furnishing (gen/litter.ts); they move no
+ *             object and close no way
+ * 12. decorations  passable decorations and impassable props, clear of
  *             every way, object and corridor (decorate.ts)
  *
  * Water (bead bzc.155, docs/design/NAVAL.md 8 and 21): with a water mode
@@ -75,6 +82,8 @@ import { placeCandy } from "./gen/candy.ts";
 import { placeSwamp } from "./gen/swamp.ts";
 import { furnishMap } from "./gen/litter.ts";
 import { settleGround } from "./gen/settle.ts";
+import { addWaters } from "./gen/waters.ts";
+import type { WatersReport } from "./gen/waters.ts";
 import { placeObjects, placeTowns } from "./gen/objects.ts";
 import { withLootWithout } from "./gen/contents.ts";
 import { O, TERRAIN_OF, newState } from "./gen/state.ts";
@@ -178,6 +187,8 @@ export interface GenerateInfo {
   homeGuards: string[];
   /** The water mode made and its seas (bead bzc.155; absent on None). */
   sea?: SeaReport;
+  /** Lakes and streams poured last (bead bzc.182). */
+  waters: WatersReport;
 }
 
 /** Row-major cells of every pass and gap corridor (kept clear of props). */
@@ -339,11 +350,25 @@ function generateResolved(
     // Bead bzc.173: currents on Inland Sea and Islands maps.
     if (sea.currents.length > 0) map.currents = sea.currents;
   }
+  // Inland lakes (bzc.182), before the ground settles round them.
+  const lakes = addWaters(map, cfg.waters, {
+    keep: corridorCells(st),
+    lakes: st.water === "none",
+  }).lakes;
   // Broad biomes: smooth borders, no small enclaves (bzc.186).
   if (options.settle !== false) {
     settleGround(map, cfg.terrain.settle, { reefs: sea?.reefs ?? [] });
     lap("settle");
   }
+  // Streams (bzc.182): before the loose things, which keep off them.
+  const waters = {
+    lakes,
+    streams: addWaters(map, cfg.waters, {
+      keep: corridorCells(st),
+      streams: true,
+    }).streams,
+  };
+  if (waters.lakes.length > 0 || waters.streams.length > 0) lap("waters");
   // Bottleneck guards, dead-end clusters, loose things and no empty
   // patches (bzc.181).
   furnishMap(
@@ -381,6 +406,7 @@ function generateResolved(
       hoards: report.hoards,
       clearings: report.clearings,
       fields,
+      waters,
       homeGuards: [...report.homeGuards, ...(sea?.homeGuards ?? [])],
       ...(sea !== undefined ? { sea } : {}),
     },

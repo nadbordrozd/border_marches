@@ -6,6 +6,8 @@
  *   step costs that x 1.414 rounded to the nearest integer, except a
  *   road-to-road diagonal with a road corner cell: 141, more than the two
  *   road steps round the corner (140), so heroes follow the road as drawn.
+ * - A stream cell (bead bzc.182) costs STREAM_WADE_COST more to wade onto;
+ *   a road crosses it by a bridge at no extra cost.
  * - Water, mountains, forests and object-blocked cells are impassable. A
  *   diagonal step between two impassable cells (corner cutting) is not
  *   allowed.
@@ -60,6 +62,7 @@ import {
   ROAD_CORNER_DIAGONAL_COST,
   ROAD_MOVE_COST,
   TERRAIN_MOVE_COST,
+  STREAM_WADE_COST,
 } from "../../data/movement.ts";
 import {
   armyFightValue,
@@ -714,6 +717,9 @@ export function stepCost(
     );
     base = c > NATIVE_MOVE_COST ? Math.max(NATIVE_MOVE_COST, c - reduce) : c;
   }
+  // Wading a stream (bead bzc.182); a road crosses it by a bridge.
+  if (to.stream === true && !to.road && to.obstacle === "none")
+    base += STREAM_WADE_COST;
   return fx !== tx && fy !== ty ? diagonalCost(base) : base;
 }
 
