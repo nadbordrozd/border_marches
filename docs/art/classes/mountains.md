@@ -69,7 +69,7 @@ Studio set `art/sets/peaks`, derived files in
 | Wasteland | basalt | dark jagged spires with thin ember cracks |
 | Volcanic (bzc.177) | warm dark basalt | every tier of its own (set `volcanic-peaks`), some summits with glowing craters and lava; see [Volcanic mountains](#volcanic-mountains-bead-bzc177) |
 | Snow (bzc.87) | alpine | blue-grey rock under snow caps and snowfields; set `winter-peaks` (10 foothills, 12 peaks, 7 summits; 6 calls) |
-| Frosting (bzc.115) | candy | strawberry gumdrop hills and rock-candy crags under poured royal icing (the snow caps' candy answer); set `candy-peaks` (24 foothills, 16 peaks, 7 summits; 7 calls, see [Pixel size](#pixel-size-bead-bzc179)) |
+| Frosting (bzc.193) | chocolate | ridged milk-chocolate mountains and rounded hills under cream and strawberry icing; set `candy-looks`, all five tiers ([Chocolate](#chocolate-bead-bzc193)) |
 | Swamp (bzc.126) | mossy peat | dark peat rock under thick olive moss, mossy hummocks and crags with roots; set `swamp-peaks` (see its verdicts) |
 
 Each family has three tiers: `foothill` (from 56 x 44 requests), `peak` (from
@@ -92,7 +92,7 @@ cropped to about 131-161 x 45-89.
 | Sand | 7 | sandstone mesas, spires and wind-carved knobs over drifted sand |
 | Wasteland | 4 | jagged basalt ridges with ember cracks over an ash foot |
 | Jungle | 3 | limestone towers under moss on a jungle-green foot |
-| Frosting (bzc.140) | 5 | one, two or three strawberry gumdrop summits under dripping icing on a wide pale pink frosting skirt that vanishes into the plain |
+| Frosting (bzc.193) | 6 | chocolate massifs under cream or strawberry icing, sharp and rounded, on cocoa feet |
 | Swamp (bzc.140) | 6 | rounded and craggy peat summits under olive moss over long mud-coloured slopes |
 | Volcanic (bzc.177) | 9 | set `volcanic-peaks` (replaced the bzc.140 four): two glowing volcanoes, three ember-veined ridges, four cold ridges |
 
@@ -119,7 +119,7 @@ by a few rows of `pad` plus the summit's own colours and outline.
 | Sand | 3 | a tall mesa with a spire, rounded and pointed sandstone summits |
 | Wasteland | 2 | jagged basalt summits with ember cracks over ash |
 | Jungle | 2 | moss-capped limestone towers on a jungle-green foot |
-| Frosting | 2 | iced gumdrop summits on a pale pink skirt |
+| Frosting (bzc.193) | 6 | chocolate ranges of three or four iced summits: snow-family, meadow and steppe silhouettes |
 | Swamp | 3 | mossy peat summits over mud slopes |
 | Volcanic | 3 | bzc.177, set `volcanic-peaks`: a glowing cone, a broken horned caldera, a cold ridge |
 
@@ -160,6 +160,31 @@ argument it checks all of `public/assets`).
 `tests/assets/pixel-size.test.ts` holds every sprite folder to it, with no
 exceptions (bead bzc.178 removed the imported badlands forest clumps, two of
 them enlarged).
+
+## Chocolate (bead bzc.193)
+
+The candy gumdrop domes (bzc.115, bzc.140, bzc.145) read as a pile of
+identical blobs, pink on pink. The chocolate ranges that replace them are
+**restyles of accepted mountains of other families**, so they keep the ridged
+range shapes the user likes: `edit-image-pixen` on a great or massif master,
+or on a 256 x 256 sheet composed of small sprites (inputs in
+`art/review/candy-looks/`, one call restyles a whole tier mix). About
+US$0.007 a call. Set `art/sets/candy-looks`; sources are the snow, grass and
+steppe families. The prompt (500 characters at most):
+
+"Turn the mountains into chocolate mountains: milk chocolate brown rock
+#8a5236, lit #b0714a, dark chocolate shadows #4f2a1d. Thick warm cream icing
+#fff3e4 (or strawberry pink #f48ab4) drips in rounded drops from every
+summit; lower slopes cocoa brown #7a4a34. Keep the same shapes, positions,
+pixel style, transparent background."
+
+Inventory: 6 great, 6 massif, 11 summit, 10 peak and 10 foothill sprites,
+mixed cream and strawberry so a range never reads as snow. Greats reuse their
+source's crop and taper steps; the other tiers are crops of the opaque box.
+Rejected: blue-white icing (reads as snow), grey rock left beside the icing,
+faces, lettering, a flat cut base, and half-white boulders (slabs of paper).
+`edit-image-pixen` keeps the silhouette, so a range can echo the snow or
+grass range it came from where the two meet.
 
 ## Geometry
 
@@ -250,7 +275,7 @@ Prompt fragments that worked:
   snow #eef4fa, shadow #b4c4d8 on right faces"; summits with a negative of
   "terraces, steps, crater, flat top" (the first summits came back as
   banded cakes and a crater).
-- Frosting: "Strawberry pink #d65a94, shadow #9c3468, lit #ee8cb8 on the
+- Frosting (bzc.115, retired by bzc.193): "Strawberry pink #d65a94, shadow #9c3468, lit #ee8cb8 on the
   left faces; white icing #fff4ec (shadow #e3cfc4) poured over the top in
   rounded drips"; a pile of many small gumdrops (speckle), thin crystal
   needles and a terraced take were rejected. The description limit (2000

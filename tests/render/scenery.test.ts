@@ -23,7 +23,7 @@ const { patches, clumps } = plan.scenery;
 const cellOf = (p: SceneryPlacement) => map.cells[p.row * map.width + p.col]!;
 
 describe("scenery", () => {
-  it("has clumps and patches for every land ground but the frosting", () => {
+  it("has clumps and patches for every land ground", () => {
     for (const terrain of [
       "grass",
       "jungle",
@@ -34,6 +34,7 @@ describe("scenery", () => {
       "snow",
       "sand",
       "swamp",
+      "frosting",
     ]) {
       const own = SCENERY_ASSETS.filter((a) => a.terrain === terrain);
       for (const layer of ["clump", "patch"])
@@ -42,9 +43,6 @@ describe("scenery", () => {
           `${terrain} ${layer}`,
         ).toBeGreaterThanOrEqual(3);
     }
-    expect(SCENERY_ASSETS.some((a) => String(a.terrain) === "frosting")).toBe(
-      false,
-    );
     for (const a of SCENERY_ASSETS) {
       // Bigger than a doodad, smaller than a two-cell building.
       expect(a.w, a.key).toBeGreaterThanOrEqual(40);

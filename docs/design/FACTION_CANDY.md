@@ -36,7 +36,7 @@ Sextons will not go in.
 | Property       | Value                                                                                                                                                                                       |
 | -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Faction id     | `candy`                                                                                                                                                                                     |
-| Native terrain | Frosting, the Kingdom's own candy ground (100 per straight step instead of 125; section 11, bead bzc.115)                                                                                   |
+| Native terrain | Chocolate (terrain id `frosting`), the Kingdom's own candy ground (100 per straight step instead of 125; section 11, bead bzc.115)                                                          |
 | Faction colour | `#e2589b` (strawberry pink)                                                                                                                                                                 |
 | Hero classes   | Nutcracker (might), Confectioner (magic)                                                                                                                                                    |
 | Remains, tags  | Every Candy creature leaves `sweets`, the first creatures that do (RULES_V2 1.5); none has an excluded condition                                                                            |
@@ -244,7 +244,7 @@ section 3.2, as in the other faction documents. Weights are 0 to 10
 | Stat pattern    | D, A, D, P, A, D, L, A, D, P                       | L, P, L, D, P, L, A, P, L, D                                                      |
 | Starting skills | Armour 1, Tactics 1                                | Clock 1, Parley 1; page: Appointment (the Clock tier 1 scheduled Harm, 24 + 12 P) |
 | Starting army   | 15 Gingerbread Men, 5 Peppermint Archers (FV 1775) | 8 Gingerbread Men, 3 Peppermint Archers, 2 Sugarplums (FV 1766)                   |
-| Native terrain  | Frosting                                           | Frosting                                                                          |
+| Native terrain  | Chocolate (`frosting`)                             | Chocolate (`frosting`)                                                            |
 | Command         | Crack!                                             | Come In, Dear                                                                     |
 | Mount (art)     | a candy-striped rocking horse                      | a marzipan pig                                                                    |
 
@@ -415,8 +415,8 @@ timeline bar.
   landmark), sugar-glass turrets and gingerbread houses packed round it,
   behind a thick gingerbread wall with the candy-cane arch gate between two
   lollipop towers. The camp stage must not have the clock tower.
-- **Backdrop, 256 x 224 (generated 256 x 232, shown x2):** the native snow
-  drawn as icing (white with a faint pink tint, a few sprinkles), a pale
+- **Backdrop, 256 x 224 (generated 256 x 232, shown x2):** chocolate soil
+  with sprinkles and a biscuit path (bead bzc.193; it was icing-white), a pale
   pink and mint sky, gumdrop hills and a sugar-glass castle on the
   horizon; lollipop trees and giant candy canes only at the edges.
 - **Building sprites, 22 at 64 x 64**, one chunky toy building each, the
@@ -481,15 +481,15 @@ about 15-20 calls (US$1-1.5).
 ## 11. Terrain
 
 **Frosting** (bead bzc.115, the orchestrator's call to make the optional
-candy ground):
-the Kingdom's native terrain is its own candy ground, pale strawberry
-icing with sugar sparkles, its own art family (`GROUND_FAMILY`: frosted,
-cotton-candy and lollipop groves with gumdrop bushes and candy canes;
-strawberry gumdrop hills and rock-candy crags under poured icing as its
-peaks; ten candy decorations and five props). Frosting costs 125 a
-straight step, like the sand (soft icing sticks to the boots); Candy
-heroes pay 100 on it. Battles on frosting borrow the grass family's tree
-clumps.
+candy ground; its look redone as chocolate by bead bzc.193, the user's pick):
+the Kingdom's native terrain is its own candy ground. The terrain id stays
+`frosting`; the interface calls it Chocolate. It is chocolate cake soil with
+rainbow sprinkles and white sugar sparkles, its own art family
+(`GROUND_FAMILY`: frosted, cotton-candy and lollipop groves with gumdrop
+bushes and candy canes; chocolate mountains under cream and strawberry icing;
+ten candy decorations, five props and candy scenery). It costs 125 a straight
+step, like the sand (soft cocoa sticks to the boots); Candy heroes pay 100 on
+it. Battles on it stand candy trees and small iced peaks.
 
 The map generator turns one wild zone into a **candy zone** on some maps
 (chance 0.3 / 0.4 / 0.5 on S / M / L, at most one; tier 1 or deeper;

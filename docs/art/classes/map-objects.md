@@ -85,8 +85,9 @@ Gingerbread Cottage (`cottage-a#2`, 109 x 102; one look for its medium and
 large sizes), the Sugar Fountain (`fountain-a#0`, 101 x 112) and the Sweet
 Shop (`shop-a#1`, 115 x 102), all 2x2 on 128 x 128, doors at the front
 left. 3 calls (US$0.24), four takes each; white-roofed cottages were
-rejected as reading like snow. The fountain is the palest of the three on
-frosting; its black outline, white rim and red lollipop carry it.
+rejected as reading like snow. The fountain was the palest of the three on
+the pink frosting; on the chocolate ground (bead bzc.193) all three stand
+out.
 ### Volcanic sites (bead bzc.125)
 
 Studio set `art/sets/volcanic-sites`: the Infernal Forge and the Brimstone

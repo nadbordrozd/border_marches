@@ -23,8 +23,7 @@ of the bake.
 
 Since bead bzc.138 every land ground's `<ground>.png` and
 `<ground>-swatch.png` are baked (see [the rollout](#rollout-bead-bzc138)):
-960 x 960, a 12-cell period, but the frosting (its icing take at 400 x 400,
-5 cells). `edge-mask.png` (1200 x 1200) is the border brush. The table and
+960 x 960, a 12-cell period. `edge-mask.png` (1200 x 1200) is the border brush. The table and
 notes below record what each ground was before; the volcanic ground and its
 lava overlay `volcanic-cracks.png` (1280 x 1280) were redone in bead
 bzc.177 (see [Volcanic ground](#volcanic-ground-bead-bzc177)).
@@ -56,22 +55,21 @@ the steppe's imported forest set (`FOREST_FAMILY`, battle and town screens); no
 imported doodads stand on it, since its own decorations (skulls, tumbleweed)
 would repeat them.
 
-| frosting | `frosting.png` (400 x 400), `frosting-swatch.png` (80 x 80) | 5 cells | studio set `grounds-frosting` (bead bzc.115) |
+| frosting | `frosting.png` (960 x 960), `frosting-swatch.png` (80 x 80) | 12 cells | baked chocolate soil (bead bzc.193, [Chocolate Country](#chocolate-country-bead-bzc193)) |
 
-The frosting (bead bzc.115, the Candy Kingdom's native ground) is calm
-pale strawberry icing with organic wavy cream palette-knife lines flecked
-with sugar (take `icing-a`). It ranks last (`GROUND_RANK`, after the sand),
-so every older ground keeps its rank and spill shape and its icing runs
-out over its neighbours. Its own art family: frosted, cotton-candy and
-lollipop groves with gumdrop bushes and candy canes ([trees.md](trees.md)),
-strawberry gumdrop hills and rock-candy crags under poured icing
-([mountains.md](mountains.md)), candy decorations
-([decorations.md](decorations.md)); no imported doodads and the grass
-family's forest set for battles (`FOREST_FAMILY`). Its motion is code:
-a few sugar sparkles per frosting cell twinkle like the water's glints
-(`MOTION.sparkle`, `cellSparkleSlots` in
-`src/render/map/terrain-motion.ts`), a pixel then a small white cross,
-only where the ground shows.
+The `frosting` ground (bead bzc.115, the Candy Kingdom's native ground; the
+terrain id is unchanged) is chocolate since bead bzc.193: see
+[Chocolate Country](#chocolate-country-bead-bzc193). It ranks after the sand
+(`GROUND_RANK`), so every older ground keeps its rank and spill shape and its
+soil runs out over its neighbours. Its own art family: candy groves
+([trees.md](trees.md)), chocolate mountains ([mountains.md](mountains.md)),
+candy decorations and scenery ([decorations.md](decorations.md)); no imported
+doodads, and the grass family's composed forest set where one is needed
+(`FOREST_FAMILY`; battles stand candy trees and small iced peaks instead).
+Its motion is code: a few sugar sparkles per cell twinkle like the water's
+glints (`MOTION.sparkle`, `cellSparkleSlots` in
+`src/render/map/terrain-motion.ts`), a pixel then a small white cross, only
+where the ground shows.
 
 | swamp | `swamp.png` (400 x 400), `swamp-swatch.png` (80 x 80) | 5 cells | studio set `grounds-swamp` (bead bzc.126) |
 
@@ -94,7 +92,8 @@ The volcanic texture of beads bzc.83 to bzc.176 was a calm basalt base (take
 `base-b`) under stamped lava cracks cut out of take `pixen-a` at load; the
 user found it weak and bead bzc.177 replaced both (below).
 
-- Frosting (bzc.115): pixflux 400 x 400, flat shading, no fragments,
+- Frosting (bzc.115, retired by the chocolate of bzc.193; set
+  `grounds-frosting` is kept as history): pixflux 400 x 400, flat shading, no fragments,
   8 takes. "Smooth pale pink icing ... broad soft swirls and gentle spread
   ridges ... like frosting smoothed over a huge cake with a palette knife"
   gave `icing-a` (wavy cream lines, a soft light drift; wrap seam about
@@ -125,7 +124,7 @@ torus).
 
 Painterly but background (ART_DIRECTION, "Ground is background", bead
 bzc.138): fine 2-6 px detail in the ground's identity colour, luma spread
-about 5-16% (the snow and frosting at the low end), no single large
+about 5-16% (the snow at the low end), no single large
 feature; units, towns and sites read first. Judge a dark ground by its
 absolute contrast, not by the share of its mean: the old volcanic ground's
 7% was a luma deviation of 4 levels against the meadow's 12 and read as a
@@ -254,7 +253,7 @@ ground is in `art/bake/grounds.json`:
 | snow | `grounds-pixen/sand-a` (its wind ripples read as drifted snow), flatten 0.6 | `#d5e2f5`, 3.5% |
 | volcanic | `grounds-pixen/badlands-b` and `ground-lab-pixen/dirt-s` (cracked rock); cracks overlay kept | `#42373f`, 7% |
 | sand | `grounds-pixen/sand-a`, `ground-lab-pixen/sand-p` | `#e4b962`, 5% |
-| frosting | `grounds-frosting/icing-a`, `mode: repeat` | `#fad5dd`, 4% |
+| frosting | since bead bzc.193: [chocolate](#chocolate-country-bead-bzc193), crumbs and sprinkles drawn over grain from `grounds-pixen/badlands-b` and `ground-lab-pixen/dirt-s` (was the icing take `grounds-frosting/icing-a`, repeated) | `#7d4b33`, 7% before the drawn layers |
 | swamp | `grounds-pixen/swamp-a` (wet mud ripples, moss clumps) | `#4f502d`, 10% |
 
 Pixen hit rate: 6 usable of 32 calls (US$0.35). The model frames its
@@ -264,7 +263,7 @@ down at ...: only ..., nothing else" did no better than "seen from straight
 above, ... running off every edge". Words that worked: grass, dry grass,
 rust earth, golden sand, swamp mud, ash with twigs. So the snow and the
 volcanic basalt borrow the ripples and cracks of other takes, moved to
-their own colours, and the frosting keeps its own tileable icing take.
+their own colours (the frosting kept a tileable icing take until bzc.193).
 
 **The bake** (`node tools/art/ground-bake.mjs bake|validate|preview`,
 recipe `art/bake/grounds.json`): each take is cropped to its open interior
@@ -274,8 +273,8 @@ mean of its texture before bzc.138, so every ground keeps its identity
 colour) at the ground's luma spread. The takes are patch-bombed onto a
 960 px torus: warped Voronoi regions 96 px apart, each reading one take
 round its middle at its own offset, with a 6 px stippled seam between
-regions. A take that already tiles and has long strokes (the frosting's
-icing lines) is `mode: repeat`: recoloured only, at its own period. The
+regions. A take that already tiles and has long strokes (the battle deck's
+planks) is `mode: repeat`: recoloured only, at its own period. The
 swatch is the texture's first cell. `validate` re-derives every file from
 the hash-checked masters and compares pixels; `tests/assets/manifest.test.ts`
 runs it and `CHECK_ART` (tools/orchestration/config.sh) runs it with the
@@ -321,7 +320,7 @@ against 78 ms), within the 1.3x budget; the textures are sampled as before,
 the brush is one table read per higher rank, the drift a bilinear read of
 a grid sampled every 8 px (about 6,500 noise evaluations a chunk), the
 patches an ellipse test in the few cells round buildings. Memory: a baked
-ground is 960 x 960 RGBA, 3.7 MB as read pixels (the frosting 0.6 MB), 34
+ground is 960 x 960 RGBA, 3.7 MB as read pixels, 34
 MB for the ten against about 10.7 MB before, plus the 1.4 MB brush table
 (one byte a pixel); the browser holds the decoded images as well.
 
@@ -545,3 +544,26 @@ pixels across" gave the 8-15 px cinders; "small rough cinder stones" gave
 40 px cobbles; "dried crust broken into many small irregular slabs" a crack
 net that works as a fissure mask; "rippled dark mud with folded wrinkles"
 ropes. The takes' colours do not matter: the ramp replaces them.
+
+## Chocolate Country (bead bzc.193)
+
+The user: "I don't love the candy terrain and candy mountains". The pink
+frosting was nearly white (mean brightness 225 of 255, against 161 for grass
+and 135 for jungle), so its icing and mountain feet had no base, and ground,
+mountains, trees and roofs were all pink. Three looks were shown in game
+(chocolate, a mint meadow with layer-cake mesas, rock-candy crystals); the
+user picked chocolate.
+
+- **Ground.** `#7d4b33`, the bake's `frosting` entry: grain from
+  `grounds-pixen/badlands-b` and `ground-lab-pixen/dirt-s`, soft darker
+  patches, cocoa crumbs, biscuit crumbs and, from the `sprinkles` layer
+  (`tools/art/ground-layers.mjs`), short rainbow sugar strands with a shadow.
+- **Round it.** Roads are a pale biscuit track with a cocoa edge
+  (`BISCUIT_ROAD_COLOURS`, road.ts; a dirt track vanished into the soil);
+  stream and lake banks are biscuit (`BANK`, stream.ts); the minimap colour
+  is a berry-tinted milk chocolate, apart from the badlands and volcanic.
+- **Battles** wash 30% of the mean colour over the field (`BATTLE_CALM`): the
+  sprinkles fought the hex grid. Obstacles are candy trees and small iced
+  peaks (`render/battle/assets.ts`), not the grass family's conifers.
+- **Label.** The interface calls the terrain "Chocolate"; the id stays
+  `frosting`, and no map, seed or rule changed.

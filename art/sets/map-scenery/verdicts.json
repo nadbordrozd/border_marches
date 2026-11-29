@@ -463,5 +463,125 @@
     "verdict": "ACCEPTED",
     "notes": "sage-pair: clear silhouette at 1x, no ground plate (bzc.194)",
     "at": "2026-11-29T00:12:24.153Z"
+  },
+  "frosting-clumps-a#3": {
+    "verdict": "ACCEPTED",
+    "notes": "mint-bush: mint candy bush with pink blossoms (bzc.193)",
+    "at": "2026-11-29T16:54:03.492Z"
+  },
+  "frosting-clumps-a#1": {
+    "verdict": "ACCEPTED",
+    "notes": "mint-shrub: second mint bush outline (bzc.193)",
+    "at": "2026-11-29T16:54:03.600Z"
+  },
+  "frosting-clumps-a#4": {
+    "verdict": "ACCEPTED",
+    "notes": "truffle-rocks: two iced chocolate truffles (bzc.193)",
+    "at": "2026-11-29T16:54:03.705Z"
+  },
+  "frosting-clumps-a#6": {
+    "verdict": "ACCEPTED",
+    "notes": "truffle-pair: lower truffle pair (bzc.193)",
+    "at": "2026-11-29T16:54:03.812Z"
+  },
+  "frosting-clumps-a#9": {
+    "verdict": "ACCEPTED",
+    "notes": "floss-grass: tall pink candy grass (bzc.193)",
+    "at": "2026-11-29T16:54:03.922Z"
+  },
+  "frosting-clumps-a#10": {
+    "verdict": "ACCEPTED",
+    "notes": "floss-tuft: spikier pink tuft (bzc.193)",
+    "at": "2026-11-29T16:54:04.033Z"
+  },
+  "frosting-clumps-a#12": {
+    "verdict": "ACCEPTED",
+    "notes": "wafer-log: fallen wafer roll (bzc.193)",
+    "at": "2026-11-29T16:54:04.153Z"
+  },
+  "frosting-patches-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "sugar-flowers: drift of sugar flowers (bzc.193)",
+    "at": "2026-11-29T16:54:04.263Z"
+  },
+  "frosting-patches-a#1": {
+    "verdict": "ACCEPTED",
+    "notes": "mint-tufts: mint grass tufts (bzc.193)",
+    "at": "2026-11-29T16:54:04.378Z"
+  },
+  "frosting-patches-a#2": {
+    "verdict": "ACCEPTED",
+    "notes": "caramel-puddle: caramel puddle (bzc.193)",
+    "at": "2026-11-29T16:54:04.497Z"
+  },
+  "frosting-patches-a#3": {
+    "verdict": "ACCEPTED",
+    "notes": "biscuit-crumbs: biscuit crumbs (bzc.193)",
+    "at": "2026-11-29T16:54:04.624Z"
+  },
+  "frosting-patches-b#0": {
+    "verdict": "ACCEPTED",
+    "notes": "cream-puddle: cream puddle (bzc.193)",
+    "at": "2026-11-29T16:54:04.775Z"
+  },
+  "frosting-patches-b#1": {
+    "verdict": "ACCEPTED",
+    "notes": "pink-tufts: pink candy tufts (bzc.193)",
+    "at": "2026-11-29T16:54:04.950Z"
+  },
+  "frosting-patches-b#2": {
+    "verdict": "REJECTED",
+    "notes": "round golden wafers read as coins, a loot look-alike",
+    "at": "2026-11-29T16:57:18.991Z"
+  },
+  "frosting-patches-b#3": {
+    "verdict": "ACCEPTED",
+    "notes": "marshmallow-bits: marshmallow bits (bzc.193)",
+    "at": "2026-11-29T16:54:05.247Z"
+  },
+  "frosting-clumps-a#0": {
+    "verdict": "REJECTED",
+    "notes": "near twin of an accepted take of the same subject, or mirrored light",
+    "at": "2026-11-29T16:54:05.382Z"
+  },
+  "frosting-clumps-a#2": {
+    "verdict": "REJECTED",
+    "notes": "near twin of an accepted take of the same subject, or mirrored light",
+    "at": "2026-11-29T16:54:05.508Z"
+  },
+  "frosting-clumps-a#5": {
+    "verdict": "REJECTED",
+    "notes": "near twin of an accepted take of the same subject, or mirrored light",
+    "at": "2026-11-29T16:54:05.632Z"
+  },
+  "frosting-clumps-a#7": {
+    "verdict": "REJECTED",
+    "notes": "near twin of an accepted take of the same subject, or mirrored light",
+    "at": "2026-11-29T16:54:05.758Z"
+  },
+  "frosting-clumps-a#8": {
+    "verdict": "REJECTED",
+    "notes": "near twin of an accepted take of the same subject, or mirrored light",
+    "at": "2026-11-29T16:54:05.893Z"
+  },
+  "frosting-clumps-a#11": {
+    "verdict": "REJECTED",
+    "notes": "near twin of an accepted take of the same subject, or mirrored light",
+    "at": "2026-11-29T16:54:06.021Z"
+  },
+  "frosting-clumps-a#13": {
+    "verdict": "REJECTED",
+    "notes": "near twin of an accepted take of the same subject, or mirrored light",
+    "at": "2026-11-29T16:54:06.145Z"
+  },
+  "frosting-clumps-a#14": {
+    "verdict": "REJECTED",
+    "notes": "near twin of an accepted take of the same subject, or mirrored light",
+    "at": "2026-11-29T16:54:06.271Z"
+  },
+  "frosting-clumps-a#15": {
+    "verdict": "REJECTED",
+    "notes": "near twin of an accepted take of the same subject, or mirrored light",
+    "at": "2026-11-29T16:54:06.408Z"
   }
 }

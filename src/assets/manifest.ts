@@ -655,15 +655,14 @@ export const GROUND_SOURCES: Readonly<Record<GroundTerrain, string>> = {
   volcanic: "none: PixelLab set grounds-lava (bead bzc.177)",
   snow: "none: PixelLab set grounds-snow (bead bzc.87)",
   sand: "none: PixelLab set grounds-sand (bead bzc.88)",
-  frosting: "none: PixelLab set grounds-frosting (bead bzc.115)",
+  frosting: "none: baked chocolate soil with sprinkles (bead bzc.193)",
   swamp: "none: PixelLab set grounds-swamp (bead bzc.126)",
 };
 
 /**
  * Texture period in cells: every land ground is baked to one 12-cell
  * (960 px) tileable texture since bead bzc.138 (tools/art/ground-bake.mjs,
- * art/bake/grounds.json), but the frosting: its icing take already tiles at
- * 5 cells and its long cream strokes would break at the bake's seams.
+ * art/bake/grounds.json).
  */
 const GROUND_PERIODS: Readonly<Record<GroundTerrain, number>> = {
   grass: 12,
@@ -674,7 +673,7 @@ const GROUND_PERIODS: Readonly<Record<GroundTerrain, number>> = {
   volcanic: 12,
   snow: 12,
   sand: 12,
-  frosting: 5,
+  frosting: 12,
   swamp: 12,
 };
 

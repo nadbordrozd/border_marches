@@ -3,15 +3,16 @@
  * non-blocking pieces the renderer strews over open ground (placed by
  * src/render/map/scenery.ts, docs/art/classes/decorations.md "Scenery").
  * Each is an accepted take cropped to its opaque box plus 1 px. A `clump`
- * stands on its bottom row; a `patch` lies flat on the ground. The candy
- * frosting has none (its look is being redesigned).
+ * stands on its bottom row; a `patch` lies flat on the ground. Every land
+ * ground has its own, the Candy Kingdom's chocolate (`frosting`) since bead
+ * bzc.193.
  */
 import type { ImageAsset } from "./manifest";
 import type { Terrain } from "../core/map/types";
 
 export type SceneryLayer = "clump" | "patch";
 
-export type SceneryTerrain = Exclude<Terrain, "water" | "frosting">;
+export type SceneryTerrain = Exclude<Terrain, "water">;
 
 export interface SceneryAsset extends ImageAsset {
   readonly category: "scenery";
@@ -137,6 +138,22 @@ const ROWS: Readonly<Record<SceneryTerrain, readonly Row[]>> = {
     ["moss", "patch", 90, 31, 1],
     ["lily-pool", "patch", 52, 28, 0.2],
     ["marsh-grass", "patch", 85, 33, 1.3],
+  ],
+  frosting: [
+    ["mint-bush", "clump", 57, 39, 1.1],
+    ["mint-shrub", "clump", 57, 40, 0.8],
+    ["truffle-rocks", "clump", 58, 42, 0.35],
+    ["truffle-pair", "clump", 58, 40, 0.3],
+    ["floss-grass", "clump", 55, 52, 1],
+    ["floss-tuft", "clump", 55, 52, 0.8],
+    ["wafer-log", "clump", 49, 45, 0.25],
+    ["sugar-flowers", "patch", 94, 29, 1.3],
+    ["mint-tufts", "patch", 92, 28, 1.3],
+    ["caramel-puddle", "patch", 58, 22, 0.2],
+    ["biscuit-crumbs", "patch", 94, 28, 0.45],
+    ["cream-puddle", "patch", 122, 29, 0.15],
+    ["pink-tufts", "patch", 125, 34, 0.9],
+    ["marshmallow-bits", "patch", 122, 25, 0.4],
   ],
 };
 

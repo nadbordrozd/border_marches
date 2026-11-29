@@ -115,7 +115,7 @@ export const DOODAD_DENSITY: Readonly<Record<GroundTerrain, number>> = {
   snow: 0.9,
   // Open dunes: sparse, so the ripples of the sand read.
   sand: 0.6,
-  // Smooth icing: sparse, so the frosting stays calm.
+  // Sparse: the candy decorations and scenery are the detail.
   frosting: 0.6,
   // Thick with reeds and bushes, but calm enough for the mud to read.
   swamp: 1,

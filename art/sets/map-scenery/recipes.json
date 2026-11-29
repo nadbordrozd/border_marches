@@ -175,6 +175,30 @@
       "height": 64,
       "seed": 19582,
       "subject": "Subject: one wide, very flat, sparse decoration of a dry golden steppe seen from above and a little from the front, spread across the image from left to right with gaps between its parts, each image a different one of these: a spread of short golden-olive grass tufts #a89838; a drift of small purple and white steppe flowers; a scatter of small tan pebbles; a patch of cracked bare earth with a few dry blades. Nearly the full image wide and only about half of the image tall."
+    },
+    {
+      "id": "frosting-clumps-a",
+      "concept": "CHOCOLATE COUNTRY CLUMPS",
+      "width": 64,
+      "height": 64,
+      "seed": 19601,
+      "subject": "Subject: one low candy-land decoration, each image a different one of these: a wide low round mint-green candy bush #5cb890 made of a few big leaf clumps with small pink sugar blossoms; two low rounded dark chocolate rocks #5c3020 with lit faces #8a5236 and a little cream icing #fff3e4 poured on top; a thick clump of tall pink candy-floss grass blades #f08cb4; a short fallen golden wafer stick log #d9a35c with pink cream filling showing at its end. Wide and low, about three quarters of the image wide and half of it tall."
+    },
+    {
+      "id": "frosting-patches-a",
+      "concept": "CHOCOLATE COUNTRY PATCHES",
+      "width": 128,
+      "height": 64,
+      "seed": 19602,
+      "subject": "Subject: one wide, very flat, sparse candy-land decoration seen from above and a little from the front, spread across the image from left to right with gaps between its parts, each image a different one of these: a drift of many tiny pink, white and yellow sugar flowers on short mint leaves; a wide spread of short mint-green grass tufts #5cb890; a small irregular shallow puddle of melted caramel #d9903c with a pale highlight; a scatter of small golden biscuit crumbs #d8a666. Nearly the full image wide and only about half of the image tall."
+    },
+    {
+      "id": "frosting-patches-b",
+      "concept": "CHOCOLATE COUNTRY PATCHES B",
+      "width": 128,
+      "height": 64,
+      "seed": 19603,
+      "subject": "Subject: one wide, very flat, sparse candy-land decoration seen from above and a little from the front, spread across the image from left to right with gaps between its parts, each image a different one of these: a small irregular shallow puddle of pale cream #fff0de; a spread of short pink candy grass tufts #f08cb4; a few flat round wafer stepping stones #d9a35c half sunk; a scatter of tiny white and pink marshmallow bits. Nearly the full image wide and only about half of the image tall."
     }
   ],
   "outputs": [
@@ -1555,6 +1579,216 @@
           "y": 17,
           "width": 111,
           "height": 31
+        }
+      ]
+    },
+    {
+      "path": "public/assets/terrain/scenery/frosting/mint-bush.png",
+      "from": "frosting-clumps-a#3",
+      "width": 57,
+      "height": 39,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 3,
+          "y": 14,
+          "width": 57,
+          "height": 39
+        }
+      ]
+    },
+    {
+      "path": "public/assets/terrain/scenery/frosting/mint-shrub.png",
+      "from": "frosting-clumps-a#1",
+      "width": 57,
+      "height": 40,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 4,
+          "y": 12,
+          "width": 57,
+          "height": 40
+        }
+      ]
+    },
+    {
+      "path": "public/assets/terrain/scenery/frosting/truffle-rocks.png",
+      "from": "frosting-clumps-a#4",
+      "width": 58,
+      "height": 42,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 3,
+          "y": 10,
+          "width": 58,
+          "height": 42
+        }
+      ]
+    },
+    {
+      "path": "public/assets/terrain/scenery/frosting/truffle-pair.png",
+      "from": "frosting-clumps-a#6",
+      "width": 58,
+      "height": 40,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 3,
+          "y": 12,
+          "width": 58,
+          "height": 40
+        }
+      ]
+    },
+    {
+      "path": "public/assets/terrain/scenery/frosting/floss-grass.png",
+      "from": "frosting-clumps-a#9",
+      "width": 55,
+      "height": 52,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 5,
+          "y": 6,
+          "width": 55,
+          "height": 52
+        }
+      ]
+    },
+    {
+      "path": "public/assets/terrain/scenery/frosting/floss-tuft.png",
+      "from": "frosting-clumps-a#10",
+      "width": 55,
+      "height": 52,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 4,
+          "y": 6,
+          "width": 55,
+          "height": 52
+        }
+      ]
+    },
+    {
+      "path": "public/assets/terrain/scenery/frosting/wafer-log.png",
+      "from": "frosting-clumps-a#12",
+      "width": 49,
+      "height": 45,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 7,
+          "y": 10,
+          "width": 49,
+          "height": 45
+        }
+      ]
+    },
+    {
+      "path": "public/assets/terrain/scenery/frosting/sugar-flowers.png",
+      "from": "frosting-patches-a#0",
+      "width": 94,
+      "height": 29,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 17,
+          "y": 19,
+          "width": 94,
+          "height": 29
+        }
+      ]
+    },
+    {
+      "path": "public/assets/terrain/scenery/frosting/mint-tufts.png",
+      "from": "frosting-patches-a#1",
+      "width": 92,
+      "height": 28,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 18,
+          "y": 19,
+          "width": 92,
+          "height": 28
+        }
+      ]
+    },
+    {
+      "path": "public/assets/terrain/scenery/frosting/caramel-puddle.png",
+      "from": "frosting-patches-a#2",
+      "width": 58,
+      "height": 22,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 34,
+          "y": 21,
+          "width": 58,
+          "height": 22
+        }
+      ]
+    },
+    {
+      "path": "public/assets/terrain/scenery/frosting/biscuit-crumbs.png",
+      "from": "frosting-patches-a#3",
+      "width": 94,
+      "height": 28,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 17,
+          "y": 18,
+          "width": 94,
+          "height": 28
+        }
+      ]
+    },
+    {
+      "path": "public/assets/terrain/scenery/frosting/cream-puddle.png",
+      "from": "frosting-patches-b#0",
+      "width": 122,
+      "height": 29,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 3,
+          "y": 27,
+          "width": 122,
+          "height": 29
+        }
+      ]
+    },
+    {
+      "path": "public/assets/terrain/scenery/frosting/pink-tufts.png",
+      "from": "frosting-patches-b#1",
+      "width": 125,
+      "height": 34,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 2,
+          "y": 21,
+          "width": 125,
+          "height": 34
+        }
+      ]
+    },
+    {
+      "path": "public/assets/terrain/scenery/frosting/marshmallow-bits.png",
+      "from": "frosting-patches-b#3",
+      "width": 122,
+      "height": 25,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 3,
+          "y": 28,
+          "width": 122,
+          "height": 25
         }
       ]
     }

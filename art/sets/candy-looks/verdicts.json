@@ -1,0 +1,502 @@
+{
+  "a-great-1#0": {
+    "verdict": "ACCEPTED",
+    "notes": "chocolate range with cream drips, shape kept, warm",
+    "at": "2026-11-28T23:20:30.091Z"
+  },
+  "a-great-1#1": {
+    "verdict": "REJECTED",
+    "notes": "duplicate of candidate 0",
+    "at": "2026-11-28T23:20:30.389Z"
+  },
+  "a-great-2#0": {
+    "verdict": "ACCEPTED",
+    "notes": "chocolate peaks with long icing drips, strong ridges",
+    "at": "2026-11-28T23:20:30.831Z"
+  },
+  "a-great-2#1": {
+    "verdict": "REJECTED",
+    "notes": "duplicate of candidate 0",
+    "at": "2026-11-28T23:20:31.205Z"
+  },
+  "a-great-3b#0": {
+    "verdict": "ACCEPTED",
+    "notes": "warm cream icing, no blue",
+    "at": "2026-11-28T23:20:31.723Z"
+  },
+  "a-great-3b#1": {
+    "verdict": "REJECTED",
+    "notes": "duplicate of candidate 0",
+    "at": "2026-11-28T23:20:32.047Z"
+  },
+  "a-great-3#0": {
+    "verdict": "REJECTED",
+    "notes": "icing came back blue-white, reads as snow",
+    "at": "2026-11-28T23:20:32.476Z"
+  },
+  "a-great-3#1": {
+    "verdict": "REJECTED",
+    "notes": "duplicate of candidate 0",
+    "at": "2026-11-28T23:20:32.798Z"
+  },
+  "a-massif-1#0": {
+    "verdict": "REJECTED",
+    "notes": "big blue-white gullies read as snow",
+    "at": "2026-11-28T23:20:33.372Z"
+  },
+  "a-massif-1#1": {
+    "verdict": "REJECTED",
+    "notes": "duplicate of candidate 0",
+    "at": "2026-11-28T23:20:33.740Z"
+  },
+  "a-massif-1b#0": {
+    "verdict": "REJECTED",
+    "notes": "icing gullies came back orange-yellow, reads as glow",
+    "at": "2026-11-28T23:20:34.027Z"
+  },
+  "a-massif-1b#1": {
+    "verdict": "REJECTED",
+    "notes": "duplicate of candidate 0",
+    "at": "2026-11-28T23:20:34.537Z"
+  },
+  "a-massif-2#0": {
+    "verdict": "REJECTED",
+    "notes": "icing blue-white",
+    "at": "2026-11-28T23:20:34.707Z"
+  },
+  "a-massif-2#1": {
+    "verdict": "REJECTED",
+    "notes": "duplicate of candidate 0",
+    "at": "2026-11-28T23:20:35.081Z"
+  },
+  "a-massif-2b#0": {
+    "verdict": "ACCEPTED",
+    "notes": "warm cream caps, chocolate ridges",
+    "at": "2026-11-28T23:20:35.517Z"
+  },
+  "a-massif-2b#1": {
+    "verdict": "REJECTED",
+    "notes": "duplicate of candidate 0",
+    "at": "2026-11-28T23:20:35.934Z"
+  },
+  "a-massif-3#0": {
+    "verdict": "ACCEPTED",
+    "notes": "low twin chocolate hills with cream caps",
+    "at": "2026-11-28T23:20:36.289Z"
+  },
+  "a-massif-3#1": {
+    "verdict": "REJECTED",
+    "notes": "duplicate of candidate 0",
+    "at": "2026-11-28T23:20:36.621Z"
+  },
+  "a-massif-4#0": {
+    "verdict": "ACCEPTED",
+    "notes": "three iced chocolate summits",
+    "at": "2026-11-28T23:20:36.965Z"
+  },
+  "a-massif-4#1": {
+    "verdict": "REJECTED",
+    "notes": "duplicate of candidate 0",
+    "at": "2026-11-28T23:20:37.293Z"
+  },
+  "a-small#0": {
+    "verdict": "ACCEPTED",
+    "notes": "whole tier mix in chocolate with icing",
+    "at": "2026-11-28T23:20:37.543Z"
+  },
+  "a-small#1": {
+    "verdict": "REJECTED",
+    "notes": "duplicate of candidate 0",
+    "at": "2026-11-28T23:20:37.778Z"
+  },
+  "a-test-snow#0": {
+    "verdict": "REJECTED",
+    "notes": "test take: icing too thin and white, superseded by a-great-1",
+    "at": "2026-11-28T23:20:38.133Z"
+  },
+  "a-test-snow#1": {
+    "verdict": "REJECTED",
+    "notes": "duplicate of candidate 0",
+    "at": "2026-11-28T23:20:38.300Z"
+  },
+  "b-great-1b#0": {
+    "verdict": "REJECTED",
+    "notes": "a look the user did not pick (bzc.193: chocolate)",
+    "at": "2026-11-29T16:54:30.909Z"
+  },
+  "b-great-1b#1": {
+    "verdict": "REJECTED",
+    "notes": "duplicate of candidate 0",
+    "at": "2026-11-28T23:20:38.895Z"
+  },
+  "b-great-1#0": {
+    "verdict": "REJECTED",
+    "notes": "garbled writing in the foot",
+    "at": "2026-11-28T23:20:39.121Z"
+  },
+  "b-great-1#1": {
+    "verdict": "REJECTED",
+    "notes": "duplicate of candidate 0",
+    "at": "2026-11-28T23:20:39.301Z"
+  },
+  "b-test-mesa#0": {
+    "verdict": "REJECTED",
+    "notes": "test take, superseded by b-great-2",
+    "at": "2026-11-28T23:20:39.515Z"
+  },
+  "b-test-mesa#1": {
+    "verdict": "REJECTED",
+    "notes": "duplicate of candidate 0",
+    "at": "2026-11-28T23:20:39.814Z"
+  },
+  "b-great-2#0": {
+    "verdict": "REJECTED",
+    "notes": "a look the user did not pick (bzc.193: chocolate)",
+    "at": "2026-11-29T16:54:31.013Z"
+  },
+  "b-great-2#1": {
+    "verdict": "REJECTED",
+    "notes": "duplicate of candidate 0",
+    "at": "2026-11-28T23:20:40.389Z"
+  },
+  "b-great-3#0": {
+    "verdict": "REJECTED",
+    "notes": "a look the user did not pick (bzc.193: chocolate)",
+    "at": "2026-11-29T16:54:31.125Z"
+  },
+  "b-great-3#1": {
+    "verdict": "REJECTED",
+    "notes": "duplicate of candidate 0",
+    "at": "2026-11-28T23:20:40.985Z"
+  },
+  "b-massif-1#0": {
+    "verdict": "REJECTED",
+    "notes": "a look the user did not pick (bzc.193: chocolate)",
+    "at": "2026-11-29T16:54:31.235Z"
+  },
+  "b-massif-1#1": {
+    "verdict": "REJECTED",
+    "notes": "duplicate of candidate 0",
+    "at": "2026-11-28T23:20:41.448Z"
+  },
+  "b-massif-2#0": {
+    "verdict": "REJECTED",
+    "notes": "a look the user did not pick (bzc.193: chocolate)",
+    "at": "2026-11-29T16:54:31.351Z"
+  },
+  "b-massif-2#1": {
+    "verdict": "REJECTED",
+    "notes": "duplicate of candidate 0",
+    "at": "2026-11-28T23:20:41.906Z"
+  },
+  "b-massif-3#0": {
+    "verdict": "REJECTED",
+    "notes": "a look the user did not pick (bzc.193: chocolate)",
+    "at": "2026-11-29T16:54:31.464Z"
+  },
+  "b-massif-3#1": {
+    "verdict": "REJECTED",
+    "notes": "duplicate of candidate 0",
+    "at": "2026-11-28T23:20:42.390Z"
+  },
+  "b-massif-4#0": {
+    "verdict": "REJECTED",
+    "notes": "a look the user did not pick (bzc.193: chocolate)",
+    "at": "2026-11-29T16:54:31.573Z"
+  },
+  "b-massif-4#1": {
+    "verdict": "REJECTED",
+    "notes": "duplicate of candidate 0",
+    "at": "2026-11-28T23:20:43.143Z"
+  },
+  "b-small#0": {
+    "verdict": "REJECTED",
+    "notes": "small tiers came back mint green, not cake",
+    "at": "2026-11-28T23:20:43.434Z"
+  },
+  "b-small#1": {
+    "verdict": "REJECTED",
+    "notes": "duplicate of candidate 0",
+    "at": "2026-11-28T23:20:43.642Z"
+  },
+  "b-small-b#0": {
+    "verdict": "REJECTED",
+    "notes": "a look the user did not pick (bzc.193: chocolate)",
+    "at": "2026-11-29T16:54:31.685Z"
+  },
+  "b-small-b#1": {
+    "verdict": "REJECTED",
+    "notes": "duplicate of candidate 0",
+    "at": "2026-11-28T23:20:44.183Z"
+  },
+  "c-great-1#0": {
+    "verdict": "REJECTED",
+    "notes": "a look the user did not pick (bzc.193: chocolate)",
+    "at": "2026-11-29T16:54:31.813Z"
+  },
+  "c-great-1#1": {
+    "verdict": "REJECTED",
+    "notes": "duplicate of candidate 0",
+    "at": "2026-11-28T23:27:10.546Z"
+  },
+  "c-test-crystal#0": {
+    "verdict": "REJECTED",
+    "notes": "a look the user did not pick (bzc.193: chocolate)",
+    "at": "2026-11-29T16:54:31.925Z"
+  },
+  "c-test-crystal#1": {
+    "verdict": "REJECTED",
+    "notes": "duplicate of candidate 0",
+    "at": "2026-11-28T23:27:10.943Z"
+  },
+  "c-great-2#0": {
+    "verdict": "REJECTED",
+    "notes": "drew a face on a crystal",
+    "at": "2026-11-28T23:27:11.077Z"
+  },
+  "c-great-2#1": {
+    "verdict": "REJECTED",
+    "notes": "duplicate of candidate 0",
+    "at": "2026-11-28T23:27:11.206Z"
+  },
+  "c-great-2b#0": {
+    "verdict": "REJECTED",
+    "notes": "a look the user did not pick (bzc.193: chocolate)",
+    "at": "2026-11-29T16:54:32.038Z"
+  },
+  "c-great-2b#1": {
+    "verdict": "REJECTED",
+    "notes": "duplicate of candidate 0",
+    "at": "2026-11-28T23:27:11.443Z"
+  },
+  "c-great-3#0": {
+    "verdict": "REJECTED",
+    "notes": "a look the user did not pick (bzc.193: chocolate)",
+    "at": "2026-11-29T16:54:32.147Z"
+  },
+  "c-great-3#1": {
+    "verdict": "REJECTED",
+    "notes": "duplicate of candidate 0",
+    "at": "2026-11-28T23:27:11.674Z"
+  },
+  "c-massif-1#0": {
+    "verdict": "REJECTED",
+    "notes": "drew faces",
+    "at": "2026-11-28T23:27:11.795Z"
+  },
+  "c-massif-1#1": {
+    "verdict": "REJECTED",
+    "notes": "duplicate of candidate 0",
+    "at": "2026-11-28T23:27:11.906Z"
+  },
+  "c-massif-1b#0": {
+    "verdict": "REJECTED",
+    "notes": "a look the user did not pick (bzc.193: chocolate)",
+    "at": "2026-11-29T16:54:32.259Z"
+  },
+  "c-massif-1b#1": {
+    "verdict": "REJECTED",
+    "notes": "duplicate of candidate 0",
+    "at": "2026-11-28T23:27:12.141Z"
+  },
+  "c-massif-2#0": {
+    "verdict": "REJECTED",
+    "notes": "drew faces",
+    "at": "2026-11-28T23:27:12.250Z"
+  },
+  "c-massif-2#1": {
+    "verdict": "REJECTED",
+    "notes": "duplicate of candidate 0",
+    "at": "2026-11-28T23:27:12.365Z"
+  },
+  "c-massif-2b#0": {
+    "verdict": "REJECTED",
+    "notes": "a look the user did not pick (bzc.193: chocolate)",
+    "at": "2026-11-29T16:54:32.372Z"
+  },
+  "c-massif-2b#1": {
+    "verdict": "REJECTED",
+    "notes": "duplicate of candidate 0",
+    "at": "2026-11-28T23:27:12.588Z"
+  },
+  "c-massif-3#0": {
+    "verdict": "REJECTED",
+    "notes": "a look the user did not pick (bzc.193: chocolate)",
+    "at": "2026-11-29T16:54:32.482Z"
+  },
+  "c-massif-3#1": {
+    "verdict": "REJECTED",
+    "notes": "duplicate of candidate 0",
+    "at": "2026-11-28T23:27:12.837Z"
+  },
+  "c-massif-4#0": {
+    "verdict": "REJECTED",
+    "notes": "drew faces",
+    "at": "2026-11-28T23:27:12.972Z"
+  },
+  "c-massif-4#1": {
+    "verdict": "REJECTED",
+    "notes": "duplicate of candidate 0",
+    "at": "2026-11-28T23:27:13.125Z"
+  },
+  "c-massif-4b#0": {
+    "verdict": "REJECTED",
+    "notes": "a look the user did not pick (bzc.193: chocolate)",
+    "at": "2026-11-29T16:54:32.591Z"
+  },
+  "c-massif-4b#1": {
+    "verdict": "REJECTED",
+    "notes": "duplicate of candidate 0",
+    "at": "2026-11-28T23:27:13.460Z"
+  },
+  "c-small#0": {
+    "verdict": "REJECTED",
+    "notes": "lettering on a peak and orange streaks",
+    "at": "2026-11-28T23:27:13.590Z"
+  },
+  "c-small#1": {
+    "verdict": "REJECTED",
+    "notes": "duplicate of candidate 0",
+    "at": "2026-11-28T23:27:13.708Z"
+  },
+  "c-smallb#0": {
+    "verdict": "REJECTED",
+    "notes": "a look the user did not pick (bzc.193: chocolate)",
+    "at": "2026-11-29T16:54:32.700Z"
+  },
+  "c-smallb#1": {
+    "verdict": "REJECTED",
+    "notes": "duplicate of candidate 0",
+    "at": "2026-11-28T23:27:13.942Z"
+  },
+  "a-great-2-pink#0": {
+    "verdict": "ACCEPTED",
+    "notes": "strawberry icing drips: unmistakably candy",
+    "at": "2026-11-28T23:27:14.058Z"
+  },
+  "a-great-2-pink#1": {
+    "verdict": "REJECTED",
+    "notes": "duplicate of candidate 0",
+    "at": "2026-11-28T23:27:14.187Z"
+  },
+  "a-massif-4-pink#0": {
+    "verdict": "ACCEPTED",
+    "notes": "strawberry iced chocolate summits",
+    "at": "2026-11-28T23:27:14.330Z"
+  },
+  "a-massif-4-pink#1": {
+    "verdict": "REJECTED",
+    "notes": "duplicate of candidate 0",
+    "at": "2026-11-28T23:27:14.451Z"
+  },
+  "a-small-pink#0": {
+    "verdict": "ACCEPTED",
+    "notes": "strawberry iced chocolate tier mix",
+    "at": "2026-11-28T23:27:14.578Z"
+  },
+  "a-small-pink#1": {
+    "verdict": "REJECTED",
+    "notes": "duplicate of candidate 0",
+    "at": "2026-11-28T23:27:14.712Z"
+  },
+  "a-great-4#0": {
+    "verdict": "ACCEPTED",
+    "notes": "chocolate ridges from the grass range, cream drips",
+    "at": "2026-11-29T16:54:21.329Z"
+  },
+  "a-great-4#1": {
+    "verdict": "REJECTED",
+    "notes": "duplicate of candidate 0",
+    "at": "2026-11-29T16:54:21.433Z"
+  },
+  "a-great-5#0": {
+    "verdict": "ACCEPTED",
+    "notes": "rounded twin domes with strawberry drips",
+    "at": "2026-11-29T16:54:21.540Z"
+  },
+  "a-great-5#1": {
+    "verdict": "REJECTED",
+    "notes": "duplicate of candidate 0",
+    "at": "2026-11-29T16:54:21.645Z"
+  },
+  "a-great-6#0": {
+    "verdict": "REJECTED",
+    "notes": "grey rock left beside the icing",
+    "at": "2026-11-29T16:54:21.749Z"
+  },
+  "a-great-6#1": {
+    "verdict": "REJECTED",
+    "notes": "duplicate of candidate 0",
+    "at": "2026-11-29T16:54:21.855Z"
+  },
+  "a-great-6b#0": {
+    "verdict": "ACCEPTED",
+    "notes": "sharp chocolate summit, cream down both sides",
+    "at": "2026-11-29T16:54:21.963Z"
+  },
+  "a-great-6b#1": {
+    "verdict": "REJECTED",
+    "notes": "duplicate of candidate 0",
+    "at": "2026-11-29T16:54:22.073Z"
+  },
+  "a-massif-5#0": {
+    "verdict": "ACCEPTED",
+    "notes": "strawberry iced massif",
+    "at": "2026-11-29T16:54:22.190Z"
+  },
+  "a-massif-5#1": {
+    "verdict": "REJECTED",
+    "notes": "duplicate of candidate 0",
+    "at": "2026-11-29T16:54:22.304Z"
+  },
+  "a-massif-6#0": {
+    "verdict": "ACCEPTED",
+    "notes": "twin creamed summits",
+    "at": "2026-11-29T16:54:22.416Z"
+  },
+  "a-massif-6#1": {
+    "verdict": "REJECTED",
+    "notes": "duplicate of candidate 0",
+    "at": "2026-11-29T16:54:22.530Z"
+  },
+  "a-massif-7#0": {
+    "verdict": "ACCEPTED",
+    "notes": "low ridge with a little pink icing",
+    "at": "2026-11-29T16:54:22.652Z"
+  },
+  "a-massif-7#1": {
+    "verdict": "REJECTED",
+    "notes": "duplicate of candidate 0",
+    "at": "2026-11-29T16:54:22.767Z"
+  },
+  "a-massif-8#0": {
+    "verdict": "REJECTED",
+    "notes": "flat cut base, sits as a rectangle",
+    "at": "2026-11-29T16:54:22.878Z"
+  },
+  "a-massif-8#1": {
+    "verdict": "REJECTED",
+    "notes": "duplicate of candidate 0",
+    "at": "2026-11-29T16:54:22.996Z"
+  },
+  "a-small-2#0": {
+    "verdict": "ACCEPTED",
+    "notes": "strawberry tier mix (the grey first summit is not used)",
+    "at": "2026-11-29T16:54:23.117Z"
+  },
+  "a-small-2#1": {
+    "verdict": "REJECTED",
+    "notes": "duplicate of candidate 0",
+    "at": "2026-11-29T16:54:23.226Z"
+  },
+  "a-small-3#0": {
+    "verdict": "ACCEPTED",
+    "notes": "cream tier mix with bare chocolate hummocks",
+    "at": "2026-11-29T16:54:23.353Z"
+  },
+  "a-small-3#1": {
+    "verdict": "REJECTED",
+    "notes": "duplicate of candidate 0",
+    "at": "2026-11-29T16:54:23.468Z"
+  }
+}

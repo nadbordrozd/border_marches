@@ -87,6 +87,27 @@ export const DUST_ROAD_COLOURS: readonly (readonly [number, number, number])[] =
     [0xea, 0xd0, 0xa6],
   ];
 
+/**
+ * The road over the chocolate ground of the Candy Kingdom (bead bzc.193): a
+ * pale biscuit track with a cocoa edge; a brown dirt track would vanish
+ * into the soil. Same codes as {@link ROAD_COLOURS}.
+ */
+export const BISCUIT_ROAD_COLOURS: readonly (readonly [
+  number,
+  number,
+  number,
+])[] = [
+  [0, 0, 0],
+  [0x4a, 0x26, 0x14],
+  [0x80, 0x52, 0x30],
+  [0x98, 0x68, 0x40],
+  [0xdc, 0xb0, 0x74],
+  [0xc8, 0x98, 0x60],
+  [0xec, 0xc8, 0x8e],
+  [0xae, 0x7c, 0x4a],
+  [0xfa, 0xe2, 0xb4],
+];
+
 const RUT_OFFSET = 1.9;
 const RUT_DASH = 9;
 const RUT_HUB = 14;

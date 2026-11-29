@@ -273,5 +273,42 @@
         "height": 232
       }
     ]
+  },
+  "candy-backdrop-choc": {
+    "id": "candy-backdrop-choc",
+    "status": "DONE",
+    "endpoint": "edit-image-pixen",
+    "jobId": "5205cc25-7968-4306-b07c-8980a8ebc6a7",
+    "submittedAt": "2026-11-29T16:51:38.299Z",
+    "request": {
+      "endpoint": "edit-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "Change only the ground: the white and pink snowy floor becomes milk chocolate cake soil #7d4b33 with a darker shade and scattered rainbow sprinkles; the pink path becomes a pale biscuit track #dcb074. Keep the sky, hills, castle, candy canes, lollipops, gingerbread houses, composition and pixel style."
+        }
+      ],
+      "image": "take town-backdrops/candy-backdrop-a#0 sha256 823e446e2cee738e06bffb0b853058b4017e7124547708ca4886cecdaa459f9f",
+      "width": 256,
+      "height": 232,
+      "seed": 19701,
+      "no_background": false,
+      "description": "Change only the ground: the white and pink snowy floor becomes milk chocolate cake soil #7d4b33 with a darker shade and scattered rainbow sprinkles; the pink path becomes a pale biscuit track #dcb074. Keep the sky, hills, castle, candy canes, lollipops, gingerbread houses, composition and pixel style. Must not include: text, characters."
+    },
+    "at": "2026-11-29T16:51:58.837Z",
+    "candidates": [
+      {
+        "file": "candy-backdrop-choc-0.png",
+        "sha256": "bb581903a175a90e956dd6d5750d877ca7330ec1959ac1b09ea76af0609a4b79",
+        "width": 256,
+        "height": 232
+      },
+      {
+        "file": "candy-backdrop-choc-1.png",
+        "sha256": "bb581903a175a90e956dd6d5750d877ca7330ec1959ac1b09ea76af0609a4b79",
+        "width": 256,
+        "height": 232
+      }
+    ]
   }
 }

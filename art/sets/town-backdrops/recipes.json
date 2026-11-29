@@ -7,7 +7,11 @@
   "shared": {},
   "defaults": {
     "endpoint": "generate-image-v2",
-    "fragments": ["style", "light-south-west", "class-town-backdrop"],
+    "fragments": [
+      "style",
+      "light-south-west",
+      "class-town-backdrop"
+    ],
     "noBackground": false,
     "width": 256,
     "height": 232
@@ -65,6 +69,21 @@
       },
       "subject": "Subject: a cosy dwarf foundry valley in the mountains at evening, homely and not hellish. Sky warm amber #f0b060 fading to soft peach #f6d6b0 at the horizon with two chunky white steam clouds #f4f1ea; on the horizon a range of blue-grey mountains #6f6f86 with a carved stone dwarf gate in the rock and three tall copper smokestacks #c7683a puffing small white steam; the open ground is calm warm charcoal basalt #5a4f4c with #463d3b shadows laid as big flat flagstones, a few small coal lumps; at the far left and right edges brass pipes #d9a634, big gears, wooden crates, a coal heap and a copper kettle frame the scene.",
       "negative": "lava, fire, black smoke, red sky, yellow roofs"
+    },
+    {
+      "id": "candy-backdrop-choc",
+      "concept": "CANDY BACKDROP on chocolate ground (bead bzc.193)",
+      "endpoint": "edit-image-pixen",
+      "fragments": [],
+      "noBackground": false,
+      "width": 256,
+      "height": 232,
+      "seed": 19701,
+      "edit": {
+        "take": "candy-backdrop-a#0"
+      },
+      "subject": "Change only the ground: the white and pink snowy floor becomes milk chocolate cake soil #7d4b33 with a darker shade and scattered rainbow sprinkles; the pink path becomes a pale biscuit track #dcb074. Keep the sky, hills, castle, candy canes, lollipops, gingerbread houses, composition and pixel style.",
+      "negative": "text, characters"
     }
   ],
   "outputs": [
@@ -73,35 +92,75 @@
       "from": "realm-backdrop-a#0",
       "width": 256,
       "height": 224,
-      "steps": [{ "op": "crop", "x": 0, "y": 4, "width": 256, "height": 224 }]
+      "steps": [
+        {
+          "op": "crop",
+          "x": 0,
+          "y": 4,
+          "width": 256,
+          "height": 224
+        }
+      ]
     },
     {
       "path": "public/assets/towns/backdrops/undead.png",
       "from": "restless-backdrop-a#0",
       "width": 256,
       "height": 224,
-      "steps": [{ "op": "crop", "x": 0, "y": 4, "width": 256, "height": 224 }]
+      "steps": [
+        {
+          "op": "crop",
+          "x": 0,
+          "y": 4,
+          "width": 256,
+          "height": 224
+        }
+      ]
     },
     {
       "path": "public/assets/towns/backdrops/goblins.png",
       "from": "horde-backdrop-a#0",
       "width": 256,
       "height": 224,
-      "steps": [{ "op": "crop", "x": 0, "y": 4, "width": 256, "height": 224 }]
+      "steps": [
+        {
+          "op": "crop",
+          "x": 0,
+          "y": 4,
+          "width": 256,
+          "height": 224
+        }
+      ]
     },
     {
       "path": "public/assets/towns/backdrops/candy.png",
-      "from": "candy-backdrop-a#0",
+      "from": "candy-backdrop-choc#0",
       "width": 256,
       "height": 224,
-      "steps": [{ "op": "crop", "x": 0, "y": 4, "width": 256, "height": 224 }]
+      "steps": [
+        {
+          "op": "crop",
+          "x": 0,
+          "y": 4,
+          "width": 256,
+          "height": 224
+        }
+      ]
     },
     {
       "path": "public/assets/towns/backdrops/dwarves.png",
       "from": "dwarves-backdrop-a#0",
       "width": 256,
       "height": 224,
-      "steps": [{ "op": "crop", "x": 0, "y": 4, "width": 256, "height": 224 }]
+      "steps": [
+        {
+          "op": "crop",
+          "x": 0,
+          "y": 4,
+          "width": 256,
+          "height": 224
+        }
+      ]
     }
   ]
 }

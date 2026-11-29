@@ -21,6 +21,7 @@ const GROUND_MEAN: Readonly<Record<string, Rgb>> = {
   snow: [213, 227, 245],
   sand: [228, 185, 98],
   swamp: [79, 80, 45],
+  frosting: [125, 75, 51],
 };
 
 export const SCENERY_TONE: Readonly<
@@ -49,6 +50,9 @@ export const SCENERY_TONE: Readonly<
 const GROUND_TONE: Readonly<Record<string, { blend: number; gain: number }>> = {
   volcanic: { blend: 0, gain: 1.14 },
   swamp: { blend: 0.7, gain: 1.04 },
+  // The candy pieces keep most of their colour against the chocolate, as
+  // the candy trees and decorations round them do.
+  frosting: { blend: 0.6, gain: 1 },
   snow: { blend: 0.3, gain: 0.94 },
   sand: { blend: 0.4, gain: 0.95 },
 };

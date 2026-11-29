@@ -57,6 +57,7 @@ import { bayer, driftAt, driftGrid } from "./ground-noise";
 import { groundReview, scaleTint } from "./ground-review";
 import { hash4 } from "./hash";
 import {
+  BISCUIT_ROAD_COLOURS,
   DUST_ROAD_COLOURS,
   ROAD_COLOURS,
   ROAD_PIXEL,
@@ -219,8 +220,9 @@ export interface GroundSources {
  * darkest, whose cracked rock runs out over every other ground; then the
  * desert sand (bead bzc.88), last so that the ranks (and the spill shapes)
  * of every older ground stay as they were: its drifting sand runs out over
- * the grounds round it. The Candy Kingdom's frosting (bead bzc.115) comes
- * after it for the same reason: its icing runs out over its neighbours.
+ * the grounds round it. The Candy Kingdom's frosting (bead bzc.115, drawn as
+ * chocolate since bzc.193) comes
+ * after it for the same reason: its soil runs out over its neighbours.
  * The swamp (bead bzc.126) comes last for the same reason: its mud and
  * reeds creep out over the grounds round it.
  */
@@ -338,7 +340,7 @@ const RIM: Readonly<Record<GroundTerrain, Rim>> = {
   snow: { line: [0.8, 0.84, 0.92], band: [0.93, 0.95, 0.98], width: 5 },
   volcanic: { line: [0.7, 0.68, 0.7], band: [0.88, 0.87, 0.88], width: 3 },
   sand: { line: [0.82, 0.78, 0.74], band: [0.95, 0.93, 0.9], width: 5 },
-  frosting: { line: [0.86, 0.78, 0.82], band: [0.95, 0.92, 0.94], width: 4 },
+  frosting: { line: [0.7, 0.66, 0.66], band: [0.87, 0.85, 0.85], width: 4 },
   swamp: { line: [0.7, 0.72, 0.7], band: [0.88, 0.89, 0.86], width: 4 },
 };
 
@@ -691,7 +693,7 @@ const FOREST_SHADE: Readonly<
   volcanic: [26, 20, 20],
   snow: [60, 78, 96],
   sand: [120, 88, 44],
-  frosting: [150, 70, 110],
+  frosting: [36, 16, 8],
   swamp: [24, 36, 20],
 };
 
@@ -725,7 +727,7 @@ const DRIFT_TINT: Readonly<
   snow: { low: [0.97, 0.98, 1.0], high: [1.01, 1.01, 1.0] },
   volcanic: { low: [0.95, 0.95, 0.97], high: [1.04, 1.03, 1.03] },
   sand: { low: [0.97, 0.96, 0.94], high: [1.02, 1.02, 1.03] },
-  frosting: { low: [0.98, 0.97, 0.98], high: [1.01, 1.01, 1.01] },
+  frosting: { low: [0.93, 0.92, 0.93], high: [1.06, 1.04, 1.0] },
   swamp: { low: [0.95, 0.96, 0.95], high: [1.04, 1.04, 1.0] },
 };
 
@@ -773,7 +775,7 @@ const PATCH: Readonly<
   snow: { earth: [198, 202, 210], mix: 0.4 },
   volcanic: { earth: [108, 90, 80], mix: 0.42 },
   sand: { earth: [206, 176, 124], mix: 0.4 },
-  frosting: { earth: [228, 190, 176], mix: 0.4 },
+  frosting: { earth: [184, 132, 92], mix: 0.45 },
   swamp: { earth: [108, 94, 66], mix: 0.5 },
 };
 
@@ -1326,6 +1328,7 @@ export function paintGround(
             const rank = code & 15;
             const ground = GROUND_RANK[rank] ?? "grass";
             if (ground === "badlands") roadColours = DUST_ROAD_COLOURS;
+            if (ground === "frosting") roadColours = BISCUIT_ROAD_COLOURS;
             let lit = true;
             if (patchList.length > 0 && inPatch(wx, wy)) {
               // Trodden earth under a building.

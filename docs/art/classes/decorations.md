@@ -219,7 +219,11 @@ know it.
   sprite: flower drifts, grass tufts, pebbles, twigs, bones, puddles and
   pools (purely visual), snow drifts, sand ripples, ash, cinders.
 - Grounds: grass, jungle, steppe, badlands, wasteland, volcanic, snow,
-  sand, swamp. The candy frosting has none (its look is being redesigned).
+  sand, swamp, and since bead bzc.193 the candy `frosting` (chocolate): mint
+  bushes, iced truffle rocks, pink candy grass, a wafer roll; sugar flowers,
+  mint and pink tufts, caramel and cream puddles, biscuit crumbs and
+  marshmallow bits (`frosting-*` recipes, 3 calls, US$0.24). Round golden
+  wafer stepping stones were rejected: they read as coins.
 - **Calmer than pickups.** The renderer draws a toned copy
   (`src/render/map/scenery-paint.ts`): the black outline becomes a dark tone
   of the ground and colours move part of the way to the ground's mean. No

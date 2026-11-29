@@ -1227,7 +1227,7 @@ export const PEAK_UNDER: Readonly<
   volcanic: [62, 46, 42],
   snow: [110, 118, 132],
   sand: [154, 108, 60],
-  frosting: [166, 70, 112],
+  frosting: [86, 48, 30],
   swamp: [72, 76, 48],
 };
 

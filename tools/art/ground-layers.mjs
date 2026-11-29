@@ -16,6 +16,7 @@
 //   ripples   shallow wind ripples, a light crest beside a shaded trough
 //   stones    small angular stones with a lit side and a cast shadow
 //   craters   small shallow impact craters
+//   sprinkles short sugar strands in a few colours (bead bzc.193)
 
 const modulo = (v, by) => ((v % by) + by) % by;
 
@@ -316,6 +317,40 @@ const LAYERS = {
             scale(rgb, i, 1 - (o.shadow ?? 0.25));
           }
         }
+    }
+  },
+
+  sprinkles(rgb, period, o, salt) {
+    // Short sugar strands at any angle, each one of `colours`, with a one
+    // pixel shadow away from the sun (bead bzc.193, the chocolate ground).
+    const colours = o.colours.map(parseHex);
+    const [lMin, lMax] = o.length;
+    const clump = noise(period, lattice(period, o.clump ?? 120), salt + 50);
+    let placed = 0;
+    for (let k = 0; placed < o.count && k < o.count * 8; k += 1) {
+      const cx = Math.floor(hash(k, 1, salt) * period);
+      const cy = Math.floor(hash(k, 2, salt) * period);
+      if (hash(k, 3, salt) > clump(cx, cy) * 1.4) continue;
+      placed += 1;
+      const angle = hash(k, 4, salt) * Math.PI;
+      const length = lMin + (lMax - lMin) * hash(k, 5, salt);
+      const colour = colours[Math.floor(hash(k, 6, salt) * colours.length)];
+      const thick = o.thick ?? 2;
+      const ux = Math.cos(angle);
+      const uy = Math.sin(angle);
+      const cells = new Set();
+      for (let t = 0; t <= length; t += 0.5)
+        for (let w = 0; w < thick; w += 1)
+          cells.add(`${Math.round(cx + ux * t - uy * w * 0.9)},${Math.round(cy + uy * t + ux * w * 0.9)}`);
+      for (const cell of cells) {
+        const [x, y] = cell.split(",").map(Number);
+        if (!cells.has(`${x + 1},${y - 1}`))
+          scale(rgb, (modulo(y - 1, period) * period + modulo(x + 1, period)) * 3, 1 - (o.shadow ?? 0.18));
+      }
+      for (const cell of cells) {
+        const [x, y] = cell.split(",").map(Number);
+        mix(rgb, (modulo(y, period) * period + modulo(x, period)) * 3, colour, o.alpha ?? 1);
+      }
     }
   },
 

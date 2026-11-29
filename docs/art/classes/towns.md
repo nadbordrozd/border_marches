@@ -111,6 +111,9 @@ follows the two sections above with no new rule; its calls:
   horizon, icing-white ground with faint pink shadows and sprinkles, a pink
   frosting path, lollipop trees, candy canes and iced gingerbread mounds at
   the edges; style image the accepted Candy fort town.
+  Since bead bzc.193 the floor matches the chocolate ground: an
+  `edit-image-pixen` of that take (`candy-backdrop-choc`) made the ground
+  milk chocolate with sprinkles and the path a biscuit track.
 - **Buildings.** Style image the Candy fort town (`@candy`). The halls are
   one gingerbread layer cake growing (two tiers; three tiers with a
   cuckoo-clock gable; three wide tiers under a pink frosting dome with a

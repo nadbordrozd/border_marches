@@ -1978,5 +1978,266 @@
         "height": 64
       }
     ]
+  },
+  "frosting-clumps-a": {
+    "id": "frosting-clumps-a",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "028b3753-ffd1-4858-901c-3c7a7a35aef7",
+    "submittedAt": "2026-11-29T16:50:07.653Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-doodad.txt",
+          "text": "Class: one small calm terrain decoration for a strategy map, seen in three-quarter view looking slightly down, much smaller and less saturated than units, a thin dark outline, simple shapes, flat colours with one shadow tone, no face. It sits directly on the empty transparent background: nothing is drawn under it, no ground patch, no soil disc and no shadow."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: one low candy-land decoration, each image a different one of these: a wide low round mint-green candy bush #5cb890 made of a few big leaf clumps with small pink sugar blossoms; two low rounded dark chocolate rocks #5c3020 with lit faces #8a5236 and a little cream icing #fff3e4 poured on top; a thick clump of tall pink candy-floss grass blades #f08cb4; a short fallen golden wafer stick log #d9a35c with pink cream filling showing at its end. Wide and low, about three quarters of the image wide and half of it tall."
+        }
+      ],
+      "image_size": {
+        "width": 64,
+        "height": 64
+      },
+      "no_background": true,
+      "seed": 19601,
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one small calm terrain decoration for a strategy map, seen in three-quarter view looking slightly down, much smaller and less saturated than units, a thin dark outline, simple shapes, flat colours with one shadow tone, no face. It sits directly on the empty transparent background: nothing is drawn under it, no ground patch, no soil disc and no shadow. Subject: one low candy-land decoration, each image a different one of these: a wide low round mint-green candy bush #5cb890 made of a few big leaf clumps with small pink sugar blossoms; two low rounded dark chocolate rocks #5c3020 with lit faces #8a5236 and a little cream icing #fff3e4 poured on top; a thick clump of tall pink candy-floss grass blades #f08cb4; a short fallen golden wafer stick log #d9a35c with pink cream filling showing at its end. Wide and low, about three quarters of the image wide and half of it tall. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, pedestal, ground plate, soil disc, grass square, platform, background, badge, character, building, person, animal, coins, gold, gem, chest, sack, flower pot, square tile."
+    },
+    "at": "2026-11-29T16:51:30.389Z",
+    "usageUsd": 0.08194013770421346,
+    "candidates": [
+      {
+        "file": "frosting-clumps-a-0.png",
+        "sha256": "435e99f3ba91a3aac9335368150b3cdeec6645ba2c6ce42776c71362c7f16d4c",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "frosting-clumps-a-1.png",
+        "sha256": "77c98bd8481d473ef8edfe6229bd863f994736ec77c568541bd23afc609eeb9b",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "frosting-clumps-a-2.png",
+        "sha256": "46f4163a0313ae35b06e7361d1e390e20ea4cfe6921dfdd19f9c5004114320b6",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "frosting-clumps-a-3.png",
+        "sha256": "c0b4c755c50601382556e40d735b10a141b83dec31d989da2e9a35440c0e0e3e",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "frosting-clumps-a-4.png",
+        "sha256": "f6b948e5bce9e09c350a309512a782703ff465fba107231d0c9a332684b7f568",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "frosting-clumps-a-5.png",
+        "sha256": "45ba9d35159cb802d8f493bab5316844f5ec35ed51e858a3bd15feb42ded8499",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "frosting-clumps-a-6.png",
+        "sha256": "ed194881b5ab07157b3e88a43005931b13b63294cc5b8000f0bd1d083dcc48df",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "frosting-clumps-a-7.png",
+        "sha256": "e4db31f039ffa710ecccca27d47f94b617385adb6cc061b51372f3fc71ea3e4a",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "frosting-clumps-a-8.png",
+        "sha256": "27bc00e5338f3b4e830973febae21e136dfd0cdfbaa6756e87a6be56a3dbbdc6",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "frosting-clumps-a-9.png",
+        "sha256": "8830a9bae667c24fdbbdd5149b218184b6cbd7b885ef1ebbfd0b8182b30b849d",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "frosting-clumps-a-10.png",
+        "sha256": "784f01b072c09be95ed69b0843c95627ac0bdda732fdacfcddf357c9acb9d701",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "frosting-clumps-a-11.png",
+        "sha256": "1b2d5e08fd5cc6f2f8fec29e2864eb451986bc6a6a9047fadf8cdc39da511f87",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "frosting-clumps-a-12.png",
+        "sha256": "90d119da54518dfd70d2f0352a2a77af585ce0dac627347323af5262e188e122",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "frosting-clumps-a-13.png",
+        "sha256": "c13129719a5a899fea86e0585d9d747d869715b6ebf744a078cf9f139d56da18",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "frosting-clumps-a-14.png",
+        "sha256": "1a0fed44350e85b5a320673d07f66a25ae94c4d039f102428546415593ff1dd2",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "frosting-clumps-a-15.png",
+        "sha256": "f744e6d5e11b6a3f2cb7fa57d36074c62a9dec1ba9dd6c923d253281401b5e2e",
+        "width": 64,
+        "height": 64
+      }
+    ]
+  },
+  "frosting-patches-a": {
+    "id": "frosting-patches-a",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "f9b2232d-3d1d-4a69-a52c-5a87ec4e0bc3",
+    "submittedAt": "2026-11-29T16:51:30.460Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-doodad.txt",
+          "text": "Class: one small calm terrain decoration for a strategy map, seen in three-quarter view looking slightly down, much smaller and less saturated than units, a thin dark outline, simple shapes, flat colours with one shadow tone, no face. It sits directly on the empty transparent background: nothing is drawn under it, no ground patch, no soil disc and no shadow."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: one wide, very flat, sparse candy-land decoration seen from above and a little from the front, spread across the image from left to right with gaps between its parts, each image a different one of these: a drift of many tiny pink, white and yellow sugar flowers on short mint leaves; a wide spread of short mint-green grass tufts #5cb890; a small irregular shallow puddle of melted caramel #d9903c with a pale highlight; a scatter of small golden biscuit crumbs #d8a666. Nearly the full image wide and only about half of the image tall."
+        }
+      ],
+      "image_size": {
+        "width": 128,
+        "height": 64
+      },
+      "no_background": true,
+      "seed": 19602,
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one small calm terrain decoration for a strategy map, seen in three-quarter view looking slightly down, much smaller and less saturated than units, a thin dark outline, simple shapes, flat colours with one shadow tone, no face. It sits directly on the empty transparent background: nothing is drawn under it, no ground patch, no soil disc and no shadow. Subject: one wide, very flat, sparse candy-land decoration seen from above and a little from the front, spread across the image from left to right with gaps between its parts, each image a different one of these: a drift of many tiny pink, white and yellow sugar flowers on short mint leaves; a wide spread of short mint-green grass tufts #5cb890; a small irregular shallow puddle of melted caramel #d9903c with a pale highlight; a scatter of small golden biscuit crumbs #d8a666. Nearly the full image wide and only about half of the image tall. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, pedestal, ground plate, soil disc, grass square, platform, background, badge, character, building, person, animal, coins, gold, gem, chest, sack, flower pot, square tile."
+    },
+    "at": "2026-11-29T16:52:28.836Z",
+    "usageUsd": 0.08080472720993889,
+    "candidates": [
+      {
+        "file": "frosting-patches-a-0.png",
+        "sha256": "87c7a702b8e991fac455b707582883a260f5c0e2e11eb30d6b2642565c3839e1",
+        "width": 128,
+        "height": 64
+      },
+      {
+        "file": "frosting-patches-a-1.png",
+        "sha256": "704f9c27f8338044276a3611c92d64304d06c5ce7b59602d024977e8690ea80f",
+        "width": 128,
+        "height": 64
+      },
+      {
+        "file": "frosting-patches-a-2.png",
+        "sha256": "93226d155ed15cd946f0ec052fdce35899644c0f683d7df77b3ba46a15b2f2fb",
+        "width": 128,
+        "height": 64
+      },
+      {
+        "file": "frosting-patches-a-3.png",
+        "sha256": "618d5d691b0e9f711e888c550c608350aab82ae54c8d72ae8af72e4d41339e1f",
+        "width": 128,
+        "height": 64
+      }
+    ]
+  },
+  "frosting-patches-b": {
+    "id": "frosting-patches-b",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "edade2bc-1107-4a1d-989b-59819e6c02d0",
+    "submittedAt": "2026-11-29T16:52:28.977Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-doodad.txt",
+          "text": "Class: one small calm terrain decoration for a strategy map, seen in three-quarter view looking slightly down, much smaller and less saturated than units, a thin dark outline, simple shapes, flat colours with one shadow tone, no face. It sits directly on the empty transparent background: nothing is drawn under it, no ground patch, no soil disc and no shadow."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: one wide, very flat, sparse candy-land decoration seen from above and a little from the front, spread across the image from left to right with gaps between its parts, each image a different one of these: a small irregular shallow puddle of pale cream #fff0de; a spread of short pink candy grass tufts #f08cb4; a few flat round wafer stepping stones #d9a35c half sunk; a scatter of tiny white and pink marshmallow bits. Nearly the full image wide and only about half of the image tall."
+        }
+      ],
+      "image_size": {
+        "width": 128,
+        "height": 64
+      },
+      "no_background": true,
+      "seed": 19603,
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one small calm terrain decoration for a strategy map, seen in three-quarter view looking slightly down, much smaller and less saturated than units, a thin dark outline, simple shapes, flat colours with one shadow tone, no face. It sits directly on the empty transparent background: nothing is drawn under it, no ground patch, no soil disc and no shadow. Subject: one wide, very flat, sparse candy-land decoration seen from above and a little from the front, spread across the image from left to right with gaps between its parts, each image a different one of these: a small irregular shallow puddle of pale cream #fff0de; a spread of short pink candy grass tufts #f08cb4; a few flat round wafer stepping stones #d9a35c half sunk; a scatter of tiny white and pink marshmallow bits. Nearly the full image wide and only about half of the image tall. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, pedestal, ground plate, soil disc, grass square, platform, background, badge, character, building, person, animal, coins, gold, gem, chest, sack, flower pot, square tile."
+    },
+    "at": "2026-11-29T16:53:41.028Z",
+    "usageUsd": 0.08066105002827115,
+    "candidates": [
+      {
+        "file": "frosting-patches-b-0.png",
+        "sha256": "0f57ec672a3eb49514595e836e71db544059b27d3d73219d2b2f00d6a85765d0",
+        "width": 128,
+        "height": 64
+      },
+      {
+        "file": "frosting-patches-b-1.png",
+        "sha256": "0a03a61fe11de3dc48f70e6abc84e9402adb365ce2a9a25c007ea1c9a3e7ec9f",
+        "width": 128,
+        "height": 64
+      },
+      {
+        "file": "frosting-patches-b-2.png",
+        "sha256": "9ec91a38f27b2363d55fd284c1947a9be120f187a865c881dd6359461248487d",
+        "width": 128,
+        "height": 64
+      },
+      {
+        "file": "frosting-patches-b-3.png",
+        "sha256": "4416f52742901c98a820a5012aecc21e547998c67f5e0462fcc90e66124e8d06",
+        "width": 128,
+        "height": 64
+      }
+    ]
   }
 }

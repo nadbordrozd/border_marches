@@ -114,11 +114,11 @@ const PALETTE: Readonly<
     ],
     water: [110, 150, 160],
   },
-  // Frosting (bead bzc.115): rock-candy pink stones, mint bushes, petals in
-  // sprinkle colours.
+  // The Candy Kingdom's chocolate ground (beads bzc.115, bzc.193):
+  // rock-candy pink stones, mint bushes, petals in sprinkle colours.
   frosting: {
-    rock: [208, 120, 160],
-    bush: [104, 184, 150],
+    rock: [214, 128, 164],
+    bush: [112, 190, 154],
     petals: [
       [127, 214, 181],
       [244, 212, 108],

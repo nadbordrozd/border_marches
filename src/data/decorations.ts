@@ -129,12 +129,12 @@ const ROWS: readonly (readonly [string, string, string, "p" | "x", number, numbe
   ["snowdrift", "Snowdrift", "n", "x", 1, 2, "A wall of wind-packed snow."],
   ["mammoth-skeleton", "Mammoth Skeleton", "n", "x", 2, 2, "The bones of a woolly mammoth, tusks and all."],
   ["frozen-log", "Frozen Log", "n", "x", 2, 2, "A huge trunk frozen to the ground, hung with icicles."],
-  // The Candy Kingdom's frosting (bead bzc.115, set candy-decorations):
+  // The Candy Kingdom's ground, `frosting` (bead bzc.115, set candy-decorations):
   // frosting only, so other grounds draw what they drew.
   ["gumdrops", "Gumdrops", "f", "p", 1, 2, "Two sugared gumdrops, dropped by someone in a hurry."],
-  ["cane-sprig", "Candy Cane", "f", "p", 1, 2, "A little candy cane planted in the icing like a flower."],
+  ["cane-sprig", "Candy Cane", "f", "p", 1, 2, "A little candy cane planted in the chocolate like a flower."],
   ["melting-cone", "Melting Ice Cream", "f", "p", 1, 2, "A dropped ice-cream cone, melting into a sticky puddle."],
-  ["gummy-worm", "Gummy Worm", "f", "p", 1, 2, "A gummy worm, wriggling home through the icing."],
+  ["gummy-worm", "Gummy Worm", "f", "p", 1, 2, "A gummy worm, wriggling home through the cocoa."],
   ["sugar-mouse", "Sugar Mouse", "f", "p", 1, 2, "A sugar mouse with a string tail. It squeaks, faintly."],
   ["sprinkles", "Sprinkles", "f", "p", 1, 2, "Sprinkles, as if someone shook the sky."],
   ["marshmallows", "Marshmallows", "f", "p", 1, 2, "Two plump marshmallows, soft as pillows."],

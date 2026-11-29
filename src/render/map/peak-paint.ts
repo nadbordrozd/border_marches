@@ -32,7 +32,7 @@ export const PEAK_DARKEN: Readonly<Record<GroundTerrain, number>> = {
   volcanic: 0.14,
   snow: 0.06,
   sand: 0.08,
-  frosting: 0.12,
+  frosting: 0.02,
   swamp: 0.08,
 };
 
@@ -55,7 +55,7 @@ export const PEAK_LINE: Readonly<
   volcanic: [34, 22, 24],
   snow: [44, 52, 66],
   sand: [92, 62, 32],
-  frosting: [96, 34, 66],
+  frosting: [52, 24, 14],
   swamp: [36, 40, 26],
 };
 

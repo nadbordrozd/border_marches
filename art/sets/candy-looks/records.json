@@ -1,0 +1,1893 @@
+{
+  "a-test-snow": {
+    "id": "a-test-snow",
+    "status": "DONE",
+    "endpoint": "edit-image-pixen",
+    "jobId": "74ce0902-90e3-4327-9ab7-6b3b43e2af31",
+    "submittedAt": "2026-11-28T23:07:12.146Z",
+    "request": {
+      "endpoint": "edit-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "Recolour this mountain range into chocolate mountains: all rock becomes milk chocolate brown #8a5236 with dark chocolate shadow #4f2a1d and lit faces #b0714a; the snow becomes thick white royal icing #fff3e4 poured over the summits in rounded drips; the lower slopes become cocoa brown #6e4130. Keep the same silhouette, ridges, facets, pixel art style and transparent background."
+        }
+      ],
+      "image": "file art/masters/great-massifs/snow-a-0.png sha256 599ca45ad85d4415232dfa3aa3808a9cc9b7f93a404538adfe41e33ac6d581f0",
+      "width": 256,
+      "height": 160,
+      "seed": 193001,
+      "no_background": true,
+      "description": "Recolour this mountain range into chocolate mountains: all rock becomes milk chocolate brown #8a5236 with dark chocolate shadow #4f2a1d and lit faces #b0714a; the snow becomes thick white royal icing #fff3e4 poured over the summits in rounded drips; the lower slopes become cocoa brown #6e4130. Keep the same silhouette, ridges, facets, pixel art style and transparent background. Must not include: text, letters, face, eyes, ground plate, sky."
+    },
+    "at": "2026-11-28T23:08:05.984Z",
+    "candidates": [
+      {
+        "file": "a-test-snow-0.png",
+        "sha256": "b51fdc8f267839b0138e4f847293616ecb5c8f9b4116784d41ccfce2282cfb6d",
+        "width": 256,
+        "height": 160
+      },
+      {
+        "file": "a-test-snow-1.png",
+        "sha256": "b51fdc8f267839b0138e4f847293616ecb5c8f9b4116784d41ccfce2282cfb6d",
+        "width": 256,
+        "height": 160
+      }
+    ]
+  },
+  "b-test-mesa": {
+    "id": "b-test-mesa",
+    "status": "DONE",
+    "endpoint": "edit-image-pixen",
+    "jobId": "5cc5bd87-30d5-4f7f-9dad-c5859c1d01b4",
+    "submittedAt": "2026-11-28T23:08:06.082Z",
+    "request": {
+      "endpoint": "edit-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "Turn this mesa into giant layer cake cliffs: walls of golden sponge cake #e3a85c, shadow #a96a34, with thick cream filling stripes #fff0d6 and pink jam stripes #e0607e; the flat tops are covered in strawberry pink icing #f27fae dripping down the walls; the lower slopes become mint green #8fcf9a. Keep the same silhouette, ridges, facets, pixel art style and transparent background."
+        }
+      ],
+      "image": "file art/masters/great-massifs/badlands-b-0.png sha256 8f9e2fdf7ab14072db95ba7beedcc0b408619a2a6e99f9a0afdce4061d011243",
+      "width": 256,
+      "height": 160,
+      "seed": 193002,
+      "no_background": true,
+      "description": "Turn this mesa into giant layer cake cliffs: walls of golden sponge cake #e3a85c, shadow #a96a34, with thick cream filling stripes #fff0d6 and pink jam stripes #e0607e; the flat tops are covered in strawberry pink icing #f27fae dripping down the walls; the lower slopes become mint green #8fcf9a. Keep the same silhouette, ridges, facets, pixel art style and transparent background. Must not include: text, letters, face, eyes, ground plate, sky."
+    },
+    "at": "2026-11-28T23:08:26.634Z",
+    "candidates": [
+      {
+        "file": "b-test-mesa-0.png",
+        "sha256": "0ab621545d4cf216edf85a641579dbe0aaf6d9289ddb12801807c90f7332790a",
+        "width": 256,
+        "height": 160
+      },
+      {
+        "file": "b-test-mesa-1.png",
+        "sha256": "0ab621545d4cf216edf85a641579dbe0aaf6d9289ddb12801807c90f7332790a",
+        "width": 256,
+        "height": 160
+      }
+    ]
+  },
+  "c-test-crystal": {
+    "id": "c-test-crystal",
+    "status": "DONE",
+    "endpoint": "edit-image-pixen",
+    "jobId": "a1853a2d-7804-4694-811a-f7ed00d00c3f",
+    "submittedAt": "2026-11-28T23:08:27.028Z",
+    "request": {
+      "endpoint": "edit-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "Turn this into rock candy crystal mountains: sharp faceted sugar crystals, lit faces bright aqua #8ee6e0 and pink #f59ac8, shadow faces deep violet #5a3c8c, white sugar tips #ffffff; the lower slopes become lavender purple #8a6fb8. Keep the same silhouette, ridges, facets, pixel art style and transparent background."
+        }
+      ],
+      "image": "file art/masters/great-massifs/snow-b-0.png sha256 88e0c88a71100eb9348d71c03331b40a1bdaa21fd36674c005dd5c939181afbe",
+      "width": 256,
+      "height": 160,
+      "seed": 193003,
+      "no_background": true,
+      "description": "Turn this into rock candy crystal mountains: sharp faceted sugar crystals, lit faces bright aqua #8ee6e0 and pink #f59ac8, shadow faces deep violet #5a3c8c, white sugar tips #ffffff; the lower slopes become lavender purple #8a6fb8. Keep the same silhouette, ridges, facets, pixel art style and transparent background. Must not include: text, letters, face, eyes, ground plate, sky."
+    },
+    "at": "2026-11-28T23:08:42.554Z",
+    "candidates": [
+      {
+        "file": "c-test-crystal-0.png",
+        "sha256": "808345b13a581dc680fa19ff54a1e03ac5f7a5e28daf44de6c79946746168854",
+        "width": 256,
+        "height": 160
+      },
+      {
+        "file": "c-test-crystal-1.png",
+        "sha256": "808345b13a581dc680fa19ff54a1e03ac5f7a5e28daf44de6c79946746168854",
+        "width": 256,
+        "height": 160
+      }
+    ]
+  },
+  "a-great-1": {
+    "id": "a-great-1",
+    "status": "DONE",
+    "endpoint": "edit-image-pixen",
+    "jobId": "6b65d39e-f041-4fba-bd04-9e4369cf4fd3",
+    "submittedAt": "2026-11-28T23:10:44.750Z",
+    "request": {
+      "endpoint": "edit-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "Turn the mountains into chocolate mountains: milk chocolate brown rock #8a5236, lit #b0714a, dark chocolate shadows #4f2a1d. Snow becomes thick white icing #fff3e4 dripping off the summits in rounded drops. Snowy lower slopes become cocoa brown #7a4a34. Keep the same shapes, positions, pixel style, transparent background."
+        }
+      ],
+      "image": "file art/masters/great-massifs/snow-a-0.png sha256 599ca45ad85d4415232dfa3aa3808a9cc9b7f93a404538adfe41e33ac6d581f0",
+      "width": 256,
+      "height": 160,
+      "seed": 193101,
+      "no_background": true,
+      "description": "Turn the mountains into chocolate mountains: milk chocolate brown rock #8a5236, lit #b0714a, dark chocolate shadows #4f2a1d. Snow becomes thick white icing #fff3e4 dripping off the summits in rounded drops. Snowy lower slopes become cocoa brown #7a4a34. Keep the same shapes, positions, pixel style, transparent background. Must not include: text, letters, face, eyes, ground plate, sky."
+    },
+    "at": "2026-11-28T23:11:05.543Z",
+    "candidates": [
+      {
+        "file": "a-great-1-0.png",
+        "sha256": "c7a669cfeee6770f7948d88b50f610565381d16a401434e4068f455fa5ef9f0f",
+        "width": 256,
+        "height": 160
+      },
+      {
+        "file": "a-great-1-1.png",
+        "sha256": "c7a669cfeee6770f7948d88b50f610565381d16a401434e4068f455fa5ef9f0f",
+        "width": 256,
+        "height": 160
+      }
+    ]
+  },
+  "a-great-2": {
+    "id": "a-great-2",
+    "status": "DONE",
+    "endpoint": "edit-image-pixen",
+    "jobId": "1e3f27c9-b694-45dd-bcbf-47682c8f488c",
+    "submittedAt": "2026-11-28T23:11:05.675Z",
+    "request": {
+      "endpoint": "edit-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "Turn the mountains into chocolate mountains: milk chocolate brown rock #8a5236, lit #b0714a, dark chocolate shadows #4f2a1d. Snow becomes thick white icing #fff3e4 dripping off the summits in rounded drops. Snowy lower slopes become cocoa brown #7a4a34. Keep the same shapes, positions, pixel style, transparent background."
+        }
+      ],
+      "image": "file art/masters/great-massifs/snow-b-0.png sha256 88e0c88a71100eb9348d71c03331b40a1bdaa21fd36674c005dd5c939181afbe",
+      "width": 256,
+      "height": 160,
+      "seed": 193102,
+      "no_background": true,
+      "description": "Turn the mountains into chocolate mountains: milk chocolate brown rock #8a5236, lit #b0714a, dark chocolate shadows #4f2a1d. Snow becomes thick white icing #fff3e4 dripping off the summits in rounded drops. Snowy lower slopes become cocoa brown #7a4a34. Keep the same shapes, positions, pixel style, transparent background. Must not include: text, letters, face, eyes, ground plate, sky."
+    },
+    "at": "2026-11-28T23:11:27.328Z",
+    "candidates": [
+      {
+        "file": "a-great-2-0.png",
+        "sha256": "f8ee16253526f3dee5636bb76882a39ad1f9dff0543d6ae17065a428bb6fc6ae",
+        "width": 256,
+        "height": 160
+      },
+      {
+        "file": "a-great-2-1.png",
+        "sha256": "f8ee16253526f3dee5636bb76882a39ad1f9dff0543d6ae17065a428bb6fc6ae",
+        "width": 256,
+        "height": 160
+      }
+    ]
+  },
+  "a-great-3": {
+    "id": "a-great-3",
+    "status": "DONE",
+    "endpoint": "edit-image-pixen",
+    "jobId": "a04e3272-5fb3-4810-930f-22f8266e0837",
+    "submittedAt": "2026-11-28T23:11:27.519Z",
+    "request": {
+      "endpoint": "edit-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "Turn the mountains into chocolate mountains: milk chocolate brown rock #8a5236, lit #b0714a, dark chocolate shadows #4f2a1d. Snow becomes thick white icing #fff3e4 dripping off the summits in rounded drops. Snowy lower slopes become cocoa brown #7a4a34. Keep the same shapes, positions, pixel style, transparent background."
+        }
+      ],
+      "image": "file art/masters/great-massifs/snow-f-0.png sha256 40eb04023895b46d0ee9a7fedacc38d6f0398491180ffec5f59b5addf5806f40",
+      "width": 256,
+      "height": 160,
+      "seed": 193103,
+      "no_background": true,
+      "description": "Turn the mountains into chocolate mountains: milk chocolate brown rock #8a5236, lit #b0714a, dark chocolate shadows #4f2a1d. Snow becomes thick white icing #fff3e4 dripping off the summits in rounded drops. Snowy lower slopes become cocoa brown #7a4a34. Keep the same shapes, positions, pixel style, transparent background. Must not include: text, letters, face, eyes, ground plate, sky."
+    },
+    "at": "2026-11-28T23:11:48.107Z",
+    "usageUsd": 0.006719074858559502,
+    "candidates": [
+      {
+        "file": "a-great-3-0.png",
+        "sha256": "fc5dc5f80903483d9e3c0c3a01842160b9b5b126381a5021ba2d789e7d932e24",
+        "width": 256,
+        "height": 160
+      },
+      {
+        "file": "a-great-3-1.png",
+        "sha256": "fc5dc5f80903483d9e3c0c3a01842160b9b5b126381a5021ba2d789e7d932e24",
+        "width": 256,
+        "height": 160
+      }
+    ]
+  },
+  "a-massif-1": {
+    "id": "a-massif-1",
+    "status": "DONE",
+    "endpoint": "edit-image-pixen",
+    "jobId": "9b0728df-3430-4e8b-8901-9c209136de34",
+    "submittedAt": "2026-11-28T23:11:48.251Z",
+    "request": {
+      "endpoint": "edit-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "Turn the mountains into chocolate mountains: milk chocolate brown rock #8a5236, lit #b0714a, dark chocolate shadows #4f2a1d. Snow becomes thick white icing #fff3e4 dripping off the summits in rounded drops. Snowy lower slopes become cocoa brown #7a4a34. Keep the same shapes, positions, pixel style, transparent background."
+        }
+      ],
+      "image": "file art/masters/range-massifs/snow-a-1.png sha256 347d4b227fb2301ab10af4f0ca740dd00c040dfb6f2886d3594abb4a5c1b9836",
+      "width": 160,
+      "height": 112,
+      "seed": 193104,
+      "no_background": true,
+      "description": "Turn the mountains into chocolate mountains: milk chocolate brown rock #8a5236, lit #b0714a, dark chocolate shadows #4f2a1d. Snow becomes thick white icing #fff3e4 dripping off the summits in rounded drops. Snowy lower slopes become cocoa brown #7a4a34. Keep the same shapes, positions, pixel style, transparent background. Must not include: text, letters, face, eyes, ground plate, sky."
+    },
+    "at": "2026-11-28T23:12:09.039Z",
+    "usageUsd": 0.006748450941509671,
+    "candidates": [
+      {
+        "file": "a-massif-1-0.png",
+        "sha256": "3e3d09b297c99d9580ddb17bd3db22a8af787ad646b6ba5b028f89ce78f553c0",
+        "width": 160,
+        "height": 112
+      },
+      {
+        "file": "a-massif-1-1.png",
+        "sha256": "3e3d09b297c99d9580ddb17bd3db22a8af787ad646b6ba5b028f89ce78f553c0",
+        "width": 160,
+        "height": 112
+      }
+    ]
+  },
+  "a-massif-2": {
+    "id": "a-massif-2",
+    "status": "DONE",
+    "endpoint": "edit-image-pixen",
+    "jobId": "53ecaef3-baa6-4fc1-840b-79c23402f935",
+    "submittedAt": "2026-11-28T23:12:09.130Z",
+    "request": {
+      "endpoint": "edit-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "Turn the mountains into chocolate mountains: milk chocolate brown rock #8a5236, lit #b0714a, dark chocolate shadows #4f2a1d. Snow becomes thick white icing #fff3e4 dripping off the summits in rounded drops. Snowy lower slopes become cocoa brown #7a4a34. Keep the same shapes, positions, pixel style, transparent background."
+        }
+      ],
+      "image": "file art/masters/range-massifs/snow-a-2.png sha256 ba5f3e1994964ce8adcf4236c9ac6f1fb0d05904c64860f0334df2d6a03df642",
+      "width": 160,
+      "height": 112,
+      "seed": 193105,
+      "no_background": true,
+      "description": "Turn the mountains into chocolate mountains: milk chocolate brown rock #8a5236, lit #b0714a, dark chocolate shadows #4f2a1d. Snow becomes thick white icing #fff3e4 dripping off the summits in rounded drops. Snowy lower slopes become cocoa brown #7a4a34. Keep the same shapes, positions, pixel style, transparent background. Must not include: text, letters, face, eyes, ground plate, sky."
+    },
+    "at": "2026-11-28T23:12:24.616Z",
+    "usageUsd": 0.006470345364676581,
+    "candidates": [
+      {
+        "file": "a-massif-2-0.png",
+        "sha256": "f509b2469fd3a9c054158b3866ff0c315081da6b367097a877f8f7be2f4ab6d0",
+        "width": 160,
+        "height": 112
+      },
+      {
+        "file": "a-massif-2-1.png",
+        "sha256": "f509b2469fd3a9c054158b3866ff0c315081da6b367097a877f8f7be2f4ab6d0",
+        "width": 160,
+        "height": 112
+      }
+    ]
+  },
+  "a-massif-3": {
+    "id": "a-massif-3",
+    "status": "DONE",
+    "endpoint": "edit-image-pixen",
+    "jobId": "3f3cf8f7-6e9f-4eed-86ec-f46656f19e90",
+    "submittedAt": "2026-11-28T23:12:25.068Z",
+    "request": {
+      "endpoint": "edit-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "Turn the mountains into chocolate mountains: milk chocolate brown rock #8a5236, lit #b0714a, dark chocolate shadows #4f2a1d. Snow becomes thick white icing #fff3e4 dripping off the summits in rounded drops. Snowy lower slopes become cocoa brown #7a4a34. Keep the same shapes, positions, pixel style, transparent background."
+        }
+      ],
+      "image": "file art/masters/range-massifs/snow-b-0.png sha256 424634e655e42ca78d57704e8a6b1d0c8039230bbb2ffa77e3749186ab719a8b",
+      "width": 168,
+      "height": 104,
+      "seed": 193106,
+      "no_background": true,
+      "description": "Turn the mountains into chocolate mountains: milk chocolate brown rock #8a5236, lit #b0714a, dark chocolate shadows #4f2a1d. Snow becomes thick white icing #fff3e4 dripping off the summits in rounded drops. Snowy lower slopes become cocoa brown #7a4a34. Keep the same shapes, positions, pixel style, transparent background. Must not include: text, letters, face, eyes, ground plate, sky."
+    },
+    "at": "2026-11-28T23:13:13.036Z",
+    "usageUsd": 0.009271094534132216,
+    "candidates": [
+      {
+        "file": "a-massif-3-0.png",
+        "sha256": "91030bf0df90be2329235e6279539def0c01b847dbb4a699a91b994074c68df2",
+        "width": 168,
+        "height": 104
+      },
+      {
+        "file": "a-massif-3-1.png",
+        "sha256": "91030bf0df90be2329235e6279539def0c01b847dbb4a699a91b994074c68df2",
+        "width": 168,
+        "height": 104
+      }
+    ]
+  },
+  "a-massif-4": {
+    "id": "a-massif-4",
+    "status": "DONE",
+    "endpoint": "edit-image-pixen",
+    "jobId": "483e71d9-7147-4d22-b6cc-bab9ddfb4719",
+    "submittedAt": "2026-11-28T23:13:13.136Z",
+    "request": {
+      "endpoint": "edit-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "Turn the mountains into chocolate mountains: milk chocolate brown rock #8a5236, lit #b0714a, dark chocolate shadows #4f2a1d. Snow becomes thick white icing #fff3e4 dripping off the summits in rounded drops. Snowy lower slopes become cocoa brown #7a4a34. Keep the same shapes, positions, pixel style, transparent background."
+        }
+      ],
+      "image": "file art/masters/range-massifs/snow-b-2.png sha256 ed9356992ad08cb8ce0e2c4763024ed74e78bbec9e78195ba06213ed0e0b65ab",
+      "width": 168,
+      "height": 104,
+      "seed": 193107,
+      "no_background": true,
+      "description": "Turn the mountains into chocolate mountains: milk chocolate brown rock #8a5236, lit #b0714a, dark chocolate shadows #4f2a1d. Snow becomes thick white icing #fff3e4 dripping off the summits in rounded drops. Snowy lower slopes become cocoa brown #7a4a34. Keep the same shapes, positions, pixel style, transparent background. Must not include: text, letters, face, eyes, ground plate, sky."
+    },
+    "at": "2026-11-28T23:13:34.667Z",
+    "usageUsd": 0.006811933464474148,
+    "candidates": [
+      {
+        "file": "a-massif-4-0.png",
+        "sha256": "da22857a662e0e0e4ec323d6acec021d20240a8cedceba5dbf4f01c5fbc3a5e3",
+        "width": 168,
+        "height": 104
+      },
+      {
+        "file": "a-massif-4-1.png",
+        "sha256": "da22857a662e0e0e4ec323d6acec021d20240a8cedceba5dbf4f01c5fbc3a5e3",
+        "width": 168,
+        "height": 104
+      }
+    ]
+  },
+  "a-small": {
+    "id": "a-small",
+    "status": "DONE",
+    "endpoint": "edit-image-pixen",
+    "jobId": "c8ae38cb-6bf1-4127-a3cc-48dbe8e4609e",
+    "submittedAt": "2026-11-28T23:13:35.208Z",
+    "request": {
+      "endpoint": "edit-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "Turn the mountains into chocolate mountains: milk chocolate brown rock #8a5236, lit #b0714a, dark chocolate shadows #4f2a1d. Snow becomes thick white icing #fff3e4 dripping off the summits in rounded drops. Snowy lower slopes become cocoa brown #7a4a34. Keep the same shapes, positions, pixel style, transparent background."
+        }
+      ],
+      "image": "file art/review/candy-looks/small-snow.png sha256 79e1c7d56ba95d16f17d6ffc08cc0372f1538f3d2b8957616551c8ae6f81aacc",
+      "width": 256,
+      "height": 256,
+      "seed": 193108,
+      "no_background": true,
+      "description": "Turn the mountains into chocolate mountains: milk chocolate brown rock #8a5236, lit #b0714a, dark chocolate shadows #4f2a1d. Snow becomes thick white icing #fff3e4 dripping off the summits in rounded drops. Snowy lower slopes become cocoa brown #7a4a34. Keep the same shapes, positions, pixel style, transparent background. Must not include: text, letters, face, eyes, ground plate, sky."
+    },
+    "at": "2026-11-28T23:14:11.963Z",
+    "usageUsd": 0.007938024070527818,
+    "candidates": [
+      {
+        "file": "a-small-0.png",
+        "sha256": "378e0a0be5bdd023fb3e20762949d3233728c0ecd0ce13f6d968ab601b930a6e",
+        "width": 256,
+        "height": 256
+      },
+      {
+        "file": "a-small-1.png",
+        "sha256": "378e0a0be5bdd023fb3e20762949d3233728c0ecd0ce13f6d968ab601b930a6e",
+        "width": 256,
+        "height": 256
+      }
+    ]
+  },
+  "b-great-1": {
+    "id": "b-great-1",
+    "status": "DONE",
+    "endpoint": "edit-image-pixen",
+    "jobId": "e5fc874c-a645-49f6-a991-c012a3a9f5a7",
+    "submittedAt": "2026-11-28T23:14:12.100Z",
+    "request": {
+      "endpoint": "edit-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "Turn the mesas into layer cake cliffs: golden sponge cake walls #eab063, shadow #b0743a, cream filling stripes #fff0d6 and pink jam stripes #e0607e, pink icing #f27fae dripping from the flat tops. Lower slopes and rubble become mint green #8ccf98, shadow #5fa578. Keep the same shapes, positions, pixel style, transparent background."
+        }
+      ],
+      "image": "file art/masters/great-massifs/badlands-a-0.png sha256 27ac9c664e0b08b5fe9c269c96279e8536ec391c1cfe60d84fc2439a1bb2e829",
+      "width": 256,
+      "height": 160,
+      "seed": 193109,
+      "no_background": true,
+      "description": "Turn the mesas into layer cake cliffs: golden sponge cake walls #eab063, shadow #b0743a, cream filling stripes #fff0d6 and pink jam stripes #e0607e, pink icing #f27fae dripping from the flat tops. Lower slopes and rubble become mint green #8ccf98, shadow #5fa578. Keep the same shapes, positions, pixel style, transparent background. Must not include: text, letters, face, eyes, ground plate, sky."
+    },
+    "at": "2026-11-28T23:14:32.902Z",
+    "usageUsd": 0.005,
+    "candidates": [
+      {
+        "file": "b-great-1-0.png",
+        "sha256": "baca7f69fc534add1d26fbbba8695409f2058634daafd1bd34d15a22afbc412d",
+        "width": 256,
+        "height": 160
+      },
+      {
+        "file": "b-great-1-1.png",
+        "sha256": "baca7f69fc534add1d26fbbba8695409f2058634daafd1bd34d15a22afbc412d",
+        "width": 256,
+        "height": 160
+      }
+    ]
+  },
+  "b-great-2": {
+    "id": "b-great-2",
+    "status": "DONE",
+    "endpoint": "edit-image-pixen",
+    "jobId": "957e38ab-89c7-4c22-960f-c955cdb179b1",
+    "submittedAt": "2026-11-28T23:14:33.029Z",
+    "request": {
+      "endpoint": "edit-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "Turn the mesas into layer cake cliffs: golden sponge cake walls #eab063, shadow #b0743a, cream filling stripes #fff0d6 and pink jam stripes #e0607e, pink icing #f27fae dripping from the flat tops. Lower slopes and rubble become mint green #8ccf98, shadow #5fa578. Keep the same shapes, positions, pixel style, transparent background."
+        }
+      ],
+      "image": "file art/masters/great-massifs/badlands-b-0.png sha256 8f9e2fdf7ab14072db95ba7beedcc0b408619a2a6e99f9a0afdce4061d011243",
+      "width": 256,
+      "height": 160,
+      "seed": 193110,
+      "no_background": true,
+      "description": "Turn the mesas into layer cake cliffs: golden sponge cake walls #eab063, shadow #b0743a, cream filling stripes #fff0d6 and pink jam stripes #e0607e, pink icing #f27fae dripping from the flat tops. Lower slopes and rubble become mint green #8ccf98, shadow #5fa578. Keep the same shapes, positions, pixel style, transparent background. Must not include: text, letters, face, eyes, ground plate, sky."
+    },
+    "at": "2026-11-28T23:14:59.034Z",
+    "usageUsd": 0.007173179070154826,
+    "candidates": [
+      {
+        "file": "b-great-2-0.png",
+        "sha256": "dcd50b48567ede87dedc8d1b26a2d695b2ae0705ba50c13ad73edb4d55f384da",
+        "width": 256,
+        "height": 160
+      },
+      {
+        "file": "b-great-2-1.png",
+        "sha256": "dcd50b48567ede87dedc8d1b26a2d695b2ae0705ba50c13ad73edb4d55f384da",
+        "width": 256,
+        "height": 160
+      }
+    ]
+  },
+  "b-great-3": {
+    "id": "b-great-3",
+    "status": "DONE",
+    "endpoint": "edit-image-pixen",
+    "jobId": "0acb1494-ffcd-4e80-9022-55dacf6fd686",
+    "submittedAt": "2026-11-28T23:14:59.246Z",
+    "request": {
+      "endpoint": "edit-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "Turn the mesas into layer cake cliffs: golden sponge cake walls #eab063, shadow #b0743a, cream filling stripes #fff0d6 and pink jam stripes #e0607e, pink icing #f27fae dripping from the flat tops. Lower slopes and rubble become mint green #8ccf98, shadow #5fa578. Keep the same shapes, positions, pixel style, transparent background."
+        }
+      ],
+      "image": "file art/masters/great-massifs/badlands-c-0.png sha256 d2f110285ba590bdad34167ffaf4c1311aee7bc8a6577ab2907d86a788910b84",
+      "width": 256,
+      "height": 160,
+      "seed": 193111,
+      "no_background": true,
+      "description": "Turn the mesas into layer cake cliffs: golden sponge cake walls #eab063, shadow #b0743a, cream filling stripes #fff0d6 and pink jam stripes #e0607e, pink icing #f27fae dripping from the flat tops. Lower slopes and rubble become mint green #8ccf98, shadow #5fa578. Keep the same shapes, positions, pixel style, transparent background. Must not include: text, letters, face, eyes, ground plate, sky."
+    },
+    "at": "2026-11-28T23:15:31.565Z",
+    "usageUsd": 0.008110700633790758,
+    "candidates": [
+      {
+        "file": "b-great-3-0.png",
+        "sha256": "908c0c4518a4aee65259e7d9649cdfee66af253c07c581c46887a5940cd29313",
+        "width": 256,
+        "height": 160
+      },
+      {
+        "file": "b-great-3-1.png",
+        "sha256": "908c0c4518a4aee65259e7d9649cdfee66af253c07c581c46887a5940cd29313",
+        "width": 256,
+        "height": 160
+      }
+    ]
+  },
+  "b-massif-1": {
+    "id": "b-massif-1",
+    "status": "DONE",
+    "endpoint": "edit-image-pixen",
+    "jobId": "03ebe22b-bfee-495a-8973-a9e2f1aa091f",
+    "submittedAt": "2026-11-28T23:15:31.778Z",
+    "request": {
+      "endpoint": "edit-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "Turn the mesas into layer cake cliffs: golden sponge cake walls #eab063, shadow #b0743a, cream filling stripes #fff0d6 and pink jam stripes #e0607e, pink icing #f27fae dripping from the flat tops. Lower slopes and rubble become mint green #8ccf98, shadow #5fa578. Keep the same shapes, positions, pixel style, transparent background."
+        }
+      ],
+      "image": "file art/masters/range-massifs/badlands-a-0.png sha256 5671088fcb7a6328c67095b06c980c31942aa6f64f3a430febf251c9a0cba5bf",
+      "width": 160,
+      "height": 112,
+      "seed": 193112,
+      "no_background": true,
+      "description": "Turn the mesas into layer cake cliffs: golden sponge cake walls #eab063, shadow #b0743a, cream filling stripes #fff0d6 and pink jam stripes #e0607e, pink icing #f27fae dripping from the flat tops. Lower slopes and rubble become mint green #8ccf98, shadow #5fa578. Keep the same shapes, positions, pixel style, transparent background. Must not include: text, letters, face, eyes, ground plate, sky."
+    },
+    "at": "2026-11-28T23:16:13.126Z",
+    "usageUsd": 0.008786692301432291,
+    "candidates": [
+      {
+        "file": "b-massif-1-0.png",
+        "sha256": "174e1c5e776eaa8eeed395a13f1c83f0165b23d4c266349ebf15c271f99b40eb",
+        "width": 160,
+        "height": 112
+      },
+      {
+        "file": "b-massif-1-1.png",
+        "sha256": "174e1c5e776eaa8eeed395a13f1c83f0165b23d4c266349ebf15c271f99b40eb",
+        "width": 160,
+        "height": 112
+      }
+    ]
+  },
+  "b-massif-2": {
+    "id": "b-massif-2",
+    "status": "DONE",
+    "endpoint": "edit-image-pixen",
+    "jobId": "a554bc88-a902-4747-8307-d89537cd54ef",
+    "submittedAt": "2026-11-28T23:16:13.262Z",
+    "request": {
+      "endpoint": "edit-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "Turn the mesas into layer cake cliffs: golden sponge cake walls #eab063, shadow #b0743a, cream filling stripes #fff0d6 and pink jam stripes #e0607e, pink icing #f27fae dripping from the flat tops. Lower slopes and rubble become mint green #8ccf98, shadow #5fa578. Keep the same shapes, positions, pixel style, transparent background."
+        }
+      ],
+      "image": "file art/masters/range-massifs/badlands-a-1.png sha256 0d65d3c8f2c9e3e77f68927f34a8c06ec0ce3bde917d32fd0624451d93333fd2",
+      "width": 160,
+      "height": 112,
+      "seed": 193113,
+      "no_background": true,
+      "description": "Turn the mesas into layer cake cliffs: golden sponge cake walls #eab063, shadow #b0743a, cream filling stripes #fff0d6 and pink jam stripes #e0607e, pink icing #f27fae dripping from the flat tops. Lower slopes and rubble become mint green #8ccf98, shadow #5fa578. Keep the same shapes, positions, pixel style, transparent background. Must not include: text, letters, face, eyes, ground plate, sky."
+    },
+    "at": "2026-11-28T23:16:46.522Z",
+    "usageUsd": 0.00820206273926629,
+    "candidates": [
+      {
+        "file": "b-massif-2-0.png",
+        "sha256": "e410c367a0710985ca5e6db436f1fbb515a6fa21563b3092d93c4e2089eb18e8",
+        "width": 160,
+        "height": 112
+      },
+      {
+        "file": "b-massif-2-1.png",
+        "sha256": "e410c367a0710985ca5e6db436f1fbb515a6fa21563b3092d93c4e2089eb18e8",
+        "width": 160,
+        "height": 112
+      }
+    ]
+  },
+  "b-massif-3": {
+    "id": "b-massif-3",
+    "status": "DONE",
+    "endpoint": "edit-image-pixen",
+    "jobId": "5161cb6f-6af2-4179-addf-7fa5d738f17d",
+    "submittedAt": "2026-11-28T23:16:46.697Z",
+    "request": {
+      "endpoint": "edit-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "Turn the mesas into layer cake cliffs: golden sponge cake walls #eab063, shadow #b0743a, cream filling stripes #fff0d6 and pink jam stripes #e0607e, pink icing #f27fae dripping from the flat tops. Lower slopes and rubble become mint green #8ccf98, shadow #5fa578. Keep the same shapes, positions, pixel style, transparent background."
+        }
+      ],
+      "image": "file art/masters/range-massifs/badlands-a-2.png sha256 8a56789dd7c86190c13f12049604ffeb2154658c868605b70b9ef2a8d75d631b",
+      "width": 160,
+      "height": 112,
+      "seed": 193114,
+      "no_background": true,
+      "description": "Turn the mesas into layer cake cliffs: golden sponge cake walls #eab063, shadow #b0743a, cream filling stripes #fff0d6 and pink jam stripes #e0607e, pink icing #f27fae dripping from the flat tops. Lower slopes and rubble become mint green #8ccf98, shadow #5fa578. Keep the same shapes, positions, pixel style, transparent background. Must not include: text, letters, face, eyes, ground plate, sky."
+    },
+    "at": "2026-11-28T23:17:02.491Z",
+    "usageUsd": 0.006463330268859863,
+    "candidates": [
+      {
+        "file": "b-massif-3-0.png",
+        "sha256": "e34d4acf32edc82f40a2043362e553000bcdd96bdca7d8b360ea26ccaf6fc936",
+        "width": 160,
+        "height": 112
+      },
+      {
+        "file": "b-massif-3-1.png",
+        "sha256": "e34d4acf32edc82f40a2043362e553000bcdd96bdca7d8b360ea26ccaf6fc936",
+        "width": 160,
+        "height": 112
+      }
+    ]
+  },
+  "b-massif-4": {
+    "id": "b-massif-4",
+    "status": "DONE",
+    "endpoint": "edit-image-pixen",
+    "jobId": "2a2b8520-4e17-4029-a0d7-8fe2f702f8a8",
+    "submittedAt": "2026-11-28T23:17:02.588Z",
+    "request": {
+      "endpoint": "edit-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "Turn the mesas into layer cake cliffs: golden sponge cake walls #eab063, shadow #b0743a, cream filling stripes #fff0d6 and pink jam stripes #e0607e, pink icing #f27fae dripping from the flat tops. Lower slopes and rubble become mint green #8ccf98, shadow #5fa578. Keep the same shapes, positions, pixel style, transparent background."
+        }
+      ],
+      "image": "file art/masters/range-massifs/badlands-b-1.png sha256 5bde5092fdd7a96addb56d74aff71ece0ea83111002e0c219e18750f57e19105",
+      "width": 168,
+      "height": 104,
+      "seed": 193115,
+      "no_background": true,
+      "description": "Turn the mesas into layer cake cliffs: golden sponge cake walls #eab063, shadow #b0743a, cream filling stripes #fff0d6 and pink jam stripes #e0607e, pink icing #f27fae dripping from the flat tops. Lower slopes and rubble become mint green #8ccf98, shadow #5fa578. Keep the same shapes, positions, pixel style, transparent background. Must not include: text, letters, face, eyes, ground plate, sky."
+    },
+    "at": "2026-11-28T23:17:23.194Z",
+    "usageUsd": 0.006859260082244873,
+    "candidates": [
+      {
+        "file": "b-massif-4-0.png",
+        "sha256": "eeb3aef175694fd7a3597c12ea0b21f07e18d7722fd73c3fb31ee8e3d9dc4013",
+        "width": 168,
+        "height": 104
+      },
+      {
+        "file": "b-massif-4-1.png",
+        "sha256": "eeb3aef175694fd7a3597c12ea0b21f07e18d7722fd73c3fb31ee8e3d9dc4013",
+        "width": 168,
+        "height": 104
+      }
+    ]
+  },
+  "a-great-3b": {
+    "id": "a-great-3b",
+    "status": "DONE",
+    "endpoint": "edit-image-pixen",
+    "jobId": "76cc6ca1-1212-424a-a249-af4a75d98de3",
+    "submittedAt": "2026-11-28T23:17:13.896Z",
+    "request": {
+      "endpoint": "edit-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "Turn the mountains into chocolate mountains: milk chocolate brown rock #8a5236, lit #b0714a, dark chocolate shadows #4f2a1d. All snow becomes warm cream icing #fff3e4, shadow #ecd3b6, dripping off the summits in rounded drops, never blue or grey. Lower slopes cocoa brown #7a4a34. Keep the same shapes, positions, pixel style, transparent background."
+        }
+      ],
+      "image": "file art/masters/great-massifs/snow-f-0.png sha256 40eb04023895b46d0ee9a7fedacc38d6f0398491180ffec5f59b5addf5806f40",
+      "width": 256,
+      "height": 160,
+      "seed": 193201,
+      "no_background": true,
+      "description": "Turn the mountains into chocolate mountains: milk chocolate brown rock #8a5236, lit #b0714a, dark chocolate shadows #4f2a1d. All snow becomes warm cream icing #fff3e4, shadow #ecd3b6, dripping off the summits in rounded drops, never blue or grey. Lower slopes cocoa brown #7a4a34. Keep the same shapes, positions, pixel style, transparent background. Must not include: text, letters, face, eyes, ground plate, sky, blue, grey."
+    },
+    "at": "2026-11-28T23:17:34.650Z",
+    "usageUsd": 0.006484485970603095,
+    "candidates": [
+      {
+        "file": "a-great-3b-0.png",
+        "sha256": "7eecc65558f2a61e1422d2174d5776252f43403dd9a18b2ba703442a2cb761ed",
+        "width": 256,
+        "height": 160
+      },
+      {
+        "file": "a-great-3b-1.png",
+        "sha256": "7eecc65558f2a61e1422d2174d5776252f43403dd9a18b2ba703442a2cb761ed",
+        "width": 256,
+        "height": 160
+      }
+    ]
+  },
+  "b-small": {
+    "id": "b-small",
+    "status": "DONE",
+    "endpoint": "edit-image-pixen",
+    "jobId": "b0d11391-4d5b-404a-b805-50253d05a2ca",
+    "submittedAt": "2026-11-28T23:17:23.293Z",
+    "request": {
+      "endpoint": "edit-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "Turn the mesas into layer cake cliffs: golden sponge cake walls #eab063, shadow #b0743a, cream filling stripes #fff0d6 and pink jam stripes #e0607e, pink icing #f27fae dripping from the flat tops. Lower slopes and rubble become mint green #8ccf98, shadow #5fa578. Keep the same shapes, positions, pixel style, transparent background."
+        }
+      ],
+      "image": "file art/review/candy-looks/small-badlands.png sha256 3eadcb8a5e7c15a7384d2da290204249c0f7d8a2057184eb657eebf37346d613",
+      "width": 256,
+      "height": 256,
+      "seed": 193116,
+      "no_background": true,
+      "description": "Turn the mesas into layer cake cliffs: golden sponge cake walls #eab063, shadow #b0743a, cream filling stripes #fff0d6 and pink jam stripes #e0607e, pink icing #f27fae dripping from the flat tops. Lower slopes and rubble become mint green #8ccf98, shadow #5fa578. Keep the same shapes, positions, pixel style, transparent background. Must not include: text, letters, face, eyes, ground plate, sky."
+    },
+    "at": "2026-11-28T23:18:10.117Z",
+    "usageUsd": 0.00987530263264974,
+    "candidates": [
+      {
+        "file": "b-small-0.png",
+        "sha256": "1b89ee1726b55501d2bbd5258409d3df1ac4f523c01d95fcf3ea6e25cecdbbd3",
+        "width": 256,
+        "height": 256
+      },
+      {
+        "file": "b-small-1.png",
+        "sha256": "1b89ee1726b55501d2bbd5258409d3df1ac4f523c01d95fcf3ea6e25cecdbbd3",
+        "width": 256,
+        "height": 256
+      }
+    ]
+  },
+  "a-massif-1b": {
+    "id": "a-massif-1b",
+    "status": "DONE",
+    "endpoint": "edit-image-pixen",
+    "jobId": "daabd1dd-8fab-4bb7-9b86-cf639d0541f7",
+    "submittedAt": "2026-11-28T23:17:34.775Z",
+    "request": {
+      "endpoint": "edit-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "Turn the mountains into chocolate mountains: milk chocolate brown rock #8a5236, lit #b0714a, dark chocolate shadows #4f2a1d. All snow becomes warm cream icing #fff3e4, shadow #ecd3b6, dripping off the summits in rounded drops, never blue or grey. Lower slopes cocoa brown #7a4a34. Keep the same shapes, positions, pixel style, transparent background."
+        }
+      ],
+      "image": "file art/masters/range-massifs/snow-a-1.png sha256 347d4b227fb2301ab10af4f0ca740dd00c040dfb6f2886d3594abb4a5c1b9836",
+      "width": 160,
+      "height": 112,
+      "seed": 193202,
+      "no_background": true,
+      "description": "Turn the mountains into chocolate mountains: milk chocolate brown rock #8a5236, lit #b0714a, dark chocolate shadows #4f2a1d. All snow becomes warm cream icing #fff3e4, shadow #ecd3b6, dripping off the summits in rounded drops, never blue or grey. Lower slopes cocoa brown #7a4a34. Keep the same shapes, positions, pixel style, transparent background. Must not include: text, letters, face, eyes, ground plate, sky, blue, grey."
+    },
+    "at": "2026-11-28T23:17:55.599Z",
+    "usageUsd": 0.007118384043375651,
+    "candidates": [
+      {
+        "file": "a-massif-1b-0.png",
+        "sha256": "6ba92bc032d7fca869c3a049a128d7c1791293d8d54bff11c1159ef615672802",
+        "width": 160,
+        "height": 112
+      },
+      {
+        "file": "a-massif-1b-1.png",
+        "sha256": "6ba92bc032d7fca869c3a049a128d7c1791293d8d54bff11c1159ef615672802",
+        "width": 160,
+        "height": 112
+      }
+    ]
+  },
+  "a-massif-2b": {
+    "id": "a-massif-2b",
+    "status": "DONE",
+    "endpoint": "edit-image-pixen",
+    "jobId": "91b3b8b7-86e3-499d-817e-534c850ea9d1",
+    "submittedAt": "2026-11-28T23:17:55.727Z",
+    "request": {
+      "endpoint": "edit-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "Turn the mountains into chocolate mountains: milk chocolate brown rock #8a5236, lit #b0714a, dark chocolate shadows #4f2a1d. All snow becomes warm cream icing #fff3e4, shadow #ecd3b6, dripping off the summits in rounded drops, never blue or grey. Lower slopes cocoa brown #7a4a34. Keep the same shapes, positions, pixel style, transparent background."
+        }
+      ],
+      "image": "file art/masters/range-massifs/snow-a-2.png sha256 ba5f3e1994964ce8adcf4236c9ac6f1fb0d05904c64860f0334df2d6a03df642",
+      "width": 160,
+      "height": 112,
+      "seed": 193203,
+      "no_background": true,
+      "description": "Turn the mountains into chocolate mountains: milk chocolate brown rock #8a5236, lit #b0714a, dark chocolate shadows #4f2a1d. All snow becomes warm cream icing #fff3e4, shadow #ecd3b6, dripping off the summits in rounded drops, never blue or grey. Lower slopes cocoa brown #7a4a34. Keep the same shapes, positions, pixel style, transparent background. Must not include: text, letters, face, eyes, ground plate, sky, blue, grey."
+    },
+    "at": "2026-11-28T23:18:22.687Z",
+    "usageUsd": 0.007423417939080133,
+    "candidates": [
+      {
+        "file": "a-massif-2b-0.png",
+        "sha256": "4ac549de1f8dc231522f8461fe0e8aee539ad0efadf23818a9b07a7612b1c6b5",
+        "width": 160,
+        "height": 112
+      },
+      {
+        "file": "a-massif-2b-1.png",
+        "sha256": "4ac549de1f8dc231522f8461fe0e8aee539ad0efadf23818a9b07a7612b1c6b5",
+        "width": 160,
+        "height": 112
+      }
+    ]
+  },
+  "c-great-1": {
+    "id": "c-great-1",
+    "status": "DONE",
+    "endpoint": "edit-image-pixen",
+    "jobId": "288deeef-bce3-4af9-b69a-830da94d5cd0",
+    "submittedAt": "2026-11-28T23:18:10.229Z",
+    "request": {
+      "endpoint": "edit-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "Turn the mountains into rock candy crystal mountains of faceted sugar crystals: lit faces aqua #8ee6e0 and pink #f59ac8, shadows deep violet #5a3c8c, white sugar tips. No lava or embers. Lower slopes become lavender #8e76bc, shadow #6c579a. Keep the same shapes, positions, pixel style, transparent background."
+        }
+      ],
+      "image": "file art/masters/great-massifs/snow-a-0.png sha256 599ca45ad85d4415232dfa3aa3808a9cc9b7f93a404538adfe41e33ac6d581f0",
+      "width": 256,
+      "height": 160,
+      "seed": 193117,
+      "no_background": true,
+      "description": "Turn the mountains into rock candy crystal mountains of faceted sugar crystals: lit faces aqua #8ee6e0 and pink #f59ac8, shadows deep violet #5a3c8c, white sugar tips. No lava or embers. Lower slopes become lavender #8e76bc, shadow #6c579a. Keep the same shapes, positions, pixel style, transparent background. Must not include: text, letters, face, eyes, ground plate, sky."
+    },
+    "at": "2026-11-28T23:18:31.912Z",
+    "usageUsd": 0.007016935480965509,
+    "candidates": [
+      {
+        "file": "c-great-1-0.png",
+        "sha256": "867b5398c241f75f5518d8356a5b49faca928b2d1670540b7384f7683397d3c8",
+        "width": 256,
+        "height": 160
+      },
+      {
+        "file": "c-great-1-1.png",
+        "sha256": "867b5398c241f75f5518d8356a5b49faca928b2d1670540b7384f7683397d3c8",
+        "width": 256,
+        "height": 160
+      }
+    ]
+  },
+  "c-great-2": {
+    "id": "c-great-2",
+    "status": "DONE",
+    "endpoint": "edit-image-pixen",
+    "jobId": "97c5209d-7efa-44ff-8c0f-6eb2fd783462",
+    "submittedAt": "2026-11-28T23:18:32.251Z",
+    "request": {
+      "endpoint": "edit-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "Turn the mountains into rock candy crystal mountains of faceted sugar crystals: lit faces aqua #8ee6e0 and pink #f59ac8, shadows deep violet #5a3c8c, white sugar tips. No lava or embers. Lower slopes become lavender #8e76bc, shadow #6c579a. Keep the same shapes, positions, pixel style, transparent background."
+        }
+      ],
+      "image": "file art/masters/great-massifs/wasteland-a-0.png sha256 e0a844c8cc1e0539374962432284fc49b2eefb67ec4073e64c696e9d54bd1118",
+      "width": 256,
+      "height": 160,
+      "seed": 193118,
+      "no_background": true,
+      "description": "Turn the mountains into rock candy crystal mountains of faceted sugar crystals: lit faces aqua #8ee6e0 and pink #f59ac8, shadows deep violet #5a3c8c, white sugar tips. No lava or embers. Lower slopes become lavender #8e76bc, shadow #6c579a. Keep the same shapes, positions, pixel style, transparent background. Must not include: text, letters, face, eyes, ground plate, sky."
+    },
+    "at": "2026-11-28T23:18:58.561Z",
+    "usageUsd": 0.007464029285642836,
+    "candidates": [
+      {
+        "file": "c-great-2-0.png",
+        "sha256": "b9b14a5bbee6967bbe6a6ea5ca9ad93b282fc43c720d2af7c8d48ee1a73ed61c",
+        "width": 256,
+        "height": 160
+      },
+      {
+        "file": "c-great-2-1.png",
+        "sha256": "b9b14a5bbee6967bbe6a6ea5ca9ad93b282fc43c720d2af7c8d48ee1a73ed61c",
+        "width": 256,
+        "height": 160
+      }
+    ]
+  },
+  "b-great-1b": {
+    "id": "b-great-1b",
+    "status": "DONE",
+    "endpoint": "edit-image-pixen",
+    "jobId": "b6c9f669-1e0c-4777-ae94-2d1fbbf9d88e",
+    "submittedAt": "2026-11-28T23:18:53.963Z",
+    "request": {
+      "endpoint": "edit-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "Turn the mesas into layer cake cliffs: golden sponge cake walls #eab063, shadow #b0743a, cream filling stripes #fff0d6 and pink jam stripes #e0607e, pink icing #f27fae dripping from the flat tops. The lower slopes become smooth plain mint green #8ccf98, shadow #5fa578. Keep the same shapes, positions, pixel style, transparent background."
+        }
+      ],
+      "image": "file art/masters/great-massifs/badlands-a-0.png sha256 27ac9c664e0b08b5fe9c269c96279e8536ec391c1cfe60d84fc2439a1bb2e829",
+      "width": 256,
+      "height": 160,
+      "seed": 193204,
+      "no_background": true,
+      "description": "Turn the mesas into layer cake cliffs: golden sponge cake walls #eab063, shadow #b0743a, cream filling stripes #fff0d6 and pink jam stripes #e0607e, pink icing #f27fae dripping from the flat tops. The lower slopes become smooth plain mint green #8ccf98, shadow #5fa578. Keep the same shapes, positions, pixel style, transparent background. Must not include: text, letters, face, eyes, ground plate, sky, writing, symbols."
+    },
+    "at": "2026-11-28T23:19:25.960Z",
+    "usageUsd": 0.008116174538930258,
+    "candidates": [
+      {
+        "file": "b-great-1b-0.png",
+        "sha256": "e586f99cc038fbf8e0681ff229e7367b4b5381dbc86e2252a522fca4e1e94daf",
+        "width": 256,
+        "height": 160
+      },
+      {
+        "file": "b-great-1b-1.png",
+        "sha256": "e586f99cc038fbf8e0681ff229e7367b4b5381dbc86e2252a522fca4e1e94daf",
+        "width": 256,
+        "height": 160
+      }
+    ]
+  },
+  "c-great-3": {
+    "id": "c-great-3",
+    "status": "DONE",
+    "endpoint": "edit-image-pixen",
+    "jobId": "ddd6c40a-769f-45ff-9347-e119f752c2f3",
+    "submittedAt": "2026-11-28T23:18:58.653Z",
+    "request": {
+      "endpoint": "edit-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "Turn the mountains into rock candy crystal mountains of faceted sugar crystals: lit faces aqua #8ee6e0 and pink #f59ac8, shadows deep violet #5a3c8c, white sugar tips. No lava or embers. Lower slopes become lavender #8e76bc, shadow #6c579a. Keep the same shapes, positions, pixel style, transparent background."
+        }
+      ],
+      "image": "file art/masters/great-massifs/wasteland-c-0.png sha256 764e3593e5e4a48c4abfb2937d660a77a1011a9edaa7ad371d4983d3b4f05173",
+      "width": 256,
+      "height": 160,
+      "seed": 193119,
+      "no_background": true,
+      "description": "Turn the mountains into rock candy crystal mountains of faceted sugar crystals: lit faces aqua #8ee6e0 and pink #f59ac8, shadows deep violet #5a3c8c, white sugar tips. No lava or embers. Lower slopes become lavender #8e76bc, shadow #6c579a. Keep the same shapes, positions, pixel style, transparent background. Must not include: text, letters, face, eyes, ground plate, sky."
+    },
+    "at": "2026-11-28T23:19:14.582Z",
+    "usageUsd": 0.006400643640094334,
+    "candidates": [
+      {
+        "file": "c-great-3-0.png",
+        "sha256": "9d085b1807f47271273ed45428df7d512a2072633a2877a6abb14ed50f498bd3",
+        "width": 256,
+        "height": 160
+      },
+      {
+        "file": "c-great-3-1.png",
+        "sha256": "9d085b1807f47271273ed45428df7d512a2072633a2877a6abb14ed50f498bd3",
+        "width": 256,
+        "height": 160
+      }
+    ]
+  },
+  "c-massif-1": {
+    "id": "c-massif-1",
+    "status": "DONE",
+    "endpoint": "edit-image-pixen",
+    "jobId": "fc235983-8485-47bb-924a-6e22794f91b8",
+    "submittedAt": "2026-11-28T23:19:14.670Z",
+    "request": {
+      "endpoint": "edit-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "Turn the mountains into rock candy crystal mountains of faceted sugar crystals: lit faces aqua #8ee6e0 and pink #f59ac8, shadows deep violet #5a3c8c, white sugar tips. No lava or embers. Lower slopes become lavender #8e76bc, shadow #6c579a. Keep the same shapes, positions, pixel style, transparent background."
+        }
+      ],
+      "image": "file art/masters/range-massifs/wasteland-a-1.png sha256 21398a15750fb4501a2014cbac692bcbc038fd0c31690b5c8fc3cde1738bd178",
+      "width": 160,
+      "height": 112,
+      "seed": 193120,
+      "no_background": true,
+      "description": "Turn the mountains into rock candy crystal mountains of faceted sugar crystals: lit faces aqua #8ee6e0 and pink #f59ac8, shadows deep violet #5a3c8c, white sugar tips. No lava or embers. Lower slopes become lavender #8e76bc, shadow #6c579a. Keep the same shapes, positions, pixel style, transparent background. Must not include: text, letters, face, eyes, ground plate, sky."
+    },
+    "at": "2026-11-28T23:19:36.251Z",
+    "usageUsd": 0.0066852490107218426,
+    "candidates": [
+      {
+        "file": "c-massif-1-0.png",
+        "sha256": "77b371e700bc045c067d754bf6bec7f194bfde74d1caa2f0f0663a2347b958ee",
+        "width": 160,
+        "height": 112
+      },
+      {
+        "file": "c-massif-1-1.png",
+        "sha256": "77b371e700bc045c067d754bf6bec7f194bfde74d1caa2f0f0663a2347b958ee",
+        "width": 160,
+        "height": 112
+      }
+    ]
+  },
+  "b-small-b": {
+    "id": "b-small-b",
+    "status": "DONE",
+    "endpoint": "edit-image-pixen",
+    "jobId": "57150ba6-f096-446c-aa7b-6d46979bf91e",
+    "submittedAt": "2026-11-28T23:19:26.089Z",
+    "request": {
+      "endpoint": "edit-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "Turn EVERY rock, large and tiny, into layer cake: golden sponge cake #eab063, shadow #b0743a, with cream and pink jam filling stripes, and pink icing #f27fae dripping from every top, even on the smallest stones. Nothing turns green except a few crumbs at the feet. Keep the same shapes, positions, pixel style, transparent background."
+        }
+      ],
+      "image": "file art/review/candy-looks/small-badlands.png sha256 3eadcb8a5e7c15a7384d2da290204249c0f7d8a2057184eb657eebf37346d613",
+      "width": 256,
+      "height": 256,
+      "seed": 193205,
+      "no_background": true,
+      "description": "Turn EVERY rock, large and tiny, into layer cake: golden sponge cake #eab063, shadow #b0743a, with cream and pink jam filling stripes, and pink icing #f27fae dripping from every top, even on the smallest stones. Nothing turns green except a few crumbs at the feet. Keep the same shapes, positions, pixel style, transparent background. Must not include: text, letters, face, eyes, ground plate, sky, green rocks."
+    },
+    "at": "2026-11-28T23:20:08.619Z",
+    "usageUsd": 0.009283225721783108,
+    "candidates": [
+      {
+        "file": "b-small-b-0.png",
+        "sha256": "027408f88599a73492bd2dff2ddf90e25d7cc864fb0bffdf03c622b0810a19de",
+        "width": 256,
+        "height": 256
+      },
+      {
+        "file": "b-small-b-1.png",
+        "sha256": "027408f88599a73492bd2dff2ddf90e25d7cc864fb0bffdf03c622b0810a19de",
+        "width": 256,
+        "height": 256
+      }
+    ]
+  },
+  "c-massif-2": {
+    "id": "c-massif-2",
+    "status": "DONE",
+    "endpoint": "edit-image-pixen",
+    "jobId": "f9bed6d4-1dc8-4f5f-b7c6-e19763d721bd",
+    "submittedAt": "2026-11-28T23:19:36.386Z",
+    "request": {
+      "endpoint": "edit-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "Turn the mountains into rock candy crystal mountains of faceted sugar crystals: lit faces aqua #8ee6e0 and pink #f59ac8, shadows deep violet #5a3c8c, white sugar tips. No lava or embers. Lower slopes become lavender #8e76bc, shadow #6c579a. Keep the same shapes, positions, pixel style, transparent background."
+        }
+      ],
+      "image": "file art/masters/range-massifs/wasteland-a-3.png sha256 508730745d62b6945e1198875ded4e0c1d3221ef6a8f2ba7e7d4f80040e83f17",
+      "width": 160,
+      "height": 112,
+      "seed": 193121,
+      "no_background": true,
+      "description": "Turn the mountains into rock candy crystal mountains of faceted sugar crystals: lit faces aqua #8ee6e0 and pink #f59ac8, shadows deep violet #5a3c8c, white sugar tips. No lava or embers. Lower slopes become lavender #8e76bc, shadow #6c579a. Keep the same shapes, positions, pixel style, transparent background. Must not include: text, letters, face, eyes, ground plate, sky."
+    },
+    "at": "2026-11-28T23:20:03.927Z",
+    "usageUsd": 0.007371965063942804,
+    "candidates": [
+      {
+        "file": "c-massif-2-0.png",
+        "sha256": "c35748c7489d377969bc69a71d50987f7ce74ad5323fdcb0e4363d3f64f558d4",
+        "width": 160,
+        "height": 112
+      },
+      {
+        "file": "c-massif-2-1.png",
+        "sha256": "c35748c7489d377969bc69a71d50987f7ce74ad5323fdcb0e4363d3f64f558d4",
+        "width": 160,
+        "height": 112
+      }
+    ]
+  },
+  "c-massif-3": {
+    "id": "c-massif-3",
+    "status": "DONE",
+    "endpoint": "edit-image-pixen",
+    "jobId": "2d01ec21-35b4-40c7-b026-edd562616800",
+    "submittedAt": "2026-11-28T23:20:04.122Z",
+    "request": {
+      "endpoint": "edit-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "Turn the mountains into rock candy crystal mountains of faceted sugar crystals: lit faces aqua #8ee6e0 and pink #f59ac8, shadows deep violet #5a3c8c, white sugar tips. No lava or embers. Lower slopes become lavender #8e76bc, shadow #6c579a. Keep the same shapes, positions, pixel style, transparent background."
+        }
+      ],
+      "image": "file art/masters/range-massifs/snow-a-1.png sha256 347d4b227fb2301ab10af4f0ca740dd00c040dfb6f2886d3594abb4a5c1b9836",
+      "width": 160,
+      "height": 112,
+      "seed": 193122,
+      "no_background": true,
+      "description": "Turn the mountains into rock candy crystal mountains of faceted sugar crystals: lit faces aqua #8ee6e0 and pink #f59ac8, shadows deep violet #5a3c8c, white sugar tips. No lava or embers. Lower slopes become lavender #8e76bc, shadow #6c579a. Keep the same shapes, positions, pixel style, transparent background. Must not include: text, letters, face, eyes, ground plate, sky."
+    },
+    "at": "2026-11-28T23:20:46.161Z",
+    "usageUsd": 0.009314270046022203,
+    "candidates": [
+      {
+        "file": "c-massif-3-0.png",
+        "sha256": "5dfcb5946ce763a774af1980cc084828aeb5f78e4ba2a5cd5eba2018777fbdb0",
+        "width": 160,
+        "height": 112
+      },
+      {
+        "file": "c-massif-3-1.png",
+        "sha256": "5dfcb5946ce763a774af1980cc084828aeb5f78e4ba2a5cd5eba2018777fbdb0",
+        "width": 160,
+        "height": 112
+      }
+    ]
+  },
+  "c-massif-4": {
+    "id": "c-massif-4",
+    "status": "DONE",
+    "endpoint": "edit-image-pixen",
+    "jobId": "ff949561-ec1c-4f20-a3a6-0b9b8946acac",
+    "submittedAt": "2026-11-28T23:20:46.298Z",
+    "request": {
+      "endpoint": "edit-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "Turn the mountains into rock candy crystal mountains of faceted sugar crystals: lit faces aqua #8ee6e0 and pink #f59ac8, shadows deep violet #5a3c8c, white sugar tips. No lava or embers. Lower slopes become lavender #8e76bc, shadow #6c579a. Keep the same shapes, positions, pixel style, transparent background."
+        }
+      ],
+      "image": "file art/masters/range-massifs/sand-a-1.png sha256 4e9650c864534a943bac282d79fbf6a8ccb1dde7c086c4417b31af6e8cb18392",
+      "width": 160,
+      "height": 112,
+      "seed": 193123,
+      "no_background": true,
+      "description": "Turn the mountains into rock candy crystal mountains of faceted sugar crystals: lit faces aqua #8ee6e0 and pink #f59ac8, shadows deep violet #5a3c8c, white sugar tips. No lava or embers. Lower slopes become lavender #8e76bc, shadow #6c579a. Keep the same shapes, positions, pixel style, transparent background. Must not include: text, letters, face, eyes, ground plate, sky."
+    },
+    "at": "2026-11-28T23:21:07.113Z",
+    "usageUsd": 0.0066660730838775635,
+    "candidates": [
+      {
+        "file": "c-massif-4-0.png",
+        "sha256": "b9ee94509398577f0618537849c3c62014ee63b083bb48e2010e0ece4cd75d31",
+        "width": 160,
+        "height": 112
+      },
+      {
+        "file": "c-massif-4-1.png",
+        "sha256": "b9ee94509398577f0618537849c3c62014ee63b083bb48e2010e0ece4cd75d31",
+        "width": 160,
+        "height": 112
+      }
+    ]
+  },
+  "c-small": {
+    "id": "c-small",
+    "status": "DONE",
+    "endpoint": "edit-image-pixen",
+    "jobId": "65292c56-2b9b-41fd-a4ff-d3a402e4e438",
+    "submittedAt": "2026-11-28T23:21:07.278Z",
+    "request": {
+      "endpoint": "edit-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "Turn the mountains into rock candy crystal mountains of faceted sugar crystals: lit faces aqua #8ee6e0 and pink #f59ac8, shadows deep violet #5a3c8c, white sugar tips. No lava or embers. Lower slopes become lavender #8e76bc, shadow #6c579a. Keep the same shapes, positions, pixel style, transparent background."
+        }
+      ],
+      "image": "file art/review/candy-looks/small-wasteland.png sha256 c3145f234f05bb64210d8d573bed153ea8009771c99ac469278023bd3efe54f8",
+      "width": 256,
+      "height": 256,
+      "seed": 193124,
+      "no_background": true,
+      "description": "Turn the mountains into rock candy crystal mountains of faceted sugar crystals: lit faces aqua #8ee6e0 and pink #f59ac8, shadows deep violet #5a3c8c, white sugar tips. No lava or embers. Lower slopes become lavender #8e76bc, shadow #6c579a. Keep the same shapes, positions, pixel style, transparent background. Must not include: text, letters, face, eyes, ground plate, sky."
+    },
+    "at": "2026-11-28T23:21:50.875Z",
+    "usageUsd": 0.00902448007795546,
+    "candidates": [
+      {
+        "file": "c-small-0.png",
+        "sha256": "e2d7db220749d86c6dffd3a9511e15b6a54193d9ed6c654995f42112bcad847b",
+        "width": 256,
+        "height": 256
+      },
+      {
+        "file": "c-small-1.png",
+        "sha256": "e2d7db220749d86c6dffd3a9511e15b6a54193d9ed6c654995f42112bcad847b",
+        "width": 256,
+        "height": 256
+      }
+    ]
+  },
+  "c-great-2b": {
+    "id": "c-great-2b",
+    "status": "DONE",
+    "endpoint": "edit-image-pixen",
+    "jobId": "4d295453-76bf-4a8e-9a2a-e4ee038612fd",
+    "submittedAt": "2026-11-28T23:23:22.686Z",
+    "request": {
+      "endpoint": "edit-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "Recolour these rocks as hard candy crystal mountains, plain mineral rock only: lit faces aqua #8ee6e0 and pink #f59ac8, shadow faces deep violet #5a3c8c, white sugar tips. The orange cracks become violet. Lower slopes lavender #8e76bc, shadow #6c579a. Keep the same shapes, positions, pixel style, transparent background."
+        }
+      ],
+      "image": "file art/masters/great-massifs/wasteland-a-0.png sha256 e0a844c8cc1e0539374962432284fc49b2eefb67ec4073e64c696e9d54bd1118",
+      "width": 256,
+      "height": 160,
+      "seed": 193301,
+      "no_background": true,
+      "description": "Recolour these rocks as hard candy crystal mountains, plain mineral rock only: lit faces aqua #8ee6e0 and pink #f59ac8, shadow faces deep violet #5a3c8c, white sugar tips. The orange cracks become violet. Lower slopes lavender #8e76bc, shadow #6c579a. Keep the same shapes, positions, pixel style, transparent background. Must not include: text, letters, face, eyes, ground plate, sky, mouth, creature."
+    },
+    "at": "2026-11-28T23:23:49.546Z",
+    "usageUsd": 0.007147196292877198,
+    "candidates": [
+      {
+        "file": "c-great-2b-0.png",
+        "sha256": "913df3a96cd052f7069f2dbf95a0dd15542913c375e46e11070dcde56e109ff8",
+        "width": 256,
+        "height": 160
+      },
+      {
+        "file": "c-great-2b-1.png",
+        "sha256": "913df3a96cd052f7069f2dbf95a0dd15542913c375e46e11070dcde56e109ff8",
+        "width": 256,
+        "height": 160
+      }
+    ]
+  },
+  "c-massif-1b": {
+    "id": "c-massif-1b",
+    "status": "DONE",
+    "endpoint": "edit-image-pixen",
+    "jobId": "fcc8ba92-a055-4154-ae9e-bc80eff3c4ed",
+    "submittedAt": "2026-11-28T23:23:49.678Z",
+    "request": {
+      "endpoint": "edit-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "Recolour these rocks as hard candy crystal mountains, plain mineral rock only: lit faces aqua #8ee6e0 and pink #f59ac8, shadow faces deep violet #5a3c8c, white sugar tips. The orange cracks become violet. Lower slopes lavender #8e76bc, shadow #6c579a. Keep the same shapes, positions, pixel style, transparent background."
+        }
+      ],
+      "image": "file art/masters/range-massifs/wasteland-a-1.png sha256 21398a15750fb4501a2014cbac692bcbc038fd0c31690b5c8fc3cde1738bd178",
+      "width": 160,
+      "height": 112,
+      "seed": 193302,
+      "no_background": true,
+      "description": "Recolour these rocks as hard candy crystal mountains, plain mineral rock only: lit faces aqua #8ee6e0 and pink #f59ac8, shadow faces deep violet #5a3c8c, white sugar tips. The orange cracks become violet. Lower slopes lavender #8e76bc, shadow #6c579a. Keep the same shapes, positions, pixel style, transparent background. Must not include: text, letters, face, eyes, ground plate, sky, mouth, creature."
+    },
+    "at": "2026-11-28T23:24:15.499Z",
+    "usageUsd": 0.007460545221964519,
+    "candidates": [
+      {
+        "file": "c-massif-1b-0.png",
+        "sha256": "1d28542a744da3ca77dadd16971a59e907b46bd62caee4d0ecfd253fa494f2db",
+        "width": 160,
+        "height": 112
+      },
+      {
+        "file": "c-massif-1b-1.png",
+        "sha256": "1d28542a744da3ca77dadd16971a59e907b46bd62caee4d0ecfd253fa494f2db",
+        "width": 160,
+        "height": 112
+      }
+    ]
+  },
+  "c-massif-2b": {
+    "id": "c-massif-2b",
+    "status": "DONE",
+    "endpoint": "edit-image-pixen",
+    "jobId": "15dd6bb1-ecb3-41c0-9866-1a7276a057e8",
+    "submittedAt": "2026-11-28T23:24:15.638Z",
+    "request": {
+      "endpoint": "edit-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "Recolour these rocks as hard candy crystal mountains, plain mineral rock only: lit faces aqua #8ee6e0 and pink #f59ac8, shadow faces deep violet #5a3c8c, white sugar tips. The orange cracks become violet. Lower slopes lavender #8e76bc, shadow #6c579a. Keep the same shapes, positions, pixel style, transparent background."
+        }
+      ],
+      "image": "file art/masters/range-massifs/wasteland-a-3.png sha256 508730745d62b6945e1198875ded4e0c1d3221ef6a8f2ba7e7d4f80040e83f17",
+      "width": 160,
+      "height": 112,
+      "seed": 193303,
+      "no_background": true,
+      "description": "Recolour these rocks as hard candy crystal mountains, plain mineral rock only: lit faces aqua #8ee6e0 and pink #f59ac8, shadow faces deep violet #5a3c8c, white sugar tips. The orange cracks become violet. Lower slopes lavender #8e76bc, shadow #6c579a. Keep the same shapes, positions, pixel style, transparent background. Must not include: text, letters, face, eyes, ground plate, sky, mouth, creature."
+    },
+    "at": "2026-11-28T23:24:31.204Z",
+    "usageUsd": 0.006291101455688477,
+    "candidates": [
+      {
+        "file": "c-massif-2b-0.png",
+        "sha256": "85410742fb66dce37f36b441e8dcbeec5fe28064d9eae03a85eccd539018c59d",
+        "width": 160,
+        "height": 112
+      },
+      {
+        "file": "c-massif-2b-1.png",
+        "sha256": "85410742fb66dce37f36b441e8dcbeec5fe28064d9eae03a85eccd539018c59d",
+        "width": 160,
+        "height": 112
+      }
+    ]
+  },
+  "c-massif-4b": {
+    "id": "c-massif-4b",
+    "status": "DONE",
+    "endpoint": "edit-image-pixen",
+    "jobId": "3b60d999-b832-4b5a-bf2a-6e38ab40642d",
+    "submittedAt": "2026-11-28T23:24:31.344Z",
+    "request": {
+      "endpoint": "edit-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "Recolour these rocks as hard candy crystal mountains, plain mineral rock only: lit faces aqua #8ee6e0 and pink #f59ac8, shadow faces deep violet #5a3c8c, white sugar tips. The orange cracks become violet. Lower slopes lavender #8e76bc, shadow #6c579a. Keep the same shapes, positions, pixel style, transparent background."
+        }
+      ],
+      "image": "file art/masters/range-massifs/sand-a-1.png sha256 4e9650c864534a943bac282d79fbf6a8ccb1dde7c086c4417b31af6e8cb18392",
+      "width": 160,
+      "height": 112,
+      "seed": 193304,
+      "no_background": true,
+      "description": "Recolour these rocks as hard candy crystal mountains, plain mineral rock only: lit faces aqua #8ee6e0 and pink #f59ac8, shadow faces deep violet #5a3c8c, white sugar tips. The orange cracks become violet. Lower slopes lavender #8e76bc, shadow #6c579a. Keep the same shapes, positions, pixel style, transparent background. Must not include: text, letters, face, eyes, ground plate, sky, mouth, creature."
+    },
+    "at": "2026-11-28T23:24:51.870Z",
+    "usageUsd": 0.006549677716361152,
+    "candidates": [
+      {
+        "file": "c-massif-4b-0.png",
+        "sha256": "cab4623d68a28592cde60143d35ab4f3dd39c694242a55c42065185aaa4dbed5",
+        "width": 160,
+        "height": 112
+      },
+      {
+        "file": "c-massif-4b-1.png",
+        "sha256": "cab4623d68a28592cde60143d35ab4f3dd39c694242a55c42065185aaa4dbed5",
+        "width": 160,
+        "height": 112
+      }
+    ]
+  },
+  "c-smallb": {
+    "id": "c-smallb",
+    "status": "DONE",
+    "endpoint": "edit-image-pixen",
+    "jobId": "b269906c-3fec-4ef1-89eb-3c9e92559fec",
+    "submittedAt": "2026-11-28T23:24:51.972Z",
+    "request": {
+      "endpoint": "edit-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "Recolour these rocks as hard candy crystal mountains, plain mineral rock only: lit faces aqua #8ee6e0 and pink #f59ac8, shadow faces deep violet #5a3c8c, white sugar tips. The orange cracks become violet. Lower slopes lavender #8e76bc, shadow #6c579a. Keep the same shapes, positions, pixel style, transparent background."
+        }
+      ],
+      "image": "file art/review/candy-looks/small-wasteland.png sha256 c3145f234f05bb64210d8d573bed153ea8009771c99ac469278023bd3efe54f8",
+      "width": 256,
+      "height": 256,
+      "seed": 193305,
+      "no_background": true,
+      "description": "Recolour these rocks as hard candy crystal mountains, plain mineral rock only: lit faces aqua #8ee6e0 and pink #f59ac8, shadow faces deep violet #5a3c8c, white sugar tips. The orange cracks become violet. Lower slopes lavender #8e76bc, shadow #6c579a. Keep the same shapes, positions, pixel style, transparent background. Must not include: text, letters, face, eyes, ground plate, sky, mouth, creature."
+    },
+    "at": "2026-11-28T23:25:18.496Z",
+    "usageUsd": 0.007111843771404691,
+    "candidates": [
+      {
+        "file": "c-smallb-0.png",
+        "sha256": "0498546cb623708dbb810a6301e721157dcaa8090c4a19486e5f98ed8dc5fa71",
+        "width": 256,
+        "height": 256
+      },
+      {
+        "file": "c-smallb-1.png",
+        "sha256": "0498546cb623708dbb810a6301e721157dcaa8090c4a19486e5f98ed8dc5fa71",
+        "width": 256,
+        "height": 256
+      }
+    ]
+  },
+  "a-great-2-pink": {
+    "id": "a-great-2-pink",
+    "status": "DONE",
+    "endpoint": "edit-image-pixen",
+    "jobId": "67a3908f-b678-4bbe-af52-befb110b24fc",
+    "submittedAt": "2026-11-28T23:25:18.677Z",
+    "request": {
+      "endpoint": "edit-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "Change only the cream icing to strawberry pink icing #f48ab4, shadow #cf5c8c, highlight #ffc4da. Keep the chocolate rock, shapes, positions, pixel style and transparent background."
+        }
+      ],
+      "image": "take candy-looks/a-great-2#0 sha256 f8ee16253526f3dee5636bb76882a39ad1f9dff0543d6ae17065a428bb6fc6ae",
+      "width": 256,
+      "height": 160,
+      "seed": 193401,
+      "no_background": true,
+      "description": "Change only the cream icing to strawberry pink icing #f48ab4, shadow #cf5c8c, highlight #ffc4da. Keep the chocolate rock, shapes, positions, pixel style and transparent background. Must not include: text, letters, face, eyes, ground plate, sky."
+    },
+    "at": "2026-11-28T23:25:45.034Z",
+    "usageUsd": 0.007294372585084703,
+    "candidates": [
+      {
+        "file": "a-great-2-pink-0.png",
+        "sha256": "d7652f3b5b1234305934068abfc4bd407f8a542b5df06f33a04fa39ad0953ab1",
+        "width": 256,
+        "height": 160
+      },
+      {
+        "file": "a-great-2-pink-1.png",
+        "sha256": "d7652f3b5b1234305934068abfc4bd407f8a542b5df06f33a04fa39ad0953ab1",
+        "width": 256,
+        "height": 160
+      }
+    ]
+  },
+  "a-massif-4-pink": {
+    "id": "a-massif-4-pink",
+    "status": "DONE",
+    "endpoint": "edit-image-pixen",
+    "jobId": "9e48c8d4-c0ec-46f8-9ba3-c88b2d1e6c4b",
+    "submittedAt": "2026-11-28T23:25:45.127Z",
+    "request": {
+      "endpoint": "edit-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "Change only the cream icing to strawberry pink icing #f48ab4, shadow #cf5c8c, highlight #ffc4da. Keep the chocolate rock, shapes, positions, pixel style and transparent background."
+        }
+      ],
+      "image": "take candy-looks/a-massif-4#0 sha256 da22857a662e0e0e4ec323d6acec021d20240a8cedceba5dbf4f01c5fbc3a5e3",
+      "width": 168,
+      "height": 104,
+      "seed": 193402,
+      "no_background": true,
+      "description": "Change only the cream icing to strawberry pink icing #f48ab4, shadow #cf5c8c, highlight #ffc4da. Keep the chocolate rock, shapes, positions, pixel style and transparent background. Must not include: text, letters, face, eyes, ground plate, sky."
+    },
+    "at": "2026-11-28T23:26:06.803Z",
+    "usageUsd": 0.006463590145111085,
+    "candidates": [
+      {
+        "file": "a-massif-4-pink-0.png",
+        "sha256": "fe668b14dd7a3e5176c83df6bfd984fa4a20c5dbe1e889b81464dde520a807d9",
+        "width": 168,
+        "height": 104
+      },
+      {
+        "file": "a-massif-4-pink-1.png",
+        "sha256": "fe668b14dd7a3e5176c83df6bfd984fa4a20c5dbe1e889b81464dde520a807d9",
+        "width": 168,
+        "height": 104
+      }
+    ]
+  },
+  "a-small-pink": {
+    "id": "a-small-pink",
+    "status": "DONE",
+    "endpoint": "edit-image-pixen",
+    "jobId": "aa3453b7-b114-48a0-b2a0-46df868d6817",
+    "submittedAt": "2026-11-28T23:26:06.925Z",
+    "request": {
+      "endpoint": "edit-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "Change only the cream icing to strawberry pink icing #f48ab4, shadow #cf5c8c, highlight #ffc4da. Keep the chocolate rock, shapes, positions, pixel style and transparent background."
+        }
+      ],
+      "image": "take candy-looks/a-small#0 sha256 378e0a0be5bdd023fb3e20762949d3233728c0ecd0ce13f6d968ab601b930a6e",
+      "width": 256,
+      "height": 256,
+      "seed": 193403,
+      "no_background": true,
+      "description": "Change only the cream icing to strawberry pink icing #f48ab4, shadow #cf5c8c, highlight #ffc4da. Keep the chocolate rock, shapes, positions, pixel style and transparent background. Must not include: text, letters, face, eyes, ground plate, sky."
+    },
+    "at": "2026-11-28T23:26:44.259Z",
+    "usageUsd": 0.008384165128072104,
+    "candidates": [
+      {
+        "file": "a-small-pink-0.png",
+        "sha256": "5d209f2bc7bb6706dd6e51334bfeb9a3b7a9dc3476765d30e481e6d3cbfdb4b5",
+        "width": 256,
+        "height": 256
+      },
+      {
+        "file": "a-small-pink-1.png",
+        "sha256": "5d209f2bc7bb6706dd6e51334bfeb9a3b7a9dc3476765d30e481e6d3cbfdb4b5",
+        "width": 256,
+        "height": 256
+      }
+    ]
+  },
+  "a-great-4": {
+    "id": "a-great-4",
+    "status": "DONE",
+    "endpoint": "edit-image-pixen",
+    "jobId": "3e209de3-4594-4818-9d5e-1996a938ed7a",
+    "submittedAt": "2026-11-29T16:50:07.670Z",
+    "request": {
+      "endpoint": "edit-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "Turn the mountains into chocolate mountains: milk chocolate brown rock #8a5236, lit #b0714a, dark chocolate shadows #4f2a1d. Thick warm cream icing #fff3e4, shadow #ecd3b6 drips in rounded drops from every summit; grey rock tops become icing. No green; lower slopes cocoa brown #7a4a34. Keep the same shapes, positions, pixel style, transparent background."
+        }
+      ],
+      "image": "file art/masters/great-massifs/grass-a-0.png sha256 ee0745bcea4688b3158ac6aff0d5f5461c955e4e59ec76b92b94f0f5c4b31e65",
+      "width": 256,
+      "height": 160,
+      "seed": 193501,
+      "no_background": true,
+      "description": "Turn the mountains into chocolate mountains: milk chocolate brown rock #8a5236, lit #b0714a, dark chocolate shadows #4f2a1d. Thick warm cream icing #fff3e4, shadow #ecd3b6 drips in rounded drops from every summit; grey rock tops become icing. No green; lower slopes cocoa brown #7a4a34. Keep the same shapes, positions, pixel style, transparent background. Must not include: text, letters, face, eyes, ground plate, sky, green, blue."
+    },
+    "at": "2026-11-29T16:50:28.594Z",
+    "candidates": [
+      {
+        "file": "a-great-4-0.png",
+        "sha256": "1083dd6f33f6d41878bd32fb2c42e3d8ea01b94c240d297d9902254227267ffe",
+        "width": 256,
+        "height": 160
+      },
+      {
+        "file": "a-great-4-1.png",
+        "sha256": "1083dd6f33f6d41878bd32fb2c42e3d8ea01b94c240d297d9902254227267ffe",
+        "width": 256,
+        "height": 160
+      }
+    ]
+  },
+  "a-great-5": {
+    "id": "a-great-5",
+    "status": "DONE",
+    "endpoint": "edit-image-pixen",
+    "jobId": "af7ef305-d95b-43c9-916b-96845a095075",
+    "submittedAt": "2026-11-29T16:50:28.684Z",
+    "request": {
+      "endpoint": "edit-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "Turn the mountains into chocolate mountains: milk chocolate brown rock #8a5236, lit #b0714a, dark chocolate shadows #4f2a1d. Thick strawberry pink icing #f48ab4, shadow #cf5c8c drips in rounded drops from every summit; grey rock tops become icing. No green; lower slopes cocoa brown #7a4a34. Keep the same shapes, positions, pixel style, transparent background."
+        }
+      ],
+      "image": "file art/masters/great-massifs/grass-d-0.png sha256 43acf4dcdfa39632b30c10cefcc92e6d3b9cdc33edd71e61ef6ca0b77619dc73",
+      "width": 256,
+      "height": 160,
+      "seed": 193502,
+      "no_background": true,
+      "description": "Turn the mountains into chocolate mountains: milk chocolate brown rock #8a5236, lit #b0714a, dark chocolate shadows #4f2a1d. Thick strawberry pink icing #f48ab4, shadow #cf5c8c drips in rounded drops from every summit; grey rock tops become icing. No green; lower slopes cocoa brown #7a4a34. Keep the same shapes, positions, pixel style, transparent background. Must not include: text, letters, face, eyes, ground plate, sky, green, blue."
+    },
+    "at": "2026-11-29T16:50:54.479Z",
+    "candidates": [
+      {
+        "file": "a-great-5-0.png",
+        "sha256": "50017ee63d9a9b2a9745a6325e9e9606a9e350744970688f67d8b733c3f60143",
+        "width": 256,
+        "height": 160
+      },
+      {
+        "file": "a-great-5-1.png",
+        "sha256": "50017ee63d9a9b2a9745a6325e9e9606a9e350744970688f67d8b733c3f60143",
+        "width": 256,
+        "height": 160
+      }
+    ]
+  },
+  "a-great-6": {
+    "id": "a-great-6",
+    "status": "DONE",
+    "endpoint": "edit-image-pixen",
+    "jobId": "ef07f264-be67-4e54-9625-0071207c0eeb",
+    "submittedAt": "2026-11-29T16:50:54.660Z",
+    "request": {
+      "endpoint": "edit-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "Turn the mountains into chocolate mountains: milk chocolate brown rock #8a5236, lit #b0714a, dark chocolate shadows #4f2a1d. Thick warm cream icing #fff3e4, shadow #ecd3b6 drips in rounded drops from every summit; grey rock tops become icing. No green; lower slopes cocoa brown #7a4a34. Keep the same shapes, positions, pixel style, transparent background."
+        }
+      ],
+      "image": "file art/masters/great-massifs/steppe-b-0.png sha256 aad055c1b33659cb41d57f4deb9a0f87ad60cd7bd5d4c4b789df23e9063c4561",
+      "width": 256,
+      "height": 160,
+      "seed": 193503,
+      "no_background": true,
+      "description": "Turn the mountains into chocolate mountains: milk chocolate brown rock #8a5236, lit #b0714a, dark chocolate shadows #4f2a1d. Thick warm cream icing #fff3e4, shadow #ecd3b6 drips in rounded drops from every summit; grey rock tops become icing. No green; lower slopes cocoa brown #7a4a34. Keep the same shapes, positions, pixel style, transparent background. Must not include: text, letters, face, eyes, ground plate, sky, green, blue."
+    },
+    "at": "2026-11-29T16:51:15.373Z",
+    "candidates": [
+      {
+        "file": "a-great-6-0.png",
+        "sha256": "8aec4f943ffb52291697d3bb10a60d9fa2a6565571e8388198180d9a4d9fcd89",
+        "width": 256,
+        "height": 160
+      },
+      {
+        "file": "a-great-6-1.png",
+        "sha256": "8aec4f943ffb52291697d3bb10a60d9fa2a6565571e8388198180d9a4d9fcd89",
+        "width": 256,
+        "height": 160
+      }
+    ]
+  },
+  "a-massif-5": {
+    "id": "a-massif-5",
+    "status": "DONE",
+    "endpoint": "edit-image-pixen",
+    "jobId": "fb58a957-edc0-413d-bd3f-cf89db14dbea",
+    "submittedAt": "2026-11-29T16:51:15.455Z",
+    "request": {
+      "endpoint": "edit-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "Turn the mountains into chocolate mountains: milk chocolate brown rock #8a5236, lit #b0714a, dark chocolate shadows #4f2a1d. Thick strawberry pink icing #f48ab4, shadow #cf5c8c drips in rounded drops from every summit; grey rock tops become icing. No green; lower slopes cocoa brown #7a4a34. Keep the same shapes, positions, pixel style, transparent background."
+        }
+      ],
+      "image": "file art/masters/range-massifs/grass-a-2.png sha256 a0122bb154405cbc7643c98fb0ba365db3652a3958017b4c09bfcfbdcd4bf2ca",
+      "width": 160,
+      "height": 112,
+      "seed": 193504,
+      "no_background": true,
+      "description": "Turn the mountains into chocolate mountains: milk chocolate brown rock #8a5236, lit #b0714a, dark chocolate shadows #4f2a1d. Thick strawberry pink icing #f48ab4, shadow #cf5c8c drips in rounded drops from every summit; grey rock tops become icing. No green; lower slopes cocoa brown #7a4a34. Keep the same shapes, positions, pixel style, transparent background. Must not include: text, letters, face, eyes, ground plate, sky, green, blue."
+    },
+    "at": "2026-11-29T16:51:46.292Z",
+    "candidates": [
+      {
+        "file": "a-massif-5-0.png",
+        "sha256": "987ea62dc4e7f6dfa6675ba10eccfed107ee6f491cc69aad22f07164addd0c33",
+        "width": 160,
+        "height": 112
+      },
+      {
+        "file": "a-massif-5-1.png",
+        "sha256": "987ea62dc4e7f6dfa6675ba10eccfed107ee6f491cc69aad22f07164addd0c33",
+        "width": 160,
+        "height": 112
+      }
+    ]
+  },
+  "a-massif-6": {
+    "id": "a-massif-6",
+    "status": "DONE",
+    "endpoint": "edit-image-pixen",
+    "jobId": "1bf3d258-4ea8-4ea3-93e4-df4524c95fe7",
+    "submittedAt": "2026-11-29T16:51:46.373Z",
+    "request": {
+      "endpoint": "edit-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "Turn the mountains into chocolate mountains: milk chocolate brown rock #8a5236, lit #b0714a, dark chocolate shadows #4f2a1d. Thick warm cream icing #fff3e4, shadow #ecd3b6 drips in rounded drops from every summit; grey rock tops become icing. No green; lower slopes cocoa brown #7a4a34. Keep the same shapes, positions, pixel style, transparent background."
+        }
+      ],
+      "image": "file art/masters/range-massifs/grass-a-3.png sha256 896829e0f8b61b0e75e07b4df0747a4697802dc85b334a4d158be3792cc904d6",
+      "width": 160,
+      "height": 112,
+      "seed": 193505,
+      "no_background": true,
+      "description": "Turn the mountains into chocolate mountains: milk chocolate brown rock #8a5236, lit #b0714a, dark chocolate shadows #4f2a1d. Thick warm cream icing #fff3e4, shadow #ecd3b6 drips in rounded drops from every summit; grey rock tops become icing. No green; lower slopes cocoa brown #7a4a34. Keep the same shapes, positions, pixel style, transparent background. Must not include: text, letters, face, eyes, ground plate, sky, green, blue."
+    },
+    "at": "2026-11-29T16:52:01.732Z",
+    "usageUsd": 0.0062567160924275715,
+    "candidates": [
+      {
+        "file": "a-massif-6-0.png",
+        "sha256": "69d0ddce3999e3c66c48bd855b22af26dbac6c53113425e74455a91530229a34",
+        "width": 160,
+        "height": 112
+      },
+      {
+        "file": "a-massif-6-1.png",
+        "sha256": "69d0ddce3999e3c66c48bd855b22af26dbac6c53113425e74455a91530229a34",
+        "width": 160,
+        "height": 112
+      }
+    ]
+  },
+  "a-massif-7": {
+    "id": "a-massif-7",
+    "status": "DONE",
+    "endpoint": "edit-image-pixen",
+    "jobId": "b1f91364-09bc-4bb1-8620-d30abfa3c918",
+    "submittedAt": "2026-11-29T16:52:01.807Z",
+    "request": {
+      "endpoint": "edit-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "Turn the mountains into chocolate mountains: milk chocolate brown rock #8a5236, lit #b0714a, dark chocolate shadows #4f2a1d. Thick strawberry pink icing #f48ab4, shadow #cf5c8c drips in rounded drops from every summit; grey rock tops become icing. No green; lower slopes cocoa brown #7a4a34. Keep the same shapes, positions, pixel style, transparent background."
+        }
+      ],
+      "image": "file art/masters/range-massifs/grass-b-1.png sha256 0369517fac1943d1e970b464d5cb7bb7be6f4dce45255c46b732847dddf8f9b5",
+      "width": 168,
+      "height": 104,
+      "seed": 193506,
+      "no_background": true,
+      "description": "Turn the mountains into chocolate mountains: milk chocolate brown rock #8a5236, lit #b0714a, dark chocolate shadows #4f2a1d. Thick strawberry pink icing #f48ab4, shadow #cf5c8c drips in rounded drops from every summit; grey rock tops become icing. No green; lower slopes cocoa brown #7a4a34. Keep the same shapes, positions, pixel style, transparent background. Must not include: text, letters, face, eyes, ground plate, sky, green, blue."
+    },
+    "at": "2026-11-29T16:52:17.194Z",
+    "usageUsd": 0.006463097863727146,
+    "candidates": [
+      {
+        "file": "a-massif-7-0.png",
+        "sha256": "668884ff9727bf2c53e5f677eb1a687f4006b9848410514a27df04ecf8172640",
+        "width": 168,
+        "height": 104
+      },
+      {
+        "file": "a-massif-7-1.png",
+        "sha256": "668884ff9727bf2c53e5f677eb1a687f4006b9848410514a27df04ecf8172640",
+        "width": 168,
+        "height": 104
+      }
+    ]
+  },
+  "a-massif-8": {
+    "id": "a-massif-8",
+    "status": "DONE",
+    "endpoint": "edit-image-pixen",
+    "jobId": "c9325245-3439-4cfc-87b5-3332920ca095",
+    "submittedAt": "2026-11-29T16:52:17.342Z",
+    "request": {
+      "endpoint": "edit-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "Turn the mountains into chocolate mountains: milk chocolate brown rock #8a5236, lit #b0714a, dark chocolate shadows #4f2a1d. Thick warm cream icing #fff3e4, shadow #ecd3b6 drips in rounded drops from every summit; grey rock tops become icing. No green; lower slopes cocoa brown #7a4a34. Keep the same shapes, positions, pixel style, transparent background."
+        }
+      ],
+      "image": "file art/masters/range-massifs/steppe-a-2.png sha256 975ac1bd80bb2fde01b8a33439ade1b34d8773addb73059516bfed9300d0df08",
+      "width": 160,
+      "height": 112,
+      "seed": 193507,
+      "no_background": true,
+      "description": "Turn the mountains into chocolate mountains: milk chocolate brown rock #8a5236, lit #b0714a, dark chocolate shadows #4f2a1d. Thick warm cream icing #fff3e4, shadow #ecd3b6 drips in rounded drops from every summit; grey rock tops become icing. No green; lower slopes cocoa brown #7a4a34. Keep the same shapes, positions, pixel style, transparent background. Must not include: text, letters, face, eyes, ground plate, sky, green, blue."
+    },
+    "at": "2026-11-29T16:52:37.894Z",
+    "usageUsd": 0.007034062544504801,
+    "candidates": [
+      {
+        "file": "a-massif-8-0.png",
+        "sha256": "903bba2d9f77133103ffaa39cef6f14dbe2689c24ddcc513ae36deda16155dec",
+        "width": 160,
+        "height": 112
+      },
+      {
+        "file": "a-massif-8-1.png",
+        "sha256": "903bba2d9f77133103ffaa39cef6f14dbe2689c24ddcc513ae36deda16155dec",
+        "width": 160,
+        "height": 112
+      }
+    ]
+  },
+  "a-small-2": {
+    "id": "a-small-2",
+    "status": "DONE",
+    "endpoint": "edit-image-pixen",
+    "jobId": "636b982b-96c5-436f-9a8a-5b94be45d12d",
+    "submittedAt": "2026-11-29T16:52:38.053Z",
+    "request": {
+      "endpoint": "edit-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "Turn the mountains into chocolate mountains: milk chocolate brown rock #8a5236, lit #b0714a, dark chocolate shadows #4f2a1d. Thick strawberry pink icing #f48ab4, shadow #cf5c8c drips in rounded drops from every summit; grey rock tops become icing. No green; lower slopes cocoa brown #7a4a34. Keep the same shapes, positions, pixel style, transparent background."
+        }
+      ],
+      "image": "file art/review/candy-looks/small-snow2.png sha256 74c16a82816e19d573fb1a203df25cc7c6af60f2770e93dc2b7d074135b77257",
+      "width": 256,
+      "height": 256,
+      "seed": 193508,
+      "no_background": true,
+      "description": "Turn the mountains into chocolate mountains: milk chocolate brown rock #8a5236, lit #b0714a, dark chocolate shadows #4f2a1d. Thick strawberry pink icing #f48ab4, shadow #cf5c8c drips in rounded drops from every summit; grey rock tops become icing. No green; lower slopes cocoa brown #7a4a34. Keep the same shapes, positions, pixel style, transparent background. Must not include: text, letters, face, eyes, ground plate, sky, green, blue."
+    },
+    "at": "2026-11-29T16:53:25.163Z",
+    "usageUsd": 0.009802355368932088,
+    "candidates": [
+      {
+        "file": "a-small-2-0.png",
+        "sha256": "6df10cfb3de5bc568cccf57f78f97bd20d01aaad3b49298ded1d8a80e8fcbb01",
+        "width": 256,
+        "height": 256
+      },
+      {
+        "file": "a-small-2-1.png",
+        "sha256": "6df10cfb3de5bc568cccf57f78f97bd20d01aaad3b49298ded1d8a80e8fcbb01",
+        "width": 256,
+        "height": 256
+      }
+    ]
+  },
+  "a-great-6b": {
+    "id": "a-great-6b",
+    "status": "DONE",
+    "endpoint": "edit-image-pixen",
+    "jobId": "acc8d603-ec69-496b-ab79-cbfb7f41df2d",
+    "submittedAt": "2026-11-29T16:53:20.402Z",
+    "request": {
+      "endpoint": "edit-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "Turn the mountains into chocolate mountains: milk chocolate brown rock #8a5236, lit #b0714a, dark chocolate shadows #4f2a1d. Thick warm cream icing #fff3e4, shadow #ecd3b6, drips in rounded drops over every summit, covering both sides; no grey anywhere. Lower slopes cocoa brown #7a4a34. Keep the same shapes, positions, pixel style, transparent background."
+        }
+      ],
+      "image": "file art/masters/great-massifs/steppe-b-0.png sha256 aad055c1b33659cb41d57f4deb9a0f87ad60cd7bd5d4c4b789df23e9063c4561",
+      "width": 256,
+      "height": 160,
+      "seed": 193510,
+      "no_background": true,
+      "description": "Turn the mountains into chocolate mountains: milk chocolate brown rock #8a5236, lit #b0714a, dark chocolate shadows #4f2a1d. Thick warm cream icing #fff3e4, shadow #ecd3b6, drips in rounded drops over every summit, covering both sides; no grey anywhere. Lower slopes cocoa brown #7a4a34. Keep the same shapes, positions, pixel style, transparent background. Must not include: text, letters, face, eyes, ground plate, sky, grey, blue, green."
+    },
+    "at": "2026-11-29T16:53:35.942Z",
+    "usageUsd": 0.006455198261472914,
+    "candidates": [
+      {
+        "file": "a-great-6b-0.png",
+        "sha256": "91839506d9552750212caabbd09fd00eec38387d89e65d0bebf69b99915abee6",
+        "width": 256,
+        "height": 160
+      },
+      {
+        "file": "a-great-6b-1.png",
+        "sha256": "91839506d9552750212caabbd09fd00eec38387d89e65d0bebf69b99915abee6",
+        "width": 256,
+        "height": 160
+      }
+    ]
+  },
+  "a-small-3": {
+    "id": "a-small-3",
+    "status": "DONE",
+    "endpoint": "edit-image-pixen",
+    "jobId": "afb8d2e5-6b28-4223-b1d2-be6fc3f9caaa",
+    "submittedAt": "2026-11-29T16:53:25.314Z",
+    "request": {
+      "endpoint": "edit-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "Turn the mountains into chocolate mountains: milk chocolate brown rock #8a5236, lit #b0714a, dark chocolate shadows #4f2a1d. Thick warm cream icing #fff3e4, shadow #ecd3b6 drips in rounded drops from every summit; grey rock tops become icing. No green; lower slopes cocoa brown #7a4a34. Keep the same shapes, positions, pixel style, transparent background."
+        }
+      ],
+      "image": "file art/review/candy-looks/small-hills.png sha256 8cd00a2a91a75b509010047c00faa90373f634abefa204bae7c19b89665949df",
+      "width": 256,
+      "height": 256,
+      "seed": 193509,
+      "no_background": true,
+      "description": "Turn the mountains into chocolate mountains: milk chocolate brown rock #8a5236, lit #b0714a, dark chocolate shadows #4f2a1d. Thick warm cream icing #fff3e4, shadow #ecd3b6 drips in rounded drops from every summit; grey rock tops become icing. No green; lower slopes cocoa brown #7a4a34. Keep the same shapes, positions, pixel style, transparent background. Must not include: text, letters, face, eyes, ground plate, sky, green, blue."
+    },
+    "at": "2026-11-29T16:53:56.622Z",
+    "usageUsd": 0.008032126294242012,
+    "candidates": [
+      {
+        "file": "a-small-3-0.png",
+        "sha256": "5a7912570a73f63380db1c5b65362ecf61f1927429d06c1c4852af288f4a42d6",
+        "width": 256,
+        "height": 256
+      },
+      {
+        "file": "a-small-3-1.png",
+        "sha256": "5a7912570a73f63380db1c5b65362ecf61f1927429d06c1c4852af288f4a42d6",
+        "width": 256,
+        "height": 256
+      }
+    ]
+  }
+}

@@ -66,7 +66,7 @@ export const BANK: Readonly<
   volcanic: { dry: [96, 82, 78], wet: [66, 56, 54] },
   snow: { dry: [234, 244, 252], wet: [164, 196, 226] },
   sand: { dry: [230, 210, 148], wet: [178, 162, 112] },
-  frosting: { dry: [250, 224, 214], wet: [208, 162, 190] },
+  frosting: { dry: [214, 164, 108], wet: [146, 98, 64] },
   swamp: { dry: [104, 94, 58], wet: [72, 68, 44] },
 };
 

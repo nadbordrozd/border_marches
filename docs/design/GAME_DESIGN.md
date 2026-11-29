@@ -155,7 +155,7 @@ other three are Medium. How the generator scales with the size:
 | Badlands              |           125 |           177 |                                                  |
 | Wasteland             |           150 |           212 |                                                  |
 | Sand (desert)         |           125 |           177 | bead bzc.88: as slow as the badlands             |
-| Frosting (candy)      |           125 |           177 | bead bzc.115: 100 / 141 for Candy natives        |
+| Chocolate (candy)     |           125 |           177 | bead bzc.115: 100 / 141 for Candy natives        |
 | Volcanic              |           150 |           212 | bead bzc.83: 100 / 141 for Deepforge natives     |
 | Swamp                 |           175 |           247 | bead bzc.126: the slowest ground                 |
 | Water (shallow, deep) |    impassable |               | on foot; ships sail seas (NAVAL 2.4, bzc.149)    |
