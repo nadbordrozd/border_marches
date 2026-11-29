@@ -804,6 +804,108 @@ volcanic two-cell props, so it is seldom seen.
 The minimap shows lakes bright red-orange and streams amber; hovering names a
 lava lake, a lava stream with its cost, or a stone bridge.
 
+## 16. Bead bzc.196: the Tenfold Shore, every land with the sea round it
+
+The user: "make another map to showcase all the biomes. Have there be a
+bunch of water at the bottom and on the sides plus an island or two."
+
+The Tenfold Shore (`tenfold-shore`, Large 108x108, three players: the
+Realm in the western meadows, the Candy Kingdom on the eastern steppe, the
+Goblin Horde in the southern jungle). Tests:
+`tests/core/map/tenfold.test.ts` and the named-map tests.
+
+### 16.1 A drawn layout (`gen/chart.ts`)
+
+No water mode makes a sea round three sides, and five landscapes never
+border each other by chance (section 8), so the generator takes a **chart**
+(`GenConfig.chart`, `NamedMapGen.chart`; named maps only):
+
+| Chart field | Meaning                                                                                             |
+| ----------- | --------------------------------------------------------------------------------------------------- |
+| `land`      | The mainland's outline, a polygon in fractions of the side; the coast wanders `wobble` cells off it |
+| `zones`     | Each mainland zone's seed, role, ground (all one ground), pull (`weight`) and town site (`town`)    |
+| `links`     | Which zones the guarded passes join (each pair must share a land border, or the build throws)       |
+| `isles`     | Islands: ragged ellipses, each a wild zone of tier 3 reached by ship                                |
+| `lakes`     | Inland lakes: ragged ellipses, two cells or more from the sea and smaller than a sea                |
+
+Everything after the zone stage is the generator as it is (towns, borders,
+rooms, objects, the sea stage of Water: Inland Sea) and the named builder
+(settling, streams, lava, guards, furnishing). With it `NamedMapGen.seaZones`
+sets the sea zones of each sea. A map without a chart runs none of this:
+random maps (every water mode) and the other named maps build byte for byte
+as before.
+
+### 16.2 What is on it
+
+| Where      | Ground    | Notes                                             |
+| ---------- | --------- | ------------------------------------------------- |
+| North-west | Snow      | A neutral town of the Restless, a tarn            |
+| North      | Wasteland | The Warlord's Hold                                |
+| North-east | Volcanic  | A Deepforge town, lava lakes and streams          |
+| West       | Grass     | The Realm's start                                 |
+| Centre     | Sand      | The crossroads of the three starts, an oasis lake |
+| East       | Steppe    | The Candy Kingdom's start                         |
+| South-west | Swamp     | Pools and streams                                 |
+| South-east | Badlands  | Between the steppe and the frosting               |
+| South      | Jungle    | The Goblin Horde's start                          |
+| South-east | Frosting  | A neutral Candy town                              |
+| SW isle    | Jungle    | Parrot Cay: a guarded Wonder                      |
+| SE isle    | Volcanic  | Cinder Isle: a guarded Wonder                     |
+
+The five landscapes (snow, volcanic, sand, frosting, swamp) never border
+each other (sand beside snow reads as a mistake, section 8): plain grounds
+lie between them. The sea runs along the bottom and both sides (about 45%
+of the map), with bays and headlands; three sea zones, the two side seas
+each parted from the southern sea by a reef with a guarded strait. Each
+start town has its Shipyard built and a moored boat within reach.
+
+### 16.3 Fairness
+
+Seed 5007 was picked from about 180 searched on the final chart, for its
+fairness and for every land being broad (each ground's largest piece 375
+cells or more). Its edits: built Shipyards at the starts; the three neutral
+towns named and given the factions the starts are not (Hoarfrost of the
+Restless on the snow, Anvil Reach of the Deepforge on the lava, Marzipan
+Quay of the Candy Kingdom on the frosting); a guarded sea Wonder on each
+isle; signs at each harbour, the crossroads and both isles; an event by each
+start and a guarded one at the Hold; a strip of meadow (82 cells, their woods
+and rocks kept) between the swamp and the desert, which touched; and for
+fairness the blue gate on the desert road removed (the Horde's only way to
+the others by land was through it), the Candy Kingdom's pearls (essence half
+a day out) removed, an open sawmill by the Horde, a guarded gold mine and a
+guarded Bellhop's Cap in the Realm's meadow, two guards raised by the Realm
+and four lowered by the Horde, a chest by the Candy Kingdom and the Horde,
+and two swamp guards that drew a creature past their class stated lower.
+
+`startFairness` (sailing; the named-map bounds in brackets), Realm / Candy /
+Horde: nearest neutral town 1.80 / 1.59 / 1.72 days (< 2); mines wood 0.54 /
+0.35 / 0.39, ore 0.64 / 0.60 / 0.53, gold 1.91 / 2.15 / 1.69, essence 0.96 /
+0.95 / 1.29 days (spreads at most 0.46, < 0.75); free loot 8350 / 8250 /
+7800 (ratio 0.93, > 0.85); free mines 2 each; sites ratio 0.77 (> 0.75);
+fights 47100 / 46500 / 52600 (ratio 0.88, > 0.85); start to start 6.1, 6.1
+and 6.9 days (ratio 1.12, < 1.2); open sea 0.36 / 0.29 / 0.33 days; first
+strait 1664 each. 47% water, 1201 objects, 274 neutral stacks, 58 banks, 51
+cells of lava lakes, 17 streams with 3 bridges.
+
+A note for a later bead: about 1 seed in 40 of this chart fails the map's
+validation because a water stream runs onto a sea guard's cell
+(`gen/waters.ts` frees every guard's cell for streams, sea guards too). The
+same can happen on random sea maps, which are not validated; fixing it
+changes those maps, so it is left to its own bead.
+
+### 16.4 Calls
+
+| Call                                                                     | Why                                                                                                                                                                                                                                                     |
+| ------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Three players, not four                                                  | The named maps want every pair of starts within 20% of each other. Four points cannot do better than 1.41 (a square's diagonal to its side), with 8-way movement too, and on a naval map the measure sails, so the coasts make each side a straight way |
+| Starts on grass, steppe and jungle                                       | Plain grounds that walk at the same price and carry no landscape sites, so no start gets extra ones                                                                                                                                                     |
+| Realm, Candy Kingdom, Horde as recommended seats                         | The other two factions hold neutral towns, so all five are on the map                                                                                                                                                                                   |
+| All ten grounds on the mainland; the isles repeat jungle and volcanic    | Every land is found on foot; nothing needed lies over the sea                                                                                                                                                                                           |
+| The Hold in the northern wasteland, the desert as the crossroads         | Three equal ways meet in the middle                                                                                                                                                                                                                     |
+| Water: Inland Sea's rules for the drawn sea                              | Harbour access by the starts, ferries, whirlpools, currents and the Kraken's Deep as on a random sea map                                                                                                                                                |
+| Built Shipyards at the starts                                            | As on the Saltglass Isles: the sea is half the map                                                                                                                                                                                                      |
+| Outposts and loot of the four older factions, as on the other named maps | One rule for every named map (bead bzc.135); the Deepforge is here as a neutral town                                                                                                                                                                    |
+
 [rmg]: https://vcmi.eu/developers/RMG_Description/
 [tpl]: https://vcmi.eu/modders/Random_Map_Template
 [tp]: https://sources.debian.org/src/vcmi/1.6.5%2Bdfsg-2/lib/rmg/modificators/TreasurePlacer.cpp

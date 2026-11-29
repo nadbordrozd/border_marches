@@ -237,8 +237,30 @@ export function namedConfig(def: NamedMapDef): ConfigOverrides {
       ...(gen.seaByHand === true
         ? { sealStraits: false, placeCurrents: false }
         : {}),
+      ...(gen.seaZones !== undefined
+        ? {
+            inland: {
+              ...DEFAULT_GEN_CONFIG.sea.inland,
+              seaZones: everySize(gen.seaZones),
+            },
+          }
+        : {}),
     };
+    // Bead bzc.196: a drawn layout has its own sea and lakes.
+    const drawn =
+      gen.chart !== undefined
+        ? {
+            chart: gen.chart,
+            // Its zones keep near their drawn places: a gentler warp.
+            zones: { ...DEFAULT_GEN_CONFIG.zones, warp: DRAWN_WARP },
+            water: {
+              ...DEFAULT_GEN_CONFIG.water,
+              lakes: everySize([0, 0] as const),
+            },
+          }
+        : {};
     return {
+      ...drawn,
       ...(Object.keys(sea).length > 0 ? { sea } : {}),
       ...(towns !== undefined ? { neutralTowns: everySize(towns) } : {}),
       ...(middle !== undefined
@@ -326,6 +348,9 @@ export function namedConfig(def: NamedMapDef): ConfigOverrides {
  * days stays as the map was balanced.
  */
 const NAMED_AWAY_FROM_STARTS = 2;
+
+/** The zone warp of a drawn layout (bead bzc.196; random maps 0.42). */
+const DRAWN_WARP = 0.24;
 
 /**
  * The base, its corridors, the starts' own guards and the zones'

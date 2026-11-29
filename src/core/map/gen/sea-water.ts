@@ -109,9 +109,12 @@ function searchShare(
  * towns are placed. Sets `st.seaPass`.
  */
 export function carveSea(st: GenState): void {
-  if (st.water === "islands") carveIslands(st);
-  else if (st.water === "inland") carveInland(st);
-  else return;
+  // A drawn layout's sea is already there (bead bzc.196, gen/chart.ts).
+  if (st.cfg.chart === undefined) {
+    if (st.water === "islands") carveIslands(st);
+    else if (st.water === "inland") carveInland(st);
+    else return;
+  }
   refreshSeaPass(st);
 }
 

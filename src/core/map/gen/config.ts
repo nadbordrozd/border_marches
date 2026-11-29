@@ -132,7 +132,65 @@ export interface StartKitItem {
   nextZone?: boolean;
 }
 
+/**
+ * A drawn layout (bead bzc.196, gen/chart.ts): the mainland's outline, the
+ * isles, the zones' seeds and grounds and the inland lakes are given
+ * instead of drawn. Positions are fractions of the map's side. Only a
+ * named map sets one; without it the generator is as it was.
+ */
+export interface MapChart {
+  /**
+   * The mainland's outline (a polygon). Everything outside it and off the
+   * isles is sea. A point a little outside the map keeps that edge land.
+   */
+  land: ReadonlyArray<readonly [number, number]>;
+  /** How far (cells) a coast wanders off the outline. */
+  wobble: number;
+  /** The mainland's zones: one per player start, one Hold, the rest wild. */
+  zones: readonly ChartZone[];
+  /** Islands out in the sea, each a wild zone of its own. */
+  isles: readonly ChartIsle[];
+  /** Inland lakes (each smaller than a sea, NAVAL 2.1). */
+  lakes: readonly ChartLake[];
+  /**
+   * Ways between mainland zones (indices into `zones`), each across a land
+   * border, with its guarded passes. Absent: chosen as on any map.
+   */
+  links?: ReadonlyArray<readonly [number, number]>;
+}
+
+/** One mainland zone of a {@link MapChart}. */
+export interface ChartZone {
+  at: readonly [number, number];
+  role: "start" | "middle" | "town" | "hold";
+  /** The ground of the whole zone. */
+  ground: Terrain;
+  /** The player who starts here (start zones). */
+  player?: number;
+  /** Pull of its seed: above 1 the zone grows (default 1). */
+  weight?: number;
+  /**
+   * Where the zone's town stands (zones with one): the fitting site nearest
+   * this point, instead of a seeded site deep in the zone.
+   */
+  town?: readonly [number, number];
+}
+
+/** One inland lake of a {@link MapChart}: a ragged ellipse of water. */
+export interface ChartLake {
+  at: readonly [number, number];
+  /** Half-widths in cells, east-west and north-south. */
+  radius: readonly [number, number];
+}
+
+/** One island of a {@link MapChart}: a ragged ellipse of land. */
+export interface ChartIsle extends ChartLake {
+  ground: Terrain;
+}
+
 export interface GenConfig {
+  /** A drawn layout instead of random zones (named maps only). */
+  chart?: MapChart;
   /** Side length per map size (maps are square). */
   sizes: Record<MapSize, number>;
   /** Player starts per size when the caller does not say. */

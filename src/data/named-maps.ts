@@ -7,6 +7,7 @@
  * standing wins.
  */
 import type {
+  MapChart,
   MapSize,
   PlayerCount,
   WaterMode,
@@ -152,6 +153,15 @@ export interface NamedMapGen {
    * with water).
    */
   seaByHand?: boolean;
+  /**
+   * Bead bzc.196: a drawn layout (gen/chart.ts) instead of random zones:
+   * the coast, the isles, each zone's seed and ground and the inland lakes
+   * (`current` maps with water). Its zones replace `middleZones`,
+   * `neutralTowns`, `landscapes` and the ground options.
+   */
+  chart?: MapChart;
+  /** Sea zones of each sea (inclusive range), `current` maps with water. */
+  seaZones?: readonly [number, number];
 }
 
 export interface NamedMapDef {
@@ -2828,10 +2838,612 @@ const SALTGLASS_ISLES: NamedMapDef = {
   ],
 };
 
+/**
+ * Three players on a Large map (bead bzc.196,
+ * docs/design/MAP_COMPOSITION.md section 16): every land ground as one
+ * broad land of its own, the sea along the bottom and both sides, and two
+ * isles in it. The layout is drawn (gen/chart.ts), not rolled.
+ */
+const TENFOLD_SHORE: NamedMapDef = {
+  id: "tenfold-shore",
+  name: "The Tenfold Shore",
+  intro:
+    "Ten lands on one great shore, with the sea along the south and both sides: snow, ash and lava in the north, a desert crossroads in the middle, meadows, steppe, badlands, swamp, jungle and frosting round it. The Realm wakes in the western meadows, the Candy Kingdom on the eastern steppe and the Goblin Horde in the southern jungle, each with a harbour on the water. The Warlord's Hold squats in the northern wastes. Out in the southern sea lie Parrot Cay and Cinder Isle, each hoarding a sea treasure. Victory: be the last lord standing.",
+  size: "L",
+  players: 3,
+  seed: 5007,
+  gen: {
+    current: true,
+    water: "inland",
+    secondaryShare: [0, 0],
+    seaZones: [3, 3],
+    chart: {
+      wobble: 3,
+      // Clockwise from the north-west corner; the two points above the
+      // map keep its top edge land.
+      land: [
+        [0.17, -0.05],
+        [0.84, -0.05],
+        [0.84, 0.03],
+        [0.81, 0.1],
+        [0.87, 0.19],
+        [0.85, 0.31],
+        [0.87, 0.43],
+        [0.8, 0.53],
+        [0.86, 0.63],
+        [0.84, 0.74],
+        [0.73, 0.79],
+        [0.64, 0.72],
+        [0.55, 0.8],
+        [0.45, 0.79],
+        [0.37, 0.71],
+        [0.29, 0.79],
+        [0.18, 0.75],
+        [0.14, 0.66],
+        [0.16, 0.55],
+        [0.22, 0.47],
+        [0.15, 0.39],
+        [0.14, 0.27],
+        [0.2, 0.19],
+        [0.15, 0.1],
+        [0.17, 0.03],
+      ],
+      zones: [
+        // 0-2: the starts, west, east and south.
+        {
+          at: [0.24, 0.31],
+          role: "start",
+          player: 0,
+          ground: "grass",
+          weight: 1.35,
+          town: [0.19, 0.31],
+        },
+        {
+          at: [0.76, 0.28],
+          role: "start",
+          player: 1,
+          ground: "steppe",
+          weight: 1.25,
+          town: [0.82, 0.29],
+        },
+        {
+          at: [0.49, 0.71],
+          role: "start",
+          player: 2,
+          ground: "jungle",
+          weight: 1.15,
+          town: [0.5, 0.76],
+        },
+        // 3-5: the north, west to east.
+        { at: [0.28, 0.08], role: "town", ground: "snow", town: [0.22, 0.18] },
+        {
+          at: [0.52, 0.1],
+          role: "hold",
+          ground: "wasteland",
+          town: [0.52, 0.11],
+        },
+        {
+          at: [0.77, 0.07],
+          role: "town",
+          ground: "volcanic",
+          weight: 1.35,
+          town: [0.77, 0.13],
+        },
+        // 6-8: the south-west, the east and the south-east.
+        { at: [0.23, 0.63], role: "middle", ground: "swamp", weight: 0.85 },
+        { at: [0.75, 0.52], role: "middle", ground: "badlands", weight: 1.35 },
+        {
+          at: [0.71, 0.68],
+          role: "town",
+          ground: "frosting",
+          weight: 1.5,
+          town: [0.69, 0.71],
+        },
+        // 9: the desert in the middle, the crossroads of the three.
+        { at: [0.5, 0.4], role: "middle", ground: "sand", weight: 0.75 },
+      ],
+      links: [
+        [0, 3],
+        [0, 6],
+        [0, 9],
+        [1, 5],
+        [1, 7],
+        [1, 9],
+        [2, 6],
+        [2, 8],
+        [2, 9],
+        [7, 8],
+        [3, 4],
+        [4, 5],
+        [4, 9],
+      ],
+      isles: [
+        { at: [0.11, 0.9], radius: [8, 7], ground: "jungle" },
+        { at: [0.86, 0.9], radius: [9, 7], ground: "volcanic" },
+      ],
+      // A tarn, a meadow lake, pools in the swamp, an oasis, a jungle
+      // pool, a steppe mere and a milk pond in the frosting.
+      lakes: [
+        { at: [0.22, 0.17], radius: [3.5, 3] },
+        { at: [0.31, 0.39], radius: [3.5, 3] },
+        { at: [0.19, 0.61], radius: [3.5, 3] },
+        { at: [0.31, 0.68], radius: [3, 3] },
+        { at: [0.45, 0.48], radius: [3.5, 2.5] },
+        { at: [0.42, 0.66], radius: [3, 3] },
+        { at: [0.66, 0.21], radius: [3.5, 2.5] },
+        { at: [0.75, 0.63], radius: [3, 3] },
+      ],
+    },
+  },
+  factions: ["humans", "candy", "goblins"],
+  setup:
+    "Three lords: you as The Realm in the west against the Candy Kingdom and the Goblin Horde (computer); any faction can take any seat.",
+  edits: [
+    // Reeds beside dunes read as a mistake (MAP_COMPOSITION section 8):
+    // a strip of meadow parts the swamp from the desert.
+    {
+      op: "terrain",
+      terrain: "grass",
+      obstacle: "none",
+      cells: [
+        [40, 52],
+        [41, 52],
+        [40, 53],
+        [41, 53],
+        [40, 54],
+        [41, 54],
+        [40, 56],
+        [44, 56],
+        [40, 57],
+        [40, 58],
+        [45, 58],
+        [46, 58],
+        [46, 59],
+        [46, 60],
+        [47, 61],
+        [43, 62],
+        [47, 62],
+      ],
+      note: "The meadow strip between swamp and desert. Its open ground.",
+    },
+    {
+      op: "terrain",
+      terrain: "grass",
+      obstacle: "forest",
+      cells: [
+        [41, 51],
+        [42, 51],
+        [42, 52],
+        [40, 55],
+        [41, 57],
+        [44, 57],
+        [45, 57],
+        [41, 58],
+        [44, 58],
+        [42, 59],
+        [43, 59],
+        [44, 59],
+        [45, 59],
+        [42, 60],
+        [43, 60],
+        [44, 60],
+        [45, 60],
+        [42, 61],
+        [43, 61],
+        [44, 61],
+        [45, 61],
+        [46, 61],
+        [44, 62],
+        [45, 62],
+        [46, 62],
+        [43, 63],
+        [44, 63],
+        [45, 63],
+        [46, 63],
+        [43, 64],
+        [44, 64],
+        [45, 64],
+        [46, 64],
+        [44, 65],
+      ],
+      note: "The meadow strip between swamp and desert. Its woods, kept as woods.",
+    },
+    {
+      op: "terrain",
+      terrain: "grass",
+      obstacle: "mountain",
+      cells: [
+        [42, 48],
+        [43, 48],
+        [42, 49],
+        [43, 49],
+        [40, 50],
+        [41, 50],
+        [42, 50],
+        [43, 50],
+        [40, 51],
+        [43, 51],
+        [43, 52],
+        [42, 53],
+        [43, 53],
+        [42, 54],
+        [43, 54],
+        [41, 55],
+        [42, 55],
+        [43, 55],
+        [41, 56],
+        [42, 56],
+        [43, 56],
+        [42, 57],
+        [43, 57],
+        [42, 58],
+        [43, 58],
+        [40, 59],
+        [41, 59],
+        [41, 60],
+        [47, 63],
+        [47, 64],
+        [44, 66],
+      ],
+      note: "The meadow strip between swamp and desert. Its rocks, kept as rocks.",
+    },
+    // A built Shipyard at each start (as on the Saltglass Isles).
+    {
+      op: "set",
+      id: "town-1",
+      at: [20, 33],
+      data: { shipyard: true },
+      note: "The Realm's harbour: a Shipyard built from the first day.",
+    },
+    {
+      op: "set",
+      id: "town-2",
+      at: [88, 31],
+      data: { shipyard: true },
+      note: "The Candy Kingdom's harbour: a Shipyard built from the first day.",
+    },
+    {
+      op: "set",
+      id: "town-3",
+      at: [53, 82],
+      data: { shipyard: true },
+      note: "The Goblin Horde's harbour: a Shipyard built from the first day.",
+    },
+    // The neutral towns: one by each start, so all five factions are here.
+    {
+      op: "set",
+      id: "town-4",
+      at: [25, 7],
+      data: { faction: "undead", name: "Hoarfrost" },
+      note: "The snow land's town: the Restless, north of the Realm.",
+    },
+    {
+      op: "set",
+      id: "town-5",
+      at: [83, 12],
+      data: { faction: "dwarves", name: "Anvil Reach" },
+      note: "The lava land's town: the Deepforge on its own ground, north of the Candy Kingdom.",
+    },
+    {
+      op: "set",
+      id: "town-6",
+      at: [74, 76],
+      data: { faction: "candy", name: "Marzipan Quay" },
+      note: "The frosting land's town: a Candy port on the south-eastern headland.",
+    },
+    // The isles' rewards.
+    {
+      op: "remove",
+      id: "tutors-hut-12",
+      at: [7, 100],
+      note: "A tutor makes way for Parrot Cay's prize.",
+    },
+    {
+      op: "add",
+      id: "artifact-parrot-cay",
+      type: "loose-artifact",
+      at: [7, 100],
+      data: { artifact: "corsairs-cutlass", value: 6000 },
+      note: "Parrot Cay's prize, a sea Wonder: the Corsair's Cutlass.",
+    },
+    {
+      op: "set",
+      id: "monster-199",
+      at: [8, 100],
+      data: {
+        tier: 5,
+        count: 7,
+        value: 6000,
+        guards: ["artifact-parrot-cay"],
+      },
+      note: "The tutor's guard watches the cutlass instead: 7 tier-5 creatures.",
+    },
+    {
+      op: "add",
+      id: "artifact-cinder-isle",
+      type: "loose-artifact",
+      at: [93, 94],
+      data: { artifact: "ship-in-a-bottle", value: 6000 },
+      note: "Cinder Isle's prize, a sea Wonder: a Ship in a Bottle.",
+    },
+    {
+      op: "guard",
+      id: "monster-cinder-isle",
+      at: [93, 93],
+      tier: 5,
+      count: 7,
+      value: 6000,
+      guards: ["artifact-cinder-isle"],
+      note: "Its guard: 7 tier-5 creatures.",
+    },
+    {
+      op: "add",
+      id: "sign-parrot-cay",
+      type: "sign",
+      at: [5, 99],
+      data: {
+        text: "PARROT CAY. Three hoards, one cutlass and a cove of corsairs. Mind your ship: they will.",
+      },
+      note: "A sign on the western isle.",
+    },
+    {
+      op: "add",
+      id: "sign-cinder-isle",
+      type: "sign",
+      at: [94, 92],
+      data: {
+        text: "CINDER ISLE. The smoke is natural. The bottle with a ship in it is up the slope, and somebody is sitting on it.",
+      },
+      note: "A sign on the eastern isle.",
+    },
+    // Signs at each start's harbour and at the desert crossroads.
+    {
+      op: "add",
+      id: "sign-realm",
+      type: "sign",
+      at: [18, 35],
+      data: {
+        text: "REALM HARBOUR. North: snow and Hoarfrost. East: the desert crossroads. South: the swamp. Your Shipyard is open.",
+      },
+      note: "A sign by the Realm's town.",
+    },
+    {
+      op: "add",
+      id: "sign-candy",
+      type: "sign",
+      at: [87, 33],
+      data: {
+        text: "SUGAR HARBOUR. North: Anvil Reach and the lava. West: the desert crossroads. South: badlands, then home cooking at Marzipan Quay.",
+      },
+      note: "A sign by the Candy Kingdom's town.",
+    },
+    {
+      op: "add",
+      id: "sign-horde",
+      type: "sign",
+      at: [51, 84],
+      data: {
+        text: "LOOT DOCK. Big water behind. Desert ahead. Swamp left, cake right. Isles out there have SHINY. - The Boss",
+      },
+      note: "A sign by the Horde's town.",
+    },
+    {
+      op: "add",
+      id: "sign-crossroads",
+      type: "sign",
+      at: [59, 48],
+      data: {
+        text: "THE CROSSROADS OF TEN LANDS. North the Warlord's Hold; west, east and south three lords who all believe the shore is theirs.",
+      },
+      note: "A sign in the desert, where the three ways meet.",
+    },
+    // A find near each start, and a guarded one at the Hold.
+    {
+      op: "add",
+      id: "event-tile-realm",
+      type: "event-tile",
+      at: [23, 36],
+      data: {
+        text: "A cart of ten jars, each with a different sand in it, and the carter's purse beneath them.",
+        prize: { gold: 750, wood: 5 },
+        value: 1250,
+      },
+      note: "A small find by the Realm's start.",
+    },
+    {
+      op: "add",
+      id: "event-tile-candy",
+      type: "event-tile",
+      at: [85, 34],
+      data: {
+        text: "A cart of ten jars, each with a different sugar in it, and the carter's purse beneath them.",
+        prize: { gold: 750, wood: 5 },
+        value: 1250,
+      },
+      note: "The same find by the Candy Kingdom's start.",
+    },
+    {
+      op: "add",
+      id: "event-tile-horde",
+      type: "event-tile",
+      at: [51, 79],
+      data: {
+        text: "A cart of ten jars. The jars are full of dirt. The carter's purse is not.",
+        prize: { gold: 750, wood: 5 },
+        value: 1250,
+      },
+      note: "The same find by the Horde's start.",
+    },
+    {
+      op: "add",
+      id: "event-tile-hold",
+      type: "event-tile",
+      at: [57, 13],
+      data: {
+        text: "The Hold's surveyor has mapped every one of the ten lands, and his clockwork chain-men will not let you copy it.",
+        prize: { gold: 2000, xp: 1500 },
+        guard: [{ creature: "winder", count: 14 }],
+        value: 3950,
+      },
+      note: "A guarded event beside the Hold: 14 winders (2870).",
+    },
+    // The south's only way by land ran through a keyed gate.
+    {
+      op: "remove",
+      id: "border-gate-2",
+      at: [54, 55],
+      note: "The blue gate across the desert road: the Horde's start must walk to the others without a key.",
+    },
+    {
+      op: "remove",
+      id: "keymasters-tent-2",
+      at: [84, 53],
+      note: "Its keymaster goes with it.",
+    },
+    {
+      op: "set",
+      id: "monster-14",
+      at: [41, 66],
+      data: { tier: 4, count: 10 },
+      note: "A swamp hoard's guard stated at 10 tier-4 creatures: grown to its class it drew a creature past the class.",
+    },
+    {
+      op: "set",
+      id: "monster-120",
+      at: [37, 65],
+      data: { tier: 4, count: 10 },
+      note: "Another swamp guard stated at 10 tier-4 creatures, for the same reason.",
+    },
+    // Fair starts. The Candy Kingdom's pearls stood 0.52 days out, the
+    // Horde's essence spring 1.29.
+    {
+      op: "remove",
+      id: "monster-227",
+      at: [95, 34],
+      note: "The guard of the pearls off the Candy Kingdom's shore goes with them.",
+    },
+    {
+      op: "remove",
+      id: "pearl-bed-1",
+      at: [95, 33],
+      note: "Pearls at the Candy Kingdom's door were essence half a day out.",
+    },
+    // The Horde's home sawmills stand behind guards: a third, open one
+    // gives it two free mines as the others have.
+    {
+      op: "add",
+      id: "mine-wood-horde",
+      type: "sawmill",
+      at: [54, 79],
+      data: { resource: "wood" },
+      note: "An open sawmill by the Horde's town.",
+    },
+    // Gold was 2.46 days from the Realm and 1.69 from the Horde.
+    {
+      op: "add",
+      id: "mine-gold-realm",
+      type: "gold-mine",
+      at: [42, 30],
+      data: { resource: "gold" },
+      note: "A gold mine in the Realm's eastern meadow, under two days out.",
+    },
+    {
+      op: "guard",
+      id: "monster-gold-realm",
+      at: [41, 30],
+      tier: 5,
+      count: 6,
+      value: 6000,
+      guards: ["mine-gold-realm"],
+      note: "Its guard: 6 tier-5 creatures.",
+    },
+    // First fights: the guards within two days of the Realm summed to
+    // 32200 against 47600 and 55600.
+    {
+      op: "add",
+      id: "artifact-realm",
+      type: "loose-artifact",
+      at: [37, 34],
+      data: { artifact: "the-bellhops-cap", value: 6000 },
+      note: "The Bellhop's Cap in the Realm's eastern meadow.",
+    },
+    {
+      op: "guard",
+      id: "monster-artifact-realm",
+      at: [37, 33],
+      tier: 5,
+      count: 10,
+      value: 6500,
+      guards: ["artifact-realm"],
+      note: "Its guard: 10 tier-5 creatures.",
+    },
+    {
+      op: "set",
+      id: "monster-41",
+      at: [27, 46],
+      data: { tier: 4, count: 9 },
+      note: "The Realm's essence spring guard up to 9 tier-4 creatures.",
+    },
+    {
+      op: "set",
+      id: "monster-92",
+      at: [41, 33],
+      data: { tier: 4, count: 9 },
+      note: "A Mystery Bag's guard up to 9 tier-4 creatures.",
+    },
+    {
+      op: "set",
+      id: "monster-60",
+      at: [69, 64],
+      data: { tier: 4, count: 9 },
+      note: "The library's guard by the Horde down to 9 tier-4 creatures.",
+    },
+    {
+      op: "set",
+      id: "monster-133",
+      at: [70, 65],
+      data: { tier: 4, count: 7 },
+      note: "The prison's guard down to 7 tier-4 creatures.",
+    },
+    {
+      op: "set",
+      id: "monster-18",
+      at: [38, 70],
+      data: { tier: 3, count: 12 },
+      note: "A swamp hoard's guard down to 12 tier-3 creatures.",
+    },
+    {
+      op: "set",
+      id: "monster-20",
+      at: [33, 78],
+      data: { tier: 3, count: 12 },
+      note: "Another down to 12 tier-3 creatures.",
+    },
+    // Free loot within two days was 8350, 7250 and 6800.
+    {
+      op: "add",
+      id: "chest-candy",
+      type: "treasure-chest",
+      at: [85, 33],
+      data: { resource: "gold", amount: 1000, chest: true, xp: 750 },
+      note: "A chest by the Candy Kingdom's town.",
+    },
+    {
+      op: "add",
+      id: "chest-horde",
+      type: "treasure-chest",
+      at: [52, 80],
+      data: { resource: "gold", amount: 1000, chest: true, xp: 750 },
+      note: "A chest by the Horde's town.",
+    },
+  ],
+};
+
 export const NAMED_MAPS: readonly NamedMapDef[] = [
   KEEPERS_TOLL,
   HOURGLASS_MARCHES,
   NINEFOLD_LANDFALL,
   CARTOGRAPHERS_FOLLY,
   SALTGLASS_ISLES,
+  TENFOLD_SHORE,
 ];

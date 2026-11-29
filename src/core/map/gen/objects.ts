@@ -131,6 +131,24 @@ function townBlocked(
   return out;
 }
 
+/** Least depth of a site a drawn layout names (siteFor's score). */
+const DRAWN_ROOM = 4.5;
+
+/** The cell of `cells` nearest the zone's drawn town site, if it has one. */
+function nearestTo(
+  st: GenState,
+  zone: number,
+  cells: readonly number[],
+): number | undefined {
+  const at = st.zones[zone]?.townAt;
+  if (at === undefined) return undefined;
+  const far = (i: number): number =>
+    Math.hypot(st.g.x(i) + 0.5 - at[0], st.g.y(i) + 0.5 - at[1]);
+  let best: number | undefined;
+  for (const i of cells) if (best === undefined || far(i) < far(best)) best = i;
+  return best;
+}
+
 /**
  * Choose every town site deep inside its zone and reserve it: one per start
  * zone (in player order), one per neutral-town zone, the Hold in its zone.
@@ -182,6 +200,13 @@ function siteFor(st: GenState, rng: Rng, zone: number): number {
     scored.push({ i, s: Math.min(dist[i] ?? 0, edge * 1.3) });
   }
   if (scored.length === 0) throw new Error("mapgen: no town site");
+  // A drawn layout's site (bead bzc.196), where the town has room.
+  const drawn = nearestTo(
+    st,
+    zone,
+    scored.filter((p) => p.s >= DRAWN_ROOM).map((p) => p.i),
+  );
+  if (drawn !== undefined) return drawn;
   const best = Math.max(...scored.map((p) => p.s));
   const pool = scored.filter((p) => p.s >= best - 1.2);
   return rng.pick(pool).i;
@@ -225,7 +250,14 @@ function coastalSite(st: GenState, rng: Rng, zone: number): number | undefined {
   }
   if (scored.length === 0) return undefined;
   const best = Math.max(...scored.map((p) => p.s));
-  const site = rng.pick(scored.filter((p) => p.s >= best - 1.2)).i;
+  // A drawn layout's site (bead bzc.196) keeps off the zone's borders,
+  // where the ranges go up.
+  const room = scored
+    .filter((p) => p.s >= Math.min(best, DRAWN_ROOM))
+    .map((p) => p.i);
+  const site =
+    nearestTo(st, zone, room) ??
+    rng.pick(scored.filter((p) => p.s >= best - 1.2)).i;
   // The way down to the dock stays open ground.
   const foot = townBlocked(st, g.x(site), g.y(site)).map(([bx, by]) =>
     g.idx(bx, by),

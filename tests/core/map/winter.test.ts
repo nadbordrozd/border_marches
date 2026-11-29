@@ -217,7 +217,10 @@ describe("winter zones in the generator", { timeout: HEAVY_TIMEOUT }, () => {
 
   it("keeps the named maps free of snow unless they ask for winter", () => {
     for (const def of NAMED_MAPS) {
-      const winter = (def.gen?.landscapes?.winter ?? 0) > 0;
+      // Or draws a snow land itself (bead bzc.196).
+      const winter =
+        (def.gen?.landscapes?.winter ?? 0) > 0 ||
+        (def.gen?.chart?.zones.some((z) => z.ground === "snow") ?? false);
       const snow = snowCells(generateNamedBase(def));
       if (winter) expect(snow, def.id).toBeGreaterThan(0);
       else expect(snow, def.id).toBe(0);

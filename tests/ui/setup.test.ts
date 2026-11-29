@@ -62,6 +62,7 @@ describe("map sizes like Heroes (bead bzc.147)", () => {
       "ninefold-landfall": "Medium 72x72",
       "cartographers-folly": "Medium 72x72",
       "saltglass-isles": "Medium 72x72",
+      "tenfold-shore": "Large 108x108",
     });
   });
 

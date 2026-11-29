@@ -14,8 +14,9 @@
  * nearest start; neutral towns go into middle zones away from the starts.
  */
 import type { Terrain } from "../types.ts";
+import { layoutChart } from "./chart.ts";
 import { at, components, fbm, N4, N8 } from "./grid.ts";
-import { stageRng, stageSalt } from "./state.ts";
+import { T, stageRng, stageSalt } from "./state.ts";
 import type { Connection, GenState, ZoneRole } from "./state.ts";
 
 const CORNERS: ReadonlyArray<readonly [number, number]> = [
@@ -85,6 +86,11 @@ function startSpots(
  * quarter of each other in size, and two exits each. Else keep the fairest.
  */
 export function layoutZones(st: GenState): void {
+  // A drawn layout (bead bzc.196) brings its own zones and sea.
+  if (st.cfg.chart !== undefined) {
+    layoutChart(st, st.cfg.chart);
+    return;
+  }
   let best:
     | {
         score: number;
@@ -127,7 +133,7 @@ export function layoutZones(st: GenState): void {
   }
 }
 
-interface Warp {
+export interface Warp {
   /** Warped position of each cell's centre. */
   px: Float64Array;
   py: Float64Array;
@@ -139,7 +145,7 @@ interface Warp {
  * wobbles a border by a cell or two every few cells, so no border runs
  * ruler-straight (a range or a ground edge along one reads as a grid line).
  */
-function warpField(st: GenState, count: number): Warp {
+export function warpField(st: GenState, count: number): Warp {
   const { g, cfg } = st;
   const radius = g.w / Math.sqrt(count);
   const amp = cfg.zones.warp * radius;
@@ -343,7 +349,7 @@ function nearestSeed(seeds: readonly Seed[], x: number, y: number): number {
 }
 
 /** Majority-smooth zone labels, then keep each zone in one piece. */
-function smoothZones(st: GenState, count: number): void {
+export function smoothZones(st: GenState, count: number): void {
   const { g } = st;
   const tally = new Int32Array(count);
   for (let round = 0; round < 2; round++) {
@@ -474,7 +480,11 @@ export function zoneAdjacency(st: GenState): Map<string, number> {
         [0, 1],
       ] as const) {
         if (!g.inside(x + dx, y + dy)) continue;
-        const b = at(st.zone, g.idx(x + dx, y + dy));
+        const j = g.idx(x + dx, y + dy);
+        // Water is no border to pass (a chart carves its sea first; on
+        // every other map no cell is water yet).
+        if (st.terrain[i] === T.water || st.terrain[j] === T.water) continue;
+        const b = at(st.zone, j);
         if (b !== a) out.set(key(a, b), (out.get(key(a, b)) ?? 0) + 1);
       }
     }
@@ -482,7 +492,7 @@ export function zoneAdjacency(st: GenState): Map<string, number> {
   return out;
 }
 
-function chooseConnections(st: GenState): Connection[] {
+export function chooseConnections(st: GenState): Connection[] {
   const rng = stageRng(st, "connections");
   const adj = zoneAdjacency(st);
   const n = st.zones.length;
@@ -568,7 +578,7 @@ function chooseConnections(st: GenState): Connection[] {
 }
 
 /** Tier: steps through the connection graph from the nearest start zone. */
-function assignTiers(st: GenState): void {
+export function assignTiers(st: GenState): void {
   const n = st.zones.length;
   const tier = new Array<number>(n).fill(Infinity);
   let frontier = st.zones.filter((z) => z.role === "start").map((z) => z.id);

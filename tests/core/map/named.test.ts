@@ -278,6 +278,23 @@ const SNAPSHOT: Record<
       ["town-5", 31, 35, "Warlord's Hold"],
     ],
   },
+  // Bead bzc.196: the showcase of every land, a drawn layout (gen/chart.ts)
+  // with the sea along the bottom and both sides
+  // (tests/core/map/tenfold.test.ts).
+  "tenfold-shore": {
+    base: "2dd35961",
+    built: "0d31a666",
+    objects: 1201,
+    towns: [
+      ["town-1", 20, 33, null],
+      ["town-2", 88, 31, null],
+      ["town-3", 53, 82, null],
+      ["town-4", 25, 7, "Hoarfrost"],
+      ["town-5", 83, 12, "Anvil Reach"],
+      ["town-6", 74, 76, "Marzipan Quay"],
+      ["town-7", 56, 11, "Warlord's Hold"],
+    ],
+  },
 };
 
 /** Each map's puzzles: the gated vault valley and the Marvel cleft. */
@@ -317,13 +334,14 @@ const PUZZLES: Record<
 };
 
 describe("named maps", { timeout: HEAVY_TIMEOUT }, () => {
-  it("ships three two-player maps and two three-player Realm, Restless, Horde maps", () => {
+  it("ships three two-player and three three-player maps", () => {
     expect(NAMED_MAPS.map((m) => [m.id, m.players, m.size])).toEqual([
       ["keepers-toll", 2, "SM"],
       ["hourglass-marches", 3, "M"],
       ["ninefold-landfall", 3, "M"],
       ["cartographers-folly", 2, "M"],
       ["saltglass-isles", 2, "M"],
+      ["tenfold-shore", 3, "L"],
     ]);
     for (const id of ["hourglass-marches", "ninefold-landfall"]) {
       expect(def(id).factions).toEqual(["humans", "undead", "goblins"]);

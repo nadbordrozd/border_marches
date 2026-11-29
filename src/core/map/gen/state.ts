@@ -60,6 +60,8 @@ export interface ZoneInfo {
   secondary: Terrain;
   /** Number of cells. */
   area: number;
+  /** A drawn layout's town site (cell coordinates; gen/chart.ts). */
+  townAt?: readonly [number, number];
 }
 
 export interface Connection {
