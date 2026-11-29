@@ -573,6 +573,75 @@ and 1.38 M on Large (0.59 M and 1.34 M before, +3 %).
 landings stay open); more and larger decoration art; terrain ribbons; neutral
 growth.
 
+## 12. Bead bzc.184: guards drawn from every creature
+
+The user: "the guardians should be more diverse. any type of creature in the
+game is eligible. And on predefined, not random maps, the map should specify
+the tier and count of a creature guardian and which exact creature it is
+should be randomly chosen at map creation. Some guardians can be defined
+precisely if that makes sense thematically but most should be random in this
+way."
+
+### 12.1 The draw
+
+Generation places and sizes guards as before (the stray roster); a last step
+(`src/core/map/guard-roll.ts`, pool in `src/data/guardPool.ts`) decides the
+creature. It moves nothing and has its own random streams, so layouts and the
+named maps' bases are unchanged. The pool is read from the creature data.
+
+- **Eligible:** every creature of the guard's tier (the five factions, the
+  Lost World, strays, monsters and sea creatures, on land too). On the sea:
+  swimmers that do not shoot, and the Corsairs. Summons are not creatures of
+  the map.
+- **Spread:** each faction's creatures weigh 1 together and the neutrals 2,
+  whatever their number; a stray on its home ground counts double among the
+  neutrals.
+- **Start areas** (the starts' own guards, and all within one day of a
+  start): only creatures that do not shoot, cast or fly and have Speed 6 or
+  less, so no start meets a shooter or flyer first while another meets a slow
+  melee stack. Equal start-area guards draw the same creature.
+- Neutral guards have no faction trait (Shield Wall, Sticky and so on are for
+  natives); their own abilities apply.
+
+**Random maps:** a guard keeps its tier and its fight value; the count is
+scaled to the creature drawn (within 15 %). The draw is part of the map, from
+its seed.
+
+**Named maps:** every guard is stated as a tier and a count, and a new game
+rolls the creature from the new game's seed (the setup's seed; the preview
+poster shows the roll of the map's own). A count is in creatures of the
+tier's median fight value (tier 3: about 200). The stated count is kept when
+the creature drawn is within 20 % of that (10 % in a start area); beyond it
+the count is adjusted to the near edge, because creatures of one tier differ
+by up to 2 times. A guard that was sized by its prize stays between 0.45 and
+1.3 times the prize. Hand edits write `tier` and `count`; generated guards
+are stated from what the generator and the classes placed. The map's
+fingerprint pins the statement, not the roll; a save holds the rolled map.
+
+### 12.2 Fixed guards
+
+| Guard                                                                 | Stays                           |
+| --------------------------------------------------------------------- | ------------------------------- |
+| A site's own watch (Haunted Mine, Pirate Cove, Walrus Rookery)        | its keepers                     |
+| The strait into the Hold's waters                                     | Krakens                         |
+| Banks other than a Landfall Wreck or sealed box, and bank champions   | as the site has them            |
+| The Warlord's Hold                                                    | its garrison                    |
+| Banks, events and boxes a named map's edits drew                      | as drawn (Keeper sentries etc.) |
+| Keepers' Toll: the Hold's two passes and the Marvel cleft             | Tin Titans                      |
+| Hourglass Marches: over the Pinch of Sand                             | Beanstalk Giants                |
+| Ninefold Landfall: over the Odd Cufflink                              | T-Rexes (the tyrant lizards)    |
+| Cartographer's Folly: on the candy Mystery Bag                        | Gummy Bears                     |
+| Saltglass Isles: the Hold's strait, Pirate Cove and Fishing Village   | Krakens; Corsairs               |
+| Saltglass Isles: Siren Grotto, Walrus Rookery, the three wreck guards | Sirens, Walruses, sailors       |
+
+Neutral towns' garrisons are drawn like other guards. Huts, lodges, castaways
+and joiners are not guards and keep their creatures.
+
+**Follow-ups:** bead bzc.190's smaller shooting stacks belong in
+`guard-roll.ts`. CREATURES_V3 3.6 wished that no neutral guard denies
+retaliation; with every creature eligible some do (Late King, Taffy
+Wrangler), outside start areas too.
+
 [rmg]: https://vcmi.eu/developers/RMG_Description/
 [tpl]: https://vcmi.eu/modders/Random_Map_Template
 [tp]: https://sources.debian.org/src/vcmi/1.6.5%2Bdfsg-2/lib/rmg/modificators/TreasurePlacer.cpp

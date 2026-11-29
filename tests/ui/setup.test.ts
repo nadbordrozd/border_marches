@@ -192,25 +192,29 @@ describe("named maps in new-game setup", { timeout: HEAVY_TIMEOUT }, () => {
     ]);
   });
 
-  it("starts a named map game deterministically, whatever seed and size say", () => {
-    const a = createGame({
-      seed: 5,
-      size: "S",
+  it("starts a named map game from its seed, whatever size and players say", () => {
+    const base = {
+      size: "S" as const,
       players: 4,
-      faction: "undead",
+      faction: "undead" as const,
       map: "hourglass-marches",
-    });
-    const b = createGame({
-      seed: 999,
-      size: "SM",
-      players: 2,
-      faction: "undead",
-      map: "hourglass-marches",
-    });
+    };
+    const a = createGame({ ...base, seed: 5 });
+    const b = createGame({ ...base, seed: 5, size: "SM", players: 2 });
     expect(JSON.stringify(a)).toBe(JSON.stringify(b));
-    expect(JSON.stringify(a.map)).toBe(
-      JSON.stringify(buildNamedMap("hourglass-marches")),
-    );
+    // The map is the definition's; the seed only draws its guards (bead
+    // bzc.184), so another game meets other creatures in the same places.
+    const preview = buildNamedMap("hourglass-marches");
+    const c = createGame({ ...base, seed: 999 });
+    const places = (m: typeof preview) =>
+      JSON.stringify(m.objects.map((o) => [o.id, o.x, o.y]));
+    expect(places(a.map)).toBe(places(preview));
+    expect(places(c.map)).toBe(places(preview));
+    expect(JSON.stringify(c.monsters)).not.toBe(JSON.stringify(a.monsters));
+    // The definition's own seed is the setup preview's roll.
+    expect(
+      JSON.stringify(createGame({ ...base, seed: preview.seed }).map),
+    ).toBe(JSON.stringify(preview));
     expect(a.status).toBe("playing");
     expect(a.scenario).toBeNull();
     expect(a.players.map((p) => [p.kind, p.faction])).toEqual([

@@ -30,20 +30,30 @@ export type MapEdit =
       data?: Data;
       note: string;
     }
-  /** A neutral stack at `at` guarding the listed object ids. */
-  | {
+  /**
+   * A neutral stack at `at` guarding the listed object ids. Most are stated
+   * by `tier` and `count` and take a creature of the tier when a game is
+   * created (bead bzc.184: `count` creatures of the tier's median strength);
+   * a thematic guard names its `creature` and keeps it.
+   */
+  | ({
       op: "guard";
       id: string;
       at: XY;
-      creature: string;
       count: number;
       value: number;
       guards: readonly string[];
       note: string;
-    }
+    } & (
+      | { creature: string; tier?: undefined }
+      | { tier: number; creature?: undefined }
+    ))
   /** Removes a generated object, which must stand at `at`. */
   | { op: "remove"; id: string; at: XY; note: string }
-  /** Merges data into a generated object, which must stand at `at`. */
+  /**
+   * Merges data into a generated object, which must stand at `at`. On a
+   * neutral stack, `data.tier` states it by tier and count (as "guard").
+   */
   | { op: "set"; id: string; at: XY; data: Data; note: string }
   /** Raises or clears obstacles on land cells. */
   | { op: "ground"; cells: readonly XY[]; obstacle: Obstacle; note: string }
@@ -300,15 +310,15 @@ const KEEPERS_TOLL: NamedMapDef = {
       op: "set",
       id: "monster-5",
       at: [2, 28],
-      data: { count: 10 },
-      note: "North-west essence spring guard 13 to 10 groundskeepers (fight value 2964 to 2280).",
+      data: { tier: 3, count: 11 },
+      note: "North-west essence spring guard down to 11 tier-3 creatures (strength about 2230).",
     },
     {
       op: "set",
       id: "monster-6",
       at: [22, 41],
-      data: { count: 21 },
-      note: "South-east essence spring guard 18 to 21 notaries (1926 to 2247), level with the north-west.",
+      data: { tier: 2, count: 21 },
+      note: "South-east essence spring guard 21 tier-2 creatures (2290), level with the north-west.",
     },
     // Fair starts: the south-east reached twice the guarded prizes within
     // two days (stacks of fight value 33276 against 15941), so three
@@ -326,11 +336,11 @@ const KEEPERS_TOLL: NamedMapDef = {
       op: "guard",
       id: "monster-cap",
       at: [12, 17],
-      creature: "groundskeeper",
-      count: 20,
+      tier: 3,
+      count: 22,
       value: 6000,
       guards: ["loose-artifact-cap"],
-      note: "Its guard: 20 groundskeepers (4560).",
+      note: "Its guard: 22 tier-3 creatures (about 4460).",
     },
     {
       op: "add",
@@ -344,11 +354,11 @@ const KEEPERS_TOLL: NamedMapDef = {
       op: "guard",
       id: "monster-pendant",
       at: [4, 21],
-      creature: "sexton",
+      tier: 4,
       count: 11,
       value: 6000,
       guards: ["loose-artifact-pendant"],
-      note: "Its guard: 11 sextons (4422).",
+      note: "Its guard: 11 tier-4 creatures (about 4260).",
     },
     {
       op: "add",
@@ -362,11 +372,11 @@ const KEEPERS_TOLL: NamedMapDef = {
       op: "guard",
       id: "monster-watch",
       at: [2, 26],
-      creature: "winder",
+      tier: 3,
       count: 22,
       value: 6000,
       guards: ["loose-artifact-watch"],
-      note: "Its guard: 22 winders (4510).",
+      note: "Its guard: 22 tier-3 creatures (about 4460).",
     },
     // Event tiles and signs near each start, mirrored.
     {
@@ -628,7 +638,7 @@ const HOURGLASS_MARCHES: NamedMapDef = {
       type: "sign",
       at: [36, 44],
       data: {
-        text: "South, past the pumpkins: a beanstalk giant sits on a Pinch of Sand and will not move for anyone polite.",
+        text: "South, at the bottom of the cleft: a beanstalk giant sits on a Pinch of Sand and will not move for anyone polite.",
       },
       note: "Point at the Marvel cleft.",
     },
@@ -664,11 +674,11 @@ const HOURGLASS_MARCHES: NamedMapDef = {
       op: "guard",
       id: "monster-spring-nw",
       at: [20, 31],
-      creature: "notary",
+      tier: 2,
       count: 21,
       value: 3500,
       guards: ["mine-essence-2"],
-      note: "The same 21 notaries (2247) on the spring's east side.",
+      note: "The same 21 tier-2 guards (2290) on the spring's east side.",
     },
     {
       op: "remove",
@@ -680,11 +690,11 @@ const HOURGLASS_MARCHES: NamedMapDef = {
       op: "guard",
       id: "monster-pass-nw",
       at: [14, 31],
-      creature: "crooner",
+      tier: 2,
       count: 10,
       value: 1800,
       guards: [],
-      note: "The same 10 crooners (1090).",
+      note: "The same 10 tier-2 guards (1090).",
     },
     {
       op: "set",
@@ -793,11 +803,11 @@ const HOURGLASS_MARCHES: NamedMapDef = {
       op: "guard",
       id: "monster-cap",
       at: [2, 14],
-      creature: "groundskeeper",
-      count: 20,
+      tier: 3,
+      count: 22,
       value: 6000,
       guards: ["loose-artifact-cap"],
-      note: "Its guard: 20 groundskeepers (4560).",
+      note: "Its guard: 22 tier-3 creatures (about 4460).",
     },
     {
       op: "add",
@@ -811,11 +821,11 @@ const HOURGLASS_MARCHES: NamedMapDef = {
       op: "guard",
       id: "monster-pendant",
       at: [27, 26],
-      creature: "sexton",
+      tier: 4,
       count: 11,
       value: 6000,
       guards: ["loose-artifact-pendant"],
-      note: "Its guard: 11 sextons (4422).",
+      note: "Its guard: 11 tier-4 creatures (about 4260).",
     },
     {
       op: "add",
@@ -829,11 +839,11 @@ const HOURGLASS_MARCHES: NamedMapDef = {
       op: "guard",
       id: "monster-ring",
       at: [24, 15],
-      creature: "gumshoe",
-      count: 14,
+      tier: 3,
+      count: 18,
       value: 5000,
       guards: ["loose-artifact-ring"],
-      note: "Its guard: 14 gumshoes (3682).",
+      note: "Its guard: 18 tier-3 creatures (about 3650).",
     },
     {
       op: "add",
@@ -847,11 +857,11 @@ const HOURGLASS_MARCHES: NamedMapDef = {
       op: "guard",
       id: "monster-tinderbox",
       at: [1, 19],
-      creature: "groundskeeper",
-      count: 16,
+      tier: 3,
+      count: 18,
       value: 5000,
       guards: ["loose-artifact-tinderbox"],
-      note: "Its guard: 16 groundskeepers (3648).",
+      note: "Its guard: 18 tier-3 creatures (about 3650).",
     },
     {
       op: "add",
@@ -865,11 +875,11 @@ const HOURGLASS_MARCHES: NamedMapDef = {
       op: "guard",
       id: "monster-vest",
       at: [6, 59],
-      creature: "groundskeeper",
-      count: 16,
+      tier: 3,
+      count: 18,
       value: 5000,
       guards: ["loose-artifact-vest"],
-      note: "Its guard: 16 groundskeepers (3648).",
+      note: "Its guard: 18 tier-3 creatures (about 3650).",
     },
     {
       op: "add",
@@ -883,11 +893,11 @@ const HOURGLASS_MARCHES: NamedMapDef = {
       op: "guard",
       id: "monster-seal",
       at: [36, 69],
-      creature: "gumshoe",
-      count: 14,
+      tier: 3,
+      count: 18,
       value: 5000,
       guards: ["loose-artifact-seal"],
-      note: "Its guard: 14 gumshoes (3682).",
+      note: "Its guard: 18 tier-3 creatures (about 3650).",
     },
     // Free loot: the south picked up 5550 within two days, the north-west
     // 7500 and the east 8800.
@@ -986,7 +996,7 @@ const HOURGLASS_MARCHES: NamedMapDef = {
       type: "sign",
       at: [68, 24],
       data: {
-        text: "South: Bangwhistle, loudest town on the Marches. West: the Hold, whose gates are kept by walruses, gumshoes and riggers.",
+        text: "South: Bangwhistle, loudest town on the Marches. West: the Hold, whose gates are never left unwatched.",
       },
       note: "A signpost on the eastern road.",
     },
@@ -1517,11 +1527,11 @@ const NINEFOLD_LANDFALL: NamedMapDef = {
       op: "guard",
       id: "monster-gold-west",
       at: [4, 34],
-      creature: "sexton",
+      tier: 4,
       count: 11,
       value: 6000,
       guards: ["mine-wood-5"],
-      note: "11 sextons (4422) hold the new gold mine; with the ore pit's crooners they shut every way to it.",
+      note: "11 tier-4 creatures (about 4260) hold the new gold mine; with the ore pit's guard they shut every way to it.",
     },
     {
       op: "set",
@@ -1534,8 +1544,8 @@ const NINEFOLD_LANDFALL: NamedMapDef = {
       op: "set",
       id: "monster-49",
       at: [49, 11],
-      data: { creature: "sexton", count: 11, value: 6000 },
-      note: "Its guard grows with it to 11 sextons (1044 to 4422).",
+      data: { tier: 4, count: 11, value: 6000 },
+      note: "Its guard grows with it to 11 tier-4 creatures (1044 to about 4260).",
     },
     // Fair starts (bead bzc.102): the northern start, between the snow
     // and the Hold, reached about twice the fights of the others within
@@ -1649,11 +1659,11 @@ const NINEFOLD_LANDFALL: NamedMapDef = {
       op: "guard",
       id: "monster-can",
       at: [65, 40],
-      creature: "groundskeeper",
-      count: 20,
+      tier: 3,
+      count: 22,
       value: 6000,
       guards: ["loose-artifact-can"],
-      note: "Its guard: 20 groundskeepers (4560).",
+      note: "Its guard: 22 tier-3 creatures (about 4460).",
     },
     {
       op: "add",
@@ -1667,11 +1677,11 @@ const NINEFOLD_LANDFALL: NamedMapDef = {
       op: "guard",
       id: "monster-umbrella",
       at: [47, 62],
-      creature: "sexton",
+      tier: 4,
       count: 11,
       value: 6000,
       guards: ["loose-artifact-umbrella"],
-      note: "Its guard: 11 sextons (4422).",
+      note: "Its guard: 11 tier-4 creatures (about 4260).",
     },
     {
       op: "add",
@@ -1685,11 +1695,11 @@ const NINEFOLD_LANDFALL: NamedMapDef = {
       op: "guard",
       id: "monster-apron",
       at: [69, 69],
-      creature: "groundskeeper",
-      count: 20,
+      tier: 3,
+      count: 22,
       value: 6000,
       guards: ["loose-artifact-apron"],
-      note: "Its guard: 20 groundskeepers (4560).",
+      note: "Its guard: 22 tier-3 creatures (about 4460).",
     },
     {
       op: "add",
@@ -1703,11 +1713,11 @@ const NINEFOLD_LANDFALL: NamedMapDef = {
       op: "guard",
       id: "monster-shears",
       at: [69, 55],
-      creature: "gumshoe",
-      count: 17,
+      tier: 3,
+      count: 22,
       value: 6000,
       guards: ["loose-artifact-shears"],
-      note: "Its guard: 17 gumshoes (4471).",
+      note: "Its guard: 22 tier-3 creatures (about 4460).",
     },
     {
       op: "add",
@@ -1721,11 +1731,11 @@ const NINEFOLD_LANDFALL: NamedMapDef = {
       op: "guard",
       id: "monster-branch",
       at: [61, 39],
-      creature: "notary",
-      count: 42,
+      tier: 2,
+      count: 41,
       value: 6000,
       guards: ["loose-artifact-branch"],
-      note: "Its guard: 42 notarys (4494).",
+      note: "Its guard: 41 tier-2 creatures (about 4470).",
     },
     {
       op: "add",
@@ -1739,11 +1749,11 @@ const NINEFOLD_LANDFALL: NamedMapDef = {
       op: "guard",
       id: "monster-slippers",
       at: [0, 39],
-      creature: "gumshoe",
-      count: 17,
+      tier: 3,
+      count: 22,
       value: 6000,
       guards: ["loose-artifact-slippers"],
-      note: "Its guard: 17 gumshoes (4471).",
+      note: "Its guard: 22 tier-3 creatures (about 4460).",
     },
     {
       op: "add",
@@ -1757,11 +1767,11 @@ const NINEFOLD_LANDFALL: NamedMapDef = {
       op: "guard",
       id: "monster-greatcoat",
       at: [15, 57],
-      creature: "sexton",
+      tier: 4,
       count: 11,
       value: 6000,
       guards: ["loose-artifact-greatcoat"],
-      note: "Its guard: 11 sextons (4422).",
+      note: "Its guard: 11 tier-4 creatures (about 4260).",
     },
     {
       op: "add",
@@ -1990,11 +2000,11 @@ const CARTOGRAPHERS_FOLLY: NamedMapDef = {
       op: "guard",
       id: "monster-umbrella",
       at: [23, 41],
-      creature: "sexton",
+      tier: 4,
       count: 11,
       value: 6000,
       guards: ["loose-artifact-umbrella"],
-      note: "Its guard: 11 sextons (4422).",
+      note: "Its guard: 11 tier-4 creatures (about 4260).",
     },
   ],
 };
@@ -2332,11 +2342,11 @@ const SALTGLASS_ISLES: NamedMapDef = {
       op: "guard",
       id: "monster-lighthouse-saltglass",
       at: [66, 22],
-      creature: "siren",
-      count: 7,
+      tier: 3,
+      count: 6,
       value: 1500,
       guards: ["lighthouse-saltglass"],
-      note: "7 sirens (1155) keep it.",
+      note: "6 tier-3 sea creatures (about 1220) keep it.",
     },
     // The snowy islet (north-east).
     {
@@ -2506,11 +2516,11 @@ const SALTGLASS_ISLES: NamedMapDef = {
       op: "guard",
       id: "monster-pearl-bed",
       at: [68, 31],
-      creature: "siren",
-      count: 30,
+      tier: 3,
+      count: 24,
       value: 5000,
       guards: ["pearl-bed-saltglass"],
-      note: "30 sirens (4950), as the pearl bed it replaces had.",
+      note: "24 tier-3 sea creatures (about 4860), as the pearl bed it replaces had.",
     },
     // One whirlpool pair, north to south.
     {
@@ -2542,11 +2552,11 @@ const SALTGLASS_ISLES: NamedMapDef = {
       op: "guard",
       id: "monster-shrine-north-west",
       at: [11, 26],
-      creature: "jellyfish",
-      count: 20,
+      tier: 2,
+      count: 8,
       value: 1500,
       guards: ["shrine-of-the-tides-north-west"],
-      note: "20 jellyfish (900).",
+      note: "8 tier-2 sea creatures (about 870).",
     },
     {
       op: "add",
@@ -2560,11 +2570,11 @@ const SALTGLASS_ISLES: NamedMapDef = {
       op: "guard",
       id: "monster-shrine-south-east",
       at: [61, 45],
-      creature: "jellyfish",
-      count: 20,
+      tier: 2,
+      count: 8,
       value: 1500,
       guards: ["shrine-of-the-tides-south-east"],
-      note: "20 jellyfish (900).",
+      note: "8 tier-2 sea creatures (about 870).",
     },
     {
       op: "add",

@@ -180,11 +180,15 @@ const SNAPSHOT: Record<
   // classes, neutral garrisons grow, the map is furnished (bottleneck
   // guards, dead-end clusters, loose things, empty patches) and the
   // passable decorations doubled.
+  // Bead bzc.184: every guard an edit did not draw by creature is stated
+  // as a tier and a count (rolled per game), and the built pin covers the
+  // statement, not the drawn creature (mapFingerprint). The bases and the
+  // object counts held; two signs that named generated guards were reworded.
   "keepers-toll": {
     base: "939be4a1",
     // Bead bzc.110: buildings moved out of the ways (the oasis that had
     // no room removed by an edit).
-    built: "7156a81d",
+    built: "dec3cc77",
     objects: 381,
     towns: [
       ["town-1", 7, 7, null],
@@ -197,7 +201,7 @@ const SNAPSHOT: Record<
   "hourglass-marches": {
     base: "25f9fd47",
     // Bead bzc.110: buildings moved out of the ways.
-    built: "852a082d",
+    built: "88249635",
     objects: 771,
     towns: [
       ["town-1", 30, 60, null],
@@ -217,7 +221,7 @@ const SNAPSHOT: Record<
     // lava fields' own decorations and props, and an Infernal Forge, a
     // Brimstone Pit and a Shrine of Embers added by the edits in place of
     // two learning stones (the base is unchanged).
-    built: "b38df1f9",
+    built: "ce5bcdaa",
     objects: 905,
     towns: [
       ["town-1", 62, 59, null],
@@ -234,7 +238,7 @@ const SNAPSHOT: Record<
   // (town-5, undead to humans), which its edits pin to humans.
   "cartographers-folly": {
     base: "4e33af42",
-    built: "1def84a8",
+    built: "e667349b",
     objects: 832,
     towns: [
       ["town-1", 59, 8, null],
@@ -252,7 +256,7 @@ const SNAPSHOT: Record<
   // where two edits had set 3600).
   "saltglass-isles": {
     base: "c57b2130",
-    built: "b057337a",
+    built: "20c2bc00",
     objects: 493,
     towns: [
       ["town-1", 16, 18, null],

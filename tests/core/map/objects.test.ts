@@ -21,10 +21,9 @@ import {
   type ObjectTypeId,
 } from "../../../src/data/objectTypes.ts";
 import { SEA_OBJECT_TYPE_IDS } from "../../../src/data/sea-objects.ts";
-import { GUARD_CREATURE_IDS } from "../../../src/data/strays.ts";
 import { classFightValue } from "../../../src/data/guardClasses.ts";
 import { guardClass } from "../../../src/core/map/gen/fortify.ts";
-import { getCreature } from "../../../src/data/creatures.ts";
+import { getCreature, isCreatureId } from "../../../src/data/creatures.ts";
 import { newGame } from "../../../src/core/game/index.ts";
 import { everySize } from "../../../src/core/map/gen/config.ts";
 
@@ -98,13 +97,14 @@ describe("catalogue placement", { timeout: HEAVY_TIMEOUT }, () => {
     }
   });
 
-  it("guards are strays sized in proportion to what they guard", () => {
+  it("guards are creatures sized in proportion to what they guard", () => {
     const m = map(2, "SM");
     let checked = 0;
     for (const o of m.objects) {
       if (o.kind !== "monster" || o.data["pass"] === true) continue;
       if (o.data["choke"] === true) continue;
-      expect(GUARD_CREATURE_IDS).toContain(o.data["creature"]);
+      // Any creature of the game (bead bzc.184).
+      expect(isCreatureId(o.data["creature"])).toBe(true);
       const fv =
         Number(o.data["count"]) *
         getCreature(String(o.data["creature"])).fightValue;

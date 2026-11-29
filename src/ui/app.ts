@@ -164,7 +164,8 @@ export interface GameSetup {
   faction: FactionId;
   /**
    * A named map's id (src/data/named-maps.ts): the map, its size and its
-   * player count come from it, and seed, size and players are ignored.
+   * player count come from it, and size and players are ignored; the seed
+   * draws the new game's guards and chance.
    */
   map?: string;
   /**
@@ -230,7 +231,10 @@ function createMapGame(setup: GameSetup): GameState {
   if (setup.map !== undefined) {
     const def = findNamedMap(setup.map);
     if (def === undefined) throw new Error(`no map called ${setup.map}`);
+    // The setup's seed draws this game's guards (bead bzc.184), battles
+    // and taverns; the map itself is the definition's.
     return newGame(buildNamedMap(def), {
+      seed: setup.seed,
       players: namedPlayerSetups(def, setup.faction),
     });
   }

@@ -21,9 +21,16 @@ import {
 } from "../../data/named-maps.ts";
 import { OBJECT_TYPES } from "../../data/objectTypes.ts";
 import { SEA_GUARD_IDS } from "../../data/sea.ts";
+import { tierFightValue } from "../../data/guardPool.ts";
 import { SEA_OBJECT_TYPE_IDS } from "../../data/sea-objects.ts";
 import { FREE_VALUE } from "../../data/mapObjects.ts";
 import { decorateMap } from "./decorate.ts";
+import {
+  rollGuards,
+  specifyGuards,
+  tierStandIn,
+  type GuardSpec,
+} from "./guard-roll.ts";
 import { keepWaysRound } from "./passages.ts";
 import { relayRoads, roadMayCross } from "./gen/objects.ts";
 import { clearDockWays } from "./gen/sea.ts";
@@ -95,13 +102,14 @@ const NAMED_CONFIG: {
   hoards: Pick<GenConfig["hoards"], "rate" | "extraChance">;
   clearings: Pick<GenConfig["clearings"], "enabled">;
   fields: Pick<GenConfig["fields"], "enabled" | "plazaRadius">;
-  guards: Pick<GenConfig["guards"], "fortify">;
+  guards: Pick<GenConfig["guards"], "fortify" | "diversify">;
   litter: Pick<GenConfig["litter"], "enabled">;
 } = {
   // Bead bzc.181: the stronger guards, the bottleneck guards, the loose
   // things and the filled patches come after the edits (buildNamedMap), so
   // the bases stay as authored and no edit's place moves.
-  guards: { fortify: false },
+  // Bead bzc.184: its guards are stated and rolled after the edits too.
+  guards: { fortify: false, diversify: false },
   litter: { enabled: false },
   // Placed as authored (bead bzc.95): without the generator's off-road
   // rules and at the fill they were authored at (bead bzc.95 raised the
@@ -359,7 +367,7 @@ export function mapFingerprint(map: GameMap): string {
   }
   for (const o of map.objects) {
     feed(`|${o.id}:${o.kind}@${o.x},${o.y}:${JSON.stringify(o.blocked)}`);
-    feed(JSON.stringify(o.data));
+    feed(JSON.stringify(pinnedData(o.data)));
   }
   // Currents (bead bzc.173): only maps that have them feed anything.
   for (const c of map.currents ?? []) feed(`~${JSON.stringify(c.cells)}`);
@@ -367,6 +375,30 @@ export function mapFingerprint(map: GameMap): string {
   for (const d of map.decorations ?? [])
     feed(`|${d.id}@${d.x},${d.y}:${d.variant}`);
   return h.toString(16).padStart(8, "0");
+}
+
+/**
+ * An object's data without what a new game rolls (bead bzc.184): a stated
+ * guard is pinned by its tier and count, not by the creature drawn for it.
+ */
+function pinnedData(data: MapObject["data"]): Record<string, unknown> {
+  const out: Record<string, unknown> = { ...data };
+  if (out["roll"] !== undefined) {
+    delete out["creature"];
+    delete out["count"];
+    delete out["fv"];
+  }
+  for (const [stacks, rolls] of [
+    ["guard", "guardRoll"],
+    ["garrison", "garrisonRoll"],
+  ] as const) {
+    const specs = out[rolls] as Array<GuardSpec | null> | undefined;
+    if (specs === undefined) continue;
+    out[stacks] = (out[stacks] as unknown[]).map((s, i) =>
+      specs[i] === null ? s : null,
+    );
+  }
+  return out;
 }
 
 /** Cells of a catalogue object whose entrance is (x, y). */
@@ -470,13 +502,19 @@ function applyEdit(map: GameMap, edit: MapEdit, k: number): void {
     }
     case "guard": {
       if (ids.has(edit.id)) fail(`id ${edit.id} is taken`);
-      if (!isCreatureId(edit.creature)) fail(`unknown ${edit.creature}`);
-      for (const g of edit.guards) if (!ids.has(g)) fail(`no object ${g}`);
       const [x, y] = edit.at;
+      const atSea = map.naval === true && isWater(x, y);
+      // A stated guard (bead bzc.184) stands in for its tier until rolled.
+      const creature =
+        edit.tier !== undefined
+          ? tierStandIn(edit.tier, atSea).id
+          : edit.creature;
+      if (!isCreatureId(creature)) fail(`unknown ${creature}`);
+      for (const g of edit.guards) if (!ids.has(g)) fail(`no object ${g}`);
       // A sea guardian keeps watch on the water (NAVAL 2.7).
-      if (map.naval === true && isWater(x, y)) {
-        if (!(SEA_GUARD_IDS as readonly string[]).includes(edit.creature))
-          fail(`${edit.creature} cannot stand on water`);
+      if (atSea) {
+        if (!(SEA_GUARD_IDS as readonly string[]).includes(creature))
+          fail(`${creature} cannot stand on water`);
         free([[x, y]], isWater);
       } else free([[x, y]]);
       map.objects.push({
@@ -487,9 +525,12 @@ function applyEdit(map: GameMap, edit: MapEdit, k: number): void {
         footprint: { w: 1, h: 1 },
         blocked: [],
         data: {
-          creature: edit.creature,
+          creature,
           count: edit.count,
-          fv: fightValue(edit.creature, edit.count),
+          fv:
+            edit.tier !== undefined
+              ? Math.round(edit.count * tierFightValue(edit.tier))
+              : fightValue(creature, edit.count),
           value: edit.value,
           guards: [...edit.guards],
         },
@@ -509,11 +550,19 @@ function applyEdit(map: GameMap, edit: MapEdit, k: number): void {
     }
     case "set": {
       const obj = named(edit.id, edit.at);
-      obj.data = { ...obj.data, ...edit.data };
+      const { tier, ...data } = edit.data;
+      obj.data = { ...obj.data, ...data };
       if (obj.kind === "monster") {
+        if (typeof tier === "number") {
+          const sea = map.naval === true && isWater(obj.x, obj.y);
+          obj.data["creature"] = tierStandIn(tier, sea).id;
+        }
         const creature = String(obj.data["creature"]);
         if (!isCreatureId(creature)) fail(`unknown ${creature}`);
-        obj.data["fv"] = fightValue(creature, Number(obj.data["count"]));
+        obj.data["fv"] =
+          typeof tier === "number"
+            ? Math.round(Number(obj.data["count"]) * tierFightValue(tier))
+            : fightValue(creature, Number(obj.data["count"]));
       }
       return;
     }
@@ -787,6 +836,20 @@ export function buildNamedMap(defOrId: NamedMapDef | string): GameMap {
   });
   strengthenGarrisons(map.objects);
   furnishMap(map, cfg, clear, freeBelow);
+  // Bead bzc.184: every guard an edit did not draw by creature is stated as
+  // a tier and a count; a new game rolls its creature (newGame).
+  const byCreature = new Set(
+    def.edits.flatMap((e) =>
+      (e.op === "guard" && e.creature !== undefined) ||
+      ((e.op === "set" || e.op === "add") &&
+        ["creature", "guard", "garrison"].some(
+          (k) => e.data?.[k] !== undefined,
+        ))
+        ? [e.id]
+        : [],
+    ),
+  );
+  specifyGuards(map, { own, fixed: (o) => byCreature.has(o.id) });
   // Decorations last, seeded from the map, round the edited objects too
   // (bead bzc.72).
   decorateMap(map, { corridors: clear });
@@ -796,7 +859,8 @@ export function buildNamedMap(defOrId: NamedMapDef | string): GameMap {
   if (problems.length > 0) {
     throw new Error(`named map ${def.id}: ${problems.slice(0, 3).join("; ")}`);
   }
+  // The preview (setup posters, tools) shows the roll of the map's seed.
   // A new map object: the game caches a map's seas and docks by object
   // (game/naval.ts), and the generator read them before the edits.
-  return { ...map };
+  return { ...rollGuards(map, def.seed) };
 }

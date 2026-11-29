@@ -485,6 +485,10 @@ cells. Hire cost is FV x 1.5, rounded to 5 gold (CONTENT_CREATURES 3).
   deck with its deck gun (Harm 40). A pirate guard may be mixed with
   swimmers by the generator only as Corsairs plus Sirens (the pirates'
   sirens), still deck to deck.
+- **Any creature that can hold water (bead bzc.184).** A sea guard takes
+  any creature of its tier that swims without shooting, or the Corsairs
+  ([MAP_COMPOSITION.md section 12](MAP_COMPOSITION.md#12-bead-bzc184-guards-drawn-from-every-creature));
+  and these guardians may guard on land too.
 - **Melee only.** No sea guardian has shots. A shooting swimmer would sit
   in the water out of a melee army's reach until the round limit (3.6).
   Future sea content keeps this rule; a swimmer with shots needs a design

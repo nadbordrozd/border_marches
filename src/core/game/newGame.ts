@@ -12,8 +12,10 @@
  *   `data.start` marks an open player start). Optional `data.name` (string)
  *   names the town.
  * - hero-start: the start hero of `data.player`.
- * - monster: `data.creature` must be a creature id from src/data (Lost World
- *   or neutral); `data.count` >= 1.
+ * - monster: `data.creature` must be a creature id from src/data (any
+ *   creature); `data.count` >= 1. A stated guard (`data.roll`, and
+ *   `data.guardRoll` or `data.garrisonRoll` of banks and towns; bead
+ *   bzc.184, map/guard-roll.ts) is rolled here from the game's seed.
  * - mine: `data.resource`.
  * - pickup: `{ resource, amount }`, or a treasure chest with
  *   `data.chest === true` (no resource needed).
@@ -28,6 +30,7 @@ import { townTree } from "../../data/factions.ts";
 import { HOLD_GARRISON, HOLD_NAME } from "../../data/neutrals.ts";
 import { findHeroDef, playerColour, rosterFor } from "../../data/players.ts";
 import type { CreatureId, FactionId, ResourceId } from "../../data/types.ts";
+import { rollGuards } from "../map/guard-roll.ts";
 import type { GameMap, MapObject } from "../map/types.ts";
 import { createRng, deriveSeed } from "../rng.ts";
 import { HARBOUR_SHIPYARD } from "../../data/naval.ts";
@@ -236,10 +239,14 @@ export function newGame(
   const opts: NewGameOptions =
     typeof options === "number" ? { seed: options } : options;
   const seed = (opts.seed ?? sourceMap.seed) >>> 0;
-  const map =
+  // Stated guards (a named map's, bead bzc.184) take their creatures from
+  // this game's seed.
+  const map = rollGuards(
     opts.players === undefined
       ? sourceMap
-      : prepareStarts(sourceMap, opts.players.length);
+      : prepareStarts(sourceMap, opts.players.length),
+    seed,
+  );
   const ids = mapPlayers(map);
   const setups = new Map<number, PlayerSetup>();
   ids.forEach((id) => {

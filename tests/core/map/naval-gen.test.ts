@@ -62,16 +62,18 @@ const startTowns = (map: GameMap): MapObject[] =>
  * Today's maps, pinned before bead bzc.155 (mapFingerprint of
  * generateMap(seed, { size })): Water None and no Water at all must still
  * make them byte for byte. Re-pinned by bead bzc.181 (stronger guards,
- * bottleneck guards, more loose things and decorations on every map).
+ * bottleneck guards, more loose things and decorations on every map), and
+ * by bead bzc.184 (guards drawn from every creature: only their creatures,
+ * counts and strengths changed; without the draw the bzc.181 pins held).
  */
 const DRY: Record<string, string> = {
-  "S:1": "6c332ea3",
-  "S:2": "941c08b8",
-  "S:3": "0c8c876d",
-  "M:1": "b38422bb",
-  "M:2": "52315dd4",
-  "M:3": "4467bdba",
-  "L:1": "0a643a2d",
+  "S:1": "12a4f860",
+  "S:2": "fd0c8352",
+  "S:3": "d8957d74",
+  "M:1": "1c3397c4",
+  "M:2": "dce32dbb",
+  "M:3": "bbd54caa",
+  "L:1": "e41dca45",
 };
 
 describe(

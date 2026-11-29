@@ -235,6 +235,9 @@ Since bead bzc.181 this section is the base only: guards of valuable things,
 deeper passes and larger banks are raised to classes in numbers and tier, and
 bottlenecks are guarded
 ([MAP_COMPOSITION.md section 11](MAP_COMPOSITION.md#11-bead-bzc181-stronger-guards-bottlenecks-more-stuff)).
+Since bead bzc.184 a guard may be any creature of its tier, and a named map
+states tier and count
+([MAP_COMPOSITION.md section 12](MAP_COMPOSITION.md#12-bead-bzc184-guards-drawn-from-every-creature)).
 
 Distance is the movement cost of the shortest path from the player's town.
 

@@ -680,6 +680,12 @@ export interface GenConfig {
      * after its edits.
      */
     fortify: boolean;
+    /**
+     * Bead bzc.184 (src/core/map/guard-roll.ts): every guard takes any
+     * creature of its tier, at its strength. A named map turns it off for
+     * its base and states its guards after its edits.
+     */
+    diversify: boolean;
   };
 
   /**
@@ -1170,6 +1176,7 @@ export const DEFAULT_GEN_CONFIG: GenConfig = {
     minFightValue: 300,
     openPassChance: 0.35,
     fortify: true,
+    diversify: true,
   },
 
   litter: {
