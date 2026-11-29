@@ -307,9 +307,13 @@ export function registerCandy(): void {
     id: "cool-mint",
     name: "Cool Mint",
     description:
-      "A stack hit by the Peppermint Archers' shot becomes Slowed 1 for 2 rounds.",
+      "Every other volley of the Peppermint Archers, starting with their first, leaves the stack hit Slowed 1 for 2 rounds.",
     onStrike(ctx, owner) {
       if (owner.id !== ctx.attacker.id || ctx.kind !== "shot") return null;
+      // The shot is spent before it strikes: 1 is the first volley.
+      const volley =
+        (ctx.attacker.creature.shots ?? 0) - ctx.attacker.shotsLeft;
+      if (Math.abs(volley % 2) !== 1) return null;
       const target = ctx.defender.id;
       return (fx) => {
         // Slowed is a magic kind (core/magic/kinds.ts).

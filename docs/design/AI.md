@@ -1323,6 +1323,15 @@ Lob's delayed shells was removed with it (bead bzc.189).
   Steam 3 and then walks; Gunners with a target shoot; Steam Tanks beside
   20 Brutes Stoke rather than trade blows, and with Steam 2 ram them (x
   200%, no retaliation, doc 6.1).
+- **Holding for Steam** (bead bzc.195; `steamHoldRounds` 6,
+  `steamHoldLead` 1.2; `holdsForSteam`). The one-turn search walks up as
+  soon as a walk scores, so the stoking side met the enemy piece by piece.
+  Now, up to round 6, when the stack stokes on Defend, the chosen action is
+  a walk that brings it nearer the enemy, the enemy has a live shooter and
+  the side's live shooters are more than 1.2 x the enemy's (fight value),
+  it Defends instead. Strikes, shots, casts and walks away are untouched,
+  and so are fights against guards without shooters (holding there cost the
+  army more). Duel tool: [CREATURES_V3.md](CREATURES_V3.md) 14.3.
 - **Shellburst.** Nothing special: shots are rehearsed with the splash, and
   fast mode adds the enemies next to a target when it ranks shots.
 - **Spotter.** Strike rates leave a spotter's multiplier out (it is read
@@ -1521,6 +1530,6 @@ targets of CREATURES_V3 4.5 until item 11 changes its stats.
 
 Not foreseen: Shield Bearer's halving and Covering Fire's answer (seen only
 when an action is rehearsed), a Banshee splash or a second claw in the
-quick estimates beyond what CREATURES_V3 10.3 lists, Royal Dread or Charm
+quick estimates beyond what CREATURES_V3 10.3 lists, Royal Dread
 as sparing a retaliation in the threat map, and the AI does not plan where
 to stand so as to rise, or deny an enemy's remains.

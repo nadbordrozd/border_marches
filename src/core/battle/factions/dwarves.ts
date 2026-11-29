@@ -65,6 +65,8 @@ export const HOT_RIVETS_MAX = 15;
 /** Red-Hot Rivets and Spotter: the shot Strike's percentage. */
 export const RED_HOT_PERCENT = 125;
 export const SPOTTER_PERCENT = 125;
+/** Armour Piercing: the share of Defense ignored. */
+export const ARMOUR_PIERCING_PERCENT = 40;
 /** Lob: the splash on every stack next to the shell's hex. */
 export const SHELL_SPLASH_PERCENT = 50;
 /** Incendiary Shells: fire of the Mortars' count, at most this, clock 2. */
@@ -400,8 +402,8 @@ export function registerDwarves(): void {
   registerAbility({
     id: "armour-piercing",
     name: "Armour Piercing",
-    description: "Ignores half of the target's Defense.",
-    ...pierce(50),
+    description: "Ignores 40% of the target's Defense.",
+    ...pierce(ARMOUR_PIERCING_PERCENT),
   });
 
   registerAbility({

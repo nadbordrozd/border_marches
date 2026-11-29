@@ -44,6 +44,9 @@ export const GANG_UP_ATTACK = 3;
 export const GANG_UP_MAX = 9;
 /** Smash: the Strike percentage against a stack that has retaliated. */
 export const SMASH_PERCENT = 150;
+/** Fire Pots: Burning per Bomb Chucker, and its clock. */
+export const FIRE_POTS_PER_CHUCKER = 1;
+export const FIRE_POTS_CLOCK = 2;
 
 /** Hex direction (0 E .. 5 NE) toward the enemy's deployment column. */
 function towardEnemy(side: BattleSide): number {
@@ -202,8 +205,8 @@ export function registerGoblins(): void {
         if (hit && pots && fx.isAlive(targetId)) {
           fx.addCondition(targetId, {
             kind: "burning",
-            size: 2 * count,
-            clock: 3,
+            size: FIRE_POTS_PER_CHUCKER * count,
+            clock: FIRE_POTS_CLOCK,
             source: "fire-pots",
           });
         }
@@ -322,7 +325,7 @@ export function registerGoblins(): void {
     id: "fire-pots",
     name: "Fire Pots",
     description:
-      "The stack a shot hits directly also gains Burning (2 per Bomb Chucker) for 3 rounds.",
+      "The stack a shot hits directly also gains Burning (1 per Bomb Chucker) for 2 rounds.",
     // The first shot Strike of a step is the direct one: the splash comes
     // after it, and a reaction fires once a step. The old Bomb (old saves)
     // applies its own pots.
@@ -330,12 +333,12 @@ export function registerGoblins(): void {
       if (owner.id !== ctx.attacker.id || ctx.kind !== "shot") return null;
       if (owner.creature.abilities.includes("bomb")) return null;
       const target = ctx.defender.id;
-      const size = 2 * ctx.attacker.count;
+      const size = FIRE_POTS_PER_CHUCKER * ctx.attacker.count;
       return (fx) => {
         fx.addCondition(target, {
           kind: "burning",
           size,
-          clock: 3,
+          clock: FIRE_POTS_CLOCK,
           source: "fire-pots",
         });
       };

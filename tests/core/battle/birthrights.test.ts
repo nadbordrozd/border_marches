@@ -370,7 +370,7 @@ describe("Launched (the Horde's Launch Ramp)", () => {
 
   it("an enemy push sets off Cannonball (Follow Through on Goblins)", () => {
     let s = battle(
-      { stacks: [unit("knight", 2, at(2, 5), { extra: ["follow-through"] })] },
+      { stacks: [unit("knight", 2, at(1, 5), { extra: ["follow-through"] })] },
       {
         stacks: [
           unit("goblin", 20, at(7, 5), { extra: ["cannonball"] }),

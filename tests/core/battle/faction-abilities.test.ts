@@ -178,20 +178,25 @@ describe("The Realm's abilities", () => {
     expect(getStack(state, "a0").shotsLeft).toBe(11);
   });
 
-  it("Double Shot (Butts) shoots twice, a shot each", () => {
-    const s = battle(
-      {
-        stacks: [unit("longbowman", 10, at(0, 5), { extra: ["double-shot"] })],
-      },
-      { stacks: [unit("orc-brute", 20, at(12, 5))] },
+  it("Double Shot (Butts): shots deal 25% more, still one arrow spent", () => {
+    const volley = (extra: string[]) =>
+      play(
+        until(
+          battle(
+            { stacks: [unit("longbowman", 10, at(0, 5), { extra })] },
+            { stacks: [unit("orc-brute", 20, at(12, 5))] },
+          ),
+          "a0",
+        ),
+        { type: "shoot", stackId: "a0", targetId: "d0" },
+      );
+    const plain = strikes(volley([]).events);
+    const drilled = volley(["double-shot"]);
+    expect(strikes(drilled.events).map((x) => x[2])).toEqual(["shot"]);
+    expect(strikes(drilled.events)[0]?.[3]).toBe(
+      Math.floor(((plain[0]?.[3] ?? 0) * 125) / 100),
     );
-    const { state, events } = play(until(s, "a0"), {
-      type: "shoot",
-      stackId: "a0",
-      targetId: "d0",
-    });
-    expect(strikes(events).map((x) => x[2])).toEqual(["shot", "shot"]);
-    expect(getStack(state, "a0").shotsLeft).toBe(10);
+    expect(getStack(drilled.state, "a0").shotsLeft).toBe(11);
   });
 
   it("Guard retaliates twice a round", () => {
@@ -409,23 +414,31 @@ describe("The Restless's abilities", () => {
     expect(hits[1]?.[3]).toBe(Math.floor((hits[0]?.[3] ?? 0) / 2));
   });
 
-  it("Royal Dread and Charm: what they attack cannot retaliate", () => {
-    for (const who of [
-      unit("late-king", 1, at(7, 5)),
-      unit("vampire", 2, at(7, 5), { extra: ["charm"] }),
-    ]) {
-      const s = battle(
-        { stacks: [who] },
-        { stacks: [unit("orc-brute", 20, at(8, 5))] },
-      );
-      const { events } = play(until(s, "a0"), {
-        type: "attack",
-        stackId: "a0",
-        targetId: "d0",
-        from: at(7, 5),
-      });
-      expect(strikes(events).map((x) => x[2])).toEqual(["melee"]);
-    }
+  const bitten = (who: ReturnType<typeof unit>) =>
+    strikes(
+      play(
+        until(
+          battle(
+            { stacks: [who] },
+            { stacks: [unit("orc-brute", 20, at(8, 5))] },
+          ),
+          "a0",
+        ),
+        { type: "attack", stackId: "a0", targetId: "d0", from: at(7, 5) },
+      ).events,
+    );
+
+  it("Royal Dread: what he attacks cannot retaliate", () => {
+    const hits = bitten(unit("late-king", 1, at(7, 5)));
+    expect(hits.map((x) => x[2])).toEqual(["melee"]);
+  });
+
+  it("Charm: retaliations against the Vampires deal half damage", () => {
+    const plain = bitten(unit("vampire", 2, at(7, 5)));
+    const charmed = bitten(unit("vampire", 2, at(7, 5), { extra: ["charm"] }));
+    expect(charmed.map((x) => x[2])).toEqual(["melee", "retaliation"]);
+    expect(charmed[0]?.[3]).toBe(plain[0]?.[3]);
+    expect(charmed[1]?.[3]).toBe(Math.floor((plain[1]?.[3] ?? 0) / 2));
   });
 
   it("Drain heals half the damage dealt, reviving", () => {
@@ -490,6 +503,20 @@ describe("The Restless's abilities", () => {
       from: at(8, 5),
     });
     expect(kinds(state, "d0")).toEqual(["venomed"]);
+  });
+
+  it("Grave Rot: a stack with shots does not rot", () => {
+    const s = battle(
+      { stacks: [unit("ghoul", 10, at(7, 5), { extra: ["grave-rot"] })] },
+      { stacks: [unit("longbowman", 20, at(8, 5))] },
+    );
+    const { state } = play(until(s, "a0"), {
+      type: "attack",
+      stackId: "a0",
+      targetId: "d0",
+      from: at(7, 5),
+    });
+    expect(kinds(state, "d0")).toEqual([]);
   });
 
   it("One More Time: a guest stack gets up once more", () => {
@@ -784,7 +811,7 @@ describe("The Horde's abilities", () => {
     ).not.toBeNull();
   });
 
-  it("Fire Pots: only the stack hit directly Burns, 2 per Bomb Chucker", () => {
+  it("Fire Pots: only the stack hit directly Burns, 1 per Bomb Chucker", () => {
     const s = battle(
       { stacks: [unit("bomb-chucker", 6, at(0, 0), { extra: ["fire-pots"] })] },
       {
@@ -797,7 +824,7 @@ describe("The Horde's abilities", () => {
     const { state } = play(s, { type: "shoot", stackId: "a0", targetId: "d0" });
     expect(
       getStack(state, "d0").conditions.map((c) => [c.kind, c.size, c.clock]),
-    ).toEqual([["burning", 12, 3]]);
+    ).toEqual([["burning", 6, 2]]);
     expect(getStack(state, "d1").conditions).toEqual([]);
   });
 

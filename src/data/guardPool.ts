@@ -46,7 +46,6 @@ export const NO_ANSWER_ABILITY_IDS: readonly string[] = [
   "terror",
   "royal-dread",
   "lasso",
-  "charm",
   // Strike first.
   "objection",
   "ambush",

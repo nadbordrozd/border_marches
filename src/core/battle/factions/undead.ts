@@ -28,6 +28,9 @@ import {
   within,
 } from "./common.ts";
 
+// Drill (CREATURES_V3 14).
+export const CHARM_PERCENT = 50;
+
 export function registerUndead(): void {
   // --- Faction trait: Rise Again -------------------------------------------
   registerAbility({
@@ -149,9 +152,12 @@ export function registerUndead(): void {
   registerAbility({
     id: "charm",
     name: "Charm",
-    description: "What it attacks cannot retaliate.",
-    preventsRetaliation(ctx, owner) {
-      return owner.id === ctx.attacker.id;
+    description: "Retaliations against it deal half damage.",
+    // In a retaliation's context the owner is the one being struck.
+    damageMultiplier(ctx, owner) {
+      if (owner.id !== ctx.defender.id || ctx.kind !== "retaliation")
+        return null;
+      return { source: "charm", label: "Charm", percent: CHARM_PERCENT };
     },
   });
 
@@ -167,10 +173,12 @@ export function registerUndead(): void {
     id: "grave-rot",
     name: "Grave Rot",
     description:
-      "A stack the Ghouls strike in melee (attacking or retaliating) gains Venomed 3 for 2 rounds.",
+      "A stack without shots that the Ghouls strike in melee (attacking or retaliating) gains Venomed 3 for 2 rounds.",
     onStrike(ctx, owner) {
       if (owner.id !== ctx.attacker.id) return null;
       if (ctx.kind !== "melee" && ctx.kind !== "retaliation") return null;
+      // Shooters (a creature with shots, spent or not) do not rot.
+      if ((ctx.defender.creature.shots ?? 0) > 0) return null;
       const target = ctx.defender.id;
       return (fx) => {
         fx.addCondition(target, {

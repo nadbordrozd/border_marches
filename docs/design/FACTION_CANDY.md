@@ -180,11 +180,11 @@ health and Chewy. Every creature is new art
 A Drill is bought once per player and then applies to all of that player's
 stacks of the creature (ECONOMY 6.3).
 
-| Drill building | Unit              | Ability               | Exact rule                                                                    |
-| -------------- | ----------------- | --------------------- | ----------------------------------------------------------------------------- |
-| Bread Oven     | Gingerbread Man   | **Hot from the Oven** | The Gingerbread Men start each battle Hastened, clock 1.                      |
-| Mint Press     | Peppermint Archer | **Cool Mint**         | A stack hit by the Peppermint Archers' shot gains Slowed 1, clock 2.          |
-| Pulling Hooks  | Taffy Wrangler    | **Tight Knot**        | The Stuck the Wranglers' own Sticky makes has clock 3, attacking or replying. |
+| Drill building | Unit              | Ability               | Exact rule                                                                                               |
+| -------------- | ----------------- | --------------------- | -------------------------------------------------------------------------------------------------------- |
+| Bread Oven     | Gingerbread Man   | **Hot from the Oven** | The Gingerbread Men start each battle Hastened, clock 1.                                                 |
+| Mint Press     | Peppermint Archer | **Cool Mint**         | Every other volley of the Peppermint Archers (first, third, ...): the stack hit gains Slowed 1, clock 2. |
+| Pulling Hooks  | Taffy Wrangler    | **Tight Knot**        | The Stuck the Wranglers' own Sticky makes has clock 3, attacking or replying.                            |
 
 ### 5.2 New content outside the faction
 

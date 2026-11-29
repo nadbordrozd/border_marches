@@ -25,24 +25,24 @@ is the only creature upgrade the game has.
 
 **Realm**
 
-| Tier | Creature     | Ability                                                            | Drill adds                           |
-| ---: | ------------ | ------------------------------------------------------------------ | ------------------------------------ |
-|    1 | Squire       | Shield Bearer: shots at friends next to them do half damage.       | -                                    |
-|    2 | Longbowman   | Covering Fire: shoots an enemy that attacks a friend next to them. | Butts, Double Shot: shoots twice.    |
-|    3 | Man-at-Arms  | Guard: retaliates twice a round.                                   | Guardroom, Bodyguard (as today).     |
-|    4 | Friar        | Mend (cast once): heals a stack, raising its fallen.               | -                                    |
-|    5 | Knight       | Charge: +15% damage per hex run before attacking (as today).       | Tiltyard, Follow Through (as today). |
-|    6 | Dragonslayer | Stand Fast: retaliates against every attack (as today).            | -                                    |
+| Tier | Creature     | Ability                                                            | Drill adds                                        |
+| ---: | ------------ | ------------------------------------------------------------------ | ------------------------------------------------- |
+|    1 | Squire       | Shield Bearer: shots at friends next to them do half damage.       | -                                                 |
+|    2 | Longbowman   | Covering Fire: shoots an enemy that attacks a friend next to them. | Butts, Double Shot: shots deal +25%.              |
+|    3 | Man-at-Arms  | Guard: retaliates twice a round.                                   | Guardroom, Bodyguard (as today).                  |
+|    4 | Friar        | Mend (cast once): heals a stack, raising its fallen.               | -                                                 |
+|    5 | Knight       | Charge: +15% damage per hex run before attacking (as today).       | Tiltyard, Follow Through: from a walk of 5 hexes. |
+|    6 | Dragonslayer | Stand Fast: retaliates against every attack (as today).            | -                                                 |
 
 **Restless**
 
 | Tier | Creature    | Ability                                                       | Drill adds                                             |
 | ---: | ----------- | ------------------------------------------------------------- | ------------------------------------------------------ |
 |    1 | Skeleton    | Bony: shots do half damage to them (as today).                | Bone Yard, Well Stitched: rise with half their health. |
-|    2 | Ghoul       | Two Claws: attacks twice.                                     | Rot Cellar, Grave Rot (as today).                      |
+|    2 | Ghoul       | Two Claws: attacks twice.                                     | Rot Cellar, Grave Rot: no longer on shooters.          |
 |    3 | Banshee     | Wail: the shot also hits enemies next to the target for half. | -                                                      |
 |    4 | Gravecaller | Raise the Dead (cast once): raises Shades from remains.       | -                                                      |
-|    5 | Vampire     | Life Drain: heals half the damage it deals. It also flies.    | Drawing Room, Charm: its attacks are not retaliated.   |
+|    5 | Vampire     | Life Drain: heals half the damage it deals. It also flies.    | Drawing Room, Charm: retaliations do half damage.      |
 |    6 | Late King   | Royal Dread: what he attacks cannot retaliate.                | -                                                      |
 
 **Horde**
@@ -50,7 +50,7 @@ is the only creature upgrade the game has.
 | Tier | Creature     | Ability                                                                  | Drill adds                                       |
 | ---: | ------------ | ------------------------------------------------------------------------ | ------------------------------------------------ |
 |    1 | Goblin       | Dirty Fighting: no retaliation if another goblin stack is by the target. | Mosh Pit, Sharp Sticks: ignore half the Defense. |
-|    2 | Bomb Chucker | Splash Bomb: also hits enemies next to the target for half.              | Pitch Vats, Fire Pots (as today).                |
+|    2 | Bomb Chucker | Splash Bomb: also hits enemies next to the target for half.              | Pitch Vats, Fire Pots: Burning 1 per Chucker.    |
 |    3 | Wolf Rider   | Savage Bite: what it bites has -3 Defense for a round (as today).        | Racing Track, Hit and Run (as today).            |
 |    4 | Boomshaman   | Thunderclap (cast once): blasts an area.                                 | -                                                |
 |    5 | Ogre         | Smash: +50% damage to a stack that has already retaliated this round.    | -                                                |
@@ -61,7 +61,7 @@ is the only creature upgrade the game has.
 | Tier | Creature          | Ability                                                          | Drill adds                                       |
 | ---: | ----------------- | ---------------------------------------------------------------- | ------------------------------------------------ |
 |    1 | Gingerbread Man   | Run, Run: strikes and runs back to where he started.             | Bread Oven, Hot from the Oven (as today).        |
-|    2 | Peppermint Archer | Sitting Ducks: +50% damage to stuck stacks (as today).           | Mint Press, Cool Mint (as today).                |
+|    2 | Peppermint Archer | Sitting Ducks: +50% damage to stuck stacks (as today).           | Mint Press, Cool Mint: every other volley.       |
 |    3 | Taffy Wrangler    | Lasso: what he attacks cannot retaliate.                         | Pulling Hooks, Tight Knot: Stuck lasts 3 rounds. |
 |    4 | Sugarplum         | Late Bell (cast once): the target acts last.                     | -                                                |
 |    5 | Gummy Bear        | Chewy: the first melee blow each round does half (as today).     | -                                                |
@@ -69,14 +69,14 @@ is the only creature upgrade the game has.
 
 **Deepforge**
 
-| Tier | Creature     | Ability                                                      | Drill adds                                              |
-| ---: | ------------ | ------------------------------------------------------------ | ------------------------------------------------------- |
-|    1 | Tinker       | Patch Up (once): heals a machine, rebuilding its fallen.     | Scrap Heap, Full Toolbox: heals twice as much.          |
-|    2 | Rivet Gunner | Hot Rivets: what he shoots burns (as today).                 | Rivet Forge, Red-Hot Rivets (as today).                 |
-|    3 | Gyrocopter   | Spotter: friendly shots at stacks next to it +25%. It flies. | -                                                       |
-|    4 | Mortar       | Shellburst: also hits enemies next to the target for half.   | Powder Magazine, Armour Piercing: ignores half Defense. |
-|    5 | Steam Tank   | Ram: its steamed blow pushes the target away (as today).     | -                                                       |
-|    6 | Ironclad     | Turret: shoots even with enemies next to it (as today).      | -                                                       |
+| Tier | Creature     | Ability                                                      | Drill adds                                             |
+| ---: | ------------ | ------------------------------------------------------------ | ------------------------------------------------------ |
+|    1 | Tinker       | Patch Up (once): heals a machine, rebuilding its fallen.     | Scrap Heap, Full Toolbox: heals twice as much.         |
+|    2 | Rivet Gunner | Hot Rivets: what he shoots burns (as today).                 | Rivet Forge, Red-Hot Rivets (as today).                |
+|    3 | Gyrocopter   | Spotter: friendly shots at stacks next to it +25%. It flies. | -                                                      |
+|    4 | Mortar       | Shellburst: also hits enemies next to the target for half.   | Powder Magazine, Armour Piercing: ignores 40% Defense. |
+|    5 | Steam Tank   | Ram: its steamed blow pushes the target away (as today).     | -                                                      |
+|    6 | Ironclad     | Turret: shoots even with enemies next to it (as today).      | -                                                      |
 
 **Neutrals and sea guardians**: [section 3.6](#36-neutrals) and
 [3.7](#37-sea-guardians).
@@ -630,11 +630,11 @@ these shorter sentences):
 | --------------- | ------------------------------------------------------------- |
 | Shield Bearer   | Shots at friendly stacks next to it do half damage.           |
 | Covering Fire   | Shoots an enemy that attacks a friend next to it, for half.   |
-| Double Shot     | Shoots twice.                                                 |
+| Double Shot     | A second arrow: shots deal 25% more damage.                   |
 | Guard           | Retaliates twice a round.                                     |
 | Two Claws       | Attacks twice.                                                |
 | Wail            | Its shot also hits enemies next to the target for half.       |
-| Charm           | What it attacks cannot retaliate.                             |
+| Charm           | Retaliations against it deal half damage.                     |
 | Well Stitched   | Rises with half of its health.                                |
 | Royal Dread     | What he attacks cannot retaliate.                             |
 | Dirty Fighting  | No retaliation if another goblin stack is next to the target. |
@@ -648,7 +648,7 @@ these shorter sentences):
 | Crystal Breath  | Also hits the stack behind the target.                        |
 | Shellburst      | Also hits enemies next to the target for half.                |
 | Full Toolbox    | Patch Up heals twice as much.                                 |
-| Armour Piercing | Ignores half of the target's Defense.                         |
+| Armour Piercing | Ignores 40% of the target's Defense.                          |
 | Thick Skin      | Retaliates twice a round.                                     |
 | Takes a Beating | Retaliates twice a round.                                     |
 | Ambush          | When attacked, strikes first.                                 |
@@ -730,7 +730,7 @@ registerAbility({
   still adjacent or (shot) it has a shot left and may shoot. It is a step of
   its own: on-strike rules fire again (splash, Stuck, Bodyguard, a hook
   like Covering Fire), and a defender with one retaliation answers only the
-  first blow. Charge counts for both blows. Double Shot is `"shot"`.
+  first blow. Charge counts for both blows. (Double Shot no longer uses this: section 14.)
 - **Retaliates twice.** The larger of the ability and the hero rules
   (Riposte) counts; they do not add. Bodyguard may spend both.
 - **First strike.** Melee attacks only, and only if the defender could
@@ -986,7 +986,8 @@ of small steps.
 **With every Drill built** on both sides 7 of 25 pairs go to the lower tier,
 because a strong Drill outweighs one tier: Double Shot (drilled Longbowmen
 beat drilled Men-at-Arms by 94), Sharp Sticks and Fire Pots, Charm, and
-tiers without a Drill facing drilled ones. Drills were not retuned here.
+tiers without a Drill facing drilled ones. Drills were not retuned here;
+section 14 retunes them.
 
 ### 13.5 Faction evenness
 
@@ -1034,3 +1035,98 @@ Auto / good, percent of army lost:
 No fight of the 120 is lost by both ways of playing (before: 2). The Realm's
 easy early guard costs 4 / 3 % and its late equal-value fight 23 % (before
 35 %).
+
+## 14. As built: Drill retune (bead bzc.195)
+
+The aim: a fully drilled week of tier N+1 beats a fully drilled week of tier
+N, and a drilled tier N week does not beat an undrilled tier N+1 week by a
+large margin, while each Drill stays worth building. No stat, cost, growth
+or dwelling changed, so the undrilled tables of section 13 stand.
+
+### 14.1 Drills
+
+| Drill (building)                  | Before                          | Now                                                      |
+| --------------------------------- | ------------------------------- | -------------------------------------------------------- |
+| Double Shot (Butts)               | shoots twice, a shot each       | shots deal x 125% (Covering Fire's too); one arrow spent |
+| Follow Through (Tiltyard)         | push after a walk of 4 or more  | push after a walk of 5 or more                           |
+| Grave Rot (Rot Cellar)            | Venomed 3 on every stack struck | Venomed 3 only on a stack without shots                  |
+| Charm (Drawing Room)              | the target cannot retaliate     | retaliations against the Vampires deal x 50%             |
+| Fire Pots (Pitch Vats)            | Burning 2 per Chucker, 3 rounds | Burning 1 per Chucker, 2 rounds                          |
+| Cool Mint (Mint Press)            | Slowed 1 on every shot          | Slowed 1 on every other volley, the first included       |
+| Armour Piercing (Powder Magazine) | ignores half of the Defense     | ignores 40% of the Defense                               |
+
+Sharp Sticks and the other seven Drills are unchanged: none of them beats
+the tier above by more than 2 points (drilled Goblins edge undrilled Bomb
+Chuckers by 1, section 13.4's note notwithstanding). Charm no longer denies retaliation, so it left
+`NO_ANSWER_ABILITY_IDS` (no guard has it).
+
+**Grave Rot's rule** is a call made for the numbers: the Banshee's lead over
+the Ghoul week is +16 and any extra damage turns it over, however small the
+Venom. Rot that takes no hold on shooters keeps the Drill as it was against
+everything else.
+
+### 14.2 Measured
+
+One week against one week, the winner's share of hit-point value left;
+negative: the lower tier wins. Every Drill built on both sides.
+
+| Pair    | Before (Realm / Restless / Horde / Candy / Deepforge) | Now                         |
+| ------- | ----------------------------------------------------- | --------------------------- |
+| T2 v T1 | +97 / +49 / +83 / +60 / +54                           | +69 / +49 / +58 / +40 / +54 |
+| T3 v T2 | -94 / -23 / -50 / -8 / +39                            | +18 / +16 / +31 / +32 / +39 |
+| T4 v T3 | +38 / +21 / +36 / +19 / +45                           | +38 / +21 / +36 / +19 / +38 |
+| T5 v T4 | +94 / +84 / +37 / +33 / -10                           | +67 / +75 / +37 / +33 / +13 |
+| T6 v T5 | -17 / -17 / +29 / +35 / +38                           | +27 / +15 / +29 / +35 / +38 |
+
+Inversions: 7 of 25 before, **0 of 25** now (mean +37, from +13 to +75).
+
+Each changed Drill and Sharp Sticks alone. "Worth": the drilled week
+against the same week undrilled. "Above": the undrilled week of the next
+tier against the drilled week, same faction (negative: the drilled lower
+tier wins).
+
+| Drill           | Worth, before / now | Above, before / now |
+| --------------- | ------------------- | ------------------- |
+| Double Shot     | +65 / +21           | -94 / +18           |
+| Follow Through  | +18 / +10           | -17 / +27           |
+| Grave Rot       | +9 / +9             | -23 / +16           |
+| Charm           | +55 / +22           | -17 / +15           |
+| Sharp Sticks    | +30 / +30           | -1 / -1             |
+| Fire Pots       | +58 / +44           | -50 / +31           |
+| Cool Mint       | +33 / +16           | -8 / +32            |
+| Armour Piercing | +27 / +23           | -10 / +13           |
+
+The worst "above" of any Drill is -2 (Well Stitched Skeletons against
+Ghouls). Against **other** factions' undrilled weeks a drilled week can
+still win on average: Well Stitched Skeletons against tier 2 (-28), Fire
+Pots against tier 3 (-8), Sharp Sticks against tier 2 (-6).
+
+With every Drill built the losses to guards are still no higher than
+without (all factions, good play, early / mid / late: easy 2 / 2 / 1 %,
+equal value 36 / 17 / 13 %; before this bead 2 / 2 / 0 and 33 / 16 / 12;
+undrilled 3 / 2 / 1 and 40 / 23 / 15). Same-tier weeks across factions,
+drilled means (13.5): Realm 0, Restless -2, Horde -4, Candy -2, Deepforge +8
+(before +9, +1, -4, -6, +2).
+
+### 14.3 Deepforge and Stoke
+
+Deepforge's whole-week result (13.5, -24) depends mostly on how the battle
+is played, not on its numbers: with the AI on both sides it is -24 (fast
+mode) and -14 (full mode), with the duel tool's cautious script on both
+sides +6, and without the Stoke trait -40. So no stat changed. The battle AI
+now holds ([AI.md](AI.md), "Deepforge"): early on, a stoking stack whose
+side out-shoots an enemy that has shooters Defends instead of walking up.
+
+| Measure (duel tool, no Drills)                      | Before        | Now            |
+| --------------------------------------------------- | ------------- | -------------- |
+| Week of six, Deepforge's mean (fast mode)           | -24           | -17            |
+| Against Realm / Restless / Horde / Candy            | -41/-38/-7/-8 | -24/-39/-10/+5 |
+| Week of six, Realm / Restless / Horde / Candy means | -2/+11/+14/+1 | -6/+11/+15/-2  |
+| Early easy guard, Deepforge, auto / good            | 2 / 2         | 3 / 3          |
+| Early easy guard, all factions                      | 3 / 2         | 3 / 3          |
+
+The other rows of 13.6 are unchanged and the targets of 4.5 are still met.
+The rule gains in fast mode only; full mode stays near -15. Most of what is
+left is the Restless fight, lost however it is played (-13 to -39), so
+faction balance in armies still needs its own pass. With every Drill built
+Deepforge's mean is -26 (before -24).

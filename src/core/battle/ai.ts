@@ -48,9 +48,10 @@
  *   worth the share `steam` of what it adds to its bearer's best Strike,
  *   plus, for a stack whose steamed blow pushes (Ram, `aiSteamPush`), the
  *   retaliation it spares, so natives Stoke while nothing is in reach and
- *   strike when it pays; spotters (`aiSpotPercent`) multiply their side's
- *   shots by position
- *   (the rates leave them out); a stack that shoots point-blank (Turret)
+ *   strike when it pays; early on a stoking stack whose side out-shoots the
+ *   enemy's shooters Defends instead of walking up (`holdsForSteam`, bead
+ *   bzc.195); spotters (`aiSpotPercent`) multiply their side's shots by
+ *   position (the rates leave them out); a stack that shoots point-blank (Turret)
  *   shoots with an enemy next to it and is not silenced by one.
  * - **Tuning.** The weights ({@link DEFAULT_AI_WEIGHTS}) were set with the
  *   batch runner, tests/sim/battles.ts (`npm run sim:battles`).
@@ -244,6 +245,16 @@ export interface AiWeights {
    */
   readonly steam: number;
   /**
+   * Up to this round a stack that stokes on Defend does not walk toward
+   * the enemy while its side out-shoots it: it Defends (0: never).
+   */
+  readonly steamHoldRounds: number;
+  /**
+   * How much stronger the side's live shooters must be than the enemy's
+   * (fight value) for `steamHoldRounds`.
+   */
+  readonly steamHoldLead: number;
+  /**
    * Fraction of a stack's value that a full standing Defense bonus (Shield
    * Wall at +6) counts for, wherever the enemy is: the side marches as a
    * block (the threat map counts the Defense itself). Kept small: at 0.035
@@ -278,6 +289,8 @@ export const DEFAULT_AI_WEIGHTS: AiWeights = {
   fuelValue: 60,
   scrollFraction: 0.3,
   steam: 0.6,
+  steamHoldRounds: 6,
+  steamHoldLead: 1.2,
   wall: 0.02,
 };
 
@@ -526,6 +539,49 @@ function meleeStandoff(state: BattleState, w: AiWeights): boolean {
     state.round > w.standoffRounds &&
     !state.stacks.some((s) => isAlive(s) && liveShooter(s))
   );
+}
+
+/** Fight value of a side's stacks that can still shoot. */
+function shootingValue(state: BattleState, side: BattleSide): number {
+  return state.stacks.reduce(
+    (t, s) =>
+      s.side === side && isAlive(s) && liveShooter(s)
+        ? t + s.count * creatureFightValue(s.creature)
+        : t,
+    0,
+  );
+}
+
+/**
+ * Whether a stoking stack should hold instead of taking `move`
+ * (docs/design/AI.md "Deepforge"): the move walks toward the enemy early
+ * in the battle although the side out-shoots it, so the enemy has to come.
+ * The one-turn search cannot see that waiting builds Steam for that blow.
+ */
+function holdsForSteam(
+  state: BattleState,
+  self: BattleStack,
+  move: BattleAction,
+  w: AiWeights,
+): boolean {
+  if (move.type !== "move" || move.swapWith !== undefined) return false;
+  if (state.round > w.steamHoldRounds) return false;
+  if (!self.creature.abilities.some((a) => ability(a).onDefend !== undefined))
+    return false;
+  const enemy = enemySide(self.side);
+  const theirs = shootingValue(state, enemy);
+  if (
+    theirs <= 0 ||
+    shootingValue(state, self.side) <= w.steamHoldLead * theirs
+  )
+    return false;
+  const nearest = (from: Hex): number =>
+    Math.min(
+      ...state.stacks
+        .filter((s) => s.side === enemy && isAlive(s))
+        .map((s) => hexDistance(s.hex, from)),
+    );
+  return nearest(move.to) < nearest(self.hex);
 }
 
 /**
@@ -2133,16 +2189,21 @@ export function chooseAiAction(
     options.memo ?? null,
   );
   const lim = ctx.limits;
-  const stackBest = bestOf(scoreStackOptions(ctx, state));
+  const scored = scoreStackOptions(ctx, state);
+  const stackBest = bestOf(scored);
   if (!stackBest) throw new Error("no action: the battle is over");
+  // What the stack does when no hero act is chosen.
+  const stackAction =
+    (holdsForSteam(state, self, stackBest.action, ctx.w)
+      ? scored.find((o) => o.action.type === "defend")?.action
+      : undefined) ?? stackBest.action;
   if (options.heroActs === false || !state.sides[self.side].hero)
-    return stackBest.action;
+    return stackAction;
   const last = lastTurnOfRound(state, self);
   const memo = options.memo;
   if (lim.heroActsOnce && memo !== undefined) {
     // Fast mode: a side's first decision of the round and its last.
-    if (memo.heroRound[self.side] === state.round && !last)
-      return stackBest.action;
+    if (memo.heroRound[self.side] === state.round && !last) return stackAction;
     memo.heroRound[self.side] = state.round;
   }
 
@@ -2179,7 +2240,7 @@ export function chooseAiAction(
     if (margin > 0 && (pick === null || margin > pick.margin))
       pick = { action: o.action, margin };
   }
-  return pick ? pick.action : stackBest.action;
+  return pick ? pick.action : stackAction;
 }
 
 /**

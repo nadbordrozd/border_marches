@@ -229,11 +229,11 @@ stray Rigger, Winder and Tin Titan.
 A Drill is bought once per player and then applies to all of that player's
 stacks of the creature (ECONOMY 6.3).
 
-| Drill building  | Unit         | Ability             | Exact rule                                                                                                             |
-| --------------- | ------------ | ------------------- | ---------------------------------------------------------------------------------------------------------------------- |
-| Scrap Heap      | Tinker       | **Full Toolbox**    | Patch Up heals 8 x the Tinkers' count instead of 4.                                                                    |
-| Rivet Forge     | Rivet Gunner | **Red-Hot Rivets**  | The Rivet Gunners' shots are x 125% against a stack that bears Burning or stands in fire.                              |
-| Powder Magazine | Mortar       | **Armour Piercing** | The Mortars' Strikes, splash included, ignore half of the target's Defense (rounded down, before Defend). Replies too. |
+| Drill building  | Unit         | Ability             | Exact rule                                                                                                            |
+| --------------- | ------------ | ------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| Scrap Heap      | Tinker       | **Full Toolbox**    | Patch Up heals 8 x the Tinkers' count instead of 4.                                                                   |
+| Rivet Forge     | Rivet Gunner | **Red-Hot Rivets**  | The Rivet Gunners' shots are x 125% against a stack that bears Burning or stands in fire.                             |
+| Powder Magazine | Mortar       | **Armour Piercing** | The Mortars' Strikes, splash included, ignore 40% of the target's Defense (rounded down, before Defend). Replies too. |
 
 Cut by CREATURES_V3: Salvage, Lob and Incendiary Shells.
 

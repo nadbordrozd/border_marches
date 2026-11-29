@@ -488,13 +488,13 @@ describe("Shellburst, Armour Piercing and Full Toolbox", () => {
     expect(steamOf(state, "a0")).toBe(null);
   });
 
-  it("Armour Piercing ignores half of the Defense, on the splash too", () => {
+  it("Armour Piercing ignores 40% of the Defense, on the splash too", () => {
     const plain = play(until(field(), "a0"), shoot).events;
     const sharp = play(until(field(["armour-piercing"]), "a0"), shoot).events;
     const defense = (events: typeof plain): number[] =>
       events.flatMap((e) => (e.type === "damage" ? [e.breakdown.defense] : []));
     expect(defense(sharp)).toEqual(
-      defense(plain).map((d) => d - Math.floor(d / 2)),
+      defense(plain).map((d) => d - Math.floor((d * 40) / 100)),
     );
   });
 

@@ -118,8 +118,8 @@ stacks of the creature (ECONOMY 6.3).
 | Drill building | Unit     | Ability           | Exact rule                                                                                                      |
 | -------------- | -------- | ----------------- | --------------------------------------------------------------------------------------------------------------- |
 | Bone Yard      | Skeleton | **Well Stitched** | Rise Again returns half the health the Skeletons started with, rounded up. It does not add to the Family Crypt. |
-| Rot Cellar     | Ghoul    | **Grave Rot**     | A stack struck by the Ghouls in melee (attack or retaliation) gains Venomed, size 3, clock 2 (the MVP Venom).   |
-| Drawing Room   | Vampire  | **Charm**         | Stacks the Vampires attack do not retaliate.                                                                    |
+| Rot Cellar     | Ghoul    | **Grave Rot**     | A stack without shots struck by the Ghouls in melee (attack or retaliation) gains Venomed, size 3, clock 2.     |
+| Drawing Room   | Vampire  | **Charm**         | Retaliations against the Vampires deal x 50% damage.                                                            |
 
 A save made before bead bzc.188 that already holds the Bone Yard or the
 Drawing Room keeps the old Spare Parts or Mesmerise flag.

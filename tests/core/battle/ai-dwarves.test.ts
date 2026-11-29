@@ -179,6 +179,56 @@ describe("Stoke and Steam", () => {
   });
 });
 
+describe("holding for Steam (bead bzc.195)", () => {
+  /** Full Steam and nothing in reach: only walking up is left to gain. */
+  const field = (gunners: number, archers: number): BattleState =>
+    steam(
+      until(
+        battle(
+          {
+            ...STOKE,
+            stacks: [
+              unit("steam-tank", 3, at(1, 5), native),
+              unit("rivet-gunner", gunners, at(0, 0), native),
+            ],
+          },
+          {
+            stacks: [
+              unit("orc-brute", 20, at(13, 5)),
+              unit("longbowman", archers, at(14, 9)),
+            ],
+          },
+        ),
+        "a0",
+      ),
+      "a0",
+      3,
+    );
+  const choice = (s: BattleState, mode: "full" | "fast", rounds?: number) =>
+    chooseAiAction(s, {
+      mode,
+      ...(rounds === undefined ? {} : { weights: { steamHoldRounds: rounds } }),
+    }).type;
+
+  it("Defends instead of walking up while its side out-shoots", () => {
+    for (const mode of MODES) {
+      const s = field(30, 3);
+      expect(choice(s, mode, 0)).toBe("move");
+      expect(choice(s, mode)).toBe("defend");
+    }
+  });
+
+  it("walks up late, when out-shot and when the enemy has no shooter", () => {
+    for (const mode of MODES) {
+      expect(choice({ ...field(30, 3), round: 7 }, mode)).toBe("move");
+      expect(choice(field(3, 30), mode)).toBe("move");
+      const s = field(30, 3);
+      const dry = patchStack(s, "d1", { shotsLeft: 0 });
+      expect(choice(dry, mode)).toBe("move");
+    }
+  });
+});
+
 describe("Ram (doc 6.1)", () => {
   const C = at(5, 5);
   const tanks = (): BattleState =>

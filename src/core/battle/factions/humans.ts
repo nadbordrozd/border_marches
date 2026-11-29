@@ -35,6 +35,10 @@ const WALL_PER_STACK = 3;
 const WALL_MAX = 6;
 const WALL_MAX_CHAPEL = 9;
 
+// Drills (CREATURES_V3 14: a drilled week never beats the tier above).
+export const DOUBLE_SHOT_PERCENT = 125;
+export const FOLLOW_THROUGH_HEXES = 5;
+
 export function registerHumans(): void {
   // --- Conditions --------------------------------------------------------
   registerConditionKind({
@@ -240,8 +244,15 @@ export function registerHumans(): void {
   registerAbility({
     id: "double-shot",
     name: "Double Shot",
-    description: "Shoots twice.",
-    strikesTwice: "shot",
+    description: "A second arrow: shots deal 25% more damage.",
+    damageMultiplier(ctx, owner) {
+      if (owner.id !== ctx.attacker.id || ctx.kind !== "shot") return null;
+      return {
+        source: "double-shot",
+        label: "Double Shot",
+        percent: DOUBLE_SHOT_PERCENT,
+      };
+    },
   });
 
   registerAbility({
@@ -299,10 +310,10 @@ export function registerHumans(): void {
     id: "follow-through",
     name: "Follow Through",
     description:
-      "After a melee attack at the end of a walk of 4 or more hexes, the Knights push the target 1 hex directly away. No longer next to them, it does not retaliate.",
+      "After a melee attack at the end of a walk of 5 or more hexes, the Knights push the target 1 hex directly away. No longer next to them, it does not retaliate.",
     onStrike(ctx, owner) {
       if (owner.id !== ctx.attacker.id || ctx.kind !== "melee") return null;
-      if (ctx.hexesMoved < 4) return null;
+      if (ctx.hexesMoved < FOLLOW_THROUGH_HEXES) return null;
       const target = ctx.defender.id;
       return (fx) => {
         if (!fx.isAlive(target) || !fx.isAlive(owner.id)) return;

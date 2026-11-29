@@ -138,7 +138,7 @@ stacks of the creature (ECONOMY 6.3).
 | Drill building | Unit         | Ability          | Exact rule                                                                                                                   |
 | -------------- | ------------ | ---------------- | ---------------------------------------------------------------------------------------------------------------------------- |
 | Mosh Pit       | Goblin       | **Sharp Sticks** | The Goblins' Strikes ignore half of the target's Defense (rounded down, before Defend). Applies to retaliations too.         |
-| Pitch Vats     | Bomb Chucker | **Fire Pots**    | The stack hit directly by a shot gains Burning with size 2 x the Bomb Chuckers' count and clock 3. The splash does not burn. |
+| Pitch Vats     | Bomb Chucker | **Fire Pots**    | The stack hit directly by a shot gains Burning with size 1 x the Bomb Chuckers' count and clock 2. The splash does not burn. |
 | Racing Track   | Wolf Rider   | **Hit and Run**  | After the Wolf Riders' melee attack and its retaliation, they may walk up to 3 hexes.                                        |
 
 ## 6. Combos
@@ -169,7 +169,7 @@ together, with 12 Goblins beside two of them.
 
 | Step                                 | Result                                                         |
 | ------------------------------------ | -------------------------------------------------------------- |
-| Direct shot (Gang Up +3)             | 58: 2 kills, and Burning 30                                    |
+| Direct shot (Gang Up +3)             | 58: 2 kills, and Burning 15                                    |
 | Splash on the two neighbours, at 50% | 29 on the one the Goblins also touch (1 kill), 25 on the other |
 | The Goblins                          | Untouched: splash never hits a friend                          |
 

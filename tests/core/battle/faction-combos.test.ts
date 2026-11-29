@@ -120,7 +120,7 @@ describe("The Realm, 6.2: lance and longbow (the three Drills)", () => {
     );
   }
 
-  it("charges and pushes, shoots twice, then answers the raid three ways", () => {
+  it("charges and pushes, shoots harder, then answers the raid three ways", () => {
     const charge = play(until(lance(), "a0"), {
       type: "attack",
       stackId: "a0",
@@ -135,12 +135,9 @@ describe("The Realm, 6.2: lance and longbow (the three Drills)", () => {
       stackId: "a1",
       targetId: "d0",
     });
-    expect(strikes(volley.events)).toEqual([
-      ["a1", "d0", "shot", 89, 3],
-      ["a1", "d0", "shot", 89, 4],
-    ]);
-    expect(countTop(volley.state, "d0")).toEqual([8, 24]);
-    expect(getStack(volley.state, "a1").shotsLeft).toBe(10);
+    expect(strikes(volley.events)).toEqual([["a1", "d0", "shot", 111, 4]]);
+    expect(countTop(volley.state, "d0")).toEqual([11, 7]);
+    expect(getStack(volley.state, "a1").shotsLeft).toBe(11);
     // The other Brutes go for the Squires, between Longbowmen and
     // Men-at-Arms.
     const raid = play(until(volley.state, "d1"), {
@@ -152,11 +149,11 @@ describe("The Realm, 6.2: lance and longbow (the three Drills)", () => {
     expect(strikes(raid.events)).toEqual([
       ["d1", "a3", "melee", 42, 4],
       ["a3", "d1", "retaliation", 52, 1],
-      ["a1", "d1", "shot", 44, 2],
+      ["a1", "d1", "shot", 55, 2],
       ["a2", "d1", "retaliation", 60, 2],
     ]);
-    expect(countTop(raid.state, "d1")).toEqual([5, 12]);
-    expect(getStack(raid.state, "a1").shotsLeft).toBe(9);
+    expect(countTop(raid.state, "d1")).toEqual([5, 1]);
+    expect(getStack(raid.state, "a1").shotsLeft).toBe(10);
   });
 });
 

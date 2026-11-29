@@ -856,6 +856,33 @@ describe("Sitting Ducks, Sugar Rush and the Drills", () => {
     expect(kinds(s, "a2")).toEqual([]);
   });
 
+  it("Cool Mint chills every other volley, the first included", () => {
+    const s = battle(
+      {
+        stacks: [
+          unit("peppermint-archer", 6, at(0, 5), { extra: ["cool-mint"] }),
+        ],
+      },
+      { stacks: [unit("orc-brute", 40, at(14, 5))] },
+    );
+    let cur = s;
+    const chilled: boolean[] = [];
+    for (let volley = 1; volley <= 3; volley++) {
+      const shot = play(until(cur, "a0"), {
+        type: "shoot",
+        stackId: "a0",
+        targetId: "d0",
+      });
+      chilled.push(
+        shot.events.some(
+          (e) => e.type === "condition" && e.condition.kind === "slowed",
+        ),
+      );
+      cur = shot.state;
+    }
+    expect(chilled).toEqual([true, false, true]);
+  });
+
   it("Cool Mint: a stack the Archers shoot becomes Slowed 1 for 2 rounds", () => {
     const s = battle(
       {

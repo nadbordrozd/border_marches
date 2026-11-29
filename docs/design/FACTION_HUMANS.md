@@ -121,9 +121,9 @@ stacks of the creature (ECONOMY 6.3).
 
 | Drill building | Unit        | Ability            | Exact rule                                                                                                                                                                                                                |
 | -------------- | ----------- | ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Butts          | Longbowman  | **Double Shot**    | The Longbowmen's shot is made twice, using two shots (CREATURES_V3 3.8, strikes twice). Covering Fire still answers with one.                                                                                             |
+| Butts          | Longbowman  | **Double Shot**    | The Longbowmen's shots, Covering Fire's included, are x 125% (CREATURES_V3 14).                                                                                                                                           |
 | Guardroom      | Man-at-Arms | **Bodyguard**      | Reaction: when an enemy stack adjacent to the Men-at-Arms makes a melee attack on another friendly stack adjacent to them, the Men-at-Arms, if they have a retaliation left, spend it on a retaliation Strike against it. |
-| Tiltyard       | Knight      | **Follow Through** | On strike: after a melee attack that followed a walk of 4 or more hexes, the target is pushed 1 hex directly away from the Knights. A stack no longer adjacent to its attacker does not retaliate.                        |
+| Tiltyard       | Knight      | **Follow Through** | On strike: after a melee attack that followed a walk of 5 or more hexes, the target is pushed 1 hex directly away from the Knights. A stack no longer adjacent to its attacker does not retaliate.                        |
 
 A save made before bead bzc.188 that already holds the Butts keeps the old
 Pin Down flag.
@@ -162,10 +162,10 @@ flank.
 | ------------------------------------------------ | ------------------------------------------- |
 | Knights charge 5 hexes                           | 162: 5 kills                                |
 | Follow Through pushes the Brutes 1 hex           | No retaliation                              |
-| Double Shot                                      | 89 and 89: **Brutes 8, top 24**             |
+| Double Shot                                      | 111: **Brutes 11, top 7**                   |
 | The flank Brutes attack the Squires (+6 Defense) | 42: 4 Squires; the Squires retaliate for 52 |
-| Covering Fire                                    | 44 more, using the third shot               |
-| Bodyguard (one of the Guard's two retaliations)  | 60 more: **flank Brutes 5, top 12**         |
+| Covering Fire                                    | 55 more, using the second shot              |
+| Bodyguard (one of the Guard's two retaliations)  | 60 more: **flank Brutes 5, top 1**          |
 
 ### 6.3 Cross-faction: the vampire who swore an oath (guest Vampires)
 
