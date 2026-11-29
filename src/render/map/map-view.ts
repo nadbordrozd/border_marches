@@ -58,6 +58,8 @@ import {
   bubbleLevel,
   bubblePixels,
   cellBubbleSlots,
+  cellLavaBubbleSlots,
+  lavaRing,
   cellGlintSlots,
   cellPhase,
   cellSparkleSlots,
@@ -83,6 +85,7 @@ import {
 import type { CurrentCell } from "./current-art";
 import { FLOW, flowLit, flowSlots } from "./stream";
 import type { FlowSlot } from "./stream";
+import { LAVA_FLOW, LAVA_GROUP, lavaDepth } from "./lava";
 import { hashUnit } from "./hash";
 import { doodadArt } from "./doodad-art";
 import { doodadSpecs } from "./doodads";
@@ -345,6 +348,9 @@ interface ChunkAnim {
   readonly bubbles: readonly SparkleSlot[];
   /** Moving light on bare stream water (bead bzc.182). */
   readonly flows: readonly FlowSlot[];
+  /** The lava streams' light and the lava lakes' bubbles (bzc.183). */
+  readonly lavaFlows: readonly FlowSlot[];
+  readonly lavaBubbles: readonly SparkleSlot[];
 }
 
 const NO_ANIM: ChunkAnim = {
@@ -353,6 +359,8 @@ const NO_ANIM: ChunkAnim = {
   sparkles: [],
   bubbles: [],
   flows: [],
+  lavaFlows: [],
+  lavaBubbles: [],
 };
 
 interface GroundChunk extends Chunk {
@@ -1062,6 +1070,7 @@ export function createMapView(
       for (let x = xa; x <= xb; x += 1) {
         const cell = map.cells[y * map.width + x];
         const t = cell?.terrain;
+        // Lava (bead bzc.183) lies on volcanic ground only.
         if (t === "water" || t === "volcanic" || cell?.stream === true)
           return true;
       }
@@ -1146,7 +1155,30 @@ export function createMapView(
           )
             bubbles.push(slot);
       }
-    const groups = MOTION.magma.groups;
+    // Bubbles in the lava lakes (bead bzc.183), on open melt only.
+    const lavaBubbles: SparkleSlot[] = [];
+    if (lay.lava !== null)
+      for (let cy = Math.floor(y0 / CELL); cy <= cy1; cy += 1)
+        for (let cx = Math.floor(x0 / CELL); cx <= cx1; cx += 1) {
+          if (map.cells[cy * map.width + cx]?.obstacle !== "lava") continue;
+          for (const slot of cellLavaBubbleSlots(cx, cy))
+            if (
+              lavaRing(slot).every(
+                ([x, y, rw, rh]) =>
+                  x >= x0 &&
+                  y >= y0 &&
+                  x + rw <= x0 + w &&
+                  y + rh <= y0 + h &&
+                  bare(x, y),
+              ) &&
+              lavaDepth(lay.lava, slot.x, slot.y) > 10 &&
+              lavaDepth(lay.lava, slot.x, slot.y - 16) > 0
+            )
+              lavaBubbles.push(slot);
+        }
+    // The ground's cracks (groups 1..3) and the lava's (from LAVA_GROUP),
+    // which pulse together but glow more softly: they are bright already.
+    const groups = MOTION.magma.groups * 2;
     const hw = Math.ceil(w / 2);
     const hh = Math.ceil(h / 2);
     const sums: (Float32Array | null)[] = Array.from(
@@ -1166,7 +1198,7 @@ export function createMapView(
         const i = (y >> 1) * hw + (x >> 1);
         sum[i] = (sum[i] ?? 0) + 1;
       }
-    const magma = sums.map((sum) => {
+    const magma = sums.map((sum, g) => {
       if (sum === null) return null;
       // A soft halo: a 3 x 3 box blur of the half-size hot counts.
       const surface = createSurface(hw, hh);
@@ -1187,23 +1219,37 @@ export function createMapView(
           image.data[o] = MAGMA_GLOW[0];
           image.data[o + 1] = MAGMA_GLOW[1];
           image.data[o + 2] = MAGMA_GLOW[2];
-          image.data[o + 3] = Math.min(150, Math.round(s * 9));
+          image.data[o + 3] =
+            g >= LAVA_GROUP - 1
+              ? Math.min(62, Math.round(s * 3))
+              : Math.min(150, Math.round(s * 9));
         }
       ctx.putImageData(image, 0, 0);
       return surface;
     });
     // Light running down the streams (bead bzc.182), only where nothing
-    // is drawn over the water.
-    const flows = flowSlots(lay.streamLines).filter(
-      (s) =>
-        s.x >= x0 &&
-        s.y >= y0 &&
-        s.x + 1 < x0 + w &&
-        s.y + 1 < y0 + h &&
-        bare(s.x, s.y) &&
-        bare(s.x + 1, s.y + 1),
-    );
-    return { glints, magma, sparkles, bubbles, flows };
+    // is drawn over the water; the lava streams' likewise.
+    const shown = (lines: Parameters<typeof flowSlots>[0]): FlowSlot[] =>
+      flowSlots(lines).filter(
+        (s) =>
+          s.x >= x0 &&
+          s.y >= y0 &&
+          s.x + 1 < x0 + w &&
+          s.y + 1 < y0 + h &&
+          bare(s.x, s.y) &&
+          bare(s.x + 1, s.y + 1),
+      );
+    const flows = shown(lay.streamLines);
+    const lavaFlows = shown(lay.lavaLines);
+    return {
+      glints,
+      magma,
+      sparkles,
+      bubbles,
+      flows,
+      lavaFlows,
+      lavaBubbles,
+    };
   };
 
   const buildChunk = (cx: number, cy: number): GroundChunk => {
@@ -1663,6 +1709,16 @@ export function createMapView(
       }
     ctx.fillStyle = FLOW.colour;
     ctx.fill(flowing);
+    // Hot streaks creeping down the lava streams (bead bzc.183).
+    const creeping = new Path2D();
+    for (const { anim } of anims)
+      for (const s of anim.lavaFlows) {
+        if (s.x > vx1 || s.x + 2 < vx0 || s.y > vy1 || s.y + 2 < vy0) continue;
+        any = true;
+        if (flowLit(s, t, LAVA_FLOW.speed)) creeping.rect(s.x, s.y, 2, 2);
+      }
+    ctx.fillStyle = LAVA_FLOW.colour;
+    ctx.fill(creeping);
     // Sugar sparkles on the frosting: a pixel, then a small cross.
     const sugarDim = new Path2D();
     const sugarBright = new Path2D();
@@ -1699,6 +1755,23 @@ export function createMapView(
     ctx.fill(bogDim);
     ctx.fillStyle = MOTION.bubble.bright;
     ctx.fill(bogRing);
+    // Lava bubbles (bead bzc.183): a white-hot swelling, then its ring.
+    // Still (time 0) nothing shows, as in the bog.
+    const swell = new Path2D();
+    const burst = new Path2D();
+    if (t > 0)
+      for (const { anim } of anims)
+        for (const s of anim.lavaBubbles) {
+          if (s.x > vx1 || s.x < vx0 || s.y > vy1 || s.y < vy0) continue;
+          any = true;
+          const level = bubbleLevel(s, t);
+          if (level === 1) swell.rect(s.x - 1, s.y - 1, 3, 3);
+          else if (level === 2) for (const r of lavaRing(s)) burst.rect(...r);
+        }
+    ctx.fillStyle = MOTION.lavaBubble.dim;
+    ctx.fill(swell);
+    ctx.fillStyle = MOTION.lavaBubble.bright;
+    ctx.fill(burst);
     // The magma glow, added over the cracks, its groups out of step.
     const glowing = anims.filter(({ anim }) => anim.magma.some((m) => m));
     if (glowing.length > 0) {

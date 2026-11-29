@@ -60,6 +60,20 @@
       "seed": 125502,
       "subject": "Subject: one long blocking volcanic prop across the image from left to right, each image a different one of these: a huge fallen tree trunk burnt black #2e2628 with orange ember cracks #f07a2a and broken branch stubs; the blackened ribcage and horned skull of a giant beast #4a3c3a lying on its side; a row of hexagonal basalt columns #3a3036 of different heights; a low ridge of black obsidian #2a2240 in chunky pieces. Nearly the full image wide and two thirds of it tall.",
       "negative": "ground patch, person, face, flag, water, smoke cloud, flames"
+    },
+    {
+      "id": "fire-pool-a",
+      "concept": "LAKE OF FIRE (prop 2x1, impassable)",
+      "fragments": [
+        "style",
+        "light-south-west",
+        "class-prop"
+      ],
+      "width": 128,
+      "height": 64,
+      "seed": 183501,
+      "subject": "Subject: one lake of fire, wide and low, filling the image from left to right: a broad pool of glowing molten lava, orange #f86a10 with bright yellow #ffd040 swirls and dark crust plates, held inside a low broken rim of jagged black-brown rocks #3a2428, with several tongues of orange and yellow flame licking up from the surface. Each image a different shape of it.",
+      "negative": "ground patch, person, face, flag, water, blue, smoke cloud, campfire logs, bowl, cauldron, pot"
     }
   ],
   "outputs": [
@@ -540,6 +554,36 @@
           "y": 4,
           "width": 128,
           "height": 55
+        }
+      ]
+    },
+    {
+      "path": "public/assets/terrain/decorations/lake-of-fire-1.png",
+      "from": "fire-pool-a#0",
+      "width": 95,
+      "height": 59,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 16,
+          "y": 1,
+          "width": 95,
+          "height": 59
+        }
+      ]
+    },
+    {
+      "path": "public/assets/terrain/decorations/lake-of-fire-2.png",
+      "from": "fire-pool-a#1",
+      "width": 94,
+      "height": 44,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 17,
+          "y": 9,
+          "width": 94,
+          "height": 44
         }
       ]
     }

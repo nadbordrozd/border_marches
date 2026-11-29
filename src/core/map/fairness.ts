@@ -10,7 +10,7 @@
  */
 import { isNavalMap, isWithCurrent, seaMask } from "../game/naval.ts";
 import { CURRENT_STEP_COST, SEA_STEP_COST } from "../../data/naval.ts";
-import { STREAM_WADE_COST } from "../../data/movement.ts";
+import { STREAM_WADE_COST, LAVA_FORD_COST } from "../../data/movement.ts";
 import { getCreature } from "../../data/creatures.ts";
 import { guardStrength } from "../../data/guardPool.ts";
 import { DEFAULT_GEN_CONFIG } from "./gen/config.ts";
@@ -172,7 +172,11 @@ export function travelCosts(
           : a.road && b.road
             ? road
             : (cost[b.terrain] ?? 100) +
-              (b.stream === true && !b.road ? STREAM_WADE_COST : 0);
+              (b.stream === true && !b.road
+                ? b.molten === true
+                  ? LAVA_FORD_COST
+                  : STREAM_WADE_COST
+                : 0);
       const step = dx !== 0 && dy !== 0 ? Math.round(base * 1.414) : base;
       const j = ny * w + nx;
       if (d + step < (dist[j] ?? Infinity)) {

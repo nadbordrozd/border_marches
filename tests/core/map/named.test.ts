@@ -231,8 +231,9 @@ const SNAPSHOT: Record<
     // Bead bzc.110: buildings moved out of the ways. Bead bzc.125: the
     // lava fields' own decorations and props, and an Infernal Forge, a
     // Brimstone Pit and a Shrine of Embers added by the edits in place of
-    // two learning stones (the base is unchanged).
-    built: "e1ddd190",
+    // two learning stones (the base is unchanged). Bead bzc.183: lava lakes
+    // and streams on the volcanic ground (here and on the Folly).
+    built: "58759fdb",
     objects: 906,
     towns: [
       ["town-1", 62, 59, null],
@@ -249,8 +250,8 @@ const SNAPSHOT: Record<
   // (town-5, undead to humans), which its edits pin to humans.
   "cartographers-folly": {
     base: "c86a9445",
-    built: "fb30ea05",
-    objects: 831,
+    built: "e3a5e826",
+    objects: 833,
     towns: [
       ["town-1", 59, 8, null],
       ["town-2", 9, 54, null],

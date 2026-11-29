@@ -10,7 +10,7 @@ import { pickupInfo } from "../core/game/newGame.ts";
 import type { GameState } from "../core/game/types.ts";
 import { propAt } from "../core/map/types.ts";
 import { lakeShoreAt } from "../core/map/lakes.ts";
-import { STREAM_WADE_COST } from "../data/movement.ts";
+import { LAVA_FORD_COST, STREAM_WADE_COST } from "../data/movement.ts";
 import type { MapObject, Terrain } from "../core/map/types.ts";
 import { reefCells } from "../render/map/reefs.ts";
 import { decorationKind } from "../data/decorations.ts";
@@ -308,6 +308,8 @@ export function describeCell(
   // A naval map's sea reef (bead bzc.176): rocks in the water, not land.
   if (reefCells(map)[y * map.width + x] === 1) return "Reef\nBlocks the way.";
   if (cell.obstacle === "mountain") return "Mountains";
+  // A lava lake (bead bzc.183).
+  if (cell.obstacle === "lava") return "Lava lake\nMolten rock: no way across.";
   if (cell.obstacle === "forest")
     return `${TERRAIN_NAMES[cell.terrain]} forest`;
   // A current (bead bzc.173): which way it runs and what it saves.
@@ -323,6 +325,12 @@ export function describeCell(
     return bank === "snow"
       ? "Frozen lake\nThin ice and cold water: no way across."
       : "Lake\nNo way across.";
+  }
+  // A lava stream (bead bzc.183): what crossing it costs, or its bridge.
+  if (cell.molten === true) {
+    return cell.road
+      ? `Stone bridge (${TERRAIN_NAMES[cell.terrain]})\nThe road crosses the lava at no extra cost.`
+      : `Lava stream (${TERRAIN_NAMES[cell.terrain]})\nPick a way over the cooling crust, +${LAVA_FORD_COST} movement a step.`;
   }
   // A stream (bead bzc.182): what wading it costs, or its bridge.
   if (cell.stream === true) {

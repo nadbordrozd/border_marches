@@ -42,6 +42,9 @@
  * ground's own bank instead of the sea's sand and surf, ice and floes on
  * snow (core/map/lakes.ts); streams and their bridges (stream.ts) are
  * painted over the ground.
+ *
+ * Bead bzc.183: lava lakes and lava streams (lava.ts) are painted over the
+ * volcanic ground, and their bridges are of stone.
  */
 import { CELL_PX } from "../../assets/manifest";
 import { lakeShores } from "../../core/map/lakes";
@@ -62,6 +65,8 @@ import {
   roadSegments,
 } from "./road";
 import type { RoadSegment } from "./road";
+import { LAVA_REACH, paintLava, paintStoneBridge } from "./lava";
+import type { LavaPools } from "./lava";
 import {
   BANK,
   BRIDGE_COLOURS,
@@ -873,6 +878,13 @@ export interface GroundLayout {
   readonly streams: readonly (readonly StreamSegment[])[];
   /** The bridge on a cell, where a road crosses a stream. */
   readonly bridges: ReadonlyMap<number, Bridge>;
+  /** The lava lakes (bead bzc.183), or null on a map without one. */
+  readonly lava: LavaPools | null;
+  /** 1 on a cell on or beside a lava lake: its shore or light may show. */
+  readonly lavaNear: Uint8Array;
+  /** The lava streams' lines, and the pieces that may reach each cell. */
+  readonly lavaLines: readonly (readonly StreamPoint[])[];
+  readonly lavaStreams: readonly (readonly StreamSegment[])[];
   /** 0, or 1 + the GROUND_RANK of a lake's shore (on and round it). */
   readonly bank: Uint8Array;
   /** Distinct land ranks in each cell's 3 x 3 neighbourhood, ascending. */
@@ -976,24 +988,46 @@ export function buildGroundLayout(
         if (j >= 0) roads[j]?.push(seg);
       }
   }
+  /** The pieces of `lines` that may colour each cell, `reach` px out. */
+  const pieces = (
+    lines: readonly (readonly StreamPoint[])[],
+    reach: number,
+  ): StreamSegment[][] => {
+    const cells: StreamSegment[][] = Array.from({ length: n }, () => []);
+    for (const seg of streamSegments(lines)) {
+      const xa = Math.min(seg.ax, seg.ax + seg.cx) - reach;
+      const xb = Math.max(seg.ax, seg.ax + seg.cx) + reach;
+      const ya = Math.min(seg.ay, seg.ay + seg.cy) - reach;
+      const yb = Math.max(seg.ay, seg.ay + seg.cy) + reach;
+      for (let cy = Math.floor(ya / CELL); cy <= Math.floor(yb / CELL); cy += 1)
+        for (
+          let cx = Math.floor(xa / CELL);
+          cx <= Math.floor(xb / CELL);
+          cx += 1
+        ) {
+          const j = at(cx, cy);
+          if (j >= 0) cells[j]?.push(seg);
+        }
+    }
+    return cells;
+  };
   const lines = streamLines(map);
-  const streams: StreamSegment[][] = Array.from({ length: n }, () => []);
-  for (const seg of streamSegments(lines)) {
-    const reach = STREAM_REACH + 1;
-    const xa = Math.min(seg.ax, seg.ax + seg.cx) - reach;
-    const xb = Math.max(seg.ax, seg.ax + seg.cx) + reach;
-    const ya = Math.min(seg.ay, seg.ay + seg.cy) - reach;
-    const yb = Math.max(seg.ay, seg.ay + seg.cy) + reach;
-    for (let cy = Math.floor(ya / CELL); cy <= Math.floor(yb / CELL); cy += 1)
-      for (
-        let cx = Math.floor(xa / CELL);
-        cx <= Math.floor(xb / CELL);
-        cx += 1
-      ) {
-        const j = at(cx, cy);
-        if (j >= 0) streams[j]?.push(seg);
+  const streams = pieces(lines, STREAM_REACH + 1);
+  const lavaLines = streamLines(map, "lava");
+  const lavaStreams = pieces(lavaLines, LAVA_REACH + 1);
+  const mask = new Uint8Array(n);
+  const lavaNear = new Uint8Array(n);
+  let molten = false;
+  map.cells.forEach((cell, i) => {
+    if (cell.obstacle !== "lava") return;
+    mask[i] = 1;
+    molten = true;
+    for (let dy = -1; dy <= 1; dy += 1)
+      for (let dx = -1; dx <= 1; dx += 1) {
+        const j = at((i % width) + dx, Math.floor(i / width) + dy);
+        if (j >= 0) lavaNear[j] = 1;
       }
-  }
+  });
   const bridges = new Map<number, Bridge>();
   for (const b of streamBridges(map)) {
     const j = at(Math.floor(b.x / CELL), Math.floor(b.y / CELL));
@@ -1024,6 +1058,10 @@ export function buildGroundLayout(
     streamLines: lines,
     streams,
     bridges,
+    lava: molten ? { width, height, mask } : null,
+    lavaNear,
+    lavaLines,
+    lavaStreams,
     // A lake's shore by the ground round it (core/map/lakes.ts).
     bank: lakeShores(map).map((k) => {
       const terrain = TERRAINS[k - 1];
@@ -1167,6 +1205,8 @@ export function paintGround(
       const links = layout.roads[i] ?? [];
       const flowing = layout.streams[i] ?? [];
       const bridge = layout.bridges.get(i);
+      const pools = layout.lavaNear[i] === 1 ? layout.lava : null;
+      const burning = layout.lavaStreams[i] ?? [];
       const lake = layout.bank[i] ?? 0;
       const shoreOf =
         lake > 0 ? BANK[GROUND_RANK[lake - 1] ?? "grass"] : undefined;
@@ -1388,6 +1428,9 @@ export function paintGround(
               const alpha = canopyTint(layout.canopy, wx, wy);
               if (alpha > 0) blend(o, shade, alpha);
             }
+            // Lava lies over the volcanic ground and outshines the woods.
+            if (pools !== null || burning.length > 0)
+              paintLava(pools, burning, out, o, wx, wy, hot);
           }
           if (links.length > 0) {
             const r = roadPixelAt(links, wx, wy);
@@ -1396,7 +1439,9 @@ export function paintGround(
               if (hot !== undefined) hot[o >> 2] = 0;
             }
           }
-          if (bridge !== undefined) {
+          if (bridge?.stone === true)
+            paintStoneBridge(bridge, out, o, wx, wy, hot);
+          else if (bridge !== undefined) {
             const b = bridgeAt(bridge, wx, wy);
             if (b === "shadow") tint(o, [0.6, 0.62, 0.66]);
             else if (b !== "none") put(o, BRIDGE_COLOURS[b]);

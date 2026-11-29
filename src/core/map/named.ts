@@ -39,7 +39,7 @@ import { openGround } from "./chokepoints.ts";
 import { DAY_MP, startTownsOf, travelCosts } from "./fairness.ts";
 import { fortifyObjects, strengthenGarrisons } from "./gen/fortify.ts";
 import { furnishMap } from "./gen/litter.ts";
-import { addWaters } from "./gen/waters.ts";
+import { addLava, addWaters } from "./gen/waters.ts";
 import { settleGround } from "./gen/settle.ts";
 import {
   DEFAULT_GEN_CONFIG,
@@ -866,6 +866,8 @@ export function buildNamedMap(defOrId: NamedMapDef | string): GameMap {
   strengthenGarrisons(map.objects);
   // Bead bzc.182: and streams, as on a random map.
   addWaters(map, cfg.waters, { keep: clear, streams: true });
+  // Bead bzc.183: and lava on the volcanic ground.
+  addLava(map, cfg.waters, clear);
   furnishMap(map, cfg, clear, freeBelow);
   // Bead bzc.184: every guard an edit did not draw by creature is stated as
   // a tier and a count; a new game rolls its creature (newGame).

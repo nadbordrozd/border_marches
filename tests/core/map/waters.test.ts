@@ -161,7 +161,8 @@ describe("inland lakes and streams", { timeout: HEAVY_TIMEOUT }, () => {
   it("runs each stream from a spring to water, the edge or another stream", () => {
     for (const [size, seed] of CASES) {
       const { on } = maps(size, seed);
-      const streams = on.streams ?? [];
+      // Lava streams (bead bzc.183) have their own test (lava.test.ts).
+      const streams = (on.streams ?? []).filter((s) => s.liquid !== "lava");
       for (const [k, stream] of streams.entries()) {
         const label = `${size}${seed} stream ${k}`;
         expect(stream.cells.length, label).toBeGreaterThanOrEqual(
@@ -270,7 +271,9 @@ describe("wading a stream", () => {
     // Water at the middle of a stream cell, none a cell away.
     expect(streamDistance(segments, 200, 120)).toBeLessThan(8);
     expect(streamDistance(segments, 40, 40)).toBeGreaterThan(40);
-    expect(streamBridges(map)).toEqual([{ x: 200, y: 200, ux: 1, uy: 0 }]);
+    expect(streamBridges(map)).toEqual([
+      { stone: false, x: 200, y: 200, ux: 1, uy: 0 },
+    ]);
     expect(flowSlots(lines).length).toBeGreaterThan(10);
     // An older map without streams draws none.
     expect(streamLines(createMap(3, 3, 1))).toEqual([]);

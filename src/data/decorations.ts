@@ -176,6 +176,9 @@ const ROWS: readonly (readonly [string, string, string, "p" | "x", number, numbe
   ["scorched-skeleton", "Scorched Skeleton", "v", "x", 2, 1, "The scorched bones of a great horned beast."],
   ["basalt-wall", "Basalt Wall", "v", "x", 2, 1, "A row of basalt columns the lava left standing."],
   ["obsidian-ridge", "Obsidian Ridge", "v", "x", 2, 1, "A low ridge of black glass broken into chunks."],
+  // A lake of fire as one piece (bead bzc.183), beside the lava lakes the
+  // generator pours.
+  ["lake-of-fire", "Lake of Fire", "v", "x", 2, 2, "A ring of rock holding a pool that has been on fire since anyone can remember."],
   // The swamp (bead bzc.126, set swamp-decorations): swamp only, so every
   // other ground draws what it drew; the dragonfly, swamp reeds,
   // toadstools, hollow stump and fallen log stand on it too.

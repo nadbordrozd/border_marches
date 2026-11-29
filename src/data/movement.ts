@@ -53,6 +53,13 @@ export const ROAD_CORNER_DIAGONAL_COST = 2 * ROAD_MOVE_COST + 1;
  */
 export const STREAM_WADE_COST = 50;
 
+/**
+ * Fording a lava stream (bead bzc.183): as {@link STREAM_WADE_COST}, but a
+ * whole step's worth (picking a way over the cooling crust). A road crosses
+ * by a stone bridge and costs nothing extra.
+ */
+export const LAVA_FORD_COST = 100;
+
 /** Straight step onto the hero's native terrain. */
 export const NATIVE_MOVE_COST = 100;
 

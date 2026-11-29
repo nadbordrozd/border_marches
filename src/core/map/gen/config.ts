@@ -1200,6 +1200,20 @@ export const DEFAULT_GEN_CONFIG: GenConfig = {
     ],
     lakeWeights: [0.35, 0.4, 0.25],
     streamCells: [8, 48],
+    // Lava (bead bzc.183), per volcanic cells: an area of 300 gets two or
+    // three pools and two streams.
+    lava: {
+      minRegion: 60,
+      cellsPerLake: 120,
+      cellsPerStream: 170,
+      lakeCells: [
+        [6, 10],
+        [11, 18],
+        [19, 30],
+      ],
+      lakeWeights: [0.4, 0.4, 0.2],
+      streamCells: [5, 26],
+    },
   },
 
   guards: {

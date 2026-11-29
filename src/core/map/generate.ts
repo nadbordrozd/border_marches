@@ -82,7 +82,7 @@ import { placeCandy } from "./gen/candy.ts";
 import { placeSwamp } from "./gen/swamp.ts";
 import { furnishMap } from "./gen/litter.ts";
 import { settleGround } from "./gen/settle.ts";
-import { addWaters } from "./gen/waters.ts";
+import { addLava, addWaters } from "./gen/waters.ts";
 import type { WatersReport } from "./gen/waters.ts";
 import { placeObjects, placeTowns } from "./gen/objects.ts";
 import { withLootWithout } from "./gen/contents.ts";
@@ -189,6 +189,8 @@ export interface GenerateInfo {
   sea?: SeaReport;
   /** Lakes and streams poured last (bead bzc.182). */
   waters: WatersReport;
+  /** Lava lakes and streams (bead bzc.183). */
+  lava: WatersReport;
 }
 
 /** Row-major cells of every pass and gap corridor (kept clear of props). */
@@ -369,6 +371,9 @@ function generateResolved(
     }).streams,
   };
   if (waters.lakes.length > 0 || waters.streams.length > 0) lap("waters");
+  // Lava lakes and streams on the settled volcanic ground (bzc.183).
+  const lava = addLava(map, cfg.waters, corridorCells(st));
+  if (lava.lakes.length > 0 || lava.streams.length > 0) lap("lava");
   // Bottleneck guards, dead-end clusters, loose things and no empty
   // patches (bzc.181).
   furnishMap(
@@ -407,6 +412,7 @@ function generateResolved(
       clearings: report.clearings,
       fields,
       waters,
+      lava,
       homeGuards: [...report.homeGuards, ...(sea?.homeGuards ?? [])],
       ...(sea !== undefined ? { sea } : {}),
     },

@@ -160,6 +160,10 @@ const LOOKS: Readonly<Record<string, readonly (readonly [number, number])[]>> = 
   "scorched-skeleton": [[124, 53]],
   "basalt-wall": [[128, 62]],
   "obsidian-ridge": [[128, 55]],
+  "lake-of-fire": [
+    [95, 59],
+    [94, 44],
+  ],
   // The swamp (bead bzc.126, set swamp-decorations).
   "lily-pads": [[28, 21], [28, 25]],
   "cattails": [[20, 28], [22, 28]],

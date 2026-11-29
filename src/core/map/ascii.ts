@@ -110,6 +110,9 @@ export function mapToAscii(map: GameMap, options: AsciiOptions = {}): string {
         } else if (c.obstacle === "forest") {
           ch = "T";
           fill = "T";
+        } else if (c.obstacle === "lava") {
+          ch = "%";
+          fill = "%";
         } else if (c.prop === true) {
           ch = "P";
           fill = "P";

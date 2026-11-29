@@ -436,6 +436,36 @@ badlands ones). Making it a biome of its own is the user's call.
 PixelLab's regolith takes (3, rejected) were tile grids and cratered
 scenes.
 
+## Lava lakes and streams (bead bzc.183)
+
+All drawn in code (`src/render/map/lava.ts`), no new art; where they lie is
+in [MAP_COMPOSITION.md section 15](../../design/MAP_COMPOSITION.md#15-bead-bzc183-lava-lakes-and-lava-streams).
+The brief: it must look hot and good, never like orange water, so nothing is
+a recolour of the water look.
+
+- **Surface:** one 480 px tileable skin (`lavaTexture`, built once) under a
+  slow heat field: cold crust in uneven plates (a warped Voronoi with many
+  edges healed) split by red seams; warmer plates split by orange and
+  yellow seams; open melt with darker and brighter patches, thin ribbons of
+  white heat and floes of crust ringed with fire.
+- **Pool:** the outline follows a smooth field over the lava cells, broken
+  by noise. It reads as a pit: a 12 px far (north) wall of rock lit from
+  below, a white-hot line at its foot, a broken black crust all round with a
+  lit near lip, and its light falling 22 px onto the ground in dithered
+  steps. Water lakes have a flat earth shore and none of this.
+- **Stream:** along the same smoothed lines as water streams, a little
+  narrower: a yellow-hot thread with red edges and uneven flecks of crust,
+  black banks and a glow. Bridges are grey stone.
+- **Motion:** the burning pixels join the volcanic fissures' magma pulse
+  (more softly: they are bright already), hot streaks creep down the streams,
+  and bubbles swell and burst on the lakes. All of it stops with the rest of
+  the terrain motion (reduced motion, "Animated terrain" off).
+
+**Tried and dropped:** a plain Voronoi of glowing seams (a regular honeycomb,
+"giraffe skin"); rafts in smooth blobby melt (read as a skull); many
+parallel contour ribbons (marbled paper or wood grain); a far wall as dark as
+the crust (no depth).
+
 ## Volcanic ground (bead bzc.177)
 
 The user found the volcanic terrain weak (2026-11-28) and pointed to the

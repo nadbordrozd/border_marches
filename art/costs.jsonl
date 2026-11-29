@@ -936,3 +936,4 @@
 {"at":"2026-11-29T00:02:49.880Z","set":"map-scenery","id":"steppe-patches-a","endpoint":"generate-image-v2","usd":0.08145629745059543}
 {"at":"2026-11-29T00:03:38.272Z","set":"map-scenery","id":"volcanic-patches-a","endpoint":"generate-image-v2","usd":0.0819146134323544}
 {"at":"2026-11-29T00:04:06.464Z","set":"map-scenery","id":"sand-patches-a","endpoint":"generate-image-v2","usd":0.08148660821384854}
+{"at":"2026-11-29T03:04:48.566Z","set":"volcanic-decorations","id":"fire-pool-a","endpoint":"generate-image-v2","usd":0.08084800246026781}

@@ -169,6 +169,14 @@ Rejected on sight in this set: bright sulphur crystals and round sulphur
 heaps (gold and gem pickups), flat lava scribbles with no rock body,
 plain pumice pebbles (the rock doodads), single thin shards.
 
+**Lake of Fire** (bead bzc.183, recipe `fire-pool-a`, 1 call, US$0.08):
+`lake-of-fire`, a two-cell prop with two looks (95 x 59 and 94 x 44), a
+rocky ring holding molten lava with flames. It is one of the volcanic
+two-cell props and is placed like them, so it is rare: volcanic areas are
+crowded and seldom have room for a two-cell prop (about one volcanic map in
+ten). Rejected: a brick rim (a man-made basin) and a crescent rim open at
+the back (a bowl).
+
 ### The swamp (bead bzc.126)
 
 Studio set `art/sets/swamp-decorations` (same recipes and crops as above;

@@ -687,7 +687,8 @@ function digWaysRound(map: GameMap): Array<[number, number]> {
         c !== undefined &&
         c.terrain !== "water" &&
         c.prop !== true &&
-        c.obstacle !== "none"
+        c.obstacle !== "none" &&
+        c.obstacle !== "lava"
       );
     };
     /** Open cells a run steps to (with the run open), and their labels. */

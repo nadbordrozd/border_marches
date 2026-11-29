@@ -749,9 +749,60 @@ hovering names a stream, a bridge, a lake or a frozen lake and what it costs.
 **Old saves** have no `map.streams` and load as they were.
 
 **For lava (bead bzc.183).** Lakes and streams take a `Liquid` (where it may
-lie and how gladly a lake starts there). `GameMap.streams` would gain a liquid
-field (absent means water) and the renderer a second palette beside
-`STREAM_LOOK`.
+lie and how gladly a lake starts there); lava is section 15.
+
+## 15. Bead bzc.183: lava lakes and lava streams
+
+The user: "lakes of lava of arbitrary shapes (sort of like water is made, I
+don't mean just a sprite lake of fire although we can have that too) and
+smaller (passable) streams of lava." Code: `src/core/map/gen/waters.ts`
+(`addLava`), `src/render/map/lava.ts` (drawing).
+
+**Data.** A lake cell is volcanic ground with `obstacle: "lava"`: it blocks
+as a mountain does, for heroes and ships alike, and no rule needs to know it
+apart. A lava stream is a `GameMap.streams` entry with `liquid: "lava"`; its
+cells carry `stream` and `molten`. Old saves have neither and load as they
+were.
+
+**When.** On a finished map, after the water and the ground settling, on
+random maps (naval ones included) and on named maps with volcanic areas
+(Ninefold Landfall, The Cartographer's Folly), from a random stream of its
+own. No object moves; water lakes and streams are as before; a map without
+volcanic ground is exactly as before.
+
+**Lakes.** Shared out over each 4-connected volcanic area of 60 cells or
+more: one per 120 cells (one at least), of 6-10, 11-18 or 19-30 cells
+(40/40/20 %), an irregular blob like a water lake. Its shore stays on
+volcanic ground, two cells from any water. Open ground is taken under the
+water lakes' rules (never cut off, no way narrowed under two cells). Volcanic
+areas are crowded, so a lake may also eat into a wood or a range
+(they blocked, and lava does): every mountain left keeps its 2x2 block, and
+rock taken that way is at most half as much as the lake grew. In practice
+most lake cells were mountain (77 %) or wood (23 %): about one volcanic
+mountain cell in six is now a lake. `waters.lava.cellsPerLake` is the knob.
+
+**Streams.** One per 170 volcanic cells, 5-26 cells, from a mountain or a
+lava lake to a lava lake, the map's edge or another lava stream, on volcanic
+ground only, two cells from water, at most a quarter under trees. Roads are
+crossed straight by a stone bridge. The town gaps are the water streams'.
+
+**Crossing cost** +100 a step (GAME_DESIGN 7.1), twice wading water; no
+damage, no morale or other effect.
+
+| Means over seeds (maps with volcanic ground) | S          | M          | L          | XL         |
+| -------------------------------------------- | ---------- | ---------- | ---------- | ---------- |
+| Seeds                                        | 14 of 40   | 13 of 30   | 6 of 10    | 3 of 3     |
+| Volcanic cells                               | 180        | 358        | 513        | 875        |
+| Lava lakes (mean cells)                      | 1.1 (11.3) | 2.4 (13.0) | 4.2 (11.7) | 7.0 (11.7) |
+| Lava streams (mean cells)                    | 0.6 (8.6)  | 1.5 (8.4)  | 2.5 (8.4)  | 5.0 (7.2)  |
+
+**Lake of Fire.** Also a two-cell impassable prop
+([decorations.md](../art/classes/decorations.md)), placed like the other
+volcanic two-cell props, so it is seldom seen.
+
+**Drawing** ([grounds.md](../art/classes/grounds.md#lava-lakes-and-streams-bead-bzc183)).
+The minimap shows lakes bright red-orange and streams amber; hovering names a
+lava lake, a lava stream with its cost, or a stone bridge.
 
 [rmg]: https://vcmi.eu/developers/RMG_Description/
 [tpl]: https://vcmi.eu/modders/Random_Map_Template

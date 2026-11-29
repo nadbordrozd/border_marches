@@ -20,6 +20,8 @@
  *   pulse like the magma's, each at its own phase.
  * - bog bubbles (bead bzc.126): a few fixed slots per swamp cell where a
  *   murky bubble swells, a pale pixel and then a little ring, and pops.
+ * - lava bubbles (bead bzc.183): the same in a lava lake, a white-hot
+ *   swelling that bursts into a wide yellow ring.
  *
  * Nothing here moves when the terrain is still (reduced motion, the
  * "Animated terrain" setting off, a screen over the map): the view then
@@ -82,6 +84,15 @@ export const MOTION = {
     /** Bubble colours: a pale murky sheen, then a lighter ring (CSS). */
     dim: "rgba(190, 206, 150, 0.45)",
     bright: "rgba(222, 234, 186, 0.7)",
+  },
+  lavaBubble: {
+    /** Slots per lava cell; they share the bog bubbles' cycle. */
+    slots: 2,
+    /** Kept this far (px) from the cell edge. */
+    inset: 8,
+    /** Bubble colours: the swelling, then the burst ring (CSS). */
+    dim: "#fff0a0",
+    bright: "rgba(255, 214, 80, 0.95)",
   },
   magma: {
     /** One pulse, ms. */
@@ -263,6 +274,44 @@ export function bubblePixels(slot: SparkleSlot): [number, number][] {
     [x + 1, y],
     [x, y - 1],
     [x, y + 1],
+  ];
+}
+
+// ------------------------------------------------------------------- lava
+
+/**
+ * The bubble slots of one cell of a lava lake (bead bzc.183), before the
+ * checks that it lies on open melt; they swell and pop as the bog's do
+ * ({@link bubbleLevel}).
+ */
+export function cellLavaBubbleSlots(cx: number, cy: number): SparkleSlot[] {
+  const { slots, inset } = MOTION.lavaBubble;
+  const out: SparkleSlot[] = [];
+  for (let k = 0; k < slots; k += 1) {
+    const h = hash4(cx, cy, k, 0x1a7a);
+    const x =
+      cx * CELL +
+      inset +
+      Math.floor(hashUnit(cx * 7 + k, cy, 0x1b) * (CELL - 2 * inset));
+    const y =
+      cy * CELL +
+      inset +
+      Math.floor(hashUnit(cx, cy * 7 + k, 0x1c) * (CELL - 2 * inset));
+    out.push({ x, y, phase: ((h >>> 8) & 0xffff) / 65536, seed: h });
+  }
+  return out;
+}
+
+/** The pixel blocks [x, y, w, h] of a burst lava bubble: a wide ring. */
+export function lavaRing(
+  slot: SparkleSlot,
+): [number, number, number, number][] {
+  const { x, y } = slot;
+  return [
+    [x - 2, y - 3, 5, 1],
+    [x - 4, y - 1, 2, 3],
+    [x + 3, y - 1, 2, 3],
+    [x - 2, y + 3, 5, 1],
   ];
 }
 

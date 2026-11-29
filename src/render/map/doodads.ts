@@ -31,6 +31,7 @@ import { cellField } from "./ground";
 import type { GroundLayout } from "./ground";
 import { hash4 } from "./hash";
 import { ROAD_REACH, drift } from "./road";
+import { lavaDepth } from "./lava";
 import { streamDistance } from "./stream";
 
 const CELL = CELL_PX;
@@ -473,6 +474,9 @@ function doodadAt(
     // Nor in a stream (bead bzc.182).
     cell.stream === true ||
     streamDistance(layout.streams[index] ?? [], bx, by) < 14 ||
+    // Nor on a lava stream's banks or a lava lake's shore (bead bzc.183).
+    streamDistance(layout.lavaStreams[index] ?? [], bx, by) < 14 ||
+    (layout.lava !== null && lavaDepth(layout.lava, bx, by) > -20) ||
     featured.has(index)
   )
     return null;

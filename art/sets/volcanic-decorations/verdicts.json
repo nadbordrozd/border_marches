@@ -738,5 +738,25 @@
     "verdict": "ACCEPTED",
     "notes": "obsidian ridge: chunky black glass in a low ridge",
     "at": "2026-11-27T09:28:11.445Z"
+  },
+  "fire-pool-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "a rocky ring holding molten lava with flames: reads as a lake of fire at 1x",
+    "at": "2026-11-29T03:05:16.268Z"
+  },
+  "fire-pool-a#1": {
+    "verdict": "ACCEPTED",
+    "notes": "an irregular two-lobed pool in jagged rock with small flames: a second look",
+    "at": "2026-11-29T03:05:16.432Z"
+  },
+  "fire-pool-a#2": {
+    "verdict": "REJECTED",
+    "notes": "a built-looking brick rim: reads as a man-made basin",
+    "at": "2026-11-29T03:05:16.569Z"
+  },
+  "fire-pool-a#3": {
+    "verdict": "REJECTED",
+    "notes": "a crescent rim open at the back: reads as a bowl or a nest",
+    "at": "2026-11-29T03:05:16.705Z"
   }
 }

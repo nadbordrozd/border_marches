@@ -1042,5 +1042,68 @@
         "height": 64
       }
     ]
+  },
+  "fire-pool-a": {
+    "id": "fire-pool-a",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "211ca9ac-7acd-4acf-babd-0bbec65c011d",
+    "submittedAt": "2026-11-29T03:03:52.159Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-prop.txt",
+          "text": "Class: one big impassable terrain prop for a strategy map, a natural feature or old ruin that blocks the way, seen from the front with the camera slightly above it like the trees and mountains of the same map: we see its front face and a little of its top, never a plan from straight above. Calmer and less saturated than units and buildings, a dark outline on the outer silhouette, soft inner lines, big simple flat shapes with one shadow tone, low detail. It stands alone on the empty transparent background with nothing under it: no ground patch, grass, soil disc, platform or shadow; its bottom is the lowest thing in the image."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: one lake of fire, wide and low, filling the image from left to right: a broad pool of glowing molten lava, orange #f86a10 with bright yellow #ffd040 swirls and dark crust plates, held inside a low broken rim of jagged black-brown rocks #3a2428, with several tongues of orange and yellow flame licking up from the surface. Each image a different shape of it."
+        }
+      ],
+      "image_size": {
+        "width": 128,
+        "height": 64
+      },
+      "no_background": true,
+      "seed": 183501,
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one big impassable terrain prop for a strategy map, a natural feature or old ruin that blocks the way, seen from the front with the camera slightly above it like the trees and mountains of the same map: we see its front face and a little of its top, never a plan from straight above. Calmer and less saturated than units and buildings, a dark outline on the outer silhouette, soft inner lines, big simple flat shapes with one shadow tone, low detail. It stands alone on the empty transparent background with nothing under it: no ground patch, grass, soil disc, platform or shadow; its bottom is the lowest thing in the image. Subject: one lake of fire, wide and low, filling the image from left to right: a broad pool of glowing molten lava, orange #f86a10 with bright yellow #ffd040 swirls and dark crust plates, held inside a low broken rim of jagged black-brown rocks #3a2428, with several tongues of orange and yellow flame licking up from the surface. Each image a different shape of it. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, pedestal, ground plate, platform, terrain slab, isometric block, ground tile, grass square, soil disc, cast shadow, background, people, character, house, building, glow, ground patch, person, face, flag, water, blue, smoke cloud, campfire logs, bowl, cauldron, pot."
+    },
+    "at": "2026-11-29T03:04:48.566Z",
+    "usageUsd": 0.08084800246026781,
+    "candidates": [
+      {
+        "file": "fire-pool-a-0.png",
+        "sha256": "27493a6aa1268191503da1404c2a81ea8b6c94ed7041c99f7c90b8ee06f6c445",
+        "width": 128,
+        "height": 64
+      },
+      {
+        "file": "fire-pool-a-1.png",
+        "sha256": "97783b000f9e3afa8b35807a8ff1ae605f842ad3aaef62b5f209b74c486cf297",
+        "width": 128,
+        "height": 64
+      },
+      {
+        "file": "fire-pool-a-2.png",
+        "sha256": "ac217e57dce69ed17cfee4ba73a72c97760ab01b2ddd6050e2df4b4271ba5f0d",
+        "width": 128,
+        "height": 64
+      },
+      {
+        "file": "fire-pool-a-3.png",
+        "sha256": "814a8e23309e683b0ccd27a2f248e1e13f7c0fe1baec9e2c5d2732f6ef5de0bd",
+        "width": 128,
+        "height": 64
+      }
+    ]
   }
 }

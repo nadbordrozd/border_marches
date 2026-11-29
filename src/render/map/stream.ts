@@ -11,12 +11,12 @@
  * bridge. It is narrow at its spring, wider at its mouth, and reaches into
  * the mountain it rises from, the water it meets or the map's edge.
  *
- * The look is a palette ({@link STREAM_LOOK}) and per-ground banks, so lava
- * (bead bzc.183) can pour along the same lines in its own colours.
+ * The look is a palette ({@link STREAM_LOOK}) and per-ground banks; lava
+ * (bead bzc.183, lava.ts) pours along the same lines in its own colours.
  */
 import { CELL_PX } from "../../assets/manifest";
 import type { GroundTerrain } from "../../assets/manifest";
-import type { GameMap } from "../../core/map/types";
+import type { GameMap, MapCell, MapStream } from "../../core/map/types";
 import { hash4, hashUnit } from "./hash";
 
 const CELL = CELL_PX;
@@ -41,6 +41,18 @@ export const STREAM_LOOK = {
   /** Width of the bank, world px. */
   bank: 3.6,
 } as const;
+
+/** What runs in a stream. */
+export type StreamLiquid = "water" | "lava";
+
+/** A lava stream is a touch narrower than a water stream, px half-width. */
+export const LAVA_HALF = { spring: 7.5, mouth: 9.5 } as const;
+
+const liquidOf = (s: MapStream): StreamLiquid => s.liquid ?? "water";
+
+/** Whether a cell is part of a lake (or sea) of the liquid. */
+const inBody = (cell: MapCell | undefined, liquid: StreamLiquid): boolean =>
+  liquid === "lava" ? cell?.obstacle === "lava" : cell?.terrain === "water";
 
 /** The bank beside a stream (and the shore of a lake) on each ground. */
 export const BANK: Readonly<
@@ -83,13 +95,15 @@ const centre = (x: number, y: number): [number, number] => [
 ];
 
 /**
- * Where a stream's end reaches beyond its end cell: into water beside it,
- * else to the map's edge, else (a spring) into a mountain.
+ * Where a stream's end reaches beyond its end cell: into its liquid's lake
+ * (or sea) beside it, else to the map's edge, else (a spring) into a
+ * mountain.
  */
 function reachBeyond(
   map: GameMap,
   [x, y]: readonly [number, number],
   spring: boolean,
+  liquid: StreamLiquid,
 ): [number, number] | null {
   const [px, py] = centre(x, y);
   const sides = [
@@ -103,7 +117,7 @@ function reachBeyond(
       ? undefined
       : map.cells[(y + dy) * map.width + x + dx];
   for (const [dx, dy] of sides)
-    if (cellOf(dx, dy)?.terrain === "water")
+    if (inBody(cellOf(dx, dy), liquid))
       return [px + dx * CELL * 0.8, py + dy * CELL * 0.8];
   if (!spring) {
     for (const [dx, dy] of sides)
@@ -119,16 +133,24 @@ function reachBeyond(
   return null;
 }
 
-/** Each stream's smoothed line, spring to mouth. */
-export function streamLines(map: GameMap): StreamPoint[][] {
+/** Each smoothed line of `liquid`'s streams, spring to mouth. */
+export function streamLines(
+  map: GameMap,
+  liquid: StreamLiquid = "water",
+): StreamPoint[][] {
   const out: StreamPoint[][] = [];
-  (map.streams ?? []).forEach((stream, index) => {
+  const streams = (map.streams ?? []).filter((s) => liquidOf(s) === liquid);
+  const wide =
+    liquid === "lava"
+      ? LAVA_HALF
+      : { spring: STREAM_LOOK.halfSpring, mouth: STREAM_LOOK.halfMouth };
+  streams.forEach((stream, index) => {
     const cells = stream.cells;
     const first = cells[0];
     const last = cells[cells.length - 1];
     if (first === undefined || last === undefined) return;
     const course: [number, number][] = [];
-    const before = reachBeyond(map, first, true);
+    const before = reachBeyond(map, first, true, liquid);
     if (before !== null) course.push(before);
     course.push(centre(...first));
     for (let k = 0; k + 1 < cells.length; k++) {
@@ -138,11 +160,11 @@ export function streamLines(map: GameMap): StreamPoint[][] {
     }
     course.push(centre(...last));
     // A mouth on another stream (its cell is shared) ends there.
-    const joins = (map.streams ?? []).some(
+    const joins = streams.some(
       (s, j) =>
         j !== index && s.cells.some(([x, y]) => x === last[0] && y === last[1]),
     );
-    const after = joins ? null : reachBeyond(map, last, false);
+    const after = joins ? null : reachBeyond(map, last, false, liquid);
     if (after !== null) course.push(after);
     // Catmull-Rom through the course, sampled about every 5 px.
     const smooth: [number, number][] = [];
@@ -201,8 +223,8 @@ export function streamLines(map: GameMap): StreamPoint[][] {
           (0.7 * Math.sin(along / 23 + phase) +
             0.45 * Math.sin(along / 11.3 + phase * 2.3));
         const half =
-          STREAM_LOOK.halfSpring +
-          (STREAM_LOOK.halfMouth - STREAM_LOOK.halfSpring) * (along / total) +
+          wide.spring +
+          (wide.mouth - wide.spring) * (along / total) +
           0.9 * Math.sin(along / 9 + phase * 1.7);
         return { x: x - (dy / len) * off, y: y + (dx / len) * off, half };
       }),
@@ -290,8 +312,13 @@ export function pebbleAt(wx: number, wy: number): 0 | 1 | 2 {
 
 // ---------------------------------------------------------------- bridges
 
-/** A little plank bridge: its middle and the unit heading of its road. */
+/**
+ * A little bridge (planks over water, stone over lava): its middle and the
+ * unit heading of its road.
+ */
 export interface Bridge {
+  /** Stone, over a lava stream (bead bzc.183). */
+  readonly stone: boolean;
   readonly x: number;
   readonly y: number;
   readonly ux: number;
@@ -333,7 +360,13 @@ export function streamBridges(map: GameMap): Bridge[] {
       .reduce((best, d) => (d.score > best.score ? d : best));
     const len = Math.hypot(heading.dx, heading.dy);
     const [px, py] = centre(x, y);
-    out.push({ x: px, y: py, ux: heading.dx / len, uy: heading.dy / len });
+    out.push({
+      stone: cell.molten === true,
+      x: px,
+      y: py,
+      ux: heading.dx / len,
+      uy: heading.dy / len,
+    });
   });
   return out;
 }
@@ -417,7 +450,11 @@ export function flowSlots(
 }
 
 /** Whether a flow slot is lit at time `t` ms (0: the still picture). */
-export function flowLit(slot: FlowSlot, t: number): boolean {
-  const at = slot.s - (t / 1000) * FLOW.speed;
+export function flowLit(
+  slot: FlowSlot,
+  t: number,
+  speed: number = FLOW.speed,
+): boolean {
+  const at = slot.s - (t / 1000) * speed;
   return ((at % FLOW.period) + FLOW.period) % FLOW.period < FLOW.lit;
 }

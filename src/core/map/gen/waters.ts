@@ -19,21 +19,29 @@
  *    block nothing (wading costs more, pathfinding.ts) and cross a road
  *    only straight on, where the road gets a bridge.
  *
- * Both take a {@link Liquid}, the rules of where a liquid may lie, so lava
- * (bead bzc.183) can be poured by the same two steps.
+ * Both take a {@link Liquid}, the rules of where a liquid may lie, and lava
+ * (bead bzc.183, docs/design/MAP_COMPOSITION.md section 15) is poured by
+ * the same two steps on volcanic ground, after the water and from a random
+ * stream of its own:
+ *
+ * - lava lakes (`obstacle: "lava"`, on naval maps too) are shared out over
+ *   each volcanic area; besides open ground and woods they may eat into a
+ *   range (it blocked the same way), keeping every mountain left in its
+ *   2x2 block;
+ * - lava streams (`liquid: "lava"`, `molten` cells) run from a mountain or
+ *   a lava lake to a lava lake, the map's edge or another lava stream.
  */
 import { createRng, deriveSeed } from "../../rng.ts";
 import type { Rng } from "../../rng.ts";
 import { SMALL_MAP_SIDE } from "../../../data/naval.ts";
 import { isPickup } from "../../game/site-state.ts";
-import { objectCells } from "../types.ts";
-import type { GameMap, MapStream, Terrain } from "../types.ts";
+import { TERRAINS, objectCells } from "../types.ts";
+import type { GameMap, MapCell, MapStream, Terrain } from "../types.ts";
 import { Grid, MinHeap, N4, N8, components, fbm } from "./grid.ts";
 
-export interface WatersConfig {
-  /** Off: no new lakes and no streams (a named map's base). */
-  readonly enabled: boolean;
-  /** Map cells per lake, and per stream (one of each at least). */
+/** How much of one liquid is poured, and in what sizes. */
+export interface PourConfig {
+  /** Cells per lake, and per stream (one of each at least). */
   readonly cellsPerLake: number;
   readonly cellsPerStream: number;
   /** Lake sizes in cells (inclusive ranges): small, medium, large. */
@@ -44,8 +52,21 @@ export interface WatersConfig {
   readonly streamCells: readonly [number, number];
 }
 
+/** Water's amounts (per map cells), and lava's (per volcanic cells). */
+export interface WatersConfig extends PourConfig {
+  /** Off: no new lakes and no streams (a named map's base). */
+  readonly enabled: boolean;
+  /**
+   * Lava (bead bzc.183): its lakes are counted per cells of each volcanic
+   * area of at least `minRegion` cells, its streams per cells of all such.
+   */
+  readonly lava: PourConfig & { readonly minRegion: number };
+}
+
 /** Where a liquid may lie, and how gladly a lake starts there. */
 export interface Liquid {
+  /** Water fills cells as terrain; lava blocks volcanic ground. */
+  readonly kind: "water" | "lava";
   /** Ground it never lies on (water never on lava's ground). */
   readonly never: ReadonlySet<Terrain>;
   /** Weight of a ground as the place a lake starts (absent: 1). */
@@ -57,9 +78,24 @@ export interface Liquid {
  * a little more often on snow (frozen lakes) and in the swamp.
  */
 export const WATER_LIQUID: Liquid = {
+  kind: "water",
   never: new Set<Terrain>(["volcanic"]),
   liking: { sand: 0.2, badlands: 0.5, wasteland: 0.6, snow: 1.4, swamp: 1.4 },
 };
+
+/** Lava: on volcanic ground and nowhere else (bead bzc.183). */
+export const LAVA_LIQUID: Liquid = {
+  kind: "lava",
+  never: new Set<Terrain>(TERRAINS.filter((t) => t !== "volcanic")),
+  liking: {},
+};
+
+/** Whether a cell is part of a lake (or sea) of the liquid. */
+function isBody(cell: MapCell | undefined, liquid: Liquid): boolean {
+  return liquid.kind === "water"
+    ? cell?.terrain === "water"
+    : cell?.obstacle === "lava";
+}
 
 export interface WatersReport {
   /** Cells of each lake. */
@@ -99,12 +135,18 @@ const BRIDGE_GAP = 7;
  */
 const STREAM_TOWN_GAP = 3;
 const STREAM_HOME_GAP = { small: 7, other: 12 } as const;
+/** Lava's areas are small: its streams may rise a little closer. */
+const LAVA_SPRING_GAP = 5;
+/** Lava keeps this far (Chebyshev) from ground that is not volcanic. */
+const LAVA_GROUND_EDGE = 1;
+/** Share of a stream's cells that may lie under trees. */
+const WOODED = { water: 0.4, lava: 0.25 } as const;
 
 interface Ctx {
   map: GameMap;
   g: Grid;
   rng: Rng;
-  cfg: WatersConfig;
+  cfg: PourConfig;
   liquid: Liquid;
   /** Footprint cells of objects, and every object cell. */
   footprint: Uint8Array;
@@ -121,6 +163,8 @@ interface Basin {
   /** Open ground, and the part walked without a fight or a visit. */
   open: Uint8Array;
   quiet: Uint8Array;
+  /** How much a lake shuns a cell (in cells of distance from its seed). */
+  shun: (i: number) => number;
 }
 
 /** Marks the cells within `r` (Chebyshev) of i. */
@@ -306,9 +350,7 @@ function growLake(
     const u = dx * cos + dy * sin;
     const v = dy * cos - dx * sin;
     const noise = fbm(g.x(i), g.y(i), 3, salt, 2) - 0.5;
-    // Open ground first: a lake shows best on it.
-    const wood = open[i] === 1 ? 0 : 1.5;
-    return Math.hypot(u / stretch, v * stretch) + noise * 4.5 + wood;
+    return Math.hypot(u / stretch, v * stretch) + noise * 4.5 + basin.shun(i);
   };
   const open0 = open.slice();
   const quiet0 = quiet.slice();
@@ -361,6 +403,8 @@ function pourLakes(ctx: Ctx): number[] {
     kept,
     open,
     quiet: quietMask(ctx, open),
+    // Open ground first: a lake shows best on it.
+    shun: (i) => (open[i] === 1 ? 0 : 1.5),
   };
   const flood = (i: number): void => {
     map.cells[i] = { terrain: "water", obstacle: "none", road: false };
@@ -407,7 +451,7 @@ function pourLakes(ctx: Ctx): number[] {
     }
     if (made === undefined) continue;
     for (const i of made) flood(i);
-    for (const i of takeStragglers(map, g, made, kept)) {
+    for (const i of takeStragglers(map, g, made, kept, liquid)) {
       flood(i);
       made.push(i);
     }
@@ -432,11 +476,13 @@ function takeStragglers(
   g: Grid,
   lake: readonly number[],
   kept: Uint8Array,
+  liquid: Liquid,
 ): number[] {
   const wet = new Set(lake);
   const taken: number[] = [];
   const solid = (i: number): boolean =>
     !wet.has(i) &&
+    !isBody(map.cells[i], liquid) &&
     map.cells[i]?.terrain !== "water" &&
     map.cells[i]?.obstacle !== "none";
   const solidAt = (x: number, y: number): boolean =>
@@ -493,6 +539,185 @@ function takeStragglers(
     }
   }
   return taken;
+}
+
+/** The cells no lava lake may take. */
+function lavaKept(ctx: Ctx): Uint8Array {
+  const { map, g } = ctx;
+  // Kept from open ground only (woods and rock block as lava does).
+  const dry = new Uint8Array(g.n);
+  for (const o of map.objects) {
+    const r = o.kind === "hero-start" ? KEEP.start : KEEP.object;
+    for (const [x, y] of objectCells(o)) stamp(g, dry, g.idx(x, y), r);
+    const exit = o.data["exit"];
+    if (Array.isArray(exit))
+      stamp(g, dry, g.idx(Number(exit[0]), Number(exit[1])), KEEP.exit);
+  }
+  const kept = new Uint8Array(g.n);
+  map.cells.forEach((c, i) => {
+    // Never beside water, and its crusted shore stays on volcanic ground.
+    if (c.terrain === "water" || c.stream === true || c.obstacle === "lava")
+      stamp(g, kept, i, KEEP.water);
+    else if (ctx.liquid.never.has(c.terrain))
+      stamp(g, kept, i, LAVA_GROUND_EDGE);
+    const x = g.x(i);
+    const y = g.y(i);
+    if (
+      c.prop === true ||
+      c.road ||
+      ctx.taken[i] === 1 ||
+      Math.min(x, y, g.w - 1 - x, g.h - 1 - y) < KEEP.edge ||
+      (c.obstacle === "none" && (ctx.corridor[i] === 1 || dry[i] === 1))
+    )
+      kept[i] = 1;
+  });
+  for (const o of map.objects)
+    if (o.kind === "town") stamp(g, kept, g.idx(o.x, o.y), KEEP.town);
+  return kept;
+}
+
+/**
+ * Mountains a new lava lake left too thin go under too (they blocked, and
+ * lava does): every mountain that lay in an all-mountain 2x2 block keeps
+ * one (the smallest mountain is 2x2 cells). Returns the cells taken, or
+ * undefined when one of them may not go under.
+ */
+function takeThinRock(
+  map: GameMap,
+  g: Grid,
+  lake: readonly number[],
+  kept: Uint8Array,
+): number[] | undefined {
+  const wet = new Set(lake);
+  const taken: number[] = [];
+  const square = (i: number, gone: ReadonlySet<number>): boolean => {
+    const x = g.x(i);
+    const y = g.y(i);
+    const rock = (cx: number, cy: number): boolean => {
+      if (!g.inside(cx, cy)) return false;
+      const k = g.idx(cx, cy);
+      return !gone.has(k) && map.cells[k]?.obstacle === "mountain";
+    };
+    return [
+      [0, 0],
+      [-1, 0],
+      [0, -1],
+      [-1, -1],
+    ].some(([ox = 0, oy = 0]) => {
+      const bx = x + ox;
+      const by = y + oy;
+      return (
+        rock(bx, by) &&
+        rock(bx + 1, by) &&
+        rock(bx, by + 1) &&
+        rock(bx + 1, by + 1)
+      );
+    });
+  };
+  const none = new Set<number>();
+  const queue = [...lake];
+  for (let k = 0; k < queue.length; k++) {
+    for (const j of g.around(queue[k] ?? 0, N8)) {
+      if (wet.has(j) || map.cells[j]?.obstacle !== "mountain") continue;
+      if (!square(j, none) || square(j, wet)) continue;
+      if (kept[j] === 1) return undefined;
+      wet.add(j);
+      taken.push(j);
+      queue.push(j);
+    }
+  }
+  return taken;
+}
+
+/** The volcanic areas (4-connected) big enough for lava, biggest first. */
+function lavaAreas(map: GameMap, g: Grid, least: number): number[][] {
+  return components(g, (i) => map.cells[i]?.terrain === "volcanic", 4)
+    .cells.filter((c) => c.length >= least)
+    .sort((a, b) => b.length - a.length);
+}
+
+/** The lava lakes of a finished map, shared out over its volcanic areas. */
+function pourLava(ctx: Ctx, least: number): number[] {
+  const { map, g, rng, cfg, liquid } = ctx;
+  const open = openMask(ctx);
+  const kept = lavaKept(ctx);
+  const basin: Basin = {
+    g,
+    rng,
+    kept,
+    open,
+    quiet: quietMask(ctx, open),
+    // Open ground first, then the woods, a range last.
+    shun: (i) => {
+      const ob = map.cells[i]?.obstacle;
+      return ob === "mountain" ? 2.5 : ob === "forest" ? 1 : 0;
+    },
+  };
+  const flood = (i: number): void => {
+    map.cells[i] = { terrain: "volcanic", obstacle: "lava", road: false };
+    open[i] = 0;
+    basin.quiet[i] = 0;
+  };
+  const sizes: number[] = [];
+  for (const area of lavaAreas(map, g, least)) {
+    const count = share(area.length, cfg.cellsPerLake);
+    for (let k = 0; k < count; k++) {
+      // A start in open room is likelier.
+      const seeds: number[] = [];
+      const weights: number[] = [];
+      for (const i of area) {
+        if (kept[i] === 1) continue;
+        let room = 0;
+        let dry = 0;
+        for (let dy = -2; dy <= 2; dy++)
+          for (let dx = -2; dx <= 2; dx++) {
+            const x = g.x(i) + dx;
+            const y = g.y(i) + dy;
+            if (!g.inside(x, y) || kept[g.idx(x, y)] === 1) continue;
+            room++;
+            if (open[g.idx(x, y)] === 1) dry++;
+          }
+        if (room < 6) continue;
+        seeds.push(i);
+        weights.push(room * room * (2 + dry));
+      }
+      if (seeds.length === 0) break;
+      let tier = rng.weighted(
+        cfg.lakeCells.map((_, n) => n),
+        cfg.lakeWeights,
+      );
+      let made: number[] | undefined;
+      for (let t = 0; t < TRIES && made === undefined; t++) {
+        if (t > 0 && t % 10 === 0 && tier > 0) tier--;
+        const range = cfg.lakeCells[tier] ?? [6, 10];
+        const open0 = open.slice();
+        const quiet0 = basin.quiet.slice();
+        const lake = growLake(
+          basin,
+          rng.weighted(seeds, weights),
+          rng.int(range[0], range[1]),
+          range[0],
+        );
+        if (lake === undefined) continue;
+        const rock = takeThinRock(map, g, lake, kept);
+        // A lake that would eat half a range is no lake.
+        if (rock === undefined || rock.length > lake.length / 2) {
+          open.set(open0);
+          basin.quiet.set(quiet0);
+          continue;
+        }
+        made = [...lake, ...rock];
+      }
+      if (made === undefined) continue;
+      const wood = takeStragglers(map, g, made, kept, liquid);
+      made.push(...wood);
+      for (const i of made) flood(i);
+      sizes.push(made.length);
+      // The next lake keeps its distance.
+      for (const i of made) stamp(g, kept, i, KEEP.water);
+    }
+  }
+  return sizes;
 }
 
 /** Deep water inside the new lakes: no land among the eight neighbours. */
@@ -612,7 +837,7 @@ function traceStream(
         set.has(i + g.w + 1),
     );
     const wooded = path.filter((i) => map.cells[i]?.obstacle === "forest");
-    if (knot || wooded.length > path.length * 0.4) continue;
+    if (knot || wooded.length > path.length * WOODED[ctx.liquid.kind]) continue;
     // A stream does not snake over a road: few bridges, well apart.
     const fords = path.flatMap((i, k) => (isRoad(i) ? [k] : []));
     if (
@@ -627,6 +852,7 @@ function traceStream(
 
 function runStreams(ctx: Ctx, count: number): MapStream[] {
   const { map, g, rng, liquid } = ctx;
+  const lava = liquid.kind === "lava";
   const blocked = new Uint8Array(g.n);
   map.cells.forEach((c, i) => {
     if (
@@ -639,8 +865,18 @@ function runStreams(ctx: Ctx, count: number): MapStream[] {
       blocked[i] = 1;
   });
   // Under a guard a stream may run (it holds a ford).
-  for (const o of map.objects)
-    if (o.kind === "monster") blocked[g.idx(o.x, o.y)] = 0;
+  for (const o of map.objects) {
+    if (o.kind !== "monster") continue;
+    const i = g.idx(o.x, o.y);
+    if (!lava || map.cells[i]?.terrain === "volcanic") blocked[i] = 0;
+  }
+  // Lava keeps off water and water's streams, and runs round its own lakes.
+  if (lava)
+    map.cells.forEach((c, i) => {
+      if (c.terrain === "water" || c.stream === true)
+        stamp(g, blocked, i, KEEP.water);
+      if (c.obstacle === "lava") blocked[i] = 1;
+    });
   for (const o of map.objects) {
     if (o.kind !== "town") continue;
     // The homes stay dry further out: wading would tell on a start's first
@@ -654,7 +890,7 @@ function runStreams(ctx: Ctx, count: number): MapStream[] {
   }
   // The water bodies (ids per cell, -1 on land).
   const body = new Int32Array(g.n).fill(-1);
-  components(g, (i) => map.cells[i]?.terrain === "water", 4).cells.forEach(
+  components(g, (i) => isBody(map.cells[i], liquid), 4).cells.forEach(
     (cells, k) => {
       for (const i of cells) body[i] = k;
     },
@@ -671,8 +907,7 @@ function runStreams(ctx: Ctx, count: number): MapStream[] {
     if (
       near.some(
         (j) =>
-          map.cells[j]?.obstacle === "mountain" ||
-          map.cells[j]?.terrain === "water",
+          map.cells[j]?.obstacle === "mountain" || isBody(map.cells[j], liquid),
       )
     )
       springs.push(i);
@@ -685,17 +920,20 @@ function runStreams(ctx: Ctx, count: number): MapStream[] {
   for (const spring of rng.shuffle(springs)) {
     if (out.length >= count) break;
     if (shut[spring] === 1) continue;
-    if (used.some((s) => g.cheb(s, spring) < SPRING_GAP)) continue;
+    const gap = lava ? LAVA_SPRING_GAP : SPRING_GAP;
+    if (used.some((s) => g.cheb(s, spring) < gap)) continue;
     const path = traceStream(ctx, spring, shut, body, wetBy, salt + out.length);
     if (path === undefined) continue;
-    out.push({
-      cells: path.map((i): [number, number] => [g.x(i), g.y(i)]),
-    });
+    const cells = path.map((i): [number, number] => [g.x(i), g.y(i)]);
+    out.push(lava ? { cells, liquid: "lava" } : { cells });
     used.push(spring);
     for (const i of path) {
       wetBy[i] = 1;
       const cell = map.cells[i];
-      if (cell !== undefined) map.cells[i] = { ...cell, stream: true };
+      if (cell !== undefined)
+        map.cells[i] = lava
+          ? { ...cell, stream: true, molten: true }
+          : { ...cell, stream: true };
       // Later streams keep a cell's width away.
       stamp(g, shut, i, 1);
     }
@@ -709,7 +947,7 @@ export interface WatersOptions {
    * painted ground).
    */
   keep?: Iterable<number>;
-  /** Pour lakes (never on a naval map, which has its seas). */
+  /** Pour lakes (water's never on a naval map, which has its seas). */
   lakes?: boolean;
   /** Run streams. */
   streams?: boolean;
@@ -725,6 +963,9 @@ export function addWaters(
   const report: WatersReport = { lakes: [], streams: [] };
   if (!cfg.enabled) return report;
   const liquid = options.liquid ?? WATER_LIQUID;
+  const lava = liquid.kind === "lava";
+  if (lava && !map.cells.some((c) => c.terrain === "volcanic")) return report;
+  const pour: PourConfig = lava ? cfg.lava : cfg;
   const g = new Grid(map.width, map.height);
   const footprint = new Uint8Array(g.n);
   const taken = new Uint8Array(g.n);
@@ -739,24 +980,52 @@ export function addWaters(
   const ctx: Ctx = {
     map,
     g,
-    rng: createRng(deriveSeed(map.seed, "mapgen", "waters")),
-    cfg,
+    rng: createRng(deriveSeed(map.seed, "mapgen", lava ? "lava" : "waters")),
+    cfg: pour,
     liquid,
     footprint,
     taken,
     corridor,
   };
-  if (options.lakes === true && map.naval !== true) {
-    const before = Uint8Array.from(map.cells, (c) =>
-      c.terrain === "water" ? 1 : 0,
-    );
-    report.lakes = pourLakes(ctx);
-    deepen(map, g, before);
+  if (options.lakes === true && (lava || map.naval !== true)) {
+    if (lava) report.lakes = pourLava(ctx, cfg.lava.minRegion);
+    else {
+      const before = Uint8Array.from(map.cells, (c) =>
+        c.terrain === "water" ? 1 : 0,
+      );
+      report.lakes = pourLakes(ctx);
+      deepen(map, g, before);
+    }
   }
   if (options.streams === true) {
-    const streams = runStreams(ctx, share(g.n, cfg.cellsPerStream));
-    if (streams.length > 0) map.streams = streams;
+    // Lava's share is of the volcanic areas only.
+    const room = lava
+      ? lavaAreas(map, g, cfg.lava.minRegion).reduce(
+          (sum, a) => sum + a.length,
+          0,
+        )
+      : g.n;
+    const streams =
+      room > 0 ? runStreams(ctx, share(room, pour.cellsPerStream)) : [];
+    if (streams.length > 0) map.streams = [...(map.streams ?? []), ...streams];
     report.streams = streams.map((s) => s.cells.length);
   }
   return report;
+}
+
+/**
+ * Pours a finished map's lava lakes and streams (bead bzc.183) in place,
+ * after its water; nothing on a map without volcanic ground.
+ */
+export function addLava(
+  map: GameMap,
+  cfg: WatersConfig,
+  keep: Iterable<number> = [],
+): WatersReport {
+  return addWaters(map, cfg, {
+    keep,
+    lakes: true,
+    streams: true,
+    liquid: LAVA_LIQUID,
+  });
 }

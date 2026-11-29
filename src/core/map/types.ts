@@ -23,9 +23,10 @@ export type Terrain =
 
 /**
  * An impassable feature standing on the ground terrain. Water cells never
- * have one.
+ * have one. "lava" (bead bzc.183) is a cell of a lava lake: on volcanic
+ * ground only, and no ship sails it.
  */
-export type Obstacle = "none" | "mountain" | "forest";
+export type Obstacle = "none" | "mountain" | "forest" | "lava";
 
 export const TERRAINS: readonly Terrain[] = [
   "grass",
@@ -41,7 +42,12 @@ export const TERRAINS: readonly Terrain[] = [
   "water",
 ];
 
-export const OBSTACLES: readonly Obstacle[] = ["none", "mountain", "forest"];
+export const OBSTACLES: readonly Obstacle[] = [
+  "none",
+  "mountain",
+  "forest",
+  "lava",
+];
 
 export interface MapCell {
   terrain: Terrain;
@@ -62,6 +68,12 @@ export interface MapCell {
    * bridge where a road crosses. Absent means false.
    */
   stream?: boolean;
+  /**
+   * The stream over this cell is of lava (bead bzc.183; with `stream`, on
+   * volcanic ground): passable at a higher cost, or by a stone bridge.
+   * Absent means false.
+   */
+  molten?: boolean;
 }
 
 /**
@@ -69,9 +81,15 @@ export interface MapCell {
  * its mouth, each orthogonally next to the one before (so no diagonal step
  * slips across it). It rises at a mountain or a lake and ends beside water,
  * at the map's edge or in another stream (whose cell it then ends on).
+ *
+ * A lava stream (bead bzc.183, `liquid: "lava"`) is the same on volcanic
+ * ground: from a mountain or a lava lake to a lava lake, the map's edge or
+ * another lava stream.
  */
 export interface MapStream {
   cells: Array<[number, number]>;
+  /** What runs in it; absent means water. */
+  liquid?: "lava";
 }
 
 /**
@@ -409,6 +427,9 @@ export function validateMap(map: GameMap): string[] {
     if (cell.terrain === "water" && cell.obstacle !== "none") {
       problems.push(`${at}: water with an obstacle`);
     }
+    if (cell.obstacle === "lava" && cell.terrain !== "volcanic") {
+      problems.push(`${at}: lava off volcanic ground`);
+    }
     if (cell.deep === true && cell.terrain !== "water") {
       problems.push(`${at}: deep on land`);
     }
@@ -512,12 +533,14 @@ function currentProblems(
 }
 
 /**
- * Streams: land cells without mountains or props, each orthogonally next to
- * the one before, and exactly the cells marked `stream`.
+ * Streams: land cells without mountains, lava or props, each orthogonally
+ * next to the one before, and exactly the cells marked `stream` (`molten`
+ * exactly on the cells of the lava streams, all volcanic ground).
  */
 function streamProblems(map: GameMap): string[] {
   const problems: string[] = [];
   const wet = new Set<number>();
+  const molten = new Set<number>();
   (map.streams ?? []).forEach((stream, k) => {
     const at = `stream ${k}`;
     if (stream.cells.length < 2) problems.push(`${at}: under two cells`);
@@ -528,9 +551,15 @@ function streamProblems(map: GameMap): string[] {
         return;
       }
       wet.add(cellIndex(map, x, y));
+      if (stream.liquid === "lava") {
+        molten.add(cellIndex(map, x, y));
+        if (cell.terrain !== "volcanic")
+          problems.push(`${at}: (${x},${y}) lava off volcanic ground`);
+      }
       if (
         cell.terrain === "water" ||
         cell.obstacle === "mountain" ||
+        cell.obstacle === "lava" ||
         cell.prop === true
       )
         problems.push(`${at}: (${x},${y}) is not open land or wood`);
@@ -546,6 +575,10 @@ function streamProblems(map: GameMap): string[] {
     if ((cell.stream === true) !== wet.has(i)) {
       const at = `cell (${i % map.width},${Math.floor(i / map.width)})`;
       problems.push(`${at}: stream flag does not match the streams`);
+    }
+    if ((cell.molten === true) !== molten.has(i)) {
+      const at = `cell (${i % map.width},${Math.floor(i / map.width)})`;
+      problems.push(`${at}: molten flag does not match the lava streams`);
     }
   });
   return problems;

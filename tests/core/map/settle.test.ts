@@ -210,9 +210,20 @@ describe("broad biomes on generated maps", { timeout: HEAVY_TIMEOUT }, () => {
 
   it("moves nothing: only the ground of land cells differs", () => {
     for (const [seed, o] of runs.filter(([s]) => s <= 2)) {
-      const { map, info } = generateMapWithInfo(seed, options(o));
+      // Lava (bead bzc.183) lies on the settled volcanic ground, so it is
+      // left out: no area is ever big enough here.
+      const noLava = {
+        waters: {
+          lava: { ...DEFAULT_GEN_CONFIG.waters.lava, minRegion: Infinity },
+        },
+      };
+      const { map, info } = generateMapWithInfo(seed, {
+        ...options(o),
+        config: noLava,
+      });
       const { map: raw } = generateMapWithInfo(seed, {
         ...options(o),
+        config: noLava,
         settle: false,
       });
       const label = `seed ${seed} ${o.size} ${o.water ?? "none"}`;

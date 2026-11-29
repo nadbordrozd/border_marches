@@ -25,6 +25,7 @@ import type { GameMap, MapObject } from "../../core/map/types";
 import { decorationCells, objectCells } from "../../core/map/types";
 import { decorationKind } from "../../data/decorations";
 import type { DoodadPlacement } from "./doodads";
+import { lavaDepth } from "./lava";
 import { cellField } from "./ground";
 import type { GroundLayout } from "./ground";
 import { hash4 } from "./hash";
@@ -168,6 +169,7 @@ function clear(
         cell.terrain !== terrain ||
         cell.road ||
         cell.stream === true ||
+        cell.obstacle === "lava" ||
         featured.has(index)
       )
         return false;
@@ -179,7 +181,10 @@ function clear(
     [box.x0, box.y1 - 1],
     [box.x1 - 1, box.y1 - 1],
   ] as const)
-    if (cellField(layout.land, map.width, map.height, x, y).f < 0.8)
+    if (
+      cellField(layout.land, map.width, map.height, x, y).f < 0.8 ||
+      (layout.lava !== null && lavaDepth(layout.lava, x, y) > -14)
+    )
       return false;
   return true;
 }

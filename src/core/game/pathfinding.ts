@@ -63,6 +63,7 @@ import {
   ROAD_MOVE_COST,
   TERRAIN_MOVE_COST,
   STREAM_WADE_COST,
+  LAVA_FORD_COST,
 } from "../../data/movement.ts";
 import {
   armyFightValue,
@@ -717,9 +718,10 @@ export function stepCost(
     );
     base = c > NATIVE_MOVE_COST ? Math.max(NATIVE_MOVE_COST, c - reduce) : c;
   }
-  // Wading a stream (bead bzc.182); a road crosses it by a bridge.
+  // Wading a stream (bead bzc.182) or fording a lava stream (bzc.183); a
+  // road crosses either by a bridge.
   if (to.stream === true && !to.road && to.obstacle === "none")
-    base += STREAM_WADE_COST;
+    base += to.molten === true ? LAVA_FORD_COST : STREAM_WADE_COST;
   return fx !== tx && fy !== ty ? diagonalCost(base) : base;
 }
 

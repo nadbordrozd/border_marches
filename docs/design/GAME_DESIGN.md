@@ -173,6 +173,13 @@ orthogonally connected, so it cannot be crossed without wading or a bridge.
 Lakes stay impassable. See
 [MAP_COMPOSITION.md section 14](MAP_COMPOSITION.md#14-bead-bzc182-inland-lakes-and-streams).
 
+**Lava** (bead bzc.183). Volcanic ground has lava lakes, impassable to heroes
+and ships, and lava streams, which work like streams with a higher price:
+stepping onto one costs 100 more than the ground there (141 more
+diagonally), native terrain or not. A road crosses by a stone bridge at no
+extra cost. Lava does no damage. See
+[MAP_COMPOSITION.md section 15](MAP_COMPOSITION.md#15-bead-bzc183-lava-lakes-and-lava-streams).
+
 ### 7.2 Interaction
 
 | Object         | What happens                                                                                                                                                                                                                                                                                                                                                              |

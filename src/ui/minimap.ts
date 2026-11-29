@@ -1,7 +1,7 @@
 /**
  * The adventure screen's minimap: one pixel block per cell with terrain
  * colours, obstacles (impassable props among them, as forest or rock), sea
- * reefs (rock dots in the water), roads, streams,
+ * reefs (rock dots in the water), roads, streams and lava,
  * towns and mines in owner colours, the heroes,
  * dark parchment over unexplored cells inside a one-pixel map border, and
  * the viewport rectangle.
@@ -67,6 +67,9 @@ export const REEF_ROCK: Rgb = [0x93, 0xa6, 0xae];
 const ROAD: Rgb = [0xc8, 0xb0, 0x80];
 /** A stream (bead bzc.182): lighter than any lake; its bridges show as road. */
 export const STREAM: Rgb = [0x6c, 0xbc, 0xe4];
+/** A lava lake and a lava stream (bead bzc.183): bright on the dark ground. */
+export const LAVA: Rgb = [0xff, 0x5c, 0x10];
+export const LAVA_STREAM: Rgb = [0xf0, 0x9a, 0x28];
 
 export function ownerColour(owner: number | null): Rgb {
   return owner === null
@@ -127,9 +130,11 @@ export function minimapPixels(
     if (cell.terrain === "water" && cell.deep === true) c = DEEP_WATER;
     if (cell.obstacle === "mountain") c = MOUNTAIN;
     else if (cell.obstacle === "forest") c = FOREST;
+    else if (cell.obstacle === "lava") c = LAVA;
     else if (cell.prop === true) c = propColour(state, i);
     else if (cell.road) c = ROAD;
-    else if (cell.stream === true) c = STREAM;
+    else if (cell.stream === true)
+      c = cell.molten === true ? LAVA_STREAM : STREAM;
     put(i, c);
   }
   for (const obj of map.objects) {
