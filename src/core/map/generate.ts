@@ -34,7 +34,10 @@
  *             start kits, pocket treasure (big pockets: treasure
  *             clearings), the rare big sites, zone fill, roads between
  *             towns, guards sized by the value they hold (gen/objects.ts)
- * 9. decorations  passable decorations and impassable props, clear of
+ * 9. settle   the finished map's ground smoothed into broad biomes with no
+ *             small enclaves (gen/settle.ts, bead bzc.186); only the
+ *             ground changes
+ * 10. decorations  passable decorations and impassable props, clear of
  *             every way, object and corridor (decorate.ts)
  *
  * Water (bead bzc.155, docs/design/NAVAL.md 8 and 21): with a water mode
@@ -71,6 +74,7 @@ import {
 import { placeCandy } from "./gen/candy.ts";
 import { placeSwamp } from "./gen/swamp.ts";
 import { furnishMap } from "./gen/litter.ts";
+import { settleGround } from "./gen/settle.ts";
 import { placeObjects, placeTowns } from "./gen/objects.ts";
 import { withLootWithout } from "./gen/contents.ts";
 import { O, TERRAIN_OF, newState } from "./gen/state.ts";
@@ -127,6 +131,11 @@ export interface GenerateOptions {
    * Default true; a named map turns it off and decorates after its edits.
    */
   decorations?: boolean;
+  /**
+   * Settle the ground into broad biomes (gen/settle.ts, bead bzc.186).
+   * Default true; a named map turns it off and settles after its edits.
+   */
+  settle?: boolean;
   /**
    * Water (docs/design/NAVAL.md 8.1, bead bzc.155): "none" (the default)
    * is today's generator byte for byte, never naval; "coast", "inland"
@@ -329,6 +338,11 @@ function generateResolved(
     map.naval = true;
     // Bead bzc.173: currents on Inland Sea and Islands maps.
     if (sea.currents.length > 0) map.currents = sea.currents;
+  }
+  // Broad biomes: smooth borders, no small enclaves (bzc.186).
+  if (options.settle !== false) {
+    settleGround(map, cfg.terrain.settle, { reefs: sea?.reefs ?? [] });
+    lap("settle");
   }
   // Bottleneck guards, dead-end clusters, loose things and no empty
   // patches (bzc.181).

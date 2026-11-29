@@ -39,6 +39,7 @@ import { openGround } from "./chokepoints.ts";
 import { DAY_MP, startTownsOf, travelCosts } from "./fairness.ts";
 import { fortifyObjects, strengthenGarrisons } from "./gen/fortify.ts";
 import { furnishMap } from "./gen/litter.ts";
+import { settleGround } from "./gen/settle.ts";
 import {
   DEFAULT_GEN_CONFIG,
   corridorCells,
@@ -331,12 +332,16 @@ function generateNamedBaseWithInfo(def: NamedMapDef): {
   own(o: MapObject): boolean;
   /** The zone's free value at a cell (loose things stay below it). */
   freeBelow(cell: number): number;
+  /** The strait reefs of a naval base. */
+  reefs: readonly number[];
 } {
   const { map, info } = generateMapWithInfo(def.seed, {
     size: def.size,
     players: def.players,
     activePlayers: def.players,
     decorations: false,
+    // The ground settles after the edits (buildNamedMap, bead bzc.186).
+    settle: false,
     config: namedConfig(def),
     ...(def.gen?.water !== undefined ? { water: def.gen.water } : {}),
   });
@@ -345,7 +350,8 @@ function generateNamedBaseWithInfo(def: NamedMapDef): {
   const own = (o: MapObject): boolean =>
     home.has(o.id) || role(o.y * map.width + o.x) === "start";
   const freeBelow = (i: number): number => FREE_VALUE[role(i)];
-  return { map, corridors: corridorCells(info), own, freeBelow };
+  const reefs = info.sea?.reefs ?? [];
+  return { map, corridors: corridorCells(info), own, freeBelow, reefs };
 }
 
 /**
@@ -776,7 +782,8 @@ function startCell(map: GameMap): number {
 export function buildNamedMap(defOrId: NamedMapDef | string): GameMap {
   const def = typeof defOrId === "string" ? findNamedMap(defOrId) : defOrId;
   if (def === undefined) throw new Error(`no named map ${String(defOrId)}`);
-  const { map, corridors, own, freeBelow } = generateNamedBaseWithInfo(def);
+  const { map, corridors, own, freeBelow, reefs } =
+    generateNamedBaseWithInfo(def);
   // Start towns carry their seat's recommended faction, so the map (and
   // its poster) draws each start in its faction's art; a game re-seats
   // them from the actual setup (newGame).
@@ -807,6 +814,17 @@ export function buildNamedMap(defOrId: NamedMapDef | string): GameMap {
   // classes, neutral garrisons grow, and the map is furnished (bottleneck
   // guards, dead-end clusters, loose things, no empty patches).
   const cfg = resolveConfig();
+  // Bead bzc.186: broad biomes, as on a random map; ground the edits
+  // painted stays as drawn (a reef the edits opened is a reef no more).
+  // Before the guards rise, so "within the first days" is measured on the
+  // ground the game walks.
+  const repainted = def.edits.flatMap((e) =>
+    e.op === "terrain" ? e.cells.map(([x, y]) => cellIndex(map, x, y)) : [],
+  );
+  settleGround(map, cfg.terrain.settle, {
+    painted: repainted,
+    reefs: reefs.filter((i) => map.cells[i]?.obstacle !== "none"),
+  });
   // What a start reaches within the first days stays as the map was
   // balanced, as do the starts' own.
   const starts = startTownsOf(map).map((t) =>

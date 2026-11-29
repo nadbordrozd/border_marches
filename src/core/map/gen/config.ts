@@ -217,6 +217,17 @@ export interface GenConfig {
     /** Majority-filter rounds that round off terrain borders. */
     smoothRounds: number;
     /**
+     * Broad biomes (bead bzc.186, gen/settle.ts): the last pass over the
+     * finished map's ground smooths its borders and leaves no region of
+     * one ground smaller than `minPatch` inside another.
+     */
+    settle: {
+      minPatch: number;
+      sigma: number;
+      bend: number;
+      bendScale: number;
+    };
+    /**
      * Volcanic ground (bead bzc.83): on some maps a wild zone away from the
      * starts is volcanic (gen/terrain.ts placeVolcanic), its own random
      * stream, so the other zones and stages draw what they drew before.
@@ -868,6 +879,7 @@ export const DEFAULT_GEN_CONFIG: GenConfig = {
     patchScale: 7,
     minRegion: 6,
     smoothRounds: 2,
+    settle: { minPatch: 50, sigma: 1.6, bend: 2, bendScale: 7 },
     volcanic: {
       chance: { S: 0.35, SM: 0.5, M: 0.6, L: 0.75, XL: 0.85 },
       maxZones: { S: 1, SM: 1, M: 2, L: 3, XL: 4 },

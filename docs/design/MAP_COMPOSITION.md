@@ -642,6 +642,51 @@ and joiners are not guards and keep their creatures.
 retaliation; with every creature eligible some do (Late King, Taffy
 Wrangler), outside start areas too.
 
+## 13. Bead bzc.186: broad biomes
+
+The user: "the biome patches on all the maps are a bit too small and jagged.
+Make them a bit bigger. or at least avoid these small patches of one terrain
+in another".
+
+**Why they were small and jagged.** Every zone has a secondary ground over
+22-34 % of it in patches from 7-cell noise, and a patch only had to be 6 cells.
+Zone borders carry a fine warp (3 cells) and the wobble pass adds 2-cell
+tongues to any straight ground edge; the renderer's brush cut them by up to
+15 px more.
+
+**The settling (`gen/settle.ts`, `terrain.settle`).** The last step on the
+ground, before furnishing and decorations (named maps: after their edits,
+before the guards rise). It changes only which ground a land cell has: no
+water, obstacle, road or object moves, so layouts and named bases are as they
+were.
+
+1. Every cell takes the ground with the most weight round it (Gaussian,
+   `sigma` 1.6 cells), the vote read up to `bend` (2) cells aside by a slow
+   noise so long borders curve.
+2. A 4-connected region of one ground under `minPatch` (50) cells that
+   touches another ground joins the neighbour it shares most edges with. Only
+   an islet of one ground may be smaller.
+
+A biome's sites keep their biome and the Candy and Deepforge buildings their
+native ground (a small region round them grows to 50 cells); ground a named
+map's edits painted stays; sea reefs are left out. The brush amplitude went
+from 11 to 7 ([grounds.md](../art/classes/grounds.md)).
+
+| Means of 12 seeds (4 for XL)   | S          | M           | L           | XL           |
+| ------------------------------ | ---------- | ----------- | ----------- | ------------ |
+| Regions per map, before / now  | 14.1 / 6.8 | 39.4 / 18.3 | 82.3 / 39.0 | 134.0 / 63.3 |
+| Median region (cells)          | 48 / 178   | 48 / 241    | 52 / 276    | 55 / 277     |
+| Regions under 30 cells per map | 5.8 / 0    | 14.8 / 0    | 29.1 / 0    | 45.8 / 0     |
+
+Ground boundaries between cells fell by 30-40 % (0.24 to 0.15-0.17 per land
+cell). Generator ground runs longer than 3 cells are now ordinary (the
+renderer bends them); only runs over 8 stay rare.
+
+**Rules that read the ground.** Travel costs follow the settled ground (the
+named maps' start-to-start days moved by at most 0.05). Guards are drawn after
+the settling (bead bzc.184, `guard-roll.ts`), so a land's own creatures follow
+the ground they stand on.
+
 [rmg]: https://vcmi.eu/developers/RMG_Description/
 [tpl]: https://vcmi.eu/modders/Random_Map_Template
 [tp]: https://sources.debian.org/src/vcmi/1.6.5%2Bdfsg-2/lib/rmg/modificators/TreasurePlacer.cpp

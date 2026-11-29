@@ -269,13 +269,14 @@ export interface EdgeMask {
  * The mask transition (bead bzc.127 experiment C, bead bzc.138): a higher
  * ground reaches `base` px past the smooth field's contour plus `amp` times
  * the brush (in [-range, range]), so lobes, bites and droplets run both
- * ways. Amp 11 keeps every lobe inside the 3 x 3 rank neighbourhood (the
+ * ways. Amp 7 since bead bzc.186 (the user: patches "too small and
+ * jagged"; it was 11), well inside the 3 x 3 rank neighbourhood (the
  * lab clipped at 15). Under the cut the lower ground gets a 1 px dark line
  * (`line` px) and a dithered rim band (RIM width), within `band` px.
  */
 export const EDGE = {
   base: 2,
-  amp: 11,
+  amp: 7,
   range: 1.4,
   line: 1.2,
   band: 6,

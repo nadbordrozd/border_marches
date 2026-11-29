@@ -113,6 +113,11 @@ export interface SeaReport {
   docks: number[];
   /** The currents (bead bzc.173; Inland Sea and Islands). */
   currents: SeaCurrent[];
+  /**
+   * Cells of the strait reefs (row-major): rock that reads as part of the
+   * sea, which the ground settling leaves alone (bead bzc.186).
+   */
+  reefs: number[];
   /** Sea and coastal objects placed, by type. */
   placed: Record<string, number>;
   /** Sea guards placed (straits and objects). */
@@ -412,6 +417,7 @@ export function placeSea(st: GenState): SeaReport {
     landings: {},
     docks: [],
     currents: [],
+    reefs: [],
     placed: {},
     seaGuards: 0,
     unplaced: 0,
@@ -800,6 +806,7 @@ export function placeSea(st: GenState): SeaReport {
       straits: pending,
     });
   }
+  for (let i = 0; i < g.n; i++) if (reef[i] === 1) report.reefs.push(i);
   // Water cut off by a reef from its sea is no sea of it.
   const live = components(g, (i) => isSea(i), 4);
   live.cells.forEach((cells) => {

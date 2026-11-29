@@ -354,12 +354,16 @@ describe("generateMap", { timeout: HEAVY_TIMEOUT }, () => {
     // Straight runs of one boundary along a cell line: between Mountain
     // and anything else, and between two grounds on open land. Before bead
     // xaj.21 seeds 1-20 had 420 range runs of 4+ cells (24 of 8+) and 220
-    // ground runs of 4+; the wobble pass keeps them rare and short.
+    // ground runs of 4+; the wobble pass keeps them rare and short. Since
+    // bead bzc.186 the ground is settled into broad, smooth biomes (the
+    // user: the patches were "too small and jagged"), so a ground border
+    // may run straight for a few cells (the renderer bends it, ground.ts
+    // borderLevel); only long straight ground runs stay rare.
     let edges = 0;
     let long = 0;
     let veryLong = 0;
     let ground = 0;
-    let groundLong = 0;
+    let groundVeryLong = 0;
     for (const seed of SEEDS) {
       const { map } = gen(seed);
       const c = (x: number, y: number) => map.cells[y * map.width + x]!;
@@ -423,14 +427,14 @@ describe("generateMap", { timeout: HEAVY_TIMEOUT }, () => {
         return a.terrain === b.terrain ? "" : `${a.terrain}>${b.terrain}`;
       });
       ground += soil.length;
-      groundLong += soil.filter((r) => r.len > 3).length;
+      groundVeryLong += soil.filter((r) => r.len > 8).length;
     }
     expect(long / edges).toBeLessThan(0.045);
     // A run beside a town yard or pass mouth, or along the map-edge frame,
     // may stay (bead xaj.22: three in 50 maps, all three along the frame);
     // elsewhere long straight range edges stay rare.
     expect(veryLong).toBeLessThanOrEqual(3);
-    expect(groundLong / ground).toBeLessThan(0.025);
+    expect(groundVeryLong / ground).toBeLessThan(0.004);
   });
 
   it("builds every mountain from 2x2 blocks (50 seeds, plus S and L)", () => {

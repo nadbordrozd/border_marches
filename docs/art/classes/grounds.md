@@ -290,10 +290,14 @@ weight, plus a slow periodic noise, 0.7): byte v is an edge value
 640 px chunks):
 
 - *Borders* (`groundEdgeAt`, replacing the Pulp Wars spill): the higher
-  ground reaches 2 px past the smooth field's meandering contour plus 11 x
+  ground reaches 2 px past the smooth field's meandering contour plus 7 x
   the brush (read at an offset per rank), so lobes, bites and droplets run
-  both ways, about +-13 px, in hard pixel steps. 11 keeps every lobe inside
-  the 3 x 3 rank neighbourhood (the lab clipped at 15). The lower ground
+  both ways, about +-10 px, in hard pixel steps. It was 11 (+-15 px) until
+  bead bzc.186 (the user found the biome patches "too small and jagged"; the
+  same bead settles the map's ground into broad biomes,
+  [MAP_COMPOSITION.md](../../design/MAP_COMPOSITION.md) section 13); it may
+  not pass 11, which keeps every lobe inside the 3 x 3 rank neighbourhood
+  (the lab clipped at 15). The lower ground
   under the cut gets a 1 px dark line and a 3-5 px rim band dithered by a
   Bayer threshold (`RIM`, per lower ground).
 - *Drift* (`ground-noise.ts` `driftField`): two scales of value noise
