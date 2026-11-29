@@ -151,6 +151,18 @@ onto the creatures' own Holds:
 | Shielded  | Gumshoe, Dead to Rights      | Its shots ignore Shielded (CONTENT_CREATURES 2 always said so; now the engine does) |
 | Shielded  | Ogre, Hurl                   | Never works on a Shielded stack                                                     |
 
+Bead `border_marches-bzc.190` ([CREATURES_V3.md](CREATURES_V3.md) 3.6)
+then took the condition rules off the strays: the creature entries above
+and below for the Gremlin (Hushed), Notary (Stamp), Whipping Boy
+(Scapegoat), Loan Shark (Fired Up, Reckoning), Bog Leech (Leeched),
+Lagoon Lurker (Drenched), Fire-Eater (fire), Rime Walrus (Frozen,
+Drenched), Tin Titan (Shielded), Prize Pumpkin (Ripening), Winder (Delayed,
+Quickened), Newsie (Quickened), Rigger (fire, brambles), Gumshoe (Shielded,
+Hushed), Deep-Sea Diver (Warded) and Lamplighter (fire as a user) are gone,
+as are the combos of section 5 that open with them. The Lamplighter now
+makes Burning and the Winder Slowed. Accepted (CREATURES_V3 6): the basic
+game comes before the condition web.
+
 The standard kinds are exempt: for several of them (Jinxed, Asleep,
 Turned) the kind's own rule is the payoff, and the factions will add
 named users.

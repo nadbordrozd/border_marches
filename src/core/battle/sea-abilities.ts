@@ -23,6 +23,7 @@
 import { SEA_ABILITY_TEXT } from "../../data/sea.ts";
 import type { SeaAbilityId } from "../../data/types.ts";
 import { abilityParam, isAlive } from "./abilities.ts";
+import { againstTheHurt } from "./creature-abilities.ts";
 import { hexDistance, isAdjacent } from "./hex.ts";
 import {
   hasAbility,
@@ -170,16 +171,11 @@ export function registerSeaAbilities(): void {
 
   registerAbility({
     ...info("blood-in-the-water"),
-    damageMultiplier(ctx, owner) {
-      if (owner.id !== ctx.attacker.id) return null;
-      const d = ctx.defender;
-      if (d.count >= d.initialCount) return null;
-      return {
-        source: "blood-in-the-water",
-        label: "Blood in the Water",
-        percent: BLOOD_IN_THE_WATER_PERCENT,
-      };
-    },
+    ...againstTheHurt(
+      "blood-in-the-water",
+      "Blood in the Water",
+      BLOOD_IN_THE_WATER_PERCENT,
+    ),
   });
 
   registerAbility(

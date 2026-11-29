@@ -211,7 +211,7 @@ Each has at most one simple, deterministic ability.
 |    1 | Skeleton              |   9 |   5 |   4 |   2 |     4 |     - | **Bony**: ranged attacks deal half damage to it                            |   62 |
 |    2 | Bomb Chucker (ranged) |  12 |   6 |   3 |   3 |     4 |     8 | -                                                                          |  109 |
 |    2 | Wolf Rider            |  18 |   7 |   5 |   4 |     8 |     - | -                                                                          |  136 |
-|    3 | Orc Brute             |  28 |   9 |   6 |   6 |     4 |     - | -                                                                          |  227 |
+|    3 | Orc Brute             |  28 |   9 |   6 |   6 |     4 |     - | **Bully**: +50% damage to a stack that has lost creatures                  |  227 |
 |    4 | Troll                 |  50 |  11 |   9 |  10 |     5 |     - | **Regenerate**: at the start of its turn its top creature heals to full HP |  447 |
 |    5 | Ogre                  |  90 |  14 |  12 |  16 |     4 |     - | -                                                                          |  873 |
 |    6 | Orc Warboss           | 140 |  17 |  15 |  30 |     6 |     - | **Warcry**: other friendly stacks adjacent to the Warboss get +2 Defense   | 1685 |

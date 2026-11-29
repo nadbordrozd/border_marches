@@ -10,6 +10,8 @@
  */
 import { isNavalMap, isWithCurrent, seaMask } from "../game/naval.ts";
 import { CURRENT_STEP_COST, SEA_STEP_COST } from "../../data/naval.ts";
+import { getCreature } from "../../data/creatures.ts";
+import { guardStrength } from "../../data/guardPool.ts";
 import { DEFAULT_GEN_CONFIG } from "./gen/config.ts";
 import type { GameMap, MapObject, ResourceId } from "./types.ts";
 import { DIRECTIONS_8, cellAt, inBounds, isPassable } from "./types.ts";
@@ -213,6 +215,11 @@ function pickupValue(o: MapObject): number {
 
 /** Fairness numbers per start and between starts. */
 export function startFairness(map: GameMap): FairnessReport {
+  const strengthOf = (o: MapObject): number =>
+    guardStrength(
+      getCreature(String(o.data["creature"])),
+      Number(o.data["count"]),
+    );
   const w = map.width;
   const starts = startTownsOf(map);
   const zoc = zonesOfControl(map);
@@ -258,9 +265,10 @@ export function startFairness(map: GameMap): FairnessReport {
         .reduce((n, o) => n + pickupValue(o), 0),
       freeMines: mines.filter((o) => at(free, o) <= 2).length,
       nearSites: sites.filter((o) => at(d, o) <= 3).length,
+      // As fights, not bodies: a shooting stack is thinner on purpose.
       nearGuards: stacks
         .filter((o) => at(d, o) <= 2)
-        .reduce((n, o) => n + Number(o.data["fv"] ?? 0), 0),
+        .reduce((n, o) => n + strengthOf(o), 0),
     });
   }
   if (isNavalMap(map)) navalFairness(map, starts, report);

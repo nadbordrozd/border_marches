@@ -15,11 +15,16 @@
  * Kraken of the Hold's strait, every bank but the wild ones
  * ({@link WILD_BANKS}) and their champions, the Warlord's Hold, and whatever
  * a named map's edit drew by creature.
+ *
+ * A drawn stack of shooters is three quarters of the count its strength
+ * asks for ({@link guardCount}, CREATURES_V3 3.6). The draw itself is the
+ * same whether the creature drawn shoots or not.
  */
 import { getCreature } from "../../data/creatures.ts";
 import { BANK_CHAMPIONS } from "../../data/guardClasses.ts";
 import {
   guardCandidates,
+  guardCount,
   guardWeights,
   tierFightValue,
 } from "../../data/guardPool.ts";
@@ -99,7 +104,7 @@ function draw(
       terrain,
     ),
   );
-  return stackOf(picked.creature, picked.count);
+  return stackOf(picked.creature, guardCount(picked.creature, picked.count));
 }
 
 /** A stack of `c` with about `count`, inside the guard's bounds. */
@@ -264,7 +269,9 @@ function openSlots(map: GameMap, ctx: GuardContext): Slot[] {
         continue;
       const garrison = o.data["garrison"];
       if (!Array.isArray(garrison)) continue;
-      (garrison as Stacks).forEach((s, i) => add("garrison", i, s, false));
+      // A garrison that near a start keeps the start's own rule (bzc.190).
+      const tame = near(o);
+      (garrison as Stacks).forEach((s, i) => add("garrison", i, s, tame));
     } else if (WILD_BANKS.includes(String(o.data["type"]))) {
       const guard = o.data["guard"];
       if (!Array.isArray(guard)) continue;

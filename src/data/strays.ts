@@ -57,45 +57,45 @@ type Row = [
 
 const ROWS: readonly Row[] = [
   // prettier-ignore
-  ["bellhop", "Bellhop", "Bellhops", 1, 7, 3, 4, 1, 6, 0, 36, "wreck", ["heartened", "shaken"], "carry", "stray-bellhop"],
+  ["bellhop", "Bellhop", "Bellhops", 1, 7, 3, 4, 1, 6, 0, 36, "wreck", ["heartened", "shaken"], "thick-skin", "stray-bellhop"],
   // prettier-ignore
-  ["whipping-boy", "Whipping Boy", "Whipping Boys", 1, 14, 2, 3, 1, 5, 0, 47, "corpse", [], "takes-the-blame", "stray-whipping-boy"],
+  ["whipping-boy", "Whipping Boy", "Whipping Boys", 1, 14, 2, 3, 1, 5, 0, 47, "corpse", [], "takes-a-beating", "stray-whipping-boy"],
   // prettier-ignore
-  ["gremlin", "Gremlin", "Gremlins", 1, 6, 5, 2, 2, 7, 0, 47, "corpse", [], "sabotage", "cult-imp"],
+  ["gremlin", "Gremlin", "Gremlins", 1, 6, 5, 2, 2, 7, 0, 47, "corpse", [], "skittish", "cult-imp"],
   // prettier-ignore
-  ["lamplighter", "Lamplighter", "Lamplighters", 1, 9, 4, 3, 2, 4, 0, 57, "corpse", [], "light-up", "stray-lamplighter"],
+  ["lamplighter", "Lamplighter", "Lamplighters", 1, 9, 4, 3, 2, 4, 0, 57, "corpse", [], "torch", "stray-lamplighter"],
   // prettier-ignore
-  ["newsie", "Newsie", "Newsies", 1, 6, 4, 2, 2, 5, 6, 56, "corpse", [], "extra", "stray-newsie"],
+  ["newsie", "Newsie", "Newsies", 1, 6, 4, 2, 2, 5, 4, 56, "corpse", [], "extra-extra", "stray-newsie"],
   // prettier-ignore
-  ["notary", "Notary", "Notaries", 2, 16, 5, 6, 3, 5, 0, 107, "nothing", ["heartened", "shaken"], "stamp", "stray-notary"],
+  ["notary", "Notary", "Notaries", 2, 16, 5, 6, 3, 5, 0, 107, "nothing", ["heartened", "shaken"], "objection", "stray-notary"],
   // prettier-ignore
-  ["crooner", "Crooner", "Crooners", 2, 12, 6, 3, 3, 5, 8, 109, "corpse", [], "croon", "stray-crooner"],
+  ["crooner", "Crooner", "Crooners", 2, 12, 6, 3, 3, 5, 4, 109, "corpse", [], "croon", "stray-crooner"],
   // prettier-ignore
-  ["bog-leech", "Bog Leech", "Bog Leeches", 2, 15, 7, 4, 3, 6, 0, 104, "nothing", [], "latch", "cult-tentacle"],
+  ["bog-leech", "Bog Leech", "Bog Leeches", 2, 15, 7, 4, 3, 6, 0, 104, "nothing", [], "bloodsucker", "cult-tentacle"],
   // prettier-ignore
-  ["loan-shark", "Loan Shark", "Loan Sharks", 2, 14, 6, 5, 4, 5, 0, 116, "corpse", [], "advance", "stray-loan-shark"],
+  ["loan-shark", "Loan Shark", "Loan Sharks", 2, 14, 6, 5, 4, 5, 0, 116, "corpse", [], "interest", "stray-loan-shark"],
   // prettier-ignore
-  ["winder", "Winder", "Winders", 3, 26, 8, 8, 5, 5, 0, 205, "wreck", ["heartened", "shaken"], "wind-up", "dwarf-clockwork-gunner"],
+  ["winder", "Winder", "Winders", 3, 26, 8, 8, 5, 5, 0, 205, "wreck", ["heartened", "shaken"], "wind-down", "dwarf-clockwork-gunner"],
   // prettier-ignore
   ["groundskeeper", "Groundskeeper", "Groundskeepers", 3, 32, 7, 9, 5, 4, 0, 228, "nothing", [], "tend", "stray-groundskeeper"],
   // prettier-ignore
-  ["rigger", "Rigger", "Riggers", 3, 22, 9, 5, 5, 6, 6, 223, "corpse", [], "tow", "dwarf-engineer"],
+  ["rigger", "Rigger", "Riggers", 3, 22, 9, 5, 5, 6, 4, 223, "corpse", [], "close-work", "dwarf-engineer"],
   // prettier-ignore
-  ["gumshoe", "Gumshoe", "Gumshoes", 3, 24, 9, 6, 6, 5, 8, 263, "corpse", [], "dead-to-rights", "stray-gumshoe"],
+  ["gumshoe", "Gumshoe", "Gumshoes", 3, 24, 9, 6, 6, 5, 4, 263, "corpse", [], "wounding-shot", "stray-gumshoe"],
   // prettier-ignore
-  ["deep-sea-diver", "Deep-Sea Diver", "Deep-Sea Divers", 3, 34, 8, 10, 6, 3, 0, 271, "wreck", [], "pressure-suit", "stray-deep-sea-diver"],
+  ["deep-sea-diver", "Deep-Sea Diver", "Deep-Sea Divers", 3, 34, 8, 10, 6, 3, 0, 271, "wreck", [], "diving-suit", "stray-deep-sea-diver"],
   // prettier-ignore
   ["sexton", "Sexton", "Sextons", 4, 45, 10, 10, 9, 5, 0, 402, "nothing", [], "night-shift", "stray-sexton"],
   // prettier-ignore
-  ["lagoon-lurker", "Lagoon Lurker", "Lagoon Lurkers", 4, 55, 12, 8, 10, 5, 0, 469, "corpse", [], "drag-under", "cult-frog-unit"],
+  ["lagoon-lurker", "Lagoon Lurker", "Lagoon Lurkers", 4, 55, 12, 8, 10, 5, 0, 469, "corpse", [], "ambush", "cult-frog-unit"],
   // prettier-ignore
-  ["fire-eater", "Fire-Eater", "Fire-Eaters", 4, 44, 11, 8, 9, 5, 0, 388, "corpse", ["burning"], "breath", "stray-fire-eater"],
+  ["fire-eater", "Fire-Eater", "Fire-Eaters", 4, 44, 11, 8, 9, 5, 0, 388, "corpse", ["burning"], "fire-breath", "stray-fire-eater"],
   // prettier-ignore
-  ["rime-walrus", "Rime Walrus", "Rime Walruses", 5, 95, 13, 13, 15, 4, 0, 868, "corpse", ["frozen"], "cold-front", "ice-folk-walrus"],
+  ["rime-walrus", "Rime Walrus", "Rime Walruses", 5, 95, 13, 13, 15, 4, 0, 868, "corpse", ["frozen"], "blubber", "ice-folk-walrus"],
   // prettier-ignore
-  ["tin-titan", "Tin Titan", "Tin Titans", 5, 100, 14, 14, 14, 4, 0, 898, "wreck", ["heartened", "shaken"], "stand-behind-me", "dwarf-brass-titan"],
+  ["tin-titan", "Tin Titan", "Tin Titans", 5, 100, 14, 14, 14, 4, 0, 898, "wreck", ["heartened", "shaken"], "bulwark", "dwarf-brass-titan"],
   // prettier-ignore
-  ["prize-pumpkin", "Prize Pumpkin", "Prize Pumpkins", 5, 85, 12, 12, 14, 4, 0, 759, "nothing", [], "late-bloomer", "stray-prize-pumpkin"],
+  ["prize-pumpkin", "Prize Pumpkin", "Prize Pumpkins", 5, 85, 12, 12, 14, 4, 0, 759, "nothing", [], "regrowth", "stray-prize-pumpkin"],
   // prettier-ignore
   ["beanstalk-giant", "Beanstalk Giant", "Beanstalk Giants", 6, 160, 17, 14, 28, 5, 0, 1707, "corpse", [], "giant-stomp", "stray-beanstalk-giant"],
 ];
@@ -272,10 +272,69 @@ export const HUT_STRAYS: readonly StrayCreatureId[] = GUARD_CREATURE_IDS.filter(
 export const LODGE_CARETAKERS: readonly StrayCreatureId[] =
   GUARD_CREATURE_IDS.filter((id) => STRAY_HOMES[id].dwelling === "lodge");
 
+/** Torch: the most Harm its Burning does (as Torch's text says). */
+export const TORCH_MAX = 15;
+/** Bulwark's Defense for the friends next to it. */
+export const BULWARK_DEFENSE = 2;
+
 /** Ability names and rules for tooltips (CONTENT_CREATURES section 2). */
 export const STRAY_ABILITY_TEXT: Readonly<
   Record<StrayAbilityId, { name: string; text: string }>
 > = {
+  // Creatures v3 (CREATURES_V3 3.6 and 8): what the roster has.
+  "thick-skin": { name: "Thick Skin", text: "Retaliates twice a round." },
+  "takes-a-beating": {
+    name: "Takes a Beating",
+    text: "Retaliates twice a round.",
+  },
+  skittish: {
+    name: "Skittish",
+    text: "Strikes and returns to where it started.",
+  },
+  torch: {
+    name: "Torch",
+    text: "What it hits burns for 2 rounds: 1 Harm per Lamplighter (at most 15) at its turn start.",
+  },
+  "extra-extra": { name: "Extra, Extra", text: "Shoots twice." },
+  objection: { name: "Objection", text: "When attacked, strikes first." },
+  bloodsucker: {
+    name: "Bloodsucker",
+    text: "Its attacks heal it for half the damage they deal, reviving its fallen.",
+  },
+  interest: { name: "Interest", text: "Attacks twice." },
+  "wind-down": {
+    name: "Wind Down",
+    text: "What it attacks loses 1 Speed until the end of the next round.",
+  },
+  "close-work": {
+    name: "Close Work",
+    text: "Fights at full strength with enemies next to it.",
+  },
+  "wounding-shot": {
+    name: "Wounding Shot",
+    text: "What it hits has -3 Defense until the end of the next round.",
+  },
+  "diving-suit": { name: "Diving Suit", text: "Shots do half damage to it." },
+  ambush: { name: "Ambush", text: "When attacked, strikes first." },
+  "fire-breath": {
+    name: "Fire Breath",
+    text: "Also hits the stack behind the target.",
+  },
+  blubber: {
+    name: "Blubber",
+    text: "The first melee blow on it each round does half damage.",
+  },
+  bulwark: {
+    name: "Bulwark",
+    text: "Friends next to it have +2 Defense (two Bulwarks do not add up).",
+  },
+  regrowth: {
+    name: "Regrowth",
+    text: "At the start of its turn its top creature heals to full health.",
+  },
+  // Croon, Tend, Night Shift and Stomp below are still the creatures', and
+  // the two summons' own. The rest no creature has any more: they stay
+  // registered for old battle saves.
   carry: {
     name: "Carry",
     text: "Once per battle, instead of attacking: move one condition from a stack next to the Bellhops onto another stack next to them.",
@@ -334,7 +393,7 @@ export const STRAY_ABILITY_TEXT: Readonly<
   },
   "night-shift": {
     name: "Night Shift",
-    text: "Creature caster: the Sextons cast Second Shift, which raises Shades from remains.",
+    text: "Casts once a battle: raises Shades from remains.",
   },
   "drag-under": {
     name: "Drag Under",

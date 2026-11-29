@@ -1,7 +1,12 @@
 /**
- * The strays' and caretakers' abilities (CONTENT_CREATURES section 2, bead
- * bzc.13) in the battle grammar: passive hooks and activated acts, all
- * through the verbs of {@link Effects}.
+ * The neutrals' abilities (CREATURES_V3 3.6, bead bzc.190): the strays and
+ * caretakers, and the Orc Brute's Bully, in the battle grammar. Most are
+ * passive; Tend, Night Shift (and the Siren's song, sea-abilities.ts) are
+ * the activated ones.
+ *
+ * The rules the strays had before (CONTENT_CREATURES section 2 as of bead
+ * bzc.13) that no creature has any more stay registered below, so old
+ * battle saves load.
  *
  * Many abilities make condition kinds of CONTENT_SPELLS (Hushed, Mollified,
  * Warded, Shielded and so on) that magic (src/core/magic/kinds.ts)
@@ -13,9 +18,24 @@
  *
  * Imported for its side effect by the battle resolver.
  */
-import { STRAY_ABILITY_TEXT } from "../../data/strays.ts";
+import {
+  BULWARK_DEFENSE,
+  STRAY_ABILITY_TEXT,
+  TORCH_MAX,
+} from "../../data/strays.ts";
 import type { StrayAbilityId } from "../../data/types.ts";
-import { isAlive } from "./abilities.ts";
+import {
+  ABILITY_HOOKS,
+  abilityParam,
+  isAlive,
+  withinReach,
+} from "./abilities.ts";
+import {
+  againstTheHurt,
+  breath,
+  drain,
+  softFirstBlow,
+} from "./creature-abilities.ts";
 import { hexDistance, inBounds, isAdjacent, sameHex, stepHex } from "./hex.ts";
 import {
   hasAbility,
@@ -179,14 +199,105 @@ function startsBearing(
   };
 }
 
+/** The neutrals' abilities of CREATURES_V3 3.6. */
+function registerNeutralAbilities(): void {
+  registerAbility({ ...info("thick-skin"), retaliations: 2 });
+  registerAbility({ ...info("takes-a-beating"), retaliations: 2 });
+  registerAbility({ ...info("skittish"), strikeAndReturn: true });
+  registerAbility({
+    ...info("torch"),
+    onStrike(ctx, owner) {
+      if (owner.id !== ctx.attacker.id) return null;
+      if (ctx.kind !== "melee" && ctx.kind !== "shot") return null;
+      const target = ctx.defender.id;
+      const size = Math.min(TORCH_MAX, ctx.attacker.count);
+      return (fx) =>
+        tryCondition(fx, target, {
+          kind: "burning",
+          size,
+          clock: 2,
+          source: owner.id,
+        });
+    },
+  });
+  registerAbility({ ...info("extra-extra"), strikesTwice: "shot" });
+  registerAbility({ ...info("objection"), firstStrike: true });
+  registerAbility({ ...info("bloodsucker"), ...drain() });
+  registerAbility({ ...info("interest"), strikesTwice: "melee" });
+  registerAbility(
+    onOwnStrike("wind-down", "melee", () => ({
+      kind: "slowed",
+      size: 1,
+      clock: 2,
+      source: "wind-down",
+    })),
+  );
+  registerAbility({ ...info("close-work"), pointBlank: true });
+  // The Spitter's Venom under the Gumshoes' name.
+  registerAbility({
+    ...info("wounding-shot"),
+    onStrike: (ctx, owner) =>
+      ABILITY_HOOKS.venom.onStrike?.(ctx, owner) ?? null,
+  });
+  // Bony under a diver's name.
+  registerAbility({
+    ...info("diving-suit"),
+    damageMultiplier(ctx, owner) {
+      if (owner.id !== ctx.defender.id || ctx.kind !== "shot") return null;
+      return {
+        source: "diving-suit",
+        label: "Diving Suit",
+        percent: abilityParam("bony", "rangedPercent"),
+      };
+    },
+  });
+  registerAbility({ ...info("ambush"), firstStrike: true });
+  registerAbility({
+    ...info("fire-breath"),
+    ...breath({ label: "Fire Breath" }),
+  });
+  registerAbility({
+    ...info("blubber"),
+    ...softFirstBlow("blubber", "Blubber"),
+  });
+  // An aura like Warcry: it does not stack with itself.
+  registerAbility({
+    ...info("bulwark"),
+    defenseModifier(ctx, owner) {
+      const d = ctx.defender;
+      if (owner.id === d.id || owner.side !== d.side) return null;
+      if (!withinReach(ctx.state, owner, owner, d)) return null;
+      return {
+        source: "bulwark",
+        label: "Bulwark",
+        amount: BULWARK_DEFENSE,
+        stackKey: "bulwark",
+      };
+    },
+  });
+  // Regenerate under a pumpkin's name.
+  registerAbility({
+    ...info("regrowth"),
+    onTurnStart: (fx, owner) =>
+      ABILITY_HOOKS.regenerate.onTurnStart?.(fx, owner),
+  });
+  registerAbility({
+    id: "bully",
+    name: "Bully",
+    description: "+50% damage to a stack that has lost some.",
+    ...againstTheHurt("bully", "Bully"),
+  });
+}
+
 let registered = false;
 
-/** Registers every stray ability once (idempotent). */
+/** Registers every neutral ability once (idempotent). */
 export function registerStrayAbilities(): void {
   if (registered) return;
   registered = true;
+  registerNeutralAbilities();
 
-  // --- Passive abilities ---------------------------------------------------
+  // --- Passive abilities (Croon, Stomp; the rest for old saves) -----------
   registerAbility(
     onOwnStrike("sabotage", "melee", (o) => ({
       kind: "hushed",

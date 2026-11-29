@@ -139,15 +139,15 @@ describe("Swimmer (NAVAL.md 3.1)", () => {
       ].sort(),
     );
     // The strays keep their land ability first.
-    expect(CREATURES["bog-leech"].abilities).toEqual(["latch", "swimmer"]);
+    expect(CREATURES["bog-leech"].abilities).toEqual([
+      "bloodsucker",
+      "swimmer",
+    ]);
     expect(CREATURES["deep-sea-diver"].abilities).toEqual([
-      "pressure-suit",
+      "diving-suit",
       "swimmer",
     ]);
-    expect(CREATURES["lagoon-lurker"].abilities).toEqual([
-      "drag-under",
-      "swimmer",
-    ]);
+    expect(CREATURES["lagoon-lurker"].abilities).toEqual(["ambush", "swimmer"]);
   });
 });
 

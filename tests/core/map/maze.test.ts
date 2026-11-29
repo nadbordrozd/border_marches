@@ -15,6 +15,8 @@ import {
 import type { MapObjectRow } from "../../../src/data/mapObjects.ts";
 import { newGame } from "../../../src/core/game/index.ts";
 import { classFightValue } from "../../../src/data/guardClasses.ts";
+import { getCreature } from "../../../src/data/creatures.ts";
+import { guardStrength } from "../../../src/data/guardPool.ts";
 import { guardClass } from "../../../src/core/map/gen/fortify.ts";
 import { mapDensity, zoneDensity } from "../../../src/core/map/density.ts";
 import {
@@ -147,9 +149,15 @@ describe(
             DEFAULT_GEN_CONFIG.guards.minFightValue
           ) {
             const what = `${label}: ${m.id} fv ${fv} for ${value}`;
-            expect(fv / (value * GUARD_FV_PER_VALUE), what).toBeGreaterThan(
-              0.6,
+            // A shooting stack is three quarters of it (bead bzc.190).
+            const strength = guardStrength(
+              getCreature(String(m.data["creature"])),
+              Number(m.data["count"]),
             );
+            expect(
+              strength / (value * GUARD_FV_PER_VALUE),
+              what,
+            ).toBeGreaterThan(0.6);
             const cls = guardClass(m);
             expect(fv, what).toBeLessThan(
               Math.max(

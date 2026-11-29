@@ -9,7 +9,7 @@
 
 import { COMMANDS } from "../../../data/classes.ts";
 import { withinReach } from "../abilities.ts";
-import { splash } from "../creature-abilities.ts";
+import { drain, splash } from "../creature-abilities.ts";
 import { sameHex } from "../hex.ts";
 import type { Hex } from "../hex.ts";
 import { registerAbility, registerAct } from "../registry.ts";
@@ -93,20 +93,7 @@ export function registerUndead(): void {
     name: "Life Drain",
     description:
       "Its attacks heal it for half the damage they deal, reviving its fallen.",
-    onStrike(ctx, owner) {
-      if (owner.id !== ctx.attacker.id || ctx.kind !== "melee") return null;
-      return (fx) => {
-        const cause = fx.cause;
-        const dealt =
-          cause !== null && cause.type === "damage"
-            ? cause.redirectedTo === null
-              ? cause.hpLost
-              : cause.damage
-            : 0;
-        const x = Math.floor(dealt / 2);
-        if (x > 0) fx.heal(owner.id, x, { revive: true });
-      };
-    },
+    ...drain(),
   });
 
   registerAbility({

@@ -27,7 +27,10 @@ import { creatureAsset } from "../../../src/render/map/scene.ts";
 import { CREATURES, getCreature } from "../../../src/data/creatures.ts";
 import {
   FLYING_ABILITY_IDS,
+  NO_ANSWER_ABILITY_IDS,
   guardCandidates,
+  guardCount,
+  guardStrength,
   guardsSea,
   isTameGuard,
   tierFightValue,
@@ -40,6 +43,9 @@ const monsters = (map: GameMap): MapObject[] =>
 const creatureOf = (o: MapObject): string => String(o.data["creature"]);
 const fvOf = (o: MapObject): number =>
   Number(o.data["count"]) * getCreature(creatureOf(o)).fightValue;
+/** The strength the stack stands for (shooters are three quarters of it). */
+const strengthOf = (o: MapObject): number =>
+  guardStrength(getCreature(creatureOf(o)), Number(o.data["count"]));
 const atSea = (map: GameMap, o: MapObject): boolean =>
   map.cells[o.y * map.width + o.x]?.terrain === "water";
 const random = (seed: number, diversify = true): GameMap =>
@@ -71,6 +77,52 @@ describe("the guard pool", () => {
         expect(isTameGuard(c), c.id).toBe(true);
         expect(c.shots, c.id).toBe(0);
       }
+    }
+  });
+
+  it("keeps guards that cannot be answered out of start areas", () => {
+    for (const c of ALL) {
+      for (const id of c.abilities ?? []) {
+        const def = ability(id);
+        // Dirty Fighting needs another Horde native, which no guard has.
+        if (id === "dirty-fighting") continue;
+        expect(
+          def.preventsRetaliation !== undefined || def.firstStrike === true,
+          `${c.id}: ${id} (NO_ANSWER_ABILITY_IDS)`,
+        ).toBe(NO_ANSWER_ABILITY_IDS.includes(id));
+      }
+    }
+    for (const id of NO_ANSWER_ABILITY_IDS) {
+      const def = ability(id);
+      expect(
+        def.preventsRetaliation !== undefined || def.firstStrike === true,
+        id,
+      ).toBe(true);
+    }
+    const tame = [1, 2, 3, 4, 5, 6].flatMap((t) =>
+      guardCandidates(t, { tame: true }).map((c) => c.id),
+    );
+    for (const id of [
+      "notary",
+      "taffy-wrangler",
+      "lagoon-lurker",
+      "late-king",
+    ]) {
+      expect(tame, id).not.toContain(id);
+    }
+  });
+
+  it("thins a shooting stack to three quarters, same draw", () => {
+    const shooter = getCreature("crooner");
+    expect(guardCount(shooter, 20)).toBe(15);
+    expect(guardCount(shooter, 1)).toBe(1);
+    expect(guardCount(getCreature("notary"), 20)).toBe(20);
+    for (let seed = 0; seed < 80; seed++) {
+      const s = statedGuard(createRng(seed), { tier: 2, count: 20 });
+      const def = getCreature(s.creature);
+      if (def.shots === 0) continue;
+      expect(s.count, s.creature).toBeLessThan(20);
+      expect(s.fv, s.creature).toBe(s.count * def.fightValue);
     }
   });
 
@@ -128,13 +180,15 @@ describe("the guard pool", () => {
       const wanted = spec.count * tierFightValue(tier);
       for (let seed = 0; seed < 60; seed++) {
         const s = statedGuard(createRng(seed), spec);
-        const ratio = getCreature(s.creature).fightValue / tierFightValue(tier);
+        const def = getCreature(s.creature);
+        const ratio = def.fightValue / tierFightValue(tier);
         if (Math.abs(ratio - 1) <= STATED_TOLERANCE) {
-          expect(s.count, s.creature).toBe(spec.count);
+          expect(s.count, s.creature).toBe(guardCount(def, spec.count));
         }
-        expect(Math.abs(s.fv / wanted - 1), s.creature).toBeLessThan(
-          STATED_TOLERANCE + 0.06,
-        );
+        expect(
+          Math.abs(guardStrength(def, s.count) / wanted - 1),
+          s.creature,
+        ).toBeLessThan(STATED_TOLERANCE + 0.06);
       }
     }
   });
@@ -161,12 +215,13 @@ describe("random maps", { timeout: HEAVY_TIMEOUT }, () => {
         getCreature(creatureOf(b)).tier,
       );
       expect(Number(o.data["fv"]), o.id).toBe(fvOf(o));
-      expect(fvOf(o) / fvOf(b), o.id).toBeGreaterThan(0.7);
-      expect(fvOf(o) / fvOf(b), o.id).toBeLessThan(1.35);
+      // The guard before the draw is a stray stand-in at full count.
+      expect(strengthOf(o) / fvOf(b), o.id).toBeGreaterThan(0.7);
+      expect(strengthOf(o) / fvOf(b), o.id).toBeLessThan(1.35);
       if (atSea(map, o)) {
         expect(guardsSea(getCreature(creatureOf(o))), o.id).toBe(true);
       }
-      strength += fvOf(o);
+      strength += strengthOf(o);
       was += fvOf(b);
     }
     expect(Math.abs(strength / was - 1)).toBeLessThan(0.03);
@@ -261,7 +316,7 @@ describe("named maps", { timeout: HEAVY_TIMEOUT }, () => {
       const spec = o.data["roll"] as GuardSpec | undefined;
       if (spec === undefined) continue;
       expect(getCreature(creatureOf(o)).tier, o.id).toBe(spec.tier);
-      const ratio = fvOf(o) / (spec.count * tierFightValue(spec.tier));
+      const ratio = strengthOf(o) / (spec.count * tierFightValue(spec.tier));
       expect(ratio, o.id).toBeGreaterThan(0.7);
       expect(ratio, o.id).toBeLessThan(1.3);
       if (spec.tame === true) {

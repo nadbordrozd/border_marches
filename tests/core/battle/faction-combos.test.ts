@@ -50,8 +50,8 @@ describe("The Realm, 6.1: the block holds", () => {
       },
       {
         stacks: [
-          unit("orc-brute", 20, at(8, 5)), // d0
-          unit("orc-brute", 20, at(8, 6)), // d1
+          unit("orc-brute", 20, at(8, 5), { abilities: [] }), // d0
+          unit("orc-brute", 20, at(8, 6), { abilities: [] }), // d1
         ],
       },
     );

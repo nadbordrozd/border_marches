@@ -17,6 +17,7 @@ import {
 import { ability, groundKind } from "./registry.ts";
 import { blocksCreature } from "./resolve.ts";
 import "./sea-abilities.ts";
+import "./stray-abilities.ts";
 import { sideMagicFromSetup } from "./magic.ts";
 import type { Resolver } from "./resolve.ts";
 import { BATTLE_HEIGHT, BATTLE_WIDTH, hexIndex, inBounds } from "./hex.ts";

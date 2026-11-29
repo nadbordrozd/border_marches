@@ -110,8 +110,25 @@ export type SeaAbilityId =
   | "coil"
   | "many-arms";
 
-/** Stray abilities, registered with the battle grammar (bead bzc.13). */
+/** Stray abilities, registered with the battle grammar (beads bzc.13, .190). */
 export type StrayAbilityId =
+  | "thick-skin"
+  | "takes-a-beating"
+  | "skittish"
+  | "torch"
+  | "extra-extra"
+  | "objection"
+  | "bloodsucker"
+  | "interest"
+  | "wind-down"
+  | "close-work"
+  | "wounding-shot"
+  | "diving-suit"
+  | "ambush"
+  | "fire-breath"
+  | "blubber"
+  | "bulwark"
+  | "regrowth"
   | "carry"
   | "takes-the-blame"
   | "sabotage"

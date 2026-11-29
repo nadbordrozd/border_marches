@@ -42,6 +42,7 @@ export const NEUTRAL_CREATURES: Readonly<
     speed: 4,
     shots: 0,
     ability: null,
+    abilities: ["bully"],
     fightValue: 227,
     sprite: "goblin-orc-brute",
   }),

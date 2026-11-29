@@ -8,6 +8,7 @@ import { describe, expect, it } from "vitest";
 import { HEAVY_TIMEOUT } from "../../timeouts.ts";
 import { wornDef } from "../../../src/data/artifacts.ts";
 import { getCreature, isCreatureId } from "../../../src/data/creatures.ts";
+import { guardStrength } from "../../../src/data/guardPool.ts";
 import { isPickup } from "../../../src/core/game/site-state.ts";
 import {
   isObjectTypeId,
@@ -447,7 +448,12 @@ describe("named maps", { timeout: HEAVY_TIMEOUT }, () => {
           1.3 * value,
           cls === undefined ? 0 : 1.25 * classFightValue(cls, 3),
         );
-        expect(fv(stacks) / value, `${m.id} ${o.id}`).toBeGreaterThanOrEqual(
+        // A shooting guard is three quarters of its strength (bzc.190).
+        const strength = stacks.reduce(
+          (n, s) => n + guardStrength(getCreature(s.creature), s.count),
+          0,
+        );
+        expect(strength / value, `${m.id} ${o.id}`).toBeGreaterThanOrEqual(
           0.45,
         );
         expect(fv(stacks), `${m.id} ${o.id}`).toBeLessThanOrEqual(most);

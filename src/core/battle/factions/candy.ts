@@ -16,7 +16,7 @@
 
 import { COMMANDS } from "../../../data/classes.ts";
 import { withinReach } from "../abilities.ts";
-import { breath } from "../creature-abilities.ts";
+import { breath, softFirstBlow } from "../creature-abilities.ts";
 import { hexDistance, sameHex } from "../hex.ts";
 import {
   ability,
@@ -275,13 +275,7 @@ export function registerCandy(): void {
     name: "Chewy",
     description:
       "The first melee Strike on the Gummy Bears each round, an attack or a retaliation, deals half damage.",
-    damageMultiplier(ctx, owner) {
-      if (owner.id !== ctx.defender.id) return null;
-      if (ctx.kind !== "melee" && ctx.kind !== "retaliation") return null;
-      return owner.meleeStruckRound === ctx.state.round
-        ? null
-        : { source: "chewy", label: "Chewy", percent: 50 };
-    },
+    ...softFirstBlow("chewy", "Chewy"),
   });
 
   registerAbility({

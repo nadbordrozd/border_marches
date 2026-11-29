@@ -64,17 +64,19 @@ const startTowns = (map: GameMap): MapObject[] =>
  * make them byte for byte. Re-pinned by bead bzc.181 (stronger guards,
  * bottleneck guards, more loose things and decorations on every map), and
  * by bead bzc.184 (guards drawn from every creature: only their creatures,
- * counts and strengths changed; without the draw the bzc.181 pins held)
- * and by bead bzc.186 (the ground settled into broad biomes).
+ * counts and strengths changed; without the draw the bzc.181 pins held),
+ * by bead bzc.186 (the ground settled into broad biomes) and by bead
+ * bzc.190 (shooting guard stacks are three quarters of their count, and a
+ * neutral garrison near a start draws a start-area creature).
  */
 const DRY: Record<string, string> = {
-  "S:1": "8c35611d",
-  "S:2": "5f6fd813",
-  "S:3": "3761c674",
-  "M:1": "4b332c12",
-  "M:2": "abeddbd7",
-  "M:3": "6d6a86bb",
-  "L:1": "60017ac6",
+  "S:1": "e2df6dc8",
+  "S:2": "bf6fd609",
+  "S:3": "4957f919",
+  "M:1": "23750034",
+  "M:2": "f55fa0cc",
+  "M:3": "5ca71eca",
+  "L:1": "0175362c",
 };
 
 describe(

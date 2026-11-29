@@ -34,13 +34,56 @@ export const FLYING_ABILITY_IDS: readonly string[] = [
   "swing-across",
 ];
 
+/**
+ * Abilities by which a creature's victim cannot answer, or answers too
+ * late: they deny retaliation or strike first. No start-area guard has one.
+ * They are the battle registry's `preventsRetaliation` and `firstStrike`
+ * abilities (a test keeps them so), without Dirty Fighting, which needs
+ * another Horde native and so never works on a neutral guard.
+ */
+export const NO_ANSWER_ABILITY_IDS: readonly string[] = [
+  // Deny retaliation.
+  "terror",
+  "royal-dread",
+  "lasso",
+  "charm",
+  // Strike first.
+  "objection",
+  "ambush",
+];
+
+/**
+ * A shooting guard stack is placed at this share of its strength's count
+ * (CREATURES_V3 3.6): shooters cost an army the most to reach.
+ */
+export const SHOOTER_GUARD_SCALE = 0.75;
+
+/** The count of a guard of `def` sized at `count` creatures. */
+export function guardCount(def: CreatureDef, count: number): number {
+  return def.shots > 0
+    ? Math.max(1, Math.round(count * SHOOTER_GUARD_SCALE))
+    : count;
+}
+
+/**
+ * The strength a guard stack stands for: its fight value, and for shooters
+ * the fight value it was sized at before {@link guardCount} thinned it. Two
+ * guards of equal strength are meant to be equal fights.
+ */
+export function guardStrength(def: CreatureDef, count: number): number {
+  const fv = count * def.fightValue;
+  return def.shots > 0 ? Math.round(fv / SHOOTER_GUARD_SCALE) : fv;
+}
+
 /** The fastest creature a start-area guard may be. */
 export const TAME_MAX_SPEED = 6;
 
 /**
  * A creature fit to guard a start's own area: it neither shoots, casts nor
- * flies, and is no faster than {@link TAME_MAX_SPEED}, so no start meets a
- * shooter or a flyer first while another meets a slow melee stack.
+ * flies, is no faster than {@link TAME_MAX_SPEED} and lets its victim
+ * answer ({@link NO_ANSWER_ABILITY_IDS}), so no start meets a shooter, a
+ * flyer or an unanswerable blow first while another meets a slow melee
+ * stack.
  */
 export function isTameGuard(def: CreatureDef): boolean {
   const abilities =
@@ -49,7 +92,10 @@ export function isTameGuard(def: CreatureDef): boolean {
     def.shots === 0 &&
     def.caster === undefined &&
     def.speed <= TAME_MAX_SPEED &&
-    !abilities.some((a) => FLYING_ABILITY_IDS.includes(a))
+    !abilities.some(
+      (a) =>
+        FLYING_ABILITY_IDS.includes(a) || NO_ANSWER_ABILITY_IDS.includes(a),
+    )
   );
 }
 

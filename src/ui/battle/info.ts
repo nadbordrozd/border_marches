@@ -15,6 +15,7 @@ import {
   isCreatureId,
 } from "../../data/creatures.ts";
 import { FACTIONS } from "../../data/factions.ts";
+import { BULWARK_DEFENSE } from "../../data/strays.ts";
 import type { FactionDef } from "../../data/factions.ts";
 import { isBattleSpell, spellDef } from "../../core/magic/index.ts";
 import {
@@ -171,7 +172,7 @@ function signed(n: number): string {
 function hasAdjacentAura(
   state: BattleState,
   stack: BattleStack,
-  ability: "war-drums" | "warcry",
+  ability: "war-drums" | "warcry" | "bulwark",
 ): boolean {
   return state.stacks.some(
     (s) =>
@@ -205,6 +206,9 @@ export function stackInfo(state: BattleState, stack: BattleStack): StackInfo {
       ABILITIES.warcry.name,
       ABILITIES.warcry.params.defense ?? 0,
     ]);
+  }
+  if (hasAdjacentAura(state, stack, "bulwark")) {
+    defParts.push(["Bulwark", BULWARK_DEFENSE]);
   }
   // Standing modifiers, as a Strike against this stack sees them: what
   // where it stands gives it (Shield Wall), then its conditions.

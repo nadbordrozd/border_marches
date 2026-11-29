@@ -828,3 +828,33 @@ today's stats, costs and growth (item 11). Rules settled while building:
 - **Name clash.** The hero feat "Shield Wall" (Shielded stacks retaliate
   without limit) has the trait's name; renaming the feat is open.
 - **AI.** [AI.md](AI.md), "Shield Wall and Rise Again".
+
+## 12. As built: plan item 10 (bead bzc.190)
+
+Neutrals and guard shooters play as sections 3.6, 3.7, 4.3 and 8 say, with
+today's stats, costs and growth (item 11). Rules settled while building:
+
+- **Ids.** `thick-skin`, `takes-a-beating`, `skittish`, `torch`,
+  `extra-extra`, `objection`, `bloodsucker`, `interest`, `wind-down`,
+  `close-work`, `wounding-shot`, `diving-suit`, `ambush`, `fire-breath`,
+  `blubber`, `bulwark`, `regrowth`, `bully`. Croon, Tend, Night Shift and
+  Stomp keep theirs. The old stray ids stay registered.
+- **Torch** burns with 1 Harm per Lamplighter (at most 15), clock 2.
+  **Wind Down** goes with the Winder's melee attack, not its retaliation.
+  **Wounding Shot** is Venom: every Strike of the Gumshoes, shot or not.
+- **Activated neutrals:** Groundskeeper, Sexton, Siren (3 of 29).
+- **Casters' cards:** Thunderclap and Late Bell join Mend and Raise the
+  Dead; Night Shift says what it casts. Sea guardians and the Lost World
+  are unchanged.
+- **Guard shooters.** Every drawn stack of shooters, of any faction, is
+  three quarters of its count (`guardCount`, MAP_COMPOSITION 12). Fixed
+  stacks keep theirs (caretaker banks' Riggers, the Hold's Bomb Chuckers).
+- **No answer.** Guards within a day of a start neither deny retaliation
+  nor strike first (`NO_ANSWER_ABILITY_IDS`). Farther out some creatures
+  drawn as guards do, against the wish of 3.6.
+- **Fight value** does not count abilities or the number of shots, so it is
+  unchanged.
+- **Measured** with today's stats (`duels.ts --rules current --section
+guards`, good play, all factions): army lost to an easy guard 3 / 2 / 1 %
+  (early / mid / late), to an equal one 46 / 20 / 17 %; easy shooting guards
+  6 % (Crooner) and 7 % (Gumshoe). Item 11 measures again.

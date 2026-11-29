@@ -431,7 +431,7 @@ describe("The Restless's abilities", () => {
   it("Drain heals half the damage dealt, reviving", () => {
     let s = battle(
       { stacks: [unit("vampire", 4, at(7, 5))] },
-      { stacks: [unit("orc-brute", 6, at(8, 5))] },
+      { stacks: [unit("orc-brute", 6, at(8, 5), { abilities: [] })] },
     );
     s = patchStack(s, "a0", { count: 2, topHp: 10 });
     const { state, events } = play(s, {
@@ -710,8 +710,8 @@ describe("The Horde's abilities", () => {
         },
         {
           stacks: [
-            unit("orc-brute", 20, at(8, 2)),
-            unit("orc-brute", 20, at(8, 8)),
+            unit("orc-brute", 20, at(8, 2), { abilities: [] }),
+            unit("orc-brute", 20, at(8, 8), { abilities: [] }),
           ],
         },
       );

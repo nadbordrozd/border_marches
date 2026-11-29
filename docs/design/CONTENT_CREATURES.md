@@ -24,15 +24,15 @@ birthright and no hero.
 | **Whipping Boy**    | 1    | Stray              | 14  | 2   | 3   | 1   | 5     | -     | 47   | corpse  | -                 |
 | **Gremlin**         | 1    | Stray              | 6   | 5   | 2   | 2   | 7     | -     | 47   | corpse  | -                 |
 | **Lamplighter**     | 1    | Stray              | 9   | 4   | 3   | 2   | 4     | -     | 57   | corpse  | -                 |
-| **Newsie**          | 1    | Stray              | 6   | 4   | 2   | 2   | 5     | 6     | 56   | corpse  | -                 |
+| **Newsie**          | 1    | Stray              | 6   | 4   | 2   | 2   | 5     | 4     | 56   | corpse  | -                 |
 | **Notary**          | 2    | Caretaker (Accord) | 16  | 5   | 6   | 3   | 5     | -     | 107  | nothing | Heartened, Shaken |
-| **Crooner**         | 2    | Stray              | 12  | 6   | 3   | 3   | 5     | 8     | 109  | corpse  | -                 |
+| **Crooner**         | 2    | Stray              | 12  | 6   | 3   | 3   | 5     | 4     | 109  | corpse  | -                 |
 | **Bog Leech**       | 2    | Stray              | 15  | 7   | 4   | 3   | 6     | -     | 104  | nothing | -                 |
 | **Loan Shark**      | 2    | Stray              | 14  | 6   | 5   | 4   | 5     | -     | 116  | corpse  | -                 |
 | **Winder**          | 3    | Caretaker (Clock)  | 26  | 8   | 8   | 5   | 5     | -     | 205  | wreck   | Heartened, Shaken |
 | **Groundskeeper**   | 3    | Caretaker (Bloom)  | 32  | 7   | 9   | 5   | 4     | -     | 228  | nothing | -                 |
-| **Rigger**          | 3    | Caretaker (Storm)  | 22  | 9   | 5   | 5   | 6     | 6     | 223  | corpse  | -                 |
-| **Gumshoe**         | 3    | Stray              | 24  | 9   | 6   | 6   | 5     | 8     | 263  | corpse  | -                 |
+| **Rigger**          | 3    | Caretaker (Storm)  | 22  | 9   | 5   | 5   | 6     | 4     | 223  | corpse  | -                 |
+| **Gumshoe**         | 3    | Stray              | 24  | 9   | 6   | 6   | 5     | 4     | 263  | corpse  | -                 |
 | **Deep-Sea Diver**  | 3    | Stray              | 34  | 8   | 10  | 6   | 3     | -     | 271  | wreck   | -                 |
 | **Sexton**          | 4    | Caretaker (Hush)   | 45  | 10  | 10  | 9   | 5     | -     | 402  | nothing | -                 |
 | **Lagoon Lurker**   | 4    | Stray              | 55  | 12  | 8   | 10  | 5     | -     | 469  | corpse  | -                 |
@@ -44,33 +44,41 @@ birthright and no hero.
 
 ## 2. Abilities
 
-One ability each, one sentence in the grammar. "Instead of attacking"
-means the ability is the stack's action for that turn and it may move
-first. Counts are read when the ability is used.
+One ability each ([CREATURES_V3.md](CREATURES_V3.md) 3.6, bead
+`border_marches-bzc.190`). Almost all are passive: only Tend and Night
+Shift (and the sea guardians' Siren Song) are activated. The neutral
+creatures of GAME_DESIGN 8.1 that are not faction records have theirs too:
+the Orc Brute's **Bully** (+50% damage to a stack with fewer creatures than
+it was deployed with) and the Troll's Regenerate. The four shooters carry
+4 shots, and the map places a shooting guard stack at three quarters of its
+count (MAP_COMPOSITION 12).
 
-| Creature            | Ability             | Rule                                                                                                                                                                                                                                 | Kinds                         |
-| ------------------- | ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ----------------------------- |
-| **Bellhop**         | **Carry**           | Once per battle, instead of attacking, it moves one condition from a stack adjacent to it to another stack adjacent to it (landing rules apply; a refused condition stays).                                                          | -                             |
-| **Whipping Boy**    | **Takes the Blame** | Once per battle, instead of attacking, an adjacent friendly stack gains a Scapegoat link to the Whipping Boys, clock 3.                                                                                                              | makes Scapegoat               |
-| **Gremlin**         | **Sabotage**        | Its melee Strike adds Hushed, clock 2.                                                                                                                                                                                               | makes Hushed                  |
-| **Lamplighter**     | **Light Up**        | Its Strikes are x 150% against a stack that bears Burning or stands in fire.                                                                                                                                                         | uses Burning, fire            |
-| **Newsie**          | **Extra!**          | Once per battle, instead of attacking, every friendly stack adjacent to it gains Quickened 2, clock 2.                                                                                                                               | makes Quickened               |
-| **Notary**          | **Stamp**           | Once per battle, instead of attacking, an adjacent enemy stack gains Turned, clock 1, gate 15 x the Notaries' count in HP, doubled against a Mollified stack.                                                                        | makes Turned; uses Mollified  |
-| **Crooner**         | **Croon**           | Its shot adds Mollified 30, clock 2.                                                                                                                                                                                                 | makes Mollified               |
-| **Bog Leech**       | **Latch**           | Its melee Strike adds a Leeched link from the target to the Bog Leeches, size equal to their count (at most 40), clock 2.                                                                                                            | makes Leeched                 |
-| **Loan Shark**      | **Advance**         | Once per battle, instead of attacking, an adjacent stack gains Fired Up 4, clock 3, and a Reckoning of 5 x the Loan Sharks' count (at most 150), clock 3.                                                                            | makes Fired Up, Reckoning     |
-| **Winder**          | **Wind Up**         | Once per battle, instead of attacking, either a stack within 3 hexes (6 if the Winders are Quickened) gains Delayed, clock 2, or one condition on an adjacent stack has its clock changed by 2 either way, exactly as the Wind tool. | makes Delayed; uses Quickened |
-| **Groundskeeper**   | **Tend**            | Once per battle, instead of attacking, an adjacent stack gains Mending of size 2 x the Groundskeepers' count (at most 60) and Thorned of size equal to their count (at most 30), both clock 3.                                       | makes Mending, Thorned        |
-| **Rigger**          | **Tow**             | Once per battle, instead of attacking, it pulls a stack within 6 hexes 3 hexes toward itself, or 5 if that stack is Slowed (hazards on the way apply).                                                                               | uses Slowed, fire, brambles   |
-| **Gumshoe**         | **Dead to Rights**  | Its shots ignore Shielded and are x 150% against a Hushed stack.                                                                                                                                                                     | uses Shielded, Hushed         |
-| **Deep-Sea Diver**  | **Pressure Suit**   | It starts each battle bearing Warded 50, clockless.                                                                                                                                                                                  | makes Warded                  |
-| **Sexton**          | **Night Shift**     | Creature caster (RULES_V2 2.6): one page, Second Shift, with castPower 1, castDivisor 3 and castCap 8.                                                                                                                               | uses remains                  |
-| **Lagoon Lurker**   | **Drag Under**      | Its melee Strike adds Drenched 50, clock 2.                                                                                                                                                                                          | makes Drenched                |
-| **Fire-Eater**      | **Breath**          | Instead of attacking, it places fire of size equal to its count (at most 30), clock 2, on the three hexes in a straight line from it.                                                                                                | makes fire                    |
-| **Rime Walrus**     | **Cold Front**      | Once per battle, instead of attacking, every enemy stack adjacent to it gains Frozen, clock 1, gate 15 x the Walruses' count in HP, doubled against a Drenched stack.                                                                | makes Frozen; uses Drenched   |
-| **Tin Titan**       | **Stand Behind Me** | At its turn start every friendly stack adjacent to it gains Shielded 3, clock 2.                                                                                                                                                     | makes Shielded                |
-| **Prize Pumpkin**   | **Late Bloomer**    | It starts each battle bearing Ripening 10 (maximum 90), clockless.                                                                                                                                                                   | makes Ripening                |
-| **Beanstalk Giant** | **Stomp**           | After its melee Strike, every other stack adjacent to the target takes Harm equal to a quarter of that Strike's damage.                                                                                                              | -                             |
+| Creature            | Ability                     | Rule                                                                                                                                                                                           | Kinds                  |
+| ------------------- | --------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------- |
+| **Bellhop**         | **Thick Skin**              | Retaliates twice a round.                                                                                                                                                                      | -                      |
+| **Whipping Boy**    | **Takes a Beating**         | Retaliates twice a round.                                                                                                                                                                      | -                      |
+| **Gremlin**         | **Skittish**                | Strikes and returns: after its attack and the retaliation it walks back to where it started.                                                                                                   | -                      |
+| **Lamplighter**     | **Torch**                   | Its attack adds Burning of size equal to its count (at most 15), clock 2.                                                                                                                      | makes Burning          |
+| **Newsie**          | **Extra, Extra**            | Shoots twice, a shot each.                                                                                                                                                                     | -                      |
+| **Notary**          | **Objection**               | When melee-attacked, its retaliation comes before the blow (first strike).                                                                                                                     | -                      |
+| **Crooner**         | **Croon**                   | Its shot adds Mollified 30, clock 2.                                                                                                                                                           | makes Mollified        |
+| **Bog Leech**       | **Bloodsucker**             | Its melee attack heals it for half the damage dealt, reviving.                                                                                                                                 | -                      |
+| **Loan Shark**      | **Interest**                | Its melee attack strikes twice.                                                                                                                                                                | -                      |
+| **Winder**          | **Wind Down**               | Its melee attack adds Slowed 1, clock 2.                                                                                                                                                       | makes Slowed           |
+| **Groundskeeper**   | **Tend** (activated)        | Once per battle, instead of attacking, an adjacent stack gains Mending of size 2 x the Groundskeepers' count (at most 60) and Thorned of size equal to their count (at most 30), both clock 3. | makes Mending, Thorned |
+| **Rigger**          | **Close Work**              | May shoot with an enemy next to it; none of its Strikes is halved for a shooter in melee.                                                                                                      | -                      |
+| **Gumshoe**         | **Wounding Shot**           | A stack it strikes has -3 Defense until the end of the next round (Venomed 3).                                                                                                                 | makes Venomed          |
+| **Deep-Sea Diver**  | **Diving Suit**             | Shots do half damage to it.                                                                                                                                                                    | -                      |
+| **Sexton**          | **Night Shift** (activated) | Creature caster (RULES_V2 2.6): one page, Second Shift, cast once a battle, with castPower 1, castDivisor 3 and castCap 8.                                                                     | uses remains           |
+| **Lagoon Lurker**   | **Ambush**                  | When melee-attacked, its retaliation comes before the blow (first strike).                                                                                                                     | -                      |
+| **Fire-Eater**      | **Fire Breath**             | Its melee attack also strikes the enemy on the hex behind the target, in full. Not retaliated.                                                                                                 | -                      |
+| **Rime Walrus**     | **Blubber**                 | The first melee Strike on it each round does half damage.                                                                                                                                      | -                      |
+| **Tin Titan**       | **Bulwark**                 | Other friendly stacks adjacent to it have +2 Defense. Two Bulwarks do not add up.                                                                                                              | -                      |
+| **Prize Pumpkin**   | **Regrowth**                | At its turn start its top creature heals to full health.                                                                                                                                       | -                      |
+| **Beanstalk Giant** | **Stomp**                   | After its melee Strike, every other stack adjacent to the target takes Harm equal to a quarter of that Strike's damage.                                                                        | -                      |
+
+The rules the strays had before (Carry, Stamp, Tow, Breath, Cold Front and
+the others) stay registered so old battle saves load; no creature has them.
 
 ## 3. Where they live
 
@@ -134,9 +142,7 @@ is NAVAL.md 4.3's.
 | Decision                                                                                           | Why                                                                                          |
 | -------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
 | 21 neutral creatures: 5 of tier 1, 4 of tier 2, 5 of tier 3, 3 of tier 4, 3 of tier 5, 1 of tier 6 | Guards for every ring, with the strong verbs at low tiers as the concept asks                |
-| The Notary's gate is 15 HP per Notary, and its Turned lasts the round                              | A week-one hut of 10 turns a stack of 150 HP; the gate travels with the stamp                |
-| The Bellhop carries any condition, Holds included                                                  | RULES_V2 1.9 lets a Hold be moved; its gate is tested on the receiver                        |
-| The Sexton is the one creature caster                                                              | Shows RULES_V2 2.6 with a single page                                                        |
+| The Sexton is the one neutral creature caster                                                      | Shows RULES_V2 2.6 with a single page                                                        |
 | Wild strays cannot be hired from huts                                                              | Tier 5 and 6 guests come only from a Landfall Wreck, so they stay rare                       |
 | Wind-up and tin creatures cannot bear Heartened or Shaken                                          | The constructs' tags of RULES_V2 6                                                           |
 | The Mirror Carp of the concept is left out                                                         | "Returns the first spell cast on it" needs a redirect verb for spells that the grammar lacks |

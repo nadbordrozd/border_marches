@@ -364,6 +364,10 @@ export const GOBLIN_CREATURES: readonly CreatureDef[] = [
     abilities: [],
     tags: LIVING_TAGS,
     caster: caster("thunderclap"),
+    casterCard: {
+      name: "Thunderclap",
+      text: "Casts once a battle: blasts a hex and the six around it, friend or foe.",
+    },
     growth: 4,
     cost: { gold: 380, essence: 1 },
     fightValue: 214,
@@ -494,6 +498,10 @@ export const CANDY_CREATURES: readonly CreatureDef[] = [
     abilities: [],
     tags: SWEET_TAGS,
     caster: caster("late-bell"),
+    casterCard: {
+      name: "Late Bell",
+      text: "Casts once a battle: a stack acts last for 2 rounds.",
+    },
     growth: 4,
     cost: { gold: 430, essence: 1 },
     fightValue: 228,

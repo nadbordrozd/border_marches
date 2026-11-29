@@ -52,6 +52,9 @@ describe("data adapter", () => {
         shots: stats.shots || undefined,
       }).toEqual({
         ...fixture,
+        // The Orc Brute's Bully is v3's (bead bzc.190); the fixture is the
+        // plain stack the engine tests use.
+        abilities: fixture.id === "orc-brute" ? ["bully"] : fixture.abilities,
         name: undefined,
         shots: fixture.shots,
       });

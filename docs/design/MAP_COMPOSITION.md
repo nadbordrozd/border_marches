@@ -603,9 +603,17 @@ named maps' bases are unchanged. The pool is read from the creature data.
   whatever their number; a stray on its home ground counts double among the
   neutrals.
 - **Start areas** (the starts' own guards, and all within one day of a
-  start): only creatures that do not shoot, cast or fly and have Speed 6 or
-  less, so no start meets a shooter or flyer first while another meets a slow
-  melee stack. Equal start-area guards draw the same creature.
+  start, a near neutral town's garrison included): only creatures that do not
+  shoot, cast or fly, have Speed 6 or less, and neither deny retaliation nor
+  strike first (bead `border_marches-bzc.190`), so no start meets a shooter,
+  a flyer or a blow it cannot answer first while another meets a slow melee
+  stack. Equal start-area guards draw the same creature.
+- **Shooting stacks** are three quarters of the count their strength asks
+  for (CREATURES_V3 3.6, bead `border_marches-bzc.190`), in every drawn
+  guard: monsters, Landfall Wrecks and sealed boxes, and neutral garrisons.
+  The draw itself is unchanged. Fixed stacks (12.2) keep their counts. The
+  class strengths of 11.1 and the fairness measure count a shooting stack at
+  its strength before the thinning (`guardStrength`).
 - Neutral guards have no faction trait (Shield Wall, Sticky and so on are for
   natives); their own abilities apply.
 
@@ -643,10 +651,9 @@ fingerprint pins the statement, not the roll; a save holds the rolled map.
 Neutral towns' garrisons are drawn like other guards. Huts, lodges, castaways
 and joiners are not guards and keep their creatures.
 
-**Follow-ups:** bead bzc.190's smaller shooting stacks belong in
-`guard-roll.ts`. CREATURES_V3 3.6 wished that no neutral guard denies
-retaliation; with every creature eligible some do (Late King, Taffy
-Wrangler), outside start areas too.
+CREATURES_V3 3.6 wished that no neutral guard denies retaliation. Since any
+creature may guard, some outside start areas do (Late King, Taffy Wrangler,
+T-Rex) and some strike first (Notary, Lagoon Lurker).
 
 ## 13. Bead bzc.186: broad biomes
 

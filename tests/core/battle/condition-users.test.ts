@@ -2,6 +2,10 @@
  * Creature users of Mollified, Shielded, Quickened, Slowed, Hushed and
  * Drenched (bead bzc.40; CONTENT_SPELLS 2.3 asks for three users of each
  * new kind). Each rule names the kind and pays out because of it.
+ *
+ * Creatures v3 took most of these rules off the creatures (beads bzc.188 to
+ * .190, accepted in CREATURES_V3 6). They stay registered for old battle
+ * saves, so each stack here is given its rule by hand.
  */
 import { describe, expect, it } from "vitest";
 import { actionError, getStack } from "../../../src/core/battle/index.ts";
@@ -56,7 +60,7 @@ describe("condition users (bzc.40)", () => {
   it("Notary: Stamp's gate is doubled against a Mollified stack", () => {
     const s = until(
       battle(
-        { stacks: [unit("notary", 2, at(5, 5))] },
+        { stacks: [unit("notary", 2, at(5, 5), { abilities: ["stamp"] })] },
         { stacks: [goblins()] },
       ),
       "a0",
@@ -75,7 +79,11 @@ describe("condition users (bzc.40)", () => {
   it("Rime Walrus: Cold Front's gate is doubled against a Drenched stack", () => {
     const s = until(
       battle(
-        { stacks: [unit("rime-walrus", 2, at(5, 5))] },
+        {
+          stacks: [
+            unit("rime-walrus", 2, at(5, 5), { abilities: ["cold-front"] }),
+          ],
+        },
         { stacks: [goblins()] },
       ),
       "a0",
@@ -135,7 +143,7 @@ describe("condition users (bzc.40)", () => {
   it("Winders: Quickened Winders' Wind Up reaches 6 hexes", () => {
     const s = until(
       battle(
-        { stacks: [unit("winder", 2, at(3, 5))] },
+        { stacks: [unit("winder", 2, at(3, 5), { abilities: ["wind-up"] })] },
         { stacks: [unit("goblin", 5, at(8, 5))] },
       ),
       "a0",
@@ -154,9 +162,11 @@ describe("condition users (bzc.40)", () => {
 
   it("Gumshoes: their shots ignore Shielded; other shots do not", () => {
     const shotDamage = (shooter: "gumshoe" | "longbowman", shield: boolean) => {
+      const old =
+        shooter === "gumshoe" ? { abilities: ["dead-to-rights"] } : {};
       let s = until(
         battle(
-          { stacks: [unit(shooter, 6, at(1, 5))] },
+          { stacks: [unit(shooter, 6, at(1, 5), old)] },
           { stacks: [unit("ogre", 3, at(13, 5))] },
         ),
         "a0",

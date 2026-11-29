@@ -12,6 +12,7 @@ import type { BattleCreatureStats } from "../../src/core/battle/types.ts";
 import { CREATURES } from "../../src/data/creatures.ts";
 import { rosterOf } from "../../src/data/factionCreatures.ts";
 import { birthrightOf } from "../../src/data/factions.ts";
+import { SHOOTER_GUARD_SCALE } from "../../src/data/guardPool.ts";
 
 export const FACTIONS = [
   "humans",
@@ -100,6 +101,7 @@ export function currentRules(): Rules {
     },
     // The game keeps what rose after a battle won (bead bzc.188).
     risenStay: true,
-    shooterGuardScale: 1,
+    // The generator's own (bead bzc.190).
+    shooterGuardScale: SHOOTER_GUARD_SCALE,
   };
 }

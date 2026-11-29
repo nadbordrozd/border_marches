@@ -8,6 +8,7 @@
 import { describe, expect, it } from "vitest";
 import { HEAVY_TIMEOUT } from "../../timeouts.ts";
 import { getCreature } from "../../../src/data/creatures.ts";
+import { guardStrength } from "../../../src/data/guardPool.ts";
 import {
   BANK_GUARD_CLASSES,
   PRIZE_GUARD_CLASSES,
@@ -90,7 +91,11 @@ describe("guard classes (bzc.181)", { timeout: HEAVY_TIMEOUT }, () => {
         if (cls === undefined || own(map, info, o)) continue;
         const what = `${size}${seed} ${o.id} value ${String(o.data["value"])}`;
         // A guard in a way is capped at WAY_CAP; any other has its class.
-        const fv = Number(o.data["fv"]);
+        // A shooting stack is three quarters of its class (bead bzc.190).
+        const fv = guardStrength(
+          getCreature(String(o.data["creature"])),
+          Number(o.data["count"]),
+        );
         expect(fv, what).toBeGreaterThan(0.75 * classFightValue(rich, 0));
         expect(
           getCreature(String(o.data["creature"])).tier,

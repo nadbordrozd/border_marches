@@ -1,7 +1,8 @@
 /**
  * Shared parts of creature abilities (docs/design/CREATURES_V3.md 3.8 and
- * "As built"): splash, breath, pierce and adjacent bonus. Each returns the
- * hooks to spread into an {@link AbilityDef}:
+ * "As built"): splash, breath, pierce and adjacent bonus, and the rules two
+ * creatures have under their own names (drain, soft first blow, bully).
+ * Each returns the hooks to spread into an {@link AbilityDef}:
  *
  *   registerAbility({
  *     id: "wail", name: "Wail", description: "...",
@@ -210,4 +211,65 @@ export function adjacentBonus(
             ? bonus(ctx.state, owner, ctx.defender)
             : null,
       };
+}
+
+/**
+ * Drain: after its melee attack the owner heals half the damage it dealt,
+ * reviving its fallen (Life Drain, Bloodsucker).
+ */
+export function drain(): Pick<AbilityDef, "onStrike"> {
+  return {
+    onStrike(ctx, owner) {
+      if (owner.id !== ctx.attacker.id || ctx.kind !== "melee") return null;
+      return (fx) => {
+        const cause = fx.cause;
+        const dealt =
+          cause !== null && cause.type === "damage"
+            ? cause.redirectedTo === null
+              ? cause.hpLost
+              : cause.damage
+            : 0;
+        const x = Math.floor(dealt / 2);
+        if (x > 0) fx.heal(owner.id, x, { revive: true });
+      };
+    },
+  };
+}
+
+/**
+ * The first melee Strike on the owner each round, an attack or a
+ * retaliation, deals half damage (Chewy, Blubber).
+ */
+export function softFirstBlow(
+  id: string,
+  label: string,
+): Pick<AbilityDef, "damageMultiplier"> {
+  return {
+    damageMultiplier(ctx, owner) {
+      if (owner.id !== ctx.defender.id) return null;
+      if (ctx.kind !== "melee" && ctx.kind !== "retaliation") return null;
+      return owner.meleeStruckRound === ctx.state.round
+        ? null
+        : { source: id, label, percent: 50 };
+    },
+  };
+}
+
+/**
+ * The owner's Strikes deal `percent` against a stack with fewer creatures
+ * than it was deployed with (Blood in the Water, Bully).
+ */
+export function againstTheHurt(
+  id: string,
+  label: string,
+  percent = 150,
+): Pick<AbilityDef, "damageMultiplier"> {
+  return {
+    damageMultiplier(ctx, owner) {
+      if (owner.id !== ctx.attacker.id) return null;
+      const d = ctx.defender;
+      if (d.count >= d.initialCount) return null;
+      return { source: id, label, percent };
+    },
+  };
 }

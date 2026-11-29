@@ -348,7 +348,8 @@ A **beach landing** adds one battle-start rule, resolved as visible steps
 after the artifacts' rules and before Morale and Luck (RULES_V2 4.6):
 **every attacking stack starts Drenched 25, clock 2**. It reuses Drenched
 (Harm taken x 125%) and so meets its users: Soaked Powder, Chain Lightning
-and the Rime Walrus's Cold Front (a doubled Frozen gate). Seafaring rank 3
+(the Rime Walrus's Cold Front was a third user until bead
+`border_marches-bzc.190`). Seafaring rank 3
 removes it.
 
 ### 3.5 Deployment and Vanguard
