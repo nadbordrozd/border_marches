@@ -118,6 +118,8 @@ import {
   effectiveSpeed,
   enemySide,
   fightValueLeft,
+  getUpHealth,
+  risesLeft,
   roundLimitOf,
   roundLimitWinner,
   shootsPointBlank,
@@ -241,6 +243,13 @@ export interface AiWeights {
    * 1 because a banked blow is spent later, or by a retaliation, or never.
    */
   readonly steam: number;
+  /**
+   * Fraction of a stack's value that a full standing Defense bonus (Shield
+   * Wall at +6) counts for, wherever the enemy is: the side marches as a
+   * block (the threat map counts the Defense itself). Kept small: at 0.035
+   * the Realm lost clearly more of its army to guards (duel tool).
+   */
+  readonly wall: number;
 }
 
 export const DEFAULT_AI_WEIGHTS: AiWeights = {
@@ -269,7 +278,18 @@ export const DEFAULT_AI_WEIGHTS: AiWeights = {
   fuelValue: 60,
   scrollFraction: 0.3,
   steam: 0.6,
+  wall: 0.02,
 };
+
+/** The standing Defense bonus that counts in full for `AiWeights.wall`. */
+const FULL_WALL = 6;
+/** Damage taken falls by about this share per point of Defense (1.8). */
+const PER_DEFENSE = 0.05;
+/**
+ * Share of a get-up's health that a kill gives back, as the threat map
+ * counts it (the stack has yet to stand up, and a survivor stays).
+ */
+const RISE_WORTH = 0.9;
 
 /**
  * How hard the AI searches: "full" (default) rehearses every candidate
@@ -666,6 +686,10 @@ class Context {
     for (const m of bd.attackModifiers)
       if (hasAbility(m.source) && ability(m.source).aiPileOn !== undefined)
         damage /= pileFactor(m.amount);
+    // A standing Defense bonus (Shield Wall) is left out too: the threat
+    // map applies it by where the stacks stand (strikeOnly).
+    if (traitsOf(b.creature).wall)
+      damage *= 1 + PER_DEFENSE * wallAt(state, b, b.hex);
     const r = damage / Math.max(1, a.count);
     row.set(key, r);
     if (memoKeyAB !== null) this.memo?.rates.set(memoKeyAB, r);
@@ -853,10 +877,57 @@ function hasActed(state: BattleState, s: BattleStack): boolean {
   );
 }
 
-/** The creatures a dead stack gets up with (a third, rounded up). */
-function getUpValue(stack: BattleStack): number {
-  const n = Math.ceil(stack.initialCount / 3);
-  return n * stack.creature.hp * aiValuePerHp(stack.creature);
+/** The value a dead stack gets up with ({@link getUpHealth}). */
+function getUpValue(state: BattleState, stack: BattleStack): number {
+  return getUpHealth(state, stack) * aiValuePerHp(stack.creature);
+}
+
+/**
+ * The share of its value a stack's death really costs: less while its
+ * birthright still gets it up (Rise Again), so the threat map lets such a
+ * stack go in first and prefers targets that stay down.
+ */
+function lossShare(state: BattleState, b: BattleStack): number {
+  if (!traitsOf(b.creature).rises || risesLeft(state, b) === 0) return 1;
+  const back = getUpHealth(state, b) / (b.initialCount * b.creature.hp);
+  return 1 - RISE_WORTH * back;
+}
+
+/** The standing Defense bonus (Shield Wall) `b` would have on `hex`. */
+function wallAt(state: BattleState, b: BattleStack, hex: Hex): number {
+  const moved = sameAt(b, hex) ? b : { ...b, hex };
+  const ctx = {
+    state,
+    attacker: moved,
+    defender: moved,
+    kind: "melee" as const,
+    hexesMoved: 0,
+  };
+  let total = 0;
+  for (const id of b.creature.abilities) {
+    const def = ability(id);
+    if (def.standingDefense === true)
+      total += def.defenseModifier?.(ctx, moved)?.amount ?? 0;
+  }
+  return total;
+}
+
+/**
+ * What it is worth to stand as a block (`AiWeights.wall`), signed by owner:
+ * a small term that holds the wall together on the way to the enemy.
+ */
+function wallWorth(
+  ctx: Context,
+  state: BattleState,
+  alive: readonly BattleStack[],
+): number {
+  let v = 0;
+  for (const s of alive) {
+    if (!traitsOf(s.creature).wall) continue;
+    const share = Math.min(1, wallAt(state, s, s.hex) / FULL_WALL);
+    v += (s.owner === ctx.me ? 1 : -1) * ctx.w.wall * share * stackValue(s);
+  }
+  return v;
 }
 
 function hasRemainsOf(state: BattleState, id: string): boolean {
@@ -942,6 +1013,10 @@ interface Traits {
   readonly twiceShot: boolean;
   /** Attack per friend next to its target (Gang Up), or null. */
   readonly pile: NonNullable<AbilityDef["aiPileOn"]> | null;
+  /** Its Defense depends on where its side stands (Shield Wall). */
+  readonly wall: boolean;
+  /** Its birthright gets it up again (Rise Again). */
+  readonly rises: boolean;
 }
 
 /** Memoised traits by creature record (records are never mutated). */
@@ -964,6 +1039,8 @@ function traitsOf(creature: BattleCreatureStats): Traits {
     twiceMelee: strikesTwice(creature, "melee"),
     twiceShot: strikesTwice(creature, "shot"),
     pile: defs.find((d) => d.aiPileOn !== undefined)?.aiPileOn ?? null,
+    wall: defs.some((d) => d.standingDefense === true),
+    rises: defs.some((d) => d.getUp === "once"),
   };
   traitsCache.set(creature, t);
   return t;
@@ -1131,12 +1208,14 @@ function strikeOnly(
   }
   dmg *= pileOn(s, bHex);
   if (b.defending) dmg *= 0.8;
+  if (traitsOf(b.creature).wall)
+    dmg /= 1 + PER_DEFENSE * wallAt(state, b, bHex);
   const hp = totalHp({
     count: b.count,
     hp: b.creature.hp,
     topHp: b.topHp,
   });
-  return Math.min(dmg, hp) * aiValuePerHp(b.creature);
+  return Math.min(dmg, hp) * aiValuePerHp(b.creature) * lossShare(state, b);
 }
 
 /** The threat weights of the board: enemy reach (fear) and own reach. */
@@ -1177,6 +1256,7 @@ function evaluate(ctx: Context, state: BattleState): number {
   let v = staticValue(ctx, state, alive);
   const them = enemySide(me);
   const { fear, own } = threatWeights(ctx, state);
+  v += wallWorth(ctx, state, alive);
   v -= fear * threat(ctx, state, them, alive, 0);
   v += own * threat(ctx, state, me, alive, ctx.w.far);
   return v;
@@ -1301,7 +1381,7 @@ function staticValue(
         alive.some((e) => e.side !== s.side && isAdjacent(e.hex, s.hex));
       v += sign * conditionWorth(c, s, value, ctx.w, far, acted, pinned);
     }
-    if (s.getsUp === true) v += sign * 0.3 * getUpValue(s);
+    if (s.getsUp === true) v += sign * 0.3 * getUpValue(state, s);
   }
   if (state.scheduled.length > 0) v += deckGunsOn(ctx, state, alive);
   for (const e of state.scheduled) {
@@ -1310,7 +1390,7 @@ function staticValue(
     const id = typeof args?.stackId === "string" ? args.stackId : null;
     const s = id === null ? null : state.stacks.find((x) => x.id === id);
     if (!s || isAlive(s) || !hasRemainsOf(state, s.id)) continue;
-    v += (s.owner === me ? 0.9 : -0.9) * getUpValue(s);
+    v += (s.owner === me ? 0.9 : -0.9) * getUpValue(state, s);
   }
   return v;
 }
@@ -1355,6 +1435,8 @@ function placedEstimator(
     return () => fixed;
   }
   const moverActs = !bears(m, "cannotAct");
+  // A walled stack on the field: the block's worth is recomputed per hex.
+  const walled = alive.some((s) => traitsOf(s.creature).wall);
   // "Cannot walk" conditions are worth more on a stack held in contact:
   // the stacks whose contact the mover makes or breaks, and the mover.
   const pins: {
@@ -1487,7 +1569,12 @@ function placedEstimator(
       mine += best;
     }
     const pinned = pins.length === 0 ? 0 : pinDelta(hex);
-    return base + pinned - fear * enemyThreat + own * mine;
+    let wall = 0;
+    if (walled) {
+      const moved = placed(state, m.id, hex);
+      wall = wallWorth(ctx, moved, moved.stacks.filter(isAlive));
+    }
+    return base + pinned + wall - fear * enemyThreat + own * mine;
   };
 }
 

@@ -83,10 +83,9 @@ import {
   recruitQuote,
 } from "./town-dwellings.ts";
 import { specialtyText } from "../core/game/effects.ts";
-import { abilityText, creatureTip, unlockedBy } from "./info-tips.ts";
+import { creatureCardLines, creatureTip, unlockedBy } from "./info-tips.ts";
 import { findFaction } from "../data/factions.ts";
 import { setTip, tipCard } from "./tooltip.ts";
-import { creatureAbilities } from "../data/creatures.ts";
 import { townLevel } from "./objects.ts";
 import {
   blockedReason,
@@ -1274,7 +1273,7 @@ async function openRecruit(
     ...armyFigure(creature, 0).slice(0, 2),
   );
   setTip(stage, () => creatureTip(creature));
-  const abilities = creatureAbilities(def);
+  const card = creatureCardLines(creature);
   const body = el(
     "div.gm-recruit",
     el(
@@ -1290,18 +1289,17 @@ async function openRecruit(
         ...(def.shots > 0 ? stat("Shots", def.shots) : stat("Melee", "")),
       ),
     ),
-    abilities.length > 0
+    card.length > 0
       ? el(
           "div.gm-recruit-abilities",
-          ...abilities.map((a) => {
-            const t = abilityText(a);
-            return el(
+          ...card.map((t) =>
+            el(
               "div",
               el("b", t.name),
               t.text === "" ? "" : ": ",
               t.text === "" ? null : rulesText(t.text, { hover: true }),
-            );
-          }),
+            ),
+          ),
         )
       : null,
     el(

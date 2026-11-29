@@ -206,7 +206,8 @@ export function stackInfo(state: BattleState, stack: BattleStack): StackInfo {
       ABILITIES.warcry.params.defense ?? 0,
     ]);
   }
-  // Standing condition modifiers, as a Strike against this stack sees them.
+  // Standing modifiers, as a Strike against this stack sees them: what
+  // where it stands gives it (Shield Wall), then its conditions.
   const ctx: StrikeContext = {
     state,
     attacker: stack,
@@ -214,6 +215,12 @@ export function stackInfo(state: BattleState, stack: BattleStack): StackInfo {
     kind: "melee",
     hexesMoved: 0,
   };
+  for (const id of isAlive(stack) ? c.abilities : []) {
+    const def = abilityDef(id);
+    if (def.standingDefense !== true) continue;
+    const m = def.defenseModifier?.(ctx, stack);
+    if (m) defParts.push([m.label, m.amount]);
+  }
   for (const cd of stack.conditions) {
     const m = conditionKind(cd.kind).defenseModifier?.(ctx, stack, cd);
     if (m) defParts.push([m.label, m.amount]);

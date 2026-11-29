@@ -75,7 +75,7 @@ Leeched are links.
 
 Ice from the concept is not used in v0.2: it needs the sliding law of a
 landfall. Sweets are the Candy Kingdom's remains: every Candy creature
-leaves them, and the Larder, a Ghoul's Feast and a Banshee's Keen use them.
+leaves them, and the Larder uses them.
 
 | Kind         | Class    | School | Size | Clock | Rule                                                                                                    |
 | ------------ | -------- | ------ | ---- | ----- | ------------------------------------------------------------------------------------------------------- |
@@ -129,7 +129,11 @@ among a kind's makers and users. Faction creatures will add to these lists.
 | **Steam**     | new | 3: Stoke (Deepforge birthright), The Great Boiler (Keystone Hall), Pocket Boiler (Wonder)                                                                                                                         | 3: Ram (Steam Tank), Overpressure (Artificer Command), Scalding (feat)                                                                            | 6       |
 
 All 14 new kinds have at least three makers from at least two sources,
-and at least three users. Bead `border_marches-bzc.71` took the spell
+and at least three users, except that bead `border_marches-bzc.188`
+([CREATURES_V3.md](CREATURES_V3.md)) retired the Vampire's Mesmerise and
+the Longbowman's Pin Down Drills (and with them the rows naming them
+below), which leaves Mollified, Hushed and Slowed with two users each;
+accepted. Bead `border_marches-bzc.71` took the spell
 riders that read a second condition out of eight spells (section 7),
 which left Mollified with 1 user and Shielded, Quickened, Slowed, Hushed
 and Drenched with 2. Bead `border_marches-bzc.40` gave them creature

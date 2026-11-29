@@ -488,8 +488,7 @@ cannot show; a keyword whose rule is longer than one sentence.
   The loser's survivors flee: the loser is defeated as if eliminated, and
   the winner keeps its survivors. Neither side has lost, so the winner
   always has living creatures and the last stand is never needed at the
-  limit; if they would all crumble after the battle, After the battle
-  keeps one, as for any winner. The battle screen shows the rounds left
+  limit. The battle screen shows the rounds left
   and who wins at the limit as the board stands, so the verdict is never a
   surprise. (Bead bzc.24 replaced "30 rounds, then the defender wins",
   which made the attacker win only 30% of equal-value fights and stalled
@@ -504,10 +503,9 @@ cannot show; a keyword whose rule is longer than one sentence.
   clocks are discarded. Pages, Fuel, the Command and once-per-battle uses
   are restored; mana spent stays spent. Survivors keep their losses and
   the top creature heals, as in the MVP. A stack that returned from its
-  remains by a birthright crumbles. If this would leave the winner with
-  no creatures, the weakest of its stacks that would crumble survives
-  with 1 creature; if none would (all its stacks died), it makes the last
-  stand above.
+  remains (Rise Again, One More Time) keeps what stands of it, like any
+  other (bead bzc.188; until then it crumbled). A winner left with no
+  creatures makes the last stand above.
 - **XP** to the winning hero: the total HP of enemy creatures killed,
   counting only non-summoned stacks (GAME_DESIGN 6.1). A hero defeated by
   a hero loses its artifacts to the winner (4.4).
@@ -964,13 +962,13 @@ The engine therefore offers birthrights these attachment points, which
 cover the v0.2 factions' birthrights (the Candy Kingdom's Sticky is the
 fourth, the Deepforge's Stoke the fifth):
 
-| Attachment                  | Example it must support                                                                                                                                                                                                                                                                                                        |
-| --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| At deployment               | Natives start linked in pairs, or start with a condition (the Vowed's sworn pairs; a human faction's formation)                                                                                                                                                                                                                |
-| On a native's death         | Schedule its return at the next round start (the Restless): the stack keeps its id, reappears on its remains with a count the rule gives, and is flagged to crumble (1.12). If its remains were used or replaced, it does not return. If a stack stands on them, it appears on the nearest free hex. Once per stack per battle |
-| On Harm from its own side   | A native caught in an area effect of the side it fights for takes 0 from it and is pushed 3 hexes away from the effect's centre (the Goblins' Launched)                                                                                                                                                                        |
-| On a native's Strike        | An added Strike or modifier that reads adjacency (the Lost World's Pack), or a condition put on the stack struck (the Candy Kingdom's Sticky: Stuck, clock 2, after the Strike's own rules and before the retaliation). An added Strike is kind `special`, is not retaliated and fires once per action                         |
-| On a native's action choice | A replacement action available only to natives (the Deepforge's Stoke: a native's Defend also gains Steam 1, or grows its Steam by 1, to at most 3)                                                                                                                                                                            |
+| Attachment                  | Example it must support                                                                                                                                                                                                                                                                                                                                                                                |
+| --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| At deployment               | Natives start linked in pairs, or start with a condition (the Vowed's sworn pairs; a human faction's formation)                                                                                                                                                                                                                                                                                        |
+| On a native's death         | Schedule its return at the next round start (the Restless' Rise Again): the stack keeps its id and reappears on its remains with a third of the health it started the battle with, rounded up; what stands of it is kept after a battle won (1.12). If its remains were used or replaced, it does not return. If a stack stands on them, it appears on the nearest free hex. Once per stack per battle |
+| On Harm from its own side   | A native caught in an area effect of the side it fights for takes 0 from it and is pushed 3 hexes away from the effect's centre (the Goblins' Launched)                                                                                                                                                                                                                                                |
+| On a native's Strike        | An added Strike or modifier that reads adjacency (the Lost World's Pack), or a condition put on the stack struck (the Candy Kingdom's Sticky: Stuck, clock 2, after the Strike's own rules and before the retaliation). An added Strike is kind `special`, is not retaliated and fires once per action                                                                                                 |
+| On a native's action choice | A replacement action available only to natives (the Deepforge's Stoke: a native's Defend also gains Steam 1, or grows its Steam by 1, to at most 3)                                                                                                                                                                                                                                                    |
 
 ### 3.9 Movement, sight and the army
 

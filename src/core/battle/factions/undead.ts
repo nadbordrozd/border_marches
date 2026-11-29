@@ -1,12 +1,15 @@
 /**
- * The Restless (FACTION_UNDEAD.md): Not Done Yet (birthright), the six
- * units' abilities, the three Drills and the two Commands. Getting up
- * itself is engine machinery (resolve.ts `tryGetUp`); these abilities
- * opt into it.
+ * The Restless (FACTION_UNDEAD.md, CREATURES_V3.md): Rise Again (the
+ * faction trait), the six units' abilities, the three Drills and the two
+ * Commands. Getting up itself is engine machinery (resolve.ts `tryGetUp`);
+ * these abilities opt into it. Abilities no creature has any more (Not Done
+ * Yet, Feast, Keen, Long Live the King, Royal Displeasure, Spare Parts,
+ * Mesmerise) stay registered.
  */
 
 import { COMMANDS } from "../../../data/classes.ts";
 import { withinReach } from "../abilities.ts";
+import { splash } from "../creature-abilities.ts";
 import { sameHex } from "../hex.ts";
 import type { Hex } from "../hex.ts";
 import { registerAbility, registerAct } from "../registry.ts";
@@ -26,12 +29,20 @@ import {
 } from "./common.ts";
 
 export function registerUndead(): void {
-  // --- Birthright --------------------------------------------------------
+  // --- Faction trait: Rise Again -------------------------------------------
+  registerAbility({
+    id: "rise-again",
+    name: "Rise Again",
+    description:
+      "Once a battle, gets up after dying with a third of its health, and stays.",
+    getUp: "once",
+  });
+
   registerAbility({
     id: "not-done-yet",
     name: "Not Done Yet",
     description:
-      "Once per battle, when this native stack dies and leaves remains, it gets up on them at the start of the next round with a third of its starting count (rounded up), at full health. It crumbles when the battle ends.",
+      "Once per battle, when this native stack dies and leaves remains, it gets up on them at the start of the next round with a third of its starting health (rounded up).",
     getUp: "once",
   });
 
@@ -50,23 +61,17 @@ export function registerUndead(): void {
   });
 
   registerAbility({
+    id: "two-claws",
+    name: "Two Claws",
+    description: "Attacks twice.",
+    strikesTwice: "melee",
+  });
+
+  registerAbility({
     id: "wail",
     name: "Wail",
-    description:
-      "A stack hit by the Banshees' shot becomes Shaken for 2 rounds. Gate 12 HP per Banshee.",
-    onStrike(ctx, owner) {
-      if (owner.id !== ctx.attacker.id || ctx.kind !== "shot") return null;
-      const target = ctx.defender.id;
-      const gate = 12 * owner.count;
-      return (fx) => {
-        fx.addCondition(target, {
-          kind: "shaken",
-          clock: 2,
-          gate: { measure: "hp", max: gate },
-          source: owner.id,
-        });
-      };
-    },
+    description: "Its shot also hits enemies next to the target for half.",
+    ...splash({ label: "Wail", on: "shot" }),
   });
 
   registerAbility({
@@ -85,9 +90,9 @@ export function registerUndead(): void {
 
   registerAbility({
     id: "drain",
-    name: "Drain",
+    name: "Life Drain",
     description:
-      "After the Vampires attack in melee (not when they retaliate), they heal half the damage dealt, rounded down, reviving.",
+      "Its attacks heal it for half the damage they deal, reviving its fallen.",
     onStrike(ctx, owner) {
       if (owner.id !== ctx.attacker.id || ctx.kind !== "melee") return null;
       return (fx) => {
@@ -107,9 +112,17 @@ export function registerUndead(): void {
   registerAbility({
     id: "mist",
     name: "Mist",
-    description:
-      "The Vampires do not walk: they teleport to any free hex within their Speed, whatever is in the way.",
+    description: "Flies: moves to any free hex within its Speed.",
     teleportWalk: true,
+  });
+
+  registerAbility({
+    id: "royal-dread",
+    name: "Royal Dread",
+    description: "What he attacks cannot retaliate.",
+    preventsRetaliation(ctx, owner) {
+      return owner.id === ctx.attacker.id;
+    },
   });
 
   registerAbility({
@@ -139,6 +152,22 @@ export function registerUndead(): void {
   });
 
   // --- Drills --------------------------------------------------------------
+  registerAbility({
+    id: "well-stitched",
+    name: "Well Stitched",
+    description: "Rises with half of its health.",
+    risesWithHalf: true,
+  });
+
+  registerAbility({
+    id: "charm",
+    name: "Charm",
+    description: "What it attacks cannot retaliate.",
+    preventsRetaliation(ctx, owner) {
+      return owner.id === ctx.attacker.id;
+    },
+  });
+
   registerAbility({
     id: "spare-parts",
     name: "Spare Parts",

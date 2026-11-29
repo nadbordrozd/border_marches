@@ -1040,6 +1040,7 @@ export class Resolver implements Effects {
       defender: d.get(targetId),
       kind,
       hexesMoved,
+      ...(options.followUp === true ? { followUp: true } : {}),
     };
     const extra: MultiplierModifier[] =
       options.percent !== undefined
@@ -1545,16 +1546,17 @@ export class Resolver implements Effects {
   /**
    * A dead stack decides whether it gets up at the next round start:
    * first a birthright that returns it once per battle (`getUp: "once"`,
-   * Not Done Yet), then the "gets up" badge, then an ability that pays for
-   * a return with other remains (`getUp: "paid"`, Long Live the King).
+   * Rise Again; twice with the Hall of Ancestors), then the "gets up"
+   * badge, then an ability that pays for a return with other remains
+   * (`getUp: "paid"`, Long Live the King).
    */
   private tryGetUp(id: StackId): void {
     const d = this.d;
     const s = d.get(id);
     if (isAlive(s) || !this.ownRemains(id)) return;
     const getUps = s.creature.abilities.map((a) => ability(a).getUp);
-    if (getUps.includes("once") && s.rose !== true) {
-      d.update(id, { rose: true });
+    if ((s.rose ?? 0) < birthrightRises(d, s)) {
+      d.update(id, { rose: (s.rose ?? 0) + 1 });
       this.scheduleGetUp(id);
       return;
     }
@@ -1581,14 +1583,6 @@ export class Resolver implements Effects {
     }
   }
 
-  /** How many creatures a stack gets up with: a third, or half (flag). */
-  getUpCount(id: StackId): number {
-    const s = this.d.get(id);
-    const half =
-      s.native && (this.d.sides[s.owner].flags ?? []).includes(GET_UP_HALF);
-    return Math.ceil(s.initialCount / (half ? 2 : 3));
-  }
-
   private scheduleGetUp(id: StackId): void {
     const s = this.d.get(id);
     this.schedule({
@@ -1605,9 +1599,9 @@ export class Resolver implements Effects {
     this.d.update(stackId, { getsUp: on });
   }
 
-  getUp(stackId: StackId, count: number, hex: Hex): boolean {
+  getUp(stackId: StackId, health: number, hex: Hex): boolean {
     const d = this.d;
-    if (!d.has(stackId) || count < 1) return false;
+    if (!d.has(stackId) || health < 1) return false;
     const s = d.get(stackId);
     if (isAlive(s)) return false;
     const living = d.stacks.filter((x) => isAlive(x) && x.owner === s.owner);
@@ -1626,10 +1620,13 @@ export class Resolver implements Effects {
       }
     }
     if (at === null) return false;
-    const n = Math.min(count, s.initialCount);
+    // Whole creatures, what is left over on the top one.
+    const hp = s.creature.hp;
+    const total = Math.min(health, s.initialCount * hp);
+    const n = Math.ceil(total / hp);
     d.update(stackId, {
       count: n,
-      topHp: s.creature.hp,
+      topHp: total - (n - 1) * hp,
       hex: at,
       conditions: [],
       wary: 0,
@@ -2629,8 +2626,48 @@ export class Resolver implements Effects {
   }
 }
 
-/** Side flag: native stacks get up with half their count (Family Crypt). */
+/** Side flag: native stacks get up with half their health (Family Crypt). */
 export const GET_UP_HALF = "get-up-half";
+/** Side flag: native stacks rise twice a battle (Hall of Ancestors). */
+export const RISE_TWICE = "rise-twice";
+
+/**
+ * The health a dead stack gets up with (CREATURES_V3 2, Rise Again): a
+ * third of what it started the battle with, rounded up; half with the
+ * Family Crypt (natives) or Well Stitched, which do not add up.
+ */
+export function getUpHealth(
+  state: Pick<BattleState, "sides">,
+  s: BattleStack,
+): number {
+  const half =
+    (s.native && (state.sides[s.owner].flags ?? []).includes(GET_UP_HALF)) ||
+    s.creature.abilities.some((a) => ability(a).risesWithHalf === true);
+  return Math.ceil((s.initialCount * s.creature.hp) / (half ? 2 : 3));
+}
+
+/** The times a battle the stack's own birthright gets it up. */
+function birthrightRises(
+  state: Pick<BattleState, "sides">,
+  s: BattleStack,
+): number {
+  if (!s.creature.abilities.some((a) => ability(a).getUp === "once")) return 0;
+  const twice =
+    s.native && (state.sides[s.owner].flags ?? []).includes(RISE_TWICE);
+  return twice ? 2 : 1;
+}
+
+/**
+ * The birthright returns the stack still has (0 for a summoned stack and
+ * one that leaves nothing): what the battle AI weighs (Rise Again).
+ */
+export function risesLeft(
+  state: Pick<BattleState, "sides">,
+  s: BattleStack,
+): number {
+  if (s.summoned || s.tags.remains === "nothing") return 0;
+  return Math.max(0, birthrightRises(state, s) - (s.rose ?? 0));
+}
 /** The scheduled effect that returns a dead stack from its remains. */
 export const GET_UP_EFFECT = "engine:get-up";
 
@@ -2648,7 +2685,7 @@ registerEffect(GET_UP_EFFECT, (fx, args) => {
     (a) => ability(a).keepsRemainsOnGetUp === true,
   );
   if (!keep) fx.useRemains(remains.hex);
-  fx.getUp(stackId, fx.getUpCount(stackId), remains.hex);
+  fx.getUp(stackId, getUpHealth(fx.state, fx.stack(stackId)), remains.hex);
 });
 
 /** Index of free hexes, for tests and content. */

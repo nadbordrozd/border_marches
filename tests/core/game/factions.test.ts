@@ -164,17 +164,15 @@ describe.each(FACTIONS)("%s", (faction) => {
     const setup = engineSetupFromGame(battleSetup(pending)!);
     expect(setup.attacker.stacks.every((x) => x.native === true)).toBe(true);
     expect(setup.defender.stacks.every((x) => x.native !== true)).toBe(true);
-    const bright =
-      faction === "humans"
-        ? { startRules: [{ id: "birthright:sworn" }] }
-        : {
-            birthright: {
-              undead: "not-done-yet",
-              goblins: "gang-up",
-              candy: "sticky",
-              dwarves: "stoke",
-            }[faction as "undead" | "goblins" | "candy" | "dwarves"],
-          };
+    const bright = {
+      birthright: {
+        humans: "shield-wall",
+        undead: "rise-again",
+        goblins: "gang-up",
+        candy: "sticky",
+        dwarves: "stoke",
+      }[faction as "humans" | "undead" | "goblins" | "candy" | "dwarves"],
+    };
     expect(setup.attacker).toMatchObject(bright);
     expect(setup.attacker.hero?.command).toBe(
       getHeroClass(hero.heroClass).command,
@@ -192,7 +190,7 @@ describe("Drills, specials and the Keystone", () => {
         towns: { ...s.towns, t0: { ...s.towns["t0"]!, builtToday: false } },
       };
     }
-    expect(s.players[0]!.drills).toEqual(["longbowman:pin-down"]);
+    expect(s.players[0]!.drills).toEqual(["longbowman:double-shot"]);
     const hero = s.heroes.find((h) => h.owner === 0)!;
     const pending = {
       ...s,
@@ -206,11 +204,11 @@ describe("Drills, specials and the Keystone", () => {
     const bows = setup.attacker.stacks.find(
       (x) => x.creature.id === "longbowman",
     )!;
-    expect(bows.creature.abilities).toContain("pin-down");
+    expect(bows.creature.abilities).toContain("double-shot");
     const squires = setup.attacker.stacks.find(
       (x) => x.creature.id === "squire",
     )!;
-    expect(squires.creature.abilities).not.toContain("pin-down");
+    expect(squires.creature.abilities).not.toContain("double-shot");
   });
 
   it("town specials: Tithe Barn and Essence Still pay; specials reach the battle", () => {

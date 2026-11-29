@@ -221,6 +221,11 @@ export interface CreatureDef {
     castDivisor: number;
     castCap: number;
   };
+  /**
+   * A caster whose pages are its ability: what its card calls it and says
+   * of it (CREATURES_V3 8), in place of an ability of its own.
+   */
+  casterCard?: { name: string; text: string };
   /** Weekly growth of its dwelling (faction creatures; 0 for neutrals). */
   growth: number;
   /** Recruitment cost per creature (faction creatures; empty for neutrals). */

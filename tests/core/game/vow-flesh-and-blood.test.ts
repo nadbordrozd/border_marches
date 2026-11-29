@@ -55,7 +55,7 @@ describe("creature tags", () => {
     expect(creatureTags("squire")).toEqual(["corpse"]);
     expect(creatureTags("ogre")).toEqual(["corpse"]);
     expect(creatureTags("skeleton")).toEqual(["bones"]);
-    expect(creatureTags("banshee")).toEqual(["nothing"]);
+    expect(creatureTags("banshee")).toEqual(["corpse"]);
     expect(creatureTags("tin-titan")).toEqual(["wreck"]);
     expect(creatureTags("bellhop")).toEqual(["wreck"]);
     expect(creatureTags("gremlin")).toEqual(["corpse"]);

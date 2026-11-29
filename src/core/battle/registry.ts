@@ -60,6 +60,11 @@ export interface StrikeContext {
   readonly kind: StrikeKind;
   /** Hexes the attacker moved this turn before striking (0 otherwise). */
   readonly hexesMoved: number;
+  /**
+   * The second blow of a strikes-twice melee attack (absent otherwise):
+   * a rule that answers once an attack skips it (Covering Fire).
+   */
+  readonly followUp?: boolean;
 }
 
 /** The outcome of putting a condition on a stack (1.3 landing). */
@@ -112,6 +117,8 @@ export interface StrikeOptions {
   /** An extra percentage multiplier on this Strike (inside the P cap). */
   readonly percent?: number;
   readonly label?: string;
+  /** The engine's second blow of an attack ({@link StrikeContext.followUp}). */
+  readonly followUp?: boolean;
 }
 
 /**
@@ -207,12 +214,13 @@ export interface Effects {
   useRemains(hex: Hex): Remains | null;
 
   /**
-   * A dead stack gets up (RULES_V2 3.8, Not Done Yet): it keeps its id and
-   * returns with `count` creatures at full HP, no conditions, on `hex` or
-   * the nearest free hex, flagged `risen` (it crumbles after the battle).
+   * A dead stack gets up (RULES_V2 3.8, Rise Again): it keeps its id and
+   * returns with `health` HP (whole creatures, the rest on the top one; at
+   * most what it started with), no conditions, on `hex` or the nearest free
+   * hex, flagged `risen` (it is kept after a battle won).
    * It joins the queue of the current round. Returns false if it cannot.
    */
-  getUp(stackId: StackId, count: number, hex: Hex): boolean;
+  getUp(stackId: StackId, health: number, hex: Hex): boolean;
   /** Sets or clears a stack's visible "gets up" badge (One More Time). */
   setGetsUp(stackId: StackId, on: boolean): void;
 
@@ -337,7 +345,7 @@ export interface ConditionKindDef {
   ): void;
   /**
    * Links: the far end died and this condition is ending because of it
-   * (before it is removed). Chapel of Oaths reads it.
+   * (before it is removed).
    */
   onFarEndDied?(fx: Effects, holder: StackId, c: Condition): void;
   /**
@@ -452,6 +460,13 @@ export interface AbilityDef {
    * creature-abilities.ts). The largest of a stack's abilities counts.
    */
   readonly ignoresDefense?: number;
+  /**
+   * The owner's `defenseModifier` on itself depends only on where stacks
+   * stand (adjacentBonus: Shield Wall), not on the attack: the stack info
+   * card counts it in the standing Defense and the AI's threat map applies
+   * it by position.
+   */
+  readonly standingDefense?: boolean;
   /**
    * The extra hexes the owner's attack of this kind from `from` on a stack
    * at `target` also strikes (splash, breath): the interface outlines them
@@ -570,6 +585,8 @@ export interface AbilityDef {
   readonly getUp?: "once" | "paid";
   /** When the owner gets up, its remains are not consumed (Spare Parts). */
   readonly keepsRemainsOnGetUp?: boolean;
+  /** The owner gets up with half of its health, not a third (Well Stitched). */
+  readonly risesWithHalf?: boolean;
 }
 
 // ---------------------------------------------------------------------------

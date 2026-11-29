@@ -1,8 +1,9 @@
 /**
  * Long Shadow (CONTENT_HEROES.md army skills) reaches the v0.2 faction
- * abilities whose rule text makes "adjacent" the ability's reach: Attend,
- * Shield Wall, Bodyguard, Hurl and Mesmerise. Area shapes (Bomb, Stomp),
- * positioning (Cannonball) and Commands stay strictly adjacent.
+ * abilities whose rule text makes "adjacent" the ability's reach: Shield
+ * Bearer, Bodyguard, Hurl, and the old Attend and Mesmerise. Faction
+ * traits (Shield Wall), area shapes (Bomb, Stomp), positioning (Cannonball)
+ * and Commands stay strictly adjacent.
  */
 
 import { describe, expect, it } from "vitest";
@@ -48,7 +49,7 @@ describe("Long Shadow reaches faction abilities", () => {
     const s = battle(
       {
         stacks: [
-          unit("squire", 30, at(2, 4)), // a0
+          unit("squire", 30, at(2, 4), { extra: ["attend"] }), // a0
           unit("squire", 2, at(4, 4)), // a1, 2 hexes away
         ],
       },
@@ -66,29 +67,34 @@ describe("Long Shadow reaches faction abilities", () => {
     );
   });
 
-  it("Shield Wall covers a friend 2 hexes away", () => {
+  it("Shield Bearer covers a friend 2 hexes away; Shield Wall does not", () => {
     const base = battle(
       {
         stacks: [
-          unit("man-at-arms", 5, at(4, 5)),
-          unit("squire", 10, at(6, 5)), // 2 hexes from the Men-at-Arms
+          unit("squire", 10, at(4, 5), { extra: ["shield-wall"] }),
+          unit("knight", 2, at(6, 5), { extra: ["shield-wall"] }), // 2 away
         ],
       },
-      { stacks: [unit("orc-brute", 5, at(7, 5))] },
+      { stacks: [unit("longbowman", 5, at(12, 5))] },
     );
-    const sources = (s: BattleState): string[] => {
+    const shot = (s: BattleState): string[][] => {
       const { events } = play(until(s, "d0"), {
-        type: "attack",
+        type: "shoot",
         stackId: "d0",
         targetId: "a1",
-        from: at(7, 5),
       });
       const hit = events.find((e) => e.type === "damage");
       if (hit?.type !== "damage") throw new Error("no strike");
-      return hit.breakdown.defenseModifiers.map((m) => m.source);
+      return [
+        hit.breakdown.defenseModifiers.map((m) => m.source),
+        hit.breakdown.abilityMultipliers.map((m) => m.source),
+      ];
     };
-    expect(sources(base)).toEqual([]);
-    expect(sources(withRules(base, "attacker", LONG))).toEqual(["shield-wall"]);
+    expect(shot(base)).toEqual([[], []]);
+    expect(shot(withRules(base, "attacker", LONG))).toEqual([
+      [],
+      ["shield-bearer"],
+    ]);
   });
 
   it("Bodyguard answers an attack on a friend within reach", () => {
@@ -163,7 +169,7 @@ describe("Long Shadow reaches faction abilities", () => {
     const s = battle(
       {
         stacks: [
-          unit("squire", 2, at(2, 4)), // a0: weak
+          unit("squire", 2, at(2, 4), { extra: ["attend"] }), // a0: weak
           unit("squire", 2, at(4, 4)), // a1
           unit("knight", 10, at(2, 8)), // a2: strongest
         ],

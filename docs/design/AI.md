@@ -1486,3 +1486,41 @@ Measured with the game's own creatures, the AI on both sides (fast mode):
 The duel tool's army-against-guard losses moved by at most 3 points. Most
 battles still reaching the limit are already decided: the loser's only
 Strike would lose it the battle at once, or one big stack each is left.
+
+## Shield Wall and Rise Again (bead bzc.188)
+
+The engine plays both traits in every rehearsed action
+([CREATURES_V3.md](CREATURES_V3.md)). Two additions to the estimates
+(`ai.ts`):
+
+- **Shield Wall.** The threat map's strike rates leave a standing Defense
+  bonus out and apply it by where the target stands (about 5% less damage
+  per point), so a walk that breaks or makes the wall changes the threat. A
+  small term (`AiWeights.wall`, 2% of a stack's value at +6) keeps the
+  block together while the enemy is still out of reach.
+- **Rise Again.** A stack that can still rise counts as losing only
+  1 - 0.9 x the share of health it gets back when the threat map strikes it:
+  the AI sends such stacks forward sooner and rates an enemy one as a worse
+  target.
+
+Measured on 30 hand-built guard battles (five guard armies, three obstacle
+seeds, full and fast mode): Realm stacks stood next to a friend in 32% of
+stack-turns in rounds 1 to 4 without the small term and 69% with it, with
+the same army lost (26.5% and 26.2%). At 3.5% they stood together 90% of
+the time but the duel tool's Realm lost more (mid equal-value guard 35%
+against 25%). The Rise Again weighting raised deaths from 30 to 37 and
+get-ups from 17 to 22 over the same fights, with losses unchanged within
+noise (34.0% and 34.6%); in the duel tool's guard fights the Restless lose
+as much or slightly less with it.
+
+Duel tool, `--rules current --section guards`, today's stats (army lost,
+auto / best of auto and script): Realm 10/8, 83/83, 4/3, 25/25, 0/0, 25/25
+and Restless 4/4, 40/40, 4/4, 23/23, 0/0, 12/12 for early 0.5, early 1, mid
+0.5, mid 1, late 0.5, late 1. The Realm's early figures stay above the
+targets of CREATURES_V3 4.5 until item 11 changes its stats.
+
+Not foreseen: Shield Bearer's halving and Covering Fire's answer (seen only
+when an action is rehearsed), a Banshee splash or a second claw in the
+quick estimates beyond what CREATURES_V3 10.3 lists, Royal Dread or Charm
+as sparing a retaliation in the threat map, and the AI does not plan where
+to stand so as to rise, or deny an enemy's remains.

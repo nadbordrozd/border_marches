@@ -177,6 +177,31 @@ describe("battle AI v2: positional sense", () => {
   });
 });
 
+describe("battle AI v2: faction traits (bead bzc.188)", () => {
+  it("a Realm stack advances next to its friend (Shield Wall)", () => {
+    /** Where the Men-at-Arms walk: hexes from their friend at (5,3). */
+    const gap = (trait: boolean): number => {
+      const s = factionBattle(
+        {
+          ...(trait ? { birthright: "shield-wall" } : {}),
+          stacks: [
+            unit("man-at-arms", 7, at(2, 5), { native: trait }),
+            unit("squire", 14, at(5, 3), { native: trait }),
+          ],
+        },
+        { stacks: [unit("orc-brute", 8, at(14, 5))] },
+      );
+      expect(s.activeStackId).toBe("a0");
+      const a = chooseAiAction(s);
+      if (a.type !== "move") throw new Error(`chose to ${a.type}`);
+      return hexDistance(a.to, at(5, 3));
+    };
+    expect(gap(true)).toBe(1);
+    // Without the trait they walk on past it.
+    expect(gap(false)).toBeGreaterThan(1);
+  });
+});
+
 describe("battle AI v2: melee standoffs (bead bzc.187)", () => {
   /** Plays the AI on both sides; the rounds in which a Strike landed. */
   function strikeRounds(state: BattleState): number[] {

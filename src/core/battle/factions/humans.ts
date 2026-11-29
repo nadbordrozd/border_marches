@@ -1,10 +1,13 @@
 /**
- * The Realm (FACTION_HUMANS.md): Sworn (birthright), the six units'
- * abilities, the three Drills, Challenged, and the two Commands.
+ * The Realm (FACTION_HUMANS.md, CREATURES_V3.md): Shield Wall (the faction
+ * trait), the six units' abilities, the three Drills, Sworn and Challenged,
+ * and the two Commands. Abilities no creature has any more (Attend, Covering
+ * Volley, Paragon, Pin Down) and the Sworn deployment rule stay registered.
  */
 
 import { COMMANDS } from "../../../data/classes.ts";
 import { isAlive, withinReach } from "../abilities.ts";
+import { adjacentBonus } from "../creature-abilities.ts";
 import { canShoot } from "../engine.ts";
 import {
   registerAbility,
@@ -24,8 +27,13 @@ import {
   targetStack,
 } from "./common.ts";
 
-/** Side flag: Chapel of Oaths (FACTION_HUMANS 9). */
+/** Side flag: Chapel of Oaths, Shield Wall may reach +9 (FACTION_HUMANS 9). */
 export const CHAPEL_OF_OATHS = "chapel-of-oaths";
+
+/** Shield Wall's Defense for each Realm stack next to it, and its caps. */
+const WALL_PER_STACK = 3;
+const WALL_MAX = 6;
+const WALL_MAX_CHAPEL = 9;
 
 export function registerHumans(): void {
   // --- Conditions --------------------------------------------------------
@@ -43,12 +51,6 @@ export function registerHumans(): void {
       if (c.link !== null && fx.isAlive(c.link))
         fx.heal(c.link, x, { revive, shared: true });
     },
-    onFarEndDied(fx, holder) {
-      const side = fx.sideOf(holder);
-      if (!sideFlags(fx.state, side).includes(CHAPEL_OF_OATHS)) return;
-      fx.addCondition(holder, { kind: "heartened", source: CHAPEL_OF_OATHS });
-      fx.addCondition(holder, { kind: "lucky", source: CHAPEL_OF_OATHS });
-    },
   });
   registerConditionKind({
     id: "challenged",
@@ -65,7 +67,26 @@ export function registerHumans(): void {
     },
   });
 
-  // --- Birthright: Sworn pairs at deployment -----------------------------
+  // --- Faction trait: Shield Wall ------------------------------------------
+  // The birthright: every native stack has it, so it counts natives. A
+  // faction trait: Long Shadow does not stretch it.
+  registerAbility({
+    id: "shield-wall",
+    name: "Shield Wall",
+    description: "+3 Defense for each Realm stack next to it (at most +6).",
+    ...adjacentBonus({
+      id: "shield-wall",
+      label: "Shield Wall",
+      stat: "defense",
+      per: WALL_PER_STACK,
+      max: (state, owner) =>
+        sideFlags(state, owner.owner).includes(CHAPEL_OF_OATHS)
+          ? WALL_MAX_CHAPEL
+          : WALL_MAX,
+    }),
+  });
+
+  // --- Sworn pairs at deployment (no longer the birthright) ----------------
   registerEffect("birthright:sworn", (fx, _args, owner) => {
     const natives = fx.state.stacks
       .filter(
@@ -143,21 +164,54 @@ export function registerHumans(): void {
   });
 
   registerAbility({
-    id: "shield-wall",
-    name: "Shield Wall",
-    description:
-      "Other friendly stacks adjacent to the Men-at-Arms get +2 Defense. Two Shield Walls on one stack do not add up.",
-    defenseModifier(ctx, owner) {
+    id: "shield-bearer",
+    name: "Shield Bearer",
+    description: "Shots at friendly stacks next to it do half damage.",
+    damageMultiplier(ctx, owner) {
       const d = ctx.defender;
+      if (ctx.kind !== "shot") return null;
       if (owner.id === d.id || owner.side !== d.side) return null;
       if (!withinReach(ctx.state, owner, owner, d)) return null;
       return {
-        source: "shield-wall",
-        label: "Shield Wall",
-        amount: 2,
-        stackKey: "shield-wall",
+        source: "shield-bearer",
+        label: "Shield Bearer",
+        percent: 50,
+        stackKey: "shield-bearer",
       };
     },
+  });
+
+  registerAbility({
+    id: "covering-fire",
+    name: "Covering Fire",
+    description: "Shoots an enemy that attacks a friend next to it, for half.",
+    onStrike(ctx, owner) {
+      // Once an attack: not again at the second blow of strikes twice.
+      if (ctx.kind !== "melee" || ctx.followUp === true) return null;
+      const a = ctx.attacker;
+      const d = ctx.defender;
+      if (owner.id === d.id || owner.side !== d.side) return null;
+      if (owner.side === a.side) return null;
+      if (!withinReach(ctx.state, owner, owner, d)) return null;
+      const me = owner.id;
+      return (fx) => {
+        if (!fx.isAlive(me) || !fx.isAlive(a.id)) return;
+        if (!canShoot(fx.state, me)) return;
+        fx.spendShot(me);
+        fx.strike(me, a.id, {
+          kind: "shot",
+          percent: 50,
+          label: "Covering Fire",
+        });
+      };
+    },
+  });
+
+  registerAbility({
+    id: "guard",
+    name: "Guard",
+    description: "Retaliates twice a round.",
+    retaliations: 2,
   });
 
   registerAbility({
@@ -183,6 +237,13 @@ export function registerHumans(): void {
   });
 
   // --- Drills --------------------------------------------------------------
+  registerAbility({
+    id: "double-shot",
+    name: "Double Shot",
+    description: "Shoots twice.",
+    strikesTwice: "shot",
+  });
+
   registerAbility({
     id: "pin-down",
     name: "Pin Down",

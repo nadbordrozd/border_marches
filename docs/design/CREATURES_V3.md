@@ -803,3 +803,28 @@ stack info card's standing Attack and Defense do not include
 ### 10.5 The battle AI closing in (item 0)
 
 See [AI.md](AI.md), "Melee standoffs and the last rounds".
+
+## 11. As built: plan items 5 and 6 (bead bzc.188)
+
+The Realm and the Restless play as sections 2, 3.1, 3.2, 6 and 8 say, with
+today's stats, costs and growth (item 11). Rules settled while building:
+
+- **Ids.** Traits `shield-wall` and `rise-again`; abilities `shield-bearer`,
+  `covering-fire`, `guard`, `two-claws`, `wail`, `royal-dread`; Drills
+  `double-shot`, `well-stitched`, `charm`. The old ids stay registered.
+- **Covering Fire** answers once an attack: an attacker that strikes twice
+  is not shot again at its second blow (`StrikeContext.followUp`).
+- **Rise Again** counts health (`getUpHealth`, `resolve.ts`); this and
+  "what rose is kept" also hold for One More Time. A stack still waiting to
+  get up when the battle ends is lost. The last-stand rule replaces the
+  old "keep one crumbling creature".
+- **Casters' cards** name their ability from `casterCard` (Mend, Raise the
+  Dead). Creature cards list the ability, then the faction trait. Greyed
+  Drill lines on cards are left to item 12.
+- **Saves.** A player who built the Butts, Bone Yard or Drawing Room before
+  this keeps the old Drill flag (Pin Down, Spare Parts, Mesmerise).
+- **Conditions.** Mollified, Hushed and Slowed fall to two users
+  (CONTENT_SPELLS 2): accepted.
+- **Name clash.** The hero feat "Shield Wall" (Shielded stacks retaliate
+  without limit) has the trait's name; renaming the feat is open.
+- **AI.** [AI.md](AI.md), "Shield Wall and Rise Again".

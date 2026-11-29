@@ -138,25 +138,63 @@ describe("the info panel's abilities", () => {
     });
   });
 
-  it("shows a caster's pages at its Power, and Sworn as a birthright", () => {
+  it("shows a caster's pages at its Power, Drills and the trait", () => {
     const sc = scenarioSetup("restless", 3);
     if (!sc) throw new Error("no scenario");
     const s = createBattle(sc.engine).state;
     const g = stackInfo(s, getStack(s, "a3"));
     expect(g.pages.map((p) => [p.id, p.spent])).toEqual([
       ["second-shift", false],
-      ["pass-on", false],
     ]);
     expect(g.castPower).toBe(3);
     const v = stackInfo(s, getStack(s, "a4"));
-    expect(v.abilities.find((a) => a.id === "mesmerise")).toMatchObject({
-      source: "drill",
-      activated:
-        "Once per battle, instead of attacking. It may walk first. Not used yet.",
-    });
+    // Its own abilities, then the Drill, then the trait (CREATURES_V3 8).
+    expect(v.abilities.map((a) => [a.name, a.source])).toEqual([
+      ["Life Drain", "ability"],
+      ["Mist", "ability"],
+      ["Charm", "drill"],
+      ["Rise Again", "birthright"],
+    ]);
     const r = realm();
     const squires = stackInfo(r, getStack(r, "a0"));
-    expect(squires.birthright?.name).toBe("Sworn");
-    expect(squires.abilities.map((a) => a.name)).toEqual(["Attend"]);
+    expect(squires.birthright?.name).toBe("Shield Wall");
+    expect(squires.abilities.map((a) => a.name)).toEqual([
+      "Shield Bearer",
+      "Shield Wall",
+    ]);
+  });
+
+  it("says when a once-a-battle ability may be used", () => {
+    const s = battle(
+      { stacks: [unit("vampire", 4, at(2, 5), { extra: ["mesmerise"] })] },
+      { stacks: [unit("orc-brute", 4, at(6, 5))] },
+    );
+    expect(
+      stackInfo(s, getStack(s, "a0")).abilities.find(
+        (a) => a.id === "mesmerise",
+      )?.activated,
+    ).toBe(
+      "Once per battle, instead of attacking. It may walk first. Not used yet.",
+    );
+  });
+
+  it("counts the Shield Wall in the standing Defense", () => {
+    const s = battle(
+      {
+        birthright: "shield-wall",
+        stacks: [
+          unit("man-at-arms", 5, at(5, 5), { native: true }),
+          unit("squire", 10, at(6, 5), { native: true }),
+        ],
+      },
+      { stacks: [unit("orc-brute", 4, at(12, 5))] },
+    );
+    const def = stackInfo(s, getStack(s, "a0")).stats.find(
+      (x) => x.label === "Defense",
+    );
+    expect(def).toMatchObject({
+      value: "12",
+      note: "9 base, +3 Shield Wall",
+    });
   });
 });

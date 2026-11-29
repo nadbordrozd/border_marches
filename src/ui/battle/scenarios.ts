@@ -48,7 +48,7 @@ const SCENARIOS: Readonly<Record<string, Scenario>> = {
       command: "swear-in",
       commandC: 2,
       itemActs: ["a-pinch-of-sand"],
-      drills: ["longbowman:pin-down", "man-at-arms:bodyguard"],
+      drills: ["longbowman:double-shot", "man-at-arms:bodyguard"],
       stacks: [
         ["squire", 30, 3, 4],
         ["longbowman", 12, 1, 6],
@@ -68,6 +68,15 @@ const SCENARIOS: Readonly<Record<string, Scenario>> = {
       ],
     },
     decorate: (fx) => {
+      // Sworn pairs, as Swear In makes them (the swap UI).
+      for (const [a, b] of [
+        ["a0", "a1"],
+        ["a2", "a3"],
+        ["a4", "a5"],
+      ] as const) {
+        fx.link(a, b, { kind: "sworn", source: "swear-in" });
+        fx.link(b, a, { kind: "sworn", source: "swear-in" });
+      }
       fx.addCondition("a1", { kind: "lucky", clock: 3 });
       fx.addCondition("d1", { kind: "venomed", size: 3, clock: 2 });
       fx.addCondition("d0", { kind: "shaken", clock: 2 });
@@ -111,7 +120,7 @@ const SCENARIOS: Readonly<Record<string, Scenario>> = {
       command: "one-more-time",
       commandC: 3,
       itemActs: ["a-pinch-of-sand"],
-      drills: ["vampire:mesmerise"],
+      drills: ["vampire:charm"],
       stacks: [
         ["skeleton", 30, 4, 3],
         ["ghoul", 12, 3, 5],

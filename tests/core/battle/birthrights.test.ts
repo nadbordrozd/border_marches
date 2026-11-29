@@ -1,8 +1,8 @@
 /**
- * The three birthrights (RULES_V2 3.8) on hand-built battles: Sworn, Not
- * Done Yet and Launched, each visible on the board within a round, plus
- * the engine attachments they need (swap, heal sharing, get-up events,
- * area effects, the "after being moved" reaction).
+ * Birthrights and their engine attachments (RULES_V2 3.8) on hand-built
+ * battles: the Sworn link (the Realm's old birthright, still made by Swear
+ * In: swap, heal sharing), Rise Again (get-up events) and Launched (area
+ * effects, the "after being moved" reaction).
  */
 
 import { describe, expect, it } from "vitest";
@@ -38,12 +38,11 @@ function until(s: BattleState, id: string): BattleState {
 
 const SWORN = { startRules: [{ id: "birthright:sworn" }] };
 
-describe("Sworn (the Realm)", () => {
-  function realm(flags: string[] = []): BattleState {
+describe("Sworn (the link)", () => {
+  function realm(): BattleState {
     return battle(
       {
         ...SWORN,
-        flags,
         stacks: [
           unit("knight", 2, at(1, 5), { native: true }), // a0
           unit("squire", 20, at(6, 5), { native: true }), // a1
@@ -121,37 +120,37 @@ describe("Sworn (the Realm)", () => {
       "charge",
     );
   });
-
-  it("Chapel of Oaths: when one end dies the other gains Heartened and Lucky", () => {
-    const s = realm(["chapel-of-oaths"]);
-    const { state } = withFx(s, (fx) => {
-      fx.harm("a0", 999);
-    });
-    expect(kinds(state, "a1")).toEqual(["heartened", "lucky"]);
-    const plain = withFx(realm(), (fx) => {
-      fx.harm("a0", 999);
-    }).state;
-    expect(kinds(plain, "a1")).toEqual([]);
-  });
 });
 
-describe("Not Done Yet (the Restless)", () => {
+describe("Rise Again (the Restless)", () => {
   function restless(flags: string[] = [], extra: string[] = []): BattleState {
     return battle(
       {
-        birthright: "not-done-yet",
+        birthright: "rise-again",
         flags,
         stacks: [
           unit("skeleton", 10, at(5, 5), { native: true, extra }), // a0
           unit("skeleton", 10, at(0, 0)), // a1: a guest (no birthright)
-          unit("banshee", 4, at(0, 10), { native: true }), // a2: leaves nothing
+          unit("banshee", 4, at(0, 10), { native: true }), // a2
+          unit("late-king", 1, at(1, 10), { native: true }), // a3
         ],
       },
       { stacks: [unit("orc-brute", 10, at(12, 5))] },
     );
   }
 
-  it("a dead native is on the timeline at once and gets up next round with a third", () => {
+  /** Kills `id`, then plays defends to the next round. */
+  function killAndWait(state: BattleState, id: string): BattleState {
+    let s = withFx(state, (fx) => {
+      fx.harm(id, 9999);
+    }).state;
+    const round = s.round;
+    while (s.round === round && s.winner === null)
+      s = play(s, { type: "defend", stackId: s.activeStackId as string }).state;
+    return s;
+  }
+
+  it("a dead native is on the timeline at once and gets up next round with a third of its health", () => {
     let s = restless();
     s = withFx(s, (fx) => {
       fx.harm("a0", 999);
@@ -164,9 +163,10 @@ describe("Not Done Yet (the Restless)", () => {
     s = until(s, "a2");
     while (s.round === 1)
       s = play(s, { type: "defend", stackId: s.activeStackId as string }).state;
-    expect(countTop(s, "a0")).toEqual([4, 9]);
+    // 10 x 9 HP = 90: a third is 30, three whole and 3 HP.
+    expect(countTop(s, "a0")).toEqual([4, 3]);
     expect(getStack(s, "a0").risen).toBe(true);
-    // The bones are consumed (no Spare Parts) and it joins this round.
+    // The bones are consumed and it joins this round.
     expect(s.ground).toEqual([]);
     expect([s.activeStackId, ...s.queue]).toContain("a0");
     // Once per battle: a second death stays dead.
@@ -176,37 +176,59 @@ describe("Not Done Yet (the Restless)", () => {
     expect(again.scheduled).toEqual([]);
   });
 
-  it("Family Crypt: half rather than a third; Spare Parts keeps the bones", () => {
-    let s = restless(["get-up-half"], ["spare-parts"]);
-    s = withFx(s, (fx) => {
-      fx.harm("a0", 999);
-    }).state;
-    while (s.round === 1)
-      s = play(s, { type: "defend", stackId: s.activeStackId as string }).state;
-    expect(getStack(s, "a0").count).toBe(5);
-    expect(s.ground.map((g) => g.kind)).toEqual(["bones"]);
+  it("a lone King does not rise whole; Banshees leave a corpse and rise", () => {
+    const king = killAndWait(restless(), "a3");
+    // A third of 170 HP, rounded up.
+    expect(countTop(king, "a3")).toEqual([1, 57]);
+    const banshees = killAndWait(restless(), "a2");
+    expect(countTop(banshees, "a2")).toEqual([2, 7]);
   });
 
-  it("is cancelled when the remains are used first; guests and Banshees never get up", () => {
+  it("Family Crypt and Well Stitched: half, and they do not add up", () => {
+    for (const [flags, extra] of [
+      [["get-up-half"], []],
+      [[], ["well-stitched"]],
+      [["get-up-half"], ["well-stitched"]],
+    ] as const) {
+      const s = killAndWait(restless([...flags], [...extra]), "a0");
+      // Half of 90 HP: five Skeletons.
+      expect(countTop(s, "a0")).toEqual([5, 9]);
+    }
+  });
+
+  it("Hall of Ancestors: natives rise twice a battle", () => {
+    let s = killAndWait(restless(["rise-twice"]), "a0");
+    s = killAndWait(s, "a0");
+    // A third of what it started with, each time.
+    expect(countTop(s, "a0")).toEqual([4, 3]);
+    const third = withFx(s, (fx) => {
+      fx.harm("a0", 999);
+    }).state;
+    expect(third.scheduled).toEqual([]);
+  });
+
+  it("is cancelled when the remains are used first; guests never get up", () => {
     let s = restless();
     s = withFx(s, (fx) => {
       fx.harm("a0", 999);
       fx.useRemains(at(5, 5));
       fx.harm("a1", 999);
       fx.harm("a2", 999);
+      fx.useRemains(at(0, 10));
+      fx.harm("a3", 999);
+      fx.useRemains(at(1, 10));
     }).state;
     while (s.round === 1 && s.winner === null)
       s = play(s, { type: "defend", stackId: s.activeStackId as string }).state;
-    expect(getStack(s, "a0").count).toBe(0);
-    expect(getStack(s, "a1").count).toBe(0);
-    expect(getStack(s, "a2").count).toBe(0);
+    for (const id of ["a0", "a1", "a2", "a3"])
+      expect(getStack(s, id).count).toBe(0);
     expect(s.winner).toBe("defender");
   });
 
   it("the battle is not lost while a return is pending", () => {
     let s = battle(
       {
-        birthright: "not-done-yet",
+        birthright: "rise-again",
         stacks: [unit("skeleton", 3, at(5, 5), { native: true })],
       },
       { stacks: [unit("orc-brute", 10, at(12, 5))] },
@@ -217,7 +239,7 @@ describe("Not Done Yet (the Restless)", () => {
     expect(s.winner).toBeNull();
   });
 
-  it("a risen stack crumbles after the battle (unless the Hall of Ancestors and a win)", () => {
+  it("what rose is kept after a battle won", () => {
     let s = restless();
     s = withFx(s, (fx) => {
       fx.harm("a0", 999);
@@ -234,7 +256,7 @@ describe("Not Done Yet (the Restless)", () => {
       count: 4,
       risen: true,
     });
-    const setup = (specials: string[]): GameBattleSetup => ({
+    const setup: GameBattleSetup = {
       seed: 1,
       terrain: "grass",
       attacker: {
@@ -244,9 +266,9 @@ describe("Not Done Yet (the Restless)", () => {
           { creature: "skeleton", count: 10 },
           { creature: "skeleton", count: 10 },
           { creature: "banshee", count: 4 },
+          { creature: "late-king", count: 1 },
         ],
         defenseBonus: 0,
-        specials,
       },
       defender: {
         owner: null,
@@ -255,11 +277,8 @@ describe("Not Done Yet (the Restless)", () => {
         defenseBonus: 0,
       },
       battle: { kind: "monster", objectId: "m", heroId: "h" },
-    });
-    const crumble = gameResultFromEngine(setup([]), result);
-    expect(crumble.attacker).toEqual([0, 10, 4]);
-    const kept = gameResultFromEngine(setup(["hall-of-ancestors"]), result);
-    expect(kept.attacker).toEqual([4, 10, 4]);
+    };
+    expect(gameResultFromEngine(setup, result).attacker).toEqual([4, 10, 4, 1]);
   });
 });
 

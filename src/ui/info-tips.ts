@@ -75,6 +75,23 @@ export function abilityText(id: string): { name: string; text: string } {
   }
 }
 
+/**
+ * What a creature's card says of it, in CREATURES_V3 8's order: its own
+ * abilities (or what its caster's pages do), then its faction's trait.
+ */
+export function creatureCardLines(
+  id: string,
+): ReadonlyArray<{ name: string; text: string }> {
+  if (!isCreatureId(id)) return [];
+  const def = getCreature(id);
+  const trait = FACTIONS.find((f) => f.id === def.faction)?.birthright;
+  return [
+    ...creatureAbilities(def).map((a) => abilityText(a)),
+    ...(def.casterCard ? [def.casterCard] : []),
+    ...(trait ? [{ name: trait.name, text: trait.text }] : []),
+  ];
+}
+
 /** A creature's card: tier, faction, stats, growth, cost and abilities. */
 export function creatureTip(id: string, count?: number): HTMLElement | string {
   if (!isCreatureId(id)) return id;
@@ -95,11 +112,10 @@ export function creatureTip(id: string, count?: number): HTMLElement | string {
   );
   stats.style.gridTemplateColumns = "auto auto auto auto";
   const lines: Array<HTMLElement | string | null> = [stats];
-  const abilities = creatureAbilities(def);
-  if (abilities.length > 0) {
+  const card = creatureCardLines(id);
+  if (card.length > 0) {
     lines.push(el("div.gm-tip-section", "Abilities"));
-    for (const a of abilities) {
-      const t = abilityText(a);
+    for (const t of card) {
       lines.push(
         el(
           "div.gm-tip-line",

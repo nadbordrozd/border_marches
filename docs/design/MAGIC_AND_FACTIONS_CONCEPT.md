@@ -440,7 +440,8 @@ Goblins become a faction; strays and caretakers take over as neutrals.
 Nothing raised in battle survives it, for any faction: the necromancy
 snowball of older games is left out, and the Restless get their numbers
 back inside the fight instead: a stack that got up crumbles when the
-battle ends.
+battle ends. (Changed by [CREATURES_V3.md](CREATURES_V3.md): what rose is
+now kept after a battle won.)
 
 ## 8. More worked combos
 

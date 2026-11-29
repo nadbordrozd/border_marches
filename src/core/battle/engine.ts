@@ -1076,6 +1076,7 @@ function meleeBlow(
   attackerId: StackId,
   targetId: StackId,
   moved: number,
+  followUp = false,
 ): void {
   if (fx.firstStrike(attackerId, targetId, moved)) {
     if (d.winner !== null) return;
@@ -1086,7 +1087,7 @@ function meleeBlow(
   }
   const idx = d.emit({ type: "attack", stackId: attackerId, targetId });
   d.within(idx, null, () =>
-    fx.strikeKind(attackerId, targetId, "melee", moved),
+    fx.strikeKind(attackerId, targetId, "melee", moved, { followUp }),
   );
 }
 
@@ -1123,7 +1124,7 @@ function performAttack(d: Draft, fx: Resolver, action: AttackAction): number {
     // Pushed apart in between: no second blow.
     isAdjacent(d.get(stackId).hex, d.get(targetId).hex)
   )
-    meleeBlow(d, fx, stackId, targetId, moved);
+    meleeBlow(d, fx, stackId, targetId, moved, true);
   return moved;
 }
 

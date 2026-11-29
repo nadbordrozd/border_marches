@@ -402,8 +402,8 @@ export const KEYWORDS: readonly KeywordDef[] = [
   {
     id: "get-up",
     term: "Get up",
-    forms: ["gets? up", "got up", "Not Done Yet"],
-    text: "Undead birthright: a dead native stack that left remains returns at the next round start with a third of its starting count, once a battle. It crumbles after the battle.",
+    forms: ["gets? up", "got up", "Rise Again", "Not Done Yet"],
+    text: "Undead birthright, Rise Again: a dead native stack that left remains returns at the next round start with a third of its starting health, once a battle. What rose stays after a battle won.",
   },
   {
     id: "launched",

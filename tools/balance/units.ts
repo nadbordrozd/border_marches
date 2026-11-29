@@ -49,7 +49,7 @@ export interface Rules {
   roster(faction: Faction): readonly Unit[];
   /** A neutral guard creature by id. */
   neutral(id: string): Unit;
-  /** Battle-start effect ids of a faction army (Sworn today). */
+  /** Battle-start effect ids of a faction army. */
   startRules(faction: Faction): readonly string[];
   /** Creatures that got up are still there after a battle won. */
   readonly risenStay: boolean;
@@ -98,7 +98,8 @@ export function currentRules(): Rules {
       const rule = birthrightOf(f)?.startRule;
       return rule === undefined ? [] : [rule];
     },
-    risenStay: false,
+    // The game keeps what rose after a battle won (bead bzc.188).
+    risenStay: true,
     shooterGuardScale: 1,
   };
 }

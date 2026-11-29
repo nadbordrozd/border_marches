@@ -141,7 +141,7 @@ describe("the action bar", () => {
   it("says when an ability is used or has no target", () => {
     const squires = giveTurn(
       battle(
-        { stacks: [unit("squire", 10, at(0, 5))] },
+        { stacks: [unit("squire", 10, at(0, 5), { extra: ["attend"] })] },
         { stacks: [unit("goblin", 10, at(14, 5))] },
       ),
       "a0",
@@ -198,11 +198,13 @@ describe("the action bar", () => {
       icon: { icon: "spell", id: "second-shift" },
       page: "second-shift",
     });
-    const spent = patch(s, "a0", { abilitiesUsed: ["page:pass-on"] });
-    expect(byKey(actionBar(spent, MY_TURN), "page:pass-on")).toMatchObject({
-      state: "used",
-      badge: "used",
-    });
+    const spent = patch(s, "a0", { abilitiesUsed: ["page:second-shift"] });
+    expect(byKey(actionBar(spent, MY_TURN), "page:second-shift")).toMatchObject(
+      {
+        state: "used",
+        badge: "used",
+      },
+    );
   });
 
   it("offers the Bomb's shot at a hex and says why it cannot shoot", () => {

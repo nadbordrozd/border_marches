@@ -171,7 +171,10 @@ export interface AdjacentBonusOptions {
 /** A flat Attack or Defense bonus per friendly stack next to a stack. */
 export function adjacentBonus(
   o: AdjacentBonusOptions,
-): Pick<AbilityDef, "attackModifier" | "defenseModifier" | "aiPileOn"> {
+): Pick<
+  AbilityDef,
+  "attackModifier" | "defenseModifier" | "standingDefense" | "aiPileOn"
+> {
   const counts =
     o.counts ?? ((ally: BattleStack) => ally.creature.abilities.includes(o.id));
   const bonus = (
@@ -201,6 +204,7 @@ export function adjacentBonus(
             : null,
       }
     : {
+        standingDefense: true,
         defenseModifier: (ctx, owner) =>
           owner.id === ctx.defender.id
             ? bonus(ctx.state, owner, ctx.defender)

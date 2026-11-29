@@ -361,8 +361,8 @@ export const REALM_TREE: TreeData = assemble(
       "butts",
       "Butts",
       "longbowman",
-      "pin-down",
-      "Longbowmen gain Pin Down",
+      "double-shot",
+      "Longbowmen gain Double Shot",
       { gold: 1000, wood: 5 },
       ["archery-range"],
     ),
@@ -399,8 +399,7 @@ export const REALM_TREE: TreeData = assemble(
       cost: { gold: 3000, wood: 10, ore: 5, essence: 2 },
       requires: ["friary"],
       special: SPECIALS.chapelOfOaths,
-      effect:
-        "In your battles, when one stack of a Sworn pair dies, the other becomes Heartened and Lucky",
+      effect: "In your battles, your Shield Wall can reach +9 Defense",
     }),
   ],
 );
@@ -414,8 +413,7 @@ export const CHURCHYARD_TREE: TreeData = assemble(
       id: "hall-of-ancestors",
       name: "Hall of Ancestors",
       special: SPECIALS.hallOfAncestors,
-      effect:
-        "your stacks that got up stay after a battle you win instead of crumbling",
+      effect: "your native stacks can rise twice a battle",
     },
   },
   [
@@ -472,8 +470,8 @@ export const CHURCHYARD_TREE: TreeData = assemble(
       "bone-yard",
       "Bone Yard",
       "skeleton",
-      "spare-parts",
-      "Skeletons gain Spare Parts",
+      "well-stitched",
+      "Skeletons gain Well Stitched",
       { gold: 1000, ore: 5 },
       ["fort-1"],
     ),
@@ -490,8 +488,8 @@ export const CHURCHYARD_TREE: TreeData = assemble(
       "drawing-room",
       "Drawing Room",
       "vampire",
-      "mesmerise",
-      "Vampires gain Mesmerise",
+      "charm",
+      "Vampires gain Charm",
       { gold: 2500, ore: 5, essence: 2 },
       ["manor"],
     ),
@@ -511,7 +509,7 @@ export const CHURCHYARD_TREE: TreeData = assemble(
       requires: ["funeral-parlour"],
       special: SPECIALS.familyCrypt,
       effect:
-        "Your native stacks get up with half their starting count (rounded up) instead of a third",
+        "Your native stacks get up with half their starting health instead of a third",
     }),
   ],
 );

@@ -19,7 +19,7 @@ import { creatureAbilities, getCreature } from "../../data/creatures.ts";
 import { birthrightOf } from "../../data/factions.ts";
 import { ROUND_TABLE_MORALE, SPECIALS } from "../../data/factionTowns.ts";
 import type { CreatureDef } from "../../data/types.ts";
-import { GET_UP_HALF } from "./resolve.ts";
+import { GET_UP_HALF, RISE_TWICE } from "./resolve.ts";
 import type {
   BattleResolver,
   BattleResult as GameBattleResult,
@@ -78,6 +78,7 @@ function battleFlags(specials: readonly string[]): string[] {
   const out: string[] = [];
   if (specials.includes(SPECIALS.chapelOfOaths)) out.push("chapel-of-oaths");
   if (specials.includes(SPECIALS.familyCrypt)) out.push(GET_UP_HALF);
+  if (specials.includes(SPECIALS.hallOfAncestors)) out.push(RISE_TWICE);
   if (specials.includes(SPECIALS.launchRamp)) out.push("launch-ramp");
   return out;
 }
@@ -256,36 +257,13 @@ export function gameResultFromEngine(
   setup: GameBattleSetup,
   result: BattleResult,
 ): GameBattleResult {
-  const survivors = (prefix: "a" | "d", n: number): number[] => {
-    const side = prefix === "a" ? setup.attacker : setup.defender;
-    const won = result.winner === (prefix === "a" ? "attacker" : "defender");
-    // RULES_V2 1.12: a stack that got up crumbles, unless its owner holds
-    // the Hall of Ancestors and won.
-    const keepRisen =
-      won && (side.specials ?? []).includes(SPECIALS.hallOfAncestors);
-    const counts: number[] = Array.from({ length: n }, (_, i) => {
-      const s = result.stacks.find((x) => x.id === `${prefix}${i}`);
-      if (s === undefined) return 0;
-      return s.risen === true && !keepRisen ? 0 : s.count;
-    });
-    // A winner left with no creatures keeps the weakest crumbling stack
-    // with 1 creature.
-    if (won && !counts.some((c) => c > 0)) {
-      let best = -1;
-      let bestFv = Infinity;
-      for (let i = 0; i < n; i++) {
-        const s = result.stacks.find((x) => x.id === `${prefix}${i}`);
-        if (s === undefined || s.count <= 0) continue;
-        const fv = s.count * getCreature(s.creatureId).fightValue;
-        if (fv < bestFv) {
-          bestFv = fv;
-          best = i;
-        }
-      }
-      if (best >= 0) counts[best] = 1;
-    }
-    return counts;
-  };
+  // RULES_V2 1.12: a stack that got up keeps what stands of it, like any
+  // other (a losing side keeps nothing either way).
+  const survivors = (prefix: "a" | "d", n: number): number[] =>
+    Array.from(
+      { length: n },
+      (_, i) => result.stacks.find((x) => x.id === `${prefix}${i}`)?.count ?? 0,
+    );
   const attacker = survivors("a", setup.attacker.stacks.length);
   const defender = survivors("d", setup.defender.stacks.length);
   const withMagic = (r: GameBattleResult): GameBattleResult =>

@@ -143,7 +143,7 @@ faction power:
 | Faction   | Keystone Hall     | Power                                                                         |
 | --------- | ----------------- | ----------------------------------------------------------------------------- |
 | Realm     | Round Table       | Every army of its owner has Morale +2                                         |
-| Restless  | Hall of Ancestors | Its owner's stacks that got up do not crumble after a battle won              |
+| Restless  | Hall of Ancestors | Its owner's native stacks can rise twice a battle (Rise Again)                |
 | Horde     | The Great Flinger | Every native stack in its owner's armies has Cannonball                       |
 | Candy     | The Four O'Clock  | Every native stack in its owner's armies starts each battle Hastened, clock 1 |
 | Deepforge | The Great Boiler  | Every native stack in its owner's armies starts each battle bearing Steam 1   |

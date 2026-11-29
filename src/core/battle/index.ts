@@ -91,7 +91,13 @@ export type {
   SplashOptions,
 } from "./creature-abilities.ts";
 export { STEAM, STEAM_MAX, steamOf, stokesOnDefend } from "./steam.ts";
-export { GET_UP_EFFECT, GET_UP_HALF } from "./resolve.ts";
+export {
+  GET_UP_EFFECT,
+  GET_UP_HALF,
+  getUpHealth,
+  RISE_TWICE,
+  risesLeft,
+} from "./resolve.ts";
 export {
   actionError,
   activeStack,

@@ -4,7 +4,7 @@
  * summing every stack of that creature, with just the number killed; a
  * type that lost nothing is left out. Losses come from the game-level
  * result (the survivors the game applies), so a side that loses everything
- * shows everything lost and a crumbling risen stack counts as lost.
+ * shows everything lost, and a stack that rose again counts what stands.
  * Summoned stacks are not part of either army and are left out.
  */
 import type {

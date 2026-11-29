@@ -1,6 +1,6 @@
 /**
- * Every v0.2 unit ability, Drill, creature page and Command on a
- * hand-built battle (FACTION_HUMANS/UNDEAD/GOBLINS sections 5 and 7).
+ * Every v0.2 faction trait, unit ability, Drill, creature page and Command
+ * on a hand-built battle (FACTION_HUMANS/UNDEAD/GOBLINS sections 3, 5, 7).
  */
 
 import { describe, expect, it } from "vitest";
@@ -11,14 +11,17 @@ import {
   legalActions,
   previewAttack,
 } from "../../../src/core/battle/index.ts";
-import type { BattleState, Hex } from "../../../src/core/battle/index.ts";
+import type {
+  BattleEvent,
+  BattleState,
+  Hex,
+} from "../../../src/core/battle/index.ts";
 import {
   at,
   battle,
   kinds,
   remains,
   strikes,
-  uidOf,
   unit,
 } from "./faction-helpers.ts";
 import { patchStack, play, withFx } from "./helpers.ts";
@@ -37,76 +40,188 @@ function until(s: BattleState, id: string): BattleState {
   return cur;
 }
 
-describe("The Realm's abilities", () => {
-  it("Attend refuses a stack above the gate and needs adjacency", () => {
-    const s = battle(
-      {
-        stacks: [
-          unit("squire", 5, at(2, 4)), // a0: gate 100
-          unit("knight", 2, at(2, 5)), // a1: 170 HP
-          unit("squire", 30, at(5, 5)), // a2
-        ],
-      },
-      { stacks: [unit("orc-brute", 5, at(14, 5))] },
-    );
-    const ready = until(s, "a0");
-    const { state, events } = play(ready, {
-      type: "ability",
-      stackId: "a0",
-      ability: "attend",
-      targets: [{ stack: "a1" }],
-    });
-    expect(kinds(state, "a1")).toEqual([]);
-    expect(events.find((e) => e.type === "condition")).toMatchObject({
-      change: "refused",
-      detail: "gate 100 HP, target has 170",
-    });
-    // Once per battle.
-    expect(getStack(state, "a0").abilitiesUsed).toEqual(["attend"]);
-    const later = until(state, "a2");
-    expect(
-      actionError(later, {
-        type: "ability",
-        stackId: "a2",
-        ability: "attend",
-        targets: [{ stack: "a1" }],
-      }),
-    ).toBe("it must be adjacent");
-    // May walk first.
-    expect(
-      actionError(later, {
-        type: "ability",
-        stackId: "a2",
-        ability: "attend",
-        from: at(3, 5),
-        targets: [{ stack: "a1" }],
-      }),
-    ).toBeNull();
-  });
+/** The Defense modifiers of the first Strike of an action, as [label, amount]. */
+function defenseParts(events: readonly BattleEvent[]): [string, number][] {
+  const hit = events.find((e) => e.type === "damage");
+  if (hit?.type !== "damage") throw new Error("no strike");
+  return hit.breakdown.defenseModifiers.map((m) => [m.label, m.amount]);
+}
 
-  it("Shield Wall: +2 Defense to adjacent friends, not stacking", () => {
+/** The percentages on the first Strike of an action, as [source, percent]. */
+function percents(events: readonly BattleEvent[]): [string, number][] {
+  const hit = events.find((e) => e.type === "damage");
+  if (hit?.type !== "damage") throw new Error("no strike");
+  return hit.breakdown.abilityMultipliers.map((m) => [m.source, m.percent]);
+}
+
+describe("Shield Wall (the Realm's trait)", () => {
+  /** A Knight with `friends` Realm stacks next to it, hit by an Orc. */
+  function wall(friends: number, flags: string[] = []): [string, number][] {
+    const hexes = [at(5, 5), at(6, 4), at(6, 6), at(7, 4)];
     const s = battle(
       {
+        birthright: "shield-wall",
+        flags,
         stacks: [
-          unit("man-at-arms", 5, at(5, 5)),
-          unit("man-at-arms", 5, at(5, 6)),
-          unit("squire", 10, at(6, 5)),
+          unit("knight", 2, at(6, 5), { native: true }), // a0
+          ...hexes
+            .slice(0, friends)
+            .map((h) => unit("squire", 10, h, { native: true })),
+          unit("squire", 10, at(7, 6)), // a guest beside it: never counts
         ],
       },
       { stacks: [unit("orc-brute", 5, at(7, 5))] },
     );
-    const ready = until(s, "d0");
-    const { events } = play(ready, {
+    const { events } = play(until(s, "d0"), {
       type: "attack",
       stackId: "d0",
-      targetId: "a2",
+      targetId: "a0",
       from: at(7, 5),
     });
-    const hit = events.find((e) => e.type === "damage");
-    if (hit?.type !== "damage") throw new Error("no strike");
-    expect(hit.breakdown.defenseModifiers).toEqual([
-      expect.objectContaining({ source: "shield-wall", amount: 2 }),
+    return defenseParts(events);
+  }
+
+  it("+3 Defense for each Realm stack next to it, at most +6", () => {
+    expect(wall(0)).toEqual([]);
+    expect(wall(1)).toEqual([["Shield Wall", 3]]);
+    expect(wall(2)).toEqual([["Shield Wall", 6]]);
+    expect(wall(4)).toEqual([["Shield Wall", 6]]);
+  });
+
+  it("reaches +9 with the Chapel of Oaths", () => {
+    expect(wall(4, ["chapel-of-oaths"])).toEqual([["Shield Wall", 9]]);
+  });
+});
+
+describe("The Realm's abilities", () => {
+  it("Shield Bearer halves shots at friends next to it, once", () => {
+    const s = battle(
+      {
+        stacks: [
+          unit("squire", 10, at(5, 5)), // a0
+          unit("squire", 10, at(6, 4)), // a1
+          unit("knight", 2, at(6, 5)), // a2: next to both
+          unit("knight", 2, at(2, 2)), // a3: alone
+        ],
+      },
+      { stacks: [unit("longbowman", 10, at(12, 5))] },
+    );
+    const shot = (target: string) =>
+      percents(
+        play(until(s, "d0"), {
+          type: "shoot",
+          stackId: "d0",
+          targetId: target,
+        }).events,
+      );
+    expect(shot("a2")).toEqual([["shield-bearer", 50]]);
+    // The other Squires cover a Squire; nothing covers the lone Knight.
+    expect(shot("a0")).toEqual([["shield-bearer", 50]]);
+    expect(shot("a3")).toEqual([]);
+  });
+
+  it("Covering Fire shoots whoever attacks a friend next to it, at 50%", () => {
+    const s = battle(
+      {
+        stacks: [
+          unit("longbowman", 10, at(5, 5)), // a0
+          unit("knight", 4, at(6, 5)), // a1
+        ],
+      },
+      { stacks: [unit("orc-brute", 20, at(8, 5))] },
+    );
+    const attack = {
+      type: "attack" as const,
+      stackId: "d0",
+      targetId: "a1",
+      from: at(7, 5),
+    };
+    const { state, events } = play(until(s, "d0"), attack);
+    expect(strikes(events).map((x) => [x[0], x[1], x[2]])).toEqual([
+      ["d0", "a1", "melee"],
+      ["a1", "d0", "retaliation"],
+      ["a0", "d0", "shot"],
     ]);
+    const shot = events.filter((e) => e.type === "damage")[2];
+    if (shot?.type !== "damage") throw new Error("no shot");
+    expect(shot.breakdown.abilityMultipliers.map((m) => m.percent)).toEqual([
+      50,
+    ]);
+    expect(getStack(state, "a0").shotsLeft).toBe(11);
+
+    // An enemy next to the Longbowmen: they cannot shoot.
+    const close = patchStack(until(s, "d0"), "a0", { hex: at(7, 4) });
+    expect(strikes(play(close, attack).events).map((x) => x[0])).not.toContain(
+      "a0",
+    );
+  });
+
+  it("Covering Fire answers once an attack that strikes twice", () => {
+    const s = battle(
+      {
+        stacks: [unit("longbowman", 10, at(5, 5)), unit("knight", 4, at(6, 5))],
+      },
+      { stacks: [unit("ghoul", 20, at(7, 5))] }, // Two Claws
+    );
+    const { state, events } = play(until(s, "d0"), {
+      type: "attack",
+      stackId: "d0",
+      targetId: "a1",
+      from: at(7, 5),
+    });
+    expect(strikes(events).map((x) => [x[0], x[2]])).toEqual([
+      ["d0", "melee"],
+      ["a1", "retaliation"],
+      ["a0", "shot"],
+      ["d0", "melee"],
+    ]);
+    expect(getStack(state, "a0").shotsLeft).toBe(11);
+  });
+
+  it("Double Shot (Butts) shoots twice, a shot each", () => {
+    const s = battle(
+      {
+        stacks: [unit("longbowman", 10, at(0, 5), { extra: ["double-shot"] })],
+      },
+      { stacks: [unit("orc-brute", 20, at(12, 5))] },
+    );
+    const { state, events } = play(until(s, "a0"), {
+      type: "shoot",
+      stackId: "a0",
+      targetId: "d0",
+    });
+    expect(strikes(events).map((x) => x[2])).toEqual(["shot", "shot"]);
+    expect(getStack(state, "a0").shotsLeft).toBe(10);
+  });
+
+  it("Guard retaliates twice a round", () => {
+    const s = battle(
+      { stacks: [unit("man-at-arms", 20, at(7, 5))] },
+      {
+        stacks: [
+          unit("orc-brute", 3, at(8, 5)),
+          unit("orc-brute", 3, at(8, 4)),
+          unit("orc-brute", 3, at(8, 6)),
+        ],
+      },
+    );
+    let cur = until(s, "d0");
+    const answered: boolean[] = [];
+    for (const [id, from] of [
+      ["d0", at(8, 5)],
+      ["d1", at(8, 4)],
+      ["d2", at(8, 6)],
+    ] as const) {
+      const step = play(cur, {
+        type: "attack",
+        stackId: id,
+        targetId: "a0",
+        from,
+      });
+      answered.push(strikes(step.events).some((x) => x[2] === "retaliation"));
+      cur = step.state;
+    }
+    expect(answered).toEqual([true, true, false]);
   });
 
   it("Stand Fast retaliates against every melee attack", () => {
@@ -141,29 +256,6 @@ describe("The Realm's abilities", () => {
       "melee",
       "retaliation",
     ]);
-  });
-
-  it("Paragon: +10% per boon, at most +50%", () => {
-    let s = battle(
-      { stacks: [unit("dragonslayer", 1, at(7, 5))] },
-      { stacks: [unit("orc-brute", 20, at(8, 5))] },
-    );
-    s = withFx(s, (fx) => {
-      for (const kind of ["lucky", "heartened", "hastened"])
-        fx.addCondition("a0", { kind });
-    }).state;
-    const { events } = play(s, {
-      type: "attack",
-      stackId: "a0",
-      targetId: "d0",
-      from: at(7, 5),
-      hearten: false,
-    });
-    const hit = events.find((e) => e.type === "damage");
-    if (hit?.type !== "damage") throw new Error("no strike");
-    expect(hit.breakdown.abilityMultipliers).toContainEqual(
-      expect.objectContaining({ source: "paragon", percent: 130 }),
-    );
   });
 
   it("Bodyguard spends the Men-at-Arms' retaliation on the attacker", () => {
@@ -208,38 +300,6 @@ describe("The Realm's abilities", () => {
     // 3 hexes: no push, and the Brutes retaliate.
     expect(getStack(state, "d0").hex).toEqual(at(8, 5));
     expect(strikes(events).map((x) => x[2])).toEqual(["melee", "retaliation"]);
-  });
-
-  it("Covering Volley only for a linked partner and only if it can shoot", () => {
-    let s = battle(
-      {
-        stacks: [unit("knight", 2, at(7, 5)), unit("longbowman", 10, at(0, 0))],
-      },
-      { stacks: [unit("orc-brute", 20, at(8, 5))] },
-    );
-    // Without a link: no volley.
-    let step = play(s, {
-      type: "attack",
-      stackId: "a0",
-      targetId: "d0",
-      from: at(7, 5),
-    });
-    expect(strikes(step.events).map((x) => x[0])).toEqual(["a0", "d0"]);
-    // With a Sworn link the Longbowmen shoot after the retaliation.
-    s = withFx(s, (fx) => {
-      fx.link("a1", "a0", { kind: "sworn" });
-    }).state;
-    step = play(s, {
-      type: "attack",
-      stackId: "a0",
-      targetId: "d0",
-      from: at(7, 5),
-    });
-    expect(strikes(step.events).map((x) => [x[0], x[2]])).toEqual([
-      ["a0", "melee"],
-      ["d0", "retaliation"],
-      ["a1", "shot"],
-    ]);
   });
 
   it("Single Combat: Challenged halves Strikes on anyone but the far end", () => {
@@ -302,6 +362,72 @@ describe("The Realm's abilities", () => {
 });
 
 describe("The Restless's abilities", () => {
+  it("Two Claws: the Ghouls attack twice, answered once", () => {
+    const s = battle(
+      { stacks: [unit("ghoul", 10, at(7, 5))] },
+      { stacks: [unit("orc-brute", 20, at(8, 5))] },
+    );
+    const { events } = play(until(s, "a0"), {
+      type: "attack",
+      stackId: "a0",
+      targetId: "d0",
+      from: at(7, 5),
+    });
+    expect(strikes(events).map((x) => x[2])).toEqual([
+      "melee",
+      "retaliation",
+      "melee",
+    ]);
+  });
+
+  it("Wail: the shot also hits enemies next to the target for half", () => {
+    const s = battle(
+      {
+        stacks: [
+          unit("banshee", 10, at(0, 5)), // a0
+          unit("skeleton", 10, at(9, 4)), // a1: a friend next to the target
+        ],
+      },
+      {
+        stacks: [
+          unit("orc-brute", 20, at(9, 5)),
+          unit("orc-brute", 20, at(10, 5)),
+          unit("orc-brute", 20, at(12, 5)), // too far
+        ],
+      },
+    );
+    const { events } = play(until(s, "a0"), {
+      type: "shoot",
+      stackId: "a0",
+      targetId: "d0",
+    });
+    const hits = strikes(events);
+    expect(hits.map((x) => [x[1], x[2]])).toEqual([
+      ["d0", "shot"],
+      ["d1", "shot"],
+    ]);
+    expect(hits[1]?.[3]).toBe(Math.floor((hits[0]?.[3] ?? 0) / 2));
+  });
+
+  it("Royal Dread and Charm: what they attack cannot retaliate", () => {
+    for (const who of [
+      unit("late-king", 1, at(7, 5)),
+      unit("vampire", 2, at(7, 5), { extra: ["charm"] }),
+    ]) {
+      const s = battle(
+        { stacks: [who] },
+        { stacks: [unit("orc-brute", 20, at(8, 5))] },
+      );
+      const { events } = play(until(s, "a0"), {
+        type: "attack",
+        stackId: "a0",
+        targetId: "d0",
+        from: at(7, 5),
+      });
+      expect(strikes(events).map((x) => x[2])).toEqual(["melee"]);
+    }
+  });
+
   it("Drain heals half the damage dealt, reviving", () => {
     let s = battle(
       { stacks: [unit("vampire", 4, at(7, 5))] },
@@ -351,48 +477,6 @@ describe("The Restless's abilities", () => {
     });
   });
 
-  it("Royal Displeasure: +25% per bane on the target, at most +100%", () => {
-    let s = battle(
-      { stacks: [unit("late-king", 1, at(7, 5))] },
-      { stacks: [unit("orc-brute", 30, at(8, 5))] },
-    );
-    s = withFx(s, (fx) => {
-      for (const kind of ["venomed", "jinxed", "delayed", "burning", "shaken"])
-        fx.addCondition("d0", { kind, size: 2 });
-    }).state;
-    const { events } = play(s, {
-      type: "attack",
-      stackId: "a0",
-      targetId: "d0",
-      from: at(7, 5),
-    });
-    const hit = events.find((e) => e.type === "damage");
-    if (hit?.type !== "damage") throw new Error("no strike");
-    expect(hit.breakdown.abilityMultipliers).toContainEqual(
-      expect.objectContaining({ source: "royal-displeasure", percent: 200 }),
-    );
-  });
-
-  it("Keen: +10% per remains, at most +50%", () => {
-    const s = battle(
-      { stacks: [unit("banshee", 5, at(0, 5))] },
-      { stacks: [unit("orc-brute", 30, at(12, 5))] },
-      [0, 1, 2, 3, 4, 5, 6].map((r) =>
-        remains(at(6, r), "skeleton", "attacker", "bones", `x${r}`),
-      ),
-    );
-    const { events } = play(s, {
-      type: "shoot",
-      stackId: "a0",
-      targetId: "d0",
-    });
-    const hit = events.find((e) => e.type === "damage");
-    if (hit?.type !== "damage") throw new Error("no strike");
-    expect(hit.breakdown.abilityMultipliers).toContainEqual(
-      expect.objectContaining({ source: "keen", percent: 150 }),
-    );
-  });
-
   it("Grave Rot: Venomed on attacks and retaliations", () => {
     const s = battle(
       { stacks: [unit("ghoul", 10, at(7, 5), { extra: ["grave-rot"] })] },
@@ -406,22 +490,6 @@ describe("The Restless's abilities", () => {
       from: at(8, 5),
     });
     expect(kinds(state, "d0")).toEqual(["venomed"]);
-  });
-
-  it("Mesmerise: Asleep with a gate of 30 per Vampire, once", () => {
-    const s = battle(
-      { stacks: [unit("vampire", 4, at(2, 5), { extra: ["mesmerise"] })] },
-      { stacks: [unit("orc-brute", 4, at(6, 5))] },
-    );
-    const { state } = play(s, {
-      type: "ability",
-      stackId: "a0",
-      ability: "mesmerise",
-      from: at(5, 5),
-      targets: [{ stack: "d0" }],
-    });
-    expect(getStack(state, "a0").hex).toEqual(at(5, 5));
-    expect(kinds(state, "d0")).toEqual(["asleep"]);
   });
 
   it("One More Time: a guest stack gets up once more", () => {
@@ -446,27 +514,6 @@ describe("The Restless's abilities", () => {
     expect(getStack(s, "a0").getsUp).toBe(false);
   });
 
-  it("Long Live the King: returns again and again, paying with remains", () => {
-    let s = battle(
-      { stacks: [unit("late-king", 3, at(5, 5), { native: true })] },
-      { stacks: [unit("orc-brute", 30, at(12, 5))] },
-      [
-        remains(at(2, 2), "goblin", "defender"),
-        remains(at(8, 8), "goblin", "defender"),
-      ],
-    );
-    s = patchStack(s, "a0", { rose: true });
-    const killed = withFx(s, (fx) => {
-      fx.harm("a0", 999);
-    }).state;
-    // The nearest other remains is paid; the return is scheduled.
-    expect(killed.ground.map((g) => g.kind).sort()).toEqual([
-      "bones",
-      "corpse",
-    ]);
-    expect(killed.scheduled).toHaveLength(1);
-  });
-
   it("Second Shift raises Shades from your side's remains", () => {
     const s = battle(
       { stacks: [unit("gravecaller", 4, at(2, 5))] },
@@ -487,32 +534,6 @@ describe("The Restless's abilities", () => {
       owner: "attacker",
     });
     expect(state.ground).toEqual([]);
-  });
-
-  it("Pass On moves a bane to a stack adjacent to its bearer", () => {
-    let s = battle(
-      { stacks: [unit("gravecaller", 4, at(7, 5))] },
-      {
-        stacks: [
-          unit("orc-brute", 5, at(12, 5)),
-          unit("orc-brute", 5, at(12, 4)),
-        ],
-      },
-    );
-    s = withFx(s, (fx) => {
-      fx.addCondition("a0", { kind: "venomed" });
-    }).state;
-    expect(
-      actionError(s, {
-        type: "creatureCast",
-        stackId: "a0",
-        spell: "pass-on",
-        targets: [
-          { stack: "a0", condition: uidOf(s, "a0", "venomed") },
-          { stack: "d0" },
-        ],
-      }),
-    ).not.toBeNull();
   });
 });
 

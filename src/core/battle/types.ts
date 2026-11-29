@@ -355,12 +355,12 @@ export interface BattleStack {
   readonly abilitiesUsed: readonly string[];
   /**
    * The visible "gets up" badge (One More Time): the next time the stack
-   * dies and leaves remains it gets up as by Not Done Yet. Default false.
+   * dies and leaves remains it gets up as by Rise Again. Default false.
    */
   readonly getsUp?: boolean;
-  /** It has already got up by its faction's birthright once. */
-  readonly rose?: boolean;
-  /** It returned from its remains: it crumbles after the battle (1.12). */
+  /** Times its faction's birthright has got it up (Rise Again). */
+  readonly rose?: number;
+  /** It returned from its remains (kept after a battle won, 1.12). */
   readonly risen?: boolean;
 }
 

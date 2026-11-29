@@ -46,7 +46,7 @@ export interface StackOutcome {
   readonly initialCount: number;
   /** Survivors (0 = the stack died). The top creature heals after battle. */
   readonly count: number;
-  /** It got up from its remains: it crumbles after the battle (1.12). */
+  /** It got up from its remains (its survivors are kept, 1.12). */
   readonly risen?: boolean;
 }
 
