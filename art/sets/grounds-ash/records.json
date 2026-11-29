@@ -1,0 +1,218 @@
+{
+  "burnt-a": {
+    "id": "burnt-a",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-5a08ee34-f3c6-4b75-af96-7cd70c65b231",
+    "submittedAt": "2026-11-29T22:26:33.724Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "Subject: looking straight down at a meadow just burnt by a wildfire: only burnt ground, nothing else, filling the whole picture edge to edge. Charred black and dark grey earth with countless short burnt grass stubble stalks, soft drifts of pale grey and white ash between them, small black charcoal sticks and a few singed tan straw tufts. Lit from the bottom left. Painterly 16-bit strategy-game map ground."
+        }
+      ],
+      "image_size": {
+        "width": 400,
+        "height": 400
+      },
+      "no_background": false,
+      "seed": 199101,
+      "outline": "lineless",
+      "detail": "highly detailed",
+      "view": "high top-down",
+      "description": "Subject: looking straight down at a meadow just burnt by a wildfire: only burnt ground, nothing else, filling the whole picture edge to edge. Charred black and dark grey earth with countless short burnt grass stubble stalks, soft drifts of pale grey and white ash between them, small black charcoal sticks and a few singed tan straw tufts. Lit from the bottom left. Painterly 16-bit strategy-game map ground. Must not include: tiles, tile grid, bricks, paving, cobblestones, path, road, wall, object, character, animal, building, tree, bush, big rock, water, fire, flames, lava, smoke, frame, border, horizon, sky, perspective, text, circles, stripes, polka dots, repeating motif."
+    },
+    "at": "2026-11-29T22:26:33.725Z",
+    "usageUsd": 0.01020772139231364,
+    "candidates": [
+      {
+        "file": "burnt-a-0.png",
+        "sha256": "7772cb259c5c186163bc0afe4d1780e69887e19767d7332fe5227bbbaceae4d5",
+        "width": 400,
+        "height": 400
+      }
+    ]
+  },
+  "burnt-b": {
+    "id": "burnt-b",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-392f5617-1c31-46cd-8328-52f99078d134",
+    "submittedAt": "2026-11-29T22:27:16.019Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "Subject: looking straight down at a meadow just burnt by a wildfire: only burnt ground, nothing else, filling the whole picture edge to edge. Charred black and dark grey earth with countless short burnt grass stubble stalks, soft drifts of pale grey and white ash between them, small black charcoal sticks and a few singed tan straw tufts. Lit from the bottom left. Painterly 16-bit strategy-game map ground."
+        }
+      ],
+      "image_size": {
+        "width": 400,
+        "height": 400
+      },
+      "no_background": false,
+      "seed": 199102,
+      "outline": "lineless",
+      "detail": "highly detailed",
+      "view": "high top-down",
+      "description": "Subject: looking straight down at a meadow just burnt by a wildfire: only burnt ground, nothing else, filling the whole picture edge to edge. Charred black and dark grey earth with countless short burnt grass stubble stalks, soft drifts of pale grey and white ash between them, small black charcoal sticks and a few singed tan straw tufts. Lit from the bottom left. Painterly 16-bit strategy-game map ground. Must not include: tiles, tile grid, bricks, paving, cobblestones, path, road, wall, object, character, animal, building, tree, bush, big rock, water, fire, flames, lava, smoke, frame, border, horizon, sky, perspective, text, circles, stripes, polka dots, repeating motif."
+    },
+    "at": "2026-11-29T22:27:16.019Z",
+    "usageUsd": 0.00946203507317437,
+    "candidates": [
+      {
+        "file": "burnt-b-0.png",
+        "sha256": "8406dd96f955f29d0762303cf25efb0b68b77d9e02e919804162d4408230477e",
+        "width": 400,
+        "height": 400
+      }
+    ]
+  },
+  "ash-a": {
+    "id": "ash-a",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-9e9f1914-1745-4f64-8a68-8bc8fb7c3833",
+    "submittedAt": "2026-11-29T22:27:58.553Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "Subject: looking straight down at a thick layer of soft grey ash after a great fire: only ash, nothing else, filling the whole picture edge to edge. Pale grey ash with soft wind-blown drifts, many small broken black charcoal pieces and charred twigs half buried in it, fine white ash flecks. Lit from the bottom left. Painterly 16-bit strategy-game map ground."
+        }
+      ],
+      "image_size": {
+        "width": 400,
+        "height": 400
+      },
+      "no_background": false,
+      "seed": 199201,
+      "outline": "lineless",
+      "detail": "highly detailed",
+      "view": "high top-down",
+      "description": "Subject: looking straight down at a thick layer of soft grey ash after a great fire: only ash, nothing else, filling the whole picture edge to edge. Pale grey ash with soft wind-blown drifts, many small broken black charcoal pieces and charred twigs half buried in it, fine white ash flecks. Lit from the bottom left. Painterly 16-bit strategy-game map ground. Must not include: tiles, tile grid, bricks, paving, cobblestones, path, road, wall, object, character, animal, building, tree, bush, big rock, water, fire, flames, lava, smoke, frame, border, horizon, sky, perspective, text, circles, stripes, polka dots, repeating motif."
+    },
+    "at": "2026-11-29T22:27:58.553Z",
+    "usageUsd": 0.0094816468556722,
+    "candidates": [
+      {
+        "file": "ash-a-0.png",
+        "sha256": "1d84473d92eae25f4549c568cb98d69f6dce72671605f681bf2695c76d510555",
+        "width": 400,
+        "height": 400
+      }
+    ]
+  },
+  "ash-b": {
+    "id": "ash-b",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-15417763-a4d6-4f94-aaac-d5ae6ffda715",
+    "submittedAt": "2026-11-29T22:28:41.664Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "Subject: looking straight down at a thick layer of soft grey ash after a great fire: only ash, nothing else, filling the whole picture edge to edge. Pale grey ash with soft wind-blown drifts, many small broken black charcoal pieces and charred twigs half buried in it, fine white ash flecks. Lit from the bottom left. Painterly 16-bit strategy-game map ground."
+        }
+      ],
+      "image_size": {
+        "width": 400,
+        "height": 400
+      },
+      "no_background": false,
+      "seed": 199202,
+      "outline": "lineless",
+      "detail": "highly detailed",
+      "view": "high top-down",
+      "description": "Subject: looking straight down at a thick layer of soft grey ash after a great fire: only ash, nothing else, filling the whole picture edge to edge. Pale grey ash with soft wind-blown drifts, many small broken black charcoal pieces and charred twigs half buried in it, fine white ash flecks. Lit from the bottom left. Painterly 16-bit strategy-game map ground. Must not include: tiles, tile grid, bricks, paving, cobblestones, path, road, wall, object, character, animal, building, tree, bush, big rock, water, fire, flames, lava, smoke, frame, border, horizon, sky, perspective, text, circles, stripes, polka dots, repeating motif."
+    },
+    "at": "2026-11-29T22:28:41.665Z",
+    "usageUsd": 0.0095483378039466,
+    "candidates": [
+      {
+        "file": "ash-b-0.png",
+        "sha256": "ca1da267bc56a30dc1c939f8bf55ad9bc40075d6cbb3016b998e3e0a56ec2821",
+        "width": 400,
+        "height": 400
+      }
+    ]
+  },
+  "silt-a": {
+    "id": "silt-a",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-38dafe26-37e6-482a-8ba7-0a96a02b9e70",
+    "submittedAt": "2026-11-29T22:29:27.255Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "Subject: looking straight down at grey-brown silt left behind by a great flood: only dried mud, nothing else, filling the whole picture edge to edge. Smooth flood silt with shallow curving flow ripples, a few broken twigs, small pebbles and flattened dead grass strands all lying the same way along the flow. Lit from the bottom left. Painterly 16-bit strategy-game map ground."
+        }
+      ],
+      "image_size": {
+        "width": 400,
+        "height": 400
+      },
+      "no_background": false,
+      "seed": 199301,
+      "outline": "lineless",
+      "detail": "highly detailed",
+      "view": "high top-down",
+      "description": "Subject: looking straight down at grey-brown silt left behind by a great flood: only dried mud, nothing else, filling the whole picture edge to edge. Smooth flood silt with shallow curving flow ripples, a few broken twigs, small pebbles and flattened dead grass strands all lying the same way along the flow. Lit from the bottom left. Painterly 16-bit strategy-game map ground. Must not include: tiles, tile grid, bricks, paving, cobblestones, path, road, wall, object, character, animal, building, tree, bush, big rock, water, fire, flames, lava, smoke, frame, border, horizon, sky, perspective, text, circles, stripes, polka dots, repeating motif."
+    },
+    "at": "2026-11-29T22:29:27.256Z",
+    "usageUsd": 0.009798051648669773,
+    "candidates": [
+      {
+        "file": "silt-a-0.png",
+        "sha256": "6b750d9e653bef120589809641c57d163774841e7583c5bbde98cbc9de067c0c",
+        "width": 400,
+        "height": 400
+      }
+    ]
+  },
+  "silt-b": {
+    "id": "silt-b",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-04d2c35b-e210-4a4e-8095-b53667bbcb36",
+    "submittedAt": "2026-11-29T22:30:19.484Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "Subject: looking straight down at grey-brown silt left behind by a great flood: only dried mud, nothing else, filling the whole picture edge to edge. Smooth flood silt with shallow curving flow ripples, a few broken twigs, small pebbles and flattened dead grass strands all lying the same way along the flow. Lit from the bottom left. Painterly 16-bit strategy-game map ground."
+        }
+      ],
+      "image_size": {
+        "width": 400,
+        "height": 400
+      },
+      "no_background": false,
+      "seed": 199302,
+      "outline": "lineless",
+      "detail": "highly detailed",
+      "view": "high top-down",
+      "description": "Subject: looking straight down at grey-brown silt left behind by a great flood: only dried mud, nothing else, filling the whole picture edge to edge. Smooth flood silt with shallow curving flow ripples, a few broken twigs, small pebbles and flattened dead grass strands all lying the same way along the flow. Lit from the bottom left. Painterly 16-bit strategy-game map ground. Must not include: tiles, tile grid, bricks, paving, cobblestones, path, road, wall, object, character, animal, building, tree, bush, big rock, water, fire, flames, lava, smoke, frame, border, horizon, sky, perspective, text, circles, stripes, polka dots, repeating motif."
+    },
+    "at": "2026-11-29T22:30:19.485Z",
+    "usageUsd": 0.010528855191336738,
+    "candidates": [
+      {
+        "file": "silt-b-0.png",
+        "sha256": "5c45c4e817b3cf690c228e54e8df73788e3f974b4703342303bfaa5cf17c568e",
+        "width": 400,
+        "height": 400
+      }
+    ]
+  }
+}

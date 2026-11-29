@@ -45,7 +45,9 @@ export const TERRAIN_COLOURS: Readonly<Record<Terrain, Rgb>> = {
   jungle: [0x2f, 0x6b, 0x2c],
   steppe: [0xb0, 0x9d, 0x5a],
   badlands: [0xb0, 0x66, 0x2e],
-  wasteland: [0x6f, 0x6a, 0x5e],
+  // Charred ash grey (the burn scar of bead bzc.199), cooler than the
+  // brown mountains and lighter than the volcanic.
+  wasteland: [0x60, 0x5c, 0x57],
   // Dark basalt with a warm glow, apart from the grey wasteland.
   volcanic: [0x4a, 0x30, 0x2a],
   // Blue-white, apart from the pale steppe.
@@ -55,8 +57,8 @@ export const TERRAIN_COLOURS: Readonly<Record<Terrain, Rgb>> = {
   // Berry-tinted milk chocolate (bead bzc.193), apart from the orange
   // badlands, the near-black volcanic and the olive swamp.
   frosting: [0x93, 0x52, 0x50],
-  // Murky olive-brown mud, apart from the green jungle and grey wasteland
-  // (bead bzc.126).
+  // Olive reed bog (bead bzc.199; murky mud since bead bzc.126), apart from
+  // the green jungle and grey wasteland.
   swamp: [0x5e, 0x5c, 0x36],
   water: [0x2d, 0x5f, 0x9a],
 };

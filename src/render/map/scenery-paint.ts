@@ -16,11 +16,11 @@ const GROUND_MEAN: Readonly<Record<string, Rgb>> = {
   jungle: [101, 162, 90],
   steppe: [204, 184, 111],
   badlands: [176, 110, 56],
-  wasteland: [121, 114, 107],
+  wasteland: [98, 93, 87],
   volcanic: [67, 54, 53],
   snow: [213, 227, 245],
   sand: [228, 185, 98],
-  swamp: [79, 80, 45],
+  swamp: [84, 82, 54],
   frosting: [125, 75, 51],
 };
 

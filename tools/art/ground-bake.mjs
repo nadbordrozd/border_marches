@@ -9,6 +9,9 @@
 //   node tools/art/ground-bake.mjs bake [<ground>...]
 //   node tools/art/ground-bake.mjs validate
 //   node tools/art/ground-bake.mjs preview <out-dir>   (3 x 3 repeats, review)
+//   node tools/art/ground-bake.mjs bake --recipe=art/bake/ground-candidates.json
+//     (bead bzc.199: another recipe, such as the review-only candidates,
+//     whose outputs go to the git-ignored .orchestration/ folder)
 //
 // Per ground: each take is cropped to its open interior, its slow light and
 // dark patches pulled toward its own mean (`flatten`), then moved to the
@@ -40,7 +43,8 @@ import { loadConfig, readJson, sha256, writeFileAtomic } from "./lib/common.mjs"
 import { blank, composite, crop, decodePng, encodePng, pixelSha256 } from "./lib/png.mjs";
 
 const cfg = loadConfig();
-const RECIPE = path.join(cfg.dataDir, "bake", "grounds.json");
+const RECIPE_OPTION = process.argv.find((a) => a.startsWith("--recipe="));
+const RECIPE = RECIPE_OPTION === undefined ? path.join(cfg.dataDir, "bake", "grounds.json") : path.resolve(cfg.root, RECIPE_OPTION.slice(9));
 const luma = (r, g, b) => 0.3 * r + 0.59 * g + 0.11 * b;
 const modulo = (v, by) => ((v % by) + by) % by;
 
@@ -532,13 +536,13 @@ function deriveAll(only) {
     if (only.length === 0 || only.includes(name)) files.push(...bakeGround(name, ground));
   for (const [name, surface] of Object.entries(recipe.surfaces ?? {}))
     if (only.length === 0 || only.includes(name)) files.push(...bakeGround(name, surface));
-  if (only.length === 0 || only.includes("edge")) files.push(...bakeEdge(recipe.edge));
+  if (recipe.edge !== undefined && (only.length === 0 || only.includes("edge"))) files.push(...bakeEdge(recipe.edge));
   return files;
 }
 
 // --------------------------------------------------------------- commands
 
-const [command, ...rest] = process.argv.slice(2);
+const [command, ...rest] = process.argv.slice(2).filter((a) => !a.startsWith("--recipe="));
 if (command === "bake") {
   let written = 0;
   for (const file of deriveAll(rest)) {

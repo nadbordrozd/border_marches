@@ -1,0 +1,273 @@
+{
+  "_doc": "Review-only ground candidates (bead bzc.199, docs/art/classes/grounds.md#wasteland-and-swamp-bead-bzc199). Same format as grounds.json; nothing in the game reads it and `ground-bake validate` does not check it. Bake with `node tools/art/ground-bake.mjs bake --recipe=art/bake/ground-candidates.json [<name>...]`: the files go to the git-ignored .orchestration/ground-candidates/<name>/, named as the game's files, so `node tools/ground-review.mjs --candidates=.orchestration/ground-candidates` shoots each in the real game. `label` names a candidate in the review; `verdict` says why it was or was not picked. The `*-bzc138` entries are the grounds as they were before bead bzc.199, kept so the user can go back: copy one over `grounds.<ground>` in grounds.json (outputs set back to public/assets/terrain/grounds/), then run `bake`.",
+  "grounds": {
+    "wasteland-bzc138": {
+      "label": "ash with twigs (bzc.138, before bzc.199)",
+      "verdict": "replaced: the user did not like it; a flat light grey that reads as dust, not as the aftermath of a fire",
+      "mean": "#79726b",
+      "spread": 0.08,
+      "flatten": {"radius": 24, "amount": 0.6},
+      "period": 960,
+      "spacing": 96,
+      "salt": 13805,
+      "takes": [
+        {"take": "grounds-pixen/wasteland-d#0", "crop": [30, 30, 340, 250]},
+        {"take": "grounds-pixen/badlands-b#0", "crop": [8, 8, 384, 384]}
+      ],
+      "output": ".orchestration/ground-candidates/wasteland-bzc138/wasteland.png",
+      "swatch": ".orchestration/ground-candidates/wasteland-bzc138/wasteland-swatch.png"
+    },
+    "swamp-bzc138": {
+      "label": "murky olive mud (bzc.138, before bzc.199)",
+      "verdict": "replaced: the user was unsure of it; one flat olive with little to read",
+      "mean": "#4f502d",
+      "spread": 0.1,
+      "flatten": {"radius": 24, "amount": 0.5},
+      "period": 960,
+      "spacing": 96,
+      "salt": 13810,
+      "takes": [
+        {"take": "grounds-pixen/swamp-a#0", "crop": [40, 40, 320, 300]}
+      ],
+      "output": ".orchestration/ground-candidates/swamp-bzc138/swamp.png",
+      "swatch": ".orchestration/ground-candidates/swamp-bzc138/swamp-swatch.png"
+    },
+    "wasteland-a": {
+      "label": "burn scar: charred stubble field with pale ash drifts",
+      "verdict": "not picked: the right look (charred stubble, pale ash) but a step too dark: the basalt peaks and the burnt woods sank into it",
+      "mean": "#5a554f",
+      "flatten": {"radius": 16, "amount": 0.8},
+      "period": 960,
+      "spacing": 96,
+      "salt": 19901,
+      "takes": [
+        {"take": "grounds-ash/burnt-b#0", "crop": [0, 0, 400, 215]},
+        {"take": "grounds-ash/burnt-b#0", "crop": [215, 215, 185, 185]}
+      ],
+      "layers": [
+        {"type": "sprinkles", "count": 160, "length": [2, 4], "colours": ["#a08254", "#8a6c44"], "thick": 1, "angle": [60, 120], "shadow": 0.1, "clump": 140, "salt": 5}
+      ],
+      "output": ".orchestration/ground-candidates/wasteland-a/wasteland.png",
+      "swatch": ".orchestration/ground-candidates/wasteland-a/wasteland-swatch.png",
+      "ramp": {
+        "median": 0,
+        "colours": [
+          ["#34302d", 0.08],
+          ["#45413d", 0.17],
+          ["#4f4a46", 0.25],
+          ["#5a5550", 0.22],
+          ["#6e6963", 0.14],
+          ["#8c8780", 0.09],
+          ["#aaa59d", 0.05]
+        ]
+      }
+    },
+    "wasteland-b": {
+      "label": "ash fall: pale grey ash over burnt stubble",
+      "verdict": "not picked: pale ash over stubble reads as dust and frost from afar, and busier than the burn scar",
+      "mean": "#86817a",
+      "flatten": {"radius": 16, "amount": 0.8},
+      "period": 960,
+      "spacing": 96,
+      "salt": 19902,
+      "takes": [
+        {"take": "grounds-ash/burnt-b#0", "crop": [0, 0, 400, 215]},
+        {"take": "grounds-ash/burnt-b#0", "crop": [215, 215, 185, 185]}
+      ],
+      "layers": [
+        {"type": "stones", "count": 160, "size": [1.0, 2.2], "colour": "#2c2826", "light": "#77716b", "dark": "#141212", "shadow": 0.2, "clump": 100, "salt": 3}
+      ],
+      "output": ".orchestration/ground-candidates/wasteland-b/wasteland.png",
+      "swatch": ".orchestration/ground-candidates/wasteland-b/wasteland-swatch.png",
+      "ramp": {
+        "median": 0,
+        "colours": [
+          ["#4a4642", 0.07],
+          ["#6a655f", 0.13],
+          ["#7b766f", 0.25],
+          ["#87827a", 0.25],
+          ["#96918a", 0.15],
+          ["#aca79f", 0.1],
+          ["#c4c0b7", 0.05]
+        ]
+      }
+    },
+    "wasteland-c": {
+      "label": "flood silt: grey-brown silt with flow marks and debris",
+      "verdict": "not picked: calm and good under objects, but reads as a dry riverbed, not as the aftermath of a fire",
+      "mean": "#8b8270",
+      "spread": 0.07,
+      "flatten": {"radius": 20, "amount": 0.6},
+      "period": 960,
+      "spacing": 96,
+      "salt": 19903,
+      "takes": [
+        {"take": "grounds-ash/silt-a#0", "crop": [215, 0, 185, 400]}
+      ],
+      "layers": [
+        {"type": "sprinkles", "count": 520, "length": [3, 8], "colours": ["#4f3e2c", "#5f4c36", "#3a2e22"], "thick": 1, "angle": [-15, 15], "shadow": 0.2, "clump": 110},
+        {"type": "stones", "count": 200, "size": [1.0, 2.4], "colour": "#77705f", "light": "#aaa290", "dark": "#4a4438", "shadow": 0.22, "clump": 90}
+      ],
+      "output": ".orchestration/ground-candidates/wasteland-c/wasteland.png",
+      "swatch": ".orchestration/ground-candidates/wasteland-c/wasteland-swatch.png"
+    },
+    "swamp-a": {
+      "label": "duckweed mire: dark mud under drifting duckweed mats",
+      "verdict": "not picked: duckweed mats on dark water read as green camouflage and merged with the dark swamp woods",
+      "mean": "#4d5230",
+      "flatten": {"radius": 16, "amount": 0.8},
+      "period": 960,
+      "spacing": 96,
+      "salt": 19911,
+      "takes": [
+        {"take": "grounds-mire/duckweed-a#0", "crop": [0, 0, 400, 400]},
+        {"take": "grounds-mire/duckweed-b#0", "crop": [160, 0, 240, 260]}
+      ],
+      "output": ".orchestration/ground-candidates/swamp-a/swamp.png",
+      "swatch": ".orchestration/ground-candidates/swamp-a/swamp-swatch.png",
+      "ramp": {
+        "median": 0,
+        "colours": [
+          ["#283028", 0.14],
+          ["#333829", 0.14],
+          ["#40432c", 0.2],
+          ["#525a2e", 0.2],
+          ["#626f33", 0.17],
+          ["#74843a", 0.1],
+          ["#8a9a46", 0.05]
+        ]
+      }
+    },
+    "swamp-b": {
+      "label": "reed-mat bog: flattened olive reeds over dark wet gaps",
+      "verdict": "not picked: the reed mat at a little more contrast; the calmer swamp-e sits better under objects",
+      "mean": "#5a5636",
+      "flatten": {"radius": 16, "amount": 0.8},
+      "period": 960,
+      "spacing": 96,
+      "salt": 19912,
+      "takes": [
+        {"take": "grounds-mire/reeds-a#0", "crop": [0, 0, 400, 400]}
+      ],
+      "output": ".orchestration/ground-candidates/swamp-b/swamp.png",
+      "swatch": ".orchestration/ground-candidates/swamp-b/swamp-swatch.png",
+      "ramp": {
+        "median": 0,
+        "colours": [
+          ["#2e2c22", 0.1],
+          ["#3c3a27", 0.16],
+          ["#4a482f", 0.24],
+          ["#5a5737", 0.22],
+          ["#6c6741", 0.15],
+          ["#827b4e", 0.09],
+          ["#9a9160", 0.04]
+        ]
+      }
+    },
+    "swamp-c": {
+      "label": "reedy mire: reed mats and duckweed drifts, mixed",
+      "verdict": "not picked: reed and duckweed regions show as patches of two grounds",
+      "mean": "#535432",
+      "flatten": {"radius": 16, "amount": 0.8},
+      "period": 960,
+      "spacing": 120,
+      "salt": 19913,
+      "takes": [
+        {"take": "grounds-mire/reeds-a#0", "crop": [0, 0, 400, 400]},
+        {"take": "grounds-mire/duckweed-a#0", "crop": [0, 0, 400, 400]}
+      ],
+      "output": ".orchestration/ground-candidates/swamp-c/swamp.png",
+      "swatch": ".orchestration/ground-candidates/swamp-c/swamp-swatch.png",
+      "ramp": {
+        "median": 0,
+        "colours": [
+          ["#2a2e26", 0.12],
+          ["#383a2a", 0.16],
+          ["#464830", 0.22],
+          ["#565936", 0.22],
+          ["#68693e", 0.15],
+          ["#7e7d4a", 0.09],
+          ["#96935a", 0.04]
+        ]
+      }
+    },
+    "swamp-d": {
+      "label": "peat bog: dark peat, moss tufts, small still pools (drawn)",
+      "verdict": "not picked: drawn pools read as stamped blobs beside the real lakes, and the peat brown leans to the chocolate",
+      "mean": "#4a4530",
+      "spread": 0.06,
+      "flatten": {"radius": 20, "amount": 0.6},
+      "period": 960,
+      "spacing": 96,
+      "salt": 19914,
+      "takes": [
+        {"take": "grounds-pixen/swamp-a#0", "crop": [40, 40, 320, 300]}
+      ],
+      "layers": [
+        {"type": "grain", "size": 2, "light": 0.06, "dark": 0.07, "share": 0.2},
+        {"type": "patches", "size": 120, "tint": [1.0, 1.12, 0.9], "cut": 0.6, "dither": 0.1},
+        {"type": "pools", "size": 34, "cut": 0.74, "rim": 0.035, "colour": "#2f3a34", "deep": "#232c29", "bank": "#2a2418", "sheen": "#a9b8a4", "sheenShare": 0.05, "weed": {"colours": ["#6f8232", "#7c8f36"], "share": 0.03}},
+        {"type": "stones", "count": 1400, "size": [1.4, 3.2], "colour": "#5d6b32", "light": "#82924a", "dark": "#3a4320", "shadow": 0.2, "clump": 70},
+        {"type": "sprinkles", "count": 1400, "length": [3, 6], "colours": ["#7a6e3e", "#8f8248", "#5b5430"], "thick": 1, "angle": [60, 120], "shadow": 0.12, "clump": 90, "salt": 5}
+      ],
+      "output": ".orchestration/ground-candidates/swamp-d/swamp.png",
+      "swatch": ".orchestration/ground-candidates/swamp-d/swamp-swatch.png"
+    },
+    "wasteland-d": {
+      "label": "burn scar, lifted: charred stubble and ash a step lighter and calmer",
+      "verdict": "PICKED (bead bzc.199): the burn scar a step lighter and calmer: blackened stubble, pale ash drifts and singed straw read as a burnt field; the dark peaks and black snags still stand out; distinct from the warm near-black volcanic and the orange badlands",
+      "mean": "#625d57",
+      "flatten": {"radius": 16, "amount": 0.8},
+      "period": 960,
+      "spacing": 96,
+      "salt": 19904,
+      "takes": [
+        {"take": "grounds-ash/burnt-b#0", "crop": [0, 0, 400, 215]},
+        {"take": "grounds-ash/burnt-b#0", "crop": [215, 215, 185, 185]}
+      ],
+      "layers": [
+        {"type": "sprinkles", "count": 160, "length": [2, 4], "colours": ["#a08254", "#8a6c44"], "thick": 1, "angle": [60, 120], "shadow": 0.1, "clump": 140, "salt": 5}
+      ],
+      "output": ".orchestration/ground-candidates/wasteland-d/wasteland.png",
+      "swatch": ".orchestration/ground-candidates/wasteland-d/wasteland-swatch.png",
+      "ramp": {
+        "median": 0,
+        "colours": [
+          ["#3c3835", 0.08],
+          ["#4c4844", 0.17],
+          ["#57524d", 0.25],
+          ["#625d57", 0.22],
+          ["#736e67", 0.14],
+          ["#8e8982", 0.09],
+          ["#aaa59d", 0.05]
+        ]
+      }
+    },
+    "swamp-e": {
+      "label": "reed-mat bog, calmer: reeds a step closer together, a touch more olive",
+      "verdict": "PICKED (bead bzc.199): flattened olive reed blades matted over dark wet gaps: a bog at a glance, olive-brown apart from the green grass and jungle and the grey wasteland",
+      "mean": "#545236",
+      "flatten": {"radius": 16, "amount": 0.8},
+      "period": 960,
+      "spacing": 96,
+      "salt": 19915,
+      "takes": [
+        {"take": "grounds-mire/reeds-a#0", "crop": [0, 0, 400, 400]}
+      ],
+      "output": ".orchestration/ground-candidates/swamp-e/swamp.png",
+      "swatch": ".orchestration/ground-candidates/swamp-e/swamp-swatch.png",
+      "ramp": {
+        "median": 0,
+        "colours": [
+          ["#2f2e23", 0.1],
+          ["#3d3c28", 0.16],
+          ["#4a4930", 0.24],
+          ["#585737", 0.22],
+          ["#686540", 0.15],
+          ["#7c774b", 0.09],
+          ["#928b5a", 0.04]
+        ]
+      }
+    }
+  }
+}

@@ -657,7 +657,7 @@ export const GROUND_SOURCES: Readonly<Record<GroundTerrain, string>> = {
   snow: "none: PixelLab set grounds-snow (bead bzc.87)",
   sand: "none: PixelLab set grounds-sand (bead bzc.88)",
   frosting: "none: baked chocolate soil with sprinkles (bead bzc.193)",
-  swamp: "none: PixelLab set grounds-swamp (bead bzc.126)",
+  swamp: "none: PixelLab set grounds-mire (bead bzc.199)",
 };
 
 /**

@@ -1,0 +1,32 @@
+{
+  "duckweed-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "dark mud under drifting duckweed mats with open water gaps, even all over: a mire that is neither grass nor jungle",
+    "at": "2026-11-29T22:35:16.415Z"
+  },
+  "duckweed-b#0": {
+    "verdict": "ACCEPTED",
+    "notes": "duckweed drifts on dark water (cropped: the pale glowing spot in the lower left is left out)",
+    "at": "2026-11-29T22:35:16.463Z"
+  },
+  "reeds-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "flattened reed blades matted every way over dark wet gaps: fine, even, edge to edge",
+    "at": "2026-11-29T22:35:16.510Z"
+  },
+  "peat-a#0": {
+    "verdict": "REJECTED",
+    "notes": "pools ringed by moss collars repeat as a motif, and an orange glow in the lower left",
+    "at": "2026-11-29T22:35:16.557Z"
+  },
+  "peat-b#0": {
+    "verdict": "REJECTED",
+    "notes": "big moss hummocks, stumps and black ponds: single large features",
+    "at": "2026-11-29T22:35:16.605Z"
+  },
+  "sphagnum-a#0": {
+    "verdict": "REJECTED",
+    "notes": "a scene: a brick wall, a creature, lily pads and banks, not a ground",
+    "at": "2026-11-29T22:35:16.654Z"
+  }
+}

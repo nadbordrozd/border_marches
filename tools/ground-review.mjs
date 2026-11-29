@@ -17,7 +17,15 @@
 //      feet kept).
 //
 //   node tools/ground-review.mjs [--out DIR] [--scenes a,b] [--variants G0,T1.5]
-//                                [--seed 7] [--port 6293]
+//                                [--seed 7] [--port 6293] [--candidates DIR]
+//
+// --candidates=DIR (bead bzc.199): every folder in DIR is one more variant,
+// C-<folder>, the game's default with the ground files in that folder
+// (wasteland.png, wasteland-swatch.png, ...) served in place of the
+// checked-in ones; a label.txt in the folder names it. Bake candidates with
+// `node tools/art/ground-bake.mjs bake --recipe=art/bake/ground-candidates.json`.
+// Without --variants it shoots GK and the candidates. The battle-<ground>
+// scenes shoot the sample battle on that ground (?view=battle), not the map.
 //
 // Output (default .orchestration/review/bzc.144, git-ignored): one folder per
 // variant (<scene>.png at 1280x800 and <scene>-2x.png, the middle of the map
@@ -29,6 +37,7 @@ import {
   existsSync,
   mkdirSync,
   mkdtempSync,
+  readdirSync,
   readFileSync,
   rmSync,
   writeFileSync,
@@ -212,6 +221,19 @@ const SCENES = [
     min: 0.45,
   },
   {
+    id: "folly-wasteland",
+    map: "folly",
+    label: "Folly: the wasteland",
+    want: { wasteland: 1 },
+    min: 0.4,
+  },
+  {
+    id: "battle-wasteland",
+    battle: "wasteland",
+    label: "Battle on the wasteland",
+  },
+  { id: "battle-swamp", battle: "swamp", label: "Battle on the swamp" },
+  {
     id: "random-m-start",
     map: "random",
     label: "Random M map: around a town",
@@ -236,6 +258,7 @@ function parseArgs(argv) {
     else if (name === "seed" || name === "port") out[name] = Number(value);
     else if (name === "scenes" || name === "variants")
       out[name] = value.split(",");
+    else if (name === "candidates") out.candidates = resolve(value);
     else throw new Error(`unknown option --${name}`);
   }
   return out;
@@ -244,8 +267,38 @@ function parseArgs(argv) {
 const args = parseArgs(process.argv.slice(2));
 const OUT = args.out;
 const scenes = SCENES.filter((s) => !args.scenes || args.scenes.includes(s.id));
-const variants = VARIANTS.filter(
-  (v) => !args.variants || args.variants.includes(v.id),
+/** Candidate grounds (bead bzc.199): one variant per folder of --candidates. */
+const CANDIDATES = args.candidates
+  ? readdirSync(args.candidates, { withFileTypes: true })
+      .filter((d) => d.isDirectory())
+      .map((d) => d.name)
+      .sort()
+      .map((name) => {
+        const dir = join(args.candidates, name);
+        const labelFile = join(dir, "label.txt");
+        const label = existsSync(labelFile)
+          ? readFileSync(labelFile, "utf8").trim()
+          : name;
+        const files = new Map(
+          readdirSync(dir)
+            .filter((f) => f.endsWith(".png"))
+            .map((f) => [f, readFileSync(join(dir, f))]),
+        );
+        return {
+          id: `C-${name}`,
+          query: "",
+          label: `C-${name} ${label}`,
+          about: `Candidate ${name}: ${label} (files ${[...files.keys()].join(", ")} from ${relative(ROOT, dir)}).`,
+          kind: "ground",
+          files,
+        };
+      })
+  : [];
+VARIANTS.push(...CANDIDATES);
+const variants = VARIANTS.filter((v) =>
+  args.variants
+    ? args.variants.includes(v.id)
+    : !args.candidates || v.id === "GK" || v.id.startsWith("C-"),
 );
 const sleep = (ms) => new Promise((done) => setTimeout(done, ms));
 
@@ -274,6 +327,8 @@ const pending = new Map();
 const errors = [];
 let legacyActive = false;
 let legacy = new Map();
+/** The candidate variant's ground files being served, or null. */
+let overrides = null;
 
 function cleanup() {
   try {
@@ -396,7 +451,9 @@ async function startChrome() {
 /** G0: the old texture file in place of the new one; else the request as is. */
 async function serveTexture(params) {
   const name = new URL(params.request.url).pathname.split("/").pop();
-  const bytes = legacyActive ? legacy.get(name) : undefined;
+  const bytes = legacyActive
+    ? legacy.get(name)
+    : (overrides?.get(name) ?? undefined);
   try {
     if (bytes === undefined)
       await send("Fetch.continueRequest", { requestId: params.requestId });
@@ -584,9 +641,26 @@ function sceneSave(raw, hero) {
   return JSON.stringify(save);
 }
 
+/** The sample battle on a ground (debug view), shot as it opens. */
+async function shootBattle(ground, variant) {
+  legacyActive = variant.id === "G0";
+  overrides = variant.files ?? null;
+  await go(
+    `?mute=1&view=battle&seed=3&terrain=${ground}&steps=0${variant.query ? `&${variant.query}` : ""}`,
+  );
+  await waitFor("document.querySelector('.bm-battle canvas')", "battle", 60000);
+  await sleep(2500);
+  const shot = await send("Page.captureScreenshot", { format: "png" });
+  return {
+    png: Buffer.from(shot.data, "base64"),
+    view: { x: 0, y: 0, w: W, h: H },
+  };
+}
+
 /** Loads a save with a variant's query and shoots the screen. */
 async function shootVariant(save, variant) {
   legacyActive = variant.id === "G0";
+  overrides = variant.files ?? null;
   await go("?mute=1");
   await waitFor("document.querySelector('.gm-menu')", "main menu");
   await evaluate(
@@ -694,7 +768,7 @@ function indexHtml(results) {
           .join("\n");
       return `<section id="${r.scene.id}">
 <h2>${esc(r.scene.label)}</h2>
-<p class="meta">view from cell (${r.pick.x0}, ${r.pick.y0}), ${r.pick.vw} x ${r.pick.vh} cells; hero at ${esc(JSON.stringify(r.pick.hero))}. Sheets: ${r.sheets.map((f) => `<a href="${f}">${esc(f.split("/").pop())}</a>`).join(", ")}</p>
+<p class="meta">${r.pick === null ? "the sample battle (?view=battle&amp;seed=3)" : `view from cell (${r.pick.x0}, ${r.pick.y0}), ${r.pick.vw} x ${r.pick.vh} cells; hero at ${esc(JSON.stringify(r.pick.hero))}`}. Sheets: ${r.sheets.map((f) => `<a href="${f}">${esc(f.split("/").pop())}</a>`).join(", ")}</p>
 <h3>Ground variants, 1280x800</h3><div class="grid">${figures(groundShots, "full")}</div>
 <h3>Ground variants, middle of the view at 2x</h3><div class="grid">${figures(groundShots, "zoom")}</div>
 <h3>Tree sizes (G1 ground), 1280x800</h3><div class="grid">${figures(treeShots, "full")}</div>
@@ -726,6 +800,48 @@ ${sections}
 `;
 }
 
+/** Comparison sheets of one scene's shots; the scene's index entry. */
+function writeSheets(scene, pick, shots) {
+  const sheets = [];
+  mkdirSync(join(OUT, "sheets"), { recursive: true });
+  for (const kind of ["ground", "trees"]) {
+    const list = shots.filter((s) => s.variant.kind === kind);
+    if (list.length === 0) continue;
+    // Three or fewer side by side (G1, GK, G2 for bead bzc.164), else two.
+    const cols = kind === "trees" || list.length <= 3 ? list.length : 2;
+    for (const [which, key] of [
+      ["full", "raster"],
+      ["2x", "z"],
+    ]) {
+      const file = join(OUT, "sheets", `${scene.id}-${kind}-${which}.png`);
+      const title = ASCII(
+        `${scene.label} - ${kind === "trees" ? "tree sizes" : "ground variants"} - ${which === "full" ? "1280x800" : "2x middle"}`,
+      );
+      writeFileSync(
+        file,
+        encodePng(
+          sheet(
+            title,
+            list.map((s) => labelled(s[key], ASCII(s.variant.label))),
+            cols,
+          ),
+        ),
+      );
+      sheets.push(file);
+    }
+  }
+  return {
+    scene,
+    pick,
+    sheets: sheets.map((f) => relative(OUT, f)),
+    shots: shots.map((s) => ({
+      variant: s.variant,
+      full: relative(OUT, s.full),
+      zoom: relative(OUT, s.zoom),
+    })),
+  };
+}
+
 // --------------------------------------------------------------- main
 async function main() {
   mkdirSync(OUT, { recursive: true });
@@ -735,6 +851,24 @@ async function main() {
   const results = [];
   const saves = new Map();
   for (const scene of scenes) {
+    if (scene.battle !== undefined) {
+      const shots = [];
+      for (const variant of variants) {
+        const { png, view } = await shootBattle(scene.battle, variant);
+        const dir = join(OUT, variant.id);
+        mkdirSync(dir, { recursive: true });
+        const full = join(dir, `${scene.id}.png`);
+        const zoomFile = join(dir, `${scene.id}-2x.png`);
+        writeFileSync(full, png);
+        const raster = decodePng(png);
+        const z = zoom(raster, view);
+        writeFileSync(zoomFile, encodePng(z));
+        shots.push({ variant, raster, z, full, zoom: zoomFile });
+        console.log(`  ${variant.id} ${relative(ROOT, full)}`);
+      }
+      results.push(writeSheets(scene, null, shots));
+      continue;
+    }
     if (!saves.has(scene.map)) saves.set(scene.map, await newGame(scene.map));
     const raw = saves.get(scene.map);
     // Pick on the freshly started game (the view's cell size and canvas).
@@ -780,44 +914,7 @@ async function main() {
       shots.push({ variant, raster, z, full, zoom: zoomFile });
       console.log(`  ${variant.id} ${relative(ROOT, full)}`);
     }
-    const sheets = [];
-    mkdirSync(join(OUT, "sheets"), { recursive: true });
-    for (const kind of ["ground", "trees"]) {
-      const list = shots.filter((s) => s.variant.kind === kind);
-      if (list.length === 0) continue;
-      // Three or fewer side by side (G1, GK, G2 for bead bzc.164), else two.
-      const cols = kind === "trees" || list.length <= 3 ? list.length : 2;
-      for (const [which, key] of [
-        ["full", "raster"],
-        ["2x", "z"],
-      ]) {
-        const file = join(OUT, "sheets", `${scene.id}-${kind}-${which}.png`);
-        const title = ASCII(
-          `${scene.label} - ${kind === "trees" ? "tree sizes" : "ground variants"} - ${which === "full" ? "1280x800" : "2x middle"}`,
-        );
-        writeFileSync(
-          file,
-          encodePng(
-            sheet(
-              title,
-              list.map((s) => labelled(s[key], ASCII(s.variant.label))),
-              cols,
-            ),
-          ),
-        );
-        sheets.push(file);
-      }
-    }
-    results.push({
-      scene,
-      pick,
-      sheets: sheets.map((f) => relative(OUT, f)),
-      shots: shots.map((s) => ({
-        variant: s.variant,
-        full: relative(OUT, s.full),
-        zoom: relative(OUT, s.zoom),
-      })),
-    });
+    results.push(writeSheets(scene, pick, shots));
   }
   writeFileSync(join(OUT, "index.html"), indexHtml(results));
   writeFileSync(

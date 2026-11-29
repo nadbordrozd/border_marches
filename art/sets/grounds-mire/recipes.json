@@ -1,0 +1,34 @@
+{
+  "set": "grounds-mire",
+  "bead": "border_marches-bzc.199",
+  "class": "grounds",
+  "exploration": false,
+  "_doc": "Swamp ground redone (bead bzc.199, docs/art/classes/grounds.md#wasteland-and-swamp-bead-bzc199): the user was unsure of the flat olive mud and asked for other options. Pixen takes give the grain under drawn layers (tools/art/ground-layers.mjs); the bake (art/bake/grounds.json) moves them to the ground's colour. Never the words texture or tile. Recipes are never edited after generation: add a new id (new seed) instead. '@name' values come from shared.",
+  "shared": {
+    "opts": {
+      "outline": "lineless",
+      "detail": "highly detailed",
+      "view": "high top-down"
+    },
+    "peat": "Subject: looking straight down at a dark peat bog: only bog, nothing else, filling the whole picture edge to edge. Dark brown wet peat with soft low hummocks of olive green moss, a few small pools of still dark water with a pale sheen, thin broken reed stems lying on the mud. Lit from the bottom left. Painterly 16-bit strategy-game map ground.",
+    "duckweed": "Subject: looking straight down at a stagnant marsh covered with duckweed: only marsh, nothing else, filling the whole picture edge to edge. Dark murky water and black mud mostly covered by countless tiny yellow-green duckweed leaves gathered in drifting mats, small dark gaps of open water between them. Lit from the bottom left. Painterly 16-bit strategy-game map ground.",
+    "reeds": "Subject: looking straight down at a bog of flattened dead reeds: only reeds and mud, nothing else, filling the whole picture edge to edge. Many long thin olive and tan reed blades lying matted in every direction over dark wet mud, small dark water gaps between them. Lit from the bottom left. Painterly 16-bit strategy-game map ground.",
+    "sphagnum": "Subject: looking straight down at a sphagnum moss bog: only moss, nothing else, filling the whole picture edge to edge. Soft low cushions of moss in olive green, ochre and rusty red, small dark peaty pools between the cushions. Lit from the bottom left. Painterly 16-bit strategy-game map ground."
+  },
+  "defaults": {
+    "endpoint": "create-image-pixen",
+    "fragments": [],
+    "noBackground": false,
+    "options": "@opts",
+    "negative": "tiles, tile grid, bricks, paving, cobblestones, path, road, wall, object, character, animal, frog, bird, building, tree, bush, big rock, lake, lily pads, flowers, frame, border, horizon, sky, perspective, text, circles, stripes, polka dots, repeating motif"
+  },
+  "recipes": [
+    { "id": "peat-a", "concept": "PEAT AND POOLS", "width": 400, "height": 400, "seed": 199501, "subject": "@peat" },
+    { "id": "peat-b", "concept": "PEAT AND POOLS", "width": 400, "height": 400, "seed": 199502, "subject": "@peat" },
+    { "id": "duckweed-a", "concept": "DUCKWEED MIRE", "width": 400, "height": 400, "seed": 199601, "subject": "@duckweed" },
+    { "id": "duckweed-b", "concept": "DUCKWEED MIRE", "width": 400, "height": 400, "seed": 199602, "subject": "@duckweed" },
+    { "id": "reeds-a", "concept": "REED MAT", "width": 400, "height": 400, "seed": 199701, "subject": "@reeds" },
+    { "id": "sphagnum-a", "concept": "SPHAGNUM BOG", "width": 400, "height": 400, "seed": 199801, "subject": "@sphagnum" }
+  ],
+  "outputs": []
+}

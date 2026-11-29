@@ -237,15 +237,18 @@ const OWN_OBSTACLES: Readonly<
 
 /**
  * The cracked badlands, the volcanic cinders (bead bzc.177) and the
- * sprinkled chocolate (bead bzc.193) fill the battlefield 1:1 at full
- * contrast, where they fight the hex grid and the stacks: the share of their
- * own mean colour washed over them.
+ * sprinkled chocolate (bead bzc.193), the burnt stubble of the wasteland
+ * and the reed mat of the swamp (bead bzc.199) fill the battlefield 1:1 at
+ * full contrast, where they fight the hex grid and the stacks: the share of
+ * their own mean colour washed over them.
  */
 const BATTLE_CALM: Readonly<Partial<Record<GroundTerrain, [string, number]>>> =
   {
     badlands: ["#b06e38", 0.45],
+    wasteland: ["#625d57", 0.5],
     volcanic: ["#433635", 0.4],
     frosting: ["#7d4b33", 0.3],
+    swamp: ["#545236", 0.45],
   };
 
 /** A ground texture calmed for the battlefield ({@link BATTLE_CALM}). */

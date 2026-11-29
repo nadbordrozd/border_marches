@@ -16,7 +16,12 @@
 //   ripples   shallow wind ripples, a light crest beside a shaded trough
 //   stones    small angular stones with a lit side and a cast shadow
 //   craters   small shallow impact craters
-//   sprinkles short sugar strands in a few colours (bead bzc.193)
+//   sprinkles short sugar strands in a few colours (bead bzc.193); with
+//             `angle` also burnt stubble, twigs and reed blades (bzc.199)
+//   flecks    single grains of given colours, gathered in clumps (ash
+//             flecks, duckweed; bead bzc.199)
+//   pools     small sunken pools of standing water with a wet margin, a
+//             sheen and floating weed (bead bzc.199, the swamp)
 
 const modulo = (v, by) => ((v % by) + by) % by;
 
@@ -332,7 +337,11 @@ const LAYERS = {
       const cy = Math.floor(hash(k, 2, salt) * period);
       if (hash(k, 3, salt) > clump(cx, cy) * 1.4) continue;
       placed += 1;
-      const angle = hash(k, 4, salt) * Math.PI;
+      // `angle` [min, max] in degrees (0 runs east, 90 south); else any.
+      const angle =
+        o.angle === undefined
+          ? hash(k, 4, salt) * Math.PI
+          : ((o.angle[0] + (o.angle[1] - o.angle[0]) * hash(k, 4, salt)) * Math.PI) / 180;
       const length = lMin + (lMax - lMin) * hash(k, 5, salt);
       const colour = colours[Math.floor(hash(k, 6, salt) * colours.length)];
       const thick = o.thick ?? 2;
@@ -352,6 +361,80 @@ const LAYERS = {
         mix(rgb, (modulo(y, period) * period + modulo(x, period)) * 3, colour, o.alpha ?? 1);
       }
     }
+  },
+
+  flecks(rgb, period, o, salt) {
+    // Grains of `size` px in one of `colours`, gathered by a slow clump
+    // field, so they lie in drifts and leave bare ground between: none
+    // where the field is under `bare`, up to `share` where it is highest.
+    const colours = o.colours.map(parseHex);
+    const size = o.size ?? 1;
+    const n = Math.round(period / size);
+    const clump = noise(period, lattice(period, o.clump ?? 70), salt + 50);
+    const bare = o.bare ?? 0.4;
+    for (let y = 0; y < period; y += 1)
+      for (let x = 0; x < period; x += 1) {
+        const gx = modulo(Math.floor(x / size), n);
+        const gy = modulo(Math.floor(y / size), n);
+        const c = clump(gx * size, gy * size);
+        if (hash(gx, gy, salt) > o.share * Math.max(0, (c - bare) / (1 - bare))) continue;
+        mix(rgb, (y * period + x) * 3, colours[Math.floor(hash(gx, gy, salt + 7) * colours.length)], o.alpha ?? 1);
+      }
+  },
+
+  pools(rgb, period, o, salt) {
+    // Where a warped slow field passes `cut`: water, darker toward the
+    // middle, ringed by a margin of wet mud (`rim`, in field units, so the
+    // margin is wider where the pool's edge is gentle). A light sheen in
+    // short level streaks, the far (upper) shore's reflection a darker
+    // band, and specks of floating weed.
+    const warp = warper(period, [o.size * 0.35, o.size * 0.6, 12], salt);
+    const a = noise(period, lattice(period, o.size), salt + 5);
+    const b = noise(period, lattice(period, o.size / 2.5), salt + 6);
+    const field = new Float64Array(period * period);
+    for (let y = 0; y < period; y += 1)
+      for (let x = 0; x < period; x += 1) {
+        const [qx, qy] = warp(x, y);
+        field[y * period + x] = a(qx, qy) * 0.65 + b(qx, qy) * 0.35;
+      }
+    const water = parseHex(o.colour);
+    const deep = parseHex(o.deep ?? o.colour);
+    const bank = parseHex(o.bank);
+    const sheen = parseHex(o.sheen ?? "#ffffff");
+    const weed = o.weed === undefined ? null : { colours: o.weed.colours.map(parseHex), share: o.weed.share };
+    const rim = o.rim ?? 0.03;
+    const cut = o.cut;
+    const at = (x, y) => field[modulo(y, period) * period + modulo(x, period)];
+    for (let y = 0; y < period; y += 1)
+      for (let x = 0; x < period; x += 1) {
+        const v = field[y * period + x] + (bayer(x, y) - 0.5) * (o.dither ?? 0.01);
+        const i = (y * period + x) * 3;
+        if (v < cut - rim) continue;
+        if (v < cut) {
+          mix(rgb, i, bank, (o.bankAlpha ?? 0.55) * (0.5 + 0.5 * (v - cut + rim) / rim));
+          continue;
+        }
+        const depth = Math.min(1, (v - cut) / (o.depth ?? 0.06));
+        const c = [0, 1, 2].map((k) => water[k] + (deep[k] - water[k]) * depth);
+        mix(rgb, i, c, o.alpha ?? 1);
+        // The shore line: one darker pixel where the ground is just above.
+        if (at(x, y - 1) < cut || at(x, y - 2) < cut) {
+          mix(rgb, i, bank, 0.7);
+          continue;
+        }
+        // The lit near shore: a pale lip where the ground is just below.
+        if (at(x, y + 1) < cut) {
+          mix(rgb, i, sheen, (o.lip ?? 0.35));
+          continue;
+        }
+        if (weed !== null && hash(x, y, salt + 9) < weed.share * (0.4 + depth)) {
+          mix(rgb, i, weed.colours[Math.floor(hash(x, y, salt + 10) * weed.colours.length)], 1);
+          continue;
+        }
+        const len = o.streak ?? 5;
+        const sx = Math.floor((x + hash(y, 3, salt) * len) / len);
+        if (depth > 0.25 && hash(sx, y, salt + 11) < (o.sheenShare ?? 0.04)) mix(rgb, i, sheen, o.sheenAlpha ?? 0.45);
+      }
   },
 
   craters(rgb, period, o, salt) {

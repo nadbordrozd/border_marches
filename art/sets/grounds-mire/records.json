@@ -1,0 +1,218 @@
+{
+  "peat-a": {
+    "id": "peat-a",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-d97ecf92-646d-43cf-a2f0-3471f424d9af",
+    "submittedAt": "2026-11-29T22:31:12.079Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "Subject: looking straight down at a dark peat bog: only bog, nothing else, filling the whole picture edge to edge. Dark brown wet peat with soft low hummocks of olive green moss, a few small pools of still dark water with a pale sheen, thin broken reed stems lying on the mud. Lit from the bottom left. Painterly 16-bit strategy-game map ground."
+        }
+      ],
+      "image_size": {
+        "width": 400,
+        "height": 400
+      },
+      "no_background": false,
+      "seed": 199501,
+      "outline": "lineless",
+      "detail": "highly detailed",
+      "view": "high top-down",
+      "description": "Subject: looking straight down at a dark peat bog: only bog, nothing else, filling the whole picture edge to edge. Dark brown wet peat with soft low hummocks of olive green moss, a few small pools of still dark water with a pale sheen, thin broken reed stems lying on the mud. Lit from the bottom left. Painterly 16-bit strategy-game map ground. Must not include: tiles, tile grid, bricks, paving, cobblestones, path, road, wall, object, character, animal, frog, bird, building, tree, bush, big rock, lake, lily pads, flowers, frame, border, horizon, sky, perspective, text, circles, stripes, polka dots, repeating motif."
+    },
+    "at": "2026-11-29T22:31:12.081Z",
+    "usageUsd": 0.010555914799372356,
+    "candidates": [
+      {
+        "file": "peat-a-0.png",
+        "sha256": "12e11256165b159bb5a66d75980ce079ce051cd0f3317e70a10f32ba0b9b1187",
+        "width": 400,
+        "height": 400
+      }
+    ]
+  },
+  "peat-b": {
+    "id": "peat-b",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-d288a623-c2da-4ad1-b645-81f9877c1884",
+    "submittedAt": "2026-11-29T22:31:55.840Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "Subject: looking straight down at a dark peat bog: only bog, nothing else, filling the whole picture edge to edge. Dark brown wet peat with soft low hummocks of olive green moss, a few small pools of still dark water with a pale sheen, thin broken reed stems lying on the mud. Lit from the bottom left. Painterly 16-bit strategy-game map ground."
+        }
+      ],
+      "image_size": {
+        "width": 400,
+        "height": 400
+      },
+      "no_background": false,
+      "seed": 199502,
+      "outline": "lineless",
+      "detail": "highly detailed",
+      "view": "high top-down",
+      "description": "Subject: looking straight down at a dark peat bog: only bog, nothing else, filling the whole picture edge to edge. Dark brown wet peat with soft low hummocks of olive green moss, a few small pools of still dark water with a pale sheen, thin broken reed stems lying on the mud. Lit from the bottom left. Painterly 16-bit strategy-game map ground. Must not include: tiles, tile grid, bricks, paving, cobblestones, path, road, wall, object, character, animal, frog, bird, building, tree, bush, big rock, lake, lily pads, flowers, frame, border, horizon, sky, perspective, text, circles, stripes, polka dots, repeating motif."
+    },
+    "at": "2026-11-29T22:31:55.841Z",
+    "usageUsd": 0.009753566159142388,
+    "candidates": [
+      {
+        "file": "peat-b-0.png",
+        "sha256": "eb940a155eebd12d0eaee464f767fd84130d853c5c4ef8cc472dc269244d0a1b",
+        "width": 400,
+        "height": 400
+      }
+    ]
+  },
+  "duckweed-a": {
+    "id": "duckweed-a",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-33c3c5e3-177f-42ff-97fa-20211b9c13d8",
+    "submittedAt": "2026-11-29T22:32:39.618Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "Subject: looking straight down at a stagnant marsh covered with duckweed: only marsh, nothing else, filling the whole picture edge to edge. Dark murky water and black mud mostly covered by countless tiny yellow-green duckweed leaves gathered in drifting mats, small dark gaps of open water between them. Lit from the bottom left. Painterly 16-bit strategy-game map ground."
+        }
+      ],
+      "image_size": {
+        "width": 400,
+        "height": 400
+      },
+      "no_background": false,
+      "seed": 199601,
+      "outline": "lineless",
+      "detail": "highly detailed",
+      "view": "high top-down",
+      "description": "Subject: looking straight down at a stagnant marsh covered with duckweed: only marsh, nothing else, filling the whole picture edge to edge. Dark murky water and black mud mostly covered by countless tiny yellow-green duckweed leaves gathered in drifting mats, small dark gaps of open water between them. Lit from the bottom left. Painterly 16-bit strategy-game map ground. Must not include: tiles, tile grid, bricks, paving, cobblestones, path, road, wall, object, character, animal, frog, bird, building, tree, bush, big rock, lake, lily pads, flowers, frame, border, horizon, sky, perspective, text, circles, stripes, polka dots, repeating motif."
+    },
+    "at": "2026-11-29T22:32:39.619Z",
+    "usageUsd": 0.009630117681291368,
+    "candidates": [
+      {
+        "file": "duckweed-a-0.png",
+        "sha256": "81f319f510a40debf92ef5e3541242089894b70288a7c17217caaf80b2e448ba",
+        "width": 400,
+        "height": 400
+      }
+    ]
+  },
+  "duckweed-b": {
+    "id": "duckweed-b",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-d7990d83-71ca-4bb4-8830-f955328a29ad",
+    "submittedAt": "2026-11-29T22:33:26.888Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "Subject: looking straight down at a stagnant marsh covered with duckweed: only marsh, nothing else, filling the whole picture edge to edge. Dark murky water and black mud mostly covered by countless tiny yellow-green duckweed leaves gathered in drifting mats, small dark gaps of open water between them. Lit from the bottom left. Painterly 16-bit strategy-game map ground."
+        }
+      ],
+      "image_size": {
+        "width": 400,
+        "height": 400
+      },
+      "no_background": false,
+      "seed": 199602,
+      "outline": "lineless",
+      "detail": "highly detailed",
+      "view": "high top-down",
+      "description": "Subject: looking straight down at a stagnant marsh covered with duckweed: only marsh, nothing else, filling the whole picture edge to edge. Dark murky water and black mud mostly covered by countless tiny yellow-green duckweed leaves gathered in drifting mats, small dark gaps of open water between them. Lit from the bottom left. Painterly 16-bit strategy-game map ground. Must not include: tiles, tile grid, bricks, paving, cobblestones, path, road, wall, object, character, animal, frog, bird, building, tree, bush, big rock, lake, lily pads, flowers, frame, border, horizon, sky, perspective, text, circles, stripes, polka dots, repeating motif."
+    },
+    "at": "2026-11-29T22:33:26.888Z",
+    "usageUsd": 0.009533909956614177,
+    "candidates": [
+      {
+        "file": "duckweed-b-0.png",
+        "sha256": "a0371858ae9932eb3b8dc651140a2fa9791c22950d72cb4ad0c951fddc858e51",
+        "width": 400,
+        "height": 400
+      }
+    ]
+  },
+  "reeds-a": {
+    "id": "reeds-a",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-17249768-9bdb-4f18-a1e5-1cab6023c63c",
+    "submittedAt": "2026-11-29T22:34:08.173Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "Subject: looking straight down at a bog of flattened dead reeds: only reeds and mud, nothing else, filling the whole picture edge to edge. Many long thin olive and tan reed blades lying matted in every direction over dark wet mud, small dark water gaps between them. Lit from the bottom left. Painterly 16-bit strategy-game map ground."
+        }
+      ],
+      "image_size": {
+        "width": 400,
+        "height": 400
+      },
+      "no_background": false,
+      "seed": 199701,
+      "outline": "lineless",
+      "detail": "highly detailed",
+      "view": "high top-down",
+      "description": "Subject: looking straight down at a bog of flattened dead reeds: only reeds and mud, nothing else, filling the whole picture edge to edge. Many long thin olive and tan reed blades lying matted in every direction over dark wet mud, small dark water gaps between them. Lit from the bottom left. Painterly 16-bit strategy-game map ground. Must not include: tiles, tile grid, bricks, paving, cobblestones, path, road, wall, object, character, animal, frog, bird, building, tree, bush, big rock, lake, lily pads, flowers, frame, border, horizon, sky, perspective, text, circles, stripes, polka dots, repeating motif."
+    },
+    "at": "2026-11-29T22:34:08.174Z",
+    "usageUsd": 0.009424205806520251,
+    "candidates": [
+      {
+        "file": "reeds-a-0.png",
+        "sha256": "d9d50dfec06013030ae408f8f08c6d4c5e711724b92cd4974f443a191abe31fb",
+        "width": 400,
+        "height": 400
+      }
+    ]
+  },
+  "sphagnum-a": {
+    "id": "sphagnum-a",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-d0033597-133d-42b8-b656-8ee26432d4d3",
+    "submittedAt": "2026-11-29T22:34:48.518Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "Subject: looking straight down at a sphagnum moss bog: only moss, nothing else, filling the whole picture edge to edge. Soft low cushions of moss in olive green, ochre and rusty red, small dark peaty pools between the cushions. Lit from the bottom left. Painterly 16-bit strategy-game map ground."
+        }
+      ],
+      "image_size": {
+        "width": 400,
+        "height": 400
+      },
+      "no_background": false,
+      "seed": 199801,
+      "outline": "lineless",
+      "detail": "highly detailed",
+      "view": "high top-down",
+      "description": "Subject: looking straight down at a sphagnum moss bog: only moss, nothing else, filling the whole picture edge to edge. Soft low cushions of moss in olive green, ochre and rusty red, small dark peaty pools between the cushions. Lit from the bottom left. Painterly 16-bit strategy-game map ground. Must not include: tiles, tile grid, bricks, paving, cobblestones, path, road, wall, object, character, animal, frog, bird, building, tree, bush, big rock, lake, lily pads, flowers, frame, border, horizon, sky, perspective, text, circles, stripes, polka dots, repeating motif."
+    },
+    "at": "2026-11-29T22:34:48.519Z",
+    "usageUsd": 0.009181801266140408,
+    "candidates": [
+      {
+        "file": "sphagnum-a-0.png",
+        "sha256": "897d222f5aa82e2985dc8a37a6aa40cf302ac6821bf075584f8870c72b19e422",
+        "width": 400,
+        "height": 400
+      }
+    ]
+  }
+}

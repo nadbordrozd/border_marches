@@ -73,7 +73,9 @@ where the ground shows.
 
 | swamp | `swamp.png` (400 x 400), `swamp-swatch.png` (80 x 80) | 5 cells | studio set `grounds-swamp` (bead bzc.126) |
 
-The swamp (bead bzc.126) is calm murky olive mud with a soft diagonal
+Since bead bzc.199 the swamp ground is a reed-mat bog (see
+[Wasteland and swamp](#wasteland-and-swamp-bead-bzc199)); the rest of this
+paragraph (its family, rank and motion) still holds. The swamp (bead bzc.126) was calm murky olive mud with a soft diagonal
 mossy drift, olive reed flecks and dark wet speckles (take `mire-a`; one
 recorded take, swappable by a later ground restyle). It ranks last
 (`GROUND_RANK`, after the frosting), so every older ground keeps its rank
@@ -249,12 +251,12 @@ ground is in `art/bake/grounds.json`:
 | steppe | `grounds-pixen` steppe-c, steppe-d (flatten 0.7) | `#ccb86f`, 7% |
 | jungle | `ground-lab-pixen/grass-p` and `grounds-pixen/swamp-a` (its moss clumps) | `#65a25a`, 10% |
 | badlands | since bead bzc.178: [cracked earth](#cracked-badlands-bead-bzc178) drawn over grain from `grounds-pixen/badlands-b` and `ground-lab-pixen/sand-p` (was the calm red earth of badlands-b alone) | `#b06e38`, grain 3% before the drawn layers |
-| wasteland | `grounds-pixen` wasteland-d (ash, charred twigs) and badlands-b (cracks), flatten 0.6 | `#79726b`, 8% |
+| wasteland | since bead bzc.199: a [burn scar](#wasteland-and-swamp-bead-bzc199), `grounds-ash/burnt-b` on a ramp (was `grounds-pixen` wasteland-d, ash with charred twigs, and badlands-b, flatten 0.6, `#79726b`, 8%) | `#625d57`, ramp |
 | snow | `grounds-pixen/sand-a` (its wind ripples read as drifted snow), flatten 0.6 | `#d5e2f5`, 3.5% |
 | volcanic | `grounds-pixen/badlands-b` and `ground-lab-pixen/dirt-s` (cracked rock); cracks overlay kept | `#42373f`, 7% |
 | sand | `grounds-pixen/sand-a`, `ground-lab-pixen/sand-p` | `#e4b962`, 5% |
 | frosting | since bead bzc.193: [chocolate](#chocolate-country-bead-bzc193), crumbs and sprinkles drawn over grain from `grounds-pixen/badlands-b` and `ground-lab-pixen/dirt-s` (was the icing take `grounds-frosting/icing-a`, repeated) | `#7d4b33`, 7% before the drawn layers |
-| swamp | `grounds-pixen/swamp-a` (wet mud ripples, moss clumps) | `#4f502d`, 10% |
+| swamp | since bead bzc.199: a [reed-mat bog](#wasteland-and-swamp-bead-bzc199), `grounds-mire/reeds-a` on a ramp (was `grounds-pixen/swamp-a`, wet mud ripples and moss clumps, `#4f502d`, 10%) | `#545236`, ramp |
 
 Pixen hit rate: 6 usable of 32 calls (US$0.35). The model frames its
 ground (a rim, a wall, a plate), and for snow, icing, ash and basalt it
@@ -567,3 +569,107 @@ user picked chocolate.
   peaks (`render/battle/assets.ts`), not the grass family's conifers.
 - **Label.** The interface calls the terrain "Chocolate"; the id stays
   `frosting`, and no map, seed or rule changed.
+
+## Wasteland and swamp (bead bzc.199)
+
+The user (round 13): "I don't like the wasteland ground. This should evoke
+the aftermath of a fire or some natural disaster. I'm also not sure about
+the swamp ground. Give me other options for both. Actually, iterate and pick
+the best one yourself. Later I'll review and might ask to go back."
+
+**Picked.**
+
+- **Wasteland: a burn scar** (`wasteland-d`). Blackened grass stubble on
+  charred grey earth, drifts of pale ash, a few singed straw tufts: a field
+  the morning after a wildfire. Mean `#625d57`, a step darker than the old
+  dusty ash; the black dead snags and burnt pines of the wasteland family
+  and its ember-cracked basalt peaks belong on it unchanged. It stays apart
+  from the volcanic (near-black warm umber cinders with lava) by its cool
+  ash grey and lighter mean, and from the badlands (orange cracked plates)
+  by hue.
+- **Swamp: a reed-mat bog** (`swamp-e`). Flattened olive and tan reed
+  blades matted every way over dark wet gaps. Mean `#545236`, olive-brown:
+  apart from the green grass and jungle, the grey wasteland and the
+  chocolate. Its cypress and willow woods, peat hummocks, puddle doodads and
+  bog bubbles fit it unchanged.
+
+**How.** Each is one PixelLab pixen take (`grounds-ash/burnt-b`, cropped
+round its campfire; `grounds-mire/reeds-a`) mapped to a `ramp` of seven
+flat colours by luma rank, as the volcanic is (no median pass: the stalks
+and blades are one pixel wide), after its slow light and dark patches are
+mostly flattened (`flatten` 0.8, radius 16), so the ramp holds only the
+fine detail and the ground does not turn to camouflage. The wasteland adds
+a few singed straw strokes (`sprinkles` with an `angle`). Luma deviation
+as baked: 27.5 levels for the wasteland, 22.4 for the swamp (the badlands
+26, the volcanic 21); about three quarters of that on the map at
+`GROUND_INTENSITY` 0.5. In battle the field is washed toward its mean
+(`BATTLE_CALM`, render/battle/assets.ts: wasteland 50%, swamp 45%), or the
+stubble and reeds hid the move range. The minimap colours (`TERRAIN_COLOURS`,
+ui/minimap.ts) and the scenery tone (`GROUND_MEAN`, scenery-paint.ts) follow
+the new means.
+
+**Candidates** (all baked and shot in the game, `art/bake/ground-candidates.json`,
+which keeps every recipe and its verdict):
+
+| Ground | Candidate | Verdict |
+| --- | --- | --- |
+| wasteland | `wasteland-bzc138` ash with twigs (the old ground) | replaced: flat light grey, reads as dust, not as a fire's aftermath |
+| wasteland | `wasteland-a` burn scar | right look, a step too dark: the basalt peaks and burnt woods sank into it |
+| wasteland | `wasteland-b` ash fall (the same take, pale) | reads as dust and frost from afar, busier than the burn scar |
+| wasteland | `wasteland-c` flood silt (`grounds-ash/silt-a`, flow marks and debris) | calm, good under objects, but reads as a dry riverbed |
+| wasteland | **`wasteland-d` burn scar, lifted** | **picked** |
+| swamp | `swamp-bzc138` murky olive mud (the old ground) | replaced: one flat olive with little to read |
+| swamp | `swamp-a` duckweed mire (`grounds-mire/duckweed-a`, `-b`) | green camouflage, merged with the dark swamp woods |
+| swamp | `swamp-b` reed-mat bog | a little louder than `swamp-e` under objects |
+| swamp | `swamp-c` reeds and duckweed mixed | the two takes show as patches of two grounds |
+| swamp | `swamp-d` peat with drawn pools (`pools` layer) | the pools read as stamped blobs beside the real lakes; the peat brown leans to the chocolate |
+| swamp | **`swamp-e` reed-mat bog, calmer** | **picked** |
+
+A first round of fully drawn grounds (code stubble, ash flecks, duckweed
+specks over the old takes) read as static and snow and was dropped before
+any game shots.
+
+**Takes.** 12 pixen calls (400 x 400, high top-down, lineless), US$0.12:
+set `grounds-ash` (burnt stubble, ash with charcoal, flood silt; 2 each) and
+`grounds-mire` (peat, duckweed 2 each; reeds, sphagnum). Accepted:
+`burnt-b`, `silt-a`, `duckweed-a`, `duckweed-b`, `reeds-a`. Pixen drew
+campfires and glowing corners into "after a fire" (crop them out, or list
+fire and smoke as negatives: it still drew them), a paving grid for "a
+thick layer of ash", and a scene with a wall for "sphagnum moss bog". The
+words that worked: "a meadow just burnt by a wildfire ... burnt grass
+stubble stalks, soft drifts of pale grey and white ash"; "a bog of
+flattened dead reeds ... matted in every direction over dark wet mud";
+"stagnant marsh covered with duckweed". No take is upscaled (aligned and
+offset 2 x 2 flat-block shares match).
+
+**To go back** to the old grounds (or to any candidate): copy that entry of
+`art/bake/ground-candidates.json` (`wasteland-bzc138`, `swamp-bzc138`, or
+another) over `grounds.wasteland` / `grounds.swamp` in `art/bake/grounds.json`,
+drop its `label` and `verdict`, set `output` and `swatch` back to
+`public/assets/terrain/grounds/<ground>.png` and `<ground>-swatch.png`, run
+`node tools/art/ground-bake.mjs bake <ground>`, and put back the colours
+that follow the mean: `TERRAIN_COLOURS` (old wasteland `[0x6f, 0x6a, 0x5e]`),
+`GROUND_MEAN` in scenery-paint.ts (old wasteland `[121, 114, 107]`, swamp
+`[79, 80, 45]`) and the `BATTLE_CALM` entry (the old grounds had none).
+
+**To review candidates in the game:**
+
+```sh
+node tools/art/ground-bake.mjs bake --recipe=art/bake/ground-candidates.json [<name>...]
+node tools/ground-review.mjs --candidates=.orchestration/ground-candidates \
+  --variants=GK,C-wasteland-a,C-swamp-e \
+  --scenes=folly-wasteland,folly-swamp,battle-wasteland,battle-swamp \
+  --out=.orchestration/review/<bead>
+```
+
+The bake writes each candidate's files to the git-ignored
+`.orchestration/ground-candidates/<name>/` under the game's file names; the
+review shoots each folder as a variant `C-<name>` (a `label.txt` in the
+folder names it) with those files served in place of the checked-in ones,
+and the `battle-<ground>` scenes shoot the sample battle on that ground.
+
+**New bake layers** (`tools/art/ground-layers.mjs`): `sprinkles` takes an
+`angle` range (stubble, twigs, reed blades); `flecks` (single grains in
+clumps) and `pools` (small sunken pools with a wet margin, a shore line, a
+sheen and floating weed) were tried for the drawn candidates and are kept
+for later grounds; no picked ground uses them.

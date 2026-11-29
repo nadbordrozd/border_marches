@@ -1,0 +1,32 @@
+{
+  "burnt-b#0": {
+    "verdict": "ACCEPTED",
+    "notes": "charred ground with blackened stubble stalks, pale ash patches and singed straw: the fire aftermath read; the fire in the lower left is cropped away",
+    "at": "2026-11-29T22:34:03.739Z"
+  },
+  "burnt-a#0": {
+    "verdict": "REJECTED",
+    "notes": "big black burnt shrubs and orange embers: single large features, and embers belong to the volcanic",
+    "at": "2026-11-29T22:34:03.786Z"
+  },
+  "ash-a#0": {
+    "verdict": "REJECTED",
+    "notes": "a paving grid with boulders in the corners",
+    "at": "2026-11-29T22:34:03.834Z"
+  },
+  "ash-b#0": {
+    "verdict": "REJECTED",
+    "notes": "a campfire, stumps and ember cracks: a scene, not a ground",
+    "at": "2026-11-29T22:34:03.881Z"
+  },
+  "silt-b#0": {
+    "verdict": "REJECTED",
+    "notes": "a framed basin with a glowing corner and boulders",
+    "at": "2026-11-29T22:34:03.928Z"
+  },
+  "silt-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "the right half's flowing silt marks (cropped; the left half is a hatched panel with a hard seam)",
+    "at": "2026-11-29T22:34:03.976Z"
+  }
+}

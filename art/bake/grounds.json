@@ -1,5 +1,5 @@
 {
-  "_doc": "Ground bake (bead bzc.138): tools/art/ground-bake.mjs derives every land ground's texture and swatch, and the border brush, from these accepted takes. mean: the ground's colour before bzc.138 (its old texture's mean; the steppe as calmed in game). spread: the luma standard deviation over the mean luma. flatten: how much of each take's slow light and dark patches is pulled to its mean (box radius px). Crops keep each take's open interior (pixen frames its ground). surfaces (bead bzc.160): battle surfaces without a swatch; the deck is the naval battle's planks, recoloured to the ship's warm wood (render/battle/naval.ts cuts it into boards and staggers them, so it needs no torus). Edit a value, run `bake`, review, commit the recipe and the files together. The volcanic (bead bzc.177) is mapped to a `ramp` of flat colours instead of `mean` and `spread`, its stones are lit by `relief`, and `glow` writes its lava overlay.",
+  "_doc": "Ground bake (bead bzc.138): tools/art/ground-bake.mjs derives every land ground's texture and swatch, and the border brush, from these accepted takes. mean: the ground's colour before bzc.138 (its old texture's mean; the steppe as calmed in game). spread: the luma standard deviation over the mean luma. flatten: how much of each take's slow light and dark patches is pulled to its mean (box radius px). Crops keep each take's open interior (pixen frames its ground). surfaces (bead bzc.160): battle surfaces without a swatch; the deck is the naval battle's planks, recoloured to the ship's warm wood (render/battle/naval.ts cuts it into boards and staggers them, so it needs no torus). Edit a value, run `bake`, review, commit the recipe and the files together. The volcanic (bead bzc.177) is mapped to a `ramp` of flat colours instead of `mean` and `spread`, its stones are lit by `relief`, and `glow` writes its lava overlay. The wasteland (a burn scar) and the swamp (a reed-mat bog) are ramps too since bead bzc.199; their `mean` is the baked texture's mean (the wasteland's layers are moved back to it), and the grounds they replaced are kept in art/bake/ground-candidates.json (`wasteland-bzc138`, `swamp-bzc138`) with the other candidates of that bead.",
   "grounds": {
     "grass": {
       "mean": "#8bb95e",
@@ -132,37 +132,29 @@
       "swatch": "public/assets/terrain/grounds/badlands-swatch.png"
     },
     "wasteland": {
-      "mean": "#79726b",
-      "spread": 0.08,
-      "flatten": {
-        "radius": 24,
-        "amount": 0.6
-      },
+      "mean": "#625d57",
+      "flatten": {"radius": 16, "amount": 0.8},
       "period": 960,
       "spacing": 96,
-      "salt": 13805,
+      "salt": 19904,
       "takes": [
-        {
-          "take": "grounds-pixen/wasteland-d#0",
-          "crop": [
-            30,
-            30,
-            340,
-            250
-          ]
-        },
-        {
-          "take": "grounds-pixen/badlands-b#0",
-          "crop": [
-            8,
-            8,
-            384,
-            384
-          ]
-        }
+        {"take": "grounds-ash/burnt-b#0", "crop": [0, 0, 400, 215]},
+        {"take": "grounds-ash/burnt-b#0", "crop": [215, 215, 185, 185]}
+      ],
+      "layers": [
+        {"type": "sprinkles", "count": 160, "length": [2, 4], "colours": ["#a08254", "#8a6c44"], "thick": 1, "angle": [60, 120], "shadow": 0.1, "clump": 140, "salt": 5}
       ],
       "output": "public/assets/terrain/grounds/wasteland.png",
-      "swatch": "public/assets/terrain/grounds/wasteland-swatch.png"
+      "swatch": "public/assets/terrain/grounds/wasteland-swatch.png",
+      "ramp": {"median": 0, "colours": [
+        ["#3c3835", 0.08],
+        ["#4c4844", 0.17],
+        ["#57524d", 0.25],
+        ["#625d57", 0.22],
+        ["#736e67", 0.14],
+        ["#8e8982", 0.09],
+        ["#aaa59d", 0.05]
+      ]}
     },
     "snow": {
       "mean": "#d5e2f5",
@@ -353,28 +345,25 @@
       "swatch": "public/assets/terrain/grounds/frosting-swatch.png"
     },
     "swamp": {
-      "mean": "#4f502d",
-      "spread": 0.1,
-      "flatten": {
-        "radius": 24,
-        "amount": 0.5
-      },
+      "mean": "#545236",
+      "flatten": {"radius": 16, "amount": 0.8},
       "period": 960,
       "spacing": 96,
-      "salt": 13810,
+      "salt": 19915,
       "takes": [
-        {
-          "take": "grounds-pixen/swamp-a#0",
-          "crop": [
-            40,
-            40,
-            320,
-            300
-          ]
-        }
+        {"take": "grounds-mire/reeds-a#0", "crop": [0, 0, 400, 400]}
       ],
       "output": "public/assets/terrain/grounds/swamp.png",
-      "swatch": "public/assets/terrain/grounds/swamp-swatch.png"
+      "swatch": "public/assets/terrain/grounds/swamp-swatch.png",
+      "ramp": {"median": 0, "colours": [
+        ["#2f2e23", 0.1],
+        ["#3d3c28", 0.16],
+        ["#4a4930", 0.24],
+        ["#585737", 0.22],
+        ["#686540", 0.15],
+        ["#7c774b", 0.09],
+        ["#928b5a", 0.04]
+      ]}
     }
   },
   "surfaces": {
