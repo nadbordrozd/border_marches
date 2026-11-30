@@ -310,5 +310,60 @@
         "height": 232
       }
     ]
+  },
+  "lost-world-backdrop-a": {
+    "id": "lost-world-backdrop-a",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "ebdef87d-6d40-473c-a0d2-b72833db351a",
+    "submittedAt": "2026-11-30T15:56:18.562Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-town-backdrop.txt",
+          "text": "Class: a full-frame opaque landscape backdrop for a strategy game's town screen, seen at the map's three-quarter angle looking down: the sky and the far horizon fill only the top quarter of the image, and the lower three quarters are open flat ground, empty in the middle where a town will be placed later. Chunky flat colours with one shadow tone, calm and quiet like a game map ground, scenery only at the left and right edges."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: a sunny prehistoric jungle clearing at midday, cheerful and storybook. Sky bright turquoise #6fd0d0 fading to warm orange #f6b26b at the horizon with two chunky white clouds; on the horizon a blue-grey flat-topped plateau cliff #6f7f8a on one side and a small cone volcano puffing a little white smoke on the other; the open ground is calm mossy jungle green #63a35b with #4f8a4a shadows and a big patch of trampled brown earth #8a6a45 in the middle printed with a few giant three-toed dinosaur footprints; at the far left and right edges giant ferns #3f7f3a and palm trees frame the scene, with a nest of cream speckled eggs and a few cream bones tucked at the edges."
+        }
+      ],
+      "style_image": {
+        "source": "file art/masters/chunky-towns/lost-world-fort-a-0.png sha256 f3c95e2a1e958f43051be17344be4c417b0b2f06c31777a1f3e1372206622732",
+        "usage": "copy the outline thickness, shading and pixel size only"
+      },
+      "image_size": {
+        "width": 256,
+        "height": 232
+      },
+      "no_background": false,
+      "seed": 215201,
+      "style_options": {
+        "color_palette": true,
+        "outline": true,
+        "detail": true,
+        "shading": true
+      },
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: a full-frame opaque landscape backdrop for a strategy game's town screen, seen at the map's three-quarter angle looking down: the sky and the far horizon fill only the top quarter of the image, and the lower three quarters are open flat ground, empty in the middle where a town will be placed later. Chunky flat colours with one shadow tone, calm and quiet like a game map ground, scenery only at the left and right edges. Subject: a sunny prehistoric jungle clearing at midday, cheerful and storybook. Sky bright turquoise #6fd0d0 fading to warm orange #f6b26b at the horizon with two chunky white clouds; on the horizon a blue-grey flat-topped plateau cliff #6f7f8a on one side and a small cone volcano puffing a little white smoke on the other; the open ground is calm mossy jungle green #63a35b with #4f8a4a shadows and a big patch of trampled brown earth #8a6a45 in the middle printed with a few giant three-toed dinosaur footprints; at the far left and right edges giant ferns #3f7f3a and palm trees frame the scene, with a nest of cream speckled eggs and a few cream bones tucked at the edges. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, town, castle, house, building in the middle, people, character, creature, flag, border, transparent background, lava, fire, red sky, black smoke, dinosaur, yellow roofs."
+    },
+    "at": "2026-11-30T15:57:09.845Z",
+    "usageUsd": 0.08,
+    "candidates": [
+      {
+        "file": "lost-world-backdrop-a-0.png",
+        "sha256": "e78196c64d4d018b7be3bb33846450093116778f2356fc5f0454f447cbf51b8a",
+        "width": 256,
+        "height": 232
+      }
+    ]
   }
 }

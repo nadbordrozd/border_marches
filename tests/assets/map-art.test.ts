@@ -76,6 +76,7 @@ describe("3x2 towns (xaj.14)", () => {
     ).toEqual([
       "candy/camp",
       "candy/fort",
+      "dinosaur/camp",
       "dinosaur/fort",
       "dwarves/camp",
       "dwarves/fort",

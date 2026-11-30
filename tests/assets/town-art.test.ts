@@ -44,7 +44,7 @@ describe("town building art coverage", () => {
         ]),
       );
     }
-    expect(BUILDING_ART_ASSETS).toHaveLength(125);
+    expect(BUILDING_ART_ASSETS).toHaveLength(150);
     for (const asset of [...BUILDING_ART_ASSETS, ...TOWN_BACKDROP_ASSETS]) {
       expect(existsSync(join(ROOT, "public", asset.path))).toBe(true);
       expect(assetByKey(asset.key)).toBe(asset);
@@ -87,6 +87,12 @@ describe("townArt", () => {
       "dwarves-forgehall-3x2",
       "dwarves-forgehall-3x2",
     ]);
+    expect([0, 1, 2, 3].map((f) => key("lost-world", f))).toEqual([
+      "dinosaur-camp-3x2",
+      "dinosaur-camp-3x2",
+      "dinosaur-town-3x2",
+      "dinosaur-town-3x2",
+    ]);
   });
 
   it("accepts faction names and falls back for one-stage and unknown factions", () => {
@@ -94,8 +100,11 @@ describe("townArt", () => {
     expect(key("restless", 0)).toBe("restless-graveyard-3x2");
     expect(key("horde", 2)).toBe("goblin-hold-3x2");
     expect(key("Deepforge", 3)).toBe("dwarves-forgehall-3x2");
-    expect(key("lost-world", 0)).toBe("dinosaur-town-3x2");
-    expect(key("lost-world", 3)).toBe("dinosaur-town-3x2");
+    expect(key("dinosaur", 1)).toBe("dinosaur-camp-3x2");
+    expect(key("Lost-World", 3)).toBe("dinosaur-town-3x2");
+    // Unknown and neutral towns keep the Lost World's fort stage at every
+    // level, never its camp (bead bzc.215).
+    expect(key("neutral", 0)).toBe("dinosaur-town-3x2");
     expect(key("neutral", 1)).toBe("dinosaur-town-3x2");
   });
 
@@ -146,11 +155,21 @@ describe("buildingArt", () => {
     expect(buildingArt("dwarves", "keystone-hall")?.building).toBe(
       "the-great-boiler",
     );
+    expect(buildingArt("lost-world", "fort-1")?.building).toBe("log-palisade");
+    expect(buildingArt("lost-world", "fort-3")?.building).toBe("thunder-rock");
+    expect(buildingArt("lost-world", "Tyrant's Lair")?.building).toBe(
+      "tyrants-lair",
+    );
+    expect(buildingArt("lost-world", "keystone-hall")?.building).toBe(
+      "the-hot-springs",
+    );
   });
 
   it("returns null without art instead of throwing", () => {
-    expect(buildingArt("lost-world", "cave")).toBeNull();
     expect(buildingArt("neutral", "tavern")).toBeNull();
+    // The MVP Lost World's retired fort ids have no sprite (bead bzc.215).
+    expect(buildingArt("lost-world", "palisade")).toBeNull();
+    expect(buildingArt("lost-world", "stockade")).toBeNull();
     expect(buildingArt("humans", "no-such-building")).toBeNull();
     // A building of another faction's tree is not borrowed.
     expect(buildingArt("humans", "ogre-pit")).toBeNull();
@@ -158,13 +177,15 @@ describe("buildingArt", () => {
 });
 
 describe("townBackdrop", () => {
-  it("has one per v0.2 faction and none for the Lost World", () => {
+  it("has one per faction with town-screen art and none for neutral towns", () => {
     expect(townBackdrop("humans")?.key).toBe("town-backdrop-humans");
     expect(townBackdrop("Restless")?.key).toBe("town-backdrop-undead");
     expect(townBackdrop("goblins")?.key).toBe("town-backdrop-goblins");
     expect(townBackdrop("candy")?.key).toBe("town-backdrop-candy");
     expect(townBackdrop("Deepforge")?.key).toBe("town-backdrop-dwarves");
-    expect(townBackdrop("lost-world")).toBeNull();
-    expect(townArtFaction("lost-world")).toBeUndefined();
+    expect(townBackdrop("lost-world")?.key).toBe("town-backdrop-lost-world");
+    expect(townArtFaction("dinosaur")).toBe("lost-world");
+    expect(townBackdrop("neutral")).toBeNull();
+    expect(townArtFaction("neutral")).toBeUndefined();
   });
 });

@@ -3193,5 +3193,645 @@
     "verdict": "REJECTED",
     "notes": "spare take: a darker or busier office than the accepted one",
     "at": "2026-11-28T20:16:31.109Z"
+  },
+  "lw-s1#0": {
+    "verdict": "ACCEPTED",
+    "notes": "village-hall: plump round brown-thatch hut, leopard-hide door, big bone over the door",
+    "at": "2026-11-30T15:59:30.633Z"
+  },
+  "lw-s1#1": {
+    "verdict": "REJECTED",
+    "notes": "village hall: good, but #0 has the cleaner silhouette",
+    "at": "2026-11-30T15:59:30.686Z"
+  },
+  "lw-s1#2": {
+    "verdict": "REJECTED",
+    "notes": "village hall: good, but #0 has the cleaner silhouette",
+    "at": "2026-11-30T15:59:30.740Z"
+  },
+  "lw-s1#3": {
+    "verdict": "REJECTED",
+    "notes": "village hall: horns on the roof read goblin",
+    "at": "2026-11-30T15:59:30.800Z"
+  },
+  "lw-s1#4": {
+    "verdict": "REJECTED",
+    "notes": "cave: a skull at the door reads undead",
+    "at": "2026-11-30T15:59:30.856Z"
+  },
+  "lw-s1#5": {
+    "verdict": "REJECTED",
+    "notes": "cave: thin spindly drying-rack poles",
+    "at": "2026-11-30T15:59:30.912Z"
+  },
+  "lw-s1#6": {
+    "verdict": "ACCEPTED",
+    "notes": "cave: mossy grey boulder, firelit cave mouth, orange painted handprints",
+    "at": "2026-11-30T15:59:30.972Z"
+  },
+  "lw-s1#7": {
+    "verdict": "REJECTED",
+    "notes": "cave: spiky rocks read hostile, stray specks under it",
+    "at": "2026-11-30T15:59:31.030Z"
+  },
+  "lw-s1#8": {
+    "verdict": "REJECTED",
+    "notes": "magic guild: one head on a horned-skull tower reads as a tower, not a totem",
+    "at": "2026-11-30T15:59:31.089Z"
+  },
+  "lw-s1#9": {
+    "verdict": "ACCEPTED",
+    "notes": "magic-guild: totem of stacked carved dinosaur heads with orange eyes, the clearest heads at native size",
+    "at": "2026-11-30T15:59:31.146Z"
+  },
+  "lw-s1#10": {
+    "verdict": "REJECTED",
+    "notes": "magic guild: good, but #9's heads read better at native size",
+    "at": "2026-11-30T15:59:31.204Z"
+  },
+  "lw-s1#11": {
+    "verdict": "REJECTED",
+    "notes": "magic guild: horned heads read as cattle skulls",
+    "at": "2026-11-30T15:59:31.264Z"
+  },
+  "lw-s1#12": {
+    "verdict": "REJECTED",
+    "notes": "tavern: grey stone chimney with smoke, off the stone-age look",
+    "at": "2026-11-30T15:59:31.323Z"
+  },
+  "lw-s1#13": {
+    "verdict": "ACCEPTED",
+    "notes": "tavern: log longhouse with bone ridge ends, gourd sign and a roasting spit over a fire",
+    "at": "2026-11-30T15:59:31.382Z"
+  },
+  "lw-s1#14": {
+    "verdict": "REJECTED",
+    "notes": "tavern: close to #13, which shows the gourd sign best",
+    "at": "2026-11-30T15:59:31.444Z"
+  },
+  "lw-s1#15": {
+    "verdict": "REJECTED",
+    "notes": "tavern: close to #13, which shows the gourd sign best",
+    "at": "2026-11-30T15:59:31.501Z"
+  },
+  "lw-halls-a#0": {
+    "verdict": "REJECTED",
+    "notes": "town hall: the ridge-beam head is small and reads as a stick",
+    "at": "2026-11-30T16:02:11.586Z"
+  },
+  "lw-halls-a#1": {
+    "verdict": "REJECTED",
+    "notes": "town hall: the ridge-beam head is small and reads as a stick",
+    "at": "2026-11-30T16:02:11.639Z"
+  },
+  "lw-halls-a#2": {
+    "verdict": "REJECTED",
+    "notes": "town hall: good, but #4's raptor head reads clearest",
+    "at": "2026-11-30T16:02:11.690Z"
+  },
+  "lw-halls-a#3": {
+    "verdict": "REJECTED",
+    "notes": "town hall: a row of bones on the roof, busy, no raptor head",
+    "at": "2026-11-30T16:02:11.744Z"
+  },
+  "lw-halls-a#4": {
+    "verdict": "REJECTED",
+    "notes": "superseded by lw-halls-r1#13: at 52 x 47 it stood smaller in its tile than the village hut, so the halls did not read as growing",
+    "at": "2026-11-30T16:14:29.526Z"
+  },
+  "lw-halls-a#5": {
+    "verdict": "REJECTED",
+    "notes": "town hall: no raptor head, reads as an upturned boat",
+    "at": "2026-11-30T16:02:11.850Z"
+  },
+  "lw-halls-a#6": {
+    "verdict": "REJECTED",
+    "notes": "town hall: bones piled on the roof, busy",
+    "at": "2026-11-30T16:02:11.904Z"
+  },
+  "lw-halls-a#7": {
+    "verdict": "REJECTED",
+    "notes": "town hall: bones piled on the roof, busy",
+    "at": "2026-11-30T16:02:11.960Z"
+  },
+  "lw-halls-a#8": {
+    "verdict": "REJECTED",
+    "notes": "city hall: good, but #12 reads grander beside the town hall",
+    "at": "2026-11-30T16:02:12.016Z"
+  },
+  "lw-halls-a#9": {
+    "verdict": "REJECTED",
+    "notes": "city hall: close to #8, a stray speck at the lower right",
+    "at": "2026-11-30T16:02:12.072Z"
+  },
+  "lw-halls-a#10": {
+    "verdict": "REJECTED",
+    "notes": "city hall: thin ladder and a cramped body",
+    "at": "2026-11-30T16:02:12.127Z"
+  },
+  "lw-halls-a#11": {
+    "verdict": "REJECTED",
+    "notes": "city hall: no tall thatch cone, reads as the town hall on stilts",
+    "at": "2026-11-30T16:02:12.182Z"
+  },
+  "lw-halls-a#12": {
+    "verdict": "ACCEPTED",
+    "notes": "city-hall: the longhouse on thick log stilts under a tall thatch cone crowned with orange feathers, bones over the door, ladders",
+    "at": "2026-11-30T16:02:12.237Z"
+  },
+  "lw-halls-a#13": {
+    "verdict": "REJECTED",
+    "notes": "city hall: orange streaks over the thatch read as fire",
+    "at": "2026-11-30T16:02:12.292Z"
+  },
+  "lw-halls-a#14": {
+    "verdict": "REJECTED",
+    "notes": "city hall: orange streaks over the thatch read as fire",
+    "at": "2026-11-30T16:02:12.347Z"
+  },
+  "lw-halls-a#15": {
+    "verdict": "REJECTED",
+    "notes": "city hall: orange streaks and crossed bones, busy",
+    "at": "2026-11-30T16:02:12.403Z"
+  },
+  "lw-forts-a#0": {
+    "verdict": "REJECTED",
+    "notes": "log palisade: close to #4, thinner bone arch",
+    "at": "2026-11-30T16:03:34.013Z"
+  },
+  "lw-forts-a#1": {
+    "verdict": "REJECTED",
+    "notes": "log palisade: stubby logs and a crossed-bone gate, not sharpened stakes",
+    "at": "2026-11-30T16:03:34.067Z"
+  },
+  "lw-forts-a#2": {
+    "verdict": "REJECTED",
+    "notes": "log palisade: bones stuck all round, no gate arch, busy",
+    "at": "2026-11-30T16:03:34.124Z"
+  },
+  "lw-forts-a#3": {
+    "verdict": "REJECTED",
+    "notes": "log palisade: thin plank fence with hanging stones, reads flimsy",
+    "at": "2026-11-30T16:03:34.179Z"
+  },
+  "lw-forts-a#4": {
+    "verdict": "ACCEPTED",
+    "notes": "log-palisade: chunky ring of sharpened log stakes with the curved bone-arch gate in front",
+    "at": "2026-11-30T16:03:34.235Z"
+  },
+  "lw-forts-a#5": {
+    "verdict": "REJECTED",
+    "notes": "boulder wall: good, but #7's boulders are bigger and calmer",
+    "at": "2026-11-30T16:03:34.291Z"
+  },
+  "lw-forts-a#6": {
+    "verdict": "REJECTED",
+    "notes": "boulder wall: jagged rocks, busy lashings",
+    "at": "2026-11-30T16:03:34.347Z"
+  },
+  "lw-forts-a#7": {
+    "verdict": "ACCEPTED",
+    "notes": "boulder-wall: thick ring of stacked round grey boulders with the lashed bone-arch gate",
+    "at": "2026-11-30T16:03:34.403Z"
+  },
+  "lw-forts-a#8": {
+    "verdict": "REJECTED",
+    "notes": "boulder wall: knotted bone gate reads as rope",
+    "at": "2026-11-30T16:03:34.457Z"
+  },
+  "lw-forts-a#9": {
+    "verdict": "REJECTED",
+    "notes": "boulder wall: a flat rock slab wall, no stacked boulders",
+    "at": "2026-11-30T16:03:34.513Z"
+  },
+  "lw-forts-a#10": {
+    "verdict": "REJECTED",
+    "notes": "thunder rock: a brick tower in a thin ring, no crag, small in the tile",
+    "at": "2026-11-30T16:03:34.568Z"
+  },
+  "lw-forts-a#11": {
+    "verdict": "REJECTED",
+    "notes": "thunder rock: thin, a flimsy ladder",
+    "at": "2026-11-30T16:03:34.623Z"
+  },
+  "lw-forts-a#12": {
+    "verdict": "REJECTED",
+    "notes": "thunder rock: good drum, but the standing stones and the loose ring are busy",
+    "at": "2026-11-30T16:03:34.680Z"
+  },
+  "lw-forts-a#13": {
+    "verdict": "REJECTED",
+    "notes": "thunder rock: thin tower, small drum",
+    "at": "2026-11-30T16:03:34.740Z"
+  },
+  "lw-forts-a#14": {
+    "verdict": "REJECTED",
+    "notes": "thunder rock: the drum is a plain lid",
+    "at": "2026-11-30T16:03:34.800Z"
+  },
+  "lw-forts-a#15": {
+    "verdict": "ACCEPTED",
+    "notes": "thunder-rock: fat round stone tower on a rocky crag with a big leopard-hide drum lashed in orange on its top",
+    "at": "2026-11-30T16:03:34.859Z"
+  },
+  "lw-dwell-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "spitter-nest: ring of tall reeds round a nest of cream eggs with blue speckles",
+    "at": "2026-11-30T16:06:38.876Z"
+  },
+  "lw-dwell-a#1": {
+    "verdict": "REJECTED",
+    "notes": "spitter nest: straggly reeds hide the eggs",
+    "at": "2026-11-30T16:06:38.973Z"
+  },
+  "lw-dwell-a#2": {
+    "verdict": "REJECTED",
+    "notes": "spitter nest: one egg on a straw heap, no reed ring",
+    "at": "2026-11-30T16:06:39.064Z"
+  },
+  "lw-dwell-a#3": {
+    "verdict": "REJECTED",
+    "notes": "spitter nest: a woven basket, no reed ring",
+    "at": "2026-11-30T16:06:39.164Z"
+  },
+  "lw-dwell-a#4": {
+    "verdict": "REJECTED",
+    "notes": "raptor pen: thin bamboo rails, small shelter",
+    "at": "2026-11-30T16:06:39.263Z"
+  },
+  "lw-dwell-a#5": {
+    "verdict": "REJECTED",
+    "notes": "raptor pen: thin rope fence round an empty yard",
+    "at": "2026-11-30T16:06:39.365Z"
+  },
+  "lw-dwell-a#6": {
+    "verdict": "ACCEPTED",
+    "notes": "raptor-pen: chunky bamboo pen with lashed log posts and a thatch shelter",
+    "at": "2026-11-30T16:06:39.460Z"
+  },
+  "lw-dwell-a#7": {
+    "verdict": "REJECTED",
+    "notes": "raptor pen: spindly stick fence",
+    "at": "2026-11-30T16:06:39.554Z"
+  },
+  "lw-dwell-a#8": {
+    "verdict": "ACCEPTED",
+    "notes": "spirit-lodge: tan hide cone tent painted with orange spirals, a cartoon skull with round eye holes on a pole",
+    "at": "2026-11-30T16:06:39.652Z"
+  },
+  "lw-dwell-a#9": {
+    "verdict": "REJECTED",
+    "notes": "spirit lodge: squat tent, a crooked skull pole",
+    "at": "2026-11-30T16:06:39.743Z"
+  },
+  "lw-dwell-a#10": {
+    "verdict": "REJECTED",
+    "notes": "spirit lodge: close to #8, a busier door flap and rag",
+    "at": "2026-11-30T16:06:39.843Z"
+  },
+  "lw-dwell-a#11": {
+    "verdict": "REJECTED",
+    "notes": "spirit lodge: dome tent with tusks reads as a creature",
+    "at": "2026-11-30T16:06:39.938Z"
+  },
+  "lw-dwell-a#12": {
+    "verdict": "ACCEPTED",
+    "notes": "horn-grounds: a mud wallow under a giant cream triceratops frill skull with three horns",
+    "at": "2026-11-30T16:06:40.032Z"
+  },
+  "lw-dwell-a#13": {
+    "verdict": "REJECTED",
+    "notes": "horn grounds: puddles scattered as separate blobs",
+    "at": "2026-11-30T16:06:40.135Z"
+  },
+  "lw-dwell-a#14": {
+    "verdict": "REJECTED",
+    "notes": "horn grounds: a cattle skull among spindly sticks",
+    "at": "2026-11-30T16:06:40.230Z"
+  },
+  "lw-dwell-a#15": {
+    "verdict": "REJECTED",
+    "notes": "horn grounds: a cattle skull and a thin fence",
+    "at": "2026-11-30T16:06:40.327Z"
+  },
+  "lw-dwell-b#0": {
+    "verdict": "REJECTED",
+    "notes": "tyrant's lair: good, but #1's ribs are chunkier",
+    "at": "2026-11-30T16:06:40.440Z"
+  },
+  "lw-dwell-b#1": {
+    "verdict": "ACCEPTED",
+    "notes": "tyrants-lair: a huge arch of cream rib bones over a nest of round grey boulders",
+    "at": "2026-11-30T16:06:40.533Z"
+  },
+  "lw-dwell-b#2": {
+    "verdict": "REJECTED",
+    "notes": "tyrant's lair: jagged ribs round a pit, reads as a trap",
+    "at": "2026-11-30T16:06:40.634Z"
+  },
+  "lw-dwell-b#3": {
+    "verdict": "REJECTED",
+    "notes": "tyrant's lair: ribs collapse into a heap",
+    "at": "2026-11-30T16:06:40.736Z"
+  },
+  "lw-dwell-b#4": {
+    "verdict": "REJECTED",
+    "notes": "bola pit: a stump with no bolas",
+    "at": "2026-11-30T16:06:40.826Z"
+  },
+  "lw-dwell-b#5": {
+    "verdict": "REJECTED",
+    "notes": "bola pit: loose pebbles round the heap",
+    "at": "2026-11-30T16:06:40.920Z"
+  },
+  "lw-dwell-b#6": {
+    "verdict": "ACCEPTED",
+    "notes": "bola-pit: a forked practice post wrapped in cords with stone bolas hanging, a heap of stone balls at its foot",
+    "at": "2026-11-30T16:06:41.011Z"
+  },
+  "lw-dwell-b#7": {
+    "verdict": "REJECTED",
+    "notes": "bola pit: the post lies fallen",
+    "at": "2026-11-30T16:06:41.101Z"
+  },
+  "lw-dwell-b#8": {
+    "verdict": "ACCEPTED",
+    "notes": "acid-pool: a round bubbling lime-green pool ringed with grey stones",
+    "at": "2026-11-30T16:06:41.198Z"
+  },
+  "lw-dwell-b#9": {
+    "verdict": "REJECTED",
+    "notes": "acid pool: a raised well with bones, reads as a well",
+    "at": "2026-11-30T16:06:41.286Z"
+  },
+  "lw-dwell-b#10": {
+    "verdict": "REJECTED",
+    "notes": "acid pool: jagged rim and sparkles read as a magic portal",
+    "at": "2026-11-30T16:06:41.386Z"
+  },
+  "lw-dwell-b#11": {
+    "verdict": "REJECTED",
+    "notes": "acid pool: dark boulders, scattered pebbles",
+    "at": "2026-11-30T16:06:41.487Z"
+  },
+  "lw-dwell-b#12": {
+    "verdict": "ACCEPTED",
+    "notes": "fern-thicket: a dense clump of giant ferns with a hidden path and a clawed log",
+    "at": "2026-11-30T16:06:41.588Z"
+  },
+  "lw-dwell-b#13": {
+    "verdict": "REJECTED",
+    "notes": "fern thicket: close to #12, a smaller clump",
+    "at": "2026-11-30T16:06:41.679Z"
+  },
+  "lw-dwell-b#14": {
+    "verdict": "REJECTED",
+    "notes": "fern thicket: orange marks on the log read as embers",
+    "at": "2026-11-30T16:06:41.794Z"
+  },
+  "lw-dwell-b#15": {
+    "verdict": "REJECTED",
+    "notes": "fern thicket: curled fronds read as a different plant",
+    "at": "2026-11-30T16:06:41.888Z"
+  },
+  "lw-civic-a#0": {
+    "verdict": "REJECTED",
+    "notes": "marketplace: thin poles, close to #2",
+    "at": "2026-11-30T16:10:18.109Z"
+  },
+  "lw-civic-a#1": {
+    "verdict": "REJECTED",
+    "notes": "marketplace: one giant leaf over a flat mat, little to read",
+    "at": "2026-11-30T16:10:18.206Z"
+  },
+  "lw-civic-a#2": {
+    "verdict": "ACCEPTED",
+    "notes": "marketplace: a trading mat under a leaf awning on lashed poles with shiny coloured rocks and pelts",
+    "at": "2026-11-30T16:10:18.303Z"
+  },
+  "lw-civic-a#3": {
+    "verdict": "ACCEPTED",
+    "notes": "resource-silo: a woven basket granary on log stilts under a thatch lid",
+    "at": "2026-11-30T16:10:18.401Z"
+  },
+  "lw-civic-a#4": {
+    "verdict": "REJECTED",
+    "notes": "resource silo: a door makes it a hut, too close to the village hall",
+    "at": "2026-11-30T16:10:18.499Z"
+  },
+  "lw-civic-a#5": {
+    "verdict": "REJECTED",
+    "notes": "resource silo: a basket sack with vines, no stilts",
+    "at": "2026-11-30T16:10:18.604Z"
+  },
+  "lw-civic-a#6": {
+    "verdict": "ACCEPTED",
+    "notes": "amber-pit: a dig in grey rock full of glowing honey-orange amber lumps",
+    "at": "2026-11-30T16:10:18.701Z"
+  },
+  "lw-civic-a#7": {
+    "verdict": "REJECTED",
+    "notes": "amber pit: crystals, not amber lumps",
+    "at": "2026-11-30T16:10:18.799Z"
+  },
+  "lw-civic-a#8": {
+    "verdict": "REJECTED",
+    "notes": "amber pit: one glowing blob in a crater reads as lava",
+    "at": "2026-11-30T16:10:18.895Z"
+  },
+  "lw-civic-a#9": {
+    "verdict": "REJECTED",
+    "notes": "stamping ground: few markers, close to #11",
+    "at": "2026-11-30T16:10:18.996Z"
+  },
+  "lw-civic-a#10": {
+    "verdict": "REJECTED",
+    "notes": "stamping ground: tall standing stones hide the footprints",
+    "at": "2026-11-30T16:10:19.096Z"
+  },
+  "lw-civic-a#11": {
+    "verdict": "ACCEPTED",
+    "notes": "stamping-ground: a ring of flattened earth with giant three-toed footprints and stone markers round it",
+    "at": "2026-11-30T16:10:19.196Z"
+  },
+  "lw-civic-a#12": {
+    "verdict": "ACCEPTED",
+    "notes": "the-hot-springs: a steaming rock pool with a little smiling blue dinosaur head bathing in it",
+    "at": "2026-11-30T16:10:19.297Z"
+  },
+  "lw-civic-a#13": {
+    "verdict": "REJECTED",
+    "notes": "hot springs: a long neck, no smile, reads as a sea monster",
+    "at": "2026-11-30T16:10:19.391Z"
+  },
+  "lw-civic-a#14": {
+    "verdict": "REJECTED",
+    "notes": "hot springs: the dinosaur head is lost in the steam",
+    "at": "2026-11-30T16:10:19.488Z"
+  },
+  "lw-civic-a#15": {
+    "verdict": "REJECTED",
+    "notes": "hot springs: the dinosaur fills the pool, a creature more than a building",
+    "at": "2026-11-30T16:10:19.583Z"
+  },
+  "harbour-lost-world-a#0": {
+    "verdict": "REJECTED",
+    "notes": "shipyard: close to #3, wood-chip specks",
+    "at": "2026-11-30T16:10:19.679Z"
+  },
+  "harbour-lost-world-a#1": {
+    "verdict": "REJECTED",
+    "notes": "shipyard: an open log frame, busy",
+    "at": "2026-11-30T16:10:19.773Z"
+  },
+  "harbour-lost-world-a#2": {
+    "verdict": "REJECTED",
+    "notes": "shipyard: a rib-bone arch repeats the Tyrant's Lair",
+    "at": "2026-11-30T16:10:19.871Z"
+  },
+  "harbour-lost-world-a#3": {
+    "verdict": "ACCEPTED",
+    "notes": "shipyard: the Dugout Yard, a dugout canoe on log rollers beside a thatched shed, a stone axe",
+    "at": "2026-11-30T16:10:19.968Z"
+  },
+  "harbour-lost-world-a#4": {
+    "verdict": "REJECTED",
+    "notes": "shipyard: a collapsed log roof, busy",
+    "at": "2026-11-30T16:10:20.075Z"
+  },
+  "harbour-lost-world-a#5": {
+    "verdict": "ACCEPTED",
+    "notes": "lighthouse: the Signal Fire, a bonfire on a cairn of stacked round stones",
+    "at": "2026-11-30T16:10:20.171Z"
+  },
+  "harbour-lost-world-a#6": {
+    "verdict": "REJECTED",
+    "notes": "lighthouse: a stone tower with tusks, too close to Thunder Rock",
+    "at": "2026-11-30T16:10:20.265Z"
+  },
+  "harbour-lost-world-a#7": {
+    "verdict": "REJECTED",
+    "notes": "lighthouse: a lean-to and a ladder, busy",
+    "at": "2026-11-30T16:10:20.364Z"
+  },
+  "harbour-lost-world-a#8": {
+    "verdict": "REJECTED",
+    "notes": "lighthouse: spiky cone reads hostile",
+    "at": "2026-11-30T16:10:20.467Z"
+  },
+  "harbour-lost-world-a#9": {
+    "verdict": "REJECTED",
+    "notes": "lighthouse: a lumpy boulder heap, the cairn does not read",
+    "at": "2026-11-30T16:10:20.571Z"
+  },
+  "harbour-lost-world-a#10": {
+    "verdict": "ACCEPTED",
+    "notes": "admiralty: the Canoe Council, a thatched hall with a carved war-canoe prow at its front and crossed paddles over the door",
+    "at": "2026-11-30T16:10:20.675Z"
+  },
+  "harbour-lost-world-a#11": {
+    "verdict": "REJECTED",
+    "notes": "admiralty: the canoe melts into the thatch",
+    "at": "2026-11-30T16:10:20.771Z"
+  },
+  "harbour-lost-world-a#12": {
+    "verdict": "REJECTED",
+    "notes": "admiralty: no canoe",
+    "at": "2026-11-30T16:10:20.872Z"
+  },
+  "harbour-lost-world-a#13": {
+    "verdict": "REJECTED",
+    "notes": "admiralty: bones on the roof, busy",
+    "at": "2026-11-30T16:10:20.967Z"
+  },
+  "harbour-lost-world-a#14": {
+    "verdict": "REJECTED",
+    "notes": "admiralty: two canoes under the hall read as a boathouse",
+    "at": "2026-11-30T16:10:21.065Z"
+  },
+  "harbour-lost-world-a#15": {
+    "verdict": "REJECTED",
+    "notes": "admiralty: an all-leopard hall, no canoe",
+    "at": "2026-11-30T16:10:21.166Z"
+  },
+  "lw-halls-r1#0": {
+    "verdict": "REJECTED",
+    "notes": "town hall: as small as lw-halls-a#4 (50 x 45)",
+    "at": "2026-11-30T16:14:28.179Z"
+  },
+  "lw-halls-r1#1": {
+    "verdict": "REJECTED",
+    "notes": "town hall: leaning log buttresses, busy",
+    "at": "2026-11-30T16:14:28.246Z"
+  },
+  "lw-halls-r1#2": {
+    "verdict": "REJECTED",
+    "notes": "town hall: two raptor heads and log legs read as a creature",
+    "at": "2026-11-30T16:14:28.313Z"
+  },
+  "lw-halls-r1#3": {
+    "verdict": "REJECTED",
+    "notes": "town hall: biggest take, but the ring of little bone posts round its foot is busy at native size",
+    "at": "2026-11-30T16:14:28.381Z"
+  },
+  "lw-halls-r1#4": {
+    "verdict": "REJECTED",
+    "notes": "town hall: still the round village hut, not grown",
+    "at": "2026-11-30T16:14:28.447Z"
+  },
+  "lw-halls-r1#5": {
+    "verdict": "REJECTED",
+    "notes": "town hall: still the round village hut, not grown",
+    "at": "2026-11-30T16:14:28.514Z"
+  },
+  "lw-halls-r1#6": {
+    "verdict": "REJECTED",
+    "notes": "town hall: the round hut with tusks, not a longhouse",
+    "at": "2026-11-30T16:14:28.585Z"
+  },
+  "lw-halls-r1#7": {
+    "verdict": "REJECTED",
+    "notes": "town hall: the round hut with tusks, not a longhouse",
+    "at": "2026-11-30T16:14:28.665Z"
+  },
+  "lw-halls-r1#8": {
+    "verdict": "REJECTED",
+    "notes": "town hall: a round hut with a skull painting, reads undead",
+    "at": "2026-11-30T16:14:28.741Z"
+  },
+  "lw-halls-r1#9": {
+    "verdict": "REJECTED",
+    "notes": "town hall: rib bones and orange cords over the roof, busy",
+    "at": "2026-11-30T16:14:28.817Z"
+  },
+  "lw-halls-r1#10": {
+    "verdict": "REJECTED",
+    "notes": "town hall: skull paintings and orange doors, busy",
+    "at": "2026-11-30T16:14:28.895Z"
+  },
+  "lw-halls-r1#11": {
+    "verdict": "REJECTED",
+    "notes": "town hall: rib bones and orange cords over the roof, busy",
+    "at": "2026-11-30T16:14:28.971Z"
+  },
+  "lw-halls-r1#12": {
+    "verdict": "REJECTED",
+    "notes": "town hall: a bone frame instead of the raptor ridge beam",
+    "at": "2026-11-30T16:14:29.049Z"
+  },
+  "lw-halls-r1#13": {
+    "verdict": "ACCEPTED",
+    "notes": "town-hall: the village hut grown into a big oval thatched longhouse (54 x 51) with a carved raptor head on its ridge beam, leopard-hide door and a bone over it",
+    "at": "2026-11-30T16:14:29.130Z"
+  },
+  "lw-halls-r1#14": {
+    "verdict": "REJECTED",
+    "notes": "town hall: a skull on the roof, reads undead",
+    "at": "2026-11-30T16:14:29.204Z"
+  },
+  "lw-halls-r1#15": {
+    "verdict": "REJECTED",
+    "notes": "town hall: horned skulls and bone frame, busy",
+    "at": "2026-11-30T16:14:29.279Z"
   }
 }

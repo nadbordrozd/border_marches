@@ -324,6 +324,14 @@
       "seed": 133102,
       "subject": "Subject: a big wide steampunk dwarf town, full width: at the back centre a tall stepped dwarf boiler-hall of warm grey stone #9a8f80 with #6b6258 shadows, a giant brass gear-and-clock face #d9a634 on its front, two fat copper smokestacks #c7683a, verdigris teal roofs #3aa38f with #226b5d shadows; packed round it on both sides many stone workshops with verdigris roofs, round copper domes, a riveted water tower; across the front a thick riveted dark iron wall #4a4f57, in the exact middle a round brass vault-door gate in a cog frame between two squat cannon towers.",
       "negative": "yellow roofs, gold roofs, black smoke, lava"
+    },
+    {
+      "id": "lost-world-camp-a",
+      "concept": "LOST WORLD CAVE CAMP (fort 0-1)",
+      "bead": "border_marches-bzc.215",
+      "seed": 215101,
+      "subject": "Subject: a cosy little stone-age caveman camp, two thirds of the image wide, low: at the back centre a big rounded grey boulder #8b8378 with #5d574f shadows, a cave mouth in its middle glowing with orange firelight #fe7500; packed round it three plump cone tents of leopard-print hide, light tan #d9a55b with bold dark brown rosettes #5a3a1e, a stone-ringed fire pit and a nest of cream speckled eggs; across the front a low ring of sharpened brown log stakes #9b6529 and, in the exact middle, a big gate arch of two curved cream bones #f1e3c0 lashed together at the top.",
+      "negative": "thatch, dome huts, skull, jaws, dinosaur, caveman, yellow roofs"
     }
   ],
   "outputs": [
@@ -656,6 +664,33 @@
           "op": "pad",
           "width": 240,
           "height": 147,
+          "anchor": "top"
+        },
+        {
+          "op": "pad",
+          "width": 240,
+          "height": 184,
+          "anchor": "bottom"
+        }
+      ]
+    },
+    {
+      "path": "public/assets/towns/dinosaur-camp-3x2.png",
+      "from": "lost-world-camp-a#0",
+      "width": 240,
+      "height": 184,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 0,
+          "y": 24,
+          "width": 232,
+          "height": 131
+        },
+        {
+          "op": "pad",
+          "width": 240,
+          "height": 135,
           "anchor": "top"
         },
         {

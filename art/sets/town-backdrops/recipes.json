@@ -84,6 +84,18 @@
       },
       "subject": "Change only the ground: the white and pink snowy floor becomes milk chocolate cake soil #7d4b33 with a darker shade and scattered rainbow sprinkles; the pink path becomes a pale biscuit track #dcb074. Keep the sky, hills, castle, candy canes, lollipops, gingerbread houses, composition and pixel style.",
       "negative": "text, characters"
+    },
+    {
+      "id": "lost-world-backdrop-a",
+      "concept": "LOST WORLD BACKDROP (sunny jungle clearing)",
+      "bead": "border_marches-bzc.215",
+      "seed": 215201,
+      "styleImage": {
+        "file": "art/masters/chunky-towns/lost-world-fort-a-0.png",
+        "usage": "copy the outline thickness, shading and pixel size only"
+      },
+      "subject": "Subject: a sunny prehistoric jungle clearing at midday, cheerful and storybook. Sky bright turquoise #6fd0d0 fading to warm orange #f6b26b at the horizon with two chunky white clouds; on the horizon a blue-grey flat-topped plateau cliff #6f7f8a on one side and a small cone volcano puffing a little white smoke on the other; the open ground is calm mossy jungle green #63a35b with #4f8a4a shadows and a big patch of trampled brown earth #8a6a45 in the middle printed with a few giant three-toed dinosaur footprints; at the far left and right edges giant ferns #3f7f3a and palm trees frame the scene, with a nest of cream speckled eggs and a few cream bones tucked at the edges.",
+      "negative": "lava, fire, red sky, black smoke, dinosaur, yellow roofs"
     }
   ],
   "outputs": [
@@ -150,6 +162,21 @@
     {
       "path": "public/assets/towns/backdrops/dwarves.png",
       "from": "dwarves-backdrop-a#0",
+      "width": 256,
+      "height": 224,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 0,
+          "y": 4,
+          "width": 256,
+          "height": 224
+        }
+      ]
+    },
+    {
+      "path": "public/assets/towns/backdrops/lost-world.png",
+      "from": "lost-world-backdrop-a#0",
       "width": 256,
       "height": 224,
       "steps": [

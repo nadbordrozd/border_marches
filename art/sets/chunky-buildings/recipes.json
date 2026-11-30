@@ -38,6 +38,16 @@
     "dwarves": {
       "file": "art/masters/chunky-towns/dwarves-fort-s1-0.png",
       "usage": "copy the palette, the thick black outline, the pixel size and the chunky rounded toy-like shapes of its stone workshops, copper domes and boiler-hall; not the layout: draw only one building"
+    },
+    "lostWorld": {
+      "file": "art/masters/chunky-towns/lost-world-fort-a-0.png",
+      "usage": "copy the thick black outline, the pixel size, the flat shading with one shadow tone and the chunky rounded toy-like shapes of its huts; not the colours and not the layout: draw only one building"
+    },
+    "lwOpts": {
+      "color_palette": false,
+      "outline": true,
+      "detail": true,
+      "shading": true
     }
   },
   "defaults": {
@@ -441,6 +451,102 @@
       "subject": "Subject: a cute steampunk dwarf building, Ironclad Board, the navy office: a squat wide hall plated in riveted dark iron like an armoured ship, a flat verdigris roof with a round iron gun turret and a brass periscope on top, a huge brass ship's wheel on its front over the door and a big anchor leaning beside it. No boat, no hull. Colours: dark iron #4a4f57 with #2e3238 shadows, warm grey stone #9a8f80, verdigris teal #3aa38f with #226b5d shadows, brass #d9a634, copper #c7683a.",
       "negative": "yellow roofs, gold roofs, black smoke, lava, boat, water, slab",
       "bead": "border_marches-bzc.159"
+    },
+    {
+      "id": "lw-s1",
+      "concept": "LOST WORLD sample: village hall, cave, magic guild, tavern",
+      "bead": "border_marches-bzc.215",
+      "seed": 215301,
+      "styleImage": "@lostWorld",
+      "styleOptions": "@lwOpts",
+      "subject": "Subject: each image a different one of these 4 cute stone-age caveman buildings, four takes of each in this order: Village Hall (a plump round hut with a fat brown thatch roof, a leopard-print hide door flap and a big cream bone over the door); Cave (a cave mouth in a big mossy grey boulder with an orange fire glow inside and orange painted handprints); Magic Guild (a tall totem pole of stacked carved dinosaur heads with painted orange eyes); Tavern (a log longhouse with a brown thatch roof, a roasting spit over a fire out front and a hanging gourd sign). Colours: brown thatch #b4824a, leopard hide tan #d9a55b with dark brown spots #5a3a1e, stone grey #8b8378, bone cream #f1e3c0, orange #fe7500, logs #9b6529, moss #3f7f3a.",
+      "negative": "yellow roofs, golden thatch, slab, people"
+    },
+    {
+      "id": "lw-halls-a",
+      "concept": "LOST WORLD: Town Hall, City Hall",
+      "bead": "border_marches-bzc.215",
+      "seed": 215311,
+      "styleImage": "@lostWorld",
+      "styleOptions": "@lwOpts",
+      "subject": "Subject: each image a different one of these two cute stone-age caveman buildings, eight takes of each in this order: Town Hall (the same round hut grown into a long oval longhouse with a fat brown thatch roof, a leopard-print hide door and a carved wooden raptor head on the end of its ridge beam); City Hall (the same longhouse grown grand, raised on thick log stilts under a tall pointed thatch cone topped with orange feathers, bones over the door). Colours: brown thatch #b4824a with #7a5530 shadows, leopard hide tan #d9a55b with dark brown spots #5a3a1e, bone cream #f1e3c0, orange #fe7500, logs #9b6529.",
+      "negative": "yellow roofs, golden thatch, slab, people, log cabin",
+      "references": [
+        {
+          "take": "lw-s1#0",
+          "usage": "the same round thatched village hut: keep its brown thatch, leopard-hide door, bone, colours and outline, and draw it grown as described"
+        }
+      ]
+    },
+    {
+      "id": "lw-forts-a",
+      "concept": "LOST WORLD: Log Palisade, Boulder Wall, Thunder Rock",
+      "bead": "border_marches-bzc.215",
+      "seed": 215312,
+      "styleImage": "@lostWorld",
+      "styleOptions": "@lwOpts",
+      "subject": "Subject: each image a different one of these three cute stone-age caveman buildings, five takes of each in this order: Log Palisade (a chunky round ring of sharpened brown log stakes with a gate arch of two curved cream bones in its front); Boulder Wall (a thick curved wall of big stacked round grey boulders with the bone-arch gate in its middle); Thunder Rock (a fat round stone tower on a rocky crag inside a short boulder wall, a big leopard-hide drum on its top). Colours: logs #9b6529 with #6b4220 shadows, stone grey #8b8378 with #5d574f shadows, bone cream #f1e3c0 with #c9b48a shadows, leopard hide tan #d9a55b with dark brown spots #5a3a1e, orange #fe7500.",
+      "negative": "yellow roofs, golden thatch, slab, people, skull"
+    },
+    {
+      "id": "lw-dwell-a",
+      "concept": "LOST WORLD: Spitter Nest, Raptor Pen, Spirit Lodge, Horn Grounds",
+      "bead": "border_marches-bzc.215",
+      "seed": 215313,
+      "styleImage": "@lostWorld",
+      "styleOptions": "@lwOpts",
+      "subject": "Subject: each image a different one of these 4 cute stone-age caveman buildings, four takes of each in this order: Spitter Nest (a round ring of tall reeds round a big nest of cream eggs with blue speckles); Raptor Pen (a square bamboo pen with claw-scratched posts and a little thatch shelter); Spirit Lodge (a cone tent of tan hide painted with orange spirals, a smiling cartoon skull on a pole beside it); Horn Grounds (a muddy wallow pool beside a giant cream triceratops frill skull with three horns). Colours: thatch #b4824a, hide tan #d9a55b, bone cream #f1e3c0, orange #fe7500, blue #2f5595, bamboo and reeds #a89a4a, mud #6b4a2e, stone grey #8b8378.",
+      "negative": "yellow roofs, golden thatch, slab, people, dinosaur, blood"
+    },
+    {
+      "id": "lw-dwell-b",
+      "concept": "LOST WORLD: Tyrant's Lair, Bola Pit, Acid Pool, Fern Thicket",
+      "bead": "border_marches-bzc.215",
+      "seed": 215314,
+      "styleImage": "@lostWorld",
+      "styleOptions": "@lwOpts",
+      "subject": "Subject: each image a different one of these 4 cute stone-age caveman buildings, four takes of each in this order: Tyrant's Lair (a huge arch of giant curved cream rib bones over a nest of grey boulders); Bola Pit (a thick wooden practice post wrapped in bola cords with a heap of round stone balls at its foot); Acid Pool (a small round bubbling lime-green pool ringed with grey stones); Fern Thicket (a dense round clump of giant ferns with a hidden path into it and claw marks on a log). Colours: bone cream #f1e3c0 with #c9b48a shadows, stone grey #8b8378 with #5d574f shadows, logs #9b6529, cord tan #d9a55b, acid lime green #9be03a, fern green #3f7f3a, orange #fe7500.",
+      "negative": "yellow roofs, golden thatch, slab, people, dinosaur, skull, blood"
+    },
+    {
+      "id": "lw-civic-a",
+      "concept": "LOST WORLD: Marketplace, Resource Silo, Amber Pit, Stamping Ground, The Hot Springs",
+      "bead": "border_marches-bzc.215",
+      "seed": 215315,
+      "styleImage": "@lostWorld",
+      "styleOptions": "@lwOpts",
+      "subject": "Subject: each image a different one of these 5 cute stone-age caveman buildings, three takes of each in this order: Marketplace (a trading mat under a big leaf awning on poles with eggs, pelts and shiny rocks); Resource Silo (a woven basket granary on log stilts with a thatch lid); Amber Pit (a dig in a grey rock with glowing honey-orange amber lumps); Stamping Ground (a ring of flattened brown earth with three giant three-toed footprints, stone markers round it); The Hot Springs (a steaming rock pool with a little smiling blue dinosaur head bathing in it). Colours: thatch #b4824a, leaf green #3f7f3a, hide tan #d9a55b, stone grey #8b8378, amber #ffa030, earth #8a6a45, water #6fd0d0, blue #2f5595, orange #fe7500.",
+      "negative": "yellow roofs, golden thatch, slab, people, skull"
+    },
+    {
+      "id": "harbour-lost-world-a",
+      "concept": "LOST WORLD harbour: Dugout Yard, Signal Fire, Canoe Council",
+      "bead": "border_marches-bzc.215",
+      "seed": 215316,
+      "styleImage": "@lostWorld",
+      "styleOptions": "@lwOpts",
+      "subject": "Subject: each image a different one of these three cute stone-age caveman buildings, five takes of each in this order: Shipyard (a fat dugout log canoe resting on log rollers beside a stone axe and a pile of wood chips); Lighthouse (a tall cairn of stacked round grey stones with a roaring orange bonfire on its top); Admiralty (a long hall with a brown thatch roof whose front is the carved prow of a war canoe, two crossed paddles over the door). Colours: logs and wood #9b6529 with #6b4220 shadows, brown thatch #b4824a, stone grey #8b8378 with #5d574f shadows, bone cream #f1e3c0, leopard hide tan #d9a55b with dark brown spots #5a3a1e, fire orange #fe7500.",
+      "negative": "yellow roofs, golden thatch, slab, people, water, sea, waves"
+    },
+    {
+      "id": "lw-halls-r1",
+      "concept": "LOST WORLD re-roll: Town Hall, bigger than the village hut",
+      "bead": "border_marches-bzc.215",
+      "seed": 215317,
+      "styleImage": "@lostWorld",
+      "styleOptions": "@lwOpts",
+      "subject": "Subject: a cute stone-age caveman building, Town Hall, sixteen takes: the same round village hut grown big, a tall wide oval longhouse filling the whole image from edge to edge and from top to bottom, taller and wider than the hut, under a fat tall brown thatch roof, a leopard-print hide door with a big cream bone over it and a carved wooden raptor head on the end of its ridge beam. Colours: brown thatch #b4824a with #7a5530 shadows, leopard hide tan #d9a55b with dark brown spots #5a3a1e, bone cream #f1e3c0, orange #fe7500, logs #9b6529.",
+      "negative": "yellow roofs, golden thatch, slab, people, log cabin, stilts",
+      "references": [
+        {
+          "take": "lw-s1#0",
+          "usage": "the same round thatched village hut: keep its brown thatch, leopard-hide door, bone, colours and outline, and draw it grown bigger as described"
+        },
+        {
+          "take": "lw-halls-a#4",
+          "usage": "the longhouse shape and the raptor head on the ridge beam, drawn much bigger to fill the image"
+        }
+      ]
     }
   ],
   "outputs": [
@@ -3919,6 +4025,731 @@
           "op": "pad",
           "width": 56,
           "height": 62,
+          "anchor": "top"
+        },
+        {
+          "op": "pad",
+          "width": 64,
+          "height": 64,
+          "anchor": "bottom"
+        }
+      ]
+    },
+    {
+      "path": "public/assets/towns/buildings/lost-world/village-hall.png",
+      "from": "lw-s1#0",
+      "width": 64,
+      "height": 64,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 3,
+          "y": 1,
+          "width": 58,
+          "height": 62
+        },
+        {
+          "op": "pad",
+          "width": 58,
+          "height": 64,
+          "anchor": "top"
+        },
+        {
+          "op": "pad",
+          "width": 64,
+          "height": 64,
+          "anchor": "bottom"
+        }
+      ]
+    },
+    {
+      "path": "public/assets/towns/buildings/lost-world/town-hall.png",
+      "from": "lw-halls-r1#13",
+      "width": 64,
+      "height": 64,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 5,
+          "y": 7,
+          "width": 54,
+          "height": 51
+        },
+        {
+          "op": "pad",
+          "width": 54,
+          "height": 53,
+          "anchor": "top"
+        },
+        {
+          "op": "pad",
+          "width": 64,
+          "height": 64,
+          "anchor": "bottom"
+        }
+      ]
+    },
+    {
+      "path": "public/assets/towns/buildings/lost-world/city-hall.png",
+      "from": "lw-halls-a#12",
+      "width": 64,
+      "height": 64,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 4,
+          "y": 0,
+          "width": 56,
+          "height": 63
+        },
+        {
+          "op": "pad",
+          "width": 56,
+          "height": 64,
+          "anchor": "top"
+        },
+        {
+          "op": "pad",
+          "width": 64,
+          "height": 64,
+          "anchor": "bottom"
+        }
+      ]
+    },
+    {
+      "path": "public/assets/towns/buildings/lost-world/log-palisade.png",
+      "from": "lw-forts-a#4",
+      "width": 64,
+      "height": 64,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 2,
+          "y": 2,
+          "width": 60,
+          "height": 60
+        },
+        {
+          "op": "pad",
+          "width": 60,
+          "height": 62,
+          "anchor": "top"
+        },
+        {
+          "op": "pad",
+          "width": 64,
+          "height": 64,
+          "anchor": "bottom"
+        }
+      ]
+    },
+    {
+      "path": "public/assets/towns/buildings/lost-world/boulder-wall.png",
+      "from": "lw-forts-a#7",
+      "width": 64,
+      "height": 64,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 1,
+          "y": 5,
+          "width": 62,
+          "height": 53
+        },
+        {
+          "op": "pad",
+          "width": 62,
+          "height": 55,
+          "anchor": "top"
+        },
+        {
+          "op": "pad",
+          "width": 64,
+          "height": 64,
+          "anchor": "bottom"
+        }
+      ]
+    },
+    {
+      "path": "public/assets/towns/buildings/lost-world/thunder-rock.png",
+      "from": "lw-forts-a#15",
+      "width": 64,
+      "height": 64,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 1,
+          "y": 1,
+          "width": 62,
+          "height": 62
+        },
+        {
+          "op": "pad",
+          "width": 62,
+          "height": 64,
+          "anchor": "top"
+        },
+        {
+          "op": "pad",
+          "width": 64,
+          "height": 64,
+          "anchor": "bottom"
+        }
+      ]
+    },
+    {
+      "path": "public/assets/towns/buildings/lost-world/marketplace.png",
+      "from": "lw-civic-a#2",
+      "width": 64,
+      "height": 64,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 1,
+          "y": 1,
+          "width": 62,
+          "height": 62
+        },
+        {
+          "op": "pad",
+          "width": 62,
+          "height": 64,
+          "anchor": "top"
+        },
+        {
+          "op": "pad",
+          "width": 64,
+          "height": 64,
+          "anchor": "bottom"
+        }
+      ]
+    },
+    {
+      "path": "public/assets/towns/buildings/lost-world/resource-silo.png",
+      "from": "lw-civic-a#3",
+      "width": 64,
+      "height": 64,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 13,
+          "y": 1,
+          "width": 38,
+          "height": 62
+        },
+        {
+          "op": "pad",
+          "width": 38,
+          "height": 64,
+          "anchor": "top"
+        },
+        {
+          "op": "pad",
+          "width": 64,
+          "height": 64,
+          "anchor": "bottom"
+        }
+      ]
+    },
+    {
+      "path": "public/assets/towns/buildings/lost-world/magic-guild.png",
+      "from": "lw-s1#9",
+      "width": 64,
+      "height": 64,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 17,
+          "y": 1,
+          "width": 34,
+          "height": 62
+        },
+        {
+          "op": "pad",
+          "width": 34,
+          "height": 64,
+          "anchor": "top"
+        },
+        {
+          "op": "pad",
+          "width": 64,
+          "height": 64,
+          "anchor": "bottom"
+        }
+      ]
+    },
+    {
+      "path": "public/assets/towns/buildings/lost-world/tavern.png",
+      "from": "lw-s1#13",
+      "width": 64,
+      "height": 64,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 1,
+          "y": 1,
+          "width": 63,
+          "height": 62
+        },
+        {
+          "op": "pad",
+          "width": 63,
+          "height": 64,
+          "anchor": "top"
+        },
+        {
+          "op": "pad",
+          "width": 64,
+          "height": 64,
+          "anchor": "bottom"
+        }
+      ]
+    },
+    {
+      "path": "public/assets/towns/buildings/lost-world/cave.png",
+      "from": "lw-s1#6",
+      "width": 64,
+      "height": 64,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 1,
+          "y": 3,
+          "width": 62,
+          "height": 59
+        },
+        {
+          "op": "pad",
+          "width": 62,
+          "height": 61,
+          "anchor": "top"
+        },
+        {
+          "op": "pad",
+          "width": 64,
+          "height": 64,
+          "anchor": "bottom"
+        }
+      ]
+    },
+    {
+      "path": "public/assets/towns/buildings/lost-world/spitter-nest.png",
+      "from": "lw-dwell-a#0",
+      "width": 64,
+      "height": 64,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 1,
+          "y": 1,
+          "width": 62,
+          "height": 62
+        },
+        {
+          "op": "pad",
+          "width": 62,
+          "height": 64,
+          "anchor": "top"
+        },
+        {
+          "op": "pad",
+          "width": 64,
+          "height": 64,
+          "anchor": "bottom"
+        }
+      ]
+    },
+    {
+      "path": "public/assets/towns/buildings/lost-world/raptor-pen.png",
+      "from": "lw-dwell-a#6",
+      "width": 64,
+      "height": 64,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 1,
+          "y": 1,
+          "width": 62,
+          "height": 63
+        },
+        {
+          "op": "pad",
+          "width": 62,
+          "height": 64,
+          "anchor": "top"
+        },
+        {
+          "op": "pad",
+          "width": 64,
+          "height": 64,
+          "anchor": "bottom"
+        }
+      ]
+    },
+    {
+      "path": "public/assets/towns/buildings/lost-world/spirit-lodge.png",
+      "from": "lw-dwell-a#8",
+      "width": 64,
+      "height": 64,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 2,
+          "y": 1,
+          "width": 61,
+          "height": 63
+        },
+        {
+          "op": "pad",
+          "width": 61,
+          "height": 64,
+          "anchor": "top"
+        },
+        {
+          "op": "pad",
+          "width": 64,
+          "height": 64,
+          "anchor": "bottom"
+        }
+      ]
+    },
+    {
+      "path": "public/assets/towns/buildings/lost-world/horn-grounds.png",
+      "from": "lw-dwell-a#12",
+      "width": 64,
+      "height": 64,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 1,
+          "y": 10,
+          "width": 62,
+          "height": 52
+        },
+        {
+          "op": "pad",
+          "width": 62,
+          "height": 54,
+          "anchor": "top"
+        },
+        {
+          "op": "pad",
+          "width": 64,
+          "height": 64,
+          "anchor": "bottom"
+        }
+      ]
+    },
+    {
+      "path": "public/assets/towns/buildings/lost-world/tyrants-lair.png",
+      "from": "lw-dwell-b#1",
+      "width": 64,
+      "height": 64,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 1,
+          "y": 2,
+          "width": 62,
+          "height": 60
+        },
+        {
+          "op": "pad",
+          "width": 62,
+          "height": 62,
+          "anchor": "top"
+        },
+        {
+          "op": "pad",
+          "width": 64,
+          "height": 64,
+          "anchor": "bottom"
+        }
+      ]
+    },
+    {
+      "path": "public/assets/towns/buildings/lost-world/bola-pit.png",
+      "from": "lw-dwell-b#6",
+      "width": 64,
+      "height": 64,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 4,
+          "y": 1,
+          "width": 51,
+          "height": 62
+        },
+        {
+          "op": "pad",
+          "width": 51,
+          "height": 64,
+          "anchor": "top"
+        },
+        {
+          "op": "pad",
+          "width": 64,
+          "height": 64,
+          "anchor": "bottom"
+        }
+      ]
+    },
+    {
+      "path": "public/assets/towns/buildings/lost-world/acid-pool.png",
+      "from": "lw-dwell-b#8",
+      "width": 64,
+      "height": 64,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 1,
+          "y": 4,
+          "width": 62,
+          "height": 56
+        },
+        {
+          "op": "pad",
+          "width": 62,
+          "height": 58,
+          "anchor": "top"
+        },
+        {
+          "op": "pad",
+          "width": 64,
+          "height": 64,
+          "anchor": "bottom"
+        }
+      ]
+    },
+    {
+      "path": "public/assets/towns/buildings/lost-world/fern-thicket.png",
+      "from": "lw-dwell-b#12",
+      "width": 64,
+      "height": 64,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 1,
+          "y": 5,
+          "width": 62,
+          "height": 58
+        },
+        {
+          "op": "pad",
+          "width": 62,
+          "height": 60,
+          "anchor": "top"
+        },
+        {
+          "op": "pad",
+          "width": 64,
+          "height": 64,
+          "anchor": "bottom"
+        }
+      ]
+    },
+    {
+      "path": "public/assets/towns/buildings/lost-world/amber-pit.png",
+      "from": "lw-civic-a#6",
+      "width": 64,
+      "height": 64,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 1,
+          "y": 5,
+          "width": 62,
+          "height": 53
+        },
+        {
+          "op": "pad",
+          "width": 62,
+          "height": 55,
+          "anchor": "top"
+        },
+        {
+          "op": "pad",
+          "width": 64,
+          "height": 64,
+          "anchor": "bottom"
+        }
+      ]
+    },
+    {
+      "path": "public/assets/towns/buildings/lost-world/stamping-ground.png",
+      "from": "lw-civic-a#11",
+      "width": 64,
+      "height": 64,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 2,
+          "y": 10,
+          "width": 61,
+          "height": 52
+        },
+        {
+          "op": "pad",
+          "width": 61,
+          "height": 54,
+          "anchor": "top"
+        },
+        {
+          "op": "pad",
+          "width": 64,
+          "height": 64,
+          "anchor": "bottom"
+        }
+      ]
+    },
+    {
+      "path": "public/assets/towns/buildings/lost-world/shipyard.png",
+      "from": "harbour-lost-world-a#3",
+      "width": 64,
+      "height": 64,
+      "steps": [
+        {
+          "op": "edits",
+          "pixels": [
+            [
+              2,
+              34,
+              "transparent"
+            ]
+          ]
+        },
+        {
+          "op": "crop",
+          "x": 1,
+          "y": 1,
+          "width": 62,
+          "height": 61
+        },
+        {
+          "op": "pad",
+          "width": 62,
+          "height": 63,
+          "anchor": "top"
+        },
+        {
+          "op": "pad",
+          "width": 64,
+          "height": 64,
+          "anchor": "bottom"
+        }
+      ]
+    },
+    {
+      "path": "public/assets/towns/buildings/lost-world/lighthouse.png",
+      "from": "harbour-lost-world-a#5",
+      "width": 64,
+      "height": 64,
+      "steps": [
+        {
+          "op": "edits",
+          "pixels": [
+            [
+              27,
+              3,
+              "transparent"
+            ],
+            [
+              27,
+              4,
+              "transparent"
+            ],
+            [
+              27,
+              5,
+              "transparent"
+            ],
+            [
+              26,
+              5,
+              "transparent"
+            ],
+            [
+              26,
+              4,
+              "transparent"
+            ],
+            [
+              36,
+              6,
+              "transparent"
+            ],
+            [
+              37,
+              7,
+              "transparent"
+            ]
+          ]
+        },
+        {
+          "op": "crop",
+          "x": 13,
+          "y": 2,
+          "width": 38,
+          "height": 60
+        },
+        {
+          "op": "pad",
+          "width": 38,
+          "height": 62,
+          "anchor": "top"
+        },
+        {
+          "op": "pad",
+          "width": 64,
+          "height": 64,
+          "anchor": "bottom"
+        }
+      ]
+    },
+    {
+      "path": "public/assets/towns/buildings/lost-world/admiralty.png",
+      "from": "harbour-lost-world-a#10",
+      "width": 64,
+      "height": 64,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 2,
+          "y": 3,
+          "width": 61,
+          "height": 59
+        },
+        {
+          "op": "pad",
+          "width": 61,
+          "height": 61,
+          "anchor": "top"
+        },
+        {
+          "op": "pad",
+          "width": 64,
+          "height": 64,
+          "anchor": "bottom"
+        }
+      ]
+    },
+    {
+      "path": "public/assets/towns/buildings/lost-world/the-hot-springs.png",
+      "from": "lw-civic-a#12",
+      "width": 64,
+      "height": 64,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 1,
+          "y": 3,
+          "width": 62,
+          "height": 59
+        },
+        {
+          "op": "pad",
+          "width": 62,
+          "height": 61,
           "anchor": "top"
         },
         {

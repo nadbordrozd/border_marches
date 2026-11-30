@@ -33,5 +33,10 @@
     "verdict": "REJECTED",
     "notes": "duplicate of candidate 0",
     "at": "2026-11-29T16:52:05.456Z"
+  },
+  "lost-world-backdrop-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "sunny jungle clearing: turquoise-to-orange sky, plateau cliff and smoking volcano on the horizon, mossy jungle green with a trampled footprint patch in the middle, ferns, palms, eggs and bones only at the edges",
+    "at": "2026-11-30T15:59:30.577Z"
   }
 }

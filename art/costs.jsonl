@@ -1134,6 +1134,16 @@
 {"at":"2026-11-30T15:25:33.042Z","set":"badlands-high","id":"great-b","endpoint":"generate-image-v2","usd":0.0803311894469791}
 {"at":"2026-11-30T15:26:34.647Z","set":"badlands-high","id":"peak-a","endpoint":"generate-image-v2","usd":0.11619434327549405}
 {"at":"2026-11-30T15:28:07.209Z","set":"badlands-high","id":"foothill-a","endpoint":"generate-image-v2","usd":0.08204228560129802}
+{"at":"2026-11-30T15:56:18.281Z","set":"chunky-towns","id":"lost-world-camp-a","endpoint":"generate-image-v2","usd":0.0802540769841936}
+{"at":"2026-11-30T15:57:09.845Z","set":"town-backdrops","id":"lost-world-backdrop-a","endpoint":"generate-image-v2","usd":0.08}
+{"at":"2026-11-30T15:58:47.510Z","set":"chunky-buildings","id":"lw-s1","endpoint":"generate-image-v2","usd":0.08187961133321127}
+{"at":"2026-11-30T16:01:45.953Z","set":"chunky-buildings","id":"lw-halls-a","endpoint":"generate-image-v2","usd":0.08303089022636413}
+{"at":"2026-11-30T16:03:08.076Z","set":"chunky-buildings","id":"lw-forts-a","endpoint":"generate-image-v2","usd":0.08215770443280539}
+{"at":"2026-11-30T16:04:26.086Z","set":"chunky-buildings","id":"lw-dwell-a","endpoint":"generate-image-v2","usd":0.08225588467386034}
+{"at":"2026-11-30T16:05:54.203Z","set":"chunky-buildings","id":"lw-dwell-b","endpoint":"generate-image-v2","usd":0.08187929590543111}
+{"at":"2026-11-30T16:07:06.404Z","set":"chunky-buildings","id":"lw-civic-a","endpoint":"generate-image-v2","usd":0.08166573858261109}
+{"at":"2026-11-30T16:09:30.931Z","set":"chunky-buildings","id":"harbour-lost-world-a","endpoint":"generate-image-v2","usd":0.08170767082108392}
+{"at":"2026-11-30T16:13:52.572Z","set":"chunky-buildings","id":"lw-halls-r1","endpoint":"generate-image-v2","usd":0.08306326818466186}
 {"at":"2026-11-30T15:54:09.444Z","set":"class-heroes","id":"beastcaller-a","endpoint":"create-image-pixen","usd":0.00881772764523824}
 {"at":"2026-11-30T15:54:28.560Z","set":"class-heroes","id":"beastcaller-portrait-a","endpoint":"create-image-pixen","usd":0.0069444083637661405}
 {"at":"2026-11-30T15:54:50.592Z","set":"named-heroes","id":"grok-a","endpoint":"create-image-pixen","usd":0.006723958598242865}

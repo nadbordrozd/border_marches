@@ -48,6 +48,7 @@ export interface FlagAnchor extends Point {
 export const OWNER_FLAG_ANCHORS: Readonly<Record<string, FlagAnchor>> = {
   // 3x2 towns (240 x 184 canvases): a turret, hut or tower right of centre.
   "dinosaur-town-3x2": { x: 186, y: 66, pole: 4 }, // right thatched hut's knob
+  "dinosaur-camp-3x2": { x: 157, y: 62, pole: 4 }, // right back tent's pole tips
   "goblin-hold-3x2": { x: 174, y: 26, pole: 4 }, // watchtower roof
   "horde-warcamp-3x2": { x: 183, y: 69, pole: 4 }, // right shack's roof peak
   "realm-village-3x2": { x: 144, y: 48, pole: 4 }, // church roof, right end

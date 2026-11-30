@@ -1201,7 +1201,9 @@ function town3x2(
  * Kingdom's hamlet and palace (bead bzc.114) and the Deepforge's boiler
  * hamlet and forge hall (bead bzc.133) in the same style. The Horde's two
  * stages repainted in rusty iron, moss green and dull red, without the
- * hazard yellow (bead bzc.123).
+ * hazard yellow (bead bzc.123). The Lost World's cave camp (bead bzc.215)
+ * is its camp stage; the Lost World town stays its fort stage and the
+ * first entry (the fallback).
  */
 export const TOWN_3X2_ASSETS: readonly Town3x2Asset[] = [
   town3x2(
@@ -1280,6 +1282,13 @@ export const TOWN_3X2_ASSETS: readonly Town3x2Asset[] = [
     "fort",
     [44, 37, 152, 143],
     "chunky-towns/dwarves-fort-s1#0",
+  ),
+  town3x2(
+    "dinosaur-camp-3x2",
+    "dinosaur",
+    "camp",
+    [39, 49, 163, 131],
+    "chunky-towns/lost-world-camp-a#0",
   ),
 ];
 

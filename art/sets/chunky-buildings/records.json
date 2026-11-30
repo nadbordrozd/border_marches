@@ -6408,5 +6408,1181 @@
         "height": 64
       }
     ]
+  },
+  "lw-s1": {
+    "id": "lw-s1",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "23109a30-29b8-492f-97c1-8751017546b3",
+    "submittedAt": "2026-11-30T15:57:10.068Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-screen-building.txt",
+          "text": "Class: one single cute building for a strategy game's town screen, a toy model seen in three-quarter view from slightly above: its front, one side and its roof. Big, chunky, rounded toy-like shapes with a thick black outline, saturated flat colours with one shadow tone, low detail, a characterful silhouette with one oversized signature feature. Whole and centred, filling the image; alone on a transparent background, nothing under it."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: each image a different one of these 4 cute stone-age caveman buildings, four takes of each in this order: Village Hall (a plump round hut with a fat brown thatch roof, a leopard-print hide door flap and a big cream bone over the door); Cave (a cave mouth in a big mossy grey boulder with an orange fire glow inside and orange painted handprints); Magic Guild (a tall totem pole of stacked carved dinosaur heads with painted orange eyes); Tavern (a log longhouse with a brown thatch roof, a roasting spit over a fire out front and a hanging gourd sign). Colours: brown thatch #b4824a, leopard hide tan #d9a55b with dark brown spots #5a3a1e, stone grey #8b8378, bone cream #f1e3c0, orange #fe7500, logs #9b6529, moss #3f7f3a."
+        }
+      ],
+      "style_image": {
+        "source": "file art/masters/chunky-towns/lost-world-fort-a-0.png sha256 f3c95e2a1e958f43051be17344be4c417b0b2f06c31777a1f3e1372206622732",
+        "usage": "copy the thick black outline, the pixel size, the flat shading with one shadow tone and the chunky rounded toy-like shapes of its huts; not the colours and not the layout: draw only one building"
+      },
+      "image_size": {
+        "width": 64,
+        "height": 64
+      },
+      "no_background": true,
+      "seed": 215301,
+      "style_options": {
+        "color_palette": false,
+        "outline": true,
+        "detail": true,
+        "shading": true
+      },
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one single cute building for a strategy game's town screen, a toy model seen in three-quarter view from slightly above: its front, one side and its roof. Big, chunky, rounded toy-like shapes with a thick black outline, saturated flat colours with one shadow tone, low detail, a characterful silhouette with one oversized signature feature. Whole and centred, filling the image; alone on a transparent background, nothing under it. Subject: each image a different one of these 4 cute stone-age caveman buildings, four takes of each in this order: Village Hall (a plump round hut with a fat brown thatch roof, a leopard-print hide door flap and a big cream bone over the door); Cave (a cave mouth in a big mossy grey boulder with an orange fire glow inside and orange painted handprints); Magic Guild (a tall totem pole of stacked carved dinosaur heads with painted orange eyes); Tavern (a log longhouse with a brown thatch roof, a roasting spit over a fire out front and a hanging gourd sign). Colours: brown thatch #b4824a, leopard hide tan #d9a55b with dark brown spots #5a3a1e, stone grey #8b8378, bone cream #f1e3c0, orange #fe7500, logs #9b6529, moss #3f7f3a. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, ground plate, platform, grass, soil disc, cast shadow, path, second building, town, people, character, flag, banner, pennant, yellow roofs, golden thatch, slab."
+    },
+    "at": "2026-11-30T15:58:47.509Z",
+    "usageUsd": 0.08187961133321127,
+    "candidates": [
+      {
+        "file": "lw-s1-0.png",
+        "sha256": "de94df5953ee69fd91279611c6da1ca56876c93de2e0abf931636a3b6b1b2efa",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "lw-s1-1.png",
+        "sha256": "7328cef0c642e6c9b66b076b47ba4f393156275cd165aff2849db7d22c90a710",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "lw-s1-2.png",
+        "sha256": "e080b9f015ad41b22ea6dd9a4ba69eeaf209062573a1cb38fc64af996194f282",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "lw-s1-3.png",
+        "sha256": "8bc9d81eb221752004a60d8797e6f0f1ceef29b756d740ed37d4ada5c6584fc3",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "lw-s1-4.png",
+        "sha256": "7729da7f2b8d720d78251ed60d934b812b67f6f36516edf427e684ef2b2de70a",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "lw-s1-5.png",
+        "sha256": "bc72f69f7133082c3fa10626854326b34fd7ecd900002882a4f40533fa4acc2f",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "lw-s1-6.png",
+        "sha256": "796c6153887bf67d99c398a0e6001edbc5d29e475e9c144f7764c87a195181a1",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "lw-s1-7.png",
+        "sha256": "a07e836603e339925ea8bf75f95175e17acb02964318c63c83a66f1208ca6407",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "lw-s1-8.png",
+        "sha256": "f6637f7330f30eee94b7bd804a312f4808f3608310d6314da176cbc03e211c1e",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "lw-s1-9.png",
+        "sha256": "c8db32adb996f3b2cbb280a7680efa5584f1073a72e3de2be529e2ebd6ab3ef5",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "lw-s1-10.png",
+        "sha256": "8bef4d74f0d9765d756393878131ca893e1d8b6413be114e54873ba29f0384fe",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "lw-s1-11.png",
+        "sha256": "a54a66049cf98e54a0f3659592e41a06738ec73d77c8916004a951115c8ac795",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "lw-s1-12.png",
+        "sha256": "e05ab527ce5155b1f67e5fb2d3476e25a3a6d15fdf46da52d551afb90455b873",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "lw-s1-13.png",
+        "sha256": "aa2b323b551b13a24fb693a7ffa144919b7c7e8731e169269b838ca27ee1f85c",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "lw-s1-14.png",
+        "sha256": "cac5b3a6cf960d1984327eaa971b31f68d93f4679a967ed4e838c44cb4454d55",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "lw-s1-15.png",
+        "sha256": "015e4525ef72cbc9159056d6b0ba114ec571be481f88b805bf796261ce300ec4",
+        "width": 64,
+        "height": 64
+      }
+    ]
+  },
+  "lw-halls-a": {
+    "id": "lw-halls-a",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "2bcbb823-1f5f-4ee2-9a44-4baac41f20c0",
+    "submittedAt": "2026-11-30T16:00:03.422Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-screen-building.txt",
+          "text": "Class: one single cute building for a strategy game's town screen, a toy model seen in three-quarter view from slightly above: its front, one side and its roof. Big, chunky, rounded toy-like shapes with a thick black outline, saturated flat colours with one shadow tone, low detail, a characterful silhouette with one oversized signature feature. Whole and centred, filling the image; alone on a transparent background, nothing under it."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: each image a different one of these two cute stone-age caveman buildings, eight takes of each in this order: Town Hall (the same round hut grown into a long oval longhouse with a fat brown thatch roof, a leopard-print hide door and a carved wooden raptor head on the end of its ridge beam); City Hall (the same longhouse grown grand, raised on thick log stilts under a tall pointed thatch cone topped with orange feathers, bones over the door). Colours: brown thatch #b4824a with #7a5530 shadows, leopard hide tan #d9a55b with dark brown spots #5a3a1e, bone cream #f1e3c0, orange #fe7500, logs #9b6529."
+        }
+      ],
+      "style_image": {
+        "source": "file art/masters/chunky-towns/lost-world-fort-a-0.png sha256 f3c95e2a1e958f43051be17344be4c417b0b2f06c31777a1f3e1372206622732",
+        "usage": "copy the thick black outline, the pixel size, the flat shading with one shadow tone and the chunky rounded toy-like shapes of its huts; not the colours and not the layout: draw only one building"
+      },
+      "reference_images": [
+        {
+          "source": "take chunky-buildings/lw-s1#0 sha256 de94df5953ee69fd91279611c6da1ca56876c93de2e0abf931636a3b6b1b2efa",
+          "usage": "the same round thatched village hut: keep its brown thatch, leopard-hide door, bone, colours and outline, and draw it grown as described"
+        }
+      ],
+      "image_size": {
+        "width": 64,
+        "height": 64
+      },
+      "no_background": true,
+      "seed": 215311,
+      "style_options": {
+        "color_palette": false,
+        "outline": true,
+        "detail": true,
+        "shading": true
+      },
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one single cute building for a strategy game's town screen, a toy model seen in three-quarter view from slightly above: its front, one side and its roof. Big, chunky, rounded toy-like shapes with a thick black outline, saturated flat colours with one shadow tone, low detail, a characterful silhouette with one oversized signature feature. Whole and centred, filling the image; alone on a transparent background, nothing under it. Subject: each image a different one of these two cute stone-age caveman buildings, eight takes of each in this order: Town Hall (the same round hut grown into a long oval longhouse with a fat brown thatch roof, a leopard-print hide door and a carved wooden raptor head on the end of its ridge beam); City Hall (the same longhouse grown grand, raised on thick log stilts under a tall pointed thatch cone topped with orange feathers, bones over the door). Colours: brown thatch #b4824a with #7a5530 shadows, leopard hide tan #d9a55b with dark brown spots #5a3a1e, bone cream #f1e3c0, orange #fe7500, logs #9b6529. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, ground plate, platform, grass, soil disc, cast shadow, path, second building, town, people, character, flag, banner, pennant, yellow roofs, golden thatch, slab, log cabin."
+    },
+    "at": "2026-11-30T16:01:45.952Z",
+    "usageUsd": 0.08303089022636413,
+    "candidates": [
+      {
+        "file": "lw-halls-a-0.png",
+        "sha256": "0485d3c41d530d658c0ff7d8b82ee3efd8a4753f328c4cbb2eb1b675640874e1",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "lw-halls-a-1.png",
+        "sha256": "9ff298863226399470bd5dd2a3754eba4ae7a6ea2cf70d773b2fd64447aaf39e",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "lw-halls-a-2.png",
+        "sha256": "49ff626901a181c9fd994ca0aa0fcbf89fc2c451dc3c2aae10f3346ac9aaa2c8",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "lw-halls-a-3.png",
+        "sha256": "2f60b678e640da22ecb2d415b3644f2cdcdf02533653c668a08fe87e1643bdd6",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "lw-halls-a-4.png",
+        "sha256": "2fdcd4ed9f4fecbefd6f78d8b05b3245fcd9327c0aff38c03d3bbf2c6b3c9274",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "lw-halls-a-5.png",
+        "sha256": "023a5cab08287b287b8faf3c721a682410efcb3b101e83e922c554ae0c054257",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "lw-halls-a-6.png",
+        "sha256": "56bb0726ea0848d8a7df01952e7a455de4fb34e42f0a5fe70c3f0e618adce186",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "lw-halls-a-7.png",
+        "sha256": "af58f4eecffde291f7d531862a7c44a65657481e14c04df0d5d27eacbb3e032c",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "lw-halls-a-8.png",
+        "sha256": "9d71ffa304d2ab73065ad4a438d4f7c1d9090a905deefdd3de9c102a436cb90c",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "lw-halls-a-9.png",
+        "sha256": "79bfc3554ce136fc5692a8a1895ec7fa5a8edb54c66e542c93380f4b5dd5dc4e",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "lw-halls-a-10.png",
+        "sha256": "4dc05782d24885ceff6c6312ef6a5d768f8ec099296da02654e7bd8ec6a979a4",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "lw-halls-a-11.png",
+        "sha256": "c8c8ce14328523ab688d5a923f417eeb9b82727739a434d56b7fe23c78b0ab04",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "lw-halls-a-12.png",
+        "sha256": "4918e3b9a216ebb1c3edb57ae70baa196d0d422e6e0a1ea72728f878714465f0",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "lw-halls-a-13.png",
+        "sha256": "3bd287eff1318788f1129f6b77170c0444f1ffce94c2f3655d99e965ce7707ba",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "lw-halls-a-14.png",
+        "sha256": "71e86657bcb30672dba977cd1a9e08ff859628c331903c3cd49526751759984b",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "lw-halls-a-15.png",
+        "sha256": "6241a25a31e403ed7f9b2d747e7dd0197350396b8b51a177c9baef6aad6cf770",
+        "width": 64,
+        "height": 64
+      }
+    ]
+  },
+  "lw-forts-a": {
+    "id": "lw-forts-a",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "1b029d91-b6d9-4c5d-82a4-b4a3a07ebb5d",
+    "submittedAt": "2026-11-30T16:01:46.059Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-screen-building.txt",
+          "text": "Class: one single cute building for a strategy game's town screen, a toy model seen in three-quarter view from slightly above: its front, one side and its roof. Big, chunky, rounded toy-like shapes with a thick black outline, saturated flat colours with one shadow tone, low detail, a characterful silhouette with one oversized signature feature. Whole and centred, filling the image; alone on a transparent background, nothing under it."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: each image a different one of these three cute stone-age caveman buildings, five takes of each in this order: Log Palisade (a chunky round ring of sharpened brown log stakes with a gate arch of two curved cream bones in its front); Boulder Wall (a thick curved wall of big stacked round grey boulders with the bone-arch gate in its middle); Thunder Rock (a fat round stone tower on a rocky crag inside a short boulder wall, a big leopard-hide drum on its top). Colours: logs #9b6529 with #6b4220 shadows, stone grey #8b8378 with #5d574f shadows, bone cream #f1e3c0 with #c9b48a shadows, leopard hide tan #d9a55b with dark brown spots #5a3a1e, orange #fe7500."
+        }
+      ],
+      "style_image": {
+        "source": "file art/masters/chunky-towns/lost-world-fort-a-0.png sha256 f3c95e2a1e958f43051be17344be4c417b0b2f06c31777a1f3e1372206622732",
+        "usage": "copy the thick black outline, the pixel size, the flat shading with one shadow tone and the chunky rounded toy-like shapes of its huts; not the colours and not the layout: draw only one building"
+      },
+      "image_size": {
+        "width": 64,
+        "height": 64
+      },
+      "no_background": true,
+      "seed": 215312,
+      "style_options": {
+        "color_palette": false,
+        "outline": true,
+        "detail": true,
+        "shading": true
+      },
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one single cute building for a strategy game's town screen, a toy model seen in three-quarter view from slightly above: its front, one side and its roof. Big, chunky, rounded toy-like shapes with a thick black outline, saturated flat colours with one shadow tone, low detail, a characterful silhouette with one oversized signature feature. Whole and centred, filling the image; alone on a transparent background, nothing under it. Subject: each image a different one of these three cute stone-age caveman buildings, five takes of each in this order: Log Palisade (a chunky round ring of sharpened brown log stakes with a gate arch of two curved cream bones in its front); Boulder Wall (a thick curved wall of big stacked round grey boulders with the bone-arch gate in its middle); Thunder Rock (a fat round stone tower on a rocky crag inside a short boulder wall, a big leopard-hide drum on its top). Colours: logs #9b6529 with #6b4220 shadows, stone grey #8b8378 with #5d574f shadows, bone cream #f1e3c0 with #c9b48a shadows, leopard hide tan #d9a55b with dark brown spots #5a3a1e, orange #fe7500. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, ground plate, platform, grass, soil disc, cast shadow, path, second building, town, people, character, flag, banner, pennant, yellow roofs, golden thatch, slab, skull."
+    },
+    "at": "2026-11-30T16:03:08.075Z",
+    "usageUsd": 0.08215770443280539,
+    "candidates": [
+      {
+        "file": "lw-forts-a-0.png",
+        "sha256": "c9497915c55665e31e514071581ade8af329b901ca936167b7a1ce662ffdd84b",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "lw-forts-a-1.png",
+        "sha256": "d1d657eabe60db434f747285b121f0b2493e441f3160f97c4e4b87f553b490ae",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "lw-forts-a-2.png",
+        "sha256": "dbbddfc3612c2e556d65c451c4676add6964c696dbeb994470c6d673701f9b7c",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "lw-forts-a-3.png",
+        "sha256": "e887dc0ae80ec2a4e5f2b874ffc3e3b6b8429108e964c0010092a8272d0b793d",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "lw-forts-a-4.png",
+        "sha256": "3173bbb4bccd6255e8b9f232b3698388df8cb4f02636862542e04103e9d17e2b",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "lw-forts-a-5.png",
+        "sha256": "cc4f99493d5be10de757deae60ec4f73bb2a273f469a4c12ba91712b04202b6a",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "lw-forts-a-6.png",
+        "sha256": "86e4419cb76517c8ce10e8e63e55b567fb69c2e06406fba730cd2cd41b1640c6",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "lw-forts-a-7.png",
+        "sha256": "86d1d580575eaf7ea238595835d8658599361a2e3bab792e1016ca99910a3063",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "lw-forts-a-8.png",
+        "sha256": "c06d67d387728aa8a61a997b7e50d6b8fea703ef9dc17db4b916cc9691deb3cb",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "lw-forts-a-9.png",
+        "sha256": "5a05f4dfcd171bc1092a058d4b6533a1fcfbcb08b8de0803bfe9578870cda1be",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "lw-forts-a-10.png",
+        "sha256": "679473cc92536f012c6cf4546f3867ee9115775374f63ac02aad4262f6f24008",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "lw-forts-a-11.png",
+        "sha256": "b1a8bca589635349e0351ea42c1fbc68086f07e382ddb6ba1ddaca6aeb65f192",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "lw-forts-a-12.png",
+        "sha256": "68809fbfec0def3cd7419c5ab0a9428746e373da1be3ec5f2d06aed6ae2fee2c",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "lw-forts-a-13.png",
+        "sha256": "f09c68c157df9a516293f159af30ac1c0eb6bd01d3c83dc8b87a92494b8408c7",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "lw-forts-a-14.png",
+        "sha256": "815896115dbacdb3895988adff6fc74819e9e5337eed5e372920b2295b7185ac",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "lw-forts-a-15.png",
+        "sha256": "128b249e2189899cf457b96b093ce45022283ceb384eda32567f4ac10953169c",
+        "width": 64,
+        "height": 64
+      }
+    ]
+  },
+  "lw-dwell-a": {
+    "id": "lw-dwell-a",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "646f5546-b778-472e-a65b-e8fde874d11a",
+    "submittedAt": "2026-11-30T16:03:08.221Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-screen-building.txt",
+          "text": "Class: one single cute building for a strategy game's town screen, a toy model seen in three-quarter view from slightly above: its front, one side and its roof. Big, chunky, rounded toy-like shapes with a thick black outline, saturated flat colours with one shadow tone, low detail, a characterful silhouette with one oversized signature feature. Whole and centred, filling the image; alone on a transparent background, nothing under it."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: each image a different one of these 4 cute stone-age caveman buildings, four takes of each in this order: Spitter Nest (a round ring of tall reeds round a big nest of cream eggs with blue speckles); Raptor Pen (a square bamboo pen with claw-scratched posts and a little thatch shelter); Spirit Lodge (a cone tent of tan hide painted with orange spirals, a smiling cartoon skull on a pole beside it); Horn Grounds (a muddy wallow pool beside a giant cream triceratops frill skull with three horns). Colours: thatch #b4824a, hide tan #d9a55b, bone cream #f1e3c0, orange #fe7500, blue #2f5595, bamboo and reeds #a89a4a, mud #6b4a2e, stone grey #8b8378."
+        }
+      ],
+      "style_image": {
+        "source": "file art/masters/chunky-towns/lost-world-fort-a-0.png sha256 f3c95e2a1e958f43051be17344be4c417b0b2f06c31777a1f3e1372206622732",
+        "usage": "copy the thick black outline, the pixel size, the flat shading with one shadow tone and the chunky rounded toy-like shapes of its huts; not the colours and not the layout: draw only one building"
+      },
+      "image_size": {
+        "width": 64,
+        "height": 64
+      },
+      "no_background": true,
+      "seed": 215313,
+      "style_options": {
+        "color_palette": false,
+        "outline": true,
+        "detail": true,
+        "shading": true
+      },
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one single cute building for a strategy game's town screen, a toy model seen in three-quarter view from slightly above: its front, one side and its roof. Big, chunky, rounded toy-like shapes with a thick black outline, saturated flat colours with one shadow tone, low detail, a characterful silhouette with one oversized signature feature. Whole and centred, filling the image; alone on a transparent background, nothing under it. Subject: each image a different one of these 4 cute stone-age caveman buildings, four takes of each in this order: Spitter Nest (a round ring of tall reeds round a big nest of cream eggs with blue speckles); Raptor Pen (a square bamboo pen with claw-scratched posts and a little thatch shelter); Spirit Lodge (a cone tent of tan hide painted with orange spirals, a smiling cartoon skull on a pole beside it); Horn Grounds (a muddy wallow pool beside a giant cream triceratops frill skull with three horns). Colours: thatch #b4824a, hide tan #d9a55b, bone cream #f1e3c0, orange #fe7500, blue #2f5595, bamboo and reeds #a89a4a, mud #6b4a2e, stone grey #8b8378. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, ground plate, platform, grass, soil disc, cast shadow, path, second building, town, people, character, flag, banner, pennant, yellow roofs, golden thatch, slab, dinosaur, blood."
+    },
+    "at": "2026-11-30T16:04:26.085Z",
+    "usageUsd": 0.08225588467386034,
+    "candidates": [
+      {
+        "file": "lw-dwell-a-0.png",
+        "sha256": "e609b3ef0ac44ed7b67f84f5a8ab8424f9437e5966d1aa63f5f34777448126af",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "lw-dwell-a-1.png",
+        "sha256": "c8b5df0f642d7e2aaccdc18a7702c58571643496ef72ea6bf0d8db968cbcecb3",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "lw-dwell-a-2.png",
+        "sha256": "26e6c9572df12d40a43bd293ec76f9ff95a4c22145a77342e8115e442d9bda7f",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "lw-dwell-a-3.png",
+        "sha256": "5ff1ab09cf0bc29d3d1463787d4f74d55675c849edd6d636981cbf47949b7b24",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "lw-dwell-a-4.png",
+        "sha256": "ced97584d3ab16a71e240199e1adb5536e9a8f60bd162932330af7197869f211",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "lw-dwell-a-5.png",
+        "sha256": "8356f0d420927402c34c057436a9001f04611f600166e1e7638960c474bd667a",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "lw-dwell-a-6.png",
+        "sha256": "02ab6a40cf0b274cf2d9c7d9cfcf775e58e6aa8eaee742c1e525a7cae793168d",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "lw-dwell-a-7.png",
+        "sha256": "b487fbde300084b525311aafa1f391d19b0c7feb9d1774689ae1e4aaf670c438",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "lw-dwell-a-8.png",
+        "sha256": "603098cb91bbd9c17a64440687b1c7057848c6bd36be008753e4d9dfced3d312",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "lw-dwell-a-9.png",
+        "sha256": "28b6826c2fd7b31a89c56093042d7ae4362861f1bbb4fcb8eb3cff7a317c732b",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "lw-dwell-a-10.png",
+        "sha256": "66f253fca68d3f4f10f67e9924109d52e1495caa80b0b65a4a4d1f7feacdafe5",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "lw-dwell-a-11.png",
+        "sha256": "5e17b6d704ae6a6116d3e6f46d785931b86625fee91f53110d6df3f5459a54cc",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "lw-dwell-a-12.png",
+        "sha256": "bff1eeb657669db7dee4834811ce2d513765aa252a04192b79470abf5cdd16d5",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "lw-dwell-a-13.png",
+        "sha256": "be9b1028b7289340bdaa8d99bde2238e26d28e8369e7054855a5424b6fcc614f",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "lw-dwell-a-14.png",
+        "sha256": "2609d0abd10f703e5d44f352a599f5eced90e12157f8044730994c4ecd7e2b6c",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "lw-dwell-a-15.png",
+        "sha256": "60f4ec26d86e7b40fb15d1d138f0b05eae6e090fd99c82d8cb82e39c353a46ca",
+        "width": 64,
+        "height": 64
+      }
+    ]
+  },
+  "lw-dwell-b": {
+    "id": "lw-dwell-b",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "09b5b60b-6aa4-441e-baf7-0800b0d42916",
+    "submittedAt": "2026-11-30T16:04:26.196Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-screen-building.txt",
+          "text": "Class: one single cute building for a strategy game's town screen, a toy model seen in three-quarter view from slightly above: its front, one side and its roof. Big, chunky, rounded toy-like shapes with a thick black outline, saturated flat colours with one shadow tone, low detail, a characterful silhouette with one oversized signature feature. Whole and centred, filling the image; alone on a transparent background, nothing under it."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: each image a different one of these 4 cute stone-age caveman buildings, four takes of each in this order: Tyrant's Lair (a huge arch of giant curved cream rib bones over a nest of grey boulders); Bola Pit (a thick wooden practice post wrapped in bola cords with a heap of round stone balls at its foot); Acid Pool (a small round bubbling lime-green pool ringed with grey stones); Fern Thicket (a dense round clump of giant ferns with a hidden path into it and claw marks on a log). Colours: bone cream #f1e3c0 with #c9b48a shadows, stone grey #8b8378 with #5d574f shadows, logs #9b6529, cord tan #d9a55b, acid lime green #9be03a, fern green #3f7f3a, orange #fe7500."
+        }
+      ],
+      "style_image": {
+        "source": "file art/masters/chunky-towns/lost-world-fort-a-0.png sha256 f3c95e2a1e958f43051be17344be4c417b0b2f06c31777a1f3e1372206622732",
+        "usage": "copy the thick black outline, the pixel size, the flat shading with one shadow tone and the chunky rounded toy-like shapes of its huts; not the colours and not the layout: draw only one building"
+      },
+      "image_size": {
+        "width": 64,
+        "height": 64
+      },
+      "no_background": true,
+      "seed": 215314,
+      "style_options": {
+        "color_palette": false,
+        "outline": true,
+        "detail": true,
+        "shading": true
+      },
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one single cute building for a strategy game's town screen, a toy model seen in three-quarter view from slightly above: its front, one side and its roof. Big, chunky, rounded toy-like shapes with a thick black outline, saturated flat colours with one shadow tone, low detail, a characterful silhouette with one oversized signature feature. Whole and centred, filling the image; alone on a transparent background, nothing under it. Subject: each image a different one of these 4 cute stone-age caveman buildings, four takes of each in this order: Tyrant's Lair (a huge arch of giant curved cream rib bones over a nest of grey boulders); Bola Pit (a thick wooden practice post wrapped in bola cords with a heap of round stone balls at its foot); Acid Pool (a small round bubbling lime-green pool ringed with grey stones); Fern Thicket (a dense round clump of giant ferns with a hidden path into it and claw marks on a log). Colours: bone cream #f1e3c0 with #c9b48a shadows, stone grey #8b8378 with #5d574f shadows, logs #9b6529, cord tan #d9a55b, acid lime green #9be03a, fern green #3f7f3a, orange #fe7500. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, ground plate, platform, grass, soil disc, cast shadow, path, second building, town, people, character, flag, banner, pennant, yellow roofs, golden thatch, slab, dinosaur, skull, blood."
+    },
+    "at": "2026-11-30T16:05:54.201Z",
+    "usageUsd": 0.08187929590543111,
+    "candidates": [
+      {
+        "file": "lw-dwell-b-0.png",
+        "sha256": "ee6385549292fdb814de4df99363dce22c39ddc6c10b44d91d4764490d36d646",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "lw-dwell-b-1.png",
+        "sha256": "16b491fc5c0d221464057d5ad94f8a435329ea37056b49045cb13c062313f669",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "lw-dwell-b-2.png",
+        "sha256": "090e62d769fa5ce7ed2ec61447b7e34fa399518349afaec95585939bb4da5b93",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "lw-dwell-b-3.png",
+        "sha256": "cfe73fde000f799f44cda6fc130af35dae773a0925112683e016f414bcff3209",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "lw-dwell-b-4.png",
+        "sha256": "3265111d67a2396fd77c652ff7413d9f2dcbbbd36df6c8ad6610f83d90f88929",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "lw-dwell-b-5.png",
+        "sha256": "b882e67bac6c64d8bad2a0b227fb55a16a07d947aa93b86548c58e4a8404d3ff",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "lw-dwell-b-6.png",
+        "sha256": "c96db3e2504911677f38bf441196fa3e36b3e886c03cdfdcb35c2cbe03d42b56",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "lw-dwell-b-7.png",
+        "sha256": "1d745ab449307ff84e91373d6c2ce13811b9867bf3aa88c405ac442ec93037f1",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "lw-dwell-b-8.png",
+        "sha256": "0d7f7b4f0e50d191d80f20f391e0f2b198c2efd7f6bd3ab12d53f6062622daab",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "lw-dwell-b-9.png",
+        "sha256": "357b46f12ba57a6b531809efa26a915d59f01b44fec71ce91c3df5ac4c7cfea8",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "lw-dwell-b-10.png",
+        "sha256": "89ee27cdf2a4dd96f477c26a07a814dc6684428f4f937d84a4ad90161e98eb6e",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "lw-dwell-b-11.png",
+        "sha256": "3b9f1ec123449142f4700126f73d04137a6d022147a711e9cd67dbf391c3bbc2",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "lw-dwell-b-12.png",
+        "sha256": "193e1a96487aea995b963721540576b208c41860f5b1ab752238dc0b91d215f0",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "lw-dwell-b-13.png",
+        "sha256": "495e8aa8c2a7663f85c5cfdcc62703d13d5cc18c0f7965674f2f581cc3c47fdf",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "lw-dwell-b-14.png",
+        "sha256": "afcbd357551673fd985339e3b207e44d17a6bf4a6b48daa1a4d362cf22bde654",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "lw-dwell-b-15.png",
+        "sha256": "c913ce629e8887cbbf4beb086fa230d3d50f8078a811128d273a8d29d17e9dcd",
+        "width": 64,
+        "height": 64
+      }
+    ]
+  },
+  "lw-civic-a": {
+    "id": "lw-civic-a",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "7e67938e-3d3f-4c99-94e1-e801538dee88",
+    "submittedAt": "2026-11-30T16:05:54.342Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-screen-building.txt",
+          "text": "Class: one single cute building for a strategy game's town screen, a toy model seen in three-quarter view from slightly above: its front, one side and its roof. Big, chunky, rounded toy-like shapes with a thick black outline, saturated flat colours with one shadow tone, low detail, a characterful silhouette with one oversized signature feature. Whole and centred, filling the image; alone on a transparent background, nothing under it."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: each image a different one of these 5 cute stone-age caveman buildings, three takes of each in this order: Marketplace (a trading mat under a big leaf awning on poles with eggs, pelts and shiny rocks); Resource Silo (a woven basket granary on log stilts with a thatch lid); Amber Pit (a dig in a grey rock with glowing honey-orange amber lumps); Stamping Ground (a ring of flattened brown earth with three giant three-toed footprints, stone markers round it); The Hot Springs (a steaming rock pool with a little smiling blue dinosaur head bathing in it). Colours: thatch #b4824a, leaf green #3f7f3a, hide tan #d9a55b, stone grey #8b8378, amber #ffa030, earth #8a6a45, water #6fd0d0, blue #2f5595, orange #fe7500."
+        }
+      ],
+      "style_image": {
+        "source": "file art/masters/chunky-towns/lost-world-fort-a-0.png sha256 f3c95e2a1e958f43051be17344be4c417b0b2f06c31777a1f3e1372206622732",
+        "usage": "copy the thick black outline, the pixel size, the flat shading with one shadow tone and the chunky rounded toy-like shapes of its huts; not the colours and not the layout: draw only one building"
+      },
+      "image_size": {
+        "width": 64,
+        "height": 64
+      },
+      "no_background": true,
+      "seed": 215315,
+      "style_options": {
+        "color_palette": false,
+        "outline": true,
+        "detail": true,
+        "shading": true
+      },
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one single cute building for a strategy game's town screen, a toy model seen in three-quarter view from slightly above: its front, one side and its roof. Big, chunky, rounded toy-like shapes with a thick black outline, saturated flat colours with one shadow tone, low detail, a characterful silhouette with one oversized signature feature. Whole and centred, filling the image; alone on a transparent background, nothing under it. Subject: each image a different one of these 5 cute stone-age caveman buildings, three takes of each in this order: Marketplace (a trading mat under a big leaf awning on poles with eggs, pelts and shiny rocks); Resource Silo (a woven basket granary on log stilts with a thatch lid); Amber Pit (a dig in a grey rock with glowing honey-orange amber lumps); Stamping Ground (a ring of flattened brown earth with three giant three-toed footprints, stone markers round it); The Hot Springs (a steaming rock pool with a little smiling blue dinosaur head bathing in it). Colours: thatch #b4824a, leaf green #3f7f3a, hide tan #d9a55b, stone grey #8b8378, amber #ffa030, earth #8a6a45, water #6fd0d0, blue #2f5595, orange #fe7500. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, ground plate, platform, grass, soil disc, cast shadow, path, second building, town, people, character, flag, banner, pennant, yellow roofs, golden thatch, slab, skull."
+    },
+    "at": "2026-11-30T16:07:06.402Z",
+    "usageUsd": 0.08166573858261109,
+    "candidates": [
+      {
+        "file": "lw-civic-a-0.png",
+        "sha256": "6d91b396e35bcd0ad847256ace4c665f77551c88a2dec1b0fc5a8065c41dc1a1",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "lw-civic-a-1.png",
+        "sha256": "2c173a7506515ddb78551217e83485f0d91504590c5d2370f4f16bf65b600fe3",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "lw-civic-a-2.png",
+        "sha256": "45f3f0dec528be4e3f50138555d57ad08cba0ed14ecb939af220e55f7a4085de",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "lw-civic-a-3.png",
+        "sha256": "05a24bcd3df5f3e234c3d28a83b2428978143dd39062e78d59d1336e043a93d9",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "lw-civic-a-4.png",
+        "sha256": "68054950f21a477a0ab9a060f1f2e9f0d2a903bfebbe3ec2494abbecfef89a2e",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "lw-civic-a-5.png",
+        "sha256": "6485c41ae39acd83e766b4c655eeef1628c421c1d6382efcca231b97cfc29e69",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "lw-civic-a-6.png",
+        "sha256": "9fa52bdb6564cecd9bc0d9e892f741eb3d64ad1f23aaf2f240f0de7796baae83",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "lw-civic-a-7.png",
+        "sha256": "a52fc113101c8727819fc0c2322832ccc6ad2788af8af86d7dec315fb3c47a4f",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "lw-civic-a-8.png",
+        "sha256": "6d036b725c3d07820502db36cdc5cce02014f974295c0292e94d1e204539d886",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "lw-civic-a-9.png",
+        "sha256": "b8c6e1dc663e2da8fb46dfc6299f836e975b48f03ada4519e367aa779e70d898",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "lw-civic-a-10.png",
+        "sha256": "882302ff48a81ba2409cbb8c250329b6e99b6f86663258dc4e52c0aceaf5ed3a",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "lw-civic-a-11.png",
+        "sha256": "0a0e091e602efc7d4fd584cd29fb98817ec947f55ed8862d51e13969788e84d3",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "lw-civic-a-12.png",
+        "sha256": "c1be6b6ef8b75213a4ba6064f017026b6f2d35f1f0c9817513afa7107228f191",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "lw-civic-a-13.png",
+        "sha256": "643ed46987e29de6131a30e9e3029c231c8909067f5d35f8c70df399d2333498",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "lw-civic-a-14.png",
+        "sha256": "839d28f82747e82d72aff799a5713e1377c46fb19d3e3a0b04386c4ae3e639a6",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "lw-civic-a-15.png",
+        "sha256": "5d915efefaaf96f517ff8b0931493bf7b9e5ccab5ee9acf0692bb07e7a699f04",
+        "width": 64,
+        "height": 64
+      }
+    ]
+  },
+  "harbour-lost-world-a": {
+    "id": "harbour-lost-world-a",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "7b55ddb5-0f12-4e46-98a7-17c344954cdb",
+    "submittedAt": "2026-11-30T16:07:06.835Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-screen-building.txt",
+          "text": "Class: one single cute building for a strategy game's town screen, a toy model seen in three-quarter view from slightly above: its front, one side and its roof. Big, chunky, rounded toy-like shapes with a thick black outline, saturated flat colours with one shadow tone, low detail, a characterful silhouette with one oversized signature feature. Whole and centred, filling the image; alone on a transparent background, nothing under it."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: each image a different one of these three cute stone-age caveman buildings, five takes of each in this order: Shipyard (a fat dugout log canoe resting on log rollers beside a stone axe and a pile of wood chips); Lighthouse (a tall cairn of stacked round grey stones with a roaring orange bonfire on its top); Admiralty (a long hall with a brown thatch roof whose front is the carved prow of a war canoe, two crossed paddles over the door). Colours: logs and wood #9b6529 with #6b4220 shadows, brown thatch #b4824a, stone grey #8b8378 with #5d574f shadows, bone cream #f1e3c0, leopard hide tan #d9a55b with dark brown spots #5a3a1e, fire orange #fe7500."
+        }
+      ],
+      "style_image": {
+        "source": "file art/masters/chunky-towns/lost-world-fort-a-0.png sha256 f3c95e2a1e958f43051be17344be4c417b0b2f06c31777a1f3e1372206622732",
+        "usage": "copy the thick black outline, the pixel size, the flat shading with one shadow tone and the chunky rounded toy-like shapes of its huts; not the colours and not the layout: draw only one building"
+      },
+      "image_size": {
+        "width": 64,
+        "height": 64
+      },
+      "no_background": true,
+      "seed": 215316,
+      "style_options": {
+        "color_palette": false,
+        "outline": true,
+        "detail": true,
+        "shading": true
+      },
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one single cute building for a strategy game's town screen, a toy model seen in three-quarter view from slightly above: its front, one side and its roof. Big, chunky, rounded toy-like shapes with a thick black outline, saturated flat colours with one shadow tone, low detail, a characterful silhouette with one oversized signature feature. Whole and centred, filling the image; alone on a transparent background, nothing under it. Subject: each image a different one of these three cute stone-age caveman buildings, five takes of each in this order: Shipyard (a fat dugout log canoe resting on log rollers beside a stone axe and a pile of wood chips); Lighthouse (a tall cairn of stacked round grey stones with a roaring orange bonfire on its top); Admiralty (a long hall with a brown thatch roof whose front is the carved prow of a war canoe, two crossed paddles over the door). Colours: logs and wood #9b6529 with #6b4220 shadows, brown thatch #b4824a, stone grey #8b8378 with #5d574f shadows, bone cream #f1e3c0, leopard hide tan #d9a55b with dark brown spots #5a3a1e, fire orange #fe7500. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, ground plate, platform, grass, soil disc, cast shadow, path, second building, town, people, character, flag, banner, pennant, yellow roofs, golden thatch, slab, water, sea, waves."
+    },
+    "at": "2026-11-30T16:09:30.929Z",
+    "usageUsd": 0.08170767082108392,
+    "candidates": [
+      {
+        "file": "harbour-lost-world-a-0.png",
+        "sha256": "a748e33810757c071ef0fa19edf69eb62096a218e353bff7b980e703d5d98173",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "harbour-lost-world-a-1.png",
+        "sha256": "dddd3562bfafa6c98414a25dab5c2180a3946e2c98e9378ecd25b3abf03a92ce",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "harbour-lost-world-a-2.png",
+        "sha256": "c1e73f5ffff09f832f17f6a301e7c9b80e4ac7b56a75fbcea1a364e5ec76e5fb",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "harbour-lost-world-a-3.png",
+        "sha256": "eb5e1b63b4efecfcbeeb5fb40a51add8129ca6cc00671daa127b52b180b3356b",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "harbour-lost-world-a-4.png",
+        "sha256": "e1311c6016434f576ce0a3a773941304d8e43d4deb6c3a7fafdbfec55fe4d0bf",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "harbour-lost-world-a-5.png",
+        "sha256": "66ee60842c80dab5c9735545fd23661401713e8c06e49feef913ee553283efb5",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "harbour-lost-world-a-6.png",
+        "sha256": "4d600c7131d13dc7163e65b9ff2c2d0bc8b9ac2010fb0deb44de6100c3aa9e6b",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "harbour-lost-world-a-7.png",
+        "sha256": "a9c7ac1e3be044ad39d527239e19788a2c8e0b6813c2d6ff426124343d466bfb",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "harbour-lost-world-a-8.png",
+        "sha256": "2c8732ceeba038d1d5c051a4d9cb4373e23e22676e5e427534d8330a7ae5aabc",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "harbour-lost-world-a-9.png",
+        "sha256": "07f1f7526d7225eb183eefa8ec0514fb0d2663fe47e7f33bca5fed6d4bc5f1df",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "harbour-lost-world-a-10.png",
+        "sha256": "d91d9968f7b3a9de4d76b8f251a8ec9f8f88872b6c4bfc614c935da463b02c9e",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "harbour-lost-world-a-11.png",
+        "sha256": "942976253c5a089846df57f27141ded8ce66275f8ffd8ae47993b37402647be4",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "harbour-lost-world-a-12.png",
+        "sha256": "33121de83af69fc3991d6e214760570de817653663a05f347bb8f7176f4e13ba",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "harbour-lost-world-a-13.png",
+        "sha256": "118200121a83f27ddd207380ed925020b7c49f4db724ab51f25f872f787b9dbf",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "harbour-lost-world-a-14.png",
+        "sha256": "2a78ec46f9e1e95ea29b5f93a11ede197d6efa2ff502de983cc7e1a90cd57022",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "harbour-lost-world-a-15.png",
+        "sha256": "508b207798d71e8fa6e6a79d0e8396810fd25112be42168e7256a4b5ed5e72c2",
+        "width": 64,
+        "height": 64
+      }
+    ]
+  },
+  "lw-halls-r1": {
+    "id": "lw-halls-r1",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "39e1e0b6-2540-461b-85dd-0b62746061f9",
+    "submittedAt": "2026-11-30T16:11:02.380Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-screen-building.txt",
+          "text": "Class: one single cute building for a strategy game's town screen, a toy model seen in three-quarter view from slightly above: its front, one side and its roof. Big, chunky, rounded toy-like shapes with a thick black outline, saturated flat colours with one shadow tone, low detail, a characterful silhouette with one oversized signature feature. Whole and centred, filling the image; alone on a transparent background, nothing under it."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: a cute stone-age caveman building, Town Hall, sixteen takes: the same round village hut grown big, a tall wide oval longhouse filling the whole image from edge to edge and from top to bottom, taller and wider than the hut, under a fat tall brown thatch roof, a leopard-print hide door with a big cream bone over it and a carved wooden raptor head on the end of its ridge beam. Colours: brown thatch #b4824a with #7a5530 shadows, leopard hide tan #d9a55b with dark brown spots #5a3a1e, bone cream #f1e3c0, orange #fe7500, logs #9b6529."
+        }
+      ],
+      "style_image": {
+        "source": "file art/masters/chunky-towns/lost-world-fort-a-0.png sha256 f3c95e2a1e958f43051be17344be4c417b0b2f06c31777a1f3e1372206622732",
+        "usage": "copy the thick black outline, the pixel size, the flat shading with one shadow tone and the chunky rounded toy-like shapes of its huts; not the colours and not the layout: draw only one building"
+      },
+      "reference_images": [
+        {
+          "source": "take chunky-buildings/lw-s1#0 sha256 de94df5953ee69fd91279611c6da1ca56876c93de2e0abf931636a3b6b1b2efa",
+          "usage": "the same round thatched village hut: keep its brown thatch, leopard-hide door, bone, colours and outline, and draw it grown bigger as described"
+        },
+        {
+          "source": "take chunky-buildings/lw-halls-a#4 sha256 2fdcd4ed9f4fecbefd6f78d8b05b3245fcd9327c0aff38c03d3bbf2c6b3c9274",
+          "usage": "the longhouse shape and the raptor head on the ridge beam, drawn much bigger to fill the image"
+        }
+      ],
+      "image_size": {
+        "width": 64,
+        "height": 64
+      },
+      "no_background": true,
+      "seed": 215317,
+      "style_options": {
+        "color_palette": false,
+        "outline": true,
+        "detail": true,
+        "shading": true
+      },
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one single cute building for a strategy game's town screen, a toy model seen in three-quarter view from slightly above: its front, one side and its roof. Big, chunky, rounded toy-like shapes with a thick black outline, saturated flat colours with one shadow tone, low detail, a characterful silhouette with one oversized signature feature. Whole and centred, filling the image; alone on a transparent background, nothing under it. Subject: a cute stone-age caveman building, Town Hall, sixteen takes: the same round village hut grown big, a tall wide oval longhouse filling the whole image from edge to edge and from top to bottom, taller and wider than the hut, under a fat tall brown thatch roof, a leopard-print hide door with a big cream bone over it and a carved wooden raptor head on the end of its ridge beam. Colours: brown thatch #b4824a with #7a5530 shadows, leopard hide tan #d9a55b with dark brown spots #5a3a1e, bone cream #f1e3c0, orange #fe7500, logs #9b6529. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, ground plate, platform, grass, soil disc, cast shadow, path, second building, town, people, character, flag, banner, pennant, yellow roofs, golden thatch, slab, log cabin, stilts."
+    },
+    "at": "2026-11-30T16:13:52.570Z",
+    "usageUsd": 0.08306326818466186,
+    "candidates": [
+      {
+        "file": "lw-halls-r1-0.png",
+        "sha256": "a3b0f6ba816431aa274c1648833e7cf537db8d5811346e7fd73a2de7a5185a5c",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "lw-halls-r1-1.png",
+        "sha256": "84a3f25da247bd6c430f203d1cc5c013a8d93992375acfc2c0e9f5717264d364",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "lw-halls-r1-2.png",
+        "sha256": "7019478a31b2389d610674693996796d1c1d0db9076a2811f458f9505e58f4c5",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "lw-halls-r1-3.png",
+        "sha256": "a9fa1842fa630c7c08473bfdbdae9f050f8314da4f96493ebe3b25bfa92ea2ee",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "lw-halls-r1-4.png",
+        "sha256": "dea6017ff8d0f0373c743f24177d1eb449a29c974ca8ef4e71eaf0f7e21e78fa",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "lw-halls-r1-5.png",
+        "sha256": "374a165c5907bb81b832330641f5580057b47e0909d60ca2b3b0ac910ab6049e",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "lw-halls-r1-6.png",
+        "sha256": "2c7157512c56238cdb18c9da4a44d113ef59b72d1159b6a0d126743672c9bc81",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "lw-halls-r1-7.png",
+        "sha256": "ab4efd8cfe9a715301413db917ed42bbda9e4285cefeef7819c09b655f34f054",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "lw-halls-r1-8.png",
+        "sha256": "233e878c7191c1a56814f71beccc39df2ddfd04b88009fad102a000051ce29c9",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "lw-halls-r1-9.png",
+        "sha256": "937086e7476ad9a7030ec87eade406fb037d2734ca935788014476eccbcabc61",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "lw-halls-r1-10.png",
+        "sha256": "0a38666f0f7c44c53fea7925b0dc510ed6ce0294f82228c8b662bf9c98d43ddc",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "lw-halls-r1-11.png",
+        "sha256": "275a029c0cc01963bdedc091d782c47607822b1db88706c3cf1a8ef031bdfb04",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "lw-halls-r1-12.png",
+        "sha256": "091ea701aacd866514096bdbca6b12ab0b5aa14da9ee04c071ac805f41d25557",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "lw-halls-r1-13.png",
+        "sha256": "1e3ea92b6ee138f12af08fa3d81a0bb7b663ee912651d7d66130b1aa540b0f58",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "lw-halls-r1-14.png",
+        "sha256": "1dfe57b68f820c4118c747b0ed38821b9177c3f0db46ceffc0aa87be00ed59a3",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "lw-halls-r1-15.png",
+        "sha256": "3f48c13517f9276c628a3a4b2da9775b94775b6fcc73412d7f8bacd918ef8004",
+        "width": 64,
+        "height": 64
+      }
+    ]
   }
 }

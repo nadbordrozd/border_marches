@@ -11,7 +11,10 @@ towns and buildings repainted without the yellow on 2026-11-27 (bead
 `border_marches-bzc.123`, see
 [Horde palette](#horde-palette-without-the-yellow-bzc123)); the Deepforge's
 town art added in the same style on 2026-11-27 (bead
-`border_marches-bzc.133`, see [Deepforge town art](#deepforge-town-art-bzc133)). Specialises
+`border_marches-bzc.133`, see [Deepforge town art](#deepforge-town-art-bzc133)); the Lost
+World's camp stage, backdrop and buildings added in the same style on
+2026-11-30 (bead `border_marches-bzc.215`, see
+[Lost World town art](#lost-world-town-art-bzc215)). Specialises
 [`../ART_DIRECTION.md`](../ART_DIRECTION.md) for the faction towns: their
 map sprites and their town-screen art (building sprites and backdrops).
 
@@ -228,6 +231,84 @@ recipe carries the negatives `yellow roofs, gold roofs, black smoke, lava`.
   Keystone Hall, `riveted-palisade`, `ironbound-wall` and `gun-keep` fort
   1-3.
 
+## Lost World town art (bzc.215)
+
+The sixth faction ([FACTION_LOST_WORLD.md](../../design/FACTION_LOST_WORLD.md#10-art),
+sections 10.1 and 10.3) follows the Deepforge section as its template. Its
+fort stage is reused; the camp stage, the backdrop and the 25 buildings of
+the Big Rock are new. Palette of section 10.1: brown thatch `#b4824a` /
+`#7a5530` (**no yellow or golden thatch**: every building recipe carries
+the negatives `yellow roofs, golden thatch`, the camp and backdrop
+`yellow roofs`), leopard-print hide tan `#d9a55b`
+with dark brown spots `#5a3a1e`, stone grey `#8b8378` / `#5d574f`, bone
+cream `#f1e3c0` / `#c9b48a`, crest orange `#fe7500` as the one hot accent,
+logs `#9b6529`, fern green `#3f7f3a` only in small props, dino blue
+`#2f5595` only on the eggs and the bathing dinosaur.
+
+- **Map towns.** Fort stage (fort 2-3): the existing `dinosaur-town-3x2`
+  (`chunky-towns/lost-world-fort-a`), thatched dome huts behind a log fence
+  with the T-Rex skull gate; it stays the fallback town of unknown and
+  neutral factions at every fort level. Camp stage (fort 0-1,
+  `dinosaur-camp-3x2`, `chunky-towns/lost-world-camp-a`): a big rounded grey
+  boulder with a cave mouth glowing with firelight, three leopard-hide cone
+  tents, a stone-ringed fire pit and a nest of speckled eggs behind a ring
+  of sharpened log stakes, with an arch of two curved cream bones lashed at
+  the top as the gate, centred over the entry cell (bone columns 95-144 of
+  240). No thatch domes, no skull or jaws (written out as negatives), so the
+  camp never reads as the fort. First take, style image the roadside inn.
+  The camp (163 x 131) is lower and narrower than the fort (192 x 150); its
+  owner flag stands on the right back tent's pole tips.
+- **Backdrop** (`lost-world-backdrop-a`): a sunny jungle clearing on the
+  native jungle green: a turquoise sky fading to warm orange, a blue-grey
+  plateau cliff and a small smoking volcano on the horizon, a patch of
+  trampled brown earth with giant three-toed footprints in the middle where
+  the town stands, giant ferns and palms at the edges, a nest of eggs and a
+  few bones only at the edges. Style image the Lost World fort town; first
+  take.
+- **Buildings.** Style image the Lost World fort town (`@lostWorld`) for
+  its outline, pixel size and chunky rounded huts, but with
+  **`color_palette: false`** (`@lwOpts`) and the colours as hex in the
+  subject: the reused fort's thatch is golden (`#d39e45`, `#f9c25e`), which
+  section 10.1 forbids for roofs, and its palette has no blue or green for
+  the Hot Springs' dinosaur, the Acid Pool or the ferns. The takes kept the
+  brown thatch. The halls are one building growing: a round thatched hut
+  with a leopard-hide door and a bone over it; an oval thatched longhouse
+  with a carved raptor head on its ridge beam; the longhouse on thick log
+  stilts under a tall thatch cone crowned with orange feathers (the grown
+  stages with the village hut as reference image). The first Town Hall
+  (`lw-halls-a#4`, 52 x 47) stood smaller in its tile than the hut and was
+  re-rolled bigger (`lw-halls-r1#13`, 54 x 51; a wide, low longhouse beside
+  a tall round hut). The fort family grows from a ring of sharpened log
+  stakes with the bone-arch gate, to a ring of stacked round boulders with
+  the same gate, to Thunder Rock, a fat stone tower on a crag under a big
+  leopard-hide drum. Two buildings must not share a silhouette: huts and
+  longhouses (halls), a log cabin (Tavern), a mossy boulder (Cave), a
+  rib-bone arch (Tyrant's Lair; a rib-bone shipyard was rejected for it), a
+  totem of dinosaur heads (Magic Guild), a tower on a crag (Thunder Rock; a
+  tusked stone lighthouse was rejected for it), a slim cairn with a fire
+  (the Signal Fire), a basket on stilts with no door (Resource Silo; a
+  silo with a door read as the village hut). Rejected as off-faction: horns
+  on a roof (goblin), skulls at a door or painted on a hall (undead; the
+  Spirit Lodge's smiling cartoon skull on a pole is the one skull, as the
+  design asks), a lone glowing blob of amber (lava), crystals for amber.
+  Seeds 215301-215317, 8 calls.
+- **Lookups.** The faction id `lost-world` (and the art family name
+  `dinosaur`) is registered in `townArt`, `buildingArt` and
+  `townBackdrop`; its building ids are FACTION_LOST_WORLD.md section 9 in
+  kebab case, `log-palisade`, `boulder-wall` and `thunder-rock` fort 1-3,
+  `the-hot-springs` the Keystone Hall, and the harbour's `shipyard`
+  (Dugout Yard), `lighthouse` (Signal Fire) and `admiralty` (Canoe
+  Council). Until the Big Rock tree replaces the MVP tree in code (bead
+  bzc.212), the MVP's `palisade` and `stockade` have no sprite and the
+  town screen shows them without a picture; `fort-1` to `fort-3` already
+  resolve to the new fort sprites. The map renderer still draws a Lost
+  World town with the level towns at levels 1-2 and the fort stage at
+  level 3 (`town3x2Asset`); staging it by fort level like the other
+  factions is left to the integration bead (bzc.217). The camp stage shows on the
+  town screen and in the side panel's town picture at fort 0-1.
+
+10 calls in all (camp 1, backdrop 1, buildings 8), US$0.82.
+
 ## Harbour buildings (bzc.159)
 
 The Shipyard, Lighthouse and Admiralty of every tree
@@ -258,11 +339,11 @@ a building. 8 calls, US$0.66.
 
 | Asset | Size (px) | Studio set | Game file | Lookup |
 | --- | --- | --- | --- | --- |
-| Map town, camp stage (fort 0-1) | 240 x 184 | `chunky-towns` | `public/assets/towns/{realm-village,restless-graveyard,horde-warcamp,candy-hamlet,dwarves-hamlet}-3x2.png` | `townArt(faction, fortLevel)` |
+| Map town, camp stage (fort 0-1) | 240 x 184 | `chunky-towns` | `public/assets/towns/{realm-village,restless-graveyard,horde-warcamp,candy-hamlet,dwarves-hamlet,dinosaur-camp}-3x2.png` | `townArt(faction, fortLevel)` |
 | Map town, fort stage (fort 2-3) | 240 x 184 | `chunky-towns` | `public/assets/towns/{realm-castle,restless-churchyard,candy-palace,dwarves-forgehall}-3x2.png`, `goblin-hold-3x2.png` | `townArt(faction, fortLevel)` |
-| Lost World town, 3x2 | 240 x 184 | `chunky-towns` | `public/assets/towns/dinosaur-town-3x2.png` | `town3x2Asset(obj)` |
+| Lost World town, 3x2 (its fort stage; the fallback town) | 240 x 184 | `chunky-towns` | `public/assets/towns/dinosaur-town-3x2.png` | `townArt`, `town3x2Asset(obj)` |
 | Level towns (Lost World, goblin; levels 1-3), neutral village | 88 x 96, 96 x 100, 96 x 104; 72 x 72 | `chunky-towns` | `public/assets/towns/{dinosaur,goblin}-city-{1,2,3}.png`, `village.png` | `townAsset(obj)`, the Lost World town screen |
-| Building sprite, one per building of each tree (25 x 5) | 64 x 64 | `chunky-buildings` | `public/assets/towns/buildings/<faction>/<building>.png` | `buildingArt(faction, building)` |
+| Building sprite, one per building of each tree (25 x 6) | 64 x 64 | `chunky-buildings` | `public/assets/towns/buildings/<faction>/<building>.png` | `buildingArt(faction, building)` |
 | Town-screen backdrop, one per faction | 256 x 224 (shown x2) | `town-backdrops` | `public/assets/towns/backdrops/<faction>.png` | `townBackdrop(faction)` |
 
 The lookups are in `src/assets/town-art.ts`; the data lists (building ids per
@@ -287,7 +368,7 @@ role aliases.
 | Horde (`goblins`) | rusty corrugated iron `#8c7d6e` with rust `#b0582c`, moss green `#6e8b3d` roofs, scrap planks `#8a5a32`, dull red `#8e3b2e` cloth, sharpened logs `#b8733a`, tawny spotted hide; no yellow (bzc.123) | a big spotted hide dome among moss-roofed rusty lean-tos behind a low stake fence with a horned-skull gate / the Warlord's Hold: a tall rusty boss hall under a moss roof and a scrap-wood lookout tower behind a thick stake wall |
 | Candy Kingdom (`candy`) | gingerbread `#b86b34` / `#7d4420`, royal icing `#fff4ec`, strawberry pink `#e2589b` / `#a8336c` roofs, candy-cane red `#e03a3e` and white stripes, mint `#7fd6b5`, sugar glass `#8fe3e8`; no purple | a fat gingerbread cottage with an icing-dripped pink roof among sweet-shop cottages behind a candy-cane fence with a crossed-cane gate / a tiered-cake palace with a cuckoo-clock tower and sugar-glass turrets behind a gingerbread wall with the crossed-cane gate between lollipops |
 | Deepforge (`dwarves`) | warm grey stone `#9a8f80` / `#6b6258`, verdigris `#3aa38f` / `#226b5d` roofs and caps, copper `#c7683a` / `#8a4325` domes and boilers, polished brass `#d9a634` on gates, gears and trim only, dark iron `#4a4f57` walls, a little white steam; no yellow roofs, no black smoke, no lava | a fat copper boiler-house with a brass smokestack among verdigris-roofed stone cottages, a water tower and a coal heap behind a riveted iron palisade with a round brass cog vault-door gate / a stepped stone boiler-hall in a rock face with a brass gear-and-clock front and twin copper smokestacks, copper domes and workshops behind a riveted iron wall with the cog gate between two squat cannon towers |
-| Lost World (`lost-world`) | tawny thatch, tawny hide with dark brown spots, cream bone, red-orange paint, basalt | one 3x2 stage: a huge thatched longhouse among plump huts behind a log fence with a dinosaur-skull gate; levels 1-3 grow from three huts round a totem |
+| Lost World (`lost-world`) | brown thatch `#b4824a` / `#7a5530` (the reused fort's is golden), leopard-print hide tan `#d9a55b` with dark brown spots `#5a3a1e`, stone grey `#8b8378`, bone cream `#f1e3c0`, crest orange `#fe7500`; fern green and dino blue only in small props; no yellow roofs (bzc.215) | a grey boulder with a firelit cave mouth among leopard-hide tents and an egg nest behind a ring of log stakes with a bone-arch gate / a huge thatched longhouse among plump huts behind a log fence with a T-Rex skull gate; levels 1-3 grow from three huts round a totem |
 
 ## Geometry
 
@@ -312,7 +393,7 @@ role aliases.
   provider framed two of them with white rows) to 256 x 224, drawn at x2
   (512 x 448) behind the town
   picture; the sky and horizon fill the top quarter, the native ground
-  (grass, wasteland, badlands, icing snow, basalt flagstones) the rest, with scenery only at
+  (grass, wasteland, badlands, icing snow, basalt flagstones, jungle) the rest, with scenery only at
   the edges.
 
 ## Readability

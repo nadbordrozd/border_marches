@@ -323,5 +323,10 @@
     "verdict": "REJECTED",
     "notes": "wider as asked, but the front wall is a flat straight slab, the cannon towers read as cooking pots and the many tiny houses are busier and less chunky than dwarves-fort-s1, which stays",
     "at": "2026-11-27T09:37:28.658Z"
+  },
+  "lost-world-camp-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "camp stage: grey boulder with a firelit cave mouth, three leopard-hide tents, a fire pit and an egg nest behind a ring of log stakes with the bone-arch gate centred; no thatch domes or skull gate, so it reads apart from the fort",
+    "at": "2026-11-30T15:59:30.525Z"
   }
 }

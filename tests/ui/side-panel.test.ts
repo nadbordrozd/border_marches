@@ -112,8 +112,9 @@ describe("town pictures (bead bzc.94)", () => {
     expect(row.thumb).toEqual(
       townThumbPlacement(townArt(town.faction, fortLevel(town))),
     );
-    // Lost World and neutral towns have no backdrop: a plain field.
-    const wild = { ...town, faction: "lost-world" as typeof town.faction };
+    // Neutral towns have no backdrop: a plain field (the Lost World has one
+    // since bead bzc.215).
+    const wild = { ...town, faction: "neutral" as typeof town.faction };
     s.towns[town.id] = wild;
     expect(townRow(s, town.id, false)!.backdrop).toBeNull();
   });

@@ -1,6 +1,7 @@
 /**
- * Town-screen art of the v0.2 factions, the Candy Kingdom and the Deepforge
- * (beads border_marches-bzc.15, bzc.114 and bzc.133; the harbour bzc.159,
+ * Town-screen art of the v0.2 factions, the Candy Kingdom, the Deepforge and
+ * the Lost World (beads border_marches-bzc.15, bzc.114, bzc.133 and bzc.215;
+ * the harbour bzc.159,
  * docs/art/classes/towns.md): one 64 x 64 building sprite per building of
  * each faction's tree and one 256 x 224 backdrop per faction. Studio sets
  * `chunky-buildings` (redrawn in the chunky map-town style, bead bzc.98)
@@ -17,7 +18,7 @@ import type { ImageAsset } from "./manifest";
 
 /** The factions with town-screen art, by their FactionId. */
 export type TownArtFaction =
-  "humans" | "undead" | "goblins" | "candy" | "dwarves";
+  "humans" | "undead" | "goblins" | "candy" | "dwarves" | "lost-world";
 
 export const TOWN_ART_FACTIONS: readonly TownArtFaction[] = [
   "humans",
@@ -25,6 +26,7 @@ export const TOWN_ART_FACTIONS: readonly TownArtFaction[] = [
   "goblins",
   "candy",
   "dwarves",
+  "lost-world",
 ];
 
 /** Side of a building sprite; the building stands bottom-centred, 2 px up. */
@@ -186,6 +188,35 @@ export const TOWN_BUILDING_IDS: Readonly<
     "admiralty",
     "the-great-boiler",
   ],
+  // The Big Rock (FACTION_LOST_WORLD.md section 9); its fort ids replace
+  // the MVP tree's Palisade and Stockade.
+  "lost-world": [
+    "village-hall",
+    "town-hall",
+    "city-hall",
+    "log-palisade",
+    "boulder-wall",
+    "thunder-rock",
+    "marketplace",
+    "resource-silo",
+    "magic-guild",
+    "tavern",
+    "cave",
+    "spitter-nest",
+    "raptor-pen",
+    "spirit-lodge",
+    "horn-grounds",
+    "tyrants-lair",
+    "bola-pit",
+    "acid-pool",
+    "fern-thicket",
+    "amber-pit",
+    "stamping-ground",
+    "shipyard",
+    "lighthouse",
+    "admiralty",
+    "the-hot-springs",
+  ],
 };
 
 /** The fort buildings of each faction, fort level 1 to 3. */
@@ -197,6 +228,7 @@ export const FORT_BUILDINGS: Readonly<
   goblins: ["stakes", "scrap-wall", "skull-tower"],
   candy: ["candy-cane-fence", "gingerbread-wall", "sugar-glass-keep"],
   dwarves: ["riveted-palisade", "ironbound-wall", "gun-keep"],
+  "lost-world": ["log-palisade", "boulder-wall", "thunder-rock"],
 };
 
 /** The Keystone Hall of each faction. */
@@ -206,6 +238,7 @@ export const KEYSTONE_BUILDINGS: Readonly<Record<TownArtFaction, string>> = {
   goblins: "great-flinger",
   candy: "the-four-oclock",
   dwarves: "the-great-boiler",
+  "lost-world": "the-hot-springs",
 };
 
 /**

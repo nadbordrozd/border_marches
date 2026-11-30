@@ -4,7 +4,8 @@
  * sprite of a building and the town-screen backdrop. Each lookup accepts
  * the game's faction ids ("humans", "undead", "goblins", "candy",
  * "dwarves", "lost-world") and the faction names ("realm", "restless",
- * "horde", "candy-kingdom", "deepforge"), and falls back instead of
+ * "horde", "candy-kingdom", "deepforge"; the Lost World's art family
+ * "dinosaur"), and falls back instead of
  * throwing, so a faction or building without art never breaks a screen.
  */
 import { TOWN_3X2_ASSETS, type Town3x2Asset } from "./manifest";
@@ -46,9 +47,11 @@ const SCREEN_FACTION: Readonly<Record<string, TownArtFaction>> = {
   "candy-kingdom": "candy",
   dwarves: "dwarves",
   deepforge: "dwarves",
+  "lost-world": "lost-world",
+  dinosaur: "lost-world",
 };
 
-/** The faction with town-screen art, or undefined (Lost World, neutral). */
+/** The faction with town-screen art, or undefined (neutral, unknown). */
 export function townArtFaction(factionId: string): TownArtFaction | undefined {
   return SCREEN_FACTION[factionId.toLowerCase()];
 }
@@ -56,11 +59,13 @@ export function townArtFaction(factionId: string): TownArtFaction | undefined {
 /**
  * The 3x2 map sprite of a town: the faction's "camp" stage at fort level
  * 0-1 and its "fort" stage at 2-3. Falls back to the faction's other stage,
- * then to the Lost World town (unknown factions).
+ * then to the Lost World town, its fort stage at every level (unknown
+ * factions and neutral towns).
  */
 export function townArt(factionId: string, fortLevel: number): Town3x2Asset {
-  const family = TOWN_ART_FAMILY[factionId.toLowerCase()] ?? "dinosaur";
-  const stage = fortLevel >= 2 ? "fort" : "camp";
+  const known = TOWN_ART_FAMILY[factionId.toLowerCase()];
+  const family = known ?? "dinosaur";
+  const stage = known !== undefined && fortLevel < 2 ? "camp" : "fort";
   const own = TOWN_3X2_ASSETS.filter((t) => t.faction === family);
   const art =
     own.find((t) => t.stage === stage) ??
@@ -81,8 +86,9 @@ export function normaliseBuildingId(id: string): string {
 }
 
 /**
- * The town-screen sprite of a building, or null when there is none (the
- * Lost World, neutral towns, unknown ids): the caller then shows no picture
+ * The town-screen sprite of a building, or null when there is none (neutral
+ * towns, unknown ids, the MVP Lost World's retired Palisade and Stockade):
+ * the caller then shows no picture
  * or the dwelling's creature portrait. Accepts names as well as ids, every
  * Magic Guild level ("magic-guild-3"), the shared role ids "fort-1" to
  * "fort-3" and "keystone-hall".
@@ -106,7 +112,7 @@ export function buildingArt(
   );
 }
 
-/** The town-screen backdrop of a faction, or null (Lost World, neutral). */
+/** The town-screen backdrop of a faction, or null (neutral, unknown). */
 export function townBackdrop(factionId: string): TownBackdropAsset | null {
   const faction = townArtFaction(factionId);
   if (faction === undefined) return null;
