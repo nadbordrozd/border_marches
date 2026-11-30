@@ -35,6 +35,12 @@ const TOWN_ART_FAMILY: Readonly<Record<string, Town3x2Asset["faction"]>> = {
   deepforge: "dwarves",
 };
 
+/**
+ * The art family of a town whose faction has none (the Warlord's Hold,
+ * unknown ids): the goblin town, as the map draws such a town (scene.ts).
+ */
+export const FALLBACK_TOWN_FAMILY: Town3x2Asset["faction"] = "goblin";
+
 const SCREEN_FACTION: Readonly<Record<string, TownArtFaction>> = {
   humans: "humans",
   realm: "humans",
@@ -59,12 +65,12 @@ export function townArtFaction(factionId: string): TownArtFaction | undefined {
 /**
  * The 3x2 map sprite of a town: the faction's "camp" stage at fort level
  * 0-1 and its "fort" stage at 2-3. Falls back to the faction's other stage,
- * then to the Lost World town, its fort stage at every level (unknown
- * factions and neutral towns).
+ * then to {@link FALLBACK_TOWN_FAMILY}'s fort stage at every level
+ * (unknown factions and neutral towns).
  */
 export function townArt(factionId: string, fortLevel: number): Town3x2Asset {
   const known = TOWN_ART_FAMILY[factionId.toLowerCase()];
-  const family = known ?? "dinosaur";
+  const family = known ?? FALLBACK_TOWN_FAMILY;
   const stage = known !== undefined && fortLevel < 2 ? "camp" : "fort";
   const own = TOWN_3X2_ASSETS.filter((t) => t.faction === family);
   const art =

@@ -129,7 +129,7 @@ describe("mapAction: targets", () => {
   it("enters an own town, opens it with the hero inside or no hero", () => {
     const own = {
       ...town("t", 6, 2, 0),
-      data: { faction: "lost-world", owner: 0, name: "Oathmere" },
+      data: { faction: "humans", owner: 0, name: "Oathmere" },
     };
     const s = world(field(12, 5), [own]);
     expect(at(s, 6, 2)).toEqual({ cursor: "town", text: "Enter Oathmere" });

@@ -154,8 +154,11 @@ import type { WorldRect } from "./terrain-plan";
 const CELL = CELL_PX;
 export const ZOOM_STEPS = [0.75, 1, 1.5, 2] as const;
 export const DEFAULT_ZOOM = 0.75;
-/** The hero sprite drawn when a MapHero names none. */
-export const DEFAULT_HERO = "dinosaur-chieftain";
+/**
+ * The hero sprite drawn when a MapHero names none: the Knight Errant, as
+ * PLACEHOLDER_HERO (src/assets/unit-art.ts).
+ */
+export const DEFAULT_HERO = "hero-knight-errant";
 /** Cells per side of a cached chunk. */
 export const CHUNK_CELLS = 8;
 const CHUNK_PX = CHUNK_CELLS * CELL;

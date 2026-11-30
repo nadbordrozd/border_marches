@@ -13,6 +13,7 @@ import type {
 } from "../../../src/core/map/types.ts";
 import { validateMap } from "../../../src/core/map/types.ts";
 import { newGame } from "../../../src/core/game/index.ts";
+import { START_TOWN_FACTION } from "../../../src/data/defaults.ts";
 import type { CommandResult, GameState } from "../../../src/core/game/index.ts";
 
 const CODES: Record<string, MapCell> = {
@@ -111,7 +112,11 @@ export function mine(
   };
 }
 
-/** A 1x1 town (entrance only) so tests stay small. */
+/**
+ * A 1x1 town (entrance only) so tests stay small. An owned town takes its
+ * owner's faction (the default faction unless the game says otherwise); an
+ * unowned one is the Warlord's Hold.
+ */
 export function town(
   id: string,
   x: number,
@@ -125,7 +130,7 @@ export function town(
     y,
     footprint: { w: 1, h: 1 },
     blocked: [],
-    data: { faction: owner === null ? "goblin" : "lost-world", owner },
+    data: { faction: owner === null ? "goblin" : START_TOWN_FACTION, owner },
   };
 }
 

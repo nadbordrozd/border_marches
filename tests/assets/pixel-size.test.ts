@@ -103,7 +103,7 @@ describe("the map's pixel grid", () => {
         object("t", "town", 1, 3, 2, { faction: "candy" }),
         object("m", "mine", 4, 2, 1, { resource: "gold" }),
         object("p", "pickup", 6, 1, 1, { resource: "wood" }),
-        object("c", "monster", 8, 1, 1, { creature: "raptor" }),
+        object("c", "monster", 8, 1, 1, { creature: "wolf-rider" }),
       ]),
     ];
     const scaled = entries

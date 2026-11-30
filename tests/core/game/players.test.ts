@@ -33,14 +33,21 @@ import {
   town,
 } from "./helpers.ts";
 
-const HP = {
-  caveman: getCreature("caveman").hp,
-  spitter: getCreature("spitter").hp,
-};
+/** The HP of an army, or of one creature of each of its stacks. */
+function armyHp(
+  army: GameState["heroes"][number]["army"],
+  oneEach = false,
+): number {
+  let hp = 0;
+  for (const s of army) {
+    if (s !== null) hp += (oneEach ? 1 : s.count) * getCreature(s.creature).hp;
+  }
+  return hp;
+}
 
-const LW: PlayerSetup[] = [
-  { kind: "human", faction: "lost-world" },
-  { kind: "ai", faction: "lost-world" },
+const PLAYERS: PlayerSetup[] = [
+  { kind: "human", faction: "humans" },
+  { kind: "ai", faction: "humans" },
 ];
 
 /** Player 0: town (0,1), hero (1,1). Player 1: town (11,1), hero (10,1). */
@@ -55,7 +62,7 @@ function twoPlayers(
     objects.push(heroStart(x, y, 1));
   }
   const s = newGame(buildMap(field(12, 3), [...objects, ...extra]), {
-    players: LW,
+    players: PLAYERS,
   });
   // These tests start from empty towns: send the starting militia
   // (RULES_V2 5.5) home.
@@ -99,8 +106,8 @@ describe("new multi-player game", () => {
   it("sets up players, colours, heroes and distinct tavern offers", () => {
     const s = twoPlayers();
     expect(s.players.map((p) => [p.id, p.kind, p.colour, p.faction])).toEqual([
-      [0, "human", "red", "lost-world"],
-      [1, "ai", "blue", "lost-world"],
+      [0, "human", "red", "humans"],
+      [1, "ai", "blue", "humans"],
     ]);
     expect(s.currentPlayer).toBe(0);
     expect(s.heroes.map((h) => [h.id, h.owner])).toEqual([
@@ -114,7 +121,7 @@ describe("new multi-player game", () => {
     const all = [...offered, ...onMap];
     expect(new Set(all).size).toBe(6);
     for (const id of all) expect(s.pool).not.toContain(id);
-    expect(s.pool).toHaveLength(rosterFor(["lost-world"]).length - 6);
+    expect(s.pool).toHaveLength(rosterFor(["humans"]).length - 6);
     expect(s.scenario).toBeNull();
   });
 
@@ -234,7 +241,7 @@ describe("captures and flags", () => {
 
   it("fights the garrison of a defended town, then captures it", () => {
     const s = cloneState(twoPlayers([], { hero1: null }));
-    s.towns["t1"]!.garrison[0] = { creature: "caveman", count: 5 };
+    s.towns["t1"]!.garrison[0] = { creature: "squire", count: 5 };
     const at = attack(s, "hero-0", 11, 1);
     expect(at.pendingBattle).toEqual({
       kind: "town",
@@ -280,7 +287,7 @@ describe("hero against hero", () => {
       fromHeroId: "hero-1",
       artifacts: ["thinking-cap", "tin-sabre"],
     });
-    expect(state.heroes[0]!.xp).toBe(18 * HP.caveman + 6 * HP.spitter);
+    expect(state.heroes[0]!.xp).toBe(armyHp(s.heroes[1]!.army));
     expect(state.players[1]!.eliminated).toBe(false);
     expect(state.heroes[0]).toMatchObject({ x: 9, y: 1 });
   });
@@ -289,15 +296,15 @@ describe("hero against hero", () => {
     const at = attack(twoPlayers(), "hero-0", 10, 1);
     const { state } = ok(fightPendingBattle(at, lose));
     expect(state.heroes[0]!.alive).toBe(false);
-    expect(state.heroes[1]!.xp).toBe(18 * HP.caveman + 6 * HP.spitter);
+    expect(state.heroes[1]!.xp).toBe(armyHp(at.heroes[0]!.army));
     expect(state.status).toBe("playing");
   });
 
   it("a hero in its town fights first with the fort, then the garrison", () => {
     const s = cloneState(twoPlayers());
     s.heroes[1]!.x = 11; // standing in its town
-    s.towns["t1"]!.buildings.push("palisade");
-    s.towns["t1"]!.garrison[0] = { creature: "caveman", count: 5 };
+    s.towns["t1"]!.buildings.push("fort-1");
+    s.towns["t1"]!.garrison[0] = { creature: "squire", count: 5 };
     const at = attack(s, "hero-0", 11, 1);
     expect(at.pendingBattle).toEqual({
       kind: "hero",
@@ -324,7 +331,9 @@ describe("hero against hero", () => {
       heroId: "hero-0",
     });
     // The attacker keeps its losses into the second battle.
-    expect(battleSetup(first)!.attacker.stacks[0]!.count).toBe(15);
+    expect(battleSetup(first)!.attacker.stacks[0]!.count).toBe(
+      s.heroes[0]!.army[0]!.count - 3,
+    );
     const second = ok(fightPendingBattle(first, winLosing(0))).state;
     expect(second.towns["t1"]!.owner).toBe(0);
     expect(second.players[1]!.eliminated).toBe(true);
@@ -352,7 +361,7 @@ describe("retreat", () => {
     expect(state.heroes[0]!.alive).toBe(false);
     expect(state.heroes[1]!.backpack).toEqual([]);
     // XP only for what was killed before the retreat: one of each stack.
-    expect(state.heroes[1]!.xp).toBe(HP.caveman + HP.spitter);
+    expect(state.heroes[1]!.xp).toBe(armyHp(at.heroes[0]!.army, true));
     const offer = tavernOffer(state, 0);
     expect(offer).toContainEqual({
       defId: state.heroes[0]!.defId,
@@ -368,7 +377,7 @@ describe("retreat", () => {
       x: 0,
       y: 1,
     });
-    expect(back.heroes[0]!.army[0]).toEqual({ creature: "caveman", count: 18 });
+    expect(back.heroes[0]!.army).toEqual(s.heroes[0]!.army);
   });
 
   it("drops a retreated entry at the second weekly refresh", () => {

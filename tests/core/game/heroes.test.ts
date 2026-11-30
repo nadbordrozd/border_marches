@@ -33,7 +33,7 @@ import {
   type GameState,
   type HeroState,
 } from "../../../src/core/game/index.ts";
-import { CHIEFTAIN, HERO_CLASSES } from "../../../src/data/classes.ts";
+import { HERO_CLASSES, WARLORD } from "../../../src/data/classes.ts";
 import { PRIMARY_STATS } from "../../../src/data/effects.ts";
 import { getSkill } from "../../../src/data/skills.ts";
 import { spellInfo } from "../../../src/core/magic/catalog.ts";
@@ -41,13 +41,18 @@ import { FEATS } from "../../../src/data/feats.ts";
 import { HERO_ROSTER } from "../../../src/data/players.ts";
 import { buildMap, errorOf, field, gameOn, ok } from "./helpers.ts";
 
-/** A one-hero game whose hero has no specialty and only `skills`. */
+/**
+ * A one-hero game whose hero is a Warlord (a might class whose pattern
+ * begins A, D, A) with no specialty and only `skills`; its army is the
+ * default faction's.
+ */
 function plain(
   skills: Array<{ id: string; rank: number }> = [],
   edit: (h: HeroState) => void = () => {},
 ): GameState {
   const s = cloneState(gameOn(field(8, 3), []));
   const h = s.heroes[0]!;
+  h.heroClass = "warlord";
   h.defId = "nobody";
   h.skills = skills;
   edit(h);
@@ -93,7 +98,7 @@ describe("classes (RULES_V2 3.1, 3.6)", () => {
     const h = newHeroState("h", def, 0, 0, 0);
     expect(h).toMatchObject({ attack: 2, defense: 2, power: 1, lore: 1 });
     expect(h.mana).toBe(10);
-    // Cavemen are the slowest (Speed 4): 1300 + 50 x 4 (RULES_V2 3.9).
+    // Speed 4 at the slowest: 1300 + 50 x 4 (RULES_V2 3.9).
     expect(h.maxMp).toBeGreaterThanOrEqual(1500);
     // A Skill specialty: rank 2 in place of the class skill it replaces.
     const spec = def.specialty as { skill: string; replaces: string };
@@ -110,8 +115,8 @@ describe("XP and levels (RULES_V2 3.2, 3.3)", () => {
     gainXp(h, 1800, events); // level 4
     expect(h.level).toBe(4);
     expect(h.pendingLevelUps).toBe(3);
-    // Chieftain pattern A, D, A, P, ...: levels 2, 3, 4.
-    expect(CHIEFTAIN.pattern.slice(0, 3)).toEqual([
+    // Warlord pattern A, D, A, P, ...: levels 2, 3, 4.
+    expect(WARLORD.pattern.slice(0, 3)).toEqual([
       "attack",
       "defense",
       "attack",
@@ -167,7 +172,7 @@ describe("skill offers (RULES_V2 3.3)", () => {
   it("weights school skills by the wheel: allied x4, opposed x1, else x2", () => {
     const s = plain([{ id: "covenant", rank: 1 }]); // Accord
     const h = hero(s);
-    const w = CHIEFTAIN.weights;
+    const w = WARLORD.weights;
     // Bloom is allied to Accord; Hush is opposed; Onslaught is not a school.
     expect(skillWeight(h, "greencraft", 1)).toBe((w.greencraft ?? 0) * 4);
     expect(skillWeight(h, "quietus", 1)).toBe((w.quietus ?? 0) * 1);
@@ -349,11 +354,11 @@ describe("hook framework: adventure numbers (RULES_V2 2.3, 3.1, 3.9)", () => {
       h.worn[8] = "seven-furlong-boots";
     });
     const h = hero(s);
-    // Cavemen Speed 4: base 1500; +30%; floor.
+    // Longbowmen Speed 4: base 1500; +30%; floor.
     expect(movementBreakdown(h)).toMatchObject({ base: 1500, percent: 30 });
     expect(movementPoints(h)).toBe(1950);
     h.army = [
-      { creature: "t-rex", count: 1 },
+      { creature: "knight", count: 1 },
       null,
       null,
       null,
@@ -361,7 +366,7 @@ describe("hook framework: adventure numbers (RULES_V2 2.3, 3.1, 3.9)", () => {
       null,
       null,
     ];
-    // A T-rex alone sets the base by its own Speed, clamped to 2..8.
+    // A Knight alone sets the base by its own Speed, clamped to 2..8.
     expect(movementBreakdown(h).base).toBeGreaterThanOrEqual(1400);
     h.mpDebt = 300;
     startHeroDay(h);
@@ -383,14 +388,14 @@ describe("hook framework: adventure numbers (RULES_V2 2.3, 3.1, 3.9)", () => {
     const map = buildMap(["gjbw"], []);
     const t1 = plain([{ id: "trailcraft", rank: 1 }]);
     const p1 = terrainProfile(hero(t1));
-    expect(stepCost(map, p1, 0, 0, 1, 0)).toBe(100); // jungle native
-    expect(stepCost(map, p1, 1, 0, 2, 0)).toBe(100); // badlands 125 - 25
+    expect(stepCost(map, p1, 0, 0, 1, 0)).toBe(125); // jungle 150 - 25
+    expect(stepCost(map, p1, 1, 0, 2, 0)).toBe(100); // badlands native
     expect(stepCost(map, p1, 2, 0, 3, 0)).toBe(125); // wasteland 150 - 25
     const gal = plain([], (h) => {
       h.worn[8] = "galoshes";
     });
     expect(stepCost(map, terrainProfile(hero(gal)), 2, 0, 3, 0)).toBe(100);
-    expect(stepCost(map, terrainProfile(hero(gal)), 1, 0, 2, 0)).toBe(125);
+    expect(stepCost(map, terrainProfile(hero(gal)), 0, 0, 1, 0)).toBe(150);
   });
 
   it("pays income from skills, artifacts and Resource specialties", () => {

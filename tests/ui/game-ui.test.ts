@@ -104,7 +104,7 @@ describe("format", () => {
     const s = game();
     const hero = s.heroes[0]!;
     expect(describeCell(s, 0, hero.x, hero.y)).toBe(
-      `${hero.name}, your Chieftain`,
+      `${hero.name}, your Knight Errant`,
     );
     const town = s.map.objects.find(
       (o) => o.kind === "town" && o.data["owner"] === 0,
@@ -165,8 +165,8 @@ describe("save", () => {
     const storage = fakeStorage();
     const s = newGame(generateMap(7, { size: "S" }), {
       players: [
-        { kind: "human", faction: "lost-world" },
-        { kind: "ai", faction: "lost-world" },
+        { kind: "human", faction: "humans" },
+        { kind: "ai", faction: "undead" },
       ],
     });
     saveGame(storage, s);

@@ -45,8 +45,9 @@ describe("formatMultiplier", () => {
 });
 
 describe("summarizePreview", () => {
-  it("shows FACTION_LOST_WORLD 4.1 without the combo: 42 dealt, 118 back", () => {
-    // Raptors (hero +2/+2) hit a fresh stack of 19 Orc Brutes alone.
+  it("shows a lone attack and its retaliation: 42 dealt, 118 back", () => {
+    // Raptors (hero +2/+2) hit a fresh stack of 19 Orc Brutes alone: the
+    // MVP example, its numbers pinned (pinned-stats.ts).
     const s = battle(
       [unit("raptor", 7, at(6, 5))],
       [unit("orc-brute", 19, at(7, 5))],

@@ -22,9 +22,11 @@
  *
  * With `options.players` the map is first given exactly that many starts
  * ({@link prepareStarts}); without it, the map's own starts decide the
- * players (player 0 human, the rest AI, all Lost World).
+ * players (player 0 human, the rest AI). A player that `options.players`
+ * does not give a faction plays {@link DEFAULT_FACTION} (the Realm).
  */
 import { getCreature, isCreatureId } from "../../data/creatures.ts";
+import { DEFAULT_FACTION } from "../../data/defaults.ts";
 import { STARTING_RESOURCES, RESOURCE_IDS } from "../../data/economy.ts";
 import { townTree } from "../../data/factions.ts";
 import { HOLD_GARRISON, HOLD_NAME } from "../../data/neutrals.ts";
@@ -252,7 +254,7 @@ export function newGame(
   ids.forEach((id) => {
     setups.set(id, {
       kind: id === 0 ? "human" : "ai",
-      faction: "lost-world",
+      faction: DEFAULT_FACTION,
       ...opts.players?.[id],
     });
   });

@@ -41,8 +41,8 @@ function twoPlayers(extra: MapObject[] = []): GameState {
     ]),
     {
       players: [
-        { kind: "human", faction: "lost-world" },
-        { kind: "ai", faction: "lost-world" },
+        { kind: "human", faction: "humans" },
+        { kind: "ai", faction: "humans" },
       ],
     },
   );
@@ -78,9 +78,9 @@ describe("SimpleAi and runAiTurn", () => {
     expect(after.collected).toEqual(["gold"]);
     expect(after.day).toBe(2);
     expect(after.currentPlayer).toBe(0);
-    // Cavemen recruited into the garrison (the hero is not in town).
-    expect(after.towns["t1"]!.garrison[0]?.creature).toBe("caveman");
-    expect(after.towns["t1"]!.dwellings.caveman?.available).toBe(0);
+    // Squires recruited into the garrison (the hero is not in town).
+    expect(after.towns["t1"]!.garrison[0]?.creature).toBe("squire");
+    expect(after.towns["t1"]!.dwellings.squire?.available).toBe(0);
     expect(turn.events).toContainEqual({ type: "turn", player: 0 });
   });
 
@@ -157,7 +157,7 @@ describe("map starts", () => {
     const s = newGame(generateMap(11, { size }), {
       players: Array.from({ length: n }, (_, i) => ({
         kind: i === 0 ? ("human" as const) : ("ai" as const),
-        faction: "lost-world" as const,
+        faction: "humans" as const,
       })),
     });
     expect(s.players).toHaveLength(n);
@@ -217,7 +217,10 @@ describe("AI level-ups (RULES_V2 3.3)", () => {
 
 describe("v1 states", () => {
   it("upgrade into a one-player v2 game", () => {
-    const v2 = newGame(generateMap(5, { size: "S" }));
+    // A v1 player plays the Lost World (core/game/migrate.ts).
+    const v2 = newGame(generateMap(5, { size: "S" }), {
+      players: [{ kind: "human", faction: "lost-world" }],
+    });
     // Strip the v2 fields to get the v1 shape.
     const v1 = JSON.parse(JSON.stringify(v2)) as Record<string, unknown> & {
       players: Array<Record<string, unknown>>;

@@ -186,7 +186,12 @@ describe("the Gingerbread Cottage", () => {
 
 describe("the Sugar Fountain", () => {
   it("gives every stack +1 Speed until the next battle ends, never stacking", () => {
-    const s0 = gameOn(field(4, 3), [site("sf", "sugar-fountain", 1, 2)], 0, 2);
+    // A hero with no specialty or skills: only the fountain moves Speed.
+    const s0 = structuredClone(
+      gameOn(field(4, 3), [site("sf", "sugar-fountain", 1, 2)], 0, 2),
+    );
+    hero(s0).defId = "nobody";
+    hero(s0).skills = [];
     expect(heroBattleProfile(hero(s0)).stacks.some((m) => m.speed !== 0)).toBe(
       false,
     );

@@ -37,8 +37,8 @@ import {
 } from "./helpers.ts";
 
 const HP = {
-  caveman: getCreature("caveman").hp,
-  spitter: getCreature("spitter").hp,
+  squire: getCreature("squire").hp,
+  longbowman: getCreature("longbowman").hp,
   goblin: getCreature("goblin").hp,
 };
 
@@ -69,8 +69,8 @@ function twoPlayers(extra: MapObject[] = []): GameState {
     ]),
     {
       players: [
-        { kind: "human", faction: "lost-world" },
-        { kind: "ai", faction: "lost-world" },
+        { kind: "human", faction: "humans" },
+        { kind: "ai", faction: "humans" },
       ],
     },
   );
@@ -136,9 +136,9 @@ describe("mutual wipe: hero against neutrals", () => {
     const { state, events } = ok(fightPendingBattle(s, wipe("attacker")));
     const hero = state.heroes[0]!;
     expect(hero.alive).toBe(true);
-    // Cavemen (fight value 60) are weaker than Spitters (122).
+    // Squires (fight value 80) are weaker than Longbowmen (131).
     expect(hero.army.filter((x) => x !== null)).toEqual([
-      { creature: "caveman", count: 1 },
+      { creature: "squire", count: 1 },
     ]);
     expect(hero.xp).toBe(10 * HP.goblin);
     expect(state.monsters["m"]).toBeUndefined();
@@ -172,9 +172,9 @@ describe("mutual wipe: hero against hero", () => {
     expect(state.pool).toContain(attacker!.defId);
     expect(defender!.alive).toBe(true);
     expect(defender!.army.filter((x) => x !== null)).toEqual([
-      { creature: "caveman", count: 1 },
+      { creature: "squire", count: 1 },
     ]);
-    expect(defender!.xp).toBe(18 * HP.caveman + 6 * HP.spitter);
+    expect(defender!.xp).toBe(13 * HP.squire + 6 * HP.longbowman);
     expect(defender!.backpack).toEqual(["tin-sabre"]);
     expect(events).toContainEqual(
       expect.objectContaining({ type: "last-stand", side: "defender" }),
@@ -190,7 +190,7 @@ describe("mutual wipe: hero against hero", () => {
     const fight = attack(p1, "hero-1", 0, 1);
     expect(fight.pendingBattle).toMatchObject({ kind: "town", objectId: "t0" });
     expect(battleSetup(fight)?.attacker.stacks).toEqual([
-      { creature: "caveman", count: 1 },
+      { creature: "squire", count: 1 },
     ]);
   });
 });
@@ -199,8 +199,8 @@ describe("mutual wipe: hero against a defended town", () => {
   function defended(): GameState {
     const s = cloneState(twoPlayers());
     s.heroes[1]!.x = 11; // standing in its town
-    s.towns["t1"]!.garrison[0] = { creature: "caveman", count: 5 };
-    s.towns["t1"]!.garrison[1] = { creature: "spitter", count: 2 };
+    s.towns["t1"]!.garrison[0] = { creature: "squire", count: 5 };
+    s.towns["t1"]!.garrison[1] = { creature: "longbowman", count: 2 };
     return attack(s, "hero-0", 11, 1);
   }
 
@@ -211,13 +211,13 @@ describe("mutual wipe: hero against a defended town", () => {
     expect(state.pendingBattle).toBeNull();
     expect(state.heroes[0]!.alive).toBe(false);
     expect(state.heroes[1]!.army.filter((x) => x !== null)).toEqual([
-      { creature: "caveman", count: 1 },
+      { creature: "squire", count: 1 },
     ]);
     expect(state.towns["t1"]!.owner).toBe(1);
     // The garrison was never fought.
     expect(state.towns["t1"]!.garrison.slice(0, 2)).toEqual([
-      { creature: "caveman", count: 5 },
-      { creature: "spitter", count: 2 },
+      { creature: "squire", count: 5 },
+      { creature: "longbowman", count: 2 },
     ]);
   });
 
@@ -228,7 +228,7 @@ describe("mutual wipe: hero against a defended town", () => {
     expect(state.pendingBattle).toBeNull();
     expect(state.towns["t1"]!.owner).toBe(1);
     expect(state.towns["t1"]!.garrison.filter((x) => x !== null)).toEqual([
-      { creature: "caveman", count: 1 },
+      { creature: "squire", count: 1 },
     ]);
     expect(events.some((e) => e.type === "town-captured")).toBe(false);
     expect(state.heroes[0]!.alive).toBe(false);
@@ -252,7 +252,8 @@ describe("the engine's mutual wipe reaches the game", () => {
     expect(result).toEqual({
       winner: "defender",
       attacker: [0, 0],
-      defender: [0, 0],
+      // An Enchanter's three stacks.
+      defender: [0, 0, 0],
     });
     const { state } = ok(applyBattleResult(at, result));
     expect(state.pendingBattle).toBeNull();

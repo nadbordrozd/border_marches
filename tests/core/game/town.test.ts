@@ -7,15 +7,34 @@ import {
   marketQuote,
   marketTrade,
   moveHeroAlong,
+  newGame,
   recruit,
   transferStack,
   type GameState,
 } from "../../../src/core/game/index.ts";
-import { errorOf, field, gameOn, ok, town } from "./helpers.ts";
+import {
+  buildMap,
+  errorOf,
+  field,
+  gameOn,
+  heroStart,
+  ok,
+  town,
+} from "./helpers.ts";
 
-/** Hero at (0,0), own town at (2,0) (hero outside). */
+/**
+ * Hero at (0,0), own town at (2,0) (hero outside): the default faction's
+ * (the Realm's), its hero a Knight Errant with 13 Squires and 6 Longbowmen.
+ */
 function start(): GameState {
   return gameOn(field(5, 1), [town("t", 2, 0, 0)], 0, 0);
+}
+
+/** As {@link start}, a Lost World town (its MVP tree's Stockade). */
+function lostWorldStart(): GameState {
+  return newGame(buildMap(field(5, 1), [heroStart(0, 0), town("t", 2, 0, 0)]), {
+    players: [{ kind: "human", faction: "lost-world" }],
+  });
 }
 
 function withResources(
@@ -61,15 +80,15 @@ describe("build", () => {
 
   it("checks requirements, duplicates, start buildings and resources", () => {
     const s = start();
-    expect(errorOf(build(s, "t", "raptor-pen"))).toBe("requirements");
+    expect(errorOf(build(s, "t", "barracks"))).toBe("requirements");
     expect(errorOf(build(s, "t", "city-hall"))).toBe("requirements");
     expect(errorOf(build(s, "t", "village-hall"))).toBe("already-built");
-    expect(errorOf(build(s, "t", "cave"))).toBe("already-built");
+    expect(errorOf(build(s, "t", "squires-hall"))).toBe("already-built");
     expect(
       errorOf(build(withResources(s, { wood: 4 }), "t", "town-hall")),
     ).toBe("resources");
-    expect(errorOf(build(s, "nowhere", "palisade"))).toBe("unknown-town");
-    expect(buildStatus(s, "t", "palisade")).toBe("ok");
+    expect(errorOf(build(s, "nowhere", "fort-1"))).toBe("unknown-town");
+    expect(buildStatus(s, "t", "fort-1")).toBe("ok");
 
     let r = withResources(s, {
       gold: 100000,
@@ -77,23 +96,30 @@ describe("build", () => {
       ore: 100,
       essence: 100,
     });
-    for (const b of ["palisade", "town-hall", "city-hall"] as const) {
+    for (const b of [
+      "fort-1",
+      "town-hall",
+      "marketplace",
+      "city-hall",
+    ] as const) {
       r = days(ok(build(r, "t", b)).state, 1);
     }
     expect(r.towns["t"]!.buildings).toEqual([
       "village-hall",
       "town-hall",
       "city-hall",
-      "palisade",
-      "cave",
+      "fort-1",
+      "marketplace",
+      "tavern",
+      "squires-hall",
     ]);
-    expect(buildStatus(r, "t", "raptor-pen")).toBe("ok");
-    expect(buildStatus(r, "t", "tyrants-lair")).toBe("requirements");
+    expect(buildStatus(r, "t", "barracks")).toBe("ok");
+    expect(buildStatus(r, "t", "slayers-lodge")).toBe("requirements");
   });
 
   it("stocks a new dwelling with one week's growth", () => {
-    const s = ok(build(start(), "t", "spitter-nest")).state;
-    expect(s.towns["t"]!.dwellings.spitter).toEqual({
+    const s = ok(build(start(), "t", "archery-range")).state;
+    expect(s.towns["t"]!.dwellings.longbowman).toEqual({
       available: 9,
       remainder: 0,
     });
@@ -115,10 +141,10 @@ describe("income and growth", () => {
     s = withResources(s, { gold: 100000, wood: 100, ore: 100, essence: 100 });
     s = days(ok(build(s, "t", "town-hall")).state, 1);
     expect(dailyIncome(s, 0).gold).toBe(1000);
-    s = days(ok(build(s, "t", "palisade")).state, 1);
+    s = days(ok(build(s, "t", "fort-1")).state, 1);
+    s = days(ok(build(s, "t", "marketplace")).state, 1);
     s = days(ok(build(s, "t", "city-hall")).state, 1);
     expect(dailyIncome(s, 0).gold).toBe(2000);
-    s = days(ok(build(s, "t", "marketplace")).state, 1);
     s = ok(build(s, "t", "resource-silo")).state;
     expect(dailyIncome(s, 0)).toEqual({
       gold: 2000,
@@ -131,17 +157,21 @@ describe("income and growth", () => {
   it("grows dwellings on day 1 of each week from week 2", () => {
     let s = days(start(), 6);
     expect(s.day).toBe(7);
-    expect(s.towns["t"]!.dwellings.caveman!.available).toBe(14);
+    expect(s.towns["t"]!.dwellings.squire!.available).toBe(14);
     const { state, events } = ok(endDay(s));
     expect(state.day).toBe(8);
     expect(events).toContainEqual({ type: "new-week", day: 8 });
-    expect(state.towns["t"]!.dwellings.caveman!.available).toBe(28);
+    expect(state.towns["t"]!.dwellings.squire!.available).toBe(28);
     s = days(state, 6);
-    expect(s.towns["t"]!.dwellings.caveman!.available).toBe(28);
+    expect(s.towns["t"]!.dwellings.squire!.available).toBe(28);
   });
 
   it("applies the Stockade's alternating +50%", () => {
-    let s = withResources(start(), { gold: 100000, wood: 100, ore: 100 });
+    let s = withResources(lostWorldStart(), {
+      gold: 100000,
+      wood: 100,
+      ore: 100,
+    });
     s = days(ok(build(s, "t", "spitter-nest")).state, 1);
     s = days(ok(build(s, "t", "palisade")).state, 1);
     s = ok(build(s, "t", "stockade")).state;
@@ -170,52 +200,52 @@ describe("income and growth", () => {
 
 describe("recruit", () => {
   it("sends recruits to the garrison when the hero is away", () => {
-    const { state } = ok(recruit(start(), "t", "caveman", 10));
-    expect(state.players[0]!.resources.gold).toBe(7000);
-    expect(state.towns["t"]!.dwellings.caveman!.available).toBe(4);
+    const { state } = ok(recruit(start(), "t", "squire", 10));
+    expect(state.players[0]!.resources.gold).toBe(7500 - 10 * 45);
+    expect(state.towns["t"]!.dwellings.squire!.available).toBe(4);
     // On top of the starting militia of 14 (RULES_V2 5.5).
     expect(state.towns["t"]!.garrison[0]).toEqual({
-      creature: "caveman",
+      creature: "squire",
       count: 14 + 10,
     });
     expect(state.heroes[0]!.army[0]).toEqual({
-      creature: "caveman",
-      count: 18,
+      creature: "squire",
+      count: 13,
     });
   });
 
   it("merges recruits into the hero's army when the hero is in town", () => {
     const s = heroInTown(start());
-    const { state } = ok(recruit(s, "t", "caveman", 14));
+    const { state } = ok(recruit(s, "t", "squire", 14));
     expect(state.heroes[0]!.army[0]).toEqual({
-      creature: "caveman",
-      count: 32,
+      creature: "squire",
+      count: 27,
     });
     // The garrison keeps just its starting militia (RULES_V2 5.5).
     expect(state.towns["t"]!.garrison[0]).toEqual({
-      creature: "caveman",
+      creature: "squire",
       count: 14,
     });
-    const forced = ok(recruit(s, "t", "caveman", 4, "garrison")).state;
+    const forced = ok(recruit(s, "t", "squire", 4, "garrison")).state;
     expect(forced.towns["t"]!.garrison[0]).toEqual({
-      creature: "caveman",
+      creature: "squire",
       count: 14 + 4,
     });
-    expect(errorOf(recruit(start(), "t", "caveman", 1, "hero"))).toBe(
+    expect(errorOf(recruit(start(), "t", "squire", 1, "hero"))).toBe(
       "not-in-town",
     );
   });
 
   it("checks stock, cost, dwellings and counts", () => {
     const s = start();
-    expect(errorOf(recruit(s, "t", "caveman", 15))).toBe("stock");
-    expect(errorOf(recruit(s, "t", "caveman", 0))).toBe("bad-count");
-    expect(errorOf(recruit(s, "t", "raptor", 1))).toBe("no-dwelling");
+    expect(errorOf(recruit(s, "t", "squire", 15))).toBe("stock");
+    expect(errorOf(recruit(s, "t", "squire", 0))).toBe("bad-count");
+    expect(errorOf(recruit(s, "t", "man-at-arms", 1))).toBe("no-dwelling");
     expect(
-      errorOf(recruit(withResources(s, { gold: 649 }), "t", "caveman", 13)),
+      errorOf(recruit(withResources(s, { gold: 584 }), "t", "squire", 13)),
     ).toBe("resources");
     expect(
-      ok(recruit(withResources(s, { gold: 650 }), "t", "caveman", 13)).state
+      ok(recruit(withResources(s, { gold: 585 }), "t", "squire", 13)).state
         .players[0]!.resources.gold,
     ).toBe(0);
   });
@@ -227,11 +257,19 @@ describe("recruit", () => {
       ore: 100,
       essence: 100,
     });
-    for (const b of ["spitter-nest", "spirit-lodge"] as const) {
+    for (const b of [
+      "fort-1",
+      "barracks",
+      "stables",
+      "archery-range",
+      "friary",
+      "slayers-lodge",
+    ] as const) {
       s = days(ok(build(s, "t", b)).state, 1);
     }
-    const { state } = ok(recruit(s, "t", "shaman", 3));
-    expect(state.players[0]!.resources.essence).toBe(100 - 2 - 3);
+    // Essence: the Friary 2, the Slayers' Lodge 4, a Dragonslayer 1.
+    const { state } = ok(recruit(s, "t", "dragonslayer", 1));
+    expect(state.players[0]!.resources.essence).toBe(100 - 2 - 4 - 1);
   });
 });
 
@@ -248,11 +286,11 @@ describe("transferStack", () => {
       }),
     ).state;
     expect(split.heroes[0]!.army[0]).toEqual({
-      creature: "caveman",
-      count: 13,
+      creature: "squire",
+      count: 8,
     });
     expect(split.towns["t"]!.garrison[3]).toEqual({
-      creature: "caveman",
+      creature: "squire",
       count: 5,
     });
 
@@ -264,8 +302,8 @@ describe("transferStack", () => {
       }),
     ).state;
     expect(merged.heroes[0]!.army[0]).toEqual({
-      creature: "caveman",
-      count: 18,
+      creature: "squire",
+      count: 13,
     });
     expect(merged.towns["t"]!.garrison[3]).toBeNull();
 
@@ -277,8 +315,8 @@ describe("transferStack", () => {
       }),
     ).state;
     expect(swapped.heroes[0]!.army.slice(0, 2)).toEqual([
-      { creature: "spitter", count: 6 },
-      { creature: "caveman", count: 18 },
+      { creature: "longbowman", count: 6 },
+      { creature: "squire", count: 13 },
     ]);
   });
 
@@ -303,7 +341,7 @@ describe("transferStack", () => {
         count: 1,
       }),
     ).state;
-    expect(split.heroes[0]!.army[2]).toEqual({ creature: "caveman", count: 1 });
+    expect(split.heroes[0]!.army[2]).toEqual({ creature: "squire", count: 1 });
     expect(
       errorOf(
         transferStack(away, {

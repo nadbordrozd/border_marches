@@ -3,11 +3,20 @@ import {
   assignDays,
   diagonalCost,
   findPath,
+  newGame,
   reachableCells,
   stepCost,
   type Path,
 } from "../../../src/core/game/index.ts";
-import { buildMap, field, gameOn, mine, monster, pickup } from "./helpers.ts";
+import {
+  buildMap,
+  field,
+  gameOn,
+  heroStart,
+  mine,
+  monster,
+  pickup,
+} from "./helpers.ts";
 
 const costs = (p: Path | null) => p?.steps.map((s) => s.cost);
 
@@ -55,8 +64,12 @@ describe("findPath", () => {
     expect(p.total).toBeLessThan(600);
   });
 
-  it("crosses native jungle at 100 (the Chieftain)", () => {
-    const s = gameOn(["jjjjj"], [], 0, 0);
+  it("crosses native wasteland at 100 (the Restless)", () => {
+    const rows = ["wwwww"];
+    expect(findPath(gameOn(rows, [], 0, 0), "hero-0", 4, 0)!.total).toBe(600);
+    const s = newGame(buildMap(rows, [heroStart(0, 0)]), {
+      players: [{ kind: "human", faction: "undead" }],
+    });
     expect(findPath(s, "hero-0", 4, 0)!.total).toBe(400);
   });
 

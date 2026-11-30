@@ -9,32 +9,40 @@ import {
   moveHeroAlong,
   newGame,
 } from "../../../src/core/game/index.ts";
+import { DEFAULT_FACTION } from "../../../src/data/defaults.ts";
 import { buildSmallMap } from "../../fixtures/small-map.ts";
 import { ok } from "./helpers.ts";
 
 describe("newGame on the small fixture map", () => {
   const state = newGame(buildSmallMap());
 
-  it("places the Chieftain with the starting army at the hero start", () => {
+  it("places a Realm hero with its starting army at the hero start", () => {
+    // A player given no faction plays the Realm (DEFAULT_FACTION); this
+    // seed draws an Enchanter.
+    expect(state.players[0]!.faction).toBe(DEFAULT_FACTION);
+    expect(DEFAULT_FACTION).toBe("humans");
     expect(state.heroes).toHaveLength(1);
     const hero = state.heroes[0]!;
     expect(hero).toMatchObject({
       id: "hero-0",
       owner: 0,
+      heroClass: "enchanter",
       x: 5,
       y: 6,
       mp: 1500,
       maxMp: 1500,
-      attack: 2,
-      defense: 2,
+      attack: 1,
+      defense: 1,
+      power: 2,
+      lore: 2,
       xp: 0,
       level: 1,
       alive: true,
     });
     expect(hero.army).toEqual([
-      { creature: "caveman", count: 18 },
-      { creature: "spitter", count: 6 },
-      null,
+      { creature: "squire", count: 9 },
+      { creature: "longbowman", count: 3 },
+      { creature: "friar", count: 2 },
       null,
       null,
       null,
@@ -55,9 +63,10 @@ describe("newGame on the small fixture map", () => {
     const town = state.towns["town-1"]!;
     expect(town.owner).toBe(0);
     expect(town.isHold).toBe(false);
-    expect(town.buildings).toEqual(["village-hall", "cave"]);
+    expect(town.faction).toBe("humans");
+    expect(town.buildings).toEqual(["village-hall", "tavern", "squires-hall"]);
     expect(town.dwellings).toEqual({
-      caveman: { available: 14, remainder: 0 },
+      squire: { available: 14, remainder: 0 },
     });
     expect(state.mines["mine-ore-1"]).toEqual({
       id: "mine-ore-1",
@@ -66,7 +75,7 @@ describe("newGame on the small fixture map", () => {
     });
     expect(state.monsters["monster-1"]).toEqual({
       id: "monster-1",
-      creature: "raptor",
+      creature: "wolf-rider",
       count: 8,
       x: 14,
       y: 9,
@@ -132,7 +141,7 @@ describe("determinism", () => {
   function script() {
     let s = newGame(buildSmallMap());
     s = ok(build(s, "town-1", "town-hall")).state;
-    s = ok(recruit(s, "town-1", "caveman", 14)).state;
+    s = ok(recruit(s, "town-1", "squire", 14)).state;
     const toTown = findPath(s, "hero-0", 4, 4)!;
     s = ok(moveHeroAlong(s, "hero-0", toTown.steps)).state;
     for (let i = 0; i < 8; i++) s = ok(endDay(s)).state;
@@ -146,9 +155,11 @@ describe("determinism", () => {
     const b = script();
     expect(a).toEqual(b);
     expect(a.day).toBe(9);
-    expect(a.towns["town-1"]!.dwellings.caveman!.available).toBe(14);
+    expect(a.towns["town-1"]!.dwellings.squire!.available).toBe(14);
     // Plus the start hero's income (skills, specialty: RULES_V2 3.7).
     const daily = 1000 + heroIncome(a.heroes[0]!, 2).gold;
-    expect(a.players[0]!.resources.gold).toBe(7500 - 2500 - 700 + 8 * daily);
+    expect(a.players[0]!.resources.gold).toBe(
+      7500 - 2500 - 14 * 45 + 8 * daily,
+    );
   });
 });

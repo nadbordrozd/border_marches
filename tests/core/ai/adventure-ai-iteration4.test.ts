@@ -323,6 +323,11 @@ describe("pointless stops (reach.ts)", () => {
     const s = allSeen({
       ...s0,
       heroes: s0.heroes.map((h) => ({ ...h, buffs: ["wishing-well"] })),
+      // No one to hire: a fresh hero would rightly want the well.
+      players: s0.players.map((p) => ({
+        ...p,
+        tavern: { ...p.tavern, offer: [] },
+      })),
     });
     const { events, state } = turnActions(s, fast());
     expect(state.collected).toContain("gold");

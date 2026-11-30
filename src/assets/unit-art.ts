@@ -122,8 +122,11 @@ export const HERO_CLASS_ART: Readonly<Record<string, string>> = {
 
 /** Drawn for a creature id with no art: a featureless shadow spirit. */
 export const PLACEHOLDER_UNIT = "stray-shade";
-/** Drawn for a hero class with no art (the MVP's default hero). */
-export const PLACEHOLDER_HERO = "dinosaur-chieftain";
+/**
+ * Drawn for a hero class with no art: the Knight Errant, the first class of
+ * the default faction (src/data/defaults.ts).
+ */
+export const PLACEHOLDER_HERO = "hero-knight-errant";
 
 /** "Man-at-Arms", "man_at_arms" and "man-at-arms" all give "man-at-arms". */
 export function artId(id: string): string {

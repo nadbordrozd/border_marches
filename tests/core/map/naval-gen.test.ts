@@ -74,16 +74,18 @@ const startTowns = (map: GameMap): MapObject[] =>
  * lakes where woods stood and streams over open ground, poured after the
  * objects: no placed object moved, only loose things laid round them),
  * and by bead bzc.202 (artifacts drawn and guarded by tier, more clusters
- * with two artifacts; no stream begins on a sea guard's cell).
+ * with two artifacts; no stream begins on a sea guard's cell), and by bead
+ * bzc.211 (a player town's placeholder faction is "neutral", not
+ * "lost-world": with it mapped back, the bzc.202 pins hold).
  */
 const DRY: Record<string, string> = {
-  "S:1": "bd3e716d",
-  "S:2": "eb778b4d",
-  "S:3": "f6c8aa06",
-  "M:1": "df5a5390",
-  "M:2": "16b1f5cc",
-  "M:3": "70fc0075",
-  "L:1": "434c4378",
+  "S:1": "43dd8d03",
+  "S:2": "a1b76e5f",
+  "S:3": "0e63457c",
+  "M:1": "5ece64a6",
+  "M:2": "572c29be",
+  "M:3": "d4ac97f7",
+  "L:1": "94e1b360",
 };
 
 describe(

@@ -1,11 +1,17 @@
 /**
  * The faction creatures' battle numbers as they were before bead bzc.191
- * retuned them. The hand-worked rule examples (abilities, combos, previews)
- * are computed with these, so a rebalance does not rewrite them; the data
- * tests check today's numbers in src/data.
+ * retuned them, and the Lost World's six MVP creatures as they were before
+ * its rebuild (bead bzc.211, FACTION_LOST_WORLD.md section 14), MVP ability
+ * included. The hand-worked rule examples (abilities, combos, previews)
+ * are computed with these, so a rebalance or the Lost World's rebuild does
+ * not rewrite them; the data tests check today's numbers in src/data.
  */
 import { CREATURES } from "../../../src/data/creatures.ts";
-import type { CreatureDef, CreatureId } from "../../../src/data/types.ts";
+import type {
+  AbilityId,
+  CreatureDef,
+  CreatureId,
+} from "../../../src/data/types.ts";
 
 /** HP, Attack, Defense, damage, Speed, shots. */
 const PINNED: Readonly<
@@ -48,9 +54,49 @@ const PINNED: Readonly<
   ironclad: [160, 18, 18, 28, 4, 8],
 };
 
+/**
+ * The Lost World's MVP creatures: HP, Attack, Defense, damage, Speed,
+ * shots and the MVP ability (registered for old saves after the rebuild).
+ */
+const PINNED_MVP: Readonly<
+  Partial<
+    Record<
+      CreatureId,
+      readonly [number, number, number, number, number, number, AbilityId]
+    >
+  >
+> = {
+  caveman: [10, 4, 3, 2, 4, 0, "mob"],
+  spitter: [14, 6, 4, 3, 5, 10, "venom"],
+  raptor: [22, 8, 5, 5, 9, 0, "pack-hunter"],
+  shaman: [35, 9, 8, 8, 5, 6, "war-drums"],
+  triceratops: [80, 13, 16, 15, 5, 0, "charge"],
+  "t-rex": [200, 20, 16, 40, 8, 0, "terror"],
+};
+
 /** A creature's record with its pinned battle numbers (others as they are). */
 export function pinned(id: CreatureId): CreatureDef {
   const def = CREATURES[id];
+  const mvp = PINNED_MVP[id];
+  if (mvp !== undefined) {
+    const [hp, attack, defense, damage, speed, shots, ability] = mvp;
+    // The MVP shape: one ability, no tags, no pages.
+    const out: CreatureDef = {
+      ...def,
+      hp,
+      attack,
+      defense,
+      damage,
+      speed,
+      shots,
+      ability,
+    };
+    delete out.abilities;
+    delete out.tags;
+    delete out.caster;
+    delete out.casterCard;
+    return out;
+  }
   const row = PINNED[id];
   if (row === undefined) return def;
   const [hp, attack, defense, damage, speed, shots] = row;

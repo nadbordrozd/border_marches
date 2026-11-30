@@ -391,7 +391,7 @@ describe(
       const s3 = newGame(three, {
         players: [0, 1, 2].map((i) => ({
           kind: i === 0 ? ("human" as const) : ("ai" as const),
-          faction: "lost-world" as const,
+          faction: "humans" as const,
         })),
       });
       expect(s3.map.objects.some((o) => o.id.startsWith("town-start-"))).toBe(

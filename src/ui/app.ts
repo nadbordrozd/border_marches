@@ -283,7 +283,7 @@ export function factionShowcase(faction: FactionId): {
   for (const c of picks) {
     if (c !== undefined && !creatures.includes(c.id)) creatures.push(c.id);
   }
-  return { heroClass: def?.heroClasses[0] ?? "chieftain", creatures };
+  return { heroClass: def?.heroClasses[0] ?? "knight-errant", creatures };
 }
 
 /**

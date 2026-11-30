@@ -76,7 +76,7 @@ describe("army stacks", () => {
       null,
       { creature: "squire", count: 12 },
       null,
-      { creature: "raptor", count: 1 },
+      { creature: "man-at-arms", count: 1 },
       null,
       null,
       null,
@@ -88,9 +88,9 @@ describe("army stacks", () => {
         portrait: `portrait-${getCreature("squire").sprite}`,
       },
       {
-        creature: "raptor",
+        creature: "man-at-arms",
         count: 1,
-        portrait: `portrait-${getCreature("raptor").sprite}`,
+        portrait: `portrait-${getCreature("man-at-arms").sprite}`,
       },
     ]);
     expect(armyStacks([null, null])).toEqual([]);

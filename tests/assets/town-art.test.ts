@@ -102,10 +102,11 @@ describe("townArt", () => {
     expect(key("Deepforge", 3)).toBe("dwarves-forgehall-3x2");
     expect(key("dinosaur", 1)).toBe("dinosaur-camp-3x2");
     expect(key("Lost-World", 3)).toBe("dinosaur-town-3x2");
-    // Unknown and neutral towns keep the Lost World's fort stage at every
-    // level, never its camp (bead bzc.215).
-    expect(key("neutral", 0)).toBe("dinosaur-town-3x2");
-    expect(key("neutral", 1)).toBe("dinosaur-town-3x2");
+    // Unknown and neutral towns draw the goblin town's fort stage at every
+    // level, never a camp (beads bzc.215 and bzc.211), as the map does.
+    expect(key("neutral", 0)).toBe("goblin-hold-3x2");
+    expect(key("neutral", 1)).toBe("goblin-hold-3x2");
+    expect(key("no-such-faction", 3)).toBe("goblin-hold-3x2");
   });
 
   it("gives every faction town the 3x2 canvas", () => {

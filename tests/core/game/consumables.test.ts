@@ -38,12 +38,15 @@ import { errorOf, field, gameOn, monster, ok } from "./helpers.ts";
 
 registerSpells();
 
-/** A hero at (1,1) with a Spitter stack at (2,1) (adjacent) and one far. */
+/** A hero at (1,1) with a Longbowman stack at (2,1) (adjacent) and one far. */
 function game(edit: (h: HeroState) => void = () => {}): GameState {
   const s0 = cloneState(
     gameOn(
       field(10, 4),
-      [monster("m", 2, 1, "spitter", 4), monster("far", 8, 2, "raptor", 40)],
+      [
+        monster("m", 2, 1, "longbowman", 4),
+        monster("far", 8, 2, "man-at-arms", 40),
+      ],
       1,
       1,
     ),
@@ -66,7 +69,7 @@ function use(id: string, edit: (h: HeroState) => void = () => {}): GameState {
   return ok(useConsumable(s, "hero-0", 0)).state;
 }
 
-/** The battle with the adjacent Spitters, after a next-battle item. */
+/** The battle with the adjacent Longbowmen, after a next-battle item. */
 function nextBattleKinds(s0: GameState): string[] {
   const path = findPath(s0, "hero-0", 2, 1, { ignoreFog: true })!;
   const s = ok(moveHeroAlong(s0, "hero-0", path.steps)).state;

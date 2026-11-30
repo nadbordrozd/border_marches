@@ -17,7 +17,12 @@ import {
   GROUND_TEXTURES,
   TOWN_ASSETS,
 } from "../assets/manifest.ts";
-import { buildingArt, townArt, townBackdrop } from "../assets/town-art.ts";
+import {
+  buildingArt,
+  FALLBACK_TOWN_FAMILY,
+  townArt,
+  townBackdrop,
+} from "../assets/town-art.ts";
 import {
   build,
   buildingShown,
@@ -435,7 +440,8 @@ export function openTownScreen(host: TownHost, townId: string): Promise<void> {
         const art =
           TOWN_ASSETS.find(
             (t) =>
-              t.faction === (townTree(town.faction)?.art ?? "dinosaur") &&
+              t.faction ===
+                (townTree(town.faction)?.art ?? FALLBACK_TOWN_FAMILY) &&
               t.level === townLevel(town),
           ) ?? TOWN_ASSETS[0];
         if (art !== undefined) picture.append(img(art.key, "gm-town-city", 3));

@@ -100,7 +100,8 @@ function objects(): MapObject[] {
         [3, 4],
         [5, 4],
       ],
-      data: { faction: "lost-world", owner: 0 },
+      // Owned: the game gives it its owner's faction.
+      data: { faction: "neutral", owner: 0 },
     },
     {
       // 2x2 ore mine at the end of the road; entrance bottom-left.
@@ -133,7 +134,7 @@ function objects(): MapObject[] {
       y: 9,
       footprint: { w: 1, h: 1 },
       blocked: [],
-      data: { creature: "raptor", count: 8 },
+      data: { creature: "wolf-rider", count: 8 },
     },
     {
       id: "hero-start-0",

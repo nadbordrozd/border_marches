@@ -202,8 +202,11 @@ const SNAPSHOT: Record<
   // artifacts within two days of a start were swapped for Grand ones by
   // edits, and a dead-end cluster too small to hold leaves no artifact
   // behind (four maps' furnishing laid one or two things fewer).
+  // Bead bzc.211: every base moved (no built map did): a player town's
+  // placeholder faction is "neutral" instead of "lost-world" (the edits
+  // set each start town's faction). With it mapped back, the old pins hold.
   "keepers-toll": {
-    base: "939be4a1",
+    base: "b37a0789",
     // Bead bzc.110: buildings moved out of the ways (the oasis that had
     // no room removed by an edit).
     built: "44b91223",
@@ -217,7 +220,7 @@ const SNAPSHOT: Record<
     ],
   },
   "hourglass-marches": {
-    base: "25f9fd47",
+    base: "d9d0e46d",
     // Bead bzc.110: buildings moved out of the ways.
     built: "16611aed",
     objects: 768,
@@ -234,7 +237,7 @@ const SNAPSHOT: Record<
   // Bead bzc.102: the Ninefold Landfall is generated with the map
   // composition (treasure clusters, clearings, ponds) and re-authored.
   "ninefold-landfall": {
-    base: "8fef8771",
+    base: "40a59c75",
     // Bead bzc.110: buildings moved out of the ways. Bead bzc.125: the
     // lava fields' own decorations and props, and an Infernal Forge, a
     // Brimstone Pit and a Shrine of Embers added by the edits in place of
@@ -256,7 +259,7 @@ const SNAPSHOT: Record<
   // bzc.135: its base moved only by the seeded faction of Compass Rose
   // (town-5, undead to humans), which its edits pin to humans.
   "cartographers-folly": {
-    base: "c86a9445",
+    base: "fff319f3",
     built: "06e1ae5f",
     objects: 831,
     towns: [
@@ -276,7 +279,7 @@ const SNAPSHOT: Record<
   // sea's islet, guarded sea clusters and drift (off the edits' places,
   // two days or more from both starts, no bottles: the edits place them).
   "saltglass-isles": {
-    base: "67efc722",
+    base: "bec95ce8",
     built: "d4d48425",
     objects: 508,
     towns: [
@@ -293,7 +296,7 @@ const SNAPSHOT: Record<
   // open sea's islets, guarded sea clusters and drift (off the edits'
   // places, two days or more from every start).
   "tenfold-shore": {
-    base: "ae02c99f",
+    base: "90406c71",
     built: "92cb2ee9",
     objects: 1272,
     towns: [

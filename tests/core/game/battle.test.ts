@@ -53,21 +53,21 @@ describe("battle setup", () => {
       attack: 2,
       defense: 2,
       name: s.heroes[0]!.name,
-      profile: { power: 1, lore: 1, mana: 10, command: "stampede" },
+      profile: { power: 1, lore: 1, mana: 10, command: "single-combat" },
     });
     expect({ ...setup.attacker, hero: null }).toEqual({
       owner: 0,
       hero: null,
       stacks: [
-        { creature: "caveman", count: 18 },
-        { creature: "spitter", count: 6 },
+        { creature: "squire", count: 13 },
+        { creature: "longbowman", count: 6 },
       ],
       defenseBonus: 0,
       towerHarm: null,
       // No town: a hero without a town cannot retreat (RULES_V2 1.12).
       canRetreat: false,
       // The army's faction makes its creatures native (RULES_V2 3.8).
-      faction: "lost-world",
+      faction: "humans",
       drills: [],
       specials: [],
     });
@@ -130,8 +130,8 @@ describe("applyBattleResult", () => {
     expect(state.pendingBattle).toBeNull();
     expect(state.monsters).toEqual({});
     expect(state.heroes[0]!.army[0]).toEqual({
-      creature: "caveman",
-      count: 15,
+      creature: "squire",
+      count: 10,
     });
     expect(state.heroes[0]!.xp).toBe(10 * 8); // 10 goblins x 8 HP
     expect(state.battles).toBe(1);
@@ -163,8 +163,8 @@ describe("applyBattleResult", () => {
       { type: "level-up", heroId: "hero-0", level: 3 },
       { type: "level-up", heroId: "hero-0", level: 4 },
     ]);
-    // The Chieftain's pattern gives Attack, Defense, Attack at once.
-    expect(hero).toMatchObject({ attack: 4, defense: 3 });
+    // The Knight Errant's pattern gives Defense, Attack, Defense at once.
+    expect(hero).toMatchObject({ attack: 3, defense: 4 });
 
     let b = state;
     for (let i = 0; i < 8 && levelUpOffer(b, "hero-0") !== null; i++) {

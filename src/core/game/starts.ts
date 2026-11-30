@@ -14,6 +14,7 @@
  * player 0 that a town footprint cannot cut off.
  * Pure and deterministic (no randomness: scan order breaks ties).
  */
+import { DEFAULT_FACTION, START_TOWN_FACTION } from "../../data/defaults.ts";
 import { townTree } from "../../data/factions.ts";
 import {
   DIRECTIONS_8,
@@ -208,7 +209,7 @@ function newSite(
           h: Math.max(...ys) - Math.min(...ys) + 1,
         },
         blocked,
-        data: { faction: "lost-world", owner: player },
+        data: { faction: START_TOWN_FACTION, owner: player },
       },
       heroStartObject(player, c.x, c.y + 1),
     ];
@@ -275,8 +276,13 @@ export function prepareStarts(map: GameMap, players: number): GameMap {
     if (p === null || p < players) return [o];
     if (o.kind === "hero-start") return [];
     if (o.kind === "town") {
-      // An unused start becomes an open start: a neutral town.
-      return [{ ...o, data: { ...o.data, owner: null, hold: false } }];
+      // An unused start becomes an open start: a neutral town, of the
+      // default faction when the map left it the placeholder.
+      const faction =
+        o.data["faction"] === START_TOWN_FACTION
+          ? DEFAULT_FACTION
+          : o.data["faction"];
+      return [{ ...o, data: { ...o.data, faction, owner: null, hold: false } }];
     }
     return [o];
   });
@@ -305,7 +311,9 @@ export function prepareStarts(map: GameMap, players: number): GameMap {
       const cell = heroCellNear(map, objects, hold.x, hold.y);
       if (cell !== null) {
         objects = objects.map((o) =>
-          o === hold ? { ...o, data: { faction: "lost-world", owner: p } } : o,
+          o === hold
+            ? { ...o, data: { faction: START_TOWN_FACTION, owner: p } }
+            : o,
         );
         objects.push(heroStartObject(p, cell.x, cell.y));
         continue;

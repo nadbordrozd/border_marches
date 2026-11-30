@@ -359,14 +359,14 @@ describe("recruit all: the toast and the greyed button (bead bzc.104)", () => {
     expect(
       recruitAllSummary(
         plan([
-          { creature: "t-rex", count: 1 },
-          { creature: "raptor", count: 3 },
-          { creature: "caveman", count: 14 },
+          { creature: "dragonslayer", count: 1 },
+          { creature: "knight", count: 3 },
+          { creature: "squire", count: 14 },
         ]),
       ),
-    ).toBe("Recruited 1 T-Rex, 3 Raptors and 14 Cavemen.");
-    expect(recruitAllSummary(plan([{ creature: "raptor", count: 1 }]))).toBe(
-      "Recruited 1 Raptor.",
+    ).toBe("Recruited 1 Dragonslayer, 3 Knights and 14 Squires.");
+    expect(recruitAllSummary(plan([{ creature: "knight", count: 1 }]))).toBe(
+      "Recruited 1 Knight.",
     );
     expect(recruitAllSummary(plan([]))).toBe("Nothing recruited.");
   });

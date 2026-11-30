@@ -55,10 +55,10 @@ import { field, gameOn, monster, ok } from "./helpers.ts";
 
 registerSpells();
 
-/** A fresh game with the hero next to neutral Spitters (shooters). */
+/** A fresh game with the hero next to neutral Longbowmen (shooters). */
 function game(edit: (h: HeroState) => void): GameState {
   const s0: GameState = cloneState(
-    gameOn(field(8, 3), [monster("m", 4, 1, "spitter", 12)], 1, 1),
+    gameOn(field(8, 3), [monster("m", 4, 1, "longbowman", 12)], 1, 1),
   );
   const h = s0.heroes[0]!;
   h.defId = "nobody";
@@ -69,7 +69,7 @@ function game(edit: (h: HeroState) => void): GameState {
   return s0;
 }
 
-/** The battle the hero's walk into the Spitters starts. */
+/** The battle the hero's walk into the Longbowmen starts. */
 function battleOf(s0: GameState): BattleState {
   const path = findPath(s0, "hero-0", 4, 1, { ignoreFog: true })!;
   const s = ok(moveHeroAlong(s0, "hero-0", path.steps)).state;

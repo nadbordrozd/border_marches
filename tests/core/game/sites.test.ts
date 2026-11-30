@@ -242,10 +242,15 @@ describe("once-per-hero buildings", () => {
 
 describe("buffs", () => {
   it("rally camp and wishing well last until the next battle, never stacking", () => {
-    const s = gameOn(field(6, 1), [
-      site("rc", "rally-camp", 1, 0),
-      site("ww", "wishing-well", 3, 0),
-    ]);
+    // A hero with no specialty or skills: only the camp gives Morale.
+    const s = structuredClone(
+      gameOn(field(6, 1), [
+        site("rc", "rally-camp", 1, 0),
+        site("ww", "wishing-well", 3, 0),
+      ]),
+    );
+    hero(s).defId = "nobody";
+    hero(s).skills = [];
     let st = step(s, 1, 0).state;
     st = step(st, 2, 0).state;
     st = step(st, 1, 0).state; // again: no stacking

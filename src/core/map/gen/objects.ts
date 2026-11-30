@@ -38,6 +38,7 @@ import {
   SWAMP_ROWS,
   minDaysForValue,
 } from "../../../data/mapObjects.ts";
+import { START_TOWN_FACTION } from "../../../data/defaults.ts";
 import { GATE_COLOURS, WAYSTONE_COLOURS } from "../../../data/objectTypes.ts";
 import { LEGENDARY_MIN_DAYS } from "../../../data/guardClasses.ts";
 import type { ObjectTypeId } from "../../../data/objectTypes.ts";
@@ -318,7 +319,8 @@ function townData(st: GenState, site: TownSite): Record<string, unknown> {
   switch (site.role) {
     case "player":
       return {
-        faction: "lost-world",
+        // A placeholder: newGame gives the town its owner's faction.
+        faction: START_TOWN_FACTION,
         owner: site.player ?? 0,
         start: site.player,
       };

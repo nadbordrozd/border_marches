@@ -91,18 +91,24 @@ describe("hero modifiers in battle", () => {
 
   it("a Creature specialty adds Attack, Defense and Speed to that creature", () => {
     const state = fight((h) => {
-      h.defId = "grok"; // Creature: Cavemen
+      h.defId = "wat"; // Creature: Longbowmen
       h.level = 5;
     });
-    const a0 = state.stacks.find((x) => x.id === "a0")!;
-    expect(a0.creature.id).toBe("caveman");
-    expect(a0.creature.speed).toBe(5); // 4 + 1
-    const b = strike(state);
+    const a1 = state.stacks.find((x) => x.id === "a1")!;
+    expect(a1.creature.id).toBe("longbowman");
+    expect(a1.creature.speed).toBe(5); // 4 + 1
+    const b = computeBreakdown({
+      state,
+      attacker: a1,
+      defender: state.stacks.find((x) => x.id === "d0")!,
+      kind: "shot",
+      hexesMoved: 0,
+    });
     expect(b.attackModifiers).toContainEqual(
       expect.objectContaining({ label: "Specialty", amount: 2 }),
     );
-    const a1 = state.stacks.find((x) => x.id === "a1")!;
-    expect(a1.creature.speed).toBe(5); // spitters unchanged at 5
+    const a0 = state.stacks.find((x) => x.id === "a0")!;
+    expect(a0.creature.speed).toBe(5); // squires unchanged at 5
   });
 
   it("Pile On applies only against a Delayed stack", () => {
