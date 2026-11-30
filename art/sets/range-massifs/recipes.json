@@ -480,51 +480,6 @@
       ]
     },
     {
-      "path": "public/assets/terrain/peaks/badlands/massif-4.png",
-      "from": "badlands-b#0",
-      "width": 145,
-      "height": 58,
-      "steps": [
-        {
-          "op": "crop",
-          "x": 11,
-          "y": 26,
-          "width": 145,
-          "height": 58
-        }
-      ]
-    },
-    {
-      "path": "public/assets/terrain/peaks/badlands/massif-5.png",
-      "from": "badlands-b#1",
-      "width": 145,
-      "height": 63,
-      "steps": [
-        {
-          "op": "crop",
-          "x": 11,
-          "y": 22,
-          "width": 145,
-          "height": 63
-        }
-      ]
-    },
-    {
-      "path": "public/assets/terrain/peaks/badlands/massif-6.png",
-      "from": "badlands-b#2",
-      "width": 145,
-      "height": 66,
-      "steps": [
-        {
-          "op": "crop",
-          "x": 11,
-          "y": 19,
-          "width": 145,
-          "height": 66
-        }
-      ]
-    },
-    {
       "path": "public/assets/terrain/peaks/snow/massif-3.png",
       "from": "snow-b#0",
       "width": 146,

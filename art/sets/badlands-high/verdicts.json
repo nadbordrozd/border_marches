@@ -1,0 +1,242 @@
+{
+  "summit-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "tall banded butte, its flat top a lit oval seen from above (the other families' view), on a broad talus skirt",
+    "at": "2026-11-30T15:24:00.241Z"
+  },
+  "summit-a#1": {
+    "verdict": "ACCEPTED",
+    "notes": "butte with a slender spire, both tops seen from above, talus skirt, no bottom outline floating",
+    "at": "2026-11-30T15:24:00.368Z"
+  },
+  "summit-a#2": {
+    "verdict": "REJECTED",
+    "notes": "right view, but fluting all round a pale oval top reads as a sawn tree stump",
+    "at": "2026-11-30T15:24:00.501Z"
+  },
+  "summit-a#3": {
+    "verdict": "ACCEPTED",
+    "notes": "two buttes of different heights on one talus slope, both tops seen from above",
+    "at": "2026-11-30T15:24:00.635Z"
+  },
+  "massif-a#0": {
+    "verdict": "REJECTED",
+    "notes": "three cut logs: pale oval tops on fluted walls with no strata read as tree stumps; only 90 px wide",
+    "at": "2026-11-30T15:24:00.763Z"
+  },
+  "massif-a#1": {
+    "verdict": "REJECTED",
+    "notes": "a sawn stump with a root ridge: no strata, pale cut top",
+    "at": "2026-11-30T15:24:00.892Z"
+  },
+  "massif-a#2": {
+    "verdict": "REJECTED",
+    "notes": "two stumps joined by a fence of fluting, no strata",
+    "at": "2026-11-30T15:24:01.022Z"
+  },
+  "great-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "wide banded mesa and its lower butte, the broad top seen from above like great-1; sides tapered in the output",
+    "at": "2026-11-30T15:24:01.148Z"
+  },
+  "massif-a#3": {
+    "verdict": "REJECTED",
+    "notes": "view right, but no strata and stump-like pale cut tops; the massif-b takes match the family",
+    "at": "2026-11-30T15:25:25.976Z"
+  },
+  "massif-b#0": {
+    "verdict": "ACCEPTED",
+    "notes": "banded mesa with a notch, a spire and a lower butte; every top seen from above; sides tapered in the output",
+    "at": "2026-11-30T15:25:26.066Z"
+  },
+  "massif-b#1": {
+    "verdict": "ACCEPTED",
+    "notes": "tall banded butte with a long sloping ridge, top seen from above (replaces the domed massif-6 shape)",
+    "at": "2026-11-30T15:25:26.159Z"
+  },
+  "massif-b#2": {
+    "verdict": "ACCEPTED",
+    "notes": "two buttes joined by a fluted ridge, small tops seen from above, strata",
+    "at": "2026-11-30T15:25:26.256Z"
+  },
+  "massif-b#3": {
+    "verdict": "ACCEPTED",
+    "notes": "broad mesa with two short spires, its top a lit surface seen from above",
+    "at": "2026-11-30T15:25:26.355Z"
+  },
+  "great-b#0": {
+    "verdict": "ACCEPTED",
+    "notes": "stepped banded mesa ridge, two spires and a broad butte, every flat top seen from above like great-1 (replaces the level great-3); sides tapered in the output",
+    "at": "2026-11-30T15:25:46.086Z"
+  },
+  "peak-a#4": {
+    "verdict": "ACCEPTED",
+    "notes": "butte and its lower shoulder, both tops seen from above, banded, on talus (replaces peak-1); sides tapered in the output",
+    "at": "2026-11-30T15:28:55.721Z"
+  },
+  "peak-a#0": {
+    "verdict": "REJECTED",
+    "notes": "right view and grounded, but not needed: only peak-1 was wrong, peak-a#4 replaces it",
+    "at": "2026-11-30T15:28:55.831Z"
+  },
+  "peak-a#2": {
+    "verdict": "REJECTED",
+    "notes": "right view and grounded, but not needed: only peak-1 was wrong, peak-a#4 replaces it",
+    "at": "2026-11-30T15:28:55.938Z"
+  },
+  "peak-a#6": {
+    "verdict": "REJECTED",
+    "notes": "right view and grounded, but not needed: only peak-1 was wrong, peak-a#4 replaces it",
+    "at": "2026-11-30T15:28:56.051Z"
+  },
+  "peak-a#1": {
+    "verdict": "REJECTED",
+    "notes": "sawn stump with a crater rim on top",
+    "at": "2026-11-30T15:28:56.165Z"
+  },
+  "peak-a#3": {
+    "verdict": "REJECTED",
+    "notes": "crater bowl with drips on a terraced base: cake",
+    "at": "2026-11-30T15:28:56.291Z"
+  },
+  "peak-a#5": {
+    "verdict": "REJECTED",
+    "notes": "stepped terraces, a layer cake",
+    "at": "2026-11-30T15:28:56.404Z"
+  },
+  "peak-a#7": {
+    "verdict": "REJECTED",
+    "notes": "fluted walls splay into roots: a tree stump",
+    "at": "2026-11-30T15:28:56.523Z"
+  },
+  "peak-a#8": {
+    "verdict": "REJECTED",
+    "notes": "tree stump with roots and stones, runs off three canvas edges",
+    "at": "2026-11-30T15:28:56.637Z"
+  },
+  "foothill-a#10": {
+    "verdict": "ACCEPTED",
+    "notes": "low banded butte, its top a lit oval seen from above, on a talus skirt (replaces foothill-1)",
+    "at": "2026-11-30T15:29:05.629Z"
+  },
+  "foothill-a#19": {
+    "verdict": "ACCEPTED",
+    "notes": "two low buttes side by side, both tops seen from above, one talus skirt (replaces the domed foothill-4)",
+    "at": "2026-11-30T15:29:05.753Z"
+  },
+  "foothill-a#0": {
+    "verdict": "REJECTED",
+    "notes": "right view and grounded, but not needed: only two foothills were wrong",
+    "at": "2026-11-30T15:29:05.865Z"
+  },
+  "foothill-a#1": {
+    "verdict": "REJECTED",
+    "notes": "right view and grounded, but not needed: only two foothills were wrong",
+    "at": "2026-11-30T15:29:05.981Z"
+  },
+  "foothill-a#9": {
+    "verdict": "REJECTED",
+    "notes": "right view and grounded, but not needed: only two foothills were wrong",
+    "at": "2026-11-30T15:29:06.096Z"
+  },
+  "foothill-a#17": {
+    "verdict": "REJECTED",
+    "notes": "right view and grounded, but not needed: only two foothills were wrong",
+    "at": "2026-11-30T15:29:06.206Z"
+  },
+  "foothill-a#20": {
+    "verdict": "REJECTED",
+    "notes": "right view and grounded, but not needed: only two foothills were wrong",
+    "at": "2026-11-30T15:29:06.317Z"
+  },
+  "foothill-a#2": {
+    "verdict": "REJECTED",
+    "notes": "notched rim reads as a crater seen from above",
+    "at": "2026-11-30T15:29:06.435Z"
+  },
+  "foothill-a#3": {
+    "verdict": "REJECTED",
+    "notes": "two blocks on an outlined foot with no talus: floats",
+    "at": "2026-11-30T15:29:06.554Z"
+  },
+  "foothill-a#4": {
+    "verdict": "REJECTED",
+    "notes": "loose boulders beside the butte",
+    "at": "2026-11-30T15:29:06.666Z"
+  },
+  "foothill-a#5": {
+    "verdict": "REJECTED",
+    "notes": "tilted slab, its top a lid rather than a mesa",
+    "at": "2026-11-30T15:29:06.783Z"
+  },
+  "foothill-a#6": {
+    "verdict": "REJECTED",
+    "notes": "three thin knobs, little talus, speckle at map scale",
+    "at": "2026-11-30T15:29:06.895Z"
+  },
+  "foothill-a#7": {
+    "verdict": "REJECTED",
+    "notes": "stepped terraces: a layer cake",
+    "at": "2026-11-30T15:29:07.009Z"
+  },
+  "foothill-a#14": {
+    "verdict": "REJECTED",
+    "notes": "stepped terraces: a layer cake",
+    "at": "2026-11-30T15:29:07.123Z"
+  },
+  "foothill-a#22": {
+    "verdict": "REJECTED",
+    "notes": "stepped terraces: a layer cake",
+    "at": "2026-11-30T15:29:07.238Z"
+  },
+  "foothill-a#8": {
+    "verdict": "REJECTED",
+    "notes": "spiky fin beside the butte reads as a broken stump",
+    "at": "2026-11-30T15:29:07.344Z"
+  },
+  "foothill-a#11": {
+    "verdict": "REJECTED",
+    "notes": "lone pillar beside the butte with an outlined foot",
+    "at": "2026-11-30T15:29:07.454Z"
+  },
+  "foothill-a#12": {
+    "verdict": "REJECTED",
+    "notes": "arch (rejected on sight for peaks)",
+    "at": "2026-11-30T15:29:07.563Z"
+  },
+  "foothill-a#13": {
+    "verdict": "REJECTED",
+    "notes": "jagged crater rim seen from above",
+    "at": "2026-11-30T15:29:07.670Z"
+  },
+  "foothill-a#15": {
+    "verdict": "REJECTED",
+    "notes": "leaning wedge, top tilted toward the viewer",
+    "at": "2026-11-30T15:29:07.784Z"
+  },
+  "foothill-a#16": {
+    "verdict": "REJECTED",
+    "notes": "too small and spiky for a foothill",
+    "at": "2026-11-30T15:29:07.900Z"
+  },
+  "foothill-a#18": {
+    "verdict": "REJECTED",
+    "notes": "pointed wedge top, no flat top",
+    "at": "2026-11-30T15:29:08.011Z"
+  },
+  "foothill-a#21": {
+    "verdict": "REJECTED",
+    "notes": "cleft V top reads as a broken stump",
+    "at": "2026-11-30T15:29:08.122Z"
+  },
+  "foothill-a#23": {
+    "verdict": "REJECTED",
+    "notes": "crumbling rubble heap beside the butte",
+    "at": "2026-11-30T15:29:08.260Z"
+  },
+  "foothill-a#24": {
+    "verdict": "REJECTED",
+    "notes": "jagged rubble ridge, no clear top",
+    "at": "2026-11-30T15:29:08.388Z"
+  }
+}

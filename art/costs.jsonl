@@ -1127,3 +1127,10 @@
 {"at":"2026-11-30T10:17:34.622Z","set":"battle-facing","id":"prize-pumpkin-d","endpoint":"create-image-pixen","usd":0.008371585210164388}
 {"at":"2026-11-30T10:21:32.942Z","set":"battle-facing","id":"jellyfish-c","endpoint":"create-image-pixen","usd":0.008057348410288493}
 {"at":"2026-11-30T10:21:53.506Z","set":"battle-facing","id":"jellyfish-d","endpoint":"create-image-pixen","usd":0.007075558344523112}
+{"at":"2026-11-30T15:20:02.193Z","set":"badlands-high","id":"summit-a","endpoint":"generate-image-v2","usd":0.08113655543327332}
+{"at":"2026-11-30T15:20:58.854Z","set":"badlands-high","id":"massif-a","endpoint":"generate-image-v2","usd":0.11581859180662367}
+{"at":"2026-11-30T15:22:00.426Z","set":"badlands-high","id":"great-a","endpoint":"generate-image-v2","usd":0.08041586348745558}
+{"at":"2026-11-30T15:24:26.277Z","set":"badlands-high","id":"massif-b","endpoint":"generate-image-v2","usd":0.11645433857705859}
+{"at":"2026-11-30T15:25:33.042Z","set":"badlands-high","id":"great-b","endpoint":"generate-image-v2","usd":0.0803311894469791}
+{"at":"2026-11-30T15:26:34.647Z","set":"badlands-high","id":"peak-a","endpoint":"generate-image-v2","usd":0.11619434327549405}
+{"at":"2026-11-30T15:28:07.209Z","set":"badlands-high","id":"foothill-a","endpoint":"generate-image-v2","usd":0.08204228560129802}

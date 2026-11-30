@@ -65,7 +65,7 @@ Studio set `art/sets/peaks`, derived files in
 | Grass | green mountains | rounded grassy bodies with grey rock crests |
 | Jungle | karst | steep limestone towers under moss and vines |
 | Steppe | dry crags | jagged tan and brown rock peaks |
-| Badlands | buttes | red-orange flat-topped strata, mesas and hoodoos; since bzc.198 every small tier stands on a talus skirt in one view (set `badlands-peaks`, see [Badlands on the ground](#badlands-on-the-ground-bead-bzc198)) |
+| Badlands | buttes | red-orange flat-topped strata, mesas and hoodoos; since bzc.198 every small tier stands on a talus skirt (set `badlands-peaks`, see [Badlands on the ground](#badlands-on-the-ground-bead-bzc198)); since bzc.209 every top is seen from above like the other families (set `badlands-high`, see [One view for the badlands](#one-view-for-the-badlands-bead-bzc209)) |
 | Wasteland | basalt | dark jagged spires with thin ember cracks |
 | Volcanic (bzc.177) | warm dark basalt | every tier of its own (set `volcanic-peaks`), some summits with glowing craters and lava; see [Volcanic mountains](#volcanic-mountains-bead-bzc177) |
 | Snow (bzc.87) | alpine | blue-grey rock under snow caps and snowfields; set `winter-peaks` (10 foothills, 12 peaks, 7 summits; 6 calls) |
@@ -87,7 +87,7 @@ cropped to about 131-161 x 45-89.
 | --- | ---: | --- |
 | Grass | 7 | rounded and twin green summits on long ridges, some with grey rocky crowns, slopes in the meadow's own green |
 | Steppe | 5 | jagged tan rock summits over a straw-grass foot |
-| Badlands | 6 | flat-topped buttes and mesas on one strata ridge over a red scree skirt |
+| Badlands | 7 | flat-topped buttes and mesas on one strata ridge over a red scree skirt (4-7 redrawn by bzc.209, set `badlands-high`) |
 | Snow | 5 | snow-capped twin and triple summits over a snowfield foot |
 | Sand | 7 | sandstone mesas, spires and wind-carved knobs over drifted sand |
 | Wasteland | 4 | jagged basalt ridges with ember cracks over an ash foot |
@@ -114,7 +114,7 @@ by a few rows of `pad` plus the summit's own colours and outline.
 | --- | ---: | --- |
 | Grass | 4 | three or four green summits, some with grey crowns, meadow-green slopes |
 | Steppe | 2 | one high craggy tan summit among lower ones, straw foot |
-| Badlands | 3 | buttes on a strata ridge, a broad mesa, a fluted cliff with hoodoos |
+| Badlands | 3 | buttes on a strata ridge, a broad mesa, a stepped ridge with spires (2 and 3 redrawn by bzc.209, set `badlands-high`) |
 | Snow | 3 | three or four snow-capped peaks over a snowfield foot |
 | Sand | 3 | a tall mesa with a spire, rounded and pointed sandstone summits |
 | Wasteland | 2 | jagged basalt summits with ember cracks over ash |
@@ -403,6 +403,59 @@ rejected one flat dark cap at eye height), peak-a (9, all rejected: drawn
 over the 80 x 64 canvas), peak-b (9, 8 accepted; rejected a two-tier cake),
 peak-c (9, all rejected: "about two thirds of the image wide" made them
 bigger). Every take passed `art/review/pixel-size.mjs`.
+
+## One view for the badlands (bead bzc.209)
+
+The user still saw the badlands buttes change view: "some buttes are seen
+from above and some from below ... all the other mountains are seen slightly
+from above". The rule for every badlands butte, mesa and spire is now the
+other families' view: **the camera looks down at about thirty degrees, so
+every flat top is a visible lit surface with its far and near rim drawn**
+(desert `summit-1`, `summit-4` and badlands `great-1` are the yardstick). A
+top drawn as a flat line, a rounded dome or a thin arc with no near rim reads
+as eye level or from below.
+
+**Audit** of the 38 badlands sprites the map drew (10 foothills, 8 peaks, 11
+summits, 6 massifs, 3 greats) against the desert, volcanic and winter
+ranges: 12 wrong. Foothill 1 (flat line top) and 4 (dome); peak 1 (stump,
+top a line); summits 1 and 5 (flat line top), 3 (rounded top, hoodoo cap at
+eye height); massifs 4 (long level rim), 5 (rounded tops) and 6 (dome); greats
+2 (big mesa seen level, rounded corners) and 3 (fluted cliffs and spires, no
+top visible). The fins, spires and the rest show their tops from above.
+
+**Why.** bzc.198's layer `class-butte` asked for "the flat top only as a thin
+sliver, about a tenth of its height", and its set negatives included "big flat
+top seen from above": both push PixelLab to eye level, where a tenth-high top
+easily becomes a line or a dome.
+
+**Fix.** A new set `art/sets/badlands-high` (generate-image-v2 at native size,
+style image `great-1` with a usage naming its camera angle) and layer
+`class-butte-above`: "the camera is above, looking down at about thirty
+degrees, so every flat top is a clearly visible lit flat surface, an oval
+about a quarter as deep as its cliff is tall, far rim and near rim both
+drawn. Never level with the tops, never from below, no dome tops", plus
+bzc.198's talus clauses unchanged (the skirt, the open foot of
+`OPEN_FOOT_FAMILIES`, `PEAK_APRON` and the underlay all stay, so nothing
+floats). Negatives: "eye-level view, view from below, rounded dome top,
+mushroom cap" and the bzc.198 ones less "big flat top seen from above". The
+first takes with a pale `#e8a868` top and no strata read as **sawn tree
+stumps** (fluting all round a pale oval); later recipes say "bare rock tops
+seen from above, lit #e39a5c; pale strata stripes #e8c07a across every
+cliff" and add the negatives "tree stump, wood, tree rings, log".
+
+All 12 wrong sprites are replaced, keeping their file names and roughly
+their shapes (single butte, butte with spire, twin buttes, mesa with shoulder,
+long mesa, stepped ridge with spires), plus a seventh massif (a mesa with two
+short spires). Their outputs moved from `badlands-peaks`, `range-massifs` and
+`great-massifs` (masters stay). Skirts cut by the canvas side are tapered by
+recorded `edits` (greats 30 px, massifs 18, peak 10, summit 10).
+
+**Takes.** 7 calls, US$0.672: summit-a (4, 3 accepted; a stump rejected),
+massif-a (4, all rejected: stumps without strata), great-a (1, accepted),
+massif-b (4, all accepted), great-b (1, accepted), peak-a (9, 1 used; rejected
+craters, terraces and stumps with roots, three good takes not needed),
+foothill-a (25, 2 used; rejected terraces, craters, an arch, rubble, wedges,
+five good takes not needed). Every take passed `art/review/pixel-size.mjs`.
 
 ## Retired renderers
 

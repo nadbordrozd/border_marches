@@ -81,21 +81,6 @@
   ],
   "outputs": [
     {
-      "path": "public/assets/terrain/peaks/badlands/foothill-1.png",
-      "from": "foothill-a#0",
-      "width": 48,
-      "height": 29,
-      "steps": [
-        {
-          "op": "crop",
-          "x": 4,
-          "y": 9,
-          "width": 48,
-          "height": 29
-        }
-      ]
-    },
-    {
       "path": "public/assets/terrain/peaks/badlands/foothill-2.png",
       "from": "foothill-a#1",
       "width": 48,
@@ -122,21 +107,6 @@
           "y": 9,
           "width": 48,
           "height": 29
-        }
-      ]
-    },
-    {
-      "path": "public/assets/terrain/peaks/badlands/foothill-4.png",
-      "from": "foothill-a#3",
-      "width": 48,
-      "height": 31,
-      "steps": [
-        {
-          "op": "crop",
-          "x": 4,
-          "y": 7,
-          "width": 48,
-          "height": 31
         }
       ]
     },
@@ -227,21 +197,6 @@
           "y": 6,
           "width": 48,
           "height": 32
-        }
-      ]
-    },
-    {
-      "path": "public/assets/terrain/peaks/badlands/peak-1.png",
-      "from": "peak-b#1",
-      "width": 61,
-      "height": 53,
-      "steps": [
-        {
-          "op": "crop",
-          "x": 9,
-          "y": 7,
-          "width": 61,
-          "height": 53
         }
       ]
     },
@@ -1101,21 +1056,6 @@
       ]
     },
     {
-      "path": "public/assets/terrain/peaks/badlands/summit-1.png",
-      "from": "summit-a#0",
-      "width": 104,
-      "height": 63,
-      "steps": [
-        {
-          "op": "crop",
-          "x": 8,
-          "y": 12,
-          "width": 104,
-          "height": 63
-        }
-      ]
-    },
-    {
       "path": "public/assets/terrain/peaks/badlands/summit-2.png",
       "from": "summit-a#1",
       "width": 104,
@@ -1131,21 +1071,6 @@
       ]
     },
     {
-      "path": "public/assets/terrain/peaks/badlands/summit-3.png",
-      "from": "summit-a#2",
-      "width": 105,
-      "height": 67,
-      "steps": [
-        {
-          "op": "crop",
-          "x": 8,
-          "y": 10,
-          "width": 105,
-          "height": 67
-        }
-      ]
-    },
-    {
       "path": "public/assets/terrain/peaks/badlands/summit-4.png",
       "from": "summit-a#3",
       "width": 106,
@@ -1157,21 +1082,6 @@
           "y": 11,
           "width": 106,
           "height": 68
-        }
-      ]
-    },
-    {
-      "path": "public/assets/terrain/peaks/badlands/summit-5.png",
-      "from": "summit-b#1",
-      "width": 102,
-      "height": 69,
-      "steps": [
-        {
-          "op": "crop",
-          "x": 9,
-          "y": 10,
-          "width": 102,
-          "height": 69
         }
       ]
     },
