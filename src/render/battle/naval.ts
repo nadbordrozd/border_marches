@@ -17,6 +17,13 @@ import { BATTLE_PIECE_ART, DECK_BOARDS } from "../../assets/battle-pieces.ts";
 import type { ImageAsset } from "../../assets/manifest.ts";
 import { clothRamp } from "../map/owner-flag.ts";
 import {
+  SEA_PALETTES,
+  SeaPainter,
+  seaStyle,
+  seaTextureStyle,
+} from "../map/sea-texture.ts";
+import type { Rgb } from "../map/sea-texture.ts";
+import {
   BATTLE_HEIGHT,
   BATTLE_WIDTH,
   fieldHexKinds,
@@ -115,8 +122,19 @@ const WOOD = ["#8a5a32", "#94643a", "#7f522c", "#9a6a40"] as const;
 const WOOD_SEAM = "#4a2c16";
 const PLANK = ["#ab7c4a", "#b68854", "#a07242", "#bd8f58"] as const;
 const WOOD_NAIL = "#2e1a0c";
-const SEA = ["#1f5a70", "#25687f", "#2c768d"] as const;
-const SEA_CREST = "#5fa6ba";
+/**
+ * The water's tones (bead bzc.206): the adventure map's deep sea
+ * (render/map/sea-texture.ts), so a naval battle is fought on the same
+ * water as the map's.
+ */
+const SEA_DEEP = SEA_PALETTES.swell.deep;
+const cssOf = (c: Rgb): string =>
+  `#${c.map((v) => Math.round(v).toString(16).padStart(2, "0")).join("")}`;
+const SEA = [
+  cssOf(SEA_DEEP.dark),
+  cssOf(SEA_DEEP.base),
+  cssOf(SEA_DEEP.light),
+] as const;
 const FOAM = "#d8eef0";
 
 function hash(a: number, b: number, c = 0): number {
@@ -236,23 +254,18 @@ function deckPixel(x: number, y: number): string {
 }
 
 /**
- * A water pixel: calm horizontal swell lines (a darker trough, a lit
- * crest now and then) over the sea's middle tone.
+ * A water pixel: the adventure map's deep sea (bead bzc.206), its tone
+ * drift and its broken wave crests in irregular rows, at stage pixels.
  */
-function seaPixel(x: number, y: number): string {
-  const wobble = Math.sin(x * 0.07 + Math.floor(y / 11) * 1.7) * 2.5;
-  const k = (((y + wobble) % 11) + 11) % 11;
-  const run = hash(Math.floor(x / 23), Math.floor((y + wobble) / 11), 4);
-  if (k < 1 && run < 0.7) return SEA[0] as string;
-  if (k >= 1 && k < 2 && run < 0.25) return SEA_CREST;
-  return SEA[run < 0.5 ? 1 : 2] as string;
+function seaPixel(painter: SeaPainter, x: number, y: number): Rgb {
+  return painter.colour(x, y, 1);
 }
 
-/** A gangplank or jetty pixel: short boards across the walk, on water. */
-function plankPixel(x: number, y: number, h: Hex): string {
+/** A gangplank or jetty pixel (null: the water beside the walk). */
+function plankPixel(x: number, y: number, h: Hex): string | null {
   const c = hexToStage(h);
   // A walk 40 px wide (east to west) of boards 6 px wide.
-  if (Math.abs(y - c.y) > 20) return seaPixel(x, y);
+  if (Math.abs(y - c.y) > 20) return null;
   if (Math.abs(y - c.y) >= 18) return WOOD_SEAM;
   const k = Math.floor(x / 6);
   if (x % 6 === 0) return WOOD_SEAM;
@@ -279,22 +292,30 @@ export function paintNavalField(
     }
     return v;
   };
+  const sea = new SeaPainter(seaTextureStyle(seaStyle()), {
+    x0: 0,
+    y0: 0,
+    w: STAGE_W,
+    h: STAGE_H,
+  });
   const texture = naval.deck;
   const columns = texture ? deckColumns(STAGE_W, DECK_BOARDS) : [];
   for (let y = 0; y < STAGE_H; y++) {
     for (let x = 0; x < STAGE_W; x++) {
       const h = nearestHex({ x: x + 0.5, y: y + 0.5 });
       const kind = naval.kinds[hexIndex(h)];
-      let px: [number, number, number];
+      let px: Rgb;
       if (kind === "deck") {
         const column = columns[x];
         px =
           texture && column
             ? texturedDeckPixel(texture, column, y)
             : rgb(deckPixel(x, y));
-      } else if (kind === "sea") px = rgb(seaPixel(x, y));
-      else if (kind === "plank") px = rgb(plankPixel(x, y, h));
-      else continue;
+      } else if (kind === "sea") px = seaPixel(sea, x, y);
+      else if (kind === "plank") {
+        const plank = plankPixel(x, y, h);
+        px = plank === null ? seaPixel(sea, x, y) : rgb(plank);
+      } else continue;
       const [r, g, b] = px;
       const i = (y * STAGE_W + x) * 4;
       data[i] = r;

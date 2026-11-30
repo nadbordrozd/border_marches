@@ -82,6 +82,7 @@ import {
 } from "./stream";
 import type { Bridge, StreamPoint, StreamSegment } from "./stream";
 import type { GlowOverlay } from "./terrain-motion";
+import { SeaPainter, seaStyle } from "./sea-texture";
 
 const CELL = CELL_PX;
 const TURN = (2 * Math.PI) / (CELL * 3);
@@ -1176,6 +1177,22 @@ export function paintGround(
   const driftTint = driftTintAt(review.drift);
   // The drift field, sampled on a world-aligned grid (ground-noise.ts).
   const drift = driftGrid(x0, y0, w, h);
+  // The water's texture (bead bzc.206, sea-texture.ts); `?sea=old` keeps
+  // the tiles.
+  const tiles = seaStyle() === "old";
+  // Made on the first water pixel: it rasterises the rectangle's crests.
+  let sea: SeaPainter | null = null;
+  const paintSea = (
+    o: number,
+    wx: number,
+    wy: number,
+    share: number,
+    calm: boolean,
+  ): void => {
+    if (tiles) return;
+    sea ??= new SeaPainter(seaStyle(), { x0, y0, w, h });
+    put(o, sea.colour(wx, wy, share, calm));
+  };
   let patchList: readonly number[] = [];
   const inPatch = (wx: number, wy: number): boolean => {
     for (const k of patchList) {
@@ -1254,8 +1271,26 @@ export function paintGround(
           }
           if (!land) {
             const tile = deep && water ? deepTile : shallowTile;
-            if (tile !== undefined) sample(o, tile, lx, ly);
+            let share = deep && water ? 1 : 0;
+            if (tiles && tile !== undefined) sample(o, tile, lx, ly);
             if (
+              water &&
+              (depthBits !== 0 || (deep && coastBits !== 0)) &&
+              !tiles
+            ) {
+              const field = cellField(
+                layout.deep,
+                layout.width,
+                layout.height,
+                wx + 0.5,
+                wy + 0.5,
+              );
+              const signed =
+                (0.5 - field.f) /
+                Math.max(1e-4, Math.hypot(field.gx, field.gy));
+              if (Math.abs(signed) <= SHELF.reach)
+                share = waterDepthShare(signed, wx + 0.5, wy + 0.5);
+            } else if (
               water &&
               (depthBits !== 0 || (deep && coastBits !== 0)) &&
               shallowTile !== undefined &&
@@ -1281,6 +1316,7 @@ export function paintGround(
                     (deepTile.data[t + c] ?? 0) * share;
               }
             }
+            paintSea(o, wx, wy, share, lake > 0);
             if (frozen) {
               tint(o, FROZEN.water);
               const ice = iceAt(shore, wx, wy);
@@ -1306,8 +1342,10 @@ export function paintGround(
               shallowTile !== undefined &&
               !frozen &&
               streamDistance(flowing, wx, wy) < 0
-            )
-              sample(o, shallowTile, lx, ly);
+            ) {
+              if (tiles) sample(o, shallowTile, lx, ly);
+              else paintSea(o, wx, wy, 0, lake > 0);
+            }
           } else {
             // The ground here: the cell's own, or where grounds meet (or a
             // water cell's corner the shore takes) the mask cut.

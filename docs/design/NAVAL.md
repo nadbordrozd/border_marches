@@ -1493,3 +1493,15 @@ Calls made:
 | The lighthouse gets the collar over its own foam line                           | The new art's one-pixel foam line is lost on the pale shallows                           |
 | Sea scenery only on naval maps' open water, toned toward the water              | Lakes keep their look; nothing strewn may read as loot or crowd an object or a current   |
 | Sizes over the footprint are allowed (the whirlpool is 95 px on its 80 px cell) | The user: drawing bigger than the footprint is fine if it reads right                    |
+
+## 26. Bead bzc.206: the sea's texture
+
+The open sea, the shallows and the lakes are painted in code instead of the
+two imported tiles per depth: a soft depth drift and broken wave crests in
+irregular rows, the glints running along the crests, lakes calmer
+(`src/render/map/sea-texture.ts`; the look, the candidates and why B was
+picked: [grounds.md "Water"](../art/classes/grounds.md#water-bead-bzc206)).
+Render only: no map, rule or fingerprint changes. The naval battlefield's
+sea hexes (3.8) are now painted with the same texture in the deep palette,
+so a battle at sea is fought on the map's water; its glints are unchanged.
+`?sea=old|a|b|c` on the map view shows the candidates for review.

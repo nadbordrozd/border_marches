@@ -27,6 +27,7 @@ import {
 } from "../../src/render/map/ground-review.ts";
 import type { GroundReview } from "../../src/render/map/ground-review.ts";
 import { paintFog } from "../../src/render/map/fog.ts";
+import { SeaPainter, seaStyle } from "../../src/render/map/sea-texture.ts";
 import { BANK } from "../../src/render/map/stream.ts";
 import { createMap } from "../../src/core/map/types.ts";
 import type { MapObject } from "../../src/core/map/types.ts";
@@ -150,8 +151,12 @@ describe("paintGround", () => {
     const out = new Uint8ClampedArray(240 * 240 * 4);
     paintGround(buildGroundLayout(map), SOURCES, 0, 0, 240, 240, out);
     // The centre is water; the cell's corner is not (convex water corner).
-    expect(pixel(out, 240, 120, 120)).toEqual([140, 210, 220]);
-    expect(pixel(out, 240, 81, 81)).not.toEqual([140, 210, 220]);
+    // The water is painted (bead bzc.206): the lake's calm shallow water.
+    const sea = new SeaPainter(seaStyle());
+    const water = (x: number, y: number): number[] =>
+      sea.colour(x, y, 0, true).map(Math.round);
+    expect(pixel(out, 240, 120, 120)).toEqual(water(120, 120));
+    expect(pixel(out, 240, 81, 81)).not.toEqual(water(81, 81));
     // A lake (bead bzc.182) is banked in its ground's own earth, not sand.
     const row = Array.from({ length: 80 }, (_, x) =>
       pixel(out, 240, 40 + x, 120).join(),

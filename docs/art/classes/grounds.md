@@ -675,3 +675,69 @@ and the `battle-<ground>` scenes shoot the sample battle on that ground.
 clumps) and `pools` (small sunken pools with a wet margin, a shore line, a
 sheen and floating weed) were tried for the drawn candidates and are kept
 for later grounds; no picked ground uses them.
+
+## Water (bead bzc.206)
+
+The user (round 14): "work on the sea texture to make it more interesting.
+waves maybe? IDK. maybe it's fine but give it a go."
+
+Before: two 80 px tiles per depth (`public/assets/terrain/water`, imported
+from Pulp Wars), a flat blue with a few pale tick marks, sampled per cell,
+so the same ticks stood in an 80 px grid over every sea; random glints
+twinkled over it.
+
+**Picked: candidate B, swell with running glints**
+(`src/render/map/sea-texture.ts`, `SEA_STYLE = "b"`). The water is painted
+per world pixel in code, no new art:
+
+- **Tone:** a soft depth drift (value noise at 210 and 66 px, read from nodes
+  every 8 px) cut into three flat tones of the water colour with a 4 x 4
+  ordered-dither edge: slow light and dark patches a few cells across.
+- **Crests:** short broken wave crests (5 to 15 px) in irregular rows 14 px
+  apart. Each row is bent by a slow warp its neighbours share, so the rows
+  swell together; each row is cut into 26 px slots, offset per row, and a
+  slot holds one crest or none. A crest is a pale arc one pixel thick, its
+  middle a pixel higher than its ends, a darker line under the raised
+  middle, a bright fleck on the long ones. The share of filled slots (14% to
+  62%) follows a slow chop field and long, bent swell bands: some water is
+  calm, some choppy, and nothing repeats over a sea.
+- **Shallows and shelf:** the shallow water has the same pattern in its own
+  palette (a pale turquoise, crests barely lighter); each pixel mixes the
+  shallow and the deep palette by the shelf's depth share, so the shelf, the
+  surf and foam, the reefs, the currents and the stream mouths join without
+  a seam.
+- **Lakes:** calmer: the same water with a third of the crests (a crest
+  shows on a lake only if it would at sea), so a lake beside a sea never
+  disagrees with it. Frozen lakes stay as they were under their ice.
+- **Motion (the B part):** the random glints are replaced by light running
+  along the crests: each crest of 7 px or more may glint; in a cycle of
+  2.6 s, 60% of them do, a bright two-pixel head with a dim tail running
+  from one end to the other over the first 60% of the cycle. It is an
+  overlay of the visible chunks at the terrain motion's 12 fps, like the
+  old glints (a few dozen pixels a frame), kept off the shore and off
+  anything drawn over the water; still (reduced motion, "Animated terrain"
+  off) nothing shows.
+- **Battle:** the naval battlefield's sea hexes (`render/battle/naval.ts`)
+  are painted with the same texture in the deep palette instead of their
+  own darker teal swell lines; the reef rings and the stage's surroundings
+  take its base tone.
+
+Palettes (`SEA_PALETTES.swell`): deep tones `#396c9c`, `#3f74a3`,
+`#467daa`, shade `#31608f`, crest `#7cacd2`, fleck `#bedef2`; shallow base
+`#8fd3dc`, crest `#bcebef`. The two bases are the old tiles' colours, so the
+map's overall colour and the minimap are unchanged.
+
+**Candidates** (review switch `?sea=old|a|b|c` on the map view):
+
+| Candidate | Look | Verdict |
+| --- | --- | --- |
+| old | The two tiles: flat blue, tick marks in an 80 px grid | replaced: the grid shows over any large sea, nothing moves with the waves |
+| A | Swell: tone drift and crests in irregular rows, the old random glints | right texture; the random glints sit beside the crests, not on them |
+| **B** | **A's texture, the glints running along the crests** | **picked**: the sea reads as waves at a glance and at native size, stays calm under ships, guards, sea sites and currents, and the light now belongs to the waves |
+| C | Painterly wavelets in the spirit of the HoMM II water: a four-tone fine mottle and dense clusters of 2-5 px wavelets | rejected: reads as camouflage over a big sea; kelp, sunk pickups and current marks lose contrast; twice the paint time of A |
+
+PixelLab was not used: a texture painted at world pixels cannot repeat,
+and the crests need to be known to the glints; a tile from a take would
+bring the grid back. Cost: none. A chunk of sea costs about a tenth more to
+paint than the tiles did (the crests are rasterised once per chunk, the
+tone from 8 px nodes).

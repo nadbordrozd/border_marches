@@ -77,6 +77,13 @@ import {
 } from "./terrain-motion";
 import type { GlintSlot, LivingMotion, SparkleSlot } from "./terrain-motion";
 import {
+  CREST_GLINT,
+  cellCrestGlints,
+  crestGlintLit,
+  seaStyle,
+} from "./sea-texture";
+import type { CrestGlint } from "./sea-texture";
+import {
   CURRENT_LOOK,
   currentCells,
   currentMarks,
@@ -342,6 +349,8 @@ interface Chunk {
 interface ChunkAnim {
   /** Glint slots on open water nothing is drawn over. */
   readonly glints: readonly GlintSlot[];
+  /** Light running along the wave crests (bead bzc.206, sea-texture.ts). */
+  readonly crests: readonly CrestGlint[];
   /** Per magma pulse group, a half-size glow image (null: none). */
   readonly magma: readonly (Surface | null)[];
   /** Sugar sparkle slots on bare frosting (bead bzc.115). */
@@ -357,6 +366,7 @@ interface ChunkAnim {
 
 const NO_ANIM: ChunkAnim = {
   glints: [],
+  crests: [],
   magma: [],
   sparkles: [],
   bubbles: [],
@@ -1145,6 +1155,10 @@ export function createMapView(
       );
     };
     const glints: GlintSlot[] = [];
+    const crests: CrestGlint[] = [];
+    // Candidate B of bead bzc.206: the light runs along the wave crests
+    // instead of the random glints.
+    const style = seaStyle();
     const cx1 = Math.floor((x0 + w - 1) / CELL);
     const cy1 = Math.floor((y0 + h - 1) / CELL);
     for (let cy = Math.floor(y0 / CELL); cy <= cy1; cy += 1)
@@ -1153,6 +1167,22 @@ export function createMapView(
         // A frozen lake lies still under its ice (bead bzc.182).
         const lake = lay.bank[cy * map.width + cx] ?? 0;
         if (lake > 0 && GROUND_RANK[lake - 1] === "snow") continue;
+        if (style === "b") {
+          for (const c of cellCrestGlints(style, cx, cy, lake > 0))
+            if (
+              c.points.every(
+                ([x, y]) =>
+                  x >= x0 &&
+                  y >= y0 &&
+                  x < x0 + w &&
+                  y < y0 + h &&
+                  openWaterAt(lay, x, y, MOTION.glint.shoreMargin) &&
+                  bare(x, y),
+              )
+            )
+              crests.push(c);
+          continue;
+        }
         for (const slot of cellGlintSlots(cx, cy)) {
           // The line and the twinkle's pixels above and below its middle.
           const mid = slot.x + (slot.len >> 1);
@@ -1285,6 +1315,7 @@ export function createMapView(
     const lavaFlows = shown(lay.lavaLines);
     return {
       glints,
+      crests,
       magma,
       sparkles,
       bubbles,
@@ -1741,6 +1772,30 @@ export function createMapView(
     ctx.fill(dim);
     ctx.fillStyle = MOTION.glint.bright;
     ctx.fill(bright);
+    // Light running along the wave crests (bead bzc.206); still: none.
+    const crestDim = new Path2D();
+    const crestBright = new Path2D();
+    for (const { anim } of anims)
+      for (const c of anim.crests) {
+        const [fx, fy] = c.points[0] ?? [0, 0];
+        if (fx > vx1 || fx + c.points.length < vx0 || fy > vy1 || fy < vy0)
+          continue;
+        any = true;
+        if (t <= 0) continue;
+        const [lit, glow] = crestGlintLit(c, t);
+        for (const i of lit) {
+          const p = c.points[i];
+          if (p !== undefined) crestBright.rect(p[0], p[1], 1, 1);
+        }
+        for (const i of glow) {
+          const p = c.points[i];
+          if (p !== undefined) crestDim.rect(p[0], p[1], 1, 1);
+        }
+      }
+    ctx.fillStyle = CREST_GLINT.dim;
+    ctx.fill(crestDim);
+    ctx.fillStyle = CREST_GLINT.bright;
+    ctx.fill(crestBright);
     // The streams' light, running downstream (bead bzc.182).
     const flowing = new Path2D();
     for (const { anim } of anims)
