@@ -17,6 +17,7 @@ export const SHOOTER_SHOTS: Readonly<Record<string, ShotKind>> = {
   longbowman: "arrow",
   "peppermint-archer": "peppermint",
   spitter: "spit",
+  // The MVP Shaman's drum orb: an old battle save's Shamans still shoot.
   shaman: "orb",
   banshee: "wail",
   "bomb-chucker": "bomb",

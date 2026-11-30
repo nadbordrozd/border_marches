@@ -158,17 +158,18 @@ describe("magic wheel model: factions", () => {
     expect(side("candy")).toBe("right");
   });
 
-  it("shows the Lost World apart, without magic", () => {
+  it("puts the Lost World near Bloom at the top, not yet playable", () => {
+    // FACTION_LOST_WORLD 2 (bead bzc.212): Bloom 4, Accord 3, Storm 2,
+    // Hush 1, Clock 0 sit at 4.4 degrees; the Big Rock's guild has four
+    // levels. The integration bead makes it playable and checks its card.
     const lost = model.factions.find((f) => f.id === "lost-world");
     expect(lost).toBeDefined();
-    expect(lost?.magical).toBe(false);
-    expect(lost?.schools).toEqual([]);
-    expect(lost?.guildCap).toBe(0);
-    expect(lost?.angle).toBeNull();
-    expect(lost?.hero.leaning).toBe("might");
-    expect(model.factions.filter((f) => !f.magical)).toHaveLength(1);
-    // The magical ones come first.
-    expect(model.factions.at(-1)?.id).toBe("lost-world");
+    expect(lost?.magical).toBe(true);
+    expect(lost?.angle).toBeCloseTo(4.4, 1);
+    expect(lost?.guildCap).toBe(4);
+    expect(lost?.schools[0]).toBe("bloom");
+    expect(lost?.playable).toBe(false);
+    expect(model.factions.filter((f) => !f.magical)).toHaveLength(0);
   });
 
   it("lists, for each school, the factions that lean on it", () => {

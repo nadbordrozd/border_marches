@@ -1,8 +1,8 @@
 /**
  * The battle spells of CONTENT_SPELLS.md section 3 (fifty, ten per school),
  * the naval Tidal Wave (NAVAL 7.2, bead bzc.154; drawn only on naval maps)
- * plus the three faction pages the faction documents define by their
- * RULES_V2 2.4 budget (Mend, Thunderclap, Last Breath; not in the guild
+ * plus the faction pages the faction documents define by their RULES_V2
+ * 2.4 budget (Mend, Thunderclap, War Paint, Last Breath; not in the guild
  * pool). Each spell is data (school, tier, mana, target rule, what Fuel
  * doubles, its Power scaling) plus a resolve function written only in the
  * verbs of the grammar ({@link Effects}).
@@ -1152,9 +1152,10 @@ const STORM: SpellDef[] = [
 ];
 
 // ---------------------------------------------------------------------------
-// Faction pages (FACTION_HUMANS, FACTION_GOBLINS, FACTION_UNDEAD): named by
-// the faction documents and defined there by their 2.4 budget. Not drawn by
-// guilds; creature casters and starting heroes list them.
+// Faction pages (FACTION_HUMANS, FACTION_GOBLINS, FACTION_LOST_WORLD,
+// FACTION_UNDEAD): named by the faction documents and defined there by
+// their 2.4 budget. Not drawn by guilds; creature casters and starting
+// heroes list them.
 
 const FACTION_PAGES: SpellDef[] = [
   {
@@ -1190,6 +1191,23 @@ const FACTION_PAGES: SpellDef[] = [
           fuelled: c.fuelled,
           area: { centre: hexOf(t[0]), side: c.side },
         });
+    },
+  },
+  // FACTION_LOST_WORLD 5: the Shamans' page (no hero starts with it).
+  {
+    id: "war-paint",
+    name: "War Paint",
+    school: "bloom",
+    tier: 1,
+    mana: 4,
+    target: "friendly",
+    fuel: "Ripening's size",
+    pool: false,
+    scale: { base: 10, per: 2 },
+    text: (p) =>
+      `A friendly stack gains Ripening ${n(10, 2, p)} for 3 rounds: its Strikes do +${n(10, 2, p)}% damage, growing by 10% each turn.`,
+    resolve(fx, _a, t, c) {
+      addSized(fx, stackOf(t[0]), "ripening", dbl(n(10, 2, c.power), c), 3);
     },
   },
   {

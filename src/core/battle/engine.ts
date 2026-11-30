@@ -29,6 +29,7 @@ import {
   enemySide,
   groundAt,
   isRangedCreature,
+  readsRun,
   shootsPointBlank,
   strikesAndReturns,
   strikesTwice,
@@ -860,6 +861,13 @@ function beginTurn(
   d.activeStackId = id;
   d.emit({ type: "turnStart", stackId: id });
   const s = d.get(id);
+  // The run's start (FACTION_LOST_WORLD 3): where it stands as each of
+  // its turns begins (a Wait's later turn and an extra turn too).
+  if (
+    readsRun(s.creature) &&
+    (s.turnStartHex === undefined || !sameHex(s.turnStartHex, s.hex))
+  )
+    d.update(id, { turnStartHex: s.hex });
   if (!extra && s.turnStartedRound !== d.round) {
     d.update(id, { turnStartedRound: d.round, defending: false });
     d.beginStep({ actorId: id, targetIds: [] });
@@ -1076,6 +1084,7 @@ function meleeBlow(
   attackerId: StackId,
   targetId: StackId,
   moved: number,
+  run: number,
   followUp = false,
 ): void {
   if (fx.firstStrike(attackerId, targetId, moved)) {
@@ -1087,12 +1096,23 @@ function meleeBlow(
   }
   const idx = d.emit({ type: "attack", stackId: attackerId, targetId });
   d.within(idx, null, () =>
-    fx.strikeKind(attackerId, targetId, "melee", moved, { followUp }),
+    fx.strikeKind(attackerId, targetId, "melee", moved, { followUp, run }),
   );
 }
 
-/** Runs an attack or shot on the draft (legality already checked). */
-function performAttack(d: Draft, fx: Resolver, action: AttackAction): number {
+/**
+ * Runs an attack or shot on the draft (legality already checked). Returns
+ * the hexes walked and the attack's run (FACTION_LOST_WORLD 3: the hex
+ * distance from where the attacker began its turn to where it strikes
+ * from; 0 for a shot or an attack after a swap).
+ */
+function performAttack(
+  d: Draft,
+  fx: Resolver,
+  action: AttackAction,
+): { moved: number; run: number } {
+  const before = d.get(action.stackId);
+  const start = before.turnStartHex ?? before.hex;
   if (action.swapWith !== undefined) {
     fx.swap(action.stackId, action.swapWith);
   }
@@ -1109,23 +1129,26 @@ function performAttack(d: Draft, fx: Resolver, action: AttackAction): number {
         fx.addGround({ hex: t.hex, kind: "brambles", size: 6, clock: 3 }),
       );
     }
-    return 0;
+    return { moved: 0, run: 0 };
   }
   const moved =
     action.swapWith !== undefined
       ? 0
       : walkTo(d, fx, action.stackId, action.from);
-  if (!fx.isAlive(action.stackId) || !fx.isAlive(action.targetId)) return moved;
+  if (!fx.isAlive(action.stackId) || !fx.isAlive(action.targetId))
+    return { moved, run: 0 };
   const { stackId, targetId } = action;
-  meleeBlow(d, fx, stackId, targetId, moved);
+  const run =
+    action.swapWith !== undefined ? 0 : hexDistance(start, d.get(stackId).hex);
+  meleeBlow(d, fx, stackId, targetId, moved, run);
   if (
-    strikesTwice(d.get(stackId).creature, "melee") &&
+    strikesTwice(d.get(stackId).creature, "melee", run) &&
     secondBlow(d, fx, stackId, targetId) &&
     // Pushed apart in between: no second blow.
     isAdjacent(d.get(stackId).hex, d.get(targetId).hex)
   )
-    meleeBlow(d, fx, stackId, targetId, moved, true);
-  return moved;
+    meleeBlow(d, fx, stackId, targetId, moved, run, true);
+  return { moved, run };
 }
 
 /** A walk after the attack (Hit and Run), if still possible. */
@@ -1145,10 +1168,24 @@ const STRIKE_AND_RETURN = "engine:strike-and-return";
 /**
  * Strike and return (P3): once the attack and everything it caused are
  * done, the attacker walks back to `home`, if it lives and can get there
- * (Stuck, or the hex taken since: it stays).
+ * (Stuck, or the hex taken since: it stays). `target` is the stack the
+ * attack struck: a return that waits for it to have acted (Fern Dash)
+ * does not come while it is still to act this round.
  */
-function returnHome(d: Draft, fx: Resolver, id: StackId, home: Hex): void {
-  if (!fx.isAlive(id) || !strikesAndReturns(d.get(id).creature)) return;
+function returnHome(
+  d: Draft,
+  fx: Resolver,
+  id: StackId,
+  home: Hex,
+  run: number,
+  target: StackId,
+): void {
+  const acted =
+    !d.queue.includes(target) &&
+    !d.waiting.includes(target) &&
+    !d.extraTurns.includes(target);
+  if (!fx.isAlive(id) || !strikesAndReturns(d.get(id).creature, run, acted))
+    return;
   if (sameHex(d.get(id).hex, home) || checkWinner(d)) return;
   if (!findPath(d.toState(), id, home)) return;
   d.beginStep({ actorId: id, targetIds: [] });
@@ -1167,6 +1204,8 @@ export function applyAction(
   const fx = resolverFor(d);
   const id = action.stackId;
   d.beginStep({ actorId: id, targetIds: actionTargets(action) });
+  // The attack's run, for strike and return (Fern Dash).
+  let attackRun = 0;
   switch (action.type) {
     case "wait": {
       d.update(id, { waitedThisRound: true });
@@ -1363,7 +1402,7 @@ export function applyAction(
     }
     case "attack":
     case "shoot":
-      performAttack(d, fx, action);
+      attackRun = performAttack(d, fx, action).run;
       break;
     case "shootHex": {
       const shoot = (): void => {
@@ -1436,7 +1475,8 @@ export function applyAction(
       fx.resolveReactions();
     }
   }
-  if (action.type === "attack") returnHome(d, fx, id, getStack(state, id).hex);
+  if (action.type === "attack")
+    returnHome(d, fx, id, getStack(state, id).hex, attackRun, action.targetId);
   if (!checkWinner(d)) {
     // Heartened (RULES_V2 6): after the bearer finishes a turn, its side may
     // end Heartened to give it an extra turn. Default: it does.
@@ -1487,10 +1527,17 @@ export function previewAttack(
   const d = new Draft(state);
   const fx = resolverFor(d);
   d.beginStep({ actorId: action.stackId, targetIds: [action.targetId] });
-  const hexesMoved = performAttack(d, fx, action);
+  const { moved: hexesMoved, run } = performAttack(d, fx, action);
   fx.resolveReactions();
   if (action.type === "attack")
-    returnHome(d, fx, action.stackId, getStack(state, action.stackId).hex);
+    returnHome(
+      d,
+      fx,
+      action.stackId,
+      getStack(state, action.stackId).hex,
+      run,
+      action.targetId,
+    );
   const chain = d.events;
   const home = chain.find(
     (e) => e.type === "move" && e.rule === STRIKE_AND_RETURN,

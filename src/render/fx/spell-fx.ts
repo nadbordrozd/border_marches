@@ -38,6 +38,7 @@ export const SPELL_FX: Readonly<Record<string, SpellFx>> = {
   "orchard-day": { shape: "wave" },
   "second-spring": { shape: "wave" },
   mend: { shape: "touch" },
+  "war-paint": { shape: "touch" },
   // Accord
   scapegoat: { shape: "beam" },
   "close-ranks": { shape: "touch" },

@@ -1,11 +1,12 @@
 # Faction: The Lost World
 
-Status: design (bead `border_marches-bzc.210`, 2026-11-30), not yet built:
-the beads of [section 14](#14-implementation-beads) build it. It replaces
+Status: design (bead `border_marches-bzc.210`, 2026-11-30); bead 1 (data
+and rules, `border_marches-bzc.212`) is built, not yet playable: the other
+beads of [section 14](#14-implementation-beads) finish it. It replaces
 the MVP design of bead `border_marches-xaj.1` (kept in git history; the
 MVP numbers stay in [ECONOMY.md section 8.6](ECONOMY.md#86-the-lost-world-mvp-reference)
-until the integration bead). Until then the faction stays in the code as
-the unplayable MVP Lost World. Written in the terms of
+until the integration bead). Until then the faction stays in the code with
+`available: false`. Written in the terms of
 [RULES_V2.md](RULES_V2.md), which governs, and of
 [CREATURES_V3.md](CREATURES_V3.md) for traits, abilities and tier value.
 Damage and kills follow
@@ -252,6 +253,26 @@ first turn, as the brawl script asks the AI first; that costs them their
 first walk, and without the cast the T4 v T3 duel is +70. Either way the
 ladder holds.
 
+**Measured with the duel tool (bead 1).** `tools/balance/duels.ts`
+(`--section values,tiers,peers`, three seeds, both side orders) on the
+built rules. Week values as in the table above. Tier ladder: **+41, +40,
++26, +11, +38** (mean +31; the model's +35, +41, +28, +19, +43); every
+faction's ladder 0 inversions in 30, mean +32. Same tier against the other
+five factions: T1 -5, T2 +3, T3 +5, T4 +26, T5 +15, T6 +7, mean +8. With
+every Drill (`--rules drilled --section tiers,peers`): **+52, +34, +26,
++11, +38**, no inversion; the drilled weeks against the other factions'
+same tiers: T1 +11, T2 -19, T3 +5, T4 +17, T5 -7, T6 +7.
+
+Fern Dash as first written (a return after every Pounce) measured +52,
++24, **-18**, +11, +38: the drilled Raptors beat the Shamans' week, against
+CREATURES_V3 14's rule. In that duel the Raptors Pounce in round 2 and run
+seven hexes back, out of the Speed 5 Shamans' reach, so the Shamans never
+answer while their War Paint lasts; a return once a battle, or only after a
+run of 5, 6 or 7, measured the same -18, and the second blow traded for the
+return turned the T3 v T2 step to -56. So Fern Dash returns only from a
+stack that has already acted this round (section 5.1), which keeps the
+undrilled ladder and every fight value as they were.
+
 ## 5. Abilities
 
 "Adjacent" means sharing a hex edge. A "run" is the distance Running Start
@@ -308,11 +329,11 @@ counts (section 3), whether or not the stack is native.
 A Drill is bought once per player and then applies to all of that player's
 stacks of the creature (ECONOMY 6.3).
 
-| Drill building | Unit    | Ability       | Exact rule                                                                                                                                    |
-| -------------- | ------- | ------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
-| Bola Pit       | Caveman | **Bolas**     | The stack Spear Toss strikes also gains Slowed 1, clock 2.                                                                                    |
-| Acid Pool      | Spitter | **Acid Spit** | A stack hit by the Spitters' shot also gains Venomed 2, clock 2.                                                                              |
-| Fern Thicket   | Raptor  | **Fern Dash** | After an attack in which they Pounced, the Raptors run back to the hex their turn's attack started from (strike and return, CREATURES_V3 P3). |
+| Drill building | Unit    | Ability       | Exact rule                                                                                                                                                                                 |
+| -------------- | ------- | ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Bola Pit       | Caveman | **Bolas**     | The stack Spear Toss strikes also gains Slowed 1, clock 2.                                                                                                                                 |
+| Acid Pool      | Spitter | **Acid Spit** | A stack hit by the Spitters' shot also gains Venomed 2, clock 2.                                                                                                                           |
+| Fern Thicket   | Raptor  | **Fern Dash** | After an attack in which they Pounced on a stack that has already acted this round, the Raptors run back to the hex their turn's attack started from (strike and return, CREATURES_V3 P3). |
 
 - **Bolas** slows the biggest enemy stack for the first two rounds, so the
   Lost World's chargers reach it before it reaches them.
@@ -320,7 +341,10 @@ stacks of the creature (ECONOMY 6.3).
   charge; Venomed is a Bloom bane (the Nettle's).
 - **Fern Dash** is the faction's tactic made into a Drill: the Raptors hit,
   vanish into the ferns and charge again next turn with a full run. It
-  stays put if Stuck or if the hex is taken, as Run, Run does.
+  stays put if Stuck or if the hex is taken, as Run, Run does. It never
+  takes the Raptors out of reach of a stack still to answer this round: the
+  Raptors Wait (for the Spitters, section 6.1) and pounce on what has
+  acted. A stack that died in the attack has acted.
 
 Measured with the model of 4.1 against the rule of CREATURES_V3 14: with
 every Drill built on both sides the ladder is +49, +24, +24, +19, +43 (no
@@ -910,6 +934,19 @@ the conditional strikes twice and strike and return, Roar's aura) and 1b
 | No yellow roofs: brown thatch; fern green only at the edges                                                                                            | The user's dislike of the Horde's yellow roofs (bzc.123); keeps the town off goblin and player green                                                                                                          |
 | The Palisade and Stockade retire; Gorehollow becomes Bonehollow                                                                                        | v0.2 forts are shared ids and the Keystone gives +50% growth; "gore" is off the cheerful tone                                                                                                                 |
 | A bead 0 unties the code's defaults from the Lost World first                                                                                          | 48 test files and several defaults (new game, map placeholder, fallbacks) use the MVP faction; changing its numbers in bead 1 would otherwise move unrelated pins                                             |
+| The run's start is recorded on the stack (`turnStartHex`) at each of its turn starts, only for a stack with an ability that reads it (bead 1)          | Running Start, Pounce and Fern Dash set `readsRun`; every other battle's state stays as it was. The Strike context's `run` is set only on the blows of the stack's own melee attack                           |
+| An attack after a swap has run 0 (bead 1)                                                                                                              | Section 3: swaps have run 0; the swap is not the stack's walk                                                                                                                                                 |
+| Pounce and Fern Dash are the engine's strikes twice and strike and return with `minRun` 3 (bead 1)                                                     | The two engine primitives of CREATURES_V3 P1 and P3, made conditional on the run instead of new mechanics                                                                                                     |
+| Fern Dash returns only from a stack that has already acted this round (`returnsAfterTargetActed`, bead 1)                                              | With a return after every Pounce the drilled Raptors beat the Shamans' week (-18, section 4.1); the rule keeps the re-charge and leaves the undrilled ladder and fight values as they were                    |
+| Gore pushes only on the blows of the Triceratops' own attack (bead 1)                                                                                  | Stampede's Strikes are melee Strikes too; the attack's run is what tells them apart                                                                                                                           |
+| Spear Toss ties go to the nearest stack, then field order (bead 1)                                                                                     | Field order is the deployment order of section 5; the Strike is a shot with a 50% multiplier labelled Spear Toss                                                                                              |
+| Tame's gate is checked when the stack is chosen and set on Turned (bead 1)                                                                             | "Pick an enemy stack whose hit points left are at most ..." is a requirement of the choice; the Hold's gate keeps it from landing on a stack healed in between                                                |
+| Old saves: the Palisade becomes Fort 1, the Stockade is dropped (bead 1)                                                                               | The Big Rock's growth building is the Keystone Hall; dwellings keep their half-creature remainders                                                                                                            |
+| A retired stand-in hero on the map becomes the first free Lost World named hero of its class, with that hero's name (bead 1)                           | Retired ids leave the pool and the offers; with none free the hero keeps its id and name without a specialty and never returns to the pool                                                                    |
+| The faction record's name is "The Lost World" (bead 1)                                                                                                 | As the Realm, the Restless and the Deepforge                                                                                                                                                                  |
+| The Lost World's creatures keep their place first in the creature record (bead 1)                                                                      | The outpost pool walks it in order; the map pins then move only with guard counts, strengths and draws (no ground or object moved)                                                                            |
+| The Shaman's MVP orb projectile stays mapped; War Paint uses the touch look (bead 1)                                                                   | An old battle save's MVP Shamans still shoot; the integration bead draws the effects of 10.2                                                                                                                  |
+| The magic wheel draws the Lost World from bead 1, not playable (bead 1)                                                                                | The wheel reads the faction records; its card placement is the integration bead's check                                                                                                                       |
 
 **Engine asks** (no new noun or verb): **Running Start**, an Attack
 modifier that reads the distance from the stack's turn-start hex (the

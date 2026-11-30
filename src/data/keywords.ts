@@ -406,6 +406,12 @@ export const KEYWORDS: readonly KeywordDef[] = [
     text: "The Restless trait, Rise Again: a dead native stack that left remains returns at the next round start with a third of its starting health, once a battle. What rose stays after a battle won.",
   },
   {
+    id: "running-start",
+    term: "Running Start",
+    forms: ["Running Start", "runs?(?= (?:of|back|before))"],
+    text: "The Lost World trait: a native's melee attack gets +2 Attack for each hex between where it began its turn and where it attacks from, at most +8. A detour adds nothing.",
+  },
+  {
     id: "launched",
     term: "Launched",
     forms: ["Launched"],
@@ -661,6 +667,7 @@ export const NAMES: readonly string[] = [
   "Sirens' Rock",
   "Steam Tank",
   "The Four O'Clock",
+  "Thunder Rock",
 ];
 
 const EDGE = "A-Za-z0-9_";

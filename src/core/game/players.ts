@@ -48,9 +48,13 @@ function rosterOrder(a: string, b: string): number {
   return (ROSTER_INDEX.get(a) ?? 1e9) - (ROSTER_INDEX.get(b) ?? 1e9);
 }
 
-/** Puts a named hero back into the pool (kept in roster order), in place. */
+/**
+ * Puts a named hero back into the pool (kept in roster order), in place. A
+ * hero the roster no longer names (a retired stand-in an old save kept)
+ * never returns to it.
+ */
 export function returnToPool(state: GameState, defId: string): void {
-  if (state.pool.includes(defId)) return;
+  if (state.pool.includes(defId) || !ROSTER_INDEX.has(defId)) return;
   state.pool.push(defId);
   state.pool.sort(rosterOrder);
 }

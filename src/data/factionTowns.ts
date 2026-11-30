@@ -2,8 +2,9 @@
  * The v0.2 town trees: the Realm's Castle (FACTION_HUMANS.md section 9),
  * the Restless's Churchyard (FACTION_UNDEAD.md 9), the Horde's Warcamp
  * (FACTION_GOBLINS.md 9), the Candy Kingdom's Confectionery
- * (FACTION_CANDY.md 9) and the Deepforge's Steamworks (FACTION_DWARVES.md
- * 9), with the buildings every town shares
+ * (FACTION_CANDY.md 9), the Deepforge's Steamworks (FACTION_DWARVES.md 9)
+ * and the Lost World's Big Rock (FACTION_LOST_WORLD.md 9), with the
+ * buildings every town shares
  * (ECONOMY.md 6: halls, forts, Marketplace, Resource Silo, Magic Guild,
  * Tavern, the Keystone Hall) and the harbour (NAVAL.md 5.7: Shipyard,
  * Lighthouse, Admiralty, for naval maps only).
@@ -41,6 +42,9 @@ export const SPECIALS = {
   deepShaft: "deep-shaft",
   repairYard: "repair-yard",
   greatBoiler: "the-great-boiler",
+  amberPit: "amber-pit",
+  stampingGround: "stamping-ground",
+  hotSprings: "the-hot-springs",
   /** The harbour's Admiralty (NAVAL 5.7): +20 deck gun Harm. */
   admiralty: ADMIRALTY_SPECIAL,
 } as const;
@@ -834,6 +838,108 @@ export const STEAMWORKS_TREE: TreeData = assemble(
       special: SPECIALS.repairYard,
       effect:
         "After each battle your hero wins, each machine stack in its army gets back a third of the creatures it lost, rounded down (only one Repair Yard counts)",
+    }),
+  ],
+);
+
+export const BIG_ROCK_TREE: TreeData = assemble(
+  {
+    fort: ["Log Palisade", "Boulder Wall", "Thunder Rock"],
+    harbour: ["Dugout Yard", "Signal Fire", "Canoe Council"],
+    guildCap: 4,
+    keystone: {
+      id: "the-hot-springs",
+      name: "The Hot Springs",
+      special: SPECIALS.hotSprings,
+      effect:
+        "every native stack in your armies starts each battle Mending 10 x its creatures' tier for 3 rounds",
+    },
+  },
+  [
+    dwelling("cave", "Cave", "caveman", "Cavemen", {}, [], true),
+    dwelling(
+      "spitter-nest",
+      "Spitter Nest",
+      "spitter",
+      "Spitters",
+      { gold: 800, wood: 8 },
+      ["cave"],
+    ),
+    dwelling(
+      "raptor-pen",
+      "Raptor Pen",
+      "raptor",
+      "Raptors",
+      { gold: 1200, wood: 10 },
+      ["fort-1"],
+    ),
+    dwelling(
+      "spirit-lodge",
+      "Spirit Lodge",
+      "shaman",
+      "Shamans",
+      { gold: 2000, wood: 10, essence: 3 },
+      ["spitter-nest"],
+    ),
+    dwelling(
+      "horn-grounds",
+      "Horn Grounds",
+      "triceratops",
+      "Triceratops",
+      { gold: 3000, wood: 15, ore: 3 },
+      ["raptor-pen"],
+    ),
+    dwelling(
+      "tyrants-lair",
+      "Tyrant's Lair",
+      "t-rex",
+      "T-Rexes",
+      { gold: 6000, wood: 15, ore: 5, essence: 4 },
+      ["horn-grounds", "spirit-lodge"],
+    ),
+    drill(
+      "bola-pit",
+      "Bola Pit",
+      "caveman",
+      "bolas",
+      "Cavemen gain Bolas",
+      { gold: 800, wood: 5 },
+      ["cave"],
+    ),
+    drill(
+      "acid-pool",
+      "Acid Pool",
+      "spitter",
+      "acid-spit",
+      "Spitters gain Acid Spit",
+      { gold: 1000, wood: 5, essence: 1 },
+      ["spitter-nest"],
+    ),
+    drill(
+      "fern-thicket",
+      "Fern Thicket",
+      "raptor",
+      "fern-dash",
+      "Raptors gain Fern Dash",
+      { gold: 1500, wood: 10 },
+      ["raptor-pen"],
+    ),
+    b({
+      id: "amber-pit",
+      name: "Amber Pit",
+      cost: { gold: 2000, wood: 5, ore: 5 },
+      requires: ["marketplace"],
+      evenDayIncome: { essence: 1 },
+      special: SPECIALS.amberPit,
+      effect: "+1 essence on every even day",
+    }),
+    b({
+      id: "stamping-ground",
+      name: "Stamping Ground",
+      cost: { gold: 3000, wood: 10, ore: 5, essence: 2 },
+      requires: ["horn-grounds"],
+      special: SPECIALS.stampingGround,
+      effect: "In your battles, your Running Start can reach +12 Attack",
     }),
   ],
 );

@@ -1190,10 +1190,10 @@ const NINEFOLD_LANDFALL: NamedMapDef = {
       id: "monster-cufflink",
       at: [7, 70],
       creature: "t-rex",
-      count: 4,
+      count: 7,
       value: 10000,
       guards: ["loose-artifact-cufflink"],
-      note: "Four tyrant lizards bask on the warm rock over it (fight value 10016): the lava's dragon.",
+      note: "Seven tyrant lizards bask on the warm rock over it (fight value 10353): the lava's dragon.",
     },
     // More banks: one more in each wild land, a second in the snow, and
     // two in the east.

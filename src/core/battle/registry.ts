@@ -61,6 +61,13 @@ export interface StrikeContext {
   /** Hexes the attacker moved this turn before striking (0 otherwise). */
   readonly hexesMoved: number;
   /**
+   * The attacker's run (FACTION_LOST_WORLD 3): on the blows of its own
+   * melee attack, the hex distance from where it began its turn to where
+   * it strikes from (a detour adds nothing; a swap counts 0). Absent on
+   * every other Strike: retaliations, shots, Commands' and rules' Strikes.
+   */
+  readonly run?: number;
+  /**
    * The second blow of a strikes-twice melee attack (absent otherwise):
    * a rule that answers once an attack skips it (Covering Fire).
    */
@@ -119,6 +126,8 @@ export interface StrikeOptions {
   readonly label?: string;
   /** The engine's second blow of an attack ({@link StrikeContext.followUp}). */
   readonly followUp?: boolean;
+  /** The engine's own melee attack: the attacker's run ({@link StrikeContext.run}). */
+  readonly run?: number;
 }
 
 /**
@@ -443,6 +452,17 @@ export interface AbilityDef {
    * using a shot; "attack": both.
    */
   readonly strikesTwice?: "melee" | "shot" | "attack";
+  /**
+   * The ability's `strikesTwice` and `strikeAndReturn` apply only to a
+   * melee attack after a run of at least this many hexes (Pounce, Fern
+   * Dash: FACTION_LOST_WORLD 5).
+   */
+  readonly minRun?: number;
+  /**
+   * The ability reads the owner's run ({@link StrikeContext.run}): the
+   * engine records the hex where the owner begins each turn.
+   */
+  readonly readsRun?: boolean;
   /** Activated: the act id (kind "ability") this ability performs. */
   readonly act?: string;
   /** Activated: usable every turn instead of once per battle (Hurl). */
@@ -523,6 +543,12 @@ export interface AbilityDef {
    * a walk after the attack.
    */
   readonly strikeAndReturn?: boolean;
+  /**
+   * The owner's strike and return comes only when the stack it struck has
+   * already taken its turn this round (Fern Dash: it fades after striking a
+   * stack that has acted, never before that stack's answer).
+   */
+  readonly returnsAfterTargetActed?: boolean;
   /**
    * The owner's shot may target any hex (`shootHex`); with `shot` the
    * whole shot is this rule (Bomb).

@@ -166,15 +166,26 @@ describe("income and growth", () => {
     expect(s.towns["t"]!.dwellings.squire!.available).toBe(28);
   });
 
-  it("applies the Stockade's alternating +50%", () => {
+  it("applies the Keystone Hall's alternating +50%", () => {
     let s = withResources(lostWorldStart(), {
       gold: 100000,
       wood: 100,
       ore: 100,
     });
     s = days(ok(build(s, "t", "spitter-nest")).state, 1);
-    s = days(ok(build(s, "t", "palisade")).state, 1);
-    s = ok(build(s, "t", "stockade")).state;
+    s = days(ok(build(s, "t", "fort-1")).state, 1);
+    // The Hot Springs (the Big Rock's Keystone Hall, which took over the
+    // MVP Stockade's +50% growth), placed by hand: it needs the Keystone.
+    s = {
+      ...s,
+      towns: {
+        ...s.towns,
+        t: {
+          ...s.towns["t"]!,
+          buildings: [...s.towns["t"]!.buildings, "the-hot-springs"],
+        },
+      },
+    };
     s = days(s, 8 - s.day); // to day 8
     expect(s.towns["t"]!.dwellings.spitter).toEqual({
       available: 9 + 13,

@@ -351,6 +351,13 @@ export interface BattleStack {
    * this stack (Chewy reads it). Absent: never.
    */
   readonly meleeStruckRound?: number;
+  /**
+   * The hex where this stack began its current turn (each turn start, a
+   * Wait's later turn and an extra turn included), recorded only for a
+   * stack with an ability that reads its run (Running Start, Pounce, Fern
+   * Dash; FACTION_LOST_WORLD 3). Absent: the hex it stands on when it acts.
+   */
+  readonly turnStartHex?: Hex;
   /** Once-per-battle abilities this stack has used. */
   readonly abilitiesUsed: readonly string[];
   /**

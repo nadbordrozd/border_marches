@@ -12,13 +12,15 @@
  * unreadable or unknown save is reported with a message and not loaded.
  *
  * Drill flags of buildings whose Drill changed (bead bzc.191) are renamed
- * on load; the version stays 4.
+ * on load, and Lost World towns and retired stand-in heroes are carried
+ * into the Lost World's rebuild (bead bzc.212); the version stays 4.
  *
  * The naval layer (bead bzc.149) adds only optional fields inside v4
  * (`map.naval`, `ships`, `shipsMade`, a hero's `seaMaxMp`): a v4 save
  * without them is a dry game and loads unchanged, so the version stays 4.
  */
 import {
+  migrateLostWorld,
   renameDrillFlags,
   upgradeV1State,
   upgradeV2State,
@@ -152,6 +154,7 @@ export function readSave(storage: SaveStorage | null): LoadResult {
       const state = upgradeV1State(
         file.state as unknown as Parameters<typeof upgradeV1State>[0],
       );
+      migrateLostWorld(state);
       if (state.status !== "playing") return { kind: "none" };
       return { kind: "ok", state, upgraded: true };
     } catch (error) {
@@ -165,6 +168,7 @@ export function readSave(storage: SaveStorage | null): LoadResult {
     try {
       const state = upgradeV2State(file.state as unknown as V2State);
       renameDrillFlags(state);
+      migrateLostWorld(state);
       if (state.status !== "playing") return { kind: "none" };
       return { kind: "ok", state, upgraded: true };
     } catch (error) {
@@ -178,6 +182,7 @@ export function readSave(storage: SaveStorage | null): LoadResult {
     try {
       const state = upgradeV3State(file.state as unknown as V3State);
       renameDrillFlags(state);
+      migrateLostWorld(state);
       if (state.status !== "playing") return { kind: "none" };
       return { kind: "ok", state, upgraded: true };
     } catch (error) {
@@ -198,6 +203,7 @@ export function readSave(storage: SaveStorage | null): LoadResult {
   // always gets its ships list; a dry one is left exactly as saved.
   settleNavalState(file.state);
   renameDrillFlags(file.state);
+  migrateLostWorld(file.state);
   return { kind: "ok", state: file.state, upgraded: false };
 }
 

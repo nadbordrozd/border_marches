@@ -205,11 +205,17 @@ const SNAPSHOT: Record<
   // Bead bzc.211: every base moved (no built map did): a player town's
   // placeholder faction is "neutral" instead of "lost-world" (the edits
   // set each start town's faction). With it mapped back, the old pins hold.
+  // Bead bzc.212 (the Lost World's rebuild): every built map moved (no base
+  // did): only guard counts, fight values and stated-guard counts, bank and
+  // sealed-box guard counts, neutral garrisons and guard creatures drawn in
+  // the classes the Raptors left changed, and the Ninefold Landfall's Odd
+  // Cufflink guard is seven T-Rexes; no ground or object moved. With the
+  // MVP Lost World records and four T-Rexes mapped back, the old pins hold.
   "keepers-toll": {
     base: "b37a0789",
     // Bead bzc.110: buildings moved out of the ways (the oasis that had
     // no room removed by an edit).
-    built: "44b91223",
+    built: "db5319f5",
     objects: 380,
     towns: [
       ["town-1", 7, 7, null],
@@ -222,7 +228,7 @@ const SNAPSHOT: Record<
   "hourglass-marches": {
     base: "d9d0e46d",
     // Bead bzc.110: buildings moved out of the ways.
-    built: "16611aed",
+    built: "10edf61d",
     objects: 768,
     towns: [
       ["town-1", 30, 60, null],
@@ -243,7 +249,7 @@ const SNAPSHOT: Record<
     // Brimstone Pit and a Shrine of Embers added by the edits in place of
     // two learning stones (the base is unchanged). Bead bzc.183: lava lakes
     // and streams on the volcanic ground (here and on the Folly).
-    built: "22fb8e6e",
+    built: "d59f4710",
     objects: 905,
     towns: [
       ["town-1", 62, 59, null],
@@ -260,7 +266,7 @@ const SNAPSHOT: Record<
   // (town-5, undead to humans), which its edits pin to humans.
   "cartographers-folly": {
     base: "fff319f3",
-    built: "06e1ae5f",
+    built: "ab41c820",
     objects: 831,
     towns: [
       ["town-1", 59, 8, null],
@@ -280,7 +286,7 @@ const SNAPSHOT: Record<
   // two days or more from both starts, no bottles: the edits place them).
   "saltglass-isles": {
     base: "bec95ce8",
-    built: "d4d48425",
+    built: "af0646d8",
     objects: 508,
     towns: [
       ["town-1", 16, 18, null],
@@ -297,7 +303,7 @@ const SNAPSHOT: Record<
   // places, two days or more from every start).
   "tenfold-shore": {
     base: "90406c71",
-    built: "92cb2ee9",
+    built: "636bb2fe",
     objects: 1272,
     towns: [
       ["town-1", 20, 33, null],

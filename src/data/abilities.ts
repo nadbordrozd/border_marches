@@ -1,7 +1,9 @@
 /**
- * Creature abilities as data. The battle engine implements the rules; the
- * numbers it needs are here so the preview text and the engine agree.
- * Rules: FACTION_LOST_WORLD.md section 3 and GAME_DESIGN.md section 8.1.
+ * The MVP creature abilities as data (GAME_DESIGN.md section 8.1; the MVP
+ * Lost World's, which the rebuild of bead bzc.212 retired from the roster
+ * but keeps registered for old saves). The battle engine implements the
+ * rules; the numbers it needs are here so the preview text and the engine
+ * agree.
  */
 import type { AbilityId } from "./types.ts";
 

@@ -15,14 +15,20 @@
  *   object memory, empty) and every hero `buffs` (none) and `stablesUntil`
  *   (0). The saved map's objects are kept as they are.
  *
+ * Fix-ups every version gets on load, in place: renamed Drill flags
+ * ({@link renameDrillFlags}) and the Lost World's rebuild
+ * ({@link migrateLostWorld}).
+ *
  * Pure: the input is not modified.
  */
 import { findArtifact } from "../../data/artifacts.ts";
 import { getHeroClass } from "../../data/classes.ts";
+import { townTree } from "../../data/factions.ts";
 import {
   findHeroDef,
   HERO_ROSTER,
   playerColour,
+  RETIRED_HERO_IDS,
   rosterFor,
 } from "../../data/players.ts";
 import { emptyWorn } from "./artifacts.ts";
@@ -203,5 +209,60 @@ export function renameDrillFlags(state: GameState): void {
     player.drills = [
       ...new Set(player.drills.map((f) => RENAMED_DRILL_FLAGS[f] ?? f)),
     ];
+  }
+}
+
+/** The MVP Lost World buildings the Big Rock renamed (FACTION_LOST_WORLD 9). */
+export const RENAMED_LOST_WORLD_BUILDINGS: Readonly<Record<string, string>> = {
+  palisade: "fort-1",
+};
+
+/**
+ * The Lost World's rebuild (FACTION_LOST_WORLD 9 and 8, bead bzc.212), in
+ * place:
+ *
+ * - MVP towns: the Palisade becomes the Log Palisade (Fort 1); the
+ *   Stockade retires and its building is dropped (the Hot Springs is the
+ *   tree's growth building now). Buildings the Big Rock does not have are
+ *   dropped; the rest keep the tree's order.
+ * - Retired stand-in heroes (`tharn`, `bresha`, ...): they leave the pool
+ *   and the tavern offers. One on the map (or waiting after a retreat)
+ *   becomes the first Lost World named hero of its class that no hero of
+ *   the game holds, taking that hero's name; with none free it keeps its
+ *   id and name, without a specialty, and never returns to the pool.
+ */
+export function migrateLostWorld(state: GameState): void {
+  const tree = townTree("lost-world");
+  if (tree !== undefined) {
+    for (const town of Object.values(state.towns)) {
+      if (town.faction !== "lost-world") continue;
+      const renamed = new Set(
+        town.buildings.map((b) => RENAMED_LOST_WORLD_BUILDINGS[b] ?? b),
+      );
+      town.buildings = tree.order.filter((b) => renamed.has(b));
+    }
+  }
+  const retired = new Set(RETIRED_HERO_IDS);
+  state.pool = state.pool.filter((id) => !retired.has(id));
+  for (const p of state.players)
+    p.tavern.offer = p.tavern.offer.map((id) =>
+      id !== null && retired.has(id) ? null : id,
+    );
+  for (const hero of state.heroes) {
+    if (!retired.has(hero.defId)) continue;
+    const held = new Set([
+      ...state.heroes.map((h) => h.defId),
+      ...state.players.flatMap((p) => p.tavern.offer),
+    ]);
+    const free = HERO_ROSTER.find(
+      (d) =>
+        d.faction === "lost-world" &&
+        d.heroClass === hero.heroClass &&
+        !held.has(d.id),
+    );
+    if (free === undefined) continue;
+    hero.defId = free.id;
+    hero.name = free.name;
+    state.pool = state.pool.filter((id) => id !== free.id);
   }
 }

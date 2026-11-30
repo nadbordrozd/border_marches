@@ -345,20 +345,53 @@ function dedupeMultipliers(
   return out;
 }
 
-/** The creature's attacks of this kind strike twice (P1). */
+/**
+ * Whether an ability with a run condition (`minRun`: Pounce, Fern Dash)
+ * applies after a run of `run` hexes; unknown (undefined) counts 0.
+ */
+function runAllows(minRun: number | undefined, run: number | undefined) {
+  return minRun === undefined || (run ?? 0) >= minRun;
+}
+
+/**
+ * The creature's attacks of this kind strike twice (P1); `run` is the
+ * melee attack's run, for an ability that needs one (Pounce).
+ */
 export function strikesTwice(
   creature: BattleCreatureStats,
   kind: "melee" | "shot",
+  run?: number,
 ): boolean {
   return creature.abilities.some((a) => {
-    const twice = ability(a).strikesTwice;
-    return twice === "attack" || twice === kind;
+    const def = ability(a);
+    const twice = def.strikesTwice;
+    return (twice === "attack" || twice === kind) && runAllows(def.minRun, run);
   });
 }
 
-/** The creature walks back after its melee attack (strike and return). */
-export function strikesAndReturns(creature: BattleCreatureStats): boolean {
-  return creature.abilities.some((a) => ability(a).strikeAndReturn === true);
+/**
+ * The creature walks back after its melee attack (strike and return);
+ * `run` is the attack's run and `targetActed` whether the stack struck has
+ * taken its turn this round, for an ability that needs them (Fern Dash).
+ */
+export function strikesAndReturns(
+  creature: BattleCreatureStats,
+  run?: number,
+  targetActed = true,
+): boolean {
+  return creature.abilities.some((a) => {
+    const def = ability(a);
+    return (
+      def.strikeAndReturn === true &&
+      runAllows(def.minRun, run) &&
+      (def.returnsAfterTargetActed !== true || targetActed)
+    );
+  });
+}
+
+/** Whether any of the creature's abilities reads its run (Running Start). */
+export function readsRun(creature: BattleCreatureStats): boolean {
+  return creature.abilities.some((a) => ability(a).readsRun === true);
 }
 
 /**
@@ -1040,6 +1073,7 @@ export class Resolver implements Effects {
       defender: d.get(targetId),
       kind,
       hexesMoved,
+      ...(options.run !== undefined ? { run: options.run } : {}),
       ...(options.followUp === true ? { followUp: true } : {}),
     };
     const extra: MultiplierModifier[] =

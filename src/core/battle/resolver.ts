@@ -80,6 +80,8 @@ function battleFlags(specials: readonly string[]): string[] {
   if (specials.includes(SPECIALS.familyCrypt)) out.push(GET_UP_HALF);
   if (specials.includes(SPECIALS.hallOfAncestors)) out.push(RISE_TWICE);
   if (specials.includes(SPECIALS.launchRamp)) out.push("launch-ramp");
+  if (specials.includes(SPECIALS.stampingGround))
+    out.push(SPECIALS.stampingGround);
   return out;
 }
 
@@ -141,13 +143,15 @@ function armyFromGame(
   // Candy Kingdom specials ride on the natives as abilities (FACTION_CANDY
   // 9): the Larder eats sweets, The Four O'Clock starts them Hastened; so
   // does the Deepforge's Great Boiler (FACTION_DWARVES 9): Steam 1. The
-  // Horde's Launch Ramp makes natives Launched (FACTION_GOBLINS 9).
+  // Horde's Launch Ramp makes natives Launched (FACTION_GOBLINS 9); the Lost
+  // World's Hot Springs start them Mending (FACTION_LOST_WORLD 9).
   const nativeExtras = [
     ...(specials.includes(SPECIALS.launchRamp) ? ["launched"] : []),
     ...(flinger ? ["cannonball"] : []),
     ...(specials.includes(SPECIALS.larder) ? ["larder"] : []),
     ...(specials.includes(SPECIALS.fourOClock) ? ["the-four-oclock"] : []),
     ...(specials.includes(SPECIALS.greatBoiler) ? ["the-great-boiler"] : []),
+    ...(specials.includes(SPECIALS.hotSprings) ? ["the-hot-springs"] : []),
   ];
   const roundTable =
     side.hero !== null && specials.includes(SPECIALS.roundTable)

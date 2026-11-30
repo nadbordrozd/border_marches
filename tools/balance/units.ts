@@ -19,6 +19,7 @@ export const FACTIONS = [
   "goblins",
   "candy",
   "dwarves",
+  "lost-world",
 ] as const;
 export type Faction = (typeof FACTIONS)[number];
 
@@ -28,6 +29,7 @@ export const SHORT: Readonly<Record<Faction, string>> = {
   goblins: "Horde",
   candy: "Candy",
   dwarves: "Deepforge",
+  "lost-world": "Lost World",
 };
 
 /** Gold value of one unit of a resource (marketplace middle, BALANCE.md). */

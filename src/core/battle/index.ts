@@ -81,6 +81,10 @@ export {
   lineDirection,
   pendingShells,
   reelInLimits,
+  STAMPING_GROUND,
+  runningStartCap,
+  spearTossTarget,
+  tameGate,
 } from "./factions/index.ts";
 export type { PendingShell } from "./factions/index.ts";
 export { adjacentBonus, breath, pierce, splash } from "./creature-abilities.ts";

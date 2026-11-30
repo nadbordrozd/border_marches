@@ -7,11 +7,12 @@
  * classes, town names, birthright and magic leanings. The v0.2 factions
  * are the Realm (humans), the Restless (undead) and the Goblin Horde
  * (goblins), joined by the Candy Kingdom (candy, FACTION_CANDY.md) and the
- * Deepforge (dwarves, FACTION_DWARVES.md); the Lost World stays in the
- * code and is not playable.
+ * Deepforge (dwarves, FACTION_DWARVES.md); the Lost World
+ * (FACTION_LOST_WORLD.md) has its data and rules but is not playable until
+ * its integration bead.
  */
-import { BUILDING_IDS, BUILDINGS } from "./buildings.ts";
 import {
+  BIG_ROCK_TREE,
   CHURCHYARD_TREE,
   CONFECTIONERY_TREE,
   REALM_TREE,
@@ -70,13 +71,12 @@ export interface FactionDef {
 }
 
 export const LOST_WORLD_TOWN: TownTreeDef = {
-  buildings: BUILDINGS,
-  order: BUILDING_IDS,
+  ...BIG_ROCK_TREE,
   neutralGarrison: [
-    { creature: "caveman", count: 24 },
-    { creature: "spitter", count: 8 },
+    { creature: "caveman", count: 20 },
+    { creature: "spitter", count: 7 },
   ],
-  townNames: ["Stonejaw", "Ashfern", "Gorehollow", "Tuskridge", "Emberfen"],
+  townNames: ["Stonejaw", "Ashfern", "Tuskridge", "Emberfen", "Bonehollow"],
   art: "dinosaur",
 };
 
@@ -241,12 +241,21 @@ export const FACTIONS: readonly FactionDef[] = [
   },
   {
     id: "lost-world",
-    name: "Lost World",
+    name: "The Lost World",
     blurb:
-      "Cavemen, spitters and great beasts of the jungle (MVP; not in v0.2).",
+      "Never stand still: natives hit hardest at the end of a run; cavemen open with spears, spitters blind, raptors pounce, the T-Rex roars.",
+    // Playable from the integration bead (FACTION_LOST_WORLD 14, bead 6).
     available: false,
-    heroClasses: ["chieftain"],
+    heroClasses: ["chieftain", "beastcaller"],
     town: LOST_WORLD_TOWN,
+    colour: "#fe7500",
+    birthright: {
+      name: "Running Start",
+      text: "+2 Attack for each hex it runs before a melee attack (at most +8).",
+      ability: "running-start",
+    },
+    schools: { bloom: 4, accord: 3, clock: 0, hush: 1, storm: 2 },
+    guildCap: 4,
   },
 ];
 

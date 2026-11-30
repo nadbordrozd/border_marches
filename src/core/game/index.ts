@@ -215,6 +215,7 @@ export {
   type PlayerController,
 } from "./controller.ts";
 export {
+  migrateLostWorld,
   renameDrillFlags,
   RENAMED_DRILL_FLAGS,
   upgradeV1State,

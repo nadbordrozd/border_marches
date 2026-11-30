@@ -401,9 +401,9 @@ describe("Setup and the map", () => {
     ).toEqual(["dwarves", "humans", "undead", "goblins"]);
   });
 
-  it("the pool holds the 40 named heroes, and Chieftains only for the Lost World", () => {
+  it("the pool holds the 40 named heroes, and the Lost World's only for the Lost World", () => {
     expect(rosterFor(["humans", "goblins"])).toHaveLength(40);
-    expect(rosterFor(["lost-world"])).toHaveLength(56);
+    expect(rosterFor(["lost-world"])).toHaveLength(48);
   });
 
   it("building a guild level teaches the hero in town at once", () => {

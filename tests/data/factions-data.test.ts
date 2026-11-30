@@ -68,8 +68,8 @@ describe("v0.2 faction data", () => {
     expect(getCreature("skeleton").tags?.remains).toBe("bones");
   });
 
-  it("40 named heroes, four per class, with valid specialties", () => {
-    expect(NAMED_HEROES).toHaveLength(40);
+  it("48 named heroes, four per class, with valid specialties", () => {
+    expect(NAMED_HEROES).toHaveLength(48);
     const perClass = new Map<string, number>();
     for (const h of NAMED_HEROES) {
       perClass.set(h.heroClass, (perClass.get(h.heroClass) ?? 0) + 1);
@@ -81,7 +81,9 @@ describe("v0.2 faction data", () => {
       if (sp.kind === "creature")
         expect(getCreature(sp.creature).faction).toBe(h.faction);
     }
-    expect([...perClass.values()]).toEqual([4, 4, 4, 4, 4, 4, 4, 4, 4, 4]);
+    expect([...perClass.values()]).toEqual([
+      4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4,
+    ]);
   });
 
   it("the classes' starting armies are the documents' (fight value about 1800)", () => {

@@ -48,12 +48,13 @@ describe("projectiles", () => {
       expect(SHOOTER_SHOTS[c.id], c.id).toBeDefined();
       expect(SHOT_KINDS, c.id).toContain(shotKind(c.id));
     }
-    // No entry for a creature that does not exist or does not shoot.
+    // No entry for a creature that does not exist or does not shoot, but
+    // the MVP Shaman's drum orb: an old battle save's Shamans still shoot
+    // (FACTION_LOST_WORLD 10.2; the integration bead retires it).
     for (const id of Object.keys(SHOOTER_SHOTS))
-      expect(
-        shooters.some((c) => c.id === id),
-        id,
-      ).toBe(true);
+      expect(id === "shaman" || shooters.some((c) => c.id === id), id).toBe(
+        true,
+      );
     expect(shotKind("not-a-shooter")).toBe("rock");
   });
 

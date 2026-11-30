@@ -24,7 +24,7 @@ import {
 import { NAMED_HEROES } from "../../src/data/classes";
 import { CREATURES } from "../../src/data/creatures";
 import { SUMMONED_CREATURES } from "../../src/core/magic";
-import { CHIEFTAIN_ROSTER } from "../../src/data/players";
+import { RETIRED_HERO_IDS } from "../../src/data/players";
 
 const PUBLIC = join(import.meta.dirname, "..", "..", "public");
 
@@ -266,8 +266,8 @@ describe("unit art lookups", () => {
     expect(heroArt("chieftain").key).toBe("dinosaur-chieftain");
   });
 
-  it("gives each of the 40 named heroes a portrait of their own", () => {
-    expect(NAMED_HEROES).toHaveLength(40);
+  it("gives each of the 48 named heroes a portrait of their own", () => {
+    expect(NAMED_HEROES).toHaveLength(48);
     const keys = new Set<string>();
     for (const def of NAMED_HEROES) {
       expect({ id: def.id, own: hasNamedHeroPortrait(def.id) }).toEqual({
@@ -285,7 +285,7 @@ describe("unit art lookups", () => {
       expect(existsSync(join(PUBLIC, portrait.path)), portrait.path).toBe(true);
       keys.add(portrait.key);
     }
-    expect(keys.size).toBe(40);
+    expect(keys.size).toBe(48);
   });
 
   it.each([
@@ -319,13 +319,11 @@ describe("unit art lookups", () => {
   );
 
   it("falls back to the class portrait for heroes without their own", () => {
-    // An MVP stand-in Chieftain the Lost World design retires (section 8)
-    // has no bust of its own, while it is still in the roster.
-    const kept = new Set(LOST_WORLD_NAMED_HEROES.map(([id]) => id));
-    const standIn = CHIEFTAIN_ROSTER.find((def) => !kept.has(def.id));
-    if (standIn !== undefined) {
-      expect(hasNamedHeroPortrait(standIn.id)).toBe(false);
-      expect(namedHeroPortrait(standIn.id).key).toBe(
+    // A retired MVP stand-in Chieftain (FACTION_LOST_WORLD 8) that an old
+    // save keeps has no bust of its own.
+    for (const id of RETIRED_HERO_IDS) {
+      expect(hasNamedHeroPortrait(id)).toBe(false);
+      expect(namedHeroPortrait(id, "chieftain").key).toBe(
         heroPortrait("chieftain").key,
       );
     }

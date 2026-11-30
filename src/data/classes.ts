@@ -1,7 +1,7 @@
 /**
  * Hero classes, Commands and specialties: the one data module for them
  * (RULES_V2 3.1, 3.3, 3.6, 3.7; FACTION_HUMANS/UNDEAD/GOBLINS/CANDY/
- * DWARVES.md section 7).
+ * DWARVES/LOST_WORLD.md section 7).
  *
  * Each class has starting stats (sum 6, Power and Lore at least 1), a
  * ten-entry stat pattern (level L uses entry (L - 2) mod 10), skill offer
@@ -19,10 +19,10 @@
  * and Mustering and takes the larger weight; Wayfinder, which no faction
  * table lists, takes CONTENT_HEROES' default (might 2, magic 6).
  *
- * The v0.2 starting armies and the 40 named heroes ({@link NAMED_HEROES},
+ * The starting armies and the 48 named heroes ({@link NAMED_HEROES},
  * four per class with their specialties) are the faction documents'
  * (sections 7 and 8; beads bzc.11 and, for the Candy Kingdom, bzc.111;
- * for the Deepforge, bzc.130).
+ * for the Deepforge, bzc.130; for the Lost World, bzc.212).
  */
 import type { Terrain } from "../core/map/types.ts";
 import type { PrimaryStat } from "./effects.ts";
@@ -76,6 +76,11 @@ export const COMMANDS: Readonly<Record<string, CommandDef>> = {
     id: "stampede",
     name: "Stampede",
     text: "Pick an enemy stack. Up to C + 1 of your stacks next to it each Strike it in melee, in turn order; it retaliates only once.",
+  },
+  tame: {
+    id: "tame",
+    name: "Tame",
+    text: "Pick an enemy stack with at most 60 + 60 x C HP left. It becomes Turned for 1 round: until the end of the round it fights for you.",
   },
   "single-combat": {
     id: "single-combat",
@@ -197,53 +202,108 @@ const D = "defense";
 const P = "power";
 const L = "lore";
 
+/**
+ * Chieftain (FACTION_LOST_WORLD 7; the MVP class, id, stats and pattern
+ * kept). Army: 16 Cavemen, 5 Spitters.
+ */
 export const CHIEFTAIN: HeroClassDef = {
   id: "chieftain",
   name: "Chieftain",
   faction: "lost-world",
   leaning: "might",
   nativeTerrain: "jungle",
-  // MVP Attack 2 and Defense 2, plus the v2 minimum of Power 1 and Lore 1.
   stats: { attack: 2, defense: 2, power: 1, lore: 1 },
   pattern: [A, D, A, P, D, A, L, D, A, P],
-  // CONTENT_HEROES' default might weights.
   weights: weightsFromKinds(
     {
-      bloom: 2,
+      bloom: 3,
       accord: 2,
-      clock: 2,
-      hush: 2,
+      clock: 0,
+      hush: 1,
       storm: 2,
-      offence: 8,
-      armour: 8,
-      archery: 6,
-      riposte: 5,
-      standards: 4,
-      tactics: 6,
-      leadership: 7,
+      offence: 10,
+      armour: 5,
+      archery: 5,
+      riposte: 3,
+      standards: 5,
+      tactics: 8,
+      leadership: 8,
       fortune: 5,
-      captaincy: 6,
-      omens: 5,
-      logistics: 7,
-      pathfinding: 5,
-      scouting: 4,
+      captaincy: 5,
+      omens: 4,
+      logistics: 8,
+      pathfinding: 7,
+      scouting: 5,
       wellspring: 1,
-      learning: 4,
-      estates: 5,
-      mustering: 4,
-      parley: 4,
-      scrollcraft: 3,
+      learning: 3,
+      estates: 4,
+      mustering: 5,
+      parley: 3,
+      scrollcraft: 2,
     },
     2,
   ),
   startingSkills: ["onslaught", "trailcraft"],
   command: "stampede",
   startingArmy: [
-    { creature: "caveman", count: 18 },
-    { creature: "spitter", count: 6 },
+    { creature: "caveman", count: 16 },
+    { creature: "spitter", count: 5 },
   ],
   sprite: "hero-chieftain",
   portrait: "portrait-dinosaur-chieftain",
+};
+
+/**
+ * Beastcaller (FACTION_LOST_WORLD 7). Army: 13 Cavemen, 4 Spitters, 1
+ * Shaman.
+ */
+export const BEASTCALLER: HeroClassDef = {
+  id: "beastcaller",
+  name: "Beastcaller",
+  faction: "lost-world",
+  leaning: "magic",
+  nativeTerrain: "jungle",
+  stats: { attack: 1, defense: 1, power: 2, lore: 2 },
+  pattern: [P, L, P, A, P, L, D, P, L, A],
+  weights: weightsFromKinds(
+    {
+      bloom: 10,
+      accord: 7,
+      clock: 0,
+      hush: 3,
+      storm: 5,
+      offence: 3,
+      armour: 2,
+      archery: 3,
+      riposte: 2,
+      standards: 4,
+      tactics: 4,
+      leadership: 5,
+      fortune: 5,
+      captaincy: 4,
+      omens: 5,
+      logistics: 7,
+      pathfinding: 6,
+      scouting: 6,
+      wellspring: 7,
+      learning: 5,
+      estates: 4,
+      mustering: 4,
+      parley: 6,
+      scrollcraft: 5,
+    },
+    6,
+  ),
+  startingSkills: ["greencraft", "wayfaring"],
+  startingPage: "nettle",
+  command: "tame",
+  startingArmy: [
+    { creature: "caveman", count: 13 },
+    { creature: "spitter", count: 4 },
+    { creature: "shaman", count: 1 },
+  ],
+  sprite: "hero-beastcaller",
+  portrait: "portrait-hero-beastcaller",
 };
 
 /** Knight Errant (FACTION_HUMANS 7). Army: 13 Squires, 6 Longbowmen. */
@@ -755,6 +815,7 @@ export const HERO_CLASSES: Readonly<Record<string, HeroClassDef>> = {
   confectioner: CONFECTIONER,
   thane: THANE,
   artificer: ARTIFICER,
+  beastcaller: BEASTCALLER,
 };
 
 /** The hero class with this id; throws on an unknown id. */
@@ -805,9 +866,10 @@ function named(
 }
 
 /**
- * The 40 named heroes (FACTION_HUMANS, FACTION_UNDEAD, FACTION_GOBLINS,
- * FACTION_CANDY and FACTION_DWARVES section 8; a faction's heroes join the hero pool once it
- * is playable, src/data/players.ts `rosterFor`). Skill names map to skill ids as in the file comment
+ * The 48 named heroes (FACTION_HUMANS, FACTION_UNDEAD, FACTION_GOBLINS,
+ * FACTION_CANDY, FACTION_DWARVES and FACTION_LOST_WORLD section 8; a
+ * faction's heroes join the hero pool once it is playable, or when a player
+ * plays it, src/data/players.ts `rosterFor`). Skill names map to skill ids as in the file comment
  * (Leadership -> banner, Armour -> bulwark, Accord -> covenant, Hush ->
  * quietus, Storm -> stormcalling).
  */
@@ -971,5 +1033,38 @@ export const NAMED_HEROES: readonly NamedHeroDef[] = [
   named("nell", "Nell Fusewright", "artificer", {
     kind: "creature",
     creature: "mortar",
+  }),
+  // The Lost World (FACTION_LOST_WORLD 8): eight of the sixteen MVP
+  // stand-in Chieftains' ids, kept so saves and tests that name them
+  // still resolve; the other eight retire (core/game/migrate.ts).
+  named("grok", "Grok Thunderfoot", "chieftain", {
+    kind: "creature",
+    creature: "triceratops",
+  }),
+  named("mogra", "Mogra Swiftclaw", "chieftain", {
+    kind: "creature",
+    creature: "raptor",
+  }),
+  named("ula", "Big Mama Ula", "chieftain", { kind: "command" }),
+  named("tusk", "Old Tusk", "chieftain", {
+    kind: "resource",
+    resource: "wood-ore",
+  }),
+  named("ysra", "Ysra Fernwhisper", "beastcaller", {
+    kind: "spell",
+    spell: "nettle",
+  }),
+  named("dura", "Granny Dura", "beastcaller", {
+    kind: "spell",
+    spell: "regrow",
+  }),
+  named("orla", "Orla Bonesinger", "beastcaller", {
+    kind: "skill",
+    skill: "greencraft",
+    replaces: "greencraft",
+  }),
+  named("imra", "Imra Eggwatcher", "beastcaller", {
+    kind: "creature",
+    creature: "spitter",
   }),
 ];

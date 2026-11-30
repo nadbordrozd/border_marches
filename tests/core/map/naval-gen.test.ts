@@ -76,16 +76,20 @@ const startTowns = (map: GameMap): MapObject[] =>
  * and by bead bzc.202 (artifacts drawn and guarded by tier, more clusters
  * with two artifacts; no stream begins on a sea guard's cell), and by bead
  * bzc.211 (a player town's placeholder faction is "neutral", not
- * "lost-world": with it mapped back, the bzc.202 pins hold).
+ * "lost-world": with it mapped back, the bzc.202 pins hold), and by bead
+ * bzc.212 (the Lost World's creatures rebuilt: only guard counts and
+ * strengths, bank guards, neutral garrisons and guard creatures drawn in
+ * the classes the Raptors left changed; with the MVP records mapped back,
+ * the bzc.211 pins hold).
  */
 const DRY: Record<string, string> = {
-  "S:1": "43dd8d03",
-  "S:2": "a1b76e5f",
-  "S:3": "0e63457c",
-  "M:1": "5ece64a6",
-  "M:2": "572c29be",
-  "M:3": "d4ac97f7",
-  "L:1": "94e1b360",
+  "S:1": "80eaba6e",
+  "S:2": "127461ae",
+  "S:3": "8981c16c",
+  "M:1": "b8a56b7f",
+  "M:2": "d8911f50",
+  "M:3": "216c7572",
+  "L:1": "4bb04dee",
 };
 
 describe(

@@ -1,10 +1,10 @@
 /**
  * Players, the tavern and the named-hero roster (RULES_V2 5.1, 5.4, 5.9).
  *
- * The roster is the named heroes of the v0.2 factions (four per class,
- * src/data/classes.ts) followed by sixteen Lost World Chieftains. Heroes
- * of a faction that is not playable (the Lost World) only join a game's
- * pool when a player plays that faction.
+ * The roster is the named heroes of every faction (four per class,
+ * src/data/classes.ts). Heroes of a faction that is not playable (the Lost
+ * World until its integration bead) only join a game's pool when a player
+ * plays that faction.
  */
 import { NAMED_HEROES } from "./classes.ts";
 import { findFaction } from "./factions.ts";
@@ -57,69 +57,23 @@ export interface HeroDef {
   specialty?: Specialty;
 }
 
-const CHIEFTAIN_NAMES = [
-  "Grok",
-  "Ula",
-  "Tharn",
-  "Mogra",
-  "Bresha",
-  "Kael",
-  "Dura",
-  "Rurik",
-  "Ysra",
-  "Hagg",
-  "Orla",
-  "Brak",
-  "Senn",
-  "Varga",
-  "Tusk",
-  "Imra",
-];
+/** Every named hero (four per class, src/data/classes.ts). */
+export const HERO_ROSTER: readonly HeroDef[] = [...NAMED_HEROES];
 
 /**
- * Chieftain specialties, cycling the five forms of RULES_V2 3.7 over the
- * Lost World creatures and skills (an orchestrator call for the stand-in
- * roster; bead bzc.11 brings the factions' named heroes).
+ * The eight MVP stand-in Chieftains that retired with the Lost World's
+ * named heroes (FACTION_LOST_WORLD 8); old saves still name them
+ * (core/game/migrate.ts).
  */
-const CHIEFTAIN_SPECIALTIES: readonly Specialty[] = [
-  { kind: "creature", creature: "caveman" },
-  { kind: "skill", skill: "wayfaring", replaces: "trailcraft" },
-  { kind: "resource", resource: "gold" },
-  { kind: "command" },
-  { kind: "creature", creature: "raptor" },
-  { kind: "skill", skill: "bulwark", replaces: "onslaught" },
-  { kind: "resource", resource: "wood-ore" },
-  { kind: "creature", creature: "spitter" },
-  { kind: "skill", skill: "banner", replaces: "trailcraft" },
-  { kind: "resource", resource: "essence" },
-  { kind: "creature", creature: "triceratops" },
-  { kind: "skill", skill: "stewardship", replaces: "trailcraft" },
-  { kind: "command" },
-  { kind: "creature", creature: "shaman" },
-  { kind: "skill", skill: "lookout", replaces: "trailcraft" },
-  { kind: "creature", creature: "t-rex" },
-];
-
-/** The Lost World's sixteen Chieftains (not playable in v0.2). */
-export const CHIEFTAIN_ROSTER: readonly HeroDef[] = CHIEFTAIN_NAMES.map(
-  (name, i) => ({
-    id: name.toLowerCase(),
-    name,
-    heroClass: "chieftain",
-    faction: "lost-world",
-    specialty: CHIEFTAIN_SPECIALTIES[
-      i % CHIEFTAIN_SPECIALTIES.length
-    ] as Specialty,
-  }),
-);
-
-/**
- * Every named hero: the 40 of the v0.2 factions (four per class,
- * src/data/classes.ts), then the Lost World's Chieftains.
- */
-export const HERO_ROSTER: readonly HeroDef[] = [
-  ...NAMED_HEROES,
-  ...CHIEFTAIN_ROSTER,
+export const RETIRED_HERO_IDS: readonly string[] = [
+  "tharn",
+  "bresha",
+  "kael",
+  "rurik",
+  "hagg",
+  "brak",
+  "senn",
+  "varga",
 ];
 
 /**

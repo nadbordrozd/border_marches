@@ -1,8 +1,9 @@
 /**
- * The v0.2 rosters: the Realm (FACTION_HUMANS.md section 4), the Restless
- * (FACTION_UNDEAD.md section 4), the Goblin Horde (FACTION_GOBLINS.md
- * section 4), the Candy Kingdom (FACTION_CANDY.md section 4) and the
- * Deepforge (FACTION_DWARVES.md section 4). Abilities are battle-registry
+ * The faction rosters: the Realm (FACTION_HUMANS.md section 4), the
+ * Restless (FACTION_UNDEAD.md section 4), the Goblin Horde
+ * (FACTION_GOBLINS.md section 4), the Candy Kingdom (FACTION_CANDY.md
+ * section 4), the Deepforge (FACTION_DWARVES.md section 4) and the Lost
+ * World (FACTION_LOST_WORLD.md section 4). Abilities are battle-registry
  * ids (src/core/battle/factions).
  *
  * Sprites are the keys of src/assets/unit-art.ts CREATURE_ART (bead
@@ -23,7 +24,7 @@ const UNDEAD_TAGS = {
  */
 const LIVING_TAGS = { remains: "corpse", cannotBear: [] } as const;
 
-/** Creature casters of all three factions share these numbers. */
+/** Creature casters of every faction share these numbers. */
 const caster = (...pages: string[]) => ({
   pages,
   castPower: 1,
@@ -685,7 +686,145 @@ export const DWARVES_CREATURES: readonly CreatureDef[] = [
   },
 ];
 
-/** Every v0.2 faction creature, keyed by id. */
+/**
+ * The Lost World (FACTION_LOST_WORLD.md sections 1 and 4): the tribe
+ * (Caveman, Shaman) leaves a `corpse`, the dinosaurs leave `bones`; every
+ * creature is living and bears every condition. The ids and sprites are
+ * the MVP's, the T-Rex on the giant canvas (bead bzc.213); every number is
+ * new. The Cavemen have no shots: Spear Toss is a battle-start Strike.
+ */
+const TRIBE_TAGS = { remains: "corpse", cannotBear: [] } as const;
+const DINO_TAGS = { remains: "bones", cannotBear: [] } as const;
+
+export const LOST_WORLD_CREATURES: readonly CreatureDef[] = [
+  {
+    id: "caveman",
+    name: "Caveman",
+    plural: "Cavemen",
+    faction: "lost-world",
+    tier: 1,
+    hp: 9,
+    attack: 4,
+    defense: 3,
+    damage: 3,
+    speed: 5,
+    shots: 0,
+    ability: null,
+    abilities: ["spear-toss"],
+    tags: TRIBE_TAGS,
+    growth: 14,
+    cost: { gold: 40 },
+    fightValue: 70,
+    sprite: "dinosaur-caveman",
+  },
+  {
+    id: "spitter",
+    name: "Spitter",
+    plural: "Spitters",
+    faction: "lost-world",
+    tier: 2,
+    hp: 14,
+    attack: 6,
+    defense: 3,
+    damage: 4,
+    speed: 4,
+    shots: 8,
+    ability: null,
+    abilities: ["blinding-spit"],
+    tags: DINO_TAGS,
+    growth: 9,
+    cost: { gold: 115 },
+    fightValue: 136,
+    sprite: "dinosaur-spitter",
+  },
+  {
+    id: "raptor",
+    name: "Raptor",
+    plural: "Raptors",
+    faction: "lost-world",
+    tier: 3,
+    hp: 17,
+    attack: 7,
+    defense: 3,
+    damage: 5,
+    speed: 7,
+    shots: 0,
+    ability: null,
+    abilities: ["pounce"],
+    tags: DINO_TAGS,
+    growth: 7,
+    cost: { gold: 220 },
+    fightValue: 138,
+    sprite: "dinosaur-raptor",
+  },
+  {
+    id: "shaman",
+    name: "Shaman",
+    plural: "Shamans",
+    faction: "lost-world",
+    tier: 4,
+    hp: 36,
+    attack: 9,
+    defense: 9,
+    damage: 10,
+    speed: 5,
+    shots: 0,
+    ability: null,
+    abilities: [],
+    tags: TRIBE_TAGS,
+    caster: caster("war-paint"),
+    casterCard: {
+      name: "War Paint",
+      text: "Casts once a battle: a friendly stack hits harder, more each turn, for 3 rounds.",
+    },
+    growth: 4,
+    cost: { gold: 400 },
+    fightValue: 360,
+    sprite: "dinosaur-shaman",
+  },
+  {
+    id: "triceratops",
+    name: "Triceratops",
+    plural: "Triceratops",
+    faction: "lost-world",
+    tier: 5,
+    hp: 72,
+    attack: 11,
+    defense: 11,
+    damage: 14,
+    speed: 5,
+    shots: 0,
+    ability: null,
+    abilities: ["gore"],
+    tags: DINO_TAGS,
+    growth: 2,
+    cost: { gold: 1000 },
+    fightValue: 667,
+    sprite: "dinosaur-triceratops",
+  },
+  {
+    id: "t-rex",
+    name: "T-Rex",
+    plural: "T-Rexes",
+    faction: "lost-world",
+    tier: 6,
+    hp: 144,
+    attack: 14,
+    defense: 11,
+    damage: 30,
+    speed: 7,
+    shots: 0,
+    ability: null,
+    abilities: ["roar"],
+    tags: DINO_TAGS,
+    growth: 1,
+    cost: { gold: 2300, essence: 1 },
+    fightValue: 1479,
+    sprite: "dinosaur-t-rex-giant",
+  },
+];
+
+/** Every faction creature, keyed by id (the Lost World's included). */
 export const FACTION_CREATURES: Readonly<
   Partial<Record<CreatureId, CreatureDef>>
 > = Object.fromEntries(
@@ -695,6 +834,7 @@ export const FACTION_CREATURES: Readonly<
     ...GOBLIN_CREATURES,
     ...CANDY_CREATURES,
     ...DWARVES_CREATURES,
+    ...LOST_WORLD_CREATURES,
   ].map((c) => [c.id, c]),
 );
 
@@ -711,6 +851,8 @@ export function rosterOf(faction: string): readonly CreatureDef[] {
       return CANDY_CREATURES;
     case "dwarves":
       return DWARVES_CREATURES;
+    case "lost-world":
+      return LOST_WORLD_CREATURES;
     default:
       return [];
   }

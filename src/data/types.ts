@@ -15,8 +15,8 @@ export type ResourceAmounts = Partial<Resources>;
  * Faction ids. Neutral monsters and the Warlord's Hold use "neutral". The
  * v0.2 factions are Humans (the Realm), Undead (the Restless), Goblins
  * (the Horde), Candy (the Candy Kingdom, FACTION_CANDY.md) and Dwarves (the
- * Deepforge, FACTION_DWARVES.md); the Lost World stays in the code but is
- * not playable.
+ * Deepforge, FACTION_DWARVES.md); the Lost World (FACTION_LOST_WORLD.md)
+ * has its data and rules but is not playable until its integration bead.
  */
 export type FactionId =
   | "lost-world"
@@ -264,22 +264,6 @@ export interface CreatureDef {
  * Plain strings, so each faction's tree names its own buildings.
  */
 export type BuildingId = string;
-
-/** The Lost World tree's building ids (the first town data set). */
-export type LostWorldBuildingId =
-  | "village-hall"
-  | "town-hall"
-  | "city-hall"
-  | "palisade"
-  | "stockade"
-  | "marketplace"
-  | "resource-silo"
-  | "cave"
-  | "spitter-nest"
-  | "raptor-pen"
-  | "spirit-lodge"
-  | "horn-grounds"
-  | "tyrants-lair";
 
 /** A town building (FACTION_LOST_WORLD.md section 6). */
 export interface BuildingDef<Id extends BuildingId = BuildingId> {

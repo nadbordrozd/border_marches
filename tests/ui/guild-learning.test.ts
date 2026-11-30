@@ -137,9 +137,11 @@ describe("guild view", () => {
     );
   });
 
-  it("a faction without a guild has none", () => {
+  it("a town without a guild in its tree has none", () => {
+    // The Warlord's Hold's "neutral" has no town tree (the Lost World's
+    // MVP tree had no guild either; its Big Rock has one, bead bzc.212).
     const s = withGuild(0);
-    s.towns.t!.faction = "lost-world";
+    s.towns.t!.faction = "neutral";
     expect(guildView(s, s.towns.t!, s.heroes[0])).toBeNull();
   });
 
