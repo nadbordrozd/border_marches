@@ -22,7 +22,12 @@ import {
   magicWheelModel,
   rankWords,
 } from "../../src/ui/magic-wheel-model.ts";
-import { fcardSide, polar } from "../../src/ui/magic-wheel.ts";
+import {
+  STAGE_W,
+  factionPoint,
+  fcardSide,
+  polar,
+} from "../../src/ui/magic-wheel.ts";
 
 const model = magicWheelModel();
 
@@ -158,18 +163,61 @@ describe("magic wheel model: factions", () => {
     expect(side("candy")).toBe("right");
   });
 
-  it("puts the Lost World near Bloom at the top, not yet playable", () => {
+  it("puts the Lost World near Bloom at the top, playable (bzc.217)", () => {
     // FACTION_LOST_WORLD 2 (bead bzc.212): Bloom 4, Accord 3, Storm 2,
     // Hush 1, Clock 0 sit at 4.4 degrees; the Big Rock's guild has four
-    // levels. The integration bead makes it playable and checks its card.
+    // levels. Playable since the integration bead (bzc.217).
     const lost = model.factions.find((f) => f.id === "lost-world");
     expect(lost).toBeDefined();
     expect(lost?.magical).toBe(true);
     expect(lost?.angle).toBeCloseTo(4.4, 1);
     expect(lost?.guildCap).toBe(4);
     expect(lost?.schools[0]).toBe("bloom");
-    expect(lost?.playable).toBe(false);
+    expect(lost?.playable).toBe(true);
+    // No faction stands apart without magic any more.
     expect(model.factions.filter((f) => !f.magical)).toHaveLength(0);
+    expect(model.factions.every((f) => f.playable)).toBe(true);
+  });
+
+  it("keeps the Lost World's portrait and card on the stage, clear of the Realm's and the Horde's", () => {
+    // The stage's top edge would cut a portrait at 4.4 degrees (its centre
+    // 12.8 px from the top): it comes down to 40 px, and its card sits
+    // right of it with its top on the portrait's (magic-wheel.css: cards
+    // 124 x about 82 px, 8 px from a 64 px portrait).
+    const at = (id: string): number =>
+      model.factions.find((f) => f.id === id)?.angle ?? NaN;
+    const lost = factionPoint(at("lost-world"));
+    expect(polar(at("lost-world"), 280).y).toBeLessThan(32);
+    expect(lost.y).toBe(40);
+    expect(lost.x).toBeCloseTo(polar(at("lost-world"), 280).x, 6);
+    expect(fcardSide(lost.x, lost.y)).toBe("top");
+    // Every other faction keeps its place and its side.
+    for (const id of ["humans", "undead", "goblins", "candy", "dwarves"])
+      expect(factionPoint(at(id))).toEqual(polar(at(id), 280));
+    expect(fcardSide(factionPoint(at("humans")).x, 127)).toBe("right");
+    type Box = { l: number; t: number; r: number; b: number };
+    const card = (id: string): Box => {
+      const p = factionPoint(at(id));
+      const side = fcardSide(p.x, p.y);
+      const top = side === "top" ? p.y - 32 : p.y - 41;
+      const left = side === "left" ? p.x - 40 - 124 : p.x + 40;
+      return { l: left, t: top, r: left + 124, b: top + 82 };
+    };
+    const portrait = (id: string): Box => {
+      const p = factionPoint(at(id));
+      return { l: p.x - 32, t: p.y - 32, r: p.x + 32, b: p.y + 32 };
+    };
+    const meets = (a: Box, b: Box): boolean =>
+      a.l < b.r && b.l < a.r && a.t < b.b && b.t < a.b;
+    const lw = card("lost-world");
+    expect(lw.t).toBeGreaterThanOrEqual(0);
+    expect(portrait("lost-world").t).toBeGreaterThanOrEqual(0);
+    expect(lw.r).toBeLessThanOrEqual(STAGE_W);
+    for (const id of ["humans", "goblins"]) {
+      expect(meets(lw, card(id)), id).toBe(false);
+      expect(meets(lw, portrait(id)), id).toBe(false);
+      expect(meets(portrait("lost-world"), card(id)), id).toBe(false);
+    }
   });
 
   it("lists, for each school, the factions that lean on it", () => {

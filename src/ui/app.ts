@@ -202,7 +202,7 @@ export function namedPlayerSetups(
 /**
  * The players of a new game: the human first with its faction, then AI
  * players, each on the next playable faction after the human's in turn
- * (so a four-player game has four of the five factions).
+ * (so a four-player game has four of the six factions).
  */
 export function playerSetups(setup: GameSetup): PlayerSetup[] {
   const named = setup.map === undefined ? undefined : findNamedMap(setup.map);
@@ -260,6 +260,7 @@ const PLAY_STYLE: Readonly<Partial<Record<FactionId, string>>> = {
   goblins: "Swarm: surround one target; every friend by it adds Attack.",
   candy: "Clinging: what you strike stays put; then shoot or run.",
   dwarves: "Siege: Defend to stoke steam; let them come to you.",
+  "lost-world": "Charge: keep your distance, then run in and hit hardest.",
 };
 
 /**

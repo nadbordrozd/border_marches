@@ -105,7 +105,9 @@ Bulwark; uses Steam, makes Burning): when Steam on your stack is spent by a
 Strike, the stack struck gains Burning of 5 x that Steam's size, clock 2
 ([FACTION_DWARVES.md](FACTION_DWARVES.md#52-new-content-outside-the-faction)).
 It is drafted like any feat since bead bzc.135; its icon is still the
-feat fallback.
+feat fallback. The Lost World (playable since bead bzc.217) adds no feat:
+it makes and uses only existing kinds
+([FACTION_LOST_WORLD.md](FACTION_LOST_WORLD.md#52-new-content-outside-the-faction)).
 
 ## 3. Vows
 
@@ -183,7 +185,13 @@ skill at rank 2 in place of rank 1 (Auntie Fondant's Horology). The
 Deepforge's ([FACTION_DWARVES.md](FACTION_DWARVES.md#8-named-heroes)) draw
 from the list as it is (Jolt, On Credit, the Command, wood and ore, their
 own Steam Tanks, Rivet Gunners and Mortars) and add a school skill at rank
-2 in place of rank 1 (Auntie Valvina's Stormcalling).
+2 in place of rank 1 (Auntie Valvina's Stormcalling). The Lost World's
+([FACTION_LOST_WORLD.md](FACTION_LOST_WORLD.md#8-named-heroes), in every
+game's hero pool and tavern since bead bzc.217) draw Regrow, the Command
+(Stampede), wood and ore and their own Triceratops, Raptors and Spitters
+from the list, add one faction page, Nettle (Bloom tier 1, Ysra
+Fernwhisper's), and a school skill at rank 2 in place of rank 1 (Orla
+Bonesinger's Bloom).
 
 ## 5. Decisions made here
 

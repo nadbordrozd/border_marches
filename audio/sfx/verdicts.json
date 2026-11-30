@@ -553,5 +553,30 @@
     "verdict": "REJECTED",
     "notes": "bell fainter and shorter than #3",
     "at": "2026-11-28T20:11:53.881Z"
+  },
+  "victory.lost-world#0": {
+    "verdict": "REJECTED",
+    "notes": "low drum hits and one loud low thump at 0.7 s (90% of the energy under 300 Hz), then a long 43 Hz rumble: no roar or laugh shows (no mid-band syllables) and no tune; dull next to the other faction stings",
+    "at": "2026-11-30T17:55:04.752Z"
+  },
+  "town.lost-world#0": {
+    "verdict": "REJECTED",
+    "notes": "a single low drum and rumble at 86 Hz with every band above 300 Hz empty: no jungle birds at all",
+    "at": "2026-11-30T17:55:04.802Z"
+  },
+  "recruit.lost-world#0": {
+    "verdict": "ACCEPTED",
+    "notes": "a low voiced grunt (205-280 Hz) for 0.2 s, then a rising tonal chirp (320 to 680 Hz) to 0.6 s and a clean stop: a caveman ooga and a little dinosaur chirp-roar, distinct from the clank, cackle, chime and whistle recruit sounds",
+    "at": "2026-11-30T17:55:04.859Z"
+  },
+  "victory.lost-world#1": {
+    "verdict": "ACCEPTED",
+    "notes": "a bright mallet flourish (1.4-2 kHz) at the start, low bongo hits near 100 Hz, tonal notes at 334 Hz and a loud mid-band growl-and-melody passage at 0.9-1.4 s, the figure repeated and settling 18 dB down by the end (the player's 30 ms fade closes it): a tribal marimba-and-drums sting with a roar, distinct from the trumpet, organ, kazoo, music-box and brass stings",
+    "at": "2026-11-30T17:55:44.350Z"
+  },
+  "town.lost-world#1": {
+    "verdict": "ACCEPTED",
+    "notes": "two soft low drum taps (about 54 Hz) in the first 0.3 s, then 1.5 s of bird calls between 1.4 and 2.5 kHz over silence and a short tail: a jungle with birds and a drum, quiet one-shot, distinct from the other town sounds (the far rumble is only the drum's low end)",
+    "at": "2026-11-30T17:55:44.398Z"
   }
 }

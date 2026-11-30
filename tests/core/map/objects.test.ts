@@ -287,8 +287,10 @@ describe(
       );
       // Decorations go round every object, waystones too (bead bzc.72), so
       // the two are compared before them; so do lakes and streams (bead
-      // bzc.182).
-      const dry = { waters: { enabled: false } };
+      // bzc.182), and the furnishing's loose things and bottleneck guards
+      // (bead bzc.181): where a waystone stood they lay a pile or a guard,
+      // which re-rolls those laid after it (seed 2 since bead bzc.217).
+      const dry = { waters: { enabled: false }, litter: { enabled: false } };
       const bare = generateMap(2, {
         size: "SM",
         decorations: false,

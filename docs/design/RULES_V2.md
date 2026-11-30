@@ -23,7 +23,7 @@ here.
 
 | MVP rule                                                                  | v0.2 rule                                                                                                           | Section |
 | ------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- | ------- |
-| GAME_DESIGN 3: one faction, one hero, no spells, artifacts, skills or AI  | Five factions, several heroes per player, two to four players                                                       | all     |
+| GAME_DESIGN 3: one faction, one hero, no spells, artifacts, skills or AI  | Six factions, several heroes per player, two to four players                                                        | all     |
 | GAME_DESIGN 4: win by capturing the Warlord's Hold; lose with the hero    | Last player standing; elimination rules                                                                             | 5.9     |
 | GAME_DESIGN 6: Attack and Defense only; offers of +1 Attack or +1 Defense | Four primary stats, a class stat pattern, skills, feats                                                             | 3       |
 | GAME_DESIGN 6: 1500 movement points; same-creature stacks merge           | Movement from the slowest creature plus modifiers; one creature may fill several slots                              | 3.9     |
@@ -961,16 +961,17 @@ these forms (numbers fixed here so heroes are comparable):
 The engine therefore offers birthrights (the game's screens call one the
 faction's **trait**) these attachment points. The v0.2 traits are Shield
 Wall (the Realm), Rise Again (the Restless), Gang Up (the Goblin Horde),
-Sticky (the Candy Kingdom) and Stoke (the Deepforge);
+Sticky (the Candy Kingdom), Stoke (the Deepforge) and Running Start (the
+Lost World, playable since bead bzc.217);
 [CREATURES_V3.md](CREATURES_V3.md) section 2 gives their exact rules.
 
-| Attachment                  | Example it must support                                                                                                                                                                                                                                                                                                                                                                                |
-| --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| At deployment               | Natives start linked in pairs, or start with a condition (no v0.2 trait uses this; a town special may)                                                                                                                                                                                                                                                                                                 |
-| On a native's death         | Schedule its return at the next round start (the Restless' Rise Again): the stack keeps its id and reappears on its remains with a third of the health it started the battle with, rounded up; what stands of it is kept after a battle won (1.12). If its remains were used or replaced, it does not return. If a stack stands on them, it appears on the nearest free hex. Once per stack per battle |
-| On Harm from its own side   | A Launched native caught in its own side's area effect takes 0 from it and is pushed 3 hexes away from the effect's centre (no trait; the Horde's Launch Ramp makes its natives Launched)                                                                                                                                                                                                              |
-| On a native's Strike        | A modifier that reads adjacency (Shield Wall: Defense for each Realm stack next to it; Gang Up: Attack for each other goblin stack next to the target), or a condition put on the stack struck (Sticky: Stuck, clock 2, after the Strike's own rules and before the retaliation)                                                                                                                       |
-| On a native's action choice | A replacement action available only to natives (the Deepforge's Stoke: a native's Defend also gains Steam 1, or grows its Steam by 1, to at most 3)                                                                                                                                                                                                                                                    |
+| Attachment                  | Example it must support                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| --------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| At deployment               | Natives start linked in pairs, or start with a condition (no v0.2 trait uses this; a town special may)                                                                                                                                                                                                                                                                                                                                                                           |
+| On a native's death         | Schedule its return at the next round start (the Restless' Rise Again): the stack keeps its id and reappears on its remains with a third of the health it started the battle with, rounded up; what stands of it is kept after a battle won (1.12). If its remains were used or replaced, it does not return. If a stack stands on them, it appears on the nearest free hex. Once per stack per battle                                                                           |
+| On Harm from its own side   | A Launched native caught in its own side's area effect takes 0 from it and is pushed 3 hexes away from the effect's centre (no trait; the Horde's Launch Ramp makes its natives Launched)                                                                                                                                                                                                                                                                                        |
+| On a native's Strike        | A modifier that reads adjacency (Shield Wall: Defense for each Realm stack next to it; Gang Up: Attack for each other goblin stack next to the target), or the stack's own walk (Running Start: +2 Attack for each hex between where the native began its turn and where it attacks from, at most +8; only its own melee attack, FACTION_LOST_WORLD 3), or a condition put on the stack struck (Sticky: Stuck, clock 2, after the Strike's own rules and before the retaliation) |
+| On a native's action choice | A replacement action available only to natives (the Deepforge's Stoke: a native's Defend also gains Steam 1, or grows its Steam by 1, to at most 3)                                                                                                                                                                                                                                                                                                                              |
 
 ### 3.9 Movement, sight and the army
 
@@ -1178,7 +1179,7 @@ the MVP.
   tier-2 dwelling, counting only dwellings the town has built (no v0.2
   faction starts with its tier-2 dwelling, so in practice the militia is
   the tier-1 part: 14 Squires, 15 Skeletons, 20 Goblins, 15 Gingerbread
-  Men or 14 Tinkers). The militia
+  Men, 14 Tinkers or 14 Cavemen). The militia
   comes on top of the dwelling stock, which is unchanged. Neutral towns
   keep their own garrisons and get no militia. A hero can take the
   militia into its army like any garrison.
@@ -1382,13 +1383,13 @@ These map the rules onto the existing code; they add no rules.
 
 ### 8.2 The concept's "left for fleshing out"
 
-| Question                                   | Answer                                                                                                       |
-| ------------------------------------------ | ------------------------------------------------------------------------------------------------------------ |
-| Is a Pack nip a full Strike?               | It is a `special` Strike: full formula, not retaliated, once per action (3.8). The Lost World is not in v0.2 |
-| What does Fuel double on a summon or link? | The summon budget; a sizeless link cannot be Fuelled (2.4)                                                   |
-| Who chooses the battleground?              | The defender's cell (1.12)                                                                                   |
-| Does the AI use Echo and Fuel?             | It may (1.13); how well is the AI bead's work                                                                |
-| Offerings, several Leashes                 | Not in v0.2; their factions are not in v0.2                                                                  |
+| Question                                   | Answer                                                                                                                                                                 |
+| ------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Is a Pack nip a full Strike?               | It is a `special` Strike: full formula, not retaliated, once per action (3.8). The Lost World's rebuild has no Pack (its trait is Running Start, FACTION_LOST_WORLD 3) |
+| What does Fuel double on a summon or link? | The summon budget; a sizeless link cannot be Fuelled (2.4)                                                                                                             |
+| Who chooses the battleground?              | The defender's cell (1.12)                                                                                                                                             |
+| Does the AI use Echo and Fuel?             | It may (1.13); how well is the AI bead's work                                                                                                                          |
+| Offerings, several Leashes                 | Not in v0.2; their factions are not in v0.2                                                                                                                            |
 
 ### 8.3 Left to the faction, content, map and AI beads
 

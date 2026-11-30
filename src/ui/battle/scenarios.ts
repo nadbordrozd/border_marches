@@ -1,6 +1,6 @@
 /**
  * Hand-built faction battles for the debug battle view (`?view=battle&
- * scenario=realm|horde|restless`): v0.2 armies with their birthrights,
+ * scenario=realm|horde|restless|jungle|...`): armies with their birthrights,
  * Drills, a hero with a Command (C 2 or 3) and an item act, set on chosen
  * hexes, so every action of the bar can be looked at without playing a
  * game. `active=<stack id>` hands the turn to that stack.
@@ -196,6 +196,37 @@ const SCENARIOS: Readonly<Record<string, Scenario>> = {
         ["rock-candy-dragon", 1, 5, 5],
         ["taffy-wrangler", 8, 13, 5],
         ["sugarplum", 4, 12, 2],
+      ],
+    },
+  },
+  // Effect review (bead bzc.217): the Lost World's run-up. Cavemen throw
+  // their spears at the battle start, the Spitters blind, the Raptors stand
+  // four hexes off the Ogres to charge and Pounce, the Shamans paint, the
+  // Triceratops gores and the T-Rex roars (FACTION_LOST_WORLD 10.2).
+  jungle: {
+    terrain: "jungle",
+    attacker: {
+      faction: "lost-world",
+      heroName: "Grok Thunderfoot",
+      command: "stampede",
+      commandC: 2,
+      stacks: [
+        ["caveman", 30, 1, 2],
+        ["spitter", 12, 1, 4],
+        ["raptor", 8, 2, 6],
+        ["shaman", 5, 0, 6],
+        ["triceratops", 2, 4, 8],
+        ["t-rex", 1, 3, 10],
+      ],
+    },
+    defender: {
+      faction: "humans",
+      heroName: null,
+      stacks: [
+        ["squire", 30, 8, 3],
+        ["ogre", 4, 7, 6],
+        ["man-at-arms", 12, 8, 8],
+        ["knight", 3, 7, 10],
       ],
     },
   },

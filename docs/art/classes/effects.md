@@ -94,6 +94,13 @@ the style's motion crosses it.
 | Sticky (Candy) | pink taffy goo drips round the feet as Stuck lands |
 | Stoke (Deepforge) | steam puffs blow off the stack as Steam lands or grows |
 | Rise Again (Restless) | the shade swirl and the stack growing back up (bzc.26) |
+| Running Start (Lost World) | dust puffs kicked back at every hex of a native's charge, and "Running Start +N" floated over it on the run's first blow (bzc.217) |
+| Spear Toss (Caveman) | at the battle start, three flint-tipped spears on a shallow arc, one after another, landing as a dust star and ring; "Spear Toss" over the Cavemen (bzc.217) |
+| Blinding Spit (Spitter) | the green gob, then three green rings closing in and green motes before the struck stack's eyes as Jinxed lands (bzc.217) |
+| Pounce (Raptor) | the claw rake twice, both blows heavy; "Pounce" on the second (bzc.217) |
+| Gore (Triceratops) | the thrust, then the push slide with dust; "Gore" over the stack tossed (bzc.217) |
+| Roar (T-Rex) | three crest-orange arcs of sound out of its jaws and an orange ring round its feet at its attack (bzc.217) |
+| War Paint (Shaman) | the Bloom touch, then three crest-orange streaks rising on the painted stack (bzc.217) |
 | death | the hit flash, the collapse and fade, dust, bones on remains (bzc.26) |
 
 ### Casts and abilities

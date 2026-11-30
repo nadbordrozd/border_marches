@@ -110,6 +110,7 @@ Simulation tier only (never the unit tier):
 node tools/sim/run-ts.mjs tools/sim/match.ts --ai v1 --size M --players 3 --seeds 11,12 --days 84
 node tools/sim/run-ts.mjs tools/sim/match.ts --ai simple --map keepers-toll --seeds 11
 node tools/sim/run-ts.mjs tools/sim/match.ts --size S --seeds 11 --explain 1:30 --trace 1:20-24
+node tools/sim/run-ts.mjs tools/sim/match.ts --size S --seeds 11 --factions lost-world,dwarves
 ```
 
 `run-ts.mjs` bundles the entry with rolldown (Node's type stripping cannot
@@ -1622,3 +1623,16 @@ it and seeing its tests fail. No simulation was run; the balance bead
   the Horn Grounds stand (48) and before the Tyrant's Lair (70).
 - Recruiting, hiring, hero skills and the guild need nothing new: the
   Beastcaller leans to magic by its class weights.
+
+### Playable (bead bzc.217)
+
+The Lost World is playable since its integration bead, so an AI player may
+be given it in setup (the next playable faction after the human's in
+turn, `playerSetups`) and its heroes join every game's pool and tavern.
+AI-against-AI matches (`src/core/ai/match.ts`) give the starts the
+playable factions in turn, so with six factions and at most four players
+the Deepforge and the Lost World play only when named: the runner's new
+`--factions a,b` (for example `--factions lost-world,dwarves`) sets the
+players' factions in start order on a generated map. The battle sims
+(`tests/sim/armies.ts`, `tests/sim/battles.ts`) list the Lost World as the
+sixth faction. No match or sim was run in this bead.

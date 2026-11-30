@@ -147,21 +147,21 @@ scales with the size:
   (both cells have road) costs the Road value.
 - A step is allowed only if the hero has at least its cost left.
 
-| Terrain               | Straight step | Diagonal step | Notes                                            |
-| --------------------- | ------------: | ------------: | ------------------------------------------------ |
-| Road                  |            70 |            99 | both cells on the road (RULES_V2 3.9)            |
-| Grass                 |           100 |           141 |                                                  |
-| Steppe                |           100 |           141 |                                                  |
-| Jungle                |           150 |           212 | 100 / 141 for Lost World natives (the Chieftain) |
-| Badlands              |           125 |           177 |                                                  |
-| Wasteland             |           150 |           212 |                                                  |
-| Sand (desert)         |           125 |           177 | bead bzc.88: as slow as the badlands             |
-| Chocolate (candy)     |           125 |           177 | bead bzc.115: 100 / 141 for Candy natives        |
-| Volcanic              |           150 |           212 | bead bzc.83: 100 / 141 for Deepforge natives     |
-| Swamp                 |           175 |           247 | bead bzc.126: the slowest ground                 |
-| Water (shallow, deep) |    impassable |               | on foot; ships sail seas (NAVAL 2.4, bzc.149)    |
-| Mountains             |    impassable |               |                                                  |
-| Forest                |    impassable |               |                                                  |
+| Terrain               | Straight step | Diagonal step | Notes                                           |
+| --------------------- | ------------: | ------------: | ----------------------------------------------- |
+| Road                  |            70 |            99 | both cells on the road (RULES_V2 3.9)           |
+| Grass                 |           100 |           141 |                                                 |
+| Steppe                |           100 |           141 |                                                 |
+| Jungle                |           150 |           212 | 100 / 141 for Lost World natives (bead bzc.217) |
+| Badlands              |           125 |           177 |                                                 |
+| Wasteland             |           150 |           212 |                                                 |
+| Sand (desert)         |           125 |           177 | bead bzc.88: as slow as the badlands            |
+| Chocolate (candy)     |           125 |           177 | bead bzc.115: 100 / 141 for Candy natives       |
+| Volcanic              |           150 |           212 | bead bzc.83: 100 / 141 for Deepforge natives    |
+| Swamp                 |           175 |           247 | bead bzc.126: the slowest ground                |
+| Water (shallow, deep) |    impassable |               | on foot; ships sail seas (NAVAL 2.4, bzc.149)   |
+| Mountains             |    impassable |               |                                                 |
+| Forest                |    impassable |               |                                                 |
 
 A diagonal step between two impassable cells (cutting a corner) is not
 allowed.
@@ -246,9 +246,11 @@ map-generation heuristic. Its one use in battle (v0.2, bead bzc.24): at the
 round limit the side with more fight value left wins (RULES_V2 1.12, which
 replaces section 9.7's "no limit"; see BALANCE.md).
 
-Lost World reference values: Caveman 60, Spitter 122, Raptor 173, Shaman 387,
-Triceratops 849, T-Rex 2504. The starting army (18 Cavemen, 6 Spitters) is
-1812; one full week of growth of all six dwellings is 8899.
+Lost World values (the rebuild of FACTION_LOST_WORLD 4, playable since
+bead bzc.217): Caveman 70, Spitter 136, Raptor 138, Shaman 360, Triceratops
+667, T-Rex 1479. The starting militia (14 Cavemen) is 980; one full week of
+growth of all six dwellings is 7423. (The MVP's were Caveman 60, Spitter
+122, Raptor 173, Shaman 387, Triceratops 849, T-Rex 2504; week 8899.)
 
 ### 8.3 Guard sizing
 

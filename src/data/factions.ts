@@ -6,10 +6,9 @@
  * order, start buildings, dwellings, halls and fort levels), its hero
  * classes, town names, birthright and magic leanings. The v0.2 factions
  * are the Realm (humans), the Restless (undead) and the Goblin Horde
- * (goblins), joined by the Candy Kingdom (candy, FACTION_CANDY.md) and the
- * Deepforge (dwarves, FACTION_DWARVES.md); the Lost World
- * (FACTION_LOST_WORLD.md) has its data and rules but is not playable until
- * its integration bead.
+ * (goblins), joined by the Candy Kingdom (candy, FACTION_CANDY.md), the
+ * Deepforge (dwarves, FACTION_DWARVES.md) and the Lost World (lost-world,
+ * FACTION_LOST_WORLD.md, playable since its integration bead bzc.217).
  */
 import {
   BIG_ROCK_TREE,
@@ -244,8 +243,7 @@ export const FACTIONS: readonly FactionDef[] = [
     name: "The Lost World",
     blurb:
       "Never stand still: natives hit hardest at the end of a run; cavemen open with spears, spitters blind, raptors pounce, the T-Rex roars.",
-    // Playable from the integration bead (FACTION_LOST_WORLD 14, bead 6).
-    available: false,
+    available: true,
     heroClasses: ["chieftain", "beastcaller"],
     town: LOST_WORLD_TOWN,
     colour: "#fe7500",

@@ -670,6 +670,15 @@ export interface GenConfig {
      */
     outpostsWithout: readonly string[];
     /**
+     * Bead bzc.217: factions whose generated Faction Outposts do not seek
+     * their native ground (gen/native-ground.ts) and stand where they
+     * would have before it. Empty by default; the named maps leave out the
+     * Lost World, whose outposts were in their pool from the MVP and stand
+     * where the maps were authored, not on the jungle the faction joined
+     * NATIVE_GROUND with.
+     */
+    nativeGroundWithout: readonly string[];
+    /**
      * Bead bzc.135: artifacts the generated loot never holds (chests,
      * banks, loose artifacts, quest rewards; gen/contents.ts). Empty by
      * default; the named maps leave out the Pocket Boiler, which re-rolled
@@ -1258,6 +1267,7 @@ export const DEFAULT_GEN_CONFIG: GenConfig = {
     candySites: true,
     swampSites: true,
     outpostsWithout: [],
+    nativeGroundWithout: [],
     lootWithout: [],
     artifactTiers: true,
     perMap: {

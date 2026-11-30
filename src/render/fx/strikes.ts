@@ -2,7 +2,10 @@
  * Battle effects beyond shots and spells (bead bzc.208): the blow of each
  * melee style, area attacks drawn over their hexes, the rising buff and
  * sinking debuff, heals, the faction traits (Shield Wall, Gang Up, Sticky,
- * Stoke) and the creatures' activated abilities. Pure decoration in an
+ * Stoke), the creatures' activated abilities and the Lost World's (bead
+ * bzc.217: Spear Toss, Blinding Spit, Running Start, Roar, War Paint;
+ * Pounce is the heavy claw twice, Gore the thrust and the push). Pure
+ * decoration in an
  * {@link FxField}; callers skip it under reduced motion and when instant.
  * The catalogue (who uses what) is docs/art/classes/effects.md.
  */
@@ -1107,4 +1110,196 @@ export function abilityAct(
       });
       return;
   }
+}
+
+// ------------------------------------------------------------- the Lost World
+
+/**
+ * Spear Toss's flight in ms at speed 1 (bead bzc.217): the volley is in the
+ * air this long before the spears land.
+ */
+export const SPEAR_FLIGHT = 280;
+
+/**
+ * Spear Toss: a volley of three flint-tipped spears from the Cavemen on a
+ * shallow arc, a little apart and one after another, landing on the
+ * target as a dust star.
+ */
+export function spearVolley(f: FxField, c: FxClock, from: Pt, to: Pt): void {
+  for (let i = 0; i < 3; i++) {
+    const side = i - 1;
+    f.add(
+      c,
+      {
+        kind: "missile",
+        x0: from.x + side * 6,
+        y0: from.y + side * 6,
+        x1: to.x + side * 8,
+        y1: to.y + side * 4,
+        arc: 30 + i * 4,
+        shape: "arrow",
+        pal: PALETTES.spear,
+        len: 16,
+      },
+      SPEAR_FLIGHT - i * 40,
+      i * 40,
+    );
+  }
+  f.add(
+    c,
+    { kind: "star", x: to.x, y: to.y + 4, r: 18, pal: PALETTES.dust, rays: 8 },
+    260,
+    SPEAR_FLIGHT,
+  );
+  f.add(
+    c,
+    {
+      kind: "ring",
+      x: to.x,
+      y: to.y + 22,
+      r0: 6,
+      r1: 26,
+      pal: PALETTES.dust,
+      flat: 0.45,
+    },
+    300,
+    SPEAR_FLIGHT,
+  );
+}
+
+/**
+ * Blinding Spit: a short swirl of green before the eyes of the stack hit
+ * (Jinxed 0: it cannot retaliate this round).
+ */
+export function blindSwirl(f: FxField, c: FxClock, head: Pt): void {
+  const r = rng();
+  for (let i = 0; i < 3; i++)
+    f.add(
+      c,
+      { kind: "ring", x: head.x, y: head.y, r0: 18, r1: 3, pal: PALETTES.spit },
+      260,
+      i * 70,
+    );
+  for (let i = 0; i < 5; i++)
+    f.add(
+      c,
+      {
+        kind: "p",
+        shape: i % 2 === 0 ? "mote" : "px2",
+        pal: PALETTES.spit,
+        x: head.x + between(r, -14, 14),
+        y: head.y + between(r, -6, 6),
+        vy: between(r, -10, 10),
+        wob: 4,
+        wobF: 6,
+        fade: "blink",
+      },
+      380,
+      i * 40,
+    );
+}
+
+/**
+ * Running Start: dust kicked up behind a charging native as it runs
+ * (`dir` 1 when it runs to the right, -1 to the left).
+ */
+export function runDust(f: FxField, c: FxClock, feet: Pt, dir: number): void {
+  const r = rng();
+  for (let i = 0; i < 3; i++)
+    f.add(
+      c,
+      {
+        kind: "p",
+        shape: i < 2 ? "puff" : "px2",
+        pal: PALETTES.dust,
+        x: feet.x - dir * between(r, 8, 16),
+        y: feet.y - between(r, 2, 8),
+        vx: -dir * between(r, 30, 60),
+        vy: -between(r, 10, 30),
+        fade: "out",
+        scale: i === 0 ? 2 : 1,
+      },
+      between(r, 320, 420),
+      i * 30,
+    );
+}
+
+/**
+ * Roar: arcs of sound thrown out of the T-Rex's jaws the way it faces
+ * (`dir`), and an orange ring round its feet, as it attacks.
+ */
+export function roarRings(
+  f: FxField,
+  c: FxClock,
+  at: Pt,
+  feet: Pt,
+  dir: number,
+): void {
+  const mouth = { x: at.x + dir * 20, y: at.y - 12 };
+  const a = dir > 0 ? 0 : Math.PI;
+  for (let i = 0; i < 3; i++)
+    f.add(
+      c,
+      {
+        kind: "slash",
+        x: mouth.x,
+        y: mouth.y,
+        r: 12 + i * 12,
+        a0: a - 0.7,
+        a1: a + 0.7,
+        pal: PALETTES.crest,
+        width: 3,
+      },
+      320,
+      i * 80,
+    );
+  f.add(
+    c,
+    {
+      kind: "ring",
+      x: feet.x,
+      y: feet.y,
+      r0: 10,
+      r1: 46,
+      pal: PALETTES.crest,
+      flat: 0.45,
+    },
+    380,
+  );
+}
+
+/**
+ * War Paint: three orange streaks rising up the painted stack (the buff
+ * look, in the faction's crest orange).
+ */
+export function warPaint(f: FxField, c: FxClock, at: Pt, feet: Pt): void {
+  for (let i = 0; i < 3; i++)
+    f.add(
+      c,
+      {
+        kind: "p",
+        shape: "streak",
+        pal: PALETTES.crest,
+        x: at.x + (i - 1) * 14,
+        y: feet.y - 8 - (i % 2) * 8,
+        vy: -70,
+        scale: 3,
+        fade: "in-out",
+      },
+      520,
+      i * 80,
+    );
+  f.add(
+    c,
+    {
+      kind: "ring",
+      x: feet.x,
+      y: feet.y,
+      r0: 6,
+      r1: 24,
+      pal: PALETTES.crest,
+      flat: 0.45,
+    },
+    320,
+  );
 }

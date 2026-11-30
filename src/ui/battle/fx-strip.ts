@@ -12,6 +12,8 @@
  *   strip=wait | strip=defend
  *   strip=ability&ability=hurl&targets=d0   the active stack's ability
  *   strip=act&act=<id>&targets=...       any hero act (Command, item)
+ *   strip=creature-cast&spell=war-paint&targets=a2   the active stack's
+ *                                        page (a creature caster)
  *   frames=8  t0=0  t1=1000              moments drawn (ms at speed 1)
  *   from=damage                          ... counted from the first event
  *                                        of that type (shot, damage, ...)
@@ -100,6 +102,13 @@ function buildAction(state: BattleState, p: URLSearchParams): BattleAction {
         type: "heroAct",
         stackId: a.id,
         act: p.get("act") ?? "",
+        targets: parseTargets(p.get("targets")),
+      };
+    case "creature-cast":
+      return {
+        type: "creatureCast",
+        stackId: a.id,
+        spell: p.get("spell") ?? "",
         targets: parseTargets(p.get("targets")),
       };
     default:

@@ -27,6 +27,7 @@ import { assetByKey } from "../../src/assets/manifest.ts";
 import { ICON_KINDS } from "../../src/assets/icons.ts";
 import {
   GALLERY_TAB_IDS,
+  galleryHeroClasses,
   galleryShowsFaction,
   galleryTab,
   isGalleryTab,
@@ -43,7 +44,7 @@ import { abilityText } from "../../src/ui/info-tips.ts";
 const count = (id: GalleryTabId): number => tabEntries(galleryTab(id)).length;
 
 describe("gallery tabs match the registries", () => {
-  it("creatures: every creature but the Lost World's, and the summons", () => {
+  it("creatures: every faction's creature, and the summons", () => {
     const summons = Object.keys(SUMMONED_CREATURES).filter(
       (id) => !Object.hasOwn(CREATURES, id),
     ).length;
@@ -55,13 +56,18 @@ describe("gallery tabs match the registries", () => {
     expect(ids).toContain("squire");
     expect(ids).toContain("bellhop");
     expect(ids).toContain("shade");
-    expect(ids).not.toContain("caveman");
     // The Candy Kingdom is playable since bead bzc.117.
     expect(ids).toContain("gingerbread-man");
     expect(ids).toContain("rock-candy-dragon");
     // The Deepforge is playable since bead bzc.135.
     expect(ids).toContain("tinker");
     expect(ids).toContain("ironclad");
+    // The Lost World is playable since bead bzc.217.
+    expect(ids).toContain("caveman");
+    expect(ids).toContain("t-rex");
+    expect(galleryHeroClasses()).toEqual(
+      expect.arrayContaining(["chieftain", "beastcaller"]),
+    );
   });
 
   it("summon cards name their abilities, registered by magic or not", () => {

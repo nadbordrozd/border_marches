@@ -211,8 +211,15 @@ const SNAPSHOT: Record<
   // the classes the Raptors left changed, and the Ninefold Landfall's Odd
   // Cufflink guard is seven T-Rexes; no ground or object moved. With the
   // MVP Lost World records and four T-Rexes mapped back, the old pins hold.
+  // Bead bzc.217 (the Lost World playable): every base moved (no built map
+  // did): only neutral town factions, the seeded pick from six factions
+  // instead of five; with each neutral town's old faction mapped back, the
+  // old base pins hold. Every edit pins those towns' factions as authored.
+  // The Lost World's outposts were in the pool from the MVP and keep their
+  // places on the named maps (named.ts `nativeGroundWithout`), so no ground
+  // or object moved.
   "keepers-toll": {
-    base: "b37a0789",
+    base: "9d0233e7",
     // Bead bzc.110: buildings moved out of the ways (the oasis that had
     // no room removed by an edit).
     built: "db5319f5",
@@ -226,7 +233,7 @@ const SNAPSHOT: Record<
     ],
   },
   "hourglass-marches": {
-    base: "d9d0e46d",
+    base: "d8999ce3",
     // Bead bzc.110: buildings moved out of the ways.
     built: "10edf61d",
     objects: 768,
@@ -243,7 +250,7 @@ const SNAPSHOT: Record<
   // Bead bzc.102: the Ninefold Landfall is generated with the map
   // composition (treasure clusters, clearings, ponds) and re-authored.
   "ninefold-landfall": {
-    base: "40a59c75",
+    base: "795cb29d",
     // Bead bzc.110: buildings moved out of the ways. Bead bzc.125: the
     // lava fields' own decorations and props, and an Infernal Forge, a
     // Brimstone Pit and a Shrine of Embers added by the edits in place of
@@ -265,7 +272,7 @@ const SNAPSHOT: Record<
   // bzc.135: its base moved only by the seeded faction of Compass Rose
   // (town-5, undead to humans), which its edits pin to humans.
   "cartographers-folly": {
-    base: "fff319f3",
+    base: "865572dd",
     built: "ab41c820",
     objects: 831,
     towns: [
@@ -285,7 +292,7 @@ const SNAPSHOT: Record<
   // sea's islet, guarded sea clusters and drift (off the edits' places,
   // two days or more from both starts, no bottles: the edits place them).
   "saltglass-isles": {
-    base: "bec95ce8",
+    base: "c99b1f14",
     built: "af0646d8",
     objects: 508,
     towns: [
@@ -302,7 +309,7 @@ const SNAPSHOT: Record<
   // open sea's islets, guarded sea clusters and drift (off the edits'
   // places, two days or more from every start).
   "tenfold-shore": {
-    base: "90406c71",
+    base: "e44235f1",
     built: "636bb2fe",
     objects: 1272,
     towns: [

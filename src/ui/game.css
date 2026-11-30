@@ -184,7 +184,8 @@
 
 /*
  * The map column, with the chosen faction's detail under it, beside the
- * faction cards (five cards and the bar fit a 1280 x 800 screen).
+ * faction cards (six cards, two a row, and the bar fit a 1280 x 800
+ * screen).
  */
 .gm-new-cols {
   display: grid;
@@ -378,20 +379,47 @@
 
 /* ------------------------------------------------ faction column */
 
+/*
+ * Six factions since the Lost World (bead bzc.217): two cards a row, each
+ * with its name and play style over its hero and its lowest and highest
+ * creatures (the middle one of the showcase is left out for the width).
+ */
 .gm-faction-cards {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 6px;
 }
 
 .gm-btn.gm-faction-card {
   display: grid;
-  grid-template-columns: 72px minmax(0, 1fr) auto;
+  grid-template-columns: 72px minmax(0, 1fr);
+  grid-template-rows: auto auto;
   align-items: end;
-  gap: 14px;
-  padding: 2px 12px 2px 10px;
+  gap: 2px 8px;
+  padding: 6px 10px 2px;
   border-left: 5px solid var(--gm-faction-colour, #6b5a3e);
   text-align: left;
+}
+
+.gm-faction-card .gm-faction-text {
+  grid-column: 1 / -1;
+  grid-row: 1;
+  align-self: start;
+}
+
+.gm-faction-card .gm-faction-hero {
+  grid-column: 1;
+  grid-row: 2;
+}
+
+.gm-faction-card .gm-faction-army {
+  grid-column: 2;
+  grid-row: 2;
+  justify-self: end;
+}
+
+.gm-faction-army .gm-faction-unit:nth-child(2) {
+  display: none;
 }
 
 .gm-faction-hero,
@@ -592,13 +620,8 @@
     padding: 14px 16px 10px;
   }
 
-  .gm-btn.gm-faction-card {
-    grid-template-columns: 72px minmax(0, 1fr);
-  }
-
-  .gm-faction-army {
-    grid-column: 1 / -1;
-    justify-self: center;
+  .gm-faction-cards {
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .gm-new-bar {

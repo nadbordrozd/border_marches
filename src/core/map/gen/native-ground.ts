@@ -5,10 +5,12 @@
  * zone or a zone of that terrain.
  *
  * One table, {@link NATIVE_GROUND}: the Candy Kingdom's outposts prefer
- * frosting (bead bzc.115) and the Deepforge's volcanic ground (bead
- * bzc.135, FACTION_DWARVES 11). A faction prefers its ground only on a map
- * with a zone of it, so a map without a candy zone keeps its Candy outposts
- * where they stood and a map without a volcanic zone its Deepforge ones.
+ * frosting (bead bzc.115), the Deepforge's volcanic ground (bead
+ * bzc.135, FACTION_DWARVES 11) and the Lost World's jungle (bead bzc.217,
+ * FACTION_LOST_WORLD 11). A faction prefers its ground only on a map with
+ * a zone of it, so a map without a candy zone keeps its Candy outposts
+ * where they stood, a map without a volcanic zone its Deepforge ones and
+ * a map without a jungle zone its Lost World ones.
  */
 import type { Terrain } from "../types.ts";
 import { T } from "./state.ts";
@@ -26,6 +28,7 @@ export interface NativeGround {
 export const NATIVE_GROUND: Readonly<Record<string, NativeGround>> = {
   candy: { zone: "frosting", ground: T.frosting },
   dwarves: { zone: "volcanic", ground: T.volcanic },
+  "lost-world": { zone: "jungle", ground: T.jungle },
 };
 
 /** The parts of an object request {@link preferNativeGround} reads and sets. */
@@ -43,19 +46,22 @@ export interface GroundRequest {
  * {@link NATIVE_GROUND} prefer its ground: their entrance stands on it
  * while such a site is free, in their own zone or a zone of that terrain
  * (own zone first); the last try takes any ground. A faction whose terrain
- * has no zone on this map is left alone. Returns how many requests it
- * changed.
+ * has no zone on this map is left alone, and so is a faction in `without`
+ * (config `objects.nativeGroundWithout`: the named maps' Lost World
+ * outposts). Returns how many requests it changed.
  */
 export function preferNativeGround(
   st: GenState,
   requests: readonly GroundRequest[],
+  without: readonly string[] = [],
 ): number {
   const zonesOf = new Map<string, number[]>();
   for (const [faction, g] of Object.entries(NATIVE_GROUND))
-    zonesOf.set(
-      faction,
-      st.zones.filter((z) => z.main === g.zone).map((z) => z.id),
-    );
+    if (!without.includes(faction))
+      zonesOf.set(
+        faction,
+        st.zones.filter((z) => z.main === g.zone).map((z) => z.id),
+      );
   let changed = 0;
   for (const r of requests) {
     if (

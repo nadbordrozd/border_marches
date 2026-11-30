@@ -86,17 +86,23 @@ import {
 } from "../../render/fx/shots.ts";
 import {
   AREA_ATTACKS,
+  SPEAR_FLIGHT,
   abilityAct,
   abilityLook,
   areaAttack,
+  blindSwirl,
   conditionAura,
   gangUp,
   healRise,
   meleeBlow,
   meleeStyle,
+  roarRings,
+  runDust,
   shieldWall,
+  spearVolley,
   steamPuffs,
   stickyGoo,
+  warPaint,
 } from "../../render/fx/strikes.ts";
 import type { AreaStyle } from "../../render/fx/strikes.ts";
 import type { ResolvedSpellFx } from "../../render/fx/spell-fx.ts";
@@ -445,6 +451,27 @@ export class Animator {
         at,
         this.nextTo(hex, t.side, "shield-wall", e.targetId),
       );
+    // Running Start (bead bzc.217): the trait's name on the first blow of
+    // the run, over the charging stack.
+    const run = e.breakdown.attackModifiers.find(
+      (m) => m.source === "running-start",
+    );
+    if (run !== undefined) {
+      const first = b.beats.find(
+        (x) =>
+          x.event.type === "damage" &&
+          x.event.sourceId === e.sourceId &&
+          x.event.breakdown.attackModifiers.some(
+            (m) => m.source === "running-start",
+          ),
+      );
+      const src = this.unit(e.sourceId);
+      if (first?.event === e && src)
+        this.text(`Running Start +${run.amount}`, "#ffb060", {
+          x: src.x,
+          y: src.y - 86,
+        });
+    }
     if (e.breakdown.attackModifiers.some((m) => m.source === "gang-up")) {
       const src = b.before.stacks.find((s) => s.id === e.sourceId);
       if (src)
@@ -505,7 +532,10 @@ export class Animator {
         await this.move(beat, e);
         return;
       case "attack":
-        if (deco) this.planArea(beat, e.stackId, e.targetId, null, "melee");
+        if (deco) {
+          this.planArea(beat, e.stackId, e.targetId, null, "melee");
+          this.lostWorldAttack(beat, e.stackId, e.targetId);
+        }
         await this.lunge(beat, e.stackId, e.targetId);
         return;
       case "retaliation": {
@@ -565,6 +595,22 @@ export class Animator {
       case "damage": {
         const t = this.unit(e.targetId);
         if (!t) return;
+        // Spear Toss (bead bzc.217): the battle-start volley lands first.
+        const spears = e.rule === "ability:spear-toss";
+        if (spears && deco) {
+          const src = this.unit(e.sourceId);
+          if (src) {
+            faceToward(src, t.x);
+            this.text("Spear Toss", "#ffb060", { x: src.x, y: src.y - 70 });
+            spearVolley(
+              this.scene.fx,
+              c,
+              { x: src.x, y: src.y - 34 },
+              this.body(t),
+            );
+            await this.hold(SPEAR_FLIGHT);
+          }
+        }
         if (e.redirectedTo === null) t.count = e.countAfter;
         const at = this.body(t);
         // The numbers follow the blow a moment later, so it reads first.
@@ -586,8 +632,13 @@ export class Animator {
           );
         const src = this.unit(e.sourceId);
         if (deco) {
-          const heavy = beat.cues.includes("battle.impact.heavy");
-          if (e.kind === "shot")
+          // Pounce strikes with the heavy claw, both blows (bzc.217).
+          const heavy =
+            beat.cues.includes("battle.impact.heavy") ||
+            (e.kind === "melee" && this.pounced(e.sourceId));
+          if (spears) {
+            // The spears' dust star is their splash.
+          } else if (e.kind === "shot")
             shotSplash(this.scene.fx, c, this.lastShot, at);
           else {
             impact(this.scene.fx, c, { x: at.x, y: at.y - 4 }, heavy);
@@ -829,6 +880,63 @@ export class Animator {
     }
   }
 
+  /** Whether stack `id` has the ability `ability` (before the batch). */
+  private hasAbility(id: StackId, ability: string): boolean {
+    return (
+      this.batch?.before.stacks
+        .find((s) => s.id === id)
+        ?.creature.abilities.includes(ability) ?? false
+    );
+  }
+
+  /**
+   * Pounce (bead bzc.217): a stack with Pounce that attacks twice in this
+   * batch (its run was long enough).
+   */
+  private pounced(id: StackId): boolean {
+    if (!this.hasAbility(id, "pounce")) return false;
+    const blows = (this.batch?.beats ?? []).filter(
+      (b) => b.event.type === "attack" && b.event.stackId === id,
+    );
+    return blows.length >= 2;
+  }
+
+  /** A native running at its target: the walk of its own attack. */
+  private charging(id: StackId): boolean {
+    const a = this.batch?.action;
+    return (
+      a?.type === "attack" &&
+      a.stackId === id &&
+      this.hasAbility(id, "running-start")
+    );
+  }
+
+  /**
+   * The Lost World at an attack's blow (bead bzc.217): the T-Rex roars,
+   * and a Raptor's second blow is its Pounce.
+   */
+  private lostWorldAttack(beat: Beat, id: StackId, targetId: StackId): void {
+    const u = this.unit(id);
+    const t = this.unit(targetId);
+    if (!u || !t) return;
+    const dir = t.x >= u.x ? 1 : -1;
+    if (this.hasAbility(id, "roar"))
+      roarRings(
+        this.scene.fx,
+        this.clock,
+        this.body(u),
+        { x: u.x, y: u.y },
+        dir,
+      );
+    if (this.pounced(id)) {
+      const first = this.batch?.beats.find(
+        (b) => b.event.type === "attack" && b.event.stackId === id,
+      );
+      if (first !== beat)
+        this.text("Pounce", "#ffb060", { x: u.x, y: u.y - 86 });
+    }
+  }
+
   private batchBefore(): BattleState {
     return this.batch?.before as BattleState;
   }
@@ -851,6 +959,9 @@ export class Animator {
     // A stack turns the way it goes; a push or pull does not turn it.
     const forced = e.mode === "push" || e.mode === "pull";
     if (!forced) faceToward(u, end.x);
+    // Gore (bead bzc.217): the Triceratops tosses the stack it struck.
+    if (deco && e.rule === "ability:gore")
+      this.text("Gore", "#ffb060", { x: u.x, y: u.y - 70 });
     if (!this.moving(beat)) {
       u.x = end.x;
       u.y = end.y;
@@ -860,6 +971,7 @@ export class Animator {
     const start = { x: u.x, y: u.y };
     if (e.mode === "walk") {
       const hop = hopDuration(e.path.length);
+      const charge = this.charging(e.stackId);
       for (const [i, h] of e.path.entries()) {
         const from = { x: u.x, y: u.y };
         const to = feetPoint(h);
@@ -872,7 +984,10 @@ export class Animator {
         });
         u.x = to.x;
         u.y = to.y;
-        if (deco && i % 2 === 1) dust(this.scene.fx, this.clock, to, 2);
+        // A charging native leaves a dust trail (Running Start, bzc.217).
+        if (deco && charge)
+          runDust(this.scene.fx, this.clock, to, to.x >= from.x ? 1 : -1);
+        else if (deco && i % 2 === 1) dust(this.scene.fx, this.clock, to, 2);
       }
       return;
     }
@@ -1035,6 +1150,9 @@ export class Animator {
         });
         this.glow(beat, u, pip.bane ? "#8c6cff" : "#ffd65c", 340);
         if (c.kind === "stuck") stickyGoo(fx, this.clock, { x: u.x, y: u.y });
+        // Blinding Spit (bead bzc.217): a green swirl before its eyes.
+        if (e.rule === "ability:blinding-spit")
+          blindSwirl(fx, this.clock, { x: u.x, y: u.y - 46 });
         if (c.kind === "steam") steamPuffs(fx, this.clock, this.body(u));
         if (c.kind === "heartened")
           sparkle(fx, this.clock, head, "heart", PALETTES.gold, 6, 16);
@@ -1444,6 +1562,9 @@ export class Animator {
         points.forEach((p, i) =>
           schoolImpact(fx, c, s, p, feet[i] ?? p, el, look.shape !== "bolt"),
         );
+        // War Paint (bead bzc.217): orange streaks rise on the painted.
+        if (e.type === "creatureCast" && e.spell === "war-paint")
+          points.forEach((p, i) => warPaint(fx, c, p, feet[i] ?? p));
     }
     await this.hold(Math.max(0, DURATIONS.cast - 110 - Math.min(260, travel)));
   }

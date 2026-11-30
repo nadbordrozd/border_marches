@@ -5,7 +5,8 @@
  * joined by the gold ring (allied), schools across by the red star
  * (opposed). Each faction sits outside the ring towards the schools its
  * Magic Guild teaches, tied to its main ones, with pips for every school;
- * the Lost World, without magic, stands apart. Every school, link and
+ * a faction without magic would stand apart (none has since the Lost
+ * World's rebuild, bead bzc.212). Every school, link and
  * faction is a button with a hover and focus card and lights what it
  * touches; a click keeps it lit.
  *
@@ -82,14 +83,33 @@ const FNAME_ONE_LINE = 16;
 const FCARD_W = 124;
 const FCARD_GAP = 8;
 const PORTRAIT_R = 32;
+/** A faction card's height with three pip rows (magic-wheel.css), about. */
+const FCARD_H = 82;
 
 /**
- * Where a magical faction's card sits beside its portrait at `x`: right of
- * it on the right half, left of it on the left half, and below it when the
- * stage's left edge leaves no room (the Deepforge at 247.6 degrees, bead
- * bzc.135; the stage clips what overflows).
+ * Where a magical faction's portrait sits: on its leaning's angle round
+ * the wheel, but never so high that the stage's top edge cuts its ring
+ * (the Lost World at 4.4 degrees, bead bzc.217: it comes down onto the
+ * rim's edge).
  */
-export function fcardSide(x: number): "right" | "left" | "below" {
+export function factionPoint(deg: number): { x: number; y: number } {
+  const p = polar(deg, R_FACTION);
+  return { x: p.x, y: Math.max(p.y, PORTRAIT_R + 8) };
+}
+
+/**
+ * Where a magical faction's card sits beside its portrait at (`x`, `y`):
+ * right of it on the right half, left of it on the left half, and below
+ * it when the stage's left edge leaves no room (the Deepforge at 247.6
+ * degrees, bead bzc.135). Near the stage's top edge it sits right of the
+ * portrait with its top on the edge (the Lost World at the top, bead
+ * bzc.217), so the stage clips nothing.
+ */
+export function fcardSide(
+  x: number,
+  y: number = CY,
+): "right" | "left" | "below" | "top" {
+  if (y - FCARD_H / 2 < 0) return "top";
   if (x >= CX) return "right";
   return x - PORTRAIT_R - FCARD_GAP - FCARD_W >= 0 ? "left" : "below";
 }
@@ -292,7 +312,7 @@ function factionCard(model: MagicWheelModel, f: WheelFaction): HTMLElement {
 }
 
 /** The caption beside the wheel: how to read it. */
-function caption(ctx: WheelContext): HTMLElement {
+function caption(model: MagicWheelModel, ctx: WheelContext): HTMLElement {
   const item = (swatch: string, head: string, text: string): HTMLElement =>
     el(
       "li.mw-key",
@@ -316,12 +336,12 @@ function caption(ctx: WheelContext): HTMLElement {
       "Factions",
       "sit by the schools their Magic Guild teaches; lines tie the main ones, pips count all.",
     ),
-    item(
-      "apart",
-      "The Lost World",
-      "stands apart: no Magic Guild, a might hero.",
-    ),
   );
+  // A faction without magic stands apart (none since bead bzc.212).
+  if (model.factions.some((f) => !f.magical))
+    list.append(
+      item("apart", "Without magic:", "no Magic Guild, a might hero."),
+    );
   if (ctx.ranks !== undefined)
     list.append(
       item(
@@ -517,7 +537,7 @@ export function magicWheelView(
   const tethers = svg("g", { class: "mw-tethers" });
   const magical = model.factions.filter((f) => f.magical);
   for (const f of magical) {
-    const p = polar(f.angle ?? 0, R_FACTION);
+    const p = factionPoint(f.angle ?? 0);
     for (const sid of f.schools) {
       const s = schoolOf(model, sid);
       const q = polar(s.angle, R_RING);
@@ -703,9 +723,9 @@ export function magicWheelView(
     b.style.setProperty("--mw-faction", f.colour);
     if (!f.magical) b.classList.add("mw-nomagic");
     if (ctx.faction === f.id) b.classList.add("mw-chosen");
-    const side = f.magical ? fcardSide(x) : "right";
+    const side = f.magical ? fcardSide(x, y) : "right";
     const card = el(
-      `span.mw-fcard${side === "left" ? ".mw-fcard-left" : side === "below" ? ".mw-fcard-below" : ""}`,
+      `span.mw-fcard${side === "right" ? "" : `.mw-fcard-${side}`}`,
     );
     card.append(
       el(
@@ -749,7 +769,7 @@ export function magicWheelView(
     stage.append(b);
   };
   for (const f of magical) {
-    const p = polar(f.angle ?? 0, R_FACTION);
+    const p = factionPoint(f.angle ?? 0);
     factionNode(f, p.x, p.y);
   }
   apart.forEach((f, i) => {
@@ -758,7 +778,7 @@ export function magicWheelView(
   });
 
   const frame = el("div.mw-stage-frame", stage);
-  root.append(frame, caption(ctx));
+  root.append(frame, caption(model, ctx));
   return root;
 }
 

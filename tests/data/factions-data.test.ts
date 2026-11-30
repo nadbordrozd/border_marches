@@ -105,19 +105,27 @@ describe("v0.2 faction data", () => {
     }
   });
 
-  it("only the five v0.2 factions are playable", () => {
+  it("the six factions are playable (the Lost World since bzc.217)", () => {
     expect(playableFactions().map((f) => f.id)).toEqual([
       "humans",
       "undead",
       "goblins",
       "candy",
       "dwarves",
+      "lost-world",
     ]);
-    expect(FACTIONS.find((f) => f.id === "lost-world")?.available).toBe(false);
+    expect(FACTIONS.every((f) => f.available)).toBe(true);
   });
 
-  it("every building of the five trees has town-screen art", () => {
-    for (const faction of ["humans", "undead", "goblins", "candy", "dwarves"]) {
+  it("every building of the six trees has town-screen art", () => {
+    for (const faction of [
+      "humans",
+      "undead",
+      "goblins",
+      "candy",
+      "dwarves",
+      "lost-world",
+    ]) {
       const tree = townTree(faction)!;
       for (const id of tree.order) {
         expect(buildingArt(faction, id), `${faction} ${id}`).not.toBeNull();

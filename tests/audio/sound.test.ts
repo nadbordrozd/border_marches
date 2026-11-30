@@ -350,7 +350,7 @@ describe("sound set and cues", () => {
     expect(pickupCue("wood")).toBe("pickup");
   });
 
-  it("gives the five factions their own recruit, victory and town sounds", () => {
+  it("gives the six factions their own recruit, victory and town sounds", () => {
     expect(recruitCue("humans")).toBe("recruit.humans");
     expect(recruitCue("undead")).toBe("recruit.undead");
     expect(recruitCue("goblins")).toBe("recruit.goblins");
@@ -360,7 +360,10 @@ describe("sound set and cues", () => {
     expect(recruitCue("dwarves")).toBe("recruit.dwarves");
     expect(victoryCue("dwarves")).toBe("victory.dwarves");
     expect(townCue("dwarves")).toBe("town.dwarves");
-    expect(recruitCue("lost-world")).toBe("recruit");
+    expect(recruitCue("lost-world")).toBe("recruit.lost-world");
+    expect(victoryCue("lost-world")).toBe("victory.lost-world");
+    expect(townCue("lost-world")).toBe("town.lost-world");
+    expect(recruitCue("neutral")).toBe("recruit");
     expect(victoryCue("goblins")).toBe("victory.goblins");
     expect(victoryCue(null)).toBe("victory");
     expect(townCue("undead")).toBe("town.undead");

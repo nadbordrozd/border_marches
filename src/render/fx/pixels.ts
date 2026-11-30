@@ -103,6 +103,8 @@ export const SHAPES = {
   goo: ["11111", "12221", ".2.2.", ".2..."],
   /** A puff of smoke or steam. */
   puff: [".11.", "1112", "1222", ".22."],
+  /** War Paint (bead bzc.217): an upright streak of paint, bright at the top. */
+  streak: ["1", "1", "2", "2", "2", "3"],
 } as const satisfies Record<string, readonly string[]>;
 
 export type ShapeId = keyof typeof SHAPES;
@@ -239,4 +241,8 @@ export const PALETTES = {
   heal: ["#f0ffe0", "#8cf05a", "#3a9e2e", "#123a10"],
   taffy: ["#fff0f8", "#ff9ad0", "#c8508e", "#4a1430"],
   crystal: ["#ffffff", "#ffc8f0", "#c070e0", "#3a1a58", "#a8f0ff"],
+  // Bead bzc.217: the Lost World's crest orange (FACTION_LOST_WORLD 10.1).
+  crest: ["#ffe0b0", "#ff9a3a", "#fe7500", "#b85200"],
+  /** Spear Toss: a flint head, a cream binding and a wooden shaft. */
+  spear: ["#d8dce0", "#f1e3c0", "#8a5a2a", "#2a1a0a"],
 } as const satisfies Record<string, Palette>;

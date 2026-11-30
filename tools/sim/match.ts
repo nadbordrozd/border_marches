@@ -17,6 +17,9 @@
  *                        instead of a generated one; its own size,
  *                        players and factions (the seeds then only feed
  *                        battles and taverns)
+ *   --factions a,b       the players' factions in start order on a
+ *                        generated map (default the playable factions in
+ *                        turn; e.g. lost-world,dwarves, bead bzc.217)
  *   --trace <p>[:a-b]    print player p's actions on days a..b
  *   --explain <p>:<day>  print player p's targets and view on that day
  *   --idle <p>           player p only ends its turns (a passive human)
@@ -56,6 +59,7 @@ import {
 import { registerSpells } from "../../src/core/magic/index.ts";
 import { mapToAscii } from "../../src/core/map/ascii.ts";
 import type { MapSize } from "../../src/core/map/generate.ts";
+import type { FactionId } from "../../src/data/types.ts";
 
 const args = process.argv.slice(2);
 function opt(name: string, fallback: string): string {
@@ -73,6 +77,11 @@ const days = Number(opt("days", "84"));
 const every = Number(opt("every", "7"));
 const idleArg = opt("idle", "");
 const idlePlayer = idleArg === "" ? null : Number(idleArg);
+const factionsArg = opt("factions", "");
+const factions =
+  factionsArg === ""
+    ? undefined
+    : factionsArg.split(",").map((f) => f.trim() as FactionId);
 const namedId = opt("map", "");
 const named = namedId === "" ? undefined : namedId;
 const out = opt(
@@ -270,6 +279,7 @@ for (const seed of seeds) {
     size,
     players,
     ...(named === undefined ? {} : { named }),
+    ...(factions === undefined ? {} : { factions }),
     days,
     controller,
     resolver,

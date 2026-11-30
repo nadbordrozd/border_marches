@@ -653,7 +653,12 @@ async function wheelScreen(name, opener, hovers = false) {
       32,
       32,
     );
-    await hoverShot("wheel-hover-lost", ".mw-faction.mw-nomagic", 32, 32);
+    await hoverShot(
+      "wheel-hover-lost",
+      ".mw-faction[data-faction='lost-world']",
+      32,
+      32,
+    );
     await park();
     await wheelOneCard(name);
     // Tab reaches the parts: focus lands on a wheel button.
@@ -717,7 +722,7 @@ async function wheelOneCard(name) {
   good = (await expect("then at an opposed badge", 1, "opposed")) && good;
   await at(".mw-faction[data-faction='undead']", 32, 32);
   good = (await expect("then at the Restless", 1, "The Restless")) && good;
-  await at(".mw-faction.mw-nomagic", 32, 32);
+  await at(".mw-faction[data-faction='lost-world']", 32, 32);
   good = (await expect("then at the Lost World", 1, "Lost World")) && good;
   await park();
   await sleep(200);

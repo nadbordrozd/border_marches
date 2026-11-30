@@ -1774,5 +1774,85 @@
     "file": "ship.bought-4.mp3",
     "sha256": "50945e0844ccbb4681183b8051e0eba68a45d0d7f604ad2259994e06629cfb4c",
     "bytes": 24702
+  },
+  "recruit.lost-world#0": {
+    "id": "recruit.lost-world",
+    "n": 0,
+    "at": "2026-11-30T17:54:22.466Z",
+    "format": "mp3_44100_128",
+    "request": {
+      "text": "cavemen enlisting, one happy cartoon caveman grunt \"ooga!\" followed by a small cute dinosaur chirp roar, short, punchy, cartoon prehistoric fantasy, no music, no reverb",
+      "duration_seconds": 0.9,
+      "prompt_influence": 0.7,
+      "loop": false,
+      "model_id": "eleven_text_to_sound_v2"
+    },
+    "file": "recruit.lost-world-0.mp3",
+    "sha256": "2d3cf48f828e97c6351276cefb6a29a514da418f3c73871cb9ed5cc95cdab053",
+    "bytes": 15089
+  },
+  "victory.lost-world#0": {
+    "id": "victory.lost-world",
+    "n": 0,
+    "at": "2026-11-30T17:54:24.482Z",
+    "format": "mp3_44100_128",
+    "request": {
+      "text": "a short cheerful prehistoric victory sting, a burst of tribal hand drums and a big cartoon T-Rex roar that turns into a goofy happy laugh, cartoon dinosaur fantasy game",
+      "duration_seconds": 2.5,
+      "prompt_influence": 0.6,
+      "loop": false,
+      "model_id": "eleven_text_to_sound_v2"
+    },
+    "file": "victory.lost-world-0.mp3",
+    "sha256": "68a0967fd87bd94b438a34f0717332e36080b004e4b78a79c63cd3757b1b9be5",
+    "bytes": 40585
+  },
+  "town.lost-world#0": {
+    "id": "town.lost-world",
+    "n": 0,
+    "at": "2026-11-30T17:54:26.633Z",
+    "format": "mp3_44100_128",
+    "request": {
+      "text": "a sunny prehistoric jungle camp, bright tropical birds calling, a slow tribal hand drum and a low distant volcano rumble, short ambience",
+      "duration_seconds": 2.5,
+      "prompt_influence": 0.5,
+      "loop": false,
+      "model_id": "eleven_text_to_sound_v2"
+    },
+    "file": "town.lost-world-0.mp3",
+    "sha256": "3de77159a20e043745d01749108d831755b69b5157dae753e170f382b73cff37",
+    "bytes": 40585
+  },
+  "victory.lost-world#1": {
+    "id": "victory.lost-world",
+    "n": 1,
+    "at": "2026-11-30T17:55:15.826Z",
+    "format": "mp3_44100_128",
+    "request": {
+      "text": "a short bright cheerful victory sting, a quick bouncy marimba melody over tribal bongo drums, a short cartoon dinosaur roar, ends on a happy major chord, cartoon prehistoric fantasy game",
+      "duration_seconds": 2.5,
+      "prompt_influence": 0.6,
+      "loop": false,
+      "model_id": "eleven_text_to_sound_v2"
+    },
+    "file": "victory.lost-world-1.mp3",
+    "sha256": "a3d76ed3148d3abb35990cd75dd63719d26364ece2bdd27f2d345b2947b915e4",
+    "bytes": 40585
+  },
+  "town.lost-world#1": {
+    "id": "town.lost-world",
+    "n": 1,
+    "at": "2026-11-30T17:55:17.651Z",
+    "format": "mp3_44100_128",
+    "request": {
+      "text": "tropical jungle birds chirping and calling loudly, bright parrot and songbird calls, with two soft tribal hand drum taps and a faint far volcano rumble underneath, short ambience",
+      "duration_seconds": 2.5,
+      "prompt_influence": 0.6,
+      "loop": false,
+      "model_id": "eleven_text_to_sound_v2"
+    },
+    "file": "town.lost-world-1.mp3",
+    "sha256": "d7768d0357b291339e796fee0446ea19e79a3edabc8949cf994a44a6ff175c9c",
+    "bytes": 40585
   }
 }

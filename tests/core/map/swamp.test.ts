@@ -127,7 +127,9 @@ describe("swamp zones in the generator", { timeout: HEAVY_TIMEOUT }, () => {
           .map((k) => k.id),
       );
       const mine = (map.decorations ?? []).filter((d) => own.has(d.id));
-      expect(mine.length, `seed ${seed}`).toBeGreaterThan(3);
+      // Three or more (seed 3 has three since bead bzc.217, when the Lost
+      // World's outposts began to seek jungle and the objects moved).
+      expect(mine.length, `seed ${seed}`).toBeGreaterThanOrEqual(3);
       for (const d of mine) expect(at(d.x, d.y)?.terrain).toBe("swamp");
     }
   });

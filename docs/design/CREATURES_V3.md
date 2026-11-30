@@ -12,13 +12,14 @@ army-against-guard fights through the real battle engine.
 Each faction gets **one trait that every one of its creatures has**, and each
 creature gets **one ability**, mostly passive. Nothing needs a new control.
 
-| Faction   | Trait           | In one line                                                                                               | What the player does                    |
-| --------- | --------------- | --------------------------------------------------------------------------------------------------------- | --------------------------------------- |
-| Realm     | **Shield Wall** | +3 Defense for each other Realm stack next to it (at most +6).                                            | March as a block; never stand alone.    |
-| Restless  | **Rise Again**  | Once a battle, a wiped-out stack gets up next round with a third of its health; what rose is still yours. | Send one in to die first; trade freely. |
-| Horde     | **Gang Up**     | +3 Attack for each other Horde stack next to the target (at most +9).                                     | Surround one target at a time.          |
-| Candy     | **Sticky**      | What a Candy stack hits in melee cannot walk until the end of the next round.                             | Pin their fighters, then shoot or run.  |
-| Deepforge | **Stoke**       | Defend builds steam: the next blow hits 50% harder (two Defends 100%, three 150%).                        | Wait, Defend, let them come.            |
+| Faction    | Trait             | In one line                                                                                               | What the player does                    |
+| ---------- | ----------------- | --------------------------------------------------------------------------------------------------------- | --------------------------------------- |
+| Realm      | **Shield Wall**   | +3 Defense for each other Realm stack next to it (at most +6).                                            | March as a block; never stand alone.    |
+| Restless   | **Rise Again**    | Once a battle, a wiped-out stack gets up next round with a third of its health; what rose is still yours. | Send one in to die first; trade freely. |
+| Horde      | **Gang Up**       | +3 Attack for each other Horde stack next to the target (at most +9).                                     | Surround one target at a time.          |
+| Candy      | **Sticky**        | What a Candy stack hits in melee cannot walk until the end of the next round.                             | Pin their fighters, then shoot or run.  |
+| Deepforge  | **Stoke**         | Defend builds steam: the next blow hits 50% harder (two Defends 100%, three 150%).                        | Wait, Defend, let them come.            |
+| Lost World | **Running Start** | +2 Attack for each hex it runs before a melee attack (at most +8).                                        | Keep your distance, then charge.        |
 
 Abilities below. "Drill" is the town building that upgrades a creature: it
 is the only creature upgrade the game has.
@@ -296,8 +297,10 @@ Unchanged: they are already mostly passive and readable. Jellyfish (Stinging
 Bell), Drowned Sailor (Dead Weight), Giant Crab (Carapace), Corsair (Swing
 Across), Siren (Siren Song **A**), Hammerhead (Blood in the Water), Sea
 Serpent (Coil), Kraken (Many Arms). Neutral activated abilities: Groundskeeper,
-Sexton, Siren: 3 of 29. Summoned creatures and the unplayable Lost World
-roster are also unchanged.
+Sexton, Siren: 3 of 29. Summoned creatures are also unchanged. The Lost
+World's roster was rebuilt on these rules by its own design
+([FACTION_LOST_WORLD.md](FACTION_LOST_WORLD.md), beads bzc.212 and bzc.217;
+section 15 below).
 
 ### 3.8 New engine primitives
 
@@ -622,6 +625,7 @@ Trait lines:
 - **Gang Up.** +3 Attack for each other goblin stack next to the target (at most +9).
 - **Sticky.** What it hits in melee cannot walk until the end of the next round.
 - **Stoke.** Defend to build steam: the next blow hits 50% harder per Defend, up to 150%.
+- **Running Start.** +2 Attack for each hex it runs before a melee attack (at most +8).
 
 Ability lines (new or changed; unchanged abilities keep their names, with
 these shorter sentences):
@@ -845,8 +849,8 @@ today's stats, costs and growth (item 11). Rules settled while building:
   **Wounding Shot** is Venom: every Strike of the Gumshoes, shot or not.
 - **Activated neutrals:** Groundskeeper, Sexton, Siren (3 of 29).
 - **Casters' cards:** Thunderclap and Late Bell join Mend and Raise the
-  Dead; Night Shift says what it casts. Sea guardians and the Lost World
-  are unchanged.
+  Dead; Night Shift says what it casts. Sea guardians are unchanged; the
+  Lost World was rebuilt later (section 15).
 - **Guard shooters.** Every drawn stack of shooters, of any faction, is
   three quarters of its count (`guardCount`, MAP_COMPOSITION 12). Fixed
   stacks keep theirs (caretaker banks' Riggers, the Hold's Bomb Chuckers).
@@ -1130,3 +1134,26 @@ The rule gains in fast mode only; full mode stays near -15. Most of what is
 left is the Restless fight, lost however it is played (-13 to -39), so
 faction balance in armies still needs its own pass. With every Drill built
 Deepforge's mean is -26 (before -24).
+
+## 15. The Lost World (beads bzc.212 and bzc.217)
+
+The Lost World is rebuilt on this document's rules by
+[FACTION_LOST_WORLD.md](FACTION_LOST_WORLD.md) and playable since its
+integration bead (bzc.217). Its trait is **Running Start** (+2 Attack for
+each hex between where a native began its turn and where it attacks from,
+at most +8; section 3 of that document), an Attack modifier on the native's
+own melee Strike, as Gang Up is. One ability a creature, one activated:
+
+| Tier | Creature    | Ability       | Kind                                                     |
+| ---: | ----------- | ------------- | -------------------------------------------------------- |
+|    1 | Caveman     | Spear Toss    | a battle-start shot Strike at x 50% on the strongest foe |
+|    2 | Spitter     | Blinding Spit | its shot puts Jinxed 0 on the stack hit for the round    |
+|    3 | Raptor      | Pounce        | strikes twice after a run of 3 (P1, conditional)         |
+|    4 | Shaman      | War Paint     | the faction's activated creature: a Bloom page (cast)    |
+|    5 | Triceratops | Gore          | the attack pushes the stack struck 1 hex (Ram's push)    |
+|    6 | T-Rex       | Roar          | enemy Strikes next to it at x 75% (an aura)              |
+
+Its stats, prices and tier value are in sections 4 and 4.1 of that
+document (week of six: 9035 gold and 1 essence, fight value 7423); the
+duel-tool measurements against sections 4.5 and 5.3 are its balance bead's
+(bzc.218), which runs only with the user's go-ahead.

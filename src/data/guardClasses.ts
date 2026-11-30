@@ -163,6 +163,11 @@ export function guardClassOf(
   return out;
 }
 
+/**
+ * The factions the recruit week was calibrated on (bead bzc.181). The Lost
+ * World, playable since bead bzc.217, is left out: adding it would move
+ * every guard's strength on every map (its balance bead's call).
+ */
 const PLAYABLE: readonly FactionId[] = [
   "humans",
   "undead",
@@ -174,7 +179,7 @@ const PLAYABLE: readonly FactionId[] = [
 let week: number | undefined;
 
 /**
- * One recruit week: the mean over the playable factions of a week's growth
+ * One recruit week: the mean over those five factions of a week's growth
  * of tiers 1-3 in fight value (about 3470 since bead bzc.191).
  */
 export function recruitWeek(): number {

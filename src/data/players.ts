@@ -2,9 +2,9 @@
  * Players, the tavern and the named-hero roster (RULES_V2 5.1, 5.4, 5.9).
  *
  * The roster is the named heroes of every faction (four per class,
- * src/data/classes.ts). Heroes of a faction that is not playable (the Lost
- * World until its integration bead) only join a game's pool when a player
- * plays that faction.
+ * src/data/classes.ts). Every faction is playable since the Lost World's
+ * integration bead (bzc.217); a faction that is not would add its heroes
+ * to a game's pool only when a player plays it.
  */
 import { NAMED_HEROES } from "./classes.ts";
 import { findFaction } from "./factions.ts";
@@ -78,8 +78,7 @@ export const RETIRED_HERO_IDS: readonly string[] = [
 
 /**
  * The pool of a new game: every hero of a playable faction, and those of
- * a faction that is not (the Lost World's Chieftains) only when a player
- * plays it.
+ * a faction that is not only when a player plays it.
  */
 export function rosterFor(factions: readonly FactionId[]): string[] {
   return HERO_ROSTER.filter(

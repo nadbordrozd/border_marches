@@ -73,8 +73,15 @@ export function stepCue(
  */
 export const SHIP_BELL_DELAY = 0.6;
 
-/** The five factions with their own recruit, victory and town sounds. */
-const VOICED = ["humans", "undead", "goblins", "candy", "dwarves"] as const;
+/** The six factions with their own recruit, victory and town sounds. */
+const VOICED = [
+  "humans",
+  "undead",
+  "goblins",
+  "candy",
+  "dwarves",
+  "lost-world",
+] as const;
 type VoicedFaction = (typeof VOICED)[number];
 
 function voiced(faction: FactionId | null | undefined): VoicedFaction | null {

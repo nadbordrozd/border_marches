@@ -317,6 +317,7 @@ describe("Setup and the map", () => {
       "dwarves",
       "goblins",
       "humans",
+      "lost-world",
       "undead",
     ]);
   });
@@ -341,6 +342,26 @@ describe("Setup and the map", () => {
     ]);
     expect(wonders).toContain("pocket-boiler");
     expect(NEUTRAL_TOWN_FACTIONS).toContain("dwarves");
+  });
+
+  it("the Lost World has outposts and neutral towns (bzc.217)", () => {
+    // Its creatures were in the outpost pool from the MVP; tiers 1 to 4.
+    const outposts = new Set<string>();
+    for (let seed = 1; seed <= 400; seed++) {
+      const o = rollContents("faction-outpost", createRng(seed), 2);
+      outposts.add(String(o["creature"]));
+    }
+    const lost = [...outposts].filter(
+      (c) => getCreature(c as CreatureId).faction === "lost-world",
+    );
+    expect(lost.sort()).toEqual(["caveman", "raptor", "shaman", "spitter"]);
+    expect(NEUTRAL_TOWN_FACTIONS).toContain("lost-world");
+    // The named maps keep their Lost World outposts where they were
+    // authored: they do not seek the jungle (gen/native-ground.ts).
+    for (const def of NAMED_MAPS)
+      expect(namedConfig(def).objects?.nativeGroundWithout, def.id).toEqual([
+        "lost-world",
+      ]);
   });
 
   it("the named maps keep the outposts and loot they were authored with (bzc.135)", () => {
@@ -393,16 +414,24 @@ describe("Setup and the map", () => {
       playerSetups({ seed: 1, size: "SM", players: 4, faction: "candy" }).map(
         (p) => p.faction,
       ),
-    ).toEqual(["candy", "dwarves", "humans", "undead"]);
+    ).toEqual(["candy", "dwarves", "lost-world", "humans"]);
     expect(
       playerSetups({ seed: 1, size: "M", players: 4, faction: "dwarves" }).map(
         (p) => p.faction,
       ),
-    ).toEqual(["dwarves", "humans", "undead", "goblins"]);
+    ).toEqual(["dwarves", "lost-world", "humans", "undead"]);
+    expect(
+      playerSetups({
+        seed: 1,
+        size: "S",
+        players: 3,
+        faction: "lost-world",
+      }).map((p) => p.faction),
+    ).toEqual(["lost-world", "humans", "undead"]);
   });
 
-  it("the pool holds the 40 named heroes, and the Lost World's only for the Lost World", () => {
-    expect(rosterFor(["humans", "goblins"])).toHaveLength(40);
+  it("the pool holds the 48 named heroes of the six factions (bzc.217)", () => {
+    expect(rosterFor(["humans", "goblins"])).toHaveLength(48);
     expect(rosterFor(["lost-world"])).toHaveLength(48);
   });
 

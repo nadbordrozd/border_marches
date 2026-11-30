@@ -2,7 +2,9 @@
  * AI-against-AI matches and their per-day metrics (bead bzc.19).
  *
  * {@link playMatch} generates a map, gives every start to an AI player
- * (the playable factions in turn), plays whole days with the
+ * (the playable factions in turn, or the factions it is given: with six
+ * factions and at most four players, the Deepforge and the Lost World
+ * play only when named, bead bzc.217), plays whole days with the
  * given controllers and the battle resolver, and records
  * {@link PlayerMetrics} for every player at the end of every day. The
  * headless runner (tools/sim/match.ts) prints and saves them; the unit
@@ -14,6 +16,7 @@
  */
 import { getCreature } from "../../data/creatures.ts";
 import { playableFactions } from "../../data/factions.ts";
+import type { FactionId } from "../../data/types.ts";
 import {
   aiStep,
   dailyIncome,
@@ -79,6 +82,11 @@ export interface MatchOptions {
   size: MapSize;
   /** A named map id (src/data/named-maps.ts) instead of a generated map. */
   named?: string;
+  /**
+   * The players' factions in start order on a generated map (bead
+   * bzc.217); default the playable factions in turn.
+   */
+  factions?: readonly FactionId[];
   players: number;
   days: number;
   /** The controller of each player. */
@@ -191,6 +199,7 @@ export function matchState(
   size: MapSize,
   players: number,
   named?: string,
+  factions: readonly FactionId[] = playableFactions().map((f) => f.id),
 ): GameState {
   if (named !== undefined) {
     // A named map (bead bzc.18): its size, players and factions; `seed`
@@ -210,7 +219,6 @@ export function matchState(
     players: players as PlayerCount,
     activePlayers: players,
   });
-  const factions = playableFactions().map((f) => f.id);
   return newGame(map, {
     seed,
     players: Array.from({ length: players }, (_, i) => ({
@@ -328,6 +336,7 @@ export function playMatch(options: MatchOptions): MatchResult {
     options.size,
     options.players,
     options.named,
+    options.factions,
   );
   if (options.difficulty !== undefined) {
     state = applyDifficulty(state, options.difficulty, options.noBonus);

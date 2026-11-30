@@ -59,6 +59,7 @@ export const FACTIONS = [
   "goblins",
   "candy",
   "dwarves",
+  "lost-world",
 ] as const;
 export type Faction = (typeof FACTIONS)[number];
 

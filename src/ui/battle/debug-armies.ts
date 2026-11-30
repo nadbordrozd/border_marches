@@ -21,7 +21,14 @@ import { NAMED_HEROES, getHeroClass } from "../../data/classes.ts";
 import { rosterOf } from "../../data/factionCreatures.ts";
 import type { CreatureId } from "../../data/types.ts";
 
-const FACTIONS = ["humans", "undead", "goblins", "candy", "dwarves"] as const;
+const FACTIONS = [
+  "humans",
+  "undead",
+  "goblins",
+  "candy",
+  "dwarves",
+  "lost-world",
+] as const;
 type Faction = (typeof FACTIONS)[number];
 
 /** Counts per tier 1..6 for a mid-game army. */
@@ -34,6 +41,7 @@ const PAGES: Readonly<Record<Faction, readonly string[]>> = {
   goblins: ["jolt", "broadside", "hothead"],
   candy: ["late-bell", "treacle", "sanctuary-oath"],
   dwarves: ["jolt", "bad-omen", "broadside"],
+  "lost-world": ["regrow", "nettle", "jolt"],
 };
 
 function side(

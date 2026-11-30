@@ -303,6 +303,7 @@ export const NEUTRAL_TOWN_FACTIONS = [
   "goblins",
   "candy",
   "dwarves",
+  "lost-world",
 ] as const;
 
 /** A neutral town's faction: seeded by the map seed and the town's index. */
@@ -1292,8 +1293,9 @@ export function placeObjects(st: GenState): PlacementReport {
   }
 
   // Faction outposts stand on their native ground while they can: Candy on
-  // frosting (bead bzc.115), the Deepforge on volcanic ground (bzc.135).
-  preferNativeGround(st, requests);
+  // frosting (bead bzc.115), the Deepforge on volcanic ground (bzc.135),
+  // the Lost World on jungle (bzc.217), unless the map leaves them out.
+  preferNativeGround(st, requests, oc.nativeGroundWithout);
 
   // 3. Placement: blocking footprints, roads, then single cells.
   const counters = new Map<string, number>();

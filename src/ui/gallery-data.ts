@@ -6,8 +6,9 @@
  * entries the matching facet values. No DOM here (unit-tested);
  * src/ui/gallery.ts draws the entries, their cards and the filter chips.
  *
- * The Lost World (not playable in v0.2) is left out: its creatures, its
- * Chieftain class and heroes, and its town.
+ * A faction marked not playable is left out (its creatures, classes,
+ * heroes and town); every faction is playable since the Lost World's
+ * integration bead (bzc.217).
  */
 import {
   conditionKind,
@@ -262,16 +263,16 @@ function byTier(a: CreatureDef, b: CreatureDef): number {
 }
 
 /**
- * Whether the gallery shows a faction's content: not the Lost World's, nor
- * that of any faction marked not playable. Neutrals and strays always.
+ * Whether the gallery shows a faction's content: not that of a faction
+ * marked not playable. Neutrals and strays always.
  */
 export function galleryShowsFaction(faction: string): boolean {
   return findFaction(faction)?.available !== false;
 }
 
 /**
- * Creatures shown: every registry creature but the Lost World's and those
- * of factions not playable yet (the summons, which only magic makes, come
+ * Creatures shown: every registry creature but those of factions not
+ * playable yet (the summons, which only magic makes, come
  * from SUMMONED_CREATURES).
  */
 export function galleryCreatures(): CreatureDef[] {
@@ -345,7 +346,7 @@ function creatureFilters(sections: readonly GallerySection[]): GalleryFilter[] {
 
 // ------------------------------------------------------------ heroes
 
-/** Hero classes shown (every class but the Lost World's Chieftain). */
+/** Hero classes shown (every class of a playable faction). */
 export function galleryHeroClasses(): string[] {
   return Object.values(HERO_CLASSES)
     .filter((c) => galleryShowsFaction(c.faction))

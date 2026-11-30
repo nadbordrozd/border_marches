@@ -80,16 +80,20 @@ const startTowns = (map: GameMap): MapObject[] =>
  * bzc.212 (the Lost World's creatures rebuilt: only guard counts and
  * strengths, bank guards, neutral garrisons and guard creatures drawn in
  * the classes the Raptors left changed; with the MVP records mapped back,
- * the bzc.211 pins hold).
+ * the bzc.211 pins hold), and by bead bzc.217 (the Lost World playable: a
+ * neutral town's faction is the seeded pick of six, and Lost World
+ * outposts seek the jungle zones, which re-places the objects after them
+ * on five of the seven maps; with the Lost World taken back out of both
+ * lists, the bzc.212 pins hold).
  */
 const DRY: Record<string, string> = {
-  "S:1": "80eaba6e",
-  "S:2": "127461ae",
-  "S:3": "8981c16c",
-  "M:1": "b8a56b7f",
-  "M:2": "d8911f50",
-  "M:3": "216c7572",
-  "L:1": "4bb04dee",
+  "S:1": "d2a6afc2",
+  "S:2": "76d7bee9",
+  "S:3": "01c6ddb5",
+  "M:1": "49478edd",
+  "M:2": "568d9c24",
+  "M:3": "02890191",
+  "L:1": "4614e4ac",
 };
 
 describe(

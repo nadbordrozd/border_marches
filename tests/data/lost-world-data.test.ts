@@ -142,17 +142,17 @@ describe("Lost World roster (section 4)", () => {
 });
 
 describe("The faction record (sections 1, 2, 3)", () => {
-  it("has its schools, colour, trait and classes, still unplayable", () => {
+  it("has its schools, colour, trait and classes, playable (bzc.217)", () => {
     expect(LOST).toMatchObject({
       name: "The Lost World",
-      available: false,
+      available: true,
       heroClasses: ["chieftain", "beastcaller"],
       colour: "#fe7500",
       birthright: { name: "Running Start", ability: "running-start" },
       guildCap: 4,
     });
     expect(ability("running-start").name).toBe("Running Start");
-    expect(playableFactions().map((f) => f.id)).not.toContain("lost-world");
+    expect(playableFactions().map((f) => f.id)).toContain("lost-world");
   });
 
   it("school weights and guild cap match the guild's", () => {
@@ -404,7 +404,8 @@ describe("Classes, Commands and named heroes (sections 7, 8)", () => {
         HERO_ROSTER.some((h) => h.id === id),
         id,
       ).toBe(false);
-    expect(rosterFor(["humans"])).not.toEqual(expect.arrayContaining(ids));
+    // Playable (bzc.217): in every game's pool, as every faction's heroes.
+    expect(rosterFor(["humans"])).toEqual(expect.arrayContaining(ids));
     expect(rosterFor(["lost-world"])).toEqual(expect.arrayContaining(ids));
   });
 });

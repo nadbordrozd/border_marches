@@ -4,8 +4,10 @@ Status: canonical for v0.2 (bead `border_marches-bzc.5`, 2026-11-24;
 first written for the MVP in bead `border_marches-xaj.1`). It covers the
 three v0.2 factions: [the Realm](FACTION_HUMANS.md),
 [the Restless](FACTION_UNDEAD.md) and [the Goblin Horde](FACTION_GOBLINS.md).
-The Lost World stays in the code and is not playable in v0.2; its numbers
-are kept in [section 8.6](#86-the-lost-world-mvp-reference).
+The Candy Kingdom, the Deepforge and the Lost World joined them; the Lost
+World is playable since bead `border_marches-bzc.217` with the numbers of
+[FACTION_LOST_WORLD.md](FACTION_LOST_WORLD.md), and its MVP numbers stay in
+[section 8.6](#86-the-lost-world-mvp-reference) as history.
 
 One place per number: faction dwellings, Drills, specials and creature
 costs live in the faction documents; this document has the resources,
@@ -25,13 +27,14 @@ the sanity pass and the experience curve. Calendar rules are in
 
 Each faction leans on one resource, so a start region binds differently:
 
-| Faction   | Leans on        | All buildings (gold / wood / ore / essence) | One week of creatures                |
-| --------- | --------------- | ------------------------------------------- | ------------------------------------ |
-| Realm     | Gold and wood   | 52,500 / 155 / 104 / 22                     | 11,059 gold, 7 ore, 6 essence        |
-| Restless  | Ore and essence | 56,000 / 117 / 132 / 34                     | 10,625 gold, 2 ore, 9 essence        |
-| Horde     | Wood            | 45,800 / 179 / 72 / 13                      | 9340 gold, 11 wood, 3 ore, 4 essence |
-| Candy     | Essence, gold   | 50,050 / 150 / 70 / 32                      | 10,880 gold, 1 ore, 9 essence        |
-| Deepforge | Ore, gold       | 50,800 / 125 / 128 / 19                     | 11,554 gold, 12 ore, 2 essence       |
+| Faction    | Leans on        | All buildings (gold / wood / ore / essence) | One week of creatures                |
+| ---------- | --------------- | ------------------------------------------- | ------------------------------------ |
+| Realm      | Gold and wood   | 52,500 / 155 / 104 / 22                     | 11,059 gold, 7 ore, 6 essence        |
+| Restless   | Ore and essence | 56,000 / 117 / 132 / 34                     | 10,625 gold, 2 ore, 9 essence        |
+| Horde      | Wood            | 45,800 / 179 / 72 / 13                      | 9340 gold, 11 wood, 3 ore, 4 essence |
+| Candy      | Essence, gold   | 50,050 / 150 / 70 / 32                      | 10,880 gold, 1 ore, 9 essence        |
+| Deepforge  | Ore, gold       | 50,800 / 125 / 128 / 19                     | 11,554 gold, 12 ore, 2 essence       |
+| Lost World | Wood, essence   | 48,300 / 173 / 80 / 22                      | 9035 gold, 1 essence                 |
 
 ## 2. Starting resources
 
@@ -62,6 +65,7 @@ tomorrow, to whoever holds the flag (RULES_V2 5.6).
 | Loot Pile (Horde special)        | No daily income: gold equal to the XP of each battle won |
 | Bakery (Candy special)           | No income: +8 Gingerbread Men a week in its town         |
 | Deep Shaft (Deepforge special)   | +1 ore                                                   |
+| Amber Pit (Lost World special)   | +1 essence on every even day                             |
 | A hero with a Resource specialty | RULES_V2 3.7                                             |
 
 ## 4. Mines
@@ -123,7 +127,8 @@ requirements and effects do not. One building per town per day.
 
 Fort levels do not change creature growth
 ([CONTENT_TAXONOMY.md](CONTENT_TAXONOMY.md) section 7.4). The MVP's
-Stockade is a Lost World building only.
+Stockade retired with the Lost World's rebuild (an old save drops it,
+FACTION_LOST_WORLD 15).
 
 On a naval map every tree also has the harbour: the Shipyard, Lighthouse
 and Admiralty of [NAVAL.md section 5.7](NAVAL.md#57-harbour-buildings-in-towns),
@@ -140,13 +145,14 @@ its town**, by the remainder rule of
 [FACTION_LOST_WORLD.md section 6](FACTION_LOST_WORLD.md#6-town), plus one
 faction power:
 
-| Faction   | Keystone Hall     | Power                                                                         |
-| --------- | ----------------- | ----------------------------------------------------------------------------- |
-| Realm     | Round Table       | Every army of its owner has Morale +2                                         |
-| Restless  | Hall of Ancestors | Its owner's native stacks can rise twice a battle (Rise Again)                |
-| Horde     | The Great Flinger | Every native stack in its owner's armies has Cannonball                       |
-| Candy     | The Four O'Clock  | Every native stack in its owner's armies starts each battle Hastened, clock 1 |
-| Deepforge | The Great Boiler  | Every native stack in its owner's armies starts each battle bearing Steam 1   |
+| Faction    | Keystone Hall     | Power                                                                                                 |
+| ---------- | ----------------- | ----------------------------------------------------------------------------------------------------- |
+| Realm      | Round Table       | Every army of its owner has Morale +2                                                                 |
+| Restless   | Hall of Ancestors | Its owner's native stacks can rise twice a battle (Rise Again)                                        |
+| Horde      | The Great Flinger | Every native stack in its owner's armies has Cannonball                                               |
+| Candy      | The Four O'Clock  | Every native stack in its owner's armies starts each battle Hastened, clock 1                         |
+| Deepforge  | The Great Boiler  | Every native stack in its owner's armies starts each battle bearing Steam 1                           |
+| Lost World | The Hot Springs   | Every native stack in its owner's armies starts each battle bearing Mending of 10 x its tier, clock 3 |
 
 ### 6.3 Drills
 
@@ -193,32 +199,35 @@ Fight value (FV) is GAME_DESIGN 8.2. Gold per FV is the gold price alone.
 Stats and prices are those of [CREATURES_V3.md](CREATURES_V3.md) section 13
 (bead `border_marches-bzc.191`); the economy call is there.
 
-| Tier | Realm                          | Restless                    | Horde                         | Candy                               | Deepforge                        | Lost World (reference)        |
-| ---: | ------------------------------ | --------------------------- | ----------------------------- | ----------------------------------- | -------------------------------- | ----------------------------- |
-|    1 | Squire 45 (0.56)               | Skeleton 42 (0.55)          | Goblin 30 (0.50)              | Gingerbread Man 42 (0.56)           | Tinker 44 (0.56)                 | Caveman 50 (0.83)             |
-|    2 | Longbowman 115 (0.88)          | Ghoul 115 (1.01)            | Bomb Chucker 100 (0.77)       | Peppermint Archer 115 (0.88)        | Rivet Gunner 115 (0.94)          | Spitter 110 (0.90)            |
-|    3 | Man-at-Arms 220 (1.10)         | Banshee 220 (1.20)          | Wolf Rider 200 (1.40)         | Taffy Wrangler 210 (1.50)           | Gyrocopter 220 (1.45)            | Raptor 220 (1.27)             |
-|    4 | Friar 400 (1.19)               | Gravecaller 400 (1.17)      | Boomshaman 380 (1.35)         | Sugarplum 400 (1.03)                | Mortar 420 (1.13)                | Shaman 450 + 1 e (1.16)       |
-|    5 | Knight 1000 (1.52)             | Vampire 1000 (1.56)         | Ogre 950 (1.24)               | Gummy Bear 1000 (1.55)              | Steam Tank 1000 + 1 o (1.25)     | Triceratops 1100 + 2 o (1.30) |
-|    6 | Dragonslayer 2400 + 1 e (1.40) | Late King 2200 + 1 e (1.48) | Orc Warboss 2300 + 2 o (1.35) | Rock Candy Dragon 2300 + 1 e (1.36) | Ironclad 1600 + 2 o + 1 e (1.23) | T-Rex 3000 + 4 o + 2 e (1.20) |
+| Tier | Realm                          | Restless                    | Horde                         | Candy                               | Deepforge                        | Lost World              |
+| ---: | ------------------------------ | --------------------------- | ----------------------------- | ----------------------------------- | -------------------------------- | ----------------------- |
+|    1 | Squire 45 (0.56)               | Skeleton 42 (0.55)          | Goblin 30 (0.50)              | Gingerbread Man 42 (0.56)           | Tinker 44 (0.56)                 | Caveman 40 (0.57)       |
+|    2 | Longbowman 115 (0.88)          | Ghoul 115 (1.01)            | Bomb Chucker 100 (0.77)       | Peppermint Archer 115 (0.88)        | Rivet Gunner 115 (0.94)          | Spitter 115 (0.85)      |
+|    3 | Man-at-Arms 220 (1.10)         | Banshee 220 (1.20)          | Wolf Rider 200 (1.40)         | Taffy Wrangler 210 (1.50)           | Gyrocopter 220 (1.45)            | Raptor 220 (1.59)       |
+|    4 | Friar 400 (1.19)               | Gravecaller 400 (1.17)      | Boomshaman 380 (1.35)         | Sugarplum 400 (1.03)                | Mortar 420 (1.13)                | Shaman 400 (1.11)       |
+|    5 | Knight 1000 (1.52)             | Vampire 1000 (1.56)         | Ogre 950 (1.24)               | Gummy Bear 1000 (1.55)              | Steam Tank 1000 + 1 o (1.25)     | Triceratops 1000 (1.50) |
+|    6 | Dragonslayer 2400 + 1 e (1.40) | Late King 2200 + 1 e (1.48) | Orc Warboss 2300 + 2 o (1.35) | Rock Candy Dragon 2300 + 1 e (1.36) | Ironclad 1600 + 2 o + 1 e (1.23) | T-Rex 2300 + 1 e (1.56) |
 
 | Per week, all six dwellings |  Realm | Restless |  Horde |  Candy | Deepforge | Lost World |
 | --------------------------- | -----: | -------: | -----: | -----: | --------: | ---------: |
-| Fight value                 |   8083 |     7582 |   8008 |   7808 |      7667 |       8899 |
-| Gold                        |   9205 |     9005 |   8920 |   9035 |      8471 |     10,230 |
-| Gold-equivalent of all      |   9605 |     9405 |   9220 |   9435 |      9471 |     13,830 |
-| Tier 6 chain, gold          | 15,000 |   15,000 | 13,800 | 14,950 |    15,000 |     18,000 |
+| Fight value                 |   8083 |     7582 |   8008 |   7808 |      7667 |       7423 |
+| Gold                        |   9205 |     9005 |   8920 |   9035 |      8471 |       9035 |
+| Gold-equivalent of all      |   9605 |     9405 |   9220 |   9435 |      9471 |       9435 |
+| Tier 6 chain, gold          | 15,000 |   15,000 | 13,800 | 14,950 |    15,000 |     15,000 |
 
 - **A full week costs about 9,400 gold-equivalent** (wood and ore 150,
   essence 400), against about 14,200 before bead bzc.191. Casters cost no
   essence; creature essence is one a week for the Realm, Restless, Candy
-  Kingdom and Deepforge (the tier 6) and none for the Horde. Creature ore:
+  Kingdom, Deepforge and Lost World (the tier 6) and none for the Horde. Creature ore:
   the Horde 2 a week, the Deepforge 4, the others none.
 - Fight value per 1000 gold mostly falls with tier (about 1800, 1100, 750,
   850, 650, 600), so cheap stacks are bought first; a week of a higher tier
   still beats a week of the tier below in battle, which fight value
   understates.
-- The Lost World is not playable and keeps its MVP numbers.
+- The Lost World (playable since bead bzc.217) is the rebuild of
+  FACTION_LOST_WORLD.md: its fight value on paper is the lowest (7423),
+  because the formula sees none of Running Start, Spear Toss, Pounce, Gore
+  or Roar (FACTION_LOST_WORLD 4).
 
 The week 1 ledgers (8.2) and tier 6 dates (8.3) below were computed with
 the prices before bead bzc.191: prices and dwellings are cheaper now, so
@@ -345,8 +354,10 @@ day, and an ore pit within 1 day**.
 
 ### 8.6 The Lost World (MVP reference)
 
-Unchanged; costs are in
-[FACTION_LOST_WORLD.md](FACTION_LOST_WORLD.md#6-town).
+History: the MVP's Lost World, replaced by the rebuild of
+[FACTION_LOST_WORLD.md](FACTION_LOST_WORLD.md) (beads bzc.212 and bzc.217;
+its numbers are in sections 1, 3, 6.2 and 8.1 above). Kept for old saves
+and the record.
 
 | Bundle                                                           |  Gold | Wood | Ore | Essence |
 | ---------------------------------------------------------------- | ----: | ---: | --: | ------: |

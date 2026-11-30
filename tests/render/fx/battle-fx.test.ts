@@ -2,7 +2,9 @@
  * Battle animations (bead bzc.208): every shooter has its projectile, every
  * creature its blow, every activated ability and area attack its look, and
  * buffs rise while debuffs sink. Playback draws them and never changes the
- * battle (schedule.test.ts covers the states).
+ * battle (schedule.test.ts covers the states). The Lost World's (bead
+ * bzc.217, FACTION_LOST_WORLD 10.2): Spear Toss, Blinding Spit, Running
+ * Start, Pounce, Gore, Roar and War Paint.
  */
 import { describe, expect, it } from "vitest";
 import {
@@ -10,16 +12,30 @@ import {
   act,
   actIds,
   applyAction,
+  battleStatsFromCreature,
+  createBattle,
   legalActions,
 } from "../../../src/core/battle/index.ts";
-import type { BattleState } from "../../../src/core/battle/index.ts";
+import type {
+  BattleAction,
+  BattleEvent,
+  BattleStackSetup,
+  BattleState,
+  Hex,
+} from "../../../src/core/battle/index.ts";
 import { registerSpells } from "../../../src/core/magic/index.ts";
 import { BATTLE_SPELLS } from "../../../src/core/magic/index.ts";
-import { CREATURES, creatureAbilities } from "../../../src/data/creatures.ts";
+import {
+  CREATURES,
+  creatureAbilities,
+  getCreature,
+} from "../../../src/data/creatures.ts";
+import type { CreatureId } from "../../../src/data/types.ts";
 import { SHOT_KINDS, soundForFx } from "../../../src/audio/fx.ts";
 import { FxField } from "../../../src/render/fx/field.ts";
 import type { Fx } from "../../../src/render/fx/field.ts";
-import { SHAPES } from "../../../src/render/fx/pixels.ts";
+import { PALETTES, SHAPES } from "../../../src/render/fx/pixels.ts";
+import type { Palette } from "../../../src/render/fx/pixels.ts";
 import {
   SHOOTER_SHOTS,
   shotKind,
@@ -50,7 +66,7 @@ describe("projectiles", () => {
     }
     // No entry for a creature that does not exist or does not shoot, but
     // the MVP Shaman's drum orb: an old battle save's Shamans still shoot
-    // (FACTION_LOST_WORLD 10.2; the integration bead retires it).
+    // (FACTION_LOST_WORLD 15; kept by the integration bead, bzc.217).
     for (const id of Object.keys(SHOOTER_SHOTS))
       expect(id === "shaman" || shooters.some((c) => c.id === id), id).toBe(
         true,
@@ -194,6 +210,24 @@ describe("playback", () => {
     expect(kinds.has("ring")).toBe(true);
   });
 
+  it("draws nothing under reduced motion (the Lost World's too)", async () => {
+    const before = lostWorld();
+    const { fx, texts } = await playLost(
+      before,
+      "a2",
+      (s) => {
+        const a = legalActions(s).find(
+          (x) => x.type === "attack" && x.targetId === "d0",
+        );
+        if (!a) throw new Error("no attack");
+        return a;
+      },
+      true,
+    );
+    expect(fx).toHaveLength(0);
+    expect(texts.filter((t) => /Running Start|Pounce/.test(t))).toEqual([]);
+  });
+
   it("draws nothing under reduced motion", async () => {
     const before = battle(
       [unit("longbowman", 8, at(1, 5))],
@@ -209,5 +243,184 @@ describe("playback", () => {
       true,
     );
     expect(size).toBe(0);
+  });
+});
+
+// --------------------------------------------------- the Lost World (bzc.217)
+
+/** A Lost World army (natives, Running Start) against an Ogre and Brutes. */
+function lostWorldStart(): ReturnType<typeof createBattle> {
+  const stack = (
+    id: CreatureId,
+    n: number,
+    hex: Hex,
+    native = false,
+  ): BattleStackSetup => ({
+    creature: battleStatsFromCreature(getCreature(id)),
+    count: n,
+    hex,
+    native,
+  });
+  return createBattle({
+    seed: 1,
+    obstacles: [],
+    attacker: {
+      hero: null,
+      birthright: "running-start",
+      stacks: [
+        stack("caveman", 20, at(0, 1), true),
+        stack("spitter", 9, at(1, 3), true),
+        stack("raptor", 7, at(2, 5), true),
+        stack("shaman", 4, at(1, 7), true),
+        stack("triceratops", 2, at(3, 8), true),
+        stack("t-rex", 1, at(3, 10), true),
+      ],
+    },
+    defender: {
+      hero: null,
+      stacks: [stack("ogre", 4, at(6, 5)), stack("orc-brute", 10, at(7, 9))],
+    },
+  });
+}
+
+const lostWorld = (): BattleState => lostWorldStart().state;
+
+/**
+ * Plays `events` from `before` on a manual clock; returns every effect and
+ * every floated text drawn.
+ */
+async function playEvents(
+  before: BattleState,
+  events: readonly BattleEvent[],
+  after: BattleState,
+  action: BattleAction | null,
+  reduced = false,
+): Promise<{ fx: Fx[]; texts: string[] }> {
+  const scene = createScene(before);
+  const animator = new Animator(scene, {
+    onTurn() {},
+    onRound() {},
+    onLog() {},
+  });
+  animator.reduced = reduced;
+  const fx = new Set<Fx>();
+  const texts = new Set<string>();
+  let done = false;
+  const p = animator.play(events, before, after, action).then(() => {
+    done = true;
+  });
+  for (let t = 0; !done && t < 20000; t += 16) {
+    scene.now = t;
+    animator.tick(t);
+    for (const f of scene.fx.items) fx.add(f);
+    for (const x of scene.texts) texts.add(x.text);
+    for (let i = 0; i < 6; i++) await Promise.resolve();
+  }
+  await p;
+  return { fx: [...fx], texts: [...texts] };
+}
+
+/** Plays one action of stack `id` (given the turn) from `before`. */
+async function playLost(
+  before: BattleState,
+  id: string,
+  pick: (s: BattleState) => BattleAction,
+  reduced = false,
+): Promise<{ fx: Fx[]; texts: string[] }> {
+  const s = giveTurn(before, id);
+  const action = pick(s);
+  const step = applyAction(s, action);
+  return playEvents(s, step.events, step.state, action, reduced);
+}
+
+const attackOn =
+  (target: string) =>
+  (s: BattleState): BattleAction => {
+    const a = legalActions(s).find(
+      (x) => x.type === "attack" && x.targetId === target,
+    );
+    if (!a) throw new Error(`no attack on ${target}`);
+    return a;
+  };
+
+const ofPal = (fx: readonly Fx[], pal: Palette): Fx[] =>
+  fx.filter((f) => "pal" in f && f.pal === pal);
+
+describe("the Lost World's effects (FACTION_LOST_WORLD 10.2)", () => {
+  it("Spear Toss: three spears on an arc at the battle start, a dust star", async () => {
+    const start = lostWorldStart();
+    expect(start.events.some((e) => e.rule === "ability:spear-toss")).toBe(
+      true,
+    );
+    const { fx, texts } = await playEvents(
+      start.state,
+      start.events,
+      start.state,
+      null,
+    );
+    const spears = ofPal(fx, PALETTES.spear);
+    expect(spears).toHaveLength(3);
+    for (const f of spears)
+      expect(f.kind === "missile" && f.shape === "arrow").toBe(true);
+    expect(ofPal(fx, PALETTES.dust).some((f) => f.kind === "star")).toBe(true);
+    expect(texts).toContain("Spear Toss");
+  });
+
+  it("Blinding Spit: the green gob, then a swirl before the eyes", async () => {
+    const { fx } = await playLost(lostWorld(), "a1", (s) => {
+      const a = legalActions(s).find(
+        (x) => x.type === "shoot" && x.targetId === "d0",
+      );
+      if (!a) throw new Error("no shot");
+      return a;
+    });
+    const green = ofPal(fx, PALETTES.spit);
+    expect(green.some((f) => f.kind === "missile")).toBe(true);
+    // The swirl: three rings closing in.
+    expect(
+      green.filter((f) => f.kind === "ring" && f.r0 > f.r1).length,
+    ).toBeGreaterThanOrEqual(3);
+  });
+
+  it("Running Start and Pounce: a dust trail, the bonus named, two rakes", async () => {
+    const { fx, texts } = await playLost(lostWorld(), "a2", attackOn("d0"));
+    // Dust kicked back along the run.
+    expect(
+      ofPal(fx, PALETTES.dust).filter(
+        (f) => f.kind === "p" && f.shape === "puff",
+      ).length,
+    ).toBeGreaterThanOrEqual(3);
+    expect(texts).toContain("Running Start +8");
+    expect(texts).toContain("Pounce");
+    expect(fx.filter((f) => f.kind === "rake").length).toBeGreaterThanOrEqual(
+      2,
+    );
+  });
+
+  it("Gore: the thrust, then the push, named", async () => {
+    const { texts } = await playLost(lostWorld(), "a4", attackOn("d1"));
+    expect(texts).toContain("Gore");
+  });
+
+  it("Roar: orange arcs of sound from the T-Rex at its attack", async () => {
+    const { fx } = await playLost(lostWorld(), "a5", attackOn("d1"));
+    const crest = ofPal(fx, PALETTES.crest);
+    expect(crest.filter((f) => f.kind === "slash")).toHaveLength(3);
+    expect(crest.some((f) => f.kind === "ring")).toBe(true);
+  });
+
+  it("War Paint: three orange streaks rise on the painted stack", async () => {
+    const { fx } = await playLost(lostWorld(), "a3", () => ({
+      type: "creatureCast",
+      stackId: "a3",
+      spell: "war-paint",
+      targets: [{ stack: "a5" }],
+    }));
+    const streaks = ofPal(fx, PALETTES.crest).filter(
+      (f) => f.kind === "p" && f.shape === "streak",
+    );
+    expect(streaks).toHaveLength(3);
+    for (const f of streaks)
+      expect(f.kind === "p" && (f.vy ?? 0) < 0).toBe(true);
   });
 });

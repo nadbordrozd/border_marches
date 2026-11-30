@@ -21,6 +21,13 @@ Music is out of scope (the user adds it later).
   hiss), victory (a small brass band's chord with a whistle edge) and town
   (clanking gears, a piston and a bell ding) sounds, one take each, all
   three accepted at the usual trims.
+- The Lost World (bead bzc.217): its recruit (a caveman's grunt and a little
+  rising dinosaur chirp), victory (a mallet flourish, bongos and a growl
+  over a short melody) and town (two soft drum taps, then jungle birds)
+  sounds at the usual trims, five takes for three (judged without
+  listening, as pass 2: envelope, bands and levels). The first victory
+  take was only drums and a low rumble with no tune, the first town take
+  one low drum with no birds: both re-prompted once.
 - The sea (bead bzc.160, NAVAL.md 11): eleven cues for boarding, landing,
   sailing (two takes in turn), a ship bought, a sinking, the whirlpool, the
   deck gun, the buoy bell, Siren Song and Tidal Wave. They replace the
@@ -199,12 +206,12 @@ jitter 5%, gap 100 ms.
 | Moment | Sound | Where |
 | --- | --- | --- |
 | Melee and shot hits, deaths | `battle.hit`, `battle.heavy-hit`, `battle.death` | `battleCue`, with 6% pitch jitter |
-| A battle won | `victory.humans`, `victory.undead`, `victory.goblins`, `victory.candy`, `victory.dwarves` (generic `victory` for others) | battle result, by the player's army faction |
+| A battle won | `victory.humans`, `victory.undead`, `victory.goblins`, `victory.candy`, `victory.dwarves`, `victory.lost-world` (generic `victory` for others) | battle result, by the player's army faction |
 | A battle lost | `defeat` | battle result |
 | The game won or lost | `victory`, `defeat` | end screen |
-| Creatures recruited in a town | `recruit.humans`, `recruit.undead`, `recruit.goblins`, `recruit.candy`, `recruit.dwarves` | by the creature's faction |
+| Creatures recruited in a town | `recruit.humans`, `recruit.undead`, `recruit.goblins`, `recruit.candy`, `recruit.dwarves`, `recruit.lost-world` | by the creature's faction |
 | A hero hired, a map dwelling hire | `recruit` | tavern, `siteCue` |
-| A town screen opens | `town.humans`, `town.undead`, `town.goblins`, `town.candy`, `town.dwarves` | one-shot, never a loop |
+| A town screen opens | `town.humans`, `town.undead`, `town.goblins`, `town.candy`, `town.dwarves`, `town.lost-world` | one-shot, never a loop |
 | Shrines, stones, wells, schools, temples, the observatory and other blessings | `site.shrine` | `siteCue` |
 | A hero takes on a bank's guard | `site.bank` | before the battle opens |
 | A find: chest, loose artifact or scroll, campfire, fallen adventurer, sealed box, a plundered bank | `site.treasure` | `siteCue`; chests on the offer |
@@ -317,12 +324,17 @@ gain (RMS over the audible part).
 | `recruit.dwarves` | `sfx/recruit-dwarves.mp3` | 0.8 | 2.4 / -5.7 | 0.192 | -20.0 | recruit.dwarves#0 |
 | `victory.dwarves` | `sfx/victory-dwarves.mp3` | 2.48 | 3.2 / -5.4 | 0.235 | -18.0 | victory.dwarves#0 |
 | `town.dwarves` | `sfx/town-dwarves.mp3` | 2.48 | -2.1 / -19.5 | 0.471 | -26.0 | town.dwarves#0 |
+| `recruit.lost-world` | `sfx/recruit-lost-world.mp3` | 0.88 | 2.9 / -6.7 | 0.215 | -20.0 | recruit.lost-world#0 |
+| `victory.lost-world` | `sfx/victory-lost-world.mp3` | 2.48 | 2.8 / -10.1 | 0.404 | -18.0 | victory.lost-world#1 |
+| `town.lost-world` | `sfx/town-lost-world.mp3` | 2.48 | 2.2 / -16.2 | 0.324 | -26.0 | town.lost-world#1 |
 
 Rejected takes (each with its reason in `verdicts.json`):
 `spell.touch.bloom#0` (quiet rustle, no chime), `ground.brambles#0` (sparse
 late snaps), `site.shrine#0` (noisy wash, no bell partials),
 `recruit.candy#0` (peaky crinkles: the peak ceiling holds it 10 dB under
-the other recruit sounds), `recruit.candy#1` (a faint pure tone).
+the other recruit sounds), `recruit.candy#1` (a faint pure tone),
+`victory.lost-world#0` (low drums and a rumble, no roar or tune),
+`town.lost-world#0` (one low drum, no birds).
 
 ## Naval cues
 

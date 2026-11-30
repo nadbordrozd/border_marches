@@ -120,6 +120,7 @@ describe("harbour buildings in every tree (NAVAL 5.7)", () => {
       goblins: ["Raft Yard", "Bonfire Beacon", "Pirate King's Tent"],
       candy: ["Gumdrop Marina", "Peppermint Light", "Licorice Admiralty"],
       dwarves: ["Dry Dock", "Lamp Engine", "Ironclad Board"],
+      "lost-world": ["Dugout Yard", "Signal Fire", "Canoe Council"],
     };
     for (const f of FACTIONS.filter((x) => x.available)) {
       const defs = HARBOUR.map((id) => buildingDef(f.id, id)!);

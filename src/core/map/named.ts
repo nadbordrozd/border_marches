@@ -98,6 +98,7 @@ const NAMED_CONFIG: {
     | "candySites"
     | "swampSites"
     | "outpostsWithout"
+    | "nativeGroundWithout"
     | "lootWithout"
     | "artifactTiers"
   >;
@@ -146,6 +147,14 @@ const NAMED_CONFIG: {
     // an edit may add a Deepforge outpost by hand. (Nor, so, do Deepforge
     // outposts seek the Ninefold Landfall's lava, gen/native-ground.ts.)
     outpostsWithout: ["dwarves"],
+    // Bead bzc.217: the Lost World's creatures were in the outpost pool
+    // from the MVP, so the maps were authored with Lost World outposts and
+    // keep them, where they stood: those outposts do not seek the jungle
+    // the faction joined NATIVE_GROUND with (gen/native-ground.ts), which
+    // moved objects the edits of five maps name by place. (The Lost World
+    // needs no `outpostsWithout` entry: leaving it out would re-roll the
+    // outposts the maps were authored with.)
+    nativeGroundWithout: ["lost-world"],
     // Nor the Pocket Boiler in their generated loot (bead bzc.135): on the
     // Cartographer's Folly, authored on today's generator, the new Wonder
     // re-rolled the loot and moved 64 objects (guards and fill after it).
@@ -313,6 +322,7 @@ export function namedConfig(def: NamedMapDef): ConfigOverrides {
         // Authored on the four factions' outposts too (bead bzc.135): see
         // NAMED_CONFIG's `outpostsWithout`.
         outpostsWithout: NAMED_CONFIG.objects.outpostsWithout,
+        nativeGroundWithout: NAMED_CONFIG.objects.nativeGroundWithout,
         lootWithout: NAMED_CONFIG.objects.lootWithout,
         artifactTiers: NAMED_CONFIG.objects.artifactTiers,
       },

@@ -14,9 +14,8 @@ export type ResourceAmounts = Partial<Resources>;
 /**
  * Faction ids. Neutral monsters and the Warlord's Hold use "neutral". The
  * v0.2 factions are Humans (the Realm), Undead (the Restless), Goblins
- * (the Horde), Candy (the Candy Kingdom, FACTION_CANDY.md) and Dwarves (the
- * Deepforge, FACTION_DWARVES.md); the Lost World (FACTION_LOST_WORLD.md)
- * has its data and rules but is not playable until its integration bead.
+ * (the Horde), Candy (the Candy Kingdom, FACTION_CANDY.md), Dwarves (the
+ * Deepforge, FACTION_DWARVES.md) and the Lost World (FACTION_LOST_WORLD.md).
  */
 export type FactionId =
   | "lost-world"
