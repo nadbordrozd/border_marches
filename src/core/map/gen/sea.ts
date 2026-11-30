@@ -1802,12 +1802,15 @@ export function placeSea(st: GenState): SeaReport {
   if (cfg.guards.fortify) {
     const own = new Set(report.homeGuards);
     const cellOf = (o: MapObject): number => g.idx(o.x, o.y);
+    const home = (o: MapObject): boolean =>
+      own.has(o.id) || st.zones[st.zone[cellOf(o)] ?? 0]?.role === "start";
     fortifyObjects(
       st.objects.slice(landObjects),
       {
         seed: st.seed,
-        exempt: (o) =>
-          own.has(o.id) || st.zones[st.zone[cellOf(o)] ?? 0]?.role === "start",
+        exempt: home,
+        // Nor for their artifacts' tiers (bead bzc.202, as on land).
+        keepsTier: home,
         terrain: (o) => TERRAIN_OF[st.terrain[cellOf(o)] ?? 0] ?? "grass",
         atSea: (o) => st.terrain[cellOf(o)] === T.water,
       },

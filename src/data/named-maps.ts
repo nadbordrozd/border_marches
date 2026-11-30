@@ -333,14 +333,16 @@ const KEEPERS_TOLL: NamedMapDef = {
     // Fair starts: the south-east reached twice the guarded prizes within
     // two days (stacks of fight value 33276 against 15941), so three
     // Wonders wait behind guards in nooks on the north-west's side, each
-    // more than two and a half days from the south-east.
+    // more than two and a half days from the south-east. Bead bzc.202:
+    // Grand Wonders, no Legendary one so near a start (they were the
+    // Bellhop's Cap, the Whetstone Pendant and Winter's Pocket Watch).
     {
       op: "add",
       id: "loose-artifact-cap",
       type: "loose-artifact",
       at: [12, 18],
-      data: { artifact: "the-bellhops-cap", value: 6000 },
-      note: "The Bellhop's Cap in a nook north of the north-west's ore pit, a day out.",
+      data: { artifact: "leaky-bucket", value: 4000 },
+      note: "The Leaky Bucket in a nook north of the north-west's ore pit, a day out (bead bzc.202: was the Bellhop's Cap, a Legendary Wonder).",
     },
     {
       op: "guard",
@@ -357,8 +359,8 @@ const KEEPERS_TOLL: NamedMapDef = {
       id: "loose-artifact-pendant",
       type: "loose-artifact",
       at: [5, 21],
-      data: { artifact: "whetstone-pendant", value: 6000 },
-      note: "A Whetstone Pendant in a nook off the west road, a day out.",
+      data: { artifact: "pressed-olive-branch", value: 4000 },
+      note: "A Pressed Olive Branch in a nook off the west road, a day out (bead bzc.202: was the Whetstone Pendant, a Legendary Wonder).",
     },
     {
       op: "guard",
@@ -375,8 +377,8 @@ const KEEPERS_TOLL: NamedMapDef = {
       id: "loose-artifact-watch",
       type: "loose-artifact",
       at: [1, 26],
-      data: { artifact: "winters-pocket-watch", value: 6000 },
-      note: "Winter's Pocket Watch against the west edge above the essence spring, 1.2 days out.",
+      data: { artifact: "tinderbox", value: 5000 },
+      note: "A Tinderbox against the west edge above the essence spring, 1.2 days out (bead bzc.202: was Winter's Pocket Watch, a Legendary Wonder).",
     },
     {
       op: "guard",
@@ -469,6 +471,23 @@ const KEEPERS_TOLL: NamedMapDef = {
       id: "oasis-2",
       at: [9, 20],
       note: "The oasis and the ore pit below it are the only way into the nook east of them; the oasis goes, so the nook keeps a way past the pit.",
+    },
+    // Bead bzc.202: no Legendary artifact within two days of a start. The
+    // strange thing near each home was a Marvel piece; now a cursed Wonder,
+    // as on a random map.
+    {
+      op: "set",
+      id: "loose-artifact-1",
+      at: [7, 27],
+      data: { artifact: "iou-pad", value: 4000 },
+      note: "The north-west's strange thing: the IOU Pad (was the Upper Bulb, a Legendary Marvel piece, 1.5 days out).",
+    },
+    {
+      op: "set",
+      id: "loose-artifact-2",
+      at: [41, 35],
+      data: { artifact: "iou-pad", value: 4000 },
+      note: "The south-east's strange thing: the IOU Pad (was the Upper Bulb, 0.9 days out).",
     },
   ],
 };
@@ -806,8 +825,8 @@ const HOURGLASS_MARCHES: NamedMapDef = {
       id: "loose-artifact-cap",
       type: "loose-artifact",
       at: [2, 13],
-      data: { artifact: "the-bellhops-cap", value: 6000 },
-      note: "The Bellhop's Cap at the end of a dead-end west of the north-western start, a day out.",
+      data: { artifact: "leaky-bucket", value: 4000 },
+      note: "The Leaky Bucket at the end of a dead-end west of the north-western start, a day out (bead bzc.202: was the Bellhop's Cap, a Legendary Wonder, too near a start).",
     },
     {
       op: "guard",
@@ -824,8 +843,8 @@ const HOURGLASS_MARCHES: NamedMapDef = {
       id: "loose-artifact-pendant",
       type: "loose-artifact",
       at: [26, 27],
-      data: { artifact: "whetstone-pendant", value: 6000 },
-      note: "A Whetstone Pendant in a nook south-east of Sexton's Rest, 1.5 days from the north-western start.",
+      data: { artifact: "pressed-olive-branch", value: 4000 },
+      note: "A Pressed Olive Branch in a nook south-east of Sexton's Rest, 1.5 days from the north-western start (bead bzc.202: was the Whetstone Pendant, a Legendary Wonder).",
     },
     {
       op: "guard",
@@ -2015,6 +2034,23 @@ const CARTOGRAPHERS_FOLLY: NamedMapDef = {
       value: 6000,
       guards: ["loose-artifact-umbrella"],
       note: "Its guard: 11 tier-4 creatures (about 4260).",
+    },
+    // Bead bzc.202: no Legendary artifact within two days of a start. The
+    // strange thing near each home was a Marvel piece; now a cursed Wonder,
+    // as on a random map.
+    {
+      op: "set",
+      id: "loose-artifact-16",
+      at: [49, 14],
+      data: { artifact: "iou-pad", value: 4000 },
+      note: "The Realm's strange thing: the IOU Pad (was the Torn Corner, a Legendary Marvel piece, 1.1 days out).",
+    },
+    {
+      op: "set",
+      id: "loose-artifact-17",
+      at: [1, 52],
+      data: { artifact: "iou-pad", value: 4000 },
+      note: "The Horde's strange thing: the IOU Pad (was the Torn Corner, 0.6 days out).",
     },
   ],
 };
@@ -3364,8 +3400,8 @@ const TENFOLD_SHORE: NamedMapDef = {
       id: "artifact-realm",
       type: "loose-artifact",
       at: [37, 34],
-      data: { artifact: "the-bellhops-cap", value: 6000 },
-      note: "The Bellhop's Cap in the Realm's eastern meadow.",
+      data: { artifact: "leaky-bucket", value: 4000 },
+      note: "The Leaky Bucket in the Realm's eastern meadow (bead bzc.202: was the Bellhop's Cap, a Legendary Wonder 1.6 days out).",
     },
     {
       op: "guard",

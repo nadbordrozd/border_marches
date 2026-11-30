@@ -71,16 +71,18 @@ const startTowns = (map: GameMap): MapObject[] =>
  * bzc.191 (creature stats retuned: only guard creatures, counts and
  * strengths and neutral garrisons changed), and by bead bzc.182 (inland
  * lakes where woods stood and streams over open ground, poured after the
- * objects: no placed object moved, only loose things laid round them).
+ * objects: no placed object moved, only loose things laid round them),
+ * and by bead bzc.202 (artifacts drawn and guarded by tier, more clusters
+ * with two artifacts; no stream begins on a sea guard's cell).
  */
 const DRY: Record<string, string> = {
-  "S:1": "976a3b71",
-  "S:2": "3d247e32",
-  "S:3": "cd9396f7",
-  "M:1": "25e99f13",
-  "M:2": "3a8c51a9",
-  "M:3": "bf5a7c64",
-  "L:1": "970604a3",
+  "S:1": "bd3e716d",
+  "S:2": "eb778b4d",
+  "S:3": "f6c8aa06",
+  "M:1": "df5a5390",
+  "M:2": "16b1f5cc",
+  "M:3": "70fc0075",
+  "L:1": "434c4378",
 };
 
 describe(

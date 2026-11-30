@@ -920,6 +920,10 @@ function runStreams(ctx: Ctx, count: number): MapStream[] {
   for (const spring of rng.shuffle(springs)) {
     if (out.length >= count) break;
     if (shut[spring] === 1) continue;
+    // A sea guard's cell is no spring (bead bzc.202: a stream began on one
+    // and the map failed validation). Skipped here, not left out of the
+    // list, so every other map's streams are drawn as before.
+    if (map.cells[spring]?.terrain === "water") continue;
     const gap = lava ? LAVA_SPRING_GAP : SPRING_GAP;
     if (used.some((s) => g.cheb(s, spring) < gap)) continue;
     const path = traceStream(ctx, spring, shut, body, wetBy, salt + out.length);

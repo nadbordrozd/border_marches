@@ -23,8 +23,10 @@ import {
   ARTIFACT_LIST,
   GRADE_VALUES,
   HELD_ARTIFACTS,
+  artifactTier,
   isCursed,
   isNavalArtifact,
+  type ArtifactTier,
 } from "../../data/artifacts.ts";
 import { deriveSeed } from "../rng.ts";
 import { leftOutOfLoot, navalPoolsOn } from "./gen/contents.ts";
@@ -70,15 +72,20 @@ function gradeOf(value: unknown): MysteryGrade {
 /**
  * The artifact a bag with this id hides on a map of this seed: a pure
  * function of (seed, id, grade), independent of the order objects are
- * placed in.
+ * placed in. With `tier` (bead bzc.202: the generator's bag stands for an
+ * artifact of that tier), only the grade's artifacts of that tier.
  */
 export function mysteryArtifact(
   seed: number,
   objectId: string,
   grade: MysteryGrade = "trinket",
   naval = navalPoolsOn(),
+  tier?: ArtifactTier,
 ): string {
-  const pool = mysteryPool(grade, naval);
+  const whole = mysteryPool(grade, naval);
+  const ofTier =
+    tier === undefined ? whole : whole.filter((a) => artifactTier(a) === tier);
+  const pool = ofTier.length > 0 ? ofTier : whole;
   const fallback = pool.length > 0 ? pool : mysteryPool("trinket", naval);
   const pick = deriveSeed(seed, "mystery-bag", objectId, grade);
   const id = fallback[pick % fallback.length];
@@ -113,6 +120,8 @@ export function mysteryValue(grade: MysteryGrade = "trinket"): number {
 export interface MysteryItemOptions {
   /** Trinket (default) or Wonder. */
   readonly grade?: MysteryGrade;
+  /** The tier of artifact it hides (bead bzc.202; default: any). */
+  readonly tier?: ArtifactTier;
   /** Extra data (e.g. a guard's bookkeeping); `type` and `artifact` win. */
   readonly data?: Record<string, unknown>;
 }
@@ -148,6 +157,7 @@ export function mysteryItem(
         id,
         grade,
         map.naval === true || navalPoolsOn(),
+        options.tier,
       ),
     },
   };

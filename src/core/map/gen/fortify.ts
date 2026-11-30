@@ -7,7 +7,10 @@
  * runs it on what it has placed and a named map after its edits.
  *
  * Exempt: the starts' own (start zones, the start kit, the starts'
- * clusters and first straits: {@link FortifyContext.exempt}).
+ * clusters and first straits: {@link FortifyContext.exempt}), from the
+ * classes by value. A guard also rises to the class its strongest
+ * artifact's tier asks for (bead bzc.202, TIER_GUARD_CLASS), but for those
+ * {@link FortifyContext.keepsTier} keeps as they are.
  */
 import { getCreature } from "../../../data/creatures.ts";
 import {
@@ -27,8 +30,10 @@ import { BANK_GUARD_SHARE } from "../../../data/objectTypes.ts";
 import { SEA_GUARD_IDS } from "../../../data/sea.ts";
 import { GUARD_CREATURE_IDS, STRAY_HOMES } from "../../../data/strays.ts";
 import { createRng, deriveSeed } from "../../rng.ts";
+import { tierClassOf } from "../artifact-tiers.ts";
 import type { MapObject, Terrain } from "../types.ts";
 import { guardTarget, type GuardStack } from "./guards.ts";
+import { navalPoolsOn } from "./naval-pools.ts";
 
 /** Most creatures of one map guard before a higher tier takes over. */
 export const MOST_GUARDS = 60;
@@ -63,6 +68,21 @@ export interface FortifyContext {
     open(cell: number): boolean;
     from: number;
   };
+  /**
+   * Guards that do not rise for their artifacts' tiers either (bead
+   * bzc.202: a random map's start areas, a named map's first two days, kept
+   * as balanced). Default: none.
+   */
+  keepsTier?(obj: MapObject): boolean;
+  /** Whether the map is naval (a bare Mystery Bag's pool; default: the generation's). */
+  naval?: boolean;
+  /**
+   * A guard that stands in a way (raised no further than {@link WAY_CAP})
+   * holds an artifact whose tier asks for more (bead bzc.202): trade its
+   * artifacts above Major for lower ones, in place, and say whether it did.
+   * Without it, or when it does not, the tier wins.
+   */
+  demote?(guard: MapObject, byId: ReadonlyMap<string, MapObject>): boolean;
 }
 
 /** Cells reached from `from` over `open` ground, never entering `shut`. */
@@ -265,21 +285,40 @@ export function fortifyObjects(
   const reach =
     ground === undefined ? undefined : flood(ground, new Set<number>());
   const way = PRIZE_GUARD_CLASSES.findIndex((c) => c.id === WAY_CAP);
+  const where = { seed: ctx.seed, naval: ctx.naval ?? navalPoolsOn() };
+  const rank = (c: GuardClass | undefined): number =>
+    c === undefined ? -1 : PRIZE_GUARD_CLASSES.indexOf(c);
   for (const o of objects) {
     if (o.kind === "monster") {
-      let c = guardClass(o);
-      if (c === undefined || ctx.exempt(o)) continue;
+      // By the value it holds (the starts' own: never), and by the
+      // strongest artifact it holds (bead bzc.202; but keepsTier).
+      let c = ctx.exempt(o) ? undefined : guardClass(o);
+      let need =
+        ctx.keepsTier?.(o) === true ? undefined : tierClassOf(where, o, byId);
+      if (c === undefined && need === undefined) continue;
       // A prize guard that stands in a way is raised no further than
-      // WAY_CAP (passes and straits have classes of their own).
-      const prize = PRIZE_GUARD_CLASSES.indexOf(c);
+      // WAY_CAP (passes and straits have classes of their own). Its
+      // artifacts above that may trade down (ctx.demote); else the tier
+      // wins.
+      const pass = c !== undefined && !PRIZE_GUARD_CLASSES.includes(c);
       if (
-        prize > way &&
+        !pass &&
+        Math.max(rank(c), rank(need)) > way &&
         ground !== undefined &&
         reach !== undefined &&
         cutOff(ground, reach, o, byId.values()) >= WAY_OBJECTS
       ) {
-        c = PRIZE_GUARD_CLASSES[way] as GuardClass;
+        if (rank(need) > way && ctx.demote?.(o, byId) === true) {
+          // What it holds is worth less now: its class by value again.
+          need = tierClassOf(where, o, byId);
+          c = ctx.exempt(o) ? undefined : guardClass(o);
+        }
+        if (rank(c) > way) c = PRIZE_GUARD_CLASSES[way] as GuardClass;
       }
+      // A tier's class is a floor even for a hand-drawn guard.
+      const byTier = need !== undefined && rank(need) >= rank(c);
+      if (byTier) c = need;
+      if (c === undefined) continue;
       const creature = String(o.data["creature"]);
       const value = Number(o.data["value"]);
       const ring = Number(o.data["ring"] ?? 2);
@@ -292,14 +331,15 @@ export function fortifyObjects(
       const jitter = clamp(stack.fv / guardTarget(value, ring), 0.9, 1.12);
       const held = (o.data["guards"] as string[] | undefined) ?? [];
       // A site's own watch (a Haunted Mine's Sextons) only grows, and so
-      // does a hand-drawn guard.
+      // does a hand-drawn guard (at most AUTHORED_GROWTH times, unless an
+      // artifact's tier asks for more).
       const authored = ctx.authored?.(o) === true;
       const keep =
         authored ||
         held.some((id) => byId.get(id)?.data["guardCreature"] === creature);
       const target = Math.min(
         classFightValue(c, ring) * jitter,
-        authored ? AUTHORED_GROWTH * stack.fv : Infinity,
+        authored && !byTier ? AUTHORED_GROWTH * stack.fv : Infinity,
       );
       const s = raiseStack(ctx.seed, stack, c, target, {
         terrain: ctx.terrain(o),

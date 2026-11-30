@@ -347,6 +347,18 @@ export function furnishMap(
     report.placed[thing.row.id] = (report.placed[thing.row.id] ?? 0) + 1;
     return obj;
   };
+  /** Takes back the last pickups `put` placed (they stood on open ground). */
+  const unput = (obj: MapObject): void => {
+    const c = obj.y * w + obj.x;
+    map.objects.splice(map.objects.indexOf(obj), 1);
+    objectAt.delete(c);
+    walk[c] = 1;
+    banned[c] = 0;
+    pickupAt.delete(c);
+    report.cells.splice(report.cells.lastIndexOf(c), 1);
+    const type = obj.id.replace(/-\d+$/, "");
+    report.placed[type] = (report.placed[type] ?? 1) - 1;
+  };
 
   const rowOf = (id: string): MapObjectRow | undefined =>
     cfg.objects.table.find((r) => r.id === id);
@@ -486,17 +498,24 @@ export function furnishMap(
     if (order.length < 2) return false;
     const ids: string[] = loot.map((o) => o.id);
     let value = loot.reduce((s, o) => s + Number(o.data["value"] ?? 0), 0);
+    const added: MapObject[] = [];
     for (const cell of order) {
       const thing = things[0];
       if (thing === undefined) break;
       if (!room(cell)) continue;
       things.shift();
       const o = put(cell, thing);
+      added.push(o);
       ids.push(o.id);
-      held.add(o.id);
       value += Number(o.data["value"] ?? 0);
     }
-    if (ids.length < 2) return false;
+    if (ids.length < 2) {
+      // Too little for a cluster: what went in comes out again, so no
+      // artifact is left lying unguarded (bead bzc.202).
+      for (const o of added) unput(o);
+      return false;
+    }
+    for (const o of added) held.add(o.id);
     const m = addGuard(rng, g, value, ring, ids, {});
     hold(m);
     report.clusters.push(m.id);

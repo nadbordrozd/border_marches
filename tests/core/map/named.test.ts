@@ -40,6 +40,7 @@ import {
 } from "../../../src/core/map/types.ts";
 import { generateMapWithInfo } from "../../../src/core/map/generate.ts";
 import { isMystery } from "../../../src/core/map/mystery.ts";
+import { tierClassOf } from "../../../src/core/map/artifact-tiers.ts";
 import { CANDY_SITES } from "../../../src/core/map/gen/candy.ts";
 import { WINTER_SITES } from "../../../src/core/map/gen/objects.ts";
 import { SWAMP_SITES } from "../../../src/core/map/gen/swamp.ts";
@@ -195,11 +196,17 @@ const SNAPSHOT: Record<
   // the land maps get inland lakes (where woods stood, and some open
   // ground) and every map streams; nothing placed moved, and the loose
   // things laid afterwards changed by one to three on four maps.
+  // Bead bzc.202 (artifact tiers): five built maps moved (no base did;
+  // the Saltglass Isles not at all): guards rise to their artifacts' tiers
+  // after the edits (not within a start's first two days), the Legendary
+  // artifacts within two days of a start were swapped for Grand ones by
+  // edits, and a dead-end cluster too small to hold leaves no artifact
+  // behind (four maps' furnishing laid one or two things fewer).
   "keepers-toll": {
     base: "939be4a1",
     // Bead bzc.110: buildings moved out of the ways (the oasis that had
     // no room removed by an edit).
-    built: "a90c46bd",
+    built: "44b91223",
     objects: 380,
     towns: [
       ["town-1", 7, 7, null],
@@ -212,8 +219,8 @@ const SNAPSHOT: Record<
   "hourglass-marches": {
     base: "25f9fd47",
     // Bead bzc.110: buildings moved out of the ways.
-    built: "0ad40cc3",
-    objects: 769,
+    built: "16611aed",
+    objects: 768,
     towns: [
       ["town-1", 30, 60, null],
       ["town-2", 11, 20, null],
@@ -233,8 +240,8 @@ const SNAPSHOT: Record<
     // Brimstone Pit and a Shrine of Embers added by the edits in place of
     // two learning stones (the base is unchanged). Bead bzc.183: lava lakes
     // and streams on the volcanic ground (here and on the Folly).
-    built: "58759fdb",
-    objects: 906,
+    built: "22fb8e6e",
+    objects: 905,
     towns: [
       ["town-1", 62, 59, null],
       ["town-2", 14, 40, null],
@@ -250,8 +257,8 @@ const SNAPSHOT: Record<
   // (town-5, undead to humans), which its edits pin to humans.
   "cartographers-folly": {
     base: "c86a9445",
-    built: "e3a5e826",
-    objects: 833,
+    built: "06e1ae5f",
+    objects: 831,
     towns: [
       ["town-1", 59, 8, null],
       ["town-2", 9, 54, null],
@@ -283,8 +290,8 @@ const SNAPSHOT: Record<
   // (tests/core/map/tenfold.test.ts).
   "tenfold-shore": {
     base: "2dd35961",
-    built: "0d31a666",
-    objects: 1201,
+    built: "c982cb19",
+    objects: 1200,
     towns: [
       ["town-1", 20, 33, null],
       ["town-2", 88, 31, null],
@@ -445,7 +452,9 @@ describe("named maps", { timeout: HEAVY_TIMEOUT }, () => {
         0,
       );
     for (const m of NAMED_MAPS) {
-      for (const o of mapOf(m.id).objects) {
+      const map = mapOf(m.id);
+      const byId = new Map(map.objects.map((x) => [x.id, x]));
+      for (const o of map.objects) {
         let stacks: Array<{ creature: string; count: number }> | null = null;
         if (o.kind === "monster") {
           stacks = [
@@ -470,9 +479,14 @@ describe("named maps", { timeout: HEAVY_TIMEOUT }, () => {
               ? PASS_GUARD_CLASSES
               : PRIZE_GUARD_CLASSES;
         const cls = guardClassOf(table, value);
+        // Bead bzc.202: or up to the class its strongest artifact's tier
+        // asks for.
+        const tier =
+          o.kind === "monster" ? tierClassOf(map, o, byId) : undefined;
         const most = Math.max(
           1.3 * value,
           cls === undefined ? 0 : 1.25 * classFightValue(cls, 3),
+          tier === undefined ? 0 : 1.25 * classFightValue(tier, 3),
         );
         // A shooting guard is three quarters of its strength (bzc.190).
         const strength = stacks.reduce(

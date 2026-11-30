@@ -233,3 +233,45 @@ ones this catalogue uses, artifacts, feats and vows together.
 | Four Marvels: Glove, Hourglass, Treaty Ink, Unspent Page                 | The four concept Marvels that are one engine switch each                                     |
 | Consumables stack three to a backpack slot                               | Twelve slots are otherwise spent on potions                                                  |
 | No Trinket sets                                                          | Not one of the five forms (taxonomy 5.3)                                                     |
+
+## 9. Tiers (bead bzc.202)
+
+The user: "You should have a tier ranking of artifacts and should have the
+most powerful ones guarded by the strongest guardian."
+
+Every artifact has one of four tiers (`ARTIFACT_TIER` and `artifactTier` in
+`src/data/artifacts.ts`), ranked by **power** in points, one point being +1
+Attack (`artifactPower`):
+
+- A stat-only artifact (form 1) counts its stat total: +1 to a primary stat
+  1 point, +1 Luck or Morale 2, +2 Power for one school 2, 10% cheaper pages
+  2, 15% more mana 2, 2 more mana a day 1.5, 125 gold a day 2, 10% more
+  movement 2.5, 200 more movement 2, one ground at grass cost 1.5, +1 sight
+  1.5, 10% more experience 1.5, 15% more sea movement 2, +2 sight afloat 2
+  (`STAT_POINTS`). Each such artifact's value is exactly its points times
+  1000, so the values are these stat totals.
+- Any other artifact (a battle-start rule, reaction, rule switch or item
+  act, with any drawback) is rated at its value in thousands: no formula
+  rates a rule, and the values were set by power (section 1, section 8: "a
+  +1 and a +3 item should not draw the same guard"). A consumable counts its
+  one use the same way.
+
+| Tier        | Power       | What                                                                                                              | Count | Where it lies (MAP_COMPOSITION 17)                                                                           |
+| ----------- | ----------- | ----------------------------------------------------------------------------------------------------------------- | ----- | ------------------------------------------------------------------------------------------------------------ |
+| 1 Minor     | 1.5 or less | Tin Sabre, Pot Lid, Galoshes, Spyglass, Thermos of Strong Tea, Scholar's Bookmark; the 12 consumables             | 18    | Anywhere, unguarded too                                                                                      |
+| 2 Major     | 2-3         | The other 24 Trinkets and the 3 sea Trinkets                                                                      | 27    | Behind a guard                                                                                               |
+| 3 Grand     | 4-5         | 19 Wonders, the 6 cursed Wonders and the 5 sea Wonders                                                            | 30    | Behind a guard of the valuable class (4.5 recruit weeks) or stronger; in a start area only the strange thing |
+| 4 Legendary | 6 and up    | Winter's Pocket Watch, the Bellhop's Cap, the Whetstone Pendant; the 12 Marvel pieces and 4 Marvels; the Keystone | 20    | Behind a legendary guard (10.5 recruit weeks), two days or more from every start                             |
+
+Every artifact of a tier is stronger than every artifact of the tiers below
+(`tests/data/artifact-tiers.test.ts` checks it, that every artifact has a
+tier, and that each stat-only artifact's value is its stat total). The tiers
+sit beside the grades (Trinket, Wonder, Marvel), which stay as they were:
+grades say what kind of rule an artifact has, tiers how strong it is.
+
+| Decision                                             | Why                                                                                                              |
+| ---------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| Four tiers named Minor, Major, Grand, Legendary      | "Relic" is the Keystone's kind already; four bands fit the four guard steps (free, a guard, valuable, legendary) |
+| The three 6000 Wonders are Legendary with the pieces | They are rated as high as a piece; a piece's set is worth more, but one piece alone does what a Wonder does      |
+| Cursed Wonders are Grand                             | Their bonuses (up to +8 stats) are Legendary-sized; their drawbacks bring them down to a Wonder's value          |
+| Consumables are Minor                                | One use; the dearest (Letter of Safe Conduct, 1200) is still worth less than a +2 Trinket                        |

@@ -23,6 +23,7 @@ import {
 import { SEA_OBJECT_TYPE_IDS } from "../../../src/data/sea-objects.ts";
 import { classFightValue } from "../../../src/data/guardClasses.ts";
 import { guardClass } from "../../../src/core/map/gen/fortify.ts";
+import { tierClassOf } from "../../../src/core/map/artifact-tiers.ts";
 import { getCreature, isCreatureId } from "../../../src/data/creatures.ts";
 import { newGame } from "../../../src/core/game/index.ts";
 import { everySize } from "../../../src/core/map/gen/config.ts";
@@ -99,6 +100,7 @@ describe("catalogue placement", { timeout: HEAVY_TIMEOUT }, () => {
 
   it("guards are creatures sized in proportion to what they guard", () => {
     const m = map(2, "SM");
+    const byId = new Map(m.objects.map((x) => [x.id, x]));
     let checked = 0;
     for (const o of m.objects) {
       if (o.kind !== "monster" || o.data["pass"] === true) continue;
@@ -112,12 +114,15 @@ describe("catalogue placement", { timeout: HEAVY_TIMEOUT }, () => {
       if (value < 1500) continue;
       checked++;
       expect(fv / value).toBeGreaterThan(0.3);
-      // Up to its class's strength (bead bzc.181, guardClasses.ts).
+      // Up to its class's strength (bead bzc.181, guardClasses.ts), or the
+      // class of its strongest artifact's tier (bead bzc.202).
       const cls = guardClass(o);
+      const tier = tierClassOf(m, o, byId);
       expect(fv).toBeLessThan(
         Math.max(
           1.6 * value,
           cls === undefined ? 0 : 1.25 * classFightValue(cls, 3),
+          tier === undefined ? 0 : 1.25 * classFightValue(tier, 3),
         ),
       );
     }

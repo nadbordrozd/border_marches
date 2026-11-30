@@ -14,6 +14,7 @@
  * classes keep their meaning when creature numbers change. A player with
  * only tiers 1-3 has about 3.5 recruit weeks of army after three weeks.
  */
+import type { ArtifactTier } from "./artifacts.ts";
 import { rosterOf } from "./factionCreatures.ts";
 import type { FactionId } from "./types.ts";
 
@@ -53,6 +54,35 @@ export const PRIZE_GUARD_CLASSES: readonly GuardClass[] = [
   // Marvels and the richest clearings.
   cls("legendary", 15_000, 10.5, [5, 6]),
 ];
+
+/**
+ * The least guard an artifact of each tier lies under (bead bzc.202,
+ * MAP_COMPOSITION section 17): "free" may lie unguarded, "guard" needs a
+ * guard of any strength, a class id needs a guard of that prize class or
+ * stronger. The user: "the most powerful ones guarded by the strongest
+ * guardian". A guard follows the strongest artifact it holds and the value
+ * of all it holds, whichever asks more.
+ */
+export const TIER_GUARD_CLASS: Readonly<
+  Record<ArtifactTier, "free" | "guard" | GuardClassId>
+> = {
+  1: "free",
+  2: "guard",
+  3: "valuable",
+  4: "legendary",
+};
+
+/**
+ * Days of travel from every start within which no Legendary artifact lies
+ * (bead bzc.202: "the top tier only far from starts").
+ */
+export const LEGENDARY_MIN_DAYS = 2;
+
+/** The prize class a guard of an artifact of `tier` needs, if any. */
+export function tierGuardClass(tier: ArtifactTier): GuardClass | undefined {
+  const need = TIER_GUARD_CLASS[tier];
+  return PRIZE_GUARD_CLASSES.find((c) => c.id === need);
+}
 
 /**
  * Passes and straits, by the value of what they open (PASS_VALUE): the

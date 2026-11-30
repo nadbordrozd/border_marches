@@ -18,6 +18,7 @@ import { classFightValue } from "../../../src/data/guardClasses.ts";
 import { getCreature } from "../../../src/data/creatures.ts";
 import { guardStrength } from "../../../src/data/guardPool.ts";
 import { guardClass } from "../../../src/core/map/gen/fortify.ts";
+import { tierClassOf } from "../../../src/core/map/artifact-tiers.ts";
 import { mapDensity, zoneDensity } from "../../../src/core/map/density.ts";
 import {
   DEFAULT_GEN_CONFIG,
@@ -159,10 +160,13 @@ describe(
               what,
             ).toBeGreaterThan(0.6);
             const cls = guardClass(m);
+            // Or the class of its strongest artifact's tier (bzc.202).
+            const tier = tierClassOf(map, m, byId);
             expect(fv, what).toBeLessThan(
               Math.max(
                 1.75 * value * GUARD_FV_PER_VALUE,
                 cls === undefined ? 0 : 1.25 * classFightValue(cls, 3),
+                tier === undefined ? 0 : 1.25 * classFightValue(tier, 3),
               ),
             );
           }

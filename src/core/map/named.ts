@@ -99,6 +99,7 @@ const NAMED_CONFIG: {
     | "swampSites"
     | "outpostsWithout"
     | "lootWithout"
+    | "artifactTiers"
   >;
   clusters: Partial<GenConfig["clusters"]>;
   hoards: Pick<GenConfig["hoards"], "rate" | "extraChance">;
@@ -149,6 +150,10 @@ const NAMED_CONFIG: {
     // Cartographer's Folly, authored on today's generator, the new Wonder
     // re-rolled the loot and moved 64 objects (guards and fill after it).
     lootWithout: ["pocket-boiler"],
+    // Nor the tier draws of bead bzc.202: a base keeps the loot its edits
+    // were written on (its guards follow their artifacts' tiers after the
+    // edits, fortifyObjects).
+    artifactTiers: false,
   },
   // Bead bzc.96 (map composition): the named maps keep the obstacle
   // clusters, fill and pockets they were authored on, with no treasure
@@ -298,10 +303,11 @@ export function namedConfig(def: NamedMapDef): ConfigOverrides {
         // NAMED_CONFIG's `outpostsWithout`.
         outpostsWithout: NAMED_CONFIG.objects.outpostsWithout,
         lootWithout: NAMED_CONFIG.objects.lootWithout,
+        artifactTiers: NAMED_CONFIG.objects.artifactTiers,
       },
       // Bead bzc.181: no extras in its clusters, and guards and
       // furnishing after the edits (see NAMED_CONFIG).
-      hoards: { extraChance: 0 },
+      hoards: { extraChance: 0, ...NAMED_HOARD_LOOT },
       guards: NAMED_CONFIG.guards,
       litter: NAMED_CONFIG.litter,
       waters: NAMED_CONFIG.waters,
@@ -320,6 +326,7 @@ export function namedConfig(def: NamedMapDef): ConfigOverrides {
             rate: DEFAULT_GEN_CONFIG.hoards.rate,
             awayFromStarts: NAMED_AWAY_FROM_STARTS,
             extraChance: 0,
+            ...NAMED_HOARD_LOOT,
           },
           clearings: { enabled: true },
           fields: { enabled: true, plazaRadius: 0 },
@@ -341,6 +348,18 @@ export function namedConfig(def: NamedMapDef): ConfigOverrides {
     },
   };
 }
+
+/**
+ * The treasure clusters' artifact chances the named maps were drawn on
+ * (bead bzc.202 raised the generator's), so their bases stay as authored.
+ */
+const NAMED_HOARD_LOOT = {
+  artifacts: [0.45, 0.25],
+  rich: {
+    middle: { piles: [3, 4], artifacts: [0.6, 0.3] },
+    hold: { piles: [3, 4], artifacts: [0.75, 0.4] },
+  },
+} as const satisfies Partial<GenConfig["hoards"]>;
 
 /**
  * Days (before roads) a named map's treasure clusters keep from every start
@@ -873,14 +892,28 @@ export function buildNamedMap(defOrId: NamedMapDef | string): GameMap {
       e.op === "guard" || e.op === "add" || e.op === "set" ? [e.id] : [],
     ),
   );
+  const sailed =
+    map.naval === true
+      ? startTownsOf(map).map((t) =>
+          travelCosts(map, t.x, t.y, { gatesOpen: true, sail: true }),
+        )
+      : [];
+  const authoredBalance = (o: MapObject): boolean =>
+    own(o) ||
+    starts.some((d) => (d[o.y * map.width + o.x] ?? Infinity) <= early);
   fortifyObjects(map.objects, {
     seed: def.seed,
-    exempt: (o) =>
-      own(o) ||
-      starts.some((d) => (d[o.y * map.width + o.x] ?? Infinity) <= early),
+    exempt: authoredBalance,
+    // Bead bzc.202: nor for their artifacts' tiers, by land or (on a naval
+    // map, as its fairness is measured) by sea; no Legendary artifact lies
+    // there (the edits swap them, tests/core/map/artifact-tiers.test.ts).
+    keepsTier: (o) =>
+      authoredBalance(o) ||
+      sailed.some((d) => (d[o.y * map.width + o.x] ?? Infinity) <= early),
     terrain: (o) => cellAt(map, o.x, o.y)?.terrain ?? "grass",
     atSea: (o) => cellAt(map, o.x, o.y)?.terrain === "water",
     authored: (o) => drawn.has(o.id),
+    naval: map.naval === true,
     ground: {
       width: map.width,
       height: map.height,

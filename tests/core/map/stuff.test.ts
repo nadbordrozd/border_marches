@@ -7,6 +7,7 @@
  */
 import { describe, expect, it } from "vitest";
 import { HEAVY_TIMEOUT } from "../../timeouts.ts";
+import { tierClassOf } from "../../../src/core/map/artifact-tiers.ts";
 import { getCreature } from "../../../src/data/creatures.ts";
 import { guardStrength } from "../../../src/data/guardPool.ts";
 import {
@@ -112,11 +113,17 @@ describe("guard classes (bzc.181)", { timeout: HEAVY_TIMEOUT }, () => {
   it("keeps the starts' own guards and the ways' guards modest", () => {
     for (const [size, seed] of CASES) {
       const { map, info } = gen(size, seed);
+      const byId = new Map(map.objects.map((o) => [o.id, o]));
       for (const o of map.objects) {
         if (o.kind !== "monster" || o.data["pass"] === true) continue;
+        // A dead-end cluster of the furnishing, more than two days out in a
+        // start's zone, rises for a Wonder it holds (bead bzc.202).
+        const far =
+          !info.homeGuards.includes(o.id) &&
+          tierClassOf(map, o, byId) !== undefined;
         if (o.data["choke"] === true)
           expect(Number(o.data["fv"]), o.id).toBeLessThan(7000);
-        else if (own(map, info, o))
+        else if (own(map, info, o) && !far)
           expect(Number(o.data["fv"]), o.id).toBeLessThan(9000);
       }
     }

@@ -85,7 +85,7 @@ import { settleGround } from "./gen/settle.ts";
 import { addLava, addWaters } from "./gen/waters.ts";
 import type { WatersReport } from "./gen/waters.ts";
 import { placeObjects, placeTowns } from "./gen/objects.ts";
-import { withLootWithout } from "./gen/contents.ts";
+import { withArtifactTiers, withLootWithout } from "./gen/contents.ts";
 import { O, TERRAIN_OF, newState } from "./gen/state.ts";
 import type { Connection, GapInfo, PassInfo, ZoneInfo } from "./gen/state.ts";
 import {
@@ -238,7 +238,9 @@ export function generateMapWithInfo(
     waterModeFor(options.size ?? "M", options.water ?? "none") !== "none";
   return withNavalPools(naval, () =>
     withLootWithout(cfg.objects.lootWithout, () =>
-      generateResolved(seed, options, cfg),
+      withArtifactTiers(cfg.objects.artifactTiers, () =>
+        generateResolved(seed, options, cfg),
+      ),
     ),
   );
 }

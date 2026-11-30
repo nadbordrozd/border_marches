@@ -634,6 +634,17 @@ export interface GenConfig {
      * the Cartographer's Folly's loot and moved 64 of its objects.
      */
     lootWithout: readonly string[];
+    /**
+     * Bead bzc.202 (MAP_COMPOSITION 17): the generated loot draws by
+     * artifact tier. No Legendary artifact (a Marvel piece, the strongest
+     * Wonders) outside the deepest zones, the large banks and the vaults;
+     * the strange thing near home is a cursed Wonder, never a piece; a
+     * Mystery Bag hides an artifact of the tier it stands for; a guard that
+     * stands in a way and may not grow trades its prize's artifacts above
+     * Major for Trinkets. Off on the named maps, whose bases keep their loot
+     * (their guards still follow their artifacts' tiers after the edits).
+     */
+    artifactTiers: boolean;
   };
 
   /**
@@ -1195,6 +1206,7 @@ export const DEFAULT_GEN_CONFIG: GenConfig = {
     swampSites: true,
     outpostsWithout: [],
     lootWithout: [],
+    artifactTiers: true,
     perMap: {
       "drill-yard": { S: [1, 1], SM: [1, 1], M: [1, 2], L: [2, 3], XL: [3, 4] },
     },
@@ -1206,10 +1218,13 @@ export const DEFAULT_GEN_CONFIG: GenConfig = {
     // two to four.
     rate: { start: 0, middle: 3.4, town: 2.6, hold: 3.8 },
     piles: [2, 4],
-    artifacts: [0.45, 0.25],
+    // Bead bzc.202 raised the second artifact's chances (were 0.25, 0.3
+    // and 0.4; the first's were 0.45, 0.6 and 0.75): more clusters hold
+    // two, behind a guard of their sum.
+    artifacts: [0.5, 0.35],
     rich: {
-      middle: { piles: [3, 4], artifacts: [0.6, 0.3] },
-      hold: { piles: [3, 4], artifacts: [0.75, 0.4] },
+      middle: { piles: [3, 4], artifacts: [0.65, 0.4] },
+      hold: { piles: [3, 4], artifacts: [0.8, 0.5] },
     },
     // Bead bzc.181: a chest or campfire in place of one pile in half the
     // wild clusters (0 on the named maps, whose edits name their loot).

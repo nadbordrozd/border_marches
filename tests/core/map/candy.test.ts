@@ -260,9 +260,10 @@ describe("Candy outposts on frosting", { timeout: HEAVY_TIMEOUT }, () => {
   // shop, placed first) now take most of the frosting's room, so L6 lost
   // its one Candy outpost on frosting. A Candy outpost may still go into
   // the candy zone (its zones list it), on the frosting while a site there
-  // is free, else on the zone's grass patches (L24).
-  it("lets a generated Candy outpost into the candy zone (L 24)", () => {
-    const { map, info } = generateMapWithInfo(24, { size: "M", players: 2 });
+  // is free, else on the zone's grass patches (L24; M 35 since bead
+  // bzc.202 re-drew the random maps' loot).
+  it("lets a generated Candy outpost into the candy zone (M 35)", () => {
+    const { map, info } = generateMapWithInfo(35, { size: "M", players: 2 });
     const outposts = map.objects.filter(
       (o) =>
         o.data["type"] === "faction-outpost" && o.data["faction"] === "candy",

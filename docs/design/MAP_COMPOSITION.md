@@ -873,7 +873,8 @@ and rocks kept) between the swamp and the desert, which touched; and for
 fairness the blue gate on the desert road removed (the Horde's only way to
 the others by land was through it), the Candy Kingdom's pearls (essence half
 a day out) removed, an open sawmill by the Horde, a guarded gold mine and a
-guarded Bellhop's Cap in the Realm's meadow, two guards raised by the Realm
+guarded Wonder in the Realm's meadow (the Bellhop's Cap, since bead bzc.202
+the Leaky Bucket: section 17), two guards raised by the Realm
 and four lowered by the Horde, a chest by the Candy Kingdom and the Horde,
 and two swamp guards that drew a creature past their class stated lower.
 
@@ -891,7 +892,9 @@ A note for a later bead: about 1 seed in 40 of this chart fails the map's
 validation because a water stream runs onto a sea guard's cell
 (`gen/waters.ts` frees every guard's cell for streams, sea guards too). The
 same can happen on random sea maps, which are not validated; fixing it
-changes those maps, so it is left to its own bead.
+changes those maps, so it is left to its own bead. (Fixed in bead bzc.202,
+which changes the random maps anyway: no stream begins on a sea guard's
+cell.)
 
 ### 16.4 Calls
 
@@ -905,6 +908,139 @@ changes those maps, so it is left to its own bead.
 | Water: Inland Sea's rules for the drawn sea                              | Harbour access by the starts, ferries, whirlpools, currents and the Kraken's Deep as on a random sea map                                                                                                                                                |
 | Built Shipyards at the starts                                            | As on the Saltglass Isles: the sea is half the map                                                                                                                                                                                                      |
 | Outposts and loot of the four older factions, as on the other named maps | One rule for every named map (bead bzc.135); the Deepforge is here as a neutral town                                                                                                                                                                    |
+
+## 17. Bead bzc.202: artifacts by tier, guarded clusters
+
+The user: "You should have a tier ranking of artifacts and should have the
+most powerful ones guarded by the strongest guardian. there should be
+clusters of resources and artifacts, sometimes more than one artifact,
+guarded by a strong guardian."
+
+### 17.1 The rule
+
+Every artifact has a tier, Minor, Major, Grand or Legendary, by its power
+([CONTENT_ARTIFACTS.md](CONTENT_ARTIFACTS.md) section 9). Where it may lie
+(`TIER_GUARD_CLASS` and `LEGENDARY_MIN_DAYS` in `src/data/guardClasses.ts`):
+
+| Tier      | Guard it lies under                              | Strength (ring 2)        | Where                                             |
+| --------- | ------------------------------------------------ | ------------------------ | ------------------------------------------------- |
+| Minor     | None needed (the only tier found loose and free) | -                        | Anywhere                                          |
+| Major     | Any guard (its value already asks for one)       | by value (8.3, 11.1)     | Anywhere                                          |
+| Grand     | The valuable class or stronger                   | 4.5 recruit weeks, 15.6k | Outside the start areas but for the strange thing |
+| Legendary | The legendary class, the strongest               | 10.5 recruit weeks, 36k  | Two days or more from every start                 |
+
+A guard follows **the whole prize** it holds: it rises to the class of the
+value of everything behind it (section 11.1) or to the class its strongest
+artifact asks for, whichever is higher (`gen/fortify.ts`, every prize
+guard; `src/core/map/artifact-tiers.ts` reads what each object holds: a
+Loose Artifact, a Mystery Bag's hidden one, a chest's, a Fallen
+Adventurer's, a sealed box's prize). So a cluster with a Legendary artifact
+has a legendary guard, and one with two Wonders a great one by value. A
+bank's or site's hoard stays behind its own guard by the bank classes, a
+buried cache is dug, not seen, and quest rewards and shops are not on the
+ground; none of these count.
+
+**Placement** (random maps, config `objects.artifactTiers`):
+
+- Draws: no Legendary artifact outside the deepest zones (tier 3 and the
+  Hold), the large banks, the Keepers' Vault, the Pyramid and the Kraken's
+  Deep; elsewhere a Wonder draw is a Grand one (`pickArtifact`'s `most`).
+- Near home: the start areas keep their guards' balance (section 11.1:
+  start zones, the start kit, the starts' own clusters and first straits
+  rise for neither value nor tier), so what lies there is Major at most,
+  but for the strange thing near home (concept section 3): a cursed Wonder,
+  never a Marvel piece, the same for every start under its start-area
+  guard. A cursed Wonder is a gamble (stuck until lifted), and a guard of
+  15,000 a day from home would break the start balance the guard-curve
+  check holds. A Legendary artifact a deep zone put within two days of a
+  start (as if roads ran everywhere) trades for a Grand Wonder before the
+  guards are sized.
+- A Mystery Bag hides an artifact of the tier of the one it stands for, so
+  its guard fits.
+- A guard that stands in a way may grow no further than rich (section
+  11.1); its artifacts above Major trade for Major Trinkets instead, and
+  the guard shrinks with its prize, so it never walls a land off and never
+  holds more than it can guard.
+- A dead-end cluster of the furnishing (section 11.2) that ends up holding
+  fewer than two things takes back what it laid: an artifact was left loose
+  and unguarded there before.
+
+A dead-end cluster of the furnishing lies more than two days from every
+start; one in a start's (large) zone rises for its Wonder like any other.
+
+### 17.2 Guarded clusters
+
+Treasure clusters (section 6) and dead-end clusters (section 11.2) were
+already a guard at the only way into a nook with piles, sometimes a chest or
+campfire and artifacts. Two artifacts in one were rarer than the user's
+"sometimes": the second artifact's chance rose from 0.25 / 0.3 / 0.4 to 0.35
+/ 0.4 / 0.5 (town zones / middle zones / the Hold; the first's from 0.45 /
+0.6 / 0.75 to 0.5 / 0.65 / 0.8). With the tiers, a cluster's guard shows
+what it holds: a Wonder brings a 4.5-week guard, a Legendary thing a
+10.5-week one. The number of clusters, the guard balance near the starts
+and the bottleneck guards are unchanged.
+
+Guarded clusters (one guard over two or more pickups) per map, before and
+after, default players, means (S seeds 1-12, SM 1-6, M 1-8, the water modes
+M 1-5, L 1-3); "tier faults" counts artifacts of Major or higher with no
+guard, or Grand and Legendary ones under a guard weaker than their class
+(within its slack), and Legendary ones within two days of a start:
+
+| Map       | Clusters    | With an artifact | With two or more | Legendary on the map | Tier faults |
+| --------- | ----------- | ---------------- | ---------------- | -------------------- | ----------- |
+| S         | 7.1 / 7.1   | 3.8 / 3.9        | 1.7 / 1.7        | 2.4 / 1.0            | 1.3 / 0     |
+| SM        | 12.7 / 12.3 | 6.2 / 7.2        | 2.2 / 3.0        | 3.3 / 0.8            | 2.8 / 0     |
+| M         | 26.1 / 25.8 | 14.1 / 14.9      | 4.6 / 6.1        | 3.9 / 2.1            | 5.1 / 0     |
+| M Coast   | 22.6 / 22.6 | 11.4 / 12.8      | 2.8 / 5.0        | 4.4 / 1.4            | 5.2 / 0     |
+| M Inland  | 12.4 / 12.2 | 6.0 / 6.4        | 1.6 / 2.0        | 2.2 / 0              | 3.2 / 0     |
+| M Islands | 8.0 / 8.0   | 2.6 / 2.4        | 0.2 / 0.6        | 1.6 / 0              | 3.2 / 0     |
+| L         | 69.7 / 69.7 | 42.0 / 45.0      | 16.3 / 22.3      | 9.3 / 4.3            | 18.7 / 0    |
+
+M counts its four starts' own clusters (piles only). Legendary artifacts
+are fewer (Wonder draws in the second ring are Grand now); the nearest lies
+2.1 days or more from a start on every map measured (4 days on L). The sea
+(Inland Sea, Islands) holds its own loot, which bead bzc.203 adds to.
+
+**Fights.** The start areas are as before, so the guard-curve check
+(`tests/core/ai/guard-curve.test.ts`: a week-1 army judges most guards
+within a day winnable and the strongest not) holds. Farther out a lone
+Wonder's guard is now 4.5 recruit weeks (3 or 4.5 before, by its value) and
+a Legendary artifact's 10.5 (4.5 to 9.5): the battle table of section 11.1
+reads them (16 Tin Titans of 14,400 fall to three weeks of tiers 1-3; 20
+Beanstalk Giants of 34,100 to a developed army in weeks 4-5).
+
+### 17.3 Named maps
+
+Their bases are generated as authored (`artifactTiers` off, the older
+cluster chances kept; every base fingerprint unchanged). After the edits
+every guard rises to its artifacts' tiers like a random map's, a hand-drawn
+one too, past its usual 2.5-times limit. A start's first two days (by land,
+and on a naval map by sea too, as its fairness is measured) keep the
+balance as authored: guards there rise for neither value nor tier, a Grand
+artifact there keeps the guard it was given, and no Legendary artifact lies
+there. Edits swapped the ten that did, each with a
+note:
+
+| Map                  | Was (days from a start)                                               | Now                                           |
+| -------------------- | --------------------------------------------------------------------- | --------------------------------------------- |
+| Keepers' Toll        | The Bellhop's Cap, Whetstone Pendant, Winter's Pocket Watch (1.0-1.2) | Leaky Bucket, Pressed Olive Branch, Tinderbox |
+| Keepers' Toll        | The Upper Bulb, each start's strange thing (1.5, 0.9)                 | IOU Pad                                       |
+| Hourglass Marches    | The Bellhop's Cap (1.0), Whetstone Pendant (1.5)                      | Leaky Bucket, Pressed Olive Branch            |
+| Cartographer's Folly | The Torn Corner, each start's strange thing (1.1, 0.6)                | IOU Pad                                       |
+| Tenfold Shore        | The Bellhop's Cap in the Realm's meadow (1.6)                         | Leaky Bucket                                  |
+
+Each is a Grand artifact of the same slot (a cursed one for a strange
+thing), as a random map draws. The Marvel pieces behind the maps' strong
+guards (the Pinch of Sand, the Odd Cufflink) were already far out; their
+fixed guards now rise to the legendary class. Fairness stays inside the
+named-map test's bounds.
+
+### 17.4 Checks
+
+`tests/data/artifact-tiers.test.ts` (every artifact has a tier, ranked by
+power) and `tests/core/map/artifact-tiers.test.ts` (S, M, L and the three
+water modes, and every named map: each tier under its guard, Legendary two
+days out, clusters with one and two artifacts).
 
 [rmg]: https://vcmi.eu/developers/RMG_Description/
 [tpl]: https://vcmi.eu/modders/Random_Map_Template

@@ -13,9 +13,11 @@ import {
   ARTIFACT_LIST,
   HELD_ARTIFACTS,
   GRADE_VALUES,
+  artifactTier,
   isCursed,
   isNavalArtifact,
   type ArtifactDef,
+  type ArtifactTier,
 } from "../../../data/artifacts.ts";
 import { CREATURES } from "../../../data/creatures.ts";
 import {
@@ -101,6 +103,38 @@ export function leftOutOfLoot(id: string): boolean {
 
 export { navalPoolsOn, withNavalPools } from "./naval-pools.ts";
 
+/**
+ * Whether the map being generated draws its loot by artifact tier (config
+ * `objects.artifactTiers`, bead bzc.202): set by {@link withArtifactTiers}
+ * for one generation, off otherwise (the draws of before).
+ */
+let tierDraws = false;
+
+/** Runs `fn` (one map's generation) with the tier draws on or off. */
+export function withArtifactTiers<T>(on: boolean, fn: () => T): T {
+  const before = tierDraws;
+  tierDraws = on;
+  try {
+    return fn();
+  } finally {
+    tierDraws = before;
+  }
+}
+
+/** Whether the map being generated draws its loot by artifact tier. */
+export function artifactTiersOn(): boolean {
+  return tierDraws;
+}
+
+/**
+ * The strongest tier a draw may give (bead bzc.202): Grand unless the
+ * place is one for Legendary things (`top`: the deepest zones, the large
+ * banks, the vaults); anything with the tier draws off.
+ */
+export function mostTier(top: boolean): ArtifactTier {
+  return !tierDraws || top ? 4 : 3;
+}
+
 /** Artifacts of a grade ("piece": Marvel pieces; "consumable"). */
 function artifactsOf(
   grade: "trinket" | "wonder" | "piece" | "consumable" | "cursed",
@@ -122,11 +156,19 @@ function artifactsOf(
   });
 }
 
+/**
+ * An artifact of `grade`; with the tier draws on (bead bzc.202), of tier
+ * `most` or lower when the grade has one (a Legendary draw only where
+ * {@link mostTier} allows it).
+ */
 export function pickArtifact(
   rng: Rng,
   grade: "trinket" | "wonder" | "piece" | "consumable" | "cursed",
+  most: ArtifactTier = mostTier(false),
 ): string | undefined {
-  const list = artifactsOf(grade);
+  const all = artifactsOf(grade);
+  const fit = all.filter((a) => artifactTier(a.id) <= most);
+  const list = fit.length > 0 ? fit : all;
   if (list.length > 0) return rng.pick(list).id;
   // Fall back to anything wearable (the catalogue may still be small).
   const any = artifactsOf("trinket");
@@ -141,12 +183,15 @@ export function pickArtifact(
 export function pickSeaArtifact(
   rng: Rng,
   grade: "trinket" | "wonder" | "piece",
+  most: ArtifactTier = mostTier(false),
 ): string | undefined {
   if (navalPoolsOn() && grade !== "piece" && rng.chance(0.5)) {
-    const sea = artifactsOf(grade).filter((a) => isNavalArtifact(a.id));
+    const sea = artifactsOf(grade).filter(
+      (a) => isNavalArtifact(a.id) && artifactTier(a.id) <= most,
+    );
     if (sea.length > 0) return rng.pick(sea).id;
   }
-  return pickArtifact(rng, grade);
+  return pickArtifact(rng, grade, most);
 }
 
 function artifactValue(id: string | undefined, fallback: number): number {
@@ -257,12 +302,15 @@ function bankPrize(
   size: BankSize,
   tier: number,
 ): Prize {
+  // A large bank's hoard may hold a Legendary artifact (bead bzc.202):
+  // its guard is of the bank classes' strong or great.
+  const top = mostTier(size === "large");
   const wonder = (): string[] => {
-    const w = pickArtifact(rng, "wonder");
+    const w = pickArtifact(rng, "wonder", top);
     return w === undefined ? [] : [w];
   };
   const trinket = (): string[] => {
-    const t = pickArtifact(rng, "trinket");
+    const t = pickArtifact(rng, "trinket", top);
     return t === undefined ? [] : [t];
   };
   const scroll = (t: number): string[] => {
@@ -322,7 +370,7 @@ function bankPrize(
       ][s] as Prize;
     }
     case "landfall-wreck": {
-      const piece = pickArtifact(rng, "piece");
+      const piece = pickArtifact(rng, "piece", top);
       return [
         { joiners: joiners(rng, tier, 1200), gold: 700 },
         { joiners: joiners(rng, tier, 3000), gold: 2000 },
@@ -507,8 +555,8 @@ export function rollContents(
     case "keepers-vault": {
       const choices: Prize[] = [];
       for (let i = 0; i < 3; i++) {
-        const piece = pickArtifact(rng, "piece");
-        const wonder = pickArtifact(rng, "wonder");
+        const piece = pickArtifact(rng, "piece", mostTier(true));
+        const wonder = pickArtifact(rng, "wonder", mostTier(true));
         choices.push({
           artifacts: [piece, wonder].filter(
             (a): a is string => a !== undefined,
@@ -550,7 +598,8 @@ export function rollContents(
             : tier === 2
               ? rng.pick(["trinket", "wonder", "wonder"] as const)
               : rng.pick(["wonder", "piece"] as const);
-      const a = pickArtifact(rng, grade);
+      // Legendary things lie only in the deepest zones (bead bzc.202).
+      const a = pickArtifact(rng, grade, mostTier(tier >= 3));
       const fallback = grade === "consumable" ? 500 : GRADE_VALUES.trinket;
       return { artifact: a, value: artifactValue(a, fallback) };
     }
@@ -667,8 +716,10 @@ function candyContents(type: ObjectTypeId, rng: Rng, tier: number): Data {
   const size: BankSize =
     tier >= 3 || (tier === 2 && rng.chance(0.5)) ? "large" : "medium";
   const value = BANK_VALUE[size];
-  const wonder = pickArtifact(rng, "wonder");
-  const trinket = size === "large" ? pickArtifact(rng, "trinket") : undefined;
+  const top = mostTier(size === "large");
+  const wonder = pickArtifact(rng, "wonder", top);
+  const trinket =
+    size === "large" ? pickArtifact(rng, "trinket", top) : undefined;
   const artifacts = [wonder, trinket].filter(
     (a): a is string => a !== undefined,
   );
@@ -723,7 +774,7 @@ function desertContents(type: ObjectTypeId, rng: Rng, tier: number): Data {
     case "pyramid": {
       // A large bank's worth (about 15000): a Wonder, a tier 4 or 5 spell (a page if the
       // hero can learn it, else a scroll) and gold, behind the dead.
-      const wonder = pickArtifact(rng, "wonder");
+      const wonder = pickArtifact(rng, "wonder", mostTier(true));
       const spell = pickSpell(rng, rng.chance(0.5) ? 4 : 5);
       return {
         value: PYRAMID_VALUE,
@@ -789,7 +840,9 @@ function desertContents(type: ObjectTypeId, rng: Rng, tier: number): Data {
 export function strangeThing(rng: Rng): { type: ObjectTypeId; data: Data } {
   const kind = rng.pick(["piece", "cursed", "hut", "tollhouse"] as const);
   if (kind === "piece" || kind === "cursed") {
-    const a = pickArtifact(rng, kind);
+    // No Legendary thing near home (bead bzc.202): a cursed Wonder for the
+    // piece.
+    const a = pickArtifact(rng, tierDraws ? "cursed" : kind);
     if (a !== undefined) {
       return {
         type: "loose-artifact",

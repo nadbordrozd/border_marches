@@ -1096,6 +1096,240 @@ export const HELD_ARTIFACTS: ReadonlySet<string> = new Set<string>();
 
 ROWS.push(KEYSTONE);
 
+// ------------------------------------------------ Tiers (bead bzc.202)
+
+/**
+ * The artifact tiers (CONTENT_ARTIFACTS 9, bead bzc.202), weakest first.
+ * The user: "You should have a tier ranking of artifacts and should have
+ * the most powerful ones guarded by the strongest guardian." A tier sets
+ * where an artifact may lie and how strong its guard must be
+ * (src/data/guardClasses.ts TIER_GUARD_CLASS).
+ */
+export type ArtifactTier = 1 | 2 | 3 | 4;
+
+export const ARTIFACT_TIERS: readonly ArtifactTier[] = [1, 2, 3, 4];
+
+export const TIER_NAMES: Readonly<Record<ArtifactTier, string>> = {
+  1: "Minor",
+  2: "Major",
+  3: "Grand",
+  4: "Legendary",
+};
+
+/**
+ * Power points of the stat modifiers (form 1), per unit of the effect: one
+ * point is +1 Attack. A Trinket's value is its points times 1000
+ * (tests/data/artifact-tiers.test.ts checks it), so the catalogue's
+ * values are its stat totals.
+ */
+export const STAT_POINTS: Readonly<
+  Partial<Record<HeroEffect["kind"], number>>
+> = {
+  stat: 1,
+  luck: 2,
+  morale: 2,
+  "school-power": 1,
+  "mana-cost-percent": 0.2,
+  "max-mana-percent": 2 / 15,
+  "mana-regen": 0.75,
+  income: 0.016,
+  "movement-percent": 0.25,
+  "movement-flat": 0.01,
+  "terrain-cost": 1.5,
+  sight: 1.5,
+  "xp-percent": 0.15,
+  "sea-movement-percent": 2 / 15,
+  "sea-sight": 1,
+};
+
+/** One form-1 effect's power points, or undefined for any other form. */
+function effectPoints(e: HeroEffect): number | undefined {
+  const per = STAT_POINTS[e.kind];
+  if (per === undefined) return undefined;
+  switch (e.kind) {
+    case "stat":
+    case "luck":
+    case "morale":
+    case "school-power":
+    case "mana-regen":
+    case "movement-flat":
+    case "sight":
+    case "sea-sight":
+      return per * e.amount;
+    case "mana-cost-percent":
+      return per * -e.percent;
+    case "max-mana-percent":
+    case "movement-percent":
+    case "xp-percent":
+    case "sea-movement-percent":
+      return per * e.percent;
+    case "income":
+      return per * (e.resources.gold ?? 0);
+    case "terrain-cost":
+      return per;
+    default:
+      return undefined;
+  }
+}
+
+/**
+ * The stat total of a worn artifact (power points of its form-1 effects),
+ * or undefined when it also has a battle rule, reaction, rule switch or
+ * item act (forms 2-5), which no formula rates.
+ */
+export function statPoints(def: ArtifactDef): number | undefined {
+  if (def.kind !== "worn") return undefined;
+  if ((def.itemActs?.length ?? 0) > 0) return undefined;
+  let total = 0;
+  for (const e of def.effects) {
+    const p = effectPoints(e);
+    if (p === undefined) return undefined;
+    total += p;
+  }
+  return Math.round(total * 100) / 100;
+}
+
+/**
+ * An artifact's power in points (one point: +1 Attack): a stat-only
+ * artifact's stat total; any other artifact at the rating the catalogue
+ * gives it, its value in thousands (CONTENT_ARTIFACTS 1: values are set by
+ * power, "a +1 and a +3 item should not draw the same guard"), its battle
+ * rule's worth and any drawback included. A consumable counts its one use.
+ */
+export function artifactPower(def: ArtifactDef): number {
+  return statPoints(def) ?? def.value / 1000;
+}
+
+/**
+ * The ranking (bead bzc.202), by power: every artifact of a tier is
+ * stronger than every artifact of the tiers below (the test checks it).
+ * Minor: one small bonus and the consumables (power 1.5 or less). Major:
+ * the other Trinkets (2-3). Grand: the Wonders and cursed Wonders (4-5).
+ * Legendary: the strongest Wonders, the Marvel pieces and Marvels (6 and
+ * up), and the Keystone.
+ */
+const TIER_OF: Readonly<Record<string, ArtifactTier>> = (() => {
+  const lists: Record<ArtifactTier, readonly string[]> = {
+    1: [
+      "tin-sabre",
+      "pot-lid",
+      "galoshes",
+      "spyglass",
+      "thermos-of-strong-tea",
+      "scholars-bookmark",
+      "bottled-cheer",
+      "jar-of-fair-chances",
+      "blue-tonic",
+      "road-cordial",
+      "fire-eaters-draught",
+      "witch-hazel",
+      "late-harvest-cordial",
+      "elixir-of-hindsight",
+      "dog-eared-map",
+      "letter-of-safe-conduct",
+      "signal-lantern",
+      "collapsible-shovel",
+    ],
+    2: [
+      "parade-sword",
+      "ringmasters-whip",
+      "tollgate-door",
+      "manhole-cover",
+      "reading-glasses",
+      "thinking-cap",
+      "second-best-breastplate",
+      "star-chart-robe",
+      "sprig-pendant",
+      "sealing-wax-locket",
+      "fob-chain",
+      "mourning-brooch",
+      "lightning-glass-bead",
+      "four-leaf-buttonhole",
+      "regimental-sash",
+      "clerks-cape",
+      "oilskin-of-deep-pockets",
+      "knuckle-dusters",
+      "signet-of-the-minor-office",
+      "moneylenders-ring",
+      "seven-furlong-boots",
+      "sensible-shoes",
+      "lucky-penny",
+      "brass-bugle",
+      "captains-tricorne",
+      "brass-sextant",
+      "mermaids-comb",
+    ],
+    3: [
+      "sextons-spade",
+      "tinderbox",
+      "watering-can",
+      "gardeners-apron",
+      "thornmail-vest",
+      "hedge-clipper-shears",
+      "cider-flask",
+      "notarys-seal",
+      "umbrella-of-state",
+      "lightning-rod",
+      "pressed-olive-branch",
+      "drum-majors-baton",
+      "metronome-spurs",
+      "bailiffs-greatcoat",
+      "felt-slippers-of-the-night-shift",
+      "bloodstone-ring",
+      "leaky-bucket",
+      "flypaper-ribbon",
+      "pocket-boiler",
+      "the-albatross",
+      "coat-of-embers",
+      "iou-pad",
+      "sleeping-cap-of-the-night-watch",
+      "ball-and-chain",
+      "the-thirteenth-chime",
+      "ship-in-a-bottle",
+      "ships-anchor",
+      "conch-of-the-deep",
+      "corsairs-cutlass",
+      "the-drowned-mans-locket",
+    ],
+    4: [
+      "winters-pocket-watch",
+      "the-bellhops-cap",
+      "whetstone-pendant",
+      "the-second-left-glove",
+      "the-gloves-thumb",
+      "the-gloves-lining",
+      "the-odd-cufflink",
+      "the-hourglass-with-no-bottom",
+      "the-upper-bulb",
+      "the-lower-bulb",
+      "a-pinch-of-sand",
+      "treaty-ink",
+      "the-quill",
+      "the-blotter",
+      "the-unsigned-treaty",
+      "the-unspent-page",
+      "the-torn-corner",
+      "bookbinders-thread",
+      "the-missing-page",
+      "keystone",
+    ],
+  };
+  const out: Record<string, ArtifactTier> = {};
+  for (const t of ARTIFACT_TIERS) for (const id of lists[t]) out[id] = t;
+  return out;
+})();
+
+/** Every artifact's tier, by id (the ranking as a table). */
+export const ARTIFACT_TIER: Readonly<Record<string, ArtifactTier>> = TIER_OF;
+
+/**
+ * The tier of an artifact id (Minor for an unknown id, which no map
+ * holds).
+ */
+export function artifactTier(id: string): ArtifactTier {
+  return Object.hasOwn(TIER_OF, id) ? (TIER_OF[id] as ArtifactTier) : 1;
+}
+
 export const ARTIFACTS: Readonly<Record<string, ArtifactDef>> =
   Object.fromEntries(ROWS.map((a) => [a.id, a]));
 

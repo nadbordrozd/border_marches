@@ -39,11 +39,16 @@ import {
   minDaysForValue,
 } from "../../../data/mapObjects.ts";
 import { GATE_COLOURS, WAYSTONE_COLOURS } from "../../../data/objectTypes.ts";
+import { LEGENDARY_MIN_DAYS } from "../../../data/guardClasses.ts";
 import type { ObjectTypeId } from "../../../data/objectTypes.ts";
 import { isPickup } from "../../game/site-state.ts";
 import { isBuilding, leavesWayRound } from "../passages.ts";
 import { MYSTERY_TYPE, mysteryItem } from "../mystery.ts";
-import { findArtifact, isCursed } from "../../../data/artifacts.ts";
+import {
+  artifactTier,
+  findArtifact,
+  isCursed,
+} from "../../../data/artifacts.ts";
 import { candySites } from "./candy.ts";
 import { preferNativeGround } from "./native-ground.ts";
 import { desertSites } from "./desert.ts";
@@ -52,9 +57,9 @@ import { swampContents, swampSites } from "./swamp.ts";
 import { carveHoards, hoardRate } from "./hoards.ts";
 import { fortifyObjects, strengthenGarrisons } from "./fortify.ts";
 import { assignQuests } from "./quests.ts";
-import { rollContents, strangeThing } from "./contents.ts";
+import { pickArtifact, rollContents, strangeThing } from "./contents.ts";
 import type { MapObjectRow } from "../../../data/mapObjects.ts";
-import { deriveSeed } from "../../rng.ts";
+import { createRng, deriveSeed } from "../../rng.ts";
 import type { Rng } from "../../rng.ts";
 import type { GameMap, MapObject } from "../types.ts";
 import type { GenConfig, MapSize, PlayerCount } from "./config.ts";
@@ -1908,6 +1913,30 @@ export function placeObjects(st: GenState): PlacementReport {
     return keep;
   });
 
+  // Bead bzc.202: no Legendary artifact within LEGENDARY_MIN_DAYS of a
+  // start (as if roads ran everywhere, so never nearer later): one there
+  // trades for a Grand Wonder, and what guards it follows its value.
+  if (oc.artifactTiers) {
+    const far = LEGENDARY_MIN_DAYS * day;
+    for (const o of st.objects) {
+      const was = o.data["artifact"];
+      if (o.kind === "monster" || typeof was !== "string") continue;
+      if (artifactTier(was) < 4) continue;
+      const e = g.idx(o.x, o.y);
+      if (roadLow.every((c) => (c[e] ?? Infinity) >= far)) continue;
+      const rng = createRng(deriveSeed(st.seed, `near-home:${o.id}`));
+      const now = pickArtifact(rng, isCursed(was) ? "cursed" : "wonder", 3);
+      if (now === undefined) continue;
+      const before = Number(o.data["value"] ?? 0);
+      const after = findArtifact(now)?.value ?? before;
+      o.data = { ...o.data, artifact: now, value: after };
+      for (const q of guardReqs)
+        if (q.guards.includes(o.id)) q.value += after - before;
+      for (const p of pockets)
+        if (p.ids.includes(o.id)) p.value += after - before;
+    }
+  }
+
   // A pickup is gone once taken: guards close passes and rings are
   // measured without it.
   for (const i of besideCells) st.objBlocked[i] = 0;
@@ -2087,11 +2116,16 @@ export function placeObjects(st: GenState): PlacementReport {
   // classes (before the quests, which name guards by their strength).
   if (cfg.guards.fortify) {
     const home = new Set(report.homeGuards);
+    const startArea = (o: MapObject): boolean =>
+      home.has(o.id) ||
+      st.zones[st.zone[g.idx(o.x, o.y)] ?? 0]?.role === "start";
     fortifyObjects(st.objects, {
       seed: st.seed,
-      exempt: (o) =>
-        home.has(o.id) ||
-        st.zones[st.zone[g.idx(o.x, o.y)] ?? 0]?.role === "start",
+      exempt: startArea,
+      // The start areas keep their balance for the tiers too (bead
+      // bzc.202): what lies there is Major at most but the strange thing,
+      // a cursed Wonder.
+      keepsTier: startArea,
       terrain: (o) => TERRAIN_OF[st.terrain[g.idx(o.x, o.y)] ?? 0] ?? "grass",
       atSea: () => false,
       ground: {
@@ -2100,6 +2134,9 @@ export function placeObjects(st: GenState): PlacementReport {
         open: (i) => isWalkable(st, i),
         from: homeCell(st),
       },
+      ...(cfg.objects.artifactTiers
+        ? { demote: (o: MapObject) => demoteHeld(st, o) }
+        : {}),
     });
     strengthenGarrisons(st.objects);
   }
@@ -2125,6 +2162,47 @@ export function placeObjects(st: GenState): PlacementReport {
   });
 
   return report;
+}
+
+/**
+ * Bead bzc.202: a guard that stands in a way may not grow past WAY_CAP, so
+ * the artifacts it holds above Major (a Wonder, a piece) become Trinkets of
+ * Major tier, drawn from a stream of each object's own; the guard's value
+ * and size follow. True when anything changed.
+ */
+function demoteHeld(st: GenState, guard: MapObject): boolean {
+  const held = (guard.data["guards"] as string[] | undefined) ?? [];
+  const had = Number(guard.data["value"] ?? 0);
+  let changed = false;
+  for (const id of held) {
+    const o = st.objects.find((x) => x.id === id);
+    const was = o?.data["artifact"];
+    if (o === undefined || typeof was !== "string") continue;
+    if (artifactTier(was) <= 2) continue;
+    const rng = createRng(deriveSeed(st.seed, `demote:${o.id}`));
+    const now = pickArtifact(rng, "trinket", 2);
+    if (now === undefined) continue;
+    const before = Number(o.data["value"] ?? 0);
+    const after = findArtifact(now)?.value ?? before;
+    o.data = { ...o.data, artifact: now, value: after };
+    guard.data = {
+      ...guard.data,
+      value: Number(guard.data["value"] ?? 0) - before + after,
+    };
+    changed = true;
+  }
+  // The guard was sized by what it held: it shrinks with it.
+  const now = Number(guard.data["value"] ?? 0);
+  if (changed && had > 0 && now < had) {
+    const count = Math.max(
+      1,
+      Math.round((Number(guard.data["count"]) * now) / had),
+    );
+    const each =
+      Number(guard.data["fv"]) / Math.max(1, Number(guard.data["count"]));
+    guard.data = { ...guard.data, count, fv: Math.round(count * each) };
+  }
+  return changed;
 }
 
 /**
@@ -2161,6 +2239,9 @@ function bagArtifacts(
     // Its value stays (its guard was sized by it).
     return mysteryItem(st, id, o.x, o.y, {
       grade: art.grade,
+      // The bag hides an artifact of the tier it stands for, so its guard
+      // (sized by that tier) still fits (bead bzc.202).
+      ...(st.cfg.objects.artifactTiers ? { tier: artifactTier(art.id) } : {}),
       data: { value: o.data["value"] },
     });
   });

@@ -30,7 +30,7 @@ import {
 import { HUT_STRAYS, STRAY_CREATURES } from "../../../data/strays.ts";
 import type { CreatureId } from "../../../data/types.ts";
 import type { Rng } from "../../rng.ts";
-import { bankSize, pickSeaArtifact } from "./contents.ts";
+import { bankSize, mostTier, pickSeaArtifact } from "./contents.ts";
 
 type Data = Record<string, unknown>;
 type Guard = Array<{ creature: CreatureId; count: number }>;
@@ -58,8 +58,14 @@ function crew(
  * A sea bank's artifact: on a naval map half of its Trinket and Wonder
  * draws are sea artifacts (NAVAL 7.5, bead bzc.154; pickSeaArtifact).
  */
-const artifact = (rng: Rng, grade: "trinket" | "wonder" | "piece") => {
-  const a = pickSeaArtifact(rng, grade);
+const artifact = (
+  rng: Rng,
+  grade: "trinket" | "wonder" | "piece",
+  top = false,
+) => {
+  // A Legendary artifact only in a large bank or the Kraken's Deep (bead
+  // bzc.202).
+  const a = pickSeaArtifact(rng, grade, mostTier(top));
   return a === undefined ? [] : [a];
 };
 
@@ -88,8 +94,8 @@ function shipwreck(rng: Rng, size: BankSize): Data {
         ? { artifacts: artifact(rng, "trinket"), gold: 3500, wood: 10 }
         : {
             artifacts: [
-              ...artifact(rng, "wonder"),
-              ...artifact(rng, "trinket"),
+              ...artifact(rng, "wonder", true),
+              ...artifact(rng, "trinket", true),
             ],
             gold: 6000,
             wood: 20,
@@ -125,7 +131,7 @@ function coralGrotto(rng: Rng, size: BankSize): Data {
       : size === "medium"
         ? { essence: 6, ore: 10, gold: 2000 }
         : {
-            artifacts: artifact(rng, "wonder"),
+            artifacts: artifact(rng, "wonder", true),
             essence: 12,
             ore: 20,
             gold: 1000,
@@ -188,7 +194,10 @@ export function seaContents(
           ["hammerhead", 0.32],
         ]),
         prize: {
-          artifacts: [...artifact(rng, "piece"), ...artifact(rng, "wonder")],
+          artifacts: [
+            ...artifact(rng, "piece", true),
+            ...artifact(rng, "wonder", true),
+          ],
           gold: 5000,
         },
       };
