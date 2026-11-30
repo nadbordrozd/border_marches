@@ -64,7 +64,7 @@ describe("Lost World roster (section 4)", () => {
       ["caveman", 1, 9, 4, 3, 3, 5, 0, 14, 70],
       ["spitter", 2, 14, 6, 3, 4, 4, 8, 9, 136],
       ["raptor", 3, 17, 7, 3, 5, 7, 0, 7, 138],
-      ["shaman", 4, 36, 9, 9, 10, 5, 0, 4, 360],
+      ["shaman", 4, 36, 9, 9, 9, 5, 0, 4, 342],
       ["triceratops", 5, 72, 11, 11, 14, 5, 0, 2, 667],
       ["t-rex", 6, 144, 14, 11, 30, 7, 0, 1, 1479],
     ]);
@@ -77,8 +77,9 @@ describe("Lost World roster (section 4)", () => {
       week[3]! += c.growth * (c.cost.essence ?? 0);
       week[4]! += c.growth * c.fightValue;
     }
-    // Section 4: 9035 gold and 1 essence; fight value 7423.
-    expect(week).toEqual([9035, 0, 0, 1, 7423]);
+    // Section 4: 9035 gold and 1 essence; fight value 7351 (the Shaman's
+    // Damage 9 since the balance pass, bzc.218).
+    expect(week).toEqual([9035, 0, 0, 1, 7351]);
   });
 
   it("abilities registered, remains and tags, the MVP's sprites", () => {
@@ -360,7 +361,7 @@ describe("Classes, Commands and named heroes (sections 7, 8)", () => {
         (n, s) => n + s.count * getCreature(s.creature).fightValue,
         0,
       );
-    expect([fv("chieftain"), fv("beastcaller")]).toEqual([1800, 1814]);
+    expect([fv("chieftain"), fv("beastcaller")]).toEqual([1800, 1796]);
     // bzc.214 registered the Beastcaller's art under its id.
     expect(HERO_CLASS_ART["beastcaller"]).toBe(bc.sprite);
   });

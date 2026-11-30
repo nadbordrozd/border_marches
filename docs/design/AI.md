@@ -1573,9 +1573,10 @@ it and seeing its tests fail. No simulation was run; the balance bead
   does not depend on where the stacks stand. So the Spitters spit what the
   chargers still to come would hit, a Bloom page burns Jinxed only once
   those charges have struck, and a Storm page Echoes it.
-- **Waiting to strike** (`waitsToStrike`, weight `waitFor` 0.05). A melee
+- **Waiting to strike** (`waitsToStrike`, weight `waitFor` 0.1; 0.05
+  until the balance pass, BALANCE.md 11.5). A melee
   stack Waits when one of its three best attacks, made later in the round,
-  would beat its best action now by 5% of its own value: because a
+  would beat its best action now by 10% of its own value: because a
   friendly stack still in the queue shoots a shot that takes retaliations
   away (`aiShotMakes`), or because the target will have acted and the
   stack then strikes and returns (Fern Dash). The later attack is
@@ -1590,6 +1591,9 @@ it and seeing its tests fail. No simulation was run; the balance bead
   a native's melee counts a full run. Before, it was worth a share of its
   bearer's value. So War Paint goes on the stack with the most expected
   damage, not the most valuable one, and an Accord or Storm page Echoes it.
+  With a week's growth that is often a large Caveman stack, not the
+  T-Rex; the balance pass measured forcing it onto the highest tier and
+  found no gain (BALANCE.md 11.6).
 - **Gore.** The rehearsal plays the push and the lost retaliation; the
   fast mode ranks a goring stack's attack hexes with the retaliation the
   push spares when the hex behind the target is free.

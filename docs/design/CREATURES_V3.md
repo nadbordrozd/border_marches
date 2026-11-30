@@ -1154,6 +1154,11 @@ own melee Strike, as Gang Up is. One ability a creature, one activated:
 |    6 | T-Rex       | Roar          | enemy Strikes next to it at x 75% (an aura)              |
 
 Its stats, prices and tier value are in sections 4 and 4.1 of that
-document (week of six: 9035 gold and 1 essence, fight value 7423); the
-duel-tool measurements against sections 4.5 and 5.3 are its balance bead's
-(bzc.218), which runs only with the user's go-ahead.
+document (week of six: 9035 gold and 1 essence, fight value 7351). Its
+balance bead (bzc.218, [BALANCE.md](BALANCE.md) section 11) measured it
+against sections 4.5 and 5.3: tier ladder +41, +40, +26, +23, +38 (after
+the Shaman's Damage 10 to 9; the T5 v T4 step was +11), no inversion
+plain or drilled. Attrition, good play, three obstacle seeds: easy guard
+2 / 3 / 2 % (early, mid, late), equal-value guard 31 / 23 / 17 %; auto-combat
+at most 5 points worse, after the battle AI's `waitFor` 0.05 to 0.1 (it was
+7 early).

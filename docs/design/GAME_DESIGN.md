@@ -247,9 +247,9 @@ round limit the side with more fight value left wins (RULES_V2 1.12, which
 replaces section 9.7's "no limit"; see BALANCE.md).
 
 Lost World values (the rebuild of FACTION_LOST_WORLD 4, playable since
-bead bzc.217): Caveman 70, Spitter 136, Raptor 138, Shaman 360, Triceratops
+bead bzc.217): Caveman 70, Spitter 136, Raptor 138, Shaman 342, Triceratops
 667, T-Rex 1479. The starting militia (14 Cavemen) is 980; one full week of
-growth of all six dwellings is 7423. (The MVP's were Caveman 60, Spitter
+growth of all six dwellings is 7351 (the Shaman Damage 9 since bead bzc.218). (The MVP's were Caveman 60, Spitter
 122, Raptor 173, Shaman 387, Triceratops 849, T-Rex 2504; week 8899.)
 
 ### 8.3 Guard sizing

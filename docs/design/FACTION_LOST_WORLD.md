@@ -146,15 +146,17 @@ Atk + flat bonuses".
 |    1 | Caveman     |   9 |   4 |   3 |   3 |     5 |     - |          14 | 40 gold           |   70 | `corpse` | Spear Toss       |
 |    2 | Spitter     |  14 |   6 |   3 |   4 |     4 |     8 |           9 | 115 gold          |  136 | `bones`  | Blinding Spit    |
 |    3 | Raptor      |  17 |   7 |   3 |   5 |     7 |     - |           7 | 220 gold          |  138 | `bones`  | Pounce           |
-|    4 | Shaman      |  36 |   9 |   9 |  10 |     5 |     - |           4 | 400 gold          |  360 | `corpse` | War Paint (cast) |
+|    4 | Shaman      |  36 |   9 |   9 |   9 |     5 |     - |           4 | 400 gold          |  342 | `corpse` | War Paint (cast) |
 |    5 | Triceratops |  72 |  11 |  11 |  14 |     5 |     - |           2 | 1000 gold         |  667 | `bones`  | Gore             |
 |    6 | T-Rex       | 144 |  14 |  11 |  30 |     7 |     - |           1 | 2300 gold + 1 ess | 1479 | `bones`  | Roar             |
 
 One week of all six dwellings: 9035 gold and 1 essence (9435
-gold-equivalent); fight value 7423 on paper. The fight value formula counts
+gold-equivalent); fight value 7351 on paper. The fight value formula counts
 the Spitter as a shooter (x 1.25) and sees none of Running Start, Spear
 Toss, Pounce, Gore or Roar. The ids are the MVP's; every number is new
-(the MVP's are in ECONOMY 8.6).
+(the MVP's are in ECONOMY 8.6). The Shaman's Damage was 10 (fight value
+360, week 7423) until the balance pass (bead 7, [BALANCE.md](BALANCE.md)
+section 11).
 
 **Fast and fragile.** Defense runs low across the roster (the Raptors' 3 is
 the lowest of the tier 3s, the Spitters' 3 ties the Peppermint Archers'),
@@ -200,10 +202,10 @@ four weeks plus the week's creatures).
 |    1 | Caveman     | 980 / 560 / 1750   |             - |
 |    2 | Spitter     | 1224 / 1035 / 1183 |             - |
 |    3 | Raptor      | 966 / 1540 / 627   |             - |
-|    4 | Shaman      | 1440 / 1600 / 900  |           519 |
+|    4 | Shaman      | 1368 / 1600 / 855  |           493 |
 |    5 | Triceratops | 1334 / 2000 / 667  |           389 |
 |    6 | T-Rex       | 1479 / 2700 / 548  |           276 |
-| week |             | 7423 / 9435 / 787  |               |
+| week |             | 7351 / 9435 / 779  |               |
 
 The other factions' weeks run from 7582 to 8083 fight value and 9220 to
 9605 gold-equivalent; the Lost World is the lowest on paper because its
@@ -272,6 +274,13 @@ run of 5, 6 or 7, measured the same -18, and the second blow traded for the
 return turned the T3 v T2 step to -56. So Fern Dash returns only from a
 stack that has already acted this round (section 5.1), which keeps the
 undrilled ladder and every fight value as they were.
+
+**The balance pass (bead 7, [BALANCE.md](BALANCE.md) section 11).** The
+T5 v T4 step (+11) was the thinnest of any faction and the Shamans' week
+the strongest Lost World week against its peers (+26). Shaman Damage 9
+(was 10) moves the ladder to **+41, +40, +26, +23, +38** (mean +34;
+drilled +52, +34, +26, +23, +38) and the Shamans' peers to +6, with every
+other Lost World number as it was. Week values above are after the change.
 
 ## 5. Abilities
 
@@ -433,7 +442,7 @@ section 3.2, as in the other faction documents. Weights are 0 to 10
 | Starting stats  | Attack 2, Defense 2, Power 1, Lore 1 (kept)           | Attack 1, Defense 1, Power 2, Lore 2                                            |
 | Stat pattern    | A, D, A, P, D, A, L, D, A, P (kept)                   | P, L, P, A, P, L, D, P, L, A                                                    |
 | Starting skills | Offence 1, Pathfinding 1 (kept)                       | Bloom 1, Logistics 1; page: Nettle (the Bloom tier 1 Harm, 12 + 6 P, Venomed 2) |
-| Starting army   | 16 Cavemen, 5 Spitters (FV 1800)                      | 13 Cavemen, 4 Spitters, 1 Shaman (FV 1814)                                      |
+| Starting army   | 16 Cavemen, 5 Spitters (FV 1800)                      | 13 Cavemen, 4 Spitters, 1 Shaman (FV 1796)                                      |
 | Native terrain  | Jungle                                                | Jungle                                                                          |
 | Command         | Stampede (`stampede`, kept)                           | Tame (`tame`)                                                                   |
 | Mount (art)     | a deep-blue raptor with an orange crest (the MVP art) | a cheerful little stegosaurus with a leaf saddle                                |
@@ -878,6 +887,13 @@ it can be had), the five existing factions' cells unmoved beyond the noise,
 the attacker at 45-55%. Results become a new section of BALANCE.md; changed
 numbers go back into this document.
 
+**Measured (bead 7, [BALANCE.md](BALANCE.md) section 11).** Two changes:
+Shaman Damage 9 (was 10) for the T5 v T4 step and the Shamans' peers, and
+the battle AI's `waitFor` 0.1 (was 0.05) for auto-combat against guards.
+Running Start, Spear Toss, Bolas, the Triceratops and Gore, War Paint,
+Tame's gate and the guild cap were measured and kept. The Lost World's
+report cells run 41-58% (before 40-60%), its mean 50%.
+
 ## 14. Implementation beads
 
 Numbered in build order. "After" names prerequisites that must be
@@ -959,6 +975,11 @@ the conditional strikes twice and strike and return, Roar's aura) and 1b
 | The Shaman's MVP drum orb stays mapped (bead 6)                                                                                                                               | Section 15's bead 1 call: an old battle save's MVP Shamans still shoot                                                                                                                                                                                           |
 | The guards' recruit week (`recruitWeek`, guardClasses.ts) stays the mean of the five factions it was calibrated on (bead 6)                                                   | Adding the Lost World would move every guard's strength on every map; that is the balance bead's call                                                                                                                                                            |
 | AI-against-AI matches take `--factions` (bead 6)                                                                                                                              | With six factions and at most four players, the playable factions in turn never reach the Deepforge or the Lost World                                                                                                                                            |
+| Shaman Damage 9 (was 10), fight value 342 (bead 7)                                                                                                                            | The T5 v T4 step was +11 and the Shamans' peers +26 (duel tool); after, +23 and +6. The Triceratops' Attack, Health and Defense barely moved the step (BALANCE.md 11.3)                                                                                          |
+| Battle AI `waitFor` 0.1, was 0.05 (bead 7)                                                                                                                                    | A Lost World army on auto-combat lost 7 points more than good play to an equal-value guard early (target at most 5); at 0.1, 5. Only Spitter and Fern Dash armies Wait                                                                                           |
+| Running Start, Spear Toss x 50%, Bolas, Gore's timing, Tame's gate, War Paint's size and the guild cap stay (bead 7)                                                          | Measured in BALANCE.md 11: every Lost World report cell is inside 40-60% (41-58%), so no lever was needed                                                                                                                                                        |
+| War Paint keeps the most-expected-damage target, often the Cavemen (bead 7)                                                                                                   | Forcing it onto the highest tier measured +1.5 points with heroes over 40 seeds and none without: within the noise, so not a bug                                                                                                                                 |
+| The guards' recruit week stays on the five factions (bead 7)                                                                                                                  | With the Lost World it falls 1.4% (3468 to 3418), below any guard measurement's noise, yet re-rolls every map's guards and the named maps' fingerprints                                                                                                          |
 
 **Engine asks** (no new noun or verb): **Running Start**, an Attack
 modifier that reads the distance from the stack's turn-start hex (the

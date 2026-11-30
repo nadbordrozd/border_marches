@@ -2,9 +2,11 @@
 
 Status: beads `border_marches-bzc.24` (round 1, sections 1-7),
 `border_marches-bzc.36` (round 2, section 8), `border_marches-bzc.38`
-(round 3, section 9), 2026-11-25, and `border_marches-bzc.40` (round 4,
-section 10), 2026-11-26. Section 7 lists what round 1 left, 8.6 what
-round 2 left, 9.5 what round 3 left, 10.6 what is left now. Simulations are a design
+(round 3, section 9), 2026-11-25, `border_marches-bzc.40` (round 4,
+section 10), 2026-11-26, and `border_marches-bzc.218` (round 5, the Lost
+World, section 11), 2026-11-30. Section 7 lists what round 1 left, 8.6
+what round 2 left, 9.5 what round 3 left, 10.6 what round 4 left, 11.8
+what is left now. Simulations are a design
 tool, not unit tests: nothing here runs in `npx vitest run`. Every table is
 reproduced by the runner commands next to it.
 
@@ -768,3 +770,247 @@ pairings and `--tweak` for creature numbers. About 40 variants in all.
 - **The late game with heroes: Realm 62%, Restless 39%**, and the Horde
   without heroes late at 61%.
 - The attacker wins 49-56% in every cell.
+
+## 11. Round 5: the Lost World (bzc.218)
+
+The Lost World (FACTION_LOST_WORLD.md) became the sixth playable faction
+in beads bzc.210-217 with hand-set numbers checked only by a hand model of
+the duel tool. This round measures it in the order of that document's
+section 13, with the duel tool (`tools/balance/duels.ts`) and the
+simulation report over the thirty ordered cross-faction pairings (36 with
+the mirrors). Two numbers change; both touch only Lost World armies.
+
+### 11.1 Before
+
+"Before" is main at 8b09778. Duel tool (three obstacle seeds, both side
+orders), the Lost World column:
+
+| Measure              | T2 v T1 | T3 v T2 | T4 v T3 | T5 v T4 | T6 v T5 |
+| -------------------- | ------: | ------: | ------: | ------: | ------: |
+| Tier ladder, plain   |     +41 |     +40 |     +26 |     +11 |     +38 |
+| Tier ladder, drilled |     +52 |     +34 |     +26 |     +11 |     +38 |
+
+Same tier against the other five factions (plain): T1 -5, T2 +3, T3 +5,
+**T4 +26**, T5 +15, T6 +7 (mean +8); drilled +11, -19, +5, +17, -7, +7.
+The T5 v T4 step was the thinnest of all thirty steps (every faction's
+mean +32, from +11 to +44) and the Shamans' week was one point outside
+the plan's 25 either way.
+
+Report, 20 seeds per pairing (a faction cell is 200 battles, about plus or
+minus 3.5 points):
+
+| Stage | Heroes | Realm | Restless | Horde | Candy | Deepforge | Lost World | Att win |
+| ----- | ------ | ----: | -------: | ----: | ----: | --------: | ---------: | ------: |
+| early | full   |    42 |       42 |    60 |    56 |        54 |         49 |      53 |
+| early | nobook |    44 |       38 |    49 |    64 |        53 |         53 |      53 |
+| early | none   |    44 |       35 |    51 |    66 |        45 |         60 |      52 |
+| mid   | full   |    42 |       56 |    55 |    53 |        57 |         40 |      48 |
+| mid   | nobook |    47 |       49 |    43 |    62 |        50 |         49 |      50 |
+| mid   | none   |    31 |       46 |    71 |    55 |        43 |         55 |      47 |
+| late  | full   |    53 |       45 |    44 |    55 |        58 |         47 |      51 |
+| late  | nobook |    51 |       46 |    45 |    60 |        50 |         49 |      49 |
+| late  | none   |    22 |       51 |    72 |    58 |        43 |         56 |      50 |
+
+Every Lost World cell was already inside 40-60%. The cells outside the
+band are other factions' (the Realm and the Horde without heroes in the
+middle and late game, the Candy Kingdom early): round 4's imbalances and
+the two factions added since, not this round's.
+
+### 11.2 The changes
+
+| What                                  | Was                  | Now                 | Why                                                                                                                                                           |
+| ------------------------------------- | -------------------- | ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Shaman Damage (`factionCreatures.ts`) | 10 (fight value 360) | 9 (fight value 342) | The T5 v T4 step +11 to +23 and the Shamans' peers +26 to +6; no other step moved. The faction's report cells move 4 points or less (11.4)                    |
+| Battle AI weight `waitFor` (`ai.ts`)  | 0.05                 | 0.1                 | A Lost World army on auto-combat lost 7 points more than good play to an equal-value guard early (aim: at most 5); at 0.1, 5; faction battles +1 point (11.5) |
+
+The Shaman's week is now 1368 fight value (was 1440), the Lost World's
+week 7351 (was 7423), the Beastcaller's starting army 1796 (was 1814).
+FACTION_LOST_WORLD 4, 7, 13 and 15, CREATURES_V3 15, ECONOMY 8.1, GAME_DESIGN
+8.2 and AI.md follow. `waitFor` acts only where a Spitter's shot is still
+to come or a stack has Fern Dash (`waitsToStrike`), so no other faction's
+battle changes. Three dry-map fingerprints of
+`tests/core/map/naval-gen.test.ts` (M:2, M:3, L:1) move with the Shaman's
+fight value (a guard drawn as Shamans holds more of them); the named maps
+do not.
+
+### 11.3 The levers, in the duel tool
+
+Section 13's order. Each row is one variant; the Lost World column (plain;
+drilled where it says).
+
+| Variant                                 | Ladder                  | Peers T1 to T6         | Peers mean |
+| --------------------------------------- | ----------------------- | ---------------------- | ---------: |
+| before                                  | +41 +40 +26 +11 +38     | -5 +3 +5 +26 +15 +7    |         +8 |
+| Shaman Defense 8                        | +41 +40 +17 +12 +38     | -5 +3 +5 +18 +15 +7    |         +7 |
+| Shaman Attack 8                         | +41 +40 +26 +11 +38     | -5 +3 +5 +10 +15 +7    |         +6 |
+| Shaman Health 34                        | +41 +40 +15 +12 +38     | -5 +3 +5 +17 +15 +7    |         +7 |
+| Shaman Health 32                        | +41 +40 +10 +13 +38     | -5 +3 +5 +8 +15 +7     |         +5 |
+| **Shaman Damage 9 (taken)**             | **+41 +40 +26 +23 +38** | **-5 +3 +5 +6 +15 +7** |     **+5** |
+| Triceratops Attack 10, Health 68 (plan) | +41 +40 +26 +5 +39      | -5 +3 +5 +26 +8 +7     |         +7 |
+| Triceratops Attack 12                   | +41 +40 +26 +12 +33     | -5 +3 +5 +26 +17 +7    |         +9 |
+| Triceratops Health 76                   | +41 +40 +26 +11 +38     | -5 +3 +5 +26 +23 +7    |        +10 |
+| Triceratops Defense 13                  | +41 +40 +26 +12 +38     | -5 +3 +5 +26 +26 +7    |        +10 |
+| Triceratops Damage 16                   | +41 +40 +26 +14 +28     | -5 +3 +5 +26 +21 +7    |         +9 |
+
+With Shaman Damage 9:
+
+| Variant                                   | Ladder              | Peers T1 to T6       | Peers mean |
+| ----------------------------------------- | ------------------- | -------------------- | ---------: |
+| Running Start +2 a hex, at most +8 (kept) | +41 +40 +26 +23 +38 | -5 +3 +5 +6 +15 +7   |         +5 |
+| Running Start off                         | +54 +31 +53 +40 +14 | -22 -10 -10 -8 +6 -3 |         -8 |
+| Running Start +1 a hex, at most +4        | +45 +34 +42 +26 +40 | -11 -10 +1 -2 +11 -1 |         -2 |
+| Running Start at most +6                  | +43 +34 +30 +23 +38 | -8 +3 +4 +6 +14 +6   |         +4 |
+| Spear Toss x 40%                          | +45 +40 +26 +23 +38 | T1 -10 (drilled +6)  |         +4 |
+| Spear Toss x 60%                          | +38 +40 +26 +23 +38 | T1 +5 (drilled +13)  |         +7 |
+
+- **The Triceratops** measured +15 against its peers, not the hand
+  model's +35, so it needed no lever, and the plan's own (Attack 10,
+  Health 68) thins the step to +5. Its Attack, Health and Defense barely
+  move the T5 v T4 step (+11 to +14): the step is the Shamans', so the
+  Shaman took the change. Gore after the retaliation was not tried: it
+  could only weaken the Triceratops.
+- **Running Start** is worth 13 points of the faction's mean against its
+  peers (+5 with it, -8 without). A cap of +6 changes little (+4); +1 a hex
+  costs 7 points. The report has the faction at 50%: it stays.
+- **Spear Toss x 50%** sits between x 40% (-10 at tier 1) and x 60% (+5)
+  and keeps the T2 v T1 step at +41. **Bolas** adds 16 to the Cavemen's
+  peers (+11 drilled against -5), inside the other Drills' range (the
+  Restless's tier 1 Drill adds 28). Both stay.
+
+### 11.4 After
+
+The committed state, the same runs. Battles without the Lost World are
+the same battles (nothing they read changed), so the table takes them from
+the "before" run; the ten Lost World pairings are rerun:
+
+| Stage | Heroes | Realm | Restless | Horde | Candy | Deepforge | Lost World (before) | Att win (before) |
+| ----- | ------ | ----: | -------: | ----: | ----: | --------: | ------------------: | ---------------: |
+| early | full   |    42 |       41 |    61 |    56 |        53 |             48 (49) |          54 (53) |
+| early | nobook |    45 |       37 |    50 |    64 |        53 |             52 (53) |          53 (53) |
+| early | none   |    46 |       35 |    52 |    66 |        45 |             58 (60) |          53 (52) |
+| mid   | full   |    42 |       55 |    55 |    53 |        56 |             41 (40) |          48 (48) |
+| mid   | nobook |    48 |       50 |    44 |    62 |        50 |             48 (49) |          49 (50) |
+| mid   | none   |    33 |       47 |    70 |    53 |        42 |             56 (55) |          47 (47) |
+| late  | full   |    53 |       45 |    44 |    55 |        58 |             47 (47) |          52 (51) |
+| late  | nobook |    51 |       46 |    44 |    61 |        50 |             50 (49) |          49 (49) |
+| late  | none   |    21 |       54 |    74 |    59 |        41 |             52 (56) |          50 (50) |
+
+The Lost World runs 41-58% (before 40-60%), mean 50% (51%). The other
+five factions moved 3 points at most in any cell (the Restless late
+without heroes, 51 to 54), inside the noise. The attacker wins 47-54%.
+
+The Lost World by opponent, both sides and all nine cells pooled (360
+battles each, about plus or minus 2.6): Realm 53% (before 55), Restless
+53 (54), Horde 48 (50), Candy Kingdom 37 (38), Deepforge 60 (57). Single
+pairings run from 23% (against the Candy Kingdom late without heroes) to
+83% (against the Deepforge without heroes): the Candy Kingdom's Stuck is
+the designed counter to a run (FACTION_LOST_WORLD 3), and the Deepforge's
+Speed 3 army is the one a running army catches.
+
+Tier duels (`--mode duels`, equal gold, the battle AI, 20 seeds): the
+Lost World's tier 4 went from 49% to 35% against the other factions' tier
+4s (the Realm's Friars from 35% to 47%); its other tiers are unchanged:
+T1 88%, T2 50%, T3 9%, T5 68%, T6 47%.
+
+### 11.5 Attrition against guards
+
+Duel tool guards section, the mean of three obstacle seeds (the tool
+runs one), percent of the army's fight value lost, auto / good play. The
+Lost World with each variant, and every faction now:
+
+| Stage, guard |  Before | Shaman 9 | `waitFor` 0 | `waitFor` 0.1 (now) |    0.15 |     0.2 | All factions now |
+| ------------ | ------: | -------: | ----------: | ------------------: | ------: | ------: | ---------------: |
+| early 0.5    |   6 / 3 |    5 / 2 |       5 / 2 |               5 / 2 |   5 / 2 |   5 / 2 |            5 / 3 |
+| early 1.0    | 40 / 34 |  39 / 32 |     44 / 40 |             36 / 31 | 37 / 32 | 36 / 35 |          46 / 44 |
+| mid 0.5      |   5 / 3 |    5 / 4 |       5 / 3 |               5 / 3 |   5 / 3 |   5 / 3 |            4 / 3 |
+| mid 1.0      | 28 / 25 |  26 / 23 |     31 / 27 |             26 / 23 | 26 / 23 | 28 / 25 |          23 / 22 |
+| late 0.5     |   2 / 2 |    2 / 1 |       2 / 2 |               2 / 2 |   2 / 2 |   2 / 2 |            1 / 1 |
+| late 1.0     | 16 / 15 |  17 / 17 |     22 / 19 |             17 / 17 | 16 / 15 | 16 / 16 |          19 / 18 |
+
+(The `waitFor` columns have Shaman Damage 9.) Against CREATURES_V3 4.5:
+the easy guard costs good play 2 / 3 / 2 % early, mid and late
+(worst-faction aims 6 / 4 / 2 %), the equal-value guard 31 / 23 / 17 %
+(all-faction aims 45 / 25 / 20 %). Auto-combat lost 6-7 points more than
+good play at the early equal-value guard (aim: at most 5): good play
+waits for the guard to come, the AI charged. `waitFor` 0 made every
+equal-value fight worse (the Raptors and the T-Rex stop waiting for the
+Spitters); 0.1 brings the early gap to 5 and leaves the rest; at 0.2 good
+play loses more too. No other faction's column moved with `waitFor`.
+
+### 11.6 The open questions
+
+- **The guards' recruit week** (`recruitWeek`, guardClasses.ts). With the
+  Lost World it is 3418 fight value instead of 3468 (its tiers 1-3 week is
+  3170, the others' 3268-3699): every guard 1.4% weaker. On the guards
+  table that is about one point of loss at an equal-value guard, below the
+  noise of any guard measurement, so it would not move the other
+  factions' guards. But it re-rolls every generated map's guards (the
+  named maps' fingerprints and the dry maps' pins move: measured), and
+  the Lost World's fight value on paper is the lowest per gold (779 a
+  1000 gold, the others 806-869) while it wins 50% at equal gold: every
+  faction's guards would weaken for a paper artefact. **Left out**; the
+  code comment says why.
+- **War Paint's target.** The AI puts Ripening on the stack whose best
+  Strike it adds most to: with a week's growth that is usually the
+  Cavemen (40-100 of them deal more than one T-Rex; in twelve traced
+  battles the Cavemen ten times, the Raptors twice). That is the rule
+  (FACTION_LOST_WORLD 15, bead 5), not a bug, but the rule ignores how
+  long the bearer lives, so a variant forced War Paint onto the side's
+  highest tier. Over 40 seeds with heroes (400 Lost World battles a cell)
+  it gained 1.5, 1.5 and 0.5 points (early, mid, late), and over 20 seeds
+  without heroes 0: within the noise. **Kept.**
+- **`ripening`** (0.6): 0.3 and 1.0 moved the faction by -0.3 and -0.5
+  points over six cells. **Kept.**
+- **`DENY_LATER`** (0.5, Blinding Spit's Jinxed Echoed into later rounds):
+  0 moved the faction by -0.7 points over the three cells with heroes,
+  where an Echo can happen. **Kept.**
+- **`waitFor`**: raised to 0.1 (11.5). In the report, over six cells: 0
+  gave 48.7%, 0.05 49.3%, 0.1 50.3%.
+- **Tame's gate** (60 + 60 x C). Tame is used in about half of all
+  battles (every Beastcaller: 0.45-0.50 a battle), as Stampede is by the
+  Chieftains. Without Tame the faction's cells with heroes fell 8, 3 and 0
+  points; 60 + 90 x C added 2, 2 and 0. **Kept.**
+- **War Paint's size** (10 + 2 P) was not varied: the Shaman's Damage set
+  the tier 4 week, and the `ripening` weight shows the AI's use of the
+  page is not sensitive.
+- **The guild cap** (4) is the Realm's, the Candy Kingdom's and the
+  Deepforge's. The Lost World with heroes is weaker than without (full
+  41-48%, none 52-58%), so its book needs no lower cap. **Kept.**
+
+### 11.7 How the runs were made
+
+Variants ran on scratch copies of the source: the duel tool for every
+stat and rule lever (seconds each); `--mode report --seeds 20 --matrix
+--stage <s> --hero <h>` (one process per cell) with `--pairs` for the ten
+Lost World pairings and `--pf lost-world=v2:<weight>=<n>` for the AI
+weights; a second block of seeds (1020-1039) for the War Paint question;
+the duel tool's guards section on three obstacle seeds. About 30 variants
+in all. No run had an illegal action.
+
+```text
+node tools/sim/run-ts.mjs tools/balance/duels.ts --section values,tiers,peers
+node tools/sim/run-ts.mjs tools/balance/duels.ts --rules drilled --section tiers,peers
+node tools/sim/run-ts.mjs tools/balance/duels.ts --section guards
+npm run sim:battles -- --mode report --seeds 20 --matrix --stage early --hero full
+npm run sim:battles -- --mode report --seeds 20 --matrix --pairs "lost-world v humans,humans v lost-world" --pf lost-world=v2:waitFor=0
+npm run sim:battles -- --mode tiers
+npm run sim:battles -- --mode duels --seeds 20
+```
+
+### 11.8 Remaining imbalances
+
+- **The Lost World's middle game with heroes: 41%** (40% before), the
+  band's edge; the second block of 20 seeds measured 50%, so the cell is
+  about 45%. The hero levers are the next candidates (Tame at 60 + 90 x C
+  added 2).
+- **The Raptors under the battle AI at equal gold: 9%** of tier 3 duels,
+  against +5 in the duel tool's week against week: a lone Raptor stack
+  rarely gets its run against another melee stack. The army result is
+  even, so nothing changed; a Raptor price or Health change would move the
+  whole report.
+- **The Lost World against the Deepforge without heroes: 78-83%**, and
+  against the Candy Kingdom late without heroes 23%: matchups of speed, by
+  design, but wide.
+- The other five factions keep their imbalances (the Realm 21-33% and the
+  Horde 70-74% without heroes in the middle and late game, the Candy
+  Kingdom above 60% in four cells): a round for all six.

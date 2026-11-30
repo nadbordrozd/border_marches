@@ -766,7 +766,7 @@ export const LOST_WORLD_CREATURES: readonly CreatureDef[] = [
     hp: 36,
     attack: 9,
     defense: 9,
-    damage: 10,
+    damage: 9,
     speed: 5,
     shots: 0,
     ability: null,
@@ -779,7 +779,7 @@ export const LOST_WORLD_CREATURES: readonly CreatureDef[] = [
     },
     growth: 4,
     cost: { gold: 400 },
-    fightValue: 360,
+    fightValue: 342,
     sprite: "dinosaur-shaman",
   },
   {

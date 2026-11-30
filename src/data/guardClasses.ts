@@ -165,8 +165,12 @@ export function guardClassOf(
 
 /**
  * The factions the recruit week was calibrated on (bead bzc.181). The Lost
- * World, playable since bead bzc.217, is left out: adding it would move
- * every guard's strength on every map (its balance bead's call).
+ * World, playable since bead bzc.217, is left out (its balance bead,
+ * bzc.218, BALANCE.md 11.6): adding it lowers the week by 1.4% (3468 to
+ * 3418), below the noise of any guard measurement, yet re-rolls every
+ * map's guards and the named maps' fingerprints; and its fight value on
+ * paper (the lowest per gold) understates an army that wins about half its
+ * battles at equal gold.
  */
 const PLAYABLE: readonly FactionId[] = [
   "humans",

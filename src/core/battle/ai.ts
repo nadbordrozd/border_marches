@@ -326,7 +326,7 @@ export const DEFAULT_AI_WEIGHTS: AiWeights = {
   steamHoldRounds: 6,
   steamHoldLead: 1.2,
   ripening: 0.6,
-  waitFor: 0.05,
+  waitFor: 0.1,
   wall: 0.02,
 };
 

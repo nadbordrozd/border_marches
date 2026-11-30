@@ -84,16 +84,19 @@ const startTowns = (map: GameMap): MapObject[] =>
  * neutral town's faction is the seeded pick of six, and Lost World
  * outposts seek the jungle zones, which re-places the objects after them
  * on five of the seven maps; with the Lost World taken back out of both
- * lists, the bzc.212 pins hold).
+ * lists, the bzc.212 pins hold), and by bead bzc.218 (the Shaman's
+ * fight value 360 to 342: a guard drawn as Shamans holds more of them for
+ * its fight value, on M:2, M:3 and L:1; with Damage 10 the bzc.217 pins
+ * hold).
  */
 const DRY: Record<string, string> = {
   "S:1": "d2a6afc2",
   "S:2": "76d7bee9",
   "S:3": "01c6ddb5",
   "M:1": "49478edd",
-  "M:2": "568d9c24",
-  "M:3": "02890191",
-  "L:1": "4614e4ac",
+  "M:2": "c5c1700b",
+  "M:3": "29b5893a",
+  "L:1": "ec2bbec7",
 };
 
 describe(
