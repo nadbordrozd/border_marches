@@ -1533,3 +1533,92 @@ when an action is rehearsed), a Banshee splash or a second claw in the
 quick estimates beyond what CREATURES_V3 10.3 lists, Royal Dread
 as sparing a retaliation in the threat map, and the AI does not plan where
 to stand so as to rise, or deny an enemy's remains.
+
+## Lost World (bead bzc.216)
+
+Both AIs play the Lost World ([FACTION_LOST_WORLD.md](FACTION_LOST_WORLD.md)
+section 12) and play against it. The changes are data-driven: three battle
+AI hints on abilities (`aiAuraPercent` on Roar, `aiShotMakes` on Blinding
+Spit, `aiAttackPush` on Gore, in `src/core/battle/registry.ts`) and the
+rules' own `readsRun` and `minRun` (Running Start, Pounce, Fern Dash).
+Other factions' choices change only where they meet those abilities, a
+Jinxed, Ripening or Turned stack. Tests on hand-built states:
+`tests/core/battle/ai-lost-world.test.ts` and
+`tests/core/ai/lost-world-ai.test.ts`; each new term was checked by undoing
+it and seeing its tests fail. No simulation was run; the balance bead
+(FACTION_LOST_WORLD 14, bead 7) measures the Lost World with the sims.
+
+### Battle AI
+
+- **Running Start and Pounce in the threat map.** A melee stack that reads
+  its run strikes from where it stands with the run of a straight charge:
+  the hex distance to the target less one, at most its Speed (none for a
+  stack that cannot walk). The strike rate is asked with that run, so a
+  native counts Running Start's Attack (+8 from five hexes, nothing from
+  next to the target) and Raptors count Pounce's second blow from a run of
+  three. Before, the threat map asked with no run, so Raptors counted one
+  blow wherever they stood. So a native with no target in reach stops out
+  of the enemy's reach where it charges next turn with a full run; the
+  fear of the enemy's reach did most of that already, the run decides
+  between the hexes in reach (a pressing side). The fast mode ranks
+  attack hexes by the attack's run from the turn's start.
+- **Blinding Spit.** A condition that takes retaliations away and is not a
+  Hold (Jinxed) is worth, besides its kind's own worth, the retaliation its
+  bearer would have made on the enemy melee stack it hurts most among those
+  still to act this round (if it has one left), and half of the most it
+  hurts any of them for each later round it lasts (an Echo). The deciding
+  stack counts as still to act only while it is active, so each of its own
+  actions, a Wait included, drops it alike. No reach is read: the term
+  does not depend on where the stacks stand. So the Spitters spit what the
+  chargers still to come would hit, a Bloom page burns Jinxed only once
+  those charges have struck, and a Storm page Echoes it.
+- **Waiting to strike** (`waitsToStrike`, weight `waitFor` 0.05). A melee
+  stack Waits when one of its three best attacks, made later in the round,
+  would beat its best action now by 5% of its own value: because a
+  friendly stack still in the queue shoots a shot that takes retaliations
+  away (`aiShotMakes`), or because the target will have acted and the
+  stack then strikes and returns (Fern Dash). The later attack is
+  rehearsed on the board with the target's retaliations used up, or with
+  the target's turn over. Not when the target can reach the stack in
+  melee first (it would take the run away). So 7 Raptors Wait for the
+  Spitters instead of Defending against 12 Brutes, and Fern Dash's Raptors
+  Wait for 5 Brutes to act, pounce and run back.
+- **War Paint.** Ripening is worth the share `ripening` (0.6) of what it
+  adds to its bearer's best Strike on any enemy at each turn its clock
+  leaves (at most three), its size growing by 10 a turn up to its largest;
+  a native's melee counts a full run. Before, it was worth a share of its
+  bearer's value. So War Paint goes on the stack with the most expected
+  damage, not the most valuable one, and an Accord or Storm page Echoes it.
+- **Gore.** The rehearsal plays the push and the lost retaliation; the
+  fast mode ranks a goring stack's attack hexes with the retaliation the
+  push spares when the hex behind the target is free.
+- **Roar.** The strike rates leave an aura out (`aiAuraPercent`; the
+  Strike is recomputed without it, so the rate is the same whichever board
+  asks first) and the threat map applies it by where the stacks stand: a
+  stack next to an enemy T-Rex strikes x 75%, and so does a melee strike at
+  the T-Rex itself. The fast estimate recomputes the enemy's threat per hex
+  for a T-Rex's walk.
+- Spear Toss and the Hot Springs need nothing: they happen at the battle's
+  start.
+
+### Hero AI
+
+- **Tame.** Turned is worth little on a stack whose turn this round is
+  over (a tenth of a round), twice as much on a shooter or a caster. So
+  Tame goes on the strongest enemy stack within the gate that has not
+  acted, a shooter or caster first. Sign Here and Change of Heart read the
+  same worth.
+- **Fuel and Echo** need no rule of their own: the Bolas' Slowed is worth
+  less than the Spitters' Jinxed while charges are to come, so a Bloom
+  page burns Slowed first; Echo adds a round to Jinxed's and Ripening's
+  worth.
+
+### Adventure AI
+
+- Opening (`OPENINGS["lost-world"]`): Spitter Nest, Town Hall, Log
+  Palisade, Raptor Pen. `WANDER_DAYS["lost-world"]`: 2.
+- Build order: the Amber Pit ranks 52 (the Deep Shaft's, with the income
+  buildings; it was 58 as an even-day income); the Stamping Ground 62, once
+  the Horn Grounds stand (48) and before the Tyrant's Lair (70).
+- Recruiting, hiring, hero skills and the guild need nothing new: the
+  Beastcaller leans to magic by its class weights.

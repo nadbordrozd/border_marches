@@ -53,6 +53,19 @@
  *   bzc.195); spotters (`aiSpotPercent`) multiply their side's shots by
  *   position (the rates leave them out); a stack that shoots point-blank (Turret)
  *   shoots with an enemy next to it and is not silenced by one.
+ * - **Lost World** (bead bzc.216; docs/design/AI.md "Lost World"): the
+ *   threat map counts a running stack's next charge with the run it has
+ *   to its target (Running Start's Attack, Pounce's second blow), so
+ *   natives stand off where they can charge next turn; Strikes by stacks
+ *   next to an enemy with an aura (Roar, `aiAuraPercent`) are x its
+ *   percent by position; a condition that takes retaliations away
+ *   (Blinding Spit's Jinxed) is worth the retaliations it denies; Ripening
+ *   is worth what it adds to its bearer's best Strike (War Paint's
+ *   target); Turned is worth little on a stack that has acted and more on
+ *   a shooter or caster (Tame); melee stacks Wait when a friendly shot
+ *   (`aiShotMakes`) or the target's turn (Fern Dash) makes their attack
+ *   better (`waitsToStrike`); the fast mode ranks attack hexes by the run
+ *   and by an unblocked push (Gore, `aiAttackPush`).
  * - **Tuning.** The weights ({@link DEFAULT_AI_WEIGHTS}) were set with the
  *   batch runner, tests/sim/battles.ts (`npm run sim:battles`).
  * - **Pruning.** Moves are first scored on a board with the stack simply
@@ -73,12 +86,13 @@
  */
 
 import { isAlive } from "./abilities.ts";
-import { creatureFightValue, totalHp } from "./damage.ts";
+import { computeDamage, creatureFightValue, totalHp } from "./damage.ts";
 import {
   actionError,
   activeStack,
   applyAction,
   canShoot,
+  canWait,
   heroActError,
   isRangedCreature,
   legalActions,
@@ -87,11 +101,14 @@ import {
 } from "./engine.ts";
 import {
   BATTLE_HEX_COUNT,
+  directionToward,
   hexDistance,
   hexFromIndex,
   hexIndex,
+  inBounds,
   isAdjacent,
   neighbors,
+  stepHex,
 } from "./hex.ts";
 import type { Hex } from "./hex.ts";
 import {
@@ -109,6 +126,7 @@ import {
   conditionKind,
   hasAbility,
   hasAct,
+  hasConditionKind,
 } from "./registry.ts";
 import type { AbilityDef, ActDef } from "./registry.ts";
 import {
@@ -120,6 +138,9 @@ import {
   enemySide,
   fightValueLeft,
   getUpHealth,
+  readsRun,
+  retaliationsMade,
+  retaliationsPerRound,
   risesLeft,
   roundLimitOf,
   roundLimitWinner,
@@ -255,6 +276,19 @@ export interface AiWeights {
    */
   readonly steamHoldLead: number;
   /**
+   * Share of what Ripening adds to its bearer's best Strike over the turns
+   * it has left counted as the condition's worth (War Paint's target):
+   * below 1 because the bearer may not strike every turn.
+   */
+  readonly ripening: number;
+  /**
+   * A melee stack Waits when its best attack would be worth this fraction
+   * of its own value more after a friendly shot takes the target's
+   * retaliation away (Blinding Spit) or after the target has acted (Fern
+   * Dash's return) (0: never).
+   */
+  readonly waitFor: number;
+  /**
    * Fraction of a stack's value that a full standing Defense bonus (Shield
    * Wall at +6) counts for, wherever the enemy is: the side marches as a
    * block (the threat map counts the Defense itself). Kept small: at 0.035
@@ -291,6 +325,8 @@ export const DEFAULT_AI_WEIGHTS: AiWeights = {
   steam: 0.6,
   steamHoldRounds: 6,
   steamHoldLead: 1.2,
+  ripening: 0.6,
+  waitFor: 0.05,
   wall: 0.02,
 };
 
@@ -303,6 +339,12 @@ const PER_DEFENSE = 0.05;
  * counts it (the stack has yet to stand up, and a survivor stays).
  */
 const RISE_WORTH = 0.9;
+/**
+ * Share of a denied retaliation counted for each round after this one
+ * that a condition taking retaliations away lasts (an Echoed Jinxed): the
+ * friendly melee stacks may strike something else then.
+ */
+const DENY_LATER = 0.5;
 
 /**
  * How hard the AI searches: "full" (default) rehearses every candidate
@@ -585,6 +627,130 @@ function holdsForSteam(
 }
 
 /**
+ * A friendly stack still to come in this round's queue (before any
+ * waiting stack) that can shoot and whose shot takes retaliations away
+ * (`aiShotMakes`: Blinding Spit).
+ */
+function denyingShotToCome(state: BattleState, self: BattleStack): boolean {
+  return state.queue.some((id) => {
+    if (id === self.id) return false;
+    const x = state.stacks.find((s) => s.id === id);
+    if (x === undefined || !isAlive(x) || x.side !== self.side) return false;
+    if (bears(x, "cannotAct") || !canShoot(state, x.id)) return false;
+    return x.creature.abilities.some((a) => {
+      const k = ability(a).aiShotMakes;
+      return (
+        k !== undefined &&
+        hasConditionKind(k) &&
+        conditionKind(k).cannotRetaliate === true
+      );
+    });
+  });
+}
+
+/** Attack targets {@link waitsToStrike} tries (the best attacks first). */
+const WAIT_TARGETS = 3;
+
+/**
+ * Whether the melee stack should Wait rather than take its best action
+ * `best` now (FACTION_LOST_WORLD 12, 6.1): one of its best attacks, made
+ * later in the round, would beat `best` by `waitFor` of the stack's value,
+ * because a friendly shot still to come takes the target's retaliation
+ * away (Blinding Spit), or because the target will have acted and the
+ * stack then strikes and returns (Fern Dash). The one-turn search sees
+ * neither: an attack into twelve Brutes' retaliation loses to Defend, the
+ * same attack unanswered wins.
+ */
+function waitsToStrike(
+  ctx: Context,
+  state: BattleState,
+  self: BattleStack,
+  best: Scored,
+  scored: readonly Scored[],
+): boolean {
+  if (ctx.w.waitFor <= 0 || !canWait(self)) return false;
+  if (!scored.some((o) => o.action.type === "wait")) return false;
+  // The best attack on each target, the best targets first.
+  const byTarget = new Map<string, Scored>();
+  for (const o of scored) {
+    const a = o.action;
+    if (a.type !== "attack" || a.swapWith !== undefined) continue;
+    const kept = byTarget.get(a.targetId);
+    if (kept === undefined || o.value > kept.value) byTarget.set(a.targetId, o);
+  }
+  const attacks = [...byTarget.values()]
+    .sort((x, y) => y.value - x.value)
+    .slice(0, WAIT_TARGETS);
+  const bar = best.value + ctx.w.waitFor * stackValue(self);
+  return attacks.some((o) => {
+    const later = attackLater(ctx, state, self, o.action);
+    return later !== null && rehearsed(ctx, later, o.action).value > bar;
+  });
+}
+
+/**
+ * The board on which `self`'s attack `a` would be made later in the round
+ * ({@link waitsToStrike}), or null when waiting changes nothing for it or
+ * its target could reach `self` first (it would take the run away).
+ */
+function attackLater(
+  ctx: Context,
+  state: BattleState,
+  self: BattleStack,
+  a: BattleAction,
+): BattleState | null {
+  if (a.type !== "attack") return null;
+  const t = state.stacks.find((x) => x.id === a.targetId);
+  if (t === undefined || !isAlive(t)) return null;
+  const tActed = hasActed(state, t);
+  if (!tActed && !bears(t, "cannotAct")) {
+    const near = state.stacks.some(
+      (x) => isAlive(x) && x.side !== t.side && isAdjacent(x.hex, t.hex),
+    );
+    // A shot does not take the run away; a melee stack that reaches it does.
+    const s = striker(t, t.hex, near, state.stacks);
+    if (!s.shooter && strikeValue(ctx, state, s, self, self.hex, 0) > 0)
+      return null;
+  }
+  let later = state;
+  // Blinding Spit: the target's retaliations this round are taken away.
+  if (
+    !bears(t, "cannotRetaliate") &&
+    retaliationsPerRound(state, t) - retaliationsMade(t) > 0 &&
+    denyingShotToCome(state, self)
+  )
+    later = patchState(later, t.id, {
+      retaliatedThisRound: true,
+      retaliationsThisRound: retaliationsPerRound(state, t),
+    });
+  // Fern Dash: the target has had its turn, so the stack returns.
+  const run = hexDistance(self.turnStartHex ?? self.hex, a.from);
+  if (
+    !tActed &&
+    strikesAndReturns(self.creature, run, true) &&
+    !strikesAndReturns(self.creature, run, false)
+  )
+    later = {
+      ...later,
+      queue: later.queue.filter((id) => id !== t.id),
+      waiting: later.waiting.filter((id) => id !== t.id),
+    };
+  return later === state ? null : later;
+}
+
+/** A state with one stack's record patched (the Wait's what-if). */
+function patchState(
+  state: BattleState,
+  id: string,
+  patch: Partial<BattleStack>,
+): BattleState {
+  return {
+    ...state,
+    stacks: state.stacks.map((x) => (x.id === id ? { ...x, ...patch } : x)),
+  };
+}
+
+/**
  * The weight of the enemy's material for `me`: above 1 for the side that
  * would lose on the clock in the last rounds (`lastStand`), whose
  * survivors are worth nothing unless it changes the verdict.
@@ -630,6 +796,12 @@ class Context {
    * advances on the enemy's deck, fearing no reach (threatWeights).
    */
   readonly seaGuard: boolean;
+  /**
+   * The stack whose decision this is (the active stack of the board the
+   * context was made for): terms that count the stacks still to act this
+   * round count it only while it is active ({@link stillToAct}).
+   */
+  readonly selfId: string | null;
   /** Attacker id -> target id + "s"/"m" -> damage per creature. */
   private readonly rates = new Map<string, Map<string, number>>();
   private readonly memo: AiMemo | null;
@@ -643,6 +815,7 @@ class Context {
   ) {
     this.w = w;
     this.me = me;
+    this.selfId = state.activeStackId;
     this.limits = LIMITS[mode];
     this.memo = memo;
     if (
@@ -694,8 +867,10 @@ class Context {
    * Damage per creature of `a` striking `b` (melee or shot), with every
    * modifier of the board it is first asked on (memoised per decision,
    * and per round with a memo) except a spotter's (Spotter), which the
-   * threat map applies by position. `bare` leaves `a`'s Steam out too
-   * (what Steam adds is its condition's worth).
+   * threat map applies by position, and an aura's (Roar), which it applies
+   * by position too. `bare` leaves `a`'s Steam and Ripening out too (what
+   * they add is their conditions' worth). `run` is a melee attack's run
+   * (Running Start; FACTION_LOST_WORLD 3), for a stack that reads it.
    */
   rate(
     state: BattleState,
@@ -703,13 +878,15 @@ class Context {
     b: BattleStack,
     shot: boolean,
     bare = false,
+    run = 0,
   ): number {
     let row = this.rates.get(a.id);
     if (row === undefined) {
       row = new Map();
       this.rates.set(a.id, row);
     }
-    const tag = `${shot ? "s" : "m"}${bare ? "0" : ""}`;
+    const r0 = shot ? 0 : run;
+    const tag = `${shot ? "s" : "m"}${bare ? "0" : ""}${r0 > 0 ? `r${r0}` : ""}`;
     const key = `${b.id}${tag}`;
     const hit = row.get(key);
     if (hit !== undefined) return hit;
@@ -726,7 +903,9 @@ class Context {
       ? {
           ...a,
           defending: false,
-          conditions: a.conditions.filter((c) => c.kind !== STEAM),
+          conditions: a.conditions.filter(
+            (c) => c.kind !== STEAM && c.kind !== RIPENING,
+          ),
         }
       : { ...a, defending: false };
     const bd = computeBreakdown({
@@ -735,10 +914,28 @@ class Context {
       defender: { ...b, defending: false },
       kind: shot ? "shot" : "melee",
       hexesMoved: 0,
+      ...(r0 > 0 ? { run: r0 } : {}),
     });
     let damage = bd.damage;
-    for (const m of bd.abilityMultipliers)
-      if (spotPercentOf(m.source) > 0) damage /= m.percent / 100;
+    if (bd.abilityMultipliers.some((m) => auraPercentOf(m.source) > 0)) {
+      // An aura (Roar) on the board the rate is first asked on: the
+      // Strike again without it (and a spotter's), so the rate is the
+      // same whichever board asks first.
+      damage = computeDamage({
+        count: bd.count,
+        damagePerCreature: bd.damagePerCreature,
+        attack: bd.attack,
+        defense: bd.defense,
+        percents: bd.abilityMultipliers
+          .filter(
+            (m) => auraPercentOf(m.source) <= 0 && spotPercentOf(m.source) <= 0,
+          )
+          .map((m) => m.percent),
+        halved: bd.rangedInMelee,
+      }).damage;
+    } else
+      for (const m of bd.abilityMultipliers)
+        if (spotPercentOf(m.source) > 0) damage /= m.percent / 100;
     for (const m of bd.attackModifiers)
       if (hasAbility(m.source) && ability(m.source).aiPileOn !== undefined)
         damage /= pileFactor(m.amount);
@@ -793,6 +990,23 @@ function spotPercentOf(id: string): number {
   return p;
 }
 
+/** Aura percents by ability id (0: not an aura, or not an ability). */
+const auraPercents = new Map<string, number>();
+
+/** The `aiAuraPercent` of the ability `id` (Roar), 0 for other sources. */
+function auraPercentOf(id: string): number {
+  const hit = auraPercents.get(id);
+  if (hit !== undefined) return hit;
+  const p = hasAbility(id) ? (ability(id).aiAuraPercent ?? 0) : 0;
+  auraPercents.set(id, p);
+  return p;
+}
+
+/** Ripening (War Paint's condition; a magic kind). */
+const RIPENING = "ripening";
+/** Ripening's growth at each of its bearer's turn starts. */
+const RIPENING_GROWTH = 10;
+
 /**
  * What a condition is worth to the bearer's side (negative for its
  * enemy), in value, for the rounds it has left. `far` is the living far
@@ -832,9 +1046,16 @@ function conditionWorth(
     case "asleep":
       worth = 1.5 * t * Math.min(2, rounds) * value;
       break;
-    case "turned":
-      worth = 3 * t * rounds * value;
+    case "turned": {
+      // A Hold for the round is worth the turn it takes (FACTION_LOST_WORLD
+      // 12, Tame): little on a stack whose turn is over, more on a shooter
+      // or caster, which turns its shots or pages on its own side.
+      const r = acted ? Math.max(0.1, rounds - 1) : rounds;
+      const ranged =
+        liveShooter(bearer) || creaturePagesLeft(bearer).length > 0 ? 2 : 1;
+      worth = 3 * t * r * ranged * value;
       break;
+    }
     case "delayed":
     case "shaken":
     case "hastened": {
@@ -1047,6 +1268,16 @@ interface Striker {
   readonly spots: SpotMap | null;
   /** The stacks as they stand, for a bonus counted by the target (Gang Up). */
   readonly board: readonly BattleStack[];
+  /**
+   * The run of its melee attack (Running Start, Pounce), or null: the
+   * threat map's estimate from where it stands ({@link runOf}).
+   */
+  readonly run: number | null;
+  /**
+   * Its Strikes from this hex are x this percent: the strongest aura
+   * (Roar) of an enemy next to it (100: none).
+   */
+  readonly aura: number;
 }
 
 /** Hex index -> the best spotter percent on that hex (Spotter). */
@@ -1064,9 +1295,18 @@ interface Traits {
   readonly spot: number;
   /** Its melee Strike that spends Steam denies the retaliation (Ram). */
   readonly steamPush: boolean;
-  /** Its melee attacks, its shots strike twice. */
-  readonly twiceMelee: boolean;
+  /**
+   * The run from which its melee attacks strike twice (0: always, Pounce:
+   * 3; Infinity: never); its shots strike twice.
+   */
+  readonly twiceRun: number;
   readonly twiceShot: boolean;
+  /** Its melee attack reads its run (Running Start, Pounce). */
+  readonly runs: boolean;
+  /** Strikes by enemies next to it are x this percent (Roar; 0: none). */
+  readonly aura: number;
+  /** Its melee attack pushes the stack struck this far first (Gore; 0). */
+  readonly attackPush: number;
   /** Attack per friend next to its target (Gang Up), or null. */
   readonly pile: NonNullable<AbilityDef["aiPileOn"]> | null;
   /** Its Defense depends on where its side stands (Shield Wall). */
@@ -1092,14 +1332,64 @@ function traitsOf(creature: BattleCreatureStats): Traits {
     ),
     spot: Math.max(0, ...defs.map((d) => d.aiSpotPercent ?? 0)),
     steamPush: defs.some((d) => d.aiSteamPush === true),
-    twiceMelee: strikesTwice(creature, "melee"),
+    twiceRun: twiceRunOf(creature),
     twiceShot: strikesTwice(creature, "shot"),
+    runs: readsRun(creature),
+    aura: Math.max(0, ...defs.map((d) => d.aiAuraPercent ?? 0)),
+    attackPush: Math.max(0, ...defs.map((d) => d.aiAttackPush ?? 0)),
     pile: defs.find((d) => d.aiPileOn !== undefined)?.aiPileOn ?? null,
     wall: defs.some((d) => d.standingDefense === true),
     rises: defs.some((d) => d.getUp === "once"),
   };
   traitsCache.set(creature, t);
   return t;
+}
+
+/** The longest run any ability asks of a second blow (Pounce's is 3). */
+const MAX_TWICE_RUN = 12;
+
+/**
+ * The shortest run after which the creature's melee attack strikes twice
+ * (0: always; Infinity: never). Before bead bzc.216 the threat map asked
+ * with no run, so Pounce's Raptors counted one blow wherever they stood.
+ */
+function twiceRunOf(creature: BattleCreatureStats): number {
+  for (let r = 0; r <= MAX_TWICE_RUN; r++)
+    if (strikesTwice(creature, "melee", r)) return r;
+  return Infinity;
+}
+
+/**
+ * The run of striker `s`'s melee attack on a stack standing on `bHex`: the
+ * striker's own when set (an attack from a known hex), else the threat
+ * map's estimate of its next charge: it walks straight at the target and
+ * strikes from the hex before it, so the hex distance less one, at most
+ * its Speed (a stack next to its target has nothing to run with). A stack
+ * that cannot walk, a shooter and a stack that does not read its run have
+ * none.
+ */
+function runOf(s: Striker, bHex: Hex): number {
+  if (s.run !== null) return s.run;
+  if (s.shooter || !s.traits.runs || s.stuck > 0) return 0;
+  return Math.min(s.speed, Math.max(0, hexDistance(s.hex, bHex) - 1));
+}
+
+/**
+ * The strongest aura (Roar) of a stack on `board` hostile to `a` standing
+ * next to `hex`, as a percent (100: none). Several do not add up.
+ */
+function auraAt(
+  a: BattleStack,
+  hex: Hex,
+  board: readonly BattleStack[],
+): number {
+  let p = 100;
+  for (const e of board) {
+    if (e.side === a.side || e.id === a.id) continue;
+    const q = traitsOf(e.creature).aura;
+    if (q > 0 && q < p && isAlive(e) && isAdjacent(e.hex, hex)) p = q;
+  }
+  return p;
 }
 
 /**
@@ -1170,6 +1460,7 @@ function striker(
   enemyNear: boolean,
   board: readonly BattleStack[],
   spots: SpotMap | null = null,
+  run: number | null = null,
 ): Striker {
   // A stack that shoots point-blank (Turret) shoots with an enemy next to
   // it too.
@@ -1191,6 +1482,8 @@ function striker(
     traits,
     spots,
     board,
+    run,
+    aura: auraAt(a, hex, board),
   };
 }
 
@@ -1254,14 +1547,28 @@ function strikeOnly(
   b: BattleStack,
   bHex: Hex = b.hex,
 ): number {
-  let dmg = ctx.rate(state, s.a, b, s.shooter) * s.a.count;
+  // The run of a melee attack (Running Start's Attack, Pounce's blow).
+  const run = s.shooter ? 0 : runOf(s, bHex);
+  let dmg = ctx.rate(state, s.a, b, s.shooter, false, run) * s.a.count;
   // Strikes twice (a shooter needs a shot for each).
-  if (s.shooter ? s.traits.twiceShot && s.a.shotsLeft > 1 : s.traits.twiceMelee)
+  if (
+    s.shooter
+      ? s.traits.twiceShot && s.a.shotsLeft > 1
+      : run >= s.traits.twiceRun
+  )
     dmg *= 2;
   if (s.shooter && s.spots !== null) {
     const p = s.spots.get(hexIndex(bHex));
     if (p !== undefined) dmg *= p / 100;
   }
+  // An enemy aura (Roar) next to the striker, or on the stack it strikes
+  // in melee (it stands next to it then).
+  let aura = s.aura;
+  if (!s.shooter && b.side !== s.a.side) {
+    const q = traitsOf(b.creature).aura;
+    if (q > 0 && q < aura) aura = q;
+  }
+  if (aura < 100) dmg *= aura / 100;
   dmg *= pileOn(s, bHex);
   if (b.defending) dmg *= 0.8;
   if (traitsOf(b.creature).wall)
@@ -1354,6 +1661,92 @@ function steamWorth(
   return ctx.w.steam * best;
 }
 
+/**
+ * What Ripening `c` on `s` is worth to its side (FACTION_LOST_WORLD 12,
+ * War Paint): the share `w.ripening` of what it adds to the stack's best
+ * Strike on any enemy (a shot for a shooter; a native's melee with a full
+ * run) at each turn it has left, its size growing by 10 at each of the
+ * bearer's turn starts. So War Paint goes on the stack with the most
+ * expected damage (the T-Rex or the Triceratops), not the biggest one.
+ * Where the stacks stand does not matter.
+ */
+function ripeningWorth(
+  ctx: Context,
+  state: BattleState,
+  s: BattleStack,
+  alive: readonly BattleStack[],
+  c: Condition,
+): number {
+  if (c.size <= 0 || bears(s, "cannotAct")) return 0;
+  const shooter =
+    isRangedCreature(s.creature) && s.shotsLeft > 0 && !bears(s, "cannotShoot");
+  const traits = traitsOf(s.creature);
+  const run = shooter || !traits.runs ? 0 : effectiveSpeed(s);
+  const twice = shooter
+    ? traits.twiceShot && s.shotsLeft > 1
+    : run >= traits.twiceRun;
+  const turns = c.clock === null ? 3 : Math.min(3, c.clock);
+  let best = 0;
+  for (const b of alive) {
+    if (b.side === s.side) continue;
+    const dmg =
+      ctx.rate(state, s, b, shooter, true, run) * s.count * (twice ? 2 : 1);
+    const hp = totalHp({ count: b.count, hp: b.creature.hp, topHp: b.topHp });
+    const plain = Math.min(dmg, hp);
+    let gain = 0;
+    for (let k = 1; k <= turns; k++) {
+      const size = Math.min(c.maxSize, c.size + RIPENING_GROWTH * k);
+      gain += Math.min(dmg * (1 + size / 100), hp) - plain;
+    }
+    gain *= aiValuePerHp(b.creature);
+    if (gain > best) best = gain;
+  }
+  return ctx.w.ripening * best;
+}
+
+/**
+ * What a condition `c` that takes retaliations away from `s` (Blinding
+ * Spit's Jinxed; FACTION_LOST_WORLD 12) is worth to `s`'s enemies, besides
+ * the kind's own worth: the retaliation `s` would have made on the enemy
+ * melee stack it hurts most among those still to act this round (if it
+ * has a retaliation left), and for each later round the condition lasts
+ * (an Echo) a share `DENY_LATER` of that on any enemy melee stack
+ * ({@link stillToAct}). Where the stacks stand does not matter.
+ */
+function denialWorth(
+  ctx: Context,
+  state: BattleState,
+  s: BattleStack,
+  alive: readonly BattleStack[],
+  c: Pick<Condition, "clock">,
+): number {
+  const rounds = c.clock === null ? 3 : Math.min(3, c.clock);
+  const left = retaliationsPerRound(state, s) - retaliationsMade(s) > 0;
+  let now = 0;
+  let later = 0;
+  for (const x of alive) {
+    if (x.side === s.side || liveShooter(x) || bears(x, "cannotAct")) continue;
+    const back = ctx.rate(state, s, x, false) * s.count;
+    const hp = totalHp({ count: x.count, hp: x.creature.hp, topHp: x.topHp });
+    const v =
+      Math.min(back, hp) * aiValuePerHp(x.creature) * lossShare(state, x);
+    if (v > later) later = v;
+    if (left && stillToAct(ctx, state, x) && v > now) now = v;
+  }
+  return now + DENY_LATER * (rounds - 1) * later;
+}
+
+/**
+ * `x` is still to act this round, for terms that count such stacks: the
+ * deciding stack only while it is the active stack (before its action, as
+ * after a hero act), so every one of its own actions, a Wait included,
+ * takes it out alike.
+ */
+function stillToAct(ctx: Context, state: BattleState, x: BattleStack): boolean {
+  if (x.id === ctx.selfId) return state.activeStackId === x.id;
+  return !hasActed(state, x);
+}
+
 // ---------------------------------------------------------------------------
 // Deck guns (NAVAL.md 3.3 and 12)
 
@@ -1423,6 +1816,7 @@ function staticValue(
   for (const s of alive) {
     const sign = s.owner === me ? 1 : -1;
     const value = stackValue(s);
+    let denied = false;
     for (const c of s.conditions) {
       const far =
         c.link === null ? undefined : alive.find((x) => x.id === c.link);
@@ -1430,8 +1824,20 @@ function staticValue(
         v += sign * steamWorth(ctx, state, s, alive, c.size);
         continue;
       }
+      if (c.kind === RIPENING) {
+        v += sign * ripeningWorth(ctx, state, s, alive, c);
+        continue;
+      }
       const kind = conditionKind(c.kind);
-      const acted = kind.timelineClass !== undefined && hasActed(state, s);
+      // A condition that takes retaliations away (Blinding Spit's Jinxed)
+      // is worth those it denies, besides its own worth below.
+      if (!denied && kind.cannotRetaliate === true && kind.cannotAct !== true) {
+        denied = true;
+        v -= sign * denialWorth(ctx, state, s, alive, c);
+      }
+      const acted =
+        (kind.timelineClass !== undefined || kind.turnsSide === true) &&
+        hasActed(state, s);
       const pinned =
         kind.cannotWalk === true &&
         alive.some((e) => e.side !== s.side && isAdjacent(e.hex, s.hex));
@@ -1531,8 +1937,13 @@ function placedEstimator(
   // the stacks next to their target (Gang Up), when the mover is one.
   const moverSpots = traitsOf(m.creature).spot > 0;
   const moverPiles = traitsOf(m.creature).pile !== null;
+  // A mover with an aura (Roar) changes the Strikes of every enemy it
+  // stands next to: the enemy side's threat is recomputed per hex.
+  const moverAura = traitsOf(m.creature).aura > 0;
   const boardAt = (hex: Hex): readonly BattleStack[] =>
-    moverPiles ? alive.map((x) => (x.id === m.id ? { ...x, hex } : x)) : alive;
+    moverPiles || moverAura
+      ? alive.map((x) => (x.id === m.id ? { ...x, hex } : x))
+      : alive;
   const mySpots = spotMap(alive, me);
   const theirSpots = spotMap(alive, them);
   const spotsAt = (hex: Hex): SpotMap | null =>
@@ -1598,18 +2009,39 @@ function placedEstimator(
       bestMelee,
     });
   }
-  return (hex) => {
-    let enemyThreat = 0;
-    for (const e of enemies) {
-      const adjacent = isAdjacent(hex, e.hex);
-      const near = e.nearExcl || adjacent;
-      const best = near ? e.bestMelee : e.bestShoot;
-      const v = strikeValue(ctx, state, near ? e.melee : e.shoot, m, hex, 0);
-      enemyThreat += v > best ? v : best;
+  /** The enemy side's threat with the mover (an aura) on `hex`, in full. */
+  const auraThreat = (board: readonly BattleStack[]): number => {
+    let total = 0;
+    for (const e of board) {
+      if (e.side !== them || bears(e, "cannotAct")) continue;
+      const near = board.some(
+        (x) => x.side !== them && isAdjacent(x.hex, e.hex),
+      );
+      const s = striker(e, e.hex, near, board, theirSpots);
+      let best = 0;
+      for (const b of board) {
+        if (b.side === them) continue;
+        const v = strikeValue(ctx, state, s, b, b.hex, 0);
+        if (v > best) best = v;
+      }
+      total += best;
     }
+    return total;
+  };
+  return (hex) => {
+    const board = boardAt(hex);
+    let enemyThreat = 0;
+    if (moverAura) enemyThreat = auraThreat(board);
+    else
+      for (const e of enemies) {
+        const adjacent = isAdjacent(hex, e.hex);
+        const near = e.nearExcl || adjacent;
+        const best = near ? e.bestMelee : e.bestShoot;
+        const v = strikeValue(ctx, state, near ? e.melee : e.shoot, m, hex, 0);
+        enemyThreat += v > best ? v : best;
+      }
     let mine = ownFixed;
     const spots = spotsAt(hex);
-    const board = boardAt(hex);
     for (const a of ownMoving) {
       const near = alive.some((e) => e.side !== me && isAdjacent(e.hex, a.hex));
       mine += bestStrike(striker(a, a.hex, near, board, spots));
@@ -1861,22 +2293,46 @@ function scoreStackOptions(ctx: Context, state: BattleState): Scored[] {
     // estimate; the targets (and shots) by that plus the strike's own
     // damage value; the best few rehearsed.
     const est = (estimate ??= placedValue(state));
+    // The attack's run counts from where the stack began its turn.
+    const start = self.turnStartHex ?? self.hex;
     const gain = (target: string, from: Hex, shot: boolean): number => {
       const b = state.stacks.find((x) => x.id === target);
       if (b === undefined) return 0;
-      const s = striker(self, from, !shot, state.stacks);
+      const s = striker(
+        self,
+        from,
+        !shot,
+        state.stacks,
+        null,
+        !shot && traitsOf(self.creature).runs ? hexDistance(start, from) : null,
+      );
       return (
         strikeValue(ctx, state, s, b, b.hex, 0) +
-        areaValue(ctx, state, s, b, shot)
+        areaValue(ctx, state, s, b, shot) +
+        (shot
+          ? shotMakesWorth(ctx, state, self, b)
+          : pushSpares(ctx, state, self, b, from))
       );
     };
     const picks: { a: BattleAction; i: number; v: number }[] = [];
     // A stack that strikes and returns ends where it started.
     const returns = strikesAndReturns(self.creature);
+    // A stack whose attack reads its run (Running Start, Pounce) or
+    // pushes (Gore) ranks its hexes by that attack's worth from each too.
+    const byHex =
+      traitsOf(self.creature).runs || traitsOf(self.creature).attackPush > 0;
     for (const list of strikes.values()) {
       const hexes = list
-        .map((a, i) => ({ a, i, v: est(returns ? self.hex : a.from) }))
-        .sort((x, y) => y.v - x.v || x.i - y.i)
+        .map((a, i) => {
+          const v = est(returns ? self.hex : a.from);
+          return {
+            a,
+            i,
+            v,
+            rank: byHex ? v + gain(a.targetId, a.from, false) : v,
+          };
+        })
+        .sort((x, y) => y.rank - x.rank || x.i - y.i)
         .slice(0, lim.attackHexes);
       for (const h of hexes)
         picks.push({
@@ -1979,6 +2435,62 @@ function around(state: BattleState, side: BattleSide, h: Hex): number {
     v += s.side === side ? -stackValue(s) : stackValue(s);
   }
   return v;
+}
+
+/**
+ * What `self`'s shot at `b` is worth through the condition it leaves
+ * (`aiShotMakes`; Blinding Spit's Jinxed): the retaliations it denies, if
+ * `b` has none taken away yet (fast mode's ranking of shots).
+ */
+function shotMakesWorth(
+  ctx: Context,
+  state: BattleState,
+  self: BattleStack,
+  b: BattleStack,
+): number {
+  if (bears(b, "cannotRetaliate")) return 0;
+  for (const id of self.creature.abilities) {
+    const k = ability(id).aiShotMakes;
+    if (k === undefined || !hasConditionKind(k)) continue;
+    const kind = conditionKind(k);
+    if (kind.cannotRetaliate === true && kind.cannotAct !== true)
+      return denialWorth(ctx, state, b, state.stacks.filter(isAlive), {
+        clock: 1,
+      });
+  }
+  return 0;
+}
+
+/**
+ * What `self`'s melee attack from `from` on `b` spares through its push
+ * (`aiAttackPush`; Gore): `b`'s retaliation when the hex behind it is
+ * free (pushed out of reach, it does not retaliate), else nothing (fast
+ * mode's ranking of attack hexes; the rehearsal plays the push itself).
+ */
+function pushSpares(
+  ctx: Context,
+  state: BattleState,
+  self: BattleStack,
+  b: BattleStack,
+  from: Hex,
+): number {
+  if (traitsOf(self.creature).attackPush <= 0) return 0;
+  if (bears(b, "cannotAct") || bears(b, "cannotRetaliate")) return 0;
+  if (retaliationsPerRound(state, b) - retaliationsMade(b) <= 0) return 0;
+  const behind = stepHex(b.hex, directionToward(from, b.hex));
+  if (!inBounds(behind)) return 0;
+  if (state.stacks.some((x) => isAlive(x) && sameAt(x, behind))) return 0;
+  if (
+    blockingHexesFor(state, b.creature).some((h) => sameAt({ hex: h }, behind))
+  )
+    return 0;
+  const back = ctx.rate(state, b, self, false) * b.count;
+  const hp = totalHp({
+    count: self.count,
+    hp: self.creature.hp,
+    topHp: self.topHp,
+  });
+  return Math.min(back, hp) * aiValuePerHp(self.creature);
 }
 
 function sameAt(s: { readonly hex: Hex }, h: Hex): boolean {
@@ -2196,7 +2708,9 @@ export function chooseAiAction(
   const stackAction =
     (holdsForSteam(state, self, stackBest.action, ctx.w)
       ? scored.find((o) => o.action.type === "defend")?.action
-      : undefined) ?? stackBest.action;
+      : waitsToStrike(ctx, state, self, stackBest, scored)
+        ? scored.find((o) => o.action.type === "wait")?.action
+        : undefined) ?? stackBest.action;
   if (options.heroActs === false || !state.sides[self.side].hero)
     return stackAction;
   const last = lastTurnOfRound(state, self);

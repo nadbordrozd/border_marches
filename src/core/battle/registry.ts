@@ -597,6 +597,25 @@ export interface AbilityDef {
    */
   readonly aiSteamPush?: boolean;
   /**
+   * Strikes by enemy stacks next to the owner are x this percent (Roar).
+   * The AI's strike rates leave it out and its threat map applies it by
+   * where the stacks stand, so enemies see what parking next to it costs.
+   */
+  readonly aiAuraPercent?: number;
+  /**
+   * The condition kind the owner's shot leaves on the stack shot (Blinding
+   * Spit: "jinxed"). The AI's fast mode ranks the owner's shots with that
+   * condition's worth, and friendly melee stacks Wait for the owner's shot
+   * when it would take away their target's retaliation.
+   */
+  readonly aiShotMakes?: string;
+  /**
+   * The owner's melee attack pushes the stack struck this many hexes
+   * directly away before it retaliates (Gore): the AI's fast mode ranks
+   * attack hexes from which the push is not blocked first.
+   */
+  readonly aiAttackPush?: number;
+  /**
    * The owner is caught in an area effect: return true to take nothing
    * from it (the hook does what happens instead: Launched).
    */

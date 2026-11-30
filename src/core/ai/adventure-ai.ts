@@ -234,8 +234,9 @@ const RESOURCE_VALUE_WOOD = 100;
  * How many days' walk from its first town a faction's main hero ranges in
  * the first two weeks (iteration 2): goblins (fast wolves, cheap troops)
  * range further; humans, undead, the Candy Kingdom (a Speed 5 early
- * army, FACTION_CANDY 12) and the Deepforge (Tinkers and Rivet Gunners,
- * Speed 4, FACTION_DWARVES 12) stay closer.
+ * army, FACTION_CANDY 12), the Deepforge (Tinkers and Rivet Gunners,
+ * Speed 4, FACTION_DWARVES 12) and the Lost World (Cavemen and Spitters,
+ * a Speed 4 early army, FACTION_LOST_WORLD 12) stay closer.
  */
 export const WANDER_DAYS: Readonly<Record<string, number>> = {
   humans: 2,
@@ -243,6 +244,7 @@ export const WANDER_DAYS: Readonly<Record<string, number>> = {
   goblins: 3,
   candy: 2,
   dwarves: 2,
+  "lost-world": 2,
 };
 
 /**

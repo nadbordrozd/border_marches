@@ -134,6 +134,9 @@ export const OPENINGS: Readonly<Record<string, readonly BuildingId[]>> = {
   // FACTION_DWARVES 12: the Rivet Gunners first, then income and the
   // Riveted Palisade the Gyro Hangar needs.
   dwarves: ["rivet-range", "town-hall", "fort-1", "gyro-hangar"],
+  // FACTION_LOST_WORLD 12: the Spitters first, then income and the Log
+  // Palisade the Raptor Pen needs.
+  "lost-world": ["spitter-nest", "town-hall", "fort-1", "raptor-pen"],
 };
 
 /**
@@ -143,13 +146,18 @@ export const OPENINGS: Readonly<Record<string, readonly BuildingId[]>> = {
  * Gummy Den; the Deep Shaft (+1 ore a day, the Deepforge's lean) with the
  * Tithe Barn's gold income, ahead of other resource income; the Repair
  * Yard once the Boiler Works stands (rank 48), after the silo and before
- * the Great Foundry. Specials not listed take their rank from what else
+ * the Great Foundry; the Amber Pit (essence on even days,
+ * FACTION_LOST_WORLD 12) with the income buildings at the Deep Shaft's
+ * rank; the Stamping Ground once the Horn Grounds stand (48), before the
+ * Tyrant's Lair (70). Specials not listed take their rank from what else
  * the building does.
  */
 export const SPECIAL_RANK: Readonly<Record<string, number>> = {
   larder: 45,
   "deep-shaft": 52,
   "repair-yard": 62,
+  "amber-pit": 52,
+  "stamping-ground": 62,
 };
 
 /**

@@ -150,6 +150,7 @@ export function registerLostWorld(): void {
     name: "Blinding Spit",
     description:
       "A stack hit by the Spitters' shot cannot retaliate until the end of this round (Jinxed 0).",
+    aiShotMakes: "jinxed",
     onStrike(ctx, owner) {
       if (owner.id !== ctx.attacker.id || ctx.kind !== "shot") return null;
       const target = ctx.defender.id;
@@ -179,6 +180,7 @@ export function registerLostWorld(): void {
     name: "Gore",
     description:
       "The Triceratops' melee attack pushes the stack struck 1 hex directly away before it retaliates. No longer next to them, it does not retaliate.",
+    aiAttackPush: 1,
     onStrike(ctx, owner) {
       // The attack only: not a retaliation, a Command's or a rule's Strike.
       if (owner.id !== ctx.attacker.id || ctx.kind !== "melee") return null;
@@ -197,6 +199,7 @@ export function registerLostWorld(): void {
     name: "Roar",
     description:
       "Strikes by enemy stacks next to the T-Rexes deal 25% less damage, retaliations included, whoever they strike. Several Roars do not add up.",
+    aiAuraPercent: ROAR_PERCENT,
     damageMultiplier(ctx, owner) {
       const a = ctx.attacker;
       if (a.id === owner.id || a.side === owner.side) return null;
