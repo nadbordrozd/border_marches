@@ -1214,5 +1214,625 @@
         "height": 88
       }
     ]
+  },
+  "beastcaller-a": {
+    "id": "beastcaller-a",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-9bdf56d1-6b33-48fa-b362-bb436b11db65",
+    "submittedAt": "2026-11-30T15:54:09.439Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/camera-three-quarter.txt",
+          "text": "Camera: consistent strategy-game camera, three-quarter view looking slightly down, the subject faces down and to the right (south-east), whole subject visible and centred on a transparent background, nothing cropped. The subject stands directly on the empty transparent background: nothing at all is drawn under it."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-unit.txt",
+          "text": "Class: one chunky cute unit figure with a big head, short sturdy body and one oversized signature weapon or tool, thick single-colour black outline, standing ready pose, both feet visible; the feet are the lowest thing in the image."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: Beastcaller, a chunky cute cheerful cavewoman with a huge round head riding a little blue stegosaurus seen from the front-right, filling the whole width: tan skin, a happy grin, wild bright red hair in a cream bone clip, orange #fe7500 war paint, a leopard-print fur cloak of light tan #d9a55b with big bold dark-brown #5a3a1e spots, a big curled cream horn held up to her lips; the stegosaurus is deep blue #2f5595 with a cream belly, a friendly smiling face, big orange #fe7500 back plates, a spiked tail and a green leaf saddle; the feet are the lowest thing."
+        }
+      ],
+      "image_size": {
+        "width": 72,
+        "height": 88
+      },
+      "no_background": true,
+      "seed": 214101,
+      "outline": "single color black outline",
+      "detail": "low detail",
+      "view": "low top-down",
+      "direction": "south-east",
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Camera: consistent strategy-game camera, three-quarter view looking slightly down, the subject faces down and to the right (south-east), whole subject visible and centred on a transparent background, nothing cropped. The subject stands directly on the empty transparent background: nothing at all is drawn under it. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one chunky cute unit figure with a big head, short sturdy body and one oversized signature weapon or tool, thick single-colour black outline, standing ready pose, both feet visible; the feet are the lowest thing in the image. Subject: Beastcaller, a chunky cute cheerful cavewoman with a huge round head riding a little blue stegosaurus seen from the front-right, filling the whole width: tan skin, a happy grin, wild bright red hair in a cream bone clip, orange #fe7500 war paint, a leopard-print fur cloak of light tan #d9a55b with big bold dark-brown #5a3a1e spots, a big curled cream horn held up to her lips; the stegosaurus is deep blue #2f5595 with a cream belly, a friendly smiling face, big orange #fe7500 back plates, a spiked tail and a green leaf saddle; the feet are the lowest thing. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, pedestal, base, disc, ground plate, platform, terrain slab, isometric block, grass, soil, scenery, background, cast shadow on the ground, crowd, horse, raptor, armour, helmet, plain brown fur, tiger stripes, purple."
+    },
+    "at": "2026-11-30T15:54:09.444Z",
+    "usageUsd": 0.00881772764523824,
+    "candidates": [
+      {
+        "file": "beastcaller-a-0.png",
+        "sha256": "47cbfe3dc6c8ddfa862da87a96139429edff5601dabf3d71988e75d232236ae1",
+        "width": 72,
+        "height": 88
+      }
+    ]
+  },
+  "beastcaller-portrait-a": {
+    "id": "beastcaller-portrait-a",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-25794ed2-982e-4b0c-b564-6ae7db812d6d",
+    "submittedAt": "2026-11-30T15:54:28.557Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/camera-portrait.txt",
+          "text": "Camera: head-and-shoulders bust portrait for a game interface, level three-quarter view, the character turned slightly to the right (south-east) and looking at the viewer, head and upper chest filling most of the square, centred on a transparent background. The bust ends cleanly at the chest; nothing else is in the image."
+        },
+        {
+          "source": "fragments/class-portrait.txt",
+          "text": "Class: one chunky cute character portrait with a huge round head and big friendly eyes, the same chunky body language as the map piece, thick single-colour black outline, big simple shapes and flat colours with one shadow tone; it must read at a glance at 48 pixels."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: Beastcaller portrait, head and shoulders of a chunky cute cheerful cavewoman beast-caller: golden tan skin, big friendly eyes, a happy grin, wild bright red hair tied up with a cream bone clip, orange #fe7500 war paint stripes on the cheeks, a leopard-print fur cloak of light tan #d9a55b with big bold dark-brown #5a3a1e spots over the shoulders, a big curled cream horn held beside her face."
+        }
+      ],
+      "image_size": {
+        "width": 48,
+        "height": 48
+      },
+      "no_background": true,
+      "seed": 214111,
+      "outline": "single color black outline",
+      "detail": "low detail",
+      "view": "side",
+      "direction": "south-east",
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Camera: head-and-shoulders bust portrait for a game interface, level three-quarter view, the character turned slightly to the right (south-east) and looking at the viewer, head and upper chest filling most of the square, centred on a transparent background. The bust ends cleanly at the chest; nothing else is in the image. Class: one chunky cute character portrait with a huge round head and big friendly eyes, the same chunky body language as the map piece, thick single-colour black outline, big simple shapes and flat colours with one shadow tone; it must read at a glance at 48 pixels. Subject: Beastcaller portrait, head and shoulders of a chunky cute cheerful cavewoman beast-caller: golden tan skin, big friendly eyes, a happy grin, wild bright red hair tied up with a cream bone clip, orange #fe7500 war paint stripes on the cheeks, a leopard-print fur cloak of light tan #d9a55b with big bold dark-brown #5a3a1e spots over the shoulders, a big curled cream horn held beside her face. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, full body, legs, feet, standing figure, pedestal, base, plinth, border, circle background, badge, medallion, vignette, background scenery, second character, crowd, stegosaurus, dinosaur, horse, armour, helmet, plain brown fur, tiger stripes, purple, blood."
+    },
+    "at": "2026-11-30T15:54:28.559Z",
+    "usageUsd": 0.0069444083637661405,
+    "candidates": [
+      {
+        "file": "beastcaller-portrait-a-0.png",
+        "sha256": "c8b1e04d0f3696b2eb0c9823f8b9652954758cd64adff2df960d69452217a236",
+        "width": 48,
+        "height": 48
+      }
+    ]
+  },
+  "beastcaller-b": {
+    "id": "beastcaller-b",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-7eb6af9e-38f4-472f-adae-7e4f6675acbe",
+    "submittedAt": "2026-11-30T15:56:27.676Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/camera-three-quarter.txt",
+          "text": "Camera: consistent strategy-game camera, three-quarter view looking slightly down, the subject faces down and to the right (south-east), whole subject visible and centred on a transparent background, nothing cropped. The subject stands directly on the empty transparent background: nothing at all is drawn under it."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-unit.txt",
+          "text": "Class: one chunky cute unit figure with a big head, short sturdy body and one oversized signature weapon or tool, thick single-colour black outline, standing ready pose, both feet visible; the feet are the lowest thing in the image."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: Beastcaller, a chunky cute cheerful cavewoman with a huge round head riding a little stegosaurus seen from the front-right, filling the whole width: tan skin, a happy grin, wild bright red hair in a cream bone clip, orange #fe7500 war paint, a leopard-print fur cloak of light tan #d9a55b with big bold dark-brown #5a3a1e spots, a big curled cream horn held up to her lips; the stegosaurus has deep navy blue #2f5595 hide, a cream belly, a small hornless smiling head, tall orange #fe7500 back plates, a spiked tail, a leaf saddle; the feet are the lowest thing."
+        }
+      ],
+      "image_size": {
+        "width": 72,
+        "height": 88
+      },
+      "no_background": true,
+      "seed": 214102,
+      "outline": "single color black outline",
+      "detail": "low detail",
+      "view": "low top-down",
+      "direction": "south-east",
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Camera: consistent strategy-game camera, three-quarter view looking slightly down, the subject faces down and to the right (south-east), whole subject visible and centred on a transparent background, nothing cropped. The subject stands directly on the empty transparent background: nothing at all is drawn under it. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one chunky cute unit figure with a big head, short sturdy body and one oversized signature weapon or tool, thick single-colour black outline, standing ready pose, both feet visible; the feet are the lowest thing in the image. Subject: Beastcaller, a chunky cute cheerful cavewoman with a huge round head riding a little stegosaurus seen from the front-right, filling the whole width: tan skin, a happy grin, wild bright red hair in a cream bone clip, orange #fe7500 war paint, a leopard-print fur cloak of light tan #d9a55b with big bold dark-brown #5a3a1e spots, a big curled cream horn held up to her lips; the stegosaurus has deep navy blue #2f5595 hide, a cream belly, a small hornless smiling head, tall orange #fe7500 back plates, a spiked tail, a leaf saddle; the feet are the lowest thing. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, pedestal, base, disc, ground plate, platform, terrain slab, isometric block, grass, soil, scenery, background, cast shadow on the ground, crowd, horse, triceratops, horns on the head, light blue, armour, plain brown fur."
+    },
+    "at": "2026-11-30T15:56:27.679Z",
+    "usageUsd": 0.008695747137069703,
+    "candidates": [
+      {
+        "file": "beastcaller-b-0.png",
+        "sha256": "04d249ba38762b610f0519ab741dba50081d47b4a5ef30f2f069da421e512e11",
+        "width": 72,
+        "height": 88
+      }
+    ]
+  },
+  "beastcaller-portrait-b": {
+    "id": "beastcaller-portrait-b",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-3728c975-a5dd-434f-a08b-b8182d9eac76",
+    "submittedAt": "2026-11-30T15:56:51.428Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/camera-portrait.txt",
+          "text": "Camera: head-and-shoulders bust portrait for a game interface, level three-quarter view, the character turned slightly to the right (south-east) and looking at the viewer, head and upper chest filling most of the square, centred on a transparent background. The bust ends cleanly at the chest; nothing else is in the image."
+        },
+        {
+          "source": "fragments/class-portrait.txt",
+          "text": "Class: one chunky cute character portrait with a huge round head and big friendly eyes, the same chunky body language as the map piece, thick single-colour black outline, big simple shapes and flat colours with one shadow tone; it must read at a glance at 48 pixels."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: Beastcaller portrait, head and shoulders of a chunky cute cheerful cavewoman beast-caller: light golden tan skin, big friendly eyes, wild bright red hair tied up with a cream bone clip, orange #fe7500 war paint stripes on the cheeks, a leopard-print fur cloak of light tan #d9a55b with big bold dark-brown #5a3a1e spots over the shoulders, blowing a curled cream horn trumpet held to her lips with both hands, its wide bell pointing forward."
+        }
+      ],
+      "image_size": {
+        "width": 48,
+        "height": 48
+      },
+      "no_background": true,
+      "seed": 214112,
+      "outline": "single color black outline",
+      "detail": "low detail",
+      "view": "side",
+      "direction": "south-east",
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Camera: head-and-shoulders bust portrait for a game interface, level three-quarter view, the character turned slightly to the right (south-east) and looking at the viewer, head and upper chest filling most of the square, centred on a transparent background. The bust ends cleanly at the chest; nothing else is in the image. Class: one chunky cute character portrait with a huge round head and big friendly eyes, the same chunky body language as the map piece, thick single-colour black outline, big simple shapes and flat colours with one shadow tone; it must read at a glance at 48 pixels. Subject: Beastcaller portrait, head and shoulders of a chunky cute cheerful cavewoman beast-caller: light golden tan skin, big friendly eyes, wild bright red hair tied up with a cream bone clip, orange #fe7500 war paint stripes on the cheeks, a leopard-print fur cloak of light tan #d9a55b with big bold dark-brown #5a3a1e spots over the shoulders, blowing a curled cream horn trumpet held to her lips with both hands, its wide bell pointing forward. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, full body, legs, feet, standing figure, pedestal, base, plinth, border, circle background, badge, medallion, vignette, background scenery, second character, crowd, stegosaurus, dinosaur, horse, armour, helmet, horns on the head, bull horns, plain brown fur, purple, blood."
+    },
+    "at": "2026-11-30T15:56:51.429Z",
+    "usageUsd": 0.007436724477344089,
+    "candidates": [
+      {
+        "file": "beastcaller-portrait-b-0.png",
+        "sha256": "e88bf6e2587edaac3d9f089a3ab3c56c0d0ceae166a2612caace9e1d2ee6dd2a",
+        "width": 48,
+        "height": 48
+      }
+    ]
+  },
+  "beastcaller-c": {
+    "id": "beastcaller-c",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-8d3c5de6-abd4-453d-9193-513f2167becf",
+    "submittedAt": "2026-11-30T16:00:29.646Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/camera-three-quarter.txt",
+          "text": "Camera: consistent strategy-game camera, three-quarter view looking slightly down, the subject faces down and to the right (south-east), whole subject visible and centred on a transparent background, nothing cropped. The subject stands directly on the empty transparent background: nothing at all is drawn under it."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-unit.txt",
+          "text": "Class: one chunky cute unit figure with a big head, short sturdy body and one oversized signature weapon or tool, thick single-colour black outline, standing ready pose, both feet visible; the feet are the lowest thing in the image."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: Beastcaller, a little deep navy blue #2f5595 stegosaurus walking with a chunky cute cheerful cavewoman riding on its back, seen from the front-right, filling the whole width: the stegosaurus has a tiny smooth smiling head low at the front, a cream belly, a high arched back with tall orange #fe7500 plates, a spiked tail and a leaf saddle; the cavewoman has a huge round head, a happy human face, wild bright red hair in a cream bone clip, a leopard-print fur cloak of light tan #d9a55b with big bold dark-brown #5a3a1e spots, and blows a curled cream trumpet; the feet are lowest."
+        }
+      ],
+      "image_size": {
+        "width": 72,
+        "height": 88
+      },
+      "no_background": true,
+      "seed": 214103,
+      "outline": "single color black outline",
+      "detail": "low detail",
+      "view": "low top-down",
+      "direction": "south-east",
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Camera: consistent strategy-game camera, three-quarter view looking slightly down, the subject faces down and to the right (south-east), whole subject visible and centred on a transparent background, nothing cropped. The subject stands directly on the empty transparent background: nothing at all is drawn under it. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one chunky cute unit figure with a big head, short sturdy body and one oversized signature weapon or tool, thick single-colour black outline, standing ready pose, both feet visible; the feet are the lowest thing in the image. Subject: Beastcaller, a little deep navy blue #2f5595 stegosaurus walking with a chunky cute cheerful cavewoman riding on its back, seen from the front-right, filling the whole width: the stegosaurus has a tiny smooth smiling head low at the front, a cream belly, a high arched back with tall orange #fe7500 plates, a spiked tail and a leaf saddle; the cavewoman has a huge round head, a happy human face, wild bright red hair in a cream bone clip, a leopard-print fur cloak of light tan #d9a55b with big bold dark-brown #5a3a1e spots, and blows a curled cream trumpet; the feet are lowest. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, pedestal, base, disc, ground plate, platform, terrain slab, isometric block, grass, soil, scenery, background, cast shadow on the ground, crowd, rhino, triceratops, light blue, armour, plain brown fur."
+    },
+    "at": "2026-11-30T16:00:29.648Z",
+    "usageUsd": 0.010937033043967353,
+    "candidates": [
+      {
+        "file": "beastcaller-c-0.png",
+        "sha256": "f60f9448d3f767e408ca8cb141ca102f42bf3ab6ab622829a0b268a24a4be904",
+        "width": 72,
+        "height": 88
+      }
+    ]
+  },
+  "beastcaller-d": {
+    "id": "beastcaller-d",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-59f7d6ab-a931-4c92-a873-47c8768f55fa",
+    "submittedAt": "2026-11-30T16:00:59.650Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/camera-three-quarter.txt",
+          "text": "Camera: consistent strategy-game camera, three-quarter view looking slightly down, the subject faces down and to the right (south-east), whole subject visible and centred on a transparent background, nothing cropped. The subject stands directly on the empty transparent background: nothing at all is drawn under it."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-unit.txt",
+          "text": "Class: one chunky cute unit figure with a big head, short sturdy body and one oversized signature weapon or tool, thick single-colour black outline, standing ready pose, both feet visible; the feet are the lowest thing in the image."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: Beastcaller, a little deep navy blue #2f5595 stegosaurus walking with a chunky cute cheerful cavewoman riding on its back, seen from the front-right, filling the whole width: the stegosaurus has a tiny smooth smiling head low at the front, a cream belly, a high arched back with tall orange #fe7500 plates, a spiked tail and a leaf saddle; the cavewoman has a huge round head, a happy human face, wild bright red hair in a cream bone clip, a leopard-print fur cloak of light tan #d9a55b with big bold dark-brown #5a3a1e spots, and blows a curled cream trumpet; the feet are lowest."
+        }
+      ],
+      "image_size": {
+        "width": 72,
+        "height": 88
+      },
+      "no_background": true,
+      "seed": 214104,
+      "outline": "single color black outline",
+      "detail": "low detail",
+      "view": "low top-down",
+      "direction": "south-east",
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Camera: consistent strategy-game camera, three-quarter view looking slightly down, the subject faces down and to the right (south-east), whole subject visible and centred on a transparent background, nothing cropped. The subject stands directly on the empty transparent background: nothing at all is drawn under it. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one chunky cute unit figure with a big head, short sturdy body and one oversized signature weapon or tool, thick single-colour black outline, standing ready pose, both feet visible; the feet are the lowest thing in the image. Subject: Beastcaller, a little deep navy blue #2f5595 stegosaurus walking with a chunky cute cheerful cavewoman riding on its back, seen from the front-right, filling the whole width: the stegosaurus has a tiny smooth smiling head low at the front, a cream belly, a high arched back with tall orange #fe7500 plates, a spiked tail and a leaf saddle; the cavewoman has a huge round head, a happy human face, wild bright red hair in a cream bone clip, a leopard-print fur cloak of light tan #d9a55b with big bold dark-brown #5a3a1e spots, and blows a curled cream trumpet; the feet are lowest. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, pedestal, base, disc, ground plate, platform, terrain slab, isometric block, grass, soil, scenery, background, cast shadow on the ground, crowd, rhino, triceratops, light blue, armour, plain brown fur."
+    },
+    "at": "2026-11-30T16:00:59.651Z",
+    "usageUsd": 0.008168365822898017,
+    "candidates": [
+      {
+        "file": "beastcaller-d-0.png",
+        "sha256": "946f63af3b372bc0e3d0c927ab8e5f0132ab9374fcc2273d4bca523617e8c0cf",
+        "width": 72,
+        "height": 88
+      }
+    ]
+  },
+  "beastcaller-d-blue": {
+    "id": "beastcaller-d-blue",
+    "status": "DONE",
+    "endpoint": "edit-image-pixen",
+    "jobId": "70bde087-01e2-4731-9854-d0b8fc2e696e",
+    "submittedAt": "2026-11-30T16:02:37.150Z",
+    "request": {
+      "endpoint": "edit-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "Recolour only the stegosaurus's body: its violet-grey hide becomes deep navy blue #2f5595 with a darker #164271 shadow tone, the same blue as the Lost World raptors. Keep the rider, the orange back plates, the cream belly, the green leaf saddle, the pose, the thick black outline and the art style exactly the same."
+        }
+      ],
+      "image": "take class-heroes/beastcaller-d#0 sha256 946f63af3b372bc0e3d0c927ab8e5f0132ab9374fcc2273d4bca523617e8c0cf",
+      "width": 72,
+      "height": 88,
+      "seed": 214105,
+      "no_background": true,
+      "description": "Recolour only the stegosaurus's body: its violet-grey hide becomes deep navy blue #2f5595 with a darker #164271 shadow tone, the same blue as the Lost World raptors. Keep the rider, the orange back plates, the cream belly, the green leaf saddle, the pose, the thick black outline and the art style exactly the same."
+    },
+    "at": "2026-11-30T16:03:07.877Z",
+    "usageUsd": 0.007888797203699748,
+    "candidates": [
+      {
+        "file": "beastcaller-d-blue-0.png",
+        "sha256": "be3bc41691d09d0bf5d717790db0fa965fe96acfa3c1240c714144f71ab3c3ab",
+        "width": 72,
+        "height": 88
+      },
+      {
+        "file": "beastcaller-d-blue-1.png",
+        "sha256": "be3bc41691d09d0bf5d717790db0fa965fe96acfa3c1240c714144f71ab3c3ab",
+        "width": 72,
+        "height": 88
+      }
+    ]
+  },
+  "beastcaller-portrait-c": {
+    "id": "beastcaller-portrait-c",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-a36efb74-c463-4ca9-8057-ccfdd5bea564",
+    "submittedAt": "2026-11-30T16:03:29.515Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/camera-portrait.txt",
+          "text": "Camera: head-and-shoulders bust portrait for a game interface, level three-quarter view, the character turned slightly to the right (south-east) and looking at the viewer, head and upper chest filling most of the square, centred on a transparent background. The bust ends cleanly at the chest; nothing else is in the image."
+        },
+        {
+          "source": "fragments/class-portrait.txt",
+          "text": "Class: one chunky cute character portrait with a huge round head and big friendly eyes, the same chunky body language as the map piece, thick single-colour black outline, big simple shapes and flat colours with one shadow tone; it must read at a glance at 48 pixels."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: Beastcaller portrait, head and shoulders of a chunky cute cheerful cavewoman beast-caller: light golden tan skin, big friendly eyes, a happy grin, wild shaggy bright red hair tied with a cream bone clip, orange #fe7500 war paint stripes on the cheeks, a big light tan #d9a55b leopard-print fur cloak with big bold dark-brown #5a3a1e spots all over it covering both shoulders and the chest, a curled cream horn trumpet hanging on a leather cord at her chest."
+        }
+      ],
+      "image_size": {
+        "width": 48,
+        "height": 48
+      },
+      "no_background": true,
+      "seed": 214113,
+      "outline": "single color black outline",
+      "detail": "low detail",
+      "view": "side",
+      "direction": "south-east",
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Camera: head-and-shoulders bust portrait for a game interface, level three-quarter view, the character turned slightly to the right (south-east) and looking at the viewer, head and upper chest filling most of the square, centred on a transparent background. The bust ends cleanly at the chest; nothing else is in the image. Class: one chunky cute character portrait with a huge round head and big friendly eyes, the same chunky body language as the map piece, thick single-colour black outline, big simple shapes and flat colours with one shadow tone; it must read at a glance at 48 pixels. Subject: Beastcaller portrait, head and shoulders of a chunky cute cheerful cavewoman beast-caller: light golden tan skin, big friendly eyes, a happy grin, wild shaggy bright red hair tied with a cream bone clip, orange #fe7500 war paint stripes on the cheeks, a big light tan #d9a55b leopard-print fur cloak with big bold dark-brown #5a3a1e spots all over it covering both shoulders and the chest, a curled cream horn trumpet hanging on a leather cord at her chest. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, full body, legs, feet, standing figure, pedestal, base, plinth, border, circle background, badge, medallion, vignette, background scenery, second character, crowd, stegosaurus, dinosaur, horse, armour, helmet, horns on the head, bull horns, plain brown fur, purple, blood."
+    },
+    "at": "2026-11-30T16:03:29.516Z",
+    "usageUsd": 0.007151824739244249,
+    "candidates": [
+      {
+        "file": "beastcaller-portrait-c-0.png",
+        "sha256": "765b4588cc0de9cca92c565ace780b1d09f0ea077db887801fed988e143e10d6",
+        "width": 48,
+        "height": 48
+      }
+    ]
+  },
+  "beastcaller-portrait-d": {
+    "id": "beastcaller-portrait-d",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-3085fd2b-438e-45f2-846f-4da2e71c2603",
+    "submittedAt": "2026-11-30T16:03:51.617Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/camera-portrait.txt",
+          "text": "Camera: head-and-shoulders bust portrait for a game interface, level three-quarter view, the character turned slightly to the right (south-east) and looking at the viewer, head and upper chest filling most of the square, centred on a transparent background. The bust ends cleanly at the chest; nothing else is in the image."
+        },
+        {
+          "source": "fragments/class-portrait.txt",
+          "text": "Class: one chunky cute character portrait with a huge round head and big friendly eyes, the same chunky body language as the map piece, thick single-colour black outline, big simple shapes and flat colours with one shadow tone; it must read at a glance at 48 pixels."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: Beastcaller portrait, head and shoulders of a chunky cute cheerful cavewoman beast-caller: light golden tan skin, big friendly eyes, a happy grin, wild shaggy bright red hair tied with a cream bone clip, orange #fe7500 war paint stripes on the cheeks, a big light tan #d9a55b leopard-print fur cloak with big bold dark-brown #5a3a1e spots all over it covering both shoulders and the chest, a curled cream horn trumpet hanging on a leather cord at her chest."
+        }
+      ],
+      "image_size": {
+        "width": 48,
+        "height": 48
+      },
+      "no_background": true,
+      "seed": 214114,
+      "outline": "single color black outline",
+      "detail": "low detail",
+      "view": "side",
+      "direction": "south-east",
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Camera: head-and-shoulders bust portrait for a game interface, level three-quarter view, the character turned slightly to the right (south-east) and looking at the viewer, head and upper chest filling most of the square, centred on a transparent background. The bust ends cleanly at the chest; nothing else is in the image. Class: one chunky cute character portrait with a huge round head and big friendly eyes, the same chunky body language as the map piece, thick single-colour black outline, big simple shapes and flat colours with one shadow tone; it must read at a glance at 48 pixels. Subject: Beastcaller portrait, head and shoulders of a chunky cute cheerful cavewoman beast-caller: light golden tan skin, big friendly eyes, a happy grin, wild shaggy bright red hair tied with a cream bone clip, orange #fe7500 war paint stripes on the cheeks, a big light tan #d9a55b leopard-print fur cloak with big bold dark-brown #5a3a1e spots all over it covering both shoulders and the chest, a curled cream horn trumpet hanging on a leather cord at her chest. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, full body, legs, feet, standing figure, pedestal, base, plinth, border, circle background, badge, medallion, vignette, background scenery, second character, crowd, stegosaurus, dinosaur, horse, armour, helmet, horns on the head, bull horns, plain brown fur, purple, blood."
+    },
+    "at": "2026-11-30T16:03:51.619Z",
+    "usageUsd": 0.007238253434499105,
+    "candidates": [
+      {
+        "file": "beastcaller-portrait-d-0.png",
+        "sha256": "4cb3712a443a9f0e840c92e3f85d59e6475961800a53d00d4c3b328e8fca387c",
+        "width": 48,
+        "height": 48
+      }
+    ]
+  },
+  "beastcaller-d-leopard": {
+    "id": "beastcaller-d-leopard",
+    "status": "DONE",
+    "endpoint": "edit-image-pixen",
+    "jobId": "456196ec-d6d2-41f7-a5ef-9f9aabc03158",
+    "submittedAt": "2026-11-30T16:04:15.766Z",
+    "request": {
+      "endpoint": "edit-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "Change only the rider's fur cloak: make it a bold leopard-print skin, light tan #d9a55b with big round dark-brown #5a3a1e spots, at least five clear spots on her shoulders and chest. Keep the rider's face, hair, horn, pose, the blue stegosaurus, its orange plates and leaf saddle, the thick black outline and the art style exactly the same."
+        }
+      ],
+      "image": "take class-heroes/beastcaller-d-blue#1 sha256 be3bc41691d09d0bf5d717790db0fa965fe96acfa3c1240c714144f71ab3c3ab",
+      "width": 72,
+      "height": 88,
+      "seed": 214106,
+      "no_background": true,
+      "description": "Change only the rider's fur cloak: make it a bold leopard-print skin, light tan #d9a55b with big round dark-brown #5a3a1e spots, at least five clear spots on her shoulders and chest. Keep the rider's face, hair, horn, pose, the blue stegosaurus, its orange plates and leaf saddle, the thick black outline and the art style exactly the same."
+    },
+    "at": "2026-11-30T16:04:31.614Z",
+    "usageUsd": 0.006166376193364461,
+    "candidates": [
+      {
+        "file": "beastcaller-d-leopard-0.png",
+        "sha256": "6718156a8c739a6eb8fd02d613d3a9af28bedef3f866d33e4121018c0cb30019",
+        "width": 72,
+        "height": 88
+      },
+      {
+        "file": "beastcaller-d-leopard-1.png",
+        "sha256": "6718156a8c739a6eb8fd02d613d3a9af28bedef3f866d33e4121018c0cb30019",
+        "width": 72,
+        "height": 88
+      }
+    ]
+  },
+  "beastcaller-portrait-b-leopard": {
+    "id": "beastcaller-portrait-b-leopard",
+    "status": "DONE",
+    "endpoint": "edit-image-pixen",
+    "jobId": "29fa4605-02a0-44ff-a95c-60ace673f5cd",
+    "submittedAt": "2026-11-30T16:04:46.046Z",
+    "request": {
+      "endpoint": "edit-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "Change only her fur cloak: make it a bold leopard-print skin, light tan #d9a55b with big round dark-brown #5a3a1e spots, at least five clear spots across both shoulders and the chest around her arms. Keep her face, red hair, bone clip, the cream horn at her lips, the pose, the thick black outline and the art style exactly the same."
+        }
+      ],
+      "image": "take class-heroes/beastcaller-portrait-b#0 sha256 e88bf6e2587edaac3d9f089a3ab3c56c0d0ceae166a2612caace9e1d2ee6dd2a",
+      "width": 48,
+      "height": 48,
+      "seed": 214115,
+      "no_background": true,
+      "description": "Change only her fur cloak: make it a bold leopard-print skin, light tan #d9a55b with big round dark-brown #5a3a1e spots, at least five clear spots across both shoulders and the chest around her arms. Keep her face, red hair, bone clip, the cream horn at her lips, the pose, the thick black outline and the art style exactly the same."
+    },
+    "at": "2026-11-30T16:05:11.574Z",
+    "usageUsd": 0.007232279592090184,
+    "candidates": [
+      {
+        "file": "beastcaller-portrait-b-leopard-0.png",
+        "sha256": "14acf10925f27ee6f27acf70cb9e78174756323524a9d4dfd3ca59104b1cd873",
+        "width": 48,
+        "height": 48
+      },
+      {
+        "file": "beastcaller-portrait-b-leopard-1.png",
+        "sha256": "14acf10925f27ee6f27acf70cb9e78174756323524a9d4dfd3ca59104b1cd873",
+        "width": 48,
+        "height": 48
+      }
+    ]
+  },
+  "beastcaller-portrait-e": {
+    "id": "beastcaller-portrait-e",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-38570059-8c6f-4a9c-a700-41fbb3b1ddb3",
+    "submittedAt": "2026-11-30T16:05:59.218Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/camera-portrait.txt",
+          "text": "Camera: head-and-shoulders bust portrait for a game interface, level three-quarter view, the character turned slightly to the right (south-east) and looking at the viewer, head and upper chest filling most of the square, centred on a transparent background. The bust ends cleanly at the chest; nothing else is in the image."
+        },
+        {
+          "source": "fragments/class-portrait.txt",
+          "text": "Class: one chunky cute character portrait with a huge round head and big friendly eyes, the same chunky body language as the map piece, thick single-colour black outline, big simple shapes and flat colours with one shadow tone; it must read at a glance at 48 pixels."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: Beastcaller portrait, head and shoulders of a chunky cute cheerful cavewoman beast-caller: light golden tan skin, big friendly eyes, curly orange-red hair with two cream bone clips, orange #fe7500 war paint stripes on the cheeks, a wide shaggy leopard-print fur cloak of light tan #d9a55b with big bold dark-brown #5a3a1e spots draped over both shoulders and the chest, blowing a small curled cream horn held at her lips with one hand."
+        }
+      ],
+      "image_size": {
+        "width": 48,
+        "height": 48
+      },
+      "no_background": true,
+      "seed": 214116,
+      "outline": "single color black outline",
+      "detail": "low detail",
+      "view": "side",
+      "direction": "south-east",
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Camera: head-and-shoulders bust portrait for a game interface, level three-quarter view, the character turned slightly to the right (south-east) and looking at the viewer, head and upper chest filling most of the square, centred on a transparent background. The bust ends cleanly at the chest; nothing else is in the image. Class: one chunky cute character portrait with a huge round head and big friendly eyes, the same chunky body language as the map piece, thick single-colour black outline, big simple shapes and flat colours with one shadow tone; it must read at a glance at 48 pixels. Subject: Beastcaller portrait, head and shoulders of a chunky cute cheerful cavewoman beast-caller: light golden tan skin, big friendly eyes, curly orange-red hair with two cream bone clips, orange #fe7500 war paint stripes on the cheeks, a wide shaggy leopard-print fur cloak of light tan #d9a55b with big bold dark-brown #5a3a1e spots draped over both shoulders and the chest, blowing a small curled cream horn held at her lips with one hand. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, full body, legs, feet, standing figure, pedestal, base, plinth, border, circle background, badge, medallion, vignette, background scenery, second character, crowd, stegosaurus, dinosaur, horse, armour, helmet, horns on the head, bull horns, lion, cat, cookies, plain brown fur, purple, blood."
+    },
+    "at": "2026-11-30T16:05:59.220Z",
+    "usageUsd": 0.006657187859217326,
+    "candidates": [
+      {
+        "file": "beastcaller-portrait-e-0.png",
+        "sha256": "a5c33c8ad4dcfd943b26f9229b48f0f91c4e0affaed0a49a71e44ea040cace0d",
+        "width": 48,
+        "height": 48
+      }
+    ]
+  },
+  "beastcaller-portrait-f": {
+    "id": "beastcaller-portrait-f",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-c652d3bc-67c7-4bb9-9a08-f4ed9ba41dcf",
+    "submittedAt": "2026-11-30T16:06:17.779Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/camera-portrait.txt",
+          "text": "Camera: head-and-shoulders bust portrait for a game interface, level three-quarter view, the character turned slightly to the right (south-east) and looking at the viewer, head and upper chest filling most of the square, centred on a transparent background. The bust ends cleanly at the chest; nothing else is in the image."
+        },
+        {
+          "source": "fragments/class-portrait.txt",
+          "text": "Class: one chunky cute character portrait with a huge round head and big friendly eyes, the same chunky body language as the map piece, thick single-colour black outline, big simple shapes and flat colours with one shadow tone; it must read at a glance at 48 pixels."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: Beastcaller portrait, head and shoulders of a chunky cute cheerful cavewoman beast-caller: light golden tan skin, big friendly eyes, curly orange-red hair with two cream bone clips, orange #fe7500 war paint stripes on the cheeks, a wide shaggy leopard-print fur cloak of light tan #d9a55b with big bold dark-brown #5a3a1e spots draped over both shoulders and the chest, blowing a small curled cream horn held at her lips with one hand."
+        }
+      ],
+      "image_size": {
+        "width": 48,
+        "height": 48
+      },
+      "no_background": true,
+      "seed": 214117,
+      "outline": "single color black outline",
+      "detail": "low detail",
+      "view": "side",
+      "direction": "south-east",
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Camera: head-and-shoulders bust portrait for a game interface, level three-quarter view, the character turned slightly to the right (south-east) and looking at the viewer, head and upper chest filling most of the square, centred on a transparent background. The bust ends cleanly at the chest; nothing else is in the image. Class: one chunky cute character portrait with a huge round head and big friendly eyes, the same chunky body language as the map piece, thick single-colour black outline, big simple shapes and flat colours with one shadow tone; it must read at a glance at 48 pixels. Subject: Beastcaller portrait, head and shoulders of a chunky cute cheerful cavewoman beast-caller: light golden tan skin, big friendly eyes, curly orange-red hair with two cream bone clips, orange #fe7500 war paint stripes on the cheeks, a wide shaggy leopard-print fur cloak of light tan #d9a55b with big bold dark-brown #5a3a1e spots draped over both shoulders and the chest, blowing a small curled cream horn held at her lips with one hand. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, full body, legs, feet, standing figure, pedestal, base, plinth, border, circle background, badge, medallion, vignette, background scenery, second character, crowd, stegosaurus, dinosaur, horse, armour, helmet, horns on the head, bull horns, lion, cat, cookies, plain brown fur, purple, blood."
+    },
+    "at": "2026-11-30T16:06:17.781Z",
+    "usageUsd": 0.006878089904785157,
+    "candidates": [
+      {
+        "file": "beastcaller-portrait-f-0.png",
+        "sha256": "828d7f50327b705d12a8325086eb982cc2f820c1088c9c4305c1f6c8bab38775",
+        "width": 48,
+        "height": 48
+      }
+    ]
   }
 }

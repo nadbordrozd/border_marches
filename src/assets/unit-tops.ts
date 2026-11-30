@@ -48,6 +48,7 @@ export const UNIT_OPAQUE_TOP: Readonly<Record<string, number>> = {
   "goblin-troll": 4,
   "goblin-wolf-rider": 4,
   "hero-artificer": 5,
+  "hero-beastcaller": 10,
   "hero-confectioner": 1,
   "hero-enchanter": 7,
   "hero-knight-errant": 5,

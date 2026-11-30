@@ -156,6 +156,8 @@ const HERO_ROWS: readonly Row[] = [
   // The Deepforge (bead bzc.132): on a clockwork ram and a walking kettle.
   ["hero-thane", "dwarves", 72, 88, [84, 35, 43, 13, 63]],
   ["hero-artificer", "dwarves", 72, 88, [85, 24, 52, 16, 53]],
+  // The Lost World (bead bzc.214): the Beastcaller on a little stegosaurus.
+  ["hero-beastcaller", "dinosaur", 72, 88, [79, 19, 55, 12, 64]],
 ];
 
 export const V02_UNIT_ASSETS: readonly UnitAsset[] = UNIT_ROWS.map(toAsset);
@@ -163,7 +165,8 @@ export const V02_HERO_ASSETS: readonly UnitAsset[] = HERO_ROWS.map(toAsset);
 
 /**
  * The named heroes' own 48x48 portraits (set named-heroes, beads
- * border_marches-bzc.29 and, Candy, bzc.113): [named hero id, its class's
+ * border_marches-bzc.29 and, Candy, bzc.113; Deepforge bzc.132; Lost
+ * World bzc.214): [named hero id, its class's
  * map sprite key]. Each
  * keeps its class costume and is drawn as its own person; look them up with
  * `namedHeroPortrait` in unit-art.ts.
@@ -214,6 +217,15 @@ const NAMED_HERO_ROWS: readonly (readonly [heroId: string, unit: string])[] = [
   ["silas", "hero-artificer"],
   ["valvina", "hero-artificer"],
   ["nell", "hero-artificer"],
+  // The Lost World (bead bzc.214; ids from FACTION_LOST_WORLD.md section 8).
+  ["grok", "dinosaur-chieftain"],
+  ["mogra", "dinosaur-chieftain"],
+  ["ula", "dinosaur-chieftain"],
+  ["tusk", "dinosaur-chieftain"],
+  ["ysra", "hero-beastcaller"],
+  ["dura", "hero-beastcaller"],
+  ["orla", "hero-beastcaller"],
+  ["imra", "hero-beastcaller"],
 ];
 
 /** Portrait key of a named hero's own portrait. */

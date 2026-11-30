@@ -3,7 +3,7 @@
   "bead": "border_marches-bzc.29",
   "class": "units",
   "exploration": false,
-  "_doc": "48x48 portraits of the 24 named heroes (FACTION_HUMANS, FACTION_UNDEAD and FACTION_GOBLINS section 8; NAMED_HEROES in src/data/classes.ts). Same endpoint, layers and options as the class portraits of class-heroes (bzc.14): each hero keeps the class costume and colours of its class portrait and differs as a person (face, hair, age, one accessory from the name or specialty). No faction layer (the 2000-character cap); colours in each subject. Faces south-east, never mirrored. Recipes are never edited after generation: add a new id (new seed) instead. Candy Kingdom (bead border_marches-bzc.113, docs/design/FACTION_CANDY.md section 8): the eight Candy heroes keep the Nutcracker or Confectioner costume of their class portrait (tall black shako, candy-cane red coat with white frogging and a painted wooden face; or white frilly mob cap, strawberry pink dress and white apron) and differ as persons. Ids are the distinctive first word of each name, as for the other factions: kernel, brittle, walnut, humbug, praline, treacle, fondant, gingersnap. The Deepforge (bead border_marches-bzc.132, docs/design/FACTION_DWARVES.md section 8): the eight Deepforge heroes keep the Thane or Artificer costume of their class portrait (a polished brass helmet with a verdigris crest, brass goggles and verdigris pauldrons with brass rivets; or a tall iron-grey top hat with a verdigris band and brass goggles on the brim and a copper coat) and differ as persons; dwarf women have no beards. Ids: brakka, gristle, hilde, dunstan, mags, silas, valvina, nell.",
+  "_doc": "48x48 portraits of the 24 named heroes (FACTION_HUMANS, FACTION_UNDEAD and FACTION_GOBLINS section 8; NAMED_HEROES in src/data/classes.ts). Same endpoint, layers and options as the class portraits of class-heroes (bzc.14): each hero keeps the class costume and colours of its class portrait and differs as a person (face, hair, age, one accessory from the name or specialty). No faction layer (the 2000-character cap); colours in each subject. Faces south-east, never mirrored. Recipes are never edited after generation: add a new id (new seed) instead. Candy Kingdom (bead border_marches-bzc.113, docs/design/FACTION_CANDY.md section 8): the eight Candy heroes keep the Nutcracker or Confectioner costume of their class portrait (tall black shako, candy-cane red coat with white frogging and a painted wooden face; or white frilly mob cap, strawberry pink dress and white apron) and differ as persons. Ids are the distinctive first word of each name, as for the other factions: kernel, brittle, walnut, humbug, praline, treacle, fondant, gingersnap. The Deepforge (bead border_marches-bzc.132, docs/design/FACTION_DWARVES.md section 8): the eight Deepforge heroes keep the Thane or Artificer costume of their class portrait (a polished brass helmet with a verdigris crest, brass goggles and verdigris pauldrons with brass rivets; or a tall iron-grey top hat with a verdigris band and brass goggles on the brim and a copper coat) and differ as persons; dwarf women have no beards. Ids: brakka, gristle, hilde, dunstan, mags, silas, valvina, nell. The Lost World (bead border_marches-bzc.214, docs/design/FACTION_LOST_WORLD.md sections 8 and 10): every one wears a leopard-print skin (light tan #d9a55b with big bold dark-brown #5a3a1e spots that read at 48 px, the section 10 leopard rule); the four Chieftains are cavemen and cavewomen with orange #fe7500 feather crowns on bone-white headbands and war paint, the four Beastcallers have bone hair clips and carry horns, rattles, nests of eggs and fern garlands. Ids are the eight MVP stand-in Chieftain ids the design keeps: grok, mogra, ula, tusk, ysra, dura, orla, imra.",
   "shared": {
     "portrait": {
       "outline": "single color black outline",
@@ -426,6 +426,88 @@
       "subject": "Subject: Old Gristle Copperpot portrait, head and shoulders of a chunky cute very old grumpy dwarf veteran with simple flat shading: a wrinkled face with one eye squinting, bushy grey eyebrows, a long grey #b8b2a6 beard, a shiny dented copper #c7683a cooking pot with a handle worn as a helmet, brass #d9a634 goggles on the pot, teal verdigris #3aa38f pauldrons with brass rivets, the brass barrel of a rivet gun resting on one shoulder.",
       "negative": "ram, horse, purple, visor, black smoke, white beard, red nose, green, noise",
       "notes": "gristle-a#0 had noisy mottled shading, emerald-green pauldrons, a purple patch and a clown-red nose; this take asks for flat shading, a plain copper pot and teal pauldrons."
+    },
+    {
+      "id": "grok-a",
+      "concept": "GROK THUNDERFOOT",
+      "seed": 214301,
+      "options": "@portrait",
+      "subject": "Subject: Grok Thunderfoot portrait, head and shoulders of a chunky cute huge burly young caveman chief: golden tan skin, a big square jaw, a booming toothy grin, shaggy brown hair, a short stubbly brown beard, a tall crown of bright orange #fe7500 feathers on a bone-white headband, orange #fe7500 war paint stripes on the cheeks, a leopard-print fur cape of light tan #d9a55b with big bold dark-brown #5a3a1e spots over the shoulders, a big cream triceratops horn on a cord round his neck.",
+      "negative": "dinosaur, raptor, horse, armour, helmet, plain brown fur, tiger stripes, purple, blood"
+    },
+    {
+      "id": "mogra-a",
+      "concept": "MOGRA SWIFTCLAW",
+      "seed": 214302,
+      "options": "@portrait",
+      "subject": "Subject: Mogra Swiftclaw portrait, head and shoulders of a chunky cute fierce young cavewoman hunter: golden tan skin, sharp narrowed eyes, a fierce fanged grin, long black hair in a high wild ponytail, a crown of bright orange #fe7500 feathers on a bone-white headband, bold orange #fe7500 war paint slashes like claw marks across the cheeks, a leopard-print fur cape of light tan #d9a55b with big bold dark-brown #5a3a1e spots over the shoulders, a necklace of curved cream raptor claws.",
+      "negative": "beard, moustache, dinosaur, horse, armour, helmet, plain brown fur, tiger stripes, purple, blood"
+    },
+    {
+      "id": "ula-a",
+      "concept": "BIG MAMA ULA",
+      "seed": 214303,
+      "options": "@portrait",
+      "subject": "Subject: Big Mama Ula portrait, head and shoulders of a chunky cute big round jolly middle-aged cavewoman chief: golden tan skin, rosy round cheeks, a huge laughing open-mouthed grin, a big bushy bun of curly black hair, big round cream bone earrings, a crown of bright orange #fe7500 feathers on a bone-white headband, orange #fe7500 war paint dots on the cheeks, a big leopard-print fur cape of light tan #d9a55b with big bold dark-brown #5a3a1e spots over broad shoulders.",
+      "negative": "beard, moustache, dinosaur, horse, armour, helmet, plain brown fur, tiger stripes, purple, blood"
+    },
+    {
+      "id": "tusk-a",
+      "concept": "OLD TUSK",
+      "seed": 214304,
+      "options": "@portrait",
+      "subject": "Subject: Old Tusk portrait, head and shoulders of a chunky cute very old caveman elder: golden tan wrinkled skin, a shiny bald head, bushy white eyebrows, a long white beard, a wise squinting smile with one big tooth, a small crown of bright orange #fe7500 feathers on a bone-white headband, orange #fe7500 war paint on the cheeks, a leopard-print fur cape of light tan #d9a55b with big bold dark-brown #5a3a1e spots over the shoulders, a stone axe with a wooden handle resting on one shoulder.",
+      "negative": "dinosaur, horse, armour, helmet, plain brown fur, tiger stripes, purple, blood, black beard"
+    },
+    {
+      "id": "ysra-a",
+      "concept": "YSRA FERNWHISPER",
+      "seed": 214305,
+      "options": "@portrait",
+      "subject": "Subject: Ysra Fernwhisper portrait, head and shoulders of a chunky cute gentle young cavewoman beast-caller: golden tan skin, big friendly eyes, a shy smile, long wavy chestnut brown hair held by a cream bone clip, a small garland of green fern fronds on her head, orange #fe7500 war paint dots on the cheeks, a leopard-print fur cloak of light tan #d9a55b with big bold dark-brown #5a3a1e spots over the shoulders, one finger raised to her lips as if whispering.",
+      "negative": "beard, dinosaur, horse, armour, helmet, horns on the head, plain brown fur, tiger stripes, purple, blood"
+    },
+    {
+      "id": "dura-a",
+      "concept": "GRANNY DURA",
+      "seed": 214306,
+      "options": "@portrait",
+      "subject": "Subject: Granny Dura portrait, head and shoulders of a chunky cute kind old cavewoman granny healer: golden tan wrinkled skin, a warm toothy smile, rosy cheeks, grey hair in a big round bun stuck with a cream bone clip, orange #fe7500 war paint dots on the cheeks, a leopard-print fur shawl of light tan #d9a55b with big bold dark-brown #5a3a1e spots over the shoulders, a cream bone rattle with a little green sprout tied on held up beside her face.",
+      "negative": "beard, dinosaur, horse, armour, helmet, horns on the head, plain brown fur, tiger stripes, purple, blood, witch hat"
+    },
+    {
+      "id": "orla-a",
+      "concept": "ORLA BONESINGER",
+      "seed": 214307,
+      "options": "@portrait",
+      "subject": "Subject: Orla Bonesinger portrait, head and shoulders of a chunky cute cavewoman singer: golden tan skin, eyes closed happily, mouth wide open singing, two long black braids tied with cream bone beads, a cream bone clip in her hair, orange #fe7500 war paint stripes on the cheeks, a leopard-print fur cloak of light tan #d9a55b with big bold dark-brown #5a3a1e spots over the shoulders, a necklace of little cream bones, two little orange music notes floating beside her head.",
+      "negative": "beard, dinosaur, horse, armour, helmet, horns on the head, skull, plain brown fur, tiger stripes, purple, blood"
+    },
+    {
+      "id": "imra-a",
+      "concept": "IMRA EGGWATCHER",
+      "seed": 214308,
+      "options": "@portrait",
+      "subject": "Subject: Imra Eggwatcher portrait, head and shoulders of a chunky cute round-faced cheerful young cavewoman: golden tan skin, big friendly eyes, a proud beaming smile, short curly auburn hair with a cream bone clip, orange #fe7500 war paint dots on the cheeks, a leopard-print fur cloak of light tan #d9a55b with big bold dark-brown #5a3a1e spots over the shoulders, holding up a little twig nest with two big cream eggs speckled with blue spots in front of her chest.",
+      "negative": "beard, dinosaur, horse, armour, helmet, horns on the head, plain brown fur, tiger stripes, purple, blood"
+    },
+    {
+      "id": "mogra-b",
+      "concept": "MOGRA SWIFTCLAW",
+      "seed": 214312,
+      "options": "@portrait",
+      "subject": "Subject: Mogra Swiftclaw portrait, head and shoulders of a chunky cute fierce young cavewoman hunter filling the whole square: golden tan skin, sharp narrowed eyes, a fierce fanged grin, long black hair in a high wild ponytail, a tall crown of bright orange #fe7500 feathers on a bone-white headband, bold orange #fe7500 war paint slashes like claw marks across the cheeks, a big leopard-print fur cape of light tan #d9a55b with big bold dark-brown #5a3a1e spots over broad shoulders, a necklace of curved cream raptor claws.",
+      "negative": "beard, moustache, dinosaur, horse, armour, helmet, plain brown fur, tiger stripes, purple, blood, small figure",
+      "notes": "mogra-a#0 was a small bust in the middle of the square with two feathers; this take asks for the bust to fill the square and a tall feather crown."
+    },
+    {
+      "id": "orla-b",
+      "concept": "ORLA BONESINGER",
+      "seed": 214317,
+      "options": "@portrait",
+      "subject": "Subject: Orla Bonesinger portrait, head and shoulders of a chunky cute cavewoman singer: golden tan skin, eyes closed happily, mouth wide open singing, two long black braids tied with cream bone beads, a cream bone clip in her hair, orange #fe7500 war paint stripes on the cheeks, a light tan #d9a55b leopard-print fur cloak with big bold dark-brown #5a3a1e spots all over it covering the shoulders and chest, a necklace of little cream bones, two little orange music notes floating beside her head.",
+      "negative": "beard, dinosaur, horse, armour, helmet, horns on the head, skull, plain brown fur, orange fur, red fur, tiger stripes, purple, blood",
+      "notes": "orla-a#0's cloak turned orange-red below the collar; this take asks for light tan leopard fur all over and excludes orange and red fur."
     }
   ],
   "outputs": [
@@ -588,6 +670,14 @@
     { "path": "public/assets/portraits/named-mags.png", "from": "mags-a#0", "width": 48, "height": 48 },
     { "path": "public/assets/portraits/named-silas.png", "from": "silas-a#0", "width": 48, "height": 48 },
     { "path": "public/assets/portraits/named-valvina.png", "from": "valvina-a#0", "width": 48, "height": 48 },
-    { "path": "public/assets/portraits/named-nell.png", "from": "nell-a#0", "width": 48, "height": 48 }
+    { "path": "public/assets/portraits/named-nell.png", "from": "nell-a#0", "width": 48, "height": 48 },
+    { "path": "public/assets/portraits/named-grok.png", "from": "grok-a#0", "width": 48, "height": 48 },
+    { "path": "public/assets/portraits/named-mogra.png", "from": "mogra-b#0", "width": 48, "height": 48 },
+    { "path": "public/assets/portraits/named-ula.png", "from": "ula-a#0", "width": 48, "height": 48 },
+    { "path": "public/assets/portraits/named-tusk.png", "from": "tusk-a#0", "width": 48, "height": 48 },
+    { "path": "public/assets/portraits/named-ysra.png", "from": "ysra-a#0", "width": 48, "height": 48 },
+    { "path": "public/assets/portraits/named-dura.png", "from": "dura-a#0", "width": 48, "height": 48 },
+    { "path": "public/assets/portraits/named-orla.png", "from": "orla-b#0", "width": 48, "height": 48 },
+    { "path": "public/assets/portraits/named-imra.png", "from": "imra-a#0", "width": 48, "height": 48 }
   ]
 }

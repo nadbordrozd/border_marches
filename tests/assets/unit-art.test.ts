@@ -121,6 +121,7 @@ const HERO_CLASSES = [
   "confectioner",
   "thane",
   "artificer",
+  "beastcaller",
 ];
 /** FACTION_CANDY.md section 8 (bead bzc.113): their portraits come first. */
 const CANDY_NAMED_HEROES: readonly (readonly [string, string])[] = [
@@ -143,6 +144,17 @@ const DWARVES_NAMED_HEROES: readonly (readonly [string, string])[] = [
   ["silas", "artificer"],
   ["valvina", "artificer"],
   ["nell", "artificer"],
+];
+/** FACTION_LOST_WORLD.md section 8 (bead bzc.214): their portraits come first. */
+const LOST_WORLD_NAMED_HEROES: readonly (readonly [string, string])[] = [
+  ["grok", "chieftain"],
+  ["mogra", "chieftain"],
+  ["ula", "chieftain"],
+  ["tusk", "chieftain"],
+  ["ysra", "beastcaller"],
+  ["dura", "beastcaller"],
+  ["orla", "beastcaller"],
+  ["imra", "beastcaller"],
 ];
 
 describe("unit art lookups", () => {
@@ -279,6 +291,7 @@ describe("unit art lookups", () => {
   it.each([
     ["Candy Kingdom", CANDY_NAMED_HEROES],
     ["Deepforge", DWARVES_NAMED_HEROES],
+    ["Lost World", LOST_WORLD_NAMED_HEROES],
   ] as const)(
     "gives the eight %s heroes portraits of their own",
     (_, heroes) => {
@@ -306,11 +319,17 @@ describe("unit art lookups", () => {
   );
 
   it("falls back to the class portrait for heroes without their own", () => {
-    const chieftain = CHIEFTAIN_ROSTER[0];
-    expect(chieftain).toBeDefined();
-    if (chieftain === undefined) return;
-    expect(hasNamedHeroPortrait(chieftain.id)).toBe(false);
-    expect(namedHeroPortrait(chieftain.id).key).toBe(
+    // An MVP stand-in Chieftain the Lost World design retires (section 8)
+    // has no bust of its own, while it is still in the roster.
+    const kept = new Set(LOST_WORLD_NAMED_HEROES.map(([id]) => id));
+    const standIn = CHIEFTAIN_ROSTER.find((def) => !kept.has(def.id));
+    if (standIn !== undefined) {
+      expect(hasNamedHeroPortrait(standIn.id)).toBe(false);
+      expect(namedHeroPortrait(standIn.id).key).toBe(
+        heroPortrait("chieftain").key,
+      );
+    }
+    expect(namedHeroPortrait("no-such-hero", "chieftain").key).toBe(
       heroPortrait("chieftain").key,
     );
     expect(namedHeroPortrait("no-such-hero", "revenant").key).toBe(

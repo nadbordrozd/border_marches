@@ -2292,5 +2292,495 @@
         "height": 48
       }
     ]
+  },
+  "grok-a": {
+    "id": "grok-a",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-209be87c-4dae-4d88-8e41-3ce239e77253",
+    "submittedAt": "2026-11-30T15:54:50.589Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/camera-portrait.txt",
+          "text": "Camera: head-and-shoulders bust portrait for a game interface, level three-quarter view, the character turned slightly to the right (south-east) and looking at the viewer, head and upper chest filling most of the square, centred on a transparent background. The bust ends cleanly at the chest; nothing else is in the image."
+        },
+        {
+          "source": "fragments/class-portrait.txt",
+          "text": "Class: one chunky cute character portrait with a huge round head and big friendly eyes, the same chunky body language as the map piece, thick single-colour black outline, big simple shapes and flat colours with one shadow tone; it must read at a glance at 48 pixels."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: Grok Thunderfoot portrait, head and shoulders of a chunky cute huge burly young caveman chief: golden tan skin, a big square jaw, a booming toothy grin, shaggy brown hair, a short stubbly brown beard, a tall crown of bright orange #fe7500 feathers on a bone-white headband, orange #fe7500 war paint stripes on the cheeks, a leopard-print fur cape of light tan #d9a55b with big bold dark-brown #5a3a1e spots over the shoulders, a big cream triceratops horn on a cord round his neck."
+        }
+      ],
+      "image_size": {
+        "width": 48,
+        "height": 48
+      },
+      "no_background": true,
+      "seed": 214301,
+      "outline": "single color black outline",
+      "detail": "low detail",
+      "view": "side",
+      "direction": "south-east",
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Camera: head-and-shoulders bust portrait for a game interface, level three-quarter view, the character turned slightly to the right (south-east) and looking at the viewer, head and upper chest filling most of the square, centred on a transparent background. The bust ends cleanly at the chest; nothing else is in the image. Class: one chunky cute character portrait with a huge round head and big friendly eyes, the same chunky body language as the map piece, thick single-colour black outline, big simple shapes and flat colours with one shadow tone; it must read at a glance at 48 pixels. Subject: Grok Thunderfoot portrait, head and shoulders of a chunky cute huge burly young caveman chief: golden tan skin, a big square jaw, a booming toothy grin, shaggy brown hair, a short stubbly brown beard, a tall crown of bright orange #fe7500 feathers on a bone-white headband, orange #fe7500 war paint stripes on the cheeks, a leopard-print fur cape of light tan #d9a55b with big bold dark-brown #5a3a1e spots over the shoulders, a big cream triceratops horn on a cord round his neck. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, full body, legs, feet, standing figure, pedestal, base, plinth, border, circle background, badge, medallion, vignette, background scenery, second character, crowd, dinosaur, raptor, horse, armour, helmet, plain brown fur, tiger stripes, purple, blood."
+    },
+    "at": "2026-11-30T15:54:50.592Z",
+    "usageUsd": 0.006723958598242865,
+    "candidates": [
+      {
+        "file": "grok-a-0.png",
+        "sha256": "66ecf06ae5ce4495c1a5e6d51b5f30113e9e322e12d17ca80972b44d72b08c47",
+        "width": 48,
+        "height": 48
+      }
+    ]
+  },
+  "mogra-a": {
+    "id": "mogra-a",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-f365d326-6264-4a45-9bd9-d16f49ded8ad",
+    "submittedAt": "2026-11-30T15:57:12.114Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/camera-portrait.txt",
+          "text": "Camera: head-and-shoulders bust portrait for a game interface, level three-quarter view, the character turned slightly to the right (south-east) and looking at the viewer, head and upper chest filling most of the square, centred on a transparent background. The bust ends cleanly at the chest; nothing else is in the image."
+        },
+        {
+          "source": "fragments/class-portrait.txt",
+          "text": "Class: one chunky cute character portrait with a huge round head and big friendly eyes, the same chunky body language as the map piece, thick single-colour black outline, big simple shapes and flat colours with one shadow tone; it must read at a glance at 48 pixels."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: Mogra Swiftclaw portrait, head and shoulders of a chunky cute fierce young cavewoman hunter: golden tan skin, sharp narrowed eyes, a fierce fanged grin, long black hair in a high wild ponytail, a crown of bright orange #fe7500 feathers on a bone-white headband, bold orange #fe7500 war paint slashes like claw marks across the cheeks, a leopard-print fur cape of light tan #d9a55b with big bold dark-brown #5a3a1e spots over the shoulders, a necklace of curved cream raptor claws."
+        }
+      ],
+      "image_size": {
+        "width": 48,
+        "height": 48
+      },
+      "no_background": true,
+      "seed": 214302,
+      "outline": "single color black outline",
+      "detail": "low detail",
+      "view": "side",
+      "direction": "south-east",
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Camera: head-and-shoulders bust portrait for a game interface, level three-quarter view, the character turned slightly to the right (south-east) and looking at the viewer, head and upper chest filling most of the square, centred on a transparent background. The bust ends cleanly at the chest; nothing else is in the image. Class: one chunky cute character portrait with a huge round head and big friendly eyes, the same chunky body language as the map piece, thick single-colour black outline, big simple shapes and flat colours with one shadow tone; it must read at a glance at 48 pixels. Subject: Mogra Swiftclaw portrait, head and shoulders of a chunky cute fierce young cavewoman hunter: golden tan skin, sharp narrowed eyes, a fierce fanged grin, long black hair in a high wild ponytail, a crown of bright orange #fe7500 feathers on a bone-white headband, bold orange #fe7500 war paint slashes like claw marks across the cheeks, a leopard-print fur cape of light tan #d9a55b with big bold dark-brown #5a3a1e spots over the shoulders, a necklace of curved cream raptor claws. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, full body, legs, feet, standing figure, pedestal, base, plinth, border, circle background, badge, medallion, vignette, background scenery, second character, crowd, beard, moustache, dinosaur, horse, armour, helmet, plain brown fur, tiger stripes, purple, blood."
+    },
+    "at": "2026-11-30T15:57:12.117Z",
+    "usageUsd": 0.007092038843366835,
+    "candidates": [
+      {
+        "file": "mogra-a-0.png",
+        "sha256": "daaf5301050d19e3ec3299b08d2d2f054eda55d47d2009b37fcae115b3374174",
+        "width": 48,
+        "height": 48
+      }
+    ]
+  },
+  "ula-a": {
+    "id": "ula-a",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-a2dadde4-da95-4667-bbcd-a9b17390ae7f",
+    "submittedAt": "2026-11-30T15:57:34.517Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/camera-portrait.txt",
+          "text": "Camera: head-and-shoulders bust portrait for a game interface, level three-quarter view, the character turned slightly to the right (south-east) and looking at the viewer, head and upper chest filling most of the square, centred on a transparent background. The bust ends cleanly at the chest; nothing else is in the image."
+        },
+        {
+          "source": "fragments/class-portrait.txt",
+          "text": "Class: one chunky cute character portrait with a huge round head and big friendly eyes, the same chunky body language as the map piece, thick single-colour black outline, big simple shapes and flat colours with one shadow tone; it must read at a glance at 48 pixels."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: Big Mama Ula portrait, head and shoulders of a chunky cute big round jolly middle-aged cavewoman chief: golden tan skin, rosy round cheeks, a huge laughing open-mouthed grin, a big bushy bun of curly black hair, big round cream bone earrings, a crown of bright orange #fe7500 feathers on a bone-white headband, orange #fe7500 war paint dots on the cheeks, a big leopard-print fur cape of light tan #d9a55b with big bold dark-brown #5a3a1e spots over broad shoulders."
+        }
+      ],
+      "image_size": {
+        "width": 48,
+        "height": 48
+      },
+      "no_background": true,
+      "seed": 214303,
+      "outline": "single color black outline",
+      "detail": "low detail",
+      "view": "side",
+      "direction": "south-east",
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Camera: head-and-shoulders bust portrait for a game interface, level three-quarter view, the character turned slightly to the right (south-east) and looking at the viewer, head and upper chest filling most of the square, centred on a transparent background. The bust ends cleanly at the chest; nothing else is in the image. Class: one chunky cute character portrait with a huge round head and big friendly eyes, the same chunky body language as the map piece, thick single-colour black outline, big simple shapes and flat colours with one shadow tone; it must read at a glance at 48 pixels. Subject: Big Mama Ula portrait, head and shoulders of a chunky cute big round jolly middle-aged cavewoman chief: golden tan skin, rosy round cheeks, a huge laughing open-mouthed grin, a big bushy bun of curly black hair, big round cream bone earrings, a crown of bright orange #fe7500 feathers on a bone-white headband, orange #fe7500 war paint dots on the cheeks, a big leopard-print fur cape of light tan #d9a55b with big bold dark-brown #5a3a1e spots over broad shoulders. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, full body, legs, feet, standing figure, pedestal, base, plinth, border, circle background, badge, medallion, vignette, background scenery, second character, crowd, beard, moustache, dinosaur, horse, armour, helmet, plain brown fur, tiger stripes, purple, blood."
+    },
+    "at": "2026-11-30T15:57:34.519Z",
+    "usageUsd": 0.007265458716286553,
+    "candidates": [
+      {
+        "file": "ula-a-0.png",
+        "sha256": "baab2148cbbcfd3b54efa770e5e0b93e26e0bb0cba1a97a5cb9fed9a5f701ddb",
+        "width": 48,
+        "height": 48
+      }
+    ]
+  },
+  "tusk-a": {
+    "id": "tusk-a",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-f9eac847-b8c5-430b-90ee-97040594cc44",
+    "submittedAt": "2026-11-30T15:57:58.322Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/camera-portrait.txt",
+          "text": "Camera: head-and-shoulders bust portrait for a game interface, level three-quarter view, the character turned slightly to the right (south-east) and looking at the viewer, head and upper chest filling most of the square, centred on a transparent background. The bust ends cleanly at the chest; nothing else is in the image."
+        },
+        {
+          "source": "fragments/class-portrait.txt",
+          "text": "Class: one chunky cute character portrait with a huge round head and big friendly eyes, the same chunky body language as the map piece, thick single-colour black outline, big simple shapes and flat colours with one shadow tone; it must read at a glance at 48 pixels."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: Old Tusk portrait, head and shoulders of a chunky cute very old caveman elder: golden tan wrinkled skin, a shiny bald head, bushy white eyebrows, a long white beard, a wise squinting smile with one big tooth, a small crown of bright orange #fe7500 feathers on a bone-white headband, orange #fe7500 war paint on the cheeks, a leopard-print fur cape of light tan #d9a55b with big bold dark-brown #5a3a1e spots over the shoulders, a stone axe with a wooden handle resting on one shoulder."
+        }
+      ],
+      "image_size": {
+        "width": 48,
+        "height": 48
+      },
+      "no_background": true,
+      "seed": 214304,
+      "outline": "single color black outline",
+      "detail": "low detail",
+      "view": "side",
+      "direction": "south-east",
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Camera: head-and-shoulders bust portrait for a game interface, level three-quarter view, the character turned slightly to the right (south-east) and looking at the viewer, head and upper chest filling most of the square, centred on a transparent background. The bust ends cleanly at the chest; nothing else is in the image. Class: one chunky cute character portrait with a huge round head and big friendly eyes, the same chunky body language as the map piece, thick single-colour black outline, big simple shapes and flat colours with one shadow tone; it must read at a glance at 48 pixels. Subject: Old Tusk portrait, head and shoulders of a chunky cute very old caveman elder: golden tan wrinkled skin, a shiny bald head, bushy white eyebrows, a long white beard, a wise squinting smile with one big tooth, a small crown of bright orange #fe7500 feathers on a bone-white headband, orange #fe7500 war paint on the cheeks, a leopard-print fur cape of light tan #d9a55b with big bold dark-brown #5a3a1e spots over the shoulders, a stone axe with a wooden handle resting on one shoulder. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, full body, legs, feet, standing figure, pedestal, base, plinth, border, circle background, badge, medallion, vignette, background scenery, second character, crowd, dinosaur, horse, armour, helmet, plain brown fur, tiger stripes, purple, blood, black beard."
+    },
+    "at": "2026-11-30T15:57:58.325Z",
+    "usageUsd": 0.007484635591506958,
+    "candidates": [
+      {
+        "file": "tusk-a-0.png",
+        "sha256": "80c1ab05e57dd0c8f06f29f284cb433978728c465f2329d59cbb448f47c94298",
+        "width": 48,
+        "height": 48
+      }
+    ]
+  },
+  "ysra-a": {
+    "id": "ysra-a",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-a733233e-bc13-4e7e-b4ca-d946fb91a1fb",
+    "submittedAt": "2026-11-30T15:58:16.819Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/camera-portrait.txt",
+          "text": "Camera: head-and-shoulders bust portrait for a game interface, level three-quarter view, the character turned slightly to the right (south-east) and looking at the viewer, head and upper chest filling most of the square, centred on a transparent background. The bust ends cleanly at the chest; nothing else is in the image."
+        },
+        {
+          "source": "fragments/class-portrait.txt",
+          "text": "Class: one chunky cute character portrait with a huge round head and big friendly eyes, the same chunky body language as the map piece, thick single-colour black outline, big simple shapes and flat colours with one shadow tone; it must read at a glance at 48 pixels."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: Ysra Fernwhisper portrait, head and shoulders of a chunky cute gentle young cavewoman beast-caller: golden tan skin, big friendly eyes, a shy smile, long wavy chestnut brown hair held by a cream bone clip, a small garland of green fern fronds on her head, orange #fe7500 war paint dots on the cheeks, a leopard-print fur cloak of light tan #d9a55b with big bold dark-brown #5a3a1e spots over the shoulders, one finger raised to her lips as if whispering."
+        }
+      ],
+      "image_size": {
+        "width": 48,
+        "height": 48
+      },
+      "no_background": true,
+      "seed": 214305,
+      "outline": "single color black outline",
+      "detail": "low detail",
+      "view": "side",
+      "direction": "south-east",
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Camera: head-and-shoulders bust portrait for a game interface, level three-quarter view, the character turned slightly to the right (south-east) and looking at the viewer, head and upper chest filling most of the square, centred on a transparent background. The bust ends cleanly at the chest; nothing else is in the image. Class: one chunky cute character portrait with a huge round head and big friendly eyes, the same chunky body language as the map piece, thick single-colour black outline, big simple shapes and flat colours with one shadow tone; it must read at a glance at 48 pixels. Subject: Ysra Fernwhisper portrait, head and shoulders of a chunky cute gentle young cavewoman beast-caller: golden tan skin, big friendly eyes, a shy smile, long wavy chestnut brown hair held by a cream bone clip, a small garland of green fern fronds on her head, orange #fe7500 war paint dots on the cheeks, a leopard-print fur cloak of light tan #d9a55b with big bold dark-brown #5a3a1e spots over the shoulders, one finger raised to her lips as if whispering. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, full body, legs, feet, standing figure, pedestal, base, plinth, border, circle background, badge, medallion, vignette, background scenery, second character, crowd, beard, dinosaur, horse, armour, helmet, horns on the head, plain brown fur, tiger stripes, purple, blood."
+    },
+    "at": "2026-11-30T15:58:16.821Z",
+    "usageUsd": 0.006874496512942844,
+    "candidates": [
+      {
+        "file": "ysra-a-0.png",
+        "sha256": "d61a9f4880363cb66fda4c306305aa37806a524764aebe1a31d7651449e5be77",
+        "width": 48,
+        "height": 48
+      }
+    ]
+  },
+  "dura-a": {
+    "id": "dura-a",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-0c1e12ce-f354-46a9-a89f-c82b0cd72ec1",
+    "submittedAt": "2026-11-30T15:58:49.556Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/camera-portrait.txt",
+          "text": "Camera: head-and-shoulders bust portrait for a game interface, level three-quarter view, the character turned slightly to the right (south-east) and looking at the viewer, head and upper chest filling most of the square, centred on a transparent background. The bust ends cleanly at the chest; nothing else is in the image."
+        },
+        {
+          "source": "fragments/class-portrait.txt",
+          "text": "Class: one chunky cute character portrait with a huge round head and big friendly eyes, the same chunky body language as the map piece, thick single-colour black outline, big simple shapes and flat colours with one shadow tone; it must read at a glance at 48 pixels."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: Granny Dura portrait, head and shoulders of a chunky cute kind old cavewoman granny healer: golden tan wrinkled skin, a warm toothy smile, rosy cheeks, grey hair in a big round bun stuck with a cream bone clip, orange #fe7500 war paint dots on the cheeks, a leopard-print fur shawl of light tan #d9a55b with big bold dark-brown #5a3a1e spots over the shoulders, a cream bone rattle with a little green sprout tied on held up beside her face."
+        }
+      ],
+      "image_size": {
+        "width": 48,
+        "height": 48
+      },
+      "no_background": true,
+      "seed": 214306,
+      "outline": "single color black outline",
+      "detail": "low detail",
+      "view": "side",
+      "direction": "south-east",
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Camera: head-and-shoulders bust portrait for a game interface, level three-quarter view, the character turned slightly to the right (south-east) and looking at the viewer, head and upper chest filling most of the square, centred on a transparent background. The bust ends cleanly at the chest; nothing else is in the image. Class: one chunky cute character portrait with a huge round head and big friendly eyes, the same chunky body language as the map piece, thick single-colour black outline, big simple shapes and flat colours with one shadow tone; it must read at a glance at 48 pixels. Subject: Granny Dura portrait, head and shoulders of a chunky cute kind old cavewoman granny healer: golden tan wrinkled skin, a warm toothy smile, rosy cheeks, grey hair in a big round bun stuck with a cream bone clip, orange #fe7500 war paint dots on the cheeks, a leopard-print fur shawl of light tan #d9a55b with big bold dark-brown #5a3a1e spots over the shoulders, a cream bone rattle with a little green sprout tied on held up beside her face. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, full body, legs, feet, standing figure, pedestal, base, plinth, border, circle background, badge, medallion, vignette, background scenery, second character, crowd, beard, dinosaur, horse, armour, helmet, horns on the head, plain brown fur, tiger stripes, purple, blood, witch hat."
+    },
+    "at": "2026-11-30T15:58:49.558Z",
+    "usageUsd": 0.008460292922125922,
+    "candidates": [
+      {
+        "file": "dura-a-0.png",
+        "sha256": "ba9046ab057c14ef3cba0755abd8422e07a9622f929fdd565b4d94936815dc84",
+        "width": 48,
+        "height": 48
+      }
+    ]
+  },
+  "orla-a": {
+    "id": "orla-a",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-84cd859d-3257-42db-bd3b-5466b108455b",
+    "submittedAt": "2026-11-30T15:59:11.394Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/camera-portrait.txt",
+          "text": "Camera: head-and-shoulders bust portrait for a game interface, level three-quarter view, the character turned slightly to the right (south-east) and looking at the viewer, head and upper chest filling most of the square, centred on a transparent background. The bust ends cleanly at the chest; nothing else is in the image."
+        },
+        {
+          "source": "fragments/class-portrait.txt",
+          "text": "Class: one chunky cute character portrait with a huge round head and big friendly eyes, the same chunky body language as the map piece, thick single-colour black outline, big simple shapes and flat colours with one shadow tone; it must read at a glance at 48 pixels."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: Orla Bonesinger portrait, head and shoulders of a chunky cute cavewoman singer: golden tan skin, eyes closed happily, mouth wide open singing, two long black braids tied with cream bone beads, a cream bone clip in her hair, orange #fe7500 war paint stripes on the cheeks, a leopard-print fur cloak of light tan #d9a55b with big bold dark-brown #5a3a1e spots over the shoulders, a necklace of little cream bones, two little orange music notes floating beside her head."
+        }
+      ],
+      "image_size": {
+        "width": 48,
+        "height": 48
+      },
+      "no_background": true,
+      "seed": 214307,
+      "outline": "single color black outline",
+      "detail": "low detail",
+      "view": "side",
+      "direction": "south-east",
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Camera: head-and-shoulders bust portrait for a game interface, level three-quarter view, the character turned slightly to the right (south-east) and looking at the viewer, head and upper chest filling most of the square, centred on a transparent background. The bust ends cleanly at the chest; nothing else is in the image. Class: one chunky cute character portrait with a huge round head and big friendly eyes, the same chunky body language as the map piece, thick single-colour black outline, big simple shapes and flat colours with one shadow tone; it must read at a glance at 48 pixels. Subject: Orla Bonesinger portrait, head and shoulders of a chunky cute cavewoman singer: golden tan skin, eyes closed happily, mouth wide open singing, two long black braids tied with cream bone beads, a cream bone clip in her hair, orange #fe7500 war paint stripes on the cheeks, a leopard-print fur cloak of light tan #d9a55b with big bold dark-brown #5a3a1e spots over the shoulders, a necklace of little cream bones, two little orange music notes floating beside her head. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, full body, legs, feet, standing figure, pedestal, base, plinth, border, circle background, badge, medallion, vignette, background scenery, second character, crowd, beard, dinosaur, horse, armour, helmet, horns on the head, skull, plain brown fur, tiger stripes, purple, blood."
+    },
+    "at": "2026-11-30T15:59:11.397Z",
+    "usageUsd": 0.007337354845470852,
+    "candidates": [
+      {
+        "file": "orla-a-0.png",
+        "sha256": "f88457e93c467a735bc46859027e5ae44b489ff94ab906b1711379855f4ea9d8",
+        "width": 48,
+        "height": 48
+      }
+    ]
+  },
+  "imra-a": {
+    "id": "imra-a",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-100196f8-a8b8-43b2-899a-fa2897101db3",
+    "submittedAt": "2026-11-30T15:59:28.110Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/camera-portrait.txt",
+          "text": "Camera: head-and-shoulders bust portrait for a game interface, level three-quarter view, the character turned slightly to the right (south-east) and looking at the viewer, head and upper chest filling most of the square, centred on a transparent background. The bust ends cleanly at the chest; nothing else is in the image."
+        },
+        {
+          "source": "fragments/class-portrait.txt",
+          "text": "Class: one chunky cute character portrait with a huge round head and big friendly eyes, the same chunky body language as the map piece, thick single-colour black outline, big simple shapes and flat colours with one shadow tone; it must read at a glance at 48 pixels."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: Imra Eggwatcher portrait, head and shoulders of a chunky cute round-faced cheerful young cavewoman: golden tan skin, big friendly eyes, a proud beaming smile, short curly auburn hair with a cream bone clip, orange #fe7500 war paint dots on the cheeks, a leopard-print fur cloak of light tan #d9a55b with big bold dark-brown #5a3a1e spots over the shoulders, holding up a little twig nest with two big cream eggs speckled with blue spots in front of her chest."
+        }
+      ],
+      "image_size": {
+        "width": 48,
+        "height": 48
+      },
+      "no_background": true,
+      "seed": 214308,
+      "outline": "single color black outline",
+      "detail": "low detail",
+      "view": "side",
+      "direction": "south-east",
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Camera: head-and-shoulders bust portrait for a game interface, level three-quarter view, the character turned slightly to the right (south-east) and looking at the viewer, head and upper chest filling most of the square, centred on a transparent background. The bust ends cleanly at the chest; nothing else is in the image. Class: one chunky cute character portrait with a huge round head and big friendly eyes, the same chunky body language as the map piece, thick single-colour black outline, big simple shapes and flat colours with one shadow tone; it must read at a glance at 48 pixels. Subject: Imra Eggwatcher portrait, head and shoulders of a chunky cute round-faced cheerful young cavewoman: golden tan skin, big friendly eyes, a proud beaming smile, short curly auburn hair with a cream bone clip, orange #fe7500 war paint dots on the cheeks, a leopard-print fur cloak of light tan #d9a55b with big bold dark-brown #5a3a1e spots over the shoulders, holding up a little twig nest with two big cream eggs speckled with blue spots in front of her chest. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, full body, legs, feet, standing figure, pedestal, base, plinth, border, circle background, badge, medallion, vignette, background scenery, second character, crowd, beard, dinosaur, horse, armour, helmet, horns on the head, plain brown fur, tiger stripes, purple, blood."
+    },
+    "at": "2026-11-30T15:59:28.111Z",
+    "usageUsd": 0.006704185909695096,
+    "candidates": [
+      {
+        "file": "imra-a-0.png",
+        "sha256": "5172561850bf3d016f5b7d39f32624af398a0c8636cbf8fb3d754a5e38570cb0",
+        "width": 48,
+        "height": 48
+      }
+    ]
+  },
+  "mogra-b": {
+    "id": "mogra-b",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-ac3efaa8-06a1-4db7-b6a9-00020471ac92",
+    "submittedAt": "2026-11-30T16:01:27.306Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/camera-portrait.txt",
+          "text": "Camera: head-and-shoulders bust portrait for a game interface, level three-quarter view, the character turned slightly to the right (south-east) and looking at the viewer, head and upper chest filling most of the square, centred on a transparent background. The bust ends cleanly at the chest; nothing else is in the image."
+        },
+        {
+          "source": "fragments/class-portrait.txt",
+          "text": "Class: one chunky cute character portrait with a huge round head and big friendly eyes, the same chunky body language as the map piece, thick single-colour black outline, big simple shapes and flat colours with one shadow tone; it must read at a glance at 48 pixels."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: Mogra Swiftclaw portrait, head and shoulders of a chunky cute fierce young cavewoman hunter filling the whole square: golden tan skin, sharp narrowed eyes, a fierce fanged grin, long black hair in a high wild ponytail, a tall crown of bright orange #fe7500 feathers on a bone-white headband, bold orange #fe7500 war paint slashes like claw marks across the cheeks, a big leopard-print fur cape of light tan #d9a55b with big bold dark-brown #5a3a1e spots over broad shoulders, a necklace of curved cream raptor claws."
+        }
+      ],
+      "image_size": {
+        "width": 48,
+        "height": 48
+      },
+      "no_background": true,
+      "seed": 214312,
+      "outline": "single color black outline",
+      "detail": "low detail",
+      "view": "side",
+      "direction": "south-east",
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Camera: head-and-shoulders bust portrait for a game interface, level three-quarter view, the character turned slightly to the right (south-east) and looking at the viewer, head and upper chest filling most of the square, centred on a transparent background. The bust ends cleanly at the chest; nothing else is in the image. Class: one chunky cute character portrait with a huge round head and big friendly eyes, the same chunky body language as the map piece, thick single-colour black outline, big simple shapes and flat colours with one shadow tone; it must read at a glance at 48 pixels. Subject: Mogra Swiftclaw portrait, head and shoulders of a chunky cute fierce young cavewoman hunter filling the whole square: golden tan skin, sharp narrowed eyes, a fierce fanged grin, long black hair in a high wild ponytail, a tall crown of bright orange #fe7500 feathers on a bone-white headband, bold orange #fe7500 war paint slashes like claw marks across the cheeks, a big leopard-print fur cape of light tan #d9a55b with big bold dark-brown #5a3a1e spots over broad shoulders, a necklace of curved cream raptor claws. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, full body, legs, feet, standing figure, pedestal, base, plinth, border, circle background, badge, medallion, vignette, background scenery, second character, crowd, beard, moustache, dinosaur, horse, armour, helmet, plain brown fur, tiger stripes, purple, blood, small figure."
+    },
+    "at": "2026-11-30T16:01:27.309Z",
+    "usageUsd": 0.0075209164619445806,
+    "candidates": [
+      {
+        "file": "mogra-b-0.png",
+        "sha256": "b049f4c2a32eb7dd2769d712c3947cf0195aee8c47df6861bffa7c60f7fd0f21",
+        "width": 48,
+        "height": 48
+      }
+    ]
+  },
+  "orla-b": {
+    "id": "orla-b",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-4d838368-678e-4eb4-bc57-6676514702e7",
+    "submittedAt": "2026-11-30T16:01:49.319Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/camera-portrait.txt",
+          "text": "Camera: head-and-shoulders bust portrait for a game interface, level three-quarter view, the character turned slightly to the right (south-east) and looking at the viewer, head and upper chest filling most of the square, centred on a transparent background. The bust ends cleanly at the chest; nothing else is in the image."
+        },
+        {
+          "source": "fragments/class-portrait.txt",
+          "text": "Class: one chunky cute character portrait with a huge round head and big friendly eyes, the same chunky body language as the map piece, thick single-colour black outline, big simple shapes and flat colours with one shadow tone; it must read at a glance at 48 pixels."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: Orla Bonesinger portrait, head and shoulders of a chunky cute cavewoman singer: golden tan skin, eyes closed happily, mouth wide open singing, two long black braids tied with cream bone beads, a cream bone clip in her hair, orange #fe7500 war paint stripes on the cheeks, a light tan #d9a55b leopard-print fur cloak with big bold dark-brown #5a3a1e spots all over it covering the shoulders and chest, a necklace of little cream bones, two little orange music notes floating beside her head."
+        }
+      ],
+      "image_size": {
+        "width": 48,
+        "height": 48
+      },
+      "no_background": true,
+      "seed": 214317,
+      "outline": "single color black outline",
+      "detail": "low detail",
+      "view": "side",
+      "direction": "south-east",
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Camera: head-and-shoulders bust portrait for a game interface, level three-quarter view, the character turned slightly to the right (south-east) and looking at the viewer, head and upper chest filling most of the square, centred on a transparent background. The bust ends cleanly at the chest; nothing else is in the image. Class: one chunky cute character portrait with a huge round head and big friendly eyes, the same chunky body language as the map piece, thick single-colour black outline, big simple shapes and flat colours with one shadow tone; it must read at a glance at 48 pixels. Subject: Orla Bonesinger portrait, head and shoulders of a chunky cute cavewoman singer: golden tan skin, eyes closed happily, mouth wide open singing, two long black braids tied with cream bone beads, a cream bone clip in her hair, orange #fe7500 war paint stripes on the cheeks, a light tan #d9a55b leopard-print fur cloak with big bold dark-brown #5a3a1e spots all over it covering the shoulders and chest, a necklace of little cream bones, two little orange music notes floating beside her head. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, full body, legs, feet, standing figure, pedestal, base, plinth, border, circle background, badge, medallion, vignette, background scenery, second character, crowd, beard, dinosaur, horse, armour, helmet, horns on the head, skull, plain brown fur, orange fur, red fur, tiger stripes, purple, blood."
+    },
+    "at": "2026-11-30T16:01:49.320Z",
+    "usageUsd": 0.00726317572593689,
+    "candidates": [
+      {
+        "file": "orla-b-0.png",
+        "sha256": "075c038171938a44c41bb39e395bc29afce7d09890fa779cff3ac722410d38b3",
+        "width": 48,
+        "height": 48
+      }
+    ]
   }
 }

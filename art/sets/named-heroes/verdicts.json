@@ -263,5 +263,55 @@
     "verdict": "ACCEPTED",
     "notes": "Old Gristle Copperpot: grumpy old dwarf with a long grey beard and heavy brows under a dented copper pot helmet with a handle and brass goggles, teal verdigris pauldrons, a rivet-gun barrel over the shoulder; flat shading, reads at 48",
     "at": "2026-11-27T09:39:40.830Z"
+  },
+  "grok-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "Grok Thunderfoot: burly young caveman, shaggy brown hair and beard, booming grin, orange feather crown on a bone headband, war paint; leopard cape with bold dark spots readable at 48 px; distinct from the black-bearded Chieftain bust",
+    "at": "2026-11-30T16:00:10.726Z"
+  },
+  "ula-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "Big Mama Ula: big jolly cavewoman with a curly black bun, a huge laugh, rosy cheeks, round bone earrings and a tall orange feather crown; tan leopard cape with dark spots on the shoulders",
+    "at": "2026-11-30T16:00:10.774Z"
+  },
+  "tusk-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "Old Tusk: bald old elder with white eyebrows and a long white beard, two tusk-like teeth for the name, a small orange feather crown and a stone axe on the shoulder; leopard cape with bold spots",
+    "at": "2026-11-30T16:00:10.831Z"
+  },
+  "ysra-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "Ysra Fernwhisper: gentle young cavewoman, long chestnut hair with a bone clip and a fern garland, a finger at her lips (the whisper); spotted leopard cloak reads at 48 px",
+    "at": "2026-11-30T16:00:10.884Z"
+  },
+  "dura-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "Granny Dura: kind old granny with a grey bun and bone clip, a bone rattle with a green sprout (Regrow); the clearest leopard shawl of the set",
+    "at": "2026-11-30T16:00:10.935Z"
+  },
+  "imra-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "Imra Eggwatcher: round-faced cheerful cavewoman with curly auburn buns and a bone clip, holding a twig nest of blue-speckled eggs; leopard cloak with bold spots",
+    "at": "2026-11-30T16:00:10.988Z"
+  },
+  "mogra-a#0": {
+    "verdict": "REJECTED",
+    "notes": "a small bust in the upper middle of the square, much smaller than the other busts, and only two feathers instead of a crown",
+    "at": "2026-11-30T16:00:21.248Z"
+  },
+  "orla-a#0": {
+    "verdict": "REJECTED",
+    "notes": "the cloak below the collar turns orange-red with dark marks, reading as tiger or orange fur rather than the light tan leopard skin",
+    "at": "2026-11-30T16:00:21.317Z"
+  },
+  "mogra-b#0": {
+    "verdict": "ACCEPTED",
+    "notes": "Mogra Swiftclaw: fierce young huntress with a black ponytail, orange feathers on a bone headband, claw-mark war paint and a raptor-claw necklace; fills the square; big leopard cape with the boldest spots of the set",
+    "at": "2026-11-30T16:02:22.137Z"
+  },
+  "orla-b#0": {
+    "verdict": "ACCEPTED",
+    "notes": "Orla Bonesinger: cavewoman singing with eyes shut, black hair with a bone clip, orange war paint, a bone necklace and two orange music notes; light tan leopard cloak with bold spots over the chest",
+    "at": "2026-11-30T16:02:22.188Z"
   }
 }

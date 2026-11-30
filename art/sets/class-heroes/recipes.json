@@ -3,7 +3,7 @@
   "bead": "border_marches-bzc.14",
   "class": "units",
   "exploration": false,
-  "_doc": "Adventure-map sprites (large unit, 72x88, like the Lost World Chieftain of lost-world-hero) and 48x48 portraits of the six v0.2 hero classes. The faction docs do not say mounted or on foot; decision (bzc.14): every hero rides, as on a Heroes map, and each class has its own mount so a hero never reads as a creature stack: Knight Errant on a chestnut charger, Enchanter on a white unicorn, Revenant on a skeleton horse, Mortician on a grey donkey with funeral plumes, Warlord on a war boar, Weatherwitch on a shaggy goat. Same layers and colours as faction-units (no faction layer, the 2000-character cap). Faces south-east, never mirrored. Recipes are never edited after generation: add a new id (new seed) instead. Candy Kingdom (bead border_marches-bzc.113, docs/design/FACTION_CANDY.md sections 7 and 10): the Nutcracker rides a candy-striped rocking horse and the Confectioner a marzipan pig, in the Candy palette of section 10.1 (candy-cane red #e03a3e, royal icing #fff4ec, strawberry frosting #e2589b, mint #7fd6b5, gingerbread #b86b34). The Deepforge (bead border_marches-bzc.132, docs/design/FACTION_DWARVES.md sections 7 and 10): the Thane rides a clockwork mountain ram with a wind-up key and the Artificer a walking copper kettle on two brass legs, in the palette of section 10.1 (brass #d9a634, copper #c7683a, verdigris #3aa38f, iron #4a4f57, steam white #f4f1ea, beards #c0562a and #b8b2a6); no black smoke, no yellow roofs or caps.",
+  "_doc": "Adventure-map sprites (large unit, 72x88, like the Lost World Chieftain of lost-world-hero) and 48x48 portraits of the six v0.2 hero classes. The faction docs do not say mounted or on foot; decision (bzc.14): every hero rides, as on a Heroes map, and each class has its own mount so a hero never reads as a creature stack: Knight Errant on a chestnut charger, Enchanter on a white unicorn, Revenant on a skeleton horse, Mortician on a grey donkey with funeral plumes, Warlord on a war boar, Weatherwitch on a shaggy goat. Same layers and colours as faction-units (no faction layer, the 2000-character cap). Faces south-east, never mirrored. Recipes are never edited after generation: add a new id (new seed) instead. Candy Kingdom (bead border_marches-bzc.113, docs/design/FACTION_CANDY.md sections 7 and 10): the Nutcracker rides a candy-striped rocking horse and the Confectioner a marzipan pig, in the Candy palette of section 10.1 (candy-cane red #e03a3e, royal icing #fff4ec, strawberry frosting #e2589b, mint #7fd6b5, gingerbread #b86b34). The Deepforge (bead border_marches-bzc.132, docs/design/FACTION_DWARVES.md sections 7 and 10): the Thane rides a clockwork mountain ram with a wind-up key and the Artificer a walking copper kettle on two brass legs, in the palette of section 10.1 (brass #d9a634, copper #c7683a, verdigris #3aa38f, iron #4a4f57, steam white #f4f1ea, beards #c0562a and #b8b2a6); no black smoke, no yellow roofs or caps. The Lost World (bead border_marches-bzc.214, docs/design/FACTION_LOST_WORLD.md sections 7 and 10): the Beastcaller is a cheerful cavewoman with wild red hair in a bone clip, a leopard-print cloak (light tan #d9a55b, bold dark-brown #5a3a1e spots) and a curled horn, riding a little stegosaurus in dino blue #2f5595 with orange #fe7500 back plates and a leaf saddle; the Chieftain keeps its lost-world-hero sprite and bust.",
   "shared": {
     "piece": {
       "outline": "single color black outline",
@@ -286,6 +286,156 @@
       "subject": "Subject: Artificer, a chunky cute dwarf inventor with a huge round head riding a walking copper teakettle seen from the front-right, filling the whole width: a bushy auburn #c0562a beard, a tall iron-grey top hat with brass goggles, a copper-brown coat, a brass tuning-fork staff with blue sparks raised; he sits on the lid of a big round copper #c7683a teakettle with a long curved spout pointing forward-right puffing a small white steam cloud, two round porthole eyes on its belly, walking on two long jointed brass #d9a634 bird legs with iron feet; the feet are the lowest thing.",
       "negative": "cauldron, pot of gold, leprechaun, green coat, black smoke, purple",
       "notes": "artificer-a#0 read as a leprechaun on a pot of gold (a spoutless cauldron on short feet, a green waistcoat); this take asks for a teakettle with a long spout on two long brass legs and a copper-brown coat."
+    },
+    {
+      "id": "beastcaller-a",
+      "concept": "BEASTCALLER",
+      "width": 72,
+      "height": 88,
+      "seed": 214101,
+      "options": "@piece",
+      "subject": "Subject: Beastcaller, a chunky cute cheerful cavewoman with a huge round head riding a little blue stegosaurus seen from the front-right, filling the whole width: tan skin, a happy grin, wild bright red hair in a cream bone clip, orange #fe7500 war paint, a leopard-print fur cloak of light tan #d9a55b with big bold dark-brown #5a3a1e spots, a big curled cream horn held up to her lips; the stegosaurus is deep blue #2f5595 with a cream belly, a friendly smiling face, big orange #fe7500 back plates, a spiked tail and a green leaf saddle; the feet are the lowest thing.",
+      "negative": "horse, raptor, armour, helmet, plain brown fur, tiger stripes, purple"
+    },
+    {
+      "id": "beastcaller-portrait-a",
+      "concept": "BEASTCALLER PORTRAIT",
+      "width": 48,
+      "height": 48,
+      "seed": 214111,
+      "fragments": ["style", "camera-portrait", "class-portrait"],
+      "options": "@portrait",
+      "subject": "Subject: Beastcaller portrait, head and shoulders of a chunky cute cheerful cavewoman beast-caller: golden tan skin, big friendly eyes, a happy grin, wild bright red hair tied up with a cream bone clip, orange #fe7500 war paint stripes on the cheeks, a leopard-print fur cloak of light tan #d9a55b with big bold dark-brown #5a3a1e spots over the shoulders, a big curled cream horn held beside her face.",
+      "negative": "stegosaurus, dinosaur, horse, armour, helmet, plain brown fur, tiger stripes, purple, blood"
+    },
+    {
+      "id": "beastcaller-b",
+      "concept": "BEASTCALLER",
+      "width": 72,
+      "height": 88,
+      "seed": 214102,
+      "options": "@piece",
+      "subject": "Subject: Beastcaller, a chunky cute cheerful cavewoman with a huge round head riding a little stegosaurus seen from the front-right, filling the whole width: tan skin, a happy grin, wild bright red hair in a cream bone clip, orange #fe7500 war paint, a leopard-print fur cloak of light tan #d9a55b with big bold dark-brown #5a3a1e spots, a big curled cream horn held up to her lips; the stegosaurus has deep navy blue #2f5595 hide, a cream belly, a small hornless smiling head, tall orange #fe7500 back plates, a spiked tail, a leaf saddle; the feet are the lowest thing.",
+      "negative": "horse, triceratops, horns on the head, light blue, armour, plain brown fur",
+      "notes": "beastcaller-a#0's mount read as a pale-blue horned triceratops; this take asks for a hornless head, deep navy hide and tall diamond back plates."
+    },
+    {
+      "id": "beastcaller-portrait-b",
+      "concept": "BEASTCALLER PORTRAIT",
+      "width": 48,
+      "height": 48,
+      "seed": 214112,
+      "fragments": ["style", "camera-portrait", "class-portrait"],
+      "options": "@portrait",
+      "subject": "Subject: Beastcaller portrait, head and shoulders of a chunky cute cheerful cavewoman beast-caller: light golden tan skin, big friendly eyes, wild bright red hair tied up with a cream bone clip, orange #fe7500 war paint stripes on the cheeks, a leopard-print fur cloak of light tan #d9a55b with big bold dark-brown #5a3a1e spots over the shoulders, blowing a curled cream horn trumpet held to her lips with both hands, its wide bell pointing forward.",
+      "negative": "stegosaurus, dinosaur, horse, armour, helmet, horns on the head, bull horns, plain brown fur, purple, blood",
+      "notes": "beastcaller-portrait-a#0's horn stood up beside her head like a bull horn growing from it; this take puts the horn at her lips."
+    },
+    {
+      "id": "beastcaller-c",
+      "concept": "BEASTCALLER",
+      "width": 72,
+      "height": 88,
+      "seed": 214103,
+      "options": "@piece",
+      "subject": "Subject: Beastcaller, a little deep navy blue #2f5595 stegosaurus walking with a chunky cute cheerful cavewoman riding on its back, seen from the front-right, filling the whole width: the stegosaurus has a tiny smooth smiling head low at the front, a cream belly, a high arched back with tall orange #fe7500 plates, a spiked tail and a leaf saddle; the cavewoman has a huge round head, a happy human face, wild bright red hair in a cream bone clip, a leopard-print fur cloak of light tan #d9a55b with big bold dark-brown #5a3a1e spots, and blows a curled cream trumpet; the feet are lowest.",
+      "negative": "rhino, triceratops, light blue, armour, plain brown fur",
+      "notes": "beastcaller-b#0 gave the rider a rhino-horned face and the mount horns again, on a grass plate; this take leads with the stegosaurus, calls the horn a trumpet and drops the horn words from the exclusions."
+    },
+    {
+      "id": "beastcaller-d",
+      "concept": "BEASTCALLER",
+      "width": 72,
+      "height": 88,
+      "seed": 214104,
+      "options": "@piece",
+      "subject": "Subject: Beastcaller, a little deep navy blue #2f5595 stegosaurus walking with a chunky cute cheerful cavewoman riding on its back, seen from the front-right, filling the whole width: the stegosaurus has a tiny smooth smiling head low at the front, a cream belly, a high arched back with tall orange #fe7500 plates, a spiked tail and a leaf saddle; the cavewoman has a huge round head, a happy human face, wild bright red hair in a cream bone clip, a leopard-print fur cloak of light tan #d9a55b with big bold dark-brown #5a3a1e spots, and blows a curled cream trumpet; the feet are lowest.",
+      "negative": "rhino, triceratops, light blue, armour, plain brown fur",
+      "notes": "Second seed of beastcaller-c."
+    },
+    {
+      "id": "beastcaller-portrait-c",
+      "concept": "BEASTCALLER PORTRAIT",
+      "width": 48,
+      "height": 48,
+      "seed": 214113,
+      "fragments": ["style", "camera-portrait", "class-portrait"],
+      "options": "@portrait",
+      "subject": "Subject: Beastcaller portrait, head and shoulders of a chunky cute cheerful cavewoman beast-caller: light golden tan skin, big friendly eyes, a happy grin, wild shaggy bright red hair tied with a cream bone clip, orange #fe7500 war paint stripes on the cheeks, a big light tan #d9a55b leopard-print fur cloak with big bold dark-brown #5a3a1e spots all over it covering both shoulders and the chest, a curled cream horn trumpet hanging on a leather cord at her chest.",
+      "negative": "stegosaurus, dinosaur, horse, armour, helmet, horns on the head, bull horns, plain brown fur, purple, blood",
+      "notes": "beastcaller-portrait-b#0's arms and horn hid the cloak; this take hangs the horn on a cord and asks for the leopard cloak over both shoulders and the chest, and wild hair."
+    },
+    {
+      "id": "beastcaller-portrait-d",
+      "concept": "BEASTCALLER PORTRAIT",
+      "width": 48,
+      "height": 48,
+      "seed": 214114,
+      "fragments": ["style", "camera-portrait", "class-portrait"],
+      "options": "@portrait",
+      "subject": "Subject: Beastcaller portrait, head and shoulders of a chunky cute cheerful cavewoman beast-caller: light golden tan skin, big friendly eyes, a happy grin, wild shaggy bright red hair tied with a cream bone clip, orange #fe7500 war paint stripes on the cheeks, a big light tan #d9a55b leopard-print fur cloak with big bold dark-brown #5a3a1e spots all over it covering both shoulders and the chest, a curled cream horn trumpet hanging on a leather cord at her chest.",
+      "negative": "stegosaurus, dinosaur, horse, armour, helmet, horns on the head, bull horns, plain brown fur, purple, blood",
+      "notes": "Second seed of beastcaller-portrait-c."
+    },
+    {
+      "id": "beastcaller-d-blue",
+      "concept": "BEASTCALLER",
+      "endpoint": "edit-image-pixen",
+      "fragments": [],
+      "width": 72,
+      "height": 88,
+      "seed": 214105,
+      "edit": { "take": "beastcaller-d#0" },
+      "subject": "Recolour only the stegosaurus's body: its violet-grey hide becomes deep navy blue #2f5595 with a darker #164271 shadow tone, the same blue as the Lost World raptors. Keep the rider, the orange back plates, the cream belly, the green leaf saddle, the pose, the thick black outline and the art style exactly the same.",
+      "notes": "beastcaller-d#0 is the design (wild orange-red hair with bone clips, a leopard cloak, a curled cream horn blown with a sound puff, a stegosaurus with big orange plates and a leaf saddle) but its hide is violet-grey, off the faction's dino blue."
+    },
+    {
+      "id": "beastcaller-d-leopard",
+      "concept": "BEASTCALLER",
+      "endpoint": "edit-image-pixen",
+      "fragments": [],
+      "width": 72,
+      "height": 88,
+      "seed": 214106,
+      "edit": { "take": "beastcaller-d-blue#1" },
+      "subject": "Change only the rider's fur cloak: make it a bold leopard-print skin, light tan #d9a55b with big round dark-brown #5a3a1e spots, at least five clear spots on her shoulders and chest. Keep the rider's face, hair, horn, pose, the blue stegosaurus, its orange plates and leaf saddle, the thick black outline and the art style exactly the same.",
+      "notes": "beastcaller-d-blue#1 has the faction's dino blue, but the rider's cloak shows only faint small spots at the collar, too weak for the section 10 leopard rule at native size."
+    },
+    {
+      "id": "beastcaller-portrait-b-leopard",
+      "concept": "BEASTCALLER PORTRAIT",
+      "endpoint": "edit-image-pixen",
+      "fragments": [],
+      "width": 48,
+      "height": 48,
+      "seed": 214115,
+      "edit": { "take": "beastcaller-portrait-b#0" },
+      "subject": "Change only her fur cloak: make it a bold leopard-print skin, light tan #d9a55b with big round dark-brown #5a3a1e spots, at least five clear spots across both shoulders and the chest around her arms. Keep her face, red hair, bone clip, the cream horn at her lips, the pose, the thick black outline and the art style exactly the same.",
+      "notes": "beastcaller-portrait-b#0 matches the accepted rider (orange-red curls, a bone clip, blowing a cream horn) but its cloak shows only a few spots on one shoulder; portrait-c#0 came back with a lion's face and portrait-d#0 with a horn standing up behind her head, so this edits the take whose face and horn are right."
+    },
+    {
+      "id": "beastcaller-portrait-e",
+      "concept": "BEASTCALLER PORTRAIT",
+      "width": 48,
+      "height": 48,
+      "seed": 214116,
+      "fragments": ["style", "camera-portrait", "class-portrait"],
+      "options": "@portrait",
+      "subject": "Subject: Beastcaller portrait, head and shoulders of a chunky cute cheerful cavewoman beast-caller: light golden tan skin, big friendly eyes, curly orange-red hair with two cream bone clips, orange #fe7500 war paint stripes on the cheeks, a wide shaggy leopard-print fur cloak of light tan #d9a55b with big bold dark-brown #5a3a1e spots draped over both shoulders and the chest, blowing a small curled cream horn held at her lips with one hand.",
+      "negative": "stegosaurus, dinosaur, horse, armour, helmet, horns on the head, bull horns, lion, cat, cookies, plain brown fur, purple, blood",
+      "notes": "beastcaller-portrait-b-leopard's cloak came back as round lumps with dark chips that read a little like cookies; this fresh take matches the accepted rider's curls and bone clips and asks for a shaggy cloak over both shoulders and a horn held in one hand."
+    },
+    {
+      "id": "beastcaller-portrait-f",
+      "concept": "BEASTCALLER PORTRAIT",
+      "width": 48,
+      "height": 48,
+      "seed": 214117,
+      "fragments": ["style", "camera-portrait", "class-portrait"],
+      "options": "@portrait",
+      "subject": "Subject: Beastcaller portrait, head and shoulders of a chunky cute cheerful cavewoman beast-caller: light golden tan skin, big friendly eyes, curly orange-red hair with two cream bone clips, orange #fe7500 war paint stripes on the cheeks, a wide shaggy leopard-print fur cloak of light tan #d9a55b with big bold dark-brown #5a3a1e spots draped over both shoulders and the chest, blowing a small curled cream horn held at her lips with one hand.",
+      "negative": "stegosaurus, dinosaur, horse, armour, helmet, horns on the head, bull horns, lion, cat, cookies, plain brown fur, purple, blood",
+      "notes": "Second seed of beastcaller-portrait-e."
     }
   ],
   "outputs": [
@@ -308,6 +458,8 @@
     { "path": "public/assets/units/hero-thane.png", "from": "thane-a#0", "width": 72, "height": 88 },
     { "path": "public/assets/portraits/hero-thane.png", "from": "thane-portrait-a#0", "width": 48, "height": 48 },
     { "path": "public/assets/units/hero-artificer.png", "from": "artificer-b#0", "width": 72, "height": 88 },
-    { "path": "public/assets/portraits/hero-artificer.png", "from": "artificer-portrait-a#0", "width": 48, "height": 48 }
+    { "path": "public/assets/portraits/hero-artificer.png", "from": "artificer-portrait-a#0", "width": 48, "height": 48 },
+    { "path": "public/assets/units/hero-beastcaller.png", "from": "beastcaller-d-leopard#1", "width": 72, "height": 88 },
+    { "path": "public/assets/portraits/hero-beastcaller.png", "from": "beastcaller-portrait-f#0", "width": 48, "height": 48 }
   ]
 }

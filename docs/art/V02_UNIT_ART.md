@@ -222,6 +222,7 @@ reads as a creature stack (72x88, like the Chieftain):
 | `confectioner` | `hero-confectioner` | marzipan pig (Candy Kingdom, bead `border_marches-bzc.113`) |
 | `thane` | `hero-thane` | clockwork mountain ram (Deepforge, bead `border_marches-bzc.132`) |
 | `artificer` | `hero-artificer` | walking copper teakettle on two brass legs (Deepforge, bead `border_marches-bzc.132`) |
+| `beastcaller` | `hero-beastcaller` | little blue stegosaurus with orange back plates and a leaf saddle (Lost World, bead `border_marches-bzc.214`) |
 
 Each class has a generated 48x48 bust (`portrait-hero-<class>`).
 
@@ -316,6 +317,50 @@ Review sheets: `.orchestration/screens/bzc132/` in the bead's worktree
 (`lineup-volcanic.png` and `lineup-grass.png` beside the other mounted
 heroes, `dwarves-portraits.png` beside existing busts, `takes-*.png` every
 take).
+
+## Lost World heroes (bead `border_marches-bzc.214`)
+
+The Lost World's magic class of
+[FACTION_LOST_WORLD.md](../design/FACTION_LOST_WORLD.md) sections 7 and
+10.2 was added to `class-heroes` the same way as the Deepforge's, in the
+palette of section 10.1 and under its leopard rule (every human of the
+faction wears a light tan `#d9a55b` skin with bold dark-brown `#5a3a1e`
+spots that read at native size): the Beastcaller, a cheerful cavewoman with
+orange-red curls in bone clips and a leopard cloak, blowing a curled cream
+horn, on a little dino-blue stegosaurus with big orange back plates and a
+leaf saddle, and her 48x48 bust. The Chieftain keeps the MVP sprite and
+bust of `lost-world-hero` (its spotted cape reads as leopard). Pixen takes
+kept giving the stegosaurus horns and a sky-blue or violet hide, so the
+accepted sprite is `beastcaller-d` (the right design, violet hide) recoloured
+to the dino blue by one edit (`beastcaller-d-blue`) and given bolder cloak
+spots by a second (`beastcaller-d-leopard`); its stegosaurus keeps two small
+head nubs, read as a cute toy. Its feet sit at row 79, a little higher on
+the canvas than the other mounted heroes (the measured feet place it). The
+bust was accepted on the seventh recipe (`beastcaller-portrait-f`); the
+others gave a horn standing up like a bull horn (twice), arms and horn
+hiding the cloak, a lion's face, bone clips standing like horns, and an
+edit whose spots came back as cookie-like lumps.
+
+The eight Lost World named heroes (section 8) have their own busts in
+`named-heroes`, each in a leopard-print skin: the four Chieftains with
+orange feather crowns on bone-white headbands and war paint, `grok` (Grok
+Thunderfoot: burly, shaggy brown hair and beard, a booming grin), `mogra`
+(Mogra Swiftclaw: a black ponytail, claw-mark war paint, a raptor-claw
+necklace), `ula` (Big Mama Ula: a curly black bun, a big laugh, bone
+earrings) and `tusk` (Old Tusk: bald, a long white beard, two tusk-like
+teeth, a stone axe); the four Beastcallers with bone hair clips, `ysra`
+(Ysra Fernwhisper: chestnut hair, a fern garland, a finger at her lips),
+`dura` (Granny Dura: a grey bun, a bone rattle with a green sprout), `orla`
+(Orla Bonesinger: black hair, singing with music notes, a bone necklace) and
+`imra` (Imra Eggwatcher: auburn buns, a nest of speckled eggs). The ids are
+the eight MVP stand-in Chieftain ids the design keeps. Mogra was re-rolled
+for a small bust and Orla for a cloak that went orange-red. Registered with
+the art faction `dinosaur` in `src/assets/v02-units.ts` (`HERO_ROWS`,
+`NAMED_HERO_ROWS`), `src/assets/unit-art.ts` (`HERO_CLASS_ART`) and
+`src/assets/unit-tops.ts`; the faction stays unavailable until its
+integration bead. Review sheets: `.orchestration/screens/bzc214/` in the
+bead's worktree (`lostworld-vs-deepforge-busts.png`, `lineup-mounted.png`,
+`takes-*.png` every take).
 
 ## Portraits
 

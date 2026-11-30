@@ -116,6 +116,8 @@ export const HERO_CLASS_ART: Readonly<Record<string, string>> = {
   // The Deepforge (FACTION_DWARVES.md section 10.2, bead bzc.132).
   thane: "hero-thane",
   artificer: "hero-artificer",
+  // The Lost World (FACTION_LOST_WORLD.md section 10.2, bead bzc.214).
+  beastcaller: "hero-beastcaller",
 };
 
 /** Drawn for a creature id with no art: a featureless shadow spirit. */

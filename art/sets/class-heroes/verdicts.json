@@ -123,5 +123,85 @@
     "verdict": "ACCEPTED",
     "notes": "Artificer: auburn-bearded dwarf in an iron-grey top hat with brass goggles and a copper-brown coat, a brass tuning-fork staff with blue sparks, sitting on a walking copper teakettle with a porthole eye, a long spout puffing white steam to the front-right and two brass legs with iron feet; the mount leads south-east; feet lowest; no longer reads as a leprechaun",
     "at": "2026-11-27T09:39:06.532Z"
+  },
+  "beastcaller-a#0": {
+    "verdict": "REJECTED",
+    "notes": "rider reads well (red hair, bone clip, leopard cloak, horn), but the mount reads as a horned triceratops in pale sky blue, not the faction's deep-blue stegosaurus with big back plates",
+    "at": "2026-11-30T15:55:10.438Z"
+  },
+  "beastcaller-portrait-a#0": {
+    "verdict": "REJECTED",
+    "notes": "leopard cloak and red hair read, but the curled horn sticks up beside her head like a bull horn growing from it (reads as a horned helmet), and the skin is a flat orange",
+    "at": "2026-11-30T15:55:10.493Z"
+  },
+  "beastcaller-b#0": {
+    "verdict": "REJECTED",
+    "notes": "the rider has a rhino-horned face, the mount is still horned, and both stand on a grass ground plate",
+    "at": "2026-11-30T16:00:21.134Z"
+  },
+  "beastcaller-portrait-b#0": {
+    "verdict": "REJECTED",
+    "notes": "cute and the horn reads at her lips, but her arms and the horn cover the chest: the leopard cloak shows only a few spots on one shoulder, and the tidy bun is not the wild hair of the class",
+    "at": "2026-11-30T16:00:21.190Z"
+  },
+  "beastcaller-c#0": {
+    "verdict": "REJECTED",
+    "notes": "a stegosaurus with plates at last, but the rider carries an unasked-for big axe, blows a tiny brass trumpet instead of a curled horn, and the mount keeps horns on its head",
+    "at": "2026-11-30T16:02:22.087Z"
+  },
+  "beastcaller-portrait-c#0": {
+    "verdict": "REJECTED",
+    "notes": "the face came back as a lion's (cat nose, whiskers, mane), not a cavewoman",
+    "at": "2026-11-30T16:04:35.073Z"
+  },
+  "beastcaller-portrait-d#0": {
+    "verdict": "REJECTED",
+    "notes": "a curled horn stands up behind her head like a bull horn again, and the figure is a small half-length rather than a bust",
+    "at": "2026-11-30T16:04:35.122Z"
+  },
+  "beastcaller-d#0": {
+    "verdict": "REJECTED",
+    "notes": "the design is right (orange-red curls with bone clips, leopard cloak, a curled cream horn blown with a sound puff, a stegosaurus with big orange plates and a leaf saddle) but the hide is violet-grey, off the dino blue; edited in beastcaller-d-blue",
+    "at": "2026-11-30T16:04:57.374Z"
+  },
+  "beastcaller-d-blue#0": {
+    "verdict": "REJECTED",
+    "notes": "navy hide, but darker and flatter than #1, losing the head against dark ground",
+    "at": "2026-11-30T16:04:57.424Z"
+  },
+  "beastcaller-d-blue#1": {
+    "verdict": "REJECTED",
+    "notes": "the dino blue is right, but the cloak shows only faint small spots at the collar; edited in beastcaller-d-leopard",
+    "at": "2026-11-30T16:04:57.472Z"
+  },
+  "beastcaller-d-leopard#0": {
+    "verdict": "REJECTED",
+    "notes": "fewer and smaller spots on the cloak than #1",
+    "at": "2026-11-30T16:04:57.520Z"
+  },
+  "beastcaller-d-leopard#1": {
+    "verdict": "ACCEPTED",
+    "notes": "Beastcaller: cheerful cavewoman with wild orange-red curls and bone clips blowing a curled cream horn (a sound puff at its end), leopard cloak with dark spots across the chest and shoulders, on a little dino-blue stegosaurus with big orange back plates and a leaf saddle; faces south-east like the other mounted heroes; its head keeps two small nubs, read as a cute toy stegosaurus",
+    "at": "2026-11-30T16:04:57.574Z"
+  },
+  "beastcaller-portrait-b-leopard#0": {
+    "verdict": "REJECTED",
+    "notes": "the cloak became round lumps with dark chips that read like chocolate-chip cookies, the Candy Kingdom's look",
+    "at": "2026-11-30T16:06:30.755Z"
+  },
+  "beastcaller-portrait-b-leopard#1": {
+    "verdict": "REJECTED",
+    "notes": "bolder spots than #0 but the same scalloped cookie-like lumps; portrait-f#0 is a cleaner shaggy leopard cloak",
+    "at": "2026-11-30T16:06:30.845Z"
+  },
+  "beastcaller-portrait-e#0": {
+    "verdict": "REJECTED",
+    "notes": "the bone clips stand up like two little horns and the figure is a hunched half-length, not a bust",
+    "at": "2026-11-30T16:06:30.933Z"
+  },
+  "beastcaller-portrait-f#0": {
+    "verdict": "ACCEPTED",
+    "notes": "Beastcaller bust: curly orange-red hair with two bone clips, orange war paint, blowing a curled cream horn, a shaggy leopard cloak with bold dark spots over both shoulders and the chest; matches the accepted rider (beastcaller-d-leopard#1) and fills the square",
+    "at": "2026-11-30T16:06:31.033Z"
   }
 }
