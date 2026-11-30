@@ -20,7 +20,7 @@ import type {
 import type { FxEvent } from "../../audio/fx.ts";
 import { spellFx } from "../../render/fx/spell-fx.ts";
 import type { ResolvedSpellFx } from "../../render/fx/spell-fx.ts";
-import { shotKind } from "../../render/fx/shots.ts";
+import { shotKind, shotLook } from "../../render/fx/shots.ts";
 import { battleCue } from "../../audio/cues.ts";
 
 /** Base durations in ms at speed 1. Each beat stays under 400 ms. */
@@ -185,7 +185,8 @@ function describe(
       const shooter = before.stacks.find((s) => s.id === e.stackId);
       const kind = shotKind(shooter?.creature.id ?? "");
       return {
-        base: DURATIONS.shot,
+        // Each projectile's own flight (a bullet is quick, a shell lobbed).
+        base: shotLook(kind).flight,
         reducedBase: 0,
         cues: [`battle.shot.${kind}` as FxEvent],
       };

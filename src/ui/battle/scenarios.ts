@@ -170,6 +170,63 @@ const SCENARIOS: Readonly<Record<string, Scenario>> = {
       ],
     },
   },
+  // Effect review (bead bzc.208): the Deepforge's guns and Stoke against
+  // the Candy Country's archers, Sticky and the dragon's breath.
+  workshop: {
+    terrain: "grass",
+    attacker: {
+      faction: "dwarves",
+      heroName: "Thane Brask",
+      stacks: [
+        ["tinker", 10, 3, 5],
+        ["rivet-gunner", 12, 1, 3],
+        ["mortar", 4, 0, 7],
+        ["steam-tank", 2, 4, 5],
+        ["ironclad", 1, 1, 9],
+        ["gyrocopter", 3, 3, 1],
+      ],
+    },
+    defender: {
+      faction: "candy",
+      heroName: null,
+      stacks: [
+        ["gingerbread-man", 20, 12, 4],
+        ["peppermint-archer", 12, 12, 5],
+        ["gummy-bear", 6, 9, 7],
+        ["rock-candy-dragon", 1, 5, 5],
+        ["taffy-wrangler", 8, 13, 5],
+        ["sugarplum", 4, 12, 2],
+      ],
+    },
+  },
+  // Effect review (bead bzc.208): the strays' shots and breath, and goblins
+  // ganging up and cleaving.
+  strays: {
+    terrain: "steppe",
+    attacker: {
+      faction: null,
+      heroName: "Captain Ruth",
+      stacks: [
+        ["newsie", 20, 1, 3],
+        ["crooner", 12, 0, 5],
+        ["rigger", 8, 1, 7],
+        ["gumshoe", 8, 0, 9],
+        ["fire-eater", 6, 4, 5],
+        ["rime-walrus", 3, 6, 6],
+      ],
+    },
+    defender: {
+      faction: "goblins",
+      heroName: null,
+      stacks: [
+        ["goblin", 30, 5, 4],
+        ["goblin", 30, 5, 6],
+        ["orc-warboss", 2, 5, 5],
+        ["ogre", 3, 13, 3],
+        ["bomb-chucker", 10, 13, 8],
+      ],
+    },
+  },
 };
 
 export function scenarioNames(): string[] {

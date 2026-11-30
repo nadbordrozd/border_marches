@@ -501,6 +501,12 @@ function drawUnit(
     ctx.globalAlpha = u.alpha * Math.min(1, u.flash) * 0.7;
     blitSquashed(ctx, silhouette(img), left, top, u.squash);
   }
+  if (u.glow && (u.glowK ?? 0) > 0) {
+    // A buff, debuff or cast glow (bzc.208), in quarter steps.
+    ctx.globalAlpha =
+      u.alpha * (Math.ceil(Math.min(1, u.glowK ?? 0) * 4) / 4) * 0.55;
+    blitSquashed(ctx, silhouette(img, u.glow), left, top, u.squash);
+  }
   if (swimming) {
     ctx.restore();
     drawRipple(ctx, u.x, waterline, footW / 2 + 6, now, reduced, u.alpha);

@@ -81,7 +81,7 @@ describe("effect registry", () => {
     expect(shotKind("longbowman")).toBe("arrow");
     expect(shotKind("bomb-chucker")).toBe("bomb");
     expect(shotKind("banshee")).toBe("wail");
-    expect(shotKind("not-a-shooter")).toBe("arrow");
+    expect(shotKind("not-a-shooter")).toBe("rock");
     for (const k of SHOT_KINDS) expect(shotLook(k)).toBeDefined();
   });
 

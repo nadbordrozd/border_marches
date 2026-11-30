@@ -77,7 +77,11 @@ async function waitFor(expression, what, timeout = 30000) {
   throw new Error(`timed out waiting for ${what}`);
 }
 
-const want = (name) => ONLY === null || ONLY.has(name);
+// A name ending in "*" picks every strip that starts with it ("208-*").
+const want = (name) =>
+  ONLY === null ||
+  ONLY.has(name) ||
+  [...ONLY].some((o) => o.endsWith("*") && name.startsWith(o.slice(0, -1)));
 
 async function shot(name, clip) {
   const r = await send("Page.captureScreenshot", {
@@ -212,6 +216,152 @@ async function battleStrips() {
   await strip(
     "restless-getup2",
     `${RESTLESS}&strip=cast&spell=the-sky-falls&targets=hex:3.5&until=getUp&frames=8&t1=1400&crop=auto&label=Restless: get-up from remains`,
+  );
+  await bzc208Strips();
+}
+
+const WORKSHOP = "scenario=workshop&magic=1";
+const STRAYS = "scenario=strays&magic=1";
+
+/** Bead bzc.208: a projectile per shooter, blows, areas, buffs, debuffs. */
+async function bzc208Strips() {
+  const s = (name, query) => strip(name, `${query}&frames=8&crop=auto&cols=4`);
+  // Shots and throws: the whole flight, then a 3x close-up half way.
+  const SHOTS = [
+    ["arrow", `${REALM}&active=a1&target=d1`, "Longbowman: arrow", 240],
+    [
+      "peppermint",
+      `${WORKSHOP}&active=d1&target=a1`,
+      "Peppermint Archer: striped arrow",
+      240,
+    ],
+    [
+      "rivet",
+      `${WORKSHOP}&active=a1&target=d1`,
+      "Rivet Gunner: hot rivet (and Burning)",
+      180,
+    ],
+    [
+      "mortar",
+      `${WORKSHOP}&active=a2&target=d1`,
+      "Mortar: shell lob, Shellburst area",
+      360,
+    ],
+    [
+      "cannonball",
+      `${WORKSHOP}&active=a4&target=d0`,
+      "Ironclad: cannonball",
+      220,
+    ],
+    [
+      "newspaper",
+      `${STRAYS}&active=a0&target=d4`,
+      "Newsie: thrown newspaper",
+      280,
+    ],
+    [
+      "notes-debuff",
+      `${STRAYS}&active=a1&target=d3`,
+      "Crooner: sung note, Mollified (debuff)",
+      300,
+    ],
+    ["spanner", `${STRAYS}&active=a2&target=d4`, "Rigger: thrown spanner", 260],
+    [
+      "bullet-debuff",
+      `${STRAYS}&active=a3&target=d3`,
+      "Gumshoe: pistol shot, Venomed (debuff)",
+      150,
+    ],
+    [
+      "bomb",
+      `${STRAYS}&active=d4&target=a5`,
+      "Bomb Chucker: lit bomb, Splash Bomb area",
+      320,
+    ],
+    [
+      "wail",
+      `${RESTLESS}&active=a2&target=d1`,
+      "Banshee: wail, Wail area",
+      280,
+    ],
+  ];
+  for (const [kind, where, label, flight] of SHOTS) {
+    const long = kind.endsWith("debuff") ? 900 : 640;
+    await s(
+      `208-shot-${kind}`,
+      `${where}&strip=shoot&from=shoot&t1=${long}&label=${label}`,
+    );
+    await s(
+      `208-close-${kind}`,
+      `${where}&strip=shoot&from=shoot&crop=mid&zoom=3&frames=4&t0=${Math.round(flight * 0.2)}&t1=${Math.round(flight * 0.8)}&label=${label} (3x, in flight)`,
+    );
+  }
+  // Melee.
+  await s(
+    "208-melee-thrust-counter",
+    `${REALM}&active=a4&strip=attack&from=attack&t1=900&label=Knight: lance thrust, the counter`,
+  );
+  await s(
+    "208-melee-gang-up",
+    `${STRAYS}&active=d0&strip=attack&target=a4&from=attack&t1=700&label=Goblins gang up (slash)`,
+  );
+  await s(
+    "208-melee-shield-wall",
+    `${REALM}&active=d1&strip=attack&target=a4&from=attack&t1=700&label=Wolf Riders bite, Shield Wall`,
+  );
+  await s(
+    "208-melee-cleave",
+    `${STRAYS}&active=d2&strip=attack&target=a4&from=attack&t1=700&label=Orc Warboss: Cleave area`,
+  );
+  await s(
+    "208-melee-fire-breath",
+    `${STRAYS}&active=a4&strip=attack&target=d2&from=attack&t1=700&label=Fire-Eater: Fire Breath area`,
+  );
+  await s(
+    "208-melee-crystal-breath-sticky",
+    `${WORKSHOP}&active=d3&strip=attack&target=a3&from=attack&t1=700&label=Rock Candy Dragon: bite, Crystal Breath, Sticky`,
+  );
+  await s(
+    "208-melee-claw",
+    `${RESTLESS}&active=a1&strip=attack&from=attack&t1=700&label=Ghoul: claws`,
+  );
+  // Each blow at 3x, as it lands.
+  const BLOWS = [
+    ["thrust", `${REALM}&active=a4`, "Knight: lance thrust"],
+    ["slash", `${STRAYS}&active=d0&target=a4`, "Goblins: slash, Gang Up"],
+    ["bite", `${REALM}&active=d1&target=a4`, "Wolf Riders: bite, Shield Wall"],
+    ["claw", `${RESTLESS}&active=a1`, "Ghoul: claws"],
+    ["bash", `${HORDE}&active=a4`, "Ogres: bash"],
+  ];
+  for (const [style, where, label] of BLOWS)
+    await s(
+      `208-close-blow-${style}`,
+      `${where}&strip=attack&from=damage&t0=0&t1=240&crop=target&zoom=3&frames=4&label=${label} (3x)`,
+    );
+  // Buffs, debuffs, Stoke, an ability, an area spell.
+  await s(
+    "208-buff-thornskin",
+    `${REALM}&strip=cast&spell=thornskin&targets=a0&from=condition&t0=-80&t1=480&label=Buff: Thornskin`,
+  );
+  await s(
+    "208-debuff-bad-omen",
+    `${REALM}&strip=cast&spell=bad-omen&targets=d0&from=condition&t0=-80&t1=480&label=Debuff: Bad Omen`,
+  );
+  await s(
+    "208-stoke",
+    `${WORKSHOP}&active=a0&strip=defend&from=condition&t0=-40&t1=520&label=Stoke: Defend gains Steam (buff)`,
+  );
+  await s(
+    "208-ability-patch-up",
+    `${WORKSHOP}&active=a0&strip=ability&ability=patch-up&targets=a3&from=ability&t1=600&label=Tinker: Patch Up`,
+  );
+  await s(
+    "208-area-thunderclap",
+    `${REALM}&strip=cast&spell=thunderclap&targets=hex:9.5&from=heroAct&t0=100&t1=900&label=Area spell: Thunderclap`,
+  );
+  await s(
+    "208-death-rise-again",
+    `${RESTLESS}&strip=cast&spell=the-sky-falls&targets=hex:3.5&until=getUp&t1=1400&label=Death and Rise Again`,
   );
 }
 

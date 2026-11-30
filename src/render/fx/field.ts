@@ -89,11 +89,58 @@ export type FxSpec =
       readonly x1: number;
       readonly y1: number;
       readonly arc: number;
-      /** "arrow" draws an oriented shaft; otherwise a sprite. */
-      readonly shape: ShapeId | "arrow";
+      /**
+       * "arrow" draws an oriented shaft, "streak" an oriented hot line
+       * (rivets, bullets); otherwise a sprite.
+       */
+      readonly shape: MissileShape;
       readonly pal: Palette;
       readonly trail?: number;
       readonly frames?: readonly ShapeId[] | undefined;
+      /** Length of an arrow or streak (default 10). */
+      readonly len?: number | undefined;
+      /** A striped arrow shaft (pal[2] and pal[4]): the Peppermint arrow. */
+      readonly stripe?: boolean | undefined;
+      /** Sideways weave along the path (px): sung notes. */
+      readonly wave?: number | undefined;
+      /** The trail's own colours (smoke behind a bomb). */
+      readonly trailPal?: Palette | undefined;
+    }
+  | {
+      /**
+       * A blade's sweep: a crescent of pixels along a circle of radius `r`
+       * round (x, y), from angle a0 to a1, drawn on and then gone.
+       */
+      readonly kind: "slash";
+      readonly x: number;
+      readonly y: number;
+      readonly r: number;
+      readonly a0: number;
+      readonly a1: number;
+      readonly pal: Palette;
+      /** Thickest width at the middle of the crescent (default 3). */
+      readonly width?: number;
+      /** Squashes the circle vertically (a sweep along the ground). */
+      readonly flat?: number;
+    }
+  | {
+      /** Claw marks: `n` parallel strokes of `len` at `angle`, raked on. */
+      readonly kind: "rake";
+      readonly x: number;
+      readonly y: number;
+      readonly len: number;
+      readonly angle: number;
+      readonly n: number;
+      readonly gap: number;
+      readonly pal: Palette;
+    }
+  | {
+      /** A hex of an area lit up: a pointy-top outline and a light fill. */
+      readonly kind: "hex";
+      readonly x: number;
+      readonly y: number;
+      readonly r: number;
+      readonly pal: Palette;
     }
   | {
       /** A clock hand sweeping `turns` turns round (x, y). */
@@ -125,6 +172,9 @@ export type FxSpec =
     };
 
 export type Fx = FxSpec & Timing;
+
+/** What a missile looks like in flight. */
+export type MissileShape = ShapeId | "arrow" | "streak";
 
 /** Where and how fast new effects start. */
 export interface FxClock {
@@ -284,10 +334,34 @@ function missileAt(
   k: number,
 ): [number, number] {
   const c = Math.max(0, Math.min(1, k));
-  return [
-    f.x0 + (f.x1 - f.x0) * c,
-    f.y0 + (f.y1 - f.y0) * c - Math.sin(Math.PI * c) * f.arc,
-  ];
+  const x = f.x0 + (f.x1 - f.x0) * c;
+  const y = f.y0 + (f.y1 - f.y0) * c - Math.sin(Math.PI * c) * f.arc;
+  if (!f.wave) return [x, y];
+  // Weave across the line of flight, calm at both ends.
+  const dx = f.x1 - f.x0;
+  const dy = f.y1 - f.y0;
+  const len = Math.hypot(dx, dy) || 1;
+  const w = Math.sin(c * Math.PI * 4) * Math.sin(Math.PI * c) * f.wave;
+  return [x - (dy / len) * w, y + (dx / len) * w];
+}
+
+/** The unit vector a missile flies along at `k`. */
+function missileDir(
+  f: Extract<Fx, { kind: "missile" }>,
+  k: number,
+): [number, number] {
+  const [x, y] = missileAt(f, k);
+  const [bx, by] = missileAt(f, k - 0.06);
+  const dx = x - bx;
+  const dy = y - by;
+  const len = Math.hypot(dx, dy);
+  if (len < 0.001) {
+    const ex = f.x1 - f.x0;
+    const ey = f.y1 - f.y0;
+    const l = Math.hypot(ex, ey) || 1;
+    return [ex / l, ey / l];
+  }
+  return [dx / len, dy / len];
 }
 
 function drawOne(ctx: Ctx, f: Fx, lt: number): void {
@@ -420,6 +494,7 @@ function drawOne(ctx: Ctx, f: Fx, lt: number): void {
       if (k > 1) return;
       const [x, y] = missileAt(f, k);
       const trail = f.trail ?? 4;
+      const tp = f.trailPal ?? f.pal;
       for (let i = trail; i >= 1; i--) {
         const [tx, ty] = missileAt(f, k - i * 0.045);
         if (k - i * 0.045 < 0) continue;
@@ -428,33 +503,45 @@ function drawOne(ctx: Ctx, f: Fx, lt: number): void {
           tx,
           ty,
           i > trail / 2 ? 1 : 2,
-          (i > trail / 2 ? f.pal[2] : f.pal[1]) as string,
+          (i > trail / 2 ? tp[2] : tp[1]) as string,
         );
       }
       ctx.globalAlpha = 1;
       if (f.shape === "arrow") {
-        const [bx, by] = missileAt(f, k - 0.06);
-        const dx = x - bx;
-        const dy = y - by;
-        const len = Math.hypot(dx, dy) || 1;
-        const ux = dx / len;
-        const uy = dy / len;
-        pixLine(ctx, x - ux * 10, y - uy * 10, x, y, 1, f.pal[2] as string);
+        const [ux, uy] = missileDir(f, k);
+        const l = f.len ?? 10;
+        const tx = x - ux * l;
+        const ty = y - uy * l;
+        // A dark edge first so the thin shaft reads on any ground.
+        pixLine(ctx, tx, ty, x, y, 3, OUTLINE);
+        if (f.stripe) {
+          for (let i = 0; i <= l; i++)
+            sq(
+              ctx,
+              x - ux * i,
+              y - uy * i,
+              1,
+              (Math.floor(i / 2) % 2 === 0 ? f.pal[2] : f.pal[4]) as string,
+            );
+        } else pixLine(ctx, tx, ty, x, y, 1, f.pal[2] as string);
+        sq(ctx, x + ux, y + uy, 3, OUTLINE);
         sq(ctx, x, y, 2, f.pal[0] as string);
-        sq(
-          ctx,
-          x - ux * 10 - uy * 2,
-          y - uy * 10 + ux * 2,
-          1,
-          f.pal[1] as string,
-        );
-        sq(
-          ctx,
-          x - ux * 10 + uy * 2,
-          y - uy * 10 - ux * 2,
-          1,
-          f.pal[1] as string,
-        );
+        for (const side of [-1, 1]) {
+          const fx = tx - uy * 2 * side;
+          const fy = ty + ux * 2 * side;
+          sq(ctx, fx, fy, 2, OUTLINE);
+          sq(ctx, fx, fy, 1, f.pal[1] as string);
+        }
+        return;
+      }
+      if (f.shape === "streak") {
+        // A hot line: dull tail, bright body, white tip.
+        const [ux, uy] = missileDir(f, k);
+        const l = f.len ?? 10;
+        pixLine(ctx, x - ux * l, y - uy * l, x, y, 1, f.pal[2] as string);
+        const h = l * 0.5;
+        pixLine(ctx, x - ux * h, y - uy * h, x, y, 2, f.pal[1] as string);
+        sq(ctx, x, y, 3, f.pal[0] as string);
         return;
       }
       const shape =
@@ -462,6 +549,93 @@ function drawOne(ctx: Ctx, f: Fx, lt: number): void {
           ? (f.frames[Math.floor(lt / 70) % f.frames.length] ?? f.shape)
           : f.shape;
       drawSprite(ctx, shape, f.pal, x, y);
+      return;
+    }
+    case "slash": {
+      // Drawn on over the first 40%, then thins and is gone from its tail.
+      const grow = Math.min(1, k / 0.4);
+      const thin = k < 0.5 ? 1 : Math.max(0, 1 - (k - 0.5) / 0.5);
+      const width = Math.max(1, Math.round((f.width ?? 3) * thin));
+      const flat = f.flat ?? 1;
+      const span = (f.a1 - f.a0) * grow;
+      const n = Math.max(4, Math.ceil(Math.abs(span) * f.r));
+      const start = k < 0.4 ? 0 : (k - 0.4) / 0.6;
+      for (let pass = 0; pass < 2; pass++) {
+        for (let i = 0; i <= n; i++) {
+          const t = i / n;
+          if (t < start * 0.8) continue;
+          const a = f.a0 + span * t;
+          // The crescent is thickest in its middle.
+          const w = Math.max(1, Math.round(width * Math.sin(Math.PI * t)));
+          const px = f.x + Math.cos(a) * f.r;
+          const py = f.y + Math.sin(a) * f.r * flat;
+          if (pass === 0) sq(ctx, px, py, w + 2, OUTLINE);
+          else
+            sq(
+              ctx,
+              px,
+              py,
+              w,
+              (t > 0.75 ? f.pal[0] : t > 0.3 ? f.pal[1] : f.pal[2]) as string,
+            );
+        }
+      }
+      return;
+    }
+    case "rake": {
+      const grow = Math.min(1, k / 0.35);
+      ctx.globalAlpha = stepAlpha(k < 0.6 ? 1 : (1 - k) / 0.4);
+      const ux = Math.cos(f.angle);
+      const uy = Math.sin(f.angle);
+      for (let pass = 0; pass < 2; pass++)
+        for (let i = 0; i < f.n; i++) {
+          const off = (i - (f.n - 1) / 2) * f.gap;
+          // Each stroke starts a little after the one before it.
+          const g = Math.max(0, Math.min(1, grow * 1.4 - i * 0.15));
+          if (g <= 0) continue;
+          const sx = f.x - ux * f.len * 0.5 - uy * off;
+          const sy = f.y - uy * f.len * 0.5 + ux * off;
+          const ex = sx + ux * f.len * g;
+          const ey = sy + uy * f.len * g;
+          if (pass === 0) pixLine(ctx, sx, sy, ex, ey, 4, OUTLINE);
+          else {
+            pixLine(ctx, sx, sy, ex, ey, 2, f.pal[1] as string);
+            sq(ctx, ex, ey, 2, f.pal[0] as string);
+          }
+        }
+      return;
+    }
+    case "hex": {
+      // Flashes on, holds, fades in quarter steps.
+      const a = k < 0.15 ? k / 0.15 : k > 0.6 ? (1 - k) / 0.4 : 1;
+      const pts: [number, number][] = [];
+      for (let i = 0; i < 6; i++) {
+        const ang = (Math.PI / 180) * (60 * i - 90);
+        pts.push([f.x + f.r * Math.cos(ang), f.y + f.r * Math.sin(ang)]);
+      }
+      ctx.globalAlpha = stepAlpha(a) * 0.35;
+      ctx.fillStyle = f.pal[1] as string;
+      ctx.beginPath();
+      pts.forEach(([px, py], i) =>
+        i === 0 ? ctx.moveTo(px, py) : ctx.lineTo(px, py),
+      );
+      ctx.closePath();
+      ctx.fill();
+      ctx.globalAlpha = stepAlpha(a);
+      for (let pass = 0; pass < 2; pass++)
+        for (let i = 0; i < 6; i++) {
+          const [ax, ay] = pts[i] as [number, number];
+          const [bx, by] = pts[(i + 1) % 6] as [number, number];
+          pixLine(
+            ctx,
+            ax,
+            ay,
+            bx,
+            by,
+            pass === 0 ? 4 : 2,
+            pass === 0 ? OUTLINE : (f.pal[0] as string),
+          );
+        }
       return;
     }
     case "hand": {

@@ -49,6 +49,12 @@ export interface UnitView {
   squash: number;
   /** Pixels above the ground (Launched arcs); the shadow stays below. */
   lift: number;
+  /**
+   * A coloured glow over the sprite (bead bzc.208): gold as a buff lands,
+   * violet for a debuff, the school's colour on a caster; `glowK` 0..1.
+   */
+  glow?: string | undefined;
+  glowK?: number | undefined;
 }
 
 /** A condition icon popping on (landed) or fading off (expired). */
@@ -249,6 +255,7 @@ export function syncScene(scene: Scene, state: BattleState): void {
     view.flash = 0;
     view.squash = 1;
     view.lift = 0;
+    view.glowK = 0;
     view.visible = isAlive(s);
     view.pips = conditionPips(state, s.id);
     view.side = s.side;

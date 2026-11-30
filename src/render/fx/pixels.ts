@@ -73,6 +73,36 @@ export const SHAPES = {
     "3...3...3",
   ],
   pennant: ["1111.", "12221", "1111.", "4....", "4...."],
+  // Projectiles and impacts (bead bzc.208), drawn at native size.
+  /** A lit bomb: fuse (4) and spark (5); bomb2 is the spark's flicker. */
+  bomb: ["...5", "..4.", ".12.", "1223", "2233", ".33."],
+  bomb2: ["..5.", "..4.", ".12.", "1223", "2233", ".33."],
+  /** A cannonball. */
+  ball: [".12.", "1223", "2233", ".33."],
+  /** A mortar shell with its burning fuse (5). */
+  shell: ["..5..", ".122.", "12223", "12233", ".233."],
+  shell2: [".5...", ".122.", "12223", "12233", ".233."],
+  /** A folded newspaper tumbling: flat, then end-on. */
+  news: ["111111", "133131", "111111", "131331"],
+  news2: ["1111", "1311", "1131", "1111", "1311", "1111"],
+  /** A music note. */
+  note: ["..11", "..12", "..1.", "..1.", "221.", "22.."],
+  /** A spanner tumbling end over end. */
+  spanner: ["1.1...", "111...", ".122..", "..222.", "...223", "....33"],
+  spanner2: ["....33", "...223", "..222.", ".122..", "111...", "1.1..."],
+  /** A peppermint swirl (white 1, red 5). */
+  mint: [".515.", "51155", "15151", "55115", ".515."],
+  /** A heal cross. */
+  plus: ["..11..", "..12..", "111222", "122233", "..23..", "..33.."],
+  /** Buff and debuff chevrons. */
+  up: ["..1..", ".121.", "12.21"],
+  down: ["21.12", ".212.", "..2.."],
+  /** Shield Wall's shield (5: its cross). */
+  shield: ["11111", "12521", "15551", "12521", ".121.", "..1.."],
+  /** Sticky goo: a drip. */
+  goo: ["11111", "12221", ".2.2.", ".2..."],
+  /** A puff of smoke or steam. */
+  puff: [".11.", "1112", "1222", ".22."],
 } as const satisfies Record<string, readonly string[]>;
 
 export type ShapeId = keyof typeof SHAPES;
@@ -190,4 +220,23 @@ export const PALETTES = {
   bomb: ["#8a8a8a", "#3b3b3b", "#222222", "#0d0b08", "#ffb040"],
   shade: ["#e8e0f0", "#a89cc0", "#5a4e78", "#1e1830"],
   white: ["#ffffff", "#f0e6c8", "#a89c80", "#2a2412"],
+  // Bead bzc.208: projectiles, impacts, buffs and debuffs.
+  /** Peppermint arrow: white head, mint fletching, red-and-white shaft. */
+  peppermint: ["#ffffff", "#8ff0c8", "#fff4f4", "#4a0a14", "#e8203c"],
+  candy: ["#ffffff", "#ffd8e0", "#c81e3a", "#4a0a14", "#e8203c"],
+  rivet: ["#ffffff", "#ffe080", "#ff8a2a", "#7a2a0a"],
+  bullet: ["#ffffff", "#fff0b0", "#c8a040", "#4a3a10"],
+  iron: ["#9a9a9a", "#4a4a4a", "#262626", "#0d0b08", "#ffb040"],
+  paper: ["#f4efe0", "#d8d0bc", "#5a5448", "#2a2418"],
+  notes: ["#fff4f8", "#ff9ac8", "#c04a8a", "#4a1a38"],
+  steel: ["#f0f4f8", "#a8b4c0", "#5a6470", "#1e242a", "#f2c14e"],
+  smoke: ["#f4f0ea", "#c8c2b8", "#8a8478", "#3a3630"],
+  steam: ["#ffffff", "#eef4f8", "#c4d0d8", "#5a6870"],
+  /** A buff: warm gold. */
+  boon: ["#fffbe0", "#ffd65c", "#e8902a", "#5a3a0a"],
+  /** A debuff: cool violet. */
+  bane: ["#ece6ff", "#a48cff", "#5a3ab8", "#1c1240"],
+  heal: ["#f0ffe0", "#8cf05a", "#3a9e2e", "#123a10"],
+  taffy: ["#fff0f8", "#ff9ad0", "#c8508e", "#4a1430"],
+  crystal: ["#ffffff", "#ffc8f0", "#c070e0", "#3a1a58", "#a8f0ff"],
 } as const satisfies Record<string, Palette>;

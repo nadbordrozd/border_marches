@@ -22,7 +22,15 @@ import type {
   Hex,
   StackId,
 } from "../../core/battle/index.ts";
-import { act, hasAct } from "../../core/battle/index.ts";
+import {
+  ability,
+  act,
+  hasAct,
+  hexDistance,
+  inBounds,
+  neighbors,
+  sameHex,
+} from "../../core/battle/index.ts";
 import { fxCues } from "../../audio/fx.ts";
 import {
   discHexes,
@@ -54,6 +62,7 @@ import {
   groundSpawn,
   impact,
   schoolImpact,
+  schoolPalette,
   sparkle,
   spellBeam,
   spellBolt,
@@ -64,7 +73,28 @@ import {
 import type { Pt } from "../../render/fx/emit.ts";
 import type { FxClock } from "../../render/fx/field.ts";
 import { PALETTES, SCHOOL_PALETTES } from "../../render/fx/pixels.ts";
-import { launchShot, shotKind, shotSplash } from "../../render/fx/shots.ts";
+import {
+  launchShot,
+  shotKind,
+  shotLook,
+  shotMuzzle,
+  shotSplash,
+} from "../../render/fx/shots.ts";
+import {
+  AREA_ATTACKS,
+  abilityAct,
+  abilityLook,
+  areaAttack,
+  conditionAura,
+  gangUp,
+  healRise,
+  meleeBlow,
+  meleeStyle,
+  shieldWall,
+  steamPuffs,
+  stickyGoo,
+} from "../../render/fx/strikes.ts";
+import type { AreaStyle } from "../../render/fx/strikes.ts";
 import type { ResolvedSpellFx } from "../../render/fx/spell-fx.ts";
 import { DURATIONS, hopDuration, planBatch } from "./schedule.ts";
 import type { Beat } from "./schedule.ts";
@@ -118,6 +148,16 @@ export class Animator {
   reduced = false;
   /** The shot in flight, for its splash on landing. */
   private lastShot: ShotKind = "arrow";
+  /** An attack's area, drawn when its blow lands (bzc.208). */
+  private pendingArea: {
+    readonly targetId: StackId | null;
+    readonly style: AreaStyle;
+    readonly centre: Pt;
+    readonly hexes: readonly Pt[];
+    readonly from: Pt;
+  } | null = null;
+  /** The beat being played. */
+  private currentBeat: Beat | null = null;
   /** The batch being played (casts look ahead to their consequences). */
   private batch: {
     beats: readonly Beat[];
@@ -255,17 +295,156 @@ export class Animator {
     const y0 = u.y;
     const dx = (t.x - x0) * 0.38;
     const dy = (t.y - y0) * 0.38;
-    // Wind up a little, thrust, come back.
-    await this.tween(DURATIONS.lunge, (k) => {
+    // Wind up a little and thrust: the blow lands at the peak (the next
+    // beat, its damage), while the striker steps back on its own.
+    const out = DURATIONS.lunge * 0.6;
+    await this.tween(out, (k) => {
       const s =
-        k < 0.25
-          ? -0.12 * Math.sin((k / 0.25) * Math.PI)
-          : Math.sin(((k - 0.25) / 0.75) * Math.PI);
+        k < 0.4
+          ? -0.12 * Math.sin((k / 0.4) * Math.PI)
+          : Math.sin(((k - 0.4) / 0.6) * (Math.PI / 2));
       u.x = Math.round(x0 + dx * s);
       u.y = Math.round(y0 + dy * s);
     });
-    u.x = x0;
-    u.y = y0;
+    void this.tween(DURATIONS.lunge - out, (k) => {
+      const s = Math.cos(k * (Math.PI / 2));
+      u.x = Math.round(x0 + dx * s);
+      u.y = Math.round(y0 + dy * s);
+    }).then(() => {
+      u.x = x0;
+      u.y = y0;
+    });
+  }
+
+  /** A glow over a stack that swells and fades (buff, debuff, cast). */
+  private glow(beat: Beat, u: UnitView, color: string, ms: number): void {
+    if (!this.moving(beat)) return;
+    u.glow = color;
+    void this.tween(ms, (k) => {
+      u.glowK = Math.sin(Math.PI * k);
+    }).then(() => {
+      u.glowK = 0;
+    });
+  }
+
+  /** Where a stack stands at this point of the batch (after its walks). */
+  private hexNow(id: StackId, beat: Beat): Hex | null {
+    const b = this.batch;
+    if (!b) return null;
+    let hex: Hex | null = b.before.stacks.find((s) => s.id === id)?.hex ?? null;
+    for (const x of b.beats) {
+      if (x.order >= beat.order) break;
+      if (x.event.type === "move" && x.event.stackId === id) hex = x.event.to;
+    }
+    return hex;
+  }
+
+  /**
+   * The area an attack or shot also strikes (splash, breath, cleave,
+   * stomp), to be drawn when its blow lands on the target.
+   */
+  private planArea(
+    beat: Beat,
+    id: StackId,
+    targetId: StackId | null,
+    targetHex: Hex | null,
+    kind: "melee" | "shot",
+  ): void {
+    this.pendingArea = null;
+    const b = this.batch;
+    const stack = b?.before.stacks.find((s) => s.id === id);
+    const from = this.hexNow(id, beat);
+    const target =
+      targetHex ?? (targetId === null ? null : this.hexNow(targetId, beat));
+    if (!b || !stack || !from || !target) return;
+    for (const a of stack.creature.abilities) {
+      const look = AREA_ATTACKS[a];
+      if (!look) continue;
+      let hexes: Hex[] = [];
+      try {
+        const def = ability(a);
+        if (targetHex !== null && def.shotArea)
+          hexes = def.shotArea(b.before, targetHex);
+        else if (def.strikeArea) hexes = def.strikeArea(from, target, kind);
+        else if (kind === "melee")
+          hexes = (
+            look.around === "self" ? neighbors(from) : neighbors(target)
+          ).filter((h) => !sameHex(h, target));
+      } catch {
+        hexes = [];
+      }
+      hexes = hexes.filter(inBounds);
+      if (hexes.length === 0) continue;
+      const u = this.unit(id);
+      const centreHex = look.around === "self" ? from : target;
+      const c = hexToStage(centreHex);
+      this.pendingArea = {
+        targetId,
+        style: look.style,
+        centre: { x: c.x, y: c.y + 6 },
+        hexes: hexes.map((h) => {
+          const p = hexToStage(h);
+          return { x: p.x, y: p.y + 6 };
+        }),
+        from: u ? { x: u.x, y: u.y - 30 } : { x: c.x, y: c.y },
+      };
+      return;
+    }
+  }
+
+  /** Draws the planned area, once, as its blow lands. */
+  private landArea(targetId: StackId | null): void {
+    const a = this.pendingArea;
+    if (!a || a.targetId !== targetId) return;
+    this.pendingArea = null;
+    areaAttack(this.scene.fx, this.clock, a.style, a.centre, a.hexes, a.from);
+  }
+
+  /** Friends of `ownerSide` next to `hex` that have the ability `id`. */
+  private nextTo(hex: Hex, side: BattleSide, id: string, not: StackId): Pt[] {
+    const b = this.batch;
+    if (!b) return [];
+    const out: Pt[] = [];
+    for (const s of b.before.stacks) {
+      if (s.id === not || s.side !== side || s.count <= 0) continue;
+      if (!s.creature.abilities.includes(id)) continue;
+      const u = this.unit(s.id);
+      if (!u || !u.visible) continue;
+      const h = this.hexNow(s.id, this.currentBeat as Beat);
+      if (h && hexDistance(h, hex) === 1) out.push(this.body(u));
+    }
+    return out;
+  }
+
+  /** Shield Wall and Gang Up, read off the strike's breakdown. */
+  private traits(
+    e: Extract<BattleEvent, { type: "damage" }>,
+    t: UnitView,
+    at: Pt,
+  ): void {
+    const b = this.batch;
+    const beat = this.currentBeat;
+    if (!b || !beat) return;
+    const hex = this.hexNow(e.targetId, beat);
+    if (!hex) return;
+    const fx = this.scene.fx;
+    if (e.breakdown.defenseModifiers.some((m) => m.source === "shield-wall"))
+      shieldWall(
+        fx,
+        this.clock,
+        at,
+        this.nextTo(hex, t.side, "shield-wall", e.targetId),
+      );
+    if (e.breakdown.attackModifiers.some((m) => m.source === "gang-up")) {
+      const src = b.before.stacks.find((s) => s.id === e.sourceId);
+      if (src)
+        gangUp(
+          fx,
+          this.clock,
+          at,
+          this.nextTo(hex, src.side, "gang-up", e.sourceId),
+        );
+    }
   }
 
   /**
@@ -285,12 +464,16 @@ export class Animator {
       reduced: this.reduced,
     });
     this.batch = { beats, before, after, action };
+    this.pendingArea = null;
     for (const beat of beats) {
+      this.currentBeat = beat;
       this.hooks.onLog(beat.event, before);
       if (!this.fast()) fxCues(beat.cues, { speed: this.speed });
       await this.playBeat(beat);
     }
     this.batch = null;
+    this.currentBeat = null;
+    this.pendingArea = null;
     this.skipping = false;
     syncScene(this.scene, after);
   }
@@ -312,6 +495,7 @@ export class Animator {
         await this.move(beat, e);
         return;
       case "attack":
+        if (deco) this.planArea(beat, e.stackId, e.targetId, null, "melee");
         await this.lunge(beat, e.stackId, e.targetId);
         return;
       case "retaliation": {
@@ -337,18 +521,33 @@ export class Animator {
               })();
         if (!to) return;
         this.lastShot = shotKind(u.creatureId);
-        if (this.moving(beat))
-          launchShot(
-            this.scene.fx,
-            c,
-            this.lastShot,
-            { x: u.x + 6, y: u.y - 34 },
-            to,
-            DURATIONS.shot,
+        if (deco)
+          this.planArea(
+            beat,
+            e.stackId,
+            e.type === "shoot" ? e.targetId : null,
+            e.type === "shootHex" ? e.at : null,
+            "shot",
           );
+        if (this.moving(beat)) {
+          // Out of the side that faces the target, with a small kick back.
+          const dir = Math.sign(to.x - u.x) || (u.side === "attacker" ? 1 : -1);
+          const lob = shotLook(this.lastShot).arc > 60;
+          const muzzle = { x: u.x + dir * 12, y: u.y - (lob ? 44 : 34) };
+          launchShot(this.scene.fx, c, this.lastShot, muzzle, to, beat.base);
+          if (deco) shotMuzzle(this.scene.fx, c, this.lastShot, muzzle, dir);
+          const x0 = u.x;
+          void this.tween(120, (k) => {
+            u.x = Math.round(x0 - dir * 3 * Math.sin(Math.PI * k));
+          }).then(() => {
+            u.x = x0;
+          });
+        }
         await this.hold(beat.base);
-        if (e.type === "shootHex" && deco)
+        if (e.type === "shootHex" && deco) {
           shotSplash(this.scene.fx, this.clock, this.lastShot, to);
+          this.landArea(null);
+        }
         return;
       }
       case "damage": {
@@ -356,28 +555,44 @@ export class Animator {
         if (!t) return;
         if (e.redirectedTo === null) t.count = e.countAfter;
         const at = this.body(t);
-        this.text(`−${e.damage}`, "#ff5a40", { x: t.x, y: t.y - 58 }, true);
+        // The numbers follow the blow a moment later, so it reads first.
+        const late = deco ? 110 : 0;
+        this.text(
+          `−${e.damage}`,
+          "#ff5a40",
+          { x: t.x, y: t.y - 58 },
+          true,
+          late,
+        );
         if (e.kills > 0)
           this.text(
             `${e.kills} slain`,
             "#ffffff",
             { x: t.x, y: t.y - 40 },
             false,
-            60,
+            late + 60,
           );
+        const src = this.unit(e.sourceId);
         if (deco) {
+          const heavy = beat.cues.includes("battle.impact.heavy");
           if (e.kind === "shot")
             shotSplash(this.scene.fx, c, this.lastShot, at);
-          else
-            impact(
+          else {
+            impact(this.scene.fx, c, { x: at.x, y: at.y - 4 }, heavy);
+            const dir = src ? Math.sign(t.x - src.x) || 1 : 1;
+            meleeBlow(
               this.scene.fx,
               c,
-              { x: at.x, y: at.y - 4 },
-              beat.cues.includes("battle.impact.heavy"),
+              meleeStyle(src?.creatureId ?? ""),
+              at,
+              dir,
+              heavy,
             );
+          }
+          this.landArea(e.targetId);
+          this.traits(e, t, at);
         }
         // A recoil away from the blow.
-        const src = this.unit(e.sourceId);
         const x0 = t.x;
         const y0 = t.y;
         const away = src && this.moving(beat) ? Math.sign(t.x - src.x) || 1 : 0;
@@ -554,16 +769,10 @@ export class Animator {
         if (!u) return;
         u.count = e.countAfter;
         this.text(`+${e.amount} HP`, "#8cf05a", { x: u.x, y: u.y - 60 });
-        if (deco)
-          sparkle(
-            this.scene.fx,
-            c,
-            this.body(u),
-            "px2",
-            SCHOOL_PALETTES.bloom,
-            6,
-            16,
-          );
+        if (deco) {
+          healRise(this.scene.fx, c, this.body(u), { x: u.x, y: u.y });
+          this.glow(beat, u, "#8cf05a", 320);
+        }
         await this.hold(beat.base);
         return;
       }
@@ -801,6 +1010,14 @@ export class Animator {
           life: 520 / this.speed,
         });
         const head = { x: u.x, y: u.y - 50 };
+        // Every buff rises in gold, every debuff sinks in violet (bzc.208).
+        conditionAura(fx, this.clock, !pip.bane, this.body(u), {
+          x: u.x,
+          y: u.y,
+        });
+        this.glow(beat, u, pip.bane ? "#8c6cff" : "#ffd65c", 340);
+        if (c.kind === "stuck") stickyGoo(fx, this.clock, { x: u.x, y: u.y });
+        if (c.kind === "steam") steamPuffs(fx, this.clock, this.body(u));
         if (c.kind === "heartened")
           sparkle(fx, this.clock, head, "heart", PALETTES.gold, 6, 16);
         else if (c.kind === "lucky")
@@ -839,6 +1056,15 @@ export class Animator {
       e.change === "wound"
     ) {
       u.pips = u.pips.map((p) => (p.uid === c.uid ? pip : p));
+      // Stoke: the Steam grows, and blows off the stack.
+      if (deco && c.kind === "steam" && e.change === "fed")
+        steamPuffs(fx, this.clock, this.body(u));
+      // A condition topped up lands again, with the same rise or sink.
+      else if (deco && e.change === "merged")
+        conditionAura(fx, this.clock, !pip.bane, this.body(u), {
+          x: u.x,
+          y: u.y,
+        });
     } else if (e.change === "refused") {
       this.text(`${name} refused`, "#d8d0c0", { x: u.x, y: u.y - 74 });
       if (deco)
@@ -973,20 +1199,25 @@ export class Animator {
     if (e.type === "ability") {
       const u = this.unit(e.stackId);
       if (u && deco) {
-        fx.add(
+        // The ability's own look (bzc.208): from the actor to its targets.
+        let actId = e.ability;
+        try {
+          actId = ability(e.ability).act ?? e.ability;
+        } catch {
+          // An unregistered ability: its own id.
+        }
+        const look = abilityLook(actId);
+        const { points, feet } = this.actTargets(beat);
+        abilityAct(
+          fx,
           this.clock,
-          {
-            kind: "ring",
-            x: u.x,
-            y: u.y,
-            r0: 6,
-            r1: 22,
-            pal: PALETTES.gold,
-            flat: 0.45,
-          },
-          300,
+          look,
+          this.body(u),
+          { x: u.x, y: u.y },
+          points,
+          feet,
         );
-        sparkle(fx, this.clock, this.body(u), "spark", PALETTES.gold, 5, 14);
+        this.glow(beat, u, look.pal[1], 300);
       }
       await this.hold(beat.base);
       return;
@@ -1063,8 +1294,10 @@ export class Animator {
         : { x: from.x, y: from.y + 30 },
       el,
     );
-    if (casterUnit)
+    if (casterUnit) {
       this.text(name, SCHOOL_COLORS[s], { x: from.x, y: from.y - 34 });
+      this.glow(beat, casterUnit, SCHOOL_COLORS[s], 420);
+    }
     await this.hold(110);
     let travel = 0;
     switch (look.shape) {
@@ -1132,6 +1365,22 @@ export class Animator {
           area.length > 0 ? area : points,
           el,
         );
+        // The area's hexes light up in the spell's colours (bzc.208).
+        for (const p of area) {
+          const o = points[0] ?? p;
+          fx.add(
+            c,
+            {
+              kind: "hex",
+              x: p.x,
+              y: p.y - 6,
+              r: 28,
+              pal: schoolPalette(s, el),
+            },
+            420,
+            Math.hypot(p.x - o.x, p.y - o.y) * 0.8,
+          );
+        }
         break;
       case "ground":
         // The hexes spawn as their ground events play; mark the line now.

@@ -23,6 +23,15 @@ export const SHOT_KINDS = [
   "wail",
   "bomb",
   "rock",
+  // Bead bzc.208: a projectile for every shooter.
+  "peppermint",
+  "rivet",
+  "shell",
+  "cannonball",
+  "newspaper",
+  "notes",
+  "spanner",
+  "bullet",
 ] as const;
 export type ShotKind = (typeof SHOT_KINDS)[number];
 
@@ -157,6 +166,15 @@ export const FX_SOUNDS: Partial<Record<FxEvent, SoundId>> = {
   "battle.shot.wail": "shot.wail",
   "battle.shot.bomb": "shot.bomb",
   "battle.shot.rock": "shot.rock",
+  // Bead bzc.208: the new projectiles reuse the sounds that fit them best.
+  "battle.shot.peppermint": "battle.shot",
+  "battle.shot.rivet": "battle.deck-gun",
+  "battle.shot.shell": "battle.deck-gun",
+  "battle.shot.cannonball": "battle.deck-gun",
+  "battle.shot.newspaper": "shot.rock",
+  "battle.shot.notes": "battle.siren-song",
+  "battle.shot.spanner": "shot.rock",
+  "battle.shot.bullet": "battle.deck-gun",
   "battle.getup": "battle.getup",
   "battle.summon": "battle.summon",
   "battle.push": "battle.push",
@@ -204,6 +222,13 @@ export const FX_OPTIONS: Partial<Record<FxEvent, PlayOptions>> = {
       { delay: 0.3, jitter: 0.05, gap: 0.1 },
     ]),
   ),
+  // Guns share the deck gun's boom: pitched up and quieter for the small
+  // ones, down for the Mortar's thump; the Crooner sings softly.
+  "battle.shot.rivet": { jitter: 0.06, gap: 0.08, rate: 1.7, volume: 0.45 },
+  "battle.shot.bullet": { jitter: 0.06, gap: 0.08, rate: 1.9, volume: 0.4 },
+  "battle.shot.shell": { jitter: 0.04, gap: 0.08, rate: 0.85, volume: 0.8 },
+  "battle.shot.cannonball": { jitter: 0.05, gap: 0.08, volume: 0.8 },
+  "battle.shot.notes": { jitter: 0.08, gap: 0.08, volume: 0.5, rate: 1.2 },
   "battle.getup": { jitter: 0.05, gap: 0.2 },
   "battle.summon": { gap: 0.2 },
   "battle.push": { jitter: 0.08, gap: 0.1 },

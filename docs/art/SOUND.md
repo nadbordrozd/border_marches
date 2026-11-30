@@ -65,6 +65,14 @@ A test (`tests/audio/sound.test.ts`) keeps this table in step with
 | `battle.shot.wail` | `shot.wail` | jitter 6%, gap 80 ms |
 | `battle.shot.bomb` | `shot.bomb` | jitter 6%, gap 80 ms |
 | `battle.shot.rock` | `shot.rock` | jitter 6%, gap 80 ms |
+| `battle.shot.peppermint` | `battle.shot` | the Peppermint Archers' bow; jitter 6%, gap 80 ms |
+| `battle.shot.rivet` | `battle.deck-gun` | the deck gun pitched up (x1.7), volume 0.45 |
+| `battle.shot.shell` | `battle.deck-gun` | the Mortar's thump: pitched down (x0.85), volume 0.8 |
+| `battle.shot.cannonball` | `battle.deck-gun` | the Ironclad's turret, volume 0.8 |
+| `battle.shot.newspaper` | `shot.rock` | a thrown paper; jitter 6%, gap 80 ms |
+| `battle.shot.notes` | `battle.siren-song` | the Crooner's note, soft (volume 0.5, x1.2) |
+| `battle.shot.spanner` | `shot.rock` | a thrown spanner; jitter 6%, gap 80 ms |
+| `battle.shot.bullet` | `battle.deck-gun` | a pistol crack: pitched up (x1.9), volume 0.4 |
 | `battle.shot.land` | none, deliberately | `battleCue` plays the hit of a shot |
 | `battle.harm` | none | spell harm sounds through the spell impact |
 | `battle.kills` | none | the hit or death already sounds |

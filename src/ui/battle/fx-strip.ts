@@ -10,9 +10,14 @@
  *   strip=attack&target=d0               the active stack's melee attack
  *   strip=shoot&target=d0                the active stack's shot
  *   strip=wait | strip=defend
+ *   strip=ability&ability=hurl&targets=d0   the active stack's ability
  *   strip=act&act=<id>&targets=...       any hero act (Command, item)
  *   frames=8  t0=0  t1=1000              moments drawn (ms at speed 1)
- *   crop=x,y,w,h                         stage rectangle (default: all)
+ *   from=damage                          ... counted from the first event
+ *                                        of that type (shot, damage, ...)
+ *   crop=x,y,w,h                         stage rectangle (default: all;
+ *                                        auto: round the action; mid: half
+ *                                        way along a shot, for close-ups)
  *   reduced=1                            reduced motion
  *   label=...                            a caption
  *
@@ -37,6 +42,8 @@ import { STAGE_H, STAGE_W, feetPoint } from "../../render/battle/geometry.ts";
 import { paintBackground, renderBattle } from "../../render/battle/renderer.ts";
 import { createScene, pruneEffects } from "../../render/battle/scene.ts";
 import { resetFxSeed } from "../../render/fx/emit.ts";
+import { resetShotSeed } from "../../render/fx/shots.ts";
+import { resetStrikeSeed } from "../../render/fx/strikes.ts";
 import { Animator } from "./animate.ts";
 
 function parseTargets(raw: string | null): ActTarget[] {
@@ -81,6 +88,13 @@ function buildAction(state: BattleState, p: URLSearchParams): BattleAction {
     case "wait":
     case "defend":
       return { type: kind, stackId: a.id };
+    case "ability":
+      return {
+        type: "ability",
+        stackId: a.id,
+        ability: p.get("ability") ?? "",
+        targets: parseTargets(p.get("targets")),
+      };
     case "act":
       return {
         type: "heroAct",
@@ -164,6 +178,36 @@ function autoCrop(
   return [x0, y0, x1 - x0, y1 - y0];
 }
 
+/**
+ * A small box half way along a shot's path (crop=mid), or round both
+ * stacks of a melee exchange (crop=target), for close-ups.
+ */
+function midCrop(
+  state: BattleState,
+  action: BattleAction,
+  melee = false,
+): number[] {
+  const a = state.stacks.find((s) => s.id === action.stackId);
+  const t =
+    "targetId" in action
+      ? state.stacks.find((s) => s.id === action.targetId)
+      : undefined;
+  if (!a || !t) return [0, 0, STAGE_W, STAGE_H];
+  // A melee attacker walks next to its target first: centre on the target.
+  const q = feetPoint(t.hex);
+  const p = melee ? q : feetPoint(a.hex);
+  const w = 200;
+  const h = 160;
+  const x = Math.round((p.x + q.x) / 2 - w / 2);
+  const y = Math.round((p.y + q.y) / 2 - 125);
+  return [
+    Math.max(0, Math.min(STAGE_W - w, x)),
+    Math.max(0, Math.min(STAGE_H - h, y)),
+    w,
+    h,
+  ];
+}
+
 const tickOnce = (): Promise<void> => new Promise((r) => setTimeout(r, 0));
 
 export async function startFxStrip(
@@ -207,8 +251,37 @@ export async function startFxStrip(
       drawnObstacles(before),
     );
     const background = paintBackground(art);
+    // `from=<event type>`: the moments count from that event's start,
+    // found by a dry run of the same playback (it is deterministic).
+    let from = 0;
+    const fromType = p.get("from");
+    if (fromType !== null) {
+      const dry = createScene(before);
+      let found: number | null = null;
+      const probe = new Animator(dry, {
+        onTurn: () => {},
+        onRound: () => {},
+        onLog: (e) => {
+          if (found === null && e.type === fromType) found = dry.now;
+        },
+      });
+      probe.reduced = p.get("reduced") === "1";
+      let over = false;
+      void probe.play(step.events, before, step.state, action).then(() => {
+        over = true;
+      });
+      for (let t = 0; !over && found === null && t <= 20000; t += 8) {
+        dry.now = t;
+        probe.tick(t);
+        for (let i = 0; i < 4; i++) await tickOnce();
+      }
+      probe.skip();
+      from = found ?? 0;
+    }
     const scene = createScene(before);
     resetFxSeed(7);
+    resetShotSeed();
+    resetStrikeSeed();
     const animator = new Animator(scene, {
       onTurn: () => {},
       onRound: () => {},
@@ -217,12 +290,14 @@ export async function startFxStrip(
     animator.reduced = p.get("reduced") === "1";
     scene.reduced = animator.reduced;
     const frames = Math.max(1, Number(p.get("frames") ?? "8"));
-    const t0 = Number(p.get("t0") ?? "0");
-    const t1 = Number(p.get("t1") ?? "1000");
+    const t0 = from + Number(p.get("t0") ?? "0");
+    const t1 = from + Number(p.get("t1") ?? "1000");
     const [cx = 0, cy = 0, cw = STAGE_W, ch = STAGE_H] =
       p.get("crop") === null || p.get("crop") === "auto"
         ? autoCrop(before, step.events, action)
-        : (p.get("crop") ?? "").split(",").map(Number);
+        : p.get("crop") === "mid" || p.get("crop") === "target"
+          ? midCrop(before, action, p.get("crop") === "target")
+          : (p.get("crop") ?? "").split(",").map(Number);
     const zoom = Number(p.get("zoom") ?? (cw > 420 ? "1" : "2"));
     const cols = Number(p.get("cols") ?? String(Math.min(frames, 4)));
     const rows = Math.ceil(frames / cols);
