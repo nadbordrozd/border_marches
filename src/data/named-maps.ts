@@ -154,6 +154,12 @@ export interface NamedMapGen {
    */
   seaByHand?: boolean;
   /**
+   * Bead bzc.203: `false` keeps the sea fill bare, without the guarded sea
+   * clusters, islets and drift a naval map's open water gets (`current`
+   * maps with water; they get them unless this says otherwise).
+   */
+  seaScatter?: boolean;
+  /**
    * Bead bzc.196: a drawn layout (gen/chart.ts) instead of random zones:
    * the coast, the isles, each zone's seed and ground and the inland lakes
    * (`current` maps with water). Its zones replace `middleZones`,

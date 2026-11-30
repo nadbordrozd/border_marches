@@ -18,6 +18,7 @@ import type {
   WaterMode,
 } from "../../../src/core/map/generate.ts";
 import { mapFingerprint } from "../../../src/core/map/named.ts";
+import { DEFAULT_GEN_CONFIG } from "../../../src/core/map/gen/config.ts";
 import { startFairness } from "../../../src/core/map/fairness.ts";
 import type { GameMap, MapObject } from "../../../src/core/map/types.ts";
 import { validateMap } from "../../../src/core/map/types.ts";
@@ -285,7 +286,7 @@ describe("naval maps (NAVAL 8)", { timeout: HEAVY_TIMEOUT }, () => {
     expect(shipsFromMap(map).length).toBe(state.ships?.length);
   });
 
-  it("fills the seas: about 1.5 sites per 100 sea cells, sea types only, pairs and docks set", () => {
+  it("fills the seas: about 1.5 sites per 100 sea cells and the open water's more, sea types only, pairs and docks set", () => {
     const seen = new Set<string>();
     for (const [water, size] of MODES) {
       for (const seed of [1, 2]) {
@@ -298,7 +299,11 @@ describe("naval maps (NAVAL 8)", { timeout: HEAVY_TIMEOUT }, () => {
         );
         for (const o of placed) seen.add(typeOf(o));
         const visitable = placed.filter((o) => o.kind !== "boat").length;
-        const want = (sea.seaCells * 1.5) / 100;
+        // The fill's 1.5, then the drift and the clusters' sea pickups
+        // (bead bzc.203: about 2.4 a cluster).
+        const more = DEFAULT_GEN_CONFIG.sea.scatter;
+        const want =
+          (sea.seaCells * (1.5 + more.drift + 2.4 * more.clusters)) / 100;
         expect(visitable, label).toBeGreaterThanOrEqual(Math.floor(want * 0.6));
         expect(visitable, label).toBeLessThanOrEqual(Math.ceil(want * 1.6) + 6);
         for (const o of placed) {

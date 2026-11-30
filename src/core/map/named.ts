@@ -231,6 +231,17 @@ export function namedConfig(def: NamedMapDef): ConfigOverrides {
     // zones' grounds and leaves some sea objects to its edits.
     const ground = DEFAULT_GEN_CONFIG.terrain;
     const sea = {
+      // Bead bzc.203: the clusters, islets and drift of a random map's
+      // open water, kept off every place an edit uses, unless the map
+      // keeps its sea fill bare.
+      ...(gen.water === undefined || gen.water === "none"
+        ? {}
+        : {
+            scatter:
+              gen.seaScatter === false
+                ? NAMED_SEA_SCATTER
+                : namedScatter(def, gen.seaWeights ?? {}),
+          }),
       ...(gen.seaWeights !== undefined
         ? {
             weights: {
@@ -362,6 +373,61 @@ const NAMED_HOARD_LOOT = {
 } as const satisfies Partial<GenConfig["hoards"]>;
 
 /**
+ * A naval named map's scatter (bead bzc.203): the random maps' rates, kept
+ * off its edits' places, and without the sea types its `seaWeights` leave
+ * to the edits (a map that places its bottles by hand gets no more).
+ */
+function namedScatter(
+  def: NamedMapDef,
+  seaWeights: Readonly<Record<string, number>>,
+): GenConfig["sea"]["scatter"] {
+  const base = DEFAULT_GEN_CONFIG.sea.scatter;
+  const keep = (weights: Readonly<Record<string, number>>) =>
+    Object.fromEntries(
+      Object.entries(weights).filter(([t]) => seaWeights[t] !== 0),
+    );
+  return {
+    ...base,
+    driftWeights: keep(base.driftWeights),
+    clusterWeights: keep(base.clusterWeights),
+    avoid: editCells(def),
+    // A start's first two days stay as the map was balanced (MAP_COMPOSITION
+    // 17.3; the named-map fairness bounds).
+    awayDays: NAMED_AWAY_FROM_STARTS,
+  };
+}
+
+/** Every cell a map's edits name: where they add, guard, paint or flow. */
+function editCells(def: NamedMapDef): Array<readonly [number, number]> {
+  return def.edits.flatMap((e): Array<readonly [number, number]> => {
+    switch (e.op) {
+      case "add":
+      case "guard":
+      case "remove":
+      case "set":
+        return [e.at];
+      case "ground":
+      case "terrain":
+      case "current":
+        return [...e.cells];
+      default:
+        return [];
+    }
+  });
+}
+
+/**
+ * The open water a naval named map was drawn on when it keeps its sea bare
+ * (`seaScatter: false`, bead bzc.203): no sea clusters, islets or drift.
+ */
+const NAMED_SEA_SCATTER = {
+  ...DEFAULT_GEN_CONFIG.sea.scatter,
+  drift: 0,
+  islets: 0,
+  clusters: 0,
+} as const satisfies GenConfig["sea"]["scatter"];
+
+/**
  * Days (before roads) a named map's treasure clusters keep from every start
  * but the starts' own (bead bzc.102): what a start reaches in its first
  * days stays as the map was balanced.
@@ -384,6 +450,8 @@ function generateNamedBaseWithInfo(def: NamedMapDef): {
   freeBelow(cell: number): number;
   /** The strait reefs of a naval base. */
   reefs: readonly number[];
+  /** Its islets and sea clusters' rocks (bead bzc.203). */
+  islets: readonly number[];
 } {
   const { map, info } = generateMapWithInfo(def.seed, {
     size: def.size,
@@ -401,7 +469,15 @@ function generateNamedBaseWithInfo(def: NamedMapDef): {
     home.has(o.id) || role(o.y * map.width + o.x) === "start";
   const freeBelow = (i: number): number => FREE_VALUE[role(i)];
   const reefs = info.sea?.reefs ?? [];
-  return { map, corridors: corridorCells(info), own, freeBelow, reefs };
+  const islets = info.sea?.islets ?? [];
+  return {
+    map,
+    corridors: corridorCells(info),
+    own,
+    freeBelow,
+    reefs,
+    islets,
+  };
 }
 
 /**
@@ -834,7 +910,7 @@ function startCell(map: GameMap): number {
 export function buildNamedMap(defOrId: NamedMapDef | string): GameMap {
   const def = typeof defOrId === "string" ? findNamedMap(defOrId) : defOrId;
   if (def === undefined) throw new Error(`no named map ${String(defOrId)}`);
-  const { map, corridors, own, freeBelow, reefs } =
+  const { map, corridors, own, freeBelow, reefs, islets } =
     generateNamedBaseWithInfo(def);
   // Start towns carry their seat's recommended faction, so the map (and
   // its poster) draws each start in its faction's art; a game re-seats
@@ -878,7 +954,11 @@ export function buildNamedMap(defOrId: NamedMapDef | string): GameMap {
   addWaters(map, cfg.waters, { keep: clear, lakes: true });
   settleGround(map, cfg.terrain.settle, {
     painted: repainted,
-    reefs: reefs.filter((i) => map.cells[i]?.obstacle !== "none"),
+    reefs: [
+      ...reefs.filter((i) => map.cells[i]?.obstacle !== "none"),
+      // The islets keep their sand and rock (bead bzc.203).
+      ...islets.filter((i) => map.cells[i]?.terrain !== "water"),
+    ],
   });
   // What a start reaches within the first days stays as the map was
   // balanced, as do the starts' own.

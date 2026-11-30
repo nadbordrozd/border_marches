@@ -272,11 +272,13 @@ const SNAPSHOT: Record<
   // Water Islands (tests/core/map/saltglass.test.ts). Bead bzc.173 adds
   // the ring current (eight current edits) and the generator records the
   // two shared first-strait watches at the value they are sized by (1800,
-  // where two edits had set 3600).
+  // where two edits had set 3600). Bead bzc.203: the base gains the open
+  // sea's islet, guarded sea clusters and drift (off the edits' places,
+  // two days or more from both starts, no bottles: the edits place them).
   "saltglass-isles": {
-    base: "54cea494",
-    built: "bd64d29f",
-    objects: 490,
+    base: "67efc722",
+    built: "d4d48425",
+    objects: 508,
     towns: [
       ["town-1", 16, 18, null],
       ["town-2", 52, 49, null],
@@ -287,11 +289,13 @@ const SNAPSHOT: Record<
   },
   // Bead bzc.196: the showcase of every land, a drawn layout (gen/chart.ts)
   // with the sea along the bottom and both sides
-  // (tests/core/map/tenfold.test.ts).
+  // (tests/core/map/tenfold.test.ts). Bead bzc.203: the base gains the
+  // open sea's islets, guarded sea clusters and drift (off the edits'
+  // places, two days or more from every start).
   "tenfold-shore": {
-    base: "2dd35961",
-    built: "c982cb19",
-    objects: 1200,
+    base: "ae02c99f",
+    built: "92cb2ee9",
+    objects: 1272,
     towns: [
       ["town-1", 20, 33, null],
       ["town-2", 88, 31, null],

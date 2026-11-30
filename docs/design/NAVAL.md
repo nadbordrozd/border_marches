@@ -795,6 +795,10 @@ Water cells keep the decorations stage clear (no props at sea); a few
 passable sea decorations (a gull on a post, floating kelp, a bottle) may
 come with the art bead's decorations.
 
+After the fill, guarded sea clusters, islets and drift add to open water
+on random maps (bead bzc.203, section 27): about double the things on the
+water.
+
 ### 8.7 Determinism
 
 Water None and Coast without a sea draw exactly what today's generator
@@ -1505,3 +1509,106 @@ Render only: no map, rule or fingerprint changes. The naval battlefield's
 sea hexes (3.8) are now painted with the same texture in the deep palette,
 so a battle at sea is fought on the map's water; its glints are unchanged.
 `?sea=old|a|b|c` on the map view shows the candidates for review.
+
+## 27. Bead bzc.203: more on the open sea
+
+The user (round 13): "On the sea there is not enough stuff. More flotsam and
+jetsam, small islands, that kind of stuff. don't go overboard but
+significantly more than now." After the sea fill of section 8.6 (unchanged:
+1.5 visitable objects per 100 sea cells), three passes add to open water
+(`scatterSea`, `src/core/map/gen/sea-scatter.ts`), each from its own stream
+(`sea-clusters`, `sea-islets`, `sea-drift`), at rates per 100 sea cells of a
+sea zone (`config.sea.scatter`; what rounding leaves of one zone carries to
+the next):
+
+| Pass            | Rate | What                                                                                                                                                                                                                                                                                     |
+| --------------- | ---- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Guarded cluster | 0.15 | A sea rock (mostly a 2x2 block, else 1-2 cells of grey rock, drawn as reef rock in foam), a Sea Chest and one or two more sea pickups (Flotsam 3, Message in a Bottle 1, Castaway 1) beside it, all in the zone of control of one sea guard beside the rock, sized by their summed value |
+| Islet           | 0.35 | Grey rock of 1, 2 or 2x2 cells (35%; drawn as reef rock) or sand of 2-4 cells (65%) with a palm or two and open sand; half the sand ones hold a land pickup (a wood, gold or ore pile, a chest or a campfire, all under 1500, unguarded) taken from a ship beside it (2.6)               |
+| Drift           | 0.8  | Loose Flotsam (4) and Messages in a Bottle (1), two cells or more off any shore, off the map's edge row, four or more apart, with the fill's way-round rule                                                                                                                              |
+
+**Where.** Every islet and cluster rock keeps three cells of water (chamfer)
+to any land, reef or other islet, an empty 5x5 of its own sea zone round
+each cell (no object, guard, channel, dock or the cells round them), two cells
+off the map's edge, 0.75 day of sailing from every start and out of the
+start zones. So none closes a strait, a dock or a way a ship needs (two cells
+of water stay on every side), the first straits and the days to open sea are
+as before, and nothing guarded or Grand lies near home. Currents are laid
+after them and keep clear as they keep clear of objects. A cluster stands
+only where its rock, guard and pickups fit; a sea too narrow for one gets
+none. The islets' ground keeps its sand and rock when the ground settles
+(they count as reefs there), their shore is no zone's landing, and the land
+pickups on them are taken from a ship (a hero may also land on an open sand
+cell and sail on).
+
+**Shallows.** `markDeep` leaves only the eight cells round land shallow, so
+a lone islet sat in a square of pale water (the orchestrator's review). Each
+islet and cluster rock gets a rounded, lopsided blob of shallow water instead
+(`roundShallows`, its own stream `sea-shallows`, after `markDeep`): a cell is
+shallow within a radius of the islet's middle (nudged up to half a cell) of
+its reach plus 1.5-2.1 cells, wavering with the angle by a one-lobed swell
+(0.8-1.3, so the blob is lopsided), a two-lobed stretch at a slant (0.3-0.6)
+and a three-lobed ripple (0.2-0.45), and by up to 0.35 from cell to cell. A
+smaller, rounder radius still filled the 5x5 round a 2x2 rock and read as a
+square. It only turns deep water shallow, so the eight cells round the land
+stay shallow; deep slivers under `minDeep` turn shallow as in `markDeep`.
+The map fingerprint does not hash depth, so the pins do not move with it.
+
+**Guards and tiers.** A cluster's guard guards its two or three pickups
+(`data.guards`) with their summed value, and rises with fortification to
+their class and to its rich chest's artifact tier, as the land clusters'
+(MAP_COMPOSITION 17); a rich Sea Chest (a Trinket, `pickSeaArtifact` at the
+default `mostTier`) only in a sea zone of tier 2 or more, as the fill's.
+Drift and islet loot are below 1500 and unguarded.
+
+**Before and after** (objects with a sea entrance or on an islet, not guards
+or boats, per 100 sea cells; seeds 1-4, L 1-2; `info.sea.isletCount`,
+`clusters`, `drift`):
+
+| Map       | Sea cells | Objects /100 before | After | Pickups /100 before | After | Islets / map | Clusters / map |
+| --------- | --------- | ------------------- | ----- | ------------------- | ----- | ------------ | -------------- |
+| S Coast   | 125       | 0.80                | 1.80  | 0.00                | 1.00  | 0.3          | 0              |
+| M Coast   | 440       | 1.19                | 2.57  | 0.40                | 1.77  | 1.3          | 1.0            |
+| M Inland  | 1510      | 1.13                | 2.44  | 0.38                | 1.68  | 5.3          | 2.0            |
+| M Islands | 2440      | 1.40                | 2.68  | 0.46                | 1.73  | 6.3          | 3.8            |
+| L Coast   | 1050      | 1.08                | 2.53  | 0.38                | 1.82  | 4.0          | 2.0            |
+| L Inland  | 3670      | 1.29                | 2.47  | 0.47                | 1.63  | 13.0         | 5.5            |
+| L Islands | 5660      | 1.42                | 2.59  | 0.57                | 1.73  | 17.0         | 7.0            |
+
+About double the things on the water (1.8-2.3x; the pickups count the islets'
+land pickups too), three to five times the pickups, and an islet or a
+cluster rock every 200-250 sea cells: open water still reads as open sea
+(screenshots in `.orchestration/review/bzc.203/`).
+
+**The naval named maps** get the scatter too (`namedScatter` in
+`src/core/map/named.ts`; `NamedMapGen.seaScatter: false` would keep a map's
+sea bare): the random maps' rates, but nothing within three cells of a cell
+any edit names (`avoid`: where an edit adds, guards, removes, sets, paints or
+lays a current, so the hand-built sea and every edit's place stay as drawn),
+nothing within two days of sailing from a start (`awayDays`: the starts'
+first two days stay as balanced, MAP_COMPOSITION 17.3, so the fairness bounds
+hold unchanged), and none of the sea types its `seaWeights` leave to the
+edits (the Saltglass Isles place their two bottles by hand, each pointing at
+a cache, so neither its drift nor its clusters hold one). Their bases and
+built maps were re-pinned (`tests/core/map/named.test.ts`):
+
+| Map                 | Sea things /100 before | After | Pickups /100 before | After | Islets | Clusters | Drift | Objects   |
+| ------------------- | ---------------------- | ----- | ------------------- | ----- | ------ | -------- | ----- | --------- |
+| The Tenfold Shore   | 1.28                   | 2.54  | 0.46                | 1.70  | 18     | 8        | 42    | 1200→1272 |
+| The Saltglass Isles | 2.01                   | 2.67  | 0.87                | 1.53  | 1      | 2        | 10    | 490→508   |
+
+The Saltglass Isles gain less: its narrow waters are hand-built round the
+edits (reefs, the ring current, the graveyard), and most open water lies
+within two days of a start.
+
+Calls made:
+
+| Call                                                                                                                | Why                                                                                                                                         |
+| ------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| The fill stays as it was; the new things come after it from their own streams                                       | The fill's sites, guards and access objects keep their places; the passes can be tuned or turned off alone                                  |
+| A cluster's pickups lie in its guard's zone of control, not behind a wall                                           | At sea there is no nook to close; reaching for a pickup in a zone of control is a fight (RULES_V2 5.6, 2.7), so one guard holds all of them |
+| A cluster's rock is mostly a 2x2 block                                                                              | A lone stone reads as the sea scenery's rocks, not as a place                                                                               |
+| Islets hold land pickups, not sea ones                                                                              | The sea pickups are drawn half sunk at a waterline (25); on sand they would sink into the beach                                             |
+| Rock islets are grey rock (wasteland mountain or wood), sand islets sand with forest                                | The reef art draws grey rock in the sea as rocks in foam (`reefs.ts`); forest on sand is the desert grove (palms, cacti)                    |
+| The naval named maps get the scatter, off their edits' places and their starts' first two days; re-pinned           | The user's complaint most likely came from the Tenfold Shore; the fill their edits name keeps its places, and their fairness is as authored |
+| The loose things ashore may differ on a naval map (the litter weighs the loot a start reaches, sailing, which grew) | Random maps with water change on purpose (8.7); Water None and the dry named maps are byte for byte as before                               |

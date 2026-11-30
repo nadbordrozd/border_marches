@@ -55,6 +55,7 @@ import { movementCost, reachable } from "./paths.ts";
 import { seaBodies } from "./sea-water.ts";
 import { seaContents } from "./sea-contents.ts";
 import { placeCurrents } from "./sea-currents.ts";
+import { scatterSea } from "./sea-scatter.ts";
 import { sealStraits } from "./sea-straits.ts";
 import {
   O,
@@ -126,6 +127,17 @@ export interface SeaReport {
   unplaced: number;
   /** The starts' first strait guards (bead bzc.181: never raised). */
   homeGuards: string[];
+  /**
+   * Cells of the islets and the sea clusters' rocks (bead bzc.203): land
+   * raised out of open water, which the ground settling leaves alone.
+   */
+  islets: number[];
+  /** Islets placed (bead bzc.203; the clusters' rocks not counted). */
+  isletCount: number;
+  /** Guarded sea clusters placed (bead bzc.203). */
+  clusters: number;
+  /** Loose drift pickups placed on top of the fill (bead bzc.203). */
+  drift: number;
 }
 
 const ROW = new Map<string, MapObjectRow>(SEA_ROWS.map((r) => [r.type, r]));
@@ -422,6 +434,10 @@ export function placeSea(st: GenState): SeaReport {
     seaGuards: 0,
     unplaced: 0,
     homeGuards: [],
+    islets: [],
+    isletCount: 0,
+    clusters: 0,
+    drift: 0,
   };
   if (mode === "none") return report;
   // The sea stage's own guards and banks follow the land's (bead bzc.181).
@@ -1220,6 +1236,7 @@ export function placeSea(st: GenState): SeaReport {
     blocked: Array<[number, number]>,
     data: Record<string, unknown>,
     cells: readonly number[],
+    count = true,
   ): MapObject => {
     const obj: MapObject = {
       id: nextId(row.id),
@@ -1235,7 +1252,7 @@ export function placeSea(st: GenState): SeaReport {
       crowd[c] = 1;
       for (const j of g.around(c, N8)) crowd[j] = 1;
     }
-    counted(row.type);
+    if (count) counted(row.type);
     return obj;
   };
   /** A sea object (its entrance a sea cell) in sea zone `z`. */
@@ -1797,6 +1814,48 @@ export function placeSea(st: GenState): SeaReport {
     }
   }
 
+  // 7b. More on open water (bead bzc.203): guarded sea clusters, islets
+  // and drift, each from its own stream; the named maps set none.
+  const scattered = scatterSea(
+    {
+      st,
+      zones,
+      zoneOf,
+      isSea,
+      reserved,
+      near,
+      day: cfg.movement.day,
+      drop: (rng, type, z, fit) => {
+        const missed = report.unplaced;
+        const obj = place(rng, type, z, {}, fit);
+        report.unplaced = missed;
+        return obj;
+      },
+      put: (row, e, data) =>
+        finish(row, e, [], data, [e], ROW.has(String(data["type"]))),
+      row: rowOf,
+      contents: seaContents,
+      stack: (rng, cell, value) => {
+        const ring = ringAt(cell);
+        return seaStackFor(
+          rng,
+          Math.max(
+            cfg.guards.minFightValue,
+            guardTarget(value, ring) *
+              (1 + rng.float(-cfg.guards.jitter, cfg.guards.jitter)),
+          ),
+          ring,
+        );
+      },
+      guard: (cell, s, value, ids) => placeGuard(cell, s, value, ids),
+    },
+    sc.scatter,
+  );
+  report.islets = scattered.islets;
+  report.isletCount = scattered.isletCount;
+  report.clusters = scattered.clusters;
+  report.drift = scattered.drift;
+
   // The sea's guards and banks rise to their classes as the land's do
   // (bead bzc.181), but for the starts' first straits.
   if (cfg.guards.fortify) {
@@ -1863,10 +1922,14 @@ export function placeSea(st: GenState): SeaReport {
       linked.set(z, (linked.get(z) ?? 0) + 1);
     }
   }
+  const isle = new Uint8Array(g.n);
+  for (const i of report.islets) isle[i] = 1;
   for (const z of [...coastZones].sort((a, b) => a - b)) {
     let n = 0;
     for (let i = 0; i < g.n; i++) {
       if ((st.zone[i] ?? 0) !== z || !shore(i) || reef[i] === 1) continue;
+      // An islet's shore is no landing of its zone (bead bzc.203).
+      if (isle[i] === 1) continue;
       if (landing(i)) n++;
     }
     if ((linked.get(z) ?? 0) >= sc.landingCells) report.landings[z] = n;

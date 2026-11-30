@@ -103,6 +103,7 @@ import { layoutZones } from "./gen/zones.ts";
 import { withNavalPools } from "./gen/naval-pools.ts";
 import { carveSea, refreshSeaPass } from "./gen/sea-water.ts";
 import { placeSea, prepareShores, settleSeaMap } from "./gen/sea.ts";
+import { roundShallows } from "./gen/sea-scatter.ts";
 import type { SeaReport } from "./gen/sea.ts";
 
 export {
@@ -319,6 +320,8 @@ function generateResolved(
   const sea = st.water === "none" ? undefined : placeSea(st);
   if (sea !== undefined) {
     markDeep(st);
+    // Rounded, lopsided shallows round the islets (bead bzc.203).
+    roundShallows(st, sea.islets, cfg.water.minDeep);
     lap("sea");
   }
 
@@ -361,7 +364,10 @@ function generateResolved(
   }).lakes;
   // Broad biomes: smooth borders, no small enclaves (bzc.186).
   if (options.settle !== false) {
-    settleGround(map, cfg.terrain.settle, { reefs: sea?.reefs ?? [] });
+    // The islets keep their sand and rock too (bead bzc.203).
+    settleGround(map, cfg.terrain.settle, {
+      reefs: [...(sea?.reefs ?? []), ...(sea?.islets ?? [])],
+    });
     lap("settle");
   }
   // Streams (bzc.182): before the loose things, which keep off them.

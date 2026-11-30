@@ -118,7 +118,49 @@ export interface SeaConfig {
   weights: Readonly<Record<string, number>>;
   /** Sea objects worth this much or more get a sea guard (NAVAL 8.6). */
   guardFrom: number;
+  /** More on the open sea after the fill (bead bzc.203, NAVAL 27). */
+  scatter: SeaScatterConfig;
 }
+
+/**
+ * Bead bzc.203 (NAVAL 27): guarded sea clusters, islets and drift on open
+ * water, on top of the fill (gen/sea-scatter.ts). The rates are per 100
+ * sea cells of a sea zone; zero turns a pass off (the named maps keep the
+ * fill they were authored on).
+ */
+export interface SeaScatterConfig {
+  /** Loose drift pickups (flotsam, bottles) per 100 sea cells. */
+  drift: number;
+  /** The drift's sea types and their weights. */
+  driftWeights: Readonly<Record<string, number>>;
+  /** A cluster's other sea pickups beside its Sea Chest, and their weights. */
+  clusterWeights: Readonly<Record<string, number>>;
+  /** Islets of 1-4 cells (sand with palms, or grey rock) per 100 sea cells. */
+  islets: number;
+  /** Share of the sand islets that hold a land pickup. */
+  isletLoot: number;
+  /** Guarded sea clusters (a rock, two or three pickups, one guard). */
+  clusters: number;
+  /** Least water (cells) between an islet or cluster rock and other land. */
+  clearance: number;
+  /** Least days of sailing from every start for islets and clusters. */
+  minDays: number;
+  /**
+   * Least days of sailing from every start for all three, the drift too
+   * (0 on random maps; a named map keeps its starts' first two days as
+   * balanced, MAP_COMPOSITION 17.3).
+   */
+  awayDays: number;
+  /**
+   * Cells (x, y) a named map's edits use: nothing of the scatter lies
+   * within {@link SCATTER_AVOID} cells of them, so the hand-built sea and
+   * the edits' places stay as drawn.
+   */
+  avoid?: ReadonlyArray<readonly [number, number]>;
+}
+
+/** Cells (Chebyshev) the scatter keeps from a cell in `avoid`. */
+export const SCATTER_AVOID = 3;
 
 /** One line of the start kit: what every player finds near home. */
 export interface StartKitItem {
@@ -1051,6 +1093,17 @@ export const DEFAULT_GEN_CONFIG: GenConfig = {
       "message-in-a-bottle": 3,
     },
     guardFrom: 1500,
+    scatter: {
+      drift: 0.8,
+      driftWeights: { flotsam: 4, "message-in-a-bottle": 1 },
+      clusterWeights: { flotsam: 3, "message-in-a-bottle": 1, castaway: 1 },
+      islets: 0.35,
+      isletLoot: 0.5,
+      clusters: 0.15,
+      clearance: 3,
+      minDays: 0.75,
+      awayDays: 0,
+    },
   },
 
   borders: {
