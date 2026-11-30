@@ -1134,3 +1134,10 @@
 {"at":"2026-11-30T15:25:33.042Z","set":"badlands-high","id":"great-b","endpoint":"generate-image-v2","usd":0.0803311894469791}
 {"at":"2026-11-30T15:26:34.647Z","set":"badlands-high","id":"peak-a","endpoint":"generate-image-v2","usd":0.11619434327549405}
 {"at":"2026-11-30T15:28:07.209Z","set":"badlands-high","id":"foothill-a","endpoint":"generate-image-v2","usd":0.08204228560129802}
+{"at":"2026-11-30T15:56:38.332Z","set":"faction-units","id":"t-rex-giant-a","endpoint":"create-image-pixen","usd":0.00972516499625312}
+{"at":"2026-11-30T15:58:04.652Z","set":"faction-units","id":"t-rex-giant-b","endpoint":"create-image-pixen","usd":0.014344282786051432}
+{"at":"2026-11-30T15:58:50.296Z","set":"faction-units","id":"t-rex-giant-c","endpoint":"create-image-pixen","usd":0.009899767186906603}
+{"at":"2026-11-30T15:59:05.974Z","set":"battle-facing","id":"caveman-c-leopard","endpoint":"edit-image-pixen","usd":null}
+{"at":"2026-11-30T15:59:27.110Z","set":"battle-facing","id":"caveman-c-leopard-b","endpoint":"edit-image-pixen","usd":0.007000299453735351}
+{"at":"2026-11-30T16:00:33.350Z","set":"map-objects","id":"outpost-lost-world-a","endpoint":"generate-image-v2","usd":0.08054501345422534}
+{"at":"2026-11-30T16:02:10.932Z","set":"icons-spells","id":"war-paint-a","endpoint":"generate-image-v2","usd":0.0819785070154402}

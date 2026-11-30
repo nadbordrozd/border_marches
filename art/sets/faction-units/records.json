@@ -1558,5 +1558,152 @@
         "height": 80
       }
     ]
+  },
+  "t-rex-giant-a": {
+    "id": "t-rex-giant-a",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-b1a99f37-fdac-4e01-a233-ff80037eb48f",
+    "submittedAt": "2026-11-30T15:56:38.330Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/camera-turned-right.txt",
+          "text": "Camera: consistent strategy-game camera, three-quarter view looking slightly down, the subject turned in a three-quarter profile to the right: its head, face, eyes, chest and feet point to the right edge of the image (east), never at the viewer; whole subject visible and centred on a transparent background, nothing cropped, nothing at all drawn under it."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: T-Rex, one very large chunky cute tyrannosaurus, the biggest of the dinosaurs, filling the whole width of the image, thick single-colour black outline, striding to the right: a huge round head with a big friendly eye and wide open jaws showing a row of cream teeth, dino blue #2f5595 hide with #164271 shading, a row of crest orange #fe7500 back spikes from the top of the head down to the tail tip and orange stripes on the tail, a cream #f1e3c0 belly and throat, two tiny arms held up in front of the chest, two thick sturdy legs mid-stride with cream claws, a thick tail stretched out behind to the left; both feet visible and lowest in the image; solid opaque colours; simple shapes."
+        }
+      ],
+      "image_size": {
+        "width": 88,
+        "height": 104
+      },
+      "no_background": true,
+      "seed": 62101,
+      "outline": "single color black outline",
+      "detail": "low detail",
+      "view": "low top-down",
+      "direction": "south-east",
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Camera: consistent strategy-game camera, three-quarter view looking slightly down, the subject turned in a three-quarter profile to the right: its head, face, eyes, chest and feet point to the right edge of the image (east), never at the viewer; whole subject visible and centred on a transparent background, nothing cropped, nothing at all drawn under it. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Subject: T-Rex, one very large chunky cute tyrannosaurus, the biggest of the dinosaurs, filling the whole width of the image, thick single-colour black outline, striding to the right: a huge round head with a big friendly eye and wide open jaws showing a row of cream teeth, dino blue #2f5595 hide with #164271 shading, a row of crest orange #fe7500 back spikes from the top of the head down to the tail tip and orange stripes on the tail, a cream #f1e3c0 belly and throat, two tiny arms held up in front of the chest, two thick sturdy legs mid-stride with cream claws, a thick tail stretched out behind to the left; both feet visible and lowest in the image; solid opaque colours; simple shapes. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, facing the viewer, front view, looking at the viewer, symmetrical pose, facing left, rider, saddle, person, fire, blood, wings, pedestal, ground plate, platform, scenery, background, shadow on the ground."
+    },
+    "at": "2026-11-30T15:56:38.332Z",
+    "usageUsd": 0.00972516499625312,
+    "candidates": [
+      {
+        "file": "t-rex-giant-a-0.png",
+        "sha256": "a3ac6e6084f1abbbf362a42f8eddae2f2512042b9825bb99d5abc0ac0fb031ec",
+        "width": 88,
+        "height": 104
+      }
+    ]
+  },
+  "t-rex-giant-b": {
+    "id": "t-rex-giant-b",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-c3958714-d1f9-449c-b7c0-3c7a96b3e9e2",
+    "submittedAt": "2026-11-30T15:58:04.650Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/camera-turned-right.txt",
+          "text": "Camera: consistent strategy-game camera, three-quarter view looking slightly down, the subject turned in a three-quarter profile to the right: its head, face, eyes, chest and feet point to the right edge of the image (east), never at the viewer; whole subject visible and centred on a transparent background, nothing cropped, nothing at all drawn under it."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: T-Rex, one very large chunky cute tyrannosaurus, the biggest of the dinosaurs, filling the whole width of the image, thick single-colour black outline, striding to the right: a huge round head with a big friendly eye and wide open jaws showing a row of cream teeth, dino blue #2f5595 hide with #164271 shading, a row of crest orange #fe7500 back spikes from the top of the head down to the tail tip and orange stripes on the tail, a cream #f1e3c0 belly and throat, two tiny arms held up in front of the chest, two thick sturdy legs mid-stride with cream claws, a thick tail stretched out behind to the left; both feet visible and lowest in the image; solid opaque colours; simple shapes."
+        }
+      ],
+      "image_size": {
+        "width": 88,
+        "height": 104
+      },
+      "no_background": true,
+      "seed": 62102,
+      "outline": "single color black outline",
+      "detail": "low detail",
+      "view": "side",
+      "direction": "east",
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Camera: consistent strategy-game camera, three-quarter view looking slightly down, the subject turned in a three-quarter profile to the right: its head, face, eyes, chest and feet point to the right edge of the image (east), never at the viewer; whole subject visible and centred on a transparent background, nothing cropped, nothing at all drawn under it. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Subject: T-Rex, one very large chunky cute tyrannosaurus, the biggest of the dinosaurs, filling the whole width of the image, thick single-colour black outline, striding to the right: a huge round head with a big friendly eye and wide open jaws showing a row of cream teeth, dino blue #2f5595 hide with #164271 shading, a row of crest orange #fe7500 back spikes from the top of the head down to the tail tip and orange stripes on the tail, a cream #f1e3c0 belly and throat, two tiny arms held up in front of the chest, two thick sturdy legs mid-stride with cream claws, a thick tail stretched out behind to the left; both feet visible and lowest in the image; solid opaque colours; simple shapes. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, facing the viewer, front view, looking at the viewer, symmetrical pose, facing left, rider, saddle, person, fire, blood, wings, pedestal, ground plate, platform, scenery, background, shadow on the ground."
+    },
+    "at": "2026-11-30T15:58:04.651Z",
+    "usageUsd": 0.014344282786051432,
+    "candidates": [
+      {
+        "file": "t-rex-giant-b-0.png",
+        "sha256": "1ba66729a5760506bf757ed215a136ec5271fb5a8d774f7883768593867125ff",
+        "width": 88,
+        "height": 104
+      }
+    ]
+  },
+  "t-rex-giant-c": {
+    "id": "t-rex-giant-c",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-4db2f702-25c6-44ee-8ebe-a633f185eeae",
+    "submittedAt": "2026-11-30T15:58:50.293Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/camera-turned-right.txt",
+          "text": "Camera: consistent strategy-game camera, three-quarter view looking slightly down, the subject turned in a three-quarter profile to the right: its head, face, eyes, chest and feet point to the right edge of the image (east), never at the viewer; whole subject visible and centred on a transparent background, nothing cropped, nothing at all drawn under it."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: T-Rex, one very large chunky cute tyrannosaurus, the biggest of the dinosaurs, filling the whole width of the image, thick single-colour black outline, striding to the right: a huge round head with a big friendly eye and wide open jaws showing a row of cream teeth, dino blue #2f5595 hide with #164271 shading, a row of crest orange #fe7500 back spikes from the top of the head down to the tail tip and orange stripes on the tail, a cream #f1e3c0 belly and throat, two tiny arms held up in front of the chest, two thick sturdy legs mid-stride with cream claws, a thick tail stretched out behind to the left; both feet visible and lowest in the image; solid opaque colours; simple shapes."
+        }
+      ],
+      "image_size": {
+        "width": 88,
+        "height": 104
+      },
+      "no_background": true,
+      "seed": 62103,
+      "outline": "single color black outline",
+      "detail": "low detail",
+      "view": "low top-down",
+      "direction": "south-east",
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Camera: consistent strategy-game camera, three-quarter view looking slightly down, the subject turned in a three-quarter profile to the right: its head, face, eyes, chest and feet point to the right edge of the image (east), never at the viewer; whole subject visible and centred on a transparent background, nothing cropped, nothing at all drawn under it. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Subject: T-Rex, one very large chunky cute tyrannosaurus, the biggest of the dinosaurs, filling the whole width of the image, thick single-colour black outline, striding to the right: a huge round head with a big friendly eye and wide open jaws showing a row of cream teeth, dino blue #2f5595 hide with #164271 shading, a row of crest orange #fe7500 back spikes from the top of the head down to the tail tip and orange stripes on the tail, a cream #f1e3c0 belly and throat, two tiny arms held up in front of the chest, two thick sturdy legs mid-stride with cream claws, a thick tail stretched out behind to the left; both feet visible and lowest in the image; solid opaque colours; simple shapes. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, facing the viewer, front view, looking at the viewer, symmetrical pose, facing left, rider, saddle, person, fire, blood, wings, pedestal, ground plate, platform, scenery, background, shadow on the ground."
+    },
+    "at": "2026-11-30T15:58:50.295Z",
+    "usageUsd": 0.009899767186906603,
+    "candidates": [
+      {
+        "file": "t-rex-giant-c-0.png",
+        "sha256": "c208e9dde02867dbdb88cfb775920101e7f0aedfb6573a6d645ea7c6b5e8a4fb",
+        "width": 88,
+        "height": 104
+      }
+    ]
   }
 }

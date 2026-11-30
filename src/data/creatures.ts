@@ -117,7 +117,7 @@ export const LOST_WORLD_CREATURES: Readonly<
     growth: 1,
     cost: { gold: 3000, ore: 4, essence: 2 },
     fightValue: 2504,
-    sprite: "dinosaur-t-rex",
+    sprite: "dinosaur-t-rex-giant",
   },
 };
 

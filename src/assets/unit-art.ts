@@ -17,13 +17,14 @@ import { NAMED_HERO_PORTRAITS } from "./v02-units";
 
 /** Creature id -> UNIT_ASSETS key. */
 export const CREATURE_ART: Readonly<Record<string, string>> = {
-  // The Lost World (MVP faction).
+  // The Lost World (FACTION_LOST_WORLD.md section 10.2, bead bzc.213): the
+  // Caveman in a leopard skin, the T-Rex on the giant canvas, the rest reused.
   caveman: "dinosaur-caveman",
   spitter: "dinosaur-spitter",
   raptor: "dinosaur-raptor",
   shaman: "dinosaur-shaman",
   triceratops: "dinosaur-triceratops",
-  "t-rex": "dinosaur-t-rex",
+  "t-rex": "dinosaur-t-rex-giant",
   // The Realm (docs/design/FACTION_HUMANS.md section 10).
   squire: "human-squire",
   longbowman: "marksman",

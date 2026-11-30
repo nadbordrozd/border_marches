@@ -179,6 +179,18 @@ whistles on a U pipe (a plumbing fitting), diagonal whistles (a horn at
 in a ring at 16 px (a red potion flask), boilers with loop handles (a bucket)
 and boilers without steam (a barrel).
 
+## The Lost World (bead `border_marches-bzc.213`)
+
+| Id | Kind | Frame | Icon (32 px) |
+| --- | --- | --- | --- |
+| `war-paint` | creature page (the Shamans' War Paint, FACTION_LOST_WORLD 5; not catalogue content: `CREATURE_PAGE_ICONS` in `src/assets/icons.ts`, found by `iconFor("spell", "war-paint")`, file under `pages/`, picked in `art/review/icon-picks.mjs` as kind `page`) | Bloom | a cream bone bowl brimming with crest-orange paint, one drip down its side and three orange strokes rising, the page's effect look (`war-paint-a#0`) |
+
+Unlike Mend, Thunderclap and Last Breath (`SPELL_ICON_ALIASES`, borrowed
+icons), War Paint has its own take. The three strokes have no black outline
+in every candidate of the recipe; they read at 1x on light and dark and are
+accepted as paint, not an object. Rejected: horned handles (a helmet-like
+pot) and long drips (a leak or a tail at 1x); the other candidates are spares.
+
 ## Naval content (bead `border_marches-bzc.159`)
 
 The naval spells, Seafaring and the sea artifacts

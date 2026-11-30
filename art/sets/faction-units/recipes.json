@@ -385,6 +385,69 @@
       "subject": "Subject: Gyrocopter, one big chunky cute round flying machine hovering in the air, as wide as the image and filling most of its height, thick single-colour black outline, facing down and to the right: a big fat round polished brass #d9a634 pod with #9a6f1c shading and verdigris #3aa38f trim bands, a two-bladed iron #4a4f57 rotor as wide as the image on a short mast on top, two stubby wings, a small tail fan, a cheerful dwarf pilot with brass goggles, a ginger #c0562a beard and a long white #f4f1ea scarf in the open cockpit, a small white steam puff from an exhaust pipe; it hovers with nothing at all under it; solid opaque colours; simple shapes.",
       "negative": "gun, bomb, skids, black smoke, fire, grass block, floating island, ground tile, pedestal, platform, scenery, background, shadow on the ground, thin, small",
       "notes": "gyrocopter-a is right but small (about 44x40 in its 56x80 canvas): on the line-up it would read smaller than the tier 2 Rivet Gunner; the pod asked to fill the canvas."
+    },
+    {
+      "id": "t-rex-giant-a",
+      "concept": "T-REX (GIANT)",
+      "width": 88,
+      "height": 104,
+      "seed": 62101,
+      "fragments": [
+        "style",
+        "camera-turned-right",
+        "light-south-west"
+      ],
+      "options": {
+        "outline": "single color black outline",
+        "detail": "low detail",
+        "view": "low top-down",
+        "direction": "south-east"
+      },
+      "subject": "Subject: T-Rex, one very large chunky cute tyrannosaurus, the biggest of the dinosaurs, filling the whole width of the image, thick single-colour black outline, striding to the right: a huge round head with a big friendly eye and wide open jaws showing a row of cream teeth, dino blue #2f5595 hide with #164271 shading, a row of crest orange #fe7500 back spikes from the top of the head down to the tail tip and orange stripes on the tail, a cream #f1e3c0 belly and throat, two tiny arms held up in front of the chest, two thick sturdy legs mid-stride with cream claws, a thick tail stretched out behind to the left; both feet visible and lowest in the image; solid opaque colours; simple shapes.",
+      "negative": "rider, saddle, person, fire, blood, wings, pedestal, ground plate, platform, scenery, background, shadow on the ground",
+      "notes": "Bead border_marches-bzc.213 (FACTION_LOST_WORLD 10.2): the T-Rex grown to the 88x104 giant canvas every tier 6 has, after the imported 72x88 Pulp Wars dinosaur-t-rex (blue hide, orange back spikes, cream belly), facing right (ART_DIRECTION 8, 2026-11-30)."
+    },
+    {
+      "id": "t-rex-giant-b",
+      "concept": "T-REX (GIANT)",
+      "width": 88,
+      "height": 104,
+      "seed": 62102,
+      "fragments": [
+        "style",
+        "camera-turned-right",
+        "light-south-west"
+      ],
+      "options": {
+        "outline": "single color black outline",
+        "detail": "low detail",
+        "view": "side",
+        "direction": "east"
+      },
+      "subject": "Subject: T-Rex, one very large chunky cute tyrannosaurus, the biggest of the dinosaurs, filling the whole width of the image, thick single-colour black outline, striding to the right: a huge round head with a big friendly eye and wide open jaws showing a row of cream teeth, dino blue #2f5595 hide with #164271 shading, a row of crest orange #fe7500 back spikes from the top of the head down to the tail tip and orange stripes on the tail, a cream #f1e3c0 belly and throat, two tiny arms held up in front of the chest, two thick sturdy legs mid-stride with cream claws, a thick tail stretched out behind to the left; both feet visible and lowest in the image; solid opaque colours; simple shapes.",
+      "negative": "rider, saddle, person, fire, blood, wings, pedestal, ground plate, platform, scenery, background, shadow on the ground",
+      "notes": "As t-rex-giant-a, side view facing east."
+    },
+    {
+      "id": "t-rex-giant-c",
+      "concept": "T-REX (GIANT)",
+      "width": 88,
+      "height": 104,
+      "seed": 62103,
+      "fragments": [
+        "style",
+        "camera-turned-right",
+        "light-south-west"
+      ],
+      "options": {
+        "outline": "single color black outline",
+        "detail": "low detail",
+        "view": "low top-down",
+        "direction": "south-east"
+      },
+      "subject": "Subject: T-Rex, one very large chunky cute tyrannosaurus, the biggest of the dinosaurs, filling the whole width of the image, thick single-colour black outline, striding to the right: a huge round head with a big friendly eye and wide open jaws showing a row of cream teeth, dino blue #2f5595 hide with #164271 shading, a row of crest orange #fe7500 back spikes from the top of the head down to the tail tip and orange stripes on the tail, a cream #f1e3c0 belly and throat, two tiny arms held up in front of the chest, two thick sturdy legs mid-stride with cream claws, a thick tail stretched out behind to the left; both feet visible and lowest in the image; solid opaque colours; simple shapes.",
+      "negative": "rider, saddle, person, fire, blood, wings, pedestal, ground plate, platform, scenery, background, shadow on the ground",
+      "notes": "As t-rex-giant-a, another seed."
     }
   ],
   "outputs": [
@@ -414,6 +477,8 @@
     { "path": "public/assets/units/dwarves-steam-tank.png", "from": "steam-tank-a-ram#0", "width": 72, "height": 88 },
     { "path": "public/assets/portraits/dwarves-steam-tank.png", "from": "steam-tank-a-ram#0", "steps": [{ "op": "crop", "x": 16, "y": 22, "width": 48, "height": 48 }], "width": 48, "height": 48 },
     { "path": "public/assets/units/dwarves-ironclad.png", "from": "ironclad-a#0", "width": 88, "height": 104 },
-    { "path": "public/assets/portraits/dwarves-ironclad.png", "from": "ironclad-a#0", "steps": [{ "op": "crop", "x": 34, "y": 16, "width": 48, "height": 48 }], "width": 48, "height": 48 }
+    { "path": "public/assets/portraits/dwarves-ironclad.png", "from": "ironclad-a#0", "steps": [{ "op": "crop", "x": 34, "y": 16, "width": 48, "height": 48 }], "width": 48, "height": 48 },
+    { "path": "public/assets/units/dinosaur-t-rex-giant.png", "from": "t-rex-giant-b#0", "width": 88, "height": 104 },
+    { "path": "public/assets/portraits/dinosaur-t-rex-giant.png", "from": "t-rex-giant-b#0", "steps": [{ "op": "crop", "x": 38, "y": 6, "width": 48, "height": 48 }], "width": 48, "height": 48 }
   ]
 }

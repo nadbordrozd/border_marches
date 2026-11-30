@@ -2238,5 +2238,325 @@
     "verdict": "REJECTED",
     "notes": "dark wheel sinks on a dark panel",
     "at": "2026-11-28T20:16:46.452Z"
+  },
+  "war-paint-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "page:war-paint: a cream bone bowl brimming with crest-orange paint, one drip down its side and three orange strokes rising: the effect's look (FACTION_LOST_WORLD 10.2), clear at 1x on light and dark",
+    "at": "2026-11-30T16:02:57.288Z"
+  },
+  "war-paint-a#1": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-11-30T16:02:57.237Z"
+  },
+  "war-paint-a#2": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-11-30T16:02:57.237Z"
+  },
+  "war-paint-a#3": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-11-30T16:02:57.237Z"
+  },
+  "war-paint-a#4": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-11-30T16:02:57.237Z"
+  },
+  "war-paint-a#5": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-11-30T16:02:57.237Z"
+  },
+  "war-paint-a#6": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-11-30T16:02:57.237Z"
+  },
+  "war-paint-a#7": {
+    "verdict": "REJECTED",
+    "notes": "horned handles turn the bowl into a helmet-like pot",
+    "at": "2026-11-30T16:02:57.237Z"
+  },
+  "war-paint-a#8": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-11-30T16:02:57.237Z"
+  },
+  "war-paint-a#9": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-11-30T16:02:57.237Z"
+  },
+  "war-paint-a#10": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-11-30T16:02:57.237Z"
+  },
+  "war-paint-a#11": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-11-30T16:02:57.237Z"
+  },
+  "war-paint-a#12": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-11-30T16:02:57.237Z"
+  },
+  "war-paint-a#13": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-11-30T16:02:57.237Z"
+  },
+  "war-paint-a#14": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-11-30T16:02:57.237Z"
+  },
+  "war-paint-a#15": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-11-30T16:02:57.237Z"
+  },
+  "war-paint-a#16": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-11-30T16:02:57.237Z"
+  },
+  "war-paint-a#17": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-11-30T16:02:57.237Z"
+  },
+  "war-paint-a#18": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-11-30T16:02:57.237Z"
+  },
+  "war-paint-a#19": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-11-30T16:02:57.237Z"
+  },
+  "war-paint-a#20": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-11-30T16:02:57.237Z"
+  },
+  "war-paint-a#21": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-11-30T16:02:57.237Z"
+  },
+  "war-paint-a#22": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-11-30T16:02:57.237Z"
+  },
+  "war-paint-a#23": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-11-30T16:02:57.237Z"
+  },
+  "war-paint-a#24": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-11-30T16:02:57.237Z"
+  },
+  "war-paint-a#25": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-11-30T16:02:57.237Z"
+  },
+  "war-paint-a#26": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-11-30T16:02:57.237Z"
+  },
+  "war-paint-a#27": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-11-30T16:02:57.237Z"
+  },
+  "war-paint-a#28": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-11-30T16:02:57.237Z"
+  },
+  "war-paint-a#29": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-11-30T16:02:57.237Z"
+  },
+  "war-paint-a#30": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-11-30T16:02:57.237Z"
+  },
+  "war-paint-a#31": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-11-30T16:02:57.237Z"
+  },
+  "war-paint-a#32": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-11-30T16:02:57.237Z"
+  },
+  "war-paint-a#33": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-11-30T16:02:57.237Z"
+  },
+  "war-paint-a#34": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-11-30T16:02:57.237Z"
+  },
+  "war-paint-a#35": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-11-30T16:02:57.237Z"
+  },
+  "war-paint-a#36": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-11-30T16:02:57.237Z"
+  },
+  "war-paint-a#37": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-11-30T16:02:57.237Z"
+  },
+  "war-paint-a#38": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-11-30T16:02:57.237Z"
+  },
+  "war-paint-a#39": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-11-30T16:02:57.237Z"
+  },
+  "war-paint-a#40": {
+    "verdict": "REJECTED",
+    "notes": "the long drip reads as a leak or a tail at 1x",
+    "at": "2026-11-30T16:02:57.237Z"
+  },
+  "war-paint-a#41": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-11-30T16:02:57.237Z"
+  },
+  "war-paint-a#42": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-11-30T16:02:57.237Z"
+  },
+  "war-paint-a#43": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-11-30T16:02:57.237Z"
+  },
+  "war-paint-a#44": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-11-30T16:02:57.237Z"
+  },
+  "war-paint-a#45": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-11-30T16:02:57.237Z"
+  },
+  "war-paint-a#46": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-11-30T16:02:57.237Z"
+  },
+  "war-paint-a#47": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-11-30T16:02:57.237Z"
+  },
+  "war-paint-a#48": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-11-30T16:02:57.237Z"
+  },
+  "war-paint-a#49": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-11-30T16:02:57.237Z"
+  },
+  "war-paint-a#50": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-11-30T16:02:57.237Z"
+  },
+  "war-paint-a#51": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-11-30T16:02:57.237Z"
+  },
+  "war-paint-a#52": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-11-30T16:02:57.237Z"
+  },
+  "war-paint-a#53": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-11-30T16:02:57.237Z"
+  },
+  "war-paint-a#54": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-11-30T16:02:57.237Z"
+  },
+  "war-paint-a#55": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-11-30T16:02:57.237Z"
+  },
+  "war-paint-a#56": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-11-30T16:02:57.237Z"
+  },
+  "war-paint-a#57": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-11-30T16:02:57.237Z"
+  },
+  "war-paint-a#58": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-11-30T16:02:57.237Z"
+  },
+  "war-paint-a#59": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-11-30T16:02:57.237Z"
+  },
+  "war-paint-a#60": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-11-30T16:02:57.237Z"
+  },
+  "war-paint-a#61": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-11-30T16:02:57.237Z"
+  },
+  "war-paint-a#62": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-11-30T16:02:57.237Z"
+  },
+  "war-paint-a#63": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-11-30T16:02:57.237Z"
   }
 }

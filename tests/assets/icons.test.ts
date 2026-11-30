@@ -4,6 +4,7 @@ import { describe, expect, it } from "vitest";
 import {
   ALL_ICON_ASSETS,
   contentId,
+  CREATURE_PAGE_ICONS,
   FALLBACK_ICON_ASSETS,
   ICON_FRAMES,
   ICON_KINDS,
@@ -186,6 +187,23 @@ describe("content icons", () => {
       16,
     ]);
     expect(ALL_ICON_ASSETS).toContain(shell[16]);
+  });
+
+  it("draws the Lost World's War Paint page with its own icon", () => {
+    // bead border_marches-bzc.213 (FACTION_LOST_WORLD 5 and 10.4)
+    const paint = iconFor("spell", "War Paint");
+    expect([paint.id, paint.name, paint.fallback, paint.frame]).toEqual([
+      "war-paint",
+      "War Paint",
+      false,
+      ICON_FRAMES.bloom,
+    ]);
+    expect([paint.asset.path, paint.asset.w]).toEqual([
+      "assets/icons/pages/war-paint.png",
+      32,
+    ]);
+    expect(paint.asset).toBe(CREATURE_PAGE_ICONS["war-paint"]!.asset);
+    expect(ALL_ICON_ASSETS).toContain(paint.asset);
   });
 
   it("draws the naval spells, Seafaring and the sea artifacts", () => {

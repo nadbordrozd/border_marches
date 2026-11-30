@@ -810,6 +810,34 @@
       "subject": "Subject: Jellyfish, one chunky cute round jellyfish seen from its side, swimming to the right, thick single-colour black outline: a big round dome bell of soft pink #f28bb8 with #c25588 shading filling most of the image and leaning forward to the right, big sleepy eyes and a small smile high up on the right side of the bell, a frilly skirt, short curly pink and lavender #b99be0 tentacles streaming behind it to the left; the tentacle tips are the lowest thing in the image; solid opaque colours.",
       "negative": "water, bubbles, fish, transparent body",
       "notes": "jellyfish-b faces right but its face sits low on a small bell, under the waterline a Swimmer is drawn with: a bigger bell with the face high."
+    },
+    {
+      "id": "caveman-c-leopard",
+      "concept": "CAVEMAN",
+      "endpoint": "edit-image-pixen",
+      "fragments": [],
+      "width": 56,
+      "height": 80,
+      "seed": 21301,
+      "edit": {
+        "take": "caveman-c#0"
+      },
+      "subject": "Change only the caveman's dark brown fur tunic into a leopard-print skin: light tan #d9a55b fur covered with big bold dark brown #5a3a1e leopard rosettes and spots, each spot clearly visible, the skin worn over one shoulder. Keep the caveman, his pose, face, orange war paint, black beard and hair, tooth necklace, bone club, arms and legs, the thick black outline and the art style exactly the same.",
+      "notes": "Bead border_marches-bzc.213 (FACTION_LOST_WORLD 10): caveman-c#0's dark brown fur with small tan dashes does not read as leopard at native size; the edit changes only the skin and keeps the take's pose, facing, beard, necklace and club."
+    },
+    {
+      "id": "caveman-c-leopard-b",
+      "concept": "CAVEMAN",
+      "endpoint": "edit-image-pixen",
+      "fragments": [],
+      "width": 56,
+      "height": 80,
+      "seed": 21302,
+      "edit": {
+        "take": "caveman-c#0"
+      },
+      "subject": "Change only the caveman's dark brown fur tunic into a leopard-print skin: light tan #d9a55b fur covered with big bold dark brown #5a3a1e leopard rosettes and spots, each spot clearly visible, the skin worn over one shoulder. Keep the caveman, his pose, face, orange war paint, black beard and hair, tooth necklace, bone club, arms and legs, the thick black outline and the art style exactly the same.",
+      "notes": "As caveman-c-leopard, another seed."
     }
   ],
   "outputs": [
@@ -859,7 +887,7 @@
     },
     {
       "path": "public/assets/units/dinosaur-caveman.png",
-      "from": "caveman-c#0",
+      "from": "caveman-c-leopard#0",
       "width": 56,
       "height": 80
     },
@@ -1136,6 +1164,36 @@
       "from": "vampire-a#0",
       "width": 72,
       "height": 88
+    },
+    {
+      "path": "public/assets/portraits/dinosaur-caveman.png",
+      "from": "caveman-c-leopard#0",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 4,
+          "y": 10,
+          "width": 48,
+          "height": 48
+        }
+      ],
+      "width": 48,
+      "height": 48
+    },
+    {
+      "path": "public/assets/portraits/dinosaur-shaman.png",
+      "from": "shaman-a#0",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 6,
+          "y": 2,
+          "width": 48,
+          "height": 48
+        }
+      ],
+      "width": 48,
+      "height": 48
     }
   ]
 }

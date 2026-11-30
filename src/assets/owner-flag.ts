@@ -108,6 +108,7 @@ export const OWNER_FLAG_ANCHORS: Readonly<Record<string, FlagAnchor>> = {
   "map-object-faction-outpost-goblins": { x: 70, y: 32, pole: 4 }, // right roof
   "map-object-faction-outpost-candy": { x: 53, y: 4, pole: 3 }, // tower roof
   "map-object-faction-outpost-dwarves": { x: 62, y: 16, pole: 4 }, // dome roof
+  "map-object-faction-outpost-lost-world": { x: 78, y: 16, pole: 4 }, // hut roof
   "map-object-stray-hut": { x: 36, y: 5, pole: 4 }, // roof ridge
   "map-object-caretaker-lodge": { x: 84, y: 11, pole: 4 }, // roof ridge
   "map-object-walrus-rookery": { x: 80, y: 10, pole: 5 }, // igloo's shoulder

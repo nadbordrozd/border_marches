@@ -173,5 +173,20 @@
     "verdict": "ACCEPTED",
     "notes": "a walking iron-and-verdigris fortress with brass trim, porthole eyes, a brass turret cannon pointing bottom right, twin smokestacks with white steam, stubby feet; the biggest of the six",
     "at": "2026-11-27T09:45:35.470Z"
+  },
+  "t-rex-giant-a#0": {
+    "verdict": "REJECTED",
+    "notes": "hide came out cyan-teal, far off the dino blue #2f5595 of the import and the roster, and a brown ground scrap sits under the right foot",
+    "at": "2026-11-30T15:59:15.685Z"
+  },
+  "t-rex-giant-c#0": {
+    "verdict": "REJECTED",
+    "notes": "right-facing and chunky, but the belly reads tan-peach instead of bone cream and the hide is lighter than the import's; t-rex-giant-b keeps the import's palette better and is the clean side view",
+    "at": "2026-11-30T15:59:15.738Z"
+  },
+  "t-rex-giant-b#0": {
+    "verdict": "ACCEPTED",
+    "notes": "the import's design at the giant canvas: deep blue hide with darker shading, orange back spikes and tail stripes, cream belly and teeth, jaws open, tiny arms up, side view striding right, fills the 88 px width (box 2-85, contact row 95), clean outline and no ground; reads at native size on light and dark",
+    "at": "2026-11-30T15:59:15.791Z"
   }
 }

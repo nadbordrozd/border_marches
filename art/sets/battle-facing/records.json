@@ -3767,5 +3767,80 @@
         "height": 68
       }
     ]
+  },
+  "caveman-c-leopard": {
+    "id": "caveman-c-leopard",
+    "status": "DONE",
+    "endpoint": "edit-image-pixen",
+    "jobId": "c2e2fa81-6426-4b2f-86b7-f038af5a5c39",
+    "submittedAt": "2026-11-30T15:58:50.590Z",
+    "request": {
+      "endpoint": "edit-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "Change only the caveman's dark brown fur tunic into a leopard-print skin: light tan #d9a55b fur covered with big bold dark brown #5a3a1e leopard rosettes and spots, each spot clearly visible, the skin worn over one shoulder. Keep the caveman, his pose, face, orange war paint, black beard and hair, tooth necklace, bone club, arms and legs, the thick black outline and the art style exactly the same."
+        }
+      ],
+      "image": "take battle-facing/caveman-c#0 sha256 35a6ade3061fafdf2d38a0c0aa8423d2e0fb6af59ddc1cbb17415234c4122597",
+      "width": 56,
+      "height": 80,
+      "seed": 21301,
+      "no_background": true,
+      "description": "Change only the caveman's dark brown fur tunic into a leopard-print skin: light tan #d9a55b fur covered with big bold dark brown #5a3a1e leopard rosettes and spots, each spot clearly visible, the skin worn over one shoulder. Keep the caveman, his pose, face, orange war paint, black beard and hair, tooth necklace, bone club, arms and legs, the thick black outline and the art style exactly the same."
+    },
+    "at": "2026-11-30T15:59:05.972Z",
+    "candidates": [
+      {
+        "file": "caveman-c-leopard-0.png",
+        "sha256": "8c8f3e195b58e996040eadb6222be4c6254e2bd1662dd90d75435044905727ca",
+        "width": 56,
+        "height": 80
+      },
+      {
+        "file": "caveman-c-leopard-1.png",
+        "sha256": "8c8f3e195b58e996040eadb6222be4c6254e2bd1662dd90d75435044905727ca",
+        "width": 56,
+        "height": 80
+      }
+    ]
+  },
+  "caveman-c-leopard-b": {
+    "id": "caveman-c-leopard-b",
+    "status": "DONE",
+    "endpoint": "edit-image-pixen",
+    "jobId": "36e7cce9-377b-4af9-ae87-85f8f3e4c62f",
+    "submittedAt": "2026-11-30T15:59:06.086Z",
+    "request": {
+      "endpoint": "edit-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "Change only the caveman's dark brown fur tunic into a leopard-print skin: light tan #d9a55b fur covered with big bold dark brown #5a3a1e leopard rosettes and spots, each spot clearly visible, the skin worn over one shoulder. Keep the caveman, his pose, face, orange war paint, black beard and hair, tooth necklace, bone club, arms and legs, the thick black outline and the art style exactly the same."
+        }
+      ],
+      "image": "take battle-facing/caveman-c#0 sha256 35a6ade3061fafdf2d38a0c0aa8423d2e0fb6af59ddc1cbb17415234c4122597",
+      "width": 56,
+      "height": 80,
+      "seed": 21302,
+      "no_background": true,
+      "description": "Change only the caveman's dark brown fur tunic into a leopard-print skin: light tan #d9a55b fur covered with big bold dark brown #5a3a1e leopard rosettes and spots, each spot clearly visible, the skin worn over one shoulder. Keep the caveman, his pose, face, orange war paint, black beard and hair, tooth necklace, bone club, arms and legs, the thick black outline and the art style exactly the same."
+    },
+    "at": "2026-11-30T15:59:27.109Z",
+    "usageUsd": 0.007000299453735351,
+    "candidates": [
+      {
+        "file": "caveman-c-leopard-b-0.png",
+        "sha256": "f1f3210bef1dd7a6a50e32733c6d5a51665b1bef88a2e66ccb39eda8162172de",
+        "width": 56,
+        "height": 80
+      },
+      {
+        "file": "caveman-c-leopard-b-1.png",
+        "sha256": "f1f3210bef1dd7a6a50e32733c6d5a51665b1bef88a2e66ccb39eda8162172de",
+        "width": 56,
+        "height": 80
+      }
+    ]
   }
 }

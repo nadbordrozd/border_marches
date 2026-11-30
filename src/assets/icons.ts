@@ -114,7 +114,7 @@ export function contentId(name: string): string {
 
 export interface IconAsset extends ImageAsset {
   readonly category: "icon";
-  readonly kind: IconKind | "fallback" | "marker";
+  readonly kind: IconKind | "fallback" | "marker" | "page";
   /** Content id (or, for a fallback, the kind it stands in for). */
   readonly id: string;
 }
@@ -196,6 +196,27 @@ export const MARKER_ICONS: Readonly<
   },
 };
 
+/** A creature page outside the catalogue with an icon of its own. */
+export interface PageIcon {
+  readonly name: string;
+  readonly school: SchoolId;
+  readonly asset: IconAsset;
+}
+
+/**
+ * Creature pages outside the catalogue (RULES_V2 2.6) that have their own
+ * art, framed in their school's colour; `iconFor("spell", id)` finds them.
+ * The Shamans' War Paint (FACTION_LOST_WORLD 5, bead bzc.213): a bone bowl
+ * of orange paint with three strokes rising.
+ */
+export const CREATURE_PAGE_ICONS: Readonly<Record<string, PageIcon>> = {
+  "war-paint": {
+    name: "War Paint",
+    school: "bloom",
+    asset: iconAsset("page", "war-paint", "pages", 32),
+  },
+};
+
 /** One fallback per kind, for ids without an icon of their own. */
 export const FALLBACK_ICON_ASSETS: Readonly<Record<IconKind, IconAsset>> =
   Object.fromEntries(
@@ -210,6 +231,7 @@ export const ALL_ICON_ASSETS: readonly IconAsset[] = [
   ...ICON_ASSETS,
   ...SMALL_ICON_ASSETS,
   ...Object.values(MARKER_ICONS).flatMap((m) => [m[32], m[16]]),
+  ...Object.values(CREATURE_PAGE_ICONS).map((page) => page.asset),
   ...Object.values(FALLBACK_ICON_ASSETS),
 ];
 
@@ -279,6 +301,19 @@ export function iconFor(
   size: 16 | 32 = 32,
 ): IconRef {
   const id = contentId(idOrName);
+  const page =
+    kind === "spell" && Object.hasOwn(CREATURE_PAGE_ICONS, id)
+      ? CREATURE_PAGE_ICONS[id]
+      : undefined;
+  if (page !== undefined)
+    return {
+      kind,
+      id,
+      name: page.name,
+      asset: page.asset,
+      frame: ICON_FRAMES[page.school],
+      fallback: false,
+    };
   const alias =
     kind === "spell" && Object.hasOwn(SPELL_ICON_ALIASES, id)
       ? SPELL_ICON_ALIASES[id]

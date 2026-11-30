@@ -96,6 +96,11 @@ const UNIT_ROWS: readonly Row[] = [
   ["dwarves-mortar", "dwarves", 56, 80, [77, 30, 38, 7, 47]],
   ["dwarves-steam-tank", "dwarves", 72, 88, [87, 18, 37, 6, 67]],
   ["dwarves-ironclad", "dwarves", 88, 104, [91, 29, 44, 13, 72]],
+  // The Lost World: the T-Rex redrawn at the tier 6 canvas, facing right
+  // (set faction-units, bead bzc.213, FACTION_LOST_WORLD 10.2); the imported
+  // 72x88 dinosaur-t-rex stays registered. The other five creatures keep
+  // their manifest.ts sprites.
+  ["dinosaur-t-rex-giant", "dinosaur", 88, 104, [95, 24, 42, 23, 70]],
   // Strays and caretakers: imports from other Pulp Wars rosters.
   ["cult-imp", "neutral", 56, 80, [71, 12, 20, 12, 47]],
   ["cult-tentacle", "neutral", 56, 80, [76, 11, 44, 2, 53]],

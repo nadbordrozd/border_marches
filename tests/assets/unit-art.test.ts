@@ -217,6 +217,22 @@ describe("unit art lookups", () => {
     }
   });
 
+  it("draws the Lost World's T-Rex as a giant and its humans in leopard skins", () => {
+    // bead bzc.213 (FACTION_LOST_WORLD 10.2): the T-Rex on the tier 6 canvas;
+    // the Caveman and Shaman portraits are crops of their studio sprites.
+    const rex = unitArt("t-rex");
+    expect([rex.key, rex.w, rex.h, rex.sizeClass, rex.faction]).toEqual([
+      "dinosaur-t-rex-giant",
+      88,
+      104,
+      "giant",
+      "dinosaur",
+    ]);
+    expect(unitPortrait("t-rex").key).toBe("portrait-dinosaur-t-rex-giant");
+    for (const id of ["caveman", "shaman"])
+      expect(unitPortrait(id).key).toBe(`portrait-dinosaur-${id}`);
+  });
+
   it("uses a different sprite for every creature", () => {
     const keys = [
       ...FACTION_CREATURES,

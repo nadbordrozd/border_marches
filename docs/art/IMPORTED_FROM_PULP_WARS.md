@@ -19,7 +19,7 @@ on light and dark).
 | Category | Files |
 | --- | --- |
 | Units | 17 (13 added by bead bzc.14; 19 replaced by studio art turned to face right, bead bzc.207) |
-| Portraits | 36 (13 added by bead bzc.14) |
+| Portraits | 34 (13 added by bead bzc.14; the Caveman and Shaman replaced by crops of their studio sprites, bead bzc.213) |
 | Towns | 0 (7 replaced by studio art, bead bzc.97) |
 | Textured grounds | 0 (5 replaced by baked grounds, bead bzc.138) |
 | Ground swatches | 0 (5 replaced by baked grounds, bead bzc.138) |
@@ -29,7 +29,7 @@ on light and dark).
 | Forest pieces | 100 |
 | Forest seam clumps | 18 |
 | Map objects | 18 |
-| **Total** | **223** |
+| **Total** | **221** |
 
 ## How these files relate to the studio pipeline
 
@@ -136,10 +136,8 @@ Source paths are relative to the Pulp Wars repository root.
 
 | Source | Destination | Size | sha256 |
 | --- | --- | --- | --- |
-| `public/assets/chibi/portraits/chibi-direction-portrait-dinosaur-caveman.png` | `public/assets/portraits/dinosaur-caveman.png` | 48x48 | `cccf4fe65c61a18c0d293d1aa4325bd95b75ebd1c892c576adca550455ea6ba9` |
 | `public/assets/chibi/portraits/chibi-direction-portrait-dinosaur-spitter.png` | `public/assets/portraits/dinosaur-spitter.png` | 48x48 | `591b46ab7362052883eeca5cdcf254fa9778ece48bc648f87fb6995e95f269e6` |
 | `public/assets/chibi/portraits/chibi-direction-portrait-dinosaur-raptor.png` | `public/assets/portraits/dinosaur-raptor.png` | 48x48 | `73373a1638caaad95b2ab5bdbb7a5bed26fdc93e6fc30a6336be7bc66612f51b` |
-| `public/assets/chibi/portraits/chibi-direction-portrait-dinosaur-shaman.png` | `public/assets/portraits/dinosaur-shaman.png` | 48x48 | `e77e1b2abb55be883a50463f67165f78d869dae19eb621769757c6ae8c91ece2` |
 | `public/assets/chibi/portraits/chibi-direction-portrait-dinosaur-triceratops.png` | `public/assets/portraits/dinosaur-triceratops.png` | 48x48 | `47b05ced5bfe35ba6ffe1be84e6781d53e349559bb478dc9cbb7f18e53dfd128` |
 | `public/assets/chibi/portraits/chibi-direction-portrait-dinosaur-t-rex.png` | `public/assets/portraits/dinosaur-t-rex.png` | 48x48 | `0e8194d7363c5259bbcdbb27668c0150782e1f2d66be4d6b708ec1a82c9c6d67` |
 | `public/assets/chibi/portraits/chibi-direction-portrait-dinosaur-stegosaurus.png` | `public/assets/portraits/dinosaur-stegosaurus.png` | 48x48 | `f689ee362b04366b75209baa0dba48c74c916a40a4013157dffc8e4fe461c063` |

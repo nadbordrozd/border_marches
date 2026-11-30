@@ -15,6 +15,15 @@ const SPARE = "spare take: its subject is covered by a clearer accepted take of 
 /** set -> recipe -> { picks: { id: [candidate, reason] }, notes: { candidate: reason } } */
 export const PICKS = {
   "icons-spells": {
+    // bead border_marches-bzc.213: the Shamans' War Paint page (FACTION_LOST_WORLD 5,
+    // a creature page outside the catalogue; kind "page": public/assets/icons/pages,
+    // CREATURE_PAGE_ICONS in src/assets/icons.ts).
+    "war-paint-a": {
+      picks: {
+        "page:war-paint": [0, "a cream bone bowl brimming with crest-orange paint, one drip down its side and three orange strokes rising: the effect's look (FACTION_LOST_WORLD 10.2), clear at 1x on light and dark"],
+      },
+      notes: { 7: "horned handles turn the bowl into a helmet-like pot", 40: "the long drip reads as a leak or a tail at 1x" },
+    },
     // bead border_marches-bzc.159: the naval spells and Seafaring (NAVAL 7)
     "naval-a": {
       picks: {
@@ -600,6 +609,7 @@ const KIND_FOLDER = {
   "condition-16": "conditions-16",
   marker: "markers",
   "marker-16": "markers-16",
+  page: "pages",
 };
 
 function kindOf(set, recipeId, contentKey) {

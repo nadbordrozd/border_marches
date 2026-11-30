@@ -26,6 +26,7 @@ export const UNIT_OPAQUE_TOP: Readonly<Record<string, number>> = {
   "dinosaur-spitter": 16,
   "dinosaur-stegosaurus": 13,
   "dinosaur-t-rex": 3,
+  "dinosaur-t-rex-giant": 8,
   "dinosaur-triceratops": 11,
   "dwarf-brass-titan": 4,
   "dwarf-clockwork-gunner": 7,

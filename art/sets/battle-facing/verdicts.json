@@ -383,5 +383,25 @@
     "verdict": "REJECTED",
     "notes": "Face square to the viewer; tentacles alone show the way",
     "at": "2026-11-30T10:22:06.909Z"
+  },
+  "caveman-c-leopard#0": {
+    "verdict": "ACCEPTED",
+    "notes": "leopard rule met at native size: tunic, hip skin and shoulder now light tan with bold dark brown rosettes (many spots of 2x2 px or more on the torso); pose, facing, face and war paint, beard, tooth necklace and bone club unchanged from caveman-c#0",
+    "at": "2026-11-30T16:00:02.056Z"
+  },
+  "caveman-c-leopard#1": {
+    "verdict": "REJECTED",
+    "notes": "only half changed: the lower tunic, the legs and the arm band stay dark brown and the spots are small, so at native size it still reads as dark fur",
+    "at": "2026-11-30T16:00:02.105Z"
+  },
+  "caveman-c-leopard-b#0": {
+    "verdict": "REJECTED",
+    "notes": "bold leopard skin, but the edit smeared the war paint into a big orange patch across the forehead and eye: the face changed",
+    "at": "2026-11-30T16:00:02.153Z"
+  },
+  "caveman-c-leopard-b#1": {
+    "verdict": "REJECTED",
+    "notes": "the face is covered by an orange war-paint blob that reads as a wound at native size",
+    "at": "2026-11-30T16:00:02.202Z"
   }
 }

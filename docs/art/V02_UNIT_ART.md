@@ -122,6 +122,44 @@ the `dwarves` variant of `faction-outpost`; the first outpost take
 `lineup-grass.png` (beside the Realm, the Horde and the stray Pulp Wars
 dwarves), `portraits.png`, `outposts-*.png` and `takes-*.png`.
 
+## The Lost World (bead `border_marches-bzc.213`)
+
+The v0.2 Lost World roster of
+[FACTION_LOST_WORLD.md section 10.2](../design/FACTION_LOST_WORLD.md#102-creatures-and-heroes):
+four sprites reused as they are (no calls), the Caveman redrawn in a
+leopard-print skin and the T-Rex redrawn on the giant canvas. Every sprite
+faces right (ART_DIRECTION section 8, 2026-11-30). Leopard rule (section
+10): every human of the faction wears light tan fur (`#d9a55b`) with bold
+dark brown spots (`#5a3a1e`) that read at native size.
+
+| Id | Sprite key | Source | Canvas | Portrait |
+| --- | --- | --- | --- | --- |
+| `caveman` | `dinosaur-caveman` | **redrawn**: `battle-facing/caveman-c-leopard#0`, an edit of `caveman-c#0` that changes only the skin (pose, facing, face and war paint, beard, tooth necklace and club kept); feet and opaque top unchanged | 56x80 | re-cropped from the new master (crop 4,10); the import showed a headband the sprite does not have |
+| `spitter` | `dinosaur-spitter` | reused, Pulp Wars import | 56x80 | Pulp Wars |
+| `raptor` | `dinosaur-raptor` | reused, Pulp Wars import | 72x88 | Pulp Wars |
+| `shaman` | `dinosaur-shaman` | reused, `battle-facing/shaman-a#0` (bzc.207; its robe reads as leopard) | 56x80 | **re-cropped** from that master (crop 6,2): the import showed a plain tan collar |
+| `triceratops` | `dinosaur-triceratops` | reused, Pulp Wars import | 72x88 | Pulp Wars |
+| `t-rex` | `dinosaur-t-rex-giant` | **new**: `faction-units/t-rex-giant-b#0` (side view striding right, the import's blue hide, orange spikes and cream belly); the imported 72x88 `dinosaur-t-rex` stays registered | 88x104 | crop of the new master (38,6) |
+
+The creature data's `sprite` for `t-rex` (`src/data/creatures.ts`) moves to
+`dinosaur-t-rex-giant` with the art table, because the interface draws
+portraits by that key and `tests/assets/unit-art.test.ts` keeps the two
+lookups equal. Rejected, each with its reason in `verdicts.json`: a
+cyan-teal T-Rex with a ground scrap (`t-rex-giant-a`), a tan-bellied lighter
+one (`t-rex-giant-c`), a half-changed Caveman whose legs stayed dark brown
+and two whose edit smeared the war paint across the face
+(`caveman-c-leopard#1`, `caveman-c-leopard-b`). The Lost World outpost is
+`map-objects/outpost-lost-world-a#2` (a brown thatch hut, a boulder with a
+cave mouth and a leopard-hide tent behind a stake fence with a cream
+bone-arch gate and an orange feather banner, 117x90), registered as the
+`lost-world` variant of `faction-outpost` with its owner-flag anchor on the
+hut roof; the other three takes ringed an empty yard or had a thin rail
+fence. The War Paint page icon is in [classes/icons.md](classes/icons.md).
+Review sheets (not in git) are in the bead's worktree under
+`.orchestration/screens/bzc213/`: `lineup-roster.png` (the six beside the
+Realm and the Deepforge on jungle ground, 1:1 and x2), `portraits.png` and
+`outposts.png`.
+
 ## Sea guardians (bead `border_marches-bzc.157`)
 
 The eight sea guardians and the summoned Hermit Crab of

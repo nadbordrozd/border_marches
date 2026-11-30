@@ -223,17 +223,19 @@ describe("artFor (bzc.16)", () => {
       }
     }
     expect(artFor("treasure-chest")?.seat).toBe("pickup");
-    // The Candy Kingdom's outpost (bzc.112) and the Deepforge's (bzc.131),
-    // by faction id like the others.
+    // The Candy Kingdom's outpost (bzc.112), the Deepforge's (bzc.131) and
+    // the Lost World's (bzc.213), by faction id like the others.
     expect(artVariants("faction-outpost")).toEqual([
       "humans",
       "undead",
       "goblins",
       "candy",
       "dwarves",
+      "lost-world",
     ]);
     expect(artFor("faction-outpost", "candy")?.variant).toBe("candy");
     expect(artFor("faction-outpost", "dwarves")?.variant).toBe("dwarves");
+    expect(artFor("faction-outpost", "lost-world")?.variant).toBe("lost-world");
   });
 
   it("places the foot on the footprint's bottom centre, seated", () => {

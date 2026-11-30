@@ -1523,5 +1523,25 @@
     "verdict": "REJECTED",
     "notes": "the boiler is an open roofless copper pot: reads as a jar or a cauldron",
     "at": "2026-11-27T09:56:18.364Z"
+  },
+  "outpost-lost-world-a#2": {
+    "verdict": "ACCEPTED",
+    "notes": "one dense cluster as asked: brown thatch hut in the middle, grey boulder with a cave mouth, tan leopard-spotted hide tent, a fence of sharpened stakes hugging the front with the cream bone-arch gate at the front centre and an orange feather banner; no yellow roof, no ground; reads as the Lost World at native size",
+    "at": "2026-11-30T16:01:12.378Z"
+  },
+  "outpost-lost-world-a#0": {
+    "verdict": "REJECTED",
+    "notes": "the stake fence floats apart from the buildings with an empty strip between: the thin-ring look bzc.97 retired",
+    "at": "2026-11-30T16:01:12.440Z"
+  },
+  "outpost-lost-world-a#1": {
+    "verdict": "REJECTED",
+    "notes": "the fence rings an empty yard in front of the hut and the bone arch is thin",
+    "at": "2026-11-30T16:01:12.501Z"
+  },
+  "outpost-lost-world-a#3": {
+    "verdict": "REJECTED",
+    "notes": "a thin rail fence and two loose bones instead of a stake wall and a bone arch; reads sparse at native size",
+    "at": "2026-11-30T16:01:12.565Z"
   }
 }

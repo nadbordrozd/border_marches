@@ -2959,5 +2959,428 @@
         "height": 32
       }
     ]
+  },
+  "war-paint-a": {
+    "id": "war-paint-a",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "2d5ad624-9a90-40db-bd2a-b61c88f4ca55",
+    "submittedAt": "2026-11-30T16:00:33.616Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-bottom-left.txt",
+          "text": "Light: lit from the bottom left; faces turned to the left are lit, faces turned to the right are in shadow."
+        },
+        {
+          "source": "fragments/class-symbol-32.txt",
+          "text": "Class: one bold chunky symbol sprite for a game menu: a single clear object with a big simple silhouette, a thick single-colour black outline, flat saturated colours with one shadow tone, very few details; it must read at a glance at 32 pixels. It floats alone, centred, filling most of the square, on the empty transparent background: nothing is drawn behind or under it."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: a small round cream #f1e3c0 bone bowl full of bright crest orange #fe7500 war paint, three thick orange finger-paint streaks rising above it side by side, one orange drip running down the bowl's side."
+        }
+      ],
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "seed": 17110,
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: lit from the bottom left; faces turned to the left are lit, faces turned to the right are in shadow. Class: one bold chunky symbol sprite for a game menu: a single clear object with a big simple silhouette, a thick single-colour black outline, flat saturated colours with one shadow tone, very few details; it must read at a glance at 32 pixels. It floats alone, centred, filling most of the square, on the empty transparent background: nothing is drawn behind or under it. Subject: a small round cream #f1e3c0 bone bowl full of bright crest orange #fe7500 war paint, three thick orange finger-paint streaks rising above it side by side, one orange drip running down the bowl's side. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, border, round badge, medallion, button, circular background, square background, ground, pedestal, shadow on the ground, numbers."
+    },
+    "at": "2026-11-30T16:02:10.932Z",
+    "usageUsd": 0.0819785070154402,
+    "candidates": [
+      {
+        "file": "war-paint-a-0.png",
+        "sha256": "c3db6ad4db7afba529afd06e473b4a5edad2582b21f16bba625460ddbe25c76d",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "war-paint-a-1.png",
+        "sha256": "dbd0607c9f237d9f55bf768aef79b5590fc58f1b277816469264e9664e88ad2c",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "war-paint-a-2.png",
+        "sha256": "1794a5fb8ec71fb5c891304d5943657291274d56e3ae925d87aa7de6edbc859c",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "war-paint-a-3.png",
+        "sha256": "00a5a19d1755d2fb6912c5fcb4579bfba8fc4a73ad2187465cef51363963eb35",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "war-paint-a-4.png",
+        "sha256": "6f9a8ddef3c81b17cadf8708b5629c92cf3f5c1b06e69ad2ae4fe855fe8f4534",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "war-paint-a-5.png",
+        "sha256": "94286854156ffa32c0f81da0b88b5e7df277bc4d047ee75e7f5e6dbd99fe2807",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "war-paint-a-6.png",
+        "sha256": "e044729bd5d9c6284717e266e0f9d57ced50b56476516e4e8df8ceb5edfbee18",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "war-paint-a-7.png",
+        "sha256": "ed87f1ab96eea3c3b6f5344960a5d0c6ff3f862f146eeee1fec7e3aac72c95b2",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "war-paint-a-8.png",
+        "sha256": "5a2bb86560a4a5bccf31729c39ddf9a628898f194dfed830ed19770cfbfb98f7",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "war-paint-a-9.png",
+        "sha256": "07b7c8bee0ca869baa7aaf268ba137ff2ff06ece4d4e8c3bf36d4f4dd2738b02",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "war-paint-a-10.png",
+        "sha256": "d90975909e5e78f2fe493185a477bf6035553d88677d9b9211f4d846b93f54fc",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "war-paint-a-11.png",
+        "sha256": "64a483a53c13655dde2c8c9cbcd9afbe1eac06e51bb2e4f48c749146a3480d35",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "war-paint-a-12.png",
+        "sha256": "3af6e53ad02985192e7e0c316b5069cdf32fc28bf6ec77df932358cef89499d2",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "war-paint-a-13.png",
+        "sha256": "209a7d4c477cb31d3468f6fb6a2d8e6ffa7f3a2d977778341af161dad1b95713",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "war-paint-a-14.png",
+        "sha256": "08de0567b42158291b1684c36ba418aeb2e268884de6e847d4ca2d1e4ec5d7ed",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "war-paint-a-15.png",
+        "sha256": "16c6c42d9b09560e79dfccf9f7be43d44c0bed8d901905088ca269ce33e620b4",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "war-paint-a-16.png",
+        "sha256": "acda7822826f6da620f0b1bd251251031f59a37ad9f444b8e32e362b8110a687",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "war-paint-a-17.png",
+        "sha256": "e2091ab43713a8e97f85d5ee80d251382740855577f8c76b8ba32a62ba971adc",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "war-paint-a-18.png",
+        "sha256": "5fc9ab8c69282b666f15cc0049be0e02f59136931e2bd9ccdf329feef388017d",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "war-paint-a-19.png",
+        "sha256": "167ec1014623f8d67fc89180c56e101148c5691eb4188ba31a48ca9ba300d64b",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "war-paint-a-20.png",
+        "sha256": "5bb7930feec01baa473bf5782f09c5cc0c49af724c8eba360d17e35098cdd61a",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "war-paint-a-21.png",
+        "sha256": "f926fa5beda6d84f67af69f5434124996427e60adfb6eca218596f14f79675e9",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "war-paint-a-22.png",
+        "sha256": "f4aec8cc0e3dfbdb2c4129a4733e1a7a2054079469da3579ccf0c65ec0aec017",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "war-paint-a-23.png",
+        "sha256": "77b88c2c926023cc47d21d8d2f206fab98292b906d0e2528b56b76040a8a6944",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "war-paint-a-24.png",
+        "sha256": "3570ea60eb34d0ea64d1190fee361486d7a950180284e173916964dbfa5e2afd",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "war-paint-a-25.png",
+        "sha256": "4a14dd92ff4a0ad5f7a84765122cc7543221f07cf74e87f2f77498f56fcae93d",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "war-paint-a-26.png",
+        "sha256": "786f54787c5e33dfa6ee307093efa7753eab625e2c2a59c7597ccffcf5b1d1ec",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "war-paint-a-27.png",
+        "sha256": "a5105f91df410b7b3c38aa24aed46188b2b53bd4d63de7a650f9a666824d3208",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "war-paint-a-28.png",
+        "sha256": "85838392918ad3c2c64947b4468781730b7e237387a6cb6a8d05e6ae2708115a",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "war-paint-a-29.png",
+        "sha256": "a00c10d2bb6a113c996097f3bdbc50bbc87196ddf7f3c92050b19609f604dcaf",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "war-paint-a-30.png",
+        "sha256": "fea00dab001b8f145a59f671cf36bda7000aa1bfca110ac82b8fbace6d4c6ca7",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "war-paint-a-31.png",
+        "sha256": "8575c06d8eeb723b2d53e69e6a8709abd447f5fba5527f4239f084c3d1053763",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "war-paint-a-32.png",
+        "sha256": "254b1a69e92daad464ac5f1a377a7964eccaaff68960bbdfcb4122cc21123c92",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "war-paint-a-33.png",
+        "sha256": "0363756d802e2bc332abaa796655a3a8d7495649030f0c9fc9357ef669a85d01",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "war-paint-a-34.png",
+        "sha256": "f136a5efbf1907373603fd3dc168c4a7b021965b2aab583c05410e55d01a64bb",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "war-paint-a-35.png",
+        "sha256": "fe5475d6a100a07f88980d3d005e13bc3ea7ee8f45b625e58e64b63995c36cd6",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "war-paint-a-36.png",
+        "sha256": "963d8b73aeaa8b99d6ca1e1f3a3104fdddb016aa703260aab680aae26960c3a3",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "war-paint-a-37.png",
+        "sha256": "ffa39717cd9c72d48d6fbfe1d5b6c51b126835ecda45ec5cc02ada4950787dfc",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "war-paint-a-38.png",
+        "sha256": "8ec9fa446c893d86e1256642b61fd87fe0db5188bf67817dfa9e968cb5a12779",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "war-paint-a-39.png",
+        "sha256": "752ed3baed37323f3ff2202411cd8e9e8bda99f328e8ea6271475c7f5779d74e",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "war-paint-a-40.png",
+        "sha256": "cda1b93b4a348c991f87a6ff47bd4a19ef97881d85a5ca574846598b3568218d",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "war-paint-a-41.png",
+        "sha256": "dde1e17e03d65a2106901974a90771d2d81f8cd46c1bd5041cbe8f20d505962d",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "war-paint-a-42.png",
+        "sha256": "9d0e1e60e9ad901699183cc6e6fae074f412acf5c61bd29ad2670cc6ba0890e1",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "war-paint-a-43.png",
+        "sha256": "8b88696fbf2359e81401168c38206098fa0c53b86d22253704a415ced4ac1a01",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "war-paint-a-44.png",
+        "sha256": "879d580c72f57ad49e866498f09bcf3288a44786e9667f19393a47d7f09bec13",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "war-paint-a-45.png",
+        "sha256": "6baffe5d52413fdebbfc713b142f03b6276bc9085eeea6d317f6c4a6d3370d52",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "war-paint-a-46.png",
+        "sha256": "53e7585b519ad34f396acbff79f09b50852ff145264160aa34e02a59f0ec1f0c",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "war-paint-a-47.png",
+        "sha256": "44f2133ae292f896687b3881151afbe0d09a0e3030ffc03e4b2db4125cf00304",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "war-paint-a-48.png",
+        "sha256": "938467a5e2621223d470d39e03af9daec3c7c78c62232f7d61baac22730dc02f",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "war-paint-a-49.png",
+        "sha256": "75fbe143b2b55cca320251b178ded8cdf6659064a6978d518e6ed0b1af4e587f",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "war-paint-a-50.png",
+        "sha256": "e640d0d147b7bbaa978e256ca4adf38e0187557c1b80da6b08f68d7cb99a3640",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "war-paint-a-51.png",
+        "sha256": "b1682c9a855a8c5ce7cf1c7a484e14344baed7092bf0edeb3d1082b32225b536",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "war-paint-a-52.png",
+        "sha256": "2fd3e8027334bd7dca9fe11107d4dcc3b32a432d124addcbff0c508875223ce8",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "war-paint-a-53.png",
+        "sha256": "9bf751e1268dac0b385680b408dba3c139f0b17ce4ec4a9af6f0da7ad897bc30",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "war-paint-a-54.png",
+        "sha256": "48f449244d55295921656bce8c640085b8e1d115b49e62ae00ba0e14027ad438",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "war-paint-a-55.png",
+        "sha256": "a375d674ed26f0f22517cf5ecbeef518375064deb3040934cc982c8116e2089f",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "war-paint-a-56.png",
+        "sha256": "2e7a66bf51a18ef1dde377bf2b3d1aece02d66813369ad1f7ac8025ea1d476c2",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "war-paint-a-57.png",
+        "sha256": "e695e4f2e51b6a5faef36656403fe5d73576919f7e80503839d931d68b18ff81",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "war-paint-a-58.png",
+        "sha256": "d5268f2b9fef8a7231b4ac73bebf23df293390d7d0311e91e684176c33f51f20",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "war-paint-a-59.png",
+        "sha256": "3c213bdbc65d81a540e3333b5bc3be1c2305464000d17790d196c0db9afdb6a8",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "war-paint-a-60.png",
+        "sha256": "e735f106275b87e81c649c3fb03bfb7e1338f0de698eb7ab368be6391cc1839f",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "war-paint-a-61.png",
+        "sha256": "4e7d631124138542917f6dbb7b81e73f6cac78d377140b72cb1b6c57186bf95e",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "war-paint-a-62.png",
+        "sha256": "dc8e75afff435cdba7e4bcf20c9f3fdeb3786f9e56f137516ed9230ca0790309",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "war-paint-a-63.png",
+        "sha256": "d2368ca5c0272a2b697ba030ddb73ba42bd5a806d32619397690064388f15abe",
+        "width": 32,
+        "height": 32
+      }
+    ]
   }
 }

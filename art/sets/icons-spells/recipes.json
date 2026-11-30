@@ -151,9 +151,27 @@
       ],
       "subject": "Subject: each image shows exactly one of these 6 things, each thing about equally often: (1) a small round wooden rowing boat with a blue sail and a shiny brass hand bell hanging above it; (2) a small brown wooden boat tipped nose up and sinking, a big hole in its side and round purple bubbles rising; (3) three round green lily pads in a row with one pink water lily flower on the middle pad; (4) a fat white canvas sail on a short wooden mast, bulging full, a pale blue swirl of wind behind it; (5) a big curling deep blue ocean wave with a white foam crest; (6) a round wooden ship's steering wheel with eight spokes and brass caps on the handles.",
       "notes": "Bead border_marches-bzc.159: the five naval spells (NAVAL 7.1-7.2) and the Seafaring skill (7.3, kind skill, picked as skill:seafaring). Fair Wind is a sail, not a cloud, so it is not mistaken for Gust; Seafaring is a wheel, not the Trailcraft compass."
+    },
+    {
+      "id": "war-paint-a",
+      "concept": "war-paint",
+      "width": 32,
+      "height": 32,
+      "seed": 17110,
+      "covers": [
+        "war-paint"
+      ],
+      "subject": "Subject: a small round cream #f1e3c0 bone bowl full of bright crest orange #fe7500 war paint, three thick orange finger-paint streaks rising above it side by side, one orange drip running down the bowl's side.",
+      "notes": "Bead border_marches-bzc.213: the Shamans' War Paint page (FACTION_LOST_WORLD 5, a Bloom creature page outside the catalogue), the optional icon of 10.4; its effect look is three orange streaks rising (10.2)."
     }
   ],
   "outputs": [
+    {
+      "path": "public/assets/icons/pages/war-paint.png",
+      "from": "war-paint-a#0",
+      "width": 32,
+      "height": 32
+    },
     {
       "path": "public/assets/icons/spells/call-the-boat.png",
       "from": "naval-a#2",
