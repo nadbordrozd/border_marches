@@ -74,8 +74,10 @@ where the ground shows.
 | swamp | `swamp.png` (400 x 400), `swamp-swatch.png` (80 x 80) | 5 cells | studio set `grounds-swamp` (bead bzc.126) |
 
 Since bead bzc.199 the swamp ground is a reed-mat bog (see
-[Wasteland and swamp](#wasteland-and-swamp-bead-bzc199)); the rest of this
-paragraph (its family, rank and motion) still holds. The swamp (bead bzc.126) was calm murky olive mud with a soft diagonal
+[Wasteland and swamp](#wasteland-and-swamp-bead-bzc199)), calmed by bead
+bzc.205, and its bubbles rise in bog pools (see
+[Calmer grounds and bog pools](#calmer-grounds-and-bog-pools-bead-bzc205));
+the rest of this paragraph (its family and rank) still holds. The swamp (bead bzc.126) was calm murky olive mud with a soft diagonal
 mossy drift, olive reed flecks and dark wet speckles (take `mire-a`; one
 recorded take, swappable by a later ground restyle). It ranks last
 (`GROUND_RANK`, after the frosting), so every older ground keeps its rank
@@ -84,11 +86,11 @@ family: bald cypresses, mossy oaks, mangroves, mossy bushes and pale
 willows in drifts ([trees.md](trees.md)), mossy peat hummocks and crags
 ([mountains.md](mountains.md)), swamp decorations
 ([decorations.md](decorations.md)); no imported doodads, and the jungle
-family's forest set for battles (`FOREST_FAMILY`). Its motion is code: two
-bubble slots per swamp cell (`MOTION.bubble`, `cellBubbleSlots` in
-`src/render/map/terrain-motion.ts`) where a pale murky pixel swells into a
-little ring and pops, out of step, only where the ground shows; nothing
-shows when the terrain is still.
+family's forest set for battles (`FOREST_FAMILY`). Its motion was code: two
+bubble slots per swamp cell where a pale murky pixel swelled into a little
+ring and popped (retired by bead bzc.205 for the bog pools' bubbles; the
+slots were only ever drawn in chunks that also held water or volcanic
+ground, `chunkMoves` in map-view.ts, so most of the swamp never moved).
 
 The volcanic texture of beads bzc.83 to bzc.176 was a calm basalt base (take
 `base-b`) under stamped lava cracks cut out of take `pixen-a` at load; the
@@ -675,6 +677,95 @@ and the `battle-<ground>` scenes shoot the sample battle on that ground.
 clumps) and `pools` (small sunken pools with a wet margin, a shore line, a
 sheen and floating weed) were tried for the drawn candidates and are kept
 for later grounds; no picked ground uses them.
+
+## Calmer grounds and bog pools (bead bzc.205)
+
+The user (round 14): "The swamp and wasteland terrain ground look cool now
+but tone them down by, like, 15%. Whatever that means. Just make this
+texture slightly calmer because there's slightly too much visual noise
+there. maybe the swamp could have some animated bubbling pools."
+
+**Calmer by 15%.** Read as 15% less contrast everywhere: every colour of
+both ramps (and the wasteland's straw sprinkles) is moved 15% of the way to
+the ground's mean (`#625d57`, `#545236`), so the light and dark steps, the
+pixel-to-pixel detail and the specks all lose the same share while the
+take, the shares, the hue and the mean stay. The wasteland also has fewer
+straw strokes (`count` 160 to 120) with a softer shadow (0.1 to 0.08). No
+new takes, no PixelLab calls. Measured on the baked 960 px textures (luma
+standard deviation; mean absolute step between neighbouring pixels):
+
+| Ground | Luma deviation | Neighbour step |
+| --- | --- | --- |
+| wasteland | 27.5 to 23.3 (-15%) | 10.1 to 8.6 (-15%) |
+| swamp | 22.4 to 19.1 (-15%) | 12.8 to 10.8 (-15%) |
+
+Painted by `paintGround` over a 640 px chunk of an all-wasteland or
+all-swamp map, the same: 27.4 to 23.2 and 22.2 to 18.9 (steps 10.8 to 9.2
+and 12.1 to 10.3). For scale, the badlands bake at 25.9 and the volcanic at
+21.3. The battle wash (`BATTLE_CALM`) is unchanged, so battles are 15%
+calmer too. To go back to bead bzc.199's grounds: the old ramp colours were
+wasteland `#3c3835 #4c4844 #57524d #625d57 #736e67 #8e8982 #aaa59d` with
+sprinkles `#a08254 #8a6c44`, count 160, shadow 0.1; swamp `#2f2e23 #3d3c28
+#4a4930 #585737 #686540 #7c774b #928b5a` (same shares); put them back in
+`art/bake/grounds.json` and run `node tools/art/ground-bake.mjs bake
+wasteland swamp`.
+
+**Bog pools** (`src/render/map/bog-pools.ts`). Small murky pools strewn
+sparsely over the open swamp, where bubbles rise, swell and pop. Render
+only (no map data or rules; the map's fingerprints are unchanged) and a
+pure function of the map, so a game never moves one.
+
+- *Look*: code-drawn, four looks 32-40 x 16-19 px (under half a cell):
+  murky green-olive water (greener than the ground, about three quarters
+  of its brightness, never blue) in a two-step rim of wet mud, a shadow
+  under the far bank, shallower water toward the lighter near bank, a soft
+  band of sheen across the near half (a lighter row with softer ends and a
+  fainter row under it) and a few flecks of duckweed near the rim. No
+  outline and no shadow: they read as small pools of the bog, not as lakes
+  (big, blue, with shores), pits, objects or pickups. PixelLab was not
+  needed. (A first darker take, 28-36 px with a dull sheen and two scum
+  flecks, read as a dark hole at the default zoom.)
+- *Placement*: a hashed roll (`share` 0.32) per open swamp cell (no road,
+  stream, forest, rock, prop, object or decoration, not beside loose
+  loot), never two pools in touching cells, the pool inside its cell with
+  an 8 px margin, its middle at least 20 px off the cell's middle (where
+  pickups and heroes stand), off the shore and the lava, off the lone
+  trees. The scenery patches and clumps in a pool's way and the small
+  doodads on one give way to it (`clearScenery`, `clearDoodads`). About one
+  pool per ten to fifteen open swamp cells: 8 on Cartographer's Folly (77
+  open swamp cells), 4 on M map 8 (71).
+- *Painted* with the ground among the scenery patches (the plan's
+  `flats`), under every shadow and sprite.
+- *Bubbles*: two slots per pool (three in the widest), each where every
+  stage of a bubble lies in clear water. A slot's cycle is 3.2 s at its
+  own phase; it bubbles in 75% of cycles (by a hash), in a burst of one,
+  two or three bubbles one after another (30% / 45% / 25%). One bubble
+  lives 0.84 s: a 2 x 2 bead rising, a 5 x 5 swelling, the full bubble
+  (7 x 7: a dome of light green-grey film with a paler rim and one bright
+  highlight pixel at its lower left, where the light comes from), the pop
+  as a short bright broken ring (9 x 7), and a fainter ring of ripple
+  (11 x 9). So a pool blubs about once a second, out of step with its
+  neighbours: noticeable at the default zoom, never a boiling pot.
+  Colours in `BOG_POOL.bubble`. Drawn over the cached chunk by
+  `drawTerrainMotion` at the terrain motion's 12 fps, only for the pools in
+  view and only where the drawn chunk still shows the pool's water (never
+  over a tree, a bush or a shadow). Nothing moves when the terrain is
+  still (reduced motion, "Animated terrain" off): the pools lie quiet.
+- *The scenery pools bubble too*: the swamp's `duckweed-pool` and
+  `lily-pool` patches (`BUBBLING_SCENERY`) get bubble slots on their open
+  teal water (`isPoolWater`: blue over red, not the outline, the pads or
+  the duckweed; one slot per 40 px of width), found once per image from
+  the toned picture the chunks draw, with the same cycle, look and
+  visibility test (16 of them on the Folly, 14 on M map 8).
+- The bubbles of bead bzc.126 that rose from bare mud are retired (the
+  pools hold the swamp's motion now, and the reed mat stays quiet). They
+  had only been drawn in chunks that also held water, a stream or volcanic
+  ground (`chunkMoves`), so most of the swamp never moved; a chunk with a
+  pool now counts as moving. The frosting's sugar sparkles have the same
+  gap (not changed here).
+
+Review: `node tools/ground-review.mjs --scenes=folly-swamp --frames=4`
+shoots four more frames of the view 200 ms apart (`--frames`, this bead).
 
 ## Water (bead bzc.206)
 

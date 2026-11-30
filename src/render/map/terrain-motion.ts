@@ -18,10 +18,10 @@
  * - glowing decorations (bead bzc.125): the hot pixels of a volcanic
  *   decoration (a lava vent, a sulphur pool) brighten and fade, a slow
  *   pulse like the magma's, each at its own phase.
- * - bog bubbles (bead bzc.126): a few fixed slots per swamp cell where a
- *   murky bubble swells, a pale pixel and then a little ring, and pops.
- * - lava bubbles (bead bzc.183): the same in a lava lake, a white-hot
- *   swelling that bursts into a wide yellow ring.
+ * - lava bubbles (bead bzc.183): a few fixed slots per lava lake cell where
+ *   a white-hot swelling bursts into a wide yellow ring. (The swamp's bog
+ *   bubbles of bead bzc.126 rose from bare mud; since bead bzc.205 they
+ *   rise in its bog pools instead, bog-pools.ts.)
  *
  * Nothing here moves when the terrain is still (reduced motion, the
  * "Animated terrain" setting off, a screen over the map): the view then
@@ -73,20 +73,13 @@ export const MOTION = {
     low: 0.05,
   },
   bubble: {
-    /** One cycle of a bubble slot, ms (slower than the sugar). */
+    /** One cycle of a lava bubble slot, ms (slower than the sugar). */
     periodMs: 3100,
-    /** Slots per swamp cell. */
-    slots: 2,
     /** Share of slots that bubble in a cycle. */
     lit: 0.35,
-    /** Kept this far (px) from the cell edge, clear of the ground's spill. */
-    inset: 12,
-    /** Bubble colours: a pale murky sheen, then a lighter ring (CSS). */
-    dim: "rgba(190, 206, 150, 0.45)",
-    bright: "rgba(222, 234, 186, 0.7)",
   },
   lavaBubble: {
-    /** Slots per lava cell; they share the bog bubbles' cycle. */
+    /** Slots per lava cell; they bubble on the `bubble` cycle. */
     slots: 2,
     /** Kept this far (px) from the cell edge. */
     inset: 8,
@@ -226,34 +219,12 @@ export function sparklePixels(slot: SparkleSlot): [number, number][] {
   ];
 }
 
-// ------------------------------------------------------------------ swamp
+// ------------------------------------------------------------------- lava
 
 /**
- * The bubble slots of one swamp cell (bead bzc.126), before the body
- * checks: like the sugar's, from salts of their own.
- */
-export function cellBubbleSlots(cx: number, cy: number): SparkleSlot[] {
-  const { slots, inset } = MOTION.bubble;
-  const out: SparkleSlot[] = [];
-  for (let k = 0; k < slots; k += 1) {
-    const h = hash4(cx, cy, k, 0xb0b1);
-    const x =
-      cx * CELL +
-      inset +
-      Math.floor(hashUnit(cx * 7 + k, cy, 0xb2) * (CELL - 2 * inset));
-    const y =
-      cy * CELL +
-      inset +
-      Math.floor(hashUnit(cx, cy * 7 + k, 0xb3) * (CELL - 2 * inset));
-    out.push({ x, y, phase: ((h >>> 8) & 0xffff) / 65536, seed: h });
-  }
-  return out;
-}
-
-/**
- * How far a bog bubble has swollen at time `t` (ms): 0 none, 1 a pale
- * pixel, 2 a little ring; each cycle a slot bubbles or not by a hash, so
- * the mud stirs here and there, never in step.
+ * How far a lava bubble has swollen at time `t` (ms): 0 none, 1 the
+ * swelling, 2 the burst ring; each cycle a slot bubbles or not by a hash,
+ * so the melt stirs here and there, never in step.
  */
 export function bubbleLevel(slot: SparkleSlot, t: number): 0 | 1 | 2 {
   const { periodMs, lit } = MOTION.bubble;
@@ -266,23 +237,10 @@ export function bubbleLevel(slot: SparkleSlot, t: number): 0 | 1 | 2 {
   return 0;
 }
 
-/** The pixels of a swollen bubble: a ring of four round its centre. */
-export function bubblePixels(slot: SparkleSlot): [number, number][] {
-  const { x, y } = slot;
-  return [
-    [x - 1, y],
-    [x + 1, y],
-    [x, y - 1],
-    [x, y + 1],
-  ];
-}
-
-// ------------------------------------------------------------------- lava
-
 /**
  * The bubble slots of one cell of a lava lake (bead bzc.183), before the
- * checks that it lies on open melt; they swell and pop as the bog's do
- * ({@link bubbleLevel}).
+ * checks that it lies on open melt; they swell and pop ({@link
+ * bubbleLevel}).
  */
 export function cellLavaBubbleSlots(cx: number, cy: number): SparkleSlot[] {
   const { slots, inset } = MOTION.lavaBubble;

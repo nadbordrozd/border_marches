@@ -23,6 +23,12 @@ import {
   terrainEntries,
 } from "../../src/render/map/scene.ts";
 import { mapScenery, shownDoodads } from "../../src/render/map/scenery.ts";
+import {
+  clearDoodads,
+  clearScenery,
+  isLoneTree,
+  placeBogPools,
+} from "../../src/render/map/bog-pools.ts";
 import type { SceneEntry } from "../../src/render/map/scene.ts";
 import {
   planTerrain,
@@ -55,10 +61,24 @@ function rebuiltInFull(map: GameMap, objects: readonly MapObject[]) {
   ];
   // The doodads beside the scenery's clumps (bead bzc.194).
   const doodads = placeDoodads(map, layout, featured);
-  const scenery = mapScenery(map, layout, featured, objects, doodads);
+  // The scenery and the small doodads give way to the bog pools (bead
+  // bzc.205).
+  const pools = placeBogPools(
+    map,
+    layout,
+    featured,
+    objects,
+    doodads
+      .filter(isLoneTree)
+      .map((d) => ({ x0: d.x, y0: d.y, x1: d.x + d.w, y1: d.y + d.h })),
+  );
+  const scenery = clearScenery(
+    mapScenery(map, layout, featured, objects, doodads),
+    pools,
+  );
   const entries = [
     ...terrain,
-    ...shownDoodads(doodads, scenery).map(doodadEntry),
+    ...clearDoodads(shownDoodads(doodads, scenery), pools).map(doodadEntry),
     ...scenery.clumps.map(sceneryEntry),
   ].sort(compareEntries);
   return {

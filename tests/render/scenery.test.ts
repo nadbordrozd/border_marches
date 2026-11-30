@@ -121,7 +121,8 @@ describe("scenery", () => {
   });
 
   it("draws the patches with the ground and the clumps with the bodies", () => {
-    expect(plan.flats.length).toBe(patches.length);
+    // The bog pools (bead bzc.205) are flats too.
+    expect(plan.flats.length).toBe(patches.length + plan.bogPools.length);
     const keys = new Set(
       plan.bodies.flatMap((e) => e.sprites.map((s) => s.key)),
     );

@@ -97,7 +97,10 @@ const unit = (a: number, b: number, salt: number): number =>
   hash4(a, b, salt, 0x5ce4) / 0x1_0000_0000;
 
 /** Cells of and round every loose thing on the map. */
-function lootCells(map: GameMap, objects: readonly MapObject[]): Set<number> {
+export function lootCells(
+  map: GameMap,
+  objects: readonly MapObject[],
+): Set<number> {
   const out = new Set<number>();
   for (const obj of objects) {
     if (
@@ -122,7 +125,7 @@ const overlaps = (a: Box, b: Box): boolean =>
   a.x0 < b.x1 && a.x1 > b.x0 && a.y0 < b.y1 && a.y1 > b.y0;
 
 /** The part of a piece that lies on the ground (what the cell test reads). */
-function footprint(p: SceneryPlacement, layer: SceneryLayer): Box {
+export function footprint(p: SceneryPlacement, layer: SceneryLayer): Box {
   const side = Math.round(p.w * SCENERY.inset[layer]);
   // A clump stands on its lower part; its top rises over what is behind.
   const top = layer === "clump" ? Math.round(p.h * 0.4) : 2;
@@ -333,7 +336,7 @@ export function placeScenery(
 }
 
 /** Boxes found by the squares of a coarse grid. */
-function bucketed(boxes: readonly Box[]): { any(box: Box): boolean } {
+export function bucketed(boxes: readonly Box[]): { any(box: Box): boolean } {
   const SIDE = CELL * 2;
   const grid = new Map<string, Box[]>();
   const squares = (box: Box, visit: (key: string) => void): void => {

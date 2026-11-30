@@ -142,18 +142,18 @@
         {"take": "grounds-ash/burnt-b#0", "crop": [215, 215, 185, 185]}
       ],
       "layers": [
-        {"type": "sprinkles", "count": 160, "length": [2, 4], "colours": ["#a08254", "#8a6c44"], "thick": 1, "angle": [60, 120], "shadow": 0.1, "clump": 140, "salt": 5}
+        {"type": "sprinkles", "count": 120, "length": [2, 4], "colours": ["#977c54", "#846a47"], "thick": 1, "angle": [60, 120], "shadow": 0.08, "clump": 140, "salt": 5}
       ],
       "output": "public/assets/terrain/grounds/wasteland.png",
       "swatch": "public/assets/terrain/grounds/wasteland-swatch.png",
       "ramp": {"median": 0, "colours": [
-        ["#3c3835", 0.08],
-        ["#4c4844", 0.17],
-        ["#57524d", 0.25],
+        ["#423e3a", 0.08],
+        ["#4f4b47", 0.17],
+        ["#59544f", 0.25],
         ["#625d57", 0.22],
-        ["#736e67", 0.14],
-        ["#8e8982", 0.09],
-        ["#aaa59d", 0.05]
+        ["#706b65", 0.14],
+        ["#87827c", 0.09],
+        ["#9f9a93", 0.05]
       ]}
     },
     "snow": {
@@ -356,13 +356,13 @@
       "output": "public/assets/terrain/grounds/swamp.png",
       "swatch": "public/assets/terrain/grounds/swamp-swatch.png",
       "ramp": {"median": 0, "colours": [
-        ["#2f2e23", 0.1],
-        ["#3d3c28", 0.16],
-        ["#4a4930", 0.24],
-        ["#585737", 0.22],
-        ["#686540", 0.15],
-        ["#7c774b", 0.09],
-        ["#928b5a", 0.04]
+        ["#353326", 0.1],
+        ["#403f2a", 0.16],
+        ["#4c4a31", 0.24],
+        ["#575637", 0.22],
+        ["#65623f", 0.15],
+        ["#767148", 0.09],
+        ["#898255", 0.04]
       ]}
     }
   },

@@ -19,6 +19,13 @@
  * planned as water, with rocks standing in it.
  */
 import type { GameMap, MapObject } from "../../core/map/types";
+import {
+  clearDoodads,
+  clearScenery,
+  isLoneTree,
+  placeBogPools,
+} from "./bog-pools";
+import type { BogPool } from "./bog-pools";
 import { buildCanopyField, canopyBands, placeCanopySet } from "./canopy";
 import type {
   CanopyBand,
@@ -39,6 +46,7 @@ import {
   PEAK_SPRITES,
   TREE_SPECIES,
   bandEntry,
+  bogPoolEntry,
   doodadEntry,
   featuredCells,
   reefEntry,
@@ -80,9 +88,11 @@ export interface TerrainPlan {
   readonly scenery: Scenery;
   /** The small things afloat on open water (sea-scenery.ts, bead bzc.201). */
   readonly seaScenery: readonly SeaSceneryPlacement[];
+  /** The bubbling pools of the open swamp (bog-pools.ts, bead bzc.205). */
+  readonly bogPools: readonly BogPool[];
   /** Crown bands of trees and peaks together (canopy.ts). */
   readonly bands: readonly CanopyBand[];
-  /** The scenery patches in draw order, painted with the ground. */
+  /** The scenery patches and bog pools in draw order, painted with the ground. */
   readonly flats: readonly SceneEntry[];
   /**
    * TALL_BODY entries in draw order: trees, peaks, doodads, scenery clumps,
@@ -204,10 +214,27 @@ export function planTerrain(map: GameMap): TerrainPlan {
   );
   const peaks = placePeakSet(peakField, PEAK_SPRITES);
   const doodads = placeDoodadSet(land, layout, featured);
+  // Bog pools (bead bzc.205) on the open swamp, off the lone trees.
+  const bogPools = placeBogPools(
+    land,
+    layout,
+    featured,
+    objects,
+    doodads.doodads.filter(isLoneTree).map((d) => ({
+      x0: d.x,
+      y0: d.y,
+      x1: d.x + d.w,
+      y1: d.y + d.h,
+    })),
+  );
   // Scenery (bead bzc.194), keeping off the lone trees of the doodad layer
-  // and hiding the small doodads under its clumps.
-  const scenery = mapScenery(land, layout, featured, objects, doodads.doodads);
-  const shown = shownDoodads(doodads.doodads, scenery);
+  // and the bog pools, and hiding the small doodads under its clumps (and
+  // on the pools).
+  const scenery = clearScenery(
+    mapScenery(land, layout, featured, objects, doodads.doodads),
+    bogPools,
+  );
+  const shown = clearDoodads(shownDoodads(doodads.doodads, scenery), bogPools);
   const seaScenery = placeSeaScenery(land, layout, featured, reefs.cells);
   // Peaks share the crown bands with the trees, in one base order (trees
   // first on a tie), so what rises over an open cell covers only a unit's
@@ -221,7 +248,10 @@ export function planTerrain(map: GameMap): TerrainPlan {
     ...reefs.rocks.map(reefEntry),
     ...seaScenery.map(seaSceneryEntry),
   ].sort(drawOrder);
-  const flats = scenery.patches.map(sceneryEntry).sort(drawOrder);
+  const flats = [
+    ...scenery.patches.map(sceneryEntry),
+    ...bogPools.map(bogPoolEntry),
+  ].sort(drawOrder);
   const foreground = bands.map(bandEntry).sort(drawOrder);
   return {
     map,
@@ -236,6 +266,7 @@ export function planTerrain(map: GameMap): TerrainPlan {
     reefs,
     scenery,
     seaScenery,
+    bogPools,
     bands,
     flats,
     bodies,

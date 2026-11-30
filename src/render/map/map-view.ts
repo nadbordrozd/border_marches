@@ -46,18 +46,28 @@ import { SCENERY_ASSETS } from "../../assets/scenery";
 import { TREE_ASSETS } from "../../assets/trees";
 import { installCanopyBands, toneTree } from "./canopy-paint";
 import { toneScenery } from "./scenery-paint";
+import {
+  BOG_POOL,
+  BUBBLING_SCENERY,
+  bubbleAt,
+  poolArt,
+  poolBubbleDots,
+  poolBubbleReach,
+  poolBubbleStage,
+  poolKey,
+  sceneryBubbleSlots,
+} from "./bog-pools";
+import type { PoolBubble } from "./bog-pools";
 import { paintFog } from "./fog";
 import { FxField, drawFx } from "../fx/field.ts";
 import type { FxClock } from "../fx/field.ts";
 import { GROUND_RANK, openWaterAt, paintGround } from "./ground";
-import type { GroundLayout } from "./ground";
+import type { GroundLayout, PixelImage } from "./ground";
 import { groundReview } from "./ground-review";
 import {
   LIVING_MOTION,
   MOTION,
   bubbleLevel,
-  bubblePixels,
-  cellBubbleSlots,
   cellLavaBubbleSlots,
   lavaRing,
   cellGlintSlots,
@@ -355,8 +365,8 @@ interface ChunkAnim {
   readonly magma: readonly (Surface | null)[];
   /** Sugar sparkle slots on bare frosting (bead bzc.115). */
   readonly sparkles: readonly SparkleSlot[];
-  /** Bog bubble slots on bare swamp (bead bzc.126). */
-  readonly bubbles: readonly SparkleSlot[];
+  /** Bubble slots of the bog pools that show (bead bzc.205). */
+  readonly bubbles: readonly PoolBubble[];
   /** Moving light on bare stream water (bead bzc.182). */
   readonly flows: readonly FlowSlot[];
   /** The lava streams' light and the lava lakes' bubbles (bzc.183). */
@@ -374,6 +384,17 @@ const NO_ANIM: ChunkAnim = {
   lavaFlows: [],
   lavaBubbles: [],
 };
+
+/**
+ * A pool whose water bubbles (bead bzc.205): a bog pool or one of the
+ * swamp's scenery pools, its picture as drawn and its bubble slots.
+ */
+interface Bubbling {
+  readonly x: number;
+  readonly y: number;
+  readonly image: PixelImage;
+  readonly bubbles: readonly PoolBubble[];
+}
 
 interface GroundChunk extends Chunk {
   /** Its overlays; null when they must be worked out again (a patch). */
@@ -669,6 +690,16 @@ export function createMapView(
     if (image !== undefined)
       images.set(a.key, toneScenery(image, a.w, a.h, a.terrain, a.layer));
   }
+  // The bog pools (bog-pools.ts, bead bzc.205), drawn by code.
+  BOG_POOL.looks.forEach((_, look) => {
+    const art = poolArt(look).image;
+    const surface = createSurface(art.width, art.height);
+    const ctx = context2d(surface);
+    const data = ctx.createImageData(art.width, art.height);
+    data.data.set(art.data);
+    ctx.putImageData(data, 0, 0);
+    images.set(poolKey(look), surface);
+  });
   // The code-drawn doodads (doodad-art.ts).
   for (const list of Object.values(doodadSpecs()))
     for (const spec of list) {
@@ -733,6 +764,34 @@ export function createMapView(
   let bodies: readonly SceneEntry[] = [];
   /** The scenery patches (bead bzc.194), painted with the ground. */
   let flats: readonly SceneEntry[] = [];
+  /** The bubbling pools (bead bzc.205), among the flats. */
+  let bubbling: readonly Bubbling[] = [];
+  /** Per scenery pool image: its picture as drawn and its bubble slots. */
+  const sceneryWater = new Map<
+    string,
+    { image: PixelImage; slots: [number, number][] } | null
+  >();
+  const waterOf = (
+    key: string,
+    width: number,
+    height: number,
+  ): { image: PixelImage; slots: [number, number][] } | null => {
+    let water = sceneryWater.get(key);
+    if (water !== undefined) return water;
+    const source = images.get(key);
+    if (source === undefined) water = null;
+    else {
+      // The toned picture as the chunks draw it.
+      const surface = createSurface(width, height);
+      const ctx = context2d(surface);
+      ctx.drawImage(source, 0, 0);
+      const data = ctx.getImageData(0, 0, width, height).data;
+      const image = { width, height, data };
+      water = { image, slots: sceneryBubbleSlots(image, width * 131 + height) };
+    }
+    sceneryWater.set(key, water);
+    return water;
+  };
   /** Placed decorations and props (setDecorations, bead bzc.48). */
   let decorationBodies: readonly SceneEntry[] = [];
   /** The living decorations, drawn each frame (bead bzc.83). */
@@ -842,6 +901,7 @@ export function createMapView(
       layout = null;
       bodies = [];
       flats = [];
+      bubbling = [];
       terrainForeground = [];
       return;
     }
@@ -851,6 +911,32 @@ export function createMapView(
     layout = plan.layout;
     bodies = plan.bodies;
     flats = plan.flats;
+    bubbling = [
+      ...plan.bogPools.map((p) => ({
+        x: p.x,
+        y: p.y,
+        image: poolArt(p.look).image,
+        bubbles: p.bubbles,
+      })),
+      // The swamp's scenery pools bubble too.
+      ...plan.scenery.patches.flatMap((p): Bubbling[] => {
+        const { asset } = p;
+        if (asset.terrain !== "swamp" || !BUBBLING_SCENERY.has(asset.name))
+          return [];
+        const water = waterOf(asset.key, asset.w, asset.h);
+        if (water === null) return [];
+        return [
+          {
+            x: p.x,
+            y: p.y,
+            image: water.image,
+            bubbles: water.slots.map(([sx, sy], k) =>
+              bubbleAt(p.x + sx, p.y + sy, p.x, p.y, k),
+            ),
+          },
+        ];
+      }),
+    ];
     terrainForeground = plan.foreground;
     installCanopyBands(images, plan.bands);
   };
@@ -1108,12 +1194,37 @@ export function createMapView(
     return [...terrain, ...decor].sort(compareEntries);
   };
 
+  /** The bubbling pools over a world box. */
+  const poolsOver = (
+    x0: number,
+    y0: number,
+    x1: number,
+    y1: number,
+  ): Bubbling[] =>
+    bubbling.filter(
+      (p) =>
+        p.x + p.image.width > x0 &&
+        p.x < x1 &&
+        p.y + p.image.height > y0 &&
+        p.y < y1,
+    );
+
   /**
    * Whether a chunk can hold animated ground: water, a stream, or volcanic
-   * ground (or a cell next to it, whose cracks spill over) in or round it.
+   * ground (or a cell next to it, whose cracks spill over) in or round it,
+   * or a bubbling pool.
    */
   const chunkMoves = (cx: number, cy: number): boolean => {
     if (map === null) return false;
+    if (
+      poolsOver(
+        cx * CHUNK_PX,
+        cy * CHUNK_PX,
+        (cx + 1) * CHUNK_PX,
+        (cy + 1) * CHUNK_PX,
+      ).length > 0
+    )
+      return true;
     const xa = Math.max(0, cx * CHUNK_CELLS - 1);
     const ya = Math.max(0, cy * CHUNK_CELLS - 1);
     const xb = Math.min(map.width - 1, (cx + 1) * CHUNK_CELLS);
@@ -1213,20 +1324,26 @@ export function createMapView(
           )
             sparkles.push(slot);
       }
-    // Bog bubbles on the swamp (bead bzc.126), only on bare ground.
-    const bubbles: SparkleSlot[] = [];
-    for (let cy = Math.floor(y0 / CELL); cy <= cy1; cy += 1)
-      for (let cx = Math.floor(x0 / CELL); cx <= cx1; cx += 1) {
-        if (map.cells[cy * map.width + cx]?.terrain !== "swamp") continue;
-        for (const slot of cellBubbleSlots(cx, cy))
-          if (
-            [[slot.x, slot.y] as [number, number], ...bubblePixels(slot)].every(
-              ([x, y]) =>
-                x >= x0 && y >= y0 && x < x0 + w && y < y0 + h && bare(x, y),
-            )
-          )
-            bubbles.push(slot);
-      }
+    // The pools' bubbles (bead bzc.205), only where the drawn chunk still
+    // shows the pool's water: never over a tree or a shadow.
+    const bubbles: PoolBubble[] = [];
+    for (const pool of poolsOver(x0, y0, x0 + w, y0 + h)) {
+      const art = pool.image;
+      const shows = (x: number, y: number): boolean => {
+        if (x < x0 || y < y0 || x >= x0 + w || y >= y0 + h) return false;
+        const o = ((y - y0) * w + (x - x0)) * 4;
+        const a = ((y - pool.y) * art.width + (x - pool.x)) * 4;
+        return (
+          art.data[a + 3] === 255 &&
+          final[o] === art.data[a] &&
+          final[o + 1] === art.data[a + 1] &&
+          final[o + 2] === art.data[a + 2]
+        );
+      };
+      for (const slot of pool.bubbles)
+        if (poolBubbleReach(slot).every(([x, y]) => shows(x, y)))
+          bubbles.push(slot);
+    }
     // Bubbles in the lava lakes (bead bzc.183), on open melt only.
     const lavaBubbles: SparkleSlot[] = [];
     if (lay.lava !== null)
@@ -1834,24 +1951,29 @@ export function createMapView(
     ctx.fill(sugarDim);
     ctx.fillStyle = MOTION.sparkle.bright;
     ctx.fill(sugarBright);
-    // Bog bubbles on the swamp: a pale pixel swells into a ring and pops.
-    // Still (time 0) nothing shows: the mud is quiet.
-    const bogDim = new Path2D();
-    const bogRing = new Path2D();
-    if (t > 0)
+    // The bog pools' bubbles (bead bzc.205): a bead of film swells into a
+    // bubble, pops and rings out. Still (time 0) nothing shows: the pools
+    // lie quiet.
+    if (t > 0) {
+      const tones = {
+        ripple: new Path2D(),
+        film: new Path2D(),
+        edge: new Path2D(),
+        bright: new Path2D(),
+      };
       for (const { anim } of anims)
         for (const s of anim.bubbles) {
-          if (s.x > vx1 || s.x < vx0 || s.y > vy1 || s.y < vy0) continue;
+          if (s.x > vx1 + 6 || s.x < vx0 - 6 || s.y > vy1 + 5 || s.y < vy0 - 5)
+            continue;
           any = true;
-          const level = bubbleLevel(s, t);
-          if (level === 1) bogDim.rect(s.x, s.y, 1, 1);
-          else if (level === 2)
-            for (const [x, y] of bubblePixels(s)) bogRing.rect(x, y, 1, 1);
+          for (const [x, y, tone] of poolBubbleDots(s, poolBubbleStage(s, t)))
+            tones[tone].rect(x, y, 1, 1);
         }
-    ctx.fillStyle = MOTION.bubble.dim;
-    ctx.fill(bogDim);
-    ctx.fillStyle = MOTION.bubble.bright;
-    ctx.fill(bogRing);
+      for (const tone of ["ripple", "film", "edge", "bright"] as const) {
+        ctx.fillStyle = BOG_POOL.bubble[tone];
+        ctx.fill(tones[tone]);
+      }
+    }
     // Lava bubbles (bead bzc.183): a white-hot swelling, then its ring.
     // Still (time 0) nothing shows, as in the bog.
     const swell = new Path2D();

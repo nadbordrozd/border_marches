@@ -234,7 +234,9 @@ know it.
   an object or a map decoration; clumps stay a cell away from loose loot,
   off the middle column of a cell (where pickups stand), apart from each
   other and from the lone doodad trees; one look is not repeated near
-  itself. Small doodads under a clump are not drawn.
+  itself. Small doodads under a clump are not drawn. On the swamp, a patch
+  or clump in the way of a bog pool, and a small doodad on one, give way to
+  the pool (bead bzc.205, [grounds.md](grounds.md#calmer-grounds-and-bog-pools-bead-bzc205)).
 
 Recipe: `generate-image-v2`, no background, layers `style`,
 `light-south-west`, `class-doodad`, subject; one call per ground for clumps

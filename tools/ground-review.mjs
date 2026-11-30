@@ -18,6 +18,11 @@
 //
 //   node tools/ground-review.mjs [--out DIR] [--scenes a,b] [--variants G0,T1.5]
 //                                [--seed 7] [--port 6293] [--candidates DIR]
+//                                [--frames N]
+//
+// --frames=N (bead bzc.205): after each map shot, N more of the same view
+// 200 ms apart (<scene>-frame<k>.png and -frame<k>-2x.png), to see the
+// terrain motion.
 //
 // --candidates=DIR (bead bzc.199): every folder in DIR is one more variant,
 // C-<folder>, the game's default with the ground files in that folder
@@ -255,7 +260,8 @@ function parseArgs(argv) {
     if (!m) throw new Error(`bad option ${a} (want --name=value)`);
     const [, name, value] = m;
     if (name === "out") out.out = resolve(value);
-    else if (name === "seed" || name === "port") out[name] = Number(value);
+    else if (name === "seed" || name === "port" || name === "frames")
+      out[name] = Number(value);
     else if (name === "scenes" || name === "variants")
       out[name] = value.split(",");
     else if (name === "candidates") out.candidates = resolve(value);
@@ -913,6 +919,18 @@ async function main() {
       writeFileSync(zoomFile, encodePng(z));
       shots.push({ variant, raster, z, full, zoom: zoomFile });
       console.log(`  ${variant.id} ${relative(ROOT, full)}`);
+      // --frames=N (bead bzc.205): N more shots of the same view, 200 ms
+      // apart, to see the terrain motion (the pools' bubbles, the glints).
+      for (let k = 1; k <= (args.frames ?? 0); k += 1) {
+        await sleep(200);
+        const frame = await send("Page.captureScreenshot", { format: "png" });
+        const bytes = Buffer.from(frame.data, "base64");
+        writeFileSync(join(dir, `${scene.id}-frame${k}.png`), bytes);
+        writeFileSync(
+          join(dir, `${scene.id}-frame${k}-2x.png`),
+          encodePng(zoom(decodePng(bytes), view)),
+        );
+      }
     }
     results.push(writeSheets(scene, pick, shots));
   }

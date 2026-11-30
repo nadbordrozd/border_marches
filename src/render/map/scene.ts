@@ -57,6 +57,8 @@ import {
   TREE_SPECIES_WEIGHTS,
   treesOf,
 } from "../../assets/trees";
+import { poolKey } from "./bog-pools";
+import type { BogPool } from "./bog-pools";
 import { buildCanopyField, canopyBands, placeCanopy } from "./canopy";
 import type {
   CanopyBand,
@@ -427,6 +429,30 @@ export function sceneryEntry(p: SceneryPlacement): SceneEntry {
     [
       {
         key: p.asset.key,
+        sx: 0,
+        sy: 0,
+        sw: p.w,
+        sh: p.h,
+        dx: p.x,
+        dy: p.y,
+      },
+    ],
+  );
+}
+
+/**
+ * A bog pool (bog-pools.ts, bead bzc.205): painted with the ground like a
+ * scenery patch, under every shadow and sprite.
+ */
+export function bogPoolEntry(p: BogPool): SceneEntry {
+  return entry(
+    "TALL_BODY",
+    (p.y + p.h - 3) / CELL,
+    (p.x + p.w / 2) / CELL,
+    LAYER.TERRAIN,
+    [
+      {
+        key: poolKey(p.look),
         sx: 0,
         sy: 0,
         sw: p.w,
