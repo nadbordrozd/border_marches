@@ -1,0 +1,1141 @@
+{
+  "set": "battle-facing",
+  "bead": "border_marches-bzc.207",
+  "class": "units",
+  "exploration": false,
+  "_doc": "Battle facing (bead border_marches-bzc.207): creature sprites that faced the viewer (frontal, near-symmetric) redrawn as clear three-quarter side views turned to the right, so the battle renderer can mirror a stack to face left. Each recipe keeps its creature's design, palette and canvas (the subject of its original recipe, or a description of the Pulp Wars import). Layers: style, the turned camera (camera-turned-right, in place of camera-three-quarter), light, class, subject. Recipes are never edited after generation: add a new id (new seed) instead.",
+  "shared": {
+    "piece": {
+      "outline": "single color black outline",
+      "detail": "low detail",
+      "view": "low top-down",
+      "direction": "south-east"
+    },
+    "east": {
+      "outline": "single color black outline",
+      "detail": "low detail",
+      "view": "low top-down",
+      "direction": "east"
+    },
+    "creature": [
+      "style",
+      "camera-turned-right",
+      "light-south-west",
+      "class-creature"
+    ],
+    "beast": [
+      "style",
+      "camera-turned-right",
+      "light-south-west"
+    ],
+    "side": {
+      "outline": "single color black outline",
+      "detail": "low detail",
+      "view": "side",
+      "direction": "east"
+    }
+  },
+  "defaults": {
+    "endpoint": "create-image-pixen",
+    "fragments": [
+      "style",
+      "camera-turned-right",
+      "light-south-west",
+      "class-unit"
+    ],
+    "noBackground": true
+  },
+  "recipes": [
+    {
+      "id": "caveman-a",
+      "concept": "CAVEMAN",
+      "width": 56,
+      "height": 80,
+      "seed": 20701,
+      "subject": "Subject: Caveman, a chunky cute stocky caveman with a huge round head about half of the figure's height, striding to the right: a big bushy black beard and black hair, a leopard-spotted tan and brown fur tunic, bare tan arms and legs, a huge pale bone-yellow knobbly club raised over his shoulder; simple shapes and very few details.",
+      "options": "@piece"
+    },
+    {
+      "id": "caveman-b",
+      "concept": "CAVEMAN",
+      "width": 56,
+      "height": 80,
+      "seed": 20702,
+      "options": "@east",
+      "subject": "Subject: Caveman, a chunky cute stocky caveman with a huge round head about half of the figure's height, striding to the right: a big bushy black beard and black hair, a leopard-spotted tan and brown fur tunic, bare tan arms and legs, a huge pale bone-yellow knobbly club raised over his shoulder; simple shapes and very few details."
+    },
+    {
+      "id": "squire-a",
+      "concept": "SQUIRE",
+      "width": 48,
+      "height": 72,
+      "seed": 20711,
+      "subject": "Subject: Squire, a chunky cute young squire boy with a huge round head about half of the figure's height and a tiny body, stepping forward to the right: big eyes, straw-blond hair under a small round light steel cap, a bright crimson tunic with a gold-yellow cross, cream sleeves, dark slate-grey boots, a short light steel sword held forward and a huge crimson kite shield with a gold-yellow cross, far too big for him; clearly a small eager boy.",
+      "negative": "visor, beard, horse, bow",
+      "options": "@piece"
+    },
+    {
+      "id": "lagoon-lurker-a",
+      "concept": "LAGOON LURKER",
+      "width": 56,
+      "height": 80,
+      "seed": 20721,
+      "fragments": "@creature",
+      "subject": "Subject: Lagoon Lurker, one big chunky cute fat toad sitting squat, its head, wide mouth and big round yellow eyes turned to the right: dark teal-green #2f7f6a warty skin with darker #1f5a4a spots, a pale cream #f0e2b8 belly and throat, stubby front legs, big folded back legs; simple shapes and very few details.",
+      "options": "@piece"
+    },
+    {
+      "id": "caveman-c",
+      "concept": "CAVEMAN",
+      "width": 56,
+      "height": 80,
+      "seed": 20734,
+      "subject": "Subject: Caveman, a chunky cute stocky caveman with a huge round head about half of the figure's height, striding to the right: light tan skin, orange war-paint stripes on the cheeks, a bushy black beard and black hair, a dark brown fur tunic with tan leopard spots and a necklace of white teeth, a huge pale bone-yellow knobbly club raised over his shoulder; simple shapes and very few details.",
+      "options": "@piece"
+    },
+    {
+      "id": "shaman-a",
+      "concept": "SHAMAN",
+      "width": 56,
+      "height": 80,
+      "seed": 20735,
+      "subject": "Subject: Shaman, a chunky cute stone-age shaman with a huge round head about half of the figure's height, walking to the right: a tan dinosaur-skull helmet with an orange feather crest, orange war paint, a black beard, a long tan fur robe with dark brown leopard spots, a bone rattle held forward and a small round hide drum at the hip; simple shapes and very few details.",
+      "options": "@piece"
+    },
+    {
+      "id": "man-at-arms-a",
+      "concept": "MAN AT ARMS",
+      "width": 56,
+      "height": 80,
+      "seed": 20736,
+      "subject": "Subject: Man-at-Arms, a chunky cute foot soldier with a huge round head about half of the figure's height, marching to the right: a closed light steel great helm with a gold-yellow cross on the visor and a crimson plume, light steel plate armour, a crimson surcoat with a gold-yellow cross, a broad light steel sword held forward to the right; simple shapes and very few details.",
+      "negative": "horse, shield, bow",
+      "options": "@piece"
+    },
+    {
+      "id": "friar-a",
+      "concept": "FRIAR",
+      "width": 56,
+      "height": 80,
+      "seed": 20737,
+      "subject": "Subject: Friar, a chunky cute jolly round friar with a huge round head about half of the figure's height and a plump body, walking to the right: a bald tonsured head with a ring of straw-blond hair, rosy cheeks and a kind smile, a long cream-white wool habit with a crimson rope belt and a small gold-yellow cross pendant, a long pale yellow birch quarterstaff, one hand raised forward in blessing with small gold-yellow sparkles, dark slate-grey sandals; clearly a healer monk.",
+      "negative": "armour, helmet, shield, sword, brown robe",
+      "options": "@piece"
+    },
+    {
+      "id": "dragonslayer-a",
+      "concept": "DRAGONSLAYER",
+      "width": 88,
+      "height": 104,
+      "seed": 20738,
+      "subject": "Subject: Dragonslayer, one very large chunky cute champion knight filling the whole width of the image, striding to the right: a huge round head in a closed light steel great helm with a gold-yellow crown band and a big crimson plume, rounded light steel plate armour with gold-yellow rims, a crimson surcoat with a gold-yellow cross, an enormous light steel greatsword held forward, a stuffed green dragon head with cream horns strapped on his back as a trophy; dark slate-grey boots; simple shapes.",
+      "negative": "horse, shield, skull, blood",
+      "options": "@piece"
+    },
+    {
+      "id": "skeleton-a",
+      "concept": "SKELETON",
+      "width": 56,
+      "height": 80,
+      "seed": 20739,
+      "subject": "Subject: Skeleton, a chunky cute skeleton warrior with a huge round ivory skull about half of the figure's height, marching to the right: glowing bright violet eye sockets, a black iron kettle helmet with a bronze rim, ivory bones, a round near-black shield with a white skull emblem, a short light steel sword held forward, a tattered near-black loincloth with violet trim, a small violet wisp; simple shapes.",
+      "negative": "red cloth, green skin, blood, gore",
+      "options": "@piece"
+    },
+    {
+      "id": "ghoul-a",
+      "concept": "GHOUL",
+      "width": 72,
+      "height": 88,
+      "seed": 20740,
+      "subject": "Subject: Ghoul, a chunky cute hunched ghoul crawling to the right on all fours, filling the whole width of the image: a big round head in a near-black hood with violet trim, glowing bright violet eyes and a wide toothy grin, pale grey-beige skin, long bony arms with claws reaching forward, a ragged near-black cloak; simple shapes.",
+      "negative": "weapon, blood, gore, red",
+      "options": "@piece"
+    },
+    {
+      "id": "banshee-a",
+      "concept": "BANSHEE",
+      "width": 56,
+      "height": 80,
+      "seed": 20741,
+      "fragments": "@beast",
+      "subject": "Subject: Banshee, one chunky cute ghost woman floating in the air, drifting to the right, thick single-colour black outline: a big round head in a cream-white hooded shroud, a pale grey face with glowing violet eyes and an open wailing mouth, a flowing cream-white gown tapering behind her into a wispy tail, small violet wisps; she floats with nothing under her; solid opaque colours; simple shapes.",
+      "negative": "legs, feet, weapon, blood",
+      "options": "@piece"
+    },
+    {
+      "id": "gravecaller-a",
+      "concept": "GRAVECALLER",
+      "width": 56,
+      "height": 80,
+      "seed": 20742,
+      "subject": "Subject: Gravecaller, a chunky cute old necromancer with a huge round head about half of the figure's height, walking to the right: a long white beard, glowing violet eyes, a near-black hooded robe with violet trim, a staff topped with a small ivory skull and a violet flame held forward, a violet flame in the other hand; simple shapes and very few details.",
+      "negative": "red cloth, green skin, blood",
+      "options": "@piece"
+    },
+    {
+      "id": "vampire-a",
+      "concept": "VAMPIRE",
+      "width": 72,
+      "height": 88,
+      "seed": 20743,
+      "subject": "Subject: Vampire, a chunky cute vampire lord with a huge round head about half of the figure's height, striding to the right: slicked-back black hair, pale grey skin, glowing violet eyes, small fangs, a tall-collared black cape lined with violet, a dark grey armoured coat with bronze buttons, a slim steel sword held forward, small violet flames; simple shapes.",
+      "negative": "red cloth, blood, gore, bat",
+      "options": "@piece"
+    },
+    {
+      "id": "late-king-a",
+      "concept": "LATE KING",
+      "width": 88,
+      "height": 104,
+      "seed": 20744,
+      "subject": "Subject: Late King, a chunky cute skeleton king riding to the right on a royal litter carried by two small skeleton bearers, filling the whole width of the image: a huge round ivory skull with glowing violet eye sockets, a tarnished bronze crown, a near-black royal cape with a white ermine collar and violet trim, one bony arm pointing forward to the right with a cream scroll; a near-black wooden chair on two long poles; ivory skeleton bearers walking right; simple shapes.",
+      "negative": "wheels, cart, horse, red cloth, blood",
+      "options": "@piece"
+    },
+    {
+      "id": "goblin-a",
+      "concept": "GOBLIN",
+      "width": 56,
+      "height": 80,
+      "seed": 20745,
+      "subject": "Subject: Goblin, a chunky cute goblin with a huge round head about half of the figure's height, creeping forward to the right: bright lime green #86c232 skin, huge pointed ears, big eyes and a sly grin, a tan leather cap, brown leather straps and belt over a ragged sand-buff tunic, a jagged tin hand axe with a hazard yellow #fdd20f edge held forward; bare green feet; simple shapes.",
+      "negative": "olive skin, red cloth, bow",
+      "options": "@piece"
+    },
+    {
+      "id": "bomb-chucker-a",
+      "concept": "BOMB CHUCKER",
+      "width": 56,
+      "height": 80,
+      "seed": 20746,
+      "subject": "Subject: Bomb Chucker, a chunky cute goblin bomb thrower with a huge round head about half of the figure's height, winding up to throw to the right: bright lime green #86c232 skin, big pointed ears, a tin miner's helmet with a hazard yellow #fdd20f stripe and brass goggles, a big round black bomb with a lit fizzing fuse held back over his shoulder, an olive vest with grey straps, grey boots; simple shapes.",
+      "negative": "olive skin, fire, explosion, red cloth",
+      "options": "@piece"
+    },
+    {
+      "id": "ogre-a",
+      "concept": "OGRE",
+      "width": 72,
+      "height": 88,
+      "seed": 20747,
+      "subject": "Subject: Ogre, a huge chunky cute ogre filling the whole width of the image, lumbering to the right: pale green #8fd08f skin, a small round head with tusks and a tiny tin pot helmet, a big belly with a round tin plate with a hazard yellow #fdd20f stripe, a ragged hide loincloth, a big spiked wooden club held forward; heavy brown boots; simple shapes.",
+      "negative": "red cloth, blood, olive skin",
+      "options": "@piece"
+    },
+    {
+      "id": "orc-brute-a",
+      "concept": "ORC BRUTE",
+      "width": 56,
+      "height": 80,
+      "seed": 20748,
+      "subject": "Subject: Orc Brute, a chunky cute orc with a huge round head about half of the figure's height, advancing to the right: bright green #5fb53a skin, tusks, an angry brow, a round dented steel skullcap, brown leather armour, a big round steel shield with a gold rim held forward, a heavy steel cleaver; simple shapes and very few details.",
+      "negative": "red cloth, blood, bow",
+      "options": "@piece"
+    },
+    {
+      "id": "troll-a",
+      "concept": "TROLL",
+      "width": 88,
+      "height": 104,
+      "seed": 20749,
+      "subject": "Subject: Troll, a huge chunky cute troll filling the whole width of the image, lumbering to the right: olive-green #8aa83a skin with darker #5f7a22 shading, a big shaggy mossy beard, tusks, small angry eyes, brown leather straps and belt with yellow-green slime patches, a giant grey stone hammer on a wooden haft over his shoulder; bare green feet; simple shapes.",
+      "negative": "red cloth, blood",
+      "options": "@piece"
+    },
+    {
+      "id": "gremlin-a",
+      "concept": "GREMLIN",
+      "width": 56,
+      "height": 80,
+      "seed": 20750,
+      "fragments": "@creature",
+      "subject": "Subject: Gremlin, a small chunky cute teal imp creature with a huge round head about half of its height, hopping to the right: teal #2f9e9e skin with darker #1f6f6f shading, one big round yellow eye, a spiky teal crest and two little horns, a cream belly, stubby clawed arms, a curly tail behind it; simple shapes and very few details.",
+      "options": "@piece"
+    },
+    {
+      "id": "winder-a",
+      "concept": "WINDER",
+      "width": 56,
+      "height": 80,
+      "seed": 20751,
+      "subject": "Subject: Winder, a chunky cute clockwork dwarf automaton walking to the right: a domed dark iron #4a4f57 body with brass rivets and round porthole eyes, a small green glass lamp on top, a big copper #c7683a wind-up key on its back, a chunky copper drum gun on one arm pointing to the right, copper pipes, stubby iron legs; white steam puffs; simple shapes.",
+      "negative": "black smoke, fire",
+      "options": "@piece"
+    },
+    {
+      "id": "rigger-a",
+      "concept": "RIGGER",
+      "width": 56,
+      "height": 80,
+      "seed": 20752,
+      "subject": "Subject: Rigger, a chunky cute dwarf engineer with a huge round head about half of the figure's height, walking to the right: a big ginger #c0562a beard, a brown leather cap with brass goggles, a dark iron and copper backpack with a little chimney puffing white steam, a big iron wrench held forward, a leather apron, iron grey boots; simple shapes and very few details.",
+      "negative": "black smoke, fire, sword, horned helmet",
+      "options": "@piece"
+    },
+    {
+      "id": "lagoon-lurker-b",
+      "concept": "LAGOON LURKER",
+      "width": 56,
+      "height": 80,
+      "seed": 20753,
+      "fragments": "@creature",
+      "options": "@east",
+      "subject": "Subject: Lagoon Lurker, one big chunky cute fat toad seen from its side, sitting squat and facing right: its wide mouth and snout point to the right edge of the image, one big round yellow eye on the side of its head; dark teal-green #2f7f6a warty skin with darker #1f5a4a spots, a pale cream #f0e2b8 belly and throat, big folded back legs.",
+      "negative": "snow, white rim"
+    },
+    {
+      "id": "rime-walrus-a",
+      "concept": "RIME WALRUS",
+      "width": 56,
+      "height": 80,
+      "seed": 20754,
+      "fragments": "@creature",
+      "subject": "Subject: Rime Walrus, one big chunky cute walrus seen from the side, its head, whiskers and long white tusks pointing to the right: a dark brown #6b4a3a body, a shaggy cream-grey fur hood and shoulder pelt, frosty pale ice-blue #bfe6f5 icicles on its whiskers and tusks, front flippers planted; simple shapes and very few details.",
+      "options": "@piece"
+    },
+    {
+      "id": "tin-titan-a",
+      "concept": "TIN TITAN",
+      "width": 88,
+      "height": 104,
+      "seed": 20755,
+      "subject": "Subject: Tin Titan, one huge chunky cute steam robot filling the whole width of the image, stomping to the right: a dark iron #4a4f57 and copper #c7683a body with brass rivets, a small head with two round green glowing eyes looking right, two chimneys puffing white steam, a brass wind-up key, a big steel axe held forward, heavy round iron feet; simple shapes.",
+      "negative": "black smoke, fire",
+      "options": "@piece"
+    },
+    {
+      "id": "gingerbread-man-a",
+      "concept": "GINGERBREAD MAN",
+      "width": 48,
+      "height": 72,
+      "seed": 20756,
+      "subject": "Subject: Gingerbread Man, a small chunky cute living gingerbread cookie soldier with a huge round head about half of the figure's height, marching to the right: gingerbread brown #b86b34 with #7d4420 shading, a happy face piped in white royal icing #fff4ec, wavy white icing at wrists and ankles, three gumdrop buttons in red, mint green and pink, a red #e03a3e and white candy-cane spear held forward; clearly a cookie, not a person.",
+      "negative": "clothes, hat, armour, shield",
+      "options": "@piece"
+    },
+    {
+      "id": "peppermint-archer-a",
+      "concept": "PEPPERMINT ARCHER",
+      "width": 56,
+      "height": 80,
+      "seed": 20757,
+      "subject": "Subject: Peppermint Archer, a chunky cute candy kid archer with a huge round head about half of the figure's height, aiming to the right: a rosy face with big eyes, a big round hood swirled candy-cane red #e03a3e and icing white #fff4ec, a mint green #7fd6b5 tunic, a big red and white striped candy-cane bow drawn and pointing to the right, a quiver of candy-stick arrows, white leggings, little red boots; simple shapes.",
+      "negative": "crossbow, green hood, sword, shield",
+      "options": "@piece"
+    },
+    {
+      "id": "sugarplum-a",
+      "concept": "SUGARPLUM",
+      "width": 56,
+      "height": 80,
+      "seed": 20758,
+      "subject": "Subject: Sugarplum, a big plump chunky cute sugarplum fairy hovering in the air and flying to the right: a huge round plum purple #8e3fa0 body dusted with white sugar sparkles, darker #5e2470 shading, a friendly face with rosy cheeks turned to the right, a green plum stem and leaf on top, two lacy white spun-sugar wings behind, a pink and white swirl lollipop wand held forward, tiny legs dangling; she floats with nothing under her.",
+      "negative": "ground tile, skull, witch hat, broom",
+      "options": "@piece"
+    },
+    {
+      "id": "gummy-bear-a",
+      "concept": "GUMMY BEAR",
+      "width": 72,
+      "height": 88,
+      "seed": 20759,
+      "fragments": "@creature",
+      "subject": "Subject: Gummy Bear, a huge chunky cute gummy bear filling the whole width of the image, walking to the right: a big round head with small round ears, big round eyes and a grin turned to the right, a plump glossy strawberry red #e03a3e jelly body with darker #9c2229 shading, short stubby arms and legs.",
+      "negative": "fur, teddy bear, clothes",
+      "options": "@piece"
+    },
+    {
+      "id": "rivet-gunner-a",
+      "concept": "RIVET GUNNER",
+      "width": 56,
+      "height": 80,
+      "seed": 20760,
+      "subject": "Subject: Rivet Gunner, a chunky cute dwarf gunner with a huge round head about half of the figure's height, firing to the right: a bushy grey #b8b2a6 beard with brass rings, a round verdigris #3aa38f helmet with a brass rim and brass #d9a634 goggles, a brown leather coat, a big polished brass rivet gun with a fat drum held in both hands pointing to the right, an iron hose to a copper #c7683a tank on his back, iron grey boots.",
+      "negative": "musket, rifle, black smoke, fire",
+      "options": "@piece"
+    },
+    {
+      "id": "bellhop-a",
+      "concept": "BELLHOP",
+      "width": 48,
+      "height": 72,
+      "seed": 20761,
+      "subject": "Subject: Bellhop, a chunky cute little wind-up tin bellhop with a huge round head about half of the figure's height, scurrying to the right: a round pale tin face with rosy cheeks and a fixed smile, a teal pillbox cap, a teal bellboy jacket with brass buttons, a brass wind-up key in its back, an oversized cream suitcase carried at its side, small dark grey shoes; clearly a clockwork toy servant.",
+      "negative": "sword, shield, red, purple",
+      "options": "@piece"
+    },
+    {
+      "id": "lamplighter-a",
+      "concept": "LAMPLIGHTER",
+      "width": 56,
+      "height": 80,
+      "seed": 20762,
+      "subject": "Subject: Lamplighter, a chunky cute old lamplighter with a huge round head about half of the figure's height, walking to the right: a bushy white moustache and rosy nose, a navy blue peaked cap, a long navy blue coat with brass buttons, a long pole topped with a small brass lantern with a bright yellow flame held forward, dark grey boots; clearly a night-time street worker.",
+      "negative": "sword, shield, red, purple",
+      "options": "@piece"
+    },
+    {
+      "id": "notary-a",
+      "concept": "NOTARY",
+      "width": 56,
+      "height": 80,
+      "seed": 20763,
+      "subject": "Subject: Notary, a chunky cute stern little clerk with a huge round head about half of the figure's height, marching to the right: a bald head with grey side whiskers, small round spectacles and a prim frown, a quill behind the ear, a bottle-green frock coat with a cream ruffled collar, grey trousers, a huge wooden rubber stamp with a round knob and a deep blue inked face held forward, ready to stamp; clearly a pompous official.",
+      "negative": "gun, sword, shield, red, purple, text",
+      "options": "@piece"
+    },
+    {
+      "id": "loan-shark-a",
+      "concept": "LOAN SHARK",
+      "width": 56,
+      "height": 80,
+      "seed": 20764,
+      "fragments": "@creature",
+      "subject": "Subject: Loan Shark, a chunky cute grey-blue #5a7fa8 shark standing upright on its tail fin like a person, its snout, grin and eyes pointing to the right: a white belly, a big toothy grin, a small black bowler hat, a brown leather waistcoat, a gold brass knuckle on one fin raised forward; simple shapes and very few details.",
+      "negative": "water, waves, blood",
+      "options": "@piece"
+    },
+    {
+      "id": "groundskeeper-a",
+      "concept": "GROUNDSKEEPER",
+      "width": 56,
+      "height": 80,
+      "seed": 20765,
+      "subject": "Subject: Groundskeeper, a chunky cute walking topiary hedge creature with a huge round leafy head about half of its height, walking to the right: clipped bright leaf-green hedge with small pink flowers, big round eyes looking right, a little straw sun hat, stubby twig arms, root feet, oversized silver garden shears held forward; clearly a gardener spirit, not a tree.",
+      "negative": "trunk, tree, sword, red, purple",
+      "options": "@piece"
+    },
+    {
+      "id": "gumshoe-a",
+      "concept": "GUMSHOE",
+      "width": 56,
+      "height": 80,
+      "seed": 20766,
+      "subject": "Subject: Gumshoe, a chunky cute pulp detective with a huge round head about half of the figure's height, sneaking to the right: a squinting suspicious face with a square jaw, a grey fedora pulled low, a pale khaki trench coat with the collar up, an oversized magnifying glass held forward, a small dark grey snub pistol, dark grey shoes; clearly a private eye.",
+      "negative": "sword, shield, rifle, red, purple",
+      "options": "@piece"
+    },
+    {
+      "id": "sexton-a",
+      "concept": "SEXTON",
+      "width": 56,
+      "height": 80,
+      "seed": 20767,
+      "subject": "Subject: Sexton, a chunky cute gaunt old churchyard sexton with a huge round head about half of the figure's height, shuffling to the right: pale wrinkled skin, a long nose, bushy grey eyebrows, a battered grey felt hat, a long dusty slate-blue coat, a lit tin lantern held forward and a flat square-bladed spade over his shoulder, dark grey boots; a living old man, not a skeleton.",
+      "negative": "axe, skull, skeleton, purple, red",
+      "options": "@piece"
+    },
+    {
+      "id": "prize-pumpkin-a",
+      "concept": "PRIZE PUMPKIN",
+      "width": 72,
+      "height": 88,
+      "seed": 20768,
+      "fragments": "@creature",
+      "subject": "Subject: Prize Pumpkin, a huge chunky cute living pumpkin creature filling the whole width of the image, waddling to the right: a big round bright orange pumpkin body with deep ribs, a carved cheerful face with big round eyes and a grin on its right side, a curly green stem and two green leaves on top, stubby green vine legs, a blue prize rosette.",
+      "negative": "candle, fire, scary, hat",
+      "options": "@piece"
+    },
+    {
+      "id": "seedling-a",
+      "concept": "SEEDLING",
+      "width": 40,
+      "height": 56,
+      "seed": 20769,
+      "fragments": "@creature",
+      "subject": "Subject: Seedling, a tiny chunky cute sprout creature hopping to the right: a round pale green bean-shaped body with a lighter belly, big round black eyes and a small smile on its right side, two bright green leaves sprouting from the top of its head and leaning back, tiny root feet; simple shapes and very few details.",
+      "negative": "pot, soil, flower, red, purple",
+      "options": "@piece"
+    },
+    {
+      "id": "jellyfish-a",
+      "concept": "JELLYFISH",
+      "width": 44,
+      "height": 60,
+      "seed": 20770,
+      "fragments": "@beast",
+      "subject": "Subject: Jellyfish, one small chunky cute round jellyfish swimming to the right, thick single-colour black outline: a big round dome bell of soft pink #f28bb8 with #c25588 shading tilted to the right, a sleepy smiling face on the right side of the bell, a frilly skirt, short curly pink and lavender #b99be0 tentacles trailing behind to the left; the tentacle tips are the lowest thing in the image; solid opaque colours.",
+      "negative": "water, waves, bubbles, fish, transparent body",
+      "options": "@piece"
+    },
+    {
+      "id": "drowned-sailor-a",
+      "concept": "DROWNED SAILOR",
+      "width": 56,
+      "height": 80,
+      "seed": 20771,
+      "subject": "Subject: Drowned Sailor, a chunky cute soggy skeleton sailor with a huge round skull about half of the figure's height, shambling to the right: dark eye sockets with pale sea-green #9fe0c8 glints, a goofy toothy grin, a tattered navy blue #2a5d9f sailor's cap, a torn white and sea-blue striped shirt, ragged sand #e8d3a0 trousers, dark green seaweed on his shoulders, a long wooden boat hook held forward; bony bare feet.",
+      "negative": "sword, shield, purple, red, water",
+      "options": "@piece"
+    },
+    {
+      "id": "siren-a",
+      "concept": "SIREN",
+      "width": 56,
+      "height": 80,
+      "seed": 20772,
+      "fragments": "@beast",
+      "subject": "Subject: Siren, one chunky cute mermaid with a big round head about half of her height seen from her side, singing to the right, thick single-colour black outline: a pretty face in profile with an open mouth mid-song, tiny music notes floating to the right, long flowing sea-green #3fbf9a hair behind her, a pink shell comb, a seashell top, a curled teal #2fa7b8 fish tail with a seafoam #bfeee0 fin; she sits upright on the curl of her tail; solid opaque colours.",
+      "negative": "rock, water, legs, trident, nudity",
+      "options": "@piece"
+    },
+    {
+      "id": "kraken-a",
+      "concept": "KRAKEN",
+      "width": 88,
+      "height": 104,
+      "seed": 20773,
+      "fragments": "@beast",
+      "subject": "Subject: Kraken, one huge chunky cute smug octopus filling the whole width of the image, thick single-colour black outline, crawling to the right: a big round bulbous purple #8a4fc4 head with #5b2f8f shading and pale lilac spots, leaning to the right, smug half-lidded eyes and a smirk turned right, eight thick curling arms with pale pink #f3c6dc suckers, most reaching forward to the right; solid opaque colours; simple shapes.",
+      "negative": "water, ship, horror, teeth",
+      "options": "@piece"
+    },
+    {
+      "id": "man-at-arms-a-clean",
+      "concept": "CLEAN",
+      "endpoint": "edit-image-pixen",
+      "fragments": [],
+      "width": 56,
+      "height": 80,
+      "edit": {
+        "take": "man-at-arms-a#0"
+      },
+      "subject": "Remove all ground: erase the grass ground plate under the soldier, leaving that area transparent, so the soldier stands on a transparent background with nothing at all under it. Keep the soldier, its colours, its pose, the thick black outline and the art style exactly the same.",
+      "notes": "Ground-removal edit of man-at-arms-a#0.",
+      "seed": 20801
+    },
+    {
+      "id": "skeleton-a-clean",
+      "concept": "CLEAN",
+      "endpoint": "edit-image-pixen",
+      "fragments": [],
+      "width": 56,
+      "height": 80,
+      "edit": {
+        "take": "skeleton-a#0"
+      },
+      "subject": "Remove all ground: erase the isometric block of grass and soil under the skeleton, leaving that area transparent, so the skeleton stands on a transparent background with nothing at all under it. Keep the skeleton, its colours, its pose, the thick black outline and the art style exactly the same.",
+      "notes": "Ground-removal edit of skeleton-a#0.",
+      "seed": 20802
+    },
+    {
+      "id": "orc-brute-a-clean",
+      "concept": "CLEAN",
+      "endpoint": "edit-image-pixen",
+      "fragments": [],
+      "width": 56,
+      "height": 80,
+      "edit": {
+        "take": "orc-brute-a#0"
+      },
+      "subject": "Remove all ground: erase the grey stone pedestal under the orc, leaving that area transparent, so the orc stands on a transparent background with nothing at all under it. Keep the orc, its colours, its pose, the thick black outline and the art style exactly the same.",
+      "notes": "Ground-removal edit of orc-brute-a#0.",
+      "seed": 20803
+    },
+    {
+      "id": "tin-titan-a-clean",
+      "concept": "CLEAN",
+      "endpoint": "edit-image-pixen",
+      "fragments": [],
+      "width": 88,
+      "height": 104,
+      "edit": {
+        "take": "tin-titan-a#0"
+      },
+      "subject": "Remove all ground: erase the brown dirt patch under the robot, leaving that area transparent, so the robot stands on a transparent background with nothing at all under it. Keep the robot, its colours, its pose, the thick black outline and the art style exactly the same.",
+      "notes": "Ground-removal edit of tin-titan-a#0.",
+      "seed": 20804
+    },
+    {
+      "id": "ghoul-b",
+      "concept": "GHOUL",
+      "width": 72,
+      "height": 88,
+      "options": "@east",
+      "subject": "Subject: Ghoul, a chunky cute hunched ghoul seen from its side, crawling on all fours toward the right edge of the image, filling the whole width: its hooded head in profile pointing right with a glowing violet eye and a toothy grin, a near-black hood and ragged cloak with violet trim, pale grey-beige skin, long bony arms with claws reaching right; simple shapes.",
+      "negative": "weapon, blood, gore, red",
+      "seed": 20805
+    },
+    {
+      "id": "banshee-b",
+      "concept": "BANSHEE",
+      "width": 56,
+      "height": 80,
+      "fragments": "@beast",
+      "options": "@east",
+      "subject": "Subject: Banshee, one chunky cute ghost woman seen from her side, flying to the right, thick single-colour black outline: a cream-white hooded shroud, her pale grey face in profile pointing right with a glowing violet eye and an open wailing mouth, both arms stretched forward to the right, the gown streaming behind her to the left into a wispy tail; she floats with nothing under her; solid opaque colours.",
+      "negative": "legs, feet, weapon, blood",
+      "seed": 20806
+    },
+    {
+      "id": "gravecaller-b",
+      "concept": "GRAVECALLER",
+      "width": 56,
+      "height": 80,
+      "options": "@east",
+      "subject": "Subject: Gravecaller, a chunky cute old necromancer with a huge round head, seen from his side walking to the right: his face in profile pointing right, a long white beard, a glowing violet eye, a near-black hooded robe with violet trim, a staff topped with a small ivory skull and a violet flame held out in front of him to the right; simple shapes.",
+      "negative": "red cloth, green skin, blood",
+      "seed": 20807
+    },
+    {
+      "id": "ogre-b",
+      "concept": "OGRE",
+      "width": 72,
+      "height": 88,
+      "options": "@east",
+      "subject": "Subject: Ogre, a huge chunky cute ogre seen from his side, lumbering to the right, filling the whole width: his small head with tusks in profile pointing right under a tiny tin pot helmet, pale green #8fd08f skin, a big belly with a round tin plate with a hazard yellow #fdd20f stripe, a ragged hide loincloth, a big spiked wooden club held out in front to the right, heavy brown boots.",
+      "negative": "disc, grass, red cloth, blood",
+      "seed": 20808
+    },
+    {
+      "id": "gremlin-b",
+      "concept": "GREMLIN",
+      "width": 56,
+      "height": 80,
+      "fragments": "@creature",
+      "options": "@east",
+      "subject": "Subject: Gremlin, a small chunky cute teal cyclops imp seen from its side, hopping to the right: one single big round yellow eye in the middle of its face, looking right, teal #2f9e9e skin with darker #1f6f6f shading, a spiky teal crest and two little horns, a cream belly, stubby clawed arms reaching right, a curly tail behind it on the left.",
+      "negative": "two eyes",
+      "seed": 20809
+    },
+    {
+      "id": "rime-walrus-b",
+      "concept": "RIME WALRUS",
+      "width": 56,
+      "height": 80,
+      "fragments": "@creature",
+      "options": "@east",
+      "subject": "Subject: Rime Walrus, one big chunky cute walrus seen from its side, its head, whiskers and long white tusks pointing to the right edge of the image and its tail to the left: a dark brown #6b4a3a body, a shaggy cream-grey fur hood and shoulder pelt, frosty pale ice-blue icicles on its whiskers, front flippers planted.",
+      "seed": 20810
+    },
+    {
+      "id": "gingerbread-man-b",
+      "concept": "GINGERBREAD MAN",
+      "width": 48,
+      "height": 72,
+      "options": "@east",
+      "subject": "Subject: Gingerbread Man, a small chunky cute living gingerbread cookie soldier seen from his side, marching to the right: his round head in profile pointing right with an icing eye and smile, gingerbread brown #b86b34 with #7d4420 shading, white royal icing #fff4ec piping at wrists and ankles, gumdrop buttons, a red #e03a3e and white candy-cane spear held out in front to the right; clearly a cookie.",
+      "negative": "clothes, hat, armour, shield",
+      "seed": 20811
+    },
+    {
+      "id": "gummy-bear-b",
+      "concept": "GUMMY BEAR",
+      "width": 72,
+      "height": 88,
+      "fragments": "@creature",
+      "options": "@east",
+      "subject": "Subject: Gummy Bear, a huge chunky cute gummy bear seen from its side, walking to the right, filling the whole width: its round head in profile pointing right with a small round ear, a big round eye and a grin, a plump glossy strawberry red #e03a3e jelly body with darker #9c2229 shading, short stubby arms and legs.",
+      "negative": "fur, teddy bear, clothes, stick",
+      "seed": 20812
+    },
+    {
+      "id": "lamplighter-b",
+      "concept": "LAMPLIGHTER",
+      "width": 56,
+      "height": 80,
+      "options": "@east",
+      "subject": "Subject: Lamplighter, a chunky cute old lamplighter with a huge round head, seen from his side walking to the right: his face in profile pointing right with a bushy white moustache and rosy nose, a navy blue peaked cap, a long navy blue coat with brass buttons, a long pole held out in front of him to the right and up, with a small brass lantern and a bright yellow flame at its tip, dark grey boots.",
+      "negative": "ground, disc, sword, shield, red, purple",
+      "seed": 20813
+    },
+    {
+      "id": "groundskeeper-b",
+      "concept": "GROUNDSKEEPER",
+      "width": 56,
+      "height": 80,
+      "options": "@east",
+      "subject": "Subject: Groundskeeper, a chunky cute walking topiary hedge creature with a huge round leafy head, seen from its side walking to the right: clipped bright leaf-green hedge with small pink flowers, one big round eye looking right, a little straw sun hat, stubby twig arms holding oversized silver garden shears out in front to the right, root feet.",
+      "negative": "grass block, ground, trunk, tree, red, purple",
+      "seed": 20814
+    },
+    {
+      "id": "gumshoe-b",
+      "concept": "GUMSHOE",
+      "width": 56,
+      "height": 80,
+      "options": "@east",
+      "subject": "Subject: Gumshoe, a chunky cute pulp detective with a huge round head, seen from his side sneaking to the right: a squinting face in profile with a square jaw pointing right, a grey fedora pulled low, a pale khaki trench coat with the collar up, an oversized magnifying glass held out in front to the right, a small dark grey snub pistol, dark grey shoes.",
+      "negative": "sword, shield, rifle, red, purple",
+      "seed": 20815
+    },
+    {
+      "id": "sexton-b",
+      "concept": "SEXTON",
+      "width": 56,
+      "height": 80,
+      "options": "@east",
+      "subject": "Subject: Sexton, a chunky cute gaunt old churchyard sexton with a huge round head, seen from his side shuffling to the right: his face in profile pointing right with a long nose and bushy grey eyebrows, a battered grey felt hat, a long dusty slate-blue coat, a lit tin lantern held out in front to the right, a flat square-bladed spade over his shoulder, dark grey boots; a living old man.",
+      "negative": "axe, skull, skeleton, purple, red",
+      "seed": 20816
+    },
+    {
+      "id": "prize-pumpkin-b",
+      "concept": "PRIZE PUMPKIN",
+      "width": 72,
+      "height": 88,
+      "fragments": "@creature",
+      "options": "@east",
+      "subject": "Subject: Prize Pumpkin, a huge chunky cute living pumpkin creature seen from its side, waddling to the right, filling the whole width: a big round orange ribbed body, its carved cheerful face on the right side with big eyes and a grin, a curly green stem and two green leaves on top, stubby green vine legs, a blue prize rosette.",
+      "negative": "disc, plate, candle, fire, hat",
+      "seed": 20817
+    },
+    {
+      "id": "jellyfish-b",
+      "concept": "JELLYFISH",
+      "width": 44,
+      "height": 60,
+      "fragments": "@beast",
+      "options": "@east",
+      "subject": "Subject: Jellyfish, one small chunky cute round jellyfish seen from its side, swimming to the right, thick single-colour black outline: a big round dome bell of soft pink #f28bb8 with #c25588 shading leaning forward to the right, a sleepy smiling face in profile on the right side of the bell, short curly pink and lavender #b99be0 tentacles streaming behind it to the left and down; solid opaque colours.",
+      "negative": "water, bubbles, fish, transparent body",
+      "seed": 20818
+    },
+    {
+      "id": "kraken-b",
+      "concept": "KRAKEN",
+      "width": 88,
+      "height": 104,
+      "fragments": "@beast",
+      "options": "@east",
+      "subject": "Subject: Kraken, one huge chunky cute smug octopus seen from its side, crawling to the right, filling the whole width of the image, thick single-colour black outline: a big round bright purple #8a4fc4 head with #5b2f8f shading and pale lilac spots, its smug half-lidded eye and smirk in profile looking right, eight thick curling arms with pale pink #f3c6dc suckers, the front arms reaching out to the right; solid opaque colours.",
+      "negative": "water, ship, horror, teeth",
+      "seed": 20819
+    },
+    {
+      "id": "ogre-c",
+      "concept": "OGRE",
+      "width": 72,
+      "height": 88,
+      "seed": 20901,
+      "options": "@side",
+      "subject": "Subject: Ogre, a huge chunky cute ogre in side view walking to the right, filling the whole width: his small head in profile facing right with a tusk, a small eye and a big nose, a tiny tin pot helmet, pale green #8fd08f skin, a big round belly with a round tin plate with a hazard yellow #fdd20f stripe, a ragged hide loincloth, a big spiked wooden club swung forward to the right, heavy brown boots, one foot stepping forward.",
+      "negative": "disc, grass, snow, red cloth, blood"
+    },
+    {
+      "id": "ogre-d",
+      "concept": "OGRE",
+      "width": 72,
+      "height": 88,
+      "seed": 20902,
+      "options": "@east",
+      "subject": "Subject: Ogre, a huge chunky cute ogre in side view walking to the right, filling the whole width: his small head in profile facing right with a tusk, a small eye and a big nose, a tiny tin pot helmet, pale green #8fd08f skin, a big round belly with a round tin plate with a hazard yellow #fdd20f stripe, a ragged hide loincloth, a big spiked wooden club swung forward to the right, heavy brown boots, one foot stepping forward.",
+      "negative": "disc, grass, snow, red cloth, blood"
+    },
+    {
+      "id": "gremlin-c",
+      "concept": "GREMLIN",
+      "width": 56,
+      "height": 80,
+      "seed": 20903,
+      "fragments": "@creature",
+      "options": "@side",
+      "subject": "Subject: Gremlin, a small chunky cute teal cyclops imp in side view hopping to the right: a round head in profile facing right with one single huge round yellow eye on the side of its face, a spiky teal crest and two little horns, teal #2f9e9e skin, a cream belly, stubby clawed arms reaching right, a curly tail behind it on the left.",
+      "negative": "two eyes, grass, ground"
+    },
+    {
+      "id": "gremlin-d",
+      "concept": "GREMLIN",
+      "width": 56,
+      "height": 80,
+      "seed": 20904,
+      "fragments": "@creature",
+      "options": "@east",
+      "subject": "Subject: Gremlin, a small chunky cute teal cyclops imp in side view hopping to the right: a round head in profile facing right with one single huge round yellow eye on the side of its face, a spiky teal crest and two little horns, teal #2f9e9e skin, a cream belly, stubby clawed arms reaching right, a curly tail behind it on the left.",
+      "negative": "two eyes, grass, ground"
+    },
+    {
+      "id": "groundskeeper-c",
+      "concept": "GROUNDSKEEPER",
+      "width": 56,
+      "height": 80,
+      "seed": 20905,
+      "options": "@side",
+      "subject": "Subject: Groundskeeper, a chunky cute walking topiary hedge creature in side view walking to the right: a huge round clipped bright leaf-green hedge head with small pink flowers, one big round eye on its right side looking right, a little straw sun hat, stubby twig arms holding oversized silver garden shears with the blades pointing to the right, root feet stepping right.",
+      "negative": "grass block, ground, trunk, tree, red, purple"
+    },
+    {
+      "id": "groundskeeper-d",
+      "concept": "GROUNDSKEEPER",
+      "width": 56,
+      "height": 80,
+      "seed": 20906,
+      "options": "@east",
+      "subject": "Subject: Groundskeeper, a chunky cute walking topiary hedge creature in side view walking to the right: a huge round clipped bright leaf-green hedge head with small pink flowers, one big round eye on its right side looking right, a little straw sun hat, stubby twig arms holding oversized silver garden shears with the blades pointing to the right, root feet stepping right.",
+      "negative": "grass block, ground, trunk, tree, red, purple"
+    },
+    {
+      "id": "prize-pumpkin-c",
+      "concept": "PRIZE PUMPKIN",
+      "width": 72,
+      "height": 88,
+      "seed": 20907,
+      "fragments": "@creature",
+      "options": "@side",
+      "subject": "Subject: Prize Pumpkin, a huge chunky cute living pumpkin creature in side view waddling to the right, filling the whole width: a big round orange ribbed body, its carved grinning face on the right side in profile looking right, a curly green stem and two green leaves on top, stubby green vine legs stepping right, a blue prize rosette.",
+      "negative": "disc, plate, white rim, candle, fire, hat"
+    },
+    {
+      "id": "prize-pumpkin-d",
+      "concept": "PRIZE PUMPKIN",
+      "width": 72,
+      "height": 88,
+      "seed": 20908,
+      "fragments": "@creature",
+      "options": "@east",
+      "subject": "Subject: Prize Pumpkin, a huge chunky cute living pumpkin creature in side view waddling to the right, filling the whole width: a big round orange ribbed body, its carved grinning face on the right side in profile looking right, a curly green stem and two green leaves on top, stubby green vine legs stepping right, a blue prize rosette.",
+      "negative": "disc, plate, white rim, candle, fire, hat"
+    },
+    {
+      "id": "jellyfish-c",
+      "concept": "JELLYFISH",
+      "width": 52,
+      "height": 68,
+      "seed": 20951,
+      "fragments": "@beast",
+      "options": "@east",
+      "subject": "Subject: Jellyfish, one chunky cute round jellyfish seen from its side, swimming to the right, thick single-colour black outline: a big round dome bell of soft pink #f28bb8 with #c25588 shading filling most of the image and leaning forward to the right, big sleepy eyes and a small smile high up on the right side of the bell, a frilly skirt, short curly pink and lavender #b99be0 tentacles streaming behind it to the left; the tentacle tips are the lowest thing in the image; solid opaque colours.",
+      "negative": "water, bubbles, fish, transparent body",
+      "notes": "jellyfish-b faces right but its face sits low on a small bell, under the waterline a Swimmer is drawn with: a bigger bell with the face high."
+    },
+    {
+      "id": "jellyfish-d",
+      "concept": "JELLYFISH",
+      "width": 52,
+      "height": 68,
+      "seed": 20952,
+      "fragments": "@beast",
+      "options": "@piece",
+      "subject": "Subject: Jellyfish, one chunky cute round jellyfish seen from its side, swimming to the right, thick single-colour black outline: a big round dome bell of soft pink #f28bb8 with #c25588 shading filling most of the image and leaning forward to the right, big sleepy eyes and a small smile high up on the right side of the bell, a frilly skirt, short curly pink and lavender #b99be0 tentacles streaming behind it to the left; the tentacle tips are the lowest thing in the image; solid opaque colours.",
+      "negative": "water, bubbles, fish, transparent body",
+      "notes": "jellyfish-b faces right but its face sits low on a small bell, under the waterline a Swimmer is drawn with: a bigger bell with the face high."
+    }
+  ],
+  "outputs": [
+    {
+      "path": "public/assets/units/candy-gingerbread-man.png",
+      "from": "gingerbread-man-b#0",
+      "steps": [
+        {
+          "op": "pad",
+          "width": 56,
+          "height": 80,
+          "anchor": "bottom"
+        }
+      ],
+      "width": 56,
+      "height": 80
+    },
+    {
+      "path": "public/assets/units/candy-gummy-bear.png",
+      "from": "gummy-bear-b#0",
+      "width": 72,
+      "height": 88
+    },
+    {
+      "path": "public/assets/units/candy-peppermint-archer.png",
+      "from": "peppermint-archer-a#0",
+      "width": 56,
+      "height": 80
+    },
+    {
+      "path": "public/assets/units/candy-sugarplum.png",
+      "from": "sugarplum-a#0",
+      "width": 56,
+      "height": 80
+    },
+    {
+      "path": "public/assets/units/cult-frog-unit.png",
+      "from": "lagoon-lurker-b#0",
+      "width": 56,
+      "height": 80
+    },
+    {
+      "path": "public/assets/units/cult-imp.png",
+      "from": "gremlin-d#0",
+      "width": 56,
+      "height": 80
+    },
+    {
+      "path": "public/assets/units/dinosaur-caveman.png",
+      "from": "caveman-c#0",
+      "width": 56,
+      "height": 80
+    },
+    {
+      "path": "public/assets/units/dinosaur-shaman.png",
+      "from": "shaman-a#0",
+      "width": 56,
+      "height": 80
+    },
+    {
+      "path": "public/assets/units/dwarf-brass-titan.png",
+      "from": "tin-titan-a-clean#0",
+      "width": 88,
+      "height": 104
+    },
+    {
+      "path": "public/assets/units/dwarf-clockwork-gunner.png",
+      "from": "winder-a#0",
+      "width": 56,
+      "height": 80
+    },
+    {
+      "path": "public/assets/units/dwarf-engineer.png",
+      "from": "rigger-a#0",
+      "width": 56,
+      "height": 80
+    },
+    {
+      "path": "public/assets/units/dwarves-rivet-gunner.png",
+      "from": "rivet-gunner-a#0",
+      "width": 56,
+      "height": 80
+    },
+    {
+      "path": "public/assets/units/goblin-bomb-chucker.png",
+      "from": "bomb-chucker-a#0",
+      "width": 56,
+      "height": 80
+    },
+    {
+      "path": "public/assets/units/goblin-goblin.png",
+      "from": "goblin-a#0",
+      "width": 56,
+      "height": 80
+    },
+    {
+      "path": "public/assets/units/goblin-ogre.png",
+      "from": "ogre-c#0",
+      "width": 72,
+      "height": 88
+    },
+    {
+      "path": "public/assets/units/goblin-orc-brute.png",
+      "from": "orc-brute-a-clean#0",
+      "width": 56,
+      "height": 80
+    },
+    {
+      "path": "public/assets/units/goblin-troll.png",
+      "from": "troll-a#0",
+      "width": 88,
+      "height": 104,
+      "steps": [
+        {
+          "op": "edits",
+          "pixels": [
+            [
+              20,
+              3,
+              "transparent"
+            ],
+            [
+              21,
+              3,
+              "transparent"
+            ],
+            [
+              19,
+              4,
+              "#000000"
+            ],
+            [
+              20,
+              4,
+              "#000000"
+            ],
+            [
+              21,
+              4,
+              "#000000"
+            ],
+            [
+              22,
+              4,
+              "#000000"
+            ]
+          ]
+        }
+      ],
+      "notes": "The hammer's top outline lowered one row (row 3 cleared, row 4 inked) so the Troll rises no higher than the 50 px head room of the battle view (UI2-02)."
+    },
+    {
+      "path": "public/assets/units/human-dragonslayer.png",
+      "from": "dragonslayer-a#0",
+      "width": 88,
+      "height": 104
+    },
+    {
+      "path": "public/assets/units/human-friar.png",
+      "from": "friar-a#0",
+      "width": 56,
+      "height": 80
+    },
+    {
+      "path": "public/assets/units/human-squire.png",
+      "from": "squire-a#0",
+      "steps": [
+        {
+          "op": "pad",
+          "width": 56,
+          "height": 80,
+          "anchor": "bottom"
+        }
+      ],
+      "width": 56,
+      "height": 80
+    },
+    {
+      "path": "public/assets/units/ice-folk-walrus.png",
+      "from": "rime-walrus-b#0",
+      "width": 56,
+      "height": 80
+    },
+    {
+      "path": "public/assets/units/sea-drowned-sailor.png",
+      "from": "drowned-sailor-a#0",
+      "width": 56,
+      "height": 80
+    },
+    {
+      "path": "public/assets/units/sea-jellyfish.png",
+      "from": "jellyfish-c#0",
+      "steps": [
+        {
+          "op": "pad",
+          "width": 56,
+          "height": 80,
+          "anchor": "bottom"
+        }
+      ],
+      "width": 56,
+      "height": 80
+    },
+    {
+      "path": "public/assets/units/sea-kraken.png",
+      "from": "kraken-b#0",
+      "width": 88,
+      "height": 104
+    },
+    {
+      "path": "public/assets/units/sea-siren.png",
+      "from": "siren-a#0",
+      "width": 56,
+      "height": 80
+    },
+    {
+      "path": "public/assets/units/stray-bellhop.png",
+      "from": "bellhop-a#0",
+      "steps": [
+        {
+          "op": "pad",
+          "width": 56,
+          "height": 80,
+          "anchor": "bottom"
+        }
+      ],
+      "width": 56,
+      "height": 80
+    },
+    {
+      "path": "public/assets/units/stray-groundskeeper.png",
+      "from": "groundskeeper-d#0",
+      "width": 56,
+      "height": 80
+    },
+    {
+      "path": "public/assets/units/stray-gumshoe.png",
+      "from": "gumshoe-b#0",
+      "width": 56,
+      "height": 80
+    },
+    {
+      "path": "public/assets/units/stray-lamplighter.png",
+      "from": "lamplighter-b#0",
+      "width": 56,
+      "height": 80
+    },
+    {
+      "path": "public/assets/units/stray-loan-shark.png",
+      "from": "loan-shark-a#0",
+      "width": 56,
+      "height": 80
+    },
+    {
+      "path": "public/assets/units/stray-notary.png",
+      "from": "notary-a#0",
+      "width": 56,
+      "height": 80
+    },
+    {
+      "path": "public/assets/units/stray-prize-pumpkin.png",
+      "from": "prize-pumpkin-c#0",
+      "width": 72,
+      "height": 88
+    },
+    {
+      "path": "public/assets/units/stray-seedling.png",
+      "from": "seedling-a#0",
+      "steps": [
+        {
+          "op": "pad",
+          "width": 56,
+          "height": 80,
+          "anchor": "bottom"
+        }
+      ],
+      "width": 56,
+      "height": 80
+    },
+    {
+      "path": "public/assets/units/stray-sexton.png",
+      "from": "sexton-b#0",
+      "width": 56,
+      "height": 80
+    },
+    {
+      "path": "public/assets/units/swordsman.png",
+      "from": "man-at-arms-a-clean#0",
+      "width": 56,
+      "height": 80
+    },
+    {
+      "path": "public/assets/units/undead-banshee.png",
+      "from": "banshee-b#0",
+      "width": 56,
+      "height": 80
+    },
+    {
+      "path": "public/assets/units/undead-ghoul.png",
+      "from": "ghoul-b#0",
+      "width": 72,
+      "height": 88
+    },
+    {
+      "path": "public/assets/units/undead-late-king.png",
+      "from": "late-king-a#0",
+      "width": 88,
+      "height": 104
+    },
+    {
+      "path": "public/assets/units/undead-necromancer.png",
+      "from": "gravecaller-b#0",
+      "width": 56,
+      "height": 80
+    },
+    {
+      "path": "public/assets/units/undead-skeleton.png",
+      "from": "skeleton-a-clean#0",
+      "width": 56,
+      "height": 80
+    },
+    {
+      "path": "public/assets/units/undead-vampire.png",
+      "from": "vampire-a#0",
+      "width": 72,
+      "height": 88
+    }
+  ]
+}

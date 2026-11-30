@@ -3,9 +3,10 @@
  * with faint hex outlines (Heroes II style), the hover and turn overlays,
  * obstacles and units back to front, count chips, and the effects.
  *
- * Sprites are drawn 1:1 in stage pixels (never resampled or mirrored; the
- * stage is scaled as a whole by the zoom). Both sides face south-east until
- * west-facing art exists (ART_DIRECTION.md section 7).
+ * Sprites are drawn 1:1 in stage pixels (never resampled; the stage is
+ * scaled as a whole by the zoom). Creature art faces right (south-east); a
+ * stack facing left is drawn mirrored (bead bzc.207, ART_DIRECTION.md
+ * section 8, 2026-11-30), feet kept on its hex.
  */
 
 import {
@@ -96,13 +97,33 @@ export function paintBackground(art: BattleArt): HTMLCanvasElement {
   return c;
 }
 
-const silhouettes = new Map<string, Map<HTMLImageElement, HTMLCanvasElement>>();
+type Sprite = HTMLImageElement | HTMLCanvasElement;
+
+const mirrors = new WeakMap<Sprite, HTMLCanvasElement>();
+
+/** A sprite flipped left to right, pixel for pixel (cached). */
+function mirrored(img: Sprite): HTMLCanvasElement {
+  let m = mirrors.get(img);
+  if (!m) {
+    m = document.createElement("canvas");
+    m.width = img.width;
+    m.height = img.height;
+    const ctx = m.getContext("2d");
+    if (ctx) {
+      ctx.imageSmoothingEnabled = false;
+      ctx.translate(img.width, 0);
+      ctx.scale(-1, 1);
+      ctx.drawImage(img, 0, 0);
+    }
+    mirrors.set(img, m);
+  }
+  return m;
+}
+
+const silhouettes = new Map<string, Map<Sprite, HTMLCanvasElement>>();
 
 /** A one-colour copy of a sprite's opaque pixels (hit flash, frost tint). */
-function silhouette(
-  img: HTMLImageElement,
-  color = "#ff3b2a",
-): HTMLCanvasElement {
+function silhouette(img: Sprite, color = "#ff3b2a"): HTMLCanvasElement {
   let byImg = silhouettes.get(color);
   if (!byImg) {
     byImg = new Map();
@@ -451,7 +472,10 @@ function drawUnit(
     ctx.globalAlpha = 1;
     return;
   }
-  const { img, asset } = entry;
+  const { asset } = entry;
+  // Every creature's art faces right; a stack facing left is mirrored.
+  const flip = u.facing === "left";
+  const img: Sprite = flip ? mirrored(entry.img) : entry.img;
   const f = asset.feet;
   const footW = f.footRight - f.footLeft;
   // A Swimmer on a sea hex (NAVAL.md 3.8): its lower fifth below the
@@ -480,7 +504,8 @@ function drawUnit(
     ctx.rect(0, 0, STAGE_W, waterline);
     ctx.clip();
   }
-  const left = Math.round(u.x - (f.footLeft + f.footRight) / 2);
+  const footMid = (f.footLeft + f.footRight) / 2;
+  const left = Math.round(u.x - (flip ? img.width - footMid : footMid));
   const top = Math.round(u.y - f.contactY - u.lift);
   blitSquashed(ctx, img, left, top, u.squash);
   if (hasPip(u, "frozen")) {

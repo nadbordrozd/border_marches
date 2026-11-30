@@ -55,6 +55,34 @@ export interface UnitView {
    */
   glow?: string | undefined;
   glowK?: number | undefined;
+  /**
+   * Which way the stack looks (bead bzc.207): toward the enemy's side at
+   * rest ({@link homeFacing}); the animator turns it toward the hex it
+   * walks to, the stack it strikes or shoots and its spell's target, and
+   * the end of the action turns it back.
+   */
+  facing: Facing;
+}
+
+/** Left or right on the battlefield; the renderer mirrors to match. */
+export type Facing = "left" | "right";
+
+/**
+ * The facing of a stack at rest: attackers (on the left) look right,
+ * defenders (on the right) look left, so the two lines face each other. A
+ * Turned stack faces the way of the side it fights for now.
+ */
+export function homeFacing(side: BattleSide): Facing {
+  return side === "attacker" ? "right" : "left";
+}
+
+/**
+ * Turns a stack toward stage x `x`; a target straight above or below
+ * (within a pixel) leaves its facing as it is.
+ */
+export function faceToward(u: UnitView, x: number): void {
+  if (x > u.x + 1) u.facing = "right";
+  else if (x < u.x - 1) u.facing = "left";
 }
 
 /** A condition icon popping on (landed) or fading off (expired). */
@@ -247,6 +275,7 @@ export function syncScene(scene: Scene, state: BattleState): void {
       visible: true,
       squash: 1,
       lift: 0,
+      facing: homeFacing(s.side),
     };
     view.x = p.x;
     view.y = p.y;
@@ -259,6 +288,7 @@ export function syncScene(scene: Scene, state: BattleState): void {
     view.visible = isAlive(s);
     view.pips = conditionPips(state, s.id);
     view.side = s.side;
+    view.facing = homeFacing(s.side);
     view.defending = s.defending;
     scene.units.set(s.id, view);
   }
@@ -296,6 +326,7 @@ export function ensureUnit(
     visible: true,
     squash: 1,
     lift: 0,
+    facing: homeFacing(s.side),
   };
   scene.units.set(id, view);
   return view;

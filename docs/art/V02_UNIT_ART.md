@@ -2,8 +2,10 @@
 
 Sprites and portraits for the three v0.2 factions, the strays and
 caretakers, the two summons and the six hero classes, in the inherited Bold
-chibi direction ([ART_DIRECTION.md](ART_DIRECTION.md)), facing south-east
-and never mirrored (the battle-facing decision of section 7 stands).
+chibi direction ([ART_DIRECTION.md](ART_DIRECTION.md)), facing south-east;
+the battle mirrors a left-facing stack (ART_DIRECTION section 8,
+2026-11-30, bead `border_marches-bzc.207`), and the sprites that faced the
+viewer were redrawn turned to the right in the set `battle-facing`.
 Reused Pulp Wars sprites are byte-identical imports listed in
 [IMPORTED_FROM_PULP_WARS.md](IMPORTED_FROM_PULP_WARS.md#v02-factions-and-strays-bead-border_marches-bzc14);
 new ones come from the studio sets `faction-units`, `class-heroes` and
@@ -314,4 +316,5 @@ by `art/review/measure-units.mjs` (the Pulp Wars rule).
 
 - Done in bzc.29: the Orc Warboss giant redraw (88x104) and the 24
   named-hero portraits.
-- Defender-facing (south-west) takes, per ART_DIRECTION section 7.
+- Done in bzc.207: battle facing by mirroring, and the forward-facing
+  sprites redrawn turned right (set `battle-facing`).

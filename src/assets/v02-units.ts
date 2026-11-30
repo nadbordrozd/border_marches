@@ -64,76 +64,76 @@ function toAsset([key, faction, w, h, f, anchor]: Row): UnitAsset {
 const UNIT_ROWS: readonly Row[] = [
   // The Realm: Pulp Wars Human (crimson heraldic) imports.
   ["marksman", "human", 56, 80, [76, 11, 39, 2, 43]],
-  ["swordsman", "human", 56, 80, [76, 17, 41, 17, 47]],
+  ["swordsman", "human", 56, 80, [66, 13, 36, 4, 39]],
   ["knight", "human", 72, 88, [83, 38, 46, 14, 53]],
   // The Realm: new (set faction-units).
-  ["human-squire", "human", 56, 80, [76, 15, 41, 15, 48]],
-  ["human-friar", "human", 56, 80, [76, 7, 41, 7, 41]],
-  ["human-dragonslayer", "human", 88, 104, [99, 47, 59, 28, 60]],
+  ["human-squire", "human", 56, 80, [76, 12, 38, 7, 49]],
+  ["human-friar", "human", 56, 80, [78, 7, 48, 4, 49]],
+  ["human-dragonslayer", "human", 88, 104, [99, 23, 66, 8, 67]],
   // The Restless: imports (skeleton and vampire were imported by xaj.4).
-  ["undead-ghoul", "undead", 72, 88, [79, 8, 68, 6, 69], { x: 32, y: 48 }],
-  ["undead-banshee", "undead", 56, 80, [76, 11, 29, 11, 55]],
-  ["undead-necromancer", "undead", 56, 80, [71, 6, 44, 5, 51]],
+  ["undead-ghoul", "undead", 72, 88, [83, 10, 22, 6, 48]],
+  ["undead-banshee", "undead", 56, 80, [69, 19, 31, 3, 37]],
+  ["undead-necromancer", "undead", 56, 80, [67, 10, 38, 3, 38]],
   // The Restless: new.
-  ["undead-late-king", "undead", 88, 104, [102, 26, 39, 8, 67]],
+  ["undead-late-king", "undead", 88, 104, [97, 49, 64, 18, 78]],
   // The Goblin Horde: new (the other five were imported by xaj.4).
   ["goblin-boomshaman", "goblin", 56, 80, [72, 14, 32, 7, 47]],
   // The Orc Warboss redrawn at the tier 6 canvas (bead bzc.29).
   ["goblin-orc-warboss-giant", "goblin", 88, 104, [90, 24, 37, 7, 61]],
   // The Candy Kingdom: new (set faction-units, bead bzc.112). The Gingerbread
   // Man is a small take padded into 56x80; the Sugarplum hovers.
-  ["candy-gingerbread-man", "candy", 56, 80, [77, 11, 36, 10, 47]],
-  ["candy-peppermint-archer", "candy", 56, 80, [72, 17, 41, 16, 43]],
+  ["candy-gingerbread-man", "candy", 56, 80, [73, 9, 41, 8, 41]],
+  ["candy-peppermint-archer", "candy", 56, 80, [75, 14, 35, 13, 44]],
   ["candy-taffy-wrangler", "candy", 56, 80, [68, 12, 47, 1, 53]],
-  ["candy-sugarplum", "candy", 56, 80, [68, 21, 36, 18, 39]],
-  ["candy-gummy-bear", "candy", 72, 88, [80, 22, 46, 17, 50]],
+  ["candy-sugarplum", "candy", 56, 80, [68, 17, 28, 7, 40]],
+  ["candy-gummy-bear", "candy", 72, 88, [82, 15, 47, 11, 52]],
   ["candy-rock-candy-dragon", "candy", 88, 104, [95, 32, 63, 17, 69]],
   // The Deepforge: new (set faction-units, bead bzc.131). The Tinker is a
   // small take padded into 56x80; the Gyrocopter hovers.
   ["dwarves-tinker", "dwarves", 56, 80, [69, 17, 25, 11, 39]],
-  ["dwarves-rivet-gunner", "dwarves", 56, 80, [76, 16, 28, 5, 45]],
+  ["dwarves-rivet-gunner", "dwarves", 56, 80, [75, 11, 23, 10, 41]],
   ["dwarves-gyrocopter", "dwarves", 56, 80, [68, 18, 29, 10, 45]],
   ["dwarves-mortar", "dwarves", 56, 80, [77, 30, 38, 7, 47]],
   ["dwarves-steam-tank", "dwarves", 72, 88, [87, 18, 37, 6, 67]],
   ["dwarves-ironclad", "dwarves", 88, 104, [91, 29, 44, 13, 72]],
   // Strays and caretakers: imports from other Pulp Wars rosters.
-  ["cult-imp", "neutral", 56, 80, [76, 22, 40, 10, 46]],
+  ["cult-imp", "neutral", 56, 80, [71, 12, 20, 12, 47]],
   ["cult-tentacle", "neutral", 56, 80, [76, 11, 44, 2, 53]],
-  ["cult-frog-unit", "neutral", 56, 80, [76, 7, 51, 3, 52]],
-  ["dwarf-clockwork-gunner", "neutral", 56, 80, [78, 14, 46, 11, 52]],
-  ["dwarf-engineer", "neutral", 56, 80, [75, 16, 43, 6, 52]],
-  ["dwarf-brass-titan", "neutral", 88, 104, [98, 26, 67, 5, 68]],
-  ["ice-folk-walrus", "neutral", 56, 80, [70, 5, 55, 1, 55]],
+  ["cult-frog-unit", "neutral", 56, 80, [64, 7, 47, 2, 49]],
+  ["dwarf-clockwork-gunner", "neutral", 56, 80, [71, 13, 42, 7, 43]],
+  ["dwarf-engineer", "neutral", 56, 80, [76, 14, 41, 12, 50]],
+  ["dwarf-brass-titan", "neutral", 88, 104, [95, 24, 40, 5, 70]],
+  ["ice-folk-walrus", "neutral", 56, 80, [70, 25, 49, 2, 55]],
   // Strays, caretakers and summons: new (set strays). Small takes are padded
   // bottom-centred into 56x80; the Shade hovers (its tail is its contact).
-  ["stray-bellhop", "neutral", 56, 80, [78, 14, 30, 8, 39]],
+  ["stray-bellhop", "neutral", 56, 80, [74, 22, 41, 7, 42]],
   ["stray-whipping-boy", "neutral", 56, 80, [68, 18, 41, 14, 47]],
-  ["stray-lamplighter", "neutral", 56, 80, [72, 12, 42, 8, 43]],
+  ["stray-lamplighter", "neutral", 56, 80, [75, 10, 40, 3, 41]],
   ["stray-newsie", "neutral", 56, 80, [72, 18, 36, 10, 37]],
-  ["stray-notary", "neutral", 56, 80, [76, 12, 46, 4, 47]],
+  ["stray-notary", "neutral", 56, 80, [78, 8, 43, 0, 43]],
   ["stray-crooner", "neutral", 56, 80, [76, 17, 44, 16, 44]],
-  ["stray-loan-shark", "neutral", 56, 80, [66, 5, 40, 5, 48]],
-  ["stray-groundskeeper", "neutral", 56, 80, [69, 9, 39, 3, 44]],
-  ["stray-gumshoe", "neutral", 56, 80, [73, 14, 43, 13, 55]],
+  ["stray-loan-shark", "neutral", 56, 80, [69, 4, 26, 4, 37]],
+  ["stray-groundskeeper", "neutral", 56, 80, [68, 6, 37, 6, 40]],
+  ["stray-gumshoe", "neutral", 56, 80, [77, 15, 37, 9, 39]],
   ["stray-deep-sea-diver", "neutral", 56, 80, [77, 8, 41, 7, 41]],
-  ["stray-sexton", "neutral", 56, 80, [74, 11, 42, 10, 44]],
+  ["stray-sexton", "neutral", 56, 80, [75, 9, 39, 6, 40]],
   ["stray-fire-eater", "neutral", 56, 80, [70, 11, 35, 5, 35]],
-  ["stray-prize-pumpkin", "neutral", 72, 88, [83, 16, 50, 16, 62]],
+  ["stray-prize-pumpkin", "neutral", 72, 88, [80, 18, 60, 17, 60]],
   ["stray-beanstalk-giant", "neutral", 88, 104, [96, 26, 65, 16, 66]],
-  ["stray-seedling", "neutral", 56, 80, [73, 18, 38, 13, 45]],
+  ["stray-seedling", "neutral", 56, 80, [77, 18, 37, 13, 46]],
   ["stray-shade", "neutral", 56, 80, [60, 12, 36, 9, 44]],
   // Sea guardians and the summoned Hermit Crab: new (set sea-units, bead
   // bzc.157, docs/design/NAVAL.md section 10.2). The Jellyfish, the Giant
   // Crab and the Hermit Crab are small takes padded bottom-centred into
   // 56x80; no water is baked in (the battle code draws the waterline).
-  ["sea-jellyfish", "neutral", 56, 80, [74, 12, 41, 10, 47]],
-  ["sea-drowned-sailor", "neutral", 56, 80, [80, 7, 36, 7, 45]],
+  ["sea-jellyfish", "neutral", 56, 80, [75, 3, 35, 3, 40]],
+  ["sea-drowned-sailor", "neutral", 56, 80, [77, 14, 42, 4, 44]],
   ["sea-giant-crab", "neutral", 56, 80, [77, 8, 43, 2, 49]],
   ["sea-corsair", "neutral", 56, 80, [75, 11, 39, 11, 39]],
-  ["sea-siren", "neutral", 56, 80, [76, 23, 44, 6, 49]],
+  ["sea-siren", "neutral", 56, 80, [75, 6, 39, 2, 44]],
   ["sea-hammerhead", "neutral", 56, 80, [72, 21, 35, 11, 39]],
   ["sea-sea-serpent", "neutral", 72, 88, [82, 19, 53, 9, 58]],
-  ["sea-kraken", "neutral", 88, 104, [99, 26, 68, 26, 69]],
+  ["sea-kraken", "neutral", 88, 104, [88, 39, 68, 13, 79]],
   ["sea-hermit-crab", "neutral", 56, 80, [74, 17, 41, 11, 46]],
 ];
 

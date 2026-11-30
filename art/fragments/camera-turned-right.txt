@@ -1,0 +1,1 @@
+Camera: consistent strategy-game camera, three-quarter view looking slightly down, the subject turned in a three-quarter profile to the right: its head, face, eyes, chest and feet point to the right edge of the image (east), never at the viewer; whole subject visible and centred on a transparent background, nothing cropped, nothing at all drawn under it.

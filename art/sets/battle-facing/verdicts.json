@@ -1,0 +1,387 @@
+{
+  "caveman-a#0": {
+    "verdict": "REJECTED",
+    "notes": "Turned right, but the palette drifted from the Caveman: dark skin and an orange tunic; caveman-c keeps the tan skin and brown leopard fur",
+    "at": "2026-11-30T09:45:25.013Z"
+  },
+  "caveman-b#0": {
+    "verdict": "REJECTED",
+    "notes": "Direction east gives a near side profile, off the roster's three-quarter view, and a white glare on the club",
+    "at": "2026-11-30T09:45:26.002Z"
+  },
+  "caveman-c#0": {
+    "verdict": "ACCEPTED",
+    "notes": "Three-quarter view turned right, the Caveman's tan skin, black beard, brown leopard fur, tooth necklace and bone club; reads right at native size",
+    "at": "2026-11-30T09:45:27.449Z"
+  },
+  "lagoon-lurker-a#0": {
+    "verdict": "REJECTED",
+    "notes": "Still nearly frontal (both eyes to the viewer) and a pale rim on its left edge",
+    "at": "2026-11-30T09:45:28.296Z"
+  },
+  "squire-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "Clearly turned right, sword forward and the crimson kite shield; same design and palette as faction-units squire-a",
+    "at": "2026-11-30T09:45:29.232Z"
+  },
+  "shaman-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "Walking right in the dinosaur-skull helmet with the orange crest, leopard fur robe and bone rattle; the Shaman's palette",
+    "at": "2026-11-30T09:45:29.750Z"
+  },
+  "man-at-arms-a#0": {
+    "verdict": "REJECTED",
+    "notes": "Turned right with the sword forward, but stands on a grass ground plate: cleaned by man-at-arms-a-clean",
+    "at": "2026-11-30T09:45:30.403Z"
+  },
+  "friar-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "Three-quarter right, staff and blessing hand forward; habit a touch greyer than cream but reads as the Friar",
+    "at": "2026-11-30T09:45:31.236Z"
+  },
+  "dragonslayer-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "Champion striding right, greatsword forward, dragon-head trophy behind; plume, crown band and surcoat kept",
+    "at": "2026-11-30T09:45:32.043Z"
+  },
+  "skeleton-a#0": {
+    "verdict": "REJECTED",
+    "notes": "Turned right with shield and sword, but on a grass ground block: cleaned by skeleton-a-clean",
+    "at": "2026-11-30T09:45:32.715Z"
+  },
+  "ghoul-a#0": {
+    "verdict": "REJECTED",
+    "notes": "Still crawls straight at the viewer: no left or right",
+    "at": "2026-11-30T09:45:33.807Z"
+  },
+  "banshee-a#0": {
+    "verdict": "REJECTED",
+    "notes": "Face and shroud still frontal; only the tail hints at a side",
+    "at": "2026-11-30T09:45:34.469Z"
+  },
+  "gravecaller-a#0": {
+    "verdict": "REJECTED",
+    "notes": "Face still frontal and the staff points down-left: a mirror would not read",
+    "at": "2026-11-30T09:45:35.135Z"
+  },
+  "vampire-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "Three-quarter right, sword forward, cape and violet flames; the Vampire's palette",
+    "at": "2026-11-30T09:45:36.051Z"
+  },
+  "late-king-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "The procession moves right (bearers lead to the right), crown, violet eyes, ermine cape; wheels as on the old sprite",
+    "at": "2026-11-30T09:45:36.852Z"
+  },
+  "goblin-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "Three-quarter right, the tin axe forward, lime skin, big ears, leather cap; the Goblin's palette",
+    "at": "2026-11-30T09:52:21.759Z"
+  },
+  "bomb-chucker-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "Winding up to throw right: bomb and lit fuse behind on the left, face and goggles turned right; reads as a throw to the right",
+    "at": "2026-11-30T09:52:21.895Z"
+  },
+  "ogre-a#0": {
+    "verdict": "REJECTED",
+    "notes": "On a grass disc and still square to the viewer",
+    "at": "2026-11-30T09:52:22.033Z"
+  },
+  "orc-brute-a#0": {
+    "verdict": "REJECTED",
+    "notes": "Turned right behind the shield, but on a stone pedestal: cleaned by orc-brute-a-clean",
+    "at": "2026-11-30T09:52:22.163Z"
+  },
+  "troll-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "Turned right, hammer over the shoulder, mossy beard and tusks; a little white glare on the hammer and shoulders, tolerable",
+    "at": "2026-11-30T09:52:22.300Z"
+  },
+  "gremlin-a#0": {
+    "verdict": "REJECTED",
+    "notes": "Two eyes instead of the Gremlin's single eye, and still mostly frontal",
+    "at": "2026-11-30T09:52:22.429Z"
+  },
+  "winder-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "Walking right, the copper drum gun pointing right, green lamp, wind-up key and steam; the clockwork gunner's design",
+    "at": "2026-11-30T09:52:22.603Z"
+  },
+  "rigger-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "Three-quarter right, ginger beard, goggled cap, steam backpack and wrench; the engineer's design",
+    "at": "2026-11-30T09:52:22.736Z"
+  },
+  "lagoon-lurker-b#0": {
+    "verdict": "ACCEPTED",
+    "notes": "A clear three-quarter side view turned right, the toad's teal skin and cream belly; no rim",
+    "at": "2026-11-30T09:52:22.870Z"
+  },
+  "rime-walrus-a#0": {
+    "verdict": "REJECTED",
+    "notes": "Still faces the viewer square on",
+    "at": "2026-11-30T09:52:23.003Z"
+  },
+  "tin-titan-a#0": {
+    "verdict": "REJECTED",
+    "notes": "Turned right with the axe, but stands on a dirt patch: cleaned by tin-titan-a-clean",
+    "at": "2026-11-30T09:52:23.132Z"
+  },
+  "gingerbread-man-a#0": {
+    "verdict": "REJECTED",
+    "notes": "Face still frontal; only the spear leans, so a mirror would not read",
+    "at": "2026-11-30T09:52:23.258Z"
+  },
+  "peppermint-archer-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "Drawing the candy-cane bow to the right, arrow pointing right, peppermint hood and mint tunic kept",
+    "at": "2026-11-30T09:56:16.666Z"
+  },
+  "sugarplum-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "Flies to the right, plum purple with sugar sparkles, leaf, spun-sugar wings and lollipop wand; now a fairy with a plum head rather than a plum body, still clearly the Sugarplum",
+    "at": "2026-11-30T09:56:16.790Z"
+  },
+  "gummy-bear-a#0": {
+    "verdict": "REJECTED",
+    "notes": "Holds a stick (the creature class holds nothing) and the face is still frontal",
+    "at": "2026-11-30T09:56:16.915Z"
+  },
+  "rivet-gunner-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "Rivet gun pointing right in both hands, grey beard, verdigris helmet, goggles, copper tank; the Rivet Gunner's palette",
+    "at": "2026-11-30T09:56:17.055Z"
+  },
+  "bellhop-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "Three-quarter right, teal cap and jacket with brass buttons, suitcase behind; the clockwork bellhop",
+    "at": "2026-11-30T09:56:17.192Z"
+  },
+  "lamplighter-a#0": {
+    "verdict": "REJECTED",
+    "notes": "On a brown ground disc, the face frontal and the pole pointing down-left",
+    "at": "2026-11-30T09:56:17.307Z"
+  },
+  "notary-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "The huge stamp held out to the right, bottle-green coat, spectacles and quill; body turned right",
+    "at": "2026-11-30T09:56:17.425Z"
+  },
+  "loan-shark-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "Snout, grin and body turned right, bowler hat, waistcoat and brass knuckle; the Loan Shark's design",
+    "at": "2026-11-30T10:01:07.230Z"
+  },
+  "groundskeeper-a#0": {
+    "verdict": "REJECTED",
+    "notes": "Stands on a grass block and the face is frontal",
+    "at": "2026-11-30T10:01:07.369Z"
+  },
+  "gumshoe-a#0": {
+    "verdict": "REJECTED",
+    "notes": "Holds the magnifier straight at the viewer: still frontal",
+    "at": "2026-11-30T10:01:07.509Z"
+  },
+  "sexton-a#0": {
+    "verdict": "REJECTED",
+    "notes": "The face reads as turned left while the body turns right: ambiguous",
+    "at": "2026-11-30T10:01:07.662Z"
+  },
+  "prize-pumpkin-a#0": {
+    "verdict": "REJECTED",
+    "notes": "On a wooden disc and the face is almost frontal",
+    "at": "2026-11-30T10:01:07.805Z"
+  },
+  "seedling-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "Hopping right, eyes and smile on its right side, leaves leaning back; the Seedling's palette",
+    "at": "2026-11-30T10:01:07.933Z"
+  },
+  "jellyfish-a#0": {
+    "verdict": "REJECTED",
+    "notes": "The bell and face are still square to the viewer; only the tentacles trail",
+    "at": "2026-11-30T10:01:08.063Z"
+  },
+  "drowned-sailor-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "Three-quarter right, the boat hook held out to the right, navy cap, striped shirt and seaweed kept",
+    "at": "2026-11-30T10:01:08.198Z"
+  },
+  "siren-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "Turned right singing, sea-green hair, shell top and teal tail; reads right at native size",
+    "at": "2026-11-30T10:01:08.338Z"
+  },
+  "kraken-a#0": {
+    "verdict": "REJECTED",
+    "notes": "Still square to the viewer, and the purple went dull and dark",
+    "at": "2026-11-30T10:01:08.465Z"
+  },
+  "man-at-arms-a-clean#0": {
+    "verdict": "ACCEPTED",
+    "notes": "Ground plate gone, soldier unchanged: three-quarter right, sword forward, crimson plume and surcoat",
+    "at": "2026-11-30T10:06:56.780Z"
+  },
+  "man-at-arms-a-clean#1": {
+    "verdict": "REJECTED",
+    "notes": "Same as #0; #0 kept",
+    "at": "2026-11-30T10:06:56.890Z"
+  },
+  "skeleton-a-clean#0": {
+    "verdict": "ACCEPTED",
+    "notes": "Ground block gone, skeleton unchanged: turned right with sword and skull shield",
+    "at": "2026-11-30T10:06:57.007Z"
+  },
+  "skeleton-a-clean#1": {
+    "verdict": "REJECTED",
+    "notes": "Same as #0; #0 kept",
+    "at": "2026-11-30T10:06:57.116Z"
+  },
+  "orc-brute-a-clean#0": {
+    "verdict": "ACCEPTED",
+    "notes": "Pedestal gone, orc unchanged: turned right behind the round shield with the cleaver",
+    "at": "2026-11-30T10:06:57.229Z"
+  },
+  "orc-brute-a-clean#1": {
+    "verdict": "REJECTED",
+    "notes": "Same as #0; #0 kept",
+    "at": "2026-11-30T10:06:57.342Z"
+  },
+  "tin-titan-a-clean#0": {
+    "verdict": "ACCEPTED",
+    "notes": "Dirt patch gone, robot unchanged: stomping right with the axe, green eyes, steam chimneys",
+    "at": "2026-11-30T10:06:57.454Z"
+  },
+  "tin-titan-a-clean#1": {
+    "verdict": "REJECTED",
+    "notes": "Same as #0; #0 kept",
+    "at": "2026-11-30T10:06:57.558Z"
+  },
+  "ghoul-b#0": {
+    "verdict": "ACCEPTED",
+    "notes": "Hunched and creeping right, claws reaching right, near-black hood with violet trim; reads right at native size",
+    "at": "2026-11-30T10:06:57.661Z"
+  },
+  "banshee-b#0": {
+    "verdict": "ACCEPTED",
+    "notes": "Flies right with both arms forward and the shroud streaming behind; cream shroud and violet eyes kept",
+    "at": "2026-11-30T10:06:57.762Z"
+  },
+  "gravecaller-b#0": {
+    "verdict": "ACCEPTED",
+    "notes": "Body turned right, the skull staff rising to the right and the violet flame held out right; the face stays near frontal but the figure reads right",
+    "at": "2026-11-30T10:06:57.865Z"
+  },
+  "ogre-b#0": {
+    "verdict": "REJECTED",
+    "notes": "Still square to the viewer with white glare on the shoulders",
+    "at": "2026-11-30T10:06:57.964Z"
+  },
+  "gremlin-b#0": {
+    "verdict": "REJECTED",
+    "notes": "Two eyes again (the Gremlin is one-eyed) and a grass block under it",
+    "at": "2026-11-30T10:12:47.127Z"
+  },
+  "rime-walrus-b#0": {
+    "verdict": "ACCEPTED",
+    "notes": "Head and tusks to the right, body trailing left; fur hood and icy whiskers kept",
+    "at": "2026-11-30T10:12:47.223Z"
+  },
+  "gingerbread-man-b#0": {
+    "verdict": "ACCEPTED",
+    "notes": "Marching right with the candy-cane spear forward; the cookie's icing, buttons and palette",
+    "at": "2026-11-30T10:12:47.337Z"
+  },
+  "gummy-bear-b#0": {
+    "verdict": "ACCEPTED",
+    "notes": "Snout and eye turned right, glossy strawberry jelly body, holds nothing",
+    "at": "2026-11-30T10:12:47.436Z"
+  },
+  "lamplighter-b#0": {
+    "verdict": "ACCEPTED",
+    "notes": "Walking right, the lit pole held out in front, navy coat and cap, white moustache",
+    "at": "2026-11-30T10:12:47.534Z"
+  },
+  "groundskeeper-b#0": {
+    "verdict": "REJECTED",
+    "notes": "Shears point left and the face is frontal: the facing does not read",
+    "at": "2026-11-30T10:12:47.630Z"
+  },
+  "gumshoe-b#0": {
+    "verdict": "ACCEPTED",
+    "notes": "Three-quarter right, magnifier held out to the right, fedora and trench coat",
+    "at": "2026-11-30T10:12:47.714Z"
+  },
+  "sexton-b#0": {
+    "verdict": "ACCEPTED",
+    "notes": "Walking right, lantern held out in front, spade on the shoulder; a living old man",
+    "at": "2026-11-30T10:12:47.810Z"
+  },
+  "prize-pumpkin-b#0": {
+    "verdict": "REJECTED",
+    "notes": "Still square to the viewer, with a white rim on its sides",
+    "at": "2026-11-30T10:12:47.941Z"
+  },
+  "jellyfish-b#0": {
+    "verdict": "REJECTED",
+    "notes": "Faces right, but stray bubble pixels on its left and the face sits so low on the small bell that the Swimmer waterline hides it (seen in the naval battle); replaced by jellyfish-c",
+    "at": "2026-11-30T10:22:13.603Z"
+  },
+  "kraken-b#0": {
+    "verdict": "ACCEPTED",
+    "notes": "Brighter purple than kraken-a, smug eyes and smirk turned right, arms curling unevenly; reads right, if lightly",
+    "at": "2026-11-30T10:12:48.200Z"
+  },
+  "ogre-c#0": {
+    "verdict": "ACCEPTED",
+    "notes": "Side view walking right, the spiked club swung forward, pale green skin, tin pot helmet and hazard-striped belly plate; a little more profile than the roster but clearly the Ogre",
+    "at": "2026-11-30T10:18:04.869Z"
+  },
+  "ogre-d#0": {
+    "verdict": "REJECTED",
+    "notes": "Turned right, but a brown-bearded tan ogre: off the Ogre's pale green",
+    "at": "2026-11-30T10:18:04.917Z"
+  },
+  "gremlin-c#0": {
+    "verdict": "REJECTED",
+    "notes": "One eye and turned right, but standing on a wooden plank",
+    "at": "2026-11-30T10:18:04.965Z"
+  },
+  "gremlin-d#0": {
+    "verdict": "ACCEPTED",
+    "notes": "The one-eyed teal imp hopping right, horns, crest, cream belly and curly tail behind",
+    "at": "2026-11-30T10:18:05.013Z"
+  },
+  "groundskeeper-c#0": {
+    "verdict": "REJECTED",
+    "notes": "Stands on a grass block",
+    "at": "2026-11-30T10:18:05.063Z"
+  },
+  "groundskeeper-d#0": {
+    "verdict": "ACCEPTED",
+    "notes": "Walking right with its one eye on the right side, straw hat, flowers and blades in hand; reads right",
+    "at": "2026-11-30T10:18:05.121Z"
+  },
+  "prize-pumpkin-c#0": {
+    "verdict": "ACCEPTED",
+    "notes": "Face on its right side looking right, rosette and stem kept; a pale rim on the lit left edge, tolerable",
+    "at": "2026-11-30T10:18:05.173Z"
+  },
+  "prize-pumpkin-d#0": {
+    "verdict": "REJECTED",
+    "notes": "A scowling jack-o'-lantern: off the cheerful Prize Pumpkin",
+    "at": "2026-11-30T10:18:05.223Z"
+  },
+  "jellyfish-c#0": {
+    "verdict": "ACCEPTED",
+    "notes": "Big pink bell tilted right with the face high on it, tentacles streaming left; the waterline cuts only tentacles",
+    "at": "2026-11-30T10:22:06.861Z"
+  },
+  "jellyfish-d#0": {
+    "verdict": "REJECTED",
+    "notes": "Face square to the viewer; tentacles alone show the way",
+    "at": "2026-11-30T10:22:06.909Z"
+  }
+}

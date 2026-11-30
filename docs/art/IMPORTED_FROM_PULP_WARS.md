@@ -18,7 +18,7 @@ on light and dark).
 
 | Category | Files |
 | --- | --- |
-| Units | 36 (13 added by bead bzc.14) |
+| Units | 17 (13 added by bead bzc.14; 19 replaced by studio art turned to face right, bead bzc.207) |
 | Portraits | 36 (13 added by bead bzc.14) |
 | Towns | 0 (7 replaced by studio art, bead bzc.97) |
 | Textured grounds | 0 (5 replaced by baked grounds, bead bzc.138) |
@@ -29,7 +29,7 @@ on light and dark).
 | Forest pieces | 100 |
 | Forest seam clumps | 18 |
 | Map objects | 18 |
-| **Total** | **242** |
+| **Total** | **223** |
 
 ## How these files relate to the studio pipeline
 
@@ -117,25 +117,16 @@ Source paths are relative to the Pulp Wars repository root.
 
 | Source | Destination | Size | sha256 |
 | --- | --- | --- | --- |
-| `public/assets/chibi/units/chibi-direction-dinosaur-caveman.png` | `public/assets/units/dinosaur-caveman.png` | 56x80 | `dab39f0c908e476919c6beff0708540370779dc726382af3adb4a38d29019456` |
 | `public/assets/chibi/units/chibi-direction-dinosaur-spitter.png` | `public/assets/units/dinosaur-spitter.png` | 56x80 | `6367062a9d798b6efe3ca52eeebd1f7d1af02e9c872c198fce104fa90db1c7f9` |
 | `public/assets/chibi/units/chibi-direction-dinosaur-raptor.png` | `public/assets/units/dinosaur-raptor.png` | 72x88 | `b9f70256e532f6fd97e44448056f012010acd7816f99cea4f7b426c8ffb77cf9` |
-| `public/assets/chibi/units/chibi-direction-dinosaur-shaman.png` | `public/assets/units/dinosaur-shaman.png` | 56x80 | `4a8f1c8717e7ac4d76366e69601ed85ed98a6817f5b90d51189e666ee8884e18` |
 | `public/assets/chibi/units/chibi-direction-dinosaur-triceratops.png` | `public/assets/units/dinosaur-triceratops.png` | 72x88 | `50190af30d1c69734abbcf8d078d004c9de84e43fa868cae513ab2c05bc3c540` |
 | `public/assets/chibi/units/chibi-direction-dinosaur-t-rex.png` | `public/assets/units/dinosaur-t-rex.png` | 72x88 | `dcc37823c0f4879493c10fd7a5c9cbad20744f40fda397a31bef791c39425b38` |
 | `public/assets/chibi/units/chibi-direction-dinosaur-stegosaurus.png` | `public/assets/units/dinosaur-stegosaurus.png` | 72x88 | `67c6eacfdbdcf70bb9897393b331880952c57036adcc201383f44ced0222d2fc` |
 | `public/assets/chibi/units/chibi-direction-dinosaur-ankylosaurus.png` | `public/assets/units/dinosaur-ankylosaurus.png` | 56x80 | `52ee51015a364e0e9ddf23748b334833346b4eccee32eb97acfb07ea7cb7f5ce` |
 | `public/assets/chibi/units/chibi-direction-dinosaur-brontosaurus.png` | `public/assets/units/dinosaur-brontosaurus.png` | 88x104 | `c2f9fa013c903a4e9360c35ca80e59b4d74c2d627ca021621ff732ad6db01f37` |
-| `public/assets/chibi/units/chibi-direction-goblin-goblin.png` | `public/assets/units/goblin-goblin.png` | 56x80 | `1586227bc2cef1771e1155bff58c15b1f47e33b0b16f0cae39f8c006286b6209` |
 | `public/assets/chibi/units/chibi-direction-goblin-wolf-rider.png` | `public/assets/units/goblin-wolf-rider.png` | 72x88 | `5b2b9a4c286b4c027d164bb4c73bc0c2924a4fcd160be8b4e353889f2cf6fd90` |
-| `public/assets/chibi/units/chibi-direction-goblin-bomb-chucker.png` | `public/assets/units/goblin-bomb-chucker.png` | 56x80 | `370a259c23b1eb8480c0eb189a5c00517a0299b56f3af80e63592c85c106bf63` |
-| `public/assets/chibi/units/chibi-direction-goblin-orc-brute.png` | `public/assets/units/goblin-orc-brute.png` | 56x80 | `f83f9799352e061030a5dea551256f031d829585e7e1b5bf2ae2b6812e40420e` |
-| `public/assets/chibi/units/chibi-direction-goblin-troll.png` | `public/assets/units/goblin-troll.png` | 88x104 | `be016ab2d5b5ce203309af8c7eb2d65e3d278102e149950f16e9e969ca65f5c9` |
-| `public/assets/chibi/units/chibi-direction-goblin-ogre.png` | `public/assets/units/goblin-ogre.png` | 72x88 | `680b0956652021d68b41f67c86afe3e473aa54af07a38eed638c32a7a6fe9263` |
 | `public/assets/chibi/units/chibi-direction-goblin-orc-warboss.png` | `public/assets/units/goblin-orc-warboss.png` | 56x80 | `6e2c2611e9199f79bbd0d3e67a44910b34560c363ac02f90975a7f23267beefd` |
-| `public/assets/chibi/units/chibi-direction-undead-skeleton.png` | `public/assets/units/undead-skeleton.png` | 56x80 | `bd0352cddde0a7a81b8462d388de2e5d6daabe6f046b5209d512d3f79e8ae9d7` |
 | `public/assets/chibi/units/chibi-direction-undead-zombie.png` | `public/assets/units/undead-zombie.png` | 56x80 | `5c73ef4e66a4ea423a528ab49757f5dca38fbf80fed7ef481c4c5a8734bb6b34` |
-| `public/assets/chibi/units/chibi-direction-undead-vampire.png` | `public/assets/units/undead-vampire.png` | 72x88 | `6edd4d41c4fdc3e3330b49d6033507c775337c010726dcf2f1054e399599804a` |
 | `public/assets/chibi/units/chibi-direction-martian-grunt.png` | `public/assets/units/martian-grunt.png` | 56x80 | `016dd1020030d197e1a5c115d8790b23106bc70f8ddc7fda064ca98affe790d9` |
 | `public/assets/chibi/units/chibi-direction-martian-tripod.png` | `public/assets/units/martian-tripod.png` | 72x88 | `ae5b1f992585421b4260e228082a49852da80ac45668b16cd2d6b4a13c56f71a` |
 | `public/assets/chibi/units/chibi-curiosity-bigfoot.png` | `public/assets/units/bigfoot.png` | 88x96 | `2c93f1ca9910c4a0a701a4bca5d7afd72f39016ba04e741745d3ec9c2890a57e` |
@@ -387,17 +378,7 @@ Copied byte for byte from Pulp Wars commit `4b03324415d335bcff1b44a5dcec2c56ac72
 | --- | --- | --- | --- |
 | `public/assets/chibi/units/chibi-direction-knight.png` | `public/assets/units/knight.png` | 72x88 | `7f0bd7b7cd1933208ca21820428887cc1720e411b701bd42d11fffa9b184d427` |
 | `public/assets/chibi/units/chibi-direction-marksman.png` | `public/assets/units/marksman.png` | 56x80 | `f566d977ae81169f1383f51603520b92c12ecaaa69fccf89d0135bbef0966bf7` |
-| `public/assets/chibi/units/chibi-direction-swordsman.png` | `public/assets/units/swordsman.png` | 56x80 | `9c9e7457e914ef949e5b7bbeb152e71bb2e7638273745aa46731067ff2cbfd7a` |
-| `public/assets/chibi/units/chibi-direction-undead-ghoul.png` | `public/assets/units/undead-ghoul.png` | 72x88 | `0a901d0eb96244e01ec0eac9a4c67ca05a574fb3625fa45854978ecec0032e1c` |
-| `public/assets/chibi/units/chibi-direction-undead-banshee.png` | `public/assets/units/undead-banshee.png` | 56x80 | `1132af5bba3af9c1e9e582df698f6b9906c9ebb17b478b8be5d9a55fc90c7925` |
-| `public/assets/chibi/units/chibi-direction-undead-necromancer.png` | `public/assets/units/undead-necromancer.png` | 56x80 | `be79b464d652f44c9cfc8bca3eec3ccf65130e4d4def727c75bdd708724212a3` |
-| `public/assets/chibi/units/chibi-direction-cult-imp.png` | `public/assets/units/cult-imp.png` | 56x80 | `e9a1014bfbfd26287c4e46c7bfd7b6ca7cdc4ad17f70865043642530b3e18ae0` |
 | `public/assets/chibi/units/chibi-direction-cult-tentacle.png` | `public/assets/units/cult-tentacle.png` | 56x80 | `a758e82cda310d2eacd9f1c7403be659694d70503267939007528fd6a4972513` |
-| `public/assets/chibi/units/chibi-direction-cult-frog-unit.png` | `public/assets/units/cult-frog-unit.png` | 56x80 | `f0f922653c4b4176104a43578857c8eecdb3b1002ab711997c82f3295da7572e` |
-| `public/assets/chibi/units/chibi-direction-dwarf-clockwork-gunner.png` | `public/assets/units/dwarf-clockwork-gunner.png` | 56x80 | `d7f3db777e5ce063fa8ebe8e79048c16529bf66e4d8670a3479de856372a38e2` |
-| `public/assets/chibi/units/chibi-direction-dwarf-engineer.png` | `public/assets/units/dwarf-engineer.png` | 56x80 | `67bb9260cd497d243e434463bebc6d528349083d32b3d5404f7da1a707954992` |
-| `public/assets/chibi/units/chibi-direction-dwarf-brass-titan.png` | `public/assets/units/dwarf-brass-titan.png` | 88x104 | `bb75bfed5556a0071d8100919d5fb062c63aaa481eef7134f0d6fd2597cd4577` |
-| `public/assets/chibi/units/chibi-direction-ice-folk-walrus.png` | `public/assets/units/ice-folk-walrus.png` | 56x80 | `4a9aa4fa5c5bcd3510071256c4c0c122f001e22961d1c9e2c8e3de0c8cc83a1e` |
 | `public/assets/chibi/portraits/chibi-direction-portrait-knight.png` | `public/assets/portraits/knight.png` | 48x48 | `7dc1d9c85a7d6b7b2a4609d91e2abeebeb3fac27b9a1afae776527b020ad9c44` |
 | `public/assets/chibi/portraits/chibi-direction-portrait-marksman.png` | `public/assets/portraits/marksman.png` | 48x48 | `267cef159fa5570780670e12d1efef47f820e5b7e838898571f24f24966c70c3` |
 | `public/assets/chibi/portraits/chibi-direction-portrait-swordsman.png` | `public/assets/portraits/swordsman.png` | 48x48 | `9acaaf7cd47d410afb129663eba4c5a7917e8bb72bc8443c8cf77cc543cb8f02` |

@@ -201,7 +201,7 @@ export const UNIT_ASSETS: readonly UnitAsset[] = [
     56,
     80,
     { x: 28, y: 40 },
-    { contactY: 71, footLeft: 11, footRight: 43, baseLeft: 11, baseRight: 43 },
+    { contactY: 73, footLeft: 6, footRight: 43, baseLeft: 6, baseRight: 47 },
   ),
   unit(
     "dinosaur-spitter",
@@ -228,7 +228,7 @@ export const UNIT_ASSETS: readonly UnitAsset[] = [
     56,
     80,
     { x: 28, y: 40 },
-    { contactY: 77, footLeft: 10, footRight: 42, baseLeft: 9, baseRight: 42 },
+    { contactY: 76, footLeft: 13, footRight: 44, baseLeft: 2, baseRight: 51 },
   ),
   unit(
     "dinosaur-triceratops",
@@ -283,7 +283,7 @@ export const UNIT_ASSETS: readonly UnitAsset[] = [
     56,
     80,
     { x: 28, y: 40 },
-    { contactY: 73, footLeft: 9, footRight: 40, baseLeft: 5, baseRight: 53 },
+    { contactY: 73, footLeft: 6, footRight: 38, baseLeft: 0, baseRight: 52 },
   ),
   unit(
     "goblin-wolf-rider",
@@ -301,7 +301,7 @@ export const UNIT_ASSETS: readonly UnitAsset[] = [
     56,
     80,
     { x: 28, y: 40 },
-    { contactY: 77, footLeft: 11, footRight: 43, baseLeft: 5, baseRight: 43 },
+    { contactY: 76, footLeft: 19, footRight: 49, baseLeft: 12, baseRight: 49 },
   ),
   unit(
     "goblin-orc-brute",
@@ -310,7 +310,7 @@ export const UNIT_ASSETS: readonly UnitAsset[] = [
     56,
     80,
     { x: 28, y: 40 },
-    { contactY: 76, footLeft: 11, footRight: 40, baseLeft: 2, baseRight: 45 },
+    { contactY: 67, footLeft: 12, footRight: 39, baseLeft: 2, baseRight: 51 },
   ),
   unit(
     "goblin-troll",
@@ -319,7 +319,7 @@ export const UNIT_ASSETS: readonly UnitAsset[] = [
     88,
     104,
     { x: 44, y: 64 },
-    { contactY: 98, footLeft: 22, footRight: 69, baseLeft: 9, baseRight: 74 },
+    { contactY: 101, footLeft: 23, footRight: 39, baseLeft: 23, baseRight: 69 },
   ),
   unit(
     "goblin-ogre",
@@ -328,7 +328,7 @@ export const UNIT_ASSETS: readonly UnitAsset[] = [
     72,
     88,
     { x: 36, y: 48 },
-    { contactY: 86, footLeft: 16, footRight: 61, baseLeft: 5, baseRight: 61 },
+    { contactY: 79, footLeft: 17, footRight: 56, baseLeft: 15, baseRight: 60 },
   ),
   unit(
     "goblin-orc-warboss",
@@ -346,7 +346,7 @@ export const UNIT_ASSETS: readonly UnitAsset[] = [
     56,
     80,
     { x: 28, y: 40 },
-    { contactY: 79, footLeft: 11, footRight: 41, baseLeft: 11, baseRight: 44 },
+    { contactY: 66, footLeft: 14, footRight: 42, baseLeft: 9, baseRight: 54 },
   ),
   unit(
     "undead-zombie",
@@ -363,8 +363,8 @@ export const UNIT_ASSETS: readonly UnitAsset[] = [
     "large",
     72,
     88,
-    { x: 33, y: 48 },
-    { contactY: 83, footLeft: 22, footRight: 59, baseLeft: 7, baseRight: 59 },
+    { x: 36, y: 48 },
+    { contactY: 84, footLeft: 18, footRight: 52, baseLeft: 2, baseRight: 52 },
   ),
   unit(
     "martian-grunt",

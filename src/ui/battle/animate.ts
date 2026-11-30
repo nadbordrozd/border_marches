@@ -51,7 +51,11 @@ import {
   groundMarks,
   pipOf,
 } from "../../render/battle/grammar-view.ts";
-import { ensureUnit, syncScene } from "../../render/battle/scene.ts";
+import {
+  ensureUnit,
+  faceToward,
+  syncScene,
+} from "../../render/battle/scene.ts";
 import type { Scene, UnitView } from "../../render/battle/scene.ts";
 import {
   blink,
@@ -287,6 +291,8 @@ export class Animator {
     const u = this.unit(id);
     const t = this.unit(targetId);
     if (!u || !t) return;
+    // A stack turns to the one it strikes (a counter too).
+    faceToward(u, t.x);
     if (!this.moving(beat)) {
       await this.hold(beat.base);
       return;
@@ -378,6 +384,10 @@ export class Animator {
       const u = this.unit(id);
       const centreHex = look.around === "self" ? from : target;
       const c = hexToStage(centreHex);
+      // The attacker turns to its target first, so a breath leaves the
+      // mouth on the side it faces.
+      if (u) faceToward(u, hexToStage(target).x);
+      const mouth = u?.facing === "left" ? -12 : 12;
       this.pendingArea = {
         targetId,
         style: look.style,
@@ -386,7 +396,7 @@ export class Animator {
           const p = hexToStage(h);
           return { x: p.x, y: p.y + 6 };
         }),
-        from: u ? { x: u.x, y: u.y - 30 } : { x: c.x, y: c.y },
+        from: u ? { x: u.x + mouth, y: u.y - 30 } : { x: c.x, y: c.y },
       };
       return;
     }
@@ -520,6 +530,7 @@ export class Animator {
                 return { x: p.x, y: p.y - 6 };
               })();
         if (!to) return;
+        faceToward(u, to.x);
         this.lastShot = shotKind(u.creatureId);
         if (deco)
           this.planArea(
@@ -530,8 +541,9 @@ export class Animator {
             "shot",
           );
         if (this.moving(beat)) {
-          // Out of the side that faces the target, with a small kick back.
-          const dir = Math.sign(to.x - u.x) || (u.side === "attacker" ? 1 : -1);
+          // Out of the side the shooter faces (it has turned to the target),
+          // with a small kick back.
+          const dir = u.facing === "right" ? 1 : -1;
           const lob = shotLook(this.lastShot).arc > 60;
           const muzzle = { x: u.x + dir * 12, y: u.y - (lob ? 44 : 34) };
           launchShot(this.scene.fx, c, this.lastShot, muzzle, to, beat.base);
@@ -579,7 +591,8 @@ export class Animator {
             shotSplash(this.scene.fx, c, this.lastShot, at);
           else {
             impact(this.scene.fx, c, { x: at.x, y: at.y - 4 }, heavy);
-            const dir = src ? Math.sign(t.x - src.x) || 1 : 1;
+            // The blow swings the way the striker faces (it turned to t).
+            const dir = src?.facing === "left" ? -1 : 1;
             meleeBlow(
               this.scene.fx,
               c,
@@ -595,7 +608,8 @@ export class Animator {
         // A recoil away from the blow.
         const x0 = t.x;
         const y0 = t.y;
-        const away = src && this.moving(beat) ? Math.sign(t.x - src.x) || 1 : 0;
+        const away =
+          src && this.moving(beat) ? (src.facing === "left" ? -1 : 1) : 0;
         await this.tween(beat.base, (k) => {
           t.flash = 1 - k;
           if (away !== 0)
@@ -834,6 +848,9 @@ export class Animator {
     const end = feetPoint(e.to);
     const c = this.clock;
     const deco = this.deco(beat);
+    // A stack turns the way it goes; a push or pull does not turn it.
+    const forced = e.mode === "push" || e.mode === "pull";
+    if (!forced) faceToward(u, end.x);
     if (!this.moving(beat)) {
       u.x = end.x;
       u.y = end.y;
@@ -846,6 +863,7 @@ export class Animator {
       for (const [i, h] of e.path.entries()) {
         const from = { x: u.x, y: u.y };
         const to = feetPoint(h);
+        faceToward(u, to.x);
         await this.tween(hop, (k) => {
           u.x = Math.round(from.x + (to.x - from.x) * k);
           u.y = Math.round(
@@ -1283,6 +1301,11 @@ export class Animator {
       return;
     }
     const { points, feet, area, hexes } = this.actTargets(beat);
+    // A casting stack turns to its spell's first target.
+    const aim = points.find(
+      (p) => casterUnit && Math.abs(p.x - casterUnit.x) > 1,
+    );
+    if (casterUnit && aim) faceToward(casterUnit, aim.x);
     const s = look.school;
     const el = look.element;
     castFlourish(
