@@ -29,7 +29,12 @@ const STOKE = { birthright: "stoke" };
 const native = { native: true };
 const MODES = ["full", "fast"] as const;
 /** Weights that read the threat map alone (no pressing, no fading). */
-const PLAIN = { behindPresses: 0, guardsPress: 0, aheadRounds: 0 };
+const PLAIN = {
+  behindPresses: 0,
+  guardsPress: 0,
+  outshotGuardsAdvance: 0,
+  aheadRounds: 0,
+};
 const E = 0;
 const W = 3;
 

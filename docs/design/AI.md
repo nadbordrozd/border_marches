@@ -1640,3 +1640,94 @@ the Deepforge and the Lost World play only when named: the runner's new
 players' factions in start order on a generated map. The battle sims
 (`tests/sim/armies.ts`, `tests/sim/battles.ts`) list the Lost World as the
 sixth faction. No match or sim was run in this bead.
+
+## Guard competence (bead bzc.222)
+
+A player reported map guards that "stood at a distance from my troops and
+didn't attack" while an archer picked them off. Reproduced on hand-built
+battles: every melee creature of every faction and every stray as a guard
+worth 0.8 of a faction army, the player playing like a cautious human (its
+shooters shoot, its melee stacks strike what stands next to them and
+otherwise Defend). The faster guards walked to just outside the player's
+melee reach and Defended there, round after round, while the shooters
+shot them; the fear fading over six rounds sent them in only at rounds
+5-7. It was not one creature: 145 of 330 such battles (55 creatures x 6
+factions' early armies) had a guard stack passive under fire for two turns
+in a row or more.
+
+Two causes, both in the evaluation (`ai.ts`):
+
+1. **A shot cost the same wherever the stack waited.** The threat map
+   counts the enemy's next-turn shot at whatever it hits; it does not
+   depend on where our melee stacks stand, so waiting out of reach looked
+   free and the fear of the melee reach decided. Now a side the enemy
+   out-shoots (live shooters' fight value) counts, for each enemy shooter
+   that can shoot, its best shot at our stacks x the turns until our
+   nearest walking non-shooter can stand next to it (and silence it), at
+   most its shots and 4, at weight `underFire` (0.5) (`underFireCost`).
+   The shot is counted as on an undefended target, so a Defend now does
+   not make the shots to come cheaper. Walking a turn nearer, or striking
+   the shooter, is worth the shots it saves. Any side, not only guards: an
+   AI army's melee stacks against archers stood off the same way.
+2. **A guard feared the player's reach although the player need never
+   come.** A neutral guard the enemy out-shoots now fears no reach
+   (`outshotGuardsAdvance`), as sea guards already did (bead bzc.156).
+
+Ruled out: Running Start's stand-off and Waiting to strike (only natives
+of the Lost World; neither in a guard), Holding for Steam (only a side
+that out-shoots the enemy 1.2 times), the round limit (a
+guard presses on it either way), and creature type (fast and slow, small
+and large, flyers and Swimmers all did it). Those tactics are unchanged:
+Holding for Steam and the out-shot side never meet (one needs the side to
+out-shoot the enemy, the other to be out-shot), and a Lost World stand-off
+now costs the shots it takes when the enemy out-shoots it.
+
+Left as it was: a stack whose friend will silence the shooter next turn
+may still hold a turn (the term counts the nearest stack only); next to a
+silenced shooter a stack whose blow would trade badly Defends rather than
+strike (the one-ply search does not see that a second stack's blow then
+goes unanswered); and next to an Ironclad (Turret) nothing is gained by
+standing there, so a stack Defends rather than trade.
+
+Measured (hand-built repro, `.orchestration/repro2.ts`, fast mode, one
+seed per faction army, guard at 0.8 of the army): battles with a guard
+stack passive under fire two turns in a row 145/330 → 9/330; guard stack
+turns passive under fire 872/10,691 → 63/10,209. At guard 0.5: 156 → 6;
+at 1.2: 123 → 7; full mode at 0.8: 134 → 12.
+
+Tests: `tests/core/battle/ai-guard-competence.test.ts` (eleven guard
+creatures of every faction and the strays, as a guard and as an AI army,
+in both modes; each term on its own; the old weights shown to stand off).
+
+Guards mode, a hero against map guards (`npm run sim:battles -- --mode
+guards`, policy v2 on both sides, 20 seeds x 6 factions per cell; the
+hero's own AI out-shoots the guard too, so it closes in sooner as well):
+
+| Stage | Guard / army FV | Hero wins before → after | Rounds before → after | Hero FV lost before → after |
+| ----- | --------------- | ------------------------ | --------------------- | --------------------------- |
+| Early | 0.4             | 100% → 100%              | 5.3 → 3.4             | 3% → 3%                     |
+| Early | 0.6             | 100% → 100%              | 6.0 → 4.1             | 8% → 7%                     |
+| Early | 0.8             | 100% → 100%              | 6.6 → 5.0             | 13% → 13%                   |
+| Early | 1.0             | 98% → 99%                | 7.9 → 6.0             | 20% → 20%                   |
+| Mid   | 0.4             | 100% → 100%              | 4.4 → 3.3             | 1% → 2%                     |
+| Mid   | 0.6             | 100% → 100%              | 5.3 → 3.6             | 2% → 3%                     |
+| Mid   | 0.8             | 100% → 100%              | 6.2 → 4.8             | 6% → 8%                     |
+| Mid   | 1.0             | 100% → 98%               | 7.3 → 6.6             | 14% → 15%                   |
+| Late  | 0.4             | 100% → 100%              | 4.2 → 3.1             | 1% → 1%                     |
+| Late  | 0.6             | 100% → 100%              | 4.9 → 3.6             | 2% → 2%                     |
+| Late  | 0.8             | 100% → 100%              | 5.2 → 3.8             | 4% → 6%                     |
+| Late  | 1.0             | 100% → 100%              | 5.6 → 4.4             | 9% → 11%                    |
+
+Guard battles end 1-2 rounds sooner and cost the hero up to 2 points more
+of its army; the hero still wins them as before.
+
+Faction balance (`npm run sim:battles -- --mode report --seeds 10
+--matrix`, every stage x hero mode, cross-faction win rate pooled over the
+nine rows, about 900 battles a faction, so a difference of about 5 points
+is two standard errors): Realm 39.8% → 40.6%, Restless 52.9% → 50.9%,
+Horde 50.8% → 52.2%, Candy Kingdom 54.0% → 53.7%, Deepforge 50.7% → 47.3%,
+Lost World 51.9% → 55.3%; attacker 47.6% → 47.3%. No faction moved beyond
+the noise; the largest moves (Deepforge -3.4, Lost World +3.4) are about
+1.4 standard errors. The Realm's low rate at 10 seeds is there before and
+after (BALANCE.md round 6 measured it with more seeds). Raw outputs:
+`.orchestration/sim/{guards,report}-{before,after}.txt` (git-ignored).

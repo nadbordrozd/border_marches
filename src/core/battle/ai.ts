@@ -66,6 +66,13 @@
  *   (`aiShotMakes`) or the target's turn (Fern Dash) makes their attack
  *   better (`waitsToStrike`); the fast mode ranks attack hexes by the run
  *   and by an unblocked push (Gore, `aiAttackPush`).
+ * - **Under fire** (bead bzc.222; docs/design/AI.md "Guard competence"): a
+ *   side the enemy out-shoots counts each enemy shooter's shot x the turns
+ *   until one of its walking stacks can stand next to that shooter
+ *   (`underFire`), so waiting out of reach is no longer free; a neutral
+ *   guard the enemy out-shoots fears no reach (`outshotGuardsAdvance`, as
+ *   sea guards). Before, guards stopped at the edge of the player's melee
+ *   reach and Defended there while the player's archers shot them.
  * - **Tuning.** The weights ({@link DEFAULT_AI_WEIGHTS}) were set with the
  *   batch runner, tests/sim/battles.ts (`npm run sim:battles`).
  * - **Pruning.** Moves are first scored on a board with the stack simply
@@ -216,6 +223,13 @@ export interface AiWeights {
    */
   readonly seaGuardsAdvance: number;
   /**
+   * 1: a neutral guard the enemy out-shoots fears no reach (bead bzc.222):
+   * the enemy can shoot it from afar for as long as it waits, so keeping out
+   * of the enemy's melee reach only costs it shots; 0: it fears as any
+   * guard.
+   */
+  readonly outshotGuardsAdvance: number;
+  /**
    * The side ahead on the round-limit verdict presses too in the last
    * this many rounds when its fight value left is at least `aheadLead`
    * times the other's (0: never).
@@ -295,6 +309,15 @@ export interface AiWeights {
    * the Realm lost clearly more of its army to guards (duel tool).
    */
   readonly wall: number;
+  /**
+   * Under fire (bead bzc.222): for a side the enemy out-shoots, each enemy
+   * shooter's best shot x the turns until one of the side's walking stacks
+   * can stand next to it (and silence it) counts against the board at this
+   * weight. Waiting out of reach then costs the shots it takes, so a melee
+   * stack being shot closes in instead of Defending at the edge of the
+   * enemy's reach (0: never).
+   */
+  readonly underFire: number;
 }
 
 export const DEFAULT_AI_WEIGHTS: AiWeights = {
@@ -307,6 +330,7 @@ export const DEFAULT_AI_WEIGHTS: AiWeights = {
   behindPresses: 1,
   guardsPress: 1,
   seaGuardsAdvance: 1,
+  outshotGuardsAdvance: 1,
   aheadRounds: 3,
   aheadLead: 1.5,
   standoffRounds: 2,
@@ -328,7 +352,14 @@ export const DEFAULT_AI_WEIGHTS: AiWeights = {
   ripening: 0.6,
   waitFor: 0.1,
   wall: 0.02,
+  underFire: 0.5,
 };
+
+/**
+ * Turns of shots {@link underFireCost} counts at most for one shooter: its
+ * shots run out, and beyond that the board will have changed anyway.
+ */
+const UNDER_FIRE_TURNS = 4;
 
 /** The standing Defense bonus that counts in full for `AiWeights.wall`. */
 const FULL_WALL = 6;
@@ -797,11 +828,21 @@ class Context {
    */
   readonly seaGuard: boolean;
   /**
+   * A neutral guard the enemy out-shoots (`outshotGuardsAdvance`): it
+   * advances fearing no reach, as a sea guard does.
+   */
+  readonly outshotGuard: boolean;
+  /**
    * The stack whose decision this is (the active stack of the board the
    * context was made for): terms that count the stacks still to act this
    * round count it only while it is active ({@link stillToAct}).
    */
   readonly selfId: string | null;
+  /**
+   * The enemy's live shooters out-shoot this side's (fight value): waiting
+   * out of reach costs it shots ({@link underFireCost}).
+   */
+  readonly outshot: boolean;
   /** Attacker id -> target id + "s"/"m" -> damage per creature. */
   private readonly rates = new Map<string, Map<string, number>>();
   private readonly memo: AiMemo | null;
@@ -852,6 +893,11 @@ class Context {
       aheadPresses(state, me, w) ||
       meleeStandoff(state, w);
     this.enemyWeight = enemyMaterialWeight(state, me, w);
+    const outshot =
+      shootingValue(state, enemySide(me)) > shootingValue(state, me);
+    this.outshot = w.underFire > 0 && outshot;
+    this.outshotGuard =
+      w.outshotGuardsAdvance > 0 && outshot && isNeutralGuard(state, me);
   }
 
   /**
@@ -1594,14 +1640,16 @@ function threatWeights(
   // Sea guards advance (NAVAL.md 3.6 and 12, bead bzc.156): neutral
   // Swimmers on a field with sea fear no reach at all. A ship's walkers
   // cannot come out to them, so a guard that kept out of their reach
-  // would wait in the water for the round limit.
+  // would wait in the water for the round limit. So does a guard the
+  // enemy out-shoots (bead bzc.222): the enemy need never come to it.
   const fade =
     att && ctx.w.fearRounds > 0
       ? Math.max(0, 1 - (state.round - 1) / ctx.w.fearRounds)
       : 1;
-  const fear = ctx.seaGuard
-    ? 0
-    : ctx.w.enemyThreat * (att ? 1 - ctx.w.aggression : 1) * fade;
+  const fear =
+    ctx.seaGuard || ctx.outshotGuard
+      ? 0
+      : ctx.w.enemyThreat * (att ? 1 - ctx.w.aggression : 1) * fade;
   const own =
     ctx.w.ownThreat * (att ? 1 + ctx.w.aggression : 1) +
     (att ? ctx.w.urgency * Math.max(0, state.round - 1) : 0);
@@ -1622,7 +1670,66 @@ function evaluate(ctx: Context, state: BattleState): number {
   v += wallWorth(ctx, state, alive);
   v -= fear * threat(ctx, state, them, alive, 0);
   v += own * threat(ctx, state, me, alive, ctx.w.far);
+  if (ctx.outshot) v -= ctx.w.underFire * underFireCost(ctx, state, alive);
   return v;
+}
+
+/**
+ * The shots `ctx.me`'s stacks take before they reach the enemy's shooters
+ * (bead bzc.222): for each enemy shooter that can shoot (no stack of ours
+ * next to it, or one that shoots point-blank), its best shot at our stacks
+ * x the turns until our nearest walking non-shooter can stand next to it,
+ * at most its shots and {@link UNDER_FIRE_TURNS}. Without it the threat map
+ * counts a shot alike wherever our stacks wait, so a guard stopped at the
+ * edge of the enemy's melee reach and Defended there while archers shot
+ * it, turn after turn.
+ */
+function underFireCost(
+  ctx: Context,
+  state: BattleState,
+  alive: readonly BattleStack[],
+): number {
+  const me = ctx.me;
+  let cost = 0;
+  let spots: SpotMap | null | undefined;
+  for (const e of alive) {
+    if (e.side === me || !liveShooter(e) || bears(e, "cannotAct")) continue;
+    const near = alive.some((x) => x.side === me && isAdjacent(x.hex, e.hex));
+    spots = spots === undefined ? spotMap(alive, e.side) : spots;
+    const s = striker(e, e.hex, near, alive, spots);
+    if (!s.shooter) continue;
+    // The shots of the turns to come: a Defend now does not last them.
+    let shot = 0;
+    for (const b of alive) {
+      if (b.side !== me) continue;
+      const bare = b.defending ? { ...b, defending: false } : b;
+      const v = strikeValue(ctx, state, s, bare, b.hex, 0);
+      if (v > shot) shot = v;
+    }
+    if (shot <= 0) continue;
+    let turns = Math.min(
+      UNDER_FIRE_TURNS,
+      s.traits.twiceShot ? Math.ceil(e.shotsLeft / 2) : e.shotsLeft,
+    );
+    for (const a of alive) {
+      if (a.side !== me || liveShooter(a) || bears(a, "cannotAct")) continue;
+      const t = turnsToStandBy(ctx, a, e.hex);
+      if (t < turns) turns = t;
+    }
+    cost += shot * turns;
+  }
+  return cost;
+}
+
+/** Turns stack `a` needs to stand next to `hex` (0: it does). */
+function turnsToStandBy(ctx: Context, a: BattleStack, hex: Hex): number {
+  const traits = traitsOf(a.creature);
+  const d = traits.teleport
+    ? hexDistance(a.hex, hex)
+    : ctx.distance(a.hex, hex, traits.swims);
+  if (d <= 1) return 0;
+  if (d === 255) return Infinity;
+  return stuckRounds(a) + Math.ceil((d - 1) / Math.max(1, effectiveSpeed(a)));
 }
 
 /**
@@ -2058,11 +2165,15 @@ function placedEstimator(
     }
     const pinned = pins.length === 0 ? 0 : pinDelta(hex);
     let wall = 0;
-    if (walled) {
+    let fire = 0;
+    if (walled || ctx.outshot) {
       const moved = placed(state, m.id, hex);
-      wall = wallWorth(ctx, moved, moved.stacks.filter(isAlive));
+      const movedAlive = moved.stacks.filter(isAlive);
+      if (walled) wall = wallWorth(ctx, moved, movedAlive);
+      if (ctx.outshot)
+        fire = ctx.w.underFire * underFireCost(ctx, moved, movedAlive);
     }
-    return base + pinned + wall - fear * enemyThreat + own * mine;
+    return base + pinned + wall - fire - fear * enemyThreat + own * mine;
   };
 }
 
