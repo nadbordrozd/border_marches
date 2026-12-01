@@ -149,7 +149,7 @@ import { actionBar, actionForKey } from "./actions.ts";
 import { DeployPhase } from "./deploy.ts";
 import type { ActionIcon, BarAction, BarContext } from "./actions.ts";
 import { renderActPanel, renderActionBar, showActionTip } from "./actionbar.ts";
-import { BATTLE_KEYS, statusLine } from "./status.ts";
+import { BATTLE_KEYS, BATTLE_TOUCH, statusLine } from "./status.ts";
 import type { ActHover, ActStatus, StatusLine, StatusMode } from "./status.ts";
 import { noTargetReason as spellNoTarget } from "./spell-targets.ts";
 import { iconElement } from "../icons.ts";
@@ -178,6 +178,8 @@ import {
   withHearten,
 } from "./targeting.ts";
 import type { ActMode, AfterChoice, Choice, ModeKind } from "./targeting.ts";
+import { fromLongPress, isTouch, touchCapable } from "../touch.ts";
+import { TapConfirm, touchWords } from "../touch-input.ts";
 import "./battle.css";
 
 function actName(id: string): string {
@@ -315,6 +317,21 @@ function hourglass(): HTMLElement {
   return span;
 }
 
+/** The page hook the scripted touch check reads (window.__bmBattle). */
+export interface BattleHook {
+  state(): BattleState;
+  /** The target a first tap previewed (TapConfirm), or null. */
+  armed(): string | null;
+  /** What the pointer or the last tap means on the field. */
+  intent(): HoverIntent["kind"];
+}
+
+declare global {
+  interface Window {
+    __bmBattle?: BattleHook;
+  }
+}
+
 class BattleScreen {
   private readonly root = el("div", "bm-battle");
   private readonly top = el("div", "bm-top");
@@ -364,6 +381,11 @@ class BattleScreen {
   private dragFrom: Hex | null = null;
   /** A drag just ended: the click that follows it is not a pick. */
   private suppressClick = false;
+  /**
+   * By finger (bead bzc.223): the target a first tap previewed; a second
+   * tap on the same one (same action, same attack side) does it.
+   */
+  private readonly tapConfirm = new TapConfirm();
   private scene: Scene;
   private animator: Animator;
   private art: BattleArt | null = null;
@@ -498,9 +520,20 @@ class BattleScreen {
     this.on<PointerEvent>(this.canvas, "pointermove", (e) =>
       this.onPointerMove(e),
     );
-    this.on(this.canvas, "pointerleave", () => {
+    this.on<PointerEvent>(this.canvas, "pointerleave", (e) => {
+      // A lifted finger leaves the canvas: what its tap previewed stays
+      // for the second tap (bead bzc.223).
+      if (e.pointerType === "touch") return;
       this.pointer = null;
       this.updateHover();
+    });
+    // A finger pressing anywhere closes a bar button's card that a long
+    // press opened (a mouse closes it by leaving the button).
+    this.on<PointerEvent>(window, "pointerdown", (e) => {
+      if (e.pointerType === "touch" && this.barHover !== null) {
+        this.barHover = null;
+        this.placeBarTip();
+      }
     });
     this.on<MouseEvent>(this.canvas, "click", (e) => this.onClick(e));
     this.on<PointerEvent>(this.canvas, "pointerdown", (e) =>
@@ -515,6 +548,15 @@ class BattleScreen {
     const ro = new ResizeObserver(() => this.layout());
     ro.observe(this.stageWrap);
     this.cleanup.push(() => ro.disconnect());
+    // Hook for the scripted touch check (tools and evidence only).
+    window.__bmBattle = {
+      state: () => this.state,
+      armed: () => this.tapConfirm.current(),
+      intent: () => this.intent.kind,
+    };
+    this.cleanup.push(() => {
+      delete window.__bmBattle;
+    });
   }
 
   private on<E extends Event>(
@@ -728,6 +770,7 @@ class BattleScreen {
       return chooseAiAction(this.state);
     }
     this.legal = indexLegalActions(legalActions(this.state));
+    this.tapConfirm.reset();
     this.scene.intents = intentMarkers(
       this.state,
       enemyIntents(this.state, this.playerSide()),
@@ -744,6 +787,9 @@ class BattleScreen {
   }
 
   private commit(action: BattleAction): void {
+    this.tapConfirm.reset();
+    // A finger is not resting there: its tap's preview goes with the action.
+    if (isTouch()) this.pointer = null;
     this.aiming = null;
     this.afterStep = null;
     this.castBox.hidden = true;
@@ -874,6 +920,15 @@ class BattleScreen {
     this.pointer = this.toStage(e);
     this.updateHover();
     if (!this.pendingAction || this.animating) return;
+    // By finger, the first tap on a target previews what a hover shows
+    // (path, attack side, forecast); a second tap on it does it.
+    if (isTouch(e)) {
+      const key = this.tapKey();
+      if (key !== "direct" && this.tapConfirm.tap(key) !== "confirm") {
+        this.renderPanel();
+        return;
+      }
+    }
     if (this.aiming) {
       this.aimClick();
       return;
@@ -898,14 +953,41 @@ class BattleScreen {
       this.commitPlayer(it.action);
   }
 
+  /**
+   * What a tap at the pointer would do, as a TapConfirm key (bead
+   * bzc.223): the exact action (so a tap on another side of an enemy, an
+   * attack from elsewhere, previews again); null when a tap does nothing
+   * there; "direct" while a spell is aimed, whose taps only choose targets
+   * (the Cast button does it).
+   */
+  private tapKey(): string | null {
+    if (this.casting) return "direct";
+    if (this.aiming) {
+      const a = this.aiming;
+      return a.hover === null
+        ? null
+        : `aim:${a.mode.targets.length}:${a.hover.key}`;
+    }
+    if (this.afterStep) {
+      const h = this.afterStep.hover;
+      return h === null ? null : `after:${h.hex.col},${h.hex.row}`;
+    }
+    const it = this.intent;
+    if (it.kind === "move" || it.kind === "attack" || it.kind === "swap")
+      return `${it.kind}:${JSON.stringify(it.action)}`;
+    return null;
+  }
+
   private onContextMenu(e: MouseEvent): void {
     e.preventDefault();
-    // Right-click leaves targeting (as Esc does).
-    if (this.casting) {
+    // Right-click leaves targeting (as Esc does). A long press only looks
+    // (bead bzc.223): a finger has the Cancel button for that.
+    const look = fromLongPress(e);
+    if (this.casting && !look) {
       this.cancelCast();
       return;
     }
-    if (this.aiming) {
+    if (this.aiming && !look) {
       this.cancelAim();
       return;
     }
@@ -1974,18 +2056,36 @@ class BattleScreen {
       return;
     }
     const box = this.help;
-    box.replaceChildren(el("div", "bm-help-title", "Battle keys"));
-    const table = el("table", "bm-help-table");
-    for (const [k, what] of BATTLE_KEYS) {
-      const tr = el("tr");
-      const key = el("td", "bm-help-key");
-      key.append(el("kbd", "", k));
-      tr.append(key, el("td", "", what));
-      table.append(tr);
-    }
+    const helpTable = (
+      rows: ReadonlyArray<readonly [string, string]>,
+    ): HTMLElement => {
+      const table = el("table", "bm-help-table");
+      for (const [k, what] of rows) {
+        const tr = el("tr");
+        const key = el("td", "bm-help-key");
+        key.append(el("kbd", "", k));
+        tr.append(key, el("td", "", what));
+        table.append(tr);
+      }
+      return table;
+    };
+    // A touch screen lists its controls first (bead bzc.223).
+    const touch = touchCapable();
+    box.replaceChildren(
+      el("div", "bm-help-title", touch ? "Touch" : "Battle keys"),
+    );
+    if (touch)
+      box.append(
+        helpTable(BATTLE_TOUCH),
+        el("div", "bm-help-title", "Battle keys"),
+      );
     box.append(
-      table,
-      el("div", "bm-dim bm-help-close", "Click or Esc to close"),
+      helpTable(BATTLE_KEYS),
+      el(
+        "div",
+        "bm-dim bm-help-close",
+        touch ? "Tap or Esc to close" : "Click or Esc to close",
+      ),
     );
     box.hidden = false;
   }
@@ -2379,12 +2479,19 @@ class BattleScreen {
     else line = statusLine(this.state, this.statusMode());
     const log =
       this.deploying !== null ? "" : (this.log[this.log.length - 1] ?? "");
-    const look = JSON.stringify([line, log]);
+    // By finger (bead bzc.223): "tap" for "click", and a previewed target
+    // says that a second tap does it.
+    let text = line.text;
+    if (isTouch()) {
+      text = touchWords(text);
+      if (this.tapConfirm.current() !== null) text += " · tap again to do it";
+    }
+    const look = JSON.stringify([line, text, log]);
     if (look === this.statusLook) return;
     this.statusLook = look;
     this.status.className = `bm-status bm-tone-${line.tone}`;
-    this.statusText.textContent = line.text;
-    this.statusText.title = line.text;
+    this.statusText.textContent = text;
+    this.statusText.title = text;
     this.statusLog.textContent = log;
     this.statusLog.title = this.log.slice(-6).join("\n");
   }
@@ -3004,7 +3111,13 @@ class BattleScreen {
       box.append(
         rulesText(st, { tag: "div", className: "bm-info-status", hover: true }),
       );
-    box.append(el("div", "bm-dim bm-info-close", "Click or Esc to close"));
+    box.append(
+      el(
+        "div",
+        "bm-dim bm-info-close",
+        isTouch() ? "Tap to close" : "Click or Esc to close",
+      ),
+    );
     box.hidden = false;
   }
 

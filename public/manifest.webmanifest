@@ -1,0 +1,13 @@
+{
+  "name": "Border Marches",
+  "short_name": "Border Marches",
+  "start_url": ".",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#1b1712",
+  "theme_color": "#1b1712",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }
+  ]
+}

@@ -10,6 +10,7 @@
  * - Glide: an eased camera move between two world points.
  * - WheelZoom: wheel deltas gathered into zoom steps, so one trackpad flick
  *   does not run through every zoom step at once.
+ * - PinchSteps: the same zoom steps from two fingers (bead bzc.223).
  */
 
 /** Pixels from the map's edge where the pointer scrolls the map. */
@@ -21,6 +22,10 @@ export const EDGE_SCROLL_SPEED = 900;
 export const KEY_SCROLL_SPEED = 1100;
 /** Pointer travel (screen px) that turns a press into a drag. */
 export const DRAG_SLOP_PX = 4;
+/** The same for a finger, which wobbles more (bead bzc.223). */
+export const TOUCH_SLOP_PX = 10;
+/** The spread ratio between two pinch zoom steps. */
+export const PINCH_STEP = 1.25;
 
 export const PAN_KEYS = ["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"];
 
@@ -34,6 +39,8 @@ interface Drag {
   readonly y: number;
   readonly camX: number;
   readonly camY: number;
+  /** Travel that makes it a drag (a finger wobbles more than a mouse). */
+  readonly slop: number;
   moved: boolean;
 }
 
@@ -79,10 +86,19 @@ export class MapInput {
     return this.keys;
   }
 
-  /** A press on the map; false when input is off. */
-  pointerDown(x: number, y: number, camX: number, camY: number): boolean {
+  /**
+   * A press on the map; false when input is off. `slop` is the travel
+   * that turns it into a drag (larger for a finger, bead bzc.223).
+   */
+  pointerDown(
+    x: number,
+    y: number,
+    camX: number,
+    camY: number,
+    slop = DRAG_SLOP_PX,
+  ): boolean {
     if (!this.enabled) return false;
-    this.drag = { x, y, camX, camY, moved: false };
+    this.drag = { x, y, camX, camY, slop, moved: false };
     this.pointer = { x, y };
     return true;
   }
@@ -93,7 +109,7 @@ export class MapInput {
     if (this.drag !== null) {
       const dx = x - this.drag.x;
       const dy = y - this.drag.y;
-      if (Math.abs(dx) + Math.abs(dy) > DRAG_SLOP_PX) this.drag.moved = true;
+      if (Math.abs(dx) + Math.abs(dy) > this.drag.slop) this.drag.moved = true;
       if (!this.drag.moved) return { kind: "press" };
       return {
         kind: "pan",
@@ -251,5 +267,44 @@ export class WheelZoom {
     this.sum = 0;
     this.lastStep = now;
     return step;
+  }
+}
+
+// ------------------------------------------------------------ pinch
+
+/**
+ * Pinch zoom in steps (bead bzc.223): `start` with the spread of two
+ * fingers, then `move` with each new spread returns +1 (zoom in), -1 (zoom
+ * out) or 0. Each step re-bases, so a long pinch steps several times.
+ */
+export class PinchSteps {
+  private base: number | null = null;
+
+  constructor(private readonly step = PINCH_STEP) {}
+
+  start(spread: number): void {
+    this.base = spread > 0 ? spread : null;
+  }
+
+  active(): boolean {
+    return this.base !== null;
+  }
+
+  move(spread: number): -1 | 0 | 1 {
+    if (this.base === null || spread <= 0) return 0;
+    const ratio = spread / this.base;
+    if (ratio >= this.step) {
+      this.base = spread;
+      return 1;
+    }
+    if (ratio <= 1 / this.step) {
+      this.base = spread;
+      return -1;
+    }
+    return 0;
+  }
+
+  end(): void {
+    this.base = null;
   }
 }

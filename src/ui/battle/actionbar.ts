@@ -11,6 +11,7 @@
 
 import { iconElement } from "../icons.ts";
 import { rulesText } from "../keywords.ts";
+import { fromLongPress } from "../touch.ts";
 import { actionTooltip, shortLabel } from "./actions.ts";
 import type { ActionIcon, BarAction } from "./actions.ts";
 import type { CastPreview, ConditionOption } from "./magic.ts";
@@ -84,8 +85,17 @@ export function renderActionBar(
       // a wrapper so the tooltip still explains why.
       const wrap = el("span", "bm-act-wrap");
       wrap.append(b);
-      wrap.addEventListener("pointerenter", () => h.onHover(a, wrap));
-      wrap.addEventListener("pointerleave", () => h.onHover(null, null));
+      // A finger has no hover (bead bzc.223): its long press shows the
+      // card, and its next press anywhere closes it (screen.ts).
+      wrap.addEventListener("pointerenter", (e) => {
+        if (e.pointerType !== "touch") h.onHover(a, wrap);
+      });
+      wrap.addEventListener("pointerleave", (e) => {
+        if (e.pointerType !== "touch") h.onHover(null, null);
+      });
+      wrap.addEventListener("contextmenu", (e) => {
+        if (fromLongPress(e)) h.onHover(a, wrap);
+      });
       g.append(wrap);
     }
     box.append(g);

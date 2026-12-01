@@ -7,6 +7,8 @@ import { assetByKey, assetUrl, RESOURCE_ITEMS } from "../assets/manifest.ts";
 import type { ResourceId } from "../core/map/types.ts";
 import { RESOURCE_IDS, RESOURCE_NAMES } from "../data/economy.ts";
 import type { ResourceAmounts } from "../data/types.ts";
+import { isTouch } from "./touch.ts";
+import { touchWords } from "./touch-input.ts";
 
 type Child = Node | string | null | undefined | false;
 
@@ -137,7 +139,8 @@ export function toast(
     stack = el("div.gm-toasts");
     host.append(stack);
   }
-  const node = el("div.gm-toast", text);
+  // By finger, "Click again to go" reads "Tap again to go" (bzc.223).
+  const node = el("div.gm-toast", isTouch() ? touchWords(text) : text);
   node.classList.add(`gm-toast-${kind}`);
   stack.append(node);
   setTimeout(() => node.remove(), kind === "week" ? 3200 : 2200);

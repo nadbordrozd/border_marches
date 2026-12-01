@@ -453,6 +453,47 @@ Changes:
 
 Ours (`end-won`, `end-lost`): fine. No change planned.
 
+### Touch devices
+
+Bead bzc.223. A tablet or phone (no hover, a coarse pointer) plays the same
+screens; the mouse and keyboard are unchanged, and every rule below is
+behind the touch-first media query or a `pointerType === "touch"` check.
+
+- **Landscape only.** Held upright, a touch device shows a "Turn your
+  device sideways" card over the game (`#bm-rotate`, CSS only); a narrow
+  desktop window never does. The web manifest asks for landscape when the
+  game is installed to a home screen. Every screen re-lays out when the
+  device turns (`orientationchange`, the visual viewport's resize; the map
+  and battle canvases re-read their size and backing store).
+- **Tap to preview, tap again to do it.** A finger has no hover, so its
+  first tap shows what the hover shows: on the map the path, the cell's
+  card and the status line ("Walk here. Tap again to go."); on the battle
+  field the path, the side an attack comes from, the damage forecast and
+  the status line ("· tap again to do it"). A second tap on the same
+  target does it. A tap on another side of an enemy changes the side (a
+  new preview), and a tap elsewhere previews that instead. An adventure
+  spell's target on the map takes the same two taps. A battle spell's
+  targets are chosen with one tap each; its Cast button does it.
+- **Long-press = right-click.** Holding a finger still for 450 ms opens
+  what a right-click opens: any button's or tile's card (pinned), the map
+  cell's card, a battle stack's details, an action-bar button's card. The
+  release does nothing else; a tap elsewhere closes the card. In battle a
+  long press only looks: it never leaves a chosen spell (the Cancel button
+  does that).
+- **Double-tap = double-click** on every browser (open a town building,
+  equip from the backpack, pick a spell).
+- **Map gestures.** One finger drags the map; two fingers pinch the zoom in
+  the wheel's steps. The minimap drags as with the mouse.
+- **Targets and the page.** Buttons are at least 40 px tall; the page
+  neither zooms (pinch, double tap) nor bounces, nor selects text or shows
+  the callout on a long press. Toasts and the status line say "tap" for
+  "click" and "long-press" for "right-click".
+- The `?` help (adventure: Menu, Keys; battle: `?`) lists the touch
+  controls first on a touch screen.
+- Evidence: `node tests/ui/tablet-check.mjs` (muted headless Chrome with
+  touch emulation at 1024x768, 768x1024, 1180x820, 820x1180 and a desktop
+  1280x800; screenshots in `.orchestration/tablet/`).
+
 ## Bead breakdown
 
 Each bead names its validation profile per [CLAUDE.md](../../CLAUDE.md).

@@ -1,0 +1,917 @@
+/* global Buffer, URL, WebSocket, console, fetch, process, setTimeout, clearTimeout */
+// Tablet check (bead border_marches-bzc.223): touch emulation at tablet
+// sizes in both orientations, and a plain desktop, on the setup screen, the
+// adventure map, a town and a battle. Not a simulation: one new game on a
+// small seeded map and the battle debug route; one hero step and one battle
+// action, both by scripted taps.
+//
+//   node tests/ui/tablet-check.mjs [--out=<dir>] [--size=1024x768t,...]
+//
+// A size ending in "t" is a touch tablet (hasTouch, mobile, coarse
+// pointer, device pixel ratio 2); without it a desktop with a mouse.
+// Default: 1024x768t,768x1024t,1180x820t,820x1180t,1280x800.
+//
+// Checks, by touch: the rotate card shows upright and only upright; the
+// map and battle canvases match their box after a turn of the device (the
+// backing store too); a tap on the map plans and a second tap walks; a
+// long press pins the cell's card without planning; a drag pans and a
+// pinch zooms; a tap on the battle field previews (nothing moves) and a
+// second tap on the same target acts; a tap on another side of an enemy
+// changes the attack's side; a long press opens a stack's details. By
+// mouse: no rotate card in a narrow window, hover still shows the map card.
+//
+// Headless system Chrome, muted (--mute-audio, ?mute=1), its own profile
+// and Vite server. Prints one JSON summary line; exits non-zero on a
+// failed check or a page error.
+import { spawn } from "node:child_process";
+import {
+  existsSync,
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from "node:fs";
+import { createServer } from "node:net";
+import { tmpdir } from "node:os";
+import { dirname, join, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
+const flags = {};
+for (const a of process.argv.slice(2)) {
+  const m = /^--([a-z]+)=(.*)$/.exec(a);
+  if (m) flags[m[1]] = m[2];
+}
+const OUT = resolve(flags.out ?? ".orchestration/tablet");
+const SIZES = (flags.size ?? "1024x768t,768x1024t,1180x820t,820x1180t,1280x800")
+  .split(",")
+  .map((s) => {
+    const m = /^(\d+)x(\d+)(t?)$/.exec(s);
+    if (!m) throw new Error(`bad size ${s}`);
+    return { w: Number(m[1]), h: Number(m[2]), touch: m[3] === "t" };
+  });
+const CHROME =
+  process.env.CHROME ??
+  "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+let server = null;
+let chrome = null;
+let profile = null;
+let ws = null;
+let nextId = 1;
+let BASE = "";
+let TAG = "";
+let cdpPort = 0;
+let pageId = "";
+const pending = new Map();
+const errors = [];
+const shots = [];
+const failures = [];
+const notes = [];
+
+const fail = (why) => {
+  failures.push(`${TAG}: ${why}`);
+  console.log(`- FAIL ${why}`);
+};
+const note = (text) => {
+  notes.push(`${TAG} ${text}`);
+  console.log(`- ${text}`);
+};
+const check = (ok, what) => (ok ? note(`ok: ${what}`) : fail(what));
+
+function cleanup() {
+  try {
+    ws?.close();
+  } catch {
+    // closed
+  }
+  chrome?.kill("SIGKILL");
+  server?.kill("SIGTERM");
+  if (profile !== null) {
+    try {
+      rmSync(profile, { recursive: true, force: true });
+    } catch {
+      // Chrome may still hold a file.
+    }
+  }
+}
+const deadline = setTimeout(() => {
+  console.error("FAIL: the check passed its 600 s limit");
+  cleanup();
+  process.exit(2);
+}, 600000);
+
+function freePort() {
+  return new Promise((ok, no) => {
+    const s = createServer();
+    s.on("error", no);
+    s.listen(0, "127.0.0.1", () => {
+      const { port } = s.address();
+      s.close(() => ok(port));
+    });
+  });
+}
+
+async function startServer() {
+  const port = await freePort();
+  const vite = join(ROOT, "node_modules", "vite", "bin", "vite.js");
+  if (!existsSync(vite)) throw new Error(`no ${vite}: run npm ci first`);
+  let log = "";
+  server = spawn(
+    process.execPath,
+    [vite, "--port", String(port), "--strictPort", "--host", "127.0.0.1"],
+    { cwd: ROOT, stdio: ["ignore", "pipe", "pipe"] },
+  );
+  server.stdout.on("data", (d) => (log += d));
+  server.stderr.on("data", (d) => (log += d));
+  const url = `http://127.0.0.1:${port}/`;
+  const t0 = Date.now();
+  while (Date.now() - t0 < 60000) {
+    try {
+      if ((await fetch(url)).ok) return url;
+    } catch {
+      // not yet
+    }
+    await sleep(200);
+  }
+  throw new Error(`Vite did not answer on ${url}:\n${log.slice(-2000)}`);
+}
+
+async function startChrome() {
+  profile = mkdtempSync(join(tmpdir(), "bm-tablet-"));
+  chrome = spawn(
+    CHROME,
+    [
+      "--headless=new",
+      "--mute-audio",
+      "--no-first-run",
+      "--no-default-browser-check",
+      "--hide-scrollbars",
+      "--remote-debugging-port=0",
+      `--user-data-dir=${profile}`,
+      "--window-size=1280,1024",
+      "about:blank",
+    ],
+    { stdio: "ignore" },
+  );
+  const portFile = join(profile, "DevToolsActivePort");
+  let target;
+  for (let i = 0; i < 100 && !target; i++) {
+    await sleep(200);
+    try {
+      const port = Number(readFileSync(portFile, "utf8").split("\n")[0]);
+      if (!port) continue;
+      const list = await (await fetch(`http://127.0.0.1:${port}/json`)).json();
+      target = list.find((t) => t.type === "page");
+    } catch {
+      // starting
+    }
+  }
+  if (!target) throw new Error("Chrome did not start");
+  cdpPort = Number(readFileSync(portFile, "utf8").split("\n")[0]);
+  await attach(target);
+}
+
+async function attach(target) {
+  pageId = target.id;
+  ws = new WebSocket(target.webSocketDebuggerUrl);
+  await new Promise((ok, no) => {
+    ws.onopen = ok;
+    ws.onerror = no;
+  });
+  ws.onmessage = (event) => {
+    const msg = JSON.parse(event.data);
+    if (msg.id && pending.has(msg.id)) {
+      const p = pending.get(msg.id);
+      pending.delete(msg.id);
+      if (msg.error) p.reject(new Error(`${p.method}: ${msg.error.message}`));
+      else p.resolve(msg.result);
+    }
+    if (msg.method === "Runtime.exceptionThrown") {
+      errors.push(
+        msg.params.exceptionDetails.exception?.description ??
+          msg.params.exceptionDetails.text,
+      );
+    }
+  };
+  await send("Runtime.enable");
+  await send("Page.enable");
+}
+
+/**
+ * A new tab in place of the old one. Headless Chrome's touch emulator
+ * drops the next page's touch pointer events after a two-finger pinch
+ * (a tab-level quirk: the pinched page itself keeps working), so every
+ * size and the battle start in a fresh tab.
+ */
+async function freshTab(size) {
+  const old = pageId;
+  const target = await (
+    await fetch(`http://127.0.0.1:${cdpPort}/json/new?about:blank`, {
+      method: "PUT",
+    })
+  ).json();
+  try {
+    ws.close();
+  } catch {
+    // closed
+  }
+  await attach(target);
+  await fetch(`http://127.0.0.1:${cdpPort}/json/close/${old}`).catch(() => {});
+  await emulate(size.w, size.h, size.touch);
+}
+
+function send(method, params = {}, ms = 30000) {
+  const id = nextId++;
+  return new Promise((ok, no) => {
+    const timer = setTimeout(() => {
+      pending.delete(id);
+      no(new Error(`${method}: no answer in ${ms} ms`));
+    }, ms);
+    pending.set(id, {
+      method,
+      resolve: (v) => {
+        clearTimeout(timer);
+        ok(v);
+      },
+      reject: (e) => {
+        clearTimeout(timer);
+        no(e);
+      },
+    });
+    ws.send(JSON.stringify({ id, method, params }));
+  });
+}
+
+async function evaluate(expression) {
+  const r = await send("Runtime.evaluate", {
+    expression,
+    awaitPromise: true,
+    returnByValue: true,
+  });
+  if (r.exceptionDetails) {
+    throw new Error(
+      `${expression.slice(0, 80)}: ${r.exceptionDetails.exception?.description ?? r.exceptionDetails.text}`,
+    );
+  }
+  return r.result.value;
+}
+
+async function waitFor(expression, what, timeout = 20000) {
+  const t0 = Date.now();
+  while (Date.now() - t0 < timeout) {
+    if (await evaluate(`Boolean(${expression})`)) return true;
+    await sleep(100);
+  }
+  throw new Error(`timed out waiting for ${what}`);
+}
+
+async function shot(name) {
+  const r = await send("Page.captureScreenshot", { format: "png" });
+  const file = join(OUT, `${name}-${TAG}.png`);
+  writeFileSync(file, Buffer.from(r.data, "base64"));
+  shots.push(file);
+  console.log(`- ${file}`);
+}
+
+async function go(search) {
+  const url = new URL(BASE);
+  url.search = search;
+  await send("Page.navigate", { url: url.href });
+  await sleep(400);
+}
+
+/** Device size, orientation and touch; the page re-lays out. */
+async function emulate(w, h, touch) {
+  await send("Emulation.setDeviceMetricsOverride", {
+    width: w,
+    height: h,
+    deviceScaleFactor: touch ? 2 : 1,
+    mobile: touch,
+    ...(touch
+      ? {
+          screenOrientation:
+            w > h
+              ? { type: "landscapePrimary", angle: 90 }
+              : { type: "portraitPrimary", angle: 0 },
+        }
+      : {}),
+  });
+  await send("Emulation.setTouchEmulationEnabled", {
+    enabled: touch,
+    maxTouchPoints: touch ? 5 : 1,
+  });
+  await sleep(700);
+}
+
+// ------------------------------------------------------------- input
+const touchAt = (type, points) =>
+  send("Input.dispatchTouchEvent", {
+    type,
+    touchPoints: points.map(([x, y], i) => ({
+      x: Math.round(x),
+      y: Math.round(y),
+      id: i + 1,
+      radiusX: 4,
+      radiusY: 4,
+      force: 1,
+    })),
+  });
+async function tap(x, y, ms = 350) {
+  await touchAt("touchStart", [[x, y]]);
+  await sleep(60);
+  await touchAt("touchEnd", []);
+  await sleep(ms);
+}
+async function longPress(x, y, ms = 400) {
+  await touchAt("touchStart", [[x, y]]);
+  await sleep(750);
+  await touchAt("touchEnd", []);
+  await sleep(ms);
+}
+async function drag(x0, y0, x1, y1) {
+  await touchAt("touchStart", [[x0, y0]]);
+  for (let i = 1; i <= 8; i++) {
+    await sleep(25);
+    await touchAt("touchMove", [
+      [x0 + ((x1 - x0) * i) / 8, y0 + ((y1 - y0) * i) / 8],
+    ]);
+  }
+  await touchAt("touchEnd", []);
+  await sleep(400);
+}
+async function pinch(cx, cy, from, to) {
+  // One finger, then the second; lifted one at a time, as a hand does.
+  await touchAt("touchStart", [[cx - from, cy]]);
+  await sleep(30);
+  await touchAt("touchStart", [
+    [cx - from, cy],
+    [cx + from, cy],
+  ]);
+  let d = from;
+  for (let i = 1; i <= 8; i++) {
+    d = from + ((to - from) * i) / 8;
+    await sleep(30);
+    await touchAt("touchMove", [
+      [cx - d, cy],
+      [cx + d, cy],
+    ]);
+  }
+  await touchAt("touchEnd", [[cx - d, cy]]);
+  await sleep(30);
+  await touchAt("touchEnd", []);
+  await sleep(400);
+}
+const mouseMove = async (x, y, ms = 400) => {
+  await send("Input.dispatchMouseEvent", { type: "mouseMoved", x, y });
+  await sleep(ms);
+};
+async function mouseClick(x, y, ms = 400) {
+  await mouseMove(x, y, 50);
+  for (const type of ["mousePressed", "mouseReleased"])
+    await send("Input.dispatchMouseEvent", {
+      type,
+      x,
+      y,
+      button: "left",
+      buttons: type === "mousePressed" ? 1 : 0,
+      clickCount: 1,
+    });
+  await sleep(ms);
+}
+
+// ------------------------------------------------------------ checks
+const rotateShown = () =>
+  evaluate(
+    "(() => { const r = document.getElementById('bm-rotate'); return !!r && getComputedStyle(r).display !== 'none'; })()",
+  );
+const touchMedia = () =>
+  evaluate("matchMedia('(hover: none) and (pointer: coarse)').matches");
+/** Canvas backing stores that do not match their box at this ratio. */
+const canvasMismatch = (selector) =>
+  evaluate(`(() => {
+    const c = document.querySelector(${JSON.stringify(selector)});
+    if (!c) return 'no canvas';
+    const r = c.getBoundingClientRect();
+    const dpr = devicePixelRatio || 1;
+    const out = [];
+    if (Math.abs(r.width - innerWidth) > innerWidth * 0.5) out.push('box ' + r.width + ' vs window ' + innerWidth);
+    if (Math.abs(c.width - Math.round(r.width * dpr)) > 2 || Math.abs(c.height - Math.round(r.height * dpr)) > 2)
+      out.push('backing ' + c.width + 'x' + c.height + ' for box ' + r.width + 'x' + r.height + ' @' + dpr);
+    if (r.right > innerWidth + 1 || r.bottom > innerHeight + 1) out.push('box past the window');
+    return out.join('; ');
+  })()`);
+/** Visible buttons smaller than 40 px either way (touch target survey). */
+const smallTargets = () =>
+  evaluate(`(() => {
+    const out = [];
+    for (const b of document.querySelectorAll('button, [role=button], summary, .gm-btn')) {
+      const r = b.getBoundingClientRect();
+      if (r.width === 0 || r.height === 0) continue;
+      if (getComputedStyle(b).visibility === 'hidden') continue;
+      // Covered by another screen (the map's panel under a town): skip.
+      const top = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2);
+      if (top === null || !(b === top || b.contains(top) || top.contains(b))) continue;
+      if (r.width < 40 || r.height < 40)
+        out.push((b.getAttribute('aria-label') || b.textContent || b.className).trim().slice(0, 18) + ' ' + Math.round(r.width) + 'x' + Math.round(r.height));
+    }
+    return out;
+  })()`);
+const pinned = () =>
+  evaluate(
+    "(() => { const p = document.querySelector('#gm-tip-pin.gm-tip-on'); return p ? p.innerText.trim().slice(0, 60) : null; })()",
+  );
+const game = (expr) => evaluate(`window.__bmGame.${expr}`);
+const idle = () =>
+  waitFor("window.__bmGame && !window.__bmGame.busy()", "idle", 30000);
+
+// ------------------------------------------------------------- steps
+async function setupScreen(size) {
+  await go("?mute=1");
+  await waitFor("document.querySelector('.gm-menu')", "menu");
+  await evaluate("localStorage.clear()");
+  await go("?mute=1&seed=4242&size=S&players=2&faction=humans");
+  await waitFor("document.querySelector('.gm-menu')", "menu");
+  await sleep(700);
+  await shot("setup");
+  const portrait = size.h > size.w;
+  if (size.touch) {
+    check(await touchMedia(), "the touch media query matches");
+    check(
+      (await rotateShown()) === portrait,
+      portrait ? "rotate card shown upright" : "no rotate card sideways",
+    );
+  } else check(!(await rotateShown()), "no rotate card with a mouse");
+  if (size.touch && !portrait) {
+    const small = await smallTargets();
+    if (small.length > 0)
+      fail(`small touch targets on setup: ${small.slice(0, 8).join(", ")}`);
+    else note("ok: setup buttons at least 40 px");
+  }
+}
+
+/** A free cell two or three steps from the selected hero. */
+const FREE_CELL = `(() => {
+  const g = window.__bmGame;
+  const s = g.state();
+  const h = s.heroes.find((x) => x.id === g.selectedHero());
+  const free = (x, y) => {
+    const c = s.map.cells[y * s.map.width + x];
+    return c && c.obstacle === 'none' && c.terrain !== 'water' &&
+      !s.map.objects.some((o) => (o.x === x && o.y === y) || o.blocked.some(([bx, by]) => bx === x && by === y)) &&
+      !s.heroes.some((o) => o.alive && o.x === x && o.y === y);
+  };
+  for (const [dx, dy] of [[2,0],[0,2],[-2,0],[0,-2],[2,1],[1,2],[-2,1],[3,0],[0,3]]) {
+    const x = h.x + dx, y = h.y + dy;
+    if (free(x, y) && g.cellToClient(x, y)) return { x, y, hx: h.x, hy: h.y };
+  }
+  return null;
+})()`;
+
+async function mapScreen(size) {
+  await go("?mute=1&seed=4242&size=S&players=2&faction=humans&autostart=1");
+  await waitFor("window.__bmGame", "adventure map", 30000);
+  await idle();
+  await sleep(2600); // toasts fade
+  check(
+    (await canvasMismatch(".gm-map")) === "",
+    `map canvas fits: ${await canvasMismatch(".gm-map")}`,
+  );
+  await shot("map");
+  if (size.touch) {
+    // Before any input a touch device's status line says "tap".
+    const first = await evaluate(
+      "document.querySelector('.gm-hint-text')?.textContent ?? ''",
+    );
+    check(
+      !/\bClick\b|\bclick\b/.test(first),
+      `first status by touch: "${first}"`,
+    );
+  }
+  if (!size.touch) {
+    // Desktop unchanged: the mouse hovers a cell's card, a click plans and
+    // a second click walks.
+    const cell = await evaluate(FREE_CELL);
+    if (cell === null) return fail("no free cell near the hero");
+    const p = await game(`cellToClient(${cell.x}, ${cell.y})`);
+    await mouseMove(p.x, p.y, 600);
+    const hint = await evaluate(
+      "document.querySelector('.gm-hint-text')?.textContent ?? ''",
+    );
+    check(/Walk|Move/i.test(hint), `mouse hover sets the status: "${hint}"`);
+    await mouseClick(p.x, p.y, 600);
+    const planned = await game("planned()");
+    check(
+      planned?.x === cell.x && planned?.y === cell.y,
+      "a mouse click plans the walk",
+    );
+    const words = await evaluate(
+      "document.querySelector('.gm-hint-text')?.textContent ?? ''",
+    );
+    check(!/Tap/.test(words), `mouse words stay "click": "${words}"`);
+    await mouseClick(p.x, p.y, 300);
+    await idle();
+    const st = await game("state()");
+    const hero = st.heroes.find((h) => h.x === cell.x && h.y === cell.y);
+    check(hero !== undefined, "a second mouse click walks there");
+    return;
+  }
+  if (size.h > size.w) return; // upright: the rotate card covers the map
+  // A tap plans (preview) and a second tap walks (confirm).
+  const cell = await evaluate(FREE_CELL);
+  if (cell === null) return fail("no free cell near the hero");
+  const p = await game(`cellToClient(${cell.x}, ${cell.y})`);
+  await tap(p.x, p.y, 700);
+  const planned = await game("planned()");
+  let st = await game("state()");
+  const moved = (s) =>
+    !s.heroes.some((h) => h.x === cell.hx && h.y === cell.hy && h.alive);
+  check(
+    planned?.x === cell.x && planned?.y === cell.y && !moved(st),
+    "first tap on the map plans the walk, the hero stays",
+  );
+  const hint = await evaluate(
+    "document.querySelector('.gm-hint-text')?.textContent ?? ''",
+  );
+  check(/Tap again|Walk/i.test(hint), `the tap shows the status: "${hint}"`);
+  await shot("map-tap-preview");
+  await tap(p.x, p.y, 300);
+  await idle();
+  await sleep(500);
+  st = await game("state()");
+  check(
+    st.heroes.some((h) => h.x === cell.x && h.y === cell.y),
+    "second tap on the same cell walks there",
+  );
+  await shot("map-tap-confirm");
+  // A long press on a cell with something on it pins its card, no plan.
+  const tc = await evaluate(`(() => {
+    const g = window.__bmGame;
+    for (const t of g.targets()) {
+      if (t.kind === 'monster') continue;
+      const p = g.cellToClient(t.x, t.y);
+      if (p && p.x > 40 && p.y > 40 && p.x < innerWidth * 0.7 && p.y < innerHeight - 80) return p;
+    }
+    return null;
+  })()`);
+  if (tc === null) note("skipped long press: no object on screen");
+  else {
+    const before = await game("planned()");
+    await longPress(tc.x, tc.y, 500);
+    const card = await pinned();
+    const after = await game("planned()");
+    check(
+      card !== null && JSON.stringify(before) === JSON.stringify(after),
+      `long press pins the card (${card}) and plans nothing`,
+    );
+    await shot("map-longpress");
+    // A tap elsewhere closes the card and does nothing else.
+    const away = await game(`cellToClient(${cell.x}, ${cell.y})`);
+    await tap(away.x + 3, away.y + 3, 500);
+    check(
+      (await pinned()) === null &&
+        JSON.stringify(await game("planned()")) === JSON.stringify(after),
+      "a tap away closes the card and plans nothing",
+    );
+  }
+  // One finger pans; two pinch the zoom.
+  const a = await game(`cellToScreen(${cell.x}, ${cell.y})`);
+  const plan0 = await game("planned()");
+  await drag(size.w * 0.45, size.h * 0.45, size.w * 0.3, size.h * 0.35);
+  const b = await game(`cellToScreen(${cell.x}, ${cell.y})`);
+  check(
+    Math.hypot(a.x - b.x, a.y - b.y) > 40 &&
+      JSON.stringify(plan0) === JSON.stringify(await game("planned()")),
+    `a one-finger drag pans (${Math.round(a.x - b.x)}, ${Math.round(a.y - b.y)}) and plans nothing`,
+  );
+  const z0 = await game("zoom()");
+  await pinch(size.w * 0.4, size.h * 0.5, 60, 160);
+  const z1 = await game("zoom()");
+  check(z1 > z0, `spreading the fingers zooms in (${z0} -> ${z1})`);
+  await pinch(size.w * 0.4, size.h * 0.5, 160, 60);
+  const z2 = await game("zoom()");
+  check(z2 < z1, `pinching the fingers together zooms out (${z1} -> ${z2})`);
+  await shot("map-after-gestures");
+  // After the gestures a tap still plans (no finger left stuck).
+  const again = await evaluate(FREE_CELL);
+  if (again !== null) {
+    const q = await game(`cellToClient(${again.x}, ${again.y})`);
+    await tap(q.x, q.y, 600);
+    const pl = await game("planned()");
+    check(
+      pl?.x === again.x && pl?.y === again.y,
+      "after pan and pinch a tap still plans",
+    );
+  }
+  // Turn the device mid-session: upright then back.
+  await emulate(size.h, size.w, true);
+  check(await rotateShown(), "turned upright: the rotate card shows");
+  check(
+    (await canvasMismatch(".gm-map")) === "",
+    `upright: map canvas fits ${await canvasMismatch(".gm-map")}`,
+  );
+  await shot("map-turned-upright");
+  await emulate(size.w, size.h, true);
+  check(!(await rotateShown()), "turned back: the rotate card is gone");
+  check(
+    (await canvasMismatch(".gm-map")) === "",
+    `turned back: map canvas fits ${await canvasMismatch(".gm-map")}`,
+  );
+  await shot("map-turned-back");
+}
+
+async function townScreen(size) {
+  if (size.touch && size.h > size.w) return;
+  const st = await game("state()");
+  const town = Object.values(st.towns).find((t) => t.owner === 0);
+  if (!town) return note("skipped town: none owned");
+  await game(`openTown(${JSON.stringify(town.id)})`);
+  await waitFor("document.querySelector('.gm-town')", "town");
+  await sleep(800);
+  await shot("town");
+  if (size.touch) {
+    const small = await smallTargets();
+    if (small.length > 0)
+      fail(`small touch targets in town: ${small.slice(0, 10).join(", ")}`);
+    else note("ok: town buttons at least 40 px");
+    const b = await evaluate(`(() => {
+      const n = document.querySelector('.gm-town .gm-hall-tile');
+      if (!n) return null;
+      const r = n.getBoundingClientRect();
+      return { x: r.x + r.width / 2, y: r.y + r.height / 2 };
+    })()`);
+    if (b) {
+      await longPress(b.x, b.y, 500);
+      const card = await pinned();
+      check(card !== null, `long press in town pins a card (${card})`);
+      await shot("town-longpress");
+      await tap(8, size.h - 8, 400);
+    }
+  }
+  await evaluate(
+    "window.dispatchEvent(new KeyboardEvent('keydown', {key: 'Escape', bubbles: true}))",
+  );
+  await sleep(500);
+}
+
+/** The page point of hex (col, row), offset toward a side by (dx, dy). */
+const hexPoint = (col, row, dx = 0, dy = 0) =>
+  evaluate(`(async () => {
+    const g = await import('/src/render/battle/geometry.ts');
+    const c = document.querySelector('.bm-battle canvas');
+    const r = c.getBoundingClientRect();
+    const s = g.hexToStage({ col: ${col}, row: ${row} });
+    const v = g.stageToView({ x: s.x + ${dx} * g.HEX_SIZE * 0.6, y: s.y + ${dy} * g.HEX_SIZE * 0.6 },
+      { zoom: Number(c.dataset.zoom), x: Number(c.dataset.x), y: Number(c.dataset.y) });
+    return { x: r.left + v.x, y: r.top + v.y };
+  })()`);
+/**
+ * Page points on and around enemy `id` that a tap reads as an attack on it
+ * from different sides (the screen's own pointer rules), one per side.
+ */
+const sideTaps = (id) =>
+  evaluate(`(async () => {
+    const g = await import('/src/render/battle/geometry.ts');
+    const it = await import('/src/ui/battle/intent.ts');
+    const b = await import('/src/core/battle/index.ts');
+    const s = window.__bmBattle.state();
+    const legal = it.indexLegalActions(b.legalActions(s));
+    const c = document.querySelector('.bm-battle canvas');
+    const r = c.getBoundingClientRect();
+    const view = { zoom: Number(c.dataset.zoom), x: Number(c.dataset.x), y: Number(c.dataset.y) };
+    const t = s.stacks.find((x) => x.id === ${JSON.stringify(id)});
+    const ctr = g.hexToStage(t.hex);
+    const out = new Map();
+    for (let dy = -60; dy <= 30; dy += 6)
+      for (let dx = -30; dx <= 30; dx += 6) {
+        const p = { x: ctr.x + dx, y: ctr.y + dy };
+        const at = it.pointAtField(s, p);
+        const h = it.hoverIntent(s, legal, at.hex, at.pointer, true);
+        if (h.kind !== 'attack' || h.action.type !== 'attack' || h.action.targetId !== t.id) continue;
+        const key = JSON.stringify(h.action.from);
+        if (out.has(key)) continue;
+        const v = g.stageToView(p, view);
+        out.set(key, { x: r.left + v.x, y: r.top + v.y, from: h.action.from });
+      }
+    return [...out.values()];
+  })()`);
+/** Two melee attacks on one enemy from different hexes, or null. */
+const twoSided = (acts) => {
+  for (const a of acts) {
+    if (a.type !== "attack") continue;
+    const b = acts.find(
+      (x) =>
+        x.type === "attack" &&
+        x.targetId === a.targetId &&
+        (x.from.col !== a.from.col || x.from.row !== a.from.row),
+    );
+    if (b) return [a, b];
+  }
+  return null;
+};
+const battle = (expr) => evaluate(`window.__bmBattle.${expr}`);
+const legal = () =>
+  evaluate(`(async () => {
+    const b = await import('/src/core/battle/index.ts');
+    return b.legalActions(window.__bmBattle.state());
+  })()`);
+
+async function battleScreen(size) {
+  // The first player turn with a melee attack on offer (touch only).
+  for (const steps of size.touch && size.w > size.h ? [2, 4, 6, 9, 12] : [2]) {
+    await go(`?mute=1&view=battle&scenario=realm&steps=${steps}`);
+    await waitFor("window.__bmBattle", "battle", 30000);
+    await sleep(2800);
+    if (twoSided(await legal()) !== null) break;
+  }
+  check(
+    (await canvasMismatch(".bm-battle canvas")) === "",
+    `battle canvas fits: ${await canvasMismatch(".bm-battle canvas")}`,
+  );
+  await shot("battle");
+  if (size.touch && size.h > size.w) return;
+  if (size.touch) {
+    const small = await smallTargets();
+    if (small.length > 0)
+      fail(`small touch targets in battle: ${small.slice(0, 10).join(", ")}`);
+    else note("ok: battle buttons at least 40 px");
+  }
+  if (!size.touch) {
+    // Desktop unchanged: a mouse click on a shaded hex moves at once.
+    const acts = await legal();
+    const mv = acts.find((a) => a.type === "move");
+    if (!mv) return note("skipped: no move");
+    const p = await hexPoint(mv.to.col, mv.to.row);
+    const id0 = await battle("state().activeStackId");
+    await mouseMove(p.x, p.y, 300);
+    await mouseClick(p.x, p.y, 2500);
+    const id1 = await battle("state().activeStackId");
+    check(id1 !== id0, "a mouse click moves at once (no second click)");
+    return;
+  }
+  // An attack: the first tap previews the forecast, nothing happens.
+  const pair = twoSided(await legal());
+  if (pair !== null) {
+    const [att] = pair;
+    const st = await battle("state()");
+    const sides = await sideTaps(att.targetId);
+    if (sides.length < 2) return fail("no two tappable sides on the enemy");
+    const [p1, p2] = sides;
+    const id0 = st.activeStackId;
+    await tap(p1.x, p1.y, 500);
+    const armed1 = await battle("armed()");
+    const tipShown = await evaluate(
+      "(() => { const t = document.querySelector('.bm-tip'); return !!t && !t.hidden && t.textContent.trim() !== ''; })()",
+    );
+    check(
+      armed1?.startsWith("attack:") &&
+        (await battle("state().activeStackId")) === id0,
+      `first tap on an enemy previews the attack (${armed1?.slice(0, 60)})`,
+    );
+    check(tipShown, "the damage forecast shows after the tap");
+    const status = await evaluate(
+      "document.querySelector('.bm-status-text')?.textContent ?? ''",
+    );
+    check(/tap again/.test(status), `status says tap again: "${status}"`);
+    await shot("battle-attack-preview");
+    // Another side of the same enemy: another preview.
+    await tap(p2.x, p2.y, 500);
+    const armed2 = await battle("armed()");
+    check(
+      armed2 !== null &&
+        armed2 !== armed1 &&
+        armed2.includes(JSON.stringify(p2.from)) &&
+        (await battle("state().activeStackId")) === id0,
+      `a tap on another side changes the attack's side to ${JSON.stringify(p2.from)} (preview again)`,
+    );
+    await shot("battle-attack-other-side");
+    // A long press on the enemy opens its details and does not attack.
+    await longPress(p2.x, p2.y, 600);
+    const info = await evaluate(
+      "(() => { const i = document.querySelector('.bm-info'); return !!i && !i.hidden; })()",
+    );
+    check(
+      info && (await battle("state().activeStackId")) === id0,
+      "a long press opens the stack's details and does not attack",
+    );
+    await shot("battle-longpress");
+    // A tap on the field closes the details and does nothing else.
+    await tap(p2.x, p2.y, 500);
+    check(
+      (await evaluate("document.querySelector('.bm-info')?.hidden ?? true")) &&
+        (await battle("state().activeStackId")) === id0,
+      "a tap closes the details and does not attack",
+    );
+    // The previewed side, tapped again: the attack goes from there.
+    if ((await battle("armed()")) !== armed2) await tap(p2.x, p2.y, 500);
+    await tap(p2.x, p2.y, 3500);
+    check(
+      (await battle("state().activeStackId")) !== id0,
+      "second tap on the same side attacks",
+    );
+    await shot("battle-attack-done");
+  } else fail("no enemy to attack from two sides in the first turns");
+  // A move: tap previews the path, tap again moves.
+  await waitFor(
+    "window.__bmBattle && window.__bmBattle.intent && !document.querySelector('.bm-debug-result')",
+    "player turn",
+  );
+  await sleep(1500);
+  const mv = (await legal()).find((a) => a.type === "move");
+  if (mv) {
+    const p = await hexPoint(mv.to.col, mv.to.row);
+    const id0 = await battle("state().activeStackId");
+    await tap(p.x, p.y, 500);
+    check(
+      (await battle("armed()"))?.startsWith("move:") &&
+        (await battle("state().activeStackId")) === id0,
+      "first tap on a hex previews the move",
+    );
+    await shot("battle-move-preview");
+    await tap(p.x, p.y, 3000);
+    check(
+      (await battle("state().activeStackId")) !== id0,
+      "second tap on the hex moves",
+    );
+  }
+  // The help (?) lists the touch controls first.
+  const help = await evaluate(`(() => {
+    const b = document.querySelector('.bm-sys-help');
+    if (!b) return null;
+    const r = b.getBoundingClientRect();
+    return { x: r.x + r.width / 2, y: r.y + r.height / 2 };
+  })()`);
+  if (help !== null) {
+    await tap(help.x, help.y, 500);
+    const text = await evaluate(
+      "document.querySelector('.bm-help:not([hidden])')?.innerText ?? ''",
+    );
+    check(/Touch[\s\S]*Long-press/.test(text), "battle help lists touch");
+    await shot("battle-help");
+    await tap(help.x, help.y, 400);
+  }
+  // Turn the device mid-battle: upright then back.
+  await emulate(size.h, size.w, true);
+  check(await rotateShown(), "battle turned upright: the rotate card shows");
+  await shot("battle-turned-upright");
+  await emulate(size.w, size.h, true);
+  await sleep(500);
+  check(
+    (await canvasMismatch(".bm-battle canvas")) === "",
+    `battle turned back: canvas fits ${await canvasMismatch(".bm-battle canvas")}`,
+  );
+  await shot("battle-turned-back");
+}
+
+async function narrowDesktop() {
+  await emulate(700, 1000, false);
+  await go("?mute=1");
+  await waitFor("document.querySelector('.gm-menu')", "menu");
+  check(!(await rotateShown()), "narrow desktop window: no rotate card");
+}
+
+// -------------------------------------------------------------- main
+let failed = false;
+try {
+  mkdirSync(OUT, { recursive: true });
+  BASE = await startServer();
+  await startChrome();
+  console.log(`- server ${BASE}, out ${OUT}`);
+  for (const size of SIZES) {
+    TAG = `${size.w}x${size.h}${size.touch ? "-touch" : ""}`;
+    console.log(`- size ${TAG}`);
+    try {
+      await freshTab(size);
+      const only = (flags.only ?? "setup,map,town,battle").split(",");
+      if (only.includes("setup")) await setupScreen(size);
+      if (only.includes("map")) await mapScreen(size);
+      if (only.includes("town")) await townScreen(size);
+      if (only.includes("battle")) {
+        await freshTab(size);
+        await battleScreen(size);
+      }
+      if (!size.touch) await narrowDesktop();
+    } catch (error) {
+      failed = true;
+      console.error(`FAIL at ${TAG}: ${error.message}`);
+      try {
+        await shot("failure");
+      } catch {
+        // no page
+      }
+    }
+  }
+} catch (error) {
+  failed = true;
+  console.error(`FAIL: ${error.message}`);
+}
+const ok = !failed && errors.length === 0 && failures.length === 0;
+console.log(
+  JSON.stringify({ ok, out: OUT, shots: shots.length, failures, errors }),
+);
+clearTimeout(deadline);
+cleanup();
+await sleep(300);
+process.exit(ok ? 0 : 1);

@@ -134,7 +134,14 @@ import {
   recolourFlag,
   waveFrame,
 } from "./owner-flag";
-import { MapInput, WheelZoom, glideAt, glideMs } from "./input";
+import {
+  MapInput,
+  PinchSteps,
+  TOUCH_SLOP_PX,
+  WheelZoom,
+  glideAt,
+  glideMs,
+} from "./input";
 import type { Glide } from "./input";
 import { pathMarkers } from "./path-markers";
 import { SHIP_ART } from "../../assets/map-objects";
@@ -2301,14 +2308,69 @@ export function createMapView(
     setHovered(null);
   };
 
+  /**
+   * Fingers on the map (bead bzc.223): one pans as the mouse drags, two
+   * pinch the zoom in steps as the wheel does. A finger shows no hover:
+   * its tap hovers the cell it lifts from, then clicks it.
+   */
+  const touches = new Map<number, { x: number; y: number }>();
+  const pinch = new PinchSteps();
+  const spread = (): number => {
+    const [a, b] = [...touches.values()];
+    return a && b ? Math.hypot(a.x - b.x, a.y - b.y) : 0;
+  };
+  const onPinch = (): void => {
+    const step = pinch.move(spread());
+    if (step === 0 || !input.isEnabled()) return;
+    const [a, b] = [...touches.values()];
+    if (!a || !b) return;
+    const index = ZOOM_STEPS.indexOf(zoom as (typeof ZOOM_STEPS)[number]);
+    const next =
+      ZOOM_STEPS[Math.max(0, Math.min(ZOOM_STEPS.length - 1, index + step))];
+    if (next === undefined || next === zoom) return;
+    stopGlide();
+    view.setZoom(next, { sx: (a.x + b.x) / 2, sy: (a.y + b.y) / 2 });
+  };
+  const liftTouch = (id: number): void => {
+    touches.delete(id);
+    if (touches.size < 2) pinch.end();
+  };
+
   const onPointerDown = (event: PointerEvent): void => {
+    const touch = event.pointerType === "touch";
+    if (touch) {
+      // The first finger down: no other is on the glass, whatever release
+      // went missing (a long press gives its finger to the card).
+      if (event.isPrimary) {
+        touches.clear();
+        pinch.end();
+      }
+      touches.set(event.pointerId, { x: event.offsetX, y: event.offsetY });
+      if (touches.size >= 2) {
+        // A second finger: the press becomes a pinch (no pan, no tap).
+        input.pointerUp();
+        pinch.start(spread());
+        stopGlide();
+        return;
+      }
+    }
     // Only the left button acts; a right-click (or Control-click, the
     // Mac's right-click) inspects and never moves or plans (UI2-18).
     if (event.button !== 0 || event.ctrlKey) return;
-    if (!input.pointerDown(event.offsetX, event.offsetY, camX, camY)) return;
+    const slop = touch ? TOUCH_SLOP_PX : undefined;
+    if (!input.pointerDown(event.offsetX, event.offsetY, camX, camY, slop))
+      return;
     canvas.setPointerCapture(event.pointerId);
   };
   const onPointerMove = (event: PointerEvent): void => {
+    const touch = event.pointerType === "touch";
+    if (touch && touches.has(event.pointerId)) {
+      touches.set(event.pointerId, { x: event.offsetX, y: event.offsetY });
+      if (pinch.active()) {
+        onPinch();
+        return;
+      }
+    }
     const out = input.pointerMove(event.offsetX, event.offsetY, zoom);
     if (out.kind === "pan") {
       stopGlide();
@@ -2316,28 +2378,42 @@ export function createMapView(
       camY = out.camY;
       clampCamera();
       requestRender();
-    } else if (out.kind === "hover") {
+    } else if (out.kind === "hover" && !touch) {
       setHovered(view.screenToCell(out.x, out.y));
       startTicking();
     }
   };
   const onPointerUp = (event: PointerEvent): void => {
+    const touch = event.pointerType === "touch";
+    if (touch) liftTouch(event.pointerId);
     // Settle the press before releasing the capture (lostpointercapture
     // drops a drag in progress).
     const click = input.pointerUp();
     if (canvas.hasPointerCapture(event.pointerId))
       canvas.releasePointerCapture(event.pointerId);
+    // A finger leaves no pointer resting at an edge to scroll the map.
+    if (touch) input.pointerLeave();
     if (!click) return;
     const cell = view.screenToCell(event.offsetX, event.offsetY);
-    if (cell !== null) clickCallback?.(cell, event);
+    if (cell === null) return;
+    // A tap shows what a hover shows (the cell's card, the status line),
+    // even on the cell tapped before, then clicks.
+    if (touch) {
+      hovered = cell;
+      hoverCallback?.(cell);
+      requestRender();
+    }
+    clickCallback?.(cell, event);
   };
-  const onPointerCancel = (): void => {
+  const onPointerCancel = (event: PointerEvent): void => {
+    if (event.pointerType === "touch") liftTouch(event.pointerId);
     input.pointerUp();
     input.pointerLeave();
   };
-  const onPointerLeave = (): void => {
+  const onPointerLeave = (event: PointerEvent): void => {
     input.pointerLeave();
-    setHovered(null);
+    // A lifted finger leaves the map: what its tap showed stays.
+    if (event.pointerType !== "touch") setHovered(null);
   };
   const onWheel = (event: WheelEvent): void => {
     event.preventDefault();

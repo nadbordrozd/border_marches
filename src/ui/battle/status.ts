@@ -57,6 +57,20 @@ export const BATTLE_KEYS: ReadonlyArray<readonly [string, string]> = [
   ["?", "This list"],
 ];
 
+/**
+ * The touch controls (bead bzc.223), listed on a touch screen above the
+ * keys: a finger has no hover, so its first tap shows what a hover shows.
+ */
+export const BATTLE_TOUCH: ReadonlyArray<readonly [string, string]> = [
+  [
+    "Tap",
+    "Show what it would do: the path, the side an attack comes from (tap another side of the enemy to change it), the damage, kills and retaliation",
+  ],
+  ["Tap again", "Do it: move, attack, shoot, use"],
+  ["Long-press", "A stack's details, a button's card (as a right-click)"],
+  ["Drag", "Move a stack while deploying"],
+];
+
 /** How the line is coloured. */
 export type StatusTone =
   /** A click does something: move, cast, use. */

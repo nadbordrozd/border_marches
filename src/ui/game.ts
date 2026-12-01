@@ -184,6 +184,8 @@ import {
   type MapAction,
 } from "./map-clicks.ts";
 import { cursorImage, cursorStyle } from "./cursors.ts";
+import { isTouch, touchCapable } from "./touch.ts";
+import { TapConfirm, TOUCH_SLOP_PX, touchWords } from "./touch-input.ts";
 
 /** The human player in the MVP flow (RULES_V2 5.1: player 0). */
 export const PLAYER = 0;
@@ -227,6 +229,8 @@ export interface GameHook {
   cellToClient(x: number, y: number): { x: number; y: number } | null;
   /** The canvas point of cell (x, y), on screen or not (camera evidence). */
   cellToScreen(x: number, y: number): { x: number; y: number };
+  /** The map's zoom step (touch pinch evidence, bead bzc.223). */
+  zoom(): number;
   /** Shows the victory (true) or defeat screen without ending the game. */
   previewEnd(won: boolean): void;
   /** Plays the capture flag-raise at a town or mine (animation evidence). */
@@ -312,11 +316,36 @@ function previewStep(map: GameMap, s: Path["steps"][number]): PreviewStep {
   };
 }
 
+/** The touch controls (bead bzc.223), listed on a touch screen. */
+export const ADVENTURE_TOUCH: readonly (readonly [string, string])[] = [
+  ["Tap", "Show a cell: its card, the path and what a tap does"],
+  ["Tap again", "Do it: walk, attack, visit, cast"],
+  ["Long-press", "Pin the card of anything (a right-click)"],
+  ["Double-tap", "What a double-click does (open a town, a hero)"],
+  ["Drag", "Pan the map"],
+  ["Pinch", "Zoom"],
+];
+
 function keysTable(): HTMLElement {
   const table = el("table.gm-table.gm-keys-table");
   for (const [key, what] of ADVENTURE_KEYS)
     table.append(el("tr", el("td", kbd(key)), el("td", what)));
-  return table;
+  if (!touchCapable()) return table;
+  const touch = el("table.gm-table.gm-keys-table");
+  for (const [key, what] of ADVENTURE_TOUCH)
+    touch.append(el("tr", el("td", el("b", key)), el("td", what)));
+  return el(
+    "div",
+    el("h3.gm-rule", "Touch"),
+    touch,
+    el("h3.gm-rule", "Keyboard"),
+    table,
+  );
+}
+
+/** Status and toast words for the input in use ("Tap again" by finger). */
+function words(text: string): string {
+  return isTouch() ? touchWords(text) : text;
 }
 
 class GameScreen {
@@ -351,6 +380,8 @@ class GameScreen {
   private plan: { x: number; y: number; path: Path } | null = null;
   /** Ships moved by a walk being shown, until the state catches up. */
   private readonly walkShips = new Map<string, { x: number; y: number }>();
+  /** A map spell's target tapped once by finger, waiting for its second. */
+  private readonly aimTap = new TapConfirm();
   /** The last click on a town, for double-clicks (map-clicks.ts). */
   private lastTownClick:
     (LastClick & { plan: { x: number; y: number; path: Path } | null }) | null =
@@ -417,10 +448,25 @@ class GameScreen {
     });
     this.view.setMap(initial.map);
     this.syncTerrainMotion();
-    this.view.onClick((cell) => this.onMapClick(cell.x, cell.y));
+    this.view.onClick((cell, e) => this.onMapClick(cell.x, cell.y, isTouch(e)));
     this.view.onHover((cell) => this.onHover(cell));
     this.offModal = onModalChange(() => this.syncInput());
+    // A finger's card shows where it taps (bead bzc.223).
+    this.canvas.addEventListener("pointerdown", (e) => {
+      if (e.pointerType === "touch")
+        this.pointer = { x: e.clientX, y: e.clientY };
+    });
     this.canvas.addEventListener("pointermove", (e) => {
+      if (e.pointerType === "touch") {
+        // A finger moving pans the map: the card of its last tap goes.
+        if (
+          Math.abs(e.clientX - this.pointer.x) +
+            Math.abs(e.clientY - this.pointer.y) >
+          TOUCH_SLOP_PX
+        )
+          hideTip();
+        return;
+      }
       const moved =
         Math.abs(e.clientX - this.pointer.x) +
           Math.abs(e.clientY - this.pointer.y) >
@@ -428,7 +474,9 @@ class GameScreen {
       this.pointer = { x: e.clientX, y: e.clientY };
       if (moved && this.hovered !== null) this.showMapTip();
     });
-    this.canvas.addEventListener("pointerleave", () => {
+    this.canvas.addEventListener("pointerleave", (e) => {
+      // A lifted finger leaves the canvas: its tap's card and status stay.
+      if (e.pointerType === "touch") return;
       this.hovered = null;
       this.renderHint();
       hideTip();
@@ -472,6 +520,7 @@ class GameScreen {
       openTown: (id) => void this.openTown(id),
       cellToClient: (x, y) => this.cellToClient(x, y),
       cellToScreen: (x, y) => this.view.cellToScreen(x, y),
+      zoom: () => this.view.getZoom(),
       raiseFlag: (id) => this.flagRaised(id),
       levelBurst: (id) => void this.levelBurst(id),
     };
@@ -794,7 +843,7 @@ class GameScreen {
     this.hint.className = `gm-hint-line gm-hint-${kind}`;
     this.hint.replaceChildren(
       ...(icon === null ? [] : [icon]),
-      el("span.gm-hint-text", this.hintText()),
+      el("span.gm-hint-text", words(this.hintText())),
     );
     this.renderPlanMeter();
   }
@@ -1378,6 +1427,7 @@ class GameScreen {
   /** Leaves adventure-spell aiming: the glow goes, the hint returns. */
   private stopAiming(): void {
     this.aiming = null;
+    this.aimTap.reset();
     this.view.setTargetCells(null);
     this.renderHint();
   }
@@ -1415,7 +1465,7 @@ class GameScreen {
     return true;
   }
 
-  private onMapClick(x: number, y: number): void {
+  private onMapClick(x: number, y: number, touch = false): void {
     if (this.inputBlocked()) return;
     this.cancelPendingWalk();
     if (this.aiming !== null) {
@@ -1423,14 +1473,23 @@ class GameScreen {
       const hit = aim.aims.find((a) => a.x === x && a.y === y);
       if (hit === undefined) {
         // Not a valid target: keep aiming (Esc cancels).
+        this.aimTap.reset();
         toast("Not a valid target: click a glowing cell, or Esc to cancel.");
         return;
       }
       if (hit.noEffect !== undefined) {
         // Legal but pointless (bzc.47 review): refused with the reason.
+        this.aimTap.reset();
         toast(`No effect: ${hit.noEffect}. Click a glowing cell, or Esc.`);
         return;
       }
+      // By finger, the first tap shows the target (its card and the status
+      // line) and a second tap on it casts (bead bzc.223).
+      if (touch && this.aimTap.tap(`${aim.spell}@${x},${y}`) === "preview") {
+        toast("Tap again to cast here.");
+        return;
+      }
+      this.aimTap.reset();
       this.stopAiming();
       const hero = this.hero();
       if (hero !== undefined) {
@@ -2656,7 +2715,7 @@ class GameScreen {
   private async showKeys(): Promise<void> {
     if (this.inputBlocked()) return;
     await modal<undefined>({
-      title: "Keyboard",
+      title: touchCapable() ? "Controls" : "Keyboard",
       className: "gm-keys-dialog",
       body: keysTable(),
       buttons: [{ label: "Close", value: undefined, primary: true }],

@@ -24,9 +24,14 @@
  * card for right-click only (a spellbook page, whose name is already
  * written under it); `pinTipAt` pins by hand (the adventure map). The
  * browser's own menu never opens on game screens (text fields keep it).
+ *
+ * Touch (bead bzc.223): a finger shows no hover card; a long press sends
+ * the right-click's contextmenu (touch.ts), so it pins the same card, and
+ * a tap elsewhere closes it.
  */
 import { el } from "./dom.ts";
 import { keywordCard, withKeywordBoxes } from "./keywords.ts";
+import { installTouch } from "./touch.ts";
 import "./theme.css";
 
 export type TipBody = string | Node;
@@ -529,6 +534,8 @@ function showFor(node: Element, x: number, y: number, now: boolean): void {
 export function installTooltips(): void {
   if (installed || typeof document === "undefined") return;
   installed = true;
+  // Touch first: its long press and eaten releases come before the tips'.
+  installTouch();
   document.addEventListener(
     "pointerover",
     (e) => {
@@ -549,6 +556,9 @@ export function installTooltips(): void {
           return;
         }
       }
+      // A finger has no hover: its cards open on a long press (touch.ts
+      // sends the right-click's contextmenu), never in passing on a tap.
+      if (e.pointerType === "touch") return;
       const node = tipTarget(e.target);
       if (node === null) {
         if (!manual && current !== null) hideTip();

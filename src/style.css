@@ -10,6 +10,8 @@ body {
   display: block;
   width: 100vw;
   height: 100vh;
+  /* Mobile Safari: the visible height, not the one under its toolbar. */
+  height: 100dvh;
   image-rendering: pixelated;
 }
 

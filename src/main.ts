@@ -1,6 +1,7 @@
 import "./style.css";
 import { parseRoute } from "./router.ts";
 import { forceReducedMotion, installMotion } from "./ui/motion.ts";
+import { installViewport } from "./ui/viewport.ts";
 
 const TITLE = "Border Marches";
 
@@ -29,6 +30,8 @@ function start(): void {
   if (motion === "reduced" || motion === "full")
     forceReducedMotion(motion === "reduced");
   installMotion();
+  // Tablets: re-layout on turning, the landscape card (bead bzc.223).
+  installViewport();
   if (route.view === "map") {
     void import("./render/map/debug-page.ts")
       .then((m) => m.startMapDebug(getCanvas(), route))
