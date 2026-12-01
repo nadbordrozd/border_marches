@@ -41,6 +41,7 @@ import type { ResourceId, Terrain } from "../core/map/types";
 import { DECORATION_ASSETS } from "./decorations";
 import { ALL_ICON_ASSETS } from "./icons";
 import { BATTLE_PIECE_ASSETS } from "./battle-pieces";
+import { BATTLE_SCENERY_ASSETS } from "./battle-scenery";
 import { ARTIFACT_CLOTH, MAP_OBJECT_ASSETS, SHIP_ASSETS } from "./map-objects";
 import { OWNER_FLAG } from "./owner-flag";
 import { PEAK_ASSETS } from "./peaks";
@@ -91,6 +92,7 @@ export type AssetCategory =
   | "icon"
   | "frame"
   | "battle-piece"
+  | "battle-scenery"
   | "reef";
 
 /** One PNG under public/. */
@@ -1452,6 +1454,7 @@ export const ALL_ASSETS: readonly ImageAsset[] = [
   ...ALL_ICON_ASSETS,
   ...SPELL_FRAME_ASSETS,
   ...BATTLE_PIECE_ASSETS,
+  ...BATTLE_SCENERY_ASSETS,
   ...REEF_ASSETS,
 ];
 

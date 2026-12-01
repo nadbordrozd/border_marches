@@ -25,7 +25,13 @@ import {
   badgeRects,
   visibleLinks,
 } from "./grammar-view.ts";
+import { bannerBox, heroSpot, drawHero } from "./heroes.ts";
+import type { HeroSpot } from "./heroes.ts";
+import type { BattleSide } from "../../core/battle/index.ts";
 import {
+  FIELD_W,
+  FIELD_X,
+  FIELD_Y,
   HEX_SIZE,
   STAGE_H,
   STAGE_W,
@@ -81,10 +87,15 @@ export function paintBackground(art: BattleArt): HTMLCanvasElement {
   const ctx = c.getContext("2d");
   if (!ctx) return c;
   ctx.imageSmoothingEnabled = false;
-  const pattern = ctx.createPattern(art.land ?? art.ground, "repeat");
-  if (pattern) {
-    ctx.fillStyle = pattern;
-    ctx.fillRect(0, 0, STAGE_W, STAGE_H);
+  if (art.scenery) {
+    // The terrain's scene (bead bzc.224): backdrop, decals, side scenery.
+    ctx.drawImage(art.scenery.canvas, art.scenery.x, art.scenery.y);
+  } else {
+    const pattern = ctx.createPattern(art.land ?? art.ground, "repeat");
+    if (pattern) {
+      ctx.fillStyle = pattern;
+      ctx.fillRect(0, 0, STAGE_W, STAGE_H);
+    }
   }
   // A sea layout (NAVAL.md 3.8): deck, water, planks and rails.
   if (art.naval) paintNavalField(ctx, art.naval);
@@ -450,6 +461,7 @@ function drawStrikeArrow(ctx: CanvasRenderingContext2D, scene: Scene): void {
 
 type Drawable =
   | { kind: "unit"; y: number; unit: UnitView }
+  | { kind: "hero"; y: number; side: BattleSide }
   | { kind: "obstacle"; y: number; index: number }
   | { kind: "piece"; y: number; index: number; piece: NavalPiece };
 
@@ -658,6 +670,9 @@ function drawIdleMarks(
   }
 }
 
+/** How far below its hex centre a terrain obstacle's bottom row stands. */
+export const OBSTACLE_FOOT = 20;
+
 function drawObstacle(
   ctx: CanvasRenderingContext2D,
   art: BattleArt,
@@ -667,7 +682,15 @@ function drawObstacle(
   if (!entry) return;
   const c = hexToStage(hexFromIndex(index));
   const { img, art: ob } = entry;
-  if (ob.kind === "rock") {
+  if (ob.kind === "prop") {
+    // A terrain's own obstacle, cropped to its body: its bottom row stands
+    // where a stack's feet would, a little lower so it fills the hex.
+    ctx.drawImage(
+      img,
+      Math.round(c.x - img.width / 2),
+      Math.round(c.y + OBSTACLE_FOOT - img.height),
+    );
+  } else if (ob.kind === "rock") {
     // An 80 px cell footprint with 24 px of rock above: seat the footprint
     // on the hex so the ragged foot sits in its lower half.
     ctx.drawImage(
@@ -984,7 +1007,7 @@ function drawIntents(ctx: CanvasRenderingContext2D, scene: Scene): void {
       ctx.restore();
     }
     const w = Math.ceil(ctx.measureText(it.text).width) + 10;
-    const x = Math.round(u.x - w / 2);
+    const x = Math.round(overField(u.x, w) - w / 2);
     const y = Math.round(u.y - 74);
     ctx.fillStyle = "rgba(40, 12, 10, 0.86)";
     ctx.strokeStyle = "#ff8a6a";
@@ -1077,7 +1100,8 @@ function drawBanner(
   const slide = 1 - (1 - (1 - q) * (1 - q));
   const dir = b.side === "attacker" ? -1 : 1;
   const x = Math.round(STAGE_W / 2 - w / 2 + dir * slide * (STAGE_W / 2));
-  const y = 10;
+  // Just above row 0, inside the head room every window keeps in view.
+  const y = FIELD_Y - 42;
   ctx.globalAlpha = k > 0.8 ? Math.ceil(((1 - k) / 0.2) * 4) / 4 : 1;
   // Pennant tails, then the plaque: dark edge, coloured rule, wood.
   ctx.fillStyle = "#0d0b08";
@@ -1121,7 +1145,31 @@ function drawBanner(
   ctx.globalAlpha = 1;
 }
 
-function drawEffects(ctx: CanvasRenderingContext2D, scene: Scene): void {
+/**
+ * A label's centre moved, if need be, so a label `w` px wide stays over
+ * the field's columns, where the heroes beside the field never stand; a
+ * label whose top `top` reaches up into the banners' rows also keeps clear
+ * of the two banner cloths flying over the field's top corners.
+ */
+export function overField(
+  x: number,
+  w: number,
+  top = Infinity,
+  spot: HeroSpot = heroSpot(),
+): number {
+  const high = top <= spot.clothBottom + 1;
+  const left = high ? bannerBox("attacker", spot).x1 + 2 : FIELD_X;
+  const right = high ? bannerBox("defender", spot).x0 - 2 : FIELD_X + FIELD_W;
+  const lo = left + w / 2;
+  const hi = right - w / 2;
+  return lo > hi ? (left + right) / 2 : Math.min(hi, Math.max(lo, x));
+}
+
+function drawEffects(
+  ctx: CanvasRenderingContext2D,
+  scene: Scene,
+  spot: HeroSpot,
+): void {
   drawFx(ctx, scene.fx, scene.now);
   drawBadges(ctx, scene);
   for (const p of scene.poofs) {
@@ -1177,12 +1225,19 @@ function drawEffects(ctx: CanvasRenderingContext2D, scene: Scene): void {
       ? "bold 18px Verdana, Geneva, sans-serif"
       : "bold 13px Verdana, Geneva, sans-serif";
     const y = t.still ? t.y : t.y - k * 22;
+    // Kept over the field, clear of the heroes beside it (bead bzc.224).
+    const x = overField(
+      t.x,
+      ctx.measureText(t.text).width + 4,
+      y - (t.big ? 13 : 10),
+      spot,
+    );
     ctx.lineWidth = 4;
     ctx.strokeStyle = "#0d0b08";
     ctx.lineJoin = "round";
-    ctx.strokeText(t.text, t.x, y);
+    ctx.strokeText(t.text, x, y);
     ctx.fillStyle = t.color;
-    ctx.fillText(t.text, t.x, y);
+    ctx.fillText(t.text, x, y);
   }
   ctx.globalAlpha = 1;
 }
@@ -1195,6 +1250,11 @@ export interface RenderInput {
   readonly activeId: string | null;
   /** The stack under the pointer (its body or badges): its links show. */
   readonly hoverId?: string | null;
+  /**
+   * The stage row at the top of the view: a view too short for the heroes'
+   * band steps them down beside the field (heroSpot). Absent: the band.
+   */
+  readonly viewTop?: number;
 }
 
 /** Draws the whole stage; the caller sets the zoom transform. */
@@ -1235,6 +1295,10 @@ export function renderBattle(
   for (const u of scene.units.values()) {
     if (u.visible) drawables.push({ kind: "unit", y: u.y, unit: u });
   }
+  const spot = heroSpot(input.viewTop);
+  for (const side of ["attacker", "defender"] as const) {
+    if (art.heroes[side]) drawables.push({ kind: "hero", y: spot.feetY, side });
+  }
   drawables.sort((a, b) => a.y - b.y);
   drawTargetRings(ctx, scene);
   const focus = scene.overlay.focus;
@@ -1248,6 +1312,9 @@ export function renderBattle(
       }
       drawUnit(ctx, art, d.unit, scene.now, scene.reduced);
       if (dim) ctx.restore();
+    } else if (d.kind === "hero") {
+      const hero = art.heroes[d.side];
+      if (hero) drawHero(ctx, d.side, hero, scene.now, scene.reduced, spot);
     } else if (d.kind === "piece") drawPiece(ctx, d.piece, d.index);
     else drawObstacle(ctx, art, d.index);
   }
@@ -1259,6 +1326,6 @@ export function renderBattle(
   drawIntents(ctx, scene);
   drawSwapBadges(ctx, scene);
   drawStrikeArrow(ctx, scene);
-  drawEffects(ctx, scene);
+  drawEffects(ctx, scene, spot);
   drawBanners(ctx, scene);
 }

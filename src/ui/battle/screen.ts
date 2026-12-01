@@ -71,6 +71,8 @@ import {
   navalArtFor,
 } from "../../render/battle/naval.ts";
 import { paintBackground, renderBattle } from "../../render/battle/renderer.ts";
+import { drawSceneryView } from "../../render/battle/scenery.ts";
+import { battleHeroLooks } from "./hero-looks.ts";
 import {
   EMPTY_OVERLAY,
   createScene,
@@ -247,6 +249,11 @@ export interface BattleScreenOptions {
   readonly startState?: BattleState;
   /** Called once the art is loaded and the field is on screen. */
   readonly onReady?: () => void;
+  /**
+   * The players' colours by side, for the heroes' banners (bead bzc.224);
+   * a side left out takes its owner's default player colour.
+   */
+  readonly sideColours?: Partial<Record<BattleSide, string>>;
 }
 
 export interface BattleOutcome {
@@ -583,6 +590,7 @@ class BattleScreen {
               : {}),
           }
         : undefined,
+      battleHeroLooks(this.setup, this.options.sideColours),
     );
     this.background = paintBackground(this.art);
     this.layout();
@@ -773,7 +781,18 @@ class BattleScreen {
       const fill = ctx.createPattern(this.art.ground, "repeat");
       this.ground = fill ? { ctx, fill } : null;
     }
-    if (this.ground) {
+    if (this.art.scenery) {
+      // The terrain's scene runs on past the stage (bead bzc.224).
+      drawSceneryView(
+        ctx,
+        this.art.scenery,
+        this.ground?.fill ?? null,
+        -x / zoom,
+        -y / zoom,
+        this.canvas.width / k,
+        this.canvas.height / k,
+      );
+    } else if (this.ground) {
       ctx.fillStyle = this.ground.fill;
       ctx.fillRect(
         -x / zoom,
@@ -791,6 +810,7 @@ class BattleScreen {
       background: this.background,
       obstacles: drawnObstacles(this.state),
       activeId: this.animating ? null : this.state.activeStackId,
+      viewTop: -y / zoom,
       hoverId: this.animating ? null : this.hoveredStackId(),
     });
     this.scene.overlay = overlay;

@@ -1,0 +1,236 @@
+# Battle scene
+
+Status: adopted (bead `border_marches-bzc.224`, round 16). The grassland
+is the sample; the other terrains, the hero battle sprites, town battles
+and naval battles are follow-up beads (section 6). Art contract:
+[classes/battle-scenes.md](../art/classes/battle-scenes.md).
+
+The user's request (round 16): "You'll notice how the current battle
+graphics in our game are lacking. I'm referring to the landscape and the
+hero standing on the side leading from the back and some occasional
+randomly placed obstacles etc. All of the above is also fitted to the type
+of terrain the battle takes place on and also is different for castles and
+naval battles. Make it happen."
+
+The reference is the Heroes of Might and Magic II battle screen: a painted
+horizon across the top, the field seen slightly from above, each side's
+mounted hero outside the grid at its top corner, a few obstacles, and
+bushes, rocks, flowers and worn dirt strewn on and around the field. We
+make our own art in our own style ([ART_DIRECTION.md](../art/ART_DIRECTION.md)),
+never copies of it.
+
+## 1. Layout
+
+| Part            | Where (stage pixels)                                                                                                                    | Drawn                                             |
+| --------------- | --------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------- |
+| Top band        | `STAGE_TOP` = 96 px above row 0 (was 52)                                                                                                | backdrop, heroes, the Command banner              |
+| Hex field       | 15 x 11 hexes from `FIELD_Y` = 96                                                                                                       | unchanged                                         |
+| Backdrop        | sky from the top of the view down to `HORIZON_Y` = `FIELD_Y + 10`; two rows of far horizon pieces standing on it; a ragged meadow foot  | once per battle, in the scenery canvas            |
+| Heroes          | in the band at the top corners: feet on the meadow line (`FIELD_Y + 8`), the figure 12 px outside the field, the banner over the corner | every frame, y-sorted with the stacks             |
+| Obstacles       | on their engine hexes                                                                                                                   | every frame, y-sorted                             |
+| Decals, patches | on the field and a little beyond its sides                                                                                              | once, in the scenery canvas, under the grid lines |
+| Side scenery    | left and right of the field, from the horizon down, and below it; never over a hex or a hero                                            | once, in the scenery canvas                       |
+
+**Decision: the stage grows a top band; the grid does not move relative to
+the stage's sides and the zoom is unchanged.** `fitZoom` fits only the
+field plus the tallest head (`VIEW_CORE_*`), so a taller top band changes
+no zoom step; `stageView` still keeps at least `VIEW_TOP_MIN` above row 0
+and gives the rest of the top band whatever height the window has to spare
+(the bottom margin goes first). Measured in the battle screen (chrome
+136 px): 87 px of band show at 1024 x 768, 102 at 1180 x 820, 101 at
+1280 x 800 and 86 at 1920 x 1080 (zoom 1.5); a tall window shows more sky.
+A window whose zoom drops below 1 keeps only `VIEW_TOP_MIN` (50 px). The horizon's foot sits 10 px inside row 0's top edge, as in the
+reference, so even the tightest window shows the hills behind row 0.
+
+The scenery canvas reaches 640 px past the stage left and right, 260 px
+above and 200 px below, and the screen draws the same canvas beyond the
+stage (`drawSceneryView`), so a wide window sees one continuous landscape;
+past the canvas, the sky's top colour fills above and the ground below.
+
+Hit testing, hex geometry, deployment, the AI and the rules are untouched:
+everything new is drawn, nothing is a hex.
+
+## 2. Backdrop
+
+- **Sky**: the row's colour bands from the top down to the horizon, hard
+  steps with a two-row checker dither at each seam (no gradients), and a
+  few clouds (sprites) high in the band.
+- **Horizon**: far pieces (transparent, about 450-512 x 60-75, each
+  standing on its bottom row) laid side by side with 50-140 px of overlap,
+  never the same piece twice in a row, in two rows: a back row 14 px higher
+  with 35% of the horizon sky colour laid over it (distance), and a front
+  row on the horizon line. A flat far-ground band in a hazed tone of the
+  field's ground fills under them, so a gap at two pieces' feet reads as a
+  distant plain.
+- **Meadow foot**: the field's own ground pattern redrawn over the bottom
+  0-6 rows of the horizon in a random walk, so the hills rise out of the
+  meadow instead of standing on a ruled line.
+
+The backdrop is built from pieces rather than one painting because the
+view is wider than any single take (PixelLab Pixen is limited to 768 px a
+side and 65,536 px with a transparent background) and the pieces repeat
+seamlessly across any width.
+
+## 3. Heroes leading from the back
+
+A side with a hero shows it; neutral guards and garrisons show none
+(`battleHeroLooks`, `src/ui/battle/hero-looks.ts`). The figure is the
+hero class's mounted map sprite at 1:1 (72 x 88; it reads well beside the
+56 x 80 stacks), the defender's mirrored to face left (battle facing,
+ART_DIRECTION.md section 8).
+
+**Where (review of bzc.224, for tablets):** each hero stands at its top
+corner up in the backdrop band, its feet on the meadow line at
+`FIELD_Y + 8` (the horizon's foot), placed by its sprite's opaque columns
+(`HERO_OPAQUE_X`) so the figure ends `HERO_GAP` = 12 px outside the field's
+outer edge: it needs at most 81 px beside the field and 86 px of band.
+Every landscape window has both: its zoom is set by its height, which
+leaves at least 82 px beside the field (1024 x 768), and every zoom step of
+1 or more leaves at least 86 px of band (the four sizes above). So the
+figures are whole at 1024 x 768, 1180 x 820, 1280 x 800 and 1920 x 1080
+without any change to `fitZoom`, the stage's sides or hit testing; a test
+checks every hero class at those sizes (dpr 1 and 2).
+
+The banner is the map's owner flag recoloured to the player's colour (the
+game passes the players' own colours; a debug battle falls back to the
+owner's default colour), on a pole between the figure and the field, its
+cloth flying over the field's corner (the defender's flag mirrored) with
+its lowest row at `FIELD_Y - 51`, above the tallest head that can stand
+in row 0 (`MAX_SPRITE_RISE` = 50).
+
+**Clear of row 0:** the figures stand outside the field's columns and
+behind row 0 (drawn first), and floating texts and intent badges are kept
+over the field's columns (`overField`), clear of the banner cloths too when
+they rise that high. A pixel test puts every creature in its side's corner
+hex against every hero: only four long-bodied sprites reach a hero (the
+brontosaurus's and the wolf rider's tails, the kraken's tentacles, the
+beanstalk giant's vine) and they are drawn in front of it.
+
+**A short view:** a window whose zoom had to drop below 1 (a browser with
+tall toolbars, say) keeps only 50 px of band; there the heroes and banners
+step down beside the field just far enough to stay whole (`heroSpot`, from
+the view's top row the screen passes to the renderer), still outside the
+field's columns.
+
+Idle motion: a one-pixel bob every 0.7 s (the two sides out of step) and
+the flag's four-frame wave; both still under reduced motion. Spells cast by
+a hero start before its chest (`heroCastPoint`, used by the animator's
+`heroPoint`). A cast pose is left to follow-up (b).
+
+The figures and scenery are drawn on land layouts only; a sea layout keeps
+its deck look until follow-up (d).
+
+## 4. Obstacles, decals, side scenery
+
+- **Obstacles**: the engine's rules stand (`generateObstacles`: 0-6 single
+  hexes from the battle seed, never in the deployment columns). A terrain
+  with a scene row picks each hex's art from its own set by hash
+  (`obstacleArt`, kind `prop`), its bottom row 20 px below the hex centre;
+  a terrain without one keeps the older picks (forest seams and small
+  peaks). Obstacles are the only upright pieces on the field, outlined and
+  as tall as a stack.
+- **Decals**: 11-15 clusters of one to three small flat details of one
+  kind (flowers, pebbles, gravel, a crack, loose soil), at most 32 px, never
+  on an obstacle's hex, on the field and a little beyond.
+- **Trodden patches**: two to four dirt patches (54-70 px), at least
+  150 px apart, drawn at 65% so the ground's grain shows through.
+- **Side scenery**: up to 40 upright pieces (bushes, rock heaps, the map's
+  trees and small passable details of that ground) beside and below the
+  field, denser near it, never over a hex or a hero, no look more than
+  twice. Upright things on the field are always obstacles, upright things
+  off it never are, so the two cannot be confused.
+
+All placement is a hash of the battle seed: the same battle always looks
+the same; the layout functions are pure (`src/render/battle/scenery.ts`,
+tests in `tests/render/battle/scenery.test.ts`).
+
+## 5. The table
+
+`BATTLE_SCENERY` in `src/assets/battle-scenery.ts`, one row per ground
+terrain: `sky` (bands), `far` (far-ground tone), `horizon`, `clouds`,
+`obstacles`, `decals`, `patches`, `edges`. A follow-up bead adds a row and
+its art; no code changes. A terrain without a row keeps today's look; the
+heroes show on every land battle.
+
+## 6. Variants and follow-up work
+
+Endpoints: horizon pieces and clouds with `create-image-pixen`
+(transparent, side view, no style layer, at most 512 x 128); obstacles,
+decals and patches with `generate-image-v2` (many candidates per call;
+obstacles styled from an accepted map prop). Costs below are at the
+recorded list rates (Pixen about US$0.01, v2 about US$0.085 a call); the
+account's subscription generations may cover them, as they did for this
+bead (US$0 of credit; 62 generations).
+
+### (a) The other nine ground terrains
+
+Per terrain: 3 horizon pieces, 1-2 clouds (or none: ash, smoke or snow
+flurries for the dark grounds), 5-9 obstacles, 6-12 decals, 3-4 patches,
+2 edge looks; sky bands and the far tone chosen from the ground.
+
+| Terrain                | Horizon                                   | Obstacles (one hex)                                        | Decals and patches              |
+| ---------------------- | ----------------------------------------- | ---------------------------------------------------------- | ------------------------------- |
+| Jungle                 | layered jungle canopy, a misty karst peak | palm, broadleaf, fern clump, mossy boulder, giant mushroom | orchids, fallen leaves, mud     |
+| Steppe                 | low straw-coloured downs, a lone oak      | olive oak, birch, dry bush, cairn                          | seed heads, pebbles, bare earth |
+| Badlands               | red mesas and buttes                      | juniper, snag, banded rock, termite mound                  | red pebbles, cracks, dust       |
+| Wasteland              | burnt ridge, smoke plumes                 | charred stump, dead tree, scorched boulder                 | ash drift, cinders, cracks      |
+| Volcanic               | volcano cones with glowing vents          | basalt crag, ash-pale tree, obsidian shard                 | lava cracks (unlit), cinders    |
+| Snow                   | white alpine peaks                        | snowy spruce, ice boulder, snowdrift                       | footprints, ice crust, pebbles  |
+| Sand                   | dunes, a far pyramid silhouette           | palm, cactus, sandstone block                              | ripples, bones, pebbles         |
+| Chocolate (`frosting`) | iced chocolate hills                      | lollipop, gumdrop bush, candy cane                         | sprinkles, crumbs, cracks       |
+| Swamp                  | cypress line over still water             | cypress stump, reed clump, mossy log                       | lily pads, puddles, peat        |
+
+Estimate per terrain: 5 Pixen calls (3 horizon kept of about 5, a cloud)
+US$0.05, 2-3 v2 calls for obstacles US$0.25, 2 v2 calls for decals and
+patches US$0.17: about **US$0.50 a terrain, US$4.50 for nine** (about 60
+generations each).
+
+### (b) Hero battle sprites
+
+Every class has a mounted 72 x 88 map sprite (twelve classes:
+`HERO_CLASS_ART`). At battle scale they read well beside the stacks, so the
+sample uses them 1:1. Follow-up: judge in the game whether a larger figure
+(about 96 x 112, the Heroes II proportion of a hero to a stack) reads
+better, and add a cast pose (one `edit-image-pixen` per class from the
+accepted figure: arm raised, weapon up). Estimate: cast poses only, 12 x
+US$0.01 to 0.03 = **about US$0.30**; new battle-size figures, 12 x 1-2 v2
+calls styled from the map sprite = **US$1.00-2.00**.
+
+### (c) Town battles (visual only, no siege rules)
+
+When the defender fights in its own town (`PendingBattle.kind` "town", or
+"hero" with `townId`), the defender's side shows the town: a stretch of
+wall with two towers standing outside the grid along the right edge (beyond
+column 14, from the horizon to the bottom), and the keep or landmark in the
+backdrop band behind the defender's corner, in the faction's chunky town
+style. Nothing stands on a hex. Needs a `town` field (faction, fort stage)
+on the game's `BattleSetup`. Per faction family (Realm, Restless, Horde,
+Candy, Deepforge, Lost World, the neutral village): wall segment (64 x 96),
+tower (64 x 112), gate (96 x 112), keep backdrop (256 x 128), each a v2 call
+styled from the accepted map town: 4 x US$0.085 = US$0.34, with re-rolls
+about US$0.50 a family, **about US$3.50 for seven**. Camp stages (fort 0-1)
+may use a palisade variant of the same calls.
+
+### (d) Naval battles
+
+The decks exist (`src/render/battle/naval.ts`, `public/assets/battle/`).
+Add a backdrop row for the sea layouts: an open-sea horizon (sea bands in
+code like the sky, far islands and a distant sail as horizon pieces), and
+foreground dressing in the spirit of the deck reference: a ship's rail with
+balusters along the top of each deck, shrouds and rigging lines rising from
+the rail at the corners, a few barrels and coiled rope as side scenery, and
+the heroes standing on their own deck's corner. Assets: 3 Pixen horizon
+pieces (US$0.03), rail strip and rail post (2 v2 calls, US$0.17), rigging
+framing piece left and right (2 v2 calls, US$0.17), barrels and rope (1 v2
+call, US$0.09): **about US$0.50**.
+
+## 7. Files
+
+- `src/assets/battle-scenery.ts`: the table and its asset list.
+- `src/render/battle/scenery.ts`: layout functions and the painter.
+- `src/render/battle/heroes.ts`: hero placement, banner and drawing.
+- `src/render/battle/assets.ts`: loads the row, the heroes and their
+  banners; `obstacleArt` picks a row's obstacles.
+- `src/render/battle/renderer.ts`, `src/ui/battle/screen.ts`: draw them.
+- `src/ui/battle/hero-looks.ts`: who stands at each corner, in which colour.
+- Art: set `art/sets/battle-grass`, files `public/assets/battle/grass/`.

@@ -78,6 +78,7 @@ import { PALETTES } from "../render/fx/pixels.ts";
 import { onMotionChange, reducedMotion, terrainAnimated } from "./motion.ts";
 import { bump, countUp, dayBanner, floatText, flyTo } from "./anim.ts";
 import { openBattleScreen } from "./battle/screen.ts";
+import { sideColoursOf } from "./battle/hero-looks.ts";
 import { openAdventureBook, type BookChoice } from "./spellbook.ts";
 import { aimHint } from "./adventure-targets.ts";
 import type { AdventureAim } from "./adventure-targets.ts";
@@ -2254,6 +2255,7 @@ class GameScreen {
         result = await openBattleScreen(this.host, setup, {
           autoResolve: choice === "auto",
           playerSides: [humanSide],
+          sideColours: sideColoursOf(this.state, setup),
         });
         this.screenOpen = false;
       }

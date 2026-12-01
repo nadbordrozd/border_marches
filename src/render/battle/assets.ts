@@ -2,7 +2,14 @@
  * Image loading for the battle screen and the choice of art per obstacle.
  */
 
-import { namedHeroPortrait, unitArt } from "../../assets/unit-art.ts";
+import { heroArt, namedHeroPortrait, unitArt } from "../../assets/unit-art.ts";
+import { battleScenery } from "../../assets/battle-scenery.ts";
+import { OWNER_FLAG } from "../../assets/owner-flag.ts";
+import { FLAG_FRAMES, recolourFlag, waveFrame } from "../map/owner-flag.ts";
+import type { BattleSide } from "../../core/battle/index.ts";
+import type { HeroFigure } from "./heroes.ts";
+import { paintScenery } from "./scenery.ts";
+import type { PaintedScenery, SceneryImages } from "./scenery.ts";
 import {
   FOREST_SETS,
   GROUND_TEXTURES,
@@ -273,10 +280,14 @@ function calmed(
   return canvas;
 }
 
-/** Art for one obstacle hex: a small tree clump or a lone low rock. */
+/**
+ * Art for one obstacle hex: a small tree clump or a lone low rock, or one
+ * of the terrain's own battle obstacles (`prop`, bead bzc.224) cropped to
+ * its body and standing on its bottom row.
+ */
 export interface ObstacleArt {
   readonly asset: ImageAsset;
-  readonly kind: "trees" | "rock";
+  readonly kind: "trees" | "rock" | "prop";
 }
 
 /**
@@ -294,6 +305,12 @@ export function obstacleArt(
   h: Hex,
 ): ObstacleArt {
   const roll = hashInts(seed, hexIndex(h), 0xb47);
+  // A terrain with its own battle scene picks from its own obstacle set.
+  const scene = battleScenery(terrain)?.obstacles ?? [];
+  if (scene.length > 0) {
+    const asset = scene[(roll >>> 4) % scene.length] as ImageAsset;
+    return { asset, kind: "prop" };
+  }
   const own = OWN_OBSTACLES[terrain];
   const seams: readonly ImageAsset[] = own?.trees ?? FOREST_SETS[terrain].seams;
   const rocks: readonly ImageAsset[] =
@@ -325,6 +342,121 @@ export interface BattleArt {
     { img: HTMLImageElement; art: ObstacleArt }
   >;
   readonly portraits: ReadonlyMap<string, string>;
+  /**
+   * The terrain's backdrop, decals and side scenery (bead bzc.224), or
+   * absent: a terrain without a scene row, or a sea layout.
+   */
+  readonly scenery?: PaintedScenery;
+  /** The heroes leading the sides, where a side has one. */
+  readonly heroes: Partial<Record<BattleSide, HeroFigure>>;
+}
+
+/** Who leads a side, for its figure on the field. */
+export interface HeroLook {
+  /** Hero class id; unknown or absent draws the placeholder hero. */
+  readonly heroClass?: string | undefined;
+  /** The banner's colour (the player's). */
+  readonly colour: string;
+}
+
+async function loadAll(
+  assets: readonly ImageAsset[],
+): Promise<HTMLImageElement[]> {
+  const out = await Promise.all(
+    assets.map((a) => loadImage(a).catch(() => null)),
+  );
+  return out.filter((img): img is HTMLImageElement => img !== null);
+}
+
+/**
+ * The scenery of a terrain with a scene row, painted for this battle; an
+ * image that fails to load is left out of its list.
+ */
+async function loadScenery(
+  terrain: GroundTerrain,
+  ground: CanvasImageSource,
+  seed: number,
+  obstacles: readonly Hex[],
+): Promise<PaintedScenery | undefined> {
+  const row = battleScenery(terrain);
+  if (row === undefined) return undefined;
+  const [horizon, clouds, decals, patches, edges] = await Promise.all([
+    loadAll(row.horizon),
+    loadAll(row.clouds),
+    loadAll(row.decals),
+    loadAll(row.patches),
+    loadAll(row.edges),
+  ]);
+  const images: SceneryImages = { horizon, clouds, decals, patches, edges };
+  return paintScenery(row, images, ground, seed, obstacles);
+}
+
+/** A mirrored copy of an image (the defender's hero faces left). */
+function mirroredCopy(img: HTMLImageElement): HTMLCanvasElement {
+  const c = document.createElement("canvas");
+  c.width = img.naturalWidth;
+  c.height = img.naturalHeight;
+  const ctx = c.getContext("2d");
+  if (ctx !== null) {
+    ctx.imageSmoothingEnabled = false;
+    ctx.translate(c.width, 0);
+    ctx.scale(-1, 1);
+    ctx.drawImage(img, 0, 0);
+  }
+  return c;
+}
+
+/** The owner flag's wave frames in a colour (the hero's banner). */
+function bannerFrames(
+  flag: HTMLImageElement,
+  colour: string,
+): HTMLCanvasElement[] {
+  const { w, h } = OWNER_FLAG;
+  const read = document.createElement("canvas");
+  read.width = w;
+  read.height = h;
+  const rctx = read.getContext("2d");
+  if (rctx === null) return [];
+  rctx.drawImage(flag, 0, 0);
+  const pixels = rctx.getImageData(0, 0, w, h);
+  const tinted = recolourFlag(
+    { width: w, height: h, data: pixels.data },
+    colour,
+  );
+  const frames: HTMLCanvasElement[] = [];
+  for (let k = 0; k < FLAG_FRAMES; k += 1) {
+    const frame = waveFrame(tinted, OWNER_FLAG.clothLeft, k);
+    const c = document.createElement("canvas");
+    c.width = w;
+    c.height = h;
+    c.getContext("2d")?.putImageData(
+      new ImageData(new Uint8ClampedArray(frame.data), w, h),
+      0,
+      0,
+    );
+    frames.push(c);
+  }
+  return frames;
+}
+
+async function loadHeroes(
+  looks: Partial<Record<BattleSide, HeroLook>>,
+): Promise<Partial<Record<BattleSide, HeroFigure>>> {
+  const out: Partial<Record<BattleSide, HeroFigure>> = {};
+  const flag = await loadImage(OWNER_FLAG).catch(() => null);
+  for (const side of ["attacker", "defender"] as const) {
+    const look = looks[side];
+    if (look === undefined) continue;
+    const asset = heroArt(look.heroClass ?? "");
+    const img = await loadImage(asset).catch(() => null);
+    if (img === null) continue;
+    out[side] = {
+      img: side === "defender" ? mirroredCopy(img) : img,
+      asset,
+      banner: flag === null ? [] : bannerFrames(flag, look.colour),
+    };
+  }
+  return out;
 }
 
 /**
@@ -353,6 +485,8 @@ export async function loadBattleArt(
   obstacles: readonly Hex[],
   /** A sea layout: its look, and a pier's land terrain. */
   naval?: { readonly art: NavalArt; readonly land?: GroundTerrain },
+  /** The heroes leading the sides (bead bzc.224); none when absent. */
+  heroes: Partial<Record<BattleSide, HeroLook>> = {},
 ): Promise<BattleArt> {
   const groundP = loadImage(GROUND_TEXTURES[terrain]);
   const landP =
@@ -390,8 +524,17 @@ export async function loadBattleArt(
   const dressed = naval
     ? dressNaval(naval.art, await loadNavalImages())
     : undefined;
+  const ground = water ?? calmed(terrain, await groundP);
+  // The backdrop, scenery and heroes: land layouts only (the sea's look is
+  // follow-up work, docs/design/BATTLE_SCENE.md).
+  const scenery = naval
+    ? undefined
+    : await loadScenery(terrain, ground, seed, obstacles);
+  const figures = naval ? {} : await loadHeroes(heroes);
   return {
-    ground: water ?? calmed(terrain, await groundP),
+    ground,
+    ...(scenery !== undefined ? { scenery } : {}),
+    heroes: figures,
     ...(land !== undefined ? { land } : {}),
     ...(dressed ? { naval: dressed } : {}),
     units,

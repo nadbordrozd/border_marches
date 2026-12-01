@@ -46,6 +46,7 @@ import {
   hexToStage,
 } from "../../render/battle/geometry.ts";
 import type { Point } from "../../render/battle/geometry.ts";
+import { heroCastPoint } from "../../render/battle/heroes.ts";
 import {
   SCHOOL_COLORS,
   groundMarks,
@@ -143,11 +144,12 @@ const easeOut = (k: number): number => 1 - (1 - k) * (1 - k);
 const easeInOut = (k: number): number =>
   k < 0.5 ? 2 * k * k : 1 - 2 * (1 - k) * (1 - k);
 
-/** Where a side's hero casts from: its top corner of the field. */
+/**
+ * Where a side's hero casts from: above its figure at its top corner of
+ * the field (bead bzc.224).
+ */
 export function heroPoint(side: BattleSide): Point {
-  return side === "attacker"
-    ? { x: 34, y: STAGE_TOP + 6 }
-    : { x: STAGE_W - 34, y: STAGE_TOP + 6 };
+  return heroCastPoint(side);
 }
 
 export class Animator {

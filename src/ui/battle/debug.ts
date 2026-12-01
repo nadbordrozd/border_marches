@@ -123,7 +123,8 @@ export function sampleBattle(seed: number, terrain?: Terrain): GameBattleSetup {
     terrain: ground,
     attacker: {
       owner: 0,
-      hero: { id: "debug-hero", attack: 2, defense: 1 },
+      // A Lost World army, led by a Chieftain (his figure stands top left).
+      hero: { id: "debug-hero", attack: 2, defense: 1, heroClass: "chieftain" },
       stacks: [
         { creature: "caveman", count: 24 },
         { creature: "spitter", count: 10 },

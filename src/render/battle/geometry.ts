@@ -28,8 +28,14 @@ export const ROW_H = 1.5 * HEX_SIZE;
 export const FIELD_W = HEX_W * (BATTLE_WIDTH + 0.5);
 export const FIELD_H = 2 * HEX_SIZE + ROW_H * (BATTLE_HEIGHT - 1);
 
-/** Room above row 0 for the heads of the units standing in it. */
-export const STAGE_TOP = 52;
+/**
+ * The band above row 0 (bead bzc.224, docs/design/BATTLE_SCENE.md): head
+ * room for the units standing in row 0, the heroes leading from the top
+ * corners and the backdrop's horizon. Only VIEW_TOP_MIN of it must stay in
+ * view, so the zoom is unchanged; a window with height to spare shows more
+ * of the band (and less bottom margin).
+ */
+export const STAGE_TOP = 96;
 /** Side margin around the field. */
 export const STAGE_SIDE = 18;
 export const STAGE_BOTTOM = 14;

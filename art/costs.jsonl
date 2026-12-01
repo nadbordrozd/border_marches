@@ -1174,3 +1174,15 @@
 {"at":"2026-11-30T15:59:27.110Z","set":"battle-facing","id":"caveman-c-leopard-b","endpoint":"edit-image-pixen","usd":0.007000299453735351}
 {"at":"2026-11-30T16:00:33.350Z","set":"map-objects","id":"outpost-lost-world-a","endpoint":"generate-image-v2","usd":0.08054501345422534}
 {"at":"2026-11-30T16:02:10.932Z","set":"icons-spells","id":"war-paint-a","endpoint":"generate-image-v2","usd":0.0819785070154402}
+{"at":"2026-12-01T22:39:12.448Z","set":"battle-grass","id":"hills-a","endpoint":"create-image-pixen","usd":null}
+{"at":"2026-12-01T22:39:39.255Z","set":"battle-grass","id":"hills-b","endpoint":"create-image-pixen","usd":null}
+{"at":"2026-12-01T22:40:07.787Z","set":"battle-grass","id":"hills-c","endpoint":"create-image-pixen","usd":null}
+{"at":"2026-12-01T22:40:31.149Z","set":"battle-grass","id":"clouds-a","endpoint":"create-image-pixen","usd":null}
+{"at":"2026-12-01T22:41:29.551Z","set":"battle-grass","id":"hills-d","endpoint":"create-image-pixen","usd":null}
+{"at":"2026-12-01T22:41:45.019Z","set":"battle-grass","id":"trees-a","endpoint":"generate-image-v2","usd":null}
+{"at":"2026-12-01T22:42:12.753Z","set":"battle-grass","id":"hills-e","endpoint":"create-image-pixen","usd":null}
+{"at":"2026-12-01T22:42:39.960Z","set":"battle-grass","id":"hills-f","endpoint":"create-image-pixen","usd":null}
+{"at":"2026-12-01T22:43:30.540Z","set":"battle-grass","id":"props-a","endpoint":"generate-image-v2","usd":null}
+{"at":"2026-12-01T22:45:03.385Z","set":"battle-grass","id":"flowers-a","endpoint":"generate-image-v2","usd":null}
+{"at":"2026-12-01T22:46:31.127Z","set":"battle-grass","id":"dirt-a","endpoint":"generate-image-v2","usd":null}
+{"at":"2026-12-01T22:48:06.774Z","set":"battle-grass","id":"stones-a","endpoint":"generate-image-v2","usd":null}

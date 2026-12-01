@@ -1,0 +1,72 @@
+# Battle scenes asset contract
+
+Status: adopted (bead `border_marches-bzc.224`; the grassland is the
+sample). Specialises [ART_DIRECTION.md](../ART_DIRECTION.md) for the
+battlefield's landscape: the backdrop band above the field, the terrain's
+obstacles, ground decals and side scenery. Layout and rules:
+[docs/design/BATTLE_SCENE.md](../../design/BATTLE_SCENE.md).
+
+## Inventory
+
+One studio set per terrain, `art/sets/battle-<terrain>`; files in
+`public/assets/battle/<terrain>/`, listed per terrain in
+`BATTLE_SCENERY` (`src/assets/battle-scenery.ts`).
+
+| Kind | Size (px) | Endpoint | Layers |
+| --- | --- | --- | --- |
+| Horizon piece | generated 512 x 96-128, cropped to about 450-512 x 60-75 | `create-image-pixen`, transparent, view side, selective outline, low detail | light-south-west, class-battle-backdrop (no style layer) |
+| Cloud | 160 x 64, cropped | `create-image-pixen`, transparent | style, light-south-west, class-battle-sky |
+| Obstacle (one hex) | generated 64 x 64 (props) or 64 x 80 (trees), cropped to the body: at most 64 x 80 | `generate-image-v2`, transparent, an accepted map prop as style image | style, light-south-west, class-battle-obstacle |
+| Decal | generated 32 x 32, cropped: at most 32 x 32 | `generate-image-v2`, transparent | style, light-south-west, class-battle-decal |
+| Trodden patch | generated 80 x 48, cropped | `generate-image-v2`, transparent | style, light-south-west, class-battle-decal |
+| Edge look | a sibling of an obstacle take, or the map's trees and passable decorations of that ground | | |
+
+The grassland (set `battle-grass`, 12 calls): 3 horizon pieces, a cloud,
+9 obstacles (oak, elm, birch, fir, apple tree, bush, boulder, stump, rock
+heap), 13 decals (six flower patches, three pebble looks, gravel, a crack,
+a flat stone, loose soil), 4 dirt patches and 2 edge looks (bush, rock
+heap); contact sheet in the bead.
+
+## Rules
+
+- **Hierarchy** (ART_DIRECTION section 2): stacks > obstacles > side
+  scenery > decals and patches > ground; the horizon is the calmest thing
+  on screen. Horizon pieces are paler and less saturated than anything on
+  the field, outlined only on the skyline; the back row is hazed toward the
+  sky in code.
+- **One light**: sun at the bottom left in every prompt. The horizon and
+  obstacles are never mirrored. Battle-only exceptions: the defender's hero
+  figure (battle facing) and the defender's banner cloth (so it flies over
+  the field's corner, toward the middle) are mirrored in code.
+- **Upright means blocking**: on the field only obstacles stand up, with a
+  dark outline and a stack's height; decals and patches are flat (seen from
+  above, no height, no cast shadow) and at most 32 px (patches up to about
+  70 px, drawn see-through). Upright scenery stands only off the field.
+- **Obstacles fill one hex**: about four fifths of 64 px wide, a tree up to
+  80 px tall; the bottom row is the foot (nothing under a piece).
+- **Horizon pieces** have a straight foot along the whole bottom edge and
+  an uneven skyline; nothing above them (no sky, sun or cloud baked in).
+  Crop away any ground strip under the foot.
+- **Sky** is code: hard colour bands with a dithered seam, from the row's
+  `sky` list; never a gradient.
+- **Colours as hex** in every subject; match the field's ground (the grass
+  ground's mean is `#8bb95e`).
+
+## Lessons
+
+- Pixen in side view drifts into a platformer level: with the style layer
+  it drew little characters, a sun, lanterns and a cream sky (hills-a);
+  without it, a floating island and a character on a ledge (hills-d) and a
+  cartoon sun (hills-f). Leave the style layer out, list "person,
+  character, platform, soil layer, sun, cloud" as exclusions, and crop the
+  usable range out of a good take; expect about one in two takes usable.
+- Pixen limits for a backdrop: 768 px a side, 65,536 px with a transparent
+  background; a full-width painted panorama is not possible in one take,
+  hence pieces.
+- Pixen adds a "game level" ground strip (a grass line over brown soil)
+  under a landscape: crop above it; the code's meadow foot hides the cut.
+- `generate-image-v2` with a mixed subject ("each image a different one of
+  these: ...") returns 9-64 candidates per call: one call gave all four
+  grass obstacle kinds, one call six distinct flower patches.
+- The map boulder as style image made one candidate a near copy of it
+  (props-a#4, rejected): pick takes that differ from the style image.

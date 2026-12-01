@@ -1,0 +1,694 @@
+{
+  "set": "battle-grass",
+  "bead": "border_marches-bzc.224",
+  "class": "battle-scenes",
+  "exploration": false,
+  "_doc": "The grassland battle scene (bead bzc.224, docs/design/BATTLE_SCENE.md, class contract docs/art/classes/battle-scenes.md): the backdrop panorama across the top of the field (create-image-pixen, opaque, generated at display size), the blocking obstacles of one hex (generate-image-v2 with the accepted map boulder as style image, so outline and palette match the map props) and the flat ground decals (generate-image-v2, many candidates per call). Recipes are never edited after generation: add a new id (new seed) instead. '@name' values come from shared.",
+  "shared": {
+    "pano": {
+      "outline": "selective outline",
+      "detail": "low detail",
+      "view": "side"
+    },
+    "boulder": {
+      "file": "art/masters/decorations/props-1x1-s1-0.png",
+      "usage": "copy only the thick dark outline, the pixel size, the chunky rounded shapes, the calm flat colours with one shadow tone and the slightly-from-above viewing angle; not the subject"
+    },
+    "styleOpts": {
+      "color_palette": false,
+      "outline": true,
+      "detail": true,
+      "shading": true
+    },
+    "hills": "Subject: far away green summer hills on the horizon: a long range of low soft rolling grassy hills #7fa86a with #62886a shadows on their right slopes, darker blue-green #5f8f86 hilltops peeking out behind them, small groves of round deciduous trees #4a7f4f and a few dark green conifers #3a6a50 sitting on the slopes and along the skyline, the foot of the range a straight line along the whole bottom edge of the image."
+  },
+  "defaults": {
+    "endpoint": "generate-image-v2",
+    "fragments": [
+      "style",
+      "light-south-west",
+      "class-battle-obstacle"
+    ],
+    "noBackground": true
+  },
+  "recipes": [
+    {
+      "id": "hills-a",
+      "concept": "GRASS HORIZON PIECE (far hills, transparent)",
+      "endpoint": "create-image-pixen",
+      "fragments": [
+        "style",
+        "light-south-west",
+        "class-battle-backdrop"
+      ],
+      "noBackground": true,
+      "options": "@pano",
+      "width": 512,
+      "height": 128,
+      "seed": 224101,
+      "subject": "@hills"
+    },
+    {
+      "id": "hills-b",
+      "concept": "GRASS HORIZON PIECE (far hills, transparent)",
+      "endpoint": "create-image-pixen",
+      "fragments": [
+        "style",
+        "light-south-west",
+        "class-battle-backdrop"
+      ],
+      "noBackground": true,
+      "options": "@pano",
+      "width": 512,
+      "height": 128,
+      "seed": 224102,
+      "subject": "Subject: far away green summer hills on the horizon: one bigger rounded grassy hill #7fa86a with #62886a shadows on its right slope rising near the left end, lower rolling hills running away to the right, small groves of round deciduous trees #4a7f4f and a few dark green conifers #3a6a50 on the slopes, the foot of the range a straight line along the whole bottom edge of the image."
+    },
+    {
+      "id": "hills-c",
+      "concept": "GRASS HORIZON PIECE (far hills, transparent)",
+      "endpoint": "create-image-pixen",
+      "fragments": [
+        "style",
+        "light-south-west",
+        "class-battle-backdrop"
+      ],
+      "noBackground": true,
+      "options": "@pano",
+      "width": 512,
+      "height": 96,
+      "seed": 224103,
+      "subject": "Subject: a far away line of woods on the horizon: a long low belt of round deciduous treetops #4a7f4f with #3a6650 shadows and a few taller dark green conifers #3a6a50 standing along gentle grassy rises #7fa86a, the treetops making an uneven bumpy skyline, the foot a straight line along the whole bottom edge of the image."
+    },
+    {
+      "id": "hills-d",
+      "concept": "GRASS HORIZON PIECE (far hills, transparent; no style layer: hills-a/b drifted into a platformer level with characters)",
+      "endpoint": "create-image-pixen",
+      "fragments": [
+        "light-south-west",
+        "class-battle-backdrop"
+      ],
+      "noBackground": true,
+      "options": "@pano",
+      "width": 512,
+      "height": 128,
+      "seed": 224104,
+      "subject": "@hills",
+      "negative": "person, people, character, face, platform, platformer level, soil layer, dirt strip, earth cross-section, sun, cloud, mushroom"
+    },
+    {
+      "id": "hills-e",
+      "concept": "GRASS HORIZON PIECE (far hills, transparent; no style layer: hills-a/b drifted into a platformer level with characters)",
+      "endpoint": "create-image-pixen",
+      "fragments": [
+        "light-south-west",
+        "class-battle-backdrop"
+      ],
+      "noBackground": true,
+      "options": "@pano",
+      "width": 512,
+      "height": 128,
+      "seed": 224105,
+      "subject": "Subject: far away green summer hills on the horizon: one bigger rounded grassy hill #7fa86a with #62886a shadows on its right slope rising near the right end, lower rolling hills running away to the left, small groves of round deciduous trees #4a7f4f and a few dark green conifers #3a6a50 on the slopes, the foot of the range a straight line along the whole bottom edge of the image.",
+      "negative": "person, people, character, face, platform, platformer level, soil layer, dirt strip, earth cross-section, sun, cloud, mushroom"
+    },
+    {
+      "id": "hills-f",
+      "concept": "GRASS HORIZON PIECE (far hills, transparent; no style layer: hills-a/b drifted into a platformer level with characters)",
+      "endpoint": "create-image-pixen",
+      "fragments": [
+        "light-south-west",
+        "class-battle-backdrop"
+      ],
+      "noBackground": true,
+      "options": "@pano",
+      "width": 512,
+      "height": 96,
+      "seed": 224106,
+      "subject": "Subject: a far away line of green woods on the horizon: a long low belt of round leafy treetops #4a7f4f with #3a6650 shadows and a few taller dark green conifers #3a6a50, standing on gentle grassy rises #7fa86a, the treetops making an uneven bumpy skyline, the foot a straight line along the whole bottom edge of the image.",
+      "negative": "person, people, character, face, platform, platformer level, soil layer, dirt strip, earth cross-section, sun, cloud, mushroom"
+    },
+    {
+      "id": "clouds-a",
+      "concept": "GRASS SKY: clouds (transparent)",
+      "endpoint": "create-image-pixen",
+      "fragments": [
+        "style",
+        "light-south-west",
+        "class-battle-sky"
+      ],
+      "noBackground": true,
+      "options": "@pano",
+      "width": 160,
+      "height": 64,
+      "seed": 224111,
+      "subject": "Subject: one long flat chunky fair-weather cloud, white #fbfdff puffs with pale blue-grey #c9dcea shadows along its flat bottom, about four fifths of the image wide."
+    },
+    {
+      "id": "trees-a",
+      "concept": "GRASS OBSTACLE TREES (one hex, blocking)",
+      "width": 64,
+      "height": 80,
+      "seed": 224201,
+      "styleImage": "@boulder",
+      "styleOptions": "@styleOpts",
+      "subject": "Subject: one single tree standing alone, each image a different one of these: a round leafy summer oak, a fat crown of green #4f8f3f leaves with #2f6a35 shadows on a short thick brown trunk #6a4626; a slim white birch with a light green #7fb04f crown; a dark green pine #2f5f3f like a chunky cone on a short trunk; a small apple tree with a few red #d8402f apples. About four fifths of the image wide, filling it from top to bottom, the trunk's foot at the bottom centre.",
+      "negative": "forest, several trees, ground, grass, fence, house, autumn, snow"
+    },
+    {
+      "id": "props-a",
+      "concept": "GRASS OBSTACLE PROPS (one hex, blocking)",
+      "width": 64,
+      "height": 64,
+      "seed": 224202,
+      "styleImage": "@boulder",
+      "styleOptions": "@styleOpts",
+      "subject": "Subject: one blocking thing on a summer meadow, each image a different one of these: a dense round clump of three leafy green bushes #4f8f3f with #2f6a35 shadows, a big grey granite boulder #8d8a7c with #5c5a54 shadows and a little moss, an old cut tree stump of brown wood #7a5230 with a pale cut top #c9a46a and short thick roots, a heap of three big grey rocks #8d8a7c leaning together. About four fifths of the image wide and about three quarters of the image tall.",
+      "negative": "tree with crown, flowers, fence, cart, house, ruin, runes, mushroom"
+    },
+    {
+      "id": "flowers-a",
+      "concept": "GRASS DECALS: flowers (flat, passable)",
+      "fragments": [
+        "style",
+        "light-south-west",
+        "class-battle-decal"
+      ],
+      "width": 32,
+      "height": 32,
+      "seed": 224301,
+      "subject": "Subject: one tiny loose patch of meadow flowers seen from above, each image a different one of these: a few white daisies #f4f2e8 with yellow #f2c84a centres among short green blades, a few tiny yellow buttercups #f2d04a, a little cluster of purple #9a6ac8 and pink #e88ab0 wildflowers, a few small blue cornflowers #5a8ad8, three red poppies #d8402f. Spread loosely over about half of the image, flat on the ground.",
+      "negative": "bouquet, vase, pot, stem standing up, tree, bush, insect"
+    },
+    {
+      "id": "stones-a",
+      "concept": "GRASS DECALS: stones and bare earth (flat, passable)",
+      "fragments": [
+        "style",
+        "light-south-west",
+        "class-battle-decal"
+      ],
+      "width": 32,
+      "height": 32,
+      "seed": 224302,
+      "subject": "Subject: one tiny flat detail on a meadow seen from above, each image a different one of these: three small flat grey pebbles #a8a494 with #7c786c shadows, one small flat grey stone half sunk in the ground, a few tiny pale pebbles scattered loosely, a little flat patch of loose brown soil #8a6a42, a small flat crack in dry brown earth. Low and flat, about half of the image wide.",
+      "negative": "boulder, rock pile, tall rock, gem, coin, skull, bone"
+    },
+    {
+      "id": "dirt-a",
+      "concept": "GRASS DECALS: trodden dirt patch (flat, passable, about one to two hexes)",
+      "fragments": [
+        "style",
+        "light-south-west",
+        "class-battle-decal"
+      ],
+      "width": 80,
+      "height": 48,
+      "seed": 224303,
+      "subject": "Subject: one flat irregular patch of bare trodden brown earth seen from straight above, worn into a meadow by many feet: dry brown soil #9a7a4a with a few darker #7a5c36 spots and two or three tiny pebbles, soft ragged edges with small lobes and bites, no outline line, no height. It fills about four fifths of the image.",
+      "negative": "hole, pit, puddle, water, mud, road, rock, grass blades, outline"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "public/assets/battle/grass/horizon-a.png",
+      "from": "hills-b#0",
+      "width": 512,
+      "height": 62,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 0,
+          "y": 40,
+          "width": 512,
+          "height": 62
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/grass/horizon-b.png",
+      "from": "hills-d#0",
+      "width": 443,
+      "height": 75,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 69,
+          "y": 49,
+          "width": 443,
+          "height": 75
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/grass/horizon-c.png",
+      "from": "hills-e#0",
+      "width": 476,
+      "height": 60,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 36,
+          "y": 56,
+          "width": 476,
+          "height": 60
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/grass/cloud-a.png",
+      "from": "clouds-a#0",
+      "width": 107,
+      "height": 48,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 26,
+          "y": 7,
+          "width": 107,
+          "height": 48
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/grass/oak.png",
+      "from": "trees-a#0",
+      "width": 56,
+      "height": 65,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 4,
+          "y": 9,
+          "width": 56,
+          "height": 65
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/grass/elm.png",
+      "from": "trees-a#2",
+      "width": 46,
+      "height": 68,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 9,
+          "y": 6,
+          "width": 46,
+          "height": 68
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/grass/birch.png",
+      "from": "trees-a#4",
+      "width": 45,
+      "height": 65,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 9,
+          "y": 9,
+          "width": 45,
+          "height": 65
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/grass/fir.png",
+      "from": "trees-a#7",
+      "width": 54,
+      "height": 66,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 5,
+          "y": 7,
+          "width": 54,
+          "height": 66
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/grass/apple.png",
+      "from": "trees-a#8",
+      "width": 52,
+      "height": 62,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 6,
+          "y": 11,
+          "width": 52,
+          "height": 62
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/grass/bush.png",
+      "from": "props-a#3",
+      "width": 58,
+      "height": 50,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 3,
+          "y": 7,
+          "width": 58,
+          "height": 50
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/grass/boulder.png",
+      "from": "props-a#5",
+      "width": 56,
+      "height": 51,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 4,
+          "y": 7,
+          "width": 56,
+          "height": 51
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/grass/stump.png",
+      "from": "props-a#9",
+      "width": 56,
+      "height": 51,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 4,
+          "y": 7,
+          "width": 56,
+          "height": 51
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/grass/rocks.png",
+      "from": "props-a#14",
+      "width": 56,
+      "height": 50,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 4,
+          "y": 7,
+          "width": 56,
+          "height": 50
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/grass/edge-bush.png",
+      "from": "props-a#2",
+      "width": 58,
+      "height": 50,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 3,
+          "y": 7,
+          "width": 58,
+          "height": 50
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/grass/edge-rocks.png",
+      "from": "props-a#12",
+      "width": 56,
+      "height": 49,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 4,
+          "y": 7,
+          "width": 56,
+          "height": 49
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/grass/flowers-pink.png",
+      "from": "flowers-a#3",
+      "width": 23,
+      "height": 24,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 5,
+          "y": 4,
+          "width": 23,
+          "height": 24
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/grass/flowers-violet.png",
+      "from": "flowers-a#10",
+      "width": 22,
+      "height": 21,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 6,
+          "y": 6,
+          "width": 22,
+          "height": 21
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/grass/poppies.png",
+      "from": "flowers-a#32",
+      "width": 21,
+      "height": 21,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 6,
+          "y": 4,
+          "width": 21,
+          "height": 21
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/grass/daisies.png",
+      "from": "flowers-a#36",
+      "width": 21,
+      "height": 23,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 6,
+          "y": 4,
+          "width": 21,
+          "height": 23
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/grass/buttercups.png",
+      "from": "flowers-a#46",
+      "width": 20,
+      "height": 22,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 7,
+          "y": 5,
+          "width": 20,
+          "height": 22
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/grass/cornflowers.png",
+      "from": "flowers-a#47",
+      "width": 21,
+      "height": 22,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 5,
+          "y": 5,
+          "width": 21,
+          "height": 22
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/grass/dirt-a.png",
+      "from": "dirt-a#0",
+      "width": 68,
+      "height": 38,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 0,
+          "y": 4,
+          "width": 68,
+          "height": 38
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/grass/dirt-b.png",
+      "from": "dirt-a#1",
+      "width": 70,
+      "height": 43,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 2,
+          "y": 2,
+          "width": 70,
+          "height": 43
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/grass/dirt-c.png",
+      "from": "dirt-a#8",
+      "width": 54,
+      "height": 44,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 4,
+          "y": 2,
+          "width": 54,
+          "height": 44
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/grass/dirt-d.png",
+      "from": "dirt-a#9",
+      "width": 66,
+      "height": 28,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 5,
+          "y": 9,
+          "width": 66,
+          "height": 28
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/grass/pebbles-a.png",
+      "from": "stones-a#0",
+      "width": 21,
+      "height": 18,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 6,
+          "y": 7,
+          "width": 21,
+          "height": 18
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/grass/pebbles-b.png",
+      "from": "stones-a#2",
+      "width": 21,
+      "height": 12,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 6,
+          "y": 10,
+          "width": 21,
+          "height": 12
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/grass/pebbles-c.png",
+      "from": "stones-a#17",
+      "width": 21,
+      "height": 18,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 6,
+          "y": 7,
+          "width": 21,
+          "height": 18
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/grass/crack.png",
+      "from": "stones-a#24",
+      "width": 20,
+      "height": 12,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 6,
+          "y": 10,
+          "width": 20,
+          "height": 12
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/grass/flat-stone.png",
+      "from": "stones-a#36",
+      "width": 22,
+      "height": 11,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 5,
+          "y": 10,
+          "width": 22,
+          "height": 11
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/grass/gravel.png",
+      "from": "stones-a#39",
+      "width": 19,
+      "height": 16,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 7,
+          "y": 8,
+          "width": 19,
+          "height": 16
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/grass/soil.png",
+      "from": "stones-a#45",
+      "width": 20,
+      "height": 18,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 6,
+          "y": 7,
+          "width": 20,
+          "height": 18
+        }
+      ]
+    }
+  ]
+}
