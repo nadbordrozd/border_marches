@@ -441,7 +441,7 @@ section 3.2, as in the other faction documents. Weights are 0 to 10
 | Id              | `chieftain` (the MVP class)                           | `beastcaller`                                                                   |
 | Starting stats  | Attack 2, Defense 2, Power 1, Lore 1 (kept)           | Attack 1, Defense 1, Power 2, Lore 2                                            |
 | Stat pattern    | A, D, A, P, D, A, L, D, A, P (kept)                   | P, L, P, A, P, L, D, P, L, A                                                    |
-| Starting skills | Offence 1, Pathfinding 1 (kept)                       | Bloom 1, Logistics 1; page: Nettle (the Bloom tier 1 Harm, 12 + 6 P, Venomed 2) |
+| Starting skills | Offence 1, Leadership 1 (round 6)                     | Bloom 1, Logistics 1; page: Nettle (the Bloom tier 1 Harm, 12 + 6 P, Venomed 2) |
 | Starting army   | 16 Cavemen, 5 Spitters (FV 1800)                      | 13 Cavemen, 4 Spitters, 1 Shaman (FV 1796)                                      |
 | Native terrain  | Jungle                                                | Jungle                                                                          |
 | Command         | Stampede (`stampede`, kept)                           | Tame (`tame`)                                                                   |
@@ -460,6 +460,11 @@ round it fights for your side (a Hold, gated by those hit points; when it
 ends the stack is Wary). (Sign Here's condition from a Command: 120 HP at C
 = 1, 240 at C = 3, enough for two Knights. Tame a stack that has not acted
 yet this round, and it spends its turn for you.)
+
+The Chieftain's second skill was Pathfinding 1 (the MVP's); balance
+round 6 ([BALANCE.md](BALANCE.md) section 12) made it Leadership 1
+(Banner), a battle skill like the other might classes' second: the Lost
+World with heroes won 41% in the middle game.
 
 Nettle is the starting page: balance rounds 1 to 3 found that the battle AI
 casts damage better than set-up ([BALANCE.md](BALANCE.md) section 7), and

@@ -159,7 +159,8 @@ describe("determinism", () => {
     // Plus the start hero's income (skills, specialty: RULES_V2 3.7).
     const daily = 1000 + heroIncome(a.heroes[0]!, 2).gold;
     expect(a.players[0]!.resources.gold).toBe(
-      7500 - 2500 - 14 * 45 + 8 * daily,
+      // Squires at 42 gold since balance round 6.
+      7500 - 2500 - 14 * 42 + 8 * daily,
     );
   });
 });

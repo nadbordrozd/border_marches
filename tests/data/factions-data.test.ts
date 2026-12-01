@@ -29,10 +29,12 @@ describe("v0.2 faction data", () => {
   it("has six creatures per faction with the documented weekly totals", () => {
     // [gold, wood, ore, essence, fight value] for one week of all six.
     const week = {
-      // Stats and prices of CREATURES_V3 5 (bead bzc.191).
-      humans: [9205, 0, 0, 1, 8083],
-      undead: [9005, 0, 0, 1, 7582],
-      goblins: [8920, 0, 2, 0, 8008],
+      // Stats and prices of CREATURES_V3 5 (bead bzc.191), with the prices of
+      // balance round 6 (BALANCE.md 12: Squire, Man-at-Arms, Knight, Skeleton,
+      // Boomshaman, Ogre).
+      humans: [8823, 0, 0, 1, 8083],
+      undead: [8975, 0, 0, 1, 7582],
+      goblins: [9300, 0, 2, 0, 8008],
     };
     for (const [faction, roster] of Object.entries(ROSTERS)) {
       expect(roster.map((c) => c.tier)).toEqual([1, 2, 3, 4, 5, 6]);

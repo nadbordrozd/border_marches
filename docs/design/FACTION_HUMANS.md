@@ -88,14 +88,14 @@ Notes:
 
 | Tier | Unit         |  HP | Atk | Def | Dmg | Speed | Shots | Growth/week | Cost                  |   FV | Ability       |
 | ---: | ------------ | --: | --: | --: | --: | ----: | ----: | ----------: | --------------------- | ---: | ------------- |
-|    1 | Squire       |  11 |   4 |   4 |   3 |     5 |     - |          14 | 45 gold               |   80 | Shield Bearer |
+|    1 | Squire       |  11 |   4 |   4 |   3 |     5 |     - |          14 | 42 gold               |   80 | Shield Bearer |
 |    2 | Longbowman   |  13 |   5 |   4 |   4 |     4 |    12 |           9 | 115 gold              |  131 | Covering Fire |
-|    3 | Man-at-Arms  |  21 |   6 |   7 |   7 |     5 |     - |           7 | 220 gold              |  200 | Guard         |
+|    3 | Man-at-Arms  |  21 |   6 |   7 |   7 |     5 |     - |           7 | 200 gold              |  200 | Guard         |
 |    4 | Friar        |  37 |   7 |   8 |  10 |     5 |     - |           4 | 400 gold              |  337 | Caster: Mend  |
-|    5 | Knight       |  72 |  12 |  11 |  13 |     8 |     - |           2 | 1000 gold             |  658 | Charge        |
+|    5 | Knight       |  72 |  12 |  11 |  13 |     8 |     - |           2 | 900 gold              |  658 | Charge        |
 |    6 | Dragonslayer | 153 |  14 |  13 |  35 |     6 |     - |           1 | 2400 gold + 1 essence | 1720 | Stand Fast    |
 
-One week of all six dwellings: 9205 gold, 1 essence; fight value 8083. Stats, costs and growth are those of [CREATURES_V3.md](CREATURES_V3.md) section 13 (bead `border_marches-bzc.191`). The slowest creature has Speed 4, so a full army moves 1500 a day.
+One week of all six dwellings: 8823 gold, 1 essence; fight value 8083. Stats, costs and growth are those of [CREATURES_V3.md](CREATURES_V3.md) section 13 (bead `border_marches-bzc.191`), but the Squire (45 gold before), the Man-at-Arms (220) and the Knight (1000): balance round 6 ([BALANCE.md](BALANCE.md) section 12) made them cheaper, because the Realm without heroes won 21-33% in the middle and late game. The slowest creature has Speed 4, so a full army moves 1500 a day.
 
 ## 5. Abilities
 

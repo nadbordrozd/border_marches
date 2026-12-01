@@ -82,15 +82,17 @@ describe("recruit all plan", () => {
       { creature: "longbowman", count: 8, to: "garrison" },
       { creature: "squire", count: 14, to: "garrison" },
     ]);
-    // 2400 + 5 x 220 + 8 x 115 + 14 x 45; the Dragonslayer's essence.
-    expect(plan.cost).toEqual({ gold: 5050, wood: 0, ore: 0, essence: 1 });
+    // 2400 + 5 x 200 + 8 x 115 + 14 x 42 (prices of balance round 6); the
+    // Dragonslayer's essence.
+    expect(plan.cost).toEqual({ gold: 4908, wood: 0, ore: 0, essence: 1 });
   });
 
   it("spends the gold on the top tier first and fills down with the rest", () => {
-    // 3 x 1000 = 3000 on knights, 900 left: 4 men-at-arms (880), 20 left.
+    // 3 x 900 = 2700 on knights, 820 left: 4 men-at-arms (800), 20 left
+    // (prices of balance round 6).
     const s = stocked(
       start(),
-      { gold: 3900 },
+      { gold: 3520 },
       { squire: 10, "man-at-arms": 6, knight: 3 },
     );
     expect(recruitAllPlan(s, "t").steps).toEqual([
@@ -185,8 +187,9 @@ describe("recruit all plan", () => {
       cost: { gold: 0, wood: 0, ore: 0, essence: 0 },
       blocked: "no-stock",
     });
+    // One gold short of a Squire (42 since balance round 6).
     expect(
-      recruitAllPlan(stocked(start(), { gold: 44 }, { squire: 5 }), "t")
+      recruitAllPlan(stocked(start(), { gold: 41 }, { squire: 5 }), "t")
         .blocked,
     ).toBe("resources");
     expect(recruitAllPlan(stocked(start(), RICH, {}), "t").blocked).toBe(
@@ -198,9 +201,10 @@ describe("recruit all plan", () => {
 
 describe("recruit all command", () => {
   it("applies the plan: stock, treasury and armies", () => {
+    // 3 x 900 on knights and 4 x 200 on men-at-arms (balance round 6), 20 left.
     const s = stocked(
       start(),
-      { gold: 3900, ore: 10 },
+      { gold: 3520, ore: 10 },
       { squire: 10, "man-at-arms": 6, knight: 3 },
     );
     const { state } = ok(recruitAll(s, "t"));
@@ -220,7 +224,7 @@ describe("recruit all command", () => {
       { creature: "man-at-arms", count: 4 },
     ]);
     // The original state is untouched.
-    expect(s.players[0]!.resources.gold).toBe(3900);
+    expect(s.players[0]!.resources.gold).toBe(3520);
   });
 
   it("fails when nothing can be bought", () => {

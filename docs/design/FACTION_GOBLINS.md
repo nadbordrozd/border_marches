@@ -95,14 +95,17 @@ does not stretch it.
 |    1 | Goblin       |   8 |   6 |   4 |   2 |     5 |     - |          20 | 30 gold           |   60 | Dirty Fighting      |
 |    2 | Bomb Chucker |  15 |   7 |   4 |   3 |     4 |     8 |          10 | 100 gold          |  130 | Splash Bomb         |
 |    3 | Wolf Rider   |  16 |   8 |   4 |   5 |     8 |     - |           8 | 200 gold          |  143 | Savage Bite         |
-|    4 | Boomshaman   |  33 |  10 |   7 |   7 |     5 |     - |           4 | 380 gold          |  281 | Caster: Thunderclap |
-|    5 | Ogre         |  74 |  11 |  10 |  19 |     5 |     - |           2 | 950 gold          |  769 | Smash               |
+|    4 | Boomshaman   |  33 |  10 |   7 |   7 |     5 |     - |           4 | 400 gold          |  281 | Caster: Thunderclap |
+|    5 | Ogre         |  74 |  11 |  10 |  19 |     5 |     - |           2 | 1100 gold         |  769 | Smash               |
 |    6 | Orc Warboss  | 161 |  15 |  11 |  34 |     6 |     - |           1 | 2300 gold + 2 ore | 1702 | Cleave              |
 
-One week of all six dwellings: 8920 gold, 2 ore; fight value 8008 on paper,
+One week of all six dwellings: 9300 gold, 2 ore; fight value 8008 on paper,
 before area damage, which the fight value formula does not see. The slowest
 creature has Speed 4 (Bomb Chuckers), so a full army moves 1500 a day.
-Stats, costs and growth are those of [CREATURES_V3.md](CREATURES_V3.md) section 13 (bead `border_marches-bzc.191`).
+Stats, costs and growth are those of [CREATURES_V3.md](CREATURES_V3.md) section 13 (bead `border_marches-bzc.191`),
+but the Boomshaman (400 gold, was 380) and the Ogre (1100, was 950, the best
+tier 5 per gold): balance round 6 ([BALANCE.md](BALANCE.md) section 12),
+because the Horde without heroes won 70-74% in the middle and late game.
 
 The Goblin, Bomb Chucker, Wolf Rider, Ogre and Orc Warboss are one record
 each, so the neutral stacks of them on the map have these numbers too.
@@ -192,10 +195,15 @@ section 3.2; the content bead fixes the final names.
 | --------------- | ------------------------------------- | ---------------------------------------------------- |
 | Starting stats  | Attack 3, Defense 1, Power 1, Lore 1  | Attack 1, Defense 0, Power 3, Lore 2                 |
 | Stat pattern    | A, D, A, P, A, D, A, L, A, P          | P, L, P, A, P, L, A, P, L, D                         |
-| Starting skills | Offence 1, Logistics 1                | Storm 1, Scrollcraft 1; page: Thunderclap            |
+| Starting skills | Offence 1, Leadership 1               | Storm 1, Scrollcraft 1; page: Jolt                   |
 | Starting army   | 19 Goblins, 5 Bomb Chuckers (FV 1790) | 12 Goblins, 4 Bomb Chuckers, 2 Boomshamans (FV 1802) |
 | Native terrain  | Badlands                              | Badlands                                             |
 | Command         | Heave-Ho                              | Kaboom                                               |
+
+Balance round 6 ([BALANCE.md](BALANCE.md) section 12) gave the Warlord
+Leadership 1 (Banner) in place of Logistics 1 (the might Horde won 33-42%
+in the middle and late game) and the Weatherwitch Jolt in place of
+Thunderclap as her starting page (the magic Horde won 72% early).
 
 **Heave-Ho** (Warlord). Up to C + 1 times: choose a friendly stack and a
 hex in a straight hex line from it; the stack is pushed 4 hexes toward that

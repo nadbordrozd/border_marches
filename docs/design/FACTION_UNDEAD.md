@@ -79,16 +79,18 @@ hit, and an enemy one as a worse target.
 
 | Tier | Unit        |  HP | Atk | Def | Dmg | Speed | Shots | Growth/week | Cost                  |   FV | Remains  | Ability              |
 | ---: | ----------- | --: | --: | --: | --: | ----: | ----: | ----------: | --------------------- | ---: | -------- | -------------------- |
-|    1 | Skeleton    |  13 |   6 |   4 |   2 |     4 |     - |          15 | 42 gold               |   76 | `bones`  | Bony                 |
+|    1 | Skeleton    |  13 |   6 |   4 |   2 |     4 |     - |          15 | 40 gold               |   76 | `bones`  | Bony                 |
 |    2 | Ghoul       |  17 |   7 |   5 |   3 |     6 |     - |           9 | 115 gold              |  114 | `corpse` | Two Claws            |
 |    3 | Banshee     |  20 |   7 |   6 |   4 |     5 |     8 |           7 | 220 gold              |  184 | `corpse` | Wail                 |
 |    4 | Gravecaller |  28 |  10 |   9 |  11 |     5 |     - |           4 | 400 gold              |  342 | `corpse` | Caster: Second Shift |
 |    5 | Vampire     |  60 |  10 |  10 |  17 |     8 |     - |           2 | 1000 gold             |  639 | `corpse` | Life Drain, Mist     |
 |    6 | Late King   | 142 |  15 |  12 |  28 |     6 |     - |           1 | 2200 gold + 1 essence | 1482 | `bones`  | Royal Dread          |
 
-One week of all six dwellings: 9005 gold, 1 essence; fight value 7582. The
+One week of all six dwellings: 8975 gold, 1 essence; fight value 7582. The
 slowest creature has Speed 4, so a full army moves 1500 a day.
-Stats, costs and growth are those of [CREATURES_V3.md](CREATURES_V3.md) section 13 (bead `border_marches-bzc.191`).
+Stats, costs and growth are those of [CREATURES_V3.md](CREATURES_V3.md) section 13 (bead `border_marches-bzc.191`),
+but the Skeleton: 40 gold since balance round 6 ([BALANCE.md](BALANCE.md)
+section 12; it was 42, and the Restless won 35-41% early).
 
 ## 5. Abilities
 

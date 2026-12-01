@@ -3,10 +3,11 @@
 Status: beads `border_marches-bzc.24` (round 1, sections 1-7),
 `border_marches-bzc.36` (round 2, section 8), `border_marches-bzc.38`
 (round 3, section 9), 2026-11-25, `border_marches-bzc.40` (round 4,
-section 10), 2026-11-26, and `border_marches-bzc.218` (round 5, the Lost
-World, section 11), 2026-11-30. Section 7 lists what round 1 left, 8.6
-what round 2 left, 9.5 what round 3 left, 10.6 what round 4 left, 11.8
-what is left now. Simulations are a design
+section 10), 2026-11-26, `border_marches-bzc.218` (round 5, the Lost
+World, section 11), 2026-11-30, and `border_marches-bzc.220` (round 6, all
+six factions, section 12), 2026-12-01. Section 7 lists what round 1 left,
+8.6 what round 2 left, 9.5 what round 3 left, 10.6 what round 4 left, 11.8
+what round 5 left, 12.9 what is left now. Simulations are a design
 tool, not unit tests: nothing here runs in `npx vitest run`. Every table is
 reproduced by the runner commands next to it.
 
@@ -65,7 +66,8 @@ npm run sim:battles -- --mode balance --hero none --trace "humans v goblins" --s
 node tests/sim/run.mjs ./tests/sim/ledger.ts                # ECONOMY 8.2 and 8.3 ledgers
 ```
 
-Options: `--stage early,mid,late`, `--hero full,nobook,none`, `--limit N`
+Options: `--stage early,mid,late`, `--hero full,nobook,none`, `--from N`
+(the first seed of every pairing, default 1000; round 6), `--limit N`
 (a round limit for every battle), `--a v2:<weight>=<n>,...` (AI weight
 overrides), `--pf <faction>=<policy>` (one faction's own policy),
 `--gear stage|bare` (round 2's heroes or round 1's), `--lean might|magic`
@@ -1014,3 +1016,364 @@ npm run sim:battles -- --mode duels --seeds 20
 - The other five factions keep their imbalances (the Realm 21-33% and the
   Horde 70-74% without heroes in the middle and late game, the Candy
   Kingdom above 60% in four cells): a round for all six.
+
+## 12. Round 6: all six factions (bzc.220)
+
+The first round over all six factions: the Realm and the Horde without
+heroes in the middle and late game (round 4's leftovers), the Candy
+Kingdom's and the Deepforge's own balance plans (FACTION_CANDY 13,
+FACTION_DWARVES 13: their balance beads bzc.118 and bzc.136 never ran),
+round 5's Lost World leftovers and bzc.84's (the might Horde, the Realm's
+middle game with heroes, the late game with heroes). Ten numbers change,
+all faction-local: seven prices and three hero classes' starting kit. No
+creature's stats, no rule and no battle AI weight changed.
+
+### 12.1 Before
+
+"Before" is main at cfe3bcb (round 5 merged). The battles are deterministic,
+so the report is round 5's 11.4 table to the point. Report, 20 seeds per
+ordered pairing (`--mode report --seeds 20 --matrix`, one process per cell;
+a faction cell is 200 battles, about plus or minus 3.5 points); out of the
+40-60% band in bold:
+
+| Stage | Heroes |  Realm | Restless |  Horde |  Candy | Deepforge | Lost World | Att win |
+| ----- | ------ | -----: | -------: | -----: | -----: | --------: | ---------: | ------: |
+| early | full   |     42 |       41 | **61** |     56 |        53 |         48 |      54 |
+| early | nobook |     45 |   **37** |     50 | **64** |        53 |         52 |      53 |
+| early | none   |     46 |   **35** |     52 | **66** |        45 |         58 |      53 |
+| mid   | full   |     42 |       55 |     55 |     53 |        56 |         41 |      48 |
+| mid   | nobook |     48 |       50 |     44 | **62** |        50 |         48 |      49 |
+| mid   | none   | **33** |       47 | **70** |     53 |        42 |         56 |      47 |
+| late  | full   |     53 |       45 |     44 |     55 |        58 |         47 |      52 |
+| late  | nobook |     51 |       46 |     44 | **61** |        50 |         50 |      49 |
+| late  | none   | **21** |       54 | **74** |     59 |        41 |         52 |      50 |
+| all   | pooled | **42** |       45 |     55 | **59** |        50 |         50 |      51 |
+
+Eleven of the 54 faction cells were outside 40-60%, five outside 35-65%.
+Pooled over all nine cells (360 battles a pairing, about plus or minus 2.6),
+the row faction's win rate against the column:
+
+|            | Realm | Restless | Horde | Candy | Deepforge | Lost World |
+| ---------- | ----: | -------: | ----: | ----: | --------: | ---------: |
+| Realm      |     - |       50 |    36 |    34 |        43 |         47 |
+| Restless   |    50 |        - |    39 |    36 |        54 |         47 |
+| Horde      |    64 |       61 |     - |    41 |        54 |         53 |
+| Candy      |    66 |       64 |    59 |     - |        42 |         63 |
+| Deepforge  |    58 |       46 |    46 |    58 |         - |         40 |
+| Lost World |    53 |       53 |    48 |    37 |        60 |          - |
+
+The duel tool (`tools/balance/duels.ts`) is unchanged by this round, because
+no creature's stats changed: tier ladder plain +16 to +44 (mean +33),
+drilled +13 to +75 (mean +37), **0 inversions of 30** both ways; same tier
+against the other five factions (plain) within 25 except the Realm's tier 1
+(-30), the Restless's tiers 3 (-28) and 5 (-25), the Horde's tiers 4 (-35)
+and 5 (-25), the Candy Kingdom's tier 3 (-26) and the Deepforge's tiers 1
+(+31) and 5 (+36); faction means -2, -10, -6, +6, +8, +5. These are the
+bzc.191 and bzc.218 numbers; the levers that would move them are stats, and
+the report did not need them (12.6).
+
+What the first measurements showed:
+
+- **The Realm's strength is its heroes, the Horde's its creatures.** The
+  Realm against the Horde late was 8% without heroes and 53% with heroes
+  without books (`nobook`). With round 1's bare heroes (`--gear bare`:
+  pattern stats, no level-up skills, feats or artifacts) it was 35% and
+  28% with books: the Realm's level-up skills carry it. The Commands are
+  worth 5-10 points either way (`--pf <faction>=v2-nohero`).
+- **Gang Up is not the Horde's edge.** At most +6 instead of +9: Horde late
+  without heroes 74% to 72%.
+- **The Horde with heroes is two factions.** With every hero leaning one way
+  (`--lean`), the might Horde (the Warlord) won 55 / 42 / 33% early, mid and
+  late; the magic Horde (the Weatherwitch) 72 / 67 / 47%.
+
+### 12.2 The changes
+
+| What                                   | Was                   | Now               | Why                                                                                                                                                                                                               |
+| -------------------------------------- | --------------------- | ----------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Squire (`factionCreatures.ts`)         | 45 gold               | 42 gold           | The Realm early (42-46%); alone it moved the Realm's early cells +5, +6, +6                                                                                                                                       |
+| Man-at-Arms                            | 220 gold              | 200 gold          | The Realm without heroes late (21%); 190 alone moved it +11; 200 with the Knight                                                                                                                                  |
+| Knight                                 | 1000 gold             | 900 gold          | The same cell; alone +11. Tier 5 fight value per 1000 gold 658 to 731 (the Ogre's is now 699)                                                                                                                     |
+| Skeleton                               | 42 gold               | 40 gold           | The Restless early (35-41%); 39 gold moved its early cells +11, +6, +8, so 40 is a step short of it                                                                                                               |
+| Boomshaman                             | 380 gold              | 400 gold          | The Horde without heroes late; 440 alone moved it 74% to 65%. Its week's price is now the other casters' (1600)                                                                                                   |
+| Ogre                                   | 950 gold              | 1100 gold         | The Horde without heroes (70% mid, 74% late): the Ogre was the best tier 5 per gold (809 fight value per 1000, the others 639-698; now 699). Alone 74% to 63% late. CREATURES_V3 5.2 had proposed 1100            |
+| Gingerbread Man                        | 42 gold               | 44 gold           | The Candy Kingdom early (56-66%) and without books (61-64%). 46 overshot (early with heroes 52% to 39% over 60 seeds); 44 leaves every Kingdom cell at 46-59%                                                     |
+| Warlord starting skills (`classes.ts`) | Onslaught, Wayfaring  | Onslaught, Banner | The might Horde (bzc.84; 33-42% mid and late): Leadership 1 for Logistics 1, a battle skill as every other might class's second but the Chieftain's had. Might Horde 42 / 33% to 64 / 57% mid and late (one lean) |
+| Weatherwitch starting page             | Thunderclap           | Jolt              | The magic Horde early (72%): Thunderclap (12 + 6 P on seven hexes) hits two to four stacks at Power 3-5. Horde early with heroes -6, mid -4. Old Mother Squall keeps Thunderclap (her specialty page)             |
+| Chieftain starting skills              | Onslaught, Trailcraft | Onslaught, Banner | The Lost World's middle game with heroes (41%; round 5's leftover): Leadership 1 for Pathfinding 1. Its cells with heroes +3, +5, +2 and without books +7 mid                                                     |
+
+The Realm's week is now 8823 gold (was 9205), the Restless's 8975 (9005),
+the Horde's 9300 (8920), the Candy Kingdom's 9065 (9035). FACTION_HUMANS 4,
+FACTION_UNDEAD 4, FACTION_GOBLINS 4 and 7, FACTION_CANDY 4, FACTION_LOST_WORLD
+7, CREATURES_V3 13.2 and 13.3 and ECONOMY 8.1 follow. ECONOMY 8.2 and 8.3
+(week 1 ledgers, tier 6 dates) are still bzc.191's, as before this round.
+Prices do not enter a guard's fight value, so no map fingerprint moved;
+six unit test files pinned a price or the Chieftain's skills (12.8).
+
+### 12.3 The levers
+
+One variant per row, `--tweak` or a scratch copy of the source, 20 seeds,
+only the pairings of the faction in question (the rest from "before"). The
+faction's own cells:
+
+| Variant (faction: cells)                                          | Before            | After             |
+| ----------------------------------------------------------------- | ----------------- | ----------------- |
+| Horde, late none: Gang Up at most +6                              | 74                | 72                |
+| ... Goblin Attack 5 / Health 7                                    | 74                | 74 / 70           |
+| ... Bomb Chucker 115 / Wolf Rider 230 / Warboss +300              | 74                | 70 / 69 / 67      |
+| ... Boomshaman 440                                                | 74                | 65                |
+| ... **Ogre 1100**                                                 | 74                | 63                |
+| Realm, late none: Longbowman 100 / Squire 40 / Friar 350          | 21                | 27 / 29 / 29      |
+| ... **Knight 900** / **Man-at-Arms 190** / Dragonslayer 2100 gold | 21                | 32 / 32 / 32      |
+| Candy, early full, nobook, none; mid full, nobook; late nobook    | 56 64 66 53 62 61 | -                 |
+| ... Stuck clock 1 (Sticky, Come In, Dear, Flypaper)               |                   | 49 57 57 47 51 51 |
+| ... Sitting Ducks x 125%                                          |                   | 55 64 64 52 62 61 |
+| ... Peppermint Archer 125                                         |                   | 57 63 65 57 60 60 |
+| ... **Gingerbread Man 46** (later 44, 12.4)                       |                   | 50 62 57 54 57 59 |
+| Restless, early full, nobook, none (Sticky 1 at the time)         | 41 40 38          | -                 |
+| ... Banshee 200                                                   |                   | 46 43 41          |
+| ... Skeleton 39                                                   |                   | 52 46 46          |
+
+The Horde's hero, measured on the creature package (Ogre 1100, Knight 900,
+Man-at-Arms 200, Skeleton 40); the Horde's early full, early nobook, mid
+full, mid nobook, late full, late nobook:
+
+| Variant                                        | Horde             |
+| ---------------------------------------------- | ----------------- |
+| creature package only                          | 66 53 54 43 41 43 |
+| Warlord: Bulwark for Wayfaring                 | 69 55 66 57 56 56 |
+| Warlord: Bulwark for Onslaught                 | 65 - 63 54 - 54   |
+| **Warlord: Banner for Wayfaring**              | 64 - 62 52 - 53   |
+| Horde guild cap 4 (was 3)                      | 66 - 54 - 48 -    |
+| Banner and cap 4                               | 63 52 61 52 59 53 |
+| Banner, cap 4 and **the Weatherwitch on Jolt** | 57 - 57 - 58 -    |
+
+Bulwark was the strongest single hero lever of the round (+12 to +15 for
+the Horde, +7 to +11 for the Lost World's Chieftain) and overshot. The
+guild cap moved only the late game with books (+7, the level 18 heroes'
+tier 4 pages); with Banner and Jolt the Horde's late game was already
+there, so the cap stays 3.
+
+**Stuck's clock 1** (FACTION_CANDY 13, item 2: "the first lever if the
+Kingdom locks melee armies too well") took 5-11 points from the Kingdom
+in every cell it was measured in, but with the rest of the package the
+middle and late game without heroes fell to 32% and 37% (from 53% and
+59%): the Kingdom against the Realm attacking late without heroes went
+from 90% to 30%. A stuck stack that cannot walk through the next round is
+the Kingdom's whole plan against big melee armies. **Kept at 2**; the
+Gingerbread Man's price took its place.
+
+The Lost World's Chieftain (round 5's leftover, 41% in the middle game
+with heroes), on the same package; early full, mid full, mid nobook, late
+full: before 50 41 51 50; **Banner for Trailcraft** 53 46 58 52; Bulwark
+59 52 62 57.
+
+### 12.4 After
+
+The committed state, the same runs (seeds 1000-1019), and a second block
+of 20 seeds (`--from 1020`) pooled with the first. Realm / Restless /
+Horde / Candy Kingdom / Deepforge / Lost World, out of the 40-60% band in
+bold; the attacker's rate before, after (first block) and after (40
+seeds):
+
+| Stage | Heroes | Before                              | After, seeds 1000-1019                  | After, 40 seeds                     | Att win      |
+| ----- | ------ | ----------------------------------- | --------------------------------------- | ----------------------------------- | ------------ |
+| early | full   | 42 / 41 / **61** / 56 / 53 / 48     | 42 / 48 / 57 / 52 / 53 / 50             | **38** / 52 / 58 / 46 / 52 / 56     | 54 / 53 / 53 |
+| early | nobook | 45 / **37** / 50 / **64** / 53 / 52 | 47 / 42 / 48 / 55 / 50 / 59             | 44 / 43 / 51 / 52 / 52 / 59         | 53 / 53 / 53 |
+| early | none   | 46 / **35** / 52 / **66** / 45 / 58 | 50 / 43 / 54 / 57 / 41 / 57             | 48 / 45 / 54 / 56 / **39** / 59     | 53 / 49 / 50 |
+| mid   | full   | 42 / 55 / 55 / 53 / 56 / 41         | 46 / 53 / 54 / 52 / 51 / 45             | 45 / 52 / 53 / 48 / 54 / 49         | 48 / 50 / 51 |
+| mid   | nobook | 48 / 50 / 44 / **62** / 50 / 48     | 49 / 50 / 44 / 56 / 46 / 56             | 48 / 49 / 45 / 54 / 48 / 56         | 49 / 48 / 50 |
+| mid   | none   | **33** / 47 / **70** / 53 / 42 / 56 | 46 / 49 / 60 / 49 / 42 / 56             | 43 / 51 / 57 / 50 / 41 / 58         | 47 / 48 / 49 |
+| late  | full   | 53 / 45 / 44 / 55 / 58 / 47         | 51 / 43 / 55 / 53 / 52 / 48             | 52 / 46 / 51 / 49 / 51 / 52         | 52 / 53 / 52 |
+| late  | nobook | 51 / 46 / 44 / **61** / 50 / 50     | 55 / 43 / 50 / 57 / 46 / 50             | 54 / 48 / 47 / 54 / 45 / 52         | 49 / 50 / 52 |
+| late  | none   | **21** / 54 / **74** / 59 / 41 / 52 | **39** / 50 / **63** / 58 / **38** / 53 | **37** / 50 / 59 / 59 / **39** / 56 | 50 / 49 / 49 |
+| all   | pooled | 42 / 45 / 55 / 59 / 50 / 50         | 47 / 47 / 54 / 54 / 46 / 53             | 45 / 48 / 53 / 52 / 47 / 55         | 51 / 50 / 51 |
+
+All 54 cells are inside 35-65% in both blocks (before: five outside),
+and over 40 seeds four are outside 40-60%, none by more than 3 points
+(before: eleven, by up to 19): the Realm with heroes early (38) and
+without heroes late (37), the Deepforge without heroes early and late
+(39). Each faction's pooled rate is 45-55% (before 42-59%); the attacker
+wins 49-53% in every cell (before 47-54%). Pooled over all nine cells and
+both blocks (720 battles a pairing, about plus or minus 1.9), the row
+faction against the column:
+
+|            | Realm | Restless | Horde | Candy | Deepforge | Lost World |
+| ---------- | ----: | -------: | ----: | ----: | --------: | ---------: |
+| Realm      |     - |       51 |    43 |    43 |        45 |         46 |
+| Restless   |    49 |        - |    43 |    45 |        61 |         44 |
+| Horde      |    57 |       57 |     - |    47 |        57 |         45 |
+| Candy      |    57 |       55 |    53 |     - |        40 |         55 |
+| Deepforge  |    55 |       39 |    43 |    60 |         - |         36 |
+| Lost World |    54 |       57 |    55 |    45 |        64 |          - |
+
+Every pairing is inside 35-65% (before 34-66%); two are outside 40-60%,
+both the Deepforge's: against the Lost World (36) and the Restless (39),
+carried by the cells without heroes (12.9).
+
+The Realm against the Horde, pooled: 36% before, 43% now; the Candy
+Kingdom against the Realm 66% to 57%; the Lost World against the Candy
+Kingdom 37% to 45%.
+
+Balance mode with one leaning (`--mode balance --only faction --seeds 40
+--lean might|magic --pairs` the ten Horde pairings; budget 12,000, level
+6), bzc.84's measure: **the might Horde 40% before, 48% now** (round 4: 37%);
+the magic Horde 71% to 63% (the Realm attacking it 13% to 28%). These runs
+and the guards run below had the Gingerbread Man at 46 (its last step,
+44, touches only the Kingdom's pairings).
+
+`--mode tiers`: week fight value per 1000 gold Realm 876 (was 842),
+Restless 809 (806), Horde 834 (869), Candy 825 (828), Deepforge 810, Lost
+World 779. `--mode duels --seeds 20` (equal gold, budget 6000, the battle
+AI), win rates against the other five factions' same tier, before / after
+where they moved: Realm T1 23 / 33, T3 46 / 75; Restless T1 0 / 13, T5
+3 / 21; Horde T1 69 / 80, T5 30 / 1; Candy T1 61 / 26, T3 64 / 55;
+Deepforge T3 64 / 44, T5 47 / 57. Equal-gold duels
+of one stack a side stay a pointer, not a target (section 6): the Ogre's
+1% is one stack without Gang Up's neighbours, and 1100 gold buys 14% fewer
+Ogres than 950.
+
+### 12.5 Guards and auto-combat
+
+The duel tool's guards section is the same as before this round (it reads
+weeks of growth and stats, not prices): good play loses, easy guard, 2 /
+3 / 1 % early, mid and late (aims 4 / 3 / 1), worst faction 3 / 4 / 3 (the
+Lost World late, 2 over three obstacle seeds in 11.5; aims 6 / 4 / 2);
+equal-value guard 39 / 23 / 15 % (aims 45 / 25 / 20). Auto-combat loses at
+most 4 points more than good play except the Lost World's equal-value
+guard mid (30 / 24 on this obstacle seed, 26 / 23 over three in 11.5).
+No fight of 144 is lost both ways.
+
+The report harness's guards mode (`--mode guards --seeds 20 --ratios
+0.5,1.0`: a full hero against a map guard of the generator's roster, all
+six factions; prices change the hero's army, so it can move) is unchanged
+within its noise; win rate / share of fight value lost in the wins, before
+and after:
+
+| Stage, ratio | Before  | After    |
+| ------------ | ------- | -------- |
+| early 0.5    | 100 / 6 | 100 / 5  |
+| early 1.0    | 96 / 20 | 98 / 20  |
+| mid 0.5      | 100 / 2 | 100 / 2  |
+| mid 1.0      | 99 / 15 | 100 / 14 |
+| late 0.5     | 100 / 1 | 100 / 1  |
+| late 1.0     | 100 / 9 | 100 / 9  |
+
+No faction's loss moved more than 4 points in any cell.
+
+### 12.6 Decisions on the plans
+
+FACTION_CANDY 13 (bead bzc.118):
+
+1. **The Rock Candy Dragon** (Crystal Breath at full damage, 2300 gold and
+   1 essence): its week is even against the other tier 6 weeks (-2) and
+   +35 over its own tier 5; the Kingdom late with heroes 55% before, 49%
+   now (40 seeds). **Kept.**
+2. **Stuck's clock (2)** and Sticky's reach: clock 1 measured (12.3);
+   **kept at 2**, melee only.
+3. **Run, Run on a tier 1:** the Gingerbread Men's week is +25 against
+   the other tier 1 weeks; their price went 42 to 44 (12.2). Run, Run
+   itself **kept**.
+4. **Sitting Ducks** x 150%: x 125% moved the Kingdom 2 points at most.
+   **Kept.** **Chewy** (x 50%): the Gummy Bears' week is even against
+   their peers (-3); not varied, **kept**.
+5. **Guild weights and cap, the Bakery and the Commands' reach:** the
+   Kingdom with heroes runs 46-49% now, the band's middle; not varied,
+   **kept**. The Bakery and every faction's town specials are outside
+   the report harness (it builds no towns).
+
+FACTION_DWARVES 13 (bead bzc.136):
+
+1. **Steam** (x (100 + 50 x size), at most 3): 25% a point dropped the
+   Deepforge 10-15 points (early without heroes 45 to 34, mid with
+   heroes 56 to 46, mid without 42 to 27) and its duel tool peers mean +8
+   to +1; a maximum of 2 changed no duel (a stack seldom stokes three
+   times). **Kept.**
+2. **The Repair Yard and the Great Boiler** are town buildings, outside
+   the report harness as above. **Kept**, not measured.
+3. **Shellburst with Spotter and Steam, and Armour Piercing:** the Mortar
+   week is +15 against its peers plain, +53 drilled (the largest drilled
+   peer number) with no inversion (T5 v T4 drilled +13). **Kept**; a
+   candidate for the next Drill pass.
+4. **The Ironclad** (Turret, 1600 gold, 2 ore, 1 essence): its week is -22
+   against the other tier 6 weeks, and the Deepforge late with heroes
+   wins 51% (58% before). **Kept.**
+5. **Speed 3 on the Mortar and the Steam Tank:** superseded; CREATURES_V3
+   13 gave both Speed 4, so a full Deepforge army moves 1500 like the
+   others.
+6. **Guild weights and cap, both Commands:** the Deepforge with heroes
+   runs 51-54% in every stage; **kept**.
+
+Bead bzc.84 (round 4's leftovers):
+
+- **The might Horde: 40% to 48%** in balance mode (Warlord Banner; 12.4).
+- **The Realm's middle game with heroes: 42% to 45%** (40 seeds; 46% on
+  the first block) (the cheaper Squire,
+  Man-at-Arms and Knight; the Accord book was not changed: the creature
+  prices closed the cell).
+- **The late game with heroes: Realm 53 to 52, Restless 45 to 46** (40
+  seeds): both
+  inside 40-60% since round 5; nothing aimed at them.
+
+Round 5's leftovers: the Lost World's middle game with heroes 41% to 49%
+(40 seeds; Chieftain Banner); the Lost World against the Deepforge without heroes and
+against the Candy Kingdom late without heroes stay wide (12.9).
+
+### 12.7 How the runs were made
+
+About 45 variants: `--tweak` for prices, scratch copies of the source for
+rules and hero classes (Stuck's clock, Sitting Ducks, Gang Up, Steam,
+starting skills and pages, the guild cap), each with `--pairs` limited to
+the faction's ten pairings, `--lean` for the Horde's two classes, and the
+duel tool for Steam and Tight Knot. The runner gained `--from N` (the first
+seed of every pairing) for the second block. No run had an illegal action.
+
+```text
+npm run sim:battles -- --mode report --seeds 20 --matrix --stage mid --hero none
+npm run sim:battles -- --mode report --seeds 20 --matrix --stage mid --hero none --from 1020
+npm run sim:battles -- --mode report --seeds 20 --matrix --stage late --hero none --pairs "goblins v humans,humans v goblins" --tweak ogre.cost.gold=1100
+npm run sim:battles -- --mode balance --only faction --seeds 40 --lean might --pairs "goblins v humans,humans v goblins"
+npm run sim:battles -- --mode guards --seeds 20 --ratios 0.5,1.0
+npm run sim:battles -- --mode tiers
+npm run sim:battles -- --mode duels --seeds 20
+node tools/sim/run-ts.mjs tools/balance/duels.ts --section values,tiers,peers,armies,guards
+node tools/sim/run-ts.mjs tools/balance/duels.ts --rules drilled --section tiers,peers
+```
+
+### 12.8 Tests
+
+Pins that moved with a price, each with a one-line reason in the test:
+`tests/core/game/town.test.ts` (ten Squires; thirteen Squires one gold
+short), `tests/core/game/recruit-all.test.ts` (the plan's cost; the gold
+that buys three Knights and four Men-at-Arms), `tests/core/game/newGame.test.ts`
+(the treasury after fourteen Squires), `tests/data/factions-data.test.ts`
+and `tests/data/candy-data.test.ts` (weekly totals), and
+`tests/data/lost-world-data.test.ts` (the Chieftain's starting skills).
+
+### 12.9 Remaining imbalances
+
+- **The Deepforge without heroes: 39-41%** in every stage (before 41-45),
+  and against the Lost World 13-22% without heroes (pooled 36%, before
+  40%): a speed matchup, as round 5 found. Steam is the Deepforge's own
+  lever and its 25% step costs 10-15 points everywhere; the next
+  candidates are the Ironclad (its week -22 against the other tier 6
+  weeks) or a Deepforge creature that matters without heroes.
+- **The Realm with heroes early: about 38%** (60 seeds: 37% before, 38-40%
+  now) and **without heroes late: 37%** (21% before). The cheaper Squire
+  did not reach the early game with heroes; the Realm's level 5 heroes
+  (the Accord book, bzc.84) are the next candidate.
+- **The magic Horde** in balance mode: 63% (71% before), the Realm
+  attacking it 28%. The Weatherwitch's guild book is the rest of it.
+- **The Lost World pooled 55%**, the band's edge, and 52-59% without books
+  and without heroes; the Chieftain's Banner gave it 3-7 points.
+- **The duel tool's peers** outside 25, unchanged (no stats changed): the
+  Realm's tier 1 (-30), the Restless's tier 3 (-28), the Horde's tier 4
+  (-35), the Candy Kingdom's tier 3 (-26), the Deepforge's tiers 1 (+31)
+  and 5 (+36); the drilled Mortars +53. **The Ogre at equal gold** wins 1%
+  of tier 5 duels (`--mode duels`).
+- **Town specials** (the Bakery, the Repair Yard, the Great Boiler and every
+  other faction's) and Drills are outside the report harness; no run here
+  measures them.
+- ECONOMY 8.2 and 8.3 are still bzc.191's (as before this round).
+- The Lost World's auto-combat at the equal-value guard mid is 6 points
+  worse than good play on the duel tool's one obstacle seed (3 over three,
+  11.5); every other faction and cell is within 5.

@@ -4,8 +4,9 @@ Status: in the game and playable since the integration bead
 (`border_marches-bzc.135`, 2026-11-27), from the design of bead
 `border_marches-bzc.128`; the beads of
 [section 14](#14-implementation-beads) built it (beads 5 and 7 as one).
-Not yet balanced: the balance bead (8, bzc.136, simulations on the user's
-go-ahead) may move any number here. Traits and abilities revised by
+Balanced in round 6 ([BALANCE.md](BALANCE.md) section 12, bead
+`border_marches-bzc.220`, which took in the balance bead 8, bzc.136): no
+Deepforge number changed. Traits and abilities revised by
 [CREATURES_V3.md](CREATURES_V3.md) (bead `border_marches-bzc.189`,
 2026-11-28). Written in the terms of [RULES_V2.md](RULES_V2.md), which
 governs. Damage and kills follow
@@ -673,6 +674,13 @@ later work item, and matchups need the sims (on the user's go-ahead).
 5. Speed 3 on the Mortar and the Steam Tank: a 1450 army on the map against
    the 1500 of every other faction.
 6. Guild weights and cap, and both Commands' reach.
+
+**Round 6** ([BALANCE.md](BALANCE.md) section 12.6) measured the items and
+kept every number: Steam at 25% a point took 10-15 points from the
+Deepforge and a maximum of 2 changed nothing; the Ironclad, Shellburst and
+the guild stay (the Deepforge with heroes wins 53% in every stage); Speed 3
+is superseded (both machines have Speed 4); the Repair Yard and the Great
+Boiler are outside the report harness and were not measured.
 
 **Method.** The sim harness gains the Deepforge (`tests/sim/armies.ts`),
 then `npm run sim:battles -- --mode report --seeds 20 --matrix` over the

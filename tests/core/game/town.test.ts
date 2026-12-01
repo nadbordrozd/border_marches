@@ -212,7 +212,8 @@ describe("income and growth", () => {
 describe("recruit", () => {
   it("sends recruits to the garrison when the hero is away", () => {
     const { state } = ok(recruit(start(), "t", "squire", 10));
-    expect(state.players[0]!.resources.gold).toBe(7500 - 10 * 45);
+    // Squires at 42 gold since balance round 6.
+    expect(state.players[0]!.resources.gold).toBe(7500 - 10 * 42);
     expect(state.towns["t"]!.dwellings.squire!.available).toBe(4);
     // On top of the starting militia of 14 (RULES_V2 5.5).
     expect(state.towns["t"]!.garrison[0]).toEqual({
@@ -252,11 +253,12 @@ describe("recruit", () => {
     expect(errorOf(recruit(s, "t", "squire", 15))).toBe("stock");
     expect(errorOf(recruit(s, "t", "squire", 0))).toBe("bad-count");
     expect(errorOf(recruit(s, "t", "man-at-arms", 1))).toBe("no-dwelling");
+    // 13 Squires cost 546 (42 each since balance round 6).
     expect(
-      errorOf(recruit(withResources(s, { gold: 584 }), "t", "squire", 13)),
+      errorOf(recruit(withResources(s, { gold: 545 }), "t", "squire", 13)),
     ).toBe("resources");
     expect(
-      ok(recruit(withResources(s, { gold: 585 }), "t", "squire", 13)).state
+      ok(recruit(withResources(s, { gold: 546 }), "t", "squire", 13)).state
         .players[0]!.resources.gold,
     ).toBe(0);
   });

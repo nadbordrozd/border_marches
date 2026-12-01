@@ -348,7 +348,8 @@ describe("Classes, Commands and named heroes (sections 7, 8)", () => {
     expect(bc.pattern.join(" ")).toBe(
       "power lore power attack power lore defense power lore attack",
     );
-    expect(chief.startingSkills).toEqual(["onslaught", "trailcraft"]);
+    // Banner in place of Trailcraft since balance round 6 (BALANCE.md 12).
+    expect(chief.startingSkills).toEqual(["onslaught", "banner"]);
     expect(bc.startingSkills).toEqual(["greencraft", "wayfaring"]);
     expect(bc.startingPage).toBe("nettle");
     // Clock 0 for both; Offence leads the Chieftain, Bloom the Beastcaller.

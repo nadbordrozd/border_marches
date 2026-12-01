@@ -13,6 +13,8 @@
  *                       (the fast mode of bead bzc.37), v2-nohero (no
  *                       hero acts), or v2:<weight>=<n>,... overrides.
  *   --seeds 20          seeds per matchup
+ *   --from 1000         the first seed of every pairing in report and
+ *                       guards modes (a fresh block: --from 1020)
  *   --budget 12000      army budget in gold equivalents (tests/sim/armies.ts)
  *   --level 6           hero level
  *   --only faction|neutral   restrict the matchups
@@ -211,6 +213,9 @@ function describe(state: BattleState, action: BattleAction): string {
 
 /** Round limit override for every battle of the run (--limit). */
 let limitOverride: number | undefined;
+
+/** The first seed of every faction pairing and guard cell (--from; default 1000). */
+let seedFrom = 1000;
 
 /** One faction's own policy in the report (--pf <faction>=<spec>). */
 const factionPolicy: Partial<Record<Faction, Policy>> = {};
@@ -475,7 +480,7 @@ function tallyFactions(
     const [att, , def] = m.name.split(" ") as [Faction, string, Faction];
     const pair = { games: 0, att: 0 };
     for (let i = 0; i < seeds; i++) {
-      const r = play(m.setup(1000 + i), {
+      const r = play(m.setup(seedFrom + i), {
         attacker: factionPolicy[att] ?? policy,
         defender: factionPolicy[def] ?? policy,
       });
@@ -568,7 +573,7 @@ function guardsMode(
       for (const m of neutralMatchups(budget, level, ratio, ring)) {
         const row = { games: 0, wins: 0, rounds: 0, limit: 0, lost: 0 };
         for (let i = 0; i < seeds; i++) {
-          const r = play(m.setup(1000 + i), {
+          const r = play(m.setup(seedFrom + i), {
             attacker: policy,
             defender: policy,
           });
@@ -838,6 +843,7 @@ export function main(args: readonly string[]): number {
   const level = Number(opt.get("level") ?? "6");
   const ratio = Number(opt.get("guard") ?? "0.8");
   const only = opt.get("only");
+  seedFrom = Number(opt.get("from") ?? "1000");
   const limit = opt.get("limit");
   limitOverride = limit === undefined ? undefined : Number(limit);
   const gearOpt = opt.get("gear") ?? "stage";

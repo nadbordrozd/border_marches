@@ -3,9 +3,9 @@
 Status: in the game and playable since the integration bead
 (`border_marches-bzc.117`, 2026-11-27), from the design of bead
 `border_marches-bzc.109`; the beads of
-[section 14](#14-implementation-beads) built it. Not yet balanced: the
-balance bead (8, bzc.118, simulations on the user's go-ahead) may move any
-number here. Traits and abilities revised by
+[section 14](#14-implementation-beads) built it. Balanced in round 6
+([BALANCE.md](BALANCE.md) section 12, bead `border_marches-bzc.220`, which
+took in the balance bead 8, bzc.118): the Gingerbread Man costs 44 gold. Traits and abilities revised by
 [CREATURES_V3.md](CREATURES_V3.md) (bead `border_marches-bzc.189`,
 2026-11-28). Written in the terms of
 [RULES_V2.md](RULES_V2.md), which governs. Damage and kills follow
@@ -134,16 +134,18 @@ Heave-Ho, the Change Places page, Come In, Dear).
 
 | Tier | Unit              |  HP | Atk | Def | Dmg | Speed | Shots | Growth/week | Cost                  |   FV | Abilities             |
 | ---: | ----------------- | --: | --: | --: | --: | ----: | ----: | ----------: | --------------------- | ---: | --------------------- |
-|    1 | Gingerbread Man   |   9 |   6 |   3 |   3 |     6 |     - |          15 | 42 gold               |   75 | Run, Run              |
+|    1 | Gingerbread Man   |   9 |   6 |   3 |   3 |     6 |     - |          15 | 44 gold               |   75 | Run, Run              |
 |    2 | Peppermint Archer |  16 |   7 |   3 |   3 |     5 |    10 |           9 | 115 gold              |  130 | Sitting Ducks         |
 |    3 | Taffy Wrangler    |  18 |   6 |   7 |   4 |     6 |     - |           7 | 210 gold              |  140 | Lasso                 |
 |    4 | Sugarplum         |  36 |   9 |  10 |  11 |     6 |     - |           4 | 400 gold              |  388 | Caster: Late Bell     |
 |    5 | Gummy Bear        |  90 |  11 |  12 |  10 |     4 |     - |           2 | 1000 gold             |  645 | Chewy                 |
 |    6 | Rock Candy Dragon | 167 |  14 |  13 |  31 |     7 |     - |           1 | 2300 gold + 1 essence | 1691 | Crystal Breath, Flies |
 
-One week of all six dwellings: 9035 gold, 1 essence; fight value 7808 on
+One week of all six dwellings: 9065 gold, 1 essence; fight value 7808 on
 paper: Crystal Breath, Chewy (half of one blow a round), Lasso and Sticky
-are not in the fight value formula. Stats, costs and growth are those of [CREATURES_V3.md](CREATURES_V3.md) section 13 (bead `border_marches-bzc.191`).
+are not in the fight value formula. Stats, costs and growth are those of [CREATURES_V3.md](CREATURES_V3.md) section 13 (bead `border_marches-bzc.191`),
+but the Gingerbread Man: 44 gold since balance round 6 ([BALANCE.md](BALANCE.md)
+section 12; it was 42, and the Kingdom won 61-66% in four report cells).
 The slowest creature has Speed 4 (Gummy Bears), so a full army moves 1500 a
 day; an early army of Gingerbread Men and Peppermint Archers moves 1550.
 
@@ -570,6 +572,13 @@ go-ahead).
 4. Sitting Ducks (x 150%; x 125% is the step down) and Chewy (x 50%).
 5. Guild weights and cap, the Bakery, and both Commands' reach (C + 4
    hexes for Come In, Dear).
+
+**Round 6** ([BALANCE.md](BALANCE.md) section 12.6) measured the five
+items: the Dragon, Sitting Ducks, Chewy, the guild and the Commands are
+kept; Stuck's clock 1 overshot (the Kingdom without heroes fell to 32-37%
+in the middle and late game) and stays 2; the Gingerbread Man went from 42
+to 44 gold, which brought the Kingdom from 53-66% to 46-59% in every report
+cell. The Bakery is outside the report harness and was not measured.
 
 **Method.** The sim harness gains the Kingdom (`tests/sim/armies.ts`), then
 `npm run sim:battles -- --mode report --seeds 20 --matrix` over the twelve

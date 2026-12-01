@@ -59,7 +59,8 @@ describe("Candy Kingdom roster (section 4)", () => {
       week[3]! += c.growth * (c.cost.essence ?? 0);
       week[4]! += c.growth * c.fightValue;
     }
-    expect(week).toEqual([9035, 0, 0, 1, 7808]);
+    // Gingerbread Men at 44 gold since balance round 6 (BALANCE.md 12).
+    expect(week).toEqual([9065, 0, 0, 1, 7808]);
   });
 
   it("abilities registered, sweets for remains, sprites as section 10.2", () => {

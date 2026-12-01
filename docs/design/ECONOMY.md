@@ -197,22 +197,26 @@ pile (7), an ore pile (4) and essence crystals (3).
 
 Fight value (FV) is GAME_DESIGN 8.2. Gold per FV is the gold price alone.
 Stats and prices are those of [CREATURES_V3.md](CREATURES_V3.md) section 13
-(bead `border_marches-bzc.191`); the economy call is there.
+(bead `border_marches-bzc.191`); the economy call is there. Balance round 6
+([BALANCE.md](BALANCE.md) section 12) changed seven prices: the Squire 45
+to 42, the Man-at-Arms 220 to 200, the Knight 1000 to 900, the Skeleton 42
+to 40, the Boomshaman 380 to 400, the Ogre 950 to 1100 and the Gingerbread
+Man 42 to 44.
 
 | Tier | Realm                          | Restless                    | Horde                         | Candy                               | Deepforge                        | Lost World              |
 | ---: | ------------------------------ | --------------------------- | ----------------------------- | ----------------------------------- | -------------------------------- | ----------------------- |
-|    1 | Squire 45 (0.56)               | Skeleton 42 (0.55)          | Goblin 30 (0.50)              | Gingerbread Man 42 (0.56)           | Tinker 44 (0.56)                 | Caveman 40 (0.57)       |
+|    1 | Squire 42 (0.53)               | Skeleton 40 (0.53)          | Goblin 30 (0.50)              | Gingerbread Man 44 (0.59)           | Tinker 44 (0.56)                 | Caveman 40 (0.57)       |
 |    2 | Longbowman 115 (0.88)          | Ghoul 115 (1.01)            | Bomb Chucker 100 (0.77)       | Peppermint Archer 115 (0.88)        | Rivet Gunner 115 (0.94)          | Spitter 115 (0.85)      |
-|    3 | Man-at-Arms 220 (1.10)         | Banshee 220 (1.20)          | Wolf Rider 200 (1.40)         | Taffy Wrangler 210 (1.50)           | Gyrocopter 220 (1.45)            | Raptor 220 (1.59)       |
-|    4 | Friar 400 (1.19)               | Gravecaller 400 (1.17)      | Boomshaman 380 (1.35)         | Sugarplum 400 (1.03)                | Mortar 420 (1.13)                | Shaman 400 (1.17)       |
-|    5 | Knight 1000 (1.52)             | Vampire 1000 (1.56)         | Ogre 950 (1.24)               | Gummy Bear 1000 (1.55)              | Steam Tank 1000 + 1 o (1.25)     | Triceratops 1000 (1.50) |
+|    3 | Man-at-Arms 200 (1.00)         | Banshee 220 (1.20)          | Wolf Rider 200 (1.40)         | Taffy Wrangler 210 (1.50)           | Gyrocopter 220 (1.45)            | Raptor 220 (1.59)       |
+|    4 | Friar 400 (1.19)               | Gravecaller 400 (1.17)      | Boomshaman 400 (1.42)         | Sugarplum 400 (1.03)                | Mortar 420 (1.13)                | Shaman 400 (1.17)       |
+|    5 | Knight 900 (1.37)              | Vampire 1000 (1.56)         | Ogre 1100 (1.43)              | Gummy Bear 1000 (1.55)              | Steam Tank 1000 + 1 o (1.25)     | Triceratops 1000 (1.50) |
 |    6 | Dragonslayer 2400 + 1 e (1.40) | Late King 2200 + 1 e (1.48) | Orc Warboss 2300 + 2 o (1.35) | Rock Candy Dragon 2300 + 1 e (1.36) | Ironclad 1600 + 2 o + 1 e (1.23) | T-Rex 2300 + 1 e (1.56) |
 
 | Per week, all six dwellings |  Realm | Restless |  Horde |  Candy | Deepforge | Lost World |
 | --------------------------- | -----: | -------: | -----: | -----: | --------: | ---------: |
 | Fight value                 |   8083 |     7582 |   8008 |   7808 |      7667 |       7351 |
-| Gold                        |   9205 |     9005 |   8920 |   9035 |      8471 |       9035 |
-| Gold-equivalent of all      |   9605 |     9405 |   9220 |   9435 |      9471 |       9435 |
+| Gold                        |   8823 |     8975 |   9300 |   9065 |      8471 |       9035 |
+| Gold-equivalent of all      |   9223 |     9375 |   9600 |   9465 |      9471 |       9435 |
 | Tier 6 chain, gold          | 15,000 |   15,000 | 13,800 | 14,950 |    15,000 |     15,000 |
 
 - **A full week costs about 9,400 gold-equivalent** (wood and ore 150,

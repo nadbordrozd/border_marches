@@ -243,7 +243,7 @@ export const CHIEFTAIN: HeroClassDef = {
     },
     2,
   ),
-  startingSkills: ["onslaught", "trailcraft"],
+  startingSkills: ["onslaught", "banner"],
   command: "stampede",
   startingArmy: [
     { creature: "caveman", count: 16 },
@@ -540,7 +540,7 @@ export const WARLORD: HeroClassDef = {
     },
     2,
   ),
-  startingSkills: ["onslaught", "wayfaring"],
+  startingSkills: ["onslaught", "banner"],
   command: "heave-ho",
   startingArmy: [
     { creature: "goblin", count: 19 },
@@ -589,7 +589,7 @@ export const WEATHERWITCH: HeroClassDef = {
     6,
   ),
   startingSkills: ["stormcalling", "packrat"],
-  startingPage: "thunderclap",
+  startingPage: "jolt",
   command: "kaboom",
   startingArmy: [
     { creature: "goblin", count: 12 },
