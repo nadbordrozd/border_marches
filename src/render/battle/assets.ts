@@ -9,6 +9,9 @@ import { FLAG_FRAMES, recolourFlag, waveFrame } from "../map/owner-flag.ts";
 import type { BattleSide } from "../../core/battle/index.ts";
 import type { HeroFigure } from "./heroes.ts";
 import { paintScenery } from "./scenery.ts";
+import { NAVAL_SCENE } from "../../assets/battle-pieces.ts";
+import { paintNavalScene } from "./naval-scene.ts";
+import type { NavalSceneImages, PierLand } from "./naval-scene.ts";
 import type { PaintedScenery, SceneryImages } from "./scenery.ts";
 import {
   FOREST_SETS,
@@ -343,8 +346,9 @@ export interface BattleArt {
   >;
   readonly portraits: ReadonlyMap<string, string>;
   /**
-   * The terrain's backdrop, decals and side scenery (bead bzc.224), or
-   * absent: a terrain without a scene row, or a sea layout.
+   * The terrain's backdrop, decals and side scenery (bead bzc.224), a sea
+   * layout's naval scene (bead bzc.229), or absent: a land terrain
+   * without a scene row.
    */
   readonly scenery?: PaintedScenery;
   /** The heroes leading the sides, where a side has one. */
@@ -389,6 +393,62 @@ async function loadScenery(
   ]);
   const images: SceneryImages = { horizon, clouds, decals, patches, edges };
   return paintScenery(row, images, ground, seed, obstacles);
+}
+
+/**
+ * The naval scene of a sea layout (bead bzc.229), painted for this battle,
+ * with a pier's land half in its terrain's own scene; an image that fails
+ * to load is left out of its list.
+ */
+async function loadNavalScenery(
+  naval: NavalArt,
+  seed: number,
+  pier?: {
+    readonly terrain: GroundTerrain;
+    readonly ground: CanvasImageSource;
+    readonly obstacles: readonly Hex[];
+  },
+): Promise<PaintedScenery> {
+  const art = NAVAL_SCENE;
+  const [horizon, sails, clouds, bulwark, clutter, decals, hatches] =
+    await Promise.all([
+      loadAll(art.horizon),
+      loadAll(art.sails),
+      loadAll(art.clouds),
+      loadAll(art.bulwark),
+      loadAll(art.clutter),
+      loadAll(art.decals),
+      loadAll(art.hatches),
+    ]);
+  const images: NavalSceneImages = {
+    horizon,
+    sails,
+    clouds,
+    bulwark,
+    clutter,
+    decals,
+    hatches,
+  };
+  let land: PierLand | undefined;
+  if (pier !== undefined) {
+    const row = battleScenery(pier.terrain);
+    const [lh, lc, ld, lp, le] = row
+      ? await Promise.all([
+          loadAll(row.horizon),
+          loadAll(row.clouds),
+          loadAll(row.decals),
+          loadAll(row.patches),
+          loadAll(row.edges),
+        ])
+      : [[], [], [], [], []];
+    land = {
+      row,
+      images: { horizon: lh, clouds: lc, decals: ld, patches: lp, edges: le },
+      ground: pier.ground,
+      obstacles: pier.obstacles,
+    };
+  }
+  return paintNavalScene(naval, art, images, seed, land);
 }
 
 /** A mirrored copy of an image (the defender's hero faces left). */
@@ -504,9 +564,11 @@ export async function loadBattleArt(
       return [id, { img, asset }] as const;
     }),
   );
+  // A pier's rocks stand on its land half: that terrain's obstacles.
+  const obstacleTerrain = naval?.land ?? terrain;
   const obstacleEntries = await Promise.all(
     obstacles.map(async (h) => {
-      const art = obstacleArt(terrain, seed, h);
+      const art = obstacleArt(obstacleTerrain, seed, h);
       const img = await loadImage(art.asset);
       return [hexIndex(h), { img, art }] as const;
     }),
@@ -525,12 +587,23 @@ export async function loadBattleArt(
     ? dressNaval(naval.art, await loadNavalImages())
     : undefined;
   const ground = water ?? calmed(terrain, await groundP);
-  // The backdrop, scenery and heroes: land layouts only (the sea's look is
-  // follow-up work, docs/design/BATTLE_SCENE.md).
-  const scenery = naval
-    ? undefined
-    : await loadScenery(terrain, ground, seed, obstacles);
-  const figures = naval ? {} : await loadHeroes(heroes);
+  // The backdrop and scenery: the terrain's on land, the naval scene on a
+  // sea layout (bead bzc.229); the heroes on both.
+  const scenery =
+    naval && dressed
+      ? await loadNavalScenery(
+          dressed,
+          seed,
+          naval.land !== undefined && land !== undefined
+            ? {
+                terrain: naval.land,
+                ground: calmed(naval.land, land),
+                obstacles,
+              }
+            : undefined,
+        )
+      : await loadScenery(terrain, ground, seed, obstacles);
+  const figures = await loadHeroes(heroes);
   return {
     ground,
     ...(scenery !== undefined ? { scenery } : {}),

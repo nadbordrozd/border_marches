@@ -27,6 +27,18 @@ heap), 13 decals (six flower patches, three pebble looks, gravel, a crack,
 a flat stone, loose soil), 4 dirt patches and 2 edge looks (bush, rock
 heap); contact sheet in the bead.
 
+The naval scene (set `battle-naval`, bead `border_marches-bzc.229`, 12
+calls; files `public/assets/battle/naval/`, listed in `NAVAL_SCENE` of
+`src/assets/battle-pieces.ts`): a far island and a far rocky coast
+(Pixen, cropped and downscaled x2 to 118 x 23 and 217 x 37), a distant
+sail (40 x 30), one bulwark bay (generated 128 x 64 with the deck crates
+as style image, cropped to 100 x 44 between its two posts' outer edges so
+the code tiles it with the posts overlapping), 8 upright deck clutter
+pieces (34-51 x 34-45: barrels, a rope heap, a bucket, a net heap, a sea
+chest, cannonballs, a sail roll), 13 flat deck decals (at most 28 px) and
+2 hatch gratings (41-42 x 40). The sky reuses the grass bands and cloud;
+the far sea and the rigging are code.
+
 ## Rules
 
 - **Hierarchy** (ART_DIRECTION section 2): stacks > obstacles > side
@@ -70,3 +82,11 @@ heap); contact sheet in the bead.
   grass obstacle kinds, one call six distinct flower patches.
 - The map boulder as style image made one candidate a near copy of it
   (props-a#4, rejected): pick takes that differ from the style image.
+- The light layer ("the sun is low in the south-west") makes Pixen draw a
+  sun in a side-view landscape (naval isles-a, isles-b, sail-a); leave it
+  out of horizon recipes and say where the light falls in the subject
+  instead.
+- A naval bulwark bay tiles when it is cropped exactly between its two
+  posts' outer edges and the next bay overlaps a whole post; pick a bay
+  whose two posts match and with nothing hanging past them (a lifebuoy
+  past the post, rail-a#3, cannot be cropped to tile).

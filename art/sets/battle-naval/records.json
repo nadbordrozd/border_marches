@@ -1,0 +1,1143 @@
+{
+  "isles-a": {
+    "id": "isles-a",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-b06b4693-2b51-4116-bec8-235cbee9e253",
+    "submittedAt": "2026-12-01T23:33:40.866Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-battle-backdrop.txt",
+          "text": "Class: one piece of far horizon scenery for the backdrop of a strategy game's battlefield, seen from far away at eye level: a long low range whose foot is a straight flat line along the bottom edge of the image and whose top is an uneven skyline, everything above it empty transparent background. Chunky flat colours with one shadow tone, soft calm far shapes, a thin dark outline only along the outer skyline, paler and less saturated than anything standing on the battlefield, like distant scenery in the afternoon sun."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: two or three small low islands far away across the open sea, seen from the side: soft green wooded humps #6f9a7a with #58806e shadows on their right slopes and pale grey-blue rocky shores #9aa8b0 at their feet, wide empty gaps between the islands, each island's foot a straight flat line on the bottom edge of the image, low and long, never more than half of the image tall."
+        }
+      ],
+      "image_size": {
+        "width": 512,
+        "height": 96
+      },
+      "no_background": true,
+      "seed": 229101,
+      "outline": "selective outline",
+      "detail": "low detail",
+      "view": "side",
+      "description": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one piece of far horizon scenery for the backdrop of a strategy game's battlefield, seen from far away at eye level: a long low range whose foot is a straight flat line along the bottom edge of the image and whose top is an uneven skyline, everything above it empty transparent background. Chunky flat colours with one shadow tone, soft calm far shapes, a thin dark outline only along the outer skyline, paler and less saturated than anything standing on the battlefield, like distant scenery in the afternoon sun. Subject: two or three small low islands far away across the open sea, seen from the side: soft green wooded humps #6f9a7a with #58806e shadows on their right slopes and pale grey-blue rocky shores #9aa8b0 at their feet, wide empty gaps between the islands, each island's foot a straight flat line on the bottom edge of the image, low and long, never more than half of the image tall. Must not include: castle, town, house, building, road, path, people, character, creature, animal, flag, text, letters, frame, border, sky, cloud, sun, ground plate, floating island, cliff underside, person, face, ship, boat, platform, platformer level, soil layer, dirt strip, earth cross-section, lighthouse, water surface band, waves."
+    },
+    "at": "2026-12-01T23:33:40.870Z",
+    "candidates": [
+      {
+        "file": "isles-a-0.png",
+        "sha256": "6ab4f0b47a41e093f4366dc8f354c62f163d5f0499359f01fc913afa5ead247c",
+        "width": 512,
+        "height": 96
+      }
+    ]
+  },
+  "isles-b": {
+    "id": "isles-b",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-ab612684-d9e1-45eb-b115-7355b7a8d6eb",
+    "submittedAt": "2026-12-01T23:34:02.370Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-battle-backdrop.txt",
+          "text": "Class: one piece of far horizon scenery for the backdrop of a strategy game's battlefield, seen from far away at eye level: a long low range whose foot is a straight flat line along the bottom edge of the image and whose top is an uneven skyline, everything above it empty transparent background. Chunky flat colours with one shadow tone, soft calm far shapes, a thin dark outline only along the outer skyline, paler and less saturated than anything standing on the battlefield, like distant scenery in the afternoon sun."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: one long low island far away across the open sea, seen from the side: a pale blue-grey rocky peak #8fa3b4 with #74889c shadows near its left end, green wooded slopes #6f9a7a running down to the right, a grey-blue rocky shore #9aa8b0 along its foot, its foot a straight flat line along the bottom edge of the image, pale and calm like far scenery."
+        }
+      ],
+      "image_size": {
+        "width": 512,
+        "height": 96
+      },
+      "no_background": true,
+      "seed": 229102,
+      "outline": "selective outline",
+      "detail": "low detail",
+      "view": "side",
+      "description": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one piece of far horizon scenery for the backdrop of a strategy game's battlefield, seen from far away at eye level: a long low range whose foot is a straight flat line along the bottom edge of the image and whose top is an uneven skyline, everything above it empty transparent background. Chunky flat colours with one shadow tone, soft calm far shapes, a thin dark outline only along the outer skyline, paler and less saturated than anything standing on the battlefield, like distant scenery in the afternoon sun. Subject: one long low island far away across the open sea, seen from the side: a pale blue-grey rocky peak #8fa3b4 with #74889c shadows near its left end, green wooded slopes #6f9a7a running down to the right, a grey-blue rocky shore #9aa8b0 along its foot, its foot a straight flat line along the bottom edge of the image, pale and calm like far scenery. Must not include: castle, town, house, building, road, path, people, character, creature, animal, flag, text, letters, frame, border, sky, cloud, sun, ground plate, floating island, cliff underside, person, face, ship, boat, platform, platformer level, soil layer, dirt strip, earth cross-section, lighthouse, water surface band, waves."
+    },
+    "at": "2026-12-01T23:34:02.371Z",
+    "candidates": [
+      {
+        "file": "isles-b-0.png",
+        "sha256": "2f3277f8ec7c8dbab70a12726d59b243f3ac9cfa57a76b4bda4666f911543a75",
+        "width": 512,
+        "height": 96
+      }
+    ]
+  },
+  "sail-a": {
+    "id": "sail-a",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-22a39e09-4008-42a7-88d1-36598942fe61",
+    "submittedAt": "2026-12-01T23:34:21.493Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: one small far away sailing ship seen from the side on the horizon, tiny and pale like distant scenery: a low dark brown hull #6a5444, two masts with square cream sails #e8e0cc shaded #c4bca8, a thin dark outline, its waterline a straight flat line at the bottom, empty transparent background around it."
+        }
+      ],
+      "image_size": {
+        "width": 128,
+        "height": 96
+      },
+      "no_background": true,
+      "seed": 229103,
+      "outline": "selective outline",
+      "detail": "low detail",
+      "view": "side",
+      "description": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Subject: one small far away sailing ship seen from the side on the horizon, tiny and pale like distant scenery: a low dark brown hull #6a5444, two masts with square cream sails #e8e0cc shaded #c4bca8, a thin dark outline, its waterline a straight flat line at the bottom, empty transparent background around it. Must not include: person, people, character, face, water, waves, sea surface, sun, cloud, island, flag with emblem, text."
+    },
+    "at": "2026-12-01T23:34:21.495Z",
+    "candidates": [
+      {
+        "file": "sail-a-0.png",
+        "sha256": "c87d97a3831835900de296714a689039954026d11c2a910357363869afdb7fc1",
+        "width": 128,
+        "height": 96
+      }
+    ]
+  },
+  "rail-a": {
+    "id": "rail-a",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "f0cbed11-fdd2-4e71-9cba-324e1a39ebd9",
+    "submittedAt": "2026-12-01T23:34:21.578Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-battle-prop.txt",
+          "text": "Class: one prop standing on a ship's deck in a turn-based battle, a chunky object seen from the front with the camera slightly above it, like the chibi creatures that fight beside it: we see its front face and a little of its top, never a plan from straight above. Thick single-colour black outline, big simple shapes, flat colours with one shadow tone, low detail. It stands alone on the empty transparent background with nothing under it: no deck boards, floor, platform or shadow; its bottom is the lowest thing in the image."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: one straight section of a ship's wooden bulwark seen straight from the front, as a sailor on the deck sees it: a low wall of horizontal brown planks #8a5a32 with #5a3a1c shadows, a thick wooden cap rail #9a6a40 with a lit top edge running along the whole top, a row of short round wooden balusters under the cap rail, and one thick square wooden post at the left end and one at the right end. It fills the whole width of the image, about two thirds of the image tall, its bottom a straight line."
+        }
+      ],
+      "style_image": {
+        "source": "file art/masters/battle-props/crates-a-2.png sha256 a1631763471f07b614430ddf651c088dca8915a2e38a11ad3ae759951f180537",
+        "usage": "copy only the thick black outline, the pixel size, the chunky rounded shapes, the warm brown wood colours with one shadow tone and the slightly-from-above viewing angle; not the subject and not the layout"
+      },
+      "image_size": {
+        "width": 128,
+        "height": 64
+      },
+      "no_background": true,
+      "seed": 229201,
+      "style_options": {
+        "color_palette": false,
+        "outline": true,
+        "detail": true,
+        "shading": true
+      },
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one prop standing on a ship's deck in a turn-based battle, a chunky object seen from the front with the camera slightly above it, like the chibi creatures that fight beside it: we see its front face and a little of its top, never a plan from straight above. Thick single-colour black outline, big simple shapes, flat colours with one shadow tone, low detail. It stands alone on the empty transparent background with nothing under it: no deck boards, floor, platform or shadow; its bottom is the lowest thing in the image. Subject: one straight section of a ship's wooden bulwark seen straight from the front, as a sailor on the deck sees it: a low wall of horizontal brown planks #8a5a32 with #5a3a1c shadows, a thick wooden cap rail #9a6a40 with a lit top edge running along the whole top, a row of short round wooden balusters under the cap rail, and one thick square wooden post at the left end and one at the right end. It fills the whole width of the image, about two thirds of the image tall, its bottom a straight line. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, floor, deck planks, ground plate, platform, pedestal, terrain slab, cast shadow, background, person, character, creature, animal, ship, hull from outside, water, sea, deck floor, door, sail, mast, flag, cannon."
+    },
+    "at": "2026-12-01T23:35:28.477Z",
+    "candidates": [
+      {
+        "file": "rail-a-0.png",
+        "sha256": "f65d671f9ff6a68fed903ba95a4eb6ff5c8bac956cf53860a04bc6da62ecc747",
+        "width": 128,
+        "height": 64
+      },
+      {
+        "file": "rail-a-1.png",
+        "sha256": "ce3d40bfcf37d2b8d96478f553456b43fdc5b6a6f73923de5d01f27451ba7fd3",
+        "width": 128,
+        "height": 64
+      },
+      {
+        "file": "rail-a-2.png",
+        "sha256": "b613e7188473767245989f2dbdfcde136e45130648424578ccfde42cd050fe1e",
+        "width": 128,
+        "height": 64
+      },
+      {
+        "file": "rail-a-3.png",
+        "sha256": "4edde058e17db6519f1c74c1f4538c8b754cb900c0f7ea3a151a19ea03a63010",
+        "width": 128,
+        "height": 64
+      }
+    ]
+  },
+  "rail-b": {
+    "id": "rail-b",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "7df0f4bd-8383-4a44-8fc1-f821c601ada4",
+    "submittedAt": "2026-12-01T23:35:28.568Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-battle-prop.txt",
+          "text": "Class: one prop standing on a ship's deck in a turn-based battle, a chunky object seen from the front with the camera slightly above it, like the chibi creatures that fight beside it: we see its front face and a little of its top, never a plan from straight above. Thick single-colour black outline, big simple shapes, flat colours with one shadow tone, low detail. It stands alone on the empty transparent background with nothing under it: no deck boards, floor, platform or shadow; its bottom is the lowest thing in the image."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: one straight section of a ship's wooden bulwark seen straight from the front, from the deck: a wall of horizontal brown planks #8a5a32 with #5a3a1c shadows, one small square window with a dark blue sea view #3f74a3 in a wooden frame in its middle, a thick wooden cap rail #9a6a40 with a lit top edge along the whole top, and one thick square wooden post at the left end and one at the right end. It fills the whole width of the image, about two thirds of the image tall, its bottom a straight line."
+        }
+      ],
+      "style_image": {
+        "source": "file art/masters/battle-props/crates-a-2.png sha256 a1631763471f07b614430ddf651c088dca8915a2e38a11ad3ae759951f180537",
+        "usage": "copy only the thick black outline, the pixel size, the chunky rounded shapes, the warm brown wood colours with one shadow tone and the slightly-from-above viewing angle; not the subject and not the layout"
+      },
+      "image_size": {
+        "width": 128,
+        "height": 64
+      },
+      "no_background": true,
+      "seed": 229202,
+      "style_options": {
+        "color_palette": false,
+        "outline": true,
+        "detail": true,
+        "shading": true
+      },
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one prop standing on a ship's deck in a turn-based battle, a chunky object seen from the front with the camera slightly above it, like the chibi creatures that fight beside it: we see its front face and a little of its top, never a plan from straight above. Thick single-colour black outline, big simple shapes, flat colours with one shadow tone, low detail. It stands alone on the empty transparent background with nothing under it: no deck boards, floor, platform or shadow; its bottom is the lowest thing in the image. Subject: one straight section of a ship's wooden bulwark seen straight from the front, from the deck: a wall of horizontal brown planks #8a5a32 with #5a3a1c shadows, one small square window with a dark blue sea view #3f74a3 in a wooden frame in its middle, a thick wooden cap rail #9a6a40 with a lit top edge along the whole top, and one thick square wooden post at the left end and one at the right end. It fills the whole width of the image, about two thirds of the image tall, its bottom a straight line. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, floor, deck planks, ground plate, platform, pedestal, terrain slab, cast shadow, background, person, character, creature, animal, ship, hull from outside, water below, deck floor, door, sail, mast, flag, cannon, round porthole on a hull."
+    },
+    "at": "2026-12-01T23:36:40.395Z",
+    "candidates": [
+      {
+        "file": "rail-b-0.png",
+        "sha256": "63281aa92f1f98bdff6e648573b20ac786ea5d44270d2399458e327af74f0c65",
+        "width": 128,
+        "height": 64
+      },
+      {
+        "file": "rail-b-1.png",
+        "sha256": "c9ee326b5d8e0623de16a25a3731d6701b490060de599bf20861f57a275cdfe1",
+        "width": 128,
+        "height": 64
+      },
+      {
+        "file": "rail-b-2.png",
+        "sha256": "f7573b74edc63c451c371ee8482426c0cc80cd76170efb432197ae9e19c5ddc5",
+        "width": 128,
+        "height": 64
+      },
+      {
+        "file": "rail-b-3.png",
+        "sha256": "f6523e60c53d82ea057e520617c1ef9708bc78b7e50fc5b5b7154f922a9dcfc2",
+        "width": 128,
+        "height": 64
+      }
+    ]
+  },
+  "clutter-a": {
+    "id": "clutter-a",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "81effb5a-9e02-463c-8cea-5a333af3bc74",
+    "submittedAt": "2026-12-01T23:36:40.550Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-battle-prop.txt",
+          "text": "Class: one prop standing on a ship's deck in a turn-based battle, a chunky object seen from the front with the camera slightly above it, like the chibi creatures that fight beside it: we see its front face and a little of its top, never a plan from straight above. Thick single-colour black outline, big simple shapes, flat colours with one shadow tone, low detail. It stands alone on the empty transparent background with nothing under it: no deck boards, floor, platform or shadow; its bottom is the lowest thing in the image."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: one small thing standing on a ship's deck, each image a different one of these: one fat round wooden barrel #a8743e with dark iron hoops; two barrels side by side; a big coil of thick rope #c8a868 piled up in a round heap; a wooden bucket with an iron band and a rope handle; a heap of brown fishing net #8a7458 with round cork floats; a small wooden sea chest with iron bands; a little pyramid of black iron cannonballs; a rolled cream sail bundle #e8dcc0 tied with rope. About two thirds of the image wide, its front facing the viewer."
+        }
+      ],
+      "style_image": {
+        "source": "file art/masters/battle-props/crates-a-2.png sha256 a1631763471f07b614430ddf651c088dca8915a2e38a11ad3ae759951f180537",
+        "usage": "copy only the thick black outline, the pixel size, the chunky rounded shapes, the warm brown wood colours with one shadow tone and the slightly-from-above viewing angle; not the subject and not the layout"
+      },
+      "image_size": {
+        "width": 64,
+        "height": 64
+      },
+      "no_background": true,
+      "seed": 229301,
+      "style_options": {
+        "color_palette": false,
+        "outline": true,
+        "detail": true,
+        "shading": true
+      },
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one prop standing on a ship's deck in a turn-based battle, a chunky object seen from the front with the camera slightly above it, like the chibi creatures that fight beside it: we see its front face and a little of its top, never a plan from straight above. Thick single-colour black outline, big simple shapes, flat colours with one shadow tone, low detail. It stands alone on the empty transparent background with nothing under it: no deck boards, floor, platform or shadow; its bottom is the lowest thing in the image. Subject: one small thing standing on a ship's deck, each image a different one of these: one fat round wooden barrel #a8743e with dark iron hoops; two barrels side by side; a big coil of thick rope #c8a868 piled up in a round heap; a wooden bucket with an iron band and a rope handle; a heap of brown fishing net #8a7458 with round cork floats; a small wooden sea chest with iron bands; a little pyramid of black iron cannonballs; a rolled cream sail bundle #e8dcc0 tied with rope. About two thirds of the image wide, its front facing the viewer. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, floor, deck planks, ground plate, platform, pedestal, terrain slab, cast shadow, background, person, character, creature, animal, deck boards, ship, mast, treasure, gold, open lid, fire."
+    },
+    "at": "2026-12-01T23:37:47.926Z",
+    "candidates": [
+      {
+        "file": "clutter-a-0.png",
+        "sha256": "9662f7c8705b93b968ef3f9557ea143998cf1ce6242eac67597d06baba37ee4c",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "clutter-a-1.png",
+        "sha256": "4a0a7ac80d272cd20c09036ec70d20bae91862ae0b82e7da041da2d4b643fea2",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "clutter-a-2.png",
+        "sha256": "c84c4193a6079eec3d3a0ada7e5b6b15450c0e8837edaa58234b9cb8123cfec0",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "clutter-a-3.png",
+        "sha256": "004e83259f1648f570dc18e5b25487d334d7b2fd8cefef156e9206ee945d15ea",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "clutter-a-4.png",
+        "sha256": "e96fea35ba30f48faa6c8af1c82d08f8d40f840b79c32421be211be13289dc52",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "clutter-a-5.png",
+        "sha256": "e296358c72cfe82395dd1762990b72dbe34b2decb2cf816ef54d07d198e8e341",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "clutter-a-6.png",
+        "sha256": "da36c662007142e41282ba2c57c908ff028a9858d569d13646dce674aac26e3e",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "clutter-a-7.png",
+        "sha256": "90e7079525d7274e6e4070a5b10dfc1f42076591609604a14b04d46f473ebb24",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "clutter-a-8.png",
+        "sha256": "8c7220c934dc1aeedacea52b640d4a8c295c4c6c1b350cfd417848accb144dfc",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "clutter-a-9.png",
+        "sha256": "23eac9fe84fff298f55ec8cd2663419dade9571d5b872473a1469f0cc5318397",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "clutter-a-10.png",
+        "sha256": "a02dc25a94a4287c6968d9e7124f5c6d905acff2e1b0e7d00d5e2dad1c5ed9d0",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "clutter-a-11.png",
+        "sha256": "660690c5db547c8b6f3d716a3ca2b6671318c0971c403a116f6fc6a286ce84d9",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "clutter-a-12.png",
+        "sha256": "73a6f52dde978657138d94380f8fb240471b30a84fb5fd7ad170ae620cf47672",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "clutter-a-13.png",
+        "sha256": "b777433bd041f38486a9701b6c3f05a0b0cbda496a8bb3e36444e1f15b53694f",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "clutter-a-14.png",
+        "sha256": "f127f8834f34646ffdd9d2147819fe98a241c8f97f171b7f59679a406c9af512",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "clutter-a-15.png",
+        "sha256": "0f02bdc72e8421b3a9f19fe6274695aa6dcd97f08358d2f020eb60ddf87b767d",
+        "width": 64,
+        "height": 64
+      }
+    ]
+  },
+  "decals-a": {
+    "id": "decals-a",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "87ffed93-ffbb-4aaf-abe0-346786c3b848",
+    "submittedAt": "2026-12-01T23:37:48.008Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-battle-decal.txt",
+          "text": "Class: one tiny flat detail lying on the ground of a strategy game's battlefield, seen from high above, so small and low that a soldier walks over it: calm, slightly less saturated than the ground around it, no outline or only a thin dark outline, flat colours with one shadow tone, no height and no cast shadow. It sits directly on the empty transparent background with nothing under it: no grass square, no soil disc."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: one tiny flat thing lying on a ship's wooden deck seen from high above, each image a different one of these: a flat spiral coil of thin rope #c8a868 with #9a7c48 shadows; a small puddle of sea water #6a9cc0 with a pale glint; a dark tar stain #3a2a1c; a loose rope end lying in an S curve; a few scattered wisps of straw #d8c07a; an iron ring bolt set in the planks; a dropped wooden belaying pin. Low and flat, about half of the image wide."
+        }
+      ],
+      "style_image": {
+        "source": "file art/masters/battle-props/crates-a-2.png sha256 a1631763471f07b614430ddf651c088dca8915a2e38a11ad3ae759951f180537",
+        "usage": "copy only the thick black outline, the pixel size, the chunky rounded shapes, the warm brown wood colours with one shadow tone and the slightly-from-above viewing angle; not the subject and not the layout"
+      },
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "seed": 229401,
+      "style_options": {
+        "color_palette": false,
+        "outline": true,
+        "detail": true,
+        "shading": true
+      },
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one tiny flat detail lying on the ground of a strategy game's battlefield, seen from high above, so small and low that a soldier walks over it: calm, slightly less saturated than the ground around it, no outline or only a thin dark outline, flat colours with one shadow tone, no height and no cast shadow. It sits directly on the empty transparent background with nothing under it: no grass square, no soil disc. Subject: one tiny flat thing lying on a ship's wooden deck seen from high above, each image a different one of these: a flat spiral coil of thin rope #c8a868 with #9a7c48 shadows; a small puddle of sea water #6a9cc0 with a pale glint; a dark tar stain #3a2a1c; a loose rope end lying in an S curve; a few scattered wisps of straw #d8c07a; an iron ring bolt set in the planks; a dropped wooden belaying pin. Low and flat, about half of the image wide. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, ground plate, grass square, soil disc, tile, badge, character, creature, building, tall plant, tree, deck boards, plank texture, floor tile, barrel, crate, standing object, person, coin, skull."
+    },
+    "at": "2026-12-01T23:39:46.844Z",
+    "candidates": [
+      {
+        "file": "decals-a-0.png",
+        "sha256": "44884b5c81e39469616cc43e5b43c9230121800b3c605592dd45e858fa12f67b",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "decals-a-1.png",
+        "sha256": "a44573e8e31b574f9bf7d5e1f6d5276dfe0aa76b74271ac2b9d9ed9a8e5bd9fe",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "decals-a-2.png",
+        "sha256": "9d41056da3f312b2afabb41f8bc03e24e2f08515278d00baa4a0dd0cf6c8d2ac",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "decals-a-3.png",
+        "sha256": "ace1b840deac955090e6526d61008546c394d8ba10db81d614de708299240b88",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "decals-a-4.png",
+        "sha256": "91d740ab755d46c3ba9547e14cdf61004f085ab050370f6d7288ef0ff3649bb9",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "decals-a-5.png",
+        "sha256": "dd7989da96f5c82de8c90b10c2bae7802b3f90902760635ec356a825e4022a5c",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "decals-a-6.png",
+        "sha256": "440f71cfc5d5835853d06a393da205cf81acefea34aa7303173953184d25e756",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "decals-a-7.png",
+        "sha256": "534b44b08f9b427b290e2b5da60494f2e19532108c0ea69d43385c1f27db7599",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "decals-a-8.png",
+        "sha256": "727a40cd23164aa074104b934143edeb8eff3c3d4604bda8825375751e10d82d",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "decals-a-9.png",
+        "sha256": "e2cd7f059bb60b8a3a39bd38f7755c3fd5f843bc872b1beda376aabd9fe5de4d",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "decals-a-10.png",
+        "sha256": "edc8537090376e3c58c7def990be7b3f79768f322d84062a77fc8635054ac149",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "decals-a-11.png",
+        "sha256": "50eb8d35d86567bc16f6ffc33f18b2d5d2cee7c5c2ca6ca5818adac5ef5a09ac",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "decals-a-12.png",
+        "sha256": "e8b835f481a3bf6183484a219975cf82d3ca6e5189772c5ad44b23fad5adc4c0",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "decals-a-13.png",
+        "sha256": "c1c9f16cae23fd27a0030eb15cca9884118524845340091e014e8a20d99d3f5e",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "decals-a-14.png",
+        "sha256": "f2773d203fd928cbca2d8cc4822edde35d2ef97fd421d58ee1cd1f1d569cbb25",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "decals-a-15.png",
+        "sha256": "6d242778f21c99b7762f9b59aec679ac874325930607e4ec46aabf157ab22055",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "decals-a-16.png",
+        "sha256": "7a37f7b8d200cc2ad26821aaa2062ab9b89409801c15c42354eb0b5e63394d2a",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "decals-a-17.png",
+        "sha256": "d00cba35cefa8eab3fb1bae8476e47b2005b376d89763322c8a70dcf5a6e860c",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "decals-a-18.png",
+        "sha256": "68f42fee944d57f4cfcbb24e582e680e502f1f37512d22a9de2c9c9dfe235a79",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "decals-a-19.png",
+        "sha256": "20bade72d9d1ca54602319086c15af04cbe7d2d9fe8d8968a0bba054f38be1e7",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "decals-a-20.png",
+        "sha256": "7c4ef017871d4f8743bea87996b107f1c1001afe5a4a473d313c39749763710a",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "decals-a-21.png",
+        "sha256": "d921163de796a8f2622b2d0db0fac1c351768ae52e7383e7078571280585824a",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "decals-a-22.png",
+        "sha256": "012bab8e4271ec8dd54829af1e2a1860163b9e667cb5b1c47f90e46724f0fbb1",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "decals-a-23.png",
+        "sha256": "19ab51698a590d417298c73d74da3fb117b200b5f6e7d45fb47b0ab5a115e382",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "decals-a-24.png",
+        "sha256": "899b69a41600976691df33f9f72afd2d7dd7ef91877d2d2b5149eb1c247c2fa6",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "decals-a-25.png",
+        "sha256": "d5208182af8e38f5de5a35d8449e315020e57301d9ad064b6634b36b440eaf0a",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "decals-a-26.png",
+        "sha256": "9f0b7c270e0c4f4b17a17571be8a2b64f25d668880930edafaa2b7e1e188c7a7",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "decals-a-27.png",
+        "sha256": "905f80dd8efae942c0bc4360ad2808ee17497dd94e414aa2786e5efea4f8a832",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "decals-a-28.png",
+        "sha256": "34733ffcfcb68e57984ababf78670f77e32b84455e3dfb89b1f7618de5e511c2",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "decals-a-29.png",
+        "sha256": "e6dfb5122769ab9f0660beeb1963b4a10f413483d01db32cd9a236fc1d51536c",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "decals-a-30.png",
+        "sha256": "ba5165b12516e0ae6f1e1c80c377123ba55dac23d8bf384aa275c51280310107",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "decals-a-31.png",
+        "sha256": "16d34df765b894194ce74c580fa459c82997580ccebce8053b1857d3a099d1c9",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "decals-a-32.png",
+        "sha256": "d62bf52edd4cdd5ca38ffdd932346b5d46dbe4cafacd89499aa37ba7c15da298",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "decals-a-33.png",
+        "sha256": "9d921982d9d2f7d1fed93d34527a9b5347389464a6b5a6b94f427bed1af05248",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "decals-a-34.png",
+        "sha256": "e562ae6a99d85db22b6d6988e2cdfaa355c936bf957ea46d444e3d839857ff80",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "decals-a-35.png",
+        "sha256": "995a07a568bef4985bb94e857a39a4f49940475a1247748f1042b99aa5ed1944",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "decals-a-36.png",
+        "sha256": "687a3cab207bba2840188ae1d9498e405e3ad08b83f98b9ada962ca86484cdca",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "decals-a-37.png",
+        "sha256": "7d45f37f94701f8b8bcec310490bd2898693bd1f9c936e653056519185d6ed99",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "decals-a-38.png",
+        "sha256": "9097b53ca552f09c0665c6c16f227ec0357e9d5d35f4709bc163c4a37b264f1f",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "decals-a-39.png",
+        "sha256": "a99e8298f5b3297bf2955d293139af9815cbf5db97863e2ac4ccd1a2dac2ae93",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "decals-a-40.png",
+        "sha256": "9e2fbefb24cdaa0243a8e3b3d42b74fe40e855866e9dea2767852c3729b2658b",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "decals-a-41.png",
+        "sha256": "b7c231a3259f46e5f9945c74362c33de96ad579982aed2637f5273566a73f45a",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "decals-a-42.png",
+        "sha256": "5e04870cc68865e029f5bfa22d33cd816ae4e57d253a3f5c3ca9645a505e5c6e",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "decals-a-43.png",
+        "sha256": "b8c1d83c56a654818e1df1dd4a30917fe438d9ec035e1e02f7aad1865ca3859f",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "decals-a-44.png",
+        "sha256": "7300dfb25959bd7400aa1014b3c946fe3f43185fe76147056d6bf3faf88f6152",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "decals-a-45.png",
+        "sha256": "5273ead573ce6a0d0361f4670c2be94f7a9dfad2253259057fbbb05114b4a795",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "decals-a-46.png",
+        "sha256": "074f3e4a0efac70c59c97a2a22a62cb988b3ac799c4c1a7d1af4670a5112d4eb",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "decals-a-47.png",
+        "sha256": "a7cfff1d36de26278116eef564df78b8d9281e3b64ac67e32383ef439edeb475",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "decals-a-48.png",
+        "sha256": "db098fdafcc0946bd530498578c55e9627886af5c1d1269621759e2b1b09295f",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "decals-a-49.png",
+        "sha256": "aacf6d0ea0c0ef7ffc1e3758a8817de79035a7b2078f742a926f78ad1de06dec",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "decals-a-50.png",
+        "sha256": "be44f5210b12599d8a1b84dde6f62d7e16935592d5aa0f1c8b733a4416d12a8d",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "decals-a-51.png",
+        "sha256": "137a4d467aa0b1a81dc69fd8f9784c3f625b1cc2522db68604f77011368897fc",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "decals-a-52.png",
+        "sha256": "2e02ad8fe3e6892264044ab170e80e9f20b0c479a59512108141df948dddaa1f",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "decals-a-53.png",
+        "sha256": "4bed1e6e871feeb2640088ee23fc237b8ce454ef795156b36fdb6dbc8a90eb35",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "decals-a-54.png",
+        "sha256": "1a62ffef124dcef4333dc7998a420f0d406f5376de02b43eadcab693b5db04cf",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "decals-a-55.png",
+        "sha256": "51952008478e3647310f55001cb861fadb763a08bfd4f325ea6f65c00a03402a",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "decals-a-56.png",
+        "sha256": "0de873dca8540bd64ad88514c574074e55813fee9025a51992d6643ecdf195d4",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "decals-a-57.png",
+        "sha256": "f0831f9190d63b64b464bf51977e68628b9d547502dbb864874c750b08a81c75",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "decals-a-58.png",
+        "sha256": "a66ccbafe5374ea851c0d1298169b2590246259b57888d695104ee76d905b0c7",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "decals-a-59.png",
+        "sha256": "224494cf6c36f6d414c422a22b4adffe9674548a0be64f8c02d5636b915435e6",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "decals-a-60.png",
+        "sha256": "82c0bb48d6866ac30d89676ad8855f1189bcf3aad834e9e6727d879df962e7e5",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "decals-a-61.png",
+        "sha256": "b37ba1bde666cbcbd9af3aadd63f79dcbf397abb09ba0e21e0c7c60c85c633af",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "decals-a-62.png",
+        "sha256": "881a591197596e24053b7e938586ec6e84d32520f85f85d41bbbb9dd4e44fb24",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "decals-a-63.png",
+        "sha256": "7f8ec887c2e986778883c4656ac2376862a2dbb13dd96c6f6a23d659a03ccc63",
+        "width": 32,
+        "height": 32
+      }
+    ]
+  },
+  "hatch-a": {
+    "id": "hatch-a",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "ecc68390-cdbb-4c02-9ace-c979b8bb2d36",
+    "submittedAt": "2026-12-01T23:39:46.971Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-battle-decal.txt",
+          "text": "Class: one tiny flat detail lying on the ground of a strategy game's battlefield, seen from high above, so small and low that a soldier walks over it: calm, slightly less saturated than the ground around it, no outline or only a thin dark outline, flat colours with one shadow tone, no height and no cast shadow. It sits directly on the empty transparent background with nothing under it: no grass square, no soil disc."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: one flat square cargo hatch set into a ship's deck seen from high above: a wooden frame #6a4422 with a dark outline around a grating of crossed wooden slats #a8743e with dark square gaps #2e1a0c between them, flat, no height, filling about two thirds of the image."
+        }
+      ],
+      "style_image": {
+        "source": "file art/masters/battle-props/crates-a-2.png sha256 a1631763471f07b614430ddf651c088dca8915a2e38a11ad3ae759951f180537",
+        "usage": "copy only the thick black outline, the pixel size, the chunky rounded shapes, the warm brown wood colours with one shadow tone and the slightly-from-above viewing angle; not the subject and not the layout"
+      },
+      "image_size": {
+        "width": 64,
+        "height": 48
+      },
+      "no_background": true,
+      "seed": 229402,
+      "style_options": {
+        "color_palette": false,
+        "outline": true,
+        "detail": true,
+        "shading": true
+      },
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one tiny flat detail lying on the ground of a strategy game's battlefield, seen from high above, so small and low that a soldier walks over it: calm, slightly less saturated than the ground around it, no outline or only a thin dark outline, flat colours with one shadow tone, no height and no cast shadow. It sits directly on the empty transparent background with nothing under it: no grass square, no soil disc. Subject: one flat square cargo hatch set into a ship's deck seen from high above: a wooden frame #6a4422 with a dark outline around a grating of crossed wooden slats #a8743e with dark square gaps #2e1a0c between them, flat, no height, filling about two thirds of the image. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, ground plate, grass square, soil disc, tile, badge, character, creature, building, tall plant, tree, deck boards around it, plank texture, floor tile, open trapdoor, ladder, barrel, crate, person, coin."
+    },
+    "at": "2026-12-01T23:41:04.571Z",
+    "candidates": [
+      {
+        "file": "hatch-a-0.png",
+        "sha256": "c507856a05f9fd35584e580ed2b3b7028910989ca67d47047172cc182bc76a68",
+        "width": 64,
+        "height": 48
+      },
+      {
+        "file": "hatch-a-1.png",
+        "sha256": "0e45394958137fd57af506de5ca27225ea049c6d60b250529d583f7e3b3cb603",
+        "width": 64,
+        "height": 48
+      },
+      {
+        "file": "hatch-a-2.png",
+        "sha256": "fee89d00fa943305ad8e75b2ac59d41c56639aaac6d1f2d4d47e1e1c06b53c2a",
+        "width": 64,
+        "height": 48
+      },
+      {
+        "file": "hatch-a-3.png",
+        "sha256": "5139d8fa20cc73d95e7f6a487e9d04491daa05889a467d3d4d0288d9e7c6845b",
+        "width": 64,
+        "height": 48
+      },
+      {
+        "file": "hatch-a-4.png",
+        "sha256": "8288538095e21cb0f0c30090a40202484d0e9fd65735d8668f7c09b0beae90ea",
+        "width": 64,
+        "height": 48
+      },
+      {
+        "file": "hatch-a-5.png",
+        "sha256": "510d45db03c0bc4dbc14602bea8ad81a4e96cf04ef25a3a8763ae2a156f432cd",
+        "width": 64,
+        "height": 48
+      },
+      {
+        "file": "hatch-a-6.png",
+        "sha256": "a09baad34721cfa68aa796351323ed4d296be5f8b29678565154ed42ec8844b8",
+        "width": 64,
+        "height": 48
+      },
+      {
+        "file": "hatch-a-7.png",
+        "sha256": "8939b1786bb799e14d19f46ff0cc7e843860fbf5578ee07d70942930278041ce",
+        "width": 64,
+        "height": 48
+      },
+      {
+        "file": "hatch-a-8.png",
+        "sha256": "a79e991eebc31a949329e5c1f4717d3ac7e2d23bb9f7629c0973f15ff4eac088",
+        "width": 64,
+        "height": 48
+      },
+      {
+        "file": "hatch-a-9.png",
+        "sha256": "e8438ea5bac3801c1c1b99b350879b7c96ff4d08c2866a60c54dfd70f17f7761",
+        "width": 64,
+        "height": 48
+      },
+      {
+        "file": "hatch-a-10.png",
+        "sha256": "3ae64622777f9a9489459275ca13fa6d71530dccbe7f0791970c448d8de9da90",
+        "width": 64,
+        "height": 48
+      },
+      {
+        "file": "hatch-a-11.png",
+        "sha256": "26cee09f059b08d7a4b5dfef46a491b51b5c0243c095c91b6fee53c8053e6ee8",
+        "width": 64,
+        "height": 48
+      },
+      {
+        "file": "hatch-a-12.png",
+        "sha256": "3eb3171e4ba96f5370059e2986786d9fe9146fd6ccb48699d20a5b118163f3ca",
+        "width": 64,
+        "height": 48
+      },
+      {
+        "file": "hatch-a-13.png",
+        "sha256": "5f7a79f062671318cdf4dceb5097ec28309391a5964851c7e6e49ba0ebb148e5",
+        "width": 64,
+        "height": 48
+      },
+      {
+        "file": "hatch-a-14.png",
+        "sha256": "bd32acaf719faea2e9bf3c4fd496bc938933c052f32213cc0d918c78adcecf16",
+        "width": 64,
+        "height": 48
+      },
+      {
+        "file": "hatch-a-15.png",
+        "sha256": "418365ebd7f5d06418216e8fe57e9b45757850672aa201e230eef484725d935d",
+        "width": 64,
+        "height": 48
+      }
+    ]
+  },
+  "isles-c": {
+    "id": "isles-c",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-8e1f0670-2e90-4bf8-bc7a-eccdfe30c902",
+    "submittedAt": "2026-12-01T23:42:57.067Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "fragments/class-battle-backdrop.txt",
+          "text": "Class: one piece of far horizon scenery for the backdrop of a strategy game's battlefield, seen from far away at eye level: a long low range whose foot is a straight flat line along the bottom edge of the image and whose top is an uneven skyline, everything above it empty transparent background. Chunky flat colours with one shadow tone, soft calm far shapes, a thin dark outline only along the outer skyline, paler and less saturated than anything standing on the battlefield, like distant scenery in the afternoon sun."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: three small low islands far away across the open sea, seen from the side, wide empty gaps between them: each a soft rounded hump of pale green woods #7fa486 with #648a76 shadows on its right side over a thin pale grey rocky shore #a4b0b6, the biggest one in the middle, all low and long, never more than a third of the image tall, every island's foot on one straight flat line along the bottom edge of the image."
+        }
+      ],
+      "image_size": {
+        "width": 512,
+        "height": 96
+      },
+      "no_background": true,
+      "seed": 229104,
+      "outline": "selective outline",
+      "detail": "low detail",
+      "view": "side",
+      "description": "Class: one piece of far horizon scenery for the backdrop of a strategy game's battlefield, seen from far away at eye level: a long low range whose foot is a straight flat line along the bottom edge of the image and whose top is an uneven skyline, everything above it empty transparent background. Chunky flat colours with one shadow tone, soft calm far shapes, a thin dark outline only along the outer skyline, paler and less saturated than anything standing on the battlefield, like distant scenery in the afternoon sun. Subject: three small low islands far away across the open sea, seen from the side, wide empty gaps between them: each a soft rounded hump of pale green woods #7fa486 with #648a76 shadows on its right side over a thin pale grey rocky shore #a4b0b6, the biggest one in the middle, all low and long, never more than a third of the image tall, every island's foot on one straight flat line along the bottom edge of the image. Must not include: castle, town, house, building, road, path, people, character, creature, animal, flag, text, letters, frame, border, sky, cloud, sun, ground plate, floating island, cliff underside, person, face, ship, boat, platform, platformer level, soil layer, dirt strip, earth cross-section, lighthouse, water surface band, waves."
+    },
+    "at": "2026-12-01T23:42:57.069Z",
+    "candidates": [
+      {
+        "file": "isles-c-0.png",
+        "sha256": "c2a0b4b01dbe6ae267af18f8f028d04396909f61825491d04d94bf2f992900be",
+        "width": 512,
+        "height": 96
+      }
+    ]
+  },
+  "isles-d": {
+    "id": "isles-d",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-2666f868-304d-4f4f-ba52-937d25725361",
+    "submittedAt": "2026-12-01T23:43:33.350Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "fragments/class-battle-backdrop.txt",
+          "text": "Class: one piece of far horizon scenery for the backdrop of a strategy game's battlefield, seen from far away at eye level: a long low range whose foot is a straight flat line along the bottom edge of the image and whose top is an uneven skyline, everything above it empty transparent background. Chunky flat colours with one shadow tone, soft calm far shapes, a thin dark outline only along the outer skyline, paler and less saturated than anything standing on the battlefield, like distant scenery in the afternoon sun."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: a long low far away coast across the open sea, seen from the side: pale blue-grey rocky hills #94a8b8 with #7a8ea2 shadows on their right slopes and a few pale green wooded patches #7fa486, rising gently from the left end to a low rounded top and sinking to the right end, its foot a straight flat line along the whole bottom edge of the image, never more than a third of the image tall."
+        }
+      ],
+      "image_size": {
+        "width": 512,
+        "height": 96
+      },
+      "no_background": true,
+      "seed": 229105,
+      "outline": "selective outline",
+      "detail": "low detail",
+      "view": "side",
+      "description": "Class: one piece of far horizon scenery for the backdrop of a strategy game's battlefield, seen from far away at eye level: a long low range whose foot is a straight flat line along the bottom edge of the image and whose top is an uneven skyline, everything above it empty transparent background. Chunky flat colours with one shadow tone, soft calm far shapes, a thin dark outline only along the outer skyline, paler and less saturated than anything standing on the battlefield, like distant scenery in the afternoon sun. Subject: a long low far away coast across the open sea, seen from the side: pale blue-grey rocky hills #94a8b8 with #7a8ea2 shadows on their right slopes and a few pale green wooded patches #7fa486, rising gently from the left end to a low rounded top and sinking to the right end, its foot a straight flat line along the whole bottom edge of the image, never more than a third of the image tall. Must not include: castle, town, house, building, road, path, people, character, creature, animal, flag, text, letters, frame, border, sky, cloud, sun, ground plate, floating island, cliff underside, person, face, ship, boat, platform, platformer level, soil layer, dirt strip, earth cross-section, lighthouse, water surface band, waves."
+    },
+    "at": "2026-12-01T23:43:33.351Z",
+    "candidates": [
+      {
+        "file": "isles-d-0.png",
+        "sha256": "17987e67eb4d1d70723076d2905a4de0c1f1a3f577c93366e11dd0df0caddb5d",
+        "width": 512,
+        "height": 96
+      }
+    ]
+  },
+  "sail-b": {
+    "id": "sail-b",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-0acf6648-4a78-47ed-bbc5-ae219f16632c",
+    "submittedAt": "2026-12-01T23:44:11.939Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "Subject: one small far away sailing ship seen from the side, alone on an empty transparent background: a low dark brown wooden hull #6a5444 with a thin dark outline, two masts with square cream sails #e8e0cc shaded #c4bca8, tiny and pale like distant scenery, about a third of the image wide, its waterline a straight flat line at the bottom of the ship."
+        }
+      ],
+      "image_size": {
+        "width": 128,
+        "height": 96
+      },
+      "no_background": true,
+      "seed": 229106,
+      "outline": "selective outline",
+      "detail": "low detail",
+      "view": "side",
+      "description": "Subject: one small far away sailing ship seen from the side, alone on an empty transparent background: a low dark brown wooden hull #6a5444 with a thin dark outline, two masts with square cream sails #e8e0cc shaded #c4bca8, tiny and pale like distant scenery, about a third of the image wide, its waterline a straight flat line at the bottom of the ship. Must not include: person, people, character, face, water, waves, sea surface, sea strip, sun, sunset, cloud, island, flag with emblem, text."
+    },
+    "at": "2026-12-01T23:44:11.940Z",
+    "candidates": [
+      {
+        "file": "sail-b-0.png",
+        "sha256": "16194ef35d56c89aa75fcca19af1659af2b2033eb65f87fa16ff0266dcd33f36",
+        "width": 128,
+        "height": 96
+      }
+    ]
+  },
+  "isles-e": {
+    "id": "isles-e",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-6f4f3f5a-5ede-4672-9a87-8a0bce0cf6c9",
+    "submittedAt": "2026-12-01T23:44:51.523Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "fragments/class-battle-backdrop.txt",
+          "text": "Class: one piece of far horizon scenery for the backdrop of a strategy game's battlefield, seen from far away at eye level: a long low range whose foot is a straight flat line along the bottom edge of the image and whose top is an uneven skyline, everything above it empty transparent background. Chunky flat colours with one shadow tone, soft calm far shapes, a thin dark outline only along the outer skyline, paler and less saturated than anything standing on the battlefield, like distant scenery in the afternoon sun."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: one single small low island far away across the open sea, seen from the side: a gentle rounded hump of pale blue-grey rock #94a8b8 with #7a8ea2 shadows on its right side, a cap of pale green woods #7fa486 on top, wider than tall, filling most of the image's width, its foot a straight flat line along the bottom edge of the image."
+        }
+      ],
+      "image_size": {
+        "width": 256,
+        "height": 64
+      },
+      "no_background": true,
+      "seed": 229107,
+      "outline": "selective outline",
+      "detail": "low detail",
+      "view": "side",
+      "description": "Class: one piece of far horizon scenery for the backdrop of a strategy game's battlefield, seen from far away at eye level: a long low range whose foot is a straight flat line along the bottom edge of the image and whose top is an uneven skyline, everything above it empty transparent background. Chunky flat colours with one shadow tone, soft calm far shapes, a thin dark outline only along the outer skyline, paler and less saturated than anything standing on the battlefield, like distant scenery in the afternoon sun. Subject: one single small low island far away across the open sea, seen from the side: a gentle rounded hump of pale blue-grey rock #94a8b8 with #7a8ea2 shadows on its right side, a cap of pale green woods #7fa486 on top, wider than tall, filling most of the image's width, its foot a straight flat line along the bottom edge of the image. Must not include: castle, town, house, building, road, path, people, character, creature, animal, flag, text, letters, frame, border, sky, cloud, sun, ground plate, floating island, cliff underside, person, face, ship, boat, platform, platformer level, soil layer, dirt strip, earth cross-section, lighthouse, water surface band, waves."
+    },
+    "at": "2026-12-01T23:44:51.526Z",
+    "candidates": [
+      {
+        "file": "isles-e-0.png",
+        "sha256": "0fc251c1181f375e51a47f579e22fd121fbaa5c1a6101044d3a0900e0207a950",
+        "width": 256,
+        "height": 64
+      }
+    ]
+  }
+}

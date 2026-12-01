@@ -4,6 +4,7 @@
  * 3.2, for stepped screenshots (`steps=N`). Not a game state: the layout,
  * deck guns and Wet Landing are set as the game layer would set them.
  */
+import type { GroundTerrain } from "../../assets/manifest.ts";
 import type { BattleLayout } from "../../core/battle/index.ts";
 import type {
   BattleSetup as GameBattleSetup,
@@ -55,38 +56,62 @@ const DEFENDERS: Readonly<Record<BattleLayout, GameBattleStack[]>> = {
   ],
 };
 
-/** The sample naval battle of a layout, or null for an unknown name. */
+/**
+ * The sample naval battle of a layout, or null for an unknown name. With
+ * `heroes` (`&armies=a,b`, bead bzc.229) the attacker is that faction
+ * battle's side, and on a layout a hero can defend (deck to deck, a pier
+ * against a ship: NAVAL.md 3.2) so is the defender, deck gun and all;
+ * open water and a pier against swimmers keep their sea stacks.
+ */
 export function navalSampleBattle(
   name: string,
   seed: number,
+  heroes?: Pick<GameBattleSetup, "attacker" | "defender"> | null,
+  /** A pier's land half (`&terrain=`); grass by default. */
+  land: GroundTerrain = "grass",
 ): GameBattleSetup | null {
   const layout = NAVAL_DEBUG_LAYOUTS.find((l) => l === name);
   if (layout === undefined) return null;
   const afloat = layout !== "pier-deck" && layout !== "pier-water";
   const attacker: GameBattleSide = {
-    owner: 0,
-    hero: { id: "debug-captain", attack: 2, defense: 2, name: "Captain" },
-    stacks: REALM,
-    defenseBonus: 0,
-    faction: "humans",
+    ...(heroes?.attacker ?? {
+      owner: 0,
+      hero: { id: "debug-captain", attack: 2, defense: 2, name: "Captain" },
+      stacks: REALM,
+      defenseBonus: 0,
+      faction: "humans",
+    }),
     ...(afloat && layout !== "beach" ? { deckGun: DECK_GUN_BASE_HARM } : {}),
     ...(layout === "beach" ? { wetLanding: true } : {}),
   };
   const pirates = layout === "deck" || layout === "pier-deck";
-  const defender: GameBattleSide = {
-    owner: null,
-    hero: null,
-    stacks: DEFENDERS[layout],
-    defenseBonus: 0,
-    ...(pirates ? { deckGun: PIRATE_DECK_GUN_HARM } : {}),
-  };
+  const rival = pirates ? heroes?.defender : undefined;
+  const defender: GameBattleSide = rival
+    ? { ...rival, deckGun: DECK_GUN_BASE_HARM }
+    : {
+        owner: null,
+        hero: null,
+        stacks: DEFENDERS[layout],
+        defenseBonus: 0,
+        ...(pirates ? { deckGun: PIRATE_DECK_GUN_HARM } : {}),
+      };
   return {
     seed,
     terrain: layout === "beach" ? "sand" : "water",
     layout,
-    ...(afloat ? {} : { attackerTerrain: "grass" as const }),
+    ...(afloat ? {} : { attackerTerrain: land }),
     attacker,
     defender,
-    battle: { kind: "monster", objectId: "debug-sea", heroId: "debug-captain" },
+    battle: rival
+      ? {
+          kind: "hero",
+          objectId: "debug-hero-2",
+          heroId: attacker.hero?.id ?? "debug-captain",
+        }
+      : {
+          kind: "monster",
+          objectId: "debug-sea",
+          heroId: attacker.hero?.id ?? "debug-captain",
+        },
   };
 }

@@ -117,8 +117,9 @@ the flag's four-frame wave; both still under reduced motion. Spells cast by
 a hero start before its chest (`heroCastPoint`, used by the animator's
 `heroPoint`). A cast pose is left to follow-up (b).
 
-The figures and scenery are drawn on land layouts only; a sea layout keeps
-its deck look until follow-up (d).
+The figures stand on every layout; on a sea layout they stand on their
+own deck's corner in front of the bulwark, or on a pier's land, with the
+naval scene of (d) instead of a terrain's.
 
 ## 4. Obstacles, decals, side scenery
 
@@ -213,16 +214,45 @@ may use a palisade variant of the same calls.
 
 ### (d) Naval battles
 
-The decks exist (`src/render/battle/naval.ts`, `public/assets/battle/`).
-Add a backdrop row for the sea layouts: an open-sea horizon (sea bands in
-code like the sky, far islands and a distant sail as horizon pieces), and
-foreground dressing in the spirit of the deck reference: a ship's rail with
-balusters along the top of each deck, shrouds and rigging lines rising from
-the rail at the corners, a few barrels and coiled rope as side scenery, and
-the heroes standing on their own deck's corner. Assets: 3 Pixen horizon
-pieces (US$0.03), rail strip and rail post (2 v2 calls, US$0.17), rigging
-framing piece left and right (2 v2 calls, US$0.17), barrels and rope (1 v2
-call, US$0.09): **about US$0.50**.
+Done (bead `border_marches-bzc.229`). The sea layouts (deck to deck, open
+water, both piers; NAVAL.md 3.2) paint a naval scene in place of a
+terrain's (`src/render/battle/naval-scene.ts`, art `NAVAL_SCENE` in
+`src/assets/battle-pieces.ts`, set `art/sets/battle-naval`, files
+`public/assets/battle/naval/`). A beach landing is a land field and keeps
+its terrain's scene.
+
+| Part           | Where (stage pixels)                                                                                                    | Drawn                                                                                                     |
+| -------------- | ----------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| Sky            | from the top down to the sea horizon `SEA_HORIZON_Y` = `FIELD_Y - 56`                                                   | the grass row's sky bands, dithered seams; the grass cloud high up                                        |
+| Far sea        | from the horizon down to `FAR_SEA_FOOT` = `FIELD_Y - 14`, then the field's own water                                    | five bands in code, paler at the horizon, short still glints; a checker seam into the water texture       |
+| Horizon pieces | standing on the sea horizon, 80-400 px of open sea between them                                                         | a far island and a far rocky coast (hazed 30% toward the sky); one distant sail kept clear of them        |
+| Bulwark        | along the top of each deck, its foot at `BULWARK_FOOT` = `FIELD_Y + 4`, from the deck's sea end out past the stage      | the accepted balustraded bay (100 x 44) tiled from the sea end outward, posts overlapping (13 px)         |
+| Rigging        | at each deck's outer corner: a mast 170 px outside the field, six shrouds from deadeyes on the cap rail up to its top   | code (tarred rope, ratlines every 9 px); behind the hero and the banner                                   |
+| Decks, water   | the field's zones continue past the field along the same hex zigzag (`latticeHex`), with their rails and a pier's foam  | the same pixel painters as the field (`paintNavalPixels`, `drawSceneEdges`)                               |
+| Deck decals    | 14-19 single pieces on deck (field and beyond), 44 px apart, never on a mast's or crates' hex or near a rail            | rope coils and ends, puddles, tar, straw, a ring bolt, a belaying pin (at most 28 px)                     |
+| Hatches        | one per deck, on a field hex away from its edges and the deployment columns, not next to a mast or crates               | two flat gratings (41-42 x 40)                                                                            |
+| Deck clutter   | up to 30 upright pieces beside and below the field, on deck only, never over a hex, a hero or the bulwark, a look twice | barrels, a rope heap, a bucket, a net heap, a sea chest, cannonballs, a sail roll                         |
+| Pier land      | the land half (and the land beyond it) shows its terrain's own scene                                                    | its row's ground, patches, decals, side scenery and horizon; the hills slope down to the sea at the shore |
+
+The heroes stand at the top corners exactly as on land (section 3: feet
+`FIELD_Y + 8`, `HERO_GAP` outside the field), now on their deck in front
+of the bulwark, or on a pier's land. Every layout a hero can lead from
+fits them: deck to deck has both decks, open water and a pier against
+swimmers have no defending hero (NAVAL.md 3.2: swimmers only), and a pier
+against a ship puts the attacker on land and the defender on its deck. The
+deck guns stand at the bulwark's foot, in front of it. A pier's rocks take
+its land terrain's obstacle art.
+
+Debug view: `?view=battle&naval=deck|open-water|pier-deck|pier-water`,
+with `&armies=humans,undead` for heroes (the defender's hero on deck to
+deck and pier against a ship) and `&terrain=<ground>` for a pier's land.
+
+Art (12 calls, US$0 of credit: subscription generations): 2 of 5 horizon
+takes kept (sun, platformer and baked-sea takes rejected; the light layer
+made Pixen draw a sun, so the horizon recipes dropped it), 1 of 8 bulwark
+bays, 8 of 16 clutter pieces, 13 of 64 decals, 2 of 16 hatches. The
+rigging is drawn in code: thin straight ropes read better at 1 px than a
+generated framing piece would.
 
 ## 7. Files
 
@@ -234,3 +264,6 @@ call, US$0.09): **about US$0.50**.
 - `src/render/battle/renderer.ts`, `src/ui/battle/screen.ts`: draw them.
 - `src/ui/battle/hero-looks.ts`: who stands at each corner, in which colour.
 - Art: set `art/sets/battle-grass`, files `public/assets/battle/grass/`.
+- Naval (d): `src/render/battle/naval-scene.ts` (layout functions and the
+  painter), `NAVAL_SCENE` in `src/assets/battle-pieces.ts`, set
+  `art/sets/battle-naval`, files `public/assets/battle/naval/`.

@@ -1,0 +1,552 @@
+{
+  "isles-a#0": {
+    "verdict": "REJECTED",
+    "notes": "drew a smiling sun at the left (light layer read literally) and near saturated woods, not far islands",
+    "at": "2026-12-01T23:45:34.345Z"
+  },
+  "isles-b#0": {
+    "verdict": "ACCEPTED",
+    "notes": "the twin-peaked island on the right half is a clean far island; crop it above the pale strip, away from the sun at the left",
+    "at": "2026-12-01T23:45:34.396Z"
+  },
+  "isles-c#0": {
+    "verdict": "REJECTED",
+    "notes": "platformer level: floating islands over a soil strip with a little character",
+    "at": "2026-12-01T23:45:34.446Z"
+  },
+  "isles-d#0": {
+    "verdict": "ACCEPTED",
+    "notes": "a calm far rocky coast with green patches, straight foot once the brown strip under it is cropped; downscaled x2 it reads as distant",
+    "at": "2026-12-01T23:45:34.495Z"
+  },
+  "isles-e#0": {
+    "verdict": "REJECTED",
+    "notes": "noisy checker sky, a painted sea band and a soil strip baked in",
+    "at": "2026-12-01T23:45:34.545Z"
+  },
+  "sail-a#0": {
+    "verdict": "REJECTED",
+    "notes": "a sun and a sea strip baked in beside a tiny ship",
+    "at": "2026-12-01T23:45:34.595Z"
+  },
+  "sail-b#0": {
+    "verdict": "ACCEPTED",
+    "notes": "a clear three-masted ship on transparent, no sea strip; downscaled x2 for distance",
+    "at": "2026-12-01T23:45:34.646Z"
+  },
+  "rail-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "plain balustraded bulwark bay with a whole post at each end: tiles seamlessly with the posts overlapping",
+    "at": "2026-12-01T23:45:34.700Z"
+  },
+  "rail-a#1": {
+    "verdict": "REJECTED",
+    "notes": "rope coil on the left post and rough mismatched wood: will not tile",
+    "at": "2026-12-01T23:45:34.750Z"
+  },
+  "rail-a#2": {
+    "verdict": "REJECTED",
+    "notes": "capped iron-banded posts differ from the plain bay's posts; one bay design is enough",
+    "at": "2026-12-01T23:45:34.801Z"
+  },
+  "rail-a#3": {
+    "verdict": "REJECTED",
+    "notes": "a lifebuoy sticks out past the right post, so the bay cannot be cropped to tile",
+    "at": "2026-12-01T23:45:34.852Z"
+  },
+  "rail-b#0": {
+    "verdict": "REJECTED",
+    "notes": "a windowed wall with no balustrade: taller and a different design from the chosen bay",
+    "at": "2026-12-01T23:45:34.902Z"
+  },
+  "rail-b#1": {
+    "verdict": "REJECTED",
+    "notes": "iron bands and a barred window read as a cell door",
+    "at": "2026-12-01T23:45:34.954Z"
+  },
+  "rail-b#2": {
+    "verdict": "REJECTED",
+    "notes": "iron straps and a ring read as a door, not a bulwark",
+    "at": "2026-12-01T23:45:35.004Z"
+  },
+  "rail-b#3": {
+    "verdict": "REJECTED",
+    "notes": "a chest-like wall with a sill: reads as furniture",
+    "at": "2026-12-01T23:45:35.058Z"
+  },
+  "clutter-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "one barrel, clean outline and hoops",
+    "at": "2026-12-01T23:45:35.108Z"
+  },
+  "clutter-a#1": {
+    "verdict": "ACCEPTED",
+    "notes": "two barrels side by side",
+    "at": "2026-12-01T23:45:35.161Z"
+  },
+  "clutter-a#2": {
+    "verdict": "ACCEPTED",
+    "notes": "a coiled rope heap",
+    "at": "2026-12-01T23:45:35.212Z"
+  },
+  "clutter-a#3": {
+    "verdict": "ACCEPTED",
+    "notes": "a wooden bucket with rope handle",
+    "at": "2026-12-01T23:45:35.264Z"
+  },
+  "clutter-a#4": {
+    "verdict": "ACCEPTED",
+    "notes": "a heap of fishing net with cork floats",
+    "at": "2026-12-01T23:45:35.317Z"
+  },
+  "clutter-a#5": {
+    "verdict": "ACCEPTED",
+    "notes": "a small iron-banded sea chest",
+    "at": "2026-12-01T23:45:35.368Z"
+  },
+  "clutter-a#6": {
+    "verdict": "ACCEPTED",
+    "notes": "a neat pyramid of cannonballs",
+    "at": "2026-12-01T23:45:35.419Z"
+  },
+  "clutter-a#7": {
+    "verdict": "ACCEPTED",
+    "notes": "a rolled sail bundle tied with rope",
+    "at": "2026-12-01T23:45:35.470Z"
+  },
+  "clutter-a#8": {
+    "verdict": "REJECTED",
+    "notes": "a barrel lying on its side reads as rolling loose",
+    "at": "2026-12-01T23:45:35.526Z"
+  },
+  "clutter-a#9": {
+    "verdict": "ACCEPTED",
+    "notes": "a barrel with a second lying beside it",
+    "at": "2026-12-01T23:45:35.581Z"
+  },
+  "clutter-a#10": {
+    "verdict": "REJECTED",
+    "notes": "a second rope heap with a loose tail; one coil is enough",
+    "at": "2026-12-01T23:45:35.633Z"
+  },
+  "clutter-a#11": {
+    "verdict": "REJECTED",
+    "notes": "a second bucket; its water rim reads oddly at native size",
+    "at": "2026-12-01T23:45:35.683Z"
+  },
+  "clutter-a#12": {
+    "verdict": "REJECTED",
+    "notes": "a flat tangle of net without a heap: reads as a floating mesh",
+    "at": "2026-12-01T23:45:35.733Z"
+  },
+  "clutter-a#13": {
+    "verdict": "REJECTED",
+    "notes": "a second sea chest",
+    "at": "2026-12-01T23:45:35.786Z"
+  },
+  "clutter-a#14": {
+    "verdict": "REJECTED",
+    "notes": "a second cannonball heap with a stray ball",
+    "at": "2026-12-01T23:45:35.837Z"
+  },
+  "clutter-a#15": {
+    "verdict": "REJECTED",
+    "notes": "a second sail bundle",
+    "at": "2026-12-01T23:45:35.890Z"
+  },
+  "decals-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "a flat deck detail that reads at native size (rope, puddle, tar, straw, ring bolt or belaying pin)",
+    "at": "2026-12-01T23:45:35.940Z"
+  },
+  "decals-a#3": {
+    "verdict": "ACCEPTED",
+    "notes": "a flat deck detail that reads at native size (rope, puddle, tar, straw, ring bolt or belaying pin)",
+    "at": "2026-12-01T23:45:35.992Z"
+  },
+  "decals-a#6": {
+    "verdict": "ACCEPTED",
+    "notes": "a flat deck detail that reads at native size (rope, puddle, tar, straw, ring bolt or belaying pin)",
+    "at": "2026-12-01T23:45:36.044Z"
+  },
+  "decals-a#10": {
+    "verdict": "ACCEPTED",
+    "notes": "a flat deck detail that reads at native size (rope, puddle, tar, straw, ring bolt or belaying pin)",
+    "at": "2026-12-01T23:45:36.097Z"
+  },
+  "decals-a#15": {
+    "verdict": "ACCEPTED",
+    "notes": "a flat deck detail that reads at native size (rope, puddle, tar, straw, ring bolt or belaying pin)",
+    "at": "2026-12-01T23:45:36.148Z"
+  },
+  "decals-a#17": {
+    "verdict": "ACCEPTED",
+    "notes": "a flat deck detail that reads at native size (rope, puddle, tar, straw, ring bolt or belaying pin)",
+    "at": "2026-12-01T23:45:36.201Z"
+  },
+  "decals-a#23": {
+    "verdict": "ACCEPTED",
+    "notes": "a flat deck detail that reads at native size (rope, puddle, tar, straw, ring bolt or belaying pin)",
+    "at": "2026-12-01T23:45:36.253Z"
+  },
+  "decals-a#24": {
+    "verdict": "ACCEPTED",
+    "notes": "a flat deck detail that reads at native size (rope, puddle, tar, straw, ring bolt or belaying pin)",
+    "at": "2026-12-01T23:45:36.304Z"
+  },
+  "decals-a#27": {
+    "verdict": "ACCEPTED",
+    "notes": "a flat deck detail that reads at native size (rope, puddle, tar, straw, ring bolt or belaying pin)",
+    "at": "2026-12-01T23:45:36.356Z"
+  },
+  "decals-a#35": {
+    "verdict": "ACCEPTED",
+    "notes": "a flat deck detail that reads at native size (rope, puddle, tar, straw, ring bolt or belaying pin)",
+    "at": "2026-12-01T23:45:36.407Z"
+  },
+  "decals-a#39": {
+    "verdict": "ACCEPTED",
+    "notes": "a flat deck detail that reads at native size (rope, puddle, tar, straw, ring bolt or belaying pin)",
+    "at": "2026-12-01T23:45:36.460Z"
+  },
+  "decals-a#40": {
+    "verdict": "ACCEPTED",
+    "notes": "a flat deck detail that reads at native size (rope, puddle, tar, straw, ring bolt or belaying pin)",
+    "at": "2026-12-01T23:45:36.511Z"
+  },
+  "decals-a#50": {
+    "verdict": "ACCEPTED",
+    "notes": "a flat deck detail that reads at native size (rope, puddle, tar, straw, ring bolt or belaying pin)",
+    "at": "2026-12-01T23:45:36.562Z"
+  },
+  "decals-a#1": {
+    "verdict": "REJECTED",
+    "notes": "a near duplicate of an accepted decal of the same kind",
+    "at": "2026-12-01T23:45:36.613Z"
+  },
+  "decals-a#2": {
+    "verdict": "REJECTED",
+    "notes": "a near duplicate of an accepted decal of the same kind",
+    "at": "2026-12-01T23:45:36.663Z"
+  },
+  "decals-a#4": {
+    "verdict": "REJECTED",
+    "notes": "a near duplicate of an accepted decal of the same kind",
+    "at": "2026-12-01T23:45:36.715Z"
+  },
+  "decals-a#5": {
+    "verdict": "REJECTED",
+    "notes": "a near duplicate of an accepted decal of the same kind",
+    "at": "2026-12-01T23:45:36.765Z"
+  },
+  "decals-a#7": {
+    "verdict": "REJECTED",
+    "notes": "a near duplicate of an accepted decal of the same kind",
+    "at": "2026-12-01T23:45:36.816Z"
+  },
+  "decals-a#9": {
+    "verdict": "REJECTED",
+    "notes": "a near duplicate of an accepted decal of the same kind",
+    "at": "2026-12-01T23:45:36.866Z"
+  },
+  "decals-a#11": {
+    "verdict": "REJECTED",
+    "notes": "a near duplicate of an accepted decal of the same kind",
+    "at": "2026-12-01T23:45:36.918Z"
+  },
+  "decals-a#12": {
+    "verdict": "REJECTED",
+    "notes": "a near duplicate of an accepted decal of the same kind",
+    "at": "2026-12-01T23:45:36.969Z"
+  },
+  "decals-a#13": {
+    "verdict": "REJECTED",
+    "notes": "a near duplicate of an accepted decal of the same kind",
+    "at": "2026-12-01T23:45:37.020Z"
+  },
+  "decals-a#14": {
+    "verdict": "REJECTED",
+    "notes": "a near duplicate of an accepted decal of the same kind",
+    "at": "2026-12-01T23:45:37.070Z"
+  },
+  "decals-a#16": {
+    "verdict": "REJECTED",
+    "notes": "a near duplicate of an accepted decal of the same kind",
+    "at": "2026-12-01T23:45:37.123Z"
+  },
+  "decals-a#18": {
+    "verdict": "REJECTED",
+    "notes": "a near duplicate of an accepted decal of the same kind",
+    "at": "2026-12-01T23:45:37.173Z"
+  },
+  "decals-a#21": {
+    "verdict": "REJECTED",
+    "notes": "a near duplicate of an accepted decal of the same kind",
+    "at": "2026-12-01T23:45:37.224Z"
+  },
+  "decals-a#25": {
+    "verdict": "REJECTED",
+    "notes": "a near duplicate of an accepted decal of the same kind",
+    "at": "2026-12-01T23:45:37.276Z"
+  },
+  "decals-a#26": {
+    "verdict": "REJECTED",
+    "notes": "a near duplicate of an accepted decal of the same kind",
+    "at": "2026-12-01T23:45:37.329Z"
+  },
+  "decals-a#28": {
+    "verdict": "REJECTED",
+    "notes": "a near duplicate of an accepted decal of the same kind",
+    "at": "2026-12-01T23:45:37.381Z"
+  },
+  "decals-a#29": {
+    "verdict": "REJECTED",
+    "notes": "a near duplicate of an accepted decal of the same kind",
+    "at": "2026-12-01T23:45:37.437Z"
+  },
+  "decals-a#30": {
+    "verdict": "REJECTED",
+    "notes": "a near duplicate of an accepted decal of the same kind",
+    "at": "2026-12-01T23:45:37.492Z"
+  },
+  "decals-a#31": {
+    "verdict": "REJECTED",
+    "notes": "a near duplicate of an accepted decal of the same kind",
+    "at": "2026-12-01T23:45:37.546Z"
+  },
+  "decals-a#32": {
+    "verdict": "REJECTED",
+    "notes": "a near duplicate of an accepted decal of the same kind",
+    "at": "2026-12-01T23:45:37.598Z"
+  },
+  "decals-a#33": {
+    "verdict": "REJECTED",
+    "notes": "a near duplicate of an accepted decal of the same kind",
+    "at": "2026-12-01T23:45:37.651Z"
+  },
+  "decals-a#34": {
+    "verdict": "REJECTED",
+    "notes": "a near duplicate of an accepted decal of the same kind",
+    "at": "2026-12-01T23:45:37.707Z"
+  },
+  "decals-a#36": {
+    "verdict": "REJECTED",
+    "notes": "a near duplicate of an accepted decal of the same kind",
+    "at": "2026-12-01T23:45:37.759Z"
+  },
+  "decals-a#37": {
+    "verdict": "REJECTED",
+    "notes": "a near duplicate of an accepted decal of the same kind",
+    "at": "2026-12-01T23:45:37.810Z"
+  },
+  "decals-a#38": {
+    "verdict": "REJECTED",
+    "notes": "a near duplicate of an accepted decal of the same kind",
+    "at": "2026-12-01T23:45:37.861Z"
+  },
+  "decals-a#41": {
+    "verdict": "REJECTED",
+    "notes": "a near duplicate of an accepted decal of the same kind",
+    "at": "2026-12-01T23:45:37.912Z"
+  },
+  "decals-a#44": {
+    "verdict": "REJECTED",
+    "notes": "a near duplicate of an accepted decal of the same kind",
+    "at": "2026-12-01T23:45:37.963Z"
+  },
+  "decals-a#45": {
+    "verdict": "REJECTED",
+    "notes": "a near duplicate of an accepted decal of the same kind",
+    "at": "2026-12-01T23:45:38.013Z"
+  },
+  "decals-a#46": {
+    "verdict": "REJECTED",
+    "notes": "a near duplicate of an accepted decal of the same kind",
+    "at": "2026-12-01T23:45:38.064Z"
+  },
+  "decals-a#47": {
+    "verdict": "REJECTED",
+    "notes": "a near duplicate of an accepted decal of the same kind",
+    "at": "2026-12-01T23:45:38.115Z"
+  },
+  "decals-a#48": {
+    "verdict": "REJECTED",
+    "notes": "a near duplicate of an accepted decal of the same kind",
+    "at": "2026-12-01T23:45:38.165Z"
+  },
+  "decals-a#49": {
+    "verdict": "REJECTED",
+    "notes": "a near duplicate of an accepted decal of the same kind",
+    "at": "2026-12-01T23:45:38.216Z"
+  },
+  "decals-a#51": {
+    "verdict": "REJECTED",
+    "notes": "a near duplicate of an accepted decal of the same kind",
+    "at": "2026-12-01T23:45:38.267Z"
+  },
+  "decals-a#52": {
+    "verdict": "REJECTED",
+    "notes": "a near duplicate of an accepted decal of the same kind",
+    "at": "2026-12-01T23:45:38.318Z"
+  },
+  "decals-a#53": {
+    "verdict": "REJECTED",
+    "notes": "a near duplicate of an accepted decal of the same kind",
+    "at": "2026-12-01T23:45:38.371Z"
+  },
+  "decals-a#54": {
+    "verdict": "REJECTED",
+    "notes": "a near duplicate of an accepted decal of the same kind",
+    "at": "2026-12-01T23:45:38.422Z"
+  },
+  "decals-a#55": {
+    "verdict": "REJECTED",
+    "notes": "a near duplicate of an accepted decal of the same kind",
+    "at": "2026-12-01T23:45:38.474Z"
+  },
+  "decals-a#56": {
+    "verdict": "REJECTED",
+    "notes": "a near duplicate of an accepted decal of the same kind",
+    "at": "2026-12-01T23:45:38.527Z"
+  },
+  "decals-a#58": {
+    "verdict": "REJECTED",
+    "notes": "a near duplicate of an accepted decal of the same kind",
+    "at": "2026-12-01T23:45:38.579Z"
+  },
+  "decals-a#60": {
+    "verdict": "REJECTED",
+    "notes": "a near duplicate of an accepted decal of the same kind",
+    "at": "2026-12-01T23:45:38.631Z"
+  },
+  "decals-a#61": {
+    "verdict": "REJECTED",
+    "notes": "a near duplicate of an accepted decal of the same kind",
+    "at": "2026-12-01T23:45:38.682Z"
+  },
+  "decals-a#63": {
+    "verdict": "REJECTED",
+    "notes": "a near duplicate of an accepted decal of the same kind",
+    "at": "2026-12-01T23:45:38.732Z"
+  },
+  "decals-a#8": {
+    "verdict": "REJECTED",
+    "notes": "a burst splash reads as a paint splat",
+    "at": "2026-12-01T23:45:38.783Z"
+  },
+  "decals-a#19": {
+    "verdict": "REJECTED",
+    "notes": "a few sparse specks: unclear at native size",
+    "at": "2026-12-01T23:45:38.833Z"
+  },
+  "decals-a#20": {
+    "verdict": "REJECTED",
+    "notes": "a few sparse specks: unclear at native size",
+    "at": "2026-12-01T23:45:38.885Z"
+  },
+  "decals-a#22": {
+    "verdict": "REJECTED",
+    "notes": "drips: a stain seen from the side, not lying on the deck",
+    "at": "2026-12-01T23:45:38.935Z"
+  },
+  "decals-a#43": {
+    "verdict": "REJECTED",
+    "notes": "chain links stand up off the deck",
+    "at": "2026-12-01T23:45:38.988Z"
+  },
+  "decals-a#57": {
+    "verdict": "REJECTED",
+    "notes": "a burst splash reads as a paint splat",
+    "at": "2026-12-01T23:45:39.038Z"
+  },
+  "decals-a#59": {
+    "verdict": "REJECTED",
+    "notes": "a ragged blob, unclear",
+    "at": "2026-12-01T23:45:39.091Z"
+  },
+  "decals-a#62": {
+    "verdict": "REJECTED",
+    "notes": "a ragged blob, unclear",
+    "at": "2026-12-01T23:45:39.141Z"
+  },
+  "hatch-a#6": {
+    "verdict": "ACCEPTED",
+    "notes": "a flat fine-slatted hatch grating",
+    "at": "2026-12-01T23:45:39.195Z"
+  },
+  "hatch-a#1": {
+    "verdict": "ACCEPTED",
+    "notes": "a grating with iron corners, distinct from the other",
+    "at": "2026-12-01T23:45:39.251Z"
+  },
+  "hatch-a#0": {
+    "verdict": "REJECTED",
+    "notes": "coarse bars read as a window",
+    "at": "2026-12-01T23:45:39.303Z"
+  },
+  "hatch-a#10": {
+    "verdict": "REJECTED",
+    "notes": "coarse bars read as a window",
+    "at": "2026-12-01T23:45:39.353Z"
+  },
+  "hatch-a#2": {
+    "verdict": "REJECTED",
+    "notes": "an open dark pit",
+    "at": "2026-12-01T23:45:39.408Z"
+  },
+  "hatch-a#3": {
+    "verdict": "REJECTED",
+    "notes": "a lattice with rings or straps reads as a crate lid",
+    "at": "2026-12-01T23:45:39.458Z"
+  },
+  "hatch-a#4": {
+    "verdict": "REJECTED",
+    "notes": "a lattice with rings or straps reads as a crate lid",
+    "at": "2026-12-01T23:45:39.510Z"
+  },
+  "hatch-a#5": {
+    "verdict": "REJECTED",
+    "notes": "a lattice with rings or straps reads as a crate lid",
+    "at": "2026-12-01T23:45:39.563Z"
+  },
+  "hatch-a#8": {
+    "verdict": "REJECTED",
+    "notes": "a lattice with rings or straps reads as a crate lid",
+    "at": "2026-12-01T23:45:39.615Z"
+  },
+  "hatch-a#7": {
+    "verdict": "REJECTED",
+    "notes": "heavy dark gaps read as a hole",
+    "at": "2026-12-01T23:45:39.668Z"
+  },
+  "hatch-a#13": {
+    "verdict": "REJECTED",
+    "notes": "heavy dark gaps read as a hole",
+    "at": "2026-12-01T23:45:39.723Z"
+  },
+  "hatch-a#9": {
+    "verdict": "REJECTED",
+    "notes": "broken planks",
+    "at": "2026-12-01T23:45:39.774Z"
+  },
+  "hatch-a#11": {
+    "verdict": "REJECTED",
+    "notes": "raised banded boards read as a crate",
+    "at": "2026-12-01T23:45:39.830Z"
+  },
+  "hatch-a#12": {
+    "verdict": "REJECTED",
+    "notes": "raised banded boards read as a crate",
+    "at": "2026-12-01T23:45:39.887Z"
+  },
+  "hatch-a#14": {
+    "verdict": "REJECTED",
+    "notes": "raised banded boards read as a crate",
+    "at": "2026-12-01T23:45:39.940Z"
+  },
+  "hatch-a#15": {
+    "verdict": "REJECTED",
+    "notes": "raised banded boards read as a crate",
+    "at": "2026-12-01T23:45:39.991Z"
+  }
+}

@@ -1,0 +1,639 @@
+{
+  "set": "battle-naval",
+  "bead": "border_marches-bzc.229",
+  "class": "battle-scenes",
+  "exploration": false,
+  "_doc": "The naval battle scene (bead bzc.229, docs/design/BATTLE_SCENE.md section 6 (d), class contract docs/art/classes/battle-scenes.md): far islands and a distant sail on the open-sea horizon (create-image-pixen, transparent, side view, no style layer), the ship's bulwark bay that the code tiles along the top of each deck, the deck clutter standing beside the field and the flat details lying on the deck (generate-image-v2 with the accepted deck crates as style image, so outline and palette match the deck props). Recipes are never edited after generation: add a new id (new seed) instead. '@name' values come from shared.",
+  "shared": {
+    "pano": {
+      "outline": "selective outline",
+      "detail": "low detail",
+      "view": "side"
+    },
+    "crates": {
+      "file": "art/masters/battle-props/crates-a-2.png",
+      "usage": "copy only the thick black outline, the pixel size, the chunky rounded shapes, the warm brown wood colours with one shadow tone and the slightly-from-above viewing angle; not the subject and not the layout"
+    },
+    "styleOpts": {
+      "color_palette": false,
+      "outline": true,
+      "detail": true,
+      "shading": true
+    },
+    "farNeg": "person, people, character, face, ship, boat, platform, platformer level, soil layer, dirt strip, earth cross-section, sun, cloud, building, castle, lighthouse, water surface band, waves"
+  },
+  "defaults": {
+    "endpoint": "generate-image-v2",
+    "fragments": [
+      "style",
+      "light-south-west",
+      "class-battle-prop"
+    ],
+    "noBackground": true,
+    "styleImage": "@crates",
+    "styleOptions": "@styleOpts"
+  },
+  "recipes": [
+    {
+      "id": "isles-a",
+      "concept": "NAVAL HORIZON PIECE (far islands on the sea horizon, transparent)",
+      "endpoint": "create-image-pixen",
+      "fragments": [
+        "light-south-west",
+        "class-battle-backdrop"
+      ],
+      "options": "@pano",
+      "styleImage": null,
+      "styleOptions": null,
+      "width": 512,
+      "height": 96,
+      "seed": 229101,
+      "subject": "Subject: two or three small low islands far away across the open sea, seen from the side: soft green wooded humps #6f9a7a with #58806e shadows on their right slopes and pale grey-blue rocky shores #9aa8b0 at their feet, wide empty gaps between the islands, each island's foot a straight flat line on the bottom edge of the image, low and long, never more than half of the image tall.",
+      "negative": "@farNeg"
+    },
+    {
+      "id": "isles-b",
+      "concept": "NAVAL HORIZON PIECE (one far island with a peak, transparent)",
+      "endpoint": "create-image-pixen",
+      "fragments": [
+        "light-south-west",
+        "class-battle-backdrop"
+      ],
+      "options": "@pano",
+      "styleImage": null,
+      "styleOptions": null,
+      "width": 512,
+      "height": 96,
+      "seed": 229102,
+      "subject": "Subject: one long low island far away across the open sea, seen from the side: a pale blue-grey rocky peak #8fa3b4 with #74889c shadows near its left end, green wooded slopes #6f9a7a running down to the right, a grey-blue rocky shore #9aa8b0 along its foot, its foot a straight flat line along the bottom edge of the image, pale and calm like far scenery.",
+      "negative": "@farNeg"
+    },
+    {
+      "id": "sail-a",
+      "concept": "NAVAL HORIZON PIECE (a distant sailing ship, transparent)",
+      "endpoint": "create-image-pixen",
+      "fragments": [
+        "light-south-west"
+      ],
+      "options": "@pano",
+      "styleImage": null,
+      "styleOptions": null,
+      "width": 128,
+      "height": 96,
+      "seed": 229103,
+      "subject": "Subject: one small far away sailing ship seen from the side on the horizon, tiny and pale like distant scenery: a low dark brown hull #6a5444, two masts with square cream sails #e8e0cc shaded #c4bca8, a thin dark outline, its waterline a straight flat line at the bottom, empty transparent background around it.",
+      "negative": "person, people, character, face, water, waves, sea surface, sun, cloud, island, flag with emblem, text"
+    },
+    {
+      "id": "isles-c",
+      "concept": "NAVAL HORIZON PIECE (far islands; no light layer: isles-a/b and sail-a drew a sun from 'the sun is low in the south-west')",
+      "endpoint": "create-image-pixen",
+      "fragments": [
+        "class-battle-backdrop"
+      ],
+      "options": "@pano",
+      "styleImage": null,
+      "styleOptions": null,
+      "width": 512,
+      "height": 96,
+      "seed": 229104,
+      "subject": "Subject: three small low islands far away across the open sea, seen from the side, wide empty gaps between them: each a soft rounded hump of pale green woods #7fa486 with #648a76 shadows on its right side over a thin pale grey rocky shore #a4b0b6, the biggest one in the middle, all low and long, never more than a third of the image tall, every island's foot on one straight flat line along the bottom edge of the image.",
+      "negative": "@farNeg"
+    },
+    {
+      "id": "isles-d",
+      "concept": "NAVAL HORIZON PIECE (a far headland; no light layer)",
+      "endpoint": "create-image-pixen",
+      "fragments": [
+        "class-battle-backdrop"
+      ],
+      "options": "@pano",
+      "styleImage": null,
+      "styleOptions": null,
+      "width": 512,
+      "height": 96,
+      "seed": 229105,
+      "subject": "Subject: a long low far away coast across the open sea, seen from the side: pale blue-grey rocky hills #94a8b8 with #7a8ea2 shadows on their right slopes and a few pale green wooded patches #7fa486, rising gently from the left end to a low rounded top and sinking to the right end, its foot a straight flat line along the whole bottom edge of the image, never more than a third of the image tall.",
+      "negative": "@farNeg"
+    },
+    {
+      "id": "sail-b",
+      "concept": "NAVAL HORIZON PIECE (a distant sail; no light layer)",
+      "endpoint": "create-image-pixen",
+      "fragments": [],
+      "options": "@pano",
+      "styleImage": null,
+      "styleOptions": null,
+      "width": 128,
+      "height": 96,
+      "seed": 229106,
+      "subject": "Subject: one small far away sailing ship seen from the side, alone on an empty transparent background: a low dark brown wooden hull #6a5444 with a thin dark outline, two masts with square cream sails #e8e0cc shaded #c4bca8, tiny and pale like distant scenery, about a third of the image wide, its waterline a straight flat line at the bottom of the ship.",
+      "negative": "person, people, character, face, water, waves, sea surface, sea strip, sun, sunset, cloud, island, flag with emblem, text"
+    },
+    {
+      "id": "isles-e",
+      "concept": "NAVAL HORIZON PIECE (one small far island; no light layer)",
+      "endpoint": "create-image-pixen",
+      "fragments": [
+        "class-battle-backdrop"
+      ],
+      "options": "@pano",
+      "styleImage": null,
+      "styleOptions": null,
+      "width": 256,
+      "height": 64,
+      "seed": 229107,
+      "subject": "Subject: one single small low island far away across the open sea, seen from the side: a gentle rounded hump of pale blue-grey rock #94a8b8 with #7a8ea2 shadows on its right side, a cap of pale green woods #7fa486 on top, wider than tall, filling most of the image's width, its foot a straight flat line along the bottom edge of the image.",
+      "negative": "@farNeg"
+    },
+    {
+      "id": "rail-a",
+      "concept": "NAVAL BULWARK BAY (tiled by code along the top of a deck)",
+      "width": 128,
+      "height": 64,
+      "seed": 229201,
+      "subject": "Subject: one straight section of a ship's wooden bulwark seen straight from the front, as a sailor on the deck sees it: a low wall of horizontal brown planks #8a5a32 with #5a3a1c shadows, a thick wooden cap rail #9a6a40 with a lit top edge running along the whole top, a row of short round wooden balusters under the cap rail, and one thick square wooden post at the left end and one at the right end. It fills the whole width of the image, about two thirds of the image tall, its bottom a straight line.",
+      "negative": "ship, hull from outside, water, sea, deck floor, door, person, character, sail, mast, flag, cannon"
+    },
+    {
+      "id": "rail-b",
+      "concept": "NAVAL BULWARK BAY with a porthole window (tiled by code)",
+      "width": 128,
+      "height": 64,
+      "seed": 229202,
+      "subject": "Subject: one straight section of a ship's wooden bulwark seen straight from the front, from the deck: a wall of horizontal brown planks #8a5a32 with #5a3a1c shadows, one small square window with a dark blue sea view #3f74a3 in a wooden frame in its middle, a thick wooden cap rail #9a6a40 with a lit top edge along the whole top, and one thick square wooden post at the left end and one at the right end. It fills the whole width of the image, about two thirds of the image tall, its bottom a straight line.",
+      "negative": "ship, hull from outside, water below, deck floor, door, person, character, sail, mast, flag, cannon, round porthole on a hull"
+    },
+    {
+      "id": "clutter-a",
+      "concept": "NAVAL DECK CLUTTER (upright, beside the field only)",
+      "width": 64,
+      "height": 64,
+      "seed": 229301,
+      "subject": "Subject: one small thing standing on a ship's deck, each image a different one of these: one fat round wooden barrel #a8743e with dark iron hoops; two barrels side by side; a big coil of thick rope #c8a868 piled up in a round heap; a wooden bucket with an iron band and a rope handle; a heap of brown fishing net #8a7458 with round cork floats; a small wooden sea chest with iron bands; a little pyramid of black iron cannonballs; a rolled cream sail bundle #e8dcc0 tied with rope. About two thirds of the image wide, its front facing the viewer.",
+      "negative": "deck boards, floor, ship, mast, person, character, treasure, gold, open lid, fire"
+    },
+    {
+      "id": "decals-a",
+      "concept": "NAVAL DECK DECALS (flat, passable)",
+      "fragments": [
+        "style",
+        "light-south-west",
+        "class-battle-decal"
+      ],
+      "width": 32,
+      "height": 32,
+      "seed": 229401,
+      "subject": "Subject: one tiny flat thing lying on a ship's wooden deck seen from high above, each image a different one of these: a flat spiral coil of thin rope #c8a868 with #9a7c48 shadows; a small puddle of sea water #6a9cc0 with a pale glint; a dark tar stain #3a2a1c; a loose rope end lying in an S curve; a few scattered wisps of straw #d8c07a; an iron ring bolt set in the planks; a dropped wooden belaying pin. Low and flat, about half of the image wide.",
+      "negative": "deck boards, plank texture, floor tile, barrel, crate, standing object, person, coin, skull"
+    },
+    {
+      "id": "hatch-a",
+      "concept": "NAVAL DECK PATCHES (flat hatch gratings, passable)",
+      "fragments": [
+        "style",
+        "light-south-west",
+        "class-battle-decal"
+      ],
+      "width": 64,
+      "height": 48,
+      "seed": 229402,
+      "subject": "Subject: one flat square cargo hatch set into a ship's deck seen from high above: a wooden frame #6a4422 with a dark outline around a grating of crossed wooden slats #a8743e with dark square gaps #2e1a0c between them, flat, no height, filling about two thirds of the image.",
+      "negative": "deck boards around it, plank texture, floor tile, open trapdoor, ladder, barrel, crate, person, coin"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "public/assets/battle/naval/islands-a.png",
+      "from": "isles-b#0",
+      "width": 118,
+      "height": 23,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 244,
+          "y": 30,
+          "width": 236,
+          "height": 46
+        },
+        {
+          "op": "downscale",
+          "factor": 2
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/naval/coast-a.png",
+      "from": "isles-d#0",
+      "width": 217,
+      "height": 37,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 48,
+          "y": 8,
+          "width": 434,
+          "height": 74
+        },
+        {
+          "op": "downscale",
+          "factor": 2
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/naval/sail-a.png",
+      "from": "sail-b#0",
+      "width": 40,
+      "height": 30,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 22,
+          "y": 18,
+          "width": 80,
+          "height": 60
+        },
+        {
+          "op": "downscale",
+          "factor": 2
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/naval/bulwark.png",
+      "from": "rail-a#0",
+      "width": 100,
+      "height": 44,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 14,
+          "y": 11,
+          "width": 100,
+          "height": 44
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/naval/barrel.png",
+      "from": "clutter-a#0",
+      "width": 34,
+      "height": 40,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 15,
+          "y": 13,
+          "width": 34,
+          "height": 40
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/naval/barrels.png",
+      "from": "clutter-a#1",
+      "width": 50,
+      "height": 41,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 7,
+          "y": 14,
+          "width": 50,
+          "height": 41
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/naval/rope-heap.png",
+      "from": "clutter-a#2",
+      "width": 50,
+      "height": 41,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 7,
+          "y": 15,
+          "width": 50,
+          "height": 41
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/naval/bucket.png",
+      "from": "clutter-a#3",
+      "width": 36,
+      "height": 45,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 14,
+          "y": 10,
+          "width": 36,
+          "height": 45
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/naval/net.png",
+      "from": "clutter-a#4",
+      "width": 51,
+      "height": 42,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 6,
+          "y": 14,
+          "width": 51,
+          "height": 42
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/naval/chest.png",
+      "from": "clutter-a#5",
+      "width": 44,
+      "height": 39,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 10,
+          "y": 15,
+          "width": 44,
+          "height": 39
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/naval/cannonballs.png",
+      "from": "clutter-a#6",
+      "width": 48,
+      "height": 40,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 8,
+          "y": 13,
+          "width": 48,
+          "height": 40
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/naval/sail-roll.png",
+      "from": "clutter-a#7",
+      "width": 50,
+      "height": 37,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 7,
+          "y": 16,
+          "width": 50,
+          "height": 37
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/naval/barrels-b.png",
+      "from": "clutter-a#9",
+      "width": 50,
+      "height": 34,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 7,
+          "y": 19,
+          "width": 50,
+          "height": 34
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/naval/rope-coil.png",
+      "from": "decals-a#0",
+      "width": 25,
+      "height": 23,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 3,
+          "y": 4,
+          "width": 25,
+          "height": 23
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/naval/rope-spiral.png",
+      "from": "decals-a#3",
+      "width": 25,
+      "height": 21,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 3,
+          "y": 5,
+          "width": 25,
+          "height": 21
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/naval/rope-ring.png",
+      "from": "decals-a#6",
+      "width": 27,
+      "height": 25,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 2,
+          "y": 3,
+          "width": 27,
+          "height": 25
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/naval/puddle-a.png",
+      "from": "decals-a#10",
+      "width": 24,
+      "height": 14,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 3,
+          "y": 9,
+          "width": 24,
+          "height": 14
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/naval/puddle-b.png",
+      "from": "decals-a#15",
+      "width": 27,
+      "height": 19,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 2,
+          "y": 7,
+          "width": 27,
+          "height": 19
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/naval/tar-a.png",
+      "from": "decals-a#17",
+      "width": 27,
+      "height": 24,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 2,
+          "y": 4,
+          "width": 27,
+          "height": 24
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/naval/tar-b.png",
+      "from": "decals-a#23",
+      "width": 21,
+      "height": 17,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 5,
+          "y": 7,
+          "width": 21,
+          "height": 17
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/naval/rope-s.png",
+      "from": "decals-a#24",
+      "width": 25,
+      "height": 27,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 3,
+          "y": 2,
+          "width": 25,
+          "height": 27
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/naval/rope-wave.png",
+      "from": "decals-a#27",
+      "width": 28,
+      "height": 20,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 2,
+          "y": 6,
+          "width": 28,
+          "height": 20
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/naval/straw-a.png",
+      "from": "decals-a#35",
+      "width": 25,
+      "height": 15,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 3,
+          "y": 8,
+          "width": 25,
+          "height": 15
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/naval/straw-b.png",
+      "from": "decals-a#39",
+      "width": 20,
+      "height": 20,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 6,
+          "y": 5,
+          "width": 20,
+          "height": 20
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/naval/ring-bolt.png",
+      "from": "decals-a#40",
+      "width": 25,
+      "height": 24,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 3,
+          "y": 4,
+          "width": 25,
+          "height": 24
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/naval/pin.png",
+      "from": "decals-a#50",
+      "width": 19,
+      "height": 19,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 6,
+          "y": 6,
+          "width": 19,
+          "height": 19
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/naval/hatch-a.png",
+      "from": "hatch-a#6",
+      "width": 41,
+      "height": 40,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 12,
+          "y": 4,
+          "width": 41,
+          "height": 40
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/naval/hatch-b.png",
+      "from": "hatch-a#1",
+      "width": 42,
+      "height": 40,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 11,
+          "y": 4,
+          "width": 42,
+          "height": 40
+        }
+      ]
+    }
+  ]
+}

@@ -37,11 +37,14 @@ import type {
   BattleSide,
   BattleState,
   FieldHexKind,
+  FieldZones,
   GroundFeature,
   Hex,
 } from "../../core/battle/index.ts";
 import {
   FEET_BELOW_CENTER,
+  FIELD_H,
+  FIELD_W,
   FIELD_X,
   FIELD_Y,
   HEX_SIZE,
@@ -272,17 +275,83 @@ function plankPixel(x: number, y: number, h: Hex): string | null {
   return PLANK[Math.floor(hash(k, h.row, 9) * PLANK.length)] as string;
 }
 
+/** The kind of a zone's columns (a hex outside the field, bead bzc.229). */
+function zoneKind(zones: FieldZones, col: number): FieldHexKind {
+  const c = Math.max(0, Math.min(BATTLE_WIDTH - 1, col));
+  if (c <= zones.attackerTo) return zones.attackerLand ? "land" : "deck";
+  if (c >= zones.seaFrom && c <= zones.seaTo) return "sea";
+  return "deck";
+}
+
 /**
- * Paints a sea layout over the background (the land texture already
- * there stays on a pier's land half): deck, water, planks, the rails along
- * the deck edges and the foam along a pier's shore.
+ * The hex of the field's lattice a stage pixel falls in, anywhere (rows
+ * and columns past the field's included): the scene beyond the field
+ * continues the decks, the water and the shore along the same zigzag.
  */
-export function paintNavalField(
-  ctx: CanvasRenderingContext2D,
+export function latticeHex(p: Point): Hex {
+  const px = p.x - FIELD_X - HEX_W / 2;
+  const py = p.y - FIELD_Y - HEX_SIZE;
+  const q = ((Math.sqrt(3) / 3) * px - py / 3) / HEX_SIZE;
+  const r = ((2 / 3) * py) / HEX_SIZE;
+  const s = -q - r;
+  let rx = Math.round(q);
+  const ry = Math.round(s);
+  let rz = Math.round(r);
+  const dx = Math.abs(rx - q);
+  const dy = Math.abs(ry - s);
+  const dz = Math.abs(rz - r);
+  if (dx > dy && dx > dz) rx = -ry - rz;
+  else if (!(dy > dz)) rz = -rx - ry;
+  return { col: rx + (rz - (rz & 1)) / 2, row: rz };
+}
+
+/** A hex's kind: the field's own inside it, its zone's outside. */
+export function hexKindAt(naval: NavalArt, h: Hex): FieldHexKind {
+  if (h.col >= 0 && h.col < BATTLE_WIDTH && h.row >= 0 && h.row < BATTLE_HEIGHT)
+    return naval.kinds[hexIndex(h)] ?? "land";
+  const zones = fieldZones(naval.layout);
+  return zones === null ? "land" : zoneKind(zones, h.col);
+}
+
+/**
+ * What a stage pixel shows: inside the field's box its nearest hex's kind
+ * (as the stage always painted it); outside, its lattice hex's zone. With
+ * `clamp` every pixel takes its nearest field hex (the stage-only look).
+ */
+export function pixelKind(
   naval: NavalArt,
+  x: number,
+  y: number,
+  clamp = false,
+): { readonly kind: FieldHexKind; readonly hex: Hex } {
+  const inside =
+    x >= FIELD_X &&
+    x < FIELD_X + FIELD_W &&
+    y >= FIELD_Y &&
+    y < FIELD_Y + FIELD_H;
+  if (clamp || inside) {
+    const hex = nearestHex({ x, y });
+    return { kind: naval.kinds[hexIndex(hex)] ?? "land", hex };
+  }
+  const hex = latticeHex({ x, y });
+  return { kind: hexKindAt(naval, hex), hex };
+}
+
+/**
+ * Paints the deck, the water and the planks into `img`, whose (0, 0) is
+ * stage pixel (x0, y0); land pixels are left as they are (the land's own
+ * ground). Rows above `fromY` are skipped (the scene's backdrop covers
+ * them). `clamp`: every pixel takes its nearest field hex.
+ */
+export function paintNavalPixels(
+  img: ImageData,
+  naval: NavalArt,
+  x0: number,
+  y0: number,
+  clamp: boolean,
+  fromY = -Infinity,
 ): void {
-  const img = ctx.getImageData(0, 0, STAGE_W, STAGE_H);
-  const data = img.data;
+  const { width, height, data } = img;
   const cache = new Map<string, [number, number, number]>();
   const rgb = (c: string): [number, number, number] => {
     let v = cache.get(c);
@@ -293,23 +362,24 @@ export function paintNavalField(
     return v;
   };
   const sea = new SeaPainter(seaTextureStyle(seaStyle()), {
-    x0: 0,
-    y0: 0,
-    w: STAGE_W,
-    h: STAGE_H,
+    x0,
+    y0,
+    w: width,
+    h: height,
   });
   const texture = naval.deck;
-  const columns = texture ? deckColumns(STAGE_W, DECK_BOARDS) : [];
-  for (let y = 0; y < STAGE_H; y++) {
-    for (let x = 0; x < STAGE_W; x++) {
-      const h = nearestHex({ x: x + 0.5, y: y + 0.5 });
-      const kind = naval.kinds[hexIndex(h)];
+  const columns = texture ? deckColumns(width, DECK_BOARDS) : [];
+  for (let ly = Math.max(0, Math.ceil(fromY - y0)); ly < height; ly++) {
+    const y = ly + y0;
+    for (let lx = 0; lx < width; lx++) {
+      const x = lx + x0;
+      const { kind, hex: h } = pixelKind(naval, x + 0.5, y + 0.5, clamp);
       let px: Rgb;
       if (kind === "deck") {
-        const column = columns[x];
+        const column = columns[lx];
         px =
           texture && column
-            ? texturedDeckPixel(texture, column, y)
+            ? texturedDeckPixel(texture, column, ly)
             : rgb(deckPixel(x, y));
       } else if (kind === "sea") px = seaPixel(sea, x, y);
       else if (kind === "plank") {
@@ -317,14 +387,32 @@ export function paintNavalField(
         px = plank === null ? seaPixel(sea, x, y) : rgb(plank);
       } else continue;
       const [r, g, b] = px;
-      const i = (y * STAGE_W + x) * 4;
+      const i = (ly * width + lx) * 4;
       data[i] = r;
       data[i + 1] = g;
       data[i + 2] = b;
       data[i + 3] = 255;
     }
   }
-  ctx.putImageData(img, 0, 0);
+}
+
+/**
+ * Paints a sea layout over the background (the land texture already
+ * there stays on a pier's land half): deck, water, planks, the rails along
+ * the deck edges and the foam along a pier's shore. With `pixels` false
+ * the deck and the water are already there (the naval scene, bead
+ * bzc.229): only the grid and the rails are drawn.
+ */
+export function paintNavalField(
+  ctx: CanvasRenderingContext2D,
+  naval: NavalArt,
+  pixels = true,
+): void {
+  if (pixels) {
+    const img = ctx.getImageData(0, 0, STAGE_W, STAGE_H);
+    paintNavalPixels(img, naval, 0, 0, true);
+    ctx.putImageData(img, 0, 0);
+  }
   // The faint hex grid again, over the deck and the water.
   ctx.strokeStyle = "rgba(20, 12, 6, 0.28)";
   ctx.lineWidth = 1;
@@ -368,25 +456,89 @@ function line(
 
 /** Rails where a deck meets the water; foam where land does. */
 function drawEdges(ctx: CanvasRenderingContext2D, naval: NavalArt): void {
-  const posts: Point[] = [];
+  const pairs: [Hex, FieldHexKind, Hex][] = [];
   for (let row = 0; row < BATTLE_HEIGHT; row++) {
     for (let col = 0; col < BATTLE_WIDTH; col++) {
       const h = { col, row };
       const kind = naval.kinds[hexIndex(h)];
       if (kind !== "deck" && kind !== "land") continue;
-      for (const n of neighbors(h)) {
-        if (naval.kinds[hexIndex(n)] !== "sea") continue;
-        const [a, b] = sharedEdge(h, n);
-        if (kind === "land") {
-          line(ctx, a, b, FOAM, 2);
-          continue;
-        }
-        // A rail: a dark beam with a lit top edge, posts at the corners.
-        line(ctx, a, b, "#3a2210", 5, -2);
-        line(ctx, a, b, "#b07a48", 1, -4);
-        posts.push(a, b);
+      for (const n of neighbors(h))
+        if (naval.kinds[hexIndex(n)] === "sea") pairs.push([h, kind, n]);
+    }
+  }
+  drawRails(ctx, pairs);
+}
+
+/** The six neighbours of any lattice hex, the field's bounds aside. */
+function latticeNeighbors(h: Hex): Hex[] {
+  const odd = (h.row & 1) === 1;
+  const steps: readonly [number, number][] = odd
+    ? [
+        [1, 0],
+        [1, 1],
+        [0, 1],
+        [-1, 0],
+        [0, -1],
+        [1, -1],
+      ]
+    : [
+        [1, 0],
+        [0, 1],
+        [-1, 1],
+        [-1, 0],
+        [-1, -1],
+        [0, -1],
+      ];
+  return steps.map(([dc, dr]) => ({ col: h.col + dc, row: h.row + dr }));
+}
+
+function inField(h: Hex): boolean {
+  return (
+    h.col >= 0 && h.col < BATTLE_WIDTH && h.row >= 0 && h.row < BATTLE_HEIGHT
+  );
+}
+
+/**
+ * The rails and foam of the scene beyond the field (bead bzc.229): every
+ * deck or shore edge on the water between lattice rows `rowFrom` and
+ * `rowTo` that is not between two field hexes (the field draws those).
+ */
+export function drawSceneEdges(
+  ctx: CanvasRenderingContext2D,
+  naval: NavalArt,
+  rowFrom: number,
+  rowTo: number,
+): void {
+  const pairs: [Hex, FieldHexKind, Hex][] = [];
+  for (let row = rowFrom; row <= rowTo; row++) {
+    for (let col = -1; col <= BATTLE_WIDTH; col++) {
+      const h = { col, row };
+      const kind = hexKindAt(naval, h);
+      if (kind !== "deck" && kind !== "land") continue;
+      for (const n of latticeNeighbors(h)) {
+        if (inField(h) && inField(n)) continue;
+        if (hexKindAt(naval, n) === "sea") pairs.push([h, kind, n]);
       }
     }
+  }
+  drawRails(ctx, pairs);
+}
+
+function drawRails(
+  ctx: CanvasRenderingContext2D,
+  pairs: readonly (readonly [Hex, FieldHexKind, Hex])[],
+): void {
+  const posts: Point[] = [];
+  for (const [h, kind, n] of pairs) {
+    const [a, b] = sharedEdge(h, n);
+    if (kind === "land") {
+      line(ctx, a, b, FOAM, 2);
+      continue;
+    }
+    // A rail: a dark beam with a lit top edge, posts at the corners.
+    line(ctx, a, b, "#3a2210", 5, -2);
+    line(ctx, a, b, "#b07a48", 1, -4);
+    posts.push(a, b);
   }
   ctx.fillStyle = "#3a2210";
   for (const p of posts)

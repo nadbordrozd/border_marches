@@ -1186,3 +1186,15 @@
 {"at":"2026-12-01T22:45:03.385Z","set":"battle-grass","id":"flowers-a","endpoint":"generate-image-v2","usd":null}
 {"at":"2026-12-01T22:46:31.127Z","set":"battle-grass","id":"dirt-a","endpoint":"generate-image-v2","usd":null}
 {"at":"2026-12-01T22:48:06.774Z","set":"battle-grass","id":"stones-a","endpoint":"generate-image-v2","usd":null}
+{"at":"2026-12-01T23:33:40.870Z","set":"battle-naval","id":"isles-a","endpoint":"create-image-pixen","usd":null}
+{"at":"2026-12-01T23:34:02.371Z","set":"battle-naval","id":"isles-b","endpoint":"create-image-pixen","usd":null}
+{"at":"2026-12-01T23:34:21.495Z","set":"battle-naval","id":"sail-a","endpoint":"create-image-pixen","usd":null}
+{"at":"2026-12-01T23:35:28.477Z","set":"battle-naval","id":"rail-a","endpoint":"generate-image-v2","usd":null}
+{"at":"2026-12-01T23:36:40.396Z","set":"battle-naval","id":"rail-b","endpoint":"generate-image-v2","usd":null}
+{"at":"2026-12-01T23:37:47.926Z","set":"battle-naval","id":"clutter-a","endpoint":"generate-image-v2","usd":null}
+{"at":"2026-12-01T23:39:46.844Z","set":"battle-naval","id":"decals-a","endpoint":"generate-image-v2","usd":null}
+{"at":"2026-12-01T23:41:04.571Z","set":"battle-naval","id":"hatch-a","endpoint":"generate-image-v2","usd":null}
+{"at":"2026-12-01T23:42:57.069Z","set":"battle-naval","id":"isles-c","endpoint":"create-image-pixen","usd":null}
+{"at":"2026-12-01T23:43:33.351Z","set":"battle-naval","id":"isles-d","endpoint":"create-image-pixen","usd":null}
+{"at":"2026-12-01T23:44:11.940Z","set":"battle-naval","id":"sail-b","endpoint":"create-image-pixen","usd":null}
+{"at":"2026-12-01T23:44:51.532Z","set":"battle-naval","id":"isles-e","endpoint":"create-image-pixen","usd":null}

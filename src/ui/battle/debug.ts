@@ -28,10 +28,13 @@
  *                  lean=magic gives both heroes the magic classes;
  *                  vanguard=1|2|3 opens with the deployment phase
  *   naval=deck|open-water|pier-deck|pier-water|beach   a naval sample
- *                  battle on that layout (debug-naval.ts, NAVAL.md 3.2)
+ *                  battle on that layout (debug-naval.ts, NAVAL.md 3.2);
+ *                  with armies=a,b those heroes lead it, terrain= sets a
+ *                  pier's land half
  */
 
 import { GROUND_TERRAINS } from "../../assets/manifest.ts";
+import { battleGround } from "../../render/battle/assets.ts";
 import {
   applyAction,
   chooseAiAction,
@@ -386,7 +389,17 @@ export function startBattleDebug(route: Route): void {
   const scenario = p.get("scenario");
   const sc = scenario === null ? null : scenarioSetup(scenario, seed);
   const navalName = p.get("naval");
-  const naval = navalName === null ? null : navalSampleBattle(navalName, seed);
+  // With armies=a,b the naval sample is led by those heroes (bead bzc.229);
+  // terrain= is a pier's land half.
+  const naval =
+    navalName === null
+      ? null
+      : navalSampleBattle(
+          navalName,
+          seed,
+          factionBattleSetup(p, seed, "water"),
+          terrain === undefined ? undefined : battleGround(terrain),
+        );
   const setup =
     sc?.game ??
     naval ??

@@ -97,8 +97,9 @@ export function paintBackground(art: BattleArt): HTMLCanvasElement {
       ctx.fillRect(0, 0, STAGE_W, STAGE_H);
     }
   }
-  // A sea layout (NAVAL.md 3.8): deck, water, planks and rails.
-  if (art.naval) paintNavalField(ctx, art.naval);
+  // A sea layout (NAVAL.md 3.8): deck, water, planks and rails (the naval
+  // scene, bead bzc.229, already holds the deck and the water).
+  if (art.naval) paintNavalField(ctx, art.naval, !art.scenery);
   ctx.strokeStyle = "rgba(24, 32, 12, 0.26)";
   ctx.lineWidth = 1;
   for (let i = 0; i < BATTLE_HEX_COUNT; i++) {
