@@ -1,0 +1,75 @@
+{
+  "set": "icons-64",
+  "bead": "border_marches-bzc.233",
+  "class": "icons",
+  "exploration": false,
+  "_doc": "Content icons redrawn at 64 x 64 in the map-pickup and creature style (bead bzc.233, docs/art/classes/icons.md 'Icons at 64 px'): artifacts, spells and skills as little illustrated things, lit from the bottom left, black outline, no frame (frames stay code). generate-image-v2 at native size, 16 candidates a call, a list of up to 4 subjects per call; the accepted 64 px pickup chest (big-pickups treasures-a#0) is the style image for outline, pixel size, shading and viewing angle only. Recipes are never edited after generation: add a new id (new seed) instead. '@name' values come from shared.",
+  "shared": {
+    "styleChest": {
+      "file": "art/masters/big-pickups/treasures-a-0.png",
+      "usage": "copy only the thick black outline, the pixel size, the chunky shapes, the flat shading with one shadow tone and one highlight and the slightly-from-above front viewing angle; not the subject, not the colours and not the layout"
+    },
+    "styleOpts": {
+      "color_palette": false,
+      "outline": true,
+      "detail": true,
+      "shading": true
+    }
+  },
+  "defaults": {
+    "endpoint": "generate-image-v2",
+    "fragments": ["style", "light-south-west", "class-icon-64"],
+    "noBackground": true,
+    "styleImage": "@styleChest",
+    "styleOptions": "@styleOpts"
+  },
+  "recipes": [
+    {
+      "id": "artifacts-a",
+      "concept": "ARTIFACT SAMPLES (tin-sabre winters-pocket-watch blue-tonic)",
+      "width": 64,
+      "height": 64,
+      "seed": 23301,
+      "covers": ["tin-sabre", "winters-pocket-watch", "blue-tonic"],
+      "subject": "Subject: one magic item from a hero's backpack, each image a different one of these 3 things, each about equally often: (1) a short curved tin sabre lying diagonally from the bottom left to the top right, a dull silver-grey tin blade #b8c0c8 with #7d8794 shadow and a little dent, a small brass #d4a017 hand guard and a brown leather grip; (2) a round silver pocket watch #c8d4e0 with its lid flipped open, a pale icy blue face #bfe6ff with two black hands, white frost on its rim and three little icicles hanging below it, a silver ring on top; (3) a small round glass potion bottle with a brown cork, its belly full of bright blue tonic #3f8fe0 with a white shine and a few bubbles, a bit of string tied round its neck."
+    },
+    {
+      "id": "spells-a",
+      "concept": "SPELL SAMPLES (wildfire second-spring sanctuary-oath)",
+      "width": 64,
+      "height": 64,
+      "seed": 23302,
+      "covers": ["wildfire", "second-spring", "sanctuary-oath"],
+      "subject": "Subject: the visible effect of one magic spell, each image a different one of these 3 things, each about equally often: (1) a wild blaze: big tongues of orange #ff9f1a and yellow #ffd23f flame with red #d9472b tips leaping up from three burning grass tufts, a few sparks flying; (2) a spring sprout: a little green seedling with two round leaves and one pink blossom rising out of a small mound of brown earth, ringed by soft pale green #a5d6a7 and gold sparkles of healing light rising upward; (3) a holy oath: a big blue #3f7fd9 knight's heater shield with a white shine and a gold rim, glowing with a pale blue light, a raised open hand in front of it swearing the oath."
+    },
+    {
+      "id": "skills-a",
+      "concept": "SKILL SAMPLES (marksmanship wayfaring stormcalling)",
+      "width": 64,
+      "height": 64,
+      "seed": 23303,
+      "covers": ["marksmanship", "wayfaring", "stormcalling"],
+      "subject": "Subject: a little scene or tool that stands for one hero skill, each image a different one of these 3 things, each about equally often: (1) archery: a round straw archery target with red #d9472b and white rings on a wooden stand, an arrow with white feathers stuck in its centre, a wooden longbow leaning against it; (2) travel: a pair of sturdy brown leather travel boots #8a5a2c with laces standing beside a short wooden signpost with two blank arrow-shaped boards pointing left and right; (3) storm magic: a gnarled wooden wizard's staff standing upright, a small dark blue-grey storm cloud #4a5a78 above its top striking it with a bright yellow #ffd23f lightning bolt, red #d9472b sparks round the staff head."
+    },
+    {
+      "id": "skills-b",
+      "concept": "SCHOOL SKILL SAMPLE (stormcalling; re-roll: the skills-a staffs were thin and spindly, without a black outline)",
+      "width": 64,
+      "height": 64,
+      "seed": 23304,
+      "covers": ["stormcalling"],
+      "subject": "Subject: a hero's school of magic: a chunky open spellbook lying on its back, thick covers of red #d9472b leather with gold corners and cream pages, and rising out of its pages a small fat dark blue-grey storm cloud #4a5a78 shooting one big jagged bright yellow #ffd23f lightning bolt, a few red sparks. The book is big, about three quarters of the image wide, in the lower half, the cloud above it. Every image shows this same book and storm."
+    }
+  ],
+  "outputs": [
+    { "path": "public/assets/icons/artifacts-64/tin-sabre.png", "from": "artifacts-a#6", "width": 64, "height": 64 },
+    { "path": "public/assets/icons/artifacts-64/winters-pocket-watch.png", "from": "artifacts-a#4", "width": 64, "height": 64 },
+    { "path": "public/assets/icons/artifacts-64/blue-tonic.png", "from": "artifacts-a#11", "width": 64, "height": 64 },
+    { "path": "public/assets/icons/spells-64/wildfire.png", "from": "spells-a#3", "width": 64, "height": 64 },
+    { "path": "public/assets/icons/spells-64/second-spring.png", "from": "spells-a#6", "width": 64, "height": 64 },
+    { "path": "public/assets/icons/spells-64/sanctuary-oath.png", "from": "spells-a#13", "width": 64, "height": 64 },
+    { "path": "public/assets/icons/skills-64/marksmanship.png", "from": "skills-a#9", "width": 64, "height": 64 },
+    { "path": "public/assets/icons/skills-64/wayfaring.png", "from": "skills-a#4", "width": 64, "height": 64 },
+    { "path": "public/assets/icons/skills-64/stormcalling.png", "from": "skills-b#13", "width": 64, "height": 64 }
+  ]
+}

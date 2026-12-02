@@ -13,6 +13,12 @@
 //   --size=1280x800,1920x1080      one run per size (default both)
 //   --only=menu,gallery,hero       some screens: a name or a family prefix
 //   --timeout=900                  whole-run limit in seconds, then exit 2
+//   --dpr=2                        device pixel ratio (default 1)
+//   --icons                        also write icons-<W>x<H>.json: per shot,
+//                                  each content icon's kind, id, file size
+//                                  and drawn CSS size (bead bzc.233 audit),
+//                                  and seed the rich hero with the content
+//                                  that has 64 px icons (ICON_SEED)
 //
 // Environment: SCREENS_URL (as --url), CDP_PORT (the Chrome DevTools port;
 // default a free port chosen by Chrome), SCREENS_TIMEOUT (as --timeout),
@@ -73,6 +79,7 @@ const positional = [];
 for (const a of process.argv.slice(2)) {
   const m = /^--([a-z]+)=(.*)$/.exec(a);
   if (m) flags[m[1]] = m[2];
+  else if (a === "--icons") flags.icons = "";
   else positional.push(a);
 }
 const urlArg = flags.url ?? positional[0] ?? process.env.SCREENS_URL ?? "auto";
@@ -84,6 +91,9 @@ const SIZES = (flags.size ?? positional[2] ?? "1280x800,1920x1080")
   .map((s) => s.split("x").map(Number));
 const onlyArg = flags.only ?? positional[3] ?? "";
 const ONLY = onlyArg === "" ? null : onlyArg.split(",");
+const ICON_AUDIT = flags.icons !== undefined;
+const DPR = Number(flags.dpr ?? 1);
+if (!(DPR > 0)) throw new Error(`bad --dpr ${flags.dpr}`);
 const TIMEOUT_S = Number(flags.timeout ?? process.env.SCREENS_TIMEOUT ?? 900);
 const CHROME =
   process.env.CHROME ??
@@ -324,12 +334,42 @@ async function waitMaybe(expression, timeout) {
   }
 }
 
+const iconAudit = {};
+
 async function shot(name) {
   const r = await send("Page.captureScreenshot", { format: "png" });
   const file = join(OUT, `${name}-${W}x${H}.png`);
   writeFileSync(file, Buffer.from(r.data, "base64"));
   shots.push(file);
   console.log(`- ${file}`);
+  if (ICON_AUDIT) {
+    // Every visible content icon: kind, id, the file's own size and the
+    // size it is drawn at (CSS px), deduplicated per screen.
+    iconAudit[name] = await evaluate(`(() => {
+      const seen = new Map();
+      for (const box of document.querySelectorAll(".gm-icon")) {
+        const img = box.querySelector("img");
+        if (!img) continue;
+        const r = img.getBoundingClientRect();
+        if (r.width === 0 || r.height === 0) continue;
+        const row = {
+          kind: box.dataset.kind ?? "?",
+          native: img.naturalWidth,
+          drawn: Math.round(r.width * 10) / 10,
+          where: (box.parentElement?.className || box.parentElement?.tagName || "").toString().slice(0, 40),
+        };
+        const k = row.kind + "|" + row.native + "|" + row.drawn + "|" + row.where;
+        const prev = seen.get(k);
+        if (prev) prev.count += 1;
+        else seen.set(k, { ...row, id: box.dataset.id, count: 1 });
+      }
+      return [...seen.values()];
+    })()`);
+    writeFileSync(
+      join(OUT, `icons-${W}x${H}.json`),
+      `${JSON.stringify(iconAudit, null, 1)}\n`,
+    );
+  }
 }
 
 async function go(search) {
@@ -550,6 +590,34 @@ const RICH = `
       heroClass: free.heroClass, x: spot[0], y: spot[1], worn: h.worn.map(() => null),
       backpack: [], scrolls: [], army: [h.army[0] ? { ...h.army[0], count: 5 } : null, null, null, null, null, null, null] });
   }
+`;
+
+/**
+ * With --icons (bead bzc.233): the rich hero also learns, wears and carries
+ * the content that has 64 px icons (ICONS_64), first in each list, so the
+ * audit's screens show them: spells first in the book, skills first on the
+ * sheet, a redrawn weapon and pocket item worn, the rest in the backpack.
+ */
+const ICON_SEED = `
+  const big = (await import('/src/assets/icons.ts')).ICONS_64;
+  const bigSpells = big.spell ?? [];
+  const bigSkills = big.skill ?? [];
+  const bigArts = big.artifact ?? [];
+  h.pages = [...bigSpells, ...h.pages.filter((id) => !bigSpells.includes(id))];
+  h.skills = [
+    ...bigSkills.map((id, i) => ({ id, rank: 1 + (i % 3) })),
+    ...h.skills.filter((x) => !bigSkills.includes(x.id)),
+  ].slice(0, 6);
+  const loose = [];
+  for (const id of bigArts) {
+    const a = arts.ARTIFACT_LIST.find((x) => x.id === id);
+    const at = a && a.kind === 'worn'
+      ? arts.WORN_SLOTS.findIndex((slot, i) => slot === a.slot && !bigArts.includes(h.worn[i]))
+      : -1;
+    if (at >= 0) h.worn[at] = id;
+    else loose.push(id);
+  }
+  h.backpack = [...loose, ...h.backpack.filter((id) => !bigArts.includes(id))];
 `;
 
 /** A neutral guard moved next to player 0's first hero (prebattle). */
@@ -1360,7 +1428,7 @@ async function menuDev() {
 }
 
 async function richScreens() {
-  await editSave(RICH);
+  await editSave(ICON_AUDIT ? RICH + ICON_SEED : RICH);
   note(`rich save: ${JSON.stringify(await evaluate("window.__rich"))}`);
   await continueSaved("menu-continue");
   await idle();
@@ -2072,7 +2140,7 @@ async function tour() {
   await send("Emulation.setDeviceMetricsOverride", {
     width: W,
     height: H,
-    deviceScaleFactor: 1,
+    deviceScaleFactor: DPR,
     mobile: false,
   });
   await menuScreens();

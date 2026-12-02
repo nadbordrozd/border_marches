@@ -8,7 +8,7 @@ import { moveHeroAlong } from "../../src/core/game/index.ts";
 import { cloneState } from "../../src/core/game/state.ts";
 import { mysteryArtifactOf, mysteryItem } from "../../src/core/map/mystery.ts";
 import type { MapObject } from "../../src/core/map/types.ts";
-import { ICON_ASSETS } from "../../src/assets/icons.ts";
+import { iconFor, iconIds } from "../../src/assets/icons.ts";
 import { assetByKey, CELL_PX } from "../../src/assets/manifest.ts";
 import { ARTIFACT_CLOTH } from "../../src/assets/map-objects.ts";
 import { findArtifact } from "../../src/data/artifacts.ts";
@@ -19,7 +19,11 @@ import {
   objectEntries,
   shownArtifact,
 } from "../../src/render/map/scene.ts";
-import { mapCard, objectPictureKey } from "../../src/ui/map-card.ts";
+import {
+  iconPicture,
+  mapCard,
+  objectPictureKey,
+} from "../../src/ui/map-card.ts";
 import { siteResult } from "../../src/ui/visit-results.ts";
 import { resultIcons } from "../../src/ui/dialog-kinds.ts";
 import { inspectCard, inspectKey } from "../../src/ui/inspect.ts";
@@ -52,10 +56,17 @@ describe("a loose artifact on the map (bead bzc.105)", () => {
       "ball-and-chain",
       "blue-tonic",
     ];
+    // Blue Tonic is one of the 64 px redraws (bead bzc.233).
+    const keys = [
+      "icon-artifacts-bloodstone-ring",
+      "icon-artifacts-brass-bugle",
+      "icon-artifacts-ball-and-chain",
+      "icon-artifacts-64-blue-tonic",
+    ];
     const icons = ids.map((a) => keysOf(loose("la", a)).at(-1));
-    expect(icons).toEqual(ids.map((a) => `icon-artifacts-${a}`));
+    expect(icons).toEqual(keys);
     expect(new Set(icons).size).toBe(ids.length);
-    for (const a of ids) expect(artifactIconKey(a)).toBe(`icon-artifacts-${a}`);
+    ids.forEach((a, i) => expect(artifactIconKey(a)).toBe(keys[i]));
     // Never the generic loose-artifact sprite.
     for (const a of ids)
       expect(keysOf(loose("la", a))).not.toContain("map-object-loose-artifact");
@@ -80,6 +91,26 @@ describe("a loose artifact on the map (bead bzc.105)", () => {
     expect(e!.shadows.length).toBeGreaterThan(0);
   });
 
+  it("draws a 64 px redraw at 1:1 on the cloth, inside its cell (bead bzc.233)", () => {
+    const [e] = objectEntries([loose("la", "tin-sabre", 3, 2)]);
+    const [cloth, icon] = e!.sprites;
+    expect([icon?.key, icon?.sw, icon?.sh]).toEqual([
+      "icon-artifacts-64-tin-sabre",
+      64,
+      64,
+    ]);
+    expect(icon?.dw ?? icon?.sw).toBe(64);
+    // Inside its column; like a tree or a town it may rise a little into
+    // the row above (its top rows are transparent margin), never below.
+    for (const s of [cloth!, icon!]) {
+      expect(s.dx).toBeGreaterThanOrEqual(3 * CELL_PX);
+      expect(s.dx + s.sw).toBeLessThanOrEqual(4 * CELL_PX);
+      expect(s.dy).toBeGreaterThanOrEqual(2 * CELL_PX - 16);
+      expect(s.dy + s.sh).toBeLessThanOrEqual(3 * CELL_PX);
+    }
+    expect(icon!.dy + icon!.sh).toBeGreaterThan(cloth!.dy);
+  });
+
   it("falls back to the artifact fallback icon for an unknown id", () => {
     expect(keysOf(loose("la", "no-such-thing")).at(-1)).toBe(
       "icon-fallback-artifact",
@@ -90,8 +121,8 @@ describe("a loose artifact on the map (bead bzc.105)", () => {
     const keys = new Set(mapAssetList().map((a) => a.key));
     expect(keys.has(ARTIFACT_CLOTH.key)).toBe(true);
     expect(keys.has("icon-fallback-artifact")).toBe(true);
-    for (const a of ICON_ASSETS.filter((i) => i.kind === "artifact"))
-      expect(keys.has(a.key)).toBe(true);
+    for (const id of iconIds("artifact"))
+      expect(keys.has(iconFor("artifact", id).asset.key)).toBe(true);
     expect(assetByKey(ARTIFACT_CLOTH.key)).toBe(ARTIFACT_CLOTH);
   });
 
@@ -104,6 +135,11 @@ describe("a loose artifact on the map (bead bzc.105)", () => {
     const def = findArtifact("bloodstone-ring")!;
     expect(c.title).toBe(def.name);
     expect(c.subtitle).toMatch(/^Wonder · Ring$/);
+    // A 64 px redraw fills the same 64 px box at 1:1 (bead bzc.233).
+    expect(iconPicture("icon-artifacts-64-blue-tonic")).toEqual({
+      key: "icon-artifacts-64-blue-tonic",
+      scale: 1,
+    });
     expect(c.picture).toEqual({
       key: "icon-artifacts-bloodstone-ring",
       scale: 2,

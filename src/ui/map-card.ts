@@ -182,9 +182,10 @@ export function picture(key: string): CardPicture {
   return { key, scale: scale ?? 1 / 4 };
 }
 
-/** A 32 px content icon, drawn twice its size so it can be read (bzc.105). */
+/** A content icon in a 64 px box so it can be read (bzc.105, bzc.233). */
 export function iconPicture(key: string): CardPicture {
-  return { key, scale: 2 };
+  // A 64 px box: a 32 px symbol at x2, a 64 px redraw (bead bzc.233) at x1.
+  return { key, scale: Math.max(1, Math.round(64 / assetByKey(key).w)) };
 }
 
 function stackOf(creature: string, count: number): CardStack {

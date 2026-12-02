@@ -21,7 +21,7 @@ import {
 } from "../../assets/manifest";
 import type { GroundTerrain, ImageAsset } from "../../assets/manifest";
 import { DECORATION_ASSETS } from "../../assets/decorations";
-import { FALLBACK_ICON_ASSETS, ICON_ASSETS } from "../../assets/icons";
+import { FALLBACK_ICON_ASSETS, iconFor, iconIds } from "../../assets/icons";
 import {
   ARTIFACT_CLOTH,
   MAP_OBJECT_ASSETS,
@@ -123,7 +123,9 @@ export function mapAssetList(): ImageAsset[] {
     ...SHIP_ASSETS,
     // The owner flag, recoloured per player when drawn (bead bzc.146).
     OWNER_FLAG,
-    ...ICON_ASSETS.filter((a) => a.kind === "artifact"),
+    // Each artifact's own icon as the map draws it: the 64 px redraw where
+    // one exists (bead bzc.233), else the 32 px symbol.
+    ...iconIds("artifact").map((id) => iconFor("artifact", id).asset),
     FALLBACK_ICON_ASSETS.artifact,
   ];
 }

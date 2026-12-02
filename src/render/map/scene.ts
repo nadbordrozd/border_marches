@@ -800,7 +800,10 @@ export function shownArtifact(obj: MapObject): string | null {
   return typeof id === "string" && id !== "" ? id : null;
 }
 
-/** The 32 px icon key an artifact is drawn with (its own, else the fallback). */
+/**
+ * The icon key an artifact is drawn with: its 64 px redraw (bead bzc.233),
+ * else its 32 px symbol, else the fallback.
+ */
 export function artifactIconKey(id: string): string {
   return iconFor("artifact", id).asset.key;
 }
@@ -813,9 +816,10 @@ export function artifactIconKey(id: string): string {
 export const ARTIFACT_REST_PX = 14;
 
 /**
- * A loose artifact lying on the map (bead bzc.105): its own 32 px icon at
- * 1:1 resting on a cushion (studio set big-pickups, bead bzc.194), seated
- * like
+ * A loose artifact lying on the map (bead bzc.105): its own icon at 1:1
+ * resting on a cushion (studio set big-pickups, bead bzc.194); a 64 px
+ * redraw (bead bzc.233) is the size of the other big pickups and may rise
+ * a few pixels into the row above, like a tree. Seated like
  * every pickup ({@link SEAT_PX} above the cell's bottom), with the shared
  * ground shadow (bead bzc.97) under the cloth.
  */

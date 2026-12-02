@@ -6,11 +6,14 @@ import {
   contentId,
   CREATURE_PAGE_ICONS,
   FALLBACK_ICON_ASSETS,
+  ICON_ASSETS,
   ICON_FRAMES,
   ICON_KINDS,
   ICON_MISSING,
+  ICONS_64,
   iconFor,
   iconIds,
+  LARGE_ICON_ASSETS,
   MARKER_ICONS,
   SMALL_ICON_ASSETS,
 } from "../../src/assets/icons";
@@ -31,6 +34,7 @@ function iconOutputs(): Map<string, number> {
     "icons-artifacts",
     "icons-conditions",
     "icons-heroes",
+    "icons-64",
   ]) {
     const doc = JSON.parse(
       readFileSync(join(ROOT, "art/sets", set, "recipes.json"), "utf8"),
@@ -85,8 +89,29 @@ describe("content icons", () => {
           id,
           fallback: ICON_MISSING[kind].includes(id),
         });
-        expect(ref.asset.w).toBe(32);
+        expect(ref.asset.w).toBe(ICONS_64[kind]?.includes(id) ? 64 : 32);
       }
+  });
+
+  it("prefers the 64 px redraws and keeps their 32 px symbols (bead bzc.233)", () => {
+    expect(LARGE_ICON_ASSETS).toHaveLength(9);
+    for (const asset of LARGE_ICON_ASSETS) {
+      const kind = asset.kind as keyof typeof ICONS_64;
+      expect(ICONS_64[kind]).toContain(asset.id);
+      expect(iconIds(kind)).toContain(asset.id);
+      expect([asset.w, asset.h]).toEqual([64, 64]);
+      expect(asset.path).toMatch(/^assets\/icons\/[a-z]+-64\/[a-z0-9-]+\.png$/);
+      expect(iconFor(kind, asset.id).asset).toBe(asset);
+      expect(iconFor(kind, asset.id, 64).asset).toBe(asset);
+      // The old symbol is still there, at 32 px.
+      const small = iconFor(kind, asset.id, 32).asset;
+      expect(ICON_ASSETS).toContain(small);
+      expect(small.w).toBe(32);
+    }
+    // An id without a redraw asked for 64 gets its 32 px symbol.
+    expect(iconFor("artifact", "pot-lid", 64).asset.w).toBe(32);
+    // A redrawn spell keeps its school frame.
+    expect(iconFor("spell", "Wildfire").frame).toBe(ICON_FRAMES.storm);
   });
 
   it("accepts catalogue names and gives frames by school and grade", () => {

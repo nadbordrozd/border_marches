@@ -1,0 +1,578 @@
+{
+  "artifacts-a": {
+    "id": "artifacts-a",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "2a77e123-1d3f-4b2a-8a2b-99759aaedbb2",
+    "submittedAt": "2026-12-02T21:45:53.650Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-icon-64.txt",
+          "text": "Class: one menu icon drawn like the map pickups and creatures of the same game: a single chunky illustrated thing seen from the front, camera slightly above, thick black outline, flat saturated colours with one shadow tone and one highlight, a few clear details: a real object, not a flat symbol. It floats alone, centred, filling most of the square; nothing behind or under it."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: one magic item from a hero's backpack, each image a different one of these 3 things, each about equally often: (1) a short curved tin sabre lying diagonally from the bottom left to the top right, a dull silver-grey tin blade #b8c0c8 with #7d8794 shadow and a little dent, a small brass #d4a017 hand guard and a brown leather grip; (2) a round silver pocket watch #c8d4e0 with its lid flipped open, a pale icy blue face #bfe6ff with two black hands, white frost on its rim and three little icicles hanging below it, a silver ring on top; (3) a small round glass potion bottle with a brown cork, its belly full of bright blue tonic #3f8fe0 with a white shine and a few bubbles, a bit of string tied round its neck."
+        }
+      ],
+      "style_image": {
+        "source": "file art/masters/big-pickups/treasures-a-0.png sha256 1e1712e2f16b5eeff9890333083467387a49a80c595e51c747f6ec98e08b4ec8",
+        "usage": "copy only the thick black outline, the pixel size, the chunky shapes, the flat shading with one shadow tone and one highlight and the slightly-from-above front viewing angle; not the subject, not the colours and not the layout"
+      },
+      "image_size": {
+        "width": 64,
+        "height": 64
+      },
+      "no_background": true,
+      "seed": 23301,
+      "style_options": {
+        "color_palette": false,
+        "outline": true,
+        "detail": true,
+        "shading": true
+      },
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one menu icon drawn like the map pickups and creatures of the same game: a single chunky illustrated thing seen from the front, camera slightly above, thick black outline, flat saturated colours with one shadow tone and one highlight, a few clear details: a real object, not a flat symbol. It floats alone, centred, filling most of the square; nothing behind or under it. Subject: one magic item from a hero's backpack, each image a different one of these 3 things, each about equally often: (1) a short curved tin sabre lying diagonally from the bottom left to the top right, a dull silver-grey tin blade #b8c0c8 with #7d8794 shadow and a little dent, a small brass #d4a017 hand guard and a brown leather grip; (2) a round silver pocket watch #c8d4e0 with its lid flipped open, a pale icy blue face #bfe6ff with two black hands, white frost on its rim and three little icicles hanging below it, a silver ring on top; (3) a small round glass potion bottle with a brown cork, its belly full of bright blue tonic #3f8fe0 with a white shine and a few bubbles, a bit of string tied round its neck. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, border, badge, medallion, circular background, square background, ground patch, pedestal, platform, shadow on the ground, numbers, writing, face on an object."
+    },
+    "at": "2026-12-02T21:47:27.004Z",
+    "candidates": [
+      {
+        "file": "artifacts-a-0.png",
+        "sha256": "143d14877f5b9e3567a4980a3d55af18dfbd28d93f80218529b5b78f94543414",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "artifacts-a-1.png",
+        "sha256": "a3667ed330653b626a6681080dbddef0aeb398d3dbf4f3528a93e4b31f089761",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "artifacts-a-2.png",
+        "sha256": "86e4ef687b009f6d9cd69d9ceb6f701058f55dbfdaeb5fc0b7d27dfe500b2668",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "artifacts-a-3.png",
+        "sha256": "ac2149778b6ba5a28d07c10624bcb5c789d8dd029dd86e516605071b0ad089ad",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "artifacts-a-4.png",
+        "sha256": "4aa0ebf9d7f63b091e5e37c689c5d062cefe67478fc2e5a42c7b1fcf2b782a1d",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "artifacts-a-5.png",
+        "sha256": "234b820749174724b53a69ca6b7979b46acbfb869a295c221c7274dda4039942",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "artifacts-a-6.png",
+        "sha256": "31308867496d94e5f0796ced48eaa2bc051dcc221399a1ca8148c99400c2d603",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "artifacts-a-7.png",
+        "sha256": "bd133805678585a295e840377c5449495ae8794292df6ab9e112b165436e6f32",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "artifacts-a-8.png",
+        "sha256": "2e35f3954bd979b4d2b63a86873560afe92af2e0ef033b7eb8af7ca2478f8056",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "artifacts-a-9.png",
+        "sha256": "0d9185d52af6b5b49b2c945307cc95fcec2867cb05ed9d3ff65e8d814569c053",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "artifacts-a-10.png",
+        "sha256": "d4029708d096389894b118653bdfd1b03dc6d9f3c998855474dc60e5049448f8",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "artifacts-a-11.png",
+        "sha256": "3c4c561e040ef33a9bee83e30680e06c36a92a885169da6920d485cff9ace5f0",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "artifacts-a-12.png",
+        "sha256": "0872dce3ad7c60b7b062e6a704f94ef839395f4d37098f0458702d514d8a32b9",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "artifacts-a-13.png",
+        "sha256": "506ebe2f2fe74166858cbc99095d18eec8a4131fcc82bea8b8b49dbbf80ff9d0",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "artifacts-a-14.png",
+        "sha256": "bfd04c4963ac8f0b2a7a2bb6ef6543a79ef3c02dd8259d41316517f26537e84b",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "artifacts-a-15.png",
+        "sha256": "384f70ea51b1e90b0098a197e688e37e101bf3990c0e3d4fff6508e85414a1b6",
+        "width": 64,
+        "height": 64
+      }
+    ]
+  },
+  "spells-a": {
+    "id": "spells-a",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "c6b47be1-add2-4c1b-9dd8-be8f7e0bd794",
+    "submittedAt": "2026-12-02T21:47:27.102Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-icon-64.txt",
+          "text": "Class: one menu icon drawn like the map pickups and creatures of the same game: a single chunky illustrated thing seen from the front, camera slightly above, thick black outline, flat saturated colours with one shadow tone and one highlight, a few clear details: a real object, not a flat symbol. It floats alone, centred, filling most of the square; nothing behind or under it."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: the visible effect of one magic spell, each image a different one of these 3 things, each about equally often: (1) a wild blaze: big tongues of orange #ff9f1a and yellow #ffd23f flame with red #d9472b tips leaping up from three burning grass tufts, a few sparks flying; (2) a spring sprout: a little green seedling with two round leaves and one pink blossom rising out of a small mound of brown earth, ringed by soft pale green #a5d6a7 and gold sparkles of healing light rising upward; (3) a holy oath: a big blue #3f7fd9 knight's heater shield with a white shine and a gold rim, glowing with a pale blue light, a raised open hand in front of it swearing the oath."
+        }
+      ],
+      "style_image": {
+        "source": "file art/masters/big-pickups/treasures-a-0.png sha256 1e1712e2f16b5eeff9890333083467387a49a80c595e51c747f6ec98e08b4ec8",
+        "usage": "copy only the thick black outline, the pixel size, the chunky shapes, the flat shading with one shadow tone and one highlight and the slightly-from-above front viewing angle; not the subject, not the colours and not the layout"
+      },
+      "image_size": {
+        "width": 64,
+        "height": 64
+      },
+      "no_background": true,
+      "seed": 23302,
+      "style_options": {
+        "color_palette": false,
+        "outline": true,
+        "detail": true,
+        "shading": true
+      },
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one menu icon drawn like the map pickups and creatures of the same game: a single chunky illustrated thing seen from the front, camera slightly above, thick black outline, flat saturated colours with one shadow tone and one highlight, a few clear details: a real object, not a flat symbol. It floats alone, centred, filling most of the square; nothing behind or under it. Subject: the visible effect of one magic spell, each image a different one of these 3 things, each about equally often: (1) a wild blaze: big tongues of orange #ff9f1a and yellow #ffd23f flame with red #d9472b tips leaping up from three burning grass tufts, a few sparks flying; (2) a spring sprout: a little green seedling with two round leaves and one pink blossom rising out of a small mound of brown earth, ringed by soft pale green #a5d6a7 and gold sparkles of healing light rising upward; (3) a holy oath: a big blue #3f7fd9 knight's heater shield with a white shine and a gold rim, glowing with a pale blue light, a raised open hand in front of it swearing the oath. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, border, badge, medallion, circular background, square background, ground patch, pedestal, platform, shadow on the ground, numbers, writing, face on an object."
+    },
+    "at": "2026-12-02T21:49:10.229Z",
+    "candidates": [
+      {
+        "file": "spells-a-0.png",
+        "sha256": "8785940914c90fa32700c97e08c09a034f7d6a34b41b12d6e3afa174a6ab943c",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "spells-a-1.png",
+        "sha256": "7d20a2b905f8dedb27a4216bd11d82ac1b61c7e384b460f0c10f35794e6b5296",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "spells-a-2.png",
+        "sha256": "e7add54794fcd4a7a8bae3ddd204e7eaffc2e792ae76ecbc5a625edb58769a12",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "spells-a-3.png",
+        "sha256": "731bd5da1773a29071538d6045a800a6c0202b94dc6613dfe7318174b29bee13",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "spells-a-4.png",
+        "sha256": "855d8e876a4b641e25446da37fec64f6f9303ee54ca8dcc3e54a606597df2539",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "spells-a-5.png",
+        "sha256": "01a08c958eb3b18bc4f0d6fb31b5e9884b0a4219e9bea5de323ad1492ca8bdf9",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "spells-a-6.png",
+        "sha256": "d0a14aa2f4ef07fcaef2e78f216b300c0617357adac2fb8ae8383e34b423e772",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "spells-a-7.png",
+        "sha256": "270e7b9606ff1459e1f0abced0d631f30d4195980ad7dd58186f4e61922c71e5",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "spells-a-8.png",
+        "sha256": "cf387b502919d94778a5c2f7a00a027571c2b13810209247434415d704311944",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "spells-a-9.png",
+        "sha256": "eacd164b2d029c2814ee2382d9f0d27af3d009a48566d9050eafb8e477d03c92",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "spells-a-10.png",
+        "sha256": "562857c8b2b002ec824f6ef4bd91c709b9648c2ce1fd0c3ed991658dc23ce452",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "spells-a-11.png",
+        "sha256": "0c5f2895b8384b598f9dc0c41c90913798cecda117c5dd53d9be94f9312533e3",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "spells-a-12.png",
+        "sha256": "2d5185ca9011a0214ece5ed653c7242721b5e98932fb116d19cefdf431d84562",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "spells-a-13.png",
+        "sha256": "81ca0a12eec6863e7df5c34fed8c142d57352afae23948716f3517415eb270b6",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "spells-a-14.png",
+        "sha256": "936ecd05491a6bd2e03412d282cf67a0bba43e7e002f5cf31598bfe6a5e6fd2b",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "spells-a-15.png",
+        "sha256": "c73028e2deb72a071cc88eb4f7d17b4510146ea666754aeadbdbbbcc6ee83bfb",
+        "width": 64,
+        "height": 64
+      }
+    ]
+  },
+  "skills-a": {
+    "id": "skills-a",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "fcf2d296-2d1c-4f76-8a47-6c7f329c015f",
+    "submittedAt": "2026-12-02T21:49:10.418Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-icon-64.txt",
+          "text": "Class: one menu icon drawn like the map pickups and creatures of the same game: a single chunky illustrated thing seen from the front, camera slightly above, thick black outline, flat saturated colours with one shadow tone and one highlight, a few clear details: a real object, not a flat symbol. It floats alone, centred, filling most of the square; nothing behind or under it."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: a little scene or tool that stands for one hero skill, each image a different one of these 3 things, each about equally often: (1) archery: a round straw archery target with red #d9472b and white rings on a wooden stand, an arrow with white feathers stuck in its centre, a wooden longbow leaning against it; (2) travel: a pair of sturdy brown leather travel boots #8a5a2c with laces standing beside a short wooden signpost with two blank arrow-shaped boards pointing left and right; (3) storm magic: a gnarled wooden wizard's staff standing upright, a small dark blue-grey storm cloud #4a5a78 above its top striking it with a bright yellow #ffd23f lightning bolt, red #d9472b sparks round the staff head."
+        }
+      ],
+      "style_image": {
+        "source": "file art/masters/big-pickups/treasures-a-0.png sha256 1e1712e2f16b5eeff9890333083467387a49a80c595e51c747f6ec98e08b4ec8",
+        "usage": "copy only the thick black outline, the pixel size, the chunky shapes, the flat shading with one shadow tone and one highlight and the slightly-from-above front viewing angle; not the subject, not the colours and not the layout"
+      },
+      "image_size": {
+        "width": 64,
+        "height": 64
+      },
+      "no_background": true,
+      "seed": 23303,
+      "style_options": {
+        "color_palette": false,
+        "outline": true,
+        "detail": true,
+        "shading": true
+      },
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one menu icon drawn like the map pickups and creatures of the same game: a single chunky illustrated thing seen from the front, camera slightly above, thick black outline, flat saturated colours with one shadow tone and one highlight, a few clear details: a real object, not a flat symbol. It floats alone, centred, filling most of the square; nothing behind or under it. Subject: a little scene or tool that stands for one hero skill, each image a different one of these 3 things, each about equally often: (1) archery: a round straw archery target with red #d9472b and white rings on a wooden stand, an arrow with white feathers stuck in its centre, a wooden longbow leaning against it; (2) travel: a pair of sturdy brown leather travel boots #8a5a2c with laces standing beside a short wooden signpost with two blank arrow-shaped boards pointing left and right; (3) storm magic: a gnarled wooden wizard's staff standing upright, a small dark blue-grey storm cloud #4a5a78 above its top striking it with a bright yellow #ffd23f lightning bolt, red #d9472b sparks round the staff head. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, border, badge, medallion, circular background, square background, ground patch, pedestal, platform, shadow on the ground, numbers, writing, face on an object."
+    },
+    "at": "2026-12-02T21:50:32.933Z",
+    "candidates": [
+      {
+        "file": "skills-a-0.png",
+        "sha256": "91ad5ad8ed44f6267685e1d42d759c667a9ecca9b8760c6f88267b701199b86d",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "skills-a-1.png",
+        "sha256": "8d0cde054af6fb7689ac900b7d48e0c3c62e2240c75d216cf97ddaa379886905",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "skills-a-2.png",
+        "sha256": "4e8bad0a40fc8dabdc8d68cdeb1b54303c54e42575638c339f3e9da9ce9c8455",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "skills-a-3.png",
+        "sha256": "b0db96142ad8f04242267c5e825f09f773ea7bf9cc10e73f6fbae40791ab6f1e",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "skills-a-4.png",
+        "sha256": "a8610ffb5a531ee5e0f06ed9b58f84736a6df20b503ae557b87849ae8f167f5f",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "skills-a-5.png",
+        "sha256": "4cd53086eb8ab1bed544b3d3431e9dc146715c7f2e93e178a71885234f4e9176",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "skills-a-6.png",
+        "sha256": "acca1649b5f044e089fd12788e9a2342562afa51c42109fec555cded5ab38245",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "skills-a-7.png",
+        "sha256": "28f602816ace0edc8445f0975aa8737e5d262095aa9ca993f222ba497baabd3d",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "skills-a-8.png",
+        "sha256": "c3ddb65aec95cad3285e902cfd11145362b4fd8f8437fa4484861ef6a986dc49",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "skills-a-9.png",
+        "sha256": "2dc3a403fcdb21198878c8ffe9baf56cd3d46b359dc86db47bfea90c38671804",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "skills-a-10.png",
+        "sha256": "a9d60dbebc42683bf96f704d80882b117819e22729b8bf283ab080ec6d04c27c",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "skills-a-11.png",
+        "sha256": "2da3710669fd93a4d4d449e7da701a1b0a05a26c4537d78c5416b98f7ae98202",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "skills-a-12.png",
+        "sha256": "136f21098c93732dfd0cd461f02315f8e2affc930717088f2af7b27efc955efe",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "skills-a-13.png",
+        "sha256": "a797467429b71e4eaaad0d69e515ec40b6b190517ff49e48794d3ba1b35b79d7",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "skills-a-14.png",
+        "sha256": "a7b00564bb7d4b7b935263e1f3a1f867cce29700e5904bdf17db0549052bf6c3",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "skills-a-15.png",
+        "sha256": "a630776e91b61d786511b957fb463cc41dfe0928dffc19f4efe30e1dc59c82b6",
+        "width": 64,
+        "height": 64
+      }
+    ]
+  },
+  "skills-b": {
+    "id": "skills-b",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "c9b46ed6-2d2f-4007-8e05-83b5f7d511d6",
+    "submittedAt": "2026-12-02T21:51:37.973Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-icon-64.txt",
+          "text": "Class: one menu icon drawn like the map pickups and creatures of the same game: a single chunky illustrated thing seen from the front, camera slightly above, thick black outline, flat saturated colours with one shadow tone and one highlight, a few clear details: a real object, not a flat symbol. It floats alone, centred, filling most of the square; nothing behind or under it."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: a hero's school of magic: a chunky open spellbook lying on its back, thick covers of red #d9472b leather with gold corners and cream pages, and rising out of its pages a small fat dark blue-grey storm cloud #4a5a78 shooting one big jagged bright yellow #ffd23f lightning bolt, a few red sparks. The book is big, about three quarters of the image wide, in the lower half, the cloud above it. Every image shows this same book and storm."
+        }
+      ],
+      "style_image": {
+        "source": "file art/masters/big-pickups/treasures-a-0.png sha256 1e1712e2f16b5eeff9890333083467387a49a80c595e51c747f6ec98e08b4ec8",
+        "usage": "copy only the thick black outline, the pixel size, the chunky shapes, the flat shading with one shadow tone and one highlight and the slightly-from-above front viewing angle; not the subject, not the colours and not the layout"
+      },
+      "image_size": {
+        "width": 64,
+        "height": 64
+      },
+      "no_background": true,
+      "seed": 23304,
+      "style_options": {
+        "color_palette": false,
+        "outline": true,
+        "detail": true,
+        "shading": true
+      },
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one menu icon drawn like the map pickups and creatures of the same game: a single chunky illustrated thing seen from the front, camera slightly above, thick black outline, flat saturated colours with one shadow tone and one highlight, a few clear details: a real object, not a flat symbol. It floats alone, centred, filling most of the square; nothing behind or under it. Subject: a hero's school of magic: a chunky open spellbook lying on its back, thick covers of red #d9472b leather with gold corners and cream pages, and rising out of its pages a small fat dark blue-grey storm cloud #4a5a78 shooting one big jagged bright yellow #ffd23f lightning bolt, a few red sparks. The book is big, about three quarters of the image wide, in the lower half, the cloud above it. Every image shows this same book and storm. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, border, badge, medallion, circular background, square background, ground patch, pedestal, platform, shadow on the ground, numbers, writing, face on an object."
+    },
+    "at": "2026-12-02T21:53:27.953Z",
+    "candidates": [
+      {
+        "file": "skills-b-0.png",
+        "sha256": "127c9b820fbc9a8b979811e97958b2e81dfbffae403f89260e9ec938d6ab749d",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "skills-b-1.png",
+        "sha256": "ee9b305e239d2f190fe3f72bd9402403166ea1b0a7a3416a2a2268ff7aed592c",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "skills-b-2.png",
+        "sha256": "912e806e93e87b916f68a8f07d1c0adea089d1850127df77535576f2112a7019",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "skills-b-3.png",
+        "sha256": "cb7ec78cc6bc167e1f9ed606ec2b9d7090d75643bf7c701daffa9934afde1f19",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "skills-b-4.png",
+        "sha256": "27d2861168fe65867ca8f53732894d1b157c4abc692816876875e63d9f018bf9",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "skills-b-5.png",
+        "sha256": "bb85138b7bc15aa43960ab5dd8e66b5591e6155b85f321d54f099ad8901e98a8",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "skills-b-6.png",
+        "sha256": "9956f74b86c0cb202a924dd4d7bca328fd654317e6ad5c6b0d5f932438fe195a",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "skills-b-7.png",
+        "sha256": "9e528b366cea4a96879ae0b934307307ae95105aa7615bf24d7ceb5f076fc966",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "skills-b-8.png",
+        "sha256": "2f6c52408efdcd981e2a3a7c3b2e843b7c94721f3a6996bc83e44abc13fbc62c",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "skills-b-9.png",
+        "sha256": "9f5d994e375f91ec3abaeaf8e8d46d01f23dfa670d6c1cf88b13022ab408d8ec",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "skills-b-10.png",
+        "sha256": "5974462fc9c082d9cb777455db56c959efca1d1f28ce57a4695d8c9b6f07d55d",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "skills-b-11.png",
+        "sha256": "5bd5caef7da66599d99d1cb2f95aa7a8509c9b189576577b325010ceaf0367d2",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "skills-b-12.png",
+        "sha256": "f44a3cdeccadcfde32b01e2faca9297ebec50ef305ada74d2fb54016891576a3",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "skills-b-13.png",
+        "sha256": "395cc7649a6225bdf15e02068fc71cc6eaa69866ffa008f7f65d878a91f014e8",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "skills-b-14.png",
+        "sha256": "e4c0ebe22fa40dd1b9fadc87b84e6a0010eceab9099517d562e246197cfc9c5f",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "skills-b-15.png",
+        "sha256": "bac7c8b31dfe372c5f13c771e7f182d248ea3054236b0b75442160fb22ce2996",
+        "width": 64,
+        "height": 64
+      }
+    ]
+  }
+}

@@ -1480,6 +1480,16 @@
   image-rendering: pixelated;
 }
 
+/* A 64 px redraw in a 32 px box (bead bzc.233) is drawn at exactly half: a
+   2x screen shows one device pixel per art pixel (nearest keeps that crisp
+   off the pixel grid too); a lower-density screen smooths it rather than
+   dropping every other pixel. */
+@media (max-resolution: 1.99dppx) {
+  .gm-icon > img.gm-icon-fine {
+    image-rendering: auto;
+  }
+}
+
 .gm-icon-framed {
   padding: var(--icon-px, 1px);
   border: calc(2 * var(--icon-px, 1px)) solid var(--icon-frame);

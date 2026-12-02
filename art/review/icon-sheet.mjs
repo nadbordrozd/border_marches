@@ -8,7 +8,10 @@
 // Per icon: its id, then 1x on light and dark, 1x in its frame on light and
 // dark (the frame drawn exactly as src/ui/icons.ts draws it: a 2 px border
 // in the frame colour and a 1 px bevel, light on the left and bottom,
-// shadow on the top and right), then enlarged on light and dark.
+// shadow on the top and right), then enlarged on light and dark. A 64 px
+// redraw (folders `<kind>-64`, bead bzc.233) gets the frame of its 64 px box
+// (the interface's scale 2: a 4 px border and a 2 px bevel) and is enlarged
+// x2.
 import fs from "node:fs";
 import path from "node:path";
 import { blank, composite, decodePng, encodePng, fillRect, parseColour, scaleNearest } from "../../tools/art/lib/png.mjs";
@@ -22,7 +25,7 @@ const catalogue = JSON.parse(fs.readFileSync("src/assets/icon-catalogue.json", "
 const FRAMES = Object.fromEntries(
   [...fs.readFileSync("src/assets/icons.ts", "utf8").matchAll(/frame\("([a-z]+)", "(#[0-9a-f]{6})", "(#[0-9a-f]{6})", "(#[0-9a-f]{6})"\)/g)].map((m) => [m[1], { colour: m[2], shadow: m[3], light: m[4] }]),
 );
-const KIND = { spells: "spell", artifacts: "artifact", conditions: "condition", "conditions-16": "condition", ground: "ground", skills: "skill", feats: "feat", vows: "vow", stats: "stat", schools: "school" };
+const KIND = { spells: "spell", artifacts: "artifact", conditions: "condition", "conditions-16": "condition", ground: "ground", skills: "skill", feats: "feat", vows: "vow", stats: "stat", schools: "school", "spells-64": "spell", "artifacts-64": "artifact", "skills-64": "skill" };
 
 const LIGHT = parseColour("#f2f2f2");
 const DARK = parseColour("#1e2126");
@@ -30,7 +33,7 @@ const BG = parseColour("#8f949b");
 const INK = parseColour("#101114");
 
 /** The icon on a background, framed when a frame is given (pixel twin of the CSS). */
-function tile(raster, bg, frame, k = 1) {
+function tile(raster, bg, frame, k = Math.max(1, raster.width / 32)) {
   const size = raster.width + 10 * k;
   const t = blank(size, size, bg);
   if (frame) {
@@ -67,7 +70,9 @@ const items = folders.flatMap((arg) => {
 });
 if (items.length === 0) throw new Error("no icons");
 const blocks = items.map(({ id, raster, frame }) => {
-  const tiles = [tile(raster, LIGHT), tile(raster, DARK), tile(raster, LIGHT, frame), tile(raster, DARK, frame), tile(scaleNearest(raster, scale), LIGHT, frame, scale), tile(scaleNearest(raster, scale), DARK, frame, scale)];
+  const e = raster.width > 32 ? 2 : scale;
+  const big = scaleNearest(raster, e);
+  const tiles = [tile(raster, LIGHT), tile(raster, DARK), tile(raster, LIGHT, frame), tile(raster, DARK, frame), tile(big, LIGHT, frame), tile(big, DARK, frame)];
   const w = Math.max(tiles.reduce((s, t) => s + t.width + 3, 0), textWidth(id) + 2);
   const h = 10 + Math.max(...tiles.map((t) => t.height));
   const block = blank(w, h, BG);

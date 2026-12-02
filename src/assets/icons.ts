@@ -4,7 +4,10 @@
  * ground, primary stats and school emblems, and 16x16 condition variants for
  * battle overlays. Every file is an `outputs[]` entry of a studio set
  * `art/sets/icons-*`, generated at its native size (never downscaled or
- * mirrored).
+ * mirrored). Since bead bzc.233 artifacts, spells and skills are being
+ * redrawn at 64x64 in the map-pickup style ({@link ICONS_64}, set
+ * `art/sets/icons-64`); an id with a 64 px icon resolves to it, the others
+ * keep their 32 px symbol until the batch reaches them.
  *
  * Look icons up by content id with {@link iconFor}; ids are the catalogue
  * names in kebab case ({@link contentId}). An id without its own icon gets
@@ -165,11 +168,32 @@ function iconAsset(
   };
 }
 
+/**
+ * Content ids redrawn at 64 x 64 (bead bzc.233, docs/art/classes/icons.md
+ * "Icons at 64 px"), files under `<folder>-64/`. `iconFor` prefers these;
+ * the id's 32 px symbol stays in {@link ICON_ASSETS} (`iconFor(kind, id, 32)`)
+ * until the batch has redrawn the whole family.
+ */
+export const ICONS_64: Readonly<Partial<Record<IconKind, readonly string[]>>> =
+  {
+    artifact: ["tin-sabre", "winters-pocket-watch", "blue-tonic"],
+    spell: ["wildfire", "second-spring", "sanctuary-oath"],
+    skill: ["marksmanship", "wayfaring", "stormcalling"],
+  };
+
 /** Every 32 px content icon. */
 export const ICON_ASSETS: readonly IconAsset[] = ICON_KINDS.flatMap((kind) =>
   iconIds(kind)
     .filter((id) => !ICON_MISSING[kind].includes(id))
     .map((id) => iconAsset(kind, id, FOLDER[kind], 32)),
+);
+
+/** Every 64 px content icon ({@link ICONS_64}). */
+export const LARGE_ICON_ASSETS: readonly IconAsset[] = ICON_KINDS.flatMap(
+  (kind) =>
+    (ICONS_64[kind] ?? []).map((id) =>
+      iconAsset(kind, id, `${FOLDER[kind]}-64`, 64),
+    ),
 );
 
 /** 16 px condition and ground icons for stack and hex overlays in battle. */
@@ -229,6 +253,7 @@ export const FALLBACK_ICON_ASSETS: Readonly<Record<IconKind, IconAsset>> =
 /** Every icon file, once (part of the manifest's ALL_ASSETS). */
 export const ALL_ICON_ASSETS: readonly IconAsset[] = [
   ...ICON_ASSETS,
+  ...LARGE_ICON_ASSETS,
   ...SMALL_ICON_ASSETS,
   ...Object.values(MARKER_ICONS).flatMap((m) => [m[32], m[16]]),
   ...Object.values(CREATURE_PAGE_ICONS).map((page) => page.asset),
@@ -237,6 +262,9 @@ export const ALL_ICON_ASSETS: readonly IconAsset[] = [
 
 const BY_KIND_ID: ReadonlyMap<string, IconAsset> = new Map(
   ICON_ASSETS.map((asset) => [`${asset.kind}:${asset.id}`, asset]),
+);
+const LARGE_BY_ID: ReadonlyMap<string, IconAsset> = new Map(
+  LARGE_ICON_ASSETS.map((asset) => [`${asset.kind}:${asset.id}`, asset]),
 );
 const SMALL_BY_ID: ReadonlyMap<string, IconAsset> = new Map(
   SMALL_ICON_ASSETS.map((asset) => [`${asset.kind}:${asset.id}`, asset]),
@@ -288,17 +316,22 @@ export interface IconRef {
   readonly fallback: boolean;
 }
 
+/** The file size to ask {@link iconFor} for: the best one by default. */
+export type IconSize = 16 | 32 | 64;
+
 /**
  * The icon of a piece of content, by kind and content id or catalogue name
  * ("bramble-row" or "Bramble Row"). Unknown ids and ids without an icon
  * resolve to the kind's fallback (`fallback: true`); this never throws.
- * `size: 16` asks for the 16 px overlay variant where one exists (conditions)
- * and otherwise returns the 32 px icon.
+ * By default the largest file: the 64 px redraw where one exists
+ * ({@link ICONS_64}), else the 32 px symbol. `size: 16` asks for the 16 px
+ * overlay variant where one exists (conditions), `size: 32` for the 32 px
+ * symbol; both otherwise return the default.
  */
 export function iconFor(
   kind: IconKind,
   idOrName: string,
-  size: 16 | 32 = 32,
+  size?: IconSize,
 ): IconRef {
   const id = contentId(idOrName);
   const page =
@@ -329,9 +362,12 @@ export function iconFor(
     };
   }
   const content = iconContent(kind, id);
+  const key = `${kind}:${id}`;
   const own =
-    (size === 16 ? SMALL_BY_ID.get(`${kind}:${id}`) : undefined) ??
-    BY_KIND_ID.get(`${kind}:${id}`);
+    (size === 16 ? SMALL_BY_ID.get(key) : undefined) ??
+    (size === 16 || size === 32 ? BY_KIND_ID.get(key) : undefined) ??
+    LARGE_BY_ID.get(key) ??
+    BY_KIND_ID.get(key);
   const frameId = content?.frame ?? null;
   return {
     kind,

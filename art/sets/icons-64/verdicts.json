@@ -1,0 +1,322 @@
+{
+  "artifacts-a#6": {
+    "verdict": "ACCEPTED",
+    "notes": "tin-sabre: chunky dented tin blade, plain brass knuckle-bow guard, black outline; reads at 1x and at half size on light and dark (bzc.233)",
+    "at": "2026-12-02T21:51:51.102Z"
+  },
+  "artifacts-a#4": {
+    "verdict": "ACCEPTED",
+    "notes": "winters-pocket-watch: open silver watch with an icy face, frost and icicles; reads at 1x and at half size on light and dark (bzc.233)",
+    "at": "2026-12-02T21:51:51.189Z"
+  },
+  "artifacts-a#11": {
+    "verdict": "ACCEPTED",
+    "notes": "blue-tonic: round corked bottle of bright blue tonic with bubbles and a shine; reads on light and dark (bzc.233)",
+    "at": "2026-12-02T21:51:51.269Z"
+  },
+  "spells-a#3": {
+    "verdict": "ACCEPTED",
+    "notes": "wildfire: a chunky blazing grass fire with flying embers, the Storm red in its tips; reads at 1x and half size (bzc.233)",
+    "at": "2026-12-02T21:51:51.348Z"
+  },
+  "spells-a#6": {
+    "verdict": "ACCEPTED",
+    "notes": "second-spring: a blossoming sprout in fresh earth ringed by green and gold healing sparkles; reads on light and dark (bzc.233)",
+    "at": "2026-12-02T21:51:51.428Z"
+  },
+  "spells-a#13": {
+    "verdict": "ACCEPTED",
+    "notes": "sanctuary-oath: a raised hand on a blue heater shield with a gold rim, black outline; stands apart from its blue Accord frame by the gold rim (bzc.233)",
+    "at": "2026-12-02T21:51:51.522Z"
+  },
+  "skills-a#9": {
+    "verdict": "ACCEPTED",
+    "notes": "marksmanship: an archery target with an arrow in the bullseye and a longbow leaning on it, a little scene; reads on light and dark (bzc.233)",
+    "at": "2026-12-02T21:51:51.603Z"
+  },
+  "skills-a#4": {
+    "verdict": "ACCEPTED",
+    "notes": "wayfaring: travel boots beside a two-board signpost, blank boards, lighter brown that holds on a dark panel (bzc.233)",
+    "at": "2026-12-02T21:51:51.687Z"
+  },
+  "artifacts-a#0": {
+    "verdict": "REJECTED",
+    "notes": "tin-sabre: plain grey blade with a tiny guard, thin at half size; #6 picked (bzc.233)",
+    "at": "2026-12-02T21:52:08.925Z"
+  },
+  "artifacts-a#1": {
+    "verdict": "REJECTED",
+    "notes": "winters-pocket-watch: lid fused into a blob, face hands unclear; #4 picked (bzc.233)",
+    "at": "2026-12-02T21:52:08.996Z"
+  },
+  "artifacts-a#2": {
+    "verdict": "REJECTED",
+    "notes": "blue-tonic: pale glass and small fill, weaker on light; #11 picked (bzc.233)",
+    "at": "2026-12-02T21:52:09.069Z"
+  },
+  "artifacts-a#3": {
+    "verdict": "REJECTED",
+    "notes": "tin-sabre: ornate gold basket guard reads as a parade sword, not cheap tin; spare (bzc.233)",
+    "at": "2026-12-02T21:52:09.148Z"
+  },
+  "artifacts-a#5": {
+    "verdict": "REJECTED",
+    "notes": "blue-tonic: good, close runner-up to #11; spare (bzc.233)",
+    "at": "2026-12-02T21:52:09.222Z"
+  },
+  "artifacts-a#7": {
+    "verdict": "REJECTED",
+    "notes": "winters-pocket-watch: frost reads as a white skirt, no lid; spare (bzc.233)",
+    "at": "2026-12-02T21:52:09.304Z"
+  },
+  "artifacts-a#8": {
+    "verdict": "REJECTED",
+    "notes": "blue-tonic: bubbles float off the bottle as loose dots; spare (bzc.233)",
+    "at": "2026-12-02T21:52:09.378Z"
+  },
+  "artifacts-a#9": {
+    "verdict": "REJECTED",
+    "notes": "tin-sabre: straight cross-guard reads as a short sword; spare (bzc.233)",
+    "at": "2026-12-02T21:52:09.457Z"
+  },
+  "artifacts-a#10": {
+    "verdict": "REJECTED",
+    "notes": "winters-pocket-watch: watch tipped on its side, face hidden; spare (bzc.233)",
+    "at": "2026-12-02T21:52:09.537Z"
+  },
+  "artifacts-a#12": {
+    "verdict": "REJECTED",
+    "notes": "tin-sabre: long thin blade, little mass at half size; spare (bzc.233)",
+    "at": "2026-12-02T21:52:09.617Z"
+  },
+  "artifacts-a#13": {
+    "verdict": "REJECTED",
+    "notes": "winters-pocket-watch: clean but closed and plain, less frosty than #4; spare (bzc.233)",
+    "at": "2026-12-02T21:52:09.692Z"
+  },
+  "artifacts-a#14": {
+    "verdict": "REJECTED",
+    "notes": "blue-tonic: string tails stick out like a fuse; spare (bzc.233)",
+    "at": "2026-12-02T21:52:09.770Z"
+  },
+  "artifacts-a#15": {
+    "verdict": "REJECTED",
+    "notes": "tin-sabre: straight blade and cross-guard, a dagger more than a sabre; spare (bzc.233)",
+    "at": "2026-12-02T21:52:09.847Z"
+  },
+  "spells-a#0": {
+    "verdict": "REJECTED",
+    "notes": "wildfire: three small separate fires, little mass at half size; #3 picked (bzc.233)",
+    "at": "2026-12-02T21:52:09.925Z"
+  },
+  "spells-a#1": {
+    "verdict": "REJECTED",
+    "notes": "wildfire: flames on black charcoal lumps, reads as a campfire; spare (bzc.233)",
+    "at": "2026-12-02T21:52:10.006Z"
+  },
+  "spells-a#2": {
+    "verdict": "REJECTED",
+    "notes": "wildfire: one big flame on a thin grass line, a candle-like shape; spare (bzc.233)",
+    "at": "2026-12-02T21:52:10.082Z"
+  },
+  "spells-a#4": {
+    "verdict": "REJECTED",
+    "notes": "wildfire: a bare flame without fuel, the old flat-symbol look; spare (bzc.233)",
+    "at": "2026-12-02T21:52:10.156Z"
+  },
+  "spells-a#5": {
+    "verdict": "REJECTED",
+    "notes": "second-spring: bare sprout with faint sparkles, the heal is not visible; #6 picked (bzc.233)",
+    "at": "2026-12-02T21:52:10.235Z"
+  },
+  "spells-a#7": {
+    "verdict": "REJECTED",
+    "notes": "second-spring: a curled vine stalk, reads as a question mark; spare (bzc.233)",
+    "at": "2026-12-02T21:52:10.308Z"
+  },
+  "spells-a#8": {
+    "verdict": "REJECTED",
+    "notes": "second-spring: a plain potted-plant look, no healing light; spare (bzc.233)",
+    "at": "2026-12-02T21:52:10.385Z"
+  },
+  "spells-a#9": {
+    "verdict": "REJECTED",
+    "notes": "second-spring: tiny sprout on a wide soil heap, reads as dirt; spare (bzc.233)",
+    "at": "2026-12-02T21:52:10.463Z"
+  },
+  "spells-a#10": {
+    "verdict": "REJECTED",
+    "notes": "sanctuary-oath: shield without the hand, no oath; spare (bzc.233)",
+    "at": "2026-12-02T21:52:10.547Z"
+  },
+  "spells-a#11": {
+    "verdict": "REJECTED",
+    "notes": "sanctuary-oath: blue on blue rim, sinks in the blue Accord frame; #13 picked (bzc.233)",
+    "at": "2026-12-02T21:52:10.624Z"
+  },
+  "spells-a#12": {
+    "verdict": "REJECTED",
+    "notes": "sanctuary-oath: pale shield, washed out on a light panel; spare (bzc.233)",
+    "at": "2026-12-02T21:52:10.702Z"
+  },
+  "spells-a#14": {
+    "verdict": "REJECTED",
+    "notes": "sanctuary-oath: good, sparkles crowd the edges at half size; spare (bzc.233)",
+    "at": "2026-12-02T21:52:10.775Z"
+  },
+  "spells-a#15": {
+    "verdict": "REJECTED",
+    "notes": "sanctuary-oath: busy inner gold border, the hand gets small; spare (bzc.233)",
+    "at": "2026-12-02T21:52:10.850Z"
+  },
+  "skills-a#0": {
+    "verdict": "REJECTED",
+    "notes": "marksmanship: thin bow strings cross the target, muddled at half size; #9 picked (bzc.233)",
+    "at": "2026-12-02T21:52:10.927Z"
+  },
+  "skills-a#1": {
+    "verdict": "REJECTED",
+    "notes": "wayfaring: signpost crowds the boots; #4 picked (bzc.233)",
+    "at": "2026-12-02T21:52:10.999Z"
+  },
+  "skills-a#2": {
+    "verdict": "REJECTED",
+    "notes": "stormcalling: thin spindly staff without a black outline, little mass; re-rolled as skills-b (bzc.233)",
+    "at": "2026-12-02T21:52:11.075Z"
+  },
+  "skills-a#3": {
+    "verdict": "REJECTED",
+    "notes": "marksmanship: target without the bow, less of a scene; spare (bzc.233)",
+    "at": "2026-12-02T21:52:11.151Z"
+  },
+  "skills-a#5": {
+    "verdict": "REJECTED",
+    "notes": "stormcalling: thin spindly staff without a black outline, little mass; re-rolled as skills-b (bzc.233)",
+    "at": "2026-12-02T21:52:11.227Z"
+  },
+  "skills-a#6": {
+    "verdict": "REJECTED",
+    "notes": "marksmanship: good, close runner-up to #9; spare (bzc.233)",
+    "at": "2026-12-02T21:52:11.307Z"
+  },
+  "skills-a#7": {
+    "verdict": "REJECTED",
+    "notes": "wayfaring: three-board post, busy at half size; spare (bzc.233)",
+    "at": "2026-12-02T21:52:11.381Z"
+  },
+  "skills-a#8": {
+    "verdict": "REJECTED",
+    "notes": "stormcalling: thin spindly staff without a black outline, little mass; re-rolled as skills-b (bzc.233)",
+    "at": "2026-12-02T21:52:11.456Z"
+  },
+  "skills-a#10": {
+    "verdict": "REJECTED",
+    "notes": "wayfaring: good, close runner-up to #4; spare (bzc.233)",
+    "at": "2026-12-02T21:52:11.531Z"
+  },
+  "skills-a#11": {
+    "verdict": "REJECTED",
+    "notes": "stormcalling: thin spindly staff without a black outline, little mass; re-rolled as skills-b (bzc.233)",
+    "at": "2026-12-02T21:52:11.604Z"
+  },
+  "skills-a#12": {
+    "verdict": "REJECTED",
+    "notes": "marksmanship: bow drawn as a thin line over the target; spare (bzc.233)",
+    "at": "2026-12-02T21:52:11.675Z"
+  },
+  "skills-a#13": {
+    "verdict": "REJECTED",
+    "notes": "wayfaring: muddy desaturated boots, washed out; rejected (bzc.233)",
+    "at": "2026-12-02T21:52:11.746Z"
+  },
+  "skills-a#14": {
+    "verdict": "REJECTED",
+    "notes": "stormcalling: thin spindly staff without a black outline, little mass; re-rolled as skills-b (bzc.233)",
+    "at": "2026-12-02T21:52:11.818Z"
+  },
+  "skills-a#15": {
+    "verdict": "REJECTED",
+    "notes": "wayfaring: dark brown boots sink on a dark panel; spare (bzc.233)",
+    "at": "2026-12-02T21:52:11.891Z"
+  },
+  "skills-b#13": {
+    "verdict": "ACCEPTED",
+    "notes": "stormcalling: a fat red Storm spellbook under a dark storm cloud striking it with a yellow bolt; the most mass and the clearest school red, reads at 1x and half size on light and dark (bzc.233)",
+    "at": "2026-12-02T21:53:46.936Z"
+  },
+  "skills-b#0": {
+    "verdict": "REJECTED",
+    "notes": "stormcalling: cream pages fill the book, the red covers hardly show, so the school colour is lost; #13 picked; spare (bzc.233)",
+    "at": "2026-12-02T21:53:47.035Z"
+  },
+  "skills-b#2": {
+    "verdict": "REJECTED",
+    "notes": "stormcalling: cream pages fill the book, the red covers hardly show, so the school colour is lost; #13 picked; spare (bzc.233)",
+    "at": "2026-12-02T21:53:47.134Z"
+  },
+  "skills-b#3": {
+    "verdict": "REJECTED",
+    "notes": "stormcalling: cream pages fill the book, the red covers hardly show, so the school colour is lost; #13 picked; spare (bzc.233)",
+    "at": "2026-12-02T21:53:47.229Z"
+  },
+  "skills-b#6": {
+    "verdict": "REJECTED",
+    "notes": "stormcalling: cream pages fill the book, the red covers hardly show, so the school colour is lost; #13 picked; spare (bzc.233)",
+    "at": "2026-12-02T21:53:47.326Z"
+  },
+  "skills-b#9": {
+    "verdict": "REJECTED",
+    "notes": "stormcalling: cream pages fill the book, the red covers hardly show, so the school colour is lost; #13 picked; spare (bzc.233)",
+    "at": "2026-12-02T21:53:47.419Z"
+  },
+  "skills-b#11": {
+    "verdict": "REJECTED",
+    "notes": "stormcalling: cream pages fill the book, the red covers hardly show, so the school colour is lost; #13 picked; spare (bzc.233)",
+    "at": "2026-12-02T21:53:47.517Z"
+  },
+  "skills-b#15": {
+    "verdict": "REJECTED",
+    "notes": "stormcalling: cream pages fill the book, the red covers hardly show, so the school colour is lost; #13 picked; spare (bzc.233)",
+    "at": "2026-12-02T21:53:47.619Z"
+  },
+  "skills-b#1": {
+    "verdict": "REJECTED",
+    "notes": "stormcalling: curly cloud reads as smoke or wind; spare (bzc.233)",
+    "at": "2026-12-02T21:53:47.714Z"
+  },
+  "skills-b#4": {
+    "verdict": "REJECTED",
+    "notes": "stormcalling: ribbon bookmark reads as a tongue, pale covers; spare (bzc.233)",
+    "at": "2026-12-02T21:53:47.807Z"
+  },
+  "skills-b#5": {
+    "verdict": "REJECTED",
+    "notes": "stormcalling: a tornado, not a storm cloud; rejected (bzc.233)",
+    "at": "2026-12-02T21:53:47.902Z"
+  },
+  "skills-b#7": {
+    "verdict": "REJECTED",
+    "notes": "stormcalling: rain streaks and loose blue strokes, busy at half size; spare (bzc.233)",
+    "at": "2026-12-02T21:53:47.995Z"
+  },
+  "skills-b#8": {
+    "verdict": "REJECTED",
+    "notes": "stormcalling: bolt almost hidden under the cloud; spare (bzc.233)",
+    "at": "2026-12-02T21:53:48.089Z"
+  },
+  "skills-b#10": {
+    "verdict": "REJECTED",
+    "notes": "stormcalling: thin fanned pages, a weak silhouette; spare (bzc.233)",
+    "at": "2026-12-02T21:53:48.182Z"
+  },
+  "skills-b#12": {
+    "verdict": "REJECTED",
+    "notes": "stormcalling: pink blots on the pages read as stains; rejected (bzc.233)",
+    "at": "2026-12-02T21:53:48.275Z"
+  },
+  "skills-b#14": {
+    "verdict": "REJECTED",
+    "notes": "stormcalling: dark cloud sinks into the book on a dark panel; spare (bzc.233)",
+    "at": "2026-12-02T21:53:48.368Z"
+  }
+}

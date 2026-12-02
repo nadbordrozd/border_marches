@@ -1380,3 +1380,7 @@
 {"at":"2026-12-02T00:07:01.907Z","set":"battle-steppe","id":"downs-t2","endpoint":"generate-image-v2","usd":null}
 {"at":"2026-12-02T00:10:42.099Z","set":"battle-steppe","id":"crags-t1","endpoint":"generate-image-v2","usd":null}
 {"at":"2026-12-02T00:12:09.936Z","set":"battle-steppe","id":"kurgan-t1","endpoint":"generate-image-v2","usd":null}
+{"at":"2026-12-02T21:47:27.004Z","set":"icons-64","id":"artifacts-a","endpoint":"generate-image-v2","usd":null}
+{"at":"2026-12-02T21:49:10.230Z","set":"icons-64","id":"spells-a","endpoint":"generate-image-v2","usd":null}
+{"at":"2026-12-02T21:50:32.934Z","set":"icons-64","id":"skills-a","endpoint":"generate-image-v2","usd":null}
+{"at":"2026-12-02T21:53:27.954Z","set":"icons-64","id":"skills-b","endpoint":"generate-image-v2","usd":null}

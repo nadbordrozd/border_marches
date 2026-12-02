@@ -23,12 +23,20 @@ Content ids are the catalogue names in kebab case without apostrophes
 (`Ringmaster's Whip` -> `ringmasters-whip`, `The Sky Falls` ->
 `the-sky-falls`); `contentId(name)` in `src/assets/icons.ts` makes them.
 
+Since bead `border_marches-bzc.233` artifacts, spells and skills are being
+redrawn at **64 x 64** in the map-pickup style, set `art/sets/icons-64`,
+files under `public/assets/icons/<kind>-64/`: see
+[Icons at 64 px](#icons-at-64-px-bead-border_marches-bzc233). The rest of
+this file describes the 32 px symbols, which stay for every id not yet
+redrawn.
+
 ## Geometry
 
 - Native size **32 x 32** (spellbook, inventory, skill and feat lists,
   hover cards), shown at 1x or integer multiples. Conditions also have
   **16 x 16** variants made as their own takes at 16 px (stack overlays in
-  battle); there is no downscale anywhere.
+  battle); there is no downscale anywhere. The 64 px redraws have their own
+  display rule ([below](#geometry-and-display-rule)).
 - The symbol fills most of the square with a margin of a few pixels; the
   frame is not part of the take.
 - Never downscaled, never mirrored (the light would come from the wrong
@@ -306,6 +314,170 @@ screen.
   (`node art/review/spell-frames.mjs --sheet <out.png>`: plain and gilded,
   1x and 3x, light and dark, with a sample icon on the parchment) and
   `spell-frames-outputs.png` (`studio-art.mjs sheet ... --set spell-frames --outputs`).
+
+## Icons at 64 px (bead `border_marches-bzc.233`)
+
+User (round 17): "the artifacts, spells and skills icons are ugly. they'd be
+ok but in a different game. Here they are too low resolution and not as
+nice as creatures or landscape. just look out of place." Studio call (the
+user may overrule): those three families are redrawn at 64 x 64 as little
+illustrated things in the style of the map pickups and creatures. This
+section specialises the 32 px rules above for them; the shared direction
+([ART_DIRECTION.md](../ART_DIRECTION.md)) is unchanged.
+
+### Audit: where the icons show (before)
+
+Measured by the screenshot tour (`node tests/ui/screens-check.mjs --icons
+--size=1280x800 --out=.orchestration/icons/before`, which writes each
+shot's icons with their file and drawn CSS size to `icons-1280x800.json`)
+and read from the code for the canvas.
+
+| Place | Families | Drawn at (CSS px) | Scale of a 32 px symbol |
+| --- | --- | --- | --- |
+| Spellbook medallions (adventure, battle, hero sheet, magic wheel) | spell | 64 | x2 |
+| Level-up skill cards | skill | 64 | x2 |
+| Learned-spell results, long-press and right-click inspect cards (`inspect.ts`) | spell, artifact, skill | 64 | x2 |
+| Map card of a loose artifact | artifact | 64 | x2 |
+| Gallery | all | 32 and 128 | x1, x4 |
+| Hero sheet: paper doll, backpack, scroll case, skill tiles, specialty | artifact, spell, skill | 32 | x1 |
+| Meeting and trade, magic guild and its pane, site dialogs | artifact, spell, skill | 32 | x1 |
+| Tooltip heads | all | 32 | x1 |
+| Battle action bar, battle spellbook list, cast head | artifact, spell, skill | 32 | x1 |
+| Adventure map: a loose artifact on its cushion (canvas) | artifact | 32 world px | x1 of map pixels (the map zooms 0.75 to 2) |
+
+The tavern names a hero's specialty in text, without an icon. The low-res
+look comes from two things: every prominent place (the spellbook, the
+cards) shows the 32 px symbol at x2, so one art pixel is two CSS pixels
+where a creature on the map or in battle at zoom 1 has one; and a 32 px
+generation can only be a flat symbol, while the creatures and map pickups
+are shaded little illustrations. Before shots: `.orchestration/icons/before/`.
+
+### Geometry and display rule
+
+- Native size **64 x 64**, generated at that size (never an upscale of the
+  32 px symbol). One art pixel is one CSS pixel at 64 px, the creatures'
+  and map pickups' pixel size.
+- The interface keeps its boxes (`src/ui/icons.ts`): scale 1 is a 32 px
+  box, scale 2 a 64 px box, whatever the file. A 64 px icon in a 64 px box
+  (spellbook, cards, inspect, map card) is drawn 1:1; in a 32 px box (lists,
+  slots, action bar, tooltip heads) at exactly half, which a 2x screen shows
+  one device pixel per art pixel, full detail and crisp (nearest-neighbour);
+  on a screen under 2x the browser smooths it (`.gm-icon-fine`,
+  `image-rendering: auto` under `max-resolution: 1.99dppx`) instead of
+  dropping every other pixel. Enlargements (the gallery's x2) stay
+  nearest-neighbour.
+- The adventure map draws a loose artifact's 64 px icon 1:1 on its cushion:
+  the size of the other big pickups (the chest, the scroll), rising at most
+  16 px into the row above like a tree.
+- Frames stay code, unchanged: the same frame colours, its border and bevel
+  measured in the box's pixels, so a framed 64 px icon in a 32 px box has
+  the same frame as a 32 px symbol.
+- The id's 32 px symbol stays in the manifest (`iconFor(kind, id, 32)`)
+  and its old set keeps its output, so mixed families look the same as
+  before wherever an id is not redrawn yet; `iconFor` picks the 64 px file
+  where one exists (`ICONS_64` in `src/assets/icons.ts`). Once a whole
+  family is redrawn its 32 px outputs can be dropped (a follow-up).
+- Keyword boxes draw icons at 16 px (conditions, ground, schools, stats);
+  none of the three families appears there. A 64 px icon must not be put
+  in a 16 px box (a 4:1 shrink); ask for `size: 16` instead.
+
+### Visual language
+
+- The same rendering as the map pickups and creatures: one chunky
+  illustrated thing seen from the front with the camera slightly above,
+  thick black outline, flat saturated colours with one shadow tone and one
+  highlight, lit from the bottom left, a few real details; no frame, badge,
+  ground patch or text.
+- **Artifacts**: the object itself, lying or standing as it would on a
+  table; weapons diagonal from the bottom left to the top right. Grade is
+  the code frame, not the art.
+- **Spells**: the spell's visible effect (a blaze, a sprout in healing
+  light, a glowing oath shield), with a hint of the school's colour where
+  the effect allows (Storm red tips, Bloom green and gold sparkles, Accord
+  blue).
+- **Skills**: a little scene or tool (an archery target with its bow,
+  boots by a signpost). The five school skills share one pattern: a fat
+  spellbook in the school's colour with its element rising out of it
+  (Stormcalling: a red book under a storm cloud striking it).
+
+### Recipe
+
+Set `art/sets/icons-64`, prompt layer `class-icon-64` (+ `.negative`), after
+`style` and `light-south-west`. `generate-image-v2` at 64 x 64, no
+background, the accepted 64 px pickup chest `big-pickups/treasures-a#0` as
+style image ("copy only the thick black outline, the pixel size, the chunky
+shapes, the flat shading ... not the subject, not the colours"), style
+options outline, detail and shading on, palette off. One call returns **16
+candidates**; the subject lists up to 4 things ("each image a different one
+of these N things, each about equally often: (1) ...") with hex colours,
+so each thing gets about 4 takes. One call is about 10 subscription
+generations, or about US$0.08 when billed.
+
+Worked: concrete objects with their colours and pose; "a little scene or
+tool" for skills; effects anchored on a thing (flames on grass tufts, a
+sprout in earth). Did not work: a thin wizard's staff (spindly, lost its
+black outline: re-rolled as the school book), a closed plain watch where an
+open frosty one was asked for (fine but weaker), tornado and stain-like
+blots on the storm book. Watch for dark subjects on a dark panel (dark
+brown boots), and sparkles that crowd the edges at half size.
+
+### Samples
+
+4 calls (`artifacts-a`, `spells-a`, `skills-a`, `skills-b`), 64 takes, all
+on the subscription (US$0 recorded); every take has a verdict with its
+reason. Review sheets (not in git): `.orchestration/icons/sheets/` (one per
+recipe, the finalists, and `accepted-64.png`, rebuilt with
+`node art/review/icon-sheet.mjs <out.png> artifacts-64 spells-64 skills-64`).
+
+| Id | Kind | Take | Icon |
+| --- | --- | --- | --- |
+| `tin-sabre` | artifact (Trinket) | `artifacts-a#6` | a chunky dented tin sabre with a plain brass knuckle-bow guard |
+| `winters-pocket-watch` | artifact (Wonder) | `artifacts-a#4` | an open silver watch, icy face, frost and icicles |
+| `blue-tonic` | artifact (consumable) | `artifacts-a#11` | a round corked bottle of bright blue tonic with bubbles |
+| `wildfire` | spell (Storm) | `spells-a#3` | a blazing grass fire with flying embers |
+| `second-spring` | spell (Bloom) | `spells-a#6` | a blossoming sprout in fresh earth in green and gold healing sparkles |
+| `sanctuary-oath` | spell (Accord) | `spells-a#13` | a raised hand on a blue heater shield with a gold rim |
+| `marksmanship` | skill | `skills-a#9` | an archery target with an arrow in the bullseye and a longbow leaning on it |
+| `wayfaring` | skill | `skills-a#4` | travel boots beside a two-board signpost |
+| `stormcalling` | skill (Storm school) | `skills-b#13` | a red spellbook under a storm cloud striking it with a yellow bolt |
+
+The spell samples are level 2 to 5 on purpose: bead `bzc.235` may rename or
+replace level-1 spells.
+
+After shots (not in git): `.orchestration/icons/after/` (the whole tour at
+1x with `--icons`, which seeds the rich hero with the redrawn content, and
+the artifact showcase map `?view=map&map=artifacts` at zoom 1 and 2, 1x and
+2x) and `.orchestration/icons/after-dpr2/` (hero sheet, spellbook and
+gallery at 2x, `--dpr=2`). Every 64 px icon is drawn at 32, 64 or 128 CSS
+px, never at another scale. In the spellbook the 1:1 icons sit inside the
+48 px school frames shown at x2, so the frame's pixels are coarser than the
+icon's; redrawing the frames at 96 px is a possible follow-up once the
+spells are batched.
+
+### Batch plan (next bead)
+
+Remaining ids, by family, with the stable recipe above (4 things a call,
+16 candidates, `class-icon-64`, the chest style image). Pick the clearest
+take per id at native size and at half size on light and dark; re-roll a
+thing (new id, new seed, changed words) when no take passes. Each family
+is one bead and publishes on its own (at most 2-3 hours each); add each id
+to `ICONS_64` and an `outputs[]` entry `public/assets/icons/<kind>-64/<id>.png`.
+
+| Family | Remaining | Groups (one call covers up to 4) | Calls (+ about 20% re-rolls) |
+| --- | ---: | --- | ---: |
+| Artifacts | 92 | 32 Trinkets, 25 Wonders, 8 cursed (sickly-green hints), 11 Marvel pieces, 11 consumables, 5 Marvels and the Keystone | 23 (+5) |
+| Skills | 22 | 4 school skills (Greencraft green, Covenant blue, Horology brass, Quietus plum book with its element), 18 army and journey skills | 6 (+1) |
+| Spells | 62 now (Bloom 12, Accord 12, Clock 12, Hush 13, Storm 13), plus the War Paint page | follows bead `bzc.235`'s published spell list: **do not batch spells before it publishes** | 16 (+3) |
+| Total | 176 | | about 54 calls |
+
+Cost: about 54 calls x about 10 generations = about 540 subscription
+generations (443 of 2,000 were left on 2026-12-02); billed calls are about
+US$0.08 each, so a budget of US$4.50 covers the whole batch on credit.
+Keep ids that share an idea apart (Second Spring's sprout and Sprout's
+summoned Seedlings; Wildfire's blaze and Hothead's Burning; Thornskin,
+Thornmail Vest and the Thorned condition); the 32 px conditions, feats,
+vows, stats and school emblems are not part of the user's request and stay
+as they are (a possible later family).
 
 ## Acceptance
 

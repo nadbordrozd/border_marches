@@ -1028,6 +1028,13 @@
   image-rendering: pixelated;
 }
 
+/* A 64 px redraw in a 32 px box: see .gm-icon-fine in game.css. */
+@media (max-resolution: 1.99dppx) {
+  .bm-battle .gm-icon > img.gm-icon-fine {
+    image-rendering: auto;
+  }
+}
+
 .bm-battle .gm-icon-framed {
   padding: var(--icon-px, 1px);
   border: calc(2 * var(--icon-px, 1px)) solid var(--icon-frame);

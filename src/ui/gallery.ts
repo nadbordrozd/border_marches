@@ -55,6 +55,7 @@ import {
 } from "./gallery-data.ts";
 import { itemTooltip } from "./hero-screen.ts";
 import { iconElement } from "./icons.ts";
+import { iconFor } from "../assets/icons.ts";
 import { explainKeywords, type KeywordDef } from "../data/keywords.ts";
 import { MAX_BOXES, highlightKeywords, keywordBox } from "./keywords.ts";
 import {
@@ -95,14 +96,19 @@ export function enlargedScale(w: number, h: number): number {
 }
 
 function artSize(art: GalleryArt): { w: number; h: number } {
-  if (art.type === "icon") return { w: 32, h: 32 };
+  if (art.type === "icon") {
+    const { w, h } = iconFor(art.icon, art.id).asset;
+    return { w, h };
+  }
   const a = assetByKey(art.key);
   return { w: a.w, h: a.h };
 }
 
 function picture(art: GalleryArt, scale: number): HTMLElement {
   if (art.type === "icon") {
-    const node = iconElement(art.icon, art.id, { scale });
+    // iconElement's scale counts 32 px boxes: a 64 px redraw at x1 is 2.
+    const native = artSize(art).w / 32;
+    const node = iconElement(art.icon, art.id, { scale: scale * native });
     node.removeAttribute("title");
     return node;
   }
