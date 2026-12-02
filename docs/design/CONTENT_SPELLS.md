@@ -126,7 +126,7 @@ only existing kinds and adds a maker to six: Blinding Spit (Jinxed), Bolas
 | **Reckoning** | new | 4: Deadline (spell), On Credit (spell), IOU Pad (cursed Wonder), Loan Shark (creature)                                                                                                                            | 5: Co-signer (feat), Compound Interest (feat), Bailiff's Greatcoat (Wonder), The Hourglass with No Bottom (Marvel), The Upper Bulb (Marvel piece) | 6       |
 | **Hushed**    | new | 3: Hush Now (spell), Felt Slippers of the Night Shift (Wonder), Gremlin (creature)                                                                                                                                | 3: Gag Rule (feat), Gumshoe (creature), Vampire (drill)                                                                                           | 5       |
 | **Leeched**   | new | 3: Leech Line (spell), Bloodstone Ring (Wonder), Bog Leech (creature)                                                                                                                                             | 5: Bloodletting (feat), Thicker than Water (feat), Vow of the Still Air (vow), Treaty Ink (Marvel), The Quill (Marvel piece)                      | 5       |
-| **Burning**   | std | 3: Hothead (spell), Blaze of Glory (feat), Coat of Embers (cursed Wonder)                                                                                                                                         | 2: Firewalkers (feat), Lamplighter (creature)                                                                                                     | 4       |
+| **Burning**   | std | 2: Blaze of Glory (feat), Coat of Embers (cursed Wonder) (Hothead's left with bzc.235)                                                                                                                            | 2: Firewalkers (feat), Lamplighter (creature)                                                                                                     | 3       |
 | **Frozen**    | std | 3: Cold Snap (spell), Winter's Pocket Watch (Wonder), Rime Walrus (creature)                                                                                                                                      | 1: Cold Hands (feat)                                                                                                                              | 4       |
 | **Drenched**  | new | 3: Downpour (spell), Leaky Bucket (Wonder), Lagoon Lurker (creature)                                                                                                                                              | 3: Soaked Powder (feat), Chain Lightning (feat), Rime Walrus (creature)                                                                           | 4       |
 | **Fired Up**  | new | 8: Hothead (spell), Drill Sergeant (skill), Mob Rule (feat), Thicker than Water (feat), Coat of Embers (cursed Wonder), The Odd Cufflink (Marvel piece), Fire-Eater's Draught (consumable), Loan Shark (creature) | 3: Firewalkers (feat), Blaze of Glory (feat), Whetstone Pendant (Wonder)                                                                          | 7       |
@@ -208,12 +208,12 @@ Links, Turned, guarding, swaps. Allied: Bloom, Clock. Opposed: Hush, Storm.
 
 | Spell               | Tier | Mana | Target                          | Effect                                                                                                                    | Fuel doubles     | Condition and ground kinds   |
 | ------------------- | ---- | ---- | ------------------------------- | ------------------------------------------------------------------------------------------------------------------------- | ---------------- | ---------------------------- |
-| **Scapegoat**       | 1    | 4    | Two friendly stacks             | The first gains a Scapegoat link to the second, clock 3.                                                                  | None             | makes Scapegoat              |
-| **Close Ranks**     | 1    | 4    | One stack                       | It and every stack adjacent to it that is friendly to the caster gain Shielded 2, clock 3.                                | Shielded's size  | makes Shielded               |
+| **Close Ranks**     | 1    | 4    | One friendly stack              | It and every stack adjacent to it that is friendly to the caster gain Shielded 2, clock 3.                                | Shielded's size  | makes Shielded               |
 | **Change Places**   | 1    | 5    | Two friendly stacks             | Swap their hexes.                                                                                                         | None             | -                            |
+| **Soft Words**      | 1    | 4    | One enemy stack                 | Add Mollified 25, clock 3.                                                                                                | Mollified's size | makes Mollified              |
+| **Scapegoat**       | 2    | 7    | Two friendly stacks             | The first gains a Scapegoat link to the second, clock 3.                                                                  | None             | makes Scapegoat              |
 | **Share**           | 2    | 7    | One condition on a linked stack | Condition tool: every stack linked to its bearer receives a copy (landing rules apply); not Holds, not links.             | None (tool)      | -                            |
 | **Sign Here**       | 2    | 8    | One enemy stack                 | Add Turned, clock 1, gate 75 + 25 P HP.                                                                                   | The gate         | makes Turned                 |
-| **Soft Words**      | 2    | 6    | One stack                       | Add Mollified 30, clock 3.                                                                                                | Mollified's size | makes Mollified              |
 | **Sanctuary Oath**  | 3    | 10   | One stack                       | It and every stack adjacent to it that is friendly to the caster gain Warded 30, clock 3.                                 | Warded's size    | makes Warded                 |
 | **Take Heart**      | 3    | 11   | One friendly stack              | End Shaken on the target, then add Heartened, clock 3.                                                                    | None             | makes Heartened; uses Shaken |
 | **Change of Heart** | 4    | 14   | One enemy stack                 | Add Turned, clock 2, gate 150 + 50 P HP.                                                                                  | The gate         | makes Turned                 |
@@ -261,7 +261,7 @@ Area Harm, fire, cold, pushing. Allied: Hush, Bloom. Opposed: Accord, Clock.
 | ----------------- | ---- | ---- | ------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------- | --------------- | -------------------------------- |
 | **Jolt**          | 1    | 4    | One stack                                  | Harm 20 + 10 P.                                                                                                              | The Harm        | -                                |
 | **Gust**          | 1    | 4    | One stack                                  | Harm 10 + 5 P, then push it 3 hexes straight toward the caster's enemy's edge of the field (hazards on the way apply).       | The Harm        | uses fire, brambles              |
-| **Hothead**       | 1    | 4    | One stack                                  | Add Burning, size 6 + 3 P, and Fired Up 2, both clock 3.                                                                     | Burning's size  | makes Burning, Fired Up          |
+| **Hothead**       | 1    | 4    | One friendly stack                         | Add Fired Up 3, clock 3.                                                                                                     | Fired Up's size | makes Fired Up                   |
 | **Set Off**       | 2    | 7    | One condition                              | Condition tool: it ends and its bearer takes Harm 8 + 4 P for each round it had left (clockless counts as 3; at most 3).     | None (tool)     | -                                |
 | **Broadside**     | 2    | 8    | A hex and the six around it                | Harm 18 + 9 P to each stack there, friend and foe.                                                                           | The Harm        | -                                |
 | **Cold Snap**     | 2    | 8    | One stack                                  | Add Frozen, clock 2, gate 75 + 25 P HP.                                                                                      | The gate        | makes Frozen                     |
@@ -275,7 +275,8 @@ Area Harm, fire, cold, pushing. Allied: Hush, Bloom. Opposed: Accord, Clock.
 - The five condition tools (Feed, Share, Wind, Pass On, Set Off) are the
   tier 2 tools of RULES_V2 2.7; Share and Set Off are the simpler forms of
   section 7.
-- **Scapegoat** and **Broadside** are the concept's spells, at tiers 1 and 2.
+- **Scapegoat** and **Broadside** are the concept's spells, both at tier 2
+  (Scapegoat was tier 1 until bead bzc.235, section 8).
 - Raising spells need "remains of a stack the caster's side owned". The
   Sexton's Spade (CONTENT_ARTIFACTS) lifts that requirement.
 - A Hold's gate depends only on Power, doubled by Fuel. The softeners
@@ -323,7 +324,7 @@ consumes.
    to the stamped stack, legal because both are friendly now → the round
    ends and the stack turns back → the link has two rounds left and names
    the stack, so every Strike on the protected stack lands on the enemy as
-   Harm. Price: the Stamp, one tier 1 page.
+   Harm. Price: the Stamp, one tier 2 page.
 2. **Everybody's weather but mine.** Umbrella of State (every stack of
    mine starts Warded 30, clock 3) → The Sky Falls skips every Warded
    stack → a 37-hex blast that hits only the enemy, cast into my own
@@ -422,6 +423,10 @@ thing in this shape:
   burn a Clock or Hush condition to double the heal." and "Echo: a Storm
   or Accord condition lasts 1 round longer."
 
+Bead `border_marches-bzc.235` (section 8) replaced the first point with
+one plain sentence ("Deals 30 damage to one stack.") and moved the
+condition names and riders to a details line on the full card.
+
 Every grammar word a player meets (Bane, Boon, Hold, gate, clock, link,
 Harm, Strike, Fuel, Echo, the condition and ground kinds, the schools,
 Command, C and so on) is a keyword in `src/data/keywords.ts`, with a one
@@ -518,3 +523,287 @@ action. The default 20-seed run read Realm / Restless / Horde 55 / 55 / 40
 before and 59 / 53 / 39 after. The Horde's magic-only rate rose 4 points
 (Set Off now scales with the Boomshamans' Power); it is the number to
 watch if a later run confirms it.
+
+## 8. Plain descriptions and easy level-1 pages (bzc.235)
+
+Bead `border_marches-bzc.235` (2026-12-02), from the user's round-17
+note that the spell descriptions, or the spells themselves, were too
+complicated, and that level 1 above all should have spells that are easy
+to understand. Two changes: every spell says what it does in one short
+plain sentence with its numbers (details on demand), and every school's
+level-1 pages are ones a new player reads at a glance.
+
+### 8.1 Audit
+
+Every spell before the bead: its in-game text at Power 1, what it does
+(the rules of sections 3 and 4) and what made it hard to read. "Jargon"
+names grammar words the old sentence leaned on; a condition name was
+highlighted with its keyword box, but the sentence itself did not say
+what the spell did.
+
+| Spell               | School, tier    | Text before (Power 1)                                                                                                                                                          | What it does                                                         | Complexity                                                                                   |
+| ------------------- | --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
+| **Poultice**        | Bloom 1         | Heal a stack for 30 HP and cure its Venomed. Does not revive.                                                                                                                  | Heal 20 + 10 P, no revive; ends Venomed                              | Low: a heal. Jargon: Venomed, revive (two riders on one heal)                                |
+| **Thornskin**       | Bloom 1         | A stack gains Thorned 9 for 3 rounds.                                                                                                                                          | Thorned 6 + 3 P, 3 rounds                                            | Medium: a condition name only; what Thorned does was off the card                            |
+| **Nettle**          | Bloom 1         | Deal 18 Harm to a stack and give it Venomed 2 for 3 rounds.                                                                                                                    | Harm 12 + 6 P; Venomed 2, 3 rounds                                   | Medium: two parts; Harm, Venomed                                                             |
+| **Feed**            | Bloom 2         | Condition tool. Pick a condition with a size: the size grows by half, rounded up, to its maximum. Not Holds.                                                                   | Condition tool: a size grows by half                                 | High: picks a condition; size, maximum, Hold                                                 |
+| **Regrow**          | Bloom 2         | Heal a stack for 45 HP, reviving.                                                                                                                                              | Heal 30 + 15 P, reviving                                             | Low: a heal                                                                                  |
+| **Sprout**          | Bloom 2         | Summon 7 Seedlings (45 HP worth) on an empty hex.                                                                                                                              | Summon Seedlings, 30 + 15 P HP worth                                 | Low: a summon                                                                                |
+| **Bramble Row**     | Bloom 3         | Cover three hexes in a line with brambles of size 13 for 3 rounds.                                                                                                             | Brambles 9 + 4 P on a line of 3, 3 rounds                            | Medium: ground; size; brambles also slow                                                     |
+| **Ripen**           | Bloom 3         | A stack gains Ripening 20 for 3 rounds: its Strikes do +20% damage, growing by 10% each turn.                                                                                  | Ripening 20 (+20% Strikes, +10 a turn)                               | Medium: growing number; Strikes                                                              |
+| **Orchard Day**     | Bloom 4         | Every stack on your side gains Mending 14 for 3 rounds.                                                                                                                        | Mending 10 + 4 P on every friendly stack                             | Medium: Mending was named, not explained                                                     |
+| **Second Spring**   | Bloom 5         | Every stack on your side heals 75 HP, reviving; a stack with Mending heals twice that.                                                                                         | Heal 54 + 21 P each, reviving; Mending doubles it                    | Medium: a rider reads Mending                                                                |
+| **Scapegoat**       | Accord 1        | Pick two friendly stacks: for 3 rounds, damage to the first is taken by the second as Harm (a Scapegoat link).                                                                 | Scapegoat link between two friendly stacks, 3 rounds                 | High: two picks, a link, redirected Harm                                                     |
+| **Close Ranks**     | Accord 1        | A stack and every friendly stack next to it gain Shielded 2 for 3 rounds.                                                                                                      | Shielded 2 on a stack and its friendly neighbours                    | Medium: Shielded named, not explained; any stack                                             |
+| **Change Places**   | Accord 1        | Two friendly stacks swap places.                                                                                                                                               | Two friendly stacks swap hexes                                       | Low: two picks, plain effect                                                                 |
+| **Share**           | Accord 2        | Condition tool. Pick a condition on a linked stack: every stack it is linked to gets a copy. Not Holds or links.                                                               | Condition tool: copy along a link                                    | High: links, conditions                                                                      |
+| **Sign Here**       | Accord 2        | An enemy stack becomes Turned for 1 round: it fights for you. Gate 100 HP.                                                                                                     | Turned 1 round, gate 75 + 25 P                                       | High: Hold, gate                                                                             |
+| **Soft Words**      | Accord 2        | A stack gains Mollified 30 for 3 rounds: its Strikes do -30% damage.                                                                                                           | Mollified 30 (-30% Strikes)                                          | Low: a plain -damage once worded                                                             |
+| **Sanctuary Oath**  | Accord 3        | A stack and every friendly stack next to it gain Warded 30 for 3 rounds: -30% Harm taken.                                                                                      | Warded 30 on a stack and its friendly neighbours                     | Medium: Warded cuts Harm only                                                                |
+| **Take Heart**      | Accord 3        | A friendly stack loses Shaken and becomes Heartened for 3 rounds.                                                                                                              | Ends Shaken; Heartened 3 rounds                                      | High: Heartened (an extra turn on demand), Shaken                                            |
+| **Change of Heart** | Accord 4        | An enemy stack becomes Turned for 2 rounds: it fights for you. Gate 200 HP.                                                                                                    | Turned 2 rounds, gate 150 + 50 P                                     | High: Hold, gate                                                                             |
+| **The Long Table**  | Accord 5        | Pick a friendly stack: every friendly stack next to it gets a copy of each of its boons.                                                                                       | Copy a friendly stack's boons to its friendly neighbours             | High: boons, Holds, links                                                                    |
+| **First Bell**      | Clock 1         | A stack loses Delayed and becomes Hastened for 2 rounds.                                                                                                                       | Ends Delayed; Hastened 2 rounds                                      | Medium: two condition names; turn order                                                      |
+| **Late Bell**       | Clock 1         | A stack loses Hastened and becomes Delayed for 2 rounds.                                                                                                                       | Ends Hastened; Delayed 2 rounds                                      | Medium: two condition names; turn order                                                      |
+| **Appointment**     | Clock 1         | At the start of next round a stack takes 36 Harm.                                                                                                                              | Harm 24 + 12 P at the next round start                               | Low: delayed damage                                                                          |
+| **Wind**            | Clock 2         | Condition tool. Pick a condition with a clock: add 2 rounds (to at most 9) or take 2 away; at 0 it expires at once. Holds can only be shortened.                               | Condition tool: clock +2 or -2                                       | High: a choice, clocks, expiry, Holds                                                        |
+| **Treacle**         | Clock 2         | Every stack on a hex and the 6 around it gains Slowed 1 for 3 rounds, friend or foe.                                                                                           | Slowed 1 on an area, friend or foe                                   | Medium: Slowed named, not explained                                                          |
+| **Quick March**     | Clock 2         | Every stack on your side gains Quickened 1 for 2 rounds.                                                                                                                       | Quickened 1 on every friendly stack                                  | Medium: Quickened named, not explained                                                       |
+| **Encore**          | Clock 3         | The friendly stack about to act takes an extra turn after this one, then becomes Delayed for 2 rounds.                                                                         | Extra turn, then Delayed 2                                           | Medium: two parts                                                                            |
+| **Forced March**    | Clock 3         | Every stack on your side becomes Hastened for 2 rounds.                                                                                                                        | Hastened on every friendly stack                                     | Medium: Hastened named, not explained                                                        |
+| **Deadline**        | Clock 4         | A stack gains Reckoning 105 for 2 rounds: a debt of 105 Harm when it runs out.                                                                                                 | Reckoning 75 + 30 P, 2 rounds                                        | High: a debt                                                                                 |
+| **Double Time**     | Clock 5         | Every stack on your side becomes Heartened for 1 round: each may take an extra turn this round.                                                                                | Heartened 1 round on every friendly stack                            | Medium: Heartened                                                                            |
+| **Hush Now**        | Hush 1          | A stack becomes Hushed for 2 rounds: it cannot shoot.                                                                                                                          | Hushed 2 rounds (cannot shoot)                                       | Low: one plain effect                                                                        |
+| **On Credit**       | Hush 1          | Heal a stack for 37 HP, reviving, but it gains Reckoning 37 for 3 rounds: a debt paid back as Harm.                                                                            | Heal 25 + 12 P, reviving; Reckoning of the same, 3 rounds            | High: heal and debt together; Fuel doubles only the heal                                     |
+| **Bad Omen**        | Hush 1          | A stack becomes Jinxed 25 for 3 rounds: it cannot retaliate and Strikes against it do +25% damage.                                                                             | Jinxed 25 (no retaliation, +25% Strikes taken)                       | Medium: two effects, both plain once worded                                                  |
+| **Pass On**         | Hush 2          | Condition tool. Pick a bane and a stack next to its bearer: the bane moves to that stack (if refused, it stays).                                                               | Condition tool: move a bane to a neighbour                           | High: two picks, landing                                                                     |
+| **Lullaby**         | Hush 2          | A stack falls Asleep for 2 rounds. Gate 100 HP.                                                                                                                                | Asleep 2 rounds, gate 75 + 25 P                                      | High: Hold, gate                                                                             |
+| **Second Shift**    | Hush 2          | Raise 5 Shades (45 HP worth) on remains of your side.                                                                                                                          | Raise Shades, 30 + 15 P HP worth, on own remains                     | Medium: remains                                                                              |
+| **Leech Line**      | Hush 3          | Pick an enemy and a friendly stack: for 3 rounds the enemy takes 22 Harm each turn and the friendly stack heals that much (a Leeched link).                                    | Leeched link 15 + 7 P, 3 rounds                                      | High: two picks, a link                                                                      |
+| **Curtain Call**    | Hush 3          | Raise the creature that left remains of your side: 60 HP worth of it.                                                                                                          | Raise the remains' creature, 40 + 20 P HP worth                      | Medium: remains                                                                              |
+| **Pea Soup**        | Hush 4          | Fill a hex and every hex within 2 of it with mist for 3 rounds: no shooting from it, and shots into it do half damage.                                                         | Mist on radius 2, 3 rounds                                           | Medium: ground with two rules                                                                |
+| **Everybody Up**    | Hush 5          | All remains of your side rise as Shades, 55 HP worth each, until your side has ten stacks.                                                                                     | Every own remains rises as Shades, 40 + 15 P each                    | Medium: remains, stack limit                                                                 |
+| **Jolt**            | Storm 1         | Deal 30 Harm to a stack.                                                                                                                                                       | Harm 20 + 10 P                                                       | Low: damage                                                                                  |
+| **Gust**            | Storm 1         | Deal 15 Harm to a stack, then push it 3 hexes straight toward the enemy's edge of the field.                                                                                   | Harm 10 + 5 P, push 3 toward the enemy's edge                        | Medium: two parts, plain                                                                     |
+| **Hothead**         | Storm 1         | A stack gains Burning 9 and Fired Up 2, both for 3 rounds.                                                                                                                     | Burning 6 + 3 P and Fired Up 2 on any stack                          | High: a bane and a boon at once on one target, so neither friend nor foe is the obvious pick |
+| **Set Off**         | Storm 2         | Condition tool. End a condition: its bearer takes 12 Harm for each round it had left, at most 3.                                                                               | Condition tool: end it, Harm 8 + 4 P a round left                    | High: conditions, clocks                                                                     |
+| **Broadside**       | Storm 2         | Deal 27 Harm to every stack on a hex and the 6 around it, friend or foe.                                                                                                       | Harm 18 + 9 P on radius 1, friend or foe                             | Low: area damage                                                                             |
+| **Cold Snap**       | Storm 2         | A stack is Frozen for 2 rounds. Gate 100 HP.                                                                                                                                   | Frozen 2 rounds, gate 75 + 25 P                                      | High: Hold, gate                                                                             |
+| **Downpour**        | Storm 3         | Every stack within 2 hexes of a hex gains Drenched 40 for 3 rounds (+40% Harm taken); fire there goes out.                                                                     | Drenched 40 on radius 2; fire ends                                   | Medium: Drenched raises Harm only                                                            |
+| **Wildfire**        | Storm 3         | Set a hex and the 6 around it on fire for 3 rounds, size 13.                                                                                                                   | Fire 9 + 4 P on radius 1, 3 rounds                                   | Medium: ground, size                                                                         |
+| **Whiteout**        | Storm 4         | Deal 51 Harm to every stack within 2 hexes of a hex, friend or foe, and give each Slowed 2 for 2 rounds.                                                                       | Harm 36 + 15 P on radius 2, friend or foe; Slowed 2                  | Medium: two parts                                                                            |
+| **The Sky Falls**   | Storm 5         | Deal 75 Harm to every stack within 3 hexes of a hex that is not Warded, friend or foe; remains there become fire of size 10 for 3 rounds.                                      | Harm 54 + 21 P on radius 3 except Warded; remains to fire            | Medium: two riders                                                                           |
+| **Tidal Wave**      | Storm 4         | Every stack in one row of hexes, friend or foe, takes 51 Harm and is pushed 2 hexes along the row away from your edge of the field.                                            | Harm 36 + 15 P on a row; push 2                                      | Medium: two parts, plain                                                                     |
+| **Mend**            | Bloom 1         | Heal a stack for 30 HP, reviving.                                                                                                                                              | Heal 20 + 10 P, reviving (faction page)                              | Low: a heal                                                                                  |
+| **Thunderclap**     | Storm 1         | Deal 18 Harm to every stack on a hex and the 6 around it, friend or foe.                                                                                                       | Harm 12 + 6 P on radius 1 (faction page)                             | Low: area damage                                                                             |
+| **War Paint**       | Bloom 1         | A friendly stack gains Ripening 12 for 3 rounds: its Strikes do +12% damage, growing by 10% each turn.                                                                         | Ripening 10 + 2 P on a friendly stack (faction page)                 | Medium: growing number                                                                       |
+| **Last Breath**     | Hush 1          | Deal 30 Harm to a stack.                                                                                                                                                       | Harm 20 + 10 P (faction page)                                        | Low: damage                                                                                  |
+| **Green Road**      | Bloom 2 (adv.)  | Until the day ends this hero may enter forest at a move cost of 200; in forest at day end it goes back to its last clear cell.                                                 | Forest at move cost 200 for the day                                  | Medium: two rules in one sentence                                                            |
+| **Second Helping**  | Bloom 3 (adv.)  | The map dwelling the hero stands on (flying your flag) gains creatures worth 140 fight value (once a week per dwelling).                                                       | A flagged dwelling gains 100 + 40 P fight value of creatures, weekly | Medium: three conditions                                                                     |
+| **Parley**          | Accord 3 (adv.) | A neutral stack within 2 cells of fight value at most 450 has no zone of control against you today.                                                                            | A neutral stack under 300 + 150 P FV loses its zone of control today | Medium: fight value, zone of control                                                         |
+| **Read the Seal**   | Accord 1 (adv.) | Within 7 cells: show an enemy hero's pages, scrolls, mana and backpack, or a sealed site's contents.                                                                           | Show a sealed site or an enemy hero's book within 6 + P              | Low                                                                                          |
+| **Borrowed Day**    | Clock 3 (adv.)  | Gain 350 movement now; start tomorrow with that much less.                                                                                                                     | 300 + 50 P movement now, as much less tomorrow                       | Low                                                                                          |
+| **Saved Hour**      | Clock 1 (adv.)  | Give up to 250 of today's movement to have it tomorrow (cap 3000).                                                                                                             | Up to 200 + 50 P movement moved to tomorrow                          | Low                                                                                          |
+| **Ask the Dead**    | Hush 1 (adv.)   | Reveal a disc of radius 4 around an explored cell within 15 cells.                                                                                                             | Reveal radius 4 + P/2 around an explored cell                        | Low                                                                                          |
+| **Dowse**           | Hush 2 (adv.)   | Mark every buried cache and the buried Keystone within 6 cells.                                                                                                                | Mark buried caches and the Keystone within 5 + P                     | Low                                                                                          |
+| **Tow Line**        | Storm 4 (adv.)  | From a pylon, move to any pylon you have visited (all movement, at least 300).                                                                                                 | Pylon to visited pylon, all movement                                 | Low                                                                                          |
+| **Opening Salvo**   | Storm 2 (adv.)  | A neutral stack within 2 cells takes Harm 45 before any battle (no XP).                                                                                                        | Harm 30 + 15 P to a nearby neutral stack, no XP                      | Low                                                                                          |
+| **Call the Boat**   | Accord 2 (adv.) | The hero, ashore beside the sea, calls your nearest empty ship within 15 cells to the water next to it; with none in reach a new one is built there for 1000 gold and 10 wood. | Call the nearest own ship within 10 + 5 P, or build one              | Medium: long; a fallback                                                                     |
+| **Scuttle**         | Hush 2 (adv.)   | An empty ship (anyone's) within 7 cells of the hero sinks.                                                                                                                     | Sink an empty ship within 6 + P                                      | Low                                                                                          |
+| **Lily Road**       | Bloom 3 (adv.)  | Until the day ends this hero may cross shallow water on lily pads at a move cost of 200, but never stop on water, nor cross it next to a sea guard.                            | Shallow water at move cost 200 for the day                           | Medium: three limits                                                                         |
+| **Fair Wind**       | Storm 1 (adv.)  | The hero, afloat, gains 250 sea movement now.                                                                                                                                  | 200 + 50 P sea movement now, afloat                                  | Low                                                                                          |
+
+What the audit found: the hard cards were hard for three reasons. A
+**condition name** carried the whole effect ("gains Thorned 9", "becomes
+Hastened", "gains Shielded 2"), so the card needed its keyword box to be
+read at all. **Riders** sat beside the main effect ("and cure its
+Venomed. Does not revive."). And a few spells were **complicated in
+themselves**: two picks and a link (Scapegoat, Leech Line), a bane and a
+boon at once (Hothead), a heal and a debt (On Credit), Holds with gates,
+and the five condition tools. The first two are wording; the third needs
+rule changes, which only the level-1 pages got (8.3).
+
+### 8.2 The description rule
+
+- **`text(p)`**, what every list, card and the battle book show: one short
+  sentence, its numbers at the caster's Power, in plain words. "Damage",
+  not "Harm"; "+2 Defense", not "Shielded 2"; "acts first each round", not
+  "Hastened"; "an enemy stack of up to 100 HP", not "gate 100 HP"; "one
+  stack" for any stack, "your stack" for a friendly-only rule, "an enemy
+  stack" for an enemy-only rule. Clocks stay "for 3 rounds".
+- **`more(p)`**, the details line, shown only on the full card (the spell's
+  hover card, `spellTip` in `src/ui/info-tips.ts`, and the spellbook's
+  detail pane, `src/ui/spellbook.ts`): the condition's name, which is a
+  keyword with its box on hover, then any rider, revive, gate or link
+  ("It is Turned, a Hold; a bigger stack is not affected (gate 100 HP).").
+  A spell whose sentence says everything has no details line. The Fuel
+  and Echo lines stay on the hover card below it.
+- The adventure spells follow the same rule (`src/core/magic/catalog.ts`).
+- Creature casters cast these same pages (Friar's Mend, Boomshaman's
+  Thunderclap, Shaman's War Paint, the Candy caster's Late Bell), so their
+  texts changed with the spells. Creature abilities are another system,
+  already plain since bead bzc.74, and are not touched.
+- Tests: `tests/core/magic/spells.test.ts` checks every battle sentence is
+  one sentence of at most 130 characters with no "Harm", "gate", "size" or
+  condition name; `tests/ui/keywords.test.ts` now also reads the details
+  lines, so every keyword they use has an entry.
+
+The texts after the bead, at Power 1:
+
+| Spell               | School, tier | Sentence (Power 1)                                                                                                | Details line                                                                                                     |
+| ------------------- | ------------ | ----------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| **Poultice**        | Bloom 1      | Heals one stack for 30 HP.                                                                                        | Also cures Venomed. It does not revive dead creatures.                                                           |
+| **Thornskin**       | Bloom 1      | For 3 rounds, anything that hits one stack in melee takes 9 damage back.                                          | The stack is Thorned 9.                                                                                          |
+| **Nettle**          | Bloom 1      | Deals 18 damage to one stack and lowers its Defense by 2 for 3 rounds.                                            | The Defense loss is Venomed 2.                                                                                   |
+| **Feed**            | Bloom 2      | The number of one condition grows by half.                                                                        | Condition tool: its size grows by half, rounded up, never past its maximum. Not Holds.                           |
+| **Regrow**          | Bloom 2      | Heals one stack for 45 HP and brings back dead creatures.                                                         | It revives: fallen creatures of the stack come back.                                                             |
+| **Sprout**          | Bloom 2      | Summons 7 Seedlings on an empty hex to fight for you.                                                             | Seedlings worth 45 HP, 6 HP each.                                                                                |
+| **Bramble Row**     | Bloom 3      | Grows brambles on 3 hexes in a line for 3 rounds: 13 damage to any stack that steps in.                           | A stack in the brambles also loses 1 Speed (Slowed 1), and is hurt again if it starts its turn there.            |
+| **Ripen**           | Bloom 3      | One stack deals 20% more damage for 3 rounds, growing by 10% each turn.                                           | The stack is Ripening 20.                                                                                        |
+| **Orchard Day**     | Bloom 4      | All your stacks heal 14 HP at the start of each of their turns, for 3 rounds.                                     | Mending 14: the healing revives dead creatures.                                                                  |
+| **Second Spring**   | Bloom 5      | All your stacks heal 75 HP and bring back dead creatures.                                                         | A stack with Mending heals twice as much.                                                                        |
+| **Close Ranks**     | Accord 1     | Your stack and your stacks next to it get +2 Defense for 3 rounds.                                                | They are Shielded 2.                                                                                             |
+| **Change Places**   | Accord 1     | Two of your stacks swap places.                                                                                   | -                                                                                                                |
+| **Soft Words**      | Accord 1     | An enemy stack deals 25% less damage with its attacks for 3 rounds.                                               | It is Mollified 25.                                                                                              |
+| **Scapegoat**       | Accord 2     | For 3 rounds, damage to one of your stacks hits another of your stacks instead.                                   | Pick the stack to protect, then the one that takes its blows (a Scapegoat link); the blows arrive as Harm.       |
+| **Share**           | Accord 2     | Copies a condition from a linked stack onto every stack it is linked to.                                          | Condition tool. Not Holds or links.                                                                              |
+| **Sign Here**       | Accord 2     | An enemy stack of up to 100 HP fights for you for 1 round.                                                        | It is Turned, a Hold; a bigger stack is not affected (gate 100 HP).                                              |
+| **Sanctuary Oath**  | Accord 3     | One stack and your stacks next to it take 30% less damage from spells and fire for 3 rounds.                      | They are Warded 30: it cuts Harm, not attacks.                                                                   |
+| **Take Heart**      | Accord 3     | Your stack may take one extra turn in the next 3 rounds.                                                          | It is Heartened, and stops being Shaken.                                                                         |
+| **Change of Heart** | Accord 4     | An enemy stack of up to 200 HP fights for you for 2 rounds.                                                       | It is Turned, a Hold; a bigger stack is not affected (gate 200 HP).                                              |
+| **The Long Table**  | Accord 5     | Copies every boon on one of your stacks onto your stacks next to it.                                              | Holds and links are not copied.                                                                                  |
+| **First Bell**      | Clock 1      | One stack acts first each round for 2 rounds.                                                                     | It is Hastened, and stops being Delayed.                                                                         |
+| **Late Bell**       | Clock 1      | One stack acts last each round for 2 rounds and cannot wait.                                                      | It is Delayed, and stops being Hastened.                                                                         |
+| **Appointment**     | Clock 1      | At the start of next round, one stack takes 36 damage.                                                            | -                                                                                                                |
+| **Wind**            | Clock 2      | Makes a condition last 2 rounds longer or 2 rounds shorter.                                                       | Condition tool: at most 9 rounds; at 0 it runs out at once. Holds can only be shortened.                         |
+| **Treacle**         | Clock 2      | Every stack on a hex and the 6 around it loses 1 Speed for 3 rounds, friend or foe.                               | They are Slowed 1.                                                                                               |
+| **Quick March**     | Clock 2      | All your stacks get +1 Speed for 2 rounds.                                                                        | They are Quickened 1.                                                                                            |
+| **Encore**          | Clock 3      | Your stack about to act takes an extra turn right after this one, then acts last for 2 rounds.                    | Afterwards it is Delayed.                                                                                        |
+| **Forced March**    | Clock 3      | All your stacks act first each round for 2 rounds.                                                                | They are Hastened.                                                                                               |
+| **Deadline**        | Clock 4      | In 2 rounds, one stack takes 105 damage.                                                                          | A Reckoning debt of 105: it falls due when the 2 rounds run out; ended early, it deals nothing.                  |
+| **Double Time**     | Clock 5      | Each of your stacks may take an extra turn this round.                                                            | They are Heartened for 1 round.                                                                                  |
+| **Hush Now**        | Hush 1       | One stack cannot shoot for 2 rounds.                                                                              | It is Hushed.                                                                                                    |
+| **On Credit**       | Hush 1       | Heals one stack for 37 HP now, but it takes 37 damage in 3 rounds.                                                | The heal revives. The payback is a Reckoning debt: ended early, it deals nothing.                                |
+| **Bad Omen**        | Hush 1       | One stack takes 25% more damage from attacks and cannot strike back, for 3 rounds.                                | It is Jinxed 25.                                                                                                 |
+| **Pass On**         | Hush 2       | Moves a bane from one stack to a stack next to it.                                                                | Condition tool. If the new stack refuses it, it stays where it was.                                              |
+| **Lullaby**         | Hush 2       | Puts a stack of up to 100 HP to sleep for 2 rounds.                                                               | It is Asleep, a Hold: it cannot act or strike back, and any damage wakes it.                                     |
+| **Second Shift**    | Hush 2       | Raises 5 Shades from the remains of one of your fallen stacks.                                                    | Shades worth 45 HP, 8 HP each.                                                                                   |
+| **Leech Line**      | Hush 3       | For 3 rounds, an enemy stack loses 22 HP each turn and one of your stacks heals that much.                        | Pick the enemy first, then your stack (a Leeched link). The healing revives.                                     |
+| **Curtain Call**    | Hush 3       | Raises 60 HP worth of one of your fallen creatures from its remains.                                              | The remains must be of your side, on an empty hex.                                                               |
+| **Pea Soup**        | Hush 4       | Mist covers a hex and every hex within 2 of it for 3 rounds: no shooting from it, half damage from shots into it. | -                                                                                                                |
+| **Everybody Up**    | Hush 5       | The remains of all your fallen stacks rise as Shades, 55 HP worth each.                                           | Until your side has ten stacks.                                                                                  |
+| **Jolt**            | Storm 1      | Deals 30 damage to one stack.                                                                                     | -                                                                                                                |
+| **Gust**            | Storm 1      | Deals 15 damage to one stack and pushes it 3 hexes toward the enemy's side.                                       | Fire and brambles it is pushed into hurt it.                                                                     |
+| **Hothead**         | Storm 1      | Your stack gets +3 Attack for 3 rounds.                                                                           | It is Fired Up 3.                                                                                                |
+| **Set Off**         | Storm 2      | Ends a condition: its stack takes 12 damage for each round it had left, up to 3.                                  | Condition tool. A condition that never runs out counts as 3 rounds.                                              |
+| **Broadside**       | Storm 2      | Deals 27 damage to every stack on a hex and the 6 around it, friend or foe.                                       | -                                                                                                                |
+| **Cold Snap**       | Storm 2      | Freezes a stack of up to 100 HP for 2 rounds.                                                                     | It is Frozen, a Hold: it cannot act or strike back; the first attack on it deals double damage and thaws it.     |
+| **Downpour**        | Storm 3      | Every stack within 2 hexes of a hex takes 40% more damage from spells and fire for 3 rounds.                      | They are Drenched 40; fire there goes out.                                                                       |
+| **Wildfire**        | Storm 3      | Sets a hex and the 6 around it on fire for 3 rounds: 13 damage to any stack that enters or starts its turn there. | -                                                                                                                |
+| **Whiteout**        | Storm 4      | Deals 51 damage to every stack within 2 hexes of a hex, friend or foe, and slows each by 2 Speed for 2 rounds.    | They are Slowed 2.                                                                                               |
+| **The Sky Falls**   | Storm 5      | Deals 75 damage to every stack within 3 hexes of a hex, friend or foe.                                            | Warded stacks are spared. Remains there turn into fire (10 damage) for 3 rounds.                                 |
+| **Tidal Wave**      | Storm 4      | Deals 51 damage to every stack in one row, friend or foe, and pushes each 2 hexes away from your side.            | -                                                                                                                |
+| **Mend**            | Bloom 1      | Heals one stack for 30 HP and brings back dead creatures.                                                         | It revives: fallen creatures of the stack come back.                                                             |
+| **Thunderclap**     | Storm 1      | Deals 18 damage to every stack on a hex and the 6 around it, friend or foe.                                       | -                                                                                                                |
+| **War Paint**       | Bloom 1      | Your stack deals 12% more damage for 3 rounds, growing by 10% each turn.                                          | The stack is Ripening 12.                                                                                        |
+| **Last Breath**     | Hush 1       | Deals 30 damage to one stack.                                                                                     | -                                                                                                                |
+| **Green Road**      | Bloom 2      | This hero can walk through forest today.                                                                          | Forest costs 200 movement a cell; a hero still in forest when the day ends goes back to its last clear cell.     |
+| **Second Helping**  | Bloom 3      | The dwelling this hero stands on gains creatures worth 140 fight value.                                           | The dwelling must fly your flag; each dwelling accepts it once a week.                                           |
+| **Parley**          | Accord 3     | A neutral stack within 2 cells, of fight value up to 450, lets you pass today.                                    | It has no zone of control against you until the day ends.                                                        |
+| **Read the Seal**   | Accord 1     | Shows what an enemy hero carries, or what a sealed site holds, within 7 cells.                                    | For a hero: its pages, scrolls, mana and backpack.                                                               |
+| **Borrowed Day**    | Clock 3      | Gain 350 movement now and start tomorrow with that much less.                                                     | -                                                                                                                |
+| **Saved Hour**      | Clock 1      | Save up to 250 of today's movement for tomorrow.                                                                  | Tomorrow's movement is still capped at 3000.                                                                     |
+| **Ask the Dead**    | Hush 1       | Reveals the map 4 cells around an explored cell up to 15 cells away.                                              | -                                                                                                                |
+| **Dowse**           | Hush 2       | Marks every buried cache and the buried Keystone within 6 cells.                                                  | -                                                                                                                |
+| **Tow Line**        | Storm 4      | Travel from a pylon to any pylon you have visited.                                                                | It uses all remaining movement, at least 300.                                                                    |
+| **Opening Salvo**   | Storm 2      | Deals 45 damage to a neutral stack within 2 cells before you fight it.                                            | It costs 100 movement, and the damage gives no experience.                                                       |
+| **Call the Boat**   | Accord 2     | Calls your nearest empty ship within 15 cells to the shore beside this hero.                                      | The hero must stand ashore by the sea. With no ship in reach a new one is built there for 1000 gold and 10 wood. |
+| **Scuttle**         | Hush 2       | Sinks an empty ship within 7 cells of this hero.                                                                  | Anyone's ship.                                                                                                   |
+| **Lily Road**       | Bloom 3      | This hero can cross shallow water today.                                                                          | Lily pads cost 200 movement a cell; the hero cannot stop on water or cross it next to a sea guard.               |
+| **Fair Wind**       | Storm 1      | This hero's ship gains 250 movement now.                                                                          | Only while the hero is afloat.                                                                                   |
+
+### 8.3 Simplification (bzc.235)
+
+Only level-1 pages changed rules. Each school needed at least two level-1
+pages of the kinds a new player knows from other games: direct damage, a
+heal, +Attack or +Defense, a weakening, act first or last, no shooting.
+
+| Spell           | Was                                                                                     | Now                                                              | Why, and where the power went                                                                                                                                                                                                                                                                                                                                      |
+| --------------- | --------------------------------------------------------------------------------------- | ---------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **Hothead**     | Storm 1, any stack: Burning 6 + 3 P and Fired Up 2, both 3 rounds; Fuel doubles Burning | Storm 1, a friendly stack: Fired Up 3, 3 rounds; Fuel doubles it | A bane and a boon on one target left no obvious target and two conditions to read. It is now Storm's plain +Attack page, "Your stack gets +3 Attack for 3 rounds". The Burning's power went into the Attack: one point above the tier-1 flat budget of 2 (RULES_V2 2.4), as bead bzc.71 moved riders into numbers. Burning keeps two makers; it is a standard kind |
+| **Soft Words**  | Accord 2, mana 6, any stack: Mollified 30, 3 rounds                                     | Accord 1, mana 4, an enemy stack: Mollified 25, 3 rounds         | Accord's level-1 weakening page, "An enemy stack deals 25% less damage with its attacks for 3 rounds". 25 is the tier-1 percentage of RULES_V2 2.4; on a friendly stack it never helped                                                                                                                                                                            |
+| **Scapegoat**   | Accord 1, mana 4                                                                        | Accord 2, mana 7 (rule unchanged)                                | Two picks and a redirect link are the concept's clever trick, not a first page. It keeps its rule and its combos (section 5, now "one tier 2 page"). This departs from MAGIC_AND_FACTIONS_CONCEPT's "first-tier spell"; recorded here. A Spell specialty may still name it (CONTENT_HEROES 4 allows tiers 1 and 2)                                                 |
+| **Close Ranks** | Accord 1, any stack, then its friendly neighbours                                       | Accord 1, a friendly stack, then its friendly neighbours         | Aimed at an enemy it shielded the enemy too; now it reads "Your stack and your stacks next to it get +2 Defense for 3 rounds". Nothing else changed                                                                                                                                                                                                                |
+
+The level-1 pages of each school after the bead (guilds and shrines draw
+these; the four faction pages are not drawn):
+
+| School  | Level-1 pages                                                                                               | Plain at a glance           |
+| ------- | ----------------------------------------------------------------------------------------------------------- | --------------------------- |
+| Bloom   | Poultice (heal), Thornskin (melee attackers take damage back), Nettle (damage, -2 Defense)                  | Poultice, Nettle; Thornskin |
+| Accord  | Close Ranks (+2 Defense), Change Places (swap two stacks), Soft Words (-25% damage)                         | all three                   |
+| Clock   | First Bell (acts first), Late Bell (acts last), Appointment (damage at next round's start)                  | all three                   |
+| Hush    | Hush Now (cannot shoot), Bad Omen (+25% damage taken, no striking back), On Credit (heal now, damage later) | Hush Now, Bad Omen          |
+| Storm   | Jolt (damage), Gust (damage and push), Hothead (+3 Attack)                                                  | all three                   |
+| Faction | Mend (heal, reviving), Thunderclap (area damage), War Paint (+damage, growing), Last Breath (damage)        | all four                    |
+
+Calls made, and the ones rejected:
+
+- **On Credit stays at tier 1.** It is Silas Ledgerby's specialty and the
+  Hush heal; "Heals one stack for 37 HP now, but it takes 37 damage in 3
+  rounds" is plain, and Hush already has Hush Now and Bad Omen. The debt's
+  rules (Reckoning) are on its details line.
+- **First Bell and Late Bell keep their riders** (ending Delayed or
+  Hastened, decision 6): "acts first" and "acts last" are the easy part,
+  and the riders moved to the details line. Clock's +Speed and -Speed
+  pages (Quick March, Treacle) stay at tier 2: moving one down would need
+  another tier-2 page to come up, and Clock's level 1 already reads plainly.
+- **Thornskin stays** with its rule: "anything that hits one stack in
+  melee takes 9 damage back" says it without the word Thorned.
+- **Target rules were narrowed only where the sentence needed it**
+  (Hothead and Close Ranks to friendly stacks, Soft Words to enemy
+  stacks). Other banes and boons keep "any stack" (Fuel and Echo can use
+  either side's conditions) and say "one stack".
+- **No spell id was added, removed or renamed**, so saves need no
+  migration (`src/core/game/migrate.ts` is unchanged), every hero's
+  starting pages still resolve (class pages Nettle, Mend, Last Breath,
+  Jolt, Appointment; Spell specialties Mend, Share, Pass On, Second Shift,
+  Thunderclap, Set Off, Late Bell, Treacle, Jolt, On Credit, Nettle,
+  Regrow), and every spell keeps its icon (bead bzc.233 redraws them).
+
+Side effects, recorded here:
+
+- **Maps.** The map generator draws spells by tier from
+  `src/data/map-spells.ts`; moving two pages re-rolled the spells of
+  shrines, loose scrolls, tollhouse pools, seer-hut rewards, scholar gifts
+  and sealed-registry prizes on every pinned map. Nothing placed, no
+  ground and no guard moved (checked by diffing all six named maps, base
+  and built, and the seven pinned generated maps with the spells masked).
+  The pins in `tests/core/map/named.test.ts` and
+  `tests/core/map/naval-gen.test.ts` were updated with that reason.
+- **Guilds.** A level-1 guild's Accord draw is now Close Ranks, Change
+  Places or Soft Words; Scapegoat comes from a level-2 guild.
+- **Makers.** Burning lost Hothead (section 2.3; a standard kind, exempt
+  from the admission rule); Fired Up and Mollified keep their makers.
+- **Battle AI.** It scores conditions by kind and rehearses every cast, so
+  it needed no change; the narrowed target rules give it only friendly
+  candidates for Hothead and Close Ranks and only enemies for Soft Words
+  (`tests/core/battle/ai-simple-spells.test.ts`).
+- **Look and sound.** Hothead's effect settles on its friendly target
+  ("touch", in fire colours) instead of flying as a bolt; with no Storm
+  touch sound it falls back to the Storm sound (`docs/art/SOUND.md`).
+
+### 8.4 Balance checks wanted later
+
+No simulation was run (the standing rule: none unless the user asks).
+Worth running when the user authorises one:
+
+- `npm run sim:battles -- --mode balance`, mixed and magic-only heroes,
+  against the 7.2 table: Hothead lost its Burning damage and gained a
+  point of Attack, which moves Storm casters (the Horde's Weatherwitches,
+  the Deepforge's Artificers) one way or the other; Soft Words at 4 mana
+  and 25% and Scapegoat at 7 mana move Accord casters (the Realm's
+  Enchanters).
+- A guild-draw count over many seeds: how often a level-1 guild now
+  offers each school's plain pages, and how often a rank-1 Accord hero
+  still meets Scapegoat.

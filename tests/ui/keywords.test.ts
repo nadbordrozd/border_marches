@@ -97,9 +97,13 @@ function rulesTexts(): Array<{ from: string; text: string }> {
   const noStacks = { stacks: [] } as unknown as BattleState;
   for (const s of BATTLE_SPELLS) {
     add(`spell ${s.id}`, s.text(1));
+    add(`spell ${s.id} more`, s.more?.(1));
     for (const line of spellCastLines(s)) add(`spell ${s.id} cast`, line);
   }
-  for (const s of ADVENTURE_SPELLS) add(`adventure ${s.id}`, s.text(1));
+  for (const s of ADVENTURE_SPELLS) {
+    add(`adventure ${s.id}`, s.text(1));
+    add(`adventure ${s.id} more`, s.more?.(1));
+  }
   for (const id of conditionKindIds())
     add(`condition ${id}`, conditionTooltip(noStacks, sampleCondition(id)));
   for (const id of groundKindIds())

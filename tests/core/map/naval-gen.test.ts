@@ -87,16 +87,19 @@ const startTowns = (map: GameMap): MapObject[] =>
  * lists, the bzc.212 pins hold), and by bead bzc.218 (the Shaman's
  * fight value 360 to 342: a guard drawn as Shamans holds more of them for
  * its fight value, on M:2, M:3 and L:1; with Damage 10 the bzc.217 pins
- * hold).
+ * hold), and by bead bzc.235 (Scapegoat to Accord tier 2, Soft Words to
+ * tier 1: every map's spells drawn by tier re-rolled, in shrines, loose
+ * scrolls, tollhouse pools and prizes; nothing placed moved, and with the
+ * old tiers the bzc.218 pins hold).
  */
 const DRY: Record<string, string> = {
-  "S:1": "d2a6afc2",
-  "S:2": "76d7bee9",
-  "S:3": "01c6ddb5",
-  "M:1": "49478edd",
-  "M:2": "c5c1700b",
-  "M:3": "29b5893a",
-  "L:1": "ec2bbec7",
+  "S:1": "b17d4afc",
+  "S:2": "c04dcfed",
+  "S:3": "15254d0c",
+  "M:1": "ba4e25e4",
+  "M:2": "cf30e242",
+  "M:3": "395da51e",
+  "L:1": "d12e2f9c",
 };
 
 describe(

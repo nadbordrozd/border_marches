@@ -289,7 +289,7 @@ describe("Fuel (2.4)", () => {
     expect(
       actionError(
         s2,
-        castAction(s2, "hothead", [S("d1")], {
+        castAction(s2, "gust", [S("d1")], {
           fuel: ref(s2, "d1", "shielded"),
         }),
       ),
@@ -308,7 +308,7 @@ describe("Fuel (2.4)", () => {
     expect(
       actionError(
         s2,
-        castAction(s2, "hothead", [S("d1")], {
+        castAction(s2, "gust", [S("d1")], {
           fuel: ref(s2, "d1", "shielded"),
         }),
       ),

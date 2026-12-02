@@ -43,7 +43,10 @@ export interface AdventureSpellDef {
    * scholars only on a naval map (7.5).
    */
   readonly naval?: boolean;
+  /** One short plain sentence with the numbers at Power `p` (bzc.235). */
   text(p: number): string;
+  /** The details for the full card, if any (bzc.235). */
+  more?(p: number): string;
 }
 
 export function adventureScale(s: AdventureSpellDef, p: number): number {
@@ -64,8 +67,9 @@ export const ADVENTURE_SPELLS: readonly AdventureSpellDef[] = [
     mana: 7,
     target: "none",
     scale: null,
-    text: () =>
-      "Until the day ends this hero may enter forest at a move cost of 200; in forest at day end it goes back to its last clear cell.",
+    text: () => "This hero can walk through forest today.",
+    more: () =>
+      "Forest costs 200 movement a cell; a hero still in forest when the day ends goes back to its last clear cell.",
   }),
   A({
     id: "second-helping",
@@ -76,7 +80,9 @@ export const ADVENTURE_SPELLS: readonly AdventureSpellDef[] = [
     target: "none",
     scale: { base: 100, per: 40 },
     text: (p) =>
-      `The map dwelling the hero stands on (flying your flag) gains creatures worth ${100 + 40 * p} fight value (once a week per dwelling).`,
+      `The dwelling this hero stands on gains creatures worth ${100 + 40 * p} fight value.`,
+    more: () =>
+      "The dwelling must fly your flag; each dwelling accepts it once a week.",
   }),
   A({
     id: "parley",
@@ -87,7 +93,8 @@ export const ADVENTURE_SPELLS: readonly AdventureSpellDef[] = [
     target: "nearbyMonster",
     scale: { base: 300, per: 150 },
     text: (p) =>
-      `A neutral stack within 2 cells of fight value at most ${300 + 150 * p} has no zone of control against you today.`,
+      `A neutral stack within 2 cells, of fight value up to ${300 + 150 * p}, lets you pass today.`,
+    more: () => "It has no zone of control against you until the day ends.",
   }),
   A({
     id: "read-the-seal",
@@ -98,7 +105,8 @@ export const ADVENTURE_SPELLS: readonly AdventureSpellDef[] = [
     target: "sealed",
     scale: { base: 6, per: 1 },
     text: (p) =>
-      `Within ${6 + p} cells: show an enemy hero's pages, scrolls, mana and backpack, or a sealed site's contents.`,
+      `Shows what an enemy hero carries, or what a sealed site holds, within ${6 + p} cells.`,
+    more: () => "For a hero: its pages, scrolls, mana and backpack.",
   }),
   A({
     id: "borrowed-day",
@@ -109,7 +117,7 @@ export const ADVENTURE_SPELLS: readonly AdventureSpellDef[] = [
     target: "none",
     scale: { base: 300, per: 50 },
     text: (p) =>
-      `Gain ${Math.min(1000, 300 + 50 * p)} movement now; start tomorrow with that much less.`,
+      `Gain ${Math.min(1000, 300 + 50 * p)} movement now and start tomorrow with that much less.`,
   }),
   A({
     id: "saved-hour",
@@ -120,8 +128,8 @@ export const ADVENTURE_SPELLS: readonly AdventureSpellDef[] = [
     moveCost: 0,
     target: "amount",
     scale: { base: 200, per: 50 },
-    text: (p) =>
-      `Give up to ${200 + 50 * p} of today's movement to have it tomorrow (cap 3000).`,
+    text: (p) => `Save up to ${200 + 50 * p} of today's movement for tomorrow.`,
+    more: () => "Tomorrow's movement is still capped at 3000.",
   }),
   A({
     id: "ask-the-dead",
@@ -133,7 +141,7 @@ export const ADVENTURE_SPELLS: readonly AdventureSpellDef[] = [
     scale: { base: 4, per: 0 },
     halfPower: true,
     text: (p) =>
-      `Reveal a disc of radius ${4 + Math.floor(p / 2)} around an explored cell within 15 cells.`,
+      `Reveals the map ${4 + Math.floor(p / 2)} cells around an explored cell up to 15 cells away.`,
   }),
   A({
     id: "dowse",
@@ -144,7 +152,7 @@ export const ADVENTURE_SPELLS: readonly AdventureSpellDef[] = [
     target: "none",
     scale: { base: 5, per: 1 },
     text: (p) =>
-      `Mark every buried cache and the buried Keystone within ${5 + p} cells.`,
+      `Marks every buried cache and the buried Keystone within ${5 + p} cells.`,
   }),
   A({
     id: "tow-line",
@@ -155,8 +163,8 @@ export const ADVENTURE_SPELLS: readonly AdventureSpellDef[] = [
     moveCost: "all",
     target: "pylon",
     scale: null,
-    text: () =>
-      "From a pylon, move to any pylon you have visited (all movement, at least 300).",
+    text: () => "Travel from a pylon to any pylon you have visited.",
+    more: () => "It uses all remaining movement, at least 300.",
   }),
   A({
     id: "opening-salvo",
@@ -168,7 +176,8 @@ export const ADVENTURE_SPELLS: readonly AdventureSpellDef[] = [
     target: "nearbyMonster",
     scale: { base: 30, per: 15 },
     text: (p) =>
-      `A neutral stack within 2 cells takes Harm ${30 + 15 * p} before any battle (no XP).`,
+      `Deals ${30 + 15 * p} damage to a neutral stack within 2 cells before you fight it.`,
+    more: () => "It costs 100 movement, and the damage gives no experience.",
   }),
   // ------------------------------------------- naval (NAVAL 7.1, bzc.154)
   A({
@@ -181,7 +190,9 @@ export const ADVENTURE_SPELLS: readonly AdventureSpellDef[] = [
     scale: { base: 10, per: 5 },
     naval: true,
     text: (p) =>
-      `The hero, ashore beside the sea, calls your nearest empty ship within ${10 + 5 * p} cells to the water next to it; with none in reach a new one is built there for 1000 gold and 10 wood.`,
+      `Calls your nearest empty ship within ${10 + 5 * p} cells to the shore beside this hero.`,
+    more: () =>
+      "The hero must stand ashore by the sea. With no ship in reach a new one is built there for 1000 gold and 10 wood.",
   }),
   A({
     id: "scuttle",
@@ -192,8 +203,8 @@ export const ADVENTURE_SPELLS: readonly AdventureSpellDef[] = [
     target: "ship",
     scale: { base: 6, per: 1 },
     naval: true,
-    text: (p) =>
-      `An empty ship (anyone's) within ${6 + p} cells of the hero sinks.`,
+    text: (p) => `Sinks an empty ship within ${6 + p} cells of this hero.`,
+    more: () => "Anyone's ship.",
   }),
   A({
     id: "lily-road",
@@ -204,8 +215,9 @@ export const ADVENTURE_SPELLS: readonly AdventureSpellDef[] = [
     target: "none",
     scale: null,
     naval: true,
-    text: () =>
-      "Until the day ends this hero may cross shallow water on lily pads at a move cost of 200, but never stop on water, nor cross it next to a sea guard.",
+    text: () => "This hero can cross shallow water today.",
+    more: () =>
+      "Lily pads cost 200 movement a cell; the hero cannot stop on water or cross it next to a sea guard.",
   }),
   A({
     id: "fair-wind",
@@ -217,7 +229,8 @@ export const ADVENTURE_SPELLS: readonly AdventureSpellDef[] = [
     scale: { base: 200, per: 50 },
     naval: true,
     text: (p) =>
-      `The hero, afloat, gains ${Math.min(700, 200 + 50 * p)} sea movement now.`,
+      `This hero's ship gains ${Math.min(700, 200 + 50 * p)} movement now.`,
+    more: () => "Only while the hero is afloat.",
   }),
 ];
 
@@ -247,6 +260,8 @@ export interface SpellInfo {
   /** Drawn only on naval maps (NAVAL 7.5, bead bzc.154). */
   readonly naval: boolean;
   text(p: number): string;
+  /** The details line of the full card, or "" (bead bzc.235). */
+  more(p: number): string;
 }
 
 const INFO = new Map<string, SpellInfo>([
@@ -263,6 +278,7 @@ const INFO = new Map<string, SpellInfo>([
       pool: s.pool !== false,
       naval: s.naval === true,
       text: (p) => s.text(p),
+      more: (p) => s.more?.(p) ?? "",
     },
   ]),
   ...ADVENTURE_SPELLS.map((s): [string, SpellInfo] => [
@@ -278,6 +294,7 @@ const INFO = new Map<string, SpellInfo>([
       pool: true,
       naval: s.naval === true,
       text: (p) => s.text(p),
+      more: (p) => s.more?.(p) ?? "",
     },
   ]),
 ]);

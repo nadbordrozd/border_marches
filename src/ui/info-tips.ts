@@ -223,6 +223,7 @@ export function spellTip(id: string, power?: number): HTMLElement | string {
       d.name,
       [
         d.text(power ?? 1),
+        d.more ? d.more(power ?? 1) : null,
         ...spellCastLines(d).map((line) => el("div.gm-tip-dim", line)),
         el(
           "div.gm-tip-dim",
@@ -249,6 +250,7 @@ export function spellTip(id: string, power?: number): HTMLElement | string {
       a.name,
       [
         a.text(power ?? 1),
+        a.more ? a.more(power ?? 1) : null,
         el(
           "div.gm-tip-dim",
           "An adventure spell: cast it from the spellbook on the map (M).",

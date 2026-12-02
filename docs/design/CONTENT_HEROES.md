@@ -145,7 +145,7 @@ its own creatures and, for a Spell specialty, any tier 1 or 2 page.
 | Spell    | Poultice                                  | Bloom tier 1                   |
 | Spell    | Thornskin                                 | Bloom tier 1                   |
 | Spell    | Regrow                                    | Bloom tier 2                   |
-| Spell    | Scapegoat                                 | Accord tier 1                  |
+| Spell    | Scapegoat                                 | Accord tier 2 (bzc.235)        |
 | Spell    | Close Ranks                               | Accord tier 1                  |
 | Spell    | Sign Here                                 | Accord tier 2                  |
 | Spell    | First Bell                                | Clock tier 1                   |

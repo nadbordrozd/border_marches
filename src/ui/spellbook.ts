@@ -333,6 +333,16 @@ export function openAdventureBook(
           ? m.scrollPower
           : m.pagePower[p.school];
 
+    /** A page's details line under its sentence (bead bzc.235), or "". */
+    const moreLine = (text: string | undefined): HTMLElement | string =>
+      text
+        ? rulesText(text, {
+            tag: "div",
+            className: "gm-book-detail-more",
+            hover: true,
+          })
+        : "";
+
     /** The detail pane: the whole page, its target, why not, the cast. */
     const detail = el("div.gm-book-detail");
     const showDetail = (p: BookPage, art?: HTMLElement): void => {
@@ -374,6 +384,7 @@ export function openAdventureBook(
             className: "gm-book-detail-text",
             hover: true,
           }),
+          moreLine(s.more?.(power)),
           targetLine(adventureTargetKind(s.target), "gm-book-target"),
         );
         const reason = p.usable?.reason ?? null;
@@ -387,6 +398,7 @@ export function openAdventureBook(
             className: "gm-book-detail-text",
             hover: true,
           }),
+          moreLine(d.more?.(power)),
         );
         const kind = spellTargetKind(p.id);
         if (kind) detail.append(targetLine(kind, "gm-book-target"));

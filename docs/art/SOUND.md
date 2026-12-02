@@ -166,8 +166,8 @@ jitter 5%, gap 100 ms.
 | `spell.summon.hush` | none | falls back to `spell.hush`; the summon sounds |
 | `spell.wave.hush` | none | falls back to `spell.hush` |
 | `spell.tool.hush` | none | falls back to `spell.hush` |
-| `spell.touch.storm` | none (no Storm touch) | falls back to `spell.storm` |
-| `spell.bolt.storm` | `spell.bolt.storm` | Jolt, Gust, Hothead, Cold Snap |
+| `spell.touch.storm` | none | Hothead (bzc.235) falls back to `spell.storm` |
+| `spell.bolt.storm` | `spell.bolt.storm` | Jolt, Gust, Cold Snap |
 | `spell.burst.storm` | `spell.burst.storm` | Broadside, Downpour, Thunderclap... |
 | `spell.beam.storm` | none | falls back to `spell.storm` |
 | `spell.ground.storm` | none | falls back to `spell.storm`; fire sounds as ground |

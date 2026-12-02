@@ -218,11 +218,15 @@ const SNAPSHOT: Record<
   // The Lost World's outposts were in the pool from the MVP and keep their
   // places on the named maps (named.ts `nativeGroundWithout`), so no ground
   // or object moved.
+  // Bead bzc.235 (Scapegoat to Accord tier 2, Soft Words to tier 1): every
+  // base and built map moved, only in the spells drawn by tier (shrines,
+  // loose scrolls, tollhouse pools, seer-hut rewards, scholar gifts); no
+  // object, ground or guard moved. With the old tiers, the old pins hold.
   "keepers-toll": {
-    base: "9d0233e7",
+    base: "99b1e6f5",
     // Bead bzc.110: buildings moved out of the ways (the oasis that had
     // no room removed by an edit).
-    built: "db5319f5",
+    built: "ab392455",
     objects: 380,
     towns: [
       ["town-1", 7, 7, null],
@@ -233,9 +237,9 @@ const SNAPSHOT: Record<
     ],
   },
   "hourglass-marches": {
-    base: "d8999ce3",
+    base: "2a619c57",
     // Bead bzc.110: buildings moved out of the ways.
-    built: "10edf61d",
+    built: "5e88fda9",
     objects: 768,
     towns: [
       ["town-1", 30, 60, null],
@@ -250,13 +254,13 @@ const SNAPSHOT: Record<
   // Bead bzc.102: the Ninefold Landfall is generated with the map
   // composition (treasure clusters, clearings, ponds) and re-authored.
   "ninefold-landfall": {
-    base: "795cb29d",
+    base: "eb2b616d",
     // Bead bzc.110: buildings moved out of the ways. Bead bzc.125: the
     // lava fields' own decorations and props, and an Infernal Forge, a
     // Brimstone Pit and a Shrine of Embers added by the edits in place of
     // two learning stones (the base is unchanged). Bead bzc.183: lava lakes
     // and streams on the volcanic ground (here and on the Folly).
-    built: "d59f4710",
+    built: "cb73def2",
     objects: 905,
     towns: [
       ["town-1", 62, 59, null],
@@ -272,8 +276,8 @@ const SNAPSHOT: Record<
   // bzc.135: its base moved only by the seeded faction of Compass Rose
   // (town-5, undead to humans), which its edits pin to humans.
   "cartographers-folly": {
-    base: "865572dd",
-    built: "ab41c820",
+    base: "5b5235d6",
+    built: "f8b71835",
     objects: 831,
     towns: [
       ["town-1", 59, 8, null],
@@ -292,8 +296,8 @@ const SNAPSHOT: Record<
   // sea's islet, guarded sea clusters and drift (off the edits' places,
   // two days or more from both starts, no bottles: the edits place them).
   "saltglass-isles": {
-    base: "c99b1f14",
-    built: "af0646d8",
+    base: "cb21ce38",
+    built: "74d4fe08",
     objects: 508,
     towns: [
       ["town-1", 16, 18, null],
@@ -309,8 +313,8 @@ const SNAPSHOT: Record<
   // open sea's islets, guarded sea clusters and drift (off the edits'
   // places, two days or more from every start).
   "tenfold-shore": {
-    base: "e44235f1",
-    built: "636bb2fe",
+    base: "6a0aff9e",
+    built: "377f9f35",
     objects: 1272,
     towns: [
       ["town-1", 20, 33, null],

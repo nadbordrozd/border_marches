@@ -1547,6 +1547,13 @@
   line-height: 1.35;
 }
 
+/* The details line under a page's sentence (bead bzc.235). */
+.gm-book-detail-more {
+  font-size: 12px;
+  line-height: 1.35;
+  color: #c8c0b0;
+}
+
 .gm-book-battle-note {
   margin-top: 4px;
   font-size: 12px;

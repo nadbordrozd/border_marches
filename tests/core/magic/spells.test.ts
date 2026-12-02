@@ -12,6 +12,8 @@ import {
   actionError,
   applyAction,
   canShoot,
+  conditionKind,
+  conditionKindIds,
   hasAct,
   hexDistance,
   isAlive,
@@ -149,8 +151,51 @@ describe("the spell list", () => {
     }
   });
 
+  it("says each spell in one short plain sentence, details apart (bzc.235)", () => {
+    // Condition names, "Harm" and target jargon live in the details line
+    // (`more`), shown on the full card with their keyword boxes.
+    const conditions = conditionKindIds().map((id) => conditionKind(id).name);
+    for (const s of BATTLE_SPELLS) {
+      const text = s.text(2);
+      expect(text, s.id).toMatch(/^[A-Z][^.]*\d*[^.]*\.$/);
+      expect(text.length, s.id).toBeLessThanOrEqual(130);
+      expect(text, s.id).not.toMatch(/\bHarm\b|\bgate\b|\bsize\b/);
+      for (const c of conditions)
+        expect(text, `${s.id} names ${c}`).not.toMatch(
+          new RegExp(`\\b${c}\\b`),
+        );
+      const more = s.more?.(2);
+      if (more !== undefined)
+        expect(more.length, s.id).toBeLessThanOrEqual(130);
+    }
+  });
+
+  it("gives every school at least two plain level-1 pages (bzc.235)", () => {
+    // One target a new player can read at a glance, one short sentence.
+    const plain = new Set([
+      "stack",
+      "enemy",
+      "friendly",
+      "area1",
+      "allFriendly",
+    ]);
+    for (const school of ["bloom", "accord", "clock", "hush", "storm"]) {
+      const easy = poolBattleSpells().filter(
+        (s) =>
+          s.school === school &&
+          s.tier === 1 &&
+          plain.has(s.target) &&
+          s.text(2).length <= 90,
+      );
+      expect(easy.length, school).toBeGreaterThanOrEqual(2);
+    }
+    // The two-pick link went up a tier; Soft Words came down.
+    expect(spellDef("scapegoat")).toMatchObject({ tier: 2, mana: 7 });
+    expect(spellDef("soft-words")).toMatchObject({ tier: 1, mana: 4 });
+  });
+
   it("texts scale with Power", () => {
-    expect(spellDef("jolt").text(3)).toBe("Deal 50 Harm to a stack.");
+    expect(spellDef("jolt").text(3)).toBe("Deals 50 damage to one stack.");
   });
 });
 
@@ -337,6 +382,11 @@ describe("Accord", () => {
     expect(kinds(s1, "a0")).toEqual(["shielded"]);
     expect(kinds(s1, "a1")).toEqual(["shielded"]);
     expect(kinds(s1, "d0")).toEqual([]);
+    expect(stack(s1, "a0").conditions[0]).toMatchObject({ size: 2, clock: 3 });
+    // Bead bzc.235: your own stacks only.
+    expect(
+      actionError(s0, castAction(s0, "close-ranks", [S("d0")])),
+    ).not.toBeNull();
   });
 
   it("Change Places swaps two friendly stacks", () => {
@@ -391,27 +441,35 @@ describe("Accord", () => {
     ]);
   });
 
-  it("Soft Words: Mollified 30 lowers the bearer's Strikes", () => {
+  it("Soft Words: Mollified 25 on an enemy lowers its Strikes (bzc.235: tier 1)", () => {
+    expect(spellDef("soft-words")).toMatchObject({ tier: 1, mana: 4 });
     const s0 = field({ theirs: [{ hex: { col: 2, row: 5 } }] });
-    const s1 = cast(s0, "soft-words", [S("a0")]).state;
-    expect(stack(s1, "a0").conditions[0]).toMatchObject({
+    const s1 = cast(s0, "soft-words", [S("d0")]).state;
+    expect(stack(s1, "d0").conditions[0]).toMatchObject({
       kind: "mollified",
-      size: 30,
+      size: 25,
       maxSize: 75,
     });
+    // An enemy stack only.
+    expect(
+      actionError(s0, castAction(s0, "soft-words", [S("a0")])),
+    ).not.toBeNull();
+    // Its retaliation is the Strike it weakens.
     const step = applyAction(s1, {
       type: "attack",
       stackId: "a0",
       targetId: "d0",
       from: { col: 1, row: 5 },
     });
-    const hit = step.events.find((e) => e.type === "damage");
-    expect(hit?.type === "damage" && hit.breakdown.abilityMultipliers).toEqual([
-      { source: "mollified", label: "Mollified", percent: 70 },
-    ]);
+    const back = step.events.find(
+      (e) => e.type === "damage" && e.sourceId === "d0",
+    );
+    expect(
+      back?.type === "damage" && back.breakdown.abilityMultipliers,
+    ).toEqual([{ source: "mollified", label: "Mollified", percent: 75 }]);
   });
 
-  it("Fuelled Soft Words caps Mollified at 75", () => {
+  it("Fuelled Soft Words doubles Mollified to 50", () => {
     const s0 = withConditions(field(), "d0", [
       { kind: "hushed", clock: 2 }, // Hush: opposed to Accord
     ]);
@@ -420,7 +478,7 @@ describe("Accord", () => {
     }).state;
     expect(stack(s1, "d0").conditions[0]).toMatchObject({
       kind: "mollified",
-      size: 60,
+      size: 50,
     });
   });
 
@@ -810,11 +868,25 @@ describe("Storm", () => {
     expect(hpLost(s0, s1, "d0")).toBe(27);
   });
 
-  it("Hothead: Burning 6 + 3 P and Fired Up 2", () => {
-    const s1 = cast(field(), "hothead", [S("a0")]).state;
+  it("Hothead: Fired Up 3 on a friendly stack (bzc.235: no more Burning)", () => {
+    const s0 = field();
+    const s1 = cast(s0, "hothead", [S("a0")]).state;
     expect(stack(s1, "a0").conditions).toMatchObject([
-      { kind: "burning", size: 12, clock: 3 },
-      { kind: "fired-up", size: 2, clock: 3 },
+      { kind: "fired-up", size: 3, clock: 3 },
+    ]);
+    expect(stack(s1, "a0").conditions).toHaveLength(1);
+    expect(
+      actionError(s0, castAction(s0, "hothead", [S("d0")])),
+    ).not.toBeNull();
+    // Fuel doubles the Attack.
+    const fuel = withConditions(s0, "a0", [
+      { kind: "shielded", size: 2, clock: 3 }, // Accord: opposed to Storm
+    ]);
+    const s2 = cast(fuel, "hothead", [S("a0")], {
+      fuel: ref(fuel, "a0", "shielded"),
+    }).state;
+    expect(stack(s2, "a0").conditions).toMatchObject([
+      { kind: "fired-up", size: 6 },
     ]);
   });
 
@@ -836,7 +908,7 @@ describe("Storm", () => {
     ]);
     const s3 = cast(debt, "set-off", [C(debt, "d0", "reckoning")]).state;
     expect(hpLost(debt, s3, "d0")).toBe(16);
-    expect(spellDef("set-off").text(2)).toContain("16 Harm");
+    expect(spellDef("set-off").text(2)).toContain("16 damage");
   });
 
   it("Broadside harms every stack on a hex and the six around it", () => {

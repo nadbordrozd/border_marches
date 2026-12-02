@@ -76,7 +76,8 @@ export const SPELL_FX: Readonly<Record<string, SpellFx>> = {
   // Storm
   jolt: { shape: "bolt", element: "lightning" },
   gust: { shape: "bolt", element: "wind" },
-  hothead: { shape: "bolt", element: "fire" },
+  // Bead bzc.235: a +Attack page on a friendly stack, so motes settle.
+  hothead: { shape: "touch", element: "fire" },
   "set-off": { shape: "tool", element: "fire" },
   broadside: { shape: "burst", element: "fire" },
   "cold-snap": { shape: "bolt", element: "frost" },
