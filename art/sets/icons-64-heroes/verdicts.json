@@ -1,0 +1,1442 @@
+{
+  "schools-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "greencraft: a green spellbook open on its back with a curling vine and a pink flower rising out; reads at 1x and half size on light and dark (bzc.237)",
+    "at": "2026-12-02T22:19:43.064Z"
+  },
+  "schools-a#1": {
+    "verdict": "REJECTED",
+    "notes": "spare greencraft: the vine is fine, #0's flower and leaves read better at half size",
+    "at": "2026-12-02T22:19:43.105Z"
+  },
+  "schools-a#2": {
+    "verdict": "REJECTED",
+    "notes": "spare greencraft: the vine is fine, #0's flower and leaves read better at half size",
+    "at": "2026-12-02T22:19:43.146Z"
+  },
+  "schools-a#3": {
+    "verdict": "REJECTED",
+    "notes": "spare greencraft: the vine is fine, #0's flower and leaves read better at half size",
+    "at": "2026-12-02T22:19:43.190Z"
+  },
+  "schools-a#4": {
+    "verdict": "ACCEPTED",
+    "notes": "covenant: a blue spellbook with two big linked gold chain links rising out, no stray sparkles; reads at half size (bzc.237)",
+    "at": "2026-12-02T22:19:43.233Z"
+  },
+  "schools-a#5": {
+    "verdict": "REJECTED",
+    "notes": "spare covenant: sparkles round the links crowd the edges at half size (#4 is clean)",
+    "at": "2026-12-02T22:19:43.275Z"
+  },
+  "schools-a#6": {
+    "verdict": "REJECTED",
+    "notes": "spare covenant: sparkles round the links crowd the edges at half size (#4 is clean)",
+    "at": "2026-12-02T22:19:43.316Z"
+  },
+  "schools-a#7": {
+    "verdict": "REJECTED",
+    "notes": "spare covenant: sparkles round the links crowd the edges at half size (#4 is clean)",
+    "at": "2026-12-02T22:19:43.357Z"
+  },
+  "schools-a#8": {
+    "verdict": "REJECTED",
+    "notes": "spare horology: the clock is smaller or the cogs merge with it at half size (#10 is clearest)",
+    "at": "2026-12-02T22:19:43.399Z"
+  },
+  "schools-a#9": {
+    "verdict": "REJECTED",
+    "notes": "spare horology: the clock is smaller or the cogs merge with it at half size (#10 is clearest)",
+    "at": "2026-12-02T22:19:43.443Z"
+  },
+  "schools-a#10": {
+    "verdict": "ACCEPTED",
+    "notes": "horology: a brass spellbook with a brass clock face and two cogs rising out; reads at half size (bzc.237)",
+    "at": "2026-12-02T22:19:43.484Z"
+  },
+  "schools-a#11": {
+    "verdict": "REJECTED",
+    "notes": "spare horology: the clock is smaller or the cogs merge with it at half size (#10 is clearest)",
+    "at": "2026-12-02T22:19:43.527Z"
+  },
+  "schools-a#12": {
+    "verdict": "REJECTED",
+    "notes": "spare quietus: the crescent moon is lost in the mist or stray sparkles crowd the edges (#14 reads best)",
+    "at": "2026-12-02T22:19:43.568Z"
+  },
+  "schools-a#13": {
+    "verdict": "REJECTED",
+    "notes": "spare quietus: the crescent moon is lost in the mist or stray sparkles crowd the edges (#14 reads best)",
+    "at": "2026-12-02T22:19:43.609Z"
+  },
+  "schools-a#14": {
+    "verdict": "ACCEPTED",
+    "notes": "quietus: a plum spellbook with a lilac mist curl and a white crescent moon rising out; the moon reads at half size (bzc.237)",
+    "at": "2026-12-02T22:19:43.652Z"
+  },
+  "schools-a#15": {
+    "verdict": "REJECTED",
+    "notes": "spare quietus: the crescent moon is lost in the mist or stray sparkles crowd the edges (#14 reads best)",
+    "at": "2026-12-02T22:19:43.695Z"
+  },
+  "army-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "onslaught: a red-gripped battle axe chopped into a round wooden shield with splinters flying; a clear attack at half size (bzc.237)",
+    "at": "2026-12-02T22:19:43.738Z"
+  },
+  "army-a#1": {
+    "verdict": "REJECTED",
+    "notes": "spare onslaught: more splinters and stray pixels round the axe (#0 is the cleanest)",
+    "at": "2026-12-02T22:19:43.780Z"
+  },
+  "army-a#2": {
+    "verdict": "REJECTED",
+    "notes": "spare onslaught: more splinters and stray pixels round the axe (#0 is the cleanest)",
+    "at": "2026-12-02T22:19:43.824Z"
+  },
+  "army-a#3": {
+    "verdict": "REJECTED",
+    "notes": "spare onslaught: more splinters and stray pixels round the axe (#0 is the cleanest)",
+    "at": "2026-12-02T22:19:43.866Z"
+  },
+  "army-a#4": {
+    "verdict": "REJECTED",
+    "notes": "spare bulwark: flat plank shield, a kite shield or a bent shield; #7 is the clearest tower shield",
+    "at": "2026-12-02T22:19:43.908Z"
+  },
+  "army-a#5": {
+    "verdict": "REJECTED",
+    "notes": "spare bulwark: flat plank shield, a kite shield or a bent shield; #7 is the clearest tower shield",
+    "at": "2026-12-02T22:19:43.950Z"
+  },
+  "army-a#6": {
+    "verdict": "REJECTED",
+    "notes": "spare bulwark: flat plank shield, a kite shield or a bent shield; #7 is the clearest tower shield",
+    "at": "2026-12-02T22:19:43.991Z"
+  },
+  "army-a#7": {
+    "verdict": "ACCEPTED",
+    "notes": "bulwark: a tall riveted steel tower shield with two arrows stuck in it; reads as defence at half size (bzc.237)",
+    "at": "2026-12-02T22:19:44.034Z"
+  },
+  "army-a#8": {
+    "verdict": "REJECTED",
+    "notes": "spare riposte: no spark (reads as plain crossed swords) or an oversized flash that hides the blades",
+    "at": "2026-12-02T22:19:44.075Z"
+  },
+  "army-a#9": {
+    "verdict": "ACCEPTED",
+    "notes": "riposte: two crossed rapiers with gold cup guards and a white spark where they meet; reads at half size (bzc.237)",
+    "at": "2026-12-02T22:19:44.117Z"
+  },
+  "army-a#10": {
+    "verdict": "REJECTED",
+    "notes": "spare riposte: no spark (reads as plain crossed swords) or an oversized flash that hides the blades",
+    "at": "2026-12-02T22:19:44.158Z"
+  },
+  "army-a#11": {
+    "verdict": "REJECTED",
+    "notes": "spare riposte: no spark (reads as plain crossed swords) or an oversized flash that hides the blades",
+    "at": "2026-12-02T22:19:44.200Z"
+  },
+  "army-a#12": {
+    "verdict": "REJECTED",
+    "notes": "long-shadow: a plain lantern without the asked rings of light; it does not say 'reach' and is thin in the square (re-rolled)",
+    "at": "2026-12-02T22:19:44.243Z"
+  },
+  "army-a#13": {
+    "verdict": "REJECTED",
+    "notes": "long-shadow: a plain lantern without the asked rings of light; it does not say 'reach' and is thin in the square (re-rolled)",
+    "at": "2026-12-02T22:19:44.283Z"
+  },
+  "army-a#14": {
+    "verdict": "REJECTED",
+    "notes": "long-shadow: a plain lantern without the asked rings of light; it does not say 'reach' and is thin in the square (re-rolled)",
+    "at": "2026-12-02T22:19:44.324Z"
+  },
+  "army-a#15": {
+    "verdict": "REJECTED",
+    "notes": "long-shadow: a plain lantern without the asked rings of light; it does not say 'reach' and is thin in the square (re-rolled)",
+    "at": "2026-12-02T22:19:44.365Z"
+  },
+  "army-b#0": {
+    "verdict": "ACCEPTED",
+    "notes": "vanguard: a red wooden chess knight with a small white pawn beside it; the pawn reads on light and dark at half size (bzc.237)",
+    "at": "2026-12-02T22:21:06.374Z"
+  },
+  "army-b#1": {
+    "verdict": "REJECTED",
+    "notes": "spare vanguard: the pawn hides behind the knight or crowds it at half size (#0 is clearest)",
+    "at": "2026-12-02T22:21:06.416Z"
+  },
+  "army-b#2": {
+    "verdict": "REJECTED",
+    "notes": "spare vanguard: the pawn hides behind the knight or crowds it at half size (#0 is clearest)",
+    "at": "2026-12-02T22:21:06.458Z"
+  },
+  "army-b#3": {
+    "verdict": "REJECTED",
+    "notes": "spare vanguard: the pawn hides behind the knight or crowds it at half size (#0 is clearest)",
+    "at": "2026-12-02T22:21:06.501Z"
+  },
+  "army-b#4": {
+    "verdict": "REJECTED",
+    "notes": "banner: a red flag with one gold star reads as a national flag, not a war banner (re-rolled with a crown)",
+    "at": "2026-12-02T22:21:06.543Z"
+  },
+  "army-b#5": {
+    "verdict": "REJECTED",
+    "notes": "banner: a red flag with one gold star reads as a national flag, not a war banner (re-rolled with a crown)",
+    "at": "2026-12-02T22:21:06.587Z"
+  },
+  "army-b#6": {
+    "verdict": "REJECTED",
+    "notes": "banner: a red flag with one gold star reads as a national flag, not a war banner (re-rolled with a crown)",
+    "at": "2026-12-02T22:21:06.630Z"
+  },
+  "army-b#7": {
+    "verdict": "REJECTED",
+    "notes": "banner: a red flag with one gold star reads as a national flag, not a war banner (re-rolled with a crown)",
+    "at": "2026-12-02T22:21:06.674Z"
+  },
+  "army-b#8": {
+    "verdict": "ACCEPTED",
+    "notes": "lucky-streak: two white dice tumbling with a green four-leaf clover; reads at half size (bzc.237)",
+    "at": "2026-12-02T22:21:06.720Z"
+  },
+  "army-b#9": {
+    "verdict": "REJECTED",
+    "notes": "spare lucky-streak: three dice or a clover cut into the dice (#8 is cleanest)",
+    "at": "2026-12-02T22:21:06.762Z"
+  },
+  "army-b#10": {
+    "verdict": "REJECTED",
+    "notes": "spare lucky-streak: three dice or a clover cut into the dice (#8 is cleanest)",
+    "at": "2026-12-02T22:21:06.805Z"
+  },
+  "army-b#11": {
+    "verdict": "REJECTED",
+    "notes": "spare lucky-streak: three dice or a clover cut into the dice (#8 is cleanest)",
+    "at": "2026-12-02T22:21:06.846Z"
+  },
+  "army-b#12": {
+    "verdict": "REJECTED",
+    "notes": "spare drill-sergeant: no blast lines, stray marks round it or the cord tangles at half size",
+    "at": "2026-12-02T22:21:06.889Z"
+  },
+  "army-b#13": {
+    "verdict": "ACCEPTED",
+    "notes": "drill-sergeant: a shiny brass whistle on a coiled red cord with short blast lines; reads at half size (bzc.237)",
+    "at": "2026-12-02T22:21:06.931Z"
+  },
+  "army-b#14": {
+    "verdict": "REJECTED",
+    "notes": "spare drill-sergeant: no blast lines, stray marks round it or the cord tangles at half size",
+    "at": "2026-12-02T22:21:06.973Z"
+  },
+  "army-b#15": {
+    "verdict": "REJECTED",
+    "notes": "spare drill-sergeant: no blast lines, stray marks round it or the cord tangles at half size",
+    "at": "2026-12-02T22:21:07.016Z"
+  },
+  "army-c#0": {
+    "verdict": "ACCEPTED",
+    "notes": "ambush: a round leafy bush with two yellow eyes and a spear tip peeking out; reads at half size (bzc.237)",
+    "at": "2026-12-02T22:23:01.110Z"
+  },
+  "army-c#1": {
+    "verdict": "REJECTED",
+    "notes": "spare ambush: a second spear or a shapeless bush; #0 is the clearest",
+    "at": "2026-12-02T22:23:01.152Z"
+  },
+  "army-c#2": {
+    "verdict": "REJECTED",
+    "notes": "spare ambush: a second spear or a shapeless bush; #0 is the clearest",
+    "at": "2026-12-02T22:23:01.195Z"
+  },
+  "army-c#3": {
+    "verdict": "REJECTED",
+    "notes": "spare ambush: a second spear or a shapeless bush; #0 is the clearest",
+    "at": "2026-12-02T22:23:01.237Z"
+  },
+  "army-c#4": {
+    "verdict": "ACCEPTED",
+    "notes": "trailcraft: a steel machete slicing through big jungle leaves; reads as cutting a path at half size (bzc.237)",
+    "at": "2026-12-02T22:23:01.279Z"
+  },
+  "army-c#5": {
+    "verdict": "REJECTED",
+    "notes": "spare trailcraft: the leaves hide the blade or the machete reads as a plain sword at half size",
+    "at": "2026-12-02T22:23:01.322Z"
+  },
+  "army-c#6": {
+    "verdict": "REJECTED",
+    "notes": "spare trailcraft: the leaves hide the blade or the machete reads as a plain sword at half size",
+    "at": "2026-12-02T22:23:01.365Z"
+  },
+  "army-c#7": {
+    "verdict": "REJECTED",
+    "notes": "spare trailcraft: the leaves hide the blade or the machete reads as a plain sword at half size",
+    "at": "2026-12-02T22:23:01.408Z"
+  },
+  "army-c#8": {
+    "verdict": "REJECTED",
+    "notes": "spare lookout: thinner tower or a tilted flag that crowds the corner at half size",
+    "at": "2026-12-02T22:23:01.450Z"
+  },
+  "army-c#9": {
+    "verdict": "REJECTED",
+    "notes": "spare lookout: thinner tower or a tilted flag that crowds the corner at half size",
+    "at": "2026-12-02T22:23:01.492Z"
+  },
+  "army-c#10": {
+    "verdict": "ACCEPTED",
+    "notes": "lookout: a chunky wooden watchtower on stilts with a red pennant, no ground; reads at half size (bzc.237)",
+    "at": "2026-12-02T22:23:01.535Z"
+  },
+  "army-c#11": {
+    "verdict": "REJECTED",
+    "notes": "spare lookout: thinner tower or a tilted flag that crowds the corner at half size",
+    "at": "2026-12-02T22:23:01.576Z"
+  },
+  "army-c#12": {
+    "verdict": "ACCEPTED",
+    "notes": "deep-wells: a grey stone well brimming with glowing blue water; the blue reads at half size on light and dark (bzc.237)",
+    "at": "2026-12-02T22:23:01.619Z"
+  },
+  "army-c#13": {
+    "verdict": "REJECTED",
+    "notes": "spare deep-wells: mossy dark roof sinks on dark, a red brick well, or water spilling out like a fountain",
+    "at": "2026-12-02T22:23:01.661Z"
+  },
+  "army-c#14": {
+    "verdict": "REJECTED",
+    "notes": "spare deep-wells: mossy dark roof sinks on dark, a red brick well, or water spilling out like a fountain",
+    "at": "2026-12-02T22:23:01.705Z"
+  },
+  "army-c#15": {
+    "verdict": "REJECTED",
+    "notes": "spare deep-wells: mossy dark roof sinks on dark, a red brick well, or water spilling out like a fountain",
+    "at": "2026-12-02T22:23:01.747Z"
+  },
+  "journey-a#0": {
+    "verdict": "REJECTED",
+    "notes": "spare quick-study: no spectacles or small ones that vanish at half size",
+    "at": "2026-12-02T22:23:01.790Z"
+  },
+  "journey-a#1": {
+    "verdict": "REJECTED",
+    "notes": "spare quick-study: no spectacles or small ones that vanish at half size",
+    "at": "2026-12-02T22:23:01.834Z"
+  },
+  "journey-a#2": {
+    "verdict": "ACCEPTED",
+    "notes": "quick-study: a brown owl in round spectacles perched on a red book; the spectacles read at half size (bzc.237)",
+    "at": "2026-12-02T22:23:01.877Z"
+  },
+  "journey-a#3": {
+    "verdict": "REJECTED",
+    "notes": "spare quick-study: no spectacles or small ones that vanish at half size",
+    "at": "2026-12-02T22:23:01.919Z"
+  },
+  "journey-a#4": {
+    "verdict": "REJECTED",
+    "notes": "spare stewardship: fewer coins showing or the keys merge with the sack",
+    "at": "2026-12-02T22:23:01.963Z"
+  },
+  "journey-a#5": {
+    "verdict": "REJECTED",
+    "notes": "spare stewardship: fewer coins showing or the keys merge with the sack",
+    "at": "2026-12-02T22:23:02.007Z"
+  },
+  "journey-a#6": {
+    "verdict": "ACCEPTED",
+    "notes": "stewardship: a fat sack of gold coins with a ring of brass keys; reads at half size (bzc.237)",
+    "at": "2026-12-02T22:23:02.051Z"
+  },
+  "journey-a#7": {
+    "verdict": "REJECTED",
+    "notes": "spare stewardship: fewer coins showing or the keys merge with the sack",
+    "at": "2026-12-02T22:23:02.096Z"
+  },
+  "journey-a#8": {
+    "verdict": "REJECTED",
+    "notes": "spare silver-tongue: a smaller or grimacing mask; #11 reads best",
+    "at": "2026-12-02T22:23:02.137Z"
+  },
+  "journey-a#9": {
+    "verdict": "REJECTED",
+    "notes": "spare silver-tongue: a smaller or grimacing mask; #11 reads best",
+    "at": "2026-12-02T22:23:02.180Z"
+  },
+  "journey-a#10": {
+    "verdict": "REJECTED",
+    "notes": "spare silver-tongue: a smaller or grimacing mask; #11 reads best",
+    "at": "2026-12-02T22:23:02.222Z"
+  },
+  "journey-a#11": {
+    "verdict": "ACCEPTED",
+    "notes": "silver-tongue: a shiny silver theatre mask with a sly smile and a purple ribbon; reads on light and dark (bzc.237)",
+    "at": "2026-12-02T22:23:02.266Z"
+  },
+  "journey-a#12": {
+    "verdict": "REJECTED",
+    "notes": "spare packrat: the scrolls merge with the rat or it faces the viewer awkwardly at half size",
+    "at": "2026-12-02T22:23:02.308Z"
+  },
+  "journey-a#13": {
+    "verdict": "ACCEPTED",
+    "notes": "packrat: a plump grey-brown rat carrying a bundle of cream scrolls; reads at half size (bzc.237)",
+    "at": "2026-12-02T22:23:02.352Z"
+  },
+  "journey-a#14": {
+    "verdict": "REJECTED",
+    "notes": "spare packrat: the scrolls merge with the rat or it faces the viewer awkwardly at half size",
+    "at": "2026-12-02T22:23:02.397Z"
+  },
+  "journey-a#15": {
+    "verdict": "REJECTED",
+    "notes": "spare packrat: the scrolls merge with the rat or it faces the viewer awkwardly at half size",
+    "at": "2026-12-02T22:23:02.440Z"
+  },
+  "feats-f#0": {
+    "verdict": "REJECTED",
+    "notes": "spare pile-on: stray impact stars round the edges or the mallet seen end-on",
+    "at": "2026-12-02T22:23:02.482Z"
+  },
+  "feats-f#1": {
+    "verdict": "REJECTED",
+    "notes": "spare pile-on: stray impact stars round the edges or the mallet seen end-on",
+    "at": "2026-12-02T22:23:02.527Z"
+  },
+  "feats-f#2": {
+    "verdict": "REJECTED",
+    "notes": "spare pile-on: stray impact stars round the edges or the mallet seen end-on",
+    "at": "2026-12-02T22:23:02.569Z"
+  },
+  "feats-f#3": {
+    "verdict": "ACCEPTED",
+    "notes": "pile-on: a big iron-banded wooden mallet smashing down in a yellow impact burst; reads at half size (bzc.237)",
+    "at": "2026-12-02T22:23:02.614Z"
+  },
+  "feats-f#4": {
+    "verdict": "ACCEPTED",
+    "notes": "co-signer: a parchment contract with two red wax seals and blue ribbons; scribble lines, no letters (bzc.237)",
+    "at": "2026-12-02T22:23:02.657Z"
+  },
+  "feats-f#5": {
+    "verdict": "REJECTED",
+    "notes": "spare co-signer: no ribbons or the seals overlap at half size",
+    "at": "2026-12-02T22:23:02.700Z"
+  },
+  "feats-f#6": {
+    "verdict": "REJECTED",
+    "notes": "spare co-signer: no ribbons or the seals overlap at half size",
+    "at": "2026-12-02T22:23:02.743Z"
+  },
+  "feats-f#7": {
+    "verdict": "REJECTED",
+    "notes": "spare co-signer: no ribbons or the seals overlap at half size",
+    "at": "2026-12-02T22:23:02.785Z"
+  },
+  "feats-f#8": {
+    "verdict": "ACCEPTED",
+    "notes": "compound-interest: stacks of gold coins rising like steps with a green sprout on the tallest; reads at half size (bzc.237)",
+    "at": "2026-12-02T22:23:02.828Z"
+  },
+  "feats-f#9": {
+    "verdict": "REJECTED",
+    "notes": "spare compound-interest: near copies of #8, which is cleanest",
+    "at": "2026-12-02T22:23:02.871Z"
+  },
+  "feats-f#10": {
+    "verdict": "REJECTED",
+    "notes": "spare compound-interest: near copies of #8, which is cleanest",
+    "at": "2026-12-02T22:23:02.915Z"
+  },
+  "feats-f#11": {
+    "verdict": "REJECTED",
+    "notes": "spare compound-interest: near copies of #8, which is cleanest",
+    "at": "2026-12-02T22:23:02.959Z"
+  },
+  "feats-f#12": {
+    "verdict": "REJECTED",
+    "notes": "spare gag-rule: round padlocks that read as a weight at half size, or the chain lost",
+    "at": "2026-12-02T22:23:03.001Z"
+  },
+  "feats-f#13": {
+    "verdict": "REJECTED",
+    "notes": "spare gag-rule: round padlocks that read as a weight at half size, or the chain lost",
+    "at": "2026-12-02T22:23:03.044Z"
+  },
+  "feats-f#14": {
+    "verdict": "ACCEPTED",
+    "notes": "gag-rule: a heavy grey iron padlock locked on a chain; reads on dark at half size (bzc.237)",
+    "at": "2026-12-02T22:23:03.087Z"
+  },
+  "feats-f#15": {
+    "verdict": "REJECTED",
+    "notes": "spare gag-rule: round padlocks that read as a weight at half size, or the chain lost",
+    "at": "2026-12-02T22:23:03.130Z"
+  },
+  "feats-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "wayfinder: a rolled-out treasure map with a red X, a dotted path and blue magic sparkles; reads at half size (bzc.237)",
+    "at": "2026-12-02T22:23:55.451Z"
+  },
+  "feats-a#1": {
+    "verdict": "REJECTED",
+    "notes": "spare wayfinder: sparkles crowd the edges, or the map is small or upright",
+    "at": "2026-12-02T22:23:55.492Z"
+  },
+  "feats-a#2": {
+    "verdict": "REJECTED",
+    "notes": "spare wayfinder: sparkles crowd the edges, or the map is small or upright",
+    "at": "2026-12-02T22:23:55.534Z"
+  },
+  "feats-a#3": {
+    "verdict": "REJECTED",
+    "notes": "spare wayfinder: sparkles crowd the edges, or the map is small or upright",
+    "at": "2026-12-02T22:23:55.575Z"
+  },
+  "feats-a#4": {
+    "verdict": "ACCEPTED",
+    "notes": "seafaring: a chunky wooden ship wheel with a brass hub and a curling blue wave; reads at half size (bzc.237)",
+    "at": "2026-12-02T22:23:55.619Z"
+  },
+  "feats-a#5": {
+    "verdict": "REJECTED",
+    "notes": "spare seafaring: dark wheel sinks on dark or white spray hides the hub at half size",
+    "at": "2026-12-02T22:23:55.661Z"
+  },
+  "feats-a#6": {
+    "verdict": "REJECTED",
+    "notes": "spare seafaring: dark wheel sinks on dark or white spray hides the hub at half size",
+    "at": "2026-12-02T22:23:55.703Z"
+  },
+  "feats-a#7": {
+    "verdict": "REJECTED",
+    "notes": "spare seafaring: dark wheel sinks on dark or white spray hides the hub at half size",
+    "at": "2026-12-02T22:23:55.744Z"
+  },
+  "feats-a#8": {
+    "verdict": "REJECTED",
+    "notes": "spare spillover: the splash is small and reads as a tankard of wine rather than a spill",
+    "at": "2026-12-02T22:23:55.787Z"
+  },
+  "feats-a#9": {
+    "verdict": "ACCEPTED",
+    "notes": "spillover: a wooden tankard tipped over, glowing purple pouring out over its rim; a clear spill at half size (bzc.237)",
+    "at": "2026-12-02T22:23:55.828Z"
+  },
+  "feats-a#10": {
+    "verdict": "REJECTED",
+    "notes": "spare spillover: the splash is small and reads as a tankard of wine rather than a spill",
+    "at": "2026-12-02T22:23:55.870Z"
+  },
+  "feats-a#11": {
+    "verdict": "REJECTED",
+    "notes": "spare spillover: the splash is small and reads as a tankard of wine rather than a spill",
+    "at": "2026-12-02T22:23:55.911Z"
+  },
+  "feats-a#12": {
+    "verdict": "ACCEPTED",
+    "notes": "bonfire: a tepee of crossed logs with tall orange and yellow flames; reads at half size, apart from Wildfire grass fire (bzc.237)",
+    "at": "2026-12-02T22:23:55.953Z"
+  },
+  "feats-a#13": {
+    "verdict": "REJECTED",
+    "notes": "spare bonfire: logs lying flat (a campfire, less tall) or the flames hide the logs",
+    "at": "2026-12-02T22:23:55.994Z"
+  },
+  "feats-a#14": {
+    "verdict": "REJECTED",
+    "notes": "spare bonfire: logs lying flat (a campfire, less tall) or the flames hide the logs",
+    "at": "2026-12-02T22:23:56.036Z"
+  },
+  "feats-a#15": {
+    "verdict": "REJECTED",
+    "notes": "spare bonfire: logs lying flat (a campfire, less tall) or the flames hide the logs",
+    "at": "2026-12-02T22:23:56.078Z"
+  },
+  "feats-g#0": {
+    "verdict": "REJECTED",
+    "notes": "spare bloodletting: a thin knife that vanishes at half size, or a sabre instead of a lancet",
+    "at": "2026-12-02T22:24:24.684Z"
+  },
+  "feats-g#1": {
+    "verdict": "REJECTED",
+    "notes": "spare bloodletting: a thin knife that vanishes at half size, or a sabre instead of a lancet",
+    "at": "2026-12-02T22:24:24.726Z"
+  },
+  "feats-g#2": {
+    "verdict": "REJECTED",
+    "notes": "spare bloodletting: a thin knife that vanishes at half size, or a sabre instead of a lancet",
+    "at": "2026-12-02T22:24:24.769Z"
+  },
+  "feats-g#3": {
+    "verdict": "ACCEPTED",
+    "notes": "bloodletting: a small lancet knife beside a gold bowl catching a big red drop of blood; reads at half size (bzc.237)",
+    "at": "2026-12-02T22:24:24.827Z"
+  },
+  "feats-g#4": {
+    "verdict": "ACCEPTED",
+    "notes": "thicker-than-water: a big red drop of blood beside a smaller blue drop of water, apart from each other; reads at half size (bzc.237)",
+    "at": "2026-12-02T22:24:24.870Z"
+  },
+  "feats-g#5": {
+    "verdict": "REJECTED",
+    "notes": "spare thicker-than-water: the drops overlap and merge into one shape at half size",
+    "at": "2026-12-02T22:24:24.911Z"
+  },
+  "feats-g#6": {
+    "verdict": "REJECTED",
+    "notes": "spare thicker-than-water: the drops overlap and merge into one shape at half size",
+    "at": "2026-12-02T22:24:24.953Z"
+  },
+  "feats-g#7": {
+    "verdict": "REJECTED",
+    "notes": "spare thicker-than-water: the drops overlap and merge into one shape at half size",
+    "at": "2026-12-02T22:24:24.996Z"
+  },
+  "feats-g#8": {
+    "verdict": "REJECTED",
+    "notes": "spare soaked-powder: a plain keg or a toppled one; the water reads less than in #10",
+    "at": "2026-12-02T22:24:25.037Z"
+  },
+  "feats-g#9": {
+    "verdict": "REJECTED",
+    "notes": "spare soaked-powder: a plain keg or a toppled one; the water reads less than in #10",
+    "at": "2026-12-02T22:24:25.079Z"
+  },
+  "feats-g#10": {
+    "verdict": "ACCEPTED",
+    "notes": "soaked-powder: a hooped powder keg spraying water drops, its wet fuse fizzled out in grey smoke; reads as wet at half size (bzc.237)",
+    "at": "2026-12-02T22:24:25.120Z"
+  },
+  "feats-g#11": {
+    "verdict": "REJECTED",
+    "notes": "spare soaked-powder: a plain keg or a toppled one; the water reads less than in #10",
+    "at": "2026-12-02T22:24:25.161Z"
+  },
+  "feats-g#12": {
+    "verdict": "ACCEPTED",
+    "notes": "chain-lightning: a yellow lightning bolt zigzagging between three blue water drops; reads at half size (bzc.237)",
+    "at": "2026-12-02T22:24:25.203Z"
+  },
+  "feats-g#13": {
+    "verdict": "REJECTED",
+    "notes": "chain-lightning: the bolt is drawn as a letter Z (text)",
+    "at": "2026-12-02T22:24:25.244Z"
+  },
+  "feats-g#14": {
+    "verdict": "REJECTED",
+    "notes": "spare chain-lightning: four drops crowd the edges at half size",
+    "at": "2026-12-02T22:24:25.286Z"
+  },
+  "feats-g#15": {
+    "verdict": "REJECTED",
+    "notes": "spare chain-lightning: four drops crowd the edges at half size",
+    "at": "2026-12-02T22:24:25.329Z"
+  },
+  "feats-b#0": {
+    "verdict": "ACCEPTED",
+    "notes": "long-echo: a curled brass hunting horn with wide white sound rings; reads at half size (bzc.237)",
+    "at": "2026-12-02T22:25:50.776Z"
+  },
+  "feats-b#1": {
+    "verdict": "REJECTED",
+    "notes": "spare long-echo: a straight trumpet, a horn with a tassel, or rings cut at the edge",
+    "at": "2026-12-02T22:25:50.819Z"
+  },
+  "feats-b#2": {
+    "verdict": "REJECTED",
+    "notes": "spare long-echo: a straight trumpet, a horn with a tassel, or rings cut at the edge",
+    "at": "2026-12-02T22:25:50.862Z"
+  },
+  "feats-b#3": {
+    "verdict": "REJECTED",
+    "notes": "spare long-echo: a straight trumpet, a horn with a tassel, or rings cut at the edge",
+    "at": "2026-12-02T22:25:50.906Z"
+  },
+  "feats-b#4": {
+    "verdict": "REJECTED",
+    "notes": "spare gleaner: sickle crossed over the wheat (a political-emblem look) or a thin sickle lost at half size",
+    "at": "2026-12-02T22:25:50.949Z"
+  },
+  "feats-b#5": {
+    "verdict": "ACCEPTED",
+    "notes": "gleaner: a tied sheaf of golden wheat with a steel sickle behind it; reads at half size (bzc.237)",
+    "at": "2026-12-02T22:25:50.991Z"
+  },
+  "feats-b#6": {
+    "verdict": "REJECTED",
+    "notes": "spare gleaner: sickle crossed over the wheat (a political-emblem look) or a thin sickle lost at half size",
+    "at": "2026-12-02T22:25:51.033Z"
+  },
+  "feats-b#7": {
+    "verdict": "REJECTED",
+    "notes": "spare gleaner: sickle crossed over the wheat (a political-emblem look) or a thin sickle lost at half size",
+    "at": "2026-12-02T22:25:51.074Z"
+  },
+  "feats-b#8": {
+    "verdict": "REJECTED",
+    "notes": "spare cold-hands: an open glove that reads as a mitten, or a front fist like a frozen block",
+    "at": "2026-12-02T22:25:51.116Z"
+  },
+  "feats-b#9": {
+    "verdict": "ACCEPTED",
+    "notes": "cold-hands: an icy pale blue fist with frost and icicles; reads as a frozen fist at half size (bzc.237)",
+    "at": "2026-12-02T22:25:51.158Z"
+  },
+  "feats-b#10": {
+    "verdict": "REJECTED",
+    "notes": "spare cold-hands: an open glove that reads as a mitten, or a front fist like a frozen block",
+    "at": "2026-12-02T22:25:51.200Z"
+  },
+  "feats-b#11": {
+    "verdict": "REJECTED",
+    "notes": "spare cold-hands: an open glove that reads as a mitten, or a front fist like a frozen block",
+    "at": "2026-12-02T22:25:51.242Z"
+  },
+  "feats-b#12": {
+    "verdict": "ACCEPTED",
+    "notes": "mob-rule: a pitchfork crossed with a burning torch; reads at half size (bzc.237)",
+    "at": "2026-12-02T22:25:51.284Z"
+  },
+  "feats-b#13": {
+    "verdict": "REJECTED",
+    "notes": "spare mob-rule: near copies of #12 with a smaller or blocky flame",
+    "at": "2026-12-02T22:25:51.326Z"
+  },
+  "feats-b#14": {
+    "verdict": "REJECTED",
+    "notes": "spare mob-rule: near copies of #12 with a smaller or blocky flame",
+    "at": "2026-12-02T22:25:51.368Z"
+  },
+  "feats-b#15": {
+    "verdict": "REJECTED",
+    "notes": "spare mob-rule: near copies of #12 with a smaller or blocky flame",
+    "at": "2026-12-02T22:25:51.411Z"
+  },
+  "feats-h#0": {
+    "verdict": "REJECTED",
+    "notes": "spare firewalkers: a long thin lizard lost at half size, or flames all over it (reads as burning)",
+    "at": "2026-12-02T22:26:04.816Z"
+  },
+  "feats-h#1": {
+    "verdict": "ACCEPTED",
+    "notes": "firewalkers: a red-orange fire salamander walking unharmed through little flames; reads at half size (bzc.237)",
+    "at": "2026-12-02T22:26:04.859Z"
+  },
+  "feats-h#2": {
+    "verdict": "REJECTED",
+    "notes": "spare firewalkers: a long thin lizard lost at half size, or flames all over it (reads as burning)",
+    "at": "2026-12-02T22:26:04.900Z"
+  },
+  "feats-h#3": {
+    "verdict": "REJECTED",
+    "notes": "spare firewalkers: a long thin lizard lost at half size, or flames all over it (reads as burning)",
+    "at": "2026-12-02T22:26:04.943Z"
+  },
+  "feats-h#4": {
+    "verdict": "REJECTED",
+    "notes": "spare blaze-of-glory: flames ribbon round the blade (reads as a wrapped sword) or a thin upright blade",
+    "at": "2026-12-02T22:26:04.984Z"
+  },
+  "feats-h#5": {
+    "verdict": "REJECTED",
+    "notes": "spare blaze-of-glory: flames ribbon round the blade (reads as a wrapped sword) or a thin upright blade",
+    "at": "2026-12-02T22:26:05.027Z"
+  },
+  "feats-h#6": {
+    "verdict": "REJECTED",
+    "notes": "spare blaze-of-glory: flames ribbon round the blade (reads as a wrapped sword) or a thin upright blade",
+    "at": "2026-12-02T22:26:05.069Z"
+  },
+  "feats-h#7": {
+    "verdict": "ACCEPTED",
+    "notes": "blaze-of-glory: a steel sword with its blade wreathed in orange and yellow flames; reads at half size, apart from Bonfire (bzc.237)",
+    "at": "2026-12-02T22:26:05.112Z"
+  },
+  "feats-h#8": {
+    "verdict": "REJECTED",
+    "notes": "spare vow-of-the-grave: a small candle, a square monument, or a glow patch behind the candle",
+    "at": "2026-12-02T22:26:05.154Z"
+  },
+  "feats-h#9": {
+    "verdict": "ACCEPTED",
+    "notes": "vow-of-the-grave: a grey tombstone with a lit purple candle in front; the candle reads at half size (bzc.237)",
+    "at": "2026-12-02T22:26:05.196Z"
+  },
+  "feats-h#10": {
+    "verdict": "REJECTED",
+    "notes": "spare vow-of-the-grave: a small candle, a square monument, or a glow patch behind the candle",
+    "at": "2026-12-02T22:26:05.238Z"
+  },
+  "feats-h#11": {
+    "verdict": "REJECTED",
+    "notes": "spare vow-of-the-grave: a small candle, a square monument, or a glow patch behind the candle",
+    "at": "2026-12-02T22:26:05.281Z"
+  },
+  "feats-h#12": {
+    "verdict": "REJECTED",
+    "notes": "spare vow-of-the-still-air: a round jar like the Blue Tonic potion, or a faceted jar that reads as ice",
+    "at": "2026-12-02T22:26:05.325Z"
+  },
+  "feats-h#13": {
+    "verdict": "ACCEPTED",
+    "notes": "vow-of-the-still-air: a straight corked glass jar holding a small calm white cloud; not a round potion bottle like Blue Tonic (bzc.237)",
+    "at": "2026-12-02T22:26:05.367Z"
+  },
+  "feats-h#14": {
+    "verdict": "REJECTED",
+    "notes": "spare vow-of-the-still-air: a round jar like the Blue Tonic potion, or a faceted jar that reads as ice",
+    "at": "2026-12-02T22:26:05.409Z"
+  },
+  "feats-h#15": {
+    "verdict": "REJECTED",
+    "notes": "spare vow-of-the-still-air: a round jar like the Blue Tonic potion, or a faceted jar that reads as ice",
+    "at": "2026-12-02T22:26:05.453Z"
+  },
+  "reroll-a#0": {
+    "verdict": "REJECTED",
+    "notes": "spare long-shadow: rays clipped at the edges, a dim lantern without rays, or flat ray blocks at half size",
+    "at": "2026-12-02T22:27:09.758Z"
+  },
+  "reroll-a#1": {
+    "verdict": "REJECTED",
+    "notes": "spare long-shadow: rays clipped at the edges, a dim lantern without rays, or flat ray blocks at half size",
+    "at": "2026-12-02T22:27:18.454Z"
+  },
+  "reroll-a#2": {
+    "verdict": "REJECTED",
+    "notes": "spare long-shadow: rays clipped at the edges, a dim lantern without rays, or flat ray blocks at half size",
+    "at": "2026-12-02T22:27:18.497Z"
+  },
+  "reroll-a#3": {
+    "verdict": "REJECTED",
+    "notes": "spare long-shadow: rays clipped at the edges, a dim lantern without rays, or flat ray blocks at half size",
+    "at": "2026-12-02T22:27:18.539Z"
+  },
+  "reroll-a#4": {
+    "verdict": "ACCEPTED",
+    "notes": "long-shadow: a brass lantern glowing yellow with golden rays reaching far out on every side (an aura that reaches further); reads at half size (bzc.237)",
+    "at": "2026-12-02T22:27:18.583Z"
+  },
+  "reroll-a#5": {
+    "verdict": "REJECTED",
+    "notes": "spare long-shadow: rays clipped at the edges, a dim lantern without rays, or flat ray blocks at half size",
+    "at": "2026-12-02T22:27:18.625Z"
+  },
+  "reroll-a#6": {
+    "verdict": "REJECTED",
+    "notes": "long-shadow: an hourglass in the rays (Horology own idea), not a lantern",
+    "at": "2026-12-02T22:27:18.668Z"
+  },
+  "reroll-a#7": {
+    "verdict": "REJECTED",
+    "notes": "long-shadow: a bell in the rays, not a lantern; the rays fill the square edge to edge",
+    "at": "2026-12-02T22:27:18.709Z"
+  },
+  "reroll-a#8": {
+    "verdict": "REJECTED",
+    "notes": "spare banner: the crown is small or hidden in folds, tattered cloth, or the pole tangles at half size (#10 is clearest)",
+    "at": "2026-12-02T22:27:18.752Z"
+  },
+  "reroll-a#9": {
+    "verdict": "REJECTED",
+    "notes": "spare banner: the crown is small or hidden in folds, tattered cloth, or the pole tangles at half size (#10 is clearest)",
+    "at": "2026-12-02T22:27:18.795Z"
+  },
+  "reroll-a#10": {
+    "verdict": "ACCEPTED",
+    "notes": "banner: a swallow-tailed royal blue war banner with a gold crown and fringe on a pole with a gold spear tip; a war banner, not a national flag (bzc.237)",
+    "at": "2026-12-02T22:27:18.838Z"
+  },
+  "reroll-a#11": {
+    "verdict": "REJECTED",
+    "notes": "spare banner: the crown is small or hidden in folds, tattered cloth, or the pole tangles at half size (#10 is clearest)",
+    "at": "2026-12-02T22:27:18.881Z"
+  },
+  "reroll-a#12": {
+    "verdict": "REJECTED",
+    "notes": "spare banner: the crown is small or hidden in folds, tattered cloth, or the pole tangles at half size (#10 is clearest)",
+    "at": "2026-12-02T22:27:18.923Z"
+  },
+  "reroll-a#13": {
+    "verdict": "REJECTED",
+    "notes": "spare banner: the crown is small or hidden in folds, tattered cloth, or the pole tangles at half size (#10 is clearest)",
+    "at": "2026-12-02T22:27:18.966Z"
+  },
+  "reroll-a#14": {
+    "verdict": "REJECTED",
+    "notes": "spare banner: the crown is small or hidden in folds, tattered cloth, or the pole tangles at half size (#10 is clearest)",
+    "at": "2026-12-02T22:27:19.008Z"
+  },
+  "reroll-a#15": {
+    "verdict": "REJECTED",
+    "notes": "spare banner: the crown is small or hidden in folds, tattered cloth, or the pole tangles at half size (#10 is clearest)",
+    "at": "2026-12-02T22:27:19.050Z"
+  },
+  "vows-a#0": {
+    "verdict": "REJECTED",
+    "notes": "spare vow-of-the-pyre: the black bowl sinks into a dark panel at half size, only the flame left",
+    "at": "2026-12-02T22:27:33.565Z"
+  },
+  "vows-a#1": {
+    "verdict": "ACCEPTED",
+    "notes": "vow-of-the-opening: a red-and-white rooster crowing, beak open; reads at half size (bzc.237)",
+    "at": "2026-12-02T22:27:33.609Z"
+  },
+  "vows-a#2": {
+    "verdict": "REJECTED",
+    "notes": "spare vow-of-the-patient: a green shell (reads as a turtle on Bloom) or a patchwork shell noisy at half size",
+    "at": "2026-12-02T22:27:33.652Z"
+  },
+  "vows-a#3": {
+    "verdict": "REJECTED",
+    "notes": "spare vow-of-silence: the cloth is a decorative band or bow, or it hides the bell into a red blob at half size",
+    "at": "2026-12-02T22:27:33.695Z"
+  },
+  "vows-a#4": {
+    "verdict": "ACCEPTED",
+    "notes": "vow-of-the-pyre: an iron brazier on three legs full of tall flames, a grey rim light so the bowl keeps its shape on a dark panel; apart from Bonfire logs (bzc.237)",
+    "at": "2026-12-02T22:27:33.738Z"
+  },
+  "vows-a#5": {
+    "verdict": "REJECTED",
+    "notes": "spare vow-of-the-opening: beak closed, busy speckles at half size, or a dark red bird that sinks on dark",
+    "at": "2026-12-02T22:27:33.781Z"
+  },
+  "vows-a#6": {
+    "verdict": "ACCEPTED",
+    "notes": "vow-of-the-patient: a small tortoise with a brown patterned shell walking; reads at half size (bzc.237)",
+    "at": "2026-12-02T22:27:33.826Z"
+  },
+  "vows-a#7": {
+    "verdict": "ACCEPTED",
+    "notes": "vow-of-silence: a brass bell with its mouth wrapped and tied up in red cloth (muffled); reads at half size (bzc.237)",
+    "at": "2026-12-02T22:27:34.130Z"
+  },
+  "vows-a#8": {
+    "verdict": "REJECTED",
+    "notes": "spare vow-of-the-pyre: the black bowl sinks into a dark panel at half size, only the flame left",
+    "at": "2026-12-02T22:27:34.184Z"
+  },
+  "vows-a#9": {
+    "verdict": "REJECTED",
+    "notes": "spare vow-of-the-opening: beak closed, busy speckles at half size, or a dark red bird that sinks on dark",
+    "at": "2026-12-02T22:27:34.230Z"
+  },
+  "vows-a#10": {
+    "verdict": "REJECTED",
+    "notes": "spare vow-of-the-patient: a green shell (reads as a turtle on Bloom) or a patchwork shell noisy at half size",
+    "at": "2026-12-02T22:27:34.274Z"
+  },
+  "vows-a#11": {
+    "verdict": "REJECTED",
+    "notes": "spare vow-of-silence: the cloth is a decorative band or bow, or it hides the bell into a red blob at half size",
+    "at": "2026-12-02T22:27:34.318Z"
+  },
+  "vows-a#12": {
+    "verdict": "REJECTED",
+    "notes": "spare vow-of-the-pyre: the black bowl sinks into a dark panel at half size, only the flame left",
+    "at": "2026-12-02T22:27:34.362Z"
+  },
+  "vows-a#13": {
+    "verdict": "REJECTED",
+    "notes": "spare vow-of-the-opening: beak closed, busy speckles at half size, or a dark red bird that sinks on dark",
+    "at": "2026-12-02T22:27:34.406Z"
+  },
+  "vows-a#14": {
+    "verdict": "REJECTED",
+    "notes": "spare vow-of-the-patient: a green shell (reads as a turtle on Bloom) or a patchwork shell noisy at half size",
+    "at": "2026-12-02T22:27:34.452Z"
+  },
+  "vows-a#15": {
+    "verdict": "REJECTED",
+    "notes": "spare vow-of-silence: the cloth is a decorative band or bow, or it hides the bell into a red blob at half size",
+    "at": "2026-12-02T22:27:34.496Z"
+  },
+  "feats-c#0": {
+    "verdict": "REJECTED",
+    "notes": "double-or-nothing: a still coin, no spin (reads as gold, a resource)",
+    "at": "2026-12-02T22:28:12.170Z"
+  },
+  "feats-c#1": {
+    "verdict": "REJECTED",
+    "notes": "spare double-or-nothing: sparkles and orbit crowd the edges at half size",
+    "at": "2026-12-02T22:28:12.215Z"
+  },
+  "feats-c#2": {
+    "verdict": "REJECTED",
+    "notes": "double-or-nothing: a still coin, no spin (reads as gold, a resource)",
+    "at": "2026-12-02T22:28:12.260Z"
+  },
+  "feats-c#3": {
+    "verdict": "ACCEPTED",
+    "notes": "double-or-nothing: a gold coin spinning on its edge with a white whirl and a sparkle; reads as a toss at half size (bzc.237)",
+    "at": "2026-12-02T22:28:12.306Z"
+  },
+  "feats-c#4": {
+    "verdict": "REJECTED",
+    "notes": "spare seed-bombs: an onion-like pod, a netted ball, or sprouts too small to read",
+    "at": "2026-12-02T22:28:12.349Z"
+  },
+  "feats-c#5": {
+    "verdict": "REJECTED",
+    "notes": "spare seed-bombs: an onion-like pod, a netted ball, or sprouts too small to read",
+    "at": "2026-12-02T22:28:12.396Z"
+  },
+  "feats-c#6": {
+    "verdict": "ACCEPTED",
+    "notes": "seed-bombs: a round brown seed-pod bomb with green sprouts and a lit sparking fuse; reads at half size (bzc.237)",
+    "at": "2026-12-02T22:28:12.439Z"
+  },
+  "feats-c#7": {
+    "verdict": "REJECTED",
+    "notes": "spare seed-bombs: an onion-like pod, a netted ball, or sprouts too small to read",
+    "at": "2026-12-02T22:28:12.484Z"
+  },
+  "feats-c#8": {
+    "verdict": "ACCEPTED",
+    "notes": "field-surgeon: an open brown doctor bag with a white bandage roll and a green bottle, no cross emblem; reads at half size (bzc.237)",
+    "at": "2026-12-02T22:28:12.529Z"
+  },
+  "feats-c#9": {
+    "verdict": "REJECTED",
+    "notes": "spare field-surgeon: dark bag sinks on dark, or a chest shape (reads as treasure)",
+    "at": "2026-12-02T22:28:12.573Z"
+  },
+  "feats-c#10": {
+    "verdict": "REJECTED",
+    "notes": "spare field-surgeon: dark bag sinks on dark, or a chest shape (reads as treasure)",
+    "at": "2026-12-02T22:28:12.618Z"
+  },
+  "feats-c#11": {
+    "verdict": "REJECTED",
+    "notes": "spare field-surgeon: dark bag sinks on dark, or a chest shape (reads as treasure)",
+    "at": "2026-12-02T22:28:12.663Z"
+  },
+  "feats-c#12": {
+    "verdict": "ACCEPTED",
+    "notes": "green-thumb: a clay pot with a leafy plant watered by a green watering can; reads at half size (bzc.237)",
+    "at": "2026-12-02T22:28:12.707Z"
+  },
+  "feats-c#13": {
+    "verdict": "REJECTED",
+    "notes": "spare green-thumb: a sprout too small or the can floats apart from the pot",
+    "at": "2026-12-02T22:28:12.752Z"
+  },
+  "feats-c#14": {
+    "verdict": "REJECTED",
+    "notes": "spare green-thumb: a sprout too small or the can floats apart from the pot",
+    "at": "2026-12-02T22:28:12.800Z"
+  },
+  "feats-c#15": {
+    "verdict": "REJECTED",
+    "notes": "spare green-thumb: a sprout too small or the can floats apart from the pot",
+    "at": "2026-12-02T22:28:12.844Z"
+  },
+  "vows-b#0": {
+    "verdict": "REJECTED",
+    "notes": "spare vow-of-the-borrowed-book: an unrolled scroll (reads as a map or letter) or a yellow scroll that merges with the tag",
+    "at": "2026-12-02T22:28:47.762Z"
+  },
+  "vows-b#1": {
+    "verdict": "ACCEPTED",
+    "notes": "vow-of-the-borrowed-book: a rolled cream scroll tied with a red ribbon and a brown luggage tag (a borrowed scroll); reads at half size (bzc.237)",
+    "at": "2026-12-02T22:28:47.804Z"
+  },
+  "vows-b#2": {
+    "verdict": "REJECTED",
+    "notes": "spare vow-of-the-borrowed-book: an unrolled scroll (reads as a map or letter) or a yellow scroll that merges with the tag",
+    "at": "2026-12-02T22:28:47.847Z"
+  },
+  "vows-b#3": {
+    "verdict": "REJECTED",
+    "notes": "spare vow-of-the-borrowed-book: an unrolled scroll (reads as a map or letter) or a yellow scroll that merges with the tag",
+    "at": "2026-12-02T22:28:47.891Z"
+  },
+  "vows-b#4": {
+    "verdict": "ACCEPTED",
+    "notes": "vow-of-the-unlettered: a tipped-over blue ink pot spilling, a white quill lying snapped beside it; the blue reads on dark at half size (bzc.237)",
+    "at": "2026-12-02T22:28:47.934Z"
+  },
+  "vows-b#5": {
+    "verdict": "REJECTED",
+    "notes": "spare vow-of-the-unlettered: a dark brown or grey pot that sinks on dark, or loose feathers without the pot reading",
+    "at": "2026-12-02T22:28:47.976Z"
+  },
+  "vows-b#6": {
+    "verdict": "REJECTED",
+    "notes": "spare vow-of-the-unlettered: a dark brown or grey pot that sinks on dark, or loose feathers without the pot reading",
+    "at": "2026-12-02T22:28:48.019Z"
+  },
+  "vows-b#7": {
+    "verdict": "REJECTED",
+    "notes": "spare vow-of-the-unlettered: a dark brown or grey pot that sinks on dark, or loose feathers without the pot reading",
+    "at": "2026-12-02T22:28:48.064Z"
+  },
+  "vows-b#8": {
+    "verdict": "ACCEPTED",
+    "notes": "vow-of-empty-pockets: an empty brown pouch gaping open with a little grey moth flying out; reads at half size (bzc.237)",
+    "at": "2026-12-02T22:28:48.108Z"
+  },
+  "vows-b#9": {
+    "verdict": "REJECTED",
+    "notes": "spare vow-of-empty-pockets: dark pouch sinks on dark, patched or pale bag reads as a sack",
+    "at": "2026-12-02T22:28:48.153Z"
+  },
+  "vows-b#10": {
+    "verdict": "REJECTED",
+    "notes": "spare vow-of-empty-pockets: dark pouch sinks on dark, patched or pale bag reads as a sack",
+    "at": "2026-12-02T22:28:48.197Z"
+  },
+  "vows-b#11": {
+    "verdict": "REJECTED",
+    "notes": "spare vow-of-empty-pockets: dark pouch sinks on dark, patched or pale bag reads as a sack",
+    "at": "2026-12-02T22:28:48.241Z"
+  },
+  "vows-b#12": {
+    "verdict": "REJECTED",
+    "notes": "spare vow-of-the-barefoot-pilgrim: the staff is thin and lost at half size or the feet are small",
+    "at": "2026-12-02T22:28:48.286Z"
+  },
+  "vows-b#13": {
+    "verdict": "ACCEPTED",
+    "notes": "vow-of-the-barefoot-pilgrim: two bare feet walking beside a pilgrim staff with a scallop shell; reads at half size (bzc.237)",
+    "at": "2026-12-02T22:28:48.331Z"
+  },
+  "vows-b#14": {
+    "verdict": "REJECTED",
+    "notes": "spare vow-of-the-barefoot-pilgrim: the staff is thin and lost at half size or the feet are small",
+    "at": "2026-12-02T22:28:48.374Z"
+  },
+  "vows-b#15": {
+    "verdict": "REJECTED",
+    "notes": "spare vow-of-the-barefoot-pilgrim: the staff is thin and lost at half size or the feet are small",
+    "at": "2026-12-02T22:28:48.417Z"
+  },
+  "feats-d#0": {
+    "verdict": "REJECTED",
+    "notes": "spare briar-patch: a plain green bush without briars (too close to Burr and Ambush)",
+    "at": "2026-12-02T22:29:35.748Z"
+  },
+  "feats-d#1": {
+    "verdict": "ACCEPTED",
+    "notes": "briar-patch: a round bush wound with thorny brown briars, purple berries and a bright green venom drop; reads at half size (bzc.237)",
+    "at": "2026-12-02T22:29:35.794Z"
+  },
+  "feats-d#2": {
+    "verdict": "REJECTED",
+    "notes": "spare briar-patch: a plain green bush without briars (too close to Burr and Ambush)",
+    "at": "2026-12-02T22:29:35.839Z"
+  },
+  "feats-d#3": {
+    "verdict": "REJECTED",
+    "notes": "spare briar-patch: a plain green bush without briars (too close to Burr and Ambush)",
+    "at": "2026-12-02T22:29:35.884Z"
+  },
+  "feats-d#4": {
+    "verdict": "REJECTED",
+    "notes": "spare burr: smooth ball with few spines (reads as a fruit) or a dark ball that sinks on dark",
+    "at": "2026-12-02T22:29:35.930Z"
+  },
+  "feats-d#5": {
+    "verdict": "ACCEPTED",
+    "notes": "burr: a round olive burr ball covered in spines; apart from the Briar Patch bush by colour and shape (bzc.237)",
+    "at": "2026-12-02T22:29:35.974Z"
+  },
+  "feats-d#6": {
+    "verdict": "REJECTED",
+    "notes": "spare burr: smooth ball with few spines (reads as a fruit) or a dark ball that sinks on dark",
+    "at": "2026-12-02T22:29:36.018Z"
+  },
+  "feats-d#7": {
+    "verdict": "REJECTED",
+    "notes": "spare burr: smooth ball with few spines (reads as a fruit) or a dark ball that sinks on dark",
+    "at": "2026-12-02T22:29:36.063Z"
+  },
+  "feats-d#8": {
+    "verdict": "ACCEPTED",
+    "notes": "harvest: a woven basket with a handle full of red apples and yellow pears; reads at half size (bzc.237)",
+    "at": "2026-12-02T22:29:36.109Z"
+  },
+  "feats-d#9": {
+    "verdict": "REJECTED",
+    "notes": "spare harvest: no handle (a tub), or two big fruits only",
+    "at": "2026-12-02T22:29:36.153Z"
+  },
+  "feats-d#10": {
+    "verdict": "REJECTED",
+    "notes": "spare harvest: no handle (a tub), or two big fruits only",
+    "at": "2026-12-02T22:29:36.197Z"
+  },
+  "feats-d#11": {
+    "verdict": "REJECTED",
+    "notes": "spare harvest: no handle (a tub), or two big fruits only",
+    "at": "2026-12-02T22:29:36.241Z"
+  },
+  "feats-d#12": {
+    "verdict": "ACCEPTED",
+    "notes": "windfall: a leafy apple branch with red apples dropping off it; reads at half size (bzc.237)",
+    "at": "2026-12-02T22:29:36.285Z"
+  },
+  "feats-d#13": {
+    "verdict": "REJECTED",
+    "notes": "spare windfall: apples hanging like cherries, a leafy crown that reads as a tree, or no fall",
+    "at": "2026-12-02T22:29:36.330Z"
+  },
+  "feats-d#14": {
+    "verdict": "REJECTED",
+    "notes": "spare windfall: apples hanging like cherries, a leafy crown that reads as a tree, or no fall",
+    "at": "2026-12-02T22:29:36.373Z"
+  },
+  "feats-d#15": {
+    "verdict": "REJECTED",
+    "notes": "spare windfall: apples hanging like cherries, a leafy crown that reads as a tree, or no fall",
+    "at": "2026-12-02T22:29:36.419Z"
+  },
+  "vows-c#0": {
+    "verdict": "ACCEPTED",
+    "notes": "vow-of-bare-hands: two bare fists raised with white tape round the knuckles, no rings; reads at half size (bzc.237)",
+    "at": "2026-12-02T22:30:04.348Z"
+  },
+  "vows-c#1": {
+    "verdict": "REJECTED",
+    "notes": "spare vow-of-bare-hands: one fist hides the other, a dark or green fist that sinks on dark, or near copies of #0",
+    "at": "2026-12-02T22:30:04.394Z"
+  },
+  "vows-c#2": {
+    "verdict": "REJECTED",
+    "notes": "spare vow-of-bare-hands: one fist hides the other, a dark or green fist that sinks on dark, or near copies of #0",
+    "at": "2026-12-02T22:30:04.438Z"
+  },
+  "vows-c#3": {
+    "verdict": "REJECTED",
+    "notes": "spare vow-of-bare-hands: one fist hides the other, a dark or green fist that sinks on dark, or near copies of #0",
+    "at": "2026-12-02T22:30:04.481Z"
+  },
+  "vows-c#4": {
+    "verdict": "REJECTED",
+    "notes": "spare vow-of-flesh-and-blood: a whole cog (no break), or a patched heart that reads as healing",
+    "at": "2026-12-02T22:30:04.526Z"
+  },
+  "vows-c#5": {
+    "verdict": "REJECTED",
+    "notes": "spare vow-of-flesh-and-blood: a split or cracked heart (reads as heartbreak), dark crimson that sinks on dark, or a cog without a clear break",
+    "at": "2026-12-02T22:30:04.570Z"
+  },
+  "vows-c#6": {
+    "verdict": "REJECTED",
+    "notes": "spare vow-of-flesh-and-blood: a whole cog (no break), or a patched heart that reads as healing",
+    "at": "2026-12-02T22:30:04.613Z"
+  },
+  "vows-c#7": {
+    "verdict": "ACCEPTED",
+    "notes": "vow-of-flesh-and-blood: a big red heart in front of a broken grey iron cog (flesh, not machine); reads at half size (bzc.237)",
+    "at": "2026-12-02T22:30:04.656Z"
+  },
+  "vows-c#8": {
+    "verdict": "REJECTED",
+    "notes": "spare vow-of-bare-hands: one fist hides the other, a dark or green fist that sinks on dark, or near copies of #0",
+    "at": "2026-12-02T22:30:04.699Z"
+  },
+  "vows-c#9": {
+    "verdict": "REJECTED",
+    "notes": "spare vow-of-bare-hands: one fist hides the other, a dark or green fist that sinks on dark, or near copies of #0",
+    "at": "2026-12-02T22:30:04.741Z"
+  },
+  "vows-c#10": {
+    "verdict": "REJECTED",
+    "notes": "spare vow-of-bare-hands: one fist hides the other, a dark or green fist that sinks on dark, or near copies of #0",
+    "at": "2026-12-02T22:30:04.785Z"
+  },
+  "vows-c#11": {
+    "verdict": "REJECTED",
+    "notes": "spare vow-of-bare-hands: one fist hides the other, a dark or green fist that sinks on dark, or near copies of #0",
+    "at": "2026-12-02T22:30:04.828Z"
+  },
+  "vows-c#12": {
+    "verdict": "REJECTED",
+    "notes": "spare vow-of-flesh-and-blood: a split or cracked heart (reads as heartbreak), dark crimson that sinks on dark, or a cog without a clear break",
+    "at": "2026-12-02T22:30:04.872Z"
+  },
+  "vows-c#13": {
+    "verdict": "REJECTED",
+    "notes": "spare vow-of-flesh-and-blood: a split or cracked heart (reads as heartbreak), dark crimson that sinks on dark, or a cog without a clear break",
+    "at": "2026-12-02T22:30:04.916Z"
+  },
+  "vows-c#14": {
+    "verdict": "REJECTED",
+    "notes": "spare vow-of-flesh-and-blood: a split or cracked heart (reads as heartbreak), dark crimson that sinks on dark, or a cog without a clear break",
+    "at": "2026-12-02T22:30:04.960Z"
+  },
+  "vows-c#15": {
+    "verdict": "REJECTED",
+    "notes": "spare vow-of-flesh-and-blood: a split or cracked heart (reads as heartbreak), dark crimson that sinks on dark, or a cog without a clear break",
+    "at": "2026-12-02T22:30:05.004Z"
+  },
+  "feats-e#0": {
+    "verdict": "REJECTED",
+    "notes": "shield-wall (Return in Kind): an arrow stuck in a round blue shield reads as Marksmanship target or Bulwark, not a hit sent back (re-rolled)",
+    "at": "2026-12-02T22:30:53.591Z"
+  },
+  "feats-e#1": {
+    "verdict": "REJECTED",
+    "notes": "shield-wall (Return in Kind): an arrow stuck in a round blue shield reads as Marksmanship target or Bulwark, not a hit sent back (re-rolled)",
+    "at": "2026-12-02T22:30:53.633Z"
+  },
+  "feats-e#2": {
+    "verdict": "REJECTED",
+    "notes": "shield-wall (Return in Kind): an arrow stuck in a round blue shield reads as Marksmanship target or Bulwark, not a hit sent back (re-rolled)",
+    "at": "2026-12-02T22:30:53.676Z"
+  },
+  "feats-e#3": {
+    "verdict": "REJECTED",
+    "notes": "shield-wall (Return in Kind): an arrow stuck in a round blue shield reads as Marksmanship target or Bulwark, not a hit sent back (re-rolled)",
+    "at": "2026-12-02T22:30:53.718Z"
+  },
+  "feats-e#4": {
+    "verdict": "ACCEPTED",
+    "notes": "mirror-ward: an oval gold-framed hand mirror with a pale blue shine; reads at half size (bzc.237)",
+    "at": "2026-12-02T22:30:53.760Z"
+  },
+  "feats-e#5": {
+    "verdict": "REJECTED",
+    "notes": "spare mirror-ward: a silver frame that sinks into the glass, or a thin handle; #4 is clearest",
+    "at": "2026-12-02T22:30:53.802Z"
+  },
+  "feats-e#6": {
+    "verdict": "REJECTED",
+    "notes": "spare mirror-ward: a silver frame that sinks into the glass, or a thin handle; #4 is clearest",
+    "at": "2026-12-02T22:30:53.844Z"
+  },
+  "feats-e#7": {
+    "verdict": "REJECTED",
+    "notes": "spare mirror-ward: a silver frame that sinks into the glass, or a thin handle; #4 is clearest",
+    "at": "2026-12-02T22:30:53.887Z"
+  },
+  "feats-e#8": {
+    "verdict": "REJECTED",
+    "notes": "spare peace-dividend: the sprig is small or hidden under the wing at half size",
+    "at": "2026-12-02T22:30:53.931Z"
+  },
+  "feats-e#9": {
+    "verdict": "REJECTED",
+    "notes": "spare peace-dividend: the sprig is small or hidden under the wing at half size",
+    "at": "2026-12-02T22:30:53.973Z"
+  },
+  "feats-e#10": {
+    "verdict": "REJECTED",
+    "notes": "spare peace-dividend: the sprig is small or hidden under the wing at half size",
+    "at": "2026-12-02T22:30:54.015Z"
+  },
+  "feats-e#11": {
+    "verdict": "ACCEPTED",
+    "notes": "peace-dividend: a white dove flying with a green olive sprig in its beak; reads on light and dark at half size (bzc.237)",
+    "at": "2026-12-02T22:30:54.056Z"
+  },
+  "feats-e#12": {
+    "verdict": "REJECTED",
+    "notes": "spare quickstep: no motion (plain shoes), splashes under the shoes, or swirls that read as water",
+    "at": "2026-12-02T22:30:54.102Z"
+  },
+  "feats-e#13": {
+    "verdict": "ACCEPTED",
+    "notes": "quickstep: a pair of red dancing shoes with curved motion lines; reads at half size (bzc.237)",
+    "at": "2026-12-02T22:30:54.146Z"
+  },
+  "feats-e#14": {
+    "verdict": "REJECTED",
+    "notes": "spare quickstep: no motion (plain shoes), splashes under the shoes, or swirls that read as water",
+    "at": "2026-12-02T22:30:54.188Z"
+  },
+  "feats-e#15": {
+    "verdict": "REJECTED",
+    "notes": "spare quickstep: no motion (plain shoes), splashes under the shoes, or swirls that read as water",
+    "at": "2026-12-02T22:30:54.231Z"
+  },
+  "reroll-b#0": {
+    "verdict": "REJECTED",
+    "notes": "spare shield-wall: the sword is a small stub behind the rim and the shield alone reads at half size (a plain shield, no strike back)",
+    "at": "2026-12-02T22:33:37.849Z"
+  },
+  "reroll-b#1": {
+    "verdict": "REJECTED",
+    "notes": "spare shield-wall: the sword is a small stub behind the rim and the shield alone reads at half size (a plain shield, no strike back)",
+    "at": "2026-12-02T22:33:37.898Z"
+  },
+  "reroll-b#2": {
+    "verdict": "REJECTED",
+    "notes": "spare shield-wall: the sword is a small stub behind the rim and the shield alone reads at half size (a plain shield, no strike back)",
+    "at": "2026-12-02T22:33:37.946Z"
+  },
+  "reroll-b#3": {
+    "verdict": "ACCEPTED",
+    "notes": "shield-wall: Return in Kind: a round blue shield with a gold-hilted sword striking out across it, white motion lines; the blow from behind the shield reads at half size, apart from Bulwark and Riposte (bzc.237)",
+    "at": "2026-12-02T22:33:37.993Z"
+  },
+  "reroll-b#4": {
+    "verdict": "REJECTED",
+    "notes": "spare shield-wall: the sword is a small stub behind the rim and the shield alone reads at half size (a plain shield, no strike back)",
+    "at": "2026-12-02T22:33:38.039Z"
+  },
+  "reroll-b#5": {
+    "verdict": "REJECTED",
+    "notes": "spare shield-wall: the sword is a small stub behind the rim and the shield alone reads at half size (a plain shield, no strike back)",
+    "at": "2026-12-02T22:33:38.086Z"
+  },
+  "reroll-b#6": {
+    "verdict": "REJECTED",
+    "notes": "spare shield-wall: a sword crossed on a quartered shield reads as a heraldic badge, not a strike",
+    "at": "2026-12-02T22:33:38.131Z"
+  },
+  "reroll-b#7": {
+    "verdict": "REJECTED",
+    "notes": "spare shield-wall: the sword is a small stub behind the rim and the shield alone reads at half size (a plain shield, no strike back)",
+    "at": "2026-12-02T22:33:38.177Z"
+  },
+  "reroll-b#8": {
+    "verdict": "REJECTED",
+    "notes": "spare shield-wall: the sword is a small stub behind the rim and the shield alone reads at half size (a plain shield, no strike back)",
+    "at": "2026-12-02T22:33:38.222Z"
+  },
+  "reroll-b#9": {
+    "verdict": "REJECTED",
+    "notes": "shield-wall: black and white shield, not the asked blue; reads as a yin-yang at half size",
+    "at": "2026-12-02T22:33:38.268Z"
+  },
+  "reroll-b#10": {
+    "verdict": "REJECTED",
+    "notes": "spare shield-wall: the sword is a small stub behind the rim and the shield alone reads at half size (a plain shield, no strike back)",
+    "at": "2026-12-02T22:33:38.312Z"
+  },
+  "reroll-b#11": {
+    "verdict": "REJECTED",
+    "notes": "spare shield-wall: the sword is a small stub behind the rim and the shield alone reads at half size (a plain shield, no strike back)",
+    "at": "2026-12-02T22:33:38.358Z"
+  },
+  "reroll-b#12": {
+    "verdict": "REJECTED",
+    "notes": "spare shield-wall: the sword is a small stub behind the rim and the shield alone reads at half size (a plain shield, no strike back)",
+    "at": "2026-12-02T22:33:38.403Z"
+  },
+  "reroll-b#13": {
+    "verdict": "REJECTED",
+    "notes": "spare shield-wall: the sword is a small stub behind the rim and the shield alone reads at half size (a plain shield, no strike back)",
+    "at": "2026-12-02T22:33:38.447Z"
+  },
+  "reroll-b#14": {
+    "verdict": "REJECTED",
+    "notes": "spare shield-wall: the sword is a small stub behind the rim and the shield alone reads at half size (a plain shield, no strike back)",
+    "at": "2026-12-02T22:33:38.494Z"
+  },
+  "reroll-b#15": {
+    "verdict": "REJECTED",
+    "notes": "spare shield-wall: the sword is a small stub behind the rim and the shield alone reads at half size (a plain shield, no strike back)",
+    "at": "2026-12-02T22:33:38.540Z"
+  }
+}

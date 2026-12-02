@@ -4,6 +4,7 @@
 // boxes appear); empty doll slots as outlines with no caption; the sheet's
 // instruction lines moved into the hover cards of what they describe.
 import { describe, expect, it } from "vitest";
+import { iconFor, type IconKind } from "../../src/assets/icons.ts";
 import type { HeroState } from "../../src/core/game/index.ts";
 import type { ArmySlots } from "../../src/core/game/types.ts";
 import {
@@ -123,6 +124,26 @@ describe("hero sheet feat tiles", () => {
       expect(t.hasAttribute("data-tip")).toBe(true);
       // No rules paragraph on the sheet itself.
       expect(t.textContent).not.toContain(feat.text);
+    }
+  });
+
+  it("draws a 64 px redraw 1:1 in a 64 px box (bead bzc.237)", () => {
+    const tiles = [
+      ...node(
+        skillTiles(hero({ skills: [{ id: "marksmanship", rank: 1 }] })),
+      ).all("hs-tile-icon"),
+      ...node(featTiles(hero({ feats: [feat.id, vow.id] }))).all(
+        "hs-tile-icon",
+      ),
+    ];
+    expect(tiles).toHaveLength(3);
+    for (const icon of tiles) {
+      const kind = icon.dataset["kind"] as IconKind;
+      const id = icon.dataset["id"] ?? "";
+      const big = iconFor(kind, id).asset.w === 64;
+      expect(icon.classList.contains("hs-tile-icon-big")).toBe(big);
+      const image = icon.children[0] as FakeElement & { width: number };
+      expect(image.width).toBe(big ? 64 : 32);
     }
   });
 

@@ -72,7 +72,7 @@ The Pulp Wars TL;DR, condensed:
 | Peak (mountain crowd, current default; replaces the mountain pieces on the map) | foothills from 56 x 44, peaks from 80 x 64, summits from 120 x 88, massifs (two or three joined summits, laid first) from 160 x 112, generated at that size | Bottom-centred on its foot; rises at most 40 px above the range's northern cells ([classes/mountains.md](classes/mountains.md)) |
 | Tree (forest canopy) | about 14-43 x 25-44, generated at that size | Bottom-centred on its trunk; a crown rises at most 40 px above the wood's northern cells ([classes/trees.md](classes/trees.md)) |
 | Resource icon (UI) | 32 x 32, generated at that size | HUD |
-| Content icon (UI): artifact, spell, skill | 64 x 64, generated at that size (bead bzc.233; the 32 px symbols stay until each id is redrawn) | 1:1 in 64 px boxes, exactly half in 32 px boxes ([classes/icons.md](classes/icons.md#icons-at-64-px-bead-border_marches-bzc233)); 1:1 on the map's artifact cushion |
+| Content icon (UI): artifact, spell, skill, feat, vow | 64 x 64, generated at that size (beads bzc.233, bzc.237; the 32 px symbols stay until each id is redrawn) | 1:1 in 64 px boxes, exactly half in 32 px boxes ([classes/icons.md](classes/icons.md#icons-at-64-px-bead-border_marches-bzc233)); 1:1 on the map's artifact cushion |
 
 PixelLab Pixen sizes are multiples of 4; descriptions are capped at 2000
 characters including all fragments.

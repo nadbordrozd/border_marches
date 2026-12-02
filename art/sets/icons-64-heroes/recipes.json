@@ -1,0 +1,651 @@
+{
+  "set": "icons-64-heroes",
+  "bead": "border_marches-bzc.237",
+  "class": "icons",
+  "exploration": false,
+  "_doc": "Skills, feats and vows redrawn at 64 x 64 with the icons-64 recipe (bead bzc.237, docs/art/classes/icons.md 'Icons at 64 px'): 16 candidates a call, up to 4 subjects a call, the accepted 64 px pickup chest as style image. Recipes are never edited after generation: add a new id (new seed) instead. '@name' values come from shared.",
+  "shared": {
+    "styleChest": {
+      "file": "art/masters/big-pickups/treasures-a-0.png",
+      "usage": "copy only the thick black outline, the pixel size, the chunky shapes, the flat shading with one shadow tone and one highlight and the slightly-from-above front viewing angle; not the subject, not the colours and not the layout"
+    },
+    "styleOpts": {
+      "color_palette": false,
+      "outline": true,
+      "detail": true,
+      "shading": true
+    }
+  },
+  "defaults": {
+    "endpoint": "generate-image-v2",
+    "fragments": [
+      "style",
+      "light-south-west",
+      "class-icon-64"
+    ],
+    "noBackground": true,
+    "styleImage": "@styleChest",
+    "styleOptions": "@styleOpts"
+  },
+  "recipes": [
+    {
+      "id": "schools-a",
+      "concept": "SCHOOL SKILLS (the stormcalling pattern: a school-coloured book with its element rising)",
+      "width": 64,
+      "height": 64,
+      "seed": 23701,
+      "covers": [
+        "greencraft",
+        "covenant",
+        "horology",
+        "quietus"
+      ],
+      "subject": "Subject: a hero's school of magic: a chunky open spellbook lying on its back, thick leather covers with gold corners and cream pages, the book about three quarters of the image wide in the lower half, its element rising out of the pages above it; each image a different one of these 4 books, each about equally often: (1) green #4caf50 covers, a curling leafy green vine with one pink flower rising out; (2) blue #3f7fd9 covers, two big linked gold chain links glowing pale blue rising out; (3) brass #d4a017 covers, a round brass clock face with black hands and two little cogs rising out; (4) plum #8a63b8 covers, a curl of pale lilac mist with a white crescent moon rising out."
+    },
+    {
+      "id": "army-a",
+      "concept": "ARMY SKILLS 1",
+      "width": 64,
+      "height": 64,
+      "seed": 23702,
+      "covers": [
+        "onslaught",
+        "bulwark",
+        "riposte",
+        "long-shadow"
+      ],
+      "subject": "Subject: a little scene or tool that stands for one hero skill, each image a different one of these 4 things, each about equally often: (1) attack: a chunky steel battle axe with a red #d9472b grip chopped deep into a round wooden shield, wood splinters flying; (2) defence: a tall riveted steel tower shield #8c96a6 standing upright with two arrows stuck in it; (3) riposte: two crossed steel fencing rapiers with gold cup guards, a white spark where the blades meet; (4) reach: a brass lantern with a bright warm yellow #ffd23f glow and two wide rings of light spreading round it."
+    },
+    {
+      "id": "army-b",
+      "concept": "ARMY SKILLS 2",
+      "width": 64,
+      "height": 64,
+      "seed": 23703,
+      "covers": [
+        "vanguard",
+        "banner",
+        "lucky-streak",
+        "drill-sergeant"
+      ],
+      "subject": "Subject: a little scene or tool that stands for one hero skill, each image a different one of these 4 things, each about equally often: (1) tactics: a chunky red #d9472b wooden chess knight piece with a small white pawn beside it; (2) morale: a red #d9472b war banner waving on a wooden pole with a gold spear tip, a gold star on the cloth; (3) luck: two white dice with black pips tumbling, a bright green four-leaf clover beside them; (4) drill: a big shiny brass #d4a017 whistle on a coiled red cord, three short white blast lines coming out of it."
+    },
+    {
+      "id": "army-c",
+      "concept": "ARMY AND JOURNEY SKILLS",
+      "width": 64,
+      "height": 64,
+      "seed": 23704,
+      "covers": [
+        "ambush",
+        "trailcraft",
+        "lookout",
+        "deep-wells"
+      ],
+      "subject": "Subject: a little scene or tool that stands for one hero skill, each image a different one of these 4 things, each about equally often: (1) ambush: a round leafy green bush with two bright yellow eyes and a spear tip peeking out of it; (2) pathfinding: a steel machete with a wooden handle slicing through a clump of big green jungle leaves; (3) scouting: a small wooden watchtower on four stilts with a red pennant on its pointed roof, no ground; (4) mana: a round grey stone well with a little wooden roof and a bucket, brimming with glowing bright blue #3f8fe0 water."
+    },
+    {
+      "id": "journey-a",
+      "concept": "JOURNEY SKILLS",
+      "width": 64,
+      "height": 64,
+      "seed": 23705,
+      "covers": [
+        "quick-study",
+        "stewardship",
+        "silver-tongue",
+        "packrat"
+      ],
+      "subject": "Subject: a little scene or tool that stands for one hero skill, each image a different one of these 4 things, each about equally often: (1) learning: a small round brown owl wearing tiny round spectacles perched on one closed red book; (2) estates: a fat brown sack bulging with gold coins, a ring of big brass keys hanging on it; (3) diplomacy: a shiny silver #c8d4e0 theatre mask with a sly smile, tied with a purple ribbon; (4) scrolls: a plump light grey-brown rat with a pink tail carrying a bundle of rolled cream scrolls on its back."
+    },
+    {
+      "id": "feats-a",
+      "concept": "JOURNEY SKILLS AND FEATS 1",
+      "width": 64,
+      "height": 64,
+      "seed": 23706,
+      "covers": [
+        "wayfinder",
+        "seafaring",
+        "spillover",
+        "bonfire"
+      ],
+      "subject": "Subject: a little scene or tool that stands for one hero skill, each image a different one of these 4 things, each about equally often: (1) a rolled-out parchment treasure map with a red X, a dotted path and a little blue magic sparkle on it; (2) a chunky wooden ship's steering wheel with eight handles and a brass hub, a blue wave splashing at its foot; (3) a tipped wooden cup overflowing with glowing purple #8a63b8 liquid splashing over its rim; (4) a big bonfire of crossed logs in a tepee with tall orange and yellow flames and sparks."
+    },
+    {
+      "id": "feats-b",
+      "concept": "FEATS 2",
+      "width": 64,
+      "height": 64,
+      "seed": 23707,
+      "covers": [
+        "long-echo",
+        "gleaner",
+        "cold-hands",
+        "mob-rule"
+      ],
+      "subject": "Subject: a little scene or tool that stands for one hero skill, each image a different one of these 4 things, each about equally often: (1) a curled brass hunting horn with three wide curved white sound rings coming out of its bell; (2) a curved steel sickle with a wooden handle leaning on a tied bundle of golden wheat; (3) a pale icy blue #bfe6ff leather glove clenched in a fist, white frost and little icicles on it; (4) a wooden pitchfork crossed with a burning torch with an orange flame."
+    },
+    {
+      "id": "feats-c",
+      "concept": "FEATS 3",
+      "width": 64,
+      "height": 64,
+      "seed": 23708,
+      "covers": [
+        "double-or-nothing",
+        "seed-bombs",
+        "field-surgeon",
+        "green-thumb"
+      ],
+      "subject": "Subject: a little scene or tool that stands for one hero skill, each image a different one of these 4 things, each about equally often: (1) a big shiny gold coin spinning on its edge with white motion arcs round it; (2) a round brown seed-pod bomb with green sprouts poking out and a lit sparking fuse on top; (3) an open brown leather doctor's bag with a roll of white bandage and a small green bottle in it; (4) a clay flowerpot with a leafy green plant, a little green watering can pouring water on it."
+    },
+    {
+      "id": "feats-d",
+      "concept": "FEATS 4",
+      "width": 64,
+      "height": 64,
+      "seed": 23709,
+      "covers": [
+        "briar-patch",
+        "burr",
+        "harvest",
+        "windfall"
+      ],
+      "subject": "Subject: a little scene or tool that stands for one hero skill, each image a different one of these 4 things, each about equally often: (1) a round thorny green bramble bush with purple berries and one bright green drop of venom; (2) a round spiky green-brown burr ball covered in hooked spines; (3) a woven wicker basket full of red apples and yellow pears; (4) a leafy green apple branch with three red apples falling off it."
+    },
+    {
+      "id": "feats-e",
+      "concept": "FEATS 5 (shield-wall is Return in Kind)",
+      "width": 64,
+      "height": 64,
+      "seed": 23710,
+      "covers": [
+        "shield-wall",
+        "mirror-ward",
+        "peace-dividend",
+        "quickstep"
+      ],
+      "subject": "Subject: a little scene or tool that stands for one hero skill, each image a different one of these 4 things, each about equally often: (1) a round steel buckler with a blue #3f7fd9 rim, an arrow bouncing off it back the way it came with white motion lines; (2) an oval silver hand mirror with a gold frame and a bright pale blue shine on its glass; (3) a white dove flying with a green olive sprig in its beak; (4) a pair of red #d9472b dancing shoes with white motion lines."
+    },
+    {
+      "id": "feats-f",
+      "concept": "FEATS 6",
+      "width": 64,
+      "height": 64,
+      "seed": 23711,
+      "covers": [
+        "pile-on",
+        "co-signer",
+        "compound-interest",
+        "gag-rule"
+      ],
+      "subject": "Subject: a little scene or tool that stands for one hero skill, each image a different one of these 4 things, each about equally often: (1) a big chunky wooden mallet with iron bands smashing down, yellow impact stars; (2) a parchment contract with two red wax seals side by side and a blue ribbon; (3) three stacks of gold coins of rising height like steps, a little green sprout growing from the tallest; (4) a heavy iron padlock #8c96a6 locked shut on a short loop of chain."
+    },
+    {
+      "id": "feats-g",
+      "concept": "FEATS 7",
+      "width": 64,
+      "height": 64,
+      "seed": 23712,
+      "covers": [
+        "bloodletting",
+        "thicker-than-water",
+        "soaked-powder",
+        "chain-lightning"
+      ],
+      "subject": "Subject: a little scene or tool that stands for one hero skill, each image a different one of these 4 things, each about equally often: (1) a small silver lancet knife beside a little brass bowl catching a big red drop of blood; (2) a big red #d9472b drop of blood beside a smaller blue #3f8fe0 drop of water; (3) a wooden gunpowder keg with iron hoops dripping blue water drops, its wet fuse fizzled out with grey smoke; (4) a bright yellow #ffd23f lightning bolt zigzagging between three round blue water drops."
+    },
+    {
+      "id": "feats-h",
+      "concept": "FEATS 8 AND VOWS 1",
+      "width": 64,
+      "height": 64,
+      "seed": 23713,
+      "covers": [
+        "firewalkers",
+        "blaze-of-glory",
+        "vow-of-the-grave",
+        "vow-of-the-still-air"
+      ],
+      "subject": "Subject: a little scene or tool that stands for one hero skill, each image a different one of these 4 things, each about equally often: (1) a small red-orange fire salamander lizard walking through little flames, unharmed; (2) a steel sword pointing up, its blade wreathed in orange and yellow flames; (3) a grey stone tombstone with a lit purple #8a63b8 candle in front of it; (4) a corked glass jar holding one tiny calm white cloud inside."
+    },
+    {
+      "id": "vows-a",
+      "concept": "VOWS 2",
+      "width": 64,
+      "height": 64,
+      "seed": 23714,
+      "covers": [
+        "vow-of-the-pyre",
+        "vow-of-the-opening",
+        "vow-of-the-patient",
+        "vow-of-silence"
+      ],
+      "subject": "Subject: a little scene or tool that stands for one hero skill, each image a different one of these 4 things, each about equally often: (1) a black iron brazier bowl on three legs full of tall red and orange flames; (2) a proud red-and-white rooster crowing with its beak open; (3) a small green tortoise with a brown patterned shell walking slowly; (4) a brass bell with its clapper tied up and muffled by a wrapped red cloth."
+    },
+    {
+      "id": "vows-b",
+      "concept": "VOWS 3",
+      "width": 64,
+      "height": 64,
+      "seed": 23715,
+      "covers": [
+        "vow-of-the-borrowed-book",
+        "vow-of-the-unlettered",
+        "vow-of-empty-pockets",
+        "vow-of-the-barefoot-pilgrim"
+      ],
+      "subject": "Subject: a little scene or tool that stands for one hero skill, each image a different one of these 4 things, each about equally often: (1) a rolled cream parchment scroll tied with a red ribbon, a brown paper luggage tag on a string hanging from it; (2) a white quill pen snapped in two beside a tipped-over ink pot; (3) an empty brown leather pouch turned inside out, a little grey moth flying out of it; (4) two bare feet walking beside a wooden pilgrim's staff with a scallop shell tied on it."
+    },
+    {
+      "id": "vows-c",
+      "concept": "VOWS 4",
+      "width": 64,
+      "height": 64,
+      "seed": 23716,
+      "covers": [
+        "vow-of-bare-hands",
+        "vow-of-flesh-and-blood"
+      ],
+      "subject": "Subject: a little scene or tool that stands for one hero vow, each image a different one of these 2 things, each about equally often: (1) two bare clenched fists raised like a boxer, white tape round the knuckles; (2) a big red heart beside a broken grey iron cog."
+    },
+    {
+      "id": "reroll-a",
+      "concept": "RE-ROLL long-shadow (army-a lanterns had no light rings) and banner (army-b red flags with one gold star read as a national flag)",
+      "width": 64,
+      "height": 64,
+      "seed": 23717,
+      "covers": [
+        "long-shadow",
+        "banner"
+      ],
+      "subject": "Subject: a little scene or tool that stands for one hero skill, each image a different one of these 2 things, each about equally often: (1) reach: a chunky brass lantern glowing bright yellow #ffd23f, big golden rays of light shooting far out of it on every side like a sun, the rays filling the square; (2) morale: a long swallow-tailed war banner of royal blue #3f7fd9 cloth with a gold crown on it and a gold fringe, waving from a wooden pole with a gold spear tip, the pole diagonal from the bottom left."
+    },
+    {
+      "id": "reroll-b",
+      "concept": "RE-ROLL shield-wall, Return in Kind (feats-e: an arrow stuck in a round shield read as the Marksmanship target or Bulwark)",
+      "width": 64,
+      "height": 64,
+      "seed": 23718,
+      "covers": [
+        "shield-wall"
+      ],
+      "subject": "Subject: a little scene that stands for one hero feat, striking back from behind a shield: a round blue #3f7fd9 shield with a steel rim and a steel boss, standing upright and facing the viewer, and a short steel sword with a gold #d4a017 hilt thrusting out from behind its right edge toward the top right, white motion lines along the blade. The shield is big, about two thirds of the image, the sword clearly visible. No arrows. Every image shows this same shield and sword."
+    }
+  ],
+  "outputs": [
+    {
+      "path": "public/assets/icons/skills-64/ambush.png",
+      "from": "army-c#0",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/skills-64/banner.png",
+      "from": "reroll-a#10",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/skills-64/bulwark.png",
+      "from": "army-a#7",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/skills-64/covenant.png",
+      "from": "schools-a#4",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/skills-64/deep-wells.png",
+      "from": "army-c#12",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/skills-64/drill-sergeant.png",
+      "from": "army-b#13",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/skills-64/greencraft.png",
+      "from": "schools-a#0",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/skills-64/horology.png",
+      "from": "schools-a#10",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/skills-64/long-shadow.png",
+      "from": "reroll-a#4",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/skills-64/lookout.png",
+      "from": "army-c#10",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/skills-64/lucky-streak.png",
+      "from": "army-b#8",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/skills-64/onslaught.png",
+      "from": "army-a#0",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/skills-64/packrat.png",
+      "from": "journey-a#13",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/skills-64/quick-study.png",
+      "from": "journey-a#2",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/skills-64/quietus.png",
+      "from": "schools-a#14",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/skills-64/riposte.png",
+      "from": "army-a#9",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/skills-64/seafaring.png",
+      "from": "feats-a#4",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/skills-64/silver-tongue.png",
+      "from": "journey-a#11",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/skills-64/stewardship.png",
+      "from": "journey-a#6",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/skills-64/trailcraft.png",
+      "from": "army-c#4",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/skills-64/vanguard.png",
+      "from": "army-b#0",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/skills-64/wayfinder.png",
+      "from": "feats-a#0",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/feats-64/blaze-of-glory.png",
+      "from": "feats-h#7",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/feats-64/bloodletting.png",
+      "from": "feats-g#3",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/feats-64/bonfire.png",
+      "from": "feats-a#12",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/feats-64/briar-patch.png",
+      "from": "feats-d#1",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/feats-64/burr.png",
+      "from": "feats-d#5",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/feats-64/chain-lightning.png",
+      "from": "feats-g#12",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/feats-64/co-signer.png",
+      "from": "feats-f#4",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/feats-64/cold-hands.png",
+      "from": "feats-b#9",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/feats-64/compound-interest.png",
+      "from": "feats-f#8",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/feats-64/double-or-nothing.png",
+      "from": "feats-c#3",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/feats-64/field-surgeon.png",
+      "from": "feats-c#8",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/feats-64/firewalkers.png",
+      "from": "feats-h#1",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/feats-64/gag-rule.png",
+      "from": "feats-f#14",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/feats-64/gleaner.png",
+      "from": "feats-b#5",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/feats-64/green-thumb.png",
+      "from": "feats-c#12",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/feats-64/harvest.png",
+      "from": "feats-d#8",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/feats-64/long-echo.png",
+      "from": "feats-b#0",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/feats-64/mirror-ward.png",
+      "from": "feats-e#4",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/feats-64/mob-rule.png",
+      "from": "feats-b#12",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/feats-64/peace-dividend.png",
+      "from": "feats-e#11",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/feats-64/pile-on.png",
+      "from": "feats-f#3",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/feats-64/quickstep.png",
+      "from": "feats-e#13",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/feats-64/seed-bombs.png",
+      "from": "feats-c#6",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/feats-64/shield-wall.png",
+      "from": "reroll-b#3",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/feats-64/soaked-powder.png",
+      "from": "feats-g#10",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/feats-64/spillover.png",
+      "from": "feats-a#9",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/feats-64/thicker-than-water.png",
+      "from": "feats-g#4",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/feats-64/windfall.png",
+      "from": "feats-d#12",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/vows-64/vow-of-bare-hands.png",
+      "from": "vows-c#0",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/vows-64/vow-of-empty-pockets.png",
+      "from": "vows-b#8",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/vows-64/vow-of-flesh-and-blood.png",
+      "from": "vows-c#7",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/vows-64/vow-of-silence.png",
+      "from": "vows-a#7",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/vows-64/vow-of-the-barefoot-pilgrim.png",
+      "from": "vows-b#13",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/vows-64/vow-of-the-borrowed-book.png",
+      "from": "vows-b#1",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/vows-64/vow-of-the-grave.png",
+      "from": "feats-h#9",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/vows-64/vow-of-the-opening.png",
+      "from": "vows-a#1",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/vows-64/vow-of-the-patient.png",
+      "from": "vows-a#6",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/vows-64/vow-of-the-pyre.png",
+      "from": "vows-a#4",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/vows-64/vow-of-the-still-air.png",
+      "from": "feats-h#13",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/vows-64/vow-of-the-unlettered.png",
+      "from": "vows-b#4",
+      "width": 64,
+      "height": 64
+    }
+  ]
+}

@@ -608,6 +608,9 @@ const ICON_SEED = `
     ...bigSkills.map((id, i) => ({ id, rank: 1 + (i % 3) })),
     ...h.skills.filter((x) => !bigSkills.includes(x.id)),
   ].slice(0, 6);
+  // Feats and vows with 64 px icons (bead bzc.237): one row of six.
+  const bigFeats = [...(big.feat ?? []).slice(0, 4), ...(big.vow ?? []).slice(0, 2)];
+  if (bigFeats.length > 0) h.feats = bigFeats;
   const loose = [];
   for (const id of bigArts) {
     const a = arts.ARTIFACT_LIST.find((x) => x.id === id);

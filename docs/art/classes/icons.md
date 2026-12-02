@@ -23,8 +23,9 @@ Content ids are the catalogue names in kebab case without apostrophes
 (`Ringmaster's Whip` -> `ringmasters-whip`, `The Sky Falls` ->
 `the-sky-falls`); `contentId(name)` in `src/assets/icons.ts` makes them.
 
-Since bead `border_marches-bzc.233` artifacts, spells and skills are being
-redrawn at **64 x 64** in the map-pickup style, set `art/sets/icons-64`,
+Since bead `border_marches-bzc.233` artifacts, spells and skills (and,
+since bead `bzc.237`, feats and vows) are being redrawn at **64 x 64** in
+the map-pickup style, sets `art/sets/icons-64` and `icons-64-heroes`,
 files under `public/assets/icons/<kind>-64/`: see
 [Icons at 64 px](#icons-at-64-px-bead-border_marches-bzc233). The rest of
 this file describes the 32 px symbols, which stay for every id not yet
@@ -478,6 +479,123 @@ summoned Seedlings; Wildfire's blaze and Hothead's Burning; Thornskin,
 Thornmail Vest and the Thorned condition); the 32 px conditions, feats,
 vows, stats and school emblems are not part of the user's request and stay
 as they are (a possible later family).
+
+### Skills, feats and vows (bead `border_marches-bzc.237`)
+
+The orchestrator's bead widened the batch plan above to the feats and vows,
+which sit beside the skills on the hero sheet: a 64 px skill next to a
+32 px feat would look out of place there. So every skill (25, with the
+three samples), feat (28) and vow (12) has a 64 px icon now, in its own set
+`art/sets/icons-64-heroes` (beside `icons-64`, so the parallel artifact and
+spell beads touch other files), files under
+`public/assets/icons/{skills,feats,vows}-64/`, listed in `ICONS_64`.
+
+- Recipe: the stable recipe above, unchanged (`style`, `light-south-west`,
+  `class-icon-64`, the chest style image, 16 candidates, up to 4 things a
+  call). The four school skills use the Stormcalling pattern in one call:
+  "a chunky open spellbook ... its element rising out of the pages" with
+  the school's colour for the covers.
+- Each skill, feat and vow is a little scene or tool that says what it does
+  (Bulwark: a tower shield with two arrows stuck in it; Spillover: a tipped
+  tankard pouring purple; Vow of Silence: a bell with its mouth tied up in
+  red cloth). Ids that share an idea use different objects: Bonfire is a
+  log tepee, Vow of the Pyre an iron brazier, Blaze of Glory a flaming
+  sword, Wildfire a grass fire; Briar Patch a briar-wound bush, Burr an
+  olive spiny ball, Ambush a bush with eyes; Lookout a watchtower, not the
+  Sight stat's spyglass; Vow of the Still Air a straight jar, not the Blue
+  Tonic's round bottle.
+- Rejected, re-rolled once (`reroll-a`): Long Shadow lanterns without the
+  asked light rings (a lantern alone does not say "reach"), and Banner red
+  flags with one gold star (a national flag, not a war banner; now royal
+  blue with a gold crown). Rejected too: a lightning bolt drawn as a letter
+  Z, sickles crossed over wheat (an emblem look), black braziers, dark
+  pouches and pots that sink on a dark panel, round jars like the potion.
+- Hero sheet (`src/ui/hero-screen.ts`, `hero.css`): the skill tiles and the
+  feat and vow tiles draw a 64 px icon 1:1 in a 64 px framed box (the tile
+  a little tighter, so the sheet still fits 1280 x 800 without scrolling);
+  feats drop to the 32 px box (exact half) once there are more than six (a
+  second row would not fit), and every tile does under a 1180 px wide
+  window (six 64 px tiles no longer fit the column). Level-up cards and the
+  inspect cards already had 64 px boxes; tooltip heads, the gallery's
+  small tiles and the battle action bar keep their 32 px boxes (exact
+  half).
+- The tour's `--icons` seed also gives the rich hero four feats and two
+  vows with 64 px icons.
+
+| Id | Kind | Take | Icon |
+| --- | --- | --- | --- |
+| `greencraft` | skill | `schools-a#0` | a green spellbook open on its back with a curling vine and a pink flower rising out |
+| `covenant` | skill | `schools-a#4` | a blue spellbook with two big linked gold chain links rising out, no stray sparkles |
+| `horology` | skill | `schools-a#10` | a brass spellbook with a brass clock face and two cogs rising out |
+| `quietus` | skill | `schools-a#14` | a plum spellbook with a lilac mist curl and a white crescent moon rising out |
+| `onslaught` | skill | `army-a#0` | a red-gripped battle axe chopped into a round wooden shield with splinters flying |
+| `bulwark` | skill | `army-a#7` | a tall riveted steel tower shield with two arrows stuck in it |
+| `riposte` | skill | `army-a#9` | two crossed rapiers with gold cup guards and a white spark where they meet |
+| `long-shadow` | skill | `reroll-a#4` | a brass lantern glowing yellow with golden rays reaching far out on every side (an aura that reaches further) |
+| `vanguard` | skill | `army-b#0` | a red wooden chess knight with a small white pawn beside it |
+| `banner` | skill | `reroll-a#10` | a swallow-tailed royal blue war banner with a gold crown and fringe on a pole with a gold spear tip |
+| `lucky-streak` | skill | `army-b#8` | two white dice tumbling with a green four-leaf clover |
+| `drill-sergeant` | skill | `army-b#13` | a shiny brass whistle on a coiled red cord with short blast lines |
+| `ambush` | skill | `army-c#0` | a round leafy bush with two yellow eyes and a spear tip peeking out |
+| `trailcraft` | skill | `army-c#4` | a steel machete slicing through big jungle leaves |
+| `lookout` | skill | `army-c#10` | a chunky wooden watchtower on stilts with a red pennant, no ground |
+| `deep-wells` | skill | `army-c#12` | a grey stone well brimming with glowing blue water |
+| `quick-study` | skill | `journey-a#2` | a brown owl in round spectacles perched on a red book |
+| `stewardship` | skill | `journey-a#6` | a fat sack of gold coins with a ring of brass keys |
+| `silver-tongue` | skill | `journey-a#11` | a shiny silver theatre mask with a sly smile and a purple ribbon |
+| `packrat` | skill | `journey-a#13` | a plump grey-brown rat carrying a bundle of cream scrolls |
+| `wayfinder` | skill | `feats-a#0` | a rolled-out treasure map with a red X, a dotted path and blue magic sparkles |
+| `seafaring` | skill | `feats-a#4` | a chunky wooden ship wheel with a brass hub and a curling blue wave |
+| `spillover` | feat | `feats-a#9` | a wooden tankard tipped over, glowing purple pouring out over its rim |
+| `bonfire` | feat | `feats-a#12` | a tepee of crossed logs with tall orange and yellow flames |
+| `long-echo` | feat | `feats-b#0` | a curled brass hunting horn with wide white sound rings |
+| `gleaner` | feat | `feats-b#5` | a tied sheaf of golden wheat with a steel sickle behind it |
+| `cold-hands` | feat | `feats-b#9` | an icy pale blue fist with frost and icicles |
+| `mob-rule` | feat | `feats-b#12` | a pitchfork crossed with a burning torch |
+| `double-or-nothing` | feat | `feats-c#3` | a gold coin spinning on its edge with a white whirl and a sparkle |
+| `seed-bombs` | feat | `feats-c#6` | a round brown seed-pod bomb with green sprouts and a lit sparking fuse |
+| `field-surgeon` | feat | `feats-c#8` | an open brown doctor bag with a white bandage roll and a green bottle, no cross emblem |
+| `green-thumb` | feat | `feats-c#12` | a clay pot with a leafy plant watered by a green watering can |
+| `briar-patch` | feat | `feats-d#1` | a round bush wound with thorny brown briars, purple berries and a bright green venom drop |
+| `burr` | feat | `feats-d#5` | a round olive burr ball covered in spines |
+| `harvest` | feat | `feats-d#8` | a woven basket with a handle full of red apples and yellow pears |
+| `windfall` | feat | `feats-d#12` | a leafy apple branch with red apples dropping off it |
+| `shield-wall` | feat (Return in Kind) | `reroll-b#3` | Return in Kind: a round blue shield with a gold-hilted sword striking out across it, white motion lines |
+| `mirror-ward` | feat | `feats-e#4` | an oval gold-framed hand mirror with a pale blue shine |
+| `peace-dividend` | feat | `feats-e#11` | a white dove flying with a green olive sprig in its beak |
+| `quickstep` | feat | `feats-e#13` | a pair of red dancing shoes with curved motion lines |
+| `pile-on` | feat | `feats-f#3` | a big iron-banded wooden mallet smashing down in a yellow impact burst |
+| `co-signer` | feat | `feats-f#4` | a parchment contract with two red wax seals and blue ribbons |
+| `compound-interest` | feat | `feats-f#8` | stacks of gold coins rising like steps with a green sprout on the tallest |
+| `gag-rule` | feat | `feats-f#14` | a heavy grey iron padlock locked on a chain |
+| `bloodletting` | feat | `feats-g#3` | a small lancet knife beside a gold bowl catching a big red drop of blood |
+| `thicker-than-water` | feat | `feats-g#4` | a big red drop of blood beside a smaller blue drop of water, apart from each other |
+| `soaked-powder` | feat | `feats-g#10` | a hooped powder keg spraying water drops, its wet fuse fizzled out in grey smoke |
+| `chain-lightning` | feat | `feats-g#12` | a yellow lightning bolt zigzagging between three blue water drops |
+| `firewalkers` | feat | `feats-h#1` | a red-orange fire salamander walking unharmed through little flames |
+| `blaze-of-glory` | feat | `feats-h#7` | a steel sword with its blade wreathed in orange and yellow flames |
+| `vow-of-the-grave` | vow | `feats-h#9` | a grey tombstone with a lit purple candle in front |
+| `vow-of-the-still-air` | vow | `feats-h#13` | a straight corked glass jar holding a small calm white cloud |
+| `vow-of-the-pyre` | vow | `vows-a#4` | an iron brazier on three legs full of tall flames, a grey rim light so the bowl keeps its shape on a dark panel |
+| `vow-of-the-opening` | vow | `vows-a#1` | a red-and-white rooster crowing, beak open |
+| `vow-of-the-patient` | vow | `vows-a#6` | a small tortoise with a brown patterned shell walking |
+| `vow-of-silence` | vow | `vows-a#7` | a brass bell with its mouth wrapped and tied up in red cloth (muffled) |
+| `vow-of-the-borrowed-book` | vow | `vows-b#1` | a rolled cream scroll tied with a red ribbon and a brown luggage tag (a borrowed scroll) |
+| `vow-of-the-unlettered` | vow | `vows-b#4` | a tipped-over blue ink pot spilling, a white quill lying snapped beside it |
+| `vow-of-empty-pockets` | vow | `vows-b#8` | an empty brown pouch gaping open with a little grey moth flying out |
+| `vow-of-the-barefoot-pilgrim` | vow | `vows-b#13` | two bare feet walking beside a pilgrim staff with a scallop shell |
+| `vow-of-bare-hands` | vow | `vows-c#0` | two bare fists raised with white tape round the knuckles, no rings |
+| `vow-of-flesh-and-blood` | vow | `vows-c#7` | a big red heart in front of a broken grey iron cog (flesh, not machine) |
+
+18 calls (16 batch recipes and 2 re-rolls: `reroll-a` Long Shadow and Banner,
+`reroll-b` Return in Kind, whose first shields with an arrow stuck in them
+read as the Marksmanship target), 288 takes, all on the subscription
+(US$0 recorded); 62 accepted, every other take rejected with its reason in
+`verdicts.json`. Review sheets (not in git):
+`.orchestration/icons-skills/accepted-64.png` (rebuilt with
+`node art/review/icon-sheet.mjs <out.png> skills-64 feats-64 vows-64`) and
+`half-size.png` (every icon at half size on the dark, wood and light
+panels); screenshots `.orchestration/icons-skills/dpr1/` and `dpr2/`.
 
 ## Acceptance
 

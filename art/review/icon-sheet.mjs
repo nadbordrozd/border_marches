@@ -25,7 +25,7 @@ const catalogue = JSON.parse(fs.readFileSync("src/assets/icon-catalogue.json", "
 const FRAMES = Object.fromEntries(
   [...fs.readFileSync("src/assets/icons.ts", "utf8").matchAll(/frame\("([a-z]+)", "(#[0-9a-f]{6})", "(#[0-9a-f]{6})", "(#[0-9a-f]{6})"\)/g)].map((m) => [m[1], { colour: m[2], shadow: m[3], light: m[4] }]),
 );
-const KIND = { spells: "spell", artifacts: "artifact", conditions: "condition", "conditions-16": "condition", ground: "ground", skills: "skill", feats: "feat", vows: "vow", stats: "stat", schools: "school", "spells-64": "spell", "artifacts-64": "artifact", "skills-64": "skill" };
+const KIND = { spells: "spell", artifacts: "artifact", conditions: "condition", "conditions-16": "condition", ground: "ground", skills: "skill", feats: "feat", vows: "vow", stats: "stat", schools: "school", "spells-64": "spell", "artifacts-64": "artifact", "skills-64": "skill", "feats-64": "feat", "vows-64": "vow" };
 
 const LIGHT = parseColour("#f2f2f2");
 const DARK = parseColour("#1e2126");

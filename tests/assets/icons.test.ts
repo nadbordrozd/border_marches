@@ -1,4 +1,4 @@
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import {
@@ -29,13 +29,11 @@ const ROOT = join(import.meta.dirname, "..", "..");
 /** Every `outputs[]` path of the icon sets, relative to public/. */
 function iconOutputs(): Map<string, number> {
   const out = new Map<string, number>();
-  for (const set of [
-    "icons-spells",
-    "icons-artifacts",
-    "icons-conditions",
-    "icons-heroes",
-    "icons-64",
-  ]) {
+  // Every icon set: the 32 px families and the 64 px redraws (icons-64*).
+  const sets = readdirSync(join(ROOT, "art/sets")).filter((set) =>
+    set.startsWith("icons-"),
+  );
+  for (const set of sets) {
     const doc = JSON.parse(
       readFileSync(join(ROOT, "art/sets", set, "recipes.json"), "utf8"),
     ) as { outputs: { path: string; width: number }[] };
@@ -94,7 +92,9 @@ describe("content icons", () => {
   });
 
   it("prefers the 64 px redraws and keeps their 32 px symbols (bead bzc.233)", () => {
-    expect(LARGE_ICON_ASSETS).toHaveLength(9);
+    expect(LARGE_ICON_ASSETS).toHaveLength(
+      Object.values(ICONS_64).flat().length,
+    );
     for (const asset of LARGE_ICON_ASSETS) {
       const kind = asset.kind as keyof typeof ICONS_64;
       expect(ICONS_64[kind]).toContain(asset.id);

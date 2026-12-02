@@ -585,6 +585,55 @@
   margin-bottom: 3px;
 }
 
+/* A 64 px redraw (bead bzc.237) is drawn 1:1 in a 64 px box, the tile a
+   little tighter so the sheet still fits 1280x800; where six such tiles
+   would not fit a row, at exactly half in a 32 px box. */
+.hs-tile:has(> .hs-tile-icon-big) {
+  padding: 3px 4px 2px;
+}
+
+.hs-tile-icon-big {
+  margin-bottom: 0;
+}
+
+.hs-tile:has(> .hs-tile-icon-big) .hs-tile-name {
+  line-height: 13px;
+}
+
+.hs-tile:has(> .hs-tile-icon-big) .hs-tile-sub {
+  line-height: 12px;
+}
+
+.hs-left:has(.hs-tile-icon-big) > h3 {
+  margin-bottom: 4px;
+}
+
+.hs-left:has(.hs-tile-icon-big) > h3:not(:first-child) {
+  margin-top: 5px;
+}
+
+.hs-left:has(.hs-tile-icon-big) > .hs-book-row {
+  margin-top: 6px;
+}
+
+@media (max-width: 1179px) {
+  .hs-tile-icon-big {
+    --icon-px: 1px !important;
+  }
+
+  .hs-tile-icon-big > img {
+    width: 32px;
+    height: 32px;
+  }
+}
+
+/* As .gm-icon-fine: a lower-density screen smooths the half size. */
+@media (max-width: 1179px) and (max-resolution: 1.99dppx) {
+  .hs-tile-icon-big > img {
+    image-rendering: auto;
+  }
+}
+
 /* A long name wraps to a second line rather than losing its end. */
 .hs-tile-name {
   display: -webkit-box;

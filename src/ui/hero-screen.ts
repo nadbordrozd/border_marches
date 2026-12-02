@@ -347,10 +347,24 @@ const FAMILY_WORDS: Readonly<Record<string, string>> = {
   journey: "journey skill",
 };
 
-/** The 32 px content icon of a tile or card, or null when it has none. */
-function tileIcon(kind: IconKind, id: string): HTMLElement | null {
-  const icon = ownIcon(kind, id);
-  icon?.classList.add("hs-tile-icon");
+/**
+ * The content icon of a tile, or null when it has none: a 64 px redraw
+ * (bead bzc.237) 1:1 in a 64 px box while its row is the only one (`roomy`),
+ * else at exactly half in a 32 px box; the CSS halves it too on a sheet too
+ * narrow for six 64 px tiles.
+ */
+function tileIcon(
+  kind: IconKind,
+  id: string,
+  roomy = true,
+): HTMLElement | null {
+  const ref = iconFor(kind, id);
+  if (ref.fallback) return null;
+  const big = roomy && ref.asset.w >= 64;
+  const icon = iconElement(kind, id, big ? { scale: 2 } : {});
+  icon.removeAttribute("title");
+  icon.classList.add("hs-tile-icon");
+  if (big) icon.classList.add("hs-tile-icon-big");
   return icon;
 }
 
@@ -451,7 +465,8 @@ export function featTiles(h: HeroState): HTMLElement {
     const vowed = def?.restriction !== undefined;
     const tile = el(
       "div.hs-tile.hs-feat",
-      tileIcon(vowed ? "vow" : "feat", id),
+      // The sheet fits 1280x800 with one row (six, as the skills) at 64 px.
+      tileIcon(vowed ? "vow" : "feat", id, h.feats.length <= MAX_SKILLS),
       el("span.hs-tile-name", def?.name ?? id),
       el("span.hs-tile-sub", vowed ? "Vow" : "Feat"),
     );
