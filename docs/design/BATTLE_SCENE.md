@@ -217,6 +217,27 @@ details of that ground beside the field. Calls recorded by the decisions:
   decals; melted chocolate, cream icing, biscuit crumbs and pink icing as
   patches. Thin chocolate cracks read as spiders and were dropped.
 
+#### Sand, badlands and wasteland (bead bzc.226)
+
+Done: rows `sand`, `badlands` and `wasteland`, sets `battle-sand`,
+`battle-badlands` and `battle-wasteland` (contract and takes in
+[classes/battle-scenes.md](../art/classes/battle-scenes.md#sand-badlands-and-wasteland-bead-bzc226)).
+
+| Terrain   | Horizon (3)                                                                    | Sky                                                    | Obstacles                                                                                                     | Decals and patches                                                                           |
+| --------- | ------------------------------------------------------------------------------ | ------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
+| Sand      | golden dunes                                                                   | hot pale blue, one thin cloud                          | two date palms, saguaro, prickly pear, column cacti, bleached rocks, sandstone blocks, spires and boulders    | wind ripples, bleached bones and a skull, pebbles, dry grass; trampled sand                  |
+| Badlands  | red buttes and mesas, every top seen a little from above like the map's buttes | bleached blue, warm dust haze, the desert's thin cloud | two dead junipers, snag, termite mound, dead bush, banded block, red rocks, hoodoo, red boulder               | cracks and polygon cracks on the cracked clay, red pebbles, dust, a twig; dust patches       |
+| Wasteland | burnt ash hills with dead trunks, far basalt crags like the map's              | overcast smoky grey, drifting smoke                    | charred tree, dead grey oak, burnt snag, charred stump, scorched boulder, ash rocks, charred logs, sooty rock | ash drifts, cinders with dull embers, cracks, charred twigs, a bone, pebbles; scorched earth |
+
+The badlands keep their cracked-clay ground, calmed as before, for the
+death-valley look; the user saw mixed views on the map's buttes (bead
+bzc.209), so the horizon's buttes were made with a style image of the
+map's `great-1` and a layer that asks for every flat top as a visible lit
+oval. The wasteland's obstacles replace the forest seams and snowy grey
+peaks it borrowed (bead bzc.204's wasteland half). The desert's far
+pyramid of the table above was left out: both pyramid takes came back
+drawn at 2-3x and enlarged.
+
 ### (b) Hero battle sprites
 
 Every class has a mounted 72 x 88 map sprite (twelve classes:
@@ -295,6 +316,8 @@ generated framing piece would.
 - `src/render/battle/renderer.ts`, `src/ui/battle/screen.ts`: draw them.
 - `src/ui/battle/hero-looks.ts`: who stands at each corner, in which colour.
 - Art: set `art/sets/battle-grass`, files `public/assets/battle/grass/`.
+- Art (bead bzc.226): sets `art/sets/battle-sand`, `battle-badlands`,
+  `battle-wasteland`, files `public/assets/battle/<terrain>/`.
 - Art (bead bzc.227): sets `art/sets/battle-volcanic`, `battle-snow` and
   `battle-frosting`, files `public/assets/battle/<terrain>/`.
 - Naval (d): `src/render/battle/naval-scene.ts` (layout functions and the

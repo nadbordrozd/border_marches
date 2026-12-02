@@ -194,21 +194,6 @@ export function unitAssetFor(creatureId: string): UnitAsset {
   return unitArt(creatureId);
 }
 
-/**
- * The badlands' battle trees: the map's dry dead trees, snags and dead
- * shrubs (bead bzc.198).
- */
-const BADLANDS_CLUMPS: readonly ImageAsset[] = [
-  "deadwood",
-  "snag",
-  "deadbrush",
-].flatMap((species) => treesOf("badlands", species));
-
-/** The badlands' battle rocks: the small banded mesas of the map's ranges. */
-const BADLANDS_MESAS: readonly ImageAsset[] = PEAK_ASSETS.filter(
-  (peak) => peak.terrain === "badlands" && peak.tier === "peak",
-);
-
 /** The volcanic field's trees (bead bzc.177): the map's dead woods. */
 const VOLCANIC_CLUMPS: readonly ImageAsset[] = [
   "ashen",
@@ -243,7 +228,6 @@ const OWN_OBSTACLES: Readonly<
     >
   >
 > = {
-  badlands: { trees: BADLANDS_CLUMPS, rocks: BADLANDS_MESAS },
   volcanic: { trees: VOLCANIC_CLUMPS, rocks: VOLCANIC_CRAGS },
   frosting: { trees: CANDY_CLUMPS, rocks: CANDY_CRAGS },
 };
@@ -296,9 +280,9 @@ export interface ObstacleArt {
 /**
  * Obstacle art by battle seed and hex (deterministic, rendering only): the
  * terrain's forest seam clumps (small single clumps) and the low single
- * mountain pieces, drawn 1:1. Two thirds trees, one third rocks. The
- * badlands stand their own lone trees and small mesas instead (bead
- * bzc.178), the volcanic field its own dead trees and small basalt crags
+ * mountain pieces, drawn 1:1. Two thirds trees, one third rocks. A
+ * terrain with a scene row (BATTLE_SCENERY) uses its own obstacles; before
+ * their rows, the volcanic field stood its own dead trees and small basalt crags
  * (bead bzc.177; the pale pieces read as snow on its dark cinder), and the
  * chocolate field candy trees and small iced peaks (bead bzc.193).
  */

@@ -132,3 +132,61 @@ the far sea and the rigging are code.
   posts' outer edges and the next bay overlaps a whole post; pick a bay
   whose two posts match and with nothing hanging past them (a lifebuoy
   past the post, rail-a#3, cannot be cropped to tile).
+
+## Sand, badlands and wasteland (bead bzc.226)
+
+Sets `battle-sand` (17 calls), `battle-badlands` (12) and
+`battle-wasteland` (13): 42 calls, US$0 of credit (subscription
+generations). Every take has a verdict with its reason; every accepted take
+passed `art/review/pixel-size.mjs`.
+
+| Terrain | Horizon | Cloud | Obstacles | Decals | Patches | Edge looks |
+| --- | --- | --- | --- | --- | --- | --- |
+| Sand | 3 dune pieces (dunes-g, -i, -k) | thin cloud (cloud-b) | 9: two palms, saguaro, prickly pear, column cacti, bleached rocks, sandstone blocks, spires, boulders | 12: two ripples, two bones, ribs, three pebbles, dry grass, a small skull, two pale stones | 4 trampled sand | saguaro, prickly pear, low pale rocks |
+| Badlands | 3 butte pieces, tops seen from above (buttes-c, -d, -f) | the desert's | 9: two dead junipers, snag, termite mound, dead bush, banded block, red rocks, hoodoo, cracked boulder | 10: three cracks, polygon cracks, a crack net, three pebble looks, dust, a twig | 4 dust (patch-b) | snag, thin dead bush, red rocks |
+| Wasteland | burnt hills with dead trunks (ridge-f, -g), far basalt crags (ridge-h) | smoke (smoke-a) | 8: charred tree, dead grey oak, burnt snag, charred stump, scorched boulder, ash rocks, charred logs, sooty rock | 12: three ash looks, two cinder scatters with dull embers, two cracks, two twig looks, a bone, pebbles, ash with embers | 4 scorched earth | two charred stumps, ash rocks |
+
+Style images: the obstacles and decals of each set copy the map's
+sandstone boulder, termite mound and dead tree (`usage`: outline, pixel
+size and angle, not the subject). The horizon pieces copy the grassland's
+accepted `horizon-a` (sand, wasteland hills), the map's badlands `great-1`
+(buttes) and the map's wasteland `great-1` (crags).
+
+**One view for the badlands' horizon.** The map's buttes are all seen a
+little from above (mountains.md, bead bzc.209), so the battle's are too:
+the layer `class-battle-backdrop-above` replaces "at eye level" with "the
+camera a little above it, looking slightly down ... every flat top a
+visible lit surface with its far and near rim drawn", and the takes use
+the map's `great-1` as style image. Both Pixen takes drew the buttes at eye
+level (tops as flat lines).
+
+**Tapered ends.** A piece whose skyline runs off its side at full height
+showed a vertical cut where the next piece overlaps it (the desert's pale
+dunes against the sky). Every horizon piece of these sets has its two ends
+cut down to a ramp rising from the foot (0.5 px a column for dunes, 0.6 for
+the wasteland, 0.8 for the buttes) by recorded `edits` steps, the new edge
+drawn in the piece's commonest skyline colour.
+
+**Dropped after the screenshot review.** The badlands' salt-crust decals
+read as white sugar cubes on the clay, and the cracked-mud patches as
+turtle shells on a ground that is already cracked: both rejected, the
+patches replaced by trampled dust (patch-b).
+
+### Lessons
+
+- Pixen with a transparent background failed for these grounds in all 11
+  horizon takes and kept only two clouds, as crops, of 4: an opaque
+  checker-noise or tiled sky, a sun, stars, floating islands, platformer
+  rails and blocks. `generate-image-v2` with an accepted horizon piece (or
+  a map massif) as style image gave a clean transparent piece in 9 of 14
+  takes; ask for "filling the lower
+  half (or two thirds) of the image" or the subject sits as a thin strip
+  at the foot.
+- A v2 piece can come back drawn at 2-3x and enlarged (both pyramid takes
+  of the desert, dunes-h and -j): run `art/review/pixel-size.mjs` on every
+  horizon take before accepting it.
+- v2 horizon takes are one candidate a call; obstacle, decal and patch
+  calls return 9, 16 and 64 candidates as for the grassland.
+- The PixelLab account allows 8 background jobs at a time across every
+  worker; a `generate` that meets HTTP 429 records nothing and can simply
+  be run again.

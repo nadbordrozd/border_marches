@@ -1,0 +1,1271 @@
+{
+  "buttes-a": {
+    "id": "buttes-a",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-0bde7eec-39fa-4960-ae1c-39b13617f7ad",
+    "submittedAt": "2026-12-01T23:35:53.375Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-battle-backdrop-above.txt",
+          "text": "Class: one piece of far horizon scenery for the backdrop of a strategy game's battlefield: a distant range seen from far away with the camera a little above it, looking slightly down like at every mountain on the strategy map, so every flat top is a visible lit surface with its far and near rim drawn, never level with the tops and never from below. A long low range whose foot is a straight flat line along the bottom edge of the image, everything above it empty transparent background. Chunky flat colours with one shadow tone, soft calm far shapes, a thin dark outline only along the outer skyline, paler and less saturated than anything standing on the battlefield."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: far away red rock buttes and mesas on the horizon of a hot dry desert valley: a long row of flat-topped buttes and one broad mesa of red-orange rock #c87a4c with shadow #8e5236 on their right faces and pale strata stripes #e2b884 across the cliffs, every flat top a lit oval #e3a878 seen from a little above with its near rim drawn, standing on broad pale talus slopes #c8936a, the foot of the range a straight line along the whole bottom edge of the image."
+        }
+      ],
+      "image_size": {
+        "width": 512,
+        "height": 128
+      },
+      "no_background": true,
+      "seed": 226401,
+      "outline": "selective outline",
+      "detail": "low detail",
+      "view": "low top-down",
+      "description": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one piece of far horizon scenery for the backdrop of a strategy game's battlefield: a distant range seen from far away with the camera a little above it, looking slightly down like at every mountain on the strategy map, so every flat top is a visible lit surface with its far and near rim drawn, never level with the tops and never from below. A long low range whose foot is a straight flat line along the bottom edge of the image, everything above it empty transparent background. Chunky flat colours with one shadow tone, soft calm far shapes, a thin dark outline only along the outer skyline, paler and less saturated than anything standing on the battlefield. Subject: far away red rock buttes and mesas on the horizon of a hot dry desert valley: a long row of flat-topped buttes and one broad mesa of red-orange rock #c87a4c with shadow #8e5236 on their right faces and pale strata stripes #e2b884 across the cliffs, every flat top a lit oval #e3a878 seen from a little above with its near rim drawn, standing on broad pale talus slopes #c8936a, the foot of the range a straight line along the whole bottom edge of the image. Must not include: castle, town, house, building, road, path, people, character, creature, animal, flag, text, letters, frame, border, sky, cloud, sun, ground plate, floating island, cliff underside, eye-level view, view from below, rounded dome top, mushroom cap, person, face, platform, platformer level, soil layer, dirt strip, earth cross-section, mushroom, tree stump, wood, tree rings, log, terraces, cake."
+    },
+    "at": "2026-12-01T23:35:53.376Z",
+    "candidates": [
+      {
+        "file": "buttes-a-0.png",
+        "sha256": "1a6e24bf42c4d7a9f1c119b59cd905b7db934d42c10c7d74b3921ebcee50248c",
+        "width": 512,
+        "height": 128
+      }
+    ]
+  },
+  "buttes-b": {
+    "id": "buttes-b",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-69b8d411-209d-4d4b-80a1-75f273716af3",
+    "submittedAt": "2026-12-01T23:36:19.119Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-battle-backdrop-above.txt",
+          "text": "Class: one piece of far horizon scenery for the backdrop of a strategy game's battlefield: a distant range seen from far away with the camera a little above it, looking slightly down like at every mountain on the strategy map, so every flat top is a visible lit surface with its far and near rim drawn, never level with the tops and never from below. A long low range whose foot is a straight flat line along the bottom edge of the image, everything above it empty transparent background. Chunky flat colours with one shadow tone, soft calm far shapes, a thin dark outline only along the outer skyline, paler and less saturated than anything standing on the battlefield."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: far away red rock buttes and mesas on the horizon of a hot dry desert valley: a long row of flat-topped buttes and one broad mesa of red-orange rock #c87a4c with shadow #8e5236 on their right faces and pale strata stripes #e2b884 across the cliffs, every flat top a lit oval #e3a878 seen from a little above with its near rim drawn, standing on broad pale talus slopes #c8936a, the foot of the range a straight line along the whole bottom edge of the image."
+        }
+      ],
+      "image_size": {
+        "width": 512,
+        "height": 128
+      },
+      "no_background": true,
+      "seed": 226402,
+      "outline": "selective outline",
+      "detail": "low detail",
+      "view": "side",
+      "description": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one piece of far horizon scenery for the backdrop of a strategy game's battlefield: a distant range seen from far away with the camera a little above it, looking slightly down like at every mountain on the strategy map, so every flat top is a visible lit surface with its far and near rim drawn, never level with the tops and never from below. A long low range whose foot is a straight flat line along the bottom edge of the image, everything above it empty transparent background. Chunky flat colours with one shadow tone, soft calm far shapes, a thin dark outline only along the outer skyline, paler and less saturated than anything standing on the battlefield. Subject: far away red rock buttes and mesas on the horizon of a hot dry desert valley: a long row of flat-topped buttes and one broad mesa of red-orange rock #c87a4c with shadow #8e5236 on their right faces and pale strata stripes #e2b884 across the cliffs, every flat top a lit oval #e3a878 seen from a little above with its near rim drawn, standing on broad pale talus slopes #c8936a, the foot of the range a straight line along the whole bottom edge of the image. Must not include: castle, town, house, building, road, path, people, character, creature, animal, flag, text, letters, frame, border, sky, cloud, sun, ground plate, floating island, cliff underside, eye-level view, view from below, rounded dome top, mushroom cap, person, face, platform, platformer level, soil layer, dirt strip, earth cross-section, mushroom, tree stump, wood, tree rings, log, terraces, cake."
+    },
+    "at": "2026-12-01T23:36:19.119Z",
+    "candidates": [
+      {
+        "file": "buttes-b-0.png",
+        "sha256": "07f18be7098db063b0f7229ab633ab7dd7217c00d5d8f2a10453533b8c82ba23",
+        "width": 512,
+        "height": 128
+      }
+    ]
+  },
+  "cloud-a": {
+    "id": "cloud-a",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-ed680959-6403-4b6b-9221-2d7ab8f8296f",
+    "submittedAt": "2026-12-01T23:36:43.394Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-battle-sky.txt",
+          "text": "Class: one chunky cloud for the sky of a strategy game's battlefield backdrop, floating alone on the empty transparent background: big simple rounded puffs, flat colours with one shadow tone along its lower side, a thin outline a little darker than its shadow, calm and simple."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: one long thin flat wisp of high cloud in a hot desert sky, warm white #fbf8f0 with pale grey-blue #d4dce2 shadows along its flat bottom, about four fifths of the image wide and thin."
+        }
+      ],
+      "image_size": {
+        "width": 160,
+        "height": 64
+      },
+      "no_background": true,
+      "seed": 226411,
+      "outline": "selective outline",
+      "detail": "low detail",
+      "view": "side",
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one chunky cloud for the sky of a strategy game's battlefield backdrop, floating alone on the empty transparent background: big simple rounded puffs, flat colours with one shadow tone along its lower side, a thin outline a little darker than its shadow, calm and simple. Subject: one long thin flat wisp of high cloud in a hot desert sky, warm white #fbf8f0 with pale grey-blue #d4dce2 shadows along its flat bottom, about four fifths of the image wide and thin. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, sky background, sun, moon, rain, lightning, face, border, ground."
+    },
+    "at": "2026-12-01T23:36:43.394Z",
+    "candidates": [
+      {
+        "file": "cloud-a-0.png",
+        "sha256": "50d89bc7b168367c5550ae165777f7f7c5ac2d34b3c9a6ab431e3359b7c67215",
+        "width": 160,
+        "height": 64
+      }
+    ]
+  },
+  "buttes-c": {
+    "id": "buttes-c",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "2bfc1a58-f321-4669-8984-3b19ab973ec3",
+    "submittedAt": "2026-12-01T23:37:15.457Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-battle-backdrop-above.txt",
+          "text": "Class: one piece of far horizon scenery for the backdrop of a strategy game's battlefield: a distant range seen from far away with the camera a little above it, looking slightly down like at every mountain on the strategy map, so every flat top is a visible lit surface with its far and near rim drawn, never level with the tops and never from below. A long low range whose foot is a straight flat line along the bottom edge of the image, everything above it empty transparent background. Chunky flat colours with one shadow tone, soft calm far shapes, a thin dark outline only along the outer skyline, paler and less saturated than anything standing on the battlefield."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: far away red rock buttes and mesas on the horizon of a hot dry desert valley: a long row of flat-topped buttes and one broad mesa of red-orange rock #c87a4c with shadow #8e5236 on their right faces and pale strata stripes #e2b884 across the cliffs, every flat top a lit oval #e3a878 seen from a little above with its near rim drawn, standing on broad pale talus slopes #c8936a, the foot of the range a straight line along the whole bottom edge of the image."
+        }
+      ],
+      "style_image": {
+        "source": "file public/assets/terrain/peaks/badlands/great-1.png sha256 dbf687415138b8cb8a5129ba8b9cda94efa6767f292c2808eadb99a9f33545db",
+        "usage": "copy this mountain's colour palette, thin dark outline, flat shading with one shadow tone, and its camera angle looking down onto the flat butte tops, each top a visible lit oval with its far and near rim; not its size"
+      },
+      "image_size": {
+        "width": 512,
+        "height": 128
+      },
+      "no_background": true,
+      "seed": 226403,
+      "style_options": {
+        "color_palette": false,
+        "outline": true,
+        "detail": true,
+        "shading": true
+      },
+      "description": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one piece of far horizon scenery for the backdrop of a strategy game's battlefield: a distant range seen from far away with the camera a little above it, looking slightly down like at every mountain on the strategy map, so every flat top is a visible lit surface with its far and near rim drawn, never level with the tops and never from below. A long low range whose foot is a straight flat line along the bottom edge of the image, everything above it empty transparent background. Chunky flat colours with one shadow tone, soft calm far shapes, a thin dark outline only along the outer skyline, paler and less saturated than anything standing on the battlefield. Subject: far away red rock buttes and mesas on the horizon of a hot dry desert valley: a long row of flat-topped buttes and one broad mesa of red-orange rock #c87a4c with shadow #8e5236 on their right faces and pale strata stripes #e2b884 across the cliffs, every flat top a lit oval #e3a878 seen from a little above with its near rim drawn, standing on broad pale talus slopes #c8936a, the foot of the range a straight line along the whole bottom edge of the image. Must not include: castle, town, house, building, road, path, people, character, creature, animal, flag, text, letters, frame, border, sky, cloud, sun, ground plate, floating island, cliff underside, eye-level view, view from below, rounded dome top, mushroom cap, person, face, platform, platformer level, soil layer, dirt strip, earth cross-section, mushroom, tree stump, wood, tree rings, log, terraces, cake."
+    },
+    "at": "2026-12-01T23:38:48.288Z",
+    "candidates": [
+      {
+        "file": "buttes-c-0.png",
+        "sha256": "f62d4bd4fdd9c7141e89f44945ff5f4e648f85125388e9e10aabbf28e1d7c46e",
+        "width": 512,
+        "height": 128
+      }
+    ]
+  },
+  "dead-a": {
+    "id": "dead-a",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "38940136-f0bc-4ce1-a627-5a32ea374ad9",
+    "submittedAt": "2026-12-01T23:38:48.370Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-battle-obstacle.txt",
+          "text": "Class: one blocking obstacle that fills one hex of a strategy game's battlefield, about as big as a chunky soldier standing beside it, seen from the front with the camera slightly above it: we see its front face and a little of its top, never a plan from straight above. Calmer and less saturated than the soldiers, a dark outline on the outer silhouette, soft inner lines, big simple flat shapes with one shadow tone, low detail. It stands alone on the empty transparent background with nothing under it: no ground patch, grass, soil disc, platform or shadow; its bottom is the lowest thing in the image."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: one single blocking thing in a hot dry desert valley, each image a different one of these: a twisted dead juniper of grey-brown sun-bleached wood #9a8a74 with #6a5c4c shadows and no leaves; a broken dead snag trunk with two bare branches; a tall termite mound of red-orange clay #c46a3c with holes; a dry thorny dead bush of grey twigs. About four fifths of the image wide, filling it from top to bottom, its foot at the bottom centre."
+        }
+      ],
+      "style_image": {
+        "source": "file public/assets/terrain/decorations/termite-mound.png sha256 c62aeef58f3002b24c2ddd6a0e0c62cc1b9bc4d34da459361c527b808ec13673",
+        "usage": "copy only the thick dark outline, the pixel size, the chunky shapes, the calm flat colours with one shadow tone and the slightly-from-above viewing angle; not the subject"
+      },
+      "image_size": {
+        "width": 64,
+        "height": 80
+      },
+      "no_background": true,
+      "seed": 226501,
+      "style_options": {
+        "color_palette": false,
+        "outline": true,
+        "detail": true,
+        "shading": true
+      },
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one blocking obstacle that fills one hex of a strategy game's battlefield, about as big as a chunky soldier standing beside it, seen from the front with the camera slightly above it: we see its front face and a little of its top, never a plan from straight above. Calmer and less saturated than the soldiers, a dark outline on the outer silhouette, soft inner lines, big simple flat shapes with one shadow tone, low detail. It stands alone on the empty transparent background with nothing under it: no ground patch, grass, soil disc, platform or shadow; its bottom is the lowest thing in the image. Subject: one single blocking thing in a hot dry desert valley, each image a different one of these: a twisted dead juniper of grey-brown sun-bleached wood #9a8a74 with #6a5c4c shadows and no leaves; a broken dead snag trunk with two bare branches; a tall termite mound of red-orange clay #c46a3c with holes; a dry thorny dead bush of grey twigs. About four fifths of the image wide, filling it from top to bottom, its foot at the bottom centre. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, pedestal, ground plate, platform, terrain slab, isometric block, ground tile, grass square, soil disc, cast shadow, background, people, character, house, building, glow, forest, several trees, leaves, green, ground, grass, fence, snow."
+    },
+    "at": "2026-12-01T23:40:05.573Z",
+    "candidates": [
+      {
+        "file": "dead-a-0.png",
+        "sha256": "7b350368d4f606626397df247f4bda0f7012f04662b7adff36343e336d879fa7",
+        "width": 64,
+        "height": 80
+      },
+      {
+        "file": "dead-a-1.png",
+        "sha256": "730a2cbc20be460885db46e0d0507a7f6ac96f45a1a4297c651cbe45aec531c7",
+        "width": 64,
+        "height": 80
+      },
+      {
+        "file": "dead-a-2.png",
+        "sha256": "36798b6e7458339c6b4ab88c65697d8e8cb6dae6fd01b0a25fe6fc76bd842879",
+        "width": 64,
+        "height": 80
+      },
+      {
+        "file": "dead-a-3.png",
+        "sha256": "e3490e369347a4a85f7ae58f54a1b23867fbdddd871b0d4ac446a6e51e5808d3",
+        "width": 64,
+        "height": 80
+      },
+      {
+        "file": "dead-a-4.png",
+        "sha256": "c0127a164109614d1b4ccf1ab8ffd75065d13d57553d9b67ac12b1763606f851",
+        "width": 64,
+        "height": 80
+      },
+      {
+        "file": "dead-a-5.png",
+        "sha256": "9487393dc248d4b1ebe16ec0abacaf0421305b612ccee574c4923bb1cbdce76c",
+        "width": 64,
+        "height": 80
+      },
+      {
+        "file": "dead-a-6.png",
+        "sha256": "c51b7dcadde64e11d5affad02fa52e2a76c0d46312cb9040fc67644be004b2b4",
+        "width": 64,
+        "height": 80
+      },
+      {
+        "file": "dead-a-7.png",
+        "sha256": "3762462b88f5dfe1553f375e8944a73c550d53d0a96f80539a8c1b9995ebefe3",
+        "width": 64,
+        "height": 80
+      },
+      {
+        "file": "dead-a-8.png",
+        "sha256": "72da9d53873e07d6345fd5aa8ce96e6d7570a619ca96ef2fcaaab0d340dc1951",
+        "width": 64,
+        "height": 80
+      }
+    ]
+  },
+  "rocks-a": {
+    "id": "rocks-a",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "03dda8b6-dbcd-4107-a9bd-aa9acf6cd4fe",
+    "submittedAt": "2026-12-01T23:40:05.651Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-battle-obstacle.txt",
+          "text": "Class: one blocking obstacle that fills one hex of a strategy game's battlefield, about as big as a chunky soldier standing beside it, seen from the front with the camera slightly above it: we see its front face and a little of its top, never a plan from straight above. Calmer and less saturated than the soldiers, a dark outline on the outer silhouette, soft inner lines, big simple flat shapes with one shadow tone, low detail. It stands alone on the empty transparent background with nothing under it: no ground patch, grass, soil disc, platform or shadow; its bottom is the lowest thing in the image."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: one blocking red rock in a hot dry desert valley, each image a different one of these: a squat block of banded red rock #c46a3c with pale strata stripes #e8c07a and its flat top #e39a5c seen from a little above; a heap of three red-orange rocks #b8643a leaning together; a small hoodoo spire with a flat cap rock; a big rounded red boulder with a crack. Shadow #823f28. About four fifths of the image wide and about three quarters of the image tall."
+        }
+      ],
+      "style_image": {
+        "source": "file public/assets/terrain/decorations/termite-mound.png sha256 c62aeef58f3002b24c2ddd6a0e0c62cc1b9bc4d34da459361c527b808ec13673",
+        "usage": "copy only the thick dark outline, the pixel size, the chunky shapes, the calm flat colours with one shadow tone and the slightly-from-above viewing angle; not the subject"
+      },
+      "image_size": {
+        "width": 64,
+        "height": 64
+      },
+      "no_background": true,
+      "seed": 226502,
+      "style_options": {
+        "color_palette": false,
+        "outline": true,
+        "detail": true,
+        "shading": true
+      },
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one blocking obstacle that fills one hex of a strategy game's battlefield, about as big as a chunky soldier standing beside it, seen from the front with the camera slightly above it: we see its front face and a little of its top, never a plan from straight above. Calmer and less saturated than the soldiers, a dark outline on the outer silhouette, soft inner lines, big simple flat shapes with one shadow tone, low detail. It stands alone on the empty transparent background with nothing under it: no ground patch, grass, soil disc, platform or shadow; its bottom is the lowest thing in the image. Subject: one blocking red rock in a hot dry desert valley, each image a different one of these: a squat block of banded red rock #c46a3c with pale strata stripes #e8c07a and its flat top #e39a5c seen from a little above; a heap of three red-orange rocks #b8643a leaning together; a small hoodoo spire with a flat cap rock; a big rounded red boulder with a crack. Shadow #823f28. About four fifths of the image wide and about three quarters of the image tall. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, pedestal, ground plate, platform, terrain slab, isometric block, ground tile, grass square, soil disc, cast shadow, background, people, character, house, building, glow, tree, cactus, flowers, fence, cart, ruin, runes, face, skull, tree stump, wood, tree rings."
+    },
+    "at": "2026-12-01T23:41:33.575Z",
+    "candidates": [
+      {
+        "file": "rocks-a-0.png",
+        "sha256": "388c73b10db977f832302c53e18dc81e1f285ab2c5daf0dbf8dafdcdabfb4004",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "rocks-a-1.png",
+        "sha256": "c6ddc89b316164249c4dbd6323004be9dbc59909f0d6fba36841836152f679e2",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "rocks-a-2.png",
+        "sha256": "5765ecd4480347ac3c521f097ffe277551876a7c22311d683fa57b031bfcd27f",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "rocks-a-3.png",
+        "sha256": "d9de88ca2714ecde16a822511af6df1d0ecc1a867b40b1980ff42c0460184788",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "rocks-a-4.png",
+        "sha256": "801d2cace9ee5dd7df7217169dff0cd488b53ad1a865f225f0911b6f94858a0b",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "rocks-a-5.png",
+        "sha256": "3a4f1cee2371d8e7406b43491706708f42c410aebf1be35b43189d617cc6f4dd",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "rocks-a-6.png",
+        "sha256": "61d2ae260397c63a778956b819d8c6170424bf1721e7fb55977eae82fc87c31e",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "rocks-a-7.png",
+        "sha256": "4323739e7fee7f17ea2a72f55500270706883e7b65cefd9f1f6501fce7e17590",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "rocks-a-8.png",
+        "sha256": "fffe73522f51700a5b2b108ac4fd9d2f9dee59ab1c1de617f8d2d7a6567f08ec",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "rocks-a-9.png",
+        "sha256": "10888ccd6f382fb227182d93ea3689f1ca56466d3e3417716eb7c721bfd0a8f8",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "rocks-a-10.png",
+        "sha256": "5335f1216a4d1bc9fa6f357c0fefcf7d910b01bfdaf2a5e3c4d734e726fc7d92",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "rocks-a-11.png",
+        "sha256": "6501a30055ecf9bd28270bd9ab07a7f6e1c781e252d37029a12378ecd42f5566",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "rocks-a-12.png",
+        "sha256": "7c3544eab962114827a4d1ef2534c88ffe4da8d64a57fe908afe562cd2f015b9",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "rocks-a-13.png",
+        "sha256": "6e5a31b70222f395cfc5fc4d4ae3df99daf266ad94c0eb6ec52ec02f75ef9ffc",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "rocks-a-14.png",
+        "sha256": "8b6801a4be6e99e6a854e3dfe11b618e7011e73fae0016a18029d510c919033c",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "rocks-a-15.png",
+        "sha256": "f2f0fb45674c8c2d951671268c4df2404b5c8b236b405452300e4c52ce566db9",
+        "width": 64,
+        "height": 64
+      }
+    ]
+  },
+  "decals-a": {
+    "id": "decals-a",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "245739de-0d81-42bc-b363-7b3bccd1bec5",
+    "submittedAt": "2026-12-01T23:41:33.973Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-battle-decal.txt",
+          "text": "Class: one tiny flat detail lying on the ground of a strategy game's battlefield, seen from high above, so small and low that a soldier walks over it: calm, slightly less saturated than the ground around it, no outline or only a thin dark outline, flat colours with one shadow tone, no height and no cast shadow. It sits directly on the empty transparent background with nothing under it: no grass square, no soil disc."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: one tiny flat detail on cracked dry red clay seen from above, each image a different one of these: a dark forked crack #6e3c22 in the clay, three thin joined cracks making a small polygon, a few small red pebbles #a0502c, a little patch of white salt crust #eee2cc, a puff of pale dust #dcb07c, a tiny dry grey twig. Low and flat, about half of the image wide."
+        }
+      ],
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "seed": 226601,
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one tiny flat detail lying on the ground of a strategy game's battlefield, seen from high above, so small and low that a soldier walks over it: calm, slightly less saturated than the ground around it, no outline or only a thin dark outline, flat colours with one shadow tone, no height and no cast shadow. It sits directly on the empty transparent background with nothing under it: no grass square, no soil disc. Subject: one tiny flat detail on cracked dry red clay seen from above, each image a different one of these: a dark forked crack #6e3c22 in the clay, three thin joined cracks making a small polygon, a few small red pebbles #a0502c, a little patch of white salt crust #eee2cc, a puff of pale dust #dcb07c, a tiny dry grey twig. Low and flat, about half of the image wide. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, ground plate, grass square, soil disc, tile, badge, character, creature, building, tall plant, tree, boulder, rock pile, gem, coin, cactus, snake, scorpion, skull."
+    },
+    "at": "2026-12-01T23:43:16.785Z",
+    "candidates": [
+      {
+        "file": "decals-a-0.png",
+        "sha256": "b80085e0ad2245203e9b87619f1122fe6c9f7ed0383029053d34cea38034163e",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "decals-a-1.png",
+        "sha256": "2504afa1e6066fdd080799eb2231f74989cc5834153ed09646c1e31627ea62a7",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "decals-a-2.png",
+        "sha256": "4a463d2b06afbfd7b0dbfee39df3f4e444172209b653f6817a73150817a00edd",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "decals-a-3.png",
+        "sha256": "531604fadfe8b5d416c439e4d6fd20c094b59c6aba6e328fee37dedf098d0662",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "decals-a-4.png",
+        "sha256": "20dc42a47e30731d5c3951d43d3929a244647dec8f00c9706403af57e0f741b7",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "decals-a-5.png",
+        "sha256": "dcade187aabb140fdeef66f403c463a5ed71e0f8cd894dd98b20b1aeb586c4a1",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "decals-a-6.png",
+        "sha256": "9a26f2dcc757b4843aa88063062594286e2fdf40f11061932e4565f838b640ab",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "decals-a-7.png",
+        "sha256": "dfd862a432a6ad2d0449a2d5daf290483ce3600e9e98a04785d460e545c13a71",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "decals-a-8.png",
+        "sha256": "0c6e4a43bd5d8e6917c36712337e84e0fd8902486494c8a85b7853033f398f08",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "decals-a-9.png",
+        "sha256": "a4b0266d6b9ab0f23c94d6e245fc42e2f235000fae696a523a35268fa9c19e5a",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "decals-a-10.png",
+        "sha256": "6df2e400c8a6f579b3bbf5b13385302b2173a1c7c567a2a2480dfc6b078a40de",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "decals-a-11.png",
+        "sha256": "8f3127f6e3b0645a1fba797947241af343eb9189554f5bedd4bcf90af2a2cbdc",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "decals-a-12.png",
+        "sha256": "4ae7678104ba64ee9a8657e1f5081ecfd7866fc5ad626fec13be321d23a88be2",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "decals-a-13.png",
+        "sha256": "34dd77de197e99b322f787a1bbd94bfc7709d38af355cc3cf750e0adc5dc3669",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "decals-a-14.png",
+        "sha256": "2680231172ba847e3573afb5d583b214f005e8c232eea3f569f6e47016c589cb",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "decals-a-15.png",
+        "sha256": "6c29f725076120dcc9f53628b65e65107e620146bb71e8cad97e2eb42ab5cbd9",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "decals-a-16.png",
+        "sha256": "f47d6f2a8460160e6696e9f376b50ee73deb2c0722c1979f38a282d7a5534a87",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "decals-a-17.png",
+        "sha256": "cccc5cc2ffd9fb61a4605a211ca4dd96dd8e97921ed42f519dd186b53e3def21",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "decals-a-18.png",
+        "sha256": "3978f0cf016d7d41e2493581f13e1d4e1efd43e7358fe287fdcc7e1496300316",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "decals-a-19.png",
+        "sha256": "6b27b7fa97c7d35b9c6b5088792998dad3411562084ea2bc73f9e073f22d4daa",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "decals-a-20.png",
+        "sha256": "d48f126d776a91b8a8bfc493fcb4611a69b39fb1564bbe11e247283fb025979a",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "decals-a-21.png",
+        "sha256": "3004215107adbfe25dd97e52517f0cf642c039a2422fba3ee5d22a23ed0900cf",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "decals-a-22.png",
+        "sha256": "ab63eb3c8b28b8b533908e4b4c8dc4b5419543f183f3959a93cead5a2ebf6364",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "decals-a-23.png",
+        "sha256": "ecf67bda890b9d046c80ad89f7ccafce1500304891c93c440118a0f01829d428",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "decals-a-24.png",
+        "sha256": "609f45c82565920cd1661b3f18e1f0ba60b806b0a8e6e3127a843d09667ffc58",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "decals-a-25.png",
+        "sha256": "6b9d520dc6fecfae80a0b6c738ac210afa4d170ca084b9b814d02fdfdae57e5d",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "decals-a-26.png",
+        "sha256": "9b817a529142c2e8989a43ddfd6ccf192493b9b62d9a1a9d269aaeb9d0bf09c6",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "decals-a-27.png",
+        "sha256": "902799ae8cce7c069a0d6e85d0634d6a9570030b76c0dd00086036e854c50e31",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "decals-a-28.png",
+        "sha256": "6af2919078303f8391ea7200bdf7773bf9f04c1eab233ce57d7544268d6492d5",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "decals-a-29.png",
+        "sha256": "33bcb82d8f3871c7d9fe11e6cee6a45ae572945b0814509ef394bb4349651820",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "decals-a-30.png",
+        "sha256": "a281604e3b93ca79dc6868374be5caf7875963fa4186c9c88f518d603894c1fe",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "decals-a-31.png",
+        "sha256": "9cbc45c68846bd952292cef7ec9340109734c8a6f08d00d80d9641666cba2d56",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "decals-a-32.png",
+        "sha256": "baf554a2df7c0d1ad47a5c0d6576d1a488bbb3487004349ec759239634852639",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "decals-a-33.png",
+        "sha256": "24c8bcfe5c4c7fd130133a94d456a9a1fd0648bdf5340baaeb285764c95cbc31",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "decals-a-34.png",
+        "sha256": "244774f5683e34cbe8471a1fcefe1df4cce101af4d7a9aa25ce9da08f2ecbc07",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "decals-a-35.png",
+        "sha256": "b4c36965649c284a90ccd124468088b34a9ac54492b833b90514aa7a6a371c82",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "decals-a-36.png",
+        "sha256": "1169f53b98973961873338757498cbc7086b640348d4767023a5b6186468833a",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "decals-a-37.png",
+        "sha256": "c3a13955a3336fcaed7be523a40ecb17dd70804cbe7c64982961ae2c7a2328c1",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "decals-a-38.png",
+        "sha256": "df746b82d1807462c6c04c325482af9a80a87f12d109e761894897d76c4cb90f",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "decals-a-39.png",
+        "sha256": "65ed97c9c39c8bac0b8b40f8a3c3a897f8e3260300103ce8cc16d3726c1cac6c",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "decals-a-40.png",
+        "sha256": "be4ef5cb3affd757129c04a1c20753aebd8cf0b999232cad1cde0cb5a0216f74",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "decals-a-41.png",
+        "sha256": "4652f74c69a090a6f2d0824ff72a545d42d0475b44c6a59389dc8eea7712b76b",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "decals-a-42.png",
+        "sha256": "d3f95a9aa33681f9bf89a1479c5d7721ac5750d934a87d74e98d048b8038a575",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "decals-a-43.png",
+        "sha256": "4ef863f372f374edfd86784101db31a0fc2efb2144d7a9205185a372bdafe165",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "decals-a-44.png",
+        "sha256": "1af8c28ce823a26e19b6db3eb8cc9c0bda40882785d475c0dc975f79cec5a103",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "decals-a-45.png",
+        "sha256": "a3c988af1c05d74277b6b674ae360c03df2fd85054c52643e8f7bc79a62259ee",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "decals-a-46.png",
+        "sha256": "f919cbc128762760a95d9c9c59894596b5bbdba8a9dfdd581b8e78006fa4a637",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "decals-a-47.png",
+        "sha256": "8039bad8899d059c6b8f2b6242fe088d15f70c035d7534d138497d8ac4a28852",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "decals-a-48.png",
+        "sha256": "046404b6e9026247b9259ed95bff06fb32510a772fd561609b95953ded2fa2f4",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "decals-a-49.png",
+        "sha256": "925fa26b88f15778b76b82200d047687481823f835d997d0036796ea946b252d",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "decals-a-50.png",
+        "sha256": "82a10cb498fcd4aa7987430712b28e612f9cbb1e419b2bf28390d7d7b4dbd347",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "decals-a-51.png",
+        "sha256": "0ffad1697727131f8f76bbcd03b1017d1e7dba7deca2c258c0ebadbd9dfae93f",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "decals-a-52.png",
+        "sha256": "277024e8176260007f940353780aaa6b781aff36b14d7b0805bb474764d47e06",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "decals-a-53.png",
+        "sha256": "f46b8a806e79466261eb35aaebf4e77603dd853c305b3b46734d9024a45297b6",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "decals-a-54.png",
+        "sha256": "84099cf5f3803bbbcacb1cc89cd3a6a56fcb5e866088c109a84a0d591d385cee",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "decals-a-55.png",
+        "sha256": "81429f9e68e3f7388fa5a07799c81a5fe7da837d82ba9ee925f49d4abc077659",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "decals-a-56.png",
+        "sha256": "09c436738ddea6c628f0dddd66136447690b0d1fbea7011139a3ce051f8f3dbf",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "decals-a-57.png",
+        "sha256": "5602e3acc36aa45a5d195c49c03d0d2bd05351d751f438dc5524539cc1e720d3",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "decals-a-58.png",
+        "sha256": "9a35c302d133ed707d28d8bbfb022a3d3a7b9d102c088890e96014615371a9c7",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "decals-a-59.png",
+        "sha256": "c30b28eff0ca2e3b5331957d6baf86ff908f64fdf9a18aa8e9e7985185d50177",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "decals-a-60.png",
+        "sha256": "4349cb913385b1c0c09aca5406a7b38cb905a9a79d927c4cfe265770da8c1bfd",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "decals-a-61.png",
+        "sha256": "31fad86e54d44c75961d6a3a3e789a5171d9671e1a3844943f66e806daee44cc",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "decals-a-62.png",
+        "sha256": "3ecce0dc2dd2325b8d0eb6705da3b374700c22b419b291fb84366f3f9d294eca",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "decals-a-63.png",
+        "sha256": "fc466be997d2e5e7b571e8842a9adfded4aada2fd3bd963f12c1a3aeb8e7acb9",
+        "width": 32,
+        "height": 32
+      }
+    ]
+  },
+  "patch-a": {
+    "id": "patch-a",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "5f8d3f33-10a8-4f7e-939f-1b19acf3d6eb",
+    "submittedAt": "2026-12-01T23:43:16.862Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-battle-decal.txt",
+          "text": "Class: one tiny flat detail lying on the ground of a strategy game's battlefield, seen from high above, so small and low that a soldier walks over it: calm, slightly less saturated than the ground around it, no outline or only a thin dark outline, flat colours with one shadow tone, no height and no cast shadow. It sits directly on the empty transparent background with nothing under it: no grass square, no soil disc."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: one flat irregular patch of parched dry lake-bed mud seen from straight above, as in a death valley: pale cracked clay #d8a874 split into curling polygon plates by dark cracks #7a4426, a little white salt #eee2cc in a few cracks, soft ragged edges with small lobes, no outline line, no height. It fills about four fifths of the image."
+        }
+      ],
+      "image_size": {
+        "width": 80,
+        "height": 48
+      },
+      "no_background": true,
+      "seed": 226603,
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one tiny flat detail lying on the ground of a strategy game's battlefield, seen from high above, so small and low that a soldier walks over it: calm, slightly less saturated than the ground around it, no outline or only a thin dark outline, flat colours with one shadow tone, no height and no cast shadow. It sits directly on the empty transparent background with nothing under it: no grass square, no soil disc. Subject: one flat irregular patch of parched dry lake-bed mud seen from straight above, as in a death valley: pale cracked clay #d8a874 split into curling polygon plates by dark cracks #7a4426, a little white salt #eee2cc in a few cracks, soft ragged edges with small lobes, no outline line, no height. It fills about four fifths of the image. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, ground plate, grass square, soil disc, tile, badge, character, creature, building, tall plant, tree, hole, pit, puddle, water, road, rock, grass blades, outline, tiles, bricks."
+    },
+    "at": "2026-12-01T23:45:46.852Z",
+    "candidates": [
+      {
+        "file": "patch-a-0.png",
+        "sha256": "d16fb1f6b8dad1d8a5b28c3be5400d205fb43b245aeb3ffb4c15e2b9824e1f9a",
+        "width": 80,
+        "height": 48
+      },
+      {
+        "file": "patch-a-1.png",
+        "sha256": "edbb2de593d1758f391810cde818738be44799886f02712c252882aefdc27422",
+        "width": 80,
+        "height": 48
+      },
+      {
+        "file": "patch-a-2.png",
+        "sha256": "0d8d357c0bacdb4dddc383011fec50048d8081a38b394031e9c51e070c811f9b",
+        "width": 80,
+        "height": 48
+      },
+      {
+        "file": "patch-a-3.png",
+        "sha256": "0d28b5a4a249f85ba641fa3daa260beaceb50cd3e52c7da19dc11965a97d9800",
+        "width": 80,
+        "height": 48
+      },
+      {
+        "file": "patch-a-4.png",
+        "sha256": "5655a8f06fc51189bb97349524948f5be83f913e576096412f6836281a1a9f75",
+        "width": 80,
+        "height": 48
+      },
+      {
+        "file": "patch-a-5.png",
+        "sha256": "67bff2db52305e87ace6e99c0031998d7e3d0d265ce7ccf9ec363560873f98b9",
+        "width": 80,
+        "height": 48
+      },
+      {
+        "file": "patch-a-6.png",
+        "sha256": "442ec7adc4b0fc998cefe332368d83264f492603b71ec1e3f5a0aeea8980cd57",
+        "width": 80,
+        "height": 48
+      },
+      {
+        "file": "patch-a-7.png",
+        "sha256": "446f5121f13fa6301915e47b8393c5d3cd9574583cf3ad6e9730e100ddf8f2fb",
+        "width": 80,
+        "height": 48
+      },
+      {
+        "file": "patch-a-8.png",
+        "sha256": "898ccdcc9587c52cb00a29c87bc7580da4ccd21f277d9a7a900c0573a019e968",
+        "width": 80,
+        "height": 48
+      },
+      {
+        "file": "patch-a-9.png",
+        "sha256": "eaff9d600b7acc0710392e72c216d901ca154306d2cb897b385400a7241ea6b8",
+        "width": 80,
+        "height": 48
+      },
+      {
+        "file": "patch-a-10.png",
+        "sha256": "0b5fefa10dc433566bfa4240b6d5a6f552c28f419b1243cd1b3d1524d8aa896f",
+        "width": 80,
+        "height": 48
+      },
+      {
+        "file": "patch-a-11.png",
+        "sha256": "e4dc892091acc026622eb45abfb1f68e07046e2a115f5301edc06d7aded0b4ae",
+        "width": 80,
+        "height": 48
+      },
+      {
+        "file": "patch-a-12.png",
+        "sha256": "96011d3b3d170e12883de9a047fa618409deb9e2080d656f81214464623df652",
+        "width": 80,
+        "height": 48
+      },
+      {
+        "file": "patch-a-13.png",
+        "sha256": "7665ca2ebf3556c74e06c9201729c8005493cc58f503d7b8339e1717a2353e18",
+        "width": 80,
+        "height": 48
+      },
+      {
+        "file": "patch-a-14.png",
+        "sha256": "3fc990d1d3299aa6309b3f22e6d6645cebda93c15c0c17935360674d7b9ebb6c",
+        "width": 80,
+        "height": 48
+      },
+      {
+        "file": "patch-a-15.png",
+        "sha256": "3f79343d2b787c3ee822e2ff6ae8e0e1da5bc7756f5537d9322cabc56d0a3006",
+        "width": 80,
+        "height": 48
+      }
+    ]
+  },
+  "buttes-d": {
+    "id": "buttes-d",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "dfe43abe-04ca-4d2e-8202-b6e2d2469da8",
+    "submittedAt": "2026-12-01T23:45:50.037Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-battle-backdrop-above.txt",
+          "text": "Class: one piece of far horizon scenery for the backdrop of a strategy game's battlefield: a distant range seen from far away with the camera a little above it, looking slightly down like at every mountain on the strategy map, so every flat top is a visible lit surface with its far and near rim drawn, never level with the tops and never from below. A long low range whose foot is a straight flat line along the bottom edge of the image, everything above it empty transparent background. Chunky flat colours with one shadow tone, soft calm far shapes, a thin dark outline only along the outer skyline, paler and less saturated than anything standing on the battlefield."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: far away red rock buttes and mesas on the horizon of a hot dry desert valley, filling the lower two thirds of the image: a row of tall flat-topped buttes of different widths and one broad mesa, close together. Pale far red-orange rock #d0906a, shadow #a0664c on right faces, pale strata stripes #ecc8a0 across the cliffs, every flat top a lit oval #ecba90 seen from a little above with its near rim drawn, on pale talus slopes #d0a07a. The foot a straight line along the whole bottom edge of the image."
+        }
+      ],
+      "style_image": {
+        "source": "file public/assets/terrain/peaks/badlands/great-1.png sha256 dbf687415138b8cb8a5129ba8b9cda94efa6767f292c2808eadb99a9f33545db",
+        "usage": "copy this mountain's colour palette, thin dark outline, flat shading with one shadow tone, and its camera angle looking down onto the flat butte tops, each top a visible lit oval with its far and near rim; not its size"
+      },
+      "image_size": {
+        "width": 512,
+        "height": 96
+      },
+      "no_background": true,
+      "seed": 226404,
+      "style_options": {
+        "color_palette": false,
+        "outline": true,
+        "detail": true,
+        "shading": true
+      },
+      "description": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one piece of far horizon scenery for the backdrop of a strategy game's battlefield: a distant range seen from far away with the camera a little above it, looking slightly down like at every mountain on the strategy map, so every flat top is a visible lit surface with its far and near rim drawn, never level with the tops and never from below. A long low range whose foot is a straight flat line along the bottom edge of the image, everything above it empty transparent background. Chunky flat colours with one shadow tone, soft calm far shapes, a thin dark outline only along the outer skyline, paler and less saturated than anything standing on the battlefield. Subject: far away red rock buttes and mesas on the horizon of a hot dry desert valley, filling the lower two thirds of the image: a row of tall flat-topped buttes of different widths and one broad mesa, close together. Pale far red-orange rock #d0906a, shadow #a0664c on right faces, pale strata stripes #ecc8a0 across the cliffs, every flat top a lit oval #ecba90 seen from a little above with its near rim drawn, on pale talus slopes #d0a07a. The foot a straight line along the whole bottom edge of the image. Must not include: castle, town, house, building, road, path, people, character, creature, animal, flag, text, letters, frame, border, sky, cloud, sun, ground plate, floating island, cliff underside, eye-level view, view from below, rounded dome top, mushroom cap, person, face, platform, platformer level, soil layer, dirt strip, earth cross-section, mushroom, tree stump, wood, tree rings, log, terraces, cake."
+    },
+    "at": "2026-12-01T23:47:08.623Z",
+    "candidates": [
+      {
+        "file": "buttes-d-0.png",
+        "sha256": "c1c2402460d745bf480da2ffe9a489a07c62af143a038b1cdbe041f24702e0cf",
+        "width": 512,
+        "height": 96
+      }
+    ]
+  },
+  "buttes-e": {
+    "id": "buttes-e",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "8ec0c5e4-4bce-4c4e-a620-8e405eaab12e",
+    "submittedAt": "2026-12-01T23:47:11.885Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-battle-backdrop-above.txt",
+          "text": "Class: one piece of far horizon scenery for the backdrop of a strategy game's battlefield: a distant range seen from far away with the camera a little above it, looking slightly down like at every mountain on the strategy map, so every flat top is a visible lit surface with its far and near rim drawn, never level with the tops and never from below. A long low range whose foot is a straight flat line along the bottom edge of the image, everything above it empty transparent background. Chunky flat colours with one shadow tone, soft calm far shapes, a thin dark outline only along the outer skyline, paler and less saturated than anything standing on the battlefield."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: far away red rock badlands on the horizon of a hot dry desert valley, filling the lower two thirds of the image: one long wide mesa near the right with a few thin spires and a lone tall butte at its left, low eroded red hills between them. Pale far red-orange rock #d0906a, shadow #a0664c on right faces, pale strata stripes #ecc8a0 across the cliffs, every flat top a lit oval #ecba90 seen from a little above with its near rim drawn, on pale talus slopes #d0a07a. The foot a straight line along the whole bottom edge of the image."
+        }
+      ],
+      "style_image": {
+        "source": "file public/assets/terrain/peaks/badlands/great-1.png sha256 dbf687415138b8cb8a5129ba8b9cda94efa6767f292c2808eadb99a9f33545db",
+        "usage": "copy this mountain's colour palette, thin dark outline, flat shading with one shadow tone, and its camera angle looking down onto the flat butte tops, each top a visible lit oval with its far and near rim; not its size"
+      },
+      "image_size": {
+        "width": 512,
+        "height": 96
+      },
+      "no_background": true,
+      "seed": 226405,
+      "style_options": {
+        "color_palette": false,
+        "outline": true,
+        "detail": true,
+        "shading": true
+      },
+      "description": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one piece of far horizon scenery for the backdrop of a strategy game's battlefield: a distant range seen from far away with the camera a little above it, looking slightly down like at every mountain on the strategy map, so every flat top is a visible lit surface with its far and near rim drawn, never level with the tops and never from below. A long low range whose foot is a straight flat line along the bottom edge of the image, everything above it empty transparent background. Chunky flat colours with one shadow tone, soft calm far shapes, a thin dark outline only along the outer skyline, paler and less saturated than anything standing on the battlefield. Subject: far away red rock badlands on the horizon of a hot dry desert valley, filling the lower two thirds of the image: one long wide mesa near the right with a few thin spires and a lone tall butte at its left, low eroded red hills between them. Pale far red-orange rock #d0906a, shadow #a0664c on right faces, pale strata stripes #ecc8a0 across the cliffs, every flat top a lit oval #ecba90 seen from a little above with its near rim drawn, on pale talus slopes #d0a07a. The foot a straight line along the whole bottom edge of the image. Must not include: castle, town, house, building, road, path, people, character, creature, animal, flag, text, letters, frame, border, sky, cloud, sun, ground plate, floating island, cliff underside, eye-level view, view from below, rounded dome top, mushroom cap, person, face, platform, platformer level, soil layer, dirt strip, earth cross-section, mushroom, tree stump, wood, tree rings, log, terraces, cake."
+    },
+    "at": "2026-12-01T23:48:30.429Z",
+    "candidates": [
+      {
+        "file": "buttes-e-0.png",
+        "sha256": "0a3f55b792374e7ac13272335c538645a4d69b848ca8639aea3f2d4ba5f66ac8",
+        "width": 512,
+        "height": 96
+      }
+    ]
+  },
+  "buttes-f": {
+    "id": "buttes-f",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "1ca537a9-d21b-4caa-baae-9a8af154a217",
+    "submittedAt": "2026-12-01T23:48:31.160Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-battle-backdrop-above.txt",
+          "text": "Class: one piece of far horizon scenery for the backdrop of a strategy game's battlefield: a distant range seen from far away with the camera a little above it, looking slightly down like at every mountain on the strategy map, so every flat top is a visible lit surface with its far and near rim drawn, never level with the tops and never from below. A long low range whose foot is a straight flat line along the bottom edge of the image, everything above it empty transparent background. Chunky flat colours with one shadow tone, soft calm far shapes, a thin dark outline only along the outer skyline, paler and less saturated than anything standing on the battlefield."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: far away red rock badlands on the horizon of a hot dry desert valley, filling the lower half of the image: a long belt of low eroded red clay hills with gullies and three small flat-topped buttes of different heights standing on it. Pale far red-orange rock #d0906a, shadow #a0664c on right faces, pale strata stripes #ecc8a0, every flat top a lit oval #ecba90 seen from a little above with its near rim drawn. The foot a straight line along the whole bottom edge of the image."
+        }
+      ],
+      "style_image": {
+        "source": "file public/assets/terrain/peaks/badlands/great-1.png sha256 dbf687415138b8cb8a5129ba8b9cda94efa6767f292c2808eadb99a9f33545db",
+        "usage": "copy this mountain's colour palette, thin dark outline, flat shading with one shadow tone, and its camera angle looking down onto the flat butte tops, each top a visible lit oval with its far and near rim; not its size"
+      },
+      "image_size": {
+        "width": 512,
+        "height": 96
+      },
+      "no_background": true,
+      "seed": 226406,
+      "style_options": {
+        "color_palette": false,
+        "outline": true,
+        "detail": true,
+        "shading": true
+      },
+      "description": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one piece of far horizon scenery for the backdrop of a strategy game's battlefield: a distant range seen from far away with the camera a little above it, looking slightly down like at every mountain on the strategy map, so every flat top is a visible lit surface with its far and near rim drawn, never level with the tops and never from below. A long low range whose foot is a straight flat line along the bottom edge of the image, everything above it empty transparent background. Chunky flat colours with one shadow tone, soft calm far shapes, a thin dark outline only along the outer skyline, paler and less saturated than anything standing on the battlefield. Subject: far away red rock badlands on the horizon of a hot dry desert valley, filling the lower half of the image: a long belt of low eroded red clay hills with gullies and three small flat-topped buttes of different heights standing on it. Pale far red-orange rock #d0906a, shadow #a0664c on right faces, pale strata stripes #ecc8a0, every flat top a lit oval #ecba90 seen from a little above with its near rim drawn. The foot a straight line along the whole bottom edge of the image. Must not include: castle, town, house, building, road, path, people, character, creature, animal, flag, text, letters, frame, border, sky, cloud, sun, ground plate, floating island, cliff underside, eye-level view, view from below, rounded dome top, mushroom cap, person, face, platform, platformer level, soil layer, dirt strip, earth cross-section, mushroom, tree stump, wood, tree rings, log, terraces, cake."
+    },
+    "at": "2026-12-01T23:49:38.632Z",
+    "candidates": [
+      {
+        "file": "buttes-f-0.png",
+        "sha256": "504a77f433ff9d3967d614cec4da0588eb6c1ab382fc5aca3f7767ca6c202e9f",
+        "width": 512,
+        "height": 96
+      }
+    ]
+  },
+  "patch-b": {
+    "id": "patch-b",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "7073f021-4c8b-43e2-a34d-c176651ba46d",
+    "submittedAt": "2026-12-01T23:54:14.603Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-battle-decal.txt",
+          "text": "Class: one tiny flat detail lying on the ground of a strategy game's battlefield, seen from high above, so small and low that a soldier walks over it: calm, slightly less saturated than the ground around it, no outline or only a thin dark outline, flat colours with one shadow tone, no height and no cast shadow. It sits directly on the empty transparent background with nothing under it: no grass square, no soil disc."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: one flat irregular patch of pale trampled dust seen from straight above, scuffed up by many feet on hot red clay: fine pale dust #d6a676 with a few soft darker #b47a4a scuff marks and two or three tiny red pebbles, soft ragged edges with small lobes and bites, no plates, no cracks, no outline line, no height. It fills about four fifths of the image."
+        }
+      ],
+      "image_size": {
+        "width": 80,
+        "height": 48
+      },
+      "no_background": true,
+      "seed": 226604,
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one tiny flat detail lying on the ground of a strategy game's battlefield, seen from high above, so small and low that a soldier walks over it: calm, slightly less saturated than the ground around it, no outline or only a thin dark outline, flat colours with one shadow tone, no height and no cast shadow. It sits directly on the empty transparent background with nothing under it: no grass square, no soil disc. Subject: one flat irregular patch of pale trampled dust seen from straight above, scuffed up by many feet on hot red clay: fine pale dust #d6a676 with a few soft darker #b47a4a scuff marks and two or three tiny red pebbles, soft ragged edges with small lobes and bites, no plates, no cracks, no outline line, no height. It fills about four fifths of the image. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, ground plate, grass square, soil disc, tile, badge, character, creature, building, tall plant, tree, hole, pit, puddle, water, road, rock, grass blades, outline, tiles, bricks, plates, scales, shell, cracks."
+    },
+    "at": "2026-12-01T23:56:07.796Z",
+    "candidates": [
+      {
+        "file": "patch-b-0.png",
+        "sha256": "67c5785c9886c43573ebcf5ed33eeddfeabab24847aaaef6b289c013060e3362",
+        "width": 80,
+        "height": 48
+      },
+      {
+        "file": "patch-b-1.png",
+        "sha256": "448cf9f50d850c02e709459dede97b929ab59a78f5fcc5cc0ca5871447132369",
+        "width": 80,
+        "height": 48
+      },
+      {
+        "file": "patch-b-2.png",
+        "sha256": "7e3973be977b026c74c4c77c611396becd106ce7fc2bd88e06a92742d1339b0c",
+        "width": 80,
+        "height": 48
+      },
+      {
+        "file": "patch-b-3.png",
+        "sha256": "372a194f0a4dea8f5234ef522d83b9580a488cef7f2eb9aa7707b29c7c6ba327",
+        "width": 80,
+        "height": 48
+      },
+      {
+        "file": "patch-b-4.png",
+        "sha256": "f2d71ac0591c19cfbf1207cd835e033132b4c8e4e15de21dc42a0b42a7e69c6f",
+        "width": 80,
+        "height": 48
+      },
+      {
+        "file": "patch-b-5.png",
+        "sha256": "c0cf3a9e89ae7c843fada5d9be436d74a545f667c5df5e59bbbaa291de5aae79",
+        "width": 80,
+        "height": 48
+      },
+      {
+        "file": "patch-b-6.png",
+        "sha256": "8e5b4f8cc957d89178a7cdd1a49777521c16d2149d64a9100321eaf5d381040c",
+        "width": 80,
+        "height": 48
+      },
+      {
+        "file": "patch-b-7.png",
+        "sha256": "05e55db8f3d6f211a0e1ffa428b3bc7a6b178b461b456913ab46725f09b9df89",
+        "width": 80,
+        "height": 48
+      },
+      {
+        "file": "patch-b-8.png",
+        "sha256": "13b8806a308a602c582e73fd49a944eb8799f423d631143eb71bae68b0fb7270",
+        "width": 80,
+        "height": 48
+      },
+      {
+        "file": "patch-b-9.png",
+        "sha256": "ab09ca504db3ce4cecf51aff85a42c21aae1897cd58b29ff24a1c69e7e8b58e7",
+        "width": 80,
+        "height": 48
+      },
+      {
+        "file": "patch-b-10.png",
+        "sha256": "8890d20b548c88ad4db257c251713113af12e2a148d731c498699cb5d08ab381",
+        "width": 80,
+        "height": 48
+      },
+      {
+        "file": "patch-b-11.png",
+        "sha256": "7679fbec9e7a4773eda2ea35a3c6afe757fa70327a05c4ae1b2b1b089732246b",
+        "width": 80,
+        "height": 48
+      },
+      {
+        "file": "patch-b-12.png",
+        "sha256": "865e7932fd46584c79ddac02c179669e569dc23dae5382552bf50d96df580afa",
+        "width": 80,
+        "height": 48
+      },
+      {
+        "file": "patch-b-13.png",
+        "sha256": "3ec8262d6180867d42802124798ff18c873b4ea68f1361edec6257b70c6c04cf",
+        "width": 80,
+        "height": 48
+      },
+      {
+        "file": "patch-b-14.png",
+        "sha256": "d2cfed05f53a1311535eeb5cb4af59ffefd8d9a478887c09a178698d45e87430",
+        "width": 80,
+        "height": 48
+      },
+      {
+        "file": "patch-b-15.png",
+        "sha256": "db34973cb1953a666aefb00d2189ae23b1ea819ce271212448032790282811d2",
+        "width": 80,
+        "height": 48
+      }
+    ]
+  }
+}

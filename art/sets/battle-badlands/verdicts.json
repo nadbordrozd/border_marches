@@ -1,0 +1,642 @@
+{
+  "buttes-a#0": {
+    "verdict": "REJECTED",
+    "notes": "eye level (every top a flat line), an opaque sky with a sun and clouds baked in, a platform strip at the foot",
+    "at": "2026-12-01T23:37:26.864Z"
+  },
+  "buttes-b#0": {
+    "verdict": "REJECTED",
+    "notes": "an opaque cracked-tile sky with grey blobs and a sun, the buttes seen at eye level",
+    "at": "2026-12-01T23:37:26.911Z"
+  },
+  "cloud-a#0": {
+    "verdict": "REJECTED",
+    "notes": "a dark slate storm cloud with streaks; reads as a storm in a hot clear sky",
+    "at": "2026-12-01T23:37:26.958Z"
+  },
+  "dead-a#8": {
+    "verdict": "ACCEPTED",
+    "notes": "twisted dead juniper obstacle, a thick sun-bleached trunk that reads as blocking",
+    "at": "2026-12-01T23:41:01.114Z"
+  },
+  "dead-a#4": {
+    "verdict": "ACCEPTED",
+    "notes": "leaning dead juniper obstacle, a second silhouette",
+    "at": "2026-12-01T23:41:01.163Z"
+  },
+  "dead-a#1": {
+    "verdict": "ACCEPTED",
+    "notes": "broken snag obstacle with two bare branches, like the map's badlands snags",
+    "at": "2026-12-01T23:41:01.213Z"
+  },
+  "dead-a#6": {
+    "verdict": "ACCEPTED",
+    "notes": "termite mound obstacle of red clay with holes, the map's termite mound at battle size",
+    "at": "2026-12-01T23:41:01.263Z"
+  },
+  "dead-a#7": {
+    "verdict": "ACCEPTED",
+    "notes": "dense dry dead bush obstacle",
+    "at": "2026-12-01T23:41:01.312Z"
+  },
+  "dead-a#5": {
+    "verdict": "ACCEPTED",
+    "notes": "edge look: a second broken snag beside the field",
+    "at": "2026-12-01T23:41:01.361Z"
+  },
+  "dead-a#3": {
+    "verdict": "ACCEPTED",
+    "notes": "edge look: a thin dead bush beside the field",
+    "at": "2026-12-01T23:41:01.413Z"
+  },
+  "dead-a#0": {
+    "verdict": "REJECTED",
+    "notes": "branches curl into cartoon swirls; reads as a spooky storybook tree, not a juniper",
+    "at": "2026-12-01T23:41:01.464Z"
+  },
+  "dead-a#2": {
+    "verdict": "REJECTED",
+    "notes": "a near copy of #6, the termite mound; not needed",
+    "at": "2026-12-01T23:41:01.515Z"
+  },
+  "buttes-c#0": {
+    "verdict": "ACCEPTED",
+    "notes": "far buttes and a broad mesa, every top a lit oval seen from a little above like the map's buttes, clean transparent; used cropped to its opaque rows 85-127",
+    "at": "2026-12-01T23:41:01.566Z"
+  },
+  "rocks-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "banded red rock block with pale strata, its flat top seen from a little above like the map's buttes",
+    "at": "2026-12-01T23:42:42.799Z"
+  },
+  "rocks-a#4": {
+    "verdict": "ACCEPTED",
+    "notes": "heap of three red rocks obstacle",
+    "at": "2026-12-01T23:42:42.848Z"
+  },
+  "rocks-a#8": {
+    "verdict": "ACCEPTED",
+    "notes": "hoodoo with a flat cap rock obstacle, banded",
+    "at": "2026-12-01T23:42:42.898Z"
+  },
+  "rocks-a#12": {
+    "verdict": "ACCEPTED",
+    "notes": "big red boulder with cracks obstacle",
+    "at": "2026-12-01T23:42:42.948Z"
+  },
+  "rocks-a#7": {
+    "verdict": "ACCEPTED",
+    "notes": "edge look: a low heap of red rocks beside the field",
+    "at": "2026-12-01T23:42:42.999Z"
+  },
+  "rocks-a#1": {
+    "verdict": "REJECTED",
+    "notes": "a near copy of #0",
+    "at": "2026-12-01T23:42:43.049Z"
+  },
+  "rocks-a#2": {
+    "verdict": "REJECTED",
+    "notes": "a near copy of #0",
+    "at": "2026-12-01T23:42:43.099Z"
+  },
+  "rocks-a#3": {
+    "verdict": "REJECTED",
+    "notes": "a near copy of #0",
+    "at": "2026-12-01T23:42:43.150Z"
+  },
+  "rocks-a#5": {
+    "verdict": "REJECTED",
+    "notes": "a near copy of #4",
+    "at": "2026-12-01T23:42:43.200Z"
+  },
+  "rocks-a#6": {
+    "verdict": "REJECTED",
+    "notes": "leaning slabs, not needed beside #4",
+    "at": "2026-12-01T23:42:43.247Z"
+  },
+  "rocks-a#9": {
+    "verdict": "REJECTED",
+    "notes": "a hoodoo with a pinched waist, weaker than #8",
+    "at": "2026-12-01T23:42:43.297Z"
+  },
+  "rocks-a#10": {
+    "verdict": "REJECTED",
+    "notes": "a near copy of #8",
+    "at": "2026-12-01T23:42:43.345Z"
+  },
+  "rocks-a#11": {
+    "verdict": "REJECTED",
+    "notes": "a near copy of #8",
+    "at": "2026-12-01T23:42:43.394Z"
+  },
+  "rocks-a#13": {
+    "verdict": "REJECTED",
+    "notes": "a smooth round ball; reads as an orange",
+    "at": "2026-12-01T23:42:43.447Z"
+  },
+  "rocks-a#14": {
+    "verdict": "REJECTED",
+    "notes": "a squat dome, weaker than #12",
+    "at": "2026-12-01T23:42:43.499Z"
+  },
+  "rocks-a#15": {
+    "verdict": "REJECTED",
+    "notes": "a round ball, a near copy of #12",
+    "at": "2026-12-01T23:42:43.548Z"
+  },
+  "decals-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "a dark forked crack in dry clay",
+    "at": "2026-12-01T23:47:18.447Z"
+  },
+  "decals-a#1": {
+    "verdict": "REJECTED",
+    "notes": "a repeat of a picked look (crack, pebbles, salt, dust or twig), or a dust swirl that reads as smoke",
+    "at": "2026-12-01T23:47:18.514Z"
+  },
+  "decals-a#2": {
+    "verdict": "REJECTED",
+    "notes": "a repeat of a picked look (crack, pebbles, salt, dust or twig), or a dust swirl that reads as smoke",
+    "at": "2026-12-01T23:47:18.574Z"
+  },
+  "decals-a#3": {
+    "verdict": "ACCEPTED",
+    "notes": "a long split crack",
+    "at": "2026-12-01T23:47:18.635Z"
+  },
+  "decals-a#4": {
+    "verdict": "ACCEPTED",
+    "notes": "thin joined cracks making small polygons, the dry lake bed in little",
+    "at": "2026-12-01T23:47:18.696Z"
+  },
+  "decals-a#5": {
+    "verdict": "ACCEPTED",
+    "notes": "a scatter of red pebbles",
+    "at": "2026-12-01T23:47:18.755Z"
+  },
+  "decals-a#6": {
+    "verdict": "REJECTED",
+    "notes": "in the battle the flaky salt square reads as white popcorn on the clay; dropped after the screenshot review",
+    "at": "2026-12-01T23:54:26.402Z"
+  },
+  "decals-a#7": {
+    "verdict": "REJECTED",
+    "notes": "a repeat of a picked look (crack, pebbles, salt, dust or twig), or a dust swirl that reads as smoke",
+    "at": "2026-12-01T23:47:18.873Z"
+  },
+  "decals-a#8": {
+    "verdict": "REJECTED",
+    "notes": "a repeat of a picked look (crack, pebbles, salt, dust or twig), or a dust swirl that reads as smoke",
+    "at": "2026-12-01T23:47:18.931Z"
+  },
+  "decals-a#9": {
+    "verdict": "ACCEPTED",
+    "notes": "many small red pebbles",
+    "at": "2026-12-01T23:47:18.991Z"
+  },
+  "decals-a#10": {
+    "verdict": "REJECTED",
+    "notes": "a repeat of a picked look (crack, pebbles, salt, dust or twig), or a dust swirl that reads as smoke",
+    "at": "2026-12-01T23:47:19.056Z"
+  },
+  "decals-a#11": {
+    "verdict": "REJECTED",
+    "notes": "a repeat of a picked look (crack, pebbles, salt, dust or twig), or a dust swirl that reads as smoke",
+    "at": "2026-12-01T23:47:19.115Z"
+  },
+  "decals-a#12": {
+    "verdict": "REJECTED",
+    "notes": "in the battle the salt crust reads as a white sugar cube on the clay; dropped after the screenshot review",
+    "at": "2026-12-01T23:54:26.326Z"
+  },
+  "decals-a#13": {
+    "verdict": "REJECTED",
+    "notes": "a repeat of a picked look (crack, pebbles, salt, dust or twig), or a dust swirl that reads as smoke",
+    "at": "2026-12-01T23:47:19.238Z"
+  },
+  "decals-a#14": {
+    "verdict": "ACCEPTED",
+    "notes": "a dry grey twig",
+    "at": "2026-12-01T23:47:19.300Z"
+  },
+  "decals-a#15": {
+    "verdict": "REJECTED",
+    "notes": "a repeat of a picked look (crack, pebbles, salt, dust or twig), or a dust swirl that reads as smoke",
+    "at": "2026-12-01T23:47:19.358Z"
+  },
+  "decals-a#16": {
+    "verdict": "REJECTED",
+    "notes": "a repeat of a picked look (crack, pebbles, salt, dust or twig), or a dust swirl that reads as smoke",
+    "at": "2026-12-01T23:47:19.419Z"
+  },
+  "decals-a#17": {
+    "verdict": "ACCEPTED",
+    "notes": "a small net of polygon cracks",
+    "at": "2026-12-01T23:47:19.479Z"
+  },
+  "decals-a#18": {
+    "verdict": "REJECTED",
+    "notes": "a repeat of a picked look (crack, pebbles, salt, dust or twig), or a dust swirl that reads as smoke",
+    "at": "2026-12-01T23:47:19.539Z"
+  },
+  "decals-a#19": {
+    "verdict": "REJECTED",
+    "notes": "a repeat of a picked look (crack, pebbles, salt, dust or twig), or a dust swirl that reads as smoke",
+    "at": "2026-12-01T23:47:19.601Z"
+  },
+  "decals-a#20": {
+    "verdict": "REJECTED",
+    "notes": "a repeat of a picked look (crack, pebbles, salt, dust or twig), or a dust swirl that reads as smoke",
+    "at": "2026-12-01T23:47:19.658Z"
+  },
+  "decals-a#21": {
+    "verdict": "REJECTED",
+    "notes": "a repeat of a picked look (crack, pebbles, salt, dust or twig), or a dust swirl that reads as smoke",
+    "at": "2026-12-01T23:47:19.722Z"
+  },
+  "decals-a#22": {
+    "verdict": "REJECTED",
+    "notes": "a repeat of a picked look (crack, pebbles, salt, dust or twig), or a dust swirl that reads as smoke",
+    "at": "2026-12-01T23:47:19.781Z"
+  },
+  "decals-a#23": {
+    "verdict": "REJECTED",
+    "notes": "a repeat of a picked look (crack, pebbles, salt, dust or twig), or a dust swirl that reads as smoke",
+    "at": "2026-12-01T23:47:19.844Z"
+  },
+  "decals-a#24": {
+    "verdict": "REJECTED",
+    "notes": "a repeat of a picked look (crack, pebbles, salt, dust or twig), or a dust swirl that reads as smoke",
+    "at": "2026-12-01T23:47:19.905Z"
+  },
+  "decals-a#25": {
+    "verdict": "REJECTED",
+    "notes": "a repeat of a picked look (crack, pebbles, salt, dust or twig), or a dust swirl that reads as smoke",
+    "at": "2026-12-01T23:47:19.967Z"
+  },
+  "decals-a#26": {
+    "verdict": "REJECTED",
+    "notes": "a repeat of a picked look (crack, pebbles, salt, dust or twig), or a dust swirl that reads as smoke",
+    "at": "2026-12-01T23:47:20.028Z"
+  },
+  "decals-a#27": {
+    "verdict": "ACCEPTED",
+    "notes": "four red pebbles, a third pebble look",
+    "at": "2026-12-01T23:47:20.090Z"
+  },
+  "decals-a#28": {
+    "verdict": "REJECTED",
+    "notes": "a repeat of a picked look (crack, pebbles, salt, dust or twig), or a dust swirl that reads as smoke",
+    "at": "2026-12-01T23:47:20.152Z"
+  },
+  "decals-a#29": {
+    "verdict": "ACCEPTED",
+    "notes": "a soft puff of pale dust",
+    "at": "2026-12-01T23:47:20.213Z"
+  },
+  "decals-a#30": {
+    "verdict": "REJECTED",
+    "notes": "a repeat of a picked look (crack, pebbles, salt, dust or twig), or a dust swirl that reads as smoke",
+    "at": "2026-12-01T23:47:20.279Z"
+  },
+  "decals-a#31": {
+    "verdict": "REJECTED",
+    "notes": "a repeat of a picked look (crack, pebbles, salt, dust or twig), or a dust swirl that reads as smoke",
+    "at": "2026-12-01T23:47:20.342Z"
+  },
+  "decals-a#32": {
+    "verdict": "REJECTED",
+    "notes": "a repeat of a picked look (crack, pebbles, salt, dust or twig), or a dust swirl that reads as smoke",
+    "at": "2026-12-01T23:47:20.404Z"
+  },
+  "decals-a#33": {
+    "verdict": "ACCEPTED",
+    "notes": "a bold forked crack, a third crack look",
+    "at": "2026-12-01T23:47:20.472Z"
+  },
+  "decals-a#34": {
+    "verdict": "REJECTED",
+    "notes": "a repeat of a picked look (crack, pebbles, salt, dust or twig), or a dust swirl that reads as smoke",
+    "at": "2026-12-01T23:47:20.535Z"
+  },
+  "decals-a#35": {
+    "verdict": "REJECTED",
+    "notes": "a repeat of a picked look (crack, pebbles, salt, dust or twig), or a dust swirl that reads as smoke",
+    "at": "2026-12-01T23:47:20.596Z"
+  },
+  "decals-a#36": {
+    "verdict": "REJECTED",
+    "notes": "a repeat of a picked look (crack, pebbles, salt, dust or twig), or a dust swirl that reads as smoke",
+    "at": "2026-12-01T23:47:20.665Z"
+  },
+  "decals-a#37": {
+    "verdict": "REJECTED",
+    "notes": "a repeat of a picked look (crack, pebbles, salt, dust or twig), or a dust swirl that reads as smoke",
+    "at": "2026-12-01T23:47:20.728Z"
+  },
+  "decals-a#38": {
+    "verdict": "REJECTED",
+    "notes": "a repeat of a picked look (crack, pebbles, salt, dust or twig), or a dust swirl that reads as smoke",
+    "at": "2026-12-01T23:47:20.794Z"
+  },
+  "decals-a#39": {
+    "verdict": "REJECTED",
+    "notes": "a repeat of a picked look (crack, pebbles, salt, dust or twig), or a dust swirl that reads as smoke",
+    "at": "2026-12-01T23:47:20.855Z"
+  },
+  "decals-a#40": {
+    "verdict": "REJECTED",
+    "notes": "a repeat of a picked look (crack, pebbles, salt, dust or twig), or a dust swirl that reads as smoke",
+    "at": "2026-12-01T23:47:20.917Z"
+  },
+  "decals-a#41": {
+    "verdict": "REJECTED",
+    "notes": "a repeat of a picked look (crack, pebbles, salt, dust or twig), or a dust swirl that reads as smoke",
+    "at": "2026-12-01T23:47:20.978Z"
+  },
+  "decals-a#42": {
+    "verdict": "REJECTED",
+    "notes": "a repeat of a picked look (crack, pebbles, salt, dust or twig), or a dust swirl that reads as smoke",
+    "at": "2026-12-01T23:47:21.039Z"
+  },
+  "decals-a#43": {
+    "verdict": "REJECTED",
+    "notes": "a repeat of a picked look (crack, pebbles, salt, dust or twig), or a dust swirl that reads as smoke",
+    "at": "2026-12-01T23:47:21.099Z"
+  },
+  "decals-a#44": {
+    "verdict": "REJECTED",
+    "notes": "a repeat of a picked look (crack, pebbles, salt, dust or twig), or a dust swirl that reads as smoke",
+    "at": "2026-12-01T23:47:21.160Z"
+  },
+  "decals-a#45": {
+    "verdict": "REJECTED",
+    "notes": "a repeat of a picked look (crack, pebbles, salt, dust or twig), or a dust swirl that reads as smoke",
+    "at": "2026-12-01T23:47:21.222Z"
+  },
+  "decals-a#46": {
+    "verdict": "REJECTED",
+    "notes": "a repeat of a picked look (crack, pebbles, salt, dust or twig), or a dust swirl that reads as smoke",
+    "at": "2026-12-01T23:47:21.280Z"
+  },
+  "decals-a#47": {
+    "verdict": "REJECTED",
+    "notes": "a repeat of a picked look (crack, pebbles, salt, dust or twig), or a dust swirl that reads as smoke",
+    "at": "2026-12-01T23:47:21.337Z"
+  },
+  "decals-a#48": {
+    "verdict": "REJECTED",
+    "notes": "a repeat of a picked look (crack, pebbles, salt, dust or twig), or a dust swirl that reads as smoke",
+    "at": "2026-12-01T23:47:21.403Z"
+  },
+  "decals-a#49": {
+    "verdict": "REJECTED",
+    "notes": "a repeat of a picked look (crack, pebbles, salt, dust or twig), or a dust swirl that reads as smoke",
+    "at": "2026-12-01T23:47:21.462Z"
+  },
+  "decals-a#50": {
+    "verdict": "REJECTED",
+    "notes": "a repeat of a picked look (crack, pebbles, salt, dust or twig), or a dust swirl that reads as smoke",
+    "at": "2026-12-01T23:47:21.522Z"
+  },
+  "decals-a#51": {
+    "verdict": "REJECTED",
+    "notes": "a repeat of a picked look (crack, pebbles, salt, dust or twig), or a dust swirl that reads as smoke",
+    "at": "2026-12-01T23:47:21.585Z"
+  },
+  "decals-a#52": {
+    "verdict": "REJECTED",
+    "notes": "a repeat of a picked look (crack, pebbles, salt, dust or twig), or a dust swirl that reads as smoke",
+    "at": "2026-12-01T23:47:21.647Z"
+  },
+  "decals-a#53": {
+    "verdict": "REJECTED",
+    "notes": "a repeat of a picked look (crack, pebbles, salt, dust or twig), or a dust swirl that reads as smoke",
+    "at": "2026-12-01T23:47:21.706Z"
+  },
+  "decals-a#54": {
+    "verdict": "REJECTED",
+    "notes": "a repeat of a picked look (crack, pebbles, salt, dust or twig), or a dust swirl that reads as smoke",
+    "at": "2026-12-01T23:47:21.768Z"
+  },
+  "decals-a#55": {
+    "verdict": "REJECTED",
+    "notes": "a repeat of a picked look (crack, pebbles, salt, dust or twig), or a dust swirl that reads as smoke",
+    "at": "2026-12-01T23:47:21.826Z"
+  },
+  "decals-a#56": {
+    "verdict": "REJECTED",
+    "notes": "a repeat of a picked look (crack, pebbles, salt, dust or twig), or a dust swirl that reads as smoke",
+    "at": "2026-12-01T23:47:21.885Z"
+  },
+  "decals-a#57": {
+    "verdict": "REJECTED",
+    "notes": "a repeat of a picked look (crack, pebbles, salt, dust or twig), or a dust swirl that reads as smoke",
+    "at": "2026-12-01T23:47:21.949Z"
+  },
+  "decals-a#58": {
+    "verdict": "REJECTED",
+    "notes": "a repeat of a picked look (crack, pebbles, salt, dust or twig), or a dust swirl that reads as smoke",
+    "at": "2026-12-01T23:47:22.016Z"
+  },
+  "decals-a#59": {
+    "verdict": "REJECTED",
+    "notes": "a repeat of a picked look (crack, pebbles, salt, dust or twig), or a dust swirl that reads as smoke",
+    "at": "2026-12-01T23:47:22.078Z"
+  },
+  "decals-a#60": {
+    "verdict": "REJECTED",
+    "notes": "a repeat of a picked look (crack, pebbles, salt, dust or twig), or a dust swirl that reads as smoke",
+    "at": "2026-12-01T23:47:22.142Z"
+  },
+  "decals-a#61": {
+    "verdict": "REJECTED",
+    "notes": "a repeat of a picked look (crack, pebbles, salt, dust or twig), or a dust swirl that reads as smoke",
+    "at": "2026-12-01T23:47:22.204Z"
+  },
+  "decals-a#62": {
+    "verdict": "REJECTED",
+    "notes": "a repeat of a picked look (crack, pebbles, salt, dust or twig), or a dust swirl that reads as smoke",
+    "at": "2026-12-01T23:47:22.266Z"
+  },
+  "decals-a#63": {
+    "verdict": "REJECTED",
+    "notes": "a repeat of a picked look (crack, pebbles, salt, dust or twig), or a dust swirl that reads as smoke",
+    "at": "2026-12-01T23:47:22.331Z"
+  },
+  "patch-a#0": {
+    "verdict": "REJECTED",
+    "notes": "on the already cracked battle ground the plate patches read as turtle shells and scales; replaced by the dust patches of patch-b after the screenshot review",
+    "at": "2026-12-01T23:57:26.574Z"
+  },
+  "patch-a#1": {
+    "verdict": "REJECTED",
+    "notes": "on the already cracked battle ground the plate patches read as turtle shells and scales; replaced by the dust patches of patch-b after the screenshot review",
+    "at": "2026-12-01T23:57:26.623Z"
+  },
+  "patch-a#2": {
+    "verdict": "REJECTED",
+    "notes": "not needed: a weaker or repeated cracked-mud shape",
+    "at": "2026-12-01T23:47:22.525Z"
+  },
+  "patch-a#3": {
+    "verdict": "REJECTED",
+    "notes": "not needed: a weaker or repeated cracked-mud shape",
+    "at": "2026-12-01T23:47:22.588Z"
+  },
+  "patch-a#4": {
+    "verdict": "REJECTED",
+    "notes": "sharp shards standing up, not flat",
+    "at": "2026-12-01T23:47:22.651Z"
+  },
+  "patch-a#5": {
+    "verdict": "REJECTED",
+    "notes": "concentric rings like a target",
+    "at": "2026-12-01T23:47:22.716Z"
+  },
+  "patch-a#6": {
+    "verdict": "REJECTED",
+    "notes": "neat oval cobbles; reads as a paved path",
+    "at": "2026-12-01T23:47:22.778Z"
+  },
+  "patch-a#7": {
+    "verdict": "REJECTED",
+    "notes": "not needed: a weaker or repeated cracked-mud shape",
+    "at": "2026-12-01T23:47:22.843Z"
+  },
+  "patch-a#8": {
+    "verdict": "REJECTED",
+    "notes": "on the already cracked battle ground the plate patches read as turtle shells and scales; replaced by the dust patches of patch-b after the screenshot review",
+    "at": "2026-12-01T23:57:26.672Z"
+  },
+  "patch-a#9": {
+    "verdict": "REJECTED",
+    "notes": "a tent-shaped slab with split lines",
+    "at": "2026-12-01T23:47:22.971Z"
+  },
+  "patch-a#10": {
+    "verdict": "REJECTED",
+    "notes": "concentric plates like a rose",
+    "at": "2026-12-01T23:47:23.035Z"
+  },
+  "patch-a#11": {
+    "verdict": "REJECTED",
+    "notes": "not needed: a weaker or repeated cracked-mud shape",
+    "at": "2026-12-01T23:47:23.098Z"
+  },
+  "patch-a#12": {
+    "verdict": "REJECTED",
+    "notes": "petal plates around a disc; reads as a flower",
+    "at": "2026-12-01T23:47:23.159Z"
+  },
+  "patch-a#13": {
+    "verdict": "REJECTED",
+    "notes": "on the already cracked battle ground the plate patches read as turtle shells and scales; replaced by the dust patches of patch-b after the screenshot review",
+    "at": "2026-12-01T23:57:26.721Z"
+  },
+  "patch-a#14": {
+    "verdict": "REJECTED",
+    "notes": "not needed: a weaker or repeated cracked-mud shape",
+    "at": "2026-12-01T23:47:23.281Z"
+  },
+  "patch-a#15": {
+    "verdict": "REJECTED",
+    "notes": "not needed: a weaker or repeated cracked-mud shape",
+    "at": "2026-12-01T23:47:23.349Z"
+  },
+  "buttes-d#0": {
+    "verdict": "ACCEPTED",
+    "notes": "tall far buttes, spires and a broad mesa, every top a lit oval seen from a little above like the map's buttes, paler than the field; used cropped to its opaque rows 9-95",
+    "at": "2026-12-01T23:48:15.208Z"
+  },
+  "buttes-f#0": {
+    "verdict": "ACCEPTED",
+    "notes": "a low belt of eroded red hills with three small buttes, every top a lit oval seen from a little above; the calmest far layer; used cropped to its opaque rows 49-95",
+    "at": "2026-12-01T23:51:06.929Z"
+  },
+  "buttes-e#0": {
+    "verdict": "REJECTED",
+    "notes": "good view, but a tall mesa runs off the right edge as an 88-row cut wall; buttes-d already gives the tall look",
+    "at": "2026-12-01T23:51:06.992Z"
+  },
+  "patch-b#0": {
+    "verdict": "ACCEPTED",
+    "notes": "a soft lobed patch of pale trampled dust with scuffs",
+    "at": "2026-12-01T23:57:21.322Z"
+  },
+  "patch-b#1": {
+    "verdict": "REJECTED",
+    "notes": "a spiky splat, reads as a spill",
+    "at": "2026-12-01T23:57:21.373Z"
+  },
+  "patch-b#2": {
+    "verdict": "ACCEPTED",
+    "notes": "a long low drift of trampled dust",
+    "at": "2026-12-01T23:57:21.422Z"
+  },
+  "patch-b#3": {
+    "verdict": "REJECTED",
+    "notes": "blocky cut-out edges",
+    "at": "2026-12-01T23:57:21.472Z"
+  },
+  "patch-b#4": {
+    "verdict": "REJECTED",
+    "notes": "a hairy triangle",
+    "at": "2026-12-01T23:57:21.521Z"
+  },
+  "patch-b#5": {
+    "verdict": "REJECTED",
+    "notes": "fine, a repeat of #0",
+    "at": "2026-12-01T23:57:21.569Z"
+  },
+  "patch-b#6": {
+    "verdict": "REJECTED",
+    "notes": "a striped plank shape",
+    "at": "2026-12-01T23:57:21.620Z"
+  },
+  "patch-b#7": {
+    "verdict": "REJECTED",
+    "notes": "a heart shape",
+    "at": "2026-12-01T23:57:21.670Z"
+  },
+  "patch-b#8": {
+    "verdict": "ACCEPTED",
+    "notes": "a ragged dust patch with loose specks around it",
+    "at": "2026-12-01T23:57:21.722Z"
+  },
+  "patch-b#9": {
+    "verdict": "REJECTED",
+    "notes": "a smooth round blob with three dots; reads as a cookie",
+    "at": "2026-12-01T23:57:21.774Z"
+  },
+  "patch-b#10": {
+    "verdict": "REJECTED",
+    "notes": "a hairy oval",
+    "at": "2026-12-01T23:57:21.826Z"
+  },
+  "patch-b#11": {
+    "verdict": "REJECTED",
+    "notes": "a crescent moon",
+    "at": "2026-12-01T23:57:21.876Z"
+  },
+  "patch-b#12": {
+    "verdict": "REJECTED",
+    "notes": "a spiky splat",
+    "at": "2026-12-01T23:57:21.926Z"
+  },
+  "patch-b#13": {
+    "verdict": "REJECTED",
+    "notes": "a rounded square cushion",
+    "at": "2026-12-01T23:57:21.979Z"
+  },
+  "patch-b#14": {
+    "verdict": "REJECTED",
+    "notes": "a ring with a hole; reads as a doughnut",
+    "at": "2026-12-01T23:57:22.031Z"
+  },
+  "patch-b#15": {
+    "verdict": "ACCEPTED",
+    "notes": "a dust patch with three tiny red pebbles",
+    "at": "2026-12-01T23:57:22.092Z"
+  }
+}

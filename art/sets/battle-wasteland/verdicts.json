@@ -1,0 +1,572 @@
+{
+  "ridge-a#0": {
+    "verdict": "REJECTED",
+    "notes": "good burnt hills with dead trees, but a sun and clouds sit among the tree tops and a ground strip under the foot; no clean crop",
+    "at": "2026-12-01T23:42:14.952Z"
+  },
+  "ridge-b#0": {
+    "verdict": "REJECTED",
+    "notes": "near-black crags darker than the field, a glowing sun hole in the rock and a strip under the foot",
+    "at": "2026-12-01T23:42:15.001Z"
+  },
+  "ridge-c#0": {
+    "verdict": "REJECTED",
+    "notes": "no landscape: scribbled lines, black spikes, smoke columns and a dark strip",
+    "at": "2026-12-01T23:42:15.051Z"
+  },
+  "smoke-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "one chunky grey smoke cloud with a dark underside; used cropped (x 30-143, rows 3-49) with 51 recorded transparent pixels where a small white cloud touched its left puff",
+    "at": "2026-12-01T23:42:15.103Z"
+  },
+  "trees-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "charred stump obstacle with a jagged broken top and a dead twig",
+    "at": "2026-12-01T23:47:23.449Z"
+  },
+  "trees-a#1": {
+    "verdict": "ACCEPTED",
+    "notes": "burnt snag obstacle, a broken trunk with one bare branch",
+    "at": "2026-12-01T23:47:23.533Z"
+  },
+  "trees-a#2": {
+    "verdict": "ACCEPTED",
+    "notes": "dead grey oak obstacle with twisted bare branches",
+    "at": "2026-12-01T23:47:23.654Z"
+  },
+  "trees-a#3": {
+    "verdict": "ACCEPTED",
+    "notes": "edge look: a big charred stump beside the field",
+    "at": "2026-12-01T23:47:23.791Z"
+  },
+  "trees-a#4": {
+    "verdict": "REJECTED",
+    "notes": "a leaning bundle of charred sticks; not needed beside #5",
+    "at": "2026-12-01T23:47:23.881Z"
+  },
+  "trees-a#5": {
+    "verdict": "ACCEPTED",
+    "notes": "charred dead tree obstacle, a black forked trunk with ash on its lit side",
+    "at": "2026-12-01T23:47:23.950Z"
+  },
+  "trees-a#6": {
+    "verdict": "ACCEPTED",
+    "notes": "edge look: a broken stump with two stubs beside the field",
+    "at": "2026-12-01T23:47:24.023Z"
+  },
+  "trees-a#7": {
+    "verdict": "REJECTED",
+    "notes": "a thin snag, too slight to read as blocking",
+    "at": "2026-12-01T23:47:24.089Z"
+  },
+  "trees-a#8": {
+    "verdict": "REJECTED",
+    "notes": "a tangle of twisting trunks, busy at native size",
+    "at": "2026-12-01T23:47:24.147Z"
+  },
+  "ridge-d#0": {
+    "verdict": "REJECTED",
+    "notes": "one burnt hill at the left and an empty foot line for the other 300 px",
+    "at": "2026-12-01T23:48:15.259Z"
+  },
+  "ridge-e#0": {
+    "verdict": "REJECTED",
+    "notes": "the basalt crags match the map's, but the main summit is cut flat by the top edge and the range fills all 96 rows, darker than the field",
+    "at": "2026-12-01T23:48:15.308Z"
+  },
+  "ridge-f#0": {
+    "verdict": "ACCEPTED",
+    "notes": "low burnt ash hills with black dead trunks along the crests, a bigger rise at the right; used cropped to its opaque rows 24-90",
+    "at": "2026-12-01T23:48:15.359Z"
+  },
+  "rocks-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "scorched dark boulder obstacle with pale ash on its top",
+    "at": "2026-12-01T23:51:07.066Z"
+  },
+  "rocks-a#1": {
+    "verdict": "REJECTED",
+    "notes": "another scorched boulder, a repeat of #0; #3 is a plain dark egg",
+    "at": "2026-12-01T23:51:07.133Z"
+  },
+  "rocks-a#2": {
+    "verdict": "REJECTED",
+    "notes": "another scorched boulder, a repeat of #0; #3 is a plain dark egg",
+    "at": "2026-12-01T23:51:07.196Z"
+  },
+  "rocks-a#3": {
+    "verdict": "REJECTED",
+    "notes": "another scorched boulder, a repeat of #0; #3 is a plain dark egg",
+    "at": "2026-12-01T23:51:07.261Z"
+  },
+  "rocks-a#4": {
+    "verdict": "REJECTED",
+    "notes": "another ash rock heap, a repeat of #5",
+    "at": "2026-12-01T23:51:07.325Z"
+  },
+  "rocks-a#5": {
+    "verdict": "ACCEPTED",
+    "notes": "heap of three ash-grey rocks obstacle",
+    "at": "2026-12-01T23:51:07.390Z"
+  },
+  "rocks-a#6": {
+    "verdict": "ACCEPTED",
+    "notes": "edge look: an ash-grey rock heap beside the field",
+    "at": "2026-12-01T23:51:07.452Z"
+  },
+  "rocks-a#7": {
+    "verdict": "REJECTED",
+    "notes": "another ash rock heap, a repeat of #5",
+    "at": "2026-12-01T23:51:07.511Z"
+  },
+  "rocks-a#8": {
+    "verdict": "REJECTED",
+    "notes": "another log pile, a repeat of #9",
+    "at": "2026-12-01T23:51:07.571Z"
+  },
+  "rocks-a#9": {
+    "verdict": "ACCEPTED",
+    "notes": "pile of charred black logs obstacle",
+    "at": "2026-12-01T23:51:07.633Z"
+  },
+  "rocks-a#10": {
+    "verdict": "REJECTED",
+    "notes": "another log pile, a repeat of #9",
+    "at": "2026-12-01T23:51:07.695Z"
+  },
+  "rocks-a#11": {
+    "verdict": "REJECTED",
+    "notes": "another log pile, a repeat of #9",
+    "at": "2026-12-01T23:51:07.775Z"
+  },
+  "rocks-a#12": {
+    "verdict": "REJECTED",
+    "notes": "another jagged rock, a repeat of #14",
+    "at": "2026-12-01T23:51:07.851Z"
+  },
+  "rocks-a#13": {
+    "verdict": "REJECTED",
+    "notes": "another jagged rock, a repeat of #14",
+    "at": "2026-12-01T23:51:07.933Z"
+  },
+  "rocks-a#14": {
+    "verdict": "ACCEPTED",
+    "notes": "jagged sooty dark rock obstacle",
+    "at": "2026-12-01T23:51:08.011Z"
+  },
+  "rocks-a#15": {
+    "verdict": "REJECTED",
+    "notes": "another jagged rock, a repeat of #14",
+    "at": "2026-12-01T23:51:08.092Z"
+  },
+  "decals-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "a small drift of pale grey ash",
+    "at": "2026-12-01T23:51:08.162Z"
+  },
+  "decals-a#1": {
+    "verdict": "REJECTED",
+    "notes": "another ash drift, a repeat of a picked one",
+    "at": "2026-12-01T23:51:08.232Z"
+  },
+  "decals-a#2": {
+    "verdict": "REJECTED",
+    "notes": "another ash drift, a repeat of a picked one",
+    "at": "2026-12-01T23:51:08.294Z"
+  },
+  "decals-a#3": {
+    "verdict": "ACCEPTED",
+    "notes": "loose flakes of ash",
+    "at": "2026-12-01T23:51:08.355Z"
+  },
+  "decals-a#4": {
+    "verdict": "REJECTED",
+    "notes": "another ash drift, a repeat of a picked one",
+    "at": "2026-12-01T23:51:08.414Z"
+  },
+  "decals-a#5": {
+    "verdict": "ACCEPTED",
+    "notes": "a wider soft ash drift",
+    "at": "2026-12-01T23:51:08.485Z"
+  },
+  "decals-a#6": {
+    "verdict": "REJECTED",
+    "notes": "another ash drift, a repeat of a picked one",
+    "at": "2026-12-01T23:51:08.560Z"
+  },
+  "decals-a#7": {
+    "verdict": "REJECTED",
+    "notes": "another ash drift, a repeat of a picked one",
+    "at": "2026-12-01T23:51:08.621Z"
+  },
+  "decals-a#8": {
+    "verdict": "REJECTED",
+    "notes": "another cinder scatter, a repeat of #9 and #12",
+    "at": "2026-12-01T23:51:08.677Z"
+  },
+  "decals-a#9": {
+    "verdict": "ACCEPTED",
+    "notes": "black cinders around one dull ember",
+    "at": "2026-12-01T23:51:08.732Z"
+  },
+  "decals-a#10": {
+    "verdict": "REJECTED",
+    "notes": "another cinder scatter, a repeat of #9 and #12",
+    "at": "2026-12-01T23:51:08.789Z"
+  },
+  "decals-a#11": {
+    "verdict": "REJECTED",
+    "notes": "another cinder scatter, a repeat of #9 and #12",
+    "at": "2026-12-01T23:51:08.844Z"
+  },
+  "decals-a#12": {
+    "verdict": "ACCEPTED",
+    "notes": "scattered cinders with two dull embers",
+    "at": "2026-12-01T23:51:08.898Z"
+  },
+  "decals-a#13": {
+    "verdict": "REJECTED",
+    "notes": "another cinder scatter, a repeat of #9 and #12",
+    "at": "2026-12-01T23:51:08.949Z"
+  },
+  "decals-a#14": {
+    "verdict": "REJECTED",
+    "notes": "another cinder scatter, a repeat of #9 and #12",
+    "at": "2026-12-01T23:51:09.004Z"
+  },
+  "decals-a#15": {
+    "verdict": "REJECTED",
+    "notes": "another cinder scatter, a repeat of #9 and #12",
+    "at": "2026-12-01T23:51:09.061Z"
+  },
+  "decals-a#16": {
+    "verdict": "REJECTED",
+    "notes": "another crack, a repeat of #17 and #20",
+    "at": "2026-12-01T23:51:09.114Z"
+  },
+  "decals-a#17": {
+    "verdict": "ACCEPTED",
+    "notes": "a dark star crack in scorched earth",
+    "at": "2026-12-01T23:51:09.167Z"
+  },
+  "decals-a#18": {
+    "verdict": "REJECTED",
+    "notes": "another crack, a repeat of #17 and #20",
+    "at": "2026-12-01T23:51:09.220Z"
+  },
+  "decals-a#19": {
+    "verdict": "REJECTED",
+    "notes": "another crack, a repeat of #17 and #20",
+    "at": "2026-12-01T23:51:09.273Z"
+  },
+  "decals-a#20": {
+    "verdict": "ACCEPTED",
+    "notes": "a long dark crack",
+    "at": "2026-12-01T23:51:09.326Z"
+  },
+  "decals-a#21": {
+    "verdict": "REJECTED",
+    "notes": "another crack, a repeat of #17 and #20",
+    "at": "2026-12-01T23:51:09.379Z"
+  },
+  "decals-a#22": {
+    "verdict": "REJECTED",
+    "notes": "another crack, a repeat of #17 and #20",
+    "at": "2026-12-01T23:51:09.435Z"
+  },
+  "decals-a#23": {
+    "verdict": "REJECTED",
+    "notes": "another crack, a repeat of #17 and #20",
+    "at": "2026-12-01T23:51:09.488Z"
+  },
+  "decals-a#24": {
+    "verdict": "ACCEPTED",
+    "notes": "charred black twigs",
+    "at": "2026-12-01T23:51:09.542Z"
+  },
+  "decals-a#25": {
+    "verdict": "REJECTED",
+    "notes": "another charred twig, a repeat of #24 and #26",
+    "at": "2026-12-01T23:51:09.598Z"
+  },
+  "decals-a#26": {
+    "verdict": "ACCEPTED",
+    "notes": "a charred forked twig",
+    "at": "2026-12-01T23:51:09.651Z"
+  },
+  "decals-a#27": {
+    "verdict": "REJECTED",
+    "notes": "another charred twig, a repeat of #24 and #26",
+    "at": "2026-12-01T23:51:09.704Z"
+  },
+  "decals-a#28": {
+    "verdict": "REJECTED",
+    "notes": "another charred twig, a repeat of #24 and #26",
+    "at": "2026-12-01T23:51:09.758Z"
+  },
+  "decals-a#29": {
+    "verdict": "REJECTED",
+    "notes": "another charred twig, a repeat of #24 and #26",
+    "at": "2026-12-01T23:51:09.811Z"
+  },
+  "decals-a#30": {
+    "verdict": "REJECTED",
+    "notes": "another charred twig, a repeat of #24 and #26",
+    "at": "2026-12-01T23:51:09.864Z"
+  },
+  "decals-a#31": {
+    "verdict": "REJECTED",
+    "notes": "another charred twig, a repeat of #24 and #26",
+    "at": "2026-12-01T23:51:09.917Z"
+  },
+  "decals-a#32": {
+    "verdict": "REJECTED",
+    "notes": "another bone or bone chips, a repeat of #33; some too faint to read",
+    "at": "2026-12-01T23:51:09.969Z"
+  },
+  "decals-a#33": {
+    "verdict": "ACCEPTED",
+    "notes": "a small scorched bone",
+    "at": "2026-12-01T23:51:10.026Z"
+  },
+  "decals-a#34": {
+    "verdict": "REJECTED",
+    "notes": "another bone or bone chips, a repeat of #33; some too faint to read",
+    "at": "2026-12-01T23:51:10.083Z"
+  },
+  "decals-a#35": {
+    "verdict": "REJECTED",
+    "notes": "another bone or bone chips, a repeat of #33; some too faint to read",
+    "at": "2026-12-01T23:51:10.137Z"
+  },
+  "decals-a#36": {
+    "verdict": "REJECTED",
+    "notes": "another bone or bone chips, a repeat of #33; some too faint to read",
+    "at": "2026-12-01T23:51:10.189Z"
+  },
+  "decals-a#37": {
+    "verdict": "REJECTED",
+    "notes": "another bone or bone chips, a repeat of #33; some too faint to read",
+    "at": "2026-12-01T23:51:10.241Z"
+  },
+  "decals-a#38": {
+    "verdict": "REJECTED",
+    "notes": "another bone or bone chips, a repeat of #33; some too faint to read",
+    "at": "2026-12-01T23:51:10.293Z"
+  },
+  "decals-a#39": {
+    "verdict": "REJECTED",
+    "notes": "another bone or bone chips, a repeat of #33; some too faint to read",
+    "at": "2026-12-01T23:51:10.346Z"
+  },
+  "decals-a#40": {
+    "verdict": "ACCEPTED",
+    "notes": "a few grey pebbles",
+    "at": "2026-12-01T23:51:10.400Z"
+  },
+  "decals-a#41": {
+    "verdict": "REJECTED",
+    "notes": "another grey pebble look, a repeat of #40",
+    "at": "2026-12-01T23:51:10.455Z"
+  },
+  "decals-a#42": {
+    "verdict": "REJECTED",
+    "notes": "another grey pebble look, a repeat of #40",
+    "at": "2026-12-01T23:51:10.508Z"
+  },
+  "decals-a#43": {
+    "verdict": "REJECTED",
+    "notes": "another grey pebble look, a repeat of #40",
+    "at": "2026-12-01T23:51:10.561Z"
+  },
+  "decals-a#44": {
+    "verdict": "REJECTED",
+    "notes": "another grey pebble look, a repeat of #40",
+    "at": "2026-12-01T23:51:10.613Z"
+  },
+  "decals-a#45": {
+    "verdict": "REJECTED",
+    "notes": "another grey pebble look, a repeat of #40",
+    "at": "2026-12-01T23:51:10.671Z"
+  },
+  "decals-a#46": {
+    "verdict": "REJECTED",
+    "notes": "another grey pebble look, a repeat of #40",
+    "at": "2026-12-01T23:51:10.723Z"
+  },
+  "decals-a#47": {
+    "verdict": "REJECTED",
+    "notes": "another grey pebble look, a repeat of #40",
+    "at": "2026-12-01T23:51:10.777Z"
+  },
+  "decals-a#48": {
+    "verdict": "REJECTED",
+    "notes": "an ash drift with twigs or embers, a repeat of a picked look",
+    "at": "2026-12-01T23:51:10.830Z"
+  },
+  "decals-a#49": {
+    "verdict": "REJECTED",
+    "notes": "an ash drift with twigs or embers, a repeat of a picked look",
+    "at": "2026-12-01T23:51:10.882Z"
+  },
+  "decals-a#50": {
+    "verdict": "ACCEPTED",
+    "notes": "an ash drift with two embers",
+    "at": "2026-12-01T23:51:10.936Z"
+  },
+  "decals-a#51": {
+    "verdict": "REJECTED",
+    "notes": "an ash drift with twigs or embers, a repeat of a picked look",
+    "at": "2026-12-01T23:51:10.990Z"
+  },
+  "decals-a#52": {
+    "verdict": "REJECTED",
+    "notes": "an ash drift with twigs or embers, a repeat of a picked look",
+    "at": "2026-12-01T23:51:11.043Z"
+  },
+  "decals-a#53": {
+    "verdict": "REJECTED",
+    "notes": "an ash drift with twigs or embers, a repeat of a picked look",
+    "at": "2026-12-01T23:51:11.098Z"
+  },
+  "decals-a#54": {
+    "verdict": "REJECTED",
+    "notes": "an ash drift with twigs or embers, a repeat of a picked look",
+    "at": "2026-12-01T23:51:11.150Z"
+  },
+  "decals-a#55": {
+    "verdict": "REJECTED",
+    "notes": "an ash drift with twigs or embers, a repeat of a picked look",
+    "at": "2026-12-01T23:51:11.207Z"
+  },
+  "decals-a#56": {
+    "verdict": "REJECTED",
+    "notes": "a crack with cinders or pebbles, a repeat of a picked look",
+    "at": "2026-12-01T23:51:11.260Z"
+  },
+  "decals-a#57": {
+    "verdict": "REJECTED",
+    "notes": "a crack with cinders or pebbles, a repeat of a picked look",
+    "at": "2026-12-01T23:51:11.313Z"
+  },
+  "decals-a#58": {
+    "verdict": "REJECTED",
+    "notes": "a crack with cinders or pebbles, a repeat of a picked look",
+    "at": "2026-12-01T23:51:11.365Z"
+  },
+  "decals-a#59": {
+    "verdict": "REJECTED",
+    "notes": "a crack with cinders or pebbles, a repeat of a picked look",
+    "at": "2026-12-01T23:51:11.418Z"
+  },
+  "decals-a#60": {
+    "verdict": "REJECTED",
+    "notes": "a crack with cinders or pebbles, a repeat of a picked look",
+    "at": "2026-12-01T23:51:11.469Z"
+  },
+  "decals-a#61": {
+    "verdict": "REJECTED",
+    "notes": "a crack with cinders or pebbles, a repeat of a picked look",
+    "at": "2026-12-01T23:51:11.523Z"
+  },
+  "decals-a#62": {
+    "verdict": "REJECTED",
+    "notes": "a crack with cinders or pebbles, a repeat of a picked look",
+    "at": "2026-12-01T23:51:11.576Z"
+  },
+  "decals-a#63": {
+    "verdict": "REJECTED",
+    "notes": "a crack with cinders or pebbles, a repeat of a picked look",
+    "at": "2026-12-01T23:51:11.631Z"
+  },
+  "patch-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "a long patch of scorched earth with a pale ash rim",
+    "at": "2026-12-01T23:51:11.684Z"
+  },
+  "patch-a#1": {
+    "verdict": "REJECTED",
+    "notes": "not needed: a repeat of a picked patch shape",
+    "at": "2026-12-01T23:51:11.738Z"
+  },
+  "patch-a#2": {
+    "verdict": "ACCEPTED",
+    "notes": "a lobed scorched patch with dark spots",
+    "at": "2026-12-01T23:51:11.791Z"
+  },
+  "patch-a#3": {
+    "verdict": "REJECTED",
+    "notes": "not needed: a repeat of a picked patch shape",
+    "at": "2026-12-01T23:51:11.843Z"
+  },
+  "patch-a#4": {
+    "verdict": "REJECTED",
+    "notes": "not needed: a repeat of a picked patch shape",
+    "at": "2026-12-01T23:51:11.895Z"
+  },
+  "patch-a#5": {
+    "verdict": "REJECTED",
+    "notes": "broken into loose crumbs",
+    "at": "2026-12-01T23:51:11.951Z"
+  },
+  "patch-a#6": {
+    "verdict": "REJECTED",
+    "notes": "a spiky ball; reads as a sea urchin",
+    "at": "2026-12-01T23:51:12.002Z"
+  },
+  "patch-a#7": {
+    "verdict": "REJECTED",
+    "notes": "not needed: a repeat of a picked patch shape",
+    "at": "2026-12-01T23:51:12.062Z"
+  },
+  "patch-a#8": {
+    "verdict": "REJECTED",
+    "notes": "not needed: a repeat of a picked patch shape",
+    "at": "2026-12-01T23:51:12.118Z"
+  },
+  "patch-a#9": {
+    "verdict": "ACCEPTED",
+    "notes": "a scorched patch with an ash rim on its lit side",
+    "at": "2026-12-01T23:51:12.174Z"
+  },
+  "patch-a#10": {
+    "verdict": "REJECTED",
+    "notes": "not needed: a repeat of a picked patch shape",
+    "at": "2026-12-01T23:51:12.226Z"
+  },
+  "patch-a#11": {
+    "verdict": "REJECTED",
+    "notes": "a cross shape, too regular",
+    "at": "2026-12-01T23:51:12.286Z"
+  },
+  "patch-a#12": {
+    "verdict": "REJECTED",
+    "notes": "a cross shape, too regular",
+    "at": "2026-12-01T23:51:12.344Z"
+  },
+  "patch-a#13": {
+    "verdict": "ACCEPTED",
+    "notes": "a broad lobed scorched patch",
+    "at": "2026-12-01T23:51:12.400Z"
+  },
+  "patch-a#14": {
+    "verdict": "REJECTED",
+    "notes": "not needed: a repeat of a picked patch shape",
+    "at": "2026-12-01T23:51:12.453Z"
+  },
+  "patch-a#15": {
+    "verdict": "REJECTED",
+    "notes": "not needed: a repeat of a picked patch shape",
+    "at": "2026-12-01T23:51:12.507Z"
+  },
+  "ridge-g#0": {
+    "verdict": "ACCEPTED",
+    "notes": "calm rolling ash hills with a few black dead trunks on the crests, a bigger hill at the left; no smoke plume came out, the smoke clouds carry it; used cropped to its opaque rows 45-95",
+    "at": "2026-12-01T23:53:07.469Z"
+  },
+  "ridge-h#0": {
+    "verdict": "ACCEPTED",
+    "notes": "two small groups of far grey-violet basalt crags with faint ember cracks, like the map's wasteland mountains, gaps of far ground between; used cropped to its opaque box (x 6-399, rows 57-95)",
+    "at": "2026-12-01T23:53:07.564Z"
+  }
+}

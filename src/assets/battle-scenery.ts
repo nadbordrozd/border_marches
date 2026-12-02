@@ -109,6 +109,157 @@ const GRASS_OWN = {
   edgesOwn: [grass("edge-bush", 58, 50), grass("edge-rocks", 56, 49)],
 } as const;
 
+const sand = (file: string, w: number, h: number): ImageAsset =>
+  art("sand", file, w, h);
+
+/** The desert (set battle-sand, bead bzc.226). */
+const SAND_OWN = {
+  horizon: [
+    sand("horizon-a", 512, 51),
+    sand("horizon-b", 512, 51),
+    sand("horizon-c", 512, 49),
+  ],
+  clouds: [sand("cloud-a", 70, 26)],
+  obstacles: [
+    sand("palm", 58, 66),
+    sand("palm-leaning", 58, 66),
+    sand("saguaro", 49, 66),
+    sand("prickly-pear", 58, 54),
+    sand("column-cactus", 44, 66),
+    sand("bleached-rocks", 60, 54),
+    sand("sandstone-blocks", 58, 57),
+    sand("sandstone-spires", 54, 58),
+    sand("sandstone-boulders", 60, 52),
+  ],
+  decals: [
+    sand("ripples-a", 23, 12),
+    sand("ripples-b", 23, 14),
+    sand("bone-a", 18, 12),
+    sand("bone-b", 20, 18),
+    sand("ribs", 19, 17),
+    sand("pebbles-a", 19, 16),
+    sand("pebbles-b", 18, 14),
+    sand("pebbles-c", 18, 14),
+    sand("dry-grass", 18, 16),
+    sand("skull", 18, 16),
+    sand("pale-stones-a", 20, 16),
+    sand("pale-stones-b", 20, 13),
+  ],
+  patches: [
+    sand("trampled-a", 55, 40),
+    sand("trampled-b", 63, 43),
+    sand("trampled-c", 65, 45),
+    sand("trampled-d", 61, 40),
+  ],
+  edgesOwn: [
+    sand("edge-saguaro", 41, 66),
+    sand("edge-pear", 60, 53),
+    sand("edge-rocks", 60, 35),
+  ],
+} as const;
+
+const badlands = (file: string, w: number, h: number): ImageAsset =>
+  art("badlands", file, w, h);
+
+/**
+ * The badlands (set battle-badlands, bead bzc.226): a death-valley field
+ * of cracked clay and red dust under red buttes whose tops are seen a little
+ * from above, as on the map.
+ */
+const BADLANDS_OWN = {
+  horizon: [
+    badlands("horizon-a", 506, 43),
+    badlands("horizon-b", 512, 87),
+    badlands("horizon-c", 512, 47),
+  ],
+  obstacles: [
+    badlands("juniper", 44, 66),
+    badlands("juniper-leaning", 51, 62),
+    badlands("snag", 51, 62),
+    badlands("termite-mound", 52, 64),
+    badlands("dead-bush", 52, 47),
+    badlands("banded-rock", 60, 49),
+    badlands("red-rocks", 61, 60),
+    badlands("hoodoo", 40, 61),
+    badlands("red-boulder", 60, 55),
+  ],
+  decals: [
+    badlands("crack-a", 19, 19),
+    badlands("crack-b", 20, 13),
+    badlands("crack-c", 20, 20),
+    badlands("cracks-polygon", 20, 20),
+    badlands("cracks-net", 20, 20),
+    badlands("pebbles-a", 20, 19),
+    badlands("pebbles-b", 20, 20),
+    badlands("pebbles-c", 21, 19),
+    badlands("dust", 20, 20),
+    badlands("twig", 20, 18),
+  ],
+  patches: [
+    badlands("dust-a", 62, 41),
+    badlands("dust-b", 66, 31),
+    badlands("dust-c", 53, 36),
+    badlands("dust-d", 63, 42),
+  ],
+  edgesOwn: [
+    badlands("edge-snag", 52, 54),
+    badlands("edge-bush", 51, 50),
+    badlands("edge-rocks", 61, 55),
+  ],
+} as const;
+
+const wasteland = (file: string, w: number, h: number): ImageAsset =>
+  art("wasteland", file, w, h);
+
+/**
+ * The wasteland (set battle-wasteland, bead bzc.226, which folds in
+ * bzc.204's burnt snags and ash rocks): a burnt ridge under a smoky sky,
+ * charred trees and scorched rocks, ash and cinders on the ground.
+ */
+const WASTELAND_OWN = {
+  horizon: [
+    wasteland("horizon-a", 512, 67),
+    wasteland("horizon-b", 512, 51),
+    wasteland("horizon-c", 394, 39),
+  ],
+  clouds: [wasteland("smoke-a", 114, 47)],
+  obstacles: [
+    wasteland("charred-tree", 52, 60),
+    wasteland("dead-oak", 51, 60),
+    wasteland("burnt-snag", 41, 61),
+    wasteland("charred-stump", 45, 61),
+    wasteland("scorched-boulder", 56, 51),
+    wasteland("ash-rocks", 56, 52),
+    wasteland("charred-logs", 56, 47),
+    wasteland("sooty-rock", 50, 53),
+  ],
+  decals: [
+    wasteland("ash-a", 20, 16),
+    wasteland("ash-b", 20, 18),
+    wasteland("ash-flakes", 20, 18),
+    wasteland("cinders-a", 20, 18),
+    wasteland("cinders-b", 20, 18),
+    wasteland("crack-a", 18, 18),
+    wasteland("crack-b", 20, 17),
+    wasteland("twigs", 19, 20),
+    wasteland("twig", 18, 17),
+    wasteland("bone", 15, 16),
+    wasteland("pebbles", 19, 18),
+    wasteland("ash-embers", 20, 17),
+  ],
+  patches: [
+    wasteland("scorched-a", 62, 36),
+    wasteland("scorched-b", 51, 37),
+    wasteland("scorched-c", 52, 43),
+    wasteland("scorched-d", 52, 40),
+  ],
+  edgesOwn: [
+    wasteland("edge-stump", 47, 57),
+    wasteland("edge-broken-stump", 50, 60),
+    wasteland("edge-rocks", 56, 51),
+  ],
+} as const;
+
 const volcanic = (file: string, w: number, h: number): ImageAsset =>
   art("volcanic", file, w, h);
 
@@ -284,6 +435,54 @@ export const BATTLE_SCENERY: Readonly<
       ...mapDetails("grass"),
     ],
   },
+  sand: {
+    sky: ["#5ea8dc", "#70b2e0", "#84bde3", "#9ac8e4", "#b8d6e0"],
+    far: "#dcc28e",
+    horizon: SAND_OWN.horizon,
+    clouds: SAND_OWN.clouds,
+    obstacles: SAND_OWN.obstacles,
+    decals: SAND_OWN.decals,
+    patches: SAND_OWN.patches,
+    edges: [
+      ...SAND_OWN.edgesOwn,
+      ...treesOf("sand", "palm").slice(0, 3),
+      ...treesOf("sand", "barrel").slice(0, 2),
+      ...mapDetails("sand"),
+    ],
+  },
+  badlands: {
+    // A bleached hot sky; the haze at the horizon is warm dust.
+    sky: ["#6aa3cf", "#7daed3", "#92bad6", "#aac4d4", "#cdcbc2"],
+    far: "#c49268",
+    horizon: BADLANDS_OWN.horizon,
+    // One thin wisp of the desert's cloud: the sky stays nearly clear.
+    clouds: SAND_OWN.clouds,
+    obstacles: BADLANDS_OWN.obstacles,
+    decals: BADLANDS_OWN.decals,
+    patches: BADLANDS_OWN.patches,
+    edges: [
+      ...BADLANDS_OWN.edgesOwn,
+      ...treesOf("badlands", "deadwood").slice(0, 3),
+      ...treesOf("badlands", "deadbrush"),
+      ...mapDetails("badlands"),
+    ],
+  },
+  wasteland: {
+    // An overcast, smoky sky over the burnt ground.
+    sky: ["#7c7f85", "#888a8d", "#959592", "#a29f99", "#b0aaa0"],
+    far: "#767069",
+    horizon: WASTELAND_OWN.horizon,
+    clouds: WASTELAND_OWN.clouds,
+    obstacles: WASTELAND_OWN.obstacles,
+    decals: WASTELAND_OWN.decals,
+    patches: WASTELAND_OWN.patches,
+    edges: [
+      ...WASTELAND_OWN.edgesOwn,
+      ...treesOf("wasteland", "snag").slice(0, 3),
+      ...treesOf("wasteland", "deadoak").slice(0, 2),
+      ...mapDetails("wasteland"),
+    ],
+  },
   // A red-dark sky over black cones (the Heroes II volcanic mood).
   volcanic: {
     sky: ["#2a1216", "#3e161a", "#5a1c1c", "#78261e", "#963622"],
@@ -350,6 +549,9 @@ export const BATTLE_SCENERY_ASSETS: readonly ImageAsset[] = [
   ...GRASS_OWN.decals,
   ...GRASS_OWN.patches,
   ...GRASS_OWN.edgesOwn,
+  ...Object.values(SAND_OWN).flat(),
+  ...Object.values(BADLANDS_OWN).flat(),
+  ...Object.values(WASTELAND_OWN).flat(),
   ...VOLCANIC_OWN.horizon,
   ...VOLCANIC_OWN.clouds,
   ...VOLCANIC_OWN.obstacles,

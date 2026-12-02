@@ -1,0 +1,592 @@
+{
+  "dunes-a#0": {
+    "verdict": "REJECTED",
+    "notes": "an opaque black checker noise fills the sky down to the dune crests, and a sun; nothing usable to crop",
+    "at": "2026-12-01T23:37:26.675Z"
+  },
+  "dunes-b#0": {
+    "verdict": "REJECTED",
+    "notes": "the dunes and pyramid stand on a floating island with a ragged cut edge, beside a big sun and a row of loose squares",
+    "at": "2026-12-01T23:37:26.721Z"
+  },
+  "dunes-c#0": {
+    "verdict": "REJECTED",
+    "notes": "a sun, white sparkles across the sand and grey-olive shadow slopes that read as rock, not sand",
+    "at": "2026-12-01T23:37:26.768Z"
+  },
+  "cloud-a#0": {
+    "verdict": "REJECTED",
+    "notes": "an opaque checker noise sky around the cloud and a ground strip with little trees under it",
+    "at": "2026-12-01T23:37:26.817Z"
+  },
+  "plants-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "date palm obstacle: fat frond crown on a ringed trunk, reads as one blocking hex like the map palms",
+    "at": "2026-12-01T23:41:00.668Z"
+  },
+  "plants-a#4": {
+    "verdict": "ACCEPTED",
+    "notes": "leaning date palm obstacle, a second palm silhouette",
+    "at": "2026-12-01T23:41:00.716Z"
+  },
+  "plants-a#5": {
+    "verdict": "ACCEPTED",
+    "notes": "saguaro obstacle with three arms, the map's saguaro at battle size",
+    "at": "2026-12-01T23:41:00.765Z"
+  },
+  "plants-a#6": {
+    "verdict": "ACCEPTED",
+    "notes": "prickly pear obstacle, a wide clump of pads with pink fruit",
+    "at": "2026-12-01T23:41:00.814Z"
+  },
+  "plants-a#7": {
+    "verdict": "ACCEPTED",
+    "notes": "column cactus cluster obstacle",
+    "at": "2026-12-01T23:41:00.864Z"
+  },
+  "plants-a#1": {
+    "verdict": "ACCEPTED",
+    "notes": "edge look: a slimmer saguaro standing beside the field",
+    "at": "2026-12-01T23:41:00.913Z"
+  },
+  "plants-a#2": {
+    "verdict": "ACCEPTED",
+    "notes": "edge look: a loose prickly pear clump beside the field",
+    "at": "2026-12-01T23:41:00.964Z"
+  },
+  "plants-a#3": {
+    "verdict": "REJECTED",
+    "notes": "a near copy of #7, the column cluster; not needed",
+    "at": "2026-12-01T23:41:01.015Z"
+  },
+  "plants-a#8": {
+    "verdict": "REJECTED",
+    "notes": "spiky fan crown of thin fronds, busy and noisy at native size next to #0",
+    "at": "2026-12-01T23:41:01.065Z"
+  },
+  "dunes-d#0": {
+    "verdict": "REJECTED",
+    "notes": "stars and a sun in the sky, a platform rail with posts along the foot, chocolate-brown shadows over the right half; the usable strip is only 30 px tall",
+    "at": "2026-12-01T23:42:14.755Z"
+  },
+  "dunes-e#0": {
+    "verdict": "REJECTED",
+    "notes": "no landscape: loose platformer blocks, huts and black shards floating in the sky",
+    "at": "2026-12-01T23:42:14.804Z"
+  },
+  "dunes-f#0": {
+    "verdict": "REJECTED",
+    "notes": "a big sun, a black pyramid, a white snowy slope and black wedges; muddy grey-brown palette",
+    "at": "2026-12-01T23:42:14.852Z"
+  },
+  "cloud-b#0": {
+    "verdict": "ACCEPTED",
+    "notes": "one thin flat-bottomed fair-weather cloud with a trailing wisp; used cropped to the cloud alone (x 82-151, rows 4-29), away from a sun, small clouds and specks",
+    "at": "2026-12-01T23:42:14.902Z"
+  },
+  "rocks-a#5": {
+    "verdict": "ACCEPTED",
+    "notes": "heap of pale sun-bleached rocks obstacle",
+    "at": "2026-12-01T23:42:41.923Z"
+  },
+  "rocks-a#9": {
+    "verdict": "ACCEPTED",
+    "notes": "broken sandstone blocks obstacle, the table's sandstone block",
+    "at": "2026-12-01T23:42:41.972Z"
+  },
+  "rocks-a#14": {
+    "verdict": "ACCEPTED",
+    "notes": "wind-carved sandstone spires obstacle, tall enough to read as blocking",
+    "at": "2026-12-01T23:42:42.021Z"
+  },
+  "rocks-a#2": {
+    "verdict": "ACCEPTED",
+    "notes": "twin rounded sandstone boulders obstacle",
+    "at": "2026-12-01T23:42:42.070Z"
+  },
+  "rocks-a#6": {
+    "verdict": "ACCEPTED",
+    "notes": "edge look: low pale bleached rocks beside the field",
+    "at": "2026-12-01T23:42:42.179Z"
+  },
+  "rocks-a#0": {
+    "verdict": "REJECTED",
+    "notes": "a near copy of the style image, the map's layered sandstone boulder",
+    "at": "2026-12-01T23:42:42.243Z"
+  },
+  "rocks-a#1": {
+    "verdict": "REJECTED",
+    "notes": "a lone dome with a shell pattern; reads as a turtle shell or a bun",
+    "at": "2026-12-01T23:42:42.294Z"
+  },
+  "rocks-a#3": {
+    "verdict": "REJECTED",
+    "notes": "too low and flat to read as blocking beside a stack",
+    "at": "2026-12-01T23:42:42.343Z"
+  },
+  "rocks-a#4": {
+    "verdict": "REJECTED",
+    "notes": "a fine leaning rock, not needed beside #5",
+    "at": "2026-12-01T23:42:42.394Z"
+  },
+  "rocks-a#7": {
+    "verdict": "REJECTED",
+    "notes": "a cone heap that reads as a termite mound; not needed",
+    "at": "2026-12-01T23:42:42.443Z"
+  },
+  "rocks-a#8": {
+    "verdict": "REJECTED",
+    "notes": "an isometric cube with a stray pebble beside it",
+    "at": "2026-12-01T23:42:42.496Z"
+  },
+  "rocks-a#10": {
+    "verdict": "REJECTED",
+    "notes": "a sawn brick bar, not a rock",
+    "at": "2026-12-01T23:42:42.549Z"
+  },
+  "rocks-a#11": {
+    "verdict": "REJECTED",
+    "notes": "a chair-like carved block, reads as furniture",
+    "at": "2026-12-01T23:42:42.600Z"
+  },
+  "rocks-a#12": {
+    "verdict": "REJECTED",
+    "notes": "fine spires, a weaker take of #14",
+    "at": "2026-12-01T23:42:42.650Z"
+  },
+  "rocks-a#13": {
+    "verdict": "REJECTED",
+    "notes": "a thin twisted hoodoo, too slight to read as blocking",
+    "at": "2026-12-01T23:42:42.699Z"
+  },
+  "rocks-a#15": {
+    "verdict": "REJECTED",
+    "notes": "a leaning layered slab, odd silhouette at native size",
+    "at": "2026-12-01T23:42:42.750Z"
+  },
+  "decals-a#0": {
+    "verdict": "REJECTED",
+    "notes": "another wind-ripple take, a weaker or repeated look of #2 and #3; several read as wind gusts",
+    "at": "2026-12-01T23:47:14.255Z"
+  },
+  "decals-a#1": {
+    "verdict": "REJECTED",
+    "notes": "another wind-ripple take, a weaker or repeated look of #2 and #3; several read as wind gusts",
+    "at": "2026-12-01T23:47:14.303Z"
+  },
+  "decals-a#2": {
+    "verdict": "ACCEPTED",
+    "notes": "two long wind ripples, a second ripple look",
+    "at": "2026-12-01T23:47:14.352Z"
+  },
+  "decals-a#3": {
+    "verdict": "ACCEPTED",
+    "notes": "three soft wind ripples, flat and calm on the sand",
+    "at": "2026-12-01T23:47:14.400Z"
+  },
+  "decals-a#4": {
+    "verdict": "REJECTED",
+    "notes": "another wind-ripple take, a weaker or repeated look of #2 and #3; several read as wind gusts",
+    "at": "2026-12-01T23:47:14.450Z"
+  },
+  "decals-a#5": {
+    "verdict": "REJECTED",
+    "notes": "another wind-ripple take, a weaker or repeated look of #2 and #3; several read as wind gusts",
+    "at": "2026-12-01T23:47:14.502Z"
+  },
+  "decals-a#6": {
+    "verdict": "REJECTED",
+    "notes": "another wind-ripple take, a weaker or repeated look of #2 and #3; several read as wind gusts",
+    "at": "2026-12-01T23:47:14.552Z"
+  },
+  "decals-a#7": {
+    "verdict": "REJECTED",
+    "notes": "another wind-ripple take, a weaker or repeated look of #2 and #3; several read as wind gusts",
+    "at": "2026-12-01T23:47:14.601Z"
+  },
+  "decals-a#8": {
+    "verdict": "ACCEPTED",
+    "notes": "a small bleached bone lying flat",
+    "at": "2026-12-01T23:47:14.651Z"
+  },
+  "decals-a#9": {
+    "verdict": "REJECTED",
+    "notes": "another bleached bone, a repeat of #8 and #13",
+    "at": "2026-12-01T23:47:14.700Z"
+  },
+  "decals-a#10": {
+    "verdict": "ACCEPTED",
+    "notes": "a few curved bleached ribs",
+    "at": "2026-12-01T23:47:14.750Z"
+  },
+  "decals-a#11": {
+    "verdict": "REJECTED",
+    "notes": "another bleached bone, a repeat of #8 and #13",
+    "at": "2026-12-01T23:47:14.800Z"
+  },
+  "decals-a#12": {
+    "verdict": "REJECTED",
+    "notes": "another bleached bone, a repeat of #8 and #13",
+    "at": "2026-12-01T23:47:14.850Z"
+  },
+  "decals-a#13": {
+    "verdict": "ACCEPTED",
+    "notes": "a second bleached bone, turned the other way",
+    "at": "2026-12-01T23:47:14.899Z"
+  },
+  "decals-a#14": {
+    "verdict": "REJECTED",
+    "notes": "another bleached bone, a repeat of #8 and #13",
+    "at": "2026-12-01T23:47:14.949Z"
+  },
+  "decals-a#15": {
+    "verdict": "REJECTED",
+    "notes": "another bleached bone, a repeat of #8 and #13",
+    "at": "2026-12-01T23:47:14.999Z"
+  },
+  "decals-a#16": {
+    "verdict": "ACCEPTED",
+    "notes": "a scatter of brown pebbles",
+    "at": "2026-12-01T23:47:15.051Z"
+  },
+  "decals-a#17": {
+    "verdict": "REJECTED",
+    "notes": "another pebble scatter, a repeat of the three picked",
+    "at": "2026-12-01T23:47:15.102Z"
+  },
+  "decals-a#18": {
+    "verdict": "REJECTED",
+    "notes": "another pebble scatter, a repeat of the three picked",
+    "at": "2026-12-01T23:47:15.152Z"
+  },
+  "decals-a#19": {
+    "verdict": "REJECTED",
+    "notes": "another pebble scatter, a repeat of the three picked",
+    "at": "2026-12-01T23:47:15.202Z"
+  },
+  "decals-a#20": {
+    "verdict": "ACCEPTED",
+    "notes": "three brown pebbles, a second pebble look",
+    "at": "2026-12-01T23:47:15.251Z"
+  },
+  "decals-a#21": {
+    "verdict": "REJECTED",
+    "notes": "another pebble scatter, a repeat of the three picked",
+    "at": "2026-12-01T23:47:15.300Z"
+  },
+  "decals-a#22": {
+    "verdict": "REJECTED",
+    "notes": "another pebble scatter, a repeat of the three picked",
+    "at": "2026-12-01T23:47:15.351Z"
+  },
+  "decals-a#23": {
+    "verdict": "ACCEPTED",
+    "notes": "two small pebbles far apart, a third pebble look",
+    "at": "2026-12-01T23:47:15.406Z"
+  },
+  "decals-a#24": {
+    "verdict": "REJECTED",
+    "notes": "another dry grass tuft, fainter than #28",
+    "at": "2026-12-01T23:47:15.458Z"
+  },
+  "decals-a#25": {
+    "verdict": "REJECTED",
+    "notes": "another dry grass tuft, fainter than #28",
+    "at": "2026-12-01T23:47:15.509Z"
+  },
+  "decals-a#26": {
+    "verdict": "REJECTED",
+    "notes": "another dry grass tuft, fainter than #28",
+    "at": "2026-12-01T23:47:15.560Z"
+  },
+  "decals-a#27": {
+    "verdict": "REJECTED",
+    "notes": "another dry grass tuft, fainter than #28",
+    "at": "2026-12-01T23:47:15.615Z"
+  },
+  "decals-a#28": {
+    "verdict": "ACCEPTED",
+    "notes": "a tuft of dry yellow grass flat on the sand",
+    "at": "2026-12-01T23:47:15.666Z"
+  },
+  "decals-a#29": {
+    "verdict": "REJECTED",
+    "notes": "another dry grass tuft, fainter than #28",
+    "at": "2026-12-01T23:47:15.718Z"
+  },
+  "decals-a#30": {
+    "verdict": "REJECTED",
+    "notes": "another dry grass tuft, fainter than #28",
+    "at": "2026-12-01T23:47:15.769Z"
+  },
+  "decals-a#31": {
+    "verdict": "REJECTED",
+    "notes": "another dry grass tuft, fainter than #28",
+    "at": "2026-12-01T23:47:15.821Z"
+  },
+  "decals-a#32": {
+    "verdict": "REJECTED",
+    "notes": "another skull; one skull look is enough and front-facing skulls stare at the player",
+    "at": "2026-12-01T23:47:15.870Z"
+  },
+  "decals-a#33": {
+    "verdict": "REJECTED",
+    "notes": "another skull; one skull look is enough and front-facing skulls stare at the player",
+    "at": "2026-12-01T23:47:15.921Z"
+  },
+  "decals-a#34": {
+    "verdict": "REJECTED",
+    "notes": "another skull; one skull look is enough and front-facing skulls stare at the player",
+    "at": "2026-12-01T23:47:15.970Z"
+  },
+  "decals-a#35": {
+    "verdict": "REJECTED",
+    "notes": "another skull; one skull look is enough and front-facing skulls stare at the player",
+    "at": "2026-12-01T23:47:16.021Z"
+  },
+  "decals-a#36": {
+    "verdict": "REJECTED",
+    "notes": "another skull; one skull look is enough and front-facing skulls stare at the player",
+    "at": "2026-12-01T23:47:16.078Z"
+  },
+  "decals-a#37": {
+    "verdict": "REJECTED",
+    "notes": "another skull; one skull look is enough and front-facing skulls stare at the player",
+    "at": "2026-12-01T23:47:16.135Z"
+  },
+  "decals-a#38": {
+    "verdict": "REJECTED",
+    "notes": "another skull; one skull look is enough and front-facing skulls stare at the player",
+    "at": "2026-12-01T23:47:16.187Z"
+  },
+  "decals-a#39": {
+    "verdict": "ACCEPTED",
+    "notes": "the small bleached skull of a little animal, lying on its side",
+    "at": "2026-12-01T23:47:16.241Z"
+  },
+  "decals-a#40": {
+    "verdict": "REJECTED",
+    "notes": "another pale stone, a repeat of #41 and #47",
+    "at": "2026-12-01T23:47:16.295Z"
+  },
+  "decals-a#41": {
+    "verdict": "ACCEPTED",
+    "notes": "two pale sun-bleached stones",
+    "at": "2026-12-01T23:47:16.346Z"
+  },
+  "decals-a#42": {
+    "verdict": "REJECTED",
+    "notes": "another pale stone, a repeat of #41 and #47",
+    "at": "2026-12-01T23:47:16.398Z"
+  },
+  "decals-a#43": {
+    "verdict": "REJECTED",
+    "notes": "another pale stone, a repeat of #41 and #47",
+    "at": "2026-12-01T23:47:16.449Z"
+  },
+  "decals-a#44": {
+    "verdict": "REJECTED",
+    "notes": "another pale stone, a repeat of #41 and #47",
+    "at": "2026-12-01T23:47:16.502Z"
+  },
+  "decals-a#45": {
+    "verdict": "REJECTED",
+    "notes": "another pale stone, a repeat of #41 and #47",
+    "at": "2026-12-01T23:47:16.552Z"
+  },
+  "decals-a#46": {
+    "verdict": "REJECTED",
+    "notes": "another pale stone, a repeat of #41 and #47",
+    "at": "2026-12-01T23:47:16.604Z"
+  },
+  "decals-a#47": {
+    "verdict": "ACCEPTED",
+    "notes": "a pale flat stone with a small one beside it",
+    "at": "2026-12-01T23:47:16.654Z"
+  },
+  "decals-a#48": {
+    "verdict": "REJECTED",
+    "notes": "a repeat of a picked look (bone, ripple, grass, stone or skull)",
+    "at": "2026-12-01T23:47:16.703Z"
+  },
+  "decals-a#49": {
+    "verdict": "REJECTED",
+    "notes": "a repeat of a picked look (bone, ripple, grass, stone or skull)",
+    "at": "2026-12-01T23:47:16.753Z"
+  },
+  "decals-a#50": {
+    "verdict": "REJECTED",
+    "notes": "a repeat of a picked look (bone, ripple, grass, stone or skull)",
+    "at": "2026-12-01T23:47:16.804Z"
+  },
+  "decals-a#51": {
+    "verdict": "REJECTED",
+    "notes": "a repeat of a picked look (bone, ripple, grass, stone or skull)",
+    "at": "2026-12-01T23:47:16.854Z"
+  },
+  "decals-a#52": {
+    "verdict": "REJECTED",
+    "notes": "a repeat of a picked look (bone, ripple, grass, stone or skull)",
+    "at": "2026-12-01T23:47:16.903Z"
+  },
+  "decals-a#53": {
+    "verdict": "REJECTED",
+    "notes": "a repeat of a picked look (bone, ripple, grass, stone or skull)",
+    "at": "2026-12-01T23:47:16.954Z"
+  },
+  "decals-a#54": {
+    "verdict": "REJECTED",
+    "notes": "a repeat of a picked look (bone, ripple, grass, stone or skull)",
+    "at": "2026-12-01T23:47:17.005Z"
+  },
+  "decals-a#55": {
+    "verdict": "REJECTED",
+    "notes": "a repeat of a picked look (bone, ripple, grass, stone or skull)",
+    "at": "2026-12-01T23:47:17.056Z"
+  },
+  "decals-a#56": {
+    "verdict": "REJECTED",
+    "notes": "a repeat of a picked look (bone, ripple, grass, stone or skull)",
+    "at": "2026-12-01T23:47:17.110Z"
+  },
+  "decals-a#57": {
+    "verdict": "REJECTED",
+    "notes": "a repeat of a picked look (bone, ripple, grass, stone or skull)",
+    "at": "2026-12-01T23:47:17.161Z"
+  },
+  "decals-a#58": {
+    "verdict": "REJECTED",
+    "notes": "a repeat of a picked look (bone, ripple, grass, stone or skull)",
+    "at": "2026-12-01T23:47:17.211Z"
+  },
+  "decals-a#59": {
+    "verdict": "REJECTED",
+    "notes": "a repeat of a picked look (bone, ripple, grass, stone or skull)",
+    "at": "2026-12-01T23:47:17.260Z"
+  },
+  "decals-a#60": {
+    "verdict": "REJECTED",
+    "notes": "a repeat of a picked look (bone, ripple, grass, stone or skull)",
+    "at": "2026-12-01T23:47:17.312Z"
+  },
+  "decals-a#61": {
+    "verdict": "REJECTED",
+    "notes": "a repeat of a picked look (bone, ripple, grass, stone or skull)",
+    "at": "2026-12-01T23:47:17.362Z"
+  },
+  "decals-a#62": {
+    "verdict": "REJECTED",
+    "notes": "a repeat of a picked look (bone, ripple, grass, stone or skull)",
+    "at": "2026-12-01T23:47:17.412Z"
+  },
+  "decals-a#63": {
+    "verdict": "REJECTED",
+    "notes": "a repeat of a picked look (bone, ripple, grass, stone or skull)",
+    "at": "2026-12-01T23:47:17.462Z"
+  },
+  "patch-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "an oval patch of trampled darker sand with scuffs and two pebbles",
+    "at": "2026-12-01T23:47:17.512Z"
+  },
+  "patch-a#1": {
+    "verdict": "REJECTED",
+    "notes": "not needed: a repeat of a picked patch shape",
+    "at": "2026-12-01T23:47:17.568Z"
+  },
+  "patch-a#2": {
+    "verdict": "ACCEPTED",
+    "notes": "a long lobed patch of trampled sand",
+    "at": "2026-12-01T23:47:17.619Z"
+  },
+  "patch-a#3": {
+    "verdict": "REJECTED",
+    "notes": "not needed: a repeat of a picked patch shape",
+    "at": "2026-12-01T23:47:17.671Z"
+  },
+  "patch-a#4": {
+    "verdict": "REJECTED",
+    "notes": "not needed: a repeat of a picked patch shape",
+    "at": "2026-12-01T23:47:17.726Z"
+  },
+  "patch-a#5": {
+    "verdict": "REJECTED",
+    "notes": "not needed: a repeat of a picked patch shape",
+    "at": "2026-12-01T23:47:17.781Z"
+  },
+  "patch-a#6": {
+    "verdict": "ACCEPTED",
+    "notes": "an elongated scuffed patch with ragged ends",
+    "at": "2026-12-01T23:47:17.838Z"
+  },
+  "patch-a#7": {
+    "verdict": "REJECTED",
+    "notes": "not needed: a repeat of a picked patch shape",
+    "at": "2026-12-01T23:47:17.901Z"
+  },
+  "patch-a#8": {
+    "verdict": "REJECTED",
+    "notes": "not needed: a repeat of a picked patch shape",
+    "at": "2026-12-01T23:47:17.966Z"
+  },
+  "patch-a#9": {
+    "verdict": "REJECTED",
+    "notes": "a crescent: reads as a bitten cookie",
+    "at": "2026-12-01T23:47:18.028Z"
+  },
+  "patch-a#10": {
+    "verdict": "REJECTED",
+    "notes": "not needed: a repeat of a picked patch shape",
+    "at": "2026-12-01T23:47:18.087Z"
+  },
+  "patch-a#11": {
+    "verdict": "REJECTED",
+    "notes": "not needed: a repeat of a picked patch shape",
+    "at": "2026-12-01T23:47:18.145Z"
+  },
+  "patch-a#12": {
+    "verdict": "REJECTED",
+    "notes": "a heart shape",
+    "at": "2026-12-01T23:47:18.204Z"
+  },
+  "patch-a#13": {
+    "verdict": "ACCEPTED",
+    "notes": "a lobed patch with loose sand bits around it",
+    "at": "2026-12-01T23:47:18.264Z"
+  },
+  "patch-a#14": {
+    "verdict": "REJECTED",
+    "notes": "not needed: a repeat of a picked patch shape",
+    "at": "2026-12-01T23:47:18.324Z"
+  },
+  "patch-a#15": {
+    "verdict": "REJECTED",
+    "notes": "not needed: a repeat of a picked patch shape",
+    "at": "2026-12-01T23:47:18.386Z"
+  },
+  "dunes-g#0": {
+    "verdict": "ACCEPTED",
+    "notes": "clean calm golden dunes, a big dune at the left and paler dunes behind, warm shadows on the right slopes; used cropped to its opaque rows 45-95",
+    "at": "2026-12-01T23:48:15.157Z"
+  },
+  "dunes-h#0": {
+    "verdict": "REJECTED",
+    "notes": "drawn at about 3.3x and enlarged (art/review/pixel-size.mjs), a stair-stepped skyline next to the field's fine pixels",
+    "at": "2026-12-01T23:51:56.591Z"
+  },
+  "dunes-i#0": {
+    "verdict": "ACCEPTED",
+    "notes": "a low wavy belt of golden dunes, a higher dune at the right and pale far dunes behind, fine single pixels; used cropped to its opaque rows 45-95",
+    "at": "2026-12-01T23:51:56.640Z"
+  },
+  "dunes-j#0": {
+    "verdict": "REJECTED",
+    "notes": "good dunes and a far pyramid, but drawn at about 2.1x and enlarged (art/review/pixel-size.mjs), like dunes-h, the other pyramid take",
+    "at": "2026-12-01T23:55:20.138Z"
+  },
+  "dunes-k#0": {
+    "verdict": "ACCEPTED",
+    "notes": "two big dunes with sharp crests and paler far dunes between, fine single pixels; used cropped to its opaque rows 47-95",
+    "at": "2026-12-01T23:55:20.217Z"
+  }
+}

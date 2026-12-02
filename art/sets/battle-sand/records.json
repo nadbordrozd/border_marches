@@ -1,0 +1,1406 @@
+{
+  "dunes-a": {
+    "id": "dunes-a",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-3d841376-6560-48c3-8f0e-ecc5c4f3f302",
+    "submittedAt": "2026-12-01T23:33:54.625Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-battle-backdrop.txt",
+          "text": "Class: one piece of far horizon scenery for the backdrop of a strategy game's battlefield, seen from far away at eye level: a long low range whose foot is a straight flat line along the bottom edge of the image and whose top is an uneven skyline, everything above it empty transparent background. Chunky flat colours with one shadow tone, soft calm far shapes, a thin dark outline only along the outer skyline, paler and less saturated than anything standing on the battlefield, like distant scenery in the afternoon sun."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: far away golden desert dunes on the horizon: a long range of smooth rounded sand dunes #e6c47c with soft #c39a5c shadows on their right slopes and crisp wind-cut crests, paler dunes #efd6a0 peeking out behind them, the foot of the range a straight line along the whole bottom edge of the image."
+        }
+      ],
+      "image_size": {
+        "width": 512,
+        "height": 128
+      },
+      "no_background": true,
+      "seed": 226101,
+      "outline": "selective outline",
+      "detail": "low detail",
+      "view": "side",
+      "description": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one piece of far horizon scenery for the backdrop of a strategy game's battlefield, seen from far away at eye level: a long low range whose foot is a straight flat line along the bottom edge of the image and whose top is an uneven skyline, everything above it empty transparent background. Chunky flat colours with one shadow tone, soft calm far shapes, a thin dark outline only along the outer skyline, paler and less saturated than anything standing on the battlefield, like distant scenery in the afternoon sun. Subject: far away golden desert dunes on the horizon: a long range of smooth rounded sand dunes #e6c47c with soft #c39a5c shadows on their right slopes and crisp wind-cut crests, paler dunes #efd6a0 peeking out behind them, the foot of the range a straight line along the whole bottom edge of the image. Must not include: castle, town, house, building, road, path, people, character, creature, animal, flag, text, letters, frame, border, sky, cloud, sun, ground plate, floating island, cliff underside, person, face, platform, platformer level, soil layer, dirt strip, earth cross-section, mushroom, tree, palm, cactus, camel."
+    },
+    "at": "2026-12-01T23:33:54.628Z",
+    "candidates": [
+      {
+        "file": "dunes-a-0.png",
+        "sha256": "5958c652d59d72de77597f990066b16c1e8ab1ee0e88920ade22dfcbacd6810f",
+        "width": 512,
+        "height": 128
+      }
+    ]
+  },
+  "dunes-b": {
+    "id": "dunes-b",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-1b23693b-25ce-440b-9d1f-8b1ecfe063c0",
+    "submittedAt": "2026-12-01T23:34:40.930Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-battle-backdrop.txt",
+          "text": "Class: one piece of far horizon scenery for the backdrop of a strategy game's battlefield, seen from far away at eye level: a long low range whose foot is a straight flat line along the bottom edge of the image and whose top is an uneven skyline, everything above it empty transparent background. Chunky flat colours with one shadow tone, soft calm far shapes, a thin dark outline only along the outer skyline, paler and less saturated than anything standing on the battlefield, like distant scenery in the afternoon sun."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: far away golden desert dunes on the horizon: one big rounded dune #e6c47c with a #c39a5c shadow on its right slope rising near the left end, lower dunes rolling away to the right, and far behind them the small pale silhouette of one old stone pyramid #d6b888 with its right face in shadow #b89a70, the foot of the range a straight line along the whole bottom edge of the image."
+        }
+      ],
+      "image_size": {
+        "width": 512,
+        "height": 128
+      },
+      "no_background": true,
+      "seed": 226102,
+      "outline": "selective outline",
+      "detail": "low detail",
+      "view": "side",
+      "description": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one piece of far horizon scenery for the backdrop of a strategy game's battlefield, seen from far away at eye level: a long low range whose foot is a straight flat line along the bottom edge of the image and whose top is an uneven skyline, everything above it empty transparent background. Chunky flat colours with one shadow tone, soft calm far shapes, a thin dark outline only along the outer skyline, paler and less saturated than anything standing on the battlefield, like distant scenery in the afternoon sun. Subject: far away golden desert dunes on the horizon: one big rounded dune #e6c47c with a #c39a5c shadow on its right slope rising near the left end, lower dunes rolling away to the right, and far behind them the small pale silhouette of one old stone pyramid #d6b888 with its right face in shadow #b89a70, the foot of the range a straight line along the whole bottom edge of the image. Must not include: castle, town, house, building, road, path, people, character, creature, animal, flag, text, letters, frame, border, sky, cloud, sun, ground plate, floating island, cliff underside, person, face, platform, platformer level, soil layer, dirt strip, earth cross-section, mushroom, tree, palm, cactus, camel."
+    },
+    "at": "2026-12-01T23:34:40.931Z",
+    "candidates": [
+      {
+        "file": "dunes-b-0.png",
+        "sha256": "bbad3547a4740e4738c4cd85a70b0e3488d39092e8eb3a9fcad87e21f3a63d02",
+        "width": 512,
+        "height": 128
+      }
+    ]
+  },
+  "dunes-c": {
+    "id": "dunes-c",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-4c415808-96c8-416f-b34d-608b1d321f3b",
+    "submittedAt": "2026-12-01T23:35:00.924Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-battle-backdrop.txt",
+          "text": "Class: one piece of far horizon scenery for the backdrop of a strategy game's battlefield, seen from far away at eye level: a long low range whose foot is a straight flat line along the bottom edge of the image and whose top is an uneven skyline, everything above it empty transparent background. Chunky flat colours with one shadow tone, soft calm far shapes, a thin dark outline only along the outer skyline, paler and less saturated than anything standing on the battlefield, like distant scenery in the afternoon sun."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: far away low golden desert dunes on the horizon: a long belt of gentle sand dunes #e6c47c with soft #c39a5c shadows on their right slopes, their crests making a calm wavy skyline, a big dune rising near the right end, the foot a straight line along the whole bottom edge of the image."
+        }
+      ],
+      "image_size": {
+        "width": 512,
+        "height": 96
+      },
+      "no_background": true,
+      "seed": 226103,
+      "outline": "selective outline",
+      "detail": "low detail",
+      "view": "side",
+      "description": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one piece of far horizon scenery for the backdrop of a strategy game's battlefield, seen from far away at eye level: a long low range whose foot is a straight flat line along the bottom edge of the image and whose top is an uneven skyline, everything above it empty transparent background. Chunky flat colours with one shadow tone, soft calm far shapes, a thin dark outline only along the outer skyline, paler and less saturated than anything standing on the battlefield, like distant scenery in the afternoon sun. Subject: far away low golden desert dunes on the horizon: a long belt of gentle sand dunes #e6c47c with soft #c39a5c shadows on their right slopes, their crests making a calm wavy skyline, a big dune rising near the right end, the foot a straight line along the whole bottom edge of the image. Must not include: castle, town, house, building, road, path, people, character, creature, animal, flag, text, letters, frame, border, sky, cloud, sun, ground plate, floating island, cliff underside, person, face, platform, platformer level, soil layer, dirt strip, earth cross-section, mushroom, tree, palm, cactus, camel."
+    },
+    "at": "2026-12-01T23:35:00.924Z",
+    "candidates": [
+      {
+        "file": "dunes-c-0.png",
+        "sha256": "18b03bc4dae686cea20af2cbf871699b750ab058d4cbcedb688ecb4b7ca53195",
+        "width": 512,
+        "height": 96
+      }
+    ]
+  },
+  "cloud-a": {
+    "id": "cloud-a",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-2085f1e9-fd12-4fd0-8ae3-46578690a9fe",
+    "submittedAt": "2026-12-01T23:35:27.251Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-battle-sky.txt",
+          "text": "Class: one chunky cloud for the sky of a strategy game's battlefield backdrop, floating alone on the empty transparent background: big simple rounded puffs, flat colours with one shadow tone along its lower side, a thin outline a little darker than its shadow, calm and simple."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: one long thin flat wisp of high desert cloud, white #fbfdff with pale blue-grey #cfe0ea shadows along its flat bottom, about four fifths of the image wide and thin."
+        }
+      ],
+      "image_size": {
+        "width": 160,
+        "height": 64
+      },
+      "no_background": true,
+      "seed": 226111,
+      "outline": "selective outline",
+      "detail": "low detail",
+      "view": "side",
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one chunky cloud for the sky of a strategy game's battlefield backdrop, floating alone on the empty transparent background: big simple rounded puffs, flat colours with one shadow tone along its lower side, a thin outline a little darker than its shadow, calm and simple. Subject: one long thin flat wisp of high desert cloud, white #fbfdff with pale blue-grey #cfe0ea shadows along its flat bottom, about four fifths of the image wide and thin. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, sky background, sun, moon, rain, lightning, face, border, ground."
+    },
+    "at": "2026-12-01T23:35:27.252Z",
+    "candidates": [
+      {
+        "file": "cloud-a-0.png",
+        "sha256": "af0ca4a667b32f1e4d501ba09babc1aa44c24108eb76f00b9a20ab9f1f5e4505",
+        "width": 160,
+        "height": 64
+      }
+    ]
+  },
+  "dunes-d": {
+    "id": "dunes-d",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-936cadb2-521a-4849-8144-b15cf4b31b51",
+    "submittedAt": "2026-12-01T23:37:31.182Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-battle-backdrop.txt",
+          "text": "Class: one piece of far horizon scenery for the backdrop of a strategy game's battlefield, seen from far away at eye level: a long low range whose foot is a straight flat line along the bottom edge of the image and whose top is an uneven skyline, everything above it empty transparent background. Chunky flat colours with one shadow tone, soft calm far shapes, a thin dark outline only along the outer skyline, paler and less saturated than anything standing on the battlefield, like distant scenery in the afternoon sun."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: far away golden desert dunes on the horizon: a long range of smooth rounded sand dunes #e6c47c with warm golden-brown #c39a5c shadows on their right slopes and crisp wind-cut crests, paler golden dunes #efd6a0 peeking out behind them, everything warm gold, the foot of the range a straight line along the whole bottom edge of the image."
+        }
+      ],
+      "image_size": {
+        "width": 512,
+        "height": 96
+      },
+      "no_background": true,
+      "seed": 226104,
+      "outline": "selective outline",
+      "detail": "low detail",
+      "view": "side",
+      "description": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one piece of far horizon scenery for the backdrop of a strategy game's battlefield, seen from far away at eye level: a long low range whose foot is a straight flat line along the bottom edge of the image and whose top is an uneven skyline, everything above it empty transparent background. Chunky flat colours with one shadow tone, soft calm far shapes, a thin dark outline only along the outer skyline, paler and less saturated than anything standing on the battlefield, like distant scenery in the afternoon sun. Subject: far away golden desert dunes on the horizon: a long range of smooth rounded sand dunes #e6c47c with warm golden-brown #c39a5c shadows on their right slopes and crisp wind-cut crests, paler golden dunes #efd6a0 peeking out behind them, everything warm gold, the foot of the range a straight line along the whole bottom edge of the image. Must not include: castle, town, house, building, road, path, people, character, creature, animal, flag, text, letters, frame, border, sky, cloud, sun, ground plate, floating island, cliff underside, person, face, platform, platformer level, soil layer, dirt strip, earth cross-section, mushroom, tree, palm, cactus, camel, checkerboard pattern, transparency grid, sparkles, stars, grey, olive."
+    },
+    "at": "2026-12-01T23:37:31.183Z",
+    "candidates": [
+      {
+        "file": "dunes-d-0.png",
+        "sha256": "bfd8d6bdfe4f8c0e833e77e2a73ac4413912f819f990323b500eef3181c75e27",
+        "width": 512,
+        "height": 96
+      }
+    ]
+  },
+  "dunes-e": {
+    "id": "dunes-e",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-d72a5748-3b8a-414d-94ea-67811a948995",
+    "submittedAt": "2026-12-01T23:37:52.853Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-battle-backdrop.txt",
+          "text": "Class: one piece of far horizon scenery for the backdrop of a strategy game's battlefield, seen from far away at eye level: a long low range whose foot is a straight flat line along the bottom edge of the image and whose top is an uneven skyline, everything above it empty transparent background. Chunky flat colours with one shadow tone, soft calm far shapes, a thin dark outline only along the outer skyline, paler and less saturated than anything standing on the battlefield, like distant scenery in the afternoon sun."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: far away golden desert dunes on the horizon: one big rounded dune #e6c47c with a warm golden-brown #c39a5c shadow on its right slope rising near the left end, lower dunes rolling away to the right, everything warm gold, the foot of the range a straight line along the whole bottom edge of the image."
+        }
+      ],
+      "image_size": {
+        "width": 512,
+        "height": 96
+      },
+      "no_background": true,
+      "seed": 226105,
+      "outline": "selective outline",
+      "detail": "low detail",
+      "view": "side",
+      "description": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one piece of far horizon scenery for the backdrop of a strategy game's battlefield, seen from far away at eye level: a long low range whose foot is a straight flat line along the bottom edge of the image and whose top is an uneven skyline, everything above it empty transparent background. Chunky flat colours with one shadow tone, soft calm far shapes, a thin dark outline only along the outer skyline, paler and less saturated than anything standing on the battlefield, like distant scenery in the afternoon sun. Subject: far away golden desert dunes on the horizon: one big rounded dune #e6c47c with a warm golden-brown #c39a5c shadow on its right slope rising near the left end, lower dunes rolling away to the right, everything warm gold, the foot of the range a straight line along the whole bottom edge of the image. Must not include: castle, town, house, building, road, path, people, character, creature, animal, flag, text, letters, frame, border, sky, cloud, sun, ground plate, floating island, cliff underside, person, face, platform, platformer level, soil layer, dirt strip, earth cross-section, mushroom, tree, palm, cactus, camel, checkerboard pattern, transparency grid, sparkles, stars, grey, olive."
+    },
+    "at": "2026-12-01T23:37:52.853Z",
+    "candidates": [
+      {
+        "file": "dunes-e-0.png",
+        "sha256": "5d0d101eabb8bb62d68807d630796b03540857da55e19b665aa0f3485a235d47",
+        "width": 512,
+        "height": 96
+      }
+    ]
+  },
+  "dunes-f": {
+    "id": "dunes-f",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-0aa0c219-5758-4a51-9a1e-eeb9406a5967",
+    "submittedAt": "2026-12-01T23:38:10.792Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-battle-backdrop.txt",
+          "text": "Class: one piece of far horizon scenery for the backdrop of a strategy game's battlefield, seen from far away at eye level: a long low range whose foot is a straight flat line along the bottom edge of the image and whose top is an uneven skyline, everything above it empty transparent background. Chunky flat colours with one shadow tone, soft calm far shapes, a thin dark outline only along the outer skyline, paler and less saturated than anything standing on the battlefield, like distant scenery in the afternoon sun."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: far away golden desert dunes on the horizon: gentle sand dunes #e6c47c with warm golden-brown #c39a5c shadows on their right slopes along the whole width, and between them near the right the small pale far silhouette of one old pyramid #d6b888 with its right face #b89a70, the foot of the range a straight line along the whole bottom edge of the image."
+        }
+      ],
+      "image_size": {
+        "width": 512,
+        "height": 96
+      },
+      "no_background": true,
+      "seed": 226106,
+      "outline": "selective outline",
+      "detail": "low detail",
+      "view": "side",
+      "description": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one piece of far horizon scenery for the backdrop of a strategy game's battlefield, seen from far away at eye level: a long low range whose foot is a straight flat line along the bottom edge of the image and whose top is an uneven skyline, everything above it empty transparent background. Chunky flat colours with one shadow tone, soft calm far shapes, a thin dark outline only along the outer skyline, paler and less saturated than anything standing on the battlefield, like distant scenery in the afternoon sun. Subject: far away golden desert dunes on the horizon: gentle sand dunes #e6c47c with warm golden-brown #c39a5c shadows on their right slopes along the whole width, and between them near the right the small pale far silhouette of one old pyramid #d6b888 with its right face #b89a70, the foot of the range a straight line along the whole bottom edge of the image. Must not include: castle, town, house, building, road, path, people, character, creature, animal, flag, text, letters, frame, border, sky, cloud, sun, ground plate, floating island, cliff underside, person, face, platform, platformer level, soil layer, dirt strip, earth cross-section, mushroom, tree, palm, cactus, camel, checkerboard pattern, transparency grid, sparkles, stars, grey, olive."
+    },
+    "at": "2026-12-01T23:38:10.793Z",
+    "candidates": [
+      {
+        "file": "dunes-f-0.png",
+        "sha256": "16f5f96ba353639dcd9e353af6c87d75f2709424e7be8476917c2bc9c187e304",
+        "width": 512,
+        "height": 96
+      }
+    ]
+  },
+  "cloud-b": {
+    "id": "cloud-b",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-301e94de-3053-4469-936c-c47eeb64963d",
+    "submittedAt": "2026-12-01T23:38:34.568Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-battle-sky.txt",
+          "text": "Class: one chunky cloud for the sky of a strategy game's battlefield backdrop, floating alone on the empty transparent background: big simple rounded puffs, flat colours with one shadow tone along its lower side, a thin outline a little darker than its shadow, calm and simple."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: one long thin flat wisp of high desert cloud, white #fbfdff with pale blue-grey #cfe0ea shadows along its flat bottom, about four fifths of the image wide and thin, nothing else in the image."
+        }
+      ],
+      "image_size": {
+        "width": 160,
+        "height": 64
+      },
+      "no_background": true,
+      "seed": 226112,
+      "outline": "selective outline",
+      "detail": "low detail",
+      "view": "side",
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one chunky cloud for the sky of a strategy game's battlefield backdrop, floating alone on the empty transparent background: big simple rounded puffs, flat colours with one shadow tone along its lower side, a thin outline a little darker than its shadow, calm and simple. Subject: one long thin flat wisp of high desert cloud, white #fbfdff with pale blue-grey #cfe0ea shadows along its flat bottom, about four fifths of the image wide and thin, nothing else in the image. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, sky background, sun, moon, rain, lightning, face, border, ground, checkerboard pattern, transparency grid, sparkles, stars, grass, hills, tree, bird."
+    },
+    "at": "2026-12-01T23:38:34.569Z",
+    "candidates": [
+      {
+        "file": "cloud-b-0.png",
+        "sha256": "2c37219f64fb3f42a9394e423cdc1483ecaf188dd9fc5aa8e672a7eb244246ff",
+        "width": 160,
+        "height": 64
+      }
+    ]
+  },
+  "plants-a": {
+    "id": "plants-a",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "85c0cd17-a11f-4f69-bdce-54c6cfbe109c",
+    "submittedAt": "2026-12-01T23:38:34.815Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-battle-obstacle.txt",
+          "text": "Class: one blocking obstacle that fills one hex of a strategy game's battlefield, about as big as a chunky soldier standing beside it, seen from the front with the camera slightly above it: we see its front face and a little of its top, never a plan from straight above. Calmer and less saturated than the soldiers, a dark outline on the outer silhouette, soft inner lines, big simple flat shapes with one shadow tone, low detail. It stands alone on the empty transparent background with nothing under it: no ground patch, grass, soil disc, platform or shadow; its bottom is the lowest thing in the image."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: one single desert plant standing alone, each image a different one of these: a date palm with a fat crown of green #4f8f3f fronds and #2f6a35 shadows on a short ringed brown trunk #8a6a42; a tall green saguaro cactus #4f9a4a with two raised arms; a wide clump of prickly pear cactus pads #5f9f4f with a few pink fruits; a cluster of three green column cacti. About four fifths of the image wide, filling it from top to bottom, its foot at the bottom centre."
+        }
+      ],
+      "style_image": {
+        "source": "file public/assets/terrain/decorations/sandstone-boulder-1.png sha256 1255e67cfeae00165e941777a94186be569ef1aff100a3fd755ab6ed283bd1c2",
+        "usage": "copy only the thick dark outline, the pixel size, the chunky rounded shapes, the calm flat colours with one shadow tone and the slightly-from-above viewing angle; not the subject"
+      },
+      "image_size": {
+        "width": 64,
+        "height": 80
+      },
+      "no_background": true,
+      "seed": 226201,
+      "style_options": {
+        "color_palette": false,
+        "outline": true,
+        "detail": true,
+        "shading": true
+      },
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one blocking obstacle that fills one hex of a strategy game's battlefield, about as big as a chunky soldier standing beside it, seen from the front with the camera slightly above it: we see its front face and a little of its top, never a plan from straight above. Calmer and less saturated than the soldiers, a dark outline on the outer silhouette, soft inner lines, big simple flat shapes with one shadow tone, low detail. It stands alone on the empty transparent background with nothing under it: no ground patch, grass, soil disc, platform or shadow; its bottom is the lowest thing in the image. Subject: one single desert plant standing alone, each image a different one of these: a date palm with a fat crown of green #4f8f3f fronds and #2f6a35 shadows on a short ringed brown trunk #8a6a42; a tall green saguaro cactus #4f9a4a with two raised arms; a wide clump of prickly pear cactus pads #5f9f4f with a few pink fruits; a cluster of three green column cacti. About four fifths of the image wide, filling it from top to bottom, its foot at the bottom centre. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, pedestal, ground plate, platform, terrain slab, isometric block, ground tile, grass square, soil disc, cast shadow, background, people, character, house, building, glow, forest, several trees, ground, sand, pot, snow, flowers in a vase."
+    },
+    "at": "2026-12-01T23:40:13.696Z",
+    "candidates": [
+      {
+        "file": "plants-a-0.png",
+        "sha256": "cd113c3d152ce9eca72aea5504ae26af0732c1faa468af252b44073266fff5ae",
+        "width": 64,
+        "height": 80
+      },
+      {
+        "file": "plants-a-1.png",
+        "sha256": "c8107164109f22d9e90c6218561a655c8f1346391e95635792b2918ee1261155",
+        "width": 64,
+        "height": 80
+      },
+      {
+        "file": "plants-a-2.png",
+        "sha256": "7ad2f2ca20986cb15eb753a24e6244cf77c09c458ef7fa7aebb0f5f79e6fbbd1",
+        "width": 64,
+        "height": 80
+      },
+      {
+        "file": "plants-a-3.png",
+        "sha256": "516d935f81c407b8a6c51432e7abd514672eb82a867cda9c08c71c7d0f3a01a3",
+        "width": 64,
+        "height": 80
+      },
+      {
+        "file": "plants-a-4.png",
+        "sha256": "40dc67c003020de04d168e309ef10a835d0cabc43786bd19b8decf31de0a423d",
+        "width": 64,
+        "height": 80
+      },
+      {
+        "file": "plants-a-5.png",
+        "sha256": "b42e61890eb34ae3cc8dc4561835192f90ef386490d2745aec37aecf794f971c",
+        "width": 64,
+        "height": 80
+      },
+      {
+        "file": "plants-a-6.png",
+        "sha256": "8c49ce284dadafe101abc48208b985adcd1040d38f5ef9b7bdbc8df7f0a7d7b3",
+        "width": 64,
+        "height": 80
+      },
+      {
+        "file": "plants-a-7.png",
+        "sha256": "e9b1acbf89d4f35e0940274b1065106d17a147871a3cd86e1d411c6b43e76657",
+        "width": 64,
+        "height": 80
+      },
+      {
+        "file": "plants-a-8.png",
+        "sha256": "fd4f0f8e5804037abda3784f13dfae6508b779b32245bdff85c99cca4ad3aae3",
+        "width": 64,
+        "height": 80
+      }
+    ]
+  },
+  "rocks-a": {
+    "id": "rocks-a",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "de9e8a75-3b38-40cc-9f25-3f4ee79a60a4",
+    "submittedAt": "2026-12-01T23:40:13.778Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-battle-obstacle.txt",
+          "text": "Class: one blocking obstacle that fills one hex of a strategy game's battlefield, about as big as a chunky soldier standing beside it, seen from the front with the camera slightly above it: we see its front face and a little of its top, never a plan from straight above. Calmer and less saturated than the soldiers, a dark outline on the outer silhouette, soft inner lines, big simple flat shapes with one shadow tone, low detail. It stands alone on the empty transparent background with nothing under it: no ground patch, grass, soil disc, platform or shadow; its bottom is the lowest thing in the image."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: one blocking thing in a sunny desert, each image a different one of these: a big sun-bleached sandstone boulder #e8cc94 with #b8925a shadows and a few wind-worn layers, a heap of three pale sun-bleached rocks #ddd2b8 with #a89c80 shadows leaning together, a squat broken sandstone block #d8b070 with a flat top, a tall weathered sandstone rock #d8a868 carved by the wind. About four fifths of the image wide and about three quarters of the image tall."
+        }
+      ],
+      "style_image": {
+        "source": "file public/assets/terrain/decorations/sandstone-boulder-1.png sha256 1255e67cfeae00165e941777a94186be569ef1aff100a3fd755ab6ed283bd1c2",
+        "usage": "copy only the thick dark outline, the pixel size, the chunky rounded shapes, the calm flat colours with one shadow tone and the slightly-from-above viewing angle; not the subject"
+      },
+      "image_size": {
+        "width": 64,
+        "height": 64
+      },
+      "no_background": true,
+      "seed": 226202,
+      "style_options": {
+        "color_palette": false,
+        "outline": true,
+        "detail": true,
+        "shading": true
+      },
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one blocking obstacle that fills one hex of a strategy game's battlefield, about as big as a chunky soldier standing beside it, seen from the front with the camera slightly above it: we see its front face and a little of its top, never a plan from straight above. Calmer and less saturated than the soldiers, a dark outline on the outer silhouette, soft inner lines, big simple flat shapes with one shadow tone, low detail. It stands alone on the empty transparent background with nothing under it: no ground patch, grass, soil disc, platform or shadow; its bottom is the lowest thing in the image. Subject: one blocking thing in a sunny desert, each image a different one of these: a big sun-bleached sandstone boulder #e8cc94 with #b8925a shadows and a few wind-worn layers, a heap of three pale sun-bleached rocks #ddd2b8 with #a89c80 shadows leaning together, a squat broken sandstone block #d8b070 with a flat top, a tall weathered sandstone rock #d8a868 carved by the wind. About four fifths of the image wide and about three quarters of the image tall. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, pedestal, ground plate, platform, terrain slab, isometric block, ground tile, grass square, soil disc, cast shadow, background, people, character, house, building, glow, tree, cactus, flowers, fence, cart, ruin with doorway, runes, face, skull."
+    },
+    "at": "2026-12-01T23:41:41.600Z",
+    "candidates": [
+      {
+        "file": "rocks-a-0.png",
+        "sha256": "6400b36bfbc98a733c7f861aeaec438f9772489485af86e227f46d02f3f951e9",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "rocks-a-1.png",
+        "sha256": "10a4db7f5d586f869b869075697e374269a6e68dfb880cddd18171272c96fc51",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "rocks-a-2.png",
+        "sha256": "7ebace40254e028a3a803ded63a57daaa0dbadf0c9544991cda18a25f3450649",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "rocks-a-3.png",
+        "sha256": "69377ea8c7c0d3f1236932754818b4d0ea5b50c4dfa1119beb9ee31dd90b921f",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "rocks-a-4.png",
+        "sha256": "f8893041755cd376d548c938442fe97db99ae28e4c397985011f3e69391ce4af",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "rocks-a-5.png",
+        "sha256": "a89cfdc293cfb40fd8e464d289c96ab69e908e1e70e2492e5db3d7b85e735d83",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "rocks-a-6.png",
+        "sha256": "b6f1d6e913a832c2f2b35f7c3592fb1af8bf618763a1eb0d89ba15af9a20148e",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "rocks-a-7.png",
+        "sha256": "b9f9edd465bafb8c9e62be664072e41310d846d6932de32ced8c0b7a73a8c095",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "rocks-a-8.png",
+        "sha256": "b27ea5dc3bbf2f566ea611f369fe47809ebcc29c0afa4e25e1b8853ad98f342c",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "rocks-a-9.png",
+        "sha256": "76aefe3b837f0e06a8825fccdb5936edc7ee849973576ad8b5181926fd73e502",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "rocks-a-10.png",
+        "sha256": "06e79102efb3c9c497b4c692f47e660cf62bf23b4cf6e9341bd12680967ef88f",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "rocks-a-11.png",
+        "sha256": "e8581bf00d6972fdcf132ca69a9c5c09c2f95df55d71b51fc4fa3e343d3f392c",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "rocks-a-12.png",
+        "sha256": "ec5565c30a9b03e0860d019226896f10b9f5175a70bee3ebb1991737837d3954",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "rocks-a-13.png",
+        "sha256": "f4ba99d3f4d940d83ce8039d393b9bc54c9001b43dd3313d522131f1848ff1bf",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "rocks-a-14.png",
+        "sha256": "7658a29588f8b3c1a25c9720a023c17442f9bfdb83cc6459e7b9f21f7e589a4f",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "rocks-a-15.png",
+        "sha256": "b35bad3ae68e89222470d7eba72e1e60f9a988164a1309c12bc1be801be85f4d",
+        "width": 64,
+        "height": 64
+      }
+    ]
+  },
+  "decals-a": {
+    "id": "decals-a",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "11d0456c-f803-4c26-9ea2-0d9e67c04f61",
+    "submittedAt": "2026-12-01T23:41:41.714Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-battle-decal.txt",
+          "text": "Class: one tiny flat detail lying on the ground of a strategy game's battlefield, seen from high above, so small and low that a soldier walks over it: calm, slightly less saturated than the ground around it, no outline or only a thin dark outline, flat colours with one shadow tone, no height and no cast shadow. It sits directly on the empty transparent background with nothing under it: no grass square, no soil disc."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: one tiny flat detail on desert sand seen from above, each image a different one of these: three short curved wind ripples drawn as darker #c99a52 lines, a small bleached white bone #efe6d0, a few small brown pebbles #a8885c, a tiny tuft of dry yellow grass #c8b060, the little bleached skull of a small animal, a few sun-bleached pale stones #ddd4bc. Low and flat, about half of the image wide."
+        }
+      ],
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "seed": 226301,
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one tiny flat detail lying on the ground of a strategy game's battlefield, seen from high above, so small and low that a soldier walks over it: calm, slightly less saturated than the ground around it, no outline or only a thin dark outline, flat colours with one shadow tone, no height and no cast shadow. It sits directly on the empty transparent background with nothing under it: no grass square, no soil disc. Subject: one tiny flat detail on desert sand seen from above, each image a different one of these: three short curved wind ripples drawn as darker #c99a52 lines, a small bleached white bone #efe6d0, a few small brown pebbles #a8885c, a tiny tuft of dry yellow grass #c8b060, the little bleached skull of a small animal, a few sun-bleached pale stones #ddd4bc. Low and flat, about half of the image wide. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, ground plate, grass square, soil disc, tile, badge, character, creature, building, tall plant, tree, boulder, rock pile, gem, coin, cactus, palm, snake, scorpion."
+    },
+    "at": "2026-12-01T23:43:45.459Z",
+    "candidates": [
+      {
+        "file": "decals-a-0.png",
+        "sha256": "bd5f333006767172c0e6801bc488879d4d85dbe7e61a19ac7ea89242c5c127b1",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "decals-a-1.png",
+        "sha256": "87219e8665b5423ae74769e7ad06b9a7eb8bd1006a8ee780a46588082d61247d",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "decals-a-2.png",
+        "sha256": "de2e83fa08371f8de5c17b15de130a7dd3b0b4d7a704fdc51f7c588fa277ba42",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "decals-a-3.png",
+        "sha256": "f1b41de888ee61901439eaf5739c1fffc424ce943bc4f60992b2c24213002fdc",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "decals-a-4.png",
+        "sha256": "7517ffe3dee271277b7f5da355bebe5a0f93c0cf3d7632e8064ad358486e6515",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "decals-a-5.png",
+        "sha256": "3d2eaa6ef1c14e3a5c28efa89c3c8f73dc732941b68a8a1337f22f96d1eb5bb2",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "decals-a-6.png",
+        "sha256": "08935743760b24d57d8da6995a1611bb9d73c1979915a5b60c8106146dd8e4bf",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "decals-a-7.png",
+        "sha256": "9075271ce87879aaaa305fc47f51c664e60300ab1eb2f85325b2c667a80d8dca",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "decals-a-8.png",
+        "sha256": "ab99052ba6e0e02ee687cdac44389a6917e6510840e48b77de0f1d94ad002827",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "decals-a-9.png",
+        "sha256": "1c205fb227d2b1f2e2540da5bfaeaa49f071d4114f8cdf34020255ecbad80a9a",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "decals-a-10.png",
+        "sha256": "6dd0650ddb1bf9b3b8792deaea110fe91a2278de023cd9c4742ce81309528300",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "decals-a-11.png",
+        "sha256": "003f766561e3b3a8e98517c0399b454759c8e4369c468da1807d8df7796c0b91",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "decals-a-12.png",
+        "sha256": "473a446070f578b390aca006f6860076d1c5987d01972dbb3e5c637470e9aa89",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "decals-a-13.png",
+        "sha256": "8437221ccc1697919385baca51d3052c6354334dfdd38e1770d348b7c3a6c263",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "decals-a-14.png",
+        "sha256": "f3092ce62b8bbb7903619ee8e8ea1e414806ea83827c7e01cc53d41db03de194",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "decals-a-15.png",
+        "sha256": "03d02cba6e01644ed8c0138d66a18d6886be993c9e08bf79dc62d9227705f626",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "decals-a-16.png",
+        "sha256": "13438c74bf5bc043eb595598e8c155965a91c1c59a021a07d350bf9010c1e929",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "decals-a-17.png",
+        "sha256": "818d9823e5146ef05ed66357f2277a4d4f62d54f7ae2d1ab2ec686447cd40ef2",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "decals-a-18.png",
+        "sha256": "93f3585a631d4ba0212e986de4db0a38987b5457b2c52fc5e7941b802c109acb",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "decals-a-19.png",
+        "sha256": "52591c50950f3996ad25da5f4f99cf59c10b43a6d7c3de43d6bca672754ae669",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "decals-a-20.png",
+        "sha256": "3bab9e7de5ab45089b40b428ac671e62fb662298b1d99ded98e21d08513998cb",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "decals-a-21.png",
+        "sha256": "5f3d42d104f2d42801b8f83e3b9c84e08a1635b5cd948d0d42bbd31bc7cd609c",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "decals-a-22.png",
+        "sha256": "5475979f3f2fe13dc8afe9715123f501fb836e43c5c4bc96b2bdf5799169b7f0",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "decals-a-23.png",
+        "sha256": "93da6fdf59ad00f1b42b9ea738b32b9c0f166481153d8135231a421317ab578c",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "decals-a-24.png",
+        "sha256": "459ded7f342faae4669e8f4e0a6002cc7bec503e6bbd7a57a7014f79177726d7",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "decals-a-25.png",
+        "sha256": "5037d584785059453ef567ce6ca260766d230697cf63b5e46f6c8138d48de969",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "decals-a-26.png",
+        "sha256": "7b91b2a14e81e6ab040a77ce69180597e10dbadee649c5bb87700403da9854c0",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "decals-a-27.png",
+        "sha256": "41adbe43d9d356e302707e66586211e11c0572556800ca640b5d40eb27ba5ab5",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "decals-a-28.png",
+        "sha256": "4b345fa94b84e17d34e1aca4056b99bda8c0f73c185cc35f77cefef60a703fc8",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "decals-a-29.png",
+        "sha256": "0811bd040732d6a6fbb87cacc9fde31a6b9d4c8a20c31fdaab3024e6670b02ae",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "decals-a-30.png",
+        "sha256": "7ea530decded027e8780a24847a96e8eccf0938be662c987c7366ad9f3a5bc55",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "decals-a-31.png",
+        "sha256": "07e6375e8cb1731ce741aaa87d397e28bd6e61ebec41e58860331b185dffe6f6",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "decals-a-32.png",
+        "sha256": "11beb6c4377c8d78c94c46ff91f68c1f943a3f7c01dc1c225185a307363e3cfc",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "decals-a-33.png",
+        "sha256": "c3fb0815108bc83fbbc9d8e4a932a23f3a208b10f24909a76f48d91c1d27bf22",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "decals-a-34.png",
+        "sha256": "a4416b070ef48e7e459a1d2a06fc230a0db551a472dc933f5f8152e6f0640deb",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "decals-a-35.png",
+        "sha256": "70fb0f9e1742fbce3b3dc7528204bb714c665ba31dace5c1b552281fd5ef5512",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "decals-a-36.png",
+        "sha256": "b6581118f4603224728b05b0c23b08b13d8263d090ee9e7fd3c806f3f7ffde9c",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "decals-a-37.png",
+        "sha256": "0b6c63bdac229b8e937e5af775d509df16405e5c633b9e846486e77c557b8439",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "decals-a-38.png",
+        "sha256": "88896dcf6f6f2648222acca6131001e424a8c7c124848a08d981c1c10138e9fd",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "decals-a-39.png",
+        "sha256": "7dd2722ac7e5538b3e2968e1e2e3f76c89a7cc5487a163de8ca2d5856906b688",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "decals-a-40.png",
+        "sha256": "6c0307e3d082f7d8d603036aa89b8c065b99be849d4a6de74f45ba442ce756dd",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "decals-a-41.png",
+        "sha256": "d1420a944702348d0d414ed5319fc19f15c5b04f9f71dcf4ce91762b2b500375",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "decals-a-42.png",
+        "sha256": "0cf527bd3e74befd0888020c39d172aa4ee15e14d390cc34e1a780ad73d36d84",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "decals-a-43.png",
+        "sha256": "e97cf2e68d3efeba95b598d40f7e8bb9702012be736272875526f5487dfb3baf",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "decals-a-44.png",
+        "sha256": "f7a7165f9b52408ddb764be311a79de22b5c54722520dd3fe73de26583aa7602",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "decals-a-45.png",
+        "sha256": "53945fc480217bbc722352011c3ea6a107c508c3436b84dc9ba6287206335310",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "decals-a-46.png",
+        "sha256": "64b58552a54594eb3406e90975dcb73729024ada03e4ade6045ee9d75e09ffb0",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "decals-a-47.png",
+        "sha256": "fd5aa1e81926ccdacad17ac9c94182c755b519e0e7a9f2f2e563be789018a4ac",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "decals-a-48.png",
+        "sha256": "a481c3ea0b89fba323db13be625376b485477bee533961f4a234f9e271b65c0d",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "decals-a-49.png",
+        "sha256": "1df6d192a6eb037102ee92537c6abcd3af52edef75112f5b887d5da1ba728a9a",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "decals-a-50.png",
+        "sha256": "6b3c3bf47d27b429f8c3ca025c7682100dca505616b11a13f7287c713c75980c",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "decals-a-51.png",
+        "sha256": "6ea208622261b2b0a3c459a517702f4c60d0a46abc372ec165e978b5cc5142c2",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "decals-a-52.png",
+        "sha256": "29236ec306daca623009e193f4dc0d459b71c917253f2d09a7df071a4f31a068",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "decals-a-53.png",
+        "sha256": "77aea8dc8893e768bfcd96ab4774ad9f3a7a7ed4ccff4984f9d4d9a0a12f7628",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "decals-a-54.png",
+        "sha256": "0fbf0d516ee12cecfbf551cc07f00e0fad717170b3601c2d1f59e3abd7110451",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "decals-a-55.png",
+        "sha256": "2d2e99ca321257424098b0a8ac8b36984be8fff8b3a546e98c6b37f6f813c216",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "decals-a-56.png",
+        "sha256": "0e6d42c44e4a40d6a6bf26f981e6650d5cf1f584ba30026c53aeedf001f03f35",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "decals-a-57.png",
+        "sha256": "79b0f36cd7e282b1ca96c888918a71bf23abe673f64d5ec0d902e376adf67879",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "decals-a-58.png",
+        "sha256": "c260b3316473fa44b0840f8be60d39c796558d1e326d3045bfbd598680df03b6",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "decals-a-59.png",
+        "sha256": "4afff1ff10d7c4712c4fd716f8c7101a750ab36c9221fbb3b3d781c37cd7a654",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "decals-a-60.png",
+        "sha256": "c79d7cd45bbd27597fba2b9e8c7deb3f514c3ff0876c267ae2eb30aae7b603bf",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "decals-a-61.png",
+        "sha256": "0a5b869f00fb0d64563cc201237934a4971eb6ed9e79c6481ed06f1b1e62102b",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "decals-a-62.png",
+        "sha256": "396051e700ba27af6c99a6b3b56816c5c32d41e83ee2eb6b19a9c7249e064e03",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "decals-a-63.png",
+        "sha256": "031efc5b301663114658f5e1aa95b329cd9d0a12650762e24bf9c2365f349e8a",
+        "width": 32,
+        "height": 32
+      }
+    ]
+  },
+  "patch-a": {
+    "id": "patch-a",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "9eb08de8-e48d-4423-b741-1a7a147805b4",
+    "submittedAt": "2026-12-01T23:43:45.545Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-battle-decal.txt",
+          "text": "Class: one tiny flat detail lying on the ground of a strategy game's battlefield, seen from high above, so small and low that a soldier walks over it: calm, slightly less saturated than the ground around it, no outline or only a thin dark outline, flat colours with one shadow tone, no height and no cast shadow. It sits directly on the empty transparent background with nothing under it: no grass square, no soil disc."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: one flat irregular patch of trampled darker sand seen from straight above, churned up by many feet in a golden desert: packed sand #caa05a with a few darker #b08848 scuffs and two or three tiny pebbles, soft ragged edges with small lobes and bites, no outline line, no height. It fills about four fifths of the image."
+        }
+      ],
+      "image_size": {
+        "width": 80,
+        "height": 48
+      },
+      "no_background": true,
+      "seed": 226303,
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one tiny flat detail lying on the ground of a strategy game's battlefield, seen from high above, so small and low that a soldier walks over it: calm, slightly less saturated than the ground around it, no outline or only a thin dark outline, flat colours with one shadow tone, no height and no cast shadow. It sits directly on the empty transparent background with nothing under it: no grass square, no soil disc. Subject: one flat irregular patch of trampled darker sand seen from straight above, churned up by many feet in a golden desert: packed sand #caa05a with a few darker #b08848 scuffs and two or three tiny pebbles, soft ragged edges with small lobes and bites, no outline line, no height. It fills about four fifths of the image. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, ground plate, grass square, soil disc, tile, badge, character, creature, building, tall plant, tree, hole, pit, puddle, water, mud, road, rock, grass blades, outline."
+    },
+    "at": "2026-12-01T23:45:24.707Z",
+    "candidates": [
+      {
+        "file": "patch-a-0.png",
+        "sha256": "aaea534d021e65ec15f2bfaa7b7ff40d1d21d9af36db06e7752492a70ab30dd4",
+        "width": 80,
+        "height": 48
+      },
+      {
+        "file": "patch-a-1.png",
+        "sha256": "45967e0c8bb23de45ad7114e0cac844da97665c04bd704aa7e76b4b9c7de48b1",
+        "width": 80,
+        "height": 48
+      },
+      {
+        "file": "patch-a-2.png",
+        "sha256": "29016924f7564c49c86edfdf4f5874727cc3a57da2617860077d4f0d18ff88a4",
+        "width": 80,
+        "height": 48
+      },
+      {
+        "file": "patch-a-3.png",
+        "sha256": "4fc26b19fb04e3e92d6650029a90a9441cb9e715bffc9d82f73bab4b53f63ea6",
+        "width": 80,
+        "height": 48
+      },
+      {
+        "file": "patch-a-4.png",
+        "sha256": "ab7d710a679573579ac675d2d00935ef87c0ffa9aad65da8dd61893caf3f8e02",
+        "width": 80,
+        "height": 48
+      },
+      {
+        "file": "patch-a-5.png",
+        "sha256": "0599ba23d00c654a19638ddb816db96fcc56a66ee42b0b21339006c2aeeef0d8",
+        "width": 80,
+        "height": 48
+      },
+      {
+        "file": "patch-a-6.png",
+        "sha256": "93b731617c5fe1b4bfaff5887b46d84a840159e716920d34286379b2170b1d26",
+        "width": 80,
+        "height": 48
+      },
+      {
+        "file": "patch-a-7.png",
+        "sha256": "42a37611a2f98d30662735bab48dfcfc69df5d3a7abcd2d51698d6bdc1225c2f",
+        "width": 80,
+        "height": 48
+      },
+      {
+        "file": "patch-a-8.png",
+        "sha256": "a6e17c4ccb146debe4feb05c99cc219e2f4a0d9b88607b4e756606619e056ee5",
+        "width": 80,
+        "height": 48
+      },
+      {
+        "file": "patch-a-9.png",
+        "sha256": "4daf34c41d69a33227a45b22c6b99a945f4725b6387f3bed9cb461e82bd8a335",
+        "width": 80,
+        "height": 48
+      },
+      {
+        "file": "patch-a-10.png",
+        "sha256": "ba210715d43b1478f626c74d60bae6ebb03637f96bd497a104011205a424d125",
+        "width": 80,
+        "height": 48
+      },
+      {
+        "file": "patch-a-11.png",
+        "sha256": "216374dd42172d4377b6c7af4f333ee4f7501220a30972016f709c858c070fad",
+        "width": 80,
+        "height": 48
+      },
+      {
+        "file": "patch-a-12.png",
+        "sha256": "790ab587b71bf61d78451de57cf497c5c195f2a49321d2400d155725a86a82aa",
+        "width": 80,
+        "height": 48
+      },
+      {
+        "file": "patch-a-13.png",
+        "sha256": "dd3512c81cf06c5a3eb41c9ef4aa85d2cf8d134a0ca34c879c90302cd399c26d",
+        "width": 80,
+        "height": 48
+      },
+      {
+        "file": "patch-a-14.png",
+        "sha256": "f70e6ec9c60c977179f352c28ed0bdb2ef3d5438628ba919de297c1b0c75b940",
+        "width": 80,
+        "height": 48
+      },
+      {
+        "file": "patch-a-15.png",
+        "sha256": "65b6be83466864f37ac08d5d7ac475410fc6316afec2064f4b4eb166d217d4df",
+        "width": 80,
+        "height": 48
+      }
+    ]
+  },
+  "dunes-g": {
+    "id": "dunes-g",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "7d7fae61-5b80-4c97-8fdd-2663928b4259",
+    "submittedAt": "2026-12-01T23:45:25.944Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-battle-backdrop.txt",
+          "text": "Class: one piece of far horizon scenery for the backdrop of a strategy game's battlefield, seen from far away at eye level: a long low range whose foot is a straight flat line along the bottom edge of the image and whose top is an uneven skyline, everything above it empty transparent background. Chunky flat colours with one shadow tone, soft calm far shapes, a thin dark outline only along the outer skyline, paler and less saturated than anything standing on the battlefield, like distant scenery in the afternoon sun."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: far away golden desert dunes on the horizon, filling the lower two thirds of the image: a long range of smooth rounded sand dunes #e6c47c with warm golden-brown #c39a5c shadows on their right slopes and crisp wind-cut crests, paler golden dunes #efd6a0 behind them, one big dune near the left end, the foot of the range a straight line along the whole bottom edge of the image."
+        }
+      ],
+      "style_image": {
+        "source": "file public/assets/battle/grass/horizon-a.png sha256 5177ac8556bc163720ca54f7c68d2645842355b306908a3d3b8a8975579d1d06",
+        "usage": "copy only the calm far-away look, the thin dark outline along the skyline only, the pixel size, the flat colours with one shadow tone and the straight foot along the bottom; not the subject or its colours"
+      },
+      "image_size": {
+        "width": 512,
+        "height": 96
+      },
+      "no_background": true,
+      "seed": 226107,
+      "style_options": {
+        "color_palette": false,
+        "outline": true,
+        "detail": true,
+        "shading": true
+      },
+      "description": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one piece of far horizon scenery for the backdrop of a strategy game's battlefield, seen from far away at eye level: a long low range whose foot is a straight flat line along the bottom edge of the image and whose top is an uneven skyline, everything above it empty transparent background. Chunky flat colours with one shadow tone, soft calm far shapes, a thin dark outline only along the outer skyline, paler and less saturated than anything standing on the battlefield, like distant scenery in the afternoon sun. Subject: far away golden desert dunes on the horizon, filling the lower two thirds of the image: a long range of smooth rounded sand dunes #e6c47c with warm golden-brown #c39a5c shadows on their right slopes and crisp wind-cut crests, paler golden dunes #efd6a0 behind them, one big dune near the left end, the foot of the range a straight line along the whole bottom edge of the image. Must not include: castle, town, house, building, road, path, people, character, creature, animal, flag, text, letters, frame, border, sky, cloud, sun, ground plate, floating island, cliff underside, person, face, platform, platformer level, soil layer, dirt strip, earth cross-section, mushroom, tree, palm, cactus, camel, checkerboard pattern, transparency grid, sparkles, stars, grey, olive."
+    },
+    "at": "2026-12-01T23:46:59.742Z",
+    "candidates": [
+      {
+        "file": "dunes-g-0.png",
+        "sha256": "3af93e22cb9b24f83dac9135ed331da471625462e6c765fde4a260c5df4e18b2",
+        "width": 512,
+        "height": 96
+      }
+    ]
+  },
+  "dunes-h": {
+    "id": "dunes-h",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "282c8781-50d1-4deb-8048-5295c7be926e",
+    "submittedAt": "2026-12-01T23:48:07.789Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-battle-backdrop.txt",
+          "text": "Class: one piece of far horizon scenery for the backdrop of a strategy game's battlefield, seen from far away at eye level: a long low range whose foot is a straight flat line along the bottom edge of the image and whose top is an uneven skyline, everything above it empty transparent background. Chunky flat colours with one shadow tone, soft calm far shapes, a thin dark outline only along the outer skyline, paler and less saturated than anything standing on the battlefield, like distant scenery in the afternoon sun."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: far away golden desert dunes on the horizon, filling the lower two thirds of the image: gentle sand dunes #e6c47c with warm golden-brown #c39a5c shadows on their right slopes along the whole width, and between two dunes right of the middle the small pale far silhouette of one old pyramid #dcc092 with its right face in shadow #b89a70, the foot of the range a straight line along the whole bottom edge of the image."
+        }
+      ],
+      "style_image": {
+        "source": "file public/assets/battle/grass/horizon-a.png sha256 5177ac8556bc163720ca54f7c68d2645842355b306908a3d3b8a8975579d1d06",
+        "usage": "copy only the calm far-away look, the thin dark outline along the skyline only, the pixel size, the flat colours with one shadow tone and the straight foot along the bottom; not the subject or its colours"
+      },
+      "image_size": {
+        "width": 512,
+        "height": 96
+      },
+      "no_background": true,
+      "seed": 226108,
+      "style_options": {
+        "color_palette": false,
+        "outline": true,
+        "detail": true,
+        "shading": true
+      },
+      "description": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one piece of far horizon scenery for the backdrop of a strategy game's battlefield, seen from far away at eye level: a long low range whose foot is a straight flat line along the bottom edge of the image and whose top is an uneven skyline, everything above it empty transparent background. Chunky flat colours with one shadow tone, soft calm far shapes, a thin dark outline only along the outer skyline, paler and less saturated than anything standing on the battlefield, like distant scenery in the afternoon sun. Subject: far away golden desert dunes on the horizon, filling the lower two thirds of the image: gentle sand dunes #e6c47c with warm golden-brown #c39a5c shadows on their right slopes along the whole width, and between two dunes right of the middle the small pale far silhouette of one old pyramid #dcc092 with its right face in shadow #b89a70, the foot of the range a straight line along the whole bottom edge of the image. Must not include: castle, town, house, building, road, path, people, character, creature, animal, flag, text, letters, frame, border, sky, cloud, sun, ground plate, floating island, cliff underside, person, face, platform, platformer level, soil layer, dirt strip, earth cross-section, mushroom, tree, palm, cactus, camel, checkerboard pattern, transparency grid, sparkles, stars, grey, olive, black pyramid, stone blocks."
+    },
+    "at": "2026-12-01T23:49:46.327Z",
+    "candidates": [
+      {
+        "file": "dunes-h-0.png",
+        "sha256": "1ded739fb2e32ec1c058aaf644464d593077a46deaeab7f583601d5c23190bad",
+        "width": 512,
+        "height": 96
+      }
+    ]
+  },
+  "dunes-i": {
+    "id": "dunes-i",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "d1c189d1-8f26-4dd8-bdb9-abfc6a6a8d83",
+    "submittedAt": "2026-12-01T23:49:46.703Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-battle-backdrop.txt",
+          "text": "Class: one piece of far horizon scenery for the backdrop of a strategy game's battlefield, seen from far away at eye level: a long low range whose foot is a straight flat line along the bottom edge of the image and whose top is an uneven skyline, everything above it empty transparent background. Chunky flat colours with one shadow tone, soft calm far shapes, a thin dark outline only along the outer skyline, paler and less saturated than anything standing on the battlefield, like distant scenery in the afternoon sun."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: far away low golden desert dunes on the horizon, filling the lower half of the image: a long belt of gentle wavy sand dunes #e6c47c with warm golden-brown #c39a5c shadows on their right slopes, a higher rounded dune near the right end, a few pale far dunes #efd6a0 behind, the foot a straight line along the whole bottom edge of the image."
+        }
+      ],
+      "style_image": {
+        "source": "file public/assets/battle/grass/horizon-a.png sha256 5177ac8556bc163720ca54f7c68d2645842355b306908a3d3b8a8975579d1d06",
+        "usage": "copy only the calm far-away look, the thin dark outline along the skyline only, the pixel size, the flat colours with one shadow tone and the straight foot along the bottom; not the subject or its colours"
+      },
+      "image_size": {
+        "width": 512,
+        "height": 96
+      },
+      "no_background": true,
+      "seed": 226109,
+      "style_options": {
+        "color_palette": false,
+        "outline": true,
+        "detail": true,
+        "shading": true
+      },
+      "description": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one piece of far horizon scenery for the backdrop of a strategy game's battlefield, seen from far away at eye level: a long low range whose foot is a straight flat line along the bottom edge of the image and whose top is an uneven skyline, everything above it empty transparent background. Chunky flat colours with one shadow tone, soft calm far shapes, a thin dark outline only along the outer skyline, paler and less saturated than anything standing on the battlefield, like distant scenery in the afternoon sun. Subject: far away low golden desert dunes on the horizon, filling the lower half of the image: a long belt of gentle wavy sand dunes #e6c47c with warm golden-brown #c39a5c shadows on their right slopes, a higher rounded dune near the right end, a few pale far dunes #efd6a0 behind, the foot a straight line along the whole bottom edge of the image. Must not include: castle, town, house, building, road, path, people, character, creature, animal, flag, text, letters, frame, border, sky, cloud, sun, ground plate, floating island, cliff underside, person, face, platform, platformer level, soil layer, dirt strip, earth cross-section, mushroom, tree, palm, cactus, camel, checkerboard pattern, transparency grid, sparkles, stars, grey, olive."
+    },
+    "at": "2026-12-01T23:51:25.067Z",
+    "candidates": [
+      {
+        "file": "dunes-i-0.png",
+        "sha256": "32a2627438954c100a94bbfb875dd87de5a94c7927f946c7031bd85abb4dae88",
+        "width": 512,
+        "height": 96
+      }
+    ]
+  },
+  "dunes-j": {
+    "id": "dunes-j",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "a51f69b6-513f-4b39-ad75-ede085294687",
+    "submittedAt": "2026-12-01T23:51:51.887Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-battle-backdrop.txt",
+          "text": "Class: one piece of far horizon scenery for the backdrop of a strategy game's battlefield, seen from far away at eye level: a long low range whose foot is a straight flat line along the bottom edge of the image and whose top is an uneven skyline, everything above it empty transparent background. Chunky flat colours with one shadow tone, soft calm far shapes, a thin dark outline only along the outer skyline, paler and less saturated than anything standing on the battlefield, like distant scenery in the afternoon sun."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: far away golden desert dunes on the horizon, filling the lower half of the image, drawn in fine single pixels: smooth rounded sand dunes #e6c47c with warm golden-brown #c39a5c shadows on their right slopes and paler dunes #efd6a0 behind, and left of the middle the small pale far silhouette of one old pyramid #dcc092 with its right face in shadow #b89a70, half hidden behind a dune, the foot a straight line along the whole bottom edge of the image."
+        }
+      ],
+      "style_image": {
+        "source": "file public/assets/battle/grass/horizon-a.png sha256 5177ac8556bc163720ca54f7c68d2645842355b306908a3d3b8a8975579d1d06",
+        "usage": "copy only the calm far-away look, the thin dark outline along the skyline only, the pixel size, the flat colours with one shadow tone and the straight foot along the bottom; not the subject or its colours"
+      },
+      "image_size": {
+        "width": 512,
+        "height": 96
+      },
+      "no_background": true,
+      "seed": 226110,
+      "style_options": {
+        "color_palette": false,
+        "outline": true,
+        "detail": true,
+        "shading": true
+      },
+      "description": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one piece of far horizon scenery for the backdrop of a strategy game's battlefield, seen from far away at eye level: a long low range whose foot is a straight flat line along the bottom edge of the image and whose top is an uneven skyline, everything above it empty transparent background. Chunky flat colours with one shadow tone, soft calm far shapes, a thin dark outline only along the outer skyline, paler and less saturated than anything standing on the battlefield, like distant scenery in the afternoon sun. Subject: far away golden desert dunes on the horizon, filling the lower half of the image, drawn in fine single pixels: smooth rounded sand dunes #e6c47c with warm golden-brown #c39a5c shadows on their right slopes and paler dunes #efd6a0 behind, and left of the middle the small pale far silhouette of one old pyramid #dcc092 with its right face in shadow #b89a70, half hidden behind a dune, the foot a straight line along the whole bottom edge of the image. Must not include: castle, town, house, building, road, path, people, character, creature, animal, flag, text, letters, frame, border, sky, cloud, sun, ground plate, floating island, cliff underside, person, face, platform, platformer level, soil layer, dirt strip, earth cross-section, mushroom, tree, palm, cactus, camel, checkerboard pattern, transparency grid, sparkles, stars, grey, olive, black pyramid, stone blocks."
+    },
+    "at": "2026-12-01T23:53:29.566Z",
+    "candidates": [
+      {
+        "file": "dunes-j-0.png",
+        "sha256": "7011f87830345df12d47e5d1d898c34cc8eb7b2f8fb273e57d7f8edd5fd0308f",
+        "width": 512,
+        "height": 96
+      }
+    ]
+  },
+  "dunes-k": {
+    "id": "dunes-k",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "84a7c21b-2952-4b5a-b063-f047c8c6884b",
+    "submittedAt": "2026-12-01T23:53:30.082Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-battle-backdrop.txt",
+          "text": "Class: one piece of far horizon scenery for the backdrop of a strategy game's battlefield, seen from far away at eye level: a long low range whose foot is a straight flat line along the bottom edge of the image and whose top is an uneven skyline, everything above it empty transparent background. Chunky flat colours with one shadow tone, soft calm far shapes, a thin dark outline only along the outer skyline, paler and less saturated than anything standing on the battlefield, like distant scenery in the afternoon sun."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: far away golden desert dunes on the horizon, filling the lower two thirds of the image, drawn in fine single pixels: two big rounded sand dunes #e6c47c with sharp wind-cut crests and warm golden-brown #c39a5c shadows on their right slopes, one left of the middle and one at the right end, lower dunes and paler far dunes #efd6a0 between them, the foot a straight line along the whole bottom edge of the image."
+        }
+      ],
+      "style_image": {
+        "source": "file public/assets/battle/grass/horizon-a.png sha256 5177ac8556bc163720ca54f7c68d2645842355b306908a3d3b8a8975579d1d06",
+        "usage": "copy only the calm far-away look, the thin dark outline along the skyline only, the pixel size, the flat colours with one shadow tone and the straight foot along the bottom; not the subject or its colours"
+      },
+      "image_size": {
+        "width": 512,
+        "height": 96
+      },
+      "no_background": true,
+      "seed": 226113,
+      "style_options": {
+        "color_palette": false,
+        "outline": true,
+        "detail": true,
+        "shading": true
+      },
+      "description": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one piece of far horizon scenery for the backdrop of a strategy game's battlefield, seen from far away at eye level: a long low range whose foot is a straight flat line along the bottom edge of the image and whose top is an uneven skyline, everything above it empty transparent background. Chunky flat colours with one shadow tone, soft calm far shapes, a thin dark outline only along the outer skyline, paler and less saturated than anything standing on the battlefield, like distant scenery in the afternoon sun. Subject: far away golden desert dunes on the horizon, filling the lower two thirds of the image, drawn in fine single pixels: two big rounded sand dunes #e6c47c with sharp wind-cut crests and warm golden-brown #c39a5c shadows on their right slopes, one left of the middle and one at the right end, lower dunes and paler far dunes #efd6a0 between them, the foot a straight line along the whole bottom edge of the image. Must not include: castle, town, house, building, road, path, people, character, creature, animal, flag, text, letters, frame, border, sky, cloud, sun, ground plate, floating island, cliff underside, person, face, platform, platformer level, soil layer, dirt strip, earth cross-section, mushroom, tree, palm, cactus, camel, checkerboard pattern, transparency grid, sparkles, stars, grey, olive."
+    },
+    "at": "2026-12-01T23:55:02.646Z",
+    "candidates": [
+      {
+        "file": "dunes-k-0.png",
+        "sha256": "4a9238b577a8f9f11193fa6c51006f3e7c832af33793163222a8279570ff4a86",
+        "width": 512,
+        "height": 96
+      }
+    ]
+  }
+}
