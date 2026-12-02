@@ -190,3 +190,46 @@ patches replaced by trampled dust (patch-b).
 - The PixelLab account allows 8 background jobs at a time across every
   worker; a `generate` that meets HTTP 429 records nothing and can simply
   be run again.
+
+## Jungle, swamp and steppe (bead bzc.225)
+
+Sets `battle-jungle` (21 calls), `battle-swamp` (18) and `battle-steppe`
+(23): 62 calls, US$0 of credit (subscription generations). Every take has a
+verdict with its reason; every accepted take passed
+`art/review/pixel-size.mjs`. Obstacles copy the grassland's accepted oak
+(trees) and the map boulder (props) as style images, so the outline,
+pixel size and angle match the grass set; horizon pieces copy the
+grassland's `hills-e`.
+
+| Terrain | Horizon | Cloud | Obstacles | Decals | Patches | Edge looks |
+| --- | --- | --- | --- | --- | --- | --- |
+| Jungle | 4: a distant volcano over the canopy (volcano-v2), a sparse belt of palms and emergent trees (canopy-v3), a low tapered jungle mound (canopy-t1), a low canopy strip cut from volcano-v2's left end | a billowing humid cloud | 9: palm, cycad, tree fern, vine-wrapped jungle tree, giant fern, mossy boulders, red mushrooms, vine stump, elephant ears | 13: pink and white orchids, red flowers, two fallen-leaf looks, fern fronds, mud, a puddle, mossy pebbles, a root, pale stones, a dinosaur footprint and a trail of tracks | 4 trodden mud | gnarled tree, cycad, fern, mossy crag, elephant ears |
+| Swamp | 3: mossy bald cypresses (cypress-v3), peat hummocks with willows and a cypress (hummocks-t1), low cypresses and hummocks (water-v2) | a grey overcast cloud | 9: bald cypress, willow, dead snag, mangrove, reeds and cattails, peat hummocks, cypress stump, mossy log, mossy rock | 12: two puddles, two lily-pad looks, duckweed, bog cotton, reed blades, peat clods, mossy pebbles, a root, a mud crack, moss | 4 churned wet mud | tiered cypress, cattails, a hummock, a log against a rock |
+| Steppe | 3: soft straw downs (downs-t1), a low hill with a lone oak (oak-v2), downs with weathered rocks (crags-t1) | two long thin clouds | 8: spreading oak, twin birches, windswept tree, wild pear, thornbush, cairn, sandstone boulder, standing stone | 12: seed heads, thistles, yellow and white flowers, feather grass, dry blades, two pebble looks, a crack, a flat stone, soil, gravel | 4 bare dusty earth | round oak, shrub, thornbush, sandstone block, feather grass |
+
+The swamp has its own obstacles at last (it borrowed the jungle's palms and
+the snow's grey rocks; the swamp part of bead bzc.204).
+
+**Tapered ends, regenerated.** Where bzc.226 cut ramps into its pieces'
+ends by `edits`, these sets asked for the taper in the subject: "the range
+rises gently out of the foot near the left edge of the image and sinks
+back down to the foot near the right edge" (the `-t` recipes). Four of
+eight such takes came back tapered and usable (the others too tall, too
+sparse, a speck of a mound, a ragged edge); the pieces whose ends stood 30-60
+px tall (canopy-v2, -v4, -v5, hummocks-v2, downs-v2, crags-v3, kurgan-v2)
+were replaced after the screenshot review. Every piece now starts within
+16 px of its foot on the left.
+
+### Lessons
+
+- In these sets Pixen gave no usable horizon piece in 17 takes (a sun from
+  the light layer in five, platformer soil layers, a castle, an acacia
+  savanna, a fake checkerboard sky, noise clouds) and two usable clouds of
+  five (faces, candy blobs, a sun). `generate-image-v2` styled on the grass
+  `hills-e` gave 16 clean pieces of 24, of which 10 are used.
+- A landmark piece (the jungle's volcano) repeats as often as any other
+  piece; add plain filler pieces (here a low canopy strip cropped from the
+  same take) so it shows once or twice across a wide view, not three times.
+- Watch for frame lines: two v2 steppe takes had a black line down an edge
+  or along the foot; crop them off (measure the end columns, not only the
+  alpha box).

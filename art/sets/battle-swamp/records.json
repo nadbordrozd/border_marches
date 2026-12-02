@@ -1,0 +1,1799 @@
+{
+  "cypress-a": {
+    "id": "cypress-a",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-a60aebd1-ceb2-4fb9-a9b4-d262a65ae572",
+    "submittedAt": "2026-12-01T23:31:00.632Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-battle-backdrop.txt",
+          "text": "Class: one piece of far horizon scenery for the backdrop of a strategy game's battlefield, seen from far away at eye level: a long low range whose foot is a straight flat line along the bottom edge of the image and whose top is an uneven skyline, everything above it empty transparent background. Chunky flat colours with one shadow tone, soft calm far shapes, a thin dark outline only along the outer skyline, paler and less saturated than anything standing on the battlefield, like distant scenery in the afternoon sun."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: a far away swamp on the horizon: a long uneven line of tall bald cypress trees with flat-topped dull olive crowns #6f7a52 and #56603f shadows, grey-green Spanish moss #8a9478 hanging from their branches, a few lower round mossy willows between them, standing in a calm strip of still murky grey-green water #7a8a7a along the bottom that runs straight along the whole bottom edge of the image."
+        }
+      ],
+      "image_size": {
+        "width": 512,
+        "height": 128
+      },
+      "no_background": true,
+      "seed": 225121,
+      "outline": "selective outline",
+      "detail": "low detail",
+      "view": "side",
+      "description": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one piece of far horizon scenery for the backdrop of a strategy game's battlefield, seen from far away at eye level: a long low range whose foot is a straight flat line along the bottom edge of the image and whose top is an uneven skyline, everything above it empty transparent background. Chunky flat colours with one shadow tone, soft calm far shapes, a thin dark outline only along the outer skyline, paler and less saturated than anything standing on the battlefield, like distant scenery in the afternoon sun. Subject: a far away swamp on the horizon: a long uneven line of tall bald cypress trees with flat-topped dull olive crowns #6f7a52 and #56603f shadows, grey-green Spanish moss #8a9478 hanging from their branches, a few lower round mossy willows between them, standing in a calm strip of still murky grey-green water #7a8a7a along the bottom that runs straight along the whole bottom edge of the image. Must not include: castle, town, house, building, road, path, people, character, creature, animal, flag, text, letters, frame, border, sky, cloud, sun, ground plate, floating island, cliff underside, person, face, platform, platformer level, soil layer, dirt strip, earth cross-section, mushroom, ruin, boat."
+    },
+    "at": "2026-12-01T23:31:00.634Z",
+    "candidates": [
+      {
+        "file": "cypress-a-0.png",
+        "sha256": "fa62bcf3e0d51a3c97548caf583a140577fe76c165fa0ff0e36cd2599e3f0709",
+        "width": 512,
+        "height": 128
+      }
+    ]
+  },
+  "hummocks-a": {
+    "id": "hummocks-a",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-ab70393e-e030-4a51-b1b1-465d83bcafc1",
+    "submittedAt": "2026-12-01T23:31:29.460Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-battle-backdrop.txt",
+          "text": "Class: one piece of far horizon scenery for the backdrop of a strategy game's battlefield, seen from far away at eye level: a long low range whose foot is a straight flat line along the bottom edge of the image and whose top is an uneven skyline, everything above it empty transparent background. Chunky flat colours with one shadow tone, soft calm far shapes, a thin dark outline only along the outer skyline, paler and less saturated than anything standing on the battlefield, like distant scenery in the afternoon sun."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: a far away bog on the horizon: a long range of low rounded mossy peat hummocks #6f7550 with #575c40 shadows on their right sides, clumps of drooping willows #7a8250 and dark reed beds #5a6040 on them, and two or three tall thin bald cypresses with flat crowns standing above, the foot a straight line along the whole bottom edge of the image."
+        }
+      ],
+      "image_size": {
+        "width": 512,
+        "height": 96
+      },
+      "no_background": true,
+      "seed": 225122,
+      "outline": "selective outline",
+      "detail": "low detail",
+      "view": "side",
+      "description": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one piece of far horizon scenery for the backdrop of a strategy game's battlefield, seen from far away at eye level: a long low range whose foot is a straight flat line along the bottom edge of the image and whose top is an uneven skyline, everything above it empty transparent background. Chunky flat colours with one shadow tone, soft calm far shapes, a thin dark outline only along the outer skyline, paler and less saturated than anything standing on the battlefield, like distant scenery in the afternoon sun. Subject: a far away bog on the horizon: a long range of low rounded mossy peat hummocks #6f7550 with #575c40 shadows on their right sides, clumps of drooping willows #7a8250 and dark reed beds #5a6040 on them, and two or three tall thin bald cypresses with flat crowns standing above, the foot a straight line along the whole bottom edge of the image. Must not include: castle, town, house, building, road, path, people, character, creature, animal, flag, text, letters, frame, border, sky, cloud, sun, ground plate, floating island, cliff underside, person, face, platform, platformer level, soil layer, dirt strip, earth cross-section, mushroom, ruin, boat."
+    },
+    "at": "2026-12-01T23:31:29.461Z",
+    "candidates": [
+      {
+        "file": "hummocks-a-0.png",
+        "sha256": "825ac736430cc5c87179e8b417a8c6db4f9741d5400def0032618f51d9ae8529",
+        "width": 512,
+        "height": 96
+      }
+    ]
+  },
+  "treeline-a": {
+    "id": "treeline-a",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-43f69409-6191-4737-949e-94adbb26c2b9",
+    "submittedAt": "2026-12-01T23:32:15.436Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-battle-backdrop.txt",
+          "text": "Class: one piece of far horizon scenery for the backdrop of a strategy game's battlefield, seen from far away at eye level: a long low range whose foot is a straight flat line along the bottom edge of the image and whose top is an uneven skyline, everything above it empty transparent background. Chunky flat colours with one shadow tone, soft calm far shapes, a thin dark outline only along the outer skyline, paler and less saturated than anything standing on the battlefield, like distant scenery in the afternoon sun."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: a far away misty swamp forest on the horizon: a dense belt of drooping mossy trees and bald cypresses in muted grey-olive #7a8466 with #626b52 shadows, a paler hazy back layer #9aa290 behind them, ragged Spanish moss hanging from the crowns making an uneven skyline, the foot a straight line along the whole bottom edge of the image."
+        }
+      ],
+      "image_size": {
+        "width": 512,
+        "height": 128
+      },
+      "no_background": true,
+      "seed": 225123,
+      "outline": "selective outline",
+      "detail": "low detail",
+      "view": "side",
+      "description": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one piece of far horizon scenery for the backdrop of a strategy game's battlefield, seen from far away at eye level: a long low range whose foot is a straight flat line along the bottom edge of the image and whose top is an uneven skyline, everything above it empty transparent background. Chunky flat colours with one shadow tone, soft calm far shapes, a thin dark outline only along the outer skyline, paler and less saturated than anything standing on the battlefield, like distant scenery in the afternoon sun. Subject: a far away misty swamp forest on the horizon: a dense belt of drooping mossy trees and bald cypresses in muted grey-olive #7a8466 with #626b52 shadows, a paler hazy back layer #9aa290 behind them, ragged Spanish moss hanging from the crowns making an uneven skyline, the foot a straight line along the whole bottom edge of the image. Must not include: castle, town, house, building, road, path, people, character, creature, animal, flag, text, letters, frame, border, sky, cloud, sun, ground plate, floating island, cliff underside, person, face, platform, platformer level, soil layer, dirt strip, earth cross-section, mushroom, ruin, boat."
+    },
+    "at": "2026-12-01T23:32:15.437Z",
+    "candidates": [
+      {
+        "file": "treeline-a-0.png",
+        "sha256": "bfa521d534730e9c2c537ecb94f9fd583a76d70161a2d1f0b48da58962412579",
+        "width": 512,
+        "height": 128
+      }
+    ]
+  },
+  "cloud-a": {
+    "id": "cloud-a",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-b83132db-98d7-4352-bf75-1b4e75e5287c",
+    "submittedAt": "2026-12-01T23:32:48.344Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-battle-sky.txt",
+          "text": "Class: one chunky cloud for the sky of a strategy game's battlefield backdrop, floating alone on the empty transparent background: big simple rounded puffs, flat colours with one shadow tone along its lower side, a thin outline a little darker than its shadow, calm and simple."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: one long low heavy overcast cloud, pale grey #d8dcd0 rounded puffs with dull grey-green #a8b0a0 shadows along its flat bottom, about four fifths of the image wide."
+        }
+      ],
+      "image_size": {
+        "width": 160,
+        "height": 64
+      },
+      "no_background": true,
+      "seed": 225131,
+      "outline": "selective outline",
+      "detail": "low detail",
+      "view": "side",
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one chunky cloud for the sky of a strategy game's battlefield backdrop, floating alone on the empty transparent background: big simple rounded puffs, flat colours with one shadow tone along its lower side, a thin outline a little darker than its shadow, calm and simple. Subject: one long low heavy overcast cloud, pale grey #d8dcd0 rounded puffs with dull grey-green #a8b0a0 shadows along its flat bottom, about four fifths of the image wide. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, sky background, sun, moon, rain, lightning, face, border, ground."
+    },
+    "at": "2026-12-01T23:32:48.345Z",
+    "candidates": [
+      {
+        "file": "cloud-a-0.png",
+        "sha256": "eb689bf44b8300153b213509329545f9af7ea71ec608a4275c7b2b06d4843249",
+        "width": 160,
+        "height": 64
+      }
+    ]
+  },
+  "cypress-b": {
+    "id": "cypress-b",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-143853ad-c61d-4099-84db-e9702eba3279",
+    "submittedAt": "2026-12-01T23:34:47.731Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "fragments/class-battle-backdrop.txt",
+          "text": "Class: one piece of far horizon scenery for the backdrop of a strategy game's battlefield, seen from far away at eye level: a long low range whose foot is a straight flat line along the bottom edge of the image and whose top is an uneven skyline, everything above it empty transparent background. Chunky flat colours with one shadow tone, soft calm far shapes, a thin dark outline only along the outer skyline, paler and less saturated than anything standing on the battlefield, like distant scenery in the afternoon sun."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: a far away swamp on the horizon, lit from the left with the right sides in shadow: a low uneven line of bald cypress trees with small flat-topped dull olive crowns #76805a and #5e6848 shadows and grey-green moss #8f9a80 hanging from them, some taller and some shorter with gaps between, a few low round mossy willows between them, all standing on a thin calm strip of still grey-green water #869488 along the bottom edge, the foot a straight line along the whole bottom edge of the image."
+        }
+      ],
+      "image_size": {
+        "width": 512,
+        "height": 96
+      },
+      "no_background": true,
+      "seed": 225124,
+      "outline": "selective outline",
+      "detail": "low detail",
+      "view": "side",
+      "description": "Class: one piece of far horizon scenery for the backdrop of a strategy game's battlefield, seen from far away at eye level: a long low range whose foot is a straight flat line along the bottom edge of the image and whose top is an uneven skyline, everything above it empty transparent background. Chunky flat colours with one shadow tone, soft calm far shapes, a thin dark outline only along the outer skyline, paler and less saturated than anything standing on the battlefield, like distant scenery in the afternoon sun. Subject: a far away swamp on the horizon, lit from the left with the right sides in shadow: a low uneven line of bald cypress trees with small flat-topped dull olive crowns #76805a and #5e6848 shadows and grey-green moss #8f9a80 hanging from them, some taller and some shorter with gaps between, a few low round mossy willows between them, all standing on a thin calm strip of still grey-green water #869488 along the bottom edge, the foot a straight line along the whole bottom edge of the image. Must not include: castle, town, house, building, road, path, people, character, creature, animal, flag, text, letters, frame, border, sky, cloud, sun, ground plate, floating island, cliff underside, person, face, platform, platformer level, soil layer, dirt strip, earth cross-section, sunset, mushroom, ruin, boat, dense wall of trees, tree trunks row."
+    },
+    "at": "2026-12-01T23:34:47.733Z",
+    "candidates": [
+      {
+        "file": "cypress-b-0.png",
+        "sha256": "e6b2bfee8e163e439d6db41779d920124ce402f1e739873fc4e1b6582bb12794",
+        "width": 512,
+        "height": 96
+      }
+    ]
+  },
+  "hummocks-b": {
+    "id": "hummocks-b",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-df4c1444-ba2d-46fc-be6b-1d43b70b5566",
+    "submittedAt": "2026-12-01T23:35:25.051Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "fragments/class-battle-backdrop.txt",
+          "text": "Class: one piece of far horizon scenery for the backdrop of a strategy game's battlefield, seen from far away at eye level: a long low range whose foot is a straight flat line along the bottom edge of the image and whose top is an uneven skyline, everything above it empty transparent background. Chunky flat colours with one shadow tone, soft calm far shapes, a thin dark outline only along the outer skyline, paler and less saturated than anything standing on the battlefield, like distant scenery in the afternoon sun."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: a far away bog on the horizon, lit from the left with the right sides in shadow: a long range of low soft rounded mossy hummocks in muted olive #7a805c with #62684a shadows, round drooping willow clumps #848a5c on some of them and two tall thin bald cypresses with small flat crowns standing above, the foot a straight line along the whole bottom edge of the image."
+        }
+      ],
+      "image_size": {
+        "width": 512,
+        "height": 96
+      },
+      "no_background": true,
+      "seed": 225125,
+      "outline": "selective outline",
+      "detail": "low detail",
+      "view": "side",
+      "description": "Class: one piece of far horizon scenery for the backdrop of a strategy game's battlefield, seen from far away at eye level: a long low range whose foot is a straight flat line along the bottom edge of the image and whose top is an uneven skyline, everything above it empty transparent background. Chunky flat colours with one shadow tone, soft calm far shapes, a thin dark outline only along the outer skyline, paler and less saturated than anything standing on the battlefield, like distant scenery in the afternoon sun. Subject: a far away bog on the horizon, lit from the left with the right sides in shadow: a long range of low soft rounded mossy hummocks in muted olive #7a805c with #62684a shadows, round drooping willow clumps #848a5c on some of them and two tall thin bald cypresses with small flat crowns standing above, the foot a straight line along the whole bottom edge of the image. Must not include: castle, town, house, building, road, path, people, character, creature, animal, flag, text, letters, frame, border, sky, cloud, sun, ground plate, floating island, cliff underside, person, face, platform, platformer level, soil layer, dirt strip, earth cross-section, sunset, mushroom, ruin, boat, dead trees, black."
+    },
+    "at": "2026-12-01T23:35:25.051Z",
+    "candidates": [
+      {
+        "file": "hummocks-b-0.png",
+        "sha256": "f66c51062299c4ba14bae484bc95a818f215da09ff12d42f172b0a311eac5822",
+        "width": 512,
+        "height": 96
+      }
+    ]
+  },
+  "cypress-v2": {
+    "id": "cypress-v2",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "8f3d8a74-8ed5-4052-9fe4-4f19da45d05e",
+    "submittedAt": "2026-12-01T23:35:25.178Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/class-battle-backdrop.txt",
+          "text": "Class: one piece of far horizon scenery for the backdrop of a strategy game's battlefield, seen from far away at eye level: a long low range whose foot is a straight flat line along the bottom edge of the image and whose top is an uneven skyline, everything above it empty transparent background. Chunky flat colours with one shadow tone, soft calm far shapes, a thin dark outline only along the outer skyline, paler and less saturated than anything standing on the battlefield, like distant scenery in the afternoon sun."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: a far away swamp on the horizon, lit from the left with the right sides in shadow: low mossy hummocks in muted olive #7a805c with #62684a shadows, a loose line of bald cypress trees with small flat-topped dull olive crowns #76805a and grey-green hanging moss #8f9a80, some round drooping willows, a calm strip of still grey-green water #869488 along the bottom, the foot a straight line along the whole bottom edge of the image."
+        }
+      ],
+      "style_image": {
+        "source": "file art/masters/battle-grass/hills-e-0.png sha256 be6010388d0a20ef3de75e7cdb32babc04df42c5161b1cc55bc5f5527352d954",
+        "usage": "copy only the calm far-away look: the pale soft flat colours with one shadow tone, the thin dark outline along the skyline only, the pixel size and the straight foot along the bottom edge; not the subject and not the green colours"
+      },
+      "image_size": {
+        "width": 512,
+        "height": 128
+      },
+      "no_background": true,
+      "seed": 225126,
+      "style_options": {
+        "color_palette": false,
+        "outline": true,
+        "detail": true,
+        "shading": true
+      },
+      "description": "Class: one piece of far horizon scenery for the backdrop of a strategy game's battlefield, seen from far away at eye level: a long low range whose foot is a straight flat line along the bottom edge of the image and whose top is an uneven skyline, everything above it empty transparent background. Chunky flat colours with one shadow tone, soft calm far shapes, a thin dark outline only along the outer skyline, paler and less saturated than anything standing on the battlefield, like distant scenery in the afternoon sun. Subject: a far away swamp on the horizon, lit from the left with the right sides in shadow: low mossy hummocks in muted olive #7a805c with #62684a shadows, a loose line of bald cypress trees with small flat-topped dull olive crowns #76805a and grey-green hanging moss #8f9a80, some round drooping willows, a calm strip of still grey-green water #869488 along the bottom, the foot a straight line along the whole bottom edge of the image. Must not include: castle, town, house, building, road, path, people, character, creature, animal, flag, text, letters, frame, border, sky, cloud, sun, ground plate, floating island, cliff underside, person, platform, soil layer, boat, bright green grass."
+    },
+    "at": "2026-12-01T23:37:34.338Z",
+    "candidates": [
+      {
+        "file": "cypress-v2-0.png",
+        "sha256": "b884147be4b97493c623455d1fe87e1af332e188e367f96549a7b77377f0a478",
+        "width": 512,
+        "height": 128
+      }
+    ]
+  },
+  "cloud-b": {
+    "id": "cloud-b",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-6029946d-5980-47bf-a949-a82c5d6afc5a",
+    "submittedAt": "2026-12-01T23:37:55.584Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/class-battle-sky.txt",
+          "text": "Class: one chunky cloud for the sky of a strategy game's battlefield backdrop, floating alone on the empty transparent background: big simple rounded puffs, flat colours with one shadow tone along its lower side, a thin outline a little darker than its shadow, calm and simple."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: one single long low overcast cloud, pale grey #d8dcd0 rounded puffs with dull grey-green #a8b0a0 shadows along its flat bottom, wider than tall, about four fifths of the image wide."
+        }
+      ],
+      "image_size": {
+        "width": 160,
+        "height": 64
+      },
+      "no_background": true,
+      "seed": 225132,
+      "outline": "selective outline",
+      "detail": "low detail",
+      "view": "side",
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Class: one chunky cloud for the sky of a strategy game's battlefield backdrop, floating alone on the empty transparent background: big simple rounded puffs, flat colours with one shadow tone along its lower side, a thin outline a little darker than its shadow, calm and simple. Subject: one single long low overcast cloud, pale grey #d8dcd0 rounded puffs with dull grey-green #a8b0a0 shadows along its flat bottom, wider than tall, about four fifths of the image wide. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, sky background, sun, moon, rain, lightning, face, border, ground, eyes, character, several objects."
+    },
+    "at": "2026-12-01T23:37:55.585Z",
+    "candidates": [
+      {
+        "file": "cloud-b-0.png",
+        "sha256": "d3b99838a6979a105d09bcb37e22c1e1973b4ecb16219d338f008462e8e0c48d",
+        "width": 160,
+        "height": 64
+      }
+    ]
+  },
+  "trees-a": {
+    "id": "trees-a",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "ce255508-373c-4841-806f-cf92911cce12",
+    "submittedAt": "2026-12-01T23:38:12.282Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-battle-obstacle.txt",
+          "text": "Class: one blocking obstacle that fills one hex of a strategy game's battlefield, about as big as a chunky soldier standing beside it, seen from the front with the camera slightly above it: we see its front face and a little of its top, never a plan from straight above. Calmer and less saturated than the soldiers, a dark outline on the outer silhouette, soft inner lines, big simple flat shapes with one shadow tone, low detail. It stands alone on the empty transparent background with nothing under it: no ground patch, grass, soil disc, platform or shadow; its bottom is the lowest thing in the image."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: one single swamp tree alone, each image a different one of these: a bald cypress with a flared trunk #6a4a30, knobby knees at its foot and a flat-topped olive crown #6a7a3f hung with grey-green moss #9aa080; a small drooping mossy willow #7a8a3f; a dead grey snag #7a7468 with bare broken branches and moss; a mangrove with a round dark green crown #3f6a3a on arched stilt roots. Four fifths of the image wide, top to bottom, the foot at the bottom centre."
+        }
+      ],
+      "style_image": {
+        "source": "file art/masters/battle-grass/trees-a-0.png sha256 f5f93b773a85176e3dd62cd7acd5638d9b2f91b80e6faadc588784db9d3f3a06",
+        "usage": "copy only the thick dark outline, the pixel size, the chunky rounded shapes, the calm flat colours with one shadow tone and the slightly-from-above viewing angle; not the subject"
+      },
+      "image_size": {
+        "width": 64,
+        "height": 80
+      },
+      "no_background": true,
+      "seed": 225221,
+      "style_options": {
+        "color_palette": false,
+        "outline": true,
+        "detail": true,
+        "shading": true
+      },
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one blocking obstacle that fills one hex of a strategy game's battlefield, about as big as a chunky soldier standing beside it, seen from the front with the camera slightly above it: we see its front face and a little of its top, never a plan from straight above. Calmer and less saturated than the soldiers, a dark outline on the outer silhouette, soft inner lines, big simple flat shapes with one shadow tone, low detail. It stands alone on the empty transparent background with nothing under it: no ground patch, grass, soil disc, platform or shadow; its bottom is the lowest thing in the image. Subject: one single swamp tree alone, each image a different one of these: a bald cypress with a flared trunk #6a4a30, knobby knees at its foot and a flat-topped olive crown #6a7a3f hung with grey-green moss #9aa080; a small drooping mossy willow #7a8a3f; a dead grey snag #7a7468 with bare broken branches and moss; a mangrove with a round dark green crown #3f6a3a on arched stilt roots. Four fifths of the image wide, top to bottom, the foot at the bottom centre. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, pedestal, ground plate, platform, terrain slab, isometric block, ground tile, grass square, soil disc, cast shadow, background, people, character, house, building, glow, forest, several trees, ground, grass, water, fence, autumn, snow, flowers, fruit."
+    },
+    "at": "2026-12-01T23:39:24.007Z",
+    "candidates": [
+      {
+        "file": "trees-a-0.png",
+        "sha256": "56da104f02f9e2d2d9bffbdeda6ddd97abad56eed477f25dbfc79520072630a0",
+        "width": 64,
+        "height": 80
+      },
+      {
+        "file": "trees-a-1.png",
+        "sha256": "44a25f371177edda0a0e51f03db7565ea056a71d22f98aec07b818d2d61a9a0b",
+        "width": 64,
+        "height": 80
+      },
+      {
+        "file": "trees-a-2.png",
+        "sha256": "e6404dac712a0a78bc70aff672420c7b2652bed89f7ad150ffb49af9c905ed68",
+        "width": 64,
+        "height": 80
+      },
+      {
+        "file": "trees-a-3.png",
+        "sha256": "d26919e0026bb6a92e19100122b9546892e89524f6ebaf614ad74b1f6cd51a28",
+        "width": 64,
+        "height": 80
+      },
+      {
+        "file": "trees-a-4.png",
+        "sha256": "0189dd01d8a6db96c3bc026417c8fd169df31cda0dd0894d469f565e5ac9ccab",
+        "width": 64,
+        "height": 80
+      },
+      {
+        "file": "trees-a-5.png",
+        "sha256": "d83c4bd06fd9169933a879e1e4b4f4ec0723e774587289b87aee6c966ba75338",
+        "width": 64,
+        "height": 80
+      },
+      {
+        "file": "trees-a-6.png",
+        "sha256": "b7f61d1674430733c8ee650be910c359b993459a2e8ba16c75709d9ec4fdd74e",
+        "width": 64,
+        "height": 80
+      },
+      {
+        "file": "trees-a-7.png",
+        "sha256": "43068509b9c96f3f5df3d23f935ad58845b4878ae02a9883ce806760075dfcf3",
+        "width": 64,
+        "height": 80
+      },
+      {
+        "file": "trees-a-8.png",
+        "sha256": "c6088933a54c1ae9e7b0462ee57479c2b92ceb18e6161f2a94825079f0eebb51",
+        "width": 64,
+        "height": 80
+      }
+    ]
+  },
+  "props-a": {
+    "id": "props-a",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "a8b230ed-1e0c-4552-ab16-ce2592cb803c",
+    "submittedAt": "2026-12-01T23:39:24.120Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-battle-obstacle.txt",
+          "text": "Class: one blocking obstacle that fills one hex of a strategy game's battlefield, about as big as a chunky soldier standing beside it, seen from the front with the camera slightly above it: we see its front face and a little of its top, never a plan from straight above. Calmer and less saturated than the soldiers, a dark outline on the outer silhouette, soft inner lines, big simple flat shapes with one shadow tone, low detail. It stands alone on the empty transparent background with nothing under it: no ground patch, grass, soil disc, platform or shadow; its bottom is the lowest thing in the image."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: one blocking thing in a swamp, each image a different one of these: a dense clump of tall reeds and brown cattails #8a7a3f with green blades #6a8a3f; a round peat hummock #5a4a32 under thick olive moss #7a8a3f; a broken bald cypress stump #6a4a30 with a jagged top and knobby knees; a mossy fallen log #6a5030; a dark mossy rock #5c5e50 with hanging moss. Four fifths of the image wide, three quarters tall."
+        }
+      ],
+      "style_image": {
+        "source": "file art/masters/decorations/props-1x1-s1-0.png sha256 a0fcca69c0aba97559ee41e2e11ebeee64bb957512ca714d2162d487dafaac75",
+        "usage": "copy only the thick dark outline, the pixel size, the chunky rounded shapes, the calm flat colours with one shadow tone and the slightly-from-above viewing angle; not the subject"
+      },
+      "image_size": {
+        "width": 64,
+        "height": 64
+      },
+      "no_background": true,
+      "seed": 225222,
+      "style_options": {
+        "color_palette": false,
+        "outline": true,
+        "detail": true,
+        "shading": true
+      },
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one blocking obstacle that fills one hex of a strategy game's battlefield, about as big as a chunky soldier standing beside it, seen from the front with the camera slightly above it: we see its front face and a little of its top, never a plan from straight above. Calmer and less saturated than the soldiers, a dark outline on the outer silhouette, soft inner lines, big simple flat shapes with one shadow tone, low detail. It stands alone on the empty transparent background with nothing under it: no ground patch, grass, soil disc, platform or shadow; its bottom is the lowest thing in the image. Subject: one blocking thing in a swamp, each image a different one of these: a dense clump of tall reeds and brown cattails #8a7a3f with green blades #6a8a3f; a round peat hummock #5a4a32 under thick olive moss #7a8a3f; a broken bald cypress stump #6a4a30 with a jagged top and knobby knees; a mossy fallen log #6a5030; a dark mossy rock #5c5e50 with hanging moss. Four fifths of the image wide, three quarters tall. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, pedestal, ground plate, platform, terrain slab, isometric block, ground tile, grass square, soil disc, cast shadow, background, people, character, house, building, glow, tree with crown, flowers, fence, cart, ruin, runes, skull, animal, water."
+    },
+    "at": "2026-12-01T23:40:41.268Z",
+    "candidates": [
+      {
+        "file": "props-a-0.png",
+        "sha256": "aa0ccd63c856738e86baccca9f91f05c541d54386469f42b311d57947db3f790",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "props-a-1.png",
+        "sha256": "00258a5f534e0bf4530275d8e56a0bba78176bf3e835e0dd4c8ffc68fbbc0dcc",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "props-a-2.png",
+        "sha256": "22a43ff840def939ffdcb14932fc4fafce386953516656731631bbe62c63a6f5",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "props-a-3.png",
+        "sha256": "b8ddd757104183c2518f78ab7e8b8eca27af862ba3da50280643849e87e86da0",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "props-a-4.png",
+        "sha256": "de53e2b6d794a6c1146626d3ed080331fcc7462a09b024be496041f8dcff00b7",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "props-a-5.png",
+        "sha256": "22a394c85643ae9d4e85cd382f122882b44cf77f8fb43b472faeb5f672de7599",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "props-a-6.png",
+        "sha256": "1183da089d6947973824411f44181b0f632c65e95e41c4ce51ac99d8db6dc295",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "props-a-7.png",
+        "sha256": "95e3d6c168faa83ef2b7e510eeb0c0be51c7601bd907bdfb55c0f38af2662474",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "props-a-8.png",
+        "sha256": "2b835a473b6e48647e19479cc75faa22f200e3ff2839c688fee82828ea0cb5e5",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "props-a-9.png",
+        "sha256": "af5acc378663799262d66dd910d7482468f96271d226ab78ae4b43bb50ecf8a0",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "props-a-10.png",
+        "sha256": "00b4f2897912dc27f5a865cb3dbfedf0104314422ec0d79baa201d3892e194a3",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "props-a-11.png",
+        "sha256": "6b57a3221981b2119263bc5cdacd735bb93b12a34f6c1e3c2b6d05bf7047a405",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "props-a-12.png",
+        "sha256": "7d641d0cc1215b45b3045f0ef7f9eeac345a7150d8ce8c3da1124d5e337676d7",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "props-a-13.png",
+        "sha256": "510dcb25a5bbf3f24d7f9948b2c3ccbef49fa876d4fedf6771df1feba73f14bf",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "props-a-14.png",
+        "sha256": "9cc26a168893d91e52b7d4abeaa0db76f7d25bbea12af750f7733cc5265ee35d",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "props-a-15.png",
+        "sha256": "bb5e07d1c131c5e64b6ac4a6b5e47d45a01d82781e5dc9c8c468d36703743e97",
+        "width": 64,
+        "height": 64
+      }
+    ]
+  },
+  "cypress-v3": {
+    "id": "cypress-v3",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "565bc1be-262e-40ef-810e-cb72e882e441",
+    "submittedAt": "2026-12-01T23:41:33.944Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/class-battle-backdrop.txt",
+          "text": "Class: one piece of far horizon scenery for the backdrop of a strategy game's battlefield, seen from far away at eye level: a long low range whose foot is a straight flat line along the bottom edge of the image and whose top is an uneven skyline, everything above it empty transparent background. Chunky flat colours with one shadow tone, soft calm far shapes, a thin dark outline only along the outer skyline, paler and less saturated than anything standing on the battlefield, like distant scenery in the afternoon sun."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: a far away swamp forest on the horizon filling the lower half of the image, lit from the left with the right sides in shadow: a long unbroken belt of low round mossy willow crowns in muted olive #7a805c with #62684a shadows, and above them an uneven line of taller bald cypress trees with small flat-topped tiered olive crowns #76805a and grey-green hanging moss #8f9a80, some tall and some short, the foot a straight line along the whole bottom edge of the image."
+        }
+      ],
+      "style_image": {
+        "source": "file art/masters/battle-grass/hills-e-0.png sha256 be6010388d0a20ef3de75e7cdb32babc04df42c5161b1cc55bc5f5527352d954",
+        "usage": "copy only the calm far-away look: the pale soft flat colours with one shadow tone, the thin dark outline along the skyline only, the pixel size and the straight foot along the bottom edge; not the subject and not the green colours"
+      },
+      "image_size": {
+        "width": 512,
+        "height": 128
+      },
+      "no_background": true,
+      "seed": 225127,
+      "style_options": {
+        "color_palette": false,
+        "outline": true,
+        "detail": true,
+        "shading": true
+      },
+      "description": "Class: one piece of far horizon scenery for the backdrop of a strategy game's battlefield, seen from far away at eye level: a long low range whose foot is a straight flat line along the bottom edge of the image and whose top is an uneven skyline, everything above it empty transparent background. Chunky flat colours with one shadow tone, soft calm far shapes, a thin dark outline only along the outer skyline, paler and less saturated than anything standing on the battlefield, like distant scenery in the afternoon sun. Subject: a far away swamp forest on the horizon filling the lower half of the image, lit from the left with the right sides in shadow: a long unbroken belt of low round mossy willow crowns in muted olive #7a805c with #62684a shadows, and above them an uneven line of taller bald cypress trees with small flat-topped tiered olive crowns #76805a and grey-green hanging moss #8f9a80, some tall and some short, the foot a straight line along the whole bottom edge of the image. Must not include: castle, town, house, building, road, path, people, character, creature, animal, flag, text, letters, frame, border, sky, cloud, sun, ground plate, floating island, cliff underside, person, platform, soil layer, boat, bright green grass, empty image."
+    },
+    "at": "2026-12-01T23:42:41.533Z",
+    "candidates": [
+      {
+        "file": "cypress-v3-0.png",
+        "sha256": "20dd83f724f75c29c28e7f249873cbce767155f5cdf82de53b7d9a38ba610017",
+        "width": 512,
+        "height": 128
+      }
+    ]
+  },
+  "hummocks-v2": {
+    "id": "hummocks-v2",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "51595f99-1f84-4bb2-87de-5f50eb8d001a",
+    "submittedAt": "2026-12-01T23:42:41.742Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/class-battle-backdrop.txt",
+          "text": "Class: one piece of far horizon scenery for the backdrop of a strategy game's battlefield, seen from far away at eye level: a long low range whose foot is a straight flat line along the bottom edge of the image and whose top is an uneven skyline, everything above it empty transparent background. Chunky flat colours with one shadow tone, soft calm far shapes, a thin dark outline only along the outer skyline, paler and less saturated than anything standing on the battlefield, like distant scenery in the afternoon sun."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: a far away bog on the horizon filling the lower half of the image, lit from the left with the right sides in shadow: a long range of low soft rounded mossy peat hummocks in muted olive #7a805c with #62684a shadows, dark reed beds #646a48 between them, a few round drooping willows #848a5c and two tall thin bald cypresses with small flat crowns on top, the foot a straight line along the whole bottom edge of the image."
+        }
+      ],
+      "style_image": {
+        "source": "file art/masters/battle-grass/hills-e-0.png sha256 be6010388d0a20ef3de75e7cdb32babc04df42c5161b1cc55bc5f5527352d954",
+        "usage": "copy only the calm far-away look: the pale soft flat colours with one shadow tone, the thin dark outline along the skyline only, the pixel size and the straight foot along the bottom edge; not the subject and not the green colours"
+      },
+      "image_size": {
+        "width": 512,
+        "height": 128
+      },
+      "no_background": true,
+      "seed": 225128,
+      "style_options": {
+        "color_palette": false,
+        "outline": true,
+        "detail": true,
+        "shading": true
+      },
+      "description": "Class: one piece of far horizon scenery for the backdrop of a strategy game's battlefield, seen from far away at eye level: a long low range whose foot is a straight flat line along the bottom edge of the image and whose top is an uneven skyline, everything above it empty transparent background. Chunky flat colours with one shadow tone, soft calm far shapes, a thin dark outline only along the outer skyline, paler and less saturated than anything standing on the battlefield, like distant scenery in the afternoon sun. Subject: a far away bog on the horizon filling the lower half of the image, lit from the left with the right sides in shadow: a long range of low soft rounded mossy peat hummocks in muted olive #7a805c with #62684a shadows, dark reed beds #646a48 between them, a few round drooping willows #848a5c and two tall thin bald cypresses with small flat crowns on top, the foot a straight line along the whole bottom edge of the image. Must not include: castle, town, house, building, road, path, people, character, creature, animal, flag, text, letters, frame, border, sky, cloud, sun, ground plate, floating island, cliff underside, person, platform, soil layer, boat, bright green grass, empty image."
+    },
+    "at": "2026-12-01T23:44:13.854Z",
+    "candidates": [
+      {
+        "file": "hummocks-v2-0.png",
+        "sha256": "5faad9c651d1cbc440141815e4dff95eb9ed62b025afeed88a0c82af921ea396",
+        "width": 512,
+        "height": 128
+      }
+    ]
+  },
+  "treeline-v2": {
+    "id": "treeline-v2",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "d6821789-d145-4cef-bbfb-b660ce2e29b2",
+    "submittedAt": "2026-12-01T23:44:13.958Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/class-battle-backdrop.txt",
+          "text": "Class: one piece of far horizon scenery for the backdrop of a strategy game's battlefield, seen from far away at eye level: a long low range whose foot is a straight flat line along the bottom edge of the image and whose top is an uneven skyline, everything above it empty transparent background. Chunky flat colours with one shadow tone, soft calm far shapes, a thin dark outline only along the outer skyline, paler and less saturated than anything standing on the battlefield, like distant scenery in the afternoon sun."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: far away misty swamp woods on the horizon filling the lower half of the image, lit from the left with the right sides in shadow: a dense belt of drooping mossy trees in pale grey-olive #8a9070 with #6e7458 shadows, ragged Spanish moss hanging from the crowns making an uneven skyline, one big gnarled dead cypress snag #8a8478 standing above them near the right, the foot a straight line along the whole bottom edge of the image."
+        }
+      ],
+      "style_image": {
+        "source": "file art/masters/battle-grass/hills-e-0.png sha256 be6010388d0a20ef3de75e7cdb32babc04df42c5161b1cc55bc5f5527352d954",
+        "usage": "copy only the calm far-away look: the pale soft flat colours with one shadow tone, the thin dark outline along the skyline only, the pixel size and the straight foot along the bottom edge; not the subject and not the green colours"
+      },
+      "image_size": {
+        "width": 512,
+        "height": 128
+      },
+      "no_background": true,
+      "seed": 225129,
+      "style_options": {
+        "color_palette": false,
+        "outline": true,
+        "detail": true,
+        "shading": true
+      },
+      "description": "Class: one piece of far horizon scenery for the backdrop of a strategy game's battlefield, seen from far away at eye level: a long low range whose foot is a straight flat line along the bottom edge of the image and whose top is an uneven skyline, everything above it empty transparent background. Chunky flat colours with one shadow tone, soft calm far shapes, a thin dark outline only along the outer skyline, paler and less saturated than anything standing on the battlefield, like distant scenery in the afternoon sun. Subject: far away misty swamp woods on the horizon filling the lower half of the image, lit from the left with the right sides in shadow: a dense belt of drooping mossy trees in pale grey-olive #8a9070 with #6e7458 shadows, ragged Spanish moss hanging from the crowns making an uneven skyline, one big gnarled dead cypress snag #8a8478 standing above them near the right, the foot a straight line along the whole bottom edge of the image. Must not include: castle, town, house, building, road, path, people, character, creature, animal, flag, text, letters, frame, border, sky, cloud, sun, ground plate, floating island, cliff underside, person, platform, soil layer, boat, bright green grass, empty image."
+    },
+    "at": "2026-12-01T23:45:42.534Z",
+    "candidates": [
+      {
+        "file": "treeline-v2-0.png",
+        "sha256": "36194a4932d4d54c325087cf896a2c24ea8ddd483575c0e0531c2c6980a588c8",
+        "width": 512,
+        "height": 128
+      }
+    ]
+  },
+  "pads-a": {
+    "id": "pads-a",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "77d48fd9-d135-4580-8b3a-eb585ad19bae",
+    "submittedAt": "2026-12-01T23:45:42.638Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-battle-decal.txt",
+          "text": "Class: one tiny flat detail lying on the ground of a strategy game's battlefield, seen from high above, so small and low that a soldier walks over it: calm, slightly less saturated than the ground around it, no outline or only a thin dark outline, flat colours with one shadow tone, no height and no cast shadow. It sits directly on the empty transparent background with nothing under it: no grass square, no soil disc."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: one tiny flat detail on a boggy swamp floor seen from above, each image a different one of these: two or three round green lily pads #6a9a4a on a small dark puddle #3f4a3a with one white flower #f0ece0; a small flat puddle of murky dark green-brown water #4a5040 with a pale glint; a little smear of bright green duckweed #8aaa3f; a few fluffy white bog cotton tufts #eeeee4 lying flat; a few short flattened yellow-brown reed blades #a8964a. Spread loosely over about half of the image, flat on the ground."
+        }
+      ],
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "seed": 225321,
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one tiny flat detail lying on the ground of a strategy game's battlefield, seen from high above, so small and low that a soldier walks over it: calm, slightly less saturated than the ground around it, no outline or only a thin dark outline, flat colours with one shadow tone, no height and no cast shadow. It sits directly on the empty transparent background with nothing under it: no grass square, no soil disc. Subject: one tiny flat detail on a boggy swamp floor seen from above, each image a different one of these: two or three round green lily pads #6a9a4a on a small dark puddle #3f4a3a with one white flower #f0ece0; a small flat puddle of murky dark green-brown water #4a5040 with a pale glint; a little smear of bright green duckweed #8aaa3f; a few fluffy white bog cotton tufts #eeeee4 lying flat; a few short flattened yellow-brown reed blades #a8964a. Spread loosely over about half of the image, flat on the ground. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, ground plate, grass square, soil disc, tile, badge, character, creature, building, tall plant, tree, bouquet, vase, pot, stem standing up, bush, insect, frog, fish."
+    },
+    "at": "2026-12-01T23:47:43.327Z",
+    "candidates": [
+      {
+        "file": "pads-a-0.png",
+        "sha256": "55a9a8f0f2b17d30a5196b743436889e95926747217b46f784dd930fba2b8fe7",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "pads-a-1.png",
+        "sha256": "b8b39a0758ccef892746fb3476ff291f944dd7fd9fd1d1b5c97d6b95578b20f1",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "pads-a-2.png",
+        "sha256": "b45cf9e9a53ba09e1230dca0edb996e0ff3c3e8dfbea6315e584f54ad52fca57",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "pads-a-3.png",
+        "sha256": "38b480e43b87855fcdfdaa9ecdeb8f1a573cc0c28fa2133454e1df181cf3daa7",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "pads-a-4.png",
+        "sha256": "6a4585b7a340c8703d73a38abacd23e999b8e7cc5386ef5ae3caa099f3cc41e1",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "pads-a-5.png",
+        "sha256": "41b92dd006348051ba4cf86c96fc6052ec6db1422ce10691c7c1593a8d2a940c",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "pads-a-6.png",
+        "sha256": "c1fd7ac3baec1815e015bce7cefb7d24d82cf840ebc7d4e61c4274bb885a4815",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "pads-a-7.png",
+        "sha256": "e808e45ca4362105b877bce3c66118f2a22db125ffce766eccb22a2cdc7cd076",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "pads-a-8.png",
+        "sha256": "d177e02b6020066355f5a33cbf92cb8c57fff11ac64a5b7f4f6f754eb20e9554",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "pads-a-9.png",
+        "sha256": "9da3603cf27ef5f50d290d2b6d88798584891baa3d69cb60d53cfe7a1b56d11b",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "pads-a-10.png",
+        "sha256": "9e39350dc1cbd17b7dd828728459cbf50695753ad1d7c1936ed099e2b8291b95",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "pads-a-11.png",
+        "sha256": "f306e5ad8aed5da2bc81127d80bb467762087759b972bd3f12ed6c42589ef559",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "pads-a-12.png",
+        "sha256": "cab72236e7fdbd8f510b81409ea180f881bf0ce1f6896e62da8ad6f1e7e75aa3",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "pads-a-13.png",
+        "sha256": "491e75b2f80d07db10246b48e48cccec17e040568ac2d4ce3f14619cc421628d",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "pads-a-14.png",
+        "sha256": "0289ff125ecf7c573d8ace0a140ebb8a974c58f9a1412a4074eb509f5a92abbc",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "pads-a-15.png",
+        "sha256": "b6aebc45fa976bb25419c36270854d942492beefeadc6dd0d63c87d34f78572f",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "pads-a-16.png",
+        "sha256": "87323c7639d57a4d1e2953d6d2fe2e435609b29b1b637c45c012a6ed1fb399d8",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "pads-a-17.png",
+        "sha256": "cee50a13adb9cacdc189554b5cf9475a2dcfd13832f30fa9d4e8c0039dbfd053",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "pads-a-18.png",
+        "sha256": "a22624884848b0e9815c97fa2626eca681de7bfdde11e15df8c7f9b880a78060",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "pads-a-19.png",
+        "sha256": "996abdcf71883acdfb2993d327f150bbc7b8004a5a6db683db5b29720e5c17e3",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "pads-a-20.png",
+        "sha256": "2f9f894219f22fa1209c352017510353520a3ddc1b8f95bbd64f9cf430d57000",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "pads-a-21.png",
+        "sha256": "31d29a20da46112bc7cb95fd17b4e62b2f01193c2df9fa73b86422920d04ab59",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "pads-a-22.png",
+        "sha256": "b74436c16736782e058bcc6cd147389e9e1acbb9b04600ec6ab9bff8237fa45a",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "pads-a-23.png",
+        "sha256": "f7f5639dc49eb95f29b8c329ab2893cab68cd1efd2618426d74f153874b08a59",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "pads-a-24.png",
+        "sha256": "1a778da7e8cac43e99c903c680fe69ea917437f41794a462a7dd190a26ec3866",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "pads-a-25.png",
+        "sha256": "f2676e5ac5424d497f8f3f029bc18fa55f40758be6ad60f9fce1c005627a57d8",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "pads-a-26.png",
+        "sha256": "d42087b430e2ab416c00b24d24a1626a477da40f9bee4960a7f969648ef06268",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "pads-a-27.png",
+        "sha256": "57f49ebd484c640d9679c07a384fe246f22bc14c1121556ac7accaf8a04478ff",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "pads-a-28.png",
+        "sha256": "08c8aac252f324b7cf470cafb432d82ad99291df9b27f272ba66bfb89af071a9",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "pads-a-29.png",
+        "sha256": "1b27141566aa7c57dfa47432292f7ce432b8539180faa2a3f0932ff3ae0fb452",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "pads-a-30.png",
+        "sha256": "dcb8aac5d7840a256d349bdc7794a49d6115c0f24e0d98e7c097ceb1a347ee44",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "pads-a-31.png",
+        "sha256": "2493f434f0511836db572076d7ee2926dcb2159a5def425f5ae9908a996e5f70",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "pads-a-32.png",
+        "sha256": "9e50da7b20a082ecc41fc0f5213a35cfbe884d51c3433adb9486eaed6a51b7be",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "pads-a-33.png",
+        "sha256": "7e3a51f7aacd6d8367beebf63a89cdde112b850a85cb0cf788df9fbfa831ff07",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "pads-a-34.png",
+        "sha256": "b86114fdf7711a3ecfdb869eca9ab0a2df5f13dbfa6298de1152ec671bc1aba6",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "pads-a-35.png",
+        "sha256": "9a95f71a45aa6a65330227eb0ade2426c49e60e4f5be4e62820e6d629fed041d",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "pads-a-36.png",
+        "sha256": "cf90418f6259c49cc1bcc33371271f4c25b70b0d0c182b16425f68369c32ddf5",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "pads-a-37.png",
+        "sha256": "4d03868b8322e298e0b4704ccff87d59c60ce928c6a64b4c2874646d453f816d",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "pads-a-38.png",
+        "sha256": "eb69ed85aed2eb48b2b67092196e206a0b3cb6791cc69b0812a4a2177c38d90a",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "pads-a-39.png",
+        "sha256": "129765a705c09f718a8494a1fa211676c8de11216b7c64480e102d7a3738af86",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "pads-a-40.png",
+        "sha256": "49b8e4dcdab19ff9cb3a188f83fa19d2f029ab87ab4a2462a8852515d38958c5",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "pads-a-41.png",
+        "sha256": "96d3190d120b31c34600f4349e0213bd40a66140cc411301b9483372b18699da",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "pads-a-42.png",
+        "sha256": "31f9df6805595ce68e5a33f46da814608dde32f79e72fd009042b5d74f774796",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "pads-a-43.png",
+        "sha256": "1d7170f3413594cdb5507801664a27510615ed95d71db0d12c7e5303b0842443",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "pads-a-44.png",
+        "sha256": "6a76677d9df5896c9c0839315229767d77b7d0317037294ca30528c9cfc37ea5",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "pads-a-45.png",
+        "sha256": "af6cb371759284103fcac3eed5854a300c717056cefdc1dc47315d1cd7010b78",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "pads-a-46.png",
+        "sha256": "2c1eb5717f32d68c04b053b844e3ec1543708eb4c3a3029d5bdd3819734270b8",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "pads-a-47.png",
+        "sha256": "b3d816e97fa8166b1cf78f37330ff296868090c70dea8f14dce502fb1180c2f6",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "pads-a-48.png",
+        "sha256": "3b7ed698d5fd974c784b1567916bb6c4976624cbc53d30f7b8daea8319e92d43",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "pads-a-49.png",
+        "sha256": "22838e9290aee65461511303b0dfdaaba4dc120312f588be8700727ebf6f5ec5",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "pads-a-50.png",
+        "sha256": "e343eaa6692cc671da3f67c7c4609a06ce77a8be5a1ab1b70c8aebae24d2f82d",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "pads-a-51.png",
+        "sha256": "f8f5ee3ce198d7466f57dd5a5365738747fe6568725b477c6f300e116b0d8167",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "pads-a-52.png",
+        "sha256": "1dbdca55710a0d4a398d382ab2d9f65359ba59397301e4cfa617319fc66c1682",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "pads-a-53.png",
+        "sha256": "0c93a8eff57d4768e868f01724020def9938df5bf93a424cc89686bace1c1a4a",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "pads-a-54.png",
+        "sha256": "5fad7f87b7929a98c2640866764839ed1363646f9637a66701815051d34f51b2",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "pads-a-55.png",
+        "sha256": "05edaec4e9e808f87dffa86470725532814572090189502938c8c86f19e09d4c",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "pads-a-56.png",
+        "sha256": "62478d4036ab5da34008e010fd7e47698ebbefca5f751c877e5b4a49a2560b11",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "pads-a-57.png",
+        "sha256": "02fdd92f9ebba5aa84f80dee44832477bfe12c840de59dcc6bbcbecb61c20d3c",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "pads-a-58.png",
+        "sha256": "a2ccc3cb1f0a426293e5eec2b1b00d7c037a15822e2fe3b36f42979081f18229",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "pads-a-59.png",
+        "sha256": "534d17528ad08289b1c13e1abe3e70a87158f6d2838eb5116e6274cfccc708e7",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "pads-a-60.png",
+        "sha256": "8e693e7c8cbc4ecd8280b5bef260e82e1cf20bcc63ed55f17269cdc50c0bffa0",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "pads-a-61.png",
+        "sha256": "f9ba5afeb82cb0c7203b7210c2f236f363181507d9a878c4a1af92c458cd4929",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "pads-a-62.png",
+        "sha256": "115049a182d235ff22af1a30d63fdc44278acaeefb58200720e64fdc9cc32a33",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "pads-a-63.png",
+        "sha256": "2a00b7bccae1fa6835e7d95ffec60ed9eb90312dddd8449ae47d5cb26701083d",
+        "width": 32,
+        "height": 32
+      }
+    ]
+  },
+  "water-v2": {
+    "id": "water-v2",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "bfec7868-6e6a-4c85-8a96-44617ce07ed1",
+    "submittedAt": "2026-12-01T23:46:57.245Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/class-battle-backdrop.txt",
+          "text": "Class: one piece of far horizon scenery for the backdrop of a strategy game's battlefield, seen from far away at eye level: a long low range whose foot is a straight flat line along the bottom edge of the image and whose top is an uneven skyline, everything above it empty transparent background. Chunky flat colours with one shadow tone, soft calm far shapes, a thin dark outline only along the outer skyline, paler and less saturated than anything standing on the battlefield, like distant scenery in the afternoon sun."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: a far away open swamp on the horizon filling only the lower half of the image, lit from the left with the right sides in shadow: a low band of muted olive reed beds #7a805c with #62684a shadows and a few low round drooping willows #848a5c standing in still grey-green water #8a9888, and three or four bald cypresses with small flat-topped olive crowns and grey-green hanging moss #8f9a80 rising above them at uneven gaps, the foot a straight line along the whole bottom edge of the image."
+        }
+      ],
+      "style_image": {
+        "source": "file art/masters/battle-grass/hills-e-0.png sha256 be6010388d0a20ef3de75e7cdb32babc04df42c5161b1cc55bc5f5527352d954",
+        "usage": "copy only the calm far-away look: the pale soft flat colours with one shadow tone, the thin dark outline along the skyline only, the pixel size and the straight foot along the bottom edge; not the subject and not the green colours"
+      },
+      "image_size": {
+        "width": 512,
+        "height": 128
+      },
+      "no_background": true,
+      "seed": 225130,
+      "style_options": {
+        "color_palette": false,
+        "outline": true,
+        "detail": true,
+        "shading": true
+      },
+      "description": "Class: one piece of far horizon scenery for the backdrop of a strategy game's battlefield, seen from far away at eye level: a long low range whose foot is a straight flat line along the bottom edge of the image and whose top is an uneven skyline, everything above it empty transparent background. Chunky flat colours with one shadow tone, soft calm far shapes, a thin dark outline only along the outer skyline, paler and less saturated than anything standing on the battlefield, like distant scenery in the afternoon sun. Subject: a far away open swamp on the horizon filling only the lower half of the image, lit from the left with the right sides in shadow: a low band of muted olive reed beds #7a805c with #62684a shadows and a few low round drooping willows #848a5c standing in still grey-green water #8a9888, and three or four bald cypresses with small flat-topped olive crowns and grey-green hanging moss #8f9a80 rising above them at uneven gaps, the foot a straight line along the whole bottom edge of the image. Must not include: castle, town, house, building, road, path, people, character, creature, animal, flag, text, letters, frame, border, sky, cloud, sun, ground plate, floating island, cliff underside, person, platform, soil layer, boat, bright green grass, empty image, dense forest."
+    },
+    "at": "2026-12-01T23:47:59.780Z",
+    "candidates": [
+      {
+        "file": "water-v2-0.png",
+        "sha256": "ca2145ef6f44e0514692dc48b9444ecb0050cba26a29836fd41df7d81428b9a6",
+        "width": 512,
+        "height": 128
+      }
+    ]
+  },
+  "peat-a": {
+    "id": "peat-a",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "7807d2f9-85e8-4e14-a6ee-fdf7a2ba6bf3",
+    "submittedAt": "2026-12-01T23:50:23.245Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-battle-decal.txt",
+          "text": "Class: one tiny flat detail lying on the ground of a strategy game's battlefield, seen from high above, so small and low that a soldier walks over it: calm, slightly less saturated than the ground around it, no outline or only a thin dark outline, flat colours with one shadow tone, no height and no cast shadow. It sits directly on the empty transparent background with nothing under it: no grass square, no soil disc."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: one tiny flat detail on a boggy swamp floor seen from above, each image a different one of these: a few flat clods of dark brown peat #4a3a28; three small dark mossy pebbles #6a6a58; a short flat twisted root #5a4028 lying half sunk in mud; a small flat crack in drying grey-brown mud #6a6048; a little flat clump of green moss #6a7a3a. Low and flat, about half of the image wide."
+        }
+      ],
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "seed": 225322,
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one tiny flat detail lying on the ground of a strategy game's battlefield, seen from high above, so small and low that a soldier walks over it: calm, slightly less saturated than the ground around it, no outline or only a thin dark outline, flat colours with one shadow tone, no height and no cast shadow. It sits directly on the empty transparent background with nothing under it: no grass square, no soil disc. Subject: one tiny flat detail on a boggy swamp floor seen from above, each image a different one of these: a few flat clods of dark brown peat #4a3a28; three small dark mossy pebbles #6a6a58; a short flat twisted root #5a4028 lying half sunk in mud; a small flat crack in drying grey-brown mud #6a6048; a little flat clump of green moss #6a7a3a. Low and flat, about half of the image wide. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, ground plate, grass square, soil disc, tile, badge, character, creature, building, tall plant, tree, boulder, rock pile, tall rock, gem, coin, skull, bone."
+    },
+    "at": "2026-12-01T23:52:01.841Z",
+    "candidates": [
+      {
+        "file": "peat-a-0.png",
+        "sha256": "3e2f56f7525fdff5f7766fdceda6f60e8c533c10a8af8063dfa844e571ea2262",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "peat-a-1.png",
+        "sha256": "daaf610f884f5b79e30b35b2f2f3f377c0a094c23355755b45494dfd78342ab0",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "peat-a-2.png",
+        "sha256": "070d492d07d7a57c77b54cbc51e35ca5aee1aaaec98439993ddbabc7e43199f7",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "peat-a-3.png",
+        "sha256": "850c0beb4cdebbcc3f7baff1e14642e8ec4a6dc9a66d6feddb28b9eaf13e9886",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "peat-a-4.png",
+        "sha256": "932c287a7c602b85a96711e20bd24543d15252591f332d188936658bbcbda2c7",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "peat-a-5.png",
+        "sha256": "434ab8ad4170995745ae1f5a60403a55a2e7c057e9349d6586e7c3668f8c07a9",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "peat-a-6.png",
+        "sha256": "cac8d6886f3a45ae22c8e018ffc832ae079cb7554504abf04d4544666c3c14e2",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "peat-a-7.png",
+        "sha256": "a36ca9a74883ba6a1c45f3429ba2c372ff9776f95af8c304f13c25c56f6e2d9b",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "peat-a-8.png",
+        "sha256": "37b0e59cd92c3c1a586da27fb83855975b24b6a4ad7b111bebfcbd1e04b1e111",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "peat-a-9.png",
+        "sha256": "d7022fe4620448e0fad0acb7234617a101777efc8f4885a44713fcbda00823c6",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "peat-a-10.png",
+        "sha256": "f326039cbd66466a6d1896c87ab5f174023880b053fb84588729b8168c1ecc8a",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "peat-a-11.png",
+        "sha256": "4dfc47555a5ad7430083fbf4714962fc67ec3041885401fa1a7684a6b73bbb20",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "peat-a-12.png",
+        "sha256": "3a61dac637df3d5947abfabbe90d1156920e26284c38dcbc690c347f6b4ba745",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "peat-a-13.png",
+        "sha256": "2e0f113e684c2af68ffa73e7610e8bcf6900c68464aba02c58213ed57ece8535",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "peat-a-14.png",
+        "sha256": "e7ebde5dc5891ab7d982e74123176166226f8073a5fb6dd43ce68fe994914e9b",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "peat-a-15.png",
+        "sha256": "e2c718505c04e2b733299030aaa967e4d943def48214468b41d0b4f43a403f62",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "peat-a-16.png",
+        "sha256": "d1a5e8727d09b3e74d653343bab7ec71aef2c357a7a8a4e891bb908e3ae194d8",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "peat-a-17.png",
+        "sha256": "03c749a27d4eee7db01e432117a513d6b6ac1431d996566518818a00769626e6",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "peat-a-18.png",
+        "sha256": "02946d4151752c6619a3e4a5d36b1638b81250d418a53edf6db4f3b16c810c63",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "peat-a-19.png",
+        "sha256": "0ef0da95440b90c03271dfa2b5fdd8376a937b77fd9726c4afcfa1adad4187e1",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "peat-a-20.png",
+        "sha256": "99692609a62715f0e4a33d4af183f9105f99fcd9b60bc51bf4b68c0c09ba5c4d",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "peat-a-21.png",
+        "sha256": "d5c8504584faf4b231b6434b0924b2af568a5610056756b36d321cc6927b3dee",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "peat-a-22.png",
+        "sha256": "256d58070f540a3d6ff8da92a2a7866f84df22c794b8ae58815eefd8b100f3a4",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "peat-a-23.png",
+        "sha256": "534b79b94061477ea2f6be9f930f4ee0bd06e37c1f8343bfa6d986fc6ac386ba",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "peat-a-24.png",
+        "sha256": "0679110c48c287b1735097849b04a36432bbbeb2dbfd08ebf65ca89d0534b67e",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "peat-a-25.png",
+        "sha256": "61c55ca97ede2fcfb33ce116fe314e2c86047cb5f587652882d7d7283cb5fc46",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "peat-a-26.png",
+        "sha256": "83a73dc32334467201f634910ac4c22cd0060f421d3d2b649c8cf7bc4c6eeeb2",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "peat-a-27.png",
+        "sha256": "fa813fc46f4ebfb40164d8bb5ae7491975fa2e04ce45a80f17e093ed4647a050",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "peat-a-28.png",
+        "sha256": "7f05a893194d40a8c808e3c19c64f2d541dc15e614a929512c79b2e9ee4342c3",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "peat-a-29.png",
+        "sha256": "fc2714527868cde4c6c8b1467ba9089c6cd2226dbc3d4f7433eb983463b7e5ac",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "peat-a-30.png",
+        "sha256": "4253e87613ef8664c5eeae4ad27a3273f5b1fd2e3283d76ef4708d1e085b6f8f",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "peat-a-31.png",
+        "sha256": "6792b04b4ade3571c4bbcf6bfb6f23f4ca7349bc7f4c8e187d8b3ad8b318d830",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "peat-a-32.png",
+        "sha256": "1c8d179fe0f0ea336b10ae4abf730fc3948dd9dd610b59963f7085c784fd1205",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "peat-a-33.png",
+        "sha256": "a43dd959f8b9b14cd31c25b92536b643cd64113fd486d0b41afda27520bec7f6",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "peat-a-34.png",
+        "sha256": "fc5f414e143717c0f5c6a7c2b6059f077c35f5024d1449b1a4af4bc954c04268",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "peat-a-35.png",
+        "sha256": "f2800284676091d152dabdd91e57e473b408eee67b2399bc9ec7bb9e1bc0d73f",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "peat-a-36.png",
+        "sha256": "7ea9be08a2b290aba0f12d82e23f6f2abf5a32ce81524cf54d73fdd482f687aa",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "peat-a-37.png",
+        "sha256": "5bd225049a43c0344880dab428a60745a5f9d7f65f06f15d5bda07c32875d9b4",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "peat-a-38.png",
+        "sha256": "ccf97d2c0808bd8926c57b4c8abf820852ef44d8c8d450cdb3ce45d182065218",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "peat-a-39.png",
+        "sha256": "7b86bb872e11bd2084eb27f6a4e7d729b99b9c76eefe1aef9e2bac90c939af97",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "peat-a-40.png",
+        "sha256": "2939fbfe67440aa040c7e2c513e06d3e0c066ecef4638bb3dda5cba2af532468",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "peat-a-41.png",
+        "sha256": "12c038dfa2959a7e61d6156cde92ca348c5b44ae4a759c583e10e6fc6c0d1f72",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "peat-a-42.png",
+        "sha256": "665f2a13efe72dfbaa67f32b528520c6aefef0e033b74815bc1c38913a7903e3",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "peat-a-43.png",
+        "sha256": "1fc784df1bc8c6743bb48651f4f9963b496a7ee147a4ebdbe8880b5514e2c72c",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "peat-a-44.png",
+        "sha256": "9da4568261529db6b1a4d63ff1749defb8ff7b1ead670ab65ec9e860351e1255",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "peat-a-45.png",
+        "sha256": "27b5627bbb43dcffb0e2eef7f8ed16368b70de93f2eb9443eb70b2fefc8be97d",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "peat-a-46.png",
+        "sha256": "c064f73c8a92ba6c2fb2a1daad1f4903d4f9e43c9ea40489c8ba07752407144e",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "peat-a-47.png",
+        "sha256": "c26b6b80d1d5d11b5a1a878b1dd867ff9d45da1779ddf10bf812d154f1db38e7",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "peat-a-48.png",
+        "sha256": "5eb8dc63e6edcbf89ef98349efa7ad0c321cea572c7832296391c86a3fce3dba",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "peat-a-49.png",
+        "sha256": "e363f6e54584978bad081f16357af505fcec9cfd56dd69641c797edc6b7a2828",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "peat-a-50.png",
+        "sha256": "59d6ea994485d8df3e6fefd23468609bfac31e006ead30764591e2fc6ac8db3a",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "peat-a-51.png",
+        "sha256": "3df67ea9b87ecc569fa126815f68f0270069edf8cec6e67d6013fd29e3a414ee",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "peat-a-52.png",
+        "sha256": "7fc90692fdfdf7e773b4567c8c870463b01cbf41330c474f97afcefd6a80604d",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "peat-a-53.png",
+        "sha256": "72089e114116ce1dc793b76807155fa2f6fc6d27a6ea23adfd1f72a44ca2fd85",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "peat-a-54.png",
+        "sha256": "149aef54680428b7fcda963ecfe2efbc70f77a3021df639aac338c1fa3905ab7",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "peat-a-55.png",
+        "sha256": "db9ce2b4745283346fc8a24a1c801d4396a3883d074e88d76faa59a5c033bdc6",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "peat-a-56.png",
+        "sha256": "4bc3e7b9d86c300c773154ec09996fbc2cbd89d50eb1842b38679f6b7dee853a",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "peat-a-57.png",
+        "sha256": "cdb4e1bd897f2c0f5c71cd8b3c8dfe37f83dec8f36b05238b13d9339799eb659",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "peat-a-58.png",
+        "sha256": "0e49f5aaef6b9083ad48ac93bb89cd1c0e2c4a0351eb4773407dda543beca8c6",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "peat-a-59.png",
+        "sha256": "30142f7cd23043da0dd227875e4947fd28f493b1fa81a74c3eeb50cf382d0919",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "peat-a-60.png",
+        "sha256": "956a8f8e61a7554fac60ece81f160845dd7178397824fe59c3c594aa24c23607",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "peat-a-61.png",
+        "sha256": "fded5dbd85e36be740fb08bb30cddf1f826e2a11c182b399d0fd7bcc60c5deb4",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "peat-a-62.png",
+        "sha256": "9289df16ec9a144401a8469300b6aef2db293cd013088bfb84eee75cde0415c0",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "peat-a-63.png",
+        "sha256": "388a650608c940d7892ca0925891b101d52f40e27dda4da79a35b44616d42192",
+        "width": 32,
+        "height": 32
+      }
+    ]
+  },
+  "patch-a": {
+    "id": "patch-a",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "0f75582e-097d-4bfa-b7ae-897753fde652",
+    "submittedAt": "2026-12-01T23:52:01.930Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-battle-decal.txt",
+          "text": "Class: one tiny flat detail lying on the ground of a strategy game's battlefield, seen from high above, so small and low that a soldier walks over it: calm, slightly less saturated than the ground around it, no outline or only a thin dark outline, flat colours with one shadow tone, no height and no cast shadow. It sits directly on the empty transparent background with nothing under it: no grass square, no soil disc."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: one flat irregular patch of churned wet dark brown bog mud seen from straight above, trodden into a reed-mat swamp by many feet: soft wet peat mud #5a4a34 with a few darker #403426 spots and one or two tiny shallow puddles of murky water #4a5244 with a pale glint, soft ragged edges with small lobes and bites, no outline line, no height. It fills about four fifths of the image."
+        }
+      ],
+      "image_size": {
+        "width": 80,
+        "height": 48
+      },
+      "no_background": true,
+      "seed": 225323,
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one tiny flat detail lying on the ground of a strategy game's battlefield, seen from high above, so small and low that a soldier walks over it: calm, slightly less saturated than the ground around it, no outline or only a thin dark outline, flat colours with one shadow tone, no height and no cast shadow. It sits directly on the empty transparent background with nothing under it: no grass square, no soil disc. Subject: one flat irregular patch of churned wet dark brown bog mud seen from straight above, trodden into a reed-mat swamp by many feet: soft wet peat mud #5a4a34 with a few darker #403426 spots and one or two tiny shallow puddles of murky water #4a5244 with a pale glint, soft ragged edges with small lobes and bites, no outline line, no height. It fills about four fifths of the image. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, ground plate, grass square, soil disc, tile, badge, character, creature, building, tall plant, tree, hole, pit, deep water, pond, road, rock, grass blades, outline."
+    },
+    "at": "2026-12-01T23:53:29.182Z",
+    "candidates": [
+      {
+        "file": "patch-a-0.png",
+        "sha256": "5f6f22250ebd08e9a99e2101e605c8f19b6f1598178ee8e7201749fa5a6e26ab",
+        "width": 80,
+        "height": 48
+      },
+      {
+        "file": "patch-a-1.png",
+        "sha256": "9840af5a1f4e5a1223773c4b619fa90db4a27ea9e496d30739bc448c274ca454",
+        "width": 80,
+        "height": 48
+      },
+      {
+        "file": "patch-a-2.png",
+        "sha256": "23183b2e4a741ee1e91047c4cd1135a087881f004e685ab30199c954a171c01a",
+        "width": 80,
+        "height": 48
+      },
+      {
+        "file": "patch-a-3.png",
+        "sha256": "aa9c8f743274737ac2892d889aba92a184032c0529662036b53c49522da86187",
+        "width": 80,
+        "height": 48
+      },
+      {
+        "file": "patch-a-4.png",
+        "sha256": "0582d1baed811b5b702275bb99bc1003637a5962dd6f64ffa557042035e54f22",
+        "width": 80,
+        "height": 48
+      },
+      {
+        "file": "patch-a-5.png",
+        "sha256": "a589627c6954b5718e7106404c2eaf9de374eef3dc56e9722105e5850eb5c715",
+        "width": 80,
+        "height": 48
+      },
+      {
+        "file": "patch-a-6.png",
+        "sha256": "c5fd21c801b305192a06ec1bd7aed7f8a833912c77e03fdbb5e9a941a3da9465",
+        "width": 80,
+        "height": 48
+      },
+      {
+        "file": "patch-a-7.png",
+        "sha256": "7e7604c9563b51b3c0ec0f8e17d543f4793d52bebabd817dd0edf40f769c6d2c",
+        "width": 80,
+        "height": 48
+      },
+      {
+        "file": "patch-a-8.png",
+        "sha256": "8cfc4d23d2c21590fbb4326309c421ba0fde602fbcbaa0a3b9fa5d3691a1deb8",
+        "width": 80,
+        "height": 48
+      },
+      {
+        "file": "patch-a-9.png",
+        "sha256": "c580cd9e6d0c9ea00d35c25289b1a31089800750daafe2d8c3282f5ad41c71e5",
+        "width": 80,
+        "height": 48
+      },
+      {
+        "file": "patch-a-10.png",
+        "sha256": "ca05268798f381e98572f98805b98858ef57b763b87e02b177932c0cd6e360d9",
+        "width": 80,
+        "height": 48
+      },
+      {
+        "file": "patch-a-11.png",
+        "sha256": "84742e20a80ca5f203f94dc9e438bb5c7edc2512b73ba5b14220df7698611f9a",
+        "width": 80,
+        "height": 48
+      },
+      {
+        "file": "patch-a-12.png",
+        "sha256": "985c99c04b9c233553cfdd18ff39e5ef0466b8930e8e239eeabd7edc4186d02a",
+        "width": 80,
+        "height": 48
+      },
+      {
+        "file": "patch-a-13.png",
+        "sha256": "7b15f97ba605a462e4b9a6ca91e8c0ceb8ff5df89739282f3bc073b986f61e95",
+        "width": 80,
+        "height": 48
+      },
+      {
+        "file": "patch-a-14.png",
+        "sha256": "d43278408c47d4f46d0c94ac510497fe120dbf2607e8d892bb4d050534fed03c",
+        "width": 80,
+        "height": 48
+      },
+      {
+        "file": "patch-a-15.png",
+        "sha256": "cd6af83e3843bf5860f85bff61de3082c2daf8986bf4b221a8336474d53dfd1f",
+        "width": 80,
+        "height": 48
+      }
+    ]
+  },
+  "hummocks-t1": {
+    "id": "hummocks-t1",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "ecc25318-0f39-4d1b-9751-0ca6cca4fa38",
+    "submittedAt": "2026-12-02T00:02:43.226Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/class-battle-backdrop.txt",
+          "text": "Class: one piece of far horizon scenery for the backdrop of a strategy game's battlefield, seen from far away at eye level: a long low range whose foot is a straight flat line along the bottom edge of the image and whose top is an uneven skyline, everything above it empty transparent background. Chunky flat colours with one shadow tone, soft calm far shapes, a thin dark outline only along the outer skyline, paler and less saturated than anything standing on the battlefield, like distant scenery in the afternoon sun."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: a far away bog on the horizon, lit from the left with the right sides in shadow: a low range of soft rounded mossy peat hummocks in muted olive #7a805c with #62684a shadows, round drooping willows #848a5c on two of them and one tall thin bald cypress with a small flat crown. It fills only the lower half of the image. The range rises gently out of the foot near the left edge of the image and sinks back down to the foot near the right edge, so the far left and far right ends of the image are empty above a thin strip of foot."
+        }
+      ],
+      "style_image": {
+        "source": "file art/masters/battle-grass/hills-e-0.png sha256 be6010388d0a20ef3de75e7cdb32babc04df42c5161b1cc55bc5f5527352d954",
+        "usage": "copy only the calm far-away look: the pale soft flat colours with one shadow tone, the thin dark outline along the skyline only, the pixel size and the straight foot along the bottom edge; not the subject and not the green colours"
+      },
+      "image_size": {
+        "width": 512,
+        "height": 128
+      },
+      "no_background": true,
+      "seed": 225133,
+      "style_options": {
+        "color_palette": false,
+        "outline": true,
+        "detail": true,
+        "shading": true
+      },
+      "description": "Class: one piece of far horizon scenery for the backdrop of a strategy game's battlefield, seen from far away at eye level: a long low range whose foot is a straight flat line along the bottom edge of the image and whose top is an uneven skyline, everything above it empty transparent background. Chunky flat colours with one shadow tone, soft calm far shapes, a thin dark outline only along the outer skyline, paler and less saturated than anything standing on the battlefield, like distant scenery in the afternoon sun. Subject: a far away bog on the horizon, lit from the left with the right sides in shadow: a low range of soft rounded mossy peat hummocks in muted olive #7a805c with #62684a shadows, round drooping willows #848a5c on two of them and one tall thin bald cypress with a small flat crown. It fills only the lower half of the image. The range rises gently out of the foot near the left edge of the image and sinks back down to the foot near the right edge, so the far left and far right ends of the image are empty above a thin strip of foot. Must not include: castle, town, house, building, road, path, people, character, creature, animal, flag, text, letters, frame, border, sky, cloud, sun, ground plate, floating island, cliff underside, person, platform, ledge, soil layer, thick black outline."
+    },
+    "at": "2026-12-02T00:04:05.578Z",
+    "candidates": [
+      {
+        "file": "hummocks-t1-0.png",
+        "sha256": "be6ec08ee10e3d32666a8b260648b28f895f115c89bd5cf8bfeffcfb24f86b44",
+        "width": 512,
+        "height": 128
+      }
+    ]
+  }
+}

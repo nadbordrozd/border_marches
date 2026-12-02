@@ -1,0 +1,883 @@
+{
+  "set": "battle-jungle",
+  "bead": "border_marches-bzc.225",
+  "class": "battle-scenes",
+  "exploration": false,
+  "_doc": "The jungle battle scene (bead bzc.225, docs/design/BATTLE_SCENE.md section 6 (a), class contract docs/art/classes/battle-scenes.md), the Lost World's home: far horizon pieces of layered canopy, a misty karst peak and a distant volcano cone (create-image-pixen, transparent, no style layer), a humid cloud, blocking obstacles of one hex (generate-image-v2 styled from the accepted grass oak and the map boulder, as the grassland's) and flat decals and mud patches (generate-image-v2). Recipes are never edited after generation: add a new id (new seed) instead. '@name' values come from shared.",
+  "shared": {
+    "pano": {
+      "outline": "selective outline",
+      "detail": "low detail",
+      "view": "side"
+    },
+    "panoFragments": [
+      "light-south-west",
+      "class-battle-backdrop"
+    ],
+    "panoNegative": "person, people, character, face, platform, platformer level, soil layer, dirt strip, earth cross-section, sun, cloud, mushroom, building, ruin, temple",
+    "oak": {
+      "file": "art/masters/battle-grass/trees-a-0.png",
+      "usage": "copy only the thick dark outline, the pixel size, the chunky rounded shapes, the calm flat colours with one shadow tone and the slightly-from-above viewing angle; not the subject"
+    },
+    "boulder": {
+      "file": "art/masters/decorations/props-1x1-s1-0.png",
+      "usage": "copy only the thick dark outline, the pixel size, the chunky rounded shapes, the calm flat colours with one shadow tone and the slightly-from-above viewing angle; not the subject"
+    },
+    "styleOpts": {
+      "color_palette": false,
+      "outline": true,
+      "detail": true,
+      "shading": true
+    },
+    "panoFragmentsB": [
+      "class-battle-backdrop"
+    ],
+    "hills": {
+      "file": "art/masters/battle-grass/hills-e-0.png",
+      "usage": "copy only the calm far-away look: the pale soft flat colours with one shadow tone, the thin dark outline along the skyline only, the pixel size and the straight foot along the bottom edge; not the subject and not the green colours"
+    },
+    "panoStyleOpts": {
+      "color_palette": false,
+      "outline": true,
+      "detail": true,
+      "shading": true
+    }
+  },
+  "defaults": {
+    "endpoint": "generate-image-v2",
+    "fragments": [
+      "style",
+      "light-south-west",
+      "class-battle-obstacle"
+    ],
+    "noBackground": true
+  },
+  "recipes": [
+    {
+      "id": "canopy-a",
+      "concept": "JUNGLE HORIZON PIECE (layered canopy, transparent)",
+      "endpoint": "create-image-pixen",
+      "fragments": "@panoFragments",
+      "noBackground": true,
+      "options": "@pano",
+      "width": 512,
+      "height": 128,
+      "seed": 225101,
+      "subject": "Subject: a far away tropical jungle on the horizon: a long belt of dense layered rainforest canopy, big round treetops in soft blue-green #5f9a74 with #4a7a66 shadows on their right sides, a few taller emergent trees and feathery palm crowns #6aa27a sticking up above the canopy to make an uneven skyline, a paler misty back layer #8fb5a2 behind them, the foot of the jungle a straight line along the whole bottom edge of the image.",
+      "negative": "@panoNegative"
+    },
+    {
+      "id": "karst-a",
+      "concept": "JUNGLE HORIZON PIECE (misty karst peak over canopy, transparent)",
+      "endpoint": "create-image-pixen",
+      "fragments": "@panoFragments",
+      "noBackground": true,
+      "options": "@pano",
+      "width": 512,
+      "height": 128,
+      "seed": 225102,
+      "subject": "Subject: a far away jungle on the horizon: one tall steep misty limestone karst tower #9fb8ac with #7f9a92 shadows on its right side and green moss #6f9f7a on its ledges rising near the left end, a smaller karst hump beside it, and a long low belt of dense round rainforest treetops #5f9a74 with #4a7a66 shadows running along the whole width in front of them, the foot a straight line along the whole bottom edge of the image.",
+      "negative": "@panoNegative"
+    },
+    {
+      "id": "volcano-a",
+      "concept": "JUNGLE HORIZON PIECE (distant volcano cone over canopy, transparent)",
+      "endpoint": "create-image-pixen",
+      "fragments": "@panoFragments",
+      "noBackground": true,
+      "options": "@pano",
+      "width": 512,
+      "height": 128,
+      "seed": 225103,
+      "subject": "Subject: a far away jungle on the horizon: one broad distant volcano cone with a flat top #9a9a94 with #7c7a7a shadows on its right slope and green jungle #6f9f7a climbing its lower slopes, standing right of the middle, and a long low belt of dense round rainforest treetops #5f9a74 with #4a7a66 shadows and a few palm crowns running along the whole width in front of it, the foot a straight line along the whole bottom edge of the image.",
+      "negative": "person, people, character, face, platform, platformer level, soil layer, dirt strip, earth cross-section, sun, cloud, mushroom, building, ruin, temple, lava, fire, smoke, eruption"
+    },
+    {
+      "id": "cloud-a",
+      "concept": "JUNGLE SKY: humid cloud (transparent)",
+      "endpoint": "create-image-pixen",
+      "fragments": [
+        "style",
+        "light-south-west",
+        "class-battle-sky"
+      ],
+      "noBackground": true,
+      "options": "@pano",
+      "width": 160,
+      "height": 64,
+      "seed": 225111,
+      "subject": "Subject: one big billowing humid tropical cloud, white #f8fbf6 rounded puffs piled a little higher in the middle with pale green-grey #c4d6cc shadows along its flat bottom, about four fifths of the image wide."
+    },
+    {
+      "id": "trees-a",
+      "concept": "JUNGLE OBSTACLE TREES (one hex, blocking)",
+      "width": 64,
+      "height": 80,
+      "seed": 225201,
+      "styleImage": "@oak",
+      "styleOptions": "@styleOpts",
+      "subject": "Subject: one single prehistoric jungle plant alone, each image a different one of these: a coconut palm with a curved brown trunk #7a5a3a and long feathery fronds #4f9a4f; a squat cycad with a thick scaly trunk #6a5030 and stiff dark green fronds #3f8040; a tree fern with a hairy trunk and a lacy umbrella of fronds #5aa24f; a broad jungle tree with a dense round crown #3f8a45 on a vine-wrapped trunk. Four fifths of the image wide, top to bottom, the foot at the bottom centre.",
+      "negative": "forest, several trees, ground, grass, fence, house, autumn, snow, fruit, flowers"
+    },
+    {
+      "id": "props-a",
+      "concept": "JUNGLE OBSTACLE PROPS (one hex, blocking)",
+      "width": 64,
+      "height": 64,
+      "seed": 225202,
+      "styleImage": "@boulder",
+      "styleOptions": "@styleOpts",
+      "subject": "Subject: one blocking thing on a jungle floor, each image a different one of these: a big clump of giant ferns #4f9a4f with curled fiddleheads; a round grey boulder #8a8c80 thickly covered on top with green moss #6aa84f; a huge red-capped mushroom #c8503a with pale spots on a thick cream stalk; a broken tree stump #6a4a2a overgrown with vines and moss; a cluster of broad elephant-ear leaves #4a9a50. Four fifths of the image wide, three quarters tall.",
+      "negative": "tree with crown, fence, cart, house, ruin, runes, statue, skull, animal"
+    },
+    {
+      "id": "flowers-a",
+      "concept": "JUNGLE DECALS: orchids and leaves (flat, passable)",
+      "fragments": [
+        "style",
+        "light-south-west",
+        "class-battle-decal"
+      ],
+      "width": 32,
+      "height": 32,
+      "seed": 225301,
+      "subject": "Subject: one tiny loose detail on a jungle floor seen from above, each image a different one of these: two or three pink and white orchid flowers #e88ac0 lying among a few small leaves, a few bright red-orange jungle flowers #e8603a, a scatter of fallen broad green and yellow leaves #8ab04a #c8b04a, a small flat fan of fern fronds #4f9a4f, a few purple #9a5ac8 star flowers. Spread loosely over about half of the image, flat on the ground.",
+      "negative": "bouquet, vase, pot, stem standing up, tree, bush, insect, butterfly"
+    },
+    {
+      "id": "mud-a",
+      "concept": "JUNGLE DECALS: mud, roots and stones (flat, passable)",
+      "fragments": [
+        "style",
+        "light-south-west",
+        "class-battle-decal"
+      ],
+      "width": 32,
+      "height": 32,
+      "seed": 225302,
+      "subject": "Subject: one tiny flat detail on a jungle floor seen from above, each image a different one of these: a small flat puddle of dark wet brown mud #5a4a30 with a glint of water, three small grey pebbles #9a9a8a half covered with green moss, a short flat twisted tree root #6a4a2a lying on the ground, a few tiny pale stones scattered loosely, a dinosaur's three-toed footprint pressed into brown mud. Low and flat, about half of the image wide.",
+      "negative": "boulder, rock pile, tall rock, gem, coin, skull, animal, tree"
+    },
+    {
+      "id": "patch-a",
+      "concept": "JUNGLE DECALS: trodden mud patch (flat, passable, about one to two hexes)",
+      "fragments": [
+        "style",
+        "light-south-west",
+        "class-battle-decal"
+      ],
+      "width": 80,
+      "height": 48,
+      "seed": 225303,
+      "subject": "Subject: one flat irregular patch of bare trodden dark brown jungle mud seen from straight above, worn into the green jungle floor by many feet: soft damp brown earth #7a6040 with a few darker wet #5a4630 spots, a fallen leaf or two and tiny pebbles, soft ragged edges with small lobes and bites, no outline line, no height. It fills about four fifths of the image.",
+      "negative": "hole, pit, deep water, road, rock, grass blades, outline"
+    },
+    {
+      "id": "canopy-b",
+      "concept": "JUNGLE HORIZON PIECE (layered canopy, transparent; no light layer: its 'sun at the bottom left' drew a sun into volcano-a)",
+      "endpoint": "create-image-pixen",
+      "fragments": "@panoFragmentsB",
+      "noBackground": true,
+      "options": "@pano",
+      "width": 512,
+      "height": 96,
+      "seed": 225104,
+      "subject": "Subject: a far away tropical rainforest on the horizon, lit from the left with the right sides in shadow: a dense unbroken belt of round puffy treetops of different sizes packed together in soft blue-green #66a07a with #4f806a shadows, no trunks visible, a few taller emergent trees and feathery palm crowns #70a682 rising above to make an uneven skyline, the foot a straight line along the whole bottom edge of the image.",
+      "negative": "person, people, character, face, platform, platformer level, soil layer, dirt strip, earth cross-section, sun, sunset, cloud, mushroom, building, ruin, temple, tree trunks, row of identical trees"
+    },
+    {
+      "id": "karst-b",
+      "concept": "JUNGLE HORIZON PIECE (misty karst peaks over canopy, transparent; no light layer)",
+      "endpoint": "create-image-pixen",
+      "fragments": "@panoFragmentsB",
+      "noBackground": true,
+      "options": "@pano",
+      "width": 512,
+      "height": 128,
+      "seed": 225105,
+      "subject": "Subject: a far away jungle on the horizon, lit from the left with the right sides in shadow: two or three tall steep rounded limestone karst towers in pale misty grey-green #a2b8ac with #84a096 shadows, green moss #76a482 on their tops and ledges, standing near the left and the middle, and a dense belt of round puffy rainforest treetops #66a07a with #4f806a shadows packed along the whole width in front of their feet, no trunks visible, the foot a straight line along the whole bottom edge of the image.",
+      "negative": "person, people, character, face, platform, platformer level, soil layer, dirt strip, earth cross-section, sun, sunset, cloud, mushroom, building, ruin, temple, speckles, noise, tree trunks"
+    },
+    {
+      "id": "volcano-b",
+      "concept": "JUNGLE HORIZON PIECE (distant volcano cone over canopy, transparent; no light layer)",
+      "endpoint": "create-image-pixen",
+      "fragments": "@panoFragmentsB",
+      "noBackground": true,
+      "options": "@pano",
+      "width": 512,
+      "height": 128,
+      "seed": 225106,
+      "subject": "Subject: a far away jungle on the horizon, lit from the left with the right slope in shadow: one broad distant volcano cone with a flat top in pale grey-brown #a29a92 with #868080 shadows and green jungle #76a482 climbing its lower slopes, standing in the middle, and a dense belt of round puffy rainforest treetops #66a07a with #4f806a shadows and a few palm crowns packed along the whole width in front of its foot, no trunks visible, the foot a straight line along the whole bottom edge of the image.",
+      "negative": "person, people, character, face, platform, platformer level, soil layer, dirt strip, earth cross-section, sun, sunset, cloud, mushroom, building, ruin, temple, lava, fire, eruption, smoke cloud"
+    },
+    {
+      "id": "canopy-v2",
+      "concept": "JUNGLE HORIZON PIECE (canopy and karst, transparent; generate-image-v2 styled from the accepted grass horizon hills-e#0)",
+      "endpoint": "generate-image-v2",
+      "fragments": "@panoFragmentsB",
+      "noBackground": true,
+      "width": 512,
+      "height": 128,
+      "seed": 225107,
+      "styleImage": "@hills",
+      "styleOptions": "@panoStyleOpts",
+      "subject": "Subject: a far away tropical rainforest on the horizon, lit from the left with the right sides in shadow: one tall steep rounded misty limestone karst tower #a2b8ac with moss on top near the left, and a dense belt of round puffy treetops in soft blue-green #66a07a with #4f806a shadows packed along the whole width, a few feathery palm crowns rising above, no trunks visible, the foot a straight line along the whole bottom edge of the image.",
+      "negative": "person, character, platform, soil layer, sun, cloud, building, temple"
+    },
+    {
+      "id": "canopy-v3",
+      "concept": "JUNGLE HORIZON PIECE (canopy belt, transparent; v2 styled from grass hills-e#0)",
+      "endpoint": "generate-image-v2",
+      "fragments": "@panoFragmentsB",
+      "noBackground": true,
+      "width": 512,
+      "height": 128,
+      "seed": 225108,
+      "styleImage": "@hills",
+      "styleOptions": "@panoStyleOpts",
+      "subject": "Subject: a far away tropical rainforest on the horizon filling the lower half of the image, lit from the left with the right sides in shadow: a dense belt of round puffy treetops of different sizes in soft blue-green #66a07a with #4f806a shadows, a paler misty back layer #8fb5a2, two or three tall emergent trees with wide flat crowns and several feathery palm crowns rising above the canopy, no trunks visible, the foot a straight line along the whole bottom edge of the image.",
+      "negative": "person, character, platform, soil layer, sun, cloud, building, temple, mountain"
+    },
+    {
+      "id": "volcano-v2",
+      "concept": "JUNGLE HORIZON PIECE (distant volcano over canopy, transparent; v2 styled from grass hills-e#0)",
+      "endpoint": "generate-image-v2",
+      "fragments": "@panoFragmentsB",
+      "noBackground": true,
+      "width": 512,
+      "height": 128,
+      "seed": 225109,
+      "styleImage": "@hills",
+      "styleOptions": "@panoStyleOpts",
+      "subject": "Subject: a far away jungle on the horizon, lit from the left with the right slope in shadow: one broad distant volcano cone with a flat crater top in pale grey-brown #a8a09a with #8c8682 shadows and pale green jungle #80aa8a on its lower slopes, standing right of the middle, a thin wisp of pale smoke at its top, and a dense belt of round puffy rainforest treetops #66a07a with #4f806a shadows and a few palm crowns along the whole width in front of its foot, the foot a straight line along the whole bottom edge of the image.",
+      "negative": "person, character, platform, soil layer, sun, cloud, building, temple, lava, fire, eruption"
+    },
+    {
+      "id": "karst-v2",
+      "concept": "JUNGLE HORIZON PIECE (low misty karst humps over canopy, transparent; v2 styled from grass hills-e#0; canopy-v2's tower reached the top of the take)",
+      "endpoint": "generate-image-v2",
+      "fragments": "@panoFragmentsB",
+      "noBackground": true,
+      "width": 512,
+      "height": 128,
+      "seed": 225110,
+      "styleImage": "@hills",
+      "styleOptions": "@panoStyleOpts",
+      "subject": "Subject: a far away jungle on the horizon filling only the lower half of the image, lit from the left with the right sides in shadow: three rounded steep misty limestone karst humps of different sizes in pale grey-green #a2b8ac with #84a096 shadows and moss on their tops, none taller than half the image, and a dense belt of round puffy rainforest treetops #66a07a with #4f806a shadows and a few palm crowns packed along the whole width in front of their feet, the foot a straight line along the whole bottom edge of the image.",
+      "negative": "person, character, platform, soil layer, sun, cloud, building, temple, tall tower"
+    },
+    {
+      "id": "canopy-v4",
+      "concept": "JUNGLE HORIZON PIECE (low canopy belt, transparent; v2 styled from grass hills-e#0; more plain canopy so the volcano repeats less)",
+      "endpoint": "generate-image-v2",
+      "fragments": "@panoFragmentsB",
+      "noBackground": true,
+      "width": 512,
+      "height": 128,
+      "seed": 225112,
+      "styleImage": "@hills",
+      "styleOptions": "@panoStyleOpts",
+      "subject": "Subject: a far away tropical rainforest on the horizon filling only the lower half of the image, lit from the left with the right sides in shadow: a dense unbroken belt of round puffy treetops of different sizes in soft blue-green #66a07a with #4f806a shadows, a paler misty back layer #8fb5a2 peeking above, a few feathery palm crowns and tree ferns rising a little above the canopy, no trunks visible, the foot a straight line along the whole bottom edge of the image.",
+      "negative": "person, character, platform, soil layer, sun, cloud, building, temple, mountain, volcano, flat-topped tree"
+    },
+    {
+      "id": "canopy-v5",
+      "concept": "JUNGLE HORIZON PIECE (canopy with a low mesa, transparent; v2 styled from grass hills-e#0)",
+      "endpoint": "generate-image-v2",
+      "fragments": "@panoFragmentsB",
+      "noBackground": true,
+      "width": 512,
+      "height": 128,
+      "seed": 225113,
+      "styleImage": "@hills",
+      "styleOptions": "@panoStyleOpts",
+      "subject": "Subject: a far away tropical rainforest on the horizon filling only the lower half of the image, lit from the left with the right sides in shadow: a low misty flat-topped mesa in pale grey-green #a2b8ac with moss on top near the right end, and a dense belt of round puffy treetops in soft blue-green #66a07a with #4f806a shadows packed along the whole width in front of it, a few palm crowns rising above, no trunks visible, the foot a straight line along the whole bottom edge of the image.",
+      "negative": "person, character, platform, soil layer, sun, cloud, building, temple, volcano, tall tower"
+    },
+    {
+      "id": "canopy-t1",
+      "concept": "JUNGLE HORIZON PIECE (tapered ends, transparent; v2 styled from grass hills-e#0; full-height ends showed vertical walls where pieces overlap in the game)",
+      "endpoint": "generate-image-v2",
+      "fragments": "@panoFragmentsB",
+      "noBackground": true,
+      "width": 512,
+      "height": 128,
+      "seed": 225114,
+      "styleImage": "@hills",
+      "styleOptions": "@panoStyleOpts",
+      "subject": "Subject: a far away tropical rainforest on the horizon, lit from the left with the right sides in shadow: a long low rounded mound of dense round puffy treetops in soft blue-green #66a07a with #4f806a shadows, a paler misty back layer #8fb5a2, a few feathery palm crowns and tree ferns rising a little above it, no trunks visible. It fills only the lower half of the image. The range rises gently out of the foot near the left edge of the image and sinks back down to the foot near the right edge, so the far left and far right ends of the image are empty above a thin strip of foot.",
+      "negative": "person, character, platform, ledge, soil layer, sun, cloud, building, frame, border, thick black outline"
+    },
+    {
+      "id": "canopy-t2",
+      "concept": "JUNGLE HORIZON PIECE (tapered ends, transparent; v2 styled from grass hills-e#0; full-height ends showed vertical walls where pieces overlap in the game)",
+      "endpoint": "generate-image-v2",
+      "fragments": "@panoFragmentsB",
+      "noBackground": true,
+      "width": 512,
+      "height": 128,
+      "seed": 225115,
+      "styleImage": "@hills",
+      "styleOptions": "@panoStyleOpts",
+      "subject": "Subject: a far away tropical rainforest on the horizon, lit from the left with the right sides in shadow: two low rounded mounds of dense round puffy treetops in soft blue-green #66a07a with #4f806a shadows, the left one bigger, one tall emergent tree with a wide crown and a few palm crowns rising above them, no trunks visible. It fills only the lower half of the image. The range rises gently out of the foot near the left edge of the image and sinks back down to the foot near the right edge, so the far left and far right ends of the image are empty above a thin strip of foot.",
+      "negative": "person, character, platform, ledge, soil layer, sun, cloud, building, frame, border, thick black outline"
+    },
+    {
+      "id": "karst-t1",
+      "concept": "JUNGLE HORIZON PIECE (tapered ends, transparent; v2 styled from grass hills-e#0; full-height ends showed vertical walls where pieces overlap in the game)",
+      "endpoint": "generate-image-v2",
+      "fragments": "@panoFragmentsB",
+      "noBackground": true,
+      "width": 512,
+      "height": 128,
+      "seed": 225116,
+      "styleImage": "@hills",
+      "styleOptions": "@panoStyleOpts",
+      "subject": "Subject: a far away jungle on the horizon, lit from the left with the right sides in shadow: one small rounded misty limestone karst hump in pale grey-green #a2b8ac with #84a096 shadows and moss on top, no taller than half the image, standing in a low belt of round puffy rainforest treetops #66a07a with #4f806a shadows and a few palm crowns. It fills only the lower half of the image. The range rises gently out of the foot near the left edge of the image and sinks back down to the foot near the right edge, so the far left and far right ends of the image are empty above a thin strip of foot.",
+      "negative": "person, character, platform, ledge, soil layer, sun, cloud, building, frame, border, thick black outline"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "public/assets/battle/jungle/horizon-a.png",
+      "from": "volcano-v2#0",
+      "width": 512,
+      "height": 84,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 0,
+          "y": 44,
+          "width": 512,
+          "height": 84
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/jungle/horizon-b.png",
+      "from": "canopy-v3#0",
+      "width": 512,
+      "height": 61,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 0,
+          "y": 67,
+          "width": 512,
+          "height": 61
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/jungle/cloud-a.png",
+      "from": "cloud-a#0",
+      "width": 127,
+      "height": 52,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 13,
+          "y": 5,
+          "width": 127,
+          "height": 52
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/jungle/palm.png",
+      "from": "trees-a#4",
+      "width": 51,
+      "height": 65,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 6,
+          "y": 8,
+          "width": 51,
+          "height": 65
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/jungle/cycad.png",
+      "from": "trees-a#5",
+      "width": 52,
+      "height": 67,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 6,
+          "y": 6,
+          "width": 52,
+          "height": 67
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/jungle/tree-fern.png",
+      "from": "trees-a#6",
+      "width": 55,
+      "height": 57,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 5,
+          "y": 14,
+          "width": 55,
+          "height": 57
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/jungle/jungle-tree.png",
+      "from": "trees-a#3",
+      "width": 54,
+      "height": 69,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 5,
+          "y": 6,
+          "width": 54,
+          "height": 69
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/jungle/fern.png",
+      "from": "props-a#1",
+      "width": 56,
+      "height": 49,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 4,
+          "y": 8,
+          "width": 56,
+          "height": 49
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/jungle/mossy-boulders.png",
+      "from": "props-a#5",
+      "width": 56,
+      "height": 52,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 4,
+          "y": 6,
+          "width": 56,
+          "height": 52
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/jungle/mushrooms.png",
+      "from": "props-a#9",
+      "width": 52,
+      "height": 52,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 6,
+          "y": 6,
+          "width": 52,
+          "height": 52
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/jungle/vine-stump.png",
+      "from": "props-a#12",
+      "width": 53,
+      "height": 52,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 6,
+          "y": 6,
+          "width": 53,
+          "height": 52
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/jungle/elephant-ear.png",
+      "from": "props-a#14",
+      "width": 56,
+      "height": 52,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 4,
+          "y": 6,
+          "width": 56,
+          "height": 52
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/jungle/edge-gnarled-tree.png",
+      "from": "trees-a#7",
+      "width": 54,
+      "height": 66,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 5,
+          "y": 7,
+          "width": 54,
+          "height": 66
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/jungle/edge-cycad.png",
+      "from": "trees-a#8",
+      "width": 52,
+      "height": 63,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 6,
+          "y": 9,
+          "width": 52,
+          "height": 63
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/jungle/edge-fern.png",
+      "from": "props-a#2",
+      "width": 56,
+      "height": 51,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 4,
+          "y": 7,
+          "width": 56,
+          "height": 51
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/jungle/edge-crag.png",
+      "from": "props-a#6",
+      "width": 56,
+      "height": 52,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 4,
+          "y": 6,
+          "width": 56,
+          "height": 52
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/jungle/edge-elephant-ear.png",
+      "from": "props-a#15",
+      "width": 54,
+      "height": 46,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 5,
+          "y": 9,
+          "width": 54,
+          "height": 46
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/jungle/orchids-pink.png",
+      "from": "flowers-a#4",
+      "width": 24,
+      "height": 22,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 5,
+          "y": 5,
+          "width": 24,
+          "height": 22
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/jungle/orchids-white.png",
+      "from": "flowers-a#7",
+      "width": 23,
+      "height": 22,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 4,
+          "y": 5,
+          "width": 23,
+          "height": 22
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/jungle/jungle-flowers.png",
+      "from": "flowers-a#11",
+      "width": 23,
+      "height": 22,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 5,
+          "y": 5,
+          "width": 23,
+          "height": 22
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/jungle/leaves-yellow.png",
+      "from": "flowers-a#17",
+      "width": 23,
+      "height": 22,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 5,
+          "y": 5,
+          "width": 23,
+          "height": 22
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/jungle/leaves.png",
+      "from": "flowers-a#21",
+      "width": 23,
+      "height": 22,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 5,
+          "y": 5,
+          "width": 23,
+          "height": 22
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/jungle/fern-fronds.png",
+      "from": "flowers-a#26",
+      "width": 23,
+      "height": 22,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 5,
+          "y": 5,
+          "width": 23,
+          "height": 22
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/jungle/mud.png",
+      "from": "mud-a#8",
+      "width": 26,
+      "height": 21,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 3,
+          "y": 6,
+          "width": 26,
+          "height": 21
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/jungle/mossy-pebbles.png",
+      "from": "mud-a#9",
+      "width": 25,
+      "height": 18,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 4,
+          "y": 7,
+          "width": 25,
+          "height": 18
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/jungle/footprint.png",
+      "from": "mud-a#14",
+      "width": 20,
+      "height": 22,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 6,
+          "y": 5,
+          "width": 20,
+          "height": 22
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/jungle/root.png",
+      "from": "mud-a#18",
+      "width": 23,
+      "height": 18,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 5,
+          "y": 7,
+          "width": 23,
+          "height": 18
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/jungle/puddle.png",
+      "from": "mud-a#22",
+      "width": 26,
+      "height": 21,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 3,
+          "y": 6,
+          "width": 26,
+          "height": 21
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/jungle/stones.png",
+      "from": "mud-a#23",
+      "width": 21,
+      "height": 19,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 6,
+          "y": 7,
+          "width": 21,
+          "height": 19
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/jungle/tracks.png",
+      "from": "mud-a#41",
+      "width": 25,
+      "height": 21,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 4,
+          "y": 5,
+          "width": 25,
+          "height": 21
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/jungle/mud-a.png",
+      "from": "patch-a#0",
+      "width": 60,
+      "height": 43,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 1,
+          "y": 2,
+          "width": 60,
+          "height": 43
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/jungle/mud-b.png",
+      "from": "patch-a#4",
+      "width": 60,
+      "height": 42,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 1,
+          "y": 3,
+          "width": 60,
+          "height": 42
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/jungle/mud-c.png",
+      "from": "patch-a#7",
+      "width": 60,
+      "height": 44,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 19,
+          "y": 2,
+          "width": 60,
+          "height": 44
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/jungle/mud-d.png",
+      "from": "patch-a#12",
+      "width": 60,
+      "height": 40,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 1,
+          "y": 5,
+          "width": 60,
+          "height": 40
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/jungle/horizon-c.png",
+      "from": "canopy-t1#0",
+      "width": 425,
+      "height": 70,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 48,
+          "y": 58,
+          "width": 425,
+          "height": 70
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/jungle/horizon-d.png",
+      "from": "volcano-v2#0",
+      "width": 200,
+      "height": 23,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 0,
+          "y": 105,
+          "width": 200,
+          "height": 23
+        }
+      ]
+    }
+  ]
+}

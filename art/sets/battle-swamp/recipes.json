@@ -1,0 +1,799 @@
+{
+  "set": "battle-swamp",
+  "bead": "border_marches-bzc.225",
+  "class": "battle-scenes",
+  "exploration": false,
+  "_doc": "The swamp battle scene (bead bzc.225, folding in the swamp part of bzc.204; docs/design/BATTLE_SCENE.md section 6 (a), class contract docs/art/classes/battle-scenes.md): far horizon pieces of bald cypress and mossy willow lines over still water and peat hummocks (create-image-pixen, transparent, no style layer), a grey overcast cloud, blocking obstacles of one hex of the swamp's own (cypress, cypress stump, reeds, hummock, mossy log, mangrove roots; generate-image-v2 styled from the accepted grass oak and the map boulder) and flat decals and wet patches (generate-image-v2). Recipes are never edited after generation: add a new id (new seed) instead. '@name' values come from shared.",
+  "shared": {
+    "pano": {
+      "outline": "selective outline",
+      "detail": "low detail",
+      "view": "side"
+    },
+    "panoFragments": [
+      "light-south-west",
+      "class-battle-backdrop"
+    ],
+    "panoNegative": "person, people, character, face, platform, platformer level, soil layer, dirt strip, earth cross-section, sun, cloud, mushroom, building, ruin, boat",
+    "oak": {
+      "file": "art/masters/battle-grass/trees-a-0.png",
+      "usage": "copy only the thick dark outline, the pixel size, the chunky rounded shapes, the calm flat colours with one shadow tone and the slightly-from-above viewing angle; not the subject"
+    },
+    "boulder": {
+      "file": "art/masters/decorations/props-1x1-s1-0.png",
+      "usage": "copy only the thick dark outline, the pixel size, the chunky rounded shapes, the calm flat colours with one shadow tone and the slightly-from-above viewing angle; not the subject"
+    },
+    "styleOpts": {
+      "color_palette": false,
+      "outline": true,
+      "detail": true,
+      "shading": true
+    },
+    "panoFragmentsB": [
+      "class-battle-backdrop"
+    ],
+    "hills": {
+      "file": "art/masters/battle-grass/hills-e-0.png",
+      "usage": "copy only the calm far-away look: the pale soft flat colours with one shadow tone, the thin dark outline along the skyline only, the pixel size and the straight foot along the bottom edge; not the subject and not the green colours"
+    },
+    "panoStyleOpts": {
+      "color_palette": false,
+      "outline": true,
+      "detail": true,
+      "shading": true
+    }
+  },
+  "defaults": {
+    "endpoint": "generate-image-v2",
+    "fragments": [
+      "style",
+      "light-south-west",
+      "class-battle-obstacle"
+    ],
+    "noBackground": true
+  },
+  "recipes": [
+    {
+      "id": "cypress-a",
+      "concept": "SWAMP HORIZON PIECE (cypress line over still water, transparent)",
+      "endpoint": "create-image-pixen",
+      "fragments": "@panoFragments",
+      "noBackground": true,
+      "options": "@pano",
+      "width": 512,
+      "height": 128,
+      "seed": 225121,
+      "subject": "Subject: a far away swamp on the horizon: a long uneven line of tall bald cypress trees with flat-topped dull olive crowns #6f7a52 and #56603f shadows, grey-green Spanish moss #8a9478 hanging from their branches, a few lower round mossy willows between them, standing in a calm strip of still murky grey-green water #7a8a7a along the bottom that runs straight along the whole bottom edge of the image.",
+      "negative": "@panoNegative"
+    },
+    {
+      "id": "hummocks-a",
+      "concept": "SWAMP HORIZON PIECE (peat hummocks and willows, transparent)",
+      "endpoint": "create-image-pixen",
+      "fragments": "@panoFragments",
+      "noBackground": true,
+      "options": "@pano",
+      "width": 512,
+      "height": 96,
+      "seed": 225122,
+      "subject": "Subject: a far away bog on the horizon: a long range of low rounded mossy peat hummocks #6f7550 with #575c40 shadows on their right sides, clumps of drooping willows #7a8250 and dark reed beds #5a6040 on them, and two or three tall thin bald cypresses with flat crowns standing above, the foot a straight line along the whole bottom edge of the image.",
+      "negative": "@panoNegative"
+    },
+    {
+      "id": "treeline-a",
+      "concept": "SWAMP HORIZON PIECE (misty dark swamp woods, transparent)",
+      "endpoint": "create-image-pixen",
+      "fragments": "@panoFragments",
+      "noBackground": true,
+      "options": "@pano",
+      "width": 512,
+      "height": 128,
+      "seed": 225123,
+      "subject": "Subject: a far away misty swamp forest on the horizon: a dense belt of drooping mossy trees and bald cypresses in muted grey-olive #7a8466 with #626b52 shadows, a paler hazy back layer #9aa290 behind them, ragged Spanish moss hanging from the crowns making an uneven skyline, the foot a straight line along the whole bottom edge of the image.",
+      "negative": "@panoNegative"
+    },
+    {
+      "id": "cloud-a",
+      "concept": "SWAMP SKY: grey overcast cloud (transparent)",
+      "endpoint": "create-image-pixen",
+      "fragments": [
+        "style",
+        "light-south-west",
+        "class-battle-sky"
+      ],
+      "noBackground": true,
+      "options": "@pano",
+      "width": 160,
+      "height": 64,
+      "seed": 225131,
+      "subject": "Subject: one long low heavy overcast cloud, pale grey #d8dcd0 rounded puffs with dull grey-green #a8b0a0 shadows along its flat bottom, about four fifths of the image wide."
+    },
+    {
+      "id": "trees-a",
+      "concept": "SWAMP OBSTACLE TREES (one hex, blocking)",
+      "width": 64,
+      "height": 80,
+      "seed": 225221,
+      "styleImage": "@oak",
+      "styleOptions": "@styleOpts",
+      "subject": "Subject: one single swamp tree alone, each image a different one of these: a bald cypress with a flared trunk #6a4a30, knobby knees at its foot and a flat-topped olive crown #6a7a3f hung with grey-green moss #9aa080; a small drooping mossy willow #7a8a3f; a dead grey snag #7a7468 with bare broken branches and moss; a mangrove with a round dark green crown #3f6a3a on arched stilt roots. Four fifths of the image wide, top to bottom, the foot at the bottom centre.",
+      "negative": "forest, several trees, ground, grass, water, fence, house, autumn, snow, flowers, fruit"
+    },
+    {
+      "id": "props-a",
+      "concept": "SWAMP OBSTACLE PROPS (one hex, blocking)",
+      "width": 64,
+      "height": 64,
+      "seed": 225222,
+      "styleImage": "@boulder",
+      "styleOptions": "@styleOpts",
+      "subject": "Subject: one blocking thing in a swamp, each image a different one of these: a dense clump of tall reeds and brown cattails #8a7a3f with green blades #6a8a3f; a round peat hummock #5a4a32 under thick olive moss #7a8a3f; a broken bald cypress stump #6a4a30 with a jagged top and knobby knees; a mossy fallen log #6a5030; a dark mossy rock #5c5e50 with hanging moss. Four fifths of the image wide, three quarters tall.",
+      "negative": "tree with crown, flowers, fence, cart, house, ruin, runes, skull, animal, water"
+    },
+    {
+      "id": "pads-a",
+      "concept": "SWAMP DECALS: lily pads, duckweed and puddles (flat, passable)",
+      "fragments": [
+        "style",
+        "light-south-west",
+        "class-battle-decal"
+      ],
+      "width": 32,
+      "height": 32,
+      "seed": 225321,
+      "subject": "Subject: one tiny flat detail on a boggy swamp floor seen from above, each image a different one of these: two or three round green lily pads #6a9a4a on a small dark puddle #3f4a3a with one white flower #f0ece0; a small flat puddle of murky dark green-brown water #4a5040 with a pale glint; a little smear of bright green duckweed #8aaa3f; a few fluffy white bog cotton tufts #eeeee4 lying flat; a few short flattened yellow-brown reed blades #a8964a. Spread loosely over about half of the image, flat on the ground.",
+      "negative": "bouquet, vase, pot, stem standing up, tree, bush, insect, frog, fish"
+    },
+    {
+      "id": "peat-a",
+      "concept": "SWAMP DECALS: peat, roots and stones (flat, passable)",
+      "fragments": [
+        "style",
+        "light-south-west",
+        "class-battle-decal"
+      ],
+      "width": 32,
+      "height": 32,
+      "seed": 225322,
+      "subject": "Subject: one tiny flat detail on a boggy swamp floor seen from above, each image a different one of these: a few flat clods of dark brown peat #4a3a28; three small dark mossy pebbles #6a6a58; a short flat twisted root #5a4028 lying half sunk in mud; a small flat crack in drying grey-brown mud #6a6048; a little flat clump of green moss #6a7a3a. Low and flat, about half of the image wide.",
+      "negative": "boulder, rock pile, tall rock, gem, coin, skull, bone, tree"
+    },
+    {
+      "id": "patch-a",
+      "concept": "SWAMP DECALS: wet trodden mud patch (flat, passable, about one to two hexes)",
+      "fragments": [
+        "style",
+        "light-south-west",
+        "class-battle-decal"
+      ],
+      "width": 80,
+      "height": 48,
+      "seed": 225323,
+      "subject": "Subject: one flat irregular patch of churned wet dark brown bog mud seen from straight above, trodden into a reed-mat swamp by many feet: soft wet peat mud #5a4a34 with a few darker #403426 spots and one or two tiny shallow puddles of murky water #4a5244 with a pale glint, soft ragged edges with small lobes and bites, no outline line, no height. It fills about four fifths of the image.",
+      "negative": "hole, pit, deep water, pond, road, rock, grass blades, outline"
+    },
+    {
+      "id": "cypress-b",
+      "concept": "SWAMP HORIZON PIECE (cypress line over still water, transparent; no light layer: its 'sun at the bottom left' drew suns into cypress-a, hummocks-a and the cloud)",
+      "endpoint": "create-image-pixen",
+      "fragments": "@panoFragmentsB",
+      "noBackground": true,
+      "options": "@pano",
+      "width": 512,
+      "height": 96,
+      "seed": 225124,
+      "subject": "Subject: a far away swamp on the horizon, lit from the left with the right sides in shadow: a low uneven line of bald cypress trees with small flat-topped dull olive crowns #76805a and #5e6848 shadows and grey-green moss #8f9a80 hanging from them, some taller and some shorter with gaps between, a few low round mossy willows between them, all standing on a thin calm strip of still grey-green water #869488 along the bottom edge, the foot a straight line along the whole bottom edge of the image.",
+      "negative": "person, people, character, face, platform, platformer level, soil layer, dirt strip, earth cross-section, sun, sunset, cloud, mushroom, building, ruin, boat, dense wall of trees, tree trunks row"
+    },
+    {
+      "id": "hummocks-b",
+      "concept": "SWAMP HORIZON PIECE (peat hummocks and willows, transparent; no light layer)",
+      "endpoint": "create-image-pixen",
+      "fragments": "@panoFragmentsB",
+      "noBackground": true,
+      "options": "@pano",
+      "width": 512,
+      "height": 96,
+      "seed": 225125,
+      "subject": "Subject: a far away bog on the horizon, lit from the left with the right sides in shadow: a long range of low soft rounded mossy hummocks in muted olive #7a805c with #62684a shadows, round drooping willow clumps #848a5c on some of them and two tall thin bald cypresses with small flat crowns standing above, the foot a straight line along the whole bottom edge of the image.",
+      "negative": "person, people, character, face, platform, platformer level, soil layer, dirt strip, earth cross-section, sun, sunset, cloud, mushroom, building, ruin, boat, dead trees, black"
+    },
+    {
+      "id": "cypress-v2",
+      "concept": "SWAMP HORIZON PIECE (cypress and willow line, transparent; generate-image-v2 styled from the accepted grass horizon hills-e#0)",
+      "endpoint": "generate-image-v2",
+      "fragments": "@panoFragmentsB",
+      "noBackground": true,
+      "width": 512,
+      "height": 128,
+      "seed": 225126,
+      "styleImage": "@hills",
+      "styleOptions": "@panoStyleOpts",
+      "subject": "Subject: a far away swamp on the horizon, lit from the left with the right sides in shadow: low mossy hummocks in muted olive #7a805c with #62684a shadows, a loose line of bald cypress trees with small flat-topped dull olive crowns #76805a and grey-green hanging moss #8f9a80, some round drooping willows, a calm strip of still grey-green water #869488 along the bottom, the foot a straight line along the whole bottom edge of the image.",
+      "negative": "person, character, platform, soil layer, sun, cloud, building, boat, bright green grass"
+    },
+    {
+      "id": "cloud-b",
+      "concept": "SWAMP SKY: grey overcast cloud (transparent; cloud-a had a sun in its corner)",
+      "endpoint": "create-image-pixen",
+      "fragments": [
+        "style",
+        "class-battle-sky"
+      ],
+      "noBackground": true,
+      "options": "@pano",
+      "width": 160,
+      "height": 64,
+      "seed": 225132,
+      "subject": "Subject: one single long low overcast cloud, pale grey #d8dcd0 rounded puffs with dull grey-green #a8b0a0 shadows along its flat bottom, wider than tall, about four fifths of the image wide.",
+      "negative": "face, eyes, character, sun, rain, lightning, several objects"
+    },
+    {
+      "id": "cypress-v3",
+      "concept": "SWAMP HORIZON PIECE (cypress line, transparent; v2 styled from grass hills-e#0; cypress-v2 came back nearly empty)",
+      "endpoint": "generate-image-v2",
+      "fragments": "@panoFragmentsB",
+      "noBackground": true,
+      "width": 512,
+      "height": 128,
+      "seed": 225127,
+      "styleImage": "@hills",
+      "styleOptions": "@panoStyleOpts",
+      "subject": "Subject: a far away swamp forest on the horizon filling the lower half of the image, lit from the left with the right sides in shadow: a long unbroken belt of low round mossy willow crowns in muted olive #7a805c with #62684a shadows, and above them an uneven line of taller bald cypress trees with small flat-topped tiered olive crowns #76805a and grey-green hanging moss #8f9a80, some tall and some short, the foot a straight line along the whole bottom edge of the image.",
+      "negative": "person, character, platform, soil layer, sun, cloud, building, boat, bright green grass, empty image"
+    },
+    {
+      "id": "hummocks-v2",
+      "concept": "SWAMP HORIZON PIECE (mossy hummocks and reeds, transparent; v2 styled from grass hills-e#0)",
+      "endpoint": "generate-image-v2",
+      "fragments": "@panoFragmentsB",
+      "noBackground": true,
+      "width": 512,
+      "height": 128,
+      "seed": 225128,
+      "styleImage": "@hills",
+      "styleOptions": "@panoStyleOpts",
+      "subject": "Subject: a far away bog on the horizon filling the lower half of the image, lit from the left with the right sides in shadow: a long range of low soft rounded mossy peat hummocks in muted olive #7a805c with #62684a shadows, dark reed beds #646a48 between them, a few round drooping willows #848a5c and two tall thin bald cypresses with small flat crowns on top, the foot a straight line along the whole bottom edge of the image.",
+      "negative": "person, character, platform, soil layer, sun, cloud, building, boat, bright green grass, empty image"
+    },
+    {
+      "id": "treeline-v2",
+      "concept": "SWAMP HORIZON PIECE (misty swamp woods, transparent; v2 styled from grass hills-e#0)",
+      "endpoint": "generate-image-v2",
+      "fragments": "@panoFragmentsB",
+      "noBackground": true,
+      "width": 512,
+      "height": 128,
+      "seed": 225129,
+      "styleImage": "@hills",
+      "styleOptions": "@panoStyleOpts",
+      "subject": "Subject: far away misty swamp woods on the horizon filling the lower half of the image, lit from the left with the right sides in shadow: a dense belt of drooping mossy trees in pale grey-olive #8a9070 with #6e7458 shadows, ragged Spanish moss hanging from the crowns making an uneven skyline, one big gnarled dead cypress snag #8a8478 standing above them near the right, the foot a straight line along the whole bottom edge of the image.",
+      "negative": "person, character, platform, soil layer, sun, cloud, building, boat, bright green grass, empty image"
+    },
+    {
+      "id": "water-v2",
+      "concept": "SWAMP HORIZON PIECE (reeds and cypresses over still water, transparent; v2 styled from grass hills-e#0; treeline-v2 came back too tall)",
+      "endpoint": "generate-image-v2",
+      "fragments": "@panoFragmentsB",
+      "noBackground": true,
+      "width": 512,
+      "height": 128,
+      "seed": 225130,
+      "styleImage": "@hills",
+      "styleOptions": "@panoStyleOpts",
+      "subject": "Subject: a far away open swamp on the horizon filling only the lower half of the image, lit from the left with the right sides in shadow: a low band of muted olive reed beds #7a805c with #62684a shadows and a few low round drooping willows #848a5c standing in still grey-green water #8a9888, and three or four bald cypresses with small flat-topped olive crowns and grey-green hanging moss #8f9a80 rising above them at uneven gaps, the foot a straight line along the whole bottom edge of the image.",
+      "negative": "person, character, platform, soil layer, sun, cloud, building, boat, bright green grass, empty image, dense forest"
+    },
+    {
+      "id": "hummocks-t1",
+      "concept": "SWAMP HORIZON PIECE (tapered ends, transparent; v2 styled from grass hills-e#0; full-height ends showed vertical walls where pieces overlap in the game)",
+      "endpoint": "generate-image-v2",
+      "fragments": "@panoFragmentsB",
+      "noBackground": true,
+      "width": 512,
+      "height": 128,
+      "seed": 225133,
+      "styleImage": "@hills",
+      "styleOptions": "@panoStyleOpts",
+      "subject": "Subject: a far away bog on the horizon, lit from the left with the right sides in shadow: a low range of soft rounded mossy peat hummocks in muted olive #7a805c with #62684a shadows, round drooping willows #848a5c on two of them and one tall thin bald cypress with a small flat crown. It fills only the lower half of the image. The range rises gently out of the foot near the left edge of the image and sinks back down to the foot near the right edge, so the far left and far right ends of the image are empty above a thin strip of foot.",
+      "negative": "person, character, platform, ledge, soil layer, sun, cloud, building, frame, border, thick black outline"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "public/assets/battle/swamp/horizon-a.png",
+      "from": "cypress-v3#0",
+      "width": 512,
+      "height": 62,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 0,
+          "y": 66,
+          "width": 512,
+          "height": 62
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/swamp/cloud-a.png",
+      "from": "cloud-b#0",
+      "width": 107,
+      "height": 55,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 21,
+          "y": 2,
+          "width": 107,
+          "height": 55
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/swamp/cypress.png",
+      "from": "trees-a#0",
+      "width": 54,
+      "height": 66,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 5,
+          "y": 7,
+          "width": 54,
+          "height": 66
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/swamp/willow.png",
+      "from": "trees-a#4",
+      "width": 52,
+      "height": 65,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 6,
+          "y": 7,
+          "width": 52,
+          "height": 65
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/swamp/snag.png",
+      "from": "trees-a#5",
+      "width": 49,
+      "height": 66,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 8,
+          "y": 7,
+          "width": 49,
+          "height": 66
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/swamp/mangrove.png",
+      "from": "trees-a#8",
+      "width": 54,
+      "height": 63,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 5,
+          "y": 8,
+          "width": 54,
+          "height": 63
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/swamp/reeds.png",
+      "from": "props-a#0",
+      "width": 52,
+      "height": 56,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 7,
+          "y": 4,
+          "width": 52,
+          "height": 56
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/swamp/hummocks.png",
+      "from": "props-a#5",
+      "width": 56,
+      "height": 44,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 4,
+          "y": 10,
+          "width": 56,
+          "height": 44
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/swamp/cypress-stump.png",
+      "from": "props-a#7",
+      "width": 54,
+      "height": 56,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 5,
+          "y": 4,
+          "width": 54,
+          "height": 56
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/swamp/log.png",
+      "from": "props-a#9",
+      "width": 56,
+      "height": 40,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 4,
+          "y": 12,
+          "width": 56,
+          "height": 40
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/swamp/mossy-rock.png",
+      "from": "props-a#12",
+      "width": 56,
+      "height": 50,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 4,
+          "y": 7,
+          "width": 56,
+          "height": 50
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/swamp/edge-cypress.png",
+      "from": "trees-a#2",
+      "width": 53,
+      "height": 65,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 6,
+          "y": 7,
+          "width": 53,
+          "height": 65
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/swamp/edge-reeds.png",
+      "from": "props-a#1",
+      "width": 52,
+      "height": 54,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 7,
+          "y": 5,
+          "width": 52,
+          "height": 54
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/swamp/edge-hummock.png",
+      "from": "props-a#3",
+      "width": 56,
+      "height": 47,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 4,
+          "y": 11,
+          "width": 56,
+          "height": 47
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/swamp/edge-log.png",
+      "from": "props-a#15",
+      "width": 56,
+      "height": 52,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 4,
+          "y": 6,
+          "width": 56,
+          "height": 52
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/swamp/horizon-c.png",
+      "from": "water-v2#0",
+      "width": 512,
+      "height": 59,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 0,
+          "y": 69,
+          "width": 512,
+          "height": 59
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/swamp/puddle-a.png",
+      "from": "pads-a#7",
+      "width": 25,
+      "height": 21,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 3,
+          "y": 6,
+          "width": 25,
+          "height": 21
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/swamp/puddle-b.png",
+      "from": "pads-a#14",
+      "width": 26,
+      "height": 20,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 3,
+          "y": 6,
+          "width": 26,
+          "height": 20
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/swamp/lily-pads-flower.png",
+      "from": "pads-a#17",
+      "width": 26,
+      "height": 26,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 3,
+          "y": 3,
+          "width": 26,
+          "height": 26
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/swamp/lily-pads.png",
+      "from": "pads-a#25",
+      "width": 26,
+      "height": 26,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 3,
+          "y": 3,
+          "width": 26,
+          "height": 26
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/swamp/duckweed.png",
+      "from": "pads-a#37",
+      "width": 18,
+      "height": 20,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 6,
+          "y": 6,
+          "width": 18,
+          "height": 20
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/swamp/bog-cotton.png",
+      "from": "pads-a#43",
+      "width": 24,
+      "height": 19,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 4,
+          "y": 7,
+          "width": 24,
+          "height": 19
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/swamp/reed-blades.png",
+      "from": "pads-a#57",
+      "width": 23,
+      "height": 21,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 5,
+          "y": 5,
+          "width": 23,
+          "height": 21
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/swamp/peat.png",
+      "from": "peat-a#1",
+      "width": 18,
+      "height": 18,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 7,
+          "y": 5,
+          "width": 18,
+          "height": 18
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/swamp/mossy-pebbles.png",
+      "from": "peat-a#21",
+      "width": 22,
+      "height": 20,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 5,
+          "y": 3,
+          "width": 22,
+          "height": 20
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/swamp/root.png",
+      "from": "peat-a#36",
+      "width": 22,
+      "height": 11,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 5,
+          "y": 10,
+          "width": 22,
+          "height": 11
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/swamp/crack.png",
+      "from": "peat-a#43",
+      "width": 18,
+      "height": 17,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 7,
+          "y": 6,
+          "width": 18,
+          "height": 17
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/swamp/moss.png",
+      "from": "peat-a#49",
+      "width": 22,
+      "height": 17,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 5,
+          "y": 5,
+          "width": 22,
+          "height": 17
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/swamp/mud-a.png",
+      "from": "patch-a#2",
+      "width": 68,
+      "height": 37,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 9,
+          "y": 5,
+          "width": 68,
+          "height": 37
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/swamp/mud-b.png",
+      "from": "patch-a#5",
+      "width": 48,
+      "height": 46,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 13,
+          "y": 1,
+          "width": 48,
+          "height": 46
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/swamp/mud-c.png",
+      "from": "patch-a#9",
+      "width": 65,
+      "height": 42,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 4,
+          "y": 3,
+          "width": 65,
+          "height": 42
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/swamp/mud-d.png",
+      "from": "patch-a#12",
+      "width": 60,
+      "height": 42,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 1,
+          "y": 4,
+          "width": 60,
+          "height": 42
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/swamp/horizon-b.png",
+      "from": "hummocks-t1#0",
+      "width": 342,
+      "height": 75,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 102,
+          "y": 53,
+          "width": 342,
+          "height": 75
+        }
+      ]
+    }
+  ]
+}

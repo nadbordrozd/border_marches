@@ -109,6 +109,159 @@ const GRASS_OWN = {
   edgesOwn: [grass("edge-bush", 58, 50), grass("edge-rocks", 56, 49)],
 } as const;
 
+const jungle = (file: string, w: number, h: number): ImageAsset =>
+  art("jungle", file, w, h);
+
+/** The jungle, the Lost World's home (set battle-jungle, bead bzc.225). */
+const JUNGLE_OWN = {
+  horizon: [
+    jungle("horizon-a", 512, 84),
+    jungle("horizon-b", 512, 61),
+    jungle("horizon-c", 425, 70),
+    jungle("horizon-d", 200, 23),
+  ],
+  clouds: [jungle("cloud-a", 127, 52)],
+  obstacles: [
+    jungle("palm", 51, 65),
+    jungle("cycad", 52, 67),
+    jungle("tree-fern", 55, 57),
+    jungle("jungle-tree", 54, 69),
+    jungle("fern", 56, 49),
+    jungle("mossy-boulders", 56, 52),
+    jungle("mushrooms", 52, 52),
+    jungle("vine-stump", 53, 52),
+    jungle("elephant-ear", 56, 52),
+  ],
+  decals: [
+    jungle("orchids-pink", 24, 22),
+    jungle("orchids-white", 23, 22),
+    jungle("jungle-flowers", 23, 22),
+    jungle("leaves-yellow", 23, 22),
+    jungle("leaves", 23, 22),
+    jungle("fern-fronds", 23, 22),
+    jungle("mud", 26, 21),
+    jungle("mossy-pebbles", 25, 18),
+    jungle("footprint", 20, 22),
+    jungle("root", 23, 18),
+    jungle("puddle", 26, 21),
+    jungle("stones", 21, 19),
+    jungle("tracks", 25, 21),
+  ],
+  patches: [
+    jungle("mud-a", 60, 43),
+    jungle("mud-b", 60, 42),
+    jungle("mud-c", 60, 44),
+    jungle("mud-d", 60, 40),
+  ],
+  edgesOwn: [
+    jungle("edge-gnarled-tree", 54, 66),
+    jungle("edge-cycad", 52, 63),
+    jungle("edge-fern", 56, 51),
+    jungle("edge-crag", 56, 52),
+    jungle("edge-elephant-ear", 54, 46),
+  ],
+} as const;
+
+const swamp = (file: string, w: number, h: number): ImageAsset =>
+  art("swamp", file, w, h);
+
+/** The swamp (set battle-swamp, bead bzc.225; its own obstacles at last). */
+const SWAMP_OWN = {
+  horizon: [
+    swamp("horizon-a", 512, 62),
+    swamp("horizon-b", 342, 75),
+    swamp("horizon-c", 512, 59),
+  ],
+  clouds: [swamp("cloud-a", 107, 55)],
+  obstacles: [
+    swamp("cypress", 54, 66),
+    swamp("willow", 52, 65),
+    swamp("snag", 49, 66),
+    swamp("mangrove", 54, 63),
+    swamp("reeds", 52, 56),
+    swamp("hummocks", 56, 44),
+    swamp("cypress-stump", 54, 56),
+    swamp("log", 56, 40),
+    swamp("mossy-rock", 56, 50),
+  ],
+  decals: [
+    swamp("puddle-a", 25, 21),
+    swamp("puddle-b", 26, 20),
+    swamp("lily-pads-flower", 26, 26),
+    swamp("lily-pads", 26, 26),
+    swamp("duckweed", 18, 20),
+    swamp("bog-cotton", 24, 19),
+    swamp("reed-blades", 23, 21),
+    swamp("peat", 18, 18),
+    swamp("mossy-pebbles", 22, 20),
+    swamp("root", 22, 11),
+    swamp("crack", 18, 17),
+    swamp("moss", 22, 17),
+  ],
+  patches: [
+    swamp("mud-a", 68, 37),
+    swamp("mud-b", 48, 46),
+    swamp("mud-c", 65, 42),
+    swamp("mud-d", 60, 42),
+  ],
+  edgesOwn: [
+    swamp("edge-cypress", 53, 65),
+    swamp("edge-reeds", 52, 54),
+    swamp("edge-hummock", 56, 47),
+    swamp("edge-log", 56, 52),
+  ],
+} as const;
+
+const steppe = (file: string, w: number, h: number): ImageAsset =>
+  art("steppe", file, w, h);
+
+/** The steppe (set battle-steppe, bead bzc.225). */
+const STEPPE_OWN = {
+  horizon: [
+    steppe("horizon-a", 383, 25),
+    steppe("horizon-b", 505, 61),
+    steppe("horizon-c", 512, 54),
+  ],
+  clouds: [steppe("cloud-a", 138, 23), steppe("cloud-b", 136, 29)],
+  obstacles: [
+    steppe("oak", 62, 62),
+    steppe("birches", 51, 65),
+    steppe("windswept", 56, 62),
+    steppe("wild-pear", 43, 60),
+    steppe("thornbush", 54, 52),
+    steppe("cairn", 56, 55),
+    steppe("boulder", 56, 52),
+    steppe("standing-stone", 37, 56),
+  ],
+  decals: [
+    steppe("seed-heads", 24, 24),
+    steppe("thistles", 26, 26),
+    steppe("yellow-flowers", 23, 23),
+    steppe("feather-grass", 25, 23),
+    steppe("white-flowers", 22, 21),
+    steppe("dry-blades", 24, 21),
+    steppe("pebbles-a", 16, 14),
+    steppe("pebbles-b", 14, 12),
+    steppe("crack", 19, 19),
+    steppe("flat-stone", 18, 7),
+    steppe("soil", 15, 13),
+    steppe("gravel", 17, 15),
+  ],
+  patches: [
+    steppe("dirt-a", 64, 44),
+    steppe("dirt-b", 65, 41),
+    steppe("dirt-c", 72, 44),
+    steppe("dirt-d", 68, 44),
+  ],
+  edgesOwn: [
+    steppe("edge-oak", 56, 65),
+    steppe("edge-shrub", 49, 46),
+    steppe("edge-thornbush", 55, 49),
+    steppe("edge-rock", 56, 51),
+    steppe("edge-feather-grass", 53, 57),
+  ],
+} as const;
+
 const sand = (file: string, w: number, h: number): ImageAsset =>
   art("sand", file, w, h);
 
@@ -435,6 +588,51 @@ export const BATTLE_SCENERY: Readonly<
       ...mapDetails("grass"),
     ],
   },
+  jungle: {
+    sky: ["#5aa6d6", "#6aafd9", "#7dbadc", "#92c6df", "#acd4e0"],
+    far: "#7fae88",
+    horizon: JUNGLE_OWN.horizon,
+    clouds: JUNGLE_OWN.clouds,
+    obstacles: JUNGLE_OWN.obstacles,
+    decals: JUNGLE_OWN.decals,
+    patches: JUNGLE_OWN.patches,
+    edges: [
+      ...JUNGLE_OWN.edgesOwn,
+      ...treesOf("jungle", "banana").slice(0, 2),
+      ...treesOf("jungle", "palm").slice(0, 2),
+      ...mapDetails("jungle"),
+    ],
+  },
+  swamp: {
+    sky: ["#8ea3a6", "#99acac", "#a5b5b1", "#b1beb6", "#bdc7bb"],
+    far: "#7a7e62",
+    horizon: SWAMP_OWN.horizon,
+    clouds: SWAMP_OWN.clouds,
+    obstacles: SWAMP_OWN.obstacles,
+    decals: SWAMP_OWN.decals,
+    patches: SWAMP_OWN.patches,
+    edges: [
+      ...SWAMP_OWN.edgesOwn,
+      ...treesOf("swamp", "willow").slice(0, 2),
+      ...treesOf("swamp", "mossoak").slice(0, 2),
+      ...mapDetails("swamp"),
+    ],
+  },
+  steppe: {
+    sky: ["#64ace0", "#76b7e4", "#8ac3e8", "#a2d0ea", "#c2dfe8"],
+    far: "#c4b886",
+    horizon: STEPPE_OWN.horizon,
+    clouds: STEPPE_OWN.clouds,
+    obstacles: STEPPE_OWN.obstacles,
+    decals: STEPPE_OWN.decals,
+    patches: STEPPE_OWN.patches,
+    edges: [
+      ...STEPPE_OWN.edgesOwn,
+      ...treesOf("steppe", "oak").slice(0, 2),
+      ...treesOf("steppe", "birch").slice(0, 2),
+      ...mapDetails("steppe"),
+    ],
+  },
   sand: {
     sky: ["#5ea8dc", "#70b2e0", "#84bde3", "#9ac8e4", "#b8d6e0"],
     far: "#dcc28e",
@@ -549,6 +747,14 @@ export const BATTLE_SCENERY_ASSETS: readonly ImageAsset[] = [
   ...GRASS_OWN.decals,
   ...GRASS_OWN.patches,
   ...GRASS_OWN.edgesOwn,
+  ...[JUNGLE_OWN, SWAMP_OWN, STEPPE_OWN].flatMap((own) => [
+    ...own.horizon,
+    ...own.clouds,
+    ...own.obstacles,
+    ...own.decals,
+    ...own.patches,
+    ...own.edgesOwn,
+  ]),
   ...Object.values(SAND_OWN).flat(),
   ...Object.values(BADLANDS_OWN).flat(),
   ...Object.values(WASTELAND_OWN).flat(),

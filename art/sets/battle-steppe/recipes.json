@@ -1,0 +1,889 @@
+{
+  "set": "battle-steppe",
+  "bead": "border_marches-bzc.225",
+  "class": "battle-scenes",
+  "exploration": false,
+  "_doc": "The steppe battle scene (bead bzc.225, docs/design/BATTLE_SCENE.md section 6 (a), class contract docs/art/classes/battle-scenes.md): far horizon pieces of low straw-coloured downs, a lone oak and dry tan crags (create-image-pixen, transparent, no style layer), a long thin cloud, blocking obstacles of one hex (olive oak, birch, dry bush, cairn, tan rock; generate-image-v2 styled from the accepted grass oak and the map boulder) and flat decals and bare-earth patches (generate-image-v2). Recipes are never edited after generation: add a new id (new seed) instead. '@name' values come from shared.",
+  "shared": {
+    "pano": {
+      "outline": "selective outline",
+      "detail": "low detail",
+      "view": "side"
+    },
+    "panoFragments": [
+      "light-south-west",
+      "class-battle-backdrop"
+    ],
+    "panoNegative": "person, people, character, face, platform, platformer level, soil layer, dirt strip, earth cross-section, sun, cloud, mushroom, building, ruin, fence, field rows",
+    "oak": {
+      "file": "art/masters/battle-grass/trees-a-0.png",
+      "usage": "copy only the thick dark outline, the pixel size, the chunky rounded shapes, the calm flat colours with one shadow tone and the slightly-from-above viewing angle; not the subject"
+    },
+    "boulder": {
+      "file": "art/masters/decorations/props-1x1-s1-0.png",
+      "usage": "copy only the thick dark outline, the pixel size, the chunky rounded shapes, the calm flat colours with one shadow tone and the slightly-from-above viewing angle; not the subject"
+    },
+    "styleOpts": {
+      "color_palette": false,
+      "outline": true,
+      "detail": true,
+      "shading": true
+    },
+    "panoFragmentsB": [
+      "class-battle-backdrop"
+    ],
+    "hills": {
+      "file": "art/masters/battle-grass/hills-e-0.png",
+      "usage": "copy only the calm far-away look: the pale soft flat colours with one shadow tone, the thin dark outline along the skyline only, the pixel size and the straight foot along the bottom edge; not the subject and not the green colours"
+    },
+    "panoStyleOpts": {
+      "color_palette": false,
+      "outline": true,
+      "detail": true,
+      "shading": true
+    }
+  },
+  "defaults": {
+    "endpoint": "generate-image-v2",
+    "fragments": [
+      "style",
+      "light-south-west",
+      "class-battle-obstacle"
+    ],
+    "noBackground": true
+  },
+  "recipes": [
+    {
+      "id": "downs-a",
+      "concept": "STEPPE HORIZON PIECE (low straw downs, transparent)",
+      "endpoint": "create-image-pixen",
+      "fragments": "@panoFragments",
+      "noBackground": true,
+      "options": "@pano",
+      "width": 512,
+      "height": 96,
+      "seed": 225141,
+      "subject": "Subject: far away open dry steppe on the horizon: a long range of very low soft rolling downs of dry straw-coloured grass #c8b87a with #a89a68 shadows on their right slopes, paler sandy-tan downs #d2c69a peeking out behind them, a few small dark olive shrubs #7a7a4a dotted along the crests, the foot of the range a straight line along the whole bottom edge of the image.",
+      "negative": "@panoNegative"
+    },
+    {
+      "id": "oak-a",
+      "concept": "STEPPE HORIZON PIECE (downs with a lone oak, transparent)",
+      "endpoint": "create-image-pixen",
+      "fragments": "@panoFragments",
+      "noBackground": true,
+      "options": "@pano",
+      "width": 512,
+      "height": 128,
+      "seed": 225142,
+      "subject": "Subject: far away open dry steppe on the horizon: one broad low rounded hill of straw-coloured grass #c8b87a with #a89a68 shadows on its right slope near the right end, a single lone spreading olive-green oak tree #7a7a4a standing on its crest, lower flat downs running away to the left with two or three small shrubs, the foot of the range a straight line along the whole bottom edge of the image.",
+      "negative": "@panoNegative"
+    },
+    {
+      "id": "crags-a",
+      "concept": "STEPPE HORIZON PIECE (distant dry crags, transparent)",
+      "endpoint": "create-image-pixen",
+      "fragments": "@panoFragments",
+      "noBackground": true,
+      "options": "@pano",
+      "width": 512,
+      "height": 128,
+      "seed": 225143,
+      "subject": "Subject: far away dry steppe on the horizon: a few low jagged tan rock crags #b8a27a with #96826a shadows on their right faces rising near the left end out of low rolling straw-grass downs #c8b87a that run away to the right, a few small olive shrubs #7a7a4a at their feet, the foot a straight line along the whole bottom edge of the image.",
+      "negative": "@panoNegative"
+    },
+    {
+      "id": "cloud-a",
+      "concept": "STEPPE SKY: long thin cloud (transparent)",
+      "endpoint": "create-image-pixen",
+      "fragments": [
+        "style",
+        "light-south-west",
+        "class-battle-sky"
+      ],
+      "noBackground": true,
+      "options": "@pano",
+      "width": 160,
+      "height": 64,
+      "seed": 225151,
+      "subject": "Subject: one long thin flat drifting cloud stretched wide by the wind, white #fbfcfa low puffs with pale blue-grey #cfdbe2 shadows along its flat bottom, about four fifths of the image wide and less than half of it tall."
+    },
+    {
+      "id": "trees-a",
+      "concept": "STEPPE OBSTACLE TREES (one hex, blocking)",
+      "width": 64,
+      "height": 80,
+      "seed": 225241,
+      "styleImage": "@oak",
+      "styleOptions": "@styleOpts",
+      "subject": "Subject: one single steppe tree alone, each image a different one of these: a squat spreading oak with a broad dull olive crown #7a7a3a and #55552a shadows on a short thick grey-brown trunk #5f5446; a white birch with a yellow-green #b8b84a crown; a windswept tree leaning a little, its olive crown #6f7038 swept to one side; a scrubby wild pear with a small round grey-green crown #8a9050. Four fifths of the image wide, top to bottom, the foot at the bottom centre.",
+      "negative": "forest, several trees, ground, grass, fence, house, autumn, snow, fruit, flowers"
+    },
+    {
+      "id": "props-a",
+      "concept": "STEPPE OBSTACLE PROPS (one hex, blocking)",
+      "width": 64,
+      "height": 64,
+      "seed": 225242,
+      "styleImage": "@boulder",
+      "styleOptions": "@styleOpts",
+      "subject": "Subject: one blocking thing on a dry steppe, each image a different one of these: a big dry thornbush, a dense tangle of olive #7a7a3f and brown #7a5a3a twigs; a cairn of flat tan stones #b0a080 piled into a rough cone; an angular tan sandstone boulder #b8a27a with #8a765a shadows; an old weathered standing stone #9a9484 leaning a little; a clump of tall dry feather grass #c8b070. Four fifths of the image wide, three quarters tall.",
+      "negative": "tree with crown, flowers, fence, cart, house, ruin, runes, skull, animal, green grass"
+    },
+    {
+      "id": "seeds-a",
+      "concept": "STEPPE DECALS: seed heads and wildflowers (flat, passable)",
+      "fragments": [
+        "style",
+        "light-south-west",
+        "class-battle-decal"
+      ],
+      "width": 32,
+      "height": 32,
+      "seed": 225341,
+      "subject": "Subject: one tiny loose detail on a dry steppe seen from above, each image a different one of these: a few pale straw seed heads and dry grass blades #d8c88a lying flat; a few small yellow #e8c84a steppe flowers; a few purple thistle heads #9a6ab0 among grey-green leaves; a little tuft of silvery feather grass #d8d4c0 lying flat; a few tiny white #f0ece0 wildflowers. Spread loosely over about half of the image, flat on the ground.",
+      "negative": "bouquet, vase, pot, stem standing up, tree, bush, insect, green lawn"
+    },
+    {
+      "id": "stones-a",
+      "concept": "STEPPE DECALS: pebbles, cracks and bare earth (flat, passable)",
+      "fragments": [
+        "style",
+        "light-south-west",
+        "class-battle-decal"
+      ],
+      "width": 32,
+      "height": 32,
+      "seed": 225342,
+      "subject": "Subject: one tiny flat detail on a dry steppe seen from above, each image a different one of these: three small flat tan pebbles #b8a888 with #8a7c66 shadows; a small flat crack in dry pale brown earth #a08a60; a little flat patch of loose dusty soil #a88a5a; a few tiny pale stones scattered loosely; one small flat grey stone half sunk in the ground. Low and flat, about half of the image wide.",
+      "negative": "boulder, rock pile, tall rock, gem, coin, skull, bone, tree"
+    },
+    {
+      "id": "patch-a",
+      "concept": "STEPPE DECALS: bare trodden earth patch (flat, passable, about one to two hexes)",
+      "fragments": [
+        "style",
+        "light-south-west",
+        "class-battle-decal"
+      ],
+      "width": 80,
+      "height": 48,
+      "seed": 225343,
+      "subject": "Subject: one flat irregular patch of bare trodden dusty earth seen from straight above, worn into a dry straw-grass steppe by many feet: dry pale brown soil #a8885a with a few darker #866a44 spots, a few fine cracks and two or three tiny pebbles, soft ragged edges with small lobes and bites, no outline line, no height. It fills about four fifths of the image.",
+      "negative": "hole, pit, puddle, water, mud, road, rock, grass blades, outline"
+    },
+    {
+      "id": "downs-b",
+      "concept": "STEPPE HORIZON PIECE (low straw downs, transparent; no light layer: its 'sun at the bottom left' drew suns into downs-a, oak-a, crags-a)",
+      "endpoint": "create-image-pixen",
+      "fragments": "@panoFragmentsB",
+      "noBackground": true,
+      "options": "@pano",
+      "width": 512,
+      "height": 96,
+      "seed": 225144,
+      "subject": "Subject: far away open dry steppe on the horizon, lit from the left with the right-hand slopes in shadow: a long range of very low soft rolling downs of pale dry straw-coloured grass #cbbd84 with #ad9f70 shadows, a second paler range of sandy downs #d6cca4 peeking out behind, a few tiny dark olive shrubs #7f7e52 dotted along the crests, the foot of the range a straight line along the whole bottom edge of the image.",
+      "negative": "person, people, character, face, platform, platformer level, soil layer, dirt strip, earth cross-section, sun, sunset, cloud, mushroom, building, castle, ruin, fence, field rows, brown rock band, acacia, savanna"
+    },
+    {
+      "id": "oak-b",
+      "concept": "STEPPE HORIZON PIECE (downs with a lone oak, transparent; no light layer)",
+      "endpoint": "create-image-pixen",
+      "fragments": "@panoFragmentsB",
+      "noBackground": true,
+      "options": "@pano",
+      "width": 512,
+      "height": 128,
+      "seed": 225145,
+      "subject": "Subject: far away open dry steppe on the horizon, lit from the left with the right-hand slopes in shadow: one broad low rounded hill of pale straw-coloured grass #cbbd84 with #ad9f70 shadows near the right end with a single small round European oak #7f7e52 with a dense rounded crown on its crest, lower flat pale downs #d6cca4 running away to the left, the foot of the range a straight line along the whole bottom edge of the image.",
+      "negative": "person, people, character, face, platform, platformer level, soil layer, dirt strip, earth cross-section, sun, sunset, cloud, mushroom, building, castle, ruin, fence, field rows, acacia, savanna, flat-topped tree"
+    },
+    {
+      "id": "crags-b",
+      "concept": "STEPPE HORIZON PIECE (distant dry crags, transparent; no light layer)",
+      "endpoint": "create-image-pixen",
+      "fragments": "@panoFragmentsB",
+      "noBackground": true,
+      "options": "@pano",
+      "width": 512,
+      "height": 128,
+      "seed": 225146,
+      "subject": "Subject: far away dry steppe on the horizon, lit from the left with their right faces in shadow: a short ridge of low jagged pale tan rock crags #bfae88 with #9e8e72 shadows rising near the left end, long low rolling pale straw-grass downs #cbbd84 running away to the right, the foot a straight line along the whole bottom edge of the image.",
+      "negative": "person, people, character, face, platform, platformer level, soil layer, dirt strip, earth cross-section, sun, sunset, cloud, mushroom, building, castle, ruin, fence, stumps, posts, bushes in front"
+    },
+    {
+      "id": "downs-v2",
+      "concept": "STEPPE HORIZON PIECE (low straw downs, transparent; generate-image-v2 styled from the accepted grass horizon hills-e#0)",
+      "endpoint": "generate-image-v2",
+      "fragments": "@panoFragmentsB",
+      "noBackground": true,
+      "width": 512,
+      "height": 128,
+      "seed": 225147,
+      "styleImage": "@hills",
+      "styleOptions": "@panoStyleOpts",
+      "subject": "Subject: far away open dry steppe on the horizon, lit from the left with the right-hand slopes in shadow: a long range of very low soft rolling downs of pale dry straw-coloured grass #cbbd84 with #ad9f70 shadows, a paler range of sandy downs #d6cca4 behind, a single small round olive oak #7f7e52 on one crest and a few tiny olive shrubs, the foot of the range a straight line along the whole bottom edge of the image.",
+      "negative": "person, character, platform, soil layer, sun, cloud, building, fence, green grass"
+    },
+    {
+      "id": "cloud-b",
+      "concept": "STEPPE SKY: long thin cloud (transparent; cloud-a drew candy blobs and faces)",
+      "endpoint": "create-image-pixen",
+      "fragments": [
+        "style",
+        "class-battle-sky"
+      ],
+      "noBackground": true,
+      "options": "@pano",
+      "width": 160,
+      "height": 64,
+      "seed": 225152,
+      "subject": "Subject: one single long flat fair-weather cloud, white #fbfcfa rounded puffs with pale blue-grey #cfdbe2 shadows along its flat bottom, wider than tall, about four fifths of the image wide.",
+      "negative": "face, eyes, character, sun, candy, ball, several objects, rain"
+    },
+    {
+      "id": "oak-v2",
+      "concept": "STEPPE HORIZON PIECE (a hill with a lone oak, transparent; v2 styled from grass hills-e#0)",
+      "endpoint": "generate-image-v2",
+      "fragments": "@panoFragmentsB",
+      "noBackground": true,
+      "width": 512,
+      "height": 128,
+      "seed": 225148,
+      "styleImage": "@hills",
+      "styleOptions": "@panoStyleOpts",
+      "subject": "Subject: far away open dry steppe on the horizon, lit from the left with the right-hand slopes in shadow: one broad low rounded hill of pale straw-coloured grass #cbbd84 with #ad9f70 shadows near the left end with a single lone spreading olive oak #7f7e52 on its crest, long flat pale downs #d6cca4 running away to the right with two or three tiny olive shrubs, the foot a straight line along the whole bottom edge of the image.",
+      "negative": "person, character, platform, soil layer, sun, cloud, building, fence, green grass, acacia"
+    },
+    {
+      "id": "crags-v2",
+      "concept": "STEPPE HORIZON PIECE (distant dry crags, transparent; v2 styled from grass hills-e#0)",
+      "endpoint": "generate-image-v2",
+      "fragments": "@panoFragmentsB",
+      "noBackground": true,
+      "width": 512,
+      "height": 128,
+      "seed": 225149,
+      "styleImage": "@hills",
+      "styleOptions": "@panoStyleOpts",
+      "subject": "Subject: far away dry steppe on the horizon, lit from the left with their right faces in shadow: a low ridge of rounded weathered pale tan rock crags #bfae88 with #9e8e72 shadows rising near the right end out of long low rolling pale straw-grass downs #cbbd84 with #ad9f70 shadows that run away to the left, a few tiny olive shrubs #7f7e52, the foot a straight line along the whole bottom edge of the image.",
+      "negative": "person, character, platform, soil layer, sun, cloud, building, fence, green grass"
+    },
+    {
+      "id": "cloud-v2",
+      "concept": "STEPPE SKY: long thin cloud (transparent; v2 styled from the accepted grass cloud clouds-a#0; cloud-a, cloud-b drew faces and candy)",
+      "endpoint": "generate-image-v2",
+      "fragments": [
+        "style",
+        "class-battle-sky"
+      ],
+      "noBackground": true,
+      "width": 160,
+      "height": 64,
+      "seed": 225153,
+      "styleImage": {
+        "file": "art/masters/battle-grass/clouds-a-0.png",
+        "usage": "copy the outline, pixel size, flat colours and shadow tone of this cloud; make a longer, thinner cloud"
+      },
+      "styleOptions": "@panoStyleOpts",
+      "subject": "Subject: one single long thin flat drifting cloud stretched wide by the wind, white #fbfcfa low puffs with pale blue-grey #cfdbe2 shadows along its flat bottom, about four fifths of the image wide and less than half of it tall.",
+      "negative": "face, eyes, character, sun, candy, several objects, rain"
+    },
+    {
+      "id": "crags-v3",
+      "concept": "STEPPE HORIZON PIECE (low weathered crags, transparent; v2 styled from grass hills-e#0; crags-v2's left half is a flat stepped ledge under a hard black skyline)",
+      "endpoint": "generate-image-v2",
+      "fragments": "@panoFragmentsB",
+      "noBackground": true,
+      "width": 512,
+      "height": 128,
+      "seed": 225154,
+      "styleImage": "@hills",
+      "styleOptions": "@panoStyleOpts",
+      "subject": "Subject: far away dry steppe on the horizon filling only the lower half of the image, lit from the left with their right faces in shadow: two small groups of low rounded weathered pale tan rocks #bfae88 with #9e8e72 shadows sitting on the crests of soft low rolling pale straw-grass downs #cbbd84 with #ad9f70 shadows, a few tiny olive shrubs #7f7e52, a thin soft outline along the skyline, the foot a straight line along the whole bottom edge of the image.",
+      "negative": "person, character, platform, ledge, plateau, cliff, soil layer, sun, cloud, building, fence, green grass, thick black outline"
+    },
+    {
+      "id": "kurgan-v2",
+      "concept": "STEPPE HORIZON PIECE (old burial mounds on the downs, transparent; v2 styled from grass hills-e#0)",
+      "endpoint": "generate-image-v2",
+      "fragments": "@panoFragmentsB",
+      "noBackground": true,
+      "width": 512,
+      "height": 128,
+      "seed": 225155,
+      "styleImage": "@hills",
+      "styleOptions": "@panoStyleOpts",
+      "subject": "Subject: far away open dry steppe on the horizon filling only the lower half of the image, lit from the left with the right-hand slopes in shadow: long low rolling pale straw-grass downs #cbbd84 with #ad9f70 shadows, two smooth round grassy burial mounds rising from them, a tiny grey standing stone on one, a few tiny olive shrubs #7f7e52 and a far paler range #d6cca4 behind, the foot a straight line along the whole bottom edge of the image.",
+      "negative": "person, character, platform, ledge, soil layer, sun, cloud, building, fence, green grass, thick black outline"
+    },
+    {
+      "id": "downs-t1",
+      "concept": "STEPPE HORIZON PIECE (tapered ends, transparent; v2 styled from grass hills-e#0; full-height ends showed vertical walls where pieces overlap in the game)",
+      "endpoint": "generate-image-v2",
+      "fragments": "@panoFragmentsB",
+      "noBackground": true,
+      "width": 512,
+      "height": 128,
+      "seed": 225156,
+      "styleImage": "@hills",
+      "styleOptions": "@panoStyleOpts",
+      "subject": "Subject: far away open dry steppe on the horizon, lit from the left with the right-hand slopes in shadow: a low range of soft rolling downs of pale dry straw-coloured grass #cbbd84 with #ad9f70 shadows, a paler range of sandy downs #d6cca4 behind, a few tiny olive shrubs #7f7e52. It fills only the lower half of the image. The range rises gently out of the foot near the left edge of the image and sinks back down to the foot near the right edge, so the far left and far right ends of the image are empty above a thin strip of foot.",
+      "negative": "person, character, platform, ledge, soil layer, sun, cloud, building, frame, border, thick black outline"
+    },
+    {
+      "id": "downs-t2",
+      "concept": "STEPPE HORIZON PIECE (tapered ends, transparent; v2 styled from grass hills-e#0; full-height ends showed vertical walls where pieces overlap in the game)",
+      "endpoint": "generate-image-v2",
+      "fragments": "@panoFragmentsB",
+      "noBackground": true,
+      "width": 512,
+      "height": 128,
+      "seed": 225157,
+      "styleImage": "@hills",
+      "styleOptions": "@panoStyleOpts",
+      "subject": "Subject: far away open dry steppe on the horizon, lit from the left with the right-hand slopes in shadow: one broad low rounded down of pale straw-coloured grass #cbbd84 with #ad9f70 shadows with a few small weathered tan rocks #bfae88 on its crest and a few tiny olive shrubs #7f7e52. It fills only the lower half of the image. The range rises gently out of the foot near the left edge of the image and sinks back down to the foot near the right edge, so the far left and far right ends of the image are empty above a thin strip of foot.",
+      "negative": "person, character, platform, ledge, soil layer, sun, cloud, building, frame, border, thick black outline"
+    },
+    {
+      "id": "crags-t1",
+      "concept": "STEPPE HORIZON PIECE (tapered ends, transparent; v2 styled from grass hills-e#0; crags-v3 and kurgan-v2 end in full-height walls)",
+      "endpoint": "generate-image-v2",
+      "fragments": "@panoFragmentsB",
+      "noBackground": true,
+      "width": 512,
+      "height": 128,
+      "seed": 225158,
+      "styleImage": "@hills",
+      "styleOptions": "@panoStyleOpts",
+      "subject": "Subject: far away dry steppe on the horizon, lit from the left with their right faces in shadow: a long low range of soft rolling pale straw-grass downs #cbbd84 with #ad9f70 shadows with two small groups of low rounded weathered pale tan rocks #bfae88 with #9e8e72 shadows on its crests and a few tiny olive shrubs #7f7e52. It fills only the lower half of the image, about two thirds of the image wide. The range rises gently out of the foot near the left edge of the image and sinks back down to the foot near the right edge, so the far left and far right ends of the image are empty above a thin strip of foot.",
+      "negative": "person, character, platform, ledge, soil layer, sun, cloud, building, frame, border, thick black outline"
+    },
+    {
+      "id": "kurgan-t1",
+      "concept": "STEPPE HORIZON PIECE (tapered ends, transparent; v2 styled from grass hills-e#0; crags-v3 and kurgan-v2 end in full-height walls)",
+      "endpoint": "generate-image-v2",
+      "fragments": "@panoFragmentsB",
+      "noBackground": true,
+      "width": 512,
+      "height": 128,
+      "seed": 225159,
+      "styleImage": "@hills",
+      "styleOptions": "@panoStyleOpts",
+      "subject": "Subject: far away open dry steppe on the horizon, lit from the left with the right-hand slopes in shadow: a long low range of soft rolling pale straw-grass downs #cbbd84 with #ad9f70 shadows with two smooth round grassy burial mounds rising from it, a far paler range #d6cca4 peeking behind, a few tiny olive shrubs #7f7e52. It fills only the lower half of the image, about two thirds of the image wide. The range rises gently out of the foot near the left edge of the image and sinks back down to the foot near the right edge, so the far left and far right ends of the image are empty above a thin strip of foot.",
+      "negative": "person, character, platform, ledge, soil layer, sun, cloud, building, frame, border, thick black outline"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "public/assets/battle/steppe/oak.png",
+      "from": "trees-a#4",
+      "width": 62,
+      "height": 62,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 1,
+          "y": 10,
+          "width": 62,
+          "height": 62
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/steppe/birches.png",
+      "from": "trees-a#5",
+      "width": 51,
+      "height": 65,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 7,
+          "y": 6,
+          "width": 51,
+          "height": 65
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/steppe/windswept.png",
+      "from": "trees-a#2",
+      "width": 56,
+      "height": 62,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 6,
+          "y": 10,
+          "width": 56,
+          "height": 62
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/steppe/wild-pear.png",
+      "from": "trees-a#3",
+      "width": 43,
+      "height": 60,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 10,
+          "y": 11,
+          "width": 43,
+          "height": 60
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/steppe/thornbush.png",
+      "from": "props-a#2",
+      "width": 54,
+      "height": 52,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 5,
+          "y": 6,
+          "width": 54,
+          "height": 52
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/steppe/cairn.png",
+      "from": "props-a#5",
+      "width": 56,
+      "height": 55,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 4,
+          "y": 4,
+          "width": 56,
+          "height": 55
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/steppe/boulder.png",
+      "from": "props-a#9",
+      "width": 56,
+      "height": 52,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 4,
+          "y": 6,
+          "width": 56,
+          "height": 52
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/steppe/standing-stone.png",
+      "from": "props-a#13",
+      "width": 37,
+      "height": 56,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 13,
+          "y": 4,
+          "width": 37,
+          "height": 56
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/steppe/edge-oak.png",
+      "from": "trees-a#0",
+      "width": 56,
+      "height": 65,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 4,
+          "y": 7,
+          "width": 56,
+          "height": 65
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/steppe/edge-shrub.png",
+      "from": "trees-a#7",
+      "width": 49,
+      "height": 46,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 8,
+          "y": 21,
+          "width": 49,
+          "height": 46
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/steppe/edge-thornbush.png",
+      "from": "props-a#0",
+      "width": 55,
+      "height": 49,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 4,
+          "y": 8,
+          "width": 55,
+          "height": 49
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/steppe/edge-rock.png",
+      "from": "props-a#8",
+      "width": 56,
+      "height": 51,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 4,
+          "y": 6,
+          "width": 56,
+          "height": 51
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/steppe/edge-feather-grass.png",
+      "from": "props-a#14",
+      "width": 53,
+      "height": 57,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 6,
+          "y": 3,
+          "width": 53,
+          "height": 57
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/steppe/cloud-a.png",
+      "from": "cloud-v2#3",
+      "width": 138,
+      "height": 23,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 12,
+          "y": 21,
+          "width": 138,
+          "height": 23
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/steppe/cloud-b.png",
+      "from": "cloud-v2#1",
+      "width": 136,
+      "height": 29,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 13,
+          "y": 17,
+          "width": 136,
+          "height": 29
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/steppe/seed-heads.png",
+      "from": "seeds-a#0",
+      "width": 24,
+      "height": 24,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 5,
+          "y": 4,
+          "width": 24,
+          "height": 24
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/steppe/thistles.png",
+      "from": "seeds-a#5",
+      "width": 26,
+      "height": 26,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 3,
+          "y": 3,
+          "width": 26,
+          "height": 26
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/steppe/yellow-flowers.png",
+      "from": "seeds-a#10",
+      "width": 23,
+      "height": 23,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 5,
+          "y": 5,
+          "width": 23,
+          "height": 23
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/steppe/feather-grass.png",
+      "from": "seeds-a#20",
+      "width": 25,
+      "height": 23,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 4,
+          "y": 5,
+          "width": 25,
+          "height": 23
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/steppe/white-flowers.png",
+      "from": "seeds-a#23",
+      "width": 22,
+      "height": 21,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 5,
+          "y": 6,
+          "width": 22,
+          "height": 21
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/steppe/dry-blades.png",
+      "from": "seeds-a#24",
+      "width": 24,
+      "height": 21,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 5,
+          "y": 6,
+          "width": 24,
+          "height": 21
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/steppe/pebbles-a.png",
+      "from": "stones-a#0",
+      "width": 16,
+      "height": 14,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 8,
+          "y": 9,
+          "width": 16,
+          "height": 14
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/steppe/pebbles-b.png",
+      "from": "stones-a#47",
+      "width": 14,
+      "height": 12,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 9,
+          "y": 10,
+          "width": 14,
+          "height": 12
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/steppe/crack.png",
+      "from": "stones-a#17",
+      "width": 19,
+      "height": 19,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 6,
+          "y": 7,
+          "width": 19,
+          "height": 19
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/steppe/flat-stone.png",
+      "from": "stones-a#12",
+      "width": 18,
+      "height": 7,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 7,
+          "y": 14,
+          "width": 18,
+          "height": 7
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/steppe/soil.png",
+      "from": "stones-a#10",
+      "width": 15,
+      "height": 13,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 8,
+          "y": 10,
+          "width": 15,
+          "height": 13
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/steppe/gravel.png",
+      "from": "stones-a#35",
+      "width": 17,
+      "height": 15,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 7,
+          "y": 9,
+          "width": 17,
+          "height": 15
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/steppe/dirt-a.png",
+      "from": "patch-a#0",
+      "width": 64,
+      "height": 44,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 0,
+          "y": 1,
+          "width": 64,
+          "height": 44
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/steppe/dirt-b.png",
+      "from": "patch-a#3",
+      "width": 65,
+      "height": 41,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 15,
+          "y": 3,
+          "width": 65,
+          "height": 41
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/steppe/dirt-c.png",
+      "from": "patch-a#9",
+      "width": 72,
+      "height": 44,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 1,
+          "y": 2,
+          "width": 72,
+          "height": 44
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/steppe/dirt-d.png",
+      "from": "patch-a#13",
+      "width": 68,
+      "height": 44,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 3,
+          "y": 3,
+          "width": 68,
+          "height": 44
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/steppe/horizon-b.png",
+      "from": "oak-v2#0",
+      "width": 505,
+      "height": 61,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 3,
+          "y": 64,
+          "width": 505,
+          "height": 61
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/steppe/horizon-a.png",
+      "from": "downs-t1#0",
+      "width": 383,
+      "height": 25,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 58,
+          "y": 103,
+          "width": 383,
+          "height": 25
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/steppe/horizon-c.png",
+      "from": "crags-t1#0",
+      "width": 512,
+      "height": 54,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 0,
+          "y": 71,
+          "width": 512,
+          "height": 54
+        }
+      ]
+    }
+  ]
+}

@@ -25,8 +25,6 @@ import type {
   ImageAsset,
   UnitAsset,
 } from "../../assets/manifest.ts";
-import { PEAK_ASSETS } from "../../assets/peaks.ts";
-import { treesOf } from "../../assets/trees.ts";
 import type { Terrain } from "../../core/map/types.ts";
 import { conditionKindIds, hexIndex } from "../../core/battle/index.ts";
 import type { Hex } from "../../core/battle/index.ts";
@@ -194,44 +192,6 @@ export function unitAssetFor(creatureId: string): UnitAsset {
   return unitArt(creatureId);
 }
 
-/** The volcanic field's trees (bead bzc.177): the map's dead woods. */
-const VOLCANIC_CLUMPS: readonly ImageAsset[] = [
-  "ashen",
-  "emberleaf",
-  "cindersnag",
-].flatMap((species) => treesOf("volcanic", species));
-
-/** The volcanic field's rocks (bead bzc.177): the small basalt crags. */
-const VOLCANIC_CRAGS: readonly ImageAsset[] = PEAK_ASSETS.filter(
-  (peak) => peak.terrain === "volcanic" && peak.tier === "peak",
-);
-
-/** The chocolate field's trees (bead bzc.193): the map's candy groves. */
-const CANDY_CLUMPS: readonly ImageAsset[] = [
-  "frosted",
-  "cotton",
-  "lollipop",
-  "gumdrop",
-].flatMap((species) => treesOf("frosting", species));
-
-/** The chocolate field's rocks (bead bzc.193): small iced chocolate peaks. */
-const CANDY_CRAGS: readonly ImageAsset[] = PEAK_ASSETS.filter(
-  (peak) => peak.terrain === "frosting" && peak.tier === "peak",
-);
-
-/** The grounds whose battles stand their own map trees and small mountains. */
-const OWN_OBSTACLES: Readonly<
-  Partial<
-    Record<
-      GroundTerrain,
-      { trees: readonly ImageAsset[]; rocks: readonly ImageAsset[] }
-    >
-  >
-> = {
-  volcanic: { trees: VOLCANIC_CLUMPS, rocks: VOLCANIC_CRAGS },
-  frosting: { trees: CANDY_CLUMPS, rocks: CANDY_CRAGS },
-};
-
 /**
  * The cracked badlands, the volcanic cinders (bead bzc.177) and the
  * sprinkled chocolate (bead bzc.193), the burnt stubble of the wasteland
@@ -280,11 +240,10 @@ export interface ObstacleArt {
 /**
  * Obstacle art by battle seed and hex (deterministic, rendering only): the
  * terrain's forest seam clumps (small single clumps) and the low single
- * mountain pieces, drawn 1:1. Two thirds trees, one third rocks. A
- * terrain with a scene row (BATTLE_SCENERY) uses its own obstacles; before
- * their rows, the volcanic field stood its own dead trees and small basalt crags
- * (bead bzc.177; the pale pieces read as snow on its dark cinder), and the
- * chocolate field candy trees and small iced peaks (bead bzc.193).
+ * mountain pieces, drawn 1:1. Two thirds trees, one third rocks. Every
+ * ground has a scene row (BATTLE_SCENERY) since bead bzc.225 and uses its
+ * own obstacles; this older pick stays as the fallback for a terrain
+ * without one.
  */
 export function obstacleArt(
   terrain: GroundTerrain,
@@ -298,10 +257,8 @@ export function obstacleArt(
     const asset = scene[(roll >>> 4) % scene.length] as ImageAsset;
     return { asset, kind: "prop" };
   }
-  const own = OWN_OBSTACLES[terrain];
-  const seams: readonly ImageAsset[] = own?.trees ?? FOREST_SETS[terrain].seams;
-  const rocks: readonly ImageAsset[] =
-    own?.rocks ?? mountainPieces("low-single");
+  const seams: readonly ImageAsset[] = FOREST_SETS[terrain].seams;
+  const rocks: readonly ImageAsset[] = mountainPieces("low-single");
   if (roll % 3 !== 0 && seams.length > 0) {
     const asset = seams[(roll >>> 4) % seams.length] as ImageAsset;
     return { asset, kind: "trees" };

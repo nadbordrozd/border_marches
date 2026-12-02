@@ -1,0 +1,912 @@
+{
+  "cypress-a#0": {
+    "verdict": "REJECTED",
+    "notes": "a dense full-height wood with a sun at the bottom left",
+    "at": "2026-12-01T23:39:33.139Z"
+  },
+  "hummocks-a#0": {
+    "verdict": "REJECTED",
+    "notes": "a platformer level: black soil layer, a sun, dead posts",
+    "at": "2026-12-01T23:39:33.187Z"
+  },
+  "treeline-a#0": {
+    "verdict": "REJECTED",
+    "notes": "a full-height wall of identical trees on bare trunks; too heavy",
+    "at": "2026-12-01T23:39:33.238Z"
+  },
+  "cloud-a#0": {
+    "verdict": "REJECTED",
+    "notes": "a little sun baked into its corner",
+    "at": "2026-12-01T23:39:33.287Z"
+  },
+  "cypress-b#0": {
+    "verdict": "REJECTED",
+    "notes": "a tiled row of identical round deciduous trees, not cypresses, over a reflection strip",
+    "at": "2026-12-01T23:39:33.338Z"
+  },
+  "hummocks-b#0": {
+    "verdict": "REJECTED",
+    "notes": "see-through holes along the foot, mushroom-shaped trees",
+    "at": "2026-12-01T23:39:33.390Z"
+  },
+  "cypress-v2#0": {
+    "verdict": "REJECTED",
+    "notes": "nearly empty: a few tiny hummocks along the bottom",
+    "at": "2026-12-01T23:39:33.441Z"
+  },
+  "cloud-b#0": {
+    "verdict": "ACCEPTED",
+    "notes": "one low grey overcast cloud, clean outline, dull green-grey shadow",
+    "at": "2026-12-01T23:39:33.491Z"
+  },
+  "trees-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "obstacle: bald cypress with a flared trunk and hanging moss",
+    "at": "2026-12-01T23:45:44.073Z"
+  },
+  "trees-a#1": {
+    "verdict": "REJECTED",
+    "notes": "a second bald cypress, its moss blobs muddle the crown",
+    "at": "2026-12-01T23:45:44.122Z"
+  },
+  "trees-a#2": {
+    "verdict": "ACCEPTED",
+    "notes": "edge look: tiered cypress with moss (beside the field)",
+    "at": "2026-12-01T23:45:44.178Z"
+  },
+  "trees-a#3": {
+    "verdict": "REJECTED",
+    "notes": "willow leaning hard to the right; #4 is the upright one",
+    "at": "2026-12-01T23:45:44.229Z"
+  },
+  "trees-a#4": {
+    "verdict": "ACCEPTED",
+    "notes": "obstacle: drooping mossy willow",
+    "at": "2026-12-01T23:45:44.280Z"
+  },
+  "trees-a#5": {
+    "verdict": "ACCEPTED",
+    "notes": "obstacle: dead grey snag hung with moss",
+    "at": "2026-12-01T23:45:44.332Z"
+  },
+  "trees-a#6": {
+    "verdict": "REJECTED",
+    "notes": "a stubbier copy of the snag #5",
+    "at": "2026-12-01T23:45:44.383Z"
+  },
+  "trees-a#7": {
+    "verdict": "REJECTED",
+    "notes": "a plain lollipop crown on roots; #8 is the fuller mangrove",
+    "at": "2026-12-01T23:45:44.434Z"
+  },
+  "trees-a#8": {
+    "verdict": "ACCEPTED",
+    "notes": "obstacle: mangrove, dense crown on arched stilt roots",
+    "at": "2026-12-01T23:45:44.485Z"
+  },
+  "props-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "obstacle: reeds and cattails, a dense blocking clump",
+    "at": "2026-12-01T23:45:44.535Z"
+  },
+  "props-a#1": {
+    "verdict": "ACCEPTED",
+    "notes": "edge look: thinner cattail clump (beside the field)",
+    "at": "2026-12-01T23:45:44.588Z"
+  },
+  "props-a#2": {
+    "verdict": "REJECTED",
+    "notes": "a third reed clump",
+    "at": "2026-12-01T23:45:44.644Z"
+  },
+  "props-a#3": {
+    "verdict": "ACCEPTED",
+    "notes": "edge look: single mossy peat hummock (beside the field)",
+    "at": "2026-12-01T23:45:44.701Z"
+  },
+  "props-a#4": {
+    "verdict": "REJECTED",
+    "notes": "a hummock with root spikes, messy silhouette",
+    "at": "2026-12-01T23:45:44.758Z"
+  },
+  "props-a#5": {
+    "verdict": "ACCEPTED",
+    "notes": "obstacle: two mossy peat hummocks",
+    "at": "2026-12-01T23:45:44.814Z"
+  },
+  "props-a#6": {
+    "verdict": "REJECTED",
+    "notes": "a cypress stump much like #7, less moss",
+    "at": "2026-12-01T23:45:44.864Z"
+  },
+  "props-a#7": {
+    "verdict": "ACCEPTED",
+    "notes": "obstacle: broken mossy cypress stump with a jagged top",
+    "at": "2026-12-01T23:45:44.916Z"
+  },
+  "props-a#8": {
+    "verdict": "REJECTED",
+    "notes": "a cut stump like the grassland's",
+    "at": "2026-12-01T23:45:44.966Z"
+  },
+  "props-a#9": {
+    "verdict": "ACCEPTED",
+    "notes": "obstacle: mossy fallen log",
+    "at": "2026-12-01T23:45:45.017Z"
+  },
+  "props-a#10": {
+    "verdict": "REJECTED",
+    "notes": "a log lying on the diagonal, reads as tilted",
+    "at": "2026-12-01T23:45:45.067Z"
+  },
+  "props-a#11": {
+    "verdict": "REJECTED",
+    "notes": "a copy of the log #9",
+    "at": "2026-12-01T23:45:45.119Z"
+  },
+  "props-a#12": {
+    "verdict": "ACCEPTED",
+    "notes": "obstacle: dark rock under dripping moss",
+    "at": "2026-12-01T23:45:45.169Z"
+  },
+  "props-a#13": {
+    "verdict": "REJECTED",
+    "notes": "a second mossy rock; one is enough",
+    "at": "2026-12-01T23:45:45.219Z"
+  },
+  "props-a#14": {
+    "verdict": "REJECTED",
+    "notes": "a moss-draped boulder like #12",
+    "at": "2026-12-01T23:45:45.269Z"
+  },
+  "props-a#15": {
+    "verdict": "ACCEPTED",
+    "notes": "edge look: log against a mossy rock (beside the field)",
+    "at": "2026-12-01T23:45:45.321Z"
+  },
+  "pads-a#0": {
+    "verdict": "REJECTED",
+    "notes": "not picked: seven distinct looks suffice; a near repeat, noisy speckle, or too loud for the calm bog",
+    "at": "2026-12-01T23:49:43.995Z"
+  },
+  "pads-a#1": {
+    "verdict": "REJECTED",
+    "notes": "not picked: seven distinct looks suffice; a near repeat, noisy speckle, or too loud for the calm bog",
+    "at": "2026-12-01T23:49:44.083Z"
+  },
+  "pads-a#2": {
+    "verdict": "REJECTED",
+    "notes": "not picked: seven distinct looks suffice; a near repeat, noisy speckle, or too loud for the calm bog",
+    "at": "2026-12-01T23:49:44.173Z"
+  },
+  "pads-a#3": {
+    "verdict": "REJECTED",
+    "notes": "not picked: seven distinct looks suffice; a near repeat, noisy speckle, or too loud for the calm bog",
+    "at": "2026-12-01T23:49:44.258Z"
+  },
+  "pads-a#4": {
+    "verdict": "REJECTED",
+    "notes": "not picked: seven distinct looks suffice; a near repeat, noisy speckle, or too loud for the calm bog",
+    "at": "2026-12-01T23:49:44.343Z"
+  },
+  "pads-a#5": {
+    "verdict": "REJECTED",
+    "notes": "not picked: seven distinct looks suffice; a near repeat, noisy speckle, or too loud for the calm bog",
+    "at": "2026-12-01T23:49:44.430Z"
+  },
+  "pads-a#6": {
+    "verdict": "REJECTED",
+    "notes": "not picked: seven distinct looks suffice; a near repeat, noisy speckle, or too loud for the calm bog",
+    "at": "2026-12-01T23:49:44.512Z"
+  },
+  "pads-a#7": {
+    "verdict": "ACCEPTED",
+    "notes": "decal: a small murky puddle with a glint",
+    "at": "2026-12-01T23:49:44.606Z"
+  },
+  "pads-a#8": {
+    "verdict": "REJECTED",
+    "notes": "not picked: seven distinct looks suffice; a near repeat, noisy speckle, or too loud for the calm bog",
+    "at": "2026-12-01T23:49:44.694Z"
+  },
+  "pads-a#9": {
+    "verdict": "REJECTED",
+    "notes": "not picked: seven distinct looks suffice; a near repeat, noisy speckle, or too loud for the calm bog",
+    "at": "2026-12-01T23:49:44.786Z"
+  },
+  "pads-a#10": {
+    "verdict": "REJECTED",
+    "notes": "not picked: seven distinct looks suffice; a near repeat, noisy speckle, or too loud for the calm bog",
+    "at": "2026-12-01T23:49:44.876Z"
+  },
+  "pads-a#11": {
+    "verdict": "REJECTED",
+    "notes": "not picked: seven distinct looks suffice; a near repeat, noisy speckle, or too loud for the calm bog",
+    "at": "2026-12-01T23:49:44.964Z"
+  },
+  "pads-a#12": {
+    "verdict": "REJECTED",
+    "notes": "not picked: seven distinct looks suffice; a near repeat, noisy speckle, or too loud for the calm bog",
+    "at": "2026-12-01T23:49:45.047Z"
+  },
+  "pads-a#13": {
+    "verdict": "REJECTED",
+    "notes": "not picked: seven distinct looks suffice; a near repeat, noisy speckle, or too loud for the calm bog",
+    "at": "2026-12-01T23:49:45.130Z"
+  },
+  "pads-a#14": {
+    "verdict": "ACCEPTED",
+    "notes": "decal: a puddle with a little pool beside it",
+    "at": "2026-12-01T23:49:45.229Z"
+  },
+  "pads-a#15": {
+    "verdict": "REJECTED",
+    "notes": "not picked: seven distinct looks suffice; a near repeat, noisy speckle, or too loud for the calm bog",
+    "at": "2026-12-01T23:49:45.317Z"
+  },
+  "pads-a#16": {
+    "verdict": "REJECTED",
+    "notes": "not picked: seven distinct looks suffice; a near repeat, noisy speckle, or too loud for the calm bog",
+    "at": "2026-12-01T23:49:45.406Z"
+  },
+  "pads-a#17": {
+    "verdict": "ACCEPTED",
+    "notes": "decal: lily pads with a white flower",
+    "at": "2026-12-01T23:49:45.497Z"
+  },
+  "pads-a#18": {
+    "verdict": "REJECTED",
+    "notes": "not picked: seven distinct looks suffice; a near repeat, noisy speckle, or too loud for the calm bog",
+    "at": "2026-12-01T23:49:45.617Z"
+  },
+  "pads-a#19": {
+    "verdict": "REJECTED",
+    "notes": "not picked: seven distinct looks suffice; a near repeat, noisy speckle, or too loud for the calm bog",
+    "at": "2026-12-01T23:49:45.720Z"
+  },
+  "pads-a#20": {
+    "verdict": "REJECTED",
+    "notes": "not picked: seven distinct looks suffice; a near repeat, noisy speckle, or too loud for the calm bog",
+    "at": "2026-12-01T23:49:45.819Z"
+  },
+  "pads-a#21": {
+    "verdict": "REJECTED",
+    "notes": "not picked: seven distinct looks suffice; a near repeat, noisy speckle, or too loud for the calm bog",
+    "at": "2026-12-01T23:49:45.919Z"
+  },
+  "pads-a#22": {
+    "verdict": "REJECTED",
+    "notes": "not picked: seven distinct looks suffice; a near repeat, noisy speckle, or too loud for the calm bog",
+    "at": "2026-12-01T23:49:46.013Z"
+  },
+  "pads-a#23": {
+    "verdict": "REJECTED",
+    "notes": "not picked: seven distinct looks suffice; a near repeat, noisy speckle, or too loud for the calm bog",
+    "at": "2026-12-01T23:49:46.118Z"
+  },
+  "pads-a#24": {
+    "verdict": "REJECTED",
+    "notes": "not picked: seven distinct looks suffice; a near repeat, noisy speckle, or too loud for the calm bog",
+    "at": "2026-12-01T23:49:46.219Z"
+  },
+  "pads-a#25": {
+    "verdict": "ACCEPTED",
+    "notes": "decal: lily pads on a dark puddle",
+    "at": "2026-12-01T23:49:46.313Z"
+  },
+  "pads-a#26": {
+    "verdict": "REJECTED",
+    "notes": "not picked: seven distinct looks suffice; a near repeat, noisy speckle, or too loud for the calm bog",
+    "at": "2026-12-01T23:49:46.403Z"
+  },
+  "pads-a#27": {
+    "verdict": "REJECTED",
+    "notes": "not picked: seven distinct looks suffice; a near repeat, noisy speckle, or too loud for the calm bog",
+    "at": "2026-12-01T23:49:46.487Z"
+  },
+  "pads-a#28": {
+    "verdict": "REJECTED",
+    "notes": "not picked: seven distinct looks suffice; a near repeat, noisy speckle, or too loud for the calm bog",
+    "at": "2026-12-01T23:49:46.569Z"
+  },
+  "pads-a#29": {
+    "verdict": "REJECTED",
+    "notes": "not picked: seven distinct looks suffice; a near repeat, noisy speckle, or too loud for the calm bog",
+    "at": "2026-12-01T23:49:46.658Z"
+  },
+  "pads-a#30": {
+    "verdict": "REJECTED",
+    "notes": "not picked: seven distinct looks suffice; a near repeat, noisy speckle, or too loud for the calm bog",
+    "at": "2026-12-01T23:49:46.748Z"
+  },
+  "pads-a#31": {
+    "verdict": "REJECTED",
+    "notes": "not picked: seven distinct looks suffice; a near repeat, noisy speckle, or too loud for the calm bog",
+    "at": "2026-12-01T23:49:46.837Z"
+  },
+  "pads-a#32": {
+    "verdict": "REJECTED",
+    "notes": "not picked: seven distinct looks suffice; a near repeat, noisy speckle, or too loud for the calm bog",
+    "at": "2026-12-01T23:49:46.925Z"
+  },
+  "pads-a#33": {
+    "verdict": "REJECTED",
+    "notes": "not picked: seven distinct looks suffice; a near repeat, noisy speckle, or too loud for the calm bog",
+    "at": "2026-12-01T23:49:47.007Z"
+  },
+  "pads-a#34": {
+    "verdict": "REJECTED",
+    "notes": "not picked: seven distinct looks suffice; a near repeat, noisy speckle, or too loud for the calm bog",
+    "at": "2026-12-01T23:49:47.096Z"
+  },
+  "pads-a#35": {
+    "verdict": "REJECTED",
+    "notes": "not picked: seven distinct looks suffice; a near repeat, noisy speckle, or too loud for the calm bog",
+    "at": "2026-12-01T23:49:47.180Z"
+  },
+  "pads-a#36": {
+    "verdict": "REJECTED",
+    "notes": "not picked: seven distinct looks suffice; a near repeat, noisy speckle, or too loud for the calm bog",
+    "at": "2026-12-01T23:49:47.266Z"
+  },
+  "pads-a#37": {
+    "verdict": "ACCEPTED",
+    "notes": "decal: a smear of duckweed",
+    "at": "2026-12-01T23:49:47.360Z"
+  },
+  "pads-a#38": {
+    "verdict": "REJECTED",
+    "notes": "not picked: seven distinct looks suffice; a near repeat, noisy speckle, or too loud for the calm bog",
+    "at": "2026-12-01T23:49:47.450Z"
+  },
+  "pads-a#39": {
+    "verdict": "REJECTED",
+    "notes": "not picked: seven distinct looks suffice; a near repeat, noisy speckle, or too loud for the calm bog",
+    "at": "2026-12-01T23:49:47.562Z"
+  },
+  "pads-a#40": {
+    "verdict": "REJECTED",
+    "notes": "not picked: seven distinct looks suffice; a near repeat, noisy speckle, or too loud for the calm bog",
+    "at": "2026-12-01T23:49:47.650Z"
+  },
+  "pads-a#41": {
+    "verdict": "REJECTED",
+    "notes": "not picked: seven distinct looks suffice; a near repeat, noisy speckle, or too loud for the calm bog",
+    "at": "2026-12-01T23:49:47.771Z"
+  },
+  "pads-a#42": {
+    "verdict": "REJECTED",
+    "notes": "not picked: seven distinct looks suffice; a near repeat, noisy speckle, or too loud for the calm bog",
+    "at": "2026-12-01T23:49:47.882Z"
+  },
+  "pads-a#43": {
+    "verdict": "ACCEPTED",
+    "notes": "decal: bog cotton tufts",
+    "at": "2026-12-01T23:49:47.986Z"
+  },
+  "pads-a#44": {
+    "verdict": "REJECTED",
+    "notes": "not picked: seven distinct looks suffice; a near repeat, noisy speckle, or too loud for the calm bog",
+    "at": "2026-12-01T23:49:48.080Z"
+  },
+  "pads-a#45": {
+    "verdict": "REJECTED",
+    "notes": "not picked: seven distinct looks suffice; a near repeat, noisy speckle, or too loud for the calm bog",
+    "at": "2026-12-01T23:49:48.174Z"
+  },
+  "pads-a#46": {
+    "verdict": "REJECTED",
+    "notes": "not picked: seven distinct looks suffice; a near repeat, noisy speckle, or too loud for the calm bog",
+    "at": "2026-12-01T23:49:48.270Z"
+  },
+  "pads-a#47": {
+    "verdict": "REJECTED",
+    "notes": "not picked: seven distinct looks suffice; a near repeat, noisy speckle, or too loud for the calm bog",
+    "at": "2026-12-01T23:49:48.364Z"
+  },
+  "pads-a#48": {
+    "verdict": "REJECTED",
+    "notes": "not picked: seven distinct looks suffice; a near repeat, noisy speckle, or too loud for the calm bog",
+    "at": "2026-12-01T23:49:48.459Z"
+  },
+  "pads-a#49": {
+    "verdict": "REJECTED",
+    "notes": "not picked: seven distinct looks suffice; a near repeat, noisy speckle, or too loud for the calm bog",
+    "at": "2026-12-01T23:49:48.551Z"
+  },
+  "pads-a#50": {
+    "verdict": "REJECTED",
+    "notes": "not picked: seven distinct looks suffice; a near repeat, noisy speckle, or too loud for the calm bog",
+    "at": "2026-12-01T23:49:48.640Z"
+  },
+  "pads-a#51": {
+    "verdict": "REJECTED",
+    "notes": "not picked: seven distinct looks suffice; a near repeat, noisy speckle, or too loud for the calm bog",
+    "at": "2026-12-01T23:49:48.726Z"
+  },
+  "pads-a#52": {
+    "verdict": "REJECTED",
+    "notes": "not picked: seven distinct looks suffice; a near repeat, noisy speckle, or too loud for the calm bog",
+    "at": "2026-12-01T23:49:48.819Z"
+  },
+  "pads-a#53": {
+    "verdict": "REJECTED",
+    "notes": "not picked: seven distinct looks suffice; a near repeat, noisy speckle, or too loud for the calm bog",
+    "at": "2026-12-01T23:49:48.914Z"
+  },
+  "pads-a#54": {
+    "verdict": "REJECTED",
+    "notes": "not picked: seven distinct looks suffice; a near repeat, noisy speckle, or too loud for the calm bog",
+    "at": "2026-12-01T23:49:49.008Z"
+  },
+  "pads-a#55": {
+    "verdict": "REJECTED",
+    "notes": "not picked: seven distinct looks suffice; a near repeat, noisy speckle, or too loud for the calm bog",
+    "at": "2026-12-01T23:49:49.094Z"
+  },
+  "pads-a#56": {
+    "verdict": "REJECTED",
+    "notes": "not picked: seven distinct looks suffice; a near repeat, noisy speckle, or too loud for the calm bog",
+    "at": "2026-12-01T23:49:49.183Z"
+  },
+  "pads-a#57": {
+    "verdict": "ACCEPTED",
+    "notes": "decal: flattened reed blades",
+    "at": "2026-12-01T23:49:49.277Z"
+  },
+  "pads-a#58": {
+    "verdict": "REJECTED",
+    "notes": "not picked: seven distinct looks suffice; a near repeat, noisy speckle, or too loud for the calm bog",
+    "at": "2026-12-01T23:49:49.366Z"
+  },
+  "pads-a#59": {
+    "verdict": "REJECTED",
+    "notes": "not picked: seven distinct looks suffice; a near repeat, noisy speckle, or too loud for the calm bog",
+    "at": "2026-12-01T23:49:49.457Z"
+  },
+  "pads-a#60": {
+    "verdict": "REJECTED",
+    "notes": "not picked: seven distinct looks suffice; a near repeat, noisy speckle, or too loud for the calm bog",
+    "at": "2026-12-01T23:49:49.540Z"
+  },
+  "pads-a#61": {
+    "verdict": "REJECTED",
+    "notes": "not picked: seven distinct looks suffice; a near repeat, noisy speckle, or too loud for the calm bog",
+    "at": "2026-12-01T23:49:49.630Z"
+  },
+  "pads-a#62": {
+    "verdict": "REJECTED",
+    "notes": "not picked: seven distinct looks suffice; a near repeat, noisy speckle, or too loud for the calm bog",
+    "at": "2026-12-01T23:49:49.717Z"
+  },
+  "pads-a#63": {
+    "verdict": "REJECTED",
+    "notes": "not picked: seven distinct looks suffice; a near repeat, noisy speckle, or too loud for the calm bog",
+    "at": "2026-12-01T23:49:49.797Z"
+  },
+  "cypress-v3#0": {
+    "verdict": "ACCEPTED",
+    "notes": "a loose line of mossy bald cypresses over hummocks, calm v2 look",
+    "at": "2026-12-01T23:49:55.419Z"
+  },
+  "hummocks-v2#0": {
+    "verdict": "REJECTED",
+    "notes": "full-height ends: a vertical wall where pieces overlap in the game; replaced by hummocks-t1",
+    "at": "2026-12-02T00:09:57.288Z"
+  },
+  "treeline-v2#0": {
+    "verdict": "REJECTED",
+    "notes": "pale mossy woods 108 px tall: a wall over the whole band",
+    "at": "2026-12-01T23:49:55.560Z"
+  },
+  "water-v2#0": {
+    "verdict": "ACCEPTED",
+    "notes": "low sparse cypresses and hummocks; the quietest far layer",
+    "at": "2026-12-01T23:49:55.625Z"
+  },
+  "peat-a#0": {
+    "verdict": "REJECTED",
+    "notes": "not picked: five distinct looks suffice; a near repeat, a heavy lump that reads as a stone, or too faint",
+    "at": "2026-12-01T23:53:57.886Z"
+  },
+  "peat-a#1": {
+    "verdict": "ACCEPTED",
+    "notes": "decal: scattered peat clods",
+    "at": "2026-12-01T23:53:57.982Z"
+  },
+  "peat-a#2": {
+    "verdict": "REJECTED",
+    "notes": "not picked: five distinct looks suffice; a near repeat, a heavy lump that reads as a stone, or too faint",
+    "at": "2026-12-01T23:53:58.089Z"
+  },
+  "peat-a#3": {
+    "verdict": "REJECTED",
+    "notes": "not picked: five distinct looks suffice; a near repeat, a heavy lump that reads as a stone, or too faint",
+    "at": "2026-12-01T23:53:58.195Z"
+  },
+  "peat-a#4": {
+    "verdict": "REJECTED",
+    "notes": "not picked: five distinct looks suffice; a near repeat, a heavy lump that reads as a stone, or too faint",
+    "at": "2026-12-01T23:53:58.302Z"
+  },
+  "peat-a#5": {
+    "verdict": "REJECTED",
+    "notes": "not picked: five distinct looks suffice; a near repeat, a heavy lump that reads as a stone, or too faint",
+    "at": "2026-12-01T23:53:58.400Z"
+  },
+  "peat-a#6": {
+    "verdict": "REJECTED",
+    "notes": "not picked: five distinct looks suffice; a near repeat, a heavy lump that reads as a stone, or too faint",
+    "at": "2026-12-01T23:53:58.497Z"
+  },
+  "peat-a#7": {
+    "verdict": "REJECTED",
+    "notes": "not picked: five distinct looks suffice; a near repeat, a heavy lump that reads as a stone, or too faint",
+    "at": "2026-12-01T23:53:58.599Z"
+  },
+  "peat-a#8": {
+    "verdict": "REJECTED",
+    "notes": "not picked: five distinct looks suffice; a near repeat, a heavy lump that reads as a stone, or too faint",
+    "at": "2026-12-01T23:53:58.697Z"
+  },
+  "peat-a#9": {
+    "verdict": "REJECTED",
+    "notes": "not picked: five distinct looks suffice; a near repeat, a heavy lump that reads as a stone, or too faint",
+    "at": "2026-12-01T23:53:58.791Z"
+  },
+  "peat-a#10": {
+    "verdict": "REJECTED",
+    "notes": "not picked: five distinct looks suffice; a near repeat, a heavy lump that reads as a stone, or too faint",
+    "at": "2026-12-01T23:53:58.892Z"
+  },
+  "peat-a#11": {
+    "verdict": "REJECTED",
+    "notes": "not picked: five distinct looks suffice; a near repeat, a heavy lump that reads as a stone, or too faint",
+    "at": "2026-12-01T23:53:58.988Z"
+  },
+  "peat-a#12": {
+    "verdict": "REJECTED",
+    "notes": "not picked: five distinct looks suffice; a near repeat, a heavy lump that reads as a stone, or too faint",
+    "at": "2026-12-01T23:53:59.081Z"
+  },
+  "peat-a#13": {
+    "verdict": "REJECTED",
+    "notes": "not picked: five distinct looks suffice; a near repeat, a heavy lump that reads as a stone, or too faint",
+    "at": "2026-12-01T23:53:59.183Z"
+  },
+  "peat-a#14": {
+    "verdict": "REJECTED",
+    "notes": "not picked: five distinct looks suffice; a near repeat, a heavy lump that reads as a stone, or too faint",
+    "at": "2026-12-01T23:53:59.277Z"
+  },
+  "peat-a#15": {
+    "verdict": "REJECTED",
+    "notes": "not picked: five distinct looks suffice; a near repeat, a heavy lump that reads as a stone, or too faint",
+    "at": "2026-12-01T23:53:59.375Z"
+  },
+  "peat-a#16": {
+    "verdict": "REJECTED",
+    "notes": "not picked: five distinct looks suffice; a near repeat, a heavy lump that reads as a stone, or too faint",
+    "at": "2026-12-01T23:53:59.471Z"
+  },
+  "peat-a#17": {
+    "verdict": "REJECTED",
+    "notes": "not picked: five distinct looks suffice; a near repeat, a heavy lump that reads as a stone, or too faint",
+    "at": "2026-12-01T23:53:59.571Z"
+  },
+  "peat-a#18": {
+    "verdict": "REJECTED",
+    "notes": "not picked: five distinct looks suffice; a near repeat, a heavy lump that reads as a stone, or too faint",
+    "at": "2026-12-01T23:53:59.666Z"
+  },
+  "peat-a#19": {
+    "verdict": "REJECTED",
+    "notes": "not picked: five distinct looks suffice; a near repeat, a heavy lump that reads as a stone, or too faint",
+    "at": "2026-12-01T23:53:59.766Z"
+  },
+  "peat-a#20": {
+    "verdict": "REJECTED",
+    "notes": "not picked: five distinct looks suffice; a near repeat, a heavy lump that reads as a stone, or too faint",
+    "at": "2026-12-01T23:53:59.866Z"
+  },
+  "peat-a#21": {
+    "verdict": "ACCEPTED",
+    "notes": "decal: mossy dark pebbles",
+    "at": "2026-12-01T23:53:59.962Z"
+  },
+  "peat-a#22": {
+    "verdict": "REJECTED",
+    "notes": "not picked: five distinct looks suffice; a near repeat, a heavy lump that reads as a stone, or too faint",
+    "at": "2026-12-01T23:54:00.057Z"
+  },
+  "peat-a#23": {
+    "verdict": "REJECTED",
+    "notes": "not picked: five distinct looks suffice; a near repeat, a heavy lump that reads as a stone, or too faint",
+    "at": "2026-12-01T23:54:00.153Z"
+  },
+  "peat-a#24": {
+    "verdict": "REJECTED",
+    "notes": "not picked: five distinct looks suffice; a near repeat, a heavy lump that reads as a stone, or too faint",
+    "at": "2026-12-01T23:54:00.253Z"
+  },
+  "peat-a#25": {
+    "verdict": "REJECTED",
+    "notes": "not picked: five distinct looks suffice; a near repeat, a heavy lump that reads as a stone, or too faint",
+    "at": "2026-12-01T23:54:00.354Z"
+  },
+  "peat-a#26": {
+    "verdict": "REJECTED",
+    "notes": "not picked: five distinct looks suffice; a near repeat, a heavy lump that reads as a stone, or too faint",
+    "at": "2026-12-01T23:54:00.450Z"
+  },
+  "peat-a#27": {
+    "verdict": "REJECTED",
+    "notes": "not picked: five distinct looks suffice; a near repeat, a heavy lump that reads as a stone, or too faint",
+    "at": "2026-12-01T23:54:00.546Z"
+  },
+  "peat-a#28": {
+    "verdict": "REJECTED",
+    "notes": "not picked: five distinct looks suffice; a near repeat, a heavy lump that reads as a stone, or too faint",
+    "at": "2026-12-01T23:54:00.644Z"
+  },
+  "peat-a#29": {
+    "verdict": "REJECTED",
+    "notes": "not picked: five distinct looks suffice; a near repeat, a heavy lump that reads as a stone, or too faint",
+    "at": "2026-12-01T23:54:00.742Z"
+  },
+  "peat-a#30": {
+    "verdict": "REJECTED",
+    "notes": "not picked: five distinct looks suffice; a near repeat, a heavy lump that reads as a stone, or too faint",
+    "at": "2026-12-01T23:54:00.844Z"
+  },
+  "peat-a#31": {
+    "verdict": "REJECTED",
+    "notes": "not picked: five distinct looks suffice; a near repeat, a heavy lump that reads as a stone, or too faint",
+    "at": "2026-12-01T23:54:00.941Z"
+  },
+  "peat-a#32": {
+    "verdict": "REJECTED",
+    "notes": "not picked: five distinct looks suffice; a near repeat, a heavy lump that reads as a stone, or too faint",
+    "at": "2026-12-01T23:54:01.038Z"
+  },
+  "peat-a#33": {
+    "verdict": "REJECTED",
+    "notes": "not picked: five distinct looks suffice; a near repeat, a heavy lump that reads as a stone, or too faint",
+    "at": "2026-12-01T23:54:01.136Z"
+  },
+  "peat-a#34": {
+    "verdict": "REJECTED",
+    "notes": "not picked: five distinct looks suffice; a near repeat, a heavy lump that reads as a stone, or too faint",
+    "at": "2026-12-01T23:54:01.241Z"
+  },
+  "peat-a#35": {
+    "verdict": "REJECTED",
+    "notes": "not picked: five distinct looks suffice; a near repeat, a heavy lump that reads as a stone, or too faint",
+    "at": "2026-12-01T23:54:01.340Z"
+  },
+  "peat-a#36": {
+    "verdict": "ACCEPTED",
+    "notes": "decal: a flat twisted root",
+    "at": "2026-12-01T23:54:01.440Z"
+  },
+  "peat-a#37": {
+    "verdict": "REJECTED",
+    "notes": "not picked: five distinct looks suffice; a near repeat, a heavy lump that reads as a stone, or too faint",
+    "at": "2026-12-01T23:54:01.537Z"
+  },
+  "peat-a#38": {
+    "verdict": "REJECTED",
+    "notes": "not picked: five distinct looks suffice; a near repeat, a heavy lump that reads as a stone, or too faint",
+    "at": "2026-12-01T23:54:01.639Z"
+  },
+  "peat-a#39": {
+    "verdict": "REJECTED",
+    "notes": "not picked: five distinct looks suffice; a near repeat, a heavy lump that reads as a stone, or too faint",
+    "at": "2026-12-01T23:54:01.739Z"
+  },
+  "peat-a#40": {
+    "verdict": "REJECTED",
+    "notes": "not picked: five distinct looks suffice; a near repeat, a heavy lump that reads as a stone, or too faint",
+    "at": "2026-12-01T23:54:01.839Z"
+  },
+  "peat-a#41": {
+    "verdict": "REJECTED",
+    "notes": "not picked: five distinct looks suffice; a near repeat, a heavy lump that reads as a stone, or too faint",
+    "at": "2026-12-01T23:54:01.940Z"
+  },
+  "peat-a#42": {
+    "verdict": "REJECTED",
+    "notes": "not picked: five distinct looks suffice; a near repeat, a heavy lump that reads as a stone, or too faint",
+    "at": "2026-12-01T23:54:02.035Z"
+  },
+  "peat-a#43": {
+    "verdict": "ACCEPTED",
+    "notes": "decal: a crack in drying mud",
+    "at": "2026-12-01T23:54:02.134Z"
+  },
+  "peat-a#44": {
+    "verdict": "REJECTED",
+    "notes": "not picked: five distinct looks suffice; a near repeat, a heavy lump that reads as a stone, or too faint",
+    "at": "2026-12-01T23:54:02.231Z"
+  },
+  "peat-a#45": {
+    "verdict": "REJECTED",
+    "notes": "not picked: five distinct looks suffice; a near repeat, a heavy lump that reads as a stone, or too faint",
+    "at": "2026-12-01T23:54:02.325Z"
+  },
+  "peat-a#46": {
+    "verdict": "REJECTED",
+    "notes": "not picked: five distinct looks suffice; a near repeat, a heavy lump that reads as a stone, or too faint",
+    "at": "2026-12-01T23:54:02.420Z"
+  },
+  "peat-a#47": {
+    "verdict": "REJECTED",
+    "notes": "not picked: five distinct looks suffice; a near repeat, a heavy lump that reads as a stone, or too faint",
+    "at": "2026-12-01T23:54:02.511Z"
+  },
+  "peat-a#48": {
+    "verdict": "REJECTED",
+    "notes": "not picked: five distinct looks suffice; a near repeat, a heavy lump that reads as a stone, or too faint",
+    "at": "2026-12-01T23:54:02.610Z"
+  },
+  "peat-a#49": {
+    "verdict": "ACCEPTED",
+    "notes": "decal: a flat clump of moss",
+    "at": "2026-12-01T23:54:02.711Z"
+  },
+  "peat-a#50": {
+    "verdict": "REJECTED",
+    "notes": "not picked: five distinct looks suffice; a near repeat, a heavy lump that reads as a stone, or too faint",
+    "at": "2026-12-01T23:54:02.815Z"
+  },
+  "peat-a#51": {
+    "verdict": "REJECTED",
+    "notes": "not picked: five distinct looks suffice; a near repeat, a heavy lump that reads as a stone, or too faint",
+    "at": "2026-12-01T23:54:02.920Z"
+  },
+  "peat-a#52": {
+    "verdict": "REJECTED",
+    "notes": "not picked: five distinct looks suffice; a near repeat, a heavy lump that reads as a stone, or too faint",
+    "at": "2026-12-01T23:54:03.015Z"
+  },
+  "peat-a#53": {
+    "verdict": "REJECTED",
+    "notes": "not picked: five distinct looks suffice; a near repeat, a heavy lump that reads as a stone, or too faint",
+    "at": "2026-12-01T23:54:03.110Z"
+  },
+  "peat-a#54": {
+    "verdict": "REJECTED",
+    "notes": "not picked: five distinct looks suffice; a near repeat, a heavy lump that reads as a stone, or too faint",
+    "at": "2026-12-01T23:54:03.202Z"
+  },
+  "peat-a#55": {
+    "verdict": "REJECTED",
+    "notes": "not picked: five distinct looks suffice; a near repeat, a heavy lump that reads as a stone, or too faint",
+    "at": "2026-12-01T23:54:03.297Z"
+  },
+  "peat-a#56": {
+    "verdict": "REJECTED",
+    "notes": "not picked: five distinct looks suffice; a near repeat, a heavy lump that reads as a stone, or too faint",
+    "at": "2026-12-01T23:54:03.395Z"
+  },
+  "peat-a#57": {
+    "verdict": "REJECTED",
+    "notes": "not picked: five distinct looks suffice; a near repeat, a heavy lump that reads as a stone, or too faint",
+    "at": "2026-12-01T23:54:03.488Z"
+  },
+  "peat-a#58": {
+    "verdict": "REJECTED",
+    "notes": "not picked: five distinct looks suffice; a near repeat, a heavy lump that reads as a stone, or too faint",
+    "at": "2026-12-01T23:54:03.580Z"
+  },
+  "peat-a#59": {
+    "verdict": "REJECTED",
+    "notes": "not picked: five distinct looks suffice; a near repeat, a heavy lump that reads as a stone, or too faint",
+    "at": "2026-12-01T23:54:03.675Z"
+  },
+  "peat-a#60": {
+    "verdict": "REJECTED",
+    "notes": "not picked: five distinct looks suffice; a near repeat, a heavy lump that reads as a stone, or too faint",
+    "at": "2026-12-01T23:54:03.766Z"
+  },
+  "peat-a#61": {
+    "verdict": "REJECTED",
+    "notes": "not picked: five distinct looks suffice; a near repeat, a heavy lump that reads as a stone, or too faint",
+    "at": "2026-12-01T23:54:03.864Z"
+  },
+  "peat-a#62": {
+    "verdict": "REJECTED",
+    "notes": "not picked: five distinct looks suffice; a near repeat, a heavy lump that reads as a stone, or too faint",
+    "at": "2026-12-01T23:54:03.960Z"
+  },
+  "peat-a#63": {
+    "verdict": "REJECTED",
+    "notes": "not picked: five distinct looks suffice; a near repeat, a heavy lump that reads as a stone, or too faint",
+    "at": "2026-12-01T23:54:04.054Z"
+  },
+  "patch-a#0": {
+    "verdict": "REJECTED",
+    "notes": "not picked: four patches suffice; a near repeat of a kept shape or a noisy splat",
+    "at": "2026-12-01T23:54:04.235Z"
+  },
+  "patch-a#1": {
+    "verdict": "REJECTED",
+    "notes": "not picked: four patches suffice; a near repeat of a kept shape or a noisy splat",
+    "at": "2026-12-01T23:54:04.341Z"
+  },
+  "patch-a#2": {
+    "verdict": "ACCEPTED",
+    "notes": "patch: churned peat mud, long and low",
+    "at": "2026-12-01T23:54:04.431Z"
+  },
+  "patch-a#3": {
+    "verdict": "REJECTED",
+    "notes": "not picked: four patches suffice; a near repeat of a kept shape or a noisy splat",
+    "at": "2026-12-01T23:54:04.538Z"
+  },
+  "patch-a#4": {
+    "verdict": "REJECTED",
+    "notes": "not picked: four patches suffice; a near repeat of a kept shape or a noisy splat",
+    "at": "2026-12-01T23:54:04.636Z"
+  },
+  "patch-a#5": {
+    "verdict": "ACCEPTED",
+    "notes": "patch: round wet mud with small pools",
+    "at": "2026-12-01T23:54:04.731Z"
+  },
+  "patch-a#6": {
+    "verdict": "REJECTED",
+    "notes": "not picked: four patches suffice; a near repeat of a kept shape or a noisy splat",
+    "at": "2026-12-01T23:54:04.826Z"
+  },
+  "patch-a#7": {
+    "verdict": "REJECTED",
+    "notes": "not picked: four patches suffice; a near repeat of a kept shape or a noisy splat",
+    "at": "2026-12-01T23:54:04.922Z"
+  },
+  "patch-a#8": {
+    "verdict": "REJECTED",
+    "notes": "not picked: four patches suffice; a near repeat of a kept shape or a noisy splat",
+    "at": "2026-12-01T23:54:05.022Z"
+  },
+  "patch-a#9": {
+    "verdict": "ACCEPTED",
+    "notes": "patch: lobed peat mud with two glints",
+    "at": "2026-12-01T23:54:05.120Z"
+  },
+  "patch-a#10": {
+    "verdict": "REJECTED",
+    "notes": "not picked: four patches suffice; a near repeat of a kept shape or a noisy splat",
+    "at": "2026-12-01T23:54:05.218Z"
+  },
+  "patch-a#11": {
+    "verdict": "REJECTED",
+    "notes": "not picked: four patches suffice; a near repeat of a kept shape or a noisy splat",
+    "at": "2026-12-01T23:54:05.321Z"
+  },
+  "patch-a#12": {
+    "verdict": "ACCEPTED",
+    "notes": "patch: splashed trodden mud",
+    "at": "2026-12-01T23:54:05.420Z"
+  },
+  "patch-a#13": {
+    "verdict": "REJECTED",
+    "notes": "not picked: four patches suffice; a near repeat of a kept shape or a noisy splat",
+    "at": "2026-12-01T23:54:05.517Z"
+  },
+  "patch-a#14": {
+    "verdict": "REJECTED",
+    "notes": "not picked: four patches suffice; a near repeat of a kept shape or a noisy splat",
+    "at": "2026-12-01T23:54:05.612Z"
+  },
+  "patch-a#15": {
+    "verdict": "REJECTED",
+    "notes": "not picked: four patches suffice; a near repeat of a kept shape or a noisy splat",
+    "at": "2026-12-01T23:54:05.711Z"
+  },
+  "hummocks-t1#0": {
+    "verdict": "ACCEPTED",
+    "notes": "mossy hummocks with willows and a bald cypress, tapering at both ends (replaces hummocks-v2)",
+    "at": "2026-12-02T00:09:56.772Z"
+  }
+}

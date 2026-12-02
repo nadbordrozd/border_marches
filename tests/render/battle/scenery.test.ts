@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 // @ts-expect-error the studio's PNG helper has no types
 import { alphaBounds, decodePng } from "../../../tools/art/lib/png.mjs";
 import {
@@ -8,6 +8,7 @@ import {
   BATTLE_SCENERY_ASSETS,
   battleScenery,
 } from "../../../src/assets/battle-scenery.ts";
+import type * as SceneryModule from "../../../src/assets/battle-scenery.ts";
 import { HERO_OPAQUE_X } from "../../../src/assets/hero-bounds.ts";
 import {
   ALL_ASSETS,
@@ -64,6 +65,20 @@ import {
   battleHeroLooks,
   sideColoursOf,
 } from "../../../src/ui/battle/hero-looks.ts";
+
+/**
+ * Every ground has a scene row since bead bzc.225, so the older look is
+ * reached only through a stubbed lookup: terrains in `hidden` have no row.
+ */
+const stub = vi.hoisted(() => ({ hidden: new Set<string>() }));
+vi.mock("../../../src/assets/battle-scenery.ts", async (importOriginal) => {
+  const real = await importOriginal<typeof SceneryModule>();
+  return {
+    ...real,
+    battleScenery: (terrain: Parameters<typeof real.battleScenery>[0]) =>
+      stub.hidden.has(terrain) ? undefined : real.battleScenery(terrain),
+  };
+});
 
 const SEEDS = [1, 7, 12, 99, 2024, 31337];
 const PUBLIC = join(import.meta.dirname, "..", "..", "..", "public");
@@ -166,17 +181,39 @@ describe("battle scenery table (bead bzc.224)", () => {
     }
   });
 
-  it("grass has a row; a terrain without one keeps the older look", () => {
-    expect(battleScenery("grass")).toBeDefined();
-    const missing = GROUND_TERRAINS.filter(
-      (t) => battleScenery(t) === undefined,
-    );
-    expect(missing.length).toBeGreaterThan(0);
-    for (const terrain of missing) {
-      for (const seed of SEEDS)
-        for (const h of generateObstacles(seed))
-          expect(obstacleArt(terrain, seed, h).kind).not.toBe("prop");
+  it("every ground terrain has a row (bead bzc.225 completed the ten)", () => {
+    for (const terrain of GROUND_TERRAINS) {
+      expect(BATTLE_SCENERY[terrain], terrain).toBeDefined();
+      expect(battleScenery(terrain), terrain).toBeDefined();
     }
+  });
+
+  describe("a terrain without a row keeps the older look", () => {
+    afterEach(() => stub.hidden.clear());
+
+    it("its obstacles come from the map's seams, peaks and own trees", () => {
+      for (const terrain of GROUND_TERRAINS) {
+        stub.hidden.add(terrain);
+        for (const seed of SEEDS)
+          for (const h of generateObstacles(seed)) {
+            const art = obstacleArt(terrain, seed, h);
+            expect(art.kind, terrain).not.toBe("prop");
+            expect(obstacleArt(terrain, seed, h)).toEqual(art);
+          }
+      }
+    });
+
+    it("hiding one row leaves the others on their own obstacles", () => {
+      stub.hidden.add("swamp");
+      const own = new Set(BATTLE_SCENERY.jungle?.obstacles.map((a) => a.key));
+      for (const seed of SEEDS)
+        for (const h of generateObstacles(seed)) {
+          expect(obstacleArt("swamp", seed, h).kind).not.toBe("prop");
+          const art = obstacleArt("jungle", seed, h);
+          expect(art.kind).toBe("prop");
+          expect(own.has(art.asset.key)).toBe(true);
+        }
+    });
   });
 
   it("a terrain with a row picks only its own obstacles, deterministically", () => {

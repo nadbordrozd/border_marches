@@ -1,0 +1,2044 @@
+{
+  "downs-a": {
+    "id": "downs-a",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-a0b2b56d-3123-4ed8-8c59-a3e599e44b00",
+    "submittedAt": "2026-12-01T23:30:53.648Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-battle-backdrop.txt",
+          "text": "Class: one piece of far horizon scenery for the backdrop of a strategy game's battlefield, seen from far away at eye level: a long low range whose foot is a straight flat line along the bottom edge of the image and whose top is an uneven skyline, everything above it empty transparent background. Chunky flat colours with one shadow tone, soft calm far shapes, a thin dark outline only along the outer skyline, paler and less saturated than anything standing on the battlefield, like distant scenery in the afternoon sun."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: far away open dry steppe on the horizon: a long range of very low soft rolling downs of dry straw-coloured grass #c8b87a with #a89a68 shadows on their right slopes, paler sandy-tan downs #d2c69a peeking out behind them, a few small dark olive shrubs #7a7a4a dotted along the crests, the foot of the range a straight line along the whole bottom edge of the image."
+        }
+      ],
+      "image_size": {
+        "width": 512,
+        "height": 96
+      },
+      "no_background": true,
+      "seed": 225141,
+      "outline": "selective outline",
+      "detail": "low detail",
+      "view": "side",
+      "description": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one piece of far horizon scenery for the backdrop of a strategy game's battlefield, seen from far away at eye level: a long low range whose foot is a straight flat line along the bottom edge of the image and whose top is an uneven skyline, everything above it empty transparent background. Chunky flat colours with one shadow tone, soft calm far shapes, a thin dark outline only along the outer skyline, paler and less saturated than anything standing on the battlefield, like distant scenery in the afternoon sun. Subject: far away open dry steppe on the horizon: a long range of very low soft rolling downs of dry straw-coloured grass #c8b87a with #a89a68 shadows on their right slopes, paler sandy-tan downs #d2c69a peeking out behind them, a few small dark olive shrubs #7a7a4a dotted along the crests, the foot of the range a straight line along the whole bottom edge of the image. Must not include: castle, town, house, building, road, path, people, character, creature, animal, flag, text, letters, frame, border, sky, cloud, sun, ground plate, floating island, cliff underside, person, face, platform, platformer level, soil layer, dirt strip, earth cross-section, mushroom, ruin, fence, field rows."
+    },
+    "at": "2026-12-01T23:30:53.650Z",
+    "candidates": [
+      {
+        "file": "downs-a-0.png",
+        "sha256": "f5dac4a0d6a2b2b1ee716b91e2570f8b78c42c1388a198d2d79eb14ade9aeeaa",
+        "width": 512,
+        "height": 96
+      }
+    ]
+  },
+  "oak-a": {
+    "id": "oak-a",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-3f894339-614b-4d88-a6f7-02c74d7efa3d",
+    "submittedAt": "2026-12-01T23:31:28.128Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-battle-backdrop.txt",
+          "text": "Class: one piece of far horizon scenery for the backdrop of a strategy game's battlefield, seen from far away at eye level: a long low range whose foot is a straight flat line along the bottom edge of the image and whose top is an uneven skyline, everything above it empty transparent background. Chunky flat colours with one shadow tone, soft calm far shapes, a thin dark outline only along the outer skyline, paler and less saturated than anything standing on the battlefield, like distant scenery in the afternoon sun."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: far away open dry steppe on the horizon: one broad low rounded hill of straw-coloured grass #c8b87a with #a89a68 shadows on its right slope near the right end, a single lone spreading olive-green oak tree #7a7a4a standing on its crest, lower flat downs running away to the left with two or three small shrubs, the foot of the range a straight line along the whole bottom edge of the image."
+        }
+      ],
+      "image_size": {
+        "width": 512,
+        "height": 128
+      },
+      "no_background": true,
+      "seed": 225142,
+      "outline": "selective outline",
+      "detail": "low detail",
+      "view": "side",
+      "description": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one piece of far horizon scenery for the backdrop of a strategy game's battlefield, seen from far away at eye level: a long low range whose foot is a straight flat line along the bottom edge of the image and whose top is an uneven skyline, everything above it empty transparent background. Chunky flat colours with one shadow tone, soft calm far shapes, a thin dark outline only along the outer skyline, paler and less saturated than anything standing on the battlefield, like distant scenery in the afternoon sun. Subject: far away open dry steppe on the horizon: one broad low rounded hill of straw-coloured grass #c8b87a with #a89a68 shadows on its right slope near the right end, a single lone spreading olive-green oak tree #7a7a4a standing on its crest, lower flat downs running away to the left with two or three small shrubs, the foot of the range a straight line along the whole bottom edge of the image. Must not include: castle, town, house, building, road, path, people, character, creature, animal, flag, text, letters, frame, border, sky, cloud, sun, ground plate, floating island, cliff underside, person, face, platform, platformer level, soil layer, dirt strip, earth cross-section, mushroom, ruin, fence, field rows."
+    },
+    "at": "2026-12-01T23:31:28.129Z",
+    "candidates": [
+      {
+        "file": "oak-a-0.png",
+        "sha256": "c15a4a8af9d127e6ce458c03bd563520bce7e3b20ac3033fe4317877c966ce6d",
+        "width": 512,
+        "height": 128
+      }
+    ]
+  },
+  "crags-a": {
+    "id": "crags-a",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-8feed473-569c-4445-910d-8561b13b0dba",
+    "submittedAt": "2026-12-01T23:31:52.948Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-battle-backdrop.txt",
+          "text": "Class: one piece of far horizon scenery for the backdrop of a strategy game's battlefield, seen from far away at eye level: a long low range whose foot is a straight flat line along the bottom edge of the image and whose top is an uneven skyline, everything above it empty transparent background. Chunky flat colours with one shadow tone, soft calm far shapes, a thin dark outline only along the outer skyline, paler and less saturated than anything standing on the battlefield, like distant scenery in the afternoon sun."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: far away dry steppe on the horizon: a few low jagged tan rock crags #b8a27a with #96826a shadows on their right faces rising near the left end out of low rolling straw-grass downs #c8b87a that run away to the right, a few small olive shrubs #7a7a4a at their feet, the foot a straight line along the whole bottom edge of the image."
+        }
+      ],
+      "image_size": {
+        "width": 512,
+        "height": 128
+      },
+      "no_background": true,
+      "seed": 225143,
+      "outline": "selective outline",
+      "detail": "low detail",
+      "view": "side",
+      "description": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one piece of far horizon scenery for the backdrop of a strategy game's battlefield, seen from far away at eye level: a long low range whose foot is a straight flat line along the bottom edge of the image and whose top is an uneven skyline, everything above it empty transparent background. Chunky flat colours with one shadow tone, soft calm far shapes, a thin dark outline only along the outer skyline, paler and less saturated than anything standing on the battlefield, like distant scenery in the afternoon sun. Subject: far away dry steppe on the horizon: a few low jagged tan rock crags #b8a27a with #96826a shadows on their right faces rising near the left end out of low rolling straw-grass downs #c8b87a that run away to the right, a few small olive shrubs #7a7a4a at their feet, the foot a straight line along the whole bottom edge of the image. Must not include: castle, town, house, building, road, path, people, character, creature, animal, flag, text, letters, frame, border, sky, cloud, sun, ground plate, floating island, cliff underside, person, face, platform, platformer level, soil layer, dirt strip, earth cross-section, mushroom, ruin, fence, field rows."
+    },
+    "at": "2026-12-01T23:31:52.949Z",
+    "candidates": [
+      {
+        "file": "crags-a-0.png",
+        "sha256": "134ef1ba7223e587a162150709f221315325ea4a4e9c19636841038168a31390",
+        "width": 512,
+        "height": 128
+      }
+    ]
+  },
+  "cloud-a": {
+    "id": "cloud-a",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-a8af55be-a23a-4946-a30e-b69a273c430a",
+    "submittedAt": "2026-12-01T23:32:18.180Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-battle-sky.txt",
+          "text": "Class: one chunky cloud for the sky of a strategy game's battlefield backdrop, floating alone on the empty transparent background: big simple rounded puffs, flat colours with one shadow tone along its lower side, a thin outline a little darker than its shadow, calm and simple."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: one long thin flat drifting cloud stretched wide by the wind, white #fbfcfa low puffs with pale blue-grey #cfdbe2 shadows along its flat bottom, about four fifths of the image wide and less than half of it tall."
+        }
+      ],
+      "image_size": {
+        "width": 160,
+        "height": 64
+      },
+      "no_background": true,
+      "seed": 225151,
+      "outline": "selective outline",
+      "detail": "low detail",
+      "view": "side",
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one chunky cloud for the sky of a strategy game's battlefield backdrop, floating alone on the empty transparent background: big simple rounded puffs, flat colours with one shadow tone along its lower side, a thin outline a little darker than its shadow, calm and simple. Subject: one long thin flat drifting cloud stretched wide by the wind, white #fbfcfa low puffs with pale blue-grey #cfdbe2 shadows along its flat bottom, about four fifths of the image wide and less than half of it tall. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, sky background, sun, moon, rain, lightning, face, border, ground."
+    },
+    "at": "2026-12-01T23:32:18.181Z",
+    "candidates": [
+      {
+        "file": "cloud-a-0.png",
+        "sha256": "2c551d746eb2ba716e8820a3b2143d00bf50194b7aa6630ce0643ddd2084026e",
+        "width": 160,
+        "height": 64
+      }
+    ]
+  },
+  "downs-b": {
+    "id": "downs-b",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-a9136ffd-a5a8-4869-a9fd-27c0f88d3281",
+    "submittedAt": "2026-12-01T23:34:50.398Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "fragments/class-battle-backdrop.txt",
+          "text": "Class: one piece of far horizon scenery for the backdrop of a strategy game's battlefield, seen from far away at eye level: a long low range whose foot is a straight flat line along the bottom edge of the image and whose top is an uneven skyline, everything above it empty transparent background. Chunky flat colours with one shadow tone, soft calm far shapes, a thin dark outline only along the outer skyline, paler and less saturated than anything standing on the battlefield, like distant scenery in the afternoon sun."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: far away open dry steppe on the horizon, lit from the left with the right-hand slopes in shadow: a long range of very low soft rolling downs of pale dry straw-coloured grass #cbbd84 with #ad9f70 shadows, a second paler range of sandy downs #d6cca4 peeking out behind, a few tiny dark olive shrubs #7f7e52 dotted along the crests, the foot of the range a straight line along the whole bottom edge of the image."
+        }
+      ],
+      "image_size": {
+        "width": 512,
+        "height": 96
+      },
+      "no_background": true,
+      "seed": 225144,
+      "outline": "selective outline",
+      "detail": "low detail",
+      "view": "side",
+      "description": "Class: one piece of far horizon scenery for the backdrop of a strategy game's battlefield, seen from far away at eye level: a long low range whose foot is a straight flat line along the bottom edge of the image and whose top is an uneven skyline, everything above it empty transparent background. Chunky flat colours with one shadow tone, soft calm far shapes, a thin dark outline only along the outer skyline, paler and less saturated than anything standing on the battlefield, like distant scenery in the afternoon sun. Subject: far away open dry steppe on the horizon, lit from the left with the right-hand slopes in shadow: a long range of very low soft rolling downs of pale dry straw-coloured grass #cbbd84 with #ad9f70 shadows, a second paler range of sandy downs #d6cca4 peeking out behind, a few tiny dark olive shrubs #7f7e52 dotted along the crests, the foot of the range a straight line along the whole bottom edge of the image. Must not include: castle, town, house, building, road, path, people, character, creature, animal, flag, text, letters, frame, border, sky, cloud, sun, ground plate, floating island, cliff underside, person, face, platform, platformer level, soil layer, dirt strip, earth cross-section, sunset, mushroom, ruin, fence, field rows, brown rock band, acacia, savanna."
+    },
+    "at": "2026-12-01T23:34:50.399Z",
+    "candidates": [
+      {
+        "file": "downs-b-0.png",
+        "sha256": "700ffb95b96866bc059779316cd3f99f8f214c89398c2b9b8f57cbf43c2b0427",
+        "width": 512,
+        "height": 96
+      }
+    ]
+  },
+  "oak-b": {
+    "id": "oak-b",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-0898daed-0f68-4c4b-8397-f2e8cfeabc43",
+    "submittedAt": "2026-12-01T23:35:22.116Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "fragments/class-battle-backdrop.txt",
+          "text": "Class: one piece of far horizon scenery for the backdrop of a strategy game's battlefield, seen from far away at eye level: a long low range whose foot is a straight flat line along the bottom edge of the image and whose top is an uneven skyline, everything above it empty transparent background. Chunky flat colours with one shadow tone, soft calm far shapes, a thin dark outline only along the outer skyline, paler and less saturated than anything standing on the battlefield, like distant scenery in the afternoon sun."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: far away open dry steppe on the horizon, lit from the left with the right-hand slopes in shadow: one broad low rounded hill of pale straw-coloured grass #cbbd84 with #ad9f70 shadows near the right end with a single small round European oak #7f7e52 with a dense rounded crown on its crest, lower flat pale downs #d6cca4 running away to the left, the foot of the range a straight line along the whole bottom edge of the image."
+        }
+      ],
+      "image_size": {
+        "width": 512,
+        "height": 128
+      },
+      "no_background": true,
+      "seed": 225145,
+      "outline": "selective outline",
+      "detail": "low detail",
+      "view": "side",
+      "description": "Class: one piece of far horizon scenery for the backdrop of a strategy game's battlefield, seen from far away at eye level: a long low range whose foot is a straight flat line along the bottom edge of the image and whose top is an uneven skyline, everything above it empty transparent background. Chunky flat colours with one shadow tone, soft calm far shapes, a thin dark outline only along the outer skyline, paler and less saturated than anything standing on the battlefield, like distant scenery in the afternoon sun. Subject: far away open dry steppe on the horizon, lit from the left with the right-hand slopes in shadow: one broad low rounded hill of pale straw-coloured grass #cbbd84 with #ad9f70 shadows near the right end with a single small round European oak #7f7e52 with a dense rounded crown on its crest, lower flat pale downs #d6cca4 running away to the left, the foot of the range a straight line along the whole bottom edge of the image. Must not include: castle, town, house, building, road, path, people, character, creature, animal, flag, text, letters, frame, border, sky, cloud, sun, ground plate, floating island, cliff underside, person, face, platform, platformer level, soil layer, dirt strip, earth cross-section, sunset, mushroom, ruin, fence, field rows, acacia, savanna, flat-topped tree."
+    },
+    "at": "2026-12-01T23:35:22.116Z",
+    "candidates": [
+      {
+        "file": "oak-b-0.png",
+        "sha256": "b6a3613972e05a8161ef95984bcac4804879f14b46d7eee9b04527c8c99e4f21",
+        "width": 512,
+        "height": 128
+      }
+    ]
+  },
+  "crags-b": {
+    "id": "crags-b",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-1abc0de1-2230-4a88-ade2-5b9a0c6cce4e",
+    "submittedAt": "2026-12-01T23:35:48.228Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "fragments/class-battle-backdrop.txt",
+          "text": "Class: one piece of far horizon scenery for the backdrop of a strategy game's battlefield, seen from far away at eye level: a long low range whose foot is a straight flat line along the bottom edge of the image and whose top is an uneven skyline, everything above it empty transparent background. Chunky flat colours with one shadow tone, soft calm far shapes, a thin dark outline only along the outer skyline, paler and less saturated than anything standing on the battlefield, like distant scenery in the afternoon sun."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: far away dry steppe on the horizon, lit from the left with their right faces in shadow: a short ridge of low jagged pale tan rock crags #bfae88 with #9e8e72 shadows rising near the left end, long low rolling pale straw-grass downs #cbbd84 running away to the right, the foot a straight line along the whole bottom edge of the image."
+        }
+      ],
+      "image_size": {
+        "width": 512,
+        "height": 128
+      },
+      "no_background": true,
+      "seed": 225146,
+      "outline": "selective outline",
+      "detail": "low detail",
+      "view": "side",
+      "description": "Class: one piece of far horizon scenery for the backdrop of a strategy game's battlefield, seen from far away at eye level: a long low range whose foot is a straight flat line along the bottom edge of the image and whose top is an uneven skyline, everything above it empty transparent background. Chunky flat colours with one shadow tone, soft calm far shapes, a thin dark outline only along the outer skyline, paler and less saturated than anything standing on the battlefield, like distant scenery in the afternoon sun. Subject: far away dry steppe on the horizon, lit from the left with their right faces in shadow: a short ridge of low jagged pale tan rock crags #bfae88 with #9e8e72 shadows rising near the left end, long low rolling pale straw-grass downs #cbbd84 running away to the right, the foot a straight line along the whole bottom edge of the image. Must not include: castle, town, house, building, road, path, people, character, creature, animal, flag, text, letters, frame, border, sky, cloud, sun, ground plate, floating island, cliff underside, person, face, platform, platformer level, soil layer, dirt strip, earth cross-section, sunset, mushroom, ruin, fence, stumps, posts, bushes in front."
+    },
+    "at": "2026-12-01T23:35:48.229Z",
+    "candidates": [
+      {
+        "file": "crags-b-0.png",
+        "sha256": "82861f9ba378896df1ba81213138e5475c26cfde62804f8d6a1bf0e5aa92e5c6",
+        "width": 512,
+        "height": 128
+      }
+    ]
+  },
+  "downs-v2": {
+    "id": "downs-v2",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "3df44221-5fe9-4836-931d-d6f7ec36fdf2",
+    "submittedAt": "2026-12-01T23:35:48.368Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/class-battle-backdrop.txt",
+          "text": "Class: one piece of far horizon scenery for the backdrop of a strategy game's battlefield, seen from far away at eye level: a long low range whose foot is a straight flat line along the bottom edge of the image and whose top is an uneven skyline, everything above it empty transparent background. Chunky flat colours with one shadow tone, soft calm far shapes, a thin dark outline only along the outer skyline, paler and less saturated than anything standing on the battlefield, like distant scenery in the afternoon sun."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: far away open dry steppe on the horizon, lit from the left with the right-hand slopes in shadow: a long range of very low soft rolling downs of pale dry straw-coloured grass #cbbd84 with #ad9f70 shadows, a paler range of sandy downs #d6cca4 behind, a single small round olive oak #7f7e52 on one crest and a few tiny olive shrubs, the foot of the range a straight line along the whole bottom edge of the image."
+        }
+      ],
+      "style_image": {
+        "source": "file art/masters/battle-grass/hills-e-0.png sha256 be6010388d0a20ef3de75e7cdb32babc04df42c5161b1cc55bc5f5527352d954",
+        "usage": "copy only the calm far-away look: the pale soft flat colours with one shadow tone, the thin dark outline along the skyline only, the pixel size and the straight foot along the bottom edge; not the subject and not the green colours"
+      },
+      "image_size": {
+        "width": 512,
+        "height": 128
+      },
+      "no_background": true,
+      "seed": 225147,
+      "style_options": {
+        "color_palette": false,
+        "outline": true,
+        "detail": true,
+        "shading": true
+      },
+      "description": "Class: one piece of far horizon scenery for the backdrop of a strategy game's battlefield, seen from far away at eye level: a long low range whose foot is a straight flat line along the bottom edge of the image and whose top is an uneven skyline, everything above it empty transparent background. Chunky flat colours with one shadow tone, soft calm far shapes, a thin dark outline only along the outer skyline, paler and less saturated than anything standing on the battlefield, like distant scenery in the afternoon sun. Subject: far away open dry steppe on the horizon, lit from the left with the right-hand slopes in shadow: a long range of very low soft rolling downs of pale dry straw-coloured grass #cbbd84 with #ad9f70 shadows, a paler range of sandy downs #d6cca4 behind, a single small round olive oak #7f7e52 on one crest and a few tiny olive shrubs, the foot of the range a straight line along the whole bottom edge of the image. Must not include: castle, town, house, building, road, path, people, character, creature, animal, flag, text, letters, frame, border, sky, cloud, sun, ground plate, floating island, cliff underside, person, platform, soil layer, fence, green grass."
+    },
+    "at": "2026-12-01T23:37:00.625Z",
+    "candidates": [
+      {
+        "file": "downs-v2-0.png",
+        "sha256": "0c87375d425b877e6cd7676e504d3038b8ad2bd334c11124788ff5d013077ccc",
+        "width": 512,
+        "height": 128
+      }
+    ]
+  },
+  "cloud-b": {
+    "id": "cloud-b",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-5e293056-a718-44b3-ae2e-1e799191e796",
+    "submittedAt": "2026-12-01T23:37:20.288Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/class-battle-sky.txt",
+          "text": "Class: one chunky cloud for the sky of a strategy game's battlefield backdrop, floating alone on the empty transparent background: big simple rounded puffs, flat colours with one shadow tone along its lower side, a thin outline a little darker than its shadow, calm and simple."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: one single long flat fair-weather cloud, white #fbfcfa rounded puffs with pale blue-grey #cfdbe2 shadows along its flat bottom, wider than tall, about four fifths of the image wide."
+        }
+      ],
+      "image_size": {
+        "width": 160,
+        "height": 64
+      },
+      "no_background": true,
+      "seed": 225152,
+      "outline": "selective outline",
+      "detail": "low detail",
+      "view": "side",
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Class: one chunky cloud for the sky of a strategy game's battlefield backdrop, floating alone on the empty transparent background: big simple rounded puffs, flat colours with one shadow tone along its lower side, a thin outline a little darker than its shadow, calm and simple. Subject: one single long flat fair-weather cloud, white #fbfcfa rounded puffs with pale blue-grey #cfdbe2 shadows along its flat bottom, wider than tall, about four fifths of the image wide. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, sky background, sun, moon, rain, lightning, face, border, ground, eyes, character, candy, ball, several objects."
+    },
+    "at": "2026-12-01T23:37:20.288Z",
+    "candidates": [
+      {
+        "file": "cloud-b-0.png",
+        "sha256": "a0501d3c3c03a3dee106030d1d1200db271978b1dc1d96756ad89ae084a88837",
+        "width": 160,
+        "height": 64
+      }
+    ]
+  },
+  "trees-a": {
+    "id": "trees-a",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "5f9d5261-e38d-4f96-a369-812e9f0f61cb",
+    "submittedAt": "2026-12-01T23:38:12.304Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-battle-obstacle.txt",
+          "text": "Class: one blocking obstacle that fills one hex of a strategy game's battlefield, about as big as a chunky soldier standing beside it, seen from the front with the camera slightly above it: we see its front face and a little of its top, never a plan from straight above. Calmer and less saturated than the soldiers, a dark outline on the outer silhouette, soft inner lines, big simple flat shapes with one shadow tone, low detail. It stands alone on the empty transparent background with nothing under it: no ground patch, grass, soil disc, platform or shadow; its bottom is the lowest thing in the image."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: one single steppe tree alone, each image a different one of these: a squat spreading oak with a broad dull olive crown #7a7a3a and #55552a shadows on a short thick grey-brown trunk #5f5446; a white birch with a yellow-green #b8b84a crown; a windswept tree leaning a little, its olive crown #6f7038 swept to one side; a scrubby wild pear with a small round grey-green crown #8a9050. Four fifths of the image wide, top to bottom, the foot at the bottom centre."
+        }
+      ],
+      "style_image": {
+        "source": "file art/masters/battle-grass/trees-a-0.png sha256 f5f93b773a85176e3dd62cd7acd5638d9b2f91b80e6faadc588784db9d3f3a06",
+        "usage": "copy only the thick dark outline, the pixel size, the chunky rounded shapes, the calm flat colours with one shadow tone and the slightly-from-above viewing angle; not the subject"
+      },
+      "image_size": {
+        "width": 64,
+        "height": 80
+      },
+      "no_background": true,
+      "seed": 225241,
+      "style_options": {
+        "color_palette": false,
+        "outline": true,
+        "detail": true,
+        "shading": true
+      },
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one blocking obstacle that fills one hex of a strategy game's battlefield, about as big as a chunky soldier standing beside it, seen from the front with the camera slightly above it: we see its front face and a little of its top, never a plan from straight above. Calmer and less saturated than the soldiers, a dark outline on the outer silhouette, soft inner lines, big simple flat shapes with one shadow tone, low detail. It stands alone on the empty transparent background with nothing under it: no ground patch, grass, soil disc, platform or shadow; its bottom is the lowest thing in the image. Subject: one single steppe tree alone, each image a different one of these: a squat spreading oak with a broad dull olive crown #7a7a3a and #55552a shadows on a short thick grey-brown trunk #5f5446; a white birch with a yellow-green #b8b84a crown; a windswept tree leaning a little, its olive crown #6f7038 swept to one side; a scrubby wild pear with a small round grey-green crown #8a9050. Four fifths of the image wide, top to bottom, the foot at the bottom centre. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, pedestal, ground plate, platform, terrain slab, isometric block, ground tile, grass square, soil disc, cast shadow, background, people, character, house, building, glow, forest, several trees, ground, grass, fence, autumn, snow, fruit, flowers."
+    },
+    "at": "2026-12-01T23:39:34.362Z",
+    "candidates": [
+      {
+        "file": "trees-a-0.png",
+        "sha256": "0647d95e79d1693c55f6c75d8e53c675bcde619885000fdecf8e5b443eaaf72b",
+        "width": 64,
+        "height": 80
+      },
+      {
+        "file": "trees-a-1.png",
+        "sha256": "b0de83ccec2924d21ae61b80e8e214384b1fea5ccf5f0bc98e73a2c7b188e6c4",
+        "width": 64,
+        "height": 80
+      },
+      {
+        "file": "trees-a-2.png",
+        "sha256": "4486e30ab56c133c019a9a81787bcea711cf15b49e12ca2554629516c44e4483",
+        "width": 64,
+        "height": 80
+      },
+      {
+        "file": "trees-a-3.png",
+        "sha256": "e32f3b4caa392e0066c082b3a94506181f06f5f7cfe46e6565adc7b3c374bc2c",
+        "width": 64,
+        "height": 80
+      },
+      {
+        "file": "trees-a-4.png",
+        "sha256": "df3f99eed7a184760f6122e94b3131b7b090d759a22bda1cea9f45b28cf6c7dd",
+        "width": 64,
+        "height": 80
+      },
+      {
+        "file": "trees-a-5.png",
+        "sha256": "9f901d7fdb2041df7adee0f164b0888d5e91d1b4b498fc3aba94e38bc5ee82f3",
+        "width": 64,
+        "height": 80
+      },
+      {
+        "file": "trees-a-6.png",
+        "sha256": "760cc36bcb02e9d95d33e2c1a7d0a1f0ca7ef55c5cb3f0afbd433cc6e261dc9b",
+        "width": 64,
+        "height": 80
+      },
+      {
+        "file": "trees-a-7.png",
+        "sha256": "7ce9e493aa424aacbacaf21ff0078340792c528eac93b46c61bf2dbe722916f5",
+        "width": 64,
+        "height": 80
+      },
+      {
+        "file": "trees-a-8.png",
+        "sha256": "2842bcbcd11f2147d99e5b52c3fae69e63b3f8d25dbbeb3d3f3624cfb5d1c223",
+        "width": 64,
+        "height": 80
+      }
+    ]
+  },
+  "props-a": {
+    "id": "props-a",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "d30d0aa1-532a-4ec4-8ca6-8a42c864c675",
+    "submittedAt": "2026-12-01T23:39:34.453Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-battle-obstacle.txt",
+          "text": "Class: one blocking obstacle that fills one hex of a strategy game's battlefield, about as big as a chunky soldier standing beside it, seen from the front with the camera slightly above it: we see its front face and a little of its top, never a plan from straight above. Calmer and less saturated than the soldiers, a dark outline on the outer silhouette, soft inner lines, big simple flat shapes with one shadow tone, low detail. It stands alone on the empty transparent background with nothing under it: no ground patch, grass, soil disc, platform or shadow; its bottom is the lowest thing in the image."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: one blocking thing on a dry steppe, each image a different one of these: a big dry thornbush, a dense tangle of olive #7a7a3f and brown #7a5a3a twigs; a cairn of flat tan stones #b0a080 piled into a rough cone; an angular tan sandstone boulder #b8a27a with #8a765a shadows; an old weathered standing stone #9a9484 leaning a little; a clump of tall dry feather grass #c8b070. Four fifths of the image wide, three quarters tall."
+        }
+      ],
+      "style_image": {
+        "source": "file art/masters/decorations/props-1x1-s1-0.png sha256 a0fcca69c0aba97559ee41e2e11ebeee64bb957512ca714d2162d487dafaac75",
+        "usage": "copy only the thick dark outline, the pixel size, the chunky rounded shapes, the calm flat colours with one shadow tone and the slightly-from-above viewing angle; not the subject"
+      },
+      "image_size": {
+        "width": 64,
+        "height": 64
+      },
+      "no_background": true,
+      "seed": 225242,
+      "style_options": {
+        "color_palette": false,
+        "outline": true,
+        "detail": true,
+        "shading": true
+      },
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one blocking obstacle that fills one hex of a strategy game's battlefield, about as big as a chunky soldier standing beside it, seen from the front with the camera slightly above it: we see its front face and a little of its top, never a plan from straight above. Calmer and less saturated than the soldiers, a dark outline on the outer silhouette, soft inner lines, big simple flat shapes with one shadow tone, low detail. It stands alone on the empty transparent background with nothing under it: no ground patch, grass, soil disc, platform or shadow; its bottom is the lowest thing in the image. Subject: one blocking thing on a dry steppe, each image a different one of these: a big dry thornbush, a dense tangle of olive #7a7a3f and brown #7a5a3a twigs; a cairn of flat tan stones #b0a080 piled into a rough cone; an angular tan sandstone boulder #b8a27a with #8a765a shadows; an old weathered standing stone #9a9484 leaning a little; a clump of tall dry feather grass #c8b070. Four fifths of the image wide, three quarters tall. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, pedestal, ground plate, platform, terrain slab, isometric block, ground tile, grass square, soil disc, cast shadow, background, people, character, house, building, glow, tree with crown, flowers, fence, cart, ruin, runes, skull, animal, green grass."
+    },
+    "at": "2026-12-01T23:41:22.897Z",
+    "candidates": [
+      {
+        "file": "props-a-0.png",
+        "sha256": "ff34da8a8ae72a9554165919adefe8a7602f7990ed6b5ba18468ede2b5f4be4f",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "props-a-1.png",
+        "sha256": "c76992566c6a4ebfb978bca80a82d67a84c649df169ac56de8044dbef641c8d0",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "props-a-2.png",
+        "sha256": "72e4eb3b25c036be00cbadf5b41474d0cbb61a0907d2fec47088195043aa8456",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "props-a-3.png",
+        "sha256": "7b435db04a6f35e043fadabf9a853a039037d9419b21921f1f53450bd4366525",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "props-a-4.png",
+        "sha256": "8dca1eb945ae172edd84f5bd0a6964ce8eef4642dab2fa99b68a7feeb445f051",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "props-a-5.png",
+        "sha256": "c6f515cb599f6d42f685a943c9ace99b6d50da4fdc5ae11b25f36ff1e3782bf8",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "props-a-6.png",
+        "sha256": "1135ceabf67e53bc0ce05979a9cdb682cb666c81a82f73f7866d862dfae2cfee",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "props-a-7.png",
+        "sha256": "70fe0c25cadde4cc9b81ffd7d40be9cb0a00fd48c8a20925da13e9ba84bb57c9",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "props-a-8.png",
+        "sha256": "48470568be51f0962dc130645293fa953d40fd40764beec9615323c8dd1999be",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "props-a-9.png",
+        "sha256": "8b690f66fb9251cd6bfb13cf3a3eded336ff47f3166a1ecc92af2c286eaa14a3",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "props-a-10.png",
+        "sha256": "73febc7b81e898cee732adac0c33dc3c0a2c314a18860645d12209df1927bc37",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "props-a-11.png",
+        "sha256": "1307fb20dcf6918259493f39329f74e7dcd6753983bffee4258046c94eef7784",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "props-a-12.png",
+        "sha256": "d4e74763991f17672c420a4f1157b7750eb03fc9a013cc00c6ead6cdc6e2f267",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "props-a-13.png",
+        "sha256": "e909e8b2bfcf1a00e999e6c6cd4fdd81c5a18e6bc4998914d062e881a429c2cb",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "props-a-14.png",
+        "sha256": "af8a890f735dd388dbfbaf6c81d2e4f886eca9dc05ae782ce24d2fece8a1f223",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "props-a-15.png",
+        "sha256": "0b6dca81e384561fdf2ed2aa1339cf31b478cd8511969dba8e9a474ebbdef952",
+        "width": 64,
+        "height": 64
+      }
+    ]
+  },
+  "oak-v2": {
+    "id": "oak-v2",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "1dd13e98-f0fc-4cc3-8f75-6fa20ffa0bf6",
+    "submittedAt": "2026-12-01T23:41:33.988Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/class-battle-backdrop.txt",
+          "text": "Class: one piece of far horizon scenery for the backdrop of a strategy game's battlefield, seen from far away at eye level: a long low range whose foot is a straight flat line along the bottom edge of the image and whose top is an uneven skyline, everything above it empty transparent background. Chunky flat colours with one shadow tone, soft calm far shapes, a thin dark outline only along the outer skyline, paler and less saturated than anything standing on the battlefield, like distant scenery in the afternoon sun."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: far away open dry steppe on the horizon, lit from the left with the right-hand slopes in shadow: one broad low rounded hill of pale straw-coloured grass #cbbd84 with #ad9f70 shadows near the left end with a single lone spreading olive oak #7f7e52 on its crest, long flat pale downs #d6cca4 running away to the right with two or three tiny olive shrubs, the foot a straight line along the whole bottom edge of the image."
+        }
+      ],
+      "style_image": {
+        "source": "file art/masters/battle-grass/hills-e-0.png sha256 be6010388d0a20ef3de75e7cdb32babc04df42c5161b1cc55bc5f5527352d954",
+        "usage": "copy only the calm far-away look: the pale soft flat colours with one shadow tone, the thin dark outline along the skyline only, the pixel size and the straight foot along the bottom edge; not the subject and not the green colours"
+      },
+      "image_size": {
+        "width": 512,
+        "height": 128
+      },
+      "no_background": true,
+      "seed": 225148,
+      "style_options": {
+        "color_palette": false,
+        "outline": true,
+        "detail": true,
+        "shading": true
+      },
+      "description": "Class: one piece of far horizon scenery for the backdrop of a strategy game's battlefield, seen from far away at eye level: a long low range whose foot is a straight flat line along the bottom edge of the image and whose top is an uneven skyline, everything above it empty transparent background. Chunky flat colours with one shadow tone, soft calm far shapes, a thin dark outline only along the outer skyline, paler and less saturated than anything standing on the battlefield, like distant scenery in the afternoon sun. Subject: far away open dry steppe on the horizon, lit from the left with the right-hand slopes in shadow: one broad low rounded hill of pale straw-coloured grass #cbbd84 with #ad9f70 shadows near the left end with a single lone spreading olive oak #7f7e52 on its crest, long flat pale downs #d6cca4 running away to the right with two or three tiny olive shrubs, the foot a straight line along the whole bottom edge of the image. Must not include: castle, town, house, building, road, path, people, character, creature, animal, flag, text, letters, frame, border, sky, cloud, sun, ground plate, floating island, cliff underside, person, platform, soil layer, fence, green grass, acacia."
+    },
+    "at": "2026-12-01T23:42:41.403Z",
+    "candidates": [
+      {
+        "file": "oak-v2-0.png",
+        "sha256": "16cb9f516246b09ab9aff031eea1dbd505348145bed470c1966495c40bc6f680",
+        "width": 512,
+        "height": 128
+      }
+    ]
+  },
+  "crags-v2": {
+    "id": "crags-v2",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "4335bd96-7200-4c7d-8af7-de4c7e315981",
+    "submittedAt": "2026-12-01T23:42:41.537Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/class-battle-backdrop.txt",
+          "text": "Class: one piece of far horizon scenery for the backdrop of a strategy game's battlefield, seen from far away at eye level: a long low range whose foot is a straight flat line along the bottom edge of the image and whose top is an uneven skyline, everything above it empty transparent background. Chunky flat colours with one shadow tone, soft calm far shapes, a thin dark outline only along the outer skyline, paler and less saturated than anything standing on the battlefield, like distant scenery in the afternoon sun."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: far away dry steppe on the horizon, lit from the left with their right faces in shadow: a low ridge of rounded weathered pale tan rock crags #bfae88 with #9e8e72 shadows rising near the right end out of long low rolling pale straw-grass downs #cbbd84 with #ad9f70 shadows that run away to the left, a few tiny olive shrubs #7f7e52, the foot a straight line along the whole bottom edge of the image."
+        }
+      ],
+      "style_image": {
+        "source": "file art/masters/battle-grass/hills-e-0.png sha256 be6010388d0a20ef3de75e7cdb32babc04df42c5161b1cc55bc5f5527352d954",
+        "usage": "copy only the calm far-away look: the pale soft flat colours with one shadow tone, the thin dark outline along the skyline only, the pixel size and the straight foot along the bottom edge; not the subject and not the green colours"
+      },
+      "image_size": {
+        "width": 512,
+        "height": 128
+      },
+      "no_background": true,
+      "seed": 225149,
+      "style_options": {
+        "color_palette": false,
+        "outline": true,
+        "detail": true,
+        "shading": true
+      },
+      "description": "Class: one piece of far horizon scenery for the backdrop of a strategy game's battlefield, seen from far away at eye level: a long low range whose foot is a straight flat line along the bottom edge of the image and whose top is an uneven skyline, everything above it empty transparent background. Chunky flat colours with one shadow tone, soft calm far shapes, a thin dark outline only along the outer skyline, paler and less saturated than anything standing on the battlefield, like distant scenery in the afternoon sun. Subject: far away dry steppe on the horizon, lit from the left with their right faces in shadow: a low ridge of rounded weathered pale tan rock crags #bfae88 with #9e8e72 shadows rising near the right end out of long low rolling pale straw-grass downs #cbbd84 with #ad9f70 shadows that run away to the left, a few tiny olive shrubs #7f7e52, the foot a straight line along the whole bottom edge of the image. Must not include: castle, town, house, building, road, path, people, character, creature, animal, flag, text, letters, frame, border, sky, cloud, sun, ground plate, floating island, cliff underside, person, platform, soil layer, fence, green grass."
+    },
+    "at": "2026-12-01T23:44:45.085Z",
+    "candidates": [
+      {
+        "file": "crags-v2-0.png",
+        "sha256": "6a10d5f976f070b89700ebad48afe9f3e982fd9f5549703457d6c15906d052ed",
+        "width": 512,
+        "height": 128
+      }
+    ]
+  },
+  "cloud-v2": {
+    "id": "cloud-v2",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "cb1cd990-e2ff-4363-b311-f48231b4fdc3",
+    "submittedAt": "2026-12-01T23:44:45.184Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/class-battle-sky.txt",
+          "text": "Class: one chunky cloud for the sky of a strategy game's battlefield backdrop, floating alone on the empty transparent background: big simple rounded puffs, flat colours with one shadow tone along its lower side, a thin outline a little darker than its shadow, calm and simple."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: one single long thin flat drifting cloud stretched wide by the wind, white #fbfcfa low puffs with pale blue-grey #cfdbe2 shadows along its flat bottom, about four fifths of the image wide and less than half of it tall."
+        }
+      ],
+      "style_image": {
+        "source": "file art/masters/battle-grass/clouds-a-0.png sha256 786847b2330310dc5bc6a136d00d2741454696c15465a340735ebdf90b1de29e",
+        "usage": "copy the outline, pixel size, flat colours and shadow tone of this cloud; make a longer, thinner cloud"
+      },
+      "image_size": {
+        "width": 160,
+        "height": 64
+      },
+      "no_background": true,
+      "seed": 225153,
+      "style_options": {
+        "color_palette": false,
+        "outline": true,
+        "detail": true,
+        "shading": true
+      },
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Class: one chunky cloud for the sky of a strategy game's battlefield backdrop, floating alone on the empty transparent background: big simple rounded puffs, flat colours with one shadow tone along its lower side, a thin outline a little darker than its shadow, calm and simple. Subject: one single long thin flat drifting cloud stretched wide by the wind, white #fbfcfa low puffs with pale blue-grey #cfdbe2 shadows along its flat bottom, about four fifths of the image wide and less than half of it tall. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, sky background, sun, moon, rain, lightning, face, border, ground, eyes, character, candy, several objects."
+    },
+    "at": "2026-12-01T23:46:14.149Z",
+    "candidates": [
+      {
+        "file": "cloud-v2-0.png",
+        "sha256": "bf4594f64290e4926a049aab0cc799d78e3117eccc2152c4aee6a34f3cf1376a",
+        "width": 160,
+        "height": 64
+      },
+      {
+        "file": "cloud-v2-1.png",
+        "sha256": "828439a38dca88b830cefc9c52c1ca66a1c7b3a0f82a7a03eaca761634dce884",
+        "width": 160,
+        "height": 64
+      },
+      {
+        "file": "cloud-v2-2.png",
+        "sha256": "03104243be72292ba8c1fe7d2d3ecd20bd38577a41fda6a6397f08da5dc8a8ae",
+        "width": 160,
+        "height": 64
+      },
+      {
+        "file": "cloud-v2-3.png",
+        "sha256": "ed7d95a25d5852b371861977a29880745b5975c8a1c149395afdcc542b743e2c",
+        "width": 160,
+        "height": 64
+      }
+    ]
+  },
+  "seeds-a": {
+    "id": "seeds-a",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "85683fa6-84f7-45b7-9839-f61422cdeef0",
+    "submittedAt": "2026-12-01T23:46:14.311Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-battle-decal.txt",
+          "text": "Class: one tiny flat detail lying on the ground of a strategy game's battlefield, seen from high above, so small and low that a soldier walks over it: calm, slightly less saturated than the ground around it, no outline or only a thin dark outline, flat colours with one shadow tone, no height and no cast shadow. It sits directly on the empty transparent background with nothing under it: no grass square, no soil disc."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: one tiny loose detail on a dry steppe seen from above, each image a different one of these: a few pale straw seed heads and dry grass blades #d8c88a lying flat; a few small yellow #e8c84a steppe flowers; a few purple thistle heads #9a6ab0 among grey-green leaves; a little tuft of silvery feather grass #d8d4c0 lying flat; a few tiny white #f0ece0 wildflowers. Spread loosely over about half of the image, flat on the ground."
+        }
+      ],
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "seed": 225341,
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one tiny flat detail lying on the ground of a strategy game's battlefield, seen from high above, so small and low that a soldier walks over it: calm, slightly less saturated than the ground around it, no outline or only a thin dark outline, flat colours with one shadow tone, no height and no cast shadow. It sits directly on the empty transparent background with nothing under it: no grass square, no soil disc. Subject: one tiny loose detail on a dry steppe seen from above, each image a different one of these: a few pale straw seed heads and dry grass blades #d8c88a lying flat; a few small yellow #e8c84a steppe flowers; a few purple thistle heads #9a6ab0 among grey-green leaves; a little tuft of silvery feather grass #d8d4c0 lying flat; a few tiny white #f0ece0 wildflowers. Spread loosely over about half of the image, flat on the ground. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, ground plate, grass square, soil disc, tile, badge, character, creature, building, tall plant, tree, bouquet, vase, pot, stem standing up, bush, insect, green lawn."
+    },
+    "at": "2026-12-01T23:48:20.165Z",
+    "candidates": [
+      {
+        "file": "seeds-a-0.png",
+        "sha256": "3a3b566d08825cd5d41c8edf8bbd87defbdd571f6bc5accab7ca91c7f8faa7bf",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "seeds-a-1.png",
+        "sha256": "6214d138ef6ca5285e8443276f1e2542abf90f068e6e3b3c7064e9046b6b4143",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "seeds-a-2.png",
+        "sha256": "77e39379b437e012da5acae4846447ce47de91eec839c33d0ffe7225254565fe",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "seeds-a-3.png",
+        "sha256": "8be26edbc2b3a2f497db1fa933475617378d6b0c366fd64cc808261c72c1a5c8",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "seeds-a-4.png",
+        "sha256": "c2e6cf2678222af92e5f17096d0ee6cd5d8e33100db309ed658440f8bf0213e7",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "seeds-a-5.png",
+        "sha256": "5ac96e1d233577ba650c8945ae4a11c501ce6c4ee8103f9824a69ba9ae171be6",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "seeds-a-6.png",
+        "sha256": "51e937cc6993c951f36f7ce6192d075ca43409d39dcc681a404d57b04a86588d",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "seeds-a-7.png",
+        "sha256": "b769327c81019c04f3c0cb48b61b3ff0262ccfb5627f3d597a6bec201ccab4f2",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "seeds-a-8.png",
+        "sha256": "cd458f216291864d8e708d1c510e6c8415b66b6e06bf2a3bc1218abebae32d91",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "seeds-a-9.png",
+        "sha256": "c7fa70c03b82882129125c966683006431933472936c2b3e3d54e5b43ceaacd6",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "seeds-a-10.png",
+        "sha256": "ae79becb8c0bea469205ae2b6248e884f67d99cb9e91d2b24ea32f8713f179d5",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "seeds-a-11.png",
+        "sha256": "3adbd6a7c7e35d3b03cbf7a29b2725d68d64c87d82e2e364ba0f875c199e328a",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "seeds-a-12.png",
+        "sha256": "3ce765213f15a6a90f64a7922b093c75d1a640f3fb528bb554df828f49f46d5a",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "seeds-a-13.png",
+        "sha256": "2ab7b3bac38963304c806333814230d7dbb553190b54584329f6a42e1d6ef202",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "seeds-a-14.png",
+        "sha256": "4f538492e73276ce0d4d68cb72cf3a2cd72dc21cfd1ac750e7bcb61fb2b7548e",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "seeds-a-15.png",
+        "sha256": "8eed3f73c075adc877ba8d51f0374514deec9ff88edf1f6ac098b2fb25412970",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "seeds-a-16.png",
+        "sha256": "38464a17918dcfe5987565d9cebe0f891a13627872af473836ba19e20356585a",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "seeds-a-17.png",
+        "sha256": "f03b8fb74aabe7f8ed27447bb6efb092266bb069fbde8cd5b19693514acc7c6f",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "seeds-a-18.png",
+        "sha256": "a8f84eb7c8d8932d74ec41f19561a5cc188c225bdc859ef5059b712e5c7495d2",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "seeds-a-19.png",
+        "sha256": "eac842ab395e1981fbacaab2d447146bff40a85e259654353c28193597e89249",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "seeds-a-20.png",
+        "sha256": "e4b491e6165f8ae48ec7d98a41e36a22fa91097f55bed7c7c005bf7da35ad28d",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "seeds-a-21.png",
+        "sha256": "adb2af8e91fa9cc6ece89bb821a908c1106cba20c595f1f0e0ef305bc994f65c",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "seeds-a-22.png",
+        "sha256": "17d3a33346481a89421f29ae13cdd14f8e98adcb1ab7a7915fba821efc727c2d",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "seeds-a-23.png",
+        "sha256": "ca0ef7cce54974074bc1cef4ba41c65dc04132eb5a3c1dbc1c508be1a6f80043",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "seeds-a-24.png",
+        "sha256": "f0f4b7f621f83afb19746203d6e27ef90d92b9cc71331d1c0ed3761c405178fb",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "seeds-a-25.png",
+        "sha256": "f9ca90ec2c25a3f8e2a91523342dd0db5a99246be7c05a7e00d4568f29182509",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "seeds-a-26.png",
+        "sha256": "e833e33723c8a92df2f7b76db6325ccaf206ac05d0a3da76ad87c860ba994229",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "seeds-a-27.png",
+        "sha256": "2f795c6a80155e2a05636c8137aa02fbb24f61f010b549945c834f093cc1ac83",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "seeds-a-28.png",
+        "sha256": "e30ab5511078f60522375a957ea762f6e0699b9b85df56c51ef1c91997bf04d2",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "seeds-a-29.png",
+        "sha256": "c19af7dbc87aded9af3fd8c5f7474bc7b5cde107774f0456be8b9017bc4170b3",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "seeds-a-30.png",
+        "sha256": "eaa0f4cd2c4a32f47a50ba3317260b08ac1f66c6e381b437d156cb85d5a3cfc5",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "seeds-a-31.png",
+        "sha256": "0a193fad3f3dbab50836785d0d7de7ab67731045d0f90e03a57070da0b388073",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "seeds-a-32.png",
+        "sha256": "c8fc80bb11da8b0deebf0d0a3ec649086502cf19ef17316e25b570a863637302",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "seeds-a-33.png",
+        "sha256": "99936fc315f4679271683762079a537196a3dde854f4e6b7a565a8a602790bb3",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "seeds-a-34.png",
+        "sha256": "3e78206b2db791e7146ef917a262fe4802ab72487909fcf37dfe7aba8b743e08",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "seeds-a-35.png",
+        "sha256": "e6acbead27f92cb956a9aac2cec45bdd19865be769c96df54ea020db91a32cf2",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "seeds-a-36.png",
+        "sha256": "dcd973a555ca1946230c9772d1b1db98666981aca00ce49b32f360512d0d79c8",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "seeds-a-37.png",
+        "sha256": "0106a4537e3b93e17dd0f416dc69d7f94f01b72c20767c7611a8d089a3f17d8b",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "seeds-a-38.png",
+        "sha256": "570b4afd585f8e086b3af383e3de41fa79c1baee8233333d71dd55047f5ca5b3",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "seeds-a-39.png",
+        "sha256": "5974dbc3ea265ffcdaa008fd4e83ce06e5f49586803f5fb540e8c24efeb288ee",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "seeds-a-40.png",
+        "sha256": "0b291fb4e5076577ba145dc49492f68769a5d70e762712ead697e7b0aa5a404a",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "seeds-a-41.png",
+        "sha256": "8529fbefd0d626ca0341154527e38bfaeb587e5f5f95e5bb3695d31e8fdc2672",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "seeds-a-42.png",
+        "sha256": "a7cd145d6c5ef5a9c75f8e63bf393b606c80ddacbd5da54e01958e7305068fbf",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "seeds-a-43.png",
+        "sha256": "18f15698316fc401965704dd2fe256d267e8f5bb31eed8db7a8599c06d16dd8d",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "seeds-a-44.png",
+        "sha256": "1e92792e70fca5c920fddd75b3fd32f3757b4ecf61851ef107e482437776f6be",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "seeds-a-45.png",
+        "sha256": "732db9a661c9e3aca38c8dcd3367c82793e31b5123bdd0008e2ac080cefef993",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "seeds-a-46.png",
+        "sha256": "6f74b316d01ab8985c26ebf92aeb8822c18af7dd382589edd36087b278d49046",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "seeds-a-47.png",
+        "sha256": "78717587c590c6ff3aa1a432dc029869d70b5b4a46ccf6a263191bf7f816b2db",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "seeds-a-48.png",
+        "sha256": "bd1fa0ddf3bc1ec0f811e4fefe0590ac28e5d3f125b5cc0e46c3ced638bb2c91",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "seeds-a-49.png",
+        "sha256": "4081854fee1bb198f92dfdda418cd3931db43ca7e0bddb7b610e9f1a0ea2732e",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "seeds-a-50.png",
+        "sha256": "49e2e6a5f1d0580296179e1764cc37a821eb64d78fe33531ccc29ba6978612d4",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "seeds-a-51.png",
+        "sha256": "a885fb2be688d81420c3ec408d1fb88bc7c5c661df2ceca957b98122d00cbac6",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "seeds-a-52.png",
+        "sha256": "07f36dd4b35b3e71d042b5a6d88311f00a294f8437cc97bdc5b66d9bf15a487c",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "seeds-a-53.png",
+        "sha256": "ad641c94a5eeb8cb7362553cd6c6d38979b760bf8372249878af354f0ee64b71",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "seeds-a-54.png",
+        "sha256": "960cef00436e084cc6b482925e478836f1eebd68ed32d3d5640ee645d6922b4d",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "seeds-a-55.png",
+        "sha256": "2161470b69243b455cfe4518f000cfbccc7556b64a55e122da9c9ff8965abe4d",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "seeds-a-56.png",
+        "sha256": "9d450760820c207a4b23291fca260461c6979d25d2514fbe9db71e8095a50e75",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "seeds-a-57.png",
+        "sha256": "8e7fff3da180b42d375b2a327ced484e9e3e46d7d16a5a4b9ebd37cbfe16daf8",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "seeds-a-58.png",
+        "sha256": "3c4328beb151f5930011faa35d9254a201058a6d89efa0f3d943982e834d1219",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "seeds-a-59.png",
+        "sha256": "8122b95cc1036be5bfa6cfeea5297c3a4333de8472c82d28479db90ce9c20212",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "seeds-a-60.png",
+        "sha256": "b727b86a7796e21e23133ee985cf4cfb675865570ba09db2bec9041cbec66bef",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "seeds-a-61.png",
+        "sha256": "b4d81a8e972b6914f3a2a677f53123c0a3b0e102f456a55aef118c181ef8f300",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "seeds-a-62.png",
+        "sha256": "74d2609adc05930009a88d4d4d6d4c0d3069d92cb72daffd976691de40a5f9d2",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "seeds-a-63.png",
+        "sha256": "e80684b2ec62852ebf4de0f17b65f0f8bd1cc96a8b8b66f126100cd2595e8af3",
+        "width": 32,
+        "height": 32
+      }
+    ]
+  },
+  "stones-a": {
+    "id": "stones-a",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "e78631c2-a711-4d80-9988-12cad13fcd90",
+    "submittedAt": "2026-12-01T23:48:20.276Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-battle-decal.txt",
+          "text": "Class: one tiny flat detail lying on the ground of a strategy game's battlefield, seen from high above, so small and low that a soldier walks over it: calm, slightly less saturated than the ground around it, no outline or only a thin dark outline, flat colours with one shadow tone, no height and no cast shadow. It sits directly on the empty transparent background with nothing under it: no grass square, no soil disc."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: one tiny flat detail on a dry steppe seen from above, each image a different one of these: three small flat tan pebbles #b8a888 with #8a7c66 shadows; a small flat crack in dry pale brown earth #a08a60; a little flat patch of loose dusty soil #a88a5a; a few tiny pale stones scattered loosely; one small flat grey stone half sunk in the ground. Low and flat, about half of the image wide."
+        }
+      ],
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "seed": 225342,
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one tiny flat detail lying on the ground of a strategy game's battlefield, seen from high above, so small and low that a soldier walks over it: calm, slightly less saturated than the ground around it, no outline or only a thin dark outline, flat colours with one shadow tone, no height and no cast shadow. It sits directly on the empty transparent background with nothing under it: no grass square, no soil disc. Subject: one tiny flat detail on a dry steppe seen from above, each image a different one of these: three small flat tan pebbles #b8a888 with #8a7c66 shadows; a small flat crack in dry pale brown earth #a08a60; a little flat patch of loose dusty soil #a88a5a; a few tiny pale stones scattered loosely; one small flat grey stone half sunk in the ground. Low and flat, about half of the image wide. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, ground plate, grass square, soil disc, tile, badge, character, creature, building, tall plant, tree, boulder, rock pile, tall rock, gem, coin, skull, bone."
+    },
+    "at": "2026-12-01T23:50:30.243Z",
+    "candidates": [
+      {
+        "file": "stones-a-0.png",
+        "sha256": "7d3082871494c6da86ba6f92ce4f5d5e09fee972dadaee7995d8e0c0386bb49c",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "stones-a-1.png",
+        "sha256": "f483d4a63c98c6cc377b21645733b79b22fd35edbd62b09fe3e4d0c827faeba3",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "stones-a-2.png",
+        "sha256": "4852797a58792764b165001ea53dee1d68ecff07de6dafb04f35d96ddef6905b",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "stones-a-3.png",
+        "sha256": "5e815b8397c3a242f415f334a1515e2e0735fef232817e5a65a5f9d7fd26c25f",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "stones-a-4.png",
+        "sha256": "ba49cebb112fb7faf9e126265919e1a85b8fd0271015e8d134fdda4cf26470e0",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "stones-a-5.png",
+        "sha256": "0396fbaf132f43e0e1ef840ab161b21ae54973f00f9eb5943836e8bb9a889703",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "stones-a-6.png",
+        "sha256": "f7ac645781a6bc84296b1bd865607caf4fbe4e819398186550282db54e2fb044",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "stones-a-7.png",
+        "sha256": "caee0f8b457fd2ee712b4bd0a1b21a1b25d9d8ce34c1f66fd167f212bf657751",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "stones-a-8.png",
+        "sha256": "7d71283ddf375544c68e3b1a59b4f480c3a304500f98a1d019831bf3f7cb4c5f",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "stones-a-9.png",
+        "sha256": "3174d7ee2a7cb093d91fa54e95731f19d596039e5e8a294fa80c77aadde6716c",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "stones-a-10.png",
+        "sha256": "61becc6b982dcb7c17519c36862c91544083d89d3267f5fa9f08ec20b1ffb1ac",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "stones-a-11.png",
+        "sha256": "8d6f58d960c26e3b9000961c2e3e314d80d20eb975d9e81d811c3f108a9e8093",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "stones-a-12.png",
+        "sha256": "37c6bc781110e50ea15007bdaa2d94feae9344de35e098c64a66542a82a5c2d7",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "stones-a-13.png",
+        "sha256": "48ae2f0fa66cb150b9240b24654f98e540967109d44f917dfa95415711f3f42f",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "stones-a-14.png",
+        "sha256": "f4cc1188a990f09545d0c3e02da90143fa03e269d7399ebdc97cd2f6127c72ad",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "stones-a-15.png",
+        "sha256": "0712792effc7a65fbe00830746a69199361960cd5e0b737844dc5d628d52e841",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "stones-a-16.png",
+        "sha256": "5caa8e57b446b3435a98ec7843a96fc4d979180444ff0d1ec7b283bcf9ab1e00",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "stones-a-17.png",
+        "sha256": "ccd3228025fc6382df4f0d4ccab7852311ae5664b892091765220121845a9c15",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "stones-a-18.png",
+        "sha256": "58606c9e7ce094127da9a9aec489def9e0f1a3f1d2d43ab4a58737ae6eb5f020",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "stones-a-19.png",
+        "sha256": "9bfa25f4d507f0bc14b42623a3b1e105fb9f2253b3822163fe0d08a317bf6019",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "stones-a-20.png",
+        "sha256": "52370c947bde642d8bd79d4f81f65d46845c8c7c71705b568492db7fc544a52d",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "stones-a-21.png",
+        "sha256": "8d8e55c41d4e88bd75b578b2ad03ca7f3cbb19c73d6d36b038da25460467d7ba",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "stones-a-22.png",
+        "sha256": "8f3d61d878bcf4a0b2a527cba2ee585eb8176885c4e5912a5a49337d35c30bc9",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "stones-a-23.png",
+        "sha256": "b17141a49e7fb89fdc6d932b9e256744fdf41b2d143ab911cec361ae2b3843ad",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "stones-a-24.png",
+        "sha256": "0746420da3e6045fdc0b0010e740bf56f35f551684bb6564dc28a689ce561a20",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "stones-a-25.png",
+        "sha256": "fc4e4fd6b683b7e2ef4dce8b0184d71b34be4e779c01da17f50b53ca0fce2c68",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "stones-a-26.png",
+        "sha256": "727e624ff27e6fa7b4f1c9abd87913b5b8dbfb9e11152c5455da4b123da9802d",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "stones-a-27.png",
+        "sha256": "3b92631b9fdbfa53c1f9be353367da4e25d4f19297f94eb24555f6ec02030502",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "stones-a-28.png",
+        "sha256": "8d6f58d960c26e3b9000961c2e3e314d80d20eb975d9e81d811c3f108a9e8093",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "stones-a-29.png",
+        "sha256": "c6670e4220f3907bfb8a4916fc30aac9b6a003c4a1776ab830fe70561a35bb09",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "stones-a-30.png",
+        "sha256": "285cf693c7b053d06a9a235f37df4d1e502636dba4b202e0078a34da4e93c03e",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "stones-a-31.png",
+        "sha256": "a8e3289123a6f422b135fd7aa1ec5db85f9f23b93ecdf48d559b771b27463c9c",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "stones-a-32.png",
+        "sha256": "c51b5dfd8d71a5dbf69eaf03f91978fa5f3f6147369aaead2dca0134bfe90573",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "stones-a-33.png",
+        "sha256": "16d70c6c4a38008790e1f3b2656c3aa72a7b40033790ae6b56578370ddb2b703",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "stones-a-34.png",
+        "sha256": "b4aff6dcdae056c1f82f676d4c622e637a05d0701c0a2792eb361e1702dd181f",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "stones-a-35.png",
+        "sha256": "c6f0a38f6e75908f79554e18b3627838670bec6f8a982eac41429c53aefecc97",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "stones-a-36.png",
+        "sha256": "63c442ade7589d71c14c0b49e3bd9db9a63b074bdeba18a7e1245559f3653c87",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "stones-a-37.png",
+        "sha256": "b83bc493972d1b5797b013f609c090cbdd2b015ea55b62817bec9b0e91bf9edb",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "stones-a-38.png",
+        "sha256": "c6836efda00a375b7dde8c009840c1fdbbcb82d0bd23a6f8b7a84c4b777021bb",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "stones-a-39.png",
+        "sha256": "16b574de3b2c755f08b635ab37619b42a78f4399e63df4d6fc25df1f281fcbe1",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "stones-a-40.png",
+        "sha256": "b1456c47f15ee98371f08195bc34dbf7667139aab50f8248080e39df0a36169d",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "stones-a-41.png",
+        "sha256": "45c7330f49a2cd3c6f82b0349724426da81dfcddc5b0d386d5539f9d4430144d",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "stones-a-42.png",
+        "sha256": "3ee597c3bbe787af671171c4d3f4d7f194a261b4a4d083d91de3348383bc619e",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "stones-a-43.png",
+        "sha256": "fc7ffbdaaa0828133e3a3e5232f37826773460d5d2ecd081f1181229877cc5f0",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "stones-a-44.png",
+        "sha256": "5da06eb39ff40242c771ef8d2119a2d335ccd7bf8efb5647630c901d69bcc72b",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "stones-a-45.png",
+        "sha256": "311ca5dc2b04b8726963114a6cced1301e915590d7eae29173d1cc78eedcbea7",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "stones-a-46.png",
+        "sha256": "af61b56a7f2080f65ad6756c09aa70a6b9e09af4ab149b3165d599568770613f",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "stones-a-47.png",
+        "sha256": "1a7f678de9d2edbbb1d1155187e2417dddead0e73ebe89bad5a843a540c467da",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "stones-a-48.png",
+        "sha256": "23656b5cd4b24484c820e87a99b65267ef46cd58c41ce694c314e1c4268851ba",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "stones-a-49.png",
+        "sha256": "73c9cf515d7f48d15d3a5729df7f1214727851c99f7587f28f8a672d6fde6914",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "stones-a-50.png",
+        "sha256": "3c83b964d30b5c8f75110be46052f85873ef382f64019200b82188e4a3bfab81",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "stones-a-51.png",
+        "sha256": "ac3dd850674160650b805a9d989aeeaac3db2c8ede17426ca3d567b4dc96a649",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "stones-a-52.png",
+        "sha256": "7b86dc63c584d03ba4b275bb1e0a6fe8241c9e1a7213c594cc41998468dad3ff",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "stones-a-53.png",
+        "sha256": "c8c11a96ebc5966798e6573dc60ee1a952c27bfe8295b6694cf1ffa0628f5543",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "stones-a-54.png",
+        "sha256": "5cbdb32f7f9f22a49b04cae92649d0a2931636816a431fa2ad2cd9347b0b9a5c",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "stones-a-55.png",
+        "sha256": "2fa6c14266af2aa760d418cd07c0d0cb06b411c4be7e8d492e15aa8948a920d6",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "stones-a-56.png",
+        "sha256": "b7fb0b5ef3f90dd59441758f5b5ecaee7dcf43ba0adf473ed092e309d31f095e",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "stones-a-57.png",
+        "sha256": "cd6b499e85638b9773340cedcd7276593eb33526d800e8deccb9ed1874473015",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "stones-a-58.png",
+        "sha256": "32f94ce62a6b43e2e78d9fe4e2d2b85d2d157b2ea08e9b69dab0bec2445b3780",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "stones-a-59.png",
+        "sha256": "c0c24a05d6f881700e6257046b6d49c502cbe514c6c951a0c6e1fbf2cc334e96",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "stones-a-60.png",
+        "sha256": "fbf7ad954a0016263110ded48841da7f1acbca72a13a3c097bed30cecb8b2874",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "stones-a-61.png",
+        "sha256": "cb523c2bb2844ea7b70cb1ef5b63c4a31029a62ce2003830db6a7cd2f1b2f166",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "stones-a-62.png",
+        "sha256": "b781399aa192be271c63e9ed8fc8da868a2b4ac230f322620044f3a443915072",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "stones-a-63.png",
+        "sha256": "5a532ddb46bff9e6a4c99cbc9ea52ede1f4c45fb1e6c571c9aa490235cb14ad4",
+        "width": 32,
+        "height": 32
+      }
+    ]
+  },
+  "patch-a": {
+    "id": "patch-a",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "070eb3f6-acb4-49e4-9ca0-b520793a7ffc",
+    "submittedAt": "2026-12-01T23:50:30.378Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-battle-decal.txt",
+          "text": "Class: one tiny flat detail lying on the ground of a strategy game's battlefield, seen from high above, so small and low that a soldier walks over it: calm, slightly less saturated than the ground around it, no outline or only a thin dark outline, flat colours with one shadow tone, no height and no cast shadow. It sits directly on the empty transparent background with nothing under it: no grass square, no soil disc."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: one flat irregular patch of bare trodden dusty earth seen from straight above, worn into a dry straw-grass steppe by many feet: dry pale brown soil #a8885a with a few darker #866a44 spots, a few fine cracks and two or three tiny pebbles, soft ragged edges with small lobes and bites, no outline line, no height. It fills about four fifths of the image."
+        }
+      ],
+      "image_size": {
+        "width": 80,
+        "height": 48
+      },
+      "no_background": true,
+      "seed": 225343,
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one tiny flat detail lying on the ground of a strategy game's battlefield, seen from high above, so small and low that a soldier walks over it: calm, slightly less saturated than the ground around it, no outline or only a thin dark outline, flat colours with one shadow tone, no height and no cast shadow. It sits directly on the empty transparent background with nothing under it: no grass square, no soil disc. Subject: one flat irregular patch of bare trodden dusty earth seen from straight above, worn into a dry straw-grass steppe by many feet: dry pale brown soil #a8885a with a few darker #866a44 spots, a few fine cracks and two or three tiny pebbles, soft ragged edges with small lobes and bites, no outline line, no height. It fills about four fifths of the image. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, ground plate, grass square, soil disc, tile, badge, character, creature, building, tall plant, tree, hole, pit, puddle, water, mud, road, rock, grass blades, outline."
+    },
+    "at": "2026-12-01T23:51:58.261Z",
+    "candidates": [
+      {
+        "file": "patch-a-0.png",
+        "sha256": "11e660a499d95dd688c668ab005c1fa308e41d0b6e02a4a805a359ce1defbc2b",
+        "width": 80,
+        "height": 48
+      },
+      {
+        "file": "patch-a-1.png",
+        "sha256": "ebee5380f740468afa46862681d00aa9c88dd309bcefd0aae5220f86f79a9819",
+        "width": 80,
+        "height": 48
+      },
+      {
+        "file": "patch-a-2.png",
+        "sha256": "990fd7090e7bffb653fa2c96666c94216579ec5c42365d57a4f7da5088dc7431",
+        "width": 80,
+        "height": 48
+      },
+      {
+        "file": "patch-a-3.png",
+        "sha256": "7e55820c0fe944d82d28e90176eaa9dd1608b7266a8154c3586596b66e16d1b2",
+        "width": 80,
+        "height": 48
+      },
+      {
+        "file": "patch-a-4.png",
+        "sha256": "cd8c0a70e8f2a58adbee7904ab4551be7ca484f01da42fb20110a1960679f58a",
+        "width": 80,
+        "height": 48
+      },
+      {
+        "file": "patch-a-5.png",
+        "sha256": "55f17167d838ac0b82881886b25c42c566006822254bec38a2f4074bf099d98c",
+        "width": 80,
+        "height": 48
+      },
+      {
+        "file": "patch-a-6.png",
+        "sha256": "99da09c9807341322cfe3a21269f439cff2198259c2245f1053b2f4b1b05c8df",
+        "width": 80,
+        "height": 48
+      },
+      {
+        "file": "patch-a-7.png",
+        "sha256": "ffca581c51cbaeaaf17dc8adbc989bf610450930b2810d7b325d4877e84c5382",
+        "width": 80,
+        "height": 48
+      },
+      {
+        "file": "patch-a-8.png",
+        "sha256": "37b751f53d8b5d889ffc747acb14631c9a98ecd0010c10841afce2de486678b9",
+        "width": 80,
+        "height": 48
+      },
+      {
+        "file": "patch-a-9.png",
+        "sha256": "880792cb11013a261630e4e4068f8290e63b0c350465f07e2c1ca99857d2517b",
+        "width": 80,
+        "height": 48
+      },
+      {
+        "file": "patch-a-10.png",
+        "sha256": "8ab391db1c9c83c331e1f5baf5139627dc7054bef33fa538d648705970da7eb0",
+        "width": 80,
+        "height": 48
+      },
+      {
+        "file": "patch-a-11.png",
+        "sha256": "5f8231b08d46c3344b10eaac122b57d6fb33c39babf03b0b636b415683e5fdcf",
+        "width": 80,
+        "height": 48
+      },
+      {
+        "file": "patch-a-12.png",
+        "sha256": "4b732c170c2d90d9808197d2a89db75cc630a10918105157c1e6768a8890dd62",
+        "width": 80,
+        "height": 48
+      },
+      {
+        "file": "patch-a-13.png",
+        "sha256": "0e898008b37300a1a3fb9c2249528ac3cae34f5240a776758fb1baa73504d4e9",
+        "width": 80,
+        "height": 48
+      },
+      {
+        "file": "patch-a-14.png",
+        "sha256": "1637f20c769785af474c906375288457056c182da3f91d175e560e86389cd5fd",
+        "width": 80,
+        "height": 48
+      },
+      {
+        "file": "patch-a-15.png",
+        "sha256": "e93aae9a7e177c3cfaf9f2f293a6cc3fa93c69ae0bd591fb915558c15f36fb23",
+        "width": 80,
+        "height": 48
+      }
+    ]
+  },
+  "crags-v3": {
+    "id": "crags-v3",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "b6dd8a51-d955-4da3-84c8-05829211ed27",
+    "submittedAt": "2026-12-01T23:56:57.418Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/class-battle-backdrop.txt",
+          "text": "Class: one piece of far horizon scenery for the backdrop of a strategy game's battlefield, seen from far away at eye level: a long low range whose foot is a straight flat line along the bottom edge of the image and whose top is an uneven skyline, everything above it empty transparent background. Chunky flat colours with one shadow tone, soft calm far shapes, a thin dark outline only along the outer skyline, paler and less saturated than anything standing on the battlefield, like distant scenery in the afternoon sun."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: far away dry steppe on the horizon filling only the lower half of the image, lit from the left with their right faces in shadow: two small groups of low rounded weathered pale tan rocks #bfae88 with #9e8e72 shadows sitting on the crests of soft low rolling pale straw-grass downs #cbbd84 with #ad9f70 shadows, a few tiny olive shrubs #7f7e52, a thin soft outline along the skyline, the foot a straight line along the whole bottom edge of the image."
+        }
+      ],
+      "style_image": {
+        "source": "file art/masters/battle-grass/hills-e-0.png sha256 be6010388d0a20ef3de75e7cdb32babc04df42c5161b1cc55bc5f5527352d954",
+        "usage": "copy only the calm far-away look: the pale soft flat colours with one shadow tone, the thin dark outline along the skyline only, the pixel size and the straight foot along the bottom edge; not the subject and not the green colours"
+      },
+      "image_size": {
+        "width": 512,
+        "height": 128
+      },
+      "no_background": true,
+      "seed": 225154,
+      "style_options": {
+        "color_palette": false,
+        "outline": true,
+        "detail": true,
+        "shading": true
+      },
+      "description": "Class: one piece of far horizon scenery for the backdrop of a strategy game's battlefield, seen from far away at eye level: a long low range whose foot is a straight flat line along the bottom edge of the image and whose top is an uneven skyline, everything above it empty transparent background. Chunky flat colours with one shadow tone, soft calm far shapes, a thin dark outline only along the outer skyline, paler and less saturated than anything standing on the battlefield, like distant scenery in the afternoon sun. Subject: far away dry steppe on the horizon filling only the lower half of the image, lit from the left with their right faces in shadow: two small groups of low rounded weathered pale tan rocks #bfae88 with #9e8e72 shadows sitting on the crests of soft low rolling pale straw-grass downs #cbbd84 with #ad9f70 shadows, a few tiny olive shrubs #7f7e52, a thin soft outline along the skyline, the foot a straight line along the whole bottom edge of the image. Must not include: castle, town, house, building, road, path, people, character, creature, animal, flag, text, letters, frame, border, sky, cloud, sun, ground plate, floating island, cliff underside, person, platform, ledge, plateau, cliff, soil layer, fence, green grass, thick black outline."
+    },
+    "at": "2026-12-01T23:58:04.236Z",
+    "candidates": [
+      {
+        "file": "crags-v3-0.png",
+        "sha256": "8d03c93e2ee696c31d4ef44a9a9682eafb3441016c195960ef235e8872f48d94",
+        "width": 512,
+        "height": 128
+      }
+    ]
+  },
+  "kurgan-v2": {
+    "id": "kurgan-v2",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "d464a0e3-0fe9-4d61-9343-8e5d0063c30d",
+    "submittedAt": "2026-12-01T23:58:04.344Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/class-battle-backdrop.txt",
+          "text": "Class: one piece of far horizon scenery for the backdrop of a strategy game's battlefield, seen from far away at eye level: a long low range whose foot is a straight flat line along the bottom edge of the image and whose top is an uneven skyline, everything above it empty transparent background. Chunky flat colours with one shadow tone, soft calm far shapes, a thin dark outline only along the outer skyline, paler and less saturated than anything standing on the battlefield, like distant scenery in the afternoon sun."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: far away open dry steppe on the horizon filling only the lower half of the image, lit from the left with the right-hand slopes in shadow: long low rolling pale straw-grass downs #cbbd84 with #ad9f70 shadows, two smooth round grassy burial mounds rising from them, a tiny grey standing stone on one, a few tiny olive shrubs #7f7e52 and a far paler range #d6cca4 behind, the foot a straight line along the whole bottom edge of the image."
+        }
+      ],
+      "style_image": {
+        "source": "file art/masters/battle-grass/hills-e-0.png sha256 be6010388d0a20ef3de75e7cdb32babc04df42c5161b1cc55bc5f5527352d954",
+        "usage": "copy only the calm far-away look: the pale soft flat colours with one shadow tone, the thin dark outline along the skyline only, the pixel size and the straight foot along the bottom edge; not the subject and not the green colours"
+      },
+      "image_size": {
+        "width": 512,
+        "height": 128
+      },
+      "no_background": true,
+      "seed": 225155,
+      "style_options": {
+        "color_palette": false,
+        "outline": true,
+        "detail": true,
+        "shading": true
+      },
+      "description": "Class: one piece of far horizon scenery for the backdrop of a strategy game's battlefield, seen from far away at eye level: a long low range whose foot is a straight flat line along the bottom edge of the image and whose top is an uneven skyline, everything above it empty transparent background. Chunky flat colours with one shadow tone, soft calm far shapes, a thin dark outline only along the outer skyline, paler and less saturated than anything standing on the battlefield, like distant scenery in the afternoon sun. Subject: far away open dry steppe on the horizon filling only the lower half of the image, lit from the left with the right-hand slopes in shadow: long low rolling pale straw-grass downs #cbbd84 with #ad9f70 shadows, two smooth round grassy burial mounds rising from them, a tiny grey standing stone on one, a few tiny olive shrubs #7f7e52 and a far paler range #d6cca4 behind, the foot a straight line along the whole bottom edge of the image. Must not include: castle, town, house, building, road, path, people, character, creature, animal, flag, text, letters, frame, border, sky, cloud, sun, ground plate, floating island, cliff underside, person, platform, ledge, soil layer, fence, green grass, thick black outline."
+    },
+    "at": "2026-12-01T23:59:41.927Z",
+    "candidates": [
+      {
+        "file": "kurgan-v2-0.png",
+        "sha256": "2d8a73fb92b66f2974239228c02048b6ff85ccf52909138ce7fa2a6bf87960e0",
+        "width": 512,
+        "height": 128
+      }
+    ]
+  },
+  "downs-t1": {
+    "id": "downs-t1",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "fb7a7ac6-09f2-4aa6-8104-bc1b74c2b7bf",
+    "submittedAt": "2026-12-02T00:02:43.245Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/class-battle-backdrop.txt",
+          "text": "Class: one piece of far horizon scenery for the backdrop of a strategy game's battlefield, seen from far away at eye level: a long low range whose foot is a straight flat line along the bottom edge of the image and whose top is an uneven skyline, everything above it empty transparent background. Chunky flat colours with one shadow tone, soft calm far shapes, a thin dark outline only along the outer skyline, paler and less saturated than anything standing on the battlefield, like distant scenery in the afternoon sun."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: far away open dry steppe on the horizon, lit from the left with the right-hand slopes in shadow: a low range of soft rolling downs of pale dry straw-coloured grass #cbbd84 with #ad9f70 shadows, a paler range of sandy downs #d6cca4 behind, a few tiny olive shrubs #7f7e52. It fills only the lower half of the image. The range rises gently out of the foot near the left edge of the image and sinks back down to the foot near the right edge, so the far left and far right ends of the image are empty above a thin strip of foot."
+        }
+      ],
+      "style_image": {
+        "source": "file art/masters/battle-grass/hills-e-0.png sha256 be6010388d0a20ef3de75e7cdb32babc04df42c5161b1cc55bc5f5527352d954",
+        "usage": "copy only the calm far-away look: the pale soft flat colours with one shadow tone, the thin dark outline along the skyline only, the pixel size and the straight foot along the bottom edge; not the subject and not the green colours"
+      },
+      "image_size": {
+        "width": 512,
+        "height": 128
+      },
+      "no_background": true,
+      "seed": 225156,
+      "style_options": {
+        "color_palette": false,
+        "outline": true,
+        "detail": true,
+        "shading": true
+      },
+      "description": "Class: one piece of far horizon scenery for the backdrop of a strategy game's battlefield, seen from far away at eye level: a long low range whose foot is a straight flat line along the bottom edge of the image and whose top is an uneven skyline, everything above it empty transparent background. Chunky flat colours with one shadow tone, soft calm far shapes, a thin dark outline only along the outer skyline, paler and less saturated than anything standing on the battlefield, like distant scenery in the afternoon sun. Subject: far away open dry steppe on the horizon, lit from the left with the right-hand slopes in shadow: a low range of soft rolling downs of pale dry straw-coloured grass #cbbd84 with #ad9f70 shadows, a paler range of sandy downs #d6cca4 behind, a few tiny olive shrubs #7f7e52. It fills only the lower half of the image. The range rises gently out of the foot near the left edge of the image and sinks back down to the foot near the right edge, so the far left and far right ends of the image are empty above a thin strip of foot. Must not include: castle, town, house, building, road, path, people, character, creature, animal, flag, text, letters, frame, border, sky, cloud, sun, ground plate, floating island, cliff underside, person, platform, ledge, soil layer, thick black outline."
+    },
+    "at": "2026-12-02T00:05:08.088Z",
+    "candidates": [
+      {
+        "file": "downs-t1-0.png",
+        "sha256": "e275dfb3563cd339ec39f2c8b00d404690a672f312df230cbc56f4556eea4d36",
+        "width": 512,
+        "height": 128
+      }
+    ]
+  },
+  "downs-t2": {
+    "id": "downs-t2",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "e9311a66-7348-4665-b48b-9faa7cefb819",
+    "submittedAt": "2026-12-02T00:05:08.201Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/class-battle-backdrop.txt",
+          "text": "Class: one piece of far horizon scenery for the backdrop of a strategy game's battlefield, seen from far away at eye level: a long low range whose foot is a straight flat line along the bottom edge of the image and whose top is an uneven skyline, everything above it empty transparent background. Chunky flat colours with one shadow tone, soft calm far shapes, a thin dark outline only along the outer skyline, paler and less saturated than anything standing on the battlefield, like distant scenery in the afternoon sun."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: far away open dry steppe on the horizon, lit from the left with the right-hand slopes in shadow: one broad low rounded down of pale straw-coloured grass #cbbd84 with #ad9f70 shadows with a few small weathered tan rocks #bfae88 on its crest and a few tiny olive shrubs #7f7e52. It fills only the lower half of the image. The range rises gently out of the foot near the left edge of the image and sinks back down to the foot near the right edge, so the far left and far right ends of the image are empty above a thin strip of foot."
+        }
+      ],
+      "style_image": {
+        "source": "file art/masters/battle-grass/hills-e-0.png sha256 be6010388d0a20ef3de75e7cdb32babc04df42c5161b1cc55bc5f5527352d954",
+        "usage": "copy only the calm far-away look: the pale soft flat colours with one shadow tone, the thin dark outline along the skyline only, the pixel size and the straight foot along the bottom edge; not the subject and not the green colours"
+      },
+      "image_size": {
+        "width": 512,
+        "height": 128
+      },
+      "no_background": true,
+      "seed": 225157,
+      "style_options": {
+        "color_palette": false,
+        "outline": true,
+        "detail": true,
+        "shading": true
+      },
+      "description": "Class: one piece of far horizon scenery for the backdrop of a strategy game's battlefield, seen from far away at eye level: a long low range whose foot is a straight flat line along the bottom edge of the image and whose top is an uneven skyline, everything above it empty transparent background. Chunky flat colours with one shadow tone, soft calm far shapes, a thin dark outline only along the outer skyline, paler and less saturated than anything standing on the battlefield, like distant scenery in the afternoon sun. Subject: far away open dry steppe on the horizon, lit from the left with the right-hand slopes in shadow: one broad low rounded down of pale straw-coloured grass #cbbd84 with #ad9f70 shadows with a few small weathered tan rocks #bfae88 on its crest and a few tiny olive shrubs #7f7e52. It fills only the lower half of the image. The range rises gently out of the foot near the left edge of the image and sinks back down to the foot near the right edge, so the far left and far right ends of the image are empty above a thin strip of foot. Must not include: castle, town, house, building, road, path, people, character, creature, animal, flag, text, letters, frame, border, sky, cloud, sun, ground plate, floating island, cliff underside, person, platform, ledge, soil layer, thick black outline."
+    },
+    "at": "2026-12-02T00:07:01.907Z",
+    "candidates": [
+      {
+        "file": "downs-t2-0.png",
+        "sha256": "75ae74e01f85543fec579830fae701053c2be8ec20db7e6d9f44b02d2edc5023",
+        "width": 512,
+        "height": 128
+      }
+    ]
+  },
+  "crags-t1": {
+    "id": "crags-t1",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "099c46b9-0777-44cc-b6ff-b28da5128cd1",
+    "submittedAt": "2026-12-02T00:09:20.132Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/class-battle-backdrop.txt",
+          "text": "Class: one piece of far horizon scenery for the backdrop of a strategy game's battlefield, seen from far away at eye level: a long low range whose foot is a straight flat line along the bottom edge of the image and whose top is an uneven skyline, everything above it empty transparent background. Chunky flat colours with one shadow tone, soft calm far shapes, a thin dark outline only along the outer skyline, paler and less saturated than anything standing on the battlefield, like distant scenery in the afternoon sun."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: far away dry steppe on the horizon, lit from the left with their right faces in shadow: a long low range of soft rolling pale straw-grass downs #cbbd84 with #ad9f70 shadows with two small groups of low rounded weathered pale tan rocks #bfae88 with #9e8e72 shadows on its crests and a few tiny olive shrubs #7f7e52. It fills only the lower half of the image, about two thirds of the image wide. The range rises gently out of the foot near the left edge of the image and sinks back down to the foot near the right edge, so the far left and far right ends of the image are empty above a thin strip of foot."
+        }
+      ],
+      "style_image": {
+        "source": "file art/masters/battle-grass/hills-e-0.png sha256 be6010388d0a20ef3de75e7cdb32babc04df42c5161b1cc55bc5f5527352d954",
+        "usage": "copy only the calm far-away look: the pale soft flat colours with one shadow tone, the thin dark outline along the skyline only, the pixel size and the straight foot along the bottom edge; not the subject and not the green colours"
+      },
+      "image_size": {
+        "width": 512,
+        "height": 128
+      },
+      "no_background": true,
+      "seed": 225158,
+      "style_options": {
+        "color_palette": false,
+        "outline": true,
+        "detail": true,
+        "shading": true
+      },
+      "description": "Class: one piece of far horizon scenery for the backdrop of a strategy game's battlefield, seen from far away at eye level: a long low range whose foot is a straight flat line along the bottom edge of the image and whose top is an uneven skyline, everything above it empty transparent background. Chunky flat colours with one shadow tone, soft calm far shapes, a thin dark outline only along the outer skyline, paler and less saturated than anything standing on the battlefield, like distant scenery in the afternoon sun. Subject: far away dry steppe on the horizon, lit from the left with their right faces in shadow: a long low range of soft rolling pale straw-grass downs #cbbd84 with #ad9f70 shadows with two small groups of low rounded weathered pale tan rocks #bfae88 with #9e8e72 shadows on its crests and a few tiny olive shrubs #7f7e52. It fills only the lower half of the image, about two thirds of the image wide. The range rises gently out of the foot near the left edge of the image and sinks back down to the foot near the right edge, so the far left and far right ends of the image are empty above a thin strip of foot. Must not include: castle, town, house, building, road, path, people, character, creature, animal, flag, text, letters, frame, border, sky, cloud, sun, ground plate, floating island, cliff underside, person, platform, ledge, soil layer, thick black outline."
+    },
+    "at": "2026-12-02T00:10:42.099Z",
+    "candidates": [
+      {
+        "file": "crags-t1-0.png",
+        "sha256": "04ccc503f5661243ef239221b5086e95be3e4df24d80d54ed669a29bbbbfc92f",
+        "width": 512,
+        "height": 128
+      }
+    ]
+  },
+  "kurgan-t1": {
+    "id": "kurgan-t1",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "90c02efc-d0db-4e53-8f4a-5f97a2d5825d",
+    "submittedAt": "2026-12-02T00:10:42.200Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/class-battle-backdrop.txt",
+          "text": "Class: one piece of far horizon scenery for the backdrop of a strategy game's battlefield, seen from far away at eye level: a long low range whose foot is a straight flat line along the bottom edge of the image and whose top is an uneven skyline, everything above it empty transparent background. Chunky flat colours with one shadow tone, soft calm far shapes, a thin dark outline only along the outer skyline, paler and less saturated than anything standing on the battlefield, like distant scenery in the afternoon sun."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: far away open dry steppe on the horizon, lit from the left with the right-hand slopes in shadow: a long low range of soft rolling pale straw-grass downs #cbbd84 with #ad9f70 shadows with two smooth round grassy burial mounds rising from it, a far paler range #d6cca4 peeking behind, a few tiny olive shrubs #7f7e52. It fills only the lower half of the image, about two thirds of the image wide. The range rises gently out of the foot near the left edge of the image and sinks back down to the foot near the right edge, so the far left and far right ends of the image are empty above a thin strip of foot."
+        }
+      ],
+      "style_image": {
+        "source": "file art/masters/battle-grass/hills-e-0.png sha256 be6010388d0a20ef3de75e7cdb32babc04df42c5161b1cc55bc5f5527352d954",
+        "usage": "copy only the calm far-away look: the pale soft flat colours with one shadow tone, the thin dark outline along the skyline only, the pixel size and the straight foot along the bottom edge; not the subject and not the green colours"
+      },
+      "image_size": {
+        "width": 512,
+        "height": 128
+      },
+      "no_background": true,
+      "seed": 225159,
+      "style_options": {
+        "color_palette": false,
+        "outline": true,
+        "detail": true,
+        "shading": true
+      },
+      "description": "Class: one piece of far horizon scenery for the backdrop of a strategy game's battlefield, seen from far away at eye level: a long low range whose foot is a straight flat line along the bottom edge of the image and whose top is an uneven skyline, everything above it empty transparent background. Chunky flat colours with one shadow tone, soft calm far shapes, a thin dark outline only along the outer skyline, paler and less saturated than anything standing on the battlefield, like distant scenery in the afternoon sun. Subject: far away open dry steppe on the horizon, lit from the left with the right-hand slopes in shadow: a long low range of soft rolling pale straw-grass downs #cbbd84 with #ad9f70 shadows with two smooth round grassy burial mounds rising from it, a far paler range #d6cca4 peeking behind, a few tiny olive shrubs #7f7e52. It fills only the lower half of the image, about two thirds of the image wide. The range rises gently out of the foot near the left edge of the image and sinks back down to the foot near the right edge, so the far left and far right ends of the image are empty above a thin strip of foot. Must not include: castle, town, house, building, road, path, people, character, creature, animal, flag, text, letters, frame, border, sky, cloud, sun, ground plate, floating island, cliff underside, person, platform, ledge, soil layer, thick black outline."
+    },
+    "at": "2026-12-02T00:12:09.935Z",
+    "candidates": [
+      {
+        "file": "kurgan-t1-0.png",
+        "sha256": "7e00979b0a5817e4a5aa909fdfb2c1b4761003186a19d9ddc26faf0028bdff76",
+        "width": 512,
+        "height": 128
+      }
+    ]
+  }
+}

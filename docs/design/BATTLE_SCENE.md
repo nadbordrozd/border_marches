@@ -151,7 +151,11 @@ tests in `tests/render/battle/scenery.test.ts`).
 terrain: `sky` (bands), `far` (far-ground tone), `horizon`, `clouds`,
 `obstacles`, `decals`, `patches`, `edges`. A follow-up bead adds a row and
 its art; no code changes. A terrain without a row keeps today's look; the
-heroes show on every land battle.
+heroes show on every land battle. Since bead bzc.225 all ten ground
+terrains have a row (a test checks it); the older look stays only as the
+fallback for a terrain added later (tested through a stubbed lookup), and
+the per-terrain fallback obstacles of the badlands, volcanic field and
+chocolate are gone with their rows.
 
 ## 6. Variants and follow-up work
 
@@ -185,6 +189,20 @@ Estimate per terrain: 5 Pixen calls (3 horizon kept of about 5, a cloud)
 US$0.05, 2-3 v2 calls for obstacles US$0.25, 2 v2 calls for decals and
 patches US$0.17: about **US$0.50 a terrain, US$4.50 for nine** (about 60
 generations each).
+
+**Jungle, swamp and steppe (bead `border_marches-bzc.225`, done).** Sets
+`battle-jungle`, `battle-swamp`, `battle-steppe`; rows in
+`BATTLE_SCENERY`, files in `public/assets/battle/<terrain>/`.
+
+| Terrain | Sky, far tone                                                      | Horizon                                                                                                                   | Obstacles (one hex)                                                                                                    | Decals, patches, edges                                                                                                                                                                                     |
+| ------- | ------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Jungle  | humid blue to a pale haze; far `#7fae88`; one billowing cloud      | a distant volcano cone over the canopy, a sparse belt of palms and emergent trees, a low jungle mound, a low canopy strip | palm, cycad, tree fern, vine-wrapped jungle tree, giant fern, mossy boulders, red mushrooms, vine stump, elephant ears | orchids, red flowers, fallen leaves, fern fronds, mud, puddle, mossy pebbles, a root, dinosaur footprints and tracks; 4 mud patches; gnarled tree, cycad, fern, crag, elephant ears beside the field       |
+| Swamp   | overcast grey-green; far `#7a7e62`; a grey cloud                   | mossy bald cypresses, peat hummocks with willows and a cypress, low cypresses and hummocks                                | bald cypress, willow, dead snag, mangrove, reeds and cattails, peat hummocks, cypress stump, mossy log, mossy rock     | puddles, lily pads, duckweed, bog cotton, reed blades, peat clods, mossy pebbles, a root, a mud crack, moss; 4 wet mud patches; cypress, reeds, hummock, log and rock beside the field                     |
+| Steppe  | wide pale blue to a warm haze; far `#c4b886`; two long thin clouds | soft straw downs, a low hill with a lone oak, straw downs with weathered rocks                                            | spreading oak, twin birches, windswept tree, wild pear, thornbush, cairn, sandstone boulder, standing stone            | seed heads, thistles, yellow and white flowers, feather grass, dry blades, pebbles, a crack, a flat stone, soil, gravel; 4 bare-earth patches; oak, shrub, thornbush, rock, feather grass beside the field |
+
+The swamp no longer borrows the jungle's palms and the snow's grey rocks
+(the swamp part of bead bzc.204). The jungle is the Lost World's home: the
+volcano, the cycads and tree ferns and the dinosaur tracks say so.
 
 **Volcanic, snow and frosting (bead `border_marches-bzc.227`, done).**
 Each row has 3 horizon pieces, a cloud, 9 obstacles, 10-11 decals, 3-4

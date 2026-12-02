@@ -1,0 +1,952 @@
+{
+  "downs-a#0": {
+    "verdict": "REJECTED",
+    "notes": "dark brown silhouettes, a castle and a sun",
+    "at": "2026-12-01T23:39:33.541Z"
+  },
+  "oak-a#0": {
+    "verdict": "REJECTED",
+    "notes": "a savanna acacia, a sun and a floating dark band",
+    "at": "2026-12-01T23:39:33.592Z"
+  },
+  "crags-a#0": {
+    "verdict": "REJECTED",
+    "notes": "a platformer level with stumps and a soil layer",
+    "at": "2026-12-01T23:39:33.644Z"
+  },
+  "cloud-a#0": {
+    "verdict": "REJECTED",
+    "notes": "candy blobs and two faces, not a cloud",
+    "at": "2026-12-01T23:39:33.692Z"
+  },
+  "downs-b#0": {
+    "verdict": "REJECTED",
+    "notes": "orange desert dunes under a dark mountain over a soil strip",
+    "at": "2026-12-01T23:39:33.742Z"
+  },
+  "oak-b#0": {
+    "verdict": "REJECTED",
+    "notes": "a fake checkerboard baked in as the sky",
+    "at": "2026-12-01T23:39:33.791Z"
+  },
+  "crags-b#0": {
+    "verdict": "REJECTED",
+    "notes": "pixel-noise clouds baked in, glaring yellow-white crags",
+    "at": "2026-12-01T23:39:33.841Z"
+  },
+  "downs-v2#0": {
+    "verdict": "REJECTED",
+    "notes": "near full-height ends and a frame line: a vertical step where pieces overlap in the game; replaced by downs-t1",
+    "at": "2026-12-02T00:09:57.337Z"
+  },
+  "cloud-b#0": {
+    "verdict": "REJECTED",
+    "notes": "a smiling cloud face",
+    "at": "2026-12-01T23:39:33.940Z"
+  },
+  "trees-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "edge look: round dull olive oak (beside the field)",
+    "at": "2026-12-01T23:45:45.371Z"
+  },
+  "trees-a#1": {
+    "verdict": "REJECTED",
+    "notes": "a thin single birch, too slight to read as blocking",
+    "at": "2026-12-01T23:45:45.421Z"
+  },
+  "trees-a#2": {
+    "verdict": "ACCEPTED",
+    "notes": "obstacle: windswept tree, crown swept to one side",
+    "at": "2026-12-01T23:45:45.472Z"
+  },
+  "trees-a#3": {
+    "verdict": "ACCEPTED",
+    "notes": "obstacle: scrubby wild pear with a grey-green crown and a twisted trunk",
+    "at": "2026-12-01T23:45:45.525Z"
+  },
+  "trees-a#4": {
+    "verdict": "ACCEPTED",
+    "notes": "obstacle: spreading steppe oak on a forked trunk",
+    "at": "2026-12-01T23:45:45.575Z"
+  },
+  "trees-a#5": {
+    "verdict": "ACCEPTED",
+    "notes": "obstacle: twin white birches with yellow-green crowns",
+    "at": "2026-12-01T23:45:45.642Z"
+  },
+  "trees-a#6": {
+    "verdict": "REJECTED",
+    "notes": "leans hard, a copy of #2",
+    "at": "2026-12-01T23:45:45.711Z"
+  },
+  "trees-a#7": {
+    "verdict": "ACCEPTED",
+    "notes": "edge look: a bushy shrub-tree (beside the field)",
+    "at": "2026-12-01T23:45:45.783Z"
+  },
+  "trees-a#8": {
+    "verdict": "REJECTED",
+    "notes": "gnarled tree too thin in the crown",
+    "at": "2026-12-01T23:45:45.843Z"
+  },
+  "props-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "edge look: dry thornbush (beside the field)",
+    "at": "2026-12-01T23:45:45.904Z"
+  },
+  "props-a#1": {
+    "verdict": "REJECTED",
+    "notes": "a flat tangle of twigs, weak silhouette",
+    "at": "2026-12-01T23:45:45.966Z"
+  },
+  "props-a#2": {
+    "verdict": "ACCEPTED",
+    "notes": "obstacle: dense dry thornbush",
+    "at": "2026-12-01T23:45:46.031Z"
+  },
+  "props-a#3": {
+    "verdict": "REJECTED",
+    "notes": "a third thornbush",
+    "at": "2026-12-01T23:45:46.091Z"
+  },
+  "props-a#4": {
+    "verdict": "REJECTED",
+    "notes": "a cairn like #5, lumpier",
+    "at": "2026-12-01T23:45:46.146Z"
+  },
+  "props-a#5": {
+    "verdict": "ACCEPTED",
+    "notes": "obstacle: cairn of flat tan stones",
+    "at": "2026-12-01T23:45:46.199Z"
+  },
+  "props-a#6": {
+    "verdict": "REJECTED",
+    "notes": "a third cairn",
+    "at": "2026-12-01T23:45:46.250Z"
+  },
+  "props-a#7": {
+    "verdict": "REJECTED",
+    "notes": "a fourth cairn",
+    "at": "2026-12-01T23:45:46.301Z"
+  },
+  "props-a#8": {
+    "verdict": "ACCEPTED",
+    "notes": "edge look: tan sandstone block (beside the field)",
+    "at": "2026-12-01T23:45:46.352Z"
+  },
+  "props-a#9": {
+    "verdict": "ACCEPTED",
+    "notes": "obstacle: angular tan sandstone boulder",
+    "at": "2026-12-01T23:45:46.404Z"
+  },
+  "props-a#10": {
+    "verdict": "REJECTED",
+    "notes": "a third sandstone boulder",
+    "at": "2026-12-01T23:45:46.455Z"
+  },
+  "props-a#11": {
+    "verdict": "REJECTED",
+    "notes": "a fourth sandstone boulder",
+    "at": "2026-12-01T23:45:46.504Z"
+  },
+  "props-a#12": {
+    "verdict": "REJECTED",
+    "notes": "a standing stone like #13, flatter shading",
+    "at": "2026-12-01T23:45:46.554Z"
+  },
+  "props-a#13": {
+    "verdict": "ACCEPTED",
+    "notes": "obstacle: weathered standing stone",
+    "at": "2026-12-01T23:45:46.606Z"
+  },
+  "props-a#14": {
+    "verdict": "ACCEPTED",
+    "notes": "edge look: tall dry feather grass (beside the field; too soft to read as blocking)",
+    "at": "2026-12-01T23:45:46.662Z"
+  },
+  "props-a#15": {
+    "verdict": "REJECTED",
+    "notes": "a copy of the feather grass #14",
+    "at": "2026-12-01T23:45:46.714Z"
+  },
+  "seeds-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "decal: pale seed heads",
+    "at": "2026-12-01T23:49:49.968Z"
+  },
+  "seeds-a#1": {
+    "verdict": "REJECTED",
+    "notes": "not picked: six distinct looks suffice; a near repeat, too busy, or reads as standing up",
+    "at": "2026-12-01T23:49:50.060Z"
+  },
+  "seeds-a#2": {
+    "verdict": "REJECTED",
+    "notes": "not picked: six distinct looks suffice; a near repeat, too busy, or reads as standing up",
+    "at": "2026-12-01T23:49:50.148Z"
+  },
+  "seeds-a#3": {
+    "verdict": "REJECTED",
+    "notes": "not picked: six distinct looks suffice; a near repeat, too busy, or reads as standing up",
+    "at": "2026-12-01T23:49:50.237Z"
+  },
+  "seeds-a#4": {
+    "verdict": "REJECTED",
+    "notes": "not picked: six distinct looks suffice; a near repeat, too busy, or reads as standing up",
+    "at": "2026-12-01T23:49:50.323Z"
+  },
+  "seeds-a#5": {
+    "verdict": "ACCEPTED",
+    "notes": "decal: purple thistles",
+    "at": "2026-12-01T23:49:50.412Z"
+  },
+  "seeds-a#6": {
+    "verdict": "REJECTED",
+    "notes": "not picked: six distinct looks suffice; a near repeat, too busy, or reads as standing up",
+    "at": "2026-12-01T23:49:50.501Z"
+  },
+  "seeds-a#7": {
+    "verdict": "REJECTED",
+    "notes": "not picked: six distinct looks suffice; a near repeat, too busy, or reads as standing up",
+    "at": "2026-12-01T23:49:50.586Z"
+  },
+  "seeds-a#8": {
+    "verdict": "REJECTED",
+    "notes": "not picked: six distinct looks suffice; a near repeat, too busy, or reads as standing up",
+    "at": "2026-12-01T23:49:50.677Z"
+  },
+  "seeds-a#9": {
+    "verdict": "REJECTED",
+    "notes": "not picked: six distinct looks suffice; a near repeat, too busy, or reads as standing up",
+    "at": "2026-12-01T23:49:50.760Z"
+  },
+  "seeds-a#10": {
+    "verdict": "ACCEPTED",
+    "notes": "decal: small yellow steppe flowers",
+    "at": "2026-12-01T23:49:50.842Z"
+  },
+  "seeds-a#11": {
+    "verdict": "REJECTED",
+    "notes": "not picked: six distinct looks suffice; a near repeat, too busy, or reads as standing up",
+    "at": "2026-12-01T23:49:50.922Z"
+  },
+  "seeds-a#12": {
+    "verdict": "REJECTED",
+    "notes": "not picked: six distinct looks suffice; a near repeat, too busy, or reads as standing up",
+    "at": "2026-12-01T23:49:51.000Z"
+  },
+  "seeds-a#13": {
+    "verdict": "REJECTED",
+    "notes": "not picked: six distinct looks suffice; a near repeat, too busy, or reads as standing up",
+    "at": "2026-12-01T23:49:51.084Z"
+  },
+  "seeds-a#14": {
+    "verdict": "REJECTED",
+    "notes": "not picked: six distinct looks suffice; a near repeat, too busy, or reads as standing up",
+    "at": "2026-12-01T23:49:51.165Z"
+  },
+  "seeds-a#15": {
+    "verdict": "REJECTED",
+    "notes": "not picked: six distinct looks suffice; a near repeat, too busy, or reads as standing up",
+    "at": "2026-12-01T23:49:51.248Z"
+  },
+  "seeds-a#16": {
+    "verdict": "REJECTED",
+    "notes": "not picked: six distinct looks suffice; a near repeat, too busy, or reads as standing up",
+    "at": "2026-12-01T23:49:51.328Z"
+  },
+  "seeds-a#17": {
+    "verdict": "REJECTED",
+    "notes": "not picked: six distinct looks suffice; a near repeat, too busy, or reads as standing up",
+    "at": "2026-12-01T23:49:51.404Z"
+  },
+  "seeds-a#18": {
+    "verdict": "REJECTED",
+    "notes": "not picked: six distinct looks suffice; a near repeat, too busy, or reads as standing up",
+    "at": "2026-12-01T23:49:51.482Z"
+  },
+  "seeds-a#19": {
+    "verdict": "REJECTED",
+    "notes": "not picked: six distinct looks suffice; a near repeat, too busy, or reads as standing up",
+    "at": "2026-12-01T23:49:51.560Z"
+  },
+  "seeds-a#20": {
+    "verdict": "ACCEPTED",
+    "notes": "decal: a tuft of silvery feather grass",
+    "at": "2026-12-01T23:49:51.642Z"
+  },
+  "seeds-a#21": {
+    "verdict": "REJECTED",
+    "notes": "not picked: six distinct looks suffice; a near repeat, too busy, or reads as standing up",
+    "at": "2026-12-01T23:49:51.720Z"
+  },
+  "seeds-a#22": {
+    "verdict": "REJECTED",
+    "notes": "not picked: six distinct looks suffice; a near repeat, too busy, or reads as standing up",
+    "at": "2026-12-01T23:49:51.795Z"
+  },
+  "seeds-a#23": {
+    "verdict": "ACCEPTED",
+    "notes": "decal: tiny white wildflowers",
+    "at": "2026-12-01T23:49:51.868Z"
+  },
+  "seeds-a#24": {
+    "verdict": "ACCEPTED",
+    "notes": "decal: dry grass blades",
+    "at": "2026-12-01T23:49:51.955Z"
+  },
+  "seeds-a#25": {
+    "verdict": "REJECTED",
+    "notes": "not picked: six distinct looks suffice; a near repeat, too busy, or reads as standing up",
+    "at": "2026-12-01T23:49:52.031Z"
+  },
+  "seeds-a#26": {
+    "verdict": "REJECTED",
+    "notes": "not picked: six distinct looks suffice; a near repeat, too busy, or reads as standing up",
+    "at": "2026-12-01T23:49:52.102Z"
+  },
+  "seeds-a#27": {
+    "verdict": "REJECTED",
+    "notes": "not picked: six distinct looks suffice; a near repeat, too busy, or reads as standing up",
+    "at": "2026-12-01T23:49:52.171Z"
+  },
+  "seeds-a#28": {
+    "verdict": "REJECTED",
+    "notes": "not picked: six distinct looks suffice; a near repeat, too busy, or reads as standing up",
+    "at": "2026-12-01T23:49:52.247Z"
+  },
+  "seeds-a#29": {
+    "verdict": "REJECTED",
+    "notes": "not picked: six distinct looks suffice; a near repeat, too busy, or reads as standing up",
+    "at": "2026-12-01T23:49:52.320Z"
+  },
+  "seeds-a#30": {
+    "verdict": "REJECTED",
+    "notes": "not picked: six distinct looks suffice; a near repeat, too busy, or reads as standing up",
+    "at": "2026-12-01T23:49:52.395Z"
+  },
+  "seeds-a#31": {
+    "verdict": "REJECTED",
+    "notes": "not picked: six distinct looks suffice; a near repeat, too busy, or reads as standing up",
+    "at": "2026-12-01T23:49:52.463Z"
+  },
+  "seeds-a#32": {
+    "verdict": "REJECTED",
+    "notes": "not picked: six distinct looks suffice; a near repeat, too busy, or reads as standing up",
+    "at": "2026-12-01T23:49:52.537Z"
+  },
+  "seeds-a#33": {
+    "verdict": "REJECTED",
+    "notes": "not picked: six distinct looks suffice; a near repeat, too busy, or reads as standing up",
+    "at": "2026-12-01T23:49:52.615Z"
+  },
+  "seeds-a#34": {
+    "verdict": "REJECTED",
+    "notes": "not picked: six distinct looks suffice; a near repeat, too busy, or reads as standing up",
+    "at": "2026-12-01T23:49:52.688Z"
+  },
+  "seeds-a#35": {
+    "verdict": "REJECTED",
+    "notes": "not picked: six distinct looks suffice; a near repeat, too busy, or reads as standing up",
+    "at": "2026-12-01T23:49:52.763Z"
+  },
+  "seeds-a#36": {
+    "verdict": "REJECTED",
+    "notes": "not picked: six distinct looks suffice; a near repeat, too busy, or reads as standing up",
+    "at": "2026-12-01T23:49:52.831Z"
+  },
+  "seeds-a#37": {
+    "verdict": "REJECTED",
+    "notes": "not picked: six distinct looks suffice; a near repeat, too busy, or reads as standing up",
+    "at": "2026-12-01T23:49:52.908Z"
+  },
+  "seeds-a#38": {
+    "verdict": "REJECTED",
+    "notes": "not picked: six distinct looks suffice; a near repeat, too busy, or reads as standing up",
+    "at": "2026-12-01T23:49:52.982Z"
+  },
+  "seeds-a#39": {
+    "verdict": "REJECTED",
+    "notes": "not picked: six distinct looks suffice; a near repeat, too busy, or reads as standing up",
+    "at": "2026-12-01T23:49:53.054Z"
+  },
+  "seeds-a#40": {
+    "verdict": "REJECTED",
+    "notes": "not picked: six distinct looks suffice; a near repeat, too busy, or reads as standing up",
+    "at": "2026-12-01T23:49:53.129Z"
+  },
+  "seeds-a#41": {
+    "verdict": "REJECTED",
+    "notes": "not picked: six distinct looks suffice; a near repeat, too busy, or reads as standing up",
+    "at": "2026-12-01T23:49:53.202Z"
+  },
+  "seeds-a#42": {
+    "verdict": "REJECTED",
+    "notes": "not picked: six distinct looks suffice; a near repeat, too busy, or reads as standing up",
+    "at": "2026-12-01T23:49:53.272Z"
+  },
+  "seeds-a#43": {
+    "verdict": "REJECTED",
+    "notes": "not picked: six distinct looks suffice; a near repeat, too busy, or reads as standing up",
+    "at": "2026-12-01T23:49:53.341Z"
+  },
+  "seeds-a#44": {
+    "verdict": "REJECTED",
+    "notes": "not picked: six distinct looks suffice; a near repeat, too busy, or reads as standing up",
+    "at": "2026-12-01T23:49:53.412Z"
+  },
+  "seeds-a#45": {
+    "verdict": "REJECTED",
+    "notes": "not picked: six distinct looks suffice; a near repeat, too busy, or reads as standing up",
+    "at": "2026-12-01T23:49:53.487Z"
+  },
+  "seeds-a#46": {
+    "verdict": "REJECTED",
+    "notes": "not picked: six distinct looks suffice; a near repeat, too busy, or reads as standing up",
+    "at": "2026-12-01T23:49:53.557Z"
+  },
+  "seeds-a#47": {
+    "verdict": "REJECTED",
+    "notes": "not picked: six distinct looks suffice; a near repeat, too busy, or reads as standing up",
+    "at": "2026-12-01T23:49:53.635Z"
+  },
+  "seeds-a#48": {
+    "verdict": "REJECTED",
+    "notes": "not picked: six distinct looks suffice; a near repeat, too busy, or reads as standing up",
+    "at": "2026-12-01T23:49:53.707Z"
+  },
+  "seeds-a#49": {
+    "verdict": "REJECTED",
+    "notes": "not picked: six distinct looks suffice; a near repeat, too busy, or reads as standing up",
+    "at": "2026-12-01T23:49:53.782Z"
+  },
+  "seeds-a#50": {
+    "verdict": "REJECTED",
+    "notes": "not picked: six distinct looks suffice; a near repeat, too busy, or reads as standing up",
+    "at": "2026-12-01T23:49:53.855Z"
+  },
+  "seeds-a#51": {
+    "verdict": "REJECTED",
+    "notes": "not picked: six distinct looks suffice; a near repeat, too busy, or reads as standing up",
+    "at": "2026-12-01T23:49:53.930Z"
+  },
+  "seeds-a#52": {
+    "verdict": "REJECTED",
+    "notes": "not picked: six distinct looks suffice; a near repeat, too busy, or reads as standing up",
+    "at": "2026-12-01T23:49:54.004Z"
+  },
+  "seeds-a#53": {
+    "verdict": "REJECTED",
+    "notes": "not picked: six distinct looks suffice; a near repeat, too busy, or reads as standing up",
+    "at": "2026-12-01T23:49:54.080Z"
+  },
+  "seeds-a#54": {
+    "verdict": "REJECTED",
+    "notes": "not picked: six distinct looks suffice; a near repeat, too busy, or reads as standing up",
+    "at": "2026-12-01T23:49:54.152Z"
+  },
+  "seeds-a#55": {
+    "verdict": "REJECTED",
+    "notes": "not picked: six distinct looks suffice; a near repeat, too busy, or reads as standing up",
+    "at": "2026-12-01T23:49:54.223Z"
+  },
+  "seeds-a#56": {
+    "verdict": "REJECTED",
+    "notes": "not picked: six distinct looks suffice; a near repeat, too busy, or reads as standing up",
+    "at": "2026-12-01T23:49:54.292Z"
+  },
+  "seeds-a#57": {
+    "verdict": "REJECTED",
+    "notes": "not picked: six distinct looks suffice; a near repeat, too busy, or reads as standing up",
+    "at": "2026-12-01T23:49:54.365Z"
+  },
+  "seeds-a#58": {
+    "verdict": "REJECTED",
+    "notes": "not picked: six distinct looks suffice; a near repeat, too busy, or reads as standing up",
+    "at": "2026-12-01T23:49:54.438Z"
+  },
+  "seeds-a#59": {
+    "verdict": "REJECTED",
+    "notes": "not picked: six distinct looks suffice; a near repeat, too busy, or reads as standing up",
+    "at": "2026-12-01T23:49:54.507Z"
+  },
+  "seeds-a#60": {
+    "verdict": "REJECTED",
+    "notes": "not picked: six distinct looks suffice; a near repeat, too busy, or reads as standing up",
+    "at": "2026-12-01T23:49:54.575Z"
+  },
+  "seeds-a#61": {
+    "verdict": "REJECTED",
+    "notes": "not picked: six distinct looks suffice; a near repeat, too busy, or reads as standing up",
+    "at": "2026-12-01T23:49:54.642Z"
+  },
+  "seeds-a#62": {
+    "verdict": "REJECTED",
+    "notes": "not picked: six distinct looks suffice; a near repeat, too busy, or reads as standing up",
+    "at": "2026-12-01T23:49:54.706Z"
+  },
+  "seeds-a#63": {
+    "verdict": "REJECTED",
+    "notes": "not picked: six distinct looks suffice; a near repeat, too busy, or reads as standing up",
+    "at": "2026-12-01T23:49:54.771Z"
+  },
+  "cloud-v2#0": {
+    "verdict": "REJECTED",
+    "notes": "a tapered cloud much like #1",
+    "at": "2026-12-01T23:49:54.886Z"
+  },
+  "cloud-v2#1": {
+    "verdict": "ACCEPTED",
+    "notes": "second cloud: long wedge thinning to the left",
+    "at": "2026-12-01T23:49:54.954Z"
+  },
+  "cloud-v2#2": {
+    "verdict": "REJECTED",
+    "notes": "a tapered cloud much like #1",
+    "at": "2026-12-01T23:49:55.019Z"
+  },
+  "cloud-v2#3": {
+    "verdict": "ACCEPTED",
+    "notes": "long low flat cloud, clean outline, one shadow tone",
+    "at": "2026-12-01T23:49:55.085Z"
+  },
+  "oak-v2#0": {
+    "verdict": "ACCEPTED",
+    "notes": "a low hill with a lone oak, long flat downs; used above its bottom frame line",
+    "at": "2026-12-01T23:49:55.692Z"
+  },
+  "crags-v2#0": {
+    "verdict": "REJECTED",
+    "notes": "in the game its left half reads as a flat stepped ledge under a hard black skyline; replaced by crags-v3",
+    "at": "2026-12-02T00:00:20.310Z"
+  },
+  "stones-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "decal: three tan pebbles",
+    "at": "2026-12-01T23:50:43.686Z"
+  },
+  "stones-a#1": {
+    "verdict": "REJECTED",
+    "notes": "not picked: six distinct looks suffice; a near repeat, empty, or too faint to read",
+    "at": "2026-12-01T23:50:43.734Z"
+  },
+  "stones-a#2": {
+    "verdict": "REJECTED",
+    "notes": "not picked: six distinct looks suffice; a near repeat, empty, or too faint to read",
+    "at": "2026-12-01T23:50:43.781Z"
+  },
+  "stones-a#3": {
+    "verdict": "REJECTED",
+    "notes": "not picked: six distinct looks suffice; a near repeat, empty, or too faint to read",
+    "at": "2026-12-01T23:50:43.830Z"
+  },
+  "stones-a#4": {
+    "verdict": "REJECTED",
+    "notes": "not picked: six distinct looks suffice; a near repeat, empty, or too faint to read",
+    "at": "2026-12-01T23:50:43.881Z"
+  },
+  "stones-a#5": {
+    "verdict": "REJECTED",
+    "notes": "not picked: six distinct looks suffice; a near repeat, empty, or too faint to read",
+    "at": "2026-12-01T23:50:43.932Z"
+  },
+  "stones-a#6": {
+    "verdict": "REJECTED",
+    "notes": "not picked: six distinct looks suffice; a near repeat, empty, or too faint to read",
+    "at": "2026-12-01T23:50:43.986Z"
+  },
+  "stones-a#7": {
+    "verdict": "REJECTED",
+    "notes": "not picked: six distinct looks suffice; a near repeat, empty, or too faint to read",
+    "at": "2026-12-01T23:50:44.041Z"
+  },
+  "stones-a#8": {
+    "verdict": "REJECTED",
+    "notes": "not picked: six distinct looks suffice; a near repeat, empty, or too faint to read",
+    "at": "2026-12-01T23:50:44.098Z"
+  },
+  "stones-a#9": {
+    "verdict": "REJECTED",
+    "notes": "not picked: six distinct looks suffice; a near repeat, empty, or too faint to read",
+    "at": "2026-12-01T23:50:44.151Z"
+  },
+  "stones-a#10": {
+    "verdict": "ACCEPTED",
+    "notes": "decal: loose dusty soil",
+    "at": "2026-12-01T23:50:44.207Z"
+  },
+  "stones-a#11": {
+    "verdict": "REJECTED",
+    "notes": "not picked: six distinct looks suffice; a near repeat, empty, or too faint to read",
+    "at": "2026-12-01T23:50:44.262Z"
+  },
+  "stones-a#12": {
+    "verdict": "ACCEPTED",
+    "notes": "decal: a flat grey stone half sunk",
+    "at": "2026-12-01T23:50:44.320Z"
+  },
+  "stones-a#13": {
+    "verdict": "REJECTED",
+    "notes": "not picked: six distinct looks suffice; a near repeat, empty, or too faint to read",
+    "at": "2026-12-01T23:50:44.375Z"
+  },
+  "stones-a#14": {
+    "verdict": "REJECTED",
+    "notes": "not picked: six distinct looks suffice; a near repeat, empty, or too faint to read",
+    "at": "2026-12-01T23:50:44.432Z"
+  },
+  "stones-a#15": {
+    "verdict": "REJECTED",
+    "notes": "not picked: six distinct looks suffice; a near repeat, empty, or too faint to read",
+    "at": "2026-12-01T23:50:44.488Z"
+  },
+  "stones-a#16": {
+    "verdict": "REJECTED",
+    "notes": "not picked: six distinct looks suffice; a near repeat, empty, or too faint to read",
+    "at": "2026-12-01T23:50:44.546Z"
+  },
+  "stones-a#17": {
+    "verdict": "ACCEPTED",
+    "notes": "decal: a crack in dry earth",
+    "at": "2026-12-01T23:50:44.602Z"
+  },
+  "stones-a#18": {
+    "verdict": "REJECTED",
+    "notes": "not picked: six distinct looks suffice; a near repeat, empty, or too faint to read",
+    "at": "2026-12-01T23:50:44.657Z"
+  },
+  "stones-a#19": {
+    "verdict": "REJECTED",
+    "notes": "not picked: six distinct looks suffice; a near repeat, empty, or too faint to read",
+    "at": "2026-12-01T23:50:44.712Z"
+  },
+  "stones-a#20": {
+    "verdict": "REJECTED",
+    "notes": "not picked: six distinct looks suffice; a near repeat, empty, or too faint to read",
+    "at": "2026-12-01T23:50:44.769Z"
+  },
+  "stones-a#21": {
+    "verdict": "REJECTED",
+    "notes": "not picked: six distinct looks suffice; a near repeat, empty, or too faint to read",
+    "at": "2026-12-01T23:50:44.825Z"
+  },
+  "stones-a#22": {
+    "verdict": "REJECTED",
+    "notes": "not picked: six distinct looks suffice; a near repeat, empty, or too faint to read",
+    "at": "2026-12-01T23:50:44.881Z"
+  },
+  "stones-a#23": {
+    "verdict": "REJECTED",
+    "notes": "not picked: six distinct looks suffice; a near repeat, empty, or too faint to read",
+    "at": "2026-12-01T23:50:44.935Z"
+  },
+  "stones-a#24": {
+    "verdict": "REJECTED",
+    "notes": "not picked: six distinct looks suffice; a near repeat, empty, or too faint to read",
+    "at": "2026-12-01T23:50:44.991Z"
+  },
+  "stones-a#25": {
+    "verdict": "REJECTED",
+    "notes": "not picked: six distinct looks suffice; a near repeat, empty, or too faint to read",
+    "at": "2026-12-01T23:50:45.049Z"
+  },
+  "stones-a#26": {
+    "verdict": "REJECTED",
+    "notes": "not picked: six distinct looks suffice; a near repeat, empty, or too faint to read",
+    "at": "2026-12-01T23:50:45.103Z"
+  },
+  "stones-a#27": {
+    "verdict": "REJECTED",
+    "notes": "not picked: six distinct looks suffice; a near repeat, empty, or too faint to read",
+    "at": "2026-12-01T23:50:45.158Z"
+  },
+  "stones-a#28": {
+    "verdict": "REJECTED",
+    "notes": "not picked: six distinct looks suffice; a near repeat, empty, or too faint to read",
+    "at": "2026-12-01T23:50:45.214Z"
+  },
+  "stones-a#29": {
+    "verdict": "REJECTED",
+    "notes": "not picked: six distinct looks suffice; a near repeat, empty, or too faint to read",
+    "at": "2026-12-01T23:50:45.268Z"
+  },
+  "stones-a#30": {
+    "verdict": "REJECTED",
+    "notes": "not picked: six distinct looks suffice; a near repeat, empty, or too faint to read",
+    "at": "2026-12-01T23:50:45.331Z"
+  },
+  "stones-a#31": {
+    "verdict": "REJECTED",
+    "notes": "not picked: six distinct looks suffice; a near repeat, empty, or too faint to read",
+    "at": "2026-12-01T23:50:45.387Z"
+  },
+  "stones-a#32": {
+    "verdict": "REJECTED",
+    "notes": "not picked: six distinct looks suffice; a near repeat, empty, or too faint to read",
+    "at": "2026-12-01T23:50:45.442Z"
+  },
+  "stones-a#33": {
+    "verdict": "REJECTED",
+    "notes": "not picked: six distinct looks suffice; a near repeat, empty, or too faint to read",
+    "at": "2026-12-01T23:50:45.500Z"
+  },
+  "stones-a#34": {
+    "verdict": "REJECTED",
+    "notes": "not picked: six distinct looks suffice; a near repeat, empty, or too faint to read",
+    "at": "2026-12-01T23:50:45.557Z"
+  },
+  "stones-a#35": {
+    "verdict": "ACCEPTED",
+    "notes": "decal: tan gravel",
+    "at": "2026-12-01T23:50:45.612Z"
+  },
+  "stones-a#36": {
+    "verdict": "REJECTED",
+    "notes": "not picked: six distinct looks suffice; a near repeat, empty, or too faint to read",
+    "at": "2026-12-01T23:50:45.681Z"
+  },
+  "stones-a#37": {
+    "verdict": "REJECTED",
+    "notes": "not picked: six distinct looks suffice; a near repeat, empty, or too faint to read",
+    "at": "2026-12-01T23:50:45.748Z"
+  },
+  "stones-a#38": {
+    "verdict": "REJECTED",
+    "notes": "not picked: six distinct looks suffice; a near repeat, empty, or too faint to read",
+    "at": "2026-12-01T23:50:45.818Z"
+  },
+  "stones-a#39": {
+    "verdict": "REJECTED",
+    "notes": "not picked: six distinct looks suffice; a near repeat, empty, or too faint to read",
+    "at": "2026-12-01T23:50:45.887Z"
+  },
+  "stones-a#40": {
+    "verdict": "REJECTED",
+    "notes": "not picked: six distinct looks suffice; a near repeat, empty, or too faint to read",
+    "at": "2026-12-01T23:50:45.957Z"
+  },
+  "stones-a#41": {
+    "verdict": "REJECTED",
+    "notes": "not picked: six distinct looks suffice; a near repeat, empty, or too faint to read",
+    "at": "2026-12-01T23:50:46.025Z"
+  },
+  "stones-a#42": {
+    "verdict": "REJECTED",
+    "notes": "not picked: six distinct looks suffice; a near repeat, empty, or too faint to read",
+    "at": "2026-12-01T23:50:46.094Z"
+  },
+  "stones-a#43": {
+    "verdict": "REJECTED",
+    "notes": "not picked: six distinct looks suffice; a near repeat, empty, or too faint to read",
+    "at": "2026-12-01T23:50:46.158Z"
+  },
+  "stones-a#44": {
+    "verdict": "REJECTED",
+    "notes": "not picked: six distinct looks suffice; a near repeat, empty, or too faint to read",
+    "at": "2026-12-01T23:50:46.223Z"
+  },
+  "stones-a#45": {
+    "verdict": "REJECTED",
+    "notes": "not picked: six distinct looks suffice; a near repeat, empty, or too faint to read",
+    "at": "2026-12-01T23:50:46.280Z"
+  },
+  "stones-a#46": {
+    "verdict": "REJECTED",
+    "notes": "not picked: six distinct looks suffice; a near repeat, empty, or too faint to read",
+    "at": "2026-12-01T23:50:46.335Z"
+  },
+  "stones-a#47": {
+    "verdict": "ACCEPTED",
+    "notes": "decal: a cluster of flat tan pebbles",
+    "at": "2026-12-01T23:50:46.391Z"
+  },
+  "stones-a#48": {
+    "verdict": "REJECTED",
+    "notes": "not picked: six distinct looks suffice; a near repeat, empty, or too faint to read",
+    "at": "2026-12-01T23:50:46.449Z"
+  },
+  "stones-a#49": {
+    "verdict": "REJECTED",
+    "notes": "not picked: six distinct looks suffice; a near repeat, empty, or too faint to read",
+    "at": "2026-12-01T23:50:46.505Z"
+  },
+  "stones-a#50": {
+    "verdict": "REJECTED",
+    "notes": "not picked: six distinct looks suffice; a near repeat, empty, or too faint to read",
+    "at": "2026-12-01T23:50:46.562Z"
+  },
+  "stones-a#51": {
+    "verdict": "REJECTED",
+    "notes": "not picked: six distinct looks suffice; a near repeat, empty, or too faint to read",
+    "at": "2026-12-01T23:50:46.618Z"
+  },
+  "stones-a#52": {
+    "verdict": "REJECTED",
+    "notes": "not picked: six distinct looks suffice; a near repeat, empty, or too faint to read",
+    "at": "2026-12-01T23:50:46.672Z"
+  },
+  "stones-a#53": {
+    "verdict": "REJECTED",
+    "notes": "not picked: six distinct looks suffice; a near repeat, empty, or too faint to read",
+    "at": "2026-12-01T23:50:46.725Z"
+  },
+  "stones-a#54": {
+    "verdict": "REJECTED",
+    "notes": "not picked: six distinct looks suffice; a near repeat, empty, or too faint to read",
+    "at": "2026-12-01T23:50:46.778Z"
+  },
+  "stones-a#55": {
+    "verdict": "REJECTED",
+    "notes": "not picked: six distinct looks suffice; a near repeat, empty, or too faint to read",
+    "at": "2026-12-01T23:50:46.831Z"
+  },
+  "stones-a#56": {
+    "verdict": "REJECTED",
+    "notes": "not picked: six distinct looks suffice; a near repeat, empty, or too faint to read",
+    "at": "2026-12-01T23:50:46.889Z"
+  },
+  "stones-a#57": {
+    "verdict": "REJECTED",
+    "notes": "not picked: six distinct looks suffice; a near repeat, empty, or too faint to read",
+    "at": "2026-12-01T23:50:46.945Z"
+  },
+  "stones-a#58": {
+    "verdict": "REJECTED",
+    "notes": "not picked: six distinct looks suffice; a near repeat, empty, or too faint to read",
+    "at": "2026-12-01T23:50:46.999Z"
+  },
+  "stones-a#59": {
+    "verdict": "REJECTED",
+    "notes": "not picked: six distinct looks suffice; a near repeat, empty, or too faint to read",
+    "at": "2026-12-01T23:50:47.055Z"
+  },
+  "stones-a#60": {
+    "verdict": "REJECTED",
+    "notes": "not picked: six distinct looks suffice; a near repeat, empty, or too faint to read",
+    "at": "2026-12-01T23:50:47.110Z"
+  },
+  "stones-a#61": {
+    "verdict": "REJECTED",
+    "notes": "not picked: six distinct looks suffice; a near repeat, empty, or too faint to read",
+    "at": "2026-12-01T23:50:47.162Z"
+  },
+  "stones-a#62": {
+    "verdict": "REJECTED",
+    "notes": "not picked: six distinct looks suffice; a near repeat, empty, or too faint to read",
+    "at": "2026-12-01T23:50:47.216Z"
+  },
+  "stones-a#63": {
+    "verdict": "REJECTED",
+    "notes": "not picked: six distinct looks suffice; a near repeat, empty, or too faint to read",
+    "at": "2026-12-01T23:50:47.269Z"
+  },
+  "patch-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "patch: wide dusty earth with a crack",
+    "at": "2026-12-01T23:54:05.897Z"
+  },
+  "patch-a#1": {
+    "verdict": "REJECTED",
+    "notes": "not picked: four patches suffice; an odd shape (an L, teeth, a splat, a hand) or a near repeat",
+    "at": "2026-12-01T23:54:05.993Z"
+  },
+  "patch-a#2": {
+    "verdict": "REJECTED",
+    "notes": "not picked: four patches suffice; an odd shape (an L, teeth, a splat, a hand) or a near repeat",
+    "at": "2026-12-01T23:54:06.088Z"
+  },
+  "patch-a#3": {
+    "verdict": "ACCEPTED",
+    "notes": "patch: rounded bare earth",
+    "at": "2026-12-01T23:54:06.187Z"
+  },
+  "patch-a#4": {
+    "verdict": "REJECTED",
+    "notes": "not picked: four patches suffice; an odd shape (an L, teeth, a splat, a hand) or a near repeat",
+    "at": "2026-12-01T23:54:06.287Z"
+  },
+  "patch-a#5": {
+    "verdict": "REJECTED",
+    "notes": "not picked: four patches suffice; an odd shape (an L, teeth, a splat, a hand) or a near repeat",
+    "at": "2026-12-01T23:54:06.378Z"
+  },
+  "patch-a#6": {
+    "verdict": "REJECTED",
+    "notes": "not picked: four patches suffice; an odd shape (an L, teeth, a splat, a hand) or a near repeat",
+    "at": "2026-12-01T23:54:06.471Z"
+  },
+  "patch-a#7": {
+    "verdict": "REJECTED",
+    "notes": "not picked: four patches suffice; an odd shape (an L, teeth, a splat, a hand) or a near repeat",
+    "at": "2026-12-01T23:54:06.572Z"
+  },
+  "patch-a#8": {
+    "verdict": "REJECTED",
+    "notes": "not picked: four patches suffice; an odd shape (an L, teeth, a splat, a hand) or a near repeat",
+    "at": "2026-12-01T23:54:06.663Z"
+  },
+  "patch-a#9": {
+    "verdict": "ACCEPTED",
+    "notes": "patch: long bare earth with a pebble",
+    "at": "2026-12-01T23:54:06.758Z"
+  },
+  "patch-a#10": {
+    "verdict": "REJECTED",
+    "notes": "not picked: four patches suffice; an odd shape (an L, teeth, a splat, a hand) or a near repeat",
+    "at": "2026-12-01T23:54:06.853Z"
+  },
+  "patch-a#11": {
+    "verdict": "REJECTED",
+    "notes": "not picked: four patches suffice; an odd shape (an L, teeth, a splat, a hand) or a near repeat",
+    "at": "2026-12-01T23:54:06.953Z"
+  },
+  "patch-a#12": {
+    "verdict": "REJECTED",
+    "notes": "not picked: four patches suffice; an odd shape (an L, teeth, a splat, a hand) or a near repeat",
+    "at": "2026-12-01T23:54:07.045Z"
+  },
+  "patch-a#13": {
+    "verdict": "ACCEPTED",
+    "notes": "patch: cracked bare earth with pebbles",
+    "at": "2026-12-01T23:54:07.141Z"
+  },
+  "patch-a#14": {
+    "verdict": "REJECTED",
+    "notes": "not picked: four patches suffice; an odd shape (an L, teeth, a splat, a hand) or a near repeat",
+    "at": "2026-12-01T23:54:07.236Z"
+  },
+  "patch-a#15": {
+    "verdict": "REJECTED",
+    "notes": "not picked: four patches suffice; an odd shape (an L, teeth, a splat, a hand) or a near repeat",
+    "at": "2026-12-01T23:54:07.335Z"
+  },
+  "crags-v3#0": {
+    "verdict": "REJECTED",
+    "notes": "ends stand 33-35 px tall: a vertical step where pieces overlap in the game; replaced by crags-t1",
+    "at": "2026-12-02T00:12:33.965Z"
+  },
+  "kurgan-v2#0": {
+    "verdict": "REJECTED",
+    "notes": "ends stand 37-39 px tall: a vertical step where pieces overlap in the game",
+    "at": "2026-12-02T00:12:34.016Z"
+  },
+  "downs-t1#0": {
+    "verdict": "ACCEPTED",
+    "notes": "soft straw downs tapering at both ends (replaces downs-v2); used above its full-width foot line",
+    "at": "2026-12-02T00:09:56.822Z"
+  },
+  "downs-t2#0": {
+    "verdict": "REJECTED",
+    "notes": "one tiny mound, too slight to carry a horizon",
+    "at": "2026-12-02T00:09:56.873Z"
+  },
+  "crags-t1#0": {
+    "verdict": "ACCEPTED",
+    "notes": "two straw downs with weathered rocks, tapering to a low foot at both ends (replaces crags-v3); used above its foot line",
+    "at": "2026-12-02T00:12:33.865Z"
+  },
+  "kurgan-t1#0": {
+    "verdict": "REJECTED",
+    "notes": "the pale back range has a ragged speckled edge",
+    "at": "2026-12-02T00:12:33.915Z"
+  }
+}
