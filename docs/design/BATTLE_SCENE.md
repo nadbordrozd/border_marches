@@ -186,6 +186,37 @@ US$0.05, 2-3 v2 calls for obstacles US$0.25, 2 v2 calls for decals and
 patches US$0.17: about **US$0.50 a terrain, US$4.50 for nine** (about 60
 generations each).
 
+**Volcanic, snow and frosting (bead `border_marches-bzc.227`, done).**
+Each row has 3 horizon pieces, a cloud, 9 obstacles, 10-11 decals, 3-4
+patches and 3-4 edge looks of its own, plus the map's trees and passable
+details of that ground beside the field. Calls recorded by the decisions:
+
+- **Volcanic**: a red-dark sky (`#2a1216` at the top to `#963622` at the
+  horizon, the Heroes II volcanic mood), so the back row hazes red; black
+  cones and ridges with lava streams on the horizon; an ash cloud; charred,
+  smouldering, ash-pale and snapped dead trees, obsidian shards, a basalt
+  crag, a lava-cracked boulder, a cinder heap and a glowing vent as
+  obstacles; lava cracks, cinders, obsidian chips, ash drifts and pebbles as
+  decals; ash, cooled crust and a small lava pool as patches. Small round
+  lava-pool decals read as glowing balls on the field and were dropped: the
+  pool is a patch.
+- **Snow**: a clear wintry blue sky; dark-rock alpine peaks, a snowy range
+  and low rolling hills with firs; a winter cloud; spruce, fir, frosty birch
+  and golden larch, an ice boulder, a snowdrift, snow-capped granite, ice
+  crystals and a snowy stump as obstacles; footprints, ice crust, pebbles,
+  straw tufts and ice crystals as decals; two frozen ponds and trampled snow
+  as patches. Brown earth decals and patches read as holes and dirt on the
+  white and were dropped.
+- **Frosting** (the Candy Kingdom's chocolate ground): a pastel lilac-to-pink
+  sky; iced chocolate hills, chocolate peaks under white icing like the
+  map's ranges, and a low row of pink-iced hills with cotton candy trees; a
+  cotton candy cloud; a swirl lollipop, a candy cane, a cotton candy tree, a
+  frosted tree on a gingerbread trunk, gumdrops, an iced chocolate rock, rock
+  candy, marshmallows and a standing peppermint as obstacles; rainbow
+  sprinkles, candy dots, biscuit crumbs, chocolate chips and sugar lumps as
+  decals; melted chocolate, cream icing, biscuit crumbs and pink icing as
+  patches. Thin chocolate cracks read as spiders and were dropped.
+
 ### (b) Hero battle sprites
 
 Every class has a mounted 72 x 88 map sprite (twelve classes:
@@ -264,6 +295,8 @@ generated framing piece would.
 - `src/render/battle/renderer.ts`, `src/ui/battle/screen.ts`: draw them.
 - `src/ui/battle/hero-looks.ts`: who stands at each corner, in which colour.
 - Art: set `art/sets/battle-grass`, files `public/assets/battle/grass/`.
+- Art (bead bzc.227): sets `art/sets/battle-volcanic`, `battle-snow` and
+  `battle-frosting`, files `public/assets/battle/<terrain>/`.
 - Naval (d): `src/render/battle/naval-scene.ts` (layout functions and the
   painter), `NAVAL_SCENE` in `src/assets/battle-pieces.ts`, set
   `art/sets/battle-naval`, files `public/assets/battle/naval/`.

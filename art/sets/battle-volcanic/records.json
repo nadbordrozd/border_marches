@@ -1,0 +1,1328 @@
+{
+  "cones-a": {
+    "id": "cones-a",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-f4c7022b-e895-48b6-9ce9-43279c0865fc",
+    "submittedAt": "2026-12-01T23:31:04.947Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-battle-backdrop.txt",
+          "text": "Class: one piece of far horizon scenery for the backdrop of a strategy game's battlefield, seen from far away at eye level: a long low range whose foot is a straight flat line along the bottom edge of the image and whose top is an uneven skyline, everything above it empty transparent background. Chunky flat colours with one shadow tone, soft calm far shapes, a thin dark outline only along the outer skyline, paler and less saturated than anything standing on the battlefield, like distant scenery in the afternoon sun."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: far away black volcanic mountains on the horizon: a range of steep dark basalt cones #3e3432 with #282222 shadows on their right slopes, one taller volcano near the left end whose broken crater rim glows orange #f07a2a with a thin lava stream #e0562a down its left flank, lower jagged dark ridges #4a3e3a between the cones, the foot of the range a straight line along the whole bottom edge of the image."
+        }
+      ],
+      "image_size": {
+        "width": 512,
+        "height": 128
+      },
+      "no_background": true,
+      "seed": 227101,
+      "outline": "selective outline",
+      "detail": "low detail",
+      "view": "side",
+      "description": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one piece of far horizon scenery for the backdrop of a strategy game's battlefield, seen from far away at eye level: a long low range whose foot is a straight flat line along the bottom edge of the image and whose top is an uneven skyline, everything above it empty transparent background. Chunky flat colours with one shadow tone, soft calm far shapes, a thin dark outline only along the outer skyline, paler and less saturated than anything standing on the battlefield, like distant scenery in the afternoon sun. Subject: far away black volcanic mountains on the horizon: a range of steep dark basalt cones #3e3432 with #282222 shadows on their right slopes, one taller volcano near the left end whose broken crater rim glows orange #f07a2a with a thin lava stream #e0562a down its left flank, lower jagged dark ridges #4a3e3a between the cones, the foot of the range a straight line along the whole bottom edge of the image. Must not include: castle, town, house, building, road, path, people, character, creature, animal, flag, text, letters, frame, border, sky, cloud, sun, ground plate, floating island, cliff underside, person, face, platform, platformer level, soil layer, dirt strip, earth cross-section, moon, smoke column, tree in front."
+    },
+    "at": "2026-12-01T23:31:04.949Z",
+    "candidates": [
+      {
+        "file": "cones-a-0.png",
+        "sha256": "2c4fbce95e8d2aadfcb4a7f9a79d91dc2e707e08bffec905c34843396074fb53",
+        "width": 512,
+        "height": 128
+      }
+    ]
+  },
+  "cones-b": {
+    "id": "cones-b",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-5544adf3-bc96-47dd-9407-9e82f7215133",
+    "submittedAt": "2026-12-01T23:31:40.707Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-battle-backdrop.txt",
+          "text": "Class: one piece of far horizon scenery for the backdrop of a strategy game's battlefield, seen from far away at eye level: a long low range whose foot is a straight flat line along the bottom edge of the image and whose top is an uneven skyline, everything above it empty transparent background. Chunky flat colours with one shadow tone, soft calm far shapes, a thin dark outline only along the outer skyline, paler and less saturated than anything standing on the battlefield, like distant scenery in the afternoon sun."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: far away black volcanic mountains on the horizon: two steep dark basalt volcano cones #3e3432 with #282222 shadows on their right slopes, the bigger one near the right end with a glowing orange #f07a2a crater and two thin lava streams #e0562a, a smaller cone at the left with a faint red #b8402a glow at its top, low jagged black ridges #4a3e3a running between them, the foot of the range a straight line along the whole bottom edge of the image."
+        }
+      ],
+      "image_size": {
+        "width": 512,
+        "height": 128
+      },
+      "no_background": true,
+      "seed": 227102,
+      "outline": "selective outline",
+      "detail": "low detail",
+      "view": "side",
+      "description": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one piece of far horizon scenery for the backdrop of a strategy game's battlefield, seen from far away at eye level: a long low range whose foot is a straight flat line along the bottom edge of the image and whose top is an uneven skyline, everything above it empty transparent background. Chunky flat colours with one shadow tone, soft calm far shapes, a thin dark outline only along the outer skyline, paler and less saturated than anything standing on the battlefield, like distant scenery in the afternoon sun. Subject: far away black volcanic mountains on the horizon: two steep dark basalt volcano cones #3e3432 with #282222 shadows on their right slopes, the bigger one near the right end with a glowing orange #f07a2a crater and two thin lava streams #e0562a, a smaller cone at the left with a faint red #b8402a glow at its top, low jagged black ridges #4a3e3a running between them, the foot of the range a straight line along the whole bottom edge of the image. Must not include: castle, town, house, building, road, path, people, character, creature, animal, flag, text, letters, frame, border, sky, cloud, sun, ground plate, floating island, cliff underside, person, face, platform, platformer level, soil layer, dirt strip, earth cross-section, moon, smoke column, tree in front."
+    },
+    "at": "2026-12-01T23:31:40.708Z",
+    "candidates": [
+      {
+        "file": "cones-b-0.png",
+        "sha256": "529c00359f83c91e19cae28ac10a15c7a88cac78a2a0800f92428a3c94aa4852",
+        "width": 512,
+        "height": 128
+      }
+    ]
+  },
+  "cones-c": {
+    "id": "cones-c",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-2f7730f6-4f02-42ae-b0b5-afc37ec1b1e8",
+    "submittedAt": "2026-12-01T23:32:09.343Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-battle-backdrop.txt",
+          "text": "Class: one piece of far horizon scenery for the backdrop of a strategy game's battlefield, seen from far away at eye level: a long low range whose foot is a straight flat line along the bottom edge of the image and whose top is an uneven skyline, everything above it empty transparent background. Chunky flat colours with one shadow tone, soft calm far shapes, a thin dark outline only along the outer skyline, paler and less saturated than anything standing on the battlefield, like distant scenery in the afternoon sun."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: a far away line of low jagged black volcanic ridges on the horizon: dark basalt crags #3e3432 with #282222 shadows, sharp rocky teeth and broken spires making an uneven skyline, a few thin cracks glowing orange #e0562a on their slopes, one small cone with a red glowing top, the foot a straight line along the whole bottom edge of the image."
+        }
+      ],
+      "image_size": {
+        "width": 512,
+        "height": 96
+      },
+      "no_background": true,
+      "seed": 227103,
+      "outline": "selective outline",
+      "detail": "low detail",
+      "view": "side",
+      "description": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one piece of far horizon scenery for the backdrop of a strategy game's battlefield, seen from far away at eye level: a long low range whose foot is a straight flat line along the bottom edge of the image and whose top is an uneven skyline, everything above it empty transparent background. Chunky flat colours with one shadow tone, soft calm far shapes, a thin dark outline only along the outer skyline, paler and less saturated than anything standing on the battlefield, like distant scenery in the afternoon sun. Subject: a far away line of low jagged black volcanic ridges on the horizon: dark basalt crags #3e3432 with #282222 shadows, sharp rocky teeth and broken spires making an uneven skyline, a few thin cracks glowing orange #e0562a on their slopes, one small cone with a red glowing top, the foot a straight line along the whole bottom edge of the image. Must not include: castle, town, house, building, road, path, people, character, creature, animal, flag, text, letters, frame, border, sky, cloud, sun, ground plate, floating island, cliff underside, person, face, platform, platformer level, soil layer, dirt strip, earth cross-section, moon, smoke column, tree in front."
+    },
+    "at": "2026-12-01T23:32:09.344Z",
+    "candidates": [
+      {
+        "file": "cones-c-0.png",
+        "sha256": "80bc0ec8f49546f0849505f07620677e354bacbebe3f1c48f334c107482ab138",
+        "width": 512,
+        "height": 96
+      }
+    ]
+  },
+  "cones-d": {
+    "id": "cones-d",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-f166a963-cbf1-4c9a-81ff-3ffcc368a186",
+    "submittedAt": "2026-12-01T23:32:38.372Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-battle-backdrop.txt",
+          "text": "Class: one piece of far horizon scenery for the backdrop of a strategy game's battlefield, seen from far away at eye level: a long low range whose foot is a straight flat line along the bottom edge of the image and whose top is an uneven skyline, everything above it empty transparent background. Chunky flat colours with one shadow tone, soft calm far shapes, a thin dark outline only along the outer skyline, paler and less saturated than anything standing on the battlefield, like distant scenery in the afternoon sun."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: far away black volcanic mountains on the horizon: one broad dark volcano #3e3432 with #282222 shadows in the middle, its flat crater rim glowing orange #f07a2a and lava streams #e0562a branching down its slopes, smaller pointed black cones and jagged ridges #4a3e3a on both sides, the foot of the range a straight line along the whole bottom edge of the image."
+        }
+      ],
+      "image_size": {
+        "width": 512,
+        "height": 128
+      },
+      "no_background": true,
+      "seed": 227104,
+      "outline": "selective outline",
+      "detail": "low detail",
+      "view": "side",
+      "description": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one piece of far horizon scenery for the backdrop of a strategy game's battlefield, seen from far away at eye level: a long low range whose foot is a straight flat line along the bottom edge of the image and whose top is an uneven skyline, everything above it empty transparent background. Chunky flat colours with one shadow tone, soft calm far shapes, a thin dark outline only along the outer skyline, paler and less saturated than anything standing on the battlefield, like distant scenery in the afternoon sun. Subject: far away black volcanic mountains on the horizon: one broad dark volcano #3e3432 with #282222 shadows in the middle, its flat crater rim glowing orange #f07a2a and lava streams #e0562a branching down its slopes, smaller pointed black cones and jagged ridges #4a3e3a on both sides, the foot of the range a straight line along the whole bottom edge of the image. Must not include: castle, town, house, building, road, path, people, character, creature, animal, flag, text, letters, frame, border, sky, cloud, sun, ground plate, floating island, cliff underside, person, face, platform, platformer level, soil layer, dirt strip, earth cross-section, moon, smoke column, tree in front."
+    },
+    "at": "2026-12-01T23:32:38.373Z",
+    "candidates": [
+      {
+        "file": "cones-d-0.png",
+        "sha256": "7bd39e565e893c1ff1f9fcd26034ea42192974bfb2a2c90595ba6e2aec2f808f",
+        "width": 512,
+        "height": 128
+      }
+    ]
+  },
+  "cones-e": {
+    "id": "cones-e",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-c4c9c4ee-9b23-40cd-8da3-3b625415b478",
+    "submittedAt": "2026-12-01T23:33:45.845Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-battle-backdrop.txt",
+          "text": "Class: one piece of far horizon scenery for the backdrop of a strategy game's battlefield, seen from far away at eye level: a long low range whose foot is a straight flat line along the bottom edge of the image and whose top is an uneven skyline, everything above it empty transparent background. Chunky flat colours with one shadow tone, soft calm far shapes, a thin dark outline only along the outer skyline, paler and less saturated than anything standing on the battlefield, like distant scenery in the afternoon sun."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: far away black volcanic mountains on the horizon: three steep pointed dark basalt cones #3e3432 with #282222 shadows on their right slopes, the middle one tallest with a dull orange #d8602a glow in the notch of its quiet crater, jagged low black ridges #4a3e3a joining them, the foot of the range a straight line along the whole bottom edge of the image."
+        }
+      ],
+      "image_size": {
+        "width": 512,
+        "height": 96
+      },
+      "no_background": true,
+      "seed": 227105,
+      "outline": "selective outline",
+      "detail": "low detail",
+      "view": "side",
+      "description": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one piece of far horizon scenery for the backdrop of a strategy game's battlefield, seen from far away at eye level: a long low range whose foot is a straight flat line along the bottom edge of the image and whose top is an uneven skyline, everything above it empty transparent background. Chunky flat colours with one shadow tone, soft calm far shapes, a thin dark outline only along the outer skyline, paler and less saturated than anything standing on the battlefield, like distant scenery in the afternoon sun. Subject: far away black volcanic mountains on the horizon: three steep pointed dark basalt cones #3e3432 with #282222 shadows on their right slopes, the middle one tallest with a dull orange #d8602a glow in the notch of its quiet crater, jagged low black ridges #4a3e3a joining them, the foot of the range a straight line along the whole bottom edge of the image. Must not include: castle, town, house, building, road, path, people, character, creature, animal, flag, text, letters, frame, border, sky, cloud, sun, ground plate, floating island, cliff underside, person, face, platform, platformer level, soil layer, dirt strip, earth cross-section, sunset, moon, smoke, smoke plume, ash plume, eruption, fire."
+    },
+    "at": "2026-12-01T23:33:45.848Z",
+    "candidates": [
+      {
+        "file": "cones-e-0.png",
+        "sha256": "453dd361e872cd0a55e4e5ce30e66ee1373ec886eb89e7bdd2191facb9e5dc8d",
+        "width": 512,
+        "height": 96
+      }
+    ]
+  },
+  "cones-f": {
+    "id": "cones-f",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-5ba41d3f-ff38-44fd-b943-d634184d4fff",
+    "submittedAt": "2026-12-01T23:34:12.090Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-battle-backdrop.txt",
+          "text": "Class: one piece of far horizon scenery for the backdrop of a strategy game's battlefield, seen from far away at eye level: a long low range whose foot is a straight flat line along the bottom edge of the image and whose top is an uneven skyline, everything above it empty transparent background. Chunky flat colours with one shadow tone, soft calm far shapes, a thin dark outline only along the outer skyline, paler and less saturated than anything standing on the battlefield, like distant scenery in the afternoon sun."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: far away black volcanic ridges on the horizon: a long chain of jagged dark basalt peaks #3e3432 with #282222 shadows on their right slopes, sharp rocky teeth along the skyline, one cone near the right end with a thin orange #e0562a lava trickle down its left flank, the foot of the range a straight line along the whole bottom edge of the image."
+        }
+      ],
+      "image_size": {
+        "width": 512,
+        "height": 96
+      },
+      "no_background": true,
+      "seed": 227106,
+      "outline": "selective outline",
+      "detail": "low detail",
+      "view": "side",
+      "description": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one piece of far horizon scenery for the backdrop of a strategy game's battlefield, seen from far away at eye level: a long low range whose foot is a straight flat line along the bottom edge of the image and whose top is an uneven skyline, everything above it empty transparent background. Chunky flat colours with one shadow tone, soft calm far shapes, a thin dark outline only along the outer skyline, paler and less saturated than anything standing on the battlefield, like distant scenery in the afternoon sun. Subject: far away black volcanic ridges on the horizon: a long chain of jagged dark basalt peaks #3e3432 with #282222 shadows on their right slopes, sharp rocky teeth along the skyline, one cone near the right end with a thin orange #e0562a lava trickle down its left flank, the foot of the range a straight line along the whole bottom edge of the image. Must not include: castle, town, house, building, road, path, people, character, creature, animal, flag, text, letters, frame, border, sky, cloud, sun, ground plate, floating island, cliff underside, person, face, platform, platformer level, soil layer, dirt strip, earth cross-section, sunset, moon, smoke, smoke plume, ash plume, eruption, fire."
+    },
+    "at": "2026-12-01T23:34:12.091Z",
+    "candidates": [
+      {
+        "file": "cones-f-0.png",
+        "sha256": "224048cb526a804795878d0be194d404d5e64c8b85414f55a66bf6409faaa2ca",
+        "width": 512,
+        "height": 96
+      }
+    ]
+  },
+  "cones-g": {
+    "id": "cones-g",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-18d4e85b-9163-4de9-ae03-bace592067ba",
+    "submittedAt": "2026-12-01T23:34:41.359Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-battle-backdrop.txt",
+          "text": "Class: one piece of far horizon scenery for the backdrop of a strategy game's battlefield, seen from far away at eye level: a long low range whose foot is a straight flat line along the bottom edge of the image and whose top is an uneven skyline, everything above it empty transparent background. Chunky flat colours with one shadow tone, soft calm far shapes, a thin dark outline only along the outer skyline, paler and less saturated than anything standing on the battlefield, like distant scenery in the afternoon sun."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: far away black volcanic mountains on the horizon: one big quiet volcano cone #3e3432 with #282222 shadows near the right end, its crater rim edged with a thin dull orange #d8602a glow and two thin lava streams #e0562a on its left flank, a lower broad dark cone at the left, jagged black ridges #4a3e3a between them, the foot of the range a straight line along the whole bottom edge of the image."
+        }
+      ],
+      "image_size": {
+        "width": 512,
+        "height": 128
+      },
+      "no_background": true,
+      "seed": 227107,
+      "outline": "selective outline",
+      "detail": "low detail",
+      "view": "side",
+      "description": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one piece of far horizon scenery for the backdrop of a strategy game's battlefield, seen from far away at eye level: a long low range whose foot is a straight flat line along the bottom edge of the image and whose top is an uneven skyline, everything above it empty transparent background. Chunky flat colours with one shadow tone, soft calm far shapes, a thin dark outline only along the outer skyline, paler and less saturated than anything standing on the battlefield, like distant scenery in the afternoon sun. Subject: far away black volcanic mountains on the horizon: one big quiet volcano cone #3e3432 with #282222 shadows near the right end, its crater rim edged with a thin dull orange #d8602a glow and two thin lava streams #e0562a on its left flank, a lower broad dark cone at the left, jagged black ridges #4a3e3a between them, the foot of the range a straight line along the whole bottom edge of the image. Must not include: castle, town, house, building, road, path, people, character, creature, animal, flag, text, letters, frame, border, sky, cloud, sun, ground plate, floating island, cliff underside, person, face, platform, platformer level, soil layer, dirt strip, earth cross-section, sunset, moon, smoke, smoke plume, ash plume, eruption, fire."
+    },
+    "at": "2026-12-01T23:34:41.360Z",
+    "candidates": [
+      {
+        "file": "cones-g-0.png",
+        "sha256": "e75ecd3c528264e8c551628ff0868a67c55c83d4cea934a6c300e78b22bd2928",
+        "width": 512,
+        "height": 128
+      }
+    ]
+  },
+  "ash-a": {
+    "id": "ash-a",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-d00363cc-e488-4d46-aa18-a8df7a7f97c9",
+    "submittedAt": "2026-12-01T23:35:07.955Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-battle-sky.txt",
+          "text": "Class: one chunky cloud for the sky of a strategy game's battlefield backdrop, floating alone on the empty transparent background: big simple rounded puffs, flat colours with one shadow tone along its lower side, a thin outline a little darker than its shadow, calm and simple."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: one long flat chunky drifting cloud of volcanic ash and smoke, dark grey-brown #5a4a48 puffs with darker #3a2e2e shadows along its top and a dull red #8a3a2e glow along its flat bottom, lit from below by lava, about four fifths of the image wide."
+        }
+      ],
+      "image_size": {
+        "width": 160,
+        "height": 64
+      },
+      "no_background": true,
+      "seed": 227111,
+      "outline": "selective outline",
+      "detail": "low detail",
+      "view": "side",
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one chunky cloud for the sky of a strategy game's battlefield backdrop, floating alone on the empty transparent background: big simple rounded puffs, flat colours with one shadow tone along its lower side, a thin outline a little darker than its shadow, calm and simple. Subject: one long flat chunky drifting cloud of volcanic ash and smoke, dark grey-brown #5a4a48 puffs with darker #3a2e2e shadows along its top and a dull red #8a3a2e glow along its flat bottom, lit from below by lava, about four fifths of the image wide. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, sky background, sun, moon, rain, lightning, face, border, ground."
+    },
+    "at": "2026-12-01T23:35:07.955Z",
+    "candidates": [
+      {
+        "file": "ash-a-0.png",
+        "sha256": "c22337b0525bfa7a268dbb7417c95cc65b00cfd29c5ff7f049741fd4340049fe",
+        "width": 160,
+        "height": 64
+      }
+    ]
+  },
+  "trees-a": {
+    "id": "trees-a",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "70fa03a9-3b33-4bff-9502-c36d42b72d85",
+    "submittedAt": "2026-12-01T23:35:08.179Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-battle-obstacle.txt",
+          "text": "Class: one blocking obstacle that fills one hex of a strategy game's battlefield, about as big as a chunky soldier standing beside it, seen from the front with the camera slightly above it: we see its front face and a little of its top, never a plan from straight above. Calmer and less saturated than the soldiers, a dark outline on the outer silhouette, soft inner lines, big simple flat shapes with one shadow tone, low detail. It stands alone on the empty transparent background with nothing under it: no ground patch, grass, soil disc, platform or shadow; its bottom is the lowest thing in the image."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: one single dead tree, each image a different one of these: a charred black tree #2e2626 with a thick twisted trunk and bare branches, cracks in its bark glowing orange #f07a2a; a pale ash-grey dead tree #9a928a with bare forked branches; a gnarled dead tree with a few smouldering red-orange #d8502a leaves; a burnt black snag snapped off halfway with two stubby branches. About four fifths of the image wide, filling it top to bottom, the foot at the bottom centre."
+        }
+      ],
+      "style_image": {
+        "source": "file art/masters/volcanic-decorations/props-1x1-a-0.png sha256 e58512d34892329bc82ee95c1328e2a47bb2c0f533cb747fbadc009ef2ba97bd",
+        "usage": "copy only the thick dark outline, the pixel size, the chunky rounded shapes, the calm flat colours with one shadow tone and the slightly-from-above viewing angle; not the subject"
+      },
+      "image_size": {
+        "width": 64,
+        "height": 80
+      },
+      "no_background": true,
+      "seed": 227201,
+      "style_options": {
+        "color_palette": false,
+        "outline": true,
+        "detail": true,
+        "shading": true
+      },
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one blocking obstacle that fills one hex of a strategy game's battlefield, about as big as a chunky soldier standing beside it, seen from the front with the camera slightly above it: we see its front face and a little of its top, never a plan from straight above. Calmer and less saturated than the soldiers, a dark outline on the outer silhouette, soft inner lines, big simple flat shapes with one shadow tone, low detail. It stands alone on the empty transparent background with nothing under it: no ground patch, grass, soil disc, platform or shadow; its bottom is the lowest thing in the image. Subject: one single dead tree, each image a different one of these: a charred black tree #2e2626 with a thick twisted trunk and bare branches, cracks in its bark glowing orange #f07a2a; a pale ash-grey dead tree #9a928a with bare forked branches; a gnarled dead tree with a few smouldering red-orange #d8502a leaves; a burnt black snag snapped off halfway with two stubby branches. About four fifths of the image wide, filling it top to bottom, the foot at the bottom centre. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, pedestal, ground plate, platform, terrain slab, isometric block, ground tile, grass square, soil disc, cast shadow, background, people, character, house, building, glow, forest, several trees, ground, grass, green leaves, snow, flames, smoke."
+    },
+    "at": "2026-12-01T23:36:26.217Z",
+    "candidates": [
+      {
+        "file": "trees-a-0.png",
+        "sha256": "1a993830dc407ab59e0028e3916aa7335558d2ab188443fc5cf08c640e7f82b9",
+        "width": 64,
+        "height": 80
+      },
+      {
+        "file": "trees-a-1.png",
+        "sha256": "178320dab1db0fe41d96c0b91617c87db417f2b577dfb01f3ff074c59679c0c6",
+        "width": 64,
+        "height": 80
+      },
+      {
+        "file": "trees-a-2.png",
+        "sha256": "f5d51a93b9a8dbec74464c01d534a7dd4303d3ac3b8681e1ae2cfa6768058798",
+        "width": 64,
+        "height": 80
+      },
+      {
+        "file": "trees-a-3.png",
+        "sha256": "4235f4b315de550a7f3f6b458f74c9b3e32b5e3dd3b2c8fc026b6698bcc304d0",
+        "width": 64,
+        "height": 80
+      },
+      {
+        "file": "trees-a-4.png",
+        "sha256": "cadfc2da814152150b76dadc189f787731d32c617c66b28e2f562f28be90bdb5",
+        "width": 64,
+        "height": 80
+      },
+      {
+        "file": "trees-a-5.png",
+        "sha256": "3b3962cf317944cff55680b751ab0547019c65120a32a54b7cbb5efbf96f3804",
+        "width": 64,
+        "height": 80
+      },
+      {
+        "file": "trees-a-6.png",
+        "sha256": "1521fd53ad0e228c9d101639c99b1c995391fa5b9280a90d14d4b6c5953b5954",
+        "width": 64,
+        "height": 80
+      },
+      {
+        "file": "trees-a-7.png",
+        "sha256": "1ce4e12c565ff98810208ca9b0804e31926099be9f94f613cbcfbb731b0b16b3",
+        "width": 64,
+        "height": 80
+      },
+      {
+        "file": "trees-a-8.png",
+        "sha256": "172a69b871eedb42d09d47895d4196bee7c75f53f7a4742d7ea0dc0efe17fdf0",
+        "width": 64,
+        "height": 80
+      }
+    ]
+  },
+  "props-a": {
+    "id": "props-a",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "0534798a-c31c-4ffa-844f-da6629e84f40",
+    "submittedAt": "2026-12-01T23:36:26.371Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-battle-obstacle.txt",
+          "text": "Class: one blocking obstacle that fills one hex of a strategy game's battlefield, about as big as a chunky soldier standing beside it, seen from the front with the camera slightly above it: we see its front face and a little of its top, never a plan from straight above. Calmer and less saturated than the soldiers, a dark outline on the outer silhouette, soft inner lines, big simple flat shapes with one shadow tone, low detail. It stands alone on the empty transparent background with nothing under it: no ground patch, grass, soil disc, platform or shadow; its bottom is the lowest thing in the image."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: one blocking volcanic rock, each image a different one of these: a jagged cluster of black obsidian shards #2a2234 with glossy violet #6a5aa0 edges; a sharp broken dark basalt crag #4a403c; a round black boulder #3a3030 split by glowing orange lava cracks #f07a2a; a heap of three dark cinder rocks #4a3e3a with dull red #a8402a embers between them; a squat black rock chimney with a glowing red #d8502a vent on top. About four fifths of the image wide and three quarters tall."
+        }
+      ],
+      "style_image": {
+        "source": "file art/masters/volcanic-decorations/props-1x1-a-0.png sha256 e58512d34892329bc82ee95c1328e2a47bb2c0f533cb747fbadc009ef2ba97bd",
+        "usage": "copy only the thick dark outline, the pixel size, the chunky rounded shapes, the calm flat colours with one shadow tone and the slightly-from-above viewing angle; not the subject"
+      },
+      "image_size": {
+        "width": 64,
+        "height": 64
+      },
+      "no_background": true,
+      "seed": 227202,
+      "style_options": {
+        "color_palette": false,
+        "outline": true,
+        "detail": true,
+        "shading": true
+      },
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one blocking obstacle that fills one hex of a strategy game's battlefield, about as big as a chunky soldier standing beside it, seen from the front with the camera slightly above it: we see its front face and a little of its top, never a plan from straight above. Calmer and less saturated than the soldiers, a dark outline on the outer silhouette, soft inner lines, big simple flat shapes with one shadow tone, low detail. It stands alone on the empty transparent background with nothing under it: no ground patch, grass, soil disc, platform or shadow; its bottom is the lowest thing in the image. Subject: one blocking volcanic rock, each image a different one of these: a jagged cluster of black obsidian shards #2a2234 with glossy violet #6a5aa0 edges; a sharp broken dark basalt crag #4a403c; a round black boulder #3a3030 split by glowing orange lava cracks #f07a2a; a heap of three dark cinder rocks #4a3e3a with dull red #a8402a embers between them; a squat black rock chimney with a glowing red #d8502a vent on top. About four fifths of the image wide and three quarters tall. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, pedestal, ground plate, platform, terrain slab, isometric block, ground tile, grass square, soil disc, cast shadow, background, people, character, house, building, glow, tree, flowers, grass, ruin, runes, skull, smoke, flames, lava lake."
+    },
+    "at": "2026-12-01T23:37:54.260Z",
+    "candidates": [
+      {
+        "file": "props-a-0.png",
+        "sha256": "abce806fba2381c81ee10f169fc437dc18d636cb6ec61b8a7ebceaf09069d0b3",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "props-a-1.png",
+        "sha256": "95271ecff15da6f7613cbfb548fb8627259f9b98c720047d831161d8e27c3f89",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "props-a-2.png",
+        "sha256": "76724bd2b7f589c04b4077788be5a7f7bfac400d27ff7b885bef3958b7534b3d",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "props-a-3.png",
+        "sha256": "4cd5393ca9253391959a531300c7008ebaccd01c5eebc0681a641c486523f493",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "props-a-4.png",
+        "sha256": "39c740eb47c2b70373b6e7e9e2f9e56321daab2ae2fca7e6526320cd3baa0669",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "props-a-5.png",
+        "sha256": "2239f08f3dafa40ca315f48ef5588543015b318992b61d550690bba03ad4c2a6",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "props-a-6.png",
+        "sha256": "c1d856296135161e2b716cd972be24e40a430eaecec181bd05597abd427fc910",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "props-a-7.png",
+        "sha256": "cbffc211635bff5dd239c96ac4377cae59cd71cc81d85ca3988621eeb1361519",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "props-a-8.png",
+        "sha256": "760d2b9ffe0e16af9be5325b52a705878a6fe70cb25c56d831d37a3eab6f7406",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "props-a-9.png",
+        "sha256": "d16d6631377f6ab1c63923ecb4ba891c9c7f926530c3175d52ba2a033e9f4b1c",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "props-a-10.png",
+        "sha256": "f276dc3f6704306b677b45de16d48e453b2b7d825dec11d4395cf8ec522513fe",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "props-a-11.png",
+        "sha256": "b157e16904e0c0bb478016a107eaaad2622859a92d4d79d845e561af8af7940b",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "props-a-12.png",
+        "sha256": "64c1428d0aeac457a1d252a60495d6924c0cef205214677053fdae5ba0359ada",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "props-a-13.png",
+        "sha256": "315e012246863d1a8e3b375c9d9e66ec58c7479244bd4f19372c8f9084c02c53",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "props-a-14.png",
+        "sha256": "11ed0ad23830f7a4814c71e91f85c5c4a81102ca25c9af78ab502411f7cec6b2",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "props-a-15.png",
+        "sha256": "826f4b51a72dabc514e24428782095564599d3b6203842496710e1859519f0ac",
+        "width": 64,
+        "height": 64
+      }
+    ]
+  },
+  "lava-a": {
+    "id": "lava-a",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "3070f92e-1645-43a1-b396-27b48ea61181",
+    "submittedAt": "2026-12-01T23:37:54.367Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-battle-decal.txt",
+          "text": "Class: one tiny flat detail lying on the ground of a strategy game's battlefield, seen from high above, so small and low that a soldier walks over it: calm, slightly less saturated than the ground around it, no outline or only a thin dark outline, flat colours with one shadow tone, no height and no cast shadow. It sits directly on the empty transparent background with nothing under it: no grass square, no soil disc."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: one tiny flat detail on dark volcanic ash ground seen from above, each image a different one of these: a thin jagged crack in black rock glowing orange #f07a2a inside; a tiny round pool of molten lava, bright yellow-orange #f8a83a centre, red #d8402a rim and a black crust edge; a few scattered black cinders #2a2424 with one dull red #a8402a ember; three small black glossy obsidian chips #2a2234; a small pale grey ash drift #8a827c; a few tiny dark grey pebbles #5a504c. Low and flat, about half of the image wide."
+        }
+      ],
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "seed": 227301,
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one tiny flat detail lying on the ground of a strategy game's battlefield, seen from high above, so small and low that a soldier walks over it: calm, slightly less saturated than the ground around it, no outline or only a thin dark outline, flat colours with one shadow tone, no height and no cast shadow. It sits directly on the empty transparent background with nothing under it: no grass square, no soil disc. Subject: one tiny flat detail on dark volcanic ash ground seen from above, each image a different one of these: a thin jagged crack in black rock glowing orange #f07a2a inside; a tiny round pool of molten lava, bright yellow-orange #f8a83a centre, red #d8402a rim and a black crust edge; a few scattered black cinders #2a2424 with one dull red #a8402a ember; three small black glossy obsidian chips #2a2234; a small pale grey ash drift #8a827c; a few tiny dark grey pebbles #5a504c. Low and flat, about half of the image wide. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, ground plate, grass square, soil disc, tile, badge, character, creature, building, tall plant, tree, boulder, rock pile, tall rock, volcano, mountain, gem, coin, skull, bone, fire flames, smoke."
+    },
+    "at": "2026-12-01T23:40:08.751Z",
+    "candidates": [
+      {
+        "file": "lava-a-0.png",
+        "sha256": "57a7a4fa46f35956571c5a309356a02b91a1f8c76e8c046f1a8f6618b453003a",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "lava-a-1.png",
+        "sha256": "3b204efafb41ac5a967550f9b8aba5b4c31e6a372ba0731036c8e55c2a253364",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "lava-a-2.png",
+        "sha256": "4dfb58a78984d8bcabb77d68a4115b9820b07e37384c11222a84477cf2daf0f2",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "lava-a-3.png",
+        "sha256": "b0775cba09eadf2fde241b35daa28cdcd03af6d23e99e0decd32b42f13f6d220",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "lava-a-4.png",
+        "sha256": "8327ec15c40a95a2f81891516f78119f32cabc19c6ec6d2b9b5df085a09b35a5",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "lava-a-5.png",
+        "sha256": "62fb9fa2ae47285f81c8932b78453b194266552a0edadee057814e649366c173",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "lava-a-6.png",
+        "sha256": "125e5da20b9daf7e43b3ec4e60f853ca4d2cbbe26d8f0e9717f38ae25ee4c20d",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "lava-a-7.png",
+        "sha256": "f41f9c117ccdccdaa8ac9a5ceabf86855e52dc17dab317e081b5ec2765be9e6e",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "lava-a-8.png",
+        "sha256": "e66d90d15e5e8dd92707d1b2f8d0f512bd25ca04f2baf50562baf0a319cbd72a",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "lava-a-9.png",
+        "sha256": "eb489739e3bf21ca4e33a019675edd56a3ce5e9023fedee10cbb6910e30ccec4",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "lava-a-10.png",
+        "sha256": "bc4131b5a5b36e141733825eb48ac53c476be39cec45f619bcac18f16e398d00",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "lava-a-11.png",
+        "sha256": "1d8efaaff7b584bb1b4c4c3fdf97adcff8c14dee3560d3dc59af1ade3d5e2473",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "lava-a-12.png",
+        "sha256": "b0775cba09eadf2fde241b35daa28cdcd03af6d23e99e0decd32b42f13f6d220",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "lava-a-13.png",
+        "sha256": "1b494533edc608e646d1441531d297c0425b6668961bade7bdfdc0bbbbeebda4",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "lava-a-14.png",
+        "sha256": "b51f6f3e750e653c32e997105f9a3da1a5edee7aefec2823c6a0d89f4b1ca960",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "lava-a-15.png",
+        "sha256": "9d0d107072c63c007c7a10b852efe55c1b65dd624c24a1cc44c71d733f99a537",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "lava-a-16.png",
+        "sha256": "2c2ac45474e8f858688e26638019b311e7ab50818e8835dae3aec78131774068",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "lava-a-17.png",
+        "sha256": "8367e98940f9025fed39bead9e9861a1859425aa602ac3e779340738312bd8c0",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "lava-a-18.png",
+        "sha256": "e12fbb46f010e9c079024c946c84cfb66da0416b7103f35c5081b231a8b63b15",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "lava-a-19.png",
+        "sha256": "6bdccd80b991b81b93bf99d030d8454be7e5881e73bf21f2e5e67205b0b8d6bc",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "lava-a-20.png",
+        "sha256": "f4966073487292625b2371c3db54a2c0b2ef9fe8190bc74d9f69a264107dadde",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "lava-a-21.png",
+        "sha256": "7d737da8e6692bdb8bfd71e71f4dd07e0ee07bb49634ddb594bde9b6b1d274bf",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "lava-a-22.png",
+        "sha256": "6f999ca2ca88a1a6bbdb3aa8931a4089bd5ce13aa163d2ba2e5af632559f95ec",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "lava-a-23.png",
+        "sha256": "80665810393239d0c5a8bf99ebb7704e79de8ab481c9c5ad6daf2e4380d8b7d4",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "lava-a-24.png",
+        "sha256": "624e6aaf18b438c152585a25db94b5eb91dab6863a7cc8b9b0969b10dfea59c1",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "lava-a-25.png",
+        "sha256": "8a2798d3764eff62d3d1741266575cd7503f2799cbd7bb131f828ca1e45dce1a",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "lava-a-26.png",
+        "sha256": "b07c7de7248d28243a352156f08e1317ee8deaaba8e745fb2b540f3e771ea930",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "lava-a-27.png",
+        "sha256": "2a900479d9d7214cb7e6865b6343b9ea97ccad4b2bc656d247ec8a20f5c4e1a3",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "lava-a-28.png",
+        "sha256": "c7ae022cab110e9fa2defddfa04bfc69dd9b48353b7a72764afec695bdd5ab67",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "lava-a-29.png",
+        "sha256": "7cd04aec1c8c11acd979908648b6b3fc88484c95cb07eca16a88a0fe345feb72",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "lava-a-30.png",
+        "sha256": "5af4dd49286ba03853f9f8dfcfe7af492dfa263d768966925c10a5a38284e7ee",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "lava-a-31.png",
+        "sha256": "b810fadcd7d2b0e0d8caf1873d5385bfae2e0e958d93dea2610e4652a00676f6",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "lava-a-32.png",
+        "sha256": "59c161763acb798a1e2bd1c2ae1ef326660339d8a2584ce89c5c52a9024284c2",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "lava-a-33.png",
+        "sha256": "7cf38ebeefa8b8d9cfe2b2db89d77a273c995653fa16eeba5adb6efdaff1c76b",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "lava-a-34.png",
+        "sha256": "b72f25448b11224ee4a0a75a0751e0e4ef5d39a19c6584420b6b05e54f41413f",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "lava-a-35.png",
+        "sha256": "b10e54537855ca88f979f5bd689031ced3dae7c5e0a71ba4d727afd57ea649ae",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "lava-a-36.png",
+        "sha256": "bb781308e6c574d6f64b636eff2a78dee5cc848fb134c8dcfd6dd81cde772b04",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "lava-a-37.png",
+        "sha256": "ae98b622095e0d3e064a34aeed48573b2df6419aa0ac863e01bcb3f6d06d087b",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "lava-a-38.png",
+        "sha256": "81d7cbefcbb964c4a586db3936d589d40696bd32294a7b77a5715baa18651d30",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "lava-a-39.png",
+        "sha256": "cd7e5591babdc26268110ecf190a6aa926f5009aa70044cab56c9bc799d0f806",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "lava-a-40.png",
+        "sha256": "340197056ab1c532ada39d73bdf17033fd3ca0ffa59d3c0b955bec110096ab6f",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "lava-a-41.png",
+        "sha256": "fb850043ff1cfca7b391c6f0a282d9636d5f12bedc307b96196aa2f2654bd080",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "lava-a-42.png",
+        "sha256": "be2a035e01ded9ff1c41dfddcab4ffa0b103c830ad8436d2ef92ba61ae706fbd",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "lava-a-43.png",
+        "sha256": "ea1b338ca3b1de42783877170355aab24cce6c95114887a352bd7e0095cd1cdd",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "lava-a-44.png",
+        "sha256": "786237347c9a313f1bcf8b68ed1cbf0e185419cea28ab39baa74b3af0e676afc",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "lava-a-45.png",
+        "sha256": "ca4fa9e69047e3770f5cce6fece27ab5b037b29d581c45f8a436dc71d7d947e5",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "lava-a-46.png",
+        "sha256": "9685f24dd9973c7cee770f955992e91e1a22c68730c3a2e5b1f5ce2c271e02ab",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "lava-a-47.png",
+        "sha256": "e9e5d985814c711569a5a6aafeb86cafde3ed857fc4352113d6cfd1495d34370",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "lava-a-48.png",
+        "sha256": "2211a72fab4eb8dcf5cf44225c6d7b8449d794b5bd4476ce338d2818d317a274",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "lava-a-49.png",
+        "sha256": "ff0ef1580e5ec984bacc1265bd1e01a986700e91af303679801c06bbfae3e317",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "lava-a-50.png",
+        "sha256": "1cb0f89f7b20430a6d764ef4b623bb7ac0011f3d161fef40c661ee8a1d7e2db4",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "lava-a-51.png",
+        "sha256": "7c481b10af13e8c51ff3b16a92e0a4c025deb8eb39714c9c9b0c3be7c1c484b9",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "lava-a-52.png",
+        "sha256": "50686ea6250af711efeec79d89e233e176df22b70678840a8d10642126227574",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "lava-a-53.png",
+        "sha256": "57d74f13d950f435739eba3eef93265a9a544519a9be74e7ad0df9b20ccde6a6",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "lava-a-54.png",
+        "sha256": "7e0005d7e25ba63bb81b4aac9506854e708eafe177d05f60ca716e6f82f6d56e",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "lava-a-55.png",
+        "sha256": "1cc6ee5d859043a39d4d3694b9b236d1087dfc21aa56930e56b944742657c4ff",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "lava-a-56.png",
+        "sha256": "a64697526b0550e3a3af70f1e3e17a5453d0a6108bceba9b6e7dc4272359ad50",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "lava-a-57.png",
+        "sha256": "f334761044dc4be049613da8cabca517718b6d84288e4da24f266d472b6dfbfb",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "lava-a-58.png",
+        "sha256": "3cf90a44ce8351a23b1b4f84843713cffc9272b43ae72fac8b4ca574d3d5d134",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "lava-a-59.png",
+        "sha256": "7146f80814b7a9f958bd7652457385261b866705cc1beb62713e9c1100f468c1",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "lava-a-60.png",
+        "sha256": "9353d94817b1b51c30bafc96381c6321a59d65d47722b9f71b2b2623fdbfec1c",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "lava-a-61.png",
+        "sha256": "1e6e98c395e8940d131939db78783c47b6689e60cee5c31397c3aed98d2d9347",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "lava-a-62.png",
+        "sha256": "36c1923f4389eed06ba74db4d5ce5d336e1fa81895a456ae83fffe121b02de12",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "lava-a-63.png",
+        "sha256": "afb9b6f1611fc035c3e4e3cfbec785f37f9b2aa6a4321b954ffd2564efc8a7f9",
+        "width": 32,
+        "height": 32
+      }
+    ]
+  },
+  "crust-a": {
+    "id": "crust-a",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "63825796-b2bd-47e4-b1c6-2538dde3a99d",
+    "submittedAt": "2026-12-01T23:40:08.883Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-battle-decal.txt",
+          "text": "Class: one tiny flat detail lying on the ground of a strategy game's battlefield, seen from high above, so small and low that a soldier walks over it: calm, slightly less saturated than the ground around it, no outline or only a thin dark outline, flat colours with one shadow tone, no height and no cast shadow. It sits directly on the empty transparent background with nothing under it: no grass square, no soil disc."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: one flat irregular patch on dark volcanic ground seen from straight above, each image a different one of these: a patch of pale grey volcanic ash #7e7672 with a few darker #5e5652 spots; a patch of cooled black lava crust #2e2828 split by thin glowing orange cracks #e0562a; a small shallow pool of molten lava, orange #f07a2a with a bright yellow #f8c04a middle and a black crust rim. Soft ragged edges with small lobes and bites, no height. It fills about four fifths of the image."
+        }
+      ],
+      "image_size": {
+        "width": 80,
+        "height": 48
+      },
+      "no_background": true,
+      "seed": 227302,
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one tiny flat detail lying on the ground of a strategy game's battlefield, seen from high above, so small and low that a soldier walks over it: calm, slightly less saturated than the ground around it, no outline or only a thin dark outline, flat colours with one shadow tone, no height and no cast shadow. It sits directly on the empty transparent background with nothing under it: no grass square, no soil disc. Subject: one flat irregular patch on dark volcanic ground seen from straight above, each image a different one of these: a patch of pale grey volcanic ash #7e7672 with a few darker #5e5652 spots; a patch of cooled black lava crust #2e2828 split by thin glowing orange cracks #e0562a; a small shallow pool of molten lava, orange #f07a2a with a bright yellow #f8c04a middle and a black crust rim. Soft ragged edges with small lobes and bites, no height. It fills about four fifths of the image. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, ground plate, grass square, soil disc, tile, badge, character, creature, building, tall plant, tree, hole, pit, water, mud, road, rock, volcano, mountain, grass, outline, fire flames, smoke."
+    },
+    "at": "2026-12-01T23:41:47.289Z",
+    "candidates": [
+      {
+        "file": "crust-a-0.png",
+        "sha256": "80a84e8d59bac3ec5839ce125c37f61fbf51c049d520b70cf73fee3fdd32cc3c",
+        "width": 80,
+        "height": 48
+      },
+      {
+        "file": "crust-a-1.png",
+        "sha256": "f347805dc1541d387bceb0259258ce5871aa52f271a9c767d1f56a1366ae281e",
+        "width": 80,
+        "height": 48
+      },
+      {
+        "file": "crust-a-2.png",
+        "sha256": "4d574bc5f2405f7debcd093cc1c87721dd2a362c8b3073e61952bd6a1853fbf7",
+        "width": 80,
+        "height": 48
+      },
+      {
+        "file": "crust-a-3.png",
+        "sha256": "508cae64a1947df1cd7453b91436807972241936021246772cd023bde748b035",
+        "width": 80,
+        "height": 48
+      },
+      {
+        "file": "crust-a-4.png",
+        "sha256": "375fb37497e82a085929e84c8f4b4e79073c974fd8f017e44c4f233529dfb7c3",
+        "width": 80,
+        "height": 48
+      },
+      {
+        "file": "crust-a-5.png",
+        "sha256": "5e9f3818bfebe864ec3ffce35cda622a11de52046d4b32ddc0dd1b07f683cfad",
+        "width": 80,
+        "height": 48
+      },
+      {
+        "file": "crust-a-6.png",
+        "sha256": "5c4e72685ae7b9a83d7d379fb442db42e703387a2e599157e6281117eb065118",
+        "width": 80,
+        "height": 48
+      },
+      {
+        "file": "crust-a-7.png",
+        "sha256": "db282b44d9387e8b6397e42f38b249df2526596a6f6c4f660ee7d148a9f4a32a",
+        "width": 80,
+        "height": 48
+      },
+      {
+        "file": "crust-a-8.png",
+        "sha256": "dac2768d1740759821fe61a53ae2824525dbb0e4367cadd4887c66efd870f5a6",
+        "width": 80,
+        "height": 48
+      },
+      {
+        "file": "crust-a-9.png",
+        "sha256": "82b43381a37dc1f26ae8a26b1d48bc486b834acf703c3353e3abeeb164eef1c2",
+        "width": 80,
+        "height": 48
+      },
+      {
+        "file": "crust-a-10.png",
+        "sha256": "a660924c802d3221ebf5e5b0f9d910a0b670c258b679d0769551279a55d04bad",
+        "width": 80,
+        "height": 48
+      },
+      {
+        "file": "crust-a-11.png",
+        "sha256": "ec1cfac1fa512c79d78e8d8425c63e1446b0641e111b0540a86303ccf02bc063",
+        "width": 80,
+        "height": 48
+      },
+      {
+        "file": "crust-a-12.png",
+        "sha256": "078bfa8b79b3409efb83d79b408d86b4ed036be8c5c5f3f474f41299d9473d08",
+        "width": 80,
+        "height": 48
+      },
+      {
+        "file": "crust-a-13.png",
+        "sha256": "cf0522f9ba7f36c170067de6af59a13ed6f6244855274de332bcb4f98326ec54",
+        "width": 80,
+        "height": 48
+      },
+      {
+        "file": "crust-a-14.png",
+        "sha256": "70ec9c91549a064c5bc4365fe8f45b3dd8c03b1de84bef1d5d9c5d7b95bb204b",
+        "width": 80,
+        "height": 48
+      },
+      {
+        "file": "crust-a-15.png",
+        "sha256": "e32a3f7821704cacaf730b7a19703d7b7f2a42a90af9029239be324f0d3daf43",
+        "width": 80,
+        "height": 48
+      }
+    ]
+  },
+  "cones-h": {
+    "id": "cones-h",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-02369a92-6ab6-4aac-88a1-66ff2b575ea1",
+    "submittedAt": "2026-12-01T23:42:52.884Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-battle-backdrop.txt",
+          "text": "Class: one piece of far horizon scenery for the backdrop of a strategy game's battlefield, seen from far away at eye level: a long low range whose foot is a straight flat line along the bottom edge of the image and whose top is an uneven skyline, everything above it empty transparent background. Chunky flat colours with one shadow tone, soft calm far shapes, a thin dark outline only along the outer skyline, paler and less saturated than anything standing on the battlefield, like distant scenery in the afternoon sun."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: far away black volcanic mountains on the horizon: one wide steep dark volcano #3e3432 with #282222 shadows near the left end, a flat broken top and orange lava streams #e0562a branching down its slopes, a row of smaller sharp black cones and jagged ridges #4a3e3a running to the right, the foot of the range a straight line along the whole bottom edge of the image."
+        }
+      ],
+      "image_size": {
+        "width": 512,
+        "height": 128
+      },
+      "no_background": true,
+      "seed": 227108,
+      "outline": "selective outline",
+      "detail": "low detail",
+      "view": "side",
+      "description": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one piece of far horizon scenery for the backdrop of a strategy game's battlefield, seen from far away at eye level: a long low range whose foot is a straight flat line along the bottom edge of the image and whose top is an uneven skyline, everything above it empty transparent background. Chunky flat colours with one shadow tone, soft calm far shapes, a thin dark outline only along the outer skyline, paler and less saturated than anything standing on the battlefield, like distant scenery in the afternoon sun. Subject: far away black volcanic mountains on the horizon: one wide steep dark volcano #3e3432 with #282222 shadows near the left end, a flat broken top and orange lava streams #e0562a branching down its slopes, a row of smaller sharp black cones and jagged ridges #4a3e3a running to the right, the foot of the range a straight line along the whole bottom edge of the image. Must not include: castle, town, house, building, road, path, people, character, creature, animal, flag, text, letters, frame, border, sky, cloud, sun, ground plate, floating island, cliff underside, person, face, platform, platformer level, soil layer, dirt strip, earth cross-section, sunset, moon, smoke, smoke plume, ash plume, eruption, fire."
+    },
+    "at": "2026-12-01T23:42:52.886Z",
+    "candidates": [
+      {
+        "file": "cones-h-0.png",
+        "sha256": "0fdefb4734a685d4de95c37e3213e508b94683feea096d8af594cd189b9fe885",
+        "width": 512,
+        "height": 128
+      }
+    ]
+  },
+  "cones-i": {
+    "id": "cones-i",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-2ab6f262-1f05-4519-9ea1-ba1c3eabc3f5",
+    "submittedAt": "2026-12-01T23:43:35.907Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-battle-backdrop.txt",
+          "text": "Class: one piece of far horizon scenery for the backdrop of a strategy game's battlefield, seen from far away at eye level: a long low range whose foot is a straight flat line along the bottom edge of the image and whose top is an uneven skyline, everything above it empty transparent background. Chunky flat colours with one shadow tone, soft calm far shapes, a thin dark outline only along the outer skyline, paler and less saturated than anything standing on the battlefield, like distant scenery in the afternoon sun."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: far away black volcanic mountains on the horizon: a long chain of sharp dark basalt peaks #3e3432 with #282222 shadows on their right slopes, thin orange lava streams #e0562a trickling down two of them, lower jagged black foothills #4a3e3a in front, the foot of the range a straight line along the whole bottom edge of the image."
+        }
+      ],
+      "image_size": {
+        "width": 512,
+        "height": 128
+      },
+      "no_background": true,
+      "seed": 227109,
+      "outline": "selective outline",
+      "detail": "low detail",
+      "view": "side",
+      "description": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one piece of far horizon scenery for the backdrop of a strategy game's battlefield, seen from far away at eye level: a long low range whose foot is a straight flat line along the bottom edge of the image and whose top is an uneven skyline, everything above it empty transparent background. Chunky flat colours with one shadow tone, soft calm far shapes, a thin dark outline only along the outer skyline, paler and less saturated than anything standing on the battlefield, like distant scenery in the afternoon sun. Subject: far away black volcanic mountains on the horizon: a long chain of sharp dark basalt peaks #3e3432 with #282222 shadows on their right slopes, thin orange lava streams #e0562a trickling down two of them, lower jagged black foothills #4a3e3a in front, the foot of the range a straight line along the whole bottom edge of the image. Must not include: castle, town, house, building, road, path, people, character, creature, animal, flag, text, letters, frame, border, sky, cloud, sun, ground plate, floating island, cliff underside, person, face, platform, platformer level, soil layer, dirt strip, earth cross-section, sunset, moon, smoke, smoke plume, ash plume, eruption, fire."
+    },
+    "at": "2026-12-01T23:43:35.907Z",
+    "candidates": [
+      {
+        "file": "cones-i-0.png",
+        "sha256": "d8c4dcd337c76d779e3b5d9eba60d0bd686bc31fba558f8681678857457a107c",
+        "width": 512,
+        "height": 128
+      }
+    ]
+  },
+  "cones-j": {
+    "id": "cones-j",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-38689939-09aa-4665-bdc6-e1a083fc9c29",
+    "submittedAt": "2026-12-01T23:44:00.703Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-battle-backdrop.txt",
+          "text": "Class: one piece of far horizon scenery for the backdrop of a strategy game's battlefield, seen from far away at eye level: a long low range whose foot is a straight flat line along the bottom edge of the image and whose top is an uneven skyline, everything above it empty transparent background. Chunky flat colours with one shadow tone, soft calm far shapes, a thin dark outline only along the outer skyline, paler and less saturated than anything standing on the battlefield, like distant scenery in the afternoon sun."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: far away black volcanic mountains on the horizon: two wide dark volcanoes #3e3432 with #282222 shadows side by side, flat broken tops, thin orange lava streams #e0562a running down their slopes, small sharp black cones #4a3e3a at both ends, the foot of the range a straight line along the whole bottom edge of the image."
+        }
+      ],
+      "image_size": {
+        "width": 512,
+        "height": 128
+      },
+      "no_background": true,
+      "seed": 227110,
+      "outline": "selective outline",
+      "detail": "low detail",
+      "view": "side",
+      "description": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one piece of far horizon scenery for the backdrop of a strategy game's battlefield, seen from far away at eye level: a long low range whose foot is a straight flat line along the bottom edge of the image and whose top is an uneven skyline, everything above it empty transparent background. Chunky flat colours with one shadow tone, soft calm far shapes, a thin dark outline only along the outer skyline, paler and less saturated than anything standing on the battlefield, like distant scenery in the afternoon sun. Subject: far away black volcanic mountains on the horizon: two wide dark volcanoes #3e3432 with #282222 shadows side by side, flat broken tops, thin orange lava streams #e0562a running down their slopes, small sharp black cones #4a3e3a at both ends, the foot of the range a straight line along the whole bottom edge of the image. Must not include: castle, town, house, building, road, path, people, character, creature, animal, flag, text, letters, frame, border, sky, cloud, sun, ground plate, floating island, cliff underside, person, face, platform, platformer level, soil layer, dirt strip, earth cross-section, sunset, moon, smoke, smoke plume, ash plume, eruption, fire."
+    },
+    "at": "2026-12-01T23:44:00.704Z",
+    "candidates": [
+      {
+        "file": "cones-j-0.png",
+        "sha256": "6cc8b3502bca00e526cd821dcdc0bafcfdc58efcff56c9d4f185935bfa283288",
+        "width": 512,
+        "height": 128
+      }
+    ]
+  },
+  "ash-b": {
+    "id": "ash-b",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-6e6dd436-d14f-4f33-960c-8ddc6d59150b",
+    "submittedAt": "2026-12-01T23:44:24.881Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-battle-sky.txt",
+          "text": "Class: one chunky cloud for the sky of a strategy game's battlefield backdrop, floating alone on the empty transparent background: big simple rounded puffs, flat colours with one shadow tone along its lower side, a thin outline a little darker than its shadow, calm and simple."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: one long flat drifting cloud of dark volcanic ash, chunky dark grey-brown #4e4442 puffs with darker #342c2c shadows along its flat bottom, calm and simple, about four fifths of the image wide."
+        }
+      ],
+      "image_size": {
+        "width": 160,
+        "height": 64
+      },
+      "no_background": true,
+      "seed": 227112,
+      "outline": "selective outline",
+      "detail": "low detail",
+      "view": "side",
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one chunky cloud for the sky of a strategy game's battlefield backdrop, floating alone on the empty transparent background: big simple rounded puffs, flat colours with one shadow tone along its lower side, a thin outline a little darker than its shadow, calm and simple. Subject: one long flat drifting cloud of dark volcanic ash, chunky dark grey-brown #4e4442 puffs with darker #342c2c shadows along its flat bottom, calm and simple, about four fifths of the image wide. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, sky background, sun, moon, rain, lightning, face, border, ground, fire, flames, lava, glow, explosion."
+    },
+    "at": "2026-12-01T23:44:24.882Z",
+    "candidates": [
+      {
+        "file": "ash-b-0.png",
+        "sha256": "3f859d48d6dc81ac193c00f5e1331a0633fdcce1ed6f24817e89a47237c29a83",
+        "width": 160,
+        "height": 64
+      }
+    ]
+  }
+}

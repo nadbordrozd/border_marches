@@ -1,0 +1,747 @@
+{
+  "set": "battle-volcanic",
+  "bead": "border_marches-bzc.227",
+  "class": "battle-scenes",
+  "exploration": false,
+  "_doc": "The volcanic plains' battle scene (bead bzc.227, docs/design/BATTLE_SCENE.md section 6 (a), class contract docs/art/classes/battle-scenes.md), modelled on set battle-grass: far horizon pieces and an ash cloud (create-image-pixen, transparent, no style layer for the horizon), the blocking obstacles of one hex (generate-image-v2 with the accepted map basalt columns as style image) and the flat ground decals and patches (generate-image-v2, many candidates per call). Recipes are never edited after generation: add a new id (new seed) instead. '@name' values come from shared.",
+  "shared": {
+    "pano": {
+      "outline": "selective outline",
+      "detail": "low detail",
+      "view": "side"
+    },
+    "basalt": {
+      "file": "art/masters/volcanic-decorations/props-1x1-a-0.png",
+      "usage": "copy only the thick dark outline, the pixel size, the chunky rounded shapes, the calm flat colours with one shadow tone and the slightly-from-above viewing angle; not the subject"
+    },
+    "styleOpts": {
+      "color_palette": false,
+      "outline": true,
+      "detail": true,
+      "shading": true
+    },
+    "panoNeg": "person, people, character, face, platform, platformer level, soil layer, dirt strip, earth cross-section, sun, moon, cloud, smoke column, sky, house, castle, tree in front",
+    "panoNeg2": "person, people, character, face, platform, platformer level, soil layer, dirt strip, earth cross-section, sun, sunset, moon, cloud, smoke, smoke plume, ash plume, eruption, fire, sky, house, castle"
+  },
+  "defaults": {
+    "endpoint": "generate-image-v2",
+    "fragments": [
+      "style",
+      "light-south-west",
+      "class-battle-obstacle"
+    ],
+    "noBackground": true
+  },
+  "recipes": [
+    {
+      "id": "cones-a",
+      "concept": "VOLCANIC HORIZON PIECE (far volcano cones, transparent)",
+      "endpoint": "create-image-pixen",
+      "fragments": [
+        "light-south-west",
+        "class-battle-backdrop"
+      ],
+      "noBackground": true,
+      "options": "@pano",
+      "width": 512,
+      "height": 128,
+      "seed": 227101,
+      "subject": "Subject: far away black volcanic mountains on the horizon: a range of steep dark basalt cones #3e3432 with #282222 shadows on their right slopes, one taller volcano near the left end whose broken crater rim glows orange #f07a2a with a thin lava stream #e0562a down its left flank, lower jagged dark ridges #4a3e3a between the cones, the foot of the range a straight line along the whole bottom edge of the image.",
+      "negative": "@panoNeg"
+    },
+    {
+      "id": "cones-b",
+      "concept": "VOLCANIC HORIZON PIECE (far volcano cones, transparent)",
+      "endpoint": "create-image-pixen",
+      "fragments": [
+        "light-south-west",
+        "class-battle-backdrop"
+      ],
+      "noBackground": true,
+      "options": "@pano",
+      "width": 512,
+      "height": 128,
+      "seed": 227102,
+      "subject": "Subject: far away black volcanic mountains on the horizon: two steep dark basalt volcano cones #3e3432 with #282222 shadows on their right slopes, the bigger one near the right end with a glowing orange #f07a2a crater and two thin lava streams #e0562a, a smaller cone at the left with a faint red #b8402a glow at its top, low jagged black ridges #4a3e3a running between them, the foot of the range a straight line along the whole bottom edge of the image.",
+      "negative": "@panoNeg"
+    },
+    {
+      "id": "cones-c",
+      "concept": "VOLCANIC HORIZON PIECE (far ridges, transparent)",
+      "endpoint": "create-image-pixen",
+      "fragments": [
+        "light-south-west",
+        "class-battle-backdrop"
+      ],
+      "noBackground": true,
+      "options": "@pano",
+      "width": 512,
+      "height": 96,
+      "seed": 227103,
+      "subject": "Subject: a far away line of low jagged black volcanic ridges on the horizon: dark basalt crags #3e3432 with #282222 shadows, sharp rocky teeth and broken spires making an uneven skyline, a few thin cracks glowing orange #e0562a on their slopes, one small cone with a red glowing top, the foot a straight line along the whole bottom edge of the image.",
+      "negative": "@panoNeg"
+    },
+    {
+      "id": "cones-d",
+      "concept": "VOLCANIC HORIZON PIECE (far volcano, transparent)",
+      "endpoint": "create-image-pixen",
+      "fragments": [
+        "light-south-west",
+        "class-battle-backdrop"
+      ],
+      "noBackground": true,
+      "options": "@pano",
+      "width": 512,
+      "height": 128,
+      "seed": 227104,
+      "subject": "Subject: far away black volcanic mountains on the horizon: one broad dark volcano #3e3432 with #282222 shadows in the middle, its flat crater rim glowing orange #f07a2a and lava streams #e0562a branching down its slopes, smaller pointed black cones and jagged ridges #4a3e3a on both sides, the foot of the range a straight line along the whole bottom edge of the image.",
+      "negative": "@panoNeg"
+    },
+    {
+      "id": "ash-a",
+      "concept": "VOLCANIC SKY: ash cloud (transparent)",
+      "endpoint": "create-image-pixen",
+      "fragments": [
+        "style",
+        "light-south-west",
+        "class-battle-sky"
+      ],
+      "noBackground": true,
+      "options": "@pano",
+      "width": 160,
+      "height": 64,
+      "seed": 227111,
+      "subject": "Subject: one long flat chunky drifting cloud of volcanic ash and smoke, dark grey-brown #5a4a48 puffs with darker #3a2e2e shadows along its top and a dull red #8a3a2e glow along its flat bottom, lit from below by lava, about four fifths of the image wide."
+    },
+    {
+      "id": "trees-a",
+      "concept": "VOLCANIC OBSTACLE TREES (one hex, blocking)",
+      "width": 64,
+      "height": 80,
+      "seed": 227201,
+      "styleImage": "@basalt",
+      "styleOptions": "@styleOpts",
+      "subject": "Subject: one single dead tree, each image a different one of these: a charred black tree #2e2626 with a thick twisted trunk and bare branches, cracks in its bark glowing orange #f07a2a; a pale ash-grey dead tree #9a928a with bare forked branches; a gnarled dead tree with a few smouldering red-orange #d8502a leaves; a burnt black snag snapped off halfway with two stubby branches. About four fifths of the image wide, filling it top to bottom, the foot at the bottom centre.",
+      "negative": "forest, several trees, ground, grass, green leaves, house, snow, flames, smoke"
+    },
+    {
+      "id": "props-a",
+      "concept": "VOLCANIC OBSTACLE PROPS (one hex, blocking)",
+      "width": 64,
+      "height": 64,
+      "seed": 227202,
+      "styleImage": "@basalt",
+      "styleOptions": "@styleOpts",
+      "subject": "Subject: one blocking volcanic rock, each image a different one of these: a jagged cluster of black obsidian shards #2a2234 with glossy violet #6a5aa0 edges; a sharp broken dark basalt crag #4a403c; a round black boulder #3a3030 split by glowing orange lava cracks #f07a2a; a heap of three dark cinder rocks #4a3e3a with dull red #a8402a embers between them; a squat black rock chimney with a glowing red #d8502a vent on top. About four fifths of the image wide and three quarters tall.",
+      "negative": "tree, flowers, grass, house, ruin, runes, skull, smoke, flames, lava lake"
+    },
+    {
+      "id": "lava-a",
+      "concept": "VOLCANIC DECALS: lava and cinders (flat, passable)",
+      "fragments": [
+        "style",
+        "light-south-west",
+        "class-battle-decal"
+      ],
+      "width": 32,
+      "height": 32,
+      "seed": 227301,
+      "subject": "Subject: one tiny flat detail on dark volcanic ash ground seen from above, each image a different one of these: a thin jagged crack in black rock glowing orange #f07a2a inside; a tiny round pool of molten lava, bright yellow-orange #f8a83a centre, red #d8402a rim and a black crust edge; a few scattered black cinders #2a2424 with one dull red #a8402a ember; three small black glossy obsidian chips #2a2234; a small pale grey ash drift #8a827c; a few tiny dark grey pebbles #5a504c. Low and flat, about half of the image wide.",
+      "negative": "boulder, rock pile, tall rock, volcano, mountain, gem, coin, skull, bone, fire flames, smoke"
+    },
+    {
+      "id": "crust-a",
+      "concept": "VOLCANIC DECALS: ash and lava crust patch (flat, passable, about one to two hexes)",
+      "fragments": [
+        "style",
+        "light-south-west",
+        "class-battle-decal"
+      ],
+      "width": 80,
+      "height": 48,
+      "seed": 227302,
+      "subject": "Subject: one flat irregular patch on dark volcanic ground seen from straight above, each image a different one of these: a patch of pale grey volcanic ash #7e7672 with a few darker #5e5652 spots; a patch of cooled black lava crust #2e2828 split by thin glowing orange cracks #e0562a; a small shallow pool of molten lava, orange #f07a2a with a bright yellow #f8c04a middle and a black crust rim. Soft ragged edges with small lobes and bites, no height. It fills about four fifths of the image.",
+      "negative": "hole, pit, water, mud, road, rock, volcano, mountain, grass, outline, fire flames, smoke"
+    },
+    {
+      "id": "cones-e",
+      "concept": "VOLCANIC HORIZON PIECE (far volcano cones, transparent; cones-a/b drew a sun and smoke plumes: no eruption words)",
+      "endpoint": "create-image-pixen",
+      "fragments": [
+        "light-south-west",
+        "class-battle-backdrop"
+      ],
+      "noBackground": true,
+      "options": "@pano",
+      "width": 512,
+      "height": 96,
+      "seed": 227105,
+      "subject": "Subject: far away black volcanic mountains on the horizon: three steep pointed dark basalt cones #3e3432 with #282222 shadows on their right slopes, the middle one tallest with a dull orange #d8602a glow in the notch of its quiet crater, jagged low black ridges #4a3e3a joining them, the foot of the range a straight line along the whole bottom edge of the image.",
+      "negative": "@panoNeg2"
+    },
+    {
+      "id": "cones-f",
+      "concept": "VOLCANIC HORIZON PIECE (far volcano cones, transparent; cones-a/b drew a sun and smoke plumes: no eruption words)",
+      "endpoint": "create-image-pixen",
+      "fragments": [
+        "light-south-west",
+        "class-battle-backdrop"
+      ],
+      "noBackground": true,
+      "options": "@pano",
+      "width": 512,
+      "height": 96,
+      "seed": 227106,
+      "subject": "Subject: far away black volcanic ridges on the horizon: a long chain of jagged dark basalt peaks #3e3432 with #282222 shadows on their right slopes, sharp rocky teeth along the skyline, one cone near the right end with a thin orange #e0562a lava trickle down its left flank, the foot of the range a straight line along the whole bottom edge of the image.",
+      "negative": "@panoNeg2"
+    },
+    {
+      "id": "cones-g",
+      "concept": "VOLCANIC HORIZON PIECE (far volcano cones, transparent; cones-a/b drew a sun and smoke plumes: no eruption words)",
+      "endpoint": "create-image-pixen",
+      "fragments": [
+        "light-south-west",
+        "class-battle-backdrop"
+      ],
+      "noBackground": true,
+      "options": "@pano",
+      "width": 512,
+      "height": 128,
+      "seed": 227107,
+      "subject": "Subject: far away black volcanic mountains on the horizon: one big quiet volcano cone #3e3432 with #282222 shadows near the right end, its crater rim edged with a thin dull orange #d8602a glow and two thin lava streams #e0562a on its left flank, a lower broad dark cone at the left, jagged black ridges #4a3e3a between them, the foot of the range a straight line along the whole bottom edge of the image.",
+      "negative": "@panoNeg2"
+    },
+    {
+      "id": "cones-h",
+      "concept": "VOLCANIC HORIZON PIECE (transparent; phrased like cones-d, the clean take: lava streams on the slopes, no crater glow words)",
+      "endpoint": "create-image-pixen",
+      "fragments": [
+        "light-south-west",
+        "class-battle-backdrop"
+      ],
+      "noBackground": true,
+      "options": "@pano",
+      "width": 512,
+      "height": 128,
+      "seed": 227108,
+      "subject": "Subject: far away black volcanic mountains on the horizon: one wide steep dark volcano #3e3432 with #282222 shadows near the left end, a flat broken top and orange lava streams #e0562a branching down its slopes, a row of smaller sharp black cones and jagged ridges #4a3e3a running to the right, the foot of the range a straight line along the whole bottom edge of the image.",
+      "negative": "@panoNeg2"
+    },
+    {
+      "id": "cones-i",
+      "concept": "VOLCANIC HORIZON PIECE (transparent; phrased like cones-d, the clean take: lava streams on the slopes, no crater glow words)",
+      "endpoint": "create-image-pixen",
+      "fragments": [
+        "light-south-west",
+        "class-battle-backdrop"
+      ],
+      "noBackground": true,
+      "options": "@pano",
+      "width": 512,
+      "height": 128,
+      "seed": 227109,
+      "subject": "Subject: far away black volcanic mountains on the horizon: a long chain of sharp dark basalt peaks #3e3432 with #282222 shadows on their right slopes, thin orange lava streams #e0562a trickling down two of them, lower jagged black foothills #4a3e3a in front, the foot of the range a straight line along the whole bottom edge of the image.",
+      "negative": "@panoNeg2"
+    },
+    {
+      "id": "cones-j",
+      "concept": "VOLCANIC HORIZON PIECE (transparent; phrased like cones-d, the clean take: lava streams on the slopes, no crater glow words)",
+      "endpoint": "create-image-pixen",
+      "fragments": [
+        "light-south-west",
+        "class-battle-backdrop"
+      ],
+      "noBackground": true,
+      "options": "@pano",
+      "width": 512,
+      "height": 128,
+      "seed": 227110,
+      "subject": "Subject: far away black volcanic mountains on the horizon: two wide dark volcanoes #3e3432 with #282222 shadows side by side, flat broken tops, thin orange lava streams #e0562a running down their slopes, small sharp black cones #4a3e3a at both ends, the foot of the range a straight line along the whole bottom edge of the image.",
+      "negative": "@panoNeg2"
+    },
+    {
+      "id": "ash-b",
+      "concept": "VOLCANIC SKY: ash cloud (transparent; ash-a drew a sun and a burning underside)",
+      "endpoint": "create-image-pixen",
+      "fragments": [
+        "style",
+        "light-south-west",
+        "class-battle-sky"
+      ],
+      "noBackground": true,
+      "options": "@pano",
+      "width": 160,
+      "height": 64,
+      "seed": 227112,
+      "subject": "Subject: one long flat drifting cloud of dark volcanic ash, chunky dark grey-brown #4e4442 puffs with darker #342c2c shadows along its flat bottom, calm and simple, about four fifths of the image wide.",
+      "negative": "sun, moon, fire, flames, lava, glow, explosion, face, text, frame"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "public/assets/battle/volcanic/horizon-a.png",
+      "from": "cones-d#0",
+      "width": 453,
+      "height": 76,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 59,
+          "y": 47,
+          "width": 453,
+          "height": 76
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/volcanic/horizon-b.png",
+      "from": "cones-f#0",
+      "width": 347,
+      "height": 71,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 165,
+          "y": 11,
+          "width": 347,
+          "height": 71
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/volcanic/horizon-c.png",
+      "from": "cones-j#0",
+      "width": 272,
+      "height": 71,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 216,
+          "y": 42,
+          "width": 272,
+          "height": 71
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/volcanic/ash-cloud.png",
+      "from": "ash-b#0",
+      "width": 128,
+      "height": 47,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 16,
+          "y": 7,
+          "width": 128,
+          "height": 47
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/volcanic/charred.png",
+      "from": "trees-a#0",
+      "width": 51,
+      "height": 65,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 6,
+          "y": 8,
+          "width": 51,
+          "height": 65
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/volcanic/smoulder.png",
+      "from": "trees-a#2",
+      "width": 51,
+      "height": 66,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 6,
+          "y": 8,
+          "width": 51,
+          "height": 66
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/volcanic/ashen.png",
+      "from": "trees-a#5",
+      "width": 47,
+      "height": 66,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 9,
+          "y": 7,
+          "width": 47,
+          "height": 66
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/volcanic/snag.png",
+      "from": "trees-a#7",
+      "width": 48,
+      "height": 54,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 7,
+          "y": 18,
+          "width": 48,
+          "height": 54
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/volcanic/obsidian.png",
+      "from": "props-a#1",
+      "width": 52,
+      "height": 60,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 6,
+          "y": 2,
+          "width": 52,
+          "height": 60
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/volcanic/crag.png",
+      "from": "props-a#6",
+      "width": 54,
+      "height": 62,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 5,
+          "y": 1,
+          "width": 54,
+          "height": 62
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/volcanic/lava-boulder.png",
+      "from": "props-a#9",
+      "width": 58,
+      "height": 55,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 3,
+          "y": 7,
+          "width": 58,
+          "height": 55
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/volcanic/cinders.png",
+      "from": "props-a#13",
+      "width": 60,
+      "height": 53,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 2,
+          "y": 7,
+          "width": 60,
+          "height": 53
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/volcanic/vent.png",
+      "from": "props-a#15",
+      "width": 56,
+      "height": 55,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 4,
+          "y": 8,
+          "width": 56,
+          "height": 55
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/volcanic/crack-a.png",
+      "from": "lava-a#8",
+      "width": 22,
+      "height": 26,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 5,
+          "y": 3,
+          "width": 22,
+          "height": 26
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/volcanic/crack-b.png",
+      "from": "lava-a#18",
+      "width": 16,
+      "height": 27,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 8,
+          "y": 3,
+          "width": 16,
+          "height": 27
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/volcanic/crack-c.png",
+      "from": "lava-a#43",
+      "width": 20,
+      "height": 27,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 6,
+          "y": 3,
+          "width": 20,
+          "height": 27
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/volcanic/crack-d.png",
+      "from": "lava-a#52",
+      "width": 22,
+      "height": 26,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 5,
+          "y": 3,
+          "width": 22,
+          "height": 26
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/volcanic/embers-a.png",
+      "from": "lava-a#1",
+      "width": 22,
+      "height": 19,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 5,
+          "y": 7,
+          "width": 22,
+          "height": 19
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/volcanic/embers-b.png",
+      "from": "lava-a#26",
+      "width": 22,
+      "height": 19,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 5,
+          "y": 7,
+          "width": 22,
+          "height": 19
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/volcanic/obsidian-a.png",
+      "from": "lava-a#4",
+      "width": 21,
+      "height": 19,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 6,
+          "y": 7,
+          "width": 21,
+          "height": 19
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/volcanic/obsidian-b.png",
+      "from": "lava-a#24",
+      "width": 20,
+      "height": 18,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 6,
+          "y": 7,
+          "width": 20,
+          "height": 18
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/volcanic/ash-a.png",
+      "from": "lava-a#9",
+      "width": 22,
+      "height": 20,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 5,
+          "y": 6,
+          "width": 22,
+          "height": 20
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/volcanic/ash-b.png",
+      "from": "lava-a#22",
+      "width": 22,
+      "height": 20,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 5,
+          "y": 6,
+          "width": 22,
+          "height": 20
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/volcanic/pebbles.png",
+      "from": "lava-a#39",
+      "width": 21,
+      "height": 20,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 5,
+          "y": 6,
+          "width": 21,
+          "height": 20
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/volcanic/ash-patch.png",
+      "from": "crust-a#0",
+      "width": 62,
+      "height": 38,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 0,
+          "y": 4,
+          "width": 62,
+          "height": 38
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/volcanic/crust-a.png",
+      "from": "crust-a#5",
+      "width": 63,
+      "height": 45,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 5,
+          "y": 1,
+          "width": 63,
+          "height": 45
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/volcanic/lava-pool.png",
+      "from": "crust-a#9",
+      "width": 55,
+      "height": 41,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 9,
+          "y": 4,
+          "width": 55,
+          "height": 41
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/volcanic/crust-b.png",
+      "from": "crust-a#15",
+      "width": 67,
+      "height": 43,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 13,
+          "y": 3,
+          "width": 67,
+          "height": 43
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/volcanic/edge-charred.png",
+      "from": "trees-a#3",
+      "width": 46,
+      "height": 60,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 8,
+          "y": 13,
+          "width": 46,
+          "height": 60
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/volcanic/edge-ashen.png",
+      "from": "trees-a#8",
+      "width": 49,
+      "height": 64,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 7,
+          "y": 9,
+          "width": 49,
+          "height": 64
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/volcanic/edge-crag.png",
+      "from": "props-a#4",
+      "width": 54,
+      "height": 61,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 5,
+          "y": 2,
+          "width": 54,
+          "height": 61
+        }
+      ]
+    }
+  ]
+}

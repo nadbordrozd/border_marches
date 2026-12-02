@@ -1,0 +1,587 @@
+{
+  "cloud-a#0": {
+    "verdict": "REJECTED",
+    "notes": "little faces drawn on every puff",
+    "at": "2026-12-01T23:49:28.041Z"
+  },
+  "trees-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "spruce obstacle: a dark green cone laden with snow, reads as one blocking hex",
+    "at": "2026-12-01T23:49:28.091Z"
+  },
+  "trees-a#1": {
+    "verdict": "REJECTED",
+    "notes": "a near copy of #4 with the green almost hidden",
+    "at": "2026-12-01T23:49:28.141Z"
+  },
+  "trees-a#2": {
+    "verdict": "REJECTED",
+    "notes": "thin bare birch: too slight to read as blocking next to a stack",
+    "at": "2026-12-01T23:49:28.189Z"
+  },
+  "trees-a#3": {
+    "verdict": "ACCEPTED",
+    "notes": "larch obstacle: a golden snow-dusted crown, the warm accent among the whites",
+    "at": "2026-12-01T23:49:28.238Z"
+  },
+  "trees-a#4": {
+    "verdict": "ACCEPTED",
+    "notes": "fir obstacle: tiers heavy with snow, a rounder silhouette than the spruce",
+    "at": "2026-12-01T23:49:28.287Z"
+  },
+  "trees-a#5": {
+    "verdict": "ACCEPTED",
+    "notes": "frosty birch obstacle: white trunk with a full crown of snowy bare branches",
+    "at": "2026-12-01T23:49:28.338Z"
+  },
+  "trees-a#6": {
+    "verdict": "ACCEPTED",
+    "notes": "edge look: a snowy spruce for beside the field",
+    "at": "2026-12-01T23:49:28.389Z"
+  },
+  "trees-a#7": {
+    "verdict": "ACCEPTED",
+    "notes": "edge look: a golden larch for beside the field",
+    "at": "2026-12-01T23:49:28.440Z"
+  },
+  "trees-a#8": {
+    "verdict": "REJECTED",
+    "notes": "a near copy of #4",
+    "at": "2026-12-01T23:49:28.491Z"
+  },
+  "props-a#0": {
+    "verdict": "REJECTED",
+    "notes": "a near copy of the style image (the map ice boulder)",
+    "at": "2026-12-01T23:49:28.541Z"
+  },
+  "props-a#1": {
+    "verdict": "ACCEPTED",
+    "notes": "snowdrift obstacle: a tall heap of drifted snow",
+    "at": "2026-12-01T23:49:28.591Z"
+  },
+  "props-a#2": {
+    "verdict": "ACCEPTED",
+    "notes": "edge look: a small snow-capped granite rock for beside the field",
+    "at": "2026-12-01T23:49:28.640Z"
+  },
+  "props-a#3": {
+    "verdict": "REJECTED",
+    "notes": "a near copy of #13",
+    "at": "2026-12-01T23:49:28.691Z"
+  },
+  "props-a#4": {
+    "verdict": "ACCEPTED",
+    "notes": "stump obstacle: a snowy tree stump with roots and a frozen brown side",
+    "at": "2026-12-01T23:49:28.741Z"
+  },
+  "props-a#5": {
+    "verdict": "REJECTED",
+    "notes": "a near copy of the style image's double boulder",
+    "at": "2026-12-01T23:49:28.793Z"
+  },
+  "props-a#6": {
+    "verdict": "REJECTED",
+    "notes": "a snow heap with a stray ice shard and a loose pebble beside it",
+    "at": "2026-12-01T23:49:28.842Z"
+  },
+  "props-a#7": {
+    "verdict": "ACCEPTED",
+    "notes": "granite obstacle: two big grey rocks capped with snow",
+    "at": "2026-12-01T23:49:28.891Z"
+  },
+  "props-a#8": {
+    "verdict": "REJECTED",
+    "notes": "tall ice crystals too close to the map's ice spire",
+    "at": "2026-12-01T23:49:28.941Z"
+  },
+  "props-a#9": {
+    "verdict": "REJECTED",
+    "notes": "a near copy of #4",
+    "at": "2026-12-01T23:49:28.991Z"
+  },
+  "props-a#10": {
+    "verdict": "ACCEPTED",
+    "notes": "ice boulder obstacle: one big pale blue boulder under a snow cap, different from the map's double boulder",
+    "at": "2026-12-01T23:49:29.040Z"
+  },
+  "props-a#11": {
+    "verdict": "ACCEPTED",
+    "notes": "edge look: a low snow heap for beside the field",
+    "at": "2026-12-01T23:49:29.091Z"
+  },
+  "props-a#12": {
+    "verdict": "REJECTED",
+    "notes": "a near copy of #7",
+    "at": "2026-12-01T23:49:29.141Z"
+  },
+  "props-a#13": {
+    "verdict": "ACCEPTED",
+    "notes": "ice crystal obstacle: a wide cluster of pale blue crystals",
+    "at": "2026-12-01T23:49:29.191Z"
+  },
+  "props-a#14": {
+    "verdict": "REJECTED",
+    "notes": "a near copy of #4, a hollow trunk",
+    "at": "2026-12-01T23:49:29.241Z"
+  },
+  "props-a#15": {
+    "verdict": "REJECTED",
+    "notes": "an ice boulder half buried in snow, a near copy of #10",
+    "at": "2026-12-01T23:49:29.292Z"
+  },
+  "bits-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "footprints decal: a short trail of footprints pressed into the snow",
+    "at": "2026-12-01T23:50:13.212Z"
+  },
+  "bits-a#2": {
+    "verdict": "ACCEPTED",
+    "notes": "footprints decal: a short trail of footprints pressed into the snow",
+    "at": "2026-12-01T23:50:13.270Z"
+  },
+  "bits-a#10": {
+    "verdict": "ACCEPTED",
+    "notes": "ice crust decal: a small flat sheet of pale blue ice with white cracks",
+    "at": "2026-12-01T23:50:13.325Z"
+  },
+  "bits-a#58": {
+    "verdict": "ACCEPTED",
+    "notes": "ice crust decal: a small flat sheet of pale blue ice with white cracks",
+    "at": "2026-12-01T23:50:13.380Z"
+  },
+  "bits-a#16": {
+    "verdict": "ACCEPTED",
+    "notes": "pebbles decal: a few small grey pebbles peeking out of the snow",
+    "at": "2026-12-01T23:50:13.435Z"
+  },
+  "bits-a#21": {
+    "verdict": "ACCEPTED",
+    "notes": "pebbles decal: a few small grey pebbles peeking out of the snow",
+    "at": "2026-12-01T23:50:13.492Z"
+  },
+  "bits-a#25": {
+    "verdict": "ACCEPTED",
+    "notes": "frozen grass decal: a little tuft of pale straw",
+    "at": "2026-12-01T23:50:13.549Z"
+  },
+  "bits-a#30": {
+    "verdict": "ACCEPTED",
+    "notes": "frozen grass decal: a little tuft of pale straw",
+    "at": "2026-12-01T23:50:13.605Z"
+  },
+  "bits-a#33": {
+    "verdict": "ACCEPTED",
+    "notes": "ice crystals decal: a few tiny pale blue crystals lying flat",
+    "at": "2026-12-01T23:50:13.664Z"
+  },
+  "bits-a#38": {
+    "verdict": "ACCEPTED",
+    "notes": "ice crystals decal: a few tiny pale blue crystals lying flat",
+    "at": "2026-12-01T23:50:13.721Z"
+  },
+  "bits-a#59": {
+    "verdict": "REJECTED",
+    "notes": "a dark earth blob reads as a hole or a small animal on the white snow in the game",
+    "at": "2026-12-01T23:55:06.873Z"
+  },
+  "bits-a#48": {
+    "verdict": "ACCEPTED",
+    "notes": "pebbles and straw decal: two grey pebbles beside a straw tuft",
+    "at": "2026-12-01T23:50:13.831Z"
+  },
+  "bits-a#1": {
+    "verdict": "REJECTED",
+    "notes": "footprints near copies of #0 or #2, or too faint to read",
+    "at": "2026-12-01T23:50:13.886Z"
+  },
+  "bits-a#3": {
+    "verdict": "REJECTED",
+    "notes": "footprints near copies of #0 or #2, or too faint to read",
+    "at": "2026-12-01T23:50:13.941Z"
+  },
+  "bits-a#4": {
+    "verdict": "REJECTED",
+    "notes": "footprints near copies of #0 or #2, or too faint to read",
+    "at": "2026-12-01T23:50:13.996Z"
+  },
+  "bits-a#5": {
+    "verdict": "REJECTED",
+    "notes": "footprints near copies of #0 or #2, or too faint to read",
+    "at": "2026-12-01T23:50:14.050Z"
+  },
+  "bits-a#6": {
+    "verdict": "REJECTED",
+    "notes": "footprints near copies of #0 or #2, or too faint to read",
+    "at": "2026-12-01T23:50:14.106Z"
+  },
+  "bits-a#7": {
+    "verdict": "REJECTED",
+    "notes": "footprints near copies of #0 or #2, or too faint to read",
+    "at": "2026-12-01T23:50:14.162Z"
+  },
+  "bits-a#53": {
+    "verdict": "REJECTED",
+    "notes": "footprints near copies of #0 or #2, or too faint to read",
+    "at": "2026-12-01T23:50:14.218Z"
+  },
+  "bits-a#57": {
+    "verdict": "REJECTED",
+    "notes": "footprints near copies of #0 or #2, or too faint to read",
+    "at": "2026-12-01T23:50:14.274Z"
+  },
+  "bits-a#8": {
+    "verdict": "REJECTED",
+    "notes": "ice crust near copies of #10 or #58",
+    "at": "2026-12-01T23:50:14.330Z"
+  },
+  "bits-a#9": {
+    "verdict": "REJECTED",
+    "notes": "ice crust near copies of #10 or #58",
+    "at": "2026-12-01T23:50:14.387Z"
+  },
+  "bits-a#11": {
+    "verdict": "REJECTED",
+    "notes": "ice crust near copies of #10 or #58",
+    "at": "2026-12-01T23:50:14.442Z"
+  },
+  "bits-a#12": {
+    "verdict": "REJECTED",
+    "notes": "ice crust near copies of #10 or #58",
+    "at": "2026-12-01T23:50:14.501Z"
+  },
+  "bits-a#13": {
+    "verdict": "REJECTED",
+    "notes": "ice crust near copies of #10 or #58",
+    "at": "2026-12-01T23:50:14.557Z"
+  },
+  "bits-a#14": {
+    "verdict": "REJECTED",
+    "notes": "ice crust near copies of #10 or #58",
+    "at": "2026-12-01T23:50:14.613Z"
+  },
+  "bits-a#15": {
+    "verdict": "REJECTED",
+    "notes": "ice crust near copies of #10 or #58",
+    "at": "2026-12-01T23:50:14.669Z"
+  },
+  "bits-a#52": {
+    "verdict": "REJECTED",
+    "notes": "ice crust near copies of #10 or #58",
+    "at": "2026-12-01T23:50:14.722Z"
+  },
+  "bits-a#54": {
+    "verdict": "REJECTED",
+    "notes": "ice crust near copies of #10 or #58",
+    "at": "2026-12-01T23:50:14.775Z"
+  },
+  "bits-a#56": {
+    "verdict": "REJECTED",
+    "notes": "ice crust near copies of #10 or #58",
+    "at": "2026-12-01T23:50:14.828Z"
+  },
+  "bits-a#17": {
+    "verdict": "REJECTED",
+    "notes": "pebbles near copies of #16 or #21",
+    "at": "2026-12-01T23:50:14.881Z"
+  },
+  "bits-a#18": {
+    "verdict": "REJECTED",
+    "notes": "pebbles near copies of #16 or #21",
+    "at": "2026-12-01T23:50:14.933Z"
+  },
+  "bits-a#19": {
+    "verdict": "REJECTED",
+    "notes": "pebbles near copies of #16 or #21",
+    "at": "2026-12-01T23:50:14.987Z"
+  },
+  "bits-a#20": {
+    "verdict": "REJECTED",
+    "notes": "pebbles near copies of #16 or #21",
+    "at": "2026-12-01T23:50:15.044Z"
+  },
+  "bits-a#22": {
+    "verdict": "REJECTED",
+    "notes": "pebbles near copies of #16 or #21",
+    "at": "2026-12-01T23:50:15.098Z"
+  },
+  "bits-a#23": {
+    "verdict": "REJECTED",
+    "notes": "pebbles near copies of #16 or #21",
+    "at": "2026-12-01T23:50:15.151Z"
+  },
+  "bits-a#24": {
+    "verdict": "REJECTED",
+    "notes": "straw tufts near copies of #25 or #30, or too thin",
+    "at": "2026-12-01T23:50:15.204Z"
+  },
+  "bits-a#26": {
+    "verdict": "REJECTED",
+    "notes": "straw tufts near copies of #25 or #30, or too thin",
+    "at": "2026-12-01T23:50:15.259Z"
+  },
+  "bits-a#27": {
+    "verdict": "REJECTED",
+    "notes": "straw tufts near copies of #25 or #30, or too thin",
+    "at": "2026-12-01T23:50:15.314Z"
+  },
+  "bits-a#28": {
+    "verdict": "REJECTED",
+    "notes": "straw tufts near copies of #25 or #30, or too thin",
+    "at": "2026-12-01T23:50:15.368Z"
+  },
+  "bits-a#29": {
+    "verdict": "REJECTED",
+    "notes": "straw tufts near copies of #25 or #30, or too thin",
+    "at": "2026-12-01T23:50:15.423Z"
+  },
+  "bits-a#31": {
+    "verdict": "REJECTED",
+    "notes": "straw tufts near copies of #25 or #30, or too thin",
+    "at": "2026-12-01T23:50:15.479Z"
+  },
+  "bits-a#32": {
+    "verdict": "REJECTED",
+    "notes": "ice crystals near copies of #33 or #38",
+    "at": "2026-12-01T23:50:15.534Z"
+  },
+  "bits-a#34": {
+    "verdict": "REJECTED",
+    "notes": "ice crystals near copies of #33 or #38",
+    "at": "2026-12-01T23:50:15.587Z"
+  },
+  "bits-a#35": {
+    "verdict": "REJECTED",
+    "notes": "ice crystals near copies of #33 or #38",
+    "at": "2026-12-01T23:50:15.640Z"
+  },
+  "bits-a#36": {
+    "verdict": "REJECTED",
+    "notes": "ice crystals near copies of #33 or #38",
+    "at": "2026-12-01T23:50:15.693Z"
+  },
+  "bits-a#37": {
+    "verdict": "REJECTED",
+    "notes": "ice crystals near copies of #33 or #38",
+    "at": "2026-12-01T23:50:15.749Z"
+  },
+  "bits-a#39": {
+    "verdict": "REJECTED",
+    "notes": "ice crystals near copies of #33 or #38",
+    "at": "2026-12-01T23:50:15.806Z"
+  },
+  "bits-a#40": {
+    "verdict": "REJECTED",
+    "notes": "dark earth blobs read as holes or mud on white snow; #59 kept",
+    "at": "2026-12-01T23:50:15.861Z"
+  },
+  "bits-a#41": {
+    "verdict": "REJECTED",
+    "notes": "dark earth blobs read as holes or mud on white snow; #59 kept",
+    "at": "2026-12-01T23:50:15.918Z"
+  },
+  "bits-a#42": {
+    "verdict": "REJECTED",
+    "notes": "dark earth blobs read as holes or mud on white snow; #59 kept",
+    "at": "2026-12-01T23:50:15.981Z"
+  },
+  "bits-a#43": {
+    "verdict": "REJECTED",
+    "notes": "dark earth blobs read as holes or mud on white snow; #59 kept",
+    "at": "2026-12-01T23:50:16.040Z"
+  },
+  "bits-a#44": {
+    "verdict": "REJECTED",
+    "notes": "dark earth blobs read as holes or mud on white snow; #59 kept",
+    "at": "2026-12-01T23:50:16.097Z"
+  },
+  "bits-a#45": {
+    "verdict": "REJECTED",
+    "notes": "dark earth blobs read as holes or mud on white snow; #59 kept",
+    "at": "2026-12-01T23:50:16.158Z"
+  },
+  "bits-a#46": {
+    "verdict": "REJECTED",
+    "notes": "dark earth blobs read as holes or mud on white snow; #59 kept",
+    "at": "2026-12-01T23:50:16.213Z"
+  },
+  "bits-a#47": {
+    "verdict": "REJECTED",
+    "notes": "dark earth blobs read as holes or mud on white snow; #59 kept",
+    "at": "2026-12-01T23:50:16.269Z"
+  },
+  "bits-a#55": {
+    "verdict": "REJECTED",
+    "notes": "dark earth blobs read as holes or mud on white snow; #59 kept",
+    "at": "2026-12-01T23:50:16.324Z"
+  },
+  "bits-a#49": {
+    "verdict": "REJECTED",
+    "notes": "pebble and tuft mixes near copies of #48",
+    "at": "2026-12-01T23:50:16.380Z"
+  },
+  "bits-a#50": {
+    "verdict": "REJECTED",
+    "notes": "pebble and tuft mixes near copies of #48",
+    "at": "2026-12-01T23:50:16.436Z"
+  },
+  "bits-a#51": {
+    "verdict": "REJECTED",
+    "notes": "pebble and tuft mixes near copies of #48",
+    "at": "2026-12-01T23:50:16.491Z"
+  },
+  "bits-a#60": {
+    "verdict": "REJECTED",
+    "notes": "dark earth lumps with crystals, too heavy on the snow",
+    "at": "2026-12-01T23:50:16.559Z"
+  },
+  "bits-a#61": {
+    "verdict": "REJECTED",
+    "notes": "dark earth lumps with crystals, too heavy on the snow",
+    "at": "2026-12-01T23:50:16.617Z"
+  },
+  "bits-a#62": {
+    "verdict": "REJECTED",
+    "notes": "dark earth lumps with crystals, too heavy on the snow",
+    "at": "2026-12-01T23:50:16.673Z"
+  },
+  "bits-a#63": {
+    "verdict": "REJECTED",
+    "notes": "dark earth lumps with crystals, too heavy on the snow",
+    "at": "2026-12-01T23:50:16.731Z"
+  },
+  "ponds-a#2": {
+    "verdict": "ACCEPTED",
+    "notes": "frozen pond patch: a small sheet of pale blue ice with white cracks and a snowy rim",
+    "at": "2026-12-01T23:51:31.952Z"
+  },
+  "ponds-a#13": {
+    "verdict": "ACCEPTED",
+    "notes": "frozen pond patch: a wavier pool of ice with a drifted snow rim, a second shape",
+    "at": "2026-12-01T23:51:32.001Z"
+  },
+  "ponds-a#6": {
+    "verdict": "ACCEPTED",
+    "notes": "trampled snow patch: grey-blue snow pressed by many feet, ragged edge",
+    "at": "2026-12-01T23:51:32.054Z"
+  },
+  "ponds-a#8": {
+    "verdict": "REJECTED",
+    "notes": "a brown earth patch reads as a dirty smudge on the snow in the game; ponds and trampled snow kept",
+    "at": "2026-12-01T23:55:06.948Z"
+  },
+  "ponds-a#0": {
+    "verdict": "REJECTED",
+    "notes": "frozen pond near copies of #2",
+    "at": "2026-12-01T23:51:32.162Z"
+  },
+  "ponds-a#1": {
+    "verdict": "REJECTED",
+    "notes": "frozen pond near copies of #2",
+    "at": "2026-12-01T23:51:32.221Z"
+  },
+  "ponds-a#3": {
+    "verdict": "REJECTED",
+    "notes": "frozen pond near copies of #2",
+    "at": "2026-12-01T23:51:32.275Z"
+  },
+  "ponds-a#4": {
+    "verdict": "REJECTED",
+    "notes": "trampled snow near copies of #6 (#5 a cross shape)",
+    "at": "2026-12-01T23:51:32.327Z"
+  },
+  "ponds-a#5": {
+    "verdict": "REJECTED",
+    "notes": "trampled snow near copies of #6 (#5 a cross shape)",
+    "at": "2026-12-01T23:51:32.384Z"
+  },
+  "ponds-a#7": {
+    "verdict": "REJECTED",
+    "notes": "trampled snow near copies of #6 (#5 a cross shape)",
+    "at": "2026-12-01T23:51:32.440Z"
+  },
+  "ponds-a#12": {
+    "verdict": "REJECTED",
+    "notes": "trampled snow near copies of #6 (#5 a cross shape)",
+    "at": "2026-12-01T23:51:32.494Z"
+  },
+  "ponds-a#9": {
+    "verdict": "REJECTED",
+    "notes": "dark earth with a hard shadow, reads as a hole",
+    "at": "2026-12-01T23:51:32.547Z"
+  },
+  "ponds-a#11": {
+    "verdict": "REJECTED",
+    "notes": "dark earth with a hard shadow, reads as a hole",
+    "at": "2026-12-01T23:51:32.600Z"
+  },
+  "ponds-a#10": {
+    "verdict": "REJECTED",
+    "notes": "near copies of #8",
+    "at": "2026-12-01T23:51:32.653Z"
+  },
+  "ponds-a#14": {
+    "verdict": "REJECTED",
+    "notes": "near copies of #8",
+    "at": "2026-12-01T23:51:32.709Z"
+  },
+  "ponds-a#15": {
+    "verdict": "REJECTED",
+    "notes": "ice and earth in a muddle, no clear subject",
+    "at": "2026-12-01T23:51:32.764Z"
+  },
+  "peaks-a#0": {
+    "verdict": "REJECTED",
+    "notes": "clean jagged snowy peaks but 95 px tall (fills the band to the top) on a dark olive foot and a ground strip",
+    "at": "2026-12-01T23:53:49.511Z"
+  },
+  "peaks-b#0": {
+    "verdict": "REJECTED",
+    "notes": "two big peaks about 100 px tall with clouds on their tips, a little car, signs and a stone ground strip",
+    "at": "2026-12-01T23:53:49.611Z"
+  },
+  "hills-a#0": {
+    "verdict": "REJECTED",
+    "notes": "beige and slate mountains, not snowy; a sun at the left",
+    "at": "2026-12-01T23:53:49.714Z"
+  },
+  "hills-b#0": {
+    "verdict": "REJECTED",
+    "notes": "a fir wood that runs off the top edge, a sun and clouds baked in",
+    "at": "2026-12-01T23:53:49.804Z"
+  },
+  "peaks-c#0": {
+    "verdict": "REJECTED",
+    "notes": "a few sparse grey spikes and a moon",
+    "at": "2026-12-01T23:53:49.894Z"
+  },
+  "peaks-d#0": {
+    "verdict": "REJECTED",
+    "notes": "brown rock ranges under an opaque sky with a sun",
+    "at": "2026-12-01T23:53:49.998Z"
+  },
+  "hills-c#0": {
+    "verdict": "ACCEPTED",
+    "notes": "low rolling snowy hills with blue shadows and small dark firs, the quietest far layer; used cropped to x 92-511, rows 30-70 (a moon, a brown hill at the left and a ground strip below are cut away)",
+    "at": "2026-12-01T23:53:50.096Z"
+  },
+  "hills-d#0": {
+    "verdict": "REJECTED",
+    "notes": "white hills with no outline vanish against the pale winter sky, little brown animals at the foot; peaks-f kept",
+    "at": "2026-12-01T23:53:50.193Z"
+  },
+  "peaks-e#0": {
+    "verdict": "ACCEPTED",
+    "notes": "sharp alpine peaks of dark rock under snow, the tallest in the middle; used cropped to x 141-511, rows 16-91 (a moon at the left is cut away)",
+    "at": "2026-12-01T23:53:50.288Z"
+  },
+  "peaks-f#0": {
+    "verdict": "ACCEPTED",
+    "notes": "a broad range of snowy peaks with grey-blue shadows; used cropped to x 150-511, rows 20-90, with the clouds floating over it cleared by a recorded edit (pixels not joined to the range's foot); a sun at the left and a ground strip below are cut away",
+    "at": "2026-12-01T23:53:50.382Z"
+  },
+  "cloud-b#0": {
+    "verdict": "ACCEPTED",
+    "notes": "one chunky pale grey-white winter cloud with a flat shadowed bottom; used cropped to the cloud (a small sun in the corner is cut away)",
+    "at": "2026-12-01T23:53:50.479Z"
+  }
+}

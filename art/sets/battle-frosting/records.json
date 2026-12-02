@@ -1,0 +1,1324 @@
+{
+  "iced-a": {
+    "id": "iced-a",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-9674d651-7785-4cfe-9a6a-1df4b5a0e13d",
+    "submittedAt": "2026-12-01T23:40:53.516Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-battle-backdrop.txt",
+          "text": "Class: one piece of far horizon scenery for the backdrop of a strategy game's battlefield, seen from far away at eye level: a long low range whose foot is a straight flat line along the bottom edge of the image and whose top is an uneven skyline, everything above it empty transparent background. Chunky flat colours with one shadow tone, soft calm far shapes, a thin dark outline only along the outer skyline, paler and less saturated than anything standing on the battlefield, like distant scenery in the afternoon sun."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: far away candy land hills on the horizon: a range of rounded milk-chocolate hills #8a5236 with #5e3422 shadows on their right slopes, thick white cream icing #fff4e0 poured over their tops and dripping down in rounded drips, the tallest hill near the left end, a few small pink #f29ac0 cotton candy trees on the slopes, the foot of the range a straight line along the whole bottom edge of the image."
+        }
+      ],
+      "image_size": {
+        "width": 512,
+        "height": 128
+      },
+      "no_background": true,
+      "seed": 227701,
+      "outline": "selective outline",
+      "detail": "low detail",
+      "view": "side",
+      "description": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one piece of far horizon scenery for the backdrop of a strategy game's battlefield, seen from far away at eye level: a long low range whose foot is a straight flat line along the bottom edge of the image and whose top is an uneven skyline, everything above it empty transparent background. Chunky flat colours with one shadow tone, soft calm far shapes, a thin dark outline only along the outer skyline, paler and less saturated than anything standing on the battlefield, like distant scenery in the afternoon sun. Subject: far away candy land hills on the horizon: a range of rounded milk-chocolate hills #8a5236 with #5e3422 shadows on their right slopes, thick white cream icing #fff4e0 poured over their tops and dripping down in rounded drips, the tallest hill near the left end, a few small pink #f29ac0 cotton candy trees on the slopes, the foot of the range a straight line along the whole bottom edge of the image. Must not include: castle, town, house, building, road, path, people, character, creature, animal, flag, text, letters, frame, border, sky, cloud, sun, ground plate, floating island, cliff underside, person, face, platform, platformer level, soil layer, dirt strip, earth cross-section, sunset, moon, smoke, cabin."
+    },
+    "at": "2026-12-01T23:40:53.517Z",
+    "candidates": [
+      {
+        "file": "iced-a-0.png",
+        "sha256": "3da6c044c28b9ec1644942a2f0637dcec5b3641ab9e5fbfa3877a32c5e946f36",
+        "width": 512,
+        "height": 128
+      }
+    ]
+  },
+  "iced-b": {
+    "id": "iced-b",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-1f0d74d2-bcc5-4f51-bb2c-654eb5936103",
+    "submittedAt": "2026-12-01T23:41:33.594Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-battle-backdrop.txt",
+          "text": "Class: one piece of far horizon scenery for the backdrop of a strategy game's battlefield, seen from far away at eye level: a long low range whose foot is a straight flat line along the bottom edge of the image and whose top is an uneven skyline, everything above it empty transparent background. Chunky flat colours with one shadow tone, soft calm far shapes, a thin dark outline only along the outer skyline, paler and less saturated than anything standing on the battlefield, like distant scenery in the afternoon sun."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: far away candy land mountains on the horizon: two pointed milk-chocolate peaks #8a5236 with #5e3422 shadows on their right faces, white cream icing #fff4e0 dripping from their tips, the bigger one near the right end, a smaller peak with strawberry pink icing #f2a0b8, lower chocolate hills between them, the foot of the range a straight line along the whole bottom edge of the image."
+        }
+      ],
+      "image_size": {
+        "width": 512,
+        "height": 128
+      },
+      "no_background": true,
+      "seed": 227702,
+      "outline": "selective outline",
+      "detail": "low detail",
+      "view": "side",
+      "description": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one piece of far horizon scenery for the backdrop of a strategy game's battlefield, seen from far away at eye level: a long low range whose foot is a straight flat line along the bottom edge of the image and whose top is an uneven skyline, everything above it empty transparent background. Chunky flat colours with one shadow tone, soft calm far shapes, a thin dark outline only along the outer skyline, paler and less saturated than anything standing on the battlefield, like distant scenery in the afternoon sun. Subject: far away candy land mountains on the horizon: two pointed milk-chocolate peaks #8a5236 with #5e3422 shadows on their right faces, white cream icing #fff4e0 dripping from their tips, the bigger one near the right end, a smaller peak with strawberry pink icing #f2a0b8, lower chocolate hills between them, the foot of the range a straight line along the whole bottom edge of the image. Must not include: castle, town, house, building, road, path, people, character, creature, animal, flag, text, letters, frame, border, sky, cloud, sun, ground plate, floating island, cliff underside, person, face, platform, platformer level, soil layer, dirt strip, earth cross-section, sunset, moon, smoke, cabin."
+    },
+    "at": "2026-12-01T23:41:33.594Z",
+    "candidates": [
+      {
+        "file": "iced-b-0.png",
+        "sha256": "06db49f724d3edfe13b7c24cd66f85a2365647d4f58a1d02269b252a8a58ea16",
+        "width": 512,
+        "height": 128
+      }
+    ]
+  },
+  "iced-c": {
+    "id": "iced-c",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-60d8b8fc-3e7b-47d6-a0ec-7a372c7c3959",
+    "submittedAt": "2026-12-01T23:42:05.638Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-battle-backdrop.txt",
+          "text": "Class: one piece of far horizon scenery for the backdrop of a strategy game's battlefield, seen from far away at eye level: a long low range whose foot is a straight flat line along the bottom edge of the image and whose top is an uneven skyline, everything above it empty transparent background. Chunky flat colours with one shadow tone, soft calm far shapes, a thin dark outline only along the outer skyline, paler and less saturated than anything standing on the battlefield, like distant scenery in the afternoon sun."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: a far away line of candy trees on the horizon: a long low belt of round pink #f29ac0 cotton candy treetops and mint #8fdcc4 swirl lollipops on striped sticks standing on gentle chocolate rises #8a5236 with white icing #fff4e0 edges, the treetops making an uneven bumpy skyline, the foot a straight line along the whole bottom edge of the image."
+        }
+      ],
+      "image_size": {
+        "width": 512,
+        "height": 96
+      },
+      "no_background": true,
+      "seed": 227703,
+      "outline": "selective outline",
+      "detail": "low detail",
+      "view": "side",
+      "description": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one piece of far horizon scenery for the backdrop of a strategy game's battlefield, seen from far away at eye level: a long low range whose foot is a straight flat line along the bottom edge of the image and whose top is an uneven skyline, everything above it empty transparent background. Chunky flat colours with one shadow tone, soft calm far shapes, a thin dark outline only along the outer skyline, paler and less saturated than anything standing on the battlefield, like distant scenery in the afternoon sun. Subject: a far away line of candy trees on the horizon: a long low belt of round pink #f29ac0 cotton candy treetops and mint #8fdcc4 swirl lollipops on striped sticks standing on gentle chocolate rises #8a5236 with white icing #fff4e0 edges, the treetops making an uneven bumpy skyline, the foot a straight line along the whole bottom edge of the image. Must not include: castle, town, house, building, road, path, people, character, creature, animal, flag, text, letters, frame, border, sky, cloud, sun, ground plate, floating island, cliff underside, person, face, platform, platformer level, soil layer, dirt strip, earth cross-section, sunset, moon, smoke, cabin."
+    },
+    "at": "2026-12-01T23:42:05.639Z",
+    "candidates": [
+      {
+        "file": "iced-c-0.png",
+        "sha256": "13faaaf11c2865a4381dd5b41ab1988a7971c24e916c30c00381c2f6e40b2ca1",
+        "width": 512,
+        "height": 96
+      }
+    ]
+  },
+  "iced-d": {
+    "id": "iced-d",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-82955950-b64b-4ef9-a071-ed25f364f0cc",
+    "submittedAt": "2026-12-01T23:42:42.080Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-battle-backdrop.txt",
+          "text": "Class: one piece of far horizon scenery for the backdrop of a strategy game's battlefield, seen from far away at eye level: a long low range whose foot is a straight flat line along the bottom edge of the image and whose top is an uneven skyline, everything above it empty transparent background. Chunky flat colours with one shadow tone, soft calm far shapes, a thin dark outline only along the outer skyline, paler and less saturated than anything standing on the battlefield, like distant scenery in the afternoon sun."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: far away candy land hills on the horizon: a row of big round sugar-dusted gumdrop hills, mint green #8fdcc4, pink #f2a0c0 and lemon #f4dc7a, with darker shadows on their right sides, low chocolate hills #8a5236 with white icing drips between them, the foot a straight line along the whole bottom edge of the image."
+        }
+      ],
+      "image_size": {
+        "width": 512,
+        "height": 96
+      },
+      "no_background": true,
+      "seed": 227704,
+      "outline": "selective outline",
+      "detail": "low detail",
+      "view": "side",
+      "description": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one piece of far horizon scenery for the backdrop of a strategy game's battlefield, seen from far away at eye level: a long low range whose foot is a straight flat line along the bottom edge of the image and whose top is an uneven skyline, everything above it empty transparent background. Chunky flat colours with one shadow tone, soft calm far shapes, a thin dark outline only along the outer skyline, paler and less saturated than anything standing on the battlefield, like distant scenery in the afternoon sun. Subject: far away candy land hills on the horizon: a row of big round sugar-dusted gumdrop hills, mint green #8fdcc4, pink #f2a0c0 and lemon #f4dc7a, with darker shadows on their right sides, low chocolate hills #8a5236 with white icing drips between them, the foot a straight line along the whole bottom edge of the image. Must not include: castle, town, house, building, road, path, people, character, creature, animal, flag, text, letters, frame, border, sky, cloud, sun, ground plate, floating island, cliff underside, person, face, platform, platformer level, soil layer, dirt strip, earth cross-section, sunset, moon, smoke, cabin."
+    },
+    "at": "2026-12-01T23:42:42.081Z",
+    "candidates": [
+      {
+        "file": "iced-d-0.png",
+        "sha256": "8fb64682180f94b1e4eef6095d1c1411246cccaf0a1243bb03d135121f7f8982",
+        "width": 512,
+        "height": 96
+      }
+    ]
+  },
+  "iced-e": {
+    "id": "iced-e",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-5ee07eb2-07f1-4988-af3c-83f5dfb81068",
+    "submittedAt": "2026-12-01T23:44:09.202Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-battle-backdrop.txt",
+          "text": "Class: one piece of far horizon scenery for the backdrop of a strategy game's battlefield, seen from far away at eye level: a long low range whose foot is a straight flat line along the bottom edge of the image and whose top is an uneven skyline, everything above it empty transparent background. Chunky flat colours with one shadow tone, soft calm far shapes, a thin dark outline only along the outer skyline, paler and less saturated than anything standing on the battlefield, like distant scenery in the afternoon sun."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: far away candy land hills on the horizon: a low range of rounded milk-chocolate hills #8a5236 with #5e3422 shadows on their right slopes, white cream icing #fff4e0 poured over their tops and dripping down, a few tiny pink #f29ac0 cotton candy trees on the slopes, the foot of the range a straight line along the whole bottom edge of the image."
+        }
+      ],
+      "image_size": {
+        "width": 512,
+        "height": 80
+      },
+      "no_background": true,
+      "seed": 227705,
+      "outline": "selective outline",
+      "detail": "low detail",
+      "view": "side",
+      "description": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one piece of far horizon scenery for the backdrop of a strategy game's battlefield, seen from far away at eye level: a long low range whose foot is a straight flat line along the bottom edge of the image and whose top is an uneven skyline, everything above it empty transparent background. Chunky flat colours with one shadow tone, soft calm far shapes, a thin dark outline only along the outer skyline, paler and less saturated than anything standing on the battlefield, like distant scenery in the afternoon sun. Subject: far away candy land hills on the horizon: a low range of rounded milk-chocolate hills #8a5236 with #5e3422 shadows on their right slopes, white cream icing #fff4e0 poured over their tops and dripping down, a few tiny pink #f29ac0 cotton candy trees on the slopes, the foot of the range a straight line along the whole bottom edge of the image. Must not include: castle, town, house, building, road, path, people, character, creature, animal, flag, text, letters, frame, border, sky, cloud, sun, ground plate, floating island, cliff underside, person, face, platform, platformer level, soil layer, dirt strip, earth cross-section, sunset, moon, smoke, cabin."
+    },
+    "at": "2026-12-01T23:44:09.204Z",
+    "candidates": [
+      {
+        "file": "iced-e-0.png",
+        "sha256": "40f8cb858e0a4c95e6f776d1b06e691beb234f6ae0e806e2c88cd72b4388a113",
+        "width": 512,
+        "height": 80
+      }
+    ]
+  },
+  "iced-f": {
+    "id": "iced-f",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-4c7e2364-9057-49cc-b924-330ba28c5a1a",
+    "submittedAt": "2026-12-01T23:44:26.608Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-battle-backdrop.txt",
+          "text": "Class: one piece of far horizon scenery for the backdrop of a strategy game's battlefield, seen from far away at eye level: a long low range whose foot is a straight flat line along the bottom edge of the image and whose top is an uneven skyline, everything above it empty transparent background. Chunky flat colours with one shadow tone, soft calm far shapes, a thin dark outline only along the outer skyline, paler and less saturated than anything standing on the battlefield, like distant scenery in the afternoon sun."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: far away candy land mountains on the horizon: a low range of pointed milk-chocolate peaks #8a5236 with #5e3422 shadows on their right faces, thick white cream icing #fff4e0 dripping from their tips, the tallest peak near the left end, the foot of the range a straight line along the whole bottom edge of the image."
+        }
+      ],
+      "image_size": {
+        "width": 512,
+        "height": 80
+      },
+      "no_background": true,
+      "seed": 227706,
+      "outline": "selective outline",
+      "detail": "low detail",
+      "view": "side",
+      "description": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one piece of far horizon scenery for the backdrop of a strategy game's battlefield, seen from far away at eye level: a long low range whose foot is a straight flat line along the bottom edge of the image and whose top is an uneven skyline, everything above it empty transparent background. Chunky flat colours with one shadow tone, soft calm far shapes, a thin dark outline only along the outer skyline, paler and less saturated than anything standing on the battlefield, like distant scenery in the afternoon sun. Subject: far away candy land mountains on the horizon: a low range of pointed milk-chocolate peaks #8a5236 with #5e3422 shadows on their right faces, thick white cream icing #fff4e0 dripping from their tips, the tallest peak near the left end, the foot of the range a straight line along the whole bottom edge of the image. Must not include: castle, town, house, building, road, path, people, character, creature, animal, flag, text, letters, frame, border, sky, cloud, sun, ground plate, floating island, cliff underside, person, face, platform, platformer level, soil layer, dirt strip, earth cross-section, sunset, moon, smoke, cabin."
+    },
+    "at": "2026-12-01T23:44:26.609Z",
+    "candidates": [
+      {
+        "file": "iced-f-0.png",
+        "sha256": "c1da50828d32cccb16a0292c3e2e10e3e5b2716b6ab4e192c2852d2060014705",
+        "width": 512,
+        "height": 80
+      }
+    ]
+  },
+  "iced-g": {
+    "id": "iced-g",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-97b6ff2b-67d9-42c7-bec7-06bcdf0c14ba",
+    "submittedAt": "2026-12-01T23:44:43.789Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-battle-backdrop.txt",
+          "text": "Class: one piece of far horizon scenery for the backdrop of a strategy game's battlefield, seen from far away at eye level: a long low range whose foot is a straight flat line along the bottom edge of the image and whose top is an uneven skyline, everything above it empty transparent background. Chunky flat colours with one shadow tone, soft calm far shapes, a thin dark outline only along the outer skyline, paler and less saturated than anything standing on the battlefield, like distant scenery in the afternoon sun."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: far away candy land mountains on the horizon: two pointed milk-chocolate peaks #8a5236 with #5e3422 shadows, one capped with white cream icing #fff4e0 and one with strawberry pink icing #f2a0b8, both dripping, lower iced chocolate hills between them, the foot of the range a straight line along the whole bottom edge of the image."
+        }
+      ],
+      "image_size": {
+        "width": 512,
+        "height": 80
+      },
+      "no_background": true,
+      "seed": 227707,
+      "outline": "selective outline",
+      "detail": "low detail",
+      "view": "side",
+      "description": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one piece of far horizon scenery for the backdrop of a strategy game's battlefield, seen from far away at eye level: a long low range whose foot is a straight flat line along the bottom edge of the image and whose top is an uneven skyline, everything above it empty transparent background. Chunky flat colours with one shadow tone, soft calm far shapes, a thin dark outline only along the outer skyline, paler and less saturated than anything standing on the battlefield, like distant scenery in the afternoon sun. Subject: far away candy land mountains on the horizon: two pointed milk-chocolate peaks #8a5236 with #5e3422 shadows, one capped with white cream icing #fff4e0 and one with strawberry pink icing #f2a0b8, both dripping, lower iced chocolate hills between them, the foot of the range a straight line along the whole bottom edge of the image. Must not include: castle, town, house, building, road, path, people, character, creature, animal, flag, text, letters, frame, border, sky, cloud, sun, ground plate, floating island, cliff underside, person, face, platform, platformer level, soil layer, dirt strip, earth cross-section, sunset, moon, smoke, cabin."
+    },
+    "at": "2026-12-01T23:44:43.789Z",
+    "candidates": [
+      {
+        "file": "iced-g-0.png",
+        "sha256": "7d5005de2280777ba76e1d9b94bf2bcc7d5f0779184c05d62cfcb533e3adefe0",
+        "width": 512,
+        "height": 80
+      }
+    ]
+  },
+  "iced-h": {
+    "id": "iced-h",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-b31111a7-f321-4c0b-b8df-4dd45374c5da",
+    "submittedAt": "2026-12-01T23:45:03.770Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-battle-backdrop.txt",
+          "text": "Class: one piece of far horizon scenery for the backdrop of a strategy game's battlefield, seen from far away at eye level: a long low range whose foot is a straight flat line along the bottom edge of the image and whose top is an uneven skyline, everything above it empty transparent background. Chunky flat colours with one shadow tone, soft calm far shapes, a thin dark outline only along the outer skyline, paler and less saturated than anything standing on the battlefield, like distant scenery in the afternoon sun."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: far away candy land hills on the horizon: low rounded chocolate hills #8a5236 with white icing #fff4e0 drips, a line of small pink #f29ac0 cotton candy trees and mint #8fdcc4 swirl lollipops standing along their crests, the foot a straight line along the whole bottom edge of the image."
+        }
+      ],
+      "image_size": {
+        "width": 512,
+        "height": 80
+      },
+      "no_background": true,
+      "seed": 227708,
+      "outline": "selective outline",
+      "detail": "low detail",
+      "view": "side",
+      "description": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one piece of far horizon scenery for the backdrop of a strategy game's battlefield, seen from far away at eye level: a long low range whose foot is a straight flat line along the bottom edge of the image and whose top is an uneven skyline, everything above it empty transparent background. Chunky flat colours with one shadow tone, soft calm far shapes, a thin dark outline only along the outer skyline, paler and less saturated than anything standing on the battlefield, like distant scenery in the afternoon sun. Subject: far away candy land hills on the horizon: low rounded chocolate hills #8a5236 with white icing #fff4e0 drips, a line of small pink #f29ac0 cotton candy trees and mint #8fdcc4 swirl lollipops standing along their crests, the foot a straight line along the whole bottom edge of the image. Must not include: castle, town, house, building, road, path, people, character, creature, animal, flag, text, letters, frame, border, sky, cloud, sun, ground plate, floating island, cliff underside, person, face, platform, platformer level, soil layer, dirt strip, earth cross-section, sunset, moon, smoke, cabin."
+    },
+    "at": "2026-12-01T23:45:03.771Z",
+    "candidates": [
+      {
+        "file": "iced-h-0.png",
+        "sha256": "46eb088f7985da024ad820a054122c70b4cf3e713be0a5d0446df8067e890239",
+        "width": 512,
+        "height": 80
+      }
+    ]
+  },
+  "iced-i": {
+    "id": "iced-i",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-313995f7-151a-40c5-8ae2-d1bfbf61e4cb",
+    "submittedAt": "2026-12-01T23:45:49.701Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-battle-backdrop.txt",
+          "text": "Class: one piece of far horizon scenery for the backdrop of a strategy game's battlefield, seen from far away at eye level: a long low range whose foot is a straight flat line along the bottom edge of the image and whose top is an uneven skyline, everything above it empty transparent background. Chunky flat colours with one shadow tone, soft calm far shapes, a thin dark outline only along the outer skyline, paler and less saturated than anything standing on the battlefield, like distant scenery in the afternoon sun."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: far away candy land hills on the horizon: a low range of rounded milk-chocolate hills #8a5236 with #5e3422 shadows on their right slopes, white cream icing #fff4e0 poured over their tops and dripping down, the biggest hill near the right end, a few tiny pink #f29ac0 cotton candy trees between them, the foot of the range a straight line along the whole bottom edge of the image."
+        }
+      ],
+      "image_size": {
+        "width": 512,
+        "height": 80
+      },
+      "no_background": true,
+      "seed": 227709,
+      "outline": "selective outline",
+      "detail": "low detail",
+      "view": "side",
+      "description": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one piece of far horizon scenery for the backdrop of a strategy game's battlefield, seen from far away at eye level: a long low range whose foot is a straight flat line along the bottom edge of the image and whose top is an uneven skyline, everything above it empty transparent background. Chunky flat colours with one shadow tone, soft calm far shapes, a thin dark outline only along the outer skyline, paler and less saturated than anything standing on the battlefield, like distant scenery in the afternoon sun. Subject: far away candy land hills on the horizon: a low range of rounded milk-chocolate hills #8a5236 with #5e3422 shadows on their right slopes, white cream icing #fff4e0 poured over their tops and dripping down, the biggest hill near the right end, a few tiny pink #f29ac0 cotton candy trees between them, the foot of the range a straight line along the whole bottom edge of the image. Must not include: castle, town, house, building, road, path, people, character, creature, animal, flag, text, letters, frame, border, sky, cloud, sun, ground plate, floating island, cliff underside, person, face, platform, platformer level, soil layer, dirt strip, earth cross-section, sunset, moon, smoke, cabin."
+    },
+    "at": "2026-12-01T23:45:49.702Z",
+    "candidates": [
+      {
+        "file": "iced-i-0.png",
+        "sha256": "7e97c6a1a4879a2af610e2f2278ff013a81f6c053490b4dfb00fd8079c6cd767",
+        "width": 512,
+        "height": 80
+      }
+    ]
+  },
+  "iced-j": {
+    "id": "iced-j",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-6bf80b43-7971-47fe-8fe8-aafb4e924072",
+    "submittedAt": "2026-12-01T23:46:14.410Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-battle-backdrop.txt",
+          "text": "Class: one piece of far horizon scenery for the backdrop of a strategy game's battlefield, seen from far away at eye level: a long low range whose foot is a straight flat line along the bottom edge of the image and whose top is an uneven skyline, everything above it empty transparent background. Chunky flat colours with one shadow tone, soft calm far shapes, a thin dark outline only along the outer skyline, paler and less saturated than anything standing on the battlefield, like distant scenery in the afternoon sun."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: far away candy land hills on the horizon: a low range of rounded milk-chocolate hills #8a5236 with #5e3422 shadows on their right slopes, some with white cream icing #fff4e0 and some with strawberry pink icing #f2a0b8 dripping down from their tops, the foot of the range a straight line along the whole bottom edge of the image."
+        }
+      ],
+      "image_size": {
+        "width": 512,
+        "height": 80
+      },
+      "no_background": true,
+      "seed": 227710,
+      "outline": "selective outline",
+      "detail": "low detail",
+      "view": "side",
+      "description": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one piece of far horizon scenery for the backdrop of a strategy game's battlefield, seen from far away at eye level: a long low range whose foot is a straight flat line along the bottom edge of the image and whose top is an uneven skyline, everything above it empty transparent background. Chunky flat colours with one shadow tone, soft calm far shapes, a thin dark outline only along the outer skyline, paler and less saturated than anything standing on the battlefield, like distant scenery in the afternoon sun. Subject: far away candy land hills on the horizon: a low range of rounded milk-chocolate hills #8a5236 with #5e3422 shadows on their right slopes, some with white cream icing #fff4e0 and some with strawberry pink icing #f2a0b8 dripping down from their tops, the foot of the range a straight line along the whole bottom edge of the image. Must not include: castle, town, house, building, road, path, people, character, creature, animal, flag, text, letters, frame, border, sky, cloud, sun, ground plate, floating island, cliff underside, person, face, platform, platformer level, soil layer, dirt strip, earth cross-section, sunset, moon, smoke, cabin."
+    },
+    "at": "2026-12-01T23:46:14.410Z",
+    "candidates": [
+      {
+        "file": "iced-j-0.png",
+        "sha256": "c57edebd6db306606ec4ab2db26448b687348dc7a19df57bce0c58e86c6645ab",
+        "width": 512,
+        "height": 80
+      }
+    ]
+  },
+  "iced-k": {
+    "id": "iced-k",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-b5349886-9c69-4c27-bdc1-f38c18b34091",
+    "submittedAt": "2026-12-01T23:46:36.228Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-battle-backdrop.txt",
+          "text": "Class: one piece of far horizon scenery for the backdrop of a strategy game's battlefield, seen from far away at eye level: a long low range whose foot is a straight flat line along the bottom edge of the image and whose top is an uneven skyline, everything above it empty transparent background. Chunky flat colours with one shadow tone, soft calm far shapes, a thin dark outline only along the outer skyline, paler and less saturated than anything standing on the battlefield, like distant scenery in the afternoon sun."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: far away candy land mountains on the horizon: a low range of steep milk-chocolate hills #8a5236 with #5e3422 shadows on their right slopes and pointed tops capped with white cream icing #fff4e0 dripping down, one taller peak in the middle, the foot of the range a straight line along the whole bottom edge of the image."
+        }
+      ],
+      "image_size": {
+        "width": 512,
+        "height": 80
+      },
+      "no_background": true,
+      "seed": 227712,
+      "outline": "selective outline",
+      "detail": "low detail",
+      "view": "side",
+      "description": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one piece of far horizon scenery for the backdrop of a strategy game's battlefield, seen from far away at eye level: a long low range whose foot is a straight flat line along the bottom edge of the image and whose top is an uneven skyline, everything above it empty transparent background. Chunky flat colours with one shadow tone, soft calm far shapes, a thin dark outline only along the outer skyline, paler and less saturated than anything standing on the battlefield, like distant scenery in the afternoon sun. Subject: far away candy land mountains on the horizon: a low range of steep milk-chocolate hills #8a5236 with #5e3422 shadows on their right slopes and pointed tops capped with white cream icing #fff4e0 dripping down, one taller peak in the middle, the foot of the range a straight line along the whole bottom edge of the image. Must not include: castle, town, house, building, road, path, people, character, creature, animal, flag, text, letters, frame, border, sky, cloud, sun, ground plate, floating island, cliff underside, person, face, platform, platformer level, soil layer, dirt strip, earth cross-section, sunset, moon, smoke, cabin."
+    },
+    "at": "2026-12-01T23:46:36.229Z",
+    "candidates": [
+      {
+        "file": "iced-k-0.png",
+        "sha256": "000cac67c2656526e4deeb9f4ddfb241c3beed7325624cb8b1804098a554eefc",
+        "width": 512,
+        "height": 80
+      }
+    ]
+  },
+  "cloud-a": {
+    "id": "cloud-a",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-1627d51c-9c4c-49a7-9d9e-75dd2183b1f0",
+    "submittedAt": "2026-12-01T23:46:56.952Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-battle-sky.txt",
+          "text": "Class: one chunky cloud for the sky of a strategy game's battlefield backdrop, floating alone on the empty transparent background: big simple rounded puffs, flat colours with one shadow tone along its lower side, a thin outline a little darker than its shadow, calm and simple."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: one long flat chunky fluffy cloud like whipped cream and cotton candy, white #fff8fc puffs with soft pink #f4c4dc shadows along its flat bottom, about four fifths of the image wide."
+        }
+      ],
+      "image_size": {
+        "width": 160,
+        "height": 64
+      },
+      "no_background": true,
+      "seed": 227711,
+      "outline": "selective outline",
+      "detail": "low detail",
+      "view": "side",
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one chunky cloud for the sky of a strategy game's battlefield backdrop, floating alone on the empty transparent background: big simple rounded puffs, flat colours with one shadow tone along its lower side, a thin outline a little darker than its shadow, calm and simple. Subject: one long flat chunky fluffy cloud like whipped cream and cotton candy, white #fff8fc puffs with soft pink #f4c4dc shadows along its flat bottom, about four fifths of the image wide. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, sky background, sun, moon, rain, lightning, face, border, ground."
+    },
+    "at": "2026-12-01T23:46:56.953Z",
+    "candidates": [
+      {
+        "file": "cloud-a-0.png",
+        "sha256": "fbab05000ab0cd4ad10b738f75ddf7ec849262e09aea504ae549c81d9f95757e",
+        "width": 160,
+        "height": 64
+      }
+    ]
+  },
+  "trees-a": {
+    "id": "trees-a",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "d552cbf5-b625-404f-954c-ac775347d8df",
+    "submittedAt": "2026-12-01T23:47:58.268Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-battle-obstacle.txt",
+          "text": "Class: one blocking obstacle that fills one hex of a strategy game's battlefield, about as big as a chunky soldier standing beside it, seen from the front with the camera slightly above it: we see its front face and a little of its top, never a plan from straight above. Calmer and less saturated than the soldiers, a dark outline on the outer silhouette, soft inner lines, big simple flat shapes with one shadow tone, low detail. It stands alone on the empty transparent background with nothing under it: no ground patch, grass, soil disc, platform or shadow; its bottom is the lowest thing in the image."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: one single candy tree, each image a different one of these: a giant round swirl lollipop, pink #f07aa8 and white spiral, on a thick white stick; a big red #d8302f and white striped candy cane stuck upright in the ground; a pink #f29ac0 cotton candy tree, a fluffy round crown on a striped stick; a pink frosted tree on a gingerbread trunk #a8683a, its crown dripping white icing. About four fifths of the image wide, filling it from top to bottom, the foot at the bottom centre."
+        }
+      ],
+      "style_image": {
+        "source": "file art/masters/candy-decorations/props-1x1-a-6.png sha256 fa388cb90ca86beb896cfd4fe172ae8ce7ad9adc1ca7ebf8754ad85397ad6f51",
+        "usage": "copy only the thick dark outline, the pixel size, the chunky rounded shapes, the calm flat colours with one shadow tone and the slightly-from-above viewing angle; not the subject"
+      },
+      "image_size": {
+        "width": 64,
+        "height": 80
+      },
+      "no_background": true,
+      "seed": 227801,
+      "style_options": {
+        "color_palette": false,
+        "outline": true,
+        "detail": true,
+        "shading": true
+      },
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one blocking obstacle that fills one hex of a strategy game's battlefield, about as big as a chunky soldier standing beside it, seen from the front with the camera slightly above it: we see its front face and a little of its top, never a plan from straight above. Calmer and less saturated than the soldiers, a dark outline on the outer silhouette, soft inner lines, big simple flat shapes with one shadow tone, low detail. It stands alone on the empty transparent background with nothing under it: no ground patch, grass, soil disc, platform or shadow; its bottom is the lowest thing in the image. Subject: one single candy tree, each image a different one of these: a giant round swirl lollipop, pink #f07aa8 and white spiral, on a thick white stick; a big red #d8302f and white striped candy cane stuck upright in the ground; a pink #f29ac0 cotton candy tree, a fluffy round crown on a striped stick; a pink frosted tree on a gingerbread trunk #a8683a, its crown dripping white icing. About four fifths of the image wide, filling it from top to bottom, the foot at the bottom centre. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, pedestal, ground plate, platform, terrain slab, isometric block, ground tile, grass square, soil disc, cast shadow, background, people, character, house, building, glow, forest, several trees, ground, grass, plate, table, cake stand, person, face."
+    },
+    "at": "2026-12-01T23:49:01.092Z",
+    "candidates": [
+      {
+        "file": "trees-a-0.png",
+        "sha256": "16b168616b194b47fb51d73aabed4fd52e93676c4422a756bb653a250612d1e6",
+        "width": 64,
+        "height": 80
+      },
+      {
+        "file": "trees-a-1.png",
+        "sha256": "1f047a7f6ce1d49d75809295ab0538c65057f46da96529a526b1423d8421f124",
+        "width": 64,
+        "height": 80
+      },
+      {
+        "file": "trees-a-2.png",
+        "sha256": "4e9347174f62496ffaac698b5b4195c6b9099ea16c2801a941363bf0f40650dc",
+        "width": 64,
+        "height": 80
+      },
+      {
+        "file": "trees-a-3.png",
+        "sha256": "17079a56483186ab537b9dd459bcd4aff50b1cc6d02dc2eb65a9b98bcddc3faa",
+        "width": 64,
+        "height": 80
+      },
+      {
+        "file": "trees-a-4.png",
+        "sha256": "2023abc5a57a51861bd20e0659e5c4aea0e502b9507ebdde6cffe3c7501163c7",
+        "width": 64,
+        "height": 80
+      },
+      {
+        "file": "trees-a-5.png",
+        "sha256": "4fd3db950a6bf564fb729cc39a30f25a281b5d947493f5cdd90e8765e7081aea",
+        "width": 64,
+        "height": 80
+      },
+      {
+        "file": "trees-a-6.png",
+        "sha256": "f56aec771eefa6e5b765d7ded59f3c501c2d9a80a1d71f2bd779a865e4d62995",
+        "width": 64,
+        "height": 80
+      },
+      {
+        "file": "trees-a-7.png",
+        "sha256": "14edfb7da7d4eb4b026d59d862f877b49c54c6e25cdd5de92864d9d94a9a3535",
+        "width": 64,
+        "height": 80
+      },
+      {
+        "file": "trees-a-8.png",
+        "sha256": "61f08105b920fb23671e3ca03db7c595d60caa97de7f6ea524cd19dc0e900d77",
+        "width": 64,
+        "height": 80
+      }
+    ]
+  },
+  "props-a": {
+    "id": "props-a",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "dc7f5a9e-ee3d-4135-a86e-ba7182f8a576",
+    "submittedAt": "2026-12-01T23:49:01.204Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-battle-obstacle.txt",
+          "text": "Class: one blocking obstacle that fills one hex of a strategy game's battlefield, about as big as a chunky soldier standing beside it, seen from the front with the camera slightly above it: we see its front face and a little of its top, never a plan from straight above. Calmer and less saturated than the soldiers, a dark outline on the outer silhouette, soft inner lines, big simple flat shapes with one shadow tone, low detail. It stands alone on the empty transparent background with nothing under it: no ground patch, grass, soil disc, platform or shadow; its bottom is the lowest thing in the image."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: one blocking candy thing on chocolate ground, each image a different one of these: a heap of three big sugar-dusted gumdrops, pink #f2a0c0, mint #8fdcc4 and lemon #f4dc7a; a chunky chocolate boulder #6a3a24 with white icing #fff4e0 dripping over its top; a cluster of pink and mint rock candy crystals; a stack of three fat white marshmallows #fff4ec; a big round peppermint candy #e04a4a and white stuck upright in the ground. About four fifths of the image wide and three quarters tall."
+        }
+      ],
+      "style_image": {
+        "source": "file art/masters/candy-decorations/props-1x1-a-6.png sha256 fa388cb90ca86beb896cfd4fe172ae8ce7ad9adc1ca7ebf8754ad85397ad6f51",
+        "usage": "copy only the thick dark outline, the pixel size, the chunky rounded shapes, the calm flat colours with one shadow tone and the slightly-from-above viewing angle; not the subject"
+      },
+      "image_size": {
+        "width": 64,
+        "height": 64
+      },
+      "no_background": true,
+      "seed": 227802,
+      "style_options": {
+        "color_palette": false,
+        "outline": true,
+        "detail": true,
+        "shading": true
+      },
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one blocking obstacle that fills one hex of a strategy game's battlefield, about as big as a chunky soldier standing beside it, seen from the front with the camera slightly above it: we see its front face and a little of its top, never a plan from straight above. Calmer and less saturated than the soldiers, a dark outline on the outer silhouette, soft inner lines, big simple flat shapes with one shadow tone, low detail. It stands alone on the empty transparent background with nothing under it: no ground patch, grass, soil disc, platform or shadow; its bottom is the lowest thing in the image. Subject: one blocking candy thing on chocolate ground, each image a different one of these: a heap of three big sugar-dusted gumdrops, pink #f2a0c0, mint #8fdcc4 and lemon #f4dc7a; a chunky chocolate boulder #6a3a24 with white icing #fff4e0 dripping over its top; a cluster of pink and mint rock candy crystals; a stack of three fat white marshmallows #fff4ec; a big round peppermint candy #e04a4a and white stuck upright in the ground. About four fifths of the image wide and three quarters tall. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, pedestal, ground plate, platform, terrain slab, isometric block, ground tile, grass square, soil disc, cast shadow, background, people, character, house, building, glow, tree, grass, plate, table, cake stand, person, face, wrapper."
+    },
+    "at": "2026-12-01T23:50:29.710Z",
+    "candidates": [
+      {
+        "file": "props-a-0.png",
+        "sha256": "3f681ed6e7d727e5e0233e725c451ed966656940e5108680067ed55f4879c76f",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "props-a-1.png",
+        "sha256": "0043b27bc445df2d5218321124461e94639785a3e3849b94b57388aec8950844",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "props-a-2.png",
+        "sha256": "11ae5bc639134ea16496014a39fa2b355f3354b7278da599bf67d5c582ea1b60",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "props-a-3.png",
+        "sha256": "d05f9ef46fee37e4ce58f45e0ccd0298e7c5c8cada0bd735b56aaa30e35162d3",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "props-a-4.png",
+        "sha256": "7b2dbd493cdb5b0f3c6d029d2bc8fc661fb2da01b47b840868e663ebdf24443e",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "props-a-5.png",
+        "sha256": "5f86317711a2c1380cbee42fa45af01b5a92ef3c3daed1e23ab09dfb2e3f771a",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "props-a-6.png",
+        "sha256": "347fa3343cf1eb1723983789af3ffd4cf18c4377e306f5c36578c714443337dc",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "props-a-7.png",
+        "sha256": "67cde4fb2fb8bc2b33422554b2d494f2eadea8e00de9dbafcdb37f2956a8cd4f",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "props-a-8.png",
+        "sha256": "54991ce90ebe3f406e18480b0a41b2d7db86645a3b2a680d00d51006d6399ea9",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "props-a-9.png",
+        "sha256": "fd5652d980a89c10a4ff3303e56e03b27fff14a3d77a4c57c3d130b7d56a623d",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "props-a-10.png",
+        "sha256": "005a7722fd9f094253e141462934b6b33f92614b44da923316e5b5e10847a352",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "props-a-11.png",
+        "sha256": "42c1939ff6ecd786a80dc983aa48ea4a2dd24363593c6a84336e292836f93a71",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "props-a-12.png",
+        "sha256": "6b8d5414d4bba0af59ee35a7ee6e4baa6c53ce9844437080a1a1c1b7cfc3bdba",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "props-a-13.png",
+        "sha256": "6fccb4d0df48a5e9494195e4561c911ce3b1396e4e05b0cca4465671b5db01d3",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "props-a-14.png",
+        "sha256": "522ffc9576a94f73226d880826333709a7bd92d30c2eaa8ebba5a6df97582ddc",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "props-a-15.png",
+        "sha256": "e264f56f8a1e886ed6243939fc091a282ec0385a64d808855f5105f7d26b3c19",
+        "width": 64,
+        "height": 64
+      }
+    ]
+  },
+  "bits-a": {
+    "id": "bits-a",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "4f14b6a4-9339-4cf4-8316-a15f3023af41",
+    "submittedAt": "2026-12-01T23:50:29.790Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-battle-decal.txt",
+          "text": "Class: one tiny flat detail lying on the ground of a strategy game's battlefield, seen from high above, so small and low that a soldier walks over it: calm, slightly less saturated than the ground around it, no outline or only a thin dark outline, flat colours with one shadow tone, no height and no cast shadow. It sits directly on the empty transparent background with nothing under it: no grass square, no soil disc."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: one tiny flat detail on milk-chocolate ground seen from above, each image a different one of these: a few scattered rainbow sprinkles, short rods of pink #f07aa8, yellow #f4dc4a, mint #6ad8b8 and blue #6aa8f0; a few round pastel candy dots; a few pale biscuit crumbs #d8a868; three small dark chocolate chips #4a2818; a small crack in chocolate with a darker #4a2818 inside; a few white sugar crystals #fff8f0. Low and flat, about half of the image wide."
+        }
+      ],
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "seed": 227901,
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one tiny flat detail lying on the ground of a strategy game's battlefield, seen from high above, so small and low that a soldier walks over it: calm, slightly less saturated than the ground around it, no outline or only a thin dark outline, flat colours with one shadow tone, no height and no cast shadow. It sits directly on the empty transparent background with nothing under it: no grass square, no soil disc. Subject: one tiny flat detail on milk-chocolate ground seen from above, each image a different one of these: a few scattered rainbow sprinkles, short rods of pink #f07aa8, yellow #f4dc4a, mint #6ad8b8 and blue #6aa8f0; a few round pastel candy dots; a few pale biscuit crumbs #d8a868; three small dark chocolate chips #4a2818; a small crack in chocolate with a darker #4a2818 inside; a few white sugar crystals #fff8f0. Low and flat, about half of the image wide. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, ground plate, grass square, soil disc, tile, badge, character, creature, building, tall plant, tree, cake, cupcake, candy cane, lollipop, plate, tall thing, gem, coin, skull, face."
+    },
+    "at": "2026-12-01T23:52:23.908Z",
+    "candidates": [
+      {
+        "file": "bits-a-0.png",
+        "sha256": "f3ee3dd545b3205676ab2a51941a51589e9c2d5bf82be94bf598868ae5575622",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "bits-a-1.png",
+        "sha256": "a539c5e0658954c08c5141042206dedb192db4b43abc2ae6e61c929b7f2afe79",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "bits-a-2.png",
+        "sha256": "2729c729ef854cd71e8263813565c5b49f238ad18f62011879f840a0a539cc7c",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "bits-a-3.png",
+        "sha256": "7e0fcac6d89686f1b50b323a51d91e8ee9ada8edc9ec2b9cdef77ddca1d1492f",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "bits-a-4.png",
+        "sha256": "b0df086846942a9592c56808403d6b1b8524f1336d6a27405032ca6daa80388b",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "bits-a-5.png",
+        "sha256": "f7087217ceb41bf342587b24720b2437e335a9ed751625fc2c6503d691d9aece",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "bits-a-6.png",
+        "sha256": "dbb7d399296d43c07fcaabcf682db8cf9b98be59b1e11c5211f9c9d57d459d49",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "bits-a-7.png",
+        "sha256": "c1d23f4dcdbe30ea6b06b4c1e4a82c1e682f5f0fd9423a676772038d5768cd1b",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "bits-a-8.png",
+        "sha256": "1a620812f55dd8023cf5c8fd70a123a4072bca263418598a57141b19f97bfe5c",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "bits-a-9.png",
+        "sha256": "e41be0b6af181fdb489d8c2dd087b0352291c17e28d89fc55b5c5a964b61beae",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "bits-a-10.png",
+        "sha256": "80633aca91d5747dc4ad68c1daf61fc00f43b7e8ace9fcd26237e5b271873d34",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "bits-a-11.png",
+        "sha256": "a9c65d361251fe8a1c8b78e281216e8db4499a7c2da9e14945c13af1fe234665",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "bits-a-12.png",
+        "sha256": "15c990733a4b9706d11b979bd8f23dbb83f6fc3e6b3ab1943629d7fbbebf47d8",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "bits-a-13.png",
+        "sha256": "3ff06ba58fbc4745af49cf76a9d4ffbea45d85eeaf4450cf38ec84d467c5aae1",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "bits-a-14.png",
+        "sha256": "6a2e195beb5e093df89bf1a5be673a6d5b53c549846ed242877c319a60bec25b",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "bits-a-15.png",
+        "sha256": "aefbe519fdbd07d90ed393cf1d61d279801ce8d4120a47291fe12132b30070dd",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "bits-a-16.png",
+        "sha256": "70cb486e9be2bd25d4c1bf3aa4e37fd02238872906d2d07958f353310b87de89",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "bits-a-17.png",
+        "sha256": "6ff46eef38a4f4e54d730d45c2d56675712c438b26eecd44cf7d4c502b8b7341",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "bits-a-18.png",
+        "sha256": "e9f21fbecb61c908eda57eb249c7f3944a6848cc1a61398f30906839eb52afb1",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "bits-a-19.png",
+        "sha256": "35ed5b6c60e85c87294e4833e2603b5be3ecc6cd14a6eef2a43787853cca2747",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "bits-a-20.png",
+        "sha256": "3541a5287dbb0c1f3e7b519014aaeca0e078fb4261e4b23b87db969585c55e11",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "bits-a-21.png",
+        "sha256": "f9e53d16945e04f269559f8d0807f898c4a32503c6aca123592ca865e4a1e105",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "bits-a-22.png",
+        "sha256": "d1095f50342aecf8a7bdf02ad009688ee16ad61333f09c361f5e4ff75b1d9b05",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "bits-a-23.png",
+        "sha256": "d79e2e88cb2f1244f3ff5b29d54bcfef3209dab6cec5e2da008a588e1d26dcb2",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "bits-a-24.png",
+        "sha256": "b26c3b61b0467d08da71a9c9aed14aa3a59c226bf56a4b885ea8b427d0260942",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "bits-a-25.png",
+        "sha256": "7fdc21d1d3ff9df654c586aebe66cffc3bf7acde0d4870676a884409444dcdba",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "bits-a-26.png",
+        "sha256": "02015450b9fcb94d552e68cf24c13650710c4a9489af2202f53d957b879e3c01",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "bits-a-27.png",
+        "sha256": "79bd2703ec0c048d75f2bab00d7033c9bf009767dfcf2fd7f13e6473d634eaae",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "bits-a-28.png",
+        "sha256": "ea27d3337f0373cb044b927eb827570eb73c4c2b98dd0ffaa08816cb00095ad6",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "bits-a-29.png",
+        "sha256": "cabb551aaa23106ec9e0c418df046868338658691642b39aa488a9507cbaa114",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "bits-a-30.png",
+        "sha256": "2bde91afaf9f18fd3f30654f836b73a39785730159e74772284f8e737511d0e0",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "bits-a-31.png",
+        "sha256": "35c983fed8eb4d4cb3fa33a59529c3f9ba52e89298677ef7db9dc75820ca741f",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "bits-a-32.png",
+        "sha256": "e9c190b07d1b13f8ef7b54415bf737695c482301d97660a7b0572dbda37086b4",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "bits-a-33.png",
+        "sha256": "086f2ed3e6a34b52913d98f4921c345492a99ae58ef286951a4b8f8171fadc74",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "bits-a-34.png",
+        "sha256": "b103102fba57a5b446c27865c46b729b74726b11e3edba31507f1898ebd9aaf6",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "bits-a-35.png",
+        "sha256": "5da1bf5ba1e222ea910327e68d074328913e4f0a83515ceb85a8baf1370b75e1",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "bits-a-36.png",
+        "sha256": "3b8bd497efe15de797fc993d280be65075e01ac8162f0427286cc4af736b0fd0",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "bits-a-37.png",
+        "sha256": "89506b3d31b7bbae374595d0eefb56239dae8308b77aad538b2372c865e4ad24",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "bits-a-38.png",
+        "sha256": "8773e24d8204c3c11b8d3eea60a80799306bc35e718a83eca6e35c816137be51",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "bits-a-39.png",
+        "sha256": "336710ca4168229c362e3cc0e80cd3e2bbd5cb8742cf16535f93d486d9c74bd4",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "bits-a-40.png",
+        "sha256": "2853ffd69b7b1e8a3de2d34a96ae5e5cdbd6168571eea1e61a4fffbf3055e6cf",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "bits-a-41.png",
+        "sha256": "5ba83af8306c54ae6c2b7d3526888107a86412e17c0da61eb4c3a4a1c8af9b1e",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "bits-a-42.png",
+        "sha256": "c68ec0ca06a48f2726086fec7e36a9f64b58696a2a914397081649f239b6c33d",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "bits-a-43.png",
+        "sha256": "749488ad0825735e69458b74c6ab18b7d5c65ea26f3775fbdf1fb6161ada86fd",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "bits-a-44.png",
+        "sha256": "9745e61532231dfaceb42925a466221e9b16f720864a7dbfaa9d6607760c4b98",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "bits-a-45.png",
+        "sha256": "8e6c694f5449f0f5190e8e9413d3e164ba699b7f3ff66d58916ab16b3ff6ea19",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "bits-a-46.png",
+        "sha256": "0bbd3e9e7c56aad4005111e1bd6722aa20d46b8ef8270c940928d998ab1a8dc3",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "bits-a-47.png",
+        "sha256": "5162211ce4d210ad030d200d36330ce6636a3185c26a52241b4f11878bc0fba6",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "bits-a-48.png",
+        "sha256": "437dab95f50820a22ebc411af7a21ff4a1e72d9dce8f18f4f6226b2af2b1f718",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "bits-a-49.png",
+        "sha256": "e7720c74359dfb813e5d6e86477ee612ade9202202cc569459d37da0938c15a7",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "bits-a-50.png",
+        "sha256": "9753e1a90cde0bbac754dce600caf367b8d20f19449f6fa3c15873db8f2602eb",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "bits-a-51.png",
+        "sha256": "ca02645d2899be092178ae5e2aef490936ac02cc893e506dab04d4b45836ed7a",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "bits-a-52.png",
+        "sha256": "40985c834948e4771c6335596a05f6443e64bddd28aaf913b2e5ff40ff612ab8",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "bits-a-53.png",
+        "sha256": "60c37681f4b56fbe2de4664bd7cf1e166fbb2c272d6e973e6f25dc2808b28ba3",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "bits-a-54.png",
+        "sha256": "3338d86a1e3ab39cea0d0280381edd16d11ce4e9b4803af9e851b5f4330df19e",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "bits-a-55.png",
+        "sha256": "3b98987a69b4e85f2afc662346dc9601503de301c044a1dd1f0a73f16e2ef74f",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "bits-a-56.png",
+        "sha256": "5363c9c0ffa6c1282fbec1598badaedbc50677c8b7bd95a65a24c9d7f1b955d0",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "bits-a-57.png",
+        "sha256": "7ef6a9dd395d7e8d3060283e3bfd464dbf99788d2a6b3f0e6f2e96e68c9e088e",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "bits-a-58.png",
+        "sha256": "3a2f3dd2e350e6e0630eab4a3230427f2c4ea057ad2e191afea9df1a38bc752a",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "bits-a-59.png",
+        "sha256": "0550c42a4d79ae145b7e24ab5df4a0b7a27d024e764e159b63e638321fd8d94f",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "bits-a-60.png",
+        "sha256": "354f0c36931176e753b3fa85a0dedbbcf316c45071a8edda0d92239e65a93364",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "bits-a-61.png",
+        "sha256": "7dfe61773df2ced8bbf25dc152fee614681159f1f8cf7b051bf41f97f6da5167",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "bits-a-62.png",
+        "sha256": "43cb0aa3b6cc4ec2a528d874d01b6eb8028bfe4eec1a81b3b806687e11769874",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "bits-a-63.png",
+        "sha256": "9374536bdfd2cadbe7c1338295969442656d570d07dc12a14f8e26725a90f9e2",
+        "width": 32,
+        "height": 32
+      }
+    ]
+  },
+  "spills-a": {
+    "id": "spills-a",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "0335caa6-808a-4c68-b506-7b4a7f08ceff",
+    "submittedAt": "2026-12-01T23:52:24.031Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-battle-decal.txt",
+          "text": "Class: one tiny flat detail lying on the ground of a strategy game's battlefield, seen from high above, so small and low that a soldier walks over it: calm, slightly less saturated than the ground around it, no outline or only a thin dark outline, flat colours with one shadow tone, no height and no cast shadow. It sits directly on the empty transparent background with nothing under it: no grass square, no soil disc."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: one flat irregular patch on milk-chocolate ground seen from straight above, each image a different one of these: a puddle of glossy melted dark chocolate #5a3020 with a light #8a5a3e shine; a splash of spilled white cream icing #fff0dc; a patch of pale biscuit crumbs #d8a868 with a few darker #b07a40 bits; a patch of pink strawberry icing #f2a8c4. Soft ragged edges with small lobes and bites, no height. It fills about four fifths of the image."
+        }
+      ],
+      "image_size": {
+        "width": 80,
+        "height": 48
+      },
+      "no_background": true,
+      "seed": 227902,
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one tiny flat detail lying on the ground of a strategy game's battlefield, seen from high above, so small and low that a soldier walks over it: calm, slightly less saturated than the ground around it, no outline or only a thin dark outline, flat colours with one shadow tone, no height and no cast shadow. It sits directly on the empty transparent background with nothing under it: no grass square, no soil disc. Subject: one flat irregular patch on milk-chocolate ground seen from straight above, each image a different one of these: a puddle of glossy melted dark chocolate #5a3020 with a light #8a5a3e shine; a splash of spilled white cream icing #fff0dc; a patch of pale biscuit crumbs #d8a868 with a few darker #b07a40 bits; a patch of pink strawberry icing #f2a8c4. Soft ragged edges with small lobes and bites, no height. It fills about four fifths of the image. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, ground plate, grass square, soil disc, tile, badge, character, creature, building, tall plant, tree, hole, pit, water, road, rock, cake, plate, outline, face."
+    },
+    "at": "2026-12-01T23:53:35.736Z",
+    "candidates": [
+      {
+        "file": "spills-a-0.png",
+        "sha256": "3620efad20c842c52763e1b3879e63e344ae524efe31718e46f1af06cd0bebc5",
+        "width": 80,
+        "height": 48
+      },
+      {
+        "file": "spills-a-1.png",
+        "sha256": "59e5a7d657e826a57e1f6166cdb3ccf86033cb4d4413c9990c106f07d3d5a050",
+        "width": 80,
+        "height": 48
+      },
+      {
+        "file": "spills-a-2.png",
+        "sha256": "c2d285537feb657c66769276a25331f37b005baa2b6744516e3f57039ec3a385",
+        "width": 80,
+        "height": 48
+      },
+      {
+        "file": "spills-a-3.png",
+        "sha256": "9fc976a77afc670cad1c82aefb70acf24e6598e734c362ebc80ed1b3a368ea32",
+        "width": 80,
+        "height": 48
+      },
+      {
+        "file": "spills-a-4.png",
+        "sha256": "579ba8b764d82ba464407a1d29ff60e3d7cd16689ba5bf1f6a5d4732a657198b",
+        "width": 80,
+        "height": 48
+      },
+      {
+        "file": "spills-a-5.png",
+        "sha256": "54cf70b53816fc6c35e3d55ba3b0b17b9e163f195cfe22f059d4a8e2df8b486f",
+        "width": 80,
+        "height": 48
+      },
+      {
+        "file": "spills-a-6.png",
+        "sha256": "481d3cb03ee6228525c6b99e284bae58531b48b640ad16d93369f2ea5e5d4417",
+        "width": 80,
+        "height": 48
+      },
+      {
+        "file": "spills-a-7.png",
+        "sha256": "07d41d271da4e9f64b906604ce34471444217aa9b8fd579cf5ee3b31e5df8a57",
+        "width": 80,
+        "height": 48
+      },
+      {
+        "file": "spills-a-8.png",
+        "sha256": "21bf581f6cd1f65e514b97fb786950aae0c84cc6d04b0f15d05205e8e2db954e",
+        "width": 80,
+        "height": 48
+      },
+      {
+        "file": "spills-a-9.png",
+        "sha256": "43c5bec560f1cd6d2fe8accac1b5c8652de5d3448fabc815312430e2303e5576",
+        "width": 80,
+        "height": 48
+      },
+      {
+        "file": "spills-a-10.png",
+        "sha256": "aed3d2e643659eefa9a95aede305de9f7626b63a6844ca8119743e911107902b",
+        "width": 80,
+        "height": 48
+      },
+      {
+        "file": "spills-a-11.png",
+        "sha256": "bf2f05f0b02bbb2a502da796b33724c5f75344b493399c6c40dea34ee901bc05",
+        "width": 80,
+        "height": 48
+      },
+      {
+        "file": "spills-a-12.png",
+        "sha256": "1ec27fb3d6d400da603c31d6686979d97d4282285e0ee8a6d8943c48ff852875",
+        "width": 80,
+        "height": 48
+      },
+      {
+        "file": "spills-a-13.png",
+        "sha256": "3432b57c41dabbc03ac59a7b99da5b9f83a6a0605af1af37c3dfdaebf59bd322",
+        "width": 80,
+        "height": 48
+      },
+      {
+        "file": "spills-a-14.png",
+        "sha256": "41eead53fee6cc3af6fc87252959ed0b641c1f503e45d7cc42878b20ca37f460",
+        "width": 80,
+        "height": 48
+      },
+      {
+        "file": "spills-a-15.png",
+        "sha256": "1fa81e4684dbac628f4543bbcb0f8e78d7b22196f1d03d7e1eaf2ef1ea2fc593",
+        "width": 80,
+        "height": 48
+      }
+    ]
+  }
+}

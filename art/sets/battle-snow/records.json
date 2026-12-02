@@ -1,0 +1,1328 @@
+{
+  "peaks-a": {
+    "id": "peaks-a",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-47e3f21a-0ec8-430b-be7d-d29f96c23d26",
+    "submittedAt": "2026-12-01T23:38:51.594Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-battle-backdrop.txt",
+          "text": "Class: one piece of far horizon scenery for the backdrop of a strategy game's battlefield, seen from far away at eye level: a long low range whose foot is a straight flat line along the bottom edge of the image and whose top is an uneven skyline, everything above it empty transparent background. Chunky flat colours with one shadow tone, soft calm far shapes, a thin dark outline only along the outer skyline, paler and less saturated than anything standing on the battlefield, like distant scenery in the afternoon sun."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: far away white alpine mountains on the horizon: a range of sharp snowy peaks, white snow #eef4fa with pale blue #a8bcd4 shadows on their right faces and a little grey rock #7a8596 showing on the steep ridges, the tallest peak near the left end, lower snowy shoulders between them, the foot of the range a straight line along the whole bottom edge of the image."
+        }
+      ],
+      "image_size": {
+        "width": 512,
+        "height": 128
+      },
+      "no_background": true,
+      "seed": 227401,
+      "outline": "selective outline",
+      "detail": "low detail",
+      "view": "side",
+      "description": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one piece of far horizon scenery for the backdrop of a strategy game's battlefield, seen from far away at eye level: a long low range whose foot is a straight flat line along the bottom edge of the image and whose top is an uneven skyline, everything above it empty transparent background. Chunky flat colours with one shadow tone, soft calm far shapes, a thin dark outline only along the outer skyline, paler and less saturated than anything standing on the battlefield, like distant scenery in the afternoon sun. Subject: far away white alpine mountains on the horizon: a range of sharp snowy peaks, white snow #eef4fa with pale blue #a8bcd4 shadows on their right faces and a little grey rock #7a8596 showing on the steep ridges, the tallest peak near the left end, lower snowy shoulders between them, the foot of the range a straight line along the whole bottom edge of the image. Must not include: castle, town, house, building, road, path, people, character, creature, animal, flag, text, letters, frame, border, sky, cloud, sun, ground plate, floating island, cliff underside, person, face, platform, platformer level, soil layer, dirt strip, earth cross-section, sunset, moon, smoke, cabin."
+    },
+    "at": "2026-12-01T23:38:51.596Z",
+    "candidates": [
+      {
+        "file": "peaks-a-0.png",
+        "sha256": "652848732986a10fcf35436019bc7def861e7f7cd122b44972aa760f2bf40a71",
+        "width": 512,
+        "height": 128
+      }
+    ]
+  },
+  "peaks-b": {
+    "id": "peaks-b",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-56a4b3da-49fd-46c8-a841-a0182d895384",
+    "submittedAt": "2026-12-01T23:39:20.391Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-battle-backdrop.txt",
+          "text": "Class: one piece of far horizon scenery for the backdrop of a strategy game's battlefield, seen from far away at eye level: a long low range whose foot is a straight flat line along the bottom edge of the image and whose top is an uneven skyline, everything above it empty transparent background. Chunky flat colours with one shadow tone, soft calm far shapes, a thin dark outline only along the outer skyline, paler and less saturated than anything standing on the battlefield, like distant scenery in the afternoon sun."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: far away white alpine mountains on the horizon: two big snowy peaks #eef4fa with pale blue #a8bcd4 shadows on their right faces and grey rock #7a8596 on their ridges, the bigger one near the right end, a line of small dark snow-dusted fir trees #3a5a50 along the foot, the foot of the range a straight line along the whole bottom edge of the image."
+        }
+      ],
+      "image_size": {
+        "width": 512,
+        "height": 128
+      },
+      "no_background": true,
+      "seed": 227402,
+      "outline": "selective outline",
+      "detail": "low detail",
+      "view": "side",
+      "description": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one piece of far horizon scenery for the backdrop of a strategy game's battlefield, seen from far away at eye level: a long low range whose foot is a straight flat line along the bottom edge of the image and whose top is an uneven skyline, everything above it empty transparent background. Chunky flat colours with one shadow tone, soft calm far shapes, a thin dark outline only along the outer skyline, paler and less saturated than anything standing on the battlefield, like distant scenery in the afternoon sun. Subject: far away white alpine mountains on the horizon: two big snowy peaks #eef4fa with pale blue #a8bcd4 shadows on their right faces and grey rock #7a8596 on their ridges, the bigger one near the right end, a line of small dark snow-dusted fir trees #3a5a50 along the foot, the foot of the range a straight line along the whole bottom edge of the image. Must not include: castle, town, house, building, road, path, people, character, creature, animal, flag, text, letters, frame, border, sky, cloud, sun, ground plate, floating island, cliff underside, person, face, platform, platformer level, soil layer, dirt strip, earth cross-section, sunset, moon, smoke, cabin."
+    },
+    "at": "2026-12-01T23:39:20.391Z",
+    "candidates": [
+      {
+        "file": "peaks-b-0.png",
+        "sha256": "a29b030b4894bc493443e174075a929984450bd69fe5562fa109368eb7e0b5d1",
+        "width": 512,
+        "height": 128
+      }
+    ]
+  },
+  "hills-a": {
+    "id": "hills-a",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-facc1964-396a-445b-97e7-6ca6ccf677bc",
+    "submittedAt": "2026-12-01T23:39:54.750Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-battle-backdrop.txt",
+          "text": "Class: one piece of far horizon scenery for the backdrop of a strategy game's battlefield, seen from far away at eye level: a long low range whose foot is a straight flat line along the bottom edge of the image and whose top is an uneven skyline, everything above it empty transparent background. Chunky flat colours with one shadow tone, soft calm far shapes, a thin dark outline only along the outer skyline, paler and less saturated than anything standing on the battlefield, like distant scenery in the afternoon sun."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: far away snowy hills on the horizon: low soft rolling hills covered in white snow #eef4fa with pale blue #b4c8dc shadows on their right slopes, groves of small dark green fir trees #3a5a50 dusted with snow on the slopes and along the skyline, the foot a straight line along the whole bottom edge of the image."
+        }
+      ],
+      "image_size": {
+        "width": 512,
+        "height": 96
+      },
+      "no_background": true,
+      "seed": 227403,
+      "outline": "selective outline",
+      "detail": "low detail",
+      "view": "side",
+      "description": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one piece of far horizon scenery for the backdrop of a strategy game's battlefield, seen from far away at eye level: a long low range whose foot is a straight flat line along the bottom edge of the image and whose top is an uneven skyline, everything above it empty transparent background. Chunky flat colours with one shadow tone, soft calm far shapes, a thin dark outline only along the outer skyline, paler and less saturated than anything standing on the battlefield, like distant scenery in the afternoon sun. Subject: far away snowy hills on the horizon: low soft rolling hills covered in white snow #eef4fa with pale blue #b4c8dc shadows on their right slopes, groves of small dark green fir trees #3a5a50 dusted with snow on the slopes and along the skyline, the foot a straight line along the whole bottom edge of the image. Must not include: castle, town, house, building, road, path, people, character, creature, animal, flag, text, letters, frame, border, sky, cloud, sun, ground plate, floating island, cliff underside, person, face, platform, platformer level, soil layer, dirt strip, earth cross-section, sunset, moon, smoke, cabin."
+    },
+    "at": "2026-12-01T23:39:54.750Z",
+    "candidates": [
+      {
+        "file": "hills-a-0.png",
+        "sha256": "fd73d7dfc892967786d7459513516cd7d0364377cb800d5547b6f6e17d76f5ad",
+        "width": 512,
+        "height": 96
+      }
+    ]
+  },
+  "hills-b": {
+    "id": "hills-b",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-a3054181-c5a4-4429-a6f3-e88b54aa37be",
+    "submittedAt": "2026-12-01T23:40:29.083Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-battle-backdrop.txt",
+          "text": "Class: one piece of far horizon scenery for the backdrop of a strategy game's battlefield, seen from far away at eye level: a long low range whose foot is a straight flat line along the bottom edge of the image and whose top is an uneven skyline, everything above it empty transparent background. Chunky flat colours with one shadow tone, soft calm far shapes, a thin dark outline only along the outer skyline, paler and less saturated than anything standing on the battlefield, like distant scenery in the afternoon sun."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: a far away line of snowy fir woods on the horizon: a long low belt of pointed dark green fir trees #3a5a50 heavy with white snow #eef4fa, standing on gentle snowy rises with pale blue #b4c8dc shadows, the treetops making an uneven spiky skyline, the foot a straight line along the whole bottom edge of the image."
+        }
+      ],
+      "image_size": {
+        "width": 512,
+        "height": 96
+      },
+      "no_background": true,
+      "seed": 227404,
+      "outline": "selective outline",
+      "detail": "low detail",
+      "view": "side",
+      "description": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one piece of far horizon scenery for the backdrop of a strategy game's battlefield, seen from far away at eye level: a long low range whose foot is a straight flat line along the bottom edge of the image and whose top is an uneven skyline, everything above it empty transparent background. Chunky flat colours with one shadow tone, soft calm far shapes, a thin dark outline only along the outer skyline, paler and less saturated than anything standing on the battlefield, like distant scenery in the afternoon sun. Subject: a far away line of snowy fir woods on the horizon: a long low belt of pointed dark green fir trees #3a5a50 heavy with white snow #eef4fa, standing on gentle snowy rises with pale blue #b4c8dc shadows, the treetops making an uneven spiky skyline, the foot a straight line along the whole bottom edge of the image. Must not include: castle, town, house, building, road, path, people, character, creature, animal, flag, text, letters, frame, border, sky, cloud, sun, ground plate, floating island, cliff underside, person, face, platform, platformer level, soil layer, dirt strip, earth cross-section, sunset, moon, smoke, cabin."
+    },
+    "at": "2026-12-01T23:40:29.084Z",
+    "candidates": [
+      {
+        "file": "hills-b-0.png",
+        "sha256": "ba10a4885cbeee6581ee2b10fbba79afbf8f97be0cf902886db0fdfad25af0b6",
+        "width": 512,
+        "height": 96
+      }
+    ]
+  },
+  "cloud-a": {
+    "id": "cloud-a",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-4286a378-6fc5-4293-9d3b-78835544ac53",
+    "submittedAt": "2026-12-01T23:44:50.797Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-battle-sky.txt",
+          "text": "Class: one chunky cloud for the sky of a strategy game's battlefield backdrop, floating alone on the empty transparent background: big simple rounded puffs, flat colours with one shadow tone along its lower side, a thin outline a little darker than its shadow, calm and simple."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: one long flat chunky winter cloud, pale grey-white #e8eef4 puffs with blue-grey #b0c0d0 shadows along its flat bottom, about four fifths of the image wide."
+        }
+      ],
+      "image_size": {
+        "width": 160,
+        "height": 64
+      },
+      "no_background": true,
+      "seed": 227411,
+      "outline": "selective outline",
+      "detail": "low detail",
+      "view": "side",
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one chunky cloud for the sky of a strategy game's battlefield backdrop, floating alone on the empty transparent background: big simple rounded puffs, flat colours with one shadow tone along its lower side, a thin outline a little darker than its shadow, calm and simple. Subject: one long flat chunky winter cloud, pale grey-white #e8eef4 puffs with blue-grey #b0c0d0 shadows along its flat bottom, about four fifths of the image wide. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, sky background, sun, moon, rain, lightning, face, border, ground."
+    },
+    "at": "2026-12-01T23:44:50.799Z",
+    "candidates": [
+      {
+        "file": "cloud-a-0.png",
+        "sha256": "9c04a258162dc508b18b7915b5daebce606edc465c83cc215e5779a4179c991c",
+        "width": 160,
+        "height": 64
+      }
+    ]
+  },
+  "trees-a": {
+    "id": "trees-a",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "a81524de-7684-47b5-bf28-1d97d912b4a1",
+    "submittedAt": "2026-12-01T23:44:50.929Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-battle-obstacle.txt",
+          "text": "Class: one blocking obstacle that fills one hex of a strategy game's battlefield, about as big as a chunky soldier standing beside it, seen from the front with the camera slightly above it: we see its front face and a little of its top, never a plan from straight above. Calmer and less saturated than the soldiers, a dark outline on the outer silhouette, soft inner lines, big simple flat shapes with one shadow tone, low detail. It stands alone on the empty transparent background with nothing under it: no ground patch, grass, soil disc, platform or shadow; its bottom is the lowest thing in the image."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: one single snowy tree, each image a different one of these: a fat dark green spruce #2f5a4a like a chunky cone, its branches laden with white snow #f2f6fa; a round snowy fir with snow on every tier; a bare frosty birch, white trunk, thin bare branches tipped with snow; a golden larch #c89a4a dusted with snow. About four fifths of the image wide, filling it from top to bottom, the trunk foot at the bottom centre."
+        }
+      ],
+      "style_image": {
+        "source": "file art/masters/winter-decorations/props-1x1-a-3.png sha256 775f45edda88883516928866d0ed9d821460c20f2fc521e05b4df8d1f1c8e961",
+        "usage": "copy only the thick dark outline, the pixel size, the chunky rounded shapes, the calm flat colours with one shadow tone and the slightly-from-above viewing angle; not the subject"
+      },
+      "image_size": {
+        "width": 64,
+        "height": 80
+      },
+      "no_background": true,
+      "seed": 227501,
+      "style_options": {
+        "color_palette": false,
+        "outline": true,
+        "detail": true,
+        "shading": true
+      },
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one blocking obstacle that fills one hex of a strategy game's battlefield, about as big as a chunky soldier standing beside it, seen from the front with the camera slightly above it: we see its front face and a little of its top, never a plan from straight above. Calmer and less saturated than the soldiers, a dark outline on the outer silhouette, soft inner lines, big simple flat shapes with one shadow tone, low detail. It stands alone on the empty transparent background with nothing under it: no ground patch, grass, soil disc, platform or shadow; its bottom is the lowest thing in the image. Subject: one single snowy tree, each image a different one of these: a fat dark green spruce #2f5a4a like a chunky cone, its branches laden with white snow #f2f6fa; a round snowy fir with snow on every tier; a bare frosty birch, white trunk, thin bare branches tipped with snow; a golden larch #c89a4a dusted with snow. About four fifths of the image wide, filling it from top to bottom, the trunk foot at the bottom centre. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, pedestal, ground plate, platform, terrain slab, isometric block, ground tile, grass square, soil disc, cast shadow, background, people, character, house, building, glow, forest, several trees, ground, snow mound under it, fence, green grass, autumn leaves, lights, ornaments."
+    },
+    "at": "2026-12-01T23:46:10.442Z",
+    "candidates": [
+      {
+        "file": "trees-a-0.png",
+        "sha256": "d8bbca34b16e759be18c0e45d92da58fdb2074c98b8d8ede542df3562e1fd282",
+        "width": 64,
+        "height": 80
+      },
+      {
+        "file": "trees-a-1.png",
+        "sha256": "c058a59a158546b3a13df5e89b718b24765e2850051f184b91255fb1a9f1600c",
+        "width": 64,
+        "height": 80
+      },
+      {
+        "file": "trees-a-2.png",
+        "sha256": "e5cd3fc1fd4de1e4bc7e27c1b48516ccb8f948c4ca270950f33bf6e67a85ffbb",
+        "width": 64,
+        "height": 80
+      },
+      {
+        "file": "trees-a-3.png",
+        "sha256": "ad49321fa45c1573a2fd26511103aedf3440cbe93ce4bea8c95b67f6b026a17f",
+        "width": 64,
+        "height": 80
+      },
+      {
+        "file": "trees-a-4.png",
+        "sha256": "d366c075f83e4891a7a3a298ffe799b70cddbef821eb52603e5b32953865a3c1",
+        "width": 64,
+        "height": 80
+      },
+      {
+        "file": "trees-a-5.png",
+        "sha256": "473ea2810ce2b4af515f6059de04eac9d33ab6bd62cdb62663737d624f487c3d",
+        "width": 64,
+        "height": 80
+      },
+      {
+        "file": "trees-a-6.png",
+        "sha256": "d0bb7ecd55e275c72528affc6fe8938d4fdf5249dd01e3100d4b7de4df9a9276",
+        "width": 64,
+        "height": 80
+      },
+      {
+        "file": "trees-a-7.png",
+        "sha256": "42587da77224b99898465c14c6f43c3468f8079ae2b8691ebeede0a57ec44176",
+        "width": 64,
+        "height": 80
+      },
+      {
+        "file": "trees-a-8.png",
+        "sha256": "b74c2f94406d5f7386be66d77584c3755ab6b07a3c6691145b0eaea09ecff9ed",
+        "width": 64,
+        "height": 80
+      }
+    ]
+  },
+  "props-a": {
+    "id": "props-a",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "9a6dc1b5-84db-46ed-a646-27ab63febff1",
+    "submittedAt": "2026-12-01T23:46:10.536Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-battle-obstacle.txt",
+          "text": "Class: one blocking obstacle that fills one hex of a strategy game's battlefield, about as big as a chunky soldier standing beside it, seen from the front with the camera slightly above it: we see its front face and a little of its top, never a plan from straight above. Calmer and less saturated than the soldiers, a dark outline on the outer silhouette, soft inner lines, big simple flat shapes with one shadow tone, low detail. It stands alone on the empty transparent background with nothing under it: no ground patch, grass, soil disc, platform or shadow; its bottom is the lowest thing in the image."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: one blocking thing on a snowfield, each image a different one of these: a big rounded pale blue ice boulder #a8d4ec with a white snow cap; a tall heap of drifted snow #eef4fa with blue #b4c8dc shadows; a grey granite rock #8a909a with snow on top; a cluster of jagged pale blue ice crystals #8ac8ec; a snow-covered tree stump with a frozen brown #6a5240 side. About four fifths of the image wide and three quarters tall."
+        }
+      ],
+      "style_image": {
+        "source": "file art/masters/winter-decorations/props-1x1-a-3.png sha256 775f45edda88883516928866d0ed9d821460c20f2fc521e05b4df8d1f1c8e961",
+        "usage": "copy only the thick dark outline, the pixel size, the chunky rounded shapes, the calm flat colours with one shadow tone and the slightly-from-above viewing angle; not the subject"
+      },
+      "image_size": {
+        "width": 64,
+        "height": 64
+      },
+      "no_background": true,
+      "seed": 227502,
+      "style_options": {
+        "color_palette": false,
+        "outline": true,
+        "detail": true,
+        "shading": true
+      },
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one blocking obstacle that fills one hex of a strategy game's battlefield, about as big as a chunky soldier standing beside it, seen from the front with the camera slightly above it: we see its front face and a little of its top, never a plan from straight above. Calmer and less saturated than the soldiers, a dark outline on the outer silhouette, soft inner lines, big simple flat shapes with one shadow tone, low detail. It stands alone on the empty transparent background with nothing under it: no ground patch, grass, soil disc, platform or shadow; its bottom is the lowest thing in the image. Subject: one blocking thing on a snowfield, each image a different one of these: a big rounded pale blue ice boulder #a8d4ec with a white snow cap; a tall heap of drifted snow #eef4fa with blue #b4c8dc shadows; a grey granite rock #8a909a with snow on top; a cluster of jagged pale blue ice crystals #8ac8ec; a snow-covered tree stump with a frozen brown #6a5240 side. About four fifths of the image wide and three quarters tall. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, pedestal, ground plate, platform, terrain slab, isometric block, ground tile, grass square, soil disc, cast shadow, background, people, character, house, building, glow, tree, flowers, grass, igloo, snowman, sled, ruin, runes, person."
+    },
+    "at": "2026-12-01T23:47:39.429Z",
+    "candidates": [
+      {
+        "file": "props-a-0.png",
+        "sha256": "f83c3290fd90f5fa9dc714c6392c271a9fd1f588b5124713d5237379f77351d7",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "props-a-1.png",
+        "sha256": "02a3cb17a0b6d7d48164077ac3f854c7e733d22d6fb5b041811ed95d7a58f359",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "props-a-2.png",
+        "sha256": "8a73f20a76dd73043754fac7aab0f68e011e2c5a18702e28efbd11362b6a9384",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "props-a-3.png",
+        "sha256": "3f725153e7ebe5ec5b42bb0b62b456da38b8b86545ca9712c404af5658990d45",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "props-a-4.png",
+        "sha256": "229c553ef572d20f7a2ff5a680d17413da4484a70f8661c193d43c8755771d61",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "props-a-5.png",
+        "sha256": "2e66984e60c5acb1decba1e28d5ddfb4810b72874510b88a22c9b792112720f3",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "props-a-6.png",
+        "sha256": "5bbdfea8a3fcf6263ef7096f6fb596f413f7fa44b36b7337b6c49fe1e10de8d4",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "props-a-7.png",
+        "sha256": "4b834e7bf99925ffef70921ffba87e67023bae807cff9f082e1b2ac49058e0a6",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "props-a-8.png",
+        "sha256": "3ef8bf0781088935f65563eb2d1c6477bd3f5e0ec3e7bb82bed2f36fd6d33448",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "props-a-9.png",
+        "sha256": "0138f93fa71c52dd5baa951a20671a3ab6fb4493c83480f8e02e4aa9dcf3cdfa",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "props-a-10.png",
+        "sha256": "7183ea6b57a72d4a9b316e9d05dd6567d23a6ca5c5251ba409fe1e52f987cc63",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "props-a-11.png",
+        "sha256": "0d8d916f607b7bd97a1a1fc6366423ed127636d639324f9fad6fae5f9f1d1559",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "props-a-12.png",
+        "sha256": "b6b057365a3531b2a1b0f28ee17234c3b4ff9ca412e10e0f62ba3f38ee679928",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "props-a-13.png",
+        "sha256": "f8d2ea42e3a9683ed9e14b4c2b5e34cf792d6a423c2361a0f5c863871dfdfd8b",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "props-a-14.png",
+        "sha256": "e52c4a4834a29109bbe2aa8c46dad371b4890401d4d2d54246777c6a5ec147bc",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "props-a-15.png",
+        "sha256": "924295bc8a2f5b28729c6fd2ceaccb54f04dea5e79bde1542386e9f20210917b",
+        "width": 64,
+        "height": 64
+      }
+    ]
+  },
+  "bits-a": {
+    "id": "bits-a",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "3af3d44f-9eb3-4d77-8988-75896ca9b08f",
+    "submittedAt": "2026-12-01T23:47:39.582Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-battle-decal.txt",
+          "text": "Class: one tiny flat detail lying on the ground of a strategy game's battlefield, seen from high above, so small and low that a soldier walks over it: calm, slightly less saturated than the ground around it, no outline or only a thin dark outline, flat colours with one shadow tone, no height and no cast shadow. It sits directly on the empty transparent background with nothing under it: no grass square, no soil disc."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: one tiny flat detail on white snow seen from above, each image a different one of these: a short trail of four footprints pressed into snow, pale blue #b4c8dc; a small flat sheet of clear blue ice crust #bcdcf0 with a white crack; three small grey pebbles #8a909a peeking out of snow; a little tuft of frozen pale straw grass #c8b88a; a few tiny pale blue ice crystals #a8d8f0 lying flat; a small patch of bare dark frozen earth #6a6058. Low and flat, about half of the image wide."
+        }
+      ],
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "seed": 227601,
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one tiny flat detail lying on the ground of a strategy game's battlefield, seen from high above, so small and low that a soldier walks over it: calm, slightly less saturated than the ground around it, no outline or only a thin dark outline, flat colours with one shadow tone, no height and no cast shadow. It sits directly on the empty transparent background with nothing under it: no grass square, no soil disc. Subject: one tiny flat detail on white snow seen from above, each image a different one of these: a short trail of four footprints pressed into snow, pale blue #b4c8dc; a small flat sheet of clear blue ice crust #bcdcf0 with a white crack; three small grey pebbles #8a909a peeking out of snow; a little tuft of frozen pale straw grass #c8b88a; a few tiny pale blue ice crystals #a8d8f0 lying flat; a small patch of bare dark frozen earth #6a6058. Low and flat, about half of the image wide. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, ground plate, grass square, soil disc, tile, badge, character, creature, building, tall plant, tree, boulder, rock pile, tall rock, snowman, gem, coin, skull, bone."
+    },
+    "at": "2026-12-01T23:49:39.355Z",
+    "candidates": [
+      {
+        "file": "bits-a-0.png",
+        "sha256": "5663355ad6394ab048c0d54cbd33c1f28cfdd81aa1822009ffb30d0471add011",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "bits-a-1.png",
+        "sha256": "9ae20f95f9a819cd08eaffd7a11350d1608fbc6505a1708c870875f195f6c6fa",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "bits-a-2.png",
+        "sha256": "b7433a5851596f43707672e36a613040bdd91b6c672e5c3998fe8b7fcf0017b5",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "bits-a-3.png",
+        "sha256": "d4ac86f7effc5030e5553ff2bc321eec25b49b74cce1dbfe56f170725150b843",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "bits-a-4.png",
+        "sha256": "81ff4fc3cbe893c641b7d5cef08b7cefcc051f9b76342678c4d2da361c804c21",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "bits-a-5.png",
+        "sha256": "f1e1eba55b8899ced761a40322e2e7e87ea7ecd9a23e04e71d05193073138ff3",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "bits-a-6.png",
+        "sha256": "e74152bd4f5dff117433c6d244d72149c0d90b49adcbeddd1c33a9f45091bd53",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "bits-a-7.png",
+        "sha256": "8f92689e6e09b66658e73d1ce2025766a934c4c641e1a8bab5f7e778b04ea02c",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "bits-a-8.png",
+        "sha256": "205327c81384b8f16aedacbfdd2a195c0d6b0c58b4c36489c8d586f0fd832d26",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "bits-a-9.png",
+        "sha256": "b84c9774cfe956f45b8405fde72149ee0419d147d39c9b9cc1965eac8e8a5226",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "bits-a-10.png",
+        "sha256": "ebb585890cd0b18c73e4e5f96bc07792a25563250a4baf9f138a1dbc8cf865bf",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "bits-a-11.png",
+        "sha256": "294cd77c37924f086371a0fc606b0103c13eef8b6816389b84eb4d0d719ddd71",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "bits-a-12.png",
+        "sha256": "1b384f2f1acd0bc0c2b026df1f95e972dba2844cd74bafdaa3c0526283cc2a9d",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "bits-a-13.png",
+        "sha256": "905ec71f66ab2b3c711b6126aa005118efd9bb947f7c646c434a8d746a31d504",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "bits-a-14.png",
+        "sha256": "93ebd03ce126f624a403d217fd5fafa82506ca86a0cece9ff057c86d4eace4ed",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "bits-a-15.png",
+        "sha256": "9a11ab994bafe5d434d3a381208116b5032a8e2c4698a897500f773ee7c84427",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "bits-a-16.png",
+        "sha256": "789e76ee241e8aca8c8dfad828ec80cf0563f4161d70f62d46939cf515508a71",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "bits-a-17.png",
+        "sha256": "5ef9352b79057868abc47c8f0c03dbf1cb4a2757aad5d0959a534e863310e02a",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "bits-a-18.png",
+        "sha256": "6799d86ba091c574923441ab4a2c7217ea3c49401153c17cc85704b3482b3d74",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "bits-a-19.png",
+        "sha256": "0c38a655f255f24d30fe17cfca46216e898b3d190b146682ba5b38bbf341656b",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "bits-a-20.png",
+        "sha256": "9ce52edfba2fbabde657049bcbc2143429a1f546e38e6ac9494cebbeec19f8a6",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "bits-a-21.png",
+        "sha256": "099eac75919eb6d80ec7a993fec9b3de7def33f1bb1d94079719b2189a06aeae",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "bits-a-22.png",
+        "sha256": "3c49e92fdcddecdb4df08c08979f42498dc2e46e4d19daef1c9a0145af725199",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "bits-a-23.png",
+        "sha256": "a893dafcbe93558e8f1bbf77f7dbcc540004be8e0fa47befbd8f428254ad737b",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "bits-a-24.png",
+        "sha256": "96d69e397b49581a01ff84f1f51befbf6f8e76ff4adfb2ccd89db6ba2e1c3d0c",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "bits-a-25.png",
+        "sha256": "6f0a7c8dd3f5d782c7cee02de9524a22979a47bc7e7f1c6dc862a0a3e2aa7892",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "bits-a-26.png",
+        "sha256": "2f64ba0486aec20db7008debe5bdfdae91c162a14b5185ee2ef3c9556d6a2eb2",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "bits-a-27.png",
+        "sha256": "ca1bf7b12fbb2e494275951694a53f6e447515d3dae8fd302852f0e46e910c50",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "bits-a-28.png",
+        "sha256": "3181099e18592acbd427fd4ca16afd8b28260ad9320a5f5ae5f8cd47974bba4a",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "bits-a-29.png",
+        "sha256": "69f80d6328e874f0a9b2ebbf58439485c71d37dc254e39733ac8b95140e96856",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "bits-a-30.png",
+        "sha256": "125c2b2b96fe56d81908cef93995b7916c32a426b9b827756726bf7abb569dad",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "bits-a-31.png",
+        "sha256": "ca11434d894c1e92b8b064a9cf515db1068e4929c40944838fe32f8d7c092eef",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "bits-a-32.png",
+        "sha256": "2a433303a5dd5435a97d706f4440e273d8dfad302a7c6e4ef5dfb45b5dc7f44c",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "bits-a-33.png",
+        "sha256": "4da465644cca7ff2fcd7832e53266b753a48cecf5545b00246b74c8764c37ee9",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "bits-a-34.png",
+        "sha256": "c58c8e331c91e128d70b7c022ffd963bc246854bd549fea1fb62fcd438ff6c1e",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "bits-a-35.png",
+        "sha256": "464bb49119b81e0dd83d9b6432876cb3791792f68099d989409b6c19d529863c",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "bits-a-36.png",
+        "sha256": "f3939ebc090381513c53f4511b76b68f9a8ede3fa1a6720a99a3ee00197afa76",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "bits-a-37.png",
+        "sha256": "46fd471914ae04640994c78742d60523989e60318a7922a749a2da6590be0e88",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "bits-a-38.png",
+        "sha256": "19b7c3e19257d32465015ce9a752c42079ae23e661ff3ce67de842fa02022e30",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "bits-a-39.png",
+        "sha256": "6fb9e2380356d100fe77aae7ff6819908aff83e9e26bc1ff41c4fd495bd8a2d9",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "bits-a-40.png",
+        "sha256": "f4a1eb1caffef98694fb0e8a0fa1f0cfa5a447b3df951ab37700d2f6788b0809",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "bits-a-41.png",
+        "sha256": "e9fc87dfe2dce62e0b3a34c2c51de82acf50175f956890947749b8583e252fe3",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "bits-a-42.png",
+        "sha256": "7661900e122a8972a7386f12f4453c34e4f57eaae09e6617e1d650596605af9b",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "bits-a-43.png",
+        "sha256": "9e8030c352dbf48f4d959fd6a40cbf2da92ab329f73d5bec8761e67c653d7d94",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "bits-a-44.png",
+        "sha256": "f216cbb4c6ca33bcd47eea392688fe8301dd1b5842f2bb4dd2cf4f19be92e221",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "bits-a-45.png",
+        "sha256": "e5b8a990623768a193b8fdfeab1a6a01fa607c307fa27ea0fdd4077bbe35e584",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "bits-a-46.png",
+        "sha256": "7d14e5bf0a3f1d95323edf3dcfc159bfcbd4c1a0774e1920e3c1f6524a7d0fa8",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "bits-a-47.png",
+        "sha256": "8acc62732bd8e8ba82f2837448e98eacb7ded558ef859c36512c4c44eab49db1",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "bits-a-48.png",
+        "sha256": "94add0e1eb7121660778c53df61d701afeeb710067963edea3d5c5e3488034af",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "bits-a-49.png",
+        "sha256": "91e4ccfdc4a660261e301cc6d916c5d78176e3a42ee6c1a2b18f0c5ebd074742",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "bits-a-50.png",
+        "sha256": "ac454904e1862e76a9805c6d1bb90e40b1336db5426685a2cd9365feac993a99",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "bits-a-51.png",
+        "sha256": "a0f1d60efdf0bd3a73593c2ed798b5f3e04684a079ccffcf236ca9165ef2555d",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "bits-a-52.png",
+        "sha256": "50faab515b97b357ac1cfe57600d94029e33cb8a0a4fb68d9cf71c2e0a60d650",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "bits-a-53.png",
+        "sha256": "61780f78c6ea1a3b0cd2e85034f083b90973dfff23f663760a0965f8ae9d839d",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "bits-a-54.png",
+        "sha256": "9af88d806f577aba03fc245eec0ce3b6711c13477da0c58b33abc0472cbe60c4",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "bits-a-55.png",
+        "sha256": "65b0b9b3af3427d1f14b1a3d900708e1afd78957ef8b54c1de414482515ba5a8",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "bits-a-56.png",
+        "sha256": "944eb62e17ee8051af5304ff6df8c175139420f35ac5566669480cbea8740b88",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "bits-a-57.png",
+        "sha256": "c22671bfd384433b609966b47c922d2440dacd85fbfdd5af3c5eef2bf2b71420",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "bits-a-58.png",
+        "sha256": "156614717eb305e6d084668b46231f502c82098df8507c6d02e80a8d127ede44",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "bits-a-59.png",
+        "sha256": "ddfa3ec17377aa49fa854ce3f80189a1239290f24d0fa88df846bf23d86680d5",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "bits-a-60.png",
+        "sha256": "0f987e4d04e73b0db8165e918c5c25079fc46a15ffa3d8c8e321e858bd573104",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "bits-a-61.png",
+        "sha256": "335922b83b857c379d094e29305f425e294ad5c160bf7cd825fca2fd6fa751c7",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "bits-a-62.png",
+        "sha256": "984cde7acae2e869bee1448fe3d02e1bf2e742b13810b6d0d9ffb3665b27c8f9",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "bits-a-63.png",
+        "sha256": "60fff06f6fe4d3b9c7278d5f5c8a71eef0228094a36cb002fd5825d1dbc6b197",
+        "width": 32,
+        "height": 32
+      }
+    ]
+  },
+  "peaks-c": {
+    "id": "peaks-c",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-768cf2d1-3c86-406b-967c-4275272ad89a",
+    "submittedAt": "2026-12-01T23:49:26.630Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-battle-backdrop.txt",
+          "text": "Class: one piece of far horizon scenery for the backdrop of a strategy game's battlefield, seen from far away at eye level: a long low range whose foot is a straight flat line along the bottom edge of the image and whose top is an uneven skyline, everything above it empty transparent background. Chunky flat colours with one shadow tone, soft calm far shapes, a thin dark outline only along the outer skyline, paler and less saturated than anything standing on the battlefield, like distant scenery in the afternoon sun."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: far away white alpine mountains on the horizon: a low range of sharp snowy peaks, white snow #eef4fa with pale blue #a8bcd4 shadows on their right faces and a little grey rock #8a95a6 on the ridges, the tallest peak near the left end, the foot of the range a straight line along the whole bottom edge of the image."
+        }
+      ],
+      "image_size": {
+        "width": 512,
+        "height": 80
+      },
+      "no_background": true,
+      "seed": 227405,
+      "outline": "selective outline",
+      "detail": "low detail",
+      "view": "side",
+      "description": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one piece of far horizon scenery for the backdrop of a strategy game's battlefield, seen from far away at eye level: a long low range whose foot is a straight flat line along the bottom edge of the image and whose top is an uneven skyline, everything above it empty transparent background. Chunky flat colours with one shadow tone, soft calm far shapes, a thin dark outline only along the outer skyline, paler and less saturated than anything standing on the battlefield, like distant scenery in the afternoon sun. Subject: far away white alpine mountains on the horizon: a low range of sharp snowy peaks, white snow #eef4fa with pale blue #a8bcd4 shadows on their right faces and a little grey rock #8a95a6 on the ridges, the tallest peak near the left end, the foot of the range a straight line along the whole bottom edge of the image. Must not include: castle, town, house, building, road, path, people, character, creature, animal, flag, text, letters, frame, border, sky, cloud, sun, ground plate, floating island, cliff underside, person, face, platform, platformer level, soil layer, dirt strip, earth cross-section, sunset, moon, smoke, cabin."
+    },
+    "at": "2026-12-01T23:49:26.632Z",
+    "candidates": [
+      {
+        "file": "peaks-c-0.png",
+        "sha256": "24623b2863b9826be38ad58e4068261d74f9490b321cd63cf11ffdabaddf8830",
+        "width": 512,
+        "height": 80
+      }
+    ]
+  },
+  "ponds-a": {
+    "id": "ponds-a",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "9be94603-fec4-4b4a-a41d-84ae3ae7f1e8",
+    "submittedAt": "2026-12-01T23:49:39.721Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-battle-decal.txt",
+          "text": "Class: one tiny flat detail lying on the ground of a strategy game's battlefield, seen from high above, so small and low that a soldier walks over it: calm, slightly less saturated than the ground around it, no outline or only a thin dark outline, flat colours with one shadow tone, no height and no cast shadow. It sits directly on the empty transparent background with nothing under it: no grass square, no soil disc."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: one flat irregular patch on a snowfield seen from straight above, each image a different one of these: a small frozen pond, a sheet of smooth pale blue ice #a8d0e8 with a few white cracks and a snowy rim; a patch of trampled grey-blue snow #c4d0dc with many footprints; a patch of bare frozen brown earth #7a6e62 showing through thin snow. Soft ragged edges with small lobes and bites, no height. It fills about four fifths of the image."
+        }
+      ],
+      "image_size": {
+        "width": 80,
+        "height": 48
+      },
+      "no_background": true,
+      "seed": 227602,
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one tiny flat detail lying on the ground of a strategy game's battlefield, seen from high above, so small and low that a soldier walks over it: calm, slightly less saturated than the ground around it, no outline or only a thin dark outline, flat colours with one shadow tone, no height and no cast shadow. It sits directly on the empty transparent background with nothing under it: no grass square, no soil disc. Subject: one flat irregular patch on a snowfield seen from straight above, each image a different one of these: a small frozen pond, a sheet of smooth pale blue ice #a8d0e8 with a few white cracks and a snowy rim; a patch of trampled grey-blue snow #c4d0dc with many footprints; a patch of bare frozen brown earth #7a6e62 showing through thin snow. Soft ragged edges with small lobes and bites, no height. It fills about four fifths of the image. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, ground plate, grass square, soil disc, tile, badge, character, creature, building, tall plant, tree, hole, pit, open water, waves, road, rock, grass blades, outline, fish."
+    },
+    "at": "2026-12-01T23:50:48.924Z",
+    "candidates": [
+      {
+        "file": "ponds-a-0.png",
+        "sha256": "e9e222dc10a1d4a5eef74544d2257eaa48e005fe9e45af7921ff01c45f1d51b9",
+        "width": 80,
+        "height": 48
+      },
+      {
+        "file": "ponds-a-1.png",
+        "sha256": "7610793a5c9856ef2c58a96b6609bd311a372680f9e686aeab81a33c0c2a7fe7",
+        "width": 80,
+        "height": 48
+      },
+      {
+        "file": "ponds-a-2.png",
+        "sha256": "2f14b73cd08ad591ba67f3c1258ab3c8f39a3e60820e95d63fe3eaed92c70e9b",
+        "width": 80,
+        "height": 48
+      },
+      {
+        "file": "ponds-a-3.png",
+        "sha256": "8929d6afee12f28ac043297ec3a5898ee786b478da94c962b3afbc992859cbb5",
+        "width": 80,
+        "height": 48
+      },
+      {
+        "file": "ponds-a-4.png",
+        "sha256": "bbe0c82bdc2d8295786d9adc16dca18c4c478e3892a7777adedf4fa6e49fccbc",
+        "width": 80,
+        "height": 48
+      },
+      {
+        "file": "ponds-a-5.png",
+        "sha256": "9625264b375022ddbf904a2f59c46f9620a7dec2e2ee71033d15e0f201dad649",
+        "width": 80,
+        "height": 48
+      },
+      {
+        "file": "ponds-a-6.png",
+        "sha256": "db51e969a371bd7c937f321464e2990c4d570fd6f4baba1b86cf620c3ba2c76d",
+        "width": 80,
+        "height": 48
+      },
+      {
+        "file": "ponds-a-7.png",
+        "sha256": "9f1bbad31599820d227282eed4af3c66167f197c1a638ea7a566803dd0d11350",
+        "width": 80,
+        "height": 48
+      },
+      {
+        "file": "ponds-a-8.png",
+        "sha256": "7fbeace22db338e457ca095b6489236cdcb97e1074b7550713779395a9a6f9d1",
+        "width": 80,
+        "height": 48
+      },
+      {
+        "file": "ponds-a-9.png",
+        "sha256": "9c6d946086903d3d3dbafbd723d67e8df153686d27108e22f62fd1b691bde84d",
+        "width": 80,
+        "height": 48
+      },
+      {
+        "file": "ponds-a-10.png",
+        "sha256": "6836fbe621ec2a214ab2f9c87a7317d84a095897de980148911057eaf23064b1",
+        "width": 80,
+        "height": 48
+      },
+      {
+        "file": "ponds-a-11.png",
+        "sha256": "83e9959903cffb1fbbea863008abd092e9af7a14e659686bb08d2c1b1bb7c7c3",
+        "width": 80,
+        "height": 48
+      },
+      {
+        "file": "ponds-a-12.png",
+        "sha256": "9da8fdd0cb814792c9a1656fd5ba9f4eb383c8bb8ff352585df445ef0f345c6b",
+        "width": 80,
+        "height": 48
+      },
+      {
+        "file": "ponds-a-13.png",
+        "sha256": "2656770f3c1170b37d27c24f24f805f3b96ca80fb7dfa3eae7df03f7c80a66c5",
+        "width": 80,
+        "height": 48
+      },
+      {
+        "file": "ponds-a-14.png",
+        "sha256": "2d34c72ab2aa07e09e12253206e1f3114c59764cc9f9802936610c993d9c0a26",
+        "width": 80,
+        "height": 48
+      },
+      {
+        "file": "ponds-a-15.png",
+        "sha256": "23dbbab988518a63617661b3cb7059c39a350873a57fdc6b6bc7a2a2e51158a5",
+        "width": 80,
+        "height": 48
+      }
+    ]
+  },
+  "peaks-d": {
+    "id": "peaks-d",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-22dc9d76-f5c0-468e-befe-056da6d57b62",
+    "submittedAt": "2026-12-01T23:49:48.919Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-battle-backdrop.txt",
+          "text": "Class: one piece of far horizon scenery for the backdrop of a strategy game's battlefield, seen from far away at eye level: a long low range whose foot is a straight flat line along the bottom edge of the image and whose top is an uneven skyline, everything above it empty transparent background. Chunky flat colours with one shadow tone, soft calm far shapes, a thin dark outline only along the outer skyline, paler and less saturated than anything standing on the battlefield, like distant scenery in the afternoon sun."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: far away white alpine mountains on the horizon: two broad snowy peaks #eef4fa with pale blue #a8bcd4 shadows on their right faces and grey rock #8a95a6 on their ridges, the bigger one near the right end, lower snowy shoulders between them, the foot of the range a straight line along the whole bottom edge of the image."
+        }
+      ],
+      "image_size": {
+        "width": 512,
+        "height": 80
+      },
+      "no_background": true,
+      "seed": 227406,
+      "outline": "selective outline",
+      "detail": "low detail",
+      "view": "side",
+      "description": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one piece of far horizon scenery for the backdrop of a strategy game's battlefield, seen from far away at eye level: a long low range whose foot is a straight flat line along the bottom edge of the image and whose top is an uneven skyline, everything above it empty transparent background. Chunky flat colours with one shadow tone, soft calm far shapes, a thin dark outline only along the outer skyline, paler and less saturated than anything standing on the battlefield, like distant scenery in the afternoon sun. Subject: far away white alpine mountains on the horizon: two broad snowy peaks #eef4fa with pale blue #a8bcd4 shadows on their right faces and grey rock #8a95a6 on their ridges, the bigger one near the right end, lower snowy shoulders between them, the foot of the range a straight line along the whole bottom edge of the image. Must not include: castle, town, house, building, road, path, people, character, creature, animal, flag, text, letters, frame, border, sky, cloud, sun, ground plate, floating island, cliff underside, person, face, platform, platformer level, soil layer, dirt strip, earth cross-section, sunset, moon, smoke, cabin."
+    },
+    "at": "2026-12-01T23:49:48.920Z",
+    "candidates": [
+      {
+        "file": "peaks-d-0.png",
+        "sha256": "33e9e5e98c081b28e46a97a0a66ea80866c1a5aeb2a140dea06b6aef47ae48be",
+        "width": 512,
+        "height": 80
+      }
+    ]
+  },
+  "hills-c": {
+    "id": "hills-c",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-126e1c74-63de-424f-bbb7-9a2d916d0610",
+    "submittedAt": "2026-12-01T23:50:13.414Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-battle-backdrop.txt",
+          "text": "Class: one piece of far horizon scenery for the backdrop of a strategy game's battlefield, seen from far away at eye level: a long low range whose foot is a straight flat line along the bottom edge of the image and whose top is an uneven skyline, everything above it empty transparent background. Chunky flat colours with one shadow tone, soft calm far shapes, a thin dark outline only along the outer skyline, paler and less saturated than anything standing on the battlefield, like distant scenery in the afternoon sun."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: far away snowy hills on the horizon: low soft rolling hills covered in white snow #eef4fa with pale blue #b4c8dc shadows on their right slopes, small groves of dark green fir trees #3a5a50 dusted with snow on the slopes, the foot a straight line along the whole bottom edge of the image."
+        }
+      ],
+      "image_size": {
+        "width": 512,
+        "height": 80
+      },
+      "no_background": true,
+      "seed": 227407,
+      "outline": "selective outline",
+      "detail": "low detail",
+      "view": "side",
+      "description": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one piece of far horizon scenery for the backdrop of a strategy game's battlefield, seen from far away at eye level: a long low range whose foot is a straight flat line along the bottom edge of the image and whose top is an uneven skyline, everything above it empty transparent background. Chunky flat colours with one shadow tone, soft calm far shapes, a thin dark outline only along the outer skyline, paler and less saturated than anything standing on the battlefield, like distant scenery in the afternoon sun. Subject: far away snowy hills on the horizon: low soft rolling hills covered in white snow #eef4fa with pale blue #b4c8dc shadows on their right slopes, small groves of dark green fir trees #3a5a50 dusted with snow on the slopes, the foot a straight line along the whole bottom edge of the image. Must not include: castle, town, house, building, road, path, people, character, creature, animal, flag, text, letters, frame, border, sky, cloud, sun, ground plate, floating island, cliff underside, person, face, platform, platformer level, soil layer, dirt strip, earth cross-section, sunset, moon, smoke, cabin."
+    },
+    "at": "2026-12-01T23:50:13.415Z",
+    "candidates": [
+      {
+        "file": "hills-c-0.png",
+        "sha256": "e2d982dd5120ed2b4e2931a98775c360eb0ed20d48385ec2b24d70b83b04e151",
+        "width": 512,
+        "height": 80
+      }
+    ]
+  },
+  "hills-d": {
+    "id": "hills-d",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-fb92cae1-0f6b-49ad-99dd-446eb7661aea",
+    "submittedAt": "2026-12-01T23:50:34.077Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-battle-backdrop.txt",
+          "text": "Class: one piece of far horizon scenery for the backdrop of a strategy game's battlefield, seen from far away at eye level: a long low range whose foot is a straight flat line along the bottom edge of the image and whose top is an uneven skyline, everything above it empty transparent background. Chunky flat colours with one shadow tone, soft calm far shapes, a thin dark outline only along the outer skyline, paler and less saturated than anything standing on the battlefield, like distant scenery in the afternoon sun."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: far away snowy hills on the horizon: one bigger rounded snowy hill #eef4fa with pale blue #b4c8dc shadows near the right end, lower snowy rises running away to the left, a few small dark fir trees #3a5a50 with white snow on their branches along the skyline, the foot a straight line along the whole bottom edge of the image."
+        }
+      ],
+      "image_size": {
+        "width": 512,
+        "height": 80
+      },
+      "no_background": true,
+      "seed": 227408,
+      "outline": "selective outline",
+      "detail": "low detail",
+      "view": "side",
+      "description": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one piece of far horizon scenery for the backdrop of a strategy game's battlefield, seen from far away at eye level: a long low range whose foot is a straight flat line along the bottom edge of the image and whose top is an uneven skyline, everything above it empty transparent background. Chunky flat colours with one shadow tone, soft calm far shapes, a thin dark outline only along the outer skyline, paler and less saturated than anything standing on the battlefield, like distant scenery in the afternoon sun. Subject: far away snowy hills on the horizon: one bigger rounded snowy hill #eef4fa with pale blue #b4c8dc shadows near the right end, lower snowy rises running away to the left, a few small dark fir trees #3a5a50 with white snow on their branches along the skyline, the foot a straight line along the whole bottom edge of the image. Must not include: castle, town, house, building, road, path, people, character, creature, animal, flag, text, letters, frame, border, sky, cloud, sun, ground plate, floating island, cliff underside, person, face, platform, platformer level, soil layer, dirt strip, earth cross-section, sunset, moon, smoke, cabin."
+    },
+    "at": "2026-12-01T23:50:34.078Z",
+    "candidates": [
+      {
+        "file": "hills-d-0.png",
+        "sha256": "589f023a6e4d70770dfb00237f5b6205504607619e58a788dd92a856824a1096",
+        "width": 512,
+        "height": 80
+      }
+    ]
+  },
+  "peaks-e": {
+    "id": "peaks-e",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-2b1d9808-f8de-4afc-a930-9d2c46e3dab6",
+    "submittedAt": "2026-12-01T23:51:41.272Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-battle-backdrop.txt",
+          "text": "Class: one piece of far horizon scenery for the backdrop of a strategy game's battlefield, seen from far away at eye level: a long low range whose foot is a straight flat line along the bottom edge of the image and whose top is an uneven skyline, everything above it empty transparent background. Chunky flat colours with one shadow tone, soft calm far shapes, a thin dark outline only along the outer skyline, paler and less saturated than anything standing on the battlefield, like distant scenery in the afternoon sun."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: far away white alpine mountains on the horizon: a low range of sharp snowy peaks, white snow #eef4fa with pale blue #a8bcd4 shadows on their right faces and a little grey rock #8a95a6 on the steep ridges, all peaks about the same low height, snowy foothills along the foot, the foot of the range a straight line along the whole bottom edge of the image."
+        }
+      ],
+      "image_size": {
+        "width": 512,
+        "height": 96
+      },
+      "no_background": true,
+      "seed": 227409,
+      "outline": "selective outline",
+      "detail": "low detail",
+      "view": "side",
+      "description": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one piece of far horizon scenery for the backdrop of a strategy game's battlefield, seen from far away at eye level: a long low range whose foot is a straight flat line along the bottom edge of the image and whose top is an uneven skyline, everything above it empty transparent background. Chunky flat colours with one shadow tone, soft calm far shapes, a thin dark outline only along the outer skyline, paler and less saturated than anything standing on the battlefield, like distant scenery in the afternoon sun. Subject: far away white alpine mountains on the horizon: a low range of sharp snowy peaks, white snow #eef4fa with pale blue #a8bcd4 shadows on their right faces and a little grey rock #8a95a6 on the steep ridges, all peaks about the same low height, snowy foothills along the foot, the foot of the range a straight line along the whole bottom edge of the image. Must not include: castle, town, house, building, road, path, people, character, creature, animal, flag, text, letters, frame, border, sky, cloud, sun, ground plate, floating island, cliff underside, person, face, platform, platformer level, soil layer, dirt strip, earth cross-section, sunset, moon, smoke, cabin."
+    },
+    "at": "2026-12-01T23:51:41.274Z",
+    "candidates": [
+      {
+        "file": "peaks-e-0.png",
+        "sha256": "0394600baa6525af2c2d1730a49b392d51b613f2f0c8da36760fd9750136e4a0",
+        "width": 512,
+        "height": 96
+      }
+    ]
+  },
+  "peaks-f": {
+    "id": "peaks-f",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-65d69be4-8c26-47e5-b768-b535fcd0447c",
+    "submittedAt": "2026-12-01T23:52:23.121Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-battle-backdrop.txt",
+          "text": "Class: one piece of far horizon scenery for the backdrop of a strategy game's battlefield, seen from far away at eye level: a long low range whose foot is a straight flat line along the bottom edge of the image and whose top is an uneven skyline, everything above it empty transparent background. Chunky flat colours with one shadow tone, soft calm far shapes, a thin dark outline only along the outer skyline, paler and less saturated than anything standing on the battlefield, like distant scenery in the afternoon sun."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: far away white alpine mountains on the horizon: a low broad snowy massif #eef4fa with pale blue #a8bcd4 shadows on the right faces, three sharp summits close together in the middle and lower snowy shoulders running out to both ends, grey rock #8a95a6 on the ridges, the foot of the range a straight line along the whole bottom edge of the image."
+        }
+      ],
+      "image_size": {
+        "width": 512,
+        "height": 96
+      },
+      "no_background": true,
+      "seed": 227410,
+      "outline": "selective outline",
+      "detail": "low detail",
+      "view": "side",
+      "description": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one piece of far horizon scenery for the backdrop of a strategy game's battlefield, seen from far away at eye level: a long low range whose foot is a straight flat line along the bottom edge of the image and whose top is an uneven skyline, everything above it empty transparent background. Chunky flat colours with one shadow tone, soft calm far shapes, a thin dark outline only along the outer skyline, paler and less saturated than anything standing on the battlefield, like distant scenery in the afternoon sun. Subject: far away white alpine mountains on the horizon: a low broad snowy massif #eef4fa with pale blue #a8bcd4 shadows on the right faces, three sharp summits close together in the middle and lower snowy shoulders running out to both ends, grey rock #8a95a6 on the ridges, the foot of the range a straight line along the whole bottom edge of the image. Must not include: castle, town, house, building, road, path, people, character, creature, animal, flag, text, letters, frame, border, sky, cloud, sun, ground plate, floating island, cliff underside, person, face, platform, platformer level, soil layer, dirt strip, earth cross-section, sunset, moon, smoke, cabin."
+    },
+    "at": "2026-12-01T23:52:23.122Z",
+    "candidates": [
+      {
+        "file": "peaks-f-0.png",
+        "sha256": "35c4718e8661af5b07df7a571a6c8c3601fff456332a2f636758bbef2a61e7fa",
+        "width": 512,
+        "height": 96
+      }
+    ]
+  },
+  "cloud-b": {
+    "id": "cloud-b",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-c3dde18d-f8a8-4704-92bc-72a025d2cdaf",
+    "submittedAt": "2026-12-01T23:52:43.667Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-battle-sky.txt",
+          "text": "Class: one chunky cloud for the sky of a strategy game's battlefield backdrop, floating alone on the empty transparent background: big simple rounded puffs, flat colours with one shadow tone along its lower side, a thin outline a little darker than its shadow, calm and simple."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: one long flat chunky winter cloud, pale grey-white #e8eef4 puffs with blue-grey #b0c0d0 shadows along its flat bottom, about four fifths of the image wide."
+        }
+      ],
+      "image_size": {
+        "width": 160,
+        "height": 64
+      },
+      "no_background": true,
+      "seed": 227412,
+      "outline": "selective outline",
+      "detail": "low detail",
+      "view": "side",
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one chunky cloud for the sky of a strategy game's battlefield backdrop, floating alone on the empty transparent background: big simple rounded puffs, flat colours with one shadow tone along its lower side, a thin outline a little darker than its shadow, calm and simple. Subject: one long flat chunky winter cloud, pale grey-white #e8eef4 puffs with blue-grey #b0c0d0 shadows along its flat bottom, about four fifths of the image wide. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, sky background, sun, moon, rain, lightning, face, border, ground, eyes, mouth, character, snowflakes."
+    },
+    "at": "2026-12-01T23:52:43.668Z",
+    "candidates": [
+      {
+        "file": "cloud-b-0.png",
+        "sha256": "9b550dfa368ce56c8729929842d0ffca7ea3642bf07f3821de0830dc228bc6b6",
+        "width": 160,
+        "height": 64
+      }
+    ]
+  }
+}

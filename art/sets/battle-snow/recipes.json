@@ -1,0 +1,1496 @@
+{
+  "set": "battle-snow",
+  "bead": "border_marches-bzc.227",
+  "class": "battle-scenes",
+  "exploration": false,
+  "_doc": "The snowfields battle scene (bead bzc.227, docs/design/BATTLE_SCENE.md section 6 (a), class contract docs/art/classes/battle-scenes.md), modelled on set battle-grass: far horizon pieces and a snow cloud (create-image-pixen, transparent, no style layer for the horizon), the blocking obstacles of one hex (generate-image-v2 with the accepted map ice boulder as style image) and the flat ground decals and patches (generate-image-v2). Recipes are never edited after generation: add a new id (new seed) instead. '@name' values come from shared.",
+  "shared": {
+    "pano": {
+      "outline": "selective outline",
+      "detail": "low detail",
+      "view": "side"
+    },
+    "prop": {
+      "file": "art/masters/winter-decorations/props-1x1-a-3.png",
+      "usage": "copy only the thick dark outline, the pixel size, the chunky rounded shapes, the calm flat colours with one shadow tone and the slightly-from-above viewing angle; not the subject"
+    },
+    "styleOpts": {
+      "color_palette": false,
+      "outline": true,
+      "detail": true,
+      "shading": true
+    },
+    "panoNeg": "person, people, character, face, platform, platformer level, soil layer, dirt strip, earth cross-section, sun, sunset, moon, cloud, smoke, sky, house, castle, cabin"
+  },
+  "defaults": {
+    "endpoint": "generate-image-v2",
+    "fragments": [
+      "style",
+      "light-south-west",
+      "class-battle-obstacle"
+    ],
+    "noBackground": true
+  },
+  "recipes": [
+    {
+      "id": "peaks-a",
+      "concept": "SNOW HORIZON PIECE (far alpine peaks, transparent)",
+      "endpoint": "create-image-pixen",
+      "fragments": [
+        "light-south-west",
+        "class-battle-backdrop"
+      ],
+      "noBackground": true,
+      "options": "@pano",
+      "width": 512,
+      "height": 128,
+      "seed": 227401,
+      "subject": "Subject: far away white alpine mountains on the horizon: a range of sharp snowy peaks, white snow #eef4fa with pale blue #a8bcd4 shadows on their right faces and a little grey rock #7a8596 showing on the steep ridges, the tallest peak near the left end, lower snowy shoulders between them, the foot of the range a straight line along the whole bottom edge of the image.",
+      "negative": "@panoNeg"
+    },
+    {
+      "id": "peaks-b",
+      "concept": "SNOW HORIZON PIECE (far alpine peaks, transparent)",
+      "endpoint": "create-image-pixen",
+      "fragments": [
+        "light-south-west",
+        "class-battle-backdrop"
+      ],
+      "noBackground": true,
+      "options": "@pano",
+      "width": 512,
+      "height": 128,
+      "seed": 227402,
+      "subject": "Subject: far away white alpine mountains on the horizon: two big snowy peaks #eef4fa with pale blue #a8bcd4 shadows on their right faces and grey rock #7a8596 on their ridges, the bigger one near the right end, a line of small dark snow-dusted fir trees #3a5a50 along the foot, the foot of the range a straight line along the whole bottom edge of the image.",
+      "negative": "@panoNeg"
+    },
+    {
+      "id": "hills-a",
+      "concept": "SNOW HORIZON PIECE (far snowy hills and firs, transparent)",
+      "endpoint": "create-image-pixen",
+      "fragments": [
+        "light-south-west",
+        "class-battle-backdrop"
+      ],
+      "noBackground": true,
+      "options": "@pano",
+      "width": 512,
+      "height": 96,
+      "seed": 227403,
+      "subject": "Subject: far away snowy hills on the horizon: low soft rolling hills covered in white snow #eef4fa with pale blue #b4c8dc shadows on their right slopes, groves of small dark green fir trees #3a5a50 dusted with snow on the slopes and along the skyline, the foot a straight line along the whole bottom edge of the image.",
+      "negative": "@panoNeg"
+    },
+    {
+      "id": "hills-b",
+      "concept": "SNOW HORIZON PIECE (far fir woods, transparent)",
+      "endpoint": "create-image-pixen",
+      "fragments": [
+        "light-south-west",
+        "class-battle-backdrop"
+      ],
+      "noBackground": true,
+      "options": "@pano",
+      "width": 512,
+      "height": 96,
+      "seed": 227404,
+      "subject": "Subject: a far away line of snowy fir woods on the horizon: a long low belt of pointed dark green fir trees #3a5a50 heavy with white snow #eef4fa, standing on gentle snowy rises with pale blue #b4c8dc shadows, the treetops making an uneven spiky skyline, the foot a straight line along the whole bottom edge of the image.",
+      "negative": "@panoNeg"
+    },
+    {
+      "id": "cloud-a",
+      "concept": "SNOW SKY: snow cloud (transparent)",
+      "endpoint": "create-image-pixen",
+      "fragments": [
+        "style",
+        "light-south-west",
+        "class-battle-sky"
+      ],
+      "noBackground": true,
+      "options": "@pano",
+      "width": 160,
+      "height": 64,
+      "seed": 227411,
+      "subject": "Subject: one long flat chunky winter cloud, pale grey-white #e8eef4 puffs with blue-grey #b0c0d0 shadows along its flat bottom, about four fifths of the image wide."
+    },
+    {
+      "id": "trees-a",
+      "concept": "SNOW OBSTACLE TREES (one hex, blocking)",
+      "width": 64,
+      "height": 80,
+      "seed": 227501,
+      "styleImage": "@prop",
+      "styleOptions": "@styleOpts",
+      "subject": "Subject: one single snowy tree, each image a different one of these: a fat dark green spruce #2f5a4a like a chunky cone, its branches laden with white snow #f2f6fa; a round snowy fir with snow on every tier; a bare frosty birch, white trunk, thin bare branches tipped with snow; a golden larch #c89a4a dusted with snow. About four fifths of the image wide, filling it from top to bottom, the trunk foot at the bottom centre.",
+      "negative": "forest, several trees, ground, snow mound under it, fence, house, green grass, autumn leaves, lights, ornaments"
+    },
+    {
+      "id": "props-a",
+      "concept": "SNOW OBSTACLE PROPS (one hex, blocking)",
+      "width": 64,
+      "height": 64,
+      "seed": 227502,
+      "styleImage": "@prop",
+      "styleOptions": "@styleOpts",
+      "subject": "Subject: one blocking thing on a snowfield, each image a different one of these: a big rounded pale blue ice boulder #a8d4ec with a white snow cap; a tall heap of drifted snow #eef4fa with blue #b4c8dc shadows; a grey granite rock #8a909a with snow on top; a cluster of jagged pale blue ice crystals #8ac8ec; a snow-covered tree stump with a frozen brown #6a5240 side. About four fifths of the image wide and three quarters tall.",
+      "negative": "tree, flowers, grass, house, igloo, snowman, sled, ruin, runes, person"
+    },
+    {
+      "id": "bits-a",
+      "concept": "SNOW DECALS: footprints, ice and pebbles (flat, passable)",
+      "fragments": [
+        "style",
+        "light-south-west",
+        "class-battle-decal"
+      ],
+      "width": 32,
+      "height": 32,
+      "seed": 227601,
+      "subject": "Subject: one tiny flat detail on white snow seen from above, each image a different one of these: a short trail of four footprints pressed into snow, pale blue #b4c8dc; a small flat sheet of clear blue ice crust #bcdcf0 with a white crack; three small grey pebbles #8a909a peeking out of snow; a little tuft of frozen pale straw grass #c8b88a; a few tiny pale blue ice crystals #a8d8f0 lying flat; a small patch of bare dark frozen earth #6a6058. Low and flat, about half of the image wide.",
+      "negative": "boulder, rock pile, tall rock, snowman, tree, gem, coin, skull, bone"
+    },
+    {
+      "id": "ponds-a",
+      "concept": "SNOW DECALS: frozen pond and trampled snow patch (flat, passable, about one to two hexes)",
+      "fragments": [
+        "style",
+        "light-south-west",
+        "class-battle-decal"
+      ],
+      "width": 80,
+      "height": 48,
+      "seed": 227602,
+      "subject": "Subject: one flat irregular patch on a snowfield seen from straight above, each image a different one of these: a small frozen pond, a sheet of smooth pale blue ice #a8d0e8 with a few white cracks and a snowy rim; a patch of trampled grey-blue snow #c4d0dc with many footprints; a patch of bare frozen brown earth #7a6e62 showing through thin snow. Soft ragged edges with small lobes and bites, no height. It fills about four fifths of the image.",
+      "negative": "hole, pit, open water, waves, road, rock, grass blades, outline, fish"
+    },
+    {
+      "id": "peaks-c",
+      "concept": "SNOW HORIZON PIECE (512 x 80: the 96-128 px takes drew ranges as tall as the image, too tall for the band)",
+      "endpoint": "create-image-pixen",
+      "fragments": [
+        "light-south-west",
+        "class-battle-backdrop"
+      ],
+      "noBackground": true,
+      "options": "@pano",
+      "width": 512,
+      "height": 80,
+      "seed": 227405,
+      "subject": "Subject: far away white alpine mountains on the horizon: a low range of sharp snowy peaks, white snow #eef4fa with pale blue #a8bcd4 shadows on their right faces and a little grey rock #8a95a6 on the ridges, the tallest peak near the left end, the foot of the range a straight line along the whole bottom edge of the image.",
+      "negative": "@panoNeg"
+    },
+    {
+      "id": "peaks-d",
+      "concept": "SNOW HORIZON PIECE (512 x 80: the 96-128 px takes drew ranges as tall as the image, too tall for the band)",
+      "endpoint": "create-image-pixen",
+      "fragments": [
+        "light-south-west",
+        "class-battle-backdrop"
+      ],
+      "noBackground": true,
+      "options": "@pano",
+      "width": 512,
+      "height": 80,
+      "seed": 227406,
+      "subject": "Subject: far away white alpine mountains on the horizon: two broad snowy peaks #eef4fa with pale blue #a8bcd4 shadows on their right faces and grey rock #8a95a6 on their ridges, the bigger one near the right end, lower snowy shoulders between them, the foot of the range a straight line along the whole bottom edge of the image.",
+      "negative": "@panoNeg"
+    },
+    {
+      "id": "hills-c",
+      "concept": "SNOW HORIZON PIECE (512 x 80: the 96-128 px takes drew ranges as tall as the image, too tall for the band)",
+      "endpoint": "create-image-pixen",
+      "fragments": [
+        "light-south-west",
+        "class-battle-backdrop"
+      ],
+      "noBackground": true,
+      "options": "@pano",
+      "width": 512,
+      "height": 80,
+      "seed": 227407,
+      "subject": "Subject: far away snowy hills on the horizon: low soft rolling hills covered in white snow #eef4fa with pale blue #b4c8dc shadows on their right slopes, small groves of dark green fir trees #3a5a50 dusted with snow on the slopes, the foot a straight line along the whole bottom edge of the image.",
+      "negative": "@panoNeg"
+    },
+    {
+      "id": "hills-d",
+      "concept": "SNOW HORIZON PIECE (512 x 80: the 96-128 px takes drew ranges as tall as the image, too tall for the band)",
+      "endpoint": "create-image-pixen",
+      "fragments": [
+        "light-south-west",
+        "class-battle-backdrop"
+      ],
+      "noBackground": true,
+      "options": "@pano",
+      "width": 512,
+      "height": 80,
+      "seed": 227408,
+      "subject": "Subject: far away snowy hills on the horizon: one bigger rounded snowy hill #eef4fa with pale blue #b4c8dc shadows near the right end, lower snowy rises running away to the left, a few small dark fir trees #3a5a50 with white snow on their branches along the skyline, the foot a straight line along the whole bottom edge of the image.",
+      "negative": "@panoNeg"
+    },
+    {
+      "id": "cloud-b",
+      "concept": "SNOW SKY: snow cloud (transparent; cloud-a drew faces on the puffs)",
+      "endpoint": "create-image-pixen",
+      "fragments": [
+        "style",
+        "light-south-west",
+        "class-battle-sky"
+      ],
+      "noBackground": true,
+      "options": "@pano",
+      "width": 160,
+      "height": 64,
+      "seed": 227412,
+      "subject": "Subject: one long flat chunky winter cloud, pale grey-white #e8eef4 puffs with blue-grey #b0c0d0 shadows along its flat bottom, about four fifths of the image wide.",
+      "negative": "face, eyes, mouth, character, sun, moon, snowflakes, text, frame"
+    },
+    {
+      "id": "peaks-e",
+      "concept": "SNOW HORIZON PIECE (512 x 96, phrased like peaks-a, the cleanest peaks take, but a lower range: peaks-a filled 95 px)",
+      "endpoint": "create-image-pixen",
+      "fragments": [
+        "light-south-west",
+        "class-battle-backdrop"
+      ],
+      "noBackground": true,
+      "options": "@pano",
+      "width": 512,
+      "height": 96,
+      "seed": 227409,
+      "subject": "Subject: far away white alpine mountains on the horizon: a low range of sharp snowy peaks, white snow #eef4fa with pale blue #a8bcd4 shadows on their right faces and a little grey rock #8a95a6 on the steep ridges, all peaks about the same low height, snowy foothills along the foot, the foot of the range a straight line along the whole bottom edge of the image.",
+      "negative": "@panoNeg"
+    },
+    {
+      "id": "peaks-f",
+      "concept": "SNOW HORIZON PIECE (512 x 96, phrased like peaks-a, the cleanest peaks take, but a lower range: peaks-a filled 95 px)",
+      "endpoint": "create-image-pixen",
+      "fragments": [
+        "light-south-west",
+        "class-battle-backdrop"
+      ],
+      "noBackground": true,
+      "options": "@pano",
+      "width": 512,
+      "height": 96,
+      "seed": 227410,
+      "subject": "Subject: far away white alpine mountains on the horizon: a low broad snowy massif #eef4fa with pale blue #a8bcd4 shadows on the right faces, three sharp summits close together in the middle and lower snowy shoulders running out to both ends, grey rock #8a95a6 on the ridges, the foot of the range a straight line along the whole bottom edge of the image.",
+      "negative": "@panoNeg"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "public/assets/battle/snow/horizon-a.png",
+      "from": "peaks-e#0",
+      "width": 371,
+      "height": 76,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 141,
+          "y": 16,
+          "width": 371,
+          "height": 76
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/snow/horizon-b.png",
+      "from": "hills-c#0",
+      "width": 420,
+      "height": 41,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 92,
+          "y": 30,
+          "width": 420,
+          "height": 41
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/snow/horizon-c.png",
+      "from": "peaks-f#0",
+      "width": 362,
+      "height": 71,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 150,
+          "y": 20,
+          "width": 362,
+          "height": 71
+        },
+        {
+          "op": "edits",
+          "pixels": [
+            [
+              0,
+              14,
+              "transparent"
+            ],
+            [
+              0,
+              15,
+              "transparent"
+            ],
+            [
+              1,
+              15,
+              "transparent"
+            ],
+            [
+              2,
+              15,
+              "transparent"
+            ],
+            [
+              0,
+              16,
+              "transparent"
+            ],
+            [
+              1,
+              16,
+              "transparent"
+            ],
+            [
+              2,
+              16,
+              "transparent"
+            ],
+            [
+              3,
+              16,
+              "transparent"
+            ],
+            [
+              0,
+              17,
+              "transparent"
+            ],
+            [
+              1,
+              17,
+              "transparent"
+            ],
+            [
+              2,
+              17,
+              "transparent"
+            ],
+            [
+              3,
+              17,
+              "transparent"
+            ],
+            [
+              4,
+              17,
+              "transparent"
+            ],
+            [
+              0,
+              18,
+              "transparent"
+            ],
+            [
+              1,
+              18,
+              "transparent"
+            ],
+            [
+              2,
+              18,
+              "transparent"
+            ],
+            [
+              3,
+              18,
+              "transparent"
+            ],
+            [
+              4,
+              18,
+              "transparent"
+            ],
+            [
+              0,
+              19,
+              "transparent"
+            ],
+            [
+              1,
+              19,
+              "transparent"
+            ],
+            [
+              2,
+              19,
+              "transparent"
+            ],
+            [
+              3,
+              19,
+              "transparent"
+            ],
+            [
+              4,
+              19,
+              "transparent"
+            ],
+            [
+              5,
+              19,
+              "transparent"
+            ],
+            [
+              6,
+              19,
+              "transparent"
+            ],
+            [
+              7,
+              19,
+              "transparent"
+            ],
+            [
+              0,
+              20,
+              "transparent"
+            ],
+            [
+              1,
+              20,
+              "transparent"
+            ],
+            [
+              2,
+              20,
+              "transparent"
+            ],
+            [
+              3,
+              20,
+              "transparent"
+            ],
+            [
+              4,
+              20,
+              "transparent"
+            ],
+            [
+              5,
+              20,
+              "transparent"
+            ],
+            [
+              6,
+              20,
+              "transparent"
+            ],
+            [
+              7,
+              20,
+              "transparent"
+            ],
+            [
+              0,
+              21,
+              "transparent"
+            ],
+            [
+              1,
+              21,
+              "transparent"
+            ],
+            [
+              2,
+              21,
+              "transparent"
+            ],
+            [
+              3,
+              21,
+              "transparent"
+            ],
+            [
+              4,
+              21,
+              "transparent"
+            ],
+            [
+              5,
+              21,
+              "transparent"
+            ],
+            [
+              6,
+              21,
+              "transparent"
+            ],
+            [
+              7,
+              21,
+              "transparent"
+            ],
+            [
+              8,
+              21,
+              "transparent"
+            ],
+            [
+              9,
+              21,
+              "transparent"
+            ],
+            [
+              10,
+              21,
+              "transparent"
+            ],
+            [
+              0,
+              22,
+              "transparent"
+            ],
+            [
+              1,
+              22,
+              "transparent"
+            ],
+            [
+              2,
+              22,
+              "transparent"
+            ],
+            [
+              3,
+              22,
+              "transparent"
+            ],
+            [
+              4,
+              22,
+              "transparent"
+            ],
+            [
+              5,
+              22,
+              "transparent"
+            ],
+            [
+              6,
+              22,
+              "transparent"
+            ],
+            [
+              7,
+              22,
+              "transparent"
+            ],
+            [
+              8,
+              22,
+              "transparent"
+            ],
+            [
+              9,
+              22,
+              "transparent"
+            ],
+            [
+              10,
+              22,
+              "transparent"
+            ],
+            [
+              11,
+              22,
+              "transparent"
+            ],
+            [
+              12,
+              22,
+              "transparent"
+            ],
+            [
+              0,
+              23,
+              "transparent"
+            ],
+            [
+              1,
+              23,
+              "transparent"
+            ],
+            [
+              2,
+              23,
+              "transparent"
+            ],
+            [
+              3,
+              23,
+              "transparent"
+            ],
+            [
+              4,
+              23,
+              "transparent"
+            ],
+            [
+              5,
+              23,
+              "transparent"
+            ],
+            [
+              6,
+              23,
+              "transparent"
+            ],
+            [
+              7,
+              23,
+              "transparent"
+            ],
+            [
+              8,
+              23,
+              "transparent"
+            ],
+            [
+              9,
+              23,
+              "transparent"
+            ],
+            [
+              10,
+              23,
+              "transparent"
+            ],
+            [
+              11,
+              23,
+              "transparent"
+            ],
+            [
+              12,
+              23,
+              "transparent"
+            ],
+            [
+              13,
+              23,
+              "transparent"
+            ],
+            [
+              14,
+              23,
+              "transparent"
+            ],
+            [
+              0,
+              24,
+              "transparent"
+            ],
+            [
+              1,
+              24,
+              "transparent"
+            ],
+            [
+              2,
+              24,
+              "transparent"
+            ],
+            [
+              3,
+              24,
+              "transparent"
+            ],
+            [
+              4,
+              24,
+              "transparent"
+            ],
+            [
+              5,
+              24,
+              "transparent"
+            ],
+            [
+              6,
+              24,
+              "transparent"
+            ],
+            [
+              7,
+              24,
+              "transparent"
+            ],
+            [
+              8,
+              24,
+              "transparent"
+            ],
+            [
+              9,
+              24,
+              "transparent"
+            ],
+            [
+              10,
+              24,
+              "transparent"
+            ],
+            [
+              11,
+              24,
+              "transparent"
+            ],
+            [
+              12,
+              24,
+              "transparent"
+            ],
+            [
+              13,
+              24,
+              "transparent"
+            ],
+            [
+              14,
+              24,
+              "transparent"
+            ],
+            [
+              0,
+              25,
+              "transparent"
+            ],
+            [
+              1,
+              25,
+              "transparent"
+            ],
+            [
+              2,
+              25,
+              "transparent"
+            ],
+            [
+              3,
+              25,
+              "transparent"
+            ],
+            [
+              4,
+              25,
+              "transparent"
+            ],
+            [
+              5,
+              25,
+              "transparent"
+            ],
+            [
+              6,
+              25,
+              "transparent"
+            ],
+            [
+              7,
+              25,
+              "transparent"
+            ],
+            [
+              8,
+              25,
+              "transparent"
+            ],
+            [
+              9,
+              25,
+              "transparent"
+            ],
+            [
+              10,
+              25,
+              "transparent"
+            ],
+            [
+              11,
+              25,
+              "transparent"
+            ],
+            [
+              12,
+              25,
+              "transparent"
+            ],
+            [
+              13,
+              25,
+              "transparent"
+            ],
+            [
+              14,
+              25,
+              "transparent"
+            ],
+            [
+              15,
+              25,
+              "transparent"
+            ],
+            [
+              16,
+              25,
+              "transparent"
+            ],
+            [
+              0,
+              26,
+              "transparent"
+            ],
+            [
+              1,
+              26,
+              "transparent"
+            ],
+            [
+              2,
+              26,
+              "transparent"
+            ],
+            [
+              3,
+              26,
+              "transparent"
+            ],
+            [
+              4,
+              26,
+              "transparent"
+            ],
+            [
+              5,
+              26,
+              "transparent"
+            ],
+            [
+              6,
+              26,
+              "transparent"
+            ],
+            [
+              7,
+              26,
+              "transparent"
+            ],
+            [
+              8,
+              26,
+              "transparent"
+            ],
+            [
+              9,
+              26,
+              "transparent"
+            ],
+            [
+              10,
+              26,
+              "transparent"
+            ],
+            [
+              11,
+              26,
+              "transparent"
+            ],
+            [
+              12,
+              26,
+              "transparent"
+            ],
+            [
+              13,
+              26,
+              "transparent"
+            ],
+            [
+              14,
+              26,
+              "transparent"
+            ],
+            [
+              15,
+              26,
+              "transparent"
+            ],
+            [
+              16,
+              26,
+              "transparent"
+            ],
+            [
+              17,
+              26,
+              "transparent"
+            ],
+            [
+              18,
+              26,
+              "transparent"
+            ],
+            [
+              19,
+              26,
+              "transparent"
+            ],
+            [
+              0,
+              27,
+              "transparent"
+            ],
+            [
+              1,
+              27,
+              "transparent"
+            ],
+            [
+              2,
+              27,
+              "transparent"
+            ],
+            [
+              3,
+              27,
+              "transparent"
+            ],
+            [
+              4,
+              27,
+              "transparent"
+            ],
+            [
+              5,
+              27,
+              "transparent"
+            ],
+            [
+              6,
+              27,
+              "transparent"
+            ],
+            [
+              7,
+              27,
+              "transparent"
+            ],
+            [
+              8,
+              27,
+              "transparent"
+            ],
+            [
+              9,
+              27,
+              "transparent"
+            ],
+            [
+              10,
+              27,
+              "transparent"
+            ],
+            [
+              11,
+              27,
+              "transparent"
+            ],
+            [
+              12,
+              27,
+              "transparent"
+            ],
+            [
+              13,
+              27,
+              "transparent"
+            ],
+            [
+              14,
+              27,
+              "transparent"
+            ],
+            [
+              15,
+              27,
+              "transparent"
+            ],
+            [
+              16,
+              27,
+              "transparent"
+            ],
+            [
+              17,
+              27,
+              "transparent"
+            ],
+            [
+              18,
+              27,
+              "transparent"
+            ],
+            [
+              19,
+              27,
+              "transparent"
+            ],
+            [
+              20,
+              27,
+              "transparent"
+            ],
+            [
+              21,
+              27,
+              "transparent"
+            ],
+            [
+              22,
+              27,
+              "transparent"
+            ],
+            [
+              23,
+              27,
+              "transparent"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/snow/snow-cloud.png",
+      "from": "cloud-b#0",
+      "width": 121,
+      "height": 44,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 23,
+          "y": 6,
+          "width": 121,
+          "height": 44
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/snow/spruce.png",
+      "from": "trees-a#0",
+      "width": 56,
+      "height": 69,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 4,
+          "y": 5,
+          "width": 56,
+          "height": 69
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/snow/fir.png",
+      "from": "trees-a#4",
+      "width": 57,
+      "height": 67,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 4,
+          "y": 6,
+          "width": 57,
+          "height": 67
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/snow/birch.png",
+      "from": "trees-a#5",
+      "width": 60,
+      "height": 67,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 2,
+          "y": 6,
+          "width": 60,
+          "height": 67
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/snow/larch.png",
+      "from": "trees-a#3",
+      "width": 50,
+      "height": 70,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 7,
+          "y": 5,
+          "width": 50,
+          "height": 70
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/snow/ice-boulder.png",
+      "from": "props-a#10",
+      "width": 60,
+      "height": 52,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 2,
+          "y": 6,
+          "width": 60,
+          "height": 52
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/snow/snowdrift.png",
+      "from": "props-a#1",
+      "width": 60,
+      "height": 53,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 2,
+          "y": 6,
+          "width": 60,
+          "height": 53
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/snow/granite.png",
+      "from": "props-a#7",
+      "width": 58,
+      "height": 52,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 3,
+          "y": 6,
+          "width": 58,
+          "height": 52
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/snow/ice-crystals.png",
+      "from": "props-a#13",
+      "width": 59,
+      "height": 47,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 2,
+          "y": 8,
+          "width": 59,
+          "height": 47
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/snow/stump.png",
+      "from": "props-a#4",
+      "width": 60,
+      "height": 53,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 2,
+          "y": 6,
+          "width": 60,
+          "height": 53
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/snow/footprints-a.png",
+      "from": "bits-a#0",
+      "width": 11,
+      "height": 28,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 11,
+          "y": 2,
+          "width": 11,
+          "height": 28
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/snow/footprints-b.png",
+      "from": "bits-a#2",
+      "width": 26,
+      "height": 12,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 3,
+          "y": 10,
+          "width": 26,
+          "height": 12
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/snow/ice-crust-a.png",
+      "from": "bits-a#10",
+      "width": 22,
+      "height": 19,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 5,
+          "y": 7,
+          "width": 22,
+          "height": 19
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/snow/ice-crust-b.png",
+      "from": "bits-a#58",
+      "width": 24,
+      "height": 15,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 4,
+          "y": 9,
+          "width": 24,
+          "height": 15
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/snow/pebbles-a.png",
+      "from": "bits-a#16",
+      "width": 21,
+      "height": 19,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 6,
+          "y": 6,
+          "width": 21,
+          "height": 19
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/snow/pebbles-b.png",
+      "from": "bits-a#21",
+      "width": 22,
+      "height": 20,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 5,
+          "y": 6,
+          "width": 22,
+          "height": 20
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/snow/straw-a.png",
+      "from": "bits-a#25",
+      "width": 17,
+      "height": 16,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 8,
+          "y": 7,
+          "width": 17,
+          "height": 16
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/snow/straw-b.png",
+      "from": "bits-a#30",
+      "width": 19,
+      "height": 13,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 7,
+          "y": 9,
+          "width": 19,
+          "height": 13
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/snow/crystals-a.png",
+      "from": "bits-a#33",
+      "width": 20,
+      "height": 22,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 6,
+          "y": 5,
+          "width": 20,
+          "height": 22
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/snow/crystals-b.png",
+      "from": "bits-a#38",
+      "width": 20,
+      "height": 20,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 6,
+          "y": 6,
+          "width": 20,
+          "height": 20
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/snow/pebbles-straw.png",
+      "from": "bits-a#48",
+      "width": 23,
+      "height": 20,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 5,
+          "y": 6,
+          "width": 23,
+          "height": 20
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/snow/pond-a.png",
+      "from": "ponds-a#2",
+      "width": 56,
+      "height": 45,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 15,
+          "y": 1,
+          "width": 56,
+          "height": 45
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/snow/pond-b.png",
+      "from": "ponds-a#13",
+      "width": 53,
+      "height": 46,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 11,
+          "y": 2,
+          "width": 53,
+          "height": 46
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/snow/trampled.png",
+      "from": "ponds-a#6",
+      "width": 55,
+      "height": 44,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 15,
+          "y": 1,
+          "width": 55,
+          "height": 44
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/snow/edge-spruce.png",
+      "from": "trees-a#6",
+      "width": 58,
+      "height": 62,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 3,
+          "y": 9,
+          "width": 58,
+          "height": 62
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/snow/edge-larch.png",
+      "from": "trees-a#7",
+      "width": 48,
+      "height": 70,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 8,
+          "y": 5,
+          "width": 48,
+          "height": 70
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/snow/edge-rock.png",
+      "from": "props-a#2",
+      "width": 54,
+      "height": 49,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 5,
+          "y": 8,
+          "width": 54,
+          "height": 49
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/snow/edge-drift.png",
+      "from": "props-a#11",
+      "width": 60,
+      "height": 48,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 2,
+          "y": 8,
+          "width": 60,
+          "height": 48
+        }
+      ]
+    }
+  ]
+}

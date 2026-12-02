@@ -1,0 +1,587 @@
+{
+  "iced-a#0": {
+    "verdict": "REJECTED",
+    "notes": "cute iced chocolate hills but about 104 px tall (fills the whole band), a sun, a tree cut by the top edge and a ground strip",
+    "at": "2026-12-01T23:49:03.067Z"
+  },
+  "iced-b#0": {
+    "verdict": "REJECTED",
+    "notes": "a sun dome with a figure in it, brown clouds and a ground strip; the peaks alone are about 104 px tall",
+    "at": "2026-12-01T23:49:03.117Z"
+  },
+  "iced-c#0": {
+    "verdict": "REJECTED",
+    "notes": "grey blobs on the cotton candy crowns, a stamped repeat, a sun and floating green shapes; only 212 px usable",
+    "at": "2026-12-01T23:49:03.166Z"
+  },
+  "iced-d#0": {
+    "verdict": "REJECTED",
+    "notes": "a platformer level: stacked gumdrop rows, a brick strip and props hanging under it",
+    "at": "2026-12-01T23:49:03.215Z"
+  },
+  "iced-e#0": {
+    "verdict": "ACCEPTED",
+    "notes": "low rounded milk-chocolate hills under thick cream icing with a few pink cotton candy trees; used cropped to x 104-491, rows 6-70 (a sun at the left and a ground strip below are cut away)",
+    "at": "2026-12-01T23:49:03.264Z"
+  },
+  "iced-f#0": {
+    "verdict": "REJECTED",
+    "notes": "a stamped row of identical peaks with grey blocks floating over them and a sun",
+    "at": "2026-12-01T23:49:03.316Z"
+  },
+  "iced-g#0": {
+    "verdict": "REJECTED",
+    "notes": "a big sun behind the peaks, grey rock ranges instead of chocolate",
+    "at": "2026-12-01T23:49:03.367Z"
+  },
+  "iced-h#0": {
+    "verdict": "REJECTED",
+    "notes": "a platformer level: brick blocks, a crate and floating ledges",
+    "at": "2026-12-01T23:49:03.417Z"
+  },
+  "iced-i#0": {
+    "verdict": "ACCEPTED",
+    "notes": "a low row of chocolate hills under pink and white icing with pink cotton candy trees; a calm back filler; used cropped to x 133-489, rows 25-65 (a moon and a white strip at the left are cut away)",
+    "at": "2026-12-01T23:49:03.469Z"
+  },
+  "iced-j#0": {
+    "verdict": "REJECTED",
+    "notes": "tiny identical mounds in a stamped row and a sun",
+    "at": "2026-12-01T23:49:03.519Z"
+  },
+  "iced-k#0": {
+    "verdict": "ACCEPTED",
+    "notes": "pointed milk-chocolate peaks under white icing caps like the map's chocolate ranges; used cropped to x 100-511, rows 0-73, with the floating sun-lit cloud wisps between the peaks cleared by a recorded edit (pixels not joined to the range's foot, and the same wisp colours above row 32)",
+    "at": "2026-12-01T23:49:03.569Z"
+  },
+  "cloud-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "one fluffy pink cotton candy cloud, clean outline, suits the candy sky",
+    "at": "2026-12-01T23:49:03.620Z"
+  },
+  "trees-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "lollipop obstacle: a big pink and white swirl on a white stick, reads as one blocking hex",
+    "at": "2026-12-01T23:50:12.703Z"
+  },
+  "trees-a#1": {
+    "verdict": "ACCEPTED",
+    "notes": "candy cane obstacle: a red and white striped cane stuck upright",
+    "at": "2026-12-01T23:50:12.755Z"
+  },
+  "trees-a#2": {
+    "verdict": "ACCEPTED",
+    "notes": "cotton candy obstacle: a fluffy pink crown on a striped stick",
+    "at": "2026-12-01T23:50:12.804Z"
+  },
+  "trees-a#3": {
+    "verdict": "ACCEPTED",
+    "notes": "frosted tree obstacle: a pink iced crown dripping over a gingerbread trunk, like the map's frosted groves",
+    "at": "2026-12-01T23:50:12.853Z"
+  },
+  "trees-a#4": {
+    "verdict": "ACCEPTED",
+    "notes": "edge look: an orange swirl lollipop with a bow, for beside the field",
+    "at": "2026-12-01T23:50:12.901Z"
+  },
+  "trees-a#5": {
+    "verdict": "ACCEPTED",
+    "notes": "edge look: a red, green and white peppermint lollipop, for beside the field",
+    "at": "2026-12-01T23:50:12.951Z"
+  },
+  "trees-a#6": {
+    "verdict": "REJECTED",
+    "notes": "an ice cream cone with sprinkles: a dessert, not a candy tree, and it does not match the map's groves",
+    "at": "2026-12-01T23:50:13.001Z"
+  },
+  "trees-a#7": {
+    "verdict": "ACCEPTED",
+    "notes": "gumdrop tree obstacle: a cone of red, green and orange gumdrops on a short stem",
+    "at": "2026-12-01T23:50:13.054Z"
+  },
+  "trees-a#8": {
+    "verdict": "REJECTED",
+    "notes": "a pastel marshmallow block on a trunk, reads as a lamp",
+    "at": "2026-12-01T23:50:13.106Z"
+  },
+  "props-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "gumdrop obstacle: a heap of three sugar-dusted gumdrops, lemon, pink and mint",
+    "at": "2026-12-01T23:50:50.483Z"
+  },
+  "props-a#1": {
+    "verdict": "REJECTED",
+    "notes": "near copies of #0",
+    "at": "2026-12-01T23:50:50.544Z"
+  },
+  "props-a#2": {
+    "verdict": "REJECTED",
+    "notes": "near copies of #0",
+    "at": "2026-12-01T23:50:50.601Z"
+  },
+  "props-a#3": {
+    "verdict": "REJECTED",
+    "notes": "near copies of #0",
+    "at": "2026-12-01T23:50:50.658Z"
+  },
+  "props-a#4": {
+    "verdict": "ACCEPTED",
+    "notes": "edge look: a round chocolate boulder under cream icing, for beside the field",
+    "at": "2026-12-01T23:50:50.717Z"
+  },
+  "props-a#5": {
+    "verdict": "REJECTED",
+    "notes": "a near copy of #6, a blocky stump shape",
+    "at": "2026-12-01T23:50:50.781Z"
+  },
+  "props-a#6": {
+    "verdict": "ACCEPTED",
+    "notes": "chocolate rock obstacle: an angular chocolate boulder with cream icing poured over it, like the map's iced ranges",
+    "at": "2026-12-01T23:50:50.844Z"
+  },
+  "props-a#7": {
+    "verdict": "REJECTED",
+    "notes": "a near copy of #4",
+    "at": "2026-12-01T23:50:50.908Z"
+  },
+  "props-a#8": {
+    "verdict": "REJECTED",
+    "notes": "pink crystals near copy of #10",
+    "at": "2026-12-01T23:50:50.970Z"
+  },
+  "props-a#9": {
+    "verdict": "REJECTED",
+    "notes": "mint crystals too close to the map's rock candy",
+    "at": "2026-12-01T23:50:51.039Z"
+  },
+  "props-a#10": {
+    "verdict": "ACCEPTED",
+    "notes": "rock candy obstacle: big pink and mint sugar crystals",
+    "at": "2026-12-01T23:50:51.109Z"
+  },
+  "props-a#11": {
+    "verdict": "REJECTED",
+    "notes": "a near copy of #10",
+    "at": "2026-12-01T23:50:51.177Z"
+  },
+  "props-a#12": {
+    "verdict": "ACCEPTED",
+    "notes": "marshmallow obstacle: a stack of three fat white marshmallows",
+    "at": "2026-12-01T23:50:51.248Z"
+  },
+  "props-a#13": {
+    "verdict": "REJECTED",
+    "notes": "a near copy of #12, the top marshmallow tipping over",
+    "at": "2026-12-01T23:50:51.316Z"
+  },
+  "props-a#14": {
+    "verdict": "ACCEPTED",
+    "notes": "peppermint obstacle: a big red and white peppermint standing on its edge",
+    "at": "2026-12-01T23:50:51.383Z"
+  },
+  "props-a#15": {
+    "verdict": "REJECTED",
+    "notes": "a near copy of #14, flat on, reads as a disc",
+    "at": "2026-12-01T23:50:51.451Z"
+  },
+  "bits-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "rainbow sprinkles decal: short pink, yellow, mint and blue rods scattered flat",
+    "at": "2026-12-01T23:52:46.060Z"
+  },
+  "bits-a#1": {
+    "verdict": "ACCEPTED",
+    "notes": "rainbow sprinkles decal: short pink, yellow, mint and blue rods scattered flat",
+    "at": "2026-12-01T23:52:46.163Z"
+  },
+  "bits-a#49": {
+    "verdict": "ACCEPTED",
+    "notes": "sprinkles and crumbs decal: rainbow rods among pale biscuit crumbs",
+    "at": "2026-12-01T23:52:46.278Z"
+  },
+  "bits-a#52": {
+    "verdict": "ACCEPTED",
+    "notes": "sprinkles and crumbs decal: rainbow rods among pale biscuit crumbs",
+    "at": "2026-12-01T23:52:46.369Z"
+  },
+  "bits-a#13": {
+    "verdict": "ACCEPTED",
+    "notes": "candy dots decal: a few round pastel candy dots",
+    "at": "2026-12-01T23:52:46.479Z"
+  },
+  "bits-a#56": {
+    "verdict": "ACCEPTED",
+    "notes": "candy dots decal: a few round pastel candy dots",
+    "at": "2026-12-01T23:52:46.566Z"
+  },
+  "bits-a#18": {
+    "verdict": "ACCEPTED",
+    "notes": "biscuit crumbs decal: pale crumbs scattered flat",
+    "at": "2026-12-01T23:52:46.649Z"
+  },
+  "bits-a#20": {
+    "verdict": "ACCEPTED",
+    "notes": "biscuit crumbs decal: pale crumbs scattered flat",
+    "at": "2026-12-01T23:52:46.738Z"
+  },
+  "bits-a#29": {
+    "verdict": "ACCEPTED",
+    "notes": "chocolate chips decal: three dark chocolate chips",
+    "at": "2026-12-01T23:52:46.824Z"
+  },
+  "bits-a#33": {
+    "verdict": "REJECTED",
+    "notes": "a thin dark crack reads as a spider or an ant on the chocolate in the game",
+    "at": "2026-12-01T23:55:07.031Z"
+  },
+  "bits-a#36": {
+    "verdict": "REJECTED",
+    "notes": "a thin dark crack reads as a spider or an ant on the chocolate in the game",
+    "at": "2026-12-01T23:55:07.118Z"
+  },
+  "bits-a#41": {
+    "verdict": "ACCEPTED",
+    "notes": "sugar crystals decal: a few white sugar lumps",
+    "at": "2026-12-01T23:52:47.091Z"
+  },
+  "bits-a#2": {
+    "verdict": "REJECTED",
+    "notes": "sprinkles near copies of #0, #1, #49 or #52, or one colour only",
+    "at": "2026-12-01T23:52:47.180Z"
+  },
+  "bits-a#3": {
+    "verdict": "REJECTED",
+    "notes": "sprinkles near copies of #0, #1, #49 or #52, or one colour only",
+    "at": "2026-12-01T23:52:47.268Z"
+  },
+  "bits-a#4": {
+    "verdict": "REJECTED",
+    "notes": "sprinkles near copies of #0, #1, #49 or #52, or one colour only",
+    "at": "2026-12-01T23:52:47.360Z"
+  },
+  "bits-a#5": {
+    "verdict": "REJECTED",
+    "notes": "sprinkles near copies of #0, #1, #49 or #52, or one colour only",
+    "at": "2026-12-01T23:52:47.447Z"
+  },
+  "bits-a#6": {
+    "verdict": "REJECTED",
+    "notes": "sprinkles near copies of #0, #1, #49 or #52, or one colour only",
+    "at": "2026-12-01T23:52:47.535Z"
+  },
+  "bits-a#7": {
+    "verdict": "REJECTED",
+    "notes": "sprinkles near copies of #0, #1, #49 or #52, or one colour only",
+    "at": "2026-12-01T23:52:47.624Z"
+  },
+  "bits-a#50": {
+    "verdict": "REJECTED",
+    "notes": "sprinkles near copies of #0, #1, #49 or #52, or one colour only",
+    "at": "2026-12-01T23:52:47.721Z"
+  },
+  "bits-a#51": {
+    "verdict": "REJECTED",
+    "notes": "sprinkles near copies of #0, #1, #49 or #52, or one colour only",
+    "at": "2026-12-01T23:52:47.809Z"
+  },
+  "bits-a#53": {
+    "verdict": "REJECTED",
+    "notes": "sprinkles near copies of #0, #1, #49 or #52, or one colour only",
+    "at": "2026-12-01T23:52:47.903Z"
+  },
+  "bits-a#54": {
+    "verdict": "REJECTED",
+    "notes": "sprinkles near copies of #0, #1, #49 or #52, or one colour only",
+    "at": "2026-12-01T23:52:47.992Z"
+  },
+  "bits-a#8": {
+    "verdict": "REJECTED",
+    "notes": "candy dots near copies of #13 or #56, or one colour only",
+    "at": "2026-12-01T23:52:48.082Z"
+  },
+  "bits-a#9": {
+    "verdict": "REJECTED",
+    "notes": "candy dots near copies of #13 or #56, or one colour only",
+    "at": "2026-12-01T23:52:48.169Z"
+  },
+  "bits-a#10": {
+    "verdict": "REJECTED",
+    "notes": "candy dots near copies of #13 or #56, or one colour only",
+    "at": "2026-12-01T23:52:48.258Z"
+  },
+  "bits-a#11": {
+    "verdict": "REJECTED",
+    "notes": "candy dots near copies of #13 or #56, or one colour only",
+    "at": "2026-12-01T23:52:48.353Z"
+  },
+  "bits-a#12": {
+    "verdict": "REJECTED",
+    "notes": "candy dots near copies of #13 or #56, or one colour only",
+    "at": "2026-12-01T23:52:48.443Z"
+  },
+  "bits-a#14": {
+    "verdict": "REJECTED",
+    "notes": "candy dots near copies of #13 or #56, or one colour only",
+    "at": "2026-12-01T23:52:48.534Z"
+  },
+  "bits-a#15": {
+    "verdict": "REJECTED",
+    "notes": "candy dots near copies of #13 or #56, or one colour only",
+    "at": "2026-12-01T23:52:48.617Z"
+  },
+  "bits-a#60": {
+    "verdict": "REJECTED",
+    "notes": "candy dots near copies of #13 or #56, or one colour only",
+    "at": "2026-12-01T23:52:48.704Z"
+  },
+  "bits-a#16": {
+    "verdict": "REJECTED",
+    "notes": "crumbs near copies of #18 or #20",
+    "at": "2026-12-01T23:52:48.797Z"
+  },
+  "bits-a#17": {
+    "verdict": "REJECTED",
+    "notes": "crumbs near copies of #18 or #20",
+    "at": "2026-12-01T23:52:48.884Z"
+  },
+  "bits-a#19": {
+    "verdict": "REJECTED",
+    "notes": "crumbs near copies of #18 or #20",
+    "at": "2026-12-01T23:52:48.968Z"
+  },
+  "bits-a#21": {
+    "verdict": "REJECTED",
+    "notes": "crumbs near copies of #18 or #20",
+    "at": "2026-12-01T23:52:49.055Z"
+  },
+  "bits-a#22": {
+    "verdict": "REJECTED",
+    "notes": "crumbs near copies of #18 or #20",
+    "at": "2026-12-01T23:52:49.146Z"
+  },
+  "bits-a#23": {
+    "verdict": "REJECTED",
+    "notes": "crumbs near copies of #18 or #20",
+    "at": "2026-12-01T23:52:49.230Z"
+  },
+  "bits-a#48": {
+    "verdict": "REJECTED",
+    "notes": "crumbs near copies of #18 or #20",
+    "at": "2026-12-01T23:52:49.314Z"
+  },
+  "bits-a#55": {
+    "verdict": "REJECTED",
+    "notes": "crumbs near copies of #18 or #20",
+    "at": "2026-12-01T23:52:49.402Z"
+  },
+  "bits-a#24": {
+    "verdict": "REJECTED",
+    "notes": "chocolate chips near copies of #29, or too many and too dark on the chocolate ground",
+    "at": "2026-12-01T23:52:49.488Z"
+  },
+  "bits-a#25": {
+    "verdict": "REJECTED",
+    "notes": "chocolate chips near copies of #29, or too many and too dark on the chocolate ground",
+    "at": "2026-12-01T23:52:49.572Z"
+  },
+  "bits-a#26": {
+    "verdict": "REJECTED",
+    "notes": "chocolate chips near copies of #29, or too many and too dark on the chocolate ground",
+    "at": "2026-12-01T23:52:49.658Z"
+  },
+  "bits-a#27": {
+    "verdict": "REJECTED",
+    "notes": "chocolate chips near copies of #29, or too many and too dark on the chocolate ground",
+    "at": "2026-12-01T23:52:49.745Z"
+  },
+  "bits-a#28": {
+    "verdict": "REJECTED",
+    "notes": "chocolate chips near copies of #29, or too many and too dark on the chocolate ground",
+    "at": "2026-12-01T23:52:49.836Z"
+  },
+  "bits-a#30": {
+    "verdict": "REJECTED",
+    "notes": "chocolate chips near copies of #29, or too many and too dark on the chocolate ground",
+    "at": "2026-12-01T23:52:49.917Z"
+  },
+  "bits-a#31": {
+    "verdict": "REJECTED",
+    "notes": "chocolate chips near copies of #29, or too many and too dark on the chocolate ground",
+    "at": "2026-12-01T23:52:49.998Z"
+  },
+  "bits-a#57": {
+    "verdict": "REJECTED",
+    "notes": "chocolate chips near copies of #29, or too many and too dark on the chocolate ground",
+    "at": "2026-12-01T23:52:50.083Z"
+  },
+  "bits-a#59": {
+    "verdict": "REJECTED",
+    "notes": "chocolate chips near copies of #29, or too many and too dark on the chocolate ground",
+    "at": "2026-12-01T23:52:50.173Z"
+  },
+  "bits-a#61": {
+    "verdict": "REJECTED",
+    "notes": "chocolate chips near copies of #29, or too many and too dark on the chocolate ground",
+    "at": "2026-12-01T23:52:50.264Z"
+  },
+  "bits-a#62": {
+    "verdict": "REJECTED",
+    "notes": "chocolate chips near copies of #29, or too many and too dark on the chocolate ground",
+    "at": "2026-12-01T23:52:50.345Z"
+  },
+  "bits-a#32": {
+    "verdict": "REJECTED",
+    "notes": "cracks near copies of #33 or #36, or a star shape",
+    "at": "2026-12-01T23:52:50.430Z"
+  },
+  "bits-a#34": {
+    "verdict": "REJECTED",
+    "notes": "cracks near copies of #33 or #36, or a star shape",
+    "at": "2026-12-01T23:52:50.517Z"
+  },
+  "bits-a#35": {
+    "verdict": "REJECTED",
+    "notes": "cracks near copies of #33 or #36, or a star shape",
+    "at": "2026-12-01T23:52:50.600Z"
+  },
+  "bits-a#37": {
+    "verdict": "REJECTED",
+    "notes": "cracks near copies of #33 or #36, or a star shape",
+    "at": "2026-12-01T23:52:50.695Z"
+  },
+  "bits-a#38": {
+    "verdict": "REJECTED",
+    "notes": "cracks near copies of #33 or #36, or a star shape",
+    "at": "2026-12-01T23:52:50.776Z"
+  },
+  "bits-a#39": {
+    "verdict": "REJECTED",
+    "notes": "cracks near copies of #33 or #36, or a star shape",
+    "at": "2026-12-01T23:52:50.858Z"
+  },
+  "bits-a#40": {
+    "verdict": "REJECTED",
+    "notes": "sugar lumps near copies of #41 or outlined circles that read as bubbles",
+    "at": "2026-12-01T23:52:50.948Z"
+  },
+  "bits-a#42": {
+    "verdict": "REJECTED",
+    "notes": "sugar lumps near copies of #41 or outlined circles that read as bubbles",
+    "at": "2026-12-01T23:52:51.043Z"
+  },
+  "bits-a#43": {
+    "verdict": "REJECTED",
+    "notes": "sugar lumps near copies of #41 or outlined circles that read as bubbles",
+    "at": "2026-12-01T23:52:51.135Z"
+  },
+  "bits-a#44": {
+    "verdict": "REJECTED",
+    "notes": "sugar lumps near copies of #41 or outlined circles that read as bubbles",
+    "at": "2026-12-01T23:52:51.223Z"
+  },
+  "bits-a#45": {
+    "verdict": "REJECTED",
+    "notes": "sugar lumps near copies of #41 or outlined circles that read as bubbles",
+    "at": "2026-12-01T23:52:51.316Z"
+  },
+  "bits-a#46": {
+    "verdict": "REJECTED",
+    "notes": "sugar lumps near copies of #41 or outlined circles that read as bubbles",
+    "at": "2026-12-01T23:52:51.398Z"
+  },
+  "bits-a#47": {
+    "verdict": "REJECTED",
+    "notes": "sugar lumps near copies of #41 or outlined circles that read as bubbles",
+    "at": "2026-12-01T23:52:51.496Z"
+  },
+  "bits-a#58": {
+    "verdict": "REJECTED",
+    "notes": "a muddle of mixed bits, no clear subject",
+    "at": "2026-12-01T23:52:51.581Z"
+  },
+  "bits-a#63": {
+    "verdict": "REJECTED",
+    "notes": "a muddle of mixed bits, no clear subject",
+    "at": "2026-12-01T23:52:51.668Z"
+  },
+  "spills-a#1": {
+    "verdict": "ACCEPTED",
+    "notes": "melted chocolate patch: a glossy dark chocolate puddle with a light rim and drops",
+    "at": "2026-12-01T23:54:02.876Z"
+  },
+  "spills-a#4": {
+    "verdict": "ACCEPTED",
+    "notes": "cream icing patch: a splash of white cream icing with lobes and drops",
+    "at": "2026-12-01T23:54:02.973Z"
+  },
+  "spills-a#8": {
+    "verdict": "ACCEPTED",
+    "notes": "biscuit crumb patch: a loose patch of pale biscuit crumbs",
+    "at": "2026-12-01T23:54:03.066Z"
+  },
+  "spills-a#12": {
+    "verdict": "ACCEPTED",
+    "notes": "strawberry icing patch: a flat pink icing spill with a few drops",
+    "at": "2026-12-01T23:54:03.157Z"
+  },
+  "spills-a#0": {
+    "verdict": "REJECTED",
+    "notes": "near copies of #1",
+    "at": "2026-12-01T23:54:03.258Z"
+  },
+  "spills-a#2": {
+    "verdict": "REJECTED",
+    "notes": "near copies of #1",
+    "at": "2026-12-01T23:54:03.357Z"
+  },
+  "spills-a#3": {
+    "verdict": "REJECTED",
+    "notes": "near copies of #1",
+    "at": "2026-12-01T23:54:03.455Z"
+  },
+  "spills-a#5": {
+    "verdict": "REJECTED",
+    "notes": "a starburst splat, reads as an explosion",
+    "at": "2026-12-01T23:54:03.562Z"
+  },
+  "spills-a#6": {
+    "verdict": "REJECTED",
+    "notes": "near copies of #4 with a heavier outline, read as a cloud",
+    "at": "2026-12-01T23:54:03.655Z"
+  },
+  "spills-a#7": {
+    "verdict": "REJECTED",
+    "notes": "near copies of #4 with a heavier outline, read as a cloud",
+    "at": "2026-12-01T23:54:03.753Z"
+  },
+  "spills-a#9": {
+    "verdict": "REJECTED",
+    "notes": "crumbs near copies of #8, or too sparse to read",
+    "at": "2026-12-01T23:54:03.850Z"
+  },
+  "spills-a#10": {
+    "verdict": "REJECTED",
+    "notes": "crumbs near copies of #8, or too sparse to read",
+    "at": "2026-12-01T23:54:03.949Z"
+  },
+  "spills-a#11": {
+    "verdict": "REJECTED",
+    "notes": "crumbs near copies of #8, or too sparse to read",
+    "at": "2026-12-01T23:54:04.041Z"
+  },
+  "spills-a#13": {
+    "verdict": "REJECTED",
+    "notes": "near copies of #12",
+    "at": "2026-12-01T23:54:04.137Z"
+  },
+  "spills-a#15": {
+    "verdict": "REJECTED",
+    "notes": "near copies of #12",
+    "at": "2026-12-01T23:54:04.236Z"
+  },
+  "spills-a#14": {
+    "verdict": "REJECTED",
+    "notes": "a starburst splat, reads as an explosion",
+    "at": "2026-12-01T23:54:04.336Z"
+  }
+}

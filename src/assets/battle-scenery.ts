@@ -109,6 +109,150 @@ const GRASS_OWN = {
   edgesOwn: [grass("edge-bush", 58, 50), grass("edge-rocks", 56, 49)],
 } as const;
 
+const volcanic = (file: string, w: number, h: number): ImageAsset =>
+  art("volcanic", file, w, h);
+
+/** The volcanic plains (set battle-volcanic, bead bzc.227). */
+const VOLCANIC_OWN = {
+  horizon: [
+    volcanic("horizon-a", 453, 76),
+    volcanic("horizon-b", 347, 71),
+    volcanic("horizon-c", 272, 71),
+  ],
+  clouds: [volcanic("ash-cloud", 128, 47)],
+  obstacles: [
+    volcanic("charred", 51, 65),
+    volcanic("smoulder", 51, 66),
+    volcanic("ashen", 47, 66),
+    volcanic("snag", 48, 54),
+    volcanic("obsidian", 52, 60),
+    volcanic("crag", 54, 62),
+    volcanic("lava-boulder", 58, 55),
+    volcanic("cinders", 60, 53),
+    volcanic("vent", 56, 55),
+  ],
+  decals: [
+    volcanic("crack-a", 22, 26),
+    volcanic("crack-b", 16, 27),
+    volcanic("crack-c", 20, 27),
+    volcanic("crack-d", 22, 26),
+    volcanic("embers-a", 22, 19),
+    volcanic("embers-b", 22, 19),
+    volcanic("obsidian-a", 21, 19),
+    volcanic("obsidian-b", 20, 18),
+    volcanic("ash-a", 22, 20),
+    volcanic("ash-b", 22, 20),
+    volcanic("pebbles", 21, 20),
+  ],
+  patches: [
+    volcanic("ash-patch", 62, 38),
+    volcanic("crust-a", 63, 45),
+    volcanic("lava-pool", 55, 41),
+    volcanic("crust-b", 67, 43),
+  ],
+  edgesOwn: [
+    volcanic("edge-charred", 46, 60),
+    volcanic("edge-ashen", 49, 64),
+    volcanic("edge-crag", 54, 61),
+  ],
+} as const;
+
+const snow = (file: string, w: number, h: number): ImageAsset =>
+  art("snow", file, w, h);
+
+/** The snowfields (set battle-snow, bead bzc.227). */
+const SNOW_OWN = {
+  horizon: [
+    snow("horizon-a", 371, 76),
+    snow("horizon-b", 420, 41),
+    snow("horizon-c", 362, 71),
+  ],
+  clouds: [snow("snow-cloud", 121, 44)],
+  obstacles: [
+    snow("spruce", 56, 69),
+    snow("fir", 57, 67),
+    snow("birch", 60, 67),
+    snow("larch", 50, 70),
+    snow("ice-boulder", 60, 52),
+    snow("snowdrift", 60, 53),
+    snow("granite", 58, 52),
+    snow("ice-crystals", 59, 47),
+    snow("stump", 60, 53),
+  ],
+  decals: [
+    snow("footprints-a", 11, 28),
+    snow("footprints-b", 26, 12),
+    snow("ice-crust-a", 22, 19),
+    snow("ice-crust-b", 24, 15),
+    snow("pebbles-a", 21, 19),
+    snow("pebbles-b", 22, 20),
+    snow("straw-a", 17, 16),
+    snow("straw-b", 19, 13),
+    snow("crystals-a", 20, 22),
+    snow("crystals-b", 20, 20),
+    snow("pebbles-straw", 23, 20),
+  ],
+  patches: [
+    snow("pond-a", 56, 45),
+    snow("pond-b", 53, 46),
+    snow("trampled", 55, 44),
+  ],
+  edgesOwn: [
+    snow("edge-spruce", 58, 62),
+    snow("edge-larch", 48, 70),
+    snow("edge-rock", 54, 49),
+    snow("edge-drift", 60, 48),
+  ],
+} as const;
+
+const frosting = (file: string, w: number, h: number): ImageAsset =>
+  art("frosting", file, w, h);
+
+/** The Candy Kingdom's chocolate country (set battle-frosting, bead bzc.227). */
+const FROSTING_OWN = {
+  horizon: [
+    frosting("horizon-a", 388, 65),
+    frosting("horizon-b", 412, 74),
+    frosting("horizon-c", 357, 41),
+  ],
+  clouds: [frosting("candy-cloud", 84, 36)],
+  obstacles: [
+    frosting("lollipop", 52, 74),
+    frosting("candy-cane", 40, 71),
+    frosting("cotton-candy", 53, 75),
+    frosting("frosted-tree", 53, 68),
+    frosting("gumdrops", 60, 56),
+    frosting("chocolate-rock", 58, 58),
+    frosting("rock-candy", 56, 55),
+    frosting("marshmallows", 54, 54),
+    frosting("peppermint", 52, 51),
+  ],
+  decals: [
+    frosting("sprinkles-a", 22, 25),
+    frosting("sprinkles-b", 25, 25),
+    frosting("sprinkles-c", 23, 22),
+    frosting("sprinkles-d", 22, 22),
+    frosting("candy-dots-a", 24, 26),
+    frosting("candy-dots-b", 26, 28),
+    frosting("crumbs-a", 19, 17),
+    frosting("crumbs-b", 21, 22),
+    frosting("choc-chips", 18, 18),
+    frosting("sugar", 15, 14),
+  ],
+  patches: [
+    frosting("melted-chocolate", 65, 40),
+    frosting("cream-spill", 59, 39),
+    frosting("biscuit-crumbs", 54, 34),
+    frosting("pink-icing", 64, 37),
+  ],
+  edgesOwn: [
+    frosting("edge-lollipop", 43, 65),
+    frosting("edge-peppermint", 47, 65),
+    frosting("edge-gumdrop-tree", 53, 67),
+    frosting("edge-iced-boulder", 56, 51),
+  ],
+} as const;
+
 /** The map's passable decorations that suit a ground (static ones only). */
 function mapDetails(terrain: GroundTerrain): ImageAsset[] {
   const skip = new Set([
@@ -140,6 +284,55 @@ export const BATTLE_SCENERY: Readonly<
       ...mapDetails("grass"),
     ],
   },
+  // A red-dark sky over black cones (the Heroes II volcanic mood).
+  volcanic: {
+    sky: ["#2a1216", "#3e161a", "#5a1c1c", "#78261e", "#963622"],
+    far: "#4a302c",
+    horizon: VOLCANIC_OWN.horizon,
+    clouds: VOLCANIC_OWN.clouds,
+    obstacles: VOLCANIC_OWN.obstacles,
+    decals: VOLCANIC_OWN.decals,
+    patches: VOLCANIC_OWN.patches,
+    edges: [
+      ...VOLCANIC_OWN.edgesOwn,
+      ...treesOf("volcanic", "charred").slice(0, 3),
+      ...treesOf("volcanic", "ashen").slice(0, 2),
+      ...mapDetails("volcanic"),
+    ],
+  },
+  // A clear wintry sky over white alpine peaks.
+  snow: {
+    sky: ["#7fa6cc", "#8cb0d4", "#9bbcdb", "#abc8e2", "#bdd4e8"],
+    far: "#c4d2e2",
+    horizon: SNOW_OWN.horizon,
+    clouds: SNOW_OWN.clouds,
+    obstacles: SNOW_OWN.obstacles,
+    decals: SNOW_OWN.decals,
+    patches: SNOW_OWN.patches,
+    edges: [
+      ...SNOW_OWN.edgesOwn,
+      ...treesOf("snow", "spruce").slice(0, 3),
+      ...treesOf("snow", "fir").slice(0, 1),
+      ...mapDetails("snow"),
+    ],
+  },
+  // A pastel candy sky, lilac fading to pink, over iced chocolate hills.
+  frosting: {
+    sky: ["#a890d8", "#b89ade", "#caa6e2", "#dab4e4", "#e8c4e4"],
+    far: "#9a6e5e",
+    horizon: FROSTING_OWN.horizon,
+    clouds: FROSTING_OWN.clouds,
+    obstacles: FROSTING_OWN.obstacles,
+    decals: FROSTING_OWN.decals,
+    patches: FROSTING_OWN.patches,
+    edges: [
+      ...FROSTING_OWN.edgesOwn,
+      ...treesOf("frosting", "cotton").slice(0, 2),
+      ...treesOf("frosting", "frosted").slice(0, 2),
+      ...treesOf("frosting", "lollipop").slice(0, 1),
+      ...mapDetails("frosting"),
+    ],
+  },
 };
 
 /** The scene row of a terrain, or undefined (the older look). */
@@ -157,4 +350,22 @@ export const BATTLE_SCENERY_ASSETS: readonly ImageAsset[] = [
   ...GRASS_OWN.decals,
   ...GRASS_OWN.patches,
   ...GRASS_OWN.edgesOwn,
+  ...VOLCANIC_OWN.horizon,
+  ...VOLCANIC_OWN.clouds,
+  ...VOLCANIC_OWN.obstacles,
+  ...VOLCANIC_OWN.decals,
+  ...VOLCANIC_OWN.patches,
+  ...VOLCANIC_OWN.edgesOwn,
+  ...SNOW_OWN.horizon,
+  ...SNOW_OWN.clouds,
+  ...SNOW_OWN.obstacles,
+  ...SNOW_OWN.decals,
+  ...SNOW_OWN.patches,
+  ...SNOW_OWN.edgesOwn,
+  ...FROSTING_OWN.horizon,
+  ...FROSTING_OWN.clouds,
+  ...FROSTING_OWN.obstacles,
+  ...FROSTING_OWN.decals,
+  ...FROSTING_OWN.patches,
+  ...FROSTING_OWN.edgesOwn,
 ];

@@ -27,6 +27,29 @@ heap), 13 decals (six flower patches, three pebble looks, gravel, a crack,
 a flat stone, loose soil), 4 dirt patches and 2 edge looks (bush, rock
 heap); contact sheet in the bead.
 
+Bead bzc.227 (16 calls a set, US$0 of credit: subscription generations):
+
+- `battle-volcanic`: 3 horizon pieces (a broad lava-streaked volcano, a
+  jagged basalt chain, two flat-topped cones), an ash cloud, 9 obstacles
+  (charred, smouldering, ash-pale and snapped trees; obsidian shards, basalt
+  crag, lava boulder, cinder heap, vent), 11 decals (lava cracks, embers,
+  obsidian chips, ash drifts, pebbles), 4 patches (ash, two lava crusts, a
+  lava pool), 3 edge looks. Style image: the map's basalt columns.
+- `battle-snow`: 3 horizon pieces (dark-rock alpine peaks, low snowy hills
+  with firs, a snowy range), a winter cloud, 9 obstacles (spruce, fir,
+  frosty birch, larch; ice boulder, snowdrift, granite, ice crystals, snowy
+  stump), 11 decals (footprints, ice crust, pebbles, straw, ice crystals), 3
+  patches (two frozen ponds, trampled snow), 4 edge looks. Style image: the
+  map's ice boulder.
+- `battle-frosting`: 3 horizon pieces (iced chocolate hills, chocolate peaks
+  under white icing, a low pink-iced row with cotton candy trees), a cotton
+  candy cloud, 9 obstacles (swirl lollipop, candy cane, cotton candy tree,
+  frosted gingerbread tree; gumdrops, iced chocolate rock, rock candy,
+  marshmallows, peppermint), 10 decals (sprinkles, candy dots, biscuit
+  crumbs, chocolate chips, sugar lumps), 4 patches (melted chocolate, cream
+  icing, biscuit crumbs, pink icing), 4 edge looks. Style image: the map's
+  gumdrop boulder.
+
 The naval scene (set `battle-naval`, bead `border_marches-bzc.229`, 12
 calls; files `public/assets/battle/naval/`, listed in `NAVAL_SCENE` of
 `src/assets/battle-pieces.ts`): a far island and a far rocky coast
@@ -82,6 +105,25 @@ the far sea and the rigging are code.
   grass obstacle kinds, one call six distinct flower patches.
 - The map boulder as style image made one candidate a near copy of it
   (props-a#4, rejected): pick takes that differ from the style image.
+- Pixen fills the image height with the range: at 512 x 96-128 the snow
+  peaks and iced chocolate hills came out 95-105 px tall, far too tall for
+  the band (keep pieces at most about 76 px). Generate low ranges at
+  512 x 80 (iced-e, hills-c); a 96-128 take only works when the model left
+  sky above it (cones-d, peaks-e, peaks-f).
+- Volcano words pull in eruptions: "glowing crater" drew smoke plumes, ash
+  ceilings and suns (cones-a, b, e, g, h, i). Ask for lava streams on the
+  slopes and a flat broken top, and list smoke, plume and eruption among the
+  exclusions (cones-d, j).
+- A floating sky detail that a crop cannot remove (cloud wisps between the
+  peaks, iced-k; clouds over peaks-f) is cleared by a recorded `edits` step:
+  every pixel not joined to the range's foot, plus the same colours above
+  the peaks. Small creatures at a range's foot (hills-d) can be painted over
+  the same way.
+- What reads at native size on the field: small round lava pools look like
+  glowing balls, brown earth on snow like holes, thin dark cracks on
+  chocolate like spiders. Keep such subjects as see-through patches or drop
+  them; check every decal in the running game, not only on the sheet.
+- Clouds: one snow cloud came with faces on its puffs; exclude face, eyes.
 - The light layer ("the sun is low in the south-west") makes Pixen draw a
   sun in a side-view landscape (naval isles-a, isles-b, sail-a); leave it
   out of horizon recipes and say where the light falls in the subject

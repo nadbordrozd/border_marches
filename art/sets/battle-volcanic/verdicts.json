@@ -1,0 +1,582 @@
+{
+  "cones-a#0": {
+    "verdict": "REJECTED",
+    "notes": "a big setting sun, smoke plumes and white clouds baked in round the cones; nothing croppable without a cut plume",
+    "at": "2026-12-01T23:42:54.395Z"
+  },
+  "cones-b#0": {
+    "verdict": "REJECTED",
+    "notes": "a sun, a ceiling of ash clouds touching the craters and a blue ground line; the plumes cannot be cropped off",
+    "at": "2026-12-01T23:42:54.444Z"
+  },
+  "cones-c#0": {
+    "verdict": "REJECTED",
+    "notes": "a sunset sky with sun and orange streaks baked in, purple ridges with magenta cracks",
+    "at": "2026-12-01T23:42:54.493Z"
+  },
+  "cones-d#0": {
+    "verdict": "ACCEPTED",
+    "notes": "broad flat-topped volcano with branching lava streams and jagged black cones at both ends; clean transparent take; used cropped to its opaque box",
+    "at": "2026-12-01T23:42:54.542Z"
+  },
+  "cones-e#0": {
+    "verdict": "REJECTED",
+    "notes": "three cones under smoke plumes that run off the top edge; cropping cuts the plumes flat",
+    "at": "2026-12-01T23:42:54.592Z"
+  },
+  "cones-g#0": {
+    "verdict": "REJECTED",
+    "notes": "a sky full of ash clouds and a sunset band baked in round the lone cone",
+    "at": "2026-12-01T23:42:54.641Z"
+  },
+  "ash-a#0": {
+    "verdict": "REJECTED",
+    "notes": "a sun and a white cloud baked in, and a burning red-orange underside that reads as a fireball",
+    "at": "2026-12-01T23:42:54.689Z"
+  },
+  "trees-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "charred tree obstacle: thick twisted black trunk with glowing ember cracks, reads as one blocking hex",
+    "at": "2026-12-01T23:42:54.739Z"
+  },
+  "trees-a#1": {
+    "verdict": "REJECTED",
+    "notes": "thin plain ash-grey tree, weaker than #5",
+    "at": "2026-12-01T23:42:54.789Z"
+  },
+  "trees-a#2": {
+    "verdict": "ACCEPTED",
+    "notes": "smouldering tree obstacle: crooked black trunk with red-orange ember leaves, distinct silhouette",
+    "at": "2026-12-01T23:42:54.839Z"
+  },
+  "trees-a#3": {
+    "verdict": "ACCEPTED",
+    "notes": "edge look: a plain charred dead tree for beside the field (an obstacle would repeat #0's role)",
+    "at": "2026-12-01T23:42:54.889Z"
+  },
+  "trees-a#4": {
+    "verdict": "REJECTED",
+    "notes": "a near copy of #0",
+    "at": "2026-12-01T23:42:54.938Z"
+  },
+  "trees-a#5": {
+    "verdict": "ACCEPTED",
+    "notes": "ash-pale dead tree obstacle: broad bare crown, the light value among the dark rocks",
+    "at": "2026-12-01T23:42:54.987Z"
+  },
+  "trees-a#6": {
+    "verdict": "REJECTED",
+    "notes": "thin twisted trunk, a weaker copy of #2",
+    "at": "2026-12-01T23:42:55.036Z"
+  },
+  "trees-a#7": {
+    "verdict": "ACCEPTED",
+    "notes": "burnt snag obstacle: a thick black trunk broken off halfway",
+    "at": "2026-12-01T23:42:55.088Z"
+  },
+  "trees-a#8": {
+    "verdict": "ACCEPTED",
+    "notes": "edge look: twisted pale dead tree for beside the field",
+    "at": "2026-12-01T23:42:55.137Z"
+  },
+  "props-a#0": {
+    "verdict": "REJECTED",
+    "notes": "a near copy of #1",
+    "at": "2026-12-01T23:42:55.186Z"
+  },
+  "props-a#1": {
+    "verdict": "ACCEPTED",
+    "notes": "obsidian shard obstacle: black-violet crystals, clean outline, differs from the map's single obsidian spire",
+    "at": "2026-12-01T23:42:55.236Z"
+  },
+  "props-a#2": {
+    "verdict": "REJECTED",
+    "notes": "a near copy of #1",
+    "at": "2026-12-01T23:42:55.285Z"
+  },
+  "props-a#3": {
+    "verdict": "REJECTED",
+    "notes": "a near copy of #1",
+    "at": "2026-12-01T23:42:55.334Z"
+  },
+  "props-a#4": {
+    "verdict": "ACCEPTED",
+    "notes": "edge look: low basalt crag heap for beside the field",
+    "at": "2026-12-01T23:42:55.384Z"
+  },
+  "props-a#5": {
+    "verdict": "REJECTED",
+    "notes": "a near copy of #6",
+    "at": "2026-12-01T23:42:55.434Z"
+  },
+  "props-a#6": {
+    "verdict": "ACCEPTED",
+    "notes": "basalt crag obstacle: tall broken columns, a different shape from the map's round basalt columns",
+    "at": "2026-12-01T23:42:55.483Z"
+  },
+  "props-a#7": {
+    "verdict": "REJECTED",
+    "notes": "a near copy of #6",
+    "at": "2026-12-01T23:42:55.535Z"
+  },
+  "props-a#8": {
+    "verdict": "REJECTED",
+    "notes": "lava boulder too close to the map's magma boulder; #9 kept",
+    "at": "2026-12-01T23:42:55.585Z"
+  },
+  "props-a#9": {
+    "verdict": "ACCEPTED",
+    "notes": "lava boulder obstacle: black rock split by glowing cracks",
+    "at": "2026-12-01T23:42:55.636Z"
+  },
+  "props-a#10": {
+    "verdict": "REJECTED",
+    "notes": "a near copy of the style image's sibling, the map's magma boulder",
+    "at": "2026-12-01T23:42:55.686Z"
+  },
+  "props-a#11": {
+    "verdict": "REJECTED",
+    "notes": "a near copy of #9 with weaker glow",
+    "at": "2026-12-01T23:42:55.736Z"
+  },
+  "props-a#12": {
+    "verdict": "REJECTED",
+    "notes": "a near copy of #13",
+    "at": "2026-12-01T23:42:55.787Z"
+  },
+  "props-a#13": {
+    "verdict": "ACCEPTED",
+    "notes": "cinder heap obstacle: dark rocks with red embers glowing between them",
+    "at": "2026-12-01T23:42:55.838Z"
+  },
+  "props-a#14": {
+    "verdict": "REJECTED",
+    "notes": "a near copy of #15",
+    "at": "2026-12-01T23:42:55.888Z"
+  },
+  "props-a#15": {
+    "verdict": "ACCEPTED",
+    "notes": "vent obstacle: a squat black rock chimney with a glowing red mouth",
+    "at": "2026-12-01T23:42:55.939Z"
+  },
+  "lava-a#8": {
+    "verdict": "ACCEPTED",
+    "notes": "lava crack decal: a thin jagged crack glowing orange, flat",
+    "at": "2026-12-01T23:42:56.013Z"
+  },
+  "lava-a#18": {
+    "verdict": "ACCEPTED",
+    "notes": "lava crack decal: a thin jagged crack glowing orange, flat",
+    "at": "2026-12-01T23:42:56.065Z"
+  },
+  "lava-a#43": {
+    "verdict": "ACCEPTED",
+    "notes": "lava crack decal: a thin jagged crack glowing orange, flat",
+    "at": "2026-12-01T23:42:56.116Z"
+  },
+  "lava-a#52": {
+    "verdict": "ACCEPTED",
+    "notes": "lava crack decal: a thin jagged crack glowing orange, flat",
+    "at": "2026-12-01T23:42:56.166Z"
+  },
+  "lava-a#0": {
+    "verdict": "REJECTED",
+    "notes": "lava pool decal reads as a glowing ball or coin on the field at native size; the lava-pool patch stands for pools",
+    "at": "2026-12-01T23:47:28.712Z"
+  },
+  "lava-a#45": {
+    "verdict": "REJECTED",
+    "notes": "lava pool decal reads as a glowing ball or coin on the field at native size; the lava-pool patch stands for pools",
+    "at": "2026-12-01T23:47:28.765Z"
+  },
+  "lava-a#1": {
+    "verdict": "ACCEPTED",
+    "notes": "cinder decal: scattered black cinders with one ember",
+    "at": "2026-12-01T23:42:56.321Z"
+  },
+  "lava-a#26": {
+    "verdict": "ACCEPTED",
+    "notes": "cinder decal: scattered black cinders with one ember",
+    "at": "2026-12-01T23:42:56.374Z"
+  },
+  "lava-a#4": {
+    "verdict": "ACCEPTED",
+    "notes": "obsidian chips decal: three glossy black chips",
+    "at": "2026-12-01T23:42:56.431Z"
+  },
+  "lava-a#24": {
+    "verdict": "ACCEPTED",
+    "notes": "obsidian chips decal: three glossy black chips",
+    "at": "2026-12-01T23:42:56.483Z"
+  },
+  "lava-a#9": {
+    "verdict": "ACCEPTED",
+    "notes": "ash drift decal: a small pale grey ash drift",
+    "at": "2026-12-01T23:42:56.552Z"
+  },
+  "lava-a#22": {
+    "verdict": "ACCEPTED",
+    "notes": "ash drift decal: a small pale grey ash drift",
+    "at": "2026-12-01T23:42:56.614Z"
+  },
+  "lava-a#39": {
+    "verdict": "ACCEPTED",
+    "notes": "pebble decal: a few tiny dark pebbles",
+    "at": "2026-12-01T23:42:56.675Z"
+  },
+  "lava-a#3": {
+    "verdict": "REJECTED",
+    "notes": "empty",
+    "at": "2026-12-01T23:42:56.734Z"
+  },
+  "lava-a#12": {
+    "verdict": "REJECTED",
+    "notes": "empty",
+    "at": "2026-12-01T23:42:56.797Z"
+  },
+  "lava-a#2": {
+    "verdict": "REJECTED",
+    "notes": "crack too thick and crossed, reads as a symbol (X or star)",
+    "at": "2026-12-01T23:42:56.856Z"
+  },
+  "lava-a#15": {
+    "verdict": "REJECTED",
+    "notes": "crack too thick and crossed, reads as a symbol (X or star)",
+    "at": "2026-12-01T23:42:56.915Z"
+  },
+  "lava-a#29": {
+    "verdict": "REJECTED",
+    "notes": "crack too thick and crossed, reads as a symbol (X or star)",
+    "at": "2026-12-01T23:42:56.973Z"
+  },
+  "lava-a#55": {
+    "verdict": "REJECTED",
+    "notes": "crack too thick and crossed, reads as a symbol (X or star)",
+    "at": "2026-12-01T23:42:57.032Z"
+  },
+  "lava-a#16": {
+    "verdict": "REJECTED",
+    "notes": "a near copy of an accepted crack",
+    "at": "2026-12-01T23:42:57.092Z"
+  },
+  "lava-a#32": {
+    "verdict": "REJECTED",
+    "notes": "a near copy of an accepted crack",
+    "at": "2026-12-01T23:42:57.153Z"
+  },
+  "lava-a#34": {
+    "verdict": "REJECTED",
+    "notes": "a near copy of an accepted crack",
+    "at": "2026-12-01T23:42:57.221Z"
+  },
+  "lava-a#56": {
+    "verdict": "REJECTED",
+    "notes": "a near copy of an accepted crack",
+    "at": "2026-12-01T23:42:57.282Z"
+  },
+  "lava-a#61": {
+    "verdict": "REJECTED",
+    "notes": "a near copy of an accepted crack",
+    "at": "2026-12-01T23:42:57.342Z"
+  },
+  "lava-a#13": {
+    "verdict": "REJECTED",
+    "notes": "lava pool near copy of #0 or #45; reads as a glowing ball when repeated",
+    "at": "2026-12-01T23:42:57.401Z"
+  },
+  "lava-a#20": {
+    "verdict": "REJECTED",
+    "notes": "lava pool near copy of #0 or #45; reads as a glowing ball when repeated",
+    "at": "2026-12-01T23:42:57.466Z"
+  },
+  "lava-a#23": {
+    "verdict": "REJECTED",
+    "notes": "lava pool near copy of #0 or #45; reads as a glowing ball when repeated",
+    "at": "2026-12-01T23:42:57.524Z"
+  },
+  "lava-a#28": {
+    "verdict": "REJECTED",
+    "notes": "lava pool near copy of #0 or #45; reads as a glowing ball when repeated",
+    "at": "2026-12-01T23:42:57.584Z"
+  },
+  "lava-a#37": {
+    "verdict": "REJECTED",
+    "notes": "lava pool near copy of #0 or #45; reads as a glowing ball when repeated",
+    "at": "2026-12-01T23:42:57.643Z"
+  },
+  "lava-a#41": {
+    "verdict": "REJECTED",
+    "notes": "lava pool near copy of #0 or #45; reads as a glowing ball when repeated",
+    "at": "2026-12-01T23:42:57.704Z"
+  },
+  "lava-a#59": {
+    "verdict": "REJECTED",
+    "notes": "lava pool near copy of #0 or #45; reads as a glowing ball when repeated",
+    "at": "2026-12-01T23:42:57.763Z"
+  },
+  "lava-a#10": {
+    "verdict": "REJECTED",
+    "notes": "near-empty specks, unreadable at native size",
+    "at": "2026-12-01T23:42:57.822Z"
+  },
+  "lava-a#14": {
+    "verdict": "REJECTED",
+    "notes": "near-empty specks, unreadable at native size",
+    "at": "2026-12-01T23:42:57.879Z"
+  },
+  "lava-a#27": {
+    "verdict": "REJECTED",
+    "notes": "near-empty specks, unreadable at native size",
+    "at": "2026-12-01T23:42:57.936Z"
+  },
+  "lava-a#40": {
+    "verdict": "REJECTED",
+    "notes": "near-empty specks, unreadable at native size",
+    "at": "2026-12-01T23:42:57.994Z"
+  },
+  "lava-a#42": {
+    "verdict": "REJECTED",
+    "notes": "near-empty specks, unreadable at native size",
+    "at": "2026-12-01T23:42:58.052Z"
+  },
+  "lava-a#58": {
+    "verdict": "REJECTED",
+    "notes": "near-empty specks, unreadable at native size",
+    "at": "2026-12-01T23:42:58.113Z"
+  },
+  "lava-a#11": {
+    "verdict": "REJECTED",
+    "notes": "obsidian chips near copy of #4 or #24",
+    "at": "2026-12-01T23:42:58.173Z"
+  },
+  "lava-a#19": {
+    "verdict": "REJECTED",
+    "notes": "obsidian chips near copy of #4 or #24",
+    "at": "2026-12-01T23:42:58.230Z"
+  },
+  "lava-a#25": {
+    "verdict": "REJECTED",
+    "notes": "obsidian chips near copy of #4 or #24",
+    "at": "2026-12-01T23:42:58.287Z"
+  },
+  "lava-a#30": {
+    "verdict": "REJECTED",
+    "notes": "obsidian chips near copy of #4 or #24",
+    "at": "2026-12-01T23:42:58.341Z"
+  },
+  "lava-a#36": {
+    "verdict": "REJECTED",
+    "notes": "obsidian chips near copy of #4 or #24",
+    "at": "2026-12-01T23:42:58.399Z"
+  },
+  "lava-a#44": {
+    "verdict": "REJECTED",
+    "notes": "obsidian chips near copy of #4 or #24",
+    "at": "2026-12-01T23:42:58.455Z"
+  },
+  "lava-a#46": {
+    "verdict": "REJECTED",
+    "notes": "obsidian chips near copy of #4 or #24",
+    "at": "2026-12-01T23:42:58.513Z"
+  },
+  "lava-a#49": {
+    "verdict": "REJECTED",
+    "notes": "obsidian chips near copy of #4 or #24",
+    "at": "2026-12-01T23:42:58.573Z"
+  },
+  "lava-a#50": {
+    "verdict": "REJECTED",
+    "notes": "obsidian chips near copy of #4 or #24",
+    "at": "2026-12-01T23:42:58.632Z"
+  },
+  "lava-a#60": {
+    "verdict": "REJECTED",
+    "notes": "obsidian chips near copy of #4 or #24",
+    "at": "2026-12-01T23:42:58.695Z"
+  },
+  "lava-a#5": {
+    "verdict": "REJECTED",
+    "notes": "ash drift near copy of #9 or #22",
+    "at": "2026-12-01T23:42:58.754Z"
+  },
+  "lava-a#17": {
+    "verdict": "REJECTED",
+    "notes": "ash drift near copy of #9 or #22",
+    "at": "2026-12-01T23:42:58.811Z"
+  },
+  "lava-a#21": {
+    "verdict": "REJECTED",
+    "notes": "ash drift near copy of #9 or #22",
+    "at": "2026-12-01T23:42:58.867Z"
+  },
+  "lava-a#33": {
+    "verdict": "REJECTED",
+    "notes": "ash drift near copy of #9 or #22",
+    "at": "2026-12-01T23:42:58.924Z"
+  },
+  "lava-a#35": {
+    "verdict": "REJECTED",
+    "notes": "ash drift near copy of #9 or #22",
+    "at": "2026-12-01T23:42:58.985Z"
+  },
+  "lava-a#48": {
+    "verdict": "REJECTED",
+    "notes": "ash drift near copy of #9 or #22",
+    "at": "2026-12-01T23:42:59.046Z"
+  },
+  "lava-a#51": {
+    "verdict": "REJECTED",
+    "notes": "ash drift near copy of #9 or #22",
+    "at": "2026-12-01T23:42:59.111Z"
+  },
+  "lava-a#53": {
+    "verdict": "REJECTED",
+    "notes": "ash drift near copy of #9 or #22",
+    "at": "2026-12-01T23:42:59.174Z"
+  },
+  "lava-a#54": {
+    "verdict": "REJECTED",
+    "notes": "ash drift near copy of #9 or #22",
+    "at": "2026-12-01T23:42:59.234Z"
+  },
+  "lava-a#57": {
+    "verdict": "REJECTED",
+    "notes": "ash drift near copy of #9 or #22",
+    "at": "2026-12-01T23:42:59.291Z"
+  },
+  "lava-a#62": {
+    "verdict": "REJECTED",
+    "notes": "ash drift near copy of #9 or #22",
+    "at": "2026-12-01T23:42:59.350Z"
+  },
+  "lava-a#6": {
+    "verdict": "REJECTED",
+    "notes": "faint pebbles, near copies of #39",
+    "at": "2026-12-01T23:42:59.409Z"
+  },
+  "lava-a#7": {
+    "verdict": "REJECTED",
+    "notes": "faint pebbles, near copies of #39",
+    "at": "2026-12-01T23:42:59.472Z"
+  },
+  "lava-a#31": {
+    "verdict": "REJECTED",
+    "notes": "faint pebbles, near copies of #39",
+    "at": "2026-12-01T23:42:59.535Z"
+  },
+  "lava-a#47": {
+    "verdict": "REJECTED",
+    "notes": "faint pebbles, near copies of #39",
+    "at": "2026-12-01T23:42:59.601Z"
+  },
+  "lava-a#63": {
+    "verdict": "REJECTED",
+    "notes": "faint pebbles, near copies of #39",
+    "at": "2026-12-01T23:42:59.660Z"
+  },
+  "crust-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "ash patch: a flat pale grey ash drift with ragged lobes",
+    "at": "2026-12-01T23:42:59.724Z"
+  },
+  "crust-a#5": {
+    "verdict": "ACCEPTED",
+    "notes": "lava crust patch: black cooled crust with glowing cracks, ragged lobes",
+    "at": "2026-12-01T23:42:59.784Z"
+  },
+  "crust-a#9": {
+    "verdict": "ACCEPTED",
+    "notes": "lava pool patch: a small kidney-shaped pool of molten lava with a crust rim",
+    "at": "2026-12-01T23:42:59.851Z"
+  },
+  "crust-a#15": {
+    "verdict": "ACCEPTED",
+    "notes": "ash and crust patch: grey ash drift over a corner of cracked crust",
+    "at": "2026-12-01T23:42:59.913Z"
+  },
+  "crust-a#1": {
+    "verdict": "REJECTED",
+    "notes": "a C shape, reads as a letter or a moon",
+    "at": "2026-12-01T23:42:59.971Z"
+  },
+  "crust-a#2": {
+    "verdict": "REJECTED",
+    "notes": "separate lumps that read as rocks, not a patch",
+    "at": "2026-12-01T23:43:00.036Z"
+  },
+  "crust-a#12": {
+    "verdict": "REJECTED",
+    "notes": "separate lumps that read as rocks, not a patch",
+    "at": "2026-12-01T23:43:00.096Z"
+  },
+  "crust-a#3": {
+    "verdict": "REJECTED",
+    "notes": "blocky cut right edge",
+    "at": "2026-12-01T23:43:00.159Z"
+  },
+  "crust-a#4": {
+    "verdict": "REJECTED",
+    "notes": "a round cracked ball, reads as a boulder from above",
+    "at": "2026-12-01T23:43:00.223Z"
+  },
+  "crust-a#6": {
+    "verdict": "REJECTED",
+    "notes": "cobbled tiles, reads as paving",
+    "at": "2026-12-01T23:43:00.279Z"
+  },
+  "crust-a#7": {
+    "verdict": "REJECTED",
+    "notes": "a diagonal strip cut off at the image edges",
+    "at": "2026-12-01T23:43:00.340Z"
+  },
+  "crust-a#8": {
+    "verdict": "REJECTED",
+    "notes": "a starburst splat, reads as an explosion",
+    "at": "2026-12-01T23:43:00.399Z"
+  },
+  "crust-a#10": {
+    "verdict": "REJECTED",
+    "notes": "a starburst splat, reads as an explosion",
+    "at": "2026-12-01T23:43:00.455Z"
+  },
+  "crust-a#14": {
+    "verdict": "REJECTED",
+    "notes": "a starburst splat, reads as an explosion",
+    "at": "2026-12-01T23:43:00.513Z"
+  },
+  "crust-a#11": {
+    "verdict": "REJECTED",
+    "notes": "a crescent, reads as a moon",
+    "at": "2026-12-01T23:43:00.574Z"
+  },
+  "crust-a#13": {
+    "verdict": "REJECTED",
+    "notes": "a dense crust slab with a hard square outline; #5 kept",
+    "at": "2026-12-01T23:43:00.638Z"
+  },
+  "cones-f#0": {
+    "verdict": "ACCEPTED",
+    "notes": "a long chain of jagged black basalt peaks with a lit left flank and one lava trickle; used cropped to x 165-511, rows 11-81 (a sun, a tiny figure, ember specks above and a ground strip below are cut away)",
+    "at": "2026-12-01T23:46:36.584Z"
+  },
+  "cones-h#0": {
+    "verdict": "REJECTED",
+    "notes": "a smoke plume from the crater into a ceiling of ash clouds, a sun, and spiky cones with little flames",
+    "at": "2026-12-01T23:46:36.648Z"
+  },
+  "cones-i#0": {
+    "verdict": "REJECTED",
+    "notes": "four cones under smoke plumes, a sun and cream clouds baked in",
+    "at": "2026-12-01T23:46:36.721Z"
+  },
+  "cones-j#0": {
+    "verdict": "ACCEPTED",
+    "notes": "two flat-topped dark volcanoes with thin lava streams, calm and simple; used cropped to x 216-487, rows 42-112 (a sun at the left and a ground strip below are cut away)",
+    "at": "2026-12-01T23:46:36.789Z"
+  },
+  "ash-b#0": {
+    "verdict": "ACCEPTED",
+    "notes": "a chunky dark ash cloud with a faint ember rim along its edge; suits the red volcanic sky",
+    "at": "2026-12-01T23:46:36.853Z"
+  }
+}
