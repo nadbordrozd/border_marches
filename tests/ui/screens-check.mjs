@@ -1081,29 +1081,13 @@ async function adventureAim() {
   );
   if (!open) return skip("adventure-aim", "the spellbook did not open");
   await openBookTab("Adventure");
-  // Rows with their own aim button (before bzc.63), or a grid of cells
-  // whose detail pane holds the aim button (bzc.63): select each castable
-  // cell until one offers "Aim on the map".
+  // Bead bzc.234: a click on a castable page aimed on the map picks it
+  // (no "Aim on the map" button any more); the book closes and it aims.
   const spell = await evaluate(`(async () => {
-    const aimText = /^(Aim on the map|Choose a cell)/;
-    for (const row of document.querySelectorAll('.gm-book-spell')) {
-      const b = [...row.querySelectorAll('button')].find((x) => !x.disabled && aimText.test(x.textContent.trim()));
-      if (!b) continue;
-      const name = row.querySelector('b, strong, .gm-book-name')?.textContent ?? row.textContent.slice(0, 30);
-      b.click();
-      return name;
-    }
-    for (const cell of document.querySelectorAll('.gm-book-cell:not(.gm-book-off)')) {
-      cell.click();
-      await new Promise((r) => setTimeout(r, 60));
-      const b = [...document.querySelectorAll('.gm-book-aim, .gm-book-detail button')]
-        .find((x) => !x.disabled && aimText.test(x.textContent.trim()));
-      if (!b) continue;
-      const name = cell.querySelector('.gm-book-cell-name')?.textContent ?? cell.dataset.spell;
-      b.click();
-      return name;
-    }
-    return null;
+    const cell = document.querySelector(".gm-book-cell[data-aim='map']:not(.gm-book-off)");
+    if (!cell) return null;
+    cell.click();
+    return cell.querySelector('.sb-name')?.textContent ?? cell.dataset.spell;
   })()`);
   if (spell === null) {
     await escape();
@@ -1978,16 +1962,20 @@ const hexPoints = () =>
     return out;
   })()`);
 
-/** A castable battle page (greyed ones carry aria-disabled since bzc.63). */
-const READY_PAGE = "button.bm-spell.bm-st-ready:not([aria-disabled='true'])";
+/**
+ * A castable battle page (greyed ones carry aria-disabled since bzc.63)
+ * that is aimed: since bzc.234 a page with no target casts on its click.
+ */
+const READY_PAGE =
+  "button.bm-spell.bm-st-ready:not([aria-disabled='true']):not([data-aim='none'])";
 
 /** What the pointer shows while a spell is chosen. */
 const castHover = () =>
   evaluate(`(() => {
     const tip = document.querySelector('.bm-tip');
     const text = tip && !tip.hidden ? tip.innerText : '';
-    const pv = document.querySelector('.bm-cast-preview.bm-hovered');
-    return { text, hovered: Boolean(pv), refused: Boolean(pv?.querySelector('.bm-cast-refused')) };
+    // Bead bzc.234: the forecast is the target's tooltip, ending in "Click to cast".
+    return { text, hovered: /Click to cast/.test(text), refused: /^Cannot:/m.test(text) };
   })()`);
 
 /**

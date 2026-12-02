@@ -747,7 +747,7 @@
   color: #d8ccb0;
 }
 
-/* Spellbook and cast panel (src/ui/battle/spellbook.ts, RULES_V2 2.4). */
+/* Spellbook and cast strip (src/ui/battle/spellbook.ts, RULES_V2 2.4). */
 
 /*
  * Docked to the left of the field (bead bzc.63, UI2-13): about half the
@@ -815,7 +815,7 @@
 }
 
 .bm-book .sb-head {
-  padding-right: 96px;
+  align-items: center;
 }
 
 .bm-book .sb-title {
@@ -830,6 +830,54 @@
 @media (max-height: 900px) {
   .bm-book .sb-legend {
     display: none;
+  }
+}
+
+/*
+ * Bead bzc.234: the cards carry their effect in a line, so the pages are
+ * taller; on a short window (1280x800, a 1024x768 tablet) the detail strip
+ * goes beside the pages instead of under them, where it would be cut off.
+ * The head puts the status under the title so the switches and Close fit
+ * above the pages; the detail column is as tall as the book and scrolls
+ * inside itself.
+ */
+@media (max-height: 900px) and (min-width: 960px) {
+  .bm-book {
+    top: 4px;
+    max-height: calc(100% - 8px);
+    padding: 5px 8px;
+    flex-direction: row;
+    align-items: stretch;
+  }
+
+  .bm-book .sb-book {
+    gap: 2px;
+  }
+
+  .bm-book > .bm-book-detail {
+    width: 250px;
+    max-height: none;
+    contain: size;
+  }
+
+  .bm-book .sb-head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: 10px;
+  }
+
+  .bm-book .sb-title {
+    grid-area: 1 / 1;
+  }
+
+  .bm-book .sb-status {
+    grid-area: 2 / 1;
+  }
+
+  .bm-book .bm-book-headbox {
+    grid-area: 1 / 2 / 3 / 3;
+    margin-left: 0;
   }
 }
 /* The pointed page in full: name, cost, effect, target, why not. */
@@ -905,6 +953,14 @@
   color: #e8dcc0;
 }
 
+/* The details line under the sentence (bead bzc.235), smaller. */
+.bm-spell-more {
+  margin-top: 2px;
+  font-size: 11px;
+  line-height: 1.35;
+  color: #b8ad98;
+}
+
 /* The target-type line: a pictogram and plain words. */
 .bm-spell-target {
   display: flex;
@@ -951,6 +1007,97 @@
 .bm-cast-prompt {
   margin: 4px 0;
   color: #ffd65c;
+}
+
+/*
+ * The cast strip (bead bzc.234): over the sky above the field, where no
+ * hex lies, so it never hides a target. One line says the spell, its cost
+ * and what to click; a second, only when needed, holds the chips of a
+ * choice and Echo and Fuel. There is no Cast button: the click casts.
+ */
+.bm-cast.bm-cast-strip {
+  top: 4px;
+  left: 50%;
+  width: max-content;
+  max-width: min(860px, calc(100% - 16px));
+  max-height: 40%;
+  padding: 4px 8px;
+  transform: translateX(-50%);
+}
+
+.bm-strip-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 8px;
+}
+
+.bm-strip-head .bm-cast-prompt {
+  margin: 0;
+}
+
+.bm-strip-cost {
+  font-size: 12px;
+  color: #9cc8ff;
+}
+
+.bm-strip-buttons {
+  display: flex;
+  gap: 4px;
+  margin-left: auto;
+}
+
+.bm-strip-buttons .bm-btn {
+  min-width: 0;
+  padding: 3px 8px;
+  font-size: 12px;
+}
+
+.bm-cast-strip .bm-strip-more {
+  margin: 4px 0 0;
+  column-gap: 8px;
+}
+
+.bm-cast-strip .bm-cast-sum,
+.bm-cast-strip .bm-cast-refused {
+  font-size: 12px;
+}
+
+.bm-cast-strip .bm-cast-effect {
+  width: auto;
+}
+
+.bm-toggle:disabled {
+  cursor: default;
+  opacity: 0.5;
+}
+
+/* A finger needs bigger targets (bead bzc.223). */
+@media (hover: none) and (pointer: coarse) {
+  .bm-strip-buttons .bm-btn,
+  .bm-cast-strip .bm-toggle,
+  .bm-book .bm-cast-switch,
+  .bm-book .bm-book-close {
+    min-height: 40px;
+    padding: 4px 12px;
+  }
+}
+
+/* The book head's Echo and Fuel beside Close. */
+.bm-book-headbox {
+  display: flex;
+  margin-left: auto;
+  align-items: center;
+  gap: 6px;
+}
+
+.bm-book-headbox .bm-book-close {
+  position: static;
+}
+
+.bm-book-forecast {
+  color: #ffb070;
+  font-weight: bold;
 }
 
 .bm-cast-preview {

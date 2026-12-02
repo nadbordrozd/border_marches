@@ -11,7 +11,12 @@ import type { GameState, HeroState } from "../../src/core/game/index.ts";
 import { cloneState } from "../../src/core/game/state.ts";
 import { withHeroMagic } from "../../src/core/magic/index.ts";
 import { ICON_FRAMES } from "../../src/assets/icons.ts";
-import { bookPages, castable, shortReason } from "../../src/ui/spellbook.ts";
+import {
+  bookPages,
+  castable,
+  pickKind,
+  shortReason,
+} from "../../src/ui/spellbook.ts";
 import {
   bookGroups,
   bookOrder,
@@ -85,6 +90,23 @@ describe("the adventure book", () => {
     // An adventure scroll is on the Adventure tab, marked as a scroll.
     expect(adventure.some((p) => p.id === "dowse" && p.scroll)).toBe(true);
     expect(adventure.some((p) => p.id === "lullaby")).toBe(false);
+  });
+
+  it("casts on a click, aims on the map, or asks in the pane (bzc.234)", () => {
+    const s = learn(
+      ["green-road", "parley", "saved-hour", "tow-line", "nettle"],
+      [],
+    );
+    const { adventure, battle } = bookPages(s, hero(s));
+    const kind = (id: string): string =>
+      pickKind([...adventure, ...battle].find((p) => p.id === id)!);
+    // No target: the click casts; a map target: the click aims, the next
+    // click on the map casts; an amount or destination: the pane asks.
+    expect(kind("green-road")).toBe("cast");
+    expect(kind("parley")).toBe("map");
+    expect(kind("saved-hour")).toBe("pane");
+    expect(kind("tow-line")).toBe("pane");
+    expect(kind("nettle")).toBe("battle");
   });
 
   it("says why a page is greyed in two words", () => {

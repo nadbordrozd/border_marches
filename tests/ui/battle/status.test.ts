@@ -184,7 +184,8 @@ describe("statusLine", () => {
 
   it("cast, choosing a target: the prompt with the spell's name", () => {
     expect(statusLine(field(), { kind: "act", act: NETTLE })).toEqual({
-      text: "Choose an enemy stack for Nettle (Esc to cancel)",
+      // Bead bzc.234: a field pick names the click ("Choose" was vague).
+      text: "Click an enemy stack for Nettle (Esc to cancel)",
       tone: "idle",
     });
     // A prompt with more steps keeps its words after the name.
@@ -193,15 +194,16 @@ describe("statusLine", () => {
       act: { ...NETTLE, prompt: "Choose a stack, then one of its conditions." },
     });
     expect(two.text).toBe(
-      "Nettle: choose a stack, then one of its conditions (Esc to cancel)",
+      "Nettle: click a stack, then one of its conditions (Esc to cancel)",
     );
-    // A pick made in the side panel says so.
-    const panel = statusLine(field(), {
+    // A pick among the strip's buttons says what to do (bzc.234: the cast
+    // panel is gone, so "in the panel" no longer points anywhere).
+    const strip = statusLine(field(), {
       kind: "act",
-      act: { ...NETTLE, prompt: "Choose +2 or −2", pickIn: "panel" },
+      act: { ...NETTLE, prompt: "Choose +2 or −2", pickIn: "strip" },
     });
-    expect(panel.text).toBe(
-      "Choose +2 or −2 for Nettle in the panel (Esc to cancel)",
+    expect(strip.text).toBe(
+      "Choose +2 or −2 for Nettle: click one at the top (Esc to cancel)",
     );
   });
 

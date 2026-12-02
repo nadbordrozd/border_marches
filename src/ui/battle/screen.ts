@@ -104,6 +104,7 @@ import { getCreature } from "../../data/creatures.ts";
 import {
   castAction,
   castPreview,
+  castSteps,
   creatureBook,
   echoOptions,
   fuelOptions,
@@ -114,7 +115,24 @@ import {
   stepPrompt,
 } from "./magic.ts";
 import type { BookEntry, CastPreview, ConditionOption } from "./magic.ts";
-import { renderBook, renderCastPanel } from "./spellbook.ts";
+import { renderBook, renderCastStrip } from "./spellbook.ts";
+import type { StripSwitch } from "./spellbook.ts";
+import {
+  SWITCH_OFF,
+  bookPick,
+  castOptions,
+  cycleSwitch,
+  fieldInput,
+  optionInput,
+  switchChoice,
+  toggleSwitch,
+} from "./cast-flow.ts";
+import type {
+  CastContext,
+  CastInput,
+  CastOption,
+  CastSwitch,
+} from "./cast-flow.ts";
 import {
   isAdventureSpell,
   isBattleSpell,
@@ -211,16 +229,26 @@ interface AfterStep {
   preview: CastPreview;
 }
 
-/** A cast being aimed (RULES_V2 2.4): the page, targets, Echo and Fuel. */
+/**
+ * A cast being aimed (RULES_V2 2.4, bead bzc.234): the page and its
+ * targets; the click that completes them casts (cast-flow.ts).
+ */
 interface Casting {
   readonly entry: BookEntry;
   targets: ActTarget[];
   /** A condition step: the stack whose conditions are offered. */
   pickFor: StackId | null;
-  echo: ConditionRef | null;
-  fuel: ConditionRef | null;
+  /** The strip's chips (a condition, +2 or -2), when the step has them. */
+  options: CastOption[];
+  /** The chip pointed at, or tapped once by finger, or null. */
+  optionOn: number | null;
   /** The valid target under the pointer; the rehearsal when it is the last. */
-  hover: { target: ActTarget; preview: CastPreview | null } | null;
+  hover: {
+    target: ActTarget;
+    /** The complete targets when this one is the last, else null. */
+    full: readonly ActTarget[] | null;
+    preview: CastPreview | null;
+  } | null;
   /** Every valid target of the next step (spell-targets.ts). */
   choices: CastChoice[];
   /** The targets the choices were computed for. */
@@ -324,6 +352,13 @@ export interface BattleHook {
   armed(): string | null;
   /** What the pointer or the last tap means on the field. */
   intent(): HoverIntent["kind"];
+  /** The cast being aimed: its page, chosen targets and next step. */
+  cast(): {
+    readonly spell: string;
+    readonly targets: readonly ActTarget[];
+    readonly step: string | null;
+    readonly pickFor: StackId | null;
+  } | null;
 }
 
 declare global {
@@ -356,6 +391,18 @@ class BattleScreen {
   private readonly book = el("div", "bm-book");
   private readonly castBox = el("div", "bm-cast");
   private casting: Casting | null = null;
+  /** Echo and Fuel, armed for the next cast (E and F; bead bzc.234). */
+  private switches: { echo: CastSwitch; fuel: CastSwitch } = {
+    echo: SWITCH_OFF,
+    fuel: SWITCH_OFF,
+  };
+  /** The open book's handle: redraws its detail when a switch changes. */
+  private bookView: { refresh(): void } | null = null;
+  /** The book head's Echo and Fuel buttons. */
+  private readonly bookSwitchEls = new Map<
+    "echo" | "fuel",
+    HTMLButtonElement
+  >();
   /** The action bar as last computed, and what it was computed for. */
   private bar: BarAction[] = [];
   private barFor: { state: BattleState; ctx: string } | null = null;
@@ -553,6 +600,17 @@ class BattleScreen {
       state: () => this.state,
       armed: () => this.tapConfirm.current(),
       intent: () => this.intent.kind,
+      cast: () => {
+        const c = this.casting;
+        return c === null
+          ? null
+          : {
+              spell: c.entry.id,
+              targets: [...c.targets],
+              step: nextStep(c.entry.id, c.targets),
+              pickFor: c.pickFor,
+            };
+      },
     };
     this.cleanup.push(() => {
       delete window.__bmBattle;
@@ -940,7 +998,7 @@ class BattleScreen {
       return;
     }
     if (this.casting) {
-      this.castClick();
+      this.castClick(isTouch(e));
       return;
     }
     const it = this.intent;
@@ -959,8 +1017,8 @@ class BattleScreen {
    * What a tap at the pointer would do, as a TapConfirm key (bead
    * bzc.223): the exact action (so a tap on another side of an enemy, an
    * attack from elsewhere, previews again); null when a tap does nothing
-   * there; "direct" while a spell is aimed, whose taps only choose targets
-   * (the Cast button does it).
+   * there; "direct" while a spell is aimed: its own rules (cast-flow.ts)
+   * preview the tap that would cast and act on the others at once.
    */
   private tapKey(): string | null {
     if (this.casting) return "direct";
@@ -1038,7 +1096,17 @@ class BattleScreen {
     } else if (e.key === "Enter") {
       if (this.aiming) this.aimUse();
       else if (this.afterStep) this.commitPlayer(this.afterStep.attack);
-      else if (this.casting) this.castNow();
+      else if (this.casting) {
+        // As a click on the pointed chip or target (bead bzc.234).
+        const c = this.casting;
+        if (c.optionOn !== null) this.castOption(c.optionOn, false);
+        else this.castClick(false);
+      }
+    } else if (
+      (e.key === "e" || e.key === "E" || e.key === "f" || e.key === "F") &&
+      (this.casting !== null || !this.book.hidden)
+    ) {
+      this.pressSwitch(e.key.toLowerCase() === "e" ? "echo" : "fuel", true);
     } else if (/^[1-9cChH]$/.test(e.key)) {
       const a = actionForKey(this.bar, e.key);
       if (a) this.onBarPress(a);
@@ -1452,6 +1520,38 @@ class BattleScreen {
       for (const s of p.summary.slice(0, 4))
         lines.push(el("div", "bm-tip-act", s));
     }
+    // Echo and Fuel on this target: what the armed ones do, or that the
+    // key would arm one (bead bzc.234).
+    const full = c.hover?.full ?? null;
+    if (p !== null && p.legal && full !== null) {
+      for (const s of this.switchLines(c.entry, full))
+        lines.push(el("div", "bm-tip-cond", s));
+      const x = this.castExtras(c.entry, full);
+      const touch = isTouch();
+      const can = [
+        ...(x.echo.length > 0 && !this.switches.echo.on
+          ? [touch ? "Echo" : "E: Echo"]
+          : []),
+        ...(x.fuel.length > 0 && !this.switches.fuel.on
+          ? [touch ? "Fuel" : "F: Fuel"]
+          : []),
+      ];
+      if (can.length > 0)
+        lines.push(
+          el(
+            "div",
+            "bm-tip-none",
+            `${can.join(" · ")} possible${touch ? " (its switch above)" : ""}`,
+          ),
+        );
+      lines.push(
+        el(
+          "div",
+          "bm-tip-none",
+          isTouch() ? "Tap again to cast" : "Click to cast",
+        ),
+      );
+    }
     return { hex: at, lines };
   }
 
@@ -1676,6 +1776,15 @@ class BattleScreen {
     this.casting = null;
     this.afterStep = null;
     const mode = startMode(this.state, kind, id);
+    // An act with no target (Tinderbox) is used on the press (bead
+    // bzc.234): there is nothing to aim, so nothing to confirm.
+    if (isFull(this.state, mode) && isComplete(this.state, mode)) {
+      const action = modeAction(this.state, mode, mode.targets, null);
+      if (castPreview(this.state, action).legal) {
+        this.commitPlayer(action);
+        return;
+      }
+    }
     this.aiming = {
       bar,
       mode,
@@ -1896,6 +2005,7 @@ class BattleScreen {
             ? `· ${who}' shot`
             : `· ${who}' ability${abilityDef(mode.id).everyTurn ? ", every turn" : ", once per battle"}`;
     const usePreview = a.hover?.preview ?? preview;
+    this.castBox.classList.remove("bm-cast-strip");
     renderActPanel(
       this.castBox,
       {
@@ -1908,7 +2018,8 @@ class BattleScreen {
         preview: usePreview,
         hovered: (a.hover?.preview ?? null) !== null,
         chosen,
-        // An act with no targets (Tinderbox) is used from the panel.
+        // An act with no targets (Tinderbox) is used on the bar press
+        // (startAim); the box's Use stays for a press that could not.
         canUse:
           complete &&
           (preview?.legal ?? false) &&
@@ -2005,6 +2116,7 @@ class BattleScreen {
     );
     const def = id ? abilityDef(id) : null;
     const icon: ActionIcon = { glyph: "↺" };
+    this.castBox.classList.remove("bm-cast-strip");
     renderActPanel(
       this.castBox,
       {
@@ -2429,7 +2541,7 @@ class BattleScreen {
             : step === "choice"
               ? "Choose +2 or −2"
               : stepPrompt(c.entry.id, c.targets),
-      pickIn: panel ? "panel" : "field",
+      pickIn: panel ? "strip" : "field",
       valid:
         step === "stack" || step === "hex"
           ? live.length
@@ -2467,7 +2579,7 @@ class BattleScreen {
       name: modeName(mode),
       verb: "Use",
       prompt: full ? null : modePrompt(s, mode),
-      pickIn: kind === "condition" && mode.pickFor !== null ? "panel" : "field",
+      pickIn: kind === "condition" && mode.pickFor !== null ? "box" : "field",
       valid: full ? null : a.choices.length,
       noTarget: a.bar.reason,
       hover,
@@ -2555,7 +2667,26 @@ class BattleScreen {
     const magic = side ? this.state.sides[side].magic : undefined;
     const active = activeStack(this.state);
     const own = withTargetStatus(this.state, creatureBook(this.state));
-    renderBook(
+    this.bookSwitchEls.clear();
+    const head: HTMLElement[] = [];
+    if (magic && this.anyCondition())
+      for (const kind of ["echo", "fuel"] as const) {
+        const b = el(
+          "button",
+          "bm-toggle bm-cast-switch",
+          kind === "echo" ? "Echo (E)" : "Fuel (F)",
+        );
+        b.type = "button";
+        b.dataset["switch"] = kind;
+        b.title =
+          kind === "echo"
+            ? "Echo (free): the next cast also lengthens a condition of an allied school on a stack it touches."
+            : "Fuel (once a battle): the next cast burns a condition of an opposed school on a stack it touches to double its size.";
+        b.addEventListener("click", () => this.pressSwitch(kind, false));
+        this.bookSwitchEls.set(kind, b);
+        head.push(b);
+      }
+    this.bookView = renderBook(
       this.book,
       {
         title: `${(side && this.setup[side]?.hero?.name) || "Hero"}'s spellbook`,
@@ -2601,26 +2732,152 @@ class BattleScreen {
       },
       (entry) => this.startCast(entry),
       () => this.closeBook(),
+      {
+        // A page with no target casts on the click: say what it will do.
+        forecast: (e) =>
+          bookPick(castSteps(e.id)) === "cast"
+            ? [...this.castForecast(e, []), ...this.switchLines(e, [])]
+            : null,
+        head,
+      },
     );
+    this.syncBookSwitches();
     this.book.hidden = false;
     this.refreshButtons();
   }
 
-  private closeBook(): void {
+  /**
+   * Closes the book. Echo and Fuel armed in it are dropped unless a cast
+   * follows (`keep`).
+   */
+  private closeBook(keep = false): void {
     this.book.hidden = true;
+    this.bookView = null;
+    if (!keep && this.casting === null) this.resetSwitches();
     this.refreshButtons();
   }
 
+  private resetSwitches(): void {
+    this.switches = { echo: SWITCH_OFF, fuel: SWITCH_OFF };
+  }
+
+  /** Any condition on the field: only then can Echo or Fuel do anything. */
+  private anyCondition(): boolean {
+    return this.state.stacks.some((s) => isAlive(s) && s.conditions.length > 0);
+  }
+
+  /** The book's Echo and Fuel buttons show the switches. */
+  private syncBookSwitches(): void {
+    for (const [kind, b] of this.bookSwitchEls) {
+      b.classList.toggle("bm-on", this.switches[kind].on);
+      b.disabled = kind === "fuel" && !this.fuelLeft();
+    }
+  }
+
+  /** The hero may still Fuel a cast this battle. */
+  private fuelLeft(): boolean {
+    const side = activeStack(this.state)?.side;
+    const magic = side ? this.state.sides[side].magic : undefined;
+    return magic ? magic.fuelUsed < magic.fuelMax : false;
+  }
+
+  /** The Echo and Fuel options of a cast through `targets` (hero spells). */
+  private castExtras(
+    entry: BookEntry,
+    targets: readonly ActTarget[],
+  ): { echo: ConditionOption[]; fuel: ConditionOption[] } {
+    const spell = entry.source === "page" || entry.source === "scroll";
+    if (!spell || this.state.activeStackId === null)
+      return { echo: [], fuel: [] };
+    return {
+      echo: echoOptions(this.state, entry.id, targets),
+      fuel:
+        entry.fuel !== null && this.fuelLeft()
+          ? fuelOptions(this.state, entry.id, targets)
+          : [],
+    };
+  }
+
+  /** The cast through `targets`, with the armed Echo and Fuel options. */
+  private castActionFor(
+    entry: BookEntry,
+    targets: readonly ActTarget[],
+  ): BattleAction {
+    const x = this.castExtras(entry, targets);
+    return castAction(this.state, entry, targets, {
+      echo: switchChoice(this.switches.echo, x.echo)?.ref ?? null,
+      fuel: switchChoice(this.switches.fuel, x.fuel)?.ref ?? null,
+    });
+  }
+
+  /** What the cast through `targets` would do, in short lines. */
+  private castForecast(
+    entry: BookEntry,
+    targets: readonly ActTarget[],
+  ): string[] {
+    const p = castPreview(this.state, this.castActionFor(entry, targets));
+    if (!p.legal) return [`Cannot: ${p.message ?? "refused"}`];
+    return p.summary.length > 0 ? [...p.summary] : p.lines.slice(1, 3);
+  }
+
+  /** What the armed Echo and Fuel do on the cast through `targets`. */
+  private switchLines(
+    entry: BookEntry,
+    targets: readonly ActTarget[],
+  ): string[] {
+    const x = this.castExtras(entry, targets);
+    const out: string[] = [];
+    for (const kind of ["echo", "fuel"] as const) {
+      if (!this.switches[kind].on) continue;
+      const name = kind === "echo" ? "Echo" : "Fuel";
+      out.push(
+        switchChoice(this.switches[kind], x[kind])?.effect ??
+          `${name}: nothing to ${name.toLowerCase()} on this cast`,
+      );
+    }
+    return out;
+  }
+
+  /**
+   * E or F, or the strip's or book's toggle (bead bzc.234): arms Echo or
+   * Fuel for the cast. The key over a target with several options steps
+   * through them, then off.
+   */
+  private pressSwitch(kind: "echo" | "fuel", byKey: boolean): void {
+    if (kind === "fuel" && !this.fuelLeft()) return;
+    const now = this.switches[kind];
+    let count = 0;
+    const c = this.casting;
+    const full = c ? this.pointedFull(c) : null;
+    if (c && full !== null) count = this.castExtras(c.entry, full)[kind].length;
+    const next = byKey ? cycleSwitch(now, count) : toggleSwitch(now);
+    this.switches = { ...this.switches, [kind]: next };
+    if (c) {
+      // Re-rehearse the pointed target with the new switch.
+      c.hover = null;
+      this.updateHover();
+      this.refreshCast();
+    }
+    this.bookView?.refresh();
+    this.syncBookSwitches();
+  }
+
   private startCast(entry: BookEntry): void {
-    this.closeBook();
+    this.closeBook(true);
     this.aiming = null;
     this.afterStep = null;
+    this.tapConfirm.reset();
+    // A spell with no target casts on the pick (bead bzc.234).
+    if (bookPick(castSteps(entry.id)) === "cast") {
+      if (!this.castWith(entry, [])) this.resetSwitches();
+      return;
+    }
     this.casting = {
       entry,
       targets: [],
       pickFor: null,
-      echo: null,
-      fuel: null,
+      options: [],
+      optionOn: null,
       hover: null,
       choices: [],
       choicesFor: "",
@@ -2634,6 +2891,8 @@ class BattleScreen {
   private cancelCast(): void {
     this.casting = null;
     this.castBox.hidden = true;
+    this.resetSwitches();
+    this.tapConfirm.reset();
     this.updateHover();
     this.refreshButtons();
   }
@@ -2648,23 +2907,37 @@ class BattleScreen {
       // A line's third hex follows from the second: drop both.
       if (this.isLine(c) && c.targets.length === 2) c.targets.pop();
     }
-    c.echo = null;
-    c.fuel = null;
+    c.optionOn = null;
+    c.hover = null;
+    c.notice = null;
+    this.tapConfirm.reset();
     this.refreshCast();
+    this.updateHover();
   }
 
-  private castNow(): void {
-    const c = this.casting;
-    if (!c || !this.pendingAction || this.animating) return;
-    if (nextStep(c.entry.id, c.targets) !== null) return;
-    const action = castAction(this.state, c.entry, c.targets, {
-      echo: c.echo,
-      fuel: c.fuel,
-    });
-    if (!castPreview(this.state, action).legal) return;
+  /**
+   * Casts through `targets` now, with the armed Echo and Fuel (bead
+   * bzc.234: the click on the last target, or the pick of a page with no
+   * target, casts). False when the engine refuses it.
+   */
+  private castWith(entry: BookEntry, targets: readonly ActTarget[]): boolean {
+    if (!this.pendingAction || this.animating) return false;
+    const action = this.castActionFor(entry, targets);
+    const pv = castPreview(this.state, action);
+    if (!pv.legal) {
+      const c = this.casting;
+      if (c) {
+        c.notice = `Cannot cast: ${pv.message ?? "refused"}`;
+        this.refreshCast();
+      }
+      return false;
+    }
     this.casting = null;
     this.castBox.hidden = true;
+    this.resetSwitches();
+    this.tapConfirm.reset();
     this.commitPlayer(action);
+    return true;
   }
 
   /** The cast aims a straight line (its third hex follows the second). */
@@ -2722,53 +2995,95 @@ class BattleScreen {
     );
   }
 
-  private castClick(): void {
+  /** The cast as cast-flow.ts sees it. */
+  private castContext(c: Casting, touch: boolean): CastContext {
+    return {
+      spell: c.entry.id,
+      steps: castSteps(c.entry.id),
+      targets: c.targets,
+      follow: (t) => this.followTargets(c, t),
+      touch,
+      armed: this.tapConfirm.current(),
+    };
+  }
+
+  /** The targets that follow by themselves: a line's third hex. */
+  private followTargets(c: Casting, t: readonly ActTarget[]): ActTarget[] {
+    if (!this.isLine(c) || t.length !== 2) return [];
+    const next = castChoices(this.state, c.entry, t);
+    const only = next[0];
+    return next.length === 1 && only ? [only.target] : [];
+  }
+
+  /** A click or tap on the field while a spell is aimed. */
+  private castClick(touch: boolean): void {
     const c = this.casting;
     if (!c) return;
-    const at = this.pointer ? pointAtField(this.state, this.pointer).hex : null;
-    const step = nextStep(c.entry.id, c.targets);
-    // A legal target that would change nothing is refused with the reason
-    // (bzc.47 review: it must not look or act like a real target).
-    const none = this.noEffectAt(at);
-    if (none !== null) {
-      c.notice = `No effect: ${none}`;
-      this.refreshCast();
-      return;
-    }
-    c.notice = null;
-    if (step === "condition") {
-      // A stack with a valid condition: its conditions go to the panel;
-      // a single one is taken at once.
-      const here =
-        at === null ? [] : effectiveChoices(castChoicesAt(c.choices, at));
-      const first = here[0];
-      if (here.length === 1 && first) {
-        c.targets.push(first.target);
-        c.pickFor = null;
-      } else
-        c.pickFor =
-          first && "stack" in first.target ? first.target.stack : null;
-      c.hover = null;
-      this.refreshCast();
-      this.updateHover();
-      return;
-    }
-    const t = this.castValidAt(at) ? this.targetAt(at) : null;
-    if (!t) return;
-    c.targets.push(t);
-    // A line of three: the second hex sets the direction, the third follows.
     this.syncCastChoices(c);
-    const only = c.choices[0];
-    if (
-      this.isLine(c) &&
-      c.targets.length === 2 &&
-      c.choices.length === 1 &&
-      only
-    )
-      c.targets.push(only.target);
-    c.hover = null;
+    const at = this.pointer ? pointAtField(this.state, this.pointer).hex : null;
+    const here = at === null ? [] : castChoicesAt(c.choices, at);
+    this.applyCastInput(c, fieldInput(this.castContext(c, touch), here), null);
+  }
+
+  /** A click or tap on chip `i` of the strip. */
+  private castOption(i: number, touch: boolean): void {
+    const c = this.casting;
+    const o = c?.options[i];
+    if (!c || !o) return;
+    this.applyCastInput(c, optionInput(this.castContext(c, touch), o), i);
+  }
+
+  private applyCastInput(
+    c: Casting,
+    r: CastInput,
+    option: number | null,
+  ): void {
+    c.notice = null;
+    switch (r.kind) {
+      case "nothing":
+        this.tapConfirm.reset();
+        break;
+      case "refused":
+        // A legal target that would change nothing is refused with the
+        // reason (bzc.47 review: it must not look or act like a target).
+        this.tapConfirm.reset();
+        c.notice = `No effect: ${r.reason}`;
+        break;
+      case "preview":
+        // By finger: this tap shows the forecast; the next one casts.
+        this.tapConfirm.tap(r.key);
+        c.optionOn = option;
+        break;
+      case "options":
+        this.tapConfirm.reset();
+        c.pickFor = r.stack;
+        c.hover = null;
+        c.optionOn = null;
+        break;
+      case "next":
+        this.tapConfirm.reset();
+        c.targets = [...r.targets];
+        c.pickFor = null;
+        c.hover = null;
+        c.optionOn = null;
+        break;
+      case "cast":
+        this.castWith(c.entry, r.targets);
+        return;
+    }
     this.refreshCast();
     this.updateHover();
+  }
+
+  /**
+   * The complete targets of what is pointed at now (a chip, else the
+   * hovered target when it is the last), or null.
+   */
+  private pointedFull(c: Casting): readonly ActTarget[] | null {
+    const steps = castSteps(c.entry.id);
+    const o = c.optionOn === null ? undefined : c.options[c.optionOn];
+    const full = o ? o.targets : (c.hover?.full ?? null);
+    return full !== null && full.length >= steps.length ? full : null;
   }
 
   private castHover(h: Hex | null): void {
@@ -2788,17 +3103,15 @@ class BattleScreen {
       return;
     }
     // The rehearsal when this target completes the cast (a line's second
-    // hex completes it too: its third follows).
-    let full = [...c.targets, t];
-    if (this.isLine(c) && full.length === 2) {
-      const next = castChoices(this.state, c.entry, full)[0];
-      if (next) full = [...full, next.target];
-    }
-    const last = nextStep(c.entry.id, full) === null;
+    // hex completes it too: its third follows), with Echo and Fuel.
+    const picked = [...c.targets, t];
+    const full = [...picked, ...this.followTargets(c, picked)];
+    const last = full.length >= castSteps(c.entry.id).length;
     c.hover = {
       target: t,
+      full: last ? full : null,
       preview: last
-        ? castPreview(this.state, castAction(this.state, c.entry, full))
+        ? castPreview(this.state, this.castActionFor(c.entry, full))
         : null,
     };
     this.refreshCast();
@@ -2890,111 +3203,112 @@ class BattleScreen {
     };
   }
 
+  /** A chip's words: the condition and the wind it adds ("Lucky (3) +2"). */
+  private optionLabel(c: Casting, o: CastOption): string {
+    return o.targets
+      .slice(c.targets.length)
+      .map((t) => {
+        if ("choice" in t) return t.choice.replace("-", "−");
+        if ("condition" in t) {
+          const x = getStack(this.state, t.stack).conditions.find(
+            (y) => y.uid === t.condition,
+          );
+          return x
+            ? `${conditionKind(x.kind).name}${x.size ? ` ${x.size}` : ""}${x.clock === null ? "" : ` (${x.clock})`}`
+            : "?";
+        }
+        return "";
+      })
+      .filter((s) => s !== "")
+      .join(" ");
+  }
+
+  /** What to click now, in the strip's words. */
+  private castPrompt(c: Casting, step: string | null): string {
+    const click = isTouch() ? "Tap" : "Click";
+    if (step === "condition" && c.pickFor !== null)
+      return `${click} a condition of ${this.targetName(c.pickFor)}`;
+    if (step === "choice") return `${click} +2 or −2`;
+    const p = stepPrompt(c.entry.id, c.targets)
+      .replace(/^Choose\b/, click)
+      .replace(/\.$/, "");
+    return isTouch() ? touchWords(p) : p;
+  }
+
+  /**
+   * The cast strip (bead bzc.234): the spell, what to click, the chips of
+   * a choice the field cannot show, Echo and Fuel, Back and Cancel.
+   */
   private refreshCast(): void {
     const c = this.casting;
     if (!c) return;
     const id = c.entry.id;
     this.syncCastChoices(c);
-    const step = nextStep(id, c.targets);
-    const complete = step === null;
-    const choiceOf = (ref: ConditionRef): CastChoice | undefined =>
-      c.choices.find(
-        (x) =>
-          "condition" in x.target &&
-          x.target.stack === ref.stack &&
-          x.target.condition === ref.condition,
-      );
-    const validRef = (ref: ConditionRef): boolean =>
-      choiceOf(ref)?.noEffect === null;
-    const live = effectiveChoices(c.choices);
-    let conditions:
-      (ConditionOption & { valid: boolean; why?: string })[] | null = null;
-    if (step === "condition" && c.pickFor !== null) {
-      const s = getStack(this.state, c.pickFor);
-      conditions = s.conditions.map((x) => {
-        const ref = { stack: s.id, condition: x.uid };
-        return {
-          ref,
-          label: `${conditionKind(x.kind).name}${x.size ? ` ${x.size}` : ""}${x.clock === null ? "" : ` (${x.clock})`}`,
-          effect: conditionKind(x.kind).text(x),
-          valid: validRef(ref),
-          ...(choiceOf(ref)?.noEffect
-            ? { why: `No effect: ${choiceOf(ref)?.noEffect}` }
-            : {}),
-        };
-      });
-    }
-    const valid =
-      step === "stack" || step === "hex"
-        ? live.length
-        : step === "condition"
-          ? choiceStacks(this.state, live).length
-          : null;
+    const steps = castSteps(id);
+    const step = steps[c.targets.length] ?? null;
+    c.options = castOptions(steps, c.targets, c.pickFor, (prefix) =>
+      castChoices(this.state, c.entry, prefix),
+    );
+    const chips =
+      step === "choice" || (step === "condition" && c.pickFor !== null);
+    if (c.optionOn !== null && (!chips || c.optionOn >= c.options.length))
+      c.optionOn = null;
+    const full = this.pointedFull(c);
+    const extras = full === null ? null : this.castExtras(c.entry, full);
     const spell = c.entry.source === "page" || c.entry.source === "scroll";
-    const echo =
-      complete && spell ? echoOptions(this.state, id, c.targets) : [];
-    const fuel =
-      complete && spell ? fuelOptions(this.state, id, c.targets) : [];
-    const side = activeStack(this.state)?.side ?? "attacker";
-    const magic = this.state.sides[side].magic;
-    const preview = complete
-      ? castPreview(
-          this.state,
-          castAction(this.state, c.entry, c.targets, {
-            echo: c.echo,
-            fuel: c.fuel,
-          }),
-        )
-      : (c.hover?.preview ?? null);
-    renderCastPanel(
+    const sw = (kind: "echo" | "fuel"): StripSwitch => {
+      const name = kind === "echo" ? "Echo" : "Fuel";
+      return {
+        on: this.switches[kind].on,
+        off:
+          kind === "fuel" && !this.fuelLeft()
+            ? "Fuel: used for this battle"
+            : null,
+        effect:
+          extras === null
+            ? null
+            : (switchChoice(this.switches[kind], extras[kind])?.effect ??
+              `${name}: nothing to ${name.toLowerCase()} here`),
+      };
+    };
+    const switches = spell && this.anyCondition();
+    renderCastStrip(
       this.castBox,
       {
         entry: c.entry,
-        prompt:
-          step === "condition" && c.pickFor !== null
-            ? "Choose the condition."
-            : stepPrompt(id, c.targets),
-        conditions,
-        choices: step === "choice" ? ["+2", "-2"] : null,
-        badChoices: ["+2", "-2"].filter(
-          (x) =>
-            !live.some((y) => "choice" in y.target && y.target.choice === x),
-        ),
-        valid,
+        prompt: this.castPrompt(c, step),
         notice: c.notice,
-        preview,
-        hovered: !complete && c.hover !== null,
-        echo,
-        fuel,
-        echoOn: c.echo,
-        fuelOn: c.fuel,
-        fuelLeft: magic ? magic.fuelUsed < magic.fuelMax : true,
-        complete,
+        options: chips
+          ? c.options.map((o) => ({
+              label: this.optionLabel(c, o),
+              why: o.noEffect === null ? null : `No effect: ${o.noEffect}`,
+            }))
+          : null,
+        optionOn: c.optionOn,
+        // A chip's forecast here; a field target's is in its tooltip.
+        forecast:
+          c.optionOn !== null && full !== null
+            ? this.castForecast(c.entry, full)
+            : null,
+        echo: switches ? sw("echo") : null,
+        // A spell with no size cannot be Fuelled: no switch for it.
+        fuel: switches && c.entry.fuel !== null ? sw("fuel") : null,
+        canBack: c.targets.length > 0 || c.pickFor !== null,
       },
       {
-        onCondition: (ref) => {
-          if (!validRef(ref)) return;
-          c.targets.push(ref);
-          c.pickFor = null;
+        onOption: (i, touch) => this.castOption(i, touch),
+        onOptionHover: (i) => {
+          if (c.optionOn === i) return;
+          c.optionOn = i;
           this.refreshCast();
         },
-        onChoice: (choice) => {
-          c.targets.push({ choice });
-          this.refreshCast();
-        },
-        onEcho: (ref) => {
-          c.echo = ref;
-          this.refreshCast();
-        },
-        onFuel: (ref) => {
-          c.fuel = ref;
-          this.refreshCast();
-        },
-        onCast: () => this.castNow(),
+        onEcho: () => this.pressSwitch("echo", false),
+        onFuel: () => this.pressSwitch("fuel", false),
         onBack: () => this.castBack(),
         onCancel: () => this.cancelCast(),
       },
     );
+    this.castBox.classList.add("bm-cast-strip");
     this.updateOverlay();
     this.refreshButtons();
     this.renderPanel();

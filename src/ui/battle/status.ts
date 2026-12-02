@@ -41,14 +41,18 @@ export const BATTLE_KEYS: ReadonlyArray<readonly [string, string]> = [
     "1–9, C, H",
     "The action bar: abilities, pages, the Command, items, Heartened",
   ],
-  ["B", "Spellbook"],
+  [
+    "B",
+    "Spellbook: a click on a spell with no target casts it; otherwise its targets glow and the click on one casts",
+  ],
+  ["E, F", "Echo or Fuel for the cast (again over a target: the next option)"],
   ["W", "Wait: act again later this round"],
   [
     "D",
     "Defend: +30% Defense until the stack's next turn; a Deepforge native (or a stack with the Pocket Boiler) also Stokes: Steam +1, at most 3",
   ],
   ["U", "Take back the last action this round"],
-  ["Enter", "Use or cast what is chosen"],
+  ["Enter", "Use what is chosen; cast on the pointed target"],
   ["Backspace", "Back one target"],
   ["Esc", "Cancel the chosen spell or act; close a panel"],
   ["A", "Auto-combat on or off"],
@@ -66,7 +70,7 @@ export const BATTLE_TOUCH: ReadonlyArray<readonly [string, string]> = [
     "Tap",
     "Show what it would do: the path, the side an attack comes from (tap another side of the enemy to change it), the damage, kills and retaliation",
   ],
-  ["Tap again", "Do it: move, attack, shoot, use"],
+  ["Tap again", "Do it: move, attack, shoot, use, cast on that target"],
   ["Long-press", "A stack's details, a button's card (as a right-click)"],
   ["Drag", "Move a stack while deploying"],
 ];
@@ -103,8 +107,11 @@ export interface ActStatus {
    * target is chosen and the act waits for Enter.
    */
   readonly prompt: string | null;
-  /** Where the next pick is made: on the field, or in the side panel. */
-  readonly pickIn: "field" | "panel";
+  /**
+   * Where the next pick is made: on the field, among the cast strip's
+   * buttons at the top (bead bzc.234), or in the act box at the top left.
+   */
+  readonly pickIn: "field" | "strip" | "box";
   /** Valid targets of the next step on the field (0: nothing to aim at). */
   readonly valid: number | null;
   /** Why nothing can be aimed at, when `valid` is 0. */
@@ -266,11 +273,11 @@ function turnLine(
   }
 }
 
-/** "Choose an enemy stack for Nettle", or "Nettle: choose a stack, then ...". */
+/** "Click an enemy stack for Nettle", or "Nettle: click a stack, then ...". */
 function promptFor(name: string, prompt: string): string {
   const p = prompt.replace(/[.:]\s*$/, "");
-  // A plain "Choose X" reads best with the act's name after it.
-  if (/^Choose [^,:;.]+$/.test(p) && !/ It may /.test(p))
+  // A plain "Choose X" or "Click X" reads best with the act's name after it.
+  if (/^(Choose|Click) [^,:;.]+$/.test(p) && !/ It may /.test(p))
     return `${p} for ${name}`;
   return `${name}: ${lowerFirst(p)}`;
 }
@@ -315,9 +322,18 @@ function actLine(a: ActStatus): StatusLine {
       tone: "go",
     };
   }
-  const where = a.pickIn === "panel" ? " in the panel" : "";
+  // Bead bzc.234: say what to do, not where a panel is ("tap" by finger).
+  const where =
+    a.pickIn === "strip"
+      ? ": click one at the top"
+      : a.pickIn === "box"
+        ? ": click one at the top left"
+        : "";
+  // A pick on the field names the click itself ("tap" by finger).
+  const prompt =
+    a.pickIn === "field" ? a.prompt.replace(/^Choose /, "Click ") : a.prompt;
   return {
-    text: `${promptFor(a.name, a.prompt)}${where} ${ESC}`,
+    text: `${promptFor(a.name, prompt)}${where} ${ESC}`,
     tone: "idle",
   };
 }

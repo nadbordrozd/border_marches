@@ -301,6 +301,20 @@
   white-space: nowrap;
 }
 
+/* The effect in a line (bead bzc.234): two short lines at most. */
+.sb-line {
+  display: -webkit-box;
+  overflow: hidden;
+  max-width: 100%;
+  padding: 0 2px;
+  font-size: 10px;
+  line-height: 11px;
+  color: var(--sb-ink);
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+}
+
 .sb-note {
   position: absolute;
   top: 2px;
@@ -325,7 +339,8 @@
 
 .sb-cell.sb-off .sb-medal > :not(.sb-why),
 .sb-cell.sb-off .sb-name,
-.sb-cell.sb-off .sb-meta {
+.sb-cell.sb-off .sb-meta,
+.sb-cell.sb-off .sb-line {
   opacity: 0.5;
   filter: grayscale(0.85);
 }
@@ -333,7 +348,8 @@
 /* A spell of the other half of the book: readable, a little faded. */
 .sb-cell.sb-off.sb-away .sb-medal > *,
 .sb-cell.sb-off.sb-away .sb-name,
-.sb-cell.sb-off.sb-away .sb-meta {
+.sb-cell.sb-off.sb-away .sb-meta,
+.sb-cell.sb-off.sb-away .sb-line {
   opacity: 0.85;
   filter: grayscale(0.35);
 }

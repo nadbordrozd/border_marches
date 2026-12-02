@@ -92,6 +92,8 @@ export interface BookEntry {
   readonly power: number;
   /** The effect with this Power's numbers. */
   readonly text: string;
+  /** The details line under the sentence (bead bzc.235), or absent. */
+  readonly more?: string;
   /** "item": an artifact's item act (RULES_V2 4.6 form 4). */
   readonly source: "page" | "scroll" | "creature" | "item";
   /** Scrolls: how many of this spell the case holds. */
@@ -152,6 +154,7 @@ export function heroBook(state: BattleState, side: BattleSide): BookEntry[] {
       mana,
       power,
       text: s.text(power),
+      more: s.more?.(power) ?? "",
       source: "page",
       count: 1,
       status,
@@ -183,6 +186,7 @@ export function heroBook(state: BattleState, side: BattleSide): BookEntry[] {
       mana,
       power,
       text: s.text(power),
+      more: s.more?.(power) ?? "",
       source: "scroll",
       count: magic.scrolls.filter((x) => x === id).length,
       status,
@@ -300,6 +304,7 @@ export function creatureBook(state: BattleState): BookEntry[] {
       mana: 0,
       power,
       text: def.text(power),
+      more: def.more?.(power) ?? "",
       source: "creature",
       count: 1,
       status: ok ? "ready" : "spent",
@@ -318,6 +323,14 @@ export function nextStep(
     return ITEM_ACT_STEPS[spellId]?.[targets.length] ?? null;
   const steps = targetSteps(spellDef(spellId).target);
   return steps[targets.length] ?? null;
+}
+
+/** Every targeting step of a spell or item act, in order (none: no aiming). */
+export function castSteps(
+  spellId: string,
+): readonly ("stack" | "hex" | "condition" | "choice")[] {
+  if (isItemAct(spellId)) return ITEM_ACT_STEPS[spellId] ?? [];
+  return targetSteps(spellDef(spellId).target);
 }
 
 /** Prompts of the item acts' targeting steps. */

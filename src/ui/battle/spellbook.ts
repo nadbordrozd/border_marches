@@ -1,25 +1,31 @@
 /**
- * The battle spellbook and the cast panel (DOM only; the rules are in
- * magic.ts). The book docks beside the field (bead bzc.63, UI2-13) and is
- * an open book since bzc.99 (spellbook-spread.ts): school ribbons, Combat
- * and Adventure tabs, each page on a medallion in its school's frame
- * (gilded with rank), the castable ones first and the dimmed ones saying
- * why; then a detail strip with the pointed page's effect at this cast's
- * Power, its target and the reason it cannot be cast. Scrolls, item acts
- * and a creature caster's own pages are tagged on their medallions.
- * Then the cast panel: the targeting prompt, the exact rehearsed chain and
- * the Echo and Fuel toggles with what each would do.
+ * The battle spellbook and the cast strip (DOM only; the rules are in
+ * magic.ts and the input rules in cast-flow.ts). The book docks beside the
+ * field (bead bzc.63, UI2-13) and is an open book since bzc.99
+ * (spellbook-spread.ts): school ribbons, Combat and Adventure tabs, each
+ * page on a medallion in its school's frame (gilded with rank) with its
+ * name, cost and effect in a line, the castable ones first and the dimmed
+ * ones saying why; then a detail strip with the pointed page's effect at
+ * this cast's Power, its target, the reason it cannot be cast, and for a
+ * spell with no target what the click will do. Scrolls, item acts and a
+ * creature caster's own pages are tagged on their medallions.
+ *
+ * Then the cast strip (bead bzc.234) over the sky above the field: the
+ * spell, what to click, the chips of a choice the field cannot show, the
+ * Echo and Fuel switches, Back and Cancel. There is no Cast button: the
+ * click on the target casts.
  */
 
-import type { ConditionRef, School } from "../../core/battle/index.ts";
+import type { School } from "../../core/battle/index.ts";
 import { iconElement } from "../icons.ts";
 import { targetLine } from "../target-icon.ts";
-import { ANYWHERE, spellTargetKind } from "./spell-targets.ts";
+import { spellTargetKind } from "./spell-targets.ts";
 import { rulesText } from "../keywords.ts";
 import { tipCard } from "../tooltip.ts";
-import { SCHOOL_COLOURS, SCHOOL_NAMES } from "./magic.ts";
-import type { BookEntry, CastPreview, ConditionOption } from "./magic.ts";
+import { SCHOOL_COLOURS, SCHOOL_NAMES, castSteps } from "./magic.ts";
+import type { BookEntry } from "./magic.ts";
 import { renderSpread } from "../spellbook-spread.ts";
+import { isTouch } from "../touch.ts";
 import type { SchoolRanks, SpreadCard } from "../spellbook-spread.ts";
 
 /** No rank in any school: every frame plain. */
@@ -180,6 +186,7 @@ export function pageCard(e: BookEntry): HTMLElement {
     e.name + (e.count > 1 ? ` ×${e.count}` : ""),
     [
       e.text,
+      e.more ? el("div", "gm-tip-line gm-tip-dim", e.more) : null,
       kind ? targetLine(kind, "bm-spell-target") : null,
       el("div", "gm-tip-line gm-tip-dim", costText(e)),
       reason,
@@ -191,8 +198,25 @@ export function pageCard(e: BookEntry): HTMLElement {
   );
 }
 
-/** The detail strip: the whole page, its target and why it is greyed. */
-function pageDetail(box: HTMLElement, t: BookTile): void {
+/**
+ * A page's effect in one line: the first sentence of its text (the whole
+ * text when it is one sentence), for the book's cards.
+ */
+export function effectLine(text: string): string {
+  const t = text.trim().replace(/\s+/g, " ");
+  const m = /^.+?[.!?](?=\s+[A-Z(]|$)/.exec(t);
+  return m ? m[0] : t;
+}
+
+/**
+ * The detail strip: the whole page, its target, why it is greyed, and for
+ * a ready spell with no target what the click does (`forecast`).
+ */
+function pageDetail(
+  box: HTMLElement,
+  t: BookTile,
+  forecast: readonly string[] | null,
+): void {
   const e = t.entry;
   const item = e.source === "item";
   box.replaceChildren();
@@ -211,13 +235,24 @@ function pageDetail(box: HTMLElement, t: BookTile): void {
     head,
     rulesText(e.text, { tag: "div", className: "bm-spell-text", hover: true }),
   );
+  // Bead bzc.235: the details line under the sentence, smaller.
+  if (e.more)
+    box.append(
+      rulesText(e.more, {
+        tag: "div",
+        className: "bm-spell-more",
+        hover: true,
+      }),
+    );
   const kind = spellTargetKind(e.id);
   if (kind) box.append(targetLine(kind, "bm-spell-target"));
-  box.append(
-    e.reason
-      ? el("div", "bm-spell-why", e.reason)
-      : el("div", "bm-book-go", item ? "Click to use." : "Click to cast."),
-  );
+  if (e.reason) box.append(el("div", "bm-spell-why", e.reason));
+  else if (forecast !== null) {
+    const go = el("div", "bm-book-go", "No aiming: the click casts it. ");
+    if (forecast.length > 0)
+      go.append(el("span", "bm-book-forecast", forecast.join("; ")));
+    box.append(go);
+  }
 }
 
 /** An adventure page the hero knows, listed (dimmed) on the Adventure tab. */
@@ -260,6 +295,9 @@ export function battleCards(view: BookView): {
       context: "combat",
       tier: item ? null : e.tier,
       cost: ready ? pageCaption(e) : costText(e),
+      line: effectLine(e.text),
+      // Bead bzc.234: a page with no target casts on its click.
+      data: { aim: item || castSteps(e.id).length > 0 ? "field" : "none" },
       note:
         t.group.key === "scroll"
           ? "scroll"
@@ -292,21 +330,38 @@ export function battleCards(view: BookView): {
   return { cards, tiles };
 }
 
+export interface BookOptions {
+  /**
+   * What casting a ready page with no target would do (the rehearsed
+   * summary), or null for a page that is aimed (bead bzc.234).
+   */
+  readonly forecast?: (e: BookEntry) => readonly string[] | null;
+  /** Controls beside Close in the head (the Echo and Fuel switches). */
+  readonly head?: readonly Node[];
+}
+
 /**
  * Fills `box` with the book (bead bzc.99): the open book with its school
  * ribbons and Combat / Adventure tabs, and the detail strip of the pointed
  * page (the first castable one until the pointer moves). Clicking a bright
- * page picks it.
+ * page picks it (bead bzc.234: a page with no target casts on that click).
+ * `refresh` redraws the detail strip (a switch changed its forecast).
  */
 export function renderBook(
   box: HTMLElement,
   view: BookView,
   onPick: (e: BookEntry) => void,
   onClose: () => void,
-): void {
+  options: BookOptions = {},
+): { refresh(): void } {
   const close = el("button", "bm-btn bm-book-close", "Close (Esc)");
   close.type = "button";
   close.addEventListener("click", onClose);
+  const headBox = el("span", "bm-book-headbox");
+  headBox.append(...(options.head ?? []), close);
+  let shownTile: BookTile | null = null;
+  const forecastOf = (t: BookTile): readonly string[] | null =>
+    t.entry.status === "ready" ? (options.forecast?.(t.entry) ?? null) : null;
   const { cards, tiles } = battleCards(view);
   const host = el("div", "bm-book-spread");
   const detail = el("div", "bm-book-detail");
@@ -318,7 +373,7 @@ export function renderBook(
     ranks: view.ranks ?? NO_RANKS,
     context: "combat",
     mode: "hover",
-    headExtra: close,
+    headExtra: headBox,
     tabCount: (t, list) =>
       t === "combat" && list.length > 0
         ? `${list.filter((c) => c.reason === null).length} of ${list.length} ready`
@@ -331,9 +386,10 @@ export function renderBook(
           : `No ${SCHOOL_NAMES[ribbon]} pages or scrolls.`,
     onShow: (card) => {
       const t = card === null ? undefined : tiles.get(card.key);
+      shownTile = t ?? null;
       if (t) {
         detail.hidden = false;
-        pageDetail(detail, t);
+        pageDetail(detail, t, forecastOf(t));
       } else if (card !== null) {
         detail.hidden = false;
         const head = el("div", "bm-spell-head");
@@ -362,78 +418,89 @@ export function renderBook(
       if (t && t.entry.status === "ready") onPick(t.entry);
     },
   });
+  return {
+    refresh: () => {
+      if (shownTile !== null)
+        pageDetail(detail, shownTile, forecastOf(shownTile));
+    },
+  };
 }
 
-export interface CastPanelModel {
+/** A chip of the strip: a condition, +2 or -2, or both. */
+export interface StripOption {
+  readonly label: string;
+  /** Why it is greyed ("No effect: ..."), or null. */
+  readonly why: string | null;
+}
+
+/** The Echo or Fuel switch of the strip, or null when the cast has none. */
+export interface StripSwitch {
+  readonly on: boolean;
+  /** Why it cannot be used now ("used for this battle"), or null. */
+  readonly off: string | null;
+  /** What it does for the target under the pointer, when known. */
+  readonly effect: string | null;
+}
+
+export interface CastStripModel {
   readonly entry: BookEntry;
+  /** What to click now: "Click an enemy stack". */
   readonly prompt: string;
-  /** Conditions of a picked stack (condition steps); `valid` false greys one. */
-  readonly conditions:
-    | readonly (ConditionOption & {
-        readonly valid?: boolean;
-        /** Why it is greyed ("No effect: ..."). */
-        readonly why?: string;
-      })[]
-    | null;
   /** Why the last click was refused, or null. */
-  readonly notice?: string | null;
-  /** Named options (Wind: +2 / -2). */
-  readonly choices: readonly string[] | null;
-  /** Options the cast refuses (Wind +2 on a Hold). */
-  readonly badChoices?: readonly string[];
-  /** How many valid targets glow on the field for this step, or null. */
-  readonly valid?: number | null;
-  /** The rehearsal of the complete cast, or of the hovered last target. */
-  readonly preview: CastPreview | null;
-  readonly hovered: boolean;
-  readonly echo: readonly ConditionOption[];
-  readonly fuel: readonly ConditionOption[];
-  readonly echoOn: ConditionRef | null;
-  readonly fuelOn: ConditionRef | null;
-  readonly fuelLeft: boolean;
-  readonly complete: boolean;
+  readonly notice: string | null;
+  /** The chips of a choice the field cannot show, or null. */
+  readonly options: readonly StripOption[] | null;
+  /** The chip pointed at or tapped once (by finger), or null. */
+  readonly optionOn: number | null;
+  /** What the pointed chip would do (its rehearsal summary), or null. */
+  readonly forecast: readonly string[] | null;
+  readonly echo: StripSwitch | null;
+  readonly fuel: StripSwitch | null;
+  /** A target is already chosen (Back steps back to it). */
+  readonly canBack: boolean;
 }
 
-export interface CastPanelHandlers {
-  onCondition(ref: ConditionRef): void;
-  onChoice(choice: string): void;
-  onEcho(ref: ConditionRef | null): void;
-  onFuel(ref: ConditionRef | null): void;
-  onCast(): void;
+export interface CastStripHandlers {
+  /** A chip clicked, or tapped (`touch`). */
+  onOption(i: number, touch: boolean): void;
+  /** The mouse points at a chip (null: left it); a finger never hovers. */
+  onOptionHover(i: number | null): void;
+  onEcho(): void;
+  onFuel(): void;
   onBack(): void;
   onCancel(): void;
 }
 
-const sameRef = (a: ConditionRef | null, b: ConditionRef): boolean =>
-  a !== null && a.stack === b.stack && a.condition === b.condition;
-
-function toggles(
-  label: string,
-  options: readonly ConditionOption[],
-  on: ConditionRef | null,
-  pick: (ref: ConditionRef | null) => void,
-): HTMLElement {
-  const row = el("div", "bm-cast-toggles");
-  row.append(el("span", "bm-pv-label", `${label}: `));
-  for (const o of options) {
-    const b = el("button", "bm-toggle", o.label);
-    b.type = "button";
-    b.title = o.effect;
-    const active = sameRef(on, o.ref);
-    b.classList.toggle("bm-on", active);
-    b.addEventListener("click", () => pick(active ? null : o.ref));
-    row.append(b);
-  }
-  const chosen = options.find((o) => sameRef(on, o.ref));
-  if (chosen) row.append(el("div", "bm-cast-effect", chosen.effect));
-  return row;
+function switchButton(
+  label: "Echo" | "Fuel",
+  s: StripSwitch,
+  press: () => void,
+): HTMLButtonElement {
+  const key = label === "Echo" ? "E" : "F";
+  const b = el("button", "bm-toggle bm-cast-switch", `${label} (${key})`);
+  b.type = "button";
+  b.dataset["switch"] = label.toLowerCase();
+  b.classList.toggle("bm-on", s.on);
+  b.disabled = s.off !== null;
+  b.title =
+    s.off ??
+    (label === "Echo"
+      ? "Echo (free): the cast also lengthens a condition of an allied school on a stack it touches. The forecast names which."
+      : "Fuel (once a battle): the cast burns a condition of an opposed school on a stack it touches to double its size. The forecast names which.");
+  b.addEventListener("click", press);
+  return b;
 }
 
-/** Fills `box` with the cast panel. */
-export function renderCastPanel(
+/**
+ * Fills `box` with the cast strip (bead bzc.234): one line with the spell,
+ * its cost, what to click, the Echo and Fuel switches, Back and Cancel;
+ * a second line only when needed: the chips of a choice, what the pointed
+ * chip does, why a click was refused, what an armed switch does.
+ */
+export function renderCastStrip(
   box: HTMLElement,
-  m: CastPanelModel,
-  h: CastPanelHandlers,
+  m: CastStripModel,
+  h: CastStripHandlers,
 ): void {
   box.replaceChildren();
   const item = m.entry.source === "item";
@@ -441,7 +508,8 @@ export function renderCastPanel(
     "--school",
     item ? "#c9a227" : SCHOOL_COLOURS[m.entry.school],
   );
-  const head = el("div", "bm-cast-head");
+  box.dataset["spell"] = m.entry.id;
+  const head = el("div", "bm-strip-head");
   head.append(
     iconElement(item ? "artifact" : "spell", m.entry.id, {
       className: "bm-spell-icon",
@@ -449,120 +517,51 @@ export function renderCastPanel(
     el("span", "bm-cast-name", m.entry.name),
     el(
       "span",
-      "bm-dim",
-      item
-        ? " Item act · once per battle"
-        : ` ${SCHOOL_NAMES[m.entry.school]} ${m.entry.tier} · Power ${m.entry.power}` +
-            (m.entry.source === "page"
-              ? ` · ${m.entry.mana} mana`
-              : m.entry.source === "scroll"
-                ? " · scroll"
-                : " · the stack's action"),
+      "bm-strip-cost",
+      m.entry.source === "creature" ? "the stack's action" : costText(m.entry),
     ),
+    el("span", "bm-cast-prompt", m.prompt),
   );
-  box.append(
-    head,
-    rulesText(m.entry.text, {
-      tag: "div",
-      className: "bm-spell-text",
-      hover: true,
-    }),
-  );
-  const kind = spellTargetKind(m.entry.id);
-  if (kind) box.append(targetLine(kind, "bm-spell-target"));
-  if (!m.complete) box.append(el("div", "bm-cast-prompt", m.prompt));
-  if (!m.complete && m.notice)
-    box.append(el("div", "bm-cast-refused", m.notice));
-  const n = m.valid;
-  if (!m.complete && n !== undefined && n !== null && !m.conditions)
-    box.append(
-      el(
-        "div",
-        "bm-cast-valid",
-        n === 0
-          ? "Nothing valid left to choose: go Back or Cancel."
-          : n >= ANYWHERE
-            ? "Point anywhere on the field: the outline shows what it covers. Right-click or Esc cancels."
-            : `${n} valid target${n === 1 ? "" : "s"} glow on the field. Right-click or Esc cancels.`,
-      ),
-    );
-  if (m.conditions) {
-    const row = el("div", "bm-cast-toggles");
-    if (m.conditions.length === 0)
-      row.append(el("span", "bm-dim", "No condition there."));
-    for (const c of m.conditions) {
-      const b = el("button", "bm-toggle", c.label);
-      b.type = "button";
-      b.title =
-        c.valid === false ? (c.why ?? "This spell cannot take it") : c.effect;
-      b.disabled = c.valid === false;
-      b.addEventListener("click", () => h.onCondition(c.ref));
-      row.append(b);
-    }
-    box.append(row);
+  const buttons = el("span", "bm-strip-buttons");
+  if (m.echo) buttons.append(switchButton("Echo", m.echo, h.onEcho));
+  if (m.fuel) buttons.append(switchButton("Fuel", m.fuel, h.onFuel));
+  if (m.canBack) {
+    const back = el("button", "bm-btn", "Back ⌫");
+    back.type = "button";
+    back.addEventListener("click", h.onBack);
+    buttons.append(back);
   }
-  if (m.choices) {
-    const row = el("div", "bm-cast-toggles");
-    for (const c of m.choices) {
-      const b = el("button", "bm-toggle", c);
-      b.type = "button";
-      b.disabled = m.badChoices?.includes(c) ?? false;
-      b.addEventListener("click", () => h.onChoice(c));
-      row.append(b);
-    }
-    box.append(row);
-  }
-  const p = m.preview;
-  if (p) {
-    const pv = el("div", `bm-cast-preview${m.hovered ? " bm-hovered" : ""}`);
-    if (!p.legal)
-      pv.append(
-        el("div", "bm-cast-refused", `Cannot cast: ${p.message ?? ""}`),
-      );
-    else {
-      for (const line of p.summary) pv.append(el("div", "bm-cast-sum", line));
-      if (p.lines.length > 0)
-        pv.append(el("div", "bm-pv-chain", p.lines.join(" → ")));
-    }
-    box.append(pv);
-  }
-  if (m.complete && m.entry.source !== "creature" && !item) {
-    if (m.echo.length > 0)
-      box.append(toggles("Echo (free)", m.echo, m.echoOn, h.onEcho));
-    else
-      box.append(
-        el(
-          "div",
-          "bm-dim",
-          "Echo: no allied-school condition with a clock on a touched stack.",
-        ),
-      );
-    if (m.entry.fuel === null)
-      box.append(el("div", "bm-dim", "Fuel: this spell has no size."));
-    else if (!m.fuelLeft)
-      box.append(el("div", "bm-dim", "Fuel: used for this battle."));
-    else if (m.fuel.length > 0)
-      box.append(toggles("Fuel (once a battle)", m.fuel, m.fuelOn, h.onFuel));
-    else
-      box.append(
-        el(
-          "div",
-          "bm-dim",
-          "Fuel: no opposed-school condition on a touched stack.",
-        ),
-      );
-  }
-  const row = el("div", "bm-cast-buttons");
-  const cast = el("button", "bm-btn bm-primary", item ? "Use ⏎" : "Cast ⏎");
-  cast.type = "button";
-  cast.disabled = !m.complete || !(m.preview?.legal ?? false) || m.hovered;
-  cast.addEventListener("click", h.onCast);
-  const back = el("button", "bm-btn", "Back ⌫");
-  back.type = "button";
-  back.addEventListener("click", h.onBack);
-  const cancel = el("button", "bm-btn", "Cancel Esc");
+  const cancel = el("button", "bm-btn bm-strip-cancel", "Cancel Esc");
   cancel.type = "button";
   cancel.addEventListener("click", h.onCancel);
-  row.append(cast, back, cancel);
-  box.append(row);
+  buttons.append(cancel);
+  head.append(buttons);
+  box.append(head);
+  const more = el("div", "bm-cast-toggles bm-strip-more");
+  if (m.options) {
+    if (m.options.length === 0)
+      more.append(el("span", "bm-dim", "Nothing there to choose."));
+    m.options.forEach((o, i) => {
+      const b = el("button", "bm-toggle", o.label);
+      b.type = "button";
+      b.dataset["option"] = String(i);
+      b.disabled = o.why !== null;
+      if (o.why !== null) b.title = o.why;
+      b.classList.toggle("bm-on", m.optionOn === i);
+      b.addEventListener("click", (e) => h.onOption(i, isTouch(e)));
+      b.addEventListener("pointerenter", (e) => {
+        if (e.pointerType !== "touch") h.onOptionHover(i);
+      });
+      b.addEventListener("pointerleave", (e) => {
+        if (e.pointerType !== "touch") h.onOptionHover(null);
+      });
+      more.append(b);
+    });
+  }
+  if (m.forecast !== null && m.forecast.length > 0)
+    more.append(el("span", "bm-cast-sum", m.forecast.join("; ")));
+  if (m.notice) more.append(el("span", "bm-cast-refused", m.notice));
+  for (const s of [m.echo, m.fuel])
+    if (s?.on && s.effect) more.append(el("span", "bm-cast-effect", s.effect));
+  if (more.childElementCount > 0) box.append(more);
 }

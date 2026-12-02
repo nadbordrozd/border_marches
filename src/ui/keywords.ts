@@ -7,7 +7,7 @@
  *
  *   - `rulesText(text)` builds a span with the keywords highlighted; with
  *     `hover` each keyword shows its own box on hover (panels that are not
- *     themselves tooltips: the battle info panel, the cast panel);
+ *     themselves tooltips: the battle info panel, the book, the cast strip);
  *   - `highlightKeywords(node)` highlights the text already inside a node;
  *   - `withKeywordBoxes(card)` highlights a tooltip card and returns it with
  *     the column of boxes beside it. The shared tooltip (tooltip.ts) does

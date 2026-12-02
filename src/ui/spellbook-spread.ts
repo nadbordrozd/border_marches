@@ -64,6 +64,11 @@ export interface SpreadCard {
   readonly cost: string;
   /** A small tag over the name: "scroll", "Gravecallers", "item". */
   readonly note?: string | null;
+  /**
+   * The effect in one line under the cost (bead bzc.234): the first
+   * sentence of the page's text, clamped to two short lines on the card.
+   */
+  readonly line?: string | null;
   /** Why it cannot be cast now (dimmed), or null when it can. */
   readonly reason: string | null;
   /** The reason in two words, on the tag across the medallion. */
@@ -178,15 +183,19 @@ export interface SpreadOptions {
   /** The empty page's words. */
   readonly empty: (context: BookContext, ribbon: Ribbon) => string;
   /**
-   * "hover": pointing or focusing a spell shows it, a click picks it (the
-   * battle book). "select": a click or focus selects and shows it, a double
-   * click picks it (the adventure book, whose detail pane has the buttons).
+   * "hover": pointing or focusing a spell shows it, a click picks it (both
+   * books since bead bzc.234). "select": a click or focus selects and shows
+   * it, a double click picks it (the hero sheet's read-only book).
    */
   readonly mode: "hover" | "select";
   /** A spell is shown (null: none on the page). */
   readonly onShow: (card: SpreadCard | null) => void;
-  /** A castable spell is picked. */
-  readonly onPick: (card: SpreadCard) => void;
+  /**
+   * A castable spell is picked. Return true when its choice waits in the
+   * detail pane (an amount, a destination): the spell then stays shown
+   * while the pointer crosses other spells, until another is clicked.
+   */
+  readonly onPick: (card: SpreadCard) => boolean | undefined;
   /** Buttons at the right of the head (the battle book's Close). */
   readonly headExtra?: Node | null;
 }
@@ -239,23 +248,25 @@ export function cardMeta(card: SpreadCard): string {
   return card.tier === null ? card.cost : `Tier ${card.tier} · ${card.cost}`;
 }
 
-/** The hover card: name, school, tier, cost, frame meaning, why not. */
+/**
+ * The hover card: name, school, tier, cost, why not (or that a click
+ * casts), then the frame's meaning. The effect is on the card itself and
+ * in the detail pane (bead bzc.234).
+ */
 export function cardTip(card: SpreadCard, ranks: SchoolRanks): HTMLElement {
   const school = card.school;
   return tipCard(
     card.name,
     [
-      school !== null
-        ? el("div.gm-tip-line.sb-tip-frame", masteryText(school, ranks[school]))
-        : null,
       card.reason !== null
         ? el("div.gm-tip-line.gm-tip-bad", card.reason)
-        : el(
-            "div.gm-tip-line.gm-tip-dim",
-            card.context === "combat"
-              ? "Click to cast."
-              : "Double-click to cast.",
-          ),
+        : el("div.gm-tip-line.gm-tip-dim", "Click to cast."),
+      school !== null
+        ? el(
+            "div.gm-tip-line.gm-tip-dim.sb-tip-frame",
+            masteryText(school, ranks[school]),
+          )
+        : null,
     ],
     {
       subtitle:
@@ -280,6 +291,8 @@ export function renderSpread(
   let ribbon: Ribbon = "all";
   let spread = 0;
   let shown: HTMLElement | null = null;
+  /** A picked spell whose choice waits in the pane (hover mode). */
+  let held: HTMLElement | null = null;
 
   const root = el("div.sb-book");
   root.dataset["context"] = context;
@@ -480,16 +493,22 @@ export function renderSpread(
       medallion(card, ranks),
       ...(card.note ? [el("span.sb-note", card.note)] : []),
       el("span.sb-name", card.name),
-      el("span.sb-meta", cardMeta(card)),
+      el("span.sb-meta", card.cost),
+      ...(card.line ? [el("span.sb-line", card.line)] : []),
     );
     setTip(b, () => cardTip(card, ranks));
     if (card.pin) setPinTip(b, card.pin);
     if (options.mode === "hover") {
-      b.addEventListener("pointerenter", () => show(b, card));
-      b.addEventListener("focus", () => show(b, card));
+      b.addEventListener("pointerenter", () => {
+        if (held === null) show(b, card);
+      });
+      b.addEventListener("focus", () => {
+        if (held === null || held === b) show(b, card);
+      });
       b.addEventListener("click", () => {
+        held = null;
         show(b, card);
-        if (!off) options.onPick(card);
+        if (!off && options.onPick(card) === true) held = b;
       });
     } else {
       b.addEventListener("focus", () => show(b, card));
@@ -516,6 +535,7 @@ export function renderSpread(
     spread = Math.max(0, Math.min(total - 1, spread));
     const here = spreadAt(list, spread);
     shown = null;
+    held = null;
     grids[0].replaceChildren(...here.slice(0, PER_PAGE).map(cell));
     grids[1].replaceChildren(...here.slice(PER_PAGE).map(cell));
     if (list.length === 0)

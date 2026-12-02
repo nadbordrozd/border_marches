@@ -424,6 +424,94 @@ Changes:
    1280, a third at 1920) so the field stays visible while choosing.
    (UI2-13)
 
+### Casting
+
+Bead bzc.234. The user (round 17): "the spell casting UI is too
+complicated and too many confirmations". Every cast flow was walked with
+the mouse at 1280x800 and by touch at 1024x768 (`node
+tests/ui/casting-check.mjs`, muted headless Chrome; screenshots of every
+step in `.orchestration/casting/before/` and `.orchestration/casting/after/`,
+counts in each folder's `counts.json`).
+
+**The rule now.** Open the book (B, M or the Spells button), pick a spell,
+click a target: that click casts. No Cast button, no "are you sure". The
+input rules are pure functions in `src/ui/battle/cast-flow.ts` (tested in
+`tests/ui/cast-flow.test.ts`).
+
+- A spell with no target (all your stacks, the stack about to act, all
+  remains; on the map Dowse, Green Road and the rest) casts on the click of
+  its page. The book's detail says "No aiming: the click casts it" with the
+  rehearsed effect ("Squires: +Mending; ...").
+- A targeted spell closes the book; its valid targets glow, the pointed one
+  shows the rehearsed effect in its tooltip ("Goblins: −90 HP, 11 killed ·
+  Click to cast"), an area its footprint. The click that completes the
+  targets casts. Two targets (Scapegoat) take two clicks; a line (Bramble
+  Row) its start, then its direction by pointing (the third hex follows).
+- A choice the field cannot show is a row of chips in the strip, and the
+  chip that completes the cast casts: the condition of a stack that has
+  several (a stack with one takes it at once), Wind's +2 or −2. Pointing at
+  a chip shows its effect ("Longbowmen: Lucky for 3 → 5 rounds").
+- Esc or right-click cancels, Backspace (or Back) steps back one target.
+  Enter casts on the pointed target or chip.
+- Echo and Fuel are switches armed before the last click: E and F, or the
+  Echo / Fuel buttons in the strip and in the book's head. The cast uses
+  the option for the target it lands on, which the tooltip and the strip
+  name ("Echo: Lucky lasts 3 → 4 rounds"); E again over a target with
+  several options takes the next, then off. The tooltip says "E: Echo
+  possible" when the target has one. Fuel shows only for a spell with a
+  size and greys when spent. They reset after each cast or cancel.
+- By finger (bzc.223's rule, kept only where a cast lands): the tap that
+  would cast shows the forecast and the status line adds "tap again to do
+  it"; a second tap on the same target or chip casts. Taps that only pick
+  an earlier target act at once; a spell with no target casts on one tap of
+  its page.
+- The cast strip sits over the sky above the field, centred, where no hex
+  lies: one line with the spell, its cost, what to click, Echo, Fuel, Back
+  and Cancel; a second line only for chips, a chip's effect, a refusal or
+  an armed switch's effect. (The old panel docked top left covered the
+  first column at 1280x800: the walkthrough's War Paint target under it
+  could not be clicked.) Bar acts keep their panel; an act with no target
+  (the Tinderbox) is used on the press of its button.
+- The book reads faster: each card shows the name, the cost and the effect
+  in a line (the first sentence of whatever text the data gives, two short
+  lines at most); greyed cards keep their two-word reason and the full
+  reason in the tooltip and detail. On a short window (height at most 900,
+  width at least 960: 1280x800, a 1024x768 tablet) the battle book's
+  detail goes beside the pages instead of under them, where the taller
+  cards would push it out of view; the walkthrough fails if the detail
+  needs a scroll. The detail shows the spell's sentence, then its details
+  line (bzc.235's `more`) under it in smaller text.
+- The status line says what to do: "Click an enemy stack for Jolt", and
+  for a choice the strip shows, "Choose +2 or −2 for Wind: click one at
+  the top" ("tap" by finger); it no longer points at a panel.
+- The adventure book picks on a click too (it was select, then Cast or
+  "Aim on the map…"): no target casts, a map target closes the book and
+  glows, and only Saved Hour's amount and Tow Line's destination keep the
+  book open for their choice in the pane.
+
+Inputs from "I want to cast" to "it happened" (B, M or the Spells button
+counted as one):
+
+| Flow (walkthrough spell)                            | Mouse before | Mouse after | Touch before | Touch after |
+| --------------------------------------------------- | ------------ | ----------- | ------------ | ----------- |
+| Targeted damage (Jolt on an enemy)                  | 4            | 3           | 4            | 4           |
+| Area (Broadside)                                    | 4            | 3           | 4            | 4           |
+| Ally buff (Soft Words)                              | 4            | 3           | 4            | 4           |
+| No target (Orchard Day)                             | 3            | 2           | 3            | 2           |
+| Two targets (Scapegoat)                             | 5            | 4           | 5            | 5           |
+| Condition, then wind (Wind)                         | 5            | 4           | 5            | 5           |
+| Creature page from the bar (War Paint)              | 3            | 2           | 3            | 3           |
+| Map spell, no target (Dowse)                        | 3            | 2           | 3            | 2           |
+| Map spell on a cell (Ask the Dead)                  | 4            | 3           | 5            | 4           |
+| Line (Bramble Row; by reading the code)             | 5            | 4           | 5            | 5           |
+| Item act, no target (Tinderbox; before by the code) | 2            | 1           | 2            | 1           |
+| Echo or Fuel added to any of the above              | +1 (toggle)  | +1 (E or F) | +1           | +1          |
+
+Every "before" ended in a confirmation (the Cast button, the book's Cast
+or "Aim on the map…" button, an act's Use); none remains. By touch the
+counts of targeted casts stay the same because the Cast button's tap is
+now the second tap on the target, which shows the forecast first.
+
 ### Pre-battle, site and other dialogs
 
 Heroes: a creature encounter names the creature and a count word with its
@@ -473,7 +561,9 @@ behind the touch-first media query or a `pointerType === "touch"` check.
   target does it. A tap on another side of an enemy changes the side (a
   new preview), and a tap elsewhere previews that instead. An adventure
   spell's target on the map takes the same two taps. A battle spell's
-  targets are chosen with one tap each; its Cast button does it.
+  last target (or its last chip) takes the same two taps; its earlier
+  targets one tap each; a spell with no target casts on one tap of its
+  page (bead bzc.234, see Casting).
 - **Long-press = right-click.** Holding a finger still for 450 ms opens
   what a right-click opens: any button's or tile's card (pinned), the map
   cell's card, a battle stack's details, an action-bar button's card. The

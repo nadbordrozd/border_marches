@@ -50,7 +50,7 @@ import { creatureName } from "./preview.ts";
 
 /**
  * "page" is a creature caster's page: the screen aims it with the
- * spellbook's cast panel (magic.ts); here it only answers whether any
+ * cast strip (spellbook.ts, bead bzc.234); here it only answers whether any
  * target exists.
  */
 export type ModeKind = "ability" | "command" | "item" | "shootHex" | "page";
