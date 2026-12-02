@@ -1,0 +1,1357 @@
+{
+  "set": "battle-towns",
+  "bead": "border_marches-bzc.228",
+  "class": "battle-scenes",
+  "exploration": false,
+  "_doc": "Town battles (bead bzc.228, docs/design/BATTLE_SCENE.md section 6 (c), class contract docs/art/classes/battle-scenes.md): per town family, the pieces of the wall standing outside the field along the defender's edge (towers, wall sections, a gate; a fence look for the camp stage, fort 0-1) and the town's landmark in the backdrop behind the defender's corner (the keep, or the camp's landmark). generate-image-v2 with the family's accepted map town (chunky-towns) as style image. Recipes are never edited after generation: add a new id (new seed) instead.",
+  "shared": {
+    "styleOpts": {
+      "color_palette": true,
+      "outline": true,
+      "detail": true,
+      "shading": true
+    }
+  },
+  "defaults": {
+    "endpoint": "generate-image-v2",
+    "fragments": [
+      "style",
+      "light-south-west",
+      "class-battle-town"
+    ],
+    "noBackground": true,
+    "styleOptions": "@styleOpts"
+  },
+  "recipes": [
+    {
+      "id": "realm-wall-a",
+      "concept": "REALM TOWN WALL PIECES (fort 2-3): tower, wall section, gate",
+      "width": 80,
+      "height": 112,
+      "seed": 228201,
+      "styleImage": {
+        "file": "art/masters/chunky-towns/realm-fort-s1-0.png",
+        "usage": "copy the palette, the thick dark outline, the pixel size and the chunky rounded shapes of the castle and houses; not the subject and not the layout"
+      },
+      "subject": "Subject: one single piece of a town's defences, each image a different one of these: a fat round tower of cream limestone #e6d8b4 with #b3a07a shadows, a ring of crenellations and one arrow slit, under a tabard blue #2f6fd0 conical roof with #1f4a8f shadows; a short straight section of thick crenellated cream limestone wall of big blocks, about as wide as it is tall; a cream limestone gatehouse with two little round turrets under blue cones and a dark arched gate with a raised wooden portcullis. Filling most of the image height, about three quarters of the image wide, its foot along the bottom edge."
+    },
+    {
+      "id": "realm-fence-a",
+      "concept": "REALM TOWN FENCE PIECES (fort 0-1): post or watchtower, fence section, gate",
+      "width": 80,
+      "height": 112,
+      "seed": 228202,
+      "styleImage": {
+        "file": "art/masters/chunky-towns/realm-camp-b-0.png",
+        "usage": "copy the palette, the thick dark outline, the pixel size and the chunky rounded shapes of the chapel, cottages and fence; not the subject and not the layout"
+      },
+      "subject": "Subject: one single piece of a small settlement's light defences, lower than a castle wall, each image a different one of these: a square watchtower of pale timber planks #c99a5e with dark timbers on four thick posts under a small tabard blue #2f6fd0 roof with #1f4a8f shadows; a short section of fence of pale timber planks #c99a5e with pointed tops and a cross beam; a little timber gate of planks under a small blue gabled roof. About three quarters of the image wide, its foot along the bottom edge.",
+      "negative": "castle, crenellations, stone wall, round tower, turret"
+    },
+    {
+      "id": "realm-keep-a",
+      "concept": "REALM TOWN LANDMARK (fort 2-3), backdrop",
+      "fragments": [
+        "style",
+        "light-south-west",
+        "class-battle-keep"
+      ],
+      "width": 192,
+      "height": 112,
+      "seed": 228203,
+      "styleImage": {
+        "file": "art/masters/chunky-towns/realm-fort-s1-0.png",
+        "usage": "copy the palette, the thick dark outline, the pixel size and the chunky rounded shapes of the castle and houses; not the subject and not the layout"
+      },
+      "subject": "Subject: the Realm's storybook castle keep: a tall fat round keep of cream limestone #e6d8b4 with #b3a07a shadows under a big tabard blue #2f6fd0 conical roof with #1f4a8f shadows, two plump round towers with blue cones at either side of it, a few half-timbered houses with white plaster and warm red-brown roofs #a8492f crowded at their foot. About four fifths of the image wide and filling the image height, the foot a straight line along the bottom edge."
+    },
+    {
+      "id": "realm-camp-a",
+      "concept": "REALM CAMP LANDMARK (fort 0-1), backdrop",
+      "fragments": [
+        "style",
+        "light-south-west",
+        "class-battle-keep"
+      ],
+      "width": 192,
+      "height": 112,
+      "seed": 228204,
+      "styleImage": {
+        "file": "art/masters/chunky-towns/realm-camp-b-0.png",
+        "usage": "copy the palette, the thick dark outline, the pixel size and the chunky rounded shapes of the chapel, cottages and fence; not the subject and not the layout"
+      },
+      "subject": "Subject: the Realm's village chapel: a plump white plaster chapel with dark timbers and a slim steeple under a tabard blue #2f6fd0 roof with #1f4a8f shadows, a few chunky half-timbered cottages with warm red-brown roofs #a8492f and a haystack crowded at its foot. Lower and smaller than a castle, about two thirds of the image wide and three quarters of the image tall, the foot a straight line along the bottom edge.",
+      "negative": "castle, crenellations, stone wall, round tower, turret"
+    },
+    {
+      "id": "restless-wall-a",
+      "concept": "RESTLESS TOWN WALL PIECES (fort 2-3): tower, wall section, gate",
+      "width": 80,
+      "height": 112,
+      "seed": 228301,
+      "styleImage": {
+        "file": "art/masters/chunky-towns/restless-fort-s1-0.png",
+        "usage": "copy the palette, the thick dark outline, the pixel size and the chunky rounded shapes of the cathedral, crypts and slate wall; not the subject and not the layout"
+      },
+      "subject": "Subject: one single piece of a town's defences, each image a different one of these: a fat round tower of dark slate #5b5866 with #3a3842 shadows and one glowing violet window under a steep shroud violet #7a4fb5 cone roof with #4e2f7a shadows; a short straight section of thick dark slate wall topped with black iron railings with spear tips; a big black iron gate between two fat slate pillars topped with violet lanterns. Filling most of the image height, about three quarters of the image wide, its foot along the bottom edge.",
+      "negative": "skeleton, ghost, gore, skull, blood"
+    },
+    {
+      "id": "restless-fence-a",
+      "concept": "RESTLESS TOWN FENCE PIECES (fort 0-1): post or watchtower, fence section, gate",
+      "width": 80,
+      "height": 112,
+      "seed": 228302,
+      "styleImage": {
+        "file": "art/masters/chunky-towns/restless-camp-b-0.png",
+        "usage": "copy the palette, the thick dark outline, the pixel size and the chunky rounded shapes of the chapel, crypts and railings; not the subject and not the layout"
+      },
+      "subject": "Subject: one single piece of a small settlement's light defences, lower than a castle wall, each image a different one of these: a stout square slate post #5b5866 topped with a glowing violet lantern; a short section of black iron railings with spear tips between two short slate posts; a small black iron gate between two slate posts with violet lanterns. About three quarters of the image wide, its foot along the bottom edge.",
+      "negative": "skeleton, ghost, gore, skull, cathedral, dome, stone wall, tower"
+    },
+    {
+      "id": "restless-keep-a",
+      "concept": "RESTLESS TOWN LANDMARK (fort 2-3), backdrop",
+      "fragments": [
+        "style",
+        "light-south-west",
+        "class-battle-keep"
+      ],
+      "width": 192,
+      "height": 112,
+      "seed": 228303,
+      "styleImage": {
+        "file": "art/masters/chunky-towns/restless-fort-s1-0.png",
+        "usage": "copy the palette, the thick dark outline, the pixel size and the chunky rounded shapes of the cathedral, crypts and slate wall; not the subject and not the layout"
+      },
+      "subject": "Subject: the Restless' haunted cathedral: a tall crooked gothic cathedral of dark slate #5b5866 with #3a3842 shadows, a pointed bell tower and steep shroud violet #7a4fb5 roofs with #4e2f7a shadows and glowing violet windows, a round domed mausoleum of bone white stone #d8d0bc at its side and little crypts at its foot. About four fifths of the image wide and filling the image height, the foot a straight line along the bottom edge.",
+      "negative": "skeleton, ghost, gore, skull, blood"
+    },
+    {
+      "id": "restless-camp-a",
+      "concept": "RESTLESS CAMP LANDMARK (fort 0-1), backdrop",
+      "fragments": [
+        "style",
+        "light-south-west",
+        "class-battle-keep"
+      ],
+      "width": 192,
+      "height": 112,
+      "seed": 228304,
+      "styleImage": {
+        "file": "art/masters/chunky-towns/restless-camp-b-0.png",
+        "usage": "copy the palette, the thick dark outline, the pixel size and the chunky rounded shapes of the chapel, crypts and railings; not the subject and not the layout"
+      },
+      "subject": "Subject: the Restless' graveyard chapel: a plump crooked little slate chapel #5b5866 with #3a3842 shadows, a stubby bell gable and a steep shroud violet #7a4fb5 roof with glowing violet windows, a square stone crypt and leaning cream tombstones #d8d0bc at its foot. Lower and smaller than a castle, about two thirds of the image wide and three quarters of the image tall, the foot a straight line along the bottom edge.",
+      "negative": "skeleton, ghost, gore, skull, cathedral, dome, stone wall, tower"
+    },
+    {
+      "id": "horde-wall-a",
+      "concept": "HORDE TOWN WALL PIECES (fort 2-3): tower, wall section, gate",
+      "width": 80,
+      "height": 112,
+      "seed": 228401,
+      "styleImage": {
+        "file": "art/masters/chunky-towns/horde-fort-r1-0.png",
+        "usage": "copy the palette, the thick dark outline, the pixel size and the chunky rounded shapes of the shacks, stakes and boss hall; not the subject and not the layout"
+      },
+      "subject": "Subject: one single piece of a town's defences, each image a different one of these: a squat lookout tower of crooked scrap planks #8a5a32 on thick log stilts under a rusty corrugated iron roof #8c7d6e with orange rust streaks #b0582c; a short section of thick wall of crooked sharpened log stakes #b8733a with #7a4a22 shadows lashed together with rope; a big gate of log stakes crowned by a cream horned ox skull. Filling most of the image height, about three quarters of the image wide, its foot along the bottom edge.",
+      "negative": "goblin, yellow roof, bright yellow, gold"
+    },
+    {
+      "id": "horde-fence-a",
+      "concept": "HORDE TOWN FENCE PIECES (fort 0-1): post or watchtower, fence section, gate",
+      "width": 80,
+      "height": 112,
+      "seed": 228402,
+      "styleImage": {
+        "file": "art/masters/chunky-towns/horde-camp-r3-0.png",
+        "usage": "copy the palette, the thick dark outline, the pixel size and the chunky rounded shapes of the tent, shacks and stake fence; not the subject and not the layout"
+      },
+      "subject": "Subject: one single piece of a small settlement's light defences, lower than a castle wall, each image a different one of these: a tall bundle of sharpened log stakes #b8733a lashed together with rope; a short section of low crooked fence of thin sharpened stakes #b8733a with #7a4a22 shadows; a gap between two tall stakes crowned by a cream horned ox skull. About three quarters of the image wide, its foot along the bottom edge.",
+      "negative": "goblin, yellow roof, bright yellow, gold, hall, watchtower, thick wall"
+    },
+    {
+      "id": "horde-keep-a",
+      "concept": "HORDE TOWN LANDMARK (fort 2-3), backdrop",
+      "fragments": [
+        "style",
+        "light-south-west",
+        "class-battle-keep"
+      ],
+      "width": 192,
+      "height": 112,
+      "seed": 228403,
+      "styleImage": {
+        "file": "art/masters/chunky-towns/horde-fort-r1-0.png",
+        "usage": "copy the palette, the thick dark outline, the pixel size and the chunky rounded shapes of the shacks, stakes and boss hall; not the subject and not the layout"
+      },
+      "subject": "Subject: the goblin warlord's boss hall: a tall fat hall of rusty corrugated iron #8c7d6e with orange rust streaks #b0582c under a moss green #6e8b3d corrugated roof, a crooked scrap-wood lookout tower beside it, rusty iron shacks with moss green roofs and dull red #8e3b2e cloth patches at its foot. About four fifths of the image wide and filling the image height, the foot a straight line along the bottom edge.",
+      "negative": "goblin, yellow roof, bright yellow, gold"
+    },
+    {
+      "id": "horde-camp-a",
+      "concept": "HORDE CAMP LANDMARK (fort 0-1), backdrop",
+      "fragments": [
+        "style",
+        "light-south-west",
+        "class-battle-keep"
+      ],
+      "width": 192,
+      "height": 112,
+      "seed": 228404,
+      "styleImage": {
+        "file": "art/masters/chunky-towns/horde-camp-r3-0.png",
+        "usage": "copy the palette, the thick dark outline, the pixel size and the chunky rounded shapes of the tent, shacks and stake fence; not the subject and not the layout"
+      },
+      "subject": "Subject: the goblin warcamp's boss tent: a big plump tawny hide tent with big dark brown spots and a crooked pole on top, little lean-to shacks of rusty iron #8c7d6e and scrap planks #8a5a32 under moss green #6e8b3d roofs at its foot. Lower and smaller than a castle, about two thirds of the image wide and three quarters of the image tall, the foot a straight line along the bottom edge.",
+      "negative": "goblin, yellow roof, bright yellow, gold, hall, watchtower, thick wall"
+    },
+    {
+      "id": "candy-wall-a",
+      "concept": "CANDY TOWN WALL PIECES (fort 2-3): tower, wall section, gate",
+      "width": 80,
+      "height": 112,
+      "seed": 228501,
+      "styleImage": {
+        "file": "art/masters/chunky-towns/candy-fort-s1-0.png",
+        "usage": "copy the palette, the thick dark outline, the pixel size and the chunky rounded shapes of the palace, cottages and gingerbread wall; not the subject and not the layout"
+      },
+      "subject": "Subject: one single piece of a town's defences, each image a different one of these: a fat round gingerbread tower #b86b34 with #7d4420 shadows, white royal icing #fff4ec dripping from its battlements, under a strawberry pink #e2589b cone roof with #a8336c shadows topped with a gumdrop; a short straight section of thick gingerbread wall with white icing battlements and gumdrops; a gate arch of two crossed red and white striped candy canes #e03a3e set in a thick gingerbread wall between two lollipops. Filling most of the image height, about three quarters of the image wide, its foot along the bottom edge.",
+      "negative": "purple, violet, gore"
+    },
+    {
+      "id": "candy-fence-a",
+      "concept": "CANDY TOWN FENCE PIECES (fort 0-1): post or watchtower, fence section, gate",
+      "width": 80,
+      "height": 112,
+      "seed": 228502,
+      "styleImage": {
+        "file": "art/masters/chunky-towns/candy-camp-a-0.png",
+        "usage": "copy the palette, the thick dark outline, the pixel size and the chunky rounded shapes of the cottages and candy cane fence; not the subject and not the layout"
+      },
+      "subject": "Subject: one single piece of a small settlement's light defences, lower than a castle wall, each image a different one of these: a tall red and white striped candy cane post #e03a3e topped with a pink gumdrop; a short section of low fence of red and white striped candy canes; a gate arch of two crossed red and white candy canes. About three quarters of the image wide, its foot along the bottom edge.",
+      "negative": "purple, violet, gore, palace, clock, tower, cake, stone wall"
+    },
+    {
+      "id": "candy-keep-a",
+      "concept": "CANDY TOWN LANDMARK (fort 2-3), backdrop",
+      "fragments": [
+        "style",
+        "light-south-west",
+        "class-battle-keep"
+      ],
+      "width": 192,
+      "height": 112,
+      "seed": 228503,
+      "styleImage": {
+        "file": "art/masters/chunky-towns/candy-fort-s1-0.png",
+        "usage": "copy the palette, the thick dark outline, the pixel size and the chunky rounded shapes of the palace, cottages and gingerbread wall; not the subject and not the layout"
+      },
+      "subject": "Subject: the Candy Kingdom's palace: a tall fat tiered-cake palace of gingerbread #b86b34 with #7d4420 shadows, white royal icing #fff4ec drips on every tier, strawberry pink #e2589b roofs with #a8336c shadows and a cuckoo-clock tower on top, two plump sugar-glass turrets #8fe3e8 at its sides and gingerbread cottages with pink roofs at its foot. About four fifths of the image wide and filling the image height, the foot a straight line along the bottom edge.",
+      "negative": "purple, violet, gore"
+    },
+    {
+      "id": "candy-camp-a",
+      "concept": "CANDY CAMP LANDMARK (fort 0-1), backdrop",
+      "fragments": [
+        "style",
+        "light-south-west",
+        "class-battle-keep"
+      ],
+      "width": 192,
+      "height": 112,
+      "seed": 228504,
+      "styleImage": {
+        "file": "art/masters/chunky-towns/candy-camp-a-0.png",
+        "usage": "copy the palette, the thick dark outline, the pixel size and the chunky rounded shapes of the cottages and candy cane fence; not the subject and not the layout"
+      },
+      "subject": "Subject: the Candy Kingdom's sweet hamlet: a fat gingerbread cottage #b86b34 under a strawberry pink #e2589b roof dripping white royal icing #fff4ec with a round gumdrop chimney, little sweet-shop cottages with pink and mint #7fd6b5 icing roofs at its foot. Lower and smaller than a castle, about two thirds of the image wide and three quarters of the image tall, the foot a straight line along the bottom edge.",
+      "negative": "purple, violet, gore, palace, clock, tower, cake, stone wall"
+    },
+    {
+      "id": "deepforge-wall-a",
+      "concept": "DEEPFORGE TOWN WALL PIECES (fort 2-3): tower, wall section, gate",
+      "width": 80,
+      "height": 112,
+      "seed": 228601,
+      "styleImage": {
+        "file": "art/masters/chunky-towns/dwarves-fort-s1-0.png",
+        "usage": "copy the palette, the thick dark outline, the pixel size and the chunky rounded shapes of the boiler hall, workshops and iron wall; not the subject and not the layout"
+      },
+      "subject": "Subject: one single piece of a town's defences, each image a different one of these: a squat round cannon tower of riveted dark iron plates #4a4f57 on a warm grey stone footing #9a8f80 with a stubby brass cannon #d9a634 poking out; a short straight section of thick riveted dark iron wall #4a4f57 with #2e3238 shadows on a warm grey stone footing; a round brass vault-door gate #d9a634 in a cog-wheel frame set in a thick riveted iron wall. Filling most of the image height, about three quarters of the image wide, its foot along the bottom edge.",
+      "negative": "yellow roofs, gold roofs, black smoke, lava"
+    },
+    {
+      "id": "deepforge-fence-a",
+      "concept": "DEEPFORGE TOWN FENCE PIECES (fort 0-1): post or watchtower, fence section, gate",
+      "width": 80,
+      "height": 112,
+      "seed": 228602,
+      "styleImage": {
+        "file": "art/masters/chunky-towns/dwarves-camp-a-0.png",
+        "usage": "copy the palette, the thick dark outline, the pixel size and the chunky rounded shapes of the boiler house, cottages and iron palisade; not the subject and not the layout"
+      },
+      "subject": "Subject: one single piece of a small settlement's light defences, lower than a castle wall, each image a different one of these: a riveted dark iron post #4a4f57 with a small brass lamp #d9a634 on top; a short section of low palisade of riveted dark iron plates #4a4f57; a big round brass vault door #d9a634 in a cog-wheel frame. About three quarters of the image wide, its foot along the bottom edge.",
+      "negative": "yellow roofs, gold roofs, black smoke, lava, clock, rock face, stone wall, cannon"
+    },
+    {
+      "id": "deepforge-keep-a",
+      "concept": "DEEPFORGE TOWN LANDMARK (fort 2-3), backdrop",
+      "fragments": [
+        "style",
+        "light-south-west",
+        "class-battle-keep"
+      ],
+      "width": 192,
+      "height": 112,
+      "seed": 228603,
+      "styleImage": {
+        "file": "art/masters/chunky-towns/dwarves-fort-s1-0.png",
+        "usage": "copy the palette, the thick dark outline, the pixel size and the chunky rounded shapes of the boiler hall, workshops and iron wall; not the subject and not the layout"
+      },
+      "subject": "Subject: the Deepforge's boiler-hall: a tall stepped dwarf hall of warm grey stone #9a8f80 with #6b6258 shadows, a giant brass gear-and-clock face #d9a634 on its front, two fat copper smokestacks #c7683a, verdigris teal roofs #3aa38f with #226b5d shadows, stone workshops with copper domes at its foot. About four fifths of the image wide and filling the image height, the foot a straight line along the bottom edge.",
+      "negative": "yellow roofs, gold roofs, black smoke, lava"
+    },
+    {
+      "id": "deepforge-camp-a",
+      "concept": "DEEPFORGE CAMP LANDMARK (fort 0-1), backdrop",
+      "fragments": [
+        "style",
+        "light-south-west",
+        "class-battle-keep"
+      ],
+      "width": 192,
+      "height": 112,
+      "seed": 228604,
+      "styleImage": {
+        "file": "art/masters/chunky-towns/dwarves-camp-a-0.png",
+        "usage": "copy the palette, the thick dark outline, the pixel size and the chunky rounded shapes of the boiler house, cottages and iron palisade; not the subject and not the layout"
+      },
+      "subject": "Subject: the Deepforge's boiler camp: a fat round copper boiler-house #c7683a with #8a4325 shadows and rivets, one tall brass smokestack #d9a634, little cottages of warm grey stone #9a8f80 with verdigris teal roofs #3aa38f and a riveted water tower on legs at its foot. Lower and smaller than a castle, about two thirds of the image wide and three quarters of the image tall, the foot a straight line along the bottom edge.",
+      "negative": "yellow roofs, gold roofs, black smoke, lava, clock, rock face, stone wall, cannon"
+    },
+    {
+      "id": "lost-world-wall-a",
+      "concept": "LOST-WORLD TOWN WALL PIECES (fort 2-3): tower, wall section, gate",
+      "width": 80,
+      "height": 112,
+      "seed": 228701,
+      "styleImage": {
+        "file": "art/masters/chunky-towns/lost-world-fort-a-0.png",
+        "usage": "copy the palette, the thick dark outline, the pixel size and the chunky rounded shapes of the huts, log fence and skull gate; not the subject and not the layout"
+      },
+      "subject": "Subject: one single piece of a town's defences, each image a different one of these: a tall lookout platform of tawny logs #b8733a lashed with rope on four thick stilts under a fat tawny thatch roof #d9a55b; a short section of thick fence of sharpened tawny logs #b8733a with #7a4a22 shadows lashed with rope; a big gate made of a giant cream dinosaur skull #f1e3c0 whose open jaws are the entrance. Filling most of the image height, about three quarters of the image wide, its foot along the bottom edge.",
+      "negative": "dinosaur, caveman, red walls"
+    },
+    {
+      "id": "lost-world-fence-a",
+      "concept": "LOST-WORLD TOWN FENCE PIECES (fort 0-1): post or watchtower, fence section, gate",
+      "width": 80,
+      "height": 112,
+      "seed": 228702,
+      "styleImage": {
+        "file": "art/masters/chunky-towns/lost-world-camp-a-0.png",
+        "usage": "copy the palette, the thick dark outline, the pixel size and the chunky rounded shapes of the cave boulder, hide tents and stakes; not the subject and not the layout"
+      },
+      "subject": "Subject: one single piece of a small settlement's light defences, lower than a castle wall, each image a different one of these: a tall carved totem pole of cream bone #f1e3c0 with bright red-orange paint #fe7500; a short section of a low ring of sharpened brown log stakes #9b6529; a gate arch of two curved cream bones #f1e3c0 lashed together at the top. About three quarters of the image wide, its foot along the bottom edge.",
+      "negative": "dinosaur, caveman, thatch, dome huts, skull, jaws"
+    },
+    {
+      "id": "lost-world-keep-a",
+      "concept": "LOST-WORLD TOWN LANDMARK (fort 2-3), backdrop",
+      "fragments": [
+        "style",
+        "light-south-west",
+        "class-battle-keep"
+      ],
+      "width": 192,
+      "height": 112,
+      "seed": 228703,
+      "styleImage": {
+        "file": "art/masters/chunky-towns/lost-world-fort-a-0.png",
+        "usage": "copy the palette, the thick dark outline, the pixel size and the chunky rounded shapes of the huts, log fence and skull gate; not the subject and not the layout"
+      },
+      "subject": "Subject: the Lost World's chieftain's longhouse: a huge round longhouse with a fat tawny thatch roof #d9a55b and walls of tawny hide with big dark brown spots, a tall cream bone totem #f1e3c0 with bright red-orange paint beside it, plump round huts with thatch roofs at its foot. About four fifths of the image wide and filling the image height, the foot a straight line along the bottom edge.",
+      "negative": "dinosaur, caveman, red walls"
+    },
+    {
+      "id": "lost-world-camp-a",
+      "concept": "LOST-WORLD CAMP LANDMARK (fort 0-1), backdrop",
+      "fragments": [
+        "style",
+        "light-south-west",
+        "class-battle-keep"
+      ],
+      "width": 192,
+      "height": 112,
+      "seed": 228704,
+      "styleImage": {
+        "file": "art/masters/chunky-towns/lost-world-camp-a-0.png",
+        "usage": "copy the palette, the thick dark outline, the pixel size and the chunky rounded shapes of the cave boulder, hide tents and stakes; not the subject and not the layout"
+      },
+      "subject": "Subject: the Lost World's cave camp: a big rounded grey boulder #8b8378 with #5d574f shadows, a cave mouth in its middle glowing with orange firelight #fe7500, plump cone tents of leopard-print hide light tan #d9a55b with dark brown rosettes #5a3a1e at its foot. Lower and smaller than a castle, about two thirds of the image wide and three quarters of the image tall, the foot a straight line along the bottom edge.",
+      "negative": "dinosaur, caveman, thatch, dome huts, skull, jaws"
+    },
+    {
+      "id": "realm-camp-b",
+      "concept": "REALM CAMP LANDMARK (fort 0-1), backdrop; re-roll: camp-a cut the steeple at the top edge and crowded the chapel out",
+      "fragments": [
+        "style",
+        "light-south-west",
+        "class-battle-keep"
+      ],
+      "width": 192,
+      "height": 112,
+      "seed": 228215,
+      "styleImage": {
+        "file": "art/masters/chunky-towns/realm-camp-b-0.png",
+        "usage": "copy the palette, the thick dark outline, the pixel size and the chunky rounded shapes of the chapel, cottages and fence; not the subject and not the layout"
+      },
+      "subject": "Subject: the Realm's village chapel standing in the middle: one plump white plaster chapel with dark timbers and a slim steeple under a tabard blue #2f6fd0 roof with #1f4a8f shadows, the whole steeple inside the image with empty space above its tip, two small half-timbered cottages with warm red-brown roofs #a8492f low at its sides, a haystack. About two thirds of the image wide and four fifths of the image tall, the foot a straight line along the bottom edge.",
+      "negative": "castle, crenellations, stone wall, round tower, turret, many houses, crowd of roofs"
+    },
+    {
+      "id": "horde-keep-b",
+      "concept": "HORDE TOWN LANDMARK (fort 2-3, also the Warlord's Hold), backdrop; re-roll: keep-a cut its lookout tower at the top edge",
+      "fragments": [
+        "style",
+        "light-south-west",
+        "class-battle-keep"
+      ],
+      "width": 192,
+      "height": 112,
+      "seed": 228315,
+      "styleImage": {
+        "file": "art/masters/chunky-towns/horde-fort-r1-0.png",
+        "usage": "copy the palette, the thick dark outline, the pixel size and the chunky rounded shapes of the shacks, stakes and boss hall; not the subject and not the layout"
+      },
+      "subject": "Subject: the goblin warlord's boss hall: a fat squat hall of rusty corrugated iron #8c7d6e with orange rust streaks #b0582c under a moss green #6e8b3d corrugated roof, a short crooked scrap-wood lookout beside it no taller than the hall, rusty iron shacks with moss green roofs and dull red #8e3b2e cloth patches at its foot. Everything inside the image with empty space above the roofs, about four fifths of the image wide, the foot a straight line along the bottom edge.",
+      "negative": "goblin, yellow roof, bright yellow, gold, tall tower, lattice tower"
+    },
+    {
+      "id": "candy-fence-b",
+      "concept": "CANDY CAMP POST (fort 0-1); re-roll: fence-a#0 stood on a heap of sweets",
+      "width": 80,
+      "height": 112,
+      "seed": 228416,
+      "styleImage": {
+        "file": "art/masters/chunky-towns/candy-camp-a-0.png",
+        "usage": "copy the palette, the thick dark outline, the pixel size and the chunky rounded shapes of the cottages and candy cane fence; not the subject and not the layout"
+      },
+      "subject": "Subject: one single tall fat post of a sweet hamlet's fence, each image a different one of these: a thick red and white striped candy cane post #e03a3e topped with a big pink gumdrop; a fat round gingerbread #b86b34 post dripping white icing #fff4ec with a lollipop on top; a little gingerbread lookout hut on one thick candy cane leg under a strawberry pink #e2589b roof. Standing straight on its own foot, nothing under it, about half of the image wide, its foot along the bottom edge.",
+      "negative": "purple, violet, gore, palace, clock, cake, stone wall, heap, pile, sweets on the ground, platform"
+    },
+    {
+      "id": "candy-keep-b",
+      "concept": "CANDY TOWN LANDMARK (fort 2-3), backdrop; re-roll: keep-a cut the palace's top at the top edge",
+      "fragments": [
+        "style",
+        "light-south-west",
+        "class-battle-keep"
+      ],
+      "width": 192,
+      "height": 112,
+      "seed": 228417,
+      "styleImage": {
+        "file": "art/masters/chunky-towns/candy-fort-s1-0.png",
+        "usage": "copy the palette, the thick dark outline, the pixel size and the chunky rounded shapes of the palace, cottages and gingerbread wall; not the subject and not the layout"
+      },
+      "subject": "Subject: the Candy Kingdom's palace: a squat fat three-tiered cake palace of gingerbread #b86b34 with #7d4420 shadows, white royal icing #fff4ec drips on every tier and a small pink #e2589b cuckoo-clock tower on top, two plump sugar-glass turrets #8fe3e8 at its sides, a few gingerbread cottages with pink roofs low at its foot. The whole palace inside the image with empty space above the clock tower, about three quarters of the image wide, the foot a straight line along the bottom edge.",
+      "negative": "purple, violet, gore, ground, lawn, platform, text"
+    },
+    {
+      "id": "candy-camp-b",
+      "concept": "CANDY CAMP LANDMARK (fort 0-1), backdrop; re-roll: camp-a stood on a mint lawn and cut its roof",
+      "fragments": [
+        "style",
+        "light-south-west",
+        "class-battle-keep"
+      ],
+      "width": 192,
+      "height": 112,
+      "seed": 228418,
+      "styleImage": {
+        "file": "art/masters/chunky-towns/candy-camp-a-0.png",
+        "usage": "copy the palette, the thick dark outline, the pixel size and the chunky rounded shapes of the cottages and candy cane fence; not the subject and not the layout"
+      },
+      "subject": "Subject: the Candy Kingdom's sweet hamlet: one fat gingerbread cottage #b86b34 in the middle under a strawberry pink #e2589b roof dripping white royal icing #fff4ec with a round gumdrop chimney, two little sweet-shop cottages with mint #7fd6b5 icing roofs low at its sides. The whole roof inside the image with empty space above the chimney, about two thirds of the image wide, the foot a straight line along the bottom edge.",
+      "negative": "purple, violet, gore, palace, clock, tower, cake, stone wall, lawn, grass, ground, green floor, platform, text"
+    },
+    {
+      "id": "lost-world-keep-b",
+      "concept": "LOST WORLD TOWN LANDMARK (fort 2-3), backdrop; re-roll: keep-a cut the longhouse's roof at the top edge",
+      "fragments": [
+        "style",
+        "light-south-west",
+        "class-battle-keep"
+      ],
+      "width": 192,
+      "height": 112,
+      "seed": 228615,
+      "styleImage": {
+        "file": "art/masters/chunky-towns/lost-world-fort-a-0.png",
+        "usage": "copy the palette, the thick dark outline, the pixel size and the chunky rounded shapes of the huts, log fence and skull gate; not the subject and not the layout"
+      },
+      "subject": "Subject: the Lost World's chieftain's longhouse: one big round longhouse with a fat tawny thatch roof #d9a55b and walls of tawny hide with big dark brown spots, a tall cream bone totem #f1e3c0 with bright red-orange paint beside it, two plump round thatch huts low at its sides. The whole roof and totem inside the image with empty space above them, about three quarters of the image wide, the foot a straight line along the bottom edge.",
+      "negative": "dinosaur, caveman, red walls, fence, palisade, stakes, skull, text"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "public/assets/battle/towns/humans/tower-a.png",
+      "from": "realm-wall-a#0",
+      "width": 64,
+      "height": 107,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 8,
+          "y": 0,
+          "width": 64,
+          "height": 107
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/towns/humans/wall-a.png",
+      "from": "realm-wall-a#1",
+      "width": 66,
+      "height": 58,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 11,
+          "y": 27,
+          "width": 66,
+          "height": 58
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/towns/humans/gate-a.png",
+      "from": "realm-wall-a#2",
+      "width": 80,
+      "height": 105,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 0,
+          "y": 6,
+          "width": 80,
+          "height": 105
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/towns/humans/keep.png",
+      "from": "realm-keep-a#0",
+      "width": 174,
+      "height": 112,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 9,
+          "y": 0,
+          "width": 174,
+          "height": 112
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/towns/humans/post-a.png",
+      "from": "realm-fence-a#0",
+      "width": 56,
+      "height": 104,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 10,
+          "y": 0,
+          "width": 56,
+          "height": 104
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/towns/humans/fence-a.png",
+      "from": "realm-fence-a#2",
+      "width": 78,
+      "height": 71,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 0,
+          "y": 17,
+          "width": 78,
+          "height": 71
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/towns/humans/fence-gate-a.png",
+      "from": "realm-fence-a#1",
+      "width": 75,
+      "height": 72,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 5,
+          "y": 16,
+          "width": 75,
+          "height": 72
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/towns/undead/tower-a.png",
+      "from": "restless-wall-a#0",
+      "width": 51,
+      "height": 104,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 11,
+          "y": 0,
+          "width": 51,
+          "height": 104
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/towns/undead/tower-b.png",
+      "from": "restless-wall-a#3",
+      "width": 76,
+      "height": 83,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 3,
+          "y": 14,
+          "width": 76,
+          "height": 83
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/towns/undead/wall-a.png",
+      "from": "restless-wall-a#1",
+      "width": 68,
+      "height": 81,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 8,
+          "y": 16,
+          "width": 68,
+          "height": 81
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/towns/undead/gate-a.png",
+      "from": "restless-wall-a#2",
+      "width": 77,
+      "height": 86,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 0,
+          "y": 13,
+          "width": 77,
+          "height": 86
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/towns/undead/keep.png",
+      "from": "restless-keep-a#0",
+      "width": 131,
+      "height": 112,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 31,
+          "y": 0,
+          "width": 131,
+          "height": 112
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/towns/undead/post-a.png",
+      "from": "restless-fence-a#0",
+      "width": 39,
+      "height": 99,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 17,
+          "y": 5,
+          "width": 39,
+          "height": 99
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/towns/undead/fence-a.png",
+      "from": "restless-fence-a#1",
+      "width": 74,
+      "height": 47,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 3,
+          "y": 31,
+          "width": 74,
+          "height": 47
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/towns/undead/fence-b.png",
+      "from": "restless-fence-a#3",
+      "width": 78,
+      "height": 70,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 2,
+          "y": 19,
+          "width": 78,
+          "height": 70
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/towns/undead/fence-gate-a.png",
+      "from": "restless-fence-a#2",
+      "width": 79,
+      "height": 67,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 0,
+          "y": 18,
+          "width": 79,
+          "height": 67
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/towns/undead/camp.png",
+      "from": "restless-camp-a#0",
+      "width": 174,
+      "height": 112,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 10,
+          "y": 0,
+          "width": 174,
+          "height": 112
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/towns/goblin/tower-a.png",
+      "from": "horde-wall-a#0",
+      "width": 70,
+      "height": 110,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 3,
+          "y": 0,
+          "width": 70,
+          "height": 110
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/towns/goblin/wall-a.png",
+      "from": "horde-wall-a#1",
+      "width": 74,
+      "height": 94,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 5,
+          "y": 12,
+          "width": 74,
+          "height": 94
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/towns/goblin/wall-b.png",
+      "from": "horde-wall-a#3",
+      "width": 75,
+      "height": 89,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 5,
+          "y": 16,
+          "width": 75,
+          "height": 89
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/towns/goblin/gate-a.png",
+      "from": "horde-wall-a#2",
+      "width": 79,
+      "height": 109,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 0,
+          "y": 3,
+          "width": 79,
+          "height": 109
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/towns/goblin/post-a.png",
+      "from": "horde-fence-a#0",
+      "width": 64,
+      "height": 109,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 6,
+          "y": 0,
+          "width": 64,
+          "height": 109
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/towns/goblin/fence-a.png",
+      "from": "horde-fence-a#1",
+      "width": 78,
+      "height": 70,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 2,
+          "y": 30,
+          "width": 78,
+          "height": 70
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/towns/goblin/fence-b.png",
+      "from": "horde-fence-a#3",
+      "width": 77,
+      "height": 87,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 3,
+          "y": 19,
+          "width": 77,
+          "height": 87
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/towns/goblin/fence-gate-a.png",
+      "from": "horde-fence-a#2",
+      "width": 78,
+      "height": 98,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 0,
+          "y": 11,
+          "width": 78,
+          "height": 98
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/towns/goblin/camp.png",
+      "from": "horde-camp-a#0",
+      "width": 191,
+      "height": 106,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 0,
+          "y": 0,
+          "width": 191,
+          "height": 106
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/towns/candy/tower-a.png",
+      "from": "candy-wall-a#0",
+      "width": 58,
+      "height": 101,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 9,
+          "y": 0,
+          "width": 58,
+          "height": 101
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/towns/candy/wall-a.png",
+      "from": "candy-wall-a#1",
+      "width": 71,
+      "height": 74,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 7,
+          "y": 24,
+          "width": 71,
+          "height": 74
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/towns/candy/gate-a.png",
+      "from": "candy-wall-a#2",
+      "width": 79,
+      "height": 75,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 0,
+          "y": 23,
+          "width": 79,
+          "height": 75
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/towns/candy/fence-a.png",
+      "from": "candy-fence-a#1",
+      "width": 78,
+      "height": 35,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 2,
+          "y": 38,
+          "width": 78,
+          "height": 35
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/towns/candy/fence-gate-a.png",
+      "from": "candy-fence-a#2",
+      "width": 71,
+      "height": 79,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 3,
+          "y": 13,
+          "width": 71,
+          "height": 79
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/towns/dwarves/tower-a.png",
+      "from": "deepforge-wall-a#0",
+      "width": 75,
+      "height": 96,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 0,
+          "y": 3,
+          "width": 75,
+          "height": 96
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/towns/dwarves/tower-b.png",
+      "from": "deepforge-wall-a#3",
+      "width": 73,
+      "height": 102,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 7,
+          "y": 3,
+          "width": 73,
+          "height": 102
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/towns/dwarves/wall-a.png",
+      "from": "deepforge-wall-a#1",
+      "width": 74,
+      "height": 81,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 6,
+          "y": 12,
+          "width": 74,
+          "height": 81
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/towns/dwarves/gate-a.png",
+      "from": "deepforge-wall-a#2",
+      "width": 79,
+      "height": 81,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 0,
+          "y": 15,
+          "width": 79,
+          "height": 81
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/towns/dwarves/keep.png",
+      "from": "deepforge-keep-a#0",
+      "width": 152,
+      "height": 112,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 20,
+          "y": 0,
+          "width": 152,
+          "height": 112
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/towns/dwarves/post-a.png",
+      "from": "deepforge-fence-a#0",
+      "width": 51,
+      "height": 106,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 11,
+          "y": 0,
+          "width": 51,
+          "height": 106
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/towns/dwarves/fence-a.png",
+      "from": "deepforge-fence-a#1",
+      "width": 80,
+      "height": 74,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 0,
+          "y": 30,
+          "width": 80,
+          "height": 74
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/towns/dwarves/fence-b.png",
+      "from": "deepforge-fence-a#3",
+      "width": 80,
+      "height": 67,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 0,
+          "y": 27,
+          "width": 80,
+          "height": 67
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/towns/dwarves/fence-gate-a.png",
+      "from": "deepforge-fence-a#2",
+      "width": 80,
+      "height": 94,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 0,
+          "y": 7,
+          "width": 80,
+          "height": 94
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/towns/dwarves/camp.png",
+      "from": "deepforge-camp-a#0",
+      "width": 166,
+      "height": 112,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 13,
+          "y": 0,
+          "width": 166,
+          "height": 112
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/towns/dinosaur/tower-a.png",
+      "from": "lost-world-wall-a#0",
+      "width": 72,
+      "height": 111,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 3,
+          "y": 0,
+          "width": 72,
+          "height": 111
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/towns/dinosaur/wall-a.png",
+      "from": "lost-world-wall-a#1",
+      "width": 73,
+      "height": 91,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 7,
+          "y": 11,
+          "width": 73,
+          "height": 91
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/towns/dinosaur/gate-a.png",
+      "from": "lost-world-wall-a#2",
+      "width": 77,
+      "height": 96,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 0,
+          "y": 11,
+          "width": 77,
+          "height": 96
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/towns/dinosaur/post-a.png",
+      "from": "lost-world-fence-a#0",
+      "width": 74,
+      "height": 107,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 3,
+          "y": 0,
+          "width": 74,
+          "height": 107
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/towns/dinosaur/fence-a.png",
+      "from": "lost-world-fence-a#1",
+      "width": 79,
+      "height": 70,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 1,
+          "y": 27,
+          "width": 79,
+          "height": 70
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/towns/dinosaur/fence-b.png",
+      "from": "lost-world-fence-a#3",
+      "width": 79,
+      "height": 82,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 1,
+          "y": 12,
+          "width": 79,
+          "height": 82
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/towns/dinosaur/fence-gate-a.png",
+      "from": "lost-world-fence-a#2",
+      "width": 79,
+      "height": 86,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 0,
+          "y": 8,
+          "width": 79,
+          "height": 86
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/towns/dinosaur/camp.png",
+      "from": "lost-world-camp-a#0",
+      "width": 163,
+      "height": 112,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 15,
+          "y": 0,
+          "width": 163,
+          "height": 112
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/towns/humans/camp.png",
+      "from": "realm-camp-b#0",
+      "width": 162,
+      "height": 112,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 16,
+          "y": 0,
+          "width": 162,
+          "height": 112
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/towns/goblin/keep.png",
+      "from": "horde-keep-b#0",
+      "width": 192,
+      "height": 87,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 0,
+          "y": 25,
+          "width": 192,
+          "height": 87
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/towns/candy/keep.png",
+      "from": "candy-keep-b#0",
+      "width": 182,
+      "height": 112,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 6,
+          "y": 0,
+          "width": 182,
+          "height": 112
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/towns/candy/camp.png",
+      "from": "candy-camp-b#0",
+      "width": 192,
+      "height": 112,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 0,
+          "y": 0,
+          "width": 192,
+          "height": 112
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/towns/candy/post-a.png",
+      "from": "candy-fence-b#0",
+      "width": 41,
+      "height": 108,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 17,
+          "y": 0,
+          "width": 41,
+          "height": 108
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/towns/candy/post-b.png",
+      "from": "candy-fence-b#1",
+      "width": 44,
+      "height": 108,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 22,
+          "y": 0,
+          "width": 44,
+          "height": 108
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/towns/candy/post-c.png",
+      "from": "candy-fence-b#2",
+      "width": 69,
+      "height": 110,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 3,
+          "y": 2,
+          "width": 69,
+          "height": 110
+        }
+      ]
+    },
+    {
+      "path": "public/assets/battle/towns/dinosaur/keep.png",
+      "from": "lost-world-keep-b#0",
+      "width": 192,
+      "height": 110,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 0,
+          "y": 2,
+          "width": 192,
+          "height": 110
+        }
+      ]
+    }
+  ]
+}

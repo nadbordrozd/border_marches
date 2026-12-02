@@ -1,0 +1,1856 @@
+{
+  "realm-wall-a": {
+    "id": "realm-wall-a",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "a48b2137-179e-40c2-ae93-ef438fdf274b",
+    "submittedAt": "2026-12-01T23:33:05.225Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-battle-town.txt",
+          "text": "Class: one piece of a town's defences beside a strategy game's battlefield, a chunky toy model seen from the front with the camera slightly above: its front face and a little of its top. Big rounded toy-like shapes, thick dark outline, saturated flat colours with one shadow tone, low detail, like the faction's town on the adventure map. Alone on the empty transparent background with nothing under it: no ground, grass, platform or shadow; its bottom is the lowest thing in the image."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: one single piece of a town's defences, each image a different one of these: a fat round tower of cream limestone #e6d8b4 with #b3a07a shadows, a ring of crenellations and one arrow slit, under a tabard blue #2f6fd0 conical roof with #1f4a8f shadows; a short straight section of thick crenellated cream limestone wall of big blocks, about as wide as it is tall; a cream limestone gatehouse with two little round turrets under blue cones and a dark arched gate with a raised wooden portcullis. Filling most of the image height, about three quarters of the image wide, its foot along the bottom edge."
+        }
+      ],
+      "style_image": {
+        "source": "file art/masters/chunky-towns/realm-fort-s1-0.png sha256 dbc3377e6114e446d8758777178c5bc2586e999dfab61df44585381c25733691",
+        "usage": "copy the palette, the thick dark outline, the pixel size and the chunky rounded shapes of the castle and houses; not the subject and not the layout"
+      },
+      "image_size": {
+        "width": 80,
+        "height": 112
+      },
+      "no_background": true,
+      "seed": 228201,
+      "style_options": {
+        "color_palette": true,
+        "outline": true,
+        "detail": true,
+        "shading": true
+      },
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one piece of a town's defences beside a strategy game's battlefield, a chunky toy model seen from the front with the camera slightly above: its front face and a little of its top. Big rounded toy-like shapes, thick dark outline, saturated flat colours with one shadow tone, low detail, like the faction's town on the adventure map. Alone on the empty transparent background with nothing under it: no ground, grass, platform or shadow; its bottom is the lowest thing in the image. Subject: one single piece of a town's defences, each image a different one of these: a fat round tower of cream limestone #e6d8b4 with #b3a07a shadows, a ring of crenellations and one arrow slit, under a tabard blue #2f6fd0 conical roof with #1f4a8f shadows; a short straight section of thick crenellated cream limestone wall of big blocks, about as wide as it is tall; a cream limestone gatehouse with two little round turrets under blue cones and a dark arched gate with a raised wooden portcullis. Filling most of the image height, about three quarters of the image wide, its foot along the bottom edge. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, ground plate, platform, terrain slab, isometric block, grass square, soil disc, cast shadow, background, people, character, soldier, flag, banner, pennant, smoke, whole town, several buildings."
+    },
+    "at": "2026-12-01T23:34:23.277Z",
+    "candidates": [
+      {
+        "file": "realm-wall-a-0.png",
+        "sha256": "be2beca942e37d67af07c1826750590feb7a2805736b24b41c1ed7b7e09c10f1",
+        "width": 80,
+        "height": 112
+      },
+      {
+        "file": "realm-wall-a-1.png",
+        "sha256": "154f2687956d392b0124b296d97c505a8b537e6f4ef158d0861d93bd4cbad0d5",
+        "width": 80,
+        "height": 112
+      },
+      {
+        "file": "realm-wall-a-2.png",
+        "sha256": "201028836dd3a73529f6bff9c9ca53476e5aef586d40a3840fcafedd9b09ce17",
+        "width": 80,
+        "height": 112
+      },
+      {
+        "file": "realm-wall-a-3.png",
+        "sha256": "835ca5b3e7f3ada149c89537d3a8878e6ddfe172077b8e6f19462c4c9f520676",
+        "width": 80,
+        "height": 112
+      }
+    ]
+  },
+  "realm-fence-a": {
+    "id": "realm-fence-a",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "5d9c7f46-46f6-4192-ac3d-86ea352f4cea",
+    "submittedAt": "2026-12-01T23:34:23.395Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-battle-town.txt",
+          "text": "Class: one piece of a town's defences beside a strategy game's battlefield, a chunky toy model seen from the front with the camera slightly above: its front face and a little of its top. Big rounded toy-like shapes, thick dark outline, saturated flat colours with one shadow tone, low detail, like the faction's town on the adventure map. Alone on the empty transparent background with nothing under it: no ground, grass, platform or shadow; its bottom is the lowest thing in the image."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: one single piece of a small settlement's light defences, lower than a castle wall, each image a different one of these: a square watchtower of pale timber planks #c99a5e with dark timbers on four thick posts under a small tabard blue #2f6fd0 roof with #1f4a8f shadows; a short section of fence of pale timber planks #c99a5e with pointed tops and a cross beam; a little timber gate of planks under a small blue gabled roof. About three quarters of the image wide, its foot along the bottom edge."
+        }
+      ],
+      "style_image": {
+        "source": "file art/masters/chunky-towns/realm-camp-b-0.png sha256 0851f39e802888d86eaec29c7c500a4e636092856a4189c694c52cdd858e3e3a",
+        "usage": "copy the palette, the thick dark outline, the pixel size and the chunky rounded shapes of the chapel, cottages and fence; not the subject and not the layout"
+      },
+      "image_size": {
+        "width": 80,
+        "height": 112
+      },
+      "no_background": true,
+      "seed": 228202,
+      "style_options": {
+        "color_palette": true,
+        "outline": true,
+        "detail": true,
+        "shading": true
+      },
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one piece of a town's defences beside a strategy game's battlefield, a chunky toy model seen from the front with the camera slightly above: its front face and a little of its top. Big rounded toy-like shapes, thick dark outline, saturated flat colours with one shadow tone, low detail, like the faction's town on the adventure map. Alone on the empty transparent background with nothing under it: no ground, grass, platform or shadow; its bottom is the lowest thing in the image. Subject: one single piece of a small settlement's light defences, lower than a castle wall, each image a different one of these: a square watchtower of pale timber planks #c99a5e with dark timbers on four thick posts under a small tabard blue #2f6fd0 roof with #1f4a8f shadows; a short section of fence of pale timber planks #c99a5e with pointed tops and a cross beam; a little timber gate of planks under a small blue gabled roof. About three quarters of the image wide, its foot along the bottom edge. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, ground plate, platform, terrain slab, isometric block, grass square, soil disc, cast shadow, background, people, character, soldier, flag, banner, pennant, smoke, whole town, several buildings, castle, crenellations, stone wall, round tower, turret."
+    },
+    "at": "2026-12-01T23:35:50.754Z",
+    "candidates": [
+      {
+        "file": "realm-fence-a-0.png",
+        "sha256": "923699a7473b0409b50d2ab7c158ade12baa63f4152f82c2c239a5fc210d2ff3",
+        "width": 80,
+        "height": 112
+      },
+      {
+        "file": "realm-fence-a-1.png",
+        "sha256": "e06511ef8683a260d84e14eb8ae5f440fa5d094a38d092b2a6fbeb3eb0095aa7",
+        "width": 80,
+        "height": 112
+      },
+      {
+        "file": "realm-fence-a-2.png",
+        "sha256": "d23fc12e3d11289762148f4c318835b5dddbd149dd82c134fd8743834ec9c62a",
+        "width": 80,
+        "height": 112
+      },
+      {
+        "file": "realm-fence-a-3.png",
+        "sha256": "5ef792baffa9893ca3e9777f6986b674473396e41fc33776ab5ee555bd55521c",
+        "width": 80,
+        "height": 112
+      }
+    ]
+  },
+  "realm-keep-a": {
+    "id": "realm-keep-a",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "84329583-7c71-4144-a199-fcd4d926f9d0",
+    "submittedAt": "2026-12-01T23:35:50.855Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-battle-keep.txt",
+          "text": "Class: the landmark of a faction's town seen from some way off on the horizon of a strategy game's battlefield, from the front with the camera slightly above: one big chunky building with a few small roofs crowded at its foot, whose foot is a straight flat line along the bottom edge of the image, everything above it empty transparent background. Thick dark outline, big rounded toy-like shapes, flat colours with one shadow tone, low detail, the same look as the faction's town on the adventure map."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: the Realm's storybook castle keep: a tall fat round keep of cream limestone #e6d8b4 with #b3a07a shadows under a big tabard blue #2f6fd0 conical roof with #1f4a8f shadows, two plump round towers with blue cones at either side of it, a few half-timbered houses with white plaster and warm red-brown roofs #a8492f crowded at their foot. About four fifths of the image wide and filling the image height, the foot a straight line along the bottom edge."
+        }
+      ],
+      "style_image": {
+        "source": "file art/masters/chunky-towns/realm-fort-s1-0.png sha256 dbc3377e6114e446d8758777178c5bc2586e999dfab61df44585381c25733691",
+        "usage": "copy the palette, the thick dark outline, the pixel size and the chunky rounded shapes of the castle and houses; not the subject and not the layout"
+      },
+      "image_size": {
+        "width": 192,
+        "height": 112
+      },
+      "no_background": true,
+      "seed": 228203,
+      "style_options": {
+        "color_palette": true,
+        "outline": true,
+        "detail": true,
+        "shading": true
+      },
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: the landmark of a faction's town seen from some way off on the horizon of a strategy game's battlefield, from the front with the camera slightly above: one big chunky building with a few small roofs crowded at its foot, whose foot is a straight flat line along the bottom edge of the image, everything above it empty transparent background. Thick dark outline, big rounded toy-like shapes, flat colours with one shadow tone, low detail, the same look as the faction's town on the adventure map. Subject: the Realm's storybook castle keep: a tall fat round keep of cream limestone #e6d8b4 with #b3a07a shadows under a big tabard blue #2f6fd0 conical roof with #1f4a8f shadows, two plump round towers with blue cones at either side of it, a few half-timbered houses with white plaster and warm red-brown roofs #a8492f crowded at their foot. About four fifths of the image wide and filling the image height, the foot a straight line along the bottom edge. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, sky, cloud, sun, moon, ground plate, platform, floating island, hill, cliff, grass, people, character, flag, banner, pennant, border, smoke."
+    },
+    "at": "2026-12-01T23:37:44.028Z",
+    "candidates": [
+      {
+        "file": "realm-keep-a-0.png",
+        "sha256": "37dd90b869e69d7d5e4289e905880dbb94f48de6140c9b2d6404c641eda5a0da",
+        "width": 192,
+        "height": 112
+      }
+    ]
+  },
+  "realm-camp-a": {
+    "id": "realm-camp-a",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "34d71e4e-8029-4db5-b999-da7f3b6fdd1b",
+    "submittedAt": "2026-12-01T23:37:44.156Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-battle-keep.txt",
+          "text": "Class: the landmark of a faction's town seen from some way off on the horizon of a strategy game's battlefield, from the front with the camera slightly above: one big chunky building with a few small roofs crowded at its foot, whose foot is a straight flat line along the bottom edge of the image, everything above it empty transparent background. Thick dark outline, big rounded toy-like shapes, flat colours with one shadow tone, low detail, the same look as the faction's town on the adventure map."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: the Realm's village chapel: a plump white plaster chapel with dark timbers and a slim steeple under a tabard blue #2f6fd0 roof with #1f4a8f shadows, a few chunky half-timbered cottages with warm red-brown roofs #a8492f and a haystack crowded at its foot. Lower and smaller than a castle, about two thirds of the image wide and three quarters of the image tall, the foot a straight line along the bottom edge."
+        }
+      ],
+      "style_image": {
+        "source": "file art/masters/chunky-towns/realm-camp-b-0.png sha256 0851f39e802888d86eaec29c7c500a4e636092856a4189c694c52cdd858e3e3a",
+        "usage": "copy the palette, the thick dark outline, the pixel size and the chunky rounded shapes of the chapel, cottages and fence; not the subject and not the layout"
+      },
+      "image_size": {
+        "width": 192,
+        "height": 112
+      },
+      "no_background": true,
+      "seed": 228204,
+      "style_options": {
+        "color_palette": true,
+        "outline": true,
+        "detail": true,
+        "shading": true
+      },
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: the landmark of a faction's town seen from some way off on the horizon of a strategy game's battlefield, from the front with the camera slightly above: one big chunky building with a few small roofs crowded at its foot, whose foot is a straight flat line along the bottom edge of the image, everything above it empty transparent background. Thick dark outline, big rounded toy-like shapes, flat colours with one shadow tone, low detail, the same look as the faction's town on the adventure map. Subject: the Realm's village chapel: a plump white plaster chapel with dark timbers and a slim steeple under a tabard blue #2f6fd0 roof with #1f4a8f shadows, a few chunky half-timbered cottages with warm red-brown roofs #a8492f and a haystack crowded at its foot. Lower and smaller than a castle, about two thirds of the image wide and three quarters of the image tall, the foot a straight line along the bottom edge. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, sky, cloud, sun, moon, ground plate, platform, floating island, hill, cliff, grass, people, character, flag, banner, pennant, border, smoke, castle, crenellations, stone wall, round tower, turret."
+    },
+    "at": "2026-12-01T23:38:51.502Z",
+    "candidates": [
+      {
+        "file": "realm-camp-a-0.png",
+        "sha256": "0d4a8427c6da3c96c62f22ee30499c0a53f0ccc83fcef63e6764758b6b446307",
+        "width": 192,
+        "height": 112
+      }
+    ]
+  },
+  "restless-wall-a": {
+    "id": "restless-wall-a",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "379c33ee-8a94-4756-9ea1-69c5236c011f",
+    "submittedAt": "2026-12-01T23:39:01.868Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-battle-town.txt",
+          "text": "Class: one piece of a town's defences beside a strategy game's battlefield, a chunky toy model seen from the front with the camera slightly above: its front face and a little of its top. Big rounded toy-like shapes, thick dark outline, saturated flat colours with one shadow tone, low detail, like the faction's town on the adventure map. Alone on the empty transparent background with nothing under it: no ground, grass, platform or shadow; its bottom is the lowest thing in the image."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: one single piece of a town's defences, each image a different one of these: a fat round tower of dark slate #5b5866 with #3a3842 shadows and one glowing violet window under a steep shroud violet #7a4fb5 cone roof with #4e2f7a shadows; a short straight section of thick dark slate wall topped with black iron railings with spear tips; a big black iron gate between two fat slate pillars topped with violet lanterns. Filling most of the image height, about three quarters of the image wide, its foot along the bottom edge."
+        }
+      ],
+      "style_image": {
+        "source": "file art/masters/chunky-towns/restless-fort-s1-0.png sha256 c581f12717e661c1e8453d4604a0a12080f1d6ef459ed55ea9f616104666091a",
+        "usage": "copy the palette, the thick dark outline, the pixel size and the chunky rounded shapes of the cathedral, crypts and slate wall; not the subject and not the layout"
+      },
+      "image_size": {
+        "width": 80,
+        "height": 112
+      },
+      "no_background": true,
+      "seed": 228301,
+      "style_options": {
+        "color_palette": true,
+        "outline": true,
+        "detail": true,
+        "shading": true
+      },
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one piece of a town's defences beside a strategy game's battlefield, a chunky toy model seen from the front with the camera slightly above: its front face and a little of its top. Big rounded toy-like shapes, thick dark outline, saturated flat colours with one shadow tone, low detail, like the faction's town on the adventure map. Alone on the empty transparent background with nothing under it: no ground, grass, platform or shadow; its bottom is the lowest thing in the image. Subject: one single piece of a town's defences, each image a different one of these: a fat round tower of dark slate #5b5866 with #3a3842 shadows and one glowing violet window under a steep shroud violet #7a4fb5 cone roof with #4e2f7a shadows; a short straight section of thick dark slate wall topped with black iron railings with spear tips; a big black iron gate between two fat slate pillars topped with violet lanterns. Filling most of the image height, about three quarters of the image wide, its foot along the bottom edge. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, ground plate, platform, terrain slab, isometric block, grass square, soil disc, cast shadow, background, people, character, soldier, flag, banner, pennant, smoke, whole town, several buildings, skeleton, ghost, gore, skull, blood."
+    },
+    "at": "2026-12-01T23:41:12.273Z",
+    "candidates": [
+      {
+        "file": "restless-wall-a-0.png",
+        "sha256": "a743005ae20f07346c834f89a8051f3bfdefc7793f5be3adf329ee78ad9b7cb1",
+        "width": 80,
+        "height": 112
+      },
+      {
+        "file": "restless-wall-a-1.png",
+        "sha256": "40ae3f38d1ca5769c3c07a71ad2e8d3b944be02bb28c84a71141059c43859880",
+        "width": 80,
+        "height": 112
+      },
+      {
+        "file": "restless-wall-a-2.png",
+        "sha256": "501aa9ad8c5caff73791eb560dc4824d346108a059b3605ab85237aa2108b265",
+        "width": 80,
+        "height": 112
+      },
+      {
+        "file": "restless-wall-a-3.png",
+        "sha256": "83a0cfaec76801d288dcc535bc631b76196b8fa519971b1e46f857cf1025fa15",
+        "width": 80,
+        "height": 112
+      }
+    ]
+  },
+  "restless-fence-a": {
+    "id": "restless-fence-a",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "b7a5d9da-d0ce-4ef0-b734-734e182bd96e",
+    "submittedAt": "2026-12-01T23:41:12.409Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-battle-town.txt",
+          "text": "Class: one piece of a town's defences beside a strategy game's battlefield, a chunky toy model seen from the front with the camera slightly above: its front face and a little of its top. Big rounded toy-like shapes, thick dark outline, saturated flat colours with one shadow tone, low detail, like the faction's town on the adventure map. Alone on the empty transparent background with nothing under it: no ground, grass, platform or shadow; its bottom is the lowest thing in the image."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: one single piece of a small settlement's light defences, lower than a castle wall, each image a different one of these: a stout square slate post #5b5866 topped with a glowing violet lantern; a short section of black iron railings with spear tips between two short slate posts; a small black iron gate between two slate posts with violet lanterns. About three quarters of the image wide, its foot along the bottom edge."
+        }
+      ],
+      "style_image": {
+        "source": "file art/masters/chunky-towns/restless-camp-b-0.png sha256 9494b2b61dd3de10e924c04e240218c582cf7d76233c8f83ee1d42a644177281",
+        "usage": "copy the palette, the thick dark outline, the pixel size and the chunky rounded shapes of the chapel, crypts and railings; not the subject and not the layout"
+      },
+      "image_size": {
+        "width": 80,
+        "height": 112
+      },
+      "no_background": true,
+      "seed": 228302,
+      "style_options": {
+        "color_palette": true,
+        "outline": true,
+        "detail": true,
+        "shading": true
+      },
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one piece of a town's defences beside a strategy game's battlefield, a chunky toy model seen from the front with the camera slightly above: its front face and a little of its top. Big rounded toy-like shapes, thick dark outline, saturated flat colours with one shadow tone, low detail, like the faction's town on the adventure map. Alone on the empty transparent background with nothing under it: no ground, grass, platform or shadow; its bottom is the lowest thing in the image. Subject: one single piece of a small settlement's light defences, lower than a castle wall, each image a different one of these: a stout square slate post #5b5866 topped with a glowing violet lantern; a short section of black iron railings with spear tips between two short slate posts; a small black iron gate between two slate posts with violet lanterns. About three quarters of the image wide, its foot along the bottom edge. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, ground plate, platform, terrain slab, isometric block, grass square, soil disc, cast shadow, background, people, character, soldier, flag, banner, pennant, smoke, whole town, several buildings, skeleton, ghost, gore, skull, cathedral, dome, stone wall, tower."
+    },
+    "at": "2026-12-01T23:42:20.494Z",
+    "candidates": [
+      {
+        "file": "restless-fence-a-0.png",
+        "sha256": "40a375fc01ac09c45b6dbfd007370b04add1acffb93b33b24cee9a409b29b9e9",
+        "width": 80,
+        "height": 112
+      },
+      {
+        "file": "restless-fence-a-1.png",
+        "sha256": "14681b1374c1f93401c669d463ae64228b098d7d3a8d39b92730799e7100b3b3",
+        "width": 80,
+        "height": 112
+      },
+      {
+        "file": "restless-fence-a-2.png",
+        "sha256": "30c170d426afffb959f70a21752cfca340f4f6bd67098961f2a0430178eb973c",
+        "width": 80,
+        "height": 112
+      },
+      {
+        "file": "restless-fence-a-3.png",
+        "sha256": "dbf843ce34b9b9a56a753270763b576e5e07bca752755fd5d5835e440d02d3ca",
+        "width": 80,
+        "height": 112
+      }
+    ]
+  },
+  "restless-keep-a": {
+    "id": "restless-keep-a",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "4d41d049-e7f8-497a-88e6-f4e91d721c7c",
+    "submittedAt": "2026-12-01T23:42:20.592Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-battle-keep.txt",
+          "text": "Class: the landmark of a faction's town seen from some way off on the horizon of a strategy game's battlefield, from the front with the camera slightly above: one big chunky building with a few small roofs crowded at its foot, whose foot is a straight flat line along the bottom edge of the image, everything above it empty transparent background. Thick dark outline, big rounded toy-like shapes, flat colours with one shadow tone, low detail, the same look as the faction's town on the adventure map."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: the Restless' haunted cathedral: a tall crooked gothic cathedral of dark slate #5b5866 with #3a3842 shadows, a pointed bell tower and steep shroud violet #7a4fb5 roofs with #4e2f7a shadows and glowing violet windows, a round domed mausoleum of bone white stone #d8d0bc at its side and little crypts at its foot. About four fifths of the image wide and filling the image height, the foot a straight line along the bottom edge."
+        }
+      ],
+      "style_image": {
+        "source": "file art/masters/chunky-towns/restless-fort-s1-0.png sha256 c581f12717e661c1e8453d4604a0a12080f1d6ef459ed55ea9f616104666091a",
+        "usage": "copy the palette, the thick dark outline, the pixel size and the chunky rounded shapes of the cathedral, crypts and slate wall; not the subject and not the layout"
+      },
+      "image_size": {
+        "width": 192,
+        "height": 112
+      },
+      "no_background": true,
+      "seed": 228303,
+      "style_options": {
+        "color_palette": true,
+        "outline": true,
+        "detail": true,
+        "shading": true
+      },
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: the landmark of a faction's town seen from some way off on the horizon of a strategy game's battlefield, from the front with the camera slightly above: one big chunky building with a few small roofs crowded at its foot, whose foot is a straight flat line along the bottom edge of the image, everything above it empty transparent background. Thick dark outline, big rounded toy-like shapes, flat colours with one shadow tone, low detail, the same look as the faction's town on the adventure map. Subject: the Restless' haunted cathedral: a tall crooked gothic cathedral of dark slate #5b5866 with #3a3842 shadows, a pointed bell tower and steep shroud violet #7a4fb5 roofs with #4e2f7a shadows and glowing violet windows, a round domed mausoleum of bone white stone #d8d0bc at its side and little crypts at its foot. About four fifths of the image wide and filling the image height, the foot a straight line along the bottom edge. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, sky, cloud, sun, moon, ground plate, platform, floating island, hill, cliff, grass, people, character, flag, banner, pennant, border, smoke, skeleton, ghost, gore, skull, blood."
+    },
+    "at": "2026-12-01T23:43:17.203Z",
+    "candidates": [
+      {
+        "file": "restless-keep-a-0.png",
+        "sha256": "20e8ccd0715a6b7d370945ad1a1498ed4703d764401cd4e648e6049312c0c98a",
+        "width": 192,
+        "height": 112
+      }
+    ]
+  },
+  "restless-camp-a": {
+    "id": "restless-camp-a",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "6da82699-0aec-4c18-9219-996213e57c5b",
+    "submittedAt": "2026-12-01T23:43:17.331Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-battle-keep.txt",
+          "text": "Class: the landmark of a faction's town seen from some way off on the horizon of a strategy game's battlefield, from the front with the camera slightly above: one big chunky building with a few small roofs crowded at its foot, whose foot is a straight flat line along the bottom edge of the image, everything above it empty transparent background. Thick dark outline, big rounded toy-like shapes, flat colours with one shadow tone, low detail, the same look as the faction's town on the adventure map."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: the Restless' graveyard chapel: a plump crooked little slate chapel #5b5866 with #3a3842 shadows, a stubby bell gable and a steep shroud violet #7a4fb5 roof with glowing violet windows, a square stone crypt and leaning cream tombstones #d8d0bc at its foot. Lower and smaller than a castle, about two thirds of the image wide and three quarters of the image tall, the foot a straight line along the bottom edge."
+        }
+      ],
+      "style_image": {
+        "source": "file art/masters/chunky-towns/restless-camp-b-0.png sha256 9494b2b61dd3de10e924c04e240218c582cf7d76233c8f83ee1d42a644177281",
+        "usage": "copy the palette, the thick dark outline, the pixel size and the chunky rounded shapes of the chapel, crypts and railings; not the subject and not the layout"
+      },
+      "image_size": {
+        "width": 192,
+        "height": 112
+      },
+      "no_background": true,
+      "seed": 228304,
+      "style_options": {
+        "color_palette": true,
+        "outline": true,
+        "detail": true,
+        "shading": true
+      },
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: the landmark of a faction's town seen from some way off on the horizon of a strategy game's battlefield, from the front with the camera slightly above: one big chunky building with a few small roofs crowded at its foot, whose foot is a straight flat line along the bottom edge of the image, everything above it empty transparent background. Thick dark outline, big rounded toy-like shapes, flat colours with one shadow tone, low detail, the same look as the faction's town on the adventure map. Subject: the Restless' graveyard chapel: a plump crooked little slate chapel #5b5866 with #3a3842 shadows, a stubby bell gable and a steep shroud violet #7a4fb5 roof with glowing violet windows, a square stone crypt and leaning cream tombstones #d8d0bc at its foot. Lower and smaller than a castle, about two thirds of the image wide and three quarters of the image tall, the foot a straight line along the bottom edge. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, sky, cloud, sun, moon, ground plate, platform, floating island, hill, cliff, grass, people, character, flag, banner, pennant, border, smoke, skeleton, ghost, gore, skull, cathedral, dome, stone wall, tower."
+    },
+    "at": "2026-12-01T23:44:24.503Z",
+    "candidates": [
+      {
+        "file": "restless-camp-a-0.png",
+        "sha256": "046b40f5df4197c9dc6206e608d1ea4bd7fd33dd14ee00d40c05c7f9f6e9aa81",
+        "width": 192,
+        "height": 112
+      }
+    ]
+  },
+  "horde-wall-a": {
+    "id": "horde-wall-a",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "74faa7fb-e7f3-4496-a114-689c0db3d9c3",
+    "submittedAt": "2026-12-01T23:44:24.620Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-battle-town.txt",
+          "text": "Class: one piece of a town's defences beside a strategy game's battlefield, a chunky toy model seen from the front with the camera slightly above: its front face and a little of its top. Big rounded toy-like shapes, thick dark outline, saturated flat colours with one shadow tone, low detail, like the faction's town on the adventure map. Alone on the empty transparent background with nothing under it: no ground, grass, platform or shadow; its bottom is the lowest thing in the image."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: one single piece of a town's defences, each image a different one of these: a squat lookout tower of crooked scrap planks #8a5a32 on thick log stilts under a rusty corrugated iron roof #8c7d6e with orange rust streaks #b0582c; a short section of thick wall of crooked sharpened log stakes #b8733a with #7a4a22 shadows lashed together with rope; a big gate of log stakes crowned by a cream horned ox skull. Filling most of the image height, about three quarters of the image wide, its foot along the bottom edge."
+        }
+      ],
+      "style_image": {
+        "source": "file art/masters/chunky-towns/horde-fort-r1-0.png sha256 8f1f0c4e0efe832e9f21015c9ad794d277d6b6481ea661db124fb11436104c6c",
+        "usage": "copy the palette, the thick dark outline, the pixel size and the chunky rounded shapes of the shacks, stakes and boss hall; not the subject and not the layout"
+      },
+      "image_size": {
+        "width": 80,
+        "height": 112
+      },
+      "no_background": true,
+      "seed": 228401,
+      "style_options": {
+        "color_palette": true,
+        "outline": true,
+        "detail": true,
+        "shading": true
+      },
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one piece of a town's defences beside a strategy game's battlefield, a chunky toy model seen from the front with the camera slightly above: its front face and a little of its top. Big rounded toy-like shapes, thick dark outline, saturated flat colours with one shadow tone, low detail, like the faction's town on the adventure map. Alone on the empty transparent background with nothing under it: no ground, grass, platform or shadow; its bottom is the lowest thing in the image. Subject: one single piece of a town's defences, each image a different one of these: a squat lookout tower of crooked scrap planks #8a5a32 on thick log stilts under a rusty corrugated iron roof #8c7d6e with orange rust streaks #b0582c; a short section of thick wall of crooked sharpened log stakes #b8733a with #7a4a22 shadows lashed together with rope; a big gate of log stakes crowned by a cream horned ox skull. Filling most of the image height, about three quarters of the image wide, its foot along the bottom edge. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, ground plate, platform, terrain slab, isometric block, grass square, soil disc, cast shadow, background, people, character, soldier, flag, banner, pennant, smoke, whole town, several buildings, goblin, yellow roof, bright yellow, gold."
+    },
+    "at": "2026-12-01T23:45:37.547Z",
+    "candidates": [
+      {
+        "file": "horde-wall-a-0.png",
+        "sha256": "8e8a09f432949c38c3a0a5a6c1e0ae2b69d28ddce552e0f2639ed1bd7a11c878",
+        "width": 80,
+        "height": 112
+      },
+      {
+        "file": "horde-wall-a-1.png",
+        "sha256": "f691373c91a2a1713970f957a6e8935121bb317ec4c1a5f336b493c95c7e8b53",
+        "width": 80,
+        "height": 112
+      },
+      {
+        "file": "horde-wall-a-2.png",
+        "sha256": "1864b63587b142c18260f36ed556ff1cbe9f868e9cfc9b9613396e2ff7de0896",
+        "width": 80,
+        "height": 112
+      },
+      {
+        "file": "horde-wall-a-3.png",
+        "sha256": "4b32589ff6a6494e3c4535b1f42cd27ee287a9ea4c36736fcf3cd74bea5b950c",
+        "width": 80,
+        "height": 112
+      }
+    ]
+  },
+  "horde-fence-a": {
+    "id": "horde-fence-a",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "51f2094d-3f5b-4e19-91fa-429c7dcdd7b8",
+    "submittedAt": "2026-12-01T23:45:37.691Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-battle-town.txt",
+          "text": "Class: one piece of a town's defences beside a strategy game's battlefield, a chunky toy model seen from the front with the camera slightly above: its front face and a little of its top. Big rounded toy-like shapes, thick dark outline, saturated flat colours with one shadow tone, low detail, like the faction's town on the adventure map. Alone on the empty transparent background with nothing under it: no ground, grass, platform or shadow; its bottom is the lowest thing in the image."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: one single piece of a small settlement's light defences, lower than a castle wall, each image a different one of these: a tall bundle of sharpened log stakes #b8733a lashed together with rope; a short section of low crooked fence of thin sharpened stakes #b8733a with #7a4a22 shadows; a gap between two tall stakes crowned by a cream horned ox skull. About three quarters of the image wide, its foot along the bottom edge."
+        }
+      ],
+      "style_image": {
+        "source": "file art/masters/chunky-towns/horde-camp-r3-0.png sha256 4b689457c0605f92cf127aa9930660b7c3f57e37adea4ab1a93afb0286c791b5",
+        "usage": "copy the palette, the thick dark outline, the pixel size and the chunky rounded shapes of the tent, shacks and stake fence; not the subject and not the layout"
+      },
+      "image_size": {
+        "width": 80,
+        "height": 112
+      },
+      "no_background": true,
+      "seed": 228402,
+      "style_options": {
+        "color_palette": true,
+        "outline": true,
+        "detail": true,
+        "shading": true
+      },
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one piece of a town's defences beside a strategy game's battlefield, a chunky toy model seen from the front with the camera slightly above: its front face and a little of its top. Big rounded toy-like shapes, thick dark outline, saturated flat colours with one shadow tone, low detail, like the faction's town on the adventure map. Alone on the empty transparent background with nothing under it: no ground, grass, platform or shadow; its bottom is the lowest thing in the image. Subject: one single piece of a small settlement's light defences, lower than a castle wall, each image a different one of these: a tall bundle of sharpened log stakes #b8733a lashed together with rope; a short section of low crooked fence of thin sharpened stakes #b8733a with #7a4a22 shadows; a gap between two tall stakes crowned by a cream horned ox skull. About three quarters of the image wide, its foot along the bottom edge. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, ground plate, platform, terrain slab, isometric block, grass square, soil disc, cast shadow, background, people, character, soldier, flag, banner, pennant, smoke, whole town, several buildings, goblin, yellow roof, bright yellow, gold, hall, watchtower, thick wall."
+    },
+    "at": "2026-12-01T23:46:45.607Z",
+    "candidates": [
+      {
+        "file": "horde-fence-a-0.png",
+        "sha256": "5a4352ba5da3d13892fae30de09290caa87887424c05786a5827526730e93d7c",
+        "width": 80,
+        "height": 112
+      },
+      {
+        "file": "horde-fence-a-1.png",
+        "sha256": "ac1c6a0cca0177b4db0efd0b1530cc6613b445bf5eab04adf8a37fd61c1d5b10",
+        "width": 80,
+        "height": 112
+      },
+      {
+        "file": "horde-fence-a-2.png",
+        "sha256": "bf1068d277721f95a40e4d871990635317150d409035c7355a4cf49f94ea32d8",
+        "width": 80,
+        "height": 112
+      },
+      {
+        "file": "horde-fence-a-3.png",
+        "sha256": "b6b4d7ffcb8036bc3fa914ef229127f6dda4c662983a39109ab07c317f000996",
+        "width": 80,
+        "height": 112
+      }
+    ]
+  },
+  "horde-keep-a": {
+    "id": "horde-keep-a",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "127ec884-f14d-4de0-95df-2e39263263e7",
+    "submittedAt": "2026-12-01T23:46:45.756Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-battle-keep.txt",
+          "text": "Class: the landmark of a faction's town seen from some way off on the horizon of a strategy game's battlefield, from the front with the camera slightly above: one big chunky building with a few small roofs crowded at its foot, whose foot is a straight flat line along the bottom edge of the image, everything above it empty transparent background. Thick dark outline, big rounded toy-like shapes, flat colours with one shadow tone, low detail, the same look as the faction's town on the adventure map."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: the goblin warlord's boss hall: a tall fat hall of rusty corrugated iron #8c7d6e with orange rust streaks #b0582c under a moss green #6e8b3d corrugated roof, a crooked scrap-wood lookout tower beside it, rusty iron shacks with moss green roofs and dull red #8e3b2e cloth patches at its foot. About four fifths of the image wide and filling the image height, the foot a straight line along the bottom edge."
+        }
+      ],
+      "style_image": {
+        "source": "file art/masters/chunky-towns/horde-fort-r1-0.png sha256 8f1f0c4e0efe832e9f21015c9ad794d277d6b6481ea661db124fb11436104c6c",
+        "usage": "copy the palette, the thick dark outline, the pixel size and the chunky rounded shapes of the shacks, stakes and boss hall; not the subject and not the layout"
+      },
+      "image_size": {
+        "width": 192,
+        "height": 112
+      },
+      "no_background": true,
+      "seed": 228403,
+      "style_options": {
+        "color_palette": true,
+        "outline": true,
+        "detail": true,
+        "shading": true
+      },
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: the landmark of a faction's town seen from some way off on the horizon of a strategy game's battlefield, from the front with the camera slightly above: one big chunky building with a few small roofs crowded at its foot, whose foot is a straight flat line along the bottom edge of the image, everything above it empty transparent background. Thick dark outline, big rounded toy-like shapes, flat colours with one shadow tone, low detail, the same look as the faction's town on the adventure map. Subject: the goblin warlord's boss hall: a tall fat hall of rusty corrugated iron #8c7d6e with orange rust streaks #b0582c under a moss green #6e8b3d corrugated roof, a crooked scrap-wood lookout tower beside it, rusty iron shacks with moss green roofs and dull red #8e3b2e cloth patches at its foot. About four fifths of the image wide and filling the image height, the foot a straight line along the bottom edge. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, sky, cloud, sun, moon, ground plate, platform, floating island, hill, cliff, grass, people, character, flag, banner, pennant, border, smoke, goblin, yellow roof, bright yellow, gold."
+    },
+    "at": "2026-12-01T23:47:58.742Z",
+    "candidates": [
+      {
+        "file": "horde-keep-a-0.png",
+        "sha256": "82285df71c3d9f6e22ffaab47a0549a25fd7338f51cb6bd2aab42f298f8b49a8",
+        "width": 192,
+        "height": 112
+      }
+    ]
+  },
+  "horde-camp-a": {
+    "id": "horde-camp-a",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "32bb7587-e465-4072-abc6-febea3a6892f",
+    "submittedAt": "2026-12-01T23:48:01.934Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-battle-keep.txt",
+          "text": "Class: the landmark of a faction's town seen from some way off on the horizon of a strategy game's battlefield, from the front with the camera slightly above: one big chunky building with a few small roofs crowded at its foot, whose foot is a straight flat line along the bottom edge of the image, everything above it empty transparent background. Thick dark outline, big rounded toy-like shapes, flat colours with one shadow tone, low detail, the same look as the faction's town on the adventure map."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: the goblin warcamp's boss tent: a big plump tawny hide tent with big dark brown spots and a crooked pole on top, little lean-to shacks of rusty iron #8c7d6e and scrap planks #8a5a32 under moss green #6e8b3d roofs at its foot. Lower and smaller than a castle, about two thirds of the image wide and three quarters of the image tall, the foot a straight line along the bottom edge."
+        }
+      ],
+      "style_image": {
+        "source": "file art/masters/chunky-towns/horde-camp-r3-0.png sha256 4b689457c0605f92cf127aa9930660b7c3f57e37adea4ab1a93afb0286c791b5",
+        "usage": "copy the palette, the thick dark outline, the pixel size and the chunky rounded shapes of the tent, shacks and stake fence; not the subject and not the layout"
+      },
+      "image_size": {
+        "width": 192,
+        "height": 112
+      },
+      "no_background": true,
+      "seed": 228404,
+      "style_options": {
+        "color_palette": true,
+        "outline": true,
+        "detail": true,
+        "shading": true
+      },
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: the landmark of a faction's town seen from some way off on the horizon of a strategy game's battlefield, from the front with the camera slightly above: one big chunky building with a few small roofs crowded at its foot, whose foot is a straight flat line along the bottom edge of the image, everything above it empty transparent background. Thick dark outline, big rounded toy-like shapes, flat colours with one shadow tone, low detail, the same look as the faction's town on the adventure map. Subject: the goblin warcamp's boss tent: a big plump tawny hide tent with big dark brown spots and a crooked pole on top, little lean-to shacks of rusty iron #8c7d6e and scrap planks #8a5a32 under moss green #6e8b3d roofs at its foot. Lower and smaller than a castle, about two thirds of the image wide and three quarters of the image tall, the foot a straight line along the bottom edge. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, sky, cloud, sun, moon, ground plate, platform, floating island, hill, cliff, grass, people, character, flag, banner, pennant, border, smoke, goblin, yellow roof, bright yellow, gold, hall, watchtower, thick wall."
+    },
+    "at": "2026-12-01T23:49:09.325Z",
+    "candidates": [
+      {
+        "file": "horde-camp-a-0.png",
+        "sha256": "cbecd2ab9cd18ff19dbbde5de1263450260c3d2e53d78318465643414df9808a",
+        "width": 192,
+        "height": 112
+      }
+    ]
+  },
+  "candy-wall-a": {
+    "id": "candy-wall-a",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "cdb330ec-0bf5-4320-bf7f-f1936efd5233",
+    "submittedAt": "2026-12-01T23:49:09.557Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-battle-town.txt",
+          "text": "Class: one piece of a town's defences beside a strategy game's battlefield, a chunky toy model seen from the front with the camera slightly above: its front face and a little of its top. Big rounded toy-like shapes, thick dark outline, saturated flat colours with one shadow tone, low detail, like the faction's town on the adventure map. Alone on the empty transparent background with nothing under it: no ground, grass, platform or shadow; its bottom is the lowest thing in the image."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: one single piece of a town's defences, each image a different one of these: a fat round gingerbread tower #b86b34 with #7d4420 shadows, white royal icing #fff4ec dripping from its battlements, under a strawberry pink #e2589b cone roof with #a8336c shadows topped with a gumdrop; a short straight section of thick gingerbread wall with white icing battlements and gumdrops; a gate arch of two crossed red and white striped candy canes #e03a3e set in a thick gingerbread wall between two lollipops. Filling most of the image height, about three quarters of the image wide, its foot along the bottom edge."
+        }
+      ],
+      "style_image": {
+        "source": "file art/masters/chunky-towns/candy-fort-s1-0.png sha256 a59ef24eeb6a93cc6c4cf25a8ed4eeb99cc3ae80c52f3142764df042c79360ec",
+        "usage": "copy the palette, the thick dark outline, the pixel size and the chunky rounded shapes of the palace, cottages and gingerbread wall; not the subject and not the layout"
+      },
+      "image_size": {
+        "width": 80,
+        "height": 112
+      },
+      "no_background": true,
+      "seed": 228501,
+      "style_options": {
+        "color_palette": true,
+        "outline": true,
+        "detail": true,
+        "shading": true
+      },
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one piece of a town's defences beside a strategy game's battlefield, a chunky toy model seen from the front with the camera slightly above: its front face and a little of its top. Big rounded toy-like shapes, thick dark outline, saturated flat colours with one shadow tone, low detail, like the faction's town on the adventure map. Alone on the empty transparent background with nothing under it: no ground, grass, platform or shadow; its bottom is the lowest thing in the image. Subject: one single piece of a town's defences, each image a different one of these: a fat round gingerbread tower #b86b34 with #7d4420 shadows, white royal icing #fff4ec dripping from its battlements, under a strawberry pink #e2589b cone roof with #a8336c shadows topped with a gumdrop; a short straight section of thick gingerbread wall with white icing battlements and gumdrops; a gate arch of two crossed red and white striped candy canes #e03a3e set in a thick gingerbread wall between two lollipops. Filling most of the image height, about three quarters of the image wide, its foot along the bottom edge. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, ground plate, platform, terrain slab, isometric block, grass square, soil disc, cast shadow, background, people, character, soldier, flag, banner, pennant, smoke, whole town, several buildings, purple, violet, gore."
+    },
+    "at": "2026-12-01T23:50:16.917Z",
+    "candidates": [
+      {
+        "file": "candy-wall-a-0.png",
+        "sha256": "1df0b5993e420426cf82fa05feb944d56dcb16c3cb69313a180474b84bb3211a",
+        "width": 80,
+        "height": 112
+      },
+      {
+        "file": "candy-wall-a-1.png",
+        "sha256": "8087541ee4bcd8323555c54e2901a4143be793ff7d24bd223e39e0a2e6a98954",
+        "width": 80,
+        "height": 112
+      },
+      {
+        "file": "candy-wall-a-2.png",
+        "sha256": "b0419b9f9a0b621a3e63ab9c032e31fd7845f356465a755b89585744b369e932",
+        "width": 80,
+        "height": 112
+      },
+      {
+        "file": "candy-wall-a-3.png",
+        "sha256": "0f0ad3d9762d00b1da12c387934d0dff1d7aed760a0f05ec884d38fee270cba7",
+        "width": 80,
+        "height": 112
+      }
+    ]
+  },
+  "candy-fence-a": {
+    "id": "candy-fence-a",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "e32be085-48ea-4c02-b2cf-43d81a291e8a",
+    "submittedAt": "2026-12-01T23:50:17.693Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-battle-town.txt",
+          "text": "Class: one piece of a town's defences beside a strategy game's battlefield, a chunky toy model seen from the front with the camera slightly above: its front face and a little of its top. Big rounded toy-like shapes, thick dark outline, saturated flat colours with one shadow tone, low detail, like the faction's town on the adventure map. Alone on the empty transparent background with nothing under it: no ground, grass, platform or shadow; its bottom is the lowest thing in the image."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: one single piece of a small settlement's light defences, lower than a castle wall, each image a different one of these: a tall red and white striped candy cane post #e03a3e topped with a pink gumdrop; a short section of low fence of red and white striped candy canes; a gate arch of two crossed red and white candy canes. About three quarters of the image wide, its foot along the bottom edge."
+        }
+      ],
+      "style_image": {
+        "source": "file art/masters/chunky-towns/candy-camp-a-0.png sha256 5bae9079f85d70164cf823ece517cea3bcb1d118e509aa77ca818ec465b742b4",
+        "usage": "copy the palette, the thick dark outline, the pixel size and the chunky rounded shapes of the cottages and candy cane fence; not the subject and not the layout"
+      },
+      "image_size": {
+        "width": 80,
+        "height": 112
+      },
+      "no_background": true,
+      "seed": 228502,
+      "style_options": {
+        "color_palette": true,
+        "outline": true,
+        "detail": true,
+        "shading": true
+      },
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one piece of a town's defences beside a strategy game's battlefield, a chunky toy model seen from the front with the camera slightly above: its front face and a little of its top. Big rounded toy-like shapes, thick dark outline, saturated flat colours with one shadow tone, low detail, like the faction's town on the adventure map. Alone on the empty transparent background with nothing under it: no ground, grass, platform or shadow; its bottom is the lowest thing in the image. Subject: one single piece of a small settlement's light defences, lower than a castle wall, each image a different one of these: a tall red and white striped candy cane post #e03a3e topped with a pink gumdrop; a short section of low fence of red and white striped candy canes; a gate arch of two crossed red and white candy canes. About three quarters of the image wide, its foot along the bottom edge. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, ground plate, platform, terrain slab, isometric block, grass square, soil disc, cast shadow, background, people, character, soldier, flag, banner, pennant, smoke, whole town, several buildings, purple, violet, gore, palace, clock, tower, cake, stone wall."
+    },
+    "at": "2026-12-01T23:51:35.275Z",
+    "candidates": [
+      {
+        "file": "candy-fence-a-0.png",
+        "sha256": "733afb268b3acfc185bbd6d05d5c088e210f3174620bdad0d36531ebff14a647",
+        "width": 80,
+        "height": 112
+      },
+      {
+        "file": "candy-fence-a-1.png",
+        "sha256": "d940c4e3351252c0a5a54267065e515c244c1d4651fa036ab7e1d8c7e89637bc",
+        "width": 80,
+        "height": 112
+      },
+      {
+        "file": "candy-fence-a-2.png",
+        "sha256": "7d76ddff51d929bb275b95a29d5d2112238175ffa396ed44e2d2371cfe768b1f",
+        "width": 80,
+        "height": 112
+      },
+      {
+        "file": "candy-fence-a-3.png",
+        "sha256": "8f4e9962050fe5f790ce9b1fd68823e1b8d20b28b612a74112c943c9daa1f847",
+        "width": 80,
+        "height": 112
+      }
+    ]
+  },
+  "candy-keep-a": {
+    "id": "candy-keep-a",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "0763ee0c-d9f6-454d-82d8-96771f76650b",
+    "submittedAt": "2026-12-01T23:51:35.383Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-battle-keep.txt",
+          "text": "Class: the landmark of a faction's town seen from some way off on the horizon of a strategy game's battlefield, from the front with the camera slightly above: one big chunky building with a few small roofs crowded at its foot, whose foot is a straight flat line along the bottom edge of the image, everything above it empty transparent background. Thick dark outline, big rounded toy-like shapes, flat colours with one shadow tone, low detail, the same look as the faction's town on the adventure map."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: the Candy Kingdom's palace: a tall fat tiered-cake palace of gingerbread #b86b34 with #7d4420 shadows, white royal icing #fff4ec drips on every tier, strawberry pink #e2589b roofs with #a8336c shadows and a cuckoo-clock tower on top, two plump sugar-glass turrets #8fe3e8 at its sides and gingerbread cottages with pink roofs at its foot. About four fifths of the image wide and filling the image height, the foot a straight line along the bottom edge."
+        }
+      ],
+      "style_image": {
+        "source": "file art/masters/chunky-towns/candy-fort-s1-0.png sha256 a59ef24eeb6a93cc6c4cf25a8ed4eeb99cc3ae80c52f3142764df042c79360ec",
+        "usage": "copy the palette, the thick dark outline, the pixel size and the chunky rounded shapes of the palace, cottages and gingerbread wall; not the subject and not the layout"
+      },
+      "image_size": {
+        "width": 192,
+        "height": 112
+      },
+      "no_background": true,
+      "seed": 228503,
+      "style_options": {
+        "color_palette": true,
+        "outline": true,
+        "detail": true,
+        "shading": true
+      },
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: the landmark of a faction's town seen from some way off on the horizon of a strategy game's battlefield, from the front with the camera slightly above: one big chunky building with a few small roofs crowded at its foot, whose foot is a straight flat line along the bottom edge of the image, everything above it empty transparent background. Thick dark outline, big rounded toy-like shapes, flat colours with one shadow tone, low detail, the same look as the faction's town on the adventure map. Subject: the Candy Kingdom's palace: a tall fat tiered-cake palace of gingerbread #b86b34 with #7d4420 shadows, white royal icing #fff4ec drips on every tier, strawberry pink #e2589b roofs with #a8336c shadows and a cuckoo-clock tower on top, two plump sugar-glass turrets #8fe3e8 at its sides and gingerbread cottages with pink roofs at its foot. About four fifths of the image wide and filling the image height, the foot a straight line along the bottom edge. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, sky, cloud, sun, moon, ground plate, platform, floating island, hill, cliff, grass, people, character, flag, banner, pennant, border, smoke, purple, violet, gore."
+    },
+    "at": "2026-12-01T23:52:37.174Z",
+    "candidates": [
+      {
+        "file": "candy-keep-a-0.png",
+        "sha256": "f55f48f9e544b6bc35ba00540223309f01dd37f865e91fe2b8aacbc2b1948ce6",
+        "width": 192,
+        "height": 112
+      }
+    ]
+  },
+  "candy-camp-a": {
+    "id": "candy-camp-a",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "4b00b715-8605-438e-9c9a-45751714722c",
+    "submittedAt": "2026-12-01T23:52:37.329Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-battle-keep.txt",
+          "text": "Class: the landmark of a faction's town seen from some way off on the horizon of a strategy game's battlefield, from the front with the camera slightly above: one big chunky building with a few small roofs crowded at its foot, whose foot is a straight flat line along the bottom edge of the image, everything above it empty transparent background. Thick dark outline, big rounded toy-like shapes, flat colours with one shadow tone, low detail, the same look as the faction's town on the adventure map."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: the Candy Kingdom's sweet hamlet: a fat gingerbread cottage #b86b34 under a strawberry pink #e2589b roof dripping white royal icing #fff4ec with a round gumdrop chimney, little sweet-shop cottages with pink and mint #7fd6b5 icing roofs at its foot. Lower and smaller than a castle, about two thirds of the image wide and three quarters of the image tall, the foot a straight line along the bottom edge."
+        }
+      ],
+      "style_image": {
+        "source": "file art/masters/chunky-towns/candy-camp-a-0.png sha256 5bae9079f85d70164cf823ece517cea3bcb1d118e509aa77ca818ec465b742b4",
+        "usage": "copy the palette, the thick dark outline, the pixel size and the chunky rounded shapes of the cottages and candy cane fence; not the subject and not the layout"
+      },
+      "image_size": {
+        "width": 192,
+        "height": 112
+      },
+      "no_background": true,
+      "seed": 228504,
+      "style_options": {
+        "color_palette": true,
+        "outline": true,
+        "detail": true,
+        "shading": true
+      },
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: the landmark of a faction's town seen from some way off on the horizon of a strategy game's battlefield, from the front with the camera slightly above: one big chunky building with a few small roofs crowded at its foot, whose foot is a straight flat line along the bottom edge of the image, everything above it empty transparent background. Thick dark outline, big rounded toy-like shapes, flat colours with one shadow tone, low detail, the same look as the faction's town on the adventure map. Subject: the Candy Kingdom's sweet hamlet: a fat gingerbread cottage #b86b34 under a strawberry pink #e2589b roof dripping white royal icing #fff4ec with a round gumdrop chimney, little sweet-shop cottages with pink and mint #7fd6b5 icing roofs at its foot. Lower and smaller than a castle, about two thirds of the image wide and three quarters of the image tall, the foot a straight line along the bottom edge. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, sky, cloud, sun, moon, ground plate, platform, floating island, hill, cliff, grass, people, character, flag, banner, pennant, border, smoke, purple, violet, gore, palace, clock, tower, cake, stone wall."
+    },
+    "at": "2026-12-01T23:53:54.483Z",
+    "candidates": [
+      {
+        "file": "candy-camp-a-0.png",
+        "sha256": "4f08cae7ba9751e6a687611d979ad1ca87a076ec203867308575045fe8ebe6cc",
+        "width": 192,
+        "height": 112
+      }
+    ]
+  },
+  "deepforge-wall-a": {
+    "id": "deepforge-wall-a",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "5e79cbd6-aad8-464c-9da2-b4cfee232eb3",
+    "submittedAt": "2026-12-01T23:53:54.628Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-battle-town.txt",
+          "text": "Class: one piece of a town's defences beside a strategy game's battlefield, a chunky toy model seen from the front with the camera slightly above: its front face and a little of its top. Big rounded toy-like shapes, thick dark outline, saturated flat colours with one shadow tone, low detail, like the faction's town on the adventure map. Alone on the empty transparent background with nothing under it: no ground, grass, platform or shadow; its bottom is the lowest thing in the image."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: one single piece of a town's defences, each image a different one of these: a squat round cannon tower of riveted dark iron plates #4a4f57 on a warm grey stone footing #9a8f80 with a stubby brass cannon #d9a634 poking out; a short straight section of thick riveted dark iron wall #4a4f57 with #2e3238 shadows on a warm grey stone footing; a round brass vault-door gate #d9a634 in a cog-wheel frame set in a thick riveted iron wall. Filling most of the image height, about three quarters of the image wide, its foot along the bottom edge."
+        }
+      ],
+      "style_image": {
+        "source": "file art/masters/chunky-towns/dwarves-fort-s1-0.png sha256 1d57334f749ce9cf89b2a1560099d2aeb9701ee355b11a27f9fa47d93bdd0513",
+        "usage": "copy the palette, the thick dark outline, the pixel size and the chunky rounded shapes of the boiler hall, workshops and iron wall; not the subject and not the layout"
+      },
+      "image_size": {
+        "width": 80,
+        "height": 112
+      },
+      "no_background": true,
+      "seed": 228601,
+      "style_options": {
+        "color_palette": true,
+        "outline": true,
+        "detail": true,
+        "shading": true
+      },
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one piece of a town's defences beside a strategy game's battlefield, a chunky toy model seen from the front with the camera slightly above: its front face and a little of its top. Big rounded toy-like shapes, thick dark outline, saturated flat colours with one shadow tone, low detail, like the faction's town on the adventure map. Alone on the empty transparent background with nothing under it: no ground, grass, platform or shadow; its bottom is the lowest thing in the image. Subject: one single piece of a town's defences, each image a different one of these: a squat round cannon tower of riveted dark iron plates #4a4f57 on a warm grey stone footing #9a8f80 with a stubby brass cannon #d9a634 poking out; a short straight section of thick riveted dark iron wall #4a4f57 with #2e3238 shadows on a warm grey stone footing; a round brass vault-door gate #d9a634 in a cog-wheel frame set in a thick riveted iron wall. Filling most of the image height, about three quarters of the image wide, its foot along the bottom edge. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, ground plate, platform, terrain slab, isometric block, grass square, soil disc, cast shadow, background, people, character, soldier, flag, banner, pennant, smoke, whole town, several buildings, yellow roofs, gold roofs, black smoke, lava."
+    },
+    "at": "2026-12-01T23:55:06.414Z",
+    "candidates": [
+      {
+        "file": "deepforge-wall-a-0.png",
+        "sha256": "37b68cc816d0bb5a5ad60a472014b675d9902a1c4d62595f916b5dd048febfac",
+        "width": 80,
+        "height": 112
+      },
+      {
+        "file": "deepforge-wall-a-1.png",
+        "sha256": "9b684500d328914e77b5d004273863ff5c7c596fb0c31da24c73697518d99155",
+        "width": 80,
+        "height": 112
+      },
+      {
+        "file": "deepforge-wall-a-2.png",
+        "sha256": "976af1f29de51b51187401d1b5d35bb9d17503ca53aa124fe3b98a2968feb073",
+        "width": 80,
+        "height": 112
+      },
+      {
+        "file": "deepforge-wall-a-3.png",
+        "sha256": "8fc5980512292b225c6d813b73f90616ca1cde95f19ffb8a78345ff977cd795a",
+        "width": 80,
+        "height": 112
+      }
+    ]
+  },
+  "deepforge-fence-a": {
+    "id": "deepforge-fence-a",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "b0e68a00-af4d-44cd-b3ab-1fec31c392fc",
+    "submittedAt": "2026-12-01T23:55:06.521Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-battle-town.txt",
+          "text": "Class: one piece of a town's defences beside a strategy game's battlefield, a chunky toy model seen from the front with the camera slightly above: its front face and a little of its top. Big rounded toy-like shapes, thick dark outline, saturated flat colours with one shadow tone, low detail, like the faction's town on the adventure map. Alone on the empty transparent background with nothing under it: no ground, grass, platform or shadow; its bottom is the lowest thing in the image."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: one single piece of a small settlement's light defences, lower than a castle wall, each image a different one of these: a riveted dark iron post #4a4f57 with a small brass lamp #d9a634 on top; a short section of low palisade of riveted dark iron plates #4a4f57; a big round brass vault door #d9a634 in a cog-wheel frame. About three quarters of the image wide, its foot along the bottom edge."
+        }
+      ],
+      "style_image": {
+        "source": "file art/masters/chunky-towns/dwarves-camp-a-0.png sha256 81f0a46890b555846494ab97b09e057b6e997f464fd7c4ebd270f253db9bef05",
+        "usage": "copy the palette, the thick dark outline, the pixel size and the chunky rounded shapes of the boiler house, cottages and iron palisade; not the subject and not the layout"
+      },
+      "image_size": {
+        "width": 80,
+        "height": 112
+      },
+      "no_background": true,
+      "seed": 228602,
+      "style_options": {
+        "color_palette": true,
+        "outline": true,
+        "detail": true,
+        "shading": true
+      },
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one piece of a town's defences beside a strategy game's battlefield, a chunky toy model seen from the front with the camera slightly above: its front face and a little of its top. Big rounded toy-like shapes, thick dark outline, saturated flat colours with one shadow tone, low detail, like the faction's town on the adventure map. Alone on the empty transparent background with nothing under it: no ground, grass, platform or shadow; its bottom is the lowest thing in the image. Subject: one single piece of a small settlement's light defences, lower than a castle wall, each image a different one of these: a riveted dark iron post #4a4f57 with a small brass lamp #d9a634 on top; a short section of low palisade of riveted dark iron plates #4a4f57; a big round brass vault door #d9a634 in a cog-wheel frame. About three quarters of the image wide, its foot along the bottom edge. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, ground plate, platform, terrain slab, isometric block, grass square, soil disc, cast shadow, background, people, character, soldier, flag, banner, pennant, smoke, whole town, several buildings, yellow roofs, gold roofs, black smoke, lava, clock, rock face, stone wall, cannon."
+    },
+    "at": "2026-12-01T23:56:02.902Z",
+    "candidates": [
+      {
+        "file": "deepforge-fence-a-0.png",
+        "sha256": "51ff864901479343fc837397fb9ae1abf560fee27963563ae83c2435fc83f519",
+        "width": 80,
+        "height": 112
+      },
+      {
+        "file": "deepforge-fence-a-1.png",
+        "sha256": "a98fc80120ff087a72e23e6de8944a804a35be1288cda0becbce3f7e0761968e",
+        "width": 80,
+        "height": 112
+      },
+      {
+        "file": "deepforge-fence-a-2.png",
+        "sha256": "9287833685f3fed282d4cbf7c6ba1aa132e86a0fa58bfd8056efb5694c570589",
+        "width": 80,
+        "height": 112
+      },
+      {
+        "file": "deepforge-fence-a-3.png",
+        "sha256": "2c68455ced1df576ebd28807305a691210e1b27a477361095a35f3e1b2b15594",
+        "width": 80,
+        "height": 112
+      }
+    ]
+  },
+  "deepforge-keep-a": {
+    "id": "deepforge-keep-a",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "97acd919-70a9-486c-8ac1-2a18f380bc49",
+    "submittedAt": "2026-12-01T23:56:02.996Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-battle-keep.txt",
+          "text": "Class: the landmark of a faction's town seen from some way off on the horizon of a strategy game's battlefield, from the front with the camera slightly above: one big chunky building with a few small roofs crowded at its foot, whose foot is a straight flat line along the bottom edge of the image, everything above it empty transparent background. Thick dark outline, big rounded toy-like shapes, flat colours with one shadow tone, low detail, the same look as the faction's town on the adventure map."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: the Deepforge's boiler-hall: a tall stepped dwarf hall of warm grey stone #9a8f80 with #6b6258 shadows, a giant brass gear-and-clock face #d9a634 on its front, two fat copper smokestacks #c7683a, verdigris teal roofs #3aa38f with #226b5d shadows, stone workshops with copper domes at its foot. About four fifths of the image wide and filling the image height, the foot a straight line along the bottom edge."
+        }
+      ],
+      "style_image": {
+        "source": "file art/masters/chunky-towns/dwarves-fort-s1-0.png sha256 1d57334f749ce9cf89b2a1560099d2aeb9701ee355b11a27f9fa47d93bdd0513",
+        "usage": "copy the palette, the thick dark outline, the pixel size and the chunky rounded shapes of the boiler hall, workshops and iron wall; not the subject and not the layout"
+      },
+      "image_size": {
+        "width": 192,
+        "height": 112
+      },
+      "no_background": true,
+      "seed": 228603,
+      "style_options": {
+        "color_palette": true,
+        "outline": true,
+        "detail": true,
+        "shading": true
+      },
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: the landmark of a faction's town seen from some way off on the horizon of a strategy game's battlefield, from the front with the camera slightly above: one big chunky building with a few small roofs crowded at its foot, whose foot is a straight flat line along the bottom edge of the image, everything above it empty transparent background. Thick dark outline, big rounded toy-like shapes, flat colours with one shadow tone, low detail, the same look as the faction's town on the adventure map. Subject: the Deepforge's boiler-hall: a tall stepped dwarf hall of warm grey stone #9a8f80 with #6b6258 shadows, a giant brass gear-and-clock face #d9a634 on its front, two fat copper smokestacks #c7683a, verdigris teal roofs #3aa38f with #226b5d shadows, stone workshops with copper domes at its foot. About four fifths of the image wide and filling the image height, the foot a straight line along the bottom edge. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, sky, cloud, sun, moon, ground plate, platform, floating island, hill, cliff, grass, people, character, flag, banner, pennant, border, smoke, yellow roofs, gold roofs, black smoke, lava."
+    },
+    "at": "2026-12-01T23:57:04.382Z",
+    "candidates": [
+      {
+        "file": "deepforge-keep-a-0.png",
+        "sha256": "2e1dc5f72799a82a15d5dbfac59ed2a173fd7008b85c20febf5e286c43ee876f",
+        "width": 192,
+        "height": 112
+      }
+    ]
+  },
+  "deepforge-camp-a": {
+    "id": "deepforge-camp-a",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "4eecf17b-561c-4504-b346-408fe3500d4f",
+    "submittedAt": "2026-12-01T23:57:04.477Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-battle-keep.txt",
+          "text": "Class: the landmark of a faction's town seen from some way off on the horizon of a strategy game's battlefield, from the front with the camera slightly above: one big chunky building with a few small roofs crowded at its foot, whose foot is a straight flat line along the bottom edge of the image, everything above it empty transparent background. Thick dark outline, big rounded toy-like shapes, flat colours with one shadow tone, low detail, the same look as the faction's town on the adventure map."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: the Deepforge's boiler camp: a fat round copper boiler-house #c7683a with #8a4325 shadows and rivets, one tall brass smokestack #d9a634, little cottages of warm grey stone #9a8f80 with verdigris teal roofs #3aa38f and a riveted water tower on legs at its foot. Lower and smaller than a castle, about two thirds of the image wide and three quarters of the image tall, the foot a straight line along the bottom edge."
+        }
+      ],
+      "style_image": {
+        "source": "file art/masters/chunky-towns/dwarves-camp-a-0.png sha256 81f0a46890b555846494ab97b09e057b6e997f464fd7c4ebd270f253db9bef05",
+        "usage": "copy the palette, the thick dark outline, the pixel size and the chunky rounded shapes of the boiler house, cottages and iron palisade; not the subject and not the layout"
+      },
+      "image_size": {
+        "width": 192,
+        "height": 112
+      },
+      "no_background": true,
+      "seed": 228604,
+      "style_options": {
+        "color_palette": true,
+        "outline": true,
+        "detail": true,
+        "shading": true
+      },
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: the landmark of a faction's town seen from some way off on the horizon of a strategy game's battlefield, from the front with the camera slightly above: one big chunky building with a few small roofs crowded at its foot, whose foot is a straight flat line along the bottom edge of the image, everything above it empty transparent background. Thick dark outline, big rounded toy-like shapes, flat colours with one shadow tone, low detail, the same look as the faction's town on the adventure map. Subject: the Deepforge's boiler camp: a fat round copper boiler-house #c7683a with #8a4325 shadows and rivets, one tall brass smokestack #d9a634, little cottages of warm grey stone #9a8f80 with verdigris teal roofs #3aa38f and a riveted water tower on legs at its foot. Lower and smaller than a castle, about two thirds of the image wide and three quarters of the image tall, the foot a straight line along the bottom edge. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, sky, cloud, sun, moon, ground plate, platform, floating island, hill, cliff, grass, people, character, flag, banner, pennant, border, smoke, yellow roofs, gold roofs, black smoke, lava, clock, rock face, stone wall, cannon."
+    },
+    "at": "2026-12-01T23:58:17.110Z",
+    "candidates": [
+      {
+        "file": "deepforge-camp-a-0.png",
+        "sha256": "e200d26280bf9f69971f51eb563fe405506a5cf8de8ed5ab3f5f16b2e746be0f",
+        "width": 192,
+        "height": 112
+      }
+    ]
+  },
+  "lost-world-wall-a": {
+    "id": "lost-world-wall-a",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "8785ac40-968e-4f0b-adbc-461261cae160",
+    "submittedAt": "2026-12-01T23:58:17.280Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-battle-town.txt",
+          "text": "Class: one piece of a town's defences beside a strategy game's battlefield, a chunky toy model seen from the front with the camera slightly above: its front face and a little of its top. Big rounded toy-like shapes, thick dark outline, saturated flat colours with one shadow tone, low detail, like the faction's town on the adventure map. Alone on the empty transparent background with nothing under it: no ground, grass, platform or shadow; its bottom is the lowest thing in the image."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: one single piece of a town's defences, each image a different one of these: a tall lookout platform of tawny logs #b8733a lashed with rope on four thick stilts under a fat tawny thatch roof #d9a55b; a short section of thick fence of sharpened tawny logs #b8733a with #7a4a22 shadows lashed with rope; a big gate made of a giant cream dinosaur skull #f1e3c0 whose open jaws are the entrance. Filling most of the image height, about three quarters of the image wide, its foot along the bottom edge."
+        }
+      ],
+      "style_image": {
+        "source": "file art/masters/chunky-towns/lost-world-fort-a-0.png sha256 f3c95e2a1e958f43051be17344be4c417b0b2f06c31777a1f3e1372206622732",
+        "usage": "copy the palette, the thick dark outline, the pixel size and the chunky rounded shapes of the huts, log fence and skull gate; not the subject and not the layout"
+      },
+      "image_size": {
+        "width": 80,
+        "height": 112
+      },
+      "no_background": true,
+      "seed": 228701,
+      "style_options": {
+        "color_palette": true,
+        "outline": true,
+        "detail": true,
+        "shading": true
+      },
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one piece of a town's defences beside a strategy game's battlefield, a chunky toy model seen from the front with the camera slightly above: its front face and a little of its top. Big rounded toy-like shapes, thick dark outline, saturated flat colours with one shadow tone, low detail, like the faction's town on the adventure map. Alone on the empty transparent background with nothing under it: no ground, grass, platform or shadow; its bottom is the lowest thing in the image. Subject: one single piece of a town's defences, each image a different one of these: a tall lookout platform of tawny logs #b8733a lashed with rope on four thick stilts under a fat tawny thatch roof #d9a55b; a short section of thick fence of sharpened tawny logs #b8733a with #7a4a22 shadows lashed with rope; a big gate made of a giant cream dinosaur skull #f1e3c0 whose open jaws are the entrance. Filling most of the image height, about three quarters of the image wide, its foot along the bottom edge. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, ground plate, platform, terrain slab, isometric block, grass square, soil disc, cast shadow, background, people, character, soldier, flag, banner, pennant, smoke, whole town, several buildings, dinosaur, caveman, red walls."
+    },
+    "at": "2026-12-01T23:59:29.020Z",
+    "candidates": [
+      {
+        "file": "lost-world-wall-a-0.png",
+        "sha256": "a8d27a432924763618d0a608f0bc3345ecd6fbb7491afaab451438d422c44eca",
+        "width": 80,
+        "height": 112
+      },
+      {
+        "file": "lost-world-wall-a-1.png",
+        "sha256": "d767273fe0e3cfb014c08a3e9225164e61222b1b0161f08d08dd14ea1b73a6fe",
+        "width": 80,
+        "height": 112
+      },
+      {
+        "file": "lost-world-wall-a-2.png",
+        "sha256": "f6b87af33b279b4fd174a87acd7c36e4bec0deaf39be8b297fbd0c03bd1302e8",
+        "width": 80,
+        "height": 112
+      },
+      {
+        "file": "lost-world-wall-a-3.png",
+        "sha256": "fc01f14bbe6da49db7ff70434f17a498d925a6edf0ed8300ea184c5c5ef16826",
+        "width": 80,
+        "height": 112
+      }
+    ]
+  },
+  "lost-world-fence-a": {
+    "id": "lost-world-fence-a",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "47bdc90d-2e80-478a-bcdb-93c484fc374a",
+    "submittedAt": "2026-12-01T23:59:29.168Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-battle-town.txt",
+          "text": "Class: one piece of a town's defences beside a strategy game's battlefield, a chunky toy model seen from the front with the camera slightly above: its front face and a little of its top. Big rounded toy-like shapes, thick dark outline, saturated flat colours with one shadow tone, low detail, like the faction's town on the adventure map. Alone on the empty transparent background with nothing under it: no ground, grass, platform or shadow; its bottom is the lowest thing in the image."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: one single piece of a small settlement's light defences, lower than a castle wall, each image a different one of these: a tall carved totem pole of cream bone #f1e3c0 with bright red-orange paint #fe7500; a short section of a low ring of sharpened brown log stakes #9b6529; a gate arch of two curved cream bones #f1e3c0 lashed together at the top. About three quarters of the image wide, its foot along the bottom edge."
+        }
+      ],
+      "style_image": {
+        "source": "file art/masters/chunky-towns/lost-world-camp-a-0.png sha256 04e4601e9519479300d6b1d2167c8d100dafa72f8968dc23cbde1e48879ed54b",
+        "usage": "copy the palette, the thick dark outline, the pixel size and the chunky rounded shapes of the cave boulder, hide tents and stakes; not the subject and not the layout"
+      },
+      "image_size": {
+        "width": 80,
+        "height": 112
+      },
+      "no_background": true,
+      "seed": 228702,
+      "style_options": {
+        "color_palette": true,
+        "outline": true,
+        "detail": true,
+        "shading": true
+      },
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one piece of a town's defences beside a strategy game's battlefield, a chunky toy model seen from the front with the camera slightly above: its front face and a little of its top. Big rounded toy-like shapes, thick dark outline, saturated flat colours with one shadow tone, low detail, like the faction's town on the adventure map. Alone on the empty transparent background with nothing under it: no ground, grass, platform or shadow; its bottom is the lowest thing in the image. Subject: one single piece of a small settlement's light defences, lower than a castle wall, each image a different one of these: a tall carved totem pole of cream bone #f1e3c0 with bright red-orange paint #fe7500; a short section of a low ring of sharpened brown log stakes #9b6529; a gate arch of two curved cream bones #f1e3c0 lashed together at the top. About three quarters of the image wide, its foot along the bottom edge. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, ground plate, platform, terrain slab, isometric block, grass square, soil disc, cast shadow, background, people, character, soldier, flag, banner, pennant, smoke, whole town, several buildings, dinosaur, caveman, thatch, dome huts, skull, jaws."
+    },
+    "at": "2026-12-02T00:00:41.002Z",
+    "candidates": [
+      {
+        "file": "lost-world-fence-a-0.png",
+        "sha256": "2270cdb4d8e93e35999b2a856113c0b1b9192d7101e36a4908c2afdc428b3fc1",
+        "width": 80,
+        "height": 112
+      },
+      {
+        "file": "lost-world-fence-a-1.png",
+        "sha256": "62d3d479ccc4f8b28f9ef0dfa58ec1446c43e2709759e2a97218f6b18a2ebdfd",
+        "width": 80,
+        "height": 112
+      },
+      {
+        "file": "lost-world-fence-a-2.png",
+        "sha256": "2c20439aa852111b18a6584db25ef7dfbf4664cf722af892ea5b2b202dc272b6",
+        "width": 80,
+        "height": 112
+      },
+      {
+        "file": "lost-world-fence-a-3.png",
+        "sha256": "378a253a87f0fa437273388365d982d1cc7d733139c00ccc298308a4dfd3959b",
+        "width": 80,
+        "height": 112
+      }
+    ]
+  },
+  "lost-world-keep-a": {
+    "id": "lost-world-keep-a",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "273c597a-2c56-46b9-9ea3-adee67e0ce81",
+    "submittedAt": "2026-12-02T00:00:41.119Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-battle-keep.txt",
+          "text": "Class: the landmark of a faction's town seen from some way off on the horizon of a strategy game's battlefield, from the front with the camera slightly above: one big chunky building with a few small roofs crowded at its foot, whose foot is a straight flat line along the bottom edge of the image, everything above it empty transparent background. Thick dark outline, big rounded toy-like shapes, flat colours with one shadow tone, low detail, the same look as the faction's town on the adventure map."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: the Lost World's chieftain's longhouse: a huge round longhouse with a fat tawny thatch roof #d9a55b and walls of tawny hide with big dark brown spots, a tall cream bone totem #f1e3c0 with bright red-orange paint beside it, plump round huts with thatch roofs at its foot. About four fifths of the image wide and filling the image height, the foot a straight line along the bottom edge."
+        }
+      ],
+      "style_image": {
+        "source": "file art/masters/chunky-towns/lost-world-fort-a-0.png sha256 f3c95e2a1e958f43051be17344be4c417b0b2f06c31777a1f3e1372206622732",
+        "usage": "copy the palette, the thick dark outline, the pixel size and the chunky rounded shapes of the huts, log fence and skull gate; not the subject and not the layout"
+      },
+      "image_size": {
+        "width": 192,
+        "height": 112
+      },
+      "no_background": true,
+      "seed": 228703,
+      "style_options": {
+        "color_palette": true,
+        "outline": true,
+        "detail": true,
+        "shading": true
+      },
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: the landmark of a faction's town seen from some way off on the horizon of a strategy game's battlefield, from the front with the camera slightly above: one big chunky building with a few small roofs crowded at its foot, whose foot is a straight flat line along the bottom edge of the image, everything above it empty transparent background. Thick dark outline, big rounded toy-like shapes, flat colours with one shadow tone, low detail, the same look as the faction's town on the adventure map. Subject: the Lost World's chieftain's longhouse: a huge round longhouse with a fat tawny thatch roof #d9a55b and walls of tawny hide with big dark brown spots, a tall cream bone totem #f1e3c0 with bright red-orange paint beside it, plump round huts with thatch roofs at its foot. About four fifths of the image wide and filling the image height, the foot a straight line along the bottom edge. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, sky, cloud, sun, moon, ground plate, platform, floating island, hill, cliff, grass, people, character, flag, banner, pennant, border, smoke, dinosaur, caveman, red walls."
+    },
+    "at": "2026-12-02T00:01:42.722Z",
+    "candidates": [
+      {
+        "file": "lost-world-keep-a-0.png",
+        "sha256": "c8654cfd56838468b08d4034854b7052417078bd3d0a95cf4c2cd7aeae987e23",
+        "width": 192,
+        "height": 112
+      }
+    ]
+  },
+  "lost-world-camp-a": {
+    "id": "lost-world-camp-a",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "d1829ef4-5921-402e-b550-210bc58c5366",
+    "submittedAt": "2026-12-02T00:01:42.834Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-battle-keep.txt",
+          "text": "Class: the landmark of a faction's town seen from some way off on the horizon of a strategy game's battlefield, from the front with the camera slightly above: one big chunky building with a few small roofs crowded at its foot, whose foot is a straight flat line along the bottom edge of the image, everything above it empty transparent background. Thick dark outline, big rounded toy-like shapes, flat colours with one shadow tone, low detail, the same look as the faction's town on the adventure map."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: the Lost World's cave camp: a big rounded grey boulder #8b8378 with #5d574f shadows, a cave mouth in its middle glowing with orange firelight #fe7500, plump cone tents of leopard-print hide light tan #d9a55b with dark brown rosettes #5a3a1e at its foot. Lower and smaller than a castle, about two thirds of the image wide and three quarters of the image tall, the foot a straight line along the bottom edge."
+        }
+      ],
+      "style_image": {
+        "source": "file art/masters/chunky-towns/lost-world-camp-a-0.png sha256 04e4601e9519479300d6b1d2167c8d100dafa72f8968dc23cbde1e48879ed54b",
+        "usage": "copy the palette, the thick dark outline, the pixel size and the chunky rounded shapes of the cave boulder, hide tents and stakes; not the subject and not the layout"
+      },
+      "image_size": {
+        "width": 192,
+        "height": 112
+      },
+      "no_background": true,
+      "seed": 228704,
+      "style_options": {
+        "color_palette": true,
+        "outline": true,
+        "detail": true,
+        "shading": true
+      },
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: the landmark of a faction's town seen from some way off on the horizon of a strategy game's battlefield, from the front with the camera slightly above: one big chunky building with a few small roofs crowded at its foot, whose foot is a straight flat line along the bottom edge of the image, everything above it empty transparent background. Thick dark outline, big rounded toy-like shapes, flat colours with one shadow tone, low detail, the same look as the faction's town on the adventure map. Subject: the Lost World's cave camp: a big rounded grey boulder #8b8378 with #5d574f shadows, a cave mouth in its middle glowing with orange firelight #fe7500, plump cone tents of leopard-print hide light tan #d9a55b with dark brown rosettes #5a3a1e at its foot. Lower and smaller than a castle, about two thirds of the image wide and three quarters of the image tall, the foot a straight line along the bottom edge. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, sky, cloud, sun, moon, ground plate, platform, floating island, hill, cliff, grass, people, character, flag, banner, pennant, border, smoke, dinosaur, caveman, thatch, dome huts, skull, jaws."
+    },
+    "at": "2026-12-02T00:02:50.761Z",
+    "candidates": [
+      {
+        "file": "lost-world-camp-a-0.png",
+        "sha256": "8ca73b54d0202b505efbed89548e152eea3797244d4ab3a0b774cbf9607ea505",
+        "width": 192,
+        "height": 112
+      }
+    ]
+  },
+  "realm-camp-b": {
+    "id": "realm-camp-b",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "60948767-503a-4517-ac39-e0dafb5885a5",
+    "submittedAt": "2026-12-02T00:02:56.691Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-battle-keep.txt",
+          "text": "Class: the landmark of a faction's town seen from some way off on the horizon of a strategy game's battlefield, from the front with the camera slightly above: one big chunky building with a few small roofs crowded at its foot, whose foot is a straight flat line along the bottom edge of the image, everything above it empty transparent background. Thick dark outline, big rounded toy-like shapes, flat colours with one shadow tone, low detail, the same look as the faction's town on the adventure map."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: the Realm's village chapel standing in the middle: one plump white plaster chapel with dark timbers and a slim steeple under a tabard blue #2f6fd0 roof with #1f4a8f shadows, the whole steeple inside the image with empty space above its tip, two small half-timbered cottages with warm red-brown roofs #a8492f low at its sides, a haystack. About two thirds of the image wide and four fifths of the image tall, the foot a straight line along the bottom edge."
+        }
+      ],
+      "style_image": {
+        "source": "file art/masters/chunky-towns/realm-camp-b-0.png sha256 0851f39e802888d86eaec29c7c500a4e636092856a4189c694c52cdd858e3e3a",
+        "usage": "copy the palette, the thick dark outline, the pixel size and the chunky rounded shapes of the chapel, cottages and fence; not the subject and not the layout"
+      },
+      "image_size": {
+        "width": 192,
+        "height": 112
+      },
+      "no_background": true,
+      "seed": 228215,
+      "style_options": {
+        "color_palette": true,
+        "outline": true,
+        "detail": true,
+        "shading": true
+      },
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: the landmark of a faction's town seen from some way off on the horizon of a strategy game's battlefield, from the front with the camera slightly above: one big chunky building with a few small roofs crowded at its foot, whose foot is a straight flat line along the bottom edge of the image, everything above it empty transparent background. Thick dark outline, big rounded toy-like shapes, flat colours with one shadow tone, low detail, the same look as the faction's town on the adventure map. Subject: the Realm's village chapel standing in the middle: one plump white plaster chapel with dark timbers and a slim steeple under a tabard blue #2f6fd0 roof with #1f4a8f shadows, the whole steeple inside the image with empty space above its tip, two small half-timbered cottages with warm red-brown roofs #a8492f low at its sides, a haystack. About two thirds of the image wide and four fifths of the image tall, the foot a straight line along the bottom edge. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, sky, cloud, sun, moon, ground plate, platform, floating island, hill, cliff, grass, people, character, flag, banner, pennant, border, smoke, castle, crenellations, stone wall, round tower, turret, many houses, crowd of roofs."
+    },
+    "at": "2026-12-02T00:03:59.132Z",
+    "candidates": [
+      {
+        "file": "realm-camp-b-0.png",
+        "sha256": "bae8a9b35571227438af19617074bf369e9e9b5e4006268ca4dbc35721e79dad",
+        "width": 192,
+        "height": 112
+      }
+    ]
+  },
+  "horde-keep-b": {
+    "id": "horde-keep-b",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "088d9979-0038-4a32-bcee-6dc24dc254c3",
+    "submittedAt": "2026-12-02T00:03:59.297Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-battle-keep.txt",
+          "text": "Class: the landmark of a faction's town seen from some way off on the horizon of a strategy game's battlefield, from the front with the camera slightly above: one big chunky building with a few small roofs crowded at its foot, whose foot is a straight flat line along the bottom edge of the image, everything above it empty transparent background. Thick dark outline, big rounded toy-like shapes, flat colours with one shadow tone, low detail, the same look as the faction's town on the adventure map."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: the goblin warlord's boss hall: a fat squat hall of rusty corrugated iron #8c7d6e with orange rust streaks #b0582c under a moss green #6e8b3d corrugated roof, a short crooked scrap-wood lookout beside it no taller than the hall, rusty iron shacks with moss green roofs and dull red #8e3b2e cloth patches at its foot. Everything inside the image with empty space above the roofs, about four fifths of the image wide, the foot a straight line along the bottom edge."
+        }
+      ],
+      "style_image": {
+        "source": "file art/masters/chunky-towns/horde-fort-r1-0.png sha256 8f1f0c4e0efe832e9f21015c9ad794d277d6b6481ea661db124fb11436104c6c",
+        "usage": "copy the palette, the thick dark outline, the pixel size and the chunky rounded shapes of the shacks, stakes and boss hall; not the subject and not the layout"
+      },
+      "image_size": {
+        "width": 192,
+        "height": 112
+      },
+      "no_background": true,
+      "seed": 228315,
+      "style_options": {
+        "color_palette": true,
+        "outline": true,
+        "detail": true,
+        "shading": true
+      },
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: the landmark of a faction's town seen from some way off on the horizon of a strategy game's battlefield, from the front with the camera slightly above: one big chunky building with a few small roofs crowded at its foot, whose foot is a straight flat line along the bottom edge of the image, everything above it empty transparent background. Thick dark outline, big rounded toy-like shapes, flat colours with one shadow tone, low detail, the same look as the faction's town on the adventure map. Subject: the goblin warlord's boss hall: a fat squat hall of rusty corrugated iron #8c7d6e with orange rust streaks #b0582c under a moss green #6e8b3d corrugated roof, a short crooked scrap-wood lookout beside it no taller than the hall, rusty iron shacks with moss green roofs and dull red #8e3b2e cloth patches at its foot. Everything inside the image with empty space above the roofs, about four fifths of the image wide, the foot a straight line along the bottom edge. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, sky, cloud, sun, moon, ground plate, platform, floating island, hill, cliff, grass, people, character, flag, banner, pennant, border, smoke, goblin, yellow roof, bright yellow, gold, tall tower, lattice tower."
+    },
+    "at": "2026-12-02T00:05:17.430Z",
+    "candidates": [
+      {
+        "file": "horde-keep-b-0.png",
+        "sha256": "f55d0ee22170cba75b08562d31c91a9c68c90c1c0545ab66f0bbf9fcd0b5bd34",
+        "width": 192,
+        "height": 112
+      }
+    ]
+  },
+  "candy-fence-b": {
+    "id": "candy-fence-b",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "2a617b69-12b0-40a5-a52a-b343c925136d",
+    "submittedAt": "2026-12-02T00:05:17.548Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-battle-town.txt",
+          "text": "Class: one piece of a town's defences beside a strategy game's battlefield, a chunky toy model seen from the front with the camera slightly above: its front face and a little of its top. Big rounded toy-like shapes, thick dark outline, saturated flat colours with one shadow tone, low detail, like the faction's town on the adventure map. Alone on the empty transparent background with nothing under it: no ground, grass, platform or shadow; its bottom is the lowest thing in the image."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: one single tall fat post of a sweet hamlet's fence, each image a different one of these: a thick red and white striped candy cane post #e03a3e topped with a big pink gumdrop; a fat round gingerbread #b86b34 post dripping white icing #fff4ec with a lollipop on top; a little gingerbread lookout hut on one thick candy cane leg under a strawberry pink #e2589b roof. Standing straight on its own foot, nothing under it, about half of the image wide, its foot along the bottom edge."
+        }
+      ],
+      "style_image": {
+        "source": "file art/masters/chunky-towns/candy-camp-a-0.png sha256 5bae9079f85d70164cf823ece517cea3bcb1d118e509aa77ca818ec465b742b4",
+        "usage": "copy the palette, the thick dark outline, the pixel size and the chunky rounded shapes of the cottages and candy cane fence; not the subject and not the layout"
+      },
+      "image_size": {
+        "width": 80,
+        "height": 112
+      },
+      "no_background": true,
+      "seed": 228416,
+      "style_options": {
+        "color_palette": true,
+        "outline": true,
+        "detail": true,
+        "shading": true
+      },
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one piece of a town's defences beside a strategy game's battlefield, a chunky toy model seen from the front with the camera slightly above: its front face and a little of its top. Big rounded toy-like shapes, thick dark outline, saturated flat colours with one shadow tone, low detail, like the faction's town on the adventure map. Alone on the empty transparent background with nothing under it: no ground, grass, platform or shadow; its bottom is the lowest thing in the image. Subject: one single tall fat post of a sweet hamlet's fence, each image a different one of these: a thick red and white striped candy cane post #e03a3e topped with a big pink gumdrop; a fat round gingerbread #b86b34 post dripping white icing #fff4ec with a lollipop on top; a little gingerbread lookout hut on one thick candy cane leg under a strawberry pink #e2589b roof. Standing straight on its own foot, nothing under it, about half of the image wide, its foot along the bottom edge. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, ground plate, platform, terrain slab, isometric block, grass square, soil disc, cast shadow, background, people, character, soldier, flag, banner, pennant, smoke, whole town, several buildings, purple, violet, gore, palace, clock, cake, stone wall, heap, pile, sweets on the ground."
+    },
+    "at": "2026-12-02T00:06:34.565Z",
+    "candidates": [
+      {
+        "file": "candy-fence-b-0.png",
+        "sha256": "399fd9ca882973a53b317774016f7984ea4aee2629060694acc202c57064f12e",
+        "width": 80,
+        "height": 112
+      },
+      {
+        "file": "candy-fence-b-1.png",
+        "sha256": "4d38b4702e0a2b4cf65c597e5f65dc83f3b9ca9a9b092c8e4f2e3d67bb34b9ce",
+        "width": 80,
+        "height": 112
+      },
+      {
+        "file": "candy-fence-b-2.png",
+        "sha256": "df8842bba873397744fc98baaab64e69f3bfe977ba057c9f83b50b0d223fda83",
+        "width": 80,
+        "height": 112
+      },
+      {
+        "file": "candy-fence-b-3.png",
+        "sha256": "c04699cc63fc603d851fada3d08e468e536cbec46473e7ff1c2f7385bca1c1d5",
+        "width": 80,
+        "height": 112
+      }
+    ]
+  },
+  "candy-keep-b": {
+    "id": "candy-keep-b",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "9be7c7ec-60fe-45de-935e-a3ee8124e5db",
+    "submittedAt": "2026-12-02T00:06:34.690Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-battle-keep.txt",
+          "text": "Class: the landmark of a faction's town seen from some way off on the horizon of a strategy game's battlefield, from the front with the camera slightly above: one big chunky building with a few small roofs crowded at its foot, whose foot is a straight flat line along the bottom edge of the image, everything above it empty transparent background. Thick dark outline, big rounded toy-like shapes, flat colours with one shadow tone, low detail, the same look as the faction's town on the adventure map."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: the Candy Kingdom's palace: a squat fat three-tiered cake palace of gingerbread #b86b34 with #7d4420 shadows, white royal icing #fff4ec drips on every tier and a small pink #e2589b cuckoo-clock tower on top, two plump sugar-glass turrets #8fe3e8 at its sides, a few gingerbread cottages with pink roofs low at its foot. The whole palace inside the image with empty space above the clock tower, about three quarters of the image wide, the foot a straight line along the bottom edge."
+        }
+      ],
+      "style_image": {
+        "source": "file art/masters/chunky-towns/candy-fort-s1-0.png sha256 a59ef24eeb6a93cc6c4cf25a8ed4eeb99cc3ae80c52f3142764df042c79360ec",
+        "usage": "copy the palette, the thick dark outline, the pixel size and the chunky rounded shapes of the palace, cottages and gingerbread wall; not the subject and not the layout"
+      },
+      "image_size": {
+        "width": 192,
+        "height": 112
+      },
+      "no_background": true,
+      "seed": 228417,
+      "style_options": {
+        "color_palette": true,
+        "outline": true,
+        "detail": true,
+        "shading": true
+      },
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: the landmark of a faction's town seen from some way off on the horizon of a strategy game's battlefield, from the front with the camera slightly above: one big chunky building with a few small roofs crowded at its foot, whose foot is a straight flat line along the bottom edge of the image, everything above it empty transparent background. Thick dark outline, big rounded toy-like shapes, flat colours with one shadow tone, low detail, the same look as the faction's town on the adventure map. Subject: the Candy Kingdom's palace: a squat fat three-tiered cake palace of gingerbread #b86b34 with #7d4420 shadows, white royal icing #fff4ec drips on every tier and a small pink #e2589b cuckoo-clock tower on top, two plump sugar-glass turrets #8fe3e8 at its sides, a few gingerbread cottages with pink roofs low at its foot. The whole palace inside the image with empty space above the clock tower, about three quarters of the image wide, the foot a straight line along the bottom edge. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, sky, cloud, sun, moon, ground plate, platform, floating island, hill, cliff, grass, people, character, flag, banner, pennant, border, smoke, purple, violet, gore, ground, lawn."
+    },
+    "at": "2026-12-02T00:07:36.334Z",
+    "candidates": [
+      {
+        "file": "candy-keep-b-0.png",
+        "sha256": "e7e7dd872db09be341b8853a0b1a3058ba0595bae76bc23e248971f217451b3a",
+        "width": 192,
+        "height": 112
+      }
+    ]
+  },
+  "candy-camp-b": {
+    "id": "candy-camp-b",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "12123c37-a2ef-403d-b1e3-52979a2710a5",
+    "submittedAt": "2026-12-02T00:07:36.490Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-battle-keep.txt",
+          "text": "Class: the landmark of a faction's town seen from some way off on the horizon of a strategy game's battlefield, from the front with the camera slightly above: one big chunky building with a few small roofs crowded at its foot, whose foot is a straight flat line along the bottom edge of the image, everything above it empty transparent background. Thick dark outline, big rounded toy-like shapes, flat colours with one shadow tone, low detail, the same look as the faction's town on the adventure map."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: the Candy Kingdom's sweet hamlet: one fat gingerbread cottage #b86b34 in the middle under a strawberry pink #e2589b roof dripping white royal icing #fff4ec with a round gumdrop chimney, two little sweet-shop cottages with mint #7fd6b5 icing roofs low at its sides. The whole roof inside the image with empty space above the chimney, about two thirds of the image wide, the foot a straight line along the bottom edge."
+        }
+      ],
+      "style_image": {
+        "source": "file art/masters/chunky-towns/candy-camp-a-0.png sha256 5bae9079f85d70164cf823ece517cea3bcb1d118e509aa77ca818ec465b742b4",
+        "usage": "copy the palette, the thick dark outline, the pixel size and the chunky rounded shapes of the cottages and candy cane fence; not the subject and not the layout"
+      },
+      "image_size": {
+        "width": 192,
+        "height": 112
+      },
+      "no_background": true,
+      "seed": 228418,
+      "style_options": {
+        "color_palette": true,
+        "outline": true,
+        "detail": true,
+        "shading": true
+      },
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: the landmark of a faction's town seen from some way off on the horizon of a strategy game's battlefield, from the front with the camera slightly above: one big chunky building with a few small roofs crowded at its foot, whose foot is a straight flat line along the bottom edge of the image, everything above it empty transparent background. Thick dark outline, big rounded toy-like shapes, flat colours with one shadow tone, low detail, the same look as the faction's town on the adventure map. Subject: the Candy Kingdom's sweet hamlet: one fat gingerbread cottage #b86b34 in the middle under a strawberry pink #e2589b roof dripping white royal icing #fff4ec with a round gumdrop chimney, two little sweet-shop cottages with mint #7fd6b5 icing roofs low at its sides. The whole roof inside the image with empty space above the chimney, about two thirds of the image wide, the foot a straight line along the bottom edge. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, sky, cloud, sun, moon, ground plate, platform, floating island, hill, cliff, grass, people, character, flag, banner, pennant, border, smoke, purple, violet, gore, palace, clock, tower, cake, stone wall, lawn, ground, green floor."
+    },
+    "at": "2026-12-02T00:09:04.256Z",
+    "candidates": [
+      {
+        "file": "candy-camp-b-0.png",
+        "sha256": "3feac15413b7065f3aedf3bb5b241de3e45992cecce00c0ae9b18c775619c340",
+        "width": 192,
+        "height": 112
+      }
+    ]
+  },
+  "lost-world-keep-b": {
+    "id": "lost-world-keep-b",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "cf6b1137-a924-474a-aad0-36dd64006c99",
+    "submittedAt": "2026-12-02T00:09:14.648Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-battle-keep.txt",
+          "text": "Class: the landmark of a faction's town seen from some way off on the horizon of a strategy game's battlefield, from the front with the camera slightly above: one big chunky building with a few small roofs crowded at its foot, whose foot is a straight flat line along the bottom edge of the image, everything above it empty transparent background. Thick dark outline, big rounded toy-like shapes, flat colours with one shadow tone, low detail, the same look as the faction's town on the adventure map."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: the Lost World's chieftain's longhouse: one big round longhouse with a fat tawny thatch roof #d9a55b and walls of tawny hide with big dark brown spots, a tall cream bone totem #f1e3c0 with bright red-orange paint beside it, two plump round thatch huts low at its sides. The whole roof and totem inside the image with empty space above them, about three quarters of the image wide, the foot a straight line along the bottom edge."
+        }
+      ],
+      "style_image": {
+        "source": "file art/masters/chunky-towns/lost-world-fort-a-0.png sha256 f3c95e2a1e958f43051be17344be4c417b0b2f06c31777a1f3e1372206622732",
+        "usage": "copy the palette, the thick dark outline, the pixel size and the chunky rounded shapes of the huts, log fence and skull gate; not the subject and not the layout"
+      },
+      "image_size": {
+        "width": 192,
+        "height": 112
+      },
+      "no_background": true,
+      "seed": 228615,
+      "style_options": {
+        "color_palette": true,
+        "outline": true,
+        "detail": true,
+        "shading": true
+      },
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: the landmark of a faction's town seen from some way off on the horizon of a strategy game's battlefield, from the front with the camera slightly above: one big chunky building with a few small roofs crowded at its foot, whose foot is a straight flat line along the bottom edge of the image, everything above it empty transparent background. Thick dark outline, big rounded toy-like shapes, flat colours with one shadow tone, low detail, the same look as the faction's town on the adventure map. Subject: the Lost World's chieftain's longhouse: one big round longhouse with a fat tawny thatch roof #d9a55b and walls of tawny hide with big dark brown spots, a tall cream bone totem #f1e3c0 with bright red-orange paint beside it, two plump round thatch huts low at its sides. The whole roof and totem inside the image with empty space above them, about three quarters of the image wide, the foot a straight line along the bottom edge. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, sky, cloud, sun, moon, ground plate, platform, floating island, hill, cliff, grass, people, character, flag, banner, pennant, border, smoke, dinosaur, caveman, red walls, fence, palisade, stakes, skull."
+    },
+    "at": "2026-12-02T00:10:16.531Z",
+    "candidates": [
+      {
+        "file": "lost-world-keep-b-0.png",
+        "sha256": "b030b28d86d00e811a8c894f7d0202b9ddce07c8def8db6d3c126f95833d7eda",
+        "width": 192,
+        "height": 112
+      }
+    ]
+  }
+}

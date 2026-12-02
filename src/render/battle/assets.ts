@@ -4,6 +4,13 @@
 
 import { heroArt, namedHeroPortrait, unitArt } from "../../assets/unit-art.ts";
 import { battleScenery } from "../../assets/battle-scenery.ts";
+import { battleTownLook } from "../../assets/battle-towns.ts";
+import type { BattleTownLook } from "../../assets/battle-towns.ts";
+import { buildingArt, townArt, townArtFaction } from "../../assets/town-art.ts";
+import {
+  FORT_BUILDINGS,
+  TOWN_BUILDING_IDS,
+} from "../../assets/town-buildings.ts";
 import { OWNER_FLAG } from "../../assets/owner-flag.ts";
 import { FLAG_FRAMES, recolourFlag, waveFrame } from "../map/owner-flag.ts";
 import type { BattleSide } from "../../core/battle/index.ts";
@@ -13,6 +20,7 @@ import { NAVAL_SCENE } from "../../assets/battle-pieces.ts";
 import { paintNavalScene } from "./naval-scene.ts";
 import type { NavalSceneImages, PierLand } from "./naval-scene.ts";
 import type { PaintedScenery, SceneryImages } from "./scenery.ts";
+import type { TownImages } from "./town.ts";
 import {
   FOREST_SETS,
   GROUND_TEXTURES,
@@ -304,6 +312,58 @@ export interface HeroLook {
   readonly colour: string;
 }
 
+/** The town a battle is fought at, for its look (bead bzc.228). */
+export interface TownLook {
+  /** The town's faction id ("neutral" for the Warlord's Hold). */
+  readonly faction: string;
+  /** Its fort level: the camp stage at 0-1, the fort at 2-3. */
+  readonly fortLevel: number;
+}
+
+/**
+ * The battlefield look of a town: its family and stage as the map draws it
+ * (townArt: a town without art of its own takes the Horde's fort), or
+ * undefined when that family has no battle look.
+ */
+export function townLookArt(town: TownLook): BattleTownLook | undefined {
+  const map = townArt(town.faction, town.fortLevel);
+  return battleTownLook(map.faction, map.stage);
+}
+
+/**
+ * The town-screen buildings that stand behind a town battle's wall: the
+ * family's buildings up to its harbour, without its fort buildings (the
+ * wall is the fort).
+ */
+export function townInsideArt(town: TownLook): ImageAsset[] {
+  const faction = townArtFaction(townArt(town.faction, town.fortLevel).faction);
+  if (faction === undefined) return [];
+  const ids = TOWN_BUILDING_IDS[faction];
+  const harbour = ids.indexOf("shipyard");
+  const forts = new Set(FORT_BUILDINGS[faction]);
+  return ids
+    .slice(0, harbour < 0 ? ids.length : harbour)
+    .filter((id) => !forts.has(id))
+    .flatMap((id) => {
+      const art = buildingArt(faction, id);
+      return art === null ? [] : [art];
+    });
+}
+
+async function loadTown(town: TownLook): Promise<TownImages | undefined> {
+  const look = townLookArt(town);
+  if (look === undefined) return undefined;
+  const [towers, walls, gates, landmark, buildings] = await Promise.all([
+    loadAll(look.towers),
+    loadAll(look.walls),
+    loadAll(look.gates),
+    loadImage(look.landmark).catch(() => null),
+    loadAll(townInsideArt(town)),
+  ]);
+  const camp = townArt(town.faction, town.fortLevel).stage === "camp";
+  return { towers, walls, gates, landmark, buildings, camp };
+}
+
 async function loadAll(
   assets: readonly ImageAsset[],
 ): Promise<HTMLImageElement[]> {
@@ -322,18 +382,21 @@ async function loadScenery(
   ground: CanvasImageSource,
   seed: number,
   obstacles: readonly Hex[],
+  town?: TownLook,
 ): Promise<PaintedScenery | undefined> {
   const row = battleScenery(terrain);
   if (row === undefined) return undefined;
-  const [horizon, clouds, decals, patches, edges] = await Promise.all([
-    loadAll(row.horizon),
-    loadAll(row.clouds),
-    loadAll(row.decals),
-    loadAll(row.patches),
-    loadAll(row.edges),
-  ]);
+  const [horizon, clouds, decals, patches, edges, townImages] =
+    await Promise.all([
+      loadAll(row.horizon),
+      loadAll(row.clouds),
+      loadAll(row.decals),
+      loadAll(row.patches),
+      loadAll(row.edges),
+      town === undefined ? undefined : loadTown(town),
+    ]);
   const images: SceneryImages = { horizon, clouds, decals, patches, edges };
-  return paintScenery(row, images, ground, seed, obstacles);
+  return paintScenery(row, images, ground, seed, obstacles, townImages);
 }
 
 /**
@@ -488,6 +551,8 @@ export async function loadBattleArt(
   naval?: { readonly art: NavalArt; readonly land?: GroundTerrain },
   /** The heroes leading the sides (bead bzc.224); none when absent. */
   heroes: Partial<Record<BattleSide, HeroLook>> = {},
+  /** The defending town, on a town battle (bead bzc.228). */
+  town?: TownLook,
 ): Promise<BattleArt> {
   const groundP = loadImage(GROUND_TEXTURES[terrain]);
   const landP =
@@ -543,7 +608,7 @@ export async function loadBattleArt(
               }
             : undefined,
         )
-      : await loadScenery(terrain, ground, seed, obstacles);
+      : await loadScenery(terrain, ground, seed, obstacles, town);
   const figures = await loadHeroes(heroes);
   return {
     ground,

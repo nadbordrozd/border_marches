@@ -1,0 +1,347 @@
+{
+  "realm-wall-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "fat cream tower under a blue cone, the map castle's towers; the wall's tower",
+    "at": "2026-12-01T23:39:20.177Z"
+  },
+  "realm-wall-a#1": {
+    "verdict": "ACCEPTED",
+    "notes": "a thick crenellated cream wall section; the wall's section",
+    "at": "2026-12-01T23:39:20.223Z"
+  },
+  "realm-wall-a#2": {
+    "verdict": "ACCEPTED",
+    "notes": "twin-towered cream gatehouse with a portcullis, as on the map castle; the gate",
+    "at": "2026-12-01T23:39:20.271Z"
+  },
+  "realm-wall-a#3": {
+    "verdict": "REJECTED",
+    "notes": "a stepped sci-fi turret on legs, not a castle tower",
+    "at": "2026-12-01T23:39:20.319Z"
+  },
+  "realm-fence-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "timber watchtower under a blue roof; the camp's tower",
+    "at": "2026-12-01T23:39:20.369Z"
+  },
+  "realm-fence-a#1": {
+    "verdict": "ACCEPTED",
+    "notes": "plank gate under a blue gable between stakes; the camp's gate",
+    "at": "2026-12-01T23:39:20.419Z"
+  },
+  "realm-fence-a#2": {
+    "verdict": "ACCEPTED",
+    "notes": "stake fence with a small blue-roofed lookout; the camp's fence section",
+    "at": "2026-12-01T23:39:20.468Z"
+  },
+  "realm-fence-a#3": {
+    "verdict": "REJECTED",
+    "notes": "collapsed tangle of stakes with a tiny gate, messy silhouette",
+    "at": "2026-12-01T23:39:20.518Z"
+  },
+  "realm-keep-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "cream round keep with three blue cones and half-timbered houses at its foot, the map castle's landmark",
+    "at": "2026-12-01T23:39:20.567Z"
+  },
+  "realm-camp-a#0": {
+    "verdict": "REJECTED",
+    "notes": "the chapel's steeple is cut by the top edge and the cottages crowd out the chapel",
+    "at": "2026-12-01T23:39:20.616Z"
+  },
+  "restless-wall-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "fat slate tower under a violet cone with a glowing window; the wall's tower",
+    "at": "2026-12-01T23:44:27.151Z"
+  },
+  "restless-wall-a#1": {
+    "verdict": "ACCEPTED",
+    "notes": "thick slate wall topped with iron spear railings; the wall's section",
+    "at": "2026-12-01T23:44:27.198Z"
+  },
+  "restless-wall-a#2": {
+    "verdict": "ACCEPTED",
+    "notes": "black iron gate between slate pillars with violet lanterns, the map churchyard's gate; the gate",
+    "at": "2026-12-01T23:44:27.247Z"
+  },
+  "restless-wall-a#3": {
+    "verdict": "ACCEPTED",
+    "notes": "square crenellated slate bastion with a lantern; a second tower look",
+    "at": "2026-12-01T23:44:27.297Z"
+  },
+  "restless-fence-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "slate post with a glowing violet lantern; the camp's post",
+    "at": "2026-12-01T23:44:27.349Z"
+  },
+  "restless-fence-a#1": {
+    "verdict": "ACCEPTED",
+    "notes": "iron railings between slate posts; the camp's fence section",
+    "at": "2026-12-01T23:44:27.398Z"
+  },
+  "restless-fence-a#2": {
+    "verdict": "ACCEPTED",
+    "notes": "iron gate between lantern posts; the camp's gate",
+    "at": "2026-12-01T23:44:27.446Z"
+  },
+  "restless-fence-a#3": {
+    "verdict": "ACCEPTED",
+    "notes": "railing corner round a lantern post; a second fence section",
+    "at": "2026-12-01T23:44:27.495Z"
+  },
+  "restless-keep-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "slate cathedral with violet roofs and a bone-white mausoleum, the map churchyard's landmark",
+    "at": "2026-12-01T23:44:27.546Z"
+  },
+  "restless-camp-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "crooked slate chapel with a bell gable, crypts, tombstones and a dead tree, the map graveyard's landmark; whole",
+    "at": "2026-12-01T23:46:13.921Z"
+  },
+  "horde-wall-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "scrap-plank lookout on stilts under a rusty iron roof; the wall's tower",
+    "at": "2026-12-01T23:46:13.971Z"
+  },
+  "horde-wall-a#1": {
+    "verdict": "ACCEPTED",
+    "notes": "crooked sharpened log stakes lashed with rope; the wall's section",
+    "at": "2026-12-01T23:46:14.021Z"
+  },
+  "horde-wall-a#2": {
+    "verdict": "ACCEPTED",
+    "notes": "stake gate crowned by the cream horned ox skull, the map hold's gate; the gate",
+    "at": "2026-12-01T23:46:14.074Z"
+  },
+  "horde-wall-a#3": {
+    "verdict": "ACCEPTED",
+    "notes": "a ramshackle barricade of crossed stakes and scrap plates; a second wall section, fits the scrap fortress",
+    "at": "2026-12-01T23:46:14.123Z"
+  },
+  "horde-fence-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "bundle of sharpened stakes lashed with rope; the camp's post",
+    "at": "2026-12-01T23:49:26.698Z"
+  },
+  "horde-fence-a#1": {
+    "verdict": "ACCEPTED",
+    "notes": "low crooked fence of thin stakes; the camp's fence section",
+    "at": "2026-12-01T23:49:26.748Z"
+  },
+  "horde-fence-a#2": {
+    "verdict": "ACCEPTED",
+    "notes": "ox skull on a crossbar between two stakes, the map warcamp's gate; the camp's gate",
+    "at": "2026-12-01T23:49:26.795Z"
+  },
+  "horde-fence-a#3": {
+    "verdict": "ACCEPTED",
+    "notes": "crossed-stake barricade; a second fence section",
+    "at": "2026-12-01T23:49:26.844Z"
+  },
+  "horde-camp-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "spotted hide boss tent among rusty shacks with an ox skull, the map warcamp's landmark",
+    "at": "2026-12-01T23:49:26.891Z"
+  },
+  "candy-wall-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "fat gingerbread tower dripping icing under a pink cone with a gumdrop; the wall's tower",
+    "at": "2026-12-01T23:54:30.151Z"
+  },
+  "candy-wall-a#1": {
+    "verdict": "ACCEPTED",
+    "notes": "gingerbread wall block with icing battlements and gumdrops; the wall's section",
+    "at": "2026-12-01T23:54:30.253Z"
+  },
+  "candy-wall-a#2": {
+    "verdict": "ACCEPTED",
+    "notes": "crossed candy canes in a gingerbread wall between lollipops, the map palace's gate; baked caption text below it is cropped away (rows 0-97 only)",
+    "at": "2026-12-01T23:54:30.354Z"
+  },
+  "candy-wall-a#3": {
+    "verdict": "REJECTED",
+    "notes": "caption text baked under it, and a turret on a wall corner rather than one piece",
+    "at": "2026-12-01T23:54:30.460Z"
+  },
+  "candy-fence-a#0": {
+    "verdict": "REJECTED",
+    "notes": "a heap of sweets under the candy cane lookout acts as a ground plate",
+    "at": "2026-12-01T23:54:30.558Z"
+  },
+  "candy-fence-a#1": {
+    "verdict": "ACCEPTED",
+    "notes": "low fence of striped candy canes; the camp's fence section",
+    "at": "2026-12-01T23:54:30.659Z"
+  },
+  "candy-fence-a#2": {
+    "verdict": "ACCEPTED",
+    "notes": "two crossed candy canes with a sweet, the map hamlet's gate; the camp's gate",
+    "at": "2026-12-01T23:54:30.760Z"
+  },
+  "candy-fence-a#3": {
+    "verdict": "REJECTED",
+    "notes": "striped sawhorse barriers read as a roadblock, thin and spindly",
+    "at": "2026-12-01T23:54:30.861Z"
+  },
+  "candy-keep-a#0": {
+    "verdict": "REJECTED",
+    "notes": "the palace's top tiers and clock are cut by the top edge",
+    "at": "2026-12-01T23:54:30.966Z"
+  },
+  "candy-camp-a#0": {
+    "verdict": "REJECTED",
+    "notes": "a mint lawn under the cottages (ground plate) and the cottage roof cut at the top",
+    "at": "2026-12-01T23:54:31.059Z"
+  },
+  "deepforge-wall-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "squat riveted iron cannon tower with a brass gun on a stone footing; the wall's tower",
+    "at": "2026-12-01T23:58:35.291Z"
+  },
+  "deepforge-wall-a#1": {
+    "verdict": "ACCEPTED",
+    "notes": "riveted dark iron crenellated wall on a stone footing; the wall's section",
+    "at": "2026-12-01T23:58:35.369Z"
+  },
+  "deepforge-wall-a#2": {
+    "verdict": "ACCEPTED",
+    "notes": "round brass vault door in a cog frame set in an iron wall, the map forge hall's gate; the gate",
+    "at": "2026-12-01T23:58:35.441Z"
+  },
+  "deepforge-wall-a#3": {
+    "verdict": "ACCEPTED",
+    "notes": "square riveted iron bastion with brass gears; a second tower look",
+    "at": "2026-12-01T23:58:35.521Z"
+  },
+  "deepforge-fence-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "riveted iron post with a brass lamp on its own bolted foot; the camp's post",
+    "at": "2026-12-01T23:58:35.597Z"
+  },
+  "deepforge-fence-a#1": {
+    "verdict": "ACCEPTED",
+    "notes": "riveted iron plate palisade; the camp's fence section",
+    "at": "2026-12-01T23:58:35.672Z"
+  },
+  "deepforge-fence-a#2": {
+    "verdict": "ACCEPTED",
+    "notes": "big brass cog vault door, the map hamlet's gate; the camp's gate",
+    "at": "2026-12-01T23:58:35.744Z"
+  },
+  "deepforge-fence-a#3": {
+    "verdict": "ACCEPTED",
+    "notes": "low iron fence between posts with a brass gear; a second fence section",
+    "at": "2026-12-01T23:58:35.817Z"
+  },
+  "deepforge-keep-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "stepped stone boiler hall with the brass clock-gear, copper stacks and teal roofs, the map forge hall's landmark; a stack's tip touches the top edge, hidden by the band's top at small windows",
+    "at": "2026-12-01T23:58:35.891Z"
+  },
+  "deepforge-camp-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "copper boiler house, water tower and teal-roofed cottages in an iron ring, the map hamlet's landmark; whole",
+    "at": "2026-12-01T23:58:35.961Z"
+  },
+  "lost-world-wall-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "lashed log lookout on stilts under a fat thatch roof; the wall's tower",
+    "at": "2026-12-02T00:03:11.538Z"
+  },
+  "lost-world-wall-a#1": {
+    "verdict": "ACCEPTED",
+    "notes": "sharpened tawny log palisade lashed with rope; the wall's section",
+    "at": "2026-12-02T00:03:11.587Z"
+  },
+  "lost-world-wall-a#2": {
+    "verdict": "ACCEPTED",
+    "notes": "giant cream dinosaur skull gate with open jaws, the map town's gate; the gate",
+    "at": "2026-12-02T00:03:11.635Z"
+  },
+  "lost-world-wall-a#3": {
+    "verdict": "REJECTED",
+    "notes": "a tangled heap of stakes and bones with no clear silhouette",
+    "at": "2026-12-02T00:03:11.685Z"
+  },
+  "lost-world-fence-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "painted bone totem pole; the camp's post",
+    "at": "2026-12-02T00:03:11.735Z"
+  },
+  "lost-world-fence-a#1": {
+    "verdict": "ACCEPTED",
+    "notes": "low ring of sharpened stakes with a bone; the camp's fence section",
+    "at": "2026-12-02T00:03:11.786Z"
+  },
+  "lost-world-fence-a#2": {
+    "verdict": "ACCEPTED",
+    "notes": "arch of two painted bones lashed at the top, the map cave camp's gate; the camp's gate",
+    "at": "2026-12-02T00:03:11.841Z"
+  },
+  "lost-world-fence-a#3": {
+    "verdict": "ACCEPTED",
+    "notes": "stake bundle with tusks and a hide shield; a second fence section",
+    "at": "2026-12-02T00:03:11.895Z"
+  },
+  "lost-world-keep-a#0": {
+    "verdict": "REJECTED",
+    "notes": "the longhouse's thatch roof is cut by the top edge",
+    "at": "2026-12-02T00:03:11.946Z"
+  },
+  "lost-world-camp-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "cave boulder with firelight, leopard-hide tents, bone gate and stake ring, the map cave camp's landmark; whole",
+    "at": "2026-12-02T00:03:12.001Z"
+  },
+  "realm-camp-b#0": {
+    "verdict": "ACCEPTED",
+    "notes": "white plaster chapel under a blue roof and steeple with two cottages and a haystack, the map village's landmark; whole",
+    "at": "2026-12-02T00:06:59.384Z"
+  },
+  "horde-keep-a#0": {
+    "verdict": "REJECTED",
+    "notes": "the lattice lookout tower is cut by the top edge",
+    "at": "2026-12-02T00:06:59.474Z"
+  },
+  "horde-keep-b#0": {
+    "verdict": "ACCEPTED",
+    "notes": "rusty corrugated boss hall under a moss green roof with a scrap lookout and shacks, the map hold's landmark; whole; its plank foot line is hidden by the meadow foot",
+    "at": "2026-12-02T00:06:59.572Z"
+  },
+  "candy-fence-b#0": {
+    "verdict": "ACCEPTED",
+    "notes": "striped candy cane post topped with a pink gumdrop; the camp's post",
+    "at": "2026-12-02T00:06:59.668Z"
+  },
+  "candy-fence-b#1": {
+    "verdict": "ACCEPTED",
+    "notes": "iced gingerbread post with a lollipop; a second post",
+    "at": "2026-12-02T00:06:59.760Z"
+  },
+  "candy-fence-b#2": {
+    "verdict": "ACCEPTED",
+    "notes": "gingerbread lookout hut on a candy cane leg; a third post (the camp's watchtower)",
+    "at": "2026-12-02T00:06:59.856Z"
+  },
+  "candy-fence-b#3": {
+    "verdict": "REJECTED",
+    "notes": "a stacked layer cake, the palace's motif the camp excludes",
+    "at": "2026-12-02T00:06:59.951Z"
+  },
+  "candy-keep-b#0": {
+    "verdict": "ACCEPTED",
+    "notes": "iced tiered-cake palace with sugar-glass turrets and pink-roofed gingerbread cottages, the map palace's landmark; the clock tower's tip touches the top edge, above the band every landscape window shows at zoom 1",
+    "at": "2026-12-02T00:09:23.282Z"
+  },
+  "candy-camp-b#0": {
+    "verdict": "ACCEPTED",
+    "notes": "fat gingerbread cottage under an iced pink roof with mint cottages and a candy fence, the map hamlet's landmark; whole",
+    "at": "2026-12-02T00:09:23.331Z"
+  },
+  "lost-world-keep-b#0": {
+    "verdict": "ACCEPTED",
+    "notes": "thatched spotted-hide longhouse with the painted bone totem and two huts, the map town's landmark; whole",
+    "at": "2026-12-02T00:10:28.533Z"
+  }
+}

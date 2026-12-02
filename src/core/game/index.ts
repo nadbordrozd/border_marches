@@ -282,6 +282,7 @@ export {
   type BattleSetup,
   type BattleSide,
   type BattleStack,
+  type BattleTown,
 } from "./battle.ts";
 export {
   calendar,

@@ -67,6 +67,7 @@ import {
   findHero,
   findObject,
   findPlayer,
+  fortLevel,
   playerDrills,
   playerSpecials,
   success,
@@ -83,6 +84,7 @@ import type {
   HeroState,
   Owner,
   PendingBattle,
+  TownState,
 } from "./types.ts";
 
 /** One stack entering battle. All units occupy one hex in the MVP. */
@@ -157,6 +159,20 @@ export interface BattleSide {
   wetLanding?: boolean;
 }
 
+/**
+ * The town a battle is fought at, for the battlefield's look only
+ * (docs/design/BATTLE_SCENE.md 6 (c)): its walls, towers and landmark stand
+ * beside the defender's edge. No rule reads it.
+ */
+export interface BattleTown {
+  /** The town's faction ("neutral" for the Warlord's Hold). */
+  faction: FactionId;
+  /** Its fort level, 0 to 3 (the camp stage at 0-1, the fort at 2-3). */
+  fortLevel: number;
+  /** The Warlord's Hold (a fortress with no building tree). */
+  isHold: boolean;
+}
+
 export interface BattleSetup {
   /** Seed for the battlefield (obstacles); differs per battle. */
   seed: number;
@@ -175,6 +191,12 @@ export interface BattleSetup {
   defender: BattleSide;
   /** What is being fought, for the UI. */
   battle: PendingBattle;
+  /**
+   * The defending town when the battle is fought at one (a garrison, or a
+   * hero standing in its town): the battlefield's look only. Absent in
+   * the field.
+   */
+  town?: BattleTown;
 }
 
 export interface BattleResult {
@@ -257,6 +279,15 @@ function playerFlags(
   };
 }
 
+/** A town's look on the battlefield: faction, fort level, the Hold. */
+function battleTown(town: TownState): BattleTown {
+  return {
+    faction: town.faction,
+    fortLevel: fortLevel(town),
+    isHold: town.isHold,
+  };
+}
+
 function ownsTown(state: GameState, player: number): boolean {
   return townsOf(state, player).length > 0;
 }
@@ -269,6 +300,8 @@ function buildSetup(state: GameState): SetupWithSlots | null {
   const own = stacksOf(hero.army);
   let defenderSlots: number[] = [];
   let defender: BattleSide;
+  // The defending town, for the battlefield's look (BATTLE_SCENE.md 6 (c)).
+  let atTown: TownState | undefined;
   let cellX = hero.x;
   let cellY = hero.y;
   if (battle.kind === "monster") {
@@ -306,6 +339,7 @@ function buildSetup(state: GameState): SetupWithSlots | null {
   } else if (battle.kind === "town") {
     const town = state.towns[battle.objectId];
     if (town === undefined) return null;
+    atTown = town;
     const g = stacksOf(town.garrison);
     defenderSlots = g.slots;
     defender = {
@@ -323,6 +357,7 @@ function buildSetup(state: GameState): SetupWithSlots | null {
     if (foe === undefined || !foe.alive) return null;
     const town =
       battle.townId === undefined ? undefined : state.towns[battle.townId];
+    atTown = town;
     const g = stacksOf(foe.army);
     defenderSlots = g.slots;
     defender = {
@@ -370,6 +405,7 @@ function buildSetup(state: GameState): SetupWithSlots | null {
       attacker,
       defender,
       battle: { ...battle },
+      ...(atTown !== undefined ? { town: battleTown(atTown) } : {}),
     },
     attackerSlots: own.slots,
     defenderSlots,

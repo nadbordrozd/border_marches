@@ -31,6 +31,9 @@
  *                  battle on that layout (debug-naval.ts, NAVAL.md 3.2);
  *                  with armies=a,b those heroes lead it, terrain= sets a
  *                  pier's land half
+ *   town=realm|restless|horde|candy|deepforge|lost-world|hold   fight at that
+ *                  town family's town (its wall and landmark, bead bzc.228);
+ *                  fort=0..3 its fort level (0-1 camp, 2-3 fort; default 3)
  */
 
 import { GROUND_TERRAINS } from "../../assets/manifest.ts";
@@ -71,7 +74,9 @@ const CREATURE_STUB = {
 import type {
   BattleSetup as GameBattleSetup,
   BattleStack as GameBattleStack,
+  BattleTown,
 } from "../../core/game/battle.ts";
+import type { FactionId } from "../../data/types.ts";
 import type { Terrain } from "../../core/map/types.ts";
 import { createRng } from "../../core/rng.ts";
 import { CREATURES } from "../../data/creatures.ts";
@@ -101,6 +106,48 @@ const NEUTRALS: readonly NeutralCreatureId[] = [
   "ogre",
   "orc-warboss",
 ];
+
+/** `town=` names (the town families) to the faction they stand for. */
+const DEBUG_TOWNS: Readonly<Record<string, FactionId>> = {
+  realm: "humans",
+  humans: "humans",
+  restless: "undead",
+  undead: "undead",
+  horde: "goblins",
+  goblins: "goblins",
+  candy: "candy",
+  deepforge: "dwarves",
+  dwarves: "dwarves",
+  "lost-world": "lost-world",
+  hold: "neutral",
+  neutral: "neutral",
+};
+
+/**
+ * The town of `?town=<family>&fort=<level>` (bead bzc.228), or null: the
+ * battle is then fought in the field. The fort level defaults to 3.
+ */
+export function debugTown(
+  name: string | null,
+  fort: string | null,
+): BattleTown | null {
+  if (name === null) return null;
+  const faction = DEBUG_TOWNS[name.toLowerCase()];
+  if (faction === undefined) return null;
+  const level = Number(fort ?? "3");
+  return {
+    faction,
+    fortLevel: Number.isInteger(level) ? Math.min(3, Math.max(0, level)) : 3,
+    isHold: faction === "neutral",
+  };
+}
+
+/** A debug battle moved into the defender's town (a garrison's fight). */
+function townBattle(setup: GameBattleSetup): GameBattleSetup["battle"] {
+  return setup.defender.hero === null
+    ? { ...setup.battle, kind: "town", objectId: "debug-town" }
+    : { ...setup.battle, kind: "hero", townId: "debug-town" };
+}
 
 /** The sample battle for a seed. */
 export function sampleBattle(seed: number, terrain?: Terrain): GameBattleSetup {
@@ -400,7 +447,7 @@ export function startBattleDebug(route: Route): void {
           factionBattleSetup(p, seed, "water"),
           terrain === undefined ? undefined : battleGround(terrain),
         );
-  const setup =
+  const base =
     sc?.game ??
     naval ??
     factionBattleSetup(
@@ -409,6 +456,9 @@ export function startBattleDebug(route: Route): void {
       terrain ?? (GROUND_TERRAINS[seed % GROUND_TERRAINS.length] as Terrain),
     ) ??
     sampleBattle(seed, terrain);
+  const town = debugTown(p.get("town"), p.get("fort"));
+  const setup: GameBattleSetup =
+    town === null ? base : { ...base, town, battle: townBattle(base) };
   if (p.has("armies") || naval !== null) registerSpells();
   const magic = p.get("magic") === "1" || sc !== null;
   if (magic) {

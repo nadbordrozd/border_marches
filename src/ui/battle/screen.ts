@@ -633,6 +633,8 @@ class BattleScreen {
           }
         : undefined,
       battleHeroLooks(this.setup, this.options.sideColours),
+      // A town battle shows the defending town (bead bzc.228).
+      this.setup.town,
     );
     this.background = paintBackground(this.art);
     this.layout();

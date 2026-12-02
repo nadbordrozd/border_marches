@@ -233,3 +233,31 @@ were replaced after the screenshot review. Every piece now starts within
 - Watch for frame lines: two v2 steppe takes had a black line down an edge
   or along the foot; crop them off (measure the end columns, not only the
   alpha box).
+
+## Town battles (bzc.228)
+
+Set `art/sets/battle-towns`; files `public/assets/battle/towns/<family>/`
+(the map's town art families: `humans`, `undead`, `goblin`, `candy`,
+`dwarves`, `dinosaur`), listed in `BATTLE_TOWNS`
+(`src/assets/battle-towns.ts`). Layout and placement:
+[BATTLE_SCENE.md 6 (c)](../../design/BATTLE_SCENE.md).
+
+| Kind | Size (px) | Endpoint | Layers |
+| --- | --- | --- | --- |
+| Wall piece (tower, wall section, gate; post, fence section, fence gate at the camp stage) | generated 80 x 112, cropped to the body: at most 84 x 112 | `generate-image-v2`, transparent, the family's accepted map town (`chunky-towns`, fort or camp stage) as style image with its palette | style, light-south-west, class-battle-town |
+| Landmark (the keep; the camp's own) | generated 192 x 112, cropped: at most 192 x 112 | the same | style, light-south-west, class-battle-keep |
+
+- **One call per family and stage gives the whole wall**: the mixed subject
+  ("each image a different one of these: a tower; a wall section; a gate")
+  returned four candidates at 80 x 112, usually one of each kind and a
+  spare; a landmark call returns one candidate.
+- **The pieces read as the map town's**: same materials, roof colours and
+  signature gate (the Realm's blue cones and portcullis, the Restless'
+  iron gate between lantern pillars, the Horde's ox-skull stake gate, ...).
+  The camp stage is a fence of the camp town's material, lower than the
+  fort's wall, with the camp town's gate.
+- **Pieces are stacked**, not tiled: each is drawn whole on its foot,
+  lower ones in front, so a piece drawn in three-quarter view (a corner or
+  a diagonal run of fence) still reads in the column.
+- **The town behind the wall** is the faction's town-screen buildings
+  (`chunky-buildings`), already in the same style: no new art.

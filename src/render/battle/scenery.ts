@@ -28,6 +28,8 @@ import {
 } from "./geometry.ts";
 import { heroBox } from "./heroes.ts";
 import type { Box } from "./heroes.ts";
+import { paintTownLandmark, paintTownWall, townClearBox } from "./town.ts";
+import type { TownImages } from "./town.ts";
 
 /** The foot of the far horizon's front row: just inside row 0's top edge. */
 export const HORIZON_Y = FIELD_Y + 10;
@@ -182,10 +184,12 @@ export function offField(b: Box): boolean {
 export function edgeSpots(
   seed: number,
   sizes: readonly { readonly w: number; readonly h: number }[],
+  /** More boxes to keep clear of (a town battle's town, bead bzc.228). */
+  clear: readonly Box[] = [],
 ): Spot[] {
   if (sizes.length === 0) return [];
   const out: { spot: Spot; box: Box }[] = [];
-  const keep = [heroBox("attacker"), heroBox("defender")];
+  const keep = [heroBox("attacker"), heroBox("defender"), ...clear];
   const tries = 400;
   const uses = new Map<number, number>();
   for (let k = 0; k < tries && out.length < 40; k++) {
@@ -313,6 +317,8 @@ export function paintScenery(
   ground: CanvasImageSource,
   seed: number,
   obstacles: readonly Hex[],
+  /** The defending town's look, on a town battle (bead bzc.228). */
+  town?: TownImages,
 ): PaintedScenery {
   const canvas = document.createElement("canvas");
   canvas.width = SCENERY_RIGHT - SCENERY_LEFT;
@@ -377,6 +383,8 @@ export function paintScenery(
     const img = images.horizon[s.index];
     if (img) ctx.drawImage(img, s.x, HORIZON_Y - img.height);
   }
+  // A town battle's landmark stands on the horizon behind the defender.
+  if (town !== undefined) paintTownLandmark(ctx, town, HORIZON_Y, haze);
   // The meadow's ragged foot over the horizon's bottom rows.
   if (pattern !== null) {
     ctx.fillStyle = pattern;
@@ -390,11 +398,14 @@ export function paintScenery(
   }
   // Scenery beside the field, back to front.
   const sizes = images.edges.map((img) => ({ w: img.width, h: img.height }));
-  for (const e of edgeSpots(seed, sizes)) {
+  const clear = town !== undefined ? [townClearBox()] : [];
+  for (const e of edgeSpots(seed, sizes, clear)) {
     const img = images.edges[e.index];
     if (img)
       ctx.drawImage(img, Math.round(e.x - img.width / 2), e.y - img.height);
   }
+  // A town battle's wall along the defender's edge, in front of it all.
+  if (town !== undefined) paintTownWall(ctx, town, seed, SCENERY_RIGHT);
   return out;
 }
 

@@ -282,6 +282,52 @@ styled from the accepted map town: 4 x US$0.085 = US$0.34, with re-rolls
 about US$0.50 a family, **about US$3.50 for seven**. Camp stages (fort 0-1)
 may use a palisade variant of the same calls.
 
+**Done (bead `border_marches-bzc.228`).** As built:
+
+- **Data.** The game's `BattleSetup` carries `town` (`BattleTown`:
+  faction, fort level, `isHold`) when the battle is at a town: a garrison
+  (`kind` "town") or a hero standing in its town (`kind` "hero" with
+  `townId`); absent in the field. It is derived from the state each time
+  (`battleSetup`), so saves need nothing new. No rule reads it.
+- **Family and stage are the map's** (`townArt`): the camp stage at fort
+  level 0-1, the fort at 2-3; the Warlord's Hold and any faction without
+  art take the Horde's fort, as the map draws the Hold. So the seven looks
+  asked for are six families (Realm, Restless, Horde, Candy, Deepforge,
+  Lost World) at two stages; the "neutral" look is the Hold's.
+- **The wall** (`src/render/battle/town.ts`): one column of pieces
+  centred `TOWN_WALL_X` = 44 px right of the field, never further left
+  than 4 px past it (so no piece touches a hex), feet every 46 px from
+  `FIELD_Y + 34` to 46 px below the field: a tower at both ends and every
+  fourth piece, the gate at the middle piece (level with the field's
+  middle row), wall sections between (never the same look twice in a
+  row). Each lower piece is drawn in front of the one above, so the column
+  reads as a wall running down the field's edge toward the viewer, as the
+  Heroes II siege wall does. The camp stage uses its watchtower, fence
+  section and fence gate the same way. It stands in the strip every
+  landscape window shows beside the field (BATTLE_SCENE.md 3), the strip
+  the defender's hero stands in: the hero and banner are drawn over the
+  wall's top end, so they stay whole (the bzc.224 hero rules and tests are
+  unchanged).
+- **The landmark** (the keep, or the camp's own) stands on the horizon
+  with its centre 64 px inside the field's right edge, behind the
+  defender's corner, 15% hazed toward the sky; the meadow's ragged foot
+  grows over its bottom rows.
+- **The town behind the wall**: right of the wall the faction's
+  town-screen buildings (its tree up to the harbour, without its fort
+  buildings) stand in loose staggered rows, sparser at the camp stage;
+  side scenery keeps out of that side (`townClearBox`). A 1024 x 768
+  window shows only the wall; wider ones show the town.
+- **Where**: everything is painted once into the scenery canvas, so a
+  town shows on a terrain with a scene row (section 5); a terrain without
+  one keeps its older look until its row lands. Naval layouts show none.
+  Checked in the game on grass, volcanic, snow, sand and frosting: the
+  landmark's haze toward each row's lowest sky band matches that row's
+  hazed back horizon, and the wall reads on light and dark grounds alike.
+- **Art**: set `art/sets/battle-towns`, files
+  `public/assets/battle/towns/<family>/`, table `BATTLE_TOWNS` in
+  `src/assets/battle-towns.ts`. Preview: `?view=battle&town=<realm|
+restless|horde|candy|deepforge|lost-world|hold>&fort=<0-3>`.
+
 ### (d) Naval battles
 
 Done (bead `border_marches-bzc.229`). The sea layouts (deck to deck, open

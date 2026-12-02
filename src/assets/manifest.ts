@@ -42,6 +42,7 @@ import { DECORATION_ASSETS } from "./decorations";
 import { ALL_ICON_ASSETS } from "./icons";
 import { BATTLE_PIECE_ASSETS } from "./battle-pieces";
 import { BATTLE_SCENERY_ASSETS } from "./battle-scenery";
+import { BATTLE_TOWN_ASSETS } from "./battle-towns";
 import { ARTIFACT_CLOTH, MAP_OBJECT_ASSETS, SHIP_ASSETS } from "./map-objects";
 import { OWNER_FLAG } from "./owner-flag";
 import { PEAK_ASSETS } from "./peaks";
@@ -1455,6 +1456,7 @@ export const ALL_ASSETS: readonly ImageAsset[] = [
   ...SPELL_FRAME_ASSETS,
   ...BATTLE_PIECE_ASSETS,
   ...BATTLE_SCENERY_ASSETS,
+  ...BATTLE_TOWN_ASSETS,
   ...REEF_ASSETS,
 ];
 
