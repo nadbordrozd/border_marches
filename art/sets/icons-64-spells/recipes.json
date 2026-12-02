@@ -1,0 +1,691 @@
+{
+  "set": "icons-64-spells",
+  "bead": "border_marches-bzc.238",
+  "class": "icons",
+  "exploration": false,
+  "_doc": "Spell icons redrawn at 64 x 64 (bead bzc.238, docs/art/classes/icons.md 'Icons at 64 px' and 'Spells at 64 px'): every battle and adventure spell and the four creature pages (Mend, Thunderclap, War Paint, Last Breath), each its visible effect with a hint of its school's colour, after bead bzc.235's plain spell texts. The stable recipe of set icons-64 (bead bzc.233): generate-image-v2 at native size, 16 candidates a call, up to 4 subjects a call, the accepted 64 px pickup chest as style image. Recipes are never edited after generation: add a new id (new seed) instead. '@name' values come from shared.",
+  "shared": {
+    "styleChest": {
+      "file": "art/masters/big-pickups/treasures-a-0.png",
+      "usage": "copy only the thick black outline, the pixel size, the chunky shapes, the flat shading with one shadow tone and one highlight and the slightly-from-above front viewing angle; not the subject, not the colours and not the layout"
+    },
+    "styleOpts": {
+      "color_palette": false,
+      "outline": true,
+      "detail": true,
+      "shading": true
+    }
+  },
+  "defaults": {
+    "endpoint": "generate-image-v2",
+    "fragments": [
+      "style",
+      "light-south-west",
+      "class-icon-64"
+    ],
+    "noBackground": true,
+    "styleImage": "@styleChest",
+    "styleOptions": "@styleOpts"
+  },
+  "recipes": [
+    {
+      "id": "bloom-a",
+      "concept": "SPELLS (poultice thornskin nettle regrow)",
+      "width": 64,
+      "height": 64,
+      "seed": 23801,
+      "covers": [
+        "poultice",
+        "thornskin",
+        "nettle",
+        "regrow"
+      ],
+      "subject": "Subject: the visible effect of one magic spell, drawn as one chunky thing, each image a different one of these 4 things, each about equally often: (1) a fat roll of cream linen bandage half unrolled, a big fresh green #4caf50 leaf tied round it with string, little green healing sparkles rising; (2) a round wooden shield covered in green #4caf50 bark, big sharp cream thorns sticking out all over its face and rim; (3) a stinging nettle sprig: three jagged dark green leaves with tiny white stinging hairs, a small purple sting spark on the top leaf; (4) an old cut tree stump with brown bark and pale rings on top, a fresh bright green shoot with two leaves growing back out of it, green healing sparkles round it."
+    },
+    {
+      "id": "storm-a",
+      "concept": "SPELLS (jolt gust hothead set-off)",
+      "width": 64,
+      "height": 64,
+      "seed": 23802,
+      "covers": [
+        "jolt",
+        "gust",
+        "hothead",
+        "set-off"
+      ],
+      "subject": "Subject: the visible effect of one magic spell, drawn as one chunky thing, each image a different one of these 4 things, each about equally often: (1) one big jagged bright yellow #ffd23f lightning bolt striking down with red #d9472b tipped sparks bursting where it hits; (2) a strong swirling gust of pale grey-blue wind streaks blowing to the right, carrying three red #d9472b autumn leaves; (3) a big clenched fist in a red #d9472b leather glove raised up, with orange and yellow sparks of fury bursting round it; (4) a round charcoal grey #4a4a58 iron bomb with a white shine and a short burning fuse throwing orange and red sparks."
+    },
+    {
+      "id": "hush-a",
+      "concept": "SPELLS (hush-now on-credit bad-omen pass-on)",
+      "width": 64,
+      "height": 64,
+      "seed": 23803,
+      "covers": [
+        "hush-now",
+        "on-credit",
+        "bad-omen",
+        "pass-on"
+      ],
+      "subject": "Subject: the visible effect of one magic spell, drawn as one chunky thing, each image a different one of these 4 things, each about equally often: (1) a wooden longbow with its string cut and curling loose and one arrow snapped in two below it, plum #8a63b8 sparkles; (2) a stack of gold coins with a little plum #8a63b8 paper tag tied on with string and a small red heart beside it; (3) a charcoal grey #4a4a58 crow with a pale grey chest and bright yellow eyes, perched and hunched, a faint plum #8a63b8 glow round it; (4) a hot baked brown potato with curls of plum #8a63b8 steam rising from it, tossed up in the air."
+    },
+    {
+      "id": "accord-b",
+      "concept": "SPELLS (sign-here soft-words take-heart change-of-heart)",
+      "width": 64,
+      "height": 64,
+      "seed": 23804,
+      "covers": [
+        "sign-here",
+        "soft-words",
+        "take-heart",
+        "change-of-heart"
+      ],
+      "subject": "Subject: the visible effect of one magic spell, drawn as one chunky thing, each image a different one of these 4 things, each about equally often: (1) an unrolled cream parchment contract with a blue #3f7fd9 wax seal at the bottom and a white quill pen resting on it, only wavy grey lines on the paper; (2) a short steel sword lying diagonally with a big soft blue #3f7fd9 ribbon bow tied round its blade, a small pink heart floating above it; (3) a big glossy red heart with two little white feathered wings, blue and gold sparkles round it; (4) a heart split down the middle with a zigzag crack, its left half red and its right half blue #3f7fd9, the halves slightly apart."
+    },
+    {
+      "id": "accord-a",
+      "concept": "SPELLS (scapegoat close-ranks change-places share)",
+      "width": 64,
+      "height": 64,
+      "seed": 23805,
+      "covers": [
+        "scapegoat",
+        "close-ranks",
+        "change-places",
+        "share"
+      ],
+      "subject": "Subject: the visible effect of one magic spell, drawn as one chunky thing, each image a different one of these 4 things, each about equally often: (1) a little white goat with small horns, a blue #3f7fd9 collar and a gold bell, standing sideways, a soft blue glow round it; (2) three blue #3f7fd9 knight's heater shields with gold rims standing side by side and overlapping in a tight wall; (3) two chunky wooden board-game pawns, one blue #3f7fd9 and one red, with a curved white swoosh arcing between them as they swap places; (4) a round loaf of golden-brown bread broken into two halves held a little apart, crumbs falling, soft blue sparkles between the halves."
+    },
+    {
+      "id": "accord-c",
+      "concept": "SPELLS (the-long-table parley read-the-seal call-the-boat)",
+      "width": 64,
+      "height": 64,
+      "seed": 23806,
+      "covers": [
+        "the-long-table",
+        "parley",
+        "read-the-seal",
+        "call-the-boat"
+      ],
+      "subject": "Subject: the visible effect of one magic spell, drawn as one chunky thing, each image a different one of these 4 things, each about equally often: (1) a long wooden banquet table with a blue #3f7fd9 tablecloth, set with plates, goblets and a loaf, seen from slightly above; (2) two hands clasped in a firm handshake, one in a blue #3f7fd9 sleeve and one in a brown sleeve, a small white flag above them; (3) a big brass magnifying glass held over a folded blue #3f7fd9 letter closed with a red wax seal; (4) a small wooden rowing boat with a blue #3f7fd9 sail and a shiny brass hand bell ringing above it."
+    },
+    {
+      "id": "bloom-b",
+      "concept": "SPELLS (feed sprout bramble-row ripen)",
+      "width": 64,
+      "height": 64,
+      "seed": 23807,
+      "covers": [
+        "feed",
+        "sprout",
+        "bramble-row",
+        "ripen"
+      ],
+      "subject": "Subject: the visible effect of one magic spell, drawn as one chunky thing, each image a different one of these 4 things, each about equally often: (1) a plump brown burlap sack tipped over, spilling a heap of golden #e8b923 plant-food grains, a green leaf patch sewn on the sack, gold sparkles; (2) a big brown seed cracked open, a fat little green sprout with two leaves bursting up out of the crack, green #4caf50 sparkles; (3) a low row of three tangled thorny brown bramble bushes side by side in a line, sharp pale thorns and a few small green leaves; (4) a big plump glossy red apple with a green leaf on its stem, glowing with warm golden light and gold sparkles."
+    },
+    {
+      "id": "bloom-c",
+      "concept": "SPELLS (orchard-day green-road second-helping lily-road)",
+      "width": 64,
+      "height": 64,
+      "seed": 23808,
+      "covers": [
+        "orchard-day",
+        "green-road",
+        "second-helping",
+        "lily-road"
+      ],
+      "subject": "Subject: the visible effect of one magic spell, drawn as one chunky thing, each image a different one of these 4 things, each about equally often: (1) a small round apple tree with a short brown trunk and a full green crown heavy with red apples, soft green healing sparkles round it; (2) two leafy green trees bending together into an arch over a little dirt path that runs away through the arch; (3) a wooden bowl heaped with steaming brown stew and a wooden ladle pouring a second helping into it, green sparkles; (4) three round green lily pads in a stepping-stone line with one pink water lily flower, on a little splash of blue water."
+    },
+    {
+      "id": "clock-a",
+      "concept": "SPELLS (first-bell late-bell appointment wind)",
+      "width": 64,
+      "height": 64,
+      "seed": 23809,
+      "covers": [
+        "first-bell",
+        "late-bell",
+        "appointment",
+        "wind"
+      ],
+      "subject": "Subject: the visible effect of one magic spell, drawn as one chunky thing, each image a different one of these 4 things, each about equally often: (1) a shiny gold #d4a017 hand bell with a wooden handle, ringing, with curved sound lines and bright yellow sparkles; (2) a dull grey iron bell hanging from a short wooden beam, covered in a white cobweb, dusty and silent; (3) a round brass #d4a017 alarm clock with two bells on top and a little hammer between them, ringing and shaking, a small red spark; (4) a big brass #d4a017 clockwork wind-up key with a round bow handle, turning, with curved motion lines."
+    },
+    {
+      "id": "clock-b",
+      "concept": "SPELLS (treacle quick-march encore forced-march)",
+      "width": 64,
+      "height": 64,
+      "seed": 23810,
+      "covers": [
+        "treacle",
+        "quick-march",
+        "encore",
+        "forced-march"
+      ],
+      "subject": "Subject: the visible effect of one magic spell, drawn as one chunky thing, each image a different one of these 4 things, each about equally often: (1) a tipped glass jar spilling a thick gooey blob of golden-brown treacle #b8781a with slow drips; (2) a red marching drum with gold #d4a017 cords and rims and two wooden drumsticks crossed above it; (3) red velvet theatre curtains drawn open with gold #d4a017 tassels and rail, a gold star shining between them; (4) a shiny brass #d4a017 bugle horn with a red tassel and banner, blowing a burst of gold sound rings."
+    },
+    {
+      "id": "clock-c",
+      "concept": "SPELLS (deadline double-time borrowed-day saved-hour)",
+      "width": 64,
+      "height": 64,
+      "seed": 23811,
+      "covers": [
+        "deadline",
+        "double-time",
+        "borrowed-day",
+        "saved-hour"
+      ],
+      "subject": "Subject: the visible effect of one magic spell, drawn as one chunky thing, each image a different one of these 4 things, each about equally often: (1) a tall brass-framed #d4a017 hourglass with glowing red sand almost all run out into the bottom bulb; (2) a wooden pyramid metronome with a brass #d4a017 arm swinging fast, two blurred arm trails; (3) a bright golden sun disc with short rays and a brown paper tag tied to one ray on a string; (4) a pink piggy bank with a small brass #d4a017 hourglass sliding into its coin slot."
+    },
+    {
+      "id": "hush-b",
+      "concept": "SPELLS (lullaby second-shift leech-line curtain-call)",
+      "width": 64,
+      "height": 64,
+      "seed": 23812,
+      "covers": [
+        "lullaby",
+        "second-shift",
+        "leech-line",
+        "curtain-call"
+      ],
+      "subject": "Subject: the visible effect of one magic spell, drawn as one chunky thing, each image a different one of these 4 things, each about equally often: (1) a pale yellow crescent moon wearing a plum #8a63b8 nightcap with a white pompom, with two tiny stars; (2) a small pale grey-white ghost holding a glowing yellow lantern, a faint plum #8a63b8 glow; (3) a fat glossy plum #8a63b8 leech with a pale pink belly, curled, a red drop of blood at its mouth; (4) a bony white skeleton hand rising up holding a single red rose with a green stem."
+    },
+    {
+      "id": "hush-c",
+      "concept": "SPELLS (pea-soup everybody-up ask-the-dead dowse)",
+      "width": 64,
+      "height": 64,
+      "seed": 23813,
+      "covers": [
+        "pea-soup",
+        "everybody-up",
+        "ask-the-dead",
+        "dowse"
+      ],
+      "subject": "Subject: the visible effect of one magic spell, drawn as one chunky thing, each image a different one of these 4 things, each about equally often: (1) a wooden bowl of thick green pea soup with a spoon, a big cloud of pale grey-green fog billowing up out of it; (2) an open wooden coffin with three little pale grey ghosts rising up out of it, a plum #8a63b8 glow; (3) a pale bone skull with glowing plum #8a63b8 eyes and a brass ear trumpet held to its side; (4) a forked hazel-wood dowsing rod pointing down and twitching, plum #8a63b8 sparkles at its tip."
+    },
+    {
+      "id": "storm-b",
+      "concept": "SPELLS (broadside cold-snap downpour whiteout)",
+      "width": 64,
+      "height": 64,
+      "seed": 23814,
+      "covers": [
+        "broadside",
+        "cold-snap",
+        "downpour",
+        "whiteout"
+      ],
+      "subject": "Subject: the visible effect of one magic spell, drawn as one chunky thing, each image a different one of these 4 things, each about equally often: (1) a fiery orange and red #d9472b explosion burst with three charcoal grey cannonballs flying out of it; (2) a big cluster of pale icy blue #bfe6ff ice crystals with icicles and a white frost shine, a few red #d9472b tipped sparkles; (3) a dark blue-grey #4a5a78 rain cloud pouring heavy streaks of bright blue rain; (4) a white snowstorm cloud blowing big white snowflakes and icy blue wind swirls."
+    },
+    {
+      "id": "storm-c",
+      "concept": "SPELLS (the-sky-falls tow-line opening-salvo fair-wind)",
+      "width": 64,
+      "height": 64,
+      "seed": 23815,
+      "covers": [
+        "the-sky-falls",
+        "tow-line",
+        "opening-salvo",
+        "fair-wind"
+      ],
+      "subject": "Subject: the visible effect of one magic spell, drawn as one chunky thing, each image a different one of these 4 things, each about equally often: (1) a big flaming brown meteor rock falling diagonally from the top right with a long fiery orange and red #d9472b tail; (2) a coil of thick brown rope with an iron grappling hook on its end, small red #d9472b lightning sparks along the rope; (3) a small charcoal grey #4a4a58 iron cannon on a wooden carriage firing, an orange flash and a white smoke puff at its muzzle; (4) a full cream sail on a short wooden mast bellied out by a blue wind swirl, a red #d9472b pennant on top."
+    },
+    {
+      "id": "pages-a",
+      "concept": "SPELLS (mend war-paint last-breath thunderclap)",
+      "width": 64,
+      "height": 64,
+      "seed": 23816,
+      "covers": [
+        "mend",
+        "war-paint",
+        "last-breath",
+        "thunderclap"
+      ],
+      "subject": "Subject: the visible effect of one magic spell, drawn as one chunky thing, each image a different one of these 4 things, each about equally often: (1) a grey stone mortar with a wooden pestle, full of mashed bright green herbs, green #4caf50 healing sparkles rising out of it; (2) a cream bone bowl brimming with bright orange #ff8a1a paint, one drip running down its side and three thick orange paint strokes rising above it; (3) a white candle on a brass holder just blown out, a long curl of plum #8a63b8 smoke rising from its wick; (4) two big green goblin hands clapping together, a burst of bright yellow #ffd23f lightning and white shock arcs bursting out from between them."
+    },
+    {
+      "id": "mixed-a",
+      "concept": "SPELLS (scuttle tidal-wave hush-now)",
+      "width": 64,
+      "height": 64,
+      "seed": 23817,
+      "covers": [
+        "scuttle",
+        "tidal-wave",
+        "hush-now"
+      ],
+      "subject": "Subject: the visible effect of one magic spell, drawn as one chunky thing, each image a different one of these 3 things, each about equally often: (1) a pale wooden boat going down nose up into a splash of water, bubbles rising, plum #8a63b8 sparkles; (2) a tall curling deep blue ocean wave with a white foam crest about to break; (3) a chunky thick wooden bow and three arrows bundled together and tied shut with a thick plum #8a63b8 ribbon in a big bow knot, so they cannot shoot."
+    },
+    {
+      "id": "reroll-a",
+      "concept": "SPELLS (bramble-row dowse tow-line); re-roll: bloom-b brambles read as wire or twigs, hush-c dowsing rods were bare spindly twigs, storm-c tow lines carried an anchor (too close to the Ship's Anchor artifact)",
+      "width": 64,
+      "height": 64,
+      "seed": 23818,
+      "covers": [
+        "bramble-row",
+        "dowse",
+        "tow-line"
+      ],
+      "subject": "Subject: the visible effect of one magic spell, drawn as one chunky thing, each image a different one of these 3 things, each about equally often: (1) a low hedge of three round thorny bramble bushes in a row side by side, thick green #4caf50 leaves, dark red thorny stems with big pale thorns and a few blackberries; (2) a chunky forked hazel-wood dowsing rod held upright in a pale hand, its tip bending down and glowing plum #8a63b8 over a small heap of buried gold coins peeking out of a little pile of dirt; (3) a thick brown tow rope pulled taut in a diagonal from the bottom left to the top right, a brass ring tied to its top end, crackling red #d9472b and yellow lightning running along the rope."
+    },
+    {
+      "id": "reroll-b",
+      "concept": "SPELLS (bramble-row x3 ways); re-roll: reroll-a#2, a round bramble bush, was too close to the Briar Patch feat (bead bzc.237); three ways of drawing a row of brambles",
+      "width": 64,
+      "height": 64,
+      "seed": 23819,
+      "covers": [
+        "bramble-row"
+      ],
+      "subject": "Subject: the visible effect of one magic spell, drawn as one chunky thing, each image a different one of these 3 things, each about equally often: (1) a row of three thick dark red bramble canes arching up out of the ground one after another like a low thorny fence, big pale thorns, a few small green leaves, no bush and no berries; (2) three hooked thorny brown bramble shoots springing up side by side in a straight row, each curling over at the top like a shepherd crook, big pale thorns and two small green leaves each; (3) a long low thorny bramble vine snaking from left to right in three tall loops, dark red cane with big pale thorns and a few green leaves, a little Bloom green #4caf50 sparkle."
+    }
+  ],
+  "outputs": [
+    {
+      "path": "public/assets/icons/spells-64/poultice.png",
+      "from": "bloom-a#0",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/spells-64/thornskin.png",
+      "from": "bloom-a#5",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/spells-64/nettle.png",
+      "from": "bloom-a#8",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/spells-64/feed.png",
+      "from": "bloom-b#1",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/spells-64/regrow.png",
+      "from": "bloom-a#12",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/spells-64/sprout.png",
+      "from": "bloom-b#6",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/spells-64/bramble-row.png",
+      "from": "reroll-a#2",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/spells-64/ripen.png",
+      "from": "bloom-b#12",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/spells-64/orchard-day.png",
+      "from": "bloom-c#0",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/spells-64/scapegoat.png",
+      "from": "accord-a#0",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/spells-64/close-ranks.png",
+      "from": "accord-a#5",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/spells-64/change-places.png",
+      "from": "accord-a#8",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/spells-64/share.png",
+      "from": "accord-a#14",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/spells-64/sign-here.png",
+      "from": "accord-b#3",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/spells-64/soft-words.png",
+      "from": "accord-b#6",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/spells-64/take-heart.png",
+      "from": "accord-b#8",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/spells-64/change-of-heart.png",
+      "from": "accord-b#12",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/spells-64/the-long-table.png",
+      "from": "accord-c#2",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/spells-64/first-bell.png",
+      "from": "clock-a#1",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/spells-64/late-bell.png",
+      "from": "clock-a#7",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/spells-64/appointment.png",
+      "from": "clock-a#9",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/spells-64/wind.png",
+      "from": "clock-a#13",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/spells-64/treacle.png",
+      "from": "clock-b#3",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/spells-64/quick-march.png",
+      "from": "clock-b#5",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/spells-64/encore.png",
+      "from": "clock-b#9",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/spells-64/forced-march.png",
+      "from": "clock-b#13",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/spells-64/deadline.png",
+      "from": "clock-c#1",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/spells-64/double-time.png",
+      "from": "clock-c#4",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/spells-64/hush-now.png",
+      "from": "mixed-a#14",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/spells-64/on-credit.png",
+      "from": "hush-a#5",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/spells-64/bad-omen.png",
+      "from": "hush-a#9",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/spells-64/pass-on.png",
+      "from": "hush-a#13",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/spells-64/lullaby.png",
+      "from": "hush-b#1",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/spells-64/second-shift.png",
+      "from": "hush-b#4",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/spells-64/leech-line.png",
+      "from": "hush-b#8",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/spells-64/curtain-call.png",
+      "from": "hush-b#13",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/spells-64/pea-soup.png",
+      "from": "hush-c#0",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/spells-64/everybody-up.png",
+      "from": "hush-c#5",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/spells-64/jolt.png",
+      "from": "storm-a#0",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/spells-64/gust.png",
+      "from": "storm-a#6",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/spells-64/hothead.png",
+      "from": "storm-a#9",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/spells-64/set-off.png",
+      "from": "storm-a#13",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/spells-64/broadside.png",
+      "from": "storm-b#0",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/spells-64/cold-snap.png",
+      "from": "storm-b#4",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/spells-64/downpour.png",
+      "from": "storm-b#8",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/spells-64/whiteout.png",
+      "from": "storm-b#12",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/spells-64/the-sky-falls.png",
+      "from": "storm-c#0",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/spells-64/green-road.png",
+      "from": "bloom-c#7",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/spells-64/second-helping.png",
+      "from": "bloom-c#9",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/spells-64/parley.png",
+      "from": "accord-c#5",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/spells-64/read-the-seal.png",
+      "from": "accord-c#11",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/spells-64/borrowed-day.png",
+      "from": "clock-c#9",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/spells-64/saved-hour.png",
+      "from": "clock-c#13",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/spells-64/ask-the-dead.png",
+      "from": "hush-c#8",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/spells-64/dowse.png",
+      "from": "reroll-a#6",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/spells-64/tow-line.png",
+      "from": "reroll-a#10",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/spells-64/opening-salvo.png",
+      "from": "storm-c#9",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/spells-64/call-the-boat.png",
+      "from": "accord-c#13",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/spells-64/scuttle.png",
+      "from": "mixed-a#1",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/spells-64/lily-road.png",
+      "from": "bloom-c#14",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/spells-64/fair-wind.png",
+      "from": "storm-c#12",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/spells-64/tidal-wave.png",
+      "from": "mixed-a#6",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/pages-64/mend.png",
+      "from": "pages-a#3",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/pages-64/thunderclap.png",
+      "from": "pages-a#12",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/pages-64/war-paint.png",
+      "from": "pages-a#4",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/pages-64/last-breath.png",
+      "from": "pages-a#8",
+      "width": 64,
+      "height": 64
+    }
+  ]
+}

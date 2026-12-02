@@ -173,12 +173,79 @@ function iconAsset(
  * "Icons at 64 px"), files under `<folder>-64/`. `iconFor` prefers these;
  * the id's 32 px symbol stays in {@link ICON_ASSETS} (`iconFor(kind, id, 32)`)
  * until the batch has redrawn the whole family. Skills, feats and vows are
- * all redrawn (bead bzc.237, set `art/sets/icons-64-heroes`).
+ * all redrawn (bead bzc.237, set `art/sets/icons-64-heroes`), and so are
+ * spells (bead bzc.238, set `art/sets/icons-64-spells`).
  */
 export const ICONS_64: Readonly<Partial<Record<IconKind, readonly string[]>>> =
   {
     artifact: ["tin-sabre", "winters-pocket-watch", "blue-tonic"],
-    spell: ["wildfire", "second-spring", "sanctuary-oath"],
+    spell: [
+      "poultice",
+      "thornskin",
+      "nettle",
+      "feed",
+      "regrow",
+      "sprout",
+      "bramble-row",
+      "ripen",
+      "orchard-day",
+      "second-spring",
+      "scapegoat",
+      "close-ranks",
+      "change-places",
+      "share",
+      "sign-here",
+      "soft-words",
+      "sanctuary-oath",
+      "take-heart",
+      "change-of-heart",
+      "the-long-table",
+      "first-bell",
+      "late-bell",
+      "appointment",
+      "wind",
+      "treacle",
+      "quick-march",
+      "encore",
+      "forced-march",
+      "deadline",
+      "double-time",
+      "hush-now",
+      "on-credit",
+      "bad-omen",
+      "pass-on",
+      "lullaby",
+      "second-shift",
+      "leech-line",
+      "curtain-call",
+      "pea-soup",
+      "everybody-up",
+      "jolt",
+      "gust",
+      "hothead",
+      "set-off",
+      "broadside",
+      "cold-snap",
+      "downpour",
+      "wildfire",
+      "whiteout",
+      "the-sky-falls",
+      "green-road",
+      "second-helping",
+      "parley",
+      "read-the-seal",
+      "borrowed-day",
+      "saved-hour",
+      "ask-the-dead",
+      "dowse",
+      "tow-line",
+      "opening-salvo",
+      "call-the-boat",
+      "scuttle",
+      "lily-road",
+      "fair-wind",
+      "tidal-wave",
+    ],
     skill: [
       "greencraft",
       "covenant",
@@ -295,21 +362,33 @@ export const MARKER_ICONS: Readonly<
 export interface PageIcon {
   readonly name: string;
   readonly school: SchoolId;
+  /** The page's 64 px icon (bead bzc.238), file under `pages-64/`. */
   readonly asset: IconAsset;
+  /** Its 32 px symbol, where it had one (War Paint, bead bzc.213). */
+  readonly small?: IconAsset;
 }
 
+const pageIcon = (name: string, school: SchoolId, id: string): PageIcon => ({
+  name,
+  school,
+  asset: iconAsset("page", id, "pages-64", 64),
+});
+
 /**
- * Creature pages outside the catalogue (RULES_V2 2.6) that have their own
- * art, framed in their school's colour; `iconFor("spell", id)` finds them.
- * The Shamans' War Paint (FACTION_LOST_WORLD 5, bead bzc.213): a bone bowl
- * of orange paint with three strokes rising.
+ * Creature pages outside the catalogue (RULES_V2 2.4 and 2.6), framed in
+ * their school's colour; `iconFor("spell", id)` finds them. Since bead
+ * bzc.238 each has its own 64 px icon: the Friars' Mend, the Boomshamans'
+ * Thunderclap, the Shamans' War Paint (its 32 px take of bead bzc.213
+ * stays as `small`) and Last Breath.
  */
 export const CREATURE_PAGE_ICONS: Readonly<Record<string, PageIcon>> = {
+  mend: pageIcon("Mend", "bloom", "mend"),
+  thunderclap: pageIcon("Thunderclap", "storm", "thunderclap"),
   "war-paint": {
-    name: "War Paint",
-    school: "bloom",
-    asset: iconAsset("page", "war-paint", "pages", 32),
+    ...pageIcon("War Paint", "bloom", "war-paint"),
+    small: iconAsset("page", "war-paint", "pages", 32),
   },
+  "last-breath": pageIcon("Last Breath", "hush", "last-breath"),
 };
 
 /** One fallback per kind, for ids without an icon of their own. */
@@ -327,7 +406,9 @@ export const ALL_ICON_ASSETS: readonly IconAsset[] = [
   ...LARGE_ICON_ASSETS,
   ...SMALL_ICON_ASSETS,
   ...Object.values(MARKER_ICONS).flatMap((m) => [m[32], m[16]]),
-  ...Object.values(CREATURE_PAGE_ICONS).map((page) => page.asset),
+  ...Object.values(CREATURE_PAGE_ICONS).flatMap((page) =>
+    page.small === undefined ? [page.asset] : [page.asset, page.small],
+  ),
   ...Object.values(FALLBACK_ICON_ASSETS),
 ];
 
@@ -350,29 +431,12 @@ export interface SpellIconAlias {
 }
 
 /**
- * Creature pages outside the catalogue (RULES_V2 2.4 budget: Mend,
- * Thunderclap, Last Breath) borrow the icon of the catalogue page with the
- * same shape, or their school's emblem, framed in their school's colour.
- * No new art: these reuse checked-in icons.
+ * Creature pages that borrow the icon of a catalogue page or a school
+ * emblem, framed in their school's colour. Empty since bead bzc.238 gave
+ * Mend, Thunderclap and Last Breath icons of their own
+ * ({@link CREATURE_PAGE_ICONS}); kept for a page added later without art.
  */
-export const SPELL_ICON_ALIASES: Readonly<Record<string, SpellIconAlias>> = {
-  // Broadside's shape: Harm to each stack on a hex and the six around it.
-  thunderclap: {
-    name: "Thunderclap",
-    school: "storm",
-    kind: "spell",
-    id: "broadside",
-  },
-  // Regrow's shape: Heal, reviving.
-  mend: { name: "Mend", school: "bloom", kind: "spell", id: "regrow" },
-  // No Hush page is a plain Harm: the school emblem.
-  "last-breath": {
-    name: "Last Breath",
-    school: "hush",
-    kind: "school",
-    id: "hush",
-  },
-};
+export const SPELL_ICON_ALIASES: Readonly<Record<string, SpellIconAlias>> = {};
 
 export interface IconRef {
   readonly kind: IconKind;
@@ -414,7 +478,8 @@ export function iconFor(
       kind,
       id,
       name: page.name,
-      asset: page.asset,
+      asset:
+        size === 16 || size === 32 ? (page.small ?? page.asset) : page.asset,
       frame: ICON_FRAMES[page.school],
       fallback: false,
     };

@@ -1,0 +1,1522 @@
+{
+  "bloom-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "poultice: a half-unrolled linen bandage tied with a big green leaf, green sparkles rising; reads at half size on light and dark (bzc.238)",
+    "at": "2026-12-02T22:20:41.504Z"
+  },
+  "bloom-a#1": {
+    "verdict": "REJECTED",
+    "notes": "poultice: an upright toilet-roll-like bandage, reads as a tin can at half size; spare (bzc.238)",
+    "at": "2026-12-02T22:20:41.546Z"
+  },
+  "bloom-a#2": {
+    "verdict": "REJECTED",
+    "notes": "poultice: no healing sparkles, a plain roll; #0 picked (bzc.238)",
+    "at": "2026-12-02T22:20:41.588Z"
+  },
+  "bloom-a#3": {
+    "verdict": "REJECTED",
+    "notes": "poultice: good, but fewer sparkles than #0; spare (bzc.238)",
+    "at": "2026-12-02T22:20:41.631Z"
+  },
+  "bloom-a#4": {
+    "verdict": "REJECTED",
+    "notes": "thornskin: an all-green disc with thorns, reads as a cactus pad more than a shield; spare (bzc.238)",
+    "at": "2026-12-02T22:20:41.677Z"
+  },
+  "bloom-a#5": {
+    "verdict": "ACCEPTED",
+    "notes": "thornskin: a wooden shield with a green bark rim and big cream thorns all over, clearly a shield, not a ball; reads at half size (bzc.238)",
+    "at": "2026-12-02T22:20:41.721Z"
+  },
+  "bloom-a#6": {
+    "verdict": "REJECTED",
+    "notes": "thornskin: a spiral bark disc, reads as a cut log end; spare (bzc.238)",
+    "at": "2026-12-02T22:20:41.763Z"
+  },
+  "bloom-a#7": {
+    "verdict": "REJECTED",
+    "notes": "thornskin: a dull olive spiked ball, a sea urchin more than a shield; spare (bzc.238)",
+    "at": "2026-12-02T22:20:41.806Z"
+  },
+  "bloom-a#8": {
+    "verdict": "ACCEPTED",
+    "notes": "nettle: three jagged dark green nettle leaves with white stinging hairs and a purple sting spark; fills the square (bzc.238)",
+    "at": "2026-12-02T22:20:41.849Z"
+  },
+  "bloom-a#9": {
+    "verdict": "REJECTED",
+    "notes": "nettle: thinner sprig, less mass at half size than #8; spare (bzc.238)",
+    "at": "2026-12-02T22:20:41.891Z"
+  },
+  "bloom-a#10": {
+    "verdict": "REJECTED",
+    "notes": "nettle: thin stalk, the leaves small at half size; spare (bzc.238)",
+    "at": "2026-12-02T22:20:41.934Z"
+  },
+  "bloom-a#11": {
+    "verdict": "REJECTED",
+    "notes": "nettle: leaves merge into one dark blob at half size on dark; spare (bzc.238)",
+    "at": "2026-12-02T22:20:41.976Z"
+  },
+  "bloom-a#12": {
+    "verdict": "ACCEPTED",
+    "notes": "regrow: a cut tree stump with a fresh green shoot and green healing sparkles; distinct from Second Spring's sprout in earth (bzc.238)",
+    "at": "2026-12-02T22:20:42.019Z"
+  },
+  "bloom-a#13": {
+    "verdict": "REJECTED",
+    "notes": "regrow: a small twig on the stump, the regrowth hard to see at half size; spare (bzc.238)",
+    "at": "2026-12-02T22:20:42.065Z"
+  },
+  "bloom-a#14": {
+    "verdict": "REJECTED",
+    "notes": "regrow: a wide flat stump, little height and mass at half size; spare (bzc.238)",
+    "at": "2026-12-02T22:20:42.108Z"
+  },
+  "bloom-a#15": {
+    "verdict": "REJECTED",
+    "notes": "regrow: a pale grey stump, reads as stone; spare (bzc.238)",
+    "at": "2026-12-02T22:20:42.150Z"
+  },
+  "storm-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "jolt: one big yellow lightning bolt striking with red-tipped sparks bursting at its point; clear at half size (bzc.238)",
+    "at": "2026-12-02T22:20:42.232Z"
+  },
+  "storm-a#1": {
+    "verdict": "REJECTED",
+    "notes": "jolt: bolt with few sparks, flatter than #0; spare (bzc.238)",
+    "at": "2026-12-02T22:20:42.278Z"
+  },
+  "storm-a#2": {
+    "verdict": "REJECTED",
+    "notes": "jolt: smaller bolt, less mass at half size; spare (bzc.238)",
+    "at": "2026-12-02T22:20:42.326Z"
+  },
+  "storm-a#3": {
+    "verdict": "REJECTED",
+    "notes": "jolt: thin sparks, a plain bolt symbol; spare (bzc.238)",
+    "at": "2026-12-02T22:20:42.369Z"
+  },
+  "storm-a#4": {
+    "verdict": "REJECTED",
+    "notes": "gust: fainter swirls, thin at half size; spare (bzc.238)",
+    "at": "2026-12-02T22:20:42.411Z"
+  },
+  "storm-a#5": {
+    "verdict": "REJECTED",
+    "notes": "gust: grey lines crowd the left edge, leaves small; spare (bzc.238)",
+    "at": "2026-12-02T22:20:42.455Z"
+  },
+  "storm-a#6": {
+    "verdict": "ACCEPTED",
+    "notes": "gust: grey-blue wind swirls blowing right carrying red autumn leaves; not a cloud, apart from Whiteout and Fair Wind (bzc.238)",
+    "at": "2026-12-02T22:20:42.499Z"
+  },
+  "storm-a#7": {
+    "verdict": "REJECTED",
+    "notes": "gust: two leaves only, the swirls thin at half size; spare (bzc.238)",
+    "at": "2026-12-02T22:20:42.541Z"
+  },
+  "storm-a#8": {
+    "verdict": "REJECTED",
+    "notes": "hothead: smaller fist, the burst sparse; spare (bzc.238)",
+    "at": "2026-12-02T22:20:42.583Z"
+  },
+  "storm-a#9": {
+    "verdict": "ACCEPTED",
+    "notes": "hothead: a red-gloved clenched fist in an orange burst of fury, the +3 Attack page, no burning (bzc.238)",
+    "at": "2026-12-02T22:20:42.649Z"
+  },
+  "storm-a#10": {
+    "verdict": "REJECTED",
+    "notes": "hothead: burst crowds the edges at half size; spare (bzc.238)",
+    "at": "2026-12-02T22:20:42.714Z"
+  },
+  "storm-a#11": {
+    "verdict": "REJECTED",
+    "notes": "hothead: tilted open-looking glove, reads as a mitten; spare (bzc.238)",
+    "at": "2026-12-02T22:20:42.763Z"
+  },
+  "storm-a#12": {
+    "verdict": "REJECTED",
+    "notes": "set-off: the fuse is not burning, a plain bomb; spare (bzc.238)",
+    "at": "2026-12-02T22:20:42.807Z"
+  },
+  "storm-a#13": {
+    "verdict": "ACCEPTED",
+    "notes": "set-off: a charcoal iron bomb with a white shine and a burning fuse throwing sparks; visible on the dark panel (bzc.238)",
+    "at": "2026-12-02T22:20:42.853Z"
+  },
+  "storm-a#14": {
+    "verdict": "REJECTED",
+    "notes": "set-off: good, but the bomb is cut a little at the bottom edge; spare (bzc.238)",
+    "at": "2026-12-02T22:20:42.898Z"
+  },
+  "storm-a#15": {
+    "verdict": "REJECTED",
+    "notes": "set-off: big sparks crowd the top right corner; spare (bzc.238)",
+    "at": "2026-12-02T22:20:42.941Z"
+  },
+  "hush-a#0": {
+    "verdict": "REJECTED",
+    "notes": "hush-now: thin bow and broken string, spindly and faint at half size; re-rolled in mixed-a (bzc.238)",
+    "at": "2026-12-02T22:20:43.026Z"
+  },
+  "hush-a#1": {
+    "verdict": "REJECTED",
+    "notes": "hush-now: thin bow lines, the cut string invisible at half size; re-rolled in mixed-a (bzc.238)",
+    "at": "2026-12-02T22:20:43.071Z"
+  },
+  "hush-a#2": {
+    "verdict": "REJECTED",
+    "notes": "hush-now: thin bow, nearly lost on the dark panel; re-rolled (bzc.238)",
+    "at": "2026-12-02T22:20:43.115Z"
+  },
+  "hush-a#3": {
+    "verdict": "REJECTED",
+    "notes": "hush-now: thin and broken into bits, unclear; re-rolled (bzc.238)",
+    "at": "2026-12-02T22:20:43.159Z"
+  },
+  "hush-a#4": {
+    "verdict": "REJECTED",
+    "notes": "on-credit: small coin stack, the tag reads as a purple blob; spare (bzc.238)",
+    "at": "2026-12-02T22:20:43.202Z"
+  },
+  "hush-a#5": {
+    "verdict": "ACCEPTED",
+    "notes": "on-credit: a stack of gold coins with a plum tag tied on and a red heart (heal now, pay later); reads at half size (bzc.238)",
+    "at": "2026-12-02T22:20:43.247Z"
+  },
+  "hush-a#6": {
+    "verdict": "REJECTED",
+    "notes": "on-credit: good, but busier than #5; spare (bzc.238)",
+    "at": "2026-12-02T22:20:43.291Z"
+  },
+  "hush-a#7": {
+    "verdict": "REJECTED",
+    "notes": "on-credit: a leaning tower of coins, unsteady and thin at half size; spare (bzc.238)",
+    "at": "2026-12-02T22:20:43.335Z"
+  },
+  "hush-a#8": {
+    "verdict": "REJECTED",
+    "notes": "bad-omen: dark crow without the Hush hint, low contrast on dark; spare (bzc.238)",
+    "at": "2026-12-02T22:20:43.378Z"
+  },
+  "hush-a#9": {
+    "verdict": "ACCEPTED",
+    "notes": "bad-omen: a charcoal crow with a pale chest, yellow eye and plum sparkles; visible on the dark panel (bzc.238)",
+    "at": "2026-12-02T22:20:43.422Z"
+  },
+  "hush-a#10": {
+    "verdict": "REJECTED",
+    "notes": "bad-omen: near-black crow sinks on the dark panel; spare (bzc.238)",
+    "at": "2026-12-02T22:20:43.465Z"
+  },
+  "hush-a#11": {
+    "verdict": "REJECTED",
+    "notes": "bad-omen: clear, but no plum hint; spare (bzc.238)",
+    "at": "2026-12-02T22:20:43.508Z"
+  },
+  "hush-a#12": {
+    "verdict": "REJECTED",
+    "notes": "pass-on: good, the steam grey-purple and fainter than #13; spare (bzc.238)",
+    "at": "2026-12-02T22:20:43.552Z"
+  },
+  "hush-a#13": {
+    "verdict": "ACCEPTED",
+    "notes": "pass-on: a hot potato with plum steam curls, the hot potato passed on (bzc.238)",
+    "at": "2026-12-02T22:20:43.596Z"
+  },
+  "hush-a#14": {
+    "verdict": "REJECTED",
+    "notes": "pass-on: steam merges into a purple block at half size; spare (bzc.238)",
+    "at": "2026-12-02T22:20:43.641Z"
+  },
+  "hush-a#15": {
+    "verdict": "REJECTED",
+    "notes": "pass-on: upright potato reads as a loaf or a nut; spare (bzc.238)",
+    "at": "2026-12-02T22:20:43.684Z"
+  },
+  "accord-b#0": {
+    "verdict": "REJECTED",
+    "notes": "sign-here: the top line reads as a written word ('Contract'): text; rejected (bzc.238)",
+    "at": "2026-12-02T22:21:03.483Z"
+  },
+  "accord-b#1": {
+    "verdict": "REJECTED",
+    "notes": "sign-here: clean, but #3's signature squiggle says 'sign here'; spare (bzc.238)",
+    "at": "2026-12-02T22:21:03.525Z"
+  },
+  "accord-b#2": {
+    "verdict": "REJECTED",
+    "notes": "sign-here: a flat sheet, reads as a letter more than a contract; spare (bzc.238)",
+    "at": "2026-12-02T22:21:03.568Z"
+  },
+  "accord-b#3": {
+    "verdict": "ACCEPTED",
+    "notes": "sign-here: an unrolled contract with grey lines, a signature squiggle, a blue wax seal and a quill; no letters (bzc.238)",
+    "at": "2026-12-02T22:21:03.611Z"
+  },
+  "accord-b#4": {
+    "verdict": "REJECTED",
+    "notes": "soft-words: thinner bow, less ribbon than #6; spare (bzc.238)",
+    "at": "2026-12-02T22:21:03.653Z"
+  },
+  "accord-b#5": {
+    "verdict": "REJECTED",
+    "notes": "soft-words: bow small and to one side, the sword dominates; spare (bzc.238)",
+    "at": "2026-12-02T22:21:03.696Z"
+  },
+  "accord-b#6": {
+    "verdict": "ACCEPTED",
+    "notes": "soft-words: a steel sword with a big soft blue ribbon bow round its blade and a pink heart, the blunted attack (bzc.238)",
+    "at": "2026-12-02T22:21:03.740Z"
+  },
+  "accord-b#7": {
+    "verdict": "REJECTED",
+    "notes": "soft-words: ribbon wrapped thin, the bow not readable at half size; spare (bzc.238)",
+    "at": "2026-12-02T22:21:03.782Z"
+  },
+  "accord-b#8": {
+    "verdict": "ACCEPTED",
+    "notes": "take-heart: a big red heart with white wings and blue and gold sparkles, the extra turn (bzc.238)",
+    "at": "2026-12-02T22:21:03.825Z"
+  },
+  "accord-b#9": {
+    "verdict": "REJECTED",
+    "notes": "take-heart: smaller heart, wings uneven; spare (bzc.238)",
+    "at": "2026-12-02T22:21:03.867Z"
+  },
+  "accord-b#10": {
+    "verdict": "REJECTED",
+    "notes": "take-heart: good, smaller than #8; spare (bzc.238)",
+    "at": "2026-12-02T22:21:03.909Z"
+  },
+  "accord-b#11": {
+    "verdict": "REJECTED",
+    "notes": "take-heart: tilted heart, one wing crowds the edge; spare (bzc.238)",
+    "at": "2026-12-02T22:21:03.954Z"
+  },
+  "accord-b#12": {
+    "verdict": "ACCEPTED",
+    "notes": "change-of-heart: a heart cracked down the middle, red half and blue half, the enemy turned to your side (bzc.238)",
+    "at": "2026-12-02T22:21:03.999Z"
+  },
+  "accord-b#13": {
+    "verdict": "REJECTED",
+    "notes": "change-of-heart: good, halves less apart than #12; spare (bzc.238)",
+    "at": "2026-12-02T22:21:04.043Z"
+  },
+  "accord-b#14": {
+    "verdict": "REJECTED",
+    "notes": "change-of-heart: halves far apart, reads as two pieces; spare (bzc.238)",
+    "at": "2026-12-02T22:21:04.087Z"
+  },
+  "accord-b#15": {
+    "verdict": "REJECTED",
+    "notes": "change-of-heart: blue half darker, lower contrast on dark; spare (bzc.238)",
+    "at": "2026-12-02T22:21:04.131Z"
+  },
+  "accord-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "scapegoat: a little white goat with a blue collar and a gold bell, standing; outline holds it on the light panel (bzc.238)",
+    "at": "2026-12-02T22:25:19.640Z"
+  },
+  "accord-a#1": {
+    "verdict": "REJECTED",
+    "notes": "scapegoat: leaping goat, legs thin at half size; spare (bzc.238)",
+    "at": "2026-12-02T22:25:19.681Z"
+  },
+  "accord-a#2": {
+    "verdict": "REJECTED",
+    "notes": "scapegoat: head-down goat, the collar hidden; spare (bzc.238)",
+    "at": "2026-12-02T22:25:19.722Z"
+  },
+  "accord-a#3": {
+    "verdict": "REJECTED",
+    "notes": "scapegoat: front-facing goat, narrow silhouette at half size; spare (bzc.238)",
+    "at": "2026-12-02T22:25:19.764Z"
+  },
+  "accord-a#4": {
+    "verdict": "REJECTED",
+    "notes": "close-ranks: good, the shields merge more than #5; spare (bzc.238)",
+    "at": "2026-12-02T22:25:19.807Z"
+  },
+  "accord-a#5": {
+    "verdict": "ACCEPTED",
+    "notes": "close-ranks: three blue gold-rimmed heater shields overlapping in a tight wall, the +2 Defense page; apart from Sanctuary Oath's one shield and hand (bzc.238)",
+    "at": "2026-12-02T22:25:19.848Z"
+  },
+  "accord-a#6": {
+    "verdict": "REJECTED",
+    "notes": "close-ranks: shield tops cut into odd notches; spare (bzc.238)",
+    "at": "2026-12-02T22:25:19.890Z"
+  },
+  "accord-a#7": {
+    "verdict": "REJECTED",
+    "notes": "close-ranks: flat bossed shields, reads as a belt or a chest; spare (bzc.238)",
+    "at": "2026-12-02T22:25:19.933Z"
+  },
+  "accord-a#8": {
+    "verdict": "ACCEPTED",
+    "notes": "change-places: a blue and a red board-game pawn with a white swap arrow arcing between them (bzc.238)",
+    "at": "2026-12-02T22:25:19.976Z"
+  },
+  "accord-a#9": {
+    "verdict": "REJECTED",
+    "notes": "change-places: tilted pawns, the arrow thin at half size; spare (bzc.238)",
+    "at": "2026-12-02T22:25:20.018Z"
+  },
+  "accord-a#10": {
+    "verdict": "REJECTED",
+    "notes": "change-places: a ring round the pawns reads as orbiting, not swapping; spare (bzc.238)",
+    "at": "2026-12-02T22:25:20.061Z"
+  },
+  "accord-a#11": {
+    "verdict": "REJECTED",
+    "notes": "change-places: no swap arrow; spare (bzc.238)",
+    "at": "2026-12-02T22:25:20.102Z"
+  },
+  "accord-a#12": {
+    "verdict": "REJECTED",
+    "notes": "share: no sparkles, a plain broken bun; spare (bzc.238)",
+    "at": "2026-12-02T22:25:20.146Z"
+  },
+  "accord-a#13": {
+    "verdict": "REJECTED",
+    "notes": "share: crumbs only, reads as a cracked bun; spare (bzc.238)",
+    "at": "2026-12-02T22:25:20.189Z"
+  },
+  "accord-a#14": {
+    "verdict": "ACCEPTED",
+    "notes": "share: a loaf broken into two halves with blue sparkles between them (bzc.238)",
+    "at": "2026-12-02T22:25:20.232Z"
+  },
+  "accord-a#15": {
+    "verdict": "REJECTED",
+    "notes": "share: busy crumbs and sparkles, small loaf; spare (bzc.238)",
+    "at": "2026-12-02T22:25:20.273Z"
+  },
+  "accord-c#0": {
+    "verdict": "REJECTED",
+    "notes": "the-long-table: short square table, not long; spare (bzc.238)",
+    "at": "2026-12-02T22:25:20.352Z"
+  },
+  "accord-c#1": {
+    "verdict": "REJECTED",
+    "notes": "the-long-table: few things on it, a plain desk; spare (bzc.238)",
+    "at": "2026-12-02T22:25:20.394Z"
+  },
+  "accord-c#2": {
+    "verdict": "ACCEPTED",
+    "notes": "the-long-table: a long banquet table with a blue cloth, plates, goblets and bread, the long table of the name (bzc.238)",
+    "at": "2026-12-02T22:25:20.437Z"
+  },
+  "accord-c#3": {
+    "verdict": "REJECTED",
+    "notes": "the-long-table: seen flat from above, reads as a tray; spare (bzc.238)",
+    "at": "2026-12-02T22:25:20.481Z"
+  },
+  "accord-c#4": {
+    "verdict": "REJECTED",
+    "notes": "parley: good, the flag tiny; spare (bzc.238)",
+    "at": "2026-12-02T22:25:20.526Z"
+  },
+  "accord-c#5": {
+    "verdict": "ACCEPTED",
+    "notes": "parley: a firm handshake, blue sleeve and brown sleeve, a small white flag above (bzc.238)",
+    "at": "2026-12-02T22:25:20.569Z"
+  },
+  "accord-c#6": {
+    "verdict": "REJECTED",
+    "notes": "parley: flag stuck through the hands, confusing; spare (bzc.238)",
+    "at": "2026-12-02T22:25:20.611Z"
+  },
+  "accord-c#7": {
+    "verdict": "REJECTED",
+    "notes": "parley: hands small, flag dominates; spare (bzc.238)",
+    "at": "2026-12-02T22:25:20.653Z"
+  },
+  "accord-c#8": {
+    "verdict": "REJECTED",
+    "notes": "read-the-seal: the seal barely shows under the glass; spare (bzc.238)",
+    "at": "2026-12-02T22:25:20.696Z"
+  },
+  "accord-c#9": {
+    "verdict": "REJECTED",
+    "notes": "read-the-seal: good, the seal smaller than #11; spare (bzc.238)",
+    "at": "2026-12-02T22:25:20.739Z"
+  },
+  "accord-c#10": {
+    "verdict": "REJECTED",
+    "notes": "read-the-seal: handle points down-left, the letter mostly hidden; spare (bzc.238)",
+    "at": "2026-12-02T22:25:20.781Z"
+  },
+  "accord-c#11": {
+    "verdict": "ACCEPTED",
+    "notes": "read-the-seal: a brass magnifying glass over a red wax seal on a blue letter (bzc.238)",
+    "at": "2026-12-02T22:25:20.823Z"
+  },
+  "accord-c#12": {
+    "verdict": "REJECTED",
+    "notes": "call-the-boat: thin mast and small sail, little mass; spare (bzc.238)",
+    "at": "2026-12-02T22:25:20.867Z"
+  },
+  "accord-c#13": {
+    "verdict": "ACCEPTED",
+    "notes": "call-the-boat: a wooden rowing boat with a blue sail and a ringing brass bell (bzc.238)",
+    "at": "2026-12-02T22:25:20.910Z"
+  },
+  "accord-c#14": {
+    "verdict": "REJECTED",
+    "notes": "call-the-boat: oars and ropes busy at half size; spare (bzc.238)",
+    "at": "2026-12-02T22:25:20.952Z"
+  },
+  "accord-c#15": {
+    "verdict": "REJECTED",
+    "notes": "call-the-boat: two thin masts, reads as a ship toy; spare (bzc.238)",
+    "at": "2026-12-02T22:25:20.995Z"
+  },
+  "bloom-b#0": {
+    "verdict": "REJECTED",
+    "notes": "feed: good, the grain spill smaller than #1; spare (bzc.238)",
+    "at": "2026-12-02T22:25:45.373Z"
+  },
+  "bloom-b#1": {
+    "verdict": "ACCEPTED",
+    "notes": "feed: a tipped burlap sack with a green leaf patch spilling golden plant food, the condition fed (bzc.238)",
+    "at": "2026-12-02T22:25:45.417Z"
+  },
+  "bloom-b#2": {
+    "verdict": "REJECTED",
+    "notes": "feed: an upright full sack, reads as a pot of gold; spare (bzc.238)",
+    "at": "2026-12-02T22:25:45.460Z"
+  },
+  "bloom-b#3": {
+    "verdict": "REJECTED",
+    "notes": "feed: no leaf patch, a plain sack of grain; spare (bzc.238)",
+    "at": "2026-12-02T22:25:45.502Z"
+  },
+  "bloom-b#4": {
+    "verdict": "REJECTED",
+    "notes": "sprout: seed split in two halves, reads as a nut or a bottom; spare (bzc.238)",
+    "at": "2026-12-02T22:25:45.543Z"
+  },
+  "bloom-b#5": {
+    "verdict": "REJECTED",
+    "notes": "sprout: a bean with a thin shoot, little mass at half size; spare (bzc.238)",
+    "at": "2026-12-02T22:25:45.584Z"
+  },
+  "bloom-b#6": {
+    "verdict": "ACCEPTED",
+    "notes": "sprout: a big cracked seed with a fat green sprout bursting out and green sparkles, the summoned Seedlings; apart from Second Spring's flower in earth (bzc.238)",
+    "at": "2026-12-02T22:25:45.626Z"
+  },
+  "bloom-b#7": {
+    "verdict": "REJECTED",
+    "notes": "sprout: small bean, mostly empty square; spare (bzc.238)",
+    "at": "2026-12-02T22:25:45.668Z"
+  },
+  "bloom-b#8": {
+    "verdict": "REJECTED",
+    "notes": "bramble-row: two round tumbleweed balls, not a row of brambles; spare (bzc.238)",
+    "at": "2026-12-02T22:25:45.710Z"
+  },
+  "bloom-b#9": {
+    "verdict": "REJECTED",
+    "notes": "bramble-row: a flat scatter of twigs, reads as a bird's nest; spare (bzc.238)",
+    "at": "2026-12-02T22:25:45.752Z"
+  },
+  "bloom-b#11": {
+    "verdict": "REJECTED",
+    "notes": "bramble-row: dark brown blobs, merge at half size on dark; spare (bzc.238)",
+    "at": "2026-12-02T22:25:45.793Z"
+  },
+  "bloom-b#12": {
+    "verdict": "ACCEPTED",
+    "notes": "ripen: a glossy red apple with a leaf glowing in gold sparkles, ripening; apart from Orchard Day's tree (bzc.238)",
+    "at": "2026-12-02T22:25:45.838Z"
+  },
+  "bloom-b#13": {
+    "verdict": "REJECTED",
+    "notes": "ripen: a plain apple without the glow; spare (bzc.238)",
+    "at": "2026-12-02T22:25:45.881Z"
+  },
+  "bloom-b#14": {
+    "verdict": "REJECTED",
+    "notes": "ripen: good, fewer sparkles than #12; spare (bzc.238)",
+    "at": "2026-12-02T22:25:45.922Z"
+  },
+  "bloom-b#15": {
+    "verdict": "REJECTED",
+    "notes": "ripen: sparkles scattered over the skin read as spots; spare (bzc.238)",
+    "at": "2026-12-02T22:25:45.963Z"
+  },
+  "bloom-c#0": {
+    "verdict": "ACCEPTED",
+    "notes": "orchard-day: a round apple tree heavy with red apples in green healing sparkles, the heal every turn (bzc.238)",
+    "at": "2026-12-02T22:28:33.585Z"
+  },
+  "bloom-c#1": {
+    "verdict": "REJECTED",
+    "notes": "orchard-day: no sparkles, a plain apple tree; spare (bzc.238)",
+    "at": "2026-12-02T22:28:33.628Z"
+  },
+  "bloom-c#2": {
+    "verdict": "REJECTED",
+    "notes": "orchard-day: no healing sparkles; spare (bzc.238)",
+    "at": "2026-12-02T22:28:33.671Z"
+  },
+  "bloom-c#3": {
+    "verdict": "REJECTED",
+    "notes": "orchard-day: twisted trunk, sparkles faint; spare (bzc.238)",
+    "at": "2026-12-02T22:28:33.715Z"
+  },
+  "bloom-c#4": {
+    "verdict": "REJECTED",
+    "notes": "green-road: two separate trees, no arch; spare (bzc.238)",
+    "at": "2026-12-02T22:28:33.758Z"
+  },
+  "bloom-c#5": {
+    "verdict": "REJECTED",
+    "notes": "green-road: the arch dark and busy at half size; spare (bzc.238)",
+    "at": "2026-12-02T22:28:33.800Z"
+  },
+  "bloom-c#6": {
+    "verdict": "REJECTED",
+    "notes": "green-road: a wide ground patch under the trees; spare (bzc.238)",
+    "at": "2026-12-02T22:28:33.844Z"
+  },
+  "bloom-c#7": {
+    "verdict": "ACCEPTED",
+    "notes": "green-road: two leafy trees arching over a dirt path, walking through the forest (bzc.238)",
+    "at": "2026-12-02T22:28:33.887Z"
+  },
+  "bloom-c#8": {
+    "verdict": "REJECTED",
+    "notes": "second-helping: no sparkles, plain soup; spare (bzc.238)",
+    "at": "2026-12-02T22:28:33.930Z"
+  },
+  "bloom-c#9": {
+    "verdict": "ACCEPTED",
+    "notes": "second-helping: a wooden bowl of steaming stew with a ladle pouring a second helping, green sparkles (bzc.238)",
+    "at": "2026-12-02T22:28:33.973Z"
+  },
+  "bloom-c#10": {
+    "verdict": "REJECTED",
+    "notes": "second-helping: grey steam curls read as smoke; spare (bzc.238)",
+    "at": "2026-12-02T22:28:34.017Z"
+  },
+  "bloom-c#11": {
+    "verdict": "REJECTED",
+    "notes": "second-helping: ladle resting in the bowl, not pouring; spare (bzc.238)",
+    "at": "2026-12-02T22:28:34.060Z"
+  },
+  "bloom-c#12": {
+    "verdict": "REJECTED",
+    "notes": "lily-road: scattered pads without water, no road; spare (bzc.238)",
+    "at": "2026-12-02T22:28:34.103Z"
+  },
+  "bloom-c#13": {
+    "verdict": "REJECTED",
+    "notes": "lily-road: pads and flowers in a cluster, no road; spare (bzc.238)",
+    "at": "2026-12-02T22:28:34.147Z"
+  },
+  "bloom-c#14": {
+    "verdict": "ACCEPTED",
+    "notes": "lily-road: green lily pads in a stepping line on blue water with a pink lily, the road over shallow water (bzc.238)",
+    "at": "2026-12-02T22:28:34.190Z"
+  },
+  "bloom-c#15": {
+    "verdict": "REJECTED",
+    "notes": "lily-road: water and pads merge into one blob at half size; spare (bzc.238)",
+    "at": "2026-12-02T22:28:34.232Z"
+  },
+  "clock-a#0": {
+    "verdict": "REJECTED",
+    "notes": "first-bell: good, no sparkles; spare (bzc.238)",
+    "at": "2026-12-02T22:28:34.317Z"
+  },
+  "clock-a#1": {
+    "verdict": "ACCEPTED",
+    "notes": "first-bell: a gold hand bell ringing with sound arcs and yellow sparkles, acting first (bzc.238)",
+    "at": "2026-12-02T22:28:34.366Z"
+  },
+  "clock-a#2": {
+    "verdict": "REJECTED",
+    "notes": "first-bell: silent bell, no ringing; spare (bzc.238)",
+    "at": "2026-12-02T22:28:34.414Z"
+  },
+  "clock-a#3": {
+    "verdict": "REJECTED",
+    "notes": "first-bell: sparkles crowd the edges; spare (bzc.238)",
+    "at": "2026-12-02T22:28:34.459Z"
+  },
+  "clock-a#4": {
+    "verdict": "REJECTED",
+    "notes": "late-bell: the cobweb small, a plain bell at half size; spare (bzc.238)",
+    "at": "2026-12-02T22:28:34.503Z"
+  },
+  "clock-a#5": {
+    "verdict": "REJECTED",
+    "notes": "late-bell: no cobweb; spare (bzc.238)",
+    "at": "2026-12-02T22:28:34.548Z"
+  },
+  "clock-a#6": {
+    "verdict": "REJECTED",
+    "notes": "late-bell: cobweb faint on the beam; spare (bzc.238)",
+    "at": "2026-12-02T22:28:34.593Z"
+  },
+  "clock-a#7": {
+    "verdict": "ACCEPTED",
+    "notes": "late-bell: a dull grey bell on a wooden beam draped in white cobwebs, acting last; apart from First Bell by colour and cobwebs (bzc.238)",
+    "at": "2026-12-02T22:28:34.639Z"
+  },
+  "clock-a#8": {
+    "verdict": "REJECTED",
+    "notes": "appointment: no red spark, the clock is all; spare (bzc.238)",
+    "at": "2026-12-02T22:28:34.688Z"
+  },
+  "clock-a#9": {
+    "verdict": "ACCEPTED",
+    "notes": "appointment: a brass alarm clock ringing and shaking with red sparks, damage when the round starts (bzc.238)",
+    "at": "2026-12-02T22:28:34.745Z"
+  },
+  "clock-a#10": {
+    "verdict": "REJECTED",
+    "notes": "appointment: good, no red spark; spare (bzc.238)",
+    "at": "2026-12-02T22:28:34.803Z"
+  },
+  "clock-a#11": {
+    "verdict": "REJECTED",
+    "notes": "appointment: tilted, the bells hidden; spare (bzc.238)",
+    "at": "2026-12-02T22:28:34.879Z"
+  },
+  "clock-a#12": {
+    "verdict": "REJECTED",
+    "notes": "wind: no motion lines, reads as a door key; spare (bzc.238)",
+    "at": "2026-12-02T22:28:34.946Z"
+  },
+  "clock-a#13": {
+    "verdict": "ACCEPTED",
+    "notes": "wind: a big brass clockwork key with turning motion lines, winding a condition (bzc.238)",
+    "at": "2026-12-02T22:28:35.017Z"
+  },
+  "clock-a#14": {
+    "verdict": "REJECTED",
+    "notes": "wind: thin key, reads as a door key; spare (bzc.238)",
+    "at": "2026-12-02T22:28:35.124Z"
+  },
+  "clock-a#15": {
+    "verdict": "REJECTED",
+    "notes": "wind: small key, motion lines crowd it; spare (bzc.238)",
+    "at": "2026-12-02T22:28:35.224Z"
+  },
+  "clock-b#0": {
+    "verdict": "REJECTED",
+    "notes": "treacle: thin drips, the jar empty-looking; spare (bzc.238)",
+    "at": "2026-12-02T22:31:43.504Z"
+  },
+  "clock-b#1": {
+    "verdict": "REJECTED",
+    "notes": "treacle: good, the blob smaller than #3; spare (bzc.238)",
+    "at": "2026-12-02T22:31:43.584Z"
+  },
+  "clock-b#2": {
+    "verdict": "REJECTED",
+    "notes": "treacle: jar on its side in a flat puddle, little height; spare (bzc.238)",
+    "at": "2026-12-02T22:31:43.655Z"
+  },
+  "clock-b#3": {
+    "verdict": "ACCEPTED",
+    "notes": "treacle: a tipped glass jar pouring a thick golden-brown blob of treacle, the slowing goo; apart from Stuck's pink taffy (bzc.238)",
+    "at": "2026-12-02T22:31:43.724Z"
+  },
+  "clock-b#4": {
+    "verdict": "REJECTED",
+    "notes": "quick-march: good, a plainer drum than #5; spare (bzc.238)",
+    "at": "2026-12-02T22:31:43.800Z"
+  },
+  "clock-b#5": {
+    "verdict": "ACCEPTED",
+    "notes": "quick-march: a red marching drum with gold rims and cords and two crossed drumsticks, +1 Speed (bzc.238)",
+    "at": "2026-12-02T22:31:43.965Z"
+  },
+  "clock-b#6": {
+    "verdict": "REJECTED",
+    "notes": "quick-march: tilted drum, one stick off the edge; spare (bzc.238)",
+    "at": "2026-12-02T22:31:44.041Z"
+  },
+  "clock-b#7": {
+    "verdict": "REJECTED",
+    "notes": "quick-march: squat round drum, reads as a pot; spare (bzc.238)",
+    "at": "2026-12-02T22:31:44.124Z"
+  },
+  "clock-b#8": {
+    "verdict": "REJECTED",
+    "notes": "encore: thin rail and narrow curtains, little mass at half size; spare (bzc.238)",
+    "at": "2026-12-02T22:31:44.198Z"
+  },
+  "clock-b#9": {
+    "verdict": "ACCEPTED",
+    "notes": "encore: red theatre curtains drawn open with gold tassels and a gold star between, the extra turn (bzc.238)",
+    "at": "2026-12-02T22:31:44.270Z"
+  },
+  "clock-b#10": {
+    "verdict": "REJECTED",
+    "notes": "encore: fills the square edge to edge like a backdrop; spare (bzc.238)",
+    "at": "2026-12-02T22:31:44.342Z"
+  },
+  "clock-b#11": {
+    "verdict": "REJECTED",
+    "notes": "encore: fills the square edge to edge like a backdrop; spare (bzc.238)",
+    "at": "2026-12-02T22:31:44.410Z"
+  },
+  "clock-b#12": {
+    "verdict": "REJECTED",
+    "notes": "forced-march: banner hangs like a pair of trousers; spare (bzc.238)",
+    "at": "2026-12-02T22:31:44.486Z"
+  },
+  "clock-b#13": {
+    "verdict": "ACCEPTED",
+    "notes": "forced-march: a brass bugle with a red banner blowing gold sound arcs, all your stacks first; apart from Quick March's drum (bzc.238)",
+    "at": "2026-12-02T22:31:44.557Z"
+  },
+  "clock-b#14": {
+    "verdict": "REJECTED",
+    "notes": "forced-march: thin bugle, the banner a small tuft; spare (bzc.238)",
+    "at": "2026-12-02T22:31:44.633Z"
+  },
+  "clock-b#15": {
+    "verdict": "REJECTED",
+    "notes": "forced-march: front-on bell and sound rings read as a target; spare (bzc.238)",
+    "at": "2026-12-02T22:31:44.711Z"
+  },
+  "clock-c#0": {
+    "verdict": "REJECTED",
+    "notes": "deadline: the top still half full, not nearly run out; spare (bzc.238)",
+    "at": "2026-12-02T22:31:44.847Z"
+  },
+  "clock-c#1": {
+    "verdict": "ACCEPTED",
+    "notes": "deadline: a brass hourglass with red sand almost all run out, the debt falling due (bzc.238)",
+    "at": "2026-12-02T22:31:44.928Z"
+  },
+  "clock-c#2": {
+    "verdict": "REJECTED",
+    "notes": "deadline: sand in both halves equally; spare (bzc.238)",
+    "at": "2026-12-02T22:31:45.002Z"
+  },
+  "clock-c#3": {
+    "verdict": "REJECTED",
+    "notes": "deadline: sand still falling from a full top; spare (bzc.238)",
+    "at": "2026-12-02T22:31:45.070Z"
+  },
+  "clock-c#4": {
+    "verdict": "ACCEPTED",
+    "notes": "double-time: a wooden metronome with its arm swinging fast in blurred trails, every stack's extra turn (bzc.238)",
+    "at": "2026-12-02T22:31:45.150Z"
+  },
+  "clock-c#5": {
+    "verdict": "REJECTED",
+    "notes": "double-time: thin pale arm trails, faint at half size; spare (bzc.238)",
+    "at": "2026-12-02T22:31:45.229Z"
+  },
+  "clock-c#6": {
+    "verdict": "REJECTED",
+    "notes": "double-time: pale wood, low contrast on light; spare (bzc.238)",
+    "at": "2026-12-02T22:31:45.302Z"
+  },
+  "clock-c#7": {
+    "verdict": "REJECTED",
+    "notes": "double-time: no motion, a still metronome; spare (bzc.238)",
+    "at": "2026-12-02T22:31:45.375Z"
+  },
+  "clock-c#8": {
+    "verdict": "REJECTED",
+    "notes": "borrowed-day: good, the tag smaller; spare (bzc.238)",
+    "at": "2026-12-02T22:31:45.452Z"
+  },
+  "clock-c#9": {
+    "verdict": "ACCEPTED",
+    "notes": "borrowed-day: a bright sun with a paper tag tied on, the day borrowed (bzc.238)",
+    "at": "2026-12-02T22:31:45.523Z"
+  },
+  "clock-c#10": {
+    "verdict": "REJECTED",
+    "notes": "borrowed-day: tag barely shows; spare (bzc.238)",
+    "at": "2026-12-02T22:31:45.589Z"
+  },
+  "clock-c#11": {
+    "verdict": "REJECTED",
+    "notes": "borrowed-day: no tag, a plain sun; spare (bzc.238)",
+    "at": "2026-12-02T22:31:45.667Z"
+  },
+  "clock-c#12": {
+    "verdict": "REJECTED",
+    "notes": "saved-hour: good, the hourglass small; spare (bzc.238)",
+    "at": "2026-12-02T22:31:45.737Z"
+  },
+  "clock-c#13": {
+    "verdict": "ACCEPTED",
+    "notes": "saved-hour: a pink piggy bank with a brass hourglass going into its slot, movement saved for tomorrow (bzc.238)",
+    "at": "2026-12-02T22:31:45.812Z"
+  },
+  "clock-c#14": {
+    "verdict": "REJECTED",
+    "notes": "saved-hour: hourglass tilted and small; spare (bzc.238)",
+    "at": "2026-12-02T22:31:45.890Z"
+  },
+  "clock-c#15": {
+    "verdict": "REJECTED",
+    "notes": "saved-hour: good, the pig smaller than #13; spare (bzc.238)",
+    "at": "2026-12-02T22:31:45.958Z"
+  },
+  "hush-b#0": {
+    "verdict": "REJECTED",
+    "notes": "lullaby: good, the moon thinner than #1; spare (bzc.238)",
+    "at": "2026-12-02T22:34:43.106Z"
+  },
+  "hush-b#1": {
+    "verdict": "ACCEPTED",
+    "notes": "lullaby: a pale yellow crescent moon in a plum nightcap with a white pompom and little stars, no Z letters (bzc.238)",
+    "at": "2026-12-02T22:34:43.155Z"
+  },
+  "hush-b#2": {
+    "verdict": "REJECTED",
+    "notes": "lullaby: good, the cap small on a big moon; spare (bzc.238)",
+    "at": "2026-12-02T22:34:43.203Z"
+  },
+  "hush-b#3": {
+    "verdict": "REJECTED",
+    "notes": "lullaby: a white blob in the crescent reads as a face mask; spare (bzc.238)",
+    "at": "2026-12-02T22:34:43.252Z"
+  },
+  "hush-b#4": {
+    "verdict": "ACCEPTED",
+    "notes": "second-shift: a pale ghost holding a glowing lantern, the risen Shades on their shift (bzc.238)",
+    "at": "2026-12-02T22:34:43.300Z"
+  },
+  "hush-b#5": {
+    "verdict": "REJECTED",
+    "notes": "second-shift: lantern hidden in the ghost's lap; spare (bzc.238)",
+    "at": "2026-12-02T22:34:43.348Z"
+  },
+  "hush-b#6": {
+    "verdict": "REJECTED",
+    "notes": "second-shift: good, the lantern thin; spare (bzc.238)",
+    "at": "2026-12-02T22:34:43.396Z"
+  },
+  "hush-b#7": {
+    "verdict": "REJECTED",
+    "notes": "second-shift: sad face and tiny lantern; spare (bzc.238)",
+    "at": "2026-12-02T22:34:43.443Z"
+  },
+  "hush-b#8": {
+    "verdict": "ACCEPTED",
+    "notes": "leech-line: a fat glossy plum leech curled with a pink belly and a red drop at its mouth; visible on the dark panel (bzc.238)",
+    "at": "2026-12-02T22:34:43.493Z"
+  },
+  "hush-b#9": {
+    "verdict": "REJECTED",
+    "notes": "leech-line: a crescent reads as a plum moon, close to Lullaby; spare (bzc.238)",
+    "at": "2026-12-02T22:34:43.540Z"
+  },
+  "hush-b#10": {
+    "verdict": "REJECTED",
+    "notes": "leech-line: a pink ball, the leech shape lost; spare (bzc.238)",
+    "at": "2026-12-02T22:34:43.589Z"
+  },
+  "hush-b#11": {
+    "verdict": "REJECTED",
+    "notes": "leech-line: open mouth reads as a snake; spare (bzc.238)",
+    "at": "2026-12-02T22:34:43.637Z"
+  },
+  "hush-b#12": {
+    "verdict": "REJECTED",
+    "notes": "curtain-call: thin hand, little mass at half size; spare (bzc.238)",
+    "at": "2026-12-02T22:34:43.685Z"
+  },
+  "hush-b#13": {
+    "verdict": "ACCEPTED",
+    "notes": "curtain-call: a white skeleton hand gripping a red rose, the fallen raised for a bow (bzc.238)",
+    "at": "2026-12-02T22:34:43.733Z"
+  },
+  "hush-b#14": {
+    "verdict": "REJECTED",
+    "notes": "curtain-call: rose and hand tangled, unclear at half size; spare (bzc.238)",
+    "at": "2026-12-02T22:34:43.780Z"
+  },
+  "hush-b#15": {
+    "verdict": "REJECTED",
+    "notes": "curtain-call: long thin fingers, spindly; spare (bzc.238)",
+    "at": "2026-12-02T22:34:43.827Z"
+  },
+  "hush-c#0": {
+    "verdict": "ACCEPTED",
+    "notes": "pea-soup: a bowl of green pea soup with a big pale grey-green fog cloud billowing up, the mist (bzc.238)",
+    "at": "2026-12-02T22:34:43.918Z"
+  },
+  "hush-c#1": {
+    "verdict": "REJECTED",
+    "notes": "pea-soup: thin steam, reads as hot soup, not fog; spare (bzc.238)",
+    "at": "2026-12-02T22:34:43.968Z"
+  },
+  "hush-c#2": {
+    "verdict": "REJECTED",
+    "notes": "pea-soup: a steam curl, not fog; spare (bzc.238)",
+    "at": "2026-12-02T22:34:44.014Z"
+  },
+  "hush-c#3": {
+    "verdict": "REJECTED",
+    "notes": "pea-soup: steam curl, not fog; spare (bzc.238)",
+    "at": "2026-12-02T22:34:44.061Z"
+  },
+  "hush-c#4": {
+    "verdict": "REJECTED",
+    "notes": "everybody-up: good, no plum glow; spare (bzc.238)",
+    "at": "2026-12-02T22:34:44.107Z"
+  },
+  "hush-c#5": {
+    "verdict": "ACCEPTED",
+    "notes": "everybody-up: an open coffin with three pale ghosts rising in a plum glow, all the fallen raised; apart from Second Shift's one ghost (bzc.238)",
+    "at": "2026-12-02T22:34:44.153Z"
+  },
+  "hush-c#6": {
+    "verdict": "REJECTED",
+    "notes": "everybody-up: ghosts faint inside the coffin; spare (bzc.238)",
+    "at": "2026-12-02T22:34:44.198Z"
+  },
+  "hush-c#7": {
+    "verdict": "REJECTED",
+    "notes": "everybody-up: two ghosts only; spare (bzc.238)",
+    "at": "2026-12-02T22:34:44.242Z"
+  },
+  "hush-c#8": {
+    "verdict": "ACCEPTED",
+    "notes": "ask-the-dead: a bone skull with glowing plum eyes and a brass ear trumpet (bzc.238)",
+    "at": "2026-12-02T22:34:44.287Z"
+  },
+  "hush-c#9": {
+    "verdict": "REJECTED",
+    "notes": "ask-the-dead: trumpet under the jaw reads as a pipe; spare (bzc.238)",
+    "at": "2026-12-02T22:34:44.330Z"
+  },
+  "hush-c#10": {
+    "verdict": "REJECTED",
+    "notes": "ask-the-dead: open jaw and trumpet in the mouth, a horn player; spare (bzc.238)",
+    "at": "2026-12-02T22:34:44.374Z"
+  },
+  "hush-c#11": {
+    "verdict": "REJECTED",
+    "notes": "ask-the-dead: trumpet in the mouth; spare (bzc.238)",
+    "at": "2026-12-02T22:34:44.416Z"
+  },
+  "hush-c#13": {
+    "verdict": "REJECTED",
+    "notes": "dowse: a bare brown twig, no magic, sinks on the dark panel; re-rolled (bzc.238)",
+    "at": "2026-12-02T22:34:44.458Z"
+  },
+  "hush-c#14": {
+    "verdict": "REJECTED",
+    "notes": "dowse: a bare branch, spindly at half size; re-rolled (bzc.238)",
+    "at": "2026-12-02T22:34:44.504Z"
+  },
+  "hush-c#15": {
+    "verdict": "REJECTED",
+    "notes": "dowse: a thin stick, unclear; re-rolled (bzc.238)",
+    "at": "2026-12-02T22:34:44.546Z"
+  },
+  "storm-b#0": {
+    "verdict": "ACCEPTED",
+    "notes": "broadside: an orange and red explosion burst with charcoal cannonballs flying out, damage on a hex and the 6 around it (bzc.238)",
+    "at": "2026-12-02T22:38:15.550Z"
+  },
+  "storm-b#1": {
+    "verdict": "REJECTED",
+    "notes": "broadside: a round orange puff ringed by balls, reads as a flower; spare (bzc.238)",
+    "at": "2026-12-02T22:38:15.600Z"
+  },
+  "storm-b#2": {
+    "verdict": "REJECTED",
+    "notes": "broadside: good, busier sparks than #0; spare (bzc.238)",
+    "at": "2026-12-02T22:38:15.649Z"
+  },
+  "storm-b#3": {
+    "verdict": "REJECTED",
+    "notes": "broadside: a fire with balls, close to Wildfire; spare (bzc.238)",
+    "at": "2026-12-02T22:38:15.698Z"
+  },
+  "storm-b#4": {
+    "verdict": "ACCEPTED",
+    "notes": "cold-snap: a cluster of pale icy blue crystals with icicles and frost sparkles, the freeze; clean at half size (bzc.238)",
+    "at": "2026-12-02T22:38:15.747Z"
+  },
+  "storm-b#5": {
+    "verdict": "REJECTED",
+    "notes": "cold-snap: good, busier than #4; spare (bzc.238)",
+    "at": "2026-12-02T22:38:15.794Z"
+  },
+  "storm-b#6": {
+    "verdict": "REJECTED",
+    "notes": "cold-snap: two thin clusters, spindly; spare (bzc.238)",
+    "at": "2026-12-02T22:38:15.841Z"
+  },
+  "storm-b#7": {
+    "verdict": "REJECTED",
+    "notes": "cold-snap: a wide ice slab, reads as a glacier; spare (bzc.238)",
+    "at": "2026-12-02T22:38:15.889Z"
+  },
+  "storm-b#8": {
+    "verdict": "ACCEPTED",
+    "notes": "downpour: a dark blue-grey cloud pouring bright blue rain, the drenching (bzc.238)",
+    "at": "2026-12-02T22:38:15.938Z"
+  },
+  "storm-b#9": {
+    "verdict": "REJECTED",
+    "notes": "downpour: good, the rain shorter; spare (bzc.238)",
+    "at": "2026-12-02T22:38:15.986Z"
+  },
+  "storm-b#10": {
+    "verdict": "REJECTED",
+    "notes": "downpour: swirled cloud dark on dark; spare (bzc.238)",
+    "at": "2026-12-02T22:38:16.036Z"
+  },
+  "storm-b#11": {
+    "verdict": "REJECTED",
+    "notes": "downpour: flat cloud, rain a solid block; spare (bzc.238)",
+    "at": "2026-12-02T22:38:16.084Z"
+  },
+  "storm-b#12": {
+    "verdict": "ACCEPTED",
+    "notes": "whiteout: a white snowstorm cloud with snowflakes and icy wind swirls; apart from Downpour's dark rain cloud and Gust's wind (bzc.238)",
+    "at": "2026-12-02T22:38:16.133Z"
+  },
+  "storm-b#13": {
+    "verdict": "REJECTED",
+    "notes": "whiteout: swirls crowd the cloud, busy at half size; spare (bzc.238)",
+    "at": "2026-12-02T22:38:16.182Z"
+  },
+  "storm-b#14": {
+    "verdict": "REJECTED",
+    "notes": "whiteout: a round swirl ball, reads as a snowball; spare (bzc.238)",
+    "at": "2026-12-02T22:38:16.231Z"
+  },
+  "storm-b#15": {
+    "verdict": "REJECTED",
+    "notes": "whiteout: a flat cloud bank, little mass; spare (bzc.238)",
+    "at": "2026-12-02T22:38:16.278Z"
+  },
+  "storm-c#0": {
+    "verdict": "ACCEPTED",
+    "notes": "the-sky-falls: a big brown meteor falling from the top right in a long orange and red flaming tail (bzc.238)",
+    "at": "2026-12-02T22:38:16.372Z"
+  },
+  "storm-c#1": {
+    "verdict": "REJECTED",
+    "notes": "the-sky-falls: good, the rock smaller; spare (bzc.238)",
+    "at": "2026-12-02T22:38:16.421Z"
+  },
+  "storm-c#2": {
+    "verdict": "REJECTED",
+    "notes": "the-sky-falls: a spiked ball in a curled tail, reads as a sea mine; spare (bzc.238)",
+    "at": "2026-12-02T22:38:16.469Z"
+  },
+  "storm-c#3": {
+    "verdict": "REJECTED",
+    "notes": "the-sky-falls: good, debris crowds the edges; spare (bzc.238)",
+    "at": "2026-12-02T22:38:16.517Z"
+  },
+  "storm-c#5": {
+    "verdict": "REJECTED",
+    "notes": "tow-line: the hook is an anchor, close to the Ship's Anchor artifact; re-rolled (bzc.238)",
+    "at": "2026-12-02T22:38:16.566Z"
+  },
+  "storm-c#6": {
+    "verdict": "REJECTED",
+    "notes": "tow-line: anchor in a rope coil, close to the Ship's Anchor artifact; re-rolled (bzc.238)",
+    "at": "2026-12-02T22:38:16.615Z"
+  },
+  "storm-c#7": {
+    "verdict": "REJECTED",
+    "notes": "tow-line: a rope bundle with an anchor and red sparks, busy; re-rolled (bzc.238)",
+    "at": "2026-12-02T22:38:16.664Z"
+  },
+  "storm-c#8": {
+    "verdict": "REJECTED",
+    "notes": "opening-salvo: a round orange ball at the muzzle, not a flash; spare (bzc.238)",
+    "at": "2026-12-02T22:38:16.714Z"
+  },
+  "storm-c#9": {
+    "verdict": "ACCEPTED",
+    "notes": "opening-salvo: a charcoal cannon on a wooden carriage firing with an orange flash and a white puff; apart from Broadside's burst (bzc.238)",
+    "at": "2026-12-02T22:38:16.762Z"
+  },
+  "storm-c#10": {
+    "verdict": "REJECTED",
+    "notes": "opening-salvo: the smoke cloud hides the cannon; spare (bzc.238)",
+    "at": "2026-12-02T22:38:16.809Z"
+  },
+  "storm-c#11": {
+    "verdict": "REJECTED",
+    "notes": "opening-salvo: smoke covers the muzzle; spare (bzc.238)",
+    "at": "2026-12-02T22:38:16.858Z"
+  },
+  "storm-c#12": {
+    "verdict": "ACCEPTED",
+    "notes": "fair-wind: a full cream sail bellied by a blue wind swirl with a red pennant (bzc.238)",
+    "at": "2026-12-02T22:38:16.909Z"
+  },
+  "storm-c#13": {
+    "verdict": "REJECTED",
+    "notes": "fair-wind: good, the swirl thinner; spare (bzc.238)",
+    "at": "2026-12-02T22:38:16.956Z"
+  },
+  "storm-c#14": {
+    "verdict": "REJECTED",
+    "notes": "fair-wind: the swirl crosses the sail, busy; spare (bzc.238)",
+    "at": "2026-12-02T22:38:17.004Z"
+  },
+  "storm-c#15": {
+    "verdict": "REJECTED",
+    "notes": "fair-wind: three stacked sails, a whole ship; spare (bzc.238)",
+    "at": "2026-12-02T22:38:17.052Z"
+  },
+  "pages-a#0": {
+    "verdict": "REJECTED",
+    "notes": "mend: good, the herbs flatter than #3; spare (bzc.238)",
+    "at": "2026-12-02T22:41:07.345Z"
+  },
+  "pages-a#1": {
+    "verdict": "REJECTED",
+    "notes": "mend: square mortar, reads as a sink; spare (bzc.238)",
+    "at": "2026-12-02T22:41:07.387Z"
+  },
+  "pages-a#2": {
+    "verdict": "REJECTED",
+    "notes": "mend: grey pestle merges with the grey bowl; spare (bzc.238)",
+    "at": "2026-12-02T22:41:07.429Z"
+  },
+  "pages-a#3": {
+    "verdict": "ACCEPTED",
+    "notes": "mend: a stone mortar of mashed green herbs with a wooden pestle and green healing sparkles, the Friars' reviving heal; apart from Poultice's bandage and Regrow's stump (bzc.238)",
+    "at": "2026-12-02T22:41:07.471Z"
+  },
+  "pages-a#4": {
+    "verdict": "ACCEPTED",
+    "notes": "war-paint: a cream bone bowl of orange paint, a drip down its side and three orange strokes rising, the bzc.213 look at 64 px (bzc.238)",
+    "at": "2026-12-02T22:41:07.513Z"
+  },
+  "pages-a#5": {
+    "verdict": "REJECTED",
+    "notes": "war-paint: patterned bowl, busier; spare (bzc.238)",
+    "at": "2026-12-02T22:41:07.555Z"
+  },
+  "pages-a#6": {
+    "verdict": "REJECTED",
+    "notes": "war-paint: a cracked shell bowl, reads as an egg; spare (bzc.238)",
+    "at": "2026-12-02T22:41:07.597Z"
+  },
+  "pages-a#7": {
+    "verdict": "REJECTED",
+    "notes": "war-paint: strokes crowd the top edge at half size; spare (bzc.238)",
+    "at": "2026-12-02T22:41:07.639Z"
+  },
+  "pages-a#8": {
+    "verdict": "ACCEPTED",
+    "notes": "last-breath: a white candle on a brass holder just blown out, a plum smoke curl rising (bzc.238)",
+    "at": "2026-12-02T22:41:07.681Z"
+  },
+  "pages-a#9": {
+    "verdict": "REJECTED",
+    "notes": "last-breath: a spiral smoke reads as a swirl symbol; spare (bzc.238)",
+    "at": "2026-12-02T22:41:07.724Z"
+  },
+  "pages-a#10": {
+    "verdict": "REJECTED",
+    "notes": "last-breath: melted stub, the holder big; spare (bzc.238)",
+    "at": "2026-12-02T22:41:07.765Z"
+  },
+  "pages-a#11": {
+    "verdict": "REJECTED",
+    "notes": "last-breath: tiny candle, the smoke is all; spare (bzc.238)",
+    "at": "2026-12-02T22:41:07.808Z"
+  },
+  "pages-a#12": {
+    "verdict": "ACCEPTED",
+    "notes": "thunderclap: two green goblin hands clapping with a yellow lightning burst between them, the Boomshamans' area blast; apart from Jolt's single bolt (bzc.238)",
+    "at": "2026-12-02T22:41:07.850Z"
+  },
+  "pages-a#13": {
+    "verdict": "REJECTED",
+    "notes": "thunderclap: hands apart, no clap; spare (bzc.238)",
+    "at": "2026-12-02T22:41:07.892Z"
+  },
+  "pages-a#14": {
+    "verdict": "REJECTED",
+    "notes": "thunderclap: bolts above the hands, reads as hands under a storm; spare (bzc.238)",
+    "at": "2026-12-02T22:41:07.935Z"
+  },
+  "pages-a#15": {
+    "verdict": "REJECTED",
+    "notes": "thunderclap: fists, not a clap; spare (bzc.238)",
+    "at": "2026-12-02T22:41:07.977Z"
+  },
+  "mixed-a#0": {
+    "verdict": "REJECTED",
+    "notes": "scuttle: no bubbles, the boat merely tilted; spare (bzc.238)",
+    "at": "2026-12-02T22:41:08.059Z"
+  },
+  "mixed-a#1": {
+    "verdict": "ACCEPTED",
+    "notes": "scuttle: a pale boat going down nose up in a blue splash with bubbles and plum sparkles (bzc.238)",
+    "at": "2026-12-02T22:41:08.104Z"
+  },
+  "mixed-a#2": {
+    "verdict": "REJECTED",
+    "notes": "scuttle: boat lying flat, not sinking; spare (bzc.238)",
+    "at": "2026-12-02T22:41:08.146Z"
+  },
+  "mixed-a#3": {
+    "verdict": "REJECTED",
+    "notes": "scuttle: foam ring like a bath; spare (bzc.238)",
+    "at": "2026-12-02T22:41:08.190Z"
+  },
+  "mixed-a#4": {
+    "verdict": "REJECTED",
+    "notes": "scuttle: broken planks, unclear at half size; spare (bzc.238)",
+    "at": "2026-12-02T22:41:08.235Z"
+  },
+  "mixed-a#5": {
+    "verdict": "REJECTED",
+    "notes": "tidal-wave: flat cut base fills the square bottom; spare (bzc.238)",
+    "at": "2026-12-02T22:41:08.277Z"
+  },
+  "mixed-a#6": {
+    "verdict": "ACCEPTED",
+    "notes": "tidal-wave: a tall curling deep blue wave with a white foam crest (bzc.238)",
+    "at": "2026-12-02T22:41:08.321Z"
+  },
+  "mixed-a#7": {
+    "verdict": "REJECTED",
+    "notes": "tidal-wave: lots of foam, busy at half size; spare (bzc.238)",
+    "at": "2026-12-02T22:41:08.364Z"
+  },
+  "mixed-a#8": {
+    "verdict": "REJECTED",
+    "notes": "tidal-wave: good, thinner than #6; spare (bzc.238)",
+    "at": "2026-12-02T22:41:08.408Z"
+  },
+  "mixed-a#9": {
+    "verdict": "REJECTED",
+    "notes": "tidal-wave: a round curl, reads as a symbol; spare (bzc.238)",
+    "at": "2026-12-02T22:41:08.450Z"
+  },
+  "mixed-a#10": {
+    "verdict": "REJECTED",
+    "notes": "hush-now: dark bow and arrows, low contrast on dark; spare (bzc.238)",
+    "at": "2026-12-02T22:41:08.493Z"
+  },
+  "mixed-a#11": {
+    "verdict": "REJECTED",
+    "notes": "hush-now: bow hidden behind the bundle; spare (bzc.238)",
+    "at": "2026-12-02T22:41:08.536Z"
+  },
+  "mixed-a#12": {
+    "verdict": "REJECTED",
+    "notes": "hush-now: busy at half size; spare (bzc.238)",
+    "at": "2026-12-02T22:41:08.578Z"
+  },
+  "mixed-a#13": {
+    "verdict": "REJECTED",
+    "notes": "hush-now: a log bundle, the bow lost; spare (bzc.238)",
+    "at": "2026-12-02T22:41:08.623Z"
+  },
+  "mixed-a#14": {
+    "verdict": "ACCEPTED",
+    "notes": "hush-now: a bow and arrows tied shut with a big plum ribbon bow, so they cannot shoot; the plum and the bow apart from Soft Words' blue-ribboned sword (bzc.238)",
+    "at": "2026-12-02T22:41:08.665Z"
+  },
+  "mixed-a#15": {
+    "verdict": "REJECTED",
+    "notes": "hush-now: ribbon trails crowd the bottom; spare (bzc.238)",
+    "at": "2026-12-02T22:41:08.708Z"
+  },
+  "reroll-a#0": {
+    "verdict": "REJECTED",
+    "notes": "bramble-row: a round berry bush, no thorns; spare (bzc.238)",
+    "at": "2026-12-02T22:43:17.628Z"
+  },
+  "reroll-a#1": {
+    "verdict": "REJECTED",
+    "notes": "bramble-row: spiky green balls, read as cacti or chestnuts; spare (bzc.238)",
+    "at": "2026-12-02T22:43:17.669Z"
+  },
+  "reroll-a#2": {
+    "verdict": "ACCEPTED",
+    "notes": "bramble-row: a hedge of round bramble bushes with dark red thorny stems and blackberries, the brambles grown in a row; apart from Thornskin's shield (bzc.238)",
+    "at": "2026-12-02T22:43:17.711Z"
+  },
+  "reroll-a#3": {
+    "verdict": "REJECTED",
+    "notes": "bramble-row: plain green bushes, no brambles; spare (bzc.238)",
+    "at": "2026-12-02T22:43:17.753Z"
+  },
+  "reroll-a#4": {
+    "verdict": "REJECTED",
+    "notes": "bramble-row: a dense dark bush, busy at half size; spare (bzc.238)",
+    "at": "2026-12-02T22:43:17.794Z"
+  },
+  "reroll-a#5": {
+    "verdict": "REJECTED",
+    "notes": "dowse: no plum glow, the magic missing; spare (bzc.238)",
+    "at": "2026-12-02T22:43:17.836Z"
+  },
+  "reroll-a#6": {
+    "verdict": "ACCEPTED",
+    "notes": "dowse: a hand holding a forked hazel rod bending down, its tip glowing plum over buried gold coins (bzc.238)",
+    "at": "2026-12-02T22:43:17.876Z"
+  },
+  "reroll-a#7": {
+    "verdict": "REJECTED",
+    "notes": "dowse: faint plum sparkles; spare (bzc.238)",
+    "at": "2026-12-02T22:43:17.918Z"
+  },
+  "reroll-a#8": {
+    "verdict": "REJECTED",
+    "notes": "dowse: no glow; spare (bzc.238)",
+    "at": "2026-12-02T22:43:17.961Z"
+  },
+  "reroll-a#9": {
+    "verdict": "REJECTED",
+    "notes": "dowse: no glow; spare (bzc.238)",
+    "at": "2026-12-02T22:43:18.001Z"
+  },
+  "reroll-a#10": {
+    "verdict": "ACCEPTED",
+    "notes": "tow-line: a taut tow rope with a brass ring crackling with red and yellow lightning, the pylon tow; no anchor (bzc.238)",
+    "at": "2026-12-02T22:43:18.042Z"
+  },
+  "reroll-a#11": {
+    "verdict": "REJECTED",
+    "notes": "tow-line: twisted rope with sparks only at the top, reads as a torch; spare (bzc.238)",
+    "at": "2026-12-02T22:43:18.085Z"
+  },
+  "reroll-a#12": {
+    "verdict": "REJECTED",
+    "notes": "tow-line: good, the lightning thinner than #10; spare (bzc.238)",
+    "at": "2026-12-02T22:43:18.126Z"
+  },
+  "reroll-a#13": {
+    "verdict": "REJECTED",
+    "notes": "tow-line: lightning everywhere, busy at half size; spare (bzc.238)",
+    "at": "2026-12-02T22:43:18.167Z"
+  },
+  "reroll-a#14": {
+    "verdict": "REJECTED",
+    "notes": "tow-line: frayed rope end reads as a broom; spare (bzc.238)",
+    "at": "2026-12-02T22:43:18.208Z"
+  },
+  "reroll-a#15": {
+    "verdict": "REJECTED",
+    "notes": "tow-line: thin rope, the lightning dominates; spare (bzc.238)",
+    "at": "2026-12-02T22:43:18.250Z"
+  },
+  "bloom-b#10": {
+    "verdict": "REJECTED",
+    "notes": "bramble-row: thorny stalks in a line read as barbed wire; reroll-a#2 picked (bzc.238)",
+    "at": "2026-12-02T22:43:18.327Z"
+  },
+  "hush-c#12": {
+    "verdict": "REJECTED",
+    "notes": "dowse: a bare twig with faint plum sparkles, spindly at half size; reroll-a#6 picked (bzc.238)",
+    "at": "2026-12-02T22:43:18.404Z"
+  },
+  "storm-c#4": {
+    "verdict": "REJECTED",
+    "notes": "tow-line: an anchor in a rope coil, too close to the Ship's Anchor artifact; reroll-a#10 picked (bzc.238)",
+    "at": "2026-12-02T22:43:18.482Z"
+  },
+  "reroll-b#0": {
+    "verdict": "REJECTED",
+    "notes": "bramble-row: arched canes read as a letter m; text-like, reroll-a#2 kept (its bush is in the Bloom frame, the Briar Patch feat in the teal one, and they never share a list) (bzc.238)",
+    "at": "2026-12-02T22:50:19.101Z"
+  },
+  "reroll-b#1": {
+    "verdict": "REJECTED",
+    "notes": "bramble-row: arched canes read as a letter m; text-like, reroll-a#2 kept (its bush is in the Bloom frame, the Briar Patch feat in the teal one, and they never share a list) (bzc.238)",
+    "at": "2026-12-02T22:50:19.142Z"
+  },
+  "reroll-b#2": {
+    "verdict": "REJECTED",
+    "notes": "bramble-row: three uneven canes, reads as letters at half size; text-like, reroll-a#2 kept (its bush is in the Bloom frame, the Briar Patch feat in the teal one, and they never share a list) (bzc.238)",
+    "at": "2026-12-02T22:50:19.181Z"
+  },
+  "reroll-b#3": {
+    "verdict": "REJECTED",
+    "notes": "bramble-row: arched canes read as a letter m; text-like, reroll-a#2 kept (its bush is in the Bloom frame, the Briar Patch feat in the teal one, and they never share a list) (bzc.238)",
+    "at": "2026-12-02T22:50:19.222Z"
+  },
+  "reroll-b#4": {
+    "verdict": "REJECTED",
+    "notes": "bramble-row: hooked shoots read as three question marks; text-like, reroll-a#2 kept (its bush is in the Bloom frame, the Briar Patch feat in the teal one, and they never share a list) (bzc.238)",
+    "at": "2026-12-02T22:50:19.263Z"
+  },
+  "reroll-b#5": {
+    "verdict": "REJECTED",
+    "notes": "bramble-row: hooked shoots read as question marks; text-like, reroll-a#2 kept (its bush is in the Bloom frame, the Briar Patch feat in the teal one, and they never share a list) (bzc.238)",
+    "at": "2026-12-02T22:50:19.305Z"
+  },
+  "reroll-b#6": {
+    "verdict": "REJECTED",
+    "notes": "bramble-row: hooked shoots read as question marks; text-like, reroll-a#2 kept (its bush is in the Bloom frame, the Briar Patch feat in the teal one, and they never share a list) (bzc.238)",
+    "at": "2026-12-02T22:50:19.347Z"
+  },
+  "reroll-b#7": {
+    "verdict": "REJECTED",
+    "notes": "bramble-row: hooked shoots read as question marks; text-like, reroll-a#2 kept (its bush is in the Bloom frame, the Briar Patch feat in the teal one, and they never share a list) (bzc.238)",
+    "at": "2026-12-02T22:50:19.387Z"
+  },
+  "reroll-b#8": {
+    "verdict": "REJECTED",
+    "notes": "bramble-row: looped vine reads as cursive writing; text-like, reroll-a#2 kept (its bush is in the Bloom frame, the Briar Patch feat in the teal one, and they never share a list) (bzc.238)",
+    "at": "2026-12-02T22:50:19.427Z"
+  },
+  "reroll-b#9": {
+    "verdict": "REJECTED",
+    "notes": "bramble-row: looped vine reads as cursive writing; text-like, reroll-a#2 kept (its bush is in the Bloom frame, the Briar Patch feat in the teal one, and they never share a list) (bzc.238)",
+    "at": "2026-12-02T22:50:19.467Z"
+  },
+  "reroll-b#10": {
+    "verdict": "REJECTED",
+    "notes": "bramble-row: looped vine reads as cursive writing; text-like, reroll-a#2 kept (its bush is in the Bloom frame, the Briar Patch feat in the teal one, and they never share a list) (bzc.238)",
+    "at": "2026-12-02T22:50:19.507Z"
+  },
+  "reroll-b#11": {
+    "verdict": "REJECTED",
+    "notes": "bramble-row: looped vine reads as cursive writing; text-like, reroll-a#2 kept (its bush is in the Bloom frame, the Briar Patch feat in the teal one, and they never share a list) (bzc.238)",
+    "at": "2026-12-02T22:50:19.550Z"
+  },
+  "reroll-b#12": {
+    "verdict": "REJECTED",
+    "notes": "bramble-row: arched canes read as a letter m; text-like, reroll-a#2 kept (its bush is in the Bloom frame, the Briar Patch feat in the teal one, and they never share a list) (bzc.238)",
+    "at": "2026-12-02T22:50:19.591Z"
+  },
+  "reroll-b#13": {
+    "verdict": "REJECTED",
+    "notes": "bramble-row: curled shoots read as question marks; text-like, reroll-a#2 kept (its bush is in the Bloom frame, the Briar Patch feat in the teal one, and they never share a list) (bzc.238)",
+    "at": "2026-12-02T22:50:19.631Z"
+  },
+  "reroll-b#14": {
+    "verdict": "REJECTED",
+    "notes": "bramble-row: a lone wavy vine reads as a letter S, a worm at half size; text-like, reroll-a#2 kept (its bush is in the Bloom frame, the Briar Patch feat in the teal one, and they never share a list) (bzc.238)",
+    "at": "2026-12-02T22:50:19.673Z"
+  },
+  "reroll-b#15": {
+    "verdict": "REJECTED",
+    "notes": "bramble-row: dense arches read as letters m; text-like, reroll-a#2 kept (its bush is in the Bloom frame, the Briar Patch feat in the teal one, and they never share a list) (bzc.238)",
+    "at": "2026-12-02T22:50:19.713Z"
+  }
+}

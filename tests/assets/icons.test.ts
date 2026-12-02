@@ -16,6 +16,7 @@ import {
   LARGE_ICON_ASSETS,
   MARKER_ICONS,
   SMALL_ICON_ASSETS,
+  SPELL_ICON_ALIASES,
 } from "../../src/assets/icons";
 import { ALL_ASSETS } from "../../src/assets/manifest";
 import {
@@ -138,18 +139,31 @@ describe("content icons", () => {
     expect(ref.frame).toBeNull();
   });
 
-  it("gives creature pages a borrowed icon in their school's frame", () => {
-    const clap = iconFor("spell", "Thunderclap");
-    expect(clap.fallback).toBe(false);
-    expect(clap.name).toBe("Thunderclap");
-    expect(clap.asset).toBe(iconFor("spell", "broadside").asset);
-    expect(clap.frame).toBe(ICON_FRAMES.storm);
-    expect(iconFor("spell", "mend").asset).toBe(
+  it("gives every creature page its own 64 px icon in its school's frame (bead bzc.238)", () => {
+    expect(SPELL_ICON_ALIASES).toEqual({});
+    for (const [name, id, school] of [
+      ["Mend", "mend", "bloom"],
+      ["Thunderclap", "thunderclap", "storm"],
+      ["War Paint", "war-paint", "bloom"],
+      ["Last Breath", "last-breath", "hush"],
+    ] as const) {
+      const ref = iconFor("spell", name);
+      expect([ref.id, ref.name, ref.fallback, ref.frame]).toEqual([
+        id,
+        name,
+        false,
+        ICON_FRAMES[school],
+      ]);
+      expect([ref.asset.path, ref.asset.w]).toEqual([
+        `assets/icons/pages-64/${id}.png`,
+        64,
+      ]);
+      expect(ALL_ICON_ASSETS).toContain(ref.asset);
+    }
+    // No page borrows a catalogue page's icon any more.
+    expect(iconFor("spell", "mend").asset).not.toBe(
       iconFor("spell", "regrow").asset,
     );
-    const breath = iconFor("spell", "last-breath");
-    expect(breath.asset).toBe(iconFor("school", "hush").asset);
-    expect([breath.fallback, breath.frame]).toEqual([false, ICON_FRAMES.hush]);
   });
 
   it("draws the Realm's conditions, Sweets and the Keystone with their own icons", () => {
@@ -216,7 +230,8 @@ describe("content icons", () => {
 
   it("draws the Lost World's War Paint page with its own icon", () => {
     // bead border_marches-bzc.213 (FACTION_LOST_WORLD 5 and 10.4)
-    const paint = iconFor("spell", "War Paint");
+    // Its 32 px take stays, asked for by size (bead bzc.238 added 64 px).
+    const paint = iconFor("spell", "War Paint", 32);
     expect([paint.id, paint.name, paint.fallback, paint.frame]).toEqual([
       "war-paint",
       "War Paint",
@@ -227,7 +242,7 @@ describe("content icons", () => {
       "assets/icons/pages/war-paint.png",
       32,
     ]);
-    expect(paint.asset).toBe(CREATURE_PAGE_ICONS["war-paint"]!.asset);
+    expect(paint.asset).toBe(CREATURE_PAGE_ICONS["war-paint"]!.small);
     expect(ALL_ICON_ASSETS).toContain(paint.asset);
   });
 

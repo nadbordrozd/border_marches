@@ -194,8 +194,10 @@ and boilers without steam (a barrel).
 | --- | --- | --- | --- |
 | `war-paint` | creature page (the Shamans' War Paint, FACTION_LOST_WORLD 5; not catalogue content: `CREATURE_PAGE_ICONS` in `src/assets/icons.ts`, found by `iconFor("spell", "war-paint")`, file under `pages/`, picked in `art/review/icon-picks.mjs` as kind `page`) | Bloom | a cream bone bowl brimming with crest-orange paint, one drip down its side and three orange strokes rising, the page's effect look (`war-paint-a#0`) |
 
-Unlike Mend, Thunderclap and Last Breath (`SPELL_ICON_ALIASES`, borrowed
-icons), War Paint has its own take. The three strokes have no black outline
+Unlike Mend, Thunderclap and Last Breath (then `SPELL_ICON_ALIASES`,
+borrowed icons), War Paint has its own take. Since bead `bzc.238` all four
+pages have 64 px icons ([below](#spells-and-creature-pages-bead-border_marches-bzc238));
+this take stays as War Paint's 32 px icon. The three strokes have no black outline
 in every candidate of the recipe; they read at 1x on light and dark and are
 accepted as paint, not an object. Rejected: horned handles (a helmet-like
 pot) and long drips (a leak or a tail at 1x); the other candidates are spares.
@@ -596,6 +598,138 @@ read as the Marksmanship target), 288 takes, all on the subscription
 `node art/review/icon-sheet.mjs <out.png> skills-64 feats-64 vows-64`) and
 `half-size.png` (every icon at half size on the dark, wood and light
 panels); screenshots `.orchestration/icons-skills/dpr1/` and `dpr2/`.
+
+### Spells and creature pages (bead `border_marches-bzc.238`)
+
+Every spell has a 64 px icon now: the 62 battle and adventure spells not
+yet redrawn, beside the three samples (Wildfire, Second Spring, Sanctuary
+Oath stay in `icons-64`), plus the four creature pages, in their own set
+`art/sets/icons-64-spells`; files under `public/assets/icons/spells-64/`
+and `pages-64/`, listed in `ICONS_64` (spells) and `CREATURE_PAGE_ICONS`
+(pages).
+
+- Pictures follow the plain spell texts of bead `bzc.235`
+  ([CONTENT_SPELLS.md](../../design/CONTENT_SPELLS.md) 8.2): each is what
+  the spell now does, with a hint of the school colour (Bloom green and gold
+  sparkles, Accord blue, Clock brass, Hush plum, Storm red). Hothead is a
+  red-gloved fist in a burst of fury (+3 Attack), no longer a burning helmet;
+  Close Ranks is three shields in a wall (your stacks, +2 Defense); Soft
+  Words a sword tied up in a soft blue ribbon (less damage).
+- Ids that share an idea use different things: Poultice a bandage roll,
+  Regrow a stump growing back, Mend a mortar of herbs, Second Spring a
+  flower in earth, Sprout a cracked seed; Jolt one bolt, Thunderclap two
+  goblin hands clapping lightning; Gust wind with leaves, Whiteout a snow
+  cloud, Downpour a dark rain cloud, Fair Wind a sail; Broadside an
+  explosion with cannonballs, Opening Salvo a cannon firing; First Bell a
+  ringing gold bell, Late Bell a grey bell in cobwebs; Second Shift one
+  ghost with a lantern, Everybody Up a coffin of ghosts; Tow Line a rope
+  crackling with lightning, not an anchor (the Ship's Anchor artifact).
+- Creature pages: Mend, Thunderclap and Last Breath borrowed Regrow's icon,
+  Broadside's and the Hush emblem (`SPELL_ICON_ALIASES`, now empty); they
+  and War Paint have their own 64 px icons in `CREATURE_PAGE_ICONS`. War
+  Paint's 32 px take (bead `bzc.213`) stays as the page's `small` icon, for
+  `iconFor("spell", "war-paint", 32)`.
+- Recipe: the stable recipe above, unchanged; the subject opens "the
+  visible effect of one magic spell, drawn as one chunky thing". Re-rolled:
+  Hush Now (thin bows with a cut string, faint at half size: now a bow and
+  arrows tied shut with a plum ribbon, in `mixed-a`), Bramble Row (thorny
+  stalks that read as barbed wire), Dowse (bare spindly twigs) and Tow Line
+  (anchors) in `reroll-a`. A second Bramble Row re-roll (`reroll-b`, rows
+  of canes) came back as letter shapes (m, ?, cursive) and was rejected;
+  the kept bramble bush (`reroll-a#2`) is close to the Briar Patch feat's
+  bush (bead `bzc.237`) but sits in the green Bloom frame, the feat in the
+  teal one, and the two never share a list. Rejected too: a contract with
+  a word on it, stage curtains filling the square like a backdrop, a
+  crescent leech that read as Lullaby's moon.
+- Display: no layout change. The spellbook medallions (adventure, battle,
+  hero sheet, magic wheel) and the learned-spell and inspect cards draw
+  them 1:1; the guild rows, tooltip heads, the hero sheet's scrolls and
+  specialty, the battle book's detail head and the cast strip (bead
+  `bzc.234`) at exact half; the gallery at 64 and 128. Measured by the
+  tour's `--icons` audit: every spell icon is drawn at 32, 64 or 128 CSS px.
+  In the book the icon sits over its school frame (frame, then icon); the
+  icons' outer pixels overlap the frame bars, as with the 32 px symbols at
+  x2.
+
+| Id | School, tier | Take | Icon |
+| --- | --- | --- | --- |
+| `poultice` | Bloom 1 | `bloom-a#0` | a half-unrolled linen bandage tied with a big green leaf, green sparkles rising; reads at half size on light and dark |
+| `thornskin` | Bloom 1 | `bloom-a#5` | a wooden shield with a green bark rim and big cream thorns all over, clearly a shield, not a ball; reads at half size |
+| `nettle` | Bloom 1 | `bloom-a#8` | three jagged dark green nettle leaves with white stinging hairs and a purple sting spark; fills the square |
+| `feed` | Bloom 2 | `bloom-b#1` | a tipped burlap sack with a green leaf patch spilling golden plant food, the condition fed |
+| `regrow` | Bloom 2 | `bloom-a#12` | a cut tree stump with a fresh green shoot and green healing sparkles; distinct from Second Spring's sprout in earth |
+| `sprout` | Bloom 2 | `bloom-b#6` | a big cracked seed with a fat green sprout bursting out and green sparkles, the summoned Seedlings; apart from Second Spring's flower in earth |
+| `bramble-row` | Bloom 3 | `reroll-a#2` | a hedge of round bramble bushes with dark red thorny stems and blackberries, the brambles grown in a row; apart from Thornskin's shield |
+| `ripen` | Bloom 3 | `bloom-b#12` | a glossy red apple with a leaf glowing in gold sparkles, ripening; apart from Orchard Day's tree |
+| `orchard-day` | Bloom 4 | `bloom-c#0` | a round apple tree heavy with red apples in green healing sparkles, the heal every turn |
+| `scapegoat` | Accord 1 | `accord-a#0` | a little white goat with a blue collar and a gold bell, standing; outline holds it on the light panel |
+| `close-ranks` | Accord 1 | `accord-a#5` | three blue gold-rimmed heater shields overlapping in a tight wall, the +2 Defense page; apart from Sanctuary Oath's one shield and hand |
+| `change-places` | Accord 1 | `accord-a#8` | a blue and a red board-game pawn with a white swap arrow arcing between them |
+| `share` | Accord 2 | `accord-a#14` | a loaf broken into two halves with blue sparkles between them |
+| `sign-here` | Accord 2 | `accord-b#3` | an unrolled contract with grey lines, a signature squiggle, a blue wax seal and a quill; no letters |
+| `soft-words` | Accord 2 | `accord-b#6` | a steel sword with a big soft blue ribbon bow round its blade and a pink heart, the blunted attack |
+| `take-heart` | Accord 3 | `accord-b#8` | a big red heart with white wings and blue and gold sparkles, the extra turn |
+| `change-of-heart` | Accord 4 | `accord-b#12` | a heart cracked down the middle, red half and blue half, the enemy turned to your side |
+| `the-long-table` | Accord 5 | `accord-c#2` | a long banquet table with a blue cloth, plates, goblets and bread, the long table of the name |
+| `first-bell` | Clock 1 | `clock-a#1` | a gold hand bell ringing with sound arcs and yellow sparkles, acting first |
+| `late-bell` | Clock 1 | `clock-a#7` | a dull grey bell on a wooden beam draped in white cobwebs, acting last; apart from First Bell by colour and cobwebs |
+| `appointment` | Clock 1 | `clock-a#9` | a brass alarm clock ringing and shaking with red sparks, damage when the round starts |
+| `wind` | Clock 2 | `clock-a#13` | a big brass clockwork key with turning motion lines, winding a condition |
+| `treacle` | Clock 2 | `clock-b#3` | a tipped glass jar pouring a thick golden-brown blob of treacle, the slowing goo; apart from Stuck's pink taffy |
+| `quick-march` | Clock 2 | `clock-b#5` | a red marching drum with gold rims and cords and two crossed drumsticks, +1 Speed |
+| `encore` | Clock 3 | `clock-b#9` | red theatre curtains drawn open with gold tassels and a gold star between, the extra turn |
+| `forced-march` | Clock 3 | `clock-b#13` | a brass bugle with a red banner blowing gold sound arcs, all your stacks first; apart from Quick March's drum |
+| `deadline` | Clock 4 | `clock-c#1` | a brass hourglass with red sand almost all run out, the debt falling due |
+| `double-time` | Clock 5 | `clock-c#4` | a wooden metronome with its arm swinging fast in blurred trails, every stack's extra turn |
+| `hush-now` | Hush 1 | `mixed-a#14` | a bow and arrows tied shut with a big plum ribbon bow, so they cannot shoot; the plum and the bow apart from Soft Words' blue-ribboned sword |
+| `on-credit` | Hush 1 | `hush-a#5` | a stack of gold coins with a plum tag tied on and a red heart (heal now, pay later); reads at half size |
+| `bad-omen` | Hush 1 | `hush-a#9` | a charcoal crow with a pale chest, yellow eye and plum sparkles; visible on the dark panel |
+| `pass-on` | Hush 2 | `hush-a#13` | a hot potato with plum steam curls, the hot potato passed on |
+| `lullaby` | Hush 2 | `hush-b#1` | a pale yellow crescent moon in a plum nightcap with a white pompom and little stars, no Z letters |
+| `second-shift` | Hush 2 | `hush-b#4` | a pale ghost holding a glowing lantern, the risen Shades on their shift |
+| `leech-line` | Hush 3 | `hush-b#8` | a fat glossy plum leech curled with a pink belly and a red drop at its mouth; visible on the dark panel |
+| `curtain-call` | Hush 3 | `hush-b#13` | a white skeleton hand gripping a red rose, the fallen raised for a bow |
+| `pea-soup` | Hush 4 | `hush-c#0` | a bowl of green pea soup with a big pale grey-green fog cloud billowing up, the mist |
+| `everybody-up` | Hush 5 | `hush-c#5` | an open coffin with three pale ghosts rising in a plum glow, all the fallen raised; apart from Second Shift's one ghost |
+| `jolt` | Storm 1 | `storm-a#0` | one big yellow lightning bolt striking with red-tipped sparks bursting at its point; clear at half size |
+| `gust` | Storm 1 | `storm-a#6` | grey-blue wind swirls blowing right carrying red autumn leaves; not a cloud, apart from Whiteout and Fair Wind |
+| `hothead` | Storm 1 | `storm-a#9` | a red-gloved clenched fist in an orange burst of fury, the +3 Attack page, no burning |
+| `set-off` | Storm 2 | `storm-a#13` | a charcoal iron bomb with a white shine and a burning fuse throwing sparks; visible on the dark panel |
+| `broadside` | Storm 2 | `storm-b#0` | an orange and red explosion burst with charcoal cannonballs flying out, damage on a hex and the 6 around it |
+| `cold-snap` | Storm 2 | `storm-b#4` | a cluster of pale icy blue crystals with icicles and frost sparkles, the freeze; clean at half size |
+| `downpour` | Storm 3 | `storm-b#8` | a dark blue-grey cloud pouring bright blue rain, the drenching |
+| `whiteout` | Storm 4 | `storm-b#12` | a white snowstorm cloud with snowflakes and icy wind swirls; apart from Downpour's dark rain cloud and Gust's wind |
+| `the-sky-falls` | Storm 5 | `storm-c#0` | a big brown meteor falling from the top right in a long orange and red flaming tail |
+| `green-road` | Bloom 2 (adventure) | `bloom-c#7` | two leafy trees arching over a dirt path, walking through the forest |
+| `second-helping` | Bloom 3 (adventure) | `bloom-c#9` | a wooden bowl of steaming stew with a ladle pouring a second helping, green sparkles |
+| `parley` | Accord 3 (adventure) | `accord-c#5` | a firm handshake, blue sleeve and brown sleeve, a small white flag above |
+| `read-the-seal` | Accord 1 (adventure) | `accord-c#11` | a brass magnifying glass over a red wax seal on a blue letter |
+| `borrowed-day` | Clock 3 (adventure) | `clock-c#9` | a bright sun with a paper tag tied on, the day borrowed |
+| `saved-hour` | Clock 1 (adventure) | `clock-c#13` | a pink piggy bank with a brass hourglass going into its slot, movement saved for tomorrow |
+| `ask-the-dead` | Hush 1 (adventure) | `hush-c#8` | a bone skull with glowing plum eyes and a brass ear trumpet |
+| `dowse` | Hush 2 (adventure) | `reroll-a#6` | a hand holding a forked hazel rod bending down, its tip glowing plum over buried gold coins |
+| `tow-line` | Storm 4 (adventure) | `reroll-a#10` | a taut tow rope with a brass ring crackling with red and yellow lightning, the pylon tow; no anchor |
+| `opening-salvo` | Storm 2 (adventure) | `storm-c#9` | a charcoal cannon on a wooden carriage firing with an orange flash and a white puff; apart from Broadside's burst |
+| `call-the-boat` | Accord 2 (adventure) | `accord-c#13` | a wooden rowing boat with a blue sail and a ringing brass bell |
+| `scuttle` | Hush 2 (adventure) | `mixed-a#1` | a pale boat going down nose up in a blue splash with bubbles and plum sparkles |
+| `lily-road` | Bloom 3 (adventure) | `bloom-c#14` | green lily pads in a stepping line on blue water with a pink lily, the road over shallow water |
+| `fair-wind` | Storm 1 (adventure) | `storm-c#12` | a full cream sail bellied by a blue wind swirl with a red pennant |
+| `tidal-wave` | Storm 4 | `mixed-a#6` | a tall curling deep blue wave with a white foam crest |
+| `mend` | Bloom creature page | `pages-a#3` | a stone mortar of mashed green herbs with a wooden pestle and green healing sparkles, the Friars' reviving heal; apart from Poultice's bandage and Regrow's stump |
+| `thunderclap` | Storm creature page | `pages-a#12` | two green goblin hands clapping with a yellow lightning burst between them, the Boomshamans' area blast; apart from Jolt's single bolt |
+| `war-paint` | Bloom creature page | `pages-a#4` | a cream bone bowl of orange paint, a drip down its side and three orange strokes rising, the bzc.213 look at 64 px |
+| `last-breath` | Hush creature page | `pages-a#8` | a white candle on a brass holder just blown out, a plum smoke curl rising |
+
+19 calls (17 batch recipes and 2 re-rolls), 304 takes; 13 calls on the
+subscription and 6 billed, US$0.497 recorded in `art/costs.jsonl`. 66
+accepted, every other take rejected with its reason in `verdicts.json`.
+Review sheets (not in git): `.orchestration/icons-spells/grids/` (every
+recipe: 64 px, box-filtered half and x2 on light and dark),
+`accepted-spells-64.png` (rebuilt with
+`node art/review/icon-sheet.mjs <out.png> spells-64 pages-64`) and
+`family-32-64.png` (the whole family by school at half size and 1:1 on dark
+and light); screenshots `.orchestration/icons-spells/shots-dpr1/` and
+`shots-dpr2/` (with `icons-1280x800.json`).
 
 ## Acceptance
 
