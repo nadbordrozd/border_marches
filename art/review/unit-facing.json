@@ -1,0 +1,334 @@
+{
+  "_doc": "Battle facing review (bead border_marches-bzc.232, ART_DIRECTION.md section 8): per sprite of public/assets/units used by a creature or a hero class, the facing seen on the review sheet (node art/review/unit-facing.mjs sheet <out.png>) and the pixel hash (pixelSha256) of the file that was seen. Every entry must face right; tests/assets/unit-facing.test.ts fails when a sprite changes or a creature has no entry. Re-record (node art/review/unit-facing.mjs record <key>) only after looking at the new pixels.",
+  "reviewed": "2026-12-02, bead border_marches-bzc.232: all 70 creature sprites and 12 hero class sprites on contact sheets at x2 and x4; the Caveman, Orc Brute and Seedling faced left and were flipped at their source (battle-facing outputs); the rest face right (a hero by its mount).",
+  "sprites": {
+    "candy-gingerbread-man": {
+      "facing": "right",
+      "pixels": "e2b5dd7c383670a14668d4ede2b4732727d246ec7b5885ea3866729569381abf"
+    },
+    "candy-gummy-bear": {
+      "facing": "right",
+      "pixels": "34397ce4ad2cf3327d2d839e5487dc47793dd7eedca48664999d9cd61c0c26ba"
+    },
+    "candy-peppermint-archer": {
+      "facing": "right",
+      "pixels": "9eb0729112278414848f3b083943b11ce5f09736a8c9405920f764c72949a959"
+    },
+    "candy-rock-candy-dragon": {
+      "facing": "right",
+      "pixels": "994b0a0d11aa32da0a4c2b12e25dae19b0bba3a9b202b28a45f0962ba41e9daa"
+    },
+    "candy-sugarplum": {
+      "facing": "right",
+      "pixels": "04a2e314109c0843ef9200435e2c3aadfdf87719c88649a2837ea33d587bda52"
+    },
+    "candy-taffy-wrangler": {
+      "facing": "right",
+      "pixels": "b9355eac320e7dbdebcaa7887a3b7552991c11c2f06e29b163eedd7f2d853067"
+    },
+    "cult-frog-unit": {
+      "facing": "right",
+      "pixels": "cb77cb5116cb384663b996030897ef5a7ae0802059bafd91361239209bb80128"
+    },
+    "cult-imp": {
+      "facing": "right",
+      "pixels": "1773922de2fe4d2e1db59f4c9577f842bd4e25a45be175d08674dc1230af4f28"
+    },
+    "cult-tentacle": {
+      "facing": "right",
+      "pixels": "cbc5d64e0184a58e05bd3d2df16960494a30d44728c71b1904dc29c3b13d3b1e"
+    },
+    "dinosaur-caveman": {
+      "facing": "right",
+      "pixels": "c14baf40a50b86dcbe7b9c575e12fb94ad19d12f2c176c4f80d22bb401a17b06"
+    },
+    "dinosaur-chieftain": {
+      "facing": "right",
+      "pixels": "36c40d284a09601120eae3873cc3e604d576cd9fcfe740e8ca1fdbbbdfa5a8c5"
+    },
+    "dinosaur-raptor": {
+      "facing": "right",
+      "pixels": "087e2770c8c2d3df9f9e6a1488e8eeb1b3a9b8ac1c230a798fa8ee79d45eb356"
+    },
+    "dinosaur-shaman": {
+      "facing": "right",
+      "pixels": "f9f42ce8f37c51394872e4c3e3c767dcca75a5e70493bdfde50fb91edb4607b7"
+    },
+    "dinosaur-spitter": {
+      "facing": "right",
+      "pixels": "3b557ba02694c888311ba6209e1164d7b6f2dcd4c49c2b412f22313845724648"
+    },
+    "dinosaur-t-rex-giant": {
+      "facing": "right",
+      "pixels": "91044266541f7ab84e65d10b8dc449ef07c9a741829a7d09d1861deca5784b7f"
+    },
+    "dinosaur-triceratops": {
+      "facing": "right",
+      "pixels": "f094149843e8efe988d6f2d1d7f05999def220ff71f7dacd3f079f978bec6a94"
+    },
+    "dwarf-brass-titan": {
+      "facing": "right",
+      "pixels": "7f913a88fc92bb01e5dd377c0f8738fbef659462c6f9e829e12d8c9a177fd917"
+    },
+    "dwarf-clockwork-gunner": {
+      "facing": "right",
+      "pixels": "21c3b83814b27d6f3016dc18a719a81e1bc20a2c8e79f49a313de6e38cb7b114"
+    },
+    "dwarf-engineer": {
+      "facing": "right",
+      "pixels": "e33f3a5d6ccd27f0624336c7964cfbdf7f5be018e616af54b48fab230e2dd120"
+    },
+    "dwarves-gyrocopter": {
+      "facing": "right",
+      "pixels": "cb4778a2541bdf366331e89c131c265f16948ddbce398963bc56aaae5de3add6"
+    },
+    "dwarves-ironclad": {
+      "facing": "right",
+      "pixels": "ed7396c8f3dbafe4e0af3eb4a40ace1adbb88cd6edc984602c3b7009d782ea85"
+    },
+    "dwarves-mortar": {
+      "facing": "right",
+      "pixels": "d541bf4abe9694fb32413bb25e3c294d2f3de51cd80f395ba913b8e61c105201"
+    },
+    "dwarves-rivet-gunner": {
+      "facing": "right",
+      "pixels": "6154919583a51d34a43b49a91b9ea1ec8b4750f14e5e22c7717e4f647bf2baab"
+    },
+    "dwarves-steam-tank": {
+      "facing": "right",
+      "pixels": "1df5f86ddfb7ad6179748e1bd7651cc54b6180926b8d7fb6336fed952813b5dd"
+    },
+    "dwarves-tinker": {
+      "facing": "right",
+      "pixels": "a51145dd23438481f6b9f43f149816612a96ae097bcb294de6aafbedbe7217b5"
+    },
+    "goblin-bomb-chucker": {
+      "facing": "right",
+      "pixels": "cac2db113ae69b27ba6ea00b8a2316d2e8aea4dc3a063e6c8830567939617522"
+    },
+    "goblin-boomshaman": {
+      "facing": "right",
+      "pixels": "901cc475030438a565db61ff3a4b6c132064f678832a4ced5477b15afa863d3b"
+    },
+    "goblin-goblin": {
+      "facing": "right",
+      "pixels": "3bafdd0408ca08c26200bc2452f8df9e8e8d07b28eee07d9eb9e88774ec15d24"
+    },
+    "goblin-ogre": {
+      "facing": "right",
+      "pixels": "e11e8b02fd0bbdeaaaf886790a08ca847206ef13ce41818f6d4639171919de61"
+    },
+    "goblin-orc-brute": {
+      "facing": "right",
+      "pixels": "fa0ea81b482cda82325cd78078c698177345877fafa84e5a02ceed9ca8732c0d"
+    },
+    "goblin-orc-warboss-giant": {
+      "facing": "right",
+      "pixels": "d25369ec3ef23c88c914c7c6ca5c0d8bb42b4ec5e48be2c6e7bcc9fca980f21f"
+    },
+    "goblin-troll": {
+      "facing": "right",
+      "pixels": "bbca23eca42907f40fb15235de6c3f61bf8ca4a79d38df43458570418c9dfba8"
+    },
+    "goblin-wolf-rider": {
+      "facing": "right",
+      "pixels": "65adf4aaebcbdd4c0c1c0814437e6290795116101c9171c18077328ff768a714"
+    },
+    "hero-artificer": {
+      "facing": "right",
+      "pixels": "c2e3be619b80a168c18b37bd2ee9d616958a1a968b6b252313695bfadcf1e2bc"
+    },
+    "hero-beastcaller": {
+      "facing": "right",
+      "pixels": "7a59790d8d05b274d1d6b9cc2cebb543d537ae2794cb4510c6c177ded9ffe753"
+    },
+    "hero-confectioner": {
+      "facing": "right",
+      "pixels": "57ab780a0f7fbf94afc1926e65b6a03cee8104c768dbae58fc4711036ad1ed62"
+    },
+    "hero-enchanter": {
+      "facing": "right",
+      "pixels": "af7b4fe30ea86d779e81d8c84e29753f8b9608355964b5733420a472745f0ec3"
+    },
+    "hero-knight-errant": {
+      "facing": "right",
+      "pixels": "dbd4b3719b9ae75bf22ed143a5e12cb62001a7bc142f10e579668e6d46c006a4"
+    },
+    "hero-mortician": {
+      "facing": "right",
+      "pixels": "1f124e9f3681ebb1c4f0f055a27bf4fbc3433ad0deffd14b4659ddf549d3c78b"
+    },
+    "hero-nutcracker": {
+      "facing": "right",
+      "pixels": "d1f06f440fb594db2fd21b3f35e894cf3519a4d371a0e0bba0de1e58cd0e957c"
+    },
+    "hero-revenant": {
+      "facing": "right",
+      "pixels": "33569907fedcfe599904201f15e1bafad1c0d94cf6ed0c2dce1fb0221a4395a3"
+    },
+    "hero-thane": {
+      "facing": "right",
+      "pixels": "124cee43ed609039c6eef07efe0683ebffab2ae76293a08864173461174e23f0"
+    },
+    "hero-warlord": {
+      "facing": "right",
+      "pixels": "49471ba3f7632945a9b703c2473aa7c6e42b2859461da8831fe56b926eac508b"
+    },
+    "hero-weatherwitch": {
+      "facing": "right",
+      "pixels": "5a0d4438fbb202e4e4bdf0882d0f12bfeef06e8d5410d122772d9ac1c2c0c3c8"
+    },
+    "human-dragonslayer": {
+      "facing": "right",
+      "pixels": "3f091df7e23006ae297ffe0ce11018dcae96af853e926540e60942d59f87263a"
+    },
+    "human-friar": {
+      "facing": "right",
+      "pixels": "b24536a2078754078573aa3627de29303dc60f2d1fc72378f44374caec9b58e8"
+    },
+    "human-squire": {
+      "facing": "right",
+      "pixels": "2a0e49d750e3f2e3524551c9438d61673f51a0becbf972bfb269066f0cf9eba1"
+    },
+    "ice-folk-walrus": {
+      "facing": "right",
+      "pixels": "3e445c37d9dbc60407e4be9daa97edddc0026340561bc213ea93bc6c87c428d7"
+    },
+    "knight": {
+      "facing": "right",
+      "pixels": "93ba908fef08b1c6fd10ccfc4a9165aa9ba917d1db3ef3b229d1172e8c77b0ec"
+    },
+    "marksman": {
+      "facing": "right",
+      "pixels": "725b3fc1d085e6146ff8556cf94694c391aedef59773c85eb80d6e9763596dbf"
+    },
+    "sea-corsair": {
+      "facing": "right",
+      "pixels": "7ddeff00655ef43894b03a547728b94847e779852f6ab2a2b7e10033cbeba451"
+    },
+    "sea-drowned-sailor": {
+      "facing": "right",
+      "pixels": "928dd1e8709045a4adc15688dca55843718b32c81839591f7d9dab3e9ffe7431"
+    },
+    "sea-giant-crab": {
+      "facing": "right",
+      "pixels": "3292a616b6bb29f7a847463c296216f93682de9659f45a532332bee9be3531fa"
+    },
+    "sea-hammerhead": {
+      "facing": "right",
+      "pixels": "3463e6f659d5e838a9d1b55d9bf0f22422b6d2cd62db38bd103a5c6875792473"
+    },
+    "sea-hermit-crab": {
+      "facing": "right",
+      "pixels": "37669ebeafa34c67d48401e4736dc46595ba3dbff30339a03b5a17a9c911648b"
+    },
+    "sea-jellyfish": {
+      "facing": "right",
+      "pixels": "f16bfa90ea1f454c6db28ed7ce8180594c501adb5ac3688c95b18ac1d2132cbc"
+    },
+    "sea-kraken": {
+      "facing": "right",
+      "pixels": "39d7bb2b442890311a0ac4ab3c5462966c7a2b1cb2fd00b2ee9313d50ca0faf9"
+    },
+    "sea-sea-serpent": {
+      "facing": "right",
+      "pixels": "9141c68b505c6d0214c58ea126f60d741405a32807ea3b434f54532e3c8b8f70"
+    },
+    "sea-siren": {
+      "facing": "right",
+      "pixels": "b65287a4a0b184227c44707b9bd5a25986f66934f97e14db3c0665461be9c06c"
+    },
+    "stray-beanstalk-giant": {
+      "facing": "right",
+      "pixels": "8e9c852b1ae9c9491bdf50983d5c7431ae13be8d33f265f83e06182076f28f09"
+    },
+    "stray-bellhop": {
+      "facing": "right",
+      "pixels": "d9e0507d913d9e32380b5799d5ccf1ced14a37e5f4558744d358b4bc706f806b"
+    },
+    "stray-crooner": {
+      "facing": "right",
+      "pixels": "9393f580231a9b4c9db10b7b58414f8694f54c6a6016491e652f362bc34b2cec"
+    },
+    "stray-deep-sea-diver": {
+      "facing": "right",
+      "pixels": "168ffb6615e9331d047f8437790fda2d5fe7ac42b6b99afe93fa387367e1399a"
+    },
+    "stray-fire-eater": {
+      "facing": "right",
+      "pixels": "a03749c2c50d514ff4fbcd9e29f20c166860acf984a8559a69ef4f072c66a0b2"
+    },
+    "stray-groundskeeper": {
+      "facing": "right",
+      "pixels": "3586267c77d7e23406e8764d08cff6131553ce30ec32ff52920452b6dc2d0949"
+    },
+    "stray-gumshoe": {
+      "facing": "right",
+      "pixels": "565614c7d73aca52a59d2c677fb5557be92f76aa309a46dd3f44b512d78114e5"
+    },
+    "stray-lamplighter": {
+      "facing": "right",
+      "pixels": "717a2d9bec395d1cc04f0a2669775e5a12b4a696e70fb1a11f576dca568c569c"
+    },
+    "stray-loan-shark": {
+      "facing": "right",
+      "pixels": "2d191045fc3225278758928e86e361df7f0f38bb809aee36d9c4153e53477453"
+    },
+    "stray-newsie": {
+      "facing": "right",
+      "pixels": "75c80e78d1a6f5b418114e2f61fe907b994ce32d7dc2f89781ee2a783f75e2ce"
+    },
+    "stray-notary": {
+      "facing": "right",
+      "pixels": "217e71c9e033da4eb0825a95a741a9e77f6fd823ff468473a8a473c336003e47"
+    },
+    "stray-prize-pumpkin": {
+      "facing": "right",
+      "pixels": "45be2f846b1c4c54a2e56f9fab9684fe2e0d01811914b33488b3cf7e207d76bf"
+    },
+    "stray-seedling": {
+      "facing": "right",
+      "pixels": "6e114b8cf8680db6eb3df03ecca0f62e9089557efcf064b23bde672d4da80b04"
+    },
+    "stray-sexton": {
+      "facing": "right",
+      "pixels": "2f0a25ddc90733a07eb1527675aec46a14333bf1019f41d7226ecdb8bfdb7873"
+    },
+    "stray-shade": {
+      "facing": "right",
+      "pixels": "66ad1e8d92b67ea2548f68f1d4c414f1124901e0bc7267cf9552690057a0a42f"
+    },
+    "stray-whipping-boy": {
+      "facing": "right",
+      "pixels": "9ed44e01435db62a647faad691d6d27107278d1cd43e30a2afc0356813ca591f"
+    },
+    "swordsman": {
+      "facing": "right",
+      "pixels": "f9cc390bbbbac5a2829ca696b948d282f798f28214484df3e0ac6aca293514db"
+    },
+    "undead-banshee": {
+      "facing": "right",
+      "pixels": "d5e6dea90d01b4964b2e14af73265a078992a44f531c58f2c993caf706d0ac38"
+    },
+    "undead-ghoul": {
+      "facing": "right",
+      "pixels": "35c10a3d19ca42d291d09d784ad4362536f6bd31fe351cad302de561136177c0"
+    },
+    "undead-late-king": {
+      "facing": "right",
+      "pixels": "375c16b844c24a32177b83f482072ce0d4490d19ec4d3fe7925f6a6af1c2544d"
+    },
+    "undead-necromancer": {
+      "facing": "right",
+      "pixels": "6951748eef550b99ea51834759782ab6853f4c4ddc0abbb973513c8fbcf3402f"
+    },
+    "undead-skeleton": {
+      "facing": "right",
+      "pixels": "0e05fa092652745e037cc4bd24ea64203ce507252e2f5c390424d558a9909d21"
+    },
+    "undead-vampire": {
+      "facing": "right",
+      "pixels": "feee2036307b21f6bb79235b2274a7479887d07d22678c3d06829fb6edd354c4"
+    }
+  }
+}

@@ -888,8 +888,14 @@
     {
       "path": "public/assets/units/dinosaur-caveman.png",
       "from": "caveman-c-leopard#0",
+      "steps": [
+        {
+          "op": "flipX"
+        }
+      ],
       "width": 56,
-      "height": 80
+      "height": 80,
+      "notes": "Flipped (bead border_marches-bzc.232): the take turned to the left although its recipe asked for the right; mirrored so the game file faces right (ART_DIRECTION section 8)."
     },
     {
       "path": "public/assets/units/dinosaur-shaman.png",
@@ -942,8 +948,14 @@
     {
       "path": "public/assets/units/goblin-orc-brute.png",
       "from": "orc-brute-a-clean#0",
+      "steps": [
+        {
+          "op": "flipX"
+        }
+      ],
       "width": 56,
-      "height": 80
+      "height": 80,
+      "notes": "Flipped (bead border_marches-bzc.232): the take turned to the left although its recipe asked for the right; mirrored so the game file faces right (ART_DIRECTION section 8)."
     },
     {
       "path": "public/assets/units/goblin-troll.png",
@@ -1112,10 +1124,14 @@
           "width": 56,
           "height": 80,
           "anchor": "bottom"
+        },
+        {
+          "op": "flipX"
         }
       ],
       "width": 56,
-      "height": 80
+      "height": 80,
+      "notes": "Flipped (bead border_marches-bzc.232): the take turned to the left although its recipe asked for the right; mirrored so the game file faces right (ART_DIRECTION section 8)."
     },
     {
       "path": "public/assets/units/stray-sexton.png",
@@ -1170,6 +1186,9 @@
       "from": "caveman-c-leopard#0",
       "steps": [
         {
+          "op": "flipX"
+        },
+        {
           "op": "crop",
           "x": 4,
           "y": 10,
@@ -1178,7 +1197,8 @@
         }
       ],
       "width": 48,
-      "height": 48
+      "height": 48,
+      "notes": "Flipped (bead border_marches-bzc.232) before the crop, so the portrait stays a 1:1 crop of the right-facing battle sprite."
     },
     {
       "path": "public/assets/portraits/dinosaur-shaman.png",

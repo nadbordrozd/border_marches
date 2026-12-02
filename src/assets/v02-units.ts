@@ -102,7 +102,7 @@ const UNIT_ROWS: readonly Row[] = [
   // their manifest.ts sprites.
   ["dinosaur-t-rex-giant", "dinosaur", 88, 104, [95, 24, 42, 23, 70]],
   // Strays and caretakers: imports from other Pulp Wars rosters.
-  ["cult-imp", "neutral", 56, 80, [71, 12, 20, 12, 47]],
+  ["cult-imp", "neutral", 56, 80, [72, 12, 20, 12, 47]],
   ["cult-tentacle", "neutral", 56, 80, [76, 11, 44, 2, 53]],
   ["cult-frog-unit", "neutral", 56, 80, [64, 7, 47, 2, 49]],
   ["dwarf-clockwork-gunner", "neutral", 56, 80, [71, 13, 42, 7, 43]],
@@ -125,7 +125,7 @@ const UNIT_ROWS: readonly Row[] = [
   ["stray-fire-eater", "neutral", 56, 80, [70, 11, 35, 5, 35]],
   ["stray-prize-pumpkin", "neutral", 72, 88, [80, 18, 60, 17, 60]],
   ["stray-beanstalk-giant", "neutral", 88, 104, [96, 26, 65, 16, 66]],
-  ["stray-seedling", "neutral", 56, 80, [77, 18, 37, 13, 46]],
+  ["stray-seedling", "neutral", 56, 80, [77, 19, 38, 10, 43]],
   ["stray-shade", "neutral", 56, 80, [60, 12, 36, 9, 44]],
   // Sea guardians and the summoned Hermit Crab: new (set sea-units, bead
   // bzc.157, docs/design/NAVAL.md section 10.2). The Jellyfish, the Giant
@@ -139,7 +139,7 @@ const UNIT_ROWS: readonly Row[] = [
   ["sea-hammerhead", "neutral", 56, 80, [72, 21, 35, 11, 39]],
   ["sea-sea-serpent", "neutral", 72, 88, [82, 19, 53, 9, 58]],
   ["sea-kraken", "neutral", 88, 104, [88, 39, 68, 13, 79]],
-  ["sea-hermit-crab", "neutral", 56, 80, [74, 17, 41, 11, 46]],
+  ["sea-hermit-crab", "neutral", 56, 80, [75, 17, 40, 12, 46]],
 ];
 
 /** Hero class map sprites (set class-heroes), all mounted, 72x88. */

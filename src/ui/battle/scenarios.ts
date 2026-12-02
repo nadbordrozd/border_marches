@@ -8,6 +8,7 @@
 
 import { engineSetupFromGame, getStack } from "../../core/battle/index.ts";
 import { Draft, Resolver } from "../../core/battle/resolve.ts";
+import { SEEDLING } from "../../core/magic/index.ts";
 import type {
   BattleSetup as EngineBattleSetup,
   BattleState,
@@ -256,6 +257,31 @@ const SCENARIOS: Readonly<Record<string, Scenario>> = {
         ["ogre", 3, 13, 3],
         ["bomb-chucker", 10, 13, 8],
       ],
+    },
+  },
+  // Facing review (bead bzc.232): the Caveman, Orc Brute and summoned
+  // Seedlings on both sides, each facing the other line (ART_DIRECTION 8).
+  facing: {
+    terrain: "grass",
+    attacker: {
+      faction: "lost-world",
+      heroName: "Grok Thunderfoot",
+      stacks: [
+        ["caveman", 20, 3, 3],
+        ["orc-brute", 8, 3, 7],
+      ],
+    },
+    defender: {
+      faction: null,
+      heroName: null,
+      stacks: [
+        ["caveman", 20, 11, 3],
+        ["orc-brute", 8, 11, 7],
+      ],
+    },
+    decorate: (fx) => {
+      fx.summon(SEEDLING, 12, { col: 3, row: 5 }, { side: "attacker" });
+      fx.summon(SEEDLING, 12, { col: 11, row: 5 }, { side: "defender" });
     },
   },
 };

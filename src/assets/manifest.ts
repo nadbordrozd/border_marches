@@ -204,7 +204,7 @@ export const UNIT_ASSETS: readonly UnitAsset[] = [
     56,
     80,
     { x: 28, y: 40 },
-    { contactY: 73, footLeft: 6, footRight: 43, baseLeft: 6, baseRight: 47 },
+    { contactY: 73, footLeft: 13, footRight: 50, baseLeft: 9, baseRight: 50 },
   ),
   unit(
     "dinosaur-spitter",
@@ -313,7 +313,7 @@ export const UNIT_ASSETS: readonly UnitAsset[] = [
     56,
     80,
     { x: 28, y: 40 },
-    { contactY: 67, footLeft: 12, footRight: 39, baseLeft: 2, baseRight: 51 },
+    { contactY: 67, footLeft: 17, footRight: 44, baseLeft: 5, baseRight: 54 },
   ),
   unit(
     "goblin-troll",
