@@ -56,11 +56,11 @@ describe("a loose artifact on the map (bead bzc.105)", () => {
       "ball-and-chain",
       "blue-tonic",
     ];
-    // Blue Tonic is one of the 64 px redraws (bead bzc.233).
+    // Every artifact is a 64 px redraw (beads bzc.233, bzc.236).
     const keys = [
-      "icon-artifacts-bloodstone-ring",
-      "icon-artifacts-brass-bugle",
-      "icon-artifacts-ball-and-chain",
+      "icon-artifacts-64-bloodstone-ring",
+      "icon-artifacts-64-brass-bugle",
+      "icon-artifacts-64-ball-and-chain",
       "icon-artifacts-64-blue-tonic",
     ];
     const icons = ids.map((a) => keysOf(loose("la", a)).at(-1));
@@ -73,7 +73,8 @@ describe("a loose artifact on the map (bead bzc.105)", () => {
   });
 
   it("rests on the cloth, inside its cell, with a ground shadow", () => {
-    const [e] = objectEntries([loose("la", "bloodstone-ring", 3, 2)]);
+    // A 32 px icon (the fallback, now that every artifact has a 64 px one).
+    const [e] = objectEntries([loose("la", "no-such-thing", 3, 2)]);
     expect(e?.objectId).toBe("la");
     expect(e?.cells).toEqual([[3, 2]]);
     const [cloth, icon] = e!.sprites;
@@ -141,12 +142,12 @@ describe("a loose artifact on the map (bead bzc.105)", () => {
       scale: 1,
     });
     expect(c.picture).toEqual({
-      key: "icon-artifacts-bloodstone-ring",
-      scale: 2,
+      key: "icon-artifacts-64-bloodstone-ring",
+      scale: 1,
     });
     expect(c.lines[0]).toMatchObject({ kind: "text", text: def.text });
     expect(objectPictureKey(loose("la", "brass-bugle"))).toBe(
-      "icon-artifacts-brass-bugle",
+      "icon-artifacts-64-brass-bugle",
     );
   });
 

@@ -731,6 +731,169 @@ recipe: 64 px, box-filtered half and x2 on light and dark),
 and light); screenshots `.orchestration/icons-spells/shots-dpr1/` and
 `shots-dpr2/` (with `icons-1280x800.json`).
 
+### Artifacts (bead `border_marches-bzc.236`)
+
+Every artifact (95: the three samples above and 92 new) has a 64 px icon,
+in its own set `art/sets/icons-64-artifacts` (the samples stay in
+`icons-64`), files under `public/assets/icons/artifacts-64/`, listed in
+`ICONS_64`. The 32 px symbols stay in `icons-artifacts` for
+`iconFor("artifact", id, 32)`.
+
+- Recipe: the stable recipe above, unchanged; 23 batch calls of four
+  objects each (`artifacts-a` to `-w`), each object with its colours and
+  pose, mixed across grades so no call holds two look-alikes. Every
+  artifact is the object itself; the weapons lie diagonally; the cursed
+  Wonders carry a little sickly green (a stain, rust, smoke or light) where
+  it fits, their grade being the code frame.
+- Ids that share an idea use different shapes or colours, checked on a
+  half-size sheet of the whole family on light and dark: the Pot Lid is a
+  shiny tin lid, the Manhole Cover a dark grid with a rusty rim; the
+  Parade Sword is straight with a gold guard, the Tin Sabre curved, the
+  Corsair's Cutlass two crossed blades with a red knot; the rings are a
+  blue-shield signet, a coin ring and a speckled bloodstone in silver; the
+  Treaty Ink is a square inkwell, not the round Blue Tonic; the potions
+  have their own bottle shapes (round tonic, square fire draught with a
+  flame, square apothecary witch-hazel, faceted harvest cordial, swirled
+  elixir); the Upper Bulb is a capped bulb with sand trickling out below,
+  the Lower Bulb a bowl of sand on a gold foot; the Glove's Lining a red
+  silk inner glove, the Second Left Glove a brown leather glove.
+- Re-rolled (`artifacts-x`, `-y`, `-z`): the Scholar's Bookmark (a red
+  ribbon alone read as a sash or a snake: now hanging from a small green
+  book), the Galoshes (green rubber boots were the Seven-Furlong Boots at
+  half size: now red), the Thornmail Vest (a green spiky vest read as a
+  cactus and matched the green apron: now brown leather in thorny
+  brambles), the Glove's Lining (a folded red cloth read as a rag: now a
+  glove-shaped lining) and the Collapsible Shovel (twice: a grey shovel
+  matched the Sexton's Spade, a folded olive one read as a shield or a
+  canteen; now a bright blade on an olive handle with a big brass hinge).
+  Rejected too: a valved trumpet for the bugle, sitting white birds (ducks)
+  for the Albatross, folded robes (a book or a blanket), carved marks on
+  the Keystone (writing), a green halo round the nightcap (a selection
+  outline), a smooth paper wedge for the Torn Corner (a cheese).
+- Display: the places with a 64 px box (inspect and result cards, the map
+  card, the spellbook's item pages) draw the icon 1:1. The hero sheet's
+  paper doll draws it 1:1 too, beside the 64 px skill and feat tiles: its
+  slots grew from 60 to 66 px (the doll still fits its 212 px column and
+  the sheet 1280 x 800), and since a framed 64 px box is 76 px the icon is
+  unframed there, its grade colour a 2 px edge inside the slot (with a red
+  line for a cursed one), `itemIcon(id, count, big)` in
+  `src/ui/hero-screen.ts`. The backpack (48 px cells), meeting and trade
+  (whose worn row uses the same `dollSlot` without `big`), tooltip heads,
+  the gallery's small tiles and the battle action bar keep their framed
+  32 px boxes (exact half). The adventure map draws a loose artifact 1:1 on
+  its cushion; a few thin objects (the Odd Cufflink, Reading Glasses,
+  Knuckle-Dusters) have up to 13 empty rows below them, so they rest a
+  little above the cushion (a possible follow-up: seat each icon by its
+  lowest opaque row).
+- The tour's `--icons` seed now puts a spread of twelve artifacts, the
+  backpack's size, in the rich hero's backpack, every grade among them.
+
+| Id | Grade | Take | Icon |
+| --- | --- | --- | --- |
+| `parade-sword` | Trinket | `artifacts-a#4` | straight silver blade with a big gold cross guard, gold pommel and a red tassel: a dress sword, plainly not the curved Tin Sabre at half size |
+| `ringmasters-whip` | Trinket | `artifacts-b#1` | a red and white striped lash curling in a loop from a gold handle: a circus whip |
+| `pot-lid` | Trinket | `artifacts-a#1` | a round grey tin lid with a black knob and a white shine; a cooking-pot lid at half size on light and dark |
+| `tollgate-door` | Trinket | `artifacts-b#5` | a square wooden door with black iron bands, rivets, a barred window and a ring handle |
+| `manhole-cover` | Trinket | `artifacts-c#0` | a dark iron disc with a raised criss-cross grid and a rusty rim: heavy, unlike the shiny Pot Lid |
+| `reading-glasses` | Trinket | `artifacts-a#10` | round gold rims, pale blue lenses with a shine, arms open; fills the square |
+| `thinking-cap` | Trinket | `artifacts-b#10` | a blue scholar's cap with a big yellow star and a gold tassel, no head under it |
+| `second-best-breastplate` | Trinket | `artifacts-c#5` | a dented steel breastplate with brown leather straps and a riveted patch: second best |
+| `star-chart-robe` | Trinket | `artifacts-d#0` | a hooded deep blue robe with gold constellations and a gold hem: clothing, where the folded takes read as a book or a blanket |
+| `sprig-pendant` | Trinket | `artifacts-a#3` | a green sprig with a white flower in a gold clasp on a brown cord: a Bloom pendant |
+| `sealing-wax-locket` | Trinket | `artifacts-b#13` | a gold heart locket with a red wax seal pressed on it, on a gold chain |
+| `fob-chain` | Trinket | `artifacts-c#10` | a gold watch chain with a T-bar and a small gold fob watch: Clock gold, unlike the silver icy Winter's Pocket Watch |
+| `mourning-brooch` | Trinket | `artifacts-d#7` | an ornate silver frame round a big plum gem: a brooch, Hush plum |
+| `lightning-glass-bead` | Trinket | `artifacts-e#1` | a clear glass bead with a red-orange bolt inside on a grey cord: Storm, readable on dark |
+| `four-leaf-buttonhole` | Trinket | `artifacts-f#1` | a green four-leaf clover on a red rosette with ribbon tails and a silver pin |
+| `regimental-sash` | Trinket | `artifacts-e#4` | a red sash with gold fringe and gold medals on both ends |
+| `clerks-cape` | Trinket | `artifacts-f#5` | a short grey cape with a stiff collar, a brass clasp and a white quill pinned on |
+| `oilskin-of-deep-pockets` | Trinket | `artifacts-g#0` | a bright yellow hooded oilskin with big patch pockets and black buttons |
+| `knuckle-dusters` | Trinket | `artifacts-d#8` | brass knuckle-dusters, four finger rings and a grip bar, a shine |
+| `signet-of-the-minor-office` | Trinket | `artifacts-e#11` | a chunky gold signet ring with a blue shield on its face |
+| `moneylenders-ring` | Trinket | `artifacts-f#8` | a gold ring set with a gold coin, sparkles: unlike the blue-shield Signet |
+| `seven-furlong-boots` | Trinket | `artifacts-g#4` | tall green boots with turned-up pointed toes, gold buckles and a dust puff: fairy-tale far-striding boots |
+| `sensible-shoes` | Trinket | `artifacts-h#3` | plain brown low lace-up shoes with thick soles: shoes, not the boots of Wayfaring or the green Seven-Furlong Boots |
+| `galoshes` | Trinket | `artifacts-x#1` | a pair of shiny red rubber galoshes with mud splashes: no longer the green pair of the Seven-Furlong Boots |
+| `lucky-penny` | Trinket | `artifacts-c#14` | a copper coin tilted to show its rim and thickness: plainly a coin at half size, not a plate |
+| `brass-bugle` | Trinket | `artifacts-d#12` | a brass army bugle with a red cord and tassels |
+| `spyglass` | Trinket | `artifacts-e#12` | a brass spyglass pulled out to three sections, diagonal, a blue lens |
+| `thermos-of-strong-tea` | Trinket | `artifacts-f#14` | a red tartan thermos with its cup of brown tea steaming |
+| `scholars-bookmark` | Trinket | `artifacts-x#9` | a red ribbon bookmark with a gold tassel hanging from a small closed green book: the bookmark reads because of its book |
+| `sextons-spade` | Wonder | `artifacts-h#12` | a grey iron spade with a clump of earth and a T grip, diagonal: a gravedigger's tool |
+| `the-bellhops-cap` | Wonder | `artifacts-i#5` | a red pillbox cap with a gold band, gold buttons and a chin strap |
+| `tinderbox` | Wonder | `artifacts-i#9` | an open tin box with a flint, a C-shaped striker and bright orange sparks |
+| `watering-can` | Wonder | `artifacts-i#12` | a green watering can with a long spout sprinkling blue drops |
+| `gardeners-apron` | Wonder | `artifacts-j#0` | a green apron with its neck strap and ties, a trowel and a seed packet in the pocket |
+| `thornmail-vest` | Wonder | `artifacts-x#2` | a brown leather vest with a collar wrapped in green thorny brambles: a garment, not a cactus, and not the green apron |
+| `hedge-clipper-shears` | Wonder | `artifacts-j#1` | long shears open in an X, steel blades, red handles, a green leaf |
+| `cider-flask` | Wonder | `artifacts-j#2` | a round brown clay jug with a cork and a red apple on its belly |
+| `notarys-seal` | Wonder | `artifacts-j#6` | a blue-handled seal stamp on a brass base with a blob of red wax |
+| `umbrella-of-state` | Wonder | `artifacts-k#6` | an open red and gold royal parasol with gold fringe, a gold knob and a curved handle |
+| `lightning-rod` | Wonder | `artifacts-k#8` | an iron rod with a copper tip crackling with yellow sparks, diagonal |
+| `pressed-olive-branch` | Wonder | `artifacts-k#12` | a silvery green olive branch with dark olives tied with a blue Accord ribbon |
+| `drum-majors-baton` | Wonder | `artifacts-l#2` | a silver baton wound with blue cord and a big gold ball, diagonal |
+| `metronome-spurs` | Wonder | `artifacts-l#5` | a pair of gold spurs with spiky star wheels on brown straps |
+| `bailiffs-greatcoat` | Wonder | `artifacts-l#8` | a long grey-blue double-breasted greatcoat with brass buttons and a high collar |
+| `felt-slippers-of-the-night-shift` | Wonder | `artifacts-m#0` | a pair of soft blue felt slippers with yellow crescent moons |
+| `bloodstone-ring` | Wonder | `artifacts-l#12` | a silver ring with a big dark red speckled stone: bloodstone, unlike the gold rings |
+| `leaky-bucket` | Wonder | `artifacts-m#4` | a hooped wooden bucket with a handle, water squirting from holes on both sides |
+| `whetstone-pendant` | Wonder | `artifacts-m#8` | a grey whetstone on a leather cord with a tiny dagger hanging beside it |
+| `flypaper-ribbon` | Wonder | `artifacts-m#14` | a curling yellow flypaper strip from a red cap with grey flies stuck on it |
+| `pocket-boiler` | Wonder | `artifacts-n#0` | a round copper boiler with brass bands, a glowing firebox, a chimney with a white puff and a strap |
+| `the-albatross` | cursed Wonder | `artifacts-o#6` | a white sea bird with spread wings and an orange beak, a heavy rope round its neck |
+| `coat-of-embers` | cursed Wonder | `artifacts-p#2` | a dark red long coat with flames on its hem and sickly green smoke |
+| `iou-pad` | cursed Wonder | `artifacts-o#8` | a little notepad with its red cover flipped over, a pencil and a sickly green stain |
+| `sleeping-cap-of-the-night-watch` | cursed Wonder | `artifacts-p#7` | a drooping blue and white striped nightcap with a white pompom, no head |
+| `ball-and-chain` | cursed Wonder | `artifacts-p#9` | a grey iron ball with sickly green rust on a chain with an open shackle; its shine keeps it on a dark panel |
+| `the-thirteenth-chime` | cursed Wonder | `artifacts-p#12` | a dark wooden mantel clock with a brass bell ringing sickly green light, hands at midnight |
+| `the-gloves-thumb` | Marvel piece | `artifacts-q#8` | a golden armoured thumb of jointed plates with a red gem |
+| `the-gloves-lining` | Marvel piece | `artifacts-y#4` | a flat red silk inner glove with gold seams, fingers spread: the lining of a glove, unlike the brown Second Left Glove |
+| `the-odd-cufflink` | Marvel piece | `artifacts-r#4` | one gold cufflink with a square red gem and its swivel bar: unlike the rings |
+| `the-upper-bulb` | Marvel piece (cursed) | `artifacts-q#3` | one hourglass bulb with a gold cap and ring, sand trickling out of its open neck below: half an hourglass, not a potion |
+| `the-lower-bulb` | Marvel piece | `artifacts-r#9` | a glass bowl of gold sand on a gold foot: the bottom of an hourglass, unlike the Upper Bulb |
+| `a-pinch-of-sand` | Marvel piece | `artifacts-s#0` | a little open pouch spilling a heap of glittering gold sand |
+| `the-quill` | Marvel piece | `artifacts-r#12` | a big white quill, diagonal, its tip dipped in blue ink with a drop |
+| `the-blotter` | Marvel piece | `artifacts-s#5` | a wooden rocker blotter with a brass knob over pink blotting paper smudged with blue ink |
+| `the-unsigned-treaty` | Marvel piece | `artifacts-s#9` | a cream scroll with blank ruled lines, a red wax seal and a blue ribbon |
+| `the-torn-corner` | Marvel piece | `artifacts-t#2` | a ragged torn scrap of a page corner with a gold glint |
+| `bookbinders-thread` | Marvel piece | `artifacts-t#4` | a wooden spool of red thread with a threaded silver needle |
+| `the-missing-page` | Marvel piece | `artifacts-u#3` | an open book with a ragged torn stub glowing gold where the page was |
+| `bottled-cheer` | consumable | `artifacts-t#9` | a bottle of pink fizz bubbling over, its cork popping |
+| `jar-of-fair-chances` | consumable | `artifacts-t#14` | a corked glass jar of white dice with a green ribbon: luck without the clover |
+| `road-cordial` | consumable | `artifacts-u#4` | an orange flask bound with brown leather straps and a carrying strap, a screw cap |
+| `fire-eaters-draught` | consumable | `artifacts-u#10` | a square red potion with a flame burning from its neck: unlike the round Blue Tonic |
+| `witch-hazel` | consumable | `artifacts-v#0` | a square green apothecary bottle with a twig of yellow witch-hazel flowers |
+| `late-harvest-cordial` | consumable | `artifacts-w#2` | a gold faceted bottle of cordial with ears of wheat tied round its neck |
+| `elixir-of-hindsight` | consumable | `artifacts-w#6` | a swirled purple bottle with a round stopper and white mist curling back round it |
+| `dog-eared-map` | consumable | `artifacts-q#12` | a parchment map with a dotted path and a red X, a corner folded down |
+| `letter-of-safe-conduct` | consumable | `artifacts-v#4` | a cream envelope with a big red wax seal and a white ribbon |
+| `signal-lantern` | consumable | `artifacts-o#12` | a brass lantern glowing bright yellow with short light rays |
+| `collapsible-shovel` | consumable | `artifacts-z#1` | a small bright steel shovel blade on an olive handle with a big brass hinge and a canvas strap: a folding camp tool, unlike the Sexton's Spade |
+| `the-second-left-glove` | Marvel | `artifacts-v#8` | a brown leather glove with a gold cuff in gold sparkles; the gold keeps it on a dark panel |
+| `the-hourglass-with-no-bottom` | Marvel | `artifacts-v#13` | a gold hourglass with no bottom, its sand pouring out endlessly |
+| `treaty-ink` | Marvel | `artifacts-w#10` | a square glass inkwell of deep blue ink with a gold lid and a drip: not the round Blue Tonic |
+| `the-unspent-page` | Marvel | `artifacts-w#15` | a single glowing golden page with sparkles |
+| `keystone` | relic | `artifacts-u#12` | a wedge of carved sandstone with a big red gem in a gold setting |
+| `captains-tricorne` | Trinket | `artifacts-h#4` | a navy tricorne with gold braid and a tall white feather |
+| `brass-sextant` | Trinket | `artifacts-g#13` | a brass sextant frame with its arc and a little telescope: unlike the Spyglass tube |
+| `mermaids-comb` | Trinket | `artifacts-h#8` | a pink scallop-shell comb with a pearl |
+| `ship-in-a-bottle` | Wonder | `artifacts-n#4` | a corked bottle on its side with a white-sailed ship inside |
+| `ships-anchor` | Wonder | `artifacts-n#9` | a chunky blue-grey anchor wound with brown rope, tilted; its grey shine keeps it on a dark panel |
+| `conch-of-the-deep` | Wonder | `artifacts-n#13` | a striped spiral conch with a glossy pink mouth |
+| `corsairs-cutlass` | Wonder | `artifacts-o#1` | two crossed broad cutlasses with gold guards tied by a red knot: pirate steel, not the single Tin Sabre |
+| `the-drowned-mans-locket` | cursed Wonder | `artifacts-q#6` | a silver oval locket wrapped in pale green seaweed with water drops: not the gold Sealing-Wax Locket |
+
+26 calls (23 batch recipes and 3 re-rolls), 416 takes; 13 calls on the
+subscription and 13 billed, US$1.067 recorded in `art/costs.jsonl`. 92
+accepted, every other take rejected with its reason in `verdicts.json`.
+Review sheets (not checked in): `.orchestration/icons-artifacts/grids/`
+(every recipe: 64 px, box-filtered half and x2 on light and dark),
+`accepted-64.png` (rebuilt with
+`node art/review/icon-sheet.mjs <out.png> artifacts-64`), `family-half.png`
+and `family-64.png` (the whole family at half size and 1:1 on dark and
+light); screenshots `.orchestration/icons-artifacts/after/` and
+`after-dpr2/` (with `icons-1280x800.json`).
+
 ## Acceptance
 
 - Every take reviewed on a 64-candidate grid at 1x and 3x on light and dark

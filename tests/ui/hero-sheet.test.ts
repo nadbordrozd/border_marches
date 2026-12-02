@@ -196,6 +196,28 @@ describe("hero sheet paper doll", () => {
     expect(icon?.hasAttribute("data-tip")).toBe(true);
   });
 
+  it("draws a 64 px artifact 1:1 on the sheet's doll, at half elsewhere (bead bzc.236)", () => {
+    const item = ARTIFACT_LIST.find((a) => a.kind === "worn");
+    if (item === undefined || item.kind !== "worn") throw new Error("none");
+    expect(iconFor("artifact", item.id).asset.w).toBe(64);
+    const big = node(dollSlot(item.slot, item.id, true)).one("hs-item");
+    expect(big?.classList.contains("hs-item-big")).toBe(true);
+    const bigIcon = big?.one("gm-icon");
+    expect(
+      (bigIcon?.children[0] as FakeElement & { width: number }).width,
+    ).toBe(64);
+    // Unframed: the grade colour is the slot's inner edge instead.
+    expect(bigIcon?.classList.contains("gm-icon-framed")).toBe(false);
+    // The meeting's worn row keeps the framed 32 px box (exact half).
+    const small = node(dollSlot(item.slot, item.id)).one("hs-item");
+    expect(small?.classList.contains("hs-item-big")).toBe(false);
+    const smallIcon = small?.one("gm-icon");
+    expect(
+      (smallIcon?.children[0] as FakeElement & { width: number }).width,
+    ).toBe(32);
+    expect(smallIcon?.classList.contains("gm-icon-framed")).toBe(true);
+  });
+
   it("says what a double-click or drag does with an item", () => {
     const worn = ARTIFACT_LIST.find((a) => a.kind === "worn" && !a.cursed);
     const cursed = ARTIFACT_LIST.find((a) => a.kind === "worn" && a.cursed);

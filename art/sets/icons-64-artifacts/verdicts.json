@@ -1,0 +1,2082 @@
+{
+  "artifacts-a#4": {
+    "verdict": "ACCEPTED",
+    "notes": "parade-sword: straight silver blade with a big gold cross guard, gold pommel and a red tassel: a dress sword, plainly not the curved Tin Sabre at half size",
+    "at": "2026-12-02T22:53:59.423Z"
+  },
+  "artifacts-a#1": {
+    "verdict": "ACCEPTED",
+    "notes": "pot-lid: a round grey tin lid with a black knob and a white shine; a cooking-pot lid at half size on light and dark",
+    "at": "2026-12-02T22:53:59.471Z"
+  },
+  "artifacts-a#10": {
+    "verdict": "ACCEPTED",
+    "notes": "reading-glasses: round gold rims, pale blue lenses with a shine, arms open; fills the square",
+    "at": "2026-12-02T22:53:59.523Z"
+  },
+  "artifacts-a#3": {
+    "verdict": "ACCEPTED",
+    "notes": "sprig-pendant: a green sprig with a white flower in a gold clasp on a brown cord: a Bloom pendant",
+    "at": "2026-12-02T22:53:59.574Z"
+  },
+  "artifacts-a#0": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-a#2": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-a#5": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-a#6": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-a#7": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-a#8": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-a#9": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-a#11": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-a#12": {
+    "verdict": "REJECTED",
+    "notes": "silver guard where a gold one was asked: reads as a plain sword",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-a#13": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-a#14": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-a#15": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-b#1": {
+    "verdict": "ACCEPTED",
+    "notes": "ringmasters-whip: a red and white striped lash curling in a loop from a gold handle: a circus whip",
+    "at": "2026-12-02T22:53:59.627Z"
+  },
+  "artifacts-b#5": {
+    "verdict": "ACCEPTED",
+    "notes": "tollgate-door: a square wooden door with black iron bands, rivets, a barred window and a ring handle",
+    "at": "2026-12-02T22:53:59.676Z"
+  },
+  "artifacts-b#10": {
+    "verdict": "ACCEPTED",
+    "notes": "thinking-cap: a blue scholar's cap with a big yellow star and a gold tassel, no head under it",
+    "at": "2026-12-02T22:53:59.725Z"
+  },
+  "artifacts-b#13": {
+    "verdict": "ACCEPTED",
+    "notes": "sealing-wax-locket: a gold heart locket with a red wax seal pressed on it, on a gold chain",
+    "at": "2026-12-02T22:53:59.775Z"
+  },
+  "artifacts-b#0": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-b#2": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-b#3": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-b#4": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-b#6": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-b#7": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-b#8": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-b#9": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-b#11": {
+    "verdict": "REJECTED",
+    "notes": "no star on the cap: a plain mortarboard",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-b#12": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-b#14": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-b#15": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-c#0": {
+    "verdict": "ACCEPTED",
+    "notes": "manhole-cover: a dark iron disc with a raised criss-cross grid and a rusty rim: heavy, unlike the shiny Pot Lid",
+    "at": "2026-12-02T22:53:59.825Z"
+  },
+  "artifacts-c#5": {
+    "verdict": "ACCEPTED",
+    "notes": "second-best-breastplate: a dented steel breastplate with brown leather straps and a riveted patch: second best",
+    "at": "2026-12-02T22:53:59.874Z"
+  },
+  "artifacts-c#10": {
+    "verdict": "ACCEPTED",
+    "notes": "fob-chain: a gold watch chain with a T-bar and a small gold fob watch: Clock gold, unlike the silver icy Winter's Pocket Watch",
+    "at": "2026-12-02T22:53:59.921Z"
+  },
+  "artifacts-c#14": {
+    "verdict": "ACCEPTED",
+    "notes": "lucky-penny: a copper coin tilted to show its rim and thickness: plainly a coin at half size, not a plate",
+    "at": "2026-12-02T22:53:59.969Z"
+  },
+  "artifacts-c#1": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-c#2": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-c#3": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-c#4": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-c#6": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-c#7": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-c#8": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-c#9": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-c#11": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-c#12": {
+    "verdict": "REJECTED",
+    "notes": "a flat copper disc: reads as a plate or a cookie at half size",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-c#13": {
+    "verdict": "REJECTED",
+    "notes": "the embossed blob reads as a stain",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-c#15": {
+    "verdict": "REJECTED",
+    "notes": "red glassy stripes: reads as a sweet",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-d#0": {
+    "verdict": "ACCEPTED",
+    "notes": "star-chart-robe: a hooded deep blue robe with gold constellations and a gold hem: clothing, where the folded takes read as a book or a blanket",
+    "at": "2026-12-02T22:54:00.017Z"
+  },
+  "artifacts-d#7": {
+    "verdict": "ACCEPTED",
+    "notes": "mourning-brooch: an ornate silver frame round a big plum gem: a brooch, Hush plum",
+    "at": "2026-12-02T22:54:00.066Z"
+  },
+  "artifacts-d#8": {
+    "verdict": "ACCEPTED",
+    "notes": "knuckle-dusters: brass knuckle-dusters, four finger rings and a grip bar, a shine",
+    "at": "2026-12-02T22:54:00.112Z"
+  },
+  "artifacts-d#12": {
+    "verdict": "ACCEPTED",
+    "notes": "brass-bugle: a brass army bugle with a red cord and tassels",
+    "at": "2026-12-02T22:54:00.159Z"
+  },
+  "artifacts-d#1": {
+    "verdict": "REJECTED",
+    "notes": "folded robe reads as a book",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-d#2": {
+    "verdict": "REJECTED",
+    "notes": "folded robe reads as a blanket",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-d#3": {
+    "verdict": "REJECTED",
+    "notes": "folded robe reads as a blanket",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-d#4": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-d#5": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-d#6": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-d#9": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-d#10": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-d#11": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-d#13": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-d#14": {
+    "verdict": "REJECTED",
+    "notes": "a valved trumpet, not a bugle",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-d#15": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-e#1": {
+    "verdict": "ACCEPTED",
+    "notes": "lightning-glass-bead: a clear glass bead with a red-orange bolt inside on a grey cord: Storm, readable on dark",
+    "at": "2026-12-02T22:54:00.206Z"
+  },
+  "artifacts-e#4": {
+    "verdict": "ACCEPTED",
+    "notes": "regimental-sash: a red sash with gold fringe and gold medals on both ends",
+    "at": "2026-12-02T22:54:00.251Z"
+  },
+  "artifacts-e#11": {
+    "verdict": "ACCEPTED",
+    "notes": "signet-of-the-minor-office: a chunky gold signet ring with a blue shield on its face",
+    "at": "2026-12-02T22:54:00.299Z"
+  },
+  "artifacts-e#12": {
+    "verdict": "ACCEPTED",
+    "notes": "spyglass: a brass spyglass pulled out to three sections, diagonal, a blue lens",
+    "at": "2026-12-02T22:54:00.344Z"
+  },
+  "artifacts-e#0": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-e#2": {
+    "verdict": "REJECTED",
+    "notes": "black cord sinks into a dark panel",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-e#3": {
+    "verdict": "REJECTED",
+    "notes": "black cord sinks into a dark panel; the bolt reads as a red squiggle",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-e#5": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-e#6": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-e#7": {
+    "verdict": "REJECTED",
+    "notes": "crossed like an awareness ribbon, not a sash",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-e#8": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-e#9": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-e#10": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-e#13": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-e#14": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-e#15": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-f#1": {
+    "verdict": "ACCEPTED",
+    "notes": "four-leaf-buttonhole: a green four-leaf clover on a red rosette with ribbon tails and a silver pin",
+    "at": "2026-12-02T22:54:00.390Z"
+  },
+  "artifacts-f#5": {
+    "verdict": "ACCEPTED",
+    "notes": "clerks-cape: a short grey cape with a stiff collar, a brass clasp and a white quill pinned on",
+    "at": "2026-12-02T22:54:00.435Z"
+  },
+  "artifacts-f#8": {
+    "verdict": "ACCEPTED",
+    "notes": "moneylenders-ring: a gold ring set with a gold coin, sparkles: unlike the blue-shield Signet",
+    "at": "2026-12-02T22:54:00.481Z"
+  },
+  "artifacts-f#14": {
+    "verdict": "ACCEPTED",
+    "notes": "thermos-of-strong-tea: a red tartan thermos with its cup of brown tea steaming",
+    "at": "2026-12-02T22:54:00.527Z"
+  },
+  "artifacts-f#0": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-f#2": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-f#3": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-f#4": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-f#6": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-f#7": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-f#9": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-f#10": {
+    "verdict": "REJECTED",
+    "notes": "the fat ring reads as a gold lump at half size",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-f#11": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-f#12": {
+    "verdict": "REJECTED",
+    "notes": "the steam curl reads as a question mark",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-f#13": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-f#15": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-g#0": {
+    "verdict": "ACCEPTED",
+    "notes": "oilskin-of-deep-pockets: a bright yellow hooded oilskin with big patch pockets and black buttons",
+    "at": "2026-12-02T22:54:00.574Z"
+  },
+  "artifacts-g#4": {
+    "verdict": "ACCEPTED",
+    "notes": "seven-furlong-boots: tall green boots with turned-up pointed toes, gold buckles and a dust puff: fairy-tale far-striding boots",
+    "at": "2026-12-02T22:54:00.619Z"
+  },
+  "artifacts-g#13": {
+    "verdict": "ACCEPTED",
+    "notes": "brass-sextant: a brass sextant frame with its arc and a little telescope: unlike the Spyglass tube",
+    "at": "2026-12-02T22:54:00.666Z"
+  },
+  "artifacts-g#1": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-g#2": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-g#3": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-g#5": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-g#6": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-g#7": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-g#8": {
+    "verdict": "REJECTED",
+    "notes": "a red ribbon curl: a bookmark alone reads as a sash or a snake at half size (re-rolled)",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-g#9": {
+    "verdict": "REJECTED",
+    "notes": "a red ribbon curl: reads as a sash or a snake at half size",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-g#10": {
+    "verdict": "REJECTED",
+    "notes": "a red ribbon curl: reads as a sash or a snake at half size",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-g#11": {
+    "verdict": "REJECTED",
+    "notes": "a red ribbon curl: reads as a sash or a snake at half size",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-g#12": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-g#14": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-g#15": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-h#3": {
+    "verdict": "ACCEPTED",
+    "notes": "sensible-shoes: plain brown low lace-up shoes with thick soles: shoes, not the boots of Wayfaring or the green Seven-Furlong Boots",
+    "at": "2026-12-02T22:54:00.713Z"
+  },
+  "artifacts-h#4": {
+    "verdict": "ACCEPTED",
+    "notes": "captains-tricorne: a navy tricorne with gold braid and a tall white feather",
+    "at": "2026-12-02T22:54:00.759Z"
+  },
+  "artifacts-h#8": {
+    "verdict": "ACCEPTED",
+    "notes": "mermaids-comb: a pink scallop-shell comb with a pearl",
+    "at": "2026-12-02T22:54:00.803Z"
+  },
+  "artifacts-h#12": {
+    "verdict": "ACCEPTED",
+    "notes": "sextons-spade: a grey iron spade with a clump of earth and a T grip, diagonal: a gravedigger's tool",
+    "at": "2026-12-02T22:54:00.849Z"
+  },
+  "artifacts-h#0": {
+    "verdict": "REJECTED",
+    "notes": "ankle boots: too close to the Wayfaring skill boots",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-h#1": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-h#2": {
+    "verdict": "REJECTED",
+    "notes": "tall boots, not shoes",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-h#5": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-h#6": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-h#7": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-h#9": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-h#10": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-h#11": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-h#13": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-h#14": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-h#15": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-i#5": {
+    "verdict": "ACCEPTED",
+    "notes": "the-bellhops-cap: a red pillbox cap with a gold band, gold buttons and a chin strap",
+    "at": "2026-12-02T22:54:00.893Z"
+  },
+  "artifacts-i#9": {
+    "verdict": "ACCEPTED",
+    "notes": "tinderbox: an open tin box with a flint, a C-shaped striker and bright orange sparks",
+    "at": "2026-12-02T22:54:00.942Z"
+  },
+  "artifacts-i#12": {
+    "verdict": "ACCEPTED",
+    "notes": "watering-can: a green watering can with a long spout sprinkling blue drops",
+    "at": "2026-12-02T22:54:00.988Z"
+  },
+  "artifacts-i#0": {
+    "verdict": "REJECTED",
+    "notes": "green rubber boots: at half size the same green pair as the Seven-Furlong Boots (re-rolled in red)",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-i#1": {
+    "verdict": "REJECTED",
+    "notes": "green rubber boots: at half size the same green pair as the Seven-Furlong Boots (re-rolled in red)",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-i#2": {
+    "verdict": "REJECTED",
+    "notes": "green rubber boots: at half size the same green pair as the Seven-Furlong Boots (re-rolled in red)",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-i#3": {
+    "verdict": "REJECTED",
+    "notes": "green rubber boots: at half size the same green pair as the Seven-Furlong Boots (re-rolled in red)",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-i#4": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-i#6": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-i#7": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-i#8": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-i#10": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-i#11": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-i#13": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-i#14": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-i#15": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-j#0": {
+    "verdict": "ACCEPTED",
+    "notes": "gardeners-apron: a green apron with its neck strap and ties, a trowel and a seed packet in the pocket",
+    "at": "2026-12-02T22:54:01.035Z"
+  },
+  "artifacts-j#1": {
+    "verdict": "ACCEPTED",
+    "notes": "hedge-clipper-shears: long shears open in an X, steel blades, red handles, a green leaf",
+    "at": "2026-12-02T22:54:01.081Z"
+  },
+  "artifacts-j#2": {
+    "verdict": "ACCEPTED",
+    "notes": "cider-flask: a round brown clay jug with a cork and a red apple on its belly",
+    "at": "2026-12-02T22:54:01.127Z"
+  },
+  "artifacts-j#6": {
+    "verdict": "ACCEPTED",
+    "notes": "notarys-seal: a blue-handled seal stamp on a brass base with a blob of red wax",
+    "at": "2026-12-02T22:54:01.174Z"
+  },
+  "artifacts-j#3": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-j#4": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-j#5": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-j#7": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-j#8": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-j#9": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-j#10": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-j#11": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-j#12": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-j#13": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-j#14": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-j#15": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-k#6": {
+    "verdict": "ACCEPTED",
+    "notes": "umbrella-of-state: an open red and gold royal parasol with gold fringe, a gold knob and a curved handle",
+    "at": "2026-12-02T22:54:01.222Z"
+  },
+  "artifacts-k#8": {
+    "verdict": "ACCEPTED",
+    "notes": "lightning-rod: an iron rod with a copper tip crackling with yellow sparks, diagonal",
+    "at": "2026-12-02T22:54:01.265Z"
+  },
+  "artifacts-k#12": {
+    "verdict": "ACCEPTED",
+    "notes": "pressed-olive-branch: a silvery green olive branch with dark olives tied with a blue Accord ribbon",
+    "at": "2026-12-02T22:54:01.311Z"
+  },
+  "artifacts-k#0": {
+    "verdict": "REJECTED",
+    "notes": "green with spikes: reads as a cactus",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-k#1": {
+    "verdict": "REJECTED",
+    "notes": "a green vest with thorns: at half size the same green garment as the Gardener's Apron (re-rolled in brown leather)",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-k#2": {
+    "verdict": "REJECTED",
+    "notes": "reads as a cactus at half size",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-k#3": {
+    "verdict": "REJECTED",
+    "notes": "reads as a green rag at half size",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-k#4": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-k#5": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-k#7": {
+    "verdict": "REJECTED",
+    "notes": "dark fringe reads as a jellyfish at half size",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-k#9": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-k#10": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-k#11": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-k#13": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-k#14": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-k#15": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-l#2": {
+    "verdict": "ACCEPTED",
+    "notes": "drum-majors-baton: a silver baton wound with blue cord and a big gold ball, diagonal",
+    "at": "2026-12-02T22:54:01.358Z"
+  },
+  "artifacts-l#5": {
+    "verdict": "ACCEPTED",
+    "notes": "metronome-spurs: a pair of gold spurs with spiky star wheels on brown straps",
+    "at": "2026-12-02T22:54:01.403Z"
+  },
+  "artifacts-l#8": {
+    "verdict": "ACCEPTED",
+    "notes": "bailiffs-greatcoat: a long grey-blue double-breasted greatcoat with brass buttons and a high collar",
+    "at": "2026-12-02T22:54:01.449Z"
+  },
+  "artifacts-l#12": {
+    "verdict": "ACCEPTED",
+    "notes": "bloodstone-ring: a silver ring with a big dark red speckled stone: bloodstone, unlike the gold rings",
+    "at": "2026-12-02T22:54:01.496Z"
+  },
+  "artifacts-l#0": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-l#1": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-l#3": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-l#4": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-l#6": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-l#7": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-l#9": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-l#10": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-l#11": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-l#13": {
+    "verdict": "REJECTED",
+    "notes": "a bright red ruby, not a bloodstone",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-l#14": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-l#15": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-m#0": {
+    "verdict": "ACCEPTED",
+    "notes": "felt-slippers-of-the-night-shift: a pair of soft blue felt slippers with yellow crescent moons",
+    "at": "2026-12-02T22:54:01.541Z"
+  },
+  "artifacts-m#4": {
+    "verdict": "ACCEPTED",
+    "notes": "leaky-bucket: a hooped wooden bucket with a handle, water squirting from holes on both sides",
+    "at": "2026-12-02T22:54:01.590Z"
+  },
+  "artifacts-m#8": {
+    "verdict": "ACCEPTED",
+    "notes": "whetstone-pendant: a grey whetstone on a leather cord with a tiny dagger hanging beside it",
+    "at": "2026-12-02T22:54:01.639Z"
+  },
+  "artifacts-m#14": {
+    "verdict": "ACCEPTED",
+    "notes": "flypaper-ribbon: a curling yellow flypaper strip from a red cap with grey flies stuck on it",
+    "at": "2026-12-02T22:54:01.688Z"
+  },
+  "artifacts-m#1": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-m#2": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-m#3": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-m#5": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-m#6": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-m#7": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-m#9": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-m#10": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-m#11": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-m#12": {
+    "verdict": "REJECTED",
+    "notes": "a flat strip reads as a banana or cheese",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-m#13": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-m#15": {
+    "verdict": "REJECTED",
+    "notes": "a lumpy strip reads as a cheese",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-n#0": {
+    "verdict": "ACCEPTED",
+    "notes": "pocket-boiler: a round copper boiler with brass bands, a glowing firebox, a chimney with a white puff and a strap",
+    "at": "2026-12-02T22:54:01.735Z"
+  },
+  "artifacts-n#4": {
+    "verdict": "ACCEPTED",
+    "notes": "ship-in-a-bottle: a corked bottle on its side with a white-sailed ship inside",
+    "at": "2026-12-02T22:54:01.782Z"
+  },
+  "artifacts-n#9": {
+    "verdict": "ACCEPTED",
+    "notes": "ships-anchor: a chunky blue-grey anchor wound with brown rope, tilted; its grey shine keeps it on a dark panel",
+    "at": "2026-12-02T22:54:01.828Z"
+  },
+  "artifacts-n#13": {
+    "verdict": "ACCEPTED",
+    "notes": "conch-of-the-deep: a striped spiral conch with a glossy pink mouth",
+    "at": "2026-12-02T22:54:01.875Z"
+  },
+  "artifacts-n#1": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-n#2": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-n#3": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-n#5": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-n#6": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-n#7": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-n#8": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-n#10": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-n#11": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-n#12": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-n#14": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-n#15": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-o#1": {
+    "verdict": "ACCEPTED",
+    "notes": "corsairs-cutlass: two crossed broad cutlasses with gold guards tied by a red knot: pirate steel, not the single Tin Sabre",
+    "at": "2026-12-02T22:54:01.923Z"
+  },
+  "artifacts-o#6": {
+    "verdict": "ACCEPTED",
+    "notes": "the-albatross: a white sea bird with spread wings and an orange beak, a heavy rope round its neck",
+    "at": "2026-12-02T22:54:01.971Z"
+  },
+  "artifacts-o#8": {
+    "verdict": "ACCEPTED",
+    "notes": "iou-pad: a little notepad with its red cover flipped over, a pencil and a sickly green stain",
+    "at": "2026-12-02T22:54:02.017Z"
+  },
+  "artifacts-o#12": {
+    "verdict": "ACCEPTED",
+    "notes": "signal-lantern: a brass lantern glowing bright yellow with short light rays",
+    "at": "2026-12-02T22:54:02.063Z"
+  },
+  "artifacts-o#0": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-o#2": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-o#3": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-o#4": {
+    "verdict": "REJECTED",
+    "notes": "a sitting white bird reads as a duck",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-o#5": {
+    "verdict": "REJECTED",
+    "notes": "a sitting white bird reads as a duck",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-o#7": {
+    "verdict": "REJECTED",
+    "notes": "a sitting white bird reads as a duck",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-o#9": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-o#10": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-o#11": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-o#13": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-o#14": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-o#15": {
+    "verdict": "REJECTED",
+    "notes": "no glow: an unlit cage",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-p#2": {
+    "verdict": "ACCEPTED",
+    "notes": "coat-of-embers: a dark red long coat with flames on its hem and sickly green smoke",
+    "at": "2026-12-02T22:54:02.109Z"
+  },
+  "artifacts-p#7": {
+    "verdict": "ACCEPTED",
+    "notes": "sleeping-cap-of-the-night-watch: a drooping blue and white striped nightcap with a white pompom, no head",
+    "at": "2026-12-02T22:54:02.154Z"
+  },
+  "artifacts-p#9": {
+    "verdict": "ACCEPTED",
+    "notes": "ball-and-chain: a grey iron ball with sickly green rust on a chain with an open shackle; its shine keeps it on a dark panel",
+    "at": "2026-12-02T22:54:02.201Z"
+  },
+  "artifacts-p#12": {
+    "verdict": "ACCEPTED",
+    "notes": "the-thirteenth-chime: a dark wooden mantel clock with a brass bell ringing sickly green light, hands at midnight",
+    "at": "2026-12-02T22:54:02.247Z"
+  },
+  "artifacts-p#0": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-p#1": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-p#3": {
+    "verdict": "REJECTED",
+    "notes": "no embers: a plain red coat",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-p#4": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-p#5": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-p#6": {
+    "verdict": "REJECTED",
+    "notes": "a green halo round the cap reads as a selection outline",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-p#8": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-p#10": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-p#11": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-p#13": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-p#14": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-p#15": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-q#3": {
+    "verdict": "ACCEPTED",
+    "notes": "the-upper-bulb: one hourglass bulb with a gold cap and ring, sand trickling out of its open neck below: half an hourglass, not a potion",
+    "at": "2026-12-02T22:54:02.296Z"
+  },
+  "artifacts-q#6": {
+    "verdict": "ACCEPTED",
+    "notes": "the-drowned-mans-locket: a silver oval locket wrapped in pale green seaweed with water drops: not the gold Sealing-Wax Locket",
+    "at": "2026-12-02T22:54:02.343Z"
+  },
+  "artifacts-q#8": {
+    "verdict": "ACCEPTED",
+    "notes": "the-gloves-thumb: a golden armoured thumb of jointed plates with a red gem",
+    "at": "2026-12-02T22:54:02.389Z"
+  },
+  "artifacts-q#12": {
+    "verdict": "ACCEPTED",
+    "notes": "dog-eared-map: a parchment map with a dotted path and a red X, a corner folded down",
+    "at": "2026-12-02T22:54:02.437Z"
+  },
+  "artifacts-q#0": {
+    "verdict": "REJECTED",
+    "notes": "a round flask of sand reads as a potion",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-q#1": {
+    "verdict": "REJECTED",
+    "notes": "reads as a green potion",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-q#2": {
+    "verdict": "REJECTED",
+    "notes": "reads as a green potion",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-q#4": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-q#5": {
+    "verdict": "REJECTED",
+    "notes": "wrapped in grey strands: the locket is lost at half size",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-q#7": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-q#9": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-q#10": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-q#11": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-q#13": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-q#14": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-q#15": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-r#4": {
+    "verdict": "ACCEPTED",
+    "notes": "the-odd-cufflink: one gold cufflink with a square red gem and its swivel bar: unlike the rings",
+    "at": "2026-12-02T22:54:02.484Z"
+  },
+  "artifacts-r#9": {
+    "verdict": "ACCEPTED",
+    "notes": "the-lower-bulb: a glass bowl of gold sand on a gold foot: the bottom of an hourglass, unlike the Upper Bulb",
+    "at": "2026-12-02T22:54:02.531Z"
+  },
+  "artifacts-r#12": {
+    "verdict": "ACCEPTED",
+    "notes": "the-quill: a big white quill, diagonal, its tip dipped in blue ink with a drop",
+    "at": "2026-12-02T22:54:02.579Z"
+  },
+  "artifacts-r#0": {
+    "verdict": "REJECTED",
+    "notes": "a folded red cloth reads as a rag or a towel, not part of a glove (re-rolled as a glove-shaped lining)",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-r#1": {
+    "verdict": "REJECTED",
+    "notes": "a folded red cloth reads as a rag or a towel, not part of a glove (re-rolled as a glove-shaped lining)",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-r#2": {
+    "verdict": "REJECTED",
+    "notes": "a folded red cloth reads as a rag or a towel, not part of a glove (re-rolled as a glove-shaped lining)",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-r#3": {
+    "verdict": "REJECTED",
+    "notes": "a folded red cloth reads as a rag or a towel, not part of a glove (re-rolled as a glove-shaped lining)",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-r#5": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-r#6": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-r#7": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-r#8": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-r#10": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-r#11": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-r#13": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-r#14": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-r#15": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-s#0": {
+    "verdict": "ACCEPTED",
+    "notes": "a-pinch-of-sand: a little open pouch spilling a heap of glittering gold sand",
+    "at": "2026-12-02T22:54:02.625Z"
+  },
+  "artifacts-s#5": {
+    "verdict": "ACCEPTED",
+    "notes": "the-blotter: a wooden rocker blotter with a brass knob over pink blotting paper smudged with blue ink",
+    "at": "2026-12-02T22:54:02.672Z"
+  },
+  "artifacts-s#9": {
+    "verdict": "ACCEPTED",
+    "notes": "the-unsigned-treaty: a cream scroll with blank ruled lines, a red wax seal and a blue ribbon",
+    "at": "2026-12-02T22:54:02.716Z"
+  },
+  "artifacts-s#1": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-s#2": {
+    "verdict": "REJECTED",
+    "notes": "the dark pouch sinks into a dark panel",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-s#3": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-s#4": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-s#6": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-s#7": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-s#8": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-s#10": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-s#11": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-s#12": {
+    "verdict": "REJECTED",
+    "notes": "a grey shovel with a wooden handle: at half size the same tool as the Sexton's Spade (re-rolled folded, in olive green)",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-s#13": {
+    "verdict": "REJECTED",
+    "notes": "a grey shovel with a wooden handle: at half size the same tool as the Sexton's Spade (re-rolled folded, in olive green)",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-s#14": {
+    "verdict": "REJECTED",
+    "notes": "a grey shovel with a wooden handle: at half size the same tool as the Sexton's Spade (re-rolled folded, in olive green)",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-s#15": {
+    "verdict": "REJECTED",
+    "notes": "a grey shovel with a wooden handle: at half size the same tool as the Sexton's Spade (re-rolled folded, in olive green)",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-t#2": {
+    "verdict": "ACCEPTED",
+    "notes": "the-torn-corner: a ragged torn scrap of a page corner with a gold glint",
+    "at": "2026-12-02T22:54:02.763Z"
+  },
+  "artifacts-t#4": {
+    "verdict": "ACCEPTED",
+    "notes": "bookbinders-thread: a wooden spool of red thread with a threaded silver needle",
+    "at": "2026-12-02T22:54:02.810Z"
+  },
+  "artifacts-t#9": {
+    "verdict": "ACCEPTED",
+    "notes": "bottled-cheer: a bottle of pink fizz bubbling over, its cork popping",
+    "at": "2026-12-02T22:54:02.856Z"
+  },
+  "artifacts-t#14": {
+    "verdict": "ACCEPTED",
+    "notes": "jar-of-fair-chances: a corked glass jar of white dice with a green ribbon: luck without the clover",
+    "at": "2026-12-02T22:54:02.903Z"
+  },
+  "artifacts-t#0": {
+    "verdict": "REJECTED",
+    "notes": "a smooth wedge reads as a cheese or a nacho",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-t#1": {
+    "verdict": "REJECTED",
+    "notes": "reads as a cloth with crumbs",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-t#3": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-t#5": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-t#6": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-t#7": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-t#8": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-t#10": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-t#11": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-t#12": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-t#13": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-t#15": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-u#3": {
+    "verdict": "ACCEPTED",
+    "notes": "the-missing-page: an open book with a ragged torn stub glowing gold where the page was",
+    "at": "2026-12-02T22:54:02.952Z"
+  },
+  "artifacts-u#4": {
+    "verdict": "ACCEPTED",
+    "notes": "road-cordial: an orange flask bound with brown leather straps and a carrying strap, a screw cap",
+    "at": "2026-12-02T22:54:02.999Z"
+  },
+  "artifacts-u#10": {
+    "verdict": "ACCEPTED",
+    "notes": "fire-eaters-draught: a square red potion with a flame burning from its neck: unlike the round Blue Tonic",
+    "at": "2026-12-02T22:54:03.047Z"
+  },
+  "artifacts-u#12": {
+    "verdict": "ACCEPTED",
+    "notes": "keystone: a wedge of carved sandstone with a big red gem in a gold setting",
+    "at": "2026-12-02T22:54:03.096Z"
+  },
+  "artifacts-u#0": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-u#1": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-u#2": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-u#5": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-u#6": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-u#7": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-u#8": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-u#9": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-u#11": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-u#13": {
+    "verdict": "REJECTED",
+    "notes": "carved marks on the stone read as writing",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-u#14": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-u#15": {
+    "verdict": "REJECTED",
+    "notes": "carved marks on the stone read as writing",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-v#0": {
+    "verdict": "ACCEPTED",
+    "notes": "witch-hazel: a square green apothecary bottle with a twig of yellow witch-hazel flowers",
+    "at": "2026-12-02T22:54:03.143Z"
+  },
+  "artifacts-v#4": {
+    "verdict": "ACCEPTED",
+    "notes": "letter-of-safe-conduct: a cream envelope with a big red wax seal and a white ribbon",
+    "at": "2026-12-02T22:54:03.189Z"
+  },
+  "artifacts-v#8": {
+    "verdict": "ACCEPTED",
+    "notes": "the-second-left-glove: a brown leather glove with a gold cuff in gold sparkles; the gold keeps it on a dark panel",
+    "at": "2026-12-02T22:54:03.234Z"
+  },
+  "artifacts-v#13": {
+    "verdict": "ACCEPTED",
+    "notes": "the-hourglass-with-no-bottom: a gold hourglass with no bottom, its sand pouring out endlessly",
+    "at": "2026-12-02T22:54:03.282Z"
+  },
+  "artifacts-v#1": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-v#2": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-v#3": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-v#5": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-v#6": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-v#7": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-v#9": {
+    "verdict": "REJECTED",
+    "notes": "a clenched fist reads as a hand, not a glove",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-v#10": {
+    "verdict": "REJECTED",
+    "notes": "a pointing glove reads as a hand",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-v#11": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-v#12": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-v#14": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-v#15": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-w#2": {
+    "verdict": "ACCEPTED",
+    "notes": "late-harvest-cordial: a gold faceted bottle of cordial with ears of wheat tied round its neck",
+    "at": "2026-12-02T22:54:03.329Z"
+  },
+  "artifacts-w#6": {
+    "verdict": "ACCEPTED",
+    "notes": "elixir-of-hindsight: a swirled purple bottle with a round stopper and white mist curling back round it",
+    "at": "2026-12-02T22:54:03.375Z"
+  },
+  "artifacts-w#10": {
+    "verdict": "ACCEPTED",
+    "notes": "treaty-ink: a square glass inkwell of deep blue ink with a gold lid and a drip: not the round Blue Tonic",
+    "at": "2026-12-02T22:54:03.422Z"
+  },
+  "artifacts-w#15": {
+    "verdict": "ACCEPTED",
+    "notes": "the-unspent-page: a single glowing golden page with sparkles",
+    "at": "2026-12-02T22:54:03.470Z"
+  },
+  "artifacts-w#0": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-w#1": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-w#3": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-w#4": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-w#5": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-w#7": {
+    "verdict": "REJECTED",
+    "notes": "the bottle twists into a pretzel",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-w#8": {
+    "verdict": "REJECTED",
+    "notes": "a round blue bottle: at half size the same as the Blue Tonic",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-w#9": {
+    "verdict": "REJECTED",
+    "notes": "a round blue bottle: at half size the same as the Blue Tonic",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-w#11": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-w#12": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-w#13": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-w#14": {
+    "verdict": "REJECTED",
+    "notes": "a curled page reads as a moon",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-x#9": {
+    "verdict": "ACCEPTED",
+    "notes": "scholars-bookmark: a red ribbon bookmark with a gold tassel hanging from a small closed green book: the bookmark reads because of its book",
+    "at": "2026-12-02T22:54:03.515Z"
+  },
+  "artifacts-x#1": {
+    "verdict": "ACCEPTED",
+    "notes": "galoshes: a pair of shiny red rubber galoshes with mud splashes: no longer the green pair of the Seven-Furlong Boots",
+    "at": "2026-12-02T22:54:03.560Z"
+  },
+  "artifacts-x#2": {
+    "verdict": "ACCEPTED",
+    "notes": "thornmail-vest: a brown leather vest with a collar wrapped in green thorny brambles: a garment, not a cactus, and not the green apron",
+    "at": "2026-12-02T22:54:03.605Z"
+  },
+  "artifacts-x#0": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-x#3": {
+    "verdict": "REJECTED",
+    "notes": "the tassel is missing",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-x#4": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-x#5": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-x#6": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-x#7": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-x#8": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-x#10": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-x#11": {
+    "verdict": "REJECTED",
+    "notes": "vines without thorns: a plain vest",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-x#12": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-x#13": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-x#14": {
+    "verdict": "REJECTED",
+    "notes": "the dark vest sinks into a dark panel",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-x#15": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-y#4": {
+    "verdict": "ACCEPTED",
+    "notes": "the-gloves-lining: a flat red silk inner glove with gold seams, fingers spread: the lining of a glove, unlike the brown Second Left Glove",
+    "at": "2026-12-02T22:54:03.651Z"
+  },
+  "artifacts-y#0": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-y#1": {
+    "verdict": "REJECTED",
+    "notes": "the folded olive shovel reads as a shield, a bag or a canteen, not a shovel (re-rolled)",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-y#2": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-y#3": {
+    "verdict": "REJECTED",
+    "notes": "the folded olive shovel reads as a shield, a bag or a canteen, not a shovel (re-rolled)",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-y#5": {
+    "verdict": "REJECTED",
+    "notes": "the folded olive shovel reads as a shield, a bag or a canteen, not a shovel (re-rolled)",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-y#6": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-y#7": {
+    "verdict": "REJECTED",
+    "notes": "the folded olive shovel reads as a shield, a bag or a canteen, not a shovel (re-rolled)",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-y#8": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-y#9": {
+    "verdict": "REJECTED",
+    "notes": "the folded olive shovel reads as a shield, a bag or a canteen, not a shovel (re-rolled)",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-y#10": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-y#11": {
+    "verdict": "REJECTED",
+    "notes": "the folded olive shovel reads as a shield, a bag or a canteen, not a shovel (re-rolled)",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-y#12": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-y#13": {
+    "verdict": "REJECTED",
+    "notes": "the folded olive shovel reads as a shield, a bag or a canteen, not a shovel (re-rolled)",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-y#14": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-y#15": {
+    "verdict": "REJECTED",
+    "notes": "the folded olive shovel reads as a shield, a bag or a canteen, not a shovel (re-rolled)",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-z#1": {
+    "verdict": "ACCEPTED",
+    "notes": "collapsible-shovel: a small bright steel shovel blade on an olive handle with a big brass hinge and a canvas strap: a folding camp tool, unlike the Sexton's Spade",
+    "at": "2026-12-02T22:54:03.699Z"
+  },
+  "artifacts-z#0": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-z#2": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-z#3": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-z#4": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-z#5": {
+    "verdict": "REJECTED",
+    "notes": "the narrow blade reads as a trowel or a dagger",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-z#6": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-z#7": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-z#8": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-z#9": {
+    "verdict": "REJECTED",
+    "notes": "the pointed blade reads as a spear head",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-z#10": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-z#11": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-z#12": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-z#13": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-z#14": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  },
+  "artifacts-z#15": {
+    "verdict": "REJECTED",
+    "notes": "spare take: its subject is covered by a clearer accepted take of this recipe",
+    "at": "2026-12-02T22:53:59.365Z"
+  }
+}

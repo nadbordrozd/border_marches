@@ -620,7 +620,12 @@ const ICON_SEED = `
     if (at >= 0) h.worn[at] = id;
     else loose.push(id);
   }
-  h.backpack = [...loose, ...h.backpack.filter((id) => !bigArts.includes(id))];
+  // Every artifact is redrawn (bead bzc.236): a spread of twelve, the
+  // backpack's size, from trinkets to Marvels and consumables.
+  const spread = loose.length > 12
+    ? Array.from({ length: 12 }, (_, i) => loose[Math.floor((i * loose.length) / 12)])
+    : loose;
+  h.backpack = [...spread, ...h.backpack.filter((id) => !bigArts.includes(id))].slice(0, 12);
 `;
 
 /** A neutral guard moved next to player 0's first hero (prebattle). */

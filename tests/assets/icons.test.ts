@@ -110,9 +110,20 @@ describe("content icons", () => {
       expect(small.w).toBe(32);
     }
     // An id without a redraw asked for 64 gets its 32 px symbol.
-    expect(iconFor("artifact", "pot-lid", 64).asset.w).toBe(32);
+    const condition = iconIds("condition")[0]!;
+    expect(iconFor("condition", condition, 64).asset.w).toBe(32);
     // A redrawn spell keeps its school frame.
     expect(iconFor("spell", "Wildfire").frame).toBe(ICON_FRAMES.storm);
+  });
+
+  it("draws every artifact at 64 px (bead bzc.236)", () => {
+    expect([...(ICONS_64.artifact ?? [])].sort()).toEqual(
+      [...iconIds("artifact")].sort(),
+    );
+    for (const id of iconIds("artifact"))
+      expect(iconFor("artifact", id).asset.path).toBe(
+        `assets/icons/artifacts-64/${id}.png`,
+      );
   });
 
   it("accepts catalogue names and gives frames by school and grade", () => {

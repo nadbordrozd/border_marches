@@ -1,0 +1,944 @@
+{
+  "set": "icons-64-artifacts",
+  "bead": "border_marches-bzc.236",
+  "class": "icons",
+  "exploration": false,
+  "_doc": "Every artifact icon redrawn at 64 x 64 (bead bzc.236, the batch of docs/art/classes/icons.md 'Icons at 64 px'), with the stable recipe of set icons-64 (bead bzc.233): generate-image-v2 at native size, 16 candidates a call, 4 subjects a call, the accepted 64 px pickup chest as style image for outline, pixel size, shading and viewing angle only. Its own set so the parallel spell and skill batches merge without touching it. Recipes are never edited after generation: add a new id (new seed) instead. '@name' values come from shared.",
+  "shared": {
+    "styleChest": {
+      "file": "art/masters/big-pickups/treasures-a-0.png",
+      "usage": "copy only the thick black outline, the pixel size, the chunky shapes, the flat shading with one shadow tone and one highlight and the slightly-from-above front viewing angle; not the subject, not the colours and not the layout"
+    },
+    "styleOpts": {
+      "color_palette": false,
+      "outline": true,
+      "detail": true,
+      "shading": true
+    }
+  },
+  "defaults": {
+    "endpoint": "generate-image-v2",
+    "fragments": [
+      "style",
+      "light-south-west",
+      "class-icon-64"
+    ],
+    "noBackground": true,
+    "styleImage": "@styleChest",
+    "styleOptions": "@styleOpts"
+  },
+  "recipes": [
+    {
+      "id": "artifacts-a",
+      "concept": "ARTIFACTS (parade-sword pot-lid reading-glasses sprig-pendant)",
+      "width": 64,
+      "height": 64,
+      "seed": 23601,
+      "covers": [
+        "parade-sword",
+        "pot-lid",
+        "reading-glasses",
+        "sprig-pendant"
+      ],
+      "subject": "Subject: one magic item from a hero's backpack, each image a different one of these 4 things, each about equally often: (1) a straight shiny steel parade sword lying diagonally from the bottom left to the top right, a bright silver blade #d8e0e8, an ornate gold #e8b923 cross guard and pommel, a red #c0392b tassel hanging from the hilt; (2) a round dented grey tin cooking-pot lid #9aa4ae seen from slightly above, a white shine, a black knob handle on top, used as a little shield; (3) a pair of round reading spectacles with thin gold #d4a017 rims, pale blue #cfe8ff glass lenses with a white shine, the arms folded; (4) a pendant on a brown cord: a fresh green #4caf50 sprig with three leaves and a tiny white flower set in a little gold clasp."
+    },
+    {
+      "id": "artifacts-b",
+      "concept": "ARTIFACTS (ringmasters-whip tollgate-door thinking-cap sealing-wax-locket)",
+      "width": 64,
+      "height": 64,
+      "seed": 23602,
+      "covers": [
+        "ringmasters-whip",
+        "tollgate-door",
+        "thinking-cap",
+        "sealing-wax-locket"
+      ],
+      "subject": "Subject: one magic item from a hero's backpack, each image a different one of these 4 things, each about equally often: (1) a circus ringmaster's whip lying diagonally, a short gold #e8b923 handle, the long lash striped red #d9472b and white curling round in a loop; (2) a small square wooden door #a0703c with two black iron bands and rivets, a little barred window and a round iron ring handle, used as a shield; (3) an empty soft blue #3f7fd9 scholar's cap with a big yellow #ffd23f star stitched on its front and a gold tassel dangling from the top, no head under it; (4) a gold #e8b923 heart-shaped locket on a thin gold chain, a fat red #c0392b blob of sealing wax pressed on its front."
+    },
+    {
+      "id": "artifacts-c",
+      "concept": "ARTIFACTS (manhole-cover second-best-breastplate fob-chain lucky-penny)",
+      "width": 64,
+      "height": 64,
+      "seed": 23603,
+      "covers": [
+        "manhole-cover",
+        "second-best-breastplate",
+        "fob-chain",
+        "lucky-penny"
+      ],
+      "subject": "Subject: one magic item from a hero's backpack, each image a different one of these 4 things, each about equally often: (1) a thick round cast-iron manhole cover #6f6a64 seen from slightly above, a raised criss-cross grid pattern, rusty orange #b0643a edges and a grey shine, used as a shield; (2) a steel breastplate #b8c0c8 standing upright, slightly dented, one riveted brown leather patch, brown leather shoulder straps; (3) a short gold #e8b923 watch chain hanging in a curve, a tiny round gold fob watch with a white face at its end and a T-bar at the other; (4) one big shiny copper #c87533 penny coin tilted towards the viewer, a raised rim, a white sparkle of luck on its edge."
+    },
+    {
+      "id": "artifacts-d",
+      "concept": "ARTIFACTS (star-chart-robe mourning-brooch knuckle-dusters brass-bugle)",
+      "width": 64,
+      "height": 64,
+      "seed": 23604,
+      "covers": [
+        "star-chart-robe",
+        "mourning-brooch",
+        "knuckle-dusters",
+        "brass-bugle"
+      ],
+      "subject": "Subject: one magic item from a hero's backpack, each image a different one of these 4 things, each about equally often: (1) a folded wizard's robe of deep blue #24508f cloth covered with little gold #ffd23f stars joined by thin gold lines like a star chart, a gold hem; (2) an oval mourning brooch: a silver #c8d4e0 rim around a big glossy plum-purple #8a63b8 gem with a white shine, a small grey pin; (3) a set of brass #d4a017 knuckle-dusters: a chunky metal bar with four round finger rings, a white shine on the brass; (4) a shiny brass #e8b923 army bugle lying on its side, the bell facing right, a red #c0392b cord with tassels looped around it."
+    },
+    {
+      "id": "artifacts-e",
+      "concept": "ARTIFACTS (lightning-glass-bead regimental-sash signet-of-the-minor-office spyglass)",
+      "width": 64,
+      "height": 64,
+      "seed": 23605,
+      "covers": [
+        "lightning-glass-bead",
+        "regimental-sash",
+        "signet-of-the-minor-office",
+        "spyglass"
+      ],
+      "subject": "Subject: one magic item from a hero's backpack, each image a different one of these 4 things, each about equally often: (1) a big round clear glass bead on a dark cord, glowing inside with a jagged red-orange #d9472b lightning bolt, white sparks around it; (2) a red #c0392b regimental sash draped in a loop with gold #e8b923 fringe at its ends and two gold medals pinned on it; (3) a gold signet ring standing up, its flat oval top engraved with a small blue #3f7fd9 shield, a white shine on the gold; (4) a brass #d4a017 spyglass telescope pulled out to three sections, lying diagonally from the bottom left to the top right, dark leather grip, a glass lens with a blue shine."
+    },
+    {
+      "id": "artifacts-f",
+      "concept": "ARTIFACTS (four-leaf-buttonhole clerks-cape moneylenders-ring thermos-of-strong-tea)",
+      "width": 64,
+      "height": 64,
+      "seed": 23606,
+      "covers": [
+        "four-leaf-buttonhole",
+        "clerks-cape",
+        "moneylenders-ring",
+        "thermos-of-strong-tea"
+      ],
+      "subject": "Subject: one magic item from a hero's backpack, each image a different one of these 4 things, each about equally often: (1) a four-leaf clover #4caf50 tucked in a small red #c0392b ribbon rosette, a little silver pin behind it; (2) a short grey #8c96a6 clerk's shoulder cape with a stiff collar, a white quill feather pinned to its front, a brass clasp; (3) a fat heavy gold #e8b923 ring standing up with a gold coin set in it as its stone, a white shine, a few gold sparkles; (4) a tall red #c0392b tartan thermos flask standing upright, its silver cup lid beside it full of brown tea with a curl of white steam."
+    },
+    {
+      "id": "artifacts-g",
+      "concept": "ARTIFACTS (oilskin-of-deep-pockets seven-furlong-boots scholars-bookmark brass-sextant)",
+      "width": 64,
+      "height": 64,
+      "seed": 23607,
+      "covers": [
+        "oilskin-of-deep-pockets",
+        "seven-furlong-boots",
+        "scholars-bookmark",
+        "brass-sextant"
+      ],
+      "subject": "Subject: one magic item from a hero's backpack, each image a different one of these 4 things, each about equally often: (1) a bright yellow #ffd23f oilskin raincoat laid out flat with many big patch pockets, black buttons and a hood; (2) a pair of tall green #2e7d32 leather riding boots with long pointed toes turned up, gold buckles, a little white dust puff at the heels; (3) a long flat red #c0392b leather bookmark ribbon with a gold tip and a fluffy gold tassel at its end, curling a little; (4) a brass #d4a017 navigator's sextant: a triangle frame with a curved scale arc at the bottom, a small telescope and a mirror."
+    },
+    {
+      "id": "artifacts-h",
+      "concept": "ARTIFACTS (sensible-shoes captains-tricorne mermaids-comb sextons-spade)",
+      "width": 64,
+      "height": 64,
+      "seed": 23608,
+      "covers": [
+        "sensible-shoes",
+        "captains-tricorne",
+        "mermaids-comb",
+        "sextons-spade"
+      ],
+      "subject": "Subject: one magic item from a hero's backpack, each image a different one of these 4 things, each about equally often: (1) a pair of plain brown #8a5a2c leather lace-up walking shoes with thick soles and white laces, side by side; (2) a navy blue #24508f pirate captain's tricorne hat with gold #e8b923 braid on its edges and a tall white feather; (3) a pink #f2a0b8 sea-shell hair comb with fine teeth, a white pearl set on its top, a little shine; (4) a gravedigger's spade lying diagonally from the bottom left to the top right, a dark iron #5d6878 blade with a clump of brown earth, a worn wooden handle with a T grip."
+    },
+    {
+      "id": "artifacts-i",
+      "concept": "ARTIFACTS (galoshes the-bellhops-cap tinderbox watering-can)",
+      "width": 64,
+      "height": 64,
+      "seed": 23609,
+      "covers": [
+        "galoshes",
+        "the-bellhops-cap",
+        "tinderbox",
+        "watering-can"
+      ],
+      "subject": "Subject: one magic item from a hero's backpack, each image a different one of these 4 things, each about equally often: (1) a pair of shiny dark green #2e7d32 rubber galoshes overshoes with a white shine, side by side; (2) a red #c0392b hotel bellhop's pillbox cap with a gold #e8b923 band and gold buttons, a thin black chin strap; (3) a small open tin #9aa4ae tinderbox with a grey flint and a C-shaped steel striker beside it, bright orange sparks jumping out; (4) a green #4caf50 garden watering can with a long spout, water drops sprinkling from its rose, a white shine."
+    },
+    {
+      "id": "artifacts-j",
+      "concept": "ARTIFACTS (gardeners-apron hedge-clipper-shears cider-flask notarys-seal)",
+      "width": 64,
+      "height": 64,
+      "seed": 23610,
+      "covers": [
+        "gardeners-apron",
+        "hedge-clipper-shears",
+        "cider-flask",
+        "notarys-seal"
+      ],
+      "subject": "Subject: one magic item from a hero's backpack, each image a different one of these 4 things, each about equally often: (1) a green #2e7d32 canvas gardener's apron with ties, a small trowel and a seed packet sticking out of its pocket; (2) a pair of long hedge-clipper shears open in an X, steel #b8c0c8 blades and red #c0392b wooden handles, a green leaf caught between the blades; (3) a round brown #a0703c clay cider flask with a cork and a carrying loop, a red apple painted on its belly; (4) a notary's seal stamp standing upright: a round blue #3f7fd9 wooden handle on a brass #d4a017 base, a blob of red wax beside it."
+    },
+    {
+      "id": "artifacts-k",
+      "concept": "ARTIFACTS (thornmail-vest umbrella-of-state lightning-rod pressed-olive-branch)",
+      "width": 64,
+      "height": 64,
+      "seed": 23611,
+      "covers": [
+        "thornmail-vest",
+        "umbrella-of-state",
+        "lightning-rod",
+        "pressed-olive-branch"
+      ],
+      "subject": "Subject: one magic item from a hero's backpack, each image a different one of these 4 things, each about equally often: (1) a sleeveless green #2e7d32 leather vest covered in sharp brown #8a5a2c thorns sticking out; (2) an open royal parasol of red #c0392b and gold #e8b923 panels with gold fringe and a gold knob on top, its curved handle below; (3) an iron lightning rod lying diagonally from the bottom left to the top right, a copper #c87533 pointed tip with a bright yellow #ffd23f spark crackling round it; (4) a flat pressed olive branch with silvery green #7d9a2c leaves and three dark olives, tied with a blue #3f7fd9 ribbon."
+    },
+    {
+      "id": "artifacts-l",
+      "concept": "ARTIFACTS (drum-majors-baton metronome-spurs bailiffs-greatcoat bloodstone-ring)",
+      "width": 64,
+      "height": 64,
+      "seed": 23612,
+      "covers": [
+        "drum-majors-baton",
+        "metronome-spurs",
+        "bailiffs-greatcoat",
+        "bloodstone-ring"
+      ],
+      "subject": "Subject: one magic item from a hero's backpack, each image a different one of these 4 things, each about equally often: (1) a drum major's baton lying diagonally, a silver #c8d4e0 shaft wound with a blue cord, a big gold #e8b923 ball on top and a small one at the bottom; (2) a pair of gold #e8b923 riding spurs with big spiky star wheels and brown leather straps; (3) a long grey-blue #5d6878 greatcoat hanging open with two rows of shiny brass buttons and a high collar; (4) a silver #c8d4e0 ring standing up with a big dark red #8e2414 bloodstone set in it, red specks and a white shine."
+    },
+    {
+      "id": "artifacts-m",
+      "concept": "ARTIFACTS (felt-slippers-of-the-night-shift leaky-bucket whetstone-pendant flypaper-ribbon)",
+      "width": 64,
+      "height": 64,
+      "seed": 23613,
+      "covers": [
+        "felt-slippers-of-the-night-shift",
+        "leaky-bucket",
+        "whetstone-pendant",
+        "flypaper-ribbon"
+      ],
+      "subject": "Subject: one magic item from a hero's backpack, each image a different one of these 4 things, each about equally often: (1) a pair of soft blue #5b7fc9 felt slippers with a little yellow crescent moon stitched on each, side by side; (2) an old wooden bucket with iron hoops, blue water squirting out of two holes in its side; (3) a flat grey #8c96a6 whetstone hanging on a brown leather cord, a tiny steel dagger hanging beside it; (4) a curling yellow #ffd23f flypaper strip hanging from a red cap, two little grey flies stuck on it."
+    },
+    {
+      "id": "artifacts-n",
+      "concept": "ARTIFACTS (pocket-boiler ship-in-a-bottle ships-anchor conch-of-the-deep)",
+      "width": 64,
+      "height": 64,
+      "seed": 23614,
+      "covers": [
+        "pocket-boiler",
+        "ship-in-a-bottle",
+        "ships-anchor",
+        "conch-of-the-deep"
+      ],
+      "subject": "Subject: one magic item from a hero's backpack, each image a different one of these 4 things, each about equally often: (1) a round copper #c87533 boiler with brass bands, a glowing orange firebox door, a brass chimney with a white puff and a leather strap; (2) a corked glass bottle lying on its side with a little wooden ship with white sails inside, a blue shine on the glass; (3) a chunky blue-grey #5d6878 ship's anchor with a grey shine, a brown rope wound round its shaft; (4) a big spiral sea conch shell #f0d0a0 with brown stripes and a glossy pink #f2a0b8 mouth."
+    },
+    {
+      "id": "artifacts-o",
+      "concept": "ARTIFACTS (corsairs-cutlass the-albatross iou-pad signal-lantern)",
+      "width": 64,
+      "height": 64,
+      "seed": 23615,
+      "covers": [
+        "corsairs-cutlass",
+        "the-albatross",
+        "iou-pad",
+        "signal-lantern"
+      ],
+      "subject": "Subject: one magic item from a hero's backpack, each image a different one of these 4 things, each about equally often: (1) two crossed broad curved pirate cutlasses with gold basket guards, tied together with a red #c0392b cloth knot; (2) a white albatross bird with grey wings and an orange beak, a heavy rope tied round its neck, a faint sickly green #7d9a2c glow; (3) a small paper notepad with a red cover flipped over the top and a pencil beside it, a sickly green #7d9a2c stain on a corner; (4) a brass #d4a017 lantern with glass sides glowing bright yellow, short light rays, a ring handle on top."
+    },
+    {
+      "id": "artifacts-p",
+      "concept": "ARTIFACTS (coat-of-embers sleeping-cap-of-the-night-watch ball-and-chain the-thirteenth-chime)",
+      "width": 64,
+      "height": 64,
+      "seed": 23616,
+      "covers": [
+        "coat-of-embers",
+        "sleeping-cap-of-the-night-watch",
+        "ball-and-chain",
+        "the-thirteenth-chime"
+      ],
+      "subject": "Subject: one magic item from a hero's backpack, each image a different one of these 4 things, each about equally often: (1) a dark red #8e2414 long coat smouldering with glowing orange embers and little flames on its hem, sickly green #7d9a2c smoke; (2) a long drooping blue and white striped nightcap with a white pompom, a sickly green #7d9a2c glow round it, no head under it; (3) a heavy iron ball with a grey shine on a short chain ending in an open shackle, a sickly green #7d9a2c rust; (4) a small dark wooden mantel clock with a brass bell on top, its hands at midnight, sickly green #7d9a2c light round the bell."
+    },
+    {
+      "id": "artifacts-q",
+      "concept": "ARTIFACTS (the-upper-bulb the-drowned-mans-locket the-gloves-thumb dog-eared-map)",
+      "width": 64,
+      "height": 64,
+      "seed": 23617,
+      "covers": [
+        "the-upper-bulb",
+        "the-drowned-mans-locket",
+        "the-gloves-thumb",
+        "dog-eared-map"
+      ],
+      "subject": "Subject: one magic item from a hero's backpack, each image a different one of these 4 things, each about equally often: (1) a single round glass bulb filled with gold sand, a gold cap on top, its narrow neck at the bottom open, sickly green #7d9a2c glow; (2) a silver oval locket on a broken chain wrapped in pale green seaweed, water drops; (3) a single golden #e8b923 armoured thumb piece of a gauntlet, curved plates with a red gem; (4) a folded parchment treasure map with a dotted path and a red X, one corner folded down."
+    },
+    {
+      "id": "artifacts-r",
+      "concept": "ARTIFACTS (the-gloves-lining the-odd-cufflink the-lower-bulb the-quill)",
+      "width": 64,
+      "height": 64,
+      "seed": 23618,
+      "covers": [
+        "the-gloves-lining",
+        "the-odd-cufflink",
+        "the-lower-bulb",
+        "the-quill"
+      ],
+      "subject": "Subject: one magic item from a hero's backpack, each image a different one of these 4 things, each about equally often: (1) a folded piece of red #c0392b silk glove lining with a gold seam, soft and shiny; (2) one gold #e8b923 cufflink with a square red #c0392b gem and its little swivel bar; (3) a round glass bowl of gold sand standing on a gold #e8b923 foot like a goblet, no top; (4) a big white goose quill pen lying diagonally from the bottom left to the top right, its tip dipped in blue #3f7fd9 ink with one drop."
+    },
+    {
+      "id": "artifacts-s",
+      "concept": "ARTIFACTS (a-pinch-of-sand the-blotter the-unsigned-treaty collapsible-shovel)",
+      "width": 64,
+      "height": 64,
+      "seed": 23619,
+      "covers": [
+        "a-pinch-of-sand",
+        "the-blotter",
+        "the-unsigned-treaty",
+        "collapsible-shovel"
+      ],
+      "subject": "Subject: one magic item from a hero's backpack, each image a different one of these 4 things, each about equally often: (1) a tiny open brown leather pouch spilling a little heap of glittering gold #ffd23f sand with sparkles; (2) a curved wooden rocker ink blotter with a brass #d4a017 knob on top and pink blotting paper with blue ink smudges underneath; (3) a half-unrolled cream parchment scroll with blank lines, a blue #3f7fd9 ribbon and a red wax seal hanging from it; (4) a small folding army shovel with a grey steel blade and a short hinged wooden handle."
+    },
+    {
+      "id": "artifacts-t",
+      "concept": "ARTIFACTS (the-torn-corner bookbinders-thread bottled-cheer jar-of-fair-chances)",
+      "width": 64,
+      "height": 64,
+      "seed": 23620,
+      "covers": [
+        "the-torn-corner",
+        "bookbinders-thread",
+        "bottled-cheer",
+        "jar-of-fair-chances"
+      ],
+      "subject": "Subject: one magic item from a hero's backpack, each image a different one of these 4 things, each about equally often: (1) a small triangle of cream parchment torn from a page corner, a ragged torn edge and a gold glint; (2) a wooden spool wound with red #c0392b thread, a silver needle threaded with it stuck in the spool; (3) a tall bottle of pink #f27aa0 fizzy drink with a popping cork and bubbles bursting out of its neck; (4) a glass jar with a cork lid holding two white dice with black dots, a green #4caf50 ribbon round its neck."
+    },
+    {
+      "id": "artifacts-u",
+      "concept": "ARTIFACTS (the-missing-page road-cordial fire-eaters-draught keystone)",
+      "width": 64,
+      "height": 64,
+      "seed": 23621,
+      "covers": [
+        "the-missing-page",
+        "road-cordial",
+        "fire-eaters-draught",
+        "keystone"
+      ],
+      "subject": "Subject: one magic item from a hero's backpack, each image a different one of these 4 things, each about equally often: (1) an open brown book with one page torn out, a ragged stub left in the middle and a gold glow where it was; (2) a flat orange #ff9f1a hip flask wrapped in brown leather with a strap and a screw cap; (3) a squat red #d9472b potion flask with a cork, a little flame burning from its neck; (4) a wedge-shaped block of carved sandstone #d9b77a with a big gold-set red gem in its face."
+    },
+    {
+      "id": "artifacts-v",
+      "concept": "ARTIFACTS (witch-hazel letter-of-safe-conduct the-second-left-glove the-hourglass-with-no-bottom)",
+      "width": 64,
+      "height": 64,
+      "seed": 23622,
+      "covers": [
+        "witch-hazel",
+        "letter-of-safe-conduct",
+        "the-second-left-glove",
+        "the-hourglass-with-no-bottom"
+      ],
+      "subject": "Subject: one magic item from a hero's backpack, each image a different one of these 4 things, each about equally often: (1) a small square green #4caf50 apothecary bottle with a cork, a witch-hazel twig with yellow flowers tied to it; (2) a cream envelope letter with a big red #c0392b wax seal and a white ribbon; (3) a brown leather left glove glowing with gold #ffd23f sparkles, a gold cuff; (4) a gold #e8b923 framed hourglass with its bottom open, gold sand pouring out of it endlessly."
+    },
+    {
+      "id": "artifacts-w",
+      "concept": "ARTIFACTS (late-harvest-cordial elixir-of-hindsight treaty-ink the-unspent-page)",
+      "width": 64,
+      "height": 64,
+      "seed": 23623,
+      "covers": [
+        "late-harvest-cordial",
+        "elixir-of-hindsight",
+        "treaty-ink",
+        "the-unspent-page"
+      ],
+      "subject": "Subject: one magic item from a hero's backpack, each image a different one of these 4 things, each about equally often: (1) a tall slim golden #e8b923 bottle of cordial with a cork, two ears of wheat tied round its neck; (2) a twisted spiral purple #8a63b8 potion bottle with a round glass stopper, a white mist curling back over it; (3) a round glass inkwell full of glowing deep blue #3f7fd9 ink with a gold lid, a drop of ink running down; (4) a single curling golden #ffd23f page glowing and floating with sparkles round it."
+    },
+    {
+      "id": "artifacts-x",
+      "concept": "ARTIFACT RE-ROLLS (scholars-bookmark: a ribbon alone read as a sash or snake; galoshes: green boots matched the Seven-Furlong Boots; thornmail-vest: green spiky vest read as a cactus and matched the apron)",
+      "width": 64,
+      "height": 64,
+      "seed": 23624,
+      "covers": [
+        "scholars-bookmark",
+        "galoshes",
+        "thornmail-vest"
+      ],
+      "subject": "Subject: one magic item from a hero's backpack, each image a different one of these 3 things, each about equally often: (1) a small closed green #2e7d32 book lying flat, a long bright red #c0392b ribbon bookmark coming out of its pages and hanging down over the edge with a big fluffy gold #ffd23f tassel at its end; (2) a pair of short shiny red #c0392b rubber galoshes overshoes with a white shine and a few splashes of brown mud, side by side; (3) a sleeveless brown #8a5a2c leather vest with a collar and three buttons, wrapped in green #4caf50 bramble vines with big sharp pale thorns sticking out."
+    },
+    {
+      "id": "artifacts-y",
+      "concept": "ARTIFACT RE-ROLLS (the-gloves-lining: a folded cloth read as a rag; collapsible-shovel: matched the Sexton's Spade)",
+      "width": 64,
+      "height": 64,
+      "seed": 23625,
+      "covers": [
+        "the-gloves-lining",
+        "collapsible-shovel"
+      ],
+      "subject": "Subject: one magic item from a hero's backpack, each image a different one of these 2 things, each about equally often: (1) a thin soft inner glove of shiny red #c0392b silk with gold #e8b923 seams, lying flat with its five fingers spread, a glove-shaped lining; (2) a small army trench shovel folded shut: a square olive green #6b7d3a steel blade folded back against its short handle at a brass hinge, a khaki canvas strap round it."
+    },
+    {
+      "id": "artifacts-z",
+      "concept": "ARTIFACT RE-ROLL (collapsible-shovel: grey shovels matched the Sexton's Spade, folded olive ones read as a shield or a canteen)",
+      "width": 64,
+      "height": 64,
+      "seed": 23626,
+      "covers": [
+        "collapsible-shovel"
+      ],
+      "subject": "Subject: one magic item from a hero's backpack, every image this same thing: a small folding camp shovel opened out and lying diagonally from the bottom left to the top right, a short olive green #6b7d3a handle with a round ring grip at its end, a big shiny brass #d4a017 hinge joint in the middle, a small pointed bright steel #c8d4e0 blade with a white shine at the top right, a khaki canvas strap wound round the handle. The brass hinge is big and plain to see."
+    }
+  ],
+  "outputs": [
+    {
+      "path": "public/assets/icons/artifacts-64/parade-sword.png",
+      "from": "artifacts-a#4",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/artifacts-64/pot-lid.png",
+      "from": "artifacts-a#1",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/artifacts-64/reading-glasses.png",
+      "from": "artifacts-a#10",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/artifacts-64/sprig-pendant.png",
+      "from": "artifacts-a#3",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/artifacts-64/ringmasters-whip.png",
+      "from": "artifacts-b#1",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/artifacts-64/tollgate-door.png",
+      "from": "artifacts-b#5",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/artifacts-64/thinking-cap.png",
+      "from": "artifacts-b#10",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/artifacts-64/sealing-wax-locket.png",
+      "from": "artifacts-b#13",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/artifacts-64/manhole-cover.png",
+      "from": "artifacts-c#0",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/artifacts-64/second-best-breastplate.png",
+      "from": "artifacts-c#5",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/artifacts-64/fob-chain.png",
+      "from": "artifacts-c#10",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/artifacts-64/lucky-penny.png",
+      "from": "artifacts-c#14",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/artifacts-64/star-chart-robe.png",
+      "from": "artifacts-d#0",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/artifacts-64/mourning-brooch.png",
+      "from": "artifacts-d#7",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/artifacts-64/knuckle-dusters.png",
+      "from": "artifacts-d#8",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/artifacts-64/brass-bugle.png",
+      "from": "artifacts-d#12",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/artifacts-64/lightning-glass-bead.png",
+      "from": "artifacts-e#1",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/artifacts-64/regimental-sash.png",
+      "from": "artifacts-e#4",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/artifacts-64/signet-of-the-minor-office.png",
+      "from": "artifacts-e#11",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/artifacts-64/spyglass.png",
+      "from": "artifacts-e#12",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/artifacts-64/four-leaf-buttonhole.png",
+      "from": "artifacts-f#1",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/artifacts-64/clerks-cape.png",
+      "from": "artifacts-f#5",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/artifacts-64/moneylenders-ring.png",
+      "from": "artifacts-f#8",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/artifacts-64/thermos-of-strong-tea.png",
+      "from": "artifacts-f#14",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/artifacts-64/oilskin-of-deep-pockets.png",
+      "from": "artifacts-g#0",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/artifacts-64/seven-furlong-boots.png",
+      "from": "artifacts-g#4",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/artifacts-64/brass-sextant.png",
+      "from": "artifacts-g#13",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/artifacts-64/sensible-shoes.png",
+      "from": "artifacts-h#3",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/artifacts-64/captains-tricorne.png",
+      "from": "artifacts-h#4",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/artifacts-64/mermaids-comb.png",
+      "from": "artifacts-h#8",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/artifacts-64/sextons-spade.png",
+      "from": "artifacts-h#12",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/artifacts-64/the-bellhops-cap.png",
+      "from": "artifacts-i#5",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/artifacts-64/tinderbox.png",
+      "from": "artifacts-i#9",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/artifacts-64/watering-can.png",
+      "from": "artifacts-i#12",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/artifacts-64/gardeners-apron.png",
+      "from": "artifacts-j#0",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/artifacts-64/hedge-clipper-shears.png",
+      "from": "artifacts-j#1",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/artifacts-64/cider-flask.png",
+      "from": "artifacts-j#2",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/artifacts-64/notarys-seal.png",
+      "from": "artifacts-j#6",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/artifacts-64/umbrella-of-state.png",
+      "from": "artifacts-k#6",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/artifacts-64/lightning-rod.png",
+      "from": "artifacts-k#8",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/artifacts-64/pressed-olive-branch.png",
+      "from": "artifacts-k#12",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/artifacts-64/drum-majors-baton.png",
+      "from": "artifacts-l#2",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/artifacts-64/metronome-spurs.png",
+      "from": "artifacts-l#5",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/artifacts-64/bailiffs-greatcoat.png",
+      "from": "artifacts-l#8",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/artifacts-64/bloodstone-ring.png",
+      "from": "artifacts-l#12",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/artifacts-64/felt-slippers-of-the-night-shift.png",
+      "from": "artifacts-m#0",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/artifacts-64/leaky-bucket.png",
+      "from": "artifacts-m#4",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/artifacts-64/whetstone-pendant.png",
+      "from": "artifacts-m#8",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/artifacts-64/flypaper-ribbon.png",
+      "from": "artifacts-m#14",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/artifacts-64/pocket-boiler.png",
+      "from": "artifacts-n#0",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/artifacts-64/ship-in-a-bottle.png",
+      "from": "artifacts-n#4",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/artifacts-64/ships-anchor.png",
+      "from": "artifacts-n#9",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/artifacts-64/conch-of-the-deep.png",
+      "from": "artifacts-n#13",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/artifacts-64/corsairs-cutlass.png",
+      "from": "artifacts-o#1",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/artifacts-64/the-albatross.png",
+      "from": "artifacts-o#6",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/artifacts-64/iou-pad.png",
+      "from": "artifacts-o#8",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/artifacts-64/signal-lantern.png",
+      "from": "artifacts-o#12",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/artifacts-64/coat-of-embers.png",
+      "from": "artifacts-p#2",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/artifacts-64/sleeping-cap-of-the-night-watch.png",
+      "from": "artifacts-p#7",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/artifacts-64/ball-and-chain.png",
+      "from": "artifacts-p#9",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/artifacts-64/the-thirteenth-chime.png",
+      "from": "artifacts-p#12",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/artifacts-64/the-upper-bulb.png",
+      "from": "artifacts-q#3",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/artifacts-64/the-drowned-mans-locket.png",
+      "from": "artifacts-q#6",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/artifacts-64/the-gloves-thumb.png",
+      "from": "artifacts-q#8",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/artifacts-64/dog-eared-map.png",
+      "from": "artifacts-q#12",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/artifacts-64/the-odd-cufflink.png",
+      "from": "artifacts-r#4",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/artifacts-64/the-lower-bulb.png",
+      "from": "artifacts-r#9",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/artifacts-64/the-quill.png",
+      "from": "artifacts-r#12",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/artifacts-64/a-pinch-of-sand.png",
+      "from": "artifacts-s#0",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/artifacts-64/the-blotter.png",
+      "from": "artifacts-s#5",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/artifacts-64/the-unsigned-treaty.png",
+      "from": "artifacts-s#9",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/artifacts-64/the-torn-corner.png",
+      "from": "artifacts-t#2",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/artifacts-64/bookbinders-thread.png",
+      "from": "artifacts-t#4",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/artifacts-64/bottled-cheer.png",
+      "from": "artifacts-t#9",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/artifacts-64/jar-of-fair-chances.png",
+      "from": "artifacts-t#14",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/artifacts-64/the-missing-page.png",
+      "from": "artifacts-u#3",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/artifacts-64/road-cordial.png",
+      "from": "artifacts-u#4",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/artifacts-64/fire-eaters-draught.png",
+      "from": "artifacts-u#10",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/artifacts-64/keystone.png",
+      "from": "artifacts-u#12",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/artifacts-64/witch-hazel.png",
+      "from": "artifacts-v#0",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/artifacts-64/letter-of-safe-conduct.png",
+      "from": "artifacts-v#4",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/artifacts-64/the-second-left-glove.png",
+      "from": "artifacts-v#8",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/artifacts-64/the-hourglass-with-no-bottom.png",
+      "from": "artifacts-v#13",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/artifacts-64/late-harvest-cordial.png",
+      "from": "artifacts-w#2",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/artifacts-64/elixir-of-hindsight.png",
+      "from": "artifacts-w#6",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/artifacts-64/treaty-ink.png",
+      "from": "artifacts-w#10",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/artifacts-64/the-unspent-page.png",
+      "from": "artifacts-w#15",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/artifacts-64/scholars-bookmark.png",
+      "from": "artifacts-x#9",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/artifacts-64/galoshes.png",
+      "from": "artifacts-x#1",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/artifacts-64/thornmail-vest.png",
+      "from": "artifacts-x#2",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/artifacts-64/the-gloves-lining.png",
+      "from": "artifacts-y#4",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/artifacts-64/collapsible-shovel.png",
+      "from": "artifacts-z#1",
+      "width": 64,
+      "height": 64
+    }
+  ]
+}

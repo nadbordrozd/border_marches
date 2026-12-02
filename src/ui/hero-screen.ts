@@ -163,15 +163,24 @@ function ownIcon(kind: IconKind, id: string): HTMLElement | null {
 
 /**
  * An artifact icon: its PixelLab icon in its grade frame, or initials on
- * the grade colour when it has none.
+ * the grade colour when it has none. `big` (the hero sheet's paper doll):
+ * a 64 px redraw (bead bzc.236) drawn 1:1 and unframed, its grade colour
+ * the slot's edge, since a framed 64 px box (76 px) does not fit the doll.
  */
-export function itemIcon(id: string, count = 1): HTMLElement {
+export function itemIcon(id: string, count = 1, big = false): HTMLElement {
   const def = findArtifact(id);
-  const icon = ownIcon("artifact", id);
+  const ref = iconFor("artifact", id);
+  const large = big && !ref.fallback && ref.asset.w >= 64;
+  const icon = large ? bigItemIcon(id) : ownIcon("artifact", id);
   const node =
     icon === null
       ? el("div.hs-item", initials(def?.name ?? id))
       : el("div.hs-item.hs-has-icon", icon);
+  if (large) {
+    node.classList.add("hs-item-big");
+    if (ref.frame !== null)
+      node.style.setProperty("--hs-grade", ref.frame.colour);
+  }
   if (def !== undefined) node.classList.add(gradeClass(def));
   if (def?.kind === "worn" && def.cursed === true) {
     node.classList.add("hs-cursed");
@@ -179,6 +188,13 @@ export function itemIcon(id: string, count = 1): HTMLElement {
   if (count > 1) node.append(el("span.hs-count", String(count)));
   node.title = itemTooltip(id);
   return node;
+}
+
+/** An artifact's 64 px icon at 1:1 without its frame (the doll's slots). */
+function bigItemIcon(id: string): HTMLElement {
+  const icon = iconElement("artifact", id, { scale: 2, framed: false });
+  icon.removeAttribute("title");
+  return icon;
 }
 
 /** A spell scroll icon: the spell's icon on parchment, or its initials. */
@@ -523,7 +539,11 @@ const DOLL: ReadonlyArray<[number, number]> = [
  * `data-outline`) and no caption; a filled one shows the item. The slot's
  * name and what clicks do are in the hover card.
  */
-export function dollSlot(kind: SlotKind, id: string | null): HTMLElement {
+export function dollSlot(
+  kind: SlotKind,
+  id: string | null,
+  big = false,
+): HTMLElement {
   const cell = el("div.hs-slot");
   cell.dataset["outline"] = kind;
   if (id === null) {
@@ -540,7 +560,7 @@ export function dollSlot(kind: SlotKind, id: string | null): HTMLElement {
     );
     return cell;
   }
-  const icon = itemIcon(id);
+  const icon = itemIcon(id, 1, big);
   setTip(icon, () => itemCard(id, itemHint("worn", id)));
   cell.append(icon);
   return cell;
@@ -1147,7 +1167,8 @@ export async function openHeroScreen(
     const cells: HTMLElement[] = [];
     WORN_SLOTS.forEach((kind, i) => {
       const worn = h.worn[i] ?? null;
-      const cell = dollSlot(kind, worn);
+      // The sheet's doll draws 64 px artifacts 1:1 (bead bzc.236).
+      const cell = dollSlot(kind, worn, true);
       const [col, row] = DOLL[i] as [number, number];
       cell.style.gridColumn = String(col);
       cell.style.gridRow = String(row);
