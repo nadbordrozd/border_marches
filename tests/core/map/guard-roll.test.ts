@@ -46,9 +46,11 @@ import {
   guardCount,
   guardStrength,
   guardsSea,
+  isSeaOnly,
   isTameGuard,
   tierFightValue,
 } from "../../../src/data/guardPool.ts";
+import { NAMED_MAPS } from "../../../src/data/named-maps.ts";
 import type { CreatureId } from "../../../src/data/types.ts";
 
 const ALL = Object.values(CREATURES);
@@ -72,9 +74,49 @@ const random = (seed: number, diversify = true): GameMap =>
   });
 
 describe("the guard pool", () => {
-  it("holds every creature of the game by tier", () => {
-    const pooled = [1, 2, 3, 4, 5, 6].flatMap((t) => guardCandidates(t));
-    expect(pooled.map((c) => c.id).sort()).toEqual(ALL.map((c) => c.id).sort());
+  it("holds every creature of the game by tier, on land or at sea", () => {
+    const pooled = [1, 2, 3, 4, 5, 6].flatMap((t) => [
+      ...guardCandidates(t),
+      ...guardCandidates(t, { sea: true }),
+    ]);
+    expect([...new Set(pooled.map((c) => c.id))].sort()).toEqual(
+      ALL.map((c) => c.id).sort(),
+    );
+  });
+
+  it("puts on land no creature that lives only at sea (bzc.251)", () => {
+    const seaOnly = ALL.filter(isSeaOnly).map((c) => c.id);
+    // The swimming sea guardians; the Corsair sails and goes ashore.
+    expect(seaOnly.sort()).toEqual(
+      [
+        "drowned-sailor",
+        "giant-crab",
+        "hammerhead",
+        "jellyfish",
+        "kraken",
+        "sea-serpent",
+        "siren",
+      ].sort(),
+    );
+    for (const t of [1, 2, 3, 4, 5, 6]) {
+      for (const tame of [false, true]) {
+        const land = guardCandidates(t, { tame });
+        expect(land.length, `tier ${t}`).toBeGreaterThan(0);
+        for (const c of land) expect(isSeaOnly(c), c.id).toBe(false);
+      }
+    }
+    // The swimming strays and the Corsair guard land and sea alike.
+    const land = [1, 2, 3, 4, 5, 6].flatMap((t) =>
+      guardCandidates(t).map((c) => c.id),
+    );
+    for (const id of [
+      "bog-leech",
+      "deep-sea-diver",
+      "lagoon-lurker",
+      "corsair",
+    ]) {
+      expect(land, id).toContain(id);
+    }
   });
 
   it("puts on the sea only creatures that swim or sail", () => {
@@ -443,3 +485,57 @@ describe("attrition: guards toughened for what they hold (bzc.244)", () => {
     expect(bankArtifacts(bank)).toEqual(["x", "y"]);
   });
 });
+
+describe(
+  "sea creatures stay at sea (bzc.251)",
+  { timeout: HEAVY_TIMEOUT },
+  () => {
+    /** Every stack on a land cell of a creature that lives only at sea. */
+    const ashore = (map: GameMap, label: string): string[] => {
+      const out: string[] = [];
+      for (const o of map.objects) {
+        if (atSea(map, o)) continue;
+        const stacks: string[] = [];
+        if (o.kind === "monster") stacks.push(creatureOf(o));
+        for (const field of ["guard", "garrison"]) {
+          const list = o.data[field];
+          if (!Array.isArray(list)) continue;
+          for (const s of list as Array<{ creature: string }>) {
+            stacks.push(s.creature);
+          }
+        }
+        for (const c of stacks) {
+          if (isSeaOnly(getCreature(c))) out.push(`${label} ${o.id} ${c}`);
+        }
+      }
+      return out;
+    };
+
+    it("guards no land cell of a named map with one, whatever the roll", () => {
+      const found: string[] = [];
+      for (const def of NAMED_MAPS) {
+        const map = buildNamedMap(def.id);
+        for (const seed of [map.seed, 1, 2, 3, 7, 11]) {
+          found.push(...ashore(rollGuards(map, seed), `${def.id}/${seed}`));
+        }
+      }
+      expect(found).toEqual([]);
+    });
+
+    it("guards no land cell of a random map with one", () => {
+      const found: string[] = [];
+      for (const seed of [1, 2, 3, 5]) {
+        for (const water of ["coast", "islands"] as const) {
+          const map = generateMap(seed, {
+            size: "M",
+            players: 3,
+            activePlayers: 3,
+            water,
+          });
+          found.push(...ashore(map, `${water}/${seed}`));
+        }
+      }
+      expect(found).toEqual([]);
+    });
+  },
+);

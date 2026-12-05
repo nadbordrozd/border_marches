@@ -596,9 +596,14 @@ creature. It moves nothing and has its own random streams, so layouts and the
 named maps' bases are unchanged. The pool is read from the creature data.
 
 - **Eligible:** every creature of the guard's tier (the five factions, the
-  Lost World, strays, monsters and sea creatures, on land too). On the sea:
-  swimmers that do not shoot, and the Corsairs. Summons are not creatures of
-  the map.
+  Lost World, strays, monsters and sea creatures). On the sea: swimmers that
+  do not shoot, and the Corsairs. On land: every creature but those that live
+  only at sea, the swimming sea guardians (Jellyfish, Drowned Sailors, Giant
+  Crabs, Sirens, Hammerheads, Sea Serpents, Krakens; bead
+  `border_marches-bzc.251`: no Kraken guards a mine in the hills); the
+  Corsairs and the swimming strays (Bog Leech, Deep-Sea Diver, Lagoon Lurker)
+  guard land too. A tier's reference fight value is still its median over
+  every creature. Summons are not creatures of the map.
 - **Spread:** each faction's creatures weigh 1 together and the neutrals 2,
   whatever their number; a stray on its home ground counts double among the
   neutrals.

@@ -7,7 +7,7 @@
  * creatures by name, so a new or rebalanced creature joins by its data.
  */
 import { CREATURES, isSwimmer } from "./creatures.ts";
-import { SEA_HOMES } from "./sea.ts";
+import { SEA_CREATURE_IDS, SEA_HOMES } from "./sea.ts";
 import { STRAY_HOMES } from "./strays.ts";
 import type { CreatureDef, CreatureId, FactionId } from "./types.ts";
 
@@ -111,13 +111,36 @@ export function guardsSea(def: CreatureDef): boolean {
   );
 }
 
-/** Every creature of `tier` that can guard a cell of this kind. */
+/**
+ * Whether the creature lives only in the sea (bead bzc.251): a sea guardian
+ * (src/data/sea.ts) that swims. No such creature guards a land cell: no
+ * Kraken guards a mine in the hills. The Corsair (it sails, and goes
+ * ashore: a Pirate Cove's watch) and the swimming strays (the Bog Leech,
+ * the Deep-Sea Diver and the Lagoon Lurker, at home in swamps, jungles and
+ * wastelands) guard land too.
+ */
+export function isSeaOnly(def: CreatureDef): boolean {
+  return (
+    (SEA_CREATURE_IDS as readonly string[]).includes(def.id) && isSwimmer(def)
+  );
+}
+
+/** Whether the creature can hold a land cell: it does not live only at sea. */
+export function guardsLand(def: CreatureDef): boolean {
+  return !isSeaOnly(def);
+}
+
+/**
+ * Every creature of `tier` that can guard a cell of this kind: a sea cell
+ * ({@link guardsSea}) or a land cell ({@link guardsLand}).
+ */
 export function guardCandidates(
   tier: number,
   place: { sea?: boolean; tame?: boolean } = {},
 ): CreatureDef[] {
   const all = Object.values(CREATURES).filter(
-    (c) => c.tier === tier && (place.sea !== true || guardsSea(c)),
+    (c) =>
+      c.tier === tier && (place.sea === true ? guardsSea(c) : guardsLand(c)),
   );
   if (place.tame !== true) return all;
   const tame = all.filter(isTameGuard);
@@ -128,12 +151,14 @@ const refs = new Map<number, number>();
 
 /**
  * The reference fight value of a tier: the median over every creature of the
- * tier. A named map's "N creatures of tier T" means N times this.
+ * tier, at sea or on land. A named map's "N creatures of tier T" means N
+ * times this.
  */
 export function tierFightValue(tier: number): number {
   let v = refs.get(tier);
   if (v === undefined) {
-    const list = guardCandidates(tier)
+    const list = Object.values(CREATURES)
+      .filter((c) => c.tier === tier)
       .map((c) => c.fightValue)
       .sort((a, b) => a - b);
     if (list.length === 0) throw new Error(`no creatures of tier ${tier}`);

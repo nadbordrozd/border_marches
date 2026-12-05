@@ -6,8 +6,10 @@
  * guard roster (`GUARD_CREATURE_IDS`, src/data/strays.ts), the stray huts,
  * the caretaker lodges or any land fill: the sea fill of a naval map
  * (NAVAL.md 8.6, the generator's bead) places them, from {@link SEA_HOMES}.
- * Since bead bzc.184 any guard, on land too, may be drawn as any creature
- * of its tier (src/core/map/guard-roll.ts).
+ * Since bead bzc.184 any guard may be drawn as any creature of its tier
+ * (src/core/map/guard-roll.ts), but since bead bzc.251 no land guard is a
+ * swimming sea guardian (`isSeaOnly`, src/data/guardPool.ts); the Corsair
+ * may guard land.
  *
  * Every sea guardian but the Corsair is a Swimmer (NAVAL.md 3.1): the
  * ability "swimmer" in its abilities, as the Bog Leech, the Deep-Sea Diver

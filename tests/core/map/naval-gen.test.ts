@@ -92,16 +92,21 @@ const startTowns = (map: GameMap): MapObject[] =>
  * scrolls, tollhouse pools and prizes; nothing placed moved, and with the
  * old tiers the bzc.218 pins hold), and by bead bzc.244 (guards toughened
  * for what they hold, BALANCE.md 16: only guard creatures, counts and fight
- * values changed; nothing placed moved).
+ * values changed; nothing placed moved), and by bead bzc.251 (no creature
+ * that lives only at sea guards land: land guards that had drawn one, and
+ * others of the same tiers whose draw weights shifted, took other
+ * creatures; only guard creatures, counts and fight values, bank guards and
+ * neutral garrisons changed; cells and placements are the same; with the
+ * old pool the bzc.244 pins hold).
  */
 const DRY: Record<string, string> = {
-  "S:1": "c0444da0",
-  "S:2": "c90eaf53",
-  "S:3": "708b127e",
-  "M:1": "b11f629b",
-  "M:2": "f1338680",
-  "M:3": "5c2de45b",
-  "L:1": "9f643cd3",
+  "S:1": "312330d1",
+  "S:2": "659f43a8",
+  "S:3": "e9c3095d",
+  "M:1": "ed9d9edf",
+  "M:2": "2d367c55",
+  "M:3": "9490815e",
+  "L:1": "a48e6a06",
 };
 
 describe(
