@@ -431,6 +431,12 @@ export interface AiMemo {
    * round and at its last, not at every stack's turn between.
    */
   readonly heroRound: { [S in BattleSide]: number };
+  /**
+   * The round and stack (`round:stackId`) of each side's last hero act
+   * chosen in the fast mode: when a second cast is legal (bead bzc.247),
+   * that stack's next decision searches hero acts again.
+   */
+  readonly heroFollow: { [S in BattleSide]: string };
 }
 
 /** Rounds a memo's strike rates are kept before they are recomputed. */
@@ -442,6 +448,7 @@ export function createAiMemo(): AiMemo {
     round: 0,
     rates: new Map(),
     heroRound: { attacker: 0, defender: 0 },
+    heroFollow: { attacker: "", defender: "" },
   };
 }
 
@@ -888,6 +895,8 @@ class Context {
       if (memo.seed !== state.seed || state.round < memo.round) {
         memo.heroRound.attacker = 0;
         memo.heroRound.defender = 0;
+        memo.heroFollow.attacker = "";
+        memo.heroFollow.defender = "";
       }
       memo.rates.clear();
       memo.round = state.round;
@@ -2706,14 +2715,22 @@ function heroOptions(ctx: Context, state: BattleState): HeroOption[] {
   };
 
   // Casts: pages, then scrolls (a side without book data casts nothing).
-  if (magic && side.castRound !== state.round) {
+  // Having cast this round, only a legal second cast (bead bzc.247: the
+  // Second Left Glove's other school, its Thumb's opposed school in round
+  // 1, Vow of the Opening's any school in round 1, Packrat 3's free first
+  // scroll; heroActError asks secondCastError) is offered, scored as the
+  // first and taken only when its gain clears its mana and threshold.
+  if (magic) {
     const castable: { act: string; scroll: boolean }[] = [];
     for (const scroll of [false, true]) {
       const seen = new Set<string>();
       for (const p of scroll ? magic.scrolls : magic.pages) {
         if (seen.has(p) || !hasAct(p)) continue;
         seen.add(p);
-        if (heroCastError(state, self.side, p, scroll) === null)
+        if (
+          heroActError(state, self.side, p, scroll) === null &&
+          heroCastError(state, self.side, p, scroll) === null
+        )
           castable.push({ act: p, scroll });
       }
     }
@@ -2812,6 +2829,25 @@ function heroOptions(ctx: Context, state: BattleState): HeroOption[] {
   return out;
 }
 
+/**
+ * Whether the hero of `side`, having cast this round, may legally cast a
+ * page or scroll again now (secondCastError via heroActError).
+ */
+function mayCastAgain(state: BattleState, side: BattleSide): boolean {
+  const magic = state.sides[side].magic;
+  if (!magic || state.sides[side].castRound !== state.round) return false;
+  for (const scroll of [false, true])
+    for (const p of scroll ? magic.scrolls : magic.pages)
+      if (
+        hasAct(p) &&
+        actDef(p).kind === "cast" &&
+        heroActError(state, side, p, scroll) === null &&
+        heroCastError(state, side, p, scroll) === null
+      )
+        return true;
+  return false;
+}
+
 /** True when no other stack of the side is still to act this round. */
 function lastTurnOfRound(state: BattleState, self: BattleStack): boolean {
   const rest = [...state.queue, ...state.waiting].filter(
@@ -2876,8 +2912,15 @@ export function chooseAiAction(
   const last = lastTurnOfRound(state, self);
   const memo = options.memo;
   if (lim.heroActsOnce && memo !== undefined) {
-    // Fast mode: a side's first decision of the round and its last.
-    if (memo.heroRound[self.side] === state.round && !last) return stackAction;
+    // Fast mode: a side's first decision of the round, its last, and the
+    // decision right after a hero act of the same stack's turn when a
+    // second cast is legal.
+    const follow =
+      memo.heroFollow[self.side] === `${state.round}:${self.id}` &&
+      mayCastAgain(state, self.side);
+    memo.heroFollow[self.side] = "";
+    if (memo.heroRound[self.side] === state.round && !last && !follow)
+      return stackAction;
     memo.heroRound[self.side] = state.round;
   }
 
@@ -2914,6 +2957,8 @@ export function chooseAiAction(
     if (margin > 0 && (pick === null || margin > pick.margin))
       pick = { action: o.action, margin };
   }
+  if (pick && memo !== undefined)
+    memo.heroFollow[self.side] = `${state.round}:${self.id}`;
   return pick ? pick.action : stackAction;
 }
 
