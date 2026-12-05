@@ -4,6 +4,9 @@
  * the stacks near its town winnable (they are the starts' own and the weak
  * bottleneck guards), and the strongest guards not yet (the AI's oracle,
  * core/ai/strength.ts; no game is run).
+ * Bead bzc.244 (attrition, BALANCE.md 16.4): guards near home cost losses
+ * now, so the share within the AI's 30% loss bound fell to 69-92% (from
+ * over 80%); most stay won outright and the AI still expands.
  */
 import { describe, expect, it } from "vitest";
 import { HEAVY_TIMEOUT } from "../../timeouts.ts";
@@ -69,12 +72,15 @@ describe(
           (o) => (days[o.y * state.map.width + o.x] ?? Infinity) <= DAY_MP,
         );
         expect(near.length, `seed ${seed}`).toBeGreaterThan(2);
+        let won = 0;
         let winnable = 0;
         for (const m of near) {
           const e = estimate(m.id);
+          if (e.win) won++;
           if (e.win && e.lossShare <= 0.3) winnable++;
         }
-        expect(winnable / near.length, `seed ${seed}`).toBeGreaterThan(0.8);
+        expect(won / near.length, `seed ${seed}`).toBeGreaterThan(0.8);
+        expect(winnable / near.length, `seed ${seed}`).toBeGreaterThan(0.65);
         const strong = monsters.filter((o) => Number(o.data["fv"]) > 20_000);
         expect(strong.length, `seed ${seed}`).toBeGreaterThan(0);
         for (const m of strong) expect(estimate(m.id).win, m.id).toBe(false);

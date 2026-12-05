@@ -11,6 +11,7 @@ import { tierClassOf } from "../../../src/core/map/artifact-tiers.ts";
 import { getCreature } from "../../../src/data/creatures.ts";
 import { guardStrength } from "../../../src/data/guardPool.ts";
 import {
+  ATTRITION_CAP,
   BANK_GUARD_CLASSES,
   PRIZE_GUARD_CLASSES,
   WAY_CAP,
@@ -121,10 +122,15 @@ describe("guard classes (bzc.181)", { timeout: HEAVY_TIMEOUT }, () => {
         const far =
           !info.homeGuards.includes(o.id) &&
           tierClassOf(map, o, byId) !== undefined;
-        if (o.data["choke"] === true)
-          expect(Number(o.data["fv"]), o.id).toBeLessThan(7000);
-        else if (own(map, info, o) && !far)
-          expect(Number(o.data["fv"]), o.id).toBeLessThan(9000);
+        // Bead bzc.244: toughened for what they hold, but never past the
+        // first class at their ring (ATTRITION_CAP; was 7000 for a
+        // bottleneck and 9000 for a start's own before the toughening),
+        // with the draw's tolerance.
+        const cap = PRIZE_GUARD_CLASSES.find((c) => c.id === ATTRITION_CAP);
+        if (cap === undefined) throw new Error("no ATTRITION_CAP class");
+        const most = 1.16 * classFightValue(cap, Number(o.data["ring"] ?? 3));
+        if (o.data["choke"] === true || (own(map, info, o) && !far))
+          expect(Number(o.data["fv"]), o.id).toBeLessThan(most);
       }
     }
   });

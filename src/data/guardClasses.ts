@@ -31,6 +31,9 @@ export interface GuardClass {
   tiers: readonly [number, number];
 }
 
+/** The least creature tier of a Marvel's guard (bead bzc.244). */
+export const MARVEL_GUARD_TIER = 6;
+
 const cls = (
   id: GuardClassId,
   minValue: number,
@@ -51,8 +54,10 @@ export const PRIZE_GUARD_CLASSES: readonly GuardClass[] = [
   cls("strong", 7000, 8, [4, 6]),
   // Two artifacts together, most clearings.
   cls("great", 10_000, 9.5, [5, 6]),
-  // Marvels and the richest clearings.
-  cls("legendary", 15_000, 10.5, [5, 6]),
+  // Marvels and the richest clearings: tier 6 only (bead bzc.244, "tier
+  // 6 creatures that will give you trouble well into month 2"), about 1.4
+  // times a week 6 army's fight value (BALANCE.md 16).
+  cls("legendary", 15_000, 19, [MARVEL_GUARD_TIER, MARVEL_GUARD_TIER]),
 ];
 
 /**
@@ -205,3 +210,61 @@ export function classFightValue(c: GuardClass, ring: number): number {
     CLASS_RING_FACTOR[Math.min(ring, CLASS_RING_FACTOR.length - 1)] ?? 1;
   return c.weeks * recruitWeek() * f;
 }
+
+/**
+ * Attrition (bead bzc.244, BALANCE.md 16). The user: "your hero with
+ * starting troops can barely beat the weakest guardians while taking
+ * losses. to beat any of the guardians guarding mines you have to buy some
+ * units from your town and you'll probably still take losses. attrition
+ * is the key mechanic in the game."
+ *
+ * What a guard holds, weakest first: `loot` (resource piles, chests,
+ * nothing: a way's or a bottleneck's guard), a `mine`, `treasure` (an
+ * artifact, a site, a dwelling, a bank's hoard) or a `marvel` (a Legendary
+ * artifact: a Marvel, its pieces, the strongest Wonders).
+ */
+export type GuardHolding = "loot" | "mine" | "treasure" | "marvel";
+
+export const GUARD_HOLDINGS: readonly GuardHolding[] = [
+  "loot",
+  "mine",
+  "treasure",
+  "marvel",
+];
+
+export interface Attrition {
+  /** Times the guard GAME_DESIGN 8.3 sizes by the prize (0.75 x value x ring). */
+  factor: number;
+  /** And at least this many recruit weeks ({@link recruitWeek}). */
+  floorWeeks: number;
+}
+
+/**
+ * A guard below every class is toughened to the stronger of its factor
+ * and its floor when a game's guards are resolved (guard-roll.ts
+ * toughenGuards), but no stronger than the {@link ATTRITION_CAP} class at
+ * its ring; a classed guard keeps its class's strength. A starting army is
+ * about 0.52 recruit weeks of fight value (1770-1830), a week 1 purchase
+ * of tiers 1 and 2 about 0.65 more (BALANCE.md 16), so:
+ *
+ * - `loot`: at least 0.65 weeks (about 2250), 2.6 times the 8.3 guard
+ *   (about 2500 by a start): a starting army barely wins, with losses.
+ * - `mine`: at least one recruit week (about 3470), 3 times (about 4050
+ *   a day or two out): a starting army loses; with a week 1 purchase it
+ *   wins, with losses.
+ * - `treasure`: at least 1.2 weeks (about 4160), 3.2 times.
+ * - `marvel`: the Legendary class (above), tier 6.
+ */
+export const ATTRITION: Readonly<Record<GuardHolding, Attrition>> = {
+  loot: { factor: 2.6, floorWeeks: 0.65 },
+  mine: { factor: 3, floorWeeks: 1 },
+  treasure: { factor: 3.2, floorWeeks: 1.2 },
+  marvel: { factor: 3.2, floorWeeks: 1.2 },
+};
+
+/**
+ * A toughened guard below every class grows no stronger than this class
+ * at its ring, so the classes stay above it (a start's own gold mine, a
+ * way's guard: the ways' cap, {@link WAY_CAP}, too).
+ */
+export const ATTRITION_CAP: GuardClassId = "rich";

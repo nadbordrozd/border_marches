@@ -19,6 +19,7 @@ import { getCreature } from "../../../src/data/creatures.ts";
 import { guardStrength } from "../../../src/data/guardPool.ts";
 import { guardClass } from "../../../src/core/map/gen/fortify.ts";
 import { tierClassOf } from "../../../src/core/map/artifact-tiers.ts";
+import { guardHolding, toughenedFv } from "../../../src/core/map/guard-roll.ts";
 import { mapDensity, zoneDensity } from "../../../src/core/map/density.ts";
 import {
   DEFAULT_GEN_CONFIG,
@@ -144,7 +145,8 @@ describe(
           ids.forEach((id) => guardedIds.add(id));
           // Fight value roughly in proportion to the value: the ring factor
           // (0.8-1.4), a 12% jitter and the count's rounding, or its
-          // class's strength (bead bzc.181, guardClasses.ts), nothing more.
+          // class's strength (bead bzc.181, guardClasses.ts), or that
+          // toughened for what it holds (bead bzc.244), nothing more.
           if (
             value * GUARD_FV_PER_VALUE >=
             DEFAULT_GEN_CONFIG.guards.minFightValue
@@ -167,6 +169,12 @@ describe(
                 1.75 * value * GUARD_FV_PER_VALUE,
                 cls === undefined ? 0 : 1.25 * classFightValue(cls, 3),
                 tier === undefined ? 0 : 1.25 * classFightValue(tier, 3),
+                1.2 *
+                  toughenedFv(
+                    guardHolding(map, m, byId),
+                    1.75 * value * GUARD_FV_PER_VALUE,
+                    3,
+                  ),
               ),
             );
           }

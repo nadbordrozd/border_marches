@@ -21,7 +21,18 @@
  * same whether the creature drawn shoots or not.
  */
 import { getCreature } from "../../data/creatures.ts";
-import { BANK_CHAMPIONS } from "../../data/guardClasses.ts";
+import {
+  ATTRITION,
+  ATTRITION_CAP,
+  BANK_CHAMPIONS,
+  CLASS_RING_FACTOR,
+  GUARD_HOLDINGS,
+  MARVEL_GUARD_TIER,
+  PRIZE_GUARD_CLASSES,
+  classFightValue,
+  recruitWeek,
+  type GuardHolding,
+} from "../../data/guardClasses.ts";
 import {
   guardCandidates,
   guardCount,
@@ -30,6 +41,7 @@ import {
 } from "../../data/guardPool.ts";
 import type { CreatureDef, CreatureId } from "../../data/types.ts";
 import { createRng, deriveSeed, type Rng } from "../rng.ts";
+import { guardedArtifacts, topTier } from "./artifact-tiers.ts";
 import { DAY_MP, startTownsOf, travelCosts } from "./fairness.ts";
 import { MOST_GUARDS } from "./gen/fortify.ts";
 import { cellAt, type GameMap, type MapObject } from "./types.ts";
@@ -424,4 +436,207 @@ export function rollGuards(map: GameMap, seed: number): GameMap {
     return copy;
   });
   return stated ? { ...map, objects } : map;
+}
+
+/**
+ * What a map guard holds (bead bzc.244, guardClasses.ts ATTRITION): the
+ * strongest of its things. A Legendary artifact is a `marvel`; any other
+ * artifact, a site, a dwelling or a bank is `treasure`; a mine is a
+ * `mine`; loose resources, chests and nothing at all (a way's or a
+ * bottleneck's guard) are `loot`.
+ */
+export function guardHolding(
+  map: Pick<GameMap, "seed" | "naval">,
+  guard: MapObject,
+  byId: ReadonlyMap<string, MapObject>,
+): GuardHolding {
+  const tier = topTier(guardedArtifacts(map, guard, byId));
+  if (tier === 4) return "marvel";
+  if (tier > 0) return "treasure";
+  let rank = 0;
+  for (const id of (guard.data["guards"] as string[] | undefined) ?? []) {
+    const o = byId.get(id);
+    if (o === undefined || o.kind === "pickup") continue;
+    rank = Math.max(
+      rank,
+      GUARD_HOLDINGS.indexOf(o.kind === "mine" ? "mine" : "treasure"),
+    );
+  }
+  return GUARD_HOLDINGS[rank] ?? "loot";
+}
+
+/**
+ * The fight value of a guard of `fv` once toughened for what it holds:
+ * its holding's factor times its own (the GAME_DESIGN 8.3 guard of its
+ * prize, 0.75 x value x ring factor, so equal guards stay equal) or its
+ * holding's floor, whichever is stronger, but no more than the first class
+ * at its ring ({@link ATTRITION_CAP}: a guard below every class never
+ * outgrows the classed ones, so a start's own gold mine and a way's guard
+ * stay below them) and never weaker than it was; a Marvel's guard at least
+ * the Legendary class at its ring (ring 1 when unknown, as for a named
+ * map's hand-drawn guard).
+ */
+export function toughenedFv(
+  holding: GuardHolding,
+  fv: number,
+  ring = 1,
+): number {
+  const a = ATTRITION[holding];
+  const r = Math.min(Math.max(0, ring), CLASS_RING_FACTOR.length - 1);
+  const legendary = PRIZE_GUARD_CLASSES.find((c) => c.id === "legendary");
+  const cap = PRIZE_GUARD_CLASSES.find((c) => c.id === ATTRITION_CAP);
+  const tough = Math.max(fv * a.factor, a.floorWeeks * recruitWeek());
+  return Math.round(
+    Math.max(
+      fv,
+      cap === undefined ? tough : Math.min(tough, classFightValue(cap, r)),
+      holding === "marvel" && legendary !== undefined
+        ? classFightValue(legendary, r)
+        : 0,
+    ),
+  );
+}
+
+/**
+ * A guard stack toughened for what it holds: its fight value per
+ * {@link toughenedFv}, in creatures of its tier, a
+ * higher tier when the count would pass {@link MOST_GUARDS}, and at least
+ * {@link MARVEL_GUARD_TIER} for a Marvel's; `keep` keeps the creature (a
+ * site's own watch, a named map's guard drawn by creature). Never weaker.
+ */
+export function toughenStack(
+  stack: { creature: string; count: number },
+  holding: GuardHolding,
+  place: { ring?: number; sea?: boolean; keep?: boolean } = {},
+): GuardDraw {
+  const def = getCreature(stack.creature);
+  const had = stack.count * def.fightValue;
+  const fv = toughenedFv(holding, had, place.ring);
+  const sea = place.sea === true;
+  let c = def;
+  if (place.keep !== true) {
+    const least = holding === "marvel" ? MARVEL_GUARD_TIER : 1;
+    let tier = Math.max(def.tier, least);
+    while (
+      tier < MARVEL_GUARD_TIER &&
+      fv / tierFightValue(tier) > MOST_GUARDS &&
+      guardCandidates(tier + 1, { sea }).length > 0
+    )
+      tier++;
+    if (tier !== def.tier && guardCandidates(tier, { sea }).length > 0)
+      c = tierStandIn(tier, sea);
+  }
+  const count = Math.max(1, Math.round(fv / c.fightValue));
+  if (c === def && count <= stack.count) return stackOf(def, stack.count);
+  return stackOf(c, count);
+}
+
+/**
+ * Bead bzc.244: every map guard below its class, and every bank's guard
+ * below its class, toughened for what it holds ({@link toughenStack};
+ * a bank holds `treasure`), in
+ * place, before a game's guards are drawn ({@link drawGuards}) or stated
+ * ({@link specifyGuards}). A classed guard (gen/fortify.ts marks it
+ * `guardClass`) keeps its class's strength, though a Marvel's still
+ * stands in tier 6, and so does a bank's over a Marvel piece
+ * ({@link marvelLed}). The Hold's Kraken and the neutral towns'
+ * garrisons stay as they are.
+ */
+export function toughenGuards(
+  map: GameMap,
+  ctx: Pick<GuardContext, "fixed"> = {},
+): void {
+  const byId = new Map(map.objects.map((o) => [o.id, o]));
+  for (const o of map.objects) {
+    const classed = typeof o.data["guardClass"] === "string";
+    if (o.kind === "monster") {
+      const creature = String(o.data["creature"]);
+      if (o.data["holdStrait"] === true && creature === "kraken") continue;
+      const holding = guardHolding(map, o, byId);
+      if (classed && holding !== "marvel") continue;
+      const held = (o.data["guards"] as string[] | undefined) ?? [];
+      const watch = held.some(
+        (id) => byId.get(id)?.data["guardCreature"] === creature,
+      );
+      const count = Number(o.data["count"]);
+      // A strait's guard is sized without its ring: the starts' first
+      // straits share one stack (gen/sea.ts) at cells of different rings.
+      const ring = o.data["strait"] === true ? undefined : o.data["ring"];
+      // A classed Marvel's guard keeps its class's strength, at least the
+      // Legendary class's (one a named map keeps as balanced, bead bzc.202
+      // keepsTier, may have less).
+      const s = toughenStack({ creature, count }, holding, {
+        ...(typeof ring === "number" ? { ring } : {}),
+        sea: cellAt(map, o.x, o.y)?.terrain === "water",
+        // A Marvel's guard stands in tier 6 even when drawn by hand.
+        keep: watch || (holding !== "marvel" && ctx.fixed?.(o) === true),
+      });
+      if (s.creature === creature && s.count === count) continue;
+      o.data = { ...o.data, creature: s.creature, count: s.count, fv: s.fv };
+      continue;
+    }
+    if (o.kind !== "bank") continue;
+    const guard = o.data["guard"];
+    if (!Array.isArray(guard) || guard.length === 0) continue;
+    let stacks = guard as Stacks;
+    const fv = stacks.reduce(
+      (t, x) => t + x.count * getCreature(x.creature).fightValue,
+      0,
+    );
+    if (fv <= 0) continue;
+    // As a treasure guard at the ring a bank's class is sized at (fortify).
+    const want = toughenedFv("treasure", fv, 2);
+    if (!classed && want > fv) {
+      stacks = stacks.map((x) => ({
+        creature: x.creature,
+        count: Math.max(1, Math.round((x.count * want) / fv)),
+      }));
+    }
+    if (topTier(bankArtifacts(o)) === 4) {
+      stacks = marvelLed(stacks, cellAt(map, o.x, o.y)?.terrain === "water");
+    }
+    if (stacks !== guard) o.data = { ...o.data, guard: stacks };
+  }
+}
+
+/** Every artifact a bank may give: its prize's and its choices'. */
+export function bankArtifacts(bank: MapObject): string[] {
+  const of = (p: unknown): string[] => {
+    const list = (p as { artifacts?: unknown } | undefined)?.artifacts;
+    return Array.isArray(list)
+      ? list.filter((a): a is string => typeof a === "string")
+      : [];
+  };
+  const choices = bank.data["choices"];
+  return [
+    ...of(bank.data["prize"]),
+    ...(Array.isArray(choices) ? choices.flatMap(of) : []),
+  ];
+}
+
+/**
+ * A bank's guard over a Legendary artifact (a Marvel piece) led by tier 6
+ * (bead bzc.244, with bzc.245): unless a stack already is, its strongest
+ * stack turns into tier 6 creatures of the same fight value (at least
+ * one). The same list when nothing changes.
+ */
+export function marvelLed(stacks: Stacks, sea: boolean): Stacks {
+  const fvOf = (x: { creature: string; count: number }): number =>
+    x.count * getCreature(x.creature).fightValue;
+  if (stacks.some((x) => getCreature(x.creature).tier >= MARVEL_GUARD_TIER))
+    return stacks;
+  if (guardCandidates(MARVEL_GUARD_TIER, { sea }).length === 0) return stacks;
+  const lead = tierStandIn(MARVEL_GUARD_TIER, sea);
+  let top = 0;
+  stacks.forEach((x, i) => {
+    if (fvOf(x) > fvOf(stacks[top] ?? x)) top = i;
+  });
+  return stacks.map((x, i) =>
+    i === top
+      ? {
+          creature: lead.id,
+          count: Math.max(1, Math.round(fvOf(x) / lead.fightValue)),
+        }
+      : x,
+  );
 }

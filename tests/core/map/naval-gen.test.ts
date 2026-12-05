@@ -90,16 +90,18 @@ const startTowns = (map: GameMap): MapObject[] =>
  * hold), and by bead bzc.235 (Scapegoat to Accord tier 2, Soft Words to
  * tier 1: every map's spells drawn by tier re-rolled, in shrines, loose
  * scrolls, tollhouse pools and prizes; nothing placed moved, and with the
- * old tiers the bzc.218 pins hold).
+ * old tiers the bzc.218 pins hold), and by bead bzc.244 (guards toughened
+ * for what they hold, BALANCE.md 16: only guard creatures, counts and fight
+ * values changed; nothing placed moved).
  */
 const DRY: Record<string, string> = {
-  "S:1": "b17d4afc",
-  "S:2": "c04dcfed",
-  "S:3": "15254d0c",
-  "M:1": "ba4e25e4",
-  "M:2": "cf30e242",
-  "M:3": "395da51e",
-  "L:1": "d12e2f9c",
+  "S:1": "c0444da0",
+  "S:2": "c90eaf53",
+  "S:3": "708b127e",
+  "M:1": "b11f629b",
+  "M:2": "f1338680",
+  "M:3": "5c2de45b",
+  "L:1": "9f643cd3",
 };
 
 describe(

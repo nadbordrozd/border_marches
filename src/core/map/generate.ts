@@ -68,7 +68,7 @@ import type {
 import { FREE_VALUE } from "../../data/mapObjects.ts";
 import { at } from "./gen/grid.ts";
 import { decorateMap } from "./decorate.ts";
-import { drawGuards } from "./guard-roll.ts";
+import { drawGuards, toughenGuards } from "./guard-roll.ts";
 import { buildRooms } from "./gen/rooms.ts";
 import { buildBorders, cutPasses } from "./gen/borders.ts";
 import {
@@ -390,8 +390,10 @@ function generateResolved(
     corridorCells(st),
     (i) => FREE_VALUE[st.zones[st.zone[i] ?? 0]?.role ?? "middle"],
   );
-  // Every guard takes any creature of its tier (bead bzc.184).
+  // Every guard takes any creature of its tier (bead bzc.184), once
+  // toughened for what it holds (bead bzc.244).
   if (cfg.guards.diversify) {
+    toughenGuards(map);
     const home = new Set([...report.homeGuards, ...(sea?.homeGuards ?? [])]);
     drawGuards(map, st.seed, {
       own: (o) =>

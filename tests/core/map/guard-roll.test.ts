@@ -14,10 +14,24 @@ import { newGame } from "../../../src/core/game/newGame.ts";
 import { generateMap } from "../../../src/core/map/generate.ts";
 import {
   STATED_TOLERANCE,
+  bankArtifacts,
+  guardHolding,
+  marvelLed,
   rollGuards,
   statedGuard,
+  toughenGuards,
+  toughenStack,
+  toughenedFv,
   type GuardSpec,
 } from "../../../src/core/map/guard-roll.ts";
+import {
+  ATTRITION,
+  ATTRITION_CAP,
+  MARVEL_GUARD_TIER,
+  PRIZE_GUARD_CLASSES,
+  classFightValue,
+  recruitWeek,
+} from "../../../src/data/guardClasses.ts";
 import { buildNamedMap, mapFingerprint } from "../../../src/core/map/named.ts";
 import { startTownsOf, travelCosts } from "../../../src/core/map/fairness.ts";
 import type { GameMap, MapObject } from "../../../src/core/map/types.ts";
@@ -195,7 +209,10 @@ describe("the guard pool", () => {
 });
 
 describe("random maps", { timeout: HEAVY_TIMEOUT }, () => {
+  // Bead bzc.244: the draw comes after the toughening, so the guards
+  // before it are the plain map's, toughened.
   const plain = random(4, false);
+  toughenGuards(plain);
   const map = random(4);
 
   it("draws the same map, and the same guards, from the same seed", () => {
@@ -272,10 +289,13 @@ describe("named maps", { timeout: HEAVY_TIMEOUT }, () => {
   it("states most guards by tier and count, thematic ones by creature", () => {
     expect(stated.length).toBeGreaterThan(monsters(keepers).length * 0.85);
     const kept = new Map(monsters(keepers).map((o) => [o.id, o]));
-    for (const id of ["monster-74", "monster-75", "monster-52"]) {
+    for (const id of ["monster-74", "monster-75"]) {
       expect(kept.get(id)?.data["roll"], id).toBeUndefined();
       expect(creatureOf(kept.get(id) as MapObject), id).toBe("tin-titan");
     }
+    // Bead bzc.244: the cleft's guard over a Marvel piece (tin titans
+    // before) is stated in tier 6, as every Marvel's guard.
+    expect(kept.get("monster-52")?.data["roll"]).toMatchObject({ tier: 6 });
     expect(kept.get("monster-cap")?.data["roll"]).toMatchObject({
       tier: 3,
     });
@@ -323,5 +343,103 @@ describe("named maps", { timeout: HEAVY_TIMEOUT }, () => {
         expect(isTameGuard(getCreature(creatureOf(o))), o.id).toBe(true);
       }
     }
+  });
+});
+
+describe("attrition: guards toughened for what they hold (bzc.244)", () => {
+  const thing = (
+    id: string,
+    kind: MapObject["kind"],
+    data: Record<string, unknown> = {},
+  ): MapObject => ({
+    id,
+    kind,
+    x: 0,
+    y: 0,
+    footprint: { w: 1, h: 1 },
+    blocked: [],
+    data,
+  });
+  const things = [
+    thing("pile", "pickup", { resource: "wood", amount: 8 }),
+    thing("mine", "mine", { resource: "ore" }),
+    thing("shrine", "site", { type: "stat-shrine" }),
+    thing("sabre", "artifact", { artifact: "tin-sabre" }),
+    thing("treaty", "artifact", { artifact: "the-unsigned-treaty" }),
+  ];
+  const byId = new Map(things.map((o) => [o.id, o]));
+  const holding = (...ids: string[]): string =>
+    guardHolding({ seed: 1 }, thing("g", "monster", { guards: ids }), byId);
+  const rich = PRIZE_GUARD_CLASSES.find((c) => c.id === ATTRITION_CAP);
+  const legendary = PRIZE_GUARD_CLASSES.find((c) => c.id === "legendary");
+  if (rich === undefined || legendary === undefined)
+    throw new Error("no rich or legendary class");
+
+  it("knows what a guard holds, the strongest thing first", () => {
+    expect(holding()).toBe("loot");
+    expect(holding("pile")).toBe("loot");
+    expect(holding("pile", "mine")).toBe("mine");
+    expect(holding("mine", "shrine")).toBe("treasure");
+    expect(holding("sabre")).toBe("treasure");
+    expect(holding("pile", "treaty")).toBe("marvel");
+  });
+
+  it("raises a guard by its factor or to its floor, below the first class", () => {
+    // The floor: a starting army barely beats the weakest guard.
+    expect(toughenedFv("loot", 500, 0)).toBe(
+      Math.round(ATTRITION.loot.floorWeeks * recruitWeek()),
+    );
+    // The factor.
+    expect(toughenedFv("mine", 2000, 1)).toBe(2000 * ATTRITION.mine.factor);
+    // Graduated: the same guard is stronger over a mine, over treasure.
+    expect(toughenedFv("mine", 1200, 1)).toBeGreaterThan(
+      toughenedFv("loot", 1200, 1),
+    );
+    expect(toughenedFv("treasure", 1200, 1)).toBeGreaterThan(
+      toughenedFv("mine", 1200, 1),
+    );
+    // Never past the first class at its ring, never weaker than it was.
+    expect(toughenedFv("treasure", 5000, 0)).toBe(
+      Math.round(classFightValue(rich, 0)),
+    );
+    expect(toughenedFv("loot", 20_000, 0)).toBe(20_000);
+    // A Marvel's guard: the Legendary class at least, in tier 6.
+    expect(legendary.tiers).toEqual([MARVEL_GUARD_TIER, MARVEL_GUARD_TIER]);
+    expect(toughenedFv("marvel", 1000, 2)).toBe(
+      Math.round(classFightValue(legendary, 2)),
+    );
+  });
+
+  it("moves up a tier past the most of one creature; a Marvel's to tier 6", () => {
+    const squires = { creature: "squire", count: 20 };
+    const t = toughenStack(squires, "treasure", { ring: 1 });
+    expect(getCreature(t.creature).tier).toBe(2);
+    expect(t.count).toBeLessThanOrEqual(60);
+    expect(t.fv).toBeGreaterThan(20 * getCreature("squire").fightValue * 3);
+    const m = toughenStack(squires, "marvel", { ring: 2 });
+    expect(getCreature(m.creature).tier).toBe(MARVEL_GUARD_TIER);
+    // A site's own watch keeps its creature.
+    const kept = toughenStack(squires, "treasure", { ring: 1, keep: true });
+    expect(kept.creature).toBe("squire");
+    expect(kept.count).toBeGreaterThan(60);
+  });
+
+  it("leads a bank's guard over a Marvel piece with tier 6", () => {
+    const guard = [
+      { creature: "groundskeeper", count: 20 },
+      { creature: "rime-walrus", count: 6 },
+    ];
+    const led = marvelLed(guard, false);
+    const tiers = led.map((s) => getCreature(s.creature).tier);
+    expect(Math.max(...tiers)).toBe(MARVEL_GUARD_TIER);
+    const fv = (l: typeof guard): number =>
+      l.reduce((n, s) => n + s.count * getCreature(s.creature).fightValue, 0);
+    expect(fv(led) / fv(guard)).toBeGreaterThan(0.9);
+    expect(marvelLed(led, false)).toBe(led);
+    const bank = thing("b", "bank", {
+      prize: { artifacts: ["x"] },
+      choices: [{ artifacts: ["y"] }],
+    });
+    expect(bankArtifacts(bank)).toEqual(["x", "y"]);
   });
 });

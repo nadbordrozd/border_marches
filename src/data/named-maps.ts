@@ -202,7 +202,7 @@ const KEEPERS_TOLL: NamedMapDef = {
   id: "keepers-toll",
   name: "The Keepers' Toll",
   intro:
-    "Two castaway lords wake on either side of a drowned crater, one in the north-west jungle and one in the south-east meadows. Between them squats the Warlord's Hold, ringed by tin titans still walking the Keepers' old patrols. Inside its walls a keymaster sells the red key that opens the toll gate at Tollbridge, and behind that gate waits the last Keepers' Vault. South of the Hold, in a cleft held by more tin, lies a Pinch of Sand from the Hourglass with No Bottom. Every valley between is crowded with mines, shrines and strays for hire. Victory: be the last lord standing.",
+    "Two castaway lords wake on either side of a drowned crater, one in the north-west jungle and one in the south-east meadows. Between them squats the Warlord's Hold, ringed by tin titans still walking the Keepers' old patrols. Inside its walls a keymaster sells the red key that opens the toll gate at Tollbridge, and behind that gate waits the last Keepers' Vault. South of the Hold, in a cleft held by something far worse than tin, lies a Pinch of Sand from the Hourglass with No Bottom. Every valley between is crowded with mines, shrines and strays for hire. Victory: be the last lord standing.",
   size: "SM",
   players: 2,
   seed: 23,
@@ -311,12 +311,12 @@ const KEEPERS_TOLL: NamedMapDef = {
       id: "monster-52",
       at: [20, 37],
       data: {
-        creature: "tin-titan",
+        tier: 6,
         count: 9,
         value: 9000,
         guards: ["loose-artifact-sand", "stat-shrine-8"],
       },
-      note: "A strong guard at the bottom of the cleft: 9 tin titans (fight value 8082, for a piece of a 20000 Marvel) instead of 11 loan sharks; they hold the stat shrine beside them too.",
+      note: "A strong guard at the bottom of the cleft instead of 11 loan sharks, holding the stat shrine beside it too: tier 6, as every Marvel piece's guard (bead bzc.244; it was 9 tin titans), raised to the Legendary class.",
     },
     {
       op: "add",
@@ -324,7 +324,7 @@ const KEEPERS_TOLL: NamedMapDef = {
       type: "sign",
       at: [22, 33],
       data: {
-        text: "Down the cleft the tin men keep a Pinch of Sand that fell out of time. They will not give it back politely.",
+        text: "Down the cleft something far worse than the tin men keeps a Pinch of Sand that fell out of time. It will not give it back politely.",
       },
       note: "Point at the Marvel cleft so the strong guard reads as an invitation.",
     },

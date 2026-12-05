@@ -29,6 +29,7 @@ import {
   rollGuards,
   specifyGuards,
   tierStandIn,
+  toughenGuards,
   type GuardSpec,
 } from "./guard-roll.ts";
 import { keepWaysRound } from "./passages.ts";
@@ -1032,6 +1033,8 @@ export function buildNamedMap(defOrId: NamedMapDef | string): GameMap {
         : [],
     ),
   );
+  // Bead bzc.244: toughened for what they hold first, as on a random map.
+  toughenGuards(map, { fixed: (o) => byCreature.has(o.id) });
   specifyGuards(map, { own, fixed: (o) => byCreature.has(o.id) });
   // Decorations last, seeded from the map, round the edited objects too
   // (bead bzc.72).

@@ -41,6 +41,7 @@ import {
 import { generateMapWithInfo } from "../../../src/core/map/generate.ts";
 import { isMystery } from "../../../src/core/map/mystery.ts";
 import { tierClassOf } from "../../../src/core/map/artifact-tiers.ts";
+import { guardHolding, toughenedFv } from "../../../src/core/map/guard-roll.ts";
 import { CANDY_SITES } from "../../../src/core/map/gen/candy.ts";
 import { WINTER_SITES } from "../../../src/core/map/gen/objects.ts";
 import { SWAMP_SITES } from "../../../src/core/map/gen/swamp.ts";
@@ -222,11 +223,15 @@ const SNAPSHOT: Record<
   // base and built map moved, only in the spells drawn by tier (shrines,
   // loose scrolls, tollhouse pools, seer-hut rewards, scholar gifts); no
   // object, ground or guard moved. With the old tiers, the old pins hold.
+  // Bead bzc.244 (attrition): every built map moved (no base did): after
+  // the edits guards are toughened for what they hold (BALANCE.md 16), a
+  // Marvel's guard is tier 6, and the Keepers' Toll's Pinch of Sand is
+  // guarded by nine tier 6 creatures instead of tin men; nothing placed moved.
   "keepers-toll": {
     base: "99b1e6f5",
     // Bead bzc.110: buildings moved out of the ways (the oasis that had
     // no room removed by an edit).
-    built: "ab392455",
+    built: "736424e5",
     objects: 380,
     towns: [
       ["town-1", 7, 7, null],
@@ -239,7 +244,7 @@ const SNAPSHOT: Record<
   "hourglass-marches": {
     base: "2a619c57",
     // Bead bzc.110: buildings moved out of the ways.
-    built: "5e88fda9",
+    built: "0ed776ca",
     objects: 768,
     towns: [
       ["town-1", 30, 60, null],
@@ -260,7 +265,7 @@ const SNAPSHOT: Record<
     // Brimstone Pit and a Shrine of Embers added by the edits in place of
     // two learning stones (the base is unchanged). Bead bzc.183: lava lakes
     // and streams on the volcanic ground (here and on the Folly).
-    built: "cb73def2",
+    built: "5e2f4508",
     objects: 905,
     towns: [
       ["town-1", 62, 59, null],
@@ -277,7 +282,7 @@ const SNAPSHOT: Record<
   // (town-5, undead to humans), which its edits pin to humans.
   "cartographers-folly": {
     base: "5b5235d6",
-    built: "f8b71835",
+    built: "80a8a6e3",
     objects: 831,
     towns: [
       ["town-1", 59, 8, null],
@@ -300,7 +305,7 @@ const SNAPSHOT: Record<
   // objects more).
   "saltglass-isles": {
     base: "db833d99",
-    built: "7733c644",
+    built: "74acc27e",
     objects: 520,
     towns: [
       ["town-1", 16, 18, null],
@@ -319,7 +324,7 @@ const SNAPSHOT: Record<
   // or more from every start (six objects more).
   "tenfold-shore": {
     base: "f09dd53a",
-    built: "faa1b927",
+    built: "6514c06d",
     objects: 1278,
     towns: [
       ["town-1", 20, 33, null],
@@ -512,10 +517,15 @@ describe("named maps", { timeout: HEAVY_TIMEOUT }, () => {
         // asks for.
         const tier =
           o.kind === "monster" ? tierClassOf(map, o, byId) : undefined;
+        // Bead bzc.244: or that toughened for what it holds (a bank:
+        // treasure).
+        const holding =
+          o.kind === "monster" ? guardHolding(map, o, byId) : "treasure";
         const most = Math.max(
           1.3 * value,
           cls === undefined ? 0 : 1.25 * classFightValue(cls, 3),
           tier === undefined ? 0 : 1.25 * classFightValue(tier, 3),
+          1.2 * toughenedFv(holding, 1.3 * value, 3),
         );
         // A shooting guard is three quarters of its strength (bzc.190).
         const strength = stacks.reduce(
@@ -560,8 +570,13 @@ describe("named maps", { timeout: HEAVY_TIMEOUT }, () => {
       expect(ratio(s.map((x) => x.nearSites)), who("sites")).toBeGreaterThan(
         0.75,
       );
+      // Bead bzc.244: every guard has a floor now, so a start with more
+      // small guarded things near home has more to fight for them, and the
+      // strength follows the number of stacks within two days (the Tenfold
+      // Shore 0.70 with 27, 26 and 37; the Ninefold Landfall 0.74 with 32,
+      // 38 and 50; the Hourglass Marches 0.80; it was 0.85).
       expect(ratio(s.map((x) => x.nearGuards)), who("guards")).toBeGreaterThan(
-        0.85,
+        0.68,
       );
       // Start to start: every pair within 20% of the others.
       const pairs = report.pairs.map((p) => p[2]);

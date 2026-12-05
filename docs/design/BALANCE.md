@@ -1597,3 +1597,205 @@ simulation was run.
 - Collecting it costs a ship and sailing days, and the drift keeps two
   cells off every shore, so it rewards a hero who sails rather than one who
   walks; on a named map no new drift lies within two days of a start.
+
+## 16. Attrition: guards against starting armies (bzc.244)
+
+The user: "The guardians are way too weak. Or perhaps the units your hero
+starts with are too strong. It should normally be that your hero with
+starting troops can barely beat the weakest guardians while taking
+losses. to beat any of the guardians guarding mines you have to buy some
+units from you town and you'll probably still take losses. attrition is
+the key mechanic in the game." Great artifacts' guardians "should be tier
+6 creatures that will give you trouble well into month 2".
+
+### 16.1 Targets
+
+| Matchup                                                   | Target                                 |
+| --------------------------------------------------------- | -------------------------------------- |
+| Starting army alone against the weakest guard             | a narrow win, with real losses         |
+| Starting army and one week 1 town purchase against a mine | a win, with losses                     |
+| Starting army alone against a mine guard                  | a loss, or a win that costs everything |
+| A week 6 army against a Marvel's guard                    | a costly win at best                   |
+
+Losses are avoided only with overwhelming superiority: higher tiers, strong
+magic, shooters against slow melee, or a large numbers edge.
+
+### 16.2 The lever: guards, not starting armies
+
+The starting armies stay as they are. Every hero class's starting army is
+worth 1766-1826 fight value (about 0.52 recruit weeks), equal across the
+twelve classes and inside every balance run of sections 1-12; trimming
+them would move the faction balance, the AI's first days and the tavern's
+fresh heroes, and would still leave the guards' graduation by prize to do.
+The guards were the weak side: before this round the weakest guard a start
+meets was about half a starting army (952 fight value against 1793), a
+mine's guard three quarters of it, and a Marvel's guard (tier 5) lost to a
+week 6 army that kept 87% of its strength.
+
+What changed (src/data/guardClasses.ts, src/core/map/guard-roll.ts):
+
+- **Toughening by what a guard holds** (`ATTRITION`, `toughenGuards`). When
+  a game's guards are resolved (a random map before its draw, a named map
+  before its guards are stated by tier and count, bead bzc.184), every
+  guard below every class is raised to its holding's factor times its own
+  fight value (the GAME_DESIGN 8.3 guard, 0.75 x value x ring factor) or
+  to its holding's floor in recruit weeks (3468 fight value), whichever is
+  stronger:
+
+  | Holds                                                    | Factor | Floor (weeks) | By a start          |
+  | -------------------------------------------------------- | -----: | ------------: | ------------------- |
+  | `loot`: loose piles, chests, nothing (ways, bottlenecks) |    2.6 |          0.65 | about 2250-2500     |
+  | `mine`                                                   |      3 |             1 | about 3470-4050     |
+  | `treasure`: an artifact, a site, a dwelling, a bank      |    3.2 |           1.2 | about 4160 or more  |
+  | `marvel`: a Legendary artifact (Marvels and pieces)      |      - |             - | the Legendary class |
+
+  A toughened guard grows no stronger than the first class (`rich`, 3
+  recruit weeks) at its ring (`ATTRITION_CAP`), so the classed guards stay
+  above it, a start's own gold mine stays below them and a way's guard
+  never walls a land off (the ways' cap, `WAY_CAP`, is the same class).
+  Classed guards (fortify marks them `guardClass`) keep their class's
+  strength. A guard whose count would pass 60 moves up a tier; a site's own
+  watch keeps its creature. Banks below their class hold `treasure`; the
+  Hold's Kraken and neutral garrisons are unchanged.
+
+- **Marvels' guards are tier 6** (`MARVEL_GUARD_TIER`). The Legendary
+  class goes from 10.5 recruit weeks of tiers 5-6 to 19 weeks of tier 6
+  only (about 59,300-72,500 fight value by ring, 35-43 tier 6 creatures).
+  Every guard over a Legendary artifact stands in tier 6, a named map's
+  hand-drawn one too (The Keepers' Toll's cleft: 9 tin titans before, now
+  stated as tier 6), and with bzc.245 every bank over a Marvel piece (the
+  Keeper's Vault, the Kraken's Deep, the Large Landfall Wreck) has its
+  strongest stack turned into tier 6 creatures of the same fight value
+  (`marvelLed`).
+
+Guards on four Medium random maps (seeds 1-4), fight value, median (and
+range), before and after:
+
+| Guard                              | Before                         | After                          |
+| ---------------------------------- | ------------------------------ | ------------------------------ |
+| Bottleneck within a day of a start | 560 (432-608)                  | 2250 (2184-2291)               |
+| Way out of a start                 | 1083 (912-1216)                | 2820 (2360-3192)               |
+| Loose piles within a day           | 1392 (1040-1872)               | 3540 (2820-4872)               |
+| Mine within a day                  | 1160 (708-4576)                | 3534 (3422-9800)               |
+| Mine farther out                   | 2328 (910-34,974)              | 6984 (2600-34,974)             |
+| Treasure within a day              | 1140 (825-2450)                | 4160 (4104-7790)               |
+| Treasure farther out               | 1624 (650-29,610)              | 5016 (3120-29,610)             |
+| Marvel                             | 39,353 (34,155-40,896), tier 5 | 70,992 (66,573-74,100), tier 6 |
+
+### 16.3 Measured
+
+`tests/sim/attrition.ts` (section 16.6): a real starting hero (level 1,
+its class's starting army and pages, full mana) of each of the twelve
+hero classes, or a week 6 hero (level 14, the mid stage's kit, a seeded
+55,000 gold army: between section 1's week 4 and week 8 stages), against
+a map guard built by the game's own rules (the generator's stack, its
+class, the toughening, the draw), the battle AI on both sides as
+auto-combat plays it. "Lost" is the share of the army's fight value lost,
+a defeat counting as all of it. The guards:
+
+- weakest: a prize just worth guarding in a start zone (value 1600, ring
+  0), `loot`, tame creatures (a start's own area);
+- mine: an Ore Pit a day or two out (value 1800, ring 1), any creature;
+- Marvel: the Legendary class at ring 2, tier 6 (tier 5 before);
+- the week 1 purchase: a week's growth of the faction's tiers 1 and 2,
+  what every ECONOMY 8.2 path buys on days 1 and 2 (about 1700 gold,
+  2000-2500 fight value).
+
+| Matchup                   | Army FV | Before: guard FV |  Win | Lost | After: guard FV |  Win | Lost | Target                  |
+| ------------------------- | ------: | ---------------: | ---: | ---: | --------------: | ---: | ---: | ----------------------- |
+| Start against the weakest |    1793 |              952 | 100% |   0% |            2477 |  88% |  37% | narrow win, losses: yes |
+| Start + week 1 buy, mine  |    4071 |             1379 | 100% |   0% |            3569 | 100% |  26% | win with losses: yes    |
+| Start alone, mine         |    1793 |             1379 | 100% |   6% |            3569 |  13% |  96% | loss or pyrrhic: yes    |
+| Week 6 army, Marvel       |  47,050 |  36,587 (tier 5) | 100% |  13% | 66,573 (tier 6) |  75% |  51% | costly win at best: yes |
+
+Before: 36 battles a row (three seeds per class); after: 24 (two seeds).
+The after guards were measured with the toughening sized from the prize's
+value; the final rule sizes it from the guard's own fight value (equal
+guards stay equal across starts), which moves these guards by 2% or less.
+
+Spread by class (after, lost): against the weakest guard from 9% (the
+Weatherwitch) and 17-19% (the Lost World, the Warlord) to 47-69% (the
+Restless) and all of it for the Confectioner (both seeds lost); against
+the mine with a purchase from 9-12% (the Lost World) to 38-42% (the
+Deepforge, the Revenant). The creature drawn matters as much as the
+class: in the sweep 58 Jellyfish (2610) beat nine classes of twelve, 31
+Drowned Sailors (3224) only five. Against the Marvel the might heroes
+with shooters win cheaply (the Knight-errant losing 8%, the Warlord 24%),
+the Enchanter and the Mortician lose: a Marvel at week 6 needs the right
+army, or a later one.
+
+Tried on the way (the same harness):
+
+| Variant                                                | Weakest    | Start + buy, mine | Start, mine | Marvel     |
+| ------------------------------------------------------ | ---------- | ----------------- | ----------- | ---------- |
+| loot 2.4 / 0.6, mine 2.8, Legendary 17 weeks (36 each) | 100% / 23% | 100% / 22%        | 11% / 96%   | 89% / 42%  |
+| Sweep, start army against a tame guard of 2000 (12)    | 100% / 16% |                   |             |            |
+| ... of 2600 (12)                                       | 25% / 85%  |                   |             |            |
+| ... of 3200 (12)                                       | 58% / 69%  |                   |             |            |
+| Sweep, week 6 army against tier 6 of 45,000 (12)       |            |                   |             | 100% / 18% |
+| ... of 55,000 (12)                                     |            |                   |             | 92% / 40%  |
+| ... of 65,000 (12)                                     |            |                   |             | 50% / 70%  |
+
+The first variant left the weakest guard a sure win and the Marvel an 89%
+one; 2.6 and 19 weeks move both into their targets.
+
+### 16.4 The adventure AI
+
+Its thresholds are unchanged (src/core/ai/strength.ts,
+adventure-ai.ts): below a strength ratio of 0.8 a fight is hopeless and
+never simulated, so it does not attack hopeless stacks; between 0.8 and 6
+it simulates the real battle (twice when won) and takes a neutral fight
+only when it wins losing at most 30% of the main hero's army (12% for a
+secondary hero; times the difficulty's `lossScale`, 1-1.3), and the
+prize, experience and exploration are worth more than the losses at 1.6
+gold a fight value point. Its oracle's verdicts on the stacks within a
+day of home, 12 or 13 a map (M maps, seeds 1-4, a Humans AI hero, no
+game run):
+
+| AI army                    | Won  | Within its 30% loss bound |
+| -------------------------- | ---- | ------------------------- |
+| Starting army alone        | 1-4  | 0-2                       |
+| Plus one week of tiers 1-3 | 9-12 | 9-12 (69-92%)             |
+
+So it does not attack what it cannot take, takes a few tame guards on
+day 1 and most of the stacks near home once it has recruited, and waits
+a few days for the rest (a ghoul stack costing it 33% stays until the
+next recruits). It still expands, a little later than before, and pays
+for it in troops as the player does. The stacks over 20000 stay out of
+reach of three weeks of tiers 1-3. tests/core/ai/guard-curve.test.ts
+said more than 80% of the near stacks fall within the loss bound; it now
+asks that more than 80% are won and more than 65% within the bound. No AI
+games were run (none authorised).
+
+### 16.5 What it moves
+
+- Every random map's and named map's guard strengths (named maps' bases,
+  their fingerprints of the generated base, are unchanged: the toughening
+  runs after the edits; their built fingerprints are re-pinned).
+- The economy's week 1 XP estimate (ECONOMY 8.2: "six guards and a
+  chest") assumed guards a starting army takes freely; with attrition a
+  week 1 hero fights fewer of them. Not recomputed here (a simulation).
+- The start's own free mines and loot (below FREE_VALUE) stay free.
+- Named maps' fairness of the guards near home: with every guard on a
+  floor, the strength near a start follows the number of stacks within
+  two days. The Tenfold Shore's starts have 27, 26 and 37 (ratio 0.70),
+  the Ninefold Landfall's 32, 38 and 50 (0.74), the Hourglass Marches'
+  48, 38 and 38 (0.80); the other three are 0.89-0.95. The test's bound
+  went from 0.85 to 0.68; evening those maps' stacks is left to map edits.
+
+### 16.6 How the runs were made
+
+468 battles in all (the commands below, and 12 timing the harness), no
+whole-game or AI-against-AI runs:
+
+```text
+node tests/sim/run.mjs ./tests/sim/attrition.ts --seeds 3 --before       # before (code before this round), 144
+node tests/sim/run.mjs ./tests/sim/attrition.ts --mode sweep --army start --fv 2000,2600,3200 --seeds 1   # 36
+node tests/sim/run.mjs ./tests/sim/attrition.ts --mode sweep --army week6 --wild --tier 6 --fv 45000,55000,65000 --seeds 1   # 36
+node tests/sim/run.mjs ./tests/sim/attrition.ts --seeds 3                # first variant, 144
+node tests/sim/run.mjs ./tests/sim/attrition.ts --seeds 2                # after, 96
+```
+
+`--before` leaves the toughening out but keeps the Legendary class as it
+is in the code, so the "before" column was run on the code before this
+round, and the first variant on its own numbers.

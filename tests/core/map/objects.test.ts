@@ -23,6 +23,7 @@ import {
 import { SEA_OBJECT_TYPE_IDS } from "../../../src/data/sea-objects.ts";
 import { classFightValue } from "../../../src/data/guardClasses.ts";
 import { guardClass } from "../../../src/core/map/gen/fortify.ts";
+import { guardHolding, toughenedFv } from "../../../src/core/map/guard-roll.ts";
 import { tierClassOf } from "../../../src/core/map/artifact-tiers.ts";
 import { getCreature, isCreatureId } from "../../../src/data/creatures.ts";
 import { newGame } from "../../../src/core/game/index.ts";
@@ -114,8 +115,12 @@ describe("catalogue placement", { timeout: HEAVY_TIMEOUT }, () => {
       if (value < 1500) continue;
       checked++;
       expect(fv / value).toBeGreaterThan(0.3);
-      // Up to its class's strength (bead bzc.181, guardClasses.ts), or the
-      // class of its strongest artifact's tier (bead bzc.202).
+      // Up to its class's strength (bead bzc.181, guardClasses.ts), the
+      // class of its strongest artifact's tier (bead bzc.202), or its
+      // toughened strength for what it holds (bead bzc.244: 2.6 to 3.2
+      // times the guard the old bound allowed, with floors, so 1.6 x value
+      // no longer bounds it), the farthest ring's, with the draw's
+      // tolerance.
       const cls = guardClass(o);
       const tier = tierClassOf(m, o, byId);
       expect(fv).toBeLessThan(
@@ -123,6 +128,7 @@ describe("catalogue placement", { timeout: HEAVY_TIMEOUT }, () => {
           1.6 * value,
           cls === undefined ? 0 : 1.25 * classFightValue(cls, 3),
           tier === undefined ? 0 : 1.25 * classFightValue(tier, 3),
+          1.2 * toughenedFv(guardHolding(m, o, byId), 1.6 * value, 3),
         ),
       );
     }

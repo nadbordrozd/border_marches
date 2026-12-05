@@ -319,6 +319,9 @@ export function fortifyObjects(
       const byTier = need !== undefined && rank(need) >= rank(c);
       if (byTier) c = need;
       if (c === undefined) continue;
+      // Bead bzc.244: a classed guard keeps its class's strength when a
+      // game's guards are toughened (guard-roll.ts toughenGuards).
+      o.data = { ...o.data, guardClass: c.id };
       const creature = String(o.data["creature"]);
       const value = Number(o.data["value"]);
       const ring = Number(o.data["ring"] ?? 2);
@@ -353,6 +356,8 @@ export function fortifyObjects(
     if (o.kind !== "bank" || ctx.exempt(o)) continue;
     const guard = o.data["guard"];
     if (!Array.isArray(guard)) continue;
+    const bc = guardClassOf(BANK_GUARD_CLASSES, Number(o.data["value"] ?? 0));
+    if (bc !== undefined) o.data = { ...o.data, guardClass: bc.id };
     const raised = raiseBank(
       String(o.data["type"]),
       Number(o.data["value"] ?? 0),
