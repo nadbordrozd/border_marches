@@ -584,7 +584,24 @@ function mainMenu(params: URLSearchParams): Promise<GameState> {
         );
       }
       renderSummary();
+      requestAnimationFrame(markMore);
     };
+    // On a short screen the map list and a long story scroll in their own
+    // boxes (bead bzc.219); each fades at the foot while more lies below.
+    const markMore = (): void => {
+      for (const box of [mapRow, mapIntro]) {
+        const below = box.scrollHeight - box.scrollTop - box.clientHeight;
+        box.classList.toggle("gm-more-below", below > 1);
+      }
+    };
+    mapRow.addEventListener("scroll", markMore, { passive: true });
+    mapIntro.addEventListener("scroll", markMore, { passive: true });
+    const boxWatch =
+      typeof ResizeObserver === "undefined"
+        ? null
+        : new ResizeObserver(markMore);
+    boxWatch?.observe(mapRow);
+    boxWatch?.observe(mapIntro);
     renderMaps();
 
     // ------------------------------------------------ faction column
@@ -682,6 +699,7 @@ function mainMenu(params: URLSearchParams): Promise<GameState> {
       try {
         const state = make();
         await loadGameMapAssets();
+        boxWatch?.disconnect();
         root.remove();
         resolve(state);
       } catch (error) {
@@ -768,6 +786,22 @@ function mainMenu(params: URLSearchParams): Promise<GameState> {
     const you = el("span.gm-turn-chip");
     you.style.background = playerColour(0).hex;
 
+    // The sound settings sit in the header and the keys in the New game
+    // bar, so the six faction cards and the bar fit 768 px (bead bzc.219).
+    const keys = el(
+      "div.gm-keys",
+      "Click a cell to plan a path, click again or ",
+      kbd("Space"),
+      " to walk. ",
+      kbd("E"),
+      " end turn, ",
+      kbd("H"),
+      " next hero, ",
+      kbd("T"),
+      " town, ",
+      kbd("?"),
+      " all keys.",
+    );
     root.append(
       el(
         "div.gm-menu-box",
@@ -781,6 +815,7 @@ function mainMenu(params: URLSearchParams): Promise<GameState> {
               "Raise an army, claim the marches and outlast every rival.",
             ),
           ),
+          soundControl(),
           el("div.gm-menu-actions", continueButton, galleryButton),
         ),
         el(
@@ -802,34 +837,26 @@ function mainMenu(params: URLSearchParams): Promise<GameState> {
               el("h2", you, "Choose your faction"),
               factionCards,
             ),
-            // Under the map column on a wide screen, so five faction cards
-            // and the New game bar fit 800 px (bead bzc.135); after the
-            // cards when the columns stack.
+            // Under the map column on a wide screen, so six faction cards
+            // and the New game bar fit 768 px (beads bzc.135, bzc.219);
+            // after the cards when the columns stack.
             factionDetail,
           ),
-          el("div.gm-new-bar", options, status, newButton),
-        ),
-        el(
-          "footer.gm-menu-foot",
-          soundControl(),
           el(
-            "div.gm-keys",
-            "Click a cell to plan a path, click again or ",
-            kbd("Space"),
-            " to walk. ",
-            kbd("E"),
-            " end turn, ",
-            kbd("H"),
-            " next hero, ",
-            kbd("T"),
-            " town, ",
-            kbd("?"),
-            " all keys.",
+            "div.gm-new-bar",
+            options,
+            el("div.gm-new-bar-mid", status, keys),
+            newButton,
           ),
         ),
       ),
     );
     host.append(root);
+    // The map list scrolls in its own box on a short screen (bead
+    // bzc.219): a map chosen by address starts in view.
+    mapButtons[choices.findIndex((c) => c.id === mapId)]?.scrollIntoView({
+      block: "nearest",
+    });
     seedInput.addEventListener("keydown", (e) => {
       if (e.key === "Enter") newButton.click();
     });

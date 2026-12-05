@@ -736,7 +736,10 @@ async function menuScreens() {
   await go("?mute=1&seed=4242&size=S&players=3&faction=humans");
   await waitFor("document.querySelector('.gm-menu')", "main menu");
   await sleep(700); // posters paint one per tick
-  if (want("menu")) await shot("menu");
+  if (want("menu")) {
+    await menuFits("menu");
+    await shot("menu");
+  }
   if (want("menu-named")) {
     const picked = await evaluate(`(() => {
       const b = [...document.querySelectorAll('.gm-map-choice, .gm-menu button')]
@@ -749,6 +752,7 @@ async function menuScreens() {
     else {
       note(`named map: ${picked}`);
       await sleep(500);
+      await menuFits("menu-named");
       await shot("menu-named");
     }
   }
@@ -769,6 +773,31 @@ async function menuScreens() {
     // The new-game faction column's wheel; the card hovers go with it.
     await wheelScreen("wheel-menu", ".gm-faction-magic .mw-open", true);
   }
+}
+
+/**
+ * Bead bzc.219: on a two-column screen (1100 px wide or more) at least 768
+ * px tall, New game shows without scrolling the page, and the faction cards
+ * stay above the bar.
+ */
+async function menuFits(name) {
+  if (W < 1100 || H < 768) return;
+  const fit = await evaluate(`(() => {
+    const menu = document.querySelector('.gm-menu');
+    const bar = document.querySelector('.gm-new-bar').getBoundingClientRect();
+    const go = document.querySelector('.gm-menu-new').getBoundingClientRect();
+    const cards = document.querySelector('.gm-faction-cards').getBoundingClientRect();
+    const list = document.querySelector('.gm-map-row');
+    return { pageScrolls: menu.scrollHeight > menu.clientHeight + 1,
+      newBottom: Math.round(go.bottom), cardsBottom: Math.round(cards.bottom),
+      barTop: Math.round(bar.top), h: innerHeight,
+      listScrolls: list.scrollHeight > list.clientHeight + 1,
+      listHeight: list.clientHeight,
+      boxBottom: Math.round(document.querySelector('.gm-menu-box').getBoundingClientRect().bottom) };
+  })()`);
+  note(`${name} fit: ${JSON.stringify(fit)}`);
+  if (fit.pageScrolls || fit.newBottom > fit.h || fit.cardsBottom > fit.barTop)
+    fail(name, `New game is not on screen: ${JSON.stringify(fit)}`);
 }
 
 /**

@@ -99,12 +99,15 @@
 
 /*
  * The main menu and new-game setup (bead bzc.66, UI_V2 UI2-16): a header
- * with the title, Continue and the Gallery; the setup in two columns (left
- * the map, right the faction cards); a bar with the Options fold and New
- * game; a footer with sound and keys. Fits 1280x800 without scrolling.
+ * with the title, the sound settings, Continue and the Gallery; the setup
+ * in two columns (left the map, right the faction cards); a bar with the
+ * Options fold, the keys and New game. Fits 1366x768 and 1280x800 without
+ * scrolling the page (bead bzc.219).
  */
 
 .gm-menu {
+  --gm-menu-top: max(8px, calc(50vh - 440px));
+
   position: fixed;
   inset: 0;
   display: flex;
@@ -121,10 +124,10 @@
   width: min(1180px, calc(100vw - 32px));
   box-sizing: border-box;
   /*
-   * Centred for a box about 784 px tall, but pinned by its top: choosing a
+   * Centred for a box about 880 px tall, but pinned by its top: choosing a
    * map with a longer story grows the box downwards and nothing else moves.
    */
-  margin: max(8px, calc(50vh - 392px)) 0 8px;
+  margin: var(--gm-menu-top) 0 8px;
   padding: 14px 28px 10px;
   display: flex;
   flex-direction: column;
@@ -160,6 +163,13 @@
 .gm-menu-actions {
   display: flex;
   gap: 8px;
+}
+
+/* The sound settings join Continue and the Gallery on the right. */
+.gm-menu .gm-menu-head .gm-sound {
+  margin-left: auto;
+  padding: 0;
+  border-top: 0;
 }
 
 .gm-menu-continue,
@@ -557,11 +567,20 @@
   color: var(--gm-dim);
 }
 
-.gm-menu-status {
+/* The keys, or the status in their place while it has something to say. */
+.gm-new-bar-mid {
   flex: 1;
-  min-height: 18px;
-  color: var(--gm-gold-dim);
+  min-width: 0;
   text-align: right;
+}
+
+.gm-menu-status {
+  color: var(--gm-gold-dim);
+}
+
+.gm-menu-status:empty,
+.gm-menu-status:not(:empty) + .gm-keys {
+  display: none;
 }
 
 .gm-loading .gm-btn {
@@ -569,33 +588,75 @@
   opacity: 0.6;
 }
 
-/* ------------------------------------------------ footer */
-
-.gm-menu-foot {
-  display: grid;
-  grid-template-columns: minmax(0, 340px) minmax(0, 1fr);
-  align-items: center;
-  gap: 24px;
-  padding-top: 8px;
-  border-top: 1px solid rgb(201 154 60 / 25%);
-}
-
-.gm-menu .gm-menu-foot .gm-sound {
-  padding: 0;
-  border-top: 0;
-}
-
 .gm-keys {
   color: var(--gm-dim);
   font-size: 11px;
   line-height: 1.9;
-  text-align: right;
+}
+
+/*
+ * Two columns (bead bzc.219): the faction cards set the least height of
+ * the setup, which otherwise fills the screen down to the New game bar, so
+ * the bar shows without scrolling whenever the cards fit (1366x768 and up).
+ * The map column takes the height it is given and scrolls inside: the map
+ * list first, then a long map story, each in its own box. A screen too
+ * short for the cards scrolls the page as before.
+ */
+@media (min-width: 1100px) {
+  /* One header line: the subtitle wraps before the buttons do. */
+  .gm-menu-head {
+    flex-wrap: nowrap;
+  }
+
+  .gm-menu-titles {
+    min-width: 0;
+  }
+
+  .gm-menu-actions .gm-btn {
+    white-space: nowrap;
+  }
+
+  .gm-new-cols {
+    grid-template-rows: minmax(0, 1fr) auto;
+    /* The header, the bar and the paddings take about 190 px. */
+    min-height: calc(100vh - var(--gm-menu-top) - 190px);
+  }
+
+  .gm-new-map {
+    align-self: stretch;
+    contain: size;
+  }
+
+  .gm-new-map > * {
+    flex: none;
+  }
+
+  .gm-new-map > .gm-map-row {
+    flex: 0 1 auto;
+    min-height: 150px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: var(--gm-trim-dark) transparent;
+  }
+
+  .gm-new-map > .gm-map-intro {
+    flex: 0 1 auto;
+    min-height: 140px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: var(--gm-trim-dark) transparent;
+  }
+
+  .gm-new-map > .gm-more-below {
+    mask-image: linear-gradient(to bottom, #000 calc(100% - 32px), transparent);
+  }
 }
 
 /* Below 1100 px the columns stack and the menu scrolls. */
 @media (max-width: 1099px) {
-  .gm-new-cols,
-  .gm-menu-foot {
+  .gm-new-cols {
     grid-template-columns: minmax(0, 1fr);
   }
 
@@ -608,10 +669,6 @@
   .gm-new-cols > .gm-faction-detail {
     grid-column: auto;
     grid-row: auto;
-  }
-
-  .gm-keys {
-    text-align: left;
   }
 }
 
