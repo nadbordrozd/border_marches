@@ -4,6 +4,7 @@
  */
 import { describe, expect, it } from "vitest";
 import {
+  battleSetup,
   describeObject,
   digHere,
   endTurn,
@@ -395,8 +396,45 @@ describe("banks", () => {
   it("guards killed in a lost fight stay dead", () => {
     const s = gameOn(field(5, 2), [bank()], 0, 1);
     const a = step(s, 1, 1).state;
+    // The 7 winders fight as five stacks, 2, 2, 1, 1, 1 (bead bzc.252);
+    // the first loses one, and the survivors join one guard stack again.
+    expect(battleSetup(a)?.defender.stacks.map((x) => x.count)).toEqual([
+      2, 2, 1, 1, 1,
+    ]);
     const b = ok(fightPendingBattle(a, lose)).state;
-    expect(b.sites["bk"]?.guard).toEqual([{ creature: "winder", count: 1 }]);
+    expect(b.sites["bk"]?.guard).toEqual([{ creature: "winder", count: 6 }]);
+  });
+
+  it("a guard of two stacks fights as five and keeps its two stacks", () => {
+    const s = gameOn(
+      field(5, 2),
+      [
+        site("bk", "stopped-belfry", 1, 1, {
+          size: "small",
+          guard: [
+            { creature: "winder", count: 9 },
+            { creature: "notary", count: 4 },
+          ],
+          prize: { gold: 500 },
+          value: 2500,
+        }),
+      ],
+      0,
+      1,
+    );
+    const a = step(s, 1, 1).state;
+    expect(battleSetup(a)?.defender.stacks).toEqual([
+      { creature: "winder", count: 3 },
+      { creature: "winder", count: 3 },
+      { creature: "winder", count: 3 },
+      { creature: "notary", count: 2 },
+      { creature: "notary", count: 2 },
+    ]);
+    const b = ok(fightPendingBattle(a, lose)).state;
+    expect(b.sites["bk"]?.guard).toEqual([
+      { creature: "winder", count: 7 },
+      { creature: "notary", count: 4 },
+    ]);
   });
 
   it("the keepers' vault lets the winner carry out one of three treasures", () => {

@@ -111,7 +111,7 @@ export interface PreBattleModel {
   readonly side: "attacker" | "defender";
   readonly own: PreBattleArmy;
   readonly enemy: PreBattleArmy;
-  /** "The 10 Bog Leeches fight as 3 stacks: 4, 3 and 3." or null. */
+  /** "The 10 Bog Leeches fight as 5 stacks: 2, 2, 2, 2 and 2." or null. */
   readonly split: string | null;
   /** The estimate; null without a hero of the player's in the fight. */
   readonly odds: Odds | null;

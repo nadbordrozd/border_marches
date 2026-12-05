@@ -22,7 +22,6 @@ import { rosterOf } from "../../src/data/factionCreatures.ts";
 import {
   NEUTRAL_CREATURES,
   NEUTRAL_CREATURE_IDS,
-  NEUTRAL_MAX_BATTLE_STACKS,
 } from "../../src/data/neutrals.ts";
 import { CREATURES } from "../../src/data/creatures.ts";
 import type { CreatureDef, CreatureId } from "../../src/data/types.ts";
@@ -172,13 +171,11 @@ export function buildGuard(
   ] as CreatureId;
   const def = NEUTRAL_CREATURES[id as keyof typeof NEUTRAL_CREATURES];
   const count = Math.max(1, Math.round(fightValue / creatureFightValue(def)));
-  const n = Math.max(1, Math.min(NEUTRAL_MAX_BATTLE_STACKS, count));
-  const out: GameBattleStack[] = [];
-  for (let i = 0; i < n; i++) {
-    const c = Math.floor(count / n) + (i < count % n ? 1 : 0);
-    if (c > 0) out.push({ creature: def.id as CreatureId, count: c });
-  }
-  return out;
+  // Deployed as the game deploys a neutral stack (bead bzc.252).
+  return splitNeutralStack(count).map((c) => ({
+    creature: def.id as CreatureId,
+    count: c,
+  }));
 }
 
 /** The faction's might and magic classes. */

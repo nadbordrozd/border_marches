@@ -478,7 +478,7 @@ cells. Hire cost is FV x 1.5, rounded to 5 gold (CONTENT_CREATURES 3).
 
 - Sea guards are picked and sized exactly as land guards (GAME_DESIGN 8.3,
   CONTENT_MAP_OBJECTS 2): by the cell's terrain (Sea) and ring, a count of
-  about 5-50, split into up to three battle stacks. Distance for the ring
+  about 5-50, split into five or six battle stacks. Distance for the ring
   is the start's path cost, sailing included (a landing that ends the day
   counts as the rest of that day).
 - **Pirate ships.** A Corsair guard is drawn as a pirate ship with its crew
@@ -556,7 +556,8 @@ entrance is.
 ### 5.5 Banks
 
 Bank sizes and guard sizing are CONTENT_MAP_OBJECTS 4's (small 2500,
-medium 6500, large 15000; guard 60% of the prize, up to three stacks).
+medium 6500, large 15000; guard 60% of the prize, up to three stacks,
+fighting as five).
 
 | Object            | Entrance | Footprint | Visit rule                                                                                                                                                     | Reset    | Reward                                                                                                                  | Value               | Weight              |
 | ----------------- | -------- | --------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------- | ----------------------------------------------------------------------------------------------------------------------- | ------------------- | ------------------- |

@@ -293,7 +293,9 @@ export {
   levelForXp,
   weeklyGrowth,
   fightValue,
+  neutralStackCount,
   splitNeutralStack,
+  splitSiteGuard,
   type Calendar,
 } from "./progression.ts";
 export {

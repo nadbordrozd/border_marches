@@ -67,8 +67,9 @@ describe("pre-battle dialog", () => {
     expect(m.title).toBe("10 Goblins attack!");
     expect(m.side).toBe("attacker");
     expect(m.enemy.label).toBe("Neutral");
-    expect(m.enemy.stacks.map((x) => x.count)).toEqual([4, 3, 3]);
-    expect(m.split).toBe("The 10 Goblins fight as 3 stacks: 4, 3 and 3.");
+    // Five stacks (bead bzc.252; three before).
+    expect(m.enemy.stacks.map((x) => x.count)).toEqual([2, 2, 2, 2, 2]);
+    expect(m.split).toBe("The 10 Goblins fight as 5 stacks: 2, 2, 2, 2 and 2.");
     // The player's band is the hero's army as it deploys, led by the hero.
     const hero = s.heroes.find((h) => h.owner === 0)!;
     expect(m.own.label).toBe(hero.name);

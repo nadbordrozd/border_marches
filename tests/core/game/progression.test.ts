@@ -4,7 +4,9 @@ import {
   inSight,
   isGrowthDay,
   levelForXp,
+  neutralStackCount,
   splitNeutralStack,
+  splitSiteGuard,
   weeklyGrowth,
   xpForLevel,
 } from "../../../src/core/game/index.ts";
@@ -84,12 +86,59 @@ describe("weekly growth", () => {
 });
 
 describe("neutral split and sight", () => {
-  it("splits a neutral stack into up to 3 near-equal stacks, larger first", () => {
+  // Bead bzc.252: five stacks, six from 24 creatures (three before).
+  it("splits a neutral stack into five or six near-equal stacks, larger first", () => {
+    expect(splitNeutralStack(0)).toEqual([]);
     expect(splitNeutralStack(1)).toEqual([1]);
     expect(splitNeutralStack(2)).toEqual([1, 1]);
-    expect(splitNeutralStack(10)).toEqual([4, 3, 3]);
-    expect(splitNeutralStack(11)).toEqual([4, 4, 3]);
-    expect(splitNeutralStack(12)).toEqual([4, 4, 4]);
+    expect(splitNeutralStack(4)).toEqual([1, 1, 1, 1]);
+    expect(splitNeutralStack(5)).toEqual([1, 1, 1, 1, 1]);
+    expect(splitNeutralStack(12)).toEqual([3, 3, 2, 2, 2]);
+    expect(splitNeutralStack(23)).toEqual([5, 5, 5, 4, 4]);
+    expect(splitNeutralStack(24)).toEqual([4, 4, 4, 4, 4, 4]);
+    expect(splitNeutralStack(41)).toEqual([7, 7, 7, 7, 7, 6]);
+    for (let n = 1; n <= 200; n++) {
+      const parts = splitNeutralStack(n);
+      expect(parts.reduce((a, b) => a + b, 0)).toBe(n);
+      expect(parts.length).toBe(neutralStackCount(n));
+      expect(parts.length).toBe(n < 5 ? n : n < 24 ? 5 : 6);
+    }
+  });
+
+  it("splits a site guard of fewer than five stacks to five", () => {
+    const a = { creature: "a", count: 12 };
+    const b = { creature: "b", count: 4 };
+    const c = { creature: "c", count: 1 };
+    // The biggest by creatures per part splits first.
+    expect(splitSiteGuard([a, b])).toEqual({
+      stacks: [
+        { creature: "a", count: 4 },
+        { creature: "a", count: 4 },
+        { creature: "a", count: 4 },
+        { creature: "b", count: 2 },
+        { creature: "b", count: 2 },
+      ],
+      origin: [0, 0, 0, 1, 1],
+    });
+    // One stack alone splits five ways, as equal as possible.
+    expect(splitSiteGuard([a]).stacks.map((s) => s.count)).toEqual([
+      3, 3, 2, 2, 2,
+    ]);
+    // Single creatures never split; too few creatures stay fewer stacks.
+    expect(splitSiteGuard([c, { creature: "b", count: 2 }])).toEqual({
+      stacks: [
+        { creature: "c", count: 1 },
+        { creature: "b", count: 1 },
+        { creature: "b", count: 1 },
+      ],
+      origin: [0, 1, 1],
+    });
+    // Five stacks or more deploy as they are.
+    const five = [a, b, c, a, b];
+    expect(splitSiteGuard(five)).toEqual({
+      stacks: five,
+      origin: [0, 1, 2, 3, 4],
+    });
   });
 
   it("uses the dx^2 + dy^2 <= r(r+1) disc", () => {

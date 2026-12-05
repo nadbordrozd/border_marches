@@ -132,12 +132,14 @@ describe("Marvels are the great artifacts (bead bzc.245)", () => {
     expect(heroStats(h).lore - heroStats(bare).lore).toBe(4);
     const b0 = toOurTurn(battleOf(s));
     const b1 = applyAction(b0, castAction(b0, "nettle", [S("d0")])).state;
-    // Jolt is Storm, allied to Bloom: the Glove still lets it in.
-    expect(actionError(b1, castAction(b1, "jolt", [S("d0")]))).toBeNull();
+    // Jolt is Storm, allied to Bloom: the Glove still lets it in. (At
+    // another stack: the Longbowmen fight as five small stacks, bead bzc.252,
+    // and Nettle may have killed the first.)
+    expect(actionError(b1, castAction(b1, "jolt", [S("d1")]))).toBeNull();
     // Without the Glove the round's one cast is used.
     const p0 = toOurTurn(battleOf(game()));
     const p1 = applyAction(p0, castAction(p0, "nettle", [S("d0")])).state;
-    expect(actionError(p1, castAction(p1, "jolt", [S("d0")]))).toMatch(
+    expect(actionError(p1, castAction(p1, "jolt", [S("d1")]))).toMatch(
       /already cast/,
     );
   });

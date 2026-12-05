@@ -1261,8 +1261,8 @@ bzc.49):
 
 ### 5.7 Neutral stacks
 
-Zones of control, guard sizing and the split into up to three stacks are
-as in the MVP. Neutral stacks **do not grow** in v0.2 and never move.
+Zones of control and guard sizing are as in the MVP; a guard fights as
+five or six stacks (GAME_DESIGN 8.3, bead bzc.252). Neutral stacks **do not grow** in v0.2 and never move.
 Guards with strong abilities, strays for hire and puzzle guards are
 content.
 

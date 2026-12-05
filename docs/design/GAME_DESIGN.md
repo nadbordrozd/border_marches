@@ -275,8 +275,11 @@ Distance is the movement cost of the shortest path from the player's town.
 Valuable objects (essence springs, gold mines, chests) take the upper end of
 their ring. Count = max(1, round(target FV / creature FV)); pick a creature
 type that gives a count between about 5 and 50. In battle a neutral stack of
-count n is deployed as min(n, 3) stacks of sizes as equal as possible (larger
-first).
+count n is deployed as five stacks (n stacks of one when n < 5; six from
+n = 24) of sizes as equal as possible, larger first (bead bzc.252, three
+before; BALANCE.md section 18). A site's guard (a bank's, vault's or sealed
+box's) of fewer than five stacks splits its biggest stacks until it fights
+as five; its survivors join their own stack again.
 
 **Guards follow the prize (bead bzc.3, v0.2 generator).** Every object type
 has a prize value (gold equivalent) in one shared table,

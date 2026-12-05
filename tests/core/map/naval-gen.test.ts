@@ -97,16 +97,19 @@ const startTowns = (map: GameMap): MapObject[] =>
  * others of the same tiers whose draw weights shifted, took other
  * creatures; only guard creatures, counts and fight values, bank guards and
  * neutral garrisons changed; cells and placements are the same; with the
- * old pool the bzc.244 pins hold).
+ * old pool the bzc.244 pins hold), and by bead bzc.252 (the attrition
+ * factors and the Legendary class raised for guards fighting as five or six
+ * stacks, BALANCE.md 18: again only guard creatures, counts and fight
+ * values).
  */
 const DRY: Record<string, string> = {
-  "S:1": "312330d1",
-  "S:2": "659f43a8",
-  "S:3": "e9c3095d",
-  "M:1": "ed9d9edf",
-  "M:2": "2d367c55",
-  "M:3": "9490815e",
-  "L:1": "a48e6a06",
+  "S:1": "2aee4ef6",
+  "S:2": "7a467fbe",
+  "S:3": "6eb34b64",
+  "M:1": "aa9f7d46",
+  "M:2": "26af4014",
+  "M:3": "388da57b",
+  "L:1": "e8ced5aa",
 };
 
 describe(

@@ -58,7 +58,7 @@ import {
 import { applyBattleMagic } from "../magic/adventure.ts";
 import type { MagicOutcome } from "../battle/auto.ts";
 import { checkEliminations, sendToPool, sendToTavern } from "./players.ts";
-import { splitNeutralStack } from "./progression.ts";
+import { splitNeutralStack, splitSiteGuard } from "./progression.ts";
 import { siteFor } from "./site-state.ts";
 import { siteBattleWon, siteGuard } from "./sites.ts";
 import {
@@ -345,11 +345,16 @@ function buildSetup(state: GameState): SetupWithSlots | null {
     if (obj === undefined) return null;
     const guard = siteGuard(state, obj);
     if (guard.length === 0) return null;
-    defenderSlots = guard.map((_, i) => i);
+    // Five stacks at least (bead bzc.252); the slots name the guard stack
+    // each deployed stack came from, for its survivors.
+    const deployed = splitSiteGuard(
+      guard.map((s) => ({ creature: s.creature, count: s.count })),
+    );
+    defenderSlots = deployed.origin;
     defender = {
       owner: null,
       hero: null,
-      stacks: guard.map((s) => ({ creature: s.creature, count: s.count })),
+      stacks: deployed.stacks,
       defenseBonus: 0,
       canRetreat: false,
     };
@@ -812,13 +817,18 @@ export function applyBattleResult(
       if (monster !== undefined) monster.count = total(defenderSurvivors);
     }
     if (battle.kind === "site") {
-      // Guards killed stay dead.
-      siteFor(next, battle.objectId).guard = setup.defender.stacks
-        .map((s, i) => ({
-          creature: s.creature,
-          count: defenderSurvivors[i] ?? 0,
-        }))
-        .filter((s) => s.count > 0);
+      // Guards killed stay dead; split stacks join their guard stack again.
+      const kept: Array<{ creature: CreatureId; count: number }> = [];
+      setup.defender.stacks.forEach((s, i) => {
+        const slot = defenderSlots[i] ?? i;
+        const left = kept[slot] ?? { creature: s.creature, count: 0 };
+        left.count += defenderSurvivors[i] ?? 0;
+        kept[slot] = left;
+      });
+      siteFor(next, battle.objectId).guard = kept.filter(
+        (s): s is { creature: CreatureId; count: number } =>
+          s !== undefined && s.count > 0,
+      );
     }
     if (foe !== undefined) {
       if (retreat === undefined) {

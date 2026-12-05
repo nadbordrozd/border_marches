@@ -3,7 +3,11 @@
  * numeric rules of the adventure layer.
  */
 import { DAYS_PER_WEEK, WEEKS_PER_MONTH, xpCurve } from "../../data/hero.ts";
-import { NEUTRAL_MAX_BATTLE_STACKS } from "../../data/neutrals.ts";
+import {
+  NEUTRAL_MAX_BATTLE_STACKS,
+  NEUTRAL_MIN_BATTLE_STACKS,
+  NEUTRAL_SIX_STACKS_FROM,
+} from "../../data/neutrals.ts";
 import type { CreatureDef } from "../../data/types.ts";
 
 export interface Calendar {
@@ -87,13 +91,72 @@ export function fightValue(def: CreatureDef): number {
 }
 
 /**
- * How a neutral stack of `count` is deployed in battle: min(count, 3)
- * stacks with sizes as equal as possible, larger first.
+ * How many stacks a neutral stack of `count` fights as (bead bzc.252):
+ * one per creature below 5, five up to 23 creatures, six from 24.
  */
-export function splitNeutralStack(count: number): number[] {
-  if (!Number.isInteger(count) || count < 1) return [];
-  const k = Math.min(count, NEUTRAL_MAX_BATTLE_STACKS);
+export function neutralStackCount(count: number): number {
+  if (!Number.isInteger(count) || count < 1) return 0;
+  if (count < NEUTRAL_MIN_BATTLE_STACKS) return count;
+  return count >= NEUTRAL_SIX_STACKS_FROM
+    ? NEUTRAL_MAX_BATTLE_STACKS
+    : NEUTRAL_MIN_BATTLE_STACKS;
+}
+
+/** `count` in `k` parts as equal as possible, larger first. */
+function evenParts(count: number, k: number): number[] {
   const base = Math.floor(count / k);
   const extra = count % k;
   return Array.from({ length: k }, (_, i) => base + (i < extra ? 1 : 0));
+}
+
+/**
+ * How a neutral stack of `count` is deployed in battle: neutralStackCount
+ * stacks with sizes as equal as possible, larger first.
+ */
+export function splitNeutralStack(count: number): number[] {
+  const k = neutralStackCount(count);
+  return k === 0 ? [] : evenParts(count, k);
+}
+
+/**
+ * How a site's guard (a bank's, vault's or sealed box's keepers) is
+ * deployed in battle (bead bzc.252): a guard of fewer than five stacks
+ * splits its biggest stacks (by creatures per part; a tie goes to the
+ * stack split less; never below one creature a part) until it fights as
+ * five, each stack's parts as equal as possible, larger first
+ * and next to each other. `origin[i]` is the guard stack that deployed
+ * stack i came from. A guard of five or more stacks deploys as it is.
+ */
+export function splitSiteGuard<S extends { count: number }>(
+  guard: readonly S[],
+): { stacks: S[]; origin: number[] } {
+  const parts = guard.map(() => 1);
+  let total = guard.length;
+  while (total < NEUTRAL_MIN_BATTLE_STACKS) {
+    let best = -1;
+    for (let i = 0; i < guard.length; i++) {
+      const n = (guard[i] as S).count;
+      const p = parts[i] as number;
+      if (n < p + 1) continue;
+      // The biggest parts split first; on a tie, the stack split less.
+      const size = n / p;
+      const bestP = best < 0 ? 0 : (parts[best] as number);
+      const bestSize = best < 0 ? 0 : (guard[best] as S).count / bestP;
+      if (best < 0 || size > bestSize || (size === bestSize && p < bestP)) {
+        best = i;
+      }
+    }
+    if (best < 0) break;
+    parts[best] = (parts[best] as number) + 1;
+    total++;
+  }
+  const stacks: S[] = [];
+  const origin: number[] = [];
+  guard.forEach((s, i) => {
+    for (const count of evenParts(s.count, parts[i] as number)) {
+      stacks.push({ ...s, count });
+      origin.push(i);
+    }
+  });
+  return { stacks, origin };
 }

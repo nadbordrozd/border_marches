@@ -313,8 +313,8 @@ The twenty objects of [NAVAL.md](NAVAL.md) section 5 (its tables are the rules):
 ## 4. Banks, digging and the Keystone
 
 **Bank sizes.** A bank's size is fixed by the seed and shown on hover with
-its guard and prize. Guards deploy normally, as up to three stacks
-(GAME_DESIGN 8.3).
+its guard and prize. A guard of up to three stacks deploys split into five
+(GAME_DESIGN 8.3, bead bzc.252).
 
 | Size           | Prize value | Guard FV | Usual ring |
 | -------------- | ----------- | -------- | ---------- |

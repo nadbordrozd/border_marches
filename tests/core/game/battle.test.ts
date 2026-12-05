@@ -73,11 +73,8 @@ describe("battle setup", () => {
     expect(setup.defender).toEqual({
       owner: null,
       hero: null,
-      stacks: [
-        { creature: "goblin", count: 4 },
-        { creature: "goblin", count: 3 },
-        { creature: "goblin", count: 3 },
-      ],
+      // Ten goblins fight as five stacks of two (bead bzc.252).
+      stacks: [2, 2, 2, 2, 2].map((count) => ({ creature: "goblin", count })),
       defenseBonus: 0,
       canRetreat: false,
       // Neutral guards have no birthright.
@@ -150,7 +147,8 @@ describe("applyBattleResult", () => {
     const result = {
       winner: "attacker" as const,
       attacker: [0, 6],
-      defender: [0, 0, 0],
+      // 80 brutes fight as six stacks (bead bzc.252).
+      defender: [0, 0, 0, 0, 0, 0],
     };
     const { state, events } = ok(applyBattleResult(s, result));
     const hero = state.heroes[0]!;
@@ -238,12 +236,19 @@ describe("applyBattleResult", () => {
 
   it("rejects results that do not match the setup", () => {
     const s = intoBattle(gameOn(field(7, 3), [monster("m", 3, 1)], 0, 1), 3, 1);
+    // Ten goblins fight as five stacks (bead bzc.252).
+    const none = [0, 0, 0, 0, 0];
     const bad = [
-      { winner: "attacker" as const, attacker: [18], defender: [0, 0, 0] },
-      { winner: "attacker" as const, attacker: [19, 6], defender: [0, 0, 0] },
+      { winner: "attacker" as const, attacker: [18], defender: none },
+      { winner: "attacker" as const, attacker: [19, 6], defender: none },
       { winner: "attacker" as const, attacker: [18, 6], defender: [1, 0, 0] },
-      { winner: "defender" as const, attacker: [18, 6], defender: [0, 0, 0] },
-      { winner: "attacker" as const, attacker: [1.5, 6], defender: [0, 0, 0] },
+      {
+        winner: "attacker" as const,
+        attacker: [18, 6],
+        defender: [1, 0, 0, 0, 0],
+      },
+      { winner: "defender" as const, attacker: [18, 6], defender: none },
+      { winner: "attacker" as const, attacker: [1.5, 6], defender: none },
     ];
     for (const r of bad)
       expect(errorOf(applyBattleResult(s, r))).toBe("bad-result");

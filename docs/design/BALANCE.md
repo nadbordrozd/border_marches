@@ -1799,3 +1799,116 @@ node tests/sim/run.mjs ./tests/sim/attrition.ts --seeds 2                # after
 `--before` leaves the toughening out but keeps the Legendary class as it
 is in the code, so the "before" column was run on the code before this
 round, and the first variant on its own numbers.
+
+## 18. Guards fight as five or six stacks (bzc.252)
+
+The user: "the guardians should be divided into five or six stacks in
+battle, whatever fits."
+
+### 18.1 The rule
+
+- **A map guard** (one creature type, `splitNeutralStack`,
+  src/core/game/progression.ts) of n creatures fights as five stacks, six
+  from n = 24 (`NEUTRAL_SIX_STACKS_FROM`), n stacks of one below five;
+  sizes as equal as possible, larger first: 12 is 3, 3, 2, 2, 2; 41 is 7,
+  7, 7, 7, 7, 6. Three stacks before.
+- **A site's guard** (a bank's, vault's or sealed box's keepers,
+  `splitSiteGuard`) of fewer than five stacks splits its biggest stacks
+  (by creatures a part; a tie goes to the stack split less; never below
+  one creature a part) until it fights as five; each guard stack's parts
+  stand together. A guard of five stacks or more fights as it is. After a
+  lost fight the survivors join their own guard stack again, so a bank's
+  card still shows its guard as stored.
+- Everything that predicts a guard fight goes through the same battle
+  setup (`battleSetup`): the adventure AI's oracle
+  (src/core/ai/strength.ts), auto-combat, the pre-battle screen ("The 10
+  Goblins fight as 5 stacks: 2, 2, 2, 2 and 2.") and the simulation
+  harnesses (tests/sim/armies.ts `buildGuard` now deploys by
+  `splitNeutralStack` too). Fight value odds (the map's "likely victory")
+  do not depend on the split.
+
+### 18.2 What the split did, and the retune
+
+Split five or six ways, a guard of the same fight value bites much less:
+its small stacks die whole to single blows and draw a retaliation each.
+On the section 16 harness (36 battles a row, seeds 1000-1002), the same
+guards before and after the split alone:
+
+| Matchup                   | Guard FV | Three stacks: win / lost | Five or six: win / lost |
+| ------------------------- | -------: | -----------------------: | ----------------------: |
+| Start against the weakest |     2473 |                89% / 37% |              100% / 14% |
+| Start + week 1 buy, mine  |     3740 |               100% / 26% |              100% / 16% |
+| Start alone, mine         |     3740 |                0% / 100% |               36% / 86% |
+| Week 6 army, Marvel       |   66,742 |                67% / 57% |              100% / 30% |
+
+The weakest guard became a sure win and the Marvel a cheap one: three of
+four targets were off. The attrition factors and the Legendary class
+were raised by about a fifth (src/data/guardClasses.ts):
+
+| Holding / class | Factor before | Floor before (weeks) | Factor now | Floor now (weeks) |
+| --------------- | ------------: | -------------------: | ---------: | ----------------: |
+| `loot`          |           2.6 |                 0.65 |        3.2 |               0.8 |
+| `mine`          |             3 |                    1 |        3.4 |              1.15 |
+| `treasure`      |           3.2 |                  1.2 |        3.7 |               1.4 |
+| Legendary       |      19 weeks |                      |   23 weeks |                   |
+
+`treasure` was not measured (no matchup holds it); it moved with the
+others to keep loot < mine < treasure. The middle classes (rich,
+valuable, strong, great) were not retuned: they are bead bzc.250's.
+
+### 18.3 Measured
+
+Main (three stacks, the old factors) against this round (five or six
+stacks, the new factors), the four matchups over three seed ranges (36
+battles a cell, 108 a row in all):
+
+| Matchup                   | Main: 1000 / 2000 / 3000 (win / lost) | Now: 1000 / 2000 / 3000 (win / lost) | Main, all  | Now, all  | Target                  |
+| ------------------------- | ------------------------------------- | ------------------------------------ | ---------- | --------- | ----------------------- |
+| Start against the weakest | 89/37, 58/72, 67/60                   | 97/29, 64/68, 78/59                  | 71% / 56%  | 80% / 52% | narrow win, losses: yes |
+| Start + week 1 buy, mine  | 100/26, 100/30, 100/24                | 100/19, 97/37, 100/29                | 100% / 27% | 99% / 28% | win with losses: yes    |
+| Start alone, mine         | 0/100, 6/97, 8/97                     | 14/94, 8/95, 8/97                    | 5% / 98%   | 10% / 95% | loss or pyrrhic: yes    |
+| Week 6 army, Marvel       | 67/57, 67/59, 61/58                   | 72/51, 61/64, 61/59                  | 65% / 58%  | 65% / 58% | costly win at best: yes |
+
+Guard fight values now (seeds 1000-1002): the weakest about 3050 (2473
+before), a mine about 4200 (3740), a Marvel about 80,400 (66,742), about
+1.7 times a week 6 army. The creature drawn still matters more than the
+class (the weakest guard ranges from 64% to 97% wins by seed range).
+
+With bzc.251 merged (no sea-only creature guards land) only the weakest
+guard on seeds 1000 moved, to 86% / 46% (a different creature drawn);
+over all three ranges: weakest 76% / 58%, start + buy on a mine 99% / 29%,
+start alone on a mine 9% / 96%, Marvel 65% / 57%.
+
+### 18.4 What it moves
+
+- Every random and named map's guard creatures, counts and fight values
+  (nothing placed moves; named maps' bases are unchanged, their built
+  fingerprints and the Water None pins are re-pinned). A guard a named map
+  states by tier and count that passes 60 moves up a tier, and the
+  creature drawn there may stand above its tier's mean: the named maps'
+  guard-to-prize bound allows 1.3 times the toughened guard (1.2 before;
+  The Quartered Crown's ore mine guard is 37 Orc Brutes, 8399, against 60
+  Bog Leeches before).
+- tests/core/ai/guard-curve.test.ts (the adventure AI's verdicts near
+  home) still holds unchanged.
+- A bank's or vault's guard lost to keeps its stored stacks; its survivors
+  are summed back per stack.
+
+### 18.5 How the runs were made
+
+1656 battles in all, no whole-game or AI-against-AI runs: the section 16
+report (`--mode report`, 144 battles) on main, after the split alone, for
+the first variant (loot 3.1, mine 3.6, treasure 3.8, Legendary 23: weakest
+100% / 28%, too easy) and for the final numbers with `--from 1000`, `2000`
+and `3000` (main's harness run from an export of main); a weakest-only run
+of loot 3.3 (89% / 39%; 47% / 79% on seeds 2000, too hard); and two
+sweeps (start army against tame guards of 2500-3700, week 6 army against
+tier 6 of 66,000-95,000) to find the scale:
+
+```text
+node tests/sim/run.mjs ./tests/sim/attrition.ts --from 1000              # 144 each
+node tests/sim/run.mjs ./tests/sim/attrition.ts --from 2000
+node tests/sim/run.mjs ./tests/sim/attrition.ts --from 3000
+node tests/sim/run.mjs ./tests/sim/attrition.ts --mode sweep --army start --fv 2500,2800,3100,3400,3700 --seeds 3   # 180
+node tests/sim/run.mjs ./tests/sim/attrition.ts --mode sweep --army week6 --wild --tier 6 --fv 66000,75000,85000,95000 --seeds 3   # 144
+```

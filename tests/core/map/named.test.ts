@@ -227,11 +227,15 @@ const SNAPSHOT: Record<
   // the edits guards are toughened for what they hold (BALANCE.md 16), a
   // Marvel's guard is tier 6, and the Keepers' Toll's Pinch of Sand is
   // guarded by nine tier 6 creatures instead of tin men; nothing placed moved.
+  // Bead bzc.252 (guards as five or six stacks): every built map moved (no
+  // base did): the attrition factors and the Legendary class went up
+  // (BALANCE.md 18), so only guard creatures, counts and fight values
+  // changed; the object counts hold.
   "keepers-toll": {
     base: "99b1e6f5",
     // Bead bzc.110: buildings moved out of the ways (the oasis that had
     // no room removed by an edit).
-    built: "736424e5",
+    built: "b6a5a60f",
     objects: 380,
     towns: [
       ["town-1", 7, 7, null],
@@ -244,7 +248,7 @@ const SNAPSHOT: Record<
   "hourglass-marches": {
     base: "2a619c57",
     // Bead bzc.110: buildings moved out of the ways.
-    built: "0ed776ca",
+    built: "3662c4d2",
     objects: 768,
     towns: [
       ["town-1", 30, 60, null],
@@ -265,7 +269,7 @@ const SNAPSHOT: Record<
     // Brimstone Pit and a Shrine of Embers added by the edits in place of
     // two learning stones (the base is unchanged). Bead bzc.183: lava lakes
     // and streams on the volcanic ground (here and on the Folly).
-    built: "5e2f4508",
+    built: "07f7ba15",
     objects: 905,
     towns: [
       ["town-1", 62, 59, null],
@@ -282,7 +286,7 @@ const SNAPSHOT: Record<
   // (town-5, undead to humans), which its edits pin to humans.
   "cartographers-folly": {
     base: "5b5235d6",
-    built: "80a8a6e3",
+    built: "1abdfcba",
     objects: 831,
     towns: [
       ["town-1", 59, 8, null],
@@ -305,7 +309,7 @@ const SNAPSHOT: Record<
   // objects more).
   "saltglass-isles": {
     base: "db833d99",
-    built: "74acc27e",
+    built: "ff8b457b",
     objects: 520,
     towns: [
       ["town-1", 16, 18, null],
@@ -324,7 +328,7 @@ const SNAPSHOT: Record<
   // or more from every start (six objects more).
   "tenfold-shore": {
     base: "f09dd53a",
-    built: "6514c06d",
+    built: "708ec4cb",
     objects: 1278,
     towns: [
       ["town-1", 20, 33, null],
@@ -342,7 +346,7 @@ const SNAPSHOT: Record<
   // its ragged coast and own zone warp (MapChart.warp, opt-in), seed 37.
   "quartered-crown": {
     base: "37da22fd",
-    built: "435eb86d",
+    built: "809b90db",
     objects: 1151,
     towns: [
       ["town-1", 53, 21, null],
@@ -548,7 +552,10 @@ describe("named maps", { timeout: HEAVY_TIMEOUT }, () => {
           1.3 * value,
           cls === undefined ? 0 : 1.25 * classFightValue(cls, 3),
           tier === undefined ? 0 : 1.25 * classFightValue(tier, 3),
-          1.2 * toughenedFv(holding, 1.3 * value, 3),
+          // 1.3: a guard stated by tier and count (bead bzc.184) that the
+          // bzc.252 factors push past 60 moves up a tier, and the
+          // creature drawn there may stand above its tier's mean.
+          1.3 * toughenedFv(holding, 1.3 * value, 3),
         );
         // A shooting guard is three quarters of its strength (bzc.190).
         const strength = stacks.reduce(

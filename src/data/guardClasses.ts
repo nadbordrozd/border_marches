@@ -55,9 +55,10 @@ export const PRIZE_GUARD_CLASSES: readonly GuardClass[] = [
   // Two artifacts together, most clearings.
   cls("great", 10_000, 9.5, [5, 6]),
   // Marvels and the richest clearings: tier 6 only (bead bzc.244, "tier
-  // 6 creatures that will give you trouble well into month 2"), about 1.4
-  // times a week 6 army's fight value (BALANCE.md 16).
-  cls("legendary", 15_000, 19, [MARVEL_GUARD_TIER, MARVEL_GUARD_TIER]),
+  // 6 creatures that will give you trouble well into month 2"), about 1.7
+  // times a week 6 army's fight value as five or six stacks (BALANCE.md 16,
+  // 18; 19 weeks, about 1.4 times, as three).
+  cls("legendary", 15_000, 23, [MARVEL_GUARD_TIER, MARVEL_GUARD_TIER]),
 ];
 
 /**
@@ -245,21 +246,24 @@ export interface Attrition {
  * toughenGuards), but no stronger than the {@link ATTRITION_CAP} class at
  * its ring; a classed guard keeps its class's strength. A starting army is
  * about 0.52 recruit weeks of fight value (1770-1830), a week 1 purchase
- * of tiers 1 and 2 about 0.65 more (BALANCE.md 16), so:
+ * of tiers 1 and 2 about 0.65 more (BALANCE.md 16). Guards fight as five
+ * or six stacks (bead bzc.252), which costs them about a fifth of their
+ * bite against three, so the factors were raised by as much (BALANCE.md
+ * 18):
  *
- * - `loot`: at least 0.65 weeks (about 2250), 2.6 times the 8.3 guard
- *   (about 2500 by a start): a starting army barely wins, with losses.
- * - `mine`: at least one recruit week (about 3470), 3 times (about 4050
- *   a day or two out): a starting army loses; with a week 1 purchase it
- *   wins, with losses.
- * - `treasure`: at least 1.2 weeks (about 4160), 3.2 times.
+ * - `loot`: at least 0.8 weeks (about 2770), 3.2 times the 8.3 guard
+ *   (about 3050 by a start): a starting army barely wins, with losses.
+ * - `mine`: at least 1.15 recruit weeks (about 3990), 3.4 times (about
+ *   4100 a day or two out): a starting army loses; with a week 1 purchase
+ *   it wins, with losses.
+ * - `treasure`: at least 1.4 weeks (about 4860), 3.7 times.
  * - `marvel`: the Legendary class (above), tier 6.
  */
 export const ATTRITION: Readonly<Record<GuardHolding, Attrition>> = {
-  loot: { factor: 2.6, floorWeeks: 0.65 },
-  mine: { factor: 3, floorWeeks: 1 },
-  treasure: { factor: 3.2, floorWeeks: 1.2 },
-  marvel: { factor: 3.2, floorWeeks: 1.2 },
+  loot: { factor: 3.2, floorWeeks: 0.8 },
+  mine: { factor: 3.4, floorWeeks: 1.15 },
+  treasure: { factor: 3.7, floorWeeks: 1.4 },
+  marvel: { factor: 3.7, floorWeeks: 1.4 },
 };
 
 /**

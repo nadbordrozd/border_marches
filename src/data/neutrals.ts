@@ -118,8 +118,19 @@ export const GUARD_RINGS: readonly GuardRing[] = [
   },
 ];
 
-/** A neutral stack in battle is deployed as at most this many stacks. */
-export const NEUTRAL_MAX_BATTLE_STACKS = 3;
+/**
+ * A neutral guard in battle is deployed as five or six stacks (bead
+ * bzc.252, BALANCE.md section 18): fewer only when it has fewer creatures
+ * than {@link NEUTRAL_MIN_BATTLE_STACKS}, six from
+ * {@link NEUTRAL_SIX_STACKS_FROM} creatures, at most this many.
+ */
+export const NEUTRAL_MAX_BATTLE_STACKS = 6;
+
+/** A neutral guard of at least this many creatures fights as this many stacks or more. */
+export const NEUTRAL_MIN_BATTLE_STACKS = 5;
+
+/** A neutral stack of this many creatures or more fights as six stacks. */
+export const NEUTRAL_SIX_STACKS_FROM = 24;
 
 export interface GarrisonStack {
   creature: CreatureId;
