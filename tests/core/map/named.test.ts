@@ -253,9 +253,10 @@ const SNAPSHOT: Record<
   },
   "hourglass-marches": {
     base: "1a5776a8",
-    // Bead bzc.110: buildings moved out of the ways.
-    built: "2d80dc61",
-    objects: 768,
+    // Bead bzc.110: buildings moved out of the ways. Bead bzc.249: fourteen
+    // site guards by the two northern starts (the fill makes room).
+    built: "507afbe0",
+    objects: 779,
     towns: [
       ["town-1", 30, 60, null],
       ["town-2", 11, 20, null],
@@ -274,9 +275,10 @@ const SNAPSHOT: Record<
     // lava fields' own decorations and props, and an Infernal Forge, a
     // Brimstone Pit and a Shrine of Embers added by the edits in place of
     // two learning stones (the base is unchanged). Bead bzc.183: lava lakes
-    // and streams on the volcanic ground (here and on the Folly).
-    built: "191c28da",
-    objects: 905,
+    // and streams on the volcanic ground (here and on the Folly). Bead
+    // bzc.249: seventeen site guards by the Realm and the Restless.
+    built: "4848cac5",
+    objects: 917,
     towns: [
       ["town-1", 62, 59, null],
       ["town-2", 14, 40, null],
@@ -331,11 +333,12 @@ const SNAPSHOT: Record<
   // open sea's islets, guarded sea clusters and drift (off the edits'
   // places, two days or more from every start). Bead bzc.242: new Flotsam
   // contents, and the drift 2.5 times as thick, closer-set and three days
-  // or more from every start (six objects more).
+  // or more from every start (six objects more). Bead bzc.249: 21 site
+  // guards by the Realm and the Candy Kingdom.
   "tenfold-shore": {
     base: "db66c6b0",
-    built: "8de7af87",
-    objects: 1278,
+    built: "7111e22f",
+    objects: 1295,
     towns: [
       ["town-1", 20, 33, null],
       ["town-2", 88, 31, null],
@@ -350,10 +353,11 @@ const SNAPSHOT: Record<
   // eight isles in the gulfs (tests/core/map/quartered.test.ts); isles may
   // hold towns now (gen/chart.ts), which moves no other map. Re-pinned for
   // its ragged coast and own zone warp (MapChart.warp, opt-in), seed 37.
+  // Bead bzc.249: twelve site guards, nine by the western start.
   "quartered-crown": {
     base: "d44bb74d",
-    built: "c1ee04e0",
-    objects: 1151,
+    built: "24e765b1",
+    objects: 1162,
     towns: [
       ["town-1", 53, 21, null],
       ["town-2", 88, 53, null],
@@ -606,14 +610,13 @@ describe("named maps", { timeout: HEAVY_TIMEOUT }, () => {
       expect(ratio(s.map((x) => x.nearSites)), who("sites")).toBeGreaterThan(
         0.75,
       );
-      // Bead bzc.244: every guard has a floor now, so a start with more
-      // small guarded things near home has more to fight for them, and the
-      // strength follows the number of stacks within two days (the Tenfold
-      // Shore 0.70 with 27, 26 and 37; the Ninefold Landfall 0.74 with 32,
-      // 38 and 50; the Hourglass Marches 0.80; the Quartered Crown 0.73; it
-      // was 0.85).
+      // Bead bzc.244: every guard has a floor now, so the strength follows
+      // the number of stacks within two days; bead bzc.249 evened the
+      // stacks with guards on like sites (the Tenfold Shore 0.71 to 0.93,
+      // the Ninefold Landfall 0.71 to 0.92, the Hourglass Marches 0.79 to
+      // 0.89, the Quartered Crown 0.71 to 0.90; the lowest now 0.89).
       expect(ratio(s.map((x) => x.nearGuards)), who("guards")).toBeGreaterThan(
-        0.68,
+        0.85,
       );
       // Start to start: every pair within 20% of the others.
       const pairs = report.pairs.map((p) => p[2]);

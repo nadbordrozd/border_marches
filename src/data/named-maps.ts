@@ -78,6 +78,27 @@ export type MapEdit =
    */
   | { op: "current"; cells: readonly XY[]; note: string };
 
+/**
+ * Bead bzc.249: a guard beside each listed site (id, the guard's cell and
+ * the site's description), as the generator guards a site of its value: 9
+ * tier-2 creatures over a 1500 prize, toughened for what it holds when the
+ * map is built (bead bzc.244).
+ */
+function siteGuards(
+  list: ReadonlyArray<readonly [id: string, at: XY, what: string]>,
+): MapEdit[] {
+  return list.map(([id, at, what]) => ({
+    op: "guard",
+    id: `monster-${id}`,
+    at,
+    tier: 2,
+    count: 9,
+    value: 1500,
+    guards: [id],
+    note: `${what}: guarded as the generator guards its like.`,
+  }));
+}
+
 /** A landscape a named map can ask the generator for (bead bzc.89). */
 export type NamedLandscape =
   "volcanic" | "winter" | "desert" | "candy" | "swamp";
@@ -1087,6 +1108,38 @@ const HOURGLASS_MARCHES: NamedMapDef = {
       at: [55, 63],
       note: "...and this one.",
     },
+    // Bead bzc.249: every guard has a floor (bzc.244), so the first fights
+    // follow the number of guards within two days: the southern start
+    // had 48 of them against 38 and 38. Shrines, wells and stones by the
+    // other two get a guard of their own.
+    ...siteGuards([
+      [
+        "stat-shrine-6",
+        [1, 16],
+        "A stat shrine west of the north-western start",
+      ],
+      ["stat-shrine-4", [3, 3], "Another in the north-west corner"],
+      ["school-shrine-2", [9, 4], "A school shrine on the northern steppe"],
+      ["school-shrine-7", [12, 36], "A school shrine in the badlands"],
+      ["mana-well-10", [21, 10], "A mana well on the northern steppe"],
+      ["learning-stone-21", [23, 13], "A learning stone in the wastes"],
+      ["learning-stone-20", [23, 18], "Another, further south"],
+      [
+        "school-shrine-3",
+        [55, 21],
+        "A school shrine west of the north-eastern start",
+      ],
+      ["learning-stone-18", [52, 30], "A learning stone on the steppe"],
+      ["mana-well-9", [53, 32], "A mana well beside it"],
+      [
+        "learning-stone-23",
+        [52, 12],
+        "A learning stone in the northern meadow",
+      ],
+      ["stray-hut-3", [68, 11], "A stray hut in the northern meadow"],
+      ["seer-hut-11", [49, 19], "A seer's hut in the western badlands"],
+      ["observatory-8", [60, 45], "An observatory in the southern meadow"],
+    ]),
   ],
 };
 
@@ -1849,6 +1902,34 @@ const NINEFOLD_LANDFALL: NamedMapDef = {
       obstacle: "none",
       note: "A clearing beside the western ore pit, so the road bends round its door (still in its notaries' zone of control).",
     },
+    // Bead bzc.249: every guard has a floor (bzc.244), so the first fights
+    // follow the number of guards within two days: the Horde on the
+    // northern steppe had 53 of them, its stat shrines, school shrines and
+    // scholars guarded, against 32 by the Realm and 38 by the Restless. The
+    // same kinds of site by those two get a guard of their own.
+    ...siteGuards([
+      ["stat-shrine-1", [64, 50], "A stat shrine north of the Realm"],
+      ["scholar-1", [61, 51], "A scholar north of the Realm"],
+      ["learning-stone-4", [59, 50], "A learning stone beside him"],
+      ["scholar-5", [71, 54], "A scholar east of the Realm"],
+      ["school-shrine-3", [69, 64], "A school shrine south-east of the Realm"],
+      ["school-shrine-2", [68, 66], "Another beside it"],
+      ["scholar-2", [67, 49], "A scholar in the Realm's northern jungle"],
+      ["learning-stone-2", [69, 46], "A learning stone beyond him"],
+      ["learning-stone-18", [60, 38], "A learning stone in the wastes"],
+      ["mana-well-8", [61, 43], "A mana well in the wastes"],
+      ["hermit-8", [66, 41], "A hermit in the wastes"],
+      ["stray-hut-1", [55, 53], "A stray hut north-west of the Realm"],
+      ["stat-shrine-4", [17, 47], "A stat shrine south of the Restless"],
+      ["scholar-11", [3, 46], "A scholar west of the Restless"],
+      ["school-shrine-31", [13, 29], "A school shrine in the badlands"],
+      ["mana-well-10", [16, 27], "A mana well in the badlands"],
+      [
+        "stray-hut-13",
+        [18, 59],
+        "A stray hut in the wastes south of the Restless",
+      ],
+    ]),
   ],
 };
 
@@ -3488,6 +3569,46 @@ const TENFOLD_SHORE: NamedMapDef = {
       data: { resource: "gold", amount: 1000, chest: true, xp: 750 },
       note: "A chest by the Horde's town.",
     },
+    // Bead bzc.249: every guard has a floor (bzc.244), so the first fights
+    // follow the number of guards within two days, and the Horde's jungle
+    // had 37 of them, its stat shrines and scholars guarded, against 27
+    // and 26. The same kinds of site by the Realm and the Candy Kingdom get
+    // a guard of their own.
+    ...siteGuards([
+      ["stat-shrine-3", [28, 18], "A Realm stat shrine in the northern meadow"],
+      ["stat-shrine-2", [27, 15], "the next one"],
+      ["stat-shrine-4", [23, 16], "and the third, by the snow"],
+      [
+        "stat-shrine-6",
+        [40, 29],
+        "A stat shrine in the Realm's eastern meadow",
+      ],
+      ["school-shrine-4", [33, 27], "A school shrine east of the Realm"],
+      ["learning-stone-2", [30, 30], "A learning stone east of the Realm"],
+      ["school-temple-1", [36, 30], "A school temple east of the Realm"],
+      ["mana-well-3", [30, 23], "A mana well north-east of the Realm"],
+      ["water-wheel-2", [27, 23], "A water wheel beside it"],
+      ["observatory-1", [31, 10], "An observatory on the snow"],
+      ["stat-shrine-9", [86, 20], "A stat shrine north of the Candy Kingdom"],
+      ["stat-shrine-10", [87, 24], "Another by the Candy Kingdom's town"],
+      ["water-wheel-4", [90, 25], "A water wheel by the Candy Kingdom's town"],
+      [
+        "learning-stone-3",
+        [84, 21],
+        "A learning stone north of the Candy Kingdom",
+      ],
+      ["observatory-3", [74, 9], "An observatory on the lava"],
+      [
+        "school-shrine-8",
+        [80, 22],
+        "A school shrine west of the Candy Kingdom",
+      ],
+      ["school-shrine-19", [88, 14], "A school shrine on the lava"],
+      ["learning-stone-13", [81, 41], "A learning stone in the badlands"],
+      ["mana-well-7", [80, 44], "A mana well in the badlands"],
+      ["stat-shrine-36", [73, 39], "A stat shrine on the western steppe"],
+      ["learning-stone-20", [72, 40], "A learning stone beside it"],
+    ]),
   ],
 };
 
@@ -4102,6 +4223,24 @@ const QUARTERED_CROWN: NamedMapDef = {
       },
       note: "A guarded event beside the Hold: 14 winders (2870).",
     },
+    // Bead bzc.249: every guard has a floor (bzc.244), so the first fights
+    // follow the number of guards within two days: the western start had
+    // 20 of them against 31, 33 and 34. Shrines, wells and huts by it (and
+    // a few by the Horde) get a guard of their own.
+    ...siteGuards([
+      ["school-shrine-22", [26, 45], "A school shrine north of the Restless"],
+      ["school-shrine-18", [29, 52], "A school shrine east of the Restless"],
+      ["school-shrine-19", [22, 41], "A school shrine in the northern wastes"],
+      ["learning-stone-4", [27, 38], "A learning stone on the snow's edge"],
+      ["stray-hut-14", [28, 41], "A stray hut beside it"],
+      ["seer-hut-13", [28, 35], "A seer's hut on the snow"],
+      ["stray-hut-15", [32, 40], "A stray hut in the north-eastern wastes"],
+      ["mana-well-7", [32, 47], "A mana well in the eastern wastes"],
+      ["school-shrine-21", [22, 38], "A school shrine further north"],
+      ["school-shrine-8", [77, 48], "A school shrine north-west of the Horde"],
+      ["scholar-2", [69, 52], "A scholar west of the Horde"],
+      ["seer-hut-4", [65, 54], "A seer's hut beyond him"],
+    ]),
   ],
 };
 
