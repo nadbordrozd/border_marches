@@ -1148,6 +1148,13 @@ artifacts and scrolls freely, at no movement cost. Each must keep at
 least one creature. A hero in a town exchanges with the garrison as in
 the MVP.
 
+A hero walks to a meeting as to any target (bead bzc.254): a path whose
+target is another own hero's cell ends on a cell beside it with a free
+meet step (the hero never enters the other's cell), and arriving opens
+the meeting. A zone of control or a visit on the way stops the walk
+first, as for any path. Handed-over items arrive in the receiver's
+backpack (scrolls in its case); a cursed worn item cannot be handed over.
+
 ### 5.4 The tavern and the hero pool
 
 - Every town has a **Tavern** from the start (no building needed).

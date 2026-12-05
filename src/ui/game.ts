@@ -172,6 +172,7 @@ import { openKingdom } from "./kingdom.ts";
 import {
   DOUBLE_CLICK_MS,
   PLAN_OPTIONS,
+  ownHeroClick,
   blockedWords,
   clickAgain,
   clickTarget,
@@ -1512,13 +1513,14 @@ class GameScreen {
       (h) => h.alive && h.owner === this.human && h.x === x && h.y === y,
     );
     if (clicked !== undefined && clicked.id !== hero?.id) {
-      // Another own hero: meet it when side by side, else select it.
-      if (
-        hero !== undefined &&
-        Math.max(Math.abs(hero.x - x), Math.abs(hero.y - y)) === 1
-      ) {
+      // Another own hero (bead bzc.254, map-clicks.ts ownHeroClick): meet
+      // it side by side, plan or walk the way to meet it, else select it.
+      const click = ownHeroClick(this.state, hero, clicked, this.plan);
+      if (click.action === "meet" && hero !== undefined)
         void this.meet(hero.id, clicked.id);
-      } else this.selectHero(clicked.id);
+      else if (click.action === "walk") void this.walk();
+      else if (click.action === "plan") this.planWithToast(x, y);
+      else this.selectHero(clicked.id);
       return;
     }
     const obj = objectAt(displayObjects(this.state), x, y);
@@ -1680,6 +1682,18 @@ class GameScreen {
     if (arrived) this.clearPlan();
     else if (!this.planTo(target.x, target.y)) this.clearPlan();
     await this.afterCommand(result.events);
+    // Walked up to another own hero (bead bzc.254): the two meet.
+    if (moved?.type === "moved" && moved.stop === "meet") {
+      const other = this.state.heroes.find(
+        (h) =>
+          h.alive &&
+          h.owner === this.human &&
+          h.id !== hero.id &&
+          h.x === target.x &&
+          h.y === target.y,
+      );
+      if (other !== undefined) await this.meet(hero.id, other.id);
+    }
   }
 
   private async animateWalk(

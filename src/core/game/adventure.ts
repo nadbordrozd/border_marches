@@ -247,6 +247,9 @@ export function guardsAt(state: GameState, hero: HeroState): string[] {
  *   cell lies in a zone of control the stop is "guarded" instead (the
  *   first guard attacks, and the pickup is taken once every guard is
  *   beaten: PendingBattle.pickupId);
+ * - "meet": the last step is another own hero's cell (bead bzc.254, a path
+ *   planned with PathOptions.meet): the hero stops beside it, at no
+ *   movement cost for that step, and the two may trade (RULES_V2 5.3);
  * - "no-mp": not enough MP for the next step (the rest stays for tomorrow).
  * Reaching the end ("arrived") on an object entrance visits it (own towns
  * produce a "visit-town" event for the UI).
@@ -315,7 +318,8 @@ export function moveHeroAlong(
       padsNow &&
       (ctx.monsterAt.has(idx) ||
         ctx.pickupAt.has(idx) ||
-        ctx.enemyHeroAt.has(idx))
+        ctx.enemyHeroAt.has(idx) ||
+        ctx.friendAt.has(idx))
     ) {
       return fail("bad-path", `step ${i}: nothing is done from lily pads`);
     }
@@ -345,6 +349,14 @@ export function moveHeroAlong(
         };
         stop = "guarded";
       } else stop = "pickup";
+      break;
+    }
+    if (ctx.friendAt.has(idx)) {
+      // Another own hero: the walk ends beside it and they meet.
+      if (i !== steps.length - 1 || cutsCorner(ctx, hero.x, hero.y, x, y)) {
+        return fail("bad-path", `step ${i} runs into a hero`);
+      }
+      stop = "meet";
       break;
     }
     const enemyId = ctx.enemyHeroAt.get(idx);

@@ -43,7 +43,10 @@
 //   map neither moves nor plans, Escape closes only the card, the closing
 //   click does nothing else, and the browser menu never opens),
 //   menu-dialog, menu-dev (the Dev panel, bzc.93), meeting, meeting-picked, meeting-hover, meeting-swap
-//   (checks the swap in the state and swaps back), town-<faction>, town-hover, town-hall (a selected tile), recruit, market,
+//   (checks the swap in the state and swaps back), meeting-path,
+//   meeting-path-hover, meeting-walk (bead bzc.254: the second hero moved a few cells off and
+//   the save reloaded; a click plans the walk to meet it, a second click
+//   walks and opens the meeting; checks the status line and adjacency), town-<faction>, town-hover, town-hall (a selected tile), recruit, market,
 //   town-visiting, town-hero-sheet (bead bzc.94: the visiting hero's
 //   portrait opens the hero sheet over the town; checks the way back),
 //   prebattle,
@@ -648,6 +651,82 @@ const GUARD_NEXT = `
   }
   window.__guard = { id: o?.id ?? null, spot };
 `;
+
+/**
+ * Moves the rich state's second own hero a few cells from the first (bead
+ * bzc.254), on free ground outside every guard's zone, for the walk to
+ * meet it.
+ */
+const MEET_FAR = `
+  const h = s.heroes.find((x) => x.owner === 0 && x.alive);
+  const o = s.heroes.find((x) => x.owner === 0 && x.alive && x.id !== h.id);
+  const free = (x, y) => {
+    const c = s.map.cells[y * s.map.width + x];
+    return c && c.obstacle === 'none' && c.terrain !== 'water' &&
+      !s.map.objects.some((m) => (m.x === x && m.y === y) || m.blocked.some(([bx, by]) => bx === x && by === y)) &&
+      !s.map.objects.some((m) => m.kind === 'monster' && Math.max(Math.abs(m.x - x), Math.abs(m.y - y)) <= 2) &&
+      !s.heroes.some((q) => q.alive && q.id !== o?.id && q.x === x && q.y === y);
+  };
+  let spot = null;
+  for (const d of [4, 3, 5]) {
+    for (let dy = -d; dy <= d && !spot; dy++)
+      for (let dx = -d; dx <= d && !spot; dx++)
+        if (Math.max(Math.abs(dx), Math.abs(dy)) === d && free(h.x + dx, h.y + dy)) spot = [h.x + dx, h.y + dy];
+    if (spot) break;
+  }
+  if (o && spot) { o.x = spot[0]; o.y = spot[1]; }
+  window.__meetFar = { hero: h.id, other: o?.id ?? null, spot };
+`;
+
+/**
+ * Walk to meet (bead bzc.254): the second hero a few cells off; hovering
+ * it names the meeting, a click plans the walk (meeting-path: the path
+ * preview and the status line), a second click walks and opens the
+ * meeting (meeting-walk). Reloads the saved rich state.
+ */
+async function meetingWalkScreens() {
+  await editSave(MEET_FAR);
+  const far = await evaluate("window.__meetFar");
+  note(`meet: ${JSON.stringify(far)}`);
+  if (!far?.other || !far.spot) return skip("meeting-path", "no free spot");
+  await continueSaved();
+  await idle();
+  await game(`selectHero(${JSON.stringify(far.hero)})`);
+  await sleep(300);
+  const [ox, oy] = far.spot;
+  await game(`click(${ox}, ${oy})`);
+  await sleep(400);
+  const planned = await game("planned()");
+  if (!planned || planned.x !== ox || planned.y !== oy)
+    fail("meeting-path", `the click planned ${JSON.stringify(planned)}`);
+  const status = () =>
+    evaluate("document.querySelector('.gm-hint-line')?.textContent ?? ''");
+  // The planned path in full (no card over it), then the hero hovered.
+  await park();
+  note(`meeting-path status: ${await status()}`);
+  if (want("meeting-path")) await shot("meeting-path");
+  const p = await game(`cellToClient(${ox}, ${oy})`);
+  if (p) await mouse(p.x, p.y, 700);
+  note(`meeting-path-hover status: ${await status()}`);
+  if (want("meeting-path-hover")) await shot("meeting-path-hover");
+  await park();
+  await game(`click(${ox}, ${oy})`);
+  const opened = await waitMaybe("document.querySelector('.hs-meet')", 8000);
+  if (!opened) return fail("meeting-walk", "no meeting after the walk");
+  const where = await evaluate(`(() => {
+    const s = window.__bmGame.state();
+    const a = s.heroes.find((x) => x.id === ${JSON.stringify(far.hero)});
+    return Math.max(Math.abs(a.x - ${ox}), Math.abs(a.y - ${oy}));
+  })()`);
+  if (where !== 1) fail("meeting-walk", `the hero stands ${where} cells off`);
+  await sleep(500);
+  if (want("meeting-walk")) await shot("meeting-walk");
+  await escape();
+  await sleep(200);
+  // Later steps expect the first hero where it started: reload the save.
+  await continueSaved();
+  await idle();
+}
 
 // --------------------------------------------------------------- steps
 async function menuScreens() {
@@ -1470,6 +1549,12 @@ async function richScreens() {
   }
   if (want("menu-dev")) await menuDev();
   if (wantFamily("meeting")) await meetingScreens();
+  if (
+    want("meeting-path") ||
+    want("meeting-path-hover") ||
+    want("meeting-walk")
+  )
+    await meetingWalkScreens();
   await townScreens();
   await townHeroScreens();
   if (wantFamily("prebattle")) {

@@ -36,6 +36,8 @@ export interface PathSummary {
   attack: boolean;
   /** The last step picks up an object from the next cell (bead bzc.49). */
   pickup?: boolean;
+  /** The last step meets another own hero on the next cell (bzc.254). */
+  meet?: boolean;
 }
 
 /** How long a path takes the hero and what is left on arrival. */
@@ -61,6 +63,7 @@ export function pathSummary(path: Path, hero: HeroState): PathSummary {
     left: Math.max(0, left),
     attack: last.attack,
     ...(last.pickup === true ? { pickup: true } : {}),
+    ...(last.meet === true ? { meet: true } : {}),
   };
 }
 
@@ -70,13 +73,16 @@ export function pathSummary(path: Path, hero: HeroState): PathSummary {
  */
 export function pathLine(s: PathSummary): string {
   if (s.pickup === true && s.cost === 0) return "Pick up: right next to you";
+  if (s.meet === true && s.cost === 0) return "Meet: right next to you";
   const when =
     s.days === 0 ? "Today" : s.days === 1 ? "Tomorrow" : `In ${s.days} days`;
   const tail = s.attack
     ? "then attack"
     : s.pickup === true
       ? "then pick up"
-      : `${s.left} moves left`;
+      : s.meet === true
+        ? "then meet"
+        : `${s.left} moves left`;
   return `${when}: ${s.cost} moves, ${tail}`;
 }
 
@@ -328,6 +334,8 @@ export function nextActionHint(
       return "Click the target again or press Space to attack.";
     if (planned.pickup === true && planned.days === 0)
       return "Click the target again or press Space to pick it up.";
+    if (planned.meet === true && planned.days === 0)
+      return "Click the hero again or press Space to go and meet.";
     const when =
       planned.days === 0
         ? "today"

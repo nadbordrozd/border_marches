@@ -17,6 +17,7 @@ import {
   countWord,
   mapCard,
   mapCardView,
+  meetLineTo,
   townCard,
 } from "../../src/ui/map-card.ts";
 import { mapAction } from "../../src/ui/map-clicks.ts";
@@ -424,5 +425,31 @@ describe("map card path line", () => {
       aiming: null,
     }).text;
     expect(status).toBe(path.text);
+  });
+});
+
+// bead bzc.254: an own hero's card says how the selected hero meets it.
+describe("meetLineTo", () => {
+  it("says when the selected hero meets another own hero, or why not", () => {
+    const s = gameOn(field(12, 5), [], 1, 2);
+    for (const p of s.players) p.explored.fill(true);
+    const me = s.heroes[0]!;
+    me.mp = 1500;
+    me.maxMp = 1500;
+    const other = { ...structuredClone(me), id: "hero-9", x: 2, y: 2 };
+    s.heroes.push(other);
+    const text = (): string | null => {
+      const line = meetLineTo(s, me, other);
+      return line?.kind === "path" ? line.text : null;
+    };
+    expect(text()).toBe("Meet: right next to you");
+    other.x = 8;
+    expect(text()).toBe("Meet: today");
+    me.mp = 0;
+    expect(text()).toBe("No moves left today: a click selects");
+    expect(meetLineTo(s, undefined, other)).toBeNull();
+    const card = mapCard(s, 0, 8, 2, me.id);
+    expect(card?.lines.some((l) => l.kind === "path")).toBe(true);
+    expect(card!.lines.length).toBeLessThanOrEqual(MAX_CARD_LINES);
   });
 });

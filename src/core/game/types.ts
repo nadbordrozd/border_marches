@@ -354,7 +354,7 @@ export interface GameState {
 }
 
 export type MoveStopReason =
-  "arrived" | "no-mp" | "guarded" | "object" | "attack" | "pickup";
+  "arrived" | "no-mp" | "guarded" | "object" | "attack" | "pickup" | "meet";
 
 export type GameEvent =
   | {

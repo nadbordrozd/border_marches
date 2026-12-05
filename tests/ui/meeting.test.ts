@@ -7,6 +7,9 @@
 import { describe, expect, it } from "vitest";
 import {
   cloneState,
+  findPath,
+  handOver,
+  moveHeroAlong,
   transferStack,
   type GameState,
   type HeroState,
@@ -15,6 +18,7 @@ import {
 import type { ArmySlots } from "../../src/core/game/types.ts";
 import type { CreatureId } from "../../src/data/types.ts";
 import { armyMove, swapArmiesPlan } from "../../src/ui/army.ts";
+import { PLAN_OPTIONS } from "../../src/ui/map-clicks.ts";
 import { giveAllItems, itemCount, swapArmies } from "../../src/ui/meeting.ts";
 import { errorOf, field, gameOn, ok } from "../core/game/helpers.ts";
 
@@ -197,5 +201,93 @@ describe("All items", () => {
     expect(
       errorOf(giveAllItems(two(empty(), empty()), "hero-0", "hero-x").result),
     ).toBe("empty-slot");
+  });
+});
+
+// bead bzc.254: walk up to a far own hero, then trade both ways.
+describe("A walk to meet, then trading both ways", () => {
+  it("moves stacks and items each way, keeping a creature each", () => {
+    const s0 = two(army([0, squire, 6]), army([0, archer, 4], [1, titan, 1]));
+    for (const p of s0.players) p.explored.fill(true);
+    heroOf(s0, "hero-x").x = 6;
+    const a0 = heroOf(s0, "hero-0");
+    a0.worn[0] = "thinking-cap";
+    a0.backpack = ["tin-sabre"];
+    heroOf(s0, "hero-x").worn[1] = "tin-sabre";
+    heroOf(s0, "hero-x").backpack = ["thinking-cap"];
+    // Not side by side yet: no trading.
+    expect(
+      errorOf(
+        transferStack(s0, {
+          heroId: "hero-0",
+          otherHeroId: "hero-x",
+          from: H(0),
+          to: O(2),
+          count: 1,
+        }),
+      ),
+    ).toBe("not-adjacent");
+    const path = findPath(s0, "hero-0", 6, 1, PLAN_OPTIONS)!;
+    const walked = ok(moveHeroAlong(s0, "hero-0", path.steps));
+    expect(walked.events[0]).toMatchObject({ stop: "meet" });
+    let s = walked.state;
+    expect(heroOf(s, "hero-0").x).toBe(5);
+
+    const move = (from: SlotRef, to: SlotRef, count?: number) =>
+      transferStack(s, {
+        heroId: "hero-0",
+        otherHeroId: "hero-x",
+        from,
+        to,
+        ...(count === undefined ? {} : { count }),
+      });
+    // Units: part of a stack across, a whole stack back.
+    s = ok(move(H(0), O(2), 2)).state;
+    s = ok(move(O(1), H(1))).state;
+    expect(heroOf(s, "hero-0").army.slice(0, 2)).toEqual([
+      { creature: squire, count: 4 },
+      { creature: titan, count: 1 },
+    ]);
+    expect(heroOf(s, "hero-x").army[2]).toEqual({ creature: squire, count: 2 });
+    // The last stack rule holds both ways.
+    const lone = cloneState(s);
+    heroOf(lone, "hero-x").army = army([0, archer, 4]);
+    expect(
+      errorOf(
+        transferStack(lone, {
+          heroId: "hero-0",
+          otherHeroId: "hero-x",
+          from: O(0),
+          to: H(5),
+        }),
+      ),
+    ).toBe("hero-needs-army");
+    heroOf(lone, "hero-0").army = army([0, squire, 4]);
+    expect(
+      errorOf(
+        transferStack(lone, {
+          heroId: "hero-0",
+          otherHeroId: "hero-x",
+          from: H(0),
+          to: O(3),
+        }),
+      ),
+    ).toBe("hero-needs-army");
+
+    // Items: worn and carried, each way; they arrive in the backpack.
+    s = ok(handOver(s, "hero-0", "hero-x", { place: "worn", index: 0 })).state;
+    s = ok(
+      handOver(s, "hero-0", "hero-x", { place: "backpack", index: 0 }),
+    ).state;
+    s = ok(handOver(s, "hero-x", "hero-0", { place: "worn", index: 1 })).state;
+    s = ok(
+      handOver(s, "hero-x", "hero-0", { place: "backpack", index: 0 }),
+    ).state;
+    const a = heroOf(s, "hero-0");
+    const b = heroOf(s, "hero-x");
+    expect(a.worn.every((w) => w === null)).toBe(true);
+    expect(b.worn.every((w) => w === null)).toBe(true);
+    expect(a.backpack).toEqual(["tin-sabre", "thinking-cap"]);
+    expect(b.backpack).toEqual(["thinking-cap", "tin-sabre"]);
   });
 });

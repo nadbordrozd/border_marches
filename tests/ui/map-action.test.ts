@@ -157,7 +157,8 @@ describe("mapAction: targets", () => {
     expect(a.text).toMatch(/^Attack Muckhole: /);
   });
 
-  it("meets an own hero side by side, else selects it", () => {
+  it("meets an own hero side by side, or walks over to meet it", () => {
+    // bead bzc.254: a far own hero is walked to (it used to be selected).
     const s = world(field(12, 5), []);
     const other: HeroState = {
       ...structuredClone(hero(s)),
@@ -169,9 +170,51 @@ describe("mapAction: targets", () => {
     s.heroes.push(other);
     expect(at(s, 2, 2)).toEqual({ cursor: "meet", text: "Meet Sir Cuthbert" });
     other.x = 6;
+    expect(at(s, 6, 2)).toEqual({ cursor: "meet", text: "Meet Sir Cuthbert" });
+    expect(at(s, 6, 2, { planned: { x: 6, y: 2 } })).toEqual({
+      cursor: "meet",
+      text: "Meet Sir Cuthbert. Click again to go.",
+    });
+    // A step today and the rest over some days still plans the walk.
+    hero(s).mp = 150;
+    hero(s).maxMp = 150;
     expect(at(s, 6, 2)).toEqual({
+      cursor: "meet",
+      text: "Meet Sir Cuthbert: in 3 days",
+    });
+  });
+
+  it("selects an own hero it cannot walk to today, or with none selected", () => {
+    const s = world(field(12, 5), []);
+    const name = hero(s).name;
+    const other: HeroState = {
+      ...structuredClone(hero(s)),
+      id: "hero-9",
+      name: "Sir Cuthbert",
+      x: 6,
+      y: 2,
+    };
+    s.heroes.push(other);
+    expect(at(s, 6, 2, { heroId: null })).toEqual({
       cursor: "none",
       text: "Select Sir Cuthbert",
+    });
+    hero(s).mp = 0;
+    expect(at(s, 6, 2)).toEqual({
+      cursor: "none",
+      text: `Select Sir Cuthbert: ${name} has no moves left today`,
+    });
+    // Side by side the meeting costs nothing: a tired hero still meets.
+    other.x = 2;
+    expect(at(s, 2, 2).cursor).toBe("meet");
+    const walled = world(
+      ["gggMgggg", "gggMgggg", "gggMgggg", "gggMgggg", "gggMgggg"],
+      [],
+    );
+    walled.heroes.push({ ...other, x: 6, y: 2 });
+    expect(at(walled, 6, 2)).toEqual({
+      cursor: "none",
+      text: "Select Sir Cuthbert: no way to meet",
     });
   });
 });

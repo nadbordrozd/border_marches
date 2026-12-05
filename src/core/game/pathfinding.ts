@@ -34,6 +34,11 @@
  *   guard on the way, ending with the fight (Path.blockedBy); one beyond a
  *   stack in a gap, a visit or a pickup gets the walk to that (bead
  *   bzc.79, Path.blockedBy or Path.stopsAt).
+ * - Opt-in `meet` (bead bzc.254, the player's clicks): another hero of
+ *   the moving player can be the target. The path ends beside it with a
+ *   `meet` step onto its cell, taken like a pickup: it costs nothing, the
+ *   hero does not move onto it, and the two heroes meet (RULES_V2 5.3).
+ *   Without the option such a target has no path, as before (the AI).
  *
  * - Naval maps (NAVAL 2.3-2.7, bead bzc.149; `map.naval`): the sea is a
  *   second graph. A hero ashore boards a moored ship by stepping onto it
@@ -123,6 +128,12 @@ export interface PathStep {
    */
   pickup?: boolean;
   /**
+   * The final step onto another own hero's cell (bead bzc.254,
+   * PathOptions.meet): the hero stops on the cell before and the two
+   * meet. Absent: false.
+   */
+  meet?: boolean;
+  /**
    * Set when the hero stands on this step's cell and it is the entrance of
    * a visitable building that is not the path's target (bead bzc.107): the
    * id of that building. Paths only do this when no way round exists, so
@@ -152,8 +163,9 @@ export interface PathStep {
 export function standsOn(step: {
   readonly attack: boolean;
   readonly pickup?: boolean;
+  readonly meet?: boolean;
 }): boolean {
-  return !step.attack && step.pickup !== true;
+  return !step.attack && step.pickup !== true && step.meet !== true;
 }
 
 export interface Path {
@@ -230,6 +242,11 @@ export interface MoveContext {
    * the hero's points now (the spell ends with the day).
    */
   lily?: { readonly cost: number; readonly mp: number } | null;
+  /**
+   * PathOptions.meet (bead bzc.254): a cell in friendAt can be a path's
+   * target, reached by a final `meet` step. Absent: false.
+   */
+  meet?: boolean;
 }
 
 /** What planning at sea needs (MoveContext.naval). */
@@ -267,6 +284,12 @@ export interface PathOptions {
    * AI and every other caller still get null.
    */
   throughGuards?: boolean;
+  /**
+   * Another hero of the moving player's can be the target (bead bzc.254):
+   * the path ends beside it with a `meet` step onto its cell (no cost, the
+   * hero does not move onto it). Default false: no path to such a cell.
+   */
+  meet?: boolean;
 }
 
 /**
@@ -424,6 +447,7 @@ export function moveContext(
     forestCost,
     ...(naval === null ? {} : { naval }),
     ...(lily === null ? {} : { lily }),
+    ...(options.meet === true ? { meet: true } : {}),
   };
 }
 
@@ -1034,14 +1058,17 @@ export function findPathInContext(
   const goal = ty * w + tx;
   const attackGoal = ctx.monsterAt.has(goal) || ctx.enemyHeroAt.has(goal);
   const pickupGoal = !attackGoal && ctx.pickupAt.has(goal);
+  const meetGoal = ctx.meet === true && ctx.friendAt.has(goal);
+  // A pickup or a friend is reached from the cell before (no move onto it).
+  const reachGoal = pickupGoal || meetGoal;
   if (ctx.explored !== null && ctx.explored[goal] !== true) return null;
-  if (!attackGoal && !pickupGoal && !canEnter(ctx, tx, ty)) return null;
+  if (!attackGoal && !reachGoal && !canEnter(ctx, tx, ty)) return null;
 
   const g = new Map<number, number>([[start, 0]]);
   const parent = new Map<number, number>();
   const closed = new Set<number>();
   const open = new MinHeap();
-  const shrink = attackGoal || pickupGoal ? 1 : 0;
+  const shrink = attackGoal || reachGoal ? 1 : 0;
   open.push(heuristic(sx, sy, tx, ty, shrink), start);
   // Lily Road (bead bzc.154): points really spent, to keep a crossing
   // within today; absent unless the spell is on.
@@ -1073,10 +1100,10 @@ export function findPathInContext(
       if (attackGoal && ni === goal) {
         if (onPads || cutsCorner(ctx, cx, cy, nx, ny)) continue;
         cost = 0;
-      } else if (pickupGoal && ni === goal) {
-        // Taken from where the hero stands; from a cell whose zone or
-        // visit stops the walk first only when no other cell will do
-        // (the search order only: the step itself costs nothing).
+      } else if (reachGoal && ni === goal) {
+        // Taken (or met) from where the hero stands; from a cell whose
+        // zone or visit stops the walk first only when no other cell will
+        // do (the search order only: the step itself costs nothing).
         if (onPads || cutsCorner(ctx, cx, cy, nx, ny)) continue;
         cost = stop ? STOP_BEFORE_PICKUP : 0;
       } else {
@@ -1132,12 +1159,13 @@ export function findPathInContext(
   for (const c of cells) {
     const attack = attackGoal && c === goal;
     const pickup = pickupGoal && c === goal;
+    const meet = meetGoal && c === goal;
     const px = prev % w;
     const py = Math.floor(prev / w);
     const cx = c % w;
     const cy = Math.floor(c / w);
     const cost =
-      attack || pickup
+      attack || pickup || meet
         ? 0
         : lily !== null && isWaterCell(map, cx, cy)
           ? lilyStepCost(ctx, px, py, cx, cy)
@@ -1151,6 +1179,7 @@ export function findPathInContext(
       day: 0,
       attack,
       ...(pickup ? { pickup: true } : {}),
+      ...(meet ? { meet: true } : {}),
     });
     prev = c;
   }
@@ -1284,8 +1313,10 @@ function findNavalPath(
   const goal = ty * w + tx;
   const attackGoal = ctx.monsterAt.has(goal) || ctx.enemyHeroAt.has(goal);
   const pickupGoal = !attackGoal && ctx.pickupAt.has(goal);
+  const meetGoal = ctx.meet === true && ctx.friendAt.has(goal);
+  const reachGoal = pickupGoal || meetGoal;
   if (ctx.explored !== null && ctx.explored[goal] !== true) return null;
-  if (!attackGoal && !pickupGoal && !navalGoalOpen(ctx, nav, goal)) {
+  if (!attackGoal && !reachGoal && !navalGoalOpen(ctx, nav, goal)) {
     return null;
   }
   const ratio = seaToLand(nav);
@@ -1304,7 +1335,7 @@ function findNavalPath(
   const parent = new Map<number, number>();
   const closed = new Set<number>();
   const open = new MinHeap();
-  const shrink = attackGoal || pickupGoal ? 1 : 0;
+  const shrink = attackGoal || reachGoal ? 1 : 0;
   open.push(heuristic(sx, sy, tx, ty, shrink) * hScale, start);
 
   while (open.size > 0) {
@@ -1332,7 +1363,7 @@ function findNavalPath(
         if (onFoot || cutsCorner(ctx, cx, cy, nx, ny)) continue;
         cost = 0;
         spent = 0;
-      } else if (pickupGoal && ni === goal) {
+      } else if (reachGoal && ni === goal) {
         if (onFoot || cutsCorner(ctx, cx, cy, nx, ny)) continue;
         cost = stop ? STOP_BEFORE_PICKUP : 0;
         spent = 0;
@@ -1390,9 +1421,10 @@ function findNavalPath(
     const y = Math.floor(c / w);
     const attack = attackGoal && node === goal;
     const pickup = pickupGoal && node === goal;
+    const meet = meetGoal && node === goal;
     let cost = 0;
     const flags: { board?: string; land?: boolean; endsDay?: boolean } = {};
-    if (!attack && !pickup) {
+    if (!attack && !pickup && !meet) {
       const kind =
         navalStepKind(ctx, px, py, x, y, throughGuards, prev >= N) ?? "walk";
       const raw = navalStepCost(ctx, kind, px, py, x, y);
@@ -1416,6 +1448,7 @@ function findNavalPath(
       day: 0,
       attack,
       ...(pickup ? { pickup: true } : {}),
+      ...(meet ? { meet: true } : {}),
       ...(afloat ? { afloat: true } : {}),
       ...flags,
     });
@@ -1443,7 +1476,7 @@ export function replayNavalSteps(
   let total = 0;
   return steps.map((s) => {
     let cost = s.cost;
-    if (s.attack || s.pickup === true) {
+    if (!standsOn(s)) {
       cost = 0;
     } else if (!afloat && s.afloat === true) {
       // A boarding: land points, the rest converted to sea points.

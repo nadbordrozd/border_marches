@@ -13,10 +13,19 @@
  * Enemy and neutral towns: a click plans a path there, a click on the
  * planned town walks (the hero attacks or captures it).
  *
+ * Another own hero (bead bzc.254, ownHeroClick): with a hero selected, a
+ * click meets it at once when the two stand side by side; otherwise it
+ * plans the walk to the cell beside it, and a click on the planned hero
+ * walks there and opens the meeting (as Heroes does). A click selects the
+ * hero instead when no hero is selected, when no way leads to it, or when
+ * the selected hero cannot take the first step today (no moves left).
+ * The hero list, the kingdom screen and H select any hero at any time.
+ *
  * mapAction (UI2-07, bead bzc.58) says what a click on any hovered cell
  * does: the cursor and the status line under the map.
  */
 import { findPath } from "../core/game/index.ts";
+import { adjacent } from "../core/game/index.ts";
 import type { GameState, HeroState, Path } from "../core/game/index.ts";
 import { standsOn, type PathOptions } from "../core/game/pathfinding.ts";
 import { pickupInfo } from "../core/game/newGame.ts";
@@ -38,9 +47,11 @@ import { displayObjects } from "./objects.ts";
 /**
  * How a click plans the selected hero's walk (bead bzc.77): when every way
  * to the target crosses a zone of control, the walk to the first guard;
- * past a visit or a pickup in the way, the walk to that (bead bzc.79).
+ * past a visit or a pickup in the way, the walk to that (bead bzc.79); to
+ * another own hero, the walk to the cell beside it and the meeting (bead
+ * bzc.254).
  */
-export const PLAN_OPTIONS: PathOptions = { throughGuards: true };
+export const PLAN_OPTIONS: PathOptions = { throughGuards: true, meet: true };
 
 /** Two clicks on the same town within this many ms are a double-click. */
 export const DOUBLE_CLICK_MS = 400;
@@ -93,13 +104,60 @@ export function isDoubleClick(
   return last !== null && last.key === key && now - last.at <= DOUBLE_CLICK_MS;
 }
 
+// ------------------------------------------------------------ own heroes
+
+/**
+ * What a click on another own hero does (bead bzc.254), and the way there:
+ * - "meet": the heroes stand side by side; the meeting opens now (it costs
+ *   no moves, so even a tired hero meets);
+ * - "plan": plan the walk to the cell beside it (`path`);
+ * - "walk": that walk is already planned; go, and meet on arrival;
+ * - "select": select the clicked hero (no hero selected, no way there, or
+ *   the selected hero cannot take a step today).
+ */
+export interface OwnHeroClick {
+  readonly action: "meet" | "plan" | "walk" | "select";
+  /** The planned way (PLAN_OPTIONS), or null when there is none. */
+  readonly path: Path | null;
+}
+
+export function ownHeroClick(
+  state: GameState,
+  hero: HeroState | undefined,
+  other: HeroState,
+  planned: { readonly x: number; readonly y: number } | null,
+): OwnHeroClick {
+  if (hero === undefined || hero.id === other.id)
+    return { action: "select", path: null };
+  if (adjacent(hero, other)) return { action: "meet", path: null };
+  const path = findPath(state, hero.id, other.x, other.y, PLAN_OPTIONS);
+  const first = path?.steps[0];
+  if (path === null || first === undefined || first.day > 0)
+    return { action: "select", path };
+  const here =
+    planned !== null && planned.x === other.x && planned.y === other.y;
+  return { action: here ? "walk" : "plan", path };
+}
+
+/** "Select Ayla", with why a click does not plan the meeting. */
+function selectWords(
+  hero: HeroState | undefined,
+  other: HeroState,
+  path: Path | null,
+): string {
+  if (hero === undefined) return `Select ${other.name}`;
+  return path === null || path.steps.length === 0
+    ? `Select ${other.name}: no way to meet`
+    : `Select ${other.name}: ${hero.name} has no moves left today`;
+}
+
 // ------------------------------------------------------------ map actions
 
 /**
  * What a click on the hovered map cell does (UI2-07, bead bzc.58): the
  * cursor and the status line under the map, in the same words. It follows
  * the click handler in game.ts (onMapClick): spell aiming first, then own
- * heroes (meet or select), towns (townClickAction), the selected hero's own
+ * heroes (ownHeroClick: meet, plan the walk to meet, or select), towns (townClickAction), the selected hero's own
  * cell, and a path to the cell (or to the entrance of a building).
  */
 export interface MapActionInput {
@@ -325,17 +383,19 @@ export function mapAction(input: MapActionInput): MapAction {
   const hero = state.heroes.find(
     (h) => h.alive && h.owner === player && h.id === input.heroId,
   );
-  // Another own hero: meet it side by side, else select it.
+  // Another own hero (bead bzc.254): meet it side by side, plan the walk
+  // to meet it, or select it.
   const own = state.heroes.find(
     (h) => h.alive && h.owner === player && h.x === x && h.y === y,
   );
+  let meeting: HeroState | undefined;
   if (own !== undefined && own.id !== hero?.id) {
-    if (
-      hero !== undefined &&
-      Math.max(Math.abs(hero.x - x), Math.abs(hero.y - y)) === 1
-    )
+    const click = ownHeroClick(state, hero, own, input.planned);
+    if (click.action === "meet")
       return { cursor: "meet", text: `Meet ${own.name}` };
-    return { cursor: "none", text: `Select ${own.name}` };
+    if (click.action === "select")
+      return { cursor: "none", text: selectWords(hero, own, click.path) };
+    meeting = own;
   }
   const obj = objectAt(displayObjects(state), x, y);
   const mine = obj?.kind === "town" && state.towns[obj.id]?.owner === player;
@@ -346,7 +406,7 @@ export function mapAction(input: MapActionInput): MapAction {
     if (hero === undefined || inTown) return NONE;
   }
   if (hero === undefined || (hero.x === x && hero.y === y)) return NONE;
-  const target = clickTarget(obj, x, y);
+  const target = meeting === undefined ? clickTarget(obj, x, y) : { x, y };
   const name = obj === undefined ? null : targetName(state, obj);
   // Behind a guard, the click plans the walk to the fight (bead bzc.77).
   const path = findPath(state, hero.id, target.x, target.y, PLAN_OPTIONS);
@@ -411,6 +471,8 @@ export function mapAction(input: MapActionInput): MapAction {
       ? ""
       : `fight ${creatureCount(guard.creature, guard.count)} first (${oddsWords(hero, [guard])})`;
   const or = (kind: CursorKind): CursorKind => (fight === "" ? kind : "attack");
+  if (last?.meet === true && meeting !== undefined)
+    return done(or("meet"), sentence(`Meet ${meeting.name}`, fight, when));
   if (last?.pickup === true && obj !== undefined)
     return done(
       or("pickup"),

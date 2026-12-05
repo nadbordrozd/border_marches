@@ -69,6 +69,7 @@ import { ODDS_TEXT, battleOdds, buildableTowns } from "./hints.ts";
 import type { ArmyLike, Odds } from "./hints.ts";
 import {
   PLAN_OPTIONS,
+  ownHeroClick,
   blockedWords,
   clickTarget,
   stopsWords,
@@ -266,6 +267,34 @@ export function pathLineTo(
   return { kind: "path", text: `Reach: ${whenWords(days) || "today"}` };
 }
 
+/**
+ * The selected hero's way to meet another own hero (bead bzc.254, the
+ * click rule of ownHeroClick): "Meet: right next to you", "Meet: today",
+ * "Meet: tomorrow", a guard or a visit first, or why a click selects it
+ * instead. Null when no other hero is selected.
+ */
+export function meetLineTo(
+  state: GameState,
+  me: HeroState | undefined,
+  other: HeroState,
+): CardLine | null {
+  if (me === undefined || me.id === other.id) return null;
+  const click = ownHeroClick(state, me, other, null);
+  if (click.action === "meet")
+    return { kind: "path", text: "Meet: right next to you" };
+  const path = click.path;
+  if (path === null || path.steps.length === 0)
+    return { kind: "path", text: "Can't reach from here: a click selects" };
+  if (click.action === "select")
+    return { kind: "path", text: "No moves left today: a click selects" };
+  const blocked = blockedWords(state, me, path);
+  if (blocked !== null) return { kind: "path", text: blocked, blocked: true };
+  const stops = stopsWords(state, path);
+  if (stops !== null) return { kind: "path", text: stops };
+  const days = path.steps[path.steps.length - 1]?.day ?? 0;
+  return { kind: "path", text: `Meet: ${whenWords(days) || "today"}` };
+}
+
 /** The guard stacks of an object: the map stacks that guard it. */
 function guardStacks(state: GameState, obj: MapObject): ArmyLike[] {
   const out: ArmyLike[] = [];
@@ -320,6 +349,7 @@ export function heroCard(
         text: "A level-up is waiting: open the hero (I).",
         tone: "good",
       });
+    lines.push(meetLineTo(state, selected(state, player, selectedId), hero));
   } else {
     const me = selected(state, player, selectedId);
     lines.push(

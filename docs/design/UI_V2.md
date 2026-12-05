@@ -288,6 +288,20 @@ Changes:
    army band, worn items and backpack as icons; a "swap armies" and a "give
    all items" button in the middle; drag or click to move as now. Fits
    1280x800. (UI2-14, after bzc.45)
+2. Walk to meet (bead bzc.254, `map-clicks.ts` `ownHeroClick`): a click
+   on another own hero than the selected one
+   - side by side with the selected hero: opens the meeting at once (it
+     costs no moves, so a tired hero meets too);
+   - farther away: plans the walk to the cell beside it, cursor "meet" and
+     "Meet Sir Cuthbert: tomorrow" in the status line, the hover card's
+     "Meet: today"; a second click (or Space) walks, and arriving opens
+     the meeting. A guard or a visit on the way is announced and fought or
+     visited first, as for any walk;
+   - with no way there, or when the selected hero cannot take a step
+     today: selects the clicked hero ("Select Sir Cuthbert: no way to
+     meet", "...: Bram has no moves left today");
+   - with no hero selected: selects it. The hero list, the kingdom screen
+     and H select any hero at any time.
 
 ### Town
 
