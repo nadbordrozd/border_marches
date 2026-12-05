@@ -277,8 +277,12 @@ export function namedConfig(def: NamedMapDef): ConfigOverrides {
       gen.chart !== undefined
         ? {
             chart: gen.chart,
-            // Its zones keep near their drawn places: a gentler warp.
-            zones: { ...DEFAULT_GEN_CONFIG.zones, warp: DRAWN_WARP },
+            // Its zones keep near their drawn places: a gentler warp,
+            // unless the chart asks for its own (bead bzc.246).
+            zones: {
+              ...DEFAULT_GEN_CONFIG.zones,
+              warp: gen.chart.warp ?? DRAWN_WARP,
+            },
             water: {
               ...DEFAULT_GEN_CONFIG.water,
               lakes: everySize([0, 0] as const),

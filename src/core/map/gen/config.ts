@@ -194,6 +194,12 @@ export interface MapChart {
   land: ReadonlyArray<readonly [number, number]>;
   /** How far (cells) a coast wanders off the outline. */
   wobble: number;
+  /**
+   * The zone warp (as `GenConfig.zones.warp`; bead bzc.246): how far the
+   * borders between the zones wander off the straight lines between their
+   * seeds. Absent: a drawn layout's gentle 0.24 (random maps 0.42).
+   */
+  warp?: number;
   /** The mainland's zones: one per player start, one Hold, the rest wild. */
   zones: readonly ChartZone[];
   /** Islands out in the sea, each a wild zone of its own. */
@@ -234,6 +240,11 @@ export interface ChartLake {
 /** One island of a {@link MapChart}: a ragged ellipse of land. */
 export interface ChartIsle extends ChartLake {
   ground: Terrain;
+  /**
+   * Where the isle's neutral town stands (bead bzc.246), as a zone's
+   * `town`: an isle with one is a town zone, without one a wild zone.
+   */
+  town?: readonly [number, number];
 }
 
 export interface GenConfig {

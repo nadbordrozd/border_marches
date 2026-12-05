@@ -825,8 +825,9 @@ border each other by chance (section 8), so the generator takes a **chart**
 | `land`      | The mainland's outline, a polygon in fractions of the side; the coast wanders `wobble` cells off it |
 | `zones`     | Each mainland zone's seed, role, ground (all one ground), pull (`weight`) and town site (`town`)    |
 | `links`     | Which zones the guarded passes join (each pair must share a land border, or the build throws)       |
-| `isles`     | Islands: ragged ellipses, each a wild zone of tier 3 reached by ship                                |
+| `isles`     | Islands: ragged ellipses, each a wild zone of tier 3 reached by ship (or with `town`, section 18)   |
 | `lakes`     | Inland lakes: ragged ellipses, two cells or more from the sea and smaller than a sea                |
+| `warp`      | Optional: how far the zones' borders wander (as `zones.warp`); absent, a drawn layout's 0.24        |
 
 Everything after the zone stage is the generator as it is (towns, borders,
 rooms, objects, the sea stage of Water: Inland Sea) and the named builder
@@ -1041,6 +1042,135 @@ named-map test's bounds.
 power) and `tests/core/map/artifact-tiers.test.ts` (S, M, L and the three
 water modes, and every named map: each tier under its guard, Legendary two
 days out, clusters with one and two artifacts).
+
+## 18. Bead bzc.246: the Quartered Crown, one continent and eight isles
+
+The user: "Make another map. have all the biomes on it and a bunch of
+water. Maybe 1 big landmass and some small islands. There should be 6-12
+towns on the map".
+
+The Quartered Crown (`quartered-crown`, Large 108x108, four players: the
+Realm in the north, the Goblin Horde in the east, the Lost World in the south
+and the Restless in the west). Tests: `tests/core/map/quartered.test.ts` and
+the named-map tests.
+
+### 18.1 Four starts on a chart
+
+Section 16.4 kept the Tenfold Shore to three players because four points
+on an open plane cannot keep every pair of starts within 20% of the others
+(a square's diagonal is 1.41 of its side). Here the chart (section 16.1)
+does it: no start borders another, every land way between two starts runs
+start, middle land, the Hold, middle land, start, and four long headlands
+reach out between the quarters, so the sea way round a headland to the next
+start is about as long as the land way across. Start to start: 4.11 to 4.79
+days, ratio 1.16.
+
+Thirteen zones turned a quarter turn four times: four starts, four
+headlands (each linked to one start only), four middle lands (each linked to
+one start and the Hold) and the Hold in the middle. Eight isles, two off
+each start's coast. Two generator changes, both opt-in so that the Tenfold
+Shore, every other named map and every random map build as before (their
+pins unmoved): a chart isle may name a `town` (`ChartIsle.town`), which
+makes it a town zone with its neutral town there; and a chart may name its
+own zone `warp` (`MapChart.warp`), in place of a drawn layout's gentle 0.24.
+
+### 18.2 Its look: a ragged coast and wandering borders
+
+The first draft was a rounded square with straight sides (insets of 3 to 5
+cells along each side) and the 0.24 warp, which left the lands as
+straight-edged blocks: it read as a grid, not a continent. Now:
+
+- **Coast.** The outline is a profile of seventeen points turned four times:
+  each start's shore bulges a little, a long cape runs out to each
+  headland's town, and a deep bay bites in between each headland and the
+  next start round. The bays sit between zones that share no road (a bay
+  between a start and its own headland cut their border and the build
+  threw), and the wobble is 5 cells (was 3). The coast is 1.43 times a
+  square's of the same land (was 1.19), and along each side the shore
+  wanders in and out by 10 to 15 cells (was 3 to 5).
+- **Borders.** The chart's warp is 0.36 (random maps 0.42): the borders
+  between the lands bend as on a random map. A draft at 0.5 lost a linked
+  border (the build threw) and passed 50% water.
+
+Seed 37 was picked from 400 searched on this chart. No seed passed every
+check bare (each failed three or more); 37 failed only the four that edits
+can set right (the Restless's ore and the Realm's essence too far, the free
+loot and the free mines uneven), with a pair ratio of 1.16 and all eight
+isles apart.
+
+### 18.3 What is on it
+
+| Where           | Ground    | Town                                              |
+| --------------- | --------- | ------------------------------------------------- |
+| North           | Grass     | The Realm's start                                 |
+| East            | Badlands  | The Goblin Horde's start                          |
+| South           | Jungle    | The Lost World's start                            |
+| West            | Wasteland | The Restless's start                              |
+| North-east cape | Volcanic  | Emberholm (Deepforge), lava lakes                 |
+| South-east cape | Frosting  | Brittle Harbour (Candy Kingdom)                   |
+| South-west cape | Swamp     | Fernmouth (Lost World)                            |
+| North-west cape | Snow      | Rimewatch (Realm)                                 |
+| Middle lands    | Steppe    | North and south of the Hold                       |
+|                 | Grass     | East of the Hold                                  |
+|                 | Jungle    | West of the Hold                                  |
+| Centre          | Sand      | The Warlord's Hold                                |
+| Isles, north    | Wasteland | Gallowmere (Restless); a jungle isle east of it   |
+| Isles, east     | Sand      | A sand isle and a snow isle                       |
+| Isles, south    | Badlands  | Scrapjaw (Goblin Horde); a meadow isle west of it |
+| Isles, west     | Frosting  | A frosting isle and a steppe isle                 |
+
+Eleven towns: four starts, the Hold and six neutral towns, one of each
+faction (four on the headlands, two on isles). Each of the five landscapes
+(snow, volcanic, sand, frosting, swamp) is one region of the continent, and
+no two touch (section 8): the starts and middle lands between them are plain
+grounds. Shares of land: grass 13.2%, badlands 11.6%, wasteland 11.6%,
+swamp 11.4%, jungle 10.8%, steppe 10.2%, frosting 9.2%, snow 8.0%, volcanic
+7.7%, sand 6.4%; each ground's largest piece on the continent is 259 cells
+or more. Water is 48% of the map; the continent holds 91% of the land, and
+the isles are 42 to 101 cells. Every isle has something to sail for: a
+town, a mine or fishing village, a bank or a dwelling, and the meadow and
+jungle isles (which had only small sites) a guarded Corsair's Cutlass and a
+guarded Ship in a Bottle. Each start has its Shipyard built and a moored
+boat within reach.
+
+### 18.4 Fairness
+
+Its edits: built Shipyards at the starts; the six neutral towns named and
+given the faction of their ground (the Realm on the snow cape, beside its
+meadows, and the Lost World in the swamp, beside its jungle, where no
+faction has the ground); a guarded ore pit by the Restless and a guarded
+essence spring in the Realm's western meadow; an open ore pit by the Lost
+World; three chests by the Realm and one by the Horde, a chest taken from
+the Restless; the Restless's Odd Cufflink (a Legendary piece on the steppe
+isle, 1.4 days out by sea) now the IOU Pad under a guard of its class; the
+Horde's stables, which walled in its shipwright's door, moved west of its
+town; the guarded Wonders on the meadow and jungle isles; signs at each
+start, the Hold and both town isles; an event by each start and a guarded
+one at the Hold.
+
+`startFairness` (sailing; the named-map bounds in brackets), Realm / Horde /
+Lost World / Restless: nearest neutral town 1.32 / 1.93 / 1.30 / 1.40 days
+(< 2, spread 0.63 < 0.75); mines wood 0.78 / 0.40 / 0.46 / 0.49, ore 0.44 /
+0.37 / 0.32 / 0.44, gold 1.35 / 1.35 / 1.66 / 1.14, essence 1.02 / 1.47 /
+0.76 / 0.92 days (spreads at most 0.71, < 0.75); free loot 9650 / 9750 /
+9650 / 10200 (ratio 0.95, > 0.85); free mines 3 each; sites 243 / 243 /
+250 / 239 (ratio 0.96, > 0.75); fights 166800 / 166200 / 188700 / 138600
+(ratio 0.73, > 0.68); start to start 4.11 to 4.79 days (ratio 1.16, < 1.2);
+open sea 0.44 / 0.42 / 0.39 / 0.34 days; first strait 4012 each. 1151
+objects, 222 neutral stacks, 41 banks, 47 mines.
+
+### 18.5 Calls
+
+| Call                                                             | Why                                                                                                             |
+| ---------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
+| Four players                                                     | The most the game seats; the hub and the headlands keep every pair of starts within 16% of the others           |
+| Starts on grass, badlands, jungle and wasteland                  | Each recommended faction's own ground, all plain grounds with no landscape sites                                |
+| Landscapes on the headlands, plain middle lands, a desert Hold   | The only way four landscapes and the desert fit on one continent without two of them touching                   |
+| Eleven towns                                                     | Inside the user's 6-12, with every faction holding a neutral town and two of them over the sea                  |
+| Eight isles, two with towns                                      | "Some small islands": each 42 to 101 cells, off the starts' coasts where every start can sail to two            |
+| 48% water                                                        | "A bunch of water", near the top of the 35-50% asked for: the ring of sea and the bays give every start a coast |
+| Bays between unlinked zones, a 0.36 warp                         | A continent's ragged coast and a random map's wandering borders, without cutting a chart link or the fairness   |
+| The Realm in the snow and the Lost World in the swamp as neutral | No faction has snow or swamp as home; each sits by its own start's ground                                       |
 
 [rmg]: https://vcmi.eu/developers/RMG_Description/
 [tpl]: https://vcmi.eu/modders/Random_Map_Template

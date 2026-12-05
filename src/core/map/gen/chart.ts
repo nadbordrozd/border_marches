@@ -2,11 +2,12 @@
  * A drawn layout (bead bzc.196): the zone stage of a map with a
  * {@link MapChart}. Instead of seeding zones at random, the mainland is cut
  * from the chart's outline (its coast wandering by noise), the isles and
- * inland lakes are ragged ellipses, and each mainland cell joins the
- * nearest of the chart's zone seeds after the same domain warp as any map's
- * zones, so the borders meander. Each zone is all one ground. The sea goes
- * in here, so the passes (chosen as on any map) only join zones across
- * land; isles are reached by ship (gen/state.ts `seaPass`).
+ * inland lakes are ragged ellipses (an isle may hold a neutral town, bead
+ * bzc.246), and each mainland cell joins the nearest of the chart's zone
+ * seeds after the same domain warp as any map's zones, so the borders
+ * meander. Each zone is all one ground. The sea goes in here, so the passes
+ * (chosen as on any map) only join zones across land; isles are reached by
+ * ship (gen/state.ts `seaPass`).
  *
  * Only a named map has a chart (named.ts); no other map runs any of this.
  */
@@ -188,7 +189,7 @@ export function layoutChart(st: GenState, chart: MapChart): void {
       zone(id, z.role, z.at, z.ground, z.player),
     ),
     ...chart.isles.map((z, k) =>
-      zone(isleIds[k] ?? 0, "middle", z.at, z.ground),
+      zone(isleIds[k] ?? 0, z.town ? "town" : "middle", z.at, z.ground),
     ),
     ...holds.map((z) => zone(holdId, "hold", z.at, z.ground)),
   ];
@@ -200,6 +201,10 @@ export function layoutChart(st: GenState, chart: MapChart): void {
     const info = st.zones[idOf(mainland.indexOf(z))];
     if (info && z.town) info.townAt = [z.town[0] * g.w, z.town[1] * g.h];
   }
+  chart.isles.forEach((z, k) => {
+    const info = st.zones[isleIds[k] ?? 0];
+    if (info && z.town) info.townAt = [z.town[0] * g.w, z.town[1] * g.h];
+  });
 
   // The sea, then the inland lakes (two cells or more from the sea).
   for (let i = 0; i < g.n; i++) if (mask[i] === 0) st.terrain[i] = T.water;

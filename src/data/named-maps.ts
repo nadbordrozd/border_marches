@@ -3491,6 +3491,620 @@ const TENFOLD_SHORE: NamedMapDef = {
   ],
 };
 
+/**
+ * Four players on a Large map (bead bzc.246, docs/design/MAP_COMPOSITION.md
+ * section 18): one great continent quartered among four lords, every land
+ * ground on it, the sea round it and two isles in each of the four gulfs
+ * between its headlands, two of them with towns. The layout is drawn
+ * (gen/chart.ts) with a quarter turn's symmetry, and every land way between
+ * the quarters runs through the Hold's heartland, so no two starts lie much
+ * nearer than any other two. Its coast is ragged with bays and capes, and
+ * its own zone warp (`MapChart.warp`) bends the borders between its lands
+ * as on a random map.
+ */
+const QUARTERED_CROWN: NamedMapDef = {
+  id: "quartered-crown",
+  name: "The Quartered Crown",
+  intro:
+    "One great land quartered among four lords, with the sea all round it. The Realm wakes in the northern meadows, the Goblin Horde in the eastern badlands, the Lost World in the southern jungle and the Restless in the western wastes, each with a harbour on the water. Four long headlands reach out between them, with a neutral town on each: Emberholm in the lava, Brittle Harbour on the frosting, Fernmouth in the swamp and Rimewatch in the snow. Every road inland crosses steppe, meadow or jungle to the desert at the heart of the Crown, where the Warlord's Hold squats. Eight isles lie in the gulfs between the headlands, each with a prize, and two with towns of their own: Gallowmere in the north and Scrapjaw in the south. Victory: be the last lord standing.",
+  size: "L",
+  players: 4,
+  seed: 37,
+  gen: {
+    current: true,
+    water: "inland",
+    secondaryShare: [0, 0],
+    seaZones: [4, 4],
+    chart: {
+      wobble: 5,
+      warp: 0.36,
+      // An outline of seventeen points turned four times: each start's
+      // shore bulges a little, a long cape runs out to each headland's
+      // town, and a deep bay bites in between each headland and the next
+      // start round (zones that share no road), so the coast wanders by
+      // a quarter of the map. The wobble frays it further.
+      land: [
+        [0.5, 0.16],
+        [0.545, 0.133],
+        [0.572, 0.163],
+        [0.605, 0.177],
+        [0.656, 0.165],
+        [0.711, 0.149],
+        [0.783, 0.125],
+        [0.841, 0.121],
+        [0.881, 0.132],
+        [0.868, 0.191],
+        [0.832, 0.259],
+        [0.783, 0.33],
+        [0.752, 0.377],
+        [0.747, 0.405],
+        [0.774, 0.421],
+        [0.814, 0.439],
+        [0.843, 0.464],
+        [0.84, 0.5],
+        [0.867, 0.545],
+        [0.837, 0.572],
+        [0.823, 0.605],
+        [0.835, 0.656],
+        [0.851, 0.711],
+        [0.875, 0.783],
+        [0.879, 0.841],
+        [0.868, 0.881],
+        [0.809, 0.868],
+        [0.741, 0.832],
+        [0.67, 0.783],
+        [0.623, 0.752],
+        [0.595, 0.747],
+        [0.579, 0.774],
+        [0.561, 0.814],
+        [0.536, 0.843],
+        [0.5, 0.84],
+        [0.455, 0.867],
+        [0.428, 0.837],
+        [0.395, 0.823],
+        [0.344, 0.835],
+        [0.289, 0.851],
+        [0.217, 0.875],
+        [0.159, 0.879],
+        [0.119, 0.868],
+        [0.132, 0.809],
+        [0.168, 0.741],
+        [0.217, 0.67],
+        [0.248, 0.623],
+        [0.253, 0.595],
+        [0.226, 0.579],
+        [0.186, 0.561],
+        [0.157, 0.536],
+        [0.16, 0.5],
+        [0.133, 0.455],
+        [0.163, 0.428],
+        [0.177, 0.395],
+        [0.165, 0.344],
+        [0.149, 0.289],
+        [0.125, 0.217],
+        [0.121, 0.159],
+        [0.132, 0.119],
+        [0.191, 0.132],
+        [0.259, 0.168],
+        [0.33, 0.217],
+        [0.377, 0.248],
+        [0.405, 0.253],
+        [0.421, 0.226],
+        [0.439, 0.186],
+        [0.464, 0.157],
+      ],
+      // Zones 0-3: the starts, on plain grounds (meadow, badlands, jungle,
+      // wastes). 4-7: the headlands, each a landscape with a neutral town.
+      // 8-11: the plain middle lands between each start and the Hold.
+      // 12: the Hold in the desert. No two landscapes touch. The warp
+      // above bends their borders about as much as a random map's.
+      zones: [
+        {
+          at: [0.5, 0.27],
+          role: "start",
+          player: 0,
+          ground: "grass",
+          weight: 1.2,
+          town: [0.5, 0.2],
+        },
+        {
+          at: [0.73, 0.5],
+          role: "start",
+          player: 1,
+          ground: "badlands",
+          weight: 1.2,
+          town: [0.8, 0.5],
+        },
+        {
+          at: [0.5, 0.73],
+          role: "start",
+          player: 2,
+          ground: "jungle",
+          weight: 1.2,
+          town: [0.5, 0.8],
+        },
+        {
+          at: [0.27, 0.5],
+          role: "start",
+          player: 3,
+          ground: "wasteland",
+          weight: 1.2,
+          town: [0.2, 0.5],
+        },
+        {
+          at: [0.74, 0.26],
+          role: "town",
+          ground: "volcanic",
+          town: [0.7, 0.27],
+        },
+        {
+          at: [0.74, 0.74],
+          role: "town",
+          ground: "frosting",
+          town: [0.73, 0.7],
+        },
+        {
+          at: [0.26, 0.74],
+          role: "town",
+          ground: "swamp",
+          town: [0.3, 0.73],
+        },
+        {
+          at: [0.26, 0.26],
+          role: "town",
+          ground: "snow",
+          town: [0.27, 0.3],
+        },
+        { at: [0.5, 0.36], role: "middle", ground: "steppe" },
+        { at: [0.64, 0.5], role: "middle", ground: "grass" },
+        { at: [0.5, 0.64], role: "middle", ground: "steppe" },
+        { at: [0.36, 0.5], role: "middle", ground: "jungle" },
+        {
+          at: [0.5, 0.5],
+          role: "hold",
+          ground: "sand",
+          weight: 1.2,
+          town: [0.5, 0.5],
+        },
+      ],
+      // Each start reaches its own headland and its own middle land; every
+      // middle land reaches the Hold. No start borders another, so every
+      // way by land between two starts runs through the Hold's desert.
+      links: [
+        [0, 4],
+        [1, 5],
+        [2, 6],
+        [3, 7],
+        [0, 8],
+        [1, 9],
+        [2, 10],
+        [3, 11],
+        [8, 12],
+        [9, 12],
+        [10, 12],
+        [11, 12],
+      ],
+      // Two isles off each start's coast between the headlands, the larger
+      // in the mouth of the bay beside it; the larger isles of the north
+      // and south hold towns.
+      isles: [
+        {
+          at: [0.4, 0.07],
+          radius: [6, 5],
+          ground: "wasteland",
+          town: [0.4, 0.07],
+        },
+        {
+          at: [0.61, 0.06],
+          radius: [4, 4],
+          ground: "jungle",
+        },
+        {
+          at: [0.93, 0.4],
+          radius: [5, 6],
+          ground: "sand",
+        },
+        {
+          at: [0.94, 0.61],
+          radius: [4, 4],
+          ground: "snow",
+        },
+        {
+          at: [0.6, 0.93],
+          radius: [6, 5],
+          ground: "badlands",
+          town: [0.6, 0.93],
+        },
+        {
+          at: [0.39, 0.94],
+          radius: [4, 4],
+          ground: "grass",
+        },
+        {
+          at: [0.07, 0.6],
+          radius: [5, 6],
+          ground: "frosting",
+        },
+        {
+          at: [0.06, 0.39],
+          radius: [4, 4],
+          ground: "steppe",
+        },
+      ],
+      lakes: [],
+    },
+  },
+  factions: ["humans", "goblins", "lost-world", "undead"],
+  setup:
+    "Four lords: you as The Realm in the north against the Goblin Horde, the Lost World and the Restless (computer); any faction can take any seat.",
+  edits: [
+    // A built Shipyard at each start (as on the Tenfold Shore).
+    {
+      op: "set",
+      id: "town-1",
+      at: [53, 21],
+      data: { shipyard: true },
+      note: "The Realm's harbour: a Shipyard built from the first day.",
+    },
+    {
+      op: "set",
+      id: "town-2",
+      at: [88, 53],
+      data: { shipyard: true },
+      note: "The Goblin Horde's harbour: a Shipyard built from the first day.",
+    },
+    {
+      op: "set",
+      id: "town-3",
+      at: [53, 87],
+      data: { shipyard: true },
+      note: "The Lost World's harbour: a Shipyard built from the first day.",
+    },
+    {
+      op: "set",
+      id: "town-4",
+      at: [21, 53],
+      data: { shipyard: true },
+      note: "The Restless's harbour: a Shipyard built from the first day.",
+    },
+    // The neutral towns, each on its own faction's ground where it has
+    // one: all six factions hold a town.
+    {
+      op: "set",
+      id: "town-5",
+      at: [77, 34],
+      data: { faction: "dwarves", name: "Emberholm" },
+      note: "The north-eastern headland's town: the Deepforge on its own lava.",
+    },
+    {
+      op: "set",
+      id: "town-6",
+      at: [78, 75],
+      data: { faction: "candy", name: "Brittle Harbour" },
+      note: "The south-eastern headland's town: a Candy port on its own frosting.",
+    },
+    {
+      op: "set",
+      id: "town-7",
+      at: [32, 78],
+      data: { faction: "lost-world", name: "Fernmouth" },
+      note: "The south-western headland's town: the Lost World in the swamp beside its jungle.",
+    },
+    {
+      op: "set",
+      id: "town-8",
+      at: [29, 32],
+      data: { faction: "humans", name: "Rimewatch" },
+      note: "The north-western headland's town: a Realm frontier fort in the snow, beside the Realm's meadows.",
+    },
+    {
+      op: "set",
+      id: "town-9",
+      at: [42, 8],
+      data: { faction: "undead", name: "Gallowmere" },
+      note: "The northern town isle: the Restless on their own wastes, out in the sea.",
+    },
+    {
+      op: "set",
+      id: "town-10",
+      at: [63, 99],
+      data: { faction: "goblins", name: "Scrapjaw" },
+      note: "The southern town isle: a Horde camp on its own badlands, out in the sea.",
+    },
+    // Fair starts. The Restless's nearest ore pit stood 1.1 days out, the
+    // Realm's nearest essence 1.55 days: a guarded ore pit by the Restless
+    // and a guarded essence spring in the Realm's western meadow. The Lost
+    // World had two free mines within two days, the others three: an open
+    // ore pit by its town.
+    {
+      op: "add",
+      id: "mine-ore-restless",
+      type: "ore-pit",
+      at: [17, 56],
+      data: { resource: "ore" },
+      note: "An ore pit on the shore south-west of the Restless's town.",
+    },
+    {
+      op: "guard",
+      id: "monster-ore-restless",
+      at: [18, 57],
+      tier: 2,
+      count: 20,
+      value: 1500,
+      guards: ["mine-ore-restless"],
+      note: "Its guard: 20 tier-2 creatures.",
+    },
+    {
+      op: "add",
+      id: "mine-essence-realm",
+      type: "essence-spring",
+      at: [43, 29],
+      data: { resource: "essence" },
+      note: "An essence spring in the Realm's western meadow.",
+    },
+    {
+      op: "guard",
+      id: "monster-essence-realm",
+      at: [43, 30],
+      tier: 3,
+      count: 17,
+      value: 2500,
+      guards: ["mine-essence-realm"],
+      note: "Its guard: 17 tier-3 creatures.",
+    },
+    {
+      op: "add",
+      id: "mine-ore-lost-world",
+      type: "ore-pit",
+      at: [55, 85],
+      data: { resource: "ore" },
+      note: "An open ore pit east of the Lost World's town.",
+    },
+    // Free loot within two days: the Realm had 7350, the Restless 11800,
+    // the others 9750 and 10450.
+    {
+      op: "add",
+      id: "chest-realm-a",
+      type: "treasure-chest",
+      at: [50, 22],
+      data: { resource: "gold", amount: 1000, chest: true, xp: 750 },
+      note: "A chest west of the Realm's town.",
+    },
+    {
+      op: "add",
+      id: "chest-realm-b",
+      type: "treasure-chest",
+      at: [55, 24],
+      data: { resource: "gold", amount: 1000, chest: true, xp: 750 },
+      note: "A chest south-east of the Realm's town.",
+    },
+    {
+      op: "add",
+      id: "chest-realm-c",
+      type: "treasure-chest",
+      at: [51, 19],
+      data: { resource: "gold", amount: 1000, chest: true, xp: 750 },
+      note: "A chest on the shore north-west of the Realm's town.",
+    },
+    {
+      op: "remove",
+      id: "chest-4",
+      at: [27, 46],
+      note: "A chest north-east of the Restless's town, the richest home of free loot.",
+    },
+    // The Restless's Legendary Odd Cufflink lay 1.4 days out: a Grand
+    // piece instead, under a guard of its class.
+    {
+      op: "set",
+      id: "loose-artifact-17",
+      at: [5, 45],
+      data: { artifact: "iou-pad", value: 4000 },
+      note: "The Restless's strange thing: the IOU Pad on the steppe isle (was the Odd Cufflink, a Legendary piece 1.4 days out by sea).",
+    },
+    {
+      op: "set",
+      id: "monster-134",
+      at: [5, 44],
+      data: { tier: 6, count: 12, value: 6000 },
+      note: "Its guard: 12 tier-6 creatures (was 37, a Legendary's guard).",
+    },
+    // The Horde's stables walled in the shipwright's door: they move west
+    // of its town.
+    {
+      op: "remove",
+      id: "stables-4",
+      at: [89, 49],
+      note: "The stables north of the Horde's town, in the shipwright's door.",
+    },
+    {
+      op: "add",
+      id: "stables-horde",
+      type: "stables",
+      at: [81, 52],
+      data: {},
+      note: "The Horde's stables, west of its town by the road.",
+    },
+    {
+      op: "add",
+      id: "chest-horde",
+      type: "treasure-chest",
+      at: [87, 51],
+      data: { resource: "gold", amount: 1000, chest: true, xp: 750 },
+      note: "A chest north-west of the Horde's town (its free loot was the least, 8750).",
+    },
+    // The two isles with nothing to sail for get sea Wonders.
+    {
+      op: "add",
+      id: "artifact-meadow-isle",
+      type: "loose-artifact",
+      at: [40, 104],
+      data: { artifact: "corsairs-cutlass", value: 6000 },
+      note: "The meadow isle in the southern sea, west of Scrapjaw: a Corsair's Cutlass.",
+    },
+    {
+      op: "guard",
+      id: "monster-meadow-isle",
+      at: [39, 104],
+      tier: 5,
+      count: 7,
+      value: 6000,
+      guards: ["artifact-meadow-isle"],
+      note: "Its guard: 7 tier-5 creatures.",
+    },
+    {
+      op: "add",
+      id: "artifact-jungle-isle",
+      type: "loose-artifact",
+      at: [64, 5],
+      data: { artifact: "ship-in-a-bottle", value: 6000 },
+      note: "The jungle isle in the northern sea, east of Gallowmere: a Ship in a Bottle.",
+    },
+    {
+      op: "guard",
+      id: "monster-jungle-isle",
+      at: [63, 5],
+      tier: 5,
+      count: 7,
+      value: 6000,
+      guards: ["artifact-jungle-isle"],
+      note: "Its guard: 7 tier-5 creatures.",
+    },
+    // Signs at each start, at the Hold and on the two town isles.
+    {
+      op: "add",
+      id: "sign-realm",
+      type: "sign",
+      at: [55, 22],
+      data: {
+        text: "THE NORTH QUARTER. South: the steppe, then the desert and the Warlord's Hold. North-east: Emberholm in the lava. North-west: Rimewatch in the snow. Your Shipyard is open.",
+      },
+      note: "A sign by the Realm's town.",
+    },
+    {
+      op: "add",
+      id: "sign-horde",
+      type: "sign",
+      at: [90, 54],
+      data: {
+        text: "EAST QUARTER. OURS. West: grass, sand, the Hold. Down the coast: candy people. Water: boats. Boats: also ours. - The Boss",
+      },
+      note: "A sign by the Horde's town.",
+    },
+    {
+      op: "add",
+      id: "sign-lost-world",
+      type: "sign",
+      at: [51, 86],
+      data: {
+        text: "THE SOUTH QUARTER. North: the steppe, then the desert and the Hold. West: Fernmouth in the swamp. Out in the warm sea, a Horde camp on its own rock.",
+      },
+      note: "A sign by the Lost World's town.",
+    },
+    {
+      op: "add",
+      id: "sign-restless",
+      type: "sign",
+      at: [19, 55],
+      data: {
+        text: "THE WEST QUARTER. East: the jungle, then the Hold. The quick live to the north and south of you. They will not stay quick.",
+      },
+      note: "A sign by the Restless's town.",
+    },
+    {
+      op: "add",
+      id: "sign-crown",
+      type: "sign",
+      at: [50, 51],
+      data: {
+        text: "THE CROWN. Four roads meet in this desert and four lords want them. The Warlord's Hold keeps the middle until one of them takes it.",
+      },
+      note: "A sign in the desert by the Hold.",
+    },
+    {
+      op: "add",
+      id: "sign-gallowmere",
+      type: "sign",
+      at: [44, 6],
+      data: {
+        text: "GALLOWMERE. The isle of the hanged, the drowned and the merely late. All ships welcome; few leave.",
+      },
+      note: "A sign on the northern town isle.",
+    },
+    {
+      op: "add",
+      id: "sign-scrapjaw",
+      type: "sign",
+      at: [61, 99],
+      data: {
+        text: "SCRAPJAW. Best rock in the sea. Fish, gold, fights. Knock first. - Not The Boss",
+      },
+      note: "A sign on the southern town isle.",
+    },
+    // A find near each start, and a guarded one at the Hold.
+    {
+      op: "add",
+      id: "event-tile-realm",
+      type: "event-tile",
+      at: [52, 24],
+      data: {
+        text: "A quartermaster's cart with one wheel off, and a purse the quartermaster will not be needing.",
+        prize: { gold: 750, wood: 5 },
+        value: 1250,
+      },
+      note: "A small find by the Realm's start.",
+    },
+    {
+      op: "add",
+      id: "event-tile-horde",
+      type: "event-tile",
+      at: [85, 52],
+      data: {
+        text: "A quartermaster's cart. No quartermaster. Still a purse. Good cart.",
+        prize: { gold: 750, wood: 5 },
+        value: 1250,
+      },
+      note: "The same find by the Horde's start.",
+    },
+    {
+      op: "add",
+      id: "event-tile-lost-world",
+      type: "event-tile",
+      at: [55, 89],
+      data: {
+        text: "A quartermaster's cart, overgrown with creepers. The purse in it has kept better than he did.",
+        prize: { gold: 750, wood: 5 },
+        value: 1250,
+      },
+      note: "The same find by the Lost World's start.",
+    },
+    {
+      op: "add",
+      id: "event-tile-restless",
+      type: "event-tile",
+      at: [23, 55],
+      data: {
+        text: "A quartermaster's cart, and the quartermaster, who is glad to hand over his purse now that he has no use for it.",
+        prize: { gold: 750, wood: 5 },
+        value: 1250,
+      },
+      note: "The same find by the Restless's start.",
+    },
+    {
+      op: "add",
+      id: "event-tile-crown",
+      type: "event-tile",
+      at: [55, 51],
+      data: {
+        text: "The old king's crown-keepers still guard the regalia of a crown that was split four ways. They will part with the coin, not the grudge.",
+        prize: { gold: 2000, xp: 1500 },
+        guard: [{ creature: "winder", count: 14 }],
+        value: 3950,
+      },
+      note: "A guarded event beside the Hold: 14 winders (2870).",
+    },
+  ],
+};
+
 export const NAMED_MAPS: readonly NamedMapDef[] = [
   KEEPERS_TOLL,
   HOURGLASS_MARCHES,
@@ -3498,4 +4112,5 @@ export const NAMED_MAPS: readonly NamedMapDef[] = [
   CARTOGRAPHERS_FOLLY,
   SALTGLASS_ISLES,
   TENFOLD_SHORE,
+  QUARTERED_CROWN,
 ];

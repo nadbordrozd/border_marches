@@ -336,6 +336,28 @@ const SNAPSHOT: Record<
       ["town-7", 56, 11, "Warlord's Hold"],
     ],
   },
+  // Bead bzc.246: four lords on one continent quartered round the Hold,
+  // eight isles in the gulfs (tests/core/map/quartered.test.ts); isles may
+  // hold towns now (gen/chart.ts), which moves no other map. Re-pinned for
+  // its ragged coast and own zone warp (MapChart.warp, opt-in), seed 37.
+  "quartered-crown": {
+    base: "37da22fd",
+    built: "435eb86d",
+    objects: 1151,
+    towns: [
+      ["town-1", 53, 21, null],
+      ["town-2", 88, 53, null],
+      ["town-3", 53, 87, null],
+      ["town-4", 21, 53, null],
+      ["town-5", 77, 34, "Emberholm"],
+      ["town-6", 78, 75, "Brittle Harbour"],
+      ["town-7", 32, 78, "Fernmouth"],
+      ["town-8", 29, 32, "Rimewatch"],
+      ["town-9", 42, 8, "Gallowmere"],
+      ["town-10", 63, 99, "Scrapjaw"],
+      ["town-11", 53, 53, "Warlord's Hold"],
+    ],
+  },
 };
 
 /** Each map's puzzles: the gated vault valley and the Marvel cleft. */
@@ -375,7 +397,7 @@ const PUZZLES: Record<
 };
 
 describe("named maps", { timeout: HEAVY_TIMEOUT }, () => {
-  it("ships three two-player and three three-player maps", () => {
+  it("ships three two-player, three three-player and one four-player map", () => {
     expect(NAMED_MAPS.map((m) => [m.id, m.players, m.size])).toEqual([
       ["keepers-toll", 2, "SM"],
       ["hourglass-marches", 3, "M"],
@@ -383,6 +405,7 @@ describe("named maps", { timeout: HEAVY_TIMEOUT }, () => {
       ["cartographers-folly", 2, "M"],
       ["saltglass-isles", 2, "M"],
       ["tenfold-shore", 3, "L"],
+      ["quartered-crown", 4, "L"],
     ]);
     for (const id of ["hourglass-marches", "ninefold-landfall"]) {
       expect(def(id).factions).toEqual(["humans", "undead", "goblins"]);
@@ -574,7 +597,8 @@ describe("named maps", { timeout: HEAVY_TIMEOUT }, () => {
       // small guarded things near home has more to fight for them, and the
       // strength follows the number of stacks within two days (the Tenfold
       // Shore 0.70 with 27, 26 and 37; the Ninefold Landfall 0.74 with 32,
-      // 38 and 50; the Hourglass Marches 0.80; it was 0.85).
+      // 38 and 50; the Hourglass Marches 0.80; the Quartered Crown 0.73; it
+      // was 0.85).
       expect(ratio(s.map((x) => x.nearGuards)), who("guards")).toBeGreaterThan(
         0.68,
       );
