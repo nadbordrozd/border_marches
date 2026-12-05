@@ -97,6 +97,7 @@ import {
   titleCard,
   type TipBody,
 } from "./tooltip.ts";
+import { standInHome } from "./creature-backdrop.ts";
 import "./hero.css";
 
 /** What the hero screens need from the game screen. */
@@ -1592,6 +1593,8 @@ export function armyBand(
     } else {
       const creature = v.creature;
       cell.append(...armyFigure(creature, v.count));
+      // The creature's home land behind it (bead bzc.248).
+      standInHome(cell, creature, v.slot);
       cell.setAttribute("aria-label", `${v.count} ${v.name}`);
       setTip(cell, () =>
         withHint(creatureTip(creature, v.count, options.drills), hint),

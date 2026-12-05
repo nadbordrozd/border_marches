@@ -257,7 +257,11 @@ export interface PaintedScenery {
 }
 
 /** A copy of a piece with `amount` of a flat colour laid over it. */
-function hazed(img: Img, colour: string, amount: number): HTMLCanvasElement {
+export function hazed(
+  img: Img,
+  colour: string,
+  amount: number,
+): HTMLCanvasElement {
   const c = document.createElement("canvas");
   c.width = img.width;
   c.height = img.height;

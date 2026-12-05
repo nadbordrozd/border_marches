@@ -100,6 +100,43 @@ describe("hero sheet army section", () => {
     );
   });
 
+  it("stands each stack in its home land; empty slots stay plain", () => {
+    // Bead bzc.248: a Realm squire on grass, a Restless skeleton on the
+    // dead land, a jellyfish in the sea; the picture shifts by slot.
+    const node = heroArmySection([
+      { creature: "squire", count: 3 },
+      { creature: "skeleton", count: 2 },
+      null,
+      { creature: "jellyfish", count: 1 },
+      null,
+      null,
+      null,
+    ]) as unknown as FakeElement;
+    const slots = node.all("hs-army-slot");
+    expect(slots.map((s) => s.dataset["home"] ?? null)).toEqual([
+      "grass",
+      "wasteland",
+      null,
+      "sea",
+      null,
+      null,
+      null,
+    ]);
+    expect(slots.map((s) => s.classList.contains("gm-home"))).toEqual([
+      true,
+      true,
+      false,
+      true,
+      false,
+      false,
+      false,
+    ]);
+    expect(slots[0]?.style["--home"]).toBe("var(--home-grass, none)");
+    expect(slots[1]?.style["--home"]).toBe("var(--home-wasteland, none)");
+    expect(slots[0]?.style["--home-x"]).not.toBe(slots[1]?.style["--home-x"]);
+    expect(slots[2]?.style["--home"]).toBeUndefined();
+  });
+
   it("stands every sprite's feet on the ground line, big ones included", () => {
     const big = ids.filter((id) => unitArt(id).h > 88);
     expect(big.length).toBeGreaterThan(0);

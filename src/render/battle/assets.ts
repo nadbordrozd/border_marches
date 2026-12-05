@@ -217,7 +217,7 @@ const BATTLE_CALM: Readonly<Partial<Record<GroundTerrain, [string, number]>>> =
   };
 
 /** A ground texture calmed for the battlefield ({@link BATTLE_CALM}). */
-function calmed(
+export function calmed(
   terrain: GroundTerrain,
   image: HTMLImageElement,
 ): HTMLImageElement | HTMLCanvasElement {

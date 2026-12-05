@@ -2918,6 +2918,35 @@
   display: flex;
 }
 
+/*
+ * Bead bzc.248: the portrait in its creature's home land, the army slot's
+ * picture cut lower so its horizon runs behind the shoulders.
+ */
+.gm-dwell-pic.gm-home {
+  justify-content: center;
+  width: 72px;
+  max-width: 100%;
+  background-color: var(--home-sky);
+  background-image: var(--home);
+  background-position: calc(50% + var(--home-x, 0px)) -42px;
+  background-repeat: no-repeat;
+  box-shadow: 0 0 0 1px var(--gm-ink);
+  image-rendering: pixelated;
+}
+
+/* Not built: the land greyed and dimmed under the greyed portrait. */
+.gm-dwell-locked .gm-dwell-pic.gm-home {
+  background-color: #2a251e;
+  background-image:
+    linear-gradient(rgb(12 9 6 / 48%), rgb(12 9 6 / 48%)),
+    linear-gradient(#808080, #808080), var(--home);
+  background-position:
+    0 0,
+    0 0,
+    calc(50% + var(--home-x, 0px)) -42px;
+  background-blend-mode: normal, color, normal;
+}
+
 .gm-dwell-portrait {
   width: 48px;
   height: 48px;

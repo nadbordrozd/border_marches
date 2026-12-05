@@ -99,6 +99,7 @@ import {
   TILE_STATE_LABEL,
   tileState,
 } from "./town-hall.ts";
+import { standInHome } from "./creature-backdrop.ts";
 import { buyShipButton } from "./town-harbour.ts";
 import type { HallGroupId, HallLayout, TileState } from "./town-hall.ts";
 import {
@@ -642,13 +643,16 @@ export function openTownScreen(host: TownHost, townId: string): Promise<void> {
       const grid = el("div.gm-dwell-grid");
       for (const v of views) {
         const c = getCreature(v.creature);
+        // The portrait in its home land (bead bzc.248).
+        const pic = el(
+          "span.gm-dwell-pic",
+          img(`portrait-${c.sprite}`, "gm-dwell-portrait"),
+          v.built ? null : el("span.gm-dwell-lock"),
+        );
+        standInHome(pic, v.creature);
         const cell = el(
           "button.gm-dwell",
-          el(
-            "span.gm-dwell-pic",
-            img(`portrait-${c.sprite}`, "gm-dwell-portrait"),
-            v.built ? null : el("span.gm-dwell-lock"),
-          ),
+          pic,
           el("span.gm-dwell-name", c.plural),
         );
         cell.type = "button";
@@ -1278,6 +1282,7 @@ async function openRecruit(
     "div.hs-army-slot.gm-recruit-stage",
     ...armyFigure(creature, 0).slice(0, 2),
   );
+  standInHome(stage, creature);
   setTip(stage, () => creatureTip(creature, undefined, player.drills ?? []));
   const card = creatureCardLines(creature, player.drills ?? []);
   const body = el(

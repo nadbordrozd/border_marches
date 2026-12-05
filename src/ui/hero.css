@@ -1193,6 +1193,28 @@
     box-shadow 0.12s;
 }
 
+/*
+ * Bead bzc.248: a creature stands in its home land (src/ui/creature-
+ * backdrop.ts): the land's painted picture 1:1, its top at the slot's top
+ * (the picture's ground line is the slot's), shifted sideways by slot;
+ * the land's sky colour while it paints; a shade toward the foot keeps
+ * the count badge legible. Empty slots stay plain.
+ */
+.hs-army-slot.gm-home {
+  background-color: var(--home-sky);
+  background-image:
+    linear-gradient(to bottom, rgb(0 0 0 / 0%) 64%, rgb(0 0 0 / 34%)),
+    var(--home);
+  background-position:
+    0 0,
+    calc(50% + var(--home-x, 0px)) 0;
+  background-repeat: no-repeat;
+  background-size:
+    100% 100%,
+    auto;
+  image-rendering: pixelated;
+}
+
 .hs-army-sprite {
   position: absolute;
   image-rendering: pixelated;
