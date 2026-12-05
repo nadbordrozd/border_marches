@@ -373,7 +373,13 @@ are shaded little illustrations. Before shots: `.orchestration/icons/before/`.
   nearest-neighbour.
 - The adventure map draws a loose artifact's 64 px icon 1:1 on its cushion:
   the size of the other big pickups (the chest, the scroll), rising at most
-  16 px into the row above like a tree.
+  16 px into the row above like a tree. It is seated by its lowest opaque
+  row, 17 px above the cushion's foot, not by its canvas's bottom edge
+  (bead bzc.240), so thin icons with empty rows under them (the Odd
+  Cufflink, Reading Glasses, Knuckle-Dusters) rest on the cushion too. The
+  rows are measured into `src/assets/artifact-bounds.ts`; a new or redrawn
+  artifact icon needs its row there (the artifact pickups test re-measures
+  every PNG and prints the table it expects).
 - Frames stay code, unchanged: the same frame colours, its border and bevel
   measured in the box's pixels, so a framed 64 px icon in a 32 px box has
   the same frame as a 32 px symbol.
@@ -786,9 +792,10 @@ in its own set `art/sets/icons-64-artifacts` (the samples stay in
   the gallery's small tiles and the battle action bar keep their framed
   32 px boxes (exact half). The adventure map draws a loose artifact 1:1 on
   its cushion; a few thin objects (the Odd Cufflink, Reading Glasses,
-  Knuckle-Dusters) have up to 13 empty rows below them, so they rest a
-  little above the cushion (a possible follow-up: seat each icon by its
-  lowest opaque row).
+  Knuckle-Dusters) have up to 13 empty rows below them, so since bead
+  `bzc.240` every icon is seated by its lowest opaque row
+  (`src/assets/artifact-bounds.ts`) and the thin ones rest on the cushion
+  too.
 - The tour's `--icons` seed now puts a spread of twelve artifacts, the
   backpack's size, in the rich hero's backpack, every grade among them.
 

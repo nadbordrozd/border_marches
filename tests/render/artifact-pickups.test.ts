@@ -3,7 +3,12 @@
  * as its own icon on a cloth, its card names it and shows it; a Mystery Bag
  * keeps its artifact secret until it is opened.
  */
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { describe, expect, it } from "vitest";
+// @ts-expect-error the studio's PNG helper has no types
+import { alphaBounds, decodePng } from "../../tools/art/lib/png.mjs";
+import { ARTIFACT_OPAQUE_BOTTOM } from "../../src/assets/artifact-bounds.ts";
 import { moveHeroAlong } from "../../src/core/game/index.ts";
 import { cloneState } from "../../src/core/game/state.ts";
 import { mysteryArtifactOf, mysteryItem } from "../../src/core/map/mystery.ts";
@@ -15,7 +20,9 @@ import { findArtifact } from "../../src/data/artifacts.ts";
 import { mapAssetList } from "../../src/render/map/assets.ts";
 import { artifactShowcase } from "../../src/render/map/artifact-showcase.ts";
 import {
+  ARTIFACT_SEAT_PX,
   artifactIconKey,
+  artifactOpaqueBottom,
   objectEntries,
   shownArtifact,
 } from "../../src/render/map/scene.ts";
@@ -110,6 +117,53 @@ describe("a loose artifact on the map (bead bzc.105)", () => {
       expect(s.dy + s.sh).toBeLessThanOrEqual(3 * CELL_PX);
     }
     expect(icon!.dy + icon!.sh).toBeGreaterThan(cloth!.dy);
+  });
+
+  it("ARTIFACT_OPAQUE_BOTTOM matches every artifact icon's PNG (bead bzc.240)", () => {
+    const icons = [
+      ...iconIds("artifact").map((id) => iconFor("artifact", id).asset),
+      iconFor("artifact", "no-such-thing").asset,
+    ];
+    const measured: Record<string, number> = {};
+    for (const a of icons) {
+      const b = alphaBounds(
+        decodePng(readFileSync(join("public", a.path))),
+      ) as { y: number; height: number } | null;
+      measured[a.key] = (b?.y ?? 0) + (b?.height ?? 0) - 1;
+    }
+    expect(ARTIFACT_OPAQUE_BOTTOM).toEqual(measured);
+  });
+
+  it("seats every icon by its lowest opaque row, thin ones too (bead bzc.240)", () => {
+    const footY = 3 * CELL_PX - 16;
+    const art = (id: string) => {
+      const [e] = objectEntries([loose("la", id, 3, 2)]);
+      const [cloth, icon] = e!.sprites;
+      return { cloth: cloth!, icon: icon! };
+    };
+    // The thin icons end 11 to 13 rows above their canvas's bottom edge.
+    for (const id of [
+      "the-odd-cufflink",
+      "reading-glasses",
+      "knuckle-dusters",
+      "tin-sabre",
+      "bottled-cheer",
+      "no-such-thing",
+    ]) {
+      const { cloth, icon } = art(id);
+      expect(cloth.dy + cloth.sh - 1, id).toBe(footY);
+      const opaqueBottom =
+        icon.dy + artifactOpaqueBottom(iconFor("artifact", id).asset);
+      expect(opaqueBottom, id).toBe(footY - ARTIFACT_SEAT_PX);
+      // Within its column, rising at most 16 px into the row above.
+      expect(icon.dy, id).toBeGreaterThanOrEqual(2 * CELL_PX - 16);
+      expect(icon.dy + icon.sh, id).toBeLessThanOrEqual(3 * CELL_PX);
+    }
+    // The Odd Cufflink (13 empty rows) sits 13 rows lower than a
+    // full-height icon's canvas would.
+    expect(art("the-odd-cufflink").icon.dy - art("bottled-cheer").icon.dy).toBe(
+      13,
+    );
   });
 
   it("falls back to the artifact fallback icon for an unknown id", () => {
@@ -225,6 +279,6 @@ describe("the artifacts showcase map (bead bzc.105)", () => {
     expect(keys.has("map-object-mystery-bag")).toBe(true);
     expect(
       [...keys].filter((k) => k.startsWith("icon-artifacts-")).length,
-    ).toBe(8);
+    ).toBe(11);
   });
 });

@@ -29,6 +29,7 @@ import {
 } from "../../assets/manifest";
 import type {
   GroundTerrain,
+  ImageAsset,
   Town3x2Asset,
   TownAsset,
   UnitAsset,
@@ -42,6 +43,7 @@ import {
 import { artFor, placeArt, SEAT_PX } from "../../assets/object-art";
 import type { MapObjectArt } from "../../assets/object-art";
 import { iconFor } from "../../assets/icons";
+import { ARTIFACT_OPAQUE_BOTTOM } from "../../assets/artifact-bounds";
 import { ARTIFACT_CLOTH, isMineBiome } from "../../assets/map-objects";
 import type { MineBiome } from "../../assets/map-objects";
 import { isMystery } from "../../core/map/mystery";
@@ -814,19 +816,28 @@ export function artifactIconKey(id: string): string {
 }
 
 /**
- * Rows between the artifact cushion's foot and the icon's bottom edge: the
- * icon rests on the cushion's top (its few transparent margin rows sink
- * into it).
+ * Rows between the artifact cushion's foot and the icon's lowest opaque
+ * row ({@link ARTIFACT_OPAQUE_BOTTOM}, bead bzc.240): every artifact sits
+ * the same depth in the cushion whatever empty rows its canvas has under
+ * it. 17 is the old 14 px rest of the canvas edge plus the median empty
+ * margin (3 rows), so a typical icon stays where it was and a thin one
+ * (up to 13 empty rows) comes down onto the cushion.
  */
-export const ARTIFACT_REST_PX = 14;
+export const ARTIFACT_SEAT_PX = 17;
+
+/** The lowest opaque row of an artifact icon (its canvas's last row if unmeasured). */
+export function artifactOpaqueBottom(icon: ImageAsset): number {
+  return ARTIFACT_OPAQUE_BOTTOM[icon.key] ?? icon.h - 1;
+}
 
 /**
  * A loose artifact lying on the map (bead bzc.105): its own icon at 1:1
  * resting on a cushion (studio set big-pickups, bead bzc.194); a 64 px
  * redraw (bead bzc.233) is the size of the other big pickups and may rise
  * a few pixels into the row above, like a tree. Seated like
- * every pickup ({@link SEAT_PX} above the cell's bottom), with the shared
- * ground shadow (bead bzc.97) under the cloth.
+ * every pickup ({@link SEAT_PX} above the cell's bottom), the icon by its
+ * lowest opaque row ({@link ARTIFACT_SEAT_PX}, bead bzc.240), with the
+ * shared ground shadow (bead bzc.97) under the cloth.
  */
 export function artifactPickupEntry(obj: MapObject, id: string): SceneEntry {
   const footX = obj.x * CELL + CELL / 2;
@@ -836,7 +847,7 @@ export function artifactPickupEntry(obj: MapObject, id: string): SceneEntry {
   const clothX = Math.round(footX - cloth.foot.x);
   const clothY = footY - cloth.foot.y;
   const iconX = Math.round(footX - icon.w / 2);
-  const iconY = footY - ARTIFACT_REST_PX - icon.h + 1;
+  const iconY = footY - ARTIFACT_SEAT_PX - artifactOpaqueBottom(icon);
   return entry(
     "FOREGROUND",
     obj.y,

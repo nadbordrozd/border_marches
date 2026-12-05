@@ -10,7 +10,11 @@ import { GROUND_TERRAINS } from "../../assets/manifest";
 import { mysteryItem } from "../../core/map/mystery";
 import type { GameMap, MapCell, MapObject } from "../../core/map/types";
 
-/** A spread of looks: trinkets, wonders, a cursed one, a consumable. */
+/**
+ * A spread of looks: trinkets, wonders, a cursed one, a consumable, and the
+ * three thinnest icons (bead bzc.240), whose art ends well above the
+ * bottom of their 64 px canvas.
+ */
 export const SHOWCASE_ARTIFACTS: readonly string[] = [
   "bloodstone-ring",
   "brass-bugle",
@@ -20,6 +24,9 @@ export const SHOWCASE_ARTIFACTS: readonly string[] = [
   "bailiffs-greatcoat",
   "blue-tonic",
   "bookbinders-thread",
+  "the-odd-cufflink",
+  "reading-glasses",
+  "knuckle-dusters",
 ];
 
 const BAND = 2;
