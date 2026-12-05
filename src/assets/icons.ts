@@ -401,6 +401,7 @@ export const ICONS_64: Readonly<Partial<Record<IconKind, readonly string[]>>> =
       "chain-lightning",
       "firewalkers",
       "blaze-of-glory",
+      "scalding",
     ],
     vow: [
       "vow-of-the-grave",

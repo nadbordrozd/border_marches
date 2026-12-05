@@ -609,6 +609,30 @@ read as the Marksmanship target), 288 takes, all on the subscription
 `half-size.png` (every icon at half size on the dark, wood and light
 panels); screenshots `.orchestration/icons-skills/dpr1/` and `dpr2/`.
 
+#### Scalding (bead `border_marches-bzc.239`)
+
+The Deepforge's twenty-ninth feat (FACTION_DWARVES 5.2) drew the feat
+fallback: it had no catalogue entry. It is now a row of CONTENT_HEROES 2's
+feat table, in `icon-catalogue.json` and in `ICONS_64`, with the same recipe in the same
+set (`scalding-a`, one call, 16 takes, US$0.0817 billed on credit: the
+subscription was used up). The subject offered two things: a steel war
+hammer with a red-hot head in hissing steam (Steam spent by a Strike leaves
+Burning) and black tongs gripping a red-hot horseshoe.
+
+| Id | Kind | Take | Icon |
+| --- | --- | --- | --- |
+| `scalding` | feat | `scalding-a#4` | a riveted war hammer with a red-hot orange head in a billowing white steam cloud |
+
+Kept apart from Pile-on's wooden mallet with a yellow burst, the Steam
+condition's cloud on a brass pipe, the Pocket Boiler and the fire feats.
+Rejected: every pair of tongs (black iron sinks on a dark panel, and a
+horseshoe in tongs reads as forging or a magnet), heads with runes (one an
+R, one an @), a spiked mace head, a cheese-like cube and dull brown heads.
+Note: `icon-catalogue-build.mjs` no longer reproduces the checked-in JSON
+by itself (later hand edits: Return in Kind keeps the id `shield-wall`, and
+the Accord level-1 and level-2 spells moved), so the entry was added to the
+JSON by hand rather than by re-running the builder.
+
 ### Spells and creature pages (bead `border_marches-bzc.238`)
 
 Every spell has a 64 px icon now: the 62 battle and adventure spells not

@@ -1438,5 +1438,85 @@
     "verdict": "REJECTED",
     "notes": "spare shield-wall: the sword is a small stub behind the rim and the shield alone reads at half size (a plain shield, no strike back)",
     "at": "2026-12-02T22:33:38.540Z"
+  },
+  "scalding-a#4": {
+    "verdict": "ACCEPTED",
+    "notes": "scalding: a riveted steel war hammer with a red-hot orange head in a billowing white steam cloud; no letters, clean outline, reads at native and half size on light and dark; a steel-and-fire hammer, apart from Pile-on's wooden mallet and the Steam cloud on its pipe",
+    "at": "2026-12-05T21:46:23.226Z"
+  },
+  "scalding-a#0": {
+    "verdict": "REJECTED",
+    "notes": "a clear letter R scratched on the grey hammer head (no letters in a symbol)",
+    "at": "2026-12-05T21:46:23.280Z"
+  },
+  "scalding-a#1": {
+    "verdict": "REJECTED",
+    "notes": "black tongs nearly vanish on a dark panel, no steam, a red horseshoe reads as a magnet",
+    "at": "2026-12-05T21:46:23.334Z"
+  },
+  "scalding-a#2": {
+    "verdict": "REJECTED",
+    "notes": "busy glowing rune pattern on the head and scattered sparks crowd the edges at half size; the steam is small detached puffs",
+    "at": "2026-12-05T21:46:23.391Z"
+  },
+  "scalding-a#3": {
+    "verdict": "REJECTED",
+    "notes": "black tongs sink on a dark panel; a horseshoe in tongs reads as forging, not a scalding strike",
+    "at": "2026-12-05T21:46:23.443Z"
+  },
+  "scalding-a#5": {
+    "verdict": "REJECTED",
+    "notes": "black tongs sink on a dark panel; thin smoke curls, not hot steam",
+    "at": "2026-12-05T21:46:23.494Z"
+  },
+  "scalding-a#6": {
+    "verdict": "REJECTED",
+    "notes": "fine, but the swirl rune on the head reads as an @ sign and the hammer is less clear than scalding-a#4",
+    "at": "2026-12-05T21:46:23.547Z"
+  },
+  "scalding-a#7": {
+    "verdict": "REJECTED",
+    "notes": "tongs and horseshoe tangled with steam; a mess at half size",
+    "at": "2026-12-05T21:46:23.599Z"
+  },
+  "scalding-a#8": {
+    "verdict": "REJECTED",
+    "notes": "spiked mace head wrapped in a stray white ribbon of steam; reads as a morning star",
+    "at": "2026-12-05T21:46:23.774Z"
+  },
+  "scalding-a#9": {
+    "verdict": "REJECTED",
+    "notes": "tongs swallowed by steam, the horseshoe a red blob at half size",
+    "at": "2026-12-05T21:46:23.825Z"
+  },
+  "scalding-a#10": {
+    "verdict": "REJECTED",
+    "notes": "good, but the head's dull brown face plate glows only at the rims, less red-hot than scalding-a#4",
+    "at": "2026-12-05T21:46:23.877Z"
+  },
+  "scalding-a#11": {
+    "verdict": "REJECTED",
+    "notes": "black tongs sink on a dark panel; thin smoke curls",
+    "at": "2026-12-05T21:46:23.926Z"
+  },
+  "scalding-a#12": {
+    "verdict": "REJECTED",
+    "notes": "a flat orange cube on a broken twig handle; reads as a block of cheese, not a hammer",
+    "at": "2026-12-05T21:46:23.976Z"
+  },
+  "scalding-a#13": {
+    "verdict": "REJECTED",
+    "notes": "tongs buried in a steam cloud, the subject unreadable at half size",
+    "at": "2026-12-05T21:46:24.026Z"
+  },
+  "scalding-a#14": {
+    "verdict": "REJECTED",
+    "notes": "dull brown head, not red-hot; steam puffs too small",
+    "at": "2026-12-05T21:46:24.078Z"
+  },
+  "scalding-a#15": {
+    "verdict": "REJECTED",
+    "notes": "black tongs sink on a dark panel; thin smoke, no heat",
+    "at": "2026-12-05T21:46:24.130Z"
   }
 }

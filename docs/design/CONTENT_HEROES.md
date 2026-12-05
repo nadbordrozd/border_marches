@@ -2,7 +2,7 @@
 
 Status: content for v0.2 (bead `border_marches-bzc.6`, 2026-11-24).
 
-Hero growth content for v0.2: 24 skills with three ranks, 28 feats, 12
+Hero growth content for v0.2: 24 skills with three ranks, 29 feats, 12
 vows and the specialty list. [RULES_V2.md](RULES_V2.md) sections 3.3 to
 3.7 govern. Condition kinds are defined in [CONTENT_SPELLS.md](CONTENT_SPELLS.md). Classes,
 Commands, stat patterns and named heroes belong to the faction documents.
@@ -99,14 +99,13 @@ acts.
 | **Chain Lightning**    | Stormcalling                      | When your page deals Harm to a Drenched stack, each other enemy stack adjacent to it takes Harm 15.                        | uses Drenched                       |
 | **Firewalkers**        | Stormcalling, Bulwark             | Your Fired Up stacks take no Harm from Burning or from fire.                                                               | uses Fired Up, Burning, fire        |
 | **Blaze of Glory**     | Stormcalling, Onslaught           | When Fired Up expires on your stack, each enemy stack adjacent to it gains Burning of twice that size, clock 2.            | makes Burning; uses Fired Up        |
+| **Scalding**           | Stormcalling, Bulwark             | When Steam on your stack is spent by a Strike, the stack struck gains Burning of 5 x that Steam's size, clock 2.           | makes Burning; uses Steam           |
 
-The Deepforge adds a twenty-ninth feat, **Scalding** (Stormcalling,
-Bulwark; uses Steam, makes Burning): when Steam on your stack is spent by a
-Strike, the stack struck gains Burning of 5 x that Steam's size, clock 2
+The twenty-ninth feat, **Scalding**, is the Deepforge's
 ([FACTION_DWARVES.md](FACTION_DWARVES.md#52-new-content-outside-the-faction)).
-It is drafted like any feat since bead bzc.135; its icon is still the
-feat fallback. The Lost World (playable since bead bzc.217) adds no feat:
-it makes and uses only existing kinds
+It is drafted like any feat since bead bzc.135; its 64 px icon, a red-hot
+war hammer in steam, came in bead bzc.239. The Lost World (playable since
+bead bzc.217) adds no feat: it makes and uses only existing kinds
 ([FACTION_LOST_WORLD.md](FACTION_LOST_WORLD.md#52-new-content-outside-the-faction)).
 
 ## 3. Vows

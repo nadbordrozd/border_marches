@@ -2590,5 +2590,150 @@
         "height": 64
       }
     ]
+  },
+  "scalding-a": {
+    "id": "scalding-a",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "c718a21d-4dc3-49f8-af5b-61909f784582",
+    "submittedAt": "2026-12-05T21:43:28.666Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-icon-64.txt",
+          "text": "Class: one menu icon drawn like the map pickups and creatures of the same game: a single chunky illustrated thing seen from the front, camera slightly above, thick black outline, flat saturated colours with one shadow tone and one highlight, a few clear details: a real object, not a flat symbol. It floats alone, centred, filling most of the square; nothing behind or under it."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: a little scene or tool that stands for one hero feat, scalding steam that burns, each image a different one of these 2 things, each about equally often: (1) a chunky steel dwarf war hammer with a square head glowing red-hot orange #ff6a1a, thick puffs of white steam hissing off the hot head, the brown leather-wrapped handle diagonal from the bottom left to the top right; (2) black iron blacksmith tongs gripping a red-hot glowing orange #ff6a1a iron horseshoe, thick puffs of white steam hissing off it."
+        }
+      ],
+      "style_image": {
+        "source": "file art/masters/big-pickups/treasures-a-0.png sha256 1e1712e2f16b5eeff9890333083467387a49a80c595e51c747f6ec98e08b4ec8",
+        "usage": "copy only the thick black outline, the pixel size, the chunky shapes, the flat shading with one shadow tone and one highlight and the slightly-from-above front viewing angle; not the subject, not the colours and not the layout"
+      },
+      "image_size": {
+        "width": 64,
+        "height": 64
+      },
+      "no_background": true,
+      "seed": 23719,
+      "style_options": {
+        "color_palette": false,
+        "outline": true,
+        "detail": true,
+        "shading": true
+      },
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one menu icon drawn like the map pickups and creatures of the same game: a single chunky illustrated thing seen from the front, camera slightly above, thick black outline, flat saturated colours with one shadow tone and one highlight, a few clear details: a real object, not a flat symbol. It floats alone, centred, filling most of the square; nothing behind or under it. Subject: a little scene or tool that stands for one hero feat, scalding steam that burns, each image a different one of these 2 things, each about equally often: (1) a chunky steel dwarf war hammer with a square head glowing red-hot orange #ff6a1a, thick puffs of white steam hissing off the hot head, the brown leather-wrapped handle diagonal from the bottom left to the top right; (2) black iron blacksmith tongs gripping a red-hot glowing orange #ff6a1a iron horseshoe, thick puffs of white steam hissing off it. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, border, badge, medallion, circular background, square background, ground patch, pedestal, platform, shadow on the ground, numbers, writing, face on an object."
+    },
+    "at": "2026-12-05T21:45:02.977Z",
+    "usageUsd": 0.08171210479736328,
+    "candidates": [
+      {
+        "file": "scalding-a-0.png",
+        "sha256": "56c5d6043352d45eaab2c9c96f1d68be44e8db27db4bd2b90eee037def95a84e",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "scalding-a-1.png",
+        "sha256": "aaa37df9de675ad65e625e3c0fbec66d4cc632f33393aa6dc63c625842965ad8",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "scalding-a-2.png",
+        "sha256": "c645fe532a432c1dd4baa37f184458d5c8cb8a52f467214948b6c4b8df99ba16",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "scalding-a-3.png",
+        "sha256": "58ff58e99854381de6d1c1709e9181f997ec73880703313ce54b1cb126fcc850",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "scalding-a-4.png",
+        "sha256": "a3c1b7280f3008fa54de14e1ac0519092556eaf173a1e37f65c169631b9d7c90",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "scalding-a-5.png",
+        "sha256": "1c437e2de0427ddb02eaae3b4057ecd2368486845634b46ad281185f3596827b",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "scalding-a-6.png",
+        "sha256": "13571250d67200c96b49a0bdbb3efde5f65cc411731feac886df1c1b56469d22",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "scalding-a-7.png",
+        "sha256": "2d51cb6aa6b7fb47c267cca0337f4ff59558d336173117d5d858cf018eb1d207",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "scalding-a-8.png",
+        "sha256": "19e45ad58100efa0df99b5916d45bddd76a1063a4fc72c89e14ce3e99d4dd0a2",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "scalding-a-9.png",
+        "sha256": "cccb5e4684ee5044cd954246e8bd8f4514fe013c72828336974ee9371437b0d7",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "scalding-a-10.png",
+        "sha256": "186e899656e5b2a5fc83eec0d7330c84b5fe2ad52198ab939b3b632b8574d2e1",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "scalding-a-11.png",
+        "sha256": "49558294af3f40a93bdc0f4b74bfe973ad9bd7ce7dec12ab9a710f58c58aeb33",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "scalding-a-12.png",
+        "sha256": "649dca9ad1374dff1f26ca364cdd64ab0c3fb4c4c9cb240d4bc56913d103927d",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "scalding-a-13.png",
+        "sha256": "c3900322d4d2a8b6da69d9c4462c19a2b31230c3c2b7214bc786eeb51455421c",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "scalding-a-14.png",
+        "sha256": "43fa2153d6fd4a1eecd4c273ff928f71bb504d5c3230299b85894997e24fe928",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "scalding-a-15.png",
+        "sha256": "c88ab72db615a30834ea728ade6b212db73d9f70340547cafd88008031d40dce",
+        "width": 64,
+        "height": 64
+      }
+    ]
   }
 }

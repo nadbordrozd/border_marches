@@ -55,7 +55,7 @@ describe("content icons", () => {
       condition: 30,
       ground: 8,
       skill: 25,
-      feat: 28,
+      feat: 29,
       vow: 12,
       stat: 14,
       school: 5,
@@ -249,6 +249,23 @@ describe("content icons", () => {
       16,
     ]);
     expect(ALL_ICON_ASSETS).toContain(shell[16]);
+  });
+
+  it("draws the Deepforge's Scalding feat at 64 px (bead bzc.239)", () => {
+    // FACTION_DWARVES 5.2: it drew the feat fallback until this bead.
+    for (const size of [32, 64] as const) {
+      const ref = iconFor("feat", "Scalding", size);
+      expect([ref.id, ref.name, ref.fallback, ref.frame]).toEqual([
+        "scalding",
+        "Scalding",
+        false,
+        ICON_FRAMES.feat,
+      ]);
+      expect([ref.asset.path, ref.asset.w]).toEqual([
+        "assets/icons/feats-64/scalding.png",
+        64,
+      ]);
+    }
   });
 
   it("draws the Lost World's War Paint page with its own icon", () => {

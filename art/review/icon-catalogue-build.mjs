@@ -110,6 +110,11 @@ addIdIfAbsent("artifact", "flypaper-ribbon", "Flypaper Ribbon", "wonder", { grad
 // 3 lists it.
 addIdIfAbsent("condition", "steam", "Steam", "storm", { school: "storm", polarity: "boon" });
 addIdIfAbsent("artifact", "pocket-boiler", "Pocket Boiler", "wonder", { grade: "wonder", slot: "Pocket" });
+// Bead bzc.239: the Deepforge's Scalding feat (FACTION_DWARVES 5.2; data in
+// src/data/feats.ts since bead bzc.135). CONTENT_HEROES 2 lists it in the
+// feat table since that bead, so this line adds nothing; it stays in case
+// the row moves out of the table.
+addIdIfAbsent("feat", "scalding", "Scalding", "feat");
 
 // Bead bzc.159: the naval content (NAVAL 7) by its game ids, until the
 // CONTENT_* tables list it: the five naval spells, the Seafaring skill and

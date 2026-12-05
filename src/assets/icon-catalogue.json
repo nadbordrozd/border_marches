@@ -1455,6 +1455,10 @@
     "blaze-of-glory": {
       "name": "Blaze of Glory",
       "frame": "feat"
+    },
+    "scalding": {
+      "name": "Scalding",
+      "frame": "feat"
     }
   },
   "vow": {

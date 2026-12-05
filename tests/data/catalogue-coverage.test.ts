@@ -38,8 +38,9 @@ describe("catalogue coverage", () => {
     expect(Object.keys(DEFERRED_SKILLS)).toEqual([]);
   });
 
-  it("feats: all 28 rows, none a vow", () => {
-    expect(ids("feat")).toHaveLength(28);
+  it("feats: all 29 rows, none a vow", () => {
+    // The 28 of CONTENT_HEROES 2 and the Deepforge's Scalding (bead bzc.239).
+    expect(ids("feat")).toHaveLength(29);
     for (const id of ids("feat")) {
       const def = findFeat(id);
       expect(def, id).toBeDefined();

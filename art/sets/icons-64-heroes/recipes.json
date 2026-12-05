@@ -272,6 +272,17 @@
         "shield-wall"
       ],
       "subject": "Subject: a little scene that stands for one hero feat, striking back from behind a shield: a round blue #3f7fd9 shield with a steel rim and a steel boss, standing upright and facing the viewer, and a short steel sword with a gold #d4a017 hilt thrusting out from behind its right edge toward the top right, white motion lines along the blade. The shield is big, about two thirds of the image, the sword clearly visible. No arrows. Every image shows this same shield and sword."
+    },
+    {
+      "id": "scalding-a",
+      "concept": "SCALDING (Deepforge feat, bead bzc.239): spent Steam leaves Burning on the stack struck. Kept apart from the Steam condition (a white cloud from a brass pipe), the Pocket Boiler (a copper boiler), Pile-on (a wooden mallet) and the fire feats (Bonfire logs, Blaze of Glory sword, Firewalkers salamander)",
+      "width": 64,
+      "height": 64,
+      "seed": 23719,
+      "covers": [
+        "scalding"
+      ],
+      "subject": "Subject: a little scene or tool that stands for one hero feat, scalding steam that burns, each image a different one of these 2 things, each about equally often: (1) a chunky steel dwarf war hammer with a square head glowing red-hot orange #ff6a1a, thick puffs of white steam hissing off the hot head, the brown leather-wrapped handle diagonal from the bottom left to the top right; (2) black iron blacksmith tongs gripping a red-hot glowing orange #ff6a1a iron horseshoe, thick puffs of white steam hissing off it."
     }
   ],
   "outputs": [
@@ -536,6 +547,12 @@
     {
       "path": "public/assets/icons/feats-64/quickstep.png",
       "from": "feats-e#13",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/feats-64/scalding.png",
+      "from": "scalding-a#4",
       "width": 64,
       "height": 64
     },
