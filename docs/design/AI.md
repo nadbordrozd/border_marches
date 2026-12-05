@@ -33,11 +33,12 @@ the most urgent action, in this order:
    works for any faction tree (Town Hall, tier-2 dwelling, fort, tier-3,
    City Hall, tier-4, marketplace, guild 1, tier-5, silo, specials,
    drills, upper fort and guild), missing requirements first; save for a
-   key building it cannot afford (and buy its missing resource at the
-   market); recruit everything when a hero is in town, at the week's end
-   or under threat, otherwise only what the key building leaves. The main
-   hero takes the garrison along, except (after week one) the tier-1
-   stack, which stays as the town's guard.
+   key building it cannot afford (rank 50 or lower, and the tier 6
+   dwelling at its own rank since bead bzc.243; and buy its missing
+   resource at the market); recruit everything when a hero is in town, at
+   the week's end or under threat, otherwise only what the key building
+   leaves. The main hero takes the garrison along, except (after week one)
+   the tier-1 stack, which stays as the town's guard.
 4. **Ferry**: a secondary hero next to the main hero hands over every
    stack that fits, keeping one creature.
 5. **Dowse and dig**: Dowse early in the week; a hero on a marked cell
@@ -1731,3 +1732,30 @@ the noise; the largest moves (Deepforge -3.4, Lost World +3.4) are about
 1.4 standard errors. The Realm's low rate at 10 seeds is there before and
 after (BALANCE.md round 6 measured it with more seeds). Raw outputs:
 `.orchestration/sim/{guards,report}-{before,after}.txt` (git-ignored).
+
+## Top dwellings at Heroes prices (bead bzc.243)
+
+The tier 4-6 dwellings went to Heroes prices (about 5000, 12,000 and
+25,000 gold, the tier 6 with 15-20 essence; [BALANCE.md](BALANCE.md)
+section 14). The tier 6 dwelling ranked 70, above `KEY_RANK` (50), so it
+was never saved for: it was built only from gold left over after every
+cheaper building, and at 25,000 gold a town that recruits every week
+would have waited well into month two for it.
+
+- `isKeyBuilding` (`economy.ts`): a building is key when it ranks 50 or
+  lower, or when it is the tier 6 dwelling. The tier 6 keeps rank 70, so
+  everything before it (City Hall, tiers 4 and 5, guild 1-2, the Tithe
+  Barn, Silo, Deep Shaft, Amber Pit, the specials of rank 62) still comes
+  first; once those stand the town saves for it, and the Drills, upper
+  forts and guild levels after it wait.
+- Saving works as for any key building: quiet days keep its cost back from
+  recruiting, a hero in town or the week's last two days still recruit
+  everything, and `tradeFor` buys its missing essence or ore at the market
+  once the gold is there with 1000 to spare, so a town with no essence
+  spring does not stall.
+- The ranks of tiers 4 and 5 (35 and 48, both key) did not change; at
+  4500-5000 and 11,000-12,000 gold they are saved for as before.
+- Tests: `tests/core/ai/top-dwelling.test.ts` (key in every faction; saves
+  for the Slayers' Lodge rather than building a Drill; builds it when
+  affordable; buys the missing essence). No match was run (no simulations
+  for this bead).

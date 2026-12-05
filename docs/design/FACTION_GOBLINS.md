@@ -248,38 +248,40 @@ Starts with the Village Hall, the Goblin Holes, and a Tavern. One building
 per day. Costs marked "common" are in
 [ECONOMY.md](ECONOMY.md#6-buildings-every-town-shares).
 
-| Building                          | Cost                                  | Requires              | Effect                                                                                                                                |
-| --------------------------------- | ------------------------------------- | --------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
-| Village, Town, City Hall          | common                                | common                | Income 500, 1000, 2000 gold a day                                                                                                     |
-| Stakes                            | common (Fort 1)                       | -                     | Fort level 1; needed for the Wolf Kennels                                                                                             |
-| Scrap Wall                        | common (Fort 2)                       | Stakes                | Fort level 2                                                                                                                          |
-| Skull Tower                       | common (Fort 3)                       | Scrap Wall, City Hall | Fort level 3 with its tower                                                                                                           |
-| Marketplace, Resource Silo        | common                                | common                | Trade; +1 wood and +1 ore a day                                                                                                       |
-| Magic Guild 1 to 3                | common                                | common                | Capped at level 3                                                                                                                     |
-| Tavern                            | (start)                               | -                     | Hire heroes                                                                                                                           |
-| Goblin Holes (T1)                 | (start)                               | -                     | Goblins                                                                                                                               |
-| Powder Shed (T2)                  | 700 gold, 8 wood                      | Goblin Holes          | Bomb Chuckers                                                                                                                         |
-| Wolf Kennels (T3)                 | 1000 gold, 8 wood                     | Stakes                | Wolf Riders                                                                                                                           |
-| Hex Hut (T4)                      | 1800 gold, 10 wood, 2 essence         | Powder Shed           | Boomshamans                                                                                                                           |
-| Ogre Pit (T5)                     | 2800 gold, 10 wood, 5 ore             | Wolf Kennels          | Ogres                                                                                                                                 |
-| Boss Tent (T6)                    | 5500 gold, 15 wood, 10 ore, 3 essence | Ogre Pit, Hex Hut     | Orc Warbosses                                                                                                                         |
-| Mosh Pit (Drill)                  | 800 gold, 5 wood                      | Stakes                | Goblins gain Sharp Sticks                                                                                                             |
-| Pitch Vats (Drill)                | 1000 gold, 8 wood                     | Powder Shed           | Bomb Chuckers gain Fire Pots                                                                                                          |
-| Racing Track (Drill)              | 1500 gold, 10 wood                    | Wolf Kennels          | Wolf Riders gain Hit and Run                                                                                                          |
-| Loot Pile (special)               | 1500 gold, 10 wood                    | Marketplace           | After each battle won by a hero of its owner, that player gains gold equal to the XP the battle gave. One Loot Pile counts per player |
-| Launch Ramp (special)             | 2500 gold, 15 wood, 5 ore             | Ogre Pit              | While its owner holds it, in that player's battles natives are Launched (section 3), and gain Lucky when thrown                       |
-| The Great Flinger (Keystone Hall) | the Keystone                          | City Hall             | Common Keystone effects, and every native stack in its owner's armies has Cannonball                                                  |
+| Building                          | Cost                                    | Requires              | Effect                                                                                                                                |
+| --------------------------------- | --------------------------------------- | --------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| Village, Town, City Hall          | common                                  | common                | Income 500, 1000, 2000 gold a day                                                                                                     |
+| Stakes                            | common (Fort 1)                         | -                     | Fort level 1; needed for the Wolf Kennels                                                                                             |
+| Scrap Wall                        | common (Fort 2)                         | Stakes                | Fort level 2                                                                                                                          |
+| Skull Tower                       | common (Fort 3)                         | Scrap Wall, City Hall | Fort level 3 with its tower                                                                                                           |
+| Marketplace, Resource Silo        | common                                  | common                | Trade; +1 wood and +1 ore a day                                                                                                       |
+| Magic Guild 1 to 3                | common                                  | common                | Capped at level 3                                                                                                                     |
+| Tavern                            | (start)                                 | -                     | Hire heroes                                                                                                                           |
+| Goblin Holes (T1)                 | (start)                                 | -                     | Goblins                                                                                                                               |
+| Powder Shed (T2)                  | 700 gold, 8 wood                        | Goblin Holes          | Bomb Chuckers                                                                                                                         |
+| Wolf Kennels (T3)                 | 1000 gold, 8 wood                       | Stakes                | Wolf Riders                                                                                                                           |
+| Hex Hut (T4)                      | 4500 gold, 15 wood, 4 essence           | Powder Shed           | Boomshamans                                                                                                                           |
+| Ogre Pit (T5)                     | 11000 gold, 25 wood, 10 ore, 3 essence  | Wolf Kennels          | Ogres                                                                                                                                 |
+| Boss Tent (T6)                    | 24000 gold, 30 wood, 20 ore, 15 essence | Ogre Pit, Hex Hut     | Orc Warbosses                                                                                                                         |
+| Mosh Pit (Drill)                  | 800 gold, 5 wood                        | Stakes                | Goblins gain Sharp Sticks                                                                                                             |
+| Pitch Vats (Drill)                | 1000 gold, 8 wood                       | Powder Shed           | Bomb Chuckers gain Fire Pots                                                                                                          |
+| Racing Track (Drill)              | 1500 gold, 10 wood                      | Wolf Kennels          | Wolf Riders gain Hit and Run                                                                                                          |
+| Loot Pile (special)               | 1500 gold, 10 wood                      | Marketplace           | After each battle won by a hero of its owner, that player gains gold equal to the XP the battle gave. One Loot Pile counts per player |
+| Launch Ramp (special)             | 2500 gold, 15 wood, 5 ore               | Ogre Pit              | While its owner holds it, in that player's battles natives are Launched (section 3), and gain Lucky when thrown                       |
+| The Great Flinger (Keystone Hall) | the Keystone                            | City Hall             | Common Keystone effects, and every native stack in its owner's armies has Cannonball                                                  |
 
 **Cannonball** (the Great Flinger): after the stack is pushed or pulled 1 or
 more hexes and stops adjacent to an enemy stack, it makes a special Strike
 on the stack that stopped it, or else on the nearest adjacent enemy, at +25%
 for each hex it was moved (max +150%). It is not retaliated.
 
-Every building: 43,600 gold, 169 wood, 72 ore, 13 essence (24 buildings
+Every building: 73,000 gold, 204 wood, 87 ore, 30 essence (24 buildings
 with the three the town starts with and the Great Flinger). The tier 6
 chain (Powder Shed, Stakes, Wolf Kennels, Hex Hut, Ogre Pit, Boss Tent)
-costs 13,800 gold, 66 wood, 15 ore and 5 essence: the cheapest in gold and
-the hungriest for wood.
+costs 43,200 gold, 101 wood, 30 ore and 22 essence: the cheapest in gold and
+the hungriest for wood. The tier 4-6 dwellings cost Heroes prices since
+bead bzc.243 (were 1800, 2800 and 5500 gold); the income arithmetic is
+[BALANCE.md section 14](BALANCE.md).
 
 ## 10. Art
 

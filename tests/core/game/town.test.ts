@@ -280,9 +280,10 @@ describe("recruit", () => {
     ] as const) {
       s = days(ok(build(s, "t", b)).state, 1);
     }
-    // Essence: the Friary 2, the Slayers' Lodge 4, a Dragonslayer 1.
+    // Essence: the Friary 3, the Stables 4, the Slayers' Lodge 15, a
+    // Dragonslayer 1 (dwelling prices of bead bzc.243).
     const { state } = ok(recruit(s, "t", "dragonslayer", 1));
-    expect(state.players[0]!.resources.essence).toBe(100 - 2 - 4 - 1);
+    expect(state.players[0]!.resources.essence).toBe(100 - 3 - 4 - 15 - 1);
   });
 });
 

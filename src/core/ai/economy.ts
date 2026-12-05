@@ -6,9 +6,9 @@
  * first (Town Hall), then the cheap dwellings and the fort they need, the
  * marketplace and first guild level, the City Hall, the big dwellings,
  * the silo, upgrades of fort and guild, drills and specials. A key
- * building (rank <= KEY_RANK) the player cannot afford yet is saved for:
- * cheaper buildings after it wait and recruiting keeps its gold back on
- * quiet days.
+ * building (rank <= KEY_RANK, or the tier 6 dwelling) the player cannot
+ * afford yet is saved for: cheaper buildings after it wait and recruiting
+ * keeps its gold back on quiet days.
  */
 import { getCreature } from "../../data/creatures.ts";
 import { MARKET_BUY_PRICE, RESOURCE_IDS } from "../../data/economy.ts";
@@ -40,6 +40,18 @@ import { builtDefs, slotFor } from "../game/state.ts";
 
 /** Buildings ranked at most this are worth saving for. */
 export const KEY_RANK = 50;
+
+/**
+ * The tier 6 dwelling is saved for too, at its own rank (bead bzc.243,
+ * BALANCE.md section 14): at 24,000-25,000 gold it is weeks of income, so
+ * a town that only built it from spare gold would wait well into month
+ * two. The income buildings, specials and guild 2 ranked before it still
+ * come first; drills, upper forts and guilds after it wait.
+ */
+export function isKeyBuilding(def: BuildingDef, plan: BuildPlan = {}): boolean {
+  if (buildingRank(def, plan) <= KEY_RANK) return true;
+  return def.dwelling !== undefined && getCreature(def.dwelling).tier === 6;
+}
 
 const DWELLING_RANK: Readonly<Record<number, number>> = {
   1: 5,
@@ -311,7 +323,7 @@ export function chooseBuild(
   if (opening !== null) return { build: opening, saving: null };
   let blocked: BuildingDef | undefined;
   for (const top of buildQueue(town, plan)) {
-    const key = buildingRank(top, plan) <= KEY_RANK;
+    const key = isKeyBuilding(top, plan);
     for (const def of withRequirements(top)) {
       const status = buildStatus(state, town.id, def.id);
       if (status === "ok") return { build: def.id, saving: null };

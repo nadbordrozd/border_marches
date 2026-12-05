@@ -242,32 +242,34 @@ Starts with the Village Hall, the Squires' Hall, and a Tavern. One building
 per day. Costs marked "common" are in
 [ECONOMY.md](ECONOMY.md#6-buildings-every-town-shares).
 
-| Building                    | Cost                                  | Requires        | Effect                                                                      |
-| --------------------------- | ------------------------------------- | --------------- | --------------------------------------------------------------------------- |
-| Village, Town, City Hall    | common                                | common          | Income 500, 1000, 2000 gold a day                                           |
-| Palisade                    | common (Fort 1)                       | -               | Fort level 1; needed for the Barracks                                       |
-| Keep                        | common (Fort 2)                       | Palisade        | Fort level 2                                                                |
-| Royal Castle                | common (Fort 3)                       | Keep, City Hall | Fort level 3 with its tower                                                 |
-| Marketplace, Resource Silo  | common                                | common          | Trade; +1 wood and +1 ore a day                                             |
-| Magic Guild 1 to 4          | common                                | common          | Capped at level 4                                                           |
-| Tavern                      | (start)                               | -               | Hire heroes (RULES_V2 5.4)                                                  |
-| Squires' Hall (T1)          | (start)                               | -               | Squires                                                                     |
-| Archery Range (T2)          | 800 gold, 5 wood, 2 ore               | Squires' Hall   | Longbowmen                                                                  |
-| Barracks (T3)               | 1200 gold, 5 wood, 5 ore              | Palisade        | Men-at-Arms                                                                 |
-| Friary (T4)                 | 2000 gold, 10 wood, 2 essence         | Archery Range   | Friars                                                                      |
-| Stables (T5)                | 3000 gold, 10 wood, 5 ore             | Barracks        | Knights                                                                     |
-| Slayers' Lodge (T6)         | 6000 gold, 10 wood, 10 ore, 4 essence | Stables, Friary | Dragonslayers                                                               |
-| Butts (Drill)               | 1000 gold, 5 wood                     | Archery Range   | Longbowmen gain Double Shot                                                 |
-| Guardroom (Drill)           | 1500 gold, 5 ore                      | Barracks        | Men-at-Arms gain Bodyguard                                                  |
-| Tiltyard (Drill)            | 2500 gold, 10 wood, 5 ore             | Stables         | Knights gain Follow Through                                                 |
-| Tithe Barn (special)        | 1500 gold, 10 wood                    | Marketplace     | +250 gold a day                                                             |
-| Chapel of Oaths (special)   | 3000 gold, 10 wood, 5 ore, 2 essence  | Friary          | While its owner holds it, in that player's battles Shield Wall may reach +9 |
-| Round Table (Keystone Hall) | the Keystone                          | City Hall       | Common Keystone effects, and every army of its owner has Morale +2          |
+| Building                    | Cost                                    | Requires        | Effect                                                                      |
+| --------------------------- | --------------------------------------- | --------------- | --------------------------------------------------------------------------- |
+| Village, Town, City Hall    | common                                  | common          | Income 500, 1000, 2000 gold a day                                           |
+| Palisade                    | common (Fort 1)                         | -               | Fort level 1; needed for the Barracks                                       |
+| Keep                        | common (Fort 2)                         | Palisade        | Fort level 2                                                                |
+| Royal Castle                | common (Fort 3)                         | Keep, City Hall | Fort level 3 with its tower                                                 |
+| Marketplace, Resource Silo  | common                                  | common          | Trade; +1 wood and +1 ore a day                                             |
+| Magic Guild 1 to 4          | common                                  | common          | Capped at level 4                                                           |
+| Tavern                      | (start)                                 | -               | Hire heroes (RULES_V2 5.4)                                                  |
+| Squires' Hall (T1)          | (start)                                 | -               | Squires                                                                     |
+| Archery Range (T2)          | 800 gold, 5 wood, 2 ore                 | Squires' Hall   | Longbowmen                                                                  |
+| Barracks (T3)               | 1200 gold, 5 wood, 5 ore                | Palisade        | Men-at-Arms                                                                 |
+| Friary (T4)                 | 5000 gold, 10 wood, 5 ore, 3 essence    | Archery Range   | Friars                                                                      |
+| Stables (T5)                | 12000 gold, 20 wood, 10 ore, 4 essence  | Barracks        | Knights                                                                     |
+| Slayers' Lodge (T6)         | 25000 gold, 20 wood, 20 ore, 15 essence | Stables, Friary | Dragonslayers                                                               |
+| Butts (Drill)               | 1000 gold, 5 wood                       | Archery Range   | Longbowmen gain Double Shot                                                 |
+| Guardroom (Drill)           | 1500 gold, 5 ore                        | Barracks        | Men-at-Arms gain Bodyguard                                                  |
+| Tiltyard (Drill)            | 2500 gold, 10 wood, 5 ore               | Stables         | Knights gain Follow Through                                                 |
+| Tithe Barn (special)        | 1500 gold, 10 wood                      | Marketplace     | +250 gold a day                                                             |
+| Chapel of Oaths (special)   | 3000 gold, 10 wood, 5 ore, 2 essence    | Friary          | While its owner holds it, in that player's battles Shield Wall may reach +9 |
+| Round Table (Keystone Hall) | the Keystone                            | City Hall       | Common Keystone effects, and every army of its owner has Morale +2          |
 
-Every building: 49,500 gold, 155 wood, 99 ore, 20 essence (25 buildings
+Every building: 80,500 gold, 175 wood, 119 ore, 36 essence (25 buildings
 with the three the town starts with and the Round Table). The tier 6 chain
 (Archery Range, Palisade, Barracks, Friary, Stables, Slayers' Lodge) costs
-15,000 gold, 55 wood, 22 ore and 6 essence.
+46,000 gold, 75 wood, 42 ore and 22 essence. The tier 4-6 dwellings cost
+Heroes prices since bead bzc.243 (were 2000, 3000 and 6000 gold); the
+income arithmetic is [BALANCE.md section 14](BALANCE.md).
 
 ## 10. Art
 

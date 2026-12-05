@@ -226,11 +226,16 @@ describe("The Big Rock (section 9)", () => {
     expect(rows).toEqual([
       ["spitter-nest", { gold: 800, wood: 8 }, ["cave"]],
       ["raptor-pen", { gold: 1200, wood: 10 }, ["fort-1"]],
-      ["spirit-lodge", { gold: 2000, wood: 10, essence: 3 }, ["spitter-nest"]],
-      ["horn-grounds", { gold: 3000, wood: 15, ore: 3 }, ["raptor-pen"]],
+      // Tiers 4-6 at Heroes prices since bead bzc.243 (BALANCE.md 14).
+      ["spirit-lodge", { gold: 5000, wood: 15, essence: 5 }, ["spitter-nest"]],
+      [
+        "horn-grounds",
+        { gold: 12000, wood: 25, ore: 5, essence: 4 },
+        ["raptor-pen"],
+      ],
       [
         "tyrants-lair",
-        { gold: 6000, wood: 15, ore: 5, essence: 4 },
+        { gold: 25000, wood: 25, ore: 10, essence: 18 },
         ["horn-grounds", "spirit-lodge"],
       ],
       ["bola-pit", { gold: 800, wood: 5 }, ["cave"]],
@@ -291,10 +296,11 @@ describe("The Big Rock (section 9)", () => {
         "horn-grounds",
         "tyrants-lair",
       ]),
-    ).toEqual([15000, 73, 8, 7]);
+      // Bead bzc.243: 15,000 gold, 73 wood, 8 ore, 7 essence before.
+    ).toEqual([46000, 98, 15, 27]);
     const own = TREE.order.filter((id) => b(id).harbour === undefined);
     expect(own).toHaveLength(25);
-    expect(sum(own)).toEqual([48300, 173, 80, 22]);
+    expect(sum(own)).toEqual([79300, 198, 87, 42]);
     // bzc.215 drew a sprite for each, by the building's name in kebab case.
     const kebab = (name: string) =>
       name

@@ -166,15 +166,16 @@ describe("The Confectionery (section 9)", () => {
     expect(rows).toEqual([
       ["mint-range", { gold: 750, wood: 5, essence: 1 }, ["gingerbread-house"]],
       ["taffy-ranch", { gold: 1200, wood: 10 }, ["fort-1"]],
-      ["sugarplum-bower", { gold: 2000, wood: 5, essence: 4 }, ["mint-range"]],
+      // Tiers 4-6 at Heroes prices since bead bzc.243 (BALANCE.md 14).
+      ["sugarplum-bower", { gold: 5000, wood: 10, essence: 6 }, ["mint-range"]],
       [
         "gummy-den",
-        { gold: 3000, wood: 10, ore: 3, essence: 2 },
+        { gold: 12000, wood: 15, ore: 5, essence: 6 },
         ["taffy-ranch"],
       ],
       [
         "rock-candy-grotto",
-        { gold: 6000, wood: 10, ore: 5, essence: 4 },
+        { gold: 25000, wood: 15, ore: 15, essence: 20 },
         ["gummy-den", "sugarplum-bower"],
       ],
       ["bread-oven", { gold: 800, wood: 5 }, ["gingerbread-house"]],
@@ -233,7 +234,8 @@ describe("The Confectionery (section 9)", () => {
       total[2]! += c.ore ?? 0;
       total[3]! += c.essence ?? 0;
     }
-    expect(total).toEqual([14950, 55, 8, 11]);
+    // Bead bzc.243: 14,950 gold, 55 wood, 8 ore, 11 essence before.
+    expect(total).toEqual([45950, 70, 20, 33]);
   });
 
   it("the neutral garrison and town names", () => {

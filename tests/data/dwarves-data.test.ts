@@ -199,15 +199,20 @@ describe("The Steamworks (section 9)", () => {
     expect(rows).toEqual([
       ["rivet-range", { gold: 800, wood: 5, ore: 3 }, ["tinkers-workshop"]],
       ["gyro-hangar", { gold: 1200, wood: 5, ore: 5 }, ["fort-1"]],
+      // Tiers 4-6 at Heroes prices since bead bzc.243 (BALANCE.md 14).
       [
         "mortar-yard",
-        { gold: 2000, wood: 5, ore: 8, essence: 1 },
+        { gold: 5000, wood: 5, ore: 15, essence: 3 },
         ["rivet-range"],
       ],
-      ["boiler-works", { gold: 3000, wood: 5, ore: 10 }, ["gyro-hangar"]],
+      [
+        "boiler-works",
+        { gold: 12000, wood: 10, ore: 20, essence: 4 },
+        ["gyro-hangar"],
+      ],
       [
         "great-foundry",
-        { gold: 6000, wood: 10, ore: 10, essence: 4 },
+        { gold: 25000, wood: 15, ore: 25, essence: 15 },
         ["boiler-works", "mortar-yard"],
       ],
       ["scrap-heap", { gold: 800, ore: 5 }, ["tinkers-workshop"]],
@@ -264,12 +269,13 @@ describe("The Steamworks (section 9)", () => {
         "boiler-works",
         "great-foundry",
       ]),
-    ).toEqual([15000, 45, 36, 5]);
+      // Bead bzc.243: 15,000 gold, 45 wood, 36 ore, 5 essence before.
+    ).toEqual([46000, 55, 68, 22]);
     // 25 buildings with the three the town starts with and the Keystone,
     // besides the shared harbour of naval maps (NAVAL 5.7).
     const own = TREE.order.filter((id) => b(id).harbour === undefined);
     expect(own).toHaveLength(25);
-    expect(sum(own)).toEqual([47800, 125, 123, 19]);
+    expect(sum(own)).toEqual([78800, 135, 155, 36]);
   });
 
   it("the neutral garrison and town names", () => {

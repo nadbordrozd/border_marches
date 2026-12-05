@@ -29,12 +29,12 @@ Each faction leans on one resource, so a start region binds differently:
 
 | Faction    | Leans on        | All buildings (gold / wood / ore / essence) | One week of creatures                |
 | ---------- | --------------- | ------------------------------------------- | ------------------------------------ |
-| Realm      | Gold and wood   | 52,500 / 155 / 104 / 22                     | 11,059 gold, 7 ore, 6 essence        |
-| Restless   | Ore and essence | 56,000 / 117 / 132 / 34                     | 10,625 gold, 2 ore, 9 essence        |
-| Horde      | Wood            | 45,800 / 179 / 72 / 13                      | 9340 gold, 11 wood, 3 ore, 4 essence |
-| Candy      | Essence, gold   | 50,050 / 150 / 70 / 32                      | 10,880 gold, 1 ore, 9 essence        |
-| Deepforge  | Ore, gold       | 50,800 / 125 / 128 / 19                     | 11,554 gold, 12 ore, 2 essence       |
-| Lost World | Wood, essence   | 48,300 / 173 / 80 / 22                      | 9035 gold, 1 essence                 |
+| Realm      | Gold and wood   | 83,500 / 175 / 124 / 38                     | 11,059 gold, 7 ore, 6 essence        |
+| Restless   | Ore and essence | 87,000 / 127 / 162 / 56                     | 10,625 gold, 2 ore, 9 essence        |
+| Horde      | Wood            | 75,200 / 214 / 87 / 30                      | 9340 gold, 11 wood, 3 ore, 4 essence |
+| Candy      | Essence, gold   | 81,050 / 165 / 82 / 54                      | 10,880 gold, 1 ore, 9 essence        |
+| Deepforge  | Ore, gold       | 81,800 / 135 / 160 / 36                     | 11,554 gold, 12 ore, 2 essence       |
+| Lost World | Wood, essence   | 79,300 / 198 / 87 / 42                      | 9035 gold, 1 essence                 |
 
 ## 2. Starting resources
 
@@ -217,7 +217,7 @@ Man 42 to 44.
 | Fight value                 |   8083 |     7582 |   8008 |   7808 |      7667 |       7351 |
 | Gold                        |   8823 |     8975 |   9300 |   9065 |      8471 |       9035 |
 | Gold-equivalent of all      |   9223 |     9375 |   9600 |   9465 |      9471 |       9435 |
-| Tier 6 chain, gold          | 15,000 |   15,000 | 13,800 | 14,950 |    15,000 |     15,000 |
+| Tier 6 chain, gold          | 46,000 |   46,000 | 43,200 | 45,950 |    46,000 |     46,000 |
 
 - **A full week costs about 9,400 gold-equivalent** (wood and ore 150,
   essence 400), against about 14,200 before bead bzc.191. Casters cost no
@@ -234,9 +234,14 @@ Man 42 to 44.
   or Roar (FACTION_LOST_WORLD 4).
 
 The week 1 ledgers (8.2) and tier 6 dates (8.3) below were computed with
-the prices before bead bzc.191: prices and dwellings are cheaper now, so
-their paths still work and finish earlier. They have not been recomputed
-(that runs `tests/sim`, a simulation).
+the prices before bead bzc.191 and before the tier 4-6 dwellings went to
+Heroes prices (bead bzc.243: 4500-5000, 11,000-12,000 and 24,000-25,000
+gold, with 15-20 essence for the tier 6). Since then the tier 4 dwelling
+no longer fits in week 1 beside the City Hall, and **the tier 6 dwelling
+comes in week 4 for a player who recruits every week and saves for it,
+week 5 for one who also builds the rest of the town**:
+[BALANCE.md section 14](BALANCE.md) has that ledger and supersedes 8.3's
+dates. 8.2 and 8.3 are kept as history.
 
 ### 8.2 Week 1: build and recruit paths
 
@@ -326,8 +331,9 @@ gold piece. Its no-spring row is earlier than the old hand ledger's (day
 essence crystals; without them the Realm and the Restless wait for a
 bought or found essence.
 
-Answer: **a tier 6 creature at the end of week 2 for a player who rushes,
-and in week 3 to 4 for one who keeps recruiting**, the same pace as the
+Answer (before bead bzc.243; see the note above 8.2): **a tier 6
+creature at the end of week 2 for a player who rushes, and in week 3 to 4
+for one who keeps recruiting**, the same pace as the
 Lost World's T-Rex (day 15). The Horde is a few days faster and does not
 need the spring; the Restless depend on it most.
 
@@ -441,17 +447,18 @@ level 4). There is no cap and no change of formula at any level.
 
 ## 10. Changes
 
-| Change                                                                                                                           | Why                                                                                                |
-| -------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
-| Hall incomes are totals that replace each other; no income on day 1; mines pay from the day after flagging                       | MVP brief left them unstated                                                                       |
-| Resource-to-resource trades go through gold at the listed rates                                                                  | "Trade resources at fixed rates" gave only gold rates                                              |
-| Start-region generator targets for mines and pickups                                                                             | The sanity passes depend on them                                                                   |
-| Pickup amounts shown on hover before collection                                                                                  | Deterministic pillar: no hidden numbers                                                            |
-| v0.2: halls, forts, the Marketplace, Silo and guilds cost the same in every faction                                              | "Normalised across factions": a faction's lean shows in its dwellings, Drills and creatures only   |
-| v0.2: forts are three plain levels; no growth building below the Keystone Hall                                                   | RULES_V2 5.5 and the taxonomy; growth bonuses are the Keystone's prize                             |
-| v0.2: the City Hall needs a Marketplace as well as Fort 1                                                                        | Gives the cheapest building a place in every opening                                               |
-| v0.2: guild levels cost 0, 1, 2, 4, 6 essence                                                                                    | Essence is the magic resource; a level 5 guild is a 13-essence project                             |
-| v0.2: Drills are per-player flags, sold on the map at twice the gold                                                             | No drilled and undrilled stacks to track; a captured or lost town cannot split an army's abilities |
-| v0.2: the Keystone Hall gives +2000 gold, +50% growth and one faction power, and costs only the Keystone                         | The grail building of the taxonomy (7.3)                                                           |
-| v0.2: the XP table becomes 100 x (L - 1) x (L + 2)                                                                               | Section 9; the rule is in RULES_V2 3.2 and GAME_DESIGN 6.1 points to it                            |
-| v0.2 round 2 (bzc.36): Goblin 38, Vampire 1200, Late King 3000, Dragonslayer 4000; 8.2 and 8.3 recomputed by tests/sim/ledger.ts | Simulated battles ([BALANCE.md](BALANCE.md) section 8); the ledgers had kept the pre-bzc.24 prices |
+| Change                                                                                                                           | Why                                                                                                     |
+| -------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
+| Hall incomes are totals that replace each other; no income on day 1; mines pay from the day after flagging                       | MVP brief left them unstated                                                                            |
+| Resource-to-resource trades go through gold at the listed rates                                                                  | "Trade resources at fixed rates" gave only gold rates                                                   |
+| Start-region generator targets for mines and pickups                                                                             | The sanity passes depend on them                                                                        |
+| Pickup amounts shown on hover before collection                                                                                  | Deterministic pillar: no hidden numbers                                                                 |
+| v0.2: halls, forts, the Marketplace, Silo and guilds cost the same in every faction                                              | "Normalised across factions": a faction's lean shows in its dwellings, Drills and creatures only        |
+| v0.2: forts are three plain levels; no growth building below the Keystone Hall                                                   | RULES_V2 5.5 and the taxonomy; growth bonuses are the Keystone's prize                                  |
+| v0.2: the City Hall needs a Marketplace as well as Fort 1                                                                        | Gives the cheapest building a place in every opening                                                    |
+| v0.2: guild levels cost 0, 1, 2, 4, 6 essence                                                                                    | Essence is the magic resource; a level 5 guild is a 13-essence project                                  |
+| v0.2: Drills are per-player flags, sold on the map at twice the gold                                                             | No drilled and undrilled stacks to track; a captured or lost town cannot split an army's abilities      |
+| v0.2: the Keystone Hall gives +2000 gold, +50% growth and one faction power, and costs only the Keystone                         | The grail building of the taxonomy (7.3)                                                                |
+| v0.2: the XP table becomes 100 x (L - 1) x (L + 2)                                                                               | Section 9; the rule is in RULES_V2 3.2 and GAME_DESIGN 6.1 points to it                                 |
+| v0.2 round 2 (bzc.36): Goblin 38, Vampire 1200, Late King 3000, Dragonslayer 4000; 8.2 and 8.3 recomputed by tests/sim/ledger.ts | Simulated battles ([BALANCE.md](BALANCE.md) section 8); the ledgers had kept the pre-bzc.24 prices      |
+| bzc.243: tier 4-6 dwellings at Heroes prices (about 5000, 12,000 and 25,000 gold; the tier 6 with 15-20 essence)                 | The tier 6 came in week 2; the user's call is not before week 4-5 ([BALANCE.md](BALANCE.md) section 14) |

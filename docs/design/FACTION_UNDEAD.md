@@ -228,32 +228,35 @@ Starts with the Village Hall, the Potter's Field, and a Tavern. One
 building per day. Costs marked "common" are in
 [ECONOMY.md](ECONOMY.md#6-buildings-every-town-shares).
 
-| Building                          | Cost                                 | Requires               | Effect                                                                                                                 |
-| --------------------------------- | ------------------------------------ | ---------------------- | ---------------------------------------------------------------------------------------------------------------------- |
-| Village, Town, City Hall          | common                               | common                 | Income 500, 1000, 2000 gold a day                                                                                      |
-| Iron Railings                     | common (Fort 1)                      | -                      | Fort level 1; needed for the Wailing Tower                                                                             |
-| Lych Wall                         | common (Fort 2)                      | Iron Railings          | Fort level 2                                                                                                           |
-| Black Gate                        | common (Fort 3)                      | Lych Wall, City Hall   | Fort level 3 with its tower                                                                                            |
-| Marketplace, Resource Silo        | common                               | common                 | Trade; +1 wood and +1 ore a day                                                                                        |
-| Magic Guild 1 to 5                | common                               | common                 | All five levels                                                                                                        |
-| Tavern                            | (start)                              | -                      | Hire heroes                                                                                                            |
-| Potter's Field (T1)               | (start)                              | -                      | Skeletons                                                                                                              |
-| Charnel Pit (T2)                  | 800 gold, 2 wood, 5 ore              | Potter's Field         | Ghouls                                                                                                                 |
-| Wailing Tower (T3)                | 1200 gold, 5 wood, 5 ore             | Iron Railings          | Banshees                                                                                                               |
-| Funeral Parlour (T4)              | 2000 gold, 5 ore, 3 essence          | Charnel Pit            | Gravecallers                                                                                                           |
-| Manor (T5)                        | 3000 gold, 5 wood, 5 ore, 2 essence  | Wailing Tower          | Vampires                                                                                                               |
-| Royal Mausoleum (T6)              | 6000 gold, 5 wood, 10 ore, 4 essence | Manor, Funeral Parlour | Late Kings                                                                                                             |
-| Bone Yard (Drill)                 | 1000 gold, 5 ore                     | Iron Railings          | Skeletons gain Well Stitched                                                                                           |
-| Rot Cellar (Drill)                | 1000 gold, 5 wood, 1 essence         | Charnel Pit            | Ghouls gain Grave Rot                                                                                                  |
-| Drawing Room (Drill)              | 2500 gold, 5 ore, 2 essence          | Manor                  | Vampires gain Charm                                                                                                    |
-| Essence Still (special)           | 2000 gold, 5 wood, 5 ore             | Marketplace            | +1 essence on every even day                                                                                           |
-| Family Crypt (special)            | 3000 gold, 10 ore, 2 essence         | Funeral Parlour        | While its owner holds it, that player's native stacks get up with half the health they started with instead of a third |
-| Hall of Ancestors (Keystone Hall) | the Keystone                         | City Hall              | Common Keystone effects, and its owner's native stacks can rise twice a battle                                         |
+| Building                          | Cost                                    | Requires               | Effect                                                                                                                 |
+| --------------------------------- | --------------------------------------- | ---------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| Village, Town, City Hall          | common                                  | common                 | Income 500, 1000, 2000 gold a day                                                                                      |
+| Iron Railings                     | common (Fort 1)                         | -                      | Fort level 1; needed for the Wailing Tower                                                                             |
+| Lych Wall                         | common (Fort 2)                         | Iron Railings          | Fort level 2                                                                                                           |
+| Black Gate                        | common (Fort 3)                         | Lych Wall, City Hall   | Fort level 3 with its tower                                                                                            |
+| Marketplace, Resource Silo        | common                                  | common                 | Trade; +1 wood and +1 ore a day                                                                                        |
+| Magic Guild 1 to 5                | common                                  | common                 | All five levels                                                                                                        |
+| Tavern                            | (start)                                 | -                      | Hire heroes                                                                                                            |
+| Potter's Field (T1)               | (start)                                 | -                      | Skeletons                                                                                                              |
+| Charnel Pit (T2)                  | 800 gold, 2 wood, 5 ore                 | Potter's Field         | Ghouls                                                                                                                 |
+| Wailing Tower (T3)                | 1200 gold, 5 wood, 5 ore                | Iron Railings          | Banshees                                                                                                               |
+| Funeral Parlour (T4)              | 5000 gold, 10 ore, 5 essence            | Charnel Pit            | Gravecallers                                                                                                           |
+| Manor (T5)                        | 12000 gold, 10 wood, 15 ore, 6 essence  | Wailing Tower          | Vampires                                                                                                               |
+| Royal Mausoleum (T6)              | 25000 gold, 10 wood, 25 ore, 20 essence | Manor, Funeral Parlour | Late Kings                                                                                                             |
+| Bone Yard (Drill)                 | 1000 gold, 5 ore                        | Iron Railings          | Skeletons gain Well Stitched                                                                                           |
+| Rot Cellar (Drill)                | 1000 gold, 5 wood, 1 essence            | Charnel Pit            | Ghouls gain Grave Rot                                                                                                  |
+| Drawing Room (Drill)              | 2500 gold, 5 ore, 2 essence             | Manor                  | Vampires gain Charm                                                                                                    |
+| Essence Still (special)           | 2000 gold, 5 wood, 5 ore                | Marketplace            | +1 essence on every even day                                                                                           |
+| Family Crypt (special)            | 3000 gold, 10 ore, 2 essence            | Funeral Parlour        | While its owner holds it, that player's native stacks get up with half the health they started with instead of a third |
+| Hall of Ancestors (Keystone Hall) | the Keystone                            | City Hall              | Common Keystone effects, and its owner's native stacks can rise twice a battle                                         |
 
-Every building: 53,000 gold, 117 wood, 127 ore, 32 essence (26 buildings
+Every building: 84,000 gold, 127 wood, 157 ore, 54 essence (26 buildings
 with the three the town starts with and the Hall of Ancestors). The tier 6
 chain (Charnel Pit, Iron Railings, Wailing Tower, Funeral Parlour, Manor,
-Royal Mausoleum) costs 15,000 gold, 32 wood, 30 ore and 9 essence.
+Royal Mausoleum) costs 46,000 gold, 42 wood, 60 ore and 31 essence. The
+tier 4-6 dwellings cost Heroes prices since bead bzc.243 (were 2000, 3000
+and 6000 gold); the income arithmetic is
+[BALANCE.md section 14](BALANCE.md).
 
 ## 10. Art
 

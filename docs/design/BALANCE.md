@@ -1433,3 +1433,145 @@ lives, where the Unsigned Treaty (its piece) does it for one round.
   gets; guard strength is bead bzc.244's.
 - **The pieces are unchanged** (Wonder grade, value 6000): a piece alone
   is still a Wonder's worth for a Legendary guard; the payoff is the set.
+
+## 14. Dwelling prices at Heroes scale (bzc.243)
+
+The user: the higher dwellings are far too cheap. In Heroes a top dwelling
+was about 15,000 gold and its upgrade as much again, and nobody could
+afford one in the first three weeks; here the Slayers' Lodge cost 6000
+gold and every faction stood its tier 6 dwelling in week 2. Targets of the
+bead: tier 4 around week 2, tier 5 around week 3-4, tier 6 in week 4-5 at
+the earliest and only by saving; essence gates the top tiers; tiers 1-3
+stay as they are. Arithmetic only, no simulations.
+
+### 14.1 Income
+
+ECONOMY.md 8's start region, the same for every faction: Sawmill flagged
+day 2, Ore Pit day 4, Essence Spring day 5, a second Sawmill day 8, a Gold
+Mine day 9 (a mine pays from the next day); week 1 pickups as in ECONOMY
+8.2 (2500 gold, 21 wood, 4 ore, 3 essence); from week 2 two gold piles of
+500, a chest taken as gold, 7 wood, 4 ore and 3 essence a week. A normal
+opening has the City Hall on day 7 (Town Hall, tier 2, Fort 1, tier 3,
+Marketplace, City Hall).
+
+| Week | Gold in                                          |  Total | Essence in (with spring) | Essence in (no spring) |
+| ---: | ------------------------------------------------ | -----: | ------------------------ | ---------------------- |
+|    1 | 7500 start + 6 x 1000 Town Hall + 2500 pickups   | 16,000 | 4 + 3 + 2 = 9            | 4 + 3 = 7              |
+|    2 | 7 x 2000 City Hall + 5 x 750 mine + 2000 pickups | 19,750 | 7 + 3 = 10               | 3                      |
+|   3+ | 7 x 2000 City Hall + 7 x 750 mine + 2000 pickups | 21,250 | 7 + 3 = 10               | 3                      |
+
+Buying every creature every week costs (CREATURES_V3 growths and prices):
+
+| Dwellings built | Realm | Restless | Horde | Candy | Deepforge | Lost World |
+| --------------- | ----: | -------: | ----: | ----: | --------: | ---------: |
+| Tiers 1-3       |  3023 |     3175 |  3200 |  3165 |      3191 |       3135 |
+| Tiers 1-5       |  6423 |     6775 |  7000 |  6765 |      6871 |       6735 |
+| All six         |  8823 |     8975 |  9300 |  9065 |      8471 |       9035 |
+
+So a player who recruits everything banks **about 14,500 gold a week**
+from week 3 while it has five dwellings (21,250 - 6423 to 7000) and about
+12,300 with all six. Week 1 leaves almost nothing once the City Hall
+stands: 16,000 - 12,000 of buildings (2500 + 800 + 2000 + 1200 + 500 +
+5000 for the Realm) - 3023 of troops = 977 gold.
+
+### 14.2 Prices
+
+Gold strictly rises with tier in every faction; each dwelling keeps its
+faction's lean (ECONOMY 1) in wood, ore and essence. Tiers 1-3, Drills and
+specials are unchanged: no Drill or special gives a tier 5 or 6 creature
+without its dwelling, and map outposts sell tiers 1-4 only
+(CONTENT_MAP_OBJECTS 3.2), so none is a loophole.
+
+| Faction    | Tier 4 dwelling: old → new                                 | Tier 5 dwelling: old → new                                  | Tier 6 dwelling: old → new                                            |
+| ---------- | ---------------------------------------------------------- | ----------------------------------------------------------- | --------------------------------------------------------------------- |
+| Realm      | Friary 2000 g, 10 w, 2 e → 5000 g, 10 w, 5 o, 3 e          | Stables 3000 g, 10 w, 5 o → 12,000 g, 20 w, 10 o, 4 e       | Slayers' Lodge 6000 g, 10 w, 10 o, 4 e → 25,000 g, 20 w, 20 o, 15 e   |
+| Restless   | Funeral Parlour 2000 g, 5 o, 3 e → 5000 g, 10 o, 5 e       | Manor 3000 g, 5 w, 5 o, 2 e → 12,000 g, 10 w, 15 o, 6 e     | Royal Mausoleum 6000 g, 5 w, 10 o, 4 e → 25,000 g, 10 w, 25 o, 20 e   |
+| Horde      | Hex Hut 1800 g, 10 w, 2 e → 4500 g, 15 w, 4 e              | Ogre Pit 2800 g, 10 w, 5 o → 11,000 g, 25 w, 10 o, 3 e      | Boss Tent 5500 g, 15 w, 10 o, 3 e → 24,000 g, 30 w, 20 o, 15 e        |
+| Candy      | Sugarplum Bower 2000 g, 5 w, 4 e → 5000 g, 10 w, 6 e       | Gummy Den 3000 g, 10 w, 3 o, 2 e → 12,000 g, 15 w, 5 o, 6 e | Rock Candy Grotto 6000 g, 10 w, 5 o, 4 e → 25,000 g, 15 w, 15 o, 20 e |
+| Deepforge  | Mortar Yard 2000 g, 5 w, 8 o, 1 e → 5000 g, 5 w, 15 o, 3 e | Boiler Works 3000 g, 5 w, 10 o → 12,000 g, 10 w, 20 o, 4 e  | Great Foundry 6000 g, 10 w, 10 o, 4 e → 25,000 g, 15 w, 25 o, 15 e    |
+| Lost World | Spirit Lodge 2000 g, 10 w, 3 e → 5000 g, 15 w, 5 e         | Horn Grounds 3000 g, 15 w, 3 o → 12,000 g, 25 w, 5 o, 4 e   | Tyrant's Lair 6000 g, 15 w, 5 o, 4 e → 25,000 g, 25 w, 10 o, 18 e     |
+
+The tier 6 chain (tiers 2 to 6 with Fort 1) now costs 46,000 gold (the
+Horde 43,200, the Candy Kingdom 45,950), against 13,800-15,000 before.
+
+- **Tier 4 at 4500-5000**: 2.5 times the old price. Beside a day-7 City
+  Hall it does not fit in week 1 (977 gold left), and it stands on day
+  9-11. A player who skips the fort and the City Hall can still have it in
+  week 1, at the price of both.
+- **Tier 5 at 11,000-12,000**: four times the old price, the user's
+  "over 10k" Cyclops. It comes once the City Hall's second week has paid
+  for it: days 13-18.
+- **Tier 6 at 24,000-25,000 gold and 15-20 essence**: the user's 15,000 +
+  15,000 Titan, with no upgrade to buy here. About two weeks of 14.1's
+  14,500 a week after the tier 5.
+- **Essence is the rare gate.** The chain now takes 22-33 essence, about
+  three weeks of a spring and its crystals (10 a week) after the City
+  Hall's 3. The essence factions pay most at the top (the Restless and
+  the Candy Kingdom 20, the Lost World 18; the Restless and the Lost World
+  have their even-day essence specials); the Realm, Horde and Deepforge 15. Without a spring a player buys the rest at 600 gold each (about
+  6000-10,000 gold, a week of savings).
+
+### 14.3 When each dwelling stands
+
+`node tests/sim/run.mjs ./tests/sim/dwelling-ledger.ts` (arithmetic only;
+`--no-spring` for the no-spring column): the income of 14.1, one building
+a day in the order above, built before the day's recruiting. **Rush**
+recruits in week 1 only, then saves; **saver** recruits everything every
+day and builds nothing else; **normal** is the saver plus 3000 gold a
+week from week 2 for the rest of the town (guilds, forts, silo, Drills, a
+hero), and buys missing resources at the marketplace. Days, with the week
+in brackets:
+
+| Faction    | Tier 4 (saver, normal) | Tier 5 (saver, normal) | Tier 6 rush | Tier 6 saver | Tier 6 normal | Tier 6 normal, no spring | Tier 6 saver, old prices |
+| ---------- | ---------------------- | ---------------------- | ----------: | -----------: | ------------: | -----------------------: | -----------------------: |
+| Realm      | 10, 11                 | 15, 18                 |     22 (w4) |      27 (w4) |       33 (w5) |                  34 (w5) |                  13 (w2) |
+| Restless   | 10, 11                 | 16, 18                 |     26 (w4) |      27 (w4) |       34 (w5) |                  40 (w6) |                  14 (w2) |
+| Horde      | 10, 11                 | 14, 18                 |     21 (w3) |      27 (w4) |       33 (w5) |                  34 (w5) |                  13 (w2) |
+| Candy      | 10, 11                 | 15, 18                 |     26 (w4) |      27 (w4) |       34 (w5) |                  40 (w6) |                  13 (w2) |
+| Deepforge  | 10, 11                 | 18, 18                 |     29 (w5) |      31 (w5) |       34 (w5) |                  35 (w5) |                  17 (w3) |
+| Lost World | 10, 11                 | 15, 18                 |     22 (w4) |      27 (w4) |       34 (w5) |                  39 (w6) |                  13 (w2) |
+
+The Realm's saver at the end of each week: week 1 977 gold (City Hall day
+7); week 2 11,104 (Friary day 10: 977 + 19,750 - 5000 - 4623 of troops);
+week 3 13,931 (Stables day 15: + 21,250 - 12,000 - 6423); week 4 the
+Lodge on day 27 and its first Dragonslayer, 1358 left (+ 21,250 - 6423 -
+25,000 - 2400).
+
+- Every faction's tier 6 needs the week 4-5 budget: day 27-31 for a
+  saver, 33-35 for a normal player, about a week later without an essence
+  spring for the essence factions. Only the Horde's rush, which buys no
+  creature for two weeks, reaches it on day 21, the last day of week 3.
+- The Deepforge is the slowest saver (ore: its chain takes 68); its Deep
+  Shaft (+1 ore a day, outside the ledger) and the marketplace close most
+  of it (day 28 when it buys ore).
+
+### 14.4 Floors pinned by tests
+
+`tests/data/dwelling-prices.test.ts`: in every faction each tier's
+dwelling costs strictly more gold than the tier below, the tier 5 at least
+twice the tier 4 and the tier 6 at least twice the tier 5; **every tier 6
+dwelling costs at least 20,000 gold and 12 essence**. 20,000 is more than
+the 14,500 a week a recruiting player banks from week 3, so the tier 5
+(11,000-12,000) and the tier 6 never fit in one week and a player who
+recruits cannot have the tier 6 before week 4; 12 essence is more than a
+spring and the weekly crystals give in a week.
+
+### 14.5 The AI
+
+The AI saved only for buildings ranked 50 or lower; the tier 6 dwelling
+ranks 70, so at 25,000 gold it would have been built from leftovers, weeks
+late. It is now a key building at its own rank (`isKeyBuilding` in
+`src/core/ai/economy.ts`; [AI.md](AI.md), "Top dwellings at Heroes
+prices"): the City Hall, tiers 4 and 5, guilds 1-2 and the income
+buildings come first, then the town saves for it, keeps its cost back
+from quiet-day recruiting and buys the missing essence at the market.
+Tests: `tests/core/ai/top-dwelling.test.ts`. No AI match was run (no
+simulations for this bead), so the AI's own dates are not measured.
+
+### 14.6 Not done
+
+- ECONOMY 8.2 and 8.3 (`tests/sim/ledger.ts`) still show the old week 1
+  paths and tier 6 dates as history; ECONOMY 8 points here.
+- Town specials and map income beyond 14.1 (the Tithe Barn, Essence Still,
+  Amber Pit, Deep Shaft, banks) are outside the ledger; they make every
+  date a little earlier.

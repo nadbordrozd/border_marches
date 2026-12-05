@@ -77,12 +77,13 @@ function rich(s: GameState): GameState {
 }
 
 const TOTALS: Record<string, [number, number, number, number, number]> = {
-  // [buildings, gold, wood, ore, essence] (FACTION_* section 9)
-  humans: [25, 49500, 155, 99, 20],
-  undead: [26, 53000, 117, 127, 32],
-  goblins: [24, 43600, 169, 72, 13],
-  candy: [25, 47250, 150, 70, 27],
-  dwarves: [25, 47800, 125, 123, 19],
+  // [buildings, gold, wood, ore, essence] (FACTION_* section 9); the tier
+  // 4-6 dwellings at Heroes prices since bead bzc.243 (BALANCE.md 14).
+  humans: [25, 80500, 175, 119, 36],
+  undead: [26, 84000, 127, 157, 54],
+  goblins: [24, 73000, 204, 87, 30],
+  candy: [25, 78250, 165, 82, 49],
+  dwarves: [25, 78800, 135, 155, 36],
 };
 
 const FIRST_DWELLING: Record<string, [string, string, number]> = {
