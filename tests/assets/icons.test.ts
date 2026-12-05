@@ -92,7 +92,7 @@ describe("content icons", () => {
       }
   });
 
-  it("prefers the 64 px redraws and keeps their 32 px symbols (bead bzc.233)", () => {
+  it("uses the 64 px redraws only, with no 32 px symbols left (beads bzc.233, bzc.241)", () => {
     expect(LARGE_ICON_ASSETS).toHaveLength(
       Object.values(ICONS_64).flat().length,
     );
@@ -104,11 +104,23 @@ describe("content icons", () => {
       expect(asset.path).toMatch(/^assets\/icons\/[a-z]+-64\/[a-z0-9-]+\.png$/);
       expect(iconFor(kind, asset.id).asset).toBe(asset);
       expect(iconFor(kind, asset.id, 64).asset).toBe(asset);
-      // The old symbol is still there, at 32 px.
-      const small = iconFor(kind, asset.id, 32).asset;
-      expect(ICON_ASSETS).toContain(small);
-      expect(small.w).toBe(32);
+      // The 32 px symbol is gone (bead bzc.241): asking for 32 gets the 64.
+      expect(iconFor(kind, asset.id, 32).asset).toBe(asset);
     }
+    // Every content id of the redrawn kinds is redrawn, and no 32 px file
+    // of those kinds is left in the manifest or on disk.
+    for (const kind of Object.keys(ICONS_64) as (keyof typeof ICONS_64)[])
+      expect([...(ICONS_64[kind] ?? [])].sort()).toEqual(
+        [...iconIds(kind)].sort(),
+      );
+    expect([...new Set(ICON_ASSETS.map((asset) => asset.kind))]).toEqual([
+      "condition",
+      "ground",
+      "stat",
+      "school",
+    ]);
+    for (const folder of ["artifacts", "spells", "skills", "feats", "vows"])
+      expect(existsSync(join(ROOT, "public/assets/icons", folder))).toBe(false);
     // An id without a redraw asked for 64 gets its 32 px symbol.
     const condition = iconIds("condition")[0]!;
     expect(iconFor("condition", condition, 64).asset.w).toBe(32);
@@ -280,10 +292,12 @@ describe("content icons", () => {
     expect(iconFor("skill", "Seafaring").frame).toBe(ICON_FRAMES.skill);
   });
 
-  it("has 16 px overlays for conditions and 32 px elsewhere", () => {
+  it("has 16 px overlays for conditions only; other kinds keep their one file", () => {
     expect(SMALL_ICON_ASSETS).toHaveLength(30);
     const small = iconFor("condition", "Burning", 16);
     expect([small.asset.w, small.fallback]).toEqual([16, false]);
-    expect(iconFor("skill", "banner", 16).asset.w).toBe(32);
+    // bead bzc.241: a skill asked for 16 gets its 64 px redraw.
+    expect(iconFor("skill", "banner", 16).asset.w).toBe(64);
+    expect(iconFor("ground", "rock", 16).asset.w).toBe(32);
   });
 });

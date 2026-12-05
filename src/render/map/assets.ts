@@ -123,8 +123,8 @@ export function mapAssetList(): ImageAsset[] {
     ...SHIP_ASSETS,
     // The owner flag, recoloured per player when drawn (bead bzc.146).
     OWNER_FLAG,
-    // Each artifact's own icon as the map draws it: the 64 px redraw where
-    // one exists (bead bzc.233), else the 32 px symbol.
+    // Each artifact's own icon as the map draws it: its 64 px redraw (beads
+    // bzc.233, bzc.236), and the 32 px fallback for an unknown id.
     ...iconIds("artifact").map((id) => iconFor("artifact", id).asset),
     FALLBACK_ICON_ASSETS.artifact,
   ];

@@ -612,6 +612,13 @@ const KIND_FOLDER = {
   page: "pages",
 };
 
+/**
+ * Kinds whose 32 px outputs bead bzc.241 dropped: they have 64 px redraws
+ * (sets icons-64*). Their picks still record verdicts and masters, but no
+ * output is derived (War Paint's page take is kind "page" and stays).
+ */
+const DROPPED_KINDS = new Set(["spell", "artifact", "skill", "feat", "vow"]);
+
 function kindOf(set, recipeId, contentKey) {
   if (contentKey.includes(":")) return contentKey.split(":");
   const kind =
@@ -639,6 +646,7 @@ for (const [set, recipes] of Object.entries(PICKS)) {
     for (const [contentKey, [n]] of Object.entries(picks)) {
       const [kind, id] = kindOf(set, recipeId, contentKey);
       const size = kind.endsWith("-16") ? 16 : 32;
+      if (DROPPED_KINDS.has(kind)) continue;
       outputs.push({ path: `public/assets/icons/${KIND_FOLDER[kind]}/${id}.png`, from: `${recipeId}#${n}`, width: size, height: size });
     }
     let verdicts = fs.existsSync(verdictsFile) ? JSON.parse(fs.readFileSync(verdictsFile, "utf8")) : {};

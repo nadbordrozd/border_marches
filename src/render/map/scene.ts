@@ -806,8 +806,8 @@ export function shownArtifact(obj: MapObject): string | null {
 }
 
 /**
- * The icon key an artifact is drawn with: its 64 px redraw (bead bzc.233),
- * else its 32 px symbol, else the fallback.
+ * The icon key an artifact is drawn with: its 64 px redraw (bead bzc.233;
+ * every artifact has one, bead bzc.236), else the fallback.
  */
 export function artifactIconKey(id: string): string {
   return iconFor("artifact", id).asset.key;

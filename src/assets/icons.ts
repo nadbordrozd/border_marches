@@ -4,10 +4,10 @@
  * ground, primary stats and school emblems, and 16x16 condition variants for
  * battle overlays. Every file is an `outputs[]` entry of a studio set
  * `art/sets/icons-*`, generated at its native size (never downscaled or
- * mirrored). Since bead bzc.233 artifacts, spells and skills are being
- * redrawn at 64x64 in the map-pickup style ({@link ICONS_64}, set
- * `art/sets/icons-64`); an id with a 64 px icon resolves to it, the others
- * keep their 32 px symbol until the batch reaches them.
+ * mirrored). Artifacts, spells, skills, feats and vows are redrawn at
+ * 64x64 in the map-pickup style ({@link ICONS_64}, sets `art/sets/icons-64*`,
+ * beads bzc.233-238); bead bzc.241 dropped their 32 px symbols, so those
+ * kinds have 64 px files only (and a 32 px fallback for unknown ids).
  *
  * Look icons up by content id with {@link iconFor}; ids are the catalogue
  * names in kebab case ({@link contentId}). An id without its own icon gets
@@ -138,7 +138,10 @@ export const ICON_MISSING: Readonly<Record<IconKind, readonly string[]>> = {
   school: [],
 };
 
-/** Folder under public/assets/icons/ per kind. */
+/**
+ * Folder under public/assets/icons/ per kind; a kind with 64 px redraws
+ * keeps its files under `<folder>-64/`.
+ */
 const FOLDER: Readonly<Record<IconKind, string>> = {
   spell: "spells",
   artifact: "artifacts",
@@ -170,12 +173,11 @@ function iconAsset(
 
 /**
  * Content ids redrawn at 64 x 64 (bead bzc.233, docs/art/classes/icons.md
- * "Icons at 64 px"), files under `<folder>-64/`. `iconFor` prefers these;
- * the id's 32 px symbol stays in {@link ICON_ASSETS} (`iconFor(kind, id, 32)`)
- * until the batch has redrawn the whole family. Skills, feats and vows are
- * all redrawn (bead bzc.237, set `art/sets/icons-64-heroes`), and so are
- * spells (bead bzc.238, set `art/sets/icons-64-spells`) and artifacts (bead
- * bzc.236, set `art/sets/icons-64-artifacts`).
+ * "Icons at 64 px"), files under `<folder>-64/`: every skill, feat and vow
+ * (bead bzc.237, set `art/sets/icons-64-heroes`), spell (bead bzc.238, set
+ * `art/sets/icons-64-spells`) and artifact (bead bzc.236, set
+ * `art/sets/icons-64-artifacts`). A kind listed here has no 32 px symbols
+ * (dropped in bead bzc.241); the others keep theirs in {@link ICON_ASSETS}.
  */
 export const ICONS_64: Readonly<Partial<Record<IconKind, readonly string[]>>> =
   {
@@ -416,8 +418,13 @@ export const ICONS_64: Readonly<Partial<Record<IconKind, readonly string[]>>> =
     ],
   };
 
-/** Every 32 px content icon. */
-export const ICON_ASSETS: readonly IconAsset[] = ICON_KINDS.flatMap((kind) =>
+/**
+ * Every 32 px content icon: the kinds without 64 px redraws (conditions,
+ * ground, stats and school emblems).
+ */
+export const ICON_ASSETS: readonly IconAsset[] = ICON_KINDS.filter(
+  (kind) => ICONS_64[kind] === undefined,
+).flatMap((kind) =>
   iconIds(kind)
     .filter((id) => !ICON_MISSING[kind].includes(id))
     .map((id) => iconAsset(kind, id, FOLDER[kind], 32)),
@@ -555,10 +562,11 @@ export type IconSize = 16 | 32 | 64;
  * The icon of a piece of content, by kind and content id or catalogue name
  * ("bramble-row" or "Bramble Row"). Unknown ids and ids without an icon
  * resolve to the kind's fallback (`fallback: true`); this never throws.
- * By default the largest file: the 64 px redraw where one exists
- * ({@link ICONS_64}), else the 32 px symbol. `size: 16` asks for the 16 px
- * overlay variant where one exists (conditions), `size: 32` for the 32 px
- * symbol; both otherwise return the default.
+ * Each content id has one icon file: the 64 px redraw for the kinds of
+ * {@link ICONS_64}, the 32 px symbol for the others. `size: 16` asks for the
+ * 16 px overlay variant where one exists (conditions), `size: 16` or `32`
+ * for a creature page's 32 px take where one exists (War Paint); otherwise
+ * the size is ignored.
  */
 export function iconFor(
   kind: IconKind,
@@ -598,7 +606,6 @@ export function iconFor(
   const key = `${kind}:${id}`;
   const own =
     (size === 16 ? SMALL_BY_ID.get(key) : undefined) ??
-    (size === 16 || size === 32 ? BY_KIND_ID.get(key) : undefined) ??
     LARGE_BY_ID.get(key) ??
     BY_KIND_ID.get(key);
   const frameId = content?.frame ?? null;

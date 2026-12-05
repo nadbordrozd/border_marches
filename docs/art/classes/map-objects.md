@@ -223,8 +223,9 @@ style image, 40 x 40, one call of 25+ candidates each) with the layers
 letters and platforms, and these are a cloth and a bag with a question
 mark). 2 calls, US$0.24.
 
-- A loose artifact is drawn as **the artifact itself**: its own 32 px icon
-  (`public/assets/icons/artifacts`, `iconFor("artifact", id)`) at 1:1,
+- A loose artifact is drawn as **the artifact itself**: its own icon
+  (`iconFor("artifact", id)`; the 32 px symbol at first, the 64 px redraw
+  under `public/assets/icons/artifacts-64` since bead bzc.236) at 1:1,
   resting on a flat purple oval cloth with a gold rim
   (`artifact-cloth.png`, 38 x 17, from `cloth-a#0`): the cloth's foot on
   the pickup seat (22 px above the cell's bottom), the icon's bottom edge

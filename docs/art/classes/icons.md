@@ -27,9 +27,11 @@ Since bead `border_marches-bzc.233` artifacts, spells and skills (and,
 since bead `bzc.237`, feats and vows) are being redrawn at **64 x 64** in
 the map-pickup style, sets `art/sets/icons-64` and `icons-64-heroes`,
 files under `public/assets/icons/<kind>-64/`: see
-[Icons at 64 px](#icons-at-64-px-bead-border_marches-bzc233). The rest of
-this file describes the 32 px symbols, which stay for every id not yet
-redrawn.
+[Icons at 64 px](#icons-at-64-px-bead-border_marches-bzc233). Every id of
+those five kinds is redrawn, and bead `bzc.241` dropped their 32 px
+outputs. The rest of this file describes the 32 px symbols, which stay for
+conditions, ground, stats, school emblems, the fallbacks, the shell marker
+and War Paint's page take.
 
 ## Geometry
 
@@ -375,11 +377,13 @@ are shaded little illustrations. Before shots: `.orchestration/icons/before/`.
 - Frames stay code, unchanged: the same frame colours, its border and bevel
   measured in the box's pixels, so a framed 64 px icon in a 32 px box has
   the same frame as a 32 px symbol.
-- The id's 32 px symbol stays in the manifest (`iconFor(kind, id, 32)`)
-  and its old set keeps its output, so mixed families look the same as
-  before wherever an id is not redrawn yet; `iconFor` picks the 64 px file
-  where one exists (`ICONS_64` in `src/assets/icons.ts`). Once a whole
-  family is redrawn its 32 px outputs can be dropped (a follow-up).
+- While a family was part-redrawn, the id's 32 px symbol stayed in the
+  manifest and its old set kept its output; `iconFor` picks the 64 px file
+  where one exists (`ICONS_64` in `src/assets/icons.ts`). With every
+  artifact, spell, skill, feat and vow redrawn, bead `bzc.241` dropped
+  their 32 px outputs (225 files): the old sets keep their recipes,
+  records, verdicts and masters as history, and `iconFor(kind, id, 32)`
+  returns the 64 px file for those kinds.
 - Keyword boxes draw icons at 16 px (conditions, ground, schools, stats);
   none of the three families appears there. A 64 px icon must not be put
   in a 16 px box (a 4:1 shrink); ask for `size: 16` instead.
@@ -736,8 +740,8 @@ and light); screenshots `.orchestration/icons-spells/shots-dpr1/` and
 Every artifact (95: the three samples above and 92 new) has a 64 px icon,
 in its own set `art/sets/icons-64-artifacts` (the samples stay in
 `icons-64`), files under `public/assets/icons/artifacts-64/`, listed in
-`ICONS_64`. The 32 px symbols stay in `icons-artifacts` for
-`iconFor("artifact", id, 32)`.
+`ICONS_64`. The 32 px symbols of `icons-artifacts` were dropped by bead
+`bzc.241` (their masters stay as history).
 
 - Recipe: the stable recipe above, unchanged; 23 batch calls of four
   objects each (`artifacts-a` to `-w`), each object with its colours and
