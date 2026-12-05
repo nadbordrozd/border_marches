@@ -8,7 +8,7 @@
 import { GROUND_FAMILY } from "./ground-family";
 import type { ArtGround } from "./ground-family";
 import type { GroundTerrain, ImageAsset } from "./manifest";
-import type { PeakTier } from "../render/map/peaks";
+import type { PeakClip, PeakTier } from "../render/map/peaks";
 
 /**
  * The mountain family of a ground: its art family (ground-family.ts), except
@@ -34,6 +34,8 @@ export interface PeakAsset extends ImageAsset {
   readonly terrain: PeakFamily;
   readonly tier: PeakTier;
   readonly index: number;
+  /** A side whose art runs off the image ({@link PEAK_CLIPPED}). */
+  readonly clipped?: PeakClip;
 }
 
 /** [terrain, tier, index, w, h] of every peak (file <tier>-<index>.png). */
@@ -291,7 +293,8 @@ const PEAK_ROWS: readonly (readonly [
   ["grass", "massif", 5, 147, 60],
   ["grass", "massif", 6, 147, 57],
   ["grass", "massif", 7, 147, 64],
-  ["steppe", "massif", 1, 142, 89],
+  // Bead bzc.167: steppe massif 1 (take steppe-a#2) is retired, a clipped
+  // subject whose right flank ended in a straight 40 px wall.
   ["steppe", "massif", 2, 156, 67],
   ["steppe", "massif", 3, 154, 82],
   ["steppe", "massif", 4, 161, 81],
@@ -485,17 +488,39 @@ const PEAK_ROWS: readonly (readonly [
   ["frosting", "foothill", 10, 48, 28],
 ];
 
+/**
+ * The peaks whose art runs off the image on a side (bead bzc.167): the
+ * outermost painted column holds a straight run of 8 rows or more of rock
+ * or slope, not outline, so that side ends in a vertical cut. The placer
+ * keeps that side's corner inside the range (peaks.ts). A sprite cut worse
+ * than 24 rows is retired instead (steppe massif 1, a 40 px wall);
+ * tests/render/peaks.test.ts checks this list against the art.
+ */
+export const PEAK_CLIPPED: Readonly<Record<string, PeakClip>> = {
+  "peak-grass-summit-5": "both",
+  "peak-grass-summit-6": "both",
+  "peak-grass-summit-8": "right",
+  "peak-snow-massif-1": "left",
+  "peak-snow-massif-2": "right",
+  "peak-frosting-massif-1": "right",
+};
+
 export const PEAK_ASSETS: readonly PeakAsset[] = PEAK_ROWS.map(
-  ([terrain, tier, index, w, h]) => ({
-    key: `peak-${terrain}-${tier}-${index}`,
-    path: `assets/terrain/peaks/${terrain}/${tier}-${index}.png`,
-    w,
-    h,
-    category: "peak",
-    terrain,
-    tier,
-    index,
-  }),
+  ([terrain, tier, index, w, h]) => {
+    const key = `peak-${terrain}-${tier}-${index}`;
+    const clipped = PEAK_CLIPPED[key];
+    return {
+      key,
+      path: `assets/terrain/peaks/${terrain}/${tier}-${index}.png`,
+      w,
+      h,
+      category: "peak",
+      terrain,
+      tier,
+      index,
+      ...(clipped === undefined ? {} : { clipped }),
+    };
+  },
 );
 
 /**

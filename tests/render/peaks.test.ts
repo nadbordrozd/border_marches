@@ -12,6 +12,7 @@ import type { GroundTerrain } from "../../src/assets/manifest.ts";
 import {
   PEAK_ASSETS,
   PEAK_BORROW,
+  PEAK_CLIPPED,
   PEAK_FAMILY,
   peaksOf,
 } from "../../src/assets/peaks.ts";
@@ -38,13 +39,17 @@ import {
   featuredCells,
   peakTable,
 } from "../../src/render/map/scene.ts";
-import { paintsAsMassif, toneRgba } from "../../src/render/map/peak-paint.ts";
+import {
+  PEAK_TONE,
+  paintsAsMassif,
+  toneRgba,
+} from "../../src/render/map/peak-paint.ts";
 
 const CELL = CELL_PX;
 const PUBLIC = join(import.meta.dirname, "..", "..", "public");
 
-/** Alpha of a baked studio PNG (8-bit RGBA, filter 0 rows). */
-function alphaOf(path: string): { w: number; h: number; alpha: Uint8Array } {
+/** Pixels of a baked studio PNG (8-bit RGBA, filter 0 rows). */
+function rgbaOf(path: string): { w: number; h: number; rgba: Uint8Array } {
   const file = readFileSync(join(PUBLIC, path));
   let at = 8;
   let w = 0;
@@ -61,11 +66,54 @@ function alphaOf(path: string): { w: number; h: number; alpha: Uint8Array } {
     at += 12 + length;
   }
   const raw = inflateSync(Buffer.concat(idat));
+  const rgba = new Uint8Array(w * h * 4);
+  for (let y = 0; y < h; y += 1)
+    rgba.set(
+      raw.subarray(y * (w * 4 + 1) + 1, (y + 1) * (w * 4 + 1)),
+      y * w * 4,
+    );
+  return { w, h, rgba };
+}
+
+/** Alpha of a baked studio PNG. */
+function alphaOf(path: string): { w: number; h: number; alpha: Uint8Array } {
+  const { w, h, rgba } = rgbaOf(path);
   const alpha = new Uint8Array(w * h);
+  for (let i = 0; i < w * h; i += 1) alpha[i] = rgba[i * 4 + 3] ?? 0;
+  return { w, h, alpha };
+}
+
+/**
+ * The longest straight run down the outermost painted column on each side
+ * of a peak image, counting only paint that is not outline (bead bzc.167):
+ * a drawn side ends in its dark line or meets the edge in a corner, while
+ * art that runs off the image leaves a vertical cut of rock or slope.
+ */
+function sideCuts(path: string): { left: number; right: number } {
+  const { w, h, rgba } = rgbaOf(path);
+  const paint = (x: number, y: number): boolean => {
+    const o = (y * w + x) * 4;
+    const grey = 0.3 * rgba[o]! + 0.59 * rgba[o + 1]! + 0.11 * rgba[o + 2]!;
+    return rgba[o + 3]! > 128 && grey >= PEAK_TONE.outlineGrey;
+  };
+  let x0 = w;
+  let x1 = -1;
   for (let y = 0; y < h; y += 1)
     for (let x = 0; x < w; x += 1)
-      alpha[y * w + x] = raw[y * (w * 4 + 1) + 1 + x * 4 + 3] ?? 0;
-  return { w, h, alpha };
+      if (rgba[(y * w + x) * 4 + 3] !== 0) {
+        x0 = Math.min(x0, x);
+        x1 = Math.max(x1, x);
+      }
+  const run = (x: number): number => {
+    let best = 0;
+    let now = 0;
+    for (let y = 0; y < h; y += 1) {
+      now = paint(x, y) ? now + 1 : 0;
+      best = Math.max(best, now);
+    }
+    return best;
+  };
+  return { left: run(x0), right: run(x1) };
 }
 
 const MASKS = new Map(PEAK_ASSETS.map((p) => [p.key, alphaOf(p.path)]));
@@ -79,6 +127,7 @@ function rangeMap(rows: readonly string[], terrain: GroundTerrain): GameMap {
       const cell = map.cells[y * width + x]!;
       cell.terrain = c === "~" ? "water" : terrain;
       if (c === "M") cell.obstacle = "mountain";
+      if (c === "F") cell.obstacle = "forest";
       if (c === "#") cell.road = true;
     }),
   );
@@ -150,6 +199,97 @@ describe("peak assets", () => {
     }
   });
 });
+
+describe("peak sides (bead bzc.167)", () => {
+  it("lists every sprite whose art runs off its image, and none worse than 24 rows", () => {
+    const found: Record<string, string> = {};
+    for (const asset of PEAK_ASSETS) {
+      const { left, right } = sideCuts(asset.path);
+      // A cut this tall is a clipped subject: retired, not placed with care.
+      expect(Math.max(left, right), asset.key).toBeLessThanOrEqual(24);
+      const side =
+        left >= 8 && right >= 8
+          ? "both"
+          : left >= 8
+            ? "left"
+            : right >= 8
+              ? "right"
+              : undefined;
+      if (side !== undefined) found[asset.key] = side;
+    }
+    expect(found).toEqual(PEAK_CLIPPED);
+    for (const asset of PEAK_ASSETS)
+      expect(asset.clipped, asset.key).toBe(PEAK_CLIPPED[asset.key]);
+  });
+
+  // Cartographer's Folly, column 10, rows 39-41: a range whose east side
+  // is a wood. Every peak used to stop within its foot's inset of the wood's
+  // cell edge, so their sides stood in one vertical line.
+  const BESIDE_WOOD = [
+    "..............",
+    "..MMMMMMFFFF..",
+    "..MMMMMMFFFF..",
+    "..MMMMMMFFFF..",
+    "..MMMMMMFFFF..",
+    "..MMMMMMFFFF..",
+    "..............",
+  ];
+  const WALL = 8 * CELL;
+
+  it("lets the flanks of a range run in among the trees of a wood beside it", () => {
+    for (const terrain of ["steppe", "snow", "grass"] as const) {
+      const map = rangeMap(BESIDE_WOOD, terrain);
+      const field = buildPeakField(map);
+      const peaks = placePeaks(field, PEAK_SPRITES);
+      const reach = peaks
+        .filter((p) => p.baseY > CELL * 2 && p.baseY < CELL * 6)
+        .map((p) => p.x + p.w - WALL);
+      // Before bead bzc.167 no side passed the wall by more than the
+      // foot's inset (15 px on a summit).
+      expect(Math.max(...reach), terrain).toBeGreaterThan(20);
+      // ...and the sides along the wall no longer share one line.
+      const along = reach.filter((r) => r > -8);
+      expect(Math.max(...along) - Math.min(...along), terrain).toBeGreaterThan(
+        20,
+      );
+      // The foot itself never stands in the wood.
+      for (const p of peaks)
+        expect(field.wood[cellOfFoot(map, p)], p.key).toBe(0);
+    }
+  });
+
+  it("keeps a clipped side's corner on rock inside the range", () => {
+    let seen = 0;
+    for (const terrain of ["grass", "snow", "frosting"] as const)
+      for (const rows of [RANGE, BESIDE_WOOD]) {
+        const map = rangeMap(rows, terrain);
+        const field = buildPeakField(map);
+        for (const p of placePeaks(field, PEAK_SPRITES)) {
+          const clip = PEAK_CLIPPED[p.key];
+          if (clip === undefined) continue;
+          seen += 1;
+          const right = p.x + p.w - 1;
+          const corners =
+            clip === "both" ? [p.x, right] : clip === "left" ? [p.x] : [right];
+          for (const cx of corners) {
+            const i =
+              Math.floor((p.baseY - 3) / CELL) * map.width +
+              Math.floor(cx / CELL);
+            expect(field.rock[i], p.key).toBe(1);
+            expect(
+              peakDepth(field, cx, p.baseY - 3),
+              p.key,
+            ).toBeGreaterThanOrEqual(0);
+          }
+        }
+      }
+    expect(seen).toBeGreaterThan(0);
+  });
+});
+
+/** Row-major index of the cell under a peak's foot centre. */
+const cellOfFoot = (map: GameMap, p: PlacedPeak): number =>
+  Math.floor((p.baseY - 3) / CELL) * map.width + Math.floor(p.baseX / CELL);
 
 describe("massifs (bead xaj.32)", () => {
   const FAMILIES = [

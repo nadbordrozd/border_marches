@@ -225,21 +225,6 @@
       ]
     },
     {
-      "path": "public/assets/terrain/peaks/steppe/massif-1.png",
-      "from": "steppe-a#2",
-      "width": 142,
-      "height": 89,
-      "steps": [
-        {
-          "op": "crop",
-          "x": 9,
-          "y": 13,
-          "width": 142,
-          "height": 89
-        }
-      ]
-    },
-    {
       "path": "public/assets/terrain/peaks/badlands/massif-1.png",
       "from": "badlands-a#0",
       "width": 138,

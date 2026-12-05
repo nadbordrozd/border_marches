@@ -23,7 +23,13 @@
  *   ranges exactly as bead xaj.32 did.
  * - THE FAMILY of a peak is the ground under its foot; a hard change between
  *   two terrains is allowed.
- * - FEET RULE: never on a road, an object, an entrance or water.
+ * - FEET RULE: never on a road, an object, an entrance or water. The foot's
+ *   centre stands on rock or free ground; its two ends may reach into a wood
+ *   (bead bzc.167), so a range meets a forest with ragged flanks rather than
+ *   a straight line of peak sides along the wood's cell edge.
+ * - CLIPPED SIDES (bead bzc.167): a sprite whose art runs off its image on a
+ *   side (PEAK_CLIPPED) stands with that side's corner on rock inside the
+ *   outline, so its straight edge is never the range's edge.
  * - HEIGHT CAP: a peak rises at most PEAKS.capPx above the top edge of the
  *   northernmost Mountain cell of its column, and at most PEAKS.objectRisePx
  *   into a cell holding an object.
@@ -72,7 +78,16 @@ export interface PeakSprite {
   readonly w: number;
   readonly h: number;
   readonly tier: PeakTier;
+  /**
+   * A side whose art runs off the take's edge (bead bzc.167,
+   * assets/peaks.ts PEAK_CLIPPED): that side's corner stands inside the
+   * range, so its straight edge stays among the other peaks.
+   */
+  readonly clipped?: PeakClip;
 }
+
+/** The side of a peak sprite whose art runs off its image. */
+export type PeakClip = "left" | "right" | "both";
 
 export type PeakTable = Readonly<Record<GroundTerrain, readonly PeakSprite[]>>;
 
@@ -399,14 +414,33 @@ function fit(
   // Inside the map: nothing hangs over the sky beyond its rim.
   if (x < 0 || y < 0 || right >= field.width * CELL) return null;
   if (baseY > field.height * CELL) return null;
-  // The foot stands on rock or free ground only.
+  // The foot stands on rock or free ground only; its two ends may also
+  // reach into a wood (bead bzc.167), so beside a forest the flanks run in
+  // among the trees by as much as each sprite's width gives, instead of
+  // every peak stopping a few pixels past the wood's cell edge in one
+  // straight vertical line.
   const footY = baseY - 3;
   const inset = Math.max(4, Math.round(sprite.w * 0.14));
-  for (const fx of [x + inset, Math.round(bx), right - inset]) {
+  const feet = [x + inset, Math.round(bx), right - inset] as const;
+  for (const [k, fx] of feet.entries()) {
     const ok =
       cellIs(field.rock, field, fx, footY) ||
-      cellIs(field.open, field, fx, footY);
+      cellIs(field.open, field, fx, footY) ||
+      (k !== 1 && cellIs(field.wood, field, fx, footY));
     if (!ok) return null;
+  }
+  // A side whose art runs off the image (bead bzc.167) keeps its corner on
+  // rock inside the outline, where the other peaks stand round it.
+  const clip = sprite.clipped;
+  if (clip !== undefined) {
+    const corners =
+      clip === "both" ? [x, right] : clip === "left" ? [x] : [right];
+    for (const cx of corners)
+      if (
+        !cellIs(field.rock, field, cx, footY) ||
+        peakDepth(field, cx, footY) < 0
+      )
+        return null;
   }
   // A massif stands wholly inside its range: its whole foot on rock cells,
   // inside the outline, so its broad lower slopes never spread over a

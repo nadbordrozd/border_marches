@@ -328,6 +328,7 @@ export function peakTable(chunky: boolean): PeakTable {
           w: p.w,
           h: p.h,
           tier: p.tier,
+          ...(p.clipped === undefined ? {} : { clipped: p.clipped }),
         })),
     ]),
   ) as Record<GroundTerrain, PeakSprite[]>;

@@ -78,7 +78,7 @@ PixelLab calls. Every take has a verdict in `art/sets/peaks/verdicts.json`.
 
 The fourth tier, `massif` (bead xaj.32), is the studio set
 `art/sets/range-massifs` (layer `class-massif`), files
-`public/assets/terrain/peaks/<terrain>/massif-<n>.png`: 50 accepted of 72
+`public/assets/terrain/peaks/<terrain>/massif-<n>.png`: 49 accepted of 72
 takes in 18 calls (US$2.08; bead bzc.140 added 15 of 20 takes in 5 calls,
 US$0.58), generated at 160 x 112 or 168 x 104 (four candidates a call) and
 cropped to about 131-161 x 45-89.
@@ -86,7 +86,7 @@ cropped to about 131-161 x 45-89.
 | Family | Massifs | Shape |
 | --- | ---: | --- |
 | Grass | 7 | rounded and twin green summits on long ridges, some with grey rocky crowns, slopes in the meadow's own green |
-| Steppe | 5 | jagged tan rock summits over a straw-grass foot |
+| Steppe | 4 | jagged tan rock summits over a straw-grass foot (massif 1 retired by bzc.167: a clipped subject) |
 | Badlands | 7 | flat-topped buttes and mesas on one strata ridge over a red scree skirt (4-7 redrawn by bzc.209, set `badlands-high`) |
 | Snow | 5 | snow-capped twin and triple summits over a snowfield foot |
 | Sand | 7 | sandstone mesas, spires and wind-carved knobs over drifted sand |
@@ -248,6 +248,17 @@ grass range it came from where the two meet.
 - Rejected on sight: clipped subjects, crater tops seen from above, terraced
   "cake" shapes, column stripes (noise in a crowd), arches, built-looking
   boxes and anything that reads as a tree or a bush.
+- Clipped sides (bead bzc.167): a side whose outermost painted column runs
+  straight down 8 rows or more of rock or slope (not outline) is a cut.
+  Up to 24 rows the sprite stays, listed in `PEAK_CLIPPED`, and the placer
+  keeps that corner on rock inside the range; a taller cut is a clipped
+  subject and is retired (steppe massif 1, a 40 px wall that showed as a
+  vertical cut wherever it stood on a range's east side). The test in
+  `tests/render/peaks.test.ts` measures every sprite against the list.
+- Beside a wood a peak's foot centre stays on rock or free ground, but the
+  two ends of its foot may stand in the wood (bead bzc.167), so a range's
+  flanks run in among the trees instead of every side stopping on the
+  wood's cell edge in one straight line.
 
 ## Recipe
 
