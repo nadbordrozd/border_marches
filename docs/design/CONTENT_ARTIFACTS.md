@@ -119,9 +119,16 @@ A hero wears at most one Marvel. Each piece is a Wonder by grade, worth
 6000; an assembled Marvel is worth 20000 and takes the slot shown. A
 Marvel assembled from a cursed piece is cursed (RULES_V2 4.5).
 
+Since bead bzc.245 every Marvel is a great artifact, clearly above any
+Wonder: its rule switch plus a large bonus (up to +10 primary stats, or
+an army-wide effect that lasts the whole battle). The user: "the game
+should have great super powerful artifacts", guarded by tier 6
+creatures. Its text in the game is one plain sentence with its numbers,
+given below as **Rule**; section 10 lists the change.
+
 ### The Second Left Glove
 
-Slot: Ring. Value 20000. Rule switch: Your hero may cast twice per round; the second page must be of a school opposed to the first.
+Slot: Ring. Value 20000. **Rule:** +4 Power and +4 Lore, and your hero may cast two pages every round if the second is of a different school from the first. Rule switch: a second cast in every round, of any school other than the first's.
 
 | Piece                  | Slot  | Value | Form          | Rule                                                                                                                        |
 | ---------------------- | ----- | ----- | ------------- | --------------------------------------------------------------------------------------------------------------------------- |
@@ -131,7 +138,7 @@ Slot: Ring. Value 20000. Rule switch: Your hero may cast twice per round; the se
 
 ### The Hourglass with No Bottom
 
-Slot: Pocket. Value 20000. Cursed, because the Upper Bulb is. Rule switch: Clocks on conditions on your stacks do not tick, Holds excepted: boons and debts alike.
+Slot: Pocket. Value 20000. Cursed, because the Upper Bulb is. **Rule:** Every stack of yours has +2 Speed and is Hastened all battle, and no condition on your stacks counts down, banes and debts included (Holds still do). Stack stats: +2 Speed for every stack. Battle start: every stack of yours starts Hastened, clockless. Rule switch: clocks on conditions on your stacks do not tick, Holds excepted: boons, banes and debts alike (the drawback).
 
 | Piece                       | Slot   | Value | Form        | Rule                                                                    |
 | --------------------------- | ------ | ----- | ----------- | ----------------------------------------------------------------------- |
@@ -141,7 +148,7 @@ Slot: Pocket. Value 20000. Cursed, because the Upper Bulb is. Rule switch: Clock
 
 ### Treaty Ink
 
-Slot: Pocket. Value 20000. Rule switch: When a linked stack dies, its end of the link passes to the nearest living stack, friend or foe.
+Slot: Pocket. Value 20000. **Rule:** All battle, damage to your strongest stack goes to the strongest enemy stack (a Scapegoat link), and when a linked stack dies its end jumps to the nearest living stack, friend or foe. Battle start: your strongest stack starts with a Scapegoat link to the strongest enemy stack, clockless. Rule switch: when a linked stack dies, its end of the link passes to the nearest living stack, friend or foe.
 
 | Piece                   | Slot   | Value | Form         | Rule                                                                                                    |
 | ----------------------- | ------ | ----- | ------------ | ------------------------------------------------------------------------------------------------------- |
@@ -151,7 +158,7 @@ Slot: Pocket. Value 20000. Rule switch: When a linked stack dies, its end of the
 
 ### The Unspent Page
 
-Slot: Neck. Value 20000. Rule switch: One page, chosen on the map when the Marvel is put on, is never spent; it still costs mana and a cast.
+Slot: Neck. Value 20000. **Rule:** +5 Power and +5 Lore, and one page you pick when you put this on is never spent in battle (it still costs mana and the round's cast). Rule switch: one page, chosen on the map when the Marvel is put on, is never spent; it still costs mana and a cast.
 
 | Piece                   | Slot   | Value | Form          | Rule                                                                                                  |
 | ----------------------- | ------ | ----- | ------------- | ----------------------------------------------------------------------------------------------------- |
@@ -205,7 +212,8 @@ ones this catalogue uses, artifacts, feats and vows together.
 
 | Switch                                                         | Used by                                                                                                         | Bound by                           |
 | -------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- | ---------------------------------- |
-| Second cast in a round, of a school opposed to the first       | The Second Left Glove; round 1 only: The Glove's Thumb                                                          | Casts 2 per round (RULES_V2 1.11)  |
+| Second cast in a round, of a school other than the first's     | The Second Left Glove (bead bzc.245; it was opposed only)                                                       | Casts 2 per round (RULES_V2 1.11)  |
+| Second cast in round 1, of a school opposed to the first       | The Glove's Thumb                                                                                               | Casts 2 per round (RULES_V2 1.11)  |
 | Second cast in round 1, any school                             | Vow of the Opening                                                                                              | Casts 2 per round                  |
 | The first scroll each battle does not use the cast             | Packrat rank 3                                                                                                  | Casts 2 per round                  |
 | Clocks on conditions on own stacks do not tick, Holds excepted | The Hourglass with No Bottom; banes only: The Upper Bulb; boons on the strongest stack only: The Lower Bulb     | Never Holds                        |
@@ -275,3 +283,42 @@ grades say what kind of rule an artifact has, tiers how strong it is.
 | The three 6000 Wonders are Legendary with the pieces | They are rated as high as a piece; a piece's set is worth more, but one piece alone does what a Wonder does      |
 | Cursed Wonders are Grand                             | Their bonuses (up to +8 stats) are Legendary-sized; their drawbacks bring them down to a Wonder's value          |
 | Consumables are Minor                                | One use; the dearest (Letter of Safe Conduct, 1200) is still worth less than a +2 Trinket                        |
+
+## 10. Marvels made great (bead bzc.245)
+
+The user: "guardians guarding great artifacts (the game should have great
+super powerful artifacts) should be tier 6 creatures that will give you
+trouble well into month 2." A Marvel takes three pieces, each behind
+such a guard, so each Marvel now changes the game. Each keeps its rule
+switch (its pieces still make sense) and adds a bonus no Wonder comes
+near: the strongest Wonders are +4 Attack and +4 Defense with a curse
+(the Albatross) or Warded 30 on every stack for 3 rounds (the Umbrella
+of State).
+
+| Marvel                       | Before                                                      | After                                                                                                     |
+| ---------------------------- | ----------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| The Second Left Glove        | A second page each round, of a school opposed to the first  | **+4 Power, +4 Lore**, and a second page every round of any other school                                  |
+| The Hourglass with No Bottom | Clocks on your stacks' conditions do not tick (cursed)      | **Every stack +2 Speed and Hastened all battle**; the clocks still do not tick (cursed)                   |
+| Treaty Ink                   | A dying stack's link end passes to the nearest living stack | **Your strongest stack's damage goes to the strongest enemy stack all battle** (Scapegoat); links pass on |
+| The Unspent Page             | One chosen page is never spent                              | **+5 Power, +5 Lore**, and one chosen page is never spent                                                 |
+
+| Decision                                                                    | Why                                                                                                                                                 |
+| --------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Keep each switch and add to it, rather than new Marvels                     | The pieces are parts of the switch (RULES_V2 4.5); the named maps place them by name                                                                |
+| Two caster Marvels, two army Marvels                                        | A might hero wants the Hourglass or Treaty Ink, a magic hero the Glove or the Page; each is the best thing its hero can wear                        |
+| The Glove's second page: any other school, every round                      | Opposed-only (two schools of four) made it a puzzle few books could use; "a different school" is still the stated restriction RULES_V2 4.6 asks for |
+| The Hourglass's boons are clockless                                         | Under its own switch a clocked boon would never end anyway; clockless says so plainly                                                               |
+| Treaty Ink's link is clockless                                              | The Unsigned Treaty (a piece) is the 1-round version; the Marvel holds for the battle, which is what makes it worth three guards                    |
+| Values stay 20000 and the tier stays Legendary                              | Value sizes guards and trade; a Marvel never lies on a map whole (only its pieces do), and Legendary is already the top tier                        |
+| Only existing effect kinds, and one new switch (`second-cast-other-school`) | Stat, stack-stats and battle-start rules already work for artifacts; the Glove's new switch is three lines in `secondCastError`                     |
+
+Where they lie: a Marvel is never placed whole; its pieces are Legendary
+(tier 4, section 9), so a loose piece lies only in the deepest zones,
+two days or more from every start, under a guard raised to the
+**legendary** prize class (`TIER_GUARD_CLASS[4]` in
+`src/data/guardClasses.ts`, the strongest class);
+`tests/core/game/marvels.test.ts` holds every Marvel and piece to that
+class. Pieces inside banks (the Keeper's Vault, the large Landfall Wreck,
+the Kraken's Deep) are guarded by the bank's own class by value instead
+(section 9 counts what a hero picks up, not a bank's hoard), and a seer
+hut may pay one as a quest reward.

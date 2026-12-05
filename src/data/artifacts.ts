@@ -712,8 +712,8 @@ const ROWS: ArtifactDef[] = [
     "the-second-left-glove",
     "The Second Left Glove",
     "ring",
-    "Your hero may cast two pages a round, if the second is of a school opposed to the first.",
-    [sw("second-cast-opposed")],
+    "+4 Power and +4 Lore, and your hero may cast two pages every round if the second is of a different school from the first.",
+    [stat("power", 4), stat("lore", 4), sw("second-cast-other-school")],
     ["the-gloves-thumb", "the-gloves-lining", "the-odd-cufflink"],
   ),
   piece(
@@ -744,8 +744,12 @@ const ROWS: ArtifactDef[] = [
     "the-hourglass-with-no-bottom",
     "The Hourglass with No Bottom",
     "pocket",
-    "Conditions on your stacks never count down, boons, banes and debts alike. Holds still count down.",
-    [sw("own-clocks-frozen")],
+    "Every stack of yours has +2 Speed and is Hastened all battle, and no condition on your stacks counts down, banes and debts included (Holds still do).",
+    [
+      { kind: "stack-stats", speed: 2 },
+      start("own", "all", "hastened", null),
+      sw("own-clocks-frozen"),
+    ],
     ["the-upper-bulb", "the-lower-bulb", "a-pinch-of-sand"],
     { cursed: true },
   ),
@@ -779,8 +783,13 @@ const ROWS: ArtifactDef[] = [
     "treaty-ink",
     "Treaty Ink",
     "pocket",
-    "When a linked stack dies, its end of the link jumps to the nearest living stack, friend or foe.",
-    [sw("link-passes")],
+    "All battle, damage to your strongest stack goes to the strongest enemy stack (a Scapegoat link), and when a linked stack dies its end jumps to the nearest living stack, friend or foe.",
+    [
+      start("own", "strongest", "scapegoat", null, {
+        linkTo: { side: "enemy", selector: "strongest" },
+      }),
+      sw("link-passes"),
+    ],
     ["the-quill", "the-blotter", "the-unsigned-treaty"],
   ),
   piece(
@@ -815,8 +824,8 @@ const ROWS: ArtifactDef[] = [
     "the-unspent-page",
     "The Unspent Page",
     "neck",
-    "Pick one page when you put this on: it is never spent. It still costs mana and uses the round's cast.",
-    [sw("unspent-page")],
+    "+5 Power and +5 Lore, and one page you pick when you put this on is never spent in battle (it still costs mana and the round's cast).",
+    [stat("power", 5), stat("lore", 5), sw("unspent-page")],
     ["the-torn-corner", "bookbinders-thread", "the-missing-page"],
   ),
   piece(

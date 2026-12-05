@@ -179,9 +179,10 @@ export function timesSpent(magic: SideMagic, actId: string): number {
 /**
  * Why the hero of `side`, having cast already this round, cannot cast
  * `def` again now, or null when a rule allows it (RULES_V2 1.11: at most
- * two casts a round): Packrat 3's first scroll is free; the Glove (any
- * round) and its Thumb (round 1) allow a second page of an opposed
- * school; Vow of the Opening a second of any school in round 1.
+ * two casts a round): Packrat 3's first scroll is free; the Glove allows
+ * a second page of a different school in any round (bead bzc.245), its
+ * Thumb a second of an opposed school in round 1; Vow of the Opening a
+ * second of any school in round 1.
  */
 export function secondCastError(
   state: Pick<BattleState, "sides" | "round">,
@@ -204,11 +205,15 @@ export function secondCastError(
   if (now.length === 0) return magic ? null : used;
   if (state.round === 1 && hasRule(state, side, "second-cast-round-1"))
     return null;
-  const opposedAllowed =
-    hasRule(state, side, "second-cast-opposed") ||
-    (state.round === 1 && hasRule(state, side, "second-cast-opposed-round-1"));
-  if (!opposedAllowed) return used;
   const first = now[0]?.school ?? null;
+  // The Glove: any other school (an opposed one, the Thumb's, is other).
+  if (hasRule(state, side, "second-cast-other-school"))
+    return def.school && first !== null && def.school !== first
+      ? null
+      : "the second cast this round must be of a different school from the first";
+  const opposedAllowed =
+    state.round === 1 && hasRule(state, side, "second-cast-opposed-round-1");
+  if (!opposedAllowed) return used;
   if (
     def.school &&
     first !== null &&

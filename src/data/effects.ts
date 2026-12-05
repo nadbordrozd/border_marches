@@ -75,7 +75,7 @@ export interface BattleStartRule {
  */
 export const RULE_SWITCH_IDS = [
   // Casting (core/battle/magic.ts secondCastError, engine.ts heroAct)
-  "second-cast-opposed", // The Second Left Glove
+  "second-cast-other-school", // The Second Left Glove (bead bzc.245)
   "second-cast-opposed-round-1", // The Glove's Thumb
   "second-cast-round-1", // Vow of the Opening
   "first-scroll-free", // Packrat 3

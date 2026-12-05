@@ -1038,11 +1038,11 @@ is the player's choice). A garrison has seven slots and may be empty.
 
 ### 4.2 Grades
 
-| Grade   | What its rules may be                                                                                                                | Value (for guards, trade and the AI) |
-| ------- | ------------------------------------------------------------------------------------------------------------------------------------ | -----------------------------------: |
-| Trinket | Stat modifiers only (4.6, form 1): at most 3 points of primary stats in total, or one 5 to 15 percent modifier, or +1 Morale or Luck |                                 2000 |
-| Wonder  | Makes or uses a condition or ground, or joins two with a trigger (forms 2 to 4)                                                      |                                 5000 |
-| Marvel  | One rule switch (form 5) in one sentence, plus optional Wonder-level rules                                                           |                                20000 |
+| Grade   | What its rules may be                                                                                                                                | Value (for guards, trade and the AI) |
+| ------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- | -----------------------------------: |
+| Trinket | Stat modifiers only (4.6, form 1): at most 3 points of primary stats in total, or one 5 to 15 percent modifier, or +1 Morale or Luck                 |                                 2000 |
+| Wonder  | Makes or uses a condition or ground, or joins two with a trigger (forms 2 to 4)                                                                      |                                 5000 |
+| Marvel  | One rule switch (form 5), plus rules that make it game-changing: large stat modifiers or Wonder-level rules (bead bzc.245); its text is one sentence |                                20000 |
 
 A Marvel piece is a Wonder by grade and value 6000. Value sizes an
 artifact's guard (set by the maps bead from GAME_DESIGN 8.3) and its price

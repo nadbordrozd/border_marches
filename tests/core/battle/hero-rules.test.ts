@@ -136,13 +136,20 @@ const totalHp = (s: BattleStack): number =>
   s.count === 0 ? 0 : (s.count - 1) * s.creature.hp + s.topHp;
 
 describe("casting rules", () => {
-  rule("second-cast-opposed", "a second page of an opposed school", () => {
-    const s0 = withRules(board(), "attacker", ["second-cast-opposed"]);
+  rule("second-cast-other-school", "a second page of another school", () => {
+    const s0 = withRules(board(), "attacker", ["second-cast-other-school"]);
     const s1 = cast(s0, "nettle", [S("d0")]).state;
+    // Hush is opposed to Bloom, Storm allied: both are other schools.
     expect(actionError(s1, castAction(s1, "hush-now", [S("d0")]))).toBeNull();
-    expect(actionError(s1, castAction(s1, "jolt", [S("d0")]))).toMatch(
-      /opposed/,
+    expect(actionError(s1, castAction(s1, "jolt", [S("d0")]))).toBeNull();
+    expect(actionError(s1, castAction(s1, "thornskin", [S("a1")]))).toMatch(
+      /different school/,
     );
+    // In a later round too (bead bzc.245: the Glove is not round 1 only).
+    const r3 = cast({ ...s0, round: 3 }, "nettle", [S("d0")]).state;
+    expect(actionError(r3, castAction(r3, "jolt", [S("d0")]))).toBeNull();
+    const s2 = cast(s1, "jolt", [S("d0")]).state;
+    expect(heroActError(s2, "attacker", "hush-now")).toMatch(/twice/);
     const plain = cast(board(), "nettle", [S("d0")]).state;
     expect(
       actionError(plain, castAction(plain, "hush-now", [S("d0")])),
@@ -214,7 +221,7 @@ describe("casting rules", () => {
 
   rule("opposed-cast-fires-up", "The Odd Cufflink", () => {
     const s0 = withRules(board(), "attacker", [
-      "second-cast-opposed",
+      "second-cast-other-school",
       "opposed-cast-fires-up",
     ]);
     const s1 = cast(s0, "nettle", [S("d0")]).state;

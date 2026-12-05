@@ -96,8 +96,10 @@ describe("magic wheel model: schools and links", () => {
     expect(model.echo).toMatch(/allied/);
     expect(model.fuel).toMatch(/opposed/);
     const names = model.opposedArtifacts.map((a) => a.name);
-    expect(names).toContain("The Second Left Glove");
-    expect(names.length).toBeGreaterThanOrEqual(4);
+    // Bead bzc.245: the assembled Glove takes any other school now; its
+    // three pieces still pay for opposed ones.
+    expect(names).toContain("The Glove's Thumb");
+    expect(names.length).toBeGreaterThanOrEqual(3);
   });
 });
 

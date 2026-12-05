@@ -1377,3 +1377,59 @@ and `tests/data/candy-data.test.ts` (weekly totals), and
 - The Lost World's auto-combat at the equal-value guard mid is 6 points
   worse than good play on the duel tool's one obstacle seed (3 over three,
   11.5); every other faction and cell is within 5.
+
+## 13. Marvels made great (bzc.245)
+
+The user: "guardians guarding great artifacts (the game should have great
+super powerful artifacts) should be tier 6 creatures that will give you
+trouble well into month 2." A Marvel takes three Legendary pieces, each
+behind the strongest prize guard, so it must pay for three such fights.
+Before this round each Marvel was its rule switch alone, worth about a
+Wonder in play. No simulation was run (none authorised); the numbers
+below are read from the rules.
+
+### 13.1 The yardsticks
+
+- **Primary stats.** +1 Attack is +5% damage (GAME_DESIGN 9.4, M = 1 +
+  0.05 x (A - D)); +1 Defense the same taken off. A hero gains one stat
+  point a level (RULES_V2 3.3), seven of ten in its class's two stats, so
+  a month 2 hero (level 12 to 15) has 8 to 12 in its best stat. Power is
+  the P of every page; Lore 10 mana each and a mana a day per 3.
+- **The best Wonders.** The Albatross, +4 Attack and +4 Defense with a
+  curse (the strongest stack Jinxed all battle); Ball and Chain, +5
+  Defense with every stack Delayed 2 rounds; the Umbrella of State,
+  Warded 30 on every stack for 3 rounds; Winter's Pocket Watch, the
+  fastest enemy Frozen 1 round.
+- **Speed.** Tiers 1 to 6 move 4 to 8 (the six factions' rosters); +2 is
+  a quarter to a half more reach, and Hastened puts a stack ahead of every
+  stack that is not.
+
+### 13.2 Old and new
+
+| Marvel                       | Old effect                                                  | New effect                                                                                                                                                               |
+| ---------------------------- | ----------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| The Second Left Glove        | A second page each round, of a school opposed to the first  | +4 Power and +4 Lore; a second page every round, of any school other than the first's (new switch `second-cast-other-school`)                                            |
+| The Hourglass with No Bottom | Clocks on your stacks' conditions do not tick (cursed)      | Every stack of yours +2 Speed (`stack-stats`) and Hastened, clockless, from the start of battle; the clocks still do not tick, banes and debts included (still cursed)   |
+| Treaty Ink                   | A dying stack's link end passes to the nearest living stack | Your strongest stack starts with a clockless Scapegoat link to the strongest enemy stack (all damage to yours is dealt to theirs as Harm); dying link ends still pass on |
+| The Unspent Page             | One chosen page is never spent                              | +5 Power and +5 Lore; one chosen page is never spent                                                                                                                     |
+
+Each is above every Wonder on its own ground: the Glove and the Page give
+8 and 10 stat points with no drawback (the Albatross 8 with one), on top
+of a switch that doubles a book's casts or repeats its best page every
+round; the Hourglass gives the whole army +2 Speed and the first move all
+battle, where the Umbrella's Warded lasts three rounds; Treaty Ink keeps
+the army's strongest stack out of harm while the enemy's strongest stack
+lives, where the Unsigned Treaty (its piece) does it for one round.
+
+### 13.3 Left open
+
+- **The battle AI casts once a round** (`src/core/battle/ai.ts`, the
+  `castRound` gate), so an AI hero gets the Glove's +4 Power and +4 Lore
+  but never its second page (nor the Glove's Thumb's or the Vow of the
+  Opening's). Follow-up for the AI.
+- **Bank-held pieces** (Keeper's Vault 16000, Kraken's Deep 16000, a
+  large Landfall Wreck 15000) are guarded by the bank classes by value
+  (great, great, strong), not the legendary prize class a loose piece
+  gets; guard strength is bead bzc.244's.
+- **The pieces are unchanged** (Wonder grade, value 6000): a piece alone
+  is still a Wonder's worth for a Legendary guard; the payoff is the set.
