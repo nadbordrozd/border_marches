@@ -14,12 +14,19 @@
  *   strip=act&act=<id>&targets=...       any hero act (Command, item)
  *   strip=creature-cast&spell=war-paint&targets=a2   the active stack's
  *                                        page (a creature caster)
+ *   strip=siege-round                    a siege's next round start: the
+ *                                        catapult's throw and the towers'
+ *                                        shots (with town=..&fort=..;
+ *                                        bead bzc.256)
  *   frames=8  t0=0  t1=1000              moments drawn (ms at speed 1)
  *   from=damage                          ... counted from the first event
  *                                        of that type (shot, damage, ...)
  *   crop=x,y,w,h                         stage rectangle (default: all;
  *                                        auto: round the action; mid: half
  *                                        way along a shot, for close-ups)
+ *   pad=N                                draw N px of the view beside the
+ *                                        stage too (crop x may then be
+ *                                        negative: a siege's catapult)
  *   reduced=1                            reduced motion
  *   label=...                            a caption
  *
@@ -47,6 +54,26 @@ import { resetFxSeed } from "../../render/fx/emit.ts";
 import { resetShotSeed } from "../../render/fx/shots.ts";
 import { resetStrikeSeed } from "../../render/fx/strikes.ts";
 import { Animator } from "./animate.ts";
+import { Draft, Resolver } from "../../core/battle/resolve.ts";
+import { siegeRoundStart } from "../../core/battle/siege-round.ts";
+
+/**
+ * A siege's next round start on its own (bead bzc.256): the round
+ * begins, the catapult throws and the towers shoot, as the engine runs
+ * it, without playing the rest of the round.
+ */
+function siegeRoundStep(state: BattleState): {
+  state: BattleState;
+  events: BattleEvent[];
+} {
+  const d = new Draft(state);
+  const fx = new Resolver(d, () => false);
+  d.round = state.round + 1;
+  d.beginStep();
+  d.emit({ type: "roundStart", round: d.round });
+  siegeRoundStart(d, fx);
+  return { state: d.toState(), events: d.events };
+}
 
 function parseTargets(raw: string | null): ActTarget[] {
   if (raw === null || raw === "" || raw === "none") return [];
@@ -234,8 +261,13 @@ export async function startFxStrip(
       (p.get("strip") ?? "cast") === "cast"
         ? withPage(state, p.get("spell") ?? "jolt")
         : state;
-    let action = buildAction(before, p);
-    let step = applyAction(before, action);
+    const siegeRound = p.get("strip") === "siege-round";
+    let action: BattleAction = siegeRound
+      ? { type: "wait", stackId: before.activeStackId ?? "" }
+      : buildAction(before, p);
+    let step = siegeRound
+      ? siegeRoundStep(before)
+      : applyAction(before, action);
     const until = p.get("until");
     if (until !== null) {
       // Play on (AI on both sides, a few actions) until the batch that
@@ -258,6 +290,9 @@ export async function startFxStrip(
       before.seed,
       before.stacks.map((s) => s.creature.id),
       drawnObstacles(before),
+      undefined,
+      {},
+      setup.town,
     );
     const background = paintBackground(art);
     // `from=<event type>`: the moments count from that event's start,
@@ -319,7 +354,8 @@ export async function startFxStrip(
       "display:block;margin:4px 8px;image-rendering:pixelated";
     const octx = out.getContext("2d");
     const stage = document.createElement("canvas");
-    stage.width = STAGE_W;
+    const pad = Math.max(0, Number(p.get("pad") ?? "0") || 0);
+    stage.width = STAGE_W + 2 * pad;
     stage.height = STAGE_H;
     const sctx = stage.getContext("2d");
     if (!octx || !sctx) throw new Error("no canvas");
@@ -352,7 +388,10 @@ export async function startFxStrip(
       peak = Math.max(peak, scene.fx.size);
       if (t >= (moments[next] ?? Infinity)) {
         sctx.setTransform(1, 0, 0, 1, 0, 0);
-        sctx.clearRect(0, 0, STAGE_W, STAGE_H);
+        sctx.clearRect(0, 0, stage.width, STAGE_H);
+        sctx.setTransform(1, 0, 0, 1, pad, 0);
+        if (pad > 0 && art.scenery)
+          sctx.drawImage(art.scenery.canvas, art.scenery.x, art.scenery.y);
         renderBattle(sctx, {
           scene,
           art,
@@ -364,7 +403,7 @@ export async function startFxStrip(
         const row = Math.floor(next / cols);
         const x = 4 + col * (cw * zoom + 4);
         const y = head + 4 + row * (ch * zoom + labelH + 4);
-        octx.drawImage(stage, cx, cy, cw, ch, x, y, cw * zoom, ch * zoom);
+        octx.drawImage(stage, cx + pad, cy, cw, ch, x, y, cw * zoom, ch * zoom);
         octx.fillStyle = "#f0e6c8";
         octx.font = "11px monospace";
         octx.fillText(`${moments[next]} ms`, x + 2, y + ch * zoom + 12);

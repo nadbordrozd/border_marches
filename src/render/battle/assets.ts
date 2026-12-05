@@ -302,6 +302,11 @@ export interface BattleArt {
   readonly scenery?: PaintedScenery;
   /** The heroes leading the sides, where a side has one. */
   readonly heroes: Partial<Record<BattleSide, HeroFigure>>;
+  /**
+   * The defending town's look on a town battle (bead bzc.228): a siege
+   * draws its wall line from these pieces (bead bzc.256).
+   */
+  readonly town?: TownImages;
 }
 
 /** Who leads a side, for its figure on the field. */
@@ -382,19 +387,17 @@ async function loadScenery(
   ground: CanvasImageSource,
   seed: number,
   obstacles: readonly Hex[],
-  town?: TownLook,
+  townImages?: TownImages,
 ): Promise<PaintedScenery | undefined> {
   const row = battleScenery(terrain);
   if (row === undefined) return undefined;
-  const [horizon, clouds, decals, patches, edges, townImages] =
-    await Promise.all([
-      loadAll(row.horizon),
-      loadAll(row.clouds),
-      loadAll(row.decals),
-      loadAll(row.patches),
-      loadAll(row.edges),
-      town === undefined ? undefined : loadTown(town),
-    ]);
+  const [horizon, clouds, decals, patches, edges] = await Promise.all([
+    loadAll(row.horizon),
+    loadAll(row.clouds),
+    loadAll(row.decals),
+    loadAll(row.patches),
+    loadAll(row.edges),
+  ]);
   const images: SceneryImages = { horizon, clouds, decals, patches, edges };
   return paintScenery(row, images, ground, seed, obstacles, townImages);
 }
@@ -593,6 +596,8 @@ export async function loadBattleArt(
     ? dressNaval(naval.art, await loadNavalImages())
     : undefined;
   const ground = water ?? calmed(terrain, await groundP);
+  const townImages =
+    town === undefined || naval ? undefined : await loadTown(town);
   // The backdrop and scenery: the terrain's on land, the naval scene on a
   // sea layout (bead bzc.229); the heroes on both.
   const scenery =
@@ -608,12 +613,13 @@ export async function loadBattleArt(
               }
             : undefined,
         )
-      : await loadScenery(terrain, ground, seed, obstacles, town);
+      : await loadScenery(terrain, ground, seed, obstacles, townImages);
   const figures = await loadHeroes(heroes);
   return {
     ground,
     ...(scenery !== undefined ? { scenery } : {}),
     heroes: figures,
+    ...(townImages !== undefined ? { town: townImages } : {}),
     ...(land !== undefined ? { land } : {}),
     ...(dressed ? { naval: dressed } : {}),
     units,

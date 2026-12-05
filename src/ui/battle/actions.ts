@@ -47,8 +47,9 @@ import {
 } from "./spell-targets.ts";
 import { anyTarget, canHearten, startMode, targetBounds } from "./targeting.ts";
 import type { ModeKind } from "./targeting.ts";
+import { catapultBarAction } from "./siege-ui.ts";
 
-export type ActionGroup = "stack" | "hero" | "turn";
+export type ActionGroup = "stack" | "hero" | "siege" | "turn";
 
 export type ActionIcon =
   { readonly icon: IconKind; readonly id: string } | { readonly glyph: string };
@@ -516,6 +517,9 @@ export function actionBar(state: BattleState, ctx: BarContext): BarAction[] {
     const h = heartenAction(state, s, ctx);
     if (h) out.push(h);
     out.push(...heroActions(state, s.side, ctx));
+    // A siege's catapult (bead bzc.256): aimed on an attacker's turn.
+    const cat = catapultBarAction(state, ctx);
+    if (cat) out.push(cat);
   }
   out.push(...turnActions(state, s, ctx));
   let digit = 1;

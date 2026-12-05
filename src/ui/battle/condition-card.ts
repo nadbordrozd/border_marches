@@ -56,6 +56,8 @@ export function conditionCard(
   stack: BattleStack | null,
   ground: GroundFeature | null,
   hex: Hex | null = null,
+  /** Plain lines after the rest: a siege's wall, moat or shot note. */
+  extra: readonly string[] = [],
 ): HTMLElement | null {
   const rows: HTMLElement[] = [];
   if (stack) {
@@ -112,6 +114,13 @@ export function conditionCard(
       ),
     );
   }
+  for (const line of extra)
+    rows.push(
+      el(
+        "div.bm-cond-row.bm-cond-plain.bm-cond-siege",
+        el("div.bm-cond-text", line),
+      ),
+    );
   if (rows.length === 0) return null;
   const card = el("div.bm-cond-card", ...rows);
   // The names are the conditions' own keywords; the meta line is skipped so

@@ -1,19 +1,16 @@
 /**
  * Town battles (bead bzc.228, docs/design/BATTLE_SCENE.md 6 (c)): when the
  * defender fights at its own town, the town stands on the defender's side
- * of the battlefield, drawn only: a wall of towers, wall sections and a
- * gate in one column just outside the field's right edge (a fence of posts
- * at the camp stage), and the town's landmark (its keep, or the camp's)
- * standing on the horizon behind the defender's corner. Nothing is a hex;
- * the rules never see it.
+ * of the battlefield, drawn only: the town's landmark (its keep, or the
+ * camp's) standing on the horizon behind the defender's corner, and the
+ * faction's buildings beyond the field's right edge. Nothing is a hex.
  *
- * The wall column sits in the strip every landscape window shows beside
- * the field (BATTLE_SCENE.md 3), the strip the defender's hero stands in:
- * the hero is drawn over the wall's top end, so it stays whole. Pieces are
- * laid top to bottom, each lower one in front of the one above, so the
- * wall reads as running down the field's edge toward the viewer.
+ * The wall is not drawn here any more: a siege's wall line stands on the
+ * field's wall column with its damage, its moat and towers
+ * (render/battle/siege.ts, bead bzc.256); an open-field town battle (fort
+ * level 0) has no wall.
  *
- * Pure layout (unit tested) plus a painter used by the scenery canvas.
+ * Pure layout (unit tested) plus the painters used by the scenery canvas.
  */
 
 import { hashInts } from "../../core/rng.ts";
@@ -24,86 +21,22 @@ import type { Box } from "./heroes.ts";
 const FIELD_RIGHT = FIELD_X + FIELD_W;
 const FIELD_BOTTOM = FIELD_Y + FIELD_H;
 
-/** The wall column's centre: in the strip beside the field's right edge. */
-export const TOWN_WALL_X = Math.round(FIELD_RIGHT + 44);
-/** Pieces never reach further left than this (clear of every hex). */
-export const TOWN_WALL_LEFT = Math.ceil(FIELD_RIGHT + 4);
-/** The first (furthest) piece's foot: a little below the horizon. */
-export const TOWN_WALL_TOP = FIELD_Y + 34;
-/** The last (nearest) piece's foot: below the field's bottom row. */
-export const TOWN_WALL_BOTTOM = FIELD_BOTTOM + 46;
-/** Rows between two pieces' feet. */
-export const TOWN_WALL_STEP = 46;
 /** The landmark's centre: behind the defender's corner, on the horizon. */
 export const TOWN_LANDMARK_X = Math.round(FIELD_RIGHT - 64);
 /** How much of the sky's lowest band the landmark takes (distance). */
 export const TOWN_LANDMARK_HAZE = 0.15;
 
-export type TownPieceKind = "tower" | "wall" | "gate";
-
-/** A placed wall piece: `x` the foot's centre, `y` its bottom row. */
-export interface TownPiece {
-  readonly kind: TownPieceKind;
-  readonly index: number;
-  readonly x: number;
-  readonly y: number;
-}
-
-/** How many looks of each kind a town has. */
-export interface TownKinds {
-  readonly towers: number;
-  readonly walls: number;
-  readonly gates: number;
-}
-
 /**
- * The wall column, back to front: a tower at each end and every fourth
- * piece, the gate at the middle (level with the field's middle row), wall
- * sections between; looks picked by the seed, never the same wall section
- * twice in a row when there is a choice. A kind with no looks is skipped
- * (a tower without art becomes a wall section, and so on).
+ * The town's buildings start this far right of the field: the wall line
+ * stands on the field itself (bead bzc.256), so the town begins just
+ * beyond its edge.
  */
-export function townWallSpots(seed: number, kinds: TownKinds): TownPiece[] {
-  const out: TownPiece[] = [];
-  const n = Math.floor((TOWN_WALL_BOTTOM - TOWN_WALL_TOP) / TOWN_WALL_STEP) + 1;
-  const gateAt = Math.floor(n / 2);
-  let prevWall = -1;
-  for (let i = 0; i < n; i++) {
-    let kind: TownPieceKind =
-      i === gateAt ? "gate" : i % 4 === 0 || i === n - 1 ? "tower" : "wall";
-    if (kind === "gate" && kinds.gates === 0) kind = "tower";
-    if (kind === "tower" && kinds.towers === 0) kind = "wall";
-    if (kind === "wall" && kinds.walls === 0)
-      kind = kinds.towers > 0 ? "tower" : "gate";
-    const count =
-      kind === "tower"
-        ? kinds.towers
-        : kind === "wall"
-          ? kinds.walls
-          : kinds.gates;
-    if (count === 0) continue;
-    let index = (hashInts(seed, 80, i) >>> 0) % count;
-    if (kind === "wall") {
-      if (index === prevWall && count > 1) index = (index + 1) % count;
-      prevWall = index;
-    }
-    out.push({
-      kind,
-      index,
-      x: TOWN_WALL_X,
-      y: TOWN_WALL_TOP + i * TOWN_WALL_STEP,
-    });
-  }
-  return out;
-}
-
-/** The town's buildings behind the wall start this far right of the field. */
-export const TOWN_INSIDE_LEFT = Math.round(FIELD_RIGHT + 120);
+export const TOWN_INSIDE_LEFT = Math.round(FIELD_RIGHT + 80);
 
 /**
  * The town behind the wall, seen in a window wider than the field: the
- * faction's town-screen buildings standing in loose rows right of the wall
- * column (`x` the foot's centre, `y` its bottom row), back to front. The
+ * faction's town-screen buildings standing in loose rows right of the
+ * field (`x` the foot's centre, `y` its bottom row), back to front. The
  * camp stage stands sparser. No look repeats until every one has stood.
  */
 export function townBuildingSpots(
@@ -175,20 +108,6 @@ export interface TownImages {
   readonly camp: boolean;
 }
 
-/** The images of a kind of piece. */
-function imagesOf(town: TownImages, kind: TownPieceKind): readonly Img[] {
-  return kind === "tower"
-    ? town.towers
-    : kind === "wall"
-      ? town.walls
-      : town.gates;
-}
-
-/** The left edge of a piece of width w centred on the column, kept off the field. */
-export function pieceLeft(x: number, w: number): number {
-  return Math.max(TOWN_WALL_LEFT, Math.round(x - w / 2));
-}
-
 /**
  * The landmark on the horizon (stage pixels, the scenery canvas's
  * transform): drawn after the horizon's front row and before the meadow's
@@ -222,10 +141,13 @@ export function paintTownLandmark(
 }
 
 /**
- * The town behind the wall, then the wall column, back to front (after the
- * side scenery). `right` is the scenery canvas's right edge.
+ * The town behind the wall (after the side scenery). The wall itself is
+ * no longer painted here: a siege draws its wall line on the field's wall
+ * column, with its damage (render/battle/siege.ts, bead bzc.256), and an
+ * open-field town battle (fort level 0) has no wall. `right` is the
+ * scenery canvas's right edge.
  */
-export function paintTownWall(
+export function paintTownInside(
   ctx: CanvasRenderingContext2D,
   town: TownImages,
   seed: number,
@@ -236,15 +158,5 @@ export function paintTownWall(
     const img = town.buildings[b.index];
     if (img === undefined) continue;
     ctx.drawImage(img, Math.round(b.x - img.width / 2), b.y - img.height);
-  }
-  const kinds = {
-    towers: town.towers.length,
-    walls: town.walls.length,
-    gates: town.gates.length,
-  };
-  for (const p of townWallSpots(seed, kinds)) {
-    const img = imagesOf(town, p.kind)[p.index];
-    if (img === undefined) continue;
-    ctx.drawImage(img, pieceLeft(p.x, img.width), p.y - img.height);
   }
 }

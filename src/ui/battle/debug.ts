@@ -33,7 +33,10 @@
  *                  pier's land half
  *   town=realm|restless|horde|candy|deepforge|lost-world|hold   fight at that
  *                  town family's town (its wall and landmark, bead bzc.228);
- *                  fort=0..3 its fort level (0-1 camp, 2-3 fort; default 3)
+ *                  fort=0..3 its fort level (0-1 camp, 2-3 fort; default 3);
+ *                  fort 1+ is a siege (walls, gate; 2+ moat; 3 towers,
+ *                  towers=N their dwellings, default 3; bead bzc.256)
+ *   walls=gate:0,wall-1:1   a siege's pieces at those HP (0: rubble)
  */
 
 import { GROUND_TERRAINS } from "../../assets/manifest.ts";
@@ -139,6 +142,53 @@ export function debugTown(
     faction,
     fortLevel: Number.isInteger(level) ? Math.min(3, Math.max(0, level)) : 3,
     isHold: faction === "neutral",
+  };
+}
+
+/**
+ * The siege a debug town is fought at (bead bzc.256, SIEGE.md): its fort
+ * level's walls (none at 0), the towers at fort 3 with `towers=N`
+ * dwellings' Harm (20 + 10 x N, default 3).
+ */
+export function debugSiege(
+  town: BattleTown,
+  towers: string | null,
+): { siege?: NonNullable<GameBattleSetup["siege"]> } {
+  if (town.fortLevel <= 0) return {};
+  const n = Number(towers ?? "3");
+  const dwellings = Number.isInteger(n) ? Math.max(0, Math.min(7, n)) : 3;
+  return {
+    siege: {
+      fortLevel: town.fortLevel,
+      towerHarm: town.fortLevel >= 3 ? 20 + 10 * dwellings : null,
+    },
+  };
+}
+
+/**
+ * A siege's wall pieces set by hand (`walls=gate:0,wall-1:1`, bead
+ * bzc.256): each named piece at that HP (0: down, rubble), for
+ * screenshots of a breach without playing the rounds that make it.
+ */
+export function debugWalls(state: BattleState, spec: string): BattleState {
+  const siege = state.siege;
+  if (siege === undefined) return state;
+  const hp = new Map<string, number>();
+  for (const part of spec.split(",")) {
+    const [id = "", n = ""] = part.split(":");
+    const v = Number(n);
+    if (Number.isInteger(v)) hp.set(id, v);
+  }
+  const pieces = siege.pieces.map((piece) => {
+    const v = hp.get(piece.id);
+    return v === undefined
+      ? piece
+      : { ...piece, hp: Math.max(0, Math.min(piece.maxHp, v)) };
+  });
+  const aimUp = pieces.some((x) => x.id === siege.aim && x.hp > 0);
+  return {
+    ...state,
+    siege: { ...siege, pieces, aim: aimUp ? siege.aim : null },
   };
 }
 
@@ -458,7 +508,14 @@ export function startBattleDebug(route: Route): void {
     sampleBattle(seed, terrain);
   const town = debugTown(p.get("town"), p.get("fort"));
   const setup: GameBattleSetup =
-    town === null ? base : { ...base, town, battle: townBattle(base) };
+    town === null
+      ? base
+      : {
+          ...base,
+          town,
+          battle: townBattle(base),
+          ...debugSiege(town, p.get("towers")),
+        };
   if (p.has("armies") || naval !== null) registerSpells();
   const magic = p.get("magic") === "1" || sc !== null;
   if (magic) {
@@ -527,6 +584,9 @@ export function startBattleDebug(route: Route): void {
       state ?? createBattle(engineSetup()).state,
     );
   }
+  const walls = p.get("walls");
+  if (walls !== null)
+    state = debugWalls(state ?? createBattle(engineSetup()).state, walls);
   const activeParam = p.get("active");
   if (activeParam !== null) {
     try {

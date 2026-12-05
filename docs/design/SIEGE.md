@@ -132,8 +132,8 @@ row 10    .   ~    T3   .   .   D      T0/T3: the towers on wall-0/wall-3
   any time; `target: null` returns to the automatic choice. Legal only in
   a siege, for the attacker, at a standing piece. An aim at a piece that
   falls goes back to null. The battle AI never aims (its rule is the
-  automatic one); the battle screen has no control for it until part 2,
-  so a human's catapult throws by the automatic choice.
+  automatic one); a human aims with the battle screen's Catapult button
+  (section 13).
 
 ## 6. The towers
 
@@ -237,8 +237,7 @@ Events (in `BattleEvent`), at a round start after `roundStart`:
 
 Damage breakdowns name the new modifiers: Defense `moat` (-3, "In the
 moat") and the multiplier `siege-walls` (50, "Over the walls"). The battle
-screen keeps working without drawing any of this: walls are simply not
-drawn yet, while movement highlights and previews already obey them.
+screen draws all of this since part 2 (section 13).
 
 ## 11. Saves
 
@@ -257,8 +256,77 @@ changes.
 - The over-the-walls penalty reads positions only, walls standing or not.
 - The catapult's roll is seeded by battle seed and round; the aim is a
   standing order (a free action), not a mid-round-start pause, so nothing
-  waits on a human and the screen needs no change until part 2.
+  waits on a human; part 2 gave the screen its control (section 13).
 - Tower shots are Harm per tower at the old tower's number; each picks
   the most valuable HP it can take.
 - Round-start order: catapult, towers, then scheduled events (deck guns,
   clocks).
+
+## 13. Part 2 as built: the siege drawn (bead `border_marches-bzc.256`)
+
+Renderer `src/render/battle/siege.ts` (layout pure and tested in
+`tests/render/battle/siege-view.test.ts`), screen words and aim
+`src/ui/battle/siege-ui.ts` (`tests/ui/battle/siege-ui.test.ts`), beats in
+`src/ui/battle/animate.ts`. No new art: every piece is the town's own
+battle art (set `battle-towns`, BATTLE_SCENE.md 5c); no PixelLab calls.
+
+- **The wall on its hexes.** Column 11 carries one piece of town art per
+  hex, back to front (its feet `SIEGE_FOOT` = 20 px below the hex centre;
+  sorted 14 px below, so a stack on the same row stands in front): the
+  gate on row 5, a tower on (11, 0) and (11, 10) at fort 3, wall sections
+  between, never the same look twice running (seeded by the battle seed).
+  Fort 1 uses the town's camp stage (a palisade), fort 2-3 its fort
+  (stone); the Hold is the Horde's fort. A setup without a town gets plain
+  procedural stonework. The old outside-the-grid wall of town battles
+  (BATTLE_SCENE.md 5c) is gone: a fort-0 town shows only its buildings
+  and landmark, a siege only the wall on the field.
+- **Damage by HP.** Whole; damaged (any hit: two bites out of the top
+  and cracks); badly damaged (1 HP left of 3: four bites, more cracks).
+  Hits shake the piece for 220 ms with a white flash. A fallen piece sinks
+  over 420 ms into rubble: its stump and 44 of its own stones in a heap
+  30 px high, drawn flat on the ground under stacks.
+- **Moat and causeway.** Water inset in each moat hex (bank, ripples, the
+  hex outline redrawn on top) so the grid reads; the causeway (10, 5) a dry
+  stone bridge.
+- **Towers.** A procedural 2x-pixel archer in the defender's colour on
+  each standing tower; at a `towerShot` it draws for 360 ms and an arrow
+  flies from its bow to the target, labelled "Tower", then the Harm.
+- **Catapult.** Off the field at x = `FIELD_X` - 42, level with row 8
+  plus 18 px (below the attacker's hero, in the 82 px strip every
+  landscape window shows): frame, wheels, arm resting at 0.8 pi, thrown to
+  -0.36 pi. A `catapult` beat (380 ms) swings the arm, the stone flies a
+  high arc (lift at least 110 px) to the piece's middle hex; a hit
+  shakes the piece with rock splinters and dust and labels "Hit! Gate 2/3";
+  a miss lands short of the wall (a splash ring in the moat, else dust),
+  "Miss". `wallDown` (360 ms) crumbles the piece with dust on every hex:
+  "The gate falls!", "Breach!", "Tower down".
+- **Units behind the wall.** A stack hidden by a piece drawn in front of
+  it gets a 40% silhouette in its side's colour over the wall, and the
+  hex marks of wall hexes are drawn again over the pieces, so targets and
+  highlights on the wall line still read as hexes.
+- **Hover cards.** A piece: its HP, whom it blocks (the gate lets
+  defenders through), the catapult's odds, "The next throw goes here", its
+  tower's Harm. Rubble, moat (with the -3 Defense) and causeway have their
+  lines. An attacking shooter outside the walls carries "Over the walls:
+  half damage" on its card and in the shot preview (from the breakdown's
+  `siege-walls` multiplier).
+- **Aiming (human).** Bar button Catapult (group Siege, key T, badge the
+  aim or "auto") on an attacking stack's turn. Aim mode outlines every
+  standing piece (teal, yellow under the pointer, a reticle on the next
+  target, orange when aimed) and lists the choices in the panel: click a
+  piece, or Up/Down and Enter, 1-5 for a piece, 0 for automatic; Esc, T
+  or right-click leaves. It sends the free `aimCatapult` action (undo
+  takes it back like any action).
+- **Log.** "The catapult hits the gate: 2 HP left", "The catapult misses
+  the upper wall (aimed)", "Bottom wall falls: a breach in the walls, and
+  its tower with it", "The gate falls: the way in is open", "The top
+  tower shoots 12 Longbowmen: 50 Harm", "The catapult is aimed at the
+  gate".
+- **Sounds.** Existing cues: `battle.shot.rock` and `battle.impact.heavy`
+  (a hit) or `battle.land` (a miss); `battle.impact.heavy` at a fall;
+  `battle.shot.arrow` for a tower.
+- **Debug.** `?view=battle&town=<family>&fort=<1-3>` is a siege
+  (`debugSiege`; tower Harm 20 + 10 x `towers=N`, default 3 = 50);
+  `walls=gate:0,wall-1:1` sets pieces' HP. Effect strip
+  `strip=siege-round` plays a round start (catapult and towers); `pad=N`
+  draws N px beside the stage so the catapult shows.

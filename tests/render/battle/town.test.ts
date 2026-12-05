@@ -23,10 +23,8 @@ import {
   townLookArt,
 } from "../../../src/render/battle/assets.ts";
 import {
-  FIELD_H,
   FIELD_W,
   FIELD_X,
-  FIELD_Y,
   HEX_SIZE,
   hexToStage,
   stageView,
@@ -34,7 +32,6 @@ import {
 } from "../../../src/render/battle/geometry.ts";
 import { heroBox } from "../../../src/render/battle/heroes.ts";
 import {
-  HORIZON_Y,
   SCENERY_RIGHT,
   edgeSpots,
   standingBox,
@@ -42,12 +39,8 @@ import {
 import {
   TOWN_INSIDE_LEFT,
   TOWN_LANDMARK_X,
-  TOWN_WALL_LEFT,
-  TOWN_WALL_X,
-  pieceLeft,
   townBuildingSpots,
   townClearBox,
-  townWallSpots,
 } from "../../../src/render/battle/town.ts";
 import { debugTown } from "../../../src/ui/battle/debug.ts";
 
@@ -137,54 +130,23 @@ describe("town battle art (set battle-towns)", () => {
 });
 
 describe("town battle layout", () => {
-  const kinds = { towers: 2, walls: 3, gates: 1 };
-
-  it("the wall runs down the defender's edge: towers at the ends, one gate mid-field", () => {
-    for (const seed of SEEDS) {
-      const wall = townWallSpots(seed, kinds);
-      expect(wall.length).toBeGreaterThanOrEqual(10);
-      expect(wall[0]!.kind).toBe("tower");
-      expect(wall[wall.length - 1]!.kind).toBe("tower");
-      const gates = wall.filter((p) => p.kind === "gate");
-      expect(gates).toHaveLength(1);
-      const mid = FIELD_Y + FIELD_H / 2;
-      expect(Math.abs(gates[0]!.y - mid)).toBeLessThan(80);
-      for (let i = 1; i < wall.length; i++) {
-        expect(wall[i]!.y).toBeGreaterThan(wall[i - 1]!.y);
-        if (wall[i]!.kind === "wall" && wall[i - 1]!.kind === "wall")
-          expect(wall[i]!.index).not.toBe(wall[i - 1]!.index);
-      }
-      expect(wall[0]!.y).toBeGreaterThan(HORIZON_Y);
-      expect(wall[wall.length - 1]!.y).toBeGreaterThan(FIELD_Y + FIELD_H);
-      expect(townWallSpots(seed, kinds)).toEqual(wall);
+  // The wall itself stands on the field's column 11 now (bead bzc.256,
+  // tests/render/battle/siege-view.test.ts); beyond the field's edge only
+  // the town's buildings stand.
+  it("the town inside starts beyond the field: no building touches a hex", () => {
+    expect(TOWN_INSIDE_LEFT).toBeGreaterThan(FIELD_RIGHT);
+    for (let i = 0; i < BATTLE_HEX_COUNT; i++) {
+      const c = hexToStage(hexFromIndex(i));
+      expect(TOWN_INSIDE_LEFT - 32).toBeGreaterThan(c.x + HEX_SIZE * 0.87);
     }
   });
 
-  it("a kind without art is skipped, never drawn missing", () => {
-    const wall = townWallSpots(7, { towers: 0, walls: 1, gates: 0 });
-    expect(wall.every((p) => p.kind === "wall" && p.index === 0)).toBe(true);
-    expect(townWallSpots(7, { towers: 0, walls: 0, gates: 0 })).toEqual([]);
-  });
-
-  it("no piece touches a hex", () => {
-    for (const w of [40, 66, 80, 84]) {
-      const x0 = pieceLeft(TOWN_WALL_X, w);
-      expect(x0).toBeGreaterThanOrEqual(TOWN_WALL_LEFT);
-      for (let i = 0; i < BATTLE_HEX_COUNT; i++) {
-        const c = hexToStage(hexFromIndex(i));
-        expect(x0).toBeGreaterThan(c.x + HEX_SIZE * 0.87);
-      }
-    }
-    expect(TOWN_WALL_LEFT).toBeGreaterThan(FIELD_RIGHT);
-  });
-
-  it("the wall stands in the strip every landscape window shows", () => {
+  it("the town's first buildings stand in the strip wide windows show", () => {
     for (const [W, H] of WINDOWS)
       for (const dpr of [1, 2]) {
         const v = stageView(W, H - CHROME_H, dpr);
         const right = viewToStage({ x: W, y: 0 }, v).x;
-        // At least the column's middle and the gate's left half show.
-        expect(TOWN_WALL_X, `${W}x${H}@${dpr}`).toBeLessThan(right);
+        expect(right, `${W}x${H}@${dpr}`).toBeGreaterThan(FIELD_RIGHT);
       }
   });
 
@@ -193,13 +155,13 @@ describe("town battle layout", () => {
     expect(TOWN_LANDMARK_X + 96).toBeGreaterThan(FIELD_RIGHT);
   });
 
-  it("the buildings stand behind the wall, back to front", () => {
+  it("the buildings stand beyond the field, back to front", () => {
     for (const seed of SEEDS)
       for (const camp of [false, true]) {
         const spots = townBuildingSpots(seed, 12, camp, SCENERY_RIGHT - 40);
         expect(spots.length).toBeGreaterThan(10);
         for (const s of spots) {
-          expect(s.x - 32).toBeGreaterThan(TOWN_WALL_X);
+          expect(s.x - 32).toBeGreaterThan(FIELD_RIGHT);
           expect(s.index).toBeGreaterThanOrEqual(0);
           expect(s.index).toBeLessThan(12);
         }
@@ -209,7 +171,6 @@ describe("town battle layout", () => {
           spots,
         );
       }
-    expect(TOWN_INSIDE_LEFT).toBeGreaterThan(TOWN_WALL_X + 42);
     expect(townBuildingSpots(1, 0, false, SCENERY_RIGHT)).toEqual([]);
   });
 

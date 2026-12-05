@@ -57,6 +57,18 @@ import {
   shapeSprite,
 } from "../fx/pixels.ts";
 import type { Palette, ShapeId } from "../fx/pixels.ts";
+import {
+  CATAPULT_Y,
+  catapultLoaded,
+  drawBoulder,
+  drawCatapult,
+  drawMoat,
+  drawSiegeMarks,
+  drawSiegeRubble,
+  fallbackSiegeImages,
+  siegeDrawables,
+} from "./siege.ts";
+import type { SiegeDrawable } from "./siege.ts";
 
 /** How long a new ground icon takes to grow in (ms, scene clock). */
 export const GROUND_GROW_MS = 320;
@@ -269,14 +281,20 @@ function drawTargetRings(ctx: CanvasRenderingContext2D, scene: Scene): void {
   ctx.restore();
 }
 
-function drawMarks(ctx: CanvasRenderingContext2D, scene: Scene): void {
+function drawMarks(
+  ctx: CanvasRenderingContext2D,
+  scene: Scene,
+  /** Only these hexes (a second pass over the wall line), without the veil. */
+  only?: (index: number) => boolean,
+): void {
   const { overlay } = scene;
-  drawVeil(ctx, scene);
+  if (only === undefined) drawVeil(ctx, scene);
   const pulse = pulseStep(scene);
   // Reachable shading first, then everything else over it.
   for (const pass of [true, false]) {
     for (const [i, mark] of overlay.marks) {
       if ((mark === "reachable") !== pass) continue;
+      if (only !== undefined && !only(i)) continue;
       const st = MARK_STYLE[mark];
       const h = hexFromIndex(i);
       if (st.fill) {
@@ -305,6 +323,7 @@ function drawMarks(ctx: CanvasRenderingContext2D, scene: Scene): void {
       }
     }
   }
+  if (only !== undefined) return;
   if (overlay.active) {
     // The turn glow: a stepped pulse (no soft glow), still when reduced.
     const step = Math.floor(scene.now / 160) % 6;
@@ -464,10 +483,63 @@ type Drawable =
   | { kind: "unit"; y: number; unit: UnitView }
   | { kind: "hero"; y: number; side: BattleSide }
   | { kind: "obstacle"; y: number; index: number }
-  | { kind: "piece"; y: number; index: number; piece: NavalPiece };
+  | { kind: "piece"; y: number; index: number; piece: NavalPiece }
+  | { kind: "siege"; y: number; piece: SiegeDrawable }
+  | { kind: "catapult"; y: number };
 
 function hasPip(u: UnitView, kind: string): boolean {
   return u.pips.some((p) => p.kind === kind);
+}
+
+/** Where a unit's sprite is drawn (the image, mirrored if need be). */
+function unitSprite(
+  art: BattleArt,
+  u: UnitView,
+): { img: Sprite; left: number; top: number } | null {
+  const entry = art.units.get(u.creatureId);
+  if (!entry) return null;
+  const flip = u.facing === "left";
+  const img: Sprite = flip ? mirrored(entry.img) : entry.img;
+  const f = entry.asset.feet;
+  const footMid = (f.footLeft + f.footRight) / 2;
+  return {
+    img,
+    left: Math.round(u.x - (flip ? img.width - footMid : footMid)),
+    top: Math.round(u.y - f.contactY - u.lift),
+  };
+}
+
+/**
+ * A siege (bead bzc.256): a stack partly hidden by a wall piece drawn in
+ * front of it shows through as a faint outline in its side's colour, so
+ * the field stays readable beside the wall line.
+ */
+function drawWallGhosts(
+  ctx: CanvasRenderingContext2D,
+  art: BattleArt,
+  scene: Scene,
+  pieces: readonly SiegeDrawable[],
+): void {
+  if (pieces.length === 0) return;
+  for (const u of scene.units.values()) {
+    if (!u.visible || u.alpha < 0.5) continue;
+    const s = unitSprite(art, u);
+    if (s === null) continue;
+    const x0 = s.left;
+    const x1 = s.left + s.img.width;
+    const hidden = pieces.some(
+      (p) =>
+        p.y > u.y &&
+        p.box.x0 < x1 - 14 &&
+        x0 + 14 < p.box.x1 &&
+        p.box.y0 < u.y - 6 &&
+        s.top < p.box.y1,
+    );
+    if (!hidden) continue;
+    ctx.globalAlpha = 0.4;
+    ctx.drawImage(silhouette(s.img, SIDE_COLORS[u.side].edge), s.left, s.top);
+    ctx.globalAlpha = 1;
+  }
 }
 
 function drawUnit(
@@ -1271,6 +1343,14 @@ export function renderBattle(
     if (!scene.reduced) drawSeaGlints(ctx, naval, scene.now);
     drawDeckGuns(ctx, naval);
   }
+  // A siege (bead bzc.256): the moat and the rubble of fallen pieces lie
+  // on the ground, under the marks and every stack.
+  const siege = scene.siege;
+  const siegeArt = siege ? (art.town ?? fallbackSiegeImages()) : null;
+  if (siege && siegeArt) {
+    drawMoat(ctx, siege, scene.now, scene.reduced);
+    drawSiegeRubble(ctx, siege, siegeArt, siege.seed, scene.now);
+  }
   drawGround(ctx, scene);
   drawShellRings(ctx, scene);
   drawMarks(ctx, scene);
@@ -1296,6 +1376,20 @@ export function renderBattle(
   for (const u of scene.units.values()) {
     if (u.visible) drawables.push({ kind: "unit", y: u.y, unit: u });
   }
+  const wall =
+    siege && siegeArt
+      ? siegeDrawables(
+          siege,
+          siegeArt,
+          siege.seed,
+          scene.now,
+          scene.reduced,
+          SIDE_COLORS.defender,
+        )
+      : [];
+  for (const piece of wall)
+    drawables.push({ kind: "siege", y: piece.y, piece });
+  if (siege) drawables.push({ kind: "catapult", y: CATAPULT_Y });
   const spot = heroSpot(input.viewTop);
   for (const side of ["attacker", "defender"] as const) {
     if (art.heroes[side]) drawables.push({ kind: "hero", y: spot.feetY, side });
@@ -1317,7 +1411,20 @@ export function renderBattle(
       const hero = art.heroes[d.side];
       if (hero) drawHero(ctx, d.side, hero, scene.now, scene.reduced, spot);
     } else if (d.kind === "piece") drawPiece(ctx, d.piece, d.index);
-    else drawObstacle(ctx, art, d.index);
+    else if (d.kind === "siege") d.piece.draw(ctx);
+    else if (d.kind === "catapult") {
+      if (siege) drawCatapult(ctx, siege.arm, catapultLoaded(siege));
+    } else drawObstacle(ctx, art, d.index);
+  }
+  if (siege) {
+    drawWallGhosts(ctx, art, scene, wall);
+    // The marks on the wall line again, over its pieces (the gate is a
+    // hex defenders walk on), then the catapult's target and aim mode.
+    const col = new Set(
+      siege.pieces.flatMap((p) => p.hexes.map((h) => hexIndex(h))),
+    );
+    drawMarks(ctx, scene, (i) => col.has(i));
+    drawSiegeMarks(ctx, siege, scene.now, scene.reduced);
   }
   drawLinks(ctx, scene, input.activeId, input.hoverId ?? null);
   for (const u of scene.units.values()) {
@@ -1327,6 +1434,7 @@ export function renderBattle(
   drawIntents(ctx, scene);
   drawSwapBadges(ctx, scene);
   drawStrikeArrow(ctx, scene);
+  if (siege?.boulder) drawBoulder(ctx, siege.boulder);
   drawEffects(ctx, scene, spot);
   drawBanners(ctx, scene);
 }

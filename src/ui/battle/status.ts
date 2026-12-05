@@ -52,6 +52,10 @@ export const BATTLE_KEYS: ReadonlyArray<readonly [string, string]> = [
     "Defend: +30% Defense until the stack's next turn; a Deepforge native (or a stack with the Pocket Boiler) also Stokes: Steam +1, at most 3",
   ],
   ["U", "Take back the last action this round"],
+  [
+    "T",
+    "Siege: aim the catapult (click a wall piece or the gate, or ↑ ↓ and Enter; 0 automatic)",
+  ],
   ["Enter", "Use what is chosen; cast on the pointed target"],
   ["Backspace", "Back one target"],
   ["Esc", "Cancel the chosen spell or act; close a panel"],

@@ -338,6 +338,18 @@
   font-size: 12px;
 }
 
+/* A shot over a siege's walls (bead bzc.256): the halving, plainly. */
+.bm-tip-walls {
+  color: #ffb060;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+/* A siege hover card's wall, moat and shot lines. */
+.bm-cond-siege .bm-cond-text {
+  color: #f0dcb0;
+}
+
 /* The status line (UI2-05): one sentence, what a click does now, coloured
    by what it does; the last battle event dim at the right. 30 px + 2 px
    border, so the field keeps the room the old bottom panel took. */

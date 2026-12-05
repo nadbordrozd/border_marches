@@ -27,6 +27,8 @@ import type {
   LinkLine,
   ShellMark,
 } from "./grammar-view.ts";
+import { siegeView } from "./siege.ts";
+import type { SiegeView } from "./siege.ts";
 
 export interface UnitView {
   readonly id: StackId;
@@ -225,6 +227,8 @@ export interface Scene {
   reduced: boolean;
   /** Ground icons growing in: hex index -> start time (scene clock). */
   groundGrow: Map<number, number>;
+  /** A siege's walls, moat, towers and catapult (bead bzc.256), or null. */
+  siege: SiegeView | null;
 }
 
 export const EMPTY_OVERLAY: Overlay = {
@@ -251,6 +255,7 @@ export function createScene(state: BattleState): Scene {
     banners: [],
     reduced: false,
     groundGrow: new Map(),
+    siege: null,
   };
   syncScene(scene, state);
   return scene;
@@ -296,6 +301,7 @@ export function syncScene(scene: Scene, state: BattleState): void {
   scene.ground = groundMarks(state);
   scene.shells = shellMarks(state);
   scene.round = state.round;
+  scene.siege = siegeView(state, scene.siege);
 }
 
 /**

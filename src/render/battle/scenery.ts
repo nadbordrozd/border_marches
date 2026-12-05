@@ -28,7 +28,7 @@ import {
 } from "./geometry.ts";
 import { heroBox } from "./heroes.ts";
 import type { Box } from "./heroes.ts";
-import { paintTownLandmark, paintTownWall, townClearBox } from "./town.ts";
+import { paintTownInside, paintTownLandmark, townClearBox } from "./town.ts";
 import type { TownImages } from "./town.ts";
 
 /** The foot of the far horizon's front row: just inside row 0's top edge. */
@@ -408,8 +408,9 @@ export function paintScenery(
     if (img)
       ctx.drawImage(img, Math.round(e.x - img.width / 2), e.y - img.height);
   }
-  // A town battle's wall along the defender's edge, in front of it all.
-  if (town !== undefined) paintTownWall(ctx, town, seed, SCENERY_RIGHT);
+  // A town battle's town beyond the defender's edge, in front of it all
+  // (a siege's wall stands on the field: render/battle/siege.ts).
+  if (town !== undefined) paintTownInside(ctx, town, seed, SCENERY_RIGHT);
   return out;
 }
 

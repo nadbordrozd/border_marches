@@ -48,6 +48,10 @@ export const DURATIONS = {
   ground: 140,
   summon: 340,
   link: 200,
+  /** A siege (bead bzc.256): the catapult's swing and its stone's flight. */
+  catapult: 380,
+  /** A wall piece falling into rubble. */
+  breach: 360,
 } as const;
 
 /** Each further ground feature of a run, after the first. */
@@ -358,6 +362,27 @@ function describe(
           e.change === "fired" && e.event.effect.id === DECK_GUN_EFFECT
             ? ["battle.deck-gun"]
             : [],
+      };
+    case "catapult":
+      // The arm's thud and the stone's flight; a hit lands heavy.
+      return {
+        base: DURATIONS.catapult,
+        reducedBase: REDUCED_HOLD.hit,
+        cues: e.hit
+          ? ["battle.shot.rock", "battle.impact.heavy"]
+          : ["battle.shot.rock", "battle.land"],
+      };
+    case "wallDown":
+      return {
+        base: DURATIONS.breach,
+        reducedBase: REDUCED_HOLD.death,
+        cues: ["battle.impact.heavy"],
+      };
+    case "towerShot":
+      return {
+        base: shotLook("arrow").flight,
+        reducedBase: 0,
+        cues: ["battle.shot.arrow"],
       };
     default:
       return { base: 0, reducedBase: 0, cues: [] };

@@ -164,6 +164,17 @@ import type {
   Hex,
 } from "../../core/battle/index.ts";
 import { actionBar, actionForKey } from "./actions.ts";
+import {
+  aimAction,
+  catapultChoices,
+  overTheWalls,
+  siegeHexLines,
+  siegeLogLine,
+  siegeStackLines,
+} from "./siege-ui.ts";
+import type { CatapultChoice } from "./siege-ui.ts";
+import { isLegalAction, isStanding, pieceAt } from "../../core/battle/index.ts";
+import type { SiegePieceId } from "../../core/battle/index.ts";
 import { DeployPhase } from "./deploy.ts";
 import type { ActionIcon, BarAction, BarContext } from "./actions.ts";
 import { renderActPanel, renderActionBar, showActionTip } from "./actionbar.ts";
@@ -409,6 +420,11 @@ class BattleScreen {
   private barHover: { key: string; anchor: HTMLElement } | null = null;
   private barLook = "";
   private aiming: Aiming | null = null;
+  /**
+   * The catapult's aim mode (bead bzc.256): the keyboard's place in the
+   * choices (standing pieces, then automatic), or null.
+   */
+  private catapultAim: { cursor: number } | null = null;
   private afterStep: AfterStep | null = null;
   /** Heartened: spend it after this action (the player may keep it). */
   private heartenSpend = true;
@@ -815,6 +831,7 @@ class BattleScreen {
     if (this.takeBackPoint() === null) return;
     // Whatever was being aimed belongs to the board being taken back.
     this.aiming = null;
+    this.clearCatapult();
     this.afterStep = null;
     this.casting = null;
     this.castBox.hidden = true;
@@ -851,6 +868,7 @@ class BattleScreen {
     // A finger is not resting there: its tap's preview goes with the action.
     if (isTouch()) this.pointer = null;
     this.aiming = null;
+    this.clearCatapult();
     this.afterStep = null;
     this.castBox.hidden = true;
     if (this.pendingAction) this.pendingAction(action);
@@ -989,6 +1007,11 @@ class BattleScreen {
         return;
       }
     }
+    if (this.catapultAim) {
+      const piece = this.pointedPiece();
+      if (piece !== null) this.pickCatapult(piece);
+      return;
+    }
     if (this.aiming) {
       this.aimClick();
       return;
@@ -1021,7 +1044,7 @@ class BattleScreen {
    * preview the tap that would cast and act on the others at once.
    */
   private tapKey(): string | null {
-    if (this.casting) return "direct";
+    if (this.casting || this.catapultAim) return "direct";
     if (this.aiming) {
       const a = this.aiming;
       return a.hover === null
@@ -1049,6 +1072,10 @@ class BattleScreen {
     }
     if (this.aiming && !look) {
       this.cancelAim();
+      return;
+    }
+    if (this.catapultAim && !look) {
+      this.cancelCatapult();
       return;
     }
     const h = pointAtField(this.state, this.toStage(e)).hex;
@@ -1082,6 +1109,7 @@ class BattleScreen {
       } else if (e.key === "s" || e.key === "S") this.cycleSpeed();
       return;
     }
+    if (this.catapultAim && this.catapultKey(e)) return;
     if (e.key === "Escape") {
       if (this.aiming) this.cancelAim();
       else if (this.afterStep) this.cancelAfter();
@@ -1107,7 +1135,7 @@ class BattleScreen {
       (this.casting !== null || !this.book.hidden)
     ) {
       this.pressSwitch(e.key.toLowerCase() === "e" ? "echo" : "fuel", true);
-    } else if (/^[1-9cChH]$/.test(e.key)) {
+    } else if (/^[1-9cChHtT]$/.test(e.key)) {
       const a = actionForKey(this.bar, e.key);
       if (a) this.onBarPress(a);
     } else if (e.key === "b" || e.key === "B") this.toggleBook();
@@ -1158,7 +1186,10 @@ class BattleScreen {
       return;
     }
     const modal =
-      this.casting !== null || this.aiming !== null || this.afterStep !== null;
+      this.casting !== null ||
+      this.aiming !== null ||
+      this.afterStep !== null ||
+      this.catapultAim !== null;
     this.intent =
       at === null || this.animating || modal
         ? { kind: "none" }
@@ -1191,6 +1222,10 @@ class BattleScreen {
           : this.castValidAt(h)
             ? "crosshair"
             : "not-allowed";
+    } else if (this.catapultAim) {
+      this.refreshCatapult();
+      this.canvas.style.cursor =
+        this.pointedPiece() !== null ? "crosshair" : "default";
     } else if (this.aiming) {
       const v = this.aiming.hover !== null;
       this.canvas.style.cursor = v ? "crosshair" : "default";
@@ -1368,6 +1403,9 @@ class BattleScreen {
     } else if (struck !== null) {
       this.tip.append(el("div", "bm-tip-none", "no retaliation"));
     }
+    // A shot from outside the walls at a stack inside (SIEGE.md 7).
+    if (overTheWalls(it.preview.strike?.breakdown))
+      this.tip.append(el("div", "bm-tip-walls", "Over the walls: half damage"));
     // Splash, breath and the like: what else the blow hits.
     for (const line of s.others)
       this.tip.append(el("div", "bm-tip-other", line));
@@ -1590,7 +1628,13 @@ class BattleScreen {
       badge !== null
         ? null
         : (this.state.ground.find((x) => sameHex(x.hex, h)) ?? null);
-    const card = conditionCard(this.state, stack, g, h);
+    // A siege (bead bzc.256): the wall, gate, rubble, moat or causeway
+    // under the pointer, and a shooter's half damage over the walls.
+    const siege = [
+      ...siegeHexLines(this.state, h),
+      ...(stack ? siegeStackLines(this.state, stack) : []),
+    ];
+    const card = conditionCard(this.state, stack, g, h, siege);
     if (card === null) return;
     this.tip.replaceChildren(card);
     this.tip.classList.add("bm-tip-kw");
@@ -1687,6 +1731,7 @@ class BattleScreen {
     }
     const on = new Set<string>();
     if (this.aiming) on.add(this.aiming.bar.key);
+    if (this.catapultAim) on.add("catapult");
     if (this.afterStep) on.add("after");
     if (
       !this.book.hidden ||
@@ -1746,6 +1791,10 @@ class BattleScreen {
         this.heartenSpend = !this.heartenSpend;
         this.refreshButtons();
         return;
+      case "catapult":
+        if (this.catapultAim) this.cancelCatapult();
+        else this.startCatapult();
+        return;
     }
     if (a.page !== undefined) {
       const entry = creatureBook(this.state).find((e) => e.id === a.page);
@@ -1772,6 +1821,7 @@ class BattleScreen {
   // ------------------------------------------------------------ aiming
 
   private startAim(bar: BarAction, kind: ModeKind, id: string): void {
+    this.cancelCatapult();
     this.closeBook();
     this.casting = null;
     this.afterStep = null;
@@ -1795,6 +1845,172 @@ class BattleScreen {
     this.castBox.hidden = false;
     this.updateHover();
     this.refreshAim();
+  }
+
+  // ---------------------------------------------------------- catapult
+
+  /** The standing piece under the pointer (a siege's wall column), or null. */
+  private pointedPiece(): SiegePieceId | null {
+    const s = this.state.siege;
+    if (s === undefined || this.pointer === null) return null;
+    const h = pointAtField(this.state, this.pointer).hex;
+    const p = h === null ? null : pieceAt(s, h);
+    return p !== null && isStanding(p) ? p.id : null;
+  }
+
+  /** Opens the catapult's aim (bead bzc.256): pick a piece or automatic. */
+  private startCatapult(): void {
+    const list = catapultChoices(this.state);
+    if (list.length === 0) return;
+    this.cancelAim();
+    this.cancelAfter();
+    if (this.casting) this.cancelCast();
+    this.closeBook();
+    const cur = list.findIndex((c) => c.current);
+    this.catapultAim = { cursor: Math.max(0, cur) };
+    this.castBox.hidden = false;
+    this.updateHover();
+    this.refreshButtons();
+  }
+
+  /** Leaves the aim mode without a word (commit, take-back). */
+  private clearCatapult(): void {
+    this.catapultAim = null;
+    if (this.scene.siege) this.scene.siege.pick = null;
+  }
+
+  private cancelCatapult(): void {
+    if (!this.catapultAim) return;
+    this.clearCatapult();
+    this.castBox.hidden = true;
+    this.updateHover();
+    this.refreshButtons();
+  }
+
+  /** Aims the catapult (a free action: the stack's turn goes on). */
+  private pickCatapult(target: SiegePieceId | null): void {
+    if (!this.pendingAction || this.animating) return;
+    const a = aimAction(this.state, target);
+    if (a === null || !isLegalAction(this.state, a)) return;
+    this.castBox.hidden = true;
+    this.commit(a);
+  }
+
+  /** The aim mode's keys; true when the key was its. */
+  private catapultKey(e: KeyboardEvent): boolean {
+    const c = this.catapultAim;
+    if (!c) return false;
+    const list = catapultChoices(this.state);
+    if (e.key === "Escape" || e.key === "t" || e.key === "T") {
+      this.cancelCatapult();
+      return true;
+    }
+    if (e.key === "ArrowUp" || e.key === "ArrowDown") {
+      e.preventDefault();
+      const n = Math.max(1, list.length);
+      c.cursor = (c.cursor + (e.key === "ArrowUp" ? n - 1 : 1)) % n;
+      this.refreshCatapult();
+      return true;
+    }
+    if (e.key === "Enter") {
+      const pick = list[c.cursor];
+      if (pick) this.pickCatapult(pick.target);
+      return true;
+    }
+    if (e.key === "0") {
+      this.pickCatapult(null);
+      return true;
+    }
+    if (/^[1-5]$/.test(e.key)) {
+      const pick = list[Number(e.key) - 1];
+      if (pick && pick.target !== null) this.pickCatapult(pick.target);
+      return true;
+    }
+    return false;
+  }
+
+  /** The aim panel and the field's marks of the aim mode. */
+  private refreshCatapult(): void {
+    const c = this.catapultAim;
+    if (!c) return;
+    const list = catapultChoices(this.state);
+    if (list.length === 0) {
+      this.cancelCatapult();
+      return;
+    }
+    c.cursor = Math.min(c.cursor, list.length - 1);
+    const pointed = this.pointedPiece();
+    const keyed = list[c.cursor]?.target ?? null;
+    if (this.scene.siege)
+      this.scene.siege.pick = {
+        pieces: list.flatMap((x) => (x.target === null ? [] : [x.target])),
+        hover: pointed ?? keyed,
+      };
+    this.renderCatapultPanel(list, pointed);
+    this.refreshButtons();
+  }
+
+  private renderCatapultPanel(
+    list: readonly CatapultChoice[],
+    pointed: SiegePieceId | null,
+  ): void {
+    const box = this.castBox;
+    box.classList.remove("bm-cast-strip");
+    box.replaceChildren();
+    box.style.setProperty("--school", "#d8a24a");
+    const head = el("div", "bm-act-head");
+    const title = el("div", "bm-act-title");
+    title.append(
+      el("div", "bm-cast-name", "Catapult"),
+      el("div", "bm-dim", "· siege engine, aimed for free"),
+    );
+    head.append(el("span", "bm-act-glyph", "◎"), title);
+    box.append(
+      head,
+      el(
+        "div",
+        "bm-spell-text",
+        "At every round start your catapult throws one stone at a standing wall piece: 75% to hit, 1 HP a hit. Pick where its next throws go; the aim holds until that piece falls.",
+      ),
+      el(
+        "div",
+        "bm-cast-prompt",
+        "Click a piece on the field, or ↑ ↓ and Enter.",
+      ),
+    );
+    const rows = el("div", "bm-act-conds");
+    list.forEach((choice, i) => {
+      const b = el("button", "bm-toggle", choice.label);
+      b.type = "button";
+      const on =
+        (pointed !== null && choice.target === pointed) ||
+        (pointed === null && i === this.catapultAim?.cursor);
+      b.classList.toggle("bm-on", on);
+      b.addEventListener("click", () => this.pickCatapult(choice.target));
+      b.addEventListener("pointerenter", () => {
+        if (this.catapultAim && this.catapultAim.cursor !== i) {
+          this.catapultAim.cursor = i;
+          this.refreshCatapult();
+        }
+      });
+      const note = [
+        choice.current ? "aim" : "",
+        choice.next ? "next throw" : "",
+        choice.target === null ? "key 0" : `key ${i + 1}`,
+      ]
+        .filter((x) => x !== "")
+        .join(" · ");
+      const row = el("div", "bm-act-cond");
+      row.append(b, el("span", "bm-act-cond-effect", note));
+      rows.append(row);
+    });
+    box.append(rows);
+    const buttons = el("div", "bm-cast-buttons");
+    const cancel = el("button", "bm-btn", "Cancel Esc");
+    cancel.type = "button";
+    cancel.addEventListener("click", () => this.cancelCatapult());
+    buttons.append(cancel);
+    box.append(buttons);
   }
 
   private cancelAim(): void {
@@ -2590,6 +2806,11 @@ class BattleScreen {
   private renderPanel(): void {
     let line: StatusLine;
     if (this.deploying !== null) line = this.deploying.status();
+    else if (this.catapultAim && !this.animating)
+      line = {
+        text: "Catapult: click a wall piece or the gate to aim the next throws (↑ ↓ and Enter; 0 automatic; Esc cancels)",
+        tone: "go",
+      };
     else line = statusLine(this.state, this.statusMode());
     const log =
       this.deploying !== null ? "" : (this.log[this.log.length - 1] ?? "");
@@ -2617,7 +2838,7 @@ class BattleScreen {
     };
     const does = (id: StackId, v: string): string =>
       `${name(id)} ${conjugate(v, getStack(before, id).count)}`;
-    let line: string | null = null;
+    let line: string | null;
     if (e.type === "damage") {
       const v =
         e.kind === "retaliation"
@@ -2641,6 +2862,7 @@ class BattleScreen {
       line = `${does(e.stackId, "cast")} ${actName(e.spell)} (Power ${e.power})`;
     else if (e.type === "heal")
       line = `${does(e.stackId, "regenerate")} ${e.amount} HP`;
+    else line = siegeLogLine(e, before);
     if (line !== null) {
       this.log.push(line);
       if (this.log.length > 20) this.log.shift();

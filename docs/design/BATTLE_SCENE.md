@@ -294,7 +294,9 @@ may use a palisade variant of the same calls.
   art take the Horde's fort, as the map draws the Hold. So the seven looks
   asked for are six families (Realm, Restless, Horde, Candy, Deepforge,
   Lost World) at two stages; the "neutral" look is the Hold's.
-- **The wall** (`src/render/battle/town.ts`): one column of pieces
+- **The wall** (superseded by bead `border_marches-bzc.256`: a siege's
+  wall now stands on the field's column 11 and a fort-0 town has none;
+  see SIEGE.md 13; as first built:) one column of pieces
   centred `TOWN_WALL_X` = 44 px right of the field, never further left
   than 4 px past it (so no piece touches a hex), feet every 46 px from
   `FIELD_Y + 34` to 46 px below the field: a tower at both ends and every

@@ -40,7 +40,12 @@ export function actionIcon(icon: ActionIcon): HTMLElement {
   });
 }
 
-const GROUP_NAMES = { stack: "Stack", hero: "Hero", turn: "Turn" } as const;
+const GROUP_NAMES = {
+  stack: "Stack",
+  hero: "Hero",
+  siege: "Siege",
+  turn: "Turn",
+} as const;
 
 export interface BarHandlers {
   onPress(a: BarAction): void;
@@ -56,7 +61,7 @@ export function renderActionBar(
   h: BarHandlers,
 ): void {
   box.replaceChildren();
-  for (const group of ["stack", "hero", "turn"] as const) {
+  for (const group of ["stack", "hero", "siege", "turn"] as const) {
     const list = actions.filter((a) => a.group === group);
     if (list.length === 0) continue;
     const g = el("div", `bm-act-group bm-act-${group}`);

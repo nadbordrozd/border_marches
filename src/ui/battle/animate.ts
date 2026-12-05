@@ -107,6 +107,16 @@ import {
 } from "../../render/fx/strikes.ts";
 import type { AreaStyle } from "../../render/fx/strikes.ts";
 import type { ResolvedSpellFx } from "../../render/fx/spell-fx.ts";
+import {
+  CRUMBLE_MS,
+  archerMuzzle,
+  catapultCup,
+  hitPoint,
+  missPoint,
+  pieceMiddle,
+  viewPiece,
+} from "../../render/battle/siege.ts";
+import { siegePieceName } from "./siege-ui.ts";
 import { DURATIONS, hopDuration, planBatch } from "./schedule.ts";
 import type { Beat } from "./schedule.ts";
 
@@ -150,6 +160,12 @@ const easeInOut = (k: number): number =>
  */
 export function heroPoint(side: BattleSide): Point {
   return heroCastPoint(side);
+}
+
+/** A point above a hex, for a label over a wall piece. */
+function hexToStageUp(h: Hex): Point {
+  const c = hexToStage(h);
+  return { x: c.x, y: c.y - 70 };
 }
 
 export class Animator {
@@ -877,9 +893,149 @@ export class Animator {
       case "ability":
         await this.playAct(beat, e);
         return;
+      case "catapult":
+        await this.catapultThrow(beat, e);
+        return;
+      case "wallDown":
+        await this.wallDown(beat, e);
+        return;
+      case "towerShot":
+        await this.towerShot(beat, e);
+        return;
+      case "catapultAim": {
+        const v = this.scene.siege;
+        if (v)
+          v.next =
+            e.target === null ? v.next : { target: e.target, aimed: true };
+        return;
+      }
       default:
         return;
     }
+  }
+
+  /**
+   * The catapult's throw (bead bzc.256): the arm swings, the stone flies
+   * in a high arc to the piece (or short of it, a miss), then the hit
+   * shakes the piece and takes its HP, or the miss throws up dust (or
+   * water, in the moat).
+   */
+  private async catapultThrow(
+    beat: Beat,
+    e: Extract<BattleEvent, { type: "catapult" }>,
+  ): Promise<void> {
+    const v = this.scene.siege;
+    const p = v ? viewPiece(v, e.target) : null;
+    if (!v || !p) return;
+    const to = e.hit ? hitPoint(p) : missPoint(p, this.scene.round);
+    if (this.moving(beat)) {
+      const from = catapultCup(1);
+      v.boulder = null;
+      await this.tween(beat.base, (k) => {
+        v.arm = Math.min(1, k / 0.25);
+        if (k >= 0.18) v.boulder = { from, to, t: (k - 0.18) / 0.82 };
+      });
+      v.boulder = null;
+      // The arm winds back down for the next round's stone.
+      void this.tween(600, (k) => {
+        v.arm = 1 - k;
+      });
+    } else await this.hold(beat.base);
+    const deco = this.deco(beat);
+    const c = this.clock;
+    const name = siegePieceName(e.target);
+    if (e.hit) {
+      p.hp = e.hpAfter;
+      p.hitT0 = this.scene.now;
+      if (deco) {
+        impact(this.scene.fx, c, to, true);
+        shotSplash(this.scene.fx, c, "rock", to);
+        dust(this.scene.fx, c, { x: to.x, y: to.y + 30 }, 6);
+      }
+      this.text(
+        e.hpAfter > 0 ? `Hit! ${name} ${e.hpAfter}/${p.maxHp}` : "Hit!",
+        "#ffb060",
+        { x: to.x, y: to.y - 34 },
+      );
+    } else {
+      const wet = v.moat.some(
+        (h) => h.col === pieceMiddle(p).col - 1 && h.row === pieceMiddle(p).row,
+      );
+      if (deco) {
+        if (wet)
+          for (let i = 0; i < 3; i++)
+            this.scene.fx.add(
+              c,
+              {
+                kind: "ring",
+                x: to.x,
+                y: to.y,
+                r0: 4,
+                r1: 20,
+                pal: PALETTES.rain,
+                flat: 0.5,
+              },
+              300,
+              i * 80,
+            );
+        else dust(this.scene.fx, c, to, 8);
+      }
+      this.text("Miss", "#d8d0c0", { x: to.x, y: to.y - 34 });
+    }
+  }
+
+  /** A piece falls (bead bzc.256): it sinks into its rubble in dust. */
+  private async wallDown(
+    beat: Beat,
+    e: Extract<BattleEvent, { type: "wallDown" }>,
+  ): Promise<void> {
+    const v = this.scene.siege;
+    const p = v ? viewPiece(v, e.piece) : null;
+    if (!v || !p) return;
+    p.hp = 0;
+    const deco = this.deco(beat);
+    if (deco) {
+      p.downT0 = this.scene.now;
+      for (const h of e.hexes)
+        deathPuff(this.scene.fx, this.clock, feetPoint(h), false);
+    }
+    const at = hitPoint(p);
+    this.text(
+      e.piece === "gate" ? "The gate falls!" : "Breach!",
+      "#ffd65c",
+      { x: at.x, y: at.y - 52 },
+      true,
+    );
+    if (e.towers.length > 0)
+      this.text("Tower down", "#ffb09c", { x: at.x, y: at.y - 30 }, false, 120);
+    await this.hold(deco ? Math.max(beat.base, CRUMBLE_MS * 0.6) : beat.base);
+  }
+
+  /** A tower's archer draws and looses an arrow at its target. */
+  private async towerShot(
+    beat: Beat,
+    e: Extract<BattleEvent, { type: "towerShot" }>,
+  ): Promise<void> {
+    const v = this.scene.siege;
+    const tower = v?.towers.find((t) => t.id === e.tower);
+    const t = this.unit(e.targetId);
+    if (!v || !tower || !t) return;
+    this.lastShot = "arrow";
+    tower.shotT0 = this.scene.now;
+    if (this.moving(beat)) {
+      launchShot(
+        this.scene.fx,
+        this.clock,
+        "arrow",
+        tower.muzzle ?? archerMuzzle(tower.hex, 100),
+        this.body(t),
+        beat.base,
+      );
+    }
+    if (this.deco(beat)) this.text("Tower", "#ffb09c", hexToStageUp(tower.hex));
+    await this.hold(beat.base);
+    if (this.deco(beat))
+      shotSplash(this.scene.fx, this.clock, "arrow", this.body(t));
   }
 
   /** Whether stack `id` has the ability `ability` (before the batch). */
