@@ -23,12 +23,12 @@
 import { getCreature } from "../../data/creatures.ts";
 import {
   ATTRITION,
-  ATTRITION_CAP,
   BANK_CHAMPIONS,
   CLASS_RING_FACTOR,
   GUARD_HOLDINGS,
   MARVEL_GUARD_TIER,
   PRIZE_GUARD_CLASSES,
+  attritionCapFv,
   classFightValue,
   recruitWeek,
   type GuardHolding,
@@ -469,11 +469,11 @@ export function guardHolding(
  * The fight value of a guard of `fv` once toughened for what it holds:
  * its holding's factor times its own (the GAME_DESIGN 8.3 guard of its
  * prize, 0.75 x value x ring factor, so equal guards stay equal) or its
- * holding's floor, whichever is stronger, but no more than the first class
- * at its ring ({@link ATTRITION_CAP}: a guard below every class never
- * outgrows the classed ones, so a start's own gold mine and a way's guard
- * stay below them) and never weaker than it was; a Marvel's guard at least
- * the Legendary class at its ring (ring 1 when unknown, as for a named
+ * holding's floor, whichever is stronger, but no more than the cap at its
+ * ring ({@link attritionCapFv}, 3 recruit weeks: a guard below every class
+ * never outgrows the classed ones, so a start's own gold mine and a way's
+ * guard stay below them) and never weaker than it was; a Marvel's guard at
+ * least the Legendary class at its ring (ring 1 when unknown, as for a named
  * map's hand-drawn guard).
  */
 export function toughenedFv(
@@ -484,12 +484,11 @@ export function toughenedFv(
   const a = ATTRITION[holding];
   const r = Math.min(Math.max(0, ring), CLASS_RING_FACTOR.length - 1);
   const legendary = PRIZE_GUARD_CLASSES.find((c) => c.id === "legendary");
-  const cap = PRIZE_GUARD_CLASSES.find((c) => c.id === ATTRITION_CAP);
   const tough = Math.max(fv * a.factor, a.floorWeeks * recruitWeek());
   return Math.round(
     Math.max(
       fv,
-      cap === undefined ? tough : Math.min(tough, classFightValue(cap, r)),
+      Math.min(tough, attritionCapFv(r)),
       holding === "marvel" && legendary !== undefined
         ? classFightValue(legendary, r)
         : 0,

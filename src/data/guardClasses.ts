@@ -43,17 +43,20 @@ const cls = (
 
 /**
  * Prizes: by the value the guard holds (a pocket's or cluster's things
- * together). Ordered by `minValue`.
+ * together). Ordered by `minValue`. Each middle class is meant for a week
+ * (bead bzc.250, BALANCE.md 19): that week's army beats it losing about a
+ * quarter to a third of its fight value, the week before's loses or is
+ * mauled (rich week 2, valuable week 3, strong week 4, great week 5).
  */
 export const PRIZE_GUARD_CLASSES: readonly GuardClass[] = [
   // Essence springs away from home, rich clusters, tier 4 outposts.
-  cls("rich", 3500, 3, [3, 4]),
+  cls("rich", 3500, 3.8, [3, 4]),
   // A lone Wonder or Marvel piece, gold mines away from home.
-  cls("valuable", 5000, 4.5, [4, 5]),
+  cls("valuable", 5000, 5.8, [4, 5]),
   // A Wonder with resources, smaller clearings.
   cls("strong", 7000, 8, [4, 6]),
   // Two artifacts together, most clearings.
-  cls("great", 10_000, 9.5, [5, 6]),
+  cls("great", 10_000, 12, [5, 6]),
   // Marvels and the richest clearings: tier 6 only (bead bzc.244, "tier
   // 6 creatures that will give you trouble well into month 2"), about 1.7
   // times a week 6 army's fight value as five or six stacks (BALANCE.md 16,
@@ -243,7 +246,7 @@ export interface Attrition {
 /**
  * A guard below every class is toughened to the stronger of its factor
  * and its floor when a game's guards are resolved (guard-roll.ts
- * toughenGuards), but no stronger than the {@link ATTRITION_CAP} class at
+ * toughenGuards), but no stronger than {@link ATTRITION_CAP_WEEKS} at
  * its ring; a classed guard keeps its class's strength. A starting army is
  * about 0.52 recruit weeks of fight value (1770-1830), a week 1 purchase
  * of tiers 1 and 2 about 0.65 more (BALANCE.md 16). Guards fight as five
@@ -267,8 +270,20 @@ export const ATTRITION: Readonly<Record<GuardHolding, Attrition>> = {
 };
 
 /**
- * A toughened guard below every class grows no stronger than this class
- * at its ring, so the classes stay above it (a start's own gold mine, a
- * way's guard: the ways' cap, {@link WAY_CAP}, too).
+ * A toughened guard below every class grows no stronger than this many
+ * recruit weeks at its ring ({@link attritionCapFv}), so the classes stay
+ * above it (a start's own gold mine, a way's guard: the ways' cap,
+ * {@link WAY_CAP}, too). It was the rich class's strength; bead bzc.250
+ * raised that class to 3.8 weeks and left the cap at its 3, so the guards
+ * below every class keep the strength beads bzc.244 and bzc.252 measured.
  */
-export const ATTRITION_CAP: GuardClassId = "rich";
+export const ATTRITION_CAP_WEEKS = 3;
+
+/** The most fight value a toughened guard below every class has at `ring`. */
+export function attritionCapFv(ring: number): number {
+  const f =
+    CLASS_RING_FACTOR[
+      Math.min(Math.max(0, ring), CLASS_RING_FACTOR.length - 1)
+    ] ?? 1;
+  return ATTRITION_CAP_WEEKS * recruitWeek() * f;
+}

@@ -268,7 +268,7 @@ Attack (`artifactPower`):
 | ----------- | ----------- | ----------------------------------------------------------------------------------------------------------------- | ----- | ------------------------------------------------------------------------------------------------------------ |
 | 1 Minor     | 1.5 or less | Tin Sabre, Pot Lid, Galoshes, Spyglass, Thermos of Strong Tea, Scholar's Bookmark; the 12 consumables             | 18    | Anywhere, unguarded too                                                                                      |
 | 2 Major     | 2-3         | The other 24 Trinkets and the 3 sea Trinkets                                                                      | 27    | Behind a guard                                                                                               |
-| 3 Grand     | 4-5         | 19 Wonders, the 6 cursed Wonders and the 5 sea Wonders                                                            | 30    | Behind a guard of the valuable class (4.5 recruit weeks) or stronger; in a start area only the strange thing |
+| 3 Grand     | 4-5         | 19 Wonders, the 6 cursed Wonders and the 5 sea Wonders                                                            | 30    | Behind a guard of the valuable class (5.8 recruit weeks) or stronger; in a start area only the strange thing |
 | 4 Legendary | 6 and up    | Winter's Pocket Watch, the Bellhop's Cap, the Whetstone Pendant; the 12 Marvel pieces and 4 Marvels; the Keystone | 20    | Behind a legendary guard (10.5 recruit weeks), two days or more from every start                             |
 
 Every artifact of a tier is stronger than every artifact of the tiers below

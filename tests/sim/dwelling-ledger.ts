@@ -66,7 +66,7 @@ const MINE_DAYS: ReadonlyArray<readonly [number, ResourceId]> = [
 /** Gold a week for the rest of the town (the normal player), from week 2. */
 const OVERHEAD = 3000;
 
-type Player = "rush" | "saver" | "normal";
+export type Player = "rush" | "saver" | "normal";
 
 function afford(r: Resources, c: ResourceAmounts, n = 1): boolean {
   return KEYS.every((k) => r[k] >= (c[k] ?? 0) * n);
@@ -76,8 +76,31 @@ function pay(r: Resources, c: ResourceAmounts, n = 1): void {
   for (const k of KEYS) r[k] -= (c[k] ?? 0) * n;
 }
 
-/** Days the tier 4, 5 and 6 dwellings stand (0: not within 70 days). */
-function run(faction: string, player: Player, noSpring: boolean): number[] {
+interface Ledger {
+  /** Days the tier 4, 5 and 6 dwellings stand (0: not within the days). */
+  days: number[];
+  /** Creatures recruited, by id. */
+  bought: Map<string, number>;
+}
+
+/**
+ * What `player` of `faction` builds and recruits through `last` days
+ * (bead bzc.250: the week N armies of tests/sim/attrition.ts).
+ */
+export function ledgerRecruits(
+  faction: string,
+  player: Player,
+  last: number,
+): Map<string, number> {
+  return run(faction, player, false, last).bought;
+}
+
+function run(
+  faction: string,
+  player: Player,
+  noSpring: boolean,
+  last = 70,
+): Ledger {
   const tree = townTree(faction as never);
   if (tree === undefined) throw new Error(`no tree for ${faction}`);
   const roster = rosterOf(faction);
@@ -117,7 +140,8 @@ function run(faction: string, player: Player, noSpring: boolean): number[] {
   ])
     visit(id);
   const when = new Map<string, number>();
-  for (let day = 1; day <= 70; day++) {
+  const bought = new Map<string, number>();
+  for (let day = 1; day <= last; day++) {
     if (day > 1) {
       r.gold += Math.max(
         ...[...built].map((id) => tree.buildings[id]?.hallIncome ?? 0),
@@ -158,10 +182,14 @@ function run(faction: string, player: Player, noSpring: boolean): number[] {
       if (n > 0) {
         pay(r, c.cost, n);
         stock.set(c.id, have - n);
+        bought.set(c.id, (bought.get(c.id) ?? 0) + n);
       }
     }
   }
-  return [4, 5, 6].map((t) => when.get(dwellingOf(t)) ?? 0);
+  return {
+    days: [4, 5, 6].map((t) => when.get(dwellingOf(t)) ?? 0),
+    bought,
+  };
 }
 
 /** Buys what `cost` lacks at the marketplace when the gold covers it all. */
@@ -191,7 +219,7 @@ export function main(args: readonly string[]): number {
   console.log("| --- | --- | --: | --: | --: |");
   for (const f of FACTIONS)
     for (const p of ["rush", "saver", "normal"] as const) {
-      const [t4, t5, t6] = run(f, p, noSpring);
+      const [t4, t5, t6] = run(f, p, noSpring).days;
       console.log(
         `| ${f} | ${p} | ${cell(t4 ?? 0)} | ${cell(t5 ?? 0)} | ${cell(t6 ?? 0)} |`,
       );

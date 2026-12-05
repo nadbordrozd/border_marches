@@ -9,8 +9,13 @@
  *
  *   --mode report        the four matchups of BALANCE.md 16 (default)
  *   --mode sweep         one army against guards of the given fight values
+ *   --mode classes       prize class guards against week N armies (BALANCE.md 19)
+ *   --classes rich,valuable   (classes mode; default: rich, valuable, strong, great)
+ *   --weeks 1,2,3        (classes mode; default: each class's week and the one before)
+ *   --class-weeks 3.5    (classes mode) a trial strength in recruit weeks
+ *   --ring 2             (classes mode) the guard's ring
  *   --matchups weakest,mine-bought,mine-alone,marvel   (report mode)
- *   --army start|bought|week6   (sweep mode)
+ *   --army start|bought|week1..week5|week6   (sweep mode)
  *   --fv 1800,2400       guard fight values (sweep mode)
  *   --tier 2             guard tier (sweep mode; default: the generator's)
  *   --seeds 3            seeds per hero class (12 classes: two per faction)
@@ -26,6 +31,13 @@
  * - `week6`: a seeded faction army of {@link WEEK6_BUDGET} gold
  *   (tests/sim/armies.ts buildArmy) under a level 14 hero with the mid
  *   stage's kit (between BALANCE.md's week 4 and week 8 stages).
+ * - `week1` to `week5` (bead bzc.250): the army on day 4 of week N, the
+ *   middle of the week: the class's starting army and every creature the
+ *   dwelling ledger's normal player (tests/sim/dwelling-ledger.ts: one
+ *   building a day, recruits all it can afford, top tier first, 3000 gold
+ *   a week for the rest of the town) has bought by then at current
+ *   prices, under a hero of {@link WEEK_LEVEL} with the early stage's kit
+ *   (the mid stage's from week 4); no losses carried.
  *
  * Guards are the map's: the generator's stack for the prize
  * (guardTarget, stackFor), raised to its class (fortify), toughened by
@@ -65,6 +77,7 @@ import {
   classFightValue,
   type GuardHolding,
 } from "../../src/data/guardClasses.ts";
+import { ledgerRecruits } from "./dwelling-ledger.ts";
 import type { CreatureId } from "../../src/data/types.ts";
 import {
   FACTIONS,
@@ -83,7 +96,24 @@ registerSpells();
 export const WEEK6_BUDGET = 55_000;
 export const WEEK6_LEVEL = 14;
 
-type ArmyKind = "start" | "bought" | "week6";
+type WeekKind = "week1" | "week2" | "week3" | "week4" | "week5";
+type ArmyKind = "start" | "bought" | WeekKind | "week6";
+
+/**
+ * A week N army's hero level (bead bzc.250): the middle of the week on
+ * ECONOMY.md 9's XP estimate (levels 4, 6, 9, 11 and about 14 at the ends
+ * of weeks 1 to 5), which BALANCE.md 19.4 re-checked under attrition.
+ */
+export const WEEK_LEVEL: Readonly<Record<WeekKind, number>> = {
+  week1: 2,
+  week2: 5,
+  week3: 7,
+  week4: 10,
+  week5: 12,
+};
+
+const weekOf = (kind: ArmyKind): number | undefined =>
+  kind in WEEK_LEVEL ? Number(kind.slice(4)) : undefined;
 
 interface Side {
   faction: Faction;
@@ -125,6 +155,24 @@ function armyOf(kind: ArmyKind, classId: string, seed: number): Side {
       stacks: buildArmy(faction, WEEK6_BUDGET, seed),
     };
   }
+  const week = weekOf(kind);
+  if (week !== undefined) {
+    const hero = buildHero(
+      faction,
+      WEEK_LEVEL[kind as WeekKind],
+      seed,
+      cls.leaning === "magic" ? "magic" : "might",
+      week >= 4 ? STAGE_KITS.mid : STAGE_KITS.early,
+    );
+    const stacks: GameBattleStack[] = [];
+    for (const s of cls.startingArmy) addStack(stacks, s.creature, s.count);
+    const bought = ledgerRecruits(faction, "normal", 7 * (week - 1) + 4);
+    for (const c of rosterOf(faction)) {
+      const n = bought.get(c.id) ?? 0;
+      if (n > 0) addStack(stacks, c.id as CreatureId, n);
+    }
+    return { faction, label: cls.id, hero, stacks };
+  }
   const defs = NAMED_HEROES.filter((h) => h.heroClass === cls.id);
   const def = defs[seed % defs.length] ?? defs[0];
   if (def === undefined) throw new Error(`no hero of ${cls.id}`);
@@ -158,6 +206,15 @@ export interface GuardRule {
   tame: boolean;
   /** The prize class it is raised to, if any. */
   cls?: string;
+  /**
+   * As fortify raises a classed guard (bead bzc.250): its own jitter round
+   * the 8.3 target is kept (0.9-1.12), and a classed guard that holds no
+   * Legendary artifact is not toughened. The Marvel matchup leaves both
+   * out, as sections 16-18 measured it.
+   */
+  asFortify?: boolean;
+  /** The class's strength in recruit weeks, if not the data's (a trial). */
+  weeks?: number;
 }
 
 /** Without bead bzc.244's toughening (--before: the old guards). */
@@ -170,11 +227,21 @@ function mapGuard(rule: GuardRule, seed: number): GameBattleStack[] {
     guardTarget(rule.value, rule.ring),
     { ring: rule.ring },
   );
-  const c = PRIZE_GUARD_CLASSES.find((x) => x.id === rule.cls);
+  const found = PRIZE_GUARD_CLASSES.find((x) => x.id === rule.cls);
+  const c =
+    found !== undefined && rule.weeks !== undefined
+      ? { ...found, weeks: rule.weeks }
+      : found;
+  const fortified = rule.asFortify === true;
   if (c !== undefined) {
-    stack = raiseStack(seed, stack, c, classFightValue(c, rule.ring));
+    const target = guardTarget(rule.value, rule.ring);
+    const jitter = fortified
+      ? Math.min(1.12, Math.max(0.9, stack.fv / target))
+      : 1;
+    stack = raiseStack(seed, stack, c, classFightValue(c, rule.ring) * jitter);
   }
-  if (!before) {
+  const classed = c !== undefined && rule.holds !== "marvel";
+  if (!before && !(fortified && classed)) {
     stack = toughenStack(stack, rule.holds, {
       ring: rule.ring,
     });
@@ -189,6 +256,18 @@ function mapGuard(rule: GuardRule, seed: number): GameBattleStack[] {
     count,
   }));
 }
+
+/**
+ * The week each prize class is meant for (bead bzc.250, MAP_COMPOSITION
+ * 11.1's "who takes it"): a week N army beats it with real losses, a week
+ * N - 1 army loses or is mauled.
+ */
+export const CLASS_WEEK: Readonly<Record<string, number>> = {
+  rich: 2,
+  valuable: 3,
+  strong: 4,
+  great: 5,
+};
 
 /** The four matchups of BALANCE.md 16. */
 export const MATCHUPS: Readonly<
@@ -231,6 +310,8 @@ interface Tally {
   heroFv: number;
   guardFv: number;
   rounds: number;
+  /** Experience won: the guard's health (all of it dies in a win). */
+  xp: number;
 }
 
 const policy = (s: BattleState): ReturnType<typeof chooseAiAction> =>
@@ -284,6 +365,7 @@ function run(
     heroFv: 0,
     guardFv: 0,
     rounds: 0,
+    xp: 0,
   };
   const pct = (n: number, d: number): string =>
     d === 0 ? "   -" : `${Math.round((100 * n) / d)}%`.padStart(4);
@@ -292,6 +374,7 @@ function run(
     row.heroFv = 0;
     row.guardFv = 0;
     row.rounds = 0;
+    row.xp = 0;
     const guards: string[] = [];
     for (let i = 0; i < seeds; i++) {
       const seed = from + i;
@@ -302,7 +385,13 @@ function run(
       row.heroFv += fvOf(side.stacks);
       row.guardFv += fvOf(guard);
       row.rounds += r.rounds;
-      if (r.won) row.wins++;
+      if (r.won) {
+        row.wins++;
+        row.xp += guard.reduce(
+          (t, s) => t + s.count * CREATURES[s.creature].hp,
+          0,
+        );
+      }
       // The share of the army's fight value lost (a defeat loses it all).
       row.lost += r.won ? r.lost : 1;
       const g = guard[0];
@@ -316,7 +405,7 @@ function run(
     );
   }
   console.log(
-    `${label.padEnd(12)} ${"ALL".padEnd(14)} army ${String(Math.round(all.heroFv / all.games)).padStart(6)}  guard ${String(Math.round(all.guardFv / all.games)).padStart(6)}  win ${pct(all.wins, all.games)}  lost ${pct(all.lost, all.games)}  rounds ${(all.rounds / all.games).toFixed(1)}  (${all.games} battles)`,
+    `${label.padEnd(12)} ${"ALL".padEnd(14)} army ${String(Math.round(all.heroFv / all.games)).padStart(6)}  guard ${String(Math.round(all.guardFv / all.games)).padStart(6)}  win ${pct(all.wins, all.games)}  lost ${pct(all.lost, all.games)}  rounds ${(all.rounds / all.games).toFixed(1)}  xp ${all.wins === 0 ? "-" : Math.round(all.xp / all.wins)}  (${all.games} battles)`,
   );
 }
 
@@ -334,6 +423,43 @@ export function main(args: readonly string[]): number {
   const seeds = Number(opt.get("seeds") ?? 3);
   const from = Number(opt.get("from") ?? 1000);
   before = opt.has("before");
+  if (opt.get("mode") === "classes") {
+    const ids = (opt.get("classes") ?? Object.keys(CLASS_WEEK).join(",")).split(
+      ",",
+    );
+    for (const id of ids) {
+      const meant = CLASS_WEEK[id];
+      const c = PRIZE_GUARD_CLASSES.find((x) => x.id === id);
+      if (meant === undefined || c === undefined)
+        throw new Error(`no class ${id}`);
+      const weeks = (opt.get("weeks") ?? `${meant - 1},${meant}`)
+        .split(",")
+        .map(Number);
+      const ring = Number(opt.get("ring") ?? 2);
+      // A prize in the middle of the class's band.
+      const next = PRIZE_GUARD_CLASSES[PRIZE_GUARD_CLASSES.indexOf(c) + 1];
+      const value = Math.round(
+        (c.minValue + (next?.minValue ?? c.minValue * 1.4)) / 2,
+      );
+      const rule: GuardRule = {
+        name: `class-${id}`,
+        value,
+        ring,
+        holds: "treasure",
+        tame: false,
+        cls: id,
+        asFortify: true,
+        ...(opt.has("class-weeks")
+          ? { weeks: Number(opt.get("class-weeks")) }
+          : {}),
+      };
+      for (const w of weeks) {
+        const army = (w === 6 ? "week6" : `week${w}`) as ArmyKind;
+        run(army, (seed) => mapGuard(rule, seed), seeds, from, `${id}@w${w}`);
+      }
+    }
+    return 0;
+  }
   if ((opt.get("mode") ?? "report") === "sweep") {
     const army = (opt.get("army") ?? "start") as ArmyKind;
     const tier = opt.get("tier");

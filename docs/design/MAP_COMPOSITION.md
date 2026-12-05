@@ -462,6 +462,13 @@ a creature and count, which is where bead bzc.184 can choose the creature.
 | great       | 10,000-14,999: two artifacts together, most clearings                     | 7500-15,600          | 9.5 weeks, about 30,600        | 5-6   | Developed army in weeks 4-5                         |
 | legendary   | 15,000 and more: Marvels, the richest clearings                           | 11,000 and more      | 10.5 weeks, about 34,000       | 5-6   | Developed army from week 5 (week 4 with heavy loss) |
 
+Since then: the Legendary class is 23 recruit weeks of tier 6 (beads
+bzc.244 and bzc.252, BALANCE.md 16 and 18), and bead bzc.250 measured the
+middle classes against week 2-5 armies and raised rich to 3.8 weeks (about
+13,200 at ring 2), valuable to 5.8 (about 20,100) and great to 12 (about
+41,600); strong stays at 8 (BALANCE.md 19). Each is meant for a week: rich
+week 2, valuable week 3, strong week 4, great week 5.
+
 The ring factor on a class is 0.9, 0.95, 1, 1.1 (rings 0-3), and a guard
 keeps its own jitter. A prize guard whose zone of control also shuts the way
 to six or more other objects is raised no further than rich, so it never walls
@@ -932,8 +939,8 @@ Every artifact has a tier, Minor, Major, Grand or Legendary, by its power
 | --------- | ------------------------------------------------ | ------------------------ | ------------------------------------------------- |
 | Minor     | None needed (the only tier found loose and free) | -                        | Anywhere                                          |
 | Major     | Any guard (its value already asks for one)       | by value (8.3, 11.1)     | Anywhere                                          |
-| Grand     | The valuable class or stronger                   | 4.5 recruit weeks, 15.6k | Outside the start areas but for the strange thing |
-| Legendary | The legendary class, the strongest               | 10.5 recruit weeks, 36k  | Two days or more from every start                 |
+| Grand     | The valuable class or stronger                   | 5.8 recruit weeks, 20.1k | Outside the start areas but for the strange thing |
+| Legendary | The legendary class, the strongest               | 23 recruit weeks, 80k    | Two days or more from every start                 |
 
 A guard follows **the whole prize** it holds: it rises to the class of the
 value of everything behind it (section 11.1) or to the class its strongest

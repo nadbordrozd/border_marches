@@ -102,16 +102,20 @@ const startTowns = (map: GameMap): MapObject[] =>
  * stacks, BALANCE.md 18: again only guard creatures, counts and fight
  * values), and by bead bzc.253 (deeper creature tiers, BALANCE.md 17: the
  * tier 5 and 6 creatures' fight values rose, so guards of those tiers hold
- * other counts; only guard creatures, counts and fight values changed).
+ * other counts; only guard creatures, counts and fight values changed), and
+ * by bead bzc.250 (the rich, valuable and great guard classes raised to
+ * 3.8, 5.8 and 12 recruit weeks, BALANCE.md 19: only the classed guards'
+ * creatures, counts and fight values changed, 3-79 a map; with the old
+ * weeks the bzc.253 pins hold).
  */
 const DRY: Record<string, string> = {
-  "S:1": "165fca20",
-  "S:2": "e99ea349",
-  "S:3": "f5749d2b",
-  "M:1": "bcc367ae",
-  "M:2": "df2a24eb",
-  "M:3": "a1716fae",
-  "L:1": "c8ed0f72",
+  "S:1": "4aff7530",
+  "S:2": "94fa5cf0",
+  "S:3": "1db60f63",
+  "M:1": "fa7707e6",
+  "M:2": "f96d8b3e",
+  "M:3": "55bfa8e8",
+  "L:1": "ed7a7837",
 };
 
 describe(

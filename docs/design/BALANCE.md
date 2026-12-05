@@ -2104,3 +2104,170 @@ node tests/sim/run.mjs ./tests/sim/attrition.ts --from 3000
 node tests/sim/run.mjs ./tests/sim/attrition.ts --mode sweep --army start --fv 2500,2800,3100,3400,3700 --seeds 3   # 180
 node tests/sim/run.mjs ./tests/sim/attrition.ts --mode sweep --army week6 --wild --tier 6 --fv 66000,75000,85000,95000 --seeds 3   # 144
 ```
+
+## 19. The middle guard classes against week 2-5 armies (bzc.250)
+
+Sections 16 and 18 measured the weakest guard, a mine's and a Marvel's;
+the classes between (rich, valuable, strong, great: `PRIZE_GUARD_CLASSES`
+in src/data/guardClasses.ts) were last checked by bead bzc.181
+(MAP_COMPOSITION 11.1), against three stacks, the old creatures and armies
+built by hand. The user's rule for every guard, from the attrition round:
+"attrition is the key mechanic in the game".
+
+### 19.1 Targets and armies
+
+Each middle class is meant for a week, as MAP_COMPOSITION 11.1's "who
+takes it" has it: rich week 2, valuable week 3, strong week 4, great
+week 5 (`CLASS_WEEK` in tests/sim/attrition.ts). A class meant for week N:
+
+- a week N army beats it with real losses, about 20-50% of its fight value;
+- a week N - 1 army loses to it or is mauled (most of its army lost);
+- a week N + 1 army takes it cheaply.
+
+A **week N army** (`week1` to `week5`, tests/sim/attrition.ts) is the army
+on day 4 of week N, the middle of the week: the hero class's starting army
+and every creature the dwelling ledger's normal player (section 14.3,
+tests/sim/dwelling-ledger.ts `ledgerRecruits`: one building a day,
+recruits all it can afford from the top tier down, 3000 gold a week for the
+rest of the town) has bought by then at current prices, no losses carried.
+Its hero is the class's, at the middle of the week on ECONOMY 9's XP
+estimate (levels 2, 5, 7, 10 and 12 for weeks 1-5), with the early stage's
+kit, the mid stage's from week 4. Week 6 is section 16's (a 55,000 gold
+army under a level 14 hero).
+
+| Army   | Recruits (the Realm; the others alike) | Fight value | MAP_COMPOSITION 11.1 |
+| ------ | -------------------------------------- | ----------: | -------------------: |
+| Week 1 | tiers 1-3 (14, 9, 7)                   |        5210 |                    - |
+| Week 2 | tiers 1-3 (28, 18, 14), 3 tier 4       |        9576 |                 8200 |
+| Week 3 | tiers 1-3 (42, 27, 21), 8 tier 4, 1 t5 |      15,428 |               11,400 |
+| Week 4 | tiers 1-3 (56, 36, 28), 12 t4, 4 t5    |      23,405 |               21,500 |
+| Week 5 | tiers 1-3 (70, 45, 35), 16 t4, 6 t5    |      30,113 |               31,000 |
+| Week 6 | section 16's seeded 55,000 gold army   |      47,600 |                    - |
+
+The guard is the map's: the generator's stack for a prize in the middle of
+the class's value band at ring 2, raised to the class with its own jitter
+kept (gen/fortify.ts), not toughened (a classed guard keeps its class's
+strength, guard-roll.ts), drawn as any creature of its tier and deployed as
+five or six stacks. The battle AI plays both sides.
+
+### 19.2 Measured, and the retune
+
+Before (the classes' old weeks) and now, 72 battles a cell (six seeds for
+each of the twelve hero classes) on seeds 1000-1005; now also on seeds
+2000-2005, in brackets. Win % / share of the army's fight value lost (a
+defeat loses it all):
+
+| Class    | Weeks: before, now | Meant for | Guard FV: before, now   | Week N - 1               | Week N                    | Week N + 1                |
+| -------- | -----------------: | --------- | ----------------------- | ------------------------ | ------------------------- | ------------------------- |
+| rich     |             3, 3.8 | week 2    | 9204, 11,724 (13,216)   | 40/85; now 1/100 (1/100) | 100/15; now 99/31 (99/20) | 100/5; now 100/10 (100/3) |
+| valuable |           4.5, 5.8 | week 3    | 15,757, 20,291 (20,892) | 74/56; now 32/86 (26/85) | 99/14; now 94/29 (93/32)  | 100/4; now 100/7 (100/8)  |
+| strong   |      8 (unchanged) | week 4    | 27,187 (27,429)         | 29/87 (40/76)            | 92/31 (100/18)            | 100/10 (100/6)            |
+| great    |            9.5, 12 | week 5    | 32,862, 41,744 (41,161) | 88/38; now 54/69 (51/70) | 100/17; now 86/34 (96/32) | 100/5; now 100/10 (100/6) |
+
+- **Rich** was a near-free win for its week (15% lost) and **valuable** a
+  cheap one (14%): both below the band. Rich rises to 3.8 recruit weeks
+  (about 13,200 at ring 2) and valuable to 5.8 (about 20,100): their week
+  now loses 20-32%, the week before loses outright or is mauled.
+- **Strong** holds as it is: its week loses 18-31%, the week before wins
+  29-40% of its fights and loses three quarters of its army or more.
+- **Great** sat barely above strong (9.5 weeks against 8): a week 4 army
+  took it 88% of the time losing 38%, and its own week lost 17%. At 12
+  weeks (about 41,600) week 4 wins about half its fights and loses about
+  70%; week 5 wins 86-96% and loses a third.
+- The classes keep their order, and their spacing grows with the armies:
+  rich 3.8, valuable 5.8, strong 8, great 12, legendary 23 recruit weeks.
+
+Trials on the way (seeds 1000, the first pass's hero levels, 19.5): rich
+3.6 cost week 2 24%, rich 4 33%; valuable 5.5 cost week 3 26%, 6.2 36%
+(week 2 then won 18%); great 11 left week 4 a 65% win losing 64%, great
+12 a 47% one losing 75%.
+
+The creature drawn still matters as much as the class: the rich guard is
+anything from 38 Gumshoes (shooters, thinned to three quarters) to 68
+Men-at-arms, the great one from 12 Beanstalk Giants to 60 Vampires. Spread
+by hero class as in sections 16-18: at its own week the Chieftain, the
+Warlord and the Knight-errant lose about a tenth, the Artificer and the
+Mortician half or more (and lose a third to a half of their fights against
+the valuable, strong and great classes).
+
+**The cap below the classes stays.** A toughened guard below every class
+grew no stronger than the rich class at its ring (`ATTRITION_CAP`). With
+rich at 3.8 weeks that cap would have risen too, and with it every large
+unclassed treasure guard, such as a named map's stated guards near a start,
+kept as balanced (the Keepers' Toll's Leaky Bucket guard would have gone
+from 22 tier 3 creatures to 31 tier 4). The cap is now its own number,
+`ATTRITION_CAP_WEEKS` = 3 (the rich class's old strength;
+`attritionCapFv`), so the guards sections 16 and 18 measured are
+unchanged and still stand below every class. A way's guard (`WAY_CAP`) is
+classed and rises with rich.
+
+Passes and straits (`PASS_GUARD_CLASSES`) and banks (`BANK_GUARD_CLASSES`)
+keep their own weeks; they were not measured here (a bank's guard is
+several creatures led by a champion; a pass guards nothing). The banks'
+table shares the prize classes' old numbers (3, 4.5, 8, 9.5): a follow-up
+should measure them against the same armies.
+
+### 19.3 What it moves
+
+- Every random map's classed guards beyond two days of a start (3-79 a
+  map on the pinned S, M and L seeds) and every named map's (6-39): only
+  their creatures, counts and fight values. Nothing placed moved, the
+  ground and the object counts hold, no named map's base moved and every
+  named map's edits still apply; the built fingerprints are re-pinned
+  (tests/core/map/named.test.ts, naval-gen.test.ts).
+- A Grand artifact lies behind at least the valuable class, now 5.8
+  recruit weeks (CONTENT_ARTIFACTS 9, MAP_COMPOSITION 17).
+- tests/core/ai/guard-curve.test.ts holds: the stacks near home are the
+  starts' own and below the classes; the strongest grew.
+- XP: a classed guard pays more as it is bigger: rich about 1250-1550 XP,
+  valuable 1900-2100, strong 2700-3250, great about 4250.
+
+### 19.4 Week 1 XP (ECONOMY 9)
+
+ECONOMY 9 estimated about 1900 XP in week 1, "six guards and a chest", of
+guards a starting army took freely (75-150 XP each, and the chest's 750).
+Under attrition the guards near home are bigger and cost troops. The
+harness's experience (the guard's health: all of it dies in a win), 36
+battles a seed range, seeds 1000, 2000 and 3000:
+
+| Guard (section 16)         | Fight value | XP a win: by range, mean |
+| -------------------------- | ----------: | ------------------------ |
+| The weakest, a start's own |   3030-3070 | 370-550, 445             |
+| A mine a day or two out    |   3800-4200 | 425-457, 445             |
+
+A week 1 army (5210 fight value on day 4) loses about 20-45% to each such
+guard, about 1000-1500 fight value, and the week's recruits are worth
+about 3400: they pay for three or four fights. So a main hero earns about
+**1800 XP from guards in week 1** (four guards of about 450 XP), or 2550
+taking the chest as XP (ECONOMY 8.2's paths take it as gold): fewer fights
+than "six guards", each worth more. It still reaches level 4 (1800 XP) by
+the end of week 1, so ECONOMY 9's table and levels hold. Week 2 on the
+same footing (a rich guard, about 1400 XP, and two or three near ones)
+gives 2300-2800 against the table's 2900, and week 3 (a valuable guard,
+about 2000, a rich one and a near one) about 3900 against 4200: within the
+estimate's precision, so the later rows stand.
+
+### 19.5 How the runs were made
+
+5868 battles in all, no whole-game or AI-against-AI runs: the harness's new
+`--mode classes` (a class at ring 2 against week N armies; `--class-weeks`
+tries another strength), and section 16's report for the XP column:
+
+```text
+node tests/sim/run.mjs ./tests/sim/attrition.ts --mode classes --classes rich --weeks 1,2,3 --seeds 6 --from 1000 --class-weeks 3    # before, 216
+node tests/sim/run.mjs ./tests/sim/attrition.ts --mode classes --classes valuable --weeks 2,3,4 --seeds 6 --from 1000 --class-weeks 4.5
+node tests/sim/run.mjs ./tests/sim/attrition.ts --mode classes --classes great --weeks 4,5,6 --seeds 6 --from 1000 --class-weeks 9.5
+node tests/sim/run.mjs ./tests/sim/attrition.ts --mode classes --classes rich --weeks 1,2,3 --seeds 6 --from 1000      # now; and --from 2000
+node tests/sim/run.mjs ./tests/sim/attrition.ts --mode classes --classes valuable --weeks 2,3,4 --seeds 6 --from 1000
+node tests/sim/run.mjs ./tests/sim/attrition.ts --mode classes --classes strong --weeks 3,4,5 --seeds 6 --from 1000
+node tests/sim/run.mjs ./tests/sim/attrition.ts --mode classes --classes great --weeks 4,5,6 --seeds 6 --from 1000
+node tests/sim/run.mjs ./tests/sim/attrition.ts --mode classes --classes rich --weeks 1,2 --seeds 6 --class-weeks 3.6  # trials: rich 4, valuable 5.5 and 6.2, great 11 and 12
+node tests/sim/run.mjs ./tests/sim/attrition.ts --matchups weakest,mine-bought --seeds 3 --from 1000                   # XP; and 2000, 3000
+```
+
+A first pass (before, the trials and now on both seed ranges) ran with the
+heroes a level or two lower (2, 4, 6, 8, 10); the tables above are the
+second pass, at the final levels, which moved the cells by a few points
+and changed no verdict. Section 16's matchups give what section 17.5 gave
+(the weakest 92% / 45%, start and a week 1 buy on a mine 100% / 19%, seeds
+1000): the harness builds their guards as before.

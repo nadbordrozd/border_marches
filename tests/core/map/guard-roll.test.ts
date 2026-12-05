@@ -26,7 +26,7 @@ import {
 } from "../../../src/core/map/guard-roll.ts";
 import {
   ATTRITION,
-  ATTRITION_CAP,
+  attritionCapFv,
   MARVEL_GUARD_TIER,
   PRIZE_GUARD_CLASSES,
   classFightValue,
@@ -412,10 +412,8 @@ describe("attrition: guards toughened for what they hold (bzc.244)", () => {
   const byId = new Map(things.map((o) => [o.id, o]));
   const holding = (...ids: string[]): string =>
     guardHolding({ seed: 1 }, thing("g", "monster", { guards: ids }), byId);
-  const rich = PRIZE_GUARD_CLASSES.find((c) => c.id === ATTRITION_CAP);
   const legendary = PRIZE_GUARD_CLASSES.find((c) => c.id === "legendary");
-  if (rich === undefined || legendary === undefined)
-    throw new Error("no rich or legendary class");
+  if (legendary === undefined) throw new Error("no legendary class");
 
   it("knows what a guard holds, the strongest thing first", () => {
     expect(holding()).toBe("loot");
@@ -440,10 +438,13 @@ describe("attrition: guards toughened for what they hold (bzc.244)", () => {
     expect(toughenedFv("treasure", 1200, 1)).toBeGreaterThan(
       toughenedFv("mine", 1200, 1),
     );
-    // Never past the first class at its ring, never weaker than it was.
+    // Never past the cap at its ring (3 recruit weeks, below the first
+    // class), never weaker than it was.
     expect(toughenedFv("treasure", 5000, 0)).toBe(
-      Math.round(classFightValue(rich, 0)),
+      Math.round(attritionCapFv(0)),
     );
+    const rich = PRIZE_GUARD_CLASSES.find((c) => c.id === "rich");
+    expect(attritionCapFv(0)).toBeLessThan(classFightValue(rich!, 0));
     expect(toughenedFv("loot", 20_000, 0)).toBe(20_000);
     // A Marvel's guard: the Legendary class at least, in tier 6.
     expect(legendary.tiers).toEqual([MARVEL_GUARD_TIER, MARVEL_GUARD_TIER]);

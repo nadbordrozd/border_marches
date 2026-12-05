@@ -401,7 +401,8 @@ an eighth of its fight value, so the guard rings of GAME_DESIGN 8.3 pay:
 | 3    | 8000-16000 |    1000-2000 |
 
 A main hero that takes most of its player's fights on a dense map earns
-about 1900 XP in week 1 (six guards and a chest), 2900 in week 2, 4200 in
+about 1800 XP in week 1 (four guards of about 450 XP each; 2550 if it
+takes the chest as XP), 2900 in week 2, 4200 in
 week 3 and 5000 to 7000 a week after that, enemy heroes and towns
 included: about 15,000 by the end of week 4 and 36,000 by week 8. The MVP
 table is wrong at both ends for that supply. The first level takes eight
@@ -409,6 +410,17 @@ ring 0 fights and the first feat arrives in week 2. After level 13 each
 level costs 20% more than the last, so the whole second month adds two
 levels: level 15 and five feats at week 8, with level 18 at 60,514 XP out
 of reach.
+
+**Week 1 under attrition** (bead bzc.250, [BALANCE.md](BALANCE.md) section
+19.4). The week 1 figure was 1900, "six guards and a chest", of guards a
+starting army took freely (75-150 XP each). Since bead bzc.244 the guards
+near home cost troops and are bigger: the weakest and a mine's guard pay
+about 450 XP each (the battle harness, three seed ranges), and a week 1
+army's recruits pay for the losses of three or four such fights. Four
+guards give about 1800 XP (2550 with the chest's 750, which the 8.2 paths
+take as gold); level 4 by the end of week 1 holds. The later weeks'
+figures, re-checked with the classed guards' XP (rich about 1400, valuable
+about 2000), stand within the estimate's precision.
 
 **The new table.** Total XP needed for level L:
 
@@ -431,7 +443,7 @@ level 4). There is no cap and no change of formula at any level.
 
 | End of week | XP earned (estimate) | MVP table | New table | Feats drafted (new) |
 | ----------: | -------------------: | --------: | --------: | ------------------: |
-|           1 |                 1900 |   level 2 |   level 4 |                   1 |
+|           1 |                 1800 |   level 2 |   level 4 |                   1 |
 |           2 |                 4800 |   level 5 |   level 6 |                   2 |
 |           3 |                 9000 |   level 7 |   level 9 |                   3 |
 |           4 |               15,000 |  level 10 |  level 11 |                   3 |
