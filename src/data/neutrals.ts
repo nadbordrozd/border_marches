@@ -135,8 +135,14 @@ export const HOLD_GARRISON: readonly GarrisonStack[] = [
   { creature: "bomb-chucker", count: 30 },
 ];
 
-/** The fortified Hold gives its defenders +2 Defense (like a Palisade). */
+/**
+ * The fortified Hold's old +2 Defense (like a Palisade); the map generator
+ * still records it on the Hold's town spec. Its battles are sieges now.
+ */
 export const HOLD_DEFENSE_BONUS = 2;
+
+/** The Hold's walls in a siege: those of fort level 1 (docs/design/SIEGE.md 2). */
+export const HOLD_SIEGE_LEVEL = 1;
 
 /** Display name of the neutral goblin town. */
 export const HOLD_NAME = "Warlord's Hold";

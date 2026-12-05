@@ -259,6 +259,68 @@ export interface BattleSetup {
   readonly startRound?: number;
   /** Round limit (default ROUND_LIMIT; simulations and scenarios). */
   readonly roundLimit?: number;
+  /**
+   * A siege (docs/design/SIEGE.md): the defender holds a walled town of
+   * this fort level. Absent: an open field.
+   */
+  readonly siege?: SiegeSetup;
+}
+
+/** What a siege battle needs from the game (docs/design/SIEGE.md 2). */
+export interface SiegeSetup {
+  /** 1 to 3: walls and gate; 2+ a moat; 3 the two towers. */
+  readonly fortLevel: number;
+  /** Harm of each tower's shot at fort level 3 (absent: no towers). */
+  readonly towerHarm?: number;
+}
+
+/** A wall piece: one of the four wall sections or the gate. */
+export type SiegePieceId = "wall-0" | "wall-1" | "gate" | "wall-2" | "wall-3";
+
+/**
+ * A wall section or the gate on the field (SIEGE.md 3): the hexes it
+ * covers on the wall column and its hit points. At 0 HP it is down: its
+ * hexes are rubble, open to every stack.
+ */
+export interface SiegePiece {
+  readonly id: SiegePieceId;
+  readonly kind: "wall" | "gate";
+  /** Its hexes, top to bottom (all on the wall column). */
+  readonly hexes: readonly Hex[];
+  readonly hp: number;
+  readonly maxHp: number;
+}
+
+/** A wall tower (fort level 3): a free shooter standing on a section. */
+export interface SiegeTower {
+  readonly id: "tower-top" | "tower-bottom";
+  /** The wall hex it stands on (the outer end hex of its section). */
+  readonly hex: Hex;
+  /** The section it stands on: the tower is knocked out when it falls. */
+  readonly piece: SiegePieceId;
+  /** Harm of each shot. */
+  readonly harm: number;
+}
+
+/**
+ * The siege works of a battle (SIEGE.md 3), everything a renderer needs:
+ * the wall column, its pieces with their HP, the moat hexes, the towers
+ * and the catapult's aim. Plain data, carried by the battle state.
+ */
+export interface SiegeState {
+  readonly fortLevel: number;
+  /** The column of the wall line; inside is every column east of it. */
+  readonly wallCol: number;
+  /** Top to bottom: wall-0, wall-1, gate, wall-2, wall-3. */
+  readonly pieces: readonly SiegePiece[];
+  /** Moat hexes (fort level 2+), top to bottom; empty without a moat. */
+  readonly moat: readonly Hex[];
+  readonly towers: readonly SiegeTower[];
+  /**
+   * The piece the attacker's catapult throws at next, chosen by the
+   * attacker (`aimCatapult`); null: the automatic choice (SIEGE.md 5).
+   */
+  readonly aim: SiegePieceId | null;
 }
 
 export type StackId = string;
@@ -472,6 +534,8 @@ export interface BattleState {
   readonly roundLimit?: number;
   /** The field's layout when not `land` (NAVAL.md 3.2). */
   readonly layout?: BattleLayout;
+  /** The siege works (docs/design/SIEGE.md); absent on an open field. */
+  readonly siege?: SiegeState;
 }
 
 /** A chosen target of an act or ability (law 5: anything can be one). */
@@ -583,7 +647,18 @@ export type BattleAction =
       readonly targets: readonly ActTarget[];
       readonly hearten?: boolean;
     }
-  | { readonly type: "retreat"; readonly stackId: StackId };
+  | { readonly type: "retreat"; readonly stackId: StackId }
+  | {
+      /**
+       * The attacker aims its catapult (docs/design/SIEGE.md 5): the next
+       * throws go at this standing piece; null returns to the automatic
+       * choice. A free choice on an attacking stack's turn: it does not
+       * end the turn.
+       */
+      readonly type: "aimCatapult";
+      readonly stackId: StackId;
+      readonly target: SiegePieceId | null;
+    };
 
 export type AttackAction = Extract<BattleAction, { type: "attack" | "shoot" }>;
 
@@ -897,6 +972,41 @@ export type BattleEventBody =
       readonly power: number;
     }
   | { readonly type: "retreat"; readonly side: BattleSide }
+  | {
+      /**
+       * The attacker's catapult throws at a wall piece at a round start
+       * (SIEGE.md 5): a hit takes 1 HP, a miss nothing. `aimed` when the
+       * attacker chose the piece.
+       */
+      readonly type: "catapult";
+      readonly target: SiegePieceId;
+      readonly aimed: boolean;
+      readonly hit: boolean;
+      readonly hpAfter: number;
+    }
+  | {
+      /**
+       * A wall piece falls (its HP reached 0): its hexes are rubble now,
+       * and the towers on it are knocked out.
+       */
+      readonly type: "wallDown";
+      readonly piece: SiegePieceId;
+      readonly hexes: readonly Hex[];
+      readonly towers: readonly string[];
+    }
+  | {
+      /** A wall tower shoots (SIEGE.md 6); its Harm event follows. */
+      readonly type: "towerShot";
+      readonly tower: string;
+      readonly hex: Hex;
+      readonly targetId: StackId;
+      readonly harm: number;
+    }
+  | {
+      /** The attacker changed its catapult's aim (null: automatic). */
+      readonly type: "catapultAim";
+      readonly target: SiegePieceId | null;
+    }
   | { readonly type: "contentError"; readonly message: string }
   | {
       readonly type: "end";

@@ -63,7 +63,7 @@ are cut first if a wave runs long.
 | 28  | Town buildings                   | ~20-30 per town                                     | ~25 per faction (the tavern is free)                                                   | [7.1](#71-building-tree)                                                 |
 | 29  | Creature upgrades                | 7 per town (H3); none (H4)                          | 3 Drills per faction (ability upgrades, no new sprite)                                 | [7.2](#72-dwellings-and-upgrades)                                        |
 | 30  | Town specials and grail building | 1-3 specials + 1 grail building per town (H3)       | 2 specials + 1 Keystone Hall per faction                                               | [7.3](#73-town-specials-and-the-grail-building)                          |
-| 31  | Fortifications and siege         | fort, citadel, castle; walls, towers, catapult      | 3 fort levels: +2/+4/+6 Defense, a scheduled tower shot at level 3; no walls           | [7.4](#74-fort-citadel-castle-and-siege)                                 |
+| 31  | Fortifications and siege         | fort, citadel, castle; walls, towers, catapult      | 3 fort levels: walls and gate, a moat at 2, two towers at 3; a catapult (SIEGE.md)     | [7.4](#74-fort-citadel-castle-and-siege)                                 |
 | 32  | War machines                     | 4-5 (H3)                                            | deferred (none in RULES_V2)                                                            | [7.5](#75-war-machines)                                                  |
 | 33  | Morale and luck                  | random extra turn or freeze; random double damage   | Army Morale and Luck -3 to +3, placed as Heartened, Shaken, Lucky, Jinxed (RULES_V2 6) | [2](#2-randomness-and-our-deterministic-rules), [8](#8-battle-mechanics) |
 | 34  | Battle mechanics                 | retaliation, flying, ranged penalties, terrain      | 13 adopted rules, ~30 ability keywords; terrain laws deferred                          | [8](#8-battle-mechanics)                                                 |
@@ -595,12 +595,15 @@ engines and their capstones are not in v0.2 (RULES_V2 8.3).
   catapult, which every hero has, breaks walls; only a town with a fort is
   besieged. Neutral towns with a fort are reinforced more often.
 
-**Ours** (RULES_V2 5.5). **3 fort levels**, mapped from faction buildings:
-+2, +4 and +6 Defense for every defending stack, and at level 3 a **tower**,
-a scheduled event at each round start that deals Harm 20 + 10 x (dwellings
-built) to the strongest attacking stack. There are no walls, gates or siege
-engines in v0.2. A hero in the town is fought first, then the garrison. Fort
-levels do not change growth.
+**Ours** (RULES_V2 5.5, [SIEGE.md](SIEGE.md)). **3 fort levels**, mapped
+from faction buildings; a battle at a town with a fort is a **siege**: four
+wall sections and a gate (2 HP each at level 1, 3 at levels 2-3) that only
+defenders pass, a moat from level 2 and two towers at level 3 (Harm 20 + 10
+x dwellings built each, every round start). Every attacker has a catapult
+that throws once a round (75% to take 1 HP); shots from outside the walls
+at stacks inside are halved. A hero in the town is fought first, then the
+garrison. Fort levels do not change growth. (Until bead bzc.255 the fort
+gave +2/+4/+6 Defense and one tower shot, with no walls.)
 
 ### 7.5 War machines
 
@@ -629,7 +632,7 @@ natural form is a stack that does not move (a battery, an aid wagon).
 | Creature spellcasters | Some creatures cast spells                                                                                                                          | Creature casters cast pages from the book once per battle (concept 4.3).                                                                |
 | Tactics phase         | The Tactics skill lets a side rearrange before battle                                                                                               | Kept as an army skill: rearrange within the first 2-3 columns.                                                                          |
 | Retreat and surrender | Retreat loses the army and keeps the hero; surrender pays gold                                                                                      | Retreat as RULES_V2 1.12; no surrender in v0.2.                                                                                         |
-| Siege                 | Walls, towers, gate, catapult                                                                                                                       | Fort bonus and tower shot only (section 7.4).                                                                                           |
+| Siege                 | Walls, towers, gate, catapult                                                                                                                       | Walls, gate, moat, two towers and a catapult (section 7.4, SIEGE.md).                                                                   |
 | Hero casting          | One spell per round (H3); heroes on the field (H4)                                                                                                  | One page per round, off the field (concept 4.3).                                                                                        |
 | Auto-combat           | Available                                                                                                                                           | Kept, exact (MVP).                                                                                                                      |
 | Battle length         | No limit in H3                                                                                                                                      | 15 rounds, then more fight value left wins (RULES_V2 1.12).                                                                             |

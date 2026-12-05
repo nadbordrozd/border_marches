@@ -19,6 +19,7 @@ import { blocksCreature } from "./resolve.ts";
 import "./sea-abilities.ts";
 import "./stray-abilities.ts";
 import { sideMagicFromSetup } from "./magic.ts";
+import { isSiegeReserved, pieceAt, siegeField } from "./siege.ts";
 import type { Resolver } from "./resolve.ts";
 import { BATTLE_HEIGHT, BATTLE_WIDTH, hexIndex, inBounds } from "./hex.ts";
 import type { Hex } from "./hex.ts";
@@ -30,6 +31,7 @@ import type {
   BattleState,
   BattleStep,
   GroundFeature,
+  SiegeState,
 } from "./types.ts";
 
 export const MAX_STACKS_PER_SIDE = 7;
@@ -245,15 +247,18 @@ export function fieldState(setup: BattleSetup): BattleState {
   // A sea layout (NAVAL.md 3.2) lays its own features instead of the
   // seeded obstacles; a beach landing keeps the land field's.
   const sea = isSeaLayout(setup.layout);
+  const siege = siegeOf(setup);
   const obstacles = setup.obstacles
     ? [...setup.obstacles]
     : sea
       ? []
-      : generateObstacles(setup.seed);
+      : siegeObstacles(setup.seed, siege);
   const used = new Set<number>();
   for (const h of [...obstacles, ...stacks.map((s) => s.hex)]) {
     if (!inBounds(h))
       throw new RangeError(`hex (${h.col}, ${h.row}) out of bounds`);
+    if (siege !== null && pieceAt(siege, h) !== null)
+      throw new RangeError(`hex (${h.col}, ${h.row}) is on the wall`);
     const i = hexIndex(h);
     if (used.has(i))
       throw new RangeError(`hex (${h.col}, ${h.row}) used twice`);
@@ -356,5 +361,23 @@ export function fieldState(setup: BattleSetup): BattleState {
     ...(setup.layout !== undefined && setup.layout !== "land"
       ? { layout: setup.layout }
       : {}),
+    ...(siege !== null ? { siege } : {}),
   };
+}
+
+/**
+ * The siege works of a setup (docs/design/SIEGE.md 3), or null: a fort
+ * level of 0, no siege, or a sea layout (a siege is fought on land).
+ */
+export function siegeOf(setup: BattleSetup): SiegeState | null {
+  if (isSeaLayout(setup.layout)) return null;
+  return siegeField(setup.siege);
+}
+
+/**
+ * The seeded obstacles of a land field; in a siege none on the wall and
+ * moat columns (the others stay where the seed put them).
+ */
+export function siegeObstacles(seed: number, siege: SiegeState | null): Hex[] {
+  return generateObstacles(seed).filter((h) => !isSiegeReserved(siege, h));
 }

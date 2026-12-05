@@ -283,6 +283,8 @@ export {
   type BattleSide,
   type BattleStack,
   type BattleTown,
+  type BattleSiege,
+  townSiege,
 } from "./battle.ts";
 export {
   calendar,
@@ -308,7 +310,7 @@ export {
   inSight,
   isExplored,
   townAtHero,
-  townDefenseBonus,
+  siegeLevel,
   townsOf,
   towerHarm,
 } from "./state.ts";

@@ -248,6 +248,17 @@ export function engineSetupFromGame(setup: GameBattleSetup): BattleSetup {
     ...(setup.layout !== undefined && setup.layout !== "land"
       ? { layout: setup.layout }
       : {}),
+    // A siege's walls, moat and towers (docs/design/SIEGE.md).
+    ...(setup.siege !== undefined && setup.siege.fortLevel > 0
+      ? {
+          siege: {
+            fortLevel: setup.siege.fortLevel,
+            ...(setup.siege.towerHarm !== null && setup.siege.towerHarm > 0
+              ? { towerHarm: setup.siege.towerHarm }
+              : {}),
+          },
+        }
+      : {}),
   };
 }
 

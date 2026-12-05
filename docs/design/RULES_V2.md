@@ -1199,24 +1199,30 @@ backpack (scrolls in its case); a cursed worn item cannot be handed over.
 - A town with no garrison and no hero is captured on entry without a
   battle.
 - **Defenders.** If an enemy hero stands in the town, the attacker fights
-  that hero and its army first, with the hero casting and the fort bonus
-  applying. If the attacker wins and the garrison is not empty, a second
-  battle against the garrison (no hero) follows at once; the attacker
-  keeps its losses and spent mana, and pages are fresh. With no hero
-  present, only the garrison battle happens.
+  that hero and its army first, with the hero casting behind the town's
+  walls (a siege, below). If the attacker wins and the garrison is not
+  empty, a second battle against the garrison (no hero) follows at once;
+  the attacker keeps its losses and spent mana, and pages are fresh. With
+  no hero present, only the garrison battle happens.
 - A hero defending in a town cannot retreat.
-- **Fort.** Faction data maps buildings to a fort level. There are no
-  walls, gates or siege engines in v0.2.
+- **Fort.** Faction data maps buildings to a fort level. A battle at a
+  town with fort level 1+ is a **siege** (bead bzc.255; the full rules in
+  [SIEGE.md](SIEGE.md)): a wall line of four sections and a gate stands
+  on the defender's side, only defenders pass the gate, and the
+  attacker's catapult breaks one piece's HP at a time at each round
+  start; shots from outside the walls at a stack inside do half damage.
+  The walls replace the old flat fort bonus (+2/+4/+6 Defense), so there
+  is none; the Warlord's Hold fights behind fort-1 walls.
 
-| Fort level | Effect on every stack defending the town                                                                                                                |
-| ---------: | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
-|          0 | None                                                                                                                                                    |
-|          1 | +2 Defense (the MVP's Palisade)                                                                                                                         |
-|          2 | +4 Defense                                                                                                                                              |
-|          3 | +6 Defense, and a **tower**: a scheduled event at every round start deals Harm 20 + 10 x (dwellings built in the town) to the strongest attacking stack |
+| Fort level | Siege works                                                                                                                  |
+| ---------: | ---------------------------------------------------------------------------------------------------------------------------- |
+|          0 | None: an open field                                                                                                          |
+|          1 | Walls and gate, 2 HP each                                                                                                    |
+|          2 | Walls and gate, 3 HP each, and a moat (entering it ends a walk; -3 Defense in it)                                            |
+|          3 | As level 2, and two **towers** that each deal Harm 20 + 10 x (dwellings built in the town) at every round start (SIEGE.md 6) |
 
-The tower is drawn on the timeline like any scheduled event and stops
-when the defenders hold no living stack.
+A tower falls with the wall section it stands on and stops when the
+defenders hold no living stack.
 
 ### 5.6 Mines, dwellings and flags
 

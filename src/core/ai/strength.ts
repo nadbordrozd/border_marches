@@ -2,7 +2,8 @@
  * Army strength and fight estimates for the adventure AI (bead bzc.19).
  *
  * The fast estimate compares fight values (GAME_DESIGN 8.2) with a small
- * factor for hero Attack and Defense and the fort's Defense bonus. Close
+ * factor for hero Attack and Defense, a side's flat Defense bonus and a
+ * siege's walls ({@link SIEGE_STRENGTH}, docs/design/SIEGE.md 9). Close
  * calls are fought for real on a copy: the battle the hero would start now
  * is set up exactly as the rules would (battleSetup) and auto-resolved by
  * the game's resolver, so the estimate knows the survivors. That resolver
@@ -49,13 +50,30 @@ export function heroPower(hero: HeroState): number {
   return armyFv(hero.army) * statFactor(st.attack, st.defense);
 }
 
-/** Strength of one battle side (fast estimate). */
-export function sidePower(side: BattleSide): number {
+/**
+ * What a siege's walls are worth to the defenders in the fast estimate, by
+ * fort level (docs/design/SIEGE.md 9): a plain multiplier on their
+ * strength. Walls hold melee off for the rounds the catapult needs (2-4),
+ * halve the attacker's shots and, at fort 3, add two towers. Set a little
+ * above the flat +2/+4/+6 Defense they replace (x 1.1/1.2/1.3); not yet
+ * measured by simulation. Close calls are simulated anyway, walls
+ * included.
+ */
+export const SIEGE_STRENGTH: readonly number[] = [1, 1.2, 1.35, 1.5];
+
+/** The walls' multiplier of a setup's defenders (1 on an open field). */
+export function siegeFactor(setup: Pick<BattleSetup, "siege">): number {
+  const level = setup.siege?.fortLevel ?? 0;
+  return SIEGE_STRENGTH[Math.max(0, Math.min(3, level))] ?? 1;
+}
+
+/** Strength of one battle side (fast estimate); `walls` for a siege's defenders. */
+export function sidePower(side: BattleSide, walls = 1): number {
   let fv = 0;
   for (const s of side.stacks) fv += stackFv(s.creature, s.count);
   const hero =
     side.hero === null ? 1 : statFactor(side.hero.attack, side.hero.defense);
-  return fv * hero * (1 + 0.05 * side.defenseBonus);
+  return fv * hero * (1 + 0.05 * side.defenseBonus) * walls;
 }
 
 export interface FightEstimate {
@@ -160,6 +178,7 @@ export function familyKey(setup: BattleSetup): string | null {
     setup.battle.kind,
     types,
     setup.defender.defenseBonus,
+    setup.siege?.fortLevel ?? 0,
     lead,
     rangedQ,
   ].join("|");
@@ -250,6 +269,7 @@ function setupKey(setup: BattleSetup): string {
     setup.battle.objectId,
     side(setup.attacker),
     side(setup.defender),
+    setup.siege?.fortLevel ?? 0,
   ]);
 }
 
@@ -367,7 +387,7 @@ export class FightOracle {
       0,
     );
     const ours = sidePower(setup.attacker);
-    const theirs = sidePower(setup.defender);
+    const theirs = sidePower(setup.defender, siegeFactor(setup));
     const ratio = theirs <= 0 ? 99 : ours / theirs;
     let est: FightEstimate;
     const hopeless = own <= 0 || ratio < HOPELESS_RATIO;

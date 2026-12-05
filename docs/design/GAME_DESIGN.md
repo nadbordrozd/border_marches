@@ -294,7 +294,8 @@ players not in the game) are garrisoned like a 9000-value prize.
 ### 8.4 The Warlord's Hold garrison
 
 The strongest force on the map: five stacks, defenders of a fortified town
-(+2 Defense to every stack, like a Palisade).
+(behind fort-1 walls in a siege since bead bzc.255, docs/design/SIEGE.md;
+before that +2 Defense to every stack, like a Palisade).
 
 | Stack        | Count |        FV |
 | ------------ | ----: | --------: |

@@ -63,7 +63,6 @@ describe("battle setup", () => {
         { creature: "longbowman", count: 6 },
       ],
       defenseBonus: 0,
-      towerHarm: null,
       // No town: a hero without a town cannot retreat (RULES_V2 1.12).
       canRetreat: false,
       // The army's faction makes its creatures native (RULES_V2 3.8).
@@ -80,7 +79,6 @@ describe("battle setup", () => {
         { creature: "goblin", count: 3 },
       ],
       defenseBonus: 0,
-      towerHarm: null,
       canRetreat: false,
       // Neutral guards have no birthright.
       faction: null,
@@ -91,10 +89,13 @@ describe("battle setup", () => {
     expect(battleSetup(s)).toEqual(setup);
   });
 
-  it("gives the Hold garrison +2 Defense", () => {
+  it("fights the Hold's garrison behind fort-1 walls", () => {
     const s = intoBattle(gameOn(field(4, 1), [town("hold", 2, 0, null)]), 2, 0);
     const setup = battleSetup(s)!;
-    expect(setup.defender.defenseBonus).toBe(2);
+    // Re-pinned (bead bzc.255): the Hold's +2 Defense became the walls of
+    // a fort-1 siege (docs/design/SIEGE.md 2), no flat bonus on top.
+    expect(setup.defender.defenseBonus).toBe(0);
+    expect(setup.siege).toEqual({ fortLevel: 1, towerHarm: null });
     expect(setup.defender.stacks.map((st) => [st.creature, st.count])).toEqual([
       ["orc-warboss", 4],
       ["ogre", 8],

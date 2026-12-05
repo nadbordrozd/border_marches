@@ -59,6 +59,8 @@ import {
   secondCastError,
 } from "./magic.ts";
 import { adjacentStacks, hasRule, otherSide, strongestOf } from "./rules.ts";
+import { isMoat, isStanding, siegePiece } from "./siege.ts";
+import { siegeRoundStart } from "./siege-round.ts";
 import { stoke } from "./steam.ts";
 import type { Acting } from "./resolve.ts";
 import type {
@@ -143,7 +145,12 @@ function blockedCells(state: BattleState, moverId: StackId | null): Uint8Array {
     moverId === null
       ? null
       : (state.stacks.find((s) => s.id === moverId) ?? null);
-  for (const o of blockingHexesFor(state, mover?.creature ?? null))
+  // Standing walls too (SIEGE.md 4): the gate opens for defenders only.
+  for (const o of blockingHexesFor(
+    state,
+    mover?.creature ?? null,
+    mover?.side ?? null,
+  ))
     blocked[hexIndex(o)] = 1;
   for (const s of state.stacks) {
     if (isAlive(s) && s.id !== moverId) blocked[hexIndex(s.hex)] = 1;
@@ -214,10 +221,17 @@ function bfs(
   }
   dist[start] = 0;
   const queue = [start];
+  // Entering the moat ends the walk (SIEGE.md 4); a walk may start there.
+  const siege = state.siege;
+  const inMoat = (i: number): boolean =>
+    siege !== undefined &&
+    siege.moat.length > 0 &&
+    isMoat(siege, hexFromIndex(i));
   for (let qi = 0; qi < queue.length; qi++) {
     const cur = queue[qi] as number;
     const d = dist[cur] as number;
     if (d >= speed) continue;
+    if (cur !== start && inMoat(cur)) continue;
     for (const n of neighbors(hexFromIndex(cur))) {
       const ni = hexIndex(n);
       if (blocked[ni] || dist[ni] !== -1) continue;
@@ -659,6 +673,15 @@ export function actionError(
       if (!side.hero) return "this side has no hero";
       return side.canRetreat ? null : "this hero cannot retreat";
     }
+    case "aimCatapult": {
+      const siege = state.siege;
+      if (siege === undefined) return "there is no siege";
+      if (s.side !== "attacker") return "only the attacker has a catapult";
+      if (action.target === null) return null;
+      const p = siegePiece(siege, action.target);
+      if (p === null) return "no such wall piece";
+      return isStanding(p) ? null : "that wall piece is down";
+    }
   }
 }
 
@@ -800,6 +823,9 @@ function startRound(d: Draft, fx: Resolver, round: number): void {
   d.waiting = [];
   d.extraTurns = [];
   d.emit({ type: "roundStart", round });
+  // The siege (SIEGE.md 5, 6): the catapult's throw and the towers' shots.
+  siegeRoundStart(d, fx);
+  if (checkWinner(d)) return;
   fx.fireScheduled("start");
   if (d.winner !== null) return;
   d.queue = d.stacks
@@ -1222,6 +1248,13 @@ export function applyAction(
       const side = d.get(id).side;
       d.emit({ type: "retreat", side });
       finish(d, enemySide(side), "retreat");
+      return { state: d.toState(), events: d.events };
+    }
+    case "aimCatapult": {
+      // A free choice (SIEGE.md 5): the stack's turn goes on.
+      const siege = d.siege;
+      if (siege !== undefined) d.siege = { ...siege, aim: action.target };
+      d.emit({ type: "catapultAim", target: action.target }, "siege:aim");
       return { state: d.toState(), events: d.events };
     }
     case "heroAct": {

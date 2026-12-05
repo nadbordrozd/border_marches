@@ -19,9 +19,10 @@
  *
  * Battles (RULES_V2 5.2, 5.5): a hero against neutrals, against a town's
  * garrison, or against another player's hero. The mover is always the
- * attacker (left). A hero defending its own town fights first with the
- * fort bonus; if it loses, the attacker moves into the town and fights the
- * garrison (a second, chained battle) or captures it.
+ * attacker (left). A hero defending its own town fights first behind the
+ * town's walls (a siege, docs/design/SIEGE.md); if it loses, the attacker
+ * moves into the town and fights the garrison (a second, chained siege)
+ * or captures it.
  */
 import { getCreature, isSwimmer } from "../../data/creatures.ts";
 import {
@@ -70,8 +71,8 @@ import {
   fortLevel,
   playerDrills,
   playerSpecials,
+  siegeLevel,
   success,
-  townDefenseBonus,
   townsOf,
   towerHarm,
 } from "./state.ts";
@@ -123,18 +124,11 @@ export interface BattleSide {
    */
   stacks: BattleStack[];
   /**
-   * Flat Defense bonus for every stack of this side: the fort of a
-   * defended town (RULES_V2 5.5: +2, +4 or +6) and the Warlord's Hold; 0
-   * otherwise.
+   * Flat Defense bonus for every stack of this side. 0 in every game
+   * battle since sieges (docs/design/SIEGE.md 2): a town's fort gives
+   * walls instead (BattleSetup.siege). Hand-built setups may set it.
    */
   defenseBonus: number;
-  /**
-   * Tower Harm at each round start against the strongest attacking stack
-   * (fort level 3, RULES_V2 5.5); null without a tower.
-   * TODO(bzc.8): the new battle engine schedules it; the MVP engine
-   * ignores it.
-   */
-  towerHarm?: number | null;
   /**
    * Whether this side's hero may retreat (RULES_V2 1.12): a hero whose
    * player owns a town and who is not defending inside a town.
@@ -197,6 +191,26 @@ export interface BattleSetup {
    * the field.
    */
   town?: BattleTown;
+  /**
+   * A siege (docs/design/SIEGE.md): the defender holds a town with walls
+   * (fort level 1+, or the Hold). Absent: an open field.
+   */
+  siege?: BattleSiege;
+}
+
+/** The walls a siege is fought at (docs/design/SIEGE.md 2). */
+export interface BattleSiege {
+  /** 1 to 3: walls and gate; 2+ a moat; 3 two towers. */
+  fortLevel: number;
+  /** Harm of each tower's shot (fort level 3), else null. */
+  towerHarm: number | null;
+}
+
+/** The siege at a town, or undefined when its battles are open-field. */
+export function townSiege(town: TownState): BattleSiege | undefined {
+  const level = siegeLevel(town);
+  if (level <= 0) return undefined;
+  return { fortLevel: level, towerHarm: towerHarm(town) };
 }
 
 export interface BattleResult {
@@ -279,6 +293,11 @@ function playerFlags(
   };
 }
 
+function siegeAt(town: TownState | undefined): { siege?: BattleSiege } {
+  const siege = town === undefined ? undefined : townSiege(town);
+  return siege === undefined ? {} : { siege };
+}
+
 /** A town's look on the battlefield: faction, fort level, the Hold. */
 function battleTown(town: TownState): BattleTown {
   return {
@@ -315,7 +334,6 @@ function buildSetup(state: GameState): SetupWithSlots | null {
         count,
       })),
       defenseBonus: 0,
-      towerHarm: null,
       canRetreat: false,
       faction: null,
       drills: [],
@@ -333,7 +351,6 @@ function buildSetup(state: GameState): SetupWithSlots | null {
       hero: null,
       stacks: guard.map((s) => ({ creature: s.creature, count: s.count })),
       defenseBonus: 0,
-      towerHarm: null,
       canRetreat: false,
     };
   } else if (battle.kind === "town") {
@@ -346,8 +363,8 @@ function buildSetup(state: GameState): SetupWithSlots | null {
       owner: town.owner,
       hero: null,
       stacks: g.stacks,
-      defenseBonus: townDefenseBonus(town),
-      towerHarm: towerHarm(town),
+      // The walls replace the fort's flat Defense bonus (SIEGE.md 2).
+      defenseBonus: 0,
       canRetreat: false,
       faction: town.isHold ? null : town.faction,
       ...playerFlags(state, town.owner),
@@ -364,8 +381,7 @@ function buildSetup(state: GameState): SetupWithSlots | null {
       owner: foe.owner,
       hero: battleHero(foe),
       stacks: g.stacks,
-      defenseBonus: town === undefined ? 0 : townDefenseBonus(town),
-      towerHarm: town === undefined ? null : towerHarm(town),
+      defenseBonus: 0,
       canRetreat: town === undefined && ownsTown(state, foe.owner),
       faction: heroFaction(foe),
       ...playerFlags(state, foe.owner),
@@ -379,7 +395,6 @@ function buildSetup(state: GameState): SetupWithSlots | null {
     hero: battleHero(hero),
     stacks: own.stacks,
     defenseBonus: 0,
-    towerHarm: null,
     canRetreat: ownsTown(state, hero.owner),
     faction: heroFaction(hero),
     ...playerFlags(state, hero.owner),
@@ -406,6 +421,7 @@ function buildSetup(state: GameState): SetupWithSlots | null {
       defender,
       battle: { ...battle },
       ...(atTown !== undefined ? { town: battleTown(atTown) } : {}),
+      ...siegeAt(atTown),
     },
     attackerSlots: own.slots,
     defenderSlots,

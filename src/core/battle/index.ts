@@ -141,6 +141,7 @@ export {
   createBattle,
   deploymentHexes,
   fieldState,
+  siegeOf,
   generateObstacles,
   stackFightValue,
 } from "./setup.ts";
@@ -270,3 +271,30 @@ export {
   strongestEnemy,
 } from "./naval-field.ts";
 export type { FieldHexKind, FieldZones } from "./naval-field.ts";
+export {
+  SIEGE_CATAPULT_HIT_PERCENT,
+  SIEGE_GATE_ROW,
+  SIEGE_MOAT_COL,
+  SIEGE_MOAT_DEFENSE,
+  SIEGE_PIECE_IDS,
+  SIEGE_SHOT_OVER_WALLS_PERCENT,
+  SIEGE_WALL_COL,
+  autoCatapultTarget,
+  catapultHits,
+  catapultTarget,
+  crossesWalls,
+  insideWalls,
+  isMoat,
+  isStanding,
+  outsideWalls,
+  pieceAt,
+  siegeBlocks,
+  siegeBreached,
+  siegeField,
+  siegePiece,
+  siegeWorksText,
+  standingTowers,
+  towerTarget,
+  towerStanding,
+} from "./siege.ts";
+export { SIEGE_CATAPULT_RULE, SIEGE_TOWER_RULE } from "./siege-round.ts";

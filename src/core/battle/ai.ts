@@ -127,6 +127,7 @@ import {
   touchedStacks,
 } from "./magic.ts";
 import { DECK_GUN_EFFECT } from "./naval-field.ts";
+import { crossesWalls, isMoat } from "./siege.ts";
 import {
   ability,
   act as actDef,
@@ -318,6 +319,17 @@ export interface AiWeights {
    * enemy's reach (0: never).
    */
   readonly underFire: number;
+  /**
+   * Sieges (docs/design/SIEGE.md 8): the share of a defending stack's
+   * value that standing outside the walls costs (the defenders hold
+   * inside and shoot; a sally from the gate hex is still free).
+   */
+  readonly siegeHold: number;
+  /**
+   * Sieges: the share of a stack's value that standing in the moat costs
+   * (-3 Defense, and the walk it stopped), fliers excepted.
+   */
+  readonly siegeMoat: number;
 }
 
 export const DEFAULT_AI_WEIGHTS: AiWeights = {
@@ -353,6 +365,8 @@ export const DEFAULT_AI_WEIGHTS: AiWeights = {
   waitFor: 0.1,
   wall: 0.02,
   underFire: 0.5,
+  siegeHold: 0.15,
+  siegeMoat: 0.05,
 };
 
 /**
@@ -537,10 +551,15 @@ const distCache = new Map<string, Uint8Array>();
 
 function distances(state: BattleState, swimmer = false): Uint8Array {
   // A Swimmer's table leaves the sea open (NAVAL.md 3.8); on a field with
-  // no sea both tables are the same one.
-  const blocked = blockingHexesFor(state, swimmer ? SWIMMER : null).map(
-    hexIndex,
-  );
+  // no sea both tables are the same one. In a siege (SIEGE.md 8) standing
+  // wall sections block and the gate is open, for both sides: defenders
+  // walk through it, and attackers plan through it, as the catapult
+  // throws at it first.
+  const blocked = blockingHexesFor(
+    state,
+    swimmer ? SWIMMER : null,
+    "defender",
+  ).map(hexIndex);
   const key = blocked.join(",");
   const hit = distCache.get(key);
   if (hit) return hit;
@@ -1668,10 +1687,40 @@ function evaluate(ctx: Context, state: BattleState): number {
   const them = enemySide(me);
   const { fear, own } = threatWeights(ctx, state);
   v += wallWorth(ctx, state, alive);
+  if (state.siege !== undefined) v -= siegeCost(ctx, state, alive);
   v -= fear * threat(ctx, state, them, alive, 0);
   v += own * threat(ctx, state, me, alive, ctx.w.far);
   if (ctx.outshot) v -= ctx.w.underFire * underFireCost(ctx, state, alive);
   return v;
+}
+
+/**
+ * Where `ctx.me`'s stacks stand in a siege (docs/design/SIEGE.md 8): a
+ * defending stack not behind the wall line (outside, in the gate or on
+ * rubble) costs `siegeHold` of its value (the defenders hold inside and
+ * shoot, and meet walkers where they come in), a stack in the moat
+ * `siegeMoat` (not a flier). The walls themselves are in the distance
+ * table (the gate open for both sides: the catapult throws at it first)
+ * and the halved shots in the Strike rates.
+ */
+function siegeCost(
+  ctx: Context,
+  state: BattleState,
+  alive: readonly BattleStack[],
+): number {
+  const siege = state.siege;
+  if (siege === undefined) return 0;
+  let cost = 0;
+  for (const s of alive) {
+    if (s.side !== ctx.me) continue;
+    let share = 0;
+    if (ctx.me === "defender" && s.hex.col <= siege.wallCol)
+      share += ctx.w.siegeHold;
+    if (isMoat(siege, s.hex) && !crossesWalls(s.creature))
+      share += ctx.w.siegeMoat;
+    if (share > 0) cost += share * stackValue(s);
+  }
+  return cost;
 }
 
 /**

@@ -3,14 +3,13 @@
  */
 import {
   buildingDef,
-  FORT_DEFENSE,
   TOWER_BASE_HARM,
   TOWER_HARM_PER_DWELLING,
 } from "../../data/factions.ts";
 import { getCreature } from "../../data/creatures.ts";
 import { ARMY_SLOTS, TOWN_SIGHT } from "../../data/hero.ts";
 import { heroSight } from "./naval.ts";
-import { HOLD_DEFENSE_BONUS } from "../../data/neutrals.ts";
+import { HOLD_SIEGE_LEVEL } from "../../data/neutrals.ts";
 import type { BuildingDef, BuildingId, CreatureId } from "../../data/types.ts";
 import type { GameMap, MapObject } from "../map/types.ts";
 import type {
@@ -238,16 +237,19 @@ export function fortLevel(town: TownState): number {
   return level;
 }
 
-/** Flat Defense bonus of the town's defenders (the fort, or the Hold). */
-export function townDefenseBonus(town: TownState): number {
-  if (town.isHold) return HOLD_DEFENSE_BONUS;
-  return FORT_DEFENSE[fortLevel(town)] ?? 0;
+/**
+ * The fort level a battle at the town is a siege of (docs/design/SIEGE.md
+ * 2): its fort level, and the Warlord's Hold's walls count as level 1 (its
+ * old +2 Defense was a Palisade's). 0: an open field. The walls replace
+ * the fort's flat Defense bonus (no double dipping).
+ */
+export function siegeLevel(town: TownState): number {
+  return town.isHold ? HOLD_SIEGE_LEVEL : fortLevel(town);
 }
 
 /**
- * Tower Harm per round start at fort level 3 (20 + 10 x dwellings built),
- * else null. TODO(bzc.8): the battle engine schedules this shot on the
- * strongest attacking stack; the setup carries it as BattleSide.towerHarm.
+ * Harm of each wall tower's shot at fort level 3 (20 + 10 x dwellings
+ * built; SIEGE.md 6), else null. The Hold has no towers.
  */
 export function towerHarm(town: TownState): number | null {
   if (town.isHold || fortLevel(town) < 3) return null;

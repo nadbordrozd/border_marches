@@ -313,7 +313,10 @@ describe("hero against hero", () => {
       townId: "t1",
     });
     const setup = battleSetup(at)!;
-    expect(setup.defender.defenseBonus).toBe(2);
+    // Re-pinned (bead bzc.255): the fort's +2 Defense became the walls of
+    // a fort-1 siege (docs/design/SIEGE.md 2).
+    expect(setup.defender.defenseBonus).toBe(0);
+    expect(setup.siege).toEqual({ fortLevel: 1, towerHarm: null });
     expect(setup.defender.canRetreat).toBe(false);
     const retreat = applyBattleResult(at, {
       winner: "attacker",

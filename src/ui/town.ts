@@ -55,7 +55,8 @@ import { playSound } from "../audio/sound.ts";
 import { SHIP_BELL_DELAY, recruitCue, townCue } from "../audio/cues.ts";
 import { fxEvent } from "../audio/fx.ts";
 import { bump, countUp } from "./anim.ts";
-import { buildingDef, FORT_DEFENSE, townTree } from "../data/factions.ts";
+import { buildingDef, townTree } from "../data/factions.ts";
+import { siegeWorksText } from "../core/battle/siege.ts";
 import { getHeroClass } from "../data/hero.ts";
 import { namedHeroPortrait } from "../assets/unit-art.ts";
 import { findHeroDef, HIRE_COST, MAX_HEROES } from "../data/players.ts";
@@ -743,9 +744,7 @@ export function openTownScreen(host: TownHost, townId: string): Promise<void> {
       );
       setTip(fortStat, () =>
         tipCard(level === 0 ? "No fort" : `Fort level ${level}`, [
-          level === 0
-            ? "Defenders fight without a wall bonus. Build a fort to raise their Defense."
-            : `Defending stacks get +${FORT_DEFENSE[level] ?? 0} Defense${level >= 3 ? " and a tower shoots" : ""}.`,
+          siegeWorksText(level),
         ]),
       );
       // Only a town with a building tree has a day's build to show.

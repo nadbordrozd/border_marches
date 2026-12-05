@@ -18,7 +18,8 @@ import { buildingArt } from "../assets/town-art.ts";
 import { namedHeroPortrait } from "../assets/unit-art.ts";
 import type { GameState, HeroState } from "../core/game/index.ts";
 import type { ResourceId } from "../core/map/types.ts";
-import { FORT_DEFENSE } from "../data/factions.ts";
+import { siegeWorksText } from "../core/battle/siege.ts";
+import { HOLD_SIEGE_LEVEL } from "../data/neutrals.ts";
 import { RESOURCE_NAMES } from "../data/economy.ts";
 import { MAX_HEROES } from "../data/players.ts";
 import { costView, el, img, modal, resourceIcon } from "./dom.ts";
@@ -136,11 +137,9 @@ function fortCell(row: KingdomTown): HTMLElement {
   if (row.fort === 0 && !row.hold) cell.classList.add("kd-dim");
   setTip(cell, () =>
     row.hold
-      ? tipCard("The Hold's walls", ["Defenders fight behind strong walls."])
+      ? tipCard("The Hold's walls", [siegeWorksText(HOLD_SIEGE_LEVEL)])
       : tipCard(row.fort === 0 ? "No fort" : `Fort level ${row.fort}`, [
-          row.fort === 0
-            ? "Defenders fight without a wall bonus. Build a fort to raise their Defense."
-            : `Defending stacks get +${FORT_DEFENSE[row.fort] ?? 0} Defense${row.fort >= 3 ? " and a tower shoots" : ""}.`,
+          siegeWorksText(row.fort),
         ]),
   );
   return cell;

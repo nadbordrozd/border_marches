@@ -289,9 +289,9 @@ export function buildingDef(
   return tree.buildings[building];
 }
 
-/** Defense bonus of each fort level (RULES_V2 5.5). */
-export const FORT_DEFENSE: readonly number[] = [0, 2, 4, 6];
-
-/** Tower Harm at fort level 3: 20 + 10 x dwellings built (RULES_V2 5.5). */
+/**
+ * Harm of each wall tower's shot at fort level 3: 20 + 10 x dwellings
+ * built (RULES_V2 5.5, docs/design/SIEGE.md 6).
+ */
 export const TOWER_BASE_HARM = 20;
 export const TOWER_HARM_PER_DWELLING = 10;

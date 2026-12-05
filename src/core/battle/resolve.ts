@@ -28,6 +28,16 @@ import type {
 } from "./registry.ts";
 import { isAlive } from "./abilities.ts";
 import {
+  SIEGE_MOAT_DEFENSE,
+  SIEGE_SHOT_OVER_WALLS_PERCENT,
+  crossesWalls,
+  insideWalls,
+  isMoat,
+  outsideWalls,
+  siegeBlockedHexes,
+  siegeBlocks,
+} from "./siege.ts";
+import {
   adjacentStacks,
   hasRule,
   nearestStack,
@@ -75,6 +85,7 @@ import type {
   ScheduledEvent,
   School,
   SideMagic,
+  SiegeState,
   StackId,
   StrikeKind,
   StrikeResult,
@@ -296,6 +307,16 @@ export function collectDefenseModifiers(ctx: StrikeContext): FlatModifier[] {
     const m = groundKind(g.kind).defenseModifier?.(g);
     if (m) mods.push(m);
   }
+  // The moat (SIEGE.md 4): -3 Defense standing in it; fliers hover over.
+  if (
+    isMoat(ctx.state.siege, ctx.defender.hex) &&
+    !crossesWalls(ctx.defender.creature)
+  )
+    mods.push({
+      source: "moat",
+      label: "In the moat",
+      amount: SIEGE_MOAT_DEFENSE,
+    });
   return dedupeFlat(mods);
 }
 
@@ -317,6 +338,18 @@ export function collectDamageMultipliers(
     const m = groundKind(g.kind).strikeMultiplier?.(ctx, g, standing);
     if (m) mods.push(m);
   }
+  // Over the walls (SIEGE.md 7): a shot from outside the walls at a stack
+  // inside them is halved; shooting out costs nothing.
+  if (
+    ctx.kind === "shot" &&
+    outsideWalls(ctx.state.siege, ctx.attacker.hex) &&
+    insideWalls(ctx.state.siege, ctx.defender.hex)
+  )
+    mods.push({
+      source: "siege-walls",
+      label: "Over the walls",
+      percent: SIEGE_SHOT_OVER_WALLS_PERCENT,
+    });
   return dedupeMultipliers(mods);
 }
 
@@ -441,12 +474,20 @@ export function blocksCreature(
  * not swim through); for null, every blocking hex.
  */
 export function blockingHexesFor(
-  state: { readonly ground: readonly GroundFeature[] },
+  state: {
+    readonly ground: readonly GroundFeature[];
+    readonly siege?: SiegeState | undefined;
+  },
   creature: BattleCreatureStats | null,
+  side: BattleSide | null = null,
 ): Hex[] {
-  return state.ground
+  const out = state.ground
     .filter((g) => blocksCreature(g, creature))
     .map((g) => g.hex);
+  // Standing walls (SIEGE.md 4): the gate is open to defenders only, and
+  // shut when nobody is named.
+  out.push(...siegeBlockedHexes(state.siege, side));
+  return out;
 }
 
 /**
@@ -698,6 +739,8 @@ export class Draft {
   readonly roundLimit: number | undefined;
   /** The field's layout (NAVAL.md 3.2), carried unchanged. */
   readonly layout: BattleLayout | undefined;
+  /** The siege works (SIEGE.md), or undefined on an open field. */
+  siege: SiegeState | undefined;
   readonly events: BattleEvent[] = [];
   /** The hero act or rule resolving now (see {@link Acting}). */
   acting: Acting | null = null;
@@ -729,6 +772,7 @@ export class Draft {
     this.laws = state.laws;
     this.roundLimit = state.roundLimit;
     this.layout = state.layout;
+    this.siege = state.siege;
     this.stacks.forEach((s, i) => this.index.set(s.id, i));
   }
 
@@ -783,6 +827,7 @@ export class Draft {
       laws: this.laws,
       ...(this.roundLimit !== undefined ? { roundLimit: this.roundLimit } : {}),
       ...(this.layout !== undefined ? { layout: this.layout } : {}),
+      ...(this.siege !== undefined ? { siege: this.siege } : {}),
     };
   }
 
@@ -962,10 +1007,13 @@ function isFree(
   d: Draft,
   h: Hex,
   creature: BattleCreatureStats | null = null,
+  side: BattleSide | null = null,
 ): boolean {
   return (
     inBounds(h) &&
     !blocksCreature(groundAt(d, h), creature) &&
+    // A standing wall (SIEGE.md 4); the gate is open to defenders only.
+    !siegeBlocks(d.siege, h, side) &&
     stackAt(d, h) === null
   );
 }
@@ -1831,7 +1879,7 @@ export class Resolver implements Effects {
       const step = reaim && stopAt ? directionToward(cur, stopAt) : dir;
       const next = stepHex(cur, step);
       if (stopAt && sameHex(next, stopAt)) break;
-      if (!isFree(d, next, creature)) {
+      if (!isFree(d, next, creature, d.get(stackId).side)) {
         stoppedBy = inBounds(next) ? (stackAt(d, next)?.id ?? null) : null;
         break;
       }
@@ -1906,7 +1954,10 @@ export class Resolver implements Effects {
 
   teleport(stackId: StackId, to: Hex): boolean {
     const d = this.d;
-    if (!this.isAlive(stackId) || !isFree(d, to, d.get(stackId).creature))
+    if (
+      !this.isAlive(stackId) ||
+      !isFree(d, to, d.get(stackId).creature, d.get(stackId).side)
+    )
       return false;
     const s = d.get(stackId);
     d.emit({

@@ -22,6 +22,7 @@ import {
   turnOrder,
 } from "../battle/index.ts";
 import { hasRule } from "../battle/rules.ts";
+import { siegeBlocks } from "../battle/siege.ts";
 import type {
   ActTarget,
   BattleCreatureStats,
@@ -194,7 +195,11 @@ export function stackAt(state: BattleState, h: Hex): BattleStack | null {
 }
 
 export function isBlockingHex(state: BattleState, h: Hex): boolean {
-  return groundAt(state, h)?.class === "blocking";
+  // A standing wall too (SIEGE.md 4), the gate shut to everyone here.
+  return (
+    groundAt(state, h)?.class === "blocking" ||
+    siegeBlocks(state.siege, h, null)
+  );
 }
 
 export function isFreeHex(state: BattleState, h: Hex): boolean {
@@ -214,6 +219,7 @@ export function isFreeHexFor(
   return (
     inBounds(h) &&
     !blocksCreature(groundAt(state, h), creature) &&
+    !siegeBlocks(state.siege, h, null) &&
     stackAt(state, h) === null
   );
 }

@@ -20,7 +20,8 @@ import {
   ATTACKER_COLUMN,
   DEFENDER_COLUMN,
   deploymentHexes,
-  generateObstacles,
+  siegeObstacles,
+  siegeOf,
 } from "./setup.ts";
 import { BATTLE_HEIGHT, hexIndex, inBounds, sameHex, type Hex } from "./hex.ts";
 import type {
@@ -64,7 +65,9 @@ export function hasDeployment(setup: BattleSetup): boolean {
 function setupObstacles(setup: BattleSetup): readonly Hex[] {
   return (
     setup.obstacles ??
-    (isSeaLayout(setup.layout) ? [] : generateObstacles(setup.seed))
+    (isSeaLayout(setup.layout)
+      ? []
+      : siegeObstacles(setup.seed, siegeOf(setup)))
   );
 }
 
