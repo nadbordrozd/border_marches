@@ -1575,3 +1575,25 @@ simulations for this bead), so the AI's own dates are not measured.
 - Town specials and map income beyond 14.1 (the Tithe Barn, Essence Still,
   Amber Pit, Deep Shaft, banks) are outside the ledger; they make every
   date a little earlier.
+
+## 15. Sea flotsam as resources (bzc.242)
+
+The user: "Most of the stuff floating on the sea is just decoration. it is
+supposed to be resources." The economy side of docs/design/NAVAL.md 28; no
+simulation was run.
+
+- **Flotsam** holds 5-10 wood (45%), 4-6 wood and 300-500 gold (20%),
+  400-700 gold (15%), 3-6 ore (14%) or 2 essence (6%): an average of about
+  750 gold-equivalent (`RESOURCE_UNIT_VALUE`), close to the old 5-10 wood
+  or 4-6 wood and 300-500 gold (about 825), so each find is worth about what it was;
+  ore and a little essence now come from the sea too.
+- **More of it**: loose drift 2.0 per 100 sea cells (was 0.8). On the seven
+  maps measured in NAVAL 28 the random maps' sea pickups grow by 70-85%
+  (an M Islands map from 41 to 72, 28 more Flotsam, some 21,000
+  gold-equivalent spread over its sea); the named maps' drift keeps out of
+  their starts' first two days (the Tenfold Shore's three), so their early
+  game and fairness bounds hold (the Saltglass Isles 35 to 47 pickups, the
+  Tenfold Shore 83 to 89).
+- Collecting it costs a ship and sailing days, and the drift keeps two
+  cells off every shore, so it rewards a hero who sails rather than one who
+  walks; on a named map no new drift lies within two days of a start.

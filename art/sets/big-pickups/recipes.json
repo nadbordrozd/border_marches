@@ -60,6 +60,15 @@
       "seed": 19404,
       "subject": "Subject: one thing floating at sea, seen from the front with the camera slightly above it, chunky with a thick black outline, no water drawn. Each image a different one of these: floating wreckage, a few broken brown planks and a small barrel tied together with rope; a wooden treasure chest bound in gold with a tuft of green seaweed draped over its lid; a shipwrecked sailor waving with one arm, sitting on a small raft of logs tied with rope; a big green glass bottle lying on its side with a rolled paper message inside and a cork. Big: it fills nearly the full image width and about three quarters of its height, and is the only thing in the image.",
       "negative": "water, waves, foam, sand, island, ground, shadow, text, letters, frame"
+    },
+    {
+      "id": "sea-b",
+      "concept": "MORE FLOTSAM LOOKS (bead bzc.242): a barrel, an ore crate, an essence crate and a log bundle",
+      "width": 64,
+      "height": 64,
+      "seed": 19405,
+      "subject": "Subject: one thing floating at sea, seen from the front with the camera slightly above it, chunky with a thick black outline, no water drawn. Each image a different one of these: a plump wooden barrel #8a5a2e lying on its side, bound with dark iron hoops, a wooden bung on its belly; a square wooden cargo crate #8a5a2e tied round with rope, its lid broken open and heaped with big angular chunks of slate blue-grey iron ore #6f7f99; a small wooden crate #8a5a2e with its lid pushed ajar and bright violet #a855f7 crystals glowing inside; a bundle of five brown cut logs #8a5a2c with pale cream-tan cut ends, lashed together side by side with rope. Big: it fills nearly the full image width and about three quarters of its height, and is the only thing in the image.",
+      "negative": "water, waves, foam, sand, island, ground, shadow, text, letters, frame, person"
     }
   ],
   "outputs": [
@@ -225,6 +234,66 @@
           "y": 14,
           "width": 62,
           "height": 48
+        }
+      ]
+    },
+    {
+      "path": "public/assets/objects/map/flotsam-logs.png",
+      "from": "sea-b#12",
+      "width": 55,
+      "height": 44,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 5,
+          "y": 18,
+          "width": 55,
+          "height": 44
+        }
+      ]
+    },
+    {
+      "path": "public/assets/objects/map/flotsam-barrel.png",
+      "from": "sea-b#0",
+      "width": 52,
+      "height": 44,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 6,
+          "y": 18,
+          "width": 52,
+          "height": 44
+        }
+      ]
+    },
+    {
+      "path": "public/assets/objects/map/flotsam-crate.png",
+      "from": "sea-b#5",
+      "width": 50,
+      "height": 49,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 7,
+          "y": 15,
+          "width": 50,
+          "height": 49
+        }
+      ]
+    },
+    {
+      "path": "public/assets/objects/map/flotsam-crystals.png",
+      "from": "sea-b#11",
+      "width": 43,
+      "height": 49,
+      "steps": [
+        {
+          "op": "crop",
+          "x": 11,
+          "y": 15,
+          "width": 43,
+          "height": 49
         }
       ]
     },

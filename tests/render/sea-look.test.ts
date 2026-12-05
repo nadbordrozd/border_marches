@@ -11,9 +11,10 @@ import { CELL_PX } from "../../src/assets/manifest.ts";
 import { SHIP_ART } from "../../src/assets/map-objects.ts";
 import { artFor } from "../../src/assets/object-art.ts";
 import { SEA_SCENERY_ASSETS } from "../../src/assets/sea-scenery.ts";
+import { generateMap } from "../../src/core/map/generate.ts";
 import { buildNamedMap } from "../../src/core/map/named.ts";
 import { createMap, objectCells } from "../../src/core/map/types.ts";
-import type { MapObject } from "../../src/core/map/types.ts";
+import type { GameMap, MapObject } from "../../src/core/map/types.ts";
 import { SEA_OBJECT_TYPE_IDS } from "../../src/data/sea-objects.ts";
 import { mapAssetList } from "../../src/render/map/assets.ts";
 import { groundOf, objectEntries } from "../../src/render/map/scene.ts";
@@ -29,6 +30,10 @@ import {
   type Raster,
   type SeaBake,
 } from "../../src/render/map/sea-paint.ts";
+import {
+  seaPickupCount,
+  seaSceneryCap,
+} from "../../src/render/map/sea-scenery.ts";
 import { seaShowcase } from "../../src/render/map/sea-showcase.ts";
 import { planTerrain } from "../../src/render/map/terrain-plan.ts";
 
@@ -221,7 +226,8 @@ describe("sea scenery (bead bzc.201)", () => {
       const map = buildNamedMap("saltglass-isles");
       const plan = planTerrain(map);
       const pieces = plan.seaScenery;
-      expect(pieces.length).toBeGreaterThan(40);
+      // A third of its sea pickups since bead bzc.242 (was over 40).
+      expect(pieces.length).toBeGreaterThan(10);
       const objectCellSet = new Set<number>();
       for (const o of map.objects)
         for (const [x, y] of objectCells(o))
@@ -238,6 +244,33 @@ describe("sea scenery (bead bzc.201)", () => {
       expect(again.map((p) => `${p.key}@${p.x},${p.y}`)).toEqual(
         pieces.map((p) => `${p.key}@${p.x},${p.y}`),
       );
+    },
+    HEAVY_TIMEOUT,
+  );
+
+  it("strews nothing that looks like loot (bead bzc.242)", () => {
+    for (const a of SEA_SCENERY_ASSETS)
+      expect(a.key, a.key).not.toMatch(/plank|barrel|crate|chest|bottle/);
+  });
+
+  it(
+    "leaves the pickups three to one against the scenery on open water (bead bzc.242)",
+    () => {
+      const maps: Array<[string, GameMap]> = [
+        ["saltglass-isles", buildNamedMap("saltglass-isles")],
+        ["tenfold-shore", buildNamedMap("tenfold-shore")],
+        ["islands M 1", generateMap(1, { size: "M", water: "islands" })],
+        ["inland M 2", generateMap(2, { size: "M", water: "inland" })],
+        ["coast M 3", generateMap(3, { size: "M", water: "coast" })],
+      ];
+      for (const [label, map] of maps) {
+        const pickups = seaPickupCount(map);
+        const pieces = planTerrain(map).seaScenery.length;
+        expect(pieces, label).toBe(seaSceneryCap(map));
+        expect(pieces, label).toBeGreaterThan(0);
+        expect(pickups / pieces, label).toBeGreaterThanOrEqual(2.5);
+        expect(pickups / pieces, label).toBeLessThanOrEqual(3.6);
+      }
     },
     HEAVY_TIMEOUT,
   );

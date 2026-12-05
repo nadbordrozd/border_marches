@@ -408,7 +408,7 @@ const ROWS: readonly Row[] = [
   // prettier-ignore
   ["krakens-deep", "Kraken's Deep", "bank", 3, 2, "", "one-time", 16000, [WA], 0, "The Kraken and its Hammerheads guard the deep; win the battle to take a Marvel piece, a Wonder and 5000 gold. One to a map."],
   // prettier-ignore
-  ["flotsam", "Flotsam", "site", 1, 1, "v", "one-time", 500, [WA], 0, "Driftwood and a little coin afloat: the first hero next to it takes it."],
+  ["flotsam", "Flotsam", "site", 1, 1, "v", "one-time", 500, [WA], 0, "Logs, a barrel of gold, a crate of ore or, now and then, essence afloat: the first hero next to it takes it."],
   // prettier-ignore
   ["sea-chest", "Sea Chest", "site", 1, 1, "v", "one-time", 1500, [WA], 0, "Walk or sail up next to it, then choose gold or experience (a rich chest holds a Trinket and gold instead)."],
   // prettier-ignore

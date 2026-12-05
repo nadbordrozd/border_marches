@@ -561,6 +561,13 @@ const ART_ROWS: readonly (readonly [
   // Sea pickups float at the pickup seat, half sunk by the renderer
   // (src/render/map/sea-look.ts, bead bzc.201).
   ["flotsam", "", 62, 48, "@big-pickups/sea-a#1"],
+  // Flotsam shows what it holds (bead bzc.242, data.look): logs of wood, a
+  // barrel of gold, a crate of ore, a crate of essence crystals; the
+  // wreckage above is wood and gold.
+  ["flotsam", "logs", 55, 44, "@big-pickups/sea-b#12"],
+  ["flotsam", "barrel", 52, 44, "@big-pickups/sea-b#0"],
+  ["flotsam", "crate", 50, 49, "@big-pickups/sea-b#5"],
+  ["flotsam", "crystals", 43, 49, "@big-pickups/sea-b#11"],
   ["sea-chest", "", 50, 50, "@big-pickups/sea-a#5"],
   ["castaway", "", 60, 51, "@big-pickups/sea-a#8"],
   ["message-in-a-bottle", "", 54, 40, "@big-pickups/sea-a#12"],

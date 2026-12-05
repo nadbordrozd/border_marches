@@ -68,5 +68,85 @@
     "verdict": "ACCEPTED",
     "notes": "message-in-a-bottle: clear silhouette at 1x, no ground plate (bzc.194)",
     "at": "2026-11-28T23:59:00.323Z"
+  },
+  "sea-b#0": {
+    "verdict": "ACCEPTED",
+    "notes": "flotsam-barrel (gold): clean hooped barrel with a bung, clear silhouette at 1x, no ground plate (bzc.242)",
+    "at": "2026-12-05T15:09:18.132Z"
+  },
+  "sea-b#5": {
+    "verdict": "ACCEPTED",
+    "notes": "flotsam-crate (ore): rope-tied cargo crate heaped with ore, compact cube that sinks cleanly, ore reads at 1x (bzc.242)",
+    "at": "2026-12-05T15:09:18.223Z"
+  },
+  "sea-b#11": {
+    "verdict": "ACCEPTED",
+    "notes": "flotsam-crystals (essence): violet crystals out of a small crate, the clearest essence read at 1x (bzc.242)",
+    "at": "2026-12-05T15:09:18.314Z"
+  },
+  "sea-b#12": {
+    "verdict": "ACCEPTED",
+    "notes": "flotsam-logs (wood): three lashed logs, cleanest of the bundles, reads as wood at 1x (bzc.242)",
+    "at": "2026-12-05T15:09:18.409Z"
+  },
+  "sea-b#1": {
+    "verdict": "REJECTED",
+    "notes": "barrel without the bung, plainer than #0",
+    "at": "2026-12-05T15:09:30.959Z"
+  },
+  "sea-b#2": {
+    "verdict": "REJECTED",
+    "notes": "rope over the hoops muddies the barrel at 1x; #0 is cleaner",
+    "at": "2026-12-05T15:09:31.050Z"
+  },
+  "sea-b#3": {
+    "verdict": "REJECTED",
+    "notes": "barrel stood upright reads as a keg on land",
+    "at": "2026-12-05T15:09:31.139Z"
+  },
+  "sea-b#4": {
+    "verdict": "REJECTED",
+    "notes": "broken lid flap hangs off the side, odd once sunk",
+    "at": "2026-12-05T15:09:31.262Z"
+  },
+  "sea-b#6": {
+    "verdict": "REJECTED",
+    "notes": "ore spills outside the crate, which would float",
+    "at": "2026-12-05T15:09:31.352Z"
+  },
+  "sea-b#7": {
+    "verdict": "REJECTED",
+    "notes": "broken side panel and loose rope, busier than #5",
+    "at": "2026-12-05T15:09:31.443Z"
+  },
+  "sea-b#8": {
+    "verdict": "REJECTED",
+    "notes": "violet glow too small at 1x; #11 reads better",
+    "at": "2026-12-05T15:09:31.725Z"
+  },
+  "sea-b#9": {
+    "verdict": "REJECTED",
+    "notes": "violet barely visible under the lid at 1x",
+    "at": "2026-12-05T15:09:31.821Z"
+  },
+  "sea-b#10": {
+    "verdict": "REJECTED",
+    "notes": "violet smoke wisps read as magic, not essence",
+    "at": "2026-12-05T15:09:31.912Z"
+  },
+  "sea-b#13": {
+    "verdict": "REJECTED",
+    "notes": "loose rope ends, busier than #12",
+    "at": "2026-12-05T15:09:31.998Z"
+  },
+  "sea-b#14": {
+    "verdict": "REJECTED",
+    "notes": "five logs, close to the land wood pile; #12 is cleaner",
+    "at": "2026-12-05T15:09:32.084Z"
+  },
+  "sea-b#15": {
+    "verdict": "REJECTED",
+    "notes": "near duplicate of #12 with a broken log",
+    "at": "2026-12-05T15:09:32.173Z"
   }
 }

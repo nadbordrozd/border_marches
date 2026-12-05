@@ -271,6 +271,14 @@ on the open water of naval maps (`src/render/map/sea-scenery.ts`, art in
 - Rejected takes: square boards and a bundle of sticks (read as a raft or
   the Flotsam pickup), the bright clean barrels (loot), a sleeping gull (a
   lump), a crested gull, a single frond and an upright weed (land plants).
+- **Since bead bzc.242** (the user: "Most of the stuff floating on the sea
+  is just decoration. it is supposed to be resources"): the planks and
+  barrels are no longer strewn (they looked like loot; their files and
+  outputs are gone, the masters stay), and a map's sea gets at most a
+  third as many pieces as it has sea pickups on its water
+  (`seaSceneryCap`), drawn from the candidates by a hash so they spread
+  over the whole sea. What is left: the gulls, the kelp and the reef
+  stubs. The Saltglass Isles now get 16 pieces, The Tenfold Shore 30.
 
 ## Placement (bead bzc.72)
 

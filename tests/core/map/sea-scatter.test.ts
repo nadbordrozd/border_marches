@@ -308,6 +308,9 @@ describe(
       const cfg = namedConfig(def);
       const scatter = cfg.sea?.scatter;
       expect(scatter?.awayDays).toBe(2);
+      // Its drift three days out (bead bzc.242: its southern start reaches
+      // far more open sea than the others).
+      expect(scatter?.driftAwayDays).toBe(3);
       const { map, info } = generateMapWithInfo(def.seed, {
         size: def.size,
         players: def.players,

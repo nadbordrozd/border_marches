@@ -295,10 +295,13 @@ const SNAPSHOT: Record<
   // where two edits had set 3600). Bead bzc.203: the base gains the open
   // sea's islet, guarded sea clusters and drift (off the edits' places,
   // two days or more from both starts, no bottles: the edits place them).
+  // Bead bzc.242: Flotsam holds wood, gold, ore or essence (new contents,
+  // same places) and the drift is 2.5 times as thick and closer-set (twelve
+  // objects more).
   "saltglass-isles": {
-    base: "cb21ce38",
-    built: "74d4fe08",
-    objects: 508,
+    base: "db833d99",
+    built: "7733c644",
+    objects: 520,
     towns: [
       ["town-1", 16, 18, null],
       ["town-2", 52, 49, null],
@@ -311,11 +314,13 @@ const SNAPSHOT: Record<
   // with the sea along the bottom and both sides
   // (tests/core/map/tenfold.test.ts). Bead bzc.203: the base gains the
   // open sea's islets, guarded sea clusters and drift (off the edits'
-  // places, two days or more from every start).
+  // places, two days or more from every start). Bead bzc.242: new Flotsam
+  // contents, and the drift 2.5 times as thick, closer-set and three days
+  // or more from every start (six objects more).
   "tenfold-shore": {
-    base: "6a0aff9e",
-    built: "377f9f35",
-    objects: 1272,
+    base: "f09dd53a",
+    built: "faa1b927",
+    objects: 1278,
     towns: [
       ["town-1", 20, 33, null],
       ["town-2", 88, 31, null],

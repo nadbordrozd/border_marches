@@ -152,6 +152,12 @@ export interface SeaScatterConfig {
    */
   awayDays: number;
   /**
+   * Least days of sailing from every start for the drift alone, when more
+   * than `awayDays` (bead bzc.242: a named map's drift keeps out of the
+   * three days its fairness bounds count sites in).
+   */
+  driftAwayDays?: number;
+  /**
    * Cells (x, y) a named map's edits use: nothing of the scatter lies
    * within {@link SCATTER_AVOID} cells of them, so the hand-built sea and
    * the edits' places stay as drawn.
@@ -1103,8 +1109,11 @@ export const DEFAULT_GEN_CONFIG: GenConfig = {
     },
     guardFrom: 1500,
     scatter: {
-      drift: 0.8,
-      driftWeights: { flotsam: 4, "message-in-a-bottle": 1 },
+      // Bead bzc.242 (the user: "most should be resources"): 2.5 times the
+      // loose Flotsam of bead bzc.203 (0.8 per 100 cells, 4:1 with the
+      // bottles); the bottles stay about as many as they were.
+      drift: 2.0,
+      driftWeights: { flotsam: 10, "message-in-a-bottle": 1 },
       clusterWeights: { flotsam: 3, "message-in-a-bottle": 1, castaway: 1 },
       islets: 0.35,
       isletLoot: 0.5,

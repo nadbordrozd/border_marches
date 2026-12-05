@@ -160,6 +160,13 @@ export interface NamedMapGen {
    */
   seaScatter?: boolean;
   /**
+   * Bead bzc.242: least days of sailing from every start for the loose
+   * drift of the sea scatter (default 2, as its islets and clusters). A
+   * start that reaches far more open sea than the others within three
+   * days (the fairness bounds count sites there) keeps it further out.
+   */
+  driftAwayDays?: number;
+  /**
    * Bead bzc.196: a drawn layout (gen/chart.ts) instead of random zones:
    * the coast, the isles, each zone's seed and ground and the inland lakes
    * (`current` maps with water). Its zones replace `middleZones`,
@@ -2897,6 +2904,9 @@ const TENFOLD_SHORE: NamedMapDef = {
   gen: {
     current: true,
     water: "inland",
+    // Bead bzc.242: the southern start reaches far more open sea within
+    // three days than the other two (the fairness bounds count sites there).
+    driftAwayDays: 3,
     secondaryShare: [0, 0],
     seaZones: [3, 3],
     chart: {

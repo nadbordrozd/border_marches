@@ -404,6 +404,8 @@ function namedScatter(
     // A start's first two days stay as the map was balanced (MAP_COMPOSITION
     // 17.3; the named-map fairness bounds).
     awayDays: NAMED_AWAY_FROM_STARTS,
+    // Bead bzc.242: a map may keep its drift further out than that.
+    driftAwayDays: def.gen?.driftAwayDays ?? NAMED_AWAY_FROM_STARTS,
   };
 }
 

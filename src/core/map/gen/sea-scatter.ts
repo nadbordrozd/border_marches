@@ -16,7 +16,8 @@
  *    far out in open water; some of the sand ones hold a land pickup (a
  *    pile, a chest or a campfire) taken from a ship beside it (NAVAL 2.6).
  * 3. **Drift**: loose flotsam and messages in bottles spread over the
- *    water, off the shores and apart from each other.
+ *    water, off the shores and apart from each other (since bead bzc.242
+ *    most of what floats: the user, "it is supposed to be resources").
  *
  * Every islet and cluster keeps `clearance` cells of water to any land,
  * reef or other islet, stands out of the channels, docks and their
@@ -156,8 +157,11 @@ const PALM = 0.6;
 /** Chance of a third pickup in a cluster. */
 const THIRD = 0.4;
 
-/** Least cells between two drift pickups (Chebyshev). */
-const DRIFT_SPACING = 4;
+/**
+ * Least cells between two drift pickups (Chebyshev; 4 until bead bzc.242
+ * made room for 2.5 times the drift).
+ */
+const DRIFT_SPACING = 3;
 
 /**
  * Per zone, how many of a thing at `rate` per 100 sea cells, rounded;
@@ -206,6 +210,9 @@ export function scatterSea(
   };
   const away = (i: number): boolean =>
     (ctx.near[i] ?? Infinity) >= cfg.awayDays * ctx.day;
+  const driftAway = (i: number): boolean =>
+    (ctx.near[i] ?? Infinity) >=
+    Math.max(cfg.awayDays, cfg.driftAwayDays ?? 0) * ctx.day;
   const far = (i: number): boolean =>
     away(i) && (ctx.near[i] ?? Infinity) >= cfg.minDays * ctx.day;
   const home = (i: number): boolean =>
@@ -427,7 +434,7 @@ export function scatterSea(
             (landDist[e] ?? 0) >= 2 &&
             spaced[e] !== 1 &&
             kept[e] !== 1 &&
-            away(e) &&
+            driftAway(e) &&
             g.around(e, N8).length === 8 &&
             g.around(e, N8).every((j) => ctx.isSea(j)),
         );

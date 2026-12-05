@@ -571,14 +571,14 @@ coin (gold) the wreck's. Every prize equals its value on the shared scale
 
 ### 5.6 Treasure and teleports
 
-| Object                  | Entrance | Footprint     | Visit rule                                                                                                                                                                                                     | Reset      | Reward                                          | Value       | Weight     |
-| ----------------------- | -------- | ------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------- | ----------------------------------------------- | ----------- | ---------- |
-| **Flotsam**             | Sea      | 1x1 pickup    | Taken from a next cell (RULES_V2 5.6); amounts seeded and shown on hover.                                                                                                                                      | One-time   | 5-10 wood; or 4-6 wood and 300-500 gold         | 500-1000    | 10         |
-| **Sea Chest**           | Sea      | 1x1 pickup    | The hero chooses gold or XP; the rich chest of rings 2-3 holds a Trinket and 500 gold.                                                                                                                         | One-time   | 1500 gold or 1000 XP; or a Trinket and 500 gold | 1500 / 2500 | 6          |
-| **Castaway**            | Sea      | 1x1 pickup    | A raft with a survivor: a seeded stray stack worth FV 400-900 of a hireable stray joins if the army has room (otherwise the hero takes 1000 XP instead).                                                       | One-time   | Strays, or 1000 XP                              | 1500        | 3          |
-| **Message in a Bottle** | Sea      | 1x1 pickup    | Marks on the map the 5x5 area of one seeded buried cache, or the cell of a Marvel piece if none is left (the Roadside Inn's rumour, free).                                                                     | One-time   | A rumour                                        | 500         | 3          |
-| **Moored Boat**         | Sea      | 1x1           | An empty neutral ship (2.2); becomes a ship in the state when the game starts.                                                                                                                                 | -          | A ship                                          | 1000        | rule (8.6) |
-| **Whirlpool**           | Sea      | 1x1, in pairs | A ship that steps on it comes out on its twin, if free, for no extra movement; the army's weakest stack (lowest stack FV, RULES_V2 0.2) loses half its creatures, rounded down; nothing with Seafaring rank 2. | Each visit | Travel at a price                               | 0           | rule (8.6) |
+| Object                  | Entrance | Footprint     | Visit rule                                                                                                                                                                                                     | Reset      | Reward                                                     | Value       | Weight     |
+| ----------------------- | -------- | ------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------- | ---------------------------------------------------------- | ----------- | ---------- |
+| **Flotsam**             | Sea      | 1x1 pickup    | Taken from a next cell (RULES_V2 5.6); amounts seeded and shown on hover.                                                                                                                                      | One-time   | Mostly wood, some gold or ore, now and then 2 essence (28) | 400-1100    | 10         |
+| **Sea Chest**           | Sea      | 1x1 pickup    | The hero chooses gold or XP; the rich chest of rings 2-3 holds a Trinket and 500 gold.                                                                                                                         | One-time   | 1500 gold or 1000 XP; or a Trinket and 500 gold            | 1500 / 2500 | 6          |
+| **Castaway**            | Sea      | 1x1 pickup    | A raft with a survivor: a seeded stray stack worth FV 400-900 of a hireable stray joins if the army has room (otherwise the hero takes 1000 XP instead).                                                       | One-time   | Strays, or 1000 XP                                         | 1500        | 3          |
+| **Message in a Bottle** | Sea      | 1x1 pickup    | Marks on the map the 5x5 area of one seeded buried cache, or the cell of a Marvel piece if none is left (the Roadside Inn's rumour, free).                                                                     | One-time   | A rumour                                                   | 500         | 3          |
+| **Moored Boat**         | Sea      | 1x1           | An empty neutral ship (2.2); becomes a ship in the state when the game starts.                                                                                                                                 | -          | A ship                                                     | 1000        | rule (8.6) |
+| **Whirlpool**           | Sea      | 1x1, in pairs | A ship that steps on it comes out on its twin, if free, for no extra movement; the army's weakest stack (lowest stack FV, RULES_V2 0.2) loses half its creatures, rounded down; nothing with Seafaring rank 2. | Each visit | Travel at a price                                          | 0           | rule (8.6) |
 
 The pickups are drawn floating (a bob and a ripple ring in code) and keep
 the pickup seat of classes/map-objects.md.
@@ -1468,24 +1468,24 @@ sites without a foam band".
 
 Audit of every sprite that can stand on water:
 
-| Sprite                                                                                                                                 | Before                                  | Now                                                                                                   |
-| -------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------- | ----------------------------------------------------------------------------------------------------- |
-| Buoy, Mermaid Rock, Pearl Bed, Sirens' Rock                                                                                            | Own foam band; ground shadow            | Unchanged art, no shadow                                                                              |
-| Whirlpool                                                                                                                              | 60 x 50, own foam; shadow               | New art 95 x 64 (`whirlpool-b#0`), own foam rim, no shadow                                            |
-| Lighthouse                                                                                                                             | 55 x 80, no foam; shadow                | New art 69 x 103 (`lighthouse-b#2`) and a foam collar; no shadow                                      |
-| Siren Grotto, Shrine of the Tides, Coral Grotto (3 sizes), Kraken's Deep                                                               | No foam; shadow                         | Foam collar and ripple ring; no shadow                                                                |
-| Shipwreck (3 sizes)                                                                                                                    | 89-121 px, sitting on the water; shadow | New art 119-142 px (`shipwreck-b#1-3`), sunk to its deck with foam; no shadow                         |
-| Flotsam, Sea Chest, Castaway, Message in a Bottle                                                                                      | Drop shadow, on top of the water        | Half sunk at a waterline with foam and ripples (the chest about half, the raft a few rows); no shadow |
-| Jellyfish, Drowned Sailor, Hammerhead, Sea Serpent, Kraken, Bog Leech, Lagoon Lurker, Deep-Sea Diver; any other creature on a sea cell | Standing on the water with a shadow     | Half sunk (per-creature depth; others 30% of their height), foam and ripples, no shadow               |
-| Siren, Giant Crab, Hermit Crab                                                                                                         | Standing on the water                   | On a flat reef rock in its foam collar                                                                |
-| Corsair                                                                                                                                | A pirate standing on the water          | The pirate ship (10.1)                                                                                |
-| A bank's or site's own crew (Shipwreck, Kraken's Deep, Pirate Cove watch)                                                              | Not drawn                               | Not drawn                                                                                             |
-| Ships (sailing, moored, pirate)                                                                                                        | Hull cut at the waterline, no shadow    | Unchanged (the user: "fine as they are"); no wake is drawn yet                                        |
-| Currents                                                                                                                               | Streaks and chevrons on the water       | Unchanged: flat marks on the surface                                                                  |
-| Lily pads (Lily Road)                                                                                                                  | Flat on the water with a soft ring      | Unchanged                                                                                             |
-| Reef rocks                                                                                                                             | Foam band and ripple ring               | Unchanged ("Reef looks fine")                                                                         |
-| Coastal sites (Fishing Village, Pirate Cove, Shipwright, Ferry Landing)                                                                | Stand on the shore                      | Unchanged: on land, they keep their ground shadow                                                     |
-| Sea scenery (new)                                                                                                                      | -                                       | Planks, barrels, gulls sunk at a waterline; kelp under the surface; small reef rocks in foam          |
+| Sprite                                                                                                                                 | Before                                  | Now                                                                                                                          |
+| -------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| Buoy, Mermaid Rock, Pearl Bed, Sirens' Rock                                                                                            | Own foam band; ground shadow            | Unchanged art, no shadow                                                                                                     |
+| Whirlpool                                                                                                                              | 60 x 50, own foam; shadow               | New art 95 x 64 (`whirlpool-b#0`), own foam rim, no shadow                                                                   |
+| Lighthouse                                                                                                                             | 55 x 80, no foam; shadow                | New art 69 x 103 (`lighthouse-b#2`) and a foam collar; no shadow                                                             |
+| Siren Grotto, Shrine of the Tides, Coral Grotto (3 sizes), Kraken's Deep                                                               | No foam; shadow                         | Foam collar and ripple ring; no shadow                                                                                       |
+| Shipwreck (3 sizes)                                                                                                                    | 89-121 px, sitting on the water; shadow | New art 119-142 px (`shipwreck-b#1-3`), sunk to its deck with foam; no shadow                                                |
+| Flotsam, Sea Chest, Castaway, Message in a Bottle                                                                                      | Drop shadow, on top of the water        | Half sunk at a waterline with foam and ripples (the chest about half, the raft a few rows); no shadow                        |
+| Jellyfish, Drowned Sailor, Hammerhead, Sea Serpent, Kraken, Bog Leech, Lagoon Lurker, Deep-Sea Diver; any other creature on a sea cell | Standing on the water with a shadow     | Half sunk (per-creature depth; others 30% of their height), foam and ripples, no shadow                                      |
+| Siren, Giant Crab, Hermit Crab                                                                                                         | Standing on the water                   | On a flat reef rock in its foam collar                                                                                       |
+| Corsair                                                                                                                                | A pirate standing on the water          | The pirate ship (10.1)                                                                                                       |
+| A bank's or site's own crew (Shipwreck, Kraken's Deep, Pirate Cove watch)                                                              | Not drawn                               | Not drawn                                                                                                                    |
+| Ships (sailing, moored, pirate)                                                                                                        | Hull cut at the waterline, no shadow    | Unchanged (the user: "fine as they are"); no wake is drawn yet                                                               |
+| Currents                                                                                                                               | Streaks and chevrons on the water       | Unchanged: flat marks on the surface                                                                                         |
+| Lily pads (Lily Road)                                                                                                                  | Flat on the water with a soft ring      | Unchanged                                                                                                                    |
+| Reef rocks                                                                                                                             | Foam band and ripple ring               | Unchanged ("Reef looks fine")                                                                                                |
+| Coastal sites (Fishing Village, Pirate Cove, Shipwright, Ferry Landing)                                                                | Stand on the shore                      | Unchanged: on land, they keep their ground shadow                                                                            |
+| Sea scenery (new)                                                                                                                      | -                                       | Gulls sunk at a waterline; kelp under the surface; small reef rocks in foam (the planks and barrels went to the Flotsam, 28) |
 
 Calls made:
 
@@ -1521,11 +1521,11 @@ significantly more than now." After the sea fill of section 8.6 (unchanged:
 sea zone (`config.sea.scatter`; what rounding leaves of one zone carries to
 the next):
 
-| Pass            | Rate | What                                                                                                                                                                                                                                                                                     |
-| --------------- | ---- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Guarded cluster | 0.15 | A sea rock (mostly a 2x2 block, else 1-2 cells of grey rock, drawn as reef rock in foam), a Sea Chest and one or two more sea pickups (Flotsam 3, Message in a Bottle 1, Castaway 1) beside it, all in the zone of control of one sea guard beside the rock, sized by their summed value |
-| Islet           | 0.35 | Grey rock of 1, 2 or 2x2 cells (35%; drawn as reef rock) or sand of 2-4 cells (65%) with a palm or two and open sand; half the sand ones hold a land pickup (a wood, gold or ore pile, a chest or a campfire, all under 1500, unguarded) taken from a ship beside it (2.6)               |
-| Drift           | 0.8  | Loose Flotsam (4) and Messages in a Bottle (1), two cells or more off any shore, off the map's edge row, four or more apart, with the fill's way-round rule                                                                                                                              |
+| Pass            | Rate               | What                                                                                                                                                                                                                                                                                     |
+| --------------- | ------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Guarded cluster | 0.15               | A sea rock (mostly a 2x2 block, else 1-2 cells of grey rock, drawn as reef rock in foam), a Sea Chest and one or two more sea pickups (Flotsam 3, Message in a Bottle 1, Castaway 1) beside it, all in the zone of control of one sea guard beside the rock, sized by their summed value |
+| Islet           | 0.35               | Grey rock of 1, 2 or 2x2 cells (35%; drawn as reef rock) or sand of 2-4 cells (65%) with a palm or two and open sand; half the sand ones hold a land pickup (a wood, gold or ore pile, a chest or a campfire, all under 1500, unguarded) taken from a ship beside it (2.6)               |
+| Drift           | 0.8 (2.0 since 28) | Loose Flotsam (4; 10 since 28) and Messages in a Bottle (1), two cells or more off any shore, off the map's edge row, four or more apart, with the fill's way-round rule                                                                                                                 |
 
 **Where.** Every islet and cluster rock keeps three cells of water (chamfer)
 to any land, reef or other islet, an empty 5x5 of its own sea zone round
@@ -1612,3 +1612,79 @@ Calls made:
 | Rock islets are grey rock (wasteland mountain or wood), sand islets sand with forest                                | The reef art draws grey rock in the sea as rocks in foam (`reefs.ts`); forest on sand is the desert grove (palms, cacti)                    |
 | The naval named maps get the scatter, off their edits' places and their starts' first two days; re-pinned           | The user's complaint most likely came from the Tenfold Shore; the fill their edits name keeps its places, and their fairness is as authored |
 | The loose things ashore may differ on a naval map (the litter weighs the loot a start reaches, sailing, which grew) | Random maps with water change on purpose (8.7); Water None and the dry named maps are byte for byte as before                               |
+
+## 28. Bead bzc.242: what floats is mostly resources
+
+The user (round 18): "Most of the stuff floating on the sea is just
+decoration. it is supposed to be resources. flotsam and jetsam should
+contain wood and maybe a bit of gold etc. some floaty stuff can be
+decoration - like seaweed. but most should be resources. mostly basic
+stuff, on occassion something valuable."
+
+Before, the render-only sea scenery (section 25: planks, barrels, gulls,
+kelp, small rocks) outnumbered the sea pickups three to five times, and a
+third of it was planks and barrels that looked like loot. Now:
+
+- **Flotsam holds resources and looks like what it holds**
+  (`FLOTSAM` in `src/data/sea-objects.ts`, `flotsam()` in
+  `gen/sea-contents.ts`; `data.prize`, `data.look`, `data.value`):
+
+  | Look                     | Weight | Holds                  | Value    |
+  | ------------------------ | ------ | ---------------------- | -------- |
+  | logs                     | 45     | 5-10 wood              | 500-1000 |
+  | wreckage (the old art)   | 20     | 4-6 wood, 300-500 gold | 700-1100 |
+  | barrel                   | 15     | 400-700 gold           | 400-700  |
+  | crate                    | 14     | 3-6 ore                | 450-900  |
+  | crystals (the rare find) | 6      | 2 essence              | 1000     |
+
+  All under the sea guards' 1500, so Flotsam floats loose. The other
+  valuable finds are the fill's and the clusters' Sea Chests (gold or
+  experience; a Trinket in the rich chest of tiers 2-3), unchanged. The
+  hover card and the visit say what it holds ("Afloat: 5 wood"); the art
+  is `big-pickups/sea-b` (docs/art/classes/map-objects.md).
+
+- **More drift** (section 27): 2.0 Flotsam and bottles per 100 sea cells
+  (was 0.8), weighted 10:1 (was 4:1, so the bottles stay about as many),
+  three or more cells apart (was four). A naval named map's drift lies two
+  days or more from every start, as its islets and clusters; the Tenfold
+  Shore's three (`NamedMapGen.driftAwayDays`): its southern start reaches
+  far more open sea within three days than the other two, and the fairness
+  bounds count sites there.
+- **Less scenery, none that looks like loot**
+  (`src/render/map/sea-scenery.ts`): the planks and barrels are gone (the
+  pickups' barrel is the Flotsam's), and a map's sea gets at most a third
+  as many pieces as it has sea pickups on its water (`seaSceneryCap`):
+  gulls, kelp and the small reef rocks, drawn from the candidates by a
+  hash so they spread over the whole sea.
+
+The fill's stream is not moved: a Flotsam's contents come from a fork of
+the stream, and the stream steps on as the old roll stepped it, so every
+naval map's fill (and the named maps' edits drawn on it) keeps its places.
+
+**Before and after** (sea pickups, Flotsam, Sea Chest, Castaway and Message
+in a Bottle on water, against the scenery pieces; `tests/core/map/sea-flotsam.test.ts`
+and `tests/render/sea-look.test.ts` pin them):
+
+| Map                 | Water cells | Pickups before | After | Scenery before | After | Pickups : scenery before | After |
+| ------------------- | ----------- | -------------- | ----- | -------------- | ----- | ------------------------ | ----- |
+| The Saltglass Isles | 2328        | 35             | 47    | 104            | 16    | 0.34                     | 2.94  |
+| The Tenfold Shore   | 5404        | 83             | 89    | 396            | 30    | 0.21                     | 2.97  |
+| Islands M, seed 1   | 2575        | 41             | 72    | 115            | 24    | 0.36                     | 3.00  |
+| Islands L, seed 2   | 5415        | 91             | 156   | 283            | 52    | 0.32                     | 3.00  |
+| Inland M, seed 1    | 1545        | 24             | 42    | 83             | 14    | 0.29                     | 3.00  |
+| Inland L, seed 3    | 3544        | 54             | 95    | 211            | 32    | 0.26                     | 2.97  |
+| Coast M, seed 1     | 470         | 6              | 11    | 41             | 4     | 0.15                     | 2.75  |
+
+Over these seven maps the 386 Flotsam hold: wood only 43%, wood and gold
+20%, gold 18%, ore 13%, essence 6%; with the 57 Sea Chests, 79 of the 512
+sea pickups (about one in six) are a valuable find. The Tenfold Shore gains
+least: its drift now keeps a day further from its starts.
+
+Calls made:
+
+| Call                                                                                     | Why                                                                                                               |
+| ---------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| The ratio is held by capping the scenery at a third of the pickups, not by tuning shares | Pickup density differs by mode and map; a cap gives about 3:1 on every naval map                                  |
+| The rare find is two essence in Flotsam, not a Trinket                                   | A Flotsam's prize is lost if the backpack is full; the Sea Chest already offers a Trinket and handles a full pack |
+| The Tenfold Shore's drift keeps out of its starts' first three days                      | At two days the Tenfold Shore's southern start reached 17 more sites than the others and broke the fairness bound |
+| The old wreckage art stays as the wood-and-gold look                                     | It is the accepted Flotsam take; the four new looks come from one US$0.08 call                                    |

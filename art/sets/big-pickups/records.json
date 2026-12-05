@@ -562,5 +562,145 @@
         "height": 64
       }
     ]
+  },
+  "sea-b": {
+    "id": "sea-b",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "75121f2c-1da4-4617-b356-353f1207ffb3",
+    "submittedAt": "2026-12-05T15:07:00.639Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: one thing floating at sea, seen from the front with the camera slightly above it, chunky with a thick black outline, no water drawn. Each image a different one of these: a plump wooden barrel #8a5a2e lying on its side, bound with dark iron hoops, a wooden bung on its belly; a square wooden cargo crate #8a5a2e tied round with rope, its lid broken open and heaped with big angular chunks of slate blue-grey iron ore #6f7f99; a small wooden crate #8a5a2e with its lid pushed ajar and bright violet #a855f7 crystals glowing inside; a bundle of five brown cut logs #8a5a2c with pale cream-tan cut ends, lashed together side by side with rope. Big: it fills nearly the full image width and about three quarters of its height, and is the only thing in the image."
+        }
+      ],
+      "style_image": {
+        "source": "file public/assets/objects/sawmill.png sha256 892baf84f8b04c51ed244cd71fe77831750aa9abbb7eb7cc58649a0a1947c4b9",
+        "usage": "copy only the thick black outline, the pixel size, the flat shading with one shadow tone and the slightly-from-above front viewing angle; not the subject, not the colours and not the layout"
+      },
+      "image_size": {
+        "width": 64,
+        "height": 64
+      },
+      "no_background": true,
+      "seed": 19405,
+      "style_options": {
+        "color_palette": false,
+        "outline": true,
+        "detail": true,
+        "shading": true
+      },
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Subject: one thing floating at sea, seen from the front with the camera slightly above it, chunky with a thick black outline, no water drawn. Each image a different one of these: a plump wooden barrel #8a5a2e lying on its side, bound with dark iron hoops, a wooden bung on its belly; a square wooden cargo crate #8a5a2e tied round with rope, its lid broken open and heaped with big angular chunks of slate blue-grey iron ore #6f7f99; a small wooden crate #8a5a2e with its lid pushed ajar and bright violet #a855f7 crystals glowing inside; a bundle of five brown cut logs #8a5a2c with pale cream-tan cut ends, lashed together side by side with rope. Big: it fills nearly the full image width and about three quarters of its height, and is the only thing in the image. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, person, creature, ground, ground patch, grass, soil disc, platform, shadow, smoke, water, waves, foam, sand, island."
+    },
+    "at": "2026-12-05T15:09:01.299Z",
+    "candidates": [
+      {
+        "file": "sea-b-0.png",
+        "sha256": "137e0d0d25a591c23d027bebb82f6d056fecbfbdc96719e79ae1ab0846da3dd4",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "sea-b-1.png",
+        "sha256": "7ee6be1561cbf3bf36bd30cb420e969eb30a687a9af8d4286207ba9d6fbec892",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "sea-b-2.png",
+        "sha256": "167cfc7896e5ae6c6ddda21d1887bbf6821a6b090c05289f2b32379c142227d5",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "sea-b-3.png",
+        "sha256": "f88352d96ee24e336bc21dfd19c89a977a419f58f6ad0b69a51c09d9ba6f4a58",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "sea-b-4.png",
+        "sha256": "b22dcda5ad8da043358334366ba6b0b3e8a5e7bc067b7e898dfc4a79ec6178bc",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "sea-b-5.png",
+        "sha256": "e25b83729587559a91f6ccee31b947be573ed18b015f89a4e094d7d5f0d20bb0",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "sea-b-6.png",
+        "sha256": "2447890f627deee4ffbdc1e2bb7d1bbec734c06e9ea959bd2459d83d8dc35ec6",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "sea-b-7.png",
+        "sha256": "ad07681ac667be77c76092c5ef242a457bb49915681f903ca283ee6233acef4e",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "sea-b-8.png",
+        "sha256": "543be441901bbb26b39d0e44c9149945b183cb4e6c9dba50f49e4b729ad31e79",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "sea-b-9.png",
+        "sha256": "7b854e58471a66df4a55152e83f2509a3f7e41c9e637d34f1a20787c49785a47",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "sea-b-10.png",
+        "sha256": "467e15dc4c7234a2bf498c8173ab88d2081632cb9a46606aa5668cc7cec8bd5b",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "sea-b-11.png",
+        "sha256": "c1e90f0c31ac1629fb427deae59ee5bf1307e007c36020261283d1bb7aa4a738",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "sea-b-12.png",
+        "sha256": "05b42bc26f552f339aabd77d366cab230f6a6a085e7fcc4dd3c0d17271f85668",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "sea-b-13.png",
+        "sha256": "2595f0dd908fe9c06fc895d1ed90de69b4675eaf797b272a4c78ec0c3708932c",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "sea-b-14.png",
+        "sha256": "e6e307fe3a2640871459334d525fb8037cb0373f18043f426474016bc88abeab",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "sea-b-15.png",
+        "sha256": "27cfb89f758085f710fa3712933a3a83d2b26654357486708cf813885b7837ce",
+        "width": 64,
+        "height": 64
+      }
+    ]
   }
 }

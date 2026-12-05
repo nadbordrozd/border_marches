@@ -40,6 +40,14 @@ export const SEA_OBJECT_TYPE_IDS = [
 
 export type SeaObjectTypeId = (typeof SEA_OBJECT_TYPE_IDS)[number];
 
+/** The sea pickups (NAVAL 5.6): taken by the first hero next to them. */
+export const SEA_PICKUP_TYPES: ReadonlySet<string> = new Set<SeaObjectTypeId>([
+  "flotsam",
+  "sea-chest",
+  "castaway",
+  "message-in-a-bottle",
+]);
+
 /**
  * The two sea producers (NAVAL 5.2): flagged like mines (map object kind
  * "mine"), each with its own resource and daily yield.
@@ -88,12 +96,32 @@ export const CASTAWAY_FV: readonly [number, number] = [400, 900];
 /** From this Seafaring rank a whirlpool takes nothing (NAVAL 2.4, 7.3). */
 export const WHIRLPOOL_SAFE_RANK = 2;
 
-/** Flotsam's seeded wood, or wood and gold (NAVAL 5.6). */
-export const FLOTSAM = {
-  wood: [5, 10],
-  mixedWood: [4, 6],
-  mixedGold: [300, 500],
-} as const;
+/** How a Flotsam looks: what it holds, seen from afar (bead bzc.242). */
+export type FlotsamLook = "logs" | "wreckage" | "barrel" | "crate" | "crystals";
+
+/** One kind of Flotsam: its look, its weight and the ranges it holds. */
+export interface FlotsamKind {
+  readonly look: FlotsamLook;
+  readonly weight: number;
+  /** Inclusive ranges; gold in steps of 100. */
+  readonly prize: Partial<Record<ResourceId, readonly [number, number]>>;
+}
+
+/**
+ * Flotsam's seeded contents (NAVAL 5.6, bead bzc.242; the user: "flotsam
+ * and jetsam should contain wood and maybe a bit of gold etc. ... mostly
+ * basic stuff, on occassion something valuable"): mostly wood, some gold
+ * and ore, now and then a crate of essence. Each kind has its own look.
+ */
+export const FLOTSAM: readonly FlotsamKind[] = [
+  { look: "logs", weight: 45, prize: { wood: [5, 10] } },
+  { look: "wreckage", weight: 20, prize: { wood: [4, 6], gold: [300, 500] } },
+  { look: "barrel", weight: 15, prize: { gold: [400, 700] } },
+  { look: "crate", weight: 14, prize: { ore: [3, 6] } },
+  // The valuable find: two essence (1000 on the generator's scale, under
+  // the sea guards' 1500, so it floats loose like the rest).
+  { look: "crystals", weight: 6, prize: { essence: [2, 2] } },
+];
 
 /** The Kraken's Deep's value (one to a map); its guard is 60% of it. */
 export const KRAKENS_DEEP_VALUE = 16000;

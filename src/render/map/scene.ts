@@ -116,6 +116,11 @@ export function artVariantOf(obj: MapObject): string | undefined {
     case "border-gate":
     case "two-way-waystone":
       return String(d["colour"] ?? "");
+    case "flotsam":
+      // What it holds (bead bzc.242); the wreckage is the type's first look.
+      return typeof d["look"] === "string" && d["look"] !== "wreckage"
+        ? d["look"]
+        : undefined;
     default:
       return typeof d["size"] === "string" ? d["size"] : undefined;
   }

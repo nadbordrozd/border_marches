@@ -266,6 +266,26 @@ only), so its cloth became a plump tasselled cushion; its bottom rests 14 px
 above the cushion's foot. The pickup seat moved from 22 to 16 px above the
 cell's bottom.
 
+### Flotsam looks (bead bzc.242)
+
+Flotsam shows what it holds (`data.look`, NAVAL.md 28): recipe `sea-b` in
+the same set (the `sea-a` recipe's style and framing, seed 19405, one call,
+16 candidates, US$0.08), cropped to the opaque box and drawn sunk like the
+wreckage (`SEA_SITE_LOOKS.flotsam`).
+
+| Look | Holds | Size | Take |
+| --- | --- | --- | --- |
+| wreckage (the type's first look) | wood and gold | 62 x 48 | `sea-a#1` |
+| logs | wood | 55 x 44 | `sea-b#12` |
+| barrel | gold | 52 x 44 | `sea-b#0` |
+| crate | ore | 50 x 49 | `sea-b#5` |
+| crystals | essence | 43 x 49 | `sea-b#11` |
+
+Rejected: a barrel stood upright (a keg on land), roped barrels (muddy at
+1x), crates with a hanging lid or ore spilt outside (odd once sunk), the
+crates whose violet barely shows or reads as smoke, and the busier log
+bundles.
+
 ## Geometry
 
 | Footprint | Generated on | Derived file | Seat |

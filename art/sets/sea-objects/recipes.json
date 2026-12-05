@@ -497,66 +497,6 @@
       ]
     },
     {
-      "path": "public/assets/terrain/scenery/sea/planks.png",
-      "from": "sea-bits-a#0",
-      "width": 50,
-      "height": 33,
-      "steps": [
-        {
-          "op": "crop",
-          "x": 7,
-          "y": 14,
-          "width": 50,
-          "height": 33
-        }
-      ]
-    },
-    {
-      "path": "public/assets/terrain/scenery/sea/plank.png",
-      "from": "sea-bits-a#2",
-      "width": 50,
-      "height": 32,
-      "steps": [
-        {
-          "op": "crop",
-          "x": 7,
-          "y": 15,
-          "width": 50,
-          "height": 32
-        }
-      ]
-    },
-    {
-      "path": "public/assets/terrain/scenery/sea/barrel.png",
-      "from": "sea-bits-a#5",
-      "width": 45,
-      "height": 33,
-      "steps": [
-        {
-          "op": "crop",
-          "x": 9,
-          "y": 15,
-          "width": 45,
-          "height": 33
-        }
-      ]
-    },
-    {
-      "path": "public/assets/terrain/scenery/sea/sunk-barrel.png",
-      "from": "sea-bits-a#7",
-      "width": 44,
-      "height": 37,
-      "steps": [
-        {
-          "op": "crop",
-          "x": 10,
-          "y": 13,
-          "width": 44,
-          "height": 37
-        }
-      ]
-    },
-    {
       "path": "public/assets/terrain/scenery/sea/gull.png",
       "from": "sea-bits-a#8",
       "width": 46,

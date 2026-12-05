@@ -25,7 +25,12 @@ export interface SeaSceneryAsset extends ImageAsset {
   readonly weight: number;
 }
 
-/** [name, w, h, mode, depth, weight] of every drawn piece. */
+/**
+ * [name, w, h, mode, depth, weight] of every drawn piece. The planks and
+ * barrels (files plank, planks, barrel, sunk-barrel) are no longer strewn
+ * (bead bzc.242): they looked like loot, and floating loot is a Flotsam
+ * pickup now.
+ */
 const ROWS: readonly (readonly [
   string,
   number,
@@ -34,10 +39,6 @@ const ROWS: readonly (readonly [
   number,
   number,
 ])[] = [
-  ["planks", 50, 33, "sink", 8, 0.8],
-  ["plank", 50, 32, "sink", 8, 0.8],
-  ["barrel", 45, 33, "sink", 11, 0.6],
-  ["sunk-barrel", 44, 37, "sink", 4, 0.5],
   ["gull", 46, 36, "sink", 4, 0.7],
   ["gull-left", 45, 32, "sink", 4, 0.7],
   ["kelp", 37, 38, "under", 0, 1],

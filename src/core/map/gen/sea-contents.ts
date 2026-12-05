@@ -9,7 +9,9 @@
  * of a Ferry Landing or Whirlpool, and the guards outside an object.
  */
 import { CREATURES } from "../../../data/creatures.ts";
+import { RESOURCE_IDS } from "../../../data/economy.ts";
 import { battleSpellsOfTier, findMapSpell } from "../../../data/map-spells.ts";
+import { RESOURCE_UNIT_VALUE } from "../../../data/mapObjects.ts";
 import {
   BANK_GUARD_SHARE,
   BANK_VALUE,
@@ -140,6 +142,29 @@ function coralGrotto(rng: Rng, size: BankSize): Data {
 }
 
 /**
+ * A Flotsam's contents (bead bzc.242): a kind drawn by weight from
+ * {@link FLOTSAM}, its amounts rolled (gold in hundreds), its look and its
+ * value on the generator's scale.
+ */
+export function flotsam(rng: Rng): Data {
+  const kind = rng.weighted(
+    FLOTSAM,
+    FLOTSAM.map((k) => k.weight),
+  );
+  const prize: Prize = {};
+  let value = 0;
+  for (const r of RESOURCE_IDS) {
+    const range = kind.prize[r];
+    if (range === undefined) continue;
+    const step = r === "gold" ? 100 : 1;
+    const n = rng.int(range[0] / step, range[1] / step) * step;
+    prize[r] = n;
+    value += n * RESOURCE_UNIT_VALUE[r];
+  }
+  return { prize, look: kind.look, value };
+}
+
+/**
  * The spell a Shrine of the Tides teaches: one of the five naval spells
  * (NAVAL 7) once they exist, else a Storm spell of tier 1 to 3 (the
  * weather of the sea) until the spells' bead adds them.
@@ -202,14 +227,17 @@ export function seaContents(
         },
       };
     case "flotsam": {
-      if (rng.chance(0.5)) {
-        const wood = rng.int(FLOTSAM.wood[0], FLOTSAM.wood[1]);
-        return { prize: { wood }, value: wood * 100 };
+      // Rolled on a fork of the stream as it stands, and the stream moved
+      // on as the old roll (wood 5-10, or wood 4-6 and gold 300-500) moved
+      // it, so everything drawn after a Flotsam (the rest of the sea fill,
+      // which the named maps' edits were drawn on) stays where it was.
+      const own = rng.clone().fork("flotsam");
+      if (rng.chance(0.5)) rng.int(5, 10);
+      else {
+        rng.int(4, 6);
+        rng.int(3, 5);
       }
-      const wood = rng.int(FLOTSAM.mixedWood[0], FLOTSAM.mixedWood[1]);
-      const gold =
-        rng.int(FLOTSAM.mixedGold[0] / 100, FLOTSAM.mixedGold[1] / 100) * 100;
-      return { prize: { wood, gold }, value: wood * 100 + gold };
+      return flotsam(own);
     }
     case "sea-chest": {
       // The rich chest of rings 2-3 holds a Trinket and 500 gold.
