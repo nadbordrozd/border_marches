@@ -31,10 +31,11 @@ describe("v0.2 faction data", () => {
     const week = {
       // Stats and prices of CREATURES_V3 5 (bead bzc.191), with the prices of
       // balance round 6 (BALANCE.md 12: Squire, Man-at-Arms, Knight, Skeleton,
-      // Boomshaman, Ogre).
-      humans: [8823, 0, 0, 1, 8083],
-      undead: [8975, 0, 0, 1, 7582],
-      goblins: [9300, 0, 2, 0, 8008],
+      // Boomshaman, Ogre) and the deeper tiers 4-6 of bzc.253 (BALANCE.md
+      // 17; the Late King grows 1.5 a week).
+      humans: [10163, 0, 0, 2, 9152],
+      undead: [10285, 0, 0, 1.5, 8574],
+      goblins: [10680, 0, 2, 0, 8860],
     };
     for (const [faction, roster] of Object.entries(ROSTERS)) {
       expect(roster.map((c) => c.tier)).toEqual([1, 2, 3, 4, 5, 6]);
@@ -91,11 +92,13 @@ describe("v0.2 faction data", () => {
   it("the classes' starting armies are the documents' (fight value about 1800)", () => {
     const fv = {
       "knight-errant": 1826,
-      enchanter: 1787,
+      // The casters' classes have one tier 1 creature fewer since the
+      // stronger tier 4 (bzc.253, BALANCE.md 17).
+      enchanter: 1797,
       revenant: 1786,
-      mortician: 1786,
+      mortician: 1778,
       warlord: 1790,
-      weatherwitch: 1802,
+      weatherwitch: 1834,
     };
     for (const [id, want] of Object.entries(fv)) {
       const army = getHeroClass(id).startingArmy;

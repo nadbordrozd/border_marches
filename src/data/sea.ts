@@ -61,9 +61,9 @@ const ROWS: readonly Row[] = [
   // prettier-ignore
   ["hammerhead", "Hammerhead", "Hammerheads", 4, 50, 13, 7, 10, 7, 447, "corpse", [], true, "blood-in-the-water"],
   // prettier-ignore
-  ["sea-serpent", "Sea Serpent", "Sea Serpents", 5, 95, 14, 11, 16, 7, 877, "corpse", [], true, "coil"],
+  ["sea-serpent", "Sea Serpent", "Sea Serpents", 5, 110, 15, 12, 18, 7, 1046, "corpse", [], true, "coil"],
   // prettier-ignore
-  ["kraken", "Kraken", "Krakens", 6, 170, 17, 15, 26, 5, 1729, "corpse", [], true, "many-arms"],
+  ["kraken", "Kraken", "Krakens", 6, 260, 19, 17, 42, 5, 2926, "corpse", [], true, "many-arms"],
 ];
 
 /**

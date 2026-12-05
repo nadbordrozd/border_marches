@@ -60,18 +60,49 @@ export function levelForXp(xp: number): number {
 }
 
 /**
- * One week of growth for a dwelling (FACTION_LOST_WORLD.md section 6).
- * Without the Stockade: `growth` creatures, remainder unchanged. With it:
- * t = 3 x growth + remainder, add floor(t / 2), keep t mod 2.
+ * One week of growth for a dwelling (FACTION_LOST_WORLD.md section 6;
+ * BALANCE.md 17). Growth may be a half: a heavyweight tier 6 grows 0.5 a
+ * week (one every two weeks), a light one 1.5. The remainder counts
+ * quarter creatures: t = 4 x growth (6 x growth with the +50% Keystone)
+ * + remainder, add floor(t / 4), keep t mod 4. A whole growth without the
+ * bonus adds `growth` and keeps the remainder; with it odd growths
+ * alternate, lower first, as before.
  */
 export function weeklyGrowth(
   growth: number,
   stockade: boolean,
   remainder: number,
 ): { added: number; remainder: number } {
-  if (!stockade) return { added: growth, remainder };
-  const t = 3 * growth + remainder;
-  return { added: Math.floor(t / 2), remainder: t % 2 };
+  const t = Math.round((stockade ? 6 : 4) * growth) + remainder;
+  return { added: Math.floor(t / 4), remainder: t % 4 };
+}
+
+/**
+ * The stock of a dwelling the day it is built: a week's growth, and at
+ * least one creature (a heavyweight that grows one every two weeks still
+ * has one to recruit at once; its next comes two weeks later).
+ */
+export function builtStock(
+  growth: number,
+  stockade: boolean,
+): { added: number; remainder: number } {
+  const g = weeklyGrowth(growth, stockade, 0);
+  return g.added > 0 ? g : { added: 1, remainder: 0 };
+}
+
+/**
+ * A weekly growth rate in words: "+4 a week", "+1 every 2 weeks" (0.5),
+ * "+3 every 4 weeks" (0.75), "+1-2 a week" (1.5: one, then two).
+ */
+export function growthText(rate: number): string {
+  if (Number.isInteger(rate)) return `+${rate} a week`;
+  if (rate < 1) {
+    for (const weeks of [2, 4]) {
+      const n = rate * weeks;
+      if (Number.isInteger(n)) return `+${n} every ${weeks} weeks`;
+    }
+  }
+  return `+${Math.floor(rate)}-${Math.ceil(rate)} a week`;
 }
 
 /**

@@ -146,11 +146,17 @@ Atk + flat bonuses".
 |    1 | Caveman     |   9 |   4 |   3 |   3 |     5 |     - |          14 | 40 gold           |   70 | `corpse` | Spear Toss       |
 |    2 | Spitter     |  14 |   6 |   3 |   4 |     4 |     8 |           9 | 115 gold          |  136 | `bones`  | Blinding Spit    |
 |    3 | Raptor      |  17 |   7 |   3 |   5 |     7 |     - |           7 | 220 gold          |  138 | `bones`  | Pounce           |
-|    4 | Shaman      |  36 |   9 |   9 |   9 |     5 |     - |           4 | 400 gold          |  342 | `corpse` | War Paint (cast) |
-|    5 | Triceratops |  72 |  11 |  11 |  14 |     5 |     - |           2 | 1000 gold         |  667 | `bones`  | Gore             |
-|    6 | T-Rex       | 144 |  14 |  11 |  30 |     7 |     - |           1 | 2300 gold + 1 ess | 1479 | `bones`  | Roar             |
+|    4 | Shaman      |  40 |   9 |   9 |  10 |     5 |     - |           4 | 440 gold          |  380 | `corpse` | War Paint (cast) |
+|    5 | Triceratops |  95 |  12 |  13 |  16 |     5 |     - |           2 | 1310 gold         |  877 | `bones`  | Gore             |
+|    6 | T-Rex       | 320 |  20 |  16 |  60 |     7 |     - |         0.5 | 6000 gold + 4 ess | 3880 | `bones`  | Roar             |
 
-One week of all six dwellings: 9035 gold and 1 essence (9435
+**Deeper tiers (bead `border_marches-bzc.253`, [BALANCE.md](BALANCE.md)
+section 17).** Tiers 4-6 are stronger and dearer. The T-Rex is the
+**heavyweight** of every faction: 320 health and 60 damage, the strongest
+creature in the game, at 6000 gold and 4 essence, and the Tyrant's Lair
+grows **one every two weeks** (one the day it is built). One week of all
+six dwellings: 10,515 gold and 2 essence; fight value 8384. Before bead
+bzc.253 (the numbers sections 4.1 and 6 work with): 9035 gold and 1 essence (9435
 gold-equivalent); fight value 7351 on paper. The fight value formula counts
 the Spitter as a shooter (x 1.25) and sees none of Running Start, Spear
 Toss, Pounce, Gore or Roar. The ids are the MVP's; every number is new
@@ -162,7 +168,8 @@ section 11).
 the lowest of the tier 3s, the Spitters' 3 ties the Peppermint Archers'),
 because Running Start adds up to +8 Attack to the blow that opens each
 fight. The Raptors (Speed 7) are second only to the Wolf Riders among tier
-3s, and the T-Rex (Speed 7) ties the Rock Candy Dragon as the fastest tier 6. The Spitters' Speed 4 sets the army's day at 1500 (RULES_V2 3.9);
+3s, and the T-Rex (Speed 7) is the fastest tier 6 after the Rock Candy Dragon and
+the Late King (Speed 8 since bead bzc.253). The Spitters' Speed 4 sets the army's day at 1500 (RULES_V2 3.9);
 without them a Lost World army moves 1550.
 
 **Changes from the MVP roster.** The Shaman is a melee caster (the MVP's
@@ -442,7 +449,7 @@ section 3.2, as in the other faction documents. Weights are 0 to 10
 | Starting stats  | Attack 2, Defense 2, Power 1, Lore 1 (kept)           | Attack 1, Defense 1, Power 2, Lore 2                                            |
 | Stat pattern    | A, D, A, P, D, A, L, D, A, P (kept)                   | P, L, P, A, P, L, D, P, L, A                                                    |
 | Starting skills | Offence 1, Leadership 1 (round 6)                     | Bloom 1, Logistics 1; page: Nettle (the Bloom tier 1 Harm, 12 + 6 P, Venomed 2) |
-| Starting army   | 16 Cavemen, 5 Spitters (FV 1800)                      | 13 Cavemen, 4 Spitters, 1 Shaman (FV 1796)                                      |
+| Starting army   | 16 Cavemen, 5 Spitters (FV 1800)                      | 12 Cavemen, 4 Spitters, 1 Shaman (FV 1764)                                      |
 | Native terrain  | Jungle                                                | Jungle                                                                          |
 | Command         | Stampede (`stampede`, kept)                           | Tame (`tame`)                                                                   |
 | Mount (art)     | a deep-blue raptor with an orange crest (the MVP art) | a cheerful little stegosaurus with a leaf saddle                                |

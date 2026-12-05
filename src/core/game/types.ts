@@ -226,7 +226,10 @@ export interface SiteState {
 export interface DwellingState {
   /** Creatures ready to recruit. */
   available: number;
-  /** Stockade half-creature remainder (0 or 1). */
+  /**
+   * Quarter creatures carried to the next week (0-3): half growths and
+   * the +50% Keystone (progression.ts weeklyGrowth, BALANCE.md 17).
+   */
   remainder: number;
 }
 

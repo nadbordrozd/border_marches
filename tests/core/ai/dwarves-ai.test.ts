@@ -193,15 +193,16 @@ describe("the Deepforge's adventure play", () => {
   });
 
   it("keeps back the ore a building being saved for needs", () => {
-    // 11 ore, 10 kept for the Boiler Works: one Steam Tank's 1 ore left.
-    const s = yard({ gold: 20000, wood: 0, ore: 11, essence: 0 });
+    // 12 ore, 10 kept for the Boiler Works: one Steam Tank's 2 ore left
+    // (2 ore a Tank since bzc.253).
+    const s = yard({ gold: 20000, wood: 0, ore: 12, essence: 0 });
     expect(chooseRecruit(s, s.towns["t0"]!, { ore: 10 }, true)).toMatchObject({
       type: "recruit",
       creature: "steam-tank",
       count: 1,
     });
-    // With 10 ore no Tank fits: the Mortars (gold only) are next.
-    const t = yard({ gold: 20000, wood: 0, ore: 10, essence: 0 });
+    // With 11 ore no Tank fits: the Mortars (gold only) are next.
+    const t = yard({ gold: 20000, wood: 0, ore: 11, essence: 0 });
     expect(chooseRecruit(t, t.towns["t0"]!, { ore: 10 }, true)).toMatchObject({
       type: "recruit",
       creature: "mortar",

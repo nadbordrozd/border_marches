@@ -231,11 +231,17 @@ const SNAPSHOT: Record<
   // base did): the attrition factors and the Legendary class went up
   // (BALANCE.md 18), so only guard creatures, counts and fight values
   // changed; the object counts hold.
+  // Bead bzc.253 (deeper creature tiers, BALANCE.md 17): every base and
+  // built map moved, only in guard creatures and counts: the tier 5 and 6
+  // strays' and sea creatures' fight values rose (59 generated guards draw
+  // another creature or count) and the edits' guards of changed creatures
+  // and tier 5-6 stand-ins were scaled to keep their fight value; no
+  // object or ground moved and the object counts hold.
   "keepers-toll": {
-    base: "99b1e6f5",
+    base: "39c86d7a",
     // Bead bzc.110: buildings moved out of the ways (the oasis that had
     // no room removed by an edit).
-    built: "b6a5a60f",
+    built: "5266be1e",
     objects: 380,
     towns: [
       ["town-1", 7, 7, null],
@@ -246,9 +252,9 @@ const SNAPSHOT: Record<
     ],
   },
   "hourglass-marches": {
-    base: "2a619c57",
+    base: "1a5776a8",
     // Bead bzc.110: buildings moved out of the ways.
-    built: "3662c4d2",
+    built: "2d80dc61",
     objects: 768,
     towns: [
       ["town-1", 30, 60, null],
@@ -263,13 +269,13 @@ const SNAPSHOT: Record<
   // Bead bzc.102: the Ninefold Landfall is generated with the map
   // composition (treasure clusters, clearings, ponds) and re-authored.
   "ninefold-landfall": {
-    base: "eb2b616d",
+    base: "9a6ebd1a",
     // Bead bzc.110: buildings moved out of the ways. Bead bzc.125: the
     // lava fields' own decorations and props, and an Infernal Forge, a
     // Brimstone Pit and a Shrine of Embers added by the edits in place of
     // two learning stones (the base is unchanged). Bead bzc.183: lava lakes
     // and streams on the volcanic ground (here and on the Folly).
-    built: "07f7ba15",
+    built: "191c28da",
     objects: 905,
     towns: [
       ["town-1", 62, 59, null],
@@ -285,8 +291,8 @@ const SNAPSHOT: Record<
   // bzc.135: its base moved only by the seeded faction of Compass Rose
   // (town-5, undead to humans), which its edits pin to humans.
   "cartographers-folly": {
-    base: "5b5235d6",
-    built: "1abdfcba",
+    base: "022193d5",
+    built: "f92bbe2f",
     objects: 831,
     towns: [
       ["town-1", 59, 8, null],
@@ -308,8 +314,8 @@ const SNAPSHOT: Record<
   // same places) and the drift is 2.5 times as thick and closer-set (twelve
   // objects more).
   "saltglass-isles": {
-    base: "db833d99",
-    built: "ff8b457b",
+    base: "c927b3ad",
+    built: "9aa36c8a",
     objects: 520,
     towns: [
       ["town-1", 16, 18, null],
@@ -327,8 +333,8 @@ const SNAPSHOT: Record<
   // contents, and the drift 2.5 times as thick, closer-set and three days
   // or more from every start (six objects more).
   "tenfold-shore": {
-    base: "f09dd53a",
-    built: "708ec4cb",
+    base: "db66c6b0",
+    built: "8de7af87",
     objects: 1278,
     towns: [
       ["town-1", 20, 33, null],
@@ -345,8 +351,8 @@ const SNAPSHOT: Record<
   // hold towns now (gen/chart.ts), which moves no other map. Re-pinned for
   // its ragged coast and own zone warp (MapChart.warp, opt-in), seed 37.
   "quartered-crown": {
-    base: "37da22fd",
-    built: "809b90db",
+    base: "d44bb74d",
+    built: "c1ee04e0",
     objects: 1151,
     towns: [
       ["town-1", 53, 21, null],

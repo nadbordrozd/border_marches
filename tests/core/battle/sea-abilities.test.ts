@@ -243,7 +243,9 @@ describe("sea abilities", () => {
     const hit = (wounded: boolean) => {
       let s = battle(
         { stacks: [unit("hammerhead", 2, at(5, 5))] },
-        { stacks: [unit("tin-titan", 6, at(6, 5))] },
+        // Trolls (Tin Titans before bzc.253, whose new Defense makes the
+        // x 150% round half a point the other way).
+        { stacks: [unit("troll", 6, at(6, 5))] },
       );
       if (wounded)
         s = {

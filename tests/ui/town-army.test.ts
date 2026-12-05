@@ -275,9 +275,8 @@ describe("dwellingStrip", () => {
       buildings: [...s.towns["t0"]!.buildings, bonus],
     };
     for (const d of dwellingStrip(t)) {
-      expect(d.growth).toBe(
-        Math.floor((3 * getCreature(d.creature).growth) / 2),
-      );
+      // A rate since bzc.253 (was the first week's floor): 1.5 x growth.
+      expect(d.growth).toBe(1.5 * getCreature(d.creature).growth);
     }
   });
 

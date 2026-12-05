@@ -1800,6 +1800,198 @@ node tests/sim/run.mjs ./tests/sim/attrition.ts --seeds 2                # after
 is in the code, so the "before" column was run on the code before this
 round, and the first variant on its own numbers.
 
+## 17. Deeper creature tiers (bzc.253)
+
+The user: "the strength progression of creature tiers is too shallow.
+Dragons, titans have 300hp in heroes. Phoenix has 100 hp. here all tier 6
+creatures hover around 150. Make them stronger overall and also more
+varied. They shouldn't be exactly matched. It's good if some are super
+strong and correspondingly expensive and slower breeding." Tier 6 ran from
+107 to 170 health (fight value 1301-1729), tier 5 from 60 to 100, every
+tier 6 grew one a week for 2200-2400 gold and an essence or two ore.
+
+### 17.1 Who is who
+
+Each faction's tier 6 has a character; tier 6 now runs from 140 to 320
+health and from 1476 to 3880 fight value:
+
+| Tier 6            | Faction    | Character                                                                                                                          | Health | Grows a week |
+| ----------------- | ---------- | ---------------------------------------------------------------------------------------------------------------------------------- | -----: | -----------: |
+| T-Rex             | Lost World | **The heavyweight**: the strongest creature in the game, the dearest (6000 gold, 4 essence)                                        |    320 |          0.5 |
+| Rock Candy Dragon | Candy      | **Heavyweight flier**, the Heroes dragon: Speed 8, flies, Crystal Breath                                                           |    300 |          0.5 |
+| Dragonslayer      | Realm      | **The elite**: a mid-weight that answers every blow (Stand Fast)                                                                   |    210 |            1 |
+| Orc Warboss       | Horde      | **The cheap bruiser**: a mid-weight at the best fight value per gold of the tier 6s                                                |    200 |            1 |
+| Ironclad          | Deepforge  | **The fortress gun**: a mid-weight shooter, Defense 17, Speed 4                                                                    |    190 |            1 |
+| Late King         | Restless   | **Light and fast**, the Heroes phoenix: the cheapest tier 6 (2100 gold, 1 essence), Speed 8, 1.5 a week; Royal Dread is his weight |    140 |          1.5 |
+
+The neutrals follow: the Beanstalk Giant is a heavyweight (300 health, the
+Heroes titan), the Kraken a heavy sea monster (260). Tier 5 stretches from
+65 (the Vampire, light and fast) to 130 (the Steam Tank and the Tin Titan,
+the heavies); the Steam Tank grows 1.5 a week. Tier 4 goes up about 10%.
+
+### 17.2 Half growths
+
+Growth may now be a half (`CreatureDef.growth`). A dwelling's remainder
+counts quarter creatures (`weeklyGrowth` in src/core/game/progression.ts):
+each week adds 4 x growth quarters (6 x growth with the +50% Keystone), a
+creature per 4. So a growth of 0.5 is one every two weeks, 1.5 is one then
+two, and with the Keystone 0.5 becomes 0.75 (0, 1, 1, 1) and 1.5 becomes
+2.25. Whole growths are as before, with the Keystone too (the old half
+remainder 1 is now 2 quarters; a save from before keeps a quarter less at
+most). A dwelling stocks at least one creature the day it is built
+(`builtStock`), so the T-Rex and the Dragon are bought at once and the
+next comes two weeks later. The town says it in words (`growthText`):
+"+1 every 2 weeks", "+1-2 a week".
+
+### 17.3 Old and new
+
+Prices keep each creature's fight value per gold-equivalent (wood 100, ore
+150, essence 500, as `RESOURCE_UNIT_VALUE`) about where balance rounds 1-6
+left it; the tier 6s pay a premium of about 5-10% for their weight, the
+heavyweights the most. Fight value is the formula of GAME_DESIGN 8.2,
+recomputed for every changed creature.
+
+| Creature          | Tier | Health    | Attack  | Defense | Damage  | Speed | Growth  | Cost: old → new                                     | Fight value | FV per 1000 gold-eq. |
+| ----------------- | ---: | --------- | ------- | ------- | ------- | ----- | ------- | --------------------------------------------------- | ----------- | -------------------- |
+| Friar             |    4 | 37 → 41   | 7 → 8   | 8       | 10 → 11 | 5     | 4       | 400 → 450                                           | 337 → 382   | 843 → 849            |
+| Gravecaller       |    4 | 28 → 31   | 10      | 9       | 11 → 12 | 5     | 4       | 400 → 440                                           | 342 → 376   | 855 → 855            |
+| Boomshaman        |    4 | 33 → 37   | 10      | 7 → 8   | 7 → 8   | 5     | 4       | 400 → 470                                           | 281 → 327   | 703 → 696            |
+| Sugarplum         |    4 | 36 → 40   | 9       | 10      | 11 → 12 | 6     | 4       | 400 → 440                                           | 388 → 427   | 970 → 970            |
+| Mortar            |    4 | 41 → 45   | 10      | 8 → 9   | 6 → 7   | 4     | 4       | 420 → 490                                           | 373 → 433   | 888 → 884            |
+| Shaman            |    4 | 36 → 40   | 9       | 9       | 9 → 10  | 5     | 4       | 400 → 440                                           | 342 → 380   | 855 → 864            |
+| Knight            |    5 | 72 → 80   | 12 → 13 | 11 → 12 | 13 → 15 | 8     | 2       | 900 → 1070                                          | 658 → 779   | 731 → 728            |
+| Vampire           |    5 | 60 → 65   | 10 → 11 | 10      | 17 → 18 | 8     | 2       | 1000 → 1100                                         | 639 → 701   | 639 → 637            |
+| Ogre              |    5 | 74 → 85   | 11 → 12 | 10      | 19 → 22 | 5     | 2       | 1100 → 1300                                         | 769 → 908   | 699 → 698            |
+| Gummy Bear        |    5 | 90 → 110  | 11      | 12 → 14 | 10 → 12 | 4     | 2       | 1000 → 1270                                         | 645 → 817   | 645 → 643            |
+| Steam Tank        |    5 | 93 → 130  | 9 → 11  | 14 → 16 | 15 → 18 | 4     | 2 → 1.5 | 1000 + 1 ore → 1400 + 2 ore                         | 803 → 1137  | 698 → 669            |
+| Triceratops       |    5 | 72 → 95   | 11 → 12 | 11 → 13 | 14 → 16 | 5     | 2       | 1000 → 1310                                         | 667 → 877   | 667 → 669            |
+| Dragonslayer      |    6 | 153 → 210 | 14 → 17 | 13 → 16 | 35 → 38 | 6     | 1       | 2400 + 1 essence → 3200 + 2 essence                 | 1720 → 2367 | 593 → 564            |
+| Late King         |    6 | 142 → 140 | 15 → 16 | 12      | 28 → 27 | 6 → 8 | 1 → 1.5 | 2200 + 1 essence → 2100 + 1 essence                 | 1482 → 1476 | 549 → 568            |
+| Orc Warboss       |    6 | 161 → 200 | 15 → 16 | 11 → 12 | 34 → 38 | 6     | 1       | 2300 + 2 ore → 3000 + 2 ore                         | 1702 → 2092 | 655 → 634            |
+| Rock Candy Dragon |    6 | 167 → 300 | 14 → 19 | 13 → 17 | 31 → 55 | 7 → 8 | 1 → 0.5 | 2300 + 1 essence → 5000 + 3 essence                 | 1691 → 3597 | 604 → 553            |
+| Ironclad          |    6 | 107 → 190 | 11 → 13 | 14 → 17 | 20 → 24 | 4     | 1       | 1600 + 2 ore + 1 essence → 3200 + 3 ore + 1 essence | 1301 → 2110 | 542 → 508            |
+| T-Rex             |    6 | 144 → 320 | 14 → 20 | 11 → 16 | 30 → 60 | 7     | 1 → 0.5 | 2300 + 1 essence → 6000 + 4 essence                 | 1479 → 3880 | 528 → 485            |
+| Prize Pumpkin     |    5 | 85 → 90   | 12      | 12      | 14 → 15 | 4     | -       | -                                                   | 759 → 808   | -                    |
+| Rime Walrus       |    5 | 95 → 115  | 13 → 14 | 13 → 14 | 15 → 17 | 4     | -       | -                                                   | 868 → 1061  | -                    |
+| Sea Serpent       |    5 | 95 → 110  | 14 → 15 | 11 → 12 | 16 → 18 | 7     | -       | -                                                   | 877 → 1046  | -                    |
+| Tin Titan         |    5 | 100 → 130 | 14 → 15 | 14 → 16 | 14 → 17 | 4     | -       | -                                                   | 898 → 1199  | -                    |
+| Kraken            |    6 | 170 → 260 | 17 → 19 | 15 → 17 | 26 → 42 | 5     | -       | -                                                   | 1729 → 2926 | -                    |
+| Beanstalk Giant   |    6 | 160 → 300 | 17 → 20 | 14 → 16 | 28 → 50 | 5     | -       | -                                                   | 1707 → 3429 | -                    |
+
+A week of the tier 6 dwelling (fight value / gold-equivalent): the T-Rex
+1940 / 4000, the Dragon 1799 / 3250, the Dragonslayer 2367 / 4200, the
+Warboss 2092 / 3300, the Ironclad 2110 / 4150, the Late King 2214 / 3900
+(all 1301-1720 for 2400-2900 before). The heavyweights give the least
+fight value a week, in the fewest and strongest creatures.
+
+A week of all six dwellings (CREATURES_V3 weeks; gold, ore, essence, fight
+value):
+
+| Faction    | Before                 | After                    |
+| ---------- | ---------------------- | ------------------------ |
+| Realm      | 8823 g, 1 e; 8083      | 10,163 g, 2 e; 9152      |
+| Restless   | 8975 g, 1 e; 7582      | 10,285 g, 1.5 e; 8574    |
+| Horde      | 9300 g, 2 o; 8008      | 10,680 g, 2 o; 8860      |
+| Candy      | 9065 g, 1 e; 7808      | 9965 g, 1.5 e; 8416      |
+| Deepforge  | 8471 g, 4 o, 1 e; 7667 | 10,451 g, 6 o, 1 e; 8816 |
+| Lost World | 9035 g, 1 e; 7351      | 10,515 g, 2 e; 8384      |
+
+Section 14.1's "Tiers 1-5" and "All six" rows are now about 6963-7680 and
+9965-10,680 gold: a player who recruits everything banks about 1300-1700
+gold a week less than 14.1 says, so the tier 6 dwelling comes a day or two
+later for the saver (14.3), and the first T-Rex or Dragon costs 6000 or
+5000 gold on top of it. The dwellings' own prices (section 14) are
+unchanged: the heavyweights already pay in slower growth and their
+creatures' price, and a dearer Lair or Grotto would push them a further
+week back.
+
+### 17.4 What else moved to keep the rest
+
+- **Recruit weeks and guard classes**: unchanged. A recruit week is tiers
+  1-3 only (`recruitWeek`, 3468), so every class keeps its fight value; a
+  guard of tier 5 or 6 holds fewer, stronger creatures for the same fight
+  value (a Legendary guard of T-Rexes about 20, of Late Kings about 53).
+- **Starting armies**: the casters' classes carry one or two tier 4s,
+  stronger now, so each has one tier 1 creature fewer (Enchanter 8 Squires,
+  Mortician 9 Skeletons, Weatherwitch 11 Goblins, Confectioner 7
+  Gingerbread Men, Artificer 11 Tinkers, Beastcaller 12 Cavemen): every
+  class stays at 1764-1834 fight value (16.2's 1766-1826).
+- **The Warlord's Hold**: 3 Warbosses and 7 Ogres (4 and 8), 29,600 fight
+  value (29,928).
+- **Named maps' hand-drawn guards** keep their fight value: counts of the
+  changed creatures and of the tier 5 and 6 stand-ins scaled by old over
+  new (the Keepers' Toll's passes 10 Tin Titans for 13; the Odd
+  Cufflink's 3 T-Rexes for 7; the Hold's strait 5 Krakens for 8; tier 6
+  stand-ins x 0.64, tier 5 x 0.86). The generated bases do not move: no
+  object moves, 59 generated guards draw another creature or count, and
+  the fingerprints are re-pinned.
+- **The tier 4 strays** (Troll, Sexton, Lagoon Lurker, Fire-Eater,
+  Hammerhead) are unchanged. The generator picks guards by fight value
+  (a count of 5-50, the roster in fight value order), and moving the
+  Sexton past 430 or the Fire-Eater past the Sexton re-rolls every named
+  map's objects. They stay 388-469, still a little above the factions'
+  tier 4s (327-433).
+- **Worked examples**: the battle tests of FACTION_LOST_WORLD 5-6 run on
+  the numbers before this round (`pinnedLostWorld` in
+  tests/core/battle/pinned-stats.ts), as the older factions' examples do
+  with `pinned`.
+
+### 17.5 Measured
+
+`tests/sim/attrition.ts` (the battle-only harness of sections 16 and 18,
+guards as five or six stacks, the Legendary class at 23 weeks), on main
+with bzc.252 against this round. The Marvel: a week 6 army (a seeded
+55,000 gold army under a level 14 hero) against a Legendary guard of tier 6,
+36 battles a seed range:
+
+| Seeds | bzc.252 (18.3): win / lost | Now: guard drawn                           | Now: army FV | Now: guard FV | Now: win / lost |
+| ----- | -------------------------: | ------------------------------------------ | -----------: | ------------: | --------------: |
+| 1000  |                  72% / 51% | 23 Beanstalk Giants x 2, 33 Dragonslayers  |       46,749 |        78,615 |       72% / 54% |
+| 2000  |                  61% / 64% | 33 Dragonslayers, 23 Giants, 53 Late Kings |       47,497 |        78,402 |       58% / 65% |
+| 3000  |                  61% / 59% | 20 T-Rexes, 38 Warbosses, 23 Giants        |       48,701 |        78,654 |       64% / 60% |
+| All   |                  65% / 58% |                                            |              |               |       65% / 60% |
+
+The target holds (a costly win at best, about two in three, losing well
+over half the army); no guard class needed retuning. The guard is a
+Legendary class's fight value whatever its creatures, so it is as strong
+as before in fewer, bigger creatures (20 T-Rexes or 53 Late Kings where about
+47 of the old tier 6s would stand). The week 6 army, bought at the new prices, is worth
+about what it was (46,500-48,700 against 47,050 in 16.3): fight value per
+gold held. Spread by class as in 16.3 and 18.3: the might heroes with
+shooters win cheaply (the Chieftain 14-16%, the Warlord 17-26%), the
+Enchanter, Mortician and Artificer mostly lose.
+
+The other matchups hardly touch tiers 4-6 (seeds 1000, 36 battles each;
+main's in 18.3): the start against the weakest 92% / 45% (86% / 46%),
+start and a week 1 buy on a mine 100% / 19% (100% / 19%), the start alone
+on a mine 14% / 94% (14% / 94%).
+
+Before bzc.252 merged (three stacks, 19 weeks), the same harness on this
+round gave the Marvel 71% / 53% over two seeds (16.3: 75% / 51%).
+
+```text
+node tests/sim/run.mjs ./tests/sim/attrition.ts --matchups marvel --seeds 3 --from 1000   # 36 each
+node tests/sim/run.mjs ./tests/sim/attrition.ts --matchups marvel --seeds 3 --from 2000
+node tests/sim/run.mjs ./tests/sim/attrition.ts --matchups marvel --seeds 3 --from 3000
+node tests/sim/run.mjs ./tests/sim/attrition.ts --from 1000 --matchups weakest,mine-bought,mine-alone   # 108
+node tests/sim/run.mjs ./tests/sim/attrition.ts --matchups marvel --seeds 2   # before bzc.252, 24
+```
+
+240 battles in all, no whole-game or AI-against-AI runs.
+
+### 17.6 Not done
+
+- No faction balance run (sections 10-12's report, a simulation): fight
+  value per gold is kept, but one 320-health T-Rex is not two 160-health
+  ones in a battle (a heavyweight stack is fewer, slower to lose and
+  harder to finish), so the late-game cells may move. A follow-up bead
+  should re-run the report with the deeper tiers.
+- CREATURES_V3 13 and ECONOMY 8.2-8.3 keep the numbers they were written
+  with, as history; the FACTION documents' section 4, CONTENT_CREATURES,
+  NAVAL 4.1, GAME_DESIGN 8.1 and 8.4 and ECONOMY 8.1 have the new ones.
+- The AI buys the heavyweights as any tier 6 (from the top tier down); it
+  does not yet plan around one every two weeks.
+
 ## 18. Guards fight as five or six stacks (bzc.252)
 
 The user: "the guardians should be divided into five or six stacks in

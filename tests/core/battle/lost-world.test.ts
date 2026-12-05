@@ -3,7 +3,9 @@
  * sections 3, 5, 5.1, 7 and 9): Running Start and its distance rule
  * (detour, push, Wait, Stuck), Spear Toss, Blinding Spit, Pounce, War
  * Paint, Gore, Roar, the three Drills, the Stamping Ground, the Hot Springs
- * and Tame. The creatures are today's (src/data), not the pinned MVP ones.
+ * and Tame. The creatures are today's (src/data), not the pinned MVP ones,
+ * with tiers 4-6 at the numbers the document's examples use (before bead
+ * bzc.253's deeper tiers; pinned-stats.ts pinnedLostWorld).
  */
 
 import { describe, expect, it } from "vitest";
@@ -26,8 +28,8 @@ import type {
   Hex,
 } from "../../../src/core/battle/index.ts";
 import { registerSpells } from "../../../src/core/magic/spells.ts";
-import { getCreature } from "../../../src/data/creatures.ts";
 import type { CreatureId } from "../../../src/data/types.ts";
+import { pinnedLostWorld } from "./pinned-stats.ts";
 import { cond, conditionsOf, patchStack, play, withFx } from "./helpers.ts";
 import { strikes } from "./faction-helpers.ts";
 
@@ -45,7 +47,7 @@ function lw(
   hex: Hex,
   opts: { native?: boolean; extra?: string[] } = {},
 ): BattleStackSetup {
-  const base = battleStatsFromCreature(getCreature(id));
+  const base = battleStatsFromCreature(pinnedLostWorld(id));
   return {
     creature: {
       ...base,

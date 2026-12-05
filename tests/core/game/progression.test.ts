@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
 import {
+  builtStock,
   calendar,
+  growthText,
   inSight,
   isGrowthDay,
   levelForXp,
@@ -82,6 +84,32 @@ describe("weekly growth", () => {
     expect(weeks(4, true, 2)).toEqual([6, 6]);
     expect(weeks(2, true, 2)).toEqual([3, 3]);
     expect(weeks(1, true, 4)).toEqual([1, 2, 1, 2]);
+  });
+
+  // Half growths (bead bzc.253, BALANCE.md 17): the heavyweight tier 6s
+  // grow one every two weeks, the light ones 1.5 a week.
+  it("grows a half a week as one every two weeks", () => {
+    expect(weeks(0.5, false, 4)).toEqual([0, 1, 0, 1]);
+    expect(weeks(1.5, false, 4)).toEqual([1, 2, 1, 2]);
+    // With the +50% Keystone: 0.75 and 2.25 a week.
+    expect(weeks(0.5, true, 4)).toEqual([0, 1, 1, 1]);
+    expect(weeks(1.5, true, 4)).toEqual([2, 2, 2, 3]);
+  });
+
+  it("stocks a new dwelling with at least one creature", () => {
+    expect(builtStock(0.5, false)).toEqual({ added: 1, remainder: 0 });
+    expect(builtStock(0.5, true)).toEqual({ added: 1, remainder: 0 });
+    expect(builtStock(1.5, false)).toEqual({ added: 1, remainder: 2 });
+    expect(builtStock(4, false)).toEqual({ added: 4, remainder: 0 });
+    expect(builtStock(7, true)).toEqual({ added: 10, remainder: 2 });
+  });
+
+  it("says a growth rate in words", () => {
+    expect(growthText(4)).toBe("+4 a week");
+    expect(growthText(0.5)).toBe("+1 every 2 weeks");
+    expect(growthText(0.75)).toBe("+3 every 4 weeks");
+    expect(growthText(1.5)).toBe("+1-2 a week");
+    expect(growthText(10.5)).toBe("+10-11 a week");
   });
 });
 

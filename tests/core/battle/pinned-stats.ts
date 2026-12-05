@@ -74,6 +74,31 @@ const PINNED_MVP: Readonly<
   "t-rex": [200, 20, 16, 40, 8, 0, "terror"],
 };
 
+/**
+ * The rebuilt Lost World's tiers 4-6 as FACTION_LOST_WORLD.md sections 5
+ * and 6 work their examples (bead bzc.211), before the deeper tiers of
+ * bead bzc.253 (BALANCE.md 17): HP, Attack, Defense, damage, Speed.
+ */
+const PINNED_LOST_WORLD: Readonly<
+  Partial<Record<CreatureId, readonly [number, number, number, number, number]>>
+> = {
+  shaman: [36, 9, 9, 9, 5],
+  triceratops: [72, 11, 11, 14, 5],
+  "t-rex": [144, 14, 11, 30, 7],
+};
+
+/**
+ * A Lost World creature's record as its faction document's examples have
+ * it: today's abilities and tags, the pre-bzc.253 numbers of tiers 4-6.
+ */
+export function pinnedLostWorld(id: CreatureId): CreatureDef {
+  const def = CREATURES[id];
+  const row = PINNED_LOST_WORLD[id];
+  if (row === undefined) return def;
+  const [hp, attack, defense, damage, speed] = row;
+  return { ...def, hp, attack, defense, damage, speed };
+}
+
 /** A creature's record with its pinned battle numbers (others as they are). */
 export function pinned(id: CreatureId): CreatureDef {
   const def = CREATURES[id];

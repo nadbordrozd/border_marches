@@ -292,6 +292,8 @@ export {
   xpForLevel,
   levelForXp,
   weeklyGrowth,
+  builtStock,
+  growthText,
   fightValue,
   neutralStackCount,
   splitNeutralStack,

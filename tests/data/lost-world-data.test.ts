@@ -64,9 +64,10 @@ describe("Lost World roster (section 4)", () => {
       ["caveman", 1, 9, 4, 3, 3, 5, 0, 14, 70],
       ["spitter", 2, 14, 6, 3, 4, 4, 8, 9, 136],
       ["raptor", 3, 17, 7, 3, 5, 7, 0, 7, 138],
-      ["shaman", 4, 36, 9, 9, 9, 5, 0, 4, 342],
-      ["triceratops", 5, 72, 11, 11, 14, 5, 0, 2, 667],
-      ["t-rex", 6, 144, 14, 11, 30, 7, 0, 1, 1479],
+      ["shaman", 4, 40, 9, 9, 10, 5, 0, 4, 380],
+      ["triceratops", 5, 95, 12, 13, 16, 5, 0, 2, 877],
+      // The heavyweight: one every two weeks (BALANCE.md 17).
+      ["t-rex", 6, 320, 20, 16, 60, 7, 0, 0.5, 3880],
     ]);
     const week = [0, 0, 0, 0, 0];
     for (const c of LOST_WORLD_CREATURES) {
@@ -77,9 +78,9 @@ describe("Lost World roster (section 4)", () => {
       week[3]! += c.growth * (c.cost.essence ?? 0);
       week[4]! += c.growth * c.fightValue;
     }
-    // Section 4: 9035 gold and 1 essence; fight value 7351 (the Shaman's
-    // Damage 9 since the balance pass, bzc.218).
-    expect(week).toEqual([9035, 0, 0, 1, 7351]);
+    // Section 4: 10,515 gold and 2 essence; fight value 8384 (deeper tiers
+    // 4-6 since bzc.253, BALANCE.md 17).
+    expect(week).toEqual([10515, 0, 0, 2, 8384]);
   });
 
   it("abilities registered, remains and tags, the MVP's sprites", () => {
@@ -368,7 +369,7 @@ describe("Classes, Commands and named heroes (sections 7, 8)", () => {
         (n, s) => n + s.count * getCreature(s.creature).fightValue,
         0,
       );
-    expect([fv("chieftain"), fv("beastcaller")]).toEqual([1800, 1796]);
+    expect([fv("chieftain"), fv("beastcaller")]).toEqual([1800, 1764]);
     // bzc.214 registered the Beastcaller's art under its id.
     expect(HERO_CLASS_ART["beastcaller"]).toBe(bc.sprite);
   });
@@ -419,10 +420,11 @@ describe("Classes, Commands and named heroes (sections 7, 8)", () => {
 });
 
 describe("The named map's T-Rex guard (section 12)", () => {
-  it("seven T-Rexes keep the Odd Cufflink's guard value", () => {
+  it("three T-Rexes keep the Odd Cufflink's guard value", () => {
     const edits = NAMED_MAPS.flatMap((m) => m.edits ?? []);
     const guard = edits.find((e) => "id" in e && e.id === "monster-cufflink");
-    expect(guard).toMatchObject({ creature: "t-rex", count: 7 });
-    expect(7 * getCreature("t-rex").fightValue).toBe(10353);
+    // Seven before bzc.253 (10353); three of the heavier T-Rex (BALANCE.md 17).
+    expect(guard).toMatchObject({ creature: "t-rex", count: 3 });
+    expect(3 * getCreature("t-rex").fightValue).toBe(11640);
   });
 });

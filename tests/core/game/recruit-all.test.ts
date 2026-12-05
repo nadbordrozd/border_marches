@@ -82,17 +82,17 @@ describe("recruit all plan", () => {
       { creature: "longbowman", count: 8, to: "garrison" },
       { creature: "squire", count: 14, to: "garrison" },
     ]);
-    // 2400 + 5 x 200 + 8 x 115 + 14 x 42 (prices of balance round 6); the
-    // Dragonslayer's essence.
-    expect(plan.cost).toEqual({ gold: 4908, wood: 0, ore: 0, essence: 1 });
+    // 3200 + 5 x 200 + 8 x 115 + 14 x 42 (prices of balance round 6 and
+    // bzc.253's Dragonslayer); the Dragonslayer's essence.
+    expect(plan.cost).toEqual({ gold: 5708, wood: 0, ore: 0, essence: 2 });
   });
 
   it("spends the gold on the top tier first and fills down with the rest", () => {
-    // 3 x 900 = 2700 on knights, 820 left: 4 men-at-arms (800), 20 left
-    // (prices of balance round 6).
+    // 3 x 1070 = 3210 on knights, 820 left: 4 men-at-arms (800), 20 left
+    // (prices of balance round 6, the Knight's of bzc.253).
     const s = stocked(
       start(),
-      { gold: 3520 },
+      { gold: 4030 },
       { squire: 10, "man-at-arms": 6, knight: 3 },
     );
     expect(recruitAllPlan(s, "t").steps).toEqual([
@@ -102,11 +102,11 @@ describe("recruit all plan", () => {
   });
 
   it("is limited by every resource of the cost, not only gold", () => {
-    // Plenty of gold, ore for two Ironclads but essence for one; the ore
-    // left (5 - 2) buys three Steam Tanks of the four.
+    // Plenty of gold, ore for three Ironclads but essence for one; the ore
+    // left (9 - 3) buys three Steam Tanks of the four (bzc.253 prices).
     const s = stocked(
       start(),
-      { gold: 100000, ore: 5, essence: 1 },
+      { gold: 100000, ore: 9, essence: 1 },
       { ironclad: 4, "steam-tank": 4 },
     );
     const plan = recruitAllPlan(s, "t");
@@ -114,7 +114,7 @@ describe("recruit all plan", () => {
       { creature: "ironclad", count: 1, to: "garrison" },
       { creature: "steam-tank", count: 3, to: "garrison" },
     ]);
-    expect(plan.cost).toEqual({ gold: 4600, wood: 0, ore: 5, essence: 1 });
+    expect(plan.cost).toEqual({ gold: 7400, wood: 0, ore: 9, essence: 1 });
   });
 
   it("buys no more than the dwelling has", () => {
@@ -201,10 +201,11 @@ describe("recruit all plan", () => {
 
 describe("recruit all command", () => {
   it("applies the plan: stock, treasury and armies", () => {
-    // 3 x 900 on knights and 4 x 200 on men-at-arms (balance round 6), 20 left.
+    // 3 x 1070 on knights and 4 x 200 on men-at-arms (balance round 6 and
+    // bzc.253), 20 left.
     const s = stocked(
       start(),
-      { gold: 3520, ore: 10 },
+      { gold: 4030, ore: 10 },
       { squire: 10, "man-at-arms": 6, knight: 3 },
     );
     const { state } = ok(recruitAll(s, "t"));
@@ -224,7 +225,7 @@ describe("recruit all command", () => {
       { creature: "man-at-arms", count: 4 },
     ]);
     // The original state is untouched.
-    expect(s.players[0]!.resources.gold).toBe(3520);
+    expect(s.players[0]!.resources.gold).toBe(4030);
   });
 
   it("fails when nothing can be bought", () => {

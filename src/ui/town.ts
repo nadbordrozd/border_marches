@@ -29,6 +29,7 @@ import {
   buildStatus,
   buyShip,
   fortLevel,
+  growthText,
   isNavalMap,
   hasMarketplace,
   heroInTownOf,
@@ -667,19 +668,19 @@ export function openTownScreen(host: TownHost, townId: string): Promise<void> {
             el(
               "span.gm-dwell-count",
               el("b.gm-stock-count", String(v.available)),
-              el("span.gm-dwell-growth", ` / +${v.growth} a week`),
+              el("span.gm-dwell-growth", ` / ${growthText(v.growth)}`),
             ),
           );
           if (v.available <= 0) cell.classList.add("gm-dwell-empty");
           cell.setAttribute(
             "aria-label",
-            `Recruit ${c.plural}: ${v.available} available, ${v.growth} more each week`,
+            `Recruit ${c.plural}: ${v.available} available, ${growthText(v.growth)}`,
           );
           setTip(cell, () => {
             const card = creatureTip(v.creature);
             const line = el(
               "div.gm-tip-line.gm-tip-dim",
-              `${v.name}: ${v.available} to recruit, +${v.growth} each week. Click to recruit.`,
+              `${v.name}: ${v.available} to recruit, ${growthText(v.growth)}. Click to recruit.`,
             );
             if (typeof card !== "string") card.append(line);
             return card;
@@ -694,7 +695,7 @@ export function openTownScreen(host: TownHost, townId: string): Promise<void> {
           );
           setTip(cell, () =>
             tipCard(v.name, [
-              `Not built yet: build it to recruit ${c.plural} (+${v.growth} a week).`,
+              `Not built yet: build it to recruit ${c.plural} (${growthText(v.growth)}).`,
               "Click to see it in the hall.",
             ]),
           );
@@ -987,7 +988,7 @@ export function openTownScreen(host: TownHost, townId: string): Promise<void> {
         const c = getCreature(creature);
         const line = el(
           "div.gm-hall-line",
-          `${c.plural}: +${c.growth} a week`,
+          `${c.plural}: ${growthText(c.growth)}`,
           built
             ? `, ${town.dwellings[creature]?.available ?? 0} to recruit`
             : "",

@@ -30,8 +30,8 @@ import type {
 } from "../../../src/core/battle/index.ts";
 import { aiValuePerHp, placedEstimates } from "../../../src/core/battle/ai.ts";
 import { registerSpells } from "../../../src/core/magic/spells.ts";
-import { getCreature } from "../../../src/data/creatures.ts";
 import type { CreatureId } from "../../../src/data/types.ts";
+import { pinnedLostWorld } from "./pinned-stats.ts";
 import { cond, patchStack, play } from "./helpers.ts";
 
 registerSpells();
@@ -49,7 +49,7 @@ function lw(
   hex: Hex,
   opts: { native?: boolean; extra?: string[] } = {},
 ): BattleStackSetup {
-  const base = battleStatsFromCreature(getCreature(id));
+  const base = battleStatsFromCreature(pinnedLostWorld(id));
   return {
     creature: {
       ...base,

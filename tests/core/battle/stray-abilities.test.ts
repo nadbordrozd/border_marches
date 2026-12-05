@@ -328,7 +328,8 @@ describe("the neutrals' abilities (CREATURES_V3 3.6)", () => {
       ),
       "a0",
     );
-    expect(getStack(s, "a0").topHp).toBe(85);
+    // Full Health: 90 since bzc.253 (85 before).
+    expect(getStack(s, "a0").topHp).toBe(90);
   });
 
   it("Bully: +50% against a stack that has lost some", () => {

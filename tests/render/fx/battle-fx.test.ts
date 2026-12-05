@@ -278,7 +278,9 @@ function lostWorldStart(): ReturnType<typeof createBattle> {
     },
     defender: {
       hero: null,
-      stacks: [stack("ogre", 4, at(6, 5)), stack("orc-brute", 10, at(7, 9))],
+      // 3 Ogres: 4 before bzc.253 made the Ogre stronger, and with four the
+      // Pounce case no longer shows its second blow.
+      stacks: [stack("ogre", 3, at(6, 5)), stack("orc-brute", 10, at(7, 9))],
     },
   });
 }

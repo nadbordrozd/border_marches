@@ -95,11 +95,16 @@ does not stretch it.
 |    1 | Goblin       |   8 |   6 |   4 |   2 |     5 |     - |          20 | 30 gold           |   60 | Dirty Fighting      |
 |    2 | Bomb Chucker |  15 |   7 |   4 |   3 |     4 |     8 |          10 | 100 gold          |  130 | Splash Bomb         |
 |    3 | Wolf Rider   |  16 |   8 |   4 |   5 |     8 |     - |           8 | 200 gold          |  143 | Savage Bite         |
-|    4 | Boomshaman   |  33 |  10 |   7 |   7 |     5 |     - |           4 | 400 gold          |  281 | Caster: Thunderclap |
-|    5 | Ogre         |  74 |  11 |  10 |  19 |     5 |     - |           2 | 1100 gold         |  769 | Smash               |
-|    6 | Orc Warboss  | 161 |  15 |  11 |  34 |     6 |     - |           1 | 2300 gold + 2 ore | 1702 | Cleave              |
+|    4 | Boomshaman   |  37 |  10 |   8 |   8 |     5 |     - |           4 | 470 gold          |  327 | Caster: Thunderclap |
+|    5 | Ogre         |  85 |  12 |  10 |  22 |     5 |     - |           2 | 1300 gold         |  908 | Smash               |
+|    6 | Orc Warboss  | 200 |  16 |  12 |  38 |     6 |     - |           1 | 3000 gold + 2 ore | 2092 | Cleave              |
 
-One week of all six dwellings: 9300 gold, 2 ore; fight value 8008 on paper,
+**Deeper tiers (bead `border_marches-bzc.253`, [BALANCE.md](BALANCE.md)
+section 17).** Tiers 4-6 are stronger and dearer. The Orc Warboss is the
+**cheap bruiser**: a mid-weight tier 6 (200 health, one a week) at the best
+fight value per gold of the tier 6s (3000 gold and 2 ore), the Horde's
+numbers carried to the top. One week of all six dwellings: 10,680 gold, 2
+ore; fight value 8860 (9300 gold, 2 ore and 8008 before) on paper,
 before area damage, which the fight value formula does not see. The slowest
 creature has Speed 4 (Bomb Chuckers), so a full army moves 1500 a day.
 Stats, costs and growth are those of [CREATURES_V3.md](CREATURES_V3.md) section 13 (bead `border_marches-bzc.191`),
@@ -196,7 +201,7 @@ section 3.2; the content bead fixes the final names.
 | Starting stats  | Attack 3, Defense 1, Power 1, Lore 1  | Attack 1, Defense 0, Power 3, Lore 2                 |
 | Stat pattern    | A, D, A, P, A, D, A, L, A, P          | P, L, P, A, P, L, A, P, L, D                         |
 | Starting skills | Offence 1, Leadership 1               | Storm 1, Scrollcraft 1; page: Jolt                   |
-| Starting army   | 19 Goblins, 5 Bomb Chuckers (FV 1790) | 12 Goblins, 4 Bomb Chuckers, 2 Boomshamans (FV 1802) |
+| Starting army   | 19 Goblins, 5 Bomb Chuckers (FV 1790) | 11 Goblins, 4 Bomb Chuckers, 2 Boomshamans (FV 1834) |
 | Native terrain  | Badlands                              | Badlands                                             |
 | Command         | Heave-Ho                              | Kaboom                                               |
 

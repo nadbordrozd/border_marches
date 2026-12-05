@@ -117,6 +117,35 @@ describe("build", () => {
     expect(buildStatus(r, "t", "slayers-lodge")).toBe("requirements");
   });
 
+  it("grows a heavyweight tier 6 one every two weeks (BALANCE.md 17)", () => {
+    // The Tyrant's Lair, placed by hand with the stock it is built with.
+    let s = lostWorldStart();
+    s = {
+      ...s,
+      towns: {
+        ...s.towns,
+        t: {
+          ...s.towns["t"]!,
+          buildings: [...s.towns["t"]!.buildings, "tyrants-lair"],
+          dwellings: {
+            ...s.towns["t"]!.dwellings,
+            "t-rex": { available: 1, remainder: 0 },
+          },
+        },
+      },
+    };
+    s = days(s, 8 - s.day); // day 8: half a T-Rex
+    expect(s.towns["t"]!.dwellings["t-rex"]).toEqual({
+      available: 1,
+      remainder: 2,
+    });
+    s = days(s, 7); // day 15: the second
+    expect(s.towns["t"]!.dwellings["t-rex"]).toEqual({
+      available: 2,
+      remainder: 0,
+    });
+  });
+
   it("stocks a new dwelling with one week's growth", () => {
     const s = ok(build(start(), "t", "archery-range")).state;
     expect(s.towns["t"]!.dwellings.longbowman).toEqual({
@@ -187,9 +216,10 @@ describe("income and growth", () => {
       },
     };
     s = days(s, 8 - s.day); // to day 8
+    // The remainder counts quarter creatures since bzc.253 (a half is 2).
     expect(s.towns["t"]!.dwellings.spitter).toEqual({
       available: 9 + 13,
-      remainder: 1,
+      remainder: 2,
     });
     expect(s.towns["t"]!.dwellings.caveman!.available).toBe(14 + 21);
     s = days(s, 7); // day 15
@@ -281,9 +311,10 @@ describe("recruit", () => {
       s = days(ok(build(s, "t", b)).state, 1);
     }
     // Essence: the Friary 3, the Stables 4, the Slayers' Lodge 15, a
-    // Dragonslayer 1 (dwelling prices of bead bzc.243).
+    // Dragonslayer 2 (dwelling prices of bead bzc.243, the Dragonslayer's
+    // of bzc.253).
     const { state } = ok(recruit(s, "t", "dragonslayer", 1));
-    expect(state.players[0]!.resources.essence).toBe(100 - 3 - 4 - 15 - 1);
+    expect(state.players[0]!.resources.essence).toBe(100 - 3 - 4 - 15 - 2);
   });
 });
 

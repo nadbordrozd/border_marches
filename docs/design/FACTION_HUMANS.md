@@ -91,11 +91,11 @@ Notes:
 |    1 | Squire       |  11 |   4 |   4 |   3 |     5 |     - |          14 | 42 gold               |   80 | Shield Bearer |
 |    2 | Longbowman   |  13 |   5 |   4 |   4 |     4 |    12 |           9 | 115 gold              |  131 | Covering Fire |
 |    3 | Man-at-Arms  |  21 |   6 |   7 |   7 |     5 |     - |           7 | 200 gold              |  200 | Guard         |
-|    4 | Friar        |  37 |   7 |   8 |  10 |     5 |     - |           4 | 400 gold              |  337 | Caster: Mend  |
-|    5 | Knight       |  72 |  12 |  11 |  13 |     8 |     - |           2 | 900 gold              |  658 | Charge        |
-|    6 | Dragonslayer | 153 |  14 |  13 |  35 |     6 |     - |           1 | 2400 gold + 1 essence | 1720 | Stand Fast    |
+|    4 | Friar        |  41 |   8 |   8 |  11 |     5 |     - |           4 | 450 gold              |  382 | Caster: Mend  |
+|    5 | Knight       |  80 |  13 |  12 |  15 |     8 |     - |           2 | 1070 gold             |  779 | Charge        |
+|    6 | Dragonslayer | 210 |  17 |  16 |  38 |     6 |     - |           1 | 3200 gold + 2 essence | 2367 | Stand Fast    |
 
-One week of all six dwellings: 8823 gold, 1 essence; fight value 8083. Stats, costs and growth are those of [CREATURES_V3.md](CREATURES_V3.md) section 13 (bead `border_marches-bzc.191`), but the Squire (45 gold before), the Man-at-Arms (220) and the Knight (1000): balance round 6 ([BALANCE.md](BALANCE.md) section 12) made them cheaper, because the Realm without heroes won 21-33% in the middle and late game. The slowest creature has Speed 4, so a full army moves 1500 a day.
+**Deeper tiers (bead `border_marches-bzc.253`, [BALANCE.md](BALANCE.md) section 17).** Tiers 4-6 are stronger and dearer: the Dragonslayer is the Realm's **elite**, a mid-weight tier 6 (210 health, between the light Late King and the heavyweight T-Rex and Rock Candy Dragon) that comes one a week; its Stand Fast makes those 210 health answer every blow. One week of all six dwellings: 10,163 gold, 2 essence; fight value 9152 (8823 gold, 1 essence and 8083 before). Stats, costs and growth are those of [CREATURES_V3.md](CREATURES_V3.md) section 13 (bead `border_marches-bzc.191`), but the Squire (45 gold before), the Man-at-Arms (220) and the Knight (1000): balance round 6 ([BALANCE.md](BALANCE.md) section 12) made them cheaper, because the Realm without heroes won 21-33% in the middle and late game. The slowest creature has Speed 4, so a full army moves 1500 a day.
 
 ## 5. Abilities
 
@@ -187,7 +187,7 @@ section 3.2; the content bead fixes the final names. Weights are 0 to 10
 | Starting stats  | Attack 2, Defense 2, Power 1, Lore 1 | Attack 1, Defense 1, Power 2, Lore 2                                            |
 | Stat pattern    | D, A, D, P, A, D, L, A, D, L         | P, L, P, D, L, P, A, L, P, D                                                    |
 | Starting skills | Leadership 1, Armour 1               | Bloom 1, Wellspring 1; page: Mend (the faction heal, shared by a Swear In link) |
-| Starting army   | 13 Squires, 6 Longbowmen (FV 1826)   | 9 Squires, 3 Longbowmen, 2 Friars (FV 1787)                                     |
+| Starting army   | 13 Squires, 6 Longbowmen (FV 1826)   | 8 Squires, 3 Longbowmen, 2 Friars (FV 1797)                                     |
 | Native terrain  | Grass                                | Grass                                                                           |
 | Command         | Single Combat                        | Swear In                                                                        |
 

@@ -137,11 +137,16 @@ Heave-Ho, the Change Places page, Come In, Dear).
 |    1 | Gingerbread Man   |   9 |   6 |   3 |   3 |     6 |     - |          15 | 44 gold               |   75 | Run, Run              |
 |    2 | Peppermint Archer |  16 |   7 |   3 |   3 |     5 |    10 |           9 | 115 gold              |  130 | Sitting Ducks         |
 |    3 | Taffy Wrangler    |  18 |   6 |   7 |   4 |     6 |     - |           7 | 210 gold              |  140 | Lasso                 |
-|    4 | Sugarplum         |  36 |   9 |  10 |  11 |     6 |     - |           4 | 400 gold              |  388 | Caster: Late Bell     |
-|    5 | Gummy Bear        |  90 |  11 |  12 |  10 |     4 |     - |           2 | 1000 gold             |  645 | Chewy                 |
-|    6 | Rock Candy Dragon | 167 |  14 |  13 |  31 |     7 |     - |           1 | 2300 gold + 1 essence | 1691 | Crystal Breath, Flies |
+|    4 | Sugarplum         |  40 |   9 |  10 |  12 |     6 |     - |           4 | 440 gold              |  427 | Caster: Late Bell     |
+|    5 | Gummy Bear        | 110 |  11 |  14 |  12 |     4 |     - |           2 | 1270 gold             |  817 | Chewy                 |
+|    6 | Rock Candy Dragon | 300 |  19 |  17 |  55 |     8 |     - |         0.5 | 5000 gold + 3 essence | 3597 | Crystal Breath, Flies |
 
-One week of all six dwellings: 9065 gold, 1 essence; fight value 7808 on
+**Deeper tiers (bead `border_marches-bzc.253`, [BALANCE.md](BALANCE.md)
+section 17).** Tiers 4-6 are stronger and dearer. The Rock Candy Dragon is
+a **heavyweight**, the Heroes dragon: 300 health, Speed 8, flying, 5000 gold
+and 3 essence, and its Grotto grows **one every two weeks** (one the day it
+is built). One week of all six dwellings: 9965 gold, 1.5 essence; fight
+value about 8416 (9065 gold, 1 essence and 7808 before) on
 paper: Crystal Breath, Chewy (half of one blow a round), Lasso and Sticky
 are not in the fight value formula. Stats, costs and growth are those of [CREATURES_V3.md](CREATURES_V3.md) section 13 (bead `border_marches-bzc.191`),
 but the Gingerbread Man: 44 gold since balance round 6 ([BALANCE.md](BALANCE.md)
@@ -150,7 +155,7 @@ The slowest creature has Speed 4 (Gummy Bears), so a full army moves 1500 a
 day; an early army of Gingerbread Men and Peppermint Archers moves 1550.
 
 The Gingerbread Man is the fastest tier 1 (Speed 6): it reaches the enemy
-first, sticks it and runs home. The Gummy Bear is a slow wall: 90
+first, sticks it and runs home. The Gummy Bear is a slow wall: 110
 health and Chewy. Every creature is new art
 (section 10).
 
@@ -245,7 +250,7 @@ section 3.2, as in the other faction documents. Weights are 0 to 10
 | Starting stats  | Attack 2, Defense 2, Power 1, Lore 1               | Attack 1, Defense 1, Power 2, Lore 2                                              |
 | Stat pattern    | D, A, D, P, A, D, L, A, D, P                       | L, P, L, D, P, L, A, P, L, D                                                      |
 | Starting skills | Armour 1, Tactics 1                                | Clock 1, Parley 1; page: Appointment (the Clock tier 1 scheduled Harm, 24 + 12 P) |
-| Starting army   | 15 Gingerbread Men, 5 Peppermint Archers (FV 1775) | 8 Gingerbread Men, 3 Peppermint Archers, 2 Sugarplums (FV 1766)                   |
+| Starting army   | 15 Gingerbread Men, 5 Peppermint Archers (FV 1775) | 7 Gingerbread Men, 3 Peppermint Archers, 2 Sugarplums (FV 1769)                   |
 | Native terrain  | Chocolate (`frosting`)                             | Chocolate (`frosting`)                                                            |
 | Command         | Crack!                                             | Come In, Dear                                                                     |
 | Mount (art)     | a candy-striped rocking horse                      | a marzipan pig                                                                    |

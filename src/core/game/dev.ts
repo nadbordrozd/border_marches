@@ -12,7 +12,7 @@ import type { BuildingDef, Resources } from "../../data/types.ts";
 import { learnInTown } from "../magic/adventure.ts";
 import { maxMana } from "./effects.ts";
 import { dailyMaxOf, townDock } from "./naval.ts";
-import { weeklyGrowth } from "./progression.ts";
+import { builtStock } from "./progression.ts";
 import { addResources } from "./resources.ts";
 import { heroInTownOf } from "./town.ts";
 import {
@@ -113,7 +113,7 @@ function buildAllInPlace(
       def.dwelling !== undefined &&
       town.dwellings[def.dwelling] === undefined
     ) {
-      const g = weeklyGrowth(dwellingGrowth(town, def.dwelling), stockade, 0);
+      const g = builtStock(dwellingGrowth(town, def.dwelling), stockade);
       town.dwellings[def.dwelling] = {
         available: g.added,
         remainder: g.remainder,

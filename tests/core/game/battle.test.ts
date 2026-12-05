@@ -94,8 +94,9 @@ describe("battle setup", () => {
     expect(setup.defender.defenseBonus).toBe(0);
     expect(setup.siege).toEqual({ fortLevel: 1, towerHarm: null });
     expect(setup.defender.stacks.map((st) => [st.creature, st.count])).toEqual([
-      ["orc-warboss", 4],
-      ["ogre", 8],
+      // 3 and 7 since the deeper tiers (bzc.253; 4 and 8 before).
+      ["orc-warboss", 3],
+      ["ogre", 7],
       ["troll", 14],
       ["orc-brute", 30],
       ["bomb-chucker", 30],
@@ -229,7 +230,7 @@ describe("applyBattleResult", () => {
     expect(state.status).toBe("won");
     expect(events).toContainEqual({ type: "game-won", player: 0 });
     expect(state.heroes[0]!.xp).toBe(
-      4 * 161 + 8 * 74 + 14 * 50 + 30 * 28 + 30 * 15,
+      3 * 200 + 7 * 85 + 14 * 50 + 30 * 28 + 30 * 15,
     );
     expect(errorOf(endDay(state))).toBe("game-over");
   });

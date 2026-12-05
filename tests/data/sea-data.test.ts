@@ -56,8 +56,9 @@ describe("sea guardians: stats (NAVAL.md 4.1)", () => {
       ["Corsair", 3, false, 24, 9, 6, 5, 6, 0, 192, "corpse", []],
       ["Siren", 3, true, 20, 8, 5, 5, 6, 0, 165, "corpse", []],
       ["Hammerhead", 4, true, 50, 13, 7, 10, 7, 0, 447, "corpse", []],
-      ["Sea Serpent", 5, true, 95, 14, 11, 16, 7, 0, 877, "corpse", []],
-      ["Kraken", 6, true, 170, 17, 15, 26, 5, 0, 1729, "corpse", []],
+      // The Sea Serpent and the Kraken since the deeper tiers (BALANCE.md 17).
+      ["Sea Serpent", 5, true, 110, 15, 12, 18, 7, 0, 1046, "corpse", []],
+      ["Kraken", 6, true, 260, 19, 17, 42, 5, 0, 2926, "corpse", []],
     ]);
   });
 

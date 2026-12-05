@@ -275,15 +275,15 @@ const KEEPERS_TOLL: NamedMapDef = {
       op: "set",
       id: "monster-75",
       at: [25, 16],
-      data: { creature: "tin-titan", count: 13 },
-      note: "The Hold's northern pass is held by tin titans, as the intro says (32 fire-eaters, 12416, to 13 titans, 11674).",
+      data: { creature: "tin-titan", count: 10 },
+      note: "The Hold's northern pass is held by tin titans, as the intro says (32 fire-eaters, 12416, to 10 titans, 11990).",
     },
     {
       op: "set",
       id: "monster-74",
       at: [18, 33],
-      data: { creature: "tin-titan", count: 13 },
-      note: "So is its southern pass (14 rime walruses, 12152, to 13 titans, 11674).",
+      data: { creature: "tin-titan", count: 10 },
+      note: "So is its southern pass (14 rime walruses, 12152, to 10 titans, 11990).",
     },
     // The Marvel piece in the dead-end cleft south of the Hold.
     {
@@ -312,7 +312,7 @@ const KEEPERS_TOLL: NamedMapDef = {
       at: [20, 37],
       data: {
         tier: 6,
-        count: 9,
+        count: 6,
         value: 9000,
         guards: ["loose-artifact-sand", "stat-shrine-8"],
       },
@@ -668,11 +668,11 @@ const HOURGLASS_MARCHES: NamedMapDef = {
       at: [34, 49],
       data: {
         creature: "beanstalk-giant",
-        count: 5,
+        count: 3,
         value: 9000,
         guards: ["loose-artifact-sand"],
       },
-      note: "A strong guard over it: 5 beanstalk giants (fight value 8535) instead of 7 prize pumpkins.",
+      note: "A strong guard over it: 3 beanstalk giants (fight value 10287) instead of 7 prize pumpkins.",
     },
     {
       op: "add",
@@ -1175,14 +1175,14 @@ const NINEFOLD_LANDFALL: NamedMapDef = {
       data: {
         size: "large",
         value: 15000,
-        guard: [{ creature: "rime-walrus", count: 10 }],
+        guard: [{ creature: "rime-walrus", count: 8 }],
         prize: {
           artifacts: ["the-gloves-lining", "sensible-shoes"],
           gold: 5000,
           ore: 15,
         },
       },
-      note: "The Frost Giant's Barrow in the frozen north becomes a large bank holding the Glove's Lining: 10 rime walruses (8680, 58% of 15000) instead of 2.",
+      note: "The Frost Giant's Barrow in the frozen north becomes a large bank holding the Glove's Lining: 8 rime walruses (8488, 57% of 15000) instead of 2.",
     },
     {
       op: "add",
@@ -1197,10 +1197,10 @@ const NINEFOLD_LANDFALL: NamedMapDef = {
       id: "monster-cufflink",
       at: [7, 70],
       creature: "t-rex",
-      count: 7,
+      count: 3,
       value: 10000,
       guards: ["loose-artifact-cufflink"],
-      note: "Seven tyrant lizards bask on the warm rock over it (fight value 10353): the lava's dragon.",
+      note: "Three tyrant lizards bask on the warm rock over it (fight value 11640): the lava's dragon.",
     },
     // More banks: one more in each wild land, a second in the snow, and
     // two in the east.
@@ -1228,10 +1228,10 @@ const NINEFOLD_LANDFALL: NamedMapDef = {
       data: {
         size: "medium",
         value: 6500,
-        guard: [{ creature: "rime-walrus", count: 5 }],
+        guard: [{ creature: "rime-walrus", count: 4 }],
         prize: { artifacts: ["fob-chain"], gold: 3000, ore: 10 },
       },
-      note: "The giant's brother lies in a smaller barrow east of him: 5 rime walruses (4340, 67% of 6500).",
+      note: "The giant's brother lies in a smaller barrow east of him: 4 rime walruses (4244, 65% of 6500).",
     },
     {
       op: "add",
@@ -1916,7 +1916,7 @@ const CARTOGRAPHERS_FOLLY: NamedMapDef = {
       count: 4,
       value: 5000,
       guards: ["mystery-bag-candy"],
-      note: "Four gummy bears sit on it (fight value 3428, 69% of 5000): the Candy Kingdom's own guard.",
+      note: "Four gummy bears sit on it (fight value 3268, 65% of 5000): the Candy Kingdom's own guard.",
     },
     // A find beside each start's road, the same for both.
     {
@@ -2205,10 +2205,10 @@ const SALTGLASS_ISLES: NamedMapDef = {
       id: "monster-kraken-strait",
       at: [42, 26],
       creature: "kraken",
-      count: 8,
+      count: 5,
       value: 14000,
       guards: [],
-      note: "8 krakens (13832) fill the channel: the strongest guard on the sea.",
+      note: "5 krakens (14630) fill the channel: the strongest guard on the sea.",
     },
     {
       op: "set",
@@ -2224,7 +2224,7 @@ const SALTGLASS_ISLES: NamedMapDef = {
       at: [45, 24],
       data: {
         guard: [
-          { creature: "kraken", count: 2 },
+          { creature: "kraken", count: 1 },
           { creature: "hammerhead", count: 7 },
           { creature: "hammerhead", count: 7 },
         ],
@@ -2426,10 +2426,10 @@ const SALTGLASS_ISLES: NamedMapDef = {
       id: "monster-walrus",
       at: [54, 7],
       creature: "rime-walrus",
-      count: 3,
+      count: 2,
       value: 4500,
       guards: ["walrus-rookery-saltglass"],
-      note: "3 rime walruses (2604) keep watch beside it.",
+      note: "2 rime walruses (2122) keep watch beside it.",
     },
     // The swamp island's Ferry Landing to the reef island.
     {
@@ -3204,11 +3204,11 @@ const TENFOLD_SHORE: NamedMapDef = {
       at: [8, 100],
       data: {
         tier: 5,
-        count: 7,
+        count: 6,
         value: 6000,
         guards: ["artifact-parrot-cay"],
       },
-      note: "The tutor's guard watches the cutlass instead: 7 tier-5 creatures.",
+      note: "The tutor's guard watches the cutlass instead: 6 tier-5 creatures.",
     },
     {
       op: "add",
@@ -3223,10 +3223,10 @@ const TENFOLD_SHORE: NamedMapDef = {
       id: "monster-cinder-isle",
       at: [93, 93],
       tier: 5,
-      count: 7,
+      count: 6,
       value: 6000,
       guards: ["artifact-cinder-isle"],
-      note: "Its guard: 7 tier-5 creatures.",
+      note: "Its guard: 6 tier-5 creatures.",
     },
     {
       op: "add",
@@ -3404,10 +3404,10 @@ const TENFOLD_SHORE: NamedMapDef = {
       id: "monster-gold-realm",
       at: [41, 30],
       tier: 5,
-      count: 6,
+      count: 5,
       value: 6000,
       guards: ["mine-gold-realm"],
-      note: "Its guard: 6 tier-5 creatures.",
+      note: "Its guard: 5 tier-5 creatures.",
     },
     // First fights: the guards within two days of the Realm summed to
     // 32200 against 47600 and 55600.
@@ -3424,10 +3424,10 @@ const TENFOLD_SHORE: NamedMapDef = {
       id: "monster-artifact-realm",
       at: [37, 33],
       tier: 5,
-      count: 10,
+      count: 9,
       value: 6500,
       guards: ["artifact-realm"],
-      note: "Its guard: 10 tier-5 creatures.",
+      note: "Its guard: 9 tier-5 creatures.",
     },
     {
       op: "set",
@@ -3905,8 +3905,8 @@ const QUARTERED_CROWN: NamedMapDef = {
       op: "set",
       id: "monster-134",
       at: [5, 44],
-      data: { tier: 6, count: 12, value: 6000 },
-      note: "Its guard: 12 tier-6 creatures (was 37, a Legendary's guard).",
+      data: { tier: 6, count: 8, value: 6000 },
+      note: "Its guard: 8 tier-6 creatures (was 37, a Legendary's guard).",
     },
     // The Horde's stables walled in the shipwright's door: they move west
     // of its town.
@@ -3946,10 +3946,10 @@ const QUARTERED_CROWN: NamedMapDef = {
       id: "monster-meadow-isle",
       at: [39, 104],
       tier: 5,
-      count: 7,
+      count: 6,
       value: 6000,
       guards: ["artifact-meadow-isle"],
-      note: "Its guard: 7 tier-5 creatures.",
+      note: "Its guard: 6 tier-5 creatures.",
     },
     {
       op: "add",
@@ -3964,10 +3964,10 @@ const QUARTERED_CROWN: NamedMapDef = {
       id: "monster-jungle-isle",
       at: [63, 5],
       tier: 5,
-      count: 7,
+      count: 6,
       value: 6000,
       guards: ["artifact-jungle-isle"],
-      note: "Its guard: 7 tier-5 creatures.",
+      note: "Its guard: 6 tier-5 creatures.",
     },
     // Signs at each start, at the Hold and on the two town isles.
     {

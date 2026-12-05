@@ -26,8 +26,9 @@ describe("creatures", () => {
       [3, 16, 8, 4, 5, 8, 0],
       [3, 28, 9, 6, 6, 4, 0],
       [4, 50, 11, 9, 10, 5, 0],
-      [5, 74, 11, 10, 19, 5, 0],
-      [6, 161, 15, 11, 34, 6, 0],
+      // The Ogre and the Warboss since the deeper tiers (BALANCE.md 17).
+      [5, 85, 12, 10, 22, 5, 0],
+      [6, 200, 16, 12, 38, 6, 0],
     ]);
     expect(isRanged(NEUTRAL_CREATURES["bomb-chucker"])).toBe(true);
     expect(NEUTRAL_CREATURES.goblin.sprite).toBe("goblin-goblin");
@@ -51,7 +52,8 @@ describe("creatures", () => {
       (n, s) => n + s.count * getCreature(s.creature).fightValue,
       0,
     );
-    expect(hold).toBe(29928);
+    // 29928 before bzc.253: 3 Warbosses and 7 Ogres for 4 and 8.
+    expect(hold).toBe(29600);
   });
 
   it("references only defined abilities", () => {

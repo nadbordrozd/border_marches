@@ -100,16 +100,18 @@ const startTowns = (map: GameMap): MapObject[] =>
  * old pool the bzc.244 pins hold), and by bead bzc.252 (the attrition
  * factors and the Legendary class raised for guards fighting as five or six
  * stacks, BALANCE.md 18: again only guard creatures, counts and fight
- * values).
+ * values), and by bead bzc.253 (deeper creature tiers, BALANCE.md 17: the
+ * tier 5 and 6 creatures' fight values rose, so guards of those tiers hold
+ * other counts; only guard creatures, counts and fight values changed).
  */
 const DRY: Record<string, string> = {
-  "S:1": "2aee4ef6",
-  "S:2": "7a467fbe",
-  "S:3": "6eb34b64",
-  "M:1": "aa9f7d46",
-  "M:2": "26af4014",
-  "M:3": "388da57b",
-  "L:1": "e8ced5aa",
+  "S:1": "165fca20",
+  "S:2": "e99ea349",
+  "S:3": "f5749d2b",
+  "M:1": "bcc367ae",
+  "M:2": "df2a24eb",
+  "M:3": "a1716fae",
+  "L:1": "c8ed0f72",
 };
 
 describe(

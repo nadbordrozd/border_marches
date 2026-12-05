@@ -82,11 +82,16 @@ hit, and an enemy one as a worse target.
 |    1 | Skeleton    |  13 |   6 |   4 |   2 |     4 |     - |          15 | 40 gold               |   76 | `bones`  | Bony                 |
 |    2 | Ghoul       |  17 |   7 |   5 |   3 |     6 |     - |           9 | 115 gold              |  114 | `corpse` | Two Claws            |
 |    3 | Banshee     |  20 |   7 |   6 |   4 |     5 |     8 |           7 | 220 gold              |  184 | `corpse` | Wail                 |
-|    4 | Gravecaller |  28 |  10 |   9 |  11 |     5 |     - |           4 | 400 gold              |  342 | `corpse` | Caster: Second Shift |
-|    5 | Vampire     |  60 |  10 |  10 |  17 |     8 |     - |           2 | 1000 gold             |  639 | `corpse` | Life Drain, Mist     |
-|    6 | Late King   | 142 |  15 |  12 |  28 |     6 |     - |           1 | 2200 gold + 1 essence | 1482 | `bones`  | Royal Dread          |
+|    4 | Gravecaller |  31 |  10 |   9 |  12 |     5 |     - |           4 | 440 gold              |  376 | `corpse` | Caster: Second Shift |
+|    5 | Vampire     |  65 |  11 |  10 |  18 |     8 |     - |           2 | 1100 gold             |  701 | `corpse` | Life Drain, Mist     |
+|    6 | Late King   | 140 |  16 |  12 |  27 |     8 |     - |         1.5 | 2100 gold + 1 essence | 1476 | `bones`  | Royal Dread          |
 
-One week of all six dwellings: 8975 gold, 1 essence; fight value 7582. The
+**Deeper tiers (bead `border_marches-bzc.253`, [BALANCE.md](BALANCE.md)
+section 17).** Tiers 4-6 are stronger and dearer, but the Late King is the
+**light, fast** tier 6: 140 health, Speed 8 and 1.5 a week (one, then two),
+the cheapest tier 6 at 2100 gold and 1 essence; Royal Dread, not bulk, is
+his weight. One week of all six dwellings: 10,285 gold, 1.5 essence; fight
+value 8574 (8975 gold, 1 essence and 7582 before). The
 slowest creature has Speed 4, so a full army moves 1500 a day.
 Stats, costs and growth are those of [CREATURES_V3.md](CREATURES_V3.md) section 13 (bead `border_marches-bzc.191`),
 but the Skeleton: 40 gold since balance round 6 ([BALANCE.md](BALANCE.md)
@@ -177,7 +182,7 @@ section 3.2; the content bead fixes the final names.
 | Starting stats  | Attack 3, Defense 1, Power 1, Lore 1 | Attack 1, Defense 1, Power 2, Lore 2                                                   |
 | Stat pattern    | A, D, A, P, A, D, L, A, D, P         | P, L, P, A, L, P, D, P, L, A                                                           |
 | Starting skills | Offence 1, Riposte 1                 | Hush 1, Wellspring 1; page: Last Breath (the Hush tier 1 single-stack Harm, 20 + 10 P) |
-| Starting army   | 16 Skeletons, 5 Ghouls (FV 1786)     | 10 Skeletons, 3 Ghouls, 2 Gravecallers (FV 1786)                                       |
+| Starting army   | 16 Skeletons, 5 Ghouls (FV 1786)     | 9 Skeletons, 3 Ghouls, 2 Gravecallers (FV 1778)                                        |
 | Native terrain  | Wasteland                            | Wasteland                                                                              |
 | Command         | One More Time                        | Last Rites                                                                             |
 

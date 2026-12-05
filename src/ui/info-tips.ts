@@ -27,6 +27,7 @@ import { spellName, findMapSpell } from "../data/map-spells.ts";
 import { SEA_ABILITY_TEXT } from "../data/sea.ts";
 import { STRAY_ABILITY_TEXT } from "../data/strays.ts";
 import type { BuildingId, FactionId } from "../data/types.ts";
+import { growthText } from "../core/game/index.ts";
 import type { TownState } from "../core/game/index.ts";
 import { SCHOOL_COLOURS } from "./battle/magic.ts";
 import { costView, el, img } from "./dom.ts";
@@ -179,7 +180,7 @@ export function creatureTip(
   lines.push(
     el(
       "div.gm-tip-line.gm-tip-dim",
-      `Growth ${def.growth} a week · cost `,
+      `Growth ${growthText(def.growth).slice(1)} · cost `,
       costView(def.cost),
     ),
   );
@@ -316,7 +317,7 @@ export function buildingTip(
     lines.push(
       el(
         "div.gm-tip-line",
-        `Recruits ${c.plural}: ${c.growth} a week (Attack ${c.attack}, Defense ${c.defense}, Health ${c.hp}).`,
+        `Recruits ${c.plural}: ${growthText(c.growth).slice(1)} (Attack ${c.attack}, Defense ${c.defense}, Health ${c.hp}).`,
       ),
     );
   }

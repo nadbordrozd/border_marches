@@ -71,9 +71,10 @@ describe("Deepforge roster (section 4)", () => {
       ["tinker", 1, 15, 3, 6, 2, 4, 0, 14, 79],
       ["rivet-gunner", 2, 15, 5, 4, 3, 4, 8, 9, 122],
       ["gyrocopter", 3, 15, 8, 4, 6, 7, 0, 7, 152],
-      ["mortar", 4, 41, 10, 8, 6, 4, 6, 4, 373],
-      ["steam-tank", 5, 93, 9, 14, 15, 4, 0, 2, 803],
-      ["ironclad", 6, 107, 11, 14, 20, 4, 8, 1, 1301],
+      ["mortar", 4, 45, 10, 9, 7, 4, 6, 4, 433],
+      // Deeper tiers (BALANCE.md 17): the Steam Tank grows 1.5 a week.
+      ["steam-tank", 5, 130, 11, 16, 18, 4, 0, 1.5, 1137],
+      ["ironclad", 6, 190, 13, 17, 24, 4, 8, 1, 2110],
     ]);
     const week = [0, 0, 0, 0, 0];
     for (const c of DWARVES_CREATURES) {
@@ -84,8 +85,9 @@ describe("Deepforge roster (section 4)", () => {
       week[3]! += c.growth * (c.cost.essence ?? 0);
       week[4]! += c.growth * c.fightValue;
     }
-    // Section 4: 8,471 gold, 4 ore, 1 essence; fight value 7667.
-    expect(week).toEqual([8471, 0, 4, 1, 7667]);
+    // Section 4 (BALANCE.md 17): 10,451 gold, 6 ore, 1 essence; fight
+    // value 8815.5.
+    expect(week).toEqual([10451, 0, 6, 1, 8815.5]);
   });
 
   it("abilities registered, remains and tags, sprites as section 10.2", () => {
@@ -329,7 +331,7 @@ describe("Classes, Commands and named heroes (sections 7, 8)", () => {
         (n, s) => n + s.count * getCreature(s.creature).fightValue,
         0,
       );
-    expect([fv("thane"), fv("artificer")]).toEqual([1795, 1809]);
+    expect([fv("thane"), fv("artificer")]).toEqual([1795, 1790]);
   });
 
   it("both Commands are written and registered", () => {

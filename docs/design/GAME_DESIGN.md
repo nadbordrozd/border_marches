@@ -234,8 +234,8 @@ faction creatures' (CREATURES_V3 section 3), not those of this table.
 |    2 | Wolf Rider            |  16 |   8 |   4 |   5 |     8 |     - | -                                                                          |  143 |
 |    3 | Orc Brute             |  28 |   9 |   6 |   6 |     4 |     - | **Bully**: +50% damage to a stack that has lost creatures                  |  227 |
 |    4 | Troll                 |  50 |  11 |   9 |  10 |     5 |     - | **Regenerate**: at the start of its turn its top creature heals to full HP |  447 |
-|    5 | Ogre                  |  74 |  11 |  10 |  19 |     5 |     - | -                                                                          |  769 |
-|    6 | Orc Warboss           | 161 |  15 |  11 |  34 |     6 |     - | **Warcry**: other friendly stacks adjacent to the Warboss get +2 Defense   | 1702 |
+|    5 | Ogre                  |  85 |  12 |  10 |  22 |     5 |     - | -                                                                          |  908 |
+|    6 | Orc Warboss           | 200 |  16 |  12 |  38 |     6 |     - | **Warcry**: other friendly stacks adjacent to the Warboss get +2 Defense   | 2092 |
 
 ### 8.2 Fight value (for sizing guards only)
 
@@ -302,12 +302,15 @@ before that +2 Defense to every stack, like a Palisade).
 
 | Stack        | Count |        FV |
 | ------------ | ----: | --------: |
-| Orc Warboss  |     4 |      6808 |
-| Ogre         |     8 |      6152 |
+| Orc Warboss  |     3 |      6276 |
+| Ogre         |     7 |      6356 |
 | Troll        |    14 |      6258 |
 | Orc Brute    |    30 |      6810 |
 | Bomb Chucker |    30 |      3900 |
-| **Total**    |       | **29928** |
+| **Total**    |       | **29600** |
+
+The Warbosses and Ogres were 4 and 8 (29928) before the deeper tiers of
+[BALANCE.md](BALANCE.md) section 17 made each stronger.
 
 For scale: a Lost World army that recruited everything from the start through
 week 4 has an FV of about 33000 before losses

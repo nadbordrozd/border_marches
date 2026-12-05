@@ -38,7 +38,7 @@ import { createRng, deriveSeed } from "../rng.ts";
 import { HARBOUR_SHIPYARD } from "../../data/naval.ts";
 import { fixDailyMaxima, isNavalMap, settleNavalState } from "./naval.ts";
 import { drawFromPool, newHeroState, refreshTaverns } from "./players.ts";
-import { weeklyGrowth } from "./progression.ts";
+import { builtStock } from "./progression.ts";
 import { mineResourceOf } from "./site-state.ts";
 import { prepareStarts } from "./starts.ts";
 import { addToArmy, emptyArmy, revealAll } from "./state.ts";
@@ -120,7 +120,7 @@ export function newFactionTown(
   for (const b of town.buildings) {
     const creature = tree.buildings[b]?.dwelling;
     if (creature === undefined) continue;
-    const g = weeklyGrowth(getCreature(creature).growth, false, 0);
+    const g = builtStock(getCreature(creature).growth, false);
     town.dwellings[creature] = { available: g.added, remainder: g.remainder };
   }
   return town;

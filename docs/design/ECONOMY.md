@@ -201,35 +201,39 @@ Stats and prices are those of [CREATURES_V3.md](CREATURES_V3.md) section 13
 ([BALANCE.md](BALANCE.md) section 12) changed seven prices: the Squire 45
 to 42, the Man-at-Arms 220 to 200, the Knight 1000 to 900, the Skeleton 42
 to 40, the Boomshaman 380 to 400, the Ogre 950 to 1100 and the Gingerbread
-Man 42 to 44.
+Man 42 to 44. The deeper tiers ([BALANCE.md](BALANCE.md) section 17, bead
+bzc.253) made tiers 4-6 stronger and dearer at about the same gold per fight
+value; the T-Rex and the Rock Candy Dragon grow one every two weeks, the Late
+King and the Steam Tank 1.5 a week.
 
 | Tier | Realm                          | Restless                    | Horde                         | Candy                               | Deepforge                        | Lost World              |
 | ---: | ------------------------------ | --------------------------- | ----------------------------- | ----------------------------------- | -------------------------------- | ----------------------- |
 |    1 | Squire 42 (0.53)               | Skeleton 40 (0.53)          | Goblin 30 (0.50)              | Gingerbread Man 44 (0.59)           | Tinker 44 (0.56)                 | Caveman 40 (0.57)       |
 |    2 | Longbowman 115 (0.88)          | Ghoul 115 (1.01)            | Bomb Chucker 100 (0.77)       | Peppermint Archer 115 (0.88)        | Rivet Gunner 115 (0.94)          | Spitter 115 (0.85)      |
 |    3 | Man-at-Arms 200 (1.00)         | Banshee 220 (1.20)          | Wolf Rider 200 (1.40)         | Taffy Wrangler 210 (1.50)           | Gyrocopter 220 (1.45)            | Raptor 220 (1.59)       |
-|    4 | Friar 400 (1.19)               | Gravecaller 400 (1.17)      | Boomshaman 400 (1.42)         | Sugarplum 400 (1.03)                | Mortar 420 (1.13)                | Shaman 400 (1.17)       |
-|    5 | Knight 900 (1.37)              | Vampire 1000 (1.56)         | Ogre 1100 (1.43)              | Gummy Bear 1000 (1.55)              | Steam Tank 1000 + 1 o (1.25)     | Triceratops 1000 (1.50) |
-|    6 | Dragonslayer 2400 + 1 e (1.40) | Late King 2200 + 1 e (1.48) | Orc Warboss 2300 + 2 o (1.35) | Rock Candy Dragon 2300 + 1 e (1.36) | Ironclad 1600 + 2 o + 1 e (1.23) | T-Rex 2300 + 1 e (1.56) |
+|    4 | Friar 450 (1.18)               | Gravecaller 440 (1.17)      | Boomshaman 470 (1.44)         | Sugarplum 440 (1.03)                | Mortar 490 (1.13)                | Shaman 440 (1.16)       |
+|    5 | Knight 1070 (1.37)             | Vampire 1100 (1.57)         | Ogre 1300 (1.43)              | Gummy Bear 1270 (1.55)              | Steam Tank 1400 + 2 o (1.23)     | Triceratops 1310 (1.49) |
+|    6 | Dragonslayer 3200 + 2 e (1.35) | Late King 2100 + 1 e (1.42) | Orc Warboss 3000 + 2 o (1.43) | Rock Candy Dragon 5000 + 3 e (1.39) | Ironclad 3200 + 3 o + 1 e (1.52) | T-Rex 6000 + 4 e (1.55) |
 
 | Per week, all six dwellings |  Realm | Restless |  Horde |  Candy | Deepforge | Lost World |
 | --------------------------- | -----: | -------: | -----: | -----: | --------: | ---------: |
-| Fight value                 |   8083 |     7582 |   8008 |   7808 |      7667 |       7351 |
-| Gold                        |   8823 |     8975 |   9300 |   9065 |      8471 |       9035 |
-| Gold-equivalent of all      |   9223 |     9375 |   9600 |   9465 |      9471 |       9435 |
+| Fight value                 |   9152 |     8574 |   8860 |   8416 |      8816 |       8384 |
+| Gold                        | 10,163 |   10,285 | 10,680 |   9965 |    10,451 |     10,515 |
+| Gold-equivalent of all      | 10,963 |   10,885 | 10,980 | 10,565 |    11,751 |     11,315 |
 | Tier 6 chain, gold          | 46,000 |   46,000 | 43,200 | 45,950 |    46,000 |     46,000 |
 
-- **A full week costs about 9,400 gold-equivalent** (wood and ore 150,
-  essence 400), against about 14,200 before bead bzc.191. Casters cost no
-  essence; creature essence is one a week for the Realm, Restless, Candy
-  Kingdom, Deepforge and Lost World (the tier 6) and none for the Horde. Creature ore:
-  the Horde 2 a week, the Deepforge 4, the others none.
+- **A full week costs about 11,000 gold-equivalent** (wood and ore 150,
+  essence 400; about 9,400 before the deeper tiers of bead bzc.253 and
+  14,200 before bead bzc.191). Casters cost no essence; creature essence a
+  week is 2 for the Realm and the Lost World, 1.5 for the Restless and the
+  Candy Kingdom, 1 for the Deepforge and none for the Horde. Creature ore:
+  the Horde 2 a week, the Deepforge 6, the others none.
 - Fight value per 1000 gold mostly falls with tier (about 1800, 1100, 750,
   850, 650, 600), so cheap stacks are bought first; a week of a higher tier
   still beats a week of the tier below in battle, which fight value
   understates.
 - The Lost World (playable since bead bzc.217) is the rebuild of
-  FACTION_LOST_WORLD.md: its fight value on paper is the lowest (7351),
+  FACTION_LOST_WORLD.md: its fight value on paper is the lowest (8384),
   because the formula sees none of Running Start, Spear Toss, Pounce, Gore
   or Roar (FACTION_LOST_WORLD 4).
 

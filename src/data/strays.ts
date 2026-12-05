@@ -91,13 +91,13 @@ const ROWS: readonly Row[] = [
   // prettier-ignore
   ["fire-eater", "Fire-Eater", "Fire-Eaters", 4, 44, 11, 8, 9, 5, 0, 388, "corpse", ["burning"], "fire-breath", "stray-fire-eater"],
   // prettier-ignore
-  ["rime-walrus", "Rime Walrus", "Rime Walruses", 5, 95, 13, 13, 15, 4, 0, 868, "corpse", ["frozen"], "blubber", "ice-folk-walrus"],
+  ["rime-walrus", "Rime Walrus", "Rime Walruses", 5, 115, 14, 14, 17, 4, 0, 1061, "corpse", ["frozen"], "blubber", "ice-folk-walrus"],
   // prettier-ignore
-  ["tin-titan", "Tin Titan", "Tin Titans", 5, 100, 14, 14, 14, 4, 0, 898, "wreck", ["heartened", "shaken"], "bulwark", "dwarf-brass-titan"],
+  ["tin-titan", "Tin Titan", "Tin Titans", 5, 130, 15, 16, 17, 4, 0, 1199, "wreck", ["heartened", "shaken"], "bulwark", "dwarf-brass-titan"],
   // prettier-ignore
-  ["prize-pumpkin", "Prize Pumpkin", "Prize Pumpkins", 5, 85, 12, 12, 14, 4, 0, 759, "nothing", [], "regrowth", "stray-prize-pumpkin"],
+  ["prize-pumpkin", "Prize Pumpkin", "Prize Pumpkins", 5, 90, 12, 12, 15, 4, 0, 808, "nothing", [], "regrowth", "stray-prize-pumpkin"],
   // prettier-ignore
-  ["beanstalk-giant", "Beanstalk Giant", "Beanstalk Giants", 6, 160, 17, 14, 28, 5, 0, 1707, "corpse", [], "giant-stomp", "stray-beanstalk-giant"],
+  ["beanstalk-giant", "Beanstalk Giant", "Beanstalk Giants", 6, 300, 20, 16, 50, 5, 0, 3429, "corpse", [], "giant-stomp", "stray-beanstalk-giant"],
 ];
 
 export const STRAY_CREATURES: Readonly<Record<StrayCreatureId, CreatureDef>> =

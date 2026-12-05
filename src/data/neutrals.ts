@@ -137,10 +137,14 @@ export interface GarrisonStack {
   count: number;
 }
 
-/** The Warlord's Hold garrison (GAME_DESIGN.md section 8.4), in slot order. */
+/**
+ * The Warlord's Hold garrison (GAME_DESIGN.md section 8.4), in slot order:
+ * 3 Warbosses and 7 Ogres since the deeper tiers (bzc.253, BALANCE.md 17;
+ * 4 and 8 before), about the same fight value.
+ */
 export const HOLD_GARRISON: readonly GarrisonStack[] = [
-  { creature: "orc-warboss", count: 4 },
-  { creature: "ogre", count: 8 },
+  { creature: "orc-warboss", count: 3 },
+  { creature: "ogre", count: 7 },
   { creature: "troll", count: 14 },
   { creature: "orc-brute", count: 30 },
   { creature: "bomb-chucker", count: 30 },

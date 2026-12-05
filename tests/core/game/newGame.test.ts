@@ -39,8 +39,9 @@ describe("newGame on the small fixture map", () => {
       level: 1,
       alive: true,
     });
+    // 8 Squires since the stronger Friar (bzc.253; 9 before).
     expect(hero.army).toEqual([
-      { creature: "squire", count: 9 },
+      { creature: "squire", count: 8 },
       { creature: "longbowman", count: 3 },
       { creature: "friar", count: 2 },
       null,

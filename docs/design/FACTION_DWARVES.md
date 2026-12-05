@@ -158,18 +158,25 @@ Strike the bearer makes in its next attack, shot or retaliation is x (100 +
 |    1 | Tinker       |  15 |   3 |   6 |   2 |     4 |     - |          14 | 44 gold                       |   79 | `corpse` | Patch Up        |
 |    2 | Rivet Gunner |  15 |   5 |   4 |   3 |     4 |     8 |           9 | 115 gold                      |  122 | `corpse` | Hot Rivets      |
 |    3 | Gyrocopter   |  15 |   8 |   4 |   6 |     7 |     - |           7 | 220 gold                      |  152 | `wreck`  | Rotors, Spotter |
-|    4 | Mortar       |  41 |  10 |   8 |   6 |     4 |     6 |           4 | 420 gold                      |  373 | `wreck`  | Shellburst      |
-|    5 | Steam Tank   |  93 |   9 |  14 |  15 |     4 |     - |           2 | 1000 gold + 1 ore             |  803 | `wreck`  | Ram             |
-|    6 | Ironclad     | 107 |  11 |  14 |  20 |     4 |     8 |           1 | 1600 gold + 2 ore + 1 essence | 1301 | `wreck`  | Turret          |
+|    4 | Mortar       |  45 |  10 |   9 |   7 |     4 |     6 |           4 | 490 gold                      |  433 | `wreck`  | Shellburst      |
+|    5 | Steam Tank   | 130 |  11 |  16 |  18 |     4 |     - |         1.5 | 1400 gold + 2 ore             | 1137 | `wreck`  | Ram             |
+|    6 | Ironclad     | 190 |  13 |  17 |  24 |     4 |     8 |           1 | 3200 gold + 3 ore + 1 essence | 2110 | `wreck`  | Turret          |
 
-One week of all six dwellings: 8471 gold, 4 ore, 1 essence; fight value 7667
+**Deeper tiers (bead `border_marches-bzc.253`, [BALANCE.md](BALANCE.md)
+section 17).** Tiers 4-6 are stronger and dearer. The Ironclad is the
+**fortress gun**: a mid-weight tier 6 (190 health, Defense 17, one a week)
+that shoots, at 3200 gold, 3 ore and 1 essence; the Steam Tank is the
+heaviest tier 5 (130 health) and grows 1.5 a week (one, then two). One week
+of all six dwellings: 10,451 gold, 6 ore, 1 essence; fight value about 8816
+(8471 gold, 4 ore, 1 essence and 7667 before)
 on paper. The fight value formula counts the Mortar and the Ironclad as
 shooters (x 1.25) but sees neither the Mortar's splash nor Steam, Ram,
 Spotter or Turret. Stats, costs and growth are those of [CREATURES_V3.md](CREATURES_V3.md) section 13 (bead `border_marches-bzc.191`).
 
 **Slow and armoured.** The dwarves, the Mortar, the Steam Tank and the
 Ironclad have Speed 4, so a Deepforge army moves 1500 a day. The Steam
-Tank's Defense 14 and the Ironclad's 14 are the highest of their tiers, and
+Tank's Defense 16 is the highest of the tier 5s, the Ironclad's 17 ties the
+Rock Candy Dragon's for the tier 6s, and
 the Tinker's 6 is the highest of the tier 1s. The Gyrocopter (Speed 7,
 flying) is the army's one fast piece.
 
@@ -315,7 +322,7 @@ section 3.2, as in the other faction documents. Weights are 0 to 10
 | Starting stats  | Attack 1, Defense 3, Power 1, Lore 1        | Attack 1, Defense 1, Power 2, Lore 2                              |
 | Stat pattern    | D, A, D, P, D, A, L, D, A, P                | P, L, P, D, P, L, A, P, L, D                                      |
 | Starting skills | Armour 1, Archery 1                         | Storm 1, Estates 1; page: Jolt (the Storm tier 1 Harm, 20 + 10 P) |
-| Starting army   | 15 Tinkers, 5 Rivet Gunners (FV 1795)       | 12 Tinkers, 4 Rivet Gunners, 1 Mortar (FV 1809)                   |
+| Starting army   | 15 Tinkers, 5 Rivet Gunners (FV 1795)       | 11 Tinkers, 4 Rivet Gunners, 1 Mortar (FV 1790)                   |
 | Native terrain  | Volcanic                                    | Volcanic                                                          |
 | Command         | Ramming Speed                               | Overpressure                                                      |
 | Mount (art)     | a clockwork mountain ram with a wind-up key | a walking copper kettle on two brass legs, steam from its spout   |

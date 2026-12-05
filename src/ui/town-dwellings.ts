@@ -16,7 +16,6 @@ import {
   dwellingGrowth,
   maxAffordable,
   scaleResources,
-  weeklyGrowth,
 } from "../core/game/index.ts";
 import type {
   RecruitAllBlock,
@@ -46,7 +45,10 @@ export interface DwellingView {
   readonly built: boolean;
   /** Creatures to recruit now (0 until built). */
   readonly available: number;
-  /** Creatures added each week, the Stockade-like bonus included. */
+  /**
+   * Creatures added a week, the +50% Keystone included: a rate, so 0.5
+   * (one every two weeks) or 1.5 (one, then two); words by growthText.
+   */
   readonly growth: number;
 }
 
@@ -71,8 +73,7 @@ export function dwellingStrip(town: TownState): DwellingView[] {
         available: built
           ? (town.dwellings[column.creature]?.available ?? 0)
           : 0,
-        growth: weeklyGrowth(dwellingGrowth(town, column.creature), bonus, 0)
-          .added,
+        growth: dwellingGrowth(town, column.creature) * (bonus ? 1.5 : 1),
       },
     ];
   });

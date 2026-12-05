@@ -298,7 +298,7 @@ export const BEASTCALLER: HeroClassDef = {
   startingPage: "nettle",
   command: "tame",
   startingArmy: [
-    { creature: "caveman", count: 13 },
+    { creature: "caveman", count: 12 },
     { creature: "spitter", count: 4 },
     { creature: "shaman", count: 1 },
   ],
@@ -396,7 +396,7 @@ export const ENCHANTER: HeroClassDef = {
   startingPage: "mend",
   command: "swear-in",
   startingArmy: [
-    { creature: "squire", count: 9 },
+    { creature: "squire", count: 8 },
     { creature: "longbowman", count: 3 },
     { creature: "friar", count: 2 },
   ],
@@ -494,7 +494,7 @@ export const MORTICIAN: HeroClassDef = {
   startingPage: "last-breath",
   command: "last-rites",
   startingArmy: [
-    { creature: "skeleton", count: 10 },
+    { creature: "skeleton", count: 9 },
     { creature: "ghoul", count: 3 },
     { creature: "gravecaller", count: 2 },
   ],
@@ -592,7 +592,7 @@ export const WEATHERWITCH: HeroClassDef = {
   startingPage: "jolt",
   command: "kaboom",
   startingArmy: [
-    { creature: "goblin", count: 12 },
+    { creature: "goblin", count: 11 },
     { creature: "bomb-chucker", count: 4 },
     { creature: "boomshaman", count: 2 },
   ],
@@ -694,7 +694,7 @@ export const CONFECTIONER: HeroClassDef = {
   startingPage: "appointment",
   command: "come-in-dear",
   startingArmy: [
-    { creature: "gingerbread-man", count: 8 },
+    { creature: "gingerbread-man", count: 7 },
     { creature: "peppermint-archer", count: 3 },
     { creature: "sugarplum", count: 2 },
   ],
@@ -795,7 +795,7 @@ export const ARTIFICER: HeroClassDef = {
   startingPage: "jolt",
   command: "overpressure",
   startingArmy: [
-    { creature: "tinker", count: 12 },
+    { creature: "tinker", count: 11 },
     { creature: "rivet-gunner", count: 4 },
     { creature: "mortar", count: 1 },
   ],

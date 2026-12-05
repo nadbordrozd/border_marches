@@ -407,12 +407,14 @@ no birthright.
 | **Corsair**        | 3    | no      | 24  | 9   | 6   | 5   | 6     | -     | 192  | corpse  | -                 |
 | **Siren**          | 3    | yes     | 20  | 8   | 5   | 5   | 6     | -     | 165  | corpse  | -                 |
 | **Hammerhead**     | 4    | yes     | 50  | 13  | 7   | 10  | 7     | -     | 447  | corpse  | -                 |
-| **Sea Serpent**    | 5    | yes     | 95  | 14  | 11  | 16  | 7     | -     | 877  | corpse  | -                 |
-| **Kraken**         | 6    | yes     | 170 | 17  | 15  | 26  | 5     | -     | 1729 | corpse  | -                 |
+| **Sea Serpent**    | 5    | yes     | 110 | 15  | 12  | 18  | 7     | -     | 1046 | corpse  | -                 |
+| **Kraken**         | 6    | yes     | 260 | 19  | 17  | 42  | 5     | -     | 2926 | corpse  | -                 |
 
 Reference points: Bog Leech 104 and Loan Shark 116 (tier 2), Rigger 223 and
-Gumshoe 263 (tier 3), Lagoon Lurker 469 (tier 4), Rime Walrus 868 (tier 5),
-Beanstalk Giant 1707 (tier 6). The sea is fast (four guardians at Speed 6-7)
+Gumshoe 263 (tier 3), Lagoon Lurker 469 (tier 4), Rime Walrus 1061 (tier 5),
+Beanstalk Giant 3429 (tier 6). The Sea Serpent (95 health, 877) and the
+Kraken (170, 1729) grew with the deeper tiers of bead bzc.253
+([BALANCE.md](BALANCE.md) section 17). The sea is fast (four guardians at Speed 6-7)
 and soft-skinned except the crabs: the deck gun and the shooters on deck are
 the ship's answer.
 

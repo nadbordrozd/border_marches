@@ -46,9 +46,10 @@ describe("Candy Kingdom roster (section 4)", () => {
       ["gingerbread-man", 1, 9, 6, 3, 3, 6, 0, 15, 75],
       ["peppermint-archer", 2, 16, 7, 3, 3, 5, 10, 9, 130],
       ["taffy-wrangler", 3, 18, 6, 7, 4, 6, 0, 7, 140],
-      ["sugarplum", 4, 36, 9, 10, 11, 6, 0, 4, 388],
-      ["gummy-bear", 5, 90, 11, 12, 10, 4, 0, 2, 645],
-      ["rock-candy-dragon", 6, 167, 14, 13, 31, 7, 0, 1, 1691],
+      ["sugarplum", 4, 40, 9, 10, 12, 6, 0, 4, 427],
+      ["gummy-bear", 5, 110, 11, 14, 12, 4, 0, 2, 817],
+      // The heavyweight dragon: one every two weeks (BALANCE.md 17).
+      ["rock-candy-dragon", 6, 300, 19, 17, 55, 8, 0, 0.5, 3597],
     ]);
     const week = [0, 0, 0, 0, 0];
     for (const c of CANDY_CREATURES) {
@@ -59,8 +60,9 @@ describe("Candy Kingdom roster (section 4)", () => {
       week[3]! += c.growth * (c.cost.essence ?? 0);
       week[4]! += c.growth * c.fightValue;
     }
-    // Gingerbread Men at 44 gold since balance round 6 (BALANCE.md 12).
-    expect(week).toEqual([9065, 0, 0, 1, 7808]);
+    // Gingerbread Men at 44 gold since balance round 6 (BALANCE.md 12);
+    // deeper tiers 4-6 since bzc.253 (BALANCE.md 17).
+    expect(week).toEqual([9965, 0, 0, 1.5, 8415.5]);
   });
 
   it("abilities registered, sweets for remains, sprites as section 10.2", () => {
@@ -291,7 +293,7 @@ describe("Classes, Commands and named heroes (sections 7, 8)", () => {
         (n, s) => n + s.count * getCreature(s.creature).fightValue,
         0,
       );
-    expect([fv("nutcracker"), fv("confectioner")]).toEqual([1775, 1766]);
+    expect([fv("nutcracker"), fv("confectioner")]).toEqual([1775, 1769]);
   });
 
   it("both Commands are written and registered", () => {

@@ -37,10 +37,18 @@ birthright and no hero.
 | **Sexton**          | 4    | Caretaker (Hush)   | 45  | 10  | 10  | 9   | 5     | -     | 402  | nothing | -                 |
 | **Lagoon Lurker**   | 4    | Stray              | 55  | 12  | 8   | 10  | 5     | -     | 469  | corpse  | -                 |
 | **Fire-Eater**      | 4    | Stray              | 44  | 11  | 8   | 9   | 5     | -     | 388  | corpse  | Burning           |
-| **Rime Walrus**     | 5    | Stray              | 95  | 13  | 13  | 15  | 4     | -     | 868  | corpse  | Frozen            |
-| **Tin Titan**       | 5    | Stray              | 100 | 14  | 14  | 14  | 4     | -     | 898  | wreck   | Heartened, Shaken |
-| **Prize Pumpkin**   | 5    | Stray              | 85  | 12  | 12  | 14  | 4     | -     | 759  | nothing | -                 |
-| **Beanstalk Giant** | 6    | Stray              | 160 | 17  | 14  | 28  | 5     | -     | 1707 | corpse  | -                 |
+| **Rime Walrus**     | 5    | Stray              | 115 | 14  | 14  | 17  | 4     | -     | 1061 | corpse  | Frozen            |
+| **Tin Titan**       | 5    | Stray              | 130 | 15  | 16  | 17  | 4     | -     | 1199 | wreck   | Heartened, Shaken |
+| **Prize Pumpkin**   | 5    | Stray              | 90  | 12  | 12  | 15  | 4     | -     | 808  | nothing | -                 |
+| **Beanstalk Giant** | 6    | Stray              | 300 | 20  | 16  | 50  | 5     | -     | 3429 | corpse  | -                 |
+
+The tier 5 and 6 strays since the deeper tiers (bead
+`border_marches-bzc.253`, [BALANCE.md](BALANCE.md) section 17): the Beanstalk
+Giant is a heavyweight as the T-Rex is (it was 160 health, fight value 1707),
+the Tin Titan the heaviest tier 5 (100, 898), the Rime Walrus 95 (868) and
+the Prize Pumpkin 85 (759) before. The tier 4 strays are as they were: the
+map generator's picks hang on their fight values, so changing them would
+re-roll every named map.
 
 ## 2. Abilities
 

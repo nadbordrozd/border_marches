@@ -242,7 +242,10 @@ export interface CreatureDef {
    * of it (CREATURES_V3 8), in place of an ability of its own.
    */
   casterCard?: { name: string; text: string };
-  /** Weekly growth of its dwelling (faction creatures; 0 for neutrals). */
+  /**
+   * Weekly growth of its dwelling (faction creatures; 0 for neutrals): a
+   * whole number or a half (0.5 is one every two weeks, BALANCE.md 17).
+   */
   growth: number;
   /** Recruitment cost per creature (faction creatures; empty for neutrals). */
   cost: ResourceAmounts;

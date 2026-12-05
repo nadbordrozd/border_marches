@@ -23,7 +23,7 @@ import type {
 import { learnInTown } from "../magic/adventure.ts";
 import { isNavalMap, townDock } from "./naval.ts";
 import { vowBarsCreature } from "./hero.ts";
-import { weeklyGrowth } from "./progression.ts";
+import { builtStock } from "./progression.ts";
 import {
   canAfford,
   emptyResources,
@@ -161,10 +161,9 @@ export function build(
   town.buildings.sort((a, b) => order.indexOf(a) - order.indexOf(b));
   town.builtToday = true;
   if (def.dwelling !== undefined) {
-    const g = weeklyGrowth(
+    const g = builtStock(
       dwellingGrowth(town, def.dwelling),
       builtDefs(town).some((d) => d.growthBonus === true),
-      0,
     );
     town.dwellings[def.dwelling] = {
       available: g.added,
