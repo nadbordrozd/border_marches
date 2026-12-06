@@ -13,8 +13,9 @@ import "../../../src/core/battle/index.ts";
 import { newGame } from "../../../src/core/game/newGame.ts";
 import { generateMap } from "../../../src/core/map/generate.ts";
 import {
-  STATED_TOLERANCE,
+  COUNT_SLACK,
   bankArtifacts,
+  fitGuard,
   guardHolding,
   marvelLed,
   rollGuards,
@@ -23,6 +24,7 @@ import {
   toughenStack,
   toughenedFv,
   type GuardSpec,
+  type GuardUses,
 } from "../../../src/core/map/guard-roll.ts";
 import {
   ATTRITION,
@@ -230,21 +232,140 @@ describe("the guard pool", () => {
     }
   });
 
-  it("keeps the stated count unless a creature is far off the tier", () => {
+  // Bead bzc.261: "if you set the guardian to be a random creature and
+  // only specify the tier and strength then it would come out more diverse".
+  it("draws any creature of the tier, sized to the strength", () => {
     for (const tier of [1, 2, 3, 4, 5, 6]) {
       const spec: GuardSpec = { tier, count: 20 };
       const wanted = spec.count * tierFightValue(tier);
-      for (let seed = 0; seed < 60; seed++) {
+      const seen = new Set<string>();
+      for (let seed = 0; seed < 200; seed++) {
         const s = statedGuard(createRng(seed), spec);
         const def = getCreature(s.creature);
-        const ratio = def.fightValue / tierFightValue(tier);
-        if (Math.abs(ratio - 1) <= STATED_TOLERANCE) {
-          expect(s.count, s.creature).toBe(guardCount(def, spec.count));
-        }
+        seen.add(def.id);
+        expect(def.tier, s.creature).toBe(tier);
+        // The count is the strength over the creature's fight value.
+        const n = Math.round(wanted / def.fightValue);
+        expect(s.count, s.creature).toBe(guardCount(def, n));
         expect(
           Math.abs(guardStrength(def, s.count) / wanted - 1),
           s.creature,
-        ).toBeLessThan(STATED_TOLERANCE + 0.06);
+        ).toBeLessThan(0.08);
+      }
+      // Every creature of the tier comes up: no closeness pool.
+      expect([...seen].sort(), `tier ${tier}`).toEqual(
+        guardCandidates(tier)
+          .map((c) => c.id)
+          .sort(),
+      );
+    }
+  });
+
+  it("draws evenly: no faction weighting", () => {
+    const pool = guardCandidates(3);
+    const counts = new Map<string, number>();
+    const draws = 100 * pool.length;
+    for (let seed = 0; seed < draws; seed++) {
+      const s = fitGuard(createRng(seed), 3, 6000);
+      counts.set(s.creature, (counts.get(s.creature) ?? 0) + 1);
+    }
+    for (const c of pool) {
+      expect(counts.get(c.id) ?? 0, c.id).toBeGreaterThan(70);
+      expect(counts.get(c.id) ?? 0, c.id).toBeLessThan(130);
+    }
+  });
+
+  it("shows a tier's roster before it repeats a creature on one map", () => {
+    const pool = guardCandidates(3);
+    const uses: GuardUses = new Map();
+    const once = new Set<string>();
+    let repeatsAlone = 0;
+    for (let i = 0; i < pool.length; i++) {
+      once.add(fitGuard(createRng(i), 3, 6000, { uses }).creature);
+    }
+    // Without the map's tally the same seeds repeat more.
+    const alone = new Set<string>();
+    for (let i = 0; i < pool.length; i++) {
+      const c = fitGuard(createRng(i), 3, 6000).creature;
+      if (alone.has(c)) repeatsAlone++;
+      alone.add(c);
+    }
+    expect(once.size).toBeGreaterThanOrEqual(pool.length - 3);
+    expect(once.size).toBeGreaterThan(pool.length - repeatsAlone);
+    expect([...uses.values()].reduce((a, b) => a + b, 0)).toBe(pool.length);
+  });
+
+  it("leaves out only a creature whose lone stack misses the strength", () => {
+    // One Orc Warboss's worth (2092): no lone T-Rex (3880), Rock Candy
+    // Dragon or Beanstalk Giant, nor a Late King (1476).
+    const fv = 2200;
+    const seen = new Set<string>();
+    for (let seed = 0; seed < 100; seed++) {
+      const def = getCreature(fitGuard(createRng(seed), 6, fv).creature);
+      seen.add(def.id);
+      // The stack before a shooter's thinning.
+      const n = Math.max(1, Math.round(fv / def.fightValue));
+      expect(
+        Math.abs((n * def.fightValue) / fv - 1),
+        def.id,
+      ).toBeLessThanOrEqual(COUNT_SLACK);
+    }
+    expect([...seen].sort()).toEqual([
+      "dragonslayer",
+      "ironclad",
+      "orc-warboss",
+    ]);
+  });
+
+  it("gives equal start-area guards by each start equal creatures", () => {
+    const at = (id: string, x: number, home: number): MapObject => ({
+      id,
+      kind: "monster",
+      x,
+      y: 0,
+      footprint: { w: 1, h: 1 },
+      blocked: [],
+      data: {
+        creature: "ghoul",
+        count: 30,
+        roll: { tier: 2, count: 30, tame: true, home },
+      },
+    });
+    const map = {
+      width: 8,
+      height: 1,
+      seed: 3,
+      cells: Array.from({ length: 8 }, () => ({
+        terrain: "grass",
+        obstacle: "none",
+        road: false,
+      })),
+      // Start 0's three guards, then start 1's, interleaved.
+      objects: [
+        at("a0", 0, 0),
+        at("a1", 1, 0),
+        at("b0", 2, 1),
+        at("a2", 3, 0),
+        at("b1", 4, 1),
+        at("b2", 5, 1),
+      ],
+    } as unknown as GameMap;
+    for (const seed of [1, 2, 3, 4]) {
+      const rolled = rollGuards(map, seed);
+      const of = (id: string): string =>
+        creatureOf(rolled.objects.find((o) => o.id === id) as MapObject);
+      expect([of("b0"), of("b1"), of("b2")], `seed ${seed}`).toEqual([
+        of("a0"),
+        of("a1"),
+        of("a2"),
+      ]);
+      // A start's own equal guards are not all one creature.
+      expect(
+        new Set([of("a0"), of("a1"), of("a2")]).size,
+        `seed ${seed}`,
+      ).toBeGreaterThan(1);
+      for (const id of ["a0", "a1", "a2"]) {
+        expect(isTameGuard(getCreature(of(id))), id).toBe(true);
       }
     }
   });
@@ -286,7 +407,7 @@ describe("random maps", { timeout: HEAVY_TIMEOUT }, () => {
     expect(Math.abs(strength / was - 1)).toBeLessThan(0.03);
   });
 
-  it("is diverse: every faction guards, none and no creature dominates", () => {
+  it("is diverse: every faction guards, no creature dominates", () => {
     const list = monsters(map).map((o) => getCreature(creatureOf(o)));
     expect(new Set(list.map((c) => c.id)).size).toBeGreaterThan(40);
     const share = new Map<string, number>();
@@ -295,7 +416,14 @@ describe("random maps", { timeout: HEAVY_TIMEOUT }, () => {
       expect(share.get(f) ?? 0, f).toBeGreaterThan(list.length * 0.03);
       expect(share.get(f) ?? 0, f).toBeLessThan(list.length * 0.25);
     }
-    expect(share.get("neutral") ?? 0).toBeLessThan(list.length * 0.5);
+    // Bead bzc.261: no creature guards much more than a tenth of the map
+    // (the starts' areas draw from a short tame roster, MAP_COMPOSITION
+    // 12.3).
+    const counts = new Map<string, number>();
+    for (const c of list) counts.set(c.id, (counts.get(c.id) ?? 0) + 1);
+    for (const [id, n] of counts) {
+      expect(n / list.length, id).toBeLessThan(0.13);
+    }
   });
 
   it("gives every start's first day only tame guards", () => {
@@ -338,8 +466,10 @@ describe("named maps", { timeout: HEAVY_TIMEOUT }, () => {
     // Bead bzc.244: the cleft's guard over a Marvel piece (tin titans
     // before) is stated in tier 6, as every Marvel's guard.
     expect(kept.get("monster-52")?.data["roll"]).toMatchObject({ tier: 6 });
+    // Bead bzc.261: its treasure guard, 30% and more stronger, passes 60
+    // creatures of tier 3 and stands in tier 4.
     expect(kept.get("monster-cap")?.data["roll"]).toMatchObject({
-      tier: 3,
+      tier: 4,
     });
   });
 
@@ -430,7 +560,7 @@ describe("attrition: guards toughened for what they hold (bzc.244)", () => {
       Math.round(ATTRITION.loot.floorWeeks * recruitWeek()),
     );
     // The factor.
-    expect(toughenedFv("mine", 2000, 1)).toBe(2000 * ATTRITION.mine.factor);
+    expect(toughenedFv("mine", 1600, 1)).toBe(1600 * ATTRITION.mine.factor);
     // Graduated: the same guard is stronger over a mine, over treasure.
     expect(toughenedFv("mine", 1200, 1)).toBeGreaterThan(
       toughenedFv("loot", 1200, 1),
@@ -438,7 +568,7 @@ describe("attrition: guards toughened for what they hold (bzc.244)", () => {
     expect(toughenedFv("treasure", 1200, 1)).toBeGreaterThan(
       toughenedFv("mine", 1200, 1),
     );
-    // Never past the cap at its ring (3 recruit weeks, below the first
+    // Never past the cap at its ring (3.9 recruit weeks, below the first
     // class), never weaker than it was.
     expect(toughenedFv("treasure", 5000, 0)).toBe(
       Math.round(attritionCapFv(0)),
@@ -456,7 +586,8 @@ describe("attrition: guards toughened for what they hold (bzc.244)", () => {
   it("moves up a tier past the most of one creature; a Marvel's to tier 6", () => {
     const squires = { creature: "squire", count: 20 };
     const t = toughenStack(squires, "treasure", { ring: 1 });
-    expect(getCreature(t.creature).tier).toBe(2);
+    // Bead bzc.261: 12,000 is 102 tier 2 creatures, 61 of tier 3.
+    expect(getCreature(t.creature).tier).toBe(4);
     expect(t.count).toBeLessThanOrEqual(60);
     expect(t.fv).toBeGreaterThan(20 * getCreature("squire").fightValue * 3);
     const m = toughenStack(squires, "marvel", { ring: 2 });

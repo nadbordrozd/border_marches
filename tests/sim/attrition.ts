@@ -7,15 +7,15 @@
  *
  *   node tests/sim/run.mjs ./tests/sim/attrition.ts [options]
  *
- *   --mode report        the four matchups of BALANCE.md 16 (default)
+ *   --mode report        the matchups of BALANCE.md 16 and 21 (default)
  *   --mode sweep         one army against guards of the given fight values
  *   --mode classes       prize class guards against week N armies (BALANCE.md 19)
  *   --classes rich,valuable   (classes mode; default: rich, valuable, strong, great)
- *   --weeks 1,2,3        (classes mode; default: each class's week and the one before)
+ *   --weeks 1,2,3        (classes mode; default: each class's week and the one after)
  *   --class-weeks 3.5    (classes mode) a trial strength in recruit weeks
  *   --ring 2             (classes mode) the guard's ring
- *   --matchups weakest,mine-bought,mine-alone,marvel   (report mode)
- *   --army start|bought|week1..week5|week6   (sweep mode)
+ *   --matchups weakest,mine-bought,mine-alone,mine-week1,mine-week2,marvel,marvel-week7   (report mode)
+ *   --army start|bought|week1..week5|week6|week7   (sweep mode)
  *   --fv 1800,2400       guard fight values (sweep mode)
  *   --tier 2             guard tier (sweep mode; default: the generator's)
  *   --seeds 3            seeds per hero class (12 classes: two per faction)
@@ -31,6 +31,8 @@
  * - `week6`: a seeded faction army of {@link WEEK6_BUDGET} gold
  *   (tests/sim/armies.ts buildArmy) under a level 14 hero with the mid
  *   stage's kit (between BALANCE.md's week 4 and week 8 stages).
+ * - `week7` (bead bzc.261): the same at {@link WEEK7_BUDGET} gold under a
+ *   level {@link WEEK7_LEVEL} hero, half way from week 6 to week 8.
  * - `week1` to `week5` (bead bzc.250): the army on day 4 of week N, the
  *   middle of the week: the class's starting army and every creature the
  *   dwelling ledger's normal player (tests/sim/dwelling-ledger.ts: one
@@ -95,9 +97,12 @@ registerSpells();
 /** A week 6 army's budget: between week 4 (30,000) and week 8 (80,000). */
 export const WEEK6_BUDGET = 55_000;
 export const WEEK6_LEVEL = 14;
+/** A week 7 army (bead bzc.261): half way from week 6 to week 8 (80,000, 18). */
+export const WEEK7_BUDGET = 67_500;
+export const WEEK7_LEVEL = 16;
 
 type WeekKind = "week1" | "week2" | "week3" | "week4" | "week5";
-type ArmyKind = "start" | "bought" | WeekKind | "week6";
+type ArmyKind = "start" | "bought" | WeekKind | "week6" | "week7";
 
 /**
  * A week N army's hero level (bead bzc.250): the middle of the week on
@@ -140,10 +145,11 @@ function addStack(
 function armyOf(kind: ArmyKind, classId: string, seed: number): Side {
   const cls = getHeroClass(classId);
   const faction = cls.faction as Faction;
-  if (kind === "week6") {
+  if (kind === "week6" || kind === "week7") {
+    const late = kind === "week7";
     const hero = buildHero(
       faction,
-      WEEK6_LEVEL,
+      late ? WEEK7_LEVEL : WEEK6_LEVEL,
       seed,
       cls.leaning === "magic" ? "magic" : "might",
       STAGE_KITS.mid,
@@ -152,7 +158,7 @@ function armyOf(kind: ArmyKind, classId: string, seed: number): Side {
       faction,
       label: cls.id,
       hero,
-      stacks: buildArmy(faction, WEEK6_BUDGET, seed),
+      stacks: buildArmy(faction, late ? WEEK7_BUDGET : WEEK6_BUDGET, seed),
     };
   }
   const week = weekOf(kind);
@@ -247,20 +253,27 @@ function mapGuard(rule: GuardRule, seed: number): GameBattleStack[] {
     });
   }
   const tier = getCreature(stack.creature).tier;
-  const drawn = fitGuard(rng, tier, stack.fv, {
-    tame: rule.tame,
-    count: stack.count,
-  });
+  const drawn = fitGuard(rng, tier, stack.fv, { tame: rule.tame });
   return splitNeutralStack(drawn.count).map((count) => ({
     creature: drawn.creature as CreatureId,
     count,
   }));
 }
 
+const MARVEL_GUARD: GuardRule = {
+  name: "marvel",
+  value: 15_000,
+  ring: 2,
+  holds: "marvel",
+  tame: false,
+  cls: "legendary",
+};
+
 /**
  * The week each prize class is meant for (bead bzc.250, MAP_COMPOSITION
- * 11.1's "who takes it"): a week N army beats it with real losses, a week
- * N - 1 army loses or is mauled.
+ * 11.1's "who takes it"). Bead bzc.261 (BALANCE.md 21): the week N + 1
+ * army beats it losing 20-35% of its fight value, the week N army is
+ * mauled or beaten (bead bzc.250 had it a week earlier).
  */
 export const CLASS_WEEK: Readonly<Record<string, number>> = {
   rich: 2,
@@ -269,7 +282,10 @@ export const CLASS_WEEK: Readonly<Record<string, number>> = {
   great: 5,
 };
 
-/** The four matchups of BALANCE.md 16. */
+/**
+ * The four matchups of BALANCE.md 16, and bead bzc.261's (BALANCE.md 21):
+ * a mine against week 1 and week 2 armies, a Marvel against week 7's.
+ */
 export const MATCHUPS: Readonly<
   Record<string, { army: ArmyKind; guard: GuardRule }>
 > = {
@@ -289,17 +305,23 @@ export const MATCHUPS: Readonly<
     army: "start",
     guard: { name: "mine", value: 1800, ring: 1, holds: "mine", tame: false },
   },
+  // Bead bzc.261: a mine needs the start and about two weeks of recruits.
+  "mine-week1": {
+    army: "week1",
+    guard: { name: "mine", value: 1800, ring: 1, holds: "mine", tame: false },
+  },
+  "mine-week2": {
+    army: "week2",
+    guard: { name: "mine", value: 1800, ring: 1, holds: "mine", tame: false },
+  },
   // A Marvel's guard: the Legendary class, a few days out.
   marvel: {
     army: "week6",
-    guard: {
-      name: "marvel",
-      value: 15_000,
-      ring: 2,
-      holds: "marvel",
-      tame: false,
-      cls: "legendary",
-    },
+    guard: MARVEL_GUARD,
+  },
+  "marvel-week7": {
+    army: "week7",
+    guard: MARVEL_GUARD,
   },
 };
 
@@ -432,7 +454,7 @@ export function main(args: readonly string[]): number {
       const c = PRIZE_GUARD_CLASSES.find((x) => x.id === id);
       if (meant === undefined || c === undefined)
         throw new Error(`no class ${id}`);
-      const weeks = (opt.get("weeks") ?? `${meant - 1},${meant}`)
+      const weeks = (opt.get("weeks") ?? `${meant},${meant + 1}`)
         .split(",")
         .map(Number);
       const ring = Number(opt.get("ring") ?? 2);
@@ -454,7 +476,7 @@ export function main(args: readonly string[]): number {
           : {}),
       };
       for (const w of weeks) {
-        const army = (w === 6 ? "week6" : `week${w}`) as ArmyKind;
+        const army = `week${w}` as ArmyKind;
         run(army, (seed) => mapGuard(rule, seed), seeds, from, `${id}@w${w}`);
       }
     }

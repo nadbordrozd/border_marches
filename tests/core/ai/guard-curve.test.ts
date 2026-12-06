@@ -7,6 +7,10 @@
  * Bead bzc.244 (attrition, BALANCE.md 16.4): guards near home cost losses
  * now, so the share within the AI's 30% loss bound fell to 69-92% (from
  * over 80%); most stay won outright and the AI still expands.
+ * Bead bzc.261 (BALANCE.md 21): a mine's or a treasure's guard needs the
+ * start and about two weeks of recruits (about 9300-13,000 fight value by
+ * home), so with one week the AI takes only the loot guards near home
+ * (3-7 of 13) and with two weeks nearly all of them (12-13 of 13).
  */
 import { describe, expect, it } from "vitest";
 import { HEAVY_TIMEOUT } from "../../timeouts.ts";
@@ -56,7 +60,7 @@ describe(
   () => {
     it("judges the stacks near home winnable and the strongest not", () => {
       for (const seed of [1, 2]) {
-        const state = armed(seed, 1);
+        const state = armed(seed, 2);
         const hero = state.heroes.find((h) => h.owner === 1)!;
         const town = startTownsOf(state.map)[1]!;
         const days = travelCosts(state.map, town.x, town.y);
@@ -84,6 +88,32 @@ describe(
         const strong = monsters.filter((o) => Number(o.data["fv"]) > 20_000);
         expect(strong.length, `seed ${seed}`).toBeGreaterThan(0);
         for (const m of strong) expect(estimate(m.id).win, m.id).toBe(false);
+      }
+    });
+
+    it("takes the loot guards near home with one week's recruits", () => {
+      for (const seed of [1, 2]) {
+        const state = armed(seed, 1);
+        const hero = state.heroes.find((h) => h.owner === 1)!;
+        const town = startTownsOf(state.map)[1]!;
+        const days = travelCosts(state.map, town.x, town.y);
+        const oracle = new FightOracle(createBattleResolver());
+        const light = state.map.objects.filter(
+          (o) =>
+            o.kind === "monster" &&
+            (days[o.y * state.map.width + o.x] ?? Infinity) <= DAY_MP &&
+            Number(o.data["fv"]) < 5000,
+        );
+        expect(light.length, `seed ${seed}`).toBeGreaterThan(2);
+        for (const m of light) {
+          const e = oracle.estimate(state, {
+            kind: "monster",
+            objectId: m.id,
+            heroId: hero.id,
+          })!;
+          expect(e.win, m.id).toBe(true);
+          expect(e.lossShare, m.id).toBeLessThanOrEqual(0.3);
+        }
       }
     });
 

@@ -10,6 +10,13 @@
  *   is stated as a tier and a count ({@link GuardSpec}); the creature is
  *   rolled from the new game's seed.
  *
+ * Bead bzc.261 (the user: "if you set the guardian to be a random creature
+ * and only specify the tier and strength then it would come out more
+ * diverse"): a guard is its tier and its strength, nothing more. The
+ * creature is an even draw over the tier ({@link fitGuard}), less likely
+ * the more often it already guards the map, and the count follows from the
+ * strength.
+ *
  * Thematic guards keep their creature: a site's own watch (a Haunted Mine's
  * Sextons, a Pirate Cove's Corsairs, a Walrus Rookery's walruses), the
  * Kraken of the Hold's strait, every bank but the wild ones
@@ -55,6 +62,8 @@ export interface GuardSpec {
   sea?: boolean;
   /** It guards a start's own area ({@link isTameGuard}). */
   tame?: boolean;
+  /** The start whose area a tame guard is in (its index, bead bzc.261). */
+  home?: number;
   /** Least fight value (a strait's floor, a guard's least share of a prize). */
   min?: number;
   /** Most fight value (a guard sized by its prize stays in proportion). */
@@ -67,15 +76,6 @@ export interface GuardDraw {
   fv: number;
 }
 
-/** A random map's guard stays within this share of its strength. */
-export const FIT_TOLERANCE = 0.15;
-/**
- * A named map keeps the stated count while the creature's stack is within
- * this share of the stated strength; beyond it the count is adjusted.
- */
-export const STATED_TOLERANCE = 0.2;
-/** The same, tighter, in a start's own area. */
-export const TAME_TOLERANCE = 0.1;
 /** Guards within this many days of a start are start-area guards. */
 export const TAME_DAYS = 1;
 /** Every guard is worth at least this share of what it guards, if it was. */
@@ -86,59 +86,43 @@ export const GUARD_SHARE_CEILING = 1.3;
 /** Banks with no keepers of their own: any creature guards them. */
 export const WILD_BANKS: readonly string[] = ["landfall-wreck", "sealed-box"];
 
+/**
+ * A drawn creature's stack may miss the guard's strength by this share at
+ * most: it only rules a creature out when the guard is one or two of it
+ * (rounding a count of n misses by at most 1 / 2n), so a lone guard of
+ * tier 6 is never three times its strength.
+ */
+export const COUNT_SLACK = 0.3;
+
+/** How often each creature already guards the map (bead bzc.261). */
+export type GuardUses = Map<string, number>;
+
 const stackOf = (c: CreatureDef, count: number): GuardDraw => ({
   creature: c.id,
   count,
   fv: Math.round(count * c.fightValue),
 });
 
-interface Option {
-  creature: CreatureDef;
-  count: number;
-  /** How far the stack's strength is from what is wanted (a share). */
-  off: number;
-}
-
-/** One draw among the options within `slack`, else among the closest. */
-function draw(
-  rng: Rng,
-  options: readonly Option[],
-  slack: number,
-  terrain: string | undefined,
-): GuardDraw {
-  const near = options.filter((o) => o.off <= slack);
-  const best = Math.min(...options.map((o) => o.off));
-  const pool = near.length > 0 ? near : options.filter((o) => o.off <= best);
-  const picked = rng.weighted(
-    pool,
-    guardWeights(
-      pool.map((o) => o.creature),
-      terrain,
-    ),
-  );
-  return stackOf(picked.creature, guardCount(picked.creature, picked.count));
-}
-
-/** A stack of `c` with about `count`, inside the guard's bounds. */
-const option = (
+/** The count of `c` worth about `fv`, inside the guard's bounds. */
+const countOf = (
   c: CreatureDef,
-  count: number,
-  wanted: number,
+  fv: number,
   bounds: { min?: number; max?: number },
-  most: number,
-): Option => {
+): number => {
   const ceiling = Math.floor((bounds.max ?? Infinity) / c.fightValue);
   const floor = Math.ceil((bounds.min ?? 0) / c.fightValue);
-  const n = Math.max(1, floor, Math.min(count, ceiling));
-  const over = n > most ? n / most - 1 : 0;
-  return {
-    creature: c,
-    count: n,
-    off: Math.abs((n * c.fightValue) / wanted - 1) + over,
-  };
+  return Math.max(1, floor, Math.min(Math.round(fv / c.fightValue), ceiling));
 };
 
-/** Any creature of `tier`, in a stack worth about `fv` (random maps). */
+/**
+ * A guard of `tier` worth `fv` (bead bzc.261): its creature is an even
+ * draw over every creature of the tier that can stand there (land or sea;
+ * a start's own area only tame ones), less likely the more often it
+ * already guards the map (`uses`, counted here), and its count is the
+ * strength over the creature's fight value (a shooting stack at three
+ * quarters of it). Only a creature whose stack cannot come within
+ * {@link COUNT_SLACK} of the strength is left out (unless none can).
+ */
 export function fitGuard(
   rng: Rng,
   tier: number,
@@ -149,43 +133,46 @@ export function fitGuard(
     terrain?: string;
     min?: number;
     max?: number;
-    count?: number;
+    uses?: GuardUses;
   } = {},
 ): GuardDraw {
-  const most = Math.max(MOST_GUARDS, place.count ?? 0);
-  const options = guardCandidates(tier, place).map((c) =>
-    option(c, Math.round(fv / c.fightValue), fv, place, most),
-  );
+  const options = guardCandidates(tier, place).map((c) => {
+    const count = countOf(c, fv, place);
+    return { c, count, off: Math.abs((count * c.fightValue) / fv - 1) };
+  });
+  const fit = options.filter((o) => o.off <= COUNT_SLACK);
+  const best = Math.min(...options.map((o) => o.off));
+  const pool = fit.length > 0 ? fit : options.filter((o) => o.off <= best);
   // A start's own ignore the ground, so equal guards draw the same.
   const ground = place.tame === true ? undefined : place.terrain;
-  return draw(rng, options, FIT_TOLERANCE, ground);
+  const picked = rng.weighted(
+    pool,
+    guardWeights(
+      pool.map((o) => o.c),
+      ground,
+      place.uses,
+    ),
+  );
+  place.uses?.set(picked.c.id, (place.uses.get(picked.c.id) ?? 0) + 1);
+  return stackOf(picked.c, guardCount(picked.c, picked.count));
 }
 
-/** The creature of a stated guard: the stated count unless badly off. */
+/**
+ * The creature of a stated guard: its tier and strength (the count in
+ * creatures of the tier's reference strength) drawn as any guard
+ * ({@link fitGuard}).
+ */
 export function statedGuard(
   rng: Rng,
   spec: GuardSpec,
   terrain?: string,
+  uses?: GuardUses,
 ): GuardDraw {
-  const ref = tierFightValue(spec.tier);
-  const wanted = spec.count * ref;
-  const tolerance = spec.tame === true ? TAME_TOLERANCE : STATED_TOLERANCE;
-  const most = Math.max(MOST_GUARDS, spec.count);
-  const options = guardCandidates(spec.tier, spec).map((c) => {
-    // The stated count, or the count at the near edge of the tolerance.
-    const ratio = c.fightValue / ref;
-    const count =
-      ratio > 1 + tolerance
-        ? Math.floor((spec.count * (1 + tolerance)) / ratio)
-        : ratio < 1 - tolerance
-          ? Math.ceil((spec.count * (1 - tolerance)) / ratio)
-          : spec.count;
-    const o = option(c, count, wanted, spec, most);
-    // Within the tolerance is as good as exact.
-    return { ...o, off: Math.max(0, o.off - tolerance) };
+  return fitGuard(rng, spec.tier, spec.count * tierFightValue(spec.tier), {
+    ...spec,
+    ...(terrain !== undefined ? { terrain } : {}),
+    ...(uses !== undefined ? { uses } : {}),
   });
-  const ground = spec.tame === true ? undefined : terrain;
-  return draw(rng, options, 0.05, ground);
 }
 
 /** A creature standing for a tier before the roll (closest to its median). */
@@ -216,6 +203,8 @@ interface Slot {
   fv: number;
   sea: boolean;
   tame: boolean;
+  /** The nearest start (its index; -1: none reaches it). */
+  home: number;
   /** Least and most fight value (0 and Infinity: unbounded). */
   min: number;
   max: number;
@@ -232,6 +221,18 @@ function openSlots(map: GameMap, ctx: GuardContext): Slot[] {
     reach.some(
       (d) => (d[o.y * map.width + o.x] ?? Infinity) <= TAME_DAYS * DAY_MP,
     );
+  const homeOf = (o: MapObject): number => {
+    let home = -1;
+    let best = Infinity;
+    reach.forEach((d, i) => {
+      const cost = d[o.y * map.width + o.x] ?? Infinity;
+      if (cost < best) {
+        best = cost;
+        home = i;
+      }
+    });
+    return home;
+  };
   const slots: Slot[] = [];
   for (const o of map.objects) {
     if (ctx.fixed?.(o) === true) continue;
@@ -240,6 +241,7 @@ function openSlots(map: GameMap, ctx: GuardContext): Slot[] {
       obj: o,
       sea: terrain === "water",
       terrain,
+      home: homeOf(o),
     };
     const add = (
       kind: Slot["kind"],
@@ -299,6 +301,43 @@ function openSlots(map: GameMap, ctx: GuardContext): Slot[] {
 
 const keyOf = (s: Slot): string => `${s.kind}:${s.obj.id}:${s.index}`;
 
+/**
+ * Draws a map's guards one by one (bead bzc.261): each creature drawn
+ * counts against its next draw on the map ({@link GuardUses}). Start-area
+ * guards stay fair: the k-th start-area guard of a tier and strength by
+ * one start draws what the k-th such guard by every other start draws, so
+ * equal starts meet equal guards, yet one start's equal guards differ.
+ */
+function guardDrawer(
+  seed: number,
+): (
+  slot: Slot,
+  strength: string,
+  draw: (rng: Rng, uses: GuardUses) => GuardDraw,
+) => GuardDraw {
+  const uses: GuardUses = new Map();
+  const tame = new Map<string, GuardDraw>();
+  const rank = new Map<string, number>();
+  return (slot, strength, fresh) => {
+    let key = keyOf(slot);
+    if (slot.tame) {
+      const kind = `${strength}:${String(slot.sea)}`;
+      const at = `${slot.home}:${kind}`;
+      const k = rank.get(at) ?? 0;
+      rank.set(at, k + 1);
+      key = `tame:${kind}:${k}`;
+      const kept = tame.get(key);
+      if (kept !== undefined) {
+        uses.set(kept.creature, (uses.get(kept.creature) ?? 0) + 1);
+        return kept;
+      }
+    }
+    const stack = fresh(createRng(deriveSeed(seed >>> 0, "guard", key)), uses);
+    if (slot.tame) tame.set(key, stack);
+    return stack;
+  };
+}
+
 /** Puts a drawn stack into its object (data replaced, never mutated). */
 function put(slot: Slot, stack: GuardDraw): void {
   const o = slot.obj;
@@ -321,22 +360,20 @@ export function drawGuards(
   seed: number,
   ctx: GuardContext,
 ): void {
+  const draw = guardDrawer(seed);
   for (const s of openSlots(map, ctx)) {
     const tier = getCreature(s.creature).tier;
-    const key = s.tame
-      ? `tame:${tier}:${Math.round(s.fv)}:${String(s.sea)}`
-      : keyOf(s);
-    put(
-      s,
-      fitGuard(createRng(deriveSeed(seed, "guard", key)), tier, s.fv, {
+    const stack = draw(s, `${tier}:${Math.round(s.fv)}`, (rng, uses) =>
+      fitGuard(rng, tier, s.fv, {
         sea: s.sea,
         tame: s.tame,
         terrain: s.terrain,
         min: s.min,
         max: s.max,
-        count: s.count,
+        uses,
       }),
     );
+    put(s, stack);
   }
 }
 
@@ -353,7 +390,7 @@ export function specifyGuards(map: GameMap, ctx: GuardContext): void {
       tier,
       count: Math.max(1, Math.round(s.fv / tierFightValue(tier))),
       ...(s.sea ? { sea: true } : {}),
-      ...(s.tame ? { tame: true } : {}),
+      ...(s.tame ? { tame: true, home: s.home } : {}),
       ...(s.min > 0 ? { min: s.min } : {}),
       ...(Number.isFinite(s.max) ? { max: s.max } : {}),
     };
@@ -396,6 +433,7 @@ function statedSlots(
         fv: 0,
         sea: spec.sea === true,
         tame: spec.tame === true,
+        home: spec.home ?? -1,
         min: spec.min ?? 0,
         max: spec.max ?? Infinity,
         terrain,
@@ -420,18 +458,18 @@ function statedSlots(
  */
 export function rollGuards(map: GameMap, seed: number): GameMap {
   let stated = false;
+  const draw = guardDrawer(seed);
   const objects = map.objects.map((source) => {
     const list = statedSlots(map, source);
     if (list.length === 0) return source;
     stated = true;
     const copy: MapObject = { ...source };
     for (const { slot, spec } of list) {
-      const key = slot.tame
-        ? `tame:${spec.tier}:${spec.count}:${String(slot.sea)}`
-        : keyOf(slot);
-      const rng = createRng(deriveSeed(seed >>> 0, "guard", key));
+      const stack = draw(slot, `${spec.tier}:${spec.count}`, (rng, uses) =>
+        statedGuard(rng, spec, slot.terrain, uses),
+      );
       // `put` replaces the copy's data, never the source's.
-      put({ ...slot, obj: copy }, statedGuard(rng, spec, slot.terrain));
+      put({ ...slot, obj: copy }, stack);
     }
     return copy;
   });

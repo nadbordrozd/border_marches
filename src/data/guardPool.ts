@@ -5,23 +5,19 @@
  *
  * Everything here reads the creature data ({@link CREATURES}): no lists of
  * creatures by name, so a new or rebalanced creature joins by its data.
+ * Bead bzc.261: a guard is its tier and its strength; its creature is an
+ * even draw over the tier ({@link guardWeights}).
  */
 import { CREATURES, isSwimmer } from "./creatures.ts";
 import { SEA_CREATURE_IDS, SEA_HOMES } from "./sea.ts";
 import { STRAY_HOMES } from "./strays.ts";
-import type { CreatureDef, CreatureId, FactionId } from "./types.ts";
+import type { CreatureDef, CreatureId } from "./types.ts";
 
 /**
- * Weight of each faction's creatures together in a draw; the neutrals (more
- * than a third of the roster) count as two factions, every other faction as
- * one, so neither a faction nor the neutrals dominate.
+ * A stray at home on a guard's ground is drawn this much more often (bead
+ * bzc.261: a small bonus; every other creature of the tier weighs 1).
  */
-export const GUARD_FACTION_WEIGHT: Readonly<
-  Partial<Record<FactionId, number>>
-> = { neutral: 2 };
-
-/** A stray at home on a guard's ground is drawn this much more often. */
-export const HOME_GROUND_WEIGHT = 2;
+export const HOME_GROUND_WEIGHT = 1.5;
 
 /**
  * Abilities that let a stack cross the battlefield over anything (they are
@@ -173,28 +169,27 @@ export function tierFightValue(tier: number): number {
 }
 
 /**
- * Draw weights for `candidates`: each faction's share is its weight, split
- * among its candidates (a stray at home on `terrain` counting double).
+ * Draw weights for `candidates` (bead bzc.261): an even draw over the
+ * creatures, a stray at home on `terrain` weighing
+ * {@link HOME_GROUND_WEIGHT}, and each weight divided by one plus the
+ * times the creature already guards this map (`uses`), so a map shows its
+ * tier's whole roster before it repeats one. No faction weighting: the
+ * user, "if you set the guardian to be a random creature and only specify
+ * the tier and strength then it would come out more diverse".
  */
 export function guardWeights(
   candidates: readonly CreatureDef[],
   terrain?: string,
+  uses?: ReadonlyMap<string, number>,
 ): number[] {
-  const own = candidates.map((c) => {
+  return candidates.map((c) => {
     const home = (
       STRAY_HOMES as Partial<Record<CreatureId, { terrain: readonly string[] }>>
     )[c.id];
-    return terrain !== undefined && home?.terrain.includes(terrain) === true
-      ? HOME_GROUND_WEIGHT
-      : 1;
+    const own =
+      terrain !== undefined && home?.terrain.includes(terrain) === true
+        ? HOME_GROUND_WEIGHT
+        : 1;
+    return own / (1 + (uses?.get(c.id) ?? 0));
   });
-  const total = new Map<FactionId, number>();
-  candidates.forEach((c, i) => {
-    total.set(c.faction, (total.get(c.faction) ?? 0) + (own[i] ?? 1));
-  });
-  return candidates.map(
-    (c, i) =>
-      ((GUARD_FACTION_WEIGHT[c.faction] ?? 1) * (own[i] ?? 1)) /
-      (total.get(c.faction) ?? 1),
-  );
 }

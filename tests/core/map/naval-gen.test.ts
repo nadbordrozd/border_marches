@@ -106,16 +106,20 @@ const startTowns = (map: GameMap): MapObject[] =>
  * by bead bzc.250 (the rich, valuable and great guard classes raised to
  * 3.8, 5.8 and 12 recruit weeks, BALANCE.md 19: only the classed guards'
  * creatures, counts and fight values changed, 3-79 a map; with the old
- * weeks the bzc.253 pins hold).
+ * weeks the bzc.253 pins hold), and by bead bzc.261 (guards drawn evenly by
+ * tier and strength with a map-wide penalty on repeats, and every guard
+ * class and attrition factor raised, BALANCE.md 21: only guard creatures,
+ * tiers, counts and fight values, bank guards and neutral garrisons
+ * changed; cells and placements are the same).
  */
 const DRY: Record<string, string> = {
-  "S:1": "4aff7530",
-  "S:2": "94fa5cf0",
-  "S:3": "1db60f63",
-  "M:1": "fa7707e6",
-  "M:2": "f96d8b3e",
-  "M:3": "55bfa8e8",
-  "L:1": "ed7a7837",
+  "S:1": "e0d73790",
+  "S:2": "f2ad7161",
+  "S:3": "241aef14",
+  "M:1": "afa402e0",
+  "M:2": "55449951",
+  "M:3": "ffeedc3e",
+  "L:1": "c25c2ef8",
 };
 
 describe(

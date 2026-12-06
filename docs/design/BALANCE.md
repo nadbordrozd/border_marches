@@ -6,7 +6,8 @@ Status: beads `border_marches-bzc.24` (round 1, sections 1-7),
 section 10), 2026-11-26, `border_marches-bzc.218` (round 5, the Lost
 World, section 11), 2026-11-30, and `border_marches-bzc.220` (round 6, all
 six factions, section 12), 2026-12-01, and `border_marches-bzc.221` (round
-7, deeper tiers and sieges, section 20), 2026-12-06. Section 7 lists what
+7, deeper tiers and sieges, section 20), 2026-12-06, and
+`border_marches-bzc.261` (guards stronger, section 21). Section 7 lists what
 round 1 left, 8.6 what round 2 left, 9.5 what round 3 left, 10.6 what round
 4 left, 11.8 what round 5 left, 12.9 what round 6 left, 20.7 what is left
 now. Simulations are a design
@@ -2577,3 +2578,163 @@ Knights and four Men-at-Arms is now 3820).
   peers were not re-run.
 - **Sieges:** fort 3's factor in the late game, and the Hold (fort 1, no
   towers) on its own, were not measured.
+
+## 21. Guards stronger, by a third and more (bzc.261)
+
+The user: "the guardians are still too weak". The same bead draws every
+guard as a random creature of its tier and strength (MAP_COMPOSITION
+12.3); this section is its strength half. The levers are those of
+sections 16, 18 and 19 (src/data/guardClasses.ts): the attrition factors
+and floors, the cap below the classes, and the classes' recruit weeks.
+Starting armies, creatures and hero levels are unchanged.
+
+### 21.1 Targets
+
+| Matchup                                      | Target                                        |
+| -------------------------------------------- | --------------------------------------------- |
+| Starting army against the weakest guard      | wins about 60-70%, losing about half          |
+| A mine's guard (an Ore Pit a day or two out) | needs the start and about two weeks' recruits |
+| Each middle class against the week after its | beaten, losing 20-35%                         |
+| ... against its own week's army              | mauls or beats it                             |
+| A Marvel's guard against a week 7 army       | the guard wins about half                     |
+
+The middle classes keep their weeks (rich 2, valuable 3, strong 4, great
+5); each now stands a week above where section 19 put it, so the army of
+its week is mauled and the next week's takes it with real losses. The
+harness gained a `week7` army (67,500 gold under a level 16 hero, half
+way from week 6 to section 1's week 8) and three matchups: `mine-week1`
+and `mine-week2` (section 19.1's week 1 and week 2 armies, 5210 and 9513
+fight value, against the mine) and `marvel-week7`. `--mode classes` now
+runs each class's week and the week after.
+
+### 21.2 The change
+
+| Lever                               | Before         | Now                    | Change                      |
+| ----------------------------------- | -------------- | ---------------------- | --------------------------- |
+| `loot`: factor, floor (weeks)       | 3.2, 0.8       | 3.6, 0.9               | +12%                        |
+| `mine`: factor, floor               | 3.4, 1.15      | 7, 2.7                 | +106%, +135%                |
+| `treasure` (and `marvel`)           | 3.7, 1.4       | 7.5, 2.9               | +103%, +107% (above a mine) |
+| Cap below the classes (weeks)       | 3              | 3.9                    | +30%                        |
+| Prize classes: rich, valuable       | 3.8, 5.8       | 5.6, 8                 | +47%, +38%                  |
+| ... strong, great                   | 8, 12          | 11, 16                 | +38%, +33%                  |
+| ... legendary (tier 6)              | 23             | 32                     | +39%                        |
+| Pass classes: rich, valuable, great | 2, 4, 8        | 2.6, 5.2, 10.4         | +30% (not measured)         |
+| Bank classes: rich to great         | 3, 4.5, 8, 9.5 | 3.9, 5.85, 10.4, 12.35 | +30% (not measured)         |
+
+A plain 30% missed two targets. A 30% stronger weakest guard (about 3970) won two fights in three against the starting army (the sweep
+below: 33% won by the army at 4000), so it rose by 12%. A 30% stronger
+mine guard (about 5100-5500) still fell to a week 1 army five times in
+six, so it more than doubled: a week 2 army now walks through a 9200
+guard that mauls a week 1 army, which is what "about two weeks'
+recruits" asks. `treasure` (an artifact, a site, a dwelling or a bank
+below every class) was not measured; it stays just above a mine, as
+section 18 kept loot < mine < treasure. The cap keeps all three below
+the rich class (3.9 weeks, about 13,500 at ring 2, against rich's
+19,400).
+
+### 21.3 Measured
+
+Before (main) and now, 72 battles a cell (six seeds for each of the
+twelve hero classes) on seeds 1000-1005 and, in brackets, 2000-2005. Win
+% / share of the army's fight value lost (a defeat loses it all). Before
+is main's draw and strengths, now this bead's.
+
+| Matchup              | Army FV | Guard FV: before, now | Before          | Now            | Target                |
+| -------------------- | ------: | --------------------- | --------------- | -------------- | --------------------- |
+| Start, weakest guard |    1792 | 3044, 3415            | 93/41 (75/56)   | 81/53 (47/74)  | 60-70% won, half: yes |
+| Start alone, mine    |    1792 | 3952, 9195            | 8/97 (4/97)     | 0/100 (0/100)  | -                     |
+| Start + week 1 buy   |    4070 | 3952, 9195            | 100/26 (96/38)  | 19/93 (13/94)  | -                     |
+| Week 1 army, mine    |    5210 | 3952, 9195            | 100/12 (100/16) | 61/68 (53/74)  | mauled: yes           |
+| Week 2 army, mine    |    9513 | 3952, 9195            | 100/2 (100/4)   | 100/6 (100/12) | takes it: yes         |
+| Week 6 army, Marvel  |  47,500 | 75,168, 102,742       | 71/59 (57/65)   | 25/88 (18/91)  | -                     |
+| Week 7 army, Marvel  |  57,600 | 75,168, 102,742       | 90/37 (89/39)   | 49/73 (54/70)  | about half: yes       |
+
+Pooled over both ranges the starting army beats the weakest guard 64% of
+the time and loses 63% of its fight value (about 43% in the fights it
+wins). The creature drawn still matters most: by seed the weakest guard
+ranges from a near-certain win to a near-certain loss.
+
+| Class    | Weeks: before, now | Guard FV: before, now | Its week: before | Its week: now | Week after: before | Week after: now |
+| -------- | -----------------: | --------------------- | ---------------- | ------------- | ------------------ | --------------- |
+| rich     |           3.8, 5.6 | 12,470, 17,950        | 99/30 (99/21)    | 35/82 (56/72) | 100/10 (100/3)     | 97/27 (100/21)  |
+| valuable |             5.8, 8 | 20,592, 28,455        | 94/29 (93/32)    | 26/88 (42/73) | 100/7 (100/8)      | 96/28 (100/20)  |
+| strong   |              8, 11 | 27,308, 37,691        | 92/31 (100/18)   | 61/67 (75/48) | 100/10 (100/6)     | 93/30 (100/17)  |
+| great    |             12, 16 | 41,453, 53,739        | 86/34 (96/32)    | 31/83 (56/68) | 100/9 (100/6)      | 97/31 (100/16)  |
+
+Each class's next week now loses 16-31% (20-35% asked: strong and great fall
+just under it on seeds 2000), its own week 48-88% of its army.
+The classes keep their order and their spacing grows with the armies
+(5.6, 8, 11, 16, 32 recruit weeks). Strong against its own week on
+seeds 2000 (75% won, 48% lost) is the softest "mauls".
+
+XP grows with the guards (the harness's guard health, all of it dying in
+a win): the weakest about 460-530, a mine about 1070, rich 1750-2150,
+valuable 2800-3050, strong 3800-4250, great 5150-5500, a Marvel
+8500-9300. Section 19.4's week 1 estimate (four near guards of about
+450 XP) now holds only the loot guards near home (about 500 XP each); the
+mines and treasures near home wait for week 2 and pay about 1100. Not
+recomputed here: hero experience is another bead's.
+
+Trials on the way (three seeds, 36 battles a cell, seeds 1000), win /
+lost:
+
+| Trial                                                  | Result                      |
+| ------------------------------------------------------ | --------------------------- |
+| Start against tame guards of 3400, 3700, 4000, 4300    | 69/66, 47/77, 33/87, 14/93  |
+| Week 1 army against guards of 6000, 7500, 9000, 10,500 | 83/59, 86/52, 33/84, 11/96  |
+| Week 2 army against 7500, 9000, 10,500, 12,000         | 100/7, 100/9, 97/29, 100/17 |
+| Week 7 army against tier 6 of 95,000, 105,000, 115,000 | 56/64, 58/65, 33/83         |
+| Rich at 5 and 5.6 weeks: its week; the week after      | 64/68, 100/18; 36/82, 97/26 |
+| Valuable at 7.6 and 8.4                                | 28/87, 97/29; 17/92, 83/46  |
+| Strong at 10.5 and 11.5                                | 50/75, 89/36; 33/85, 78/49  |
+| Great at 15 and 17                                     | 47/74, 97/26; 31/85, 86/40  |
+
+A first pass on both seed ranges (rich 5.6, valuable 7.6, strong 10,
+great 15.5, legendary 31) left strong's own week winning 67% and 81%,
+the week 7 army beating the Marvel 64% and 53% of the time and valuable's
+next week losing only 16-21% (six seeds: 17-21%). Strong went to 11,
+great to 16, the Legendary class to 32 and valuable to 8.
+
+### 21.4 What it moves
+
+- Every random and named map's guards: tiers (a guard of more than 60
+  creatures moves up a tier, so fewer guards stand in tiers 1-2), counts
+  and fight values. No named map's base moved, every edit still applies
+  and the object counts hold; the built fingerprints and the Water None
+  pins are re-pinned (tests/core/map/named.test.ts, naval-gen.test.ts).
+  The named maps' fairness of the guards near home (the 0.85 bound)
+  holds.
+- **The adventure AI.** Its thresholds are unchanged (section 16.4). Its
+  oracle's verdicts on the 13 stacks within a day of home (M maps, seeds
+  1 and 2, a Humans AI hero, no game run): with one week of tiers 1-3 it
+  wins 3 and 7 (every loot guard, within its 30% loss bound, and one 7600
+  guard at 56%) and none of the mine and treasure guards (9300-13,000);
+  with two weeks 13 and 12, all within the bound; with three weeks none
+  of the 32-33 stacks over 20,000. The AI takes the near loot in week 1
+  and its mines in week 2, a week later than before.
+  tests/core/ai/guard-curve.test.ts asks its "more than 80% won, 65%
+  within the bound" of two weeks' recruits now, and that one week's take
+  every loot guard near home within the bound.
+- A Grand artifact lies behind at least the valuable class, now 8 recruit
+  weeks, a Legendary one behind 32 (CONTENT_ARTIFACTS 9, MAP_COMPOSITION
+  17).
+- Neutral towns' garrisons (`NEUTRAL_GARRISON_FACTOR`) are unchanged.
+
+### 21.5 How the runs were made
+
+7632 battles in all, battle-only (no whole-game or AI-against-AI runs).
+"Before" ran main's code with this bead's harness, from an export of
+main into a folder of the worktree:
+
+```text
+node tests/sim/run.mjs ./tests/sim/attrition.ts --seeds 6 --from 1000      # and --from 2000; before and now
+node tests/sim/run.mjs ./tests/sim/attrition.ts --mode classes --classes rich --seeds 6 --from 1000   # each class, both ranges; before and now
+node tests/sim/run.mjs ./tests/sim/attrition.ts --mode sweep --army start --fv 3400,3700,4000,4300 --seeds 3
+node tests/sim/run.mjs ./tests/sim/attrition.ts --mode sweep --army week1 --wild --fv 6000,7500,9000,10500 --seeds 3
+node tests/sim/run.mjs ./tests/sim/attrition.ts --mode sweep --army week2 --wild --fv 7500,9000,10500,12000 --seeds 3
+node tests/sim/run.mjs ./tests/sim/attrition.ts --mode sweep --army week7 --wild --tier 6 --fv 95000,105000,115000 --seeds 3
+node tests/sim/run.mjs ./tests/sim/attrition.ts --mode classes --classes rich --class-weeks 5 --seeds 3   # and the other trials
+```
+
+Before also ran once at three seeds (seeds 1000; 540 battles), as did
+the first pass (both ranges; 1080).

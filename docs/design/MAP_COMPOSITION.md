@@ -467,7 +467,11 @@ bzc.244 and bzc.252, BALANCE.md 16 and 18), and bead bzc.250 measured the
 middle classes against week 2-5 armies and raised rich to 3.8 weeks (about
 13,200 at ring 2), valuable to 5.8 (about 20,100) and great to 12 (about
 41,600); strong stays at 8 (BALANCE.md 19). Each is meant for a week: rich
-week 2, valuable week 3, strong week 4, great week 5.
+week 2, valuable week 3, strong week 4, great week 5. Bead bzc.261 raised
+them a week further (BALANCE.md 21): rich 5.6 weeks (about 19,400 at ring
+2), valuable 8 (27,700), strong 11 (38,100), great 16 (55,500), legendary
+32 (111,000); the army of a class's week is mauled by it and the next
+week's takes it losing 20-35%. Passes and banks rose by 30%.
 
 The ring factor on a class is 0.9, 0.95, 1, 1.1 (rings 0-3), and a guard
 keeps its own jitter. A prize guard whose zone of control also shuts the way
@@ -613,7 +617,8 @@ named maps' bases are unchanged. The pool is read from the creature data.
   every creature. Summons are not creatures of the map.
 - **Spread:** each faction's creatures weigh 1 together and the neutrals 2,
   whatever their number; a stray on its home ground counts double among the
-  neutrals.
+  neutrals. (Bead bzc.261 replaced the spread and the tolerances below with
+  an even draw by tier and strength: 12.3.)
 - **Start areas** (the starts' own guards, and all within one day of a
   start, a near neutral town's garrison included): only creatures that do not
   shoot, cast or fly, have Speed 6 or less, and neither deny retaliation nor
@@ -666,6 +671,112 @@ and joiners are not guards and keep their creatures.
 CREATURES_V3 3.6 wished that no neutral guard denies retaliation. Since any
 creature may guard, some outside start areas do (Late King, Taffy Wrangler,
 T-Rex) and some strike first (Notary, Lagoon Lurker).
+
+### 12.3 Bead bzc.261: a random creature of a tier and strength
+
+The user: "the types of guardians are also not diverse enough. there is
+suspicious amount of repetiition in guardians. as if you were choosing
+them by hand. if you set the guardian to be a random creature and only
+specify the tier and strength then it would come out more diverse."
+
+A guard is now its tier and its strength, nothing more
+(`src/core/map/guard-roll.ts` `fitGuard`, `src/data/guardPool.ts`
+`guardWeights`). It replaces 12.1's spread and tolerances:
+
+- **The draw is even** over every creature of the tier that can stand
+  there (land or sea as in 12.1; a start area only tame ones). No faction
+  weighting; a stray at home on the guard's ground weighs 1.5 (2 before).
+- **No closeness pool.** The draw no longer keeps to the creatures whose
+  stack lands within 15% of the strength (20% for a named map's stated
+  count, 10% in a start area), and a creature is no longer passed over for
+  needing more than 60 of itself. The count is the strength over the
+  creature's fight value (a shooter's three quarters of it, as before).
+  Only a creature whose stack cannot come within 30% of the strength is
+  left out (`COUNT_SLACK`): that is only ever a guard of one or two of it,
+  so no lone T-Rex (3880) stands where one Orc Warboss (2092) was meant.
+  The 60-creature cap stays where it was: a toughened guard past 60 of its
+  tier's reference creature moves up a tier before the draw (BALANCE.md
+  16.2).
+- **Map-wide variety.** A creature drawn for a guard weighs less for every
+  later guard of the map: its weight over one plus the guards it already
+  holds on the map. So a map shows a tier's roster before it repeats one.
+  The draw stays deterministic from the map's (or the new game's) seed.
+- **Fair starts, without one creature everywhere.** Equal start-area
+  guards drew the same creature by key (tier, strength); with every guard
+  on a floor (BALANCE.md 16) most of a start's guards are equal, so one
+  creature stood at every start's every loot pile. Now the k-th start-area
+  guard of a tier and strength by one start draws what the k-th such guard
+  by every other start draws: equal starts meet equal guards, and one
+  start's equal guards differ. A named map's stated start-area guard names
+  its start (`home` in its statement).
+- **Named maps** state tier and count as before (a count in creatures of
+  the tier's median), and the roll draws the same way: `siteGuards`' nine
+  tier 2 creatures, every edit's stated guard and every generated one.
+
+Measured on every named map (the preview's roll) and five random maps a
+size (seeds 1-5, Water Coast), counting every monster on the map (a
+site's own watch and the starts' own included):
+
+```text
+node tests/sim/run.mjs ./tests/sim/guard-variety.ts --tiers
+```
+
+"Before" is main; "draw" is this bead's draw at main's strengths; "now"
+adds BALANCE.md 21's stronger guards, which move many guards up a tier
+(more than 60 of their tier). Distinct creatures and the most common
+creature's share of the guards (mean, and the worst map):
+
+| Maps (guards a map)     | Distinct: before, draw, now | Top share: before | Draw              | Now                |
+| ----------------------- | --------------------------- | ----------------- | ----------------- | ------------------ |
+| S (36)                  | 21.2, 21.8, 22.2            | 17% (20%)         | 14% (20%)         | 10% (13%)          |
+| SM (65)                 | 26.8, 31.2, 31.8            | 14% (17%)         | 14% (16%)         | 10% (11%)          |
+| M (165)                 | 42.0, 44.4, 41.6            | 13% (16%)         | 10% (12%)         | 7% (9%)            |
+| L (420)                 | 51.8, 54.2, 47.8            | 6% (8%)           | 5% (7%)           | 6% (6%)            |
+| XL (826)                | 56.8, 57.6, 51.4            | 5% (6%)           | 4% (4%)           | 6% (7%)            |
+| The Keepers' Toll (86)  | 34, 36, 34                  | 8% Deep-Sea Diver | 7% Bog Leech      | 9% Fire-Eater      |
+| Hourglass Marches (201) | 43, 44, 44                  | 13% Loan Shark    | 9% Ghoul          | 6% Fire-Eater      |
+| Ninefold Landfall (219) | 38, 42, 40                  | 16% Loan Shark    | 10% Ghoul         | 6% Deep-Sea Diver  |
+| Cartographer's Folly    | 44, 49, 46                  | 9% Ghoul          | 5% Loan Shark     | 7% Sexton          |
+| Saltglass Isles (107)   | 36, 40, 37                  | 8% Ghoul          | 8% Deep-Sea Diver | 10% Deep-Sea Diver |
+| Tenfold Shore (299)     | 49, 54, 46                  | 11% Loan Shark    | 7% Bog Leech      | 6% Groundskeeper   |
+| Quartered Crown (233)   | 46, 46, 45                  | 12% Ghoul         | 9% Ghoul          | 6% Deep-Sea Diver  |
+
+Per tier, the creatures that may guard it (land or sea, outside start
+areas) and how many of them stand on a map, mean of five:
+
+| Tier (may guard) | S before, now | M before, now | L before, now | XL before, now |
+| ---------------- | ------------- | ------------- | ------------- | -------------- |
+| 1 (12)           | 2.2, 0.8      | 3.8, 2.2      | 4.0, 2.4      | 5.6, 2.6       |
+| 2 (12)           | 6.0, 3.6      | 10.8, 7.0     | 11.6, 7.6     | 11.6, 8.0      |
+| 3 (14)           | 7.6, 8.6      | 12.2, 14.0    | 13.8, 14.0    | 13.8, 14.0     |
+| 4 (11)           | 2.2, 6.0      | 8.2, 10.4     | 10.4, 11.0    | 10.6, 11.0     |
+| 5 (10)           | 2.6, 2.6      | 5.6, 6.8      | 9.0, 9.0      | 9.0, 9.0       |
+| 6 (8)            | 0.6, 0.6      | 1.4, 1.2      | 3.0, 3.8      | 6.2, 6.8       |
+
+Every tier a large map uses much shows all or nearly all of its roster
+now (tiers 3-5 on every L and XL map: 14 of 14, 11 of 11, 9 of 10); tiers
+1 and 2 hold few guards since the guards grew (an L map's tier 1 has 1-8
+guards, its tier 2 23-36, most of them in start areas or at sea), and
+tier 6 few on L maps (4-6). The repetition was the
+starts' areas: their guards are mostly equal (on their floors), drew the
+same creature, and draw only from the tame roster. The draw alone brought
+the top share from 13-17% to 10-14% on S to M maps and from 8-16% to
+5-10% on the named maps; with the stronger guards it is 6-10% (13% on
+one S map).
+
+What is still over the 8% asked, and why:
+
+- **The tame rosters are short.** A start area draws only tame creatures
+  (12.1, bead bzc.190; kept for fairness): tier 2 has three (Ghoul, Bog
+  Leech, Loan Shark), tier 4 two (Troll, Fire-Eater), tier 3 at sea one
+  (the Deep-Sea Diver). On S and SM maps the starts' areas are most of
+  the map, so a tame creature holds 10-13%; the Keepers' Toll's Fire-Eater
+  (9%) and the Saltglass Isles' Deep-Sea Diver (10%) are the same. A
+  longer tame roster (or a looser tame rule) would take them under 8%;
+  that is a follow-up, not this bead's call.
+- **A site's own watch** keeps its creature (12.2): the Haunted Mines'
+  Sextons are the most common creature of every L and XL map but one
+  (5-7%).
 
 ## 13. Bead bzc.186: broad biomes
 
@@ -935,12 +1046,12 @@ Every artifact has a tier, Minor, Major, Grand or Legendary, by its power
 ([CONTENT_ARTIFACTS.md](CONTENT_ARTIFACTS.md) section 9). Where it may lie
 (`TIER_GUARD_CLASS` and `LEGENDARY_MIN_DAYS` in `src/data/guardClasses.ts`):
 
-| Tier      | Guard it lies under                              | Strength (ring 2)        | Where                                             |
-| --------- | ------------------------------------------------ | ------------------------ | ------------------------------------------------- |
-| Minor     | None needed (the only tier found loose and free) | -                        | Anywhere                                          |
-| Major     | Any guard (its value already asks for one)       | by value (8.3, 11.1)     | Anywhere                                          |
-| Grand     | The valuable class or stronger                   | 5.8 recruit weeks, 20.1k | Outside the start areas but for the strange thing |
-| Legendary | The legendary class, the strongest               | 23 recruit weeks, 80k    | Two days or more from every start                 |
+| Tier      | Guard it lies under                              | Strength (ring 2)      | Where                                             |
+| --------- | ------------------------------------------------ | ---------------------- | ------------------------------------------------- |
+| Minor     | None needed (the only tier found loose and free) | -                      | Anywhere                                          |
+| Major     | Any guard (its value already asks for one)       | by value (8.3, 11.1)   | Anywhere                                          |
+| Grand     | The valuable class or stronger                   | 8 recruit weeks, 27.7k | Outside the start areas but for the strange thing |
+| Legendary | The legendary class, the strongest               | 32 recruit weeks, 111k | Two days or more from every start                 |
 
 A guard follows **the whole prize** it holds: it rises to the class of the
 value of everything behind it (section 11.1) or to the class its strongest

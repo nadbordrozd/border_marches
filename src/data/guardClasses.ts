@@ -44,24 +44,26 @@ const cls = (
 /**
  * Prizes: by the value the guard holds (a pocket's or cluster's things
  * together). Ordered by `minValue`. Each middle class is meant for a week
- * (bead bzc.250, BALANCE.md 19): that week's army beats it losing about a
- * quarter to a third of its fight value, the week before's loses or is
- * mauled (rich week 2, valuable week 3, strong week 4, great week 5).
+ * (rich week 2, valuable week 3, strong week 4, great week 5). Bead
+ * bzc.261 (BALANCE.md 21; the user: "the guardians are still too weak"):
+ * the army of the week after beats it losing 20-35% of its fight value,
+ * its own week's army is mauled or beaten (bead bzc.250 had it a week
+ * earlier: rich 3.8, valuable 5.8, strong 8, great 12, legendary 23).
  */
 export const PRIZE_GUARD_CLASSES: readonly GuardClass[] = [
   // Essence springs away from home, rich clusters, tier 4 outposts.
-  cls("rich", 3500, 3.8, [3, 4]),
+  cls("rich", 3500, 5.6, [3, 4]),
   // A lone Wonder or Marvel piece, gold mines away from home.
-  cls("valuable", 5000, 5.8, [4, 5]),
+  cls("valuable", 5000, 8, [4, 5]),
   // A Wonder with resources, smaller clearings.
-  cls("strong", 7000, 8, [4, 6]),
+  cls("strong", 7000, 11, [4, 6]),
   // Two artifacts together, most clearings.
-  cls("great", 10_000, 12, [5, 6]),
+  cls("great", 10_000, 16, [5, 6]),
   // Marvels and the richest clearings: tier 6 only (bead bzc.244, "tier
-  // 6 creatures that will give you trouble well into month 2"), about 1.7
-  // times a week 6 army's fight value as five or six stacks (BALANCE.md 16,
-  // 18; 19 weeks, about 1.4 times, as three).
-  cls("legendary", 15_000, 23, [MARVEL_GUARD_TIER, MARVEL_GUARD_TIER]),
+  // 6 creatures that will give you trouble well into month 2"): a week 7
+  // army beats it about half the time (BALANCE.md 21; about 2.2 times a
+  // week 6 army's fight value, which wins about a fifth of its fights).
+  cls("legendary", 15_000, 32, [MARVEL_GUARD_TIER, MARVEL_GUARD_TIER]),
 ];
 
 /**
@@ -96,23 +98,25 @@ export function tierGuardClass(tier: ArtifactTier): GuardClass | undefined {
 /**
  * Passes and straits, by the value of what they open (PASS_VALUE): the
  * ways out of the starts (1800) stay as they were; the second ring, the
- * deep zones and the Hold's waters get harder.
+ * deep zones and the Hold's waters get harder. Bead bzc.261: 30% stronger
+ * (2, 4 and 8 recruit weeks before; not measured).
  */
 export const PASS_GUARD_CLASSES: readonly GuardClass[] = [
-  cls("rich", 4000, 2, [3, 4]),
-  cls("valuable", 7000, 4, [4, 5]),
-  cls("great", 14_000, 8, [5, 6]),
+  cls("rich", 4000, 2.6, [3, 4]),
+  cls("valuable", 7000, 5.2, [4, 5]),
+  cls("great", 14_000, 10.4, [5, 6]),
 ];
 
 /**
  * Banks (the guard inside), by the bank's value: small banks stay as they
- * were; medium, large and the vaults get harder.
+ * were; medium, large and the vaults get harder. Bead bzc.261: 30% stronger
+ * (3, 4.5, 8 and 9.5 recruit weeks before; not measured).
  */
 export const BANK_GUARD_CLASSES: readonly GuardClass[] = [
-  cls("rich", 5000, 3, [3, 4]),
-  cls("valuable", 10_000, 4.5, [4, 5]),
-  cls("strong", 15_000, 8, [4, 6]),
-  cls("great", 16_000, 9.5, [5, 6]),
+  cls("rich", 5000, 3.9, [3, 4]),
+  cls("valuable", 10_000, 5.85, [4, 5]),
+  cls("strong", 15_000, 10.4, [4, 6]),
+  cls("great", 16_000, 12.35, [5, 6]),
 ];
 
 /**
@@ -254,19 +258,23 @@ export interface Attrition {
  * bite against three, so the factors were raised by as much (BALANCE.md
  * 18):
  *
- * - `loot`: at least 0.8 weeks (about 2770), 3.2 times the 8.3 guard
- *   (about 3050 by a start): a starting army barely wins, with losses.
- * - `mine`: at least 1.15 recruit weeks (about 3990), 3.4 times (about
- *   4100 a day or two out): a starting army loses; with a week 1 purchase
- *   it wins, with losses.
- * - `treasure`: at least 1.4 weeks (about 4860), 3.7 times.
+ * - `loot`: at least 0.9 weeks (about 3120), 3.6 times the 8.3 guard
+ *   (about 3450 by a start): a starting army wins about two fights in
+ *   three, losing about half of itself (bead bzc.261, BALANCE.md 21; 0.8
+ *   and 3.2 before).
+ * - `mine`: at least 2.7 recruit weeks (about 9360), 7 times (about 9450
+ *   a day or two out): it needs the start and about two weeks of recruits
+ *   (bead bzc.261; 1.15 and 3.4 before, which a week 1 army took losing a
+ *   tenth).
+ * - `treasure`: at least 2.9 weeks (about 10,060), 7.5 times: kept above a
+ *   mine (1.4 and 3.7 before; not measured).
  * - `marvel`: the Legendary class (above), tier 6.
  */
 export const ATTRITION: Readonly<Record<GuardHolding, Attrition>> = {
-  loot: { factor: 3.2, floorWeeks: 0.8 },
-  mine: { factor: 3.4, floorWeeks: 1.15 },
-  treasure: { factor: 3.7, floorWeeks: 1.4 },
-  marvel: { factor: 3.7, floorWeeks: 1.4 },
+  loot: { factor: 3.6, floorWeeks: 0.9 },
+  mine: { factor: 7, floorWeeks: 2.7 },
+  treasure: { factor: 7.5, floorWeeks: 2.9 },
+  marvel: { factor: 7.5, floorWeeks: 2.9 },
 };
 
 /**
@@ -274,10 +282,11 @@ export const ATTRITION: Readonly<Record<GuardHolding, Attrition>> = {
  * recruit weeks at its ring ({@link attritionCapFv}), so the classes stay
  * above it (a start's own gold mine, a way's guard: the ways' cap,
  * {@link WAY_CAP}, too). It was the rich class's strength; bead bzc.250
- * raised that class to 3.8 weeks and left the cap at its 3, so the guards
- * below every class keep the strength beads bzc.244 and bzc.252 measured.
+ * raised that class to 3.8 weeks and left the cap at its 3, and bead
+ * bzc.261 raised it with every guard, by 30%, to 3.9 (the rich class is
+ * 5.6).
  */
-export const ATTRITION_CAP_WEEKS = 3;
+export const ATTRITION_CAP_WEEKS = 3.9;
 
 /** The most fight value a toughened guard below every class has at `ring`. */
 export function attritionCapFv(ring: number): number {
