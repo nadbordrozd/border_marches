@@ -43,21 +43,31 @@ describe("calendar", () => {
 
 describe("experience", () => {
   it("has the documented thresholds", () => {
-    // RULES_V2 3.2 / ECONOMY 9: 100 x (L - 1) x (L + 2).
+    // RULES_V2 3.2 / ECONOMY 9: 100 x (L - 1) x (L + 20) (bead bzc.262:
+    // was 100 x (L - 1) x (L + 2), several levels in the first two days).
     expect([1, 2, 3, 4, 10, 15, 20].map(xpForLevel)).toEqual([
-      0, 400, 1000, 1800, 10800, 23800, 41800,
+      0, 2200, 4600, 7200, 27_000, 49_000, 76_000,
     ]);
-    expect(xpForLevel(30)).toBe(92800);
+    expect(xpForLevel(30)).toBe(145_000);
+    // Each level costs 200 more than the one before.
+    for (let l = 3; l <= 40; l++) {
+      expect(
+        xpForLevel(l) -
+          xpForLevel(l - 1) -
+          (xpForLevel(l - 1) - xpForLevel(l - 2)),
+      ).toBe(200);
+    }
   });
 
   it("maps XP to levels at the exact thresholds", () => {
     expect(levelForXp(0)).toBe(1);
-    expect(levelForXp(399)).toBe(1);
-    expect(levelForXp(400)).toBe(2);
-    expect(levelForXp(999)).toBe(2);
-    expect(levelForXp(1000)).toBe(3);
-    expect(levelForXp(23799)).toBe(14);
-    expect(levelForXp(23800)).toBe(15);
+    // The new curve's thresholds (bead bzc.262).
+    expect(levelForXp(2199)).toBe(1);
+    expect(levelForXp(2200)).toBe(2);
+    expect(levelForXp(4599)).toBe(2);
+    expect(levelForXp(4600)).toBe(3);
+    expect(levelForXp(48_999)).toBe(14);
+    expect(levelForXp(49_000)).toBe(15);
   });
 });
 

@@ -15,10 +15,12 @@ export const ARMY_SLOTS = 7;
 
 /**
  * Total XP needed for level L (RULES_V2 3.2, ECONOMY.md 9):
- * 100 x (L - 1) x (L + 2). No cap.
+ * 100 x (L - 1) x (L + 20), so level 2 needs 2200 and each level costs
+ * 200 more than the one before. No cap. (Bead bzc.262: was
+ * 100 x (L - 1) x (L + 2), several levels in the first two days.)
  */
 export function xpCurve(level: number): number {
-  return 100 * (level - 1) * (level + 2);
+  return 100 * (level - 1) * (level + 20);
 }
 
 /** Sight radius in cells (RULES_V2 3.9); skills and items add to it. */

@@ -813,16 +813,18 @@ stats sum to 6, with Power and Lore each at least 1.
 The total XP needed for level L is
 
 ```text
-XP(L) = 100 x (L - 1) x (L + 2)
+XP(L) = 100 x (L - 1) x (L + 20)
 ```
 
-so level 2 needs 400, level 3 needs 1000, level 10 needs 10800, level 15
-needs 23800 and level 20 needs 41800; each level costs 200 XP more than
-the one before. This replaces the MVP table of GAME_DESIGN 6.1; the
-reasoning and the pace against feats are in
+so level 2 needs 2200, level 3 needs 4600, level 10 needs 27,000, level
+15 needs 49,000 and level 20 needs 76,000; each level costs 200 XP more
+than the one before. Bead bzc.262 set it (it was 100 x (L - 1) x (L + 2),
+which gave several levels in the first two days). This replaces the MVP
+table of GAME_DESIGN 6.1; the reasoning, the measured XP supply and the
+pace against feats are in
 [ECONOMY.md section 9](ECONOMY.md#9-experience-curve). There is no level
-cap. XP comes from battles (1.12), chests and content sites. XP modifiers from skills are
-percentages applied to each gain, floored.
+cap. XP comes from battles (1.12), chests and content sites. XP modifiers
+from skills are percentages applied to each gain, floored.
 
 ### 3.3 Gaining a level
 

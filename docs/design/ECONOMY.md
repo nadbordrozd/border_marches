@@ -392,80 +392,142 @@ wood; its first T-Rex arrives on day 15 with one essence spring.
 ## 9. Experience curve
 
 The rule is [RULES_V2.md section 3.2](RULES_V2.md#32-experience-and-levels);
-this section records why. The MVP table of GAME_DESIGN 6.1 did not fit
-feats, which come every third level and assume a game that reaches level
-15 to 20.
+this section records why. Feats come every third level, so the curve sets
+how many a hero drafts in a game; the target is level 14 to 15 and five
+feats by the end of week 8.
 
-**The problem.** XP is the HP of creatures killed. A guard's HP is about
-an eighth of its fight value, so the guard rings of GAME_DESIGN 8.3 pay:
-
-| Ring | Guard FV   | XP per guard |
-| ---- | ---------- | -----------: |
-| 0    | 600-1200   |       75-150 |
-| 1    | 1200-3000  |      150-375 |
-| 2    | 3000-8000  |     375-1000 |
-| 3    | 8000-16000 |    1000-2000 |
-
-A main hero that takes most of its player's fights on a dense map earns
-about 1800 XP in week 1 (four guards of about 450 XP each; 2550 if it
-takes the chest as XP), 2900 in week 2, 4200 in
-week 3 and 5000 to 7000 a week after that, enemy heroes and towns
-included: about 15,000 by the end of week 4 and 36,000 by week 8. The MVP
-table is wrong at both ends for that supply. The first level takes eight
-ring 0 fights and the first feat arrives in week 2. After level 13 each
-level costs 20% more than the last, so the whole second month adds two
-levels: level 15 and five feats at week 8, with level 18 at 60,514 XP out
-of reach.
-
-**Week 1 under attrition** (bead bzc.250, [BALANCE.md](BALANCE.md) section
-19.4). The week 1 figure was 1900, "six guards and a chest", of guards a
-starting army took freely (75-150 XP each). Since bead bzc.244 the guards
-near home cost troops and are bigger: the weakest and a mine's guard pay
-about 450 XP each (the battle harness, three seed ranges), and a week 1
-army's recruits pay for the losses of three or four such fights. Four
-guards give about 1800 XP (2550 with the chest's 750, which the 8.2 paths
-take as gold); level 4 by the end of week 1 holds. The later weeks'
-figures, re-checked with the classed guards' XP (rich about 1400, valuable
-about 2000), stand within the estimate's precision.
-
-**The new table.** Total XP needed for level L:
+**The table** (bead bzc.262). Total XP needed for level L:
 
 ```text
-XP(L) = 100 x (L - 1) x (L + 2)
+XP(L) = 100 x (L - 1) x (L + 20)
 ```
 
-| Level |   XP |     | Level |     XP |     | Level |     XP |
-| ----: | ---: | --- | ----: | -----: | --- | ----: | -----: |
-|     2 |  400 |     |     9 |   8800 |     |    16 | 27,000 |
-|     3 | 1000 |     |    10 | 10,800 |     |    17 | 30,400 |
-|     4 | 1800 |     |    11 | 13,000 |     |    18 | 34,000 |
-|     5 | 2800 |     |    12 | 15,400 |     |    19 | 37,800 |
-|     6 | 4000 |     |    13 | 18,000 |     |    20 | 41,800 |
-|     7 | 5400 |     |    14 | 20,800 |     |    25 | 64,800 |
-|     8 | 7000 |     |    15 | 23,800 |     |    30 | 92,800 |
+| Level |     XP |     | Level |     XP |     | Level |      XP |
+| ----: | -----: | --- | ----: | -----: | --- | ----: | ------: |
+|     2 |   2200 |     |     9 | 23,200 |     |    16 |  54,000 |
+|     3 |   4600 |     |    10 | 27,000 |     |    17 |  59,200 |
+|     4 |   7200 |     |    11 | 31,000 |     |    18 |  64,600 |
+|     5 | 10,000 |     |    12 | 35,200 |     |    19 |  70,200 |
+|     6 | 13,000 |     |    13 | 39,600 |     |    20 |  76,000 |
+|     7 | 16,200 |     |    14 | 44,200 |     |    25 | 108,000 |
+|     8 | 19,600 |     |    15 | 49,000 |     |    30 | 145,000 |
 
-Each level costs 200 XP more than the one before (600 for level 3, 800 for
-level 4). There is no cap and no change of formula at any level.
+Level 2 costs 2200 and each level costs 200 XP more than the one before
+(2400 for level 3, 2600 for level 4): the old formula's shape with every
+level 1800 XP dearer (it is 100 x (L - 1) x (L + 2) + 1800 x (L - 1)).
+There is no cap and no change of formula at any level.
 
-| End of week | XP earned (estimate) | MVP table | New table | Feats drafted (new) |
-| ----------: | -------------------: | --------: | --------: | ------------------: |
-|           1 |                 1800 |   level 2 |   level 4 |                   1 |
-|           2 |                 4800 |   level 5 |   level 6 |                   2 |
-|           3 |                 9000 |   level 7 |   level 9 |                   3 |
-|           4 |               15,000 |  level 10 |  level 11 |                   3 |
-|           6 |               27,000 |  level 13 |  level 16 |                   5 |
-|           8 |               36,000 |  level 15 |  level 18 |                   6 |
+### 9.1 Why it changed
 
-- A hero reaches level 3 and its first feat in week 1, the Command's
-  second step (C = 2 at level 5) in week 2, and six feats in a two-month
-  game: the concept's "six or seven".
-- The early levels are quick so a hired second hero is not hopeless: 1000
-  XP, four or five small fights, gives it a feat.
-- A chest's 750 XP is nearly two levels on day 1 and a tenth of a level by
-  week 6, so the gold-or-XP choice flips during a game without a rule.
-- The estimates depend on the map bead's guard density. If dense maps pay
-  more than 7000 XP a week late on, raise the 100 in the formula; the
-  shape should stay.
+The user (bead bzc.262): "the level progression is too fast. I'm getting
+multiple level ups in the first 2 days. too much". The old table,
+100 x (L - 1) x (L + 2), put level 2 at 400 XP and level 3 at 1000. Its
+supply estimate (9.5) counted guards and took the chest as gold, but a
+start's first two days also hold a chest and one or two Learning Stones,
+and the guards near home pay about 450 XP each (600 with bead bzc.261's
+stronger guards). Measured (9.2), the median start's main hero held about
+3200 XP by day 2: level 5, four level-ups.
+
+### 9.2 The supply, measured
+
+`node tests/xp-supply.ts` measures it statically, with no battle and no
+simulation, on every start of the seven named maps and of three random
+seeds per size (S, SM, M, L, XL): 70 starts. From the start town a greedy
+tour walks the map's own paths at a starting hero's 1500 movement points a
+day and takes the nearest XP it may take:
+
+- a guard (a neutral stack, a bank's or a guarded site's keepers) pays its
+  creatures' HP, times 1.3 for bead bzc.261's stronger guards; it may be
+  fought when its strength is at most 1.3 times a main hero's army at that
+  time (BALANCE.md 19.1: about 4050 on day 1 with a first purchase, 5210 on
+  day 4, 9576 on day 11), the ratio at which BALANCE.md 19.2 finds a class's
+  own week winning;
+- attrition (BALANCE.md 19.4): at most four fights a week, two by day 2;
+- fixed XP: a chest taken as XP, a Learning Stone, a Sphinx's XP gift, the
+  Sirens' Rock, a bank's, a box's or an event's XP prize;
+- a guard's zone of control is a wall until the guard is beaten.
+
+Weeks 4 and 8 leave out enemy heroes, towns and seer huts, so they are a
+floor. P10 / median / p90 of the 70 starts:
+
+| By         | Guard XP (x 1.3)         | Fixed XP (median, p90) | Total                    | Fights |
+| ---------- | ------------------------ | ---------------------- | ------------------------ | -----: |
+| Day 2      | 1227 / 1476 / 1658       | 1750, 3250             | 2076 / 3158 / 4852       |      2 |
+| End week 1 | 2566 / 3002 / 3635       | 2750, 6000             | 4121 / 6058 / 9139       |      4 |
+| End week 2 | 6000 / 6865 / 7982       | 4250, 8000             | 7812 / 10,733 / 14,746   |      8 |
+| End week 4 | 12,969 / 14,872 / 17,490 | 6000, 10,750           | 16,379 / 21,205 / 27,409 |     16 |
+| End week 8 | 29,753 / 33,342 / 40,340 | 8750, 15,500           | 36,829 / 42,822 / 53,704 |     32 |
+
+- Fixed XP is more than half of the first week's supply: chests and
+  Learning Stones lie near every home, and unevenly (a start in ten has
+  twice the median's).
+- The floors agree with the old estimate's later weeks times 1.3 (19,500
+  by week 4 and 47,000 by week 8, enemy heroes and towns included).
+- Re-measured on the maps of bead bzc.261 itself (`--guard-scale 1`): its
+  stronger mine and treasure guards wait longer for an army big enough, so
+  the first week has fewer fights (median 3) and less XP (p10 / median /
+  p90 1544 / 2578 / 4408 by day 2, 2092 / 4556 / 7302 by week 1), and the
+  later weeks pay a little more (11,114 by week 2, 23,119 by week 4 and
+  48,717 by week 8, medians). On this table: levels 1 / 2 / 2 by day 2 (6
+  of the 70 starts take two), 1 / 2 / 4 by week 1 (level 3 early in week
+  2), 4 / 5 / 6 by week 2, 7 / 8 / 10 by week 4 and 13 / 14 / 16 by week 8.
+
+### 9.3 Fixed XP stays
+
+The chest (750 XP), the Learning Stone (1000), the Sphinx (2500), the
+belfries, sealed boxes, seer huts, sea sites and the named maps' events
+keep their XP, and an XP is still worth 1.3 gold in a prize's value. A
+chest is now about a third of an early level (2200-2600), not nearly two.
+
+Doubling every fixed amount with the curve (and halving an XP's value, so
+no prize moved) was measured too, with 100 x (L - 1) x (L + 25) for the
+same median pace: a chest would be about half an early level, but the
+uneven fixed XP near home would decide the first days. A tour that takes
+every chest as XP and every Learning Stone takes two levels by day 2 on 27
+of the 70 starts that way, against 9 on this table, so the user's "too
+much" decided it.
+
+### 9.4 The pace
+
+Levels of the 70 starts' main heroes, p10 / median / p90:
+
+| End of | Old curve    | New curve                                           | Target               | Feats (median) |
+| ------ | ------------ | --------------------------------------------------- | -------------------- | -------------: |
+| Day 2  | 4 / 5 / 6    | 1 / 2 / 3                                           | at most one level-up |              0 |
+| Week 1 | 6 / 7 / 9    | 2 / 3 / 4                                           | about 3              |              1 |
+| Week 2 | 8 / 9 / 11   | 4 / 5 / 6                                           | 5-6                  |              1 |
+| Week 4 | 12 / 14 / 16 | 7 / 8 / 10 (about 9 with enemy heroes and towns)    | about 10             |              2 |
+| Week 8 | 18 / 20 / 22 | 12 / 13 / 15 (about 15 with enemy heroes and towns) | 14-15                |              4 |
+
+- The median start takes one level by day 2 and its first feat (level 3)
+  at the end of week 1. A tour that takes every chest as XP and every
+  Learning Stone still takes two levels by day 2 on 9 of the 70 starts,
+  those with two or three Learning Stones and a chest within two days; on
+  the old curve every start took two or more and 46 of them four or more.
+- The Command's second step (C = 2 at level 5) comes in week 2 as before;
+  the Library (level 8) in week 4 instead of week 2; seer huts' level
+  quests (5 to 8) and quest gates (level 6) in weeks 2 to 4.
+- A hired hero starts at level 1 with no XP: level 2 is a chest and a
+  Learning Stone and a fight, or four early fights. A prisoner is raised to
+  its level (3, 5 or 7) on this curve.
+- The adventure AI reads levels, not XP (a main hero below level 10 with
+  4000 gold takes a chest as XP); it is unchanged.
+- The battle harness's week N heroes (tests/sim/attrition.ts `WEEK_LEVEL`:
+  levels 2, 5, 7, 10, 12, and 14 for week 6) assume the old pace; on this
+  curve the middle of weeks 1-6 is about levels 2, 4, 6, 8, 9 and 11.
+- If the supply moves (guard strength, map density), re-measure with
+  tests/xp-supply.ts: the 20 sets the early levels, the 100 the late ones.
+
+### 9.5 Before bead bzc.262
+
+The v0.2 table, 100 x (L - 1) x (L + 2), replaced the MVP table of
+GAME_DESIGN 6.1, which did not fit feats. It was sized on an estimate of
+about 1800 XP in week 1 (four guards near home of about 450 XP each, the
+chest taken as gold), 4800 by week 2, 15,000 by week 4 and 36,000 by week
+8, for level 4 at the end of week 1, 11 at week 4 and 18 at week 8. Bead
+bzc.250 re-checked the guards' XP under attrition (BALANCE.md 19.4). The
+estimate left out the Learning Stones and the chest's XP near home, which
+the measurement of 9.2 counts.
 
 ## 10. Changes
 
@@ -484,3 +546,4 @@ level 4). There is no cap and no change of formula at any level.
 | v0.2: the XP table becomes 100 x (L - 1) x (L + 2)                                                                               | Section 9; the rule is in RULES_V2 3.2 and GAME_DESIGN 6.1 points to it                                 |
 | v0.2 round 2 (bzc.36): Goblin 38, Vampire 1200, Late King 3000, Dragonslayer 4000; 8.2 and 8.3 recomputed by tests/sim/ledger.ts | Simulated battles ([BALANCE.md](BALANCE.md) section 8); the ledgers had kept the pre-bzc.24 prices      |
 | bzc.243: tier 4-6 dwellings at Heroes prices (about 5000, 12,000 and 25,000 gold; the tier 6 with 15-20 essence)                 | The tier 6 came in week 2; the user's call is not before week 4-5 ([BALANCE.md](BALANCE.md) section 14) |
+| bzc.262: the XP table becomes 100 x (L - 1) x (L + 20); fixed XP amounts stay                                                    | "Multiple level ups in the first 2 days"; section 9 measures the supply                                 |

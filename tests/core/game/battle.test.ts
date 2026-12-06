@@ -141,21 +141,22 @@ describe("applyBattleResult", () => {
 
   it("removes a stack that dies completely and grants level-ups", () => {
     const s = intoBattle(
-      gameOn(field(7, 3), [monster("m", 3, 1, "orc-brute", 80)], 0, 1),
+      // 260 brutes: three levels on the bzc.262 curve (was 80).
+      gameOn(field(7, 3), [monster("m", 3, 1, "orc-brute", 260)], 0, 1),
       3,
       1,
     );
     const result = {
       winner: "attacker" as const,
       attacker: [0, 6],
-      // 80 brutes fight as six stacks (bead bzc.252).
+      // 260 brutes fight as six stacks (bead bzc.252).
       defender: [0, 0, 0, 0, 0, 0],
     };
     const { state, events } = ok(applyBattleResult(s, result));
     const hero = state.heroes[0]!;
     expect(hero.army[0]).toBeNull();
-    expect(hero.xp).toBe(80 * 28); // 2240
-    // RULES_V2 3.2: level 4 needs 100 x 3 x 6 = 1800.
+    expect(hero.xp).toBe(260 * 28); // 7280
+    // RULES_V2 3.2: level 4 needs 100 x 3 x 24 = 7200, level 5 10,000.
     expect(hero.level).toBe(4);
     expect(hero.pendingLevelUps).toBe(3);
     expect(events.filter((e) => e.type === "level-up")).toEqual([

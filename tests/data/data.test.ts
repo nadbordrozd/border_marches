@@ -76,9 +76,9 @@ describe("economy (ECONOMY.md)", () => {
     });
     expect(MINES.wood.income).toBe(3);
     expect(MINES.gold.income).toBe(750);
-    // RULES_V2 3.2: 100 x (L - 1) x (L + 2).
+    // RULES_V2 3.2: 100 x (L - 1) x (L + 20) (bead bzc.262: was (L + 2)).
     expect([2, 3, 10, 15, 20].map(xpCurve)).toEqual([
-      400, 1000, 10800, 23800, 41800,
+      2200, 4600, 27_000, 49_000, 76_000,
     ]);
   });
 });

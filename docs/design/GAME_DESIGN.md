@@ -123,7 +123,8 @@ creature HP). A treasure chest can also give 750 XP
 
 The total XP needed for each level is the rule of
 [RULES_V2.md section 3.2](RULES_V2.md#32-experience-and-levels):
-XP(L) = 100 x (L - 1) x (L + 2). It replaces the MVP table that stood here.
+XP(L) = 100 x (L - 1) x (L + 20) (bead bzc.262). It replaces the MVP table
+that stood here.
 
 On each level gained, the player picks one of two offers: **+1 Attack** or
 **+1 Defense**. (Skills add more kinds of offers later.) Several levels at

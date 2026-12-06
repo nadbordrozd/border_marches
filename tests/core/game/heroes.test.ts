@@ -29,6 +29,7 @@ import {
   startHeroDay,
   stepCost,
   terrainProfile,
+  xpForLevel,
   type GameEvent,
   type GameState,
   type HeroState,
@@ -112,7 +113,7 @@ describe("XP and levels (RULES_V2 3.2, 3.3)", () => {
     const s = plain();
     const h = hero(s);
     const events: GameEvent[] = [];
-    gainXp(h, 1800, events); // level 4
+    gainXp(h, xpForLevel(4), events); // level 4
     expect(h.level).toBe(4);
     expect(h.pendingLevelUps).toBe(3);
     // Warlord pattern A, D, A, P, ...: levels 2, 3, 4.
@@ -136,14 +137,14 @@ describe("XP and levels (RULES_V2 3.2, 3.3)", () => {
 describe("skill offers (RULES_V2 3.3)", () => {
   it("are fixed for a hero and level, and differ by level", () => {
     const s = plain([{ id: "onslaught", rank: 1 }]);
-    gainXp(hero(s), 400, []);
+    gainXp(hero(s), xpForLevel(2), []);
     const a = levelUpOffer(s, "hero-0");
     const b = levelUpOffer(cloneState(s), "hero-0");
     expect(a).toEqual(b);
     expect(a?.step).toBe("skill");
     expect(a?.offers).toHaveLength(3);
     const other = cloneState(s);
-    gainXp(hero(other), 600, []); // now level 3 pending as well
+    gainXp(hero(other), xpForLevel(3) - xpForLevel(2), []); // level 3 too
     hero(other).pendingLevelUps = 1; // pretend level 2 was taken
     expect(levelUpOffer(other, "hero-0")?.level).toBe(3);
   });
@@ -155,7 +156,7 @@ describe("skill offers (RULES_V2 3.3)", () => {
         { id: "wayfaring", rank: 3 },
       ]);
       s.seed = seed;
-      gainXp(hero(s), 400, []);
+      gainXp(hero(s), xpForLevel(2), []);
       const offers = skillOffers(s, hero(s));
       expect(offers[0]).toEqual({
         kind: "upgrade",
@@ -192,7 +193,7 @@ describe("skill offers (RULES_V2 3.3)", () => {
       "stewardship",
     ].map((id) => ({ id, rank: 3 }));
     const s = plain(full);
-    gainXp(hero(s), 400, []); // level 2 uses entry 0 (A); next: D, A, P
+    gainXp(hero(s), xpForLevel(2), []); // level 2 uses entry 0 (A); next: D, A, P
     expect(skillOffers(s, hero(s))).toEqual([
       { kind: "stat", stat: "defense" },
       { kind: "stat", stat: "attack" },
@@ -204,7 +205,7 @@ describe("skill offers (RULES_V2 3.3)", () => {
 
   it("takes a new skill or an upgrade, then a feat at level 3", () => {
     let s = plain([{ id: "onslaught", rank: 1 }]);
-    gainXp(hero(s), 1000, []); // levels 2 and 3
+    gainXp(hero(s), xpForLevel(3), []); // levels 2 and 3
     s = ok(chooseLevelUp(s, "hero-0", 0)).state; // level 2: guarantee
     expect(hero(s).skills[0]).toEqual({ id: "onslaught", rank: 2 });
     const l3 = levelUpOffer(s, "hero-0")!;
@@ -222,7 +223,7 @@ describe("skill offers (RULES_V2 3.3)", () => {
 
   it("still pays out levels once the game is won, not once it is lost", () => {
     const s = plain([{ id: "onslaught", rank: 1 }]);
-    gainXp(hero(s), 400, []);
+    gainXp(hero(s), xpForLevel(2), []);
     const won = cloneState(s);
     won.status = "won";
     const r = ok(chooseLevelUp(won, "hero-0", 0));
@@ -235,7 +236,7 @@ describe("skill offers (RULES_V2 3.3)", () => {
 
   it("redraws the next offer once with the Elixir of Hindsight", () => {
     const s = plain([{ id: "onslaught", rank: 1 }]);
-    gainXp(hero(s), 400, []);
+    gainXp(hero(s), xpForLevel(2), []);
     const before = skillOffers(s, hero(s));
     const drawn = new Set<string>();
     for (let seed = 1; seed <= 10; seed++) {
@@ -310,7 +311,7 @@ describe("feats and vows (RULES_V2 3.5)", () => {
     expect(skillWeight(h, "onslaught", 1)).toBeGreaterThan(0);
     for (let seed = 1; seed <= 20; seed++) {
       s.seed = seed;
-      gainXp(h, seed === 1 ? 400 : 0, []);
+      gainXp(h, seed === 1 ? xpForLevel(2) : 0, []);
       for (const o of skillOffers(s, h)) {
         if (o.kind !== "stat") {
           expect(["greencraft", "covenant", "horology"]).not.toContain(o.skill);

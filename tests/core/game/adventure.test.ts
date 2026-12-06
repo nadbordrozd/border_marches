@@ -237,8 +237,8 @@ describe("moveHeroAlong", () => {
     );
 
     const xp = ok(takeChest(moved.state, "hero-0", "chest", "xp")).state;
-    // 750 XP passes level 2 (400, RULES_V2 3.2).
-    expect(xp.heroes[0]).toMatchObject({ xp: 750, level: 2 });
+    // 750 XP is a third of level 2 (2200 since bead bzc.262; was 400).
+    expect(xp.heroes[0]).toMatchObject({ xp: 750, level: 1 });
     expect(errorOf(takeChest(s, "hero-0", "chest", "xp"))).toBe(
       "not-on-object",
     );
