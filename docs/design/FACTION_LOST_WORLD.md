@@ -143,11 +143,11 @@ Atk + flat bonuses".
 
 | Tier | Unit        |  HP | Atk | Def | Dmg | Speed | Shots | Growth/week | Cost              |   FV | Remains  | Abilities        |
 | ---: | ----------- | --: | --: | --: | --: | ----: | ----: | ----------: | ----------------- | ---: | -------- | ---------------- |
-|    1 | Caveman     |   9 |   4 |   3 |   3 |     5 |     - |          14 | 40 gold           |   70 | `corpse` | Spear Toss       |
-|    2 | Spitter     |  14 |   6 |   3 |   4 |     4 |     8 |           9 | 115 gold          |  136 | `bones`  | Blinding Spit    |
-|    3 | Raptor      |  17 |   7 |   3 |   5 |     7 |     - |           7 | 220 gold          |  138 | `bones`  | Pounce           |
-|    4 | Shaman      |  40 |   9 |   9 |  10 |     5 |     - |           4 | 440 gold          |  380 | `corpse` | War Paint (cast) |
-|    5 | Triceratops |  95 |  12 |  13 |  16 |     5 |     - |           2 | 1310 gold         |  877 | `bones`  | Gore             |
+|    1 | Caveman     |   9 |   4 |   3 |   3 |     5 |     - |          14 | 44 gold           |   70 | `corpse` | Spear Toss       |
+|    2 | Spitter     |  14 |   6 |   3 |   4 |     4 |     8 |           9 | 125 gold          |  136 | `bones`  | Blinding Spit    |
+|    3 | Raptor      |  17 |   7 |   3 |   5 |     7 |     - |           7 | 250 gold          |  138 | `bones`  | Pounce           |
+|    4 | Shaman      |  40 |   9 |   9 |  10 |     5 |     - |           4 | 470 gold          |  380 | `corpse` | War Paint (cast) |
+|    5 | Triceratops |  95 |  12 |  13 |  16 |     5 |     - |           2 | 1450 gold         |  877 | `bones`  | Gore             |
 |    6 | T-Rex       | 320 |  20 |  16 |  60 |     7 |     - |         0.5 | 6000 gold + 4 ess | 3880 | `bones`  | Roar             |
 
 **Deeper tiers (bead `border_marches-bzc.253`, [BALANCE.md](BALANCE.md)
@@ -155,7 +155,7 @@ section 17).** Tiers 4-6 are stronger and dearer. The T-Rex is the
 **heavyweight** of every faction: 320 health and 60 damage, the strongest
 creature in the game, at 6000 gold and 4 essence, and the Tyrant's Lair
 grows **one every two weeks** (one the day it is built). One week of all
-six dwellings: 10,515 gold and 2 essence; fight value 8384. Before bead
+six dwellings: 11,271 gold and 2 essence; fight value 8384 (10,515 gold before balance round 7 ([BALANCE.md](BALANCE.md) section 20), which raised the Caveman to 44 gold (40), the Spitter 125 (115), the Raptor 250 (220), the Shaman 470 (440) and the Triceratops 1450 (1310): the Lost World won 64% pooled, 81% in the middle game without heroes). Before bead
 bzc.253 (the numbers sections 4.1 and 6 work with): 9035 gold and 1 essence (9435
 gold-equivalent); fight value 7351 on paper. The fight value formula counts
 the Spitter as a shooter (x 1.25) and sees none of Running Start, Spear

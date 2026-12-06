@@ -85,9 +85,10 @@ describe("Deepforge roster (section 4)", () => {
       week[3]! += c.growth * (c.cost.essence ?? 0);
       week[4]! += c.growth * c.fightValue;
     }
-    // Section 4 (BALANCE.md 17): 10,451 gold, 6 ore, 1 essence; fight
-    // value 8815.5.
-    expect(week).toEqual([10451, 0, 6, 1, 8815.5]);
+    // Section 4 (BALANCE.md 17 and 20): 9471 gold, 6 ore, 1 essence; fight
+    // value 8815.5. Balance round 7 made the Mortar 470, the Steam Tank 1200
+    // and the Ironclad 2600 (the Deepforge without heroes won 27-39%).
+    expect(week).toEqual([9471, 0, 6, 1, 8815.5]);
   });
 
   it("abilities registered, remains and tags, sprites as section 10.2", () => {

@@ -57,6 +57,12 @@
  *                       cells with more seeds.
  *   --tweak id.field=n,...   override creature numbers (or
  *                       class:<id>.<stat>) for this run only.
+ *   --siege 1|2|3       every faction battle of the run is a siege at this
+ *                       fort level (docs/design/SIEGE.md 2; towers at 3,
+ *                       Harm 20 + 10 x 5 dwellings): the defender holds
+ *                       the walls (BALANCE.md section 20).
+ *   --att-scale 1.2     the attacker's army budget times this (with
+ *                       --siege: the strength the walls are worth).
  *
  * Every battle runs from a seeded setup through the real engine; every
  * chosen action is checked with actionError first (an illegal one is
@@ -229,6 +235,15 @@ let pairFilter: ReadonlySet<string> | undefined;
 /** Every hero's leaning (--lean); undefined alternates by seed. */
 let leanOverride: "might" | "magic" | undefined;
 
+/** Fort level of every faction battle (--siege); 0 is an open field. */
+let siegeLevel = 0;
+
+/** Tower Harm at fort level 3 in --siege runs: 20 + 10 x 5 dwellings. */
+const SIM_TOWER_HARM = 70;
+
+/** The attacker's army budget multiplier (--att-scale; default 1). */
+let attScale = 1;
+
 /** The stage kit for a hero level (bare gear: none, round 1's heroes). */
 function kitFor(level: number): HeroKit | null {
   if (gear === "bare") return null;
@@ -324,8 +339,9 @@ function factionSide(
   lean: "might" | "magic",
   mode: HeroMode,
   owner: number,
+  maxTier = 6,
 ): GameBattleSide {
-  const army = buildArmy(f, budget, seed);
+  const army = buildArmy(f, budget, seed, maxTier);
   if (mode === "none") return heroLessSide(f, army, owner);
   const hero = buildHero(f, level, seed, lean, kitFor(level));
   return heroSide(f, mode === "nobook" ? withoutBook(hero) : hero, army, owner);
@@ -335,6 +351,7 @@ function factionMatchups(
   budget: number,
   level: number,
   mode: HeroMode = "full",
+  maxTier = 6,
 ): Matchup[] {
   const out: Matchup[] = [];
   for (const a of FACTIONS)
@@ -346,11 +363,29 @@ function factionMatchups(
           const la = leanOverride ?? (seed % 2 === 0 ? "might" : "magic");
           const ld =
             leanOverride ?? ((seed >> 1) % 2 === 0 ? "might" : "magic");
-          return gameSetup(
+          const setup = gameSetup(
             seed,
-            factionSide(a, budget, level, seed, la, mode, 1),
-            factionSide(d, budget, level, seed + 7777, ld, mode, 2),
+            factionSide(
+              a,
+              Math.round(budget * attScale),
+              level,
+              seed,
+              la,
+              mode,
+              1,
+              maxTier,
+            ),
+            factionSide(d, budget, level, seed + 7777, ld, mode, 2, maxTier),
           );
+          return siegeLevel > 0
+            ? {
+                ...setup,
+                siege: {
+                  fortLevel: siegeLevel,
+                  towerHarm: siegeLevel >= 3 ? SIM_TOWER_HARM : null,
+                },
+              }
+            : setup;
         },
       });
     }
@@ -435,6 +470,7 @@ function tallyFactions(
   level: number,
   mode: HeroMode,
   seeds: number,
+  maxTier = 6,
 ): Tally {
   const t: Tally = {
     games: 0,
@@ -476,7 +512,7 @@ function tallyFactions(
       "lost-world": 0,
     },
   };
-  for (const m of factionMatchups(budget, level, mode)) {
+  for (const m of factionMatchups(budget, level, mode, maxTier)) {
     const [att, , def] = m.name.split(" ") as [Faction, string, Faction];
     const pair = { games: 0, att: 0 };
     for (let i = 0; i < seeds; i++) {
@@ -527,9 +563,9 @@ function reportMode(
     "stage     heroes   humans  undead  goblins   candy   dwarves  lost-w   att win  mirror att  rounds  at limit  att at limit",
   );
   for (const stage of stages) {
-    const { budget, level } = STAGES[stage];
+    const { budget, level, maxTier } = STAGES[stage];
     for (const mode of modes) {
-      const t = tallyFactions(policy, budget, level, mode, seeds);
+      const t = tallyFactions(policy, budget, level, mode, seeds, maxTier);
       let mirror = 0;
       let mirrorN = 0;
       for (const f of FACTIONS) {
@@ -826,7 +862,9 @@ function tiersMode(): void {
     const parts = STAGE_IDS.map((st) => {
       let fv = 0;
       for (let i = 0; i < 20; i++)
-        fv += armyFightValue(buildArmy(f, STAGES[st].budget, 1000 + i));
+        fv += armyFightValue(
+          buildArmy(f, STAGES[st].budget, 1000 + i, STAGES[st].maxTier),
+        );
       return `${st} ${(fv / 20).toFixed(0)}`;
     });
     console.log(`${f.padEnd(9)} ${parts.join("  ")}`);
@@ -854,6 +892,12 @@ export function main(args: readonly string[]): number {
   if (leanOpt !== undefined && leanOpt !== "might" && leanOpt !== "magic")
     throw new Error(`unknown lean ${leanOpt}`);
   leanOverride = leanOpt;
+  siegeLevel = Number(opt.get("siege") ?? "0");
+  if (![0, 1, 2, 3].includes(siegeLevel))
+    throw new Error(`bad --siege ${opt.get("siege")}`);
+  attScale = Number(opt.get("att-scale") ?? "1");
+  if (!(attScale > 0))
+    throw new Error(`bad --att-scale ${opt.get("att-scale")}`);
   const pairs = opt.get("pairs");
   pairFilter =
     pairs === undefined
@@ -897,7 +941,9 @@ export function main(args: readonly string[]): number {
   if (mode === "report") {
     const t0 = performance.now();
     console.log(
-      `report: policy ${aSpec}, ${seeds} seeds per pairing, round limit ${limitOverride ?? "engine"}`,
+      `report: policy ${aSpec}, ${seeds} seeds per pairing, round limit ${limitOverride ?? "engine"}` +
+        (siegeLevel > 0 ? `, siege at fort ${siegeLevel}` : "") +
+        (attScale !== 1 ? `, attacker budget x ${attScale}` : ""),
     );
     reportMode(
       parsePolicy(aSpec),

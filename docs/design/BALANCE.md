@@ -5,9 +5,11 @@ Status: beads `border_marches-bzc.24` (round 1, sections 1-7),
 (round 3, section 9), 2026-11-25, `border_marches-bzc.40` (round 4,
 section 10), 2026-11-26, `border_marches-bzc.218` (round 5, the Lost
 World, section 11), 2026-11-30, and `border_marches-bzc.220` (round 6, all
-six factions, section 12), 2026-12-01. Section 7 lists what round 1 left,
-8.6 what round 2 left, 9.5 what round 3 left, 10.6 what round 4 left, 11.8
-what round 5 left, 12.9 what is left now. Simulations are a design
+six factions, section 12), 2026-12-01, and `border_marches-bzc.221` (round
+7, deeper tiers and sieges, section 20), 2026-12-06. Section 7 lists what
+round 1 left, 8.6 what round 2 left, 9.5 what round 3 left, 10.6 what round
+4 left, 11.8 what round 5 left, 12.9 what round 6 left, 20.7 what is left
+now. Simulations are a design
 tool, not unit tests: nothing here runs in `npx vitest run`. Every table is
 reproduced by the runner commands next to it.
 
@@ -2271,3 +2273,307 @@ second pass, at the final levels, which moved the cells by a few points
 and changed no verdict. Section 16's matchups give what section 17.5 gave
 (the weakest 92% / 45%, start and a week 1 buy on a mine 100% / 19%, seeds
 1000): the harness builds their guards as before.
+
+## 20. Round 7: deeper tiers, split guards and sieges (bzc.221)
+
+The user: "Yes, run balance", after round 19 (bzc.253's deeper tiers,
+section 17; bzc.252's guards in five or six stacks, section 18; the siege
+battles of bzc.255 and bzc.256). Section 12's report on main (f31fb4d),
+then fourteen creature prices, all faction-local: no stat, growth, rule,
+battle AI or guard class changed. Section 17's roles hold: the T-Rex and
+the Rock Candy Dragon keep their prices and half growths, the Late King
+stays the cheapest and fastest tier 6 (he got cheaper), and the tier 6
+health order is untouched. The adventure AI's siege multipliers are now
+measured (20.5).
+
+### 20.1 Before
+
+Report, 20 seeds per ordered pairing (seeds 1000-1019, `--mode report
+--seeds 20 --matrix`, one process per cell), out of 40-60% in bold:
+
+| Stage | Heroes |  Realm | Restless | Horde |  Candy | Deepforge | Lost World | Att win |
+| ----- | ------ | -----: | -------: | ----: | -----: | --------: | ---------: | ------: |
+| early | full   |     50 |   **24** |    52 |     50 |        59 |     **66** |      52 |
+| early | nobook |     54 |   **22** |    47 |     54 |        57 |     **65** |      51 |
+| early | none   | **61** |   **18** |    44 |     55 |        54 |     **68** |      49 |
+| mid   | full   |     44 |       42 |    49 |     60 |        42 |     **64** |      51 |
+| mid   | nobook |     44 |       42 |    46 | **65** |    **39** |     **64** |      50 |
+| mid   | none   | **32** |       42 |    48 | **67** |    **30** |     **81** |      44 |
+| late  | full   |     50 |       46 |    48 |     54 |        44 |         57 |      55 |
+| late  | nobook |     50 |       46 |    47 | **62** |    **38** |         58 |      52 |
+| late  | none   | **30** |       60 |    41 | **69** |    **27** |     **74** |      49 |
+| all   | pooled |     46 |   **38** |    47 | **60** |    **43** |     **66** |      50 |
+
+21 of the 54 faction cells were outside 40-60% (round 6 left four, 12.4)
+and 13 outside 35-65%; four factions' pooled rates were outside 45-55%.
+Round 6's 40-seed "after" (12.4), for comparison: pooled 45 / 48 / 53 /
+52 / 47 / 55. Pooled over the nine cells (360 battles a pairing), row
+against column:
+
+|            | Realm | Restless | Horde | Candy | Deepforge | Lost World |
+| ---------- | ----: | -------: | ----: | ----: | --------: | ---------: |
+| Realm      |     - |       66 |    43 |    37 |        48 |         37 |
+| Restless   |    34 |        - |    41 |    33 |        54 |         27 |
+| Horde      |    57 |       59 |     - |    35 |        55 |         28 |
+| Candy      |    63 |       67 |    65 |     - |        50 |         53 |
+| Deepforge  |    52 |       46 |    45 |    50 |         - |         25 |
+| Lost World |    63 |       73 |    72 |    47 |        75 |          - |
+
+What the deeper tiers did to the report's armies (`--mode tiers`; a
+seeded army splits its budget by growth x price and spends a share that
+cannot buy a whole creature on tier 1):
+
+- **The Restless's early collapse (18-24%) was the harness.** At the early
+  budget (8000 gold) the Late King (2500 gold-equivalent in the harness) is
+  the one tier 6 a share can still buy: the early Restless army spent about
+  a fifth of its gold on 0.7 Late Kings (590 fight value per 1000 gold
+  against its tier 1's 1900) and fielded 8922 fight value, while every
+  other faction's tier 6 share fell through to tier 1 (10,400-11,600). In a
+  game no tier 6 dwelling stands in weeks 1-2 (14.3: day 21 at the
+  earliest). The early stage now holds no tier 6 (`STAGES.early.maxTier`
+  5, tests/sim/armies.ts: the share falls to tier 1 as it does for the
+  others); only the Restless's and a few Horde armies changed. On this
+  footing the early cells (full, nobook, none) are Realm 40 / 46 / 53,
+  Restless 49 / 47 / 50, Horde 52 / 44 / 41, Candy 44 / 48 / 46, Deepforge
+  56 / 54 / 49 and Lost World 60 / 60 / 61, and the pooled row 43 / 47 /
+  46 / 57 / 42 / 64: the "before" the changes were measured against.
+- **The Lost World and the Candy Kingdom gained from their heavyweights'
+  prices.** A 7600-gold T-Rex or 6200-gold Dragon share seldom buys one in
+  the middle game (0.8 and 0.9 a middle-game army), so it buys Cavemen (157
+  a middle-game army, against 95-145 tier 1s elsewhere; each stack's Spear
+  Toss opens the battle) and Gingerbread Men. The Lost World without
+  heroes in the middle game won 81%.
+- **The Deepforge and the Realm without heroes** fell further (27-39%):
+  the Steam Tank and the Ironclad were the dearest tier 5 and tier 6 per
+  fight value (669 and 508 per 1000 gold-equivalent, 17.3), and the Realm
+  without heroes is round 6's leftover (12.9).
+
+### 20.2 The changes
+
+| What (`factionCreatures.ts`) | Was                           | Now  | Why                                                                                                                                                                  |
+| ---------------------------- | ----------------------------- | ---- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Caveman                      | 40 gold                       | 44   | The Lost World (64% pooled, 81% mid without heroes): its tier 1 is the bulk of its army and every stack's Spear Toss opens the battle. 46 took its early game to 30% |
+| Spitter                      | 115 gold                      | 125  | The same; its shots and Blinding Spit                                                                                                                                |
+| Raptor                       | 220 gold                      | 250  | The same; the middle game (Pounce)                                                                                                                                   |
+| Shaman                       | 440 gold                      | 470  | The same; the middle game without heroes (War Paint)                                                                                                                 |
+| Triceratops                  | 1310 gold                     | 1450 | The same; the middle game. Fight value per 1000 gold 669 to 605                                                                                                      |
+| Taffy Wrangler               | 210 gold                      | 230  | The Candy Kingdom (57% pooled, 62-69% mid and late without books or heroes); Lasso                                                                                   |
+| Sugarplum                    | 440 gold                      | 470  | The same: the best tier 4 per gold (970 fight value per 1000, now 909)                                                                                               |
+| Gummy Bear                   | 1270 gold                     | 1350 | The same; the middle and late game                                                                                                                                   |
+| Late King                    | 2100 gold + 1 essence         | 1900 | The Restless in the middle game (42% in every cell); still the cheapest tier 6. 1700 (with a 38-gold Skeleton) took the late game without heroes to 71%              |
+| Mortar                       | 490 gold                      | 470  | The Deepforge without heroes (27-39% mid and late)                                                                                                                   |
+| Steam Tank                   | 1400 gold + 2 ore             | 1200 | The same: the dearest tier 5 per fight value (669 per 1000 gold-equivalent, now 758). 1250 with a 41-gold Tinker took the early game with heroes to 66%              |
+| Ironclad                     | 3200 gold + 3 ore + 1 essence | 2600 | The same: the dearest tier 6 per fight value (508, now 594); still a mid-weight, at a mid-weight's price                                                             |
+| Knight                       | 1070 gold                     | 1000 | The Realm without heroes late (30%)                                                                                                                                  |
+| Dragonslayer                 | 3200 gold + 2 essence         | 3000 | The same; with the Knight, the Realm late without heroes went 30% to 38% alone                                                                                       |
+
+A week of all six dwellings, gold: the Realm 9823 (was 10,163), the
+Restless 9985 (10,285), the Horde 10,680 (unchanged), the Candy Kingdom
+10,385 (9965), the Deepforge 9471 (10,451), the Lost World 11,271
+(10,515); fight value unchanged. The Lost World's dearer week answers its
+fight value on paper understating it (FACTION_LOST_WORLD 4: Spear Toss,
+Pounce, Gore and Roar are outside the formula). FACTION_HUMANS 4,
+FACTION_UNDEAD 4, FACTION_CANDY 4, FACTION_DWARVES 4, FACTION_LOST_WORLD 4
+and ECONOMY 8.1 follow; CREATURES_V3 13 and 17.3 above keep their numbers
+as history. Prices do not enter a guard's fight value, so no map moved.
+
+### 20.3 The levers
+
+`--tweak` with `--pairs` limited to the faction's ten pairings (the other
+pairings from "before"), 20 seeds. The faction's own cells (early full,
+nobook, none; mid; late) and its pooled rate; "old early stage" runs
+still had the early tier 6:
+
+| Variant                                                     | Faction    | Cells                      | Pooled |
+| ----------------------------------------------------------- | ---------- | -------------------------- | -----: |
+| Before (old early stage)                                    | Lost World | 66 65 68 64 64 81 57 58 74 |     66 |
+| Caveman 46, Spitter 125, Raptor 250 (old early stage)       | Lost World | 45 51 45 57 58 63 54 52 50 |     53 |
+| Before                                                      | Lost World | 60 60 61 64 64 81 57 58 74 |     64 |
+| Caveman 46, Spitter 125, Raptor 250, Triceratops 1400       | Lost World | 40 46 30 56 57 62 52 53 53 |     50 |
+| Before (old early stage)                                    | Candy      | 50 54 55 60 65 67 54 62 69 |     60 |
+| Gingerbread Man 48, Taffy Wrangler 230 (old early stage)    | Candy      | 39 38 42 56 58 57 52 56 58 |     51 |
+| Before                                                      | Candy      | 44 48 46 60 65 67 54 62 69 |     57 |
+| Gingerbread Man 46, Taffy Wrangler 230, Gummy Bear 1350     | Candy      | 34 40 36 56 57 58 47 56 54 |     49 |
+| Before (old early stage)                                    | Restless   | 24 22 18 42 42 42 46 46 60 |     38 |
+| Late King 1700, Skeleton 38 (old early stage)               | Restless   | 29 30 18 52 46 55 52 51 71 |     45 |
+| Before                                                      | Restless   | 49 47 50 42 42 42 46 46 60 |     47 |
+| Late King 1900                                              | Restless   | 48 43 45 48 46 44 48 48 62 |     48 |
+| Before                                                      | Deepforge  | 56 54 49 42 39 30 44 38 27 |     42 |
+| Tinker 41, Steam Tank 1250, Ironclad 2800 (old early stage) | Deepforge  | 66 58 58 46 42 44 48 42 36 |     49 |
+| Tinker 43, Mortar 470, Steam Tank 1250, Ironclad 2800       | Deepforge  | 62 56 53 46 42 42 48 40 35 |     47 |
+| Before                                                      | Realm      | 40 46 53 44 44 32 50 50 30 |     43 |
+| Knight 1000, Dragonslayer 3000                              | Realm      | 40 46 48 42 49 32 52 50 38 |     44 |
+
+Then two packages over every pairing: **P1**, the committed prices, and
+**P2**, P1 with the Caveman 43, the Triceratops 1500, the Gummy Bear 1400,
+the Late King 2000 and the Man-at-Arms 190. P2 left the same cells out
+(the Realm mid without heroes 32, the Restless late without heroes 70,
+the Candy Kingdom and the Lost World mid without heroes 64) and put the
+attacker at 56% in two middle-game cells; P1 was kept.
+
+The Tinker stays 44 (41 and 43 overshot the Deepforge's early game), the
+Gingerbread Man 44 (46 and 48 took the Kingdom's early game to 34-42%)
+and the Skeleton 40 (the stage fix closed the Restless's early game). The
+Realm's middle game without heroes (32%) answered none of the Knight, the
+Dragonslayer and the Man-at-Arms.
+
+### 20.4 After
+
+The committed state, seeds 1000-1019 (the P1 run: the committed source
+reproduces it battle for battle, checked on the early game without
+heroes), a second block of 20 (`--from 1020`) and both pooled. Realm /
+Restless / Horde / Candy Kingdom / Deepforge / Lost World, out of 40-60%
+in bold (the Kingdom early without heroes over 40 seeds is 39.5); the
+attacker's rate in the first block, the second and both:
+
+| Stage | Heroes | Before                                      | Seeds 1000-1019                     | Seeds 1020-1039                     | 40 seeds                                | Att win      |
+| ----- | ------ | ------------------------------------------- | ----------------------------------- | ----------------------------------- | --------------------------------------- | ------------ |
+| early | full   | 50 / **24** / 52 / 50 / 59 / **66**         | 48 / 51 / 54 / 42 / 58 / 46         | 53 / 54 / 52 / **32** / **66** / 44 | 50 / 52 / 53 / **37** / **62** / 45     | 53 / 50 / 51 |
+| early | nobook | 54 / **22** / 47 / 54 / 57 / **65**         | 52 / 49 / 50 / 46 / 54 / 49         | 54 / 48 / 48 / 43 / **63** / 45     | 53 / 48 / 48 / 45 / 58 / 47             | 54 / 52 / 53 |
+| early | none   | **61** / **18** / 44 / 55 / 54 / **68**     | 59 / 55 / 51 / 44 / 52 / **38**     | **68** / 49 / 46 / **35** / 60 / 42 | **64** / 52 / 48 / **40** / 56 / 40     | 53 / 49 / 51 |
+| mid   | full   | 44 / 42 / 49 / 60 / 42 / **64**             | 44 / 52 / 50 / 54 / 48 / 52         | 42 / 41 / 48 / 54 / 54 / 60         | 43 / 46 / 49 / 54 / 51 / 56             | 54 / 51 / 52 |
+| mid   | nobook | 44 / 42 / 46 / **65** / **39** / **64**     | 50 / 48 / 45 / 58 / 42 / 57         | 46 / 44 / 44 / **62** / 51 / 53     | 48 / 46 / 44 / 60 / 46 / 55             | 52 / 53 / 52 |
+| mid   | none   | **32** / 42 / 48 / **67** / **30** / **81** | **33** / 50 / 47 / **64** / 46 / 60 | **34** / 48 / 50 / 58 / 46 / **64** | **33** / 49 / 49 / **61** / 46 / **62** | 49 / 51 / 50 |
+| late  | full   | 50 / 46 / 48 / 54 / 44 / 57                 | 54 / 50 / 50 / 48 / 50 / 48         | 54 / 54 / 42 / 48 / 50 / 52         | 54 / 52 / 46 / 48 / 50 / 50             | 52 / 52 / 52 |
+| late  | nobook | 50 / 46 / 47 / **62** / **38** / 58         | 56 / 48 / 50 / 54 / 45 / 47         | 52 / 55 / 47 / 48 / 45 / 52         | 54 / 52 / 49 / 51 / 45 / 50             | 51 / 53 / 52 |
+| late  | none   | **30** / 60 / 41 / **69** / **27** / **74** | 40 / **67** / 50 / 53 / 46 / 43     | 44 / **68** / 48 / 48 / 50 / 43     | 42 / **67** / 49 / 50 / 48 / 43         | 48 / 51 / 49 |
+| all   | pooled | 46 / **38** / 47 / **60** / **43** / **66** | 48 / 52 / 50 / 52 / 49 / 49         | 50 / 51 / 47 / 48 / 54 / 51         | 49 / 52 / 48 / 50 / 51 / 50             | 52 / 51 / 51 |
+
+- **Every faction's pooled rate is 48-52%** over 40 seeds (before 38-66%;
+  48-52% and 47-54% in the two blocks).
+- **Cells:** over 40 seeds two of 54 are outside 35-65% (before 13): the
+  Realm without heroes in the middle game (33) and the Restless without
+  heroes late (67). Eight are outside 40-60% (before 21), four of them by
+  two points or less (the Kingdom early without heroes 39.5, the Deepforge
+  early with heroes 62, the Lost World and the Kingdom mid without heroes
+  62 and 61). The first block had five cells outside 40-60% and two
+  outside 35-65%; the second nine and five (the Kingdom early 32 and 35,
+  the Realm early without heroes 68, and the two above).
+- **The attacker wins 49-53% in every cell** over 40 seeds and 48-54% in
+  each block (before 44-55%).
+
+Pooled over both blocks (720 battles a pairing, about plus or minus 1.9),
+row against column:
+
+|            | Realm | Restless | Horde | Candy | Deepforge | Lost World |
+| ---------- | ----: | -------: | ----: | ----: | --------: | ---------: |
+| Realm      |     - |       54 |    48 |    47 |        44 |         53 |
+| Restless   |    46 |        - |    48 |    51 |        61 |         52 |
+| Horde      |    52 |       52 |     - |    44 |        51 |         42 |
+| Candy      |    53 |       49 |    56 |     - |        32 |         59 |
+| Deepforge  |    56 |       39 |    49 |    68 |         - |         45 |
+| Lost World |    47 |       48 |    58 |    41 |        55 |          - |
+
+The Lost World against the Restless 73% to 48%, against the Horde 72% to
+58%, against the Deepforge 75% to 55%; the Restless against the Candy
+Kingdom 33% to 51%. One pairing is outside 35-65%: **the Deepforge
+against the Candy Kingdom, 68%** (50% before: the cheaper Steam Tank and
+Ironclad against the dearer Kingdom; 65-95% early and without heroes).
+One more is outside 40-60%: the Restless against the Deepforge, 61% (54%
+before), all of it without heroes (late: the Restless win 100% and 95%
+attacking and 95% defending, before this round too).
+
+### 20.5 Guards and sieges
+
+**Guards** (`tests/sim/attrition.ts`, sections 17.5 and 19; the week N
+armies are bought at current prices, so prices can move them). Main and
+after, seeds 1000, win / share of the army's fight value lost:
+
+| Matchup                                | Main             | After            |
+| -------------------------------------- | ---------------- | ---------------- |
+| Start against the weakest (36 battles) | 92% / 45%        | 92% / 45%        |
+| Start and a week 1 buy, mine (36)      | 100 / 19         | 100 / 19         |
+| Start alone, mine (36)                 | 14 / 94          | 14 / 94          |
+| Week 6 army, Marvel (36)               | 69 / 55          | 67 / 56          |
+| Rich: week 1; week 2 (72 each)         | 1 / 100; 99 / 31 | 1 / 100; 99 / 30 |
+| Valuable: week 2; week 3               | 32 / 86; 94 / 29 | 32 / 86; 94 / 29 |
+| Strong: week 3; week 4                 | 29 / 87; 92 / 31 | 29 / 87; 92 / 31 |
+| Great: week 4; week 5                  | 54 / 69; 86 / 34 | 54 / 69; 86 / 34 |
+
+The targets of 17.5 and 19 hold: the prices moved the week 2 army by 63
+fight value (9576 to 9513) and the Marvel's week 6 armies by about 200.
+No guard class was touched.
+
+**Sieges.** The report harness stages a siege cheaply: `--siege 1|2|3`
+puts every faction battle of the run behind the defender's walls at that
+fort level (towers at 3 with Harm 70, a town of five dwellings), and
+`--att-scale k` multiplies the attacker's budget. The middle game, heroes
+on both sides, all 36 pairings, 10 seeds (360 battles a cell, about plus
+or minus 5), the attacker's win rate:
+
+| Attacker's budget | Open field | Fort 1 | Fort 2 | Fort 3 |
+| ----------------- | ---------: | -----: | -----: | -----: |
+| x 1               |         48 |     44 |     39 |      4 |
+| x 1.1             |            |     59 |        |        |
+| x 1.2             |            |     72 |     66 |        |
+| x 1.35            |            |        |     81 |        |
+| x 1.5             |            |        |        |     42 |
+| x 2               |            |        |        |     89 |
+| x 2.5             |            |        |        |     98 |
+
+The army that wins as often against the walls as an even one does in the
+open (48%), by interpolation: about x 1.03 at fort 1, x 1.07 at fort 2 and
+x 1.56 at fort 3. Walls and moat are worth little to an even defender (a
+few rounds of shelter and the attacker's shots halved, against a catapult
+that breaches by round 2-4); the two towers, 140 Harm a round against a
+middle-game army, decide the battle. The adventure AI's `SIEGE_STRENGTH`
+(src/core/ai/strength.ts, SIEGE.md 9) was 1 / 1.2 / 1.35 / 1.5, set by
+hand; it is now **1 / 1.05 / 1.1 / 1.55**. Fort 3 was measured with a
+five-dwelling town in the middle game only: a late army is bigger against
+nearly the same towers (Harm 80 with six dwellings), so the late game's
+factor is likely lower; not measured.
+
+### 20.6 How the runs were made
+
+About 49,000 battles of the report harness (the nine cells before, the
+early cells again on the new early stage, nine single-faction levers, two
+packages, the second block, a check cell and eleven siege cells) and 1440
+of the guards harness; no whole-game or AI-against-AI runs, no illegal
+action. The runner gained `--siege` and `--att-scale`, and the early
+stage holds no tier 6 (`maxTier`).
+
+```text
+npm run sim:battles -- --mode report --seeds 20 --matrix --stage mid --hero none                  # one per cell, nine in parallel
+npm run sim:battles -- --mode report --seeds 20 --matrix --stage mid --hero none --from 1020      # the second block
+npm run sim:battles -- --mode report --seeds 20 --matrix --stage mid --hero none --tweak caveman.cost.gold=46,raptor.cost.gold=250 --pairs "lost-world v humans,humans v lost-world"   # a lever (all ten pairings)
+npm run sim:battles -- --mode report --seeds 10 --matrix --stage mid --hero full --siege 2 --att-scale 1.2
+npm run sim:battles -- --mode tiers
+node tests/sim/run.mjs ./tests/sim/attrition.ts --from 1000 --matchups weakest,mine-bought,mine-alone
+node tests/sim/run.mjs ./tests/sim/attrition.ts --matchups marvel --seeds 3 --from 1000
+node tests/sim/run.mjs ./tests/sim/attrition.ts --mode classes --classes rich --seeds 6 --from 1000   # and valuable, strong, great
+```
+
+Tests pinned to a price, each with a one-line reason:
+tests/data/factions-data.test.ts, candy-data.test.ts, dwarves-data.test.ts
+and lost-world-data.test.ts (weekly totals), and
+tests/core/game/recruit-all.test.ts (the plans' costs; the gold for three
+Knights and four Men-at-Arms is now 3820).
+
+### 20.7 Remaining imbalances
+
+- **The Realm without heroes in the middle game: 33%** (32% before; late
+  30% to 42%). It answered none of the Knight, the Dragonslayer and the
+  Man-at-Arms; it loses to every faction there (the Candy Kingdom
+  attacking it wins 75%). Round 6's leftover; the next candidates are the
+  Longbowman and the Friar.
+- **The Restless without heroes late: 67%** (60% before), carried by the
+  Deepforge pairing (the Restless win 95-100% of it both ways, before this
+  round too): a matchup, not a price. The Late King at 1900 added about 5
+  points there.
+- **The Candy Kingdom early: 37-45%** (44-48% before the changes; 32% and
+  35% with and without heroes in the second block) and **the Deepforge
+  against the Kingdom: 68%**. The Taffy Wrangler's and the Sugarplum's
+  prices reach the early army too; a Sugarplum at 450 or a Steam Tank at
+  1250 are the next levers.
+- **The Deepforge early with heroes: 62%** (56% before): the cheaper
+  Mortar and Steam Tank reach the early army.
+- **The Realm early without heroes: 64%** (53% before; 59% and 68% by
+  block), against the dearer Lost World and Candy armies.
+- **The Lost World and the Candy Kingdom without heroes in the middle
+  game: 62% and 61%** (81% and 67% before).
+- Round 6's leftovers otherwise: the Deepforge without heroes is 46-56%
+  (12.9: 39-41%), the Realm with heroes early 50% (38%), the Lost World
+  pooled 50% (55%). The magic Horde (balance mode) and the duel tool's
+  peers were not re-run.
+- **Sieges:** fort 3's factor in the late game, and the Hold (fort 1, no
+  towers) on its own, were not measured.

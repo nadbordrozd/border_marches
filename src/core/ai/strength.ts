@@ -54,12 +54,13 @@ export function heroPower(hero: HeroState): number {
  * What a siege's walls are worth to the defenders in the fast estimate, by
  * fort level (docs/design/SIEGE.md 9): a plain multiplier on their
  * strength. Walls hold melee off for the rounds the catapult needs (2-4),
- * halve the attacker's shots and, at fort 3, add two towers. Set a little
- * above the flat +2/+4/+6 Defense they replace (x 1.1/1.2/1.3); not yet
- * measured by simulation. Close calls are simulated anyway, walls
- * included.
+ * halve the attacker's shots and, at fort 3, add two towers. Measured
+ * (BALANCE.md 20.5): the attacker's army that wins as often against walls
+ * as an even one does in the open is about x 1.03 at fort 1, x 1.07 at
+ * fort 2 and x 1.56 at fort 3 (the towers). Close calls are simulated
+ * anyway, walls included.
  */
-export const SIEGE_STRENGTH: readonly number[] = [1, 1.2, 1.35, 1.5];
+export const SIEGE_STRENGTH: readonly number[] = [1, 1.05, 1.1, 1.55];
 
 /** The walls' multiplier of a setup's defenders (1 on an open field). */
 export function siegeFactor(setup: Pick<BattleSetup, "siege">): number {

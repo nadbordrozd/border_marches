@@ -187,10 +187,12 @@ of them into defender wins.
 - Auto-resolve (the game's resolver, quick and instant battles) plays the
   siege on the engine: walls, moat, towers and catapult all apply.
 - The adventure AI's fast estimate multiplies the defenders' strength by
-  `SIEGE_STRENGTH` = 1 / 1.2 / 1.35 / 1.5 for fort level 0 / 1 / 2 / 3
-  (core/ai/strength.ts). It replaces the flat bonus's x1.1/1.2/1.3 and is
-  set a little above it, unmeasured; close calls are simulated anyway,
-  walls included. The fight families and the estimate cache key on the
+  `SIEGE_STRENGTH` = 1 / 1.05 / 1.1 / 1.55 for fort level 0 / 1 / 2 / 3
+  (core/ai/strength.ts), measured by balance round 7 ([BALANCE.md](BALANCE.md)
+  20.5: the attacker's army that wins as often against the walls as an even
+  one does in the open, middle game, heroes on both sides). It was 1 / 1.2 /
+  1.35 / 1.5, set by hand; close calls are simulated anyway, walls
+  included. The fight families and the estimate cache key on the
   fort level.
 
 ## 10. For the renderer (part 2)

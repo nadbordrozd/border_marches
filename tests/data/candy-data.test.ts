@@ -61,8 +61,10 @@ describe("Candy Kingdom roster (section 4)", () => {
       week[4]! += c.growth * c.fightValue;
     }
     // Gingerbread Men at 44 gold since balance round 6 (BALANCE.md 12);
-    // deeper tiers 4-6 since bzc.253 (BALANCE.md 17).
-    expect(week).toEqual([9965, 0, 0, 1.5, 8415.5]);
+    // deeper tiers 4-6 since bzc.253 (BALANCE.md 17); the Taffy Wrangler
+    // 230, the Sugarplum 470 and the Gummy Bear 1350 since balance round 7
+    // (BALANCE.md 20: the Kingdom won 60% pooled).
+    expect(week).toEqual([10385, 0, 0, 1.5, 8415.5]);
   });
 
   it("abilities registered, sweets for remains, sprites as section 10.2", () => {

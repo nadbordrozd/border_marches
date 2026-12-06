@@ -32,9 +32,11 @@ describe("v0.2 faction data", () => {
       // Stats and prices of CREATURES_V3 5 (bead bzc.191), with the prices of
       // balance round 6 (BALANCE.md 12: Squire, Man-at-Arms, Knight, Skeleton,
       // Boomshaman, Ogre) and the deeper tiers 4-6 of bzc.253 (BALANCE.md
-      // 17; the Late King grows 1.5 a week).
-      humans: [10163, 0, 0, 2, 9152],
-      undead: [10285, 0, 0, 1.5, 8574],
+      // 17; the Late King grows 1.5 a week). Balance round 7 (BALANCE.md 20):
+      // the Knight 1000 and the Dragonslayer 3000 (the Realm without heroes),
+      // the Late King 1900 (the Restless in the middle game).
+      humans: [9823, 0, 0, 2, 9152],
+      undead: [9985, 0, 0, 1.5, 8574],
       goblins: [10680, 0, 2, 0, 8860],
     };
     for (const [faction, roster] of Object.entries(ROSTERS)) {

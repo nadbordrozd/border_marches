@@ -78,9 +78,10 @@ describe("Lost World roster (section 4)", () => {
       week[3]! += c.growth * (c.cost.essence ?? 0);
       week[4]! += c.growth * c.fightValue;
     }
-    // Section 4: 10,515 gold and 2 essence; fight value 8384 (deeper tiers
-    // 4-6 since bzc.253, BALANCE.md 17).
-    expect(week).toEqual([10515, 0, 0, 2, 8384]);
+    // Section 4: 11,271 gold and 2 essence; fight value 8384 (deeper tiers
+    // 4-6 since bzc.253, BALANCE.md 17; balance round 7, BALANCE.md 20,
+    // raised tiers 1-5 because the Lost World won 64% pooled).
+    expect(week).toEqual([11271, 0, 0, 2, 8384]);
   });
 
   it("abilities registered, remains and tags, the MVP's sprites", () => {

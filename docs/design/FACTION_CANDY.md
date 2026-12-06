@@ -136,17 +136,17 @@ Heave-Ho, the Change Places page, Come In, Dear).
 | ---: | ----------------- | --: | --: | --: | --: | ----: | ----: | ----------: | --------------------- | ---: | --------------------- |
 |    1 | Gingerbread Man   |   9 |   6 |   3 |   3 |     6 |     - |          15 | 44 gold               |   75 | Run, Run              |
 |    2 | Peppermint Archer |  16 |   7 |   3 |   3 |     5 |    10 |           9 | 115 gold              |  130 | Sitting Ducks         |
-|    3 | Taffy Wrangler    |  18 |   6 |   7 |   4 |     6 |     - |           7 | 210 gold              |  140 | Lasso                 |
-|    4 | Sugarplum         |  40 |   9 |  10 |  12 |     6 |     - |           4 | 440 gold              |  427 | Caster: Late Bell     |
-|    5 | Gummy Bear        | 110 |  11 |  14 |  12 |     4 |     - |           2 | 1270 gold             |  817 | Chewy                 |
+|    3 | Taffy Wrangler    |  18 |   6 |   7 |   4 |     6 |     - |           7 | 230 gold              |  140 | Lasso                 |
+|    4 | Sugarplum         |  40 |   9 |  10 |  12 |     6 |     - |           4 | 470 gold              |  427 | Caster: Late Bell     |
+|    5 | Gummy Bear        | 110 |  11 |  14 |  12 |     4 |     - |           2 | 1350 gold             |  817 | Chewy                 |
 |    6 | Rock Candy Dragon | 300 |  19 |  17 |  55 |     8 |     - |         0.5 | 5000 gold + 3 essence | 3597 | Crystal Breath, Flies |
 
 **Deeper tiers (bead `border_marches-bzc.253`, [BALANCE.md](BALANCE.md)
 section 17).** Tiers 4-6 are stronger and dearer. The Rock Candy Dragon is
 a **heavyweight**, the Heroes dragon: 300 health, Speed 8, flying, 5000 gold
 and 3 essence, and its Grotto grows **one every two weeks** (one the day it
-is built). One week of all six dwellings: 9965 gold, 1.5 essence; fight
-value about 8416 (9065 gold, 1 essence and 7808 before) on
+is built). One week of all six dwellings: 10,385 gold, 1.5 essence; fight
+value about 8416 (9965 gold before balance round 7 ([BALANCE.md](BALANCE.md) section 20), which made the Taffy Wrangler 230 gold (210), the Sugarplum 470 (440) and the Gummy Bear 1350 (1270): the Kingdom won 60% pooled; 9065 gold, 1 essence and 7808 before bzc.253) on
 paper: Crystal Breath, Chewy (half of one blow a round), Lasso and Sticky
 are not in the fight value formula. Stats, costs and growth are those of [CREATURES_V3.md](CREATURES_V3.md) section 13 (bead `border_marches-bzc.191`),
 but the Gingerbread Man: 44 gold since balance round 6 ([BALANCE.md](BALANCE.md)

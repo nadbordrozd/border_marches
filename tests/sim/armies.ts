@@ -66,11 +66,15 @@ export type Faction = (typeof FACTIONS)[number];
  * Army budgets and hero levels by stage of a game (docs/design/BALANCE.md
  * section 2): from the week 1 ledger and weekly recruitment of
  * ECONOMY.md section 8 and its XP estimate (level by end of week).
+ * `maxTier`: the highest tier an army of the stage holds. No tier 6
+ * dwelling stands in weeks 1-2 (BALANCE.md 14.3: day 21 at the earliest),
+ * so the early army buys none; its tier 6 share falls to tier 1 as an
+ * unaffordable share does (BALANCE.md section 20).
  */
 export const STAGES = {
-  early: { budget: 8000, level: 5, label: "week 1-2", ring: 1 },
-  mid: { budget: 30000, level: 11, label: "week 4", ring: 2 },
-  late: { budget: 80000, level: 18, label: "week 8", ring: 3 },
+  early: { budget: 8000, level: 5, label: "week 1-2", ring: 1, maxTier: 5 },
+  mid: { budget: 30000, level: 11, label: "week 4", ring: 2, maxTier: 6 },
+  late: { budget: 80000, level: 18, label: "week 8", ring: 3, maxTier: 6 },
 } as const;
 export type Stage = keyof typeof STAGES;
 export const STAGE_IDS = Object.keys(STAGES) as Stage[];
@@ -113,11 +117,15 @@ function rngFor(seed: number, ...salt: string[]): Rng {
   return createRng(deriveSeed(seed, salt.join(":")));
 }
 
-/** A faction army worth about `budget` gold, seeded. */
+/**
+ * A faction army worth about `budget` gold, seeded; no creature above
+ * `maxTier` (its share is spent on the cheapest tier).
+ */
 export function buildArmy(
   faction: Faction,
   budget: number,
   seed: number,
+  maxTier = 6,
 ): GameBattleStack[] {
   const rng = rngFor(seed, "army", faction);
   const roster = rosterOf(faction);
@@ -125,7 +133,11 @@ export function buildArmy(
   const shares = weights.map((w) => w * (0.4 + 1.2 * rng.next()));
   const total = shares.reduce((a, b) => a + b, 0);
   const counts = roster.map((c, i) =>
-    Math.floor(((shares[i] as number) / total) * (budget / creatureCost(c))),
+    c.tier > maxTier
+      ? 0
+      : Math.floor(
+          ((shares[i] as number) / total) * (budget / creatureCost(c)),
+        ),
   );
   const spent = roster.reduce(
     (t, c, i) => t + (counts[i] as number) * creatureCost(c),

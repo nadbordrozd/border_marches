@@ -158,17 +158,17 @@ Strike the bearer makes in its next attack, shot or retaliation is x (100 +
 |    1 | Tinker       |  15 |   3 |   6 |   2 |     4 |     - |          14 | 44 gold                       |   79 | `corpse` | Patch Up        |
 |    2 | Rivet Gunner |  15 |   5 |   4 |   3 |     4 |     8 |           9 | 115 gold                      |  122 | `corpse` | Hot Rivets      |
 |    3 | Gyrocopter   |  15 |   8 |   4 |   6 |     7 |     - |           7 | 220 gold                      |  152 | `wreck`  | Rotors, Spotter |
-|    4 | Mortar       |  45 |  10 |   9 |   7 |     4 |     6 |           4 | 490 gold                      |  433 | `wreck`  | Shellburst      |
-|    5 | Steam Tank   | 130 |  11 |  16 |  18 |     4 |     - |         1.5 | 1400 gold + 2 ore             | 1137 | `wreck`  | Ram             |
-|    6 | Ironclad     | 190 |  13 |  17 |  24 |     4 |     8 |           1 | 3200 gold + 3 ore + 1 essence | 2110 | `wreck`  | Turret          |
+|    4 | Mortar       |  45 |  10 |   9 |   7 |     4 |     6 |           4 | 470 gold                      |  433 | `wreck`  | Shellburst      |
+|    5 | Steam Tank   | 130 |  11 |  16 |  18 |     4 |     - |         1.5 | 1200 gold + 2 ore             | 1137 | `wreck`  | Ram             |
+|    6 | Ironclad     | 190 |  13 |  17 |  24 |     4 |     8 |           1 | 2600 gold + 3 ore + 1 essence | 2110 | `wreck`  | Turret          |
 
 **Deeper tiers (bead `border_marches-bzc.253`, [BALANCE.md](BALANCE.md)
 section 17).** Tiers 4-6 are stronger and dearer. The Ironclad is the
 **fortress gun**: a mid-weight tier 6 (190 health, Defense 17, one a week)
 that shoots, at 3200 gold, 3 ore and 1 essence; the Steam Tank is the
 heaviest tier 5 (130 health) and grows 1.5 a week (one, then two). One week
-of all six dwellings: 10,451 gold, 6 ore, 1 essence; fight value about 8816
-(8471 gold, 4 ore, 1 essence and 7667 before)
+of all six dwellings: 9471 gold, 6 ore, 1 essence; fight value about 8816
+(10,451 gold before balance round 7 ([BALANCE.md](BALANCE.md) section 20), which made the Mortar 470 gold (490), the Steam Tank 1200 (1400) and the Ironclad 2600 (3200): the Deepforge without heroes won 27-39%; 8471 gold, 4 ore, 1 essence and 7667 before bzc.253)
 on paper. The fight value formula counts the Mortar and the Ironclad as
 shooters (x 1.25) but sees neither the Mortar's splash nor Steam, Ram,
 Spotter or Turret. Stats, costs and growth are those of [CREATURES_V3.md](CREATURES_V3.md) section 13 (bead `border_marches-bzc.191`).

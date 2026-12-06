@@ -84,14 +84,14 @@ hit, and an enemy one as a worse target.
 |    3 | Banshee     |  20 |   7 |   6 |   4 |     5 |     8 |           7 | 220 gold              |  184 | `corpse` | Wail                 |
 |    4 | Gravecaller |  31 |  10 |   9 |  12 |     5 |     - |           4 | 440 gold              |  376 | `corpse` | Caster: Second Shift |
 |    5 | Vampire     |  65 |  11 |  10 |  18 |     8 |     - |           2 | 1100 gold             |  701 | `corpse` | Life Drain, Mist     |
-|    6 | Late King   | 140 |  16 |  12 |  27 |     8 |     - |         1.5 | 2100 gold + 1 essence | 1476 | `bones`  | Royal Dread          |
+|    6 | Late King   | 140 |  16 |  12 |  27 |     8 |     - |         1.5 | 1900 gold + 1 essence | 1476 | `bones`  | Royal Dread          |
 
 **Deeper tiers (bead `border_marches-bzc.253`, [BALANCE.md](BALANCE.md)
 section 17).** Tiers 4-6 are stronger and dearer, but the Late King is the
 **light, fast** tier 6: 140 health, Speed 8 and 1.5 a week (one, then two),
-the cheapest tier 6 at 2100 gold and 1 essence; Royal Dread, not bulk, is
-his weight. One week of all six dwellings: 10,285 gold, 1.5 essence; fight
-value 8574 (8975 gold, 1 essence and 7582 before). The
+the cheapest tier 6 at 1900 gold and 1 essence (2100 before balance round 7 ([BALANCE.md](BALANCE.md) section 20), for the Restless's middle game); Royal Dread, not bulk, is
+his weight. One week of all six dwellings: 9985 gold, 1.5 essence; fight
+value 8574 (10,285 gold before round 7; 8975 gold, 1 essence and 7582 before bzc.253). The
 slowest creature has Speed 4, so a full army moves 1500 a day.
 Stats, costs and growth are those of [CREATURES_V3.md](CREATURES_V3.md) section 13 (bead `border_marches-bzc.191`),
 but the Skeleton: 40 gold since balance round 6 ([BALANCE.md](BALANCE.md)
