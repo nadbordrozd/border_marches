@@ -1,0 +1,620 @@
+{
+  "set": "town-panorama-dwarves",
+  "bead": "border_marches-bzc.270",
+  "class": "towns",
+  "exploration": false,
+  "_doc": "The Deepforge's town panorama (bead bzc.270), the method of the Realm's and the Horde's (art/sets/town-panorama, art/sets/town-panorama-goblins): one empty 640x320 mountain plateau with a flat-topped rock shelf in the back centre for the fort, and one transparent sprite per building of the Steamworks in the same pixel size, styled on the Deepforge's map town (chunky-towns/dwarves-fort-s1) in the Deepforge palette of bzc.133 (verdigris roofs over warm grey stone, copper, iron, brass only on trim; no yellow roofs, no black smoke, no lava). Dwellings show their creature (dwarves and machines). Class contract: docs/art/classes/towns.md, 'Town panorama'. Recipes are never edited after generation: add a new id (new seed) instead. '@name' values come from shared.",
+  "shared": {
+    "dwarvesTown": {
+      "file": "art/masters/chunky-towns/dwarves-fort-s1-0.png",
+      "usage": "copy the thick outline, the pixel size, the flat shading with one shadow tone and the chunky rounded toy-like shapes only; not the layout and not the buildings"
+    },
+    "dwarvesBackdrop": {
+      "file": "art/masters/town-backdrops/dwarves-backdrop-a-0.png",
+      "usage": "copy the mountain forge mood, the outline thickness, the flat shading and the pixel size only; not the layout, not the gate and not the pipes and gears"
+    },
+    "dwarvesBuild": {
+      "file": "art/masters/chunky-towns/dwarves-fort-s1-0.png",
+      "usage": "copy the palette, the thick dark outline, the pixel size and the chunky toy-like shapes of its stone workshops, verdigris roofs, copper domes and riveted iron; not the layout: draw only the one building described"
+    },
+    "noPal": {
+      "color_palette": false,
+      "outline": true,
+      "detail": true,
+      "shading": true
+    },
+    "pal": {
+      "color_palette": true,
+      "outline": true,
+      "detail": true,
+      "shading": true
+    },
+    "panoSubject": "Subject: a wide empty mountain valley with no buildings at all. Top third: a warm amber evening sky #f2b46e with two chunky clouds; blue-grey mountains #6f7a8c with snow caps. Below: a broad open plateau of warm grey flagstones #9a8f80 with #6b6258 shadows and mossy grass patches #7f9a5a, rising to a wide low flat-topped grey rock shelf #8a8174 below the mountains in the back centre; flat empty ground to its left, right and across the front; a cobbled road #b3a894 winds from the bottom centre up to the top of the shelf; a small blue stream #5a9ec0 crosses the front right corner; pines, boulders and coal heaps only at the far left and right edges."
+  },
+  "defaults": {
+    "endpoint": "generate-image-v2",
+    "fragments": [
+      "style",
+      "light-south-west",
+      "class-pano-building"
+    ],
+    "noBackground": true,
+    "styleImage": "@dwarvesBuild",
+    "styleOptions": "@pal",
+    "width": 128,
+    "height": 128,
+    "negative": "yellow roofs, gold roofs, black smoke, lava"
+  },
+  "recipes": [
+    {
+      "id": "pano-a",
+      "concept": "PANORAMA: v2 styled on the Deepforge map town (outline and pixel size, colours from the subject)",
+      "fragments": [
+        "style",
+        "light-south-west",
+        "class-town-panorama"
+      ],
+      "noBackground": false,
+      "styleImage": "@dwarvesTown",
+      "styleOptions": "@noPal",
+      "width": 640,
+      "height": 320,
+      "seed": 270101,
+      "subject": "@panoSubject",
+      "negative": "sun, moon, lava, black smoke"
+    },
+    {
+      "id": "pano-b",
+      "concept": "PANORAMA: v2 styled on the Deepforge town backdrop (mountain forge mood; colours from the subject)",
+      "fragments": [
+        "style",
+        "light-south-west",
+        "class-town-panorama"
+      ],
+      "noBackground": false,
+      "styleImage": "@dwarvesBackdrop",
+      "styleOptions": "@noPal",
+      "width": 640,
+      "height": 320,
+      "seed": 270102,
+      "subject": "@panoSubject",
+      "negative": "sun, moon, lava, black smoke"
+    },
+    {
+      "id": "hall-a",
+      "concept": "HALL growth: Village, Town and City Hall as one barrel-vaulted stone hall growing",
+      "seed": 270201,
+      "subject": "Subject: each image the same barrel-vaulted dwarf stone hall at a different stage, in this order: Village Hall (a squat stone hall with a verdigris barrel roof, steps and one small brass chimney, half the width of the image); Town Hall (the same hall grown taller on broad steps with a big brass gear-and-clock gable and two copper chimneys, three quarters of the image); City Hall (the same hall grown into a grand hall with vaulted wings round a big riveted copper dome topped by a brass steam whistle puffing white steam, filling the image); City Hall. Colours: stone #9a8f80, verdigris #3aa38f, iron #4a4f57, copper #c7683a, brass #d9a634.",
+      "negative": "people, character, yellow roofs, gold roofs, black smoke, lava"
+    },
+    {
+      "id": "fort-a",
+      "concept": "FORT growth: Riveted Palisade, Ironbound Wall and Gun Keep as one fort growing",
+      "seed": 270301,
+      "subject": "Subject: each image a different stage of one dwarf fort, in this order: Riveted Palisade (a low wall of riveted dark iron plates with a round brass vault-door gate in a cog frame, the full image width and only a third of its height, empty space above it); Ironbound Wall (a thick grey stone wall bound with iron bands and rivets with the same round vault-door gate, the full image width and half its height); Gun Keep (the same stone wall and gate with a squat round iron keep behind it under a verdigris cap with a brass cannon on top, filling the image); Gun Keep. Colours: stone #9a8f80, verdigris #3aa38f, iron #4a4f57, copper #c7683a, brass #d9a634.",
+      "negative": "people, character, yellow roofs, gold roofs, black smoke, lava"
+    },
+    {
+      "id": "guild-a",
+      "concept": "MAGIC GUILD growth: levels 1-4 as one copper coil spire growing a storey a level",
+      "width": 64,
+      "height": 160,
+      "seed": 270501,
+      "subject": "Subject: each image the same dwarf lightning spire of grey stone blocks wound with copper coils, a verdigris cap and a crackling pale blue spark at its tip, at a different stage, in this order: Level 1 (one short storey, a quarter of the image tall, empty space above it); Level 2 (two storeys, half the image tall); Level 3 (three storeys, three quarters of the image tall); Level 4 (four storeys and a tall brass lightning rod on top, filling the image). Every spire stands on the bottom edge of the image. Colours: stone #9a8f80, verdigris #3aa38f, iron #4a4f57, copper #c7683a, brass #d9a634.",
+      "negative": "people, character, yellow roofs, gold roofs, black smoke, lava"
+    },
+    {
+      "id": "dwell-a",
+      "concept": "DWELLINGS with their creature: Tinkers' Workshop (tier 1) and Rivet Range (tier 2)",
+      "seed": 270401,
+      "subject": "Subject: each image a different one of these 2 dwarf dwellings with their creature, two takes of each in this order: Tinkers' Workshop (a cosy stone workshop with a verdigris roof and a giant brass wrench over the door, a small chibi ginger-bearded dwarf in goggles and apron with a big wrench at the door, three quarters of the image width); Rivet Range (a tall target wall of riveted dark iron plates beside a small verdigris-roofed shed, a small chibi dwarf in a verdigris helmet with a big brass rivet gun, three quarters of the image width); Tinkers' Workshop; Rivet Range. Colours: stone #9a8f80, verdigris #3aa38f, iron #4a4f57, copper #c7683a, brass #d9a634."
+    },
+    {
+      "id": "dwell-b",
+      "concept": "DWELLINGS with their creature: Gyro Hangar (tier 3) and Mortar Yard (tier 4)",
+      "seed": 270402,
+      "subject": "Subject: each image a different one of these 2 dwarf dwellings with their creature, two takes of each in this order: Gyro Hangar (a round stone hangar with a verdigris dome and a wide door, a round brass gyrocopter with a big rotor and a goggled dwarf pilot hovering above the roof, three quarters of the image width); Mortar Yard (a round pit ringed with sandbags beside a small verdigris-roofed hut, a squat cute clockwork mortar on stubby iron legs with a fat copper barrel pointing up and porthole eyes in the pit, three quarters of the image width); Gyro Hangar; Mortar Yard. Colours: stone #9a8f80, verdigris #3aa38f, iron #4a4f57, copper #c7683a, brass #d9a634."
+    },
+    {
+      "id": "dwell-c",
+      "concept": "DWELLINGS with their creature: Boiler Works (tier 5) and Great Foundry (tier 6)",
+      "seed": 270403,
+      "subject": "Subject: each image a different one of these 2 dwarf dwellings with their creature, two takes of each in this order: Boiler Works (a big copper boiler house with pipes and a smokestack puffing white steam, a chubby riveted steam tank on tracks with porthole eyes rolling out of its big door, the full image width); Great Foundry (a tall stone foundry with a glowing orange door and two smokestacks, a walking iron fortress beside it: a squat riveted verdigris hull on four stubby legs with a brass gun turret on top, filling the image); Boiler Works; Great Foundry. Colours: stone #9a8f80, verdigris #3aa38f, iron #4a4f57, copper #c7683a, brass #d9a634."
+    },
+    {
+      "id": "drill-a",
+      "concept": "DRILLS: Scrap Heap (Tinkers) and Rivet Forge (Rivet Gunners), low add-ons",
+      "width": 96,
+      "height": 96,
+      "seed": 270601,
+      "subject": "Subject: each image a different one of these 2 dwarf workshop yards, two takes of each in this order: Scrap Heap (a cheerful low pile of brass cogs, springs and copper pipes with a little iron crane leaning over it, the full image width and half its height); Rivet Forge (a small brick forge with a glowing orange firebox, a copper chimney puffing white steam, an anvil and a tray of red-hot rivets, three quarters of the image width); Scrap Heap; Rivet Forge. Colours: stone #9a8f80, verdigris #3aa38f, iron #4a4f57, copper #c7683a, brass #d9a634.",
+      "negative": "people, character, yellow roofs, gold roofs, black smoke, lava"
+    },
+    {
+      "id": "drill-b",
+      "concept": "DRILL and SPECIAL: Powder Magazine (Mortars) and Deep Shaft",
+      "width": 96,
+      "height": 96,
+      "seed": 270602,
+      "subject": "Subject: each image a different one of these 2 dwarf buildings, two takes of each in this order: Powder Magazine (a squat grey stone bunker with a round iron door and a low verdigris roof, black powder kegs stacked beside it, three quarters of the image width and half its height); Deep Shaft (a mine head: a timber and iron headframe with a big winding wheel on top over a square shaft, an ore cart of grey ore on short rails beside it, three quarters of the image width); Powder Magazine; Deep Shaft. Colours: stone #9a8f80, verdigris #3aa38f, iron #4a4f57, copper #c7683a, brass #d9a634.",
+      "negative": "people, character, yellow roofs, gold roofs, black smoke, lava"
+    },
+    {
+      "id": "econ-a",
+      "concept": "ECONOMY: Marketplace and Resource Silo",
+      "width": 96,
+      "height": 96,
+      "seed": 270701,
+      "subject": "Subject: each image a different one of these 2 dwarf town buildings, two takes of each in this order: Marketplace (two stone market stalls with verdigris and cream striped awnings, crates, barrels and a big brass scale in front, the full image width); Resource Silo (a round riveted copper hopper on iron legs with a chute over a little ore cart and a stack of logs beside it, three quarters of the image width); Marketplace; Resource Silo. Colours: stone #9a8f80, verdigris #3aa38f, iron #4a4f57, copper #c7683a, brass #d9a634.",
+      "negative": "people, character, yellow roofs, gold roofs, black smoke, lava"
+    },
+    {
+      "id": "econ-b",
+      "concept": "ECONOMY and SPECIAL: Tavern and Repair Yard",
+      "width": 96,
+      "height": 96,
+      "seed": 270702,
+      "subject": "Subject: each image a different one of these 2 dwarf town buildings, two takes of each in this order: Tavern (a cosy stone alehouse with a verdigris roof, a giant tankard sign hanging from a bracket and a copper kettle chimney puffing white steam, three quarters of the image width and height, whole with an empty margin all round); Repair Yard (an open iron-roofed repair shed with a brass lifting crane holding a small round machine by a hook, spare gears and tools on the ground, the full image width, whole with an empty margin all round); Tavern; Repair Yard. Colours: stone #9a8f80, verdigris #3aa38f, iron #4a4f57, copper #c7683a, brass #d9a634.",
+      "negative": "people, character, yellow roofs, gold roofs, black smoke, lava"
+    },
+    {
+      "id": "harbour-a",
+      "concept": "HARBOUR: Dry Dock (shipyard), Lamp Engine (lighthouse) and Ironclad Board (admiralty), three in one call",
+      "width": 96,
+      "height": 96,
+      "seed": 270801,
+      "subject": "Subject: each image a different one of these 3 dwarf harbour buildings, in this order: Dry Dock (a small riveted iron boat hull resting in a stone dry dock trough with a little brass crane, compact, whole with an empty margin all round); Lamp Engine (a slim round stone lighthouse with a giant brass gear lamp shining on top, a third of the image width and filling its height); Ironclad Board (an iron-plated office with a small verdigris turret, a periscope, a ship's wheel on its front and an anchor by the door, three quarters of the image width); Dry Dock. Colours: stone #9a8f80, verdigris #3aa38f, iron #4a4f57, copper #c7683a, brass #d9a634.",
+      "negative": "people, character, yellow roofs, gold roofs, black smoke, lava, water"
+    },
+    {
+      "id": "boiler-a",
+      "concept": "KEYSTONE: The Great Boiler, four takes",
+      "seed": 270901,
+      "subject": "Subject: each image the Great Boiler, the dwarves' giant steam boiler: a huge free-standing round riveted copper and brass boiler on a grey stone plinth with a giant pressure gauge on its front, a glowing orange firebox door, thick copper pipes and a big brass steam whistle on top puffing white steam, filling the image. Colours: stone #9a8f80, verdigris #3aa38f, iron #4a4f57, copper #c7683a, brass #d9a634.",
+      "negative": "people, character, house, roof, black smoke, lava"
+    },
+    {
+      "id": "guild-b",
+      "concept": "MAGIC GUILD level 4 re-roll, clearly taller than level 3 (guild-a#3 was only 7 px taller): a taller canvas, level 3 as the reference",
+      "width": 64,
+      "height": 192,
+      "seed": 270502,
+      "references": [
+        {
+          "take": "guild-a#2",
+          "usage": "the Magic Guild at level 3: draw this same spire, the same stone base, copper coils, verdigris cap, colours and pixel size, grown one storey taller"
+        }
+      ],
+      "subject": "Subject: each image the same dwarf lightning spire, the Magic Guild at its last and tallest stage: a stepped grey stone base, four storeys of stone blocks each wound with copper coils, a verdigris cap and a tall brass lightning rod with a crackling pale blue spark on top; the spire fills the whole height of the image and stands on the bottom edge. Colours: stone #9a8f80, verdigris #3aa38f, iron #4a4f57, copper #c7683a, brass #d9a634.",
+      "negative": "people, character, yellow roofs, gold roofs, black smoke, lava"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "public/assets/towns/panorama/dwarves/panorama.png",
+      "from": "pano-a#0",
+      "width": 640,
+      "height": 320
+    },
+    {
+      "path": "public/assets/towns/panorama/dwarves/riveted-palisade.png",
+      "from": "fort-a#0",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 2,
+          "y": 67,
+          "width": 123,
+          "height": 54
+        }
+      ],
+      "width": 123,
+      "height": 54
+    },
+    {
+      "path": "public/assets/towns/panorama/dwarves/ironbound-wall.png",
+      "from": "fort-a#1",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 2,
+          "y": 50,
+          "width": 124,
+          "height": 71
+        }
+      ],
+      "width": 124,
+      "height": 71
+    },
+    {
+      "path": "public/assets/towns/panorama/dwarves/gun-keep.png",
+      "from": "fort-a#2",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 1,
+          "y": 2,
+          "width": 125,
+          "height": 125
+        }
+      ],
+      "width": 125,
+      "height": 125
+    },
+    {
+      "path": "public/assets/towns/panorama/dwarves/village-hall.png",
+      "from": "hall-a#0",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 28,
+          "y": 24,
+          "width": 74,
+          "height": 80
+        }
+      ],
+      "width": 74,
+      "height": 80
+    },
+    {
+      "path": "public/assets/towns/panorama/dwarves/town-hall.png",
+      "from": "hall-a#1",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 15,
+          "y": 0,
+          "width": 101,
+          "height": 117
+        }
+      ],
+      "width": 101,
+      "height": 117
+    },
+    {
+      "path": "public/assets/towns/panorama/dwarves/city-hall.png",
+      "from": "hall-a#3",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 2,
+          "y": 0,
+          "width": 124,
+          "height": 126
+        }
+      ],
+      "width": 124,
+      "height": 126
+    },
+    {
+      "path": "public/assets/towns/panorama/dwarves/magic-guild-1.png",
+      "from": "guild-a#0",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 6,
+          "y": 80,
+          "width": 52,
+          "height": 70
+        }
+      ],
+      "width": 52,
+      "height": 70
+    },
+    {
+      "path": "public/assets/towns/panorama/dwarves/magic-guild-2.png",
+      "from": "guild-a#1",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 1,
+          "y": 38,
+          "width": 62,
+          "height": 112
+        }
+      ],
+      "width": 62,
+      "height": 112
+    },
+    {
+      "path": "public/assets/towns/panorama/dwarves/magic-guild-3.png",
+      "from": "guild-a#2",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 0,
+          "y": 7,
+          "width": 64,
+          "height": 143
+        }
+      ],
+      "width": 64,
+      "height": 143
+    },
+    {
+      "path": "public/assets/towns/panorama/dwarves/magic-guild-4.png",
+      "from": "guild-b#0",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 4,
+          "y": 4,
+          "width": 56,
+          "height": 179
+        }
+      ],
+      "width": 56,
+      "height": 179
+    },
+    {
+      "path": "public/assets/towns/panorama/dwarves/marketplace.png",
+      "from": "econ-a#0",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 7,
+          "y": 27,
+          "width": 81,
+          "height": 62
+        }
+      ],
+      "width": 81,
+      "height": 62
+    },
+    {
+      "path": "public/assets/towns/panorama/dwarves/resource-silo.png",
+      "from": "econ-a#1",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 18,
+          "y": 13,
+          "width": 62,
+          "height": 74
+        }
+      ],
+      "width": 62,
+      "height": 74
+    },
+    {
+      "path": "public/assets/towns/panorama/dwarves/tavern.png",
+      "from": "econ-b#0",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 11,
+          "y": 7,
+          "width": 74,
+          "height": 81
+        }
+      ],
+      "width": 74,
+      "height": 81
+    },
+    {
+      "path": "public/assets/towns/panorama/dwarves/tinkers-workshop.png",
+      "from": "dwell-a#2",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 0,
+          "y": 3,
+          "width": 128,
+          "height": 124
+        }
+      ],
+      "width": 128,
+      "height": 124
+    },
+    {
+      "path": "public/assets/towns/panorama/dwarves/rivet-range.png",
+      "from": "dwell-a#3",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 1,
+          "y": 4,
+          "width": 127,
+          "height": 122
+        }
+      ],
+      "width": 127,
+      "height": 122
+    },
+    {
+      "path": "public/assets/towns/panorama/dwarves/gyro-hangar.png",
+      "from": "dwell-b#2",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 8,
+          "y": 3,
+          "width": 119,
+          "height": 125
+        }
+      ],
+      "width": 119,
+      "height": 125
+    },
+    {
+      "path": "public/assets/towns/panorama/dwarves/mortar-yard.png",
+      "from": "dwell-b#1",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 3,
+          "y": 23,
+          "width": 124,
+          "height": 96
+        }
+      ],
+      "width": 124,
+      "height": 96
+    },
+    {
+      "path": "public/assets/towns/panorama/dwarves/boiler-works.png",
+      "from": "dwell-c#2",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 1,
+          "y": 1,
+          "width": 126,
+          "height": 123
+        }
+      ],
+      "width": 126,
+      "height": 123
+    },
+    {
+      "path": "public/assets/towns/panorama/dwarves/great-foundry.png",
+      "from": "dwell-c#3",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 6,
+          "y": 1,
+          "width": 120,
+          "height": 125
+        }
+      ],
+      "width": 120,
+      "height": 125
+    },
+    {
+      "path": "public/assets/towns/panorama/dwarves/scrap-heap.png",
+      "from": "drill-a#2",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 12,
+          "y": 13,
+          "width": 72,
+          "height": 66
+        }
+      ],
+      "width": 72,
+      "height": 66
+    },
+    {
+      "path": "public/assets/towns/panorama/dwarves/rivet-forge.png",
+      "from": "drill-a#1",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 14,
+          "y": 7,
+          "width": 69,
+          "height": 75
+        }
+      ],
+      "width": 69,
+      "height": 75
+    },
+    {
+      "path": "public/assets/towns/panorama/dwarves/powder-magazine.png",
+      "from": "drill-b#0",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 10,
+          "y": 16,
+          "width": 79,
+          "height": 73
+        }
+      ],
+      "width": 79,
+      "height": 73
+    },
+    {
+      "path": "public/assets/towns/panorama/dwarves/deep-shaft.png",
+      "from": "drill-b#1",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 10,
+          "y": 7,
+          "width": 80,
+          "height": 83
+        }
+      ],
+      "width": 80,
+      "height": 83
+    },
+    {
+      "path": "public/assets/towns/panorama/dwarves/repair-yard.png",
+      "from": "econ-b#3",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 7,
+          "y": 8,
+          "width": 82,
+          "height": 81
+        }
+      ],
+      "width": 82,
+      "height": 81
+    },
+    {
+      "path": "public/assets/towns/panorama/dwarves/the-great-boiler.png",
+      "from": "boiler-a#2",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 7,
+          "y": 2,
+          "width": 109,
+          "height": 125
+        }
+      ],
+      "width": 109,
+      "height": 125
+    },
+    {
+      "path": "public/assets/towns/panorama/dwarves/shipyard.png",
+      "from": "harbour-a#0",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 7,
+          "y": 11,
+          "width": 82,
+          "height": 78
+        }
+      ],
+      "width": 82,
+      "height": 78
+    },
+    {
+      "path": "public/assets/towns/panorama/dwarves/lighthouse.png",
+      "from": "harbour-a#1",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 31,
+          "y": 7,
+          "width": 37,
+          "height": 82
+        }
+      ],
+      "width": 37,
+      "height": 82
+    },
+    {
+      "path": "public/assets/towns/panorama/dwarves/admiralty.png",
+      "from": "harbour-a#2",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 10,
+          "y": 11,
+          "width": 75,
+          "height": 75
+        }
+      ],
+      "width": 75,
+      "height": 75
+    }
+  ]
+}

@@ -1,0 +1,1049 @@
+{
+  "guild-a": {
+    "id": "guild-a",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "6565d099-3d71-4521-adfa-9e795341c4ee",
+    "submittedAt": "2026-12-07T19:35:24.644Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-pano-building.txt",
+          "text": "Class: one single cute building for a fantasy strategy game's town panorama, a chunky toy model seen from the front and a little above, its front and one side and its roof, like a building on the town screen of Heroes of Might and Magic III. Big rounded toy-like shapes, a thick dark outline, saturated flat colours with one shadow tone, low detail, one oversized signature feature. Whole, standing upright on its own base line at the bottom of the image, alone on a transparent background with nothing under it."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: each image the same dwarf lightning spire of grey stone blocks wound with copper coils, a verdigris cap and a crackling pale blue spark at its tip, at a different stage, in this order: Level 1 (one short storey, a quarter of the image tall, empty space above it); Level 2 (two storeys, half the image tall); Level 3 (three storeys, three quarters of the image tall); Level 4 (four storeys and a tall brass lightning rod on top, filling the image). Every spire stands on the bottom edge of the image. Colours: stone #9a8f80, verdigris #3aa38f, iron #4a4f57, copper #c7683a, brass #d9a634."
+        }
+      ],
+      "style_image": {
+        "source": "file art/masters/chunky-towns/dwarves-fort-s1-0.png sha256 1d57334f749ce9cf89b2a1560099d2aeb9701ee355b11a27f9fa47d93bdd0513",
+        "usage": "copy the palette, the thick dark outline, the pixel size and the chunky toy-like shapes of its stone workshops, verdigris roofs, copper domes and riveted iron; not the layout: draw only the one building described"
+      },
+      "image_size": {
+        "width": 64,
+        "height": 160
+      },
+      "no_background": true,
+      "seed": 270501,
+      "style_options": {
+        "color_palette": true,
+        "outline": true,
+        "detail": true,
+        "shading": true
+      },
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one single cute building for a fantasy strategy game's town panorama, a chunky toy model seen from the front and a little above, its front and one side and its roof, like a building on the town screen of Heroes of Might and Magic III. Big rounded toy-like shapes, a thick dark outline, saturated flat colours with one shadow tone, low detail, one oversized signature feature. Whole, standing upright on its own base line at the bottom of the image, alone on a transparent background with nothing under it. Subject: each image the same dwarf lightning spire of grey stone blocks wound with copper coils, a verdigris cap and a crackling pale blue spark at its tip, at a different stage, in this order: Level 1 (one short storey, a quarter of the image tall, empty space above it); Level 2 (two storeys, half the image tall); Level 3 (three storeys, three quarters of the image tall); Level 4 (four storeys and a tall brass lightning rod on top, filling the image). Every spire stands on the bottom edge of the image. Colours: stone #9a8f80, verdigris #3aa38f, iron #4a4f57, copper #c7683a, brass #d9a634. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, ground plate, platform, grass, soil disc, island, cast shadow, path, second building, town, flag, banner, pennant, yellow roofs, gold roofs, black smoke, lava, people, character."
+    },
+    "at": "2026-12-07T19:36:26.330Z",
+    "usageUsd": 0.08109373821152581,
+    "candidates": [
+      {
+        "file": "guild-a-0.png",
+        "sha256": "35303c704fcac8bf096e295f4e08b22b8a33ce7fbe6d8a1312e9da7c52a5575c",
+        "width": 64,
+        "height": 160
+      },
+      {
+        "file": "guild-a-1.png",
+        "sha256": "5f9bbf44f7ff1717a12a61a5092d49080d3fb5c463bc011445b30238e288bb80",
+        "width": 64,
+        "height": 160
+      },
+      {
+        "file": "guild-a-2.png",
+        "sha256": "5f6b6c98d01f76e84451981409fab67b682bfe97f460f289d9563db9fb8bd462",
+        "width": 64,
+        "height": 160
+      },
+      {
+        "file": "guild-a-3.png",
+        "sha256": "0dede092de783d72d42dd3b01be5d2aab8d7e8a2ae24aaa4d803e0e65e1f93a2",
+        "width": 64,
+        "height": 160
+      }
+    ]
+  },
+  "pano-a": {
+    "id": "pano-a",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "cf1b6d43-7b94-43cc-9317-595d79bc7bc2",
+    "submittedAt": "2026-12-07T19:35:24.655Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-town-panorama.txt",
+          "text": "Class: one wide empty landscape panorama for a fantasy strategy game's town screen, like the town screens of Heroes of Might and Magic III, seen from the front and a little above. The sky and a far horizon fill the top third; below them a broad open ground plane rises gently towards the back, with flat empty lawns spread across the whole width where toy buildings will be placed later. Chunky flat colours with one shadow tone, low detail, calm and quiet like a game map ground; trees only at the far left and right edges."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: a wide empty mountain valley with no buildings at all. Top third: a warm amber evening sky #f2b46e with two chunky clouds; blue-grey mountains #6f7a8c with snow caps. Below: a broad open plateau of warm grey flagstones #9a8f80 with #6b6258 shadows and mossy grass patches #7f9a5a, rising to a wide low flat-topped grey rock shelf #8a8174 below the mountains in the back centre; flat empty ground to its left, right and across the front; a cobbled road #b3a894 winds from the bottom centre up to the top of the shelf; a small blue stream #5a9ec0 crosses the front right corner; pines, boulders and coal heaps only at the far left and right edges."
+        }
+      ],
+      "style_image": {
+        "source": "file art/masters/chunky-towns/dwarves-fort-s1-0.png sha256 1d57334f749ce9cf89b2a1560099d2aeb9701ee355b11a27f9fa47d93bdd0513",
+        "usage": "copy the thick outline, the pixel size, the flat shading with one shadow tone and the chunky rounded toy-like shapes only; not the layout and not the buildings"
+      },
+      "image_size": {
+        "width": 640,
+        "height": 320
+      },
+      "no_background": false,
+      "seed": 270101,
+      "style_options": {
+        "color_palette": false,
+        "outline": true,
+        "detail": true,
+        "shading": true
+      },
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one wide empty landscape panorama for a fantasy strategy game's town screen, like the town screens of Heroes of Might and Magic III, seen from the front and a little above. The sky and a far horizon fill the top third; below them a broad open ground plane rises gently towards the back, with flat empty lawns spread across the whole width where toy buildings will be placed later. Chunky flat colours with one shadow tone, low detail, calm and quiet like a game map ground; trees only at the far left and right edges. Subject: a wide empty mountain valley with no buildings at all. Top third: a warm amber evening sky #f2b46e with two chunky clouds; blue-grey mountains #6f7a8c with snow caps. Below: a broad open plateau of warm grey flagstones #9a8f80 with #6b6258 shadows and mossy grass patches #7f9a5a, rising to a wide low flat-topped grey rock shelf #8a8174 below the mountains in the back centre; flat empty ground to its left, right and across the front; a cobbled road #b3a894 winds from the bottom centre up to the top of the shelf; a small blue stream #5a9ec0 crosses the front right corner; pines, boulders and coal heaps only at the far left and right edges. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, building, house, castle, tower, town, village, ruins, people, character, animal, border, user interface, yellow roofs, gold roofs, black smoke, lava, sun, moon."
+    },
+    "at": "2026-12-07T19:36:48.226Z",
+    "usageUsd": 0.15,
+    "candidates": [
+      {
+        "file": "pano-a-0.png",
+        "sha256": "da36077b25dae8a9cb7641832499e9accd06a0967d3cb5162726e3b858b47d25",
+        "width": 640,
+        "height": 320
+      }
+    ]
+  },
+  "dwell-a": {
+    "id": "dwell-a",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "e28794d2-1bb2-4987-b0cf-7960ba1fb779",
+    "submittedAt": "2026-12-07T19:36:26.426Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-pano-building.txt",
+          "text": "Class: one single cute building for a fantasy strategy game's town panorama, a chunky toy model seen from the front and a little above, its front and one side and its roof, like a building on the town screen of Heroes of Might and Magic III. Big rounded toy-like shapes, a thick dark outline, saturated flat colours with one shadow tone, low detail, one oversized signature feature. Whole, standing upright on its own base line at the bottom of the image, alone on a transparent background with nothing under it."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: each image a different one of these 2 dwarf dwellings with their creature, two takes of each in this order: Tinkers' Workshop (a cosy stone workshop with a verdigris roof and a giant brass wrench over the door, a small chibi ginger-bearded dwarf in goggles and apron with a big wrench at the door, three quarters of the image width); Rivet Range (a tall target wall of riveted dark iron plates beside a small verdigris-roofed shed, a small chibi dwarf in a verdigris helmet with a big brass rivet gun, three quarters of the image width); Tinkers' Workshop; Rivet Range. Colours: stone #9a8f80, verdigris #3aa38f, iron #4a4f57, copper #c7683a, brass #d9a634."
+        }
+      ],
+      "style_image": {
+        "source": "file art/masters/chunky-towns/dwarves-fort-s1-0.png sha256 1d57334f749ce9cf89b2a1560099d2aeb9701ee355b11a27f9fa47d93bdd0513",
+        "usage": "copy the palette, the thick dark outline, the pixel size and the chunky toy-like shapes of its stone workshops, verdigris roofs, copper domes and riveted iron; not the layout: draw only the one building described"
+      },
+      "image_size": {
+        "width": 128,
+        "height": 128
+      },
+      "no_background": true,
+      "seed": 270401,
+      "style_options": {
+        "color_palette": true,
+        "outline": true,
+        "detail": true,
+        "shading": true
+      },
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one single cute building for a fantasy strategy game's town panorama, a chunky toy model seen from the front and a little above, its front and one side and its roof, like a building on the town screen of Heroes of Might and Magic III. Big rounded toy-like shapes, a thick dark outline, saturated flat colours with one shadow tone, low detail, one oversized signature feature. Whole, standing upright on its own base line at the bottom of the image, alone on a transparent background with nothing under it. Subject: each image a different one of these 2 dwarf dwellings with their creature, two takes of each in this order: Tinkers' Workshop (a cosy stone workshop with a verdigris roof and a giant brass wrench over the door, a small chibi ginger-bearded dwarf in goggles and apron with a big wrench at the door, three quarters of the image width); Rivet Range (a tall target wall of riveted dark iron plates beside a small verdigris-roofed shed, a small chibi dwarf in a verdigris helmet with a big brass rivet gun, three quarters of the image width); Tinkers' Workshop; Rivet Range. Colours: stone #9a8f80, verdigris #3aa38f, iron #4a4f57, copper #c7683a, brass #d9a634. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, ground plate, platform, grass, soil disc, island, cast shadow, path, second building, town, flag, banner, pennant, yellow roofs, gold roofs, black smoke, lava."
+    },
+    "at": "2026-12-07T19:37:28.030Z",
+    "usageUsd": 0.08076851693789164,
+    "candidates": [
+      {
+        "file": "dwell-a-0.png",
+        "sha256": "454417fe3bac89dc2523e0b855a701d3168635a114835c2cbdd9c64bb395d7bb",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "file": "dwell-a-1.png",
+        "sha256": "36f0879154ccf0f9260b5bf6c1b91a7250c56bd09e1c537896730642486db363",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "file": "dwell-a-2.png",
+        "sha256": "63f794d52eb506dfe26815ab8e3664f3fd118f6a2c64ff620520137b5f51ccd9",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "file": "dwell-a-3.png",
+        "sha256": "5700da13654279f3b03aa17a512fe7ca2ecb90fb4fe633970f0e0db8daff2fc9",
+        "width": 128,
+        "height": 128
+      }
+    ]
+  },
+  "pano-b": {
+    "id": "pano-b",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "ace85e53-78ac-4adf-bd34-f506ff24ca5a",
+    "submittedAt": "2026-12-07T19:36:48.336Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-town-panorama.txt",
+          "text": "Class: one wide empty landscape panorama for a fantasy strategy game's town screen, like the town screens of Heroes of Might and Magic III, seen from the front and a little above. The sky and a far horizon fill the top third; below them a broad open ground plane rises gently towards the back, with flat empty lawns spread across the whole width where toy buildings will be placed later. Chunky flat colours with one shadow tone, low detail, calm and quiet like a game map ground; trees only at the far left and right edges."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: a wide empty mountain valley with no buildings at all. Top third: a warm amber evening sky #f2b46e with two chunky clouds; blue-grey mountains #6f7a8c with snow caps. Below: a broad open plateau of warm grey flagstones #9a8f80 with #6b6258 shadows and mossy grass patches #7f9a5a, rising to a wide low flat-topped grey rock shelf #8a8174 below the mountains in the back centre; flat empty ground to its left, right and across the front; a cobbled road #b3a894 winds from the bottom centre up to the top of the shelf; a small blue stream #5a9ec0 crosses the front right corner; pines, boulders and coal heaps only at the far left and right edges."
+        }
+      ],
+      "style_image": {
+        "source": "file art/masters/town-backdrops/dwarves-backdrop-a-0.png sha256 5945722846c0e447555315caf38e6b3e4dac7a33d09468dfaa8103cea41edd1c",
+        "usage": "copy the mountain forge mood, the outline thickness, the flat shading and the pixel size only; not the layout, not the gate and not the pipes and gears"
+      },
+      "image_size": {
+        "width": 640,
+        "height": 320
+      },
+      "no_background": false,
+      "seed": 270102,
+      "style_options": {
+        "color_palette": false,
+        "outline": true,
+        "detail": true,
+        "shading": true
+      },
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one wide empty landscape panorama for a fantasy strategy game's town screen, like the town screens of Heroes of Might and Magic III, seen from the front and a little above. The sky and a far horizon fill the top third; below them a broad open ground plane rises gently towards the back, with flat empty lawns spread across the whole width where toy buildings will be placed later. Chunky flat colours with one shadow tone, low detail, calm and quiet like a game map ground; trees only at the far left and right edges. Subject: a wide empty mountain valley with no buildings at all. Top third: a warm amber evening sky #f2b46e with two chunky clouds; blue-grey mountains #6f7a8c with snow caps. Below: a broad open plateau of warm grey flagstones #9a8f80 with #6b6258 shadows and mossy grass patches #7f9a5a, rising to a wide low flat-topped grey rock shelf #8a8174 below the mountains in the back centre; flat empty ground to its left, right and across the front; a cobbled road #b3a894 winds from the bottom centre up to the top of the shelf; a small blue stream #5a9ec0 crosses the front right corner; pines, boulders and coal heaps only at the far left and right edges. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, building, house, castle, tower, town, village, ruins, people, character, animal, border, user interface, yellow roofs, gold roofs, black smoke, lava, sun, moon."
+    },
+    "at": "2026-12-07T19:39:37.854Z",
+    "usageUsd": 0.15,
+    "candidates": [
+      {
+        "file": "pano-b-0.png",
+        "sha256": "c1f18e95098af1f34502e0ef51ffaf2206a39cf212fff316d62122b911b45fc3",
+        "width": 640,
+        "height": 320
+      }
+    ]
+  },
+  "dwell-b": {
+    "id": "dwell-b",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "9bae0cc3-07ba-4533-8726-12eeeaab109d",
+    "submittedAt": "2026-12-07T19:37:28.159Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-pano-building.txt",
+          "text": "Class: one single cute building for a fantasy strategy game's town panorama, a chunky toy model seen from the front and a little above, its front and one side and its roof, like a building on the town screen of Heroes of Might and Magic III. Big rounded toy-like shapes, a thick dark outline, saturated flat colours with one shadow tone, low detail, one oversized signature feature. Whole, standing upright on its own base line at the bottom of the image, alone on a transparent background with nothing under it."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: each image a different one of these 2 dwarf dwellings with their creature, two takes of each in this order: Gyro Hangar (a round stone hangar with a verdigris dome and a wide door, a round brass gyrocopter with a big rotor and a goggled dwarf pilot hovering above the roof, three quarters of the image width); Mortar Yard (a round pit ringed with sandbags beside a small verdigris-roofed hut, a squat cute clockwork mortar on stubby iron legs with a fat copper barrel pointing up and porthole eyes in the pit, three quarters of the image width); Gyro Hangar; Mortar Yard. Colours: stone #9a8f80, verdigris #3aa38f, iron #4a4f57, copper #c7683a, brass #d9a634."
+        }
+      ],
+      "style_image": {
+        "source": "file art/masters/chunky-towns/dwarves-fort-s1-0.png sha256 1d57334f749ce9cf89b2a1560099d2aeb9701ee355b11a27f9fa47d93bdd0513",
+        "usage": "copy the palette, the thick dark outline, the pixel size and the chunky toy-like shapes of its stone workshops, verdigris roofs, copper domes and riveted iron; not the layout: draw only the one building described"
+      },
+      "image_size": {
+        "width": 128,
+        "height": 128
+      },
+      "no_background": true,
+      "seed": 270402,
+      "style_options": {
+        "color_palette": true,
+        "outline": true,
+        "detail": true,
+        "shading": true
+      },
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one single cute building for a fantasy strategy game's town panorama, a chunky toy model seen from the front and a little above, its front and one side and its roof, like a building on the town screen of Heroes of Might and Magic III. Big rounded toy-like shapes, a thick dark outline, saturated flat colours with one shadow tone, low detail, one oversized signature feature. Whole, standing upright on its own base line at the bottom of the image, alone on a transparent background with nothing under it. Subject: each image a different one of these 2 dwarf dwellings with their creature, two takes of each in this order: Gyro Hangar (a round stone hangar with a verdigris dome and a wide door, a round brass gyrocopter with a big rotor and a goggled dwarf pilot hovering above the roof, three quarters of the image width); Mortar Yard (a round pit ringed with sandbags beside a small verdigris-roofed hut, a squat cute clockwork mortar on stubby iron legs with a fat copper barrel pointing up and porthole eyes in the pit, three quarters of the image width); Gyro Hangar; Mortar Yard. Colours: stone #9a8f80, verdigris #3aa38f, iron #4a4f57, copper #c7683a, brass #d9a634. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, ground plate, platform, grass, soil disc, island, cast shadow, path, second building, town, flag, banner, pennant, yellow roofs, gold roofs, black smoke, lava."
+    },
+    "at": "2026-12-07T19:38:26.827Z",
+    "usageUsd": 0.0805862250328064,
+    "candidates": [
+      {
+        "file": "dwell-b-0.png",
+        "sha256": "71222c240305c231ef566dff69ea1fd36de02a311e44ad851b8c1392f9840660",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "file": "dwell-b-1.png",
+        "sha256": "265f0f304fd1b7435f64782d678d138a174cc82bcce087868468b278f05d6b37",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "file": "dwell-b-2.png",
+        "sha256": "b8c9f848c9e61bb05d5abed5f5d62004219e7b7f3cb284dd04c3d293279ab57e",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "file": "dwell-b-3.png",
+        "sha256": "a933fab7718f0a6db1e596270a1819512183d925a05f8b139e377b0f86b0be11",
+        "width": 128,
+        "height": 128
+      }
+    ]
+  },
+  "dwell-c": {
+    "id": "dwell-c",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "4f302181-893f-4d10-bd50-68acf3f9e6cd",
+    "submittedAt": "2026-12-07T19:38:26.937Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-pano-building.txt",
+          "text": "Class: one single cute building for a fantasy strategy game's town panorama, a chunky toy model seen from the front and a little above, its front and one side and its roof, like a building on the town screen of Heroes of Might and Magic III. Big rounded toy-like shapes, a thick dark outline, saturated flat colours with one shadow tone, low detail, one oversized signature feature. Whole, standing upright on its own base line at the bottom of the image, alone on a transparent background with nothing under it."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: each image a different one of these 2 dwarf dwellings with their creature, two takes of each in this order: Boiler Works (a big copper boiler house with pipes and a smokestack puffing white steam, a chubby riveted steam tank on tracks with porthole eyes rolling out of its big door, the full image width); Great Foundry (a tall stone foundry with a glowing orange door and two smokestacks, a walking iron fortress beside it: a squat riveted verdigris hull on four stubby legs with a brass gun turret on top, filling the image); Boiler Works; Great Foundry. Colours: stone #9a8f80, verdigris #3aa38f, iron #4a4f57, copper #c7683a, brass #d9a634."
+        }
+      ],
+      "style_image": {
+        "source": "file art/masters/chunky-towns/dwarves-fort-s1-0.png sha256 1d57334f749ce9cf89b2a1560099d2aeb9701ee355b11a27f9fa47d93bdd0513",
+        "usage": "copy the palette, the thick dark outline, the pixel size and the chunky toy-like shapes of its stone workshops, verdigris roofs, copper domes and riveted iron; not the layout: draw only the one building described"
+      },
+      "image_size": {
+        "width": 128,
+        "height": 128
+      },
+      "no_background": true,
+      "seed": 270403,
+      "style_options": {
+        "color_palette": true,
+        "outline": true,
+        "detail": true,
+        "shading": true
+      },
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one single cute building for a fantasy strategy game's town panorama, a chunky toy model seen from the front and a little above, its front and one side and its roof, like a building on the town screen of Heroes of Might and Magic III. Big rounded toy-like shapes, a thick dark outline, saturated flat colours with one shadow tone, low detail, one oversized signature feature. Whole, standing upright on its own base line at the bottom of the image, alone on a transparent background with nothing under it. Subject: each image a different one of these 2 dwarf dwellings with their creature, two takes of each in this order: Boiler Works (a big copper boiler house with pipes and a smokestack puffing white steam, a chubby riveted steam tank on tracks with porthole eyes rolling out of its big door, the full image width); Great Foundry (a tall stone foundry with a glowing orange door and two smokestacks, a walking iron fortress beside it: a squat riveted verdigris hull on four stubby legs with a brass gun turret on top, filling the image); Boiler Works; Great Foundry. Colours: stone #9a8f80, verdigris #3aa38f, iron #4a4f57, copper #c7683a, brass #d9a634. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, ground plate, platform, grass, soil disc, island, cast shadow, path, second building, town, flag, banner, pennant, yellow roofs, gold roofs, black smoke, lava."
+    },
+    "at": "2026-12-07T19:39:24.336Z",
+    "usageUsd": 0.08069676521089342,
+    "candidates": [
+      {
+        "file": "dwell-c-0.png",
+        "sha256": "86a11dd6cb51ba0923b2a445dc79aeb1490f0bebcba7398f08f1677b912e1ede",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "file": "dwell-c-1.png",
+        "sha256": "357516163514b80ccea29576b789956f9708c881d79a2c6577c138050bca6b95",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "file": "dwell-c-2.png",
+        "sha256": "ca2e03bcdcf24328766eec6cf465d9134fde9563f3647cd137ee8a8da00a3fd9",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "file": "dwell-c-3.png",
+        "sha256": "db098984acdb6c5a4dd65e9f2f8ef80a27dd0d71a3707f99964e33790f72b3ef",
+        "width": 128,
+        "height": 128
+      }
+    ]
+  },
+  "drill-a": {
+    "id": "drill-a",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "5dd0baff-85ac-4c62-827c-05c7c0cec5d2",
+    "submittedAt": "2026-12-07T19:39:26.500Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-pano-building.txt",
+          "text": "Class: one single cute building for a fantasy strategy game's town panorama, a chunky toy model seen from the front and a little above, its front and one side and its roof, like a building on the town screen of Heroes of Might and Magic III. Big rounded toy-like shapes, a thick dark outline, saturated flat colours with one shadow tone, low detail, one oversized signature feature. Whole, standing upright on its own base line at the bottom of the image, alone on a transparent background with nothing under it."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: each image a different one of these 2 dwarf workshop yards, two takes of each in this order: Scrap Heap (a cheerful low pile of brass cogs, springs and copper pipes with a little iron crane leaning over it, the full image width and half its height); Rivet Forge (a small brick forge with a glowing orange firebox, a copper chimney puffing white steam, an anvil and a tray of red-hot rivets, three quarters of the image width); Scrap Heap; Rivet Forge. Colours: stone #9a8f80, verdigris #3aa38f, iron #4a4f57, copper #c7683a, brass #d9a634."
+        }
+      ],
+      "style_image": {
+        "source": "file art/masters/chunky-towns/dwarves-fort-s1-0.png sha256 1d57334f749ce9cf89b2a1560099d2aeb9701ee355b11a27f9fa47d93bdd0513",
+        "usage": "copy the palette, the thick dark outline, the pixel size and the chunky toy-like shapes of its stone workshops, verdigris roofs, copper domes and riveted iron; not the layout: draw only the one building described"
+      },
+      "image_size": {
+        "width": 96,
+        "height": 96
+      },
+      "no_background": true,
+      "seed": 270601,
+      "style_options": {
+        "color_palette": true,
+        "outline": true,
+        "detail": true,
+        "shading": true
+      },
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one single cute building for a fantasy strategy game's town panorama, a chunky toy model seen from the front and a little above, its front and one side and its roof, like a building on the town screen of Heroes of Might and Magic III. Big rounded toy-like shapes, a thick dark outline, saturated flat colours with one shadow tone, low detail, one oversized signature feature. Whole, standing upright on its own base line at the bottom of the image, alone on a transparent background with nothing under it. Subject: each image a different one of these 2 dwarf workshop yards, two takes of each in this order: Scrap Heap (a cheerful low pile of brass cogs, springs and copper pipes with a little iron crane leaning over it, the full image width and half its height); Rivet Forge (a small brick forge with a glowing orange firebox, a copper chimney puffing white steam, an anvil and a tray of red-hot rivets, three quarters of the image width); Scrap Heap; Rivet Forge. Colours: stone #9a8f80, verdigris #3aa38f, iron #4a4f57, copper #c7683a, brass #d9a634. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, ground plate, platform, grass, soil disc, island, cast shadow, path, second building, town, flag, banner, pennant, yellow roofs, gold roofs, black smoke, lava, people, character."
+    },
+    "at": "2026-12-07T19:40:23.149Z",
+    "usageUsd": 0.08081152325206332,
+    "candidates": [
+      {
+        "file": "drill-a-0.png",
+        "sha256": "ce5ac5d3b718eef11b309245558f45005414b7baa8aeccd484c6215efc3bda97",
+        "width": 96,
+        "height": 96
+      },
+      {
+        "file": "drill-a-1.png",
+        "sha256": "387b3d1dff9907b0e3f48a4d1ddf6db2be963d09cc28050d92609cc2ce0d2f64",
+        "width": 96,
+        "height": 96
+      },
+      {
+        "file": "drill-a-2.png",
+        "sha256": "721c8b304712aeed7ddc1cead7d223deeb7fa3963c77879d72171d67e18e29d8",
+        "width": 96,
+        "height": 96
+      },
+      {
+        "file": "drill-a-3.png",
+        "sha256": "992e53d87d42832e4dcec8291135198bb6e6f762054c601027cfc8acc9acbc54",
+        "width": 96,
+        "height": 96
+      }
+    ]
+  },
+  "hall-a": {
+    "id": "hall-a",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "f30f2d04-7403-4cf7-acec-0eb0a7029039",
+    "submittedAt": "2026-12-07T19:39:37.999Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-pano-building.txt",
+          "text": "Class: one single cute building for a fantasy strategy game's town panorama, a chunky toy model seen from the front and a little above, its front and one side and its roof, like a building on the town screen of Heroes of Might and Magic III. Big rounded toy-like shapes, a thick dark outline, saturated flat colours with one shadow tone, low detail, one oversized signature feature. Whole, standing upright on its own base line at the bottom of the image, alone on a transparent background with nothing under it."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: each image the same barrel-vaulted dwarf stone hall at a different stage, in this order: Village Hall (a squat stone hall with a verdigris barrel roof, steps and one small brass chimney, half the width of the image); Town Hall (the same hall grown taller on broad steps with a big brass gear-and-clock gable and two copper chimneys, three quarters of the image); City Hall (the same hall grown into a grand hall with vaulted wings round a big riveted copper dome topped by a brass steam whistle puffing white steam, filling the image); City Hall. Colours: stone #9a8f80, verdigris #3aa38f, iron #4a4f57, copper #c7683a, brass #d9a634."
+        }
+      ],
+      "style_image": {
+        "source": "file art/masters/chunky-towns/dwarves-fort-s1-0.png sha256 1d57334f749ce9cf89b2a1560099d2aeb9701ee355b11a27f9fa47d93bdd0513",
+        "usage": "copy the palette, the thick dark outline, the pixel size and the chunky toy-like shapes of its stone workshops, verdigris roofs, copper domes and riveted iron; not the layout: draw only the one building described"
+      },
+      "image_size": {
+        "width": 128,
+        "height": 128
+      },
+      "no_background": true,
+      "seed": 270201,
+      "style_options": {
+        "color_palette": true,
+        "outline": true,
+        "detail": true,
+        "shading": true
+      },
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one single cute building for a fantasy strategy game's town panorama, a chunky toy model seen from the front and a little above, its front and one side and its roof, like a building on the town screen of Heroes of Might and Magic III. Big rounded toy-like shapes, a thick dark outline, saturated flat colours with one shadow tone, low detail, one oversized signature feature. Whole, standing upright on its own base line at the bottom of the image, alone on a transparent background with nothing under it. Subject: each image the same barrel-vaulted dwarf stone hall at a different stage, in this order: Village Hall (a squat stone hall with a verdigris barrel roof, steps and one small brass chimney, half the width of the image); Town Hall (the same hall grown taller on broad steps with a big brass gear-and-clock gable and two copper chimneys, three quarters of the image); City Hall (the same hall grown into a grand hall with vaulted wings round a big riveted copper dome topped by a brass steam whistle puffing white steam, filling the image); City Hall. Colours: stone #9a8f80, verdigris #3aa38f, iron #4a4f57, copper #c7683a, brass #d9a634. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, ground plate, platform, grass, soil disc, island, cast shadow, path, second building, town, flag, banner, pennant, yellow roofs, gold roofs, black smoke, lava, people, character."
+    },
+    "at": "2026-12-07T19:40:44.719Z",
+    "usageUsd": 0.0807590449915992,
+    "candidates": [
+      {
+        "file": "hall-a-0.png",
+        "sha256": "d87863a57564f80beff027b7b06431808013b212443c2a89199bd4591556e808",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "file": "hall-a-1.png",
+        "sha256": "4dfa64e300be22c3de8537035edc3e0d6509ec5fa858a0cd4b729133703d382c",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "file": "hall-a-2.png",
+        "sha256": "99372f84f38e08d1a1ba3c04743e8e1d6640dede5f005fa982a93ec4227973bf",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "file": "hall-a-3.png",
+        "sha256": "7c40f93189df36ddd9cb794632f9fe8bed50d9ae79d6e9bb226454d3310c755c",
+        "width": 128,
+        "height": 128
+      }
+    ]
+  },
+  "drill-b": {
+    "id": "drill-b",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "b380cd42-d41d-428e-9e7a-dbd53699e0d1",
+    "submittedAt": "2026-12-07T19:40:23.265Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-pano-building.txt",
+          "text": "Class: one single cute building for a fantasy strategy game's town panorama, a chunky toy model seen from the front and a little above, its front and one side and its roof, like a building on the town screen of Heroes of Might and Magic III. Big rounded toy-like shapes, a thick dark outline, saturated flat colours with one shadow tone, low detail, one oversized signature feature. Whole, standing upright on its own base line at the bottom of the image, alone on a transparent background with nothing under it."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: each image a different one of these 2 dwarf buildings, two takes of each in this order: Powder Magazine (a squat grey stone bunker with a round iron door and a low verdigris roof, black powder kegs stacked beside it, three quarters of the image width and half its height); Deep Shaft (a mine head: a timber and iron headframe with a big winding wheel on top over a square shaft, an ore cart of grey ore on short rails beside it, three quarters of the image width); Powder Magazine; Deep Shaft. Colours: stone #9a8f80, verdigris #3aa38f, iron #4a4f57, copper #c7683a, brass #d9a634."
+        }
+      ],
+      "style_image": {
+        "source": "file art/masters/chunky-towns/dwarves-fort-s1-0.png sha256 1d57334f749ce9cf89b2a1560099d2aeb9701ee355b11a27f9fa47d93bdd0513",
+        "usage": "copy the palette, the thick dark outline, the pixel size and the chunky toy-like shapes of its stone workshops, verdigris roofs, copper domes and riveted iron; not the layout: draw only the one building described"
+      },
+      "image_size": {
+        "width": 96,
+        "height": 96
+      },
+      "no_background": true,
+      "seed": 270602,
+      "style_options": {
+        "color_palette": true,
+        "outline": true,
+        "detail": true,
+        "shading": true
+      },
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one single cute building for a fantasy strategy game's town panorama, a chunky toy model seen from the front and a little above, its front and one side and its roof, like a building on the town screen of Heroes of Might and Magic III. Big rounded toy-like shapes, a thick dark outline, saturated flat colours with one shadow tone, low detail, one oversized signature feature. Whole, standing upright on its own base line at the bottom of the image, alone on a transparent background with nothing under it. Subject: each image a different one of these 2 dwarf buildings, two takes of each in this order: Powder Magazine (a squat grey stone bunker with a round iron door and a low verdigris roof, black powder kegs stacked beside it, three quarters of the image width and half its height); Deep Shaft (a mine head: a timber and iron headframe with a big winding wheel on top over a square shaft, an ore cart of grey ore on short rails beside it, three quarters of the image width); Powder Magazine; Deep Shaft. Colours: stone #9a8f80, verdigris #3aa38f, iron #4a4f57, copper #c7683a, brass #d9a634. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, ground plate, platform, grass, soil disc, island, cast shadow, path, second building, town, flag, banner, pennant, yellow roofs, gold roofs, black smoke, lava, people, character."
+    },
+    "at": "2026-12-07T19:41:30.493Z",
+    "usageUsd": 0.08049181135495503,
+    "candidates": [
+      {
+        "file": "drill-b-0.png",
+        "sha256": "7e367e9798d5e85657d114d18b9f64240a2212f8b5e49a6e25581c33d37f08cc",
+        "width": 96,
+        "height": 96
+      },
+      {
+        "file": "drill-b-1.png",
+        "sha256": "ec483f7c51a91f78c515511bb7ab34fa1f100141bfe89e4e150edcbfed121b73",
+        "width": 96,
+        "height": 96
+      },
+      {
+        "file": "drill-b-2.png",
+        "sha256": "2b3643b06db5ac5c3ce1774a024a430a5cde024bb276e3de7f00e89a18fabc43",
+        "width": 96,
+        "height": 96
+      },
+      {
+        "file": "drill-b-3.png",
+        "sha256": "3d007c328a03da658901fbe7dd6a53ba1463eee1e64607efa4ac1273370f5516",
+        "width": 96,
+        "height": 96
+      }
+    ]
+  },
+  "fort-a": {
+    "id": "fort-a",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "2d0ac754-b084-4cba-a165-1a8843f8b42d",
+    "submittedAt": "2026-12-07T19:40:44.821Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-pano-building.txt",
+          "text": "Class: one single cute building for a fantasy strategy game's town panorama, a chunky toy model seen from the front and a little above, its front and one side and its roof, like a building on the town screen of Heroes of Might and Magic III. Big rounded toy-like shapes, a thick dark outline, saturated flat colours with one shadow tone, low detail, one oversized signature feature. Whole, standing upright on its own base line at the bottom of the image, alone on a transparent background with nothing under it."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: each image a different stage of one dwarf fort, in this order: Riveted Palisade (a low wall of riveted dark iron plates with a round brass vault-door gate in a cog frame, the full image width and only a third of its height, empty space above it); Ironbound Wall (a thick grey stone wall bound with iron bands and rivets with the same round vault-door gate, the full image width and half its height); Gun Keep (the same stone wall and gate with a squat round iron keep behind it under a verdigris cap with a brass cannon on top, filling the image); Gun Keep. Colours: stone #9a8f80, verdigris #3aa38f, iron #4a4f57, copper #c7683a, brass #d9a634."
+        }
+      ],
+      "style_image": {
+        "source": "file art/masters/chunky-towns/dwarves-fort-s1-0.png sha256 1d57334f749ce9cf89b2a1560099d2aeb9701ee355b11a27f9fa47d93bdd0513",
+        "usage": "copy the palette, the thick dark outline, the pixel size and the chunky toy-like shapes of its stone workshops, verdigris roofs, copper domes and riveted iron; not the layout: draw only the one building described"
+      },
+      "image_size": {
+        "width": 128,
+        "height": 128
+      },
+      "no_background": true,
+      "seed": 270301,
+      "style_options": {
+        "color_palette": true,
+        "outline": true,
+        "detail": true,
+        "shading": true
+      },
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one single cute building for a fantasy strategy game's town panorama, a chunky toy model seen from the front and a little above, its front and one side and its roof, like a building on the town screen of Heroes of Might and Magic III. Big rounded toy-like shapes, a thick dark outline, saturated flat colours with one shadow tone, low detail, one oversized signature feature. Whole, standing upright on its own base line at the bottom of the image, alone on a transparent background with nothing under it. Subject: each image a different stage of one dwarf fort, in this order: Riveted Palisade (a low wall of riveted dark iron plates with a round brass vault-door gate in a cog frame, the full image width and only a third of its height, empty space above it); Ironbound Wall (a thick grey stone wall bound with iron bands and rivets with the same round vault-door gate, the full image width and half its height); Gun Keep (the same stone wall and gate with a squat round iron keep behind it under a verdigris cap with a brass cannon on top, filling the image); Gun Keep. Colours: stone #9a8f80, verdigris #3aa38f, iron #4a4f57, copper #c7683a, brass #d9a634. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, ground plate, platform, grass, soil disc, island, cast shadow, path, second building, town, flag, banner, pennant, yellow roofs, gold roofs, black smoke, lava, people, character."
+    },
+    "at": "2026-12-07T19:41:47.519Z",
+    "usageUsd": 0.0807675653828515,
+    "candidates": [
+      {
+        "file": "fort-a-0.png",
+        "sha256": "0c4fb16139fef6ed636aa977336f909c299fc2077ccea18ecb97c573438ed56f",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "file": "fort-a-1.png",
+        "sha256": "01dad98e94295a5d6552142e9520c5adab13a7bf5b483ec64dedf230202142be",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "file": "fort-a-2.png",
+        "sha256": "365cd35e91e19e2586f48fa73e7b5b02fb13cbbb6cc5ef509e46c1849609fb8d",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "file": "fort-a-3.png",
+        "sha256": "c8efadc57b332bb6afba52645ff8eac9979099f301c52e229bb342cf817aaba7",
+        "width": 128,
+        "height": 128
+      }
+    ]
+  },
+  "econ-a": {
+    "id": "econ-a",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "d8675bf6-b2bf-4ef4-833c-862b54f5befc",
+    "submittedAt": "2026-12-07T19:41:30.587Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-pano-building.txt",
+          "text": "Class: one single cute building for a fantasy strategy game's town panorama, a chunky toy model seen from the front and a little above, its front and one side and its roof, like a building on the town screen of Heroes of Might and Magic III. Big rounded toy-like shapes, a thick dark outline, saturated flat colours with one shadow tone, low detail, one oversized signature feature. Whole, standing upright on its own base line at the bottom of the image, alone on a transparent background with nothing under it."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: each image a different one of these 2 dwarf town buildings, two takes of each in this order: Marketplace (two stone market stalls with verdigris and cream striped awnings, crates, barrels and a big brass scale in front, the full image width); Resource Silo (a round riveted copper hopper on iron legs with a chute over a little ore cart and a stack of logs beside it, three quarters of the image width); Marketplace; Resource Silo. Colours: stone #9a8f80, verdigris #3aa38f, iron #4a4f57, copper #c7683a, brass #d9a634."
+        }
+      ],
+      "style_image": {
+        "source": "file art/masters/chunky-towns/dwarves-fort-s1-0.png sha256 1d57334f749ce9cf89b2a1560099d2aeb9701ee355b11a27f9fa47d93bdd0513",
+        "usage": "copy the palette, the thick dark outline, the pixel size and the chunky toy-like shapes of its stone workshops, verdigris roofs, copper domes and riveted iron; not the layout: draw only the one building described"
+      },
+      "image_size": {
+        "width": 96,
+        "height": 96
+      },
+      "no_background": true,
+      "seed": 270701,
+      "style_options": {
+        "color_palette": true,
+        "outline": true,
+        "detail": true,
+        "shading": true
+      },
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one single cute building for a fantasy strategy game's town panorama, a chunky toy model seen from the front and a little above, its front and one side and its roof, like a building on the town screen of Heroes of Might and Magic III. Big rounded toy-like shapes, a thick dark outline, saturated flat colours with one shadow tone, low detail, one oversized signature feature. Whole, standing upright on its own base line at the bottom of the image, alone on a transparent background with nothing under it. Subject: each image a different one of these 2 dwarf town buildings, two takes of each in this order: Marketplace (two stone market stalls with verdigris and cream striped awnings, crates, barrels and a big brass scale in front, the full image width); Resource Silo (a round riveted copper hopper on iron legs with a chute over a little ore cart and a stack of logs beside it, three quarters of the image width); Marketplace; Resource Silo. Colours: stone #9a8f80, verdigris #3aa38f, iron #4a4f57, copper #c7683a, brass #d9a634. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, ground plate, platform, grass, soil disc, island, cast shadow, path, second building, town, flag, banner, pennant, yellow roofs, gold roofs, black smoke, lava, people, character."
+    },
+    "at": "2026-12-07T19:43:09.402Z",
+    "usageUsd": 0.08045718240737915,
+    "candidates": [
+      {
+        "file": "econ-a-0.png",
+        "sha256": "a734b4eea50657e22f2a01249189992e755ece7925b7c884485c40ab4ee63c62",
+        "width": 96,
+        "height": 96
+      },
+      {
+        "file": "econ-a-1.png",
+        "sha256": "4a9443b01a9d7144b33d7ef9dbe423a826a64100a62d1acdb98d4096cc2816c0",
+        "width": 96,
+        "height": 96
+      },
+      {
+        "file": "econ-a-2.png",
+        "sha256": "ecfe010486c3cb9d8931ca9c97072ccf1d81fde03b55eb2264c5a0d9cb95a644",
+        "width": 96,
+        "height": 96
+      },
+      {
+        "file": "econ-a-3.png",
+        "sha256": "2dee2c31b27f21dba778f2e94fde2ff032a81a694723b5dfa9fc6d732c474136",
+        "width": 96,
+        "height": 96
+      }
+    ]
+  },
+  "econ-b": {
+    "id": "econ-b",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "3d3d08ea-ebde-40cd-89f9-3c505c51e7c4",
+    "submittedAt": "2026-12-07T19:43:09.564Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-pano-building.txt",
+          "text": "Class: one single cute building for a fantasy strategy game's town panorama, a chunky toy model seen from the front and a little above, its front and one side and its roof, like a building on the town screen of Heroes of Might and Magic III. Big rounded toy-like shapes, a thick dark outline, saturated flat colours with one shadow tone, low detail, one oversized signature feature. Whole, standing upright on its own base line at the bottom of the image, alone on a transparent background with nothing under it."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: each image a different one of these 2 dwarf town buildings, two takes of each in this order: Tavern (a cosy stone alehouse with a verdigris roof, a giant tankard sign hanging from a bracket and a copper kettle chimney puffing white steam, three quarters of the image width and height, whole with an empty margin all round); Repair Yard (an open iron-roofed repair shed with a brass lifting crane holding a small round machine by a hook, spare gears and tools on the ground, the full image width, whole with an empty margin all round); Tavern; Repair Yard. Colours: stone #9a8f80, verdigris #3aa38f, iron #4a4f57, copper #c7683a, brass #d9a634."
+        }
+      ],
+      "style_image": {
+        "source": "file art/masters/chunky-towns/dwarves-fort-s1-0.png sha256 1d57334f749ce9cf89b2a1560099d2aeb9701ee355b11a27f9fa47d93bdd0513",
+        "usage": "copy the palette, the thick dark outline, the pixel size and the chunky toy-like shapes of its stone workshops, verdigris roofs, copper domes and riveted iron; not the layout: draw only the one building described"
+      },
+      "image_size": {
+        "width": 96,
+        "height": 96
+      },
+      "no_background": true,
+      "seed": 270702,
+      "style_options": {
+        "color_palette": true,
+        "outline": true,
+        "detail": true,
+        "shading": true
+      },
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one single cute building for a fantasy strategy game's town panorama, a chunky toy model seen from the front and a little above, its front and one side and its roof, like a building on the town screen of Heroes of Might and Magic III. Big rounded toy-like shapes, a thick dark outline, saturated flat colours with one shadow tone, low detail, one oversized signature feature. Whole, standing upright on its own base line at the bottom of the image, alone on a transparent background with nothing under it. Subject: each image a different one of these 2 dwarf town buildings, two takes of each in this order: Tavern (a cosy stone alehouse with a verdigris roof, a giant tankard sign hanging from a bracket and a copper kettle chimney puffing white steam, three quarters of the image width and height, whole with an empty margin all round); Repair Yard (an open iron-roofed repair shed with a brass lifting crane holding a small round machine by a hook, spare gears and tools on the ground, the full image width, whole with an empty margin all round); Tavern; Repair Yard. Colours: stone #9a8f80, verdigris #3aa38f, iron #4a4f57, copper #c7683a, brass #d9a634. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, ground plate, platform, grass, soil disc, island, cast shadow, path, second building, town, flag, banner, pennant, yellow roofs, gold roofs, black smoke, lava, people, character."
+    },
+    "at": "2026-12-07T19:44:11.275Z",
+    "usageUsd": 0.08046552345487806,
+    "candidates": [
+      {
+        "file": "econ-b-0.png",
+        "sha256": "791ec66836d0d4ac4e95accd6ef50d9ca56066fcec0f3eb21081e215cebebe12",
+        "width": 96,
+        "height": 96
+      },
+      {
+        "file": "econ-b-1.png",
+        "sha256": "41b11b75994031a0df962330b9f2128e551943d5c49b4ed887ea8e380f4c6c69",
+        "width": 96,
+        "height": 96
+      },
+      {
+        "file": "econ-b-2.png",
+        "sha256": "1d814aa6fe0054eff8b71f049c2e76723a38150e1ddf5bde997f456ceb75a318",
+        "width": 96,
+        "height": 96
+      },
+      {
+        "file": "econ-b-3.png",
+        "sha256": "bbc8bcc4b601af74c9931a4c4e901b1ab179799c239391d42baf78135d818dbb",
+        "width": 96,
+        "height": 96
+      }
+    ]
+  },
+  "harbour-a": {
+    "id": "harbour-a",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "4ba40bc5-9436-4c21-8da7-4029581663f8",
+    "submittedAt": "2026-12-07T19:44:11.649Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-pano-building.txt",
+          "text": "Class: one single cute building for a fantasy strategy game's town panorama, a chunky toy model seen from the front and a little above, its front and one side and its roof, like a building on the town screen of Heroes of Might and Magic III. Big rounded toy-like shapes, a thick dark outline, saturated flat colours with one shadow tone, low detail, one oversized signature feature. Whole, standing upright on its own base line at the bottom of the image, alone on a transparent background with nothing under it."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: each image a different one of these 3 dwarf harbour buildings, in this order: Dry Dock (a small riveted iron boat hull resting in a stone dry dock trough with a little brass crane, compact, whole with an empty margin all round); Lamp Engine (a slim round stone lighthouse with a giant brass gear lamp shining on top, a third of the image width and filling its height); Ironclad Board (an iron-plated office with a small verdigris turret, a periscope, a ship's wheel on its front and an anchor by the door, three quarters of the image width); Dry Dock. Colours: stone #9a8f80, verdigris #3aa38f, iron #4a4f57, copper #c7683a, brass #d9a634."
+        }
+      ],
+      "style_image": {
+        "source": "file art/masters/chunky-towns/dwarves-fort-s1-0.png sha256 1d57334f749ce9cf89b2a1560099d2aeb9701ee355b11a27f9fa47d93bdd0513",
+        "usage": "copy the palette, the thick dark outline, the pixel size and the chunky toy-like shapes of its stone workshops, verdigris roofs, copper domes and riveted iron; not the layout: draw only the one building described"
+      },
+      "image_size": {
+        "width": 96,
+        "height": 96
+      },
+      "no_background": true,
+      "seed": 270801,
+      "style_options": {
+        "color_palette": true,
+        "outline": true,
+        "detail": true,
+        "shading": true
+      },
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one single cute building for a fantasy strategy game's town panorama, a chunky toy model seen from the front and a little above, its front and one side and its roof, like a building on the town screen of Heroes of Might and Magic III. Big rounded toy-like shapes, a thick dark outline, saturated flat colours with one shadow tone, low detail, one oversized signature feature. Whole, standing upright on its own base line at the bottom of the image, alone on a transparent background with nothing under it. Subject: each image a different one of these 3 dwarf harbour buildings, in this order: Dry Dock (a small riveted iron boat hull resting in a stone dry dock trough with a little brass crane, compact, whole with an empty margin all round); Lamp Engine (a slim round stone lighthouse with a giant brass gear lamp shining on top, a third of the image width and filling its height); Ironclad Board (an iron-plated office with a small verdigris turret, a periscope, a ship's wheel on its front and an anchor by the door, three quarters of the image width); Dry Dock. Colours: stone #9a8f80, verdigris #3aa38f, iron #4a4f57, copper #c7683a, brass #d9a634. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, ground plate, platform, grass, soil disc, island, cast shadow, path, second building, town, flag, banner, pennant, yellow roofs, gold roofs, black smoke, lava, people, character, water."
+    },
+    "at": "2026-12-07T19:45:13.577Z",
+    "usageUsd": 0.08045726291338604,
+    "candidates": [
+      {
+        "file": "harbour-a-0.png",
+        "sha256": "cca0b888bcecb15295acff88c9838cd0143fded8f0d4c6c22cc37323646c0c40",
+        "width": 96,
+        "height": 96
+      },
+      {
+        "file": "harbour-a-1.png",
+        "sha256": "5cdf7363a7c319f0eca10e7a16baf2cd82755709e9314969a723144605ea541a",
+        "width": 96,
+        "height": 96
+      },
+      {
+        "file": "harbour-a-2.png",
+        "sha256": "de017cc2f31ddc4aecac44e7e56144756e5ec87c1b0012844c923052071e2203",
+        "width": 96,
+        "height": 96
+      },
+      {
+        "file": "harbour-a-3.png",
+        "sha256": "90dcd2529016e5714b9333ba4fb1336ca3fd002fcc55f1b85873a0db413cc9a3",
+        "width": 96,
+        "height": 96
+      }
+    ]
+  },
+  "boiler-a": {
+    "id": "boiler-a",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "7c0e6f7c-b42b-4f71-93aa-e4e8a33e2bed",
+    "submittedAt": "2026-12-07T19:45:13.705Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-pano-building.txt",
+          "text": "Class: one single cute building for a fantasy strategy game's town panorama, a chunky toy model seen from the front and a little above, its front and one side and its roof, like a building on the town screen of Heroes of Might and Magic III. Big rounded toy-like shapes, a thick dark outline, saturated flat colours with one shadow tone, low detail, one oversized signature feature. Whole, standing upright on its own base line at the bottom of the image, alone on a transparent background with nothing under it."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: each image the Great Boiler, the dwarves' giant steam boiler: a huge free-standing round riveted copper and brass boiler on a grey stone plinth with a giant pressure gauge on its front, a glowing orange firebox door, thick copper pipes and a big brass steam whistle on top puffing white steam, filling the image. Colours: stone #9a8f80, verdigris #3aa38f, iron #4a4f57, copper #c7683a, brass #d9a634."
+        }
+      ],
+      "style_image": {
+        "source": "file art/masters/chunky-towns/dwarves-fort-s1-0.png sha256 1d57334f749ce9cf89b2a1560099d2aeb9701ee355b11a27f9fa47d93bdd0513",
+        "usage": "copy the palette, the thick dark outline, the pixel size and the chunky toy-like shapes of its stone workshops, verdigris roofs, copper domes and riveted iron; not the layout: draw only the one building described"
+      },
+      "image_size": {
+        "width": 128,
+        "height": 128
+      },
+      "no_background": true,
+      "seed": 270901,
+      "style_options": {
+        "color_palette": true,
+        "outline": true,
+        "detail": true,
+        "shading": true
+      },
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one single cute building for a fantasy strategy game's town panorama, a chunky toy model seen from the front and a little above, its front and one side and its roof, like a building on the town screen of Heroes of Might and Magic III. Big rounded toy-like shapes, a thick dark outline, saturated flat colours with one shadow tone, low detail, one oversized signature feature. Whole, standing upright on its own base line at the bottom of the image, alone on a transparent background with nothing under it. Subject: each image the Great Boiler, the dwarves' giant steam boiler: a huge free-standing round riveted copper and brass boiler on a grey stone plinth with a giant pressure gauge on its front, a glowing orange firebox door, thick copper pipes and a big brass steam whistle on top puffing white steam, filling the image. Colours: stone #9a8f80, verdigris #3aa38f, iron #4a4f57, copper #c7683a, brass #d9a634. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, ground plate, platform, grass, soil disc, island, cast shadow, path, second building, town, flag, banner, pennant, yellow roofs, gold roofs, black smoke, lava, people, character, house, roof."
+    },
+    "at": "2026-12-07T19:46:15.521Z",
+    "usageUsd": 0.08058346605300903,
+    "candidates": [
+      {
+        "file": "boiler-a-0.png",
+        "sha256": "4f8b09f764ea1a4c23ad04abf658896a9f113d9e1ff8d34e380ecab223d3b368",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "file": "boiler-a-1.png",
+        "sha256": "275cbc599690324fa28777f63489638823eced5e49e10dff147e176e2002270b",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "file": "boiler-a-2.png",
+        "sha256": "a457cacb30ef95d3b2ab43497f039b94812438af2f34ebacf527da33e81cb5cf",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "file": "boiler-a-3.png",
+        "sha256": "c66249660ed4468e652b1e268f43278791080c2f65d699c3ffca382114980ebc",
+        "width": 128,
+        "height": 128
+      }
+    ]
+  },
+  "guild-b": {
+    "id": "guild-b",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "738dc46b-3048-4f88-aa33-479066ba8266",
+    "submittedAt": "2026-12-07T19:49:51.249Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-pano-building.txt",
+          "text": "Class: one single cute building for a fantasy strategy game's town panorama, a chunky toy model seen from the front and a little above, its front and one side and its roof, like a building on the town screen of Heroes of Might and Magic III. Big rounded toy-like shapes, a thick dark outline, saturated flat colours with one shadow tone, low detail, one oversized signature feature. Whole, standing upright on its own base line at the bottom of the image, alone on a transparent background with nothing under it."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: each image the same dwarf lightning spire, the Magic Guild at its last and tallest stage: a stepped grey stone base, four storeys of stone blocks each wound with copper coils, a verdigris cap and a tall brass lightning rod with a crackling pale blue spark on top; the spire fills the whole height of the image and stands on the bottom edge. Colours: stone #9a8f80, verdigris #3aa38f, iron #4a4f57, copper #c7683a, brass #d9a634."
+        }
+      ],
+      "style_image": {
+        "source": "file art/masters/chunky-towns/dwarves-fort-s1-0.png sha256 1d57334f749ce9cf89b2a1560099d2aeb9701ee355b11a27f9fa47d93bdd0513",
+        "usage": "copy the palette, the thick dark outline, the pixel size and the chunky toy-like shapes of its stone workshops, verdigris roofs, copper domes and riveted iron; not the layout: draw only the one building described"
+      },
+      "reference_images": [
+        {
+          "source": "take town-panorama-dwarves/guild-a#2 sha256 5f6b6c98d01f76e84451981409fab67b682bfe97f460f289d9563db9fb8bd462",
+          "usage": "the Magic Guild at level 3: draw this same spire, the same stone base, copper coils, verdigris cap, colours and pixel size, grown one storey taller"
+        }
+      ],
+      "image_size": {
+        "width": 64,
+        "height": 192
+      },
+      "no_background": true,
+      "seed": 270502,
+      "style_options": {
+        "color_palette": true,
+        "outline": true,
+        "detail": true,
+        "shading": true
+      },
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one single cute building for a fantasy strategy game's town panorama, a chunky toy model seen from the front and a little above, its front and one side and its roof, like a building on the town screen of Heroes of Might and Magic III. Big rounded toy-like shapes, a thick dark outline, saturated flat colours with one shadow tone, low detail, one oversized signature feature. Whole, standing upright on its own base line at the bottom of the image, alone on a transparent background with nothing under it. Subject: each image the same dwarf lightning spire, the Magic Guild at its last and tallest stage: a stepped grey stone base, four storeys of stone blocks each wound with copper coils, a verdigris cap and a tall brass lightning rod with a crackling pale blue spark on top; the spire fills the whole height of the image and stands on the bottom edge. Colours: stone #9a8f80, verdigris #3aa38f, iron #4a4f57, copper #c7683a, brass #d9a634. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, ground plate, platform, grass, soil disc, island, cast shadow, path, second building, town, flag, banner, pennant, yellow roofs, gold roofs, black smoke, lava, people, character."
+    },
+    "at": "2026-12-07T19:51:56.132Z",
+    "usageUsd": 0.08035009492768182,
+    "candidates": [
+      {
+        "file": "guild-b-0.png",
+        "sha256": "e304f769c7414397047fd6435e0f40e47b487d01eeb24b47414e30f186826af1",
+        "width": 64,
+        "height": 192
+      }
+    ]
+  }
+}

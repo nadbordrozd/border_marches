@@ -1,0 +1,257 @@
+{
+  "pano-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "picked landscape: a wide flat-topped grey rock shelf with steps in the back centre under snowy blue-grey mountains and an amber sky, the cobbled road climbing to it, wide open lawns and flagstone ground across the front for the town, pines, boulders and coal heaps only at the edges, the blue stream at the front right for the harbour",
+    "at": "2026-12-07T19:42:42.802Z"
+  },
+  "pano-b#0": {
+    "verdict": "REJECTED",
+    "notes": "stonier and moodier but the pine forest and boulders fill a sixth of the width at each side, the shelf is smaller and the stream only a corner: too little room for 28 buildings and the harbour",
+    "at": "2026-12-07T19:42:42.844Z"
+  },
+  "hall-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "village-hall: a squat stone hall under a verdigris barrel roof with steps and a small brass chimney",
+    "at": "2026-12-07T19:42:42.886Z"
+  },
+  "hall-a#1": {
+    "verdict": "ACCEPTED",
+    "notes": "town-hall: the same hall grown on broad steps with the brass gear-and-clock gable and two copper chimneys",
+    "at": "2026-12-07T19:42:42.928Z"
+  },
+  "hall-a#2": {
+    "verdict": "REJECTED",
+    "notes": "a good city hall but smaller and plainer than take 3: one dome and two wings",
+    "at": "2026-12-07T19:42:42.969Z"
+  },
+  "hall-a#3": {
+    "verdict": "ACCEPTED",
+    "notes": "city-hall: the grand hall of vaulted verdigris wings round copper domes with the steam whistle and the clock; fills the canvas, clearly the third stage",
+    "at": "2026-12-07T19:42:43.009Z"
+  },
+  "fort-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "riveted-palisade: a low wall of riveted iron plates with the round brass cog vault-door gate",
+    "at": "2026-12-07T19:42:43.051Z"
+  },
+  "fort-a#1": {
+    "verdict": "ACCEPTED",
+    "notes": "ironbound-wall: a crenellated stone wall bound with iron bands round the same cog gate, taller than the palisade",
+    "at": "2026-12-07T19:42:43.094Z"
+  },
+  "fort-a#2": {
+    "verdict": "ACCEPTED",
+    "notes": "gun-keep: the stone wall and gate with a round riveted iron keep under a verdigris cone and a brass cannon: the clear round-keep silhouette of bzc.133",
+    "at": "2026-12-07T19:42:43.137Z"
+  },
+  "fort-a#3": {
+    "verdict": "REJECTED",
+    "notes": "the keep is hidden among verdigris-roofed houses and copper pipes, the big brass cannon dominates: busier and less of a keep than take 2",
+    "at": "2026-12-07T19:42:43.179Z"
+  },
+  "guild-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "magic-guild-1: one storey of stone wound with a copper coil under a verdigris cap and a pale blue spark",
+    "at": "2026-12-07T19:42:43.223Z"
+  },
+  "guild-a#1": {
+    "verdict": "ACCEPTED",
+    "notes": "magic-guild-2: the same spire two storeys tall",
+    "at": "2026-12-07T19:42:43.266Z"
+  },
+  "guild-a#2": {
+    "verdict": "ACCEPTED",
+    "notes": "magic-guild-3: three storeys, a bigger crackling spark",
+    "at": "2026-12-07T19:42:43.309Z"
+  },
+  "guild-a#3": {
+    "verdict": "REJECTED",
+    "notes": "level 4 only 7 px taller than level 3 (150 against 143) with the same three coils: the growth did not read; replaced by guild-b#0",
+    "at": "2026-12-07T19:52:11.183Z"
+  },
+  "dwell-a#2": {
+    "verdict": "ACCEPTED",
+    "notes": "tinkers-workshop: a stone workshop under a verdigris roof with a giant brass wrench, a cog window and copper pipes, the goggled ginger-bearded tinker with his wrench at the door",
+    "at": "2026-12-07T19:42:43.396Z"
+  },
+  "dwell-a#3": {
+    "verdict": "ACCEPTED",
+    "notes": "rivet-range: a riveted iron target wall with brass bullseyes and a verdigris shed, the helmeted gunner firing his brass rivet gun",
+    "at": "2026-12-07T19:42:43.438Z"
+  },
+  "dwell-a#0": {
+    "verdict": "REJECTED",
+    "notes": "a half-timbered cottage with the tinker: reads as a Realm house, less Deepforge than take 2",
+    "at": "2026-12-07T19:42:43.481Z"
+  },
+  "dwell-a#1": {
+    "verdict": "REJECTED",
+    "notes": "the target wall is a plain slab and the rubble is busy; take 3 has the clearer wall and gunner",
+    "at": "2026-12-07T19:42:43.522Z"
+  },
+  "dwell-b#2": {
+    "verdict": "ACCEPTED",
+    "notes": "gyro-hangar: a stepped round stone hangar under a verdigris and brass dome, the brass gyrocopter with its goggled pilot hovering over the roof",
+    "at": "2026-12-07T19:42:43.566Z"
+  },
+  "dwell-b#1": {
+    "verdict": "ACCEPTED",
+    "notes": "mortar-yard: the cute clockwork mortar with porthole eyes and its fat copper barrel pointing up in a sandbag ring beside a cone-roofed stone hut",
+    "at": "2026-12-07T19:42:43.610Z"
+  },
+  "dwell-b#0": {
+    "verdict": "REJECTED",
+    "notes": "a good hangar but a plainer dome; take 2's stepped stone drum reads better",
+    "at": "2026-12-07T19:42:43.651Z"
+  },
+  "dwell-b#3": {
+    "verdict": "REJECTED",
+    "notes": "the mortar's barrel points at the viewer rather than up and the hut stands behind; take 1 is clearer",
+    "at": "2026-12-07T19:42:43.695Z"
+  },
+  "dwell-c#2": {
+    "verdict": "ACCEPTED",
+    "notes": "boiler-works: a copper boiler house with gears, a pressure gauge and a smokestack puffing steam, the round-eyed steam tank with its ram nose rolling out of the door",
+    "at": "2026-12-07T19:42:43.738Z"
+  },
+  "dwell-c#3": {
+    "verdict": "ACCEPTED",
+    "notes": "great-foundry: a tall vaulted stone foundry with glowing windows and two smokestacks, the verdigris walking ironclad with its brass turret beside it",
+    "at": "2026-12-07T19:42:43.780Z"
+  },
+  "dwell-c#0": {
+    "verdict": "REJECTED",
+    "notes": "a plainer boiler house and the tank is a barrel; take 2 has the gauge and the ram nose",
+    "at": "2026-12-07T19:42:43.823Z"
+  },
+  "dwell-c#1": {
+    "verdict": "REJECTED",
+    "notes": "the foundry is a squat furnace and the ironclad a two-legged robot; take 3 is grander",
+    "at": "2026-12-07T19:42:43.866Z"
+  },
+  "drill-a#2": {
+    "verdict": "ACCEPTED",
+    "notes": "scrap-heap: a cheerful heap of brass cogs, springs and copper pipes under a little iron crane, no base",
+    "at": "2026-12-07T19:46:20.345Z"
+  },
+  "drill-a#0": {
+    "verdict": "REJECTED",
+    "notes": "a good heap but it sits on a flat plank base (a ground plate)",
+    "at": "2026-12-07T19:46:20.387Z"
+  },
+  "drill-a#1": {
+    "verdict": "ACCEPTED",
+    "notes": "rivet-forge: a small brick forge with a glowing firebox, a copper chimney puffing white steam, an anvil and a tray of red-hot rivets",
+    "at": "2026-12-07T19:46:20.430Z"
+  },
+  "drill-a#3": {
+    "verdict": "REJECTED",
+    "notes": "the same forge without the steam, its chimney a spike; take 1 reads warmer",
+    "at": "2026-12-07T19:46:20.472Z"
+  },
+  "drill-b#0": {
+    "verdict": "ACCEPTED",
+    "notes": "powder-magazine: a squat stone bunker under a verdigris barrel roof with a round iron door and black powder kegs stacked in front",
+    "at": "2026-12-07T19:46:20.515Z"
+  },
+  "drill-b#2": {
+    "verdict": "REJECTED",
+    "notes": "a domed round bunker: shares the Gyro Hangar's silhouette",
+    "at": "2026-12-07T19:46:20.558Z"
+  },
+  "drill-b#1": {
+    "verdict": "ACCEPTED",
+    "notes": "deep-shaft: a timber and iron headframe under a verdigris cap with the brass winding wheel over the shaft and an ore cart on rails",
+    "at": "2026-12-07T19:46:20.601Z"
+  },
+  "drill-b#3": {
+    "verdict": "REJECTED",
+    "notes": "a bare timber A-frame: less Deepforge than take 1, no verdigris or stone",
+    "at": "2026-12-07T19:46:20.643Z"
+  },
+  "econ-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "marketplace: two stone stalls with verdigris and cream striped awnings, crates, barrels and the big brass scale",
+    "at": "2026-12-07T19:46:20.685Z"
+  },
+  "econ-a#2": {
+    "verdict": "REJECTED",
+    "notes": "near-identical to take 0; take 0 kept",
+    "at": "2026-12-07T19:46:20.727Z"
+  },
+  "econ-a#1": {
+    "verdict": "ACCEPTED",
+    "notes": "resource-silo: a riveted copper silo with a cone roof on iron legs, its chute over an ore cart, logs stacked beside",
+    "at": "2026-12-07T19:46:20.770Z"
+  },
+  "econ-a#3": {
+    "verdict": "REJECTED",
+    "notes": "a round-domed hopper: the dome repeats the hangar's and the city hall's copper domes",
+    "at": "2026-12-07T19:46:20.812Z"
+  },
+  "econ-b#0": {
+    "verdict": "ACCEPTED",
+    "notes": "tavern: a cosy stone alehouse under a verdigris roof with a big tankard sign and a copper kettle chimney puffing steam",
+    "at": "2026-12-07T19:46:20.855Z"
+  },
+  "econ-b#2": {
+    "verdict": "REJECTED",
+    "notes": "a timbered two-storey inn: more Realm than Deepforge and busier than take 0",
+    "at": "2026-12-07T19:46:20.898Z"
+  },
+  "econ-b#3": {
+    "verdict": "ACCEPTED",
+    "notes": "repair-yard: an iron-roofed repair shed with a brass crane holding a little round machine on its hook, gears and tools about",
+    "at": "2026-12-07T19:46:20.941Z"
+  },
+  "econ-b#1": {
+    "verdict": "REJECTED",
+    "notes": "the hanging machine is small and hard to read under the dark roof; take 3 shows it clearly",
+    "at": "2026-12-07T19:46:20.982Z"
+  },
+  "harbour-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "shipyard (Dry Dock): a riveted iron hull in a stone dry dock trough with a brass crane and a little verdigris shed",
+    "at": "2026-12-07T19:46:21.026Z"
+  },
+  "harbour-a#1": {
+    "verdict": "ACCEPTED",
+    "notes": "lighthouse (Lamp Engine): a slim stone tower with verdigris bands and a giant shining brass gear lamp on top",
+    "at": "2026-12-07T19:46:21.068Z"
+  },
+  "harbour-a#2": {
+    "verdict": "ACCEPTED",
+    "notes": "admiralty (Ironclad Board): an iron-plated office under a barrel roof with a verdigris turret, a periscope and a ship's wheel on its front",
+    "at": "2026-12-07T19:46:21.112Z"
+  },
+  "harbour-a#3": {
+    "verdict": "REJECTED",
+    "notes": "a second Dry Dock with its stone walls broken into ruins; take 0 kept",
+    "at": "2026-12-07T19:46:21.155Z"
+  },
+  "boiler-a#2": {
+    "verdict": "ACCEPTED",
+    "notes": "the-great-boiler: a huge round copper boiler bound in brass bands on a stone plinth, a giant pressure gauge, a glowing firebox and the brass whistle puffing steam; the biggest, simplest silhouette",
+    "at": "2026-12-07T19:46:37.711Z"
+  },
+  "boiler-a#0": {
+    "verdict": "REJECTED",
+    "notes": "a smaller kettle-like boiler on a thin slab; less of a landmark than take 2",
+    "at": "2026-12-07T19:46:37.752Z"
+  },
+  "boiler-a#1": {
+    "verdict": "REJECTED",
+    "notes": "a narrow dome: reads as a copper silo or hut, not a giant boiler",
+    "at": "2026-12-07T19:46:37.794Z"
+  },
+  "boiler-a#3": {
+    "verdict": "REJECTED",
+    "notes": "a domed boiler house with an arched door: reads as a building, closer to the Boiler Works than a free-standing boiler",
+    "at": "2026-12-07T19:46:37.835Z"
+  },
+  "guild-b#0": {
+    "verdict": "ACCEPTED",
+    "notes": "magic-guild-4: the same coil spire grown to four coiled storeys under the verdigris cap and brass lightning rod, clearly taller than level 3 (re-roll of guild-a#3)",
+    "at": "2026-12-07T19:52:05.712Z"
+  }
+}

@@ -82,6 +82,10 @@ const TOWNS = {
     start: ["village-hall", "tavern", "gingerbread-house"],
     mid: ["gingerbread-house", "bread-oven", "mint-range", "mint-press", "taffy-ranch", "bakery", "resource-silo"],
   },
+  dwarves: {
+    start: ["village-hall", "tinkers-workshop", "tavern"],
+    mid: ["tinkers-workshop", "rivet-range", "gyro-hangar", "scrap-heap", "rivet-forge", "resource-silo"],
+  },
   goblins: {
     start: ["village-hall", "goblin-holes", "tavern"],
     mid: ["goblin-holes", "powder-shed", "wolf-kennels", "mosh-pit", "pitch-vats", "resource-silo"],

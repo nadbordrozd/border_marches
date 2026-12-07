@@ -23,6 +23,7 @@
 import type { ImageAsset } from "./manifest";
 import type { TownArtFaction } from "./town-buildings";
 import { CANDY_PANORAMA } from "./panoramas/candy.ts";
+import { DEEPFORGE_PANORAMA } from "./panoramas/dwarves.ts";
 import { HORDE_PANORAMA } from "./panoramas/goblins.ts";
 import { REALM_PANORAMA } from "./panoramas/humans.ts";
 import { RESTLESS_PANORAMA } from "./panoramas/undead.ts";
@@ -85,6 +86,7 @@ export const PANORAMA_LAYOUTS: Readonly<
   Partial<Record<TownArtFaction, PanoramaLayout>>
 > = {
   candy: CANDY_PANORAMA,
+  dwarves: DEEPFORGE_PANORAMA,
   goblins: HORDE_PANORAMA,
   humans: REALM_PANORAMA,
   undead: RESTLESS_PANORAMA,
