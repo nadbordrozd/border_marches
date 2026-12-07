@@ -15,6 +15,8 @@ const one = (building: string, sprite = building): PanoramaStage[] => [
 
 export const HORDE_PANORAMA: PanoramaLayout = {
   faction: "goblins",
+  // The ochre plain left of the track, rocks and dead trees (bzc.273).
+  landCrop: { x: 85, y: 191, w: 150, h: 105 },
   sprites: {
     stakes: [103, 54],
     "scrap-wall": [122, 68],

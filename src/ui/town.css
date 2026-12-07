@@ -574,6 +574,26 @@
   filter: grayscale(0.6) brightness(0.6);
 }
 
+/*
+ * A panorama sprite on a tile (bead bzc.273): never larger than drawn,
+ * shrunk to fit the art box with its shape kept, standing on the box's
+ * bottom, centred; clear of the corner seal's column where it is tall.
+ */
+.gm-hall-art .gm-hall-art-img.gm-pano-art {
+  align-self: flex-end;
+  width: auto;
+  height: auto;
+  max-width: calc(100% - 8px);
+  max-height: calc(100% - 3px);
+  margin-bottom: 1px;
+  image-rendering: auto;
+}
+
+/* The panorama's darker sprites keep their shapes when locked. */
+.gm-hall-requirements .gm-hall-art-img.gm-pano-art {
+  filter: grayscale(0.55) brightness(0.72);
+}
+
 .gm-hall-name {
   min-height: 22px;
   border-top: 1px solid var(--gm-ink);
@@ -761,6 +781,33 @@
   width: auto;
   height: 58px;
   padding-bottom: 3px;
+}
+
+/*
+ * A building with a panorama sprite (bead bzc.273): the sprite on its
+ * faction's landscape, both at one scale (town-panorama.ts sets the land's
+ * size and offset and the sprite's box).
+ */
+.gm-hall-detail-art.gm-hall-land {
+  display: block;
+  overflow: hidden;
+  padding: 0;
+  background-color: #2a2418;
+  background-image: var(--gm-land);
+  background-size: var(--gm-land-size);
+  background-position: var(--gm-land-at);
+  background-repeat: no-repeat;
+  image-rendering: pixelated;
+}
+
+.gm-hall-detail-art.gm-hall-land-small {
+  image-rendering: auto;
+}
+
+.gm-hall-detail-art > img.gm-hall-land-sprite {
+  position: absolute;
+  max-width: none;
+  image-rendering: inherit;
 }
 
 .gm-hall-effect {

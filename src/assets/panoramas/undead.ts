@@ -17,6 +17,8 @@ const one = (building: string, sprite = building): PanoramaStage[] => [
 
 export const RESTLESS_PANORAMA: PanoramaLayout = {
   faction: "undead",
+  // The grass right of the road above the stream (bzc.273).
+  landCrop: { x: 325, y: 145, w: 150, h: 105 },
   sprites: {
     "iron-railings": [117, 82],
     "lych-wall": [123, 87],

@@ -104,8 +104,12 @@ import {
   tileState,
 } from "./town-hall.ts";
 import { standInHome } from "./creature-backdrop.ts";
-import { panoramaLayout } from "../assets/town-panorama.ts";
-import { townPanoramaEnabled, townPanoramaView } from "./town-panorama.ts";
+import { buildingSprite, panoramaLayout } from "../assets/town-panorama.ts";
+import {
+  buildingOnLand,
+  townPanoramaEnabled,
+  townPanoramaView,
+} from "./town-panorama.ts";
 import { buyShipButton } from "./town-harbour.ts";
 import type { HallGroupId, HallLayout, TileState } from "./town-hall.ts";
 import {
@@ -1116,8 +1120,17 @@ export function openTownScreen(host: TownHost, townId: string): Promise<void> {
       b.setAttribute("aria-pressed", String(on));
       b.setAttribute("aria-label", `${def.name}: ${TILE_STATE_LABEL[look]}`);
       const pic = el("span.gm-hall-art");
-      const art = buildingArt(town.faction, id);
-      if (art !== null) pic.append(img(art.key, "gm-hall-art-img"));
+      // The building's panorama sprite, scaled to fit (bead bzc.273); the
+      // 64 px town-screen sprite where the faction has none.
+      const sprite = buildingSprite(town.faction, id);
+      const art = sprite ?? buildingArt(town.faction, id);
+      if (art !== null)
+        pic.append(
+          img(
+            art.key,
+            sprite === null ? "gm-hall-art-img" : "gm-hall-art-img gm-pano-art",
+          ),
+        );
       const creature = def.dwelling ?? def.drill?.creature;
       if (creature !== undefined)
         pic.append(
@@ -1168,9 +1181,14 @@ export function openTownScreen(host: TownHost, townId: string): Promise<void> {
         return node;
       };
 
-      const pic = el("div.gm-hall-detail-art");
-      const art = buildingArt(town.faction, id);
-      if (art !== null) pic.append(img(art.key, "", 2));
+      // The building on its faction's land (bead bzc.273), else the 64 px
+      // sprite at x2 on the town's land picture.
+      const pic =
+        buildingOnLand(town.faction, id) ?? el("div.gm-hall-detail-art");
+      if (!pic.classList.contains("gm-hall-land")) {
+        const art = buildingArt(town.faction, id);
+        if (art !== null) pic.append(img(art.key, "", 2));
+      }
       const creature = def.dwelling;
       if (creature !== undefined)
         pic.append(

@@ -16,6 +16,8 @@ const one = (building: string, sprite = building): PanoramaStage[] => [
 
 export const CANDY_PANORAMA: PanoramaLayout = {
   faction: "candy",
+  // The mint lawn left of the road, candy canes beside (bzc.273).
+  landCrop: { x: 85, y: 187, w: 150, h: 105 },
   sprites: {
     "candy-cane-fence": [124, 98],
     "gingerbread-wall": [124, 115],

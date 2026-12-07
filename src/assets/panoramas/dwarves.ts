@@ -16,6 +16,8 @@ const one = (building: string, sprite = building): PanoramaStage[] => [
 
 export const DEEPFORGE_PANORAMA: PanoramaLayout = {
   faction: "dwarves",
+  // The green patch right of the road, below the rock shelf (bzc.273).
+  landCrop: { x: 395, y: 165, w: 150, h: 105 },
   sprites: {
     "riveted-palisade": [123, 54],
     "ironbound-wall": [124, 71],

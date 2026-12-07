@@ -13,12 +13,15 @@
 import {
   PANORAMA_H,
   PANORAMA_W,
+  buildingSprite,
+  landView,
+  panoramaLayout,
   panoramaScene,
   type PanoramaLayout,
   type PanoramaPiece,
 } from "../assets/town-panorama.ts";
 import { assetByKey } from "../assets/manifest.ts";
-import { el, img } from "./dom.ts";
+import { el, img, imageUrl } from "./dom.ts";
 import { hideTip, showTipAt, type TipContent } from "./tooltip.ts";
 
 /**
@@ -169,4 +172,57 @@ export function townPanoramaView(opts: PanoramaViewOptions): HTMLElement {
     opts.onPick(building);
   });
   return view;
+}
+
+/** The detail pane's window before it is measured (1280 x 800 layout). */
+const LAND_BOX = { w: 218, h: 150 } as const;
+
+/**
+ * The Build screen's picture of one building (bead bzc.273): its panorama
+ * sprite standing on the faction's landscape, at the crop the layout
+ * declares (`landCrop`), land and sprite at one scale (`landView`) and
+ * re-fitted whenever the window changes size. Null when the faction has
+ * no panorama or the building no sprite of its own (the caller shows the
+ * 64 px sprite instead).
+ */
+export function buildingOnLand(
+  faction: string,
+  building: string,
+): HTMLElement | null {
+  const layout = panoramaLayout(faction);
+  const sprite = buildingSprite(faction, building);
+  if (layout === undefined || sprite === null) return null;
+  const win = el("div.gm-hall-detail-art.gm-hall-land");
+  win.dataset["faction"] = layout.faction;
+  win.style.setProperty(
+    "--gm-land",
+    `url("${imageUrl(`panorama-${layout.faction}-panorama`)}")`,
+  );
+  const node = img(sprite.key, "gm-hall-land-sprite");
+  win.append(node);
+  const place = (w: number, h: number): void => {
+    if (w <= 0 || h <= 0) return;
+    const v = landView(layout.landCrop, sprite, { w, h });
+    win.style.setProperty("--gm-land-size", `${v.landW}px ${v.landH}px`);
+    win.style.setProperty("--gm-land-at", `${v.landX}px ${v.landY}px`);
+    // Below 1x the land and sprite are smoothed, not dropped pixels.
+    win.classList.toggle("gm-hall-land-small", v.scale < 1);
+    win.dataset["scale"] = String(Math.round(v.scale * 100) / 100);
+    node.style.left = `${v.spriteX}px`;
+    node.style.top = `${v.spriteY}px`;
+    node.style.width = `${v.spriteW}px`;
+    node.style.height = `${v.spriteH}px`;
+  };
+  place(LAND_BOX.w, LAND_BOX.h);
+  if (typeof ResizeObserver !== "undefined") {
+    const watch = new ResizeObserver(() => {
+      if (!win.isConnected) {
+        watch.disconnect();
+        return;
+      }
+      place(win.clientWidth, win.clientHeight);
+    });
+    watch.observe(win);
+  }
+  return win;
 }

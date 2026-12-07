@@ -37,6 +37,12 @@ export class FakeElement {
         this.classes = this.classes.filter((x) => !c.includes(x));
       },
       contains: (c: string) => this.classes.includes(c),
+      toggle: (c: string, on?: boolean) => {
+        const want = on ?? !this.classes.includes(c);
+        this.classes = this.classes.filter((x) => x !== c);
+        if (want) this.classes.push(c);
+        return want;
+      },
     };
   }
   get textContent(): string {
