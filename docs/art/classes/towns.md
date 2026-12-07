@@ -402,6 +402,27 @@ calls (US$0.73). Every building has a slot and its own sprite; the full
 town covers the meadow with buildings overlapping like Heroes III's, each
 still readable and hoverable.
 
+Candy Kingdom (bzc.269, set `art/sets/town-panorama-candy`, layout
+`src/assets/panoramas/candy.ts`): the landscape and 28 sprites in 17 calls
+(US$1.51), style image the Candy fort town. The ground is **mint frosting**
+under a pink sky with pink and mint gumdrop hills, lollipops and candy
+canes at the edges and a turquoise syrup stream; a pink frosting take was
+as pretty but the pink roofs and cake halls blurred into it. The halls are
+the gingerbread layer cake of bzc.114 (two tiers; three with the cuckoo
+gable; a cherry dome over the gable), the guild a macaron spire a macaron
+taller each level (level 4 re-rolled on 64 x 160 from level 3), the fort a
+candy-cane fence, gingerbread wall and sugar-glass keep on one iced
+gingerbread board that sits on the hill like a cake board (the first fence
+was an empty slab; re-rolled with the wall as reference, a gate of crossed
+canes between lollipops and a gumdrop hut). Every dwelling has its
+creature: the gingerbread man at his door, the peppermint archer drawing
+by the targets, the taffy cowboy lassoing on his corral, the Sugarplum
+hovering at her spun-sugar bower (purple on her only), the gummy bear
+grinning by his gumdrop den, the rock-candy dragon on top of the crystal
+grotto. The Four O'Clock is the tall cuckoo-clock tower at the hill's
+left; the Larder was re-rolled at 96 px without its board (the first was
+larger than the halls).
+
 ### Adding a faction's panorama (data only)
 
 1. **Landscape**: in `art/sets/town-panorama/recipes.json` add a recipe
@@ -450,6 +471,7 @@ still readable and hoverable.
 | Building sprite, one per building of each tree (25 x 6) | 64 x 64 | `chunky-buildings` | `public/assets/towns/buildings/<faction>/<building>.png` | `buildingArt(faction, building)` |
 | Town-screen backdrop, one per faction | 256 x 224 (shown x2) | `town-backdrops` | `public/assets/towns/backdrops/<faction>.png` | `townBackdrop(faction)` |
 | Town panorama: landscape and one sprite per building (the Realm; the Horde since bzc.268) | 640 x 320; sprites cropped, 31-128 x 54-154 | `town-panorama`, `town-panorama-goblins` | `public/assets/towns/panorama/<faction>/{panorama,<building>}.png` | `panoramaLayout(faction)`, `panoramaScene` |
+| Town panorama of the Candy Kingdom: landscape and one sprite per building | 640 x 320; sprites cropped, 38-124 x 67-156 | `town-panorama-candy` | `public/assets/towns/panorama/candy/{panorama,<building>}.png` | `panoramaLayout("candy")` |
 
 The lookups are in `src/assets/town-art.ts`; the data lists (building ids per
 faction, fort and Keystone buildings) are in `src/assets/town-buildings.ts`.

@@ -1,0 +1,630 @@
+{
+  "set": "town-panorama-candy",
+  "bead": "border_marches-bzc.269",
+  "class": "towns",
+  "exploration": false,
+  "_doc": "The Candy Kingdom's town panorama (bead bzc.269), the method of the Realm's (art/sets/town-panorama, beads bzc.265 and bzc.266; docs/art/classes/towns.md 'Town panorama'): one empty 640x320 landscape and a transparent sprite per building in the same pixel size, placed at the slots of src/assets/panoramas/candy.ts. Recipes are never edited after generation: add a new id (new seed) instead. '@name' values come from shared.",
+  "shared": {
+    "candyTown": {
+      "file": "art/masters/chunky-towns/candy-fort-s1-0.png",
+      "usage": "copy the thick outline, the pixel size, the flat shading with one shadow tone and the chunky rounded toy-like shapes only; not the layout and not the buildings"
+    },
+    "candyBuild": {
+      "file": "art/masters/chunky-towns/candy-fort-s1-0.png",
+      "usage": "copy the palette, the thick dark outline, the pixel size and the chunky rounded toy-like shapes of its houses and towers; not the layout: draw only the one building described"
+    },
+    "noPal": {
+      "color_palette": false,
+      "outline": true,
+      "detail": true,
+      "shading": true
+    },
+    "pal": {
+      "color_palette": true,
+      "outline": true,
+      "detail": true,
+      "shading": true
+    }
+  },
+  "defaults": {
+    "endpoint": "generate-image-v2",
+    "fragments": [
+      "style",
+      "light-south-west",
+      "class-pano-building"
+    ],
+    "noBackground": true,
+    "styleImage": "@candyBuild",
+    "styleOptions": "@pal",
+    "width": 128,
+    "height": 128,
+    "negative": "people, character, purple"
+  },
+  "recipes": [
+    {
+      "id": "pano-pink-a",
+      "concept": "PANORAMA, pink frosting ground: v2 styled on the Candy map town (outline and pixel size, colours from the subject)",
+      "fragments": [
+        "style",
+        "light-south-west",
+        "class-town-panorama"
+      ],
+      "noBackground": false,
+      "styleImage": "@candyTown",
+      "styleOptions": "@noPal",
+      "width": 640,
+      "height": 320,
+      "seed": 269101,
+      "negative": "sun, moon, purple",
+      "subject": "Subject: a wide empty valley of a cheerful candy kingdom with no buildings at all. Top third: pale pink sky #f7c9dc fading to mint #c9f0e0 at the horizon, two white cotton-candy clouds; on the horizon round gumdrop hills in pink #e98bb5 and mint #8fd8b8. Below: a broad smooth meadow of strawberry-pink frosting #f4b3cf with #dc8bb0 shadows and a few rainbow sprinkles, rising to a wide low flat-topped frosting hill in the back centre; flat empty lawns all round it; a golden biscuit road #e0b070 winds from the bottom centre up to the hilltop; a small turquoise syrup stream #6fcfe0 runs across the front right corner; lollipop trees and candy canes only at the far left and right edges."
+    },
+    {
+      "id": "pano-mint-a",
+      "concept": "PANORAMA, mint frosting ground: v2 styled on the Candy map town (outline and pixel size, colours from the subject)",
+      "fragments": [
+        "style",
+        "light-south-west",
+        "class-town-panorama"
+      ],
+      "noBackground": false,
+      "styleImage": "@candyTown",
+      "styleOptions": "@noPal",
+      "width": 640,
+      "height": 320,
+      "seed": 269102,
+      "negative": "sun, moon, purple",
+      "subject": "Subject: a wide empty valley of a cheerful candy kingdom with no buildings at all. Top third: pale pink sky #f7c9dc fading to mint #c9f0e0 at the horizon, two white cotton-candy clouds; on the horizon round gumdrop hills in pink #e98bb5 and mint #8fd8b8. Below: a broad smooth meadow of mint-green frosting #a8e6c8 with #74c2a0 shadows and a few rainbow sprinkles, rising to a wide low flat-topped frosting hill in the back centre; flat empty lawns all round it; a golden biscuit road #e0b070 winds from the bottom centre up to the hilltop; a small turquoise syrup stream #6fcfe0 runs across the front right corner; lollipop trees and candy canes only at the far left and right edges."
+    },
+    {
+      "id": "hall-a",
+      "concept": "HALLS growth: one gingerbread layer cake, Village, Town and City Hall",
+      "seed": 269201,
+      "subject": "Subject: each image the same gingerbread layer-cake hall at a different stage, in this order: Village Hall (a plump two-tier gingerbread layer cake with a round door, pink frosting dripping over each tier, half the width of the image); Town Hall (the same cake grown to three tiers with a cuckoo-clock gable on top, three quarters of the image width); City Hall (the same cake grown into three wide tiers under a big pink frosting dome with a red cherry on top, filling the image); City Hall. Colours: gingerbread #b86b34 with #7d4420 shadows, white icing #fff4ec, pink frosting #e2589b with #a8336c shadows, candy-cane red #e03a3e."
+    },
+    {
+      "id": "fort-a",
+      "concept": "FORT growth: Candy-Cane Fence, Gingerbread Wall, Sugar-Glass Keep",
+      "seed": 269301,
+      "subject": "Subject: each image a different stage of one candy fort, in this order: Candy-Cane Fence (a ring of red and white candy-cane posts with a gate arch of two crossed candy canes, the full image width, a third of its height); Gingerbread Wall (a thick crenellated gingerbread wall with white icing on its battlements, the crossed candy-cane gate arch and two round towers, the full width, half the height); Sugar-Glass Keep (the same wall with a tall pale-blue sugar-glass crystal keep with pink-roofed turrets rising behind it, filling the image); Sugar-Glass Keep. Colours: gingerbread #b86b34, white icing #fff4ec, pink frosting #e2589b, candy-cane red #e03a3e, sugar glass #8fe3e8."
+    },
+    {
+      "id": "dwell-a",
+      "concept": "DWELLINGS with their creature: Gingerbread House (T1) and Rock Candy Grotto (T6)",
+      "negative": "purple",
+      "seed": 269401,
+      "subject": "Subject: each image a different one of these 2 candy dwellings with their creature, two takes of each in this order: Gingerbread House (a cosy gingerbread cottage with a thick pink icing-dripped roof and a small chibi gingerbread man cookie soldier with a candy-cane spear at the door, three quarters of the image width); Rock Candy Grotto (a craggy hill of pink and teal rock-candy crystals with a cave mouth, and a chibi crystal dragon of pink and teal rock-candy facets with sugar-glass wings perched on top, filling the image); Gingerbread House; Rock Candy Grotto. Colours: gingerbread #b86b34, white icing #fff4ec, pink frosting #e2589b, mint #7fd6b5, sugar glass #8fe3e8."
+    },
+    {
+      "id": "guild-a",
+      "concept": "MAGIC GUILD growth: levels 1-4 as one macaron spire growing a storey a level",
+      "width": 64,
+      "height": 128,
+      "seed": 269501,
+      "subject": "Subject: each image the same Magic Guild, a round spire of stacked fat pastel macarons in pink, mint and cream with a tiny arched door and a pointed pink frosting cone roof with a sugar star on its tip, at a different stage, in this order: Level 1 (two macarons, only a third of the image tall, empty space above it); Level 2 (four macarons, half of the image tall); Level 3 (six macarons, three quarters of the image tall); Level 4 (eight macarons and a small sugar-glass balcony, filling the image). Every spire stands on the bottom edge of the image. Colours: gingerbread #b86b34 with #7d4420 shadows, white icing #fff4ec, pink frosting #e2589b, candy-cane red #e03a3e, mint #7fd6b5."
+    },
+    {
+      "id": "econ-a",
+      "concept": "ECONOMY: Marketplace and Resource Silo",
+      "width": 96,
+      "height": 96,
+      "seed": 269601,
+      "subject": "Subject: each image a different one of these 2 candy kingdom buildings, two takes of each in this order: Marketplace (two chunky sweet-shop market stalls with pink and white striped awnings, big glass jars of sweets and baskets of lollipops in front); Resource Silo (a round gingerbread storehouse with a pink frosting cone roof beside a stack of pretzel-stick logs and a little cart of grey ore); Marketplace; Resource Silo. Colours: gingerbread #b86b34 with #7d4420 shadows, white icing #fff4ec, pink frosting #e2589b, candy-cane red #e03a3e, mint #7fd6b5."
+    },
+    {
+      "id": "econ-b",
+      "concept": "ECONOMY: Tavern and Bakery (special)",
+      "width": 96,
+      "height": 96,
+      "seed": 269602,
+      "subject": "Subject: each image a different one of these 2 candy kingdom buildings, two takes of each in this order: Tavern (a cosy crooked gingerbread inn with a pink frosting roof, a fat chocolate chimney and a big hanging sign shaped like a mug of hot cocoa); Bakery (a little gingerbread bake shop with a mint and white striped awning, a giant pink cupcake with a cherry on its roof and gingerbread cookies in the window); Tavern; Bakery. Colours: gingerbread #b86b34 with #7d4420 shadows, white icing #fff4ec, pink frosting #e2589b, candy-cane red #e03a3e, mint #7fd6b5."
+    },
+    {
+      "id": "dwell-b",
+      "concept": "DWELLINGS with their creature: Mint Range (T2) and Taffy Ranch (T3)",
+      "seed": 269402,
+      "negative": "purple",
+      "subject": "Subject: each image a different one of these 2 candy dwellings with their creature, two takes of each in this order: Mint Range (an open gingerbread archery shed with a mint-green roof, two round red and white peppermint-swirl targets beside it, and a small chibi kid archer in a red and white peppermint-swirl hood with a candy-cane bow); Taffy Ranch (a pink-roofed gingerbread barn with a big open door and a corral fence of pink taffy ropes, a chibi stretchy pink taffy cowboy in a brown toffee hat swinging a taffy lasso on the fence); Mint Range; Taffy Ranch. Colours: gingerbread #b86b34, white icing #fff4ec, pink frosting #e2589b, candy-cane red #e03a3e, mint #7fd6b5."
+    },
+    {
+      "id": "dwell-c",
+      "concept": "DWELLINGS with their creature: Sugarplum Bower (T4) and Gummy Den (T5); purple allowed on the Sugarplum only",
+      "seed": 269403,
+      "negative": "purple roof, purple walls",
+      "subject": "Subject: each image a different one of these 2 candy dwellings with their creature, two takes of each in this order: Sugarplum Bower (an airy round arbour of white spun-sugar arches twined with pink and mint lollipop flowers, and a plump chibi purple sugarplum fairy with spun-sugar wings and a lollipop wand hovering above it); Gummy Den (a big round mound of red, green and yellow gumdrops with a round dark doorway, and a big chibi translucent red gummy bear with a wide friendly grin sitting beside the door); Sugarplum Bower; Gummy Den. Colours: gingerbread #b86b34, white icing #fff4ec, pink frosting #e2589b, candy-cane red #e03a3e, mint #7fd6b5."
+    },
+    {
+      "id": "drill-a",
+      "concept": "DRILLS: Bread Oven (beside the Gingerbread House) and Mint Press (beside the Mint Range)",
+      "width": 96,
+      "height": 96,
+      "seed": 269701,
+      "subject": "Subject: each image a different one of these 2 candy kingdom buildings, two takes of each in this order: Bread Oven (a chunky domed gingerbread-brick bake oven with a round chimney puffing white steam and a glowing orange oven door, a wooden peel leaning on it, half the width of the image); Mint Press (a small wooden press with a big red and white striped screw wheel on top squeezing round peppermint candies into a mint-green tray, half the width of the image); Bread Oven; Mint Press. Colours: gingerbread #b86b34 with #7d4420 shadows, white icing #fff4ec, pink frosting #e2589b, candy-cane red #e03a3e, mint #7fd6b5."
+    },
+    {
+      "id": "drill-b",
+      "concept": "DRILL and HARBOUR: Pulling Hooks (beside the Taffy Ranch) and Shipyard",
+      "width": 96,
+      "height": 96,
+      "seed": 269702,
+      "negative": "people, character, purple, water, debris",
+      "subject": "Subject: each image a different one of these 2 candy kingdom buildings, two takes of each in this order: Pulling Hooks (a sturdy gingerbread frame with two big shiny steel hooks and a long loop of stretchy pink taffy pulled between them, compact, whole and inside the image with an empty margin all round); Shipyard (a barrel-roofed gingerbread boathouse on a short wooden slipway with a little gumdrop sailboat on it, compact, whole and inside the image with an empty margin all round); Pulling Hooks; Shipyard. Colours: gingerbread #b86b34 with #7d4420 shadows, white icing #fff4ec, pink frosting #e2589b, candy-cane red #e03a3e, mint #7fd6b5."
+    },
+    {
+      "id": "harbour-a",
+      "concept": "HARBOUR: Admiralty and Lighthouse",
+      "width": 96,
+      "height": 96,
+      "seed": 269801,
+      "subject": "Subject: each image a different one of these 2 candy kingdom buildings, two takes of each in this order: Admiralty (an icing-white harbour hall with a pink frosting roof and a big black licorice ship's wheel and anchor on its front, three quarters of the image width); Lighthouse (a slim round lighthouse tower in red and white peppermint stripes with a glowing yellow lantern room under a pink frosting cap, on a small gingerbread base, a third of the image width and filling its height); Admiralty; Lighthouse. Colours: gingerbread #b86b34 with #7d4420 shadows, white icing #fff4ec, pink frosting #e2589b, candy-cane red #e03a3e, mint #7fd6b5."
+    },
+    {
+      "id": "spec-a",
+      "concept": "KEYSTONE and SPECIAL: The Four O'Clock and the Larder",
+      "seed": 269901,
+      "subject": "Subject: each image a different one of these 2 candy kingdom buildings, two takes of each in this order: The Four O'Clock (a tall gingerbread cuckoo-clock tower with a big round white clock face whose hands point to four, a steep pink frosting roof, white icing trim and a little cuckoo bird at a door under the clock, half the width of the image and filling its height); Larder (a squat gingerbread pantry with a chocolate-bar door, a pink frosting roof and big glass jars of candy and jam pots in front, three quarters of the image width); The Four O'Clock; Larder. Colours: gingerbread #b86b34, white icing #fff4ec, pink frosting #e2589b, candy-cane red #e03a3e, mint #7fd6b5."
+    },
+    {
+      "id": "fence-b",
+      "concept": "FORT 1 again: the Candy-Cane Fence on the Gingerbread Wall's base (fort-a#1) with a gate to give it height",
+      "seed": 269302,
+      "references": [
+        {
+          "take": "fort-a#1",
+          "usage": "the Gingerbread Wall, fort level 2: draw this same square icing base, its size, view, colours and pixel size, but at the first and lowest stage"
+        }
+      ],
+      "subject": "Subject: each image the Candy-Cane Fence, the first stage of a candy fort: on the same square icing-edged gingerbread base, a ring of short red and white candy-cane fence posts with a tall gate arch of two crossed candy canes at the front between two big round swirl lollipops, and one small round gumdrop watch hut with a pink frosting roof inside the ring; no walls and no towers, about half the height of the image. Colours: gingerbread #b86b34, white icing #fff4ec, pink frosting #e2589b, candy-cane red #e03a3e, mint #7fd6b5."
+    },
+    {
+      "id": "guild-b",
+      "concept": "MAGIC GUILD 4 again, taller than level 3 (guild-a#3 came out no taller than guild-a#2)",
+      "width": 64,
+      "height": 160,
+      "seed": 269502,
+      "references": [
+        {
+          "take": "guild-a#2",
+          "usage": "the Magic Guild at level 3: draw this same macaron spire, the same macarons, cone roof, colours and pixel size, grown two macarons taller"
+        }
+      ],
+      "subject": "Subject: each image the same Magic Guild at its last and tallest stage: a round spire of eight stacked fat pastel macarons in pink, mint and cream with a tiny arched door at the bottom, a sugar-glass balcony ring near the top and a pointed pink frosting cone roof with a sugar star on its tip; the spire fills the whole height of the image and stands on the bottom edge. Colours: gingerbread #b86b34 with #7d4420 shadows, white icing #fff4ec, pink frosting #e2589b, candy-cane red #e03a3e, mint #7fd6b5."
+    },
+    {
+      "id": "larder-b",
+      "concept": "LARDER again at the economy buildings' size, without the board (spec-a#1 is 128 px and stands on a board)",
+      "width": 96,
+      "height": 96,
+      "seed": 269902,
+      "negative": "people, character, purple, slab, board, platform",
+      "subject": "Subject: each image the Larder of a candy kingdom: a squat gingerbread pantry with a pink frosting roof dripping white icing, a chocolate-bar door, and three big glass jars of candy and a jam pot standing on the ground beside the door, three quarters of the image width, standing straight on its own base line with nothing under it. Colours: gingerbread #b86b34 with #7d4420 shadows, white icing #fff4ec, pink frosting #e2589b, candy-cane red #e03a3e, mint #7fd6b5."
+    }
+  ],
+  "outputs": [
+    {
+      "path": "public/assets/towns/panorama/candy/panorama.png",
+      "from": "pano-mint-a#0",
+      "width": 640,
+      "height": 320
+    },
+    {
+      "path": "public/assets/towns/panorama/candy/candy-cane-fence.png",
+      "from": "fence-b#2",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 2,
+          "y": 15,
+          "width": 124,
+          "height": 98
+        }
+      ],
+      "width": 124,
+      "height": 98
+    },
+    {
+      "path": "public/assets/towns/panorama/candy/gingerbread-wall.png",
+      "from": "fort-a#1",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 2,
+          "y": 12,
+          "width": 124,
+          "height": 115
+        }
+      ],
+      "width": 124,
+      "height": 115
+    },
+    {
+      "path": "public/assets/towns/panorama/candy/sugar-glass-keep.png",
+      "from": "fort-a#2",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 2,
+          "y": 1,
+          "width": 124,
+          "height": 127
+        }
+      ],
+      "width": 124,
+      "height": 127
+    },
+    {
+      "path": "public/assets/towns/panorama/candy/the-four-oclock.png",
+      "from": "spec-a#2",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 33,
+          "y": 1,
+          "width": 70,
+          "height": 127
+        }
+      ],
+      "width": 70,
+      "height": 127
+    },
+    {
+      "path": "public/assets/towns/panorama/candy/magic-guild-1.png",
+      "from": "guild-a#0",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 8,
+          "y": 54,
+          "width": 48,
+          "height": 74
+        }
+      ],
+      "width": 48,
+      "height": 74
+    },
+    {
+      "path": "public/assets/towns/panorama/candy/magic-guild-2.png",
+      "from": "guild-a#1",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 3,
+          "y": 27,
+          "width": 58,
+          "height": 100
+        }
+      ],
+      "width": 58,
+      "height": 100
+    },
+    {
+      "path": "public/assets/towns/panorama/candy/magic-guild-3.png",
+      "from": "guild-a#2",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 1,
+          "y": 0,
+          "width": 62,
+          "height": 128
+        }
+      ],
+      "width": 62,
+      "height": 128
+    },
+    {
+      "path": "public/assets/towns/panorama/candy/magic-guild-4.png",
+      "from": "guild-b#0",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 0,
+          "y": 2,
+          "width": 64,
+          "height": 156
+        }
+      ],
+      "width": 64,
+      "height": 156
+    },
+    {
+      "path": "public/assets/towns/panorama/candy/village-hall.png",
+      "from": "hall-a#0",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 17,
+          "y": 21,
+          "width": 91,
+          "height": 99
+        }
+      ],
+      "width": 91,
+      "height": 99
+    },
+    {
+      "path": "public/assets/towns/panorama/candy/town-hall.png",
+      "from": "hall-a#1",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 11,
+          "y": 5,
+          "width": 113,
+          "height": 117
+        }
+      ],
+      "width": 113,
+      "height": 117
+    },
+    {
+      "path": "public/assets/towns/panorama/candy/city-hall.png",
+      "from": "hall-a#3",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 2,
+          "y": 1,
+          "width": 124,
+          "height": 123
+        }
+      ],
+      "width": 124,
+      "height": 123
+    },
+    {
+      "path": "public/assets/towns/panorama/candy/marketplace.png",
+      "from": "econ-a#2",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 10,
+          "y": 10,
+          "width": 77,
+          "height": 74
+        }
+      ],
+      "width": 77,
+      "height": 74
+    },
+    {
+      "path": "public/assets/towns/panorama/candy/resource-silo.png",
+      "from": "econ-a#1",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 17,
+          "y": 11,
+          "width": 72,
+          "height": 76
+        }
+      ],
+      "width": 72,
+      "height": 76
+    },
+    {
+      "path": "public/assets/towns/panorama/candy/tavern.png",
+      "from": "econ-b#0",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 6,
+          "y": 2,
+          "width": 84,
+          "height": 90
+        }
+      ],
+      "width": 84,
+      "height": 90
+    },
+    {
+      "path": "public/assets/towns/panorama/candy/bakery.png",
+      "from": "econ-b#1",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 13,
+          "y": 8,
+          "width": 69,
+          "height": 86
+        }
+      ],
+      "width": 69,
+      "height": 86
+    },
+    {
+      "path": "public/assets/towns/panorama/candy/larder.png",
+      "from": "larder-b#2",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 9,
+          "y": 10,
+          "width": 79,
+          "height": 76
+        }
+      ],
+      "width": 79,
+      "height": 76
+    },
+    {
+      "path": "public/assets/towns/panorama/candy/gingerbread-house.png",
+      "from": "dwell-a#0",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 8,
+          "y": 6,
+          "width": 113,
+          "height": 117
+        }
+      ],
+      "width": 113,
+      "height": 117
+    },
+    {
+      "path": "public/assets/towns/panorama/candy/bread-oven.png",
+      "from": "drill-a#2",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 9,
+          "y": 6,
+          "width": 79,
+          "height": 84
+        }
+      ],
+      "width": 79,
+      "height": 84
+    },
+    {
+      "path": "public/assets/towns/panorama/candy/mint-range.png",
+      "from": "dwell-b#2",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 6,
+          "y": 4,
+          "width": 119,
+          "height": 117
+        }
+      ],
+      "width": 119,
+      "height": 117
+    },
+    {
+      "path": "public/assets/towns/panorama/candy/mint-press.png",
+      "from": "drill-a#1",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 19,
+          "y": 8,
+          "width": 58,
+          "height": 80
+        }
+      ],
+      "width": 58,
+      "height": 80
+    },
+    {
+      "path": "public/assets/towns/panorama/candy/taffy-ranch.png",
+      "from": "dwell-b#3",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 2,
+          "y": 3,
+          "width": 124,
+          "height": 120
+        }
+      ],
+      "width": 124,
+      "height": 120
+    },
+    {
+      "path": "public/assets/towns/panorama/candy/pulling-hooks.png",
+      "from": "drill-b#0",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 10,
+          "y": 10,
+          "width": 76,
+          "height": 77
+        }
+      ],
+      "width": 76,
+      "height": 77
+    },
+    {
+      "path": "public/assets/towns/panorama/candy/sugarplum-bower.png",
+      "from": "dwell-c#2",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 12,
+          "y": 5,
+          "width": 116,
+          "height": 119
+        }
+      ],
+      "width": 116,
+      "height": 119
+    },
+    {
+      "path": "public/assets/towns/panorama/candy/gummy-den.png",
+      "from": "dwell-c#1",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 5,
+          "y": 13,
+          "width": 120,
+          "height": 110
+        }
+      ],
+      "width": 120,
+      "height": 110
+    },
+    {
+      "path": "public/assets/towns/panorama/candy/rock-candy-grotto.png",
+      "from": "dwell-a#3",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 5,
+          "y": 1,
+          "width": 118,
+          "height": 125
+        }
+      ],
+      "width": 118,
+      "height": 125
+    },
+    {
+      "path": "public/assets/towns/panorama/candy/shipyard.png",
+      "from": "drill-b#1",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 11,
+          "y": 16,
+          "width": 74,
+          "height": 67
+        }
+      ],
+      "width": 74,
+      "height": 67
+    },
+    {
+      "path": "public/assets/towns/panorama/candy/admiralty.png",
+      "from": "harbour-a#2",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 11,
+          "y": 7,
+          "width": 74,
+          "height": 83
+        }
+      ],
+      "width": 74,
+      "height": 83
+    },
+    {
+      "path": "public/assets/towns/panorama/candy/lighthouse.png",
+      "from": "harbour-a#1",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 29,
+          "y": 9,
+          "width": 38,
+          "height": 80
+        }
+      ],
+      "width": 38,
+      "height": 80
+    }
+  ]
+}

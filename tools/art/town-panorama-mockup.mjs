@@ -78,6 +78,10 @@ const all = layout.slots.flatMap((s) => s.stages.map((st) => st.building));
 // buildings, FACTION_*.md section 9, and a town of about week 3). A
 // faction not listed shows only the common buildings it has.
 const TOWNS = {
+  candy: {
+    start: ["village-hall", "tavern", "gingerbread-house"],
+    mid: ["gingerbread-house", "bread-oven", "mint-range", "mint-press", "taffy-ranch", "bakery", "resource-silo"],
+  },
   goblins: {
     start: ["village-hall", "goblin-holes", "tavern"],
     mid: ["goblin-holes", "powder-shed", "wolf-kennels", "mosh-pit", "pitch-vats", "resource-silo"],

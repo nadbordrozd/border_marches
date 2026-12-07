@@ -1,0 +1,312 @@
+{
+  "pano-mint-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "mint frosting meadow, pink sky, gumdrop hills, lollipops at the edges, clear flat-topped hill and a wide syrup shore: the pink roofs and gingerbread stand out on it (trial composite)",
+    "at": "2026-12-07T19:13:05.298Z"
+  },
+  "pano-pink-a#0": {
+    "verdict": "REJECTED",
+    "notes": "pretty and on mood, but on the pink frosting ground the pink-roofed buildings and cake halls blur together in the trial composite; mint chosen for figure-ground",
+    "at": "2026-12-07T19:13:05.383Z"
+  },
+  "hall-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "Village Hall: a plump two-tier gingerbread cake with pink drips and a round door",
+    "at": "2026-12-07T19:13:05.469Z"
+  },
+  "hall-a#1": {
+    "verdict": "ACCEPTED",
+    "notes": "Town Hall: the same cake at three tiers with a cuckoo-clock gable and two side cottages",
+    "at": "2026-12-07T19:13:05.571Z"
+  },
+  "hall-a#3": {
+    "verdict": "ACCEPTED",
+    "notes": "City Hall: the grandest stage, the clock gable kept under a pink dome with a cherry and two wafer turrets",
+    "at": "2026-12-07T19:13:05.671Z"
+  },
+  "hall-a#2": {
+    "verdict": "REJECTED",
+    "notes": "a good City Hall but drops the clock gable of the Town Hall; #3 keeps it",
+    "at": "2026-12-07T19:13:05.755Z"
+  },
+  "dwell-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "Gingerbread House: iced cottage with the gingerbread man and his candy-cane spear at the door",
+    "at": "2026-12-07T19:13:05.858Z"
+  },
+  "dwell-a#2": {
+    "verdict": "REJECTED",
+    "notes": "Gingerbread House: the gingerbread man stands apart beside a cane rather than at the door; #0 reads better",
+    "at": "2026-12-07T19:13:05.947Z"
+  },
+  "dwell-a#3": {
+    "verdict": "ACCEPTED",
+    "notes": "Rock Candy Grotto: tall pink and teal crystal spires round a cave, the crystal dragon perched on top with spread wings",
+    "at": "2026-12-07T19:13:06.041Z"
+  },
+  "dwell-a#1": {
+    "verdict": "REJECTED",
+    "notes": "Rock Candy Grotto: a lumpy mound with candy debris at the cave mouth; #3 has the stronger crystal silhouette",
+    "at": "2026-12-07T19:13:06.126Z"
+  },
+  "fort-a#1": {
+    "verdict": "ACCEPTED",
+    "notes": "Gingerbread Wall: crenellated gingerbread square with pink-capped towers and the crossed-cane gate; the icing edge reads as the hill's cake board",
+    "at": "2026-12-07T19:13:06.207Z"
+  },
+  "fort-a#2": {
+    "verdict": "ACCEPTED",
+    "notes": "Sugar-Glass Keep: the same wall with a tall sugar-glass keep rising inside",
+    "at": "2026-12-07T19:13:06.292Z"
+  },
+  "fort-a#0": {
+    "verdict": "REJECTED",
+    "notes": "Candy-Cane Fence: almost all empty gingerbread slab, too flat to read as a fort stage; re-rolled as fence-b",
+    "at": "2026-12-07T19:13:06.374Z"
+  },
+  "fort-a#3": {
+    "verdict": "REJECTED",
+    "notes": "a cake palace in the wall, not the asked sugar-glass keep, and it repeats the cake halls",
+    "at": "2026-12-07T19:13:06.474Z"
+  },
+  "dwell-b#2": {
+    "verdict": "ACCEPTED",
+    "notes": "Mint Range: mint-roofed gingerbread shed, two red and white peppermint targets, the peppermint archer drawing his candy-cane bow in front",
+    "at": "2026-12-07T19:16:59.855Z"
+  },
+  "dwell-b#0": {
+    "verdict": "REJECTED",
+    "notes": "Mint Range: the swirl targets read as lollipops, not targets; #2 has rings",
+    "at": "2026-12-07T19:16:59.898Z"
+  },
+  "dwell-b#3": {
+    "verdict": "ACCEPTED",
+    "notes": "Taffy Ranch: pink barn and taffy-rope corral, the taffy cowboy on the fence with his lasso swinging over his head",
+    "at": "2026-12-07T19:16:59.941Z"
+  },
+  "dwell-b#1": {
+    "verdict": "REJECTED",
+    "notes": "Taffy Ranch: good, but the lasso is a small loop at his side; #3 shows it swinging",
+    "at": "2026-12-07T19:16:59.983Z"
+  },
+  "dwell-c#2": {
+    "verdict": "ACCEPTED",
+    "notes": "Sugarplum Bower: a spun-sugar dome of arches with lollipop flowers on an iced base, the purple sugarplum fairy hovering beside it (purple only on her)",
+    "at": "2026-12-07T19:17:00.026Z"
+  },
+  "dwell-c#0": {
+    "verdict": "REJECTED",
+    "notes": "Sugarplum Bower: thin open arches with no base, too airy to read as a building at x1",
+    "at": "2026-12-07T19:17:00.069Z"
+  },
+  "dwell-c#1": {
+    "verdict": "ACCEPTED",
+    "notes": "Gummy Den: a red gumdrop mound with green and yellow gumdrops round a dark door, the big grinning gummy bear in front at the left, lit",
+    "at": "2026-12-07T19:17:00.112Z"
+  },
+  "dwell-c#3": {
+    "verdict": "REJECTED",
+    "notes": "Gummy Den: a stronger mound but the red bear sits in the shade side and blends into the red gumdrops; #1 reads better",
+    "at": "2026-12-07T19:17:00.156Z"
+  },
+  "drill-a#2": {
+    "verdict": "ACCEPTED",
+    "notes": "Bread Oven: a pink-iced gingerbread oven with a big glowing door, a peel and a puff of steam",
+    "at": "2026-12-07T19:17:00.201Z"
+  },
+  "drill-a#0": {
+    "verdict": "REJECTED",
+    "notes": "Bread Oven: good but its glow is small; #2's warm oven door reads at x1",
+    "at": "2026-12-07T19:17:00.245Z"
+  },
+  "drill-a#1": {
+    "verdict": "ACCEPTED",
+    "notes": "Mint Press: a screw press under a peppermint wheel pressing mints into a mint tray",
+    "at": "2026-12-07T19:17:00.292Z"
+  },
+  "drill-a#3": {
+    "verdict": "REJECTED",
+    "notes": "Mint Press: a big upright peppermint wheel reads as a mill, not a press",
+    "at": "2026-12-07T19:17:00.335Z"
+  },
+  "guild-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "Magic Guild 1: two fat macarons under a pink frosting cone with a sugar star",
+    "at": "2026-12-07T19:18:31.563Z"
+  },
+  "guild-a#1": {
+    "verdict": "ACCEPTED",
+    "notes": "Magic Guild 2: the same spire a macaron taller",
+    "at": "2026-12-07T19:18:31.607Z"
+  },
+  "guild-a#2": {
+    "verdict": "ACCEPTED",
+    "notes": "Magic Guild 3: taller again, pink and mint macarons",
+    "at": "2026-12-07T19:18:31.652Z"
+  },
+  "guild-a#3": {
+    "verdict": "REJECTED",
+    "notes": "superseded by guild-b#0: no taller than level 3 (both 128 px)",
+    "at": "2026-12-07T19:21:56.117Z"
+  },
+  "econ-a#2": {
+    "verdict": "ACCEPTED",
+    "notes": "Marketplace: two sweet-shop stalls with pink and white awnings and jars of sweets",
+    "at": "2026-12-07T19:18:31.741Z"
+  },
+  "econ-a#0": {
+    "verdict": "REJECTED",
+    "notes": "Marketplace: one long stall; #2's two stalls read more as a market",
+    "at": "2026-12-07T19:18:31.785Z"
+  },
+  "econ-a#1": {
+    "verdict": "ACCEPTED",
+    "notes": "Resource Silo: round gingerbread store with a pink cone roof, pretzel logs and an ore cart",
+    "at": "2026-12-07T19:18:31.830Z"
+  },
+  "econ-a#3": {
+    "verdict": "REJECTED",
+    "notes": "Resource Silo: the white cone tip reads as a cream cake, less as a store; #1 kept",
+    "at": "2026-12-07T19:18:31.873Z"
+  },
+  "econ-b#0": {
+    "verdict": "ACCEPTED",
+    "notes": "Tavern: crooked gingerbread inn, pink iced roof, chocolate chimney and a hanging hot-cocoa mug sign",
+    "at": "2026-12-07T19:18:31.918Z"
+  },
+  "econ-b#2": {
+    "verdict": "REJECTED",
+    "notes": "Tavern: two storeys and two chimneys, busier, the mug sign smaller; #0 kept",
+    "at": "2026-12-07T19:18:31.962Z"
+  },
+  "econ-b#1": {
+    "verdict": "ACCEPTED",
+    "notes": "Bakery: a mint-awninged bake shop with a giant cherry cupcake on the roof, cookies in the window",
+    "at": "2026-12-07T19:18:32.006Z"
+  },
+  "econ-b#3": {
+    "verdict": "REJECTED",
+    "notes": "Bakery: wider and flatter, the cupcake smaller against the building; #1 kept",
+    "at": "2026-12-07T19:18:32.049Z"
+  },
+  "fence-b#2": {
+    "verdict": "ACCEPTED",
+    "notes": "Candy-Cane Fence: fence ring on the wall's icing base, the crossed-cane gate between two lollipops and a gumdrop watch hut: a real first fort stage",
+    "at": "2026-12-07T19:18:32.092Z"
+  },
+  "fence-b#0": {
+    "verdict": "REJECTED",
+    "notes": "Candy-Cane Fence: the gate is pushed to the side and the hut is small",
+    "at": "2026-12-07T19:18:32.137Z"
+  },
+  "fence-b#1": {
+    "verdict": "REJECTED",
+    "notes": "Candy-Cane Fence: good, but the hut's tall cone competes with the guild's cone",
+    "at": "2026-12-07T19:18:32.180Z"
+  },
+  "fence-b#3": {
+    "verdict": "REJECTED",
+    "notes": "Candy-Cane Fence: the gate lollipops are small and off centre",
+    "at": "2026-12-07T19:18:32.225Z"
+  },
+  "drill-b#0": {
+    "verdict": "ACCEPTED",
+    "notes": "Pulling Hooks: a gingerbread frame with two steel hooks and a loop of pink taffy",
+    "at": "2026-12-07T19:18:32.283Z"
+  },
+  "drill-b#2": {
+    "verdict": "REJECTED",
+    "notes": "Pulling Hooks: a gingerbread box; the hooks and taffy are small on top",
+    "at": "2026-12-07T19:18:32.349Z"
+  },
+  "drill-b#1": {
+    "verdict": "ACCEPTED",
+    "notes": "Shipyard: barrel-roofed pink gingerbread boathouse with a gumdrop boat on its slipway",
+    "at": "2026-12-07T19:18:32.416Z"
+  },
+  "drill-b#3": {
+    "verdict": "REJECTED",
+    "notes": "Shipyard: the brown striped roof reads as a barrel; #1 kept",
+    "at": "2026-12-07T19:18:32.473Z"
+  },
+  "harbour-a#2": {
+    "verdict": "ACCEPTED",
+    "notes": "Admiralty: iced gingerbread hall with a black licorice wheel and anchor on its front",
+    "at": "2026-12-07T19:18:32.519Z"
+  },
+  "harbour-a#0": {
+    "verdict": "REJECTED",
+    "notes": "Admiralty: the wheel sits on the roof slope; #2 has it on the front",
+    "at": "2026-12-07T19:18:32.569Z"
+  },
+  "harbour-a#1": {
+    "verdict": "ACCEPTED",
+    "notes": "Lighthouse: slim peppermint-striped tower with a glowing lantern under a pink cap",
+    "at": "2026-12-07T19:18:32.615Z"
+  },
+  "harbour-a#3": {
+    "verdict": "REJECTED",
+    "notes": "Lighthouse: squat cone; #1 is the clearer lighthouse",
+    "at": "2026-12-07T19:18:32.659Z"
+  },
+  "spec-a#2": {
+    "verdict": "ACCEPTED",
+    "notes": "The Four O'Clock: a tall gingerbread cuckoo-clock tower with candy-cane corners, pink turrets and the cuckoo at its door: the town's landmark",
+    "at": "2026-12-07T19:18:32.703Z"
+  },
+  "spec-a#0": {
+    "verdict": "REJECTED",
+    "notes": "The Four O'Clock: plainer and shorter; #2 is grander for the Keystone",
+    "at": "2026-12-07T19:18:32.746Z"
+  },
+  "spec-a#1": {
+    "verdict": "REJECTED",
+    "notes": "superseded by larder-b#2: at 128 px larger than the halls and on a board",
+    "at": "2026-12-07T19:21:56.195Z"
+  },
+  "spec-a#3": {
+    "verdict": "REJECTED",
+    "notes": "Larder: a wider slab under it and smaller jars; #1 kept",
+    "at": "2026-12-07T19:18:32.832Z"
+  },
+  "guild-b#0": {
+    "verdict": "ACCEPTED",
+    "notes": "Magic Guild 4: guild-a#2's spire two macarons taller with a sugar-glass balcony, filling 160 px: the tallest stage",
+    "at": "2026-12-07T19:21:50.155Z"
+  },
+  "guild-b#1": {
+    "verdict": "REJECTED",
+    "notes": "a candy-cane door and dripping tiers: no longer the same spire as levels 1-3",
+    "at": "2026-12-07T19:21:50.236Z"
+  },
+  "guild-b#2": {
+    "verdict": "REJECTED",
+    "notes": "orange-tinted macarons and a cottage door: off the levels 1-3 palette",
+    "at": "2026-12-07T19:21:50.312Z"
+  },
+  "guild-b#3": {
+    "verdict": "REJECTED",
+    "notes": "a swirled cone and a ring of railings: not the same roof as levels 1-3",
+    "at": "2026-12-07T19:21:50.382Z"
+  },
+  "larder-b#2": {
+    "verdict": "ACCEPTED",
+    "notes": "Larder: squat iced gingerbread pantry, chocolate-bar door, big jars of sweets and jam beside it, no board, at the economy buildings' size",
+    "at": "2026-12-07T19:21:50.455Z"
+  },
+  "larder-b#0": {
+    "verdict": "REJECTED",
+    "notes": "Larder: the jars are small; #2 kept",
+    "at": "2026-12-07T19:21:50.534Z"
+  },
+  "larder-b#1": {
+    "verdict": "REJECTED",
+    "notes": "Larder: two storeys, reads as a house",
+    "at": "2026-12-07T19:21:50.609Z"
+  },
+  "larder-b#3": {
+    "verdict": "REJECTED",
+    "notes": "Larder: an iced dome with no chocolate door, reads as a cake",
+    "at": "2026-12-07T19:21:50.682Z"
+  }
+}
