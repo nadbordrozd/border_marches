@@ -1,6 +1,7 @@
 /**
- * The town panorama view (bead border_marches-bzc.265, a prototype behind
- * `?townpano=1`, the Realm only): the faction's empty landscape with a
+ * The town panorama view (beads border_marches-bzc.265 and bzc.266): the
+ * town screen of every faction with a panorama layout (`?townpano=0` shows
+ * the old screen instead): the faction's empty landscape with a
  * sprite for every building the town has, drawn back to front at its slot
  * (src/assets/town-panorama.ts), as on the town screens of Heroes III.
  * The pieces take no pointer events: the view hit-tests the sprites'
@@ -20,13 +21,16 @@ import { assetByKey } from "../assets/manifest.ts";
 import { el, img } from "./dom.ts";
 import { hideTip, showTipAt, type TipContent } from "./tooltip.ts";
 
-/** True when the query string asks for the panorama (`?townpano=1`). */
-export function townPanoramaRequested(search: string): boolean {
+/**
+ * False when the query string turns the panorama off (`?townpano=0` or
+ * `false`, to compare with the old town screen); true otherwise.
+ */
+export function townPanoramaEnabled(search: string): boolean {
   try {
     const v = new URLSearchParams(search).get("townpano");
-    return v === "1" || v === "true";
+    return v !== "0" && v !== "false";
   } catch {
-    return false;
+    return true;
   }
 }
 
@@ -34,6 +38,8 @@ export interface PanoramaViewOptions {
   readonly layout: PanoramaLayout;
   /** The town's buildings. */
   readonly built: readonly string[];
+  /** The town has a dock: its harbour is drawn. */
+  readonly coastal?: boolean;
   /** The hover card of a building. */
   readonly tip: (building: string) => TipContent;
   /** A click on a building. */
@@ -83,9 +89,12 @@ export function townPanoramaView(opts: PanoramaViewOptions): HTMLElement {
   view.dataset["faction"] = layout.faction;
   view.append(img(`panorama-${layout.faction}-panorama`, "gm-pano-land"));
   const placed: Placed[] = [];
-  for (const piece of panoramaScene(layout, opts.built)) {
+  const scene = panoramaScene(layout, opts.built, {
+    coastal: opts.coastal === true,
+  });
+  for (const piece of scene) {
     const asset = assetByKey(piece.key);
-    const node = img(piece.key, `gm-pano-piece gm-pano-${piece.kind}`);
+    const node = img(piece.key, "gm-pano-piece");
     // A 64 px town-screen sprite stands 2 px above its canvas foot.
     const lift = piece.key.startsWith("building-") ? 2 : 0;
     const left = piece.x - asset.w / 2;
@@ -93,7 +102,7 @@ export function townPanoramaView(opts: PanoramaViewOptions): HTMLElement {
     node.style.left = pct(left, PANORAMA_W);
     node.style.top = pct(top, PANORAMA_H);
     node.style.width = pct(asset.w, PANORAMA_W);
-    node.dataset["building"] = piece.of;
+    node.dataset["building"] = piece.building;
     node.dataset["slot"] = piece.slot;
     const entry: Placed = {
       piece,
@@ -123,7 +132,8 @@ export function townPanoramaView(opts: PanoramaViewOptions): HTMLElement {
       const px = Math.floor(x - p.left);
       const py = Math.floor(y - p.top);
       if (px < 0 || py < 0 || px >= p.w || py >= p.h) continue;
-      if (p.mask === null || p.mask[py * p.w + px] === 1) return p.piece.of;
+      if (p.mask === null || p.mask[py * p.w + px] === 1)
+        return p.piece.building;
     }
     return null;
   };
@@ -135,7 +145,7 @@ export function townPanoramaView(opts: PanoramaViewOptions): HTMLElement {
     for (const p of placed)
       p.node.classList.toggle(
         "gm-pano-hot",
-        building !== null && p.piece.of === building,
+        building !== null && p.piece.building === building,
       );
     view.classList.toggle("gm-pano-pointing", building !== null);
   };

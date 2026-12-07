@@ -40,6 +40,7 @@ import {
   recruit,
   recruitAll,
   recruitAllPlan,
+  townDock,
   townIncome,
   transferStack,
 } from "../core/game/index.ts";
@@ -103,7 +104,7 @@ import {
 } from "./town-hall.ts";
 import { standInHome } from "./creature-backdrop.ts";
 import { panoramaLayout } from "../assets/town-panorama.ts";
-import { townPanoramaRequested, townPanoramaView } from "./town-panorama.ts";
+import { townPanoramaEnabled, townPanoramaView } from "./town-panorama.ts";
 import { buyShipButton } from "./town-harbour.ts";
 import type { HallGroupId, HallLayout, TileState } from "./town-hall.ts";
 import {
@@ -244,12 +245,13 @@ export function openTownScreen(host: TownHost, townId: string): Promise<void> {
     /** The building in the detail pane (kept across renders). */
     let chosen: BuildingId | null = null;
     /**
-     * The panorama prototype (bead bzc.265, `?townpano=1`, factions with a
-     * panorama: the Realm): the town opens on its panorama, and the hall
-     * (the build screen) opens from it; otherwise the classic screen.
+     * The panorama (beads bzc.265 and bzc.266; factions with a panorama
+     * layout, the Realm so far): the town opens on its panorama, and the
+     * hall (the build screen) opens from it; other factions, and
+     * `?townpano=0`, keep the classic screen.
      */
     const panoFlag =
-      typeof location !== "undefined" && townPanoramaRequested(location.search);
+      typeof location === "undefined" || townPanoramaEnabled(location.search);
     let hallOpen = false;
     const panoFor = (town: TownState) =>
       panoFlag ? panoramaLayout(town.faction) : undefined;
@@ -487,6 +489,7 @@ export function openTownScreen(host: TownHost, townId: string): Promise<void> {
               townPanoramaView({
                 layout: pano,
                 built: town.buildings,
+                coastal: townDock(state.map, town.id) !== null,
                 tip: (b) => panoramaTip(town, b),
                 onPick: pickInPanorama,
               }),
@@ -572,6 +575,7 @@ export function openTownScreen(host: TownHost, townId: string): Promise<void> {
                   townPanoramaView({
                     layout: pano,
                     built: town.buildings,
+                    coastal: townDock(state.map, town.id) !== null,
                     tip: (b) => panoramaTip(town, b),
                     onPick: pickInPanorama,
                   }),
@@ -819,7 +823,7 @@ export function openTownScreen(host: TownHost, townId: string): Promise<void> {
     };
 
     /**
-     * The panorama prototype's switch in the header: "Build" opens the
+     * The panorama's switch in the header: "Build" opens the
      * hall over the town, "Town" goes back to the panorama.
      */
     const panoSwitch = (town: TownState): HTMLButtonElement | null => {

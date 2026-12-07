@@ -143,5 +143,185 @@
     "verdict": "REJECTED",
     "notes": "stables with creature: the horse is half hidden in a dark doorway; dwell-creature-a#1 reads better",
     "at": "2026-12-07T18:21:55.010Z"
+  },
+  "castle-b#2": {
+    "verdict": "ACCEPTED",
+    "notes": "palisade: a ring of log stakes round a timber gatehouse facing the viewer, a watchtower at the left; wide and low, so fort 1 -> Keep -> Royal Castle grows on the hill",
+    "at": "2026-12-07T18:46:24.877Z"
+  },
+  "castle-b#0": {
+    "verdict": "REJECTED",
+    "notes": "palisade: the gatehouse sits at the left of a ring seen more from above; castle-b#2 faces the road",
+    "at": "2026-12-07T18:46:24.963Z"
+  },
+  "castle-b#1": {
+    "verdict": "ACCEPTED",
+    "notes": "round-table: round cream hall under a big blue dome with a golden crown; clean silhouette",
+    "at": "2026-12-07T18:46:25.044Z"
+  },
+  "castle-b#3": {
+    "verdict": "REJECTED",
+    "notes": "round-table: dormers are nice but the base flares into odd buttresses; castle-b#1 is cleaner",
+    "at": "2026-12-07T18:46:25.171Z"
+  },
+  "dwell-b#2": {
+    "verdict": "ACCEPTED",
+    "notes": "squires-hall: half-timbered hall with red shields with gold crosses and a chibi squire with his red shield at the door",
+    "at": "2026-12-07T18:46:25.257Z"
+  },
+  "dwell-b#0": {
+    "verdict": "REJECTED",
+    "notes": "squires-hall: plainer, fewer shields than dwell-b#2",
+    "at": "2026-12-07T18:46:25.338Z"
+  },
+  "dwell-b#1": {
+    "verdict": "ACCEPTED",
+    "notes": "barracks: square stone barracks, blue roof, crenellated corner towers, a chibi man-at-arms with a halberd at the door",
+    "at": "2026-12-07T18:46:25.419Z"
+  },
+  "dwell-b#3": {
+    "verdict": "REJECTED",
+    "notes": "barracks drawn as a many-towered castle: competes with the Royal Castle",
+    "at": "2026-12-07T18:46:25.501Z"
+  },
+  "drill-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "butts: a turf bank with three red-ringed straw targets and spent arrows; low and wide, an add-on beside the Archery Range",
+    "at": "2026-12-07T18:46:25.585Z"
+  },
+  "drill-a#2": {
+    "verdict": "REJECTED",
+    "notes": "butts: a fallen target and quiver make it messier than drill-a#0",
+    "at": "2026-12-07T18:46:25.662Z"
+  },
+  "drill-a#3": {
+    "verdict": "ACCEPTED",
+    "notes": "guardroom: small crenellated stone tower with a red door, a shield on its wall and a halberd rack; an add-on beside the Barracks",
+    "at": "2026-12-07T18:46:25.751Z"
+  },
+  "drill-a#1": {
+    "verdict": "REJECTED",
+    "notes": "guardroom: fine but plainer than drill-a#3 (no shield)",
+    "at": "2026-12-07T18:46:25.847Z"
+  },
+  "guild-b#2": {
+    "verdict": "ACCEPTED",
+    "notes": "magic-guild-4: the level 3 tower (same base wall, gate and gallery) a storey taller, a balcony ring and a gold star; 160 px tall against level 3's 128",
+    "at": "2026-12-07T18:46:25.932Z"
+  },
+  "guild-b#0": {
+    "verdict": "REJECTED",
+    "notes": "magic-guild-4: good, but its gallery and side balcony drift from level 3 more than guild-b#2",
+    "at": "2026-12-07T18:46:26.028Z"
+  },
+  "guild-b#1": {
+    "verdict": "REJECTED",
+    "notes": "magic-guild-4: the top gallery is narrower and plainer than level 3's; guild-b#2 keeps it",
+    "at": "2026-12-07T18:46:26.115Z"
+  },
+  "guild-b#3": {
+    "verdict": "REJECTED",
+    "notes": "magic-guild-4: the tower body tapers into a cone of stone; less like level 3 than guild-b#2",
+    "at": "2026-12-07T18:46:26.193Z"
+  },
+  "spec-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "chapel-of-oaths: slim white chapel with a blue steeple and a golden sword on its tip, stained glass; narrow, fits beside the keep",
+    "at": "2026-12-07T18:46:52.253Z"
+  },
+  "spec-a#2": {
+    "verdict": "REJECTED",
+    "notes": "chapel-of-oaths: wider half-timbered chapel; spec-a#0 is slimmer and its sword finial reads better",
+    "at": "2026-12-07T18:46:52.319Z"
+  },
+  "spec-a#1": {
+    "verdict": "ACCEPTED",
+    "notes": "friary: cream stone friary with a bell cote and a chibi tonsured friar with his golden staff at the door; compact",
+    "at": "2026-12-07T18:46:52.390Z"
+  },
+  "spec-a#3": {
+    "verdict": "REJECTED",
+    "notes": "friary: an L-shaped wing makes it wider than spec-a#1 for no gain",
+    "at": "2026-12-07T18:46:52.467Z"
+  },
+  "econ-b#2": {
+    "verdict": "ACCEPTED",
+    "notes": "tithe-barn: gambrel-roofed timber barn with a lean-to, big golden hay bales and grain sacks at the open doors; reads as a barn, not the tavern",
+    "at": "2026-12-07T18:47:55.162Z"
+  },
+  "econ-b#0": {
+    "verdict": "REJECTED",
+    "notes": "tithe-barn: a half-timbered house with a dormer, too like the tavern; econ-b#2 reads as a barn",
+    "at": "2026-12-07T18:47:55.255Z"
+  },
+  "econ-b#1": {
+    "verdict": "ACCEPTED",
+    "notes": "resource-silo: round stone store with a timber gallery under a plain blue cone, a cart of ore and a log stack; the gallery keeps it apart from the guild's starry tower",
+    "at": "2026-12-07T18:47:55.342Z"
+  },
+  "econ-b#3": {
+    "verdict": "REJECTED",
+    "notes": "resource-silo: squat with a dormer, too like Magic Guild level 1",
+    "at": "2026-12-07T18:47:55.424Z"
+  },
+  "harbour-a#2": {
+    "verdict": "ACCEPTED",
+    "notes": "admiralty: blue-roofed harbour hall with a big golden anchor on its gable and a round blue-coned side tower; grander than the plain houses",
+    "at": "2026-12-07T18:49:54.947Z"
+  },
+  "harbour-a#0": {
+    "verdict": "REJECTED",
+    "notes": "admiralty: good, but without harbour-a#2's tower it reads as one more town house",
+    "at": "2026-12-07T18:49:54.990Z"
+  },
+  "harbour-a#1": {
+    "verdict": "ACCEPTED",
+    "notes": "lighthouse: red and white striped tower, glowing lantern under a blue cap, stone base; slim",
+    "at": "2026-12-07T18:49:55.033Z"
+  },
+  "harbour-a#3": {
+    "verdict": "REJECTED",
+    "notes": "lighthouse: fewer stripes and a lopsided stone base; harbour-a#1 reads better",
+    "at": "2026-12-07T18:49:55.077Z"
+  },
+  "drill-b#2": {
+    "verdict": "REJECTED",
+    "notes": "tiltyard: scattered props (a crate, a dummy, a stand) instead of one jousting list",
+    "at": "2026-12-07T18:49:55.120Z"
+  },
+  "drill-b#1": {
+    "verdict": "REJECTED",
+    "notes": "shipyard: the shed is cut by the right edge and loose debris floats beside the slipway",
+    "at": "2026-12-07T18:49:55.163Z"
+  },
+  "drill-b#3": {
+    "verdict": "REJECTED",
+    "notes": "shipyard: cut by the top and right edges, a corner of water drawn under it",
+    "at": "2026-12-07T18:49:55.208Z"
+  },
+  "drill-b#0": {
+    "verdict": "REJECTED",
+    "notes": "tiltyard: good look, but the tent and the lance racks are cut by the canvas edges; drill-c#0 re-rolled it whole",
+    "at": "2026-12-07T18:51:44.407Z"
+  },
+  "drill-c#0": {
+    "verdict": "ACCEPTED",
+    "notes": "tiltyard: two red and white tilt barriers, one hung with little shields, and a striped tent; whole, low and wide, an add-on beside the Stables",
+    "at": "2026-12-07T18:51:44.456Z"
+  },
+  "drill-c#2": {
+    "verdict": "REJECTED",
+    "notes": "tiltyard: a full tournament ground with a stall and round targets; busier, and the targets echo the Butts",
+    "at": "2026-12-07T18:51:44.506Z"
+  },
+  "drill-c#1": {
+    "verdict": "ACCEPTED",
+    "notes": "shipyard: half-timbered boat shed under a red-brown roof, a half-built boat on the slipway, a crane and planks; whole",
+    "at": "2026-12-07T18:51:44.554Z"
+  },
+  "drill-c#3": {
+    "verdict": "REJECTED",
+    "notes": "shipyard: a blue roof with a broken-looking dormer hole; drill-c#1 reads cleaner",
+    "at": "2026-12-07T18:51:44.603Z"
   }
 }

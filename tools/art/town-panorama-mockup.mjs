@@ -1,16 +1,17 @@
 #!/usr/bin/env node
-// Composited mock-ups of the town panorama (bead border_marches-bzc.265):
-// the faction's empty panorama with the sprites of a set of built
-// buildings drawn at their slots, back to front, exactly as the town
+// Composited mock-ups of the town panorama (beads border_marches-bzc.265,
+// bzc.266): the faction's empty panorama with the sprites of a set of
+// built buildings drawn at their slots, back to front, exactly as the town
 // screen composes them (src/assets/town-panorama.ts panoramaScene).
 //
 //   node tools/art/town-panorama-mockup.mjs [--out <dir>] [--faction humans] [--scale 2]
 //
 // Writes <stage>.png (native) and <stage>-x<scale>.png for the stages
-// "empty" (nothing built), "start" (the start buildings), "mid" (a mid-game
-// town) and "full" (everything), plus "growth.png": the guild, the keep
-// and the hall at each stage side by side on the panorama's ground.
-// Reads only files under public/; no network.
+// "empty" (nothing built), "start" (the faction's start buildings), "mid"
+// (a mid-game town; both listed in TOWNS below), "full" (everything but the harbour: an inland town) and
+// "coastal" (everything, the harbour on the bank), plus
+// "growth-x<scale>.png": each family's stages side by side on the
+// panorama's ground. Reads only files under public/; no network.
 import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
@@ -26,7 +27,7 @@ const flag = (name, fallback) => {
 };
 const faction = flag("faction", "humans");
 const scale = Number(flag("scale", "2"));
-const out = path.resolve(flag("out", path.join(ROOT, ".orchestration/screens/bzc265/mockups")));
+const out = path.resolve(flag("out", path.join(ROOT, ".orchestration", "screens", "town-panorama", faction)));
 
 const layout = panoramaLayout(faction);
 if (layout === undefined) throw new Error(`no panorama layout for ${faction}`);
@@ -37,7 +38,7 @@ function fileOf(key) {
   if (pano !== null) return `assets/towns/panorama/${faction}/${pano[1]}.png`;
   const building = new RegExp(`^building-${faction}-(.+)$`).exec(key);
   if (building !== null) return `assets/towns/buildings/${faction}/${building[1]}.png`;
-  return `assets/units/${key}.png`;
+  throw new Error(`not a panorama or building key: ${key}`);
 }
 
 const cache = new Map();
@@ -60,11 +61,11 @@ function trimmed(raster) {
   return maxX < 0 ? raster : crop(raster, minX, minY, maxX - minX + 1, maxY - minY + 1);
 }
 
-function compose(built) {
+function compose(built, coastal) {
   const canvas = decodePng(fs.readFileSync(path.join(ROOT, "public", fileOf(`panorama-${faction}-panorama`))));
   // As the town screen places them (src/ui/town-panorama.ts): a 64 px
   // town-screen sprite stands 2 px above its canvas foot.
-  for (const piece of panoramaScene(layout, built)) {
+  for (const piece of panoramaScene(layout, built, { coastal })) {
     const sprite = load(piece.key);
     const lift = piece.key.startsWith("building-") ? 2 : 0;
     composite(canvas, sprite, Math.round(piece.x - sprite.width / 2), piece.y - sprite.height + lift);
@@ -73,19 +74,28 @@ function compose(built) {
 }
 
 const all = layout.slots.flatMap((s) => s.stages.map((st) => st.building));
+// The start and mid-game towns of each faction's mock-ups (its start
+// buildings, FACTION_*.md section 9, and a town of about week 3). A
+// faction not listed shows only the common buildings it has.
+const TOWNS = {
+  humans: {
+    start: ["village-hall", "tavern", "squires-hall"],
+    mid: ["squires-hall", "archery-range", "butts", "barracks", "guardroom", "resource-silo"],
+  },
+};
+const common = ["village-hall", "town-hall", "tavern", "marketplace", "fort-1", "fort-2", "magic-guild-1", "magic-guild-2"];
+const town = TOWNS[faction] ?? { start: ["village-hall", "tavern"], mid: [] };
 const STAGES = {
-  empty: [],
-  start: ["village-hall", "tavern", "squires-hall"],
-  mid: [
-    "village-hall", "town-hall", "tavern", "squires-hall", "archery-range", "butts",
-    "fort-1", "fort-2", "barracks", "marketplace", "magic-guild-1", "magic-guild-2",
-  ],
-  full: all,
+  empty: [[], false],
+  start: [town.start, false],
+  mid: [[...common, ...town.mid].filter((b) => all.includes(b)), false],
+  full: [all, false],
+  coastal: [all, true],
 };
 
 fs.mkdirSync(out, { recursive: true });
-for (const [stage, built] of Object.entries(STAGES)) {
-  const raster = compose(built);
+for (const [stage, [built, coastal]] of Object.entries(STAGES)) {
+  const raster = compose(built, coastal);
   fs.writeFileSync(path.join(out, `${stage}.png`), encodePng(raster));
   fs.writeFileSync(path.join(out, `${stage}-x${scale}.png`), encodePng(scaleNearest(raster, scale)));
   console.log(`${stage}: ${built.length} building(s) -> ${path.join(out, `${stage}-x${scale}.png`)}`);
@@ -94,9 +104,7 @@ for (const [stage, built] of Object.entries(STAGES)) {
 // Growth: each family's stages side by side on a strip of the panorama's ground.
 const families = layout.slots.filter((s) => s.stages.length > 1);
 const strips = families.map((slot) => {
-  const sprites = slot.stages.map((st) =>
-    trimmed(load(stageKey(faction, st))),
-  );
+  const sprites = slot.stages.map((st) => trimmed(load(stageKey(faction, st))));
   const width = sprites.reduce((w, s) => w + s.width + 12, 12);
   const height = Math.max(...sprites.map((s) => s.height)) + 16;
   const pano = load(`panorama-${faction}-panorama`);

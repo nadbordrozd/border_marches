@@ -335,42 +335,109 @@ Ironclad Board repeated the Dry Dock's iron hull (asked again with "No boat,
 no hull"). The Dry Dock's stone trough is the dock itself, not a slab under
 a building. 8 calls, US$0.66.
 
-## Town panorama, Realm feasibility (bzc.265)
+## Town panorama (bzc.265, bzc.266)
 
-Exploration set `art/sets/town-panorama` (not yet approved by the user):
-a Heroes III-style town screen, one empty landscape per faction with a
-transparent sprite per building, drawn at fixed slots back to front by
-what is built. Prototype behind `?townpano=1` (Realm only); layout and
-scene in `src/assets/town-panorama.ts`, mock-ups by
-`node tools/art/town-panorama-mockup.mjs`.
+Canonical since bead bzc.266 (the direction approved by the orchestrator
+on the user's request; the user may overrule). The town screen of every
+faction with a panorama is a Heroes III-style panorama: one empty
+landscape per faction with a transparent sprite per building, drawn at
+fixed slots back to front by what is built; the hall (the build screen)
+opens from it with "Build". Factions without a panorama keep the old
+screen, and `?townpano=0` shows the old screen for any faction. Set
+`art/sets/town-panorama`; layouts in `src/assets/panoramas/<faction>.ts`,
+the scene in `src/assets/town-panorama.ts`, the view in
+`src/ui/town-panorama.ts`, mock-ups by
+`node tools/art/town-panorama-mockup.mjs [--faction <id>] [--out <dir>]`.
 
 - **Panorama**: `generate-image-v2`, opaque, 640 x 320 (shown at x2 on
   1280 px, x2.6 on 1920 px), layers `style`, `light-south-west`,
-  `class-town-panorama`, style image the Realm map town with
+  `class-town-panorama`, style image the faction's map town with
   `color_palette: false` and the colours as hex in the subject: a sky, far
-  hills, a flat-topped hill in the back centre for the keep, a road up to
-  it, open lawns, trees only at the edges, a stream at the front.
-  US$0.15 a take. Pixen (low top-down) drew a village of little houses in
-  both takes despite "no buildings": rejected.
+  hills, a flat-topped hill in the back centre for the fort, a road up to
+  it, open lawns, trees only at the edges, a stream at the front right for
+  the harbour. US$0.15 a take. Pixen (low top-down) drew a village of
+  little houses in both takes despite "no buildings": rejected.
 - **Buildings**: `generate-image-v2`, transparent, layers `style`,
-  `light-south-west`, `class-pano-building`, style image the Realm map
-  town (`color_palette: true`); 128 x 128 (96 x 96 for small ones, 64 x 128
-  for a tower) returns 4 candidates for US$0.08, the same pixel size as the
-  panorama. A list in order ("each image a different one of these, two
-  takes of each") gives two buildings a call. Sprites are cropped to their
-  opaque box; the bottom row stands on the slot.
+  `light-south-west`, `class-pano-building`, style image the faction's map
+  town (`color_palette: true`); 128 x 128 (96 x 96 for small ones and
+  add-ons, 64 x 128 or 64 x 160 for a tower) returns 4 candidates for
+  US$0.08, the same pixel size as the panorama. A list in order ("each
+  image a different one of these 2 ..., two takes of each in this order:
+  A (...); B (...); A; B") gives two buildings a call. The whole prompt
+  must stay under 2,000 characters, and `class-pano-building` already
+  forbids flags, banners and pennants: do not ask for them. Sprites are
+  cropped to their opaque box (a `crop` step); the bottom row stands on
+  the slot. Ask for "whole and inside the image with an empty margin all
+  round" for wide low things (a tiltyard, a shipyard): the first takes
+  were cut by the canvas edges.
 - **Growth**: one call with the stages in order ("the same hall at a
   different stage: ...") keeps the body: Village, Town and City Hall,
   Keep and Royal Castle, Magic Guild levels 1-4 asked as a third, half,
-  three quarters and all of the image tall. Guild levels 3 and 4 came out
-  the same height (4 adds a balcony).
-- **Creatures**: generated into the dwelling ("a small chibi dragonslayer
-  standing on the roof ridge", "a white horse looking out of the door")
-  read well at the building's scale. Pasting the 56-88 px unit sprites
-  beside a dwelling made the creatures as tall as the buildings: dropped.
-- Buildings without a panorama sprite yet fall back to their 64 x 64
+  three quarters and all of the image tall. A stage that comes out no
+  taller than the one before is re-rolled alone on a taller canvas with
+  the previous stage as a `references` take ("draw this same tower ...
+  grown one storey taller"): the Realm's guild level 4 (`guild-b`,
+  64 x 160, 154 px against level 3's 128).
+- **Creatures**: generated into the dwelling ("a small chibi squire ...
+  at the door", "a white horse looking out of the door", "a small chibi
+  dragonslayer standing on the roof ridge") read well at the building's
+  scale. Pasting the 56-88 px unit sprites beside a dwelling made the
+  creatures as tall as the buildings: dropped.
+- **Drills** are add-ons: their own low sprite (the Realm's Butts a turf
+  bank with targets, Guardroom a little guard tower, Tiltyard a striped
+  tilt barrier and tent) on a slot anchored to the dwelling's slot
+  (`addOnTo`), so it always stands beside it and is hovered and clicked on
+  its own.
+- **Harbour** buildings stand on the stream at the front right, on
+  `coastal` slots drawn only in a town with a dock (`townDock`).
+- Buildings without a panorama sprite fall back to their 64 x 64
   `chunky-buildings` sprite, which shares the style but is smaller and
-  seen a little more from above.
+  seen a little more from above: a stop-gap while a faction is drawn.
+
+Realm: the landscape and 26 sprites. bzc.266 drew the Palisade, Round
+Table, Chapel of Oaths, Friary (with its friar), Squires' Hall (squire),
+Barracks (man-at-arms), Butts, Guardroom, Tiltyard, Tithe Barn, Resource
+Silo, Shipyard, Admiralty and Lighthouse and a taller guild level 4 in 9
+calls (US$0.73). Every building has a slot and its own sprite; the full
+town covers the meadow with buildings overlapping like Heroes III's, each
+still readable and hoverable.
+
+### Adding a faction's panorama (data only)
+
+1. **Landscape**: in `art/sets/town-panorama/recipes.json` add a recipe
+   like `pano-town-a` with the faction's map town as the style image (a
+   `shared` entry like `realmTown`) and its colours in the subject; keep
+   the flat-topped hill in the back centre, the road, open lawns, trees
+   only at the edges and a stream at the front right. Accept one take and
+   add the output `public/assets/towns/panorama/<faction>/panorama.png`
+   (640 x 320, no steps).
+2. **Buildings**: recipes as above (a `shared` style image like
+   `realmBuild` from the faction's map town), two buildings a call, for
+   every building of the tree (FACTION_*.md section 9): the three fort
+   stages, the four guild levels, the Drills and the harbour included.
+   Review each on `sheet` contact sheets, `accept` or `reject` it with a
+   reason, and add one output per sprite,
+   `public/assets/towns/panorama/<faction>/<name>.png`, with a `crop` step
+   to the take's opaque box; `bake`.
+3. **Layout**: copy `src/assets/panoramas/humans.ts` to
+   `src/assets/panoramas/<faction>.ts`. `sprites` lists every derived file
+   and its size; `slots` holds each building family once, lowest stage
+   first, with the tree's ids (`fort-1` to `fort-3`, `magic-guild-1` to
+   `magic-guild-4`, the halls); a Drill gets `addOnTo: "<dwelling slot>"`
+   and x, y offsets from it, a harbour building `coastal: true`. x is the
+   sprite's centre and y its bottom row, in panorama pixels: the fort on
+   the hill (about y 150), the harbour on the stream, an add-on within
+   110 px of its dwelling.
+4. **Register** it in `PANORAMA_LAYOUTS` in `src/assets/town-panorama.ts`
+   (one import, one entry). The town screen and the asset manifest pick it
+   up, and `tests/assets/town-panorama.test.ts` checks every layout: each
+   tree building slotted once, harbour slots coastal, Drills beside their
+   dwelling, families growing, every sprite drawn and in the manifest.
+5. **Look**: `node tools/art/town-panorama-mockup.mjs --faction <id>`
+   writes the empty, start, mid, full (inland) and coastal mock-ups and
+   the growth strips (add the faction's start and mid-game towns to the
+   script's `TOWNS` table). Move slots until every building reads, then
+   check the town screen in the browser at 1280 x 800 and 1920 x 1080.
 
 ## Inventory
 
@@ -382,6 +449,7 @@ scene in `src/assets/town-panorama.ts`, mock-ups by
 | Level towns (Lost World, goblin; levels 1-3), neutral village | 88 x 96, 96 x 100, 96 x 104; 72 x 72 | `chunky-towns` | `public/assets/towns/{dinosaur,goblin}-city-{1,2,3}.png`, `village.png` | `townAsset(obj)`, the Lost World town screen |
 | Building sprite, one per building of each tree (25 x 6) | 64 x 64 | `chunky-buildings` | `public/assets/towns/buildings/<faction>/<building>.png` | `buildingArt(faction, building)` |
 | Town-screen backdrop, one per faction | 256 x 224 (shown x2) | `town-backdrops` | `public/assets/towns/backdrops/<faction>.png` | `townBackdrop(faction)` |
+| Town panorama: landscape and one sprite per building (the Realm) | 640 x 320; sprites cropped, 31-128 x 59-154 | `town-panorama` | `public/assets/towns/panorama/<faction>/{panorama,<building>}.png` | `panoramaLayout(faction)`, `panoramaScene` |
 
 The lookups are in `src/assets/town-art.ts`; the data lists (building ids per
 faction, fort and Keystone buildings) are in `src/assets/town-buildings.ts`.

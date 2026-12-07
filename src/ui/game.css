@@ -3859,7 +3859,7 @@
   align-self: flex-start;
 }
 
-/* ------------------------- town panorama (bead bzc.265, ?townpano=1) */
+/* --------------- town panorama (beads bzc.265, bzc.266; ?townpano=0 off) */
 
 /* The panorama fills what the header and the foot leave, at 2:1. */
 .gm-town-pano-main {

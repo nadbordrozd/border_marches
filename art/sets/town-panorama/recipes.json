@@ -2,8 +2,8 @@
   "set": "town-panorama",
   "bead": "border_marches-bzc.265",
   "class": "towns",
-  "exploration": true,
-  "_doc": "Feasibility test of a Heroes-style town panorama for the Realm (bead bzc.265): one empty wide landscape (640x320, shown at x2 or x3) and separate transparent building sprites in the same pixel size, composited at fixed slots back to front by what is built; growth stages (Magic Guild levels, Keep and Royal Castle) and dwellings with their creature. Exploration set: the panorama direction is not yet approved by the user. Class contract: docs/art/classes/towns.md. Recipes are never edited after generation: add a new id (new seed) instead. '@name' values come from shared.",
+  "exploration": false,
+  "_doc": "Feasibility test of a Heroes-style town panorama for the Realm (bead bzc.265): one empty wide landscape (640x320, shown at x2 or x3) and separate transparent building sprites in the same pixel size, composited at fixed slots back to front by what is built; growth stages (Magic Guild levels, Keep and Royal Castle) and dwellings with their creature. Canonical since bead bzc.266 (direction approved by the orchestrator on the user's request; the user may overrule): bzc.266 drew the Realm's remaining buildings, the drills as add-ons beside their dwelling, the harbour on the stream bank and a taller Magic Guild level 4. Class contract: docs/art/classes/towns.md. Recipes are never edited after generation: add a new id (new seed) instead. '@name' values come from shared.",
   "shared": {
     "realmTown": {
       "file": "art/masters/chunky-towns/realm-fort-s1-0.png",
@@ -197,6 +197,163 @@
       "noBackground": true,
       "styleImage": "@realmBuild",
       "styleOptions": "@pal"
+    },
+    {
+      "fragments": [
+        "style",
+        "light-south-west",
+        "class-pano-building"
+      ],
+      "noBackground": true,
+      "styleImage": "@realmBuild",
+      "styleOptions": "@pal",
+      "id": "castle-b",
+      "concept": "FORT 1 and KEYSTONE: Palisade (the castle slot's first stage) and Round Table, two takes each (bzc.266)",
+      "width": 128,
+      "height": 128,
+      "seed": 266101,
+      "subject": "Subject: each image a different one of these 2 storybook kingdom buildings, two takes of each in this order: Palisade (a small wooden hill fort: a ring of sharpened log stakes, a chunky timber gatehouse with a red-brown roof over an open gate and a little timber watchtower, the full image width and only a third of its height, empty space above it); Round Table (a grand round cream stone hall with tall arched windows, a big blue dome with a golden crown on top, three quarters of the image width); Palisade; Round Table. Colours: cream limestone #e6d8b4 with #b3a07a shadows, white plaster, dark brown timbers, roofs blue #2f6fd0 with #1f4a8f shadows or red-brown #a8492f.",
+      "negative": "people, character"
+    },
+    {
+      "fragments": [
+        "style",
+        "light-south-west",
+        "class-pano-building"
+      ],
+      "noBackground": true,
+      "styleImage": "@realmBuild",
+      "styleOptions": "@pal",
+      "id": "spec-a",
+      "concept": "SPECIAL and DWELLING: Chapel of Oaths, Friary with its Friar at the door, two takes each (bzc.266)",
+      "width": 128,
+      "height": 128,
+      "seed": 266201,
+      "subject": "Subject: each image a different one of these 2 storybook kingdom buildings, two takes of each in this order: Chapel of Oaths (a small white plaster chapel with a tall pointed blue steeple topped by a golden sword, half the width of the image and filling its height); Friary (a cosy cream stone friary with a red-brown roof, a little bell cote with a bronze bell, and a small chibi bald friar in a grey-beige hooded robe with a golden staff at its door, three quarters of the image width); Chapel of Oaths; Friary. Colours: cream limestone #e6d8b4 with #b3a07a shadows, white plaster, dark brown timbers, roofs blue #2f6fd0 with #1f4a8f shadows or red-brown #a8492f."
+    },
+    {
+      "fragments": [
+        "style",
+        "light-south-west",
+        "class-pano-building"
+      ],
+      "noBackground": true,
+      "styleImage": "@realmBuild",
+      "styleOptions": "@pal",
+      "id": "dwell-b",
+      "concept": "DWELLINGS with their creature: Squires' Hall (T1) and Barracks (T3), two takes each (bzc.266)",
+      "width": 128,
+      "height": 128,
+      "seed": 266301,
+      "subject": "Subject: each image a different one of these 2 storybook kingdom buildings, two takes of each in this order: Squires' Hall (a half-timbered hall, red-brown roof, red shields with gold crosses on its front, a small chibi squire in a steel cap and red tunic with a red shield at the door, three quarters of the image width); Barracks (a square cream stone barracks with a blue roof and crenellated corners, a small chibi man-at-arms in a kettle helmet and red tabard with a halberd at the door, three quarters of the image width); Squires' Hall; Barracks. Colours: cream limestone #e6d8b4 with #b3a07a shadows, white plaster, dark brown timbers, roofs blue #2f6fd0 with #1f4a8f shadows or red-brown #a8492f."
+    },
+    {
+      "fragments": [
+        "style",
+        "light-south-west",
+        "class-pano-building"
+      ],
+      "noBackground": true,
+      "styleImage": "@realmBuild",
+      "styleOptions": "@pal",
+      "id": "econ-b",
+      "concept": "ECONOMY: Tithe Barn and Resource Silo, two takes each (bzc.266)",
+      "width": 96,
+      "height": 96,
+      "seed": 266401,
+      "subject": "Subject: each image a different one of these 2 storybook kingdom buildings, two takes of each in this order: Tithe Barn (a big timber barn with a red-brown roof and wide open doors, golden hay bales and sacks of grain in front, the full image width); Resource Silo (a round cream stone storehouse with a blue cone roof beside a stack of logs and a little cart of grey ore, three quarters of the image width); Tithe Barn; Resource Silo. Colours: cream limestone #e6d8b4 with #b3a07a shadows, white plaster, dark brown timbers, roofs blue #2f6fd0 with #1f4a8f shadows or red-brown #a8492f.",
+      "negative": "people, character"
+    },
+    {
+      "fragments": [
+        "style",
+        "light-south-west",
+        "class-pano-building"
+      ],
+      "noBackground": true,
+      "styleImage": "@realmBuild",
+      "styleOptions": "@pal",
+      "id": "drill-a",
+      "concept": "DRILLS as add-ons: Butts (beside the Archery Range) and Guardroom (beside the Barracks), two takes each (bzc.266)",
+      "width": 96,
+      "height": 96,
+      "seed": 266501,
+      "subject": "Subject: each image a different one of these 2 storybook kingdom buildings, two takes of each in this order: Butts (an archery practice ground: a long low grassy earth bank with three round straw targets with red rings standing in front of it, the full image width and only a third of its height); Guardroom (a small square cream stone guard tower with crenellations, a red door and a rack of halberds beside it, half the width of the image and three quarters of its height); Butts; Guardroom. Colours: cream limestone #e6d8b4 with #b3a07a shadows, white plaster, dark brown timbers, roofs blue #2f6fd0 with #1f4a8f shadows or red-brown #a8492f.",
+      "negative": "people, character"
+    },
+    {
+      "fragments": [
+        "style",
+        "light-south-west",
+        "class-pano-building"
+      ],
+      "noBackground": true,
+      "styleImage": "@realmBuild",
+      "styleOptions": "@pal",
+      "id": "drill-b",
+      "concept": "DRILL and HARBOUR: Tiltyard (beside the Stables) and Shipyard (on the stream bank), two takes each (bzc.266)",
+      "width": 96,
+      "height": 96,
+      "seed": 266601,
+      "subject": "Subject: each image a different one of these 2 storybook kingdom buildings, two takes of each in this order: Tiltyard (a jousting list: a long low wooden tilt barrier painted in red and white stripes with a small red and white striped tent at one end, the full image width and only a third of its height); Shipyard (a timber slipway at the water's edge with a half-built wooden boat on a cradle, a little wooden crane and a stack of planks, the full image width); Tiltyard; Shipyard. Colours: cream limestone #e6d8b4 with #b3a07a shadows, white plaster, dark brown timbers, roofs blue #2f6fd0 with #1f4a8f shadows or red-brown #a8492f.",
+      "negative": "people, character"
+    },
+    {
+      "fragments": [
+        "style",
+        "light-south-west",
+        "class-pano-building"
+      ],
+      "noBackground": true,
+      "styleImage": "@realmBuild",
+      "styleOptions": "@pal",
+      "id": "harbour-a",
+      "concept": "HARBOUR: Admiralty and Lighthouse on the stream bank, two takes each (bzc.266)",
+      "width": 96,
+      "height": 96,
+      "seed": 266701,
+      "subject": "Subject: each image a different one of these 2 storybook kingdom buildings, two takes of each in this order: Admiralty (a handsome cream stone harbour office with a blue roof, a big golden anchor over its door, three quarters of the image width); Lighthouse (a slim round lighthouse tower in red and white stripes with a glowing yellow lantern room under a dark blue cap, on a small stone base, a third of the image width and filling its height); Admiralty; Lighthouse. Colours: cream limestone #e6d8b4 with #b3a07a shadows, white plaster, dark brown timbers, roofs blue #2f6fd0 with #1f4a8f shadows or red-brown #a8492f.",
+      "negative": "people, character"
+    },
+    {
+      "fragments": [
+        "style",
+        "light-south-west",
+        "class-pano-building"
+      ],
+      "noBackground": true,
+      "styleImage": "@realmBuild",
+      "styleOptions": "@pal",
+      "id": "guild-b",
+      "concept": "MAGIC GUILD level 4 re-roll, taller than level 3 (bzc.266): a taller canvas, level 3 as the reference",
+      "width": 64,
+      "height": 160,
+      "seed": 266801,
+      "references": [
+        {
+          "take": "guild-a#2",
+          "usage": "the Magic Guild at level 3: draw this same tower, the same base wall, gate, colours and pixel size, grown one storey taller"
+        }
+      ],
+      "subject": "Subject: each image the same chubby round cream stone wizard tower, the Magic Guild at its last and tallest stage: a crenellated base wall with an arched gate, four storeys of cream stone with arched lit windows, a timber gallery and a small balcony, and a tall blue starry pointed cone roof with a golden star on its tip; the tower fills the whole height of the image and stands on the bottom edge. Colours: cream limestone #e6d8b4 with #b3a07a shadows, white plaster, dark brown timbers, roofs blue #2f6fd0 with #1f4a8f shadows or red-brown #a8492f.",
+      "negative": "people, character"
+    },
+    {
+      "fragments": [
+        "style",
+        "light-south-west",
+        "class-pano-building"
+      ],
+      "noBackground": true,
+      "styleImage": "@realmBuild",
+      "styleOptions": "@pal",
+      "id": "drill-c",
+      "concept": "RE-ROLL Tiltyard and Shipyard, whole inside the image (drill-b's touched the edges) (bzc.266)",
+      "width": 96,
+      "height": 96,
+      "seed": 266602,
+      "subject": "Subject: each image a different one of these 2 storybook kingdom buildings, two takes of each in this order: Tiltyard (a jousting list: a low red and white striped wooden tilt barrier with a small striped tent at its right end, compact, whole and inside the image with an empty margin all round); Shipyard (one small timber boat shed with a red-brown roof on a short wooden slipway with a half-built wooden boat on it, compact, whole and inside the image with an empty margin all round); Tiltyard; Shipyard. Colours: cream limestone #e6d8b4 with #b3a07a shadows, white plaster, dark brown timbers, roofs blue #2f6fd0 with #1f4a8f shadows or red-brown #a8492f.",
+      "negative": "people, character, water, debris"
     }
   ],
   "outputs": [
@@ -274,18 +431,18 @@
     },
     {
       "path": "public/assets/towns/panorama/humans/magic-guild-4.png",
-      "from": "guild-a#3",
+      "from": "guild-b#2",
       "steps": [
         {
           "op": "crop",
-          "x": 1,
+          "x": 0,
           "y": 0,
-          "width": 62,
-          "height": 128
+          "width": 64,
+          "height": 154
         }
       ],
-      "width": 62,
-      "height": 128
+      "width": 64,
+      "height": 154
     },
     {
       "path": "public/assets/towns/panorama/humans/slayers-lodge.png",
@@ -406,6 +563,216 @@
       ],
       "width": 114,
       "height": 127
+    },
+    {
+      "path": "public/assets/towns/panorama/humans/palisade.png",
+      "from": "castle-b#2",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 8,
+          "y": 49,
+          "width": 113,
+          "height": 72
+        }
+      ],
+      "width": 113,
+      "height": 72
+    },
+    {
+      "path": "public/assets/towns/panorama/humans/round-table.png",
+      "from": "castle-b#1",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 8,
+          "y": 4,
+          "width": 112,
+          "height": 121
+        }
+      ],
+      "width": 112,
+      "height": 121
+    },
+    {
+      "path": "public/assets/towns/panorama/humans/squires-hall.png",
+      "from": "dwell-b#2",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 2,
+          "y": 3,
+          "width": 124,
+          "height": 120
+        }
+      ],
+      "width": 124,
+      "height": 120
+    },
+    {
+      "path": "public/assets/towns/panorama/humans/barracks.png",
+      "from": "dwell-b#1",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 6,
+          "y": 6,
+          "width": 118,
+          "height": 119
+        }
+      ],
+      "width": 118,
+      "height": 119
+    },
+    {
+      "path": "public/assets/towns/panorama/humans/butts.png",
+      "from": "drill-a#0",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 10,
+          "y": 19,
+          "width": 79,
+          "height": 59
+        }
+      ],
+      "width": 79,
+      "height": 59
+    },
+    {
+      "path": "public/assets/towns/panorama/humans/guardroom.png",
+      "from": "drill-a#3",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 10,
+          "y": 7,
+          "width": 73,
+          "height": 81
+        }
+      ],
+      "width": 73,
+      "height": 81
+    },
+    {
+      "path": "public/assets/towns/panorama/humans/chapel-of-oaths.png",
+      "from": "spec-a#0",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 28,
+          "y": 1,
+          "width": 74,
+          "height": 126
+        }
+      ],
+      "width": 74,
+      "height": 126
+    },
+    {
+      "path": "public/assets/towns/panorama/humans/friary.png",
+      "from": "spec-a#1",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 9,
+          "y": 17,
+          "width": 105,
+          "height": 107
+        }
+      ],
+      "width": 105,
+      "height": 107
+    },
+    {
+      "path": "public/assets/towns/panorama/humans/tithe-barn.png",
+      "from": "econ-b#2",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 7,
+          "y": 10,
+          "width": 82,
+          "height": 78
+        }
+      ],
+      "width": 82,
+      "height": 78
+    },
+    {
+      "path": "public/assets/towns/panorama/humans/resource-silo.png",
+      "from": "econ-b#1",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 11,
+          "y": 8,
+          "width": 76,
+          "height": 78
+        }
+      ],
+      "width": 76,
+      "height": 78
+    },
+    {
+      "path": "public/assets/towns/panorama/humans/admiralty.png",
+      "from": "harbour-a#2",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 8,
+          "y": 7,
+          "width": 80,
+          "height": 82
+        }
+      ],
+      "width": 80,
+      "height": 82
+    },
+    {
+      "path": "public/assets/towns/panorama/humans/lighthouse.png",
+      "from": "harbour-a#1",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 33,
+          "y": 8,
+          "width": 31,
+          "height": 81
+        }
+      ],
+      "width": 31,
+      "height": 81
+    },
+    {
+      "path": "public/assets/towns/panorama/humans/tiltyard.png",
+      "from": "drill-c#0",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 7,
+          "y": 11,
+          "width": 80,
+          "height": 72
+        }
+      ],
+      "width": 80,
+      "height": 72
+    },
+    {
+      "path": "public/assets/towns/panorama/humans/shipyard.png",
+      "from": "drill-c#1",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 7,
+          "y": 7,
+          "width": 82,
+          "height": 82
+        }
+      ],
+      "width": 82,
+      "height": 82
     }
   ]
 }
