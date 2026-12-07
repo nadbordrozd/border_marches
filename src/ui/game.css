@@ -3858,3 +3858,131 @@
 .gm-hall-link.gm-guild-open {
   align-self: flex-start;
 }
+
+/* ------------------------- town panorama (bead bzc.265, ?townpano=1) */
+
+/* The panorama fills what the header and the foot leave, at 2:1. */
+.gm-town-pano-main {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 6px 10px 8px;
+}
+
+.gm-town-pano-stage {
+  flex: 1;
+  min-height: 0;
+  container-type: size;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.gm-pano {
+  position: relative;
+  width: min(100cqw, 200cqh);
+  aspect-ratio: 2 / 1;
+  overflow: hidden;
+  box-shadow:
+    0 0 0 1px var(--gm-ink),
+    0 0 0 3px var(--gm-trim-dark),
+    0 0 0 4px var(--gm-ink);
+  image-rendering: pixelated;
+}
+
+.gm-pano-land,
+.gm-pano-piece {
+  position: absolute;
+  height: auto;
+  image-rendering: pixelated;
+  pointer-events: none;
+}
+
+.gm-pano-land {
+  inset: 0;
+  width: 100%;
+}
+
+.gm-pano-pointing {
+  cursor: pointer;
+}
+
+/* The hovered building lights up, its outline kept. */
+.gm-pano-piece.gm-pano-hot {
+  filter: brightness(1.18) drop-shadow(0 0 2px rgb(255 236 170 / 90%));
+}
+
+/* The foot: the dwellings beside the garrison and the visiting hero. */
+.gm-town-pano-foot {
+  flex: none;
+  display: flex;
+  gap: 10px;
+  align-items: stretch;
+}
+
+.gm-town-pano-foot .gm-town-stock {
+  flex: 0 0 300px;
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 4px 8px;
+}
+
+.gm-town-pano-foot .gm-town-stock .gm-rule {
+  display: none;
+}
+
+.gm-town-pano-foot .gm-dwell-grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.gm-town-pano-foot .gm-dwell {
+  padding: 2px 3px 3px;
+}
+
+.gm-town-pano-foot .gm-dwell-pic.gm-home {
+  width: 100%;
+}
+
+.gm-town-pano-foot .gm-dwell-portrait {
+  width: 44px;
+  height: 44px;
+}
+
+/* The names and the weekly growth live in each cell's card. */
+.gm-town-pano-foot .gm-dwell-name,
+.gm-town-pano-foot .gm-dwell-growth {
+  display: none;
+}
+
+.gm-town-pano-foot .gm-town-armies {
+  flex: 1;
+  min-width: 0;
+}
+
+.gm-town-pano-foot .gm-town-army-row {
+  grid-template-columns: 84px minmax(0, 1fr);
+}
+
+.gm-town-pano-foot .gm-town-armies .hs-army-slot {
+  height: 78px;
+}
+
+.gm-town-pano-foot .gm-town-army-lead {
+  height: 80px;
+}
+
+/* The hall over the panorama: the panorama, small, above the dwellings. */
+.gm-town-pano-thumb {
+  flex: none;
+  margin: 4px;
+}
+
+.gm-town-pano-thumb .gm-pano {
+  width: 100%;
+}

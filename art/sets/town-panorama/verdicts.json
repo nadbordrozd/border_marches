@@ -1,0 +1,147 @@
+{
+  "pano-town-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "picked panorama: flat-topped hill in the back centre for the keep, road up to it, open lawns left, right and front, oaks only at the edges, a stream at the front right; chunky flat colours, black outlines, true 1x pixels (pixel-size.mjs); reads like the adventure map",
+    "at": "2026-12-07T18:19:19.014Z"
+  },
+  "pano-town-b#0": {
+    "verdict": "REJECTED",
+    "notes": "usable but plainer: flat ground with no texture, the hill reads less as a plateau and the road does not reach it; pano-town-a picked",
+    "at": "2026-12-07T18:19:19.061Z"
+  },
+  "pano-back-a#0": {
+    "verdict": "REJECTED",
+    "notes": "forests fill a third of the width at each side, leaving too little open lawn for the buildings; the road runs off the hill's side",
+    "at": "2026-12-07T18:19:19.108Z"
+  },
+  "pano-pixen-a#0": {
+    "verdict": "REJECTED",
+    "notes": "Pixen ignored 'no buildings': a top-down village of little houses, ponds and plateaus, not a front view",
+    "at": "2026-12-07T18:19:19.156Z"
+  },
+  "pano-pixen-b#0": {
+    "verdict": "REJECTED",
+    "notes": "Pixen ignored 'no buildings': a top-down village with a castle and fields; wrong camera",
+    "at": "2026-12-07T18:19:19.202Z"
+  },
+  "castle-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "keep: fat round cream keep, crenellations, big blue cone with a dormer; the same keep as castle-a#3's, so fort 2 -> 3 reads as growth",
+    "at": "2026-12-07T18:19:49.592Z"
+  },
+  "castle-a#3": {
+    "verdict": "ACCEPTED",
+    "notes": "royal-castle: castle-a#0's keep grown into a walled castle with gatehouse and blue-coned towers; clean, no ground",
+    "at": "2026-12-07T18:19:49.718Z"
+  },
+  "castle-a#1": {
+    "verdict": "REJECTED",
+    "notes": "royal castle stuffed with red-roofed town houses: busier and reads as a whole town, not the keep grown",
+    "at": "2026-12-07T18:19:49.795Z"
+  },
+  "castle-a#2": {
+    "verdict": "REJECTED",
+    "notes": "keep with timber lean-tos and a lower crenellation: drifts from the royal castle's keep",
+    "at": "2026-12-07T18:19:49.868Z"
+  },
+  "guild-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "magic-guild-1: one squat storey under the starry blue cone",
+    "at": "2026-12-07T18:19:49.942Z"
+  },
+  "guild-a#1": {
+    "verdict": "ACCEPTED",
+    "notes": "magic-guild-2: the same tower with a second storey and a lit window",
+    "at": "2026-12-07T18:19:50.019Z"
+  },
+  "guild-a#2": {
+    "verdict": "ACCEPTED",
+    "notes": "magic-guild-3: three storeys with a timber gallery; gains a crenellated base wall, a slight body change from level 2 but the growth reads",
+    "at": "2026-12-07T18:19:50.093Z"
+  },
+  "guild-a#3": {
+    "verdict": "ACCEPTED",
+    "notes": "magic-guild-4: tallest, a balcony, the same base as level 3; the four stages read as one tower growing",
+    "at": "2026-12-07T18:19:50.175Z"
+  },
+  "dwell-a#2": {
+    "verdict": "ACCEPTED",
+    "notes": "slayers-lodge: plump stone lodge, green horned dragon skull over the door, dormers; the cuter of the two",
+    "at": "2026-12-07T18:19:50.257Z"
+  },
+  "dwell-a#0": {
+    "verdict": "REJECTED",
+    "notes": "slayers-lodge: fine but plainer, smaller skull than dwell-a#2",
+    "at": "2026-12-07T18:19:50.330Z"
+  },
+  "dwell-a#1": {
+    "verdict": "ACCEPTED",
+    "notes": "archery-range: open timber shed with bow racks, two straw targets at its right",
+    "at": "2026-12-07T18:19:50.405Z"
+  },
+  "dwell-a#3": {
+    "verdict": "REJECTED",
+    "notes": "archery-range: targets at the left of a narrower shed; dwell-a#1 reads better",
+    "at": "2026-12-07T18:19:50.482Z"
+  },
+  "econ-a#2": {
+    "verdict": "ACCEPTED",
+    "notes": "marketplace: two blue-and-white striped stalls with crates, barrels and sacks; the richer of the two",
+    "at": "2026-12-07T18:21:54.365Z"
+  },
+  "econ-a#0": {
+    "verdict": "REJECTED",
+    "notes": "marketplace: emptier stalls than econ-a#2",
+    "at": "2026-12-07T18:21:54.416Z"
+  },
+  "econ-a#1": {
+    "verdict": "ACCEPTED",
+    "notes": "tavern: crooked half-timbered inn, warm lit windows, fat stone chimney, a big tankard sign on a post",
+    "at": "2026-12-07T18:21:54.472Z"
+  },
+  "econ-a#3": {
+    "verdict": "REJECTED",
+    "notes": "tavern: good shingles but darker windows and the sign is smaller than econ-a#1's",
+    "at": "2026-12-07T18:21:54.524Z"
+  },
+  "hall-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "village-hall: plump half-timbered hall with a bell turret",
+    "at": "2026-12-07T18:21:54.578Z"
+  },
+  "hall-a#1": {
+    "verdict": "ACCEPTED",
+    "notes": "town-hall: hall-a#0 grown a storey with a clock tower; reads as the same hall",
+    "at": "2026-12-07T18:21:54.644Z"
+  },
+  "hall-a#2": {
+    "verdict": "ACCEPTED",
+    "notes": "city-hall: grand cream stone hall, clock tower under a big blue dome; the three halls read as one building growing",
+    "at": "2026-12-07T18:21:54.709Z"
+  },
+  "hall-a#3": {
+    "verdict": "REJECTED",
+    "notes": "city-hall: ringed with blue-domed towers it reads as a second castle beside the Royal Castle",
+    "at": "2026-12-07T18:21:54.770Z"
+  },
+  "dwell-creature-a#2": {
+    "verdict": "ACCEPTED",
+    "notes": "slayers-lodge with creature: a chibi dragonslayer (red plume, big sword) standing on the roof ridge, dragon skull over the door; the user's 'phoenix on its tower' effect generated in one take",
+    "at": "2026-12-07T18:21:54.831Z"
+  },
+  "dwell-creature-a#0": {
+    "verdict": "REJECTED",
+    "notes": "slayers-lodge with creature: the knight is good but the lodge is a plain cottage, the skull small",
+    "at": "2026-12-07T18:21:54.889Z"
+  },
+  "dwell-creature-a#1": {
+    "verdict": "ACCEPTED",
+    "notes": "stables with creature: half-timbered stable, a white horse in a red caparison at the open door",
+    "at": "2026-12-07T18:21:54.951Z"
+  },
+  "dwell-creature-a#3": {
+    "verdict": "REJECTED",
+    "notes": "stables with creature: the horse is half hidden in a dark doorway; dwell-creature-a#1 reads better",
+    "at": "2026-12-07T18:21:55.010Z"
+  }
+}

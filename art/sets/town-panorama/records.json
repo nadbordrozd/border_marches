@@ -1,0 +1,684 @@
+{
+  "pano-town-a": {
+    "id": "pano-town-a",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "f32d2cde-41e6-4e90-b64e-e8d0aef87c4b",
+    "submittedAt": "2026-12-07T18:10:35.249Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-town-panorama.txt",
+          "text": "Class: one wide empty landscape panorama for a fantasy strategy game's town screen, like the town screens of Heroes of Might and Magic III, seen from the front and a little above. The sky and a far horizon fill the top third; below them a broad open ground plane rises gently towards the back, with flat empty lawns spread across the whole width where toy buildings will be placed later. Chunky flat colours with one shadow tone, low detail, calm and quiet like a game map ground; trees only at the far left and right edges."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: a wide empty valley of a sunny storybook kingdom with no buildings at all. Top third: light blue sky #8ccbf0 with two chunky white clouds; on the horizon soft blue-green rolling hills #6f9f6a and one far pale blue mountain. Below: a broad bright meadow #8ab85c with #6f9a48 shadows that rises to a wide low flat-topped grassy hill in the back centre; flat empty lawns to its left and right and across the front; a pale dirt road #c9a86a winds from the bottom centre up to the hilltop; a small blue stream #4a90d0 runs across the front right corner under a few reeds; round green oak trees #3f7d45 only at the far left and right edges. Lit from the left."
+        }
+      ],
+      "style_image": {
+        "source": "file art/masters/chunky-towns/realm-fort-s1-0.png sha256 dbc3377e6114e446d8758777178c5bc2586e999dfab61df44585381c25733691",
+        "usage": "copy the thick outline, the pixel size, the flat shading with one shadow tone and the chunky rounded toy-like shapes only; not the layout and not the buildings"
+      },
+      "image_size": {
+        "width": 640,
+        "height": 320
+      },
+      "no_background": false,
+      "seed": 265101,
+      "style_options": {
+        "color_palette": false,
+        "outline": true,
+        "detail": true,
+        "shading": true
+      },
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one wide empty landscape panorama for a fantasy strategy game's town screen, like the town screens of Heroes of Might and Magic III, seen from the front and a little above. The sky and a far horizon fill the top third; below them a broad open ground plane rises gently towards the back, with flat empty lawns spread across the whole width where toy buildings will be placed later. Chunky flat colours with one shadow tone, low detail, calm and quiet like a game map ground; trees only at the far left and right edges. Subject: a wide empty valley of a sunny storybook kingdom with no buildings at all. Top third: light blue sky #8ccbf0 with two chunky white clouds; on the horizon soft blue-green rolling hills #6f9f6a and one far pale blue mountain. Below: a broad bright meadow #8ab85c with #6f9a48 shadows that rises to a wide low flat-topped grassy hill in the back centre; flat empty lawns to its left and right and across the front; a pale dirt road #c9a86a winds from the bottom centre up to the hilltop; a small blue stream #4a90d0 runs across the front right corner under a few reeds; round green oak trees #3f7d45 only at the far left and right edges. Lit from the left. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, building, house, castle, tower, town, village, ruins, people, character, animal, border, user interface, sun, moon."
+    },
+    "at": "2026-12-07T18:12:15.122Z",
+    "usageUsd": 0.15,
+    "candidates": [
+      {
+        "file": "pano-town-a-0.png",
+        "sha256": "5016eecf300182adb7001afb8e5d07c7f0366bc84e81eea0308df176dcb99e15",
+        "width": 640,
+        "height": 320
+      }
+    ]
+  },
+  "pano-pixen-a": {
+    "id": "pano-pixen-a",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-8d57f358-da32-4bbd-a6f3-622becf52c4e",
+    "submittedAt": "2026-12-07T18:13:12.097Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "fragments/class-town-panorama.txt",
+          "text": "Class: one wide empty landscape panorama for a fantasy strategy game's town screen, like the town screens of Heroes of Might and Magic III, seen from the front and a little above. The sky and a far horizon fill the top third; below them a broad open ground plane rises gently towards the back, with flat empty lawns spread across the whole width where toy buildings will be placed later. Chunky flat colours with one shadow tone, low detail, calm and quiet like a game map ground; trees only at the far left and right edges."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: a wide empty valley of a sunny storybook kingdom with no buildings at all. Top third: light blue sky #8ccbf0 with two chunky white clouds; on the horizon soft blue-green rolling hills #6f9f6a and one far pale blue mountain. Below: a broad bright meadow #8ab85c with #6f9a48 shadows that rises to a wide low flat-topped grassy hill in the back centre; flat empty lawns to its left and right and across the front; a pale dirt road #c9a86a winds from the bottom centre up to the hilltop; a small blue stream #4a90d0 runs across the front right corner under a few reeds; round green oak trees #3f7d45 only at the far left and right edges. Lit from the left."
+        }
+      ],
+      "image_size": {
+        "width": 640,
+        "height": 320
+      },
+      "no_background": false,
+      "seed": 265301,
+      "outline": "selective outline",
+      "detail": "low detail",
+      "view": "low top-down",
+      "description": "Class: one wide empty landscape panorama for a fantasy strategy game's town screen, like the town screens of Heroes of Might and Magic III, seen from the front and a little above. The sky and a far horizon fill the top third; below them a broad open ground plane rises gently towards the back, with flat empty lawns spread across the whole width where toy buildings will be placed later. Chunky flat colours with one shadow tone, low detail, calm and quiet like a game map ground; trees only at the far left and right edges. Subject: a wide empty valley of a sunny storybook kingdom with no buildings at all. Top third: light blue sky #8ccbf0 with two chunky white clouds; on the horizon soft blue-green rolling hills #6f9f6a and one far pale blue mountain. Below: a broad bright meadow #8ab85c with #6f9a48 shadows that rises to a wide low flat-topped grassy hill in the back centre; flat empty lawns to its left and right and across the front; a pale dirt road #c9a86a winds from the bottom centre up to the hilltop; a small blue stream #4a90d0 runs across the front right corner under a few reeds; round green oak trees #3f7d45 only at the far left and right edges. Lit from the left. Must not include: building, house, castle, tower, town, village, ruins, people, character, animal, text, letters, frame, border, user interface, sun, moon, platform, platformer level, soil layer, dirt strip, earth cross-section, cloud with face."
+    },
+    "at": "2026-12-07T18:13:12.099Z",
+    "usageUsd": 0.011142129924562243,
+    "candidates": [
+      {
+        "file": "pano-pixen-a-0.png",
+        "sha256": "96376fc8d04cdc54d3ff448cd885d0c8c68af22a9cb0e00ac7af9f47fa2d5059",
+        "width": 640,
+        "height": 320
+      }
+    ]
+  },
+  "pano-pixen-b": {
+    "id": "pano-pixen-b",
+    "status": "DONE",
+    "endpoint": "create-image-pixen",
+    "jobId": "sync-e66fef81-0b25-4d7e-acb2-41870f380612",
+    "submittedAt": "2026-12-07T18:14:10.807Z",
+    "request": {
+      "endpoint": "create-image-pixen",
+      "layers": [
+        {
+          "source": "fragments/class-town-panorama.txt",
+          "text": "Class: one wide empty landscape panorama for a fantasy strategy game's town screen, like the town screens of Heroes of Might and Magic III, seen from the front and a little above. The sky and a far horizon fill the top third; below them a broad open ground plane rises gently towards the back, with flat empty lawns spread across the whole width where toy buildings will be placed later. Chunky flat colours with one shadow tone, low detail, calm and quiet like a game map ground; trees only at the far left and right edges."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: a wide empty valley of a sunny storybook kingdom with no buildings at all. Top third: light blue sky #8ccbf0 with two chunky white clouds; on the horizon soft blue-green rolling hills #6f9f6a and one far pale blue mountain. Below: a broad bright meadow #8ab85c with #6f9a48 shadows that rises to a wide low flat-topped grassy hill in the back centre; flat empty lawns to its left and right and across the front; a pale dirt road #c9a86a winds from the bottom centre up to the hilltop; a small blue stream #4a90d0 runs across the front right corner under a few reeds; round green oak trees #3f7d45 only at the far left and right edges. Lit from the left."
+        }
+      ],
+      "image_size": {
+        "width": 640,
+        "height": 320
+      },
+      "no_background": false,
+      "seed": 265302,
+      "outline": "selective outline",
+      "detail": "low detail",
+      "view": "low top-down",
+      "description": "Class: one wide empty landscape panorama for a fantasy strategy game's town screen, like the town screens of Heroes of Might and Magic III, seen from the front and a little above. The sky and a far horizon fill the top third; below them a broad open ground plane rises gently towards the back, with flat empty lawns spread across the whole width where toy buildings will be placed later. Chunky flat colours with one shadow tone, low detail, calm and quiet like a game map ground; trees only at the far left and right edges. Subject: a wide empty valley of a sunny storybook kingdom with no buildings at all. Top third: light blue sky #8ccbf0 with two chunky white clouds; on the horizon soft blue-green rolling hills #6f9f6a and one far pale blue mountain. Below: a broad bright meadow #8ab85c with #6f9a48 shadows that rises to a wide low flat-topped grassy hill in the back centre; flat empty lawns to its left and right and across the front; a pale dirt road #c9a86a winds from the bottom centre up to the hilltop; a small blue stream #4a90d0 runs across the front right corner under a few reeds; round green oak trees #3f7d45 only at the far left and right edges. Lit from the left. Must not include: building, house, castle, tower, town, village, ruins, people, character, animal, text, letters, frame, border, user interface, sun, moon, platform, platformer level, soil layer, dirt strip, earth cross-section, cloud with face."
+    },
+    "at": "2026-12-07T18:14:10.808Z",
+    "usageUsd": 0.011236595948537192,
+    "candidates": [
+      {
+        "file": "pano-pixen-b-0.png",
+        "sha256": "ae182fd9fec96809c3db1bc6e4f5ff82ea36a6b5dc500080d5527e8d2c9a18da",
+        "width": 640,
+        "height": 320
+      }
+    ]
+  },
+  "pano-town-b": {
+    "id": "pano-town-b",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "aabdb4aa-0ddb-4266-9ce0-124da97deec1",
+    "submittedAt": "2026-12-07T18:14:26.014Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-town-panorama.txt",
+          "text": "Class: one wide empty landscape panorama for a fantasy strategy game's town screen, like the town screens of Heroes of Might and Magic III, seen from the front and a little above. The sky and a far horizon fill the top third; below them a broad open ground plane rises gently towards the back, with flat empty lawns spread across the whole width where toy buildings will be placed later. Chunky flat colours with one shadow tone, low detail, calm and quiet like a game map ground; trees only at the far left and right edges."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: a wide empty valley of a sunny storybook kingdom with no buildings at all. Top third: light blue sky #8ccbf0 with two chunky white clouds; on the horizon soft blue-green rolling hills #6f9f6a and one far pale blue mountain. Below: a broad bright meadow #8ab85c with #6f9a48 shadows that rises to a wide low flat-topped grassy hill in the back centre; flat empty lawns to its left and right and across the front; a pale dirt road #c9a86a winds from the bottom centre up to the hilltop; a small blue stream #4a90d0 runs across the front right corner under a few reeds; round green oak trees #3f7d45 only at the far left and right edges. Lit from the left."
+        }
+      ],
+      "style_image": {
+        "source": "file art/masters/chunky-towns/realm-fort-s1-0.png sha256 dbc3377e6114e446d8758777178c5bc2586e999dfab61df44585381c25733691",
+        "usage": "copy the thick outline, the pixel size, the flat shading with one shadow tone and the chunky rounded toy-like shapes only; not the layout and not the buildings"
+      },
+      "image_size": {
+        "width": 640,
+        "height": 320
+      },
+      "no_background": false,
+      "seed": 265102,
+      "style_options": {
+        "color_palette": false,
+        "outline": true,
+        "detail": true,
+        "shading": true
+      },
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one wide empty landscape panorama for a fantasy strategy game's town screen, like the town screens of Heroes of Might and Magic III, seen from the front and a little above. The sky and a far horizon fill the top third; below them a broad open ground plane rises gently towards the back, with flat empty lawns spread across the whole width where toy buildings will be placed later. Chunky flat colours with one shadow tone, low detail, calm and quiet like a game map ground; trees only at the far left and right edges. Subject: a wide empty valley of a sunny storybook kingdom with no buildings at all. Top third: light blue sky #8ccbf0 with two chunky white clouds; on the horizon soft blue-green rolling hills #6f9f6a and one far pale blue mountain. Below: a broad bright meadow #8ab85c with #6f9a48 shadows that rises to a wide low flat-topped grassy hill in the back centre; flat empty lawns to its left and right and across the front; a pale dirt road #c9a86a winds from the bottom centre up to the hilltop; a small blue stream #4a90d0 runs across the front right corner under a few reeds; round green oak trees #3f7d45 only at the far left and right edges. Lit from the left. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, building, house, castle, tower, town, village, ruins, people, character, animal, border, user interface, sun, moon."
+    },
+    "at": "2026-12-07T18:15:54.407Z",
+    "usageUsd": 0.15,
+    "candidates": [
+      {
+        "file": "pano-town-b-0.png",
+        "sha256": "cc0a38084b9af2719d5cb55c1c4d388df3fa10c46b8485a6b439d1f1cc0ee8ab",
+        "width": 640,
+        "height": 320
+      }
+    ]
+  },
+  "castle-a": {
+    "id": "castle-a",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "e0dcf980-fee1-4aec-a568-21491ad5baec",
+    "submittedAt": "2026-12-07T18:15:27.277Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-pano-building.txt",
+          "text": "Class: one single cute building for a fantasy strategy game's town panorama, a chunky toy model seen from the front and a little above, its front and one side and its roof, like a building on the town screen of Heroes of Might and Magic III. Big rounded toy-like shapes, a thick dark outline, saturated flat colours with one shadow tone, low detail, one oversized signature feature. Whole, standing upright on its own base line at the bottom of the image, alone on a transparent background with nothing under it."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: each image a different one of these 2 stages of one storybook castle, two takes of each in this order: Keep (one fat round cream stone keep tower with crenellations, a big blue cone roof and an arched door, standing alone, half the width of the image); Royal Castle (the same fat round keep with its big blue cone roof, now grown into a castle: a thick crenellated front wall with a gatehouse, two smaller round corner towers with blue cones, filling the whole width); Keep; Royal Castle. Colours: cream limestone #e6d8b4 with #b3a07a shadows, white plaster with dark brown timbers, roofs tabard blue #2f6fd0 with #1f4a8f shadows or warm red-brown #a8492f."
+        }
+      ],
+      "style_image": {
+        "source": "file art/masters/chunky-towns/realm-fort-s1-0.png sha256 dbc3377e6114e446d8758777178c5bc2586e999dfab61df44585381c25733691",
+        "usage": "copy the palette, the thick dark outline, the pixel size and the chunky rounded toy-like shapes of its houses and towers; not the layout: draw only the one building described"
+      },
+      "image_size": {
+        "width": 128,
+        "height": 128
+      },
+      "no_background": true,
+      "seed": 265401,
+      "style_options": {
+        "color_palette": true,
+        "outline": true,
+        "detail": true,
+        "shading": true
+      },
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one single cute building for a fantasy strategy game's town panorama, a chunky toy model seen from the front and a little above, its front and one side and its roof, like a building on the town screen of Heroes of Might and Magic III. Big rounded toy-like shapes, a thick dark outline, saturated flat colours with one shadow tone, low detail, one oversized signature feature. Whole, standing upright on its own base line at the bottom of the image, alone on a transparent background with nothing under it. Subject: each image a different one of these 2 stages of one storybook castle, two takes of each in this order: Keep (one fat round cream stone keep tower with crenellations, a big blue cone roof and an arched door, standing alone, half the width of the image); Royal Castle (the same fat round keep with its big blue cone roof, now grown into a castle: a thick crenellated front wall with a gatehouse, two smaller round corner towers with blue cones, filling the whole width); Keep; Royal Castle. Colours: cream limestone #e6d8b4 with #b3a07a shadows, white plaster with dark brown timbers, roofs tabard blue #2f6fd0 with #1f4a8f shadows or warm red-brown #a8492f. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, ground plate, platform, grass, soil disc, island, cast shadow, path, second building, town, flag, banner, pennant, sun, moon, people, character."
+    },
+    "at": "2026-12-07T18:16:49.987Z",
+    "candidates": [
+      {
+        "file": "castle-a-0.png",
+        "sha256": "f666582ecbaf6214ae9182af03526942606c5da97941cccb501c8bb32e9fdea9",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "file": "castle-a-1.png",
+        "sha256": "c7553b13f409b5fb44d714c82fc66433aa34eb5f1839276743819b8fbd60cf91",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "file": "castle-a-2.png",
+        "sha256": "9b58c093cd56b407adf1683f05d3c6d7963fa4828b78d107e4d0f987cad1025b",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "file": "castle-a-3.png",
+        "sha256": "f922b43948af8b620e7672cacd2cb4735858b9aa2fa693817e8eb612899104c0",
+        "width": 128,
+        "height": 128
+      }
+    ]
+  },
+  "pano-back-a": {
+    "id": "pano-back-a",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "8b8baef1-340c-42f9-b7ab-99df274d9512",
+    "submittedAt": "2026-12-07T18:15:54.576Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-town-panorama.txt",
+          "text": "Class: one wide empty landscape panorama for a fantasy strategy game's town screen, like the town screens of Heroes of Might and Magic III, seen from the front and a little above. The sky and a far horizon fill the top third; below them a broad open ground plane rises gently towards the back, with flat empty lawns spread across the whole width where toy buildings will be placed later. Chunky flat colours with one shadow tone, low detail, calm and quiet like a game map ground; trees only at the far left and right edges."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: a wide empty valley of a sunny storybook kingdom with no buildings at all. Top third: light blue sky #8ccbf0 with two chunky white clouds; on the horizon soft blue-green rolling hills #6f9f6a and one far pale blue mountain. Below: a broad bright meadow #8ab85c with #6f9a48 shadows that rises to a wide low flat-topped grassy hill in the back centre; flat empty lawns to its left and right and across the front; a pale dirt road #c9a86a winds from the bottom centre up to the hilltop; a small blue stream #4a90d0 runs across the front right corner under a few reeds; round green oak trees #3f7d45 only at the far left and right edges. Lit from the left."
+        }
+      ],
+      "style_image": {
+        "source": "file art/masters/town-backdrops/realm-backdrop-a-0.png sha256 75ba3276e4991e45ed2a864be550c54b050ac9d86ad8c9a451335c3dc355a981",
+        "usage": "copy the palette, the outline thickness, the flat shading and the pixel size only; not the layout"
+      },
+      "image_size": {
+        "width": 640,
+        "height": 320
+      },
+      "no_background": false,
+      "seed": 265201,
+      "style_options": {
+        "color_palette": true,
+        "outline": true,
+        "detail": true,
+        "shading": true
+      },
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one wide empty landscape panorama for a fantasy strategy game's town screen, like the town screens of Heroes of Might and Magic III, seen from the front and a little above. The sky and a far horizon fill the top third; below them a broad open ground plane rises gently towards the back, with flat empty lawns spread across the whole width where toy buildings will be placed later. Chunky flat colours with one shadow tone, low detail, calm and quiet like a game map ground; trees only at the far left and right edges. Subject: a wide empty valley of a sunny storybook kingdom with no buildings at all. Top third: light blue sky #8ccbf0 with two chunky white clouds; on the horizon soft blue-green rolling hills #6f9f6a and one far pale blue mountain. Below: a broad bright meadow #8ab85c with #6f9a48 shadows that rises to a wide low flat-topped grassy hill in the back centre; flat empty lawns to its left and right and across the front; a pale dirt road #c9a86a winds from the bottom centre up to the hilltop; a small blue stream #4a90d0 runs across the front right corner under a few reeds; round green oak trees #3f7d45 only at the far left and right edges. Lit from the left. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, building, house, castle, tower, town, village, ruins, people, character, animal, border, user interface, sun, moon."
+    },
+    "at": "2026-12-07T18:17:57.992Z",
+    "usageUsd": 0.15,
+    "candidates": [
+      {
+        "file": "pano-back-a-0.png",
+        "sha256": "3a55da72902eb029233c75a1fafd9a33cac2646e43b27be15b1edd9f374e6f38",
+        "width": 640,
+        "height": 320
+      }
+    ]
+  },
+  "guild-a": {
+    "id": "guild-a",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "325c8849-d69f-42a0-a22b-074d5830060e",
+    "submittedAt": "2026-12-07T18:16:50.123Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-pano-building.txt",
+          "text": "Class: one single cute building for a fantasy strategy game's town panorama, a chunky toy model seen from the front and a little above, its front and one side and its roof, like a building on the town screen of Heroes of Might and Magic III. Big rounded toy-like shapes, a thick dark outline, saturated flat colours with one shadow tone, low detail, one oversized signature feature. Whole, standing upright on its own base line at the bottom of the image, alone on a transparent background with nothing under it."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: each image the same chubby round cream stone wizard tower with a tall blue starry pointed cone roof and a tiny arched door, at a different stage, in this order: Level 1 (one short storey, the tower only a third of the image tall, empty space above it); Level 2 (two storeys, half of the image tall); Level 3 (three storeys, three quarters of the image tall); Level 4 (four storeys and a small balcony, filling the image). Every tower stands on the bottom edge of the image. Colours: cream limestone #e6d8b4 with #b3a07a shadows, white plaster with dark brown timbers, roofs tabard blue #2f6fd0 with #1f4a8f shadows or warm red-brown #a8492f."
+        }
+      ],
+      "style_image": {
+        "source": "file art/masters/chunky-towns/realm-fort-s1-0.png sha256 dbc3377e6114e446d8758777178c5bc2586e999dfab61df44585381c25733691",
+        "usage": "copy the palette, the thick dark outline, the pixel size and the chunky rounded toy-like shapes of its houses and towers; not the layout: draw only the one building described"
+      },
+      "image_size": {
+        "width": 64,
+        "height": 128
+      },
+      "no_background": true,
+      "seed": 265501,
+      "style_options": {
+        "color_palette": true,
+        "outline": true,
+        "detail": true,
+        "shading": true
+      },
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one single cute building for a fantasy strategy game's town panorama, a chunky toy model seen from the front and a little above, its front and one side and its roof, like a building on the town screen of Heroes of Might and Magic III. Big rounded toy-like shapes, a thick dark outline, saturated flat colours with one shadow tone, low detail, one oversized signature feature. Whole, standing upright on its own base line at the bottom of the image, alone on a transparent background with nothing under it. Subject: each image the same chubby round cream stone wizard tower with a tall blue starry pointed cone roof and a tiny arched door, at a different stage, in this order: Level 1 (one short storey, the tower only a third of the image tall, empty space above it); Level 2 (two storeys, half of the image tall); Level 3 (three storeys, three quarters of the image tall); Level 4 (four storeys and a small balcony, filling the image). Every tower stands on the bottom edge of the image. Colours: cream limestone #e6d8b4 with #b3a07a shadows, white plaster with dark brown timbers, roofs tabard blue #2f6fd0 with #1f4a8f shadows or warm red-brown #a8492f. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, ground plate, platform, grass, soil disc, island, cast shadow, path, second building, town, flag, banner, pennant, sun, moon, people, character."
+    },
+    "at": "2026-12-07T18:18:07.180Z",
+    "usageUsd": 0.08086492066913181,
+    "candidates": [
+      {
+        "file": "guild-a-0.png",
+        "sha256": "128b8790a5050ae91678375d16fe8f7ea2443092afde44097a571da64a4c7677",
+        "width": 64,
+        "height": 128
+      },
+      {
+        "file": "guild-a-1.png",
+        "sha256": "07fd59a7b956533ac9b6d4b972d2de0ed1ba5f50a0af73efd4767251c2ef6060",
+        "width": 64,
+        "height": 128
+      },
+      {
+        "file": "guild-a-2.png",
+        "sha256": "a032ecb40c00b8ac7fb1c64f670244fb0b3bbb5221a30339ea8ca1dbbcd09dc7",
+        "width": 64,
+        "height": 128
+      },
+      {
+        "file": "guild-a-3.png",
+        "sha256": "0fe378ea2c51121e2d758388e41a4c721dd16fba23f057e994e1c86aa94706b6",
+        "width": 64,
+        "height": 128
+      }
+    ]
+  },
+  "dwell-a": {
+    "id": "dwell-a",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "8a86a828-37ef-4013-b693-18369e102c18",
+    "submittedAt": "2026-12-07T18:18:07.350Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-pano-building.txt",
+          "text": "Class: one single cute building for a fantasy strategy game's town panorama, a chunky toy model seen from the front and a little above, its front and one side and its roof, like a building on the town screen of Heroes of Might and Magic III. Big rounded toy-like shapes, a thick dark outline, saturated flat colours with one shadow tone, low detail, one oversized signature feature. Whole, standing upright on its own base line at the bottom of the image, alone on a transparent background with nothing under it."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: each image a different one of these 2 storybook kingdom buildings, two takes of each in this order: Slayers' Lodge (a stout cream stone hunting lodge with a steep red-brown roof and a giant green dragon skull mounted over the big door, filling the image); Archery Range (a small open timber shed with a red-brown roof, two round straw archery targets with red rings standing beside it, half the width of the image); Slayers' Lodge; Archery Range. Colours: cream limestone #e6d8b4 with #b3a07a shadows, white plaster with dark brown timbers, roofs tabard blue #2f6fd0 with #1f4a8f shadows or warm red-brown #a8492f."
+        }
+      ],
+      "style_image": {
+        "source": "file art/masters/chunky-towns/realm-fort-s1-0.png sha256 dbc3377e6114e446d8758777178c5bc2586e999dfab61df44585381c25733691",
+        "usage": "copy the palette, the thick dark outline, the pixel size and the chunky rounded toy-like shapes of its houses and towers; not the layout: draw only the one building described"
+      },
+      "image_size": {
+        "width": 128,
+        "height": 128
+      },
+      "no_background": true,
+      "seed": 265601,
+      "style_options": {
+        "color_palette": true,
+        "outline": true,
+        "detail": true,
+        "shading": true
+      },
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one single cute building for a fantasy strategy game's town panorama, a chunky toy model seen from the front and a little above, its front and one side and its roof, like a building on the town screen of Heroes of Might and Magic III. Big rounded toy-like shapes, a thick dark outline, saturated flat colours with one shadow tone, low detail, one oversized signature feature. Whole, standing upright on its own base line at the bottom of the image, alone on a transparent background with nothing under it. Subject: each image a different one of these 2 storybook kingdom buildings, two takes of each in this order: Slayers' Lodge (a stout cream stone hunting lodge with a steep red-brown roof and a giant green dragon skull mounted over the big door, filling the image); Archery Range (a small open timber shed with a red-brown roof, two round straw archery targets with red rings standing beside it, half the width of the image); Slayers' Lodge; Archery Range. Colours: cream limestone #e6d8b4 with #b3a07a shadows, white plaster with dark brown timbers, roofs tabard blue #2f6fd0 with #1f4a8f shadows or warm red-brown #a8492f. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, ground plate, platform, grass, soil disc, island, cast shadow, path, second building, town, flag, banner, pennant, sun, moon, people, character."
+    },
+    "at": "2026-12-07T18:19:20.273Z",
+    "usageUsd": 0.08065377510918512,
+    "candidates": [
+      {
+        "file": "dwell-a-0.png",
+        "sha256": "300a657943166da8ed6c42480a8f206e3695a29fab5a6b6925d76ac65f7d532b",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "file": "dwell-a-1.png",
+        "sha256": "51cf374a5dd5b48e6b6140f40fbd8ac9ca8655c4c1210b57120aec3cc2067c10",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "file": "dwell-a-2.png",
+        "sha256": "cbab4caafc85acf1ffcb9c969679881ad1e2bcbaffd9d44875e64f6960c725bd",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "file": "dwell-a-3.png",
+        "sha256": "f1d12b8527e825a21cf5f49a7c162c8adfa9a49ddc319de5cdde0df66667746a",
+        "width": 128,
+        "height": 128
+      }
+    ]
+  },
+  "econ-a": {
+    "id": "econ-a",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "ab06ac82-a427-4d11-8d0e-5caef23fe53f",
+    "submittedAt": "2026-12-07T18:19:20.375Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-pano-building.txt",
+          "text": "Class: one single cute building for a fantasy strategy game's town panorama, a chunky toy model seen from the front and a little above, its front and one side and its roof, like a building on the town screen of Heroes of Might and Magic III. Big rounded toy-like shapes, a thick dark outline, saturated flat colours with one shadow tone, low detail, one oversized signature feature. Whole, standing upright on its own base line at the bottom of the image, alone on a transparent background with nothing under it."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: each image a different one of these 2 storybook kingdom buildings, two takes of each in this order: Marketplace (two chunky market stalls with blue and white striped awnings, crates of apples and barrels in front); Tavern (a cosy crooked half-timbered inn with a red-brown roof, a fat chimney and a big hanging tankard sign); Marketplace; Tavern. Colours: cream limestone #e6d8b4 with #b3a07a shadows, white plaster with dark brown timbers, roofs tabard blue #2f6fd0 with #1f4a8f shadows or warm red-brown #a8492f."
+        }
+      ],
+      "style_image": {
+        "source": "file art/masters/chunky-towns/realm-fort-s1-0.png sha256 dbc3377e6114e446d8758777178c5bc2586e999dfab61df44585381c25733691",
+        "usage": "copy the palette, the thick dark outline, the pixel size and the chunky rounded toy-like shapes of its houses and towers; not the layout: draw only the one building described"
+      },
+      "image_size": {
+        "width": 96,
+        "height": 96
+      },
+      "no_background": true,
+      "seed": 265701,
+      "style_options": {
+        "color_palette": true,
+        "outline": true,
+        "detail": true,
+        "shading": true
+      },
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one single cute building for a fantasy strategy game's town panorama, a chunky toy model seen from the front and a little above, its front and one side and its roof, like a building on the town screen of Heroes of Might and Magic III. Big rounded toy-like shapes, a thick dark outline, saturated flat colours with one shadow tone, low detail, one oversized signature feature. Whole, standing upright on its own base line at the bottom of the image, alone on a transparent background with nothing under it. Subject: each image a different one of these 2 storybook kingdom buildings, two takes of each in this order: Marketplace (two chunky market stalls with blue and white striped awnings, crates of apples and barrels in front); Tavern (a cosy crooked half-timbered inn with a red-brown roof, a fat chimney and a big hanging tankard sign); Marketplace; Tavern. Colours: cream limestone #e6d8b4 with #b3a07a shadows, white plaster with dark brown timbers, roofs tabard blue #2f6fd0 with #1f4a8f shadows or warm red-brown #a8492f. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, ground plate, platform, grass, soil disc, island, cast shadow, path, second building, town, flag, banner, pennant, sun, moon, people, character."
+    },
+    "at": "2026-12-07T18:20:32.494Z",
+    "usageUsd": 0.0805212324195438,
+    "candidates": [
+      {
+        "file": "econ-a-0.png",
+        "sha256": "2949f5f68736920686778e58db2eca258aea6e040c61fb5065e93935bd0f3c54",
+        "width": 96,
+        "height": 96
+      },
+      {
+        "file": "econ-a-1.png",
+        "sha256": "cc0232352d44ef065756b778ccb0e158cd659ed6b9f63de4ae5ca2b14d467a0b",
+        "width": 96,
+        "height": 96
+      },
+      {
+        "file": "econ-a-2.png",
+        "sha256": "e6b1d4782d253c96ac57e41c32bde8c43a2ae4235b8cdfc114cbde94cc8bb927",
+        "width": 96,
+        "height": 96
+      },
+      {
+        "file": "econ-a-3.png",
+        "sha256": "f75d43c13a21479feef9ec066ec9300f33a7272fc8cd2c66cf29bcb6cf0cc32a",
+        "width": 96,
+        "height": 96
+      }
+    ]
+  },
+  "dwell-creature-a": {
+    "id": "dwell-creature-a",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "37dad42f-249a-45e4-ad5c-2c7f9f991342",
+    "submittedAt": "2026-12-07T18:20:08.699Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-pano-building.txt",
+          "text": "Class: one single cute building for a fantasy strategy game's town panorama, a chunky toy model seen from the front and a little above, its front and one side and its roof, like a building on the town screen of Heroes of Might and Magic III. Big rounded toy-like shapes, a thick dark outline, saturated flat colours with one shadow tone, low detail, one oversized signature feature. Whole, standing upright on its own base line at the bottom of the image, alone on a transparent background with nothing under it."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: each image a different one of these 2 kingdom dwellings with their creature, two takes of each in this order: Slayers' Lodge (a stout cream stone lodge with a steep red-brown roof and a green horned dragon skull over the door, and a small chibi dragonslayer knight with a big red plume and a huge sword standing on the roof ridge); Stables (a long half-timbered stable with a red-brown roof and a big open door, a white horse in a red caparison looking out of the door); Slayers' Lodge; Stables. Colours: cream limestone #e6d8b4 with #b3a07a shadows, white plaster with dark brown timbers, roofs warm red-brown #a8492f; the knight's armour silver, his tabard red #c0302a with a cream cross."
+        }
+      ],
+      "style_image": {
+        "source": "file art/masters/chunky-towns/realm-fort-s1-0.png sha256 dbc3377e6114e446d8758777178c5bc2586e999dfab61df44585381c25733691",
+        "usage": "copy the palette, the thick dark outline, the pixel size and the chunky rounded toy-like shapes of its houses and towers; not the layout: draw only the one building described"
+      },
+      "image_size": {
+        "width": 128,
+        "height": 128
+      },
+      "no_background": true,
+      "seed": 265602,
+      "style_options": {
+        "color_palette": true,
+        "outline": true,
+        "detail": true,
+        "shading": true
+      },
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one single cute building for a fantasy strategy game's town panorama, a chunky toy model seen from the front and a little above, its front and one side and its roof, like a building on the town screen of Heroes of Might and Magic III. Big rounded toy-like shapes, a thick dark outline, saturated flat colours with one shadow tone, low detail, one oversized signature feature. Whole, standing upright on its own base line at the bottom of the image, alone on a transparent background with nothing under it. Subject: each image a different one of these 2 kingdom dwellings with their creature, two takes of each in this order: Slayers' Lodge (a stout cream stone lodge with a steep red-brown roof and a green horned dragon skull over the door, and a small chibi dragonslayer knight with a big red plume and a huge sword standing on the roof ridge); Stables (a long half-timbered stable with a red-brown roof and a big open door, a white horse in a red caparison looking out of the door); Slayers' Lodge; Stables. Colours: cream limestone #e6d8b4 with #b3a07a shadows, white plaster with dark brown timbers, roofs warm red-brown #a8492f; the knight's armour silver, his tabard red #c0302a with a cream cross. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, ground plate, platform, grass, soil disc, island, cast shadow, path, second building, town, flag, banner, pennant, sun, moon."
+    },
+    "at": "2026-12-07T18:21:27.403Z",
+    "usageUsd": 0.08064007398817274,
+    "candidates": [
+      {
+        "file": "dwell-creature-a-0.png",
+        "sha256": "dfeb054221a1b2a6b7ea6bbc3de1472a7e8be1443675087874c35614edf7ecba",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "file": "dwell-creature-a-1.png",
+        "sha256": "8b48042da7cc91cc361a83cd6ca2c0a758d8d23d8eeb575acfa625ce8ab3d05d",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "file": "dwell-creature-a-2.png",
+        "sha256": "1114ef694d88758a391129e98e3ea4f37a94653cdc2b76786c71ab6c88cccb35",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "file": "dwell-creature-a-3.png",
+        "sha256": "8fea05c6dc22cf2b1b2e87911ab77ed7511594003589f6a940c1f2a8d2360ff5",
+        "width": 128,
+        "height": 128
+      }
+    ]
+  },
+  "hall-a": {
+    "id": "hall-a",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "f4d280ff-c645-47e9-8d34-9c42d056eee7",
+    "submittedAt": "2026-12-07T18:20:32.607Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-pano-building.txt",
+          "text": "Class: one single cute building for a fantasy strategy game's town panorama, a chunky toy model seen from the front and a little above, its front and one side and its roof, like a building on the town screen of Heroes of Might and Magic III. Big rounded toy-like shapes, a thick dark outline, saturated flat colours with one shadow tone, low detail, one oversized signature feature. Whole, standing upright on its own base line at the bottom of the image, alone on a transparent background with nothing under it."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: each image the same storybook kingdom hall at a different stage, in this order: Village Hall (a plump little half-timbered hall with a steep red-brown roof and a small bell turret, half the width of the image); Town Hall (the same hall grown wider with a second storey and a square clock tower); City Hall (the same hall grown into a grand cream stone town hall with a big blue dome over the clock tower, filling the image); City Hall. Colours: cream limestone #e6d8b4 with #b3a07a shadows, white plaster with dark brown timbers, roofs tabard blue #2f6fd0 with #1f4a8f shadows or warm red-brown #a8492f."
+        }
+      ],
+      "style_image": {
+        "source": "file art/masters/chunky-towns/realm-fort-s1-0.png sha256 dbc3377e6114e446d8758777178c5bc2586e999dfab61df44585381c25733691",
+        "usage": "copy the palette, the thick dark outline, the pixel size and the chunky rounded toy-like shapes of its houses and towers; not the layout: draw only the one building described"
+      },
+      "image_size": {
+        "width": 128,
+        "height": 128
+      },
+      "no_background": true,
+      "seed": 265801,
+      "style_options": {
+        "color_palette": true,
+        "outline": true,
+        "detail": true,
+        "shading": true
+      },
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one single cute building for a fantasy strategy game's town panorama, a chunky toy model seen from the front and a little above, its front and one side and its roof, like a building on the town screen of Heroes of Might and Magic III. Big rounded toy-like shapes, a thick dark outline, saturated flat colours with one shadow tone, low detail, one oversized signature feature. Whole, standing upright on its own base line at the bottom of the image, alone on a transparent background with nothing under it. Subject: each image the same storybook kingdom hall at a different stage, in this order: Village Hall (a plump little half-timbered hall with a steep red-brown roof and a small bell turret, half the width of the image); Town Hall (the same hall grown wider with a second storey and a square clock tower); City Hall (the same hall grown into a grand cream stone town hall with a big blue dome over the clock tower, filling the image); City Hall. Colours: cream limestone #e6d8b4 with #b3a07a shadows, white plaster with dark brown timbers, roofs tabard blue #2f6fd0 with #1f4a8f shadows or warm red-brown #a8492f. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, ground plate, platform, grass, soil disc, island, cast shadow, path, second building, town, flag, banner, pennant, sun, moon, people, character."
+    },
+    "at": "2026-12-07T18:21:34.233Z",
+    "usageUsd": 0.08118947781456841,
+    "candidates": [
+      {
+        "file": "hall-a-0.png",
+        "sha256": "529e066815c3abd8f24365e07812b239d94e2031a58e51bd195d1da0dded9ade",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "file": "hall-a-1.png",
+        "sha256": "c07c0d330cf313b709fb041bf75d60bd9d879cc3df0ddfeb5d1be7617378e8b8",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "file": "hall-a-2.png",
+        "sha256": "c7bcc13eb1e406074c7c8966fd863c9ddf2094184ed156ddff08fc4bbc0824a6",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "file": "hall-a-3.png",
+        "sha256": "cec0d6eb939df4a906df0343dd383f93284e373e0c47a98de2c617841d16590b",
+        "width": 128,
+        "height": 128
+      }
+    ]
+  }
+}

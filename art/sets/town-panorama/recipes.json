@@ -1,0 +1,411 @@
+{
+  "set": "town-panorama",
+  "bead": "border_marches-bzc.265",
+  "class": "towns",
+  "exploration": true,
+  "_doc": "Feasibility test of a Heroes-style town panorama for the Realm (bead bzc.265): one empty wide landscape (640x320, shown at x2 or x3) and separate transparent building sprites in the same pixel size, composited at fixed slots back to front by what is built; growth stages (Magic Guild levels, Keep and Royal Castle) and dwellings with their creature. Exploration set: the panorama direction is not yet approved by the user. Class contract: docs/art/classes/towns.md. Recipes are never edited after generation: add a new id (new seed) instead. '@name' values come from shared.",
+  "shared": {
+    "realmTown": {
+      "file": "art/masters/chunky-towns/realm-fort-s1-0.png",
+      "usage": "copy the thick outline, the pixel size, the flat shading with one shadow tone and the chunky rounded toy-like shapes only; not the layout and not the buildings"
+    },
+    "realmBackdrop": {
+      "file": "art/masters/town-backdrops/realm-backdrop-a-0.png",
+      "usage": "copy the palette, the outline thickness, the flat shading and the pixel size only; not the layout"
+    },
+    "realmBuild": {
+      "file": "art/masters/chunky-towns/realm-fort-s1-0.png",
+      "usage": "copy the palette, the thick dark outline, the pixel size and the chunky rounded toy-like shapes of its houses and towers; not the layout: draw only the one building described"
+    },
+    "noPal": {
+      "color_palette": false,
+      "outline": true,
+      "detail": true,
+      "shading": true
+    },
+    "pal": {
+      "color_palette": true,
+      "outline": true,
+      "detail": true,
+      "shading": true
+    },
+    "pano": {
+      "outline": "selective outline",
+      "detail": "low detail",
+      "view": "low top-down"
+    },
+    "panoSubject": "Subject: a wide empty valley of a sunny storybook kingdom with no buildings at all. Top third: light blue sky #8ccbf0 with two chunky white clouds; on the horizon soft blue-green rolling hills #6f9f6a and one far pale blue mountain. Below: a broad bright meadow #8ab85c with #6f9a48 shadows that rises to a wide low flat-topped grassy hill in the back centre; flat empty lawns to its left and right and across the front; a pale dirt road #c9a86a winds from the bottom centre up to the hilltop; a small blue stream #4a90d0 runs across the front right corner under a few reeds; round green oak trees #3f7d45 only at the far left and right edges. Lit from the left.",
+    "realmColours": "Colours: cream limestone #e6d8b4 with #b3a07a shadows, white plaster with dark brown timbers, roofs tabard blue #2f6fd0 with #1f4a8f shadows or warm red-brown #a8492f."
+  },
+  "defaults": {
+    "endpoint": "generate-image-v2",
+    "fragments": [
+      "style",
+      "light-south-west",
+      "class-town-panorama"
+    ],
+    "noBackground": false,
+    "styleOptions": "@noPal",
+    "width": 640,
+    "height": 320,
+    "negative": "sun, moon"
+  },
+  "recipes": [
+    {
+      "id": "pano-town-a",
+      "concept": "PANORAMA A: v2 styled on the Realm map town (outline and pixel size, colours from the subject)",
+      "seed": 265101,
+      "styleImage": "@realmTown",
+      "subject": "@panoSubject"
+    },
+    {
+      "id": "pano-town-b",
+      "concept": "PANORAMA A: v2 styled on the Realm map town (outline and pixel size, colours from the subject)",
+      "seed": 265102,
+      "styleImage": "@realmTown",
+      "subject": "@panoSubject"
+    },
+    {
+      "id": "pano-back-a",
+      "concept": "PANORAMA B: v2 styled on the current Realm town backdrop (its palette too)",
+      "seed": 265201,
+      "styleImage": "@realmBackdrop",
+      "styleOptions": "@pal",
+      "subject": "@panoSubject"
+    },
+    {
+      "id": "pano-pixen-a",
+      "concept": "PANORAMA C: Pixen opaque, low top-down, no style or light layer (Pixen draws a sun from the light layer)",
+      "endpoint": "create-image-pixen",
+      "fragments": [
+        "class-town-panorama"
+      ],
+      "options": "@pano",
+      "seed": 265301,
+      "subject": "@panoSubject",
+      "negative": "platform, platformer level, soil layer, dirt strip, earth cross-section, cloud with face"
+    },
+    {
+      "id": "pano-pixen-b",
+      "concept": "PANORAMA C: Pixen opaque, low top-down, no style or light layer (Pixen draws a sun from the light layer)",
+      "endpoint": "create-image-pixen",
+      "fragments": [
+        "class-town-panorama"
+      ],
+      "options": "@pano",
+      "seed": 265302,
+      "subject": "@panoSubject",
+      "negative": "platform, platformer level, soil layer, dirt strip, earth cross-section, cloud with face"
+    },
+    {
+      "id": "castle-a",
+      "concept": "KEEP growth: Keep (fort 2) and Royal Castle (fort 3), two takes each",
+      "width": 128,
+      "height": 128,
+      "seed": 265401,
+      "subject": "Subject: each image a different one of these 2 stages of one storybook castle, two takes of each in this order: Keep (one fat round cream stone keep tower with crenellations, a big blue cone roof and an arched door, standing alone, half the width of the image); Royal Castle (the same fat round keep with its big blue cone roof, now grown into a castle: a thick crenellated front wall with a gatehouse, two smaller round corner towers with blue cones, filling the whole width); Keep; Royal Castle. Colours: cream limestone #e6d8b4 with #b3a07a shadows, white plaster with dark brown timbers, roofs tabard blue #2f6fd0 with #1f4a8f shadows or warm red-brown #a8492f.",
+      "negative": "people, character",
+      "fragments": [
+        "style",
+        "light-south-west",
+        "class-pano-building"
+      ],
+      "noBackground": true,
+      "styleImage": "@realmBuild",
+      "styleOptions": "@pal"
+    },
+    {
+      "id": "guild-a",
+      "concept": "MAGIC GUILD growth: levels 1-4 as one tower growing a storey a level",
+      "width": 64,
+      "height": 128,
+      "seed": 265501,
+      "subject": "Subject: each image the same chubby round cream stone wizard tower with a tall blue starry pointed cone roof and a tiny arched door, at a different stage, in this order: Level 1 (one short storey, the tower only a third of the image tall, empty space above it); Level 2 (two storeys, half of the image tall); Level 3 (three storeys, three quarters of the image tall); Level 4 (four storeys and a small balcony, filling the image). Every tower stands on the bottom edge of the image. Colours: cream limestone #e6d8b4 with #b3a07a shadows, white plaster with dark brown timbers, roofs tabard blue #2f6fd0 with #1f4a8f shadows or warm red-brown #a8492f.",
+      "negative": "people, character",
+      "fragments": [
+        "style",
+        "light-south-west",
+        "class-pano-building"
+      ],
+      "noBackground": true,
+      "styleImage": "@realmBuild",
+      "styleOptions": "@pal"
+    },
+    {
+      "id": "dwell-a",
+      "concept": "DWELLINGS: Slayers' Lodge (tier 6) and Archery Range (tier 2), two takes each",
+      "width": 128,
+      "height": 128,
+      "seed": 265601,
+      "subject": "Subject: each image a different one of these 2 storybook kingdom buildings, two takes of each in this order: Slayers' Lodge (a stout cream stone hunting lodge with a steep red-brown roof and a giant green dragon skull mounted over the big door, filling the image); Archery Range (a small open timber shed with a red-brown roof, two round straw archery targets with red rings standing beside it, half the width of the image); Slayers' Lodge; Archery Range. Colours: cream limestone #e6d8b4 with #b3a07a shadows, white plaster with dark brown timbers, roofs tabard blue #2f6fd0 with #1f4a8f shadows or warm red-brown #a8492f.",
+      "negative": "people, character",
+      "fragments": [
+        "style",
+        "light-south-west",
+        "class-pano-building"
+      ],
+      "noBackground": true,
+      "styleImage": "@realmBuild",
+      "styleOptions": "@pal"
+    },
+    {
+      "id": "econ-a",
+      "concept": "ECONOMY: Marketplace and Tavern, two takes each",
+      "width": 96,
+      "height": 96,
+      "seed": 265701,
+      "subject": "Subject: each image a different one of these 2 storybook kingdom buildings, two takes of each in this order: Marketplace (two chunky market stalls with blue and white striped awnings, crates of apples and barrels in front); Tavern (a cosy crooked half-timbered inn with a red-brown roof, a fat chimney and a big hanging tankard sign); Marketplace; Tavern. Colours: cream limestone #e6d8b4 with #b3a07a shadows, white plaster with dark brown timbers, roofs tabard blue #2f6fd0 with #1f4a8f shadows or warm red-brown #a8492f.",
+      "negative": "people, character",
+      "fragments": [
+        "style",
+        "light-south-west",
+        "class-pano-building"
+      ],
+      "noBackground": true,
+      "styleImage": "@realmBuild",
+      "styleOptions": "@pal"
+    },
+    {
+      "id": "hall-a",
+      "concept": "HALL growth: Village Hall, Town Hall, City Hall",
+      "width": 128,
+      "height": 128,
+      "seed": 265801,
+      "subject": "Subject: each image the same storybook kingdom hall at a different stage, in this order: Village Hall (a plump little half-timbered hall with a steep red-brown roof and a small bell turret, half the width of the image); Town Hall (the same hall grown wider with a second storey and a square clock tower); City Hall (the same hall grown into a grand cream stone town hall with a big blue dome over the clock tower, filling the image); City Hall. Colours: cream limestone #e6d8b4 with #b3a07a shadows, white plaster with dark brown timbers, roofs tabard blue #2f6fd0 with #1f4a8f shadows or warm red-brown #a8492f.",
+      "negative": "people, character",
+      "fragments": [
+        "style",
+        "light-south-west",
+        "class-pano-building"
+      ],
+      "noBackground": true,
+      "styleImage": "@realmBuild",
+      "styleOptions": "@pal"
+    },
+    {
+      "id": "dwell-creature-a",
+      "concept": "CREATURE ON ITS DWELLING, generated in: Slayers' Lodge with a Dragonslayer on its roof, Stables with a Knight's horse at the door",
+      "width": 128,
+      "height": 128,
+      "seed": 265602,
+      "subject": "Subject: each image a different one of these 2 kingdom dwellings with their creature, two takes of each in this order: Slayers' Lodge (a stout cream stone lodge with a steep red-brown roof and a green horned dragon skull over the door, and a small chibi dragonslayer knight with a big red plume and a huge sword standing on the roof ridge); Stables (a long half-timbered stable with a red-brown roof and a big open door, a white horse in a red caparison looking out of the door); Slayers' Lodge; Stables. Colours: cream limestone #e6d8b4 with #b3a07a shadows, white plaster with dark brown timbers, roofs warm red-brown #a8492f; the knight's armour silver, his tabard red #c0302a with a cream cross.",
+      "fragments": [
+        "style",
+        "light-south-west",
+        "class-pano-building"
+      ],
+      "noBackground": true,
+      "styleImage": "@realmBuild",
+      "styleOptions": "@pal"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "public/assets/towns/panorama/humans/panorama.png",
+      "from": "pano-town-a#0",
+      "width": 640,
+      "height": 320
+    },
+    {
+      "path": "public/assets/towns/panorama/humans/keep.png",
+      "from": "castle-a#0",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 26,
+          "y": 3,
+          "width": 76,
+          "height": 114
+        }
+      ],
+      "width": 76,
+      "height": 114
+    },
+    {
+      "path": "public/assets/towns/panorama/humans/royal-castle.png",
+      "from": "castle-a#3",
+      "width": 128,
+      "height": 128
+    },
+    {
+      "path": "public/assets/towns/panorama/humans/magic-guild-1.png",
+      "from": "guild-a#0",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 6,
+          "y": 62,
+          "width": 52,
+          "height": 66
+        }
+      ],
+      "width": 52,
+      "height": 66
+    },
+    {
+      "path": "public/assets/towns/panorama/humans/magic-guild-2.png",
+      "from": "guild-a#1",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 7,
+          "y": 27,
+          "width": 50,
+          "height": 101
+        }
+      ],
+      "width": 50,
+      "height": 101
+    },
+    {
+      "path": "public/assets/towns/panorama/humans/magic-guild-3.png",
+      "from": "guild-a#2",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 1,
+          "y": 0,
+          "width": 62,
+          "height": 128
+        }
+      ],
+      "width": 62,
+      "height": 128
+    },
+    {
+      "path": "public/assets/towns/panorama/humans/magic-guild-4.png",
+      "from": "guild-a#3",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 1,
+          "y": 0,
+          "width": 62,
+          "height": 128
+        }
+      ],
+      "width": 62,
+      "height": 128
+    },
+    {
+      "path": "public/assets/towns/panorama/humans/slayers-lodge.png",
+      "from": "dwell-creature-a#2",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 10,
+          "y": 1,
+          "width": 110,
+          "height": 126
+        }
+      ],
+      "width": 110,
+      "height": 126
+    },
+    {
+      "path": "public/assets/towns/panorama/humans/stables.png",
+      "from": "dwell-creature-a#1",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 5,
+          "y": 12,
+          "width": 121,
+          "height": 114
+        }
+      ],
+      "width": 121,
+      "height": 114
+    },
+    {
+      "path": "public/assets/towns/panorama/humans/archery-range.png",
+      "from": "dwell-a#1",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 3,
+          "y": 24,
+          "width": 121,
+          "height": 79
+        }
+      ],
+      "width": 121,
+      "height": 79
+    },
+    {
+      "path": "public/assets/towns/panorama/humans/marketplace.png",
+      "from": "econ-a#2",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 1,
+          "y": 21,
+          "width": 94,
+          "height": 65
+        }
+      ],
+      "width": 94,
+      "height": 65
+    },
+    {
+      "path": "public/assets/towns/panorama/humans/tavern.png",
+      "from": "econ-a#1",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 3,
+          "y": 5,
+          "width": 90,
+          "height": 83
+        }
+      ],
+      "width": 90,
+      "height": 83
+    },
+    {
+      "path": "public/assets/towns/panorama/humans/village-hall.png",
+      "from": "hall-a#0",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 17,
+          "y": 11,
+          "width": 96,
+          "height": 105
+        }
+      ],
+      "width": 96,
+      "height": 105
+    },
+    {
+      "path": "public/assets/towns/panorama/humans/town-hall.png",
+      "from": "hall-a#1",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 11,
+          "y": 1,
+          "width": 106,
+          "height": 126
+        }
+      ],
+      "width": 106,
+      "height": 126
+    },
+    {
+      "path": "public/assets/towns/panorama/humans/city-hall.png",
+      "from": "hall-a#2",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 7,
+          "y": 0,
+          "width": 114,
+          "height": 127
+        }
+      ],
+      "width": 114,
+      "height": 127
+    }
+  ]
+}

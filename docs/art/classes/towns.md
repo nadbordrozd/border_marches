@@ -335,6 +335,43 @@ Ironclad Board repeated the Dry Dock's iron hull (asked again with "No boat,
 no hull"). The Dry Dock's stone trough is the dock itself, not a slab under
 a building. 8 calls, US$0.66.
 
+## Town panorama, Realm feasibility (bzc.265)
+
+Exploration set `art/sets/town-panorama` (not yet approved by the user):
+a Heroes III-style town screen, one empty landscape per faction with a
+transparent sprite per building, drawn at fixed slots back to front by
+what is built. Prototype behind `?townpano=1` (Realm only); layout and
+scene in `src/assets/town-panorama.ts`, mock-ups by
+`node tools/art/town-panorama-mockup.mjs`.
+
+- **Panorama**: `generate-image-v2`, opaque, 640 x 320 (shown at x2 on
+  1280 px, x2.6 on 1920 px), layers `style`, `light-south-west`,
+  `class-town-panorama`, style image the Realm map town with
+  `color_palette: false` and the colours as hex in the subject: a sky, far
+  hills, a flat-topped hill in the back centre for the keep, a road up to
+  it, open lawns, trees only at the edges, a stream at the front.
+  US$0.15 a take. Pixen (low top-down) drew a village of little houses in
+  both takes despite "no buildings": rejected.
+- **Buildings**: `generate-image-v2`, transparent, layers `style`,
+  `light-south-west`, `class-pano-building`, style image the Realm map
+  town (`color_palette: true`); 128 x 128 (96 x 96 for small ones, 64 x 128
+  for a tower) returns 4 candidates for US$0.08, the same pixel size as the
+  panorama. A list in order ("each image a different one of these, two
+  takes of each") gives two buildings a call. Sprites are cropped to their
+  opaque box; the bottom row stands on the slot.
+- **Growth**: one call with the stages in order ("the same hall at a
+  different stage: ...") keeps the body: Village, Town and City Hall,
+  Keep and Royal Castle, Magic Guild levels 1-4 asked as a third, half,
+  three quarters and all of the image tall. Guild levels 3 and 4 came out
+  the same height (4 adds a balcony).
+- **Creatures**: generated into the dwelling ("a small chibi dragonslayer
+  standing on the roof ridge", "a white horse looking out of the door")
+  read well at the building's scale. Pasting the 56-88 px unit sprites
+  beside a dwelling made the creatures as tall as the buildings: dropped.
+- Buildings without a panorama sprite yet fall back to their 64 x 64
+  `chunky-buildings` sprite, which shares the style but is smaller and
+  seen a little more from above.
+
 ## Inventory
 
 | Asset | Size (px) | Studio set | Game file | Lookup |

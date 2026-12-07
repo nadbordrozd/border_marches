@@ -92,7 +92,7 @@ import {
 import { specialtyText } from "../core/game/effects.ts";
 import { creatureCardLines, creatureTip, unlockedBy } from "./info-tips.ts";
 import { findFaction } from "../data/factions.ts";
-import { setTip, tipCard } from "./tooltip.ts";
+import { hideTip, setTip, tipCard } from "./tooltip.ts";
 import { townLevel } from "./objects.ts";
 import {
   blockedReason,
@@ -102,6 +102,8 @@ import {
   tileState,
 } from "./town-hall.ts";
 import { standInHome } from "./creature-backdrop.ts";
+import { panoramaLayout } from "../assets/town-panorama.ts";
+import { townPanoramaRequested, townPanoramaView } from "./town-panorama.ts";
 import { buyShipButton } from "./town-harbour.ts";
 import type { HallGroupId, HallLayout, TileState } from "./town-hall.ts";
 import {
@@ -241,6 +243,16 @@ export function openTownScreen(host: TownHost, townId: string): Promise<void> {
     let selected: SlotRef | null = null;
     /** The building in the detail pane (kept across renders). */
     let chosen: BuildingId | null = null;
+    /**
+     * The panorama prototype (bead bzc.265, `?townpano=1`, factions with a
+     * panorama: the Realm): the town opens on its panorama, and the hall
+     * (the build screen) opens from it; otherwise the classic screen.
+     */
+    const panoFlag =
+      typeof location !== "undefined" && townPanoramaRequested(location.search);
+    let hallOpen = false;
+    const panoFor = (town: TownState) =>
+      panoFlag ? panoramaLayout(town.faction) : undefined;
     // A one-shot of the faction's town life as the screen opens.
     const ambience = townCue(host.state().towns[townId]?.faction);
     if (ambience !== null) playSound(ambience);
@@ -294,6 +306,16 @@ export function openTownScreen(host: TownHost, townId: string): Promise<void> {
           root.querySelector(`.gm-hall [data-building="${id}"]`),
           "gm-just-built",
         );
+        // The panorama: back to the town, where the new building stands.
+        const town = host.state().towns[townId];
+        if (hallOpen && town !== undefined && panoFor(town) !== undefined) {
+          hallOpen = false;
+          render();
+          for (const node of root.querySelectorAll(
+            `.gm-pano-piece[data-building="${id}"]`,
+          ))
+            bump(node, "gm-just-built");
+        }
         // A guild level built while a hero is in town: its new pages.
         const owner = host.state().towns[townId]?.owner ?? null;
         if (result.ok && owner !== null)
@@ -401,6 +423,49 @@ export function openTownScreen(host: TownHost, townId: string): Promise<void> {
         ?.replaceWith(detailPane(state, town, id));
     };
 
+    /** The hover card of a building in the panorama. */
+    const panoramaTip = (town: TownState, id: string): HTMLElement | string => {
+      const def = buildingDef(town.faction, id);
+      if (def === undefined) return id;
+      const creature = def.dwelling;
+      const hint =
+        creature !== undefined
+          ? `Click to recruit ${getCreature(creature).plural} (${town.dwellings[creature]?.available ?? 0} here).`
+          : def.guildLevel !== undefined
+            ? "Click to open the Mage Guild."
+            : def.tavern === true
+              ? "Click to visit the Tavern."
+              : def.marketplace === true
+                ? "Click to trade at the Marketplace."
+                : "Click to see it in the hall.";
+      return tipCard(def.name, [
+        def.effect,
+        el("div.gm-tip-line.gm-tip-dim", hint),
+      ]);
+    };
+
+    /** A click on a building in the panorama: its own screen, else the hall. */
+    const pickInPanorama = (id: string): void => {
+      const town = host.state().towns[townId];
+      const def =
+        town === undefined ? undefined : buildingDef(town.faction, id);
+      if (town === undefined || def === undefined) return;
+      if (def.dwelling !== undefined) recruitFrom(def.dwelling);
+      else if (def.guildLevel !== undefined) openGuild();
+      else if (def.tavern === true) void openTavern(host, town.id, render);
+      else if (def.marketplace === true)
+        void openMarket(host, render).then(render);
+      else openHall(id);
+    };
+
+    /** Opens the build screen (the hall), on a building when given. */
+    const openHall = (id: BuildingId | null = null): void => {
+      if (id !== null) chosen = id;
+      hallOpen = true;
+      hideTip();
+      render();
+    };
+
     const render = (): void => {
       const state = host.state();
       const town = state.towns[townId];
@@ -411,6 +476,30 @@ export function openTownScreen(host: TownHost, townId: string): Promise<void> {
       const hero = heroInTownOf(state, town);
       root.replaceChildren();
       root.append(header(state, town));
+      const pano = panoFor(town);
+      root.classList.toggle("gm-town-pano-mode", pano !== undefined);
+      if (pano !== undefined && !hallOpen) {
+        root.append(
+          el(
+            "div.gm-town-pano-main",
+            el(
+              "div.gm-town-pano-stage",
+              townPanoramaView({
+                layout: pano,
+                built: town.buildings,
+                tip: (b) => panoramaTip(town, b),
+                onPick: pickInPanorama,
+              }),
+            ),
+            el(
+              "div.gm-town-pano-foot",
+              dwellingsStrip(town, state.day),
+              armyRows(town, hero),
+            ),
+          ),
+        );
+        return;
+      }
 
       // ------------------------------------------------ picture + stock
       const picture = el("div.gm-town-view");
@@ -473,7 +562,22 @@ export function openTownScreen(host: TownHost, townId: string): Promise<void> {
       root.append(
         el(
           "div.gm-town-main",
-          el("div.gm-town-left", picture, dwellingsStrip(town, state.day)),
+          el(
+            "div.gm-town-left",
+            pano === undefined
+              ? picture
+              : // The panorama, small, in place of the old picture.
+                el(
+                  "div.gm-town-pano-thumb",
+                  townPanoramaView({
+                    layout: pano,
+                    built: town.buildings,
+                    tip: (b) => panoramaTip(town, b),
+                    onPick: pickInPanorama,
+                  }),
+                ),
+            dwellingsStrip(town, state.day),
+          ),
           el("div.gm-town-right", body, armyRows(town, hero)),
         ),
       );
@@ -715,6 +819,32 @@ export function openTownScreen(host: TownHost, townId: string): Promise<void> {
     };
 
     /**
+     * The panorama prototype's switch in the header: "Build" opens the
+     * hall over the town, "Town" goes back to the panorama.
+     */
+    const panoSwitch = (town: TownState): HTMLButtonElement | null => {
+      if (panoFor(town) === undefined) return null;
+      const b = hallOpen
+        ? button(
+            "Town",
+            () => {
+              hallOpen = false;
+              hideTip();
+              render();
+            },
+            "gm-btn gm-town-pano-switch",
+          )
+        : button("Build", () => openHall(), "gm-btn gm-town-pano-switch");
+      setTip(
+        b,
+        hallOpen
+          ? "Back to the town's panorama."
+          : "The hall: every building, what it costs and what it needs.",
+      );
+      return b;
+    };
+
+    /**
      * The header: name and faction, then income, fort level and the day's
      * build as icons with numbers (UI2-09 P3), the resources, the Tavern
      * and Marketplace buttons and Leave.
@@ -828,6 +958,7 @@ export function openTownScreen(host: TownHost, townId: string): Promise<void> {
         shipButton,
         tavernButton,
         market,
+        panoSwitch(town),
         keyButton("Leave", "Esc", close, "gm-btn gm-primary"),
       );
     };

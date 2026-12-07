@@ -1449,3 +1449,14 @@
 {"at":"2026-12-02T22:50:01.195Z","set":"icons-64-spells","id":"reroll-b","endpoint":"generate-image-v2","usd":0.08298524125417074}
 {"at":"2026-12-05T15:09:01.300Z","set":"big-pickups","id":"sea-b","endpoint":"generate-image-v2","usd":null}
 {"at":"2026-12-05T21:45:02.978Z","set":"icons-64-heroes","id":"scalding-a","endpoint":"generate-image-v2","usd":0.08171210479736328}
+{"at":"2026-12-07T18:12:15.123Z","set":"town-panorama","id":"pano-town-a","endpoint":"generate-image-v2","usd":0.15}
+{"at":"2026-12-07T18:13:12.099Z","set":"town-panorama","id":"pano-pixen-a","endpoint":"create-image-pixen","usd":0.011142129924562243}
+{"at":"2026-12-07T18:14:10.808Z","set":"town-panorama","id":"pano-pixen-b","endpoint":"create-image-pixen","usd":0.011236595948537192}
+{"at":"2026-12-07T18:15:54.408Z","set":"town-panorama","id":"pano-town-b","endpoint":"generate-image-v2","usd":0.15}
+{"at":"2026-12-07T18:16:49.988Z","set":"town-panorama","id":"castle-a","endpoint":"generate-image-v2","usd":null}
+{"at":"2026-12-07T18:17:57.993Z","set":"town-panorama","id":"pano-back-a","endpoint":"generate-image-v2","usd":0.15}
+{"at":"2026-12-07T18:18:07.180Z","set":"town-panorama","id":"guild-a","endpoint":"generate-image-v2","usd":0.08086492066913181}
+{"at":"2026-12-07T18:19:20.273Z","set":"town-panorama","id":"dwell-a","endpoint":"generate-image-v2","usd":0.08065377510918512}
+{"at":"2026-12-07T18:20:32.495Z","set":"town-panorama","id":"econ-a","endpoint":"generate-image-v2","usd":0.0805212324195438}
+{"at":"2026-12-07T18:21:27.403Z","set":"town-panorama","id":"dwell-creature-a","endpoint":"generate-image-v2","usd":0.08064007398817274}
+{"at":"2026-12-07T18:21:34.233Z","set":"town-panorama","id":"hall-a","endpoint":"generate-image-v2","usd":0.08118947781456841}

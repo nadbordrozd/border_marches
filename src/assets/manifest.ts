@@ -51,6 +51,7 @@ import { SCENERY_ASSETS } from "./scenery";
 import { SEA_SCENERY_IMAGES } from "./sea-scenery";
 import { TREE_ASSETS } from "./trees";
 import { BUILDING_ART_ASSETS, TOWN_BACKDROP_ASSETS } from "./town-buildings";
+import { PANORAMA_ASSETS } from "./town-panorama";
 import {
   NAMED_HERO_PORTRAITS,
   V02_HERO_ASSETS,
@@ -90,6 +91,7 @@ export type AssetCategory =
   | "map-object"
   | "building"
   | "town-backdrop"
+  | "town-panorama"
   | "icon"
   | "frame"
   | "battle-piece"
@@ -1452,6 +1454,7 @@ export const ALL_ASSETS: readonly ImageAsset[] = [
   OWNER_FLAG,
   ...BUILDING_ART_ASSETS,
   ...TOWN_BACKDROP_ASSETS,
+  ...PANORAMA_ASSETS,
   ...ALL_ICON_ASSETS,
   ...SPELL_FRAME_ASSETS,
   ...BATTLE_PIECE_ASSETS,
