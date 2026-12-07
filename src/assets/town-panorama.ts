@@ -25,6 +25,7 @@ import type { TownArtFaction } from "./town-buildings";
 import { CANDY_PANORAMA } from "./panoramas/candy.ts";
 import { HORDE_PANORAMA } from "./panoramas/goblins.ts";
 import { REALM_PANORAMA } from "./panoramas/humans.ts";
+import { RESTLESS_PANORAMA } from "./panoramas/undead.ts";
 
 /** Native size of a panorama; the screen shows it scaled up, crisp. */
 export const PANORAMA_W = 640;
@@ -86,6 +87,7 @@ export const PANORAMA_LAYOUTS: Readonly<
   candy: CANDY_PANORAMA,
   goblins: HORDE_PANORAMA,
   humans: REALM_PANORAMA,
+  undead: RESTLESS_PANORAMA,
 };
 
 /** The panorama of a faction's town screen, or undefined (not drawn yet). */

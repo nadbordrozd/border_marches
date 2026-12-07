@@ -90,6 +90,10 @@ const TOWNS = {
     start: ["village-hall", "tavern", "squires-hall"],
     mid: ["squires-hall", "archery-range", "butts", "barracks", "guardroom", "resource-silo"],
   },
+  undead: {
+    start: ["village-hall", "tavern", "potters-field"],
+    mid: ["potters-field", "bone-yard", "charnel-pit", "rot-cellar", "wailing-tower", "resource-silo"],
+  },
 };
 const common = ["village-hall", "town-hall", "tavern", "marketplace", "fort-1", "fort-2", "magic-guild-1", "magic-guild-2"];
 const town = TOWNS[faction] ?? { start: ["village-hall", "tavern"], mid: [] };

@@ -1,0 +1,641 @@
+{
+  "set": "town-panorama-undead",
+  "bead": "border_marches-bzc.267",
+  "class": "towns",
+  "exploration": false,
+  "_doc": "The Restless's town panorama (bead bzc.267), by the Realm's method (set town-panorama, beads bzc.265 and bzc.266): one empty 640x320 landscape, a dusk churchyard valley with the flat hill in the back centre for the Black Gate and a stream at the front right for the harbour, and a transparent sprite per building in the same pixel size, styled on the Restless map town (slate stone, shroud-violet roofs, bone, black iron, green ghost-lights); growth stages for the halls, the fort and the five-level Magic Guild; dwellings drawn with their creature. Class contract: docs/art/classes/towns.md, 'Town panorama'. Recipes are never edited after generation: add a new id (new seed) instead. '@name' values come from shared.",
+  "shared": {
+    "restlessTown": {
+      "file": "art/masters/chunky-towns/restless-fort-s1-0.png",
+      "usage": "copy the thick outline, the pixel size, the flat shading with one shadow tone and the chunky rounded toy-like shapes only; not the layout and not the buildings"
+    },
+    "restlessBuild": {
+      "file": "art/masters/chunky-towns/restless-fort-s1-0.png",
+      "usage": "copy the palette, the thick dark outline, the pixel size and the chunky rounded toy-like shapes of its crooked houses, chapels and towers; not the layout: draw only the one building described"
+    },
+    "noPal": {
+      "color_palette": false,
+      "outline": true,
+      "detail": true,
+      "shading": true
+    },
+    "pal": {
+      "color_palette": true,
+      "outline": true,
+      "detail": true,
+      "shading": true
+    },
+    "panoSubject": "Subject: a wide empty haunted churchyard valley at dusk with no buildings at all. Top third: dusky violet sky #66487e fading to mauve #8e6589 low and a big pale full moon #efe7d3 in the top left; dark violet-grey rolling hills #4c4a54 on the horizon. Below: a broad dry grey-green lawn #7d8466 with #5f6650 shadows rising to a wide low flat-topped grassy hill in the back centre; flat empty lawns to its left and right and across the front; a pale grey flagstone path #beaf9c winds from the bottom centre up to the hilltop; a small murky blue-violet stream #4a5a8a runs across the front right corner; twisted dead trees #3d332c and small leaning gravestones only at the far left and right edges."
+  },
+  "defaults": {
+    "endpoint": "generate-image-v2",
+    "fragments": [
+      "style",
+      "light-south-west",
+      "class-pano-building"
+    ],
+    "noBackground": true,
+    "styleImage": "@restlessBuild",
+    "styleOptions": "@pal",
+    "negative": ""
+  },
+  "recipes": [
+    {
+      "id": "pano-town-a",
+      "concept": "PANORAMA: v2 styled on the Restless map town (outline and pixel size, colours from the subject), a dusk churchyard valley",
+      "fragments": [
+        "style",
+        "light-south-west",
+        "class-town-panorama"
+      ],
+      "noBackground": false,
+      "width": 640,
+      "height": 320,
+      "seed": 267101,
+      "styleImage": "@restlessTown",
+      "styleOptions": "@noPal",
+      "subject": "@panoSubject",
+      "negative": "sun"
+    },
+    {
+      "id": "pano-town-b",
+      "concept": "PANORAMA: v2 styled on the Restless map town (outline and pixel size, colours from the subject), a dusk churchyard valley",
+      "fragments": [
+        "style",
+        "light-south-west",
+        "class-town-panorama"
+      ],
+      "noBackground": false,
+      "width": 640,
+      "height": 320,
+      "seed": 267102,
+      "styleImage": "@restlessTown",
+      "styleOptions": "@noPal",
+      "subject": "@panoSubject",
+      "negative": "sun"
+    },
+    {
+      "id": "hall-a",
+      "concept": "HALL growth: Village Hall, Town Hall, City Hall",
+      "width": 128,
+      "height": 128,
+      "seed": 267201,
+      "subject": "Subject: each image the same spooky churchyard parish hall at a different stage, in this order: Village Hall (a plump little crooked slate stone parish hall with a steep shroud-violet roof and a tiny bell turret, half the width of the image); Town Hall (the same hall grown wider with a second storey and a square slate clock tower with a pale green clock face); City Hall (the same hall grown into a grand gothic slate town hall with a tall crooked violet clock spire, filling the image); City Hall. Colours: slate #595c6a shaded #3c3d49, bone #e3dbbb, iron #24232b, violet roofs #725192 shaded #543672, ghost green #9be8b0.",
+      "negative": "people, character"
+    },
+    {
+      "id": "dwell-a",
+      "concept": "DWELLINGS with their creature: Potter's Field (T1 Skeleton) and Charnel Pit (T2 Ghoul), two takes each",
+      "width": 128,
+      "height": 128,
+      "seed": 267301,
+      "subject": "Subject: each image one of these 2 spooky churchyard buildings, two takes each in order: Potter's Field (a small paupers' graveyard plot behind a crooked wooden picket fence with wooden cross grave markers and an open grave, a chibi bone-white skeleton climbing out of it waving, the full width and half its height); Charnel Pit (a round sunken pit with a bone stone rim under a small slate shelter with a violet roof on four posts, a heap of bones beside it, a chibi hunched grey-green ghoul with big claws peeking over the rim, three quarters of the width); Potter's Field; Charnel Pit. Colours: slate #595c6a shaded #3c3d49, bone #e3dbbb, iron #24232b, violet roofs #725192 shaded #543672, ghost green #9be8b0."
+    },
+    {
+      "id": "fort-a",
+      "concept": "FORT growth: Iron Railings (fort 1), Lych Wall (fort 2), Black Gate (fort 3)",
+      "width": 128,
+      "height": 128,
+      "seed": 267401,
+      "subject": "Subject: each image the same spooky churchyard stronghold at a different stage, in order: Iron Railings (a ring of spear-tipped iron railings with an iron gate between two slate pillars topped with skulls, the full width and only a third of its height); Lych Wall (a crenellated slate wall with a roofed lych-gate with a violet roof and a squat crooked tower, the full width and half the height); Black Gate (a grim black gatehouse grown from the same wall, two tall crooked violet-roofed towers, a big bone skull over the arched gate, filling the image); Black Gate. Colours: slate #595c6a shaded #3c3d49, bone #e3dbbb, iron #24232b, violet roofs #725192 shaded #543672, ghost green #9be8b0.",
+      "negative": "people, character"
+    },
+    {
+      "id": "guild-a",
+      "concept": "MAGIC GUILD growth: levels 1-4 as one crooked tower growing a storey a level (level 5 is guild-b)",
+      "width": 64,
+      "height": 128,
+      "seed": 267501,
+      "subject": "Subject: each image the same chubby crooked round slate stone wizard tower, leaning a little, with a tall shroud-violet pointed hat roof, pale green glowing windows and a tiny arched door, at a different stage, in this order: Level 1 (one short storey, the tower only a quarter of the image tall, empty space above it); Level 2 (two storeys, half of the image tall); Level 3 (three storeys, three quarters of the image tall); Level 4 (four storeys and a small balcony, filling the image). Every tower stands on the bottom edge of the image. Colours: slate #595c6a shaded #3c3d49, bone #e3dbbb, iron #24232b, violet roofs #725192 shaded #543672, ghost green #9be8b0.",
+      "negative": "people, character"
+    },
+    {
+      "id": "dwell-b",
+      "concept": "DWELLINGS with their creature: Wailing Tower (T3 Banshee) and Funeral Parlour (T4 Gravecaller), two takes each",
+      "width": 128,
+      "height": 128,
+      "seed": 267302,
+      "subject": "Subject: each image one of these 2 spooky churchyard buildings, two takes each in order: Wailing Tower (a slim crooked slate tower with a violet spire and a big arched top window, a chibi pale blue ghost banshee with long streaming white hair wailing out of the top window, half the width and filling the height); Funeral Parlour (a prim narrow two-storey slate undertaker's house with a violet mansard roof, a black coffin by the door, a chibi gravecaller in a dark violet hooded robe with a green lantern staff at the door, three quarters of the width); Wailing Tower; Funeral Parlour. Colours: slate #595c6a shaded #3c3d49, bone #e3dbbb, iron #24232b, violet roofs #725192 shaded #543672, ghost green #9be8b0."
+    },
+    {
+      "id": "dwell-c",
+      "concept": "DWELLINGS with their creature: Manor (T5 Vampire) and Royal Mausoleum (T6 Late King), two takes each",
+      "width": 128,
+      "height": 128,
+      "seed": 267303,
+      "subject": "Subject: each image one of these 2 spooky churchyard buildings, two takes each in order: Manor (a grand gothic slate manor with tall pointed violet roofs, crooked chimneys and green-lit arched windows, a chibi vampire in a black high-collared cape with red lining on its front steps, two bats over the roof, filling the image width); Royal Mausoleum (a grand bone marble mausoleum with columns and a violet dome topped by a golden crown, a chibi skeleton king in a golden crown and red cloak on a golden throne on its steps, filling the image); Manor; Royal Mausoleum. Colours: slate #595c6a shaded #3c3d49, bone #e3dbbb, iron #24232b, violet roofs #725192 shaded #543672, ghost green #9be8b0, gold #e0b040."
+    },
+    {
+      "id": "keystone-a",
+      "concept": "KEYSTONE and SPECIAL: Hall of Ancestors (the crooked cathedral) and Family Crypt, two takes each",
+      "width": 128,
+      "height": 128,
+      "seed": 267601,
+      "subject": "Subject: each image one of these 2 spooky churchyard buildings, two takes each in order: Hall of Ancestors (a grand crooked gothic slate cathedral with one tall leaning violet spire, a big round rose window glowing pale green and pointed arched windows, three quarters of the width and filling its height); Family Crypt (a small slate family crypt with a steep violet gable roof, a black iron door with a bone skull carved over it and two little stone urns at its steps, half the width of the image); Hall of Ancestors; Family Crypt. Colours: slate #595c6a shaded #3c3d49, bone #e3dbbb, iron #24232b, violet roofs #725192 shaded #543672, ghost green #9be8b0.",
+      "negative": "people, character"
+    },
+    {
+      "id": "drill-a",
+      "concept": "DRILLS as add-ons: Bone Yard (beside the Potter's Field) and Rot Cellar (beside the Charnel Pit), two takes each",
+      "width": 96,
+      "height": 96,
+      "seed": 267701,
+      "subject": "Subject: each image one of these 2 spooky churchyard buildings, two takes each in order: Bone Yard (a low yard behind short black iron railings with neat stacked piles of bones and skulls and a wooden workbench with a giant sewing needle and a spool of thread, the full width and a third of its height); Rot Cellar (slanted wooden cellar doors in a small earth mound with a slate frame, green rot fumes puffing out, two old barrels beside it, three quarters of the width and half its height); Bone Yard; Rot Cellar. Colours: slate #595c6a shaded #3c3d49, bone #e3dbbb, iron #24232b, violet roofs #725192 shaded #543672, ghost green #9be8b0, dark wood #5e4d3e.",
+      "negative": "people, character"
+    },
+    {
+      "id": "drill-b",
+      "concept": "DRILL and SPECIAL: Drawing Room (beside the Manor) and Essence Still, two takes each",
+      "width": 96,
+      "height": 96,
+      "seed": 267702,
+      "subject": "Subject: each image one of these 2 spooky churchyard buildings, two takes each in order: Drawing Room (a small elegant gothic slate garden pavilion with a violet roof and tall arched windows with red velvet curtains and a glowing chandelier inside, three quarters of the width); Essence Still (a bubbling alchemist's still: a big copper kettle on a slate furnace with coiled glass pipes dripping glowing violet essence into a row of bottles, three quarters of the width); Drawing Room; Essence Still. Colours: slate #595c6a shaded #3c3d49, bone #e3dbbb, iron #24232b, violet roofs #725192 shaded #543672, ghost green #9be8b0, red #8a2a3a, copper #b8693a, essence #c08ff0.",
+      "negative": "people, character"
+    },
+    {
+      "id": "econ-a",
+      "concept": "ECONOMY: Marketplace and Resource Silo, two takes each",
+      "width": 96,
+      "height": 96,
+      "seed": 267801,
+      "subject": "Subject: each image one of these 2 spooky churchyard buildings, two takes each in order: Marketplace (two chunky market stalls with violet and black striped awnings, crates of candles, jars and lanterns and a pumpkin in front, the full width); Resource Silo (a round slate stone storehouse with a violet cone roof beside a stack of dark logs and a little cart of grey ore, three quarters of the width); Marketplace; Resource Silo. Colours: slate #595c6a shaded #3c3d49, bone #e3dbbb, iron #24232b, violet roofs #725192 shaded #543672, ghost green #9be8b0, dark wood #5e4d3e.",
+      "negative": "people, character"
+    },
+    {
+      "id": "econ-b",
+      "concept": "TAVERN and HARBOUR: Tavern and Bone Wharf (the shipyard, on the stream bank), two takes each",
+      "width": 96,
+      "height": 96,
+      "seed": 267802,
+      "subject": "Subject: each image one of these 2 spooky churchyard buildings, two takes each in order: Tavern (a cosy crooked half-timbered inn with dark timbers, a sagging violet roof, a fat leaning chimney, lit windows and a big hanging sign shaped like a skull tankard, three quarters of the width); Bone Wharf (one small slate boat shed with a violet roof on a short wooden slipway with a half-built boat whose ribs are giant bones, compact, whole and inside the image with an empty margin all round); Tavern; Bone Wharf. Colours: slate #595c6a shaded #3c3d49, bone #e3dbbb, iron #24232b, violet roofs #725192 shaded #543672, ghost green #9be8b0, dark wood #5e4d3e.",
+      "negative": "people, character, water, debris"
+    },
+    {
+      "id": "harbour-a",
+      "concept": "HARBOUR: Ghost Fleet Office (admiralty) and Corpse-Candle Tower (lighthouse) on the stream bank, two takes each",
+      "width": 96,
+      "height": 96,
+      "seed": 267901,
+      "subject": "Subject: each image one of these 2 spooky churchyard buildings, two takes each in order: Ghost Fleet Office (a crooked slate harbour office with a violet roof, a big black iron anchor over its door and pale green glowing windows, three quarters of the width); Corpse-Candle Tower (a slim crooked round slate lighthouse with a giant pale green candle flame in its lantern room under a pointed violet cap, on a small stone base, a third of the image width and filling its height); Ghost Fleet Office; Corpse-Candle Tower. Colours: slate #595c6a shaded #3c3d49, bone #e3dbbb, iron #24232b, violet roofs #725192 shaded #543672, ghost green #9be8b0.",
+      "negative": "people, character"
+    },
+    {
+      "id": "guild-b",
+      "concept": "MAGIC GUILD level 5, taller than level 4: a taller canvas, level 4 as the reference",
+      "width": 64,
+      "height": 160,
+      "seed": 267502,
+      "references": [
+        {
+          "take": "guild-a#3",
+          "usage": "the Magic Guild at level 4: draw this same crooked tower, the same stone, bone bands, balcony, witch-hat roof, colours and pixel size, grown one storey taller"
+        }
+      ],
+      "subject": "Subject: each image the same chubby crooked round slate wizard tower, the Magic Guild at its last and tallest stage: five storeys of slate with bone bands and pale green glowing windows, a small balcony, a tiny arched door, and a tall crooked violet witch-hat roof with a glowing green star on its tip; the tower fills the whole height of the image and stands on the bottom edge. Colours: slate #595c6a shaded #3c3d49, bone #e3dbbb, iron #24232b, violet roofs #725192 shaded #543672, ghost green #9be8b0.",
+      "negative": "people, character"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "public/assets/towns/panorama/undead/panorama.png",
+      "from": "pano-town-a#0",
+      "width": 640,
+      "height": 320
+    },
+    {
+      "path": "public/assets/towns/panorama/undead/village-hall.png",
+      "from": "hall-a#0",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 31,
+          "y": 8,
+          "width": 65,
+          "height": 100
+        }
+      ],
+      "width": 65,
+      "height": 100
+    },
+    {
+      "path": "public/assets/towns/panorama/undead/town-hall.png",
+      "from": "hall-a#1",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 17,
+          "y": 0,
+          "width": 99,
+          "height": 118
+        }
+      ],
+      "width": 99,
+      "height": 118
+    },
+    {
+      "path": "public/assets/towns/panorama/undead/city-hall.png",
+      "from": "hall-a#3",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 1,
+          "y": 0,
+          "width": 127,
+          "height": 127
+        }
+      ],
+      "width": 127,
+      "height": 127
+    },
+    {
+      "path": "public/assets/towns/panorama/undead/iron-railings.png",
+      "from": "fort-a#0",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 6,
+          "y": 32,
+          "width": 117,
+          "height": 82
+        }
+      ],
+      "width": 117,
+      "height": 82
+    },
+    {
+      "path": "public/assets/towns/panorama/undead/lych-wall.png",
+      "from": "fort-a#1",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 2,
+          "y": 27,
+          "width": 123,
+          "height": 87
+        }
+      ],
+      "width": 123,
+      "height": 87
+    },
+    {
+      "path": "public/assets/towns/panorama/undead/black-gate.png",
+      "from": "fort-a#2",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 6,
+          "y": 3,
+          "width": 116,
+          "height": 123
+        }
+      ],
+      "width": 116,
+      "height": 123
+    },
+    {
+      "path": "public/assets/towns/panorama/undead/magic-guild-1.png",
+      "from": "guild-a#0",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 11,
+          "y": 73,
+          "width": 46,
+          "height": 55
+        }
+      ],
+      "width": 46,
+      "height": 55
+    },
+    {
+      "path": "public/assets/towns/panorama/undead/magic-guild-2.png",
+      "from": "guild-a#1",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 12,
+          "y": 34,
+          "width": 46,
+          "height": 94
+        }
+      ],
+      "width": 46,
+      "height": 94
+    },
+    {
+      "path": "public/assets/towns/panorama/undead/magic-guild-3.png",
+      "from": "guild-a#2",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 9,
+          "y": 6,
+          "width": 52,
+          "height": 122
+        }
+      ],
+      "width": 52,
+      "height": 122
+    },
+    {
+      "path": "public/assets/towns/panorama/undead/magic-guild-4.png",
+      "from": "guild-a#3",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 7,
+          "y": 0,
+          "width": 55,
+          "height": 128
+        }
+      ],
+      "width": 55,
+      "height": 128
+    },
+    {
+      "path": "public/assets/towns/panorama/undead/magic-guild-5.png",
+      "from": "guild-b#3",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 5,
+          "y": 0,
+          "width": 55,
+          "height": 156
+        }
+      ],
+      "width": 55,
+      "height": 156
+    },
+    {
+      "path": "public/assets/towns/panorama/undead/potters-field.png",
+      "from": "dwell-a#0",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 2,
+          "y": 25,
+          "width": 126,
+          "height": 80
+        }
+      ],
+      "width": 126,
+      "height": 80
+    },
+    {
+      "path": "public/assets/towns/panorama/undead/charnel-pit.png",
+      "from": "dwell-a#1",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 8,
+          "y": 3,
+          "width": 115,
+          "height": 113
+        }
+      ],
+      "width": 115,
+      "height": 113
+    },
+    {
+      "path": "public/assets/towns/panorama/undead/wailing-tower.png",
+      "from": "dwell-b#2",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 29,
+          "y": 0,
+          "width": 73,
+          "height": 127
+        }
+      ],
+      "width": 73,
+      "height": 127
+    },
+    {
+      "path": "public/assets/towns/panorama/undead/funeral-parlour.png",
+      "from": "dwell-b#3",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 10,
+          "y": 8,
+          "width": 105,
+          "height": 118
+        }
+      ],
+      "width": 105,
+      "height": 118
+    },
+    {
+      "path": "public/assets/towns/panorama/undead/manor.png",
+      "from": "dwell-c#0",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 8,
+          "y": 3,
+          "width": 116,
+          "height": 124
+        }
+      ],
+      "width": 116,
+      "height": 124
+    },
+    {
+      "path": "public/assets/towns/panorama/undead/royal-mausoleum.png",
+      "from": "dwell-c#3",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 14,
+          "y": 4,
+          "width": 108,
+          "height": 124
+        }
+      ],
+      "width": 108,
+      "height": 124
+    },
+    {
+      "path": "public/assets/towns/panorama/undead/hall-of-ancestors.png",
+      "from": "keystone-a#0",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 12,
+          "y": 0,
+          "width": 108,
+          "height": 126
+        }
+      ],
+      "width": 108,
+      "height": 126
+    },
+    {
+      "path": "public/assets/towns/panorama/undead/family-crypt.png",
+      "from": "keystone-a#1",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 26,
+          "y": 17,
+          "width": 79,
+          "height": 101
+        }
+      ],
+      "width": 79,
+      "height": 101
+    },
+    {
+      "path": "public/assets/towns/panorama/undead/bone-yard.png",
+      "from": "drill-a#0",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 7,
+          "y": 13,
+          "width": 82,
+          "height": 71
+        }
+      ],
+      "width": 82,
+      "height": 71
+    },
+    {
+      "path": "public/assets/towns/panorama/undead/rot-cellar.png",
+      "from": "drill-a#3",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 9,
+          "y": 15,
+          "width": 78,
+          "height": 65
+        }
+      ],
+      "width": 78,
+      "height": 65
+    },
+    {
+      "path": "public/assets/towns/panorama/undead/drawing-room.png",
+      "from": "drill-b#0",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 17,
+          "y": 11,
+          "width": 63,
+          "height": 74
+        }
+      ],
+      "width": 63,
+      "height": 74
+    },
+    {
+      "path": "public/assets/towns/panorama/undead/essence-still.png",
+      "from": "drill-b#3",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 17,
+          "y": 10,
+          "width": 62,
+          "height": 76
+        }
+      ],
+      "width": 62,
+      "height": 76
+    },
+    {
+      "path": "public/assets/towns/panorama/undead/marketplace.png",
+      "from": "econ-a#0",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 8,
+          "y": 10,
+          "width": 80,
+          "height": 73
+        }
+      ],
+      "width": 80,
+      "height": 73
+    },
+    {
+      "path": "public/assets/towns/panorama/undead/resource-silo.png",
+      "from": "econ-a#1",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 8,
+          "y": 7,
+          "width": 79,
+          "height": 80
+        }
+      ],
+      "width": 79,
+      "height": 80
+    },
+    {
+      "path": "public/assets/towns/panorama/undead/tavern.png",
+      "from": "econ-b#2",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 6,
+          "y": 2,
+          "width": 86,
+          "height": 89
+        }
+      ],
+      "width": 86,
+      "height": 89
+    },
+    {
+      "path": "public/assets/towns/panorama/undead/shipyard.png",
+      "from": "econ-b#3",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 2,
+          "y": 9,
+          "width": 93,
+          "height": 76
+        }
+      ],
+      "width": 93,
+      "height": 76
+    },
+    {
+      "path": "public/assets/towns/panorama/undead/admiralty.png",
+      "from": "harbour-a#2",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 11,
+          "y": 10,
+          "width": 72,
+          "height": 77
+        }
+      ],
+      "width": 72,
+      "height": 77
+    },
+    {
+      "path": "public/assets/towns/panorama/undead/lighthouse.png",
+      "from": "harbour-a#3",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 31,
+          "y": 8,
+          "width": 34,
+          "height": 80
+        }
+      ],
+      "width": 34,
+      "height": 80
+    }
+  ]
+}

@@ -1,0 +1,272 @@
+{
+  "pano-town-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "dusk churchyard valley: moon top left, flat hill in the back centre for the Black Gate, flagstone path up to it, open lawns, dead trees and gravestones only at the edges, stream at the front right",
+    "at": "2026-12-07T19:12:37.151Z"
+  },
+  "pano-town-b#0": {
+    "verdict": "REJECTED",
+    "notes": "the hill fills the whole middle and the path runs over its top; banded sky; less lawn for the town",
+    "at": "2026-12-07T19:12:37.212Z"
+  },
+  "hall-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "Village Hall: plump crooked slate parish hall, violet roof, bell turret, half width",
+    "at": "2026-12-07T19:16:14.885Z"
+  },
+  "hall-a#1": {
+    "verdict": "ACCEPTED",
+    "notes": "Town Hall: the same hall grown, square clock tower with a green clock face",
+    "at": "2026-12-07T19:16:14.929Z"
+  },
+  "hall-a#3": {
+    "verdict": "ACCEPTED",
+    "notes": "City Hall: grand gothic hall with clock spire and bone trim, fills the canvas: clearly the last stage",
+    "at": "2026-12-07T19:16:14.971Z"
+  },
+  "hall-a#2": {
+    "verdict": "REJECTED",
+    "notes": "City Hall take narrower than #3 and barely bigger than the Town Hall: the growth reads less",
+    "at": "2026-12-07T19:16:15.013Z"
+  },
+  "dwell-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "Potter's Field: fenced paupers' plot, headstones, open grave with a waving skeleton climbing out; compact",
+    "at": "2026-12-07T19:16:15.057Z"
+  },
+  "dwell-a#2": {
+    "verdict": "REJECTED",
+    "notes": "Potter's Field: fence broken into loose pieces at the left, more cluttered than #0",
+    "at": "2026-12-07T19:16:15.099Z"
+  },
+  "dwell-a#1": {
+    "verdict": "ACCEPTED",
+    "notes": "Charnel Pit: bone-rimmed pit under a violet shelter, the ghoul's head and claws over the rim reads at a glance",
+    "at": "2026-12-07T19:16:15.141Z"
+  },
+  "dwell-a#3": {
+    "verdict": "REJECTED",
+    "notes": "Charnel Pit: ghoul hidden behind the rim, ragged roof, stray pixels at the left edge",
+    "at": "2026-12-07T19:16:15.185Z"
+  },
+  "econ-b#2": {
+    "verdict": "ACCEPTED",
+    "notes": "Tavern: tall crooked half-timbered inn, sagging violet roof, leaning chimney, skull tankard sign reads clearly",
+    "at": "2026-12-07T19:19:44.433Z"
+  },
+  "econ-b#0": {
+    "verdict": "REJECTED",
+    "notes": "Tavern: fine but squatter and blander than #2; the sign is small",
+    "at": "2026-12-07T19:19:44.482Z"
+  },
+  "econ-b#3": {
+    "verdict": "ACCEPTED",
+    "notes": "Bone Wharf: slate boat shed on a jetty beside a boat whose ribs are giant bones, the bones big and clear",
+    "at": "2026-12-07T19:19:44.533Z"
+  },
+  "econ-b#1": {
+    "verdict": "REJECTED",
+    "notes": "Bone Wharf: the bone boat is smaller and tangled, reads less than #3",
+    "at": "2026-12-07T19:19:44.585Z"
+  },
+  "harbour-a#2": {
+    "verdict": "ACCEPTED",
+    "notes": "Ghost Fleet Office: crooked two-storey slate office, black anchor on the gable, green windows",
+    "at": "2026-12-07T19:19:44.639Z"
+  },
+  "harbour-a#0": {
+    "verdict": "REJECTED",
+    "notes": "Ghost Fleet Office: a plain box house, less character than #2",
+    "at": "2026-12-07T19:19:44.690Z"
+  },
+  "harbour-a#3": {
+    "verdict": "ACCEPTED",
+    "notes": "Corpse-Candle Tower: crooked slate lighthouse with a big green candle flame under a violet cap",
+    "at": "2026-12-07T19:19:44.741Z"
+  },
+  "harbour-a#1": {
+    "verdict": "REJECTED",
+    "notes": "Corpse-Candle Tower: the flame is a small skull-like green blob, reads less as a candle than #3",
+    "at": "2026-12-07T19:19:44.794Z"
+  },
+  "fort-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "Iron Railings: spear-tipped iron railing ring with skull-topped pillars round a little churchyard, low: the fort's first stage",
+    "at": "2026-12-07T19:23:43.631Z"
+  },
+  "fort-a#1": {
+    "verdict": "ACCEPTED",
+    "notes": "Lych Wall: crenellated slate wall with a corner tower and a violet-roofed lych-gate; a stray violet triangle below the wall is cut off by the crop",
+    "at": "2026-12-07T19:23:43.719Z"
+  },
+  "fort-a#2": {
+    "verdict": "ACCEPTED",
+    "notes": "Black Gate: grim gatehouse, three violet spires and a big bone skull over the gate, fills the canvas: the last stage",
+    "at": "2026-12-07T19:23:43.801Z"
+  },
+  "fort-a#3": {
+    "verdict": "REJECTED",
+    "notes": "draws a whole town (the map town) instead of the Black Gate",
+    "at": "2026-12-07T19:23:43.889Z"
+  },
+  "guild-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "Magic Guild 1: one squat crooked storey under a violet witch-hat roof",
+    "at": "2026-12-07T19:23:43.975Z"
+  },
+  "guild-a#1": {
+    "verdict": "ACCEPTED",
+    "notes": "Magic Guild 2: the same tower two storeys tall",
+    "at": "2026-12-07T19:23:44.063Z"
+  },
+  "guild-a#2": {
+    "verdict": "ACCEPTED",
+    "notes": "Magic Guild 3: three storeys with bone bands",
+    "at": "2026-12-07T19:23:44.149Z"
+  },
+  "guild-a#3": {
+    "verdict": "ACCEPTED",
+    "notes": "Magic Guild 4: four storeys, a balcony and a taller crooked hat",
+    "at": "2026-12-07T19:23:44.236Z"
+  },
+  "dwell-b#2": {
+    "verdict": "ACCEPTED",
+    "notes": "Wailing Tower: crooked slate bell tower, a chunky pale green banshee waving from the top window; reads at a glance",
+    "at": "2026-12-07T19:23:44.332Z"
+  },
+  "dwell-b#0": {
+    "verdict": "REJECTED",
+    "notes": "Wailing Tower: the banshee's streaming hair reads as tentacles at native size",
+    "at": "2026-12-07T19:23:44.419Z"
+  },
+  "dwell-b#3": {
+    "verdict": "ACCEPTED",
+    "notes": "Funeral Parlour: mansard undertaker's house with dormers, coffin by the door, hooded gravecaller with a green lantern",
+    "at": "2026-12-07T19:23:44.503Z"
+  },
+  "dwell-b#1": {
+    "verdict": "REJECTED",
+    "notes": "Funeral Parlour: narrower and plainer than #3, the gravecaller smaller",
+    "at": "2026-12-07T19:23:44.589Z"
+  },
+  "dwell-c#0": {
+    "verdict": "ACCEPTED",
+    "notes": "Manor: gothic slate manor, green-lit windows, bats, the caped vampire on the front steps; clean silhouette",
+    "at": "2026-12-07T19:23:44.685Z"
+  },
+  "dwell-c#2": {
+    "verdict": "REJECTED",
+    "notes": "Manor: busier roofline, crowds its neighbours; #0 reads better",
+    "at": "2026-12-07T19:23:44.770Z"
+  },
+  "dwell-c#3": {
+    "verdict": "ACCEPTED",
+    "notes": "Royal Mausoleum: bone marble mausoleum, violet dome with a golden crown, the skeleton king in a red cloak on his throne at the door",
+    "at": "2026-12-07T19:23:44.860Z"
+  },
+  "dwell-c#1": {
+    "verdict": "REJECTED",
+    "notes": "Royal Mausoleum: the king is small and hidden between the columns",
+    "at": "2026-12-07T19:23:44.946Z"
+  },
+  "keystone-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "Hall of Ancestors: a crooked gothic cathedral with a tall spire and a big green rose window, reads as a church at a glance",
+    "at": "2026-12-07T19:23:45.030Z"
+  },
+  "keystone-a#2": {
+    "verdict": "REJECTED",
+    "notes": "Hall of Ancestors: curled spire is fun but the massing repeats the Manor and City Hall",
+    "at": "2026-12-07T19:23:45.117Z"
+  },
+  "keystone-a#1": {
+    "verdict": "ACCEPTED",
+    "notes": "Family Crypt: squat slate crypt, bone skull over the iron door, urns at the steps",
+    "at": "2026-12-07T19:23:45.203Z"
+  },
+  "keystone-a#3": {
+    "verdict": "REJECTED",
+    "notes": "Family Crypt: fine but #1 is chunkier and reads better small",
+    "at": "2026-12-07T19:23:45.287Z"
+  },
+  "drill-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "Bone Yard: low railed yard of bone piles with a sewing bench and needle beside a tiny shed: a wide low add-on",
+    "at": "2026-12-07T19:23:45.375Z"
+  },
+  "drill-a#2": {
+    "verdict": "REJECTED",
+    "notes": "Bone Yard: bench in front hides the bones, taller and squarer than #0",
+    "at": "2026-12-07T19:23:45.464Z"
+  },
+  "drill-a#3": {
+    "verdict": "ACCEPTED",
+    "notes": "Rot Cellar: cellar doors in an earth mound facing the viewer, green fumes, barrels",
+    "at": "2026-12-07T19:23:45.556Z"
+  },
+  "drill-a#1": {
+    "verdict": "REJECTED",
+    "notes": "Rot Cellar: fine; doors turned aside, #3 reads better",
+    "at": "2026-12-07T19:23:45.639Z"
+  },
+  "drill-b#0": {
+    "verdict": "ACCEPTED",
+    "notes": "Drawing Room: slate gothic pavilion with red velvet curtains and a candle chandelier inside",
+    "at": "2026-12-07T19:23:45.726Z"
+  },
+  "drill-b#2": {
+    "verdict": "REJECTED",
+    "notes": "Drawing Room: an octagonal lantern-gazebo, the drawing room does not read",
+    "at": "2026-12-07T19:23:45.815Z"
+  },
+  "drill-b#3": {
+    "verdict": "ACCEPTED",
+    "notes": "Essence Still: copper kettle on a furnace, coiled violet pipes dripping into bottles",
+    "at": "2026-12-07T19:23:45.903Z"
+  },
+  "drill-b#1": {
+    "verdict": "REJECTED",
+    "notes": "Essence Still: one pipe and fewer bottles, #3 is clearer",
+    "at": "2026-12-07T19:23:45.984Z"
+  },
+  "econ-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "Marketplace: two violet-and-black striped stalls under a bone arch, candles, jars and a pumpkin",
+    "at": "2026-12-07T19:23:46.068Z"
+  },
+  "econ-a#2": {
+    "verdict": "REJECTED",
+    "notes": "Marketplace: near-duplicate of #0, narrower",
+    "at": "2026-12-07T19:23:46.154Z"
+  },
+  "econ-a#1": {
+    "verdict": "ACCEPTED",
+    "notes": "Resource Silo: round slate storehouse with a violet cone, log pile and ore cart",
+    "at": "2026-12-07T19:23:46.239Z"
+  },
+  "econ-a#3": {
+    "verdict": "REJECTED",
+    "notes": "Resource Silo: green blobs on the cart read as slime, busier than #1",
+    "at": "2026-12-07T19:23:46.324Z"
+  },
+  "guild-b#3": {
+    "verdict": "ACCEPTED",
+    "notes": "Magic Guild 5: level 4's hat and balcony on a taller five-storey tower with a green star on the tip; 156 px against level 4's 128",
+    "at": "2026-12-07T19:25:31.202Z"
+  },
+  "guild-b#0": {
+    "verdict": "REJECTED",
+    "notes": "Magic Guild 5: faithful but only one band taller, and no star: #3 marks the last level better",
+    "at": "2026-12-07T19:25:31.244Z"
+  },
+  "guild-b#1": {
+    "verdict": "REJECTED",
+    "notes": "Magic Guild 5: different floppy hat and hanging lanterns: breaks the family's look",
+    "at": "2026-12-07T19:25:31.285Z"
+  },
+  "guild-b#2": {
+    "verdict": "REJECTED",
+    "notes": "Magic Guild 5: different hat and a boxy wooden balcony: breaks the family's look",
+    "at": "2026-12-07T19:25:31.327Z"
+  }
+}
