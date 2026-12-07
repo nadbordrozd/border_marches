@@ -90,6 +90,10 @@ const TOWNS = {
     start: ["village-hall", "goblin-holes", "tavern"],
     mid: ["goblin-holes", "powder-shed", "wolf-kennels", "mosh-pit", "pitch-vats", "resource-silo"],
   },
+  "lost-world": {
+    start: ["village-hall", "cave", "tavern"],
+    mid: ["cave", "bola-pit", "spitter-nest", "acid-pool", "raptor-pen", "fern-thicket", "resource-silo"],
+  },
   humans: {
     start: ["village-hall", "tavern", "squires-hall"],
     mid: ["squires-hall", "archery-range", "butts", "barracks", "guardroom", "resource-silo"],

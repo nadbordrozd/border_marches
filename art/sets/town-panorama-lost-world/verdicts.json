@@ -1,0 +1,267 @@
+{
+  "pano-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "prehistoric jungle valley: turquoise-to-orange sky, blue-grey plateau and smoking volcano, flat grey rock hill in the back centre for the fort, track up to it, open grass, ferns, palms and boulders at the edges, turquoise stream at the front right",
+    "at": "2026-12-07T19:48:03.679Z"
+  },
+  "dwell-a#2": {
+    "verdict": "ACCEPTED",
+    "notes": "Cave: tall mossy boulder, firelit mouth, orange handprints, the leopard-skinned caveman waving his club at the door; reads at native size",
+    "at": "2026-12-07T19:48:03.721Z"
+  },
+  "dwell-a#0": {
+    "verdict": "REJECTED",
+    "notes": "Cave: good, but lower and the caveman smaller than #2",
+    "at": "2026-12-07T19:48:03.763Z"
+  },
+  "dwell-a#1": {
+    "verdict": "ACCEPTED",
+    "notes": "Spitter Nest: reed ring round blue speckled eggs, the blue spitter with its orange frill turned right in the nest",
+    "at": "2026-12-07T19:48:03.805Z"
+  },
+  "dwell-a#3": {
+    "verdict": "REJECTED",
+    "notes": "Spitter Nest: as good as #1 but the reeds cover more of the spitter",
+    "at": "2026-12-07T19:48:03.846Z"
+  },
+  "dwell-c#0": {
+    "verdict": "ACCEPTED",
+    "notes": "Horn Grounds: log-rail corral round a mud wallow, the blue triceratops with orange-spotted frill inside, a bone-hung shelter behind",
+    "at": "2026-12-07T19:48:03.887Z"
+  },
+  "dwell-c#2": {
+    "verdict": "REJECTED",
+    "notes": "Horn Grounds: ring of stakes hides the triceratops, darker and less readable than #0",
+    "at": "2026-12-07T19:48:03.927Z"
+  },
+  "dwell-c#1": {
+    "verdict": "ACCEPTED",
+    "notes": "Tyrant's Lair: giant cream rib arch over a boulder nest, the blue T-Rex roaring under it; distinct silhouette",
+    "at": "2026-12-07T19:48:03.969Z"
+  },
+  "dwell-c#3": {
+    "verdict": "REJECTED",
+    "notes": "Tyrant's Lair: red banners (class forbids) and a fence; busier than #1",
+    "at": "2026-12-07T19:48:04.011Z"
+  },
+  "hall-a#0": {
+    "verdict": "REJECTED",
+    "notes": "thatch is the fort style image's golden #d39e45/#f9c25e, which FACTION_LOST_WORLD.md 10.1 forbids for roofs; re-rolled as hall-b with the camp as style image",
+    "at": "2026-12-07T19:53:01.209Z"
+  },
+  "hall-a#1": {
+    "verdict": "REJECTED",
+    "notes": "thatch is the fort style image's golden #d39e45/#f9c25e, which FACTION_LOST_WORLD.md 10.1 forbids for roofs; re-rolled as hall-b with the camp as style image",
+    "at": "2026-12-07T19:53:01.252Z"
+  },
+  "hall-a#2": {
+    "verdict": "REJECTED",
+    "notes": "thatch is the fort style image's golden #d39e45/#f9c25e, which FACTION_LOST_WORLD.md 10.1 forbids for roofs; re-rolled as hall-b with the camp as style image",
+    "at": "2026-12-07T19:53:01.293Z"
+  },
+  "hall-a#3": {
+    "verdict": "REJECTED",
+    "notes": "golden thatch and dinosaur skulls on the hall (off-faction, bzc.215)",
+    "at": "2026-12-07T19:53:01.335Z"
+  },
+  "hall-b#0": {
+    "verdict": "ACCEPTED",
+    "notes": "Village Hall: round brown-thatch hut, bone over a leopard-hide door, stone footing",
+    "at": "2026-12-07T19:53:01.379Z"
+  },
+  "hall-b#1": {
+    "verdict": "ACCEPTED",
+    "notes": "Town Hall: the hut grown into a long thatched longhouse with the orange raptor head on the ridge and tusks at the door",
+    "at": "2026-12-07T19:53:01.426Z"
+  },
+  "hall-b#2": {
+    "verdict": "ACCEPTED",
+    "notes": "City Hall: the longhouse on log stilts under a tall brown thatch cone crowned with orange feathers, ladder up",
+    "at": "2026-12-07T19:53:01.471Z"
+  },
+  "hall-b#3": {
+    "verdict": "REJECTED",
+    "notes": "horns on the roof read as the Horde (bzc.215 rule); busier than #2",
+    "at": "2026-12-07T19:53:01.518Z"
+  },
+  "fort-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "Log Palisade: ring of sharpened log stakes with the cream bone-arch gate, low",
+    "at": "2026-12-07T19:53:01.560Z"
+  },
+  "fort-a#1": {
+    "verdict": "ACCEPTED",
+    "notes": "Boulder Wall: the same ring and gate in stacked round boulders",
+    "at": "2026-12-07T19:53:01.604Z"
+  },
+  "fort-a#2": {
+    "verdict": "ACCEPTED",
+    "notes": "Thunder Rock: the boulder ring with a fat stone tower on a crag topped by a leopard-hide drum; reads as the same fort grown",
+    "at": "2026-12-07T19:53:01.649Z"
+  },
+  "fort-a#3": {
+    "verdict": "REJECTED",
+    "notes": "Thunder Rock alternative: tusks, torches and a pennant crowd it; #2 is cleaner",
+    "at": "2026-12-07T19:53:01.694Z"
+  },
+  "guild-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "Magic Guild 1: one carved dinosaur head on a stone ring",
+    "at": "2026-12-07T19:53:01.738Z"
+  },
+  "guild-a#1": {
+    "verdict": "ACCEPTED",
+    "notes": "Magic Guild 2: two heads",
+    "at": "2026-12-07T19:53:01.784Z"
+  },
+  "guild-a#2": {
+    "verdict": "ACCEPTED",
+    "notes": "Magic Guild 3: three heads with leopard spots",
+    "at": "2026-12-07T19:53:01.830Z"
+  },
+  "guild-a#3": {
+    "verdict": "ACCEPTED",
+    "notes": "Magic Guild 4: four heads crowned with orange feathers, the tallest",
+    "at": "2026-12-07T19:53:01.874Z"
+  },
+  "dwell-b#0": {
+    "verdict": "ACCEPTED",
+    "notes": "Raptor Pen: bamboo-and-log pen under a thatched lean-to, the blue raptor with its orange crest leaping out over the rail",
+    "at": "2026-12-07T19:53:01.921Z"
+  },
+  "dwell-b#2": {
+    "verdict": "REJECTED",
+    "notes": "Raptor Pen: the raptor stands at the back corner, smaller than in #0",
+    "at": "2026-12-07T19:53:01.967Z"
+  },
+  "dwell-b#1": {
+    "verdict": "ACCEPTED",
+    "notes": "Spirit Lodge: tall leopard hide tent with orange spirals, the shaman in his dinosaur-skull helmet with a drum at the door, a cartoon skull on a pole (the one skull the design allows)",
+    "at": "2026-12-07T19:53:02.015Z"
+  },
+  "dwell-b#3": {
+    "verdict": "REJECTED",
+    "notes": "Spirit Lodge: as good as #1 but wider with two poles; #1 is more compact",
+    "at": "2026-12-07T19:53:02.060Z"
+  },
+  "springs-a#1": {
+    "verdict": "ACCEPTED",
+    "notes": "The Hot Springs: a turquoise pool in a boulder ring with a little waterfall and a steam plume, the blue long-necked dinosaur bathing, ferns and a lean-to; a landmark unlike any other building",
+    "at": "2026-12-07T20:03:13.054Z"
+  },
+  "springs-a#0": {
+    "verdict": "REJECTED",
+    "notes": "Hot Springs: the bone-arch gate repeats the fort's gate",
+    "at": "2026-12-07T20:03:13.096Z"
+  },
+  "springs-a#2": {
+    "verdict": "REJECTED",
+    "notes": "Hot Springs: a leopard tent behind it reads as a second building",
+    "at": "2026-12-07T20:03:13.138Z"
+  },
+  "springs-a#3": {
+    "verdict": "REJECTED",
+    "notes": "Hot Springs: bone-arch gate again and a fire cave; steam hides the dinosaur",
+    "at": "2026-12-07T20:03:13.181Z"
+  },
+  "econ-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "Marketplace: a leaf and leopard hide awning on bone poles over a trading mat with eggs, pelts and shiny rocks",
+    "at": "2026-12-07T20:03:13.222Z"
+  },
+  "econ-a#2": {
+    "verdict": "REJECTED",
+    "notes": "Marketplace: the same as #0 with a busier front",
+    "at": "2026-12-07T20:03:13.264Z"
+  },
+  "econ-a#1": {
+    "verdict": "ACCEPTED",
+    "notes": "Resource Silo: a woven basket granary on log stilts under a brown thatch cap, logs and grey ore at its feet",
+    "at": "2026-12-07T20:03:13.306Z"
+  },
+  "econ-a#3": {
+    "verdict": "REJECTED",
+    "notes": "Resource Silo: as #1 but the ore pile hides the legs",
+    "at": "2026-12-07T20:03:13.348Z"
+  },
+  "econ-b#0": {
+    "verdict": "ACCEPTED",
+    "notes": "Tavern: a brown-thatched log cabin with a gourd over the door and a meat haunch roasting on a spit over a fire",
+    "at": "2026-12-07T20:03:13.390Z"
+  },
+  "econ-b#2": {
+    "verdict": "REJECTED",
+    "notes": "Tavern: a double cabin, too big beside the halls",
+    "at": "2026-12-07T20:03:13.431Z"
+  },
+  "econ-b#1": {
+    "verdict": "ACCEPTED",
+    "notes": "Stamping Ground: a ring of upright standing stones round flattened earth with giant three-toed footprints and a leopard war drum",
+    "at": "2026-12-07T20:03:13.474Z"
+  },
+  "econ-b#3": {
+    "verdict": "REJECTED",
+    "notes": "Stamping Ground: bones scattered on the ring add clutter",
+    "at": "2026-12-07T20:03:13.517Z"
+  },
+  "drill-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "Bola Pit: a log practice post wrapped in leopard hide and bola cords, a heap of stone balls and a stone ring",
+    "at": "2026-12-07T20:03:13.560Z"
+  },
+  "drill-a#2": {
+    "verdict": "REJECTED",
+    "notes": "Bola Pit: a forked post reads as a slingshot",
+    "at": "2026-12-07T20:03:13.602Z"
+  },
+  "drill-a#1": {
+    "verdict": "ACCEPTED",
+    "notes": "Acid Pool: a round pool of bubbling lime-green acid in a stone ring with a few bones",
+    "at": "2026-12-07T20:03:13.645Z"
+  },
+  "drill-a#3": {
+    "verdict": "REJECTED",
+    "notes": "Acid Pool: a fence behind it reads as a second structure",
+    "at": "2026-12-07T20:03:13.687Z"
+  },
+  "drill-b#2": {
+    "verdict": "ACCEPTED",
+    "notes": "Fern Thicket: a dense clump of giant ferns over a dark hidden path, claw-scratched logs and a little hide lean-to at its foot",
+    "at": "2026-12-07T20:05:32.220Z"
+  },
+  "drill-b#0": {
+    "verdict": "REJECTED",
+    "notes": "Fern Thicket: good, but the path is shallower and a stray leopard bundle sits on the right",
+    "at": "2026-12-07T20:05:32.261Z"
+  },
+  "drill-b#1": {
+    "verdict": "ACCEPTED",
+    "notes": "Amber Pit: a grey crag dug open with a ladder, glowing orange amber lumps in its walls and a basket of amber",
+    "at": "2026-12-07T20:05:32.303Z"
+  },
+  "drill-b#3": {
+    "verdict": "REJECTED",
+    "notes": "Amber Pit: wider and darker, a fence and three baskets; busier than #1",
+    "at": "2026-12-07T20:05:32.345Z"
+  },
+  "harbour-a#3": {
+    "verdict": "ACCEPTED",
+    "notes": "Dugout Yard: a dugout canoe on log rollers before a thatched boat shed, a log stack and a stone axe; a yard, not only a boat",
+    "at": "2026-12-07T20:05:32.387Z"
+  },
+  "harbour-a#0": {
+    "verdict": "REJECTED",
+    "notes": "Dugout Yard: a lone canoe on logs, reads as a prop rather than a building",
+    "at": "2026-12-07T20:05:32.428Z"
+  },
+  "harbour-a#1": {
+    "verdict": "ACCEPTED",
+    "notes": "Signal Fire: a tall cairn of grey stones with a big orange bonfire on top, logs and a bone at its foot",
+    "at": "2026-12-07T20:05:32.471Z"
+  },
+  "harbour-a#2": {
+    "verdict": "ACCEPTED",
+    "notes": "Canoe Council: a leopard-hide hall built as an upturned carved canoe on stilts, two crossed paddles over the door and tusks at it",
+    "at": "2026-12-07T20:05:32.513Z"
+  }
+}

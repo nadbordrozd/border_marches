@@ -443,6 +443,35 @@ steam tank rolling out of the Boiler Works, the walking Ironclad beside the
 Great Foundry. The Great Boiler is the giant brass-banded copper boiler at
 the shelf's left, the Deep Shaft's headframe on the shelf's right.
 
+Lost World (bzc.271, set `art/sets/town-panorama-lost-world`, layout
+`src/assets/panoramas/lost-world.ts`): the landscape and 28 sprites in 14
+calls (US$1.20), palette of section 10.1 above (brown thatch, leopard hide,
+stone grey, bone cream, crest orange; dino blue on the creatures). The
+ground is a sunny jungle valley of grass with trampled earth under a
+turquoise sky fading to orange, the blue-grey plateau and a smoking volcano
+on the horizon, a flat grey rock for the fort, a dirt track, a turquoise
+stream at the front right, palms, giant ferns and boulders at the edges
+(first take, style image the fort town). The buildings first took the fort
+town as style image too, and the halls came out in its golden thatch
+(`#d39e45`, `#f9c25e`) despite `color_palette: false`: every later recipe
+uses the **camp** (`lost-world-camp-a`, no thatch) as style image, and the
+re-rolled halls are brown (`#b37d41`). The halls are the round hut with the
+bone over its door, the longhouse with the orange raptor head on its ridge
+and the longhouse on stilts under a tall cone of orange feathers; the guild
+a totem pole a carved dinosaur head taller each level (53, 82, 106, 128
+px, first take); the fort a ring of log stakes, a ring of boulders and
+Thunder Rock, each behind the bone-arch gate. Every dwelling has its
+creature: the leopard-skinned caveman waving his club at the Cave, the
+spitter in its nest of blue eggs, the raptor leaping out of its pen, the
+shaman with his drum at the spiral-painted lodge, the triceratops in its
+corral, the T-Rex roaring under the rib-bone arch. The Hot Springs is a
+steaming pool with a waterfall and a blue long-necked dinosaur bathing, at
+the rock's left; takes with the bone-arch gate were rejected as the fort's.
+The Dugout Yard (a canoe on rollers before a boat shed) and the Canoe
+Council (a leopard-hide hall built as an upturned canoe) stand on the
+stream, the Signal Fire on its far bank. The Tavern's two stray pixels
+under the fire ring are cleared by an `edits` step.
+
 ### Adding a faction's panorama (data only)
 
 1. **Landscape**: in `art/sets/town-panorama/recipes.json` add a recipe
@@ -492,6 +521,7 @@ the shelf's left, the Deep Shaft's headframe on the shelf's right.
 | Town-screen backdrop, one per faction | 256 x 224 (shown x2) | `town-backdrops` | `public/assets/towns/backdrops/<faction>.png` | `townBackdrop(faction)` |
 | Town panorama: landscape and one sprite per building (the Realm; the Horde since bzc.268; the Restless since bzc.267; the Deepforge since bzc.270) | 640 x 320; sprites cropped, 31-128 x 54-156 | `town-panorama`, `town-panorama-goblins`, `town-panorama-undead`, `town-panorama-dwarves` | `public/assets/towns/panorama/<faction>/{panorama,<building>}.png` | `panoramaLayout(faction)`, `panoramaScene` |
 | Town panorama of the Candy Kingdom: landscape and one sprite per building | 640 x 320; sprites cropped, 38-124 x 67-156 | `town-panorama-candy` | `public/assets/towns/panorama/candy/{panorama,<building>}.png` | `panoramaLayout("candy")` |
+| Town panorama of the Lost World: landscape and one sprite per building | 640 x 320; sprites cropped, 59-128 x 53-128 | `town-panorama-lost-world` | `public/assets/towns/panorama/lost-world/{panorama,<building>}.png` | `panoramaLayout("lost-world")` |
 
 The lookups are in `src/assets/town-art.ts`; the data lists (building ids per
 faction, fort and Keystone buildings) are in `src/assets/town-buildings.ts`.

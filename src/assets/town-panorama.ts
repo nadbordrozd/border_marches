@@ -25,6 +25,7 @@ import type { TownArtFaction } from "./town-buildings";
 import { CANDY_PANORAMA } from "./panoramas/candy.ts";
 import { DEEPFORGE_PANORAMA } from "./panoramas/dwarves.ts";
 import { HORDE_PANORAMA } from "./panoramas/goblins.ts";
+import { LOST_WORLD_PANORAMA } from "./panoramas/lost-world.ts";
 import { REALM_PANORAMA } from "./panoramas/humans.ts";
 import { RESTLESS_PANORAMA } from "./panoramas/undead.ts";
 
@@ -89,6 +90,7 @@ export const PANORAMA_LAYOUTS: Readonly<
   dwarves: DEEPFORGE_PANORAMA,
   goblins: HORDE_PANORAMA,
   humans: REALM_PANORAMA,
+  "lost-world": LOST_WORLD_PANORAMA,
   undead: RESTLESS_PANORAMA,
 };
 

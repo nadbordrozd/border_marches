@@ -1,0 +1,1006 @@
+{
+  "pano-a": {
+    "id": "pano-a",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "a0263c33-0b07-4a5e-b4f7-e2a2b7c1f5d9",
+    "submittedAt": "2026-12-07T19:42:08.326Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-town-panorama.txt",
+          "text": "Class: one wide empty landscape panorama for a fantasy strategy game's town screen, like the town screens of Heroes of Might and Magic III, seen from the front and a little above. The sky and a far horizon fill the top third; below them a broad open ground plane rises gently towards the back, with flat empty lawns spread across the whole width where toy buildings will be placed later. Chunky flat colours with one shadow tone, low detail, calm and quiet like a game map ground; trees only at the far left and right edges."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: a wide empty prehistoric jungle valley, no buildings. Top third: turquoise sky #6fd0d8 fading to warm orange #f6b86a at the horizon, two cream clouds; on the horizon a blue-grey plateau cliff #6f8fa8 at the left and a small volcano #7a6a68 with a smoke plume at the right. Below: a broad sunny meadow of jungle grass #7fae4a and patches of trampled brown earth #a8784a, rising to a wide low flat-topped grey rock hill #8b8378 in the back centre; flat empty lawns all round it; a dirt track #9b6a3a winds from the bottom centre up the hill; a turquoise stream #4fb8c8 crosses the front right corner; giant ferns, palm trees and grey boulders only at the edges."
+        }
+      ],
+      "style_image": {
+        "source": "file art/masters/chunky-towns/lost-world-fort-a-0.png sha256 f3c95e2a1e958f43051be17344be4c417b0b2f06c31777a1f3e1372206622732",
+        "usage": "copy the thick outline, the pixel size, the flat shading with one shadow tone and the chunky rounded toy-like shapes only; not the layout and not the buildings"
+      },
+      "image_size": {
+        "width": 640,
+        "height": 320
+      },
+      "no_background": false,
+      "seed": 271101,
+      "style_options": {
+        "color_palette": false,
+        "outline": true,
+        "detail": true,
+        "shading": true
+      },
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one wide empty landscape panorama for a fantasy strategy game's town screen, like the town screens of Heroes of Might and Magic III, seen from the front and a little above. The sky and a far horizon fill the top third; below them a broad open ground plane rises gently towards the back, with flat empty lawns spread across the whole width where toy buildings will be placed later. Chunky flat colours with one shadow tone, low detail, calm and quiet like a game map ground; trees only at the far left and right edges. Subject: a wide empty prehistoric jungle valley, no buildings. Top third: turquoise sky #6fd0d8 fading to warm orange #f6b86a at the horizon, two cream clouds; on the horizon a blue-grey plateau cliff #6f8fa8 at the left and a small volcano #7a6a68 with a smoke plume at the right. Below: a broad sunny meadow of jungle grass #7fae4a and patches of trampled brown earth #a8784a, rising to a wide low flat-topped grey rock hill #8b8378 in the back centre; flat empty lawns all round it; a dirt track #9b6a3a winds from the bottom centre up the hill; a turquoise stream #4fb8c8 crosses the front right corner; giant ferns, palm trees and grey boulders only at the edges. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, building, house, castle, tower, town, village, ruins, people, character, animal, border, user interface, yellow roofs, golden thatch, sun, moon."
+    },
+    "at": "2026-12-07T19:43:46.068Z",
+    "usageUsd": 0.15,
+    "candidates": [
+      {
+        "file": "pano-a-0.png",
+        "sha256": "6fda542811fac07d69655ac3ee9a34264e91592745f940cb783532a3115aa612",
+        "width": 640,
+        "height": 320
+      }
+    ]
+  },
+  "hall-a": {
+    "id": "hall-a",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "87491966-2c2a-4830-96f7-350442f28247",
+    "submittedAt": "2026-12-07T19:43:46.226Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-pano-building.txt",
+          "text": "Class: one single cute building for a fantasy strategy game's town panorama, a chunky toy model seen from the front and a little above, its front and one side and its roof, like a building on the town screen of Heroes of Might and Magic III. Big rounded toy-like shapes, a thick dark outline, saturated flat colours with one shadow tone, low detail, one oversized signature feature. Whole, standing upright on its own base line at the bottom of the image, alone on a transparent background with nothing under it."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: each image the same stone-age hall at a different stage, in this order: Village Hall (a plump round hut with a brown thatch dome, a leopard-hide door flap and a big cream bone over the door, half the width of the image); Town Hall (the same hut grown into a long oval thatched longhouse with a carved orange raptor head on its ridge beam, three quarters of the image width); City Hall (the same longhouse raised on thick log stilts under a tall brown thatch cone crowned with orange feathers, filling the image); City Hall. Colours: brown thatch #b4824a, leopard hide #d9a55b with spots #5a3a1e, stone #8b8378, bone #f1e3c0, logs #9b6529, orange #fe7500."
+        }
+      ],
+      "style_image": {
+        "source": "file art/masters/chunky-towns/lost-world-fort-a-0.png sha256 f3c95e2a1e958f43051be17344be4c417b0b2f06c31777a1f3e1372206622732",
+        "usage": "copy the thick dark outline, the pixel size and the chunky rounded toy-like shapes of its huts, stakes and bones; not the layout and not its golden thatch: draw only the one building described"
+      },
+      "image_size": {
+        "width": 128,
+        "height": 128
+      },
+      "no_background": true,
+      "seed": 271201,
+      "style_options": {
+        "color_palette": false,
+        "outline": true,
+        "detail": true,
+        "shading": true
+      },
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one single cute building for a fantasy strategy game's town panorama, a chunky toy model seen from the front and a little above, its front and one side and its roof, like a building on the town screen of Heroes of Might and Magic III. Big rounded toy-like shapes, a thick dark outline, saturated flat colours with one shadow tone, low detail, one oversized signature feature. Whole, standing upright on its own base line at the bottom of the image, alone on a transparent background with nothing under it. Subject: each image the same stone-age hall at a different stage, in this order: Village Hall (a plump round hut with a brown thatch dome, a leopard-hide door flap and a big cream bone over the door, half the width of the image); Town Hall (the same hut grown into a long oval thatched longhouse with a carved orange raptor head on its ridge beam, three quarters of the image width); City Hall (the same longhouse raised on thick log stilts under a tall brown thatch cone crowned with orange feathers, filling the image); City Hall. Colours: brown thatch #b4824a, leopard hide #d9a55b with spots #5a3a1e, stone #8b8378, bone #f1e3c0, logs #9b6529, orange #fe7500. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, ground plate, platform, grass, soil disc, island, cast shadow, path, second building, town, flag, banner, pennant, yellow roofs, golden thatch, people, character."
+    },
+    "at": "2026-12-07T19:44:43.401Z",
+    "usageUsd": 0.08060084255536397,
+    "candidates": [
+      {
+        "file": "hall-a-0.png",
+        "sha256": "c29aa30e25edb648bfa2e0248c0d3b4af0a716db40b1c10c1176440219f6957d",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "file": "hall-a-1.png",
+        "sha256": "7d06a6f00ace20cc6b01e1519f630643faa316d83b94148eafdf948efd4087bd",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "file": "hall-a-2.png",
+        "sha256": "27ef04384a35a5c4b0c1f909b68fbacb8f837452ac15389c7795bd45576ee67b",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "file": "hall-a-3.png",
+        "sha256": "d6b5067c8b5c77180555cc604df3243139897c0a0a714ee5d1db62427a547995",
+        "width": 128,
+        "height": 128
+      }
+    ]
+  },
+  "dwell-a": {
+    "id": "dwell-a",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "81c4965f-81af-49b3-b61e-a094a38999c8",
+    "submittedAt": "2026-12-07T19:44:43.942Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-pano-building.txt",
+          "text": "Class: one single cute building for a fantasy strategy game's town panorama, a chunky toy model seen from the front and a little above, its front and one side and its roof, like a building on the town screen of Heroes of Might and Magic III. Big rounded toy-like shapes, a thick dark outline, saturated flat colours with one shadow tone, low detail, one oversized signature feature. Whole, standing upright on its own base line at the bottom of the image, alone on a transparent background with nothing under it."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: each image one of these 2 stone-age dwellings with their creature, two takes of each in this order: Cave (a big mossy grey boulder with a cave mouth glowing with firelight and orange painted handprints, a chibi caveman in a leopard-print skin with a bone club at the mouth, three quarters of the image width); Spitter Nest (a ring of tall reeds round a big nest of blue speckled eggs, a small chibi blue dinosaur #2f5595 with a frilled orange crest sitting in the nest, three quarters of the image width); Cave; Spitter Nest. Colours: brown thatch #b4824a, leopard hide #d9a55b with spots #5a3a1e, stone #8b8378, bone #f1e3c0, logs #9b6529, orange #fe7500."
+        }
+      ],
+      "style_image": {
+        "source": "file art/masters/chunky-towns/lost-world-fort-a-0.png sha256 f3c95e2a1e958f43051be17344be4c417b0b2f06c31777a1f3e1372206622732",
+        "usage": "copy the thick dark outline, the pixel size and the chunky rounded toy-like shapes of its huts, stakes and bones; not the layout and not its golden thatch: draw only the one building described"
+      },
+      "image_size": {
+        "width": 128,
+        "height": 128
+      },
+      "no_background": true,
+      "seed": 271401,
+      "style_options": {
+        "color_palette": false,
+        "outline": true,
+        "detail": true,
+        "shading": true
+      },
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one single cute building for a fantasy strategy game's town panorama, a chunky toy model seen from the front and a little above, its front and one side and its roof, like a building on the town screen of Heroes of Might and Magic III. Big rounded toy-like shapes, a thick dark outline, saturated flat colours with one shadow tone, low detail, one oversized signature feature. Whole, standing upright on its own base line at the bottom of the image, alone on a transparent background with nothing under it. Subject: each image one of these 2 stone-age dwellings with their creature, two takes of each in this order: Cave (a big mossy grey boulder with a cave mouth glowing with firelight and orange painted handprints, a chibi caveman in a leopard-print skin with a bone club at the mouth, three quarters of the image width); Spitter Nest (a ring of tall reeds round a big nest of blue speckled eggs, a small chibi blue dinosaur #2f5595 with a frilled orange crest sitting in the nest, three quarters of the image width); Cave; Spitter Nest. Colours: brown thatch #b4824a, leopard hide #d9a55b with spots #5a3a1e, stone #8b8378, bone #f1e3c0, logs #9b6529, orange #fe7500. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, ground plate, platform, grass, soil disc, island, cast shadow, path, second building, town, flag, banner, pennant, yellow roofs, golden thatch, skull."
+    },
+    "at": "2026-12-07T19:45:45.675Z",
+    "usageUsd": 0.08115888603528341,
+    "candidates": [
+      {
+        "file": "dwell-a-0.png",
+        "sha256": "cafd0524b3f23d42f96bd00adaebf760ee1f14f143e0ab48f27098ddff0ba664",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "file": "dwell-a-1.png",
+        "sha256": "fd7dc7a07757d1df562171975da12608e40faeea3c5244dda7a413019e34b5fd",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "file": "dwell-a-2.png",
+        "sha256": "6913b5361449c3e30fe0d1cbb23f18f0eff743fd03b26d3493e37f5dc884788a",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "file": "dwell-a-3.png",
+        "sha256": "9116c191bdaf124aaf21235bec554bba6c9e75d5759d27fc65d82dd250aed1d7",
+        "width": 128,
+        "height": 128
+      }
+    ]
+  },
+  "dwell-c": {
+    "id": "dwell-c",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "114e5639-45c6-44d5-8425-4273c2970b35",
+    "submittedAt": "2026-12-07T19:45:45.788Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-pano-building.txt",
+          "text": "Class: one single cute building for a fantasy strategy game's town panorama, a chunky toy model seen from the front and a little above, its front and one side and its roof, like a building on the town screen of Heroes of Might and Magic III. Big rounded toy-like shapes, a thick dark outline, saturated flat colours with one shadow tone, low detail, one oversized signature feature. Whole, standing upright on its own base line at the bottom of the image, alone on a transparent background with nothing under it."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: each image one of these 2 stone-age dwellings with their creature, two takes of each in this order: Horn Grounds (a corral of thick log rails round a mud wallow, a big chibi blue triceratops #2f5595 with an orange-spotted frill and three cream horns standing in it, the full image width); Tyrant's Lair (a huge arch of giant cream rib bones over a nest of grey boulders, a big chibi blue T-Rex #2f5595 with orange back spikes and a cream belly standing under it roaring, filling the image); Horn Grounds; Tyrant's Lair. Colours: brown thatch #b4824a, leopard hide #d9a55b with spots #5a3a1e, stone #8b8378, bone #f1e3c0, logs #9b6529, orange #fe7500."
+        }
+      ],
+      "style_image": {
+        "source": "file art/masters/chunky-towns/lost-world-fort-a-0.png sha256 f3c95e2a1e958f43051be17344be4c417b0b2f06c31777a1f3e1372206622732",
+        "usage": "copy the thick dark outline, the pixel size and the chunky rounded toy-like shapes of its huts, stakes and bones; not the layout and not its golden thatch: draw only the one building described"
+      },
+      "image_size": {
+        "width": 128,
+        "height": 128
+      },
+      "no_background": true,
+      "seed": 271403,
+      "style_options": {
+        "color_palette": false,
+        "outline": true,
+        "detail": true,
+        "shading": true
+      },
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one single cute building for a fantasy strategy game's town panorama, a chunky toy model seen from the front and a little above, its front and one side and its roof, like a building on the town screen of Heroes of Might and Magic III. Big rounded toy-like shapes, a thick dark outline, saturated flat colours with one shadow tone, low detail, one oversized signature feature. Whole, standing upright on its own base line at the bottom of the image, alone on a transparent background with nothing under it. Subject: each image one of these 2 stone-age dwellings with their creature, two takes of each in this order: Horn Grounds (a corral of thick log rails round a mud wallow, a big chibi blue triceratops #2f5595 with an orange-spotted frill and three cream horns standing in it, the full image width); Tyrant's Lair (a huge arch of giant cream rib bones over a nest of grey boulders, a big chibi blue T-Rex #2f5595 with orange back spikes and a cream belly standing under it roaring, filling the image); Horn Grounds; Tyrant's Lair. Colours: brown thatch #b4824a, leopard hide #d9a55b with spots #5a3a1e, stone #8b8378, bone #f1e3c0, logs #9b6529, orange #fe7500. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, ground plate, platform, grass, soil disc, island, cast shadow, path, second building, town, flag, banner, pennant, yellow roofs, golden thatch, people."
+    },
+    "at": "2026-12-07T19:46:47.612Z",
+    "usageUsd": 0.0810073844856686,
+    "candidates": [
+      {
+        "file": "dwell-c-0.png",
+        "sha256": "aa4cfdc710a499d7d504468a403f4bac9991b8e3549ecb28ed3ad8c9c656ec1f",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "file": "dwell-c-1.png",
+        "sha256": "24a6dbbec5fd59aebfe2c257d000ea70b784960342fc3f655d9edfdd5e3a0018",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "file": "dwell-c-2.png",
+        "sha256": "431842b124d8df9ca57ee266da0ba4b5b08b463c4ddc06d12120efba913f9ec9",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "file": "dwell-c-3.png",
+        "sha256": "810028919df8f0c7074018b44192c756abd87d7d869ab116d657244f0453b9c3",
+        "width": 128,
+        "height": 128
+      }
+    ]
+  },
+  "hall-b": {
+    "id": "hall-b",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "b9cb5b64-0d23-420f-b55e-3c6a9d80502b",
+    "submittedAt": "2026-12-07T19:48:03.980Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-pano-building.txt",
+          "text": "Class: one single cute building for a fantasy strategy game's town panorama, a chunky toy model seen from the front and a little above, its front and one side and its roof, like a building on the town screen of Heroes of Might and Magic III. Big rounded toy-like shapes, a thick dark outline, saturated flat colours with one shadow tone, low detail, one oversized signature feature. Whole, standing upright on its own base line at the bottom of the image, alone on a transparent background with nothing under it."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: each image the same stone-age hall at a different stage, in this order: Village Hall (a plump round hut with a dark brown thatch dome, a leopard-hide door flap and a cream bone over the door, half the image width); Town Hall (the same hut grown into a long oval thatched longhouse with a carved orange raptor head on its ridge beam, three quarters of the width); City Hall (the same longhouse raised on thick log stilts under a tall dark brown thatch cone crowned with orange feathers, filling the image); City Hall. Colours: brown thatch #b4824a, leopard hide #d9a55b with spots #5a3a1e, stone #8b8378, bone #f1e3c0, logs #9b6529, orange #fe7500."
+        }
+      ],
+      "style_image": {
+        "source": "file art/masters/chunky-towns/lost-world-camp-a-0.png sha256 04e4601e9519479300d6b1d2167c8d100dafa72f8968dc23cbde1e48879ed54b",
+        "usage": "copy the thick dark outline, the pixel size and the chunky rounded toy-like shapes of its tents, boulder, stakes and bones; not the layout: draw only the one building described"
+      },
+      "image_size": {
+        "width": 128,
+        "height": 128
+      },
+      "no_background": true,
+      "seed": 271202,
+      "style_options": {
+        "color_palette": false,
+        "outline": true,
+        "detail": true,
+        "shading": true
+      },
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one single cute building for a fantasy strategy game's town panorama, a chunky toy model seen from the front and a little above, its front and one side and its roof, like a building on the town screen of Heroes of Might and Magic III. Big rounded toy-like shapes, a thick dark outline, saturated flat colours with one shadow tone, low detail, one oversized signature feature. Whole, standing upright on its own base line at the bottom of the image, alone on a transparent background with nothing under it. Subject: each image the same stone-age hall at a different stage, in this order: Village Hall (a plump round hut with a dark brown thatch dome, a leopard-hide door flap and a cream bone over the door, half the image width); Town Hall (the same hut grown into a long oval thatched longhouse with a carved orange raptor head on its ridge beam, three quarters of the width); City Hall (the same longhouse raised on thick log stilts under a tall dark brown thatch cone crowned with orange feathers, filling the image); City Hall. Colours: brown thatch #b4824a, leopard hide #d9a55b with spots #5a3a1e, stone #8b8378, bone #f1e3c0, logs #9b6529, orange #fe7500. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, ground plate, platform, grass, soil disc, island, cast shadow, path, second building, town, flag, banner, pennant, yellow roofs, golden thatch, people, character, skull."
+    },
+    "at": "2026-12-07T19:49:05.824Z",
+    "usageUsd": 0.08069020695156522,
+    "candidates": [
+      {
+        "file": "hall-b-0.png",
+        "sha256": "fe9c820b2e07b1184ae211b76fce57f1a8325686909d075e1f0d0d357a34d10e",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "file": "hall-b-1.png",
+        "sha256": "b0bfbd525350dc4815f34baaeaacbdce2f749fe18d74fe0e370d1bcedf0e1934",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "file": "hall-b-2.png",
+        "sha256": "f472811529618697c734882353eb023ce37d5b398e2cbde6f15ae9151b749c90",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "file": "hall-b-3.png",
+        "sha256": "43add92c15ec76b993637a06561988c4e6609d1d2c6ad3b145cea7266a47debd",
+        "width": 128,
+        "height": 128
+      }
+    ]
+  },
+  "fort-a": {
+    "id": "fort-a",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "0f95f082-782b-4f6b-9e9e-f82ce037dbb1",
+    "submittedAt": "2026-12-07T19:49:06.731Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-pano-building.txt",
+          "text": "Class: one single cute building for a fantasy strategy game's town panorama, a chunky toy model seen from the front and a little above, its front and one side and its roof, like a building on the town screen of Heroes of Might and Magic III. Big rounded toy-like shapes, a thick dark outline, saturated flat colours with one shadow tone, low detail, one oversized signature feature. Whole, standing upright on its own base line at the bottom of the image, alone on a transparent background with nothing under it."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: each image a stage of one stone-age fort, in this order: Log Palisade (a low ring of sharpened log stakes with a gate arch of two great curved cream bones lashed at the top, the full image width and only a third of its height); Boulder Wall (a thick wall of stacked round grey boulders with the same bone-arch gate, the full image width and half its height); Thunder Rock (the same boulder wall and bone gate with a fat stone tower on a crag behind it, a big leopard-hide drum on its top, filling the image); Thunder Rock. Colours: brown thatch #b4824a, leopard hide #d9a55b with spots #5a3a1e, stone #8b8378, bone #f1e3c0, logs #9b6529, orange #fe7500."
+        }
+      ],
+      "style_image": {
+        "source": "file art/masters/chunky-towns/lost-world-camp-a-0.png sha256 04e4601e9519479300d6b1d2167c8d100dafa72f8968dc23cbde1e48879ed54b",
+        "usage": "copy the thick dark outline, the pixel size and the chunky rounded toy-like shapes of its tents, boulder, stakes and bones; not the layout: draw only the one building described"
+      },
+      "image_size": {
+        "width": 128,
+        "height": 128
+      },
+      "no_background": true,
+      "seed": 271301,
+      "style_options": {
+        "color_palette": false,
+        "outline": true,
+        "detail": true,
+        "shading": true
+      },
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one single cute building for a fantasy strategy game's town panorama, a chunky toy model seen from the front and a little above, its front and one side and its roof, like a building on the town screen of Heroes of Might and Magic III. Big rounded toy-like shapes, a thick dark outline, saturated flat colours with one shadow tone, low detail, one oversized signature feature. Whole, standing upright on its own base line at the bottom of the image, alone on a transparent background with nothing under it. Subject: each image a stage of one stone-age fort, in this order: Log Palisade (a low ring of sharpened log stakes with a gate arch of two great curved cream bones lashed at the top, the full image width and only a third of its height); Boulder Wall (a thick wall of stacked round grey boulders with the same bone-arch gate, the full image width and half its height); Thunder Rock (the same boulder wall and bone gate with a fat stone tower on a crag behind it, a big leopard-hide drum on its top, filling the image); Thunder Rock. Colours: brown thatch #b4824a, leopard hide #d9a55b with spots #5a3a1e, stone #8b8378, bone #f1e3c0, logs #9b6529, orange #fe7500. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, ground plate, platform, grass, soil disc, island, cast shadow, path, second building, town, flag, banner, pennant, yellow roofs, golden thatch, people, character."
+    },
+    "at": "2026-12-07T19:50:13.752Z",
+    "usageUsd": 0.08052043522728815,
+    "candidates": [
+      {
+        "file": "fort-a-0.png",
+        "sha256": "f44e0112fb6f46fca0d6129c881e2fe3cb7964575323f30e23aa3ad9165efc2d",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "file": "fort-a-1.png",
+        "sha256": "925e057dafe017d53455f2097769f96de77eb5d060c2b6a540facc66368d981d",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "file": "fort-a-2.png",
+        "sha256": "072ab4ca243e3ef6e4ad11cd5df10fe574448925a703d685ad3c37ef2afedd73",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "file": "fort-a-3.png",
+        "sha256": "5cd31f3b5d8a84b35907d3007b3f2491b4075af002a33b96011eb6ca5c97e5bb",
+        "width": 128,
+        "height": 128
+      }
+    ]
+  },
+  "guild-a": {
+    "id": "guild-a",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "982a8274-4436-4662-adc3-9d4488ae2f32",
+    "submittedAt": "2026-12-07T19:50:13.853Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-pano-building.txt",
+          "text": "Class: one single cute building for a fantasy strategy game's town panorama, a chunky toy model seen from the front and a little above, its front and one side and its roof, like a building on the town screen of Heroes of Might and Magic III. Big rounded toy-like shapes, a thick dark outline, saturated flat colours with one shadow tone, low detail, one oversized signature feature. Whole, standing upright on its own base line at the bottom of the image, alone on a transparent background with nothing under it."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: each image the same Magic Guild, a fat carved wooden totem pole of stacked dinosaur heads with painted orange eyes and bone teeth on a ring of grey stones, at a different stage, in this order: Level 1 (one head, a third of the image tall, empty space above it); Level 2 (two heads, half of the image tall); Level 3 (three heads, three quarters of the image tall); Level 4 (four heads crowned with orange feathers, filling the image). Every pole stands on the bottom edge of the image. Colours: brown thatch #b4824a, leopard hide #d9a55b with spots #5a3a1e, stone #8b8378, bone #f1e3c0, logs #9b6529, orange #fe7500."
+        }
+      ],
+      "style_image": {
+        "source": "file art/masters/chunky-towns/lost-world-camp-a-0.png sha256 04e4601e9519479300d6b1d2167c8d100dafa72f8968dc23cbde1e48879ed54b",
+        "usage": "copy the thick dark outline, the pixel size and the chunky rounded toy-like shapes of its tents, boulder, stakes and bones; not the layout: draw only the one building described"
+      },
+      "image_size": {
+        "width": 64,
+        "height": 128
+      },
+      "no_background": true,
+      "seed": 271501,
+      "style_options": {
+        "color_palette": false,
+        "outline": true,
+        "detail": true,
+        "shading": true
+      },
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one single cute building for a fantasy strategy game's town panorama, a chunky toy model seen from the front and a little above, its front and one side and its roof, like a building on the town screen of Heroes of Might and Magic III. Big rounded toy-like shapes, a thick dark outline, saturated flat colours with one shadow tone, low detail, one oversized signature feature. Whole, standing upright on its own base line at the bottom of the image, alone on a transparent background with nothing under it. Subject: each image the same Magic Guild, a fat carved wooden totem pole of stacked dinosaur heads with painted orange eyes and bone teeth on a ring of grey stones, at a different stage, in this order: Level 1 (one head, a third of the image tall, empty space above it); Level 2 (two heads, half of the image tall); Level 3 (three heads, three quarters of the image tall); Level 4 (four heads crowned with orange feathers, filling the image). Every pole stands on the bottom edge of the image. Colours: brown thatch #b4824a, leopard hide #d9a55b with spots #5a3a1e, stone #8b8378, bone #f1e3c0, logs #9b6529, orange #fe7500. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, ground plate, platform, grass, soil disc, island, cast shadow, path, second building, town, flag, banner, pennant, yellow roofs, golden thatch, people, character."
+    },
+    "at": "2026-12-07T19:51:22.001Z",
+    "usageUsd": 0.08089076524310641,
+    "candidates": [
+      {
+        "file": "guild-a-0.png",
+        "sha256": "2cc7b4d3a79b27bc7da61c5d8c50d9cce41025390d88abefa0e328fd597bd862",
+        "width": 64,
+        "height": 128
+      },
+      {
+        "file": "guild-a-1.png",
+        "sha256": "614e14e99af6fe1225238b186050e0d2b7eb12b5953ae42c78b087de3fca3449",
+        "width": 64,
+        "height": 128
+      },
+      {
+        "file": "guild-a-2.png",
+        "sha256": "493ac92bcc10d9ab04719a0696aba92a198780017b05d9ffd6ced0d343eeda59",
+        "width": 64,
+        "height": 128
+      },
+      {
+        "file": "guild-a-3.png",
+        "sha256": "94ec99c98580ec54881af49e2b983f2e91cda4eff1e5de4f206973a0c47dc236",
+        "width": 64,
+        "height": 128
+      }
+    ]
+  },
+  "dwell-b": {
+    "id": "dwell-b",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "a03d2c45-2338-4ec6-825e-8c8c62064d71",
+    "submittedAt": "2026-12-07T19:51:22.218Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-pano-building.txt",
+          "text": "Class: one single cute building for a fantasy strategy game's town panorama, a chunky toy model seen from the front and a little above, its front and one side and its roof, like a building on the town screen of Heroes of Might and Magic III. Big rounded toy-like shapes, a thick dark outline, saturated flat colours with one shadow tone, low detail, one oversized signature feature. Whole, standing upright on its own base line at the bottom of the image, alone on a transparent background with nothing under it."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: each image one of these 2 stone-age dwellings with their creature, two takes of each in this order: Raptor Pen (a pen of bamboo posts with claw scratches and a thatched lean-to, a chibi blue raptor #2f5595 with a tall orange feather crest leaping on the fence, three quarters of the image width); Spirit Lodge (a tall hide tent painted with orange spirals, a smiling cartoon skull on a pole beside it, a chibi shaman in a leopard-print robe and a dinosaur-skull helmet with a hide drum at the entrance); Raptor Pen; Spirit Lodge. Colours: brown thatch #b4824a, leopard hide #d9a55b with spots #5a3a1e, stone #8b8378, bone #f1e3c0, logs #9b6529, orange #fe7500."
+        }
+      ],
+      "style_image": {
+        "source": "file art/masters/chunky-towns/lost-world-camp-a-0.png sha256 04e4601e9519479300d6b1d2167c8d100dafa72f8968dc23cbde1e48879ed54b",
+        "usage": "copy the thick dark outline, the pixel size and the chunky rounded toy-like shapes of its tents, boulder, stakes and bones; not the layout: draw only the one building described"
+      },
+      "image_size": {
+        "width": 128,
+        "height": 128
+      },
+      "no_background": true,
+      "seed": 271402,
+      "style_options": {
+        "color_palette": false,
+        "outline": true,
+        "detail": true,
+        "shading": true
+      },
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one single cute building for a fantasy strategy game's town panorama, a chunky toy model seen from the front and a little above, its front and one side and its roof, like a building on the town screen of Heroes of Might and Magic III. Big rounded toy-like shapes, a thick dark outline, saturated flat colours with one shadow tone, low detail, one oversized signature feature. Whole, standing upright on its own base line at the bottom of the image, alone on a transparent background with nothing under it. Subject: each image one of these 2 stone-age dwellings with their creature, two takes of each in this order: Raptor Pen (a pen of bamboo posts with claw scratches and a thatched lean-to, a chibi blue raptor #2f5595 with a tall orange feather crest leaping on the fence, three quarters of the image width); Spirit Lodge (a tall hide tent painted with orange spirals, a smiling cartoon skull on a pole beside it, a chibi shaman in a leopard-print robe and a dinosaur-skull helmet with a hide drum at the entrance); Raptor Pen; Spirit Lodge. Colours: brown thatch #b4824a, leopard hide #d9a55b with spots #5a3a1e, stone #8b8378, bone #f1e3c0, logs #9b6529, orange #fe7500. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, ground plate, platform, grass, soil disc, island, cast shadow, path, second building, town, flag, banner, pennant, yellow roofs, golden thatch."
+    },
+    "at": "2026-12-07T19:52:19.035Z",
+    "usageUsd": 0.08064234002431234,
+    "candidates": [
+      {
+        "file": "dwell-b-0.png",
+        "sha256": "33ac2ad8e47e1f467a7f95c9c798b2b7cf058fdb60145dff07845a1eaa99d86a",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "file": "dwell-b-1.png",
+        "sha256": "7d1e7df2b40ad0a3624443dd5460aa706751a1759a661145b37a6596c8cb18d1",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "file": "dwell-b-2.png",
+        "sha256": "e3b90b577ad043d2ff8096e38c3cd01281d7cfb28b50e5ebce096d7ea987436b",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "file": "dwell-b-3.png",
+        "sha256": "73b9eba74aa21c8818bca510c43f57228381096154db1dfe44929bcc58980d67",
+        "width": 128,
+        "height": 128
+      }
+    ]
+  },
+  "springs-a": {
+    "id": "springs-a",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "1ab60d87-00e3-4aea-9295-dc8c59be5a90",
+    "submittedAt": "2026-12-07T19:52:28.905Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-pano-building.txt",
+          "text": "Class: one single cute building for a fantasy strategy game's town panorama, a chunky toy model seen from the front and a little above, its front and one side and its roof, like a building on the town screen of Heroes of Might and Magic III. Big rounded toy-like shapes, a thick dark outline, saturated flat colours with one shadow tone, low detail, one oversized signature feature. Whole, standing upright on its own base line at the bottom of the image, alone on a transparent background with nothing under it."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: each image the Hot Springs, the Lost World's Keystone: a big round steaming pool of turquoise water #4fc8d0 in a ring of chunky grey boulders, big white steam clouds rising from it, a happy chibi blue long-necked dinosaur #2f5595 with orange spots bathing in it with its head and long neck up, eyes closed, a few ferns at the rocks, filling the image, whole with an empty margin all round. Colours: brown thatch #b4824a, leopard hide #d9a55b with spots #5a3a1e, stone #8b8378, bone #f1e3c0, logs #9b6529, orange #fe7500."
+        }
+      ],
+      "style_image": {
+        "source": "file art/masters/chunky-towns/lost-world-camp-a-0.png sha256 04e4601e9519479300d6b1d2167c8d100dafa72f8968dc23cbde1e48879ed54b",
+        "usage": "copy the thick dark outline, the pixel size and the chunky rounded toy-like shapes of its tents, boulder, stakes and bones; not the layout: draw only the one building described"
+      },
+      "image_size": {
+        "width": 128,
+        "height": 128
+      },
+      "no_background": true,
+      "seed": 271901,
+      "style_options": {
+        "color_palette": false,
+        "outline": true,
+        "detail": true,
+        "shading": true
+      },
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one single cute building for a fantasy strategy game's town panorama, a chunky toy model seen from the front and a little above, its front and one side and its roof, like a building on the town screen of Heroes of Might and Magic III. Big rounded toy-like shapes, a thick dark outline, saturated flat colours with one shadow tone, low detail, one oversized signature feature. Whole, standing upright on its own base line at the bottom of the image, alone on a transparent background with nothing under it. Subject: each image the Hot Springs, the Lost World's Keystone: a big round steaming pool of turquoise water #4fc8d0 in a ring of chunky grey boulders, big white steam clouds rising from it, a happy chibi blue long-necked dinosaur #2f5595 with orange spots bathing in it with its head and long neck up, eyes closed, a few ferns at the rocks, filling the image, whole with an empty margin all round. Colours: brown thatch #b4824a, leopard hide #d9a55b with spots #5a3a1e, stone #8b8378, bone #f1e3c0, logs #9b6529, orange #fe7500. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, ground plate, platform, grass, soil disc, island, cast shadow, path, second building, town, flag, banner, pennant, yellow roofs, golden thatch, people."
+    },
+    "at": "2026-12-07T19:53:36.524Z",
+    "usageUsd": 0.08097969081666735,
+    "candidates": [
+      {
+        "file": "springs-a-0.png",
+        "sha256": "95d0d75bd8a48027c7956bae3600a5c423c885abf42bf4c8c73c2c1756c03e30",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "file": "springs-a-1.png",
+        "sha256": "2c2a88cc68959dda017a4190bf0cc4fce4448730e92802b9b9e265252a0d6981",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "file": "springs-a-2.png",
+        "sha256": "a2a0c19b9b6cc2e1f78e891477fa0a119ca2b61c85f2ccc4cebbe30abbf971c0",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "file": "springs-a-3.png",
+        "sha256": "079fe37866e7e9cea1bbfa04405d14a7628d39c609441858f7532dd3c3e36faa",
+        "width": 128,
+        "height": 128
+      }
+    ]
+  },
+  "econ-a": {
+    "id": "econ-a",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "20d0faf4-ff81-4b10-a5b7-6d3545c53a18",
+    "submittedAt": "2026-12-07T19:53:36.627Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-pano-building.txt",
+          "text": "Class: one single cute building for a fantasy strategy game's town panorama, a chunky toy model seen from the front and a little above, its front and one side and its roof, like a building on the town screen of Heroes of Might and Magic III. Big rounded toy-like shapes, a thick dark outline, saturated flat colours with one shadow tone, low detail, one oversized signature feature. Whole, standing upright on its own base line at the bottom of the image, alone on a transparent background with nothing under it."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: each image a different one of these 2 stone-age camp buildings, two takes of each in this order: Marketplace (a trading mat under a big leaf and hide awning on poles, speckled eggs, rolled leopard pelts and shiny rocks laid out in front, the full image width); Resource Silo (a fat woven basket granary on log stilts with a brown thatch cap, a stack of logs and a pile of grey ore at its feet, three quarters of the image width); Marketplace; Resource Silo. Colours: brown thatch #b4824a, leopard hide #d9a55b with spots #5a3a1e, stone #8b8378, bone #f1e3c0, logs #9b6529, orange #fe7500."
+        }
+      ],
+      "style_image": {
+        "source": "file art/masters/chunky-towns/lost-world-camp-a-0.png sha256 04e4601e9519479300d6b1d2167c8d100dafa72f8968dc23cbde1e48879ed54b",
+        "usage": "copy the thick dark outline, the pixel size and the chunky rounded toy-like shapes of its tents, boulder, stakes and bones; not the layout: draw only the one building described"
+      },
+      "image_size": {
+        "width": 96,
+        "height": 96
+      },
+      "no_background": true,
+      "seed": 271701,
+      "style_options": {
+        "color_palette": false,
+        "outline": true,
+        "detail": true,
+        "shading": true
+      },
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one single cute building for a fantasy strategy game's town panorama, a chunky toy model seen from the front and a little above, its front and one side and its roof, like a building on the town screen of Heroes of Might and Magic III. Big rounded toy-like shapes, a thick dark outline, saturated flat colours with one shadow tone, low detail, one oversized signature feature. Whole, standing upright on its own base line at the bottom of the image, alone on a transparent background with nothing under it. Subject: each image a different one of these 2 stone-age camp buildings, two takes of each in this order: Marketplace (a trading mat under a big leaf and hide awning on poles, speckled eggs, rolled leopard pelts and shiny rocks laid out in front, the full image width); Resource Silo (a fat woven basket granary on log stilts with a brown thatch cap, a stack of logs and a pile of grey ore at its feet, three quarters of the image width); Marketplace; Resource Silo. Colours: brown thatch #b4824a, leopard hide #d9a55b with spots #5a3a1e, stone #8b8378, bone #f1e3c0, logs #9b6529, orange #fe7500. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, ground plate, platform, grass, soil disc, island, cast shadow, path, second building, town, flag, banner, pennant, yellow roofs, golden thatch, people, character."
+    },
+    "at": "2026-12-07T19:54:40.096Z",
+    "usageUsd": 0.08048817748493618,
+    "candidates": [
+      {
+        "file": "econ-a-0.png",
+        "sha256": "142a585d82b5fbe31df80dfd7c96c3c4065fda5a5c10579af4da6b0c0afcdca7",
+        "width": 96,
+        "height": 96
+      },
+      {
+        "file": "econ-a-1.png",
+        "sha256": "eec20d11f538a20695f499385b7daed905914cd2de73b276548a3a62b76c4b35",
+        "width": 96,
+        "height": 96
+      },
+      {
+        "file": "econ-a-2.png",
+        "sha256": "04f1a10d50c97b51e85df33495f4a8217bd43d2ddb14adc0f18dae7e153b43e1",
+        "width": 96,
+        "height": 96
+      },
+      {
+        "file": "econ-a-3.png",
+        "sha256": "6ed6ee614a48342b2921d4a1acad9e5573ecb2d4e9cc18a18edc42c0034dd3c4",
+        "width": 96,
+        "height": 96
+      }
+    ]
+  },
+  "econ-b": {
+    "id": "econ-b",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "a611f394-7996-47f8-89b4-7ad53a23127d",
+    "submittedAt": "2026-12-07T19:54:40.247Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-pano-building.txt",
+          "text": "Class: one single cute building for a fantasy strategy game's town panorama, a chunky toy model seen from the front and a little above, its front and one side and its roof, like a building on the town screen of Heroes of Might and Magic III. Big rounded toy-like shapes, a thick dark outline, saturated flat colours with one shadow tone, low detail, one oversized signature feature. Whole, standing upright on its own base line at the bottom of the image, alone on a transparent background with nothing under it."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: each image a different one of these 2 stone-age camp places, two takes of each in this order: Tavern (a log longhouse with a brown thatch roof, a roasting spit with a big meat haunch over a fire out front and a gourd hanging over the door, three quarters of the image width); Stamping Ground (a low ring of upright grey standing stones round flattened earth stamped with giant three-toed footprints, a big leopard-hide war drum at its edge, the full image width and half its height); Tavern; Stamping Ground. Colours: brown thatch #b4824a, leopard hide #d9a55b with spots #5a3a1e, stone #8b8378, bone #f1e3c0, logs #9b6529, orange #fe7500."
+        }
+      ],
+      "style_image": {
+        "source": "file art/masters/chunky-towns/lost-world-camp-a-0.png sha256 04e4601e9519479300d6b1d2167c8d100dafa72f8968dc23cbde1e48879ed54b",
+        "usage": "copy the thick dark outline, the pixel size and the chunky rounded toy-like shapes of its tents, boulder, stakes and bones; not the layout: draw only the one building described"
+      },
+      "image_size": {
+        "width": 96,
+        "height": 96
+      },
+      "no_background": true,
+      "seed": 271702,
+      "style_options": {
+        "color_palette": false,
+        "outline": true,
+        "detail": true,
+        "shading": true
+      },
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one single cute building for a fantasy strategy game's town panorama, a chunky toy model seen from the front and a little above, its front and one side and its roof, like a building on the town screen of Heroes of Might and Magic III. Big rounded toy-like shapes, a thick dark outline, saturated flat colours with one shadow tone, low detail, one oversized signature feature. Whole, standing upright on its own base line at the bottom of the image, alone on a transparent background with nothing under it. Subject: each image a different one of these 2 stone-age camp places, two takes of each in this order: Tavern (a log longhouse with a brown thatch roof, a roasting spit with a big meat haunch over a fire out front and a gourd hanging over the door, three quarters of the image width); Stamping Ground (a low ring of upright grey standing stones round flattened earth stamped with giant three-toed footprints, a big leopard-hide war drum at its edge, the full image width and half its height); Tavern; Stamping Ground. Colours: brown thatch #b4824a, leopard hide #d9a55b with spots #5a3a1e, stone #8b8378, bone #f1e3c0, logs #9b6529, orange #fe7500. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, ground plate, platform, grass, soil disc, island, cast shadow, path, second building, town, flag, banner, pennant, yellow roofs, golden thatch, people, character."
+    },
+    "at": "2026-12-07T19:55:52.488Z",
+    "usageUsd": 0.08048116085264417,
+    "candidates": [
+      {
+        "file": "econ-b-0.png",
+        "sha256": "d3d29c4487866856263b155b34ab48425ad94f121c482c6995c5c4f6e1deb6a0",
+        "width": 96,
+        "height": 96
+      },
+      {
+        "file": "econ-b-1.png",
+        "sha256": "a3cf83ac363bc1874fa0b471448b72915c17ccd595644c03c3c076601f31f4af",
+        "width": 96,
+        "height": 96
+      },
+      {
+        "file": "econ-b-2.png",
+        "sha256": "4efd0b5cfedf2fd096b4f4a5101e2ed71f384dc40a496e507928a2b49d197f22",
+        "width": 96,
+        "height": 96
+      },
+      {
+        "file": "econ-b-3.png",
+        "sha256": "a39d6d8c4c234ebdf63618d2a50f8cfa0cdf5f758dc50e64d5ae9267036bc795",
+        "width": 96,
+        "height": 96
+      }
+    ]
+  },
+  "drill-a": {
+    "id": "drill-a",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "9f144b9a-37f0-4a40-b9f8-992c28d9724f",
+    "submittedAt": "2026-12-07T19:55:52.609Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-pano-building.txt",
+          "text": "Class: one single cute building for a fantasy strategy game's town panorama, a chunky toy model seen from the front and a little above, its front and one side and its roof, like a building on the town screen of Heroes of Might and Magic III. Big rounded toy-like shapes, a thick dark outline, saturated flat colours with one shadow tone, low detail, one oversized signature feature. Whole, standing upright on its own base line at the bottom of the image, alone on a transparent background with nothing under it."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: each image a different one of these 2 stone-age training yards, two takes of each in this order: Bola Pit (a thick wooden practice post wrapped in leather bola cords on a little ring of stones, a heap of round grey stone balls beside it, half the width of the image); Acid Pool (a small round pool of bubbling lime-green acid #a6e22e ringed with grey stones, a few bones beside it, three quarters of the image width, whole with an empty margin all round); Bola Pit; Acid Pool. Colours: brown thatch #b4824a, leopard hide #d9a55b with spots #5a3a1e, stone #8b8378, bone #f1e3c0, logs #9b6529, orange #fe7500."
+        }
+      ],
+      "style_image": {
+        "source": "file art/masters/chunky-towns/lost-world-camp-a-0.png sha256 04e4601e9519479300d6b1d2167c8d100dafa72f8968dc23cbde1e48879ed54b",
+        "usage": "copy the thick dark outline, the pixel size and the chunky rounded toy-like shapes of its tents, boulder, stakes and bones; not the layout: draw only the one building described"
+      },
+      "image_size": {
+        "width": 96,
+        "height": 96
+      },
+      "no_background": true,
+      "seed": 271601,
+      "style_options": {
+        "color_palette": false,
+        "outline": true,
+        "detail": true,
+        "shading": true
+      },
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one single cute building for a fantasy strategy game's town panorama, a chunky toy model seen from the front and a little above, its front and one side and its roof, like a building on the town screen of Heroes of Might and Magic III. Big rounded toy-like shapes, a thick dark outline, saturated flat colours with one shadow tone, low detail, one oversized signature feature. Whole, standing upright on its own base line at the bottom of the image, alone on a transparent background with nothing under it. Subject: each image a different one of these 2 stone-age training yards, two takes of each in this order: Bola Pit (a thick wooden practice post wrapped in leather bola cords on a little ring of stones, a heap of round grey stone balls beside it, half the width of the image); Acid Pool (a small round pool of bubbling lime-green acid #a6e22e ringed with grey stones, a few bones beside it, three quarters of the image width, whole with an empty margin all round); Bola Pit; Acid Pool. Colours: brown thatch #b4824a, leopard hide #d9a55b with spots #5a3a1e, stone #8b8378, bone #f1e3c0, logs #9b6529, orange #fe7500. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, ground plate, platform, grass, soil disc, island, cast shadow, path, second building, town, flag, banner, pennant, yellow roofs, golden thatch, people, character."
+    },
+    "at": "2026-12-07T19:56:56.003Z",
+    "usageUsd": 0.08071884168518914,
+    "candidates": [
+      {
+        "file": "drill-a-0.png",
+        "sha256": "e408b4efaae51c5226a0b7a4427abd9e96f1e58992d830fc6360a9eefe6bec3f",
+        "width": 96,
+        "height": 96
+      },
+      {
+        "file": "drill-a-1.png",
+        "sha256": "7d241d0f46b80739117b4912ff984a048f4548673e360331bf509644e01be22c",
+        "width": 96,
+        "height": 96
+      },
+      {
+        "file": "drill-a-2.png",
+        "sha256": "1d7168f0afa65f8303d5f8bfb9b32e3f068535f5ee1c55318a5d0e3adebedbae",
+        "width": 96,
+        "height": 96
+      },
+      {
+        "file": "drill-a-3.png",
+        "sha256": "21d2f04288fc54940bd70e40819ced0d580dd030dfac9dd3161fffe6f196436a",
+        "width": 96,
+        "height": 96
+      }
+    ]
+  },
+  "drill-b": {
+    "id": "drill-b",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "1ca58646-c21d-4920-a0a8-fe8872f79f3b",
+    "submittedAt": "2026-12-07T20:02:56.872Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-pano-building.txt",
+          "text": "Class: one single cute building for a fantasy strategy game's town panorama, a chunky toy model seen from the front and a little above, its front and one side and its roof, like a building on the town screen of Heroes of Might and Magic III. Big rounded toy-like shapes, a thick dark outline, saturated flat colours with one shadow tone, low detail, one oversized signature feature. Whole, standing upright on its own base line at the bottom of the image, alone on a transparent background with nothing under it."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: each image a different one of these 2 stone-age places, two takes of each in this order: Fern Thicket (a dense round clump of giant green ferns #3f7f3a with a dark hidden path into it and claw-scratched logs at its foot, three quarters of the image width); Amber Pit (a craggy grey rock dig with a wooden ladder, glowing honey-orange amber lumps in its walls and a basket full of amber, three quarters of the image width); Fern Thicket; Amber Pit. Colours: brown thatch #b4824a, leopard hide #d9a55b with spots #5a3a1e, stone #8b8378, bone #f1e3c0, logs #9b6529, orange #fe7500."
+        }
+      ],
+      "style_image": {
+        "source": "file art/masters/chunky-towns/lost-world-camp-a-0.png sha256 04e4601e9519479300d6b1d2167c8d100dafa72f8968dc23cbde1e48879ed54b",
+        "usage": "copy the thick dark outline, the pixel size and the chunky rounded toy-like shapes of its tents, boulder, stakes and bones; not the layout: draw only the one building described"
+      },
+      "image_size": {
+        "width": 96,
+        "height": 96
+      },
+      "no_background": true,
+      "seed": 271602,
+      "style_options": {
+        "color_palette": false,
+        "outline": true,
+        "detail": true,
+        "shading": true
+      },
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one single cute building for a fantasy strategy game's town panorama, a chunky toy model seen from the front and a little above, its front and one side and its roof, like a building on the town screen of Heroes of Might and Magic III. Big rounded toy-like shapes, a thick dark outline, saturated flat colours with one shadow tone, low detail, one oversized signature feature. Whole, standing upright on its own base line at the bottom of the image, alone on a transparent background with nothing under it. Subject: each image a different one of these 2 stone-age places, two takes of each in this order: Fern Thicket (a dense round clump of giant green ferns #3f7f3a with a dark hidden path into it and claw-scratched logs at its foot, three quarters of the image width); Amber Pit (a craggy grey rock dig with a wooden ladder, glowing honey-orange amber lumps in its walls and a basket full of amber, three quarters of the image width); Fern Thicket; Amber Pit. Colours: brown thatch #b4824a, leopard hide #d9a55b with spots #5a3a1e, stone #8b8378, bone #f1e3c0, logs #9b6529, orange #fe7500. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, ground plate, platform, grass, soil disc, island, cast shadow, path, second building, town, flag, banner, pennant, yellow roofs, golden thatch, people, character."
+    },
+    "at": "2026-12-07T20:04:09.369Z",
+    "usageUsd": 0.08074327776167128,
+    "candidates": [
+      {
+        "file": "drill-b-0.png",
+        "sha256": "47d26ea4ff61d1c6cfbdab5aeedb61ee025dd6306d8b99f6af96046d3c0cbac5",
+        "width": 96,
+        "height": 96
+      },
+      {
+        "file": "drill-b-1.png",
+        "sha256": "3f5fd6a0ed111ce66a0e215ccc18f7a662566044672bbb105ed53a4ac00bd7e1",
+        "width": 96,
+        "height": 96
+      },
+      {
+        "file": "drill-b-2.png",
+        "sha256": "6abd54d3589cb0c14bbbc4e194785734b49c3795c4368081d824f118cafa70da",
+        "width": 96,
+        "height": 96
+      },
+      {
+        "file": "drill-b-3.png",
+        "sha256": "62dd62de40ab4101594bf0c564858566e334d9953e82678fada1f6cd81b1e329",
+        "width": 96,
+        "height": 96
+      }
+    ]
+  },
+  "harbour-a": {
+    "id": "harbour-a",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "d3900b38-8582-4fa6-9cee-c28da7abebb9",
+    "submittedAt": "2026-12-07T20:04:09.521Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-pano-building.txt",
+          "text": "Class: one single cute building for a fantasy strategy game's town panorama, a chunky toy model seen from the front and a little above, its front and one side and its roof, like a building on the town screen of Heroes of Might and Magic III. Big rounded toy-like shapes, a thick dark outline, saturated flat colours with one shadow tone, low detail, one oversized signature feature. Whole, standing upright on its own base line at the bottom of the image, alone on a transparent background with nothing under it."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: each image one of these 3 stone-age harbour buildings, in this order: Dugout Yard (a big dugout log canoe on log rollers beside a stack of logs and a stone axe, compact, whole with an empty margin all round); Signal Fire (a tall cairn of stacked grey stones with a big orange bonfire blazing on its top, a third of the image width and filling its height); Canoe Council (a thatched hall shaped like an upturned carved war canoe with two crossed paddles over its door, three quarters of the image width); Dugout Yard. Colours: brown thatch #b4824a, leopard hide #d9a55b with spots #5a3a1e, stone #8b8378, bone #f1e3c0, logs #9b6529, orange #fe7500."
+        }
+      ],
+      "style_image": {
+        "source": "file art/masters/chunky-towns/lost-world-camp-a-0.png sha256 04e4601e9519479300d6b1d2167c8d100dafa72f8968dc23cbde1e48879ed54b",
+        "usage": "copy the thick dark outline, the pixel size and the chunky rounded toy-like shapes of its tents, boulder, stakes and bones; not the layout: draw only the one building described"
+      },
+      "image_size": {
+        "width": 96,
+        "height": 96
+      },
+      "no_background": true,
+      "seed": 271801,
+      "style_options": {
+        "color_palette": false,
+        "outline": true,
+        "detail": true,
+        "shading": true
+      },
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one single cute building for a fantasy strategy game's town panorama, a chunky toy model seen from the front and a little above, its front and one side and its roof, like a building on the town screen of Heroes of Might and Magic III. Big rounded toy-like shapes, a thick dark outline, saturated flat colours with one shadow tone, low detail, one oversized signature feature. Whole, standing upright on its own base line at the bottom of the image, alone on a transparent background with nothing under it. Subject: each image one of these 3 stone-age harbour buildings, in this order: Dugout Yard (a big dugout log canoe on log rollers beside a stack of logs and a stone axe, compact, whole with an empty margin all round); Signal Fire (a tall cairn of stacked grey stones with a big orange bonfire blazing on its top, a third of the image width and filling its height); Canoe Council (a thatched hall shaped like an upturned carved war canoe with two crossed paddles over its door, three quarters of the image width); Dugout Yard. Colours: brown thatch #b4824a, leopard hide #d9a55b with spots #5a3a1e, stone #8b8378, bone #f1e3c0, logs #9b6529, orange #fe7500. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, ground plate, platform, grass, soil disc, island, cast shadow, path, second building, town, flag, banner, pennant, yellow roofs, golden thatch, people, character, water."
+    },
+    "at": "2026-12-07T20:05:12.375Z",
+    "usageUsd": 0.08057511109775967,
+    "candidates": [
+      {
+        "file": "harbour-a-0.png",
+        "sha256": "d6d19c29526d6c49e7d3d6dfc399701d82bda2e49a4f6c86f99e867c0ec1d964",
+        "width": 96,
+        "height": 96
+      },
+      {
+        "file": "harbour-a-1.png",
+        "sha256": "fb49b500b2cfcd28dcf21c60b91bfcbd4380b3f91e5c26ca289cce7969d05469",
+        "width": 96,
+        "height": 96
+      },
+      {
+        "file": "harbour-a-2.png",
+        "sha256": "c72acc78f2cf268a98dbea611a4559a460154d21e4eec45aadada8e944fbe7b1",
+        "width": 96,
+        "height": 96
+      },
+      {
+        "file": "harbour-a-3.png",
+        "sha256": "c3ce3d66f1e46eb56df1d16f06b8477191950ff617f149e6c3be5773b102cdb1",
+        "width": 96,
+        "height": 96
+      }
+    ]
+  }
+}

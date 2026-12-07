@@ -1,0 +1,616 @@
+{
+  "set": "town-panorama-lost-world",
+  "bead": "border_marches-bzc.271",
+  "class": "towns",
+  "exploration": false,
+  "_doc": "The Lost World's town panorama (bead bzc.271), the method of the Realm's (art/sets/town-panorama, beads bzc.265 and bzc.266; docs/art/classes/towns.md 'Town panorama'): one empty 640x320 landscape and a transparent sprite per building in the same pixel size, placed at the slots of src/assets/panoramas/lost-world.ts. Style image the Lost World fort town with color_palette false and the colours as hex in the subject (its thatch is golden, which FACTION_LOST_WORLD.md 10.1 forbids for roofs; bzc.215). Recipes are never edited after generation: add a new id (new seed) instead. '@name' values come from shared.",
+  "shared": {
+    "lwTown": {
+      "file": "art/masters/chunky-towns/lost-world-fort-a-0.png",
+      "usage": "copy the thick outline, the pixel size, the flat shading with one shadow tone and the chunky rounded toy-like shapes only; not the layout and not the buildings"
+    },
+    "lwBuild": {
+      "file": "art/masters/chunky-towns/lost-world-fort-a-0.png",
+      "usage": "copy the thick dark outline, the pixel size and the chunky rounded toy-like shapes of its huts, stakes and bones; not the layout and not its golden thatch: draw only the one building described"
+    },
+    "noPal": {
+      "color_palette": false,
+      "outline": true,
+      "detail": true,
+      "shading": true
+    },
+    "panoSubject": "Subject: a wide empty prehistoric jungle valley, no buildings. Top third: turquoise sky #6fd0d8 fading to warm orange #f6b86a at the horizon, two cream clouds; on the horizon a blue-grey plateau cliff #6f8fa8 at the left and a small volcano #7a6a68 with a smoke plume at the right. Below: a broad sunny meadow of jungle grass #7fae4a and patches of trampled brown earth #a8784a, rising to a wide low flat-topped grey rock hill #8b8378 in the back centre; flat empty lawns all round it; a dirt track #9b6a3a winds from the bottom centre up the hill; a turquoise stream #4fb8c8 crosses the front right corner; giant ferns, palm trees and grey boulders only at the edges.",
+    "lwCamp": {
+      "file": "art/masters/chunky-towns/lost-world-camp-a-0.png",
+      "usage": "copy the thick dark outline, the pixel size and the chunky rounded toy-like shapes of its tents, boulder, stakes and bones; not the layout: draw only the one building described"
+    }
+  },
+  "defaults": {
+    "endpoint": "generate-image-v2",
+    "fragments": [
+      "style",
+      "light-south-west",
+      "class-pano-building"
+    ],
+    "noBackground": true,
+    "styleImage": "@lwBuild",
+    "styleOptions": "@noPal",
+    "width": 128,
+    "height": 128,
+    "negative": "yellow roofs, golden thatch"
+  },
+  "recipes": [
+    {
+      "id": "pano-a",
+      "concept": "PANORAMA: jungle grass valley, v2 styled on the Lost World map town (outline and pixel size, colours from the subject)",
+      "fragments": [
+        "style",
+        "light-south-west",
+        "class-town-panorama"
+      ],
+      "noBackground": false,
+      "styleImage": "@lwTown",
+      "styleOptions": "@noPal",
+      "width": 640,
+      "height": 320,
+      "seed": 271101,
+      "subject": "@panoSubject",
+      "negative": "sun, moon"
+    },
+    {
+      "id": "hall-a",
+      "concept": "HALLS growth: one thatched hut growing into the great longhouse, Village, Town and City Hall",
+      "seed": 271201,
+      "subject": "Subject: each image the same stone-age hall at a different stage, in this order: Village Hall (a plump round hut with a brown thatch dome, a leopard-hide door flap and a big cream bone over the door, half the width of the image); Town Hall (the same hut grown into a long oval thatched longhouse with a carved orange raptor head on its ridge beam, three quarters of the image width); City Hall (the same longhouse raised on thick log stilts under a tall brown thatch cone crowned with orange feathers, filling the image); City Hall. Colours: brown thatch #b4824a, leopard hide #d9a55b with spots #5a3a1e, stone #8b8378, bone #f1e3c0, logs #9b6529, orange #fe7500.",
+      "negative": "people, character"
+    },
+    {
+      "id": "hall-b",
+      "concept": "HALLS growth again, style image the camp: hall-a's thatch came out the fort's golden #d39e45/#f9c25e",
+      "seed": 271202,
+      "subject": "Subject: each image the same stone-age hall at a different stage, in this order: Village Hall (a plump round hut with a dark brown thatch dome, a leopard-hide door flap and a cream bone over the door, half the image width); Town Hall (the same hut grown into a long oval thatched longhouse with a carved orange raptor head on its ridge beam, three quarters of the width); City Hall (the same longhouse raised on thick log stilts under a tall dark brown thatch cone crowned with orange feathers, filling the image); City Hall. Colours: brown thatch #b4824a, leopard hide #d9a55b with spots #5a3a1e, stone #8b8378, bone #f1e3c0, logs #9b6529, orange #fe7500.",
+      "negative": "people, character, skull",
+      "styleImage": "@lwCamp"
+    },
+    {
+      "id": "fort-a",
+      "concept": "FORT growth: Log Palisade, Boulder Wall, Thunder Rock (style image the camp, which has no golden thatch)",
+      "seed": 271301,
+      "subject": "Subject: each image a stage of one stone-age fort, in this order: Log Palisade (a low ring of sharpened log stakes with a gate arch of two great curved cream bones lashed at the top, the full image width and only a third of its height); Boulder Wall (a thick wall of stacked round grey boulders with the same bone-arch gate, the full image width and half its height); Thunder Rock (the same boulder wall and bone gate with a fat stone tower on a crag behind it, a big leopard-hide drum on its top, filling the image); Thunder Rock. Colours: brown thatch #b4824a, leopard hide #d9a55b with spots #5a3a1e, stone #8b8378, bone #f1e3c0, logs #9b6529, orange #fe7500.",
+      "negative": "people, character",
+      "styleImage": "@lwCamp"
+    },
+    {
+      "id": "guild-a",
+      "concept": "MAGIC GUILD growth: levels 1-4 as one totem pole of carved dinosaur heads growing a head a level (style image the camp, which has no golden thatch)",
+      "width": 64,
+      "height": 128,
+      "seed": 271501,
+      "subject": "Subject: each image the same Magic Guild, a fat carved wooden totem pole of stacked dinosaur heads with painted orange eyes and bone teeth on a ring of grey stones, at a different stage, in this order: Level 1 (one head, a third of the image tall, empty space above it); Level 2 (two heads, half of the image tall); Level 3 (three heads, three quarters of the image tall); Level 4 (four heads crowned with orange feathers, filling the image). Every pole stands on the bottom edge of the image. Colours: brown thatch #b4824a, leopard hide #d9a55b with spots #5a3a1e, stone #8b8378, bone #f1e3c0, logs #9b6529, orange #fe7500.",
+      "negative": "people, character",
+      "styleImage": "@lwCamp"
+    },
+    {
+      "id": "dwell-a",
+      "concept": "DWELLINGS with their creature: Cave (T1, caveman) and Spitter Nest (T2, spitter)",
+      "seed": 271401,
+      "negative": "skull",
+      "subject": "Subject: each image one of these 2 stone-age dwellings with their creature, two takes of each in this order: Cave (a big mossy grey boulder with a cave mouth glowing with firelight and orange painted handprints, a chibi caveman in a leopard-print skin with a bone club at the mouth, three quarters of the image width); Spitter Nest (a ring of tall reeds round a big nest of blue speckled eggs, a small chibi blue dinosaur #2f5595 with a frilled orange crest sitting in the nest, three quarters of the image width); Cave; Spitter Nest. Colours: brown thatch #b4824a, leopard hide #d9a55b with spots #5a3a1e, stone #8b8378, bone #f1e3c0, logs #9b6529, orange #fe7500."
+    },
+    {
+      "id": "dwell-b",
+      "concept": "DWELLINGS with their creature: Raptor Pen (T3, raptor) and Spirit Lodge (T4, shaman) (style image the camp, which has no golden thatch)",
+      "seed": 271402,
+      "subject": "Subject: each image one of these 2 stone-age dwellings with their creature, two takes of each in this order: Raptor Pen (a pen of bamboo posts with claw scratches and a thatched lean-to, a chibi blue raptor #2f5595 with a tall orange feather crest leaping on the fence, three quarters of the image width); Spirit Lodge (a tall hide tent painted with orange spirals, a smiling cartoon skull on a pole beside it, a chibi shaman in a leopard-print robe and a dinosaur-skull helmet with a hide drum at the entrance); Raptor Pen; Spirit Lodge. Colours: brown thatch #b4824a, leopard hide #d9a55b with spots #5a3a1e, stone #8b8378, bone #f1e3c0, logs #9b6529, orange #fe7500.",
+      "styleImage": "@lwCamp"
+    },
+    {
+      "id": "dwell-c",
+      "concept": "DWELLINGS with their creature: Horn Grounds (T5, triceratops) and Tyrant's Lair (T6, T-Rex)",
+      "seed": 271403,
+      "negative": "people",
+      "subject": "Subject: each image one of these 2 stone-age dwellings with their creature, two takes of each in this order: Horn Grounds (a corral of thick log rails round a mud wallow, a big chibi blue triceratops #2f5595 with an orange-spotted frill and three cream horns standing in it, the full image width); Tyrant's Lair (a huge arch of giant cream rib bones over a nest of grey boulders, a big chibi blue T-Rex #2f5595 with orange back spikes and a cream belly standing under it roaring, filling the image); Horn Grounds; Tyrant's Lair. Colours: brown thatch #b4824a, leopard hide #d9a55b with spots #5a3a1e, stone #8b8378, bone #f1e3c0, logs #9b6529, orange #fe7500."
+    },
+    {
+      "id": "drill-a",
+      "concept": "DRILLS: Bola Pit (beside the Cave) and Acid Pool (beside the Spitter Nest) (style image the camp, which has no golden thatch)",
+      "width": 96,
+      "height": 96,
+      "seed": 271601,
+      "subject": "Subject: each image a different one of these 2 stone-age training yards, two takes of each in this order: Bola Pit (a thick wooden practice post wrapped in leather bola cords on a little ring of stones, a heap of round grey stone balls beside it, half the width of the image); Acid Pool (a small round pool of bubbling lime-green acid #a6e22e ringed with grey stones, a few bones beside it, three quarters of the image width, whole with an empty margin all round); Bola Pit; Acid Pool. Colours: brown thatch #b4824a, leopard hide #d9a55b with spots #5a3a1e, stone #8b8378, bone #f1e3c0, logs #9b6529, orange #fe7500.",
+      "negative": "people, character",
+      "styleImage": "@lwCamp"
+    },
+    {
+      "id": "drill-b",
+      "concept": "DRILL and SPECIAL: Fern Thicket (beside the Raptor Pen) and Amber Pit (style image the camp, which has no golden thatch)",
+      "width": 96,
+      "height": 96,
+      "seed": 271602,
+      "subject": "Subject: each image a different one of these 2 stone-age places, two takes of each in this order: Fern Thicket (a dense round clump of giant green ferns #3f7f3a with a dark hidden path into it and claw-scratched logs at its foot, three quarters of the image width); Amber Pit (a craggy grey rock dig with a wooden ladder, glowing honey-orange amber lumps in its walls and a basket full of amber, three quarters of the image width); Fern Thicket; Amber Pit. Colours: brown thatch #b4824a, leopard hide #d9a55b with spots #5a3a1e, stone #8b8378, bone #f1e3c0, logs #9b6529, orange #fe7500.",
+      "negative": "people, character",
+      "styleImage": "@lwCamp"
+    },
+    {
+      "id": "econ-a",
+      "concept": "ECONOMY: Marketplace and Resource Silo (style image the camp, which has no golden thatch)",
+      "width": 96,
+      "height": 96,
+      "seed": 271701,
+      "subject": "Subject: each image a different one of these 2 stone-age camp buildings, two takes of each in this order: Marketplace (a trading mat under a big leaf and hide awning on poles, speckled eggs, rolled leopard pelts and shiny rocks laid out in front, the full image width); Resource Silo (a fat woven basket granary on log stilts with a brown thatch cap, a stack of logs and a pile of grey ore at its feet, three quarters of the image width); Marketplace; Resource Silo. Colours: brown thatch #b4824a, leopard hide #d9a55b with spots #5a3a1e, stone #8b8378, bone #f1e3c0, logs #9b6529, orange #fe7500.",
+      "negative": "people, character",
+      "styleImage": "@lwCamp"
+    },
+    {
+      "id": "econ-b",
+      "concept": "ECONOMY and SPECIAL: Tavern and Stamping Ground (style image the camp, which has no golden thatch)",
+      "width": 96,
+      "height": 96,
+      "seed": 271702,
+      "subject": "Subject: each image a different one of these 2 stone-age camp places, two takes of each in this order: Tavern (a log longhouse with a brown thatch roof, a roasting spit with a big meat haunch over a fire out front and a gourd hanging over the door, three quarters of the image width); Stamping Ground (a low ring of upright grey standing stones round flattened earth stamped with giant three-toed footprints, a big leopard-hide war drum at its edge, the full image width and half its height); Tavern; Stamping Ground. Colours: brown thatch #b4824a, leopard hide #d9a55b with spots #5a3a1e, stone #8b8378, bone #f1e3c0, logs #9b6529, orange #fe7500.",
+      "negative": "people, character",
+      "styleImage": "@lwCamp"
+    },
+    {
+      "id": "harbour-a",
+      "concept": "HARBOUR: Dugout Yard, Signal Fire, Canoe Council (style image the camp, which has no golden thatch)",
+      "width": 96,
+      "height": 96,
+      "seed": 271801,
+      "negative": "people, character, water",
+      "subject": "Subject: each image one of these 3 stone-age harbour buildings, in this order: Dugout Yard (a big dugout log canoe on log rollers beside a stack of logs and a stone axe, compact, whole with an empty margin all round); Signal Fire (a tall cairn of stacked grey stones with a big orange bonfire blazing on its top, a third of the image width and filling its height); Canoe Council (a thatched hall shaped like an upturned carved war canoe with two crossed paddles over its door, three quarters of the image width); Dugout Yard. Colours: brown thatch #b4824a, leopard hide #d9a55b with spots #5a3a1e, stone #8b8378, bone #f1e3c0, logs #9b6529, orange #fe7500.",
+      "styleImage": "@lwCamp"
+    },
+    {
+      "id": "springs-a",
+      "concept": "KEYSTONE: The Hot Springs, a steaming rock pool with a bathing dinosaur (style image the camp, which has no golden thatch)",
+      "seed": 271901,
+      "negative": "people",
+      "subject": "Subject: each image the Hot Springs, the Lost World's Keystone: a big round steaming pool of turquoise water #4fc8d0 in a ring of chunky grey boulders, big white steam clouds rising from it, a happy chibi blue long-necked dinosaur #2f5595 with orange spots bathing in it with its head and long neck up, eyes closed, a few ferns at the rocks, filling the image, whole with an empty margin all round. Colours: brown thatch #b4824a, leopard hide #d9a55b with spots #5a3a1e, stone #8b8378, bone #f1e3c0, logs #9b6529, orange #fe7500.",
+      "styleImage": "@lwCamp"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "public/assets/towns/panorama/lost-world/panorama.png",
+      "from": "pano-a#0",
+      "width": 640,
+      "height": 320
+    },
+    {
+      "path": "public/assets/towns/panorama/lost-world/log-palisade.png",
+      "from": "fort-a#0",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 0,
+          "y": 38,
+          "width": 128,
+          "height": 90
+        }
+      ],
+      "width": 128,
+      "height": 90
+    },
+    {
+      "path": "public/assets/towns/panorama/lost-world/boulder-wall.png",
+      "from": "fort-a#1",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 0,
+          "y": 35,
+          "width": 128,
+          "height": 93
+        }
+      ],
+      "width": 128,
+      "height": 93
+    },
+    {
+      "path": "public/assets/towns/panorama/lost-world/thunder-rock.png",
+      "from": "fort-a#2",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 0,
+          "y": 2,
+          "width": 128,
+          "height": 126
+        }
+      ],
+      "width": 128,
+      "height": 126
+    },
+    {
+      "path": "public/assets/towns/panorama/lost-world/village-hall.png",
+      "from": "hall-b#0",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 14,
+          "y": 22,
+          "width": 99,
+          "height": 84
+        }
+      ],
+      "width": 99,
+      "height": 84
+    },
+    {
+      "path": "public/assets/towns/panorama/lost-world/town-hall.png",
+      "from": "hall-b#1",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 6,
+          "y": 17,
+          "width": 119,
+          "height": 92
+        }
+      ],
+      "width": 119,
+      "height": 92
+    },
+    {
+      "path": "public/assets/towns/panorama/lost-world/city-hall.png",
+      "from": "hall-b#2",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 11,
+          "y": 2,
+          "width": 108,
+          "height": 126
+        }
+      ],
+      "width": 108,
+      "height": 126
+    },
+    {
+      "path": "public/assets/towns/panorama/lost-world/magic-guild-1.png",
+      "from": "guild-a#0",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 0,
+          "y": 75,
+          "width": 64,
+          "height": 53
+        }
+      ],
+      "width": 64,
+      "height": 53
+    },
+    {
+      "path": "public/assets/towns/panorama/lost-world/magic-guild-2.png",
+      "from": "guild-a#1",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 0,
+          "y": 46,
+          "width": 64,
+          "height": 82
+        }
+      ],
+      "width": 64,
+      "height": 82
+    },
+    {
+      "path": "public/assets/towns/panorama/lost-world/magic-guild-3.png",
+      "from": "guild-a#2",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 0,
+          "y": 22,
+          "width": 64,
+          "height": 106
+        }
+      ],
+      "width": 64,
+      "height": 106
+    },
+    {
+      "path": "public/assets/towns/panorama/lost-world/magic-guild-4.png",
+      "from": "guild-a#3",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 0,
+          "y": 0,
+          "width": 64,
+          "height": 128
+        }
+      ],
+      "width": 64,
+      "height": 128
+    },
+    {
+      "path": "public/assets/towns/panorama/lost-world/cave.png",
+      "from": "dwell-a#2",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 2,
+          "y": 9,
+          "width": 125,
+          "height": 111
+        }
+      ],
+      "width": 125,
+      "height": 111
+    },
+    {
+      "path": "public/assets/towns/panorama/lost-world/spitter-nest.png",
+      "from": "dwell-a#1",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 3,
+          "y": 18,
+          "width": 122,
+          "height": 97
+        }
+      ],
+      "width": 122,
+      "height": 97
+    },
+    {
+      "path": "public/assets/towns/panorama/lost-world/raptor-pen.png",
+      "from": "dwell-b#0",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 0,
+          "y": 1,
+          "width": 128,
+          "height": 127
+        }
+      ],
+      "width": 128,
+      "height": 127
+    },
+    {
+      "path": "public/assets/towns/panorama/lost-world/spirit-lodge.png",
+      "from": "dwell-b#1",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 6,
+          "y": 1,
+          "width": 121,
+          "height": 125
+        }
+      ],
+      "width": 121,
+      "height": 125
+    },
+    {
+      "path": "public/assets/towns/panorama/lost-world/horn-grounds.png",
+      "from": "dwell-c#0",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 2,
+          "y": 3,
+          "width": 123,
+          "height": 122
+        }
+      ],
+      "width": 123,
+      "height": 122
+    },
+    {
+      "path": "public/assets/towns/panorama/lost-world/tyrants-lair.png",
+      "from": "dwell-c#1",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 2,
+          "y": 4,
+          "width": 125,
+          "height": 122
+        }
+      ],
+      "width": 125,
+      "height": 122
+    },
+    {
+      "path": "public/assets/towns/panorama/lost-world/marketplace.png",
+      "from": "econ-a#0",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 9,
+          "y": 10,
+          "width": 79,
+          "height": 78
+        }
+      ],
+      "width": 79,
+      "height": 78
+    },
+    {
+      "path": "public/assets/towns/panorama/lost-world/resource-silo.png",
+      "from": "econ-a#1",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 17,
+          "y": 8,
+          "width": 64,
+          "height": 78
+        }
+      ],
+      "width": 64,
+      "height": 78
+    },
+    {
+      "path": "public/assets/towns/panorama/lost-world/tavern.png",
+      "from": "econ-b#0",
+      "steps": [
+        {
+          "op": "edits",
+          "pixels": [
+            [
+              75,
+              95,
+              "transparent"
+            ],
+            [
+              76,
+              95,
+              "transparent"
+            ]
+          ]
+        },
+        {
+          "op": "crop",
+          "x": 0,
+          "y": 0,
+          "width": 96,
+          "height": 96
+        }
+      ],
+      "width": 96,
+      "height": 96
+    },
+    {
+      "path": "public/assets/towns/panorama/lost-world/stamping-ground.png",
+      "from": "econ-b#1",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 0,
+          "y": 12,
+          "width": 96,
+          "height": 82
+        }
+      ],
+      "width": 96,
+      "height": 82
+    },
+    {
+      "path": "public/assets/towns/panorama/lost-world/bola-pit.png",
+      "from": "drill-a#0",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 15,
+          "y": 11,
+          "width": 68,
+          "height": 75
+        }
+      ],
+      "width": 68,
+      "height": 75
+    },
+    {
+      "path": "public/assets/towns/panorama/lost-world/acid-pool.png",
+      "from": "drill-a#1",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 13,
+          "y": 21,
+          "width": 71,
+          "height": 61
+        }
+      ],
+      "width": 71,
+      "height": 61
+    },
+    {
+      "path": "public/assets/towns/panorama/lost-world/fern-thicket.png",
+      "from": "drill-b#2",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 7,
+          "y": 10,
+          "width": 83,
+          "height": 77
+        }
+      ],
+      "width": 83,
+      "height": 77
+    },
+    {
+      "path": "public/assets/towns/panorama/lost-world/amber-pit.png",
+      "from": "drill-b#1",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 9,
+          "y": 15,
+          "width": 78,
+          "height": 73
+        }
+      ],
+      "width": 78,
+      "height": 73
+    },
+    {
+      "path": "public/assets/towns/panorama/lost-world/the-hot-springs.png",
+      "from": "springs-a#1",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 1,
+          "y": 0,
+          "width": 127,
+          "height": 128
+        }
+      ],
+      "width": 127,
+      "height": 128
+    },
+    {
+      "path": "public/assets/towns/panorama/lost-world/shipyard.png",
+      "from": "harbour-a#3",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 9,
+          "y": 17,
+          "width": 78,
+          "height": 65
+        }
+      ],
+      "width": 78,
+      "height": 65
+    },
+    {
+      "path": "public/assets/towns/panorama/lost-world/lighthouse.png",
+      "from": "harbour-a#1",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 18,
+          "y": 9,
+          "width": 59,
+          "height": 77
+        }
+      ],
+      "width": 59,
+      "height": 77
+    },
+    {
+      "path": "public/assets/towns/panorama/lost-world/admiralty.png",
+      "from": "harbour-a#2",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 9,
+          "y": 10,
+          "width": 78,
+          "height": 74
+        }
+      ],
+      "width": 78,
+      "height": 74
+    }
+  ]
+}
