@@ -47,6 +47,8 @@ import type { SaveStorage } from "./save.ts";
 import { installUiSounds, soundControl } from "./sound-control.ts";
 import { installTooltips, setTip } from "./tooltip.ts";
 import "./game.css";
+// After game.css: the town's restyle (bead bzc.272) overrides its rules.
+import "./town.css";
 
 /**
  * Every map size's name and the players a random map of it takes (bead

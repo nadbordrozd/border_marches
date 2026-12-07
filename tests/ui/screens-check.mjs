@@ -46,7 +46,10 @@
 //   (checks the swap in the state and swaps back), meeting-path,
 //   meeting-path-hover, meeting-walk (bead bzc.254: the second hero moved a few cells off and
 //   the save reloaded; a click plans the walk to meet it, a second click
-//   walks and opens the meeting; checks the status line and adjacency), town-<faction>, town-hover, town-hall (a selected tile), recruit, market,
+//   walks and opens the meeting; checks the status line and adjacency), town-<faction>, town-pano-hover and town-build (bead bzc.272: a
+//   panorama town's dwelling card and its Build screen; town-build-poor:
+//   the same short of resources, re-opened with B), town-hover,
+//   town-hall (a selected tile), recruit, market,
 //   town-visiting, town-hero-sheet (bead bzc.94: the visiting hero's
 //   portrait opens the hero sheet over the town; checks the way back),
 //   prebattle,
@@ -1302,6 +1305,52 @@ async function townScreens() {
     if (want(`town-${faction}`)) await shot(`town-${faction}`);
     if (first) {
       first = false;
+      // A panorama town (bead bzc.272): a dwelling's card in the strip, then
+      // its Build screen (the hall) for the hover and hall shots.
+      if (await evaluate("Boolean(document.querySelector('.gm-pano'))")) {
+        await hoverShot("town-pano-hover", ".gm-dwell", 20, 20);
+        await park();
+        if (await clickFirst(".gm-town-pano-switch")) {
+          await waitFor("document.querySelector('.gm-hall')", "hall");
+          await sleep(500);
+          if (want("town-build")) await shot("town-build");
+          if (want("town-build-poor")) {
+            // Short of resources (bead bzc.272): the owner keeps 1500 gold
+            // and 2 of the rest, B twice re-renders the hall, then back.
+            await evaluate(`(() => {
+              const s = window.__bmGame.state();
+              const p = s.players.find((x) => x.id === s.towns[${JSON.stringify(id)}].owner);
+              window.__poor = { ...p.resources };
+              for (const r of Object.keys(p.resources))
+                p.resources[r] = Math.min(p.resources[r], r === 'gold' ? 1500 : 2);
+            })()`);
+            const b =
+              "window.dispatchEvent(new KeyboardEvent('keydown', { key: 'b' }))";
+            await evaluate(b);
+            await evaluate(b);
+            await sleep(400);
+            if (
+              await evaluate(
+                "Boolean(document.querySelector('.gm-hall-resources'))",
+              )
+            )
+              await shot("town-build-poor");
+            else
+              fail(
+                "town-build-poor",
+                "B twice did not re-open the hall short of resources",
+              );
+            await evaluate(`(() => {
+              const s = window.__bmGame.state();
+              const p = s.players.find((x) => x.id === s.towns[${JSON.stringify(id)}].owner);
+              Object.assign(p.resources, window.__poor);
+            })()`);
+            await evaluate(b);
+            await evaluate(b);
+            await sleep(200);
+          }
+        }
+      }
       await hoverShot("town-hover", ".gm-hall-tile, .gm-building", 30, 20);
       if (want("town-hall")) {
         // The hall (bead bzc.60): pick a tile that is not selected yet.

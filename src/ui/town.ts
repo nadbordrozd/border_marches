@@ -16,6 +16,7 @@ import {
   FOREST_SETS,
   GROUND_TEXTURES,
   TOWN_ASSETS,
+  assetByKey,
 } from "../assets/manifest.ts";
 import {
   buildingArt,
@@ -279,6 +280,15 @@ export function openTownScreen(host: TownHost, townId: string): Promise<void> {
       ) {
         e.preventDefault();
         doRecruitAll();
+      } else if (
+        (e.key === "b" || e.key === "B") &&
+        !e.ctrlKey &&
+        !e.metaKey &&
+        !e.altKey &&
+        !(e.target instanceof HTMLInputElement)
+      ) {
+        e.preventDefault();
+        togglePanoHall();
       }
     };
     window.addEventListener("keydown", onKey);
@@ -480,6 +490,22 @@ export function openTownScreen(host: TownHost, townId: string): Promise<void> {
       root.append(header(state, town));
       const pano = panoFor(town);
       root.classList.toggle("gm-town-pano-mode", pano !== undefined);
+      root.classList.toggle(
+        "gm-town-hall-mode",
+        pano === undefined || hallOpen,
+      );
+      // The town's land (bead bzc.272): blurred behind the panorama's
+      // letterbox, and under the building in the hall's detail pane.
+      const landKey =
+        pano !== undefined
+          ? `panorama-${pano.faction}-panorama`
+          : townBackdrop(town.faction)?.key;
+      const land = landKey === undefined ? undefined : assetByKey(landKey);
+      root.style.setProperty(
+        "--gm-town-land",
+        landKey === undefined ? "none" : `url("${imageUrl(landKey)}")`,
+      );
+      root.style.setProperty("--gm-town-land-w", `${land?.w ?? 0}px`);
       if (pano !== undefined && !hallOpen) {
         root.append(
           el(
@@ -719,11 +745,23 @@ export function openTownScreen(host: TownHost, townId: string): Promise<void> {
             "A hero who stands in the town gate shows here, and stacks move between the hero and the garrison.",
           ]),
         );
-        // The empty band keeps the rows aligned; it takes no clicks.
+        // The empty band keeps the rows aligned; it takes no clicks. A
+        // plaque over it says who would stand there (bead bzc.272).
         visitor = el(
           "div.gm-town-army-row.gm-town-army-vacant",
           lead,
-          armyBand(town.garrison.map(() => null)),
+          el(
+            "div.gm-town-army-vacant-band",
+            armyBand(town.garrison.map(() => null)),
+            el(
+              "div.gm-town-army-vacant-note",
+              el("b", "No hero visiting"),
+              el(
+                "span",
+                "A hero standing in the town gate trades troops with the garrison here.",
+              ),
+            ),
+          ),
         );
       }
       visitor.dataset["army"] = "hero";
@@ -828,24 +866,57 @@ export function openTownScreen(host: TownHost, townId: string): Promise<void> {
      */
     const panoSwitch = (town: TownState): HTMLButtonElement | null => {
       if (panoFor(town) === undefined) return null;
-      const b = hallOpen
-        ? button(
-            "Town",
-            () => {
-              hallOpen = false;
-              hideTip();
-              render();
-            },
-            "gm-btn gm-town-pano-switch",
-          )
-        : button("Build", () => openHall(), "gm-btn gm-town-pano-switch");
-      setTip(
-        b,
+      // The town's best hall on the button (bead bzc.272), its key B.
+      const hall = town.buildings.filter(
+        (b) => buildingDef(town.faction, b)?.hallIncome !== undefined,
+      );
+      const art = buildingArt(town.faction, hall.at(-1) ?? "village-hall");
+      const b = keyButton(
+        "",
+        "B",
+        togglePanoHall,
+        "gm-btn gm-town-tool gm-town-pano-switch",
+      );
+      b.prepend(
+        ...(art !== null ? [img(art.key, "gm-town-tool-art")] : []),
+        el("span", hallOpen ? "Town" : "Build"),
+      );
+      // A pip while the day's building is still to be raised.
+      const ready = !hallOpen && !town.builtToday && town.owner !== null;
+      b.classList.toggle("gm-town-build-ready", ready);
+      b.setAttribute(
+        "aria-label",
         hallOpen
-          ? "Back to the town's panorama."
-          : "The hall: every building, what it costs and what it needs.",
+          ? "Back to the town"
+          : ready
+            ? "Build: a building can go up today"
+            : "Build",
+      );
+      setTip(b, () =>
+        tipCard(hallOpen ? "Back to the town" : "Build", [
+          hallOpen
+            ? "Back to the town's panorama."
+            : "The hall: every building, what it costs and what it needs.",
+          el(
+            "div.gm-tip-line.gm-tip-dim",
+            town.builtToday
+              ? "Built today: the next building can go up tomorrow."
+              : "One building can go up today.",
+          ),
+        ]),
       );
       return b;
+    };
+
+    /** B: the panorama's Build screen, and back to the town. */
+    const togglePanoHall = (): void => {
+      const town = host.state().towns[townId];
+      if (town === undefined || panoFor(town) === undefined) return;
+      if (hallOpen) {
+        hallOpen = false;
+        hideTip();
+        render();
+      } else openHall();
     };
 
     /**
