@@ -1,0 +1,593 @@
+{
+  "set": "town-panorama-goblins",
+  "bead": "border_marches-bzc.268",
+  "class": "towns",
+  "exploration": false,
+  "_doc": "The Horde's town panorama (bead bzc.268), the method of the Realm's (art/sets/town-panorama, beads bzc.265 and bzc.266): one empty 640x320 badlands landscape with a flat-topped mesa in the back centre for the fort, and one transparent sprite per building of the Warcamp in the same pixel size, styled on the Horde's map town (the Warlord's Hold, chunky-towns/horde-fort-r1) in the Horde palette without the yellow (bzc.123). Dwellings show their creature. Class contract: docs/art/classes/towns.md, 'Town panorama'. Recipes are never edited after generation: add a new id (new seed) instead. '@name' values come from shared.",
+  "shared": {
+    "hordeTown": {
+      "file": "art/masters/chunky-towns/horde-fort-r1-0.png",
+      "usage": "copy the thick outline, the pixel size, the flat shading with one shadow tone and the chunky rounded toy-like shapes only; not the layout and not the buildings"
+    },
+    "hordeBackdrop": {
+      "file": "art/masters/town-backdrops/horde-backdrop-a-0.png",
+      "usage": "copy the badlands mood, the outline thickness, the flat shading and the pixel size only; not the layout and not the junk piles"
+    },
+    "hordeBuild": {
+      "file": "art/masters/chunky-towns/horde-fort-r1-0.png",
+      "usage": "copy the palette, the thick dark outline, the pixel size and the chunky toy-like shapes of its scrap shacks, tents and stakes; not the layout: draw only the one building described"
+    },
+    "noPal": {
+      "color_palette": false,
+      "outline": true,
+      "detail": true,
+      "shading": true
+    },
+    "pal": {
+      "color_palette": true,
+      "outline": true,
+      "detail": true,
+      "shading": true
+    },
+    "panoSubject": "Subject: a wide empty dusty badlands valley with no buildings at all. Top third: pale dusty blue sky #9cc4d8 with two chunky cream clouds; low flat-topped red rock mesas #b0644a on the horizon. Below: a broad sandy ochre dirt plain #d4a467 with #b0824a shadows and tufts of dry olive grass #8f9a48 rising to a wide low flat-topped red rock mesa #c0603a in the back centre; flat empty trampled ground to its left and right and across the front; a rutted brown dirt track #9a6a3a winds from the bottom centre up to the mesa top; a small muddy green creek #5f8a6a crosses the front right corner; dead trees and boulders only at the far left and right edges. Lit from the left."
+  },
+  "defaults": {
+    "endpoint": "generate-image-v2",
+    "fragments": [
+      "style",
+      "light-south-west",
+      "class-pano-building"
+    ],
+    "noBackground": true,
+    "styleImage": "@hordeBuild",
+    "styleOptions": "@pal",
+    "width": 128,
+    "height": 128,
+    "negative": "yellow roof, bright yellow"
+  },
+  "recipes": [
+    {
+      "id": "pano-a",
+      "concept": "PANORAMA: v2 styled on the Horde map town (outline and pixel size, colours from the subject)",
+      "fragments": [
+        "style",
+        "light-south-west",
+        "class-town-panorama"
+      ],
+      "noBackground": false,
+      "styleImage": "@hordeTown",
+      "styleOptions": "@noPal",
+      "width": 640,
+      "height": 320,
+      "seed": 268101,
+      "subject": "@panoSubject",
+      "negative": "sun, moon"
+    },
+    {
+      "id": "pano-b",
+      "concept": "PANORAMA: v2 styled on the Horde town backdrop (badlands mood; colours from the subject)",
+      "fragments": [
+        "style",
+        "light-south-west",
+        "class-town-panorama"
+      ],
+      "noBackground": false,
+      "styleImage": "@hordeBackdrop",
+      "styleOptions": "@noPal",
+      "width": 640,
+      "height": 320,
+      "seed": 268102,
+      "subject": "@panoSubject",
+      "negative": "sun, moon"
+    },
+    {
+      "id": "hall-a",
+      "concept": "HALL growth: Village, Town and City Hall as one boss hall growing",
+      "seed": 268201,
+      "subject": "Subject: each image the same goblin war camp boss hall at a different stage, in this order: Village Hall (a squat scrap plank shack with a moss green corrugated roof and a big curved war horn over the door, half the width of the image); Town Hall (the same shack grown to two storeys of rusty corrugated iron with a lookout platform and the war horn); City Hall (the same hall grown into a tall horned junk palace under a big moss green roof, ox horns on the gables and a cream ox skull over the door, filling the image); City Hall. Colours: rusty iron #8c7d6e, rust #b0582c, moss roofs #6e8b3d, planks #8a5a32, logs #b8733a, red cloth #8e3b2e.",
+      "negative": "people, character, gold"
+    },
+    {
+      "id": "fort-a",
+      "concept": "FORT growth: Stakes, Scrap Wall and Skull Tower as one hill fort growing",
+      "seed": 268301,
+      "subject": "Subject: each image a different stage of one goblin hill fort, in this order: Stakes (a low ring of sharpened log stakes with a hide-covered gate, the full image width and only a third of its height, empty space above it); Scrap Wall (a thick wall of rusty corrugated iron sheets and logs with a big gate under a horned cream ox skull, the full image width and half its height); Skull Tower (the same scrap wall and ox skull gate with a squat rusty barrel watchtower on log legs behind it topped by a giant ox skull, filling the image); Skull Tower. Colours: rusty iron #8c7d6e, rust #b0582c, moss roofs #6e8b3d, planks #8a5a32, logs #b8733a, red cloth #8e3b2e.",
+      "negative": "people, character, gold"
+    },
+    {
+      "id": "dwell-a",
+      "concept": "DWELLINGS with their creature: Goblin Holes (tier 1) and Powder Shed (tier 2)",
+      "seed": 268401,
+      "subject": "Subject: each image a different one of these 2 goblin dwellings with their creature, two takes of each in this order: Goblin Holes (a low dirt mound burrow with three round holes propped with planks, a small chibi green goblin in a brown round helmet with an axe peeking out of a hole, three quarters of the image width); Powder Shed (a squat scrap plank shed with a moss roof, round black bombs and powder kegs stacked beside it, a small chibi green goblin in goggles holding a lit black bomb at the door, three quarters of the image width); Goblin Holes; Powder Shed. Colours: rusty iron #8c7d6e, rust #b0582c, moss roofs #6e8b3d, planks #8a5a32, logs #b8733a, red cloth #8e3b2e.",
+      "negative": "gold"
+    },
+    {
+      "id": "guild-a",
+      "concept": "MAGIC GUILD growth: levels 1-3 (the Horde's guild is capped at 3) as one shaman tower growing a storey a level",
+      "width": 64,
+      "height": 128,
+      "seed": 268501,
+      "subject": "Subject: each image the same rickety goblin shaman tower of stacked scrap planks and rusty tin with a crooked moss green cone roof, bone charms and a glowing green window, at a different stage, in this order: Level 1 (one short storey, a third of the image tall, empty space above it); Level 2 (two storeys, two thirds of the image tall); Level 3 (three storeys and a crooked lightning rod on top, filling the image); Level 3. Every tower stands on the bottom edge of the image. Colours: rusty iron #8c7d6e, rust #b0582c, moss roofs #6e8b3d, planks #8a5a32, logs #b8733a, red cloth #8e3b2e.",
+      "negative": "people, character, gold"
+    },
+    {
+      "id": "dwell-b",
+      "concept": "DWELLINGS with their creature: Wolf Kennels (tier 3) and Hex Hut (tier 4)",
+      "seed": 268402,
+      "subject": "Subject: each image a different one of these 2 goblin dwellings with their creature, two takes of each in this order: Wolf Kennels (a long low log kennel with a spotted hide roof and a big open door, a grey wolf with a small chibi green goblin rider in a straw hat looking out of the door, three quarters of the image width); Hex Hut (a crooked scrap hut on log stilts with a moss roof, bone charms and glowing green windows, a small chibi green goblin shaman with wild white hair and a lightning rod staff on its porch, half the image width); Wolf Kennels; Hex Hut. Colours: rusty iron #8c7d6e, rust #b0582c, moss roofs #6e8b3d, planks #8a5a32, logs #b8733a, red cloth #8e3b2e.",
+      "negative": "gold"
+    },
+    {
+      "id": "dwell-c",
+      "concept": "DWELLINGS with their creature: Ogre Pit (tier 5) and Boss Tent (tier 6)",
+      "seed": 268403,
+      "subject": "Subject: each image a different one of these 2 goblin dwellings with their creature, two takes of each in this order: Ogre Pit (a big round fence of sharpened stakes with a rusty iron gate, a big chubby teal-skinned ogre in an iron cap with a spiked club standing inside, his head and shoulders above the fence, the full image width); Boss Tent (a huge spotted tawny hide war tent with a dull red awning and a pole topped by an ox skull, a big chibi green orc warboss in a horned iron helmet and fur cloak at its entrance, filling the image); Ogre Pit; Boss Tent. Colours: rusty iron #8c7d6e, rust #b0582c, moss roofs #6e8b3d, planks #8a5a32, logs #b8733a, red cloth #8e3b2e.",
+      "negative": "gold"
+    },
+    {
+      "id": "drill-a",
+      "concept": "DRILLS: Mosh Pit (Goblins) and Pitch Vats (Bomb Chuckers), low add-ons",
+      "width": 96,
+      "height": 96,
+      "seed": 268601,
+      "subject": "Subject: each image a different one of these 2 goblin war camp yards, two takes of each in this order: Mosh Pit (a trampled dirt ring fenced by a low ring of log rails, sharpened sticks stuck in the ground and a straw sack training dummy, the full image width and only a third of its height); Pitch Vats (two big rusty iron cauldrons of bubbling black pitch over small log fires on a scrap plank stand, three quarters of the image width); Mosh Pit; Pitch Vats. Colours: rusty iron #8c7d6e, rust #b0582c, moss roofs #6e8b3d, planks #8a5a32, logs #b8733a, red cloth #8e3b2e.",
+      "negative": "people, character, gold"
+    },
+    {
+      "id": "drill-b",
+      "concept": "DRILL and SPECIAL: Racing Track (Wolf Riders) and Launch Ramp; dull red and cream stripes instead of the old hazard yellow",
+      "width": 96,
+      "height": 96,
+      "seed": 268602,
+      "subject": "Subject: each image a different one of these 2 goblin war camp yards, two takes of each in this order: Racing Track (a short oval dirt race track with low barriers striped dull red and cream and a little start post, the full image width and only a third of its height, whole with an empty margin all round); Launch Ramp (a tall rickety curved ramp of scrap planks and rusty iron rising to the right, a dull red and cream striped lip and a spring catapult at its foot, three quarters of the image width); Racing Track; Launch Ramp. Colours: rusty iron #8c7d6e, rust #b0582c, moss roofs #6e8b3d, planks #8a5a32, logs #b8733a, red cloth #8e3b2e.",
+      "negative": "people, character, gold"
+    },
+    {
+      "id": "econ-a",
+      "concept": "ECONOMY: Marketplace and Resource Silo",
+      "width": 96,
+      "height": 96,
+      "seed": 268701,
+      "subject": "Subject: each image a different one of these 2 goblin war camp buildings, two takes of each in this order: Marketplace (two scrap plank market stalls with dull red and cream striped awnings, crates, barrels and sacks in front, the full image width); Resource Silo (a round rusty corrugated iron silo with a moss green cone roof beside a stack of logs and a little cart of grey ore, three quarters of the image width); Marketplace; Resource Silo. Colours: rusty iron #8c7d6e, rust #b0582c, moss roofs #6e8b3d, planks #8a5a32, logs #b8733a, red cloth #8e3b2e.",
+      "negative": "people, character, gold"
+    },
+    {
+      "id": "econ-b",
+      "concept": "ECONOMY and SPECIAL: Tavern and Loot Pile (its gold stays)",
+      "width": 96,
+      "height": 96,
+      "seed": 268702,
+      "subject": "Subject: each image a different one of these 2 goblin war camp buildings, two takes of each in this order: Tavern (a crooked two storey scrap plank grog shack with a moss green roof, a fat chimney, barrels by the door and a big hanging wooden tankard sign, three quarters of the image width); Loot Pile (a big heap of gold coins, treasure chests, golden crowns and rusty scrap under a little moss-roofed plank lean-to, the full image width); Tavern; Loot Pile. Colours: rusty iron #8c7d6e, rust #b0582c, moss roofs #6e8b3d, planks #8a5a32, logs #b8733a, red cloth #8e3b2e.",
+      "negative": "people, character"
+    },
+    {
+      "id": "harbour-a",
+      "concept": "HARBOUR: Raft Yard (shipyard), Bonfire Beacon (lighthouse) and Pirate King's Tent (admiralty), three in one call",
+      "width": 96,
+      "height": 96,
+      "seed": 268801,
+      "subject": "Subject: each image a different one of these 3 goblin harbour buildings, in this order: Raft Yard (a half-built log raft on a short plank slipway beside a stack of logs, compact, whole with an empty margin all round); Bonfire Beacon (a tall rickety scrap wood scaffold tower with a big bonfire blazing in an iron basket on top, a third of the image width and filling its height); Pirate King's Tent (a dull red and cream striped tent with a big rusty anchor at its entrance, three quarters of the image width); Raft Yard. Colours: rusty iron #8c7d6e, rust #b0582c, moss roofs #6e8b3d, planks #8a5a32, logs #b8733a, red cloth #8e3b2e.",
+      "negative": "people, character, gold, water"
+    },
+    {
+      "id": "flinger-a",
+      "concept": "KEYSTONE: The Great Flinger, four takes",
+      "seed": 268901,
+      "subject": "Subject: each image the Great Flinger, the goblins' giant war catapult: a huge throwing arm of lashed logs cocked back on a chunky frame of scrap planks and rusty iron with big wooden wheels, a leather sling and a heap of round boulders beside it, filling the image. Colours: rusty iron #8c7d6e, rust #b0582c, moss roofs #6e8b3d, planks #8a5a32, logs #b8733a, red cloth #8e3b2e.",
+      "negative": "people, character, gold"
+    },
+    {
+      "id": "tavern-b",
+      "concept": "TAVERN re-roll: econ-b drew it cut by the canvas edges",
+      "width": 96,
+      "height": 96,
+      "seed": 268703,
+      "subject": "Subject: each image the goblin war camp Tavern: a crooked two storey scrap plank grog shack with a moss green roof, a fat crooked chimney, barrels by the door and a big wooden tankard sign hanging from a pole, three quarters of the image width and height, whole and inside the image with an empty margin all round. Colours: rusty iron #8c7d6e, rust #b0582c, moss roofs #6e8b3d, planks #8a5a32, logs #b8733a, red cloth #8e3b2e.",
+      "negative": "people, character, gold"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "public/assets/towns/panorama/goblins/panorama.png",
+      "from": "pano-a#0",
+      "width": 640,
+      "height": 320
+    },
+    {
+      "path": "public/assets/towns/panorama/goblins/stakes.png",
+      "from": "fort-a#0",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 13,
+          "y": 65,
+          "width": 103,
+          "height": 54
+        }
+      ],
+      "width": 103,
+      "height": 54
+    },
+    {
+      "path": "public/assets/towns/panorama/goblins/scrap-wall.png",
+      "from": "fort-a#1",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 3,
+          "y": 54,
+          "width": 122,
+          "height": 68
+        }
+      ],
+      "width": 122,
+      "height": 68
+    },
+    {
+      "path": "public/assets/towns/panorama/goblins/skull-tower.png",
+      "from": "fort-a#2",
+      "width": 128,
+      "height": 128
+    },
+    {
+      "path": "public/assets/towns/panorama/goblins/village-hall.png",
+      "from": "hall-a#0",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 21,
+          "y": 30,
+          "width": 88,
+          "height": 87
+        }
+      ],
+      "width": 88,
+      "height": 87
+    },
+    {
+      "path": "public/assets/towns/panorama/goblins/town-hall.png",
+      "from": "hall-a#1",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 12,
+          "y": 13,
+          "width": 106,
+          "height": 105
+        }
+      ],
+      "width": 106,
+      "height": 105
+    },
+    {
+      "path": "public/assets/towns/panorama/goblins/city-hall.png",
+      "from": "hall-a#3",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 4,
+          "y": 0,
+          "width": 122,
+          "height": 122
+        }
+      ],
+      "width": 122,
+      "height": 122
+    },
+    {
+      "path": "public/assets/towns/panorama/goblins/magic-guild-1.png",
+      "from": "guild-a#0",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 11,
+          "y": 63,
+          "width": 42,
+          "height": 61
+        }
+      ],
+      "width": 42,
+      "height": 61
+    },
+    {
+      "path": "public/assets/towns/panorama/goblins/magic-guild-2.png",
+      "from": "guild-a#1",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 3,
+          "y": 15,
+          "width": 58,
+          "height": 113
+        }
+      ],
+      "width": 58,
+      "height": 113
+    },
+    {
+      "path": "public/assets/towns/panorama/goblins/magic-guild-3.png",
+      "from": "guild-a#2",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 2,
+          "y": 0,
+          "width": 59,
+          "height": 128
+        }
+      ],
+      "width": 59,
+      "height": 128
+    },
+    {
+      "path": "public/assets/towns/panorama/goblins/marketplace.png",
+      "from": "econ-a#0",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 7,
+          "y": 22,
+          "width": 82,
+          "height": 61
+        }
+      ],
+      "width": 82,
+      "height": 61
+    },
+    {
+      "path": "public/assets/towns/panorama/goblins/resource-silo.png",
+      "from": "econ-a#1",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 14,
+          "y": 10,
+          "width": 73,
+          "height": 79
+        }
+      ],
+      "width": 73,
+      "height": 79
+    },
+    {
+      "path": "public/assets/towns/panorama/goblins/tavern.png",
+      "from": "tavern-b#2",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 7,
+          "y": 8,
+          "width": 82,
+          "height": 81
+        }
+      ],
+      "width": 82,
+      "height": 81
+    },
+    {
+      "path": "public/assets/towns/panorama/goblins/loot-pile.png",
+      "from": "econ-b#1",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 0,
+          "y": 15,
+          "width": 96,
+          "height": 79
+        }
+      ],
+      "width": 96,
+      "height": 79
+    },
+    {
+      "path": "public/assets/towns/panorama/goblins/goblin-holes.png",
+      "from": "dwell-a#2",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 1,
+          "y": 11,
+          "width": 126,
+          "height": 108
+        }
+      ],
+      "width": 126,
+      "height": 108
+    },
+    {
+      "path": "public/assets/towns/panorama/goblins/powder-shed.png",
+      "from": "dwell-a#3",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 2,
+          "y": 2,
+          "width": 124,
+          "height": 113
+        }
+      ],
+      "width": 124,
+      "height": 113
+    },
+    {
+      "path": "public/assets/towns/panorama/goblins/wolf-kennels.png",
+      "from": "dwell-b#0",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 2,
+          "y": 16,
+          "width": 126,
+          "height": 99
+        }
+      ],
+      "width": 126,
+      "height": 99
+    },
+    {
+      "path": "public/assets/towns/panorama/goblins/hex-hut.png",
+      "from": "dwell-b#1",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 22,
+          "y": 6,
+          "width": 95,
+          "height": 116
+        }
+      ],
+      "width": 95,
+      "height": 116
+    },
+    {
+      "path": "public/assets/towns/panorama/goblins/ogre-pit.png",
+      "from": "dwell-c#2",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 3,
+          "y": 6,
+          "width": 122,
+          "height": 114
+        }
+      ],
+      "width": 122,
+      "height": 114
+    },
+    {
+      "path": "public/assets/towns/panorama/goblins/boss-tent.png",
+      "from": "dwell-c#3",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 1,
+          "y": 2,
+          "width": 126,
+          "height": 119
+        }
+      ],
+      "width": 126,
+      "height": 119
+    },
+    {
+      "path": "public/assets/towns/panorama/goblins/mosh-pit.png",
+      "from": "drill-a#2",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 8,
+          "y": 17,
+          "width": 80,
+          "height": 62
+        }
+      ],
+      "width": 80,
+      "height": 62
+    },
+    {
+      "path": "public/assets/towns/panorama/goblins/pitch-vats.png",
+      "from": "drill-a#1",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 8,
+          "y": 19,
+          "width": 80,
+          "height": 59
+        }
+      ],
+      "width": 80,
+      "height": 59
+    },
+    {
+      "path": "public/assets/towns/panorama/goblins/racing-track.png",
+      "from": "drill-b#0",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 9,
+          "y": 28,
+          "width": 77,
+          "height": 56
+        }
+      ],
+      "width": 77,
+      "height": 56
+    },
+    {
+      "path": "public/assets/towns/panorama/goblins/launch-ramp.png",
+      "from": "drill-b#1",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 10,
+          "y": 11,
+          "width": 76,
+          "height": 77
+        }
+      ],
+      "width": 76,
+      "height": 77
+    },
+    {
+      "path": "public/assets/towns/panorama/goblins/great-flinger.png",
+      "from": "flinger-a#3",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 3,
+          "y": 2,
+          "width": 123,
+          "height": 124
+        }
+      ],
+      "width": 123,
+      "height": 124
+    },
+    {
+      "path": "public/assets/towns/panorama/goblins/shipyard.png",
+      "from": "harbour-a#0",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 10,
+          "y": 15,
+          "width": 78,
+          "height": 69
+        }
+      ],
+      "width": 78,
+      "height": 69
+    },
+    {
+      "path": "public/assets/towns/panorama/goblins/lighthouse.png",
+      "from": "harbour-a#1",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 28,
+          "y": 8,
+          "width": 40,
+          "height": 80
+        }
+      ],
+      "width": 40,
+      "height": 80
+    },
+    {
+      "path": "public/assets/towns/panorama/goblins/admiralty.png",
+      "from": "harbour-a#2",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 14,
+          "y": 11,
+          "width": 72,
+          "height": 73
+        }
+      ],
+      "width": 72,
+      "height": 73
+    }
+  ]
+}

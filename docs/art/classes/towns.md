@@ -449,7 +449,7 @@ still readable and hoverable.
 | Level towns (Lost World, goblin; levels 1-3), neutral village | 88 x 96, 96 x 100, 96 x 104; 72 x 72 | `chunky-towns` | `public/assets/towns/{dinosaur,goblin}-city-{1,2,3}.png`, `village.png` | `townAsset(obj)`, the Lost World town screen |
 | Building sprite, one per building of each tree (25 x 6) | 64 x 64 | `chunky-buildings` | `public/assets/towns/buildings/<faction>/<building>.png` | `buildingArt(faction, building)` |
 | Town-screen backdrop, one per faction | 256 x 224 (shown x2) | `town-backdrops` | `public/assets/towns/backdrops/<faction>.png` | `townBackdrop(faction)` |
-| Town panorama: landscape and one sprite per building (the Realm) | 640 x 320; sprites cropped, 31-128 x 59-154 | `town-panorama` | `public/assets/towns/panorama/<faction>/{panorama,<building>}.png` | `panoramaLayout(faction)`, `panoramaScene` |
+| Town panorama: landscape and one sprite per building (the Realm; the Horde since bzc.268) | 640 x 320; sprites cropped, 31-128 x 54-154 | `town-panorama`, `town-panorama-goblins` | `public/assets/towns/panorama/<faction>/{panorama,<building>}.png` | `panoramaLayout(faction)`, `panoramaScene` |
 
 The lookups are in `src/assets/town-art.ts`; the data lists (building ids per
 faction, fort and Keystone buildings) are in `src/assets/town-buildings.ts`.

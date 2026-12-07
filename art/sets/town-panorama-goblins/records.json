@@ -1,0 +1,1061 @@
+{
+  "pano-a": {
+    "id": "pano-a",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "d6e37e90-2be6-44c6-ba80-ad4e68f88a89",
+    "submittedAt": "2026-12-07T19:08:15.594Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-town-panorama.txt",
+          "text": "Class: one wide empty landscape panorama for a fantasy strategy game's town screen, like the town screens of Heroes of Might and Magic III, seen from the front and a little above. The sky and a far horizon fill the top third; below them a broad open ground plane rises gently towards the back, with flat empty lawns spread across the whole width where toy buildings will be placed later. Chunky flat colours with one shadow tone, low detail, calm and quiet like a game map ground; trees only at the far left and right edges."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: a wide empty dusty badlands valley with no buildings at all. Top third: pale dusty blue sky #9cc4d8 with two chunky cream clouds; low flat-topped red rock mesas #b0644a on the horizon. Below: a broad sandy ochre dirt plain #d4a467 with #b0824a shadows and tufts of dry olive grass #8f9a48 rising to a wide low flat-topped red rock mesa #c0603a in the back centre; flat empty trampled ground to its left and right and across the front; a rutted brown dirt track #9a6a3a winds from the bottom centre up to the mesa top; a small muddy green creek #5f8a6a crosses the front right corner; dead trees and boulders only at the far left and right edges. Lit from the left."
+        }
+      ],
+      "style_image": {
+        "source": "file art/masters/chunky-towns/horde-fort-r1-0.png sha256 8f1f0c4e0efe832e9f21015c9ad794d277d6b6481ea661db124fb11436104c6c",
+        "usage": "copy the thick outline, the pixel size, the flat shading with one shadow tone and the chunky rounded toy-like shapes only; not the layout and not the buildings"
+      },
+      "image_size": {
+        "width": 640,
+        "height": 320
+      },
+      "no_background": false,
+      "seed": 268101,
+      "style_options": {
+        "color_palette": false,
+        "outline": true,
+        "detail": true,
+        "shading": true
+      },
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one wide empty landscape panorama for a fantasy strategy game's town screen, like the town screens of Heroes of Might and Magic III, seen from the front and a little above. The sky and a far horizon fill the top third; below them a broad open ground plane rises gently towards the back, with flat empty lawns spread across the whole width where toy buildings will be placed later. Chunky flat colours with one shadow tone, low detail, calm and quiet like a game map ground; trees only at the far left and right edges. Subject: a wide empty dusty badlands valley with no buildings at all. Top third: pale dusty blue sky #9cc4d8 with two chunky cream clouds; low flat-topped red rock mesas #b0644a on the horizon. Below: a broad sandy ochre dirt plain #d4a467 with #b0824a shadows and tufts of dry olive grass #8f9a48 rising to a wide low flat-topped red rock mesa #c0603a in the back centre; flat empty trampled ground to its left and right and across the front; a rutted brown dirt track #9a6a3a winds from the bottom centre up to the mesa top; a small muddy green creek #5f8a6a crosses the front right corner; dead trees and boulders only at the far left and right edges. Lit from the left. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, building, house, castle, tower, town, village, ruins, people, character, animal, border, user interface, yellow roof, bright yellow, sun, moon."
+    },
+    "at": "2026-12-07T19:09:44.045Z",
+    "usageUsd": 0.15,
+    "candidates": [
+      {
+        "file": "pano-a-0.png",
+        "sha256": "d9a6a6ae16d3b8debdd905ca8234600283e8b167cbc1970f2427713560400d72",
+        "width": 640,
+        "height": 320
+      }
+    ]
+  },
+  "pano-b": {
+    "id": "pano-b",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "247ac044-20c4-43ea-86aa-91e4288a7ddf",
+    "submittedAt": "2026-12-07T19:09:44.227Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-town-panorama.txt",
+          "text": "Class: one wide empty landscape panorama for a fantasy strategy game's town screen, like the town screens of Heroes of Might and Magic III, seen from the front and a little above. The sky and a far horizon fill the top third; below them a broad open ground plane rises gently towards the back, with flat empty lawns spread across the whole width where toy buildings will be placed later. Chunky flat colours with one shadow tone, low detail, calm and quiet like a game map ground; trees only at the far left and right edges."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: a wide empty dusty badlands valley with no buildings at all. Top third: pale dusty blue sky #9cc4d8 with two chunky cream clouds; low flat-topped red rock mesas #b0644a on the horizon. Below: a broad sandy ochre dirt plain #d4a467 with #b0824a shadows and tufts of dry olive grass #8f9a48 rising to a wide low flat-topped red rock mesa #c0603a in the back centre; flat empty trampled ground to its left and right and across the front; a rutted brown dirt track #9a6a3a winds from the bottom centre up to the mesa top; a small muddy green creek #5f8a6a crosses the front right corner; dead trees and boulders only at the far left and right edges. Lit from the left."
+        }
+      ],
+      "style_image": {
+        "source": "file art/masters/town-backdrops/horde-backdrop-a-0.png sha256 a64244845c35ba5cd5f34c200735f82a87835de373695724b358dc19cf221bed",
+        "usage": "copy the badlands mood, the outline thickness, the flat shading and the pixel size only; not the layout and not the junk piles"
+      },
+      "image_size": {
+        "width": 640,
+        "height": 320
+      },
+      "no_background": false,
+      "seed": 268102,
+      "style_options": {
+        "color_palette": false,
+        "outline": true,
+        "detail": true,
+        "shading": true
+      },
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one wide empty landscape panorama for a fantasy strategy game's town screen, like the town screens of Heroes of Might and Magic III, seen from the front and a little above. The sky and a far horizon fill the top third; below them a broad open ground plane rises gently towards the back, with flat empty lawns spread across the whole width where toy buildings will be placed later. Chunky flat colours with one shadow tone, low detail, calm and quiet like a game map ground; trees only at the far left and right edges. Subject: a wide empty dusty badlands valley with no buildings at all. Top third: pale dusty blue sky #9cc4d8 with two chunky cream clouds; low flat-topped red rock mesas #b0644a on the horizon. Below: a broad sandy ochre dirt plain #d4a467 with #b0824a shadows and tufts of dry olive grass #8f9a48 rising to a wide low flat-topped red rock mesa #c0603a in the back centre; flat empty trampled ground to its left and right and across the front; a rutted brown dirt track #9a6a3a winds from the bottom centre up to the mesa top; a small muddy green creek #5f8a6a crosses the front right corner; dead trees and boulders only at the far left and right edges. Lit from the left. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, building, house, castle, tower, town, village, ruins, people, character, animal, border, user interface, yellow roof, bright yellow, sun, moon."
+    },
+    "at": "2026-12-07T19:11:37.384Z",
+    "usageUsd": 0.15,
+    "candidates": [
+      {
+        "file": "pano-b-0.png",
+        "sha256": "bc76489437de3e3e7eaa4eb3dce6bfa42a3881ea92aee5a3c1cecf137c81ce33",
+        "width": 640,
+        "height": 320
+      }
+    ]
+  },
+  "hall-a": {
+    "id": "hall-a",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "1e850a65-4f86-447f-bd2d-402efe6d47fb",
+    "submittedAt": "2026-12-07T19:11:37.523Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-pano-building.txt",
+          "text": "Class: one single cute building for a fantasy strategy game's town panorama, a chunky toy model seen from the front and a little above, its front and one side and its roof, like a building on the town screen of Heroes of Might and Magic III. Big rounded toy-like shapes, a thick dark outline, saturated flat colours with one shadow tone, low detail, one oversized signature feature. Whole, standing upright on its own base line at the bottom of the image, alone on a transparent background with nothing under it."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: each image the same goblin war camp boss hall at a different stage, in this order: Village Hall (a squat scrap plank shack with a moss green corrugated roof and a big curved war horn over the door, half the width of the image); Town Hall (the same shack grown to two storeys of rusty corrugated iron with a lookout platform and the war horn); City Hall (the same hall grown into a tall horned junk palace under a big moss green roof, ox horns on the gables and a cream ox skull over the door, filling the image); City Hall. Colours: rusty iron #8c7d6e, rust #b0582c, moss roofs #6e8b3d, planks #8a5a32, logs #b8733a, red cloth #8e3b2e."
+        }
+      ],
+      "style_image": {
+        "source": "file art/masters/chunky-towns/horde-fort-r1-0.png sha256 8f1f0c4e0efe832e9f21015c9ad794d277d6b6481ea661db124fb11436104c6c",
+        "usage": "copy the palette, the thick dark outline, the pixel size and the chunky toy-like shapes of its scrap shacks, tents and stakes; not the layout: draw only the one building described"
+      },
+      "image_size": {
+        "width": 128,
+        "height": 128
+      },
+      "no_background": true,
+      "seed": 268201,
+      "style_options": {
+        "color_palette": true,
+        "outline": true,
+        "detail": true,
+        "shading": true
+      },
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one single cute building for a fantasy strategy game's town panorama, a chunky toy model seen from the front and a little above, its front and one side and its roof, like a building on the town screen of Heroes of Might and Magic III. Big rounded toy-like shapes, a thick dark outline, saturated flat colours with one shadow tone, low detail, one oversized signature feature. Whole, standing upright on its own base line at the bottom of the image, alone on a transparent background with nothing under it. Subject: each image the same goblin war camp boss hall at a different stage, in this order: Village Hall (a squat scrap plank shack with a moss green corrugated roof and a big curved war horn over the door, half the width of the image); Town Hall (the same shack grown to two storeys of rusty corrugated iron with a lookout platform and the war horn); City Hall (the same hall grown into a tall horned junk palace under a big moss green roof, ox horns on the gables and a cream ox skull over the door, filling the image); City Hall. Colours: rusty iron #8c7d6e, rust #b0582c, moss roofs #6e8b3d, planks #8a5a32, logs #b8733a, red cloth #8e3b2e. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, ground plate, platform, grass, soil disc, island, cast shadow, path, second building, town, flag, banner, pennant, yellow roof, bright yellow, people, character, gold."
+    },
+    "at": "2026-12-07T19:12:34.215Z",
+    "usageUsd": 0.0806647477944692,
+    "candidates": [
+      {
+        "file": "hall-a-0.png",
+        "sha256": "6b7a2b66f3eae4f51f3315798a962e5644a3e0bd9ca9cd56dad53c5a59f42340",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "file": "hall-a-1.png",
+        "sha256": "d33925e718f4c2ca63dd2df2aea8709b12cbe9a4934080222bfd5e3b8dcd6e66",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "file": "hall-a-2.png",
+        "sha256": "67ed26b07f9cc21bcca74a17e0453beadd26d9486b8cb879aafa11061f980909",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "file": "hall-a-3.png",
+        "sha256": "402d82deed4104194e06a4fefec610c86f38012f66e584626a54c2071d4eb140",
+        "width": 128,
+        "height": 128
+      }
+    ]
+  },
+  "fort-a": {
+    "id": "fort-a",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "0089e485-a07d-42e5-ad14-645c5931943f",
+    "submittedAt": "2026-12-07T19:12:34.346Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-pano-building.txt",
+          "text": "Class: one single cute building for a fantasy strategy game's town panorama, a chunky toy model seen from the front and a little above, its front and one side and its roof, like a building on the town screen of Heroes of Might and Magic III. Big rounded toy-like shapes, a thick dark outline, saturated flat colours with one shadow tone, low detail, one oversized signature feature. Whole, standing upright on its own base line at the bottom of the image, alone on a transparent background with nothing under it."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: each image a different stage of one goblin hill fort, in this order: Stakes (a low ring of sharpened log stakes with a hide-covered gate, the full image width and only a third of its height, empty space above it); Scrap Wall (a thick wall of rusty corrugated iron sheets and logs with a big gate under a horned cream ox skull, the full image width and half its height); Skull Tower (the same scrap wall and ox skull gate with a squat rusty barrel watchtower on log legs behind it topped by a giant ox skull, filling the image); Skull Tower. Colours: rusty iron #8c7d6e, rust #b0582c, moss roofs #6e8b3d, planks #8a5a32, logs #b8733a, red cloth #8e3b2e."
+        }
+      ],
+      "style_image": {
+        "source": "file art/masters/chunky-towns/horde-fort-r1-0.png sha256 8f1f0c4e0efe832e9f21015c9ad794d277d6b6481ea661db124fb11436104c6c",
+        "usage": "copy the palette, the thick dark outline, the pixel size and the chunky toy-like shapes of its scrap shacks, tents and stakes; not the layout: draw only the one building described"
+      },
+      "image_size": {
+        "width": 128,
+        "height": 128
+      },
+      "no_background": true,
+      "seed": 268301,
+      "style_options": {
+        "color_palette": true,
+        "outline": true,
+        "detail": true,
+        "shading": true
+      },
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one single cute building for a fantasy strategy game's town panorama, a chunky toy model seen from the front and a little above, its front and one side and its roof, like a building on the town screen of Heroes of Might and Magic III. Big rounded toy-like shapes, a thick dark outline, saturated flat colours with one shadow tone, low detail, one oversized signature feature. Whole, standing upright on its own base line at the bottom of the image, alone on a transparent background with nothing under it. Subject: each image a different stage of one goblin hill fort, in this order: Stakes (a low ring of sharpened log stakes with a hide-covered gate, the full image width and only a third of its height, empty space above it); Scrap Wall (a thick wall of rusty corrugated iron sheets and logs with a big gate under a horned cream ox skull, the full image width and half its height); Skull Tower (the same scrap wall and ox skull gate with a squat rusty barrel watchtower on log legs behind it topped by a giant ox skull, filling the image); Skull Tower. Colours: rusty iron #8c7d6e, rust #b0582c, moss roofs #6e8b3d, planks #8a5a32, logs #b8733a, red cloth #8e3b2e. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, ground plate, platform, grass, soil disc, island, cast shadow, path, second building, town, flag, banner, pennant, yellow roof, bright yellow, people, character, gold."
+    },
+    "at": "2026-12-07T19:13:57.201Z",
+    "usageUsd": 0.08079764109187657,
+    "candidates": [
+      {
+        "file": "fort-a-0.png",
+        "sha256": "6504ff02dad290561c26ab0113deac11e0d629428e3c5e64da04ea80697e7fc3",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "file": "fort-a-1.png",
+        "sha256": "3c3b5aa4380cc4743e6b177fff34c846d5f51d4940bd705bbf6a7bfcea50636d",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "file": "fort-a-2.png",
+        "sha256": "72e82a7432f7045d46364a934c297e056e294ea1c7d26cfd4ef03b54a2e0c0ba",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "file": "fort-a-3.png",
+        "sha256": "ee9dd914b873949406dbab5f5be18b38653fb3d6172a6d0a71d0bb9e7432c6e7",
+        "width": 128,
+        "height": 128
+      }
+    ]
+  },
+  "dwell-a": {
+    "id": "dwell-a",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "89fd5eb2-9609-4eea-b32e-5e86b9350ea2",
+    "submittedAt": "2026-12-07T19:13:02.540Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-pano-building.txt",
+          "text": "Class: one single cute building for a fantasy strategy game's town panorama, a chunky toy model seen from the front and a little above, its front and one side and its roof, like a building on the town screen of Heroes of Might and Magic III. Big rounded toy-like shapes, a thick dark outline, saturated flat colours with one shadow tone, low detail, one oversized signature feature. Whole, standing upright on its own base line at the bottom of the image, alone on a transparent background with nothing under it."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: each image a different one of these 2 goblin dwellings with their creature, two takes of each in this order: Goblin Holes (a low dirt mound burrow with three round holes propped with planks, a small chibi green goblin in a brown round helmet with an axe peeking out of a hole, three quarters of the image width); Powder Shed (a squat scrap plank shed with a moss roof, round black bombs and powder kegs stacked beside it, a small chibi green goblin in goggles holding a lit black bomb at the door, three quarters of the image width); Goblin Holes; Powder Shed. Colours: rusty iron #8c7d6e, rust #b0582c, moss roofs #6e8b3d, planks #8a5a32, logs #b8733a, red cloth #8e3b2e."
+        }
+      ],
+      "style_image": {
+        "source": "file art/masters/chunky-towns/horde-fort-r1-0.png sha256 8f1f0c4e0efe832e9f21015c9ad794d277d6b6481ea661db124fb11436104c6c",
+        "usage": "copy the palette, the thick dark outline, the pixel size and the chunky toy-like shapes of its scrap shacks, tents and stakes; not the layout: draw only the one building described"
+      },
+      "image_size": {
+        "width": 128,
+        "height": 128
+      },
+      "no_background": true,
+      "seed": 268401,
+      "style_options": {
+        "color_palette": true,
+        "outline": true,
+        "detail": true,
+        "shading": true
+      },
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one single cute building for a fantasy strategy game's town panorama, a chunky toy model seen from the front and a little above, its front and one side and its roof, like a building on the town screen of Heroes of Might and Magic III. Big rounded toy-like shapes, a thick dark outline, saturated flat colours with one shadow tone, low detail, one oversized signature feature. Whole, standing upright on its own base line at the bottom of the image, alone on a transparent background with nothing under it. Subject: each image a different one of these 2 goblin dwellings with their creature, two takes of each in this order: Goblin Holes (a low dirt mound burrow with three round holes propped with planks, a small chibi green goblin in a brown round helmet with an axe peeking out of a hole, three quarters of the image width); Powder Shed (a squat scrap plank shed with a moss roof, round black bombs and powder kegs stacked beside it, a small chibi green goblin in goggles holding a lit black bomb at the door, three quarters of the image width); Goblin Holes; Powder Shed. Colours: rusty iron #8c7d6e, rust #b0582c, moss roofs #6e8b3d, planks #8a5a32, logs #b8733a, red cloth #8e3b2e. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, ground plate, platform, grass, soil disc, island, cast shadow, path, second building, town, flag, banner, pennant, yellow roof, bright yellow, gold."
+    },
+    "at": "2026-12-07T19:14:14.876Z",
+    "usageUsd": 0.08049954329596626,
+    "candidates": [
+      {
+        "file": "dwell-a-0.png",
+        "sha256": "1be24835af88d05d75910a4d8b30f4e6dcc9d855c6d48a3dc0a430410d4859a0",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "file": "dwell-a-1.png",
+        "sha256": "6e6696c2e19cfe57224ae922cda89f82af95cbb8819127957f60cc58167da253",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "file": "dwell-a-2.png",
+        "sha256": "826a261c2800a407500fa1c6959571b20de5dff81bd9cd7b65547a1a6159d751",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "file": "dwell-a-3.png",
+        "sha256": "0981d8566c2b882b2a348e954b5ab0004a59e8500285bbd63cb6a73408af3643",
+        "width": 128,
+        "height": 128
+      }
+    ]
+  },
+  "guild-a": {
+    "id": "guild-a",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "63cabe67-58f9-45b6-8de7-05c6ec6918ac",
+    "submittedAt": "2026-12-07T19:14:15.299Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-pano-building.txt",
+          "text": "Class: one single cute building for a fantasy strategy game's town panorama, a chunky toy model seen from the front and a little above, its front and one side and its roof, like a building on the town screen of Heroes of Might and Magic III. Big rounded toy-like shapes, a thick dark outline, saturated flat colours with one shadow tone, low detail, one oversized signature feature. Whole, standing upright on its own base line at the bottom of the image, alone on a transparent background with nothing under it."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: each image the same rickety goblin shaman tower of stacked scrap planks and rusty tin with a crooked moss green cone roof, bone charms and a glowing green window, at a different stage, in this order: Level 1 (one short storey, a third of the image tall, empty space above it); Level 2 (two storeys, two thirds of the image tall); Level 3 (three storeys and a crooked lightning rod on top, filling the image); Level 3. Every tower stands on the bottom edge of the image. Colours: rusty iron #8c7d6e, rust #b0582c, moss roofs #6e8b3d, planks #8a5a32, logs #b8733a, red cloth #8e3b2e."
+        }
+      ],
+      "style_image": {
+        "source": "file art/masters/chunky-towns/horde-fort-r1-0.png sha256 8f1f0c4e0efe832e9f21015c9ad794d277d6b6481ea661db124fb11436104c6c",
+        "usage": "copy the palette, the thick dark outline, the pixel size and the chunky toy-like shapes of its scrap shacks, tents and stakes; not the layout: draw only the one building described"
+      },
+      "image_size": {
+        "width": 64,
+        "height": 128
+      },
+      "no_background": true,
+      "seed": 268501,
+      "style_options": {
+        "color_palette": true,
+        "outline": true,
+        "detail": true,
+        "shading": true
+      },
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one single cute building for a fantasy strategy game's town panorama, a chunky toy model seen from the front and a little above, its front and one side and its roof, like a building on the town screen of Heroes of Might and Magic III. Big rounded toy-like shapes, a thick dark outline, saturated flat colours with one shadow tone, low detail, one oversized signature feature. Whole, standing upright on its own base line at the bottom of the image, alone on a transparent background with nothing under it. Subject: each image the same rickety goblin shaman tower of stacked scrap planks and rusty tin with a crooked moss green cone roof, bone charms and a glowing green window, at a different stage, in this order: Level 1 (one short storey, a third of the image tall, empty space above it); Level 2 (two storeys, two thirds of the image tall); Level 3 (three storeys and a crooked lightning rod on top, filling the image); Level 3. Every tower stands on the bottom edge of the image. Colours: rusty iron #8c7d6e, rust #b0582c, moss roofs #6e8b3d, planks #8a5a32, logs #b8733a, red cloth #8e3b2e. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, ground plate, platform, grass, soil disc, island, cast shadow, path, second building, town, flag, banner, pennant, yellow roof, bright yellow, people, character, gold."
+    },
+    "at": "2026-12-07T19:15:17.527Z",
+    "usageUsd": 0.08094615925682916,
+    "candidates": [
+      {
+        "file": "guild-a-0.png",
+        "sha256": "a35b357479653b88e46df67eb830c7617f06fcd4fd023ad3509c5e421f6bf4c7",
+        "width": 64,
+        "height": 128
+      },
+      {
+        "file": "guild-a-1.png",
+        "sha256": "3667b886060359754a3e8589af2cee6482b2b7ac2e6d6926afbbef81c3e4a8e0",
+        "width": 64,
+        "height": 128
+      },
+      {
+        "file": "guild-a-2.png",
+        "sha256": "c37a843d40a8c9d0cb70b1d0ce177c4c039255b298d78aec6c1ed08745f67a26",
+        "width": 64,
+        "height": 128
+      },
+      {
+        "file": "guild-a-3.png",
+        "sha256": "ea2c7330fc8b2ae824b1c961878f87437dd77649466a64e2df92d59024c99bc0",
+        "width": 64,
+        "height": 128
+      }
+    ]
+  },
+  "harbour-a": {
+    "id": "harbour-a",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "cd7946de-dbe7-408d-8e19-527db22b0eb8",
+    "submittedAt": "2026-12-07T19:14:30.258Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-pano-building.txt",
+          "text": "Class: one single cute building for a fantasy strategy game's town panorama, a chunky toy model seen from the front and a little above, its front and one side and its roof, like a building on the town screen of Heroes of Might and Magic III. Big rounded toy-like shapes, a thick dark outline, saturated flat colours with one shadow tone, low detail, one oversized signature feature. Whole, standing upright on its own base line at the bottom of the image, alone on a transparent background with nothing under it."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: each image a different one of these 3 goblin harbour buildings, in this order: Raft Yard (a half-built log raft on a short plank slipway beside a stack of logs, compact, whole with an empty margin all round); Bonfire Beacon (a tall rickety scrap wood scaffold tower with a big bonfire blazing in an iron basket on top, a third of the image width and filling its height); Pirate King's Tent (a dull red and cream striped tent with a big rusty anchor at its entrance, three quarters of the image width); Raft Yard. Colours: rusty iron #8c7d6e, rust #b0582c, moss roofs #6e8b3d, planks #8a5a32, logs #b8733a, red cloth #8e3b2e."
+        }
+      ],
+      "style_image": {
+        "source": "file art/masters/chunky-towns/horde-fort-r1-0.png sha256 8f1f0c4e0efe832e9f21015c9ad794d277d6b6481ea661db124fb11436104c6c",
+        "usage": "copy the palette, the thick dark outline, the pixel size and the chunky toy-like shapes of its scrap shacks, tents and stakes; not the layout: draw only the one building described"
+      },
+      "image_size": {
+        "width": 96,
+        "height": 96
+      },
+      "no_background": true,
+      "seed": 268801,
+      "style_options": {
+        "color_palette": true,
+        "outline": true,
+        "detail": true,
+        "shading": true
+      },
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one single cute building for a fantasy strategy game's town panorama, a chunky toy model seen from the front and a little above, its front and one side and its roof, like a building on the town screen of Heroes of Might and Magic III. Big rounded toy-like shapes, a thick dark outline, saturated flat colours with one shadow tone, low detail, one oversized signature feature. Whole, standing upright on its own base line at the bottom of the image, alone on a transparent background with nothing under it. Subject: each image a different one of these 3 goblin harbour buildings, in this order: Raft Yard (a half-built log raft on a short plank slipway beside a stack of logs, compact, whole with an empty margin all round); Bonfire Beacon (a tall rickety scrap wood scaffold tower with a big bonfire blazing in an iron basket on top, a third of the image width and filling its height); Pirate King's Tent (a dull red and cream striped tent with a big rusty anchor at its entrance, three quarters of the image width); Raft Yard. Colours: rusty iron #8c7d6e, rust #b0582c, moss roofs #6e8b3d, planks #8a5a32, logs #b8733a, red cloth #8e3b2e. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, ground plate, platform, grass, soil disc, island, cast shadow, path, second building, town, flag, banner, pennant, yellow roof, bright yellow, people, character, gold, water."
+    },
+    "at": "2026-12-07T19:15:37.254Z",
+    "usageUsd": 0.08037981284989251,
+    "candidates": [
+      {
+        "file": "harbour-a-0.png",
+        "sha256": "45c283d672e14aa935bc71c0111c6ae50b0c864a913b1af4db38bb9d980e1e82",
+        "width": 96,
+        "height": 96
+      },
+      {
+        "file": "harbour-a-1.png",
+        "sha256": "21b400b3d26d6987feb271482b627e8d9c841666ad8dc8b3d72cb380c23b4b20",
+        "width": 96,
+        "height": 96
+      },
+      {
+        "file": "harbour-a-2.png",
+        "sha256": "583611a785cd36d8b41add9b5126ac5050b9d7764e8062cadf26126132cea483",
+        "width": 96,
+        "height": 96
+      },
+      {
+        "file": "harbour-a-3.png",
+        "sha256": "0a1294abf3e07610ca0d822550fc7b6b5141ee60d19fe1d4d8cda267796306ab",
+        "width": 96,
+        "height": 96
+      }
+    ]
+  },
+  "drill-a": {
+    "id": "drill-a",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "6a6bdfc2-2e40-4a2e-aedb-62b12f10ed64",
+    "submittedAt": "2026-12-07T19:14:30.443Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-pano-building.txt",
+          "text": "Class: one single cute building for a fantasy strategy game's town panorama, a chunky toy model seen from the front and a little above, its front and one side and its roof, like a building on the town screen of Heroes of Might and Magic III. Big rounded toy-like shapes, a thick dark outline, saturated flat colours with one shadow tone, low detail, one oversized signature feature. Whole, standing upright on its own base line at the bottom of the image, alone on a transparent background with nothing under it."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: each image a different one of these 2 goblin war camp yards, two takes of each in this order: Mosh Pit (a trampled dirt ring fenced by a low ring of log rails, sharpened sticks stuck in the ground and a straw sack training dummy, the full image width and only a third of its height); Pitch Vats (two big rusty iron cauldrons of bubbling black pitch over small log fires on a scrap plank stand, three quarters of the image width); Mosh Pit; Pitch Vats. Colours: rusty iron #8c7d6e, rust #b0582c, moss roofs #6e8b3d, planks #8a5a32, logs #b8733a, red cloth #8e3b2e."
+        }
+      ],
+      "style_image": {
+        "source": "file art/masters/chunky-towns/horde-fort-r1-0.png sha256 8f1f0c4e0efe832e9f21015c9ad794d277d6b6481ea661db124fb11436104c6c",
+        "usage": "copy the palette, the thick dark outline, the pixel size and the chunky toy-like shapes of its scrap shacks, tents and stakes; not the layout: draw only the one building described"
+      },
+      "image_size": {
+        "width": 96,
+        "height": 96
+      },
+      "no_background": true,
+      "seed": 268601,
+      "style_options": {
+        "color_palette": true,
+        "outline": true,
+        "detail": true,
+        "shading": true
+      },
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one single cute building for a fantasy strategy game's town panorama, a chunky toy model seen from the front and a little above, its front and one side and its roof, like a building on the town screen of Heroes of Might and Magic III. Big rounded toy-like shapes, a thick dark outline, saturated flat colours with one shadow tone, low detail, one oversized signature feature. Whole, standing upright on its own base line at the bottom of the image, alone on a transparent background with nothing under it. Subject: each image a different one of these 2 goblin war camp yards, two takes of each in this order: Mosh Pit (a trampled dirt ring fenced by a low ring of log rails, sharpened sticks stuck in the ground and a straw sack training dummy, the full image width and only a third of its height); Pitch Vats (two big rusty iron cauldrons of bubbling black pitch over small log fires on a scrap plank stand, three quarters of the image width); Mosh Pit; Pitch Vats. Colours: rusty iron #8c7d6e, rust #b0582c, moss roofs #6e8b3d, planks #8a5a32, logs #b8733a, red cloth #8e3b2e. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, ground plate, platform, grass, soil disc, island, cast shadow, path, second building, town, flag, banner, pennant, yellow roof, bright yellow, people, character, gold."
+    },
+    "at": "2026-12-07T19:15:42.532Z",
+    "usageUsd": 0.08069125858942668,
+    "candidates": [
+      {
+        "file": "drill-a-0.png",
+        "sha256": "10c8509123acc93a160672d7e04bb8e9489edcdfbb18e2c2c0eca22b7540a6ca",
+        "width": 96,
+        "height": 96
+      },
+      {
+        "file": "drill-a-1.png",
+        "sha256": "ffd176c23daa719986bbb4e4927820fbfd2ca973cf21c575b72efa947baf8cb5",
+        "width": 96,
+        "height": 96
+      },
+      {
+        "file": "drill-a-2.png",
+        "sha256": "3e5e23cc5369e2fd1926a72a8ce3fe5b07a7f7784178021adcf178cb8bd0a379",
+        "width": 96,
+        "height": 96
+      },
+      {
+        "file": "drill-a-3.png",
+        "sha256": "d71f98926f938552b3dfb576ee4ceda40761b854446af9b50c8b4547b7e9cb13",
+        "width": 96,
+        "height": 96
+      }
+    ]
+  },
+  "dwell-b": {
+    "id": "dwell-b",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "0b7f5d26-3477-4605-9bb0-d9809c0cf2c6",
+    "submittedAt": "2026-12-07T19:15:17.673Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-pano-building.txt",
+          "text": "Class: one single cute building for a fantasy strategy game's town panorama, a chunky toy model seen from the front and a little above, its front and one side and its roof, like a building on the town screen of Heroes of Might and Magic III. Big rounded toy-like shapes, a thick dark outline, saturated flat colours with one shadow tone, low detail, one oversized signature feature. Whole, standing upright on its own base line at the bottom of the image, alone on a transparent background with nothing under it."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: each image a different one of these 2 goblin dwellings with their creature, two takes of each in this order: Wolf Kennels (a long low log kennel with a spotted hide roof and a big open door, a grey wolf with a small chibi green goblin rider in a straw hat looking out of the door, three quarters of the image width); Hex Hut (a crooked scrap hut on log stilts with a moss roof, bone charms and glowing green windows, a small chibi green goblin shaman with wild white hair and a lightning rod staff on its porch, half the image width); Wolf Kennels; Hex Hut. Colours: rusty iron #8c7d6e, rust #b0582c, moss roofs #6e8b3d, planks #8a5a32, logs #b8733a, red cloth #8e3b2e."
+        }
+      ],
+      "style_image": {
+        "source": "file art/masters/chunky-towns/horde-fort-r1-0.png sha256 8f1f0c4e0efe832e9f21015c9ad794d277d6b6481ea661db124fb11436104c6c",
+        "usage": "copy the palette, the thick dark outline, the pixel size and the chunky toy-like shapes of its scrap shacks, tents and stakes; not the layout: draw only the one building described"
+      },
+      "image_size": {
+        "width": 128,
+        "height": 128
+      },
+      "no_background": true,
+      "seed": 268402,
+      "style_options": {
+        "color_palette": true,
+        "outline": true,
+        "detail": true,
+        "shading": true
+      },
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one single cute building for a fantasy strategy game's town panorama, a chunky toy model seen from the front and a little above, its front and one side and its roof, like a building on the town screen of Heroes of Might and Magic III. Big rounded toy-like shapes, a thick dark outline, saturated flat colours with one shadow tone, low detail, one oversized signature feature. Whole, standing upright on its own base line at the bottom of the image, alone on a transparent background with nothing under it. Subject: each image a different one of these 2 goblin dwellings with their creature, two takes of each in this order: Wolf Kennels (a long low log kennel with a spotted hide roof and a big open door, a grey wolf with a small chibi green goblin rider in a straw hat looking out of the door, three quarters of the image width); Hex Hut (a crooked scrap hut on log stilts with a moss roof, bone charms and glowing green windows, a small chibi green goblin shaman with wild white hair and a lightning rod staff on its porch, half the image width); Wolf Kennels; Hex Hut. Colours: rusty iron #8c7d6e, rust #b0582c, moss roofs #6e8b3d, planks #8a5a32, logs #b8733a, red cloth #8e3b2e. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, ground plate, platform, grass, soil disc, island, cast shadow, path, second building, town, flag, banner, pennant, yellow roof, bright yellow, gold."
+    },
+    "at": "2026-12-07T19:16:20.386Z",
+    "usageUsd": 0.08073863485124376,
+    "candidates": [
+      {
+        "file": "dwell-b-0.png",
+        "sha256": "8ffd7b0a70e826fec00eed78677a52d0c8717827f920a37496f1998dbaea8a41",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "file": "dwell-b-1.png",
+        "sha256": "8b193a3f8ee572cbbb219db38425dd1b701a6ac8a74c56cfc28342f977d63f8c",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "file": "dwell-b-2.png",
+        "sha256": "2c79a5126e5b2764bbf2b19710821248e77e7e102d0cc5247bfbd0cff175d16a",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "file": "dwell-b-3.png",
+        "sha256": "6fe317cfbded385b6ec722b696018fa26e4f97e09235add3f603971cdce1c60e",
+        "width": 128,
+        "height": 128
+      }
+    ]
+  },
+  "flinger-a": {
+    "id": "flinger-a",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "60b7820e-72b4-4921-a5a4-cf862e258d11",
+    "submittedAt": "2026-12-07T19:15:37.415Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-pano-building.txt",
+          "text": "Class: one single cute building for a fantasy strategy game's town panorama, a chunky toy model seen from the front and a little above, its front and one side and its roof, like a building on the town screen of Heroes of Might and Magic III. Big rounded toy-like shapes, a thick dark outline, saturated flat colours with one shadow tone, low detail, one oversized signature feature. Whole, standing upright on its own base line at the bottom of the image, alone on a transparent background with nothing under it."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: each image the Great Flinger, the goblins' giant war catapult: a huge throwing arm of lashed logs cocked back on a chunky frame of scrap planks and rusty iron with big wooden wheels, a leather sling and a heap of round boulders beside it, filling the image. Colours: rusty iron #8c7d6e, rust #b0582c, moss roofs #6e8b3d, planks #8a5a32, logs #b8733a, red cloth #8e3b2e."
+        }
+      ],
+      "style_image": {
+        "source": "file art/masters/chunky-towns/horde-fort-r1-0.png sha256 8f1f0c4e0efe832e9f21015c9ad794d277d6b6481ea661db124fb11436104c6c",
+        "usage": "copy the palette, the thick dark outline, the pixel size and the chunky toy-like shapes of its scrap shacks, tents and stakes; not the layout: draw only the one building described"
+      },
+      "image_size": {
+        "width": 128,
+        "height": 128
+      },
+      "no_background": true,
+      "seed": 268901,
+      "style_options": {
+        "color_palette": true,
+        "outline": true,
+        "detail": true,
+        "shading": true
+      },
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one single cute building for a fantasy strategy game's town panorama, a chunky toy model seen from the front and a little above, its front and one side and its roof, like a building on the town screen of Heroes of Might and Magic III. Big rounded toy-like shapes, a thick dark outline, saturated flat colours with one shadow tone, low detail, one oversized signature feature. Whole, standing upright on its own base line at the bottom of the image, alone on a transparent background with nothing under it. Subject: each image the Great Flinger, the goblins' giant war catapult: a huge throwing arm of lashed logs cocked back on a chunky frame of scrap planks and rusty iron with big wooden wheels, a leather sling and a heap of round boulders beside it, filling the image. Colours: rusty iron #8c7d6e, rust #b0582c, moss roofs #6e8b3d, planks #8a5a32, logs #b8733a, red cloth #8e3b2e. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, ground plate, platform, grass, soil disc, island, cast shadow, path, second building, town, flag, banner, pennant, yellow roof, bright yellow, people, character, gold."
+    },
+    "at": "2026-12-07T19:16:34.472Z",
+    "usageUsd": 0.08063135189480251,
+    "candidates": [
+      {
+        "file": "flinger-a-0.png",
+        "sha256": "a4baad33b6ad611a53b96ec2f9d9e088fe334a63badf2b7b783d2b37cdd020b9",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "file": "flinger-a-1.png",
+        "sha256": "23de7a35a2e46e856d23d510ed2fd69df53076902432a9ffbc363dc93e47112e",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "file": "flinger-a-2.png",
+        "sha256": "adb35de4c68c1917643a92f72e87eb6105438aabdbd9e41e48d7de0939590ee1",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "file": "flinger-a-3.png",
+        "sha256": "380f0c74b9b50cac8cd58d04a3c0671832ae8802d5b183988d685b013281108e",
+        "width": 128,
+        "height": 128
+      }
+    ]
+  },
+  "drill-b": {
+    "id": "drill-b",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "53198d57-9e67-42e5-902c-d1776fcb63ab",
+    "submittedAt": "2026-12-07T19:15:42.666Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-pano-building.txt",
+          "text": "Class: one single cute building for a fantasy strategy game's town panorama, a chunky toy model seen from the front and a little above, its front and one side and its roof, like a building on the town screen of Heroes of Might and Magic III. Big rounded toy-like shapes, a thick dark outline, saturated flat colours with one shadow tone, low detail, one oversized signature feature. Whole, standing upright on its own base line at the bottom of the image, alone on a transparent background with nothing under it."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: each image a different one of these 2 goblin war camp yards, two takes of each in this order: Racing Track (a short oval dirt race track with low barriers striped dull red and cream and a little start post, the full image width and only a third of its height, whole with an empty margin all round); Launch Ramp (a tall rickety curved ramp of scrap planks and rusty iron rising to the right, a dull red and cream striped lip and a spring catapult at its foot, three quarters of the image width); Racing Track; Launch Ramp. Colours: rusty iron #8c7d6e, rust #b0582c, moss roofs #6e8b3d, planks #8a5a32, logs #b8733a, red cloth #8e3b2e."
+        }
+      ],
+      "style_image": {
+        "source": "file art/masters/chunky-towns/horde-fort-r1-0.png sha256 8f1f0c4e0efe832e9f21015c9ad794d277d6b6481ea661db124fb11436104c6c",
+        "usage": "copy the palette, the thick dark outline, the pixel size and the chunky toy-like shapes of its scrap shacks, tents and stakes; not the layout: draw only the one building described"
+      },
+      "image_size": {
+        "width": 96,
+        "height": 96
+      },
+      "no_background": true,
+      "seed": 268602,
+      "style_options": {
+        "color_palette": true,
+        "outline": true,
+        "detail": true,
+        "shading": true
+      },
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one single cute building for a fantasy strategy game's town panorama, a chunky toy model seen from the front and a little above, its front and one side and its roof, like a building on the town screen of Heroes of Might and Magic III. Big rounded toy-like shapes, a thick dark outline, saturated flat colours with one shadow tone, low detail, one oversized signature feature. Whole, standing upright on its own base line at the bottom of the image, alone on a transparent background with nothing under it. Subject: each image a different one of these 2 goblin war camp yards, two takes of each in this order: Racing Track (a short oval dirt race track with low barriers striped dull red and cream and a little start post, the full image width and only a third of its height, whole with an empty margin all round); Launch Ramp (a tall rickety curved ramp of scrap planks and rusty iron rising to the right, a dull red and cream striped lip and a spring catapult at its foot, three quarters of the image width); Racing Track; Launch Ramp. Colours: rusty iron #8c7d6e, rust #b0582c, moss roofs #6e8b3d, planks #8a5a32, logs #b8733a, red cloth #8e3b2e. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, ground plate, platform, grass, soil disc, island, cast shadow, path, second building, town, flag, banner, pennant, yellow roof, bright yellow, people, character, gold."
+    },
+    "at": "2026-12-07T19:16:54.706Z",
+    "usageUsd": 0.0806969108051724,
+    "candidates": [
+      {
+        "file": "drill-b-0.png",
+        "sha256": "69095ee88b6f84f05ddaa10cd03005a7551e1aa4e46b3b4c7dbcc4aced47764e",
+        "width": 96,
+        "height": 96
+      },
+      {
+        "file": "drill-b-1.png",
+        "sha256": "cb2eaa119a4c7bd71094175850181d6c0dfa1c584c41d48f4beee73a54e1adb9",
+        "width": 96,
+        "height": 96
+      },
+      {
+        "file": "drill-b-2.png",
+        "sha256": "29f64c9a0576f941e76d4d483a561d41a0b8140df4919f27725e789e5c9859df",
+        "width": 96,
+        "height": 96
+      },
+      {
+        "file": "drill-b-3.png",
+        "sha256": "35f1c9946567c72df4013614e845af6b8d2e9bf1bb72e4d613bc7b8550f9be47",
+        "width": 96,
+        "height": 96
+      }
+    ]
+  },
+  "dwell-c": {
+    "id": "dwell-c",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "bcb0a5d4-97a8-4595-8248-e54263eb4ef7",
+    "submittedAt": "2026-12-07T19:16:20.608Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-pano-building.txt",
+          "text": "Class: one single cute building for a fantasy strategy game's town panorama, a chunky toy model seen from the front and a little above, its front and one side and its roof, like a building on the town screen of Heroes of Might and Magic III. Big rounded toy-like shapes, a thick dark outline, saturated flat colours with one shadow tone, low detail, one oversized signature feature. Whole, standing upright on its own base line at the bottom of the image, alone on a transparent background with nothing under it."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: each image a different one of these 2 goblin dwellings with their creature, two takes of each in this order: Ogre Pit (a big round fence of sharpened stakes with a rusty iron gate, a big chubby teal-skinned ogre in an iron cap with a spiked club standing inside, his head and shoulders above the fence, the full image width); Boss Tent (a huge spotted tawny hide war tent with a dull red awning and a pole topped by an ox skull, a big chibi green orc warboss in a horned iron helmet and fur cloak at its entrance, filling the image); Ogre Pit; Boss Tent. Colours: rusty iron #8c7d6e, rust #b0582c, moss roofs #6e8b3d, planks #8a5a32, logs #b8733a, red cloth #8e3b2e."
+        }
+      ],
+      "style_image": {
+        "source": "file art/masters/chunky-towns/horde-fort-r1-0.png sha256 8f1f0c4e0efe832e9f21015c9ad794d277d6b6481ea661db124fb11436104c6c",
+        "usage": "copy the palette, the thick dark outline, the pixel size and the chunky toy-like shapes of its scrap shacks, tents and stakes; not the layout: draw only the one building described"
+      },
+      "image_size": {
+        "width": 128,
+        "height": 128
+      },
+      "no_background": true,
+      "seed": 268403,
+      "style_options": {
+        "color_palette": true,
+        "outline": true,
+        "detail": true,
+        "shading": true
+      },
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one single cute building for a fantasy strategy game's town panorama, a chunky toy model seen from the front and a little above, its front and one side and its roof, like a building on the town screen of Heroes of Might and Magic III. Big rounded toy-like shapes, a thick dark outline, saturated flat colours with one shadow tone, low detail, one oversized signature feature. Whole, standing upright on its own base line at the bottom of the image, alone on a transparent background with nothing under it. Subject: each image a different one of these 2 goblin dwellings with their creature, two takes of each in this order: Ogre Pit (a big round fence of sharpened stakes with a rusty iron gate, a big chubby teal-skinned ogre in an iron cap with a spiked club standing inside, his head and shoulders above the fence, the full image width); Boss Tent (a huge spotted tawny hide war tent with a dull red awning and a pole topped by an ox skull, a big chibi green orc warboss in a horned iron helmet and fur cloak at its entrance, filling the image); Ogre Pit; Boss Tent. Colours: rusty iron #8c7d6e, rust #b0582c, moss roofs #6e8b3d, planks #8a5a32, logs #b8733a, red cloth #8e3b2e. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, ground plate, platform, grass, soil disc, island, cast shadow, path, second building, town, flag, banner, pennant, yellow roof, bright yellow, gold."
+    },
+    "at": "2026-12-07T19:17:33.330Z",
+    "usageUsd": 0.08088939505153232,
+    "candidates": [
+      {
+        "file": "dwell-c-0.png",
+        "sha256": "828b8bbee523414a9f8b2336f0877ca7bfb37f17ecb18f1959a34cb5f4c1795b",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "file": "dwell-c-1.png",
+        "sha256": "ea3d354da1afd7240eaf3abe9937744ef9fa8ef14d39b95a0478a2d9ace3db85",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "file": "dwell-c-2.png",
+        "sha256": "60e5df9c25988dd863a6491a55b64268fc0039ffc103e1342a4de14539c16861",
+        "width": 128,
+        "height": 128
+      },
+      {
+        "file": "dwell-c-3.png",
+        "sha256": "1246e039448881d0f517c7605b9b12d42e43013eca8a29f8f8f314a1bbaa0600",
+        "width": 128,
+        "height": 128
+      }
+    ]
+  },
+  "econ-a": {
+    "id": "econ-a",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "85a499ac-4752-40ef-a7ab-5d78a75d1aa8",
+    "submittedAt": "2026-12-07T19:16:54.822Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-pano-building.txt",
+          "text": "Class: one single cute building for a fantasy strategy game's town panorama, a chunky toy model seen from the front and a little above, its front and one side and its roof, like a building on the town screen of Heroes of Might and Magic III. Big rounded toy-like shapes, a thick dark outline, saturated flat colours with one shadow tone, low detail, one oversized signature feature. Whole, standing upright on its own base line at the bottom of the image, alone on a transparent background with nothing under it."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: each image a different one of these 2 goblin war camp buildings, two takes of each in this order: Marketplace (two scrap plank market stalls with dull red and cream striped awnings, crates, barrels and sacks in front, the full image width); Resource Silo (a round rusty corrugated iron silo with a moss green cone roof beside a stack of logs and a little cart of grey ore, three quarters of the image width); Marketplace; Resource Silo. Colours: rusty iron #8c7d6e, rust #b0582c, moss roofs #6e8b3d, planks #8a5a32, logs #b8733a, red cloth #8e3b2e."
+        }
+      ],
+      "style_image": {
+        "source": "file art/masters/chunky-towns/horde-fort-r1-0.png sha256 8f1f0c4e0efe832e9f21015c9ad794d277d6b6481ea661db124fb11436104c6c",
+        "usage": "copy the palette, the thick dark outline, the pixel size and the chunky toy-like shapes of its scrap shacks, tents and stakes; not the layout: draw only the one building described"
+      },
+      "image_size": {
+        "width": 96,
+        "height": 96
+      },
+      "no_background": true,
+      "seed": 268701,
+      "style_options": {
+        "color_palette": true,
+        "outline": true,
+        "detail": true,
+        "shading": true
+      },
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one single cute building for a fantasy strategy game's town panorama, a chunky toy model seen from the front and a little above, its front and one side and its roof, like a building on the town screen of Heroes of Might and Magic III. Big rounded toy-like shapes, a thick dark outline, saturated flat colours with one shadow tone, low detail, one oversized signature feature. Whole, standing upright on its own base line at the bottom of the image, alone on a transparent background with nothing under it. Subject: each image a different one of these 2 goblin war camp buildings, two takes of each in this order: Marketplace (two scrap plank market stalls with dull red and cream striped awnings, crates, barrels and sacks in front, the full image width); Resource Silo (a round rusty corrugated iron silo with a moss green cone roof beside a stack of logs and a little cart of grey ore, three quarters of the image width); Marketplace; Resource Silo. Colours: rusty iron #8c7d6e, rust #b0582c, moss roofs #6e8b3d, planks #8a5a32, logs #b8733a, red cloth #8e3b2e. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, ground plate, platform, grass, soil disc, island, cast shadow, path, second building, town, flag, banner, pennant, yellow roof, bright yellow, people, character, gold."
+    },
+    "at": "2026-12-07T19:17:56.639Z",
+    "usageUsd": 0.08057926464080811,
+    "candidates": [
+      {
+        "file": "econ-a-0.png",
+        "sha256": "dd7813e458fc10313ece246989a1d0871721c2642ab5dad95d89ba4381a09e70",
+        "width": 96,
+        "height": 96
+      },
+      {
+        "file": "econ-a-1.png",
+        "sha256": "8b20bb6ceca0a30bc60099a7acb64ba0d60418fe9246bb0d646bd7f3f1718899",
+        "width": 96,
+        "height": 96
+      },
+      {
+        "file": "econ-a-2.png",
+        "sha256": "8c7bc96aa5a985f59c9e929127219e11e7ddb9ee54fbd4b22051bf7d9801e5a2",
+        "width": 96,
+        "height": 96
+      },
+      {
+        "file": "econ-a-3.png",
+        "sha256": "a42c1446f4a78b76d95218d5f837e41261eb24b6da8c130fb5c7bcf411e10017",
+        "width": 96,
+        "height": 96
+      }
+    ]
+  },
+  "econ-b": {
+    "id": "econ-b",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "f2d08ddf-747b-4384-8217-9c7b0d427f7d",
+    "submittedAt": "2026-12-07T19:17:56.768Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-pano-building.txt",
+          "text": "Class: one single cute building for a fantasy strategy game's town panorama, a chunky toy model seen from the front and a little above, its front and one side and its roof, like a building on the town screen of Heroes of Might and Magic III. Big rounded toy-like shapes, a thick dark outline, saturated flat colours with one shadow tone, low detail, one oversized signature feature. Whole, standing upright on its own base line at the bottom of the image, alone on a transparent background with nothing under it."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: each image a different one of these 2 goblin war camp buildings, two takes of each in this order: Tavern (a crooked two storey scrap plank grog shack with a moss green roof, a fat chimney, barrels by the door and a big hanging wooden tankard sign, three quarters of the image width); Loot Pile (a big heap of gold coins, treasure chests, golden crowns and rusty scrap under a little moss-roofed plank lean-to, the full image width); Tavern; Loot Pile. Colours: rusty iron #8c7d6e, rust #b0582c, moss roofs #6e8b3d, planks #8a5a32, logs #b8733a, red cloth #8e3b2e."
+        }
+      ],
+      "style_image": {
+        "source": "file art/masters/chunky-towns/horde-fort-r1-0.png sha256 8f1f0c4e0efe832e9f21015c9ad794d277d6b6481ea661db124fb11436104c6c",
+        "usage": "copy the palette, the thick dark outline, the pixel size and the chunky toy-like shapes of its scrap shacks, tents and stakes; not the layout: draw only the one building described"
+      },
+      "image_size": {
+        "width": 96,
+        "height": 96
+      },
+      "no_background": true,
+      "seed": 268702,
+      "style_options": {
+        "color_palette": true,
+        "outline": true,
+        "detail": true,
+        "shading": true
+      },
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one single cute building for a fantasy strategy game's town panorama, a chunky toy model seen from the front and a little above, its front and one side and its roof, like a building on the town screen of Heroes of Might and Magic III. Big rounded toy-like shapes, a thick dark outline, saturated flat colours with one shadow tone, low detail, one oversized signature feature. Whole, standing upright on its own base line at the bottom of the image, alone on a transparent background with nothing under it. Subject: each image a different one of these 2 goblin war camp buildings, two takes of each in this order: Tavern (a crooked two storey scrap plank grog shack with a moss green roof, a fat chimney, barrels by the door and a big hanging wooden tankard sign, three quarters of the image width); Loot Pile (a big heap of gold coins, treasure chests, golden crowns and rusty scrap under a little moss-roofed plank lean-to, the full image width); Tavern; Loot Pile. Colours: rusty iron #8c7d6e, rust #b0582c, moss roofs #6e8b3d, planks #8a5a32, logs #b8733a, red cloth #8e3b2e. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, ground plate, platform, grass, soil disc, island, cast shadow, path, second building, town, flag, banner, pennant, yellow roof, bright yellow, people, character."
+    },
+    "at": "2026-12-07T19:19:04.520Z",
+    "usageUsd": 0.08046179175376893,
+    "candidates": [
+      {
+        "file": "econ-b-0.png",
+        "sha256": "6cca6e4d9b7d96ef9f40776851150a61fb1cb9ca3818329597938b5127bb0a94",
+        "width": 96,
+        "height": 96
+      },
+      {
+        "file": "econ-b-1.png",
+        "sha256": "14fca5c50dde42ac724d83e5a056819f85f9404532455b8b4c58038144dc5bed",
+        "width": 96,
+        "height": 96
+      },
+      {
+        "file": "econ-b-2.png",
+        "sha256": "1f6f35acd41fb5d9c31115605420f725e4abd34368cebe1cfad97c7ed560be3f",
+        "width": 96,
+        "height": 96
+      },
+      {
+        "file": "econ-b-3.png",
+        "sha256": "9854c983b9f3001d31d71b5d01c649476dad48e335ce37b7ca7800276d54ebe3",
+        "width": 96,
+        "height": 96
+      }
+    ]
+  },
+  "tavern-b": {
+    "id": "tavern-b",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "3161e77e-44c2-493e-8edf-9e511e64d786",
+    "submittedAt": "2026-12-07T19:19:44.223Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-pano-building.txt",
+          "text": "Class: one single cute building for a fantasy strategy game's town panorama, a chunky toy model seen from the front and a little above, its front and one side and its roof, like a building on the town screen of Heroes of Might and Magic III. Big rounded toy-like shapes, a thick dark outline, saturated flat colours with one shadow tone, low detail, one oversized signature feature. Whole, standing upright on its own base line at the bottom of the image, alone on a transparent background with nothing under it."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: each image the goblin war camp Tavern: a crooked two storey scrap plank grog shack with a moss green roof, a fat crooked chimney, barrels by the door and a big wooden tankard sign hanging from a pole, three quarters of the image width and height, whole and inside the image with an empty margin all round. Colours: rusty iron #8c7d6e, rust #b0582c, moss roofs #6e8b3d, planks #8a5a32, logs #b8733a, red cloth #8e3b2e."
+        }
+      ],
+      "style_image": {
+        "source": "file art/masters/chunky-towns/horde-fort-r1-0.png sha256 8f1f0c4e0efe832e9f21015c9ad794d277d6b6481ea661db124fb11436104c6c",
+        "usage": "copy the palette, the thick dark outline, the pixel size and the chunky toy-like shapes of its scrap shacks, tents and stakes; not the layout: draw only the one building described"
+      },
+      "image_size": {
+        "width": 96,
+        "height": 96
+      },
+      "no_background": true,
+      "seed": 268703,
+      "style_options": {
+        "color_palette": true,
+        "outline": true,
+        "detail": true,
+        "shading": true
+      },
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one single cute building for a fantasy strategy game's town panorama, a chunky toy model seen from the front and a little above, its front and one side and its roof, like a building on the town screen of Heroes of Might and Magic III. Big rounded toy-like shapes, a thick dark outline, saturated flat colours with one shadow tone, low detail, one oversized signature feature. Whole, standing upright on its own base line at the bottom of the image, alone on a transparent background with nothing under it. Subject: each image the goblin war camp Tavern: a crooked two storey scrap plank grog shack with a moss green roof, a fat crooked chimney, barrels by the door and a big wooden tankard sign hanging from a pole, three quarters of the image width and height, whole and inside the image with an empty margin all round. Colours: rusty iron #8c7d6e, rust #b0582c, moss roofs #6e8b3d, planks #8a5a32, logs #b8733a, red cloth #8e3b2e. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, ground plate, platform, grass, soil disc, island, cast shadow, path, second building, town, flag, banner, pennant, yellow roof, bright yellow, people, character, gold."
+    },
+    "at": "2026-12-07T19:20:56.902Z",
+    "usageUsd": 0.08068923415078057,
+    "candidates": [
+      {
+        "file": "tavern-b-0.png",
+        "sha256": "5daecedb5674e7ef1202900f684194fb8acd656837c11a866f8aa8c2bb5023fd",
+        "width": 96,
+        "height": 96
+      },
+      {
+        "file": "tavern-b-1.png",
+        "sha256": "74e4dded16430918c08466fdda9b5ae86619300dc31845ed336f97438be30562",
+        "width": 96,
+        "height": 96
+      },
+      {
+        "file": "tavern-b-2.png",
+        "sha256": "b0f40dec02d36a2b92b56e5a8deb9cbd1ac3511c5b7e3107ef1c77b8668f0ff1",
+        "width": 96,
+        "height": 96
+      },
+      {
+        "file": "tavern-b-3.png",
+        "sha256": "e7a7e9c2063af77fa24ef28ac26bcf3c061c20d2f4d306948f6b7b98b1a4c3d5",
+        "width": 96,
+        "height": 96
+      }
+    ]
+  }
+}

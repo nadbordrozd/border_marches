@@ -22,6 +22,7 @@
  */
 import type { ImageAsset } from "./manifest";
 import type { TownArtFaction } from "./town-buildings";
+import { HORDE_PANORAMA } from "./panoramas/goblins.ts";
 import { REALM_PANORAMA } from "./panoramas/humans.ts";
 
 /** Native size of a panorama; the screen shows it scaled up, crisp. */
@@ -80,7 +81,7 @@ export interface PanoramaLayout {
 /** The factions with a panorama town screen. */
 export const PANORAMA_LAYOUTS: Readonly<
   Partial<Record<TownArtFaction, PanoramaLayout>>
-> = { humans: REALM_PANORAMA };
+> = { goblins: HORDE_PANORAMA, humans: REALM_PANORAMA };
 
 /** The panorama of a faction's town screen, or undefined (not drawn yet). */
 export function panoramaLayout(faction: string): PanoramaLayout | undefined {

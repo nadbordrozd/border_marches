@@ -1,0 +1,272 @@
+{
+  "pano-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "picked landscape: a big flat-topped red mesa in the back centre with the dirt track climbing it, the fort at its foot; an open ochre plain across the front for the camp, dead trees and boulders only at the edges, the muddy creek at the front right for the harbour; chunky flat colours, dark outlines, the map town's pixel size",
+    "at": "2026-12-07T19:14:55.177Z"
+  },
+  "pano-b#0": {
+    "verdict": "REJECTED",
+    "notes": "good badlands but the mesa is small and far, and boulder and dead-tree clumps fill a fifth of the width at each side: less ground to build on and no strong landmark behind the fort; pano-a picked",
+    "at": "2026-12-07T19:14:55.270Z"
+  },
+  "hall-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "village-hall: squat plank shack under a moss roof, war horn over the door, red cloth patch; the hall's lowest stage",
+    "at": "2026-12-07T19:14:55.372Z"
+  },
+  "hall-a#1": {
+    "verdict": "ACCEPTED",
+    "notes": "town-hall: the same shack grown a rusty iron storey with a ladder lookout; a speck below it falls outside the crop",
+    "at": "2026-12-07T19:14:55.468Z"
+  },
+  "hall-a#2": {
+    "verdict": "REJECTED",
+    "notes": "city hall as a cluster of small shacks with two skulls: busier and less of a landmark than hall-a#3",
+    "at": "2026-12-07T19:14:55.617Z"
+  },
+  "hall-a#3": {
+    "verdict": "ACCEPTED",
+    "notes": "city-hall: the horned junk palace under a giant ox skull, moss roofs and red cloth; the boss hall at a glance, clearly the hall grown",
+    "at": "2026-12-07T19:14:55.919Z"
+  },
+  "fort-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "stakes: a low ring of sharpened logs with a hide gate, the fort's first stage",
+    "at": "2026-12-07T19:14:56.112Z"
+  },
+  "fort-a#1": {
+    "verdict": "ACCEPTED",
+    "notes": "scrap-wall: a ring of rusty iron sheets and logs with the ox skull gate, taller than the stakes",
+    "at": "2026-12-07T19:14:56.287Z"
+  },
+  "fort-a#2": {
+    "verdict": "ACCEPTED",
+    "notes": "skull-tower: the scrap wall grown a barrel watchtower on log legs under an ox skull; same wall and gate, the growth reads; the stakes touch the canvas sides and bottom, which stand on the ground in the panorama",
+    "at": "2026-12-07T19:14:56.399Z"
+  },
+  "fort-a#3": {
+    "verdict": "REJECTED",
+    "notes": "a jumble of towers, ladders and skulls cut by the top edge; no longer reads as the scrap wall grown",
+    "at": "2026-12-07T19:14:56.526Z"
+  },
+  "dwell-a#2": {
+    "verdict": "ACCEPTED",
+    "notes": "goblin-holes: a propped dirt burrow with two holes and a goblin in his brown helmet with an axe peeking out of the top hole: the creature on its dwelling",
+    "at": "2026-12-07T19:14:56.629Z"
+  },
+  "dwell-a#0": {
+    "verdict": "REJECTED",
+    "notes": "good burrow but the goblin stands small at the side; dwell-a#2 puts him on the dwelling",
+    "at": "2026-12-07T19:14:56.727Z"
+  },
+  "dwell-a#3": {
+    "verdict": "ACCEPTED",
+    "notes": "powder-shed: moss-roofed plank shed with kegs and black bombs, a goggled goblin with a lit bomb at the door (the Bomb Chucker); cleaner than #1",
+    "at": "2026-12-07T19:14:56.825Z"
+  },
+  "dwell-a#1": {
+    "verdict": "REJECTED",
+    "notes": "the same shed and bomb chucker, but the bomb pile is cut by the left edge and the roof is busier than dwell-a#3",
+    "at": "2026-12-07T19:14:56.923Z"
+  },
+  "guild-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "magic-guild-1: a squat plank hut under a moss roof with a glowing green window and bone charms; the guild's first stage",
+    "at": "2026-12-07T19:19:44.047Z"
+  },
+  "guild-a#1": {
+    "verdict": "ACCEPTED",
+    "notes": "magic-guild-2: the shaman hut raised into a tower on a log base under a crooked moss cone, the same green window and charms",
+    "at": "2026-12-07T19:19:44.099Z"
+  },
+  "guild-a#2": {
+    "verdict": "ACCEPTED",
+    "notes": "magic-guild-3: the same tower grown storeys of moss roofs and a crooked lightning rod; tallest, the growth reads",
+    "at": "2026-12-07T19:19:44.149Z"
+  },
+  "guild-a#3": {
+    "verdict": "REJECTED",
+    "notes": "green flame blobs, red banners and a busy silhouette; off the class (no banners)",
+    "at": "2026-12-07T19:19:44.198Z"
+  },
+  "dwell-b#0": {
+    "verdict": "ACCEPTED",
+    "notes": "wolf-kennels: a log kennel under a spotted hide roof, a grey wolf with its straw-hatted goblin rider in the open door (the Wolf Rider); clean",
+    "at": "2026-12-07T19:19:44.248Z"
+  },
+  "dwell-b#2": {
+    "verdict": "REJECTED",
+    "notes": "a wolf rider at a two-roofed log compound: busier and the creature smaller than dwell-b#0",
+    "at": "2026-12-07T19:19:44.293Z"
+  },
+  "dwell-b#1": {
+    "verdict": "ACCEPTED",
+    "notes": "hex-hut: a crooked moss-roofed hut on log stilts with bone charms and green windows, the white-haired Boomshaman with his lightning staff on the porch; a speck at the left edge falls outside the crop",
+    "at": "2026-12-07T19:19:44.342Z"
+  },
+  "dwell-b#3": {
+    "verdict": "REJECTED",
+    "notes": "a good two-storey stilt hut but the shaman is small at the ladder's foot; dwell-b#1 shows him better",
+    "at": "2026-12-07T19:19:44.389Z"
+  },
+  "dwell-c#2": {
+    "verdict": "ACCEPTED",
+    "notes": "ogre-pit: a ring of sharpened stakes with an iron gate and the teal Ogre in his iron cap raising his spiked club inside, head and shoulders above the stakes",
+    "at": "2026-12-07T19:19:44.436Z"
+  },
+  "dwell-c#0": {
+    "verdict": "REJECTED",
+    "notes": "the same pit and ogre, the club held low; dwell-c#2 reads livelier",
+    "at": "2026-12-07T19:19:44.482Z"
+  },
+  "dwell-c#3": {
+    "verdict": "ACCEPTED",
+    "notes": "boss-tent: a big spotted hide war tent with a red awning and an ox skull on a pole, the horned Orc Warboss in his fur cloak at the entrance",
+    "at": "2026-12-07T19:19:44.534Z"
+  },
+  "dwell-c#1": {
+    "verdict": "REJECTED",
+    "notes": "the same tent and warboss, the tent's right side lumpy; dwell-c#3 is cleaner",
+    "at": "2026-12-07T19:19:44.586Z"
+  },
+  "flinger-a#3": {
+    "verdict": "ACCEPTED",
+    "notes": "great-flinger: a chunky wheeled catapult of logs and planks, its arm cocked with a leather sling and a heap of boulders: the Keystone reads as a war catapult",
+    "at": "2026-12-07T19:19:44.640Z"
+  },
+  "flinger-a#0": {
+    "verdict": "REJECTED",
+    "notes": "a log engine with a red cloth and no clear throwing arm: reads as a cart, not a catapult",
+    "at": "2026-12-07T19:19:44.690Z"
+  },
+  "flinger-a#1": {
+    "verdict": "REJECTED",
+    "notes": "a thin trebuchet frame; spindly next to the chunky camp",
+    "at": "2026-12-07T19:19:44.741Z"
+  },
+  "flinger-a#2": {
+    "verdict": "REJECTED",
+    "notes": "spiky and dark with a red rag; the arm reads less than flinger-a#3",
+    "at": "2026-12-07T19:19:44.794Z"
+  },
+  "drill-a#2": {
+    "verdict": "ACCEPTED",
+    "notes": "mosh-pit: a stake-topped log rail ring round trampled dirt with a sack training dummy; low, an add-on beside the Goblin Holes",
+    "at": "2026-12-07T19:19:44.844Z"
+  },
+  "drill-a#0": {
+    "verdict": "REJECTED",
+    "notes": "the same ring with a red banner on a pole: off the class (no banners)",
+    "at": "2026-12-07T19:19:44.894Z"
+  },
+  "drill-a#1": {
+    "verdict": "ACCEPTED",
+    "notes": "pitch-vats: two big rusty cauldrons of black pitch on a plank stand over fires; low, an add-on beside the Powder Shed",
+    "at": "2026-12-07T19:19:44.943Z"
+  },
+  "drill-a#3": {
+    "verdict": "REJECTED",
+    "notes": "stacked cauldrons, the lower one hidden; drill-a#1 reads better",
+    "at": "2026-12-07T19:19:44.990Z"
+  },
+  "drill-b#0": {
+    "verdict": "ACCEPTED",
+    "notes": "racing-track: an oval dirt track in dull red and cream striped barriers with an ox skull start post: the Horde palette without the yellow",
+    "at": "2026-12-07T19:19:45.040Z"
+  },
+  "drill-b#2": {
+    "verdict": "REJECTED",
+    "notes": "the same track cluttered with logs, wheels and moss; drill-b#0 is cleaner",
+    "at": "2026-12-07T19:19:45.088Z"
+  },
+  "drill-b#1": {
+    "verdict": "ACCEPTED",
+    "notes": "launch-ramp: a rickety curved plank ramp rising to a red and cream striped lip, a spring catapult at its foot",
+    "at": "2026-12-07T19:19:45.135Z"
+  },
+  "drill-b#3": {
+    "verdict": "REJECTED",
+    "notes": "the same ramp with red rags at its top and loose barrels; drill-b#1 is cleaner",
+    "at": "2026-12-07T19:19:45.183Z"
+  },
+  "econ-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "marketplace: two plank stalls under dull red and cream awnings with crates, barrels and sacks",
+    "at": "2026-12-07T19:19:45.230Z"
+  },
+  "econ-a#2": {
+    "verdict": "REJECTED",
+    "notes": "one stall's awning is plain planks; econ-a#0 reads more as a market",
+    "at": "2026-12-07T19:19:45.277Z"
+  },
+  "econ-a#1": {
+    "verdict": "ACCEPTED",
+    "notes": "resource-silo: a tall rusty corrugated silo under a moss cone with a log stack and an ore cart",
+    "at": "2026-12-07T19:19:45.325Z"
+  },
+  "econ-a#3": {
+    "verdict": "REJECTED",
+    "notes": "a squatter patched silo; econ-a#1 is cleaner",
+    "at": "2026-12-07T19:19:45.373Z"
+  },
+  "econ-b#0": {
+    "verdict": "REJECTED",
+    "notes": "tavern cut by the top and left canvas edges (box 96 x 94 from 0,0); re-rolled as tavern-b",
+    "at": "2026-12-07T19:19:45.422Z"
+  },
+  "econ-b#2": {
+    "verdict": "REJECTED",
+    "notes": "tavern cut by every canvas edge",
+    "at": "2026-12-07T19:19:45.470Z"
+  },
+  "econ-b#1": {
+    "verdict": "ACCEPTED",
+    "notes": "loot-pile: a moss-roofed plank lean-to over a heap of gold coins, chests and crowns (its gold stays, towns.md bzc.123)",
+    "at": "2026-12-07T19:19:45.519Z"
+  },
+  "econ-b#3": {
+    "verdict": "REJECTED",
+    "notes": "the loot pile's roof and gold are cut by the canvas sides",
+    "at": "2026-12-07T19:19:45.568Z"
+  },
+  "harbour-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "shipyard (Raft Yard): a plank lean-to over a log raft on a slipway with a log stack and wood chips",
+    "at": "2026-12-07T19:19:45.616Z"
+  },
+  "harbour-a#3": {
+    "verdict": "REJECTED",
+    "notes": "a raft and ladder with no shed: reads as a pile of logs",
+    "at": "2026-12-07T19:19:45.664Z"
+  },
+  "harbour-a#1": {
+    "verdict": "ACCEPTED",
+    "notes": "lighthouse (Bonfire Beacon): a rickety scaffold tower with a bonfire in an iron basket on top; the sparks above it kept in the crop",
+    "at": "2026-12-07T19:19:45.711Z"
+  },
+  "harbour-a#2": {
+    "verdict": "ACCEPTED",
+    "notes": "admiralty (Pirate King's Tent): a dull red and cream striped tent with a big rusty anchor",
+    "at": "2026-12-07T19:19:45.758Z"
+  },
+  "tavern-b#2": {
+    "verdict": "ACCEPTED",
+    "notes": "tavern: a crooked two-storey plank grog shack under a moss roof, a dull red awning, barrels and a big frothy tankard sign on a pole: whole, with a margin all round",
+    "at": "2026-12-07T19:21:11.230Z"
+  },
+  "tavern-b#0": {
+    "verdict": "REJECTED",
+    "notes": "a plain tall shack, the tankard sign small; tavern-b#2 reads more as a tavern",
+    "at": "2026-12-07T19:21:11.274Z"
+  },
+  "tavern-b#1": {
+    "verdict": "REJECTED",
+    "notes": "a tidy log house with tankards on the roof: reads as a cabin",
+    "at": "2026-12-07T19:21:11.316Z"
+  },
+  "tavern-b#3": {
+    "verdict": "REJECTED",
+    "notes": "a stone chimney cottage: tidy, less of the camp's scrap",
+    "at": "2026-12-07T19:21:11.358Z"
+  }
+}
