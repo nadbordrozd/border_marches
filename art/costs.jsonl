@@ -1550,6 +1550,11 @@
 {"at":"2026-12-26T23:46:06.297Z","set":"town-painted-humans","id":"land-a","endpoint":"generate-image-v2","usd":0.15}
 {"at":"2026-12-26T23:48:40.074Z","set":"town-painted-humans","id":"land-b","endpoint":"generate-image-v2","usd":0.15}
 {"at":"2026-12-26T23:49:54.271Z","set":"town-painted-humans","id":"land-c","endpoint":"generate-image-v2","usd":0.15}
+{"at":"2026-12-27T00:22:32.487Z","set":"town-painted-undead","id":"land-a","endpoint":"generate-image-v2","usd":0.15}
+{"at":"2026-12-27T00:23:08.703Z","set":"town-painted-undead","id":"sheet-1-a","endpoint":"edit-images-v2","usd":0.15}
+{"at":"2026-12-27T00:23:44.934Z","set":"town-painted-undead","id":"sheet-2-a","endpoint":"edit-images-v2","usd":0.15}
+{"at":"2026-12-27T00:26:16.149Z","set":"town-painted-undead","id":"land-b","endpoint":"generate-image-v2","usd":0.15}
+{"at":"2026-12-27T00:34:10.127Z","set":"town-painted-undead","id":"land-c","endpoint":"generate-image-v2","usd":0.15}
 {"at":"2026-12-27T00:21:11.439Z","set":"town-painted-goblins","id":"land-a","endpoint":"generate-image-v2","usd":0.15}
 {"at":"2026-12-27T00:21:47.625Z","set":"town-painted-goblins","id":"sheet-1-a","endpoint":"edit-images-v2","usd":0.15}
 {"at":"2026-12-27T00:22:44.892Z","set":"town-painted-goblins","id":"sheet-2-a","endpoint":"edit-images-v2","usd":0.15}

@@ -1,0 +1,37 @@
+{
+  "land-b#0": {
+    "verdict": "ACCEPTED",
+    "notes": "a moonlit valley in many tones: soft moon glow and clouds, mist in the hollows, gravestones, an arched bridge, a cracked ridge; every plot where the sketch has it; the front of the river came out flat, ripples added by an edits step",
+    "at": "2026-12-27T00:26:43.076Z"
+  },
+  "land-a#0": {
+    "verdict": "REJECTED",
+    "notes": "follows the sketch exactly but keeps its flat patches (plots, cliff, moon halo) and the bridge swallows the admiralty's plot",
+    "at": "2026-12-27T00:26:43.173Z"
+  },
+  "sheet-1-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "every building repainted in place: moon-bleached stone, violet shingles, green windows; guild levels 1-5 stay one growing tower",
+    "at": "2026-12-27T00:26:43.254Z"
+  },
+  "sheet-1-a#1": {
+    "verdict": "REJECTED",
+    "notes": "identical to candidate 0",
+    "at": "2026-12-27T00:26:43.348Z"
+  },
+  "sheet-2-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "every dwelling repainted in place with its creature still readable: skeleton, zombie, banshee, reaper, vampire, Late King",
+    "at": "2026-12-27T00:26:43.406Z"
+  },
+  "sheet-2-a#1": {
+    "verdict": "REJECTED",
+    "notes": "identical to candidate 0",
+    "at": "2026-12-27T00:26:43.461Z"
+  },
+  "land-c#0": {
+    "verdict": "REJECTED",
+    "notes": "land-b again with greyer grass: the same rock cells along the ridge, the same flat blue river, plots only a little more pebbled; land-b stays",
+    "at": "2026-12-27T00:34:32.172Z"
+  }
+}

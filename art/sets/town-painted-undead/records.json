@@ -1,0 +1,275 @@
+{
+  "land-a": {
+    "id": "land-a",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "276a01cd-c94a-4863-b2c8-6ebf956a4a73",
+    "submittedAt": "2026-12-27T00:21:20.152Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/class-town-land.txt",
+          "text": "Repaint reference image 1 as a town-site landscape seen from a high viewpoint, with exactly the same layout: every bare trodden earth plot, the dirt roads joining them, the round paved square, the river, the woods and the cliff stay in the same places at the same sizes. Every plot is flat empty trampled earth."
+        },
+        {
+          "source": "fragments/town-painted-moonlit.txt",
+          "text": "Richly detailed painterly 16-bit pixel art with many tones and fine pixel clusters, like a classic 1990s fantasy strategy game town screen; night, cold pale moonlight from the upper left, long soft shadows to the right; dark but clearly readable; no flat colour areas, no thick black outlines."
+        },
+        {
+          "source": "recipe subject",
+          "text": "A haunted churchyard valley at night: a huge pale cratered full moon (#f4f0dc) low in a violet sky (#1d1a42 to #b184ad) with thin moonlit clouds and stars; a slow dark river (#38406e) winds from the back left to the front left corner, the moon glittering on it, an old arched stone bridge across it; at the right a long broken ridge of jagged blue-violet rock (#a7a5c6, #67648a, #3a375a) with sheer cracked cliffs and two empty plots on its top; far purple mountains. Dim teal-green grass (#56766f, #365152) with fine blades, tilted gravestones, dead brambles, toadstools and pale flowers between the plots; plots and paths of mauve-grey earth (#8d8099); thin mist lies in the hollows, never over a plot; crooked bare black trees only at the edges. Empty plots only: no buildings, no people, no text, no frame."
+        }
+      ],
+      "style_image": {
+        "source": "file art/refs/town-panorama/painted-style.png sha256 bcd5be626ab2b8cadf8cddb0997f8b9c73a00174e33ad0cc8eb99b7ec7dab0bf",
+        "usage": "Painting technique only: fine pixel detail, grass texture, rock shading. Not its colours, light or layout"
+      },
+      "reference_images": [
+        {
+          "source": "file art/refs/town-panorama/undead/sketch.png sha256 a5474d97f992a325734c2582a448d5056405b67c7c0099169a30eabbd5faf96c",
+          "usage": "Exact layout and colours to follow: keep every dirt path, bare earth plot, the paved square, the rock ridge, the river, the bridge, the moon and the bare trees in the same places"
+        }
+      ],
+      "image_size": {
+        "width": 784,
+        "height": 336
+      },
+      "no_background": false,
+      "seed": 27701,
+      "style_options": {
+        "color_palette": false,
+        "outline": true,
+        "detail": true,
+        "shading": true
+      },
+      "description": "Repaint reference image 1 as a town-site landscape seen from a high viewpoint, with exactly the same layout: every bare trodden earth plot, the dirt roads joining them, the round paved square, the river, the woods and the cliff stay in the same places at the same sizes. Every plot is flat empty trampled earth. Richly detailed painterly 16-bit pixel art with many tones and fine pixel clusters, like a classic 1990s fantasy strategy game town screen; night, cold pale moonlight from the upper left, long soft shadows to the right; dark but clearly readable; no flat colour areas, no thick black outlines. A haunted churchyard valley at night: a huge pale cratered full moon (#f4f0dc) low in a violet sky (#1d1a42 to #b184ad) with thin moonlit clouds and stars; a slow dark river (#38406e) winds from the back left to the front left corner, the moon glittering on it, an old arched stone bridge across it; at the right a long broken ridge of jagged blue-violet rock (#a7a5c6, #67648a, #3a375a) with sheer cracked cliffs and two empty plots on its top; far purple mountains. Dim teal-green grass (#56766f, #365152) with fine blades, tilted gravestones, dead brambles, toadstools and pale flowers between the plots; plots and paths of mauve-grey earth (#8d8099); thin mist lies in the hollows, never over a plot; crooked bare black trees only at the edges. Empty plots only: no buildings, no people, no text, no frame."
+    },
+    "at": "2026-12-27T00:22:32.486Z",
+    "usageUsd": 0.15,
+    "candidates": [
+      {
+        "file": "land-a-0.png",
+        "sha256": "7277c2d22175853b2994874fa195f4a78209dde3dae24559bed3c2d639986724",
+        "width": 784,
+        "height": 336
+      }
+    ]
+  },
+  "sheet-1-a": {
+    "id": "sheet-1-a",
+    "status": "DONE",
+    "endpoint": "edit-images-v2",
+    "jobId": "f15c2d20-97e9-41f3-b8fa-54b5cc6b43de",
+    "submittedAt": "2026-12-27T00:22:32.716Z",
+    "request": {
+      "endpoint": "edit-images-v2",
+      "layers": [
+        {
+          "source": "fragments/class-town-sheet.txt",
+          "text": "Repaint every building in this sprite sheet. Keep each building in exactly the same place, size, shape, viewing angle and design, including the small figures and props beside them. Lit walls on the left, cool shaded walls on the right. Keep the background flat pure magenta #ff00ff with nothing on it: no ground, no grass, no shadows on the background."
+        },
+        {
+          "source": "fragments/town-painted-moonlit.txt",
+          "text": "Richly detailed painterly 16-bit pixel art with many tones and fine pixel clusters, like a classic 1990s fantasy strategy game town screen; night, cold pale moonlight from the upper left, long soft shadows to the right; dark but clearly readable; no flat colour areas, no thick black outlines."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Night light: moon-bleached blue-grey stone (#a9afc6 lit, #5c6180 shaded) with individual worn blocks, slate shingle roofs in rich violet (#8a62b8 lit, #4c3174 shaded) with pale lilac moonlit edges, ivory bone and marble, weathered grey-brown timber; windows glowing bright green (#8dffb0) or warm amber, their light spilling on the sills. Lit faces clearly lighter than mid grey."
+        }
+      ],
+      "edit_images": [
+        "file art/refs/town-panorama/undead/sheet-1.png sha256 acfcb8841b7a0ac77a3891cb7590e319dab64132bc6eb192da8d3e2ca3da5f81"
+      ],
+      "method": "edit_with_text",
+      "image_size": {
+        "width": 512,
+        "height": 512
+      },
+      "seed": 27711,
+      "no_background": false,
+      "description": "Repaint every building in this sprite sheet. Keep each building in exactly the same place, size, shape, viewing angle and design, including the small figures and props beside them. Lit walls on the left, cool shaded walls on the right. Keep the background flat pure magenta #ff00ff with nothing on it: no ground, no grass, no shadows on the background. Richly detailed painterly 16-bit pixel art with many tones and fine pixel clusters, like a classic 1990s fantasy strategy game town screen; night, cold pale moonlight from the upper left, long soft shadows to the right; dark but clearly readable; no flat colour areas, no thick black outlines. Night light: moon-bleached blue-grey stone (#a9afc6 lit, #5c6180 shaded) with individual worn blocks, slate shingle roofs in rich violet (#8a62b8 lit, #4c3174 shaded) with pale lilac moonlit edges, ivory bone and marble, weathered grey-brown timber; windows glowing bright green (#8dffb0) or warm amber, their light spilling on the sills. Lit faces clearly lighter than mid grey."
+    },
+    "at": "2026-12-27T00:23:08.703Z",
+    "usageUsd": 0.15,
+    "candidates": [
+      {
+        "file": "sheet-1-a-0.png",
+        "sha256": "fc7e8a74a6a51b2074b2bcc1bed43cf3122a105d0ce7bee16f0efaea7cacaa9e",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "file": "sheet-1-a-1.png",
+        "sha256": "fc7e8a74a6a51b2074b2bcc1bed43cf3122a105d0ce7bee16f0efaea7cacaa9e",
+        "width": 512,
+        "height": 512
+      }
+    ]
+  },
+  "sheet-2-a": {
+    "id": "sheet-2-a",
+    "status": "DONE",
+    "endpoint": "edit-images-v2",
+    "jobId": "a99795c1-c11e-487a-89a1-2bac31301188",
+    "submittedAt": "2026-12-27T00:23:08.924Z",
+    "request": {
+      "endpoint": "edit-images-v2",
+      "layers": [
+        {
+          "source": "fragments/class-town-sheet.txt",
+          "text": "Repaint every building in this sprite sheet. Keep each building in exactly the same place, size, shape, viewing angle and design, including the small figures and props beside them. Lit walls on the left, cool shaded walls on the right. Keep the background flat pure magenta #ff00ff with nothing on it: no ground, no grass, no shadows on the background."
+        },
+        {
+          "source": "fragments/town-painted-moonlit.txt",
+          "text": "Richly detailed painterly 16-bit pixel art with many tones and fine pixel clusters, like a classic 1990s fantasy strategy game town screen; night, cold pale moonlight from the upper left, long soft shadows to the right; dark but clearly readable; no flat colour areas, no thick black outlines."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Night light: moon-bleached blue-grey stone (#a9afc6 lit, #5c6180 shaded) with individual worn blocks, slate shingle roofs in rich violet (#8a62b8 lit, #4c3174 shaded) with pale lilac moonlit edges, ivory bone and marble, weathered grey-brown timber; windows glowing bright green (#8dffb0) or warm amber, their light spilling on the sills. Lit faces clearly lighter than mid grey."
+        }
+      ],
+      "edit_images": [
+        "file art/refs/town-panorama/undead/sheet-2.png sha256 eaa32c922d4a8d6cbece9c477b59160f13f92be65e2531c91dea8d8351c41141"
+      ],
+      "method": "edit_with_text",
+      "image_size": {
+        "width": 512,
+        "height": 512
+      },
+      "seed": 27712,
+      "no_background": false,
+      "description": "Repaint every building in this sprite sheet. Keep each building in exactly the same place, size, shape, viewing angle and design, including the small figures and props beside them. Lit walls on the left, cool shaded walls on the right. Keep the background flat pure magenta #ff00ff with nothing on it: no ground, no grass, no shadows on the background. Richly detailed painterly 16-bit pixel art with many tones and fine pixel clusters, like a classic 1990s fantasy strategy game town screen; night, cold pale moonlight from the upper left, long soft shadows to the right; dark but clearly readable; no flat colour areas, no thick black outlines. Night light: moon-bleached blue-grey stone (#a9afc6 lit, #5c6180 shaded) with individual worn blocks, slate shingle roofs in rich violet (#8a62b8 lit, #4c3174 shaded) with pale lilac moonlit edges, ivory bone and marble, weathered grey-brown timber; windows glowing bright green (#8dffb0) or warm amber, their light spilling on the sills. Lit faces clearly lighter than mid grey."
+    },
+    "at": "2026-12-27T00:23:44.933Z",
+    "usageUsd": 0.15,
+    "candidates": [
+      {
+        "file": "sheet-2-a-0.png",
+        "sha256": "0fc90a6a7a2db0c8a53e0bed2f2c7a34494f43f18862a5a38184fd2566ac7a5c",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "file": "sheet-2-a-1.png",
+        "sha256": "0fc90a6a7a2db0c8a53e0bed2f2c7a34494f43f18862a5a38184fd2566ac7a5c",
+        "width": 512,
+        "height": 512
+      }
+    ]
+  },
+  "land-b": {
+    "id": "land-b",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "8aa18887-04a0-464c-b724-cf405b934348",
+    "submittedAt": "2026-12-27T00:25:18.698Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/class-town-land.txt",
+          "text": "Repaint reference image 1 as a town-site landscape seen from a high viewpoint, with exactly the same layout: every bare trodden earth plot, the dirt roads joining them, the round paved square, the river, the woods and the cliff stay in the same places at the same sizes. Every plot is flat empty trampled earth."
+        },
+        {
+          "source": "fragments/town-painted-moonlit.txt",
+          "text": "Richly detailed painterly 16-bit pixel art with many tones and fine pixel clusters, like a classic 1990s fantasy strategy game town screen; night, cold pale moonlight from the upper left, long soft shadows to the right; dark but clearly readable; no flat colour areas, no thick black outlines."
+        },
+        {
+          "source": "recipe subject",
+          "text": "A haunted churchyard valley at night: a huge pale cratered full moon (#f4f0dc) low in a violet sky (#1a1838 to #b98bb4) with drifting moonlit clouds and stars, a soft glow round it; a slow dark river (#38406e) winds from the back left to the front left corner, the moon glittering on it, a small arched stone bridge across it; at the right a long broken ridge of jagged blue-violet rock (#c0bfdc, #8c89ad, #3b385c) with rugged, deeply cracked cliffs, fallen boulders at their foot and two empty plots on its top; far purple mountains. Dim teal-green meadow (#6d8f80, #3f5d5a) of fine grass blades, tilted gravestones, iron crosses, brambles, toadstools and pale flowers between the plots; plots and paths of worn mauve-grey earth (#a295a8, #716580) with pebbles; thin mist lies in the hollows, never over a plot; crooked bare black trees only at the edges. Empty plots only: no buildings, no people, no text, no frame."
+        }
+      ],
+      "style_image": {
+        "source": "file art/refs/town-panorama/painted-style.png sha256 bcd5be626ab2b8cadf8cddb0997f8b9c73a00174e33ad0cc8eb99b7ec7dab0bf",
+        "usage": "Painting technique only: fine pixel detail, grass texture, rock shading. Not its colours, light or layout"
+      },
+      "reference_images": [
+        {
+          "source": "file art/refs/town-panorama/undead/sketch.png sha256 58dae508eebf3c03ec9a64d74495719e6ac31e999e3170197baed5fc4f503a88",
+          "usage": "Layout to follow: every path, plot, the paved square, the rock ridge, the river, the bridge, the moon and the bare trees stay in the same places; every surface is repainted with richer detail and light"
+        }
+      ],
+      "image_size": {
+        "width": 784,
+        "height": 336
+      },
+      "no_background": false,
+      "seed": 27702,
+      "style_options": {
+        "color_palette": false,
+        "outline": true,
+        "detail": true,
+        "shading": true
+      },
+      "description": "Repaint reference image 1 as a town-site landscape seen from a high viewpoint, with exactly the same layout: every bare trodden earth plot, the dirt roads joining them, the round paved square, the river, the woods and the cliff stay in the same places at the same sizes. Every plot is flat empty trampled earth. Richly detailed painterly 16-bit pixel art with many tones and fine pixel clusters, like a classic 1990s fantasy strategy game town screen; night, cold pale moonlight from the upper left, long soft shadows to the right; dark but clearly readable; no flat colour areas, no thick black outlines. A haunted churchyard valley at night: a huge pale cratered full moon (#f4f0dc) low in a violet sky (#1a1838 to #b98bb4) with drifting moonlit clouds and stars, a soft glow round it; a slow dark river (#38406e) winds from the back left to the front left corner, the moon glittering on it, a small arched stone bridge across it; at the right a long broken ridge of jagged blue-violet rock (#c0bfdc, #8c89ad, #3b385c) with rugged, deeply cracked cliffs, fallen boulders at their foot and two empty plots on its top; far purple mountains. Dim teal-green meadow (#6d8f80, #3f5d5a) of fine grass blades, tilted gravestones, iron crosses, brambles, toadstools and pale flowers between the plots; plots and paths of worn mauve-grey earth (#a295a8, #716580) with pebbles; thin mist lies in the hollows, never over a plot; crooked bare black trees only at the edges. Empty plots only: no buildings, no people, no text, no frame."
+    },
+    "at": "2026-12-27T00:26:16.148Z",
+    "usageUsd": 0.15,
+    "candidates": [
+      {
+        "file": "land-b-0.png",
+        "sha256": "7243adb822ea3bb755320e1533348a8ea9971eb93e6f277c561d95372e950174",
+        "width": 784,
+        "height": 336
+      }
+    ]
+  },
+  "land-c": {
+    "id": "land-c",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "f56d6772-dea2-4fed-97be-aa0cb6561d78",
+    "submittedAt": "2026-12-27T00:33:08.164Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/class-town-land.txt",
+          "text": "Repaint reference image 1 as a town-site landscape seen from a high viewpoint, with exactly the same layout: every bare trodden earth plot, the dirt roads joining them, the round paved square, the river, the woods and the cliff stay in the same places at the same sizes. Every plot is flat empty trampled earth."
+        },
+        {
+          "source": "fragments/town-painted-moonlit.txt",
+          "text": "Richly detailed painterly 16-bit pixel art with many tones and fine pixel clusters, like a classic 1990s fantasy strategy game town screen; night, cold pale moonlight from the upper left, long soft shadows to the right; dark but clearly readable; no flat colour areas, no thick black outlines."
+        },
+        {
+          "source": "recipe subject",
+          "text": "The same haunted churchyard valley at night, every surface painted richly by hand. The cliff becomes a natural broken rock face: irregular slabs of very different sizes, deep slanting fissures, jutting ledges, overhangs, scree and fallen boulders at its foot, moss and hanging roots, deep violet shadows (#272048, #4a3f74) and a thin cold moonlit edge (#cfd3f2) on the upper left of each slab; no repeating blocks, no columns, no brickwork. The meadow is wet night grass (#6f9484, #4c6f68, #2f4c50) in clumps and tufts of fine blades with dew glints, dead leaves, ferns, brambles, pale flowers, toadstools, tilted gravestones; soft drifts of pale blue ground mist in the hollows, never over a plot. The river is slow dark water (#2b3163, #46508c) with ripples, reflections of the sky and moonlight glittering in broken silver strokes all the way down to the front corner, reeds and stones along its banks. Plots and paths are worn grey-violet earth (#9a8ea4, #736882) with footprints, gravel and leaves, their rims soft and ragged where the grass creeps in, no hard outline. Huge pale cratered moon (#f4f0dc) with a soft glow, violet sky (#1a1838 to #b98bb4), moonlit clouds, stars, far purple mountains. Bright full-moon night: everything clearly visible, middle values, never murky. Empty plots only: no buildings, no people, no text, no frame."
+        }
+      ],
+      "style_image": {
+        "source": "file art/refs/town-panorama/painted-style.png sha256 bcd5be626ab2b8cadf8cddb0997f8b9c73a00174e33ad0cc8eb99b7ec7dab0bf",
+        "usage": "Painting technique only: fine pixel detail, grass texture, rock shading. Not its colours, light or layout"
+      },
+      "reference_images": [
+        {
+          "source": "take town-painted-undead/land-b#0 sha256 7243adb822ea3bb755320e1533348a8ea9971eb93e6f277c561d95372e950174",
+          "usage": "The landscape to repaint: keep every plot, path, the paved square, the river, the bridge, the moon, the trees and the outline of the ridge in exactly the same place and size; its rock, grass, water and earth surfaces are rough placeholders to be painted anew"
+        }
+      ],
+      "image_size": {
+        "width": 784,
+        "height": 336
+      },
+      "no_background": false,
+      "seed": 27703,
+      "style_options": {
+        "color_palette": false,
+        "outline": true,
+        "detail": true,
+        "shading": true
+      },
+      "description": "Repaint reference image 1 as a town-site landscape seen from a high viewpoint, with exactly the same layout: every bare trodden earth plot, the dirt roads joining them, the round paved square, the river, the woods and the cliff stay in the same places at the same sizes. Every plot is flat empty trampled earth. Richly detailed painterly 16-bit pixel art with many tones and fine pixel clusters, like a classic 1990s fantasy strategy game town screen; night, cold pale moonlight from the upper left, long soft shadows to the right; dark but clearly readable; no flat colour areas, no thick black outlines. The same haunted churchyard valley at night, every surface painted richly by hand. The cliff becomes a natural broken rock face: irregular slabs of very different sizes, deep slanting fissures, jutting ledges, overhangs, scree and fallen boulders at its foot, moss and hanging roots, deep violet shadows (#272048, #4a3f74) and a thin cold moonlit edge (#cfd3f2) on the upper left of each slab; no repeating blocks, no columns, no brickwork. The meadow is wet night grass (#6f9484, #4c6f68, #2f4c50) in clumps and tufts of fine blades with dew glints, dead leaves, ferns, brambles, pale flowers, toadstools, tilted gravestones; soft drifts of pale blue ground mist in the hollows, never over a plot. The river is slow dark water (#2b3163, #46508c) with ripples, reflections of the sky and moonlight glittering in broken silver strokes all the way down to the front corner, reeds and stones along its banks. Plots and paths are worn grey-violet earth (#9a8ea4, #736882) with footprints, gravel and leaves, their rims soft and ragged where the grass creeps in, no hard outline. Huge pale cratered moon (#f4f0dc) with a soft glow, violet sky (#1a1838 to #b98bb4), moonlit clouds, stars, far purple mountains. Bright full-moon night: everything clearly visible, middle values, never murky. Empty plots only: no buildings, no people, no text, no frame."
+    },
+    "at": "2026-12-27T00:34:10.126Z",
+    "usageUsd": 0.15,
+    "candidates": [
+      {
+        "file": "land-c-0.png",
+        "sha256": "e56d95cecb9ab7cf833b7bc2e95355ef1657789a8941b0adabcd402e510f32cd",
+        "width": 784,
+        "height": 336
+      }
+    ]
+  }
+}

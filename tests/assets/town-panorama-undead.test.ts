@@ -1,12 +1,16 @@
 import { describe, expect, it } from "vitest";
+import { assetByKey } from "../../src/assets/manifest";
 import {
   PANORAMA_ASSETS,
   panoramaLayout,
   panoramaScene,
+  panoramaSize,
+  slotAnchor,
+  slotPlot,
 } from "../../src/assets/town-panorama";
 
 /**
- * Bead bzc.267: the Restless's town panorama. The checks every layout
+ * Beads bzc.267 and bzc.277: the Restless's town panorama, painted. The checks every layout
  * must pass are in town-panorama.test.ts; these are the Restless's own.
  */
 describe("Restless town panorama", () => {
@@ -47,5 +51,60 @@ describe("Restless town panorama", () => {
       "panorama-undead-tavern",
       "panorama-undead-village-hall",
     ]);
+  });
+
+  it("keeps every building clear of the edges the screen may cut", () => {
+    const { w, h } = panoramaSize(restless);
+    for (const slot of restless.slots) {
+      const { x, y } = slotAnchor(restless, slot);
+      expect(y, slot.id).toBeLessThanOrEqual(h - 20);
+      for (const stage of slot.stages) {
+        const [sw, sh] = restless.sprites[stage.sprite ?? ""]!;
+        expect(x - sw / 2, stage.building).toBeGreaterThanOrEqual(12);
+        expect(x + sw / 2, stage.building).toBeLessThanOrEqual(w - 12);
+        expect(y - sh, stage.building).toBeGreaterThanOrEqual(6);
+      }
+    }
+  });
+
+  it("stands each inland building on the plot painted for it", () => {
+    for (const slot of restless.slots) {
+      if (slot.coastal === true) continue;
+      expect(slot.plot, slot.id).toBeDefined();
+      const { x, y } = slotAnchor(restless, slot);
+      const p = slotPlot(restless, slot);
+      expect(Math.abs(x - p.cx), slot.id).toBeLessThanOrEqual(4);
+      expect(y, slot.id).toBeGreaterThan(p.cy);
+      expect(y, slot.id).toBeLessThanOrEqual(p.cy + p.ry + 8);
+    }
+  });
+
+  it("hides no building by more than a third in a full town", () => {
+    const pieces = panoramaScene(
+      restless,
+      restless.slots.flatMap((s) => s.stages.map((x) => x.building)),
+      { coastal: true },
+    ).map((p) => {
+      const { w, h } = assetByKey(p.key);
+      return { ...p, w, h, left: p.x - w / 2, top: p.y - h };
+    });
+    // By boxes, so the true share hidden is smaller.
+    pieces.forEach((back, i) => {
+      const fronts = pieces.slice(i + 1);
+      let hidden = 0;
+      for (let y = back.top; y < back.top + back.h; y += 1)
+        for (let x = back.left; x < back.left + back.w; x += 1)
+          if (
+            fronts.some(
+              (f) =>
+                x >= f.left &&
+                x < f.left + f.w &&
+                y >= f.top &&
+                y < f.top + f.h,
+            )
+          )
+            hidden += 1;
+      expect(hidden / (back.w * back.h), back.building).toBeLessThan(1 / 3);
+    });
   });
 });

@@ -1,0 +1,3161 @@
+{
+  "set": "town-painted-undead",
+  "bead": "border_marches-bzc.277",
+  "class": "towns",
+  "exploration": false,
+  "_doc": "The Restless's painted town panorama: a moonlit churchyard valley repainted from the layout sketch (art/town-sites/undead.json) and every building repainted in place on two magenta sheets, cut back into sprites by the outputs (crop, key, trim; printed by tools/art/town-painted.mjs outputs). Class contract: docs/art/classes/towns.md, 'Painted panoramas'. Recipes are never edited after generation: add a new id (new seed) instead.",
+  "shared": {
+    "sketch": [
+      {
+        "file": "art/refs/town-panorama/undead/sketch.png",
+        "usage": "Exact layout and colours to follow: keep every dirt path, bare earth plot, the paved square, the rock ridge, the river, the bridge, the moon and the bare trees in the same places"
+      }
+    ],
+    "style": {
+      "file": "art/refs/town-panorama/painted-style.png",
+      "usage": "Painting technique only: fine pixel detail, grass texture, rock shading. Not its colours, light or layout"
+    },
+    "nightOptions": {
+      "color_palette": false,
+      "outline": true,
+      "detail": true,
+      "shading": true
+    },
+    "sheet1": {
+      "file": "art/refs/town-panorama/undead/sheet-1.png"
+    },
+    "sheet2": {
+      "file": "art/refs/town-panorama/undead/sheet-2.png"
+    },
+    "restlessBuild": "Night light: moon-bleached blue-grey stone (#a9afc6 lit, #5c6180 shaded) with individual worn blocks, slate shingle roofs in rich violet (#8a62b8 lit, #4c3174 shaded) with pale lilac moonlit edges, ivory bone and marble, weathered grey-brown timber; windows glowing bright green (#8dffb0) or warm amber, their light spilling on the sills. Lit faces clearly lighter than mid grey.",
+    "sketch2": [
+      {
+        "file": "art/refs/town-panorama/undead/sketch.png",
+        "usage": "Layout to follow: every path, plot, the paved square, the rock ridge, the river, the bridge, the moon and the bare trees stay in the same places; every surface is repainted with richer detail and light"
+      }
+    ]
+  },
+  "defaults": {
+    "endpoint": "edit-images-v2",
+    "fragments": [
+      "class-town-sheet",
+      "town-painted-moonlit"
+    ],
+    "noBackground": false,
+    "width": 512,
+    "height": 512
+  },
+  "recipes": [
+    {
+      "id": "land-a",
+      "concept": "LANDSCAPE from the sketch",
+      "endpoint": "generate-image-v2",
+      "width": 784,
+      "height": 336,
+      "seed": 27701,
+      "fragments": [
+        "class-town-land",
+        "town-painted-moonlit"
+      ],
+      "references": "@sketch",
+      "styleImage": "@style",
+      "styleOptions": "@nightOptions",
+      "subject": "A haunted churchyard valley at night: a huge pale cratered full moon (#f4f0dc) low in a violet sky (#1d1a42 to #b184ad) with thin moonlit clouds and stars; a slow dark river (#38406e) winds from the back left to the front left corner, the moon glittering on it, an old arched stone bridge across it; at the right a long broken ridge of jagged blue-violet rock (#a7a5c6, #67648a, #3a375a) with sheer cracked cliffs and two empty plots on its top; far purple mountains. Dim teal-green grass (#56766f, #365152) with fine blades, tilted gravestones, dead brambles, toadstools and pale flowers between the plots; plots and paths of mauve-grey earth (#8d8099); thin mist lies in the hollows, never over a plot; crooked bare black trees only at the edges. Empty plots only: no buildings, no people, no text, no frame."
+    },
+    {
+      "id": "land-b",
+      "concept": "LANDSCAPE from the finer sketch (grass, rock and earth in many tones): land-a kept the first sketch's flat patches",
+      "endpoint": "generate-image-v2",
+      "width": 784,
+      "height": 336,
+      "seed": 27702,
+      "fragments": [
+        "class-town-land",
+        "town-painted-moonlit"
+      ],
+      "references": "@sketch2",
+      "styleImage": "@style",
+      "styleOptions": "@nightOptions",
+      "subject": "A haunted churchyard valley at night: a huge pale cratered full moon (#f4f0dc) low in a violet sky (#1a1838 to #b98bb4) with drifting moonlit clouds and stars, a soft glow round it; a slow dark river (#38406e) winds from the back left to the front left corner, the moon glittering on it, a small arched stone bridge across it; at the right a long broken ridge of jagged blue-violet rock (#c0bfdc, #8c89ad, #3b385c) with rugged, deeply cracked cliffs, fallen boulders at their foot and two empty plots on its top; far purple mountains. Dim teal-green meadow (#6d8f80, #3f5d5a) of fine grass blades, tilted gravestones, iron crosses, brambles, toadstools and pale flowers between the plots; plots and paths of worn mauve-grey earth (#a295a8, #716580) with pebbles; thin mist lies in the hollows, never over a plot; crooked bare black trees only at the edges. Empty plots only: no buildings, no people, no text, no frame."
+    },
+    {
+      "id": "land-c",
+      "concept": "LANDSCAPE: land-b repainted with natural surfaces (its ridge repeats the sketch's rock cells, its grass and river are flat)",
+      "endpoint": "generate-image-v2",
+      "width": 784,
+      "height": 336,
+      "seed": 27703,
+      "fragments": [
+        "class-town-land",
+        "town-painted-moonlit"
+      ],
+      "references": [
+        {
+          "take": "land-b#0",
+          "usage": "The landscape to repaint: keep every plot, path, the paved square, the river, the bridge, the moon, the trees and the outline of the ridge in exactly the same place and size; its rock, grass, water and earth surfaces are rough placeholders to be painted anew"
+        }
+      ],
+      "styleImage": "@style",
+      "styleOptions": "@nightOptions",
+      "subject": "The same haunted churchyard valley at night, every surface painted richly by hand. The cliff becomes a natural broken rock face: irregular slabs of very different sizes, deep slanting fissures, jutting ledges, overhangs, scree and fallen boulders at its foot, moss and hanging roots, deep violet shadows (#272048, #4a3f74) and a thin cold moonlit edge (#cfd3f2) on the upper left of each slab; no repeating blocks, no columns, no brickwork. The meadow is wet night grass (#6f9484, #4c6f68, #2f4c50) in clumps and tufts of fine blades with dew glints, dead leaves, ferns, brambles, pale flowers, toadstools, tilted gravestones; soft drifts of pale blue ground mist in the hollows, never over a plot. The river is slow dark water (#2b3163, #46508c) with ripples, reflections of the sky and moonlight glittering in broken silver strokes all the way down to the front corner, reeds and stones along its banks. Plots and paths are worn grey-violet earth (#9a8ea4, #736882) with footprints, gravel and leaves, their rims soft and ragged where the grass creeps in, no hard outline. Huge pale cratered moon (#f4f0dc) with a soft glow, violet sky (#1a1838 to #b98bb4), moonlit clouds, stars, far purple mountains. Bright full-moon night: everything clearly visible, middle values, never murky. Empty plots only: no buildings, no people, no text, no frame."
+    },
+    {
+      "id": "sheet-1-a",
+      "concept": "SHEET 1: fort, guild, halls",
+      "seed": 27711,
+      "edit": "@sheet1",
+      "subject": "@restlessBuild"
+    },
+    {
+      "id": "sheet-2-a",
+      "concept": "SHEET 2: dwellings, drills, market, harbour",
+      "seed": 27712,
+      "edit": "@sheet2",
+      "subject": "@restlessBuild"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "public/assets/towns/panorama/undead/panorama.png",
+      "from": "land-b#0",
+      "steps": [
+        {
+          "op": "edits",
+          "pixels": [
+            [
+              137,
+              168,
+              "#5a5f9c"
+            ],
+            [
+              140,
+              168,
+              "#5a5f9c"
+            ],
+            [
+              141,
+              168,
+              "#5a5f9c"
+            ],
+            [
+              142,
+              168,
+              "#5a5f9c"
+            ],
+            [
+              138,
+              168,
+              "#c9c6ee"
+            ],
+            [
+              139,
+              168,
+              "#9a97cf"
+            ],
+            [
+              141,
+              170,
+              "#2f2f5e"
+            ],
+            [
+              142,
+              170,
+              "#2f2f5e"
+            ],
+            [
+              143,
+              170,
+              "#2f2f5e"
+            ],
+            [
+              144,
+              170,
+              "#2f2f5e"
+            ],
+            [
+              145,
+              170,
+              "#2f2f5e"
+            ],
+            [
+              146,
+              170,
+              "#2f2f5e"
+            ],
+            [
+              147,
+              170,
+              "#2f2f5e"
+            ],
+            [
+              148,
+              170,
+              "#2f2f5e"
+            ],
+            [
+              149,
+              170,
+              "#2f2f5e"
+            ],
+            [
+              150,
+              170,
+              "#2f2f5e"
+            ],
+            [
+              151,
+              170,
+              "#2f2f5e"
+            ],
+            [
+              152,
+              170,
+              "#2f2f5e"
+            ],
+            [
+              153,
+              170,
+              "#2f2f5e"
+            ],
+            [
+              139,
+              170,
+              "#5a5f9c"
+            ],
+            [
+              140,
+              170,
+              "#5a5f9c"
+            ],
+            [
+              137,
+              172,
+              "#2f2f5e"
+            ],
+            [
+              138,
+              172,
+              "#2f2f5e"
+            ],
+            [
+              139,
+              172,
+              "#2f2f5e"
+            ],
+            [
+              140,
+              172,
+              "#2f2f5e"
+            ],
+            [
+              141,
+              172,
+              "#2f2f5e"
+            ],
+            [
+              148,
+              174,
+              "#2f2f5e"
+            ],
+            [
+              149,
+              174,
+              "#2f2f5e"
+            ],
+            [
+              150,
+              174,
+              "#2f2f5e"
+            ],
+            [
+              151,
+              174,
+              "#2f2f5e"
+            ],
+            [
+              152,
+              174,
+              "#2f2f5e"
+            ],
+            [
+              153,
+              174,
+              "#2f2f5e"
+            ],
+            [
+              154,
+              174,
+              "#2f2f5e"
+            ],
+            [
+              151,
+              176,
+              "#5a5f9c"
+            ],
+            [
+              152,
+              176,
+              "#5a5f9c"
+            ],
+            [
+              153,
+              176,
+              "#5a5f9c"
+            ],
+            [
+              154,
+              176,
+              "#5a5f9c"
+            ],
+            [
+              155,
+              176,
+              "#5a5f9c"
+            ],
+            [
+              156,
+              176,
+              "#5a5f9c"
+            ],
+            [
+              157,
+              176,
+              "#5a5f9c"
+            ],
+            [
+              158,
+              176,
+              "#5a5f9c"
+            ],
+            [
+              159,
+              176,
+              "#5a5f9c"
+            ],
+            [
+              160,
+              176,
+              "#5a5f9c"
+            ],
+            [
+              161,
+              176,
+              "#5a5f9c"
+            ],
+            [
+              142,
+              178,
+              "#4b5190"
+            ],
+            [
+              143,
+              178,
+              "#4b5190"
+            ],
+            [
+              144,
+              178,
+              "#4b5190"
+            ],
+            [
+              145,
+              178,
+              "#4b5190"
+            ],
+            [
+              146,
+              178,
+              "#4b5190"
+            ],
+            [
+              147,
+              178,
+              "#4b5190"
+            ],
+            [
+              148,
+              178,
+              "#4b5190"
+            ],
+            [
+              149,
+              178,
+              "#4b5190"
+            ],
+            [
+              150,
+              178,
+              "#4b5190"
+            ],
+            [
+              151,
+              178,
+              "#4b5190"
+            ],
+            [
+              149,
+              180,
+              "#5a5f9c"
+            ],
+            [
+              154,
+              180,
+              "#5a5f9c"
+            ],
+            [
+              155,
+              180,
+              "#5a5f9c"
+            ],
+            [
+              156,
+              180,
+              "#5a5f9c"
+            ],
+            [
+              157,
+              180,
+              "#5a5f9c"
+            ],
+            [
+              158,
+              180,
+              "#5a5f9c"
+            ],
+            [
+              159,
+              180,
+              "#5a5f9c"
+            ],
+            [
+              160,
+              180,
+              "#5a5f9c"
+            ],
+            [
+              150,
+              180,
+              "#c9c6ee"
+            ],
+            [
+              151,
+              180,
+              "#c9c6ee"
+            ],
+            [
+              152,
+              180,
+              "#c9c6ee"
+            ],
+            [
+              153,
+              180,
+              "#9a97cf"
+            ],
+            [
+              142,
+              180,
+              "#4b5190"
+            ],
+            [
+              143,
+              180,
+              "#4b5190"
+            ],
+            [
+              144,
+              180,
+              "#4b5190"
+            ],
+            [
+              145,
+              180,
+              "#4b5190"
+            ],
+            [
+              146,
+              180,
+              "#4b5190"
+            ],
+            [
+              147,
+              180,
+              "#4b5190"
+            ],
+            [
+              148,
+              180,
+              "#4b5190"
+            ],
+            [
+              143,
+              183,
+              "#2f2f5e"
+            ],
+            [
+              144,
+              183,
+              "#2f2f5e"
+            ],
+            [
+              145,
+              183,
+              "#2f2f5e"
+            ],
+            [
+              146,
+              183,
+              "#2f2f5e"
+            ],
+            [
+              141,
+              185,
+              "#5a5f9c"
+            ],
+            [
+              144,
+              185,
+              "#5a5f9c"
+            ],
+            [
+              142,
+              185,
+              "#c9c6ee"
+            ],
+            [
+              143,
+              185,
+              "#c9c6ee"
+            ],
+            [
+              149,
+              187,
+              "#4b5190"
+            ],
+            [
+              150,
+              187,
+              "#4b5190"
+            ],
+            [
+              151,
+              187,
+              "#4b5190"
+            ],
+            [
+              152,
+              187,
+              "#4b5190"
+            ],
+            [
+              153,
+              187,
+              "#4b5190"
+            ],
+            [
+              154,
+              187,
+              "#4b5190"
+            ],
+            [
+              155,
+              187,
+              "#4b5190"
+            ],
+            [
+              156,
+              187,
+              "#4b5190"
+            ],
+            [
+              157,
+              187,
+              "#4b5190"
+            ],
+            [
+              158,
+              187,
+              "#4b5190"
+            ],
+            [
+              159,
+              187,
+              "#4b5190"
+            ],
+            [
+              156,
+              190,
+              "#2f2f5e"
+            ],
+            [
+              157,
+              190,
+              "#2f2f5e"
+            ],
+            [
+              158,
+              190,
+              "#2f2f5e"
+            ],
+            [
+              159,
+              190,
+              "#2f2f5e"
+            ],
+            [
+              160,
+              190,
+              "#2f2f5e"
+            ],
+            [
+              161,
+              190,
+              "#2f2f5e"
+            ],
+            [
+              162,
+              190,
+              "#2f2f5e"
+            ],
+            [
+              155,
+              192,
+              "#5a5f9c"
+            ],
+            [
+              159,
+              192,
+              "#5a5f9c"
+            ],
+            [
+              160,
+              192,
+              "#5a5f9c"
+            ],
+            [
+              161,
+              192,
+              "#5a5f9c"
+            ],
+            [
+              162,
+              192,
+              "#5a5f9c"
+            ],
+            [
+              163,
+              192,
+              "#5a5f9c"
+            ],
+            [
+              156,
+              192,
+              "#c9c6ee"
+            ],
+            [
+              157,
+              192,
+              "#c9c6ee"
+            ],
+            [
+              158,
+              192,
+              "#c9c6ee"
+            ],
+            [
+              164,
+              192,
+              "#2f2f5e"
+            ],
+            [
+              158,
+              194,
+              "#5a5f9c"
+            ],
+            [
+              159,
+              194,
+              "#5a5f9c"
+            ],
+            [
+              160,
+              194,
+              "#5a5f9c"
+            ],
+            [
+              161,
+              194,
+              "#5a5f9c"
+            ],
+            [
+              162,
+              194,
+              "#5a5f9c"
+            ],
+            [
+              163,
+              194,
+              "#5a5f9c"
+            ],
+            [
+              164,
+              194,
+              "#5a5f9c"
+            ],
+            [
+              165,
+              194,
+              "#5a5f9c"
+            ],
+            [
+              166,
+              194,
+              "#5a5f9c"
+            ],
+            [
+              146,
+              197,
+              "#5a5f9c"
+            ],
+            [
+              151,
+              197,
+              "#5a5f9c"
+            ],
+            [
+              152,
+              197,
+              "#5a5f9c"
+            ],
+            [
+              153,
+              197,
+              "#5a5f9c"
+            ],
+            [
+              154,
+              197,
+              "#5a5f9c"
+            ],
+            [
+              155,
+              197,
+              "#5a5f9c"
+            ],
+            [
+              156,
+              197,
+              "#5a5f9c"
+            ],
+            [
+              157,
+              197,
+              "#5a5f9c"
+            ],
+            [
+              158,
+              197,
+              "#5a5f9c"
+            ],
+            [
+              147,
+              197,
+              "#9a97cf"
+            ],
+            [
+              148,
+              197,
+              "#c9c6ee"
+            ],
+            [
+              149,
+              197,
+              "#9a97cf"
+            ],
+            [
+              150,
+              197,
+              "#9a97cf"
+            ],
+            [
+              143,
+              199,
+              "#5a5f9c"
+            ],
+            [
+              144,
+              199,
+              "#5a5f9c"
+            ],
+            [
+              145,
+              199,
+              "#5a5f9c"
+            ],
+            [
+              146,
+              199,
+              "#5a5f9c"
+            ],
+            [
+              147,
+              199,
+              "#5a5f9c"
+            ],
+            [
+              148,
+              199,
+              "#5a5f9c"
+            ],
+            [
+              149,
+              199,
+              "#5a5f9c"
+            ],
+            [
+              150,
+              199,
+              "#5a5f9c"
+            ],
+            [
+              151,
+              199,
+              "#5a5f9c"
+            ],
+            [
+              152,
+              199,
+              "#5a5f9c"
+            ],
+            [
+              153,
+              199,
+              "#5a5f9c"
+            ],
+            [
+              154,
+              199,
+              "#2f2f5e"
+            ],
+            [
+              155,
+              199,
+              "#2f2f5e"
+            ],
+            [
+              156,
+              199,
+              "#2f2f5e"
+            ],
+            [
+              157,
+              199,
+              "#2f2f5e"
+            ],
+            [
+              158,
+              199,
+              "#2f2f5e"
+            ],
+            [
+              159,
+              199,
+              "#2f2f5e"
+            ],
+            [
+              160,
+              199,
+              "#2f2f5e"
+            ],
+            [
+              161,
+              199,
+              "#2f2f5e"
+            ],
+            [
+              156,
+              201,
+              "#5a5f9c"
+            ],
+            [
+              157,
+              201,
+              "#5a5f9c"
+            ],
+            [
+              158,
+              201,
+              "#5a5f9c"
+            ],
+            [
+              159,
+              201,
+              "#5a5f9c"
+            ],
+            [
+              160,
+              201,
+              "#5a5f9c"
+            ],
+            [
+              161,
+              201,
+              "#5a5f9c"
+            ],
+            [
+              162,
+              201,
+              "#5a5f9c"
+            ],
+            [
+              146,
+              204,
+              "#2f2f5e"
+            ],
+            [
+              147,
+              204,
+              "#2f2f5e"
+            ],
+            [
+              148,
+              204,
+              "#2f2f5e"
+            ],
+            [
+              149,
+              204,
+              "#2f2f5e"
+            ],
+            [
+              121,
+              262,
+              "#5a5f9c"
+            ],
+            [
+              124,
+              262,
+              "#5a5f9c"
+            ],
+            [
+              122,
+              262,
+              "#9a97cf"
+            ],
+            [
+              123,
+              262,
+              "#9a97cf"
+            ],
+            [
+              135,
+              262,
+              "#2f2f5e"
+            ],
+            [
+              136,
+              262,
+              "#2f2f5e"
+            ],
+            [
+              137,
+              262,
+              "#2f2f5e"
+            ],
+            [
+              138,
+              262,
+              "#2f2f5e"
+            ],
+            [
+              139,
+              262,
+              "#2f2f5e"
+            ],
+            [
+              121,
+              264,
+              "#2f2f5e"
+            ],
+            [
+              122,
+              264,
+              "#2f2f5e"
+            ],
+            [
+              123,
+              264,
+              "#2f2f5e"
+            ],
+            [
+              124,
+              264,
+              "#2f2f5e"
+            ],
+            [
+              125,
+              264,
+              "#2f2f5e"
+            ],
+            [
+              126,
+              264,
+              "#2f2f5e"
+            ],
+            [
+              127,
+              264,
+              "#2f2f5e"
+            ],
+            [
+              128,
+              264,
+              "#2f2f5e"
+            ],
+            [
+              129,
+              264,
+              "#2f2f5e"
+            ],
+            [
+              130,
+              264,
+              "#2f2f5e"
+            ],
+            [
+              131,
+              264,
+              "#2f2f5e"
+            ],
+            [
+              132,
+              264,
+              "#2f2f5e"
+            ],
+            [
+              133,
+              264,
+              "#5a5f9c"
+            ],
+            [
+              136,
+              264,
+              "#5a5f9c"
+            ],
+            [
+              137,
+              264,
+              "#5a5f9c"
+            ],
+            [
+              134,
+              264,
+              "#c9c6ee"
+            ],
+            [
+              135,
+              264,
+              "#c9c6ee"
+            ],
+            [
+              119,
+              267,
+              "#5a5f9c"
+            ],
+            [
+              124,
+              267,
+              "#5a5f9c"
+            ],
+            [
+              125,
+              267,
+              "#5a5f9c"
+            ],
+            [
+              126,
+              267,
+              "#5a5f9c"
+            ],
+            [
+              127,
+              267,
+              "#5a5f9c"
+            ],
+            [
+              128,
+              267,
+              "#5a5f9c"
+            ],
+            [
+              129,
+              267,
+              "#5a5f9c"
+            ],
+            [
+              130,
+              267,
+              "#5a5f9c"
+            ],
+            [
+              131,
+              267,
+              "#5a5f9c"
+            ],
+            [
+              120,
+              267,
+              "#9a97cf"
+            ],
+            [
+              121,
+              267,
+              "#c9c6ee"
+            ],
+            [
+              122,
+              267,
+              "#c9c6ee"
+            ],
+            [
+              123,
+              267,
+              "#9a97cf"
+            ],
+            [
+              132,
+              267,
+              "#2f2f5e"
+            ],
+            [
+              133,
+              267,
+              "#2f2f5e"
+            ],
+            [
+              134,
+              267,
+              "#2f2f5e"
+            ],
+            [
+              135,
+              267,
+              "#2f2f5e"
+            ],
+            [
+              136,
+              267,
+              "#2f2f5e"
+            ],
+            [
+              137,
+              267,
+              "#2f2f5e"
+            ],
+            [
+              138,
+              267,
+              "#2f2f5e"
+            ],
+            [
+              131,
+              270,
+              "#2f2f5e"
+            ],
+            [
+              132,
+              270,
+              "#2f2f5e"
+            ],
+            [
+              133,
+              270,
+              "#2f2f5e"
+            ],
+            [
+              134,
+              270,
+              "#2f2f5e"
+            ],
+            [
+              135,
+              270,
+              "#2f2f5e"
+            ],
+            [
+              136,
+              270,
+              "#2f2f5e"
+            ],
+            [
+              137,
+              270,
+              "#2f2f5e"
+            ],
+            [
+              138,
+              270,
+              "#2f2f5e"
+            ],
+            [
+              139,
+              270,
+              "#2f2f5e"
+            ],
+            [
+              140,
+              270,
+              "#2f2f5e"
+            ],
+            [
+              141,
+              270,
+              "#2f2f5e"
+            ],
+            [
+              121,
+              273,
+              "#5a5f9c"
+            ],
+            [
+              122,
+              273,
+              "#5a5f9c"
+            ],
+            [
+              123,
+              273,
+              "#5a5f9c"
+            ],
+            [
+              124,
+              273,
+              "#5a5f9c"
+            ],
+            [
+              125,
+              273,
+              "#5a5f9c"
+            ],
+            [
+              126,
+              273,
+              "#5a5f9c"
+            ],
+            [
+              127,
+              273,
+              "#5a5f9c"
+            ],
+            [
+              128,
+              273,
+              "#5a5f9c"
+            ],
+            [
+              129,
+              273,
+              "#5a5f9c"
+            ],
+            [
+              130,
+              273,
+              "#5a5f9c"
+            ],
+            [
+              107,
+              273,
+              "#4b5190"
+            ],
+            [
+              108,
+              273,
+              "#4b5190"
+            ],
+            [
+              109,
+              273,
+              "#4b5190"
+            ],
+            [
+              110,
+              273,
+              "#4b5190"
+            ],
+            [
+              127,
+              276,
+              "#2f2f5e"
+            ],
+            [
+              128,
+              276,
+              "#2f2f5e"
+            ],
+            [
+              129,
+              276,
+              "#2f2f5e"
+            ],
+            [
+              130,
+              276,
+              "#2f2f5e"
+            ],
+            [
+              131,
+              276,
+              "#2f2f5e"
+            ],
+            [
+              132,
+              276,
+              "#2f2f5e"
+            ],
+            [
+              133,
+              276,
+              "#2f2f5e"
+            ],
+            [
+              134,
+              276,
+              "#2f2f5e"
+            ],
+            [
+              135,
+              276,
+              "#2f2f5e"
+            ],
+            [
+              123,
+              276,
+              "#2f2f5e"
+            ],
+            [
+              124,
+              276,
+              "#2f2f5e"
+            ],
+            [
+              125,
+              276,
+              "#2f2f5e"
+            ],
+            [
+              126,
+              276,
+              "#2f2f5e"
+            ],
+            [
+              119,
+              278,
+              "#2f2f5e"
+            ],
+            [
+              120,
+              278,
+              "#2f2f5e"
+            ],
+            [
+              121,
+              278,
+              "#2f2f5e"
+            ],
+            [
+              122,
+              278,
+              "#2f2f5e"
+            ],
+            [
+              123,
+              278,
+              "#2f2f5e"
+            ],
+            [
+              124,
+              278,
+              "#2f2f5e"
+            ],
+            [
+              125,
+              278,
+              "#2f2f5e"
+            ],
+            [
+              126,
+              278,
+              "#2f2f5e"
+            ],
+            [
+              127,
+              278,
+              "#2f2f5e"
+            ],
+            [
+              123,
+              280,
+              "#4b5190"
+            ],
+            [
+              124,
+              280,
+              "#4b5190"
+            ],
+            [
+              125,
+              280,
+              "#4b5190"
+            ],
+            [
+              126,
+              280,
+              "#4b5190"
+            ],
+            [
+              127,
+              280,
+              "#4b5190"
+            ],
+            [
+              128,
+              280,
+              "#4b5190"
+            ],
+            [
+              129,
+              280,
+              "#4b5190"
+            ],
+            [
+              130,
+              280,
+              "#4b5190"
+            ],
+            [
+              131,
+              280,
+              "#4b5190"
+            ],
+            [
+              132,
+              280,
+              "#4b5190"
+            ],
+            [
+              133,
+              280,
+              "#4b5190"
+            ],
+            [
+              134,
+              280,
+              "#4b5190"
+            ],
+            [
+              116,
+              282,
+              "#2f2f5e"
+            ],
+            [
+              117,
+              282,
+              "#2f2f5e"
+            ],
+            [
+              118,
+              282,
+              "#2f2f5e"
+            ],
+            [
+              119,
+              282,
+              "#2f2f5e"
+            ],
+            [
+              120,
+              282,
+              "#2f2f5e"
+            ],
+            [
+              121,
+              282,
+              "#5a5f9c"
+            ],
+            [
+              124,
+              282,
+              "#5a5f9c"
+            ],
+            [
+              125,
+              282,
+              "#5a5f9c"
+            ],
+            [
+              122,
+              282,
+              "#c9c6ee"
+            ],
+            [
+              123,
+              282,
+              "#9a97cf"
+            ],
+            [
+              114,
+              285,
+              "#2f2f5e"
+            ],
+            [
+              115,
+              285,
+              "#2f2f5e"
+            ],
+            [
+              116,
+              285,
+              "#2f2f5e"
+            ],
+            [
+              117,
+              285,
+              "#2f2f5e"
+            ],
+            [
+              118,
+              285,
+              "#2f2f5e"
+            ],
+            [
+              119,
+              285,
+              "#2f2f5e"
+            ],
+            [
+              120,
+              285,
+              "#2f2f5e"
+            ],
+            [
+              121,
+              285,
+              "#2f2f5e"
+            ],
+            [
+              122,
+              285,
+              "#4b5190"
+            ],
+            [
+              123,
+              285,
+              "#4b5190"
+            ],
+            [
+              124,
+              285,
+              "#4b5190"
+            ],
+            [
+              93,
+              288,
+              "#2f2f5e"
+            ],
+            [
+              94,
+              288,
+              "#2f2f5e"
+            ],
+            [
+              95,
+              288,
+              "#2f2f5e"
+            ],
+            [
+              96,
+              288,
+              "#2f2f5e"
+            ],
+            [
+              97,
+              288,
+              "#2f2f5e"
+            ],
+            [
+              98,
+              288,
+              "#2f2f5e"
+            ],
+            [
+              99,
+              288,
+              "#2f2f5e"
+            ],
+            [
+              100,
+              288,
+              "#2f2f5e"
+            ],
+            [
+              101,
+              288,
+              "#2f2f5e"
+            ],
+            [
+              102,
+              288,
+              "#2f2f5e"
+            ],
+            [
+              103,
+              288,
+              "#2f2f5e"
+            ],
+            [
+              104,
+              288,
+              "#2f2f5e"
+            ],
+            [
+              100,
+              290,
+              "#4b5190"
+            ],
+            [
+              101,
+              290,
+              "#4b5190"
+            ],
+            [
+              102,
+              290,
+              "#4b5190"
+            ],
+            [
+              103,
+              290,
+              "#4b5190"
+            ],
+            [
+              104,
+              290,
+              "#4b5190"
+            ],
+            [
+              103,
+              293,
+              "#2f2f5e"
+            ],
+            [
+              104,
+              293,
+              "#2f2f5e"
+            ],
+            [
+              105,
+              293,
+              "#2f2f5e"
+            ],
+            [
+              106,
+              293,
+              "#2f2f5e"
+            ],
+            [
+              107,
+              293,
+              "#2f2f5e"
+            ],
+            [
+              108,
+              293,
+              "#2f2f5e"
+            ],
+            [
+              107,
+              296,
+              "#2f2f5e"
+            ],
+            [
+              108,
+              296,
+              "#2f2f5e"
+            ],
+            [
+              109,
+              296,
+              "#2f2f5e"
+            ],
+            [
+              110,
+              296,
+              "#2f2f5e"
+            ],
+            [
+              111,
+              296,
+              "#2f2f5e"
+            ],
+            [
+              112,
+              296,
+              "#2f2f5e"
+            ],
+            [
+              113,
+              296,
+              "#2f2f5e"
+            ],
+            [
+              114,
+              296,
+              "#2f2f5e"
+            ],
+            [
+              115,
+              296,
+              "#2f2f5e"
+            ],
+            [
+              116,
+              296,
+              "#2f2f5e"
+            ],
+            [
+              117,
+              296,
+              "#2f2f5e"
+            ],
+            [
+              118,
+              296,
+              "#2f2f5e"
+            ],
+            [
+              85,
+              298,
+              "#2f2f5e"
+            ],
+            [
+              86,
+              298,
+              "#2f2f5e"
+            ],
+            [
+              87,
+              298,
+              "#2f2f5e"
+            ],
+            [
+              88,
+              298,
+              "#2f2f5e"
+            ],
+            [
+              89,
+              298,
+              "#2f2f5e"
+            ],
+            [
+              90,
+              298,
+              "#2f2f5e"
+            ],
+            [
+              91,
+              298,
+              "#2f2f5e"
+            ],
+            [
+              92,
+              298,
+              "#2f2f5e"
+            ],
+            [
+              93,
+              298,
+              "#2f2f5e"
+            ],
+            [
+              94,
+              298,
+              "#2f2f5e"
+            ],
+            [
+              109,
+              298,
+              "#4b5190"
+            ],
+            [
+              110,
+              298,
+              "#4b5190"
+            ],
+            [
+              111,
+              298,
+              "#4b5190"
+            ],
+            [
+              112,
+              298,
+              "#4b5190"
+            ],
+            [
+              113,
+              298,
+              "#4b5190"
+            ],
+            [
+              114,
+              298,
+              "#4b5190"
+            ],
+            [
+              115,
+              298,
+              "#4b5190"
+            ],
+            [
+              116,
+              298,
+              "#4b5190"
+            ],
+            [
+              117,
+              298,
+              "#4b5190"
+            ],
+            [
+              118,
+              298,
+              "#4b5190"
+            ],
+            [
+              119,
+              298,
+              "#4b5190"
+            ],
+            [
+              98,
+              300,
+              "#4b5190"
+            ],
+            [
+              99,
+              300,
+              "#4b5190"
+            ],
+            [
+              100,
+              300,
+              "#4b5190"
+            ],
+            [
+              101,
+              300,
+              "#4b5190"
+            ],
+            [
+              102,
+              300,
+              "#4b5190"
+            ],
+            [
+              103,
+              300,
+              "#4b5190"
+            ],
+            [
+              85,
+              302,
+              "#5a5f9c"
+            ],
+            [
+              86,
+              302,
+              "#5a5f9c"
+            ],
+            [
+              87,
+              302,
+              "#5a5f9c"
+            ],
+            [
+              88,
+              302,
+              "#5a5f9c"
+            ],
+            [
+              89,
+              302,
+              "#5a5f9c"
+            ],
+            [
+              90,
+              302,
+              "#5a5f9c"
+            ],
+            [
+              91,
+              302,
+              "#5a5f9c"
+            ],
+            [
+              92,
+              302,
+              "#5a5f9c"
+            ],
+            [
+              93,
+              302,
+              "#5a5f9c"
+            ],
+            [
+              94,
+              302,
+              "#5a5f9c"
+            ],
+            [
+              95,
+              302,
+              "#5a5f9c"
+            ],
+            [
+              96,
+              302,
+              "#5a5f9c"
+            ],
+            [
+              97,
+              302,
+              "#5a5f9c"
+            ],
+            [
+              91,
+              304,
+              "#2f2f5e"
+            ],
+            [
+              92,
+              304,
+              "#2f2f5e"
+            ],
+            [
+              93,
+              304,
+              "#2f2f5e"
+            ],
+            [
+              94,
+              304,
+              "#2f2f5e"
+            ],
+            [
+              95,
+              304,
+              "#2f2f5e"
+            ],
+            [
+              96,
+              304,
+              "#2f2f5e"
+            ],
+            [
+              97,
+              304,
+              "#2f2f5e"
+            ],
+            [
+              98,
+              304,
+              "#2f2f5e"
+            ],
+            [
+              99,
+              304,
+              "#2f2f5e"
+            ],
+            [
+              100,
+              304,
+              "#2f2f5e"
+            ],
+            [
+              101,
+              306,
+              "#5a5f9c"
+            ],
+            [
+              105,
+              306,
+              "#5a5f9c"
+            ],
+            [
+              106,
+              306,
+              "#5a5f9c"
+            ],
+            [
+              107,
+              306,
+              "#5a5f9c"
+            ],
+            [
+              108,
+              306,
+              "#5a5f9c"
+            ],
+            [
+              109,
+              306,
+              "#5a5f9c"
+            ],
+            [
+              102,
+              306,
+              "#c9c6ee"
+            ],
+            [
+              103,
+              306,
+              "#9a97cf"
+            ],
+            [
+              104,
+              306,
+              "#c9c6ee"
+            ],
+            [
+              97,
+              309,
+              "#2f2f5e"
+            ],
+            [
+              98,
+              309,
+              "#2f2f5e"
+            ],
+            [
+              99,
+              309,
+              "#2f2f5e"
+            ],
+            [
+              100,
+              309,
+              "#2f2f5e"
+            ],
+            [
+              101,
+              309,
+              "#2f2f5e"
+            ],
+            [
+              102,
+              309,
+              "#2f2f5e"
+            ],
+            [
+              103,
+              309,
+              "#2f2f5e"
+            ],
+            [
+              81,
+              311,
+              "#2f2f5e"
+            ],
+            [
+              82,
+              311,
+              "#2f2f5e"
+            ],
+            [
+              83,
+              311,
+              "#2f2f5e"
+            ],
+            [
+              84,
+              311,
+              "#2f2f5e"
+            ],
+            [
+              85,
+              311,
+              "#2f2f5e"
+            ],
+            [
+              86,
+              311,
+              "#2f2f5e"
+            ],
+            [
+              87,
+              311,
+              "#2f2f5e"
+            ],
+            [
+              88,
+              311,
+              "#2f2f5e"
+            ],
+            [
+              89,
+              311,
+              "#2f2f5e"
+            ],
+            [
+              90,
+              311,
+              "#2f2f5e"
+            ],
+            [
+              72,
+              314,
+              "#5a5f9c"
+            ],
+            [
+              73,
+              314,
+              "#5a5f9c"
+            ],
+            [
+              74,
+              314,
+              "#5a5f9c"
+            ],
+            [
+              75,
+              314,
+              "#5a5f9c"
+            ],
+            [
+              100,
+              314,
+              "#2f2f5e"
+            ],
+            [
+              101,
+              314,
+              "#2f2f5e"
+            ],
+            [
+              102,
+              314,
+              "#2f2f5e"
+            ],
+            [
+              103,
+              314,
+              "#2f2f5e"
+            ],
+            [
+              90,
+              317,
+              "#5a5f9c"
+            ],
+            [
+              94,
+              317,
+              "#5a5f9c"
+            ],
+            [
+              95,
+              317,
+              "#5a5f9c"
+            ],
+            [
+              96,
+              317,
+              "#5a5f9c"
+            ],
+            [
+              97,
+              317,
+              "#5a5f9c"
+            ],
+            [
+              98,
+              317,
+              "#5a5f9c"
+            ],
+            [
+              99,
+              317,
+              "#5a5f9c"
+            ],
+            [
+              91,
+              317,
+              "#c9c6ee"
+            ],
+            [
+              92,
+              317,
+              "#c9c6ee"
+            ],
+            [
+              93,
+              317,
+              "#c9c6ee"
+            ],
+            [
+              69,
+              319,
+              "#4b5190"
+            ],
+            [
+              70,
+              319,
+              "#4b5190"
+            ],
+            [
+              71,
+              319,
+              "#4b5190"
+            ],
+            [
+              72,
+              319,
+              "#4b5190"
+            ],
+            [
+              73,
+              319,
+              "#4b5190"
+            ],
+            [
+              74,
+              319,
+              "#4b5190"
+            ],
+            [
+              75,
+              319,
+              "#4b5190"
+            ],
+            [
+              67,
+              321,
+              "#4b5190"
+            ],
+            [
+              68,
+              321,
+              "#4b5190"
+            ],
+            [
+              69,
+              321,
+              "#4b5190"
+            ],
+            [
+              70,
+              321,
+              "#4b5190"
+            ],
+            [
+              71,
+              321,
+              "#4b5190"
+            ],
+            [
+              72,
+              321,
+              "#4b5190"
+            ],
+            [
+              73,
+              321,
+              "#4b5190"
+            ],
+            [
+              74,
+              321,
+              "#4b5190"
+            ],
+            [
+              75,
+              321,
+              "#4b5190"
+            ],
+            [
+              76,
+              321,
+              "#4b5190"
+            ],
+            [
+              83,
+              323,
+              "#5a5f9c"
+            ],
+            [
+              88,
+              323,
+              "#5a5f9c"
+            ],
+            [
+              89,
+              323,
+              "#5a5f9c"
+            ],
+            [
+              90,
+              323,
+              "#5a5f9c"
+            ],
+            [
+              91,
+              323,
+              "#5a5f9c"
+            ],
+            [
+              92,
+              323,
+              "#5a5f9c"
+            ],
+            [
+              93,
+              323,
+              "#5a5f9c"
+            ],
+            [
+              94,
+              323,
+              "#5a5f9c"
+            ],
+            [
+              95,
+              323,
+              "#5a5f9c"
+            ],
+            [
+              84,
+              323,
+              "#9a97cf"
+            ],
+            [
+              85,
+              323,
+              "#9a97cf"
+            ],
+            [
+              86,
+              323,
+              "#c9c6ee"
+            ],
+            [
+              87,
+              323,
+              "#9a97cf"
+            ],
+            [
+              72,
+              325,
+              "#2f2f5e"
+            ],
+            [
+              73,
+              325,
+              "#2f2f5e"
+            ],
+            [
+              74,
+              325,
+              "#2f2f5e"
+            ],
+            [
+              75,
+              325,
+              "#2f2f5e"
+            ],
+            [
+              76,
+              325,
+              "#2f2f5e"
+            ],
+            [
+              77,
+              325,
+              "#2f2f5e"
+            ],
+            [
+              78,
+              325,
+              "#2f2f5e"
+            ],
+            [
+              79,
+              325,
+              "#2f2f5e"
+            ],
+            [
+              80,
+              325,
+              "#2f2f5e"
+            ],
+            [
+              81,
+              325,
+              "#2f2f5e"
+            ],
+            [
+              69,
+              328,
+              "#5a5f9c"
+            ],
+            [
+              70,
+              328,
+              "#5a5f9c"
+            ],
+            [
+              71,
+              328,
+              "#5a5f9c"
+            ],
+            [
+              72,
+              328,
+              "#5a5f9c"
+            ],
+            [
+              73,
+              328,
+              "#5a5f9c"
+            ],
+            [
+              74,
+              328,
+              "#5a5f9c"
+            ],
+            [
+              75,
+              328,
+              "#5a5f9c"
+            ],
+            [
+              76,
+              328,
+              "#5a5f9c"
+            ],
+            [
+              77,
+              328,
+              "#5a5f9c"
+            ],
+            [
+              77,
+              330,
+              "#4b5190"
+            ],
+            [
+              78,
+              330,
+              "#4b5190"
+            ],
+            [
+              79,
+              330,
+              "#4b5190"
+            ],
+            [
+              80,
+              330,
+              "#4b5190"
+            ],
+            [
+              81,
+              330,
+              "#4b5190"
+            ],
+            [
+              82,
+              330,
+              "#4b5190"
+            ],
+            [
+              83,
+              330,
+              "#4b5190"
+            ],
+            [
+              84,
+              330,
+              "#4b5190"
+            ],
+            [
+              69,
+              332,
+              "#5a5f9c"
+            ],
+            [
+              70,
+              332,
+              "#5a5f9c"
+            ],
+            [
+              71,
+              332,
+              "#5a5f9c"
+            ],
+            [
+              72,
+              332,
+              "#5a5f9c"
+            ],
+            [
+              73,
+              332,
+              "#5a5f9c"
+            ],
+            [
+              74,
+              332,
+              "#5a5f9c"
+            ],
+            [
+              75,
+              332,
+              "#5a5f9c"
+            ],
+            [
+              76,
+              332,
+              "#5a5f9c"
+            ],
+            [
+              77,
+              332,
+              "#5a5f9c"
+            ],
+            [
+              78,
+              332,
+              "#5a5f9c"
+            ],
+            [
+              79,
+              332,
+              "#5a5f9c"
+            ]
+          ]
+        }
+      ],
+      "width": 784,
+      "height": 336
+    },
+    {
+      "path": "public/assets/towns/panorama/undead/magic-guild-5.png",
+      "from": "sheet-1-a#0",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 0,
+          "y": 28,
+          "width": 61,
+          "height": 144
+        },
+        {
+          "op": "key"
+        },
+        {
+          "op": "trim"
+        }
+      ],
+      "width": 45,
+      "height": 128
+    },
+    {
+      "path": "public/assets/towns/panorama/undead/city-hall.png",
+      "from": "sheet-1-a#0",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 62,
+          "y": 39,
+          "width": 120,
+          "height": 133
+        },
+        {
+          "op": "key"
+        },
+        {
+          "op": "trim"
+        }
+      ],
+      "width": 104,
+      "height": 117
+    },
+    {
+      "path": "public/assets/towns/panorama/undead/town-hall.png",
+      "from": "sheet-1-a#0",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 183,
+          "y": 47,
+          "width": 97,
+          "height": 125
+        },
+        {
+          "op": "key"
+        },
+        {
+          "op": "trim"
+        }
+      ],
+      "width": 81,
+      "height": 109
+    },
+    {
+      "path": "public/assets/towns/panorama/undead/hall-of-ancestors.png",
+      "from": "sheet-1-a#0",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 281,
+          "y": 49,
+          "width": 105,
+          "height": 123
+        },
+        {
+          "op": "key"
+        },
+        {
+          "op": "trim"
+        }
+      ],
+      "width": 89,
+      "height": 107
+    },
+    {
+      "path": "public/assets/towns/panorama/undead/magic-guild-4.png",
+      "from": "sheet-1-a#0",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 387,
+          "y": 51,
+          "width": 61,
+          "height": 121
+        },
+        {
+          "op": "key"
+        },
+        {
+          "op": "trim"
+        }
+      ],
+      "width": 45,
+      "height": 105
+    },
+    {
+      "path": "public/assets/towns/panorama/undead/magic-guild-3.png",
+      "from": "sheet-1-a#0",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 449,
+          "y": 56,
+          "width": 59,
+          "height": 116
+        },
+        {
+          "op": "key"
+        },
+        {
+          "op": "trim"
+        }
+      ],
+      "width": 43,
+      "height": 100
+    },
+    {
+      "path": "public/assets/towns/panorama/undead/black-gate.png",
+      "from": "sheet-1-a#0",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 0,
+          "y": 232,
+          "width": 105,
+          "height": 111
+        },
+        {
+          "op": "key"
+        },
+        {
+          "op": "trim"
+        }
+      ],
+      "width": 95,
+      "height": 101
+    },
+    {
+      "path": "public/assets/towns/panorama/undead/family-crypt.png",
+      "from": "sheet-1-a#0",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 105,
+          "y": 250,
+          "width": 75,
+          "height": 93
+        },
+        {
+          "op": "key"
+        },
+        {
+          "op": "trim"
+        }
+      ],
+      "width": 65,
+      "height": 83
+    },
+    {
+      "path": "public/assets/towns/panorama/undead/village-hall.png",
+      "from": "sheet-1-a#0",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 180,
+          "y": 251,
+          "width": 63,
+          "height": 92
+        },
+        {
+          "op": "key"
+        },
+        {
+          "op": "trim"
+        }
+      ],
+      "width": 53,
+      "height": 82
+    },
+    {
+      "path": "public/assets/towns/panorama/undead/magic-guild-2.png",
+      "from": "sheet-1-a#0",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 243,
+          "y": 256,
+          "width": 48,
+          "height": 87
+        },
+        {
+          "op": "key"
+        },
+        {
+          "op": "trim"
+        }
+      ],
+      "width": 38,
+      "height": 77
+    },
+    {
+      "path": "public/assets/towns/panorama/undead/lych-wall.png",
+      "from": "sheet-1-a#0",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 291,
+          "y": 262,
+          "width": 111,
+          "height": 81
+        },
+        {
+          "op": "key"
+        },
+        {
+          "op": "trim"
+        }
+      ],
+      "width": 101,
+      "height": 71
+    },
+    {
+      "path": "public/assets/towns/panorama/undead/iron-railings.png",
+      "from": "sheet-1-a#0",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 402,
+          "y": 266,
+          "width": 106,
+          "height": 77
+        },
+        {
+          "op": "key"
+        },
+        {
+          "op": "trim"
+        }
+      ],
+      "width": 96,
+      "height": 67
+    },
+    {
+      "path": "public/assets/towns/panorama/undead/essence-still.png",
+      "from": "sheet-1-a#0",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 92,
+          "y": 398,
+          "width": 77,
+          "height": 88
+        },
+        {
+          "op": "key"
+        },
+        {
+          "op": "trim"
+        }
+      ],
+      "width": 51,
+      "height": 62
+    },
+    {
+      "path": "public/assets/towns/panorama/undead/magic-guild-1.png",
+      "from": "sheet-1-a#0",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 354,
+          "y": 415,
+          "width": 64,
+          "height": 71
+        },
+        {
+          "op": "key"
+        },
+        {
+          "op": "trim"
+        }
+      ],
+      "width": 38,
+      "height": 45
+    },
+    {
+      "path": "public/assets/towns/panorama/undead/wailing-tower.png",
+      "from": "sheet-2-a#0",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 0,
+          "y": 35,
+          "width": 76,
+          "height": 128
+        },
+        {
+          "op": "key"
+        },
+        {
+          "op": "trim"
+        }
+      ],
+      "width": 60,
+      "height": 112
+    },
+    {
+      "path": "public/assets/towns/panorama/undead/manor.png",
+      "from": "sheet-2-a#0",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 77,
+          "y": 45,
+          "width": 111,
+          "height": 118
+        },
+        {
+          "op": "key"
+        },
+        {
+          "op": "trim"
+        }
+      ],
+      "width": 95,
+      "height": 102
+    },
+    {
+      "path": "public/assets/towns/panorama/undead/royal-mausoleum.png",
+      "from": "sheet-2-a#0",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 189,
+          "y": 45,
+          "width": 105,
+          "height": 118
+        },
+        {
+          "op": "key"
+        },
+        {
+          "op": "trim"
+        }
+      ],
+      "width": 89,
+      "height": 102
+    },
+    {
+      "path": "public/assets/towns/panorama/undead/funeral-parlour.png",
+      "from": "sheet-2-a#0",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 295,
+          "y": 50,
+          "width": 102,
+          "height": 113
+        },
+        {
+          "op": "key"
+        },
+        {
+          "op": "trim"
+        }
+      ],
+      "width": 86,
+      "height": 97
+    },
+    {
+      "path": "public/assets/towns/panorama/undead/charnel-pit.png",
+      "from": "sheet-2-a#0",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 398,
+          "y": 54,
+          "width": 110,
+          "height": 109
+        },
+        {
+          "op": "key"
+        },
+        {
+          "op": "trim"
+        }
+      ],
+      "width": 94,
+      "height": 93
+    },
+    {
+      "path": "public/assets/towns/panorama/undead/lighthouse.png",
+      "from": "sheet-2-a#0",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 0,
+          "y": 234,
+          "width": 48,
+          "height": 92
+        },
+        {
+          "op": "key"
+        },
+        {
+          "op": "trim"
+        }
+      ],
+      "width": 32,
+      "height": 75
+    },
+    {
+      "path": "public/assets/towns/panorama/undead/tavern.png",
+      "from": "sheet-2-a#0",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 49,
+          "y": 237,
+          "width": 87,
+          "height": 89
+        },
+        {
+          "op": "key"
+        },
+        {
+          "op": "trim"
+        }
+      ],
+      "width": 71,
+      "height": 73
+    },
+    {
+      "path": "public/assets/towns/panorama/undead/potters-field.png",
+      "from": "sheet-2-a#0",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 137,
+          "y": 244,
+          "width": 119,
+          "height": 82
+        },
+        {
+          "op": "key"
+        },
+        {
+          "op": "trim"
+        }
+      ],
+      "width": 103,
+      "height": 66
+    },
+    {
+      "path": "public/assets/towns/panorama/undead/resource-silo.png",
+      "from": "sheet-2-a#0",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 257,
+          "y": 244,
+          "width": 81,
+          "height": 82
+        },
+        {
+          "op": "key"
+        },
+        {
+          "op": "trim"
+        }
+      ],
+      "width": 65,
+      "height": 65
+    },
+    {
+      "path": "public/assets/towns/panorama/undead/admiralty.png",
+      "from": "sheet-2-a#0",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 339,
+          "y": 247,
+          "width": 75,
+          "height": 79
+        },
+        {
+          "op": "key"
+        },
+        {
+          "op": "trim"
+        }
+      ],
+      "width": 59,
+      "height": 63
+    },
+    {
+      "path": "public/assets/towns/panorama/undead/shipyard.png",
+      "from": "sheet-2-a#0",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 415,
+          "y": 248,
+          "width": 92,
+          "height": 78
+        },
+        {
+          "op": "key"
+        },
+        {
+          "op": "trim"
+        }
+      ],
+      "width": 76,
+      "height": 62
+    },
+    {
+      "path": "public/assets/towns/panorama/undead/drawing-room.png",
+      "from": "sheet-2-a#0",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 19,
+          "y": 392,
+          "width": 78,
+          "height": 87
+        },
+        {
+          "op": "key"
+        },
+        {
+          "op": "trim"
+        }
+      ],
+      "width": 52,
+      "height": 61
+    },
+    {
+      "path": "public/assets/towns/panorama/undead/marketplace.png",
+      "from": "sheet-2-a#0",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 136,
+          "y": 393,
+          "width": 92,
+          "height": 86
+        },
+        {
+          "op": "key"
+        },
+        {
+          "op": "trim"
+        }
+      ],
+      "width": 66,
+      "height": 60
+    },
+    {
+      "path": "public/assets/towns/panorama/undead/bone-yard.png",
+      "from": "sheet-2-a#0",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 267,
+          "y": 395,
+          "width": 93,
+          "height": 84
+        },
+        {
+          "op": "key"
+        },
+        {
+          "op": "trim"
+        }
+      ],
+      "width": 67,
+      "height": 58
+    },
+    {
+      "path": "public/assets/towns/panorama/undead/rot-cellar.png",
+      "from": "sheet-2-a#0",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 399,
+          "y": 400,
+          "width": 90,
+          "height": 79
+        },
+        {
+          "op": "key"
+        },
+        {
+          "op": "trim"
+        }
+      ],
+      "width": 64,
+      "height": 53
+    }
+  ]
+}

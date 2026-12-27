@@ -1,0 +1,234 @@
+[
+  {
+    "name": "magic-guild-5",
+    "sheet": 1,
+    "x": 0,
+    "y": 28,
+    "width": 61,
+    "height": 144
+  },
+  {
+    "name": "city-hall",
+    "sheet": 1,
+    "x": 62,
+    "y": 39,
+    "width": 120,
+    "height": 133
+  },
+  {
+    "name": "town-hall",
+    "sheet": 1,
+    "x": 183,
+    "y": 47,
+    "width": 97,
+    "height": 125
+  },
+  {
+    "name": "hall-of-ancestors",
+    "sheet": 1,
+    "x": 281,
+    "y": 49,
+    "width": 105,
+    "height": 123
+  },
+  {
+    "name": "magic-guild-4",
+    "sheet": 1,
+    "x": 387,
+    "y": 51,
+    "width": 61,
+    "height": 121
+  },
+  {
+    "name": "magic-guild-3",
+    "sheet": 1,
+    "x": 449,
+    "y": 56,
+    "width": 59,
+    "height": 116
+  },
+  {
+    "name": "black-gate",
+    "sheet": 1,
+    "x": 0,
+    "y": 232,
+    "width": 105,
+    "height": 111
+  },
+  {
+    "name": "family-crypt",
+    "sheet": 1,
+    "x": 105,
+    "y": 250,
+    "width": 75,
+    "height": 93
+  },
+  {
+    "name": "village-hall",
+    "sheet": 1,
+    "x": 180,
+    "y": 251,
+    "width": 63,
+    "height": 92
+  },
+  {
+    "name": "magic-guild-2",
+    "sheet": 1,
+    "x": 243,
+    "y": 256,
+    "width": 48,
+    "height": 87
+  },
+  {
+    "name": "lych-wall",
+    "sheet": 1,
+    "x": 291,
+    "y": 262,
+    "width": 111,
+    "height": 81
+  },
+  {
+    "name": "iron-railings",
+    "sheet": 1,
+    "x": 402,
+    "y": 266,
+    "width": 106,
+    "height": 77
+  },
+  {
+    "name": "essence-still",
+    "sheet": 1,
+    "x": 92,
+    "y": 398,
+    "width": 77,
+    "height": 88
+  },
+  {
+    "name": "magic-guild-1",
+    "sheet": 1,
+    "x": 354,
+    "y": 415,
+    "width": 64,
+    "height": 71
+  },
+  {
+    "name": "wailing-tower",
+    "sheet": 2,
+    "x": 0,
+    "y": 35,
+    "width": 76,
+    "height": 128
+  },
+  {
+    "name": "manor",
+    "sheet": 2,
+    "x": 77,
+    "y": 45,
+    "width": 111,
+    "height": 118
+  },
+  {
+    "name": "royal-mausoleum",
+    "sheet": 2,
+    "x": 189,
+    "y": 45,
+    "width": 105,
+    "height": 118
+  },
+  {
+    "name": "funeral-parlour",
+    "sheet": 2,
+    "x": 295,
+    "y": 50,
+    "width": 102,
+    "height": 113
+  },
+  {
+    "name": "charnel-pit",
+    "sheet": 2,
+    "x": 398,
+    "y": 54,
+    "width": 110,
+    "height": 109
+  },
+  {
+    "name": "lighthouse",
+    "sheet": 2,
+    "x": 0,
+    "y": 234,
+    "width": 48,
+    "height": 92
+  },
+  {
+    "name": "tavern",
+    "sheet": 2,
+    "x": 49,
+    "y": 237,
+    "width": 87,
+    "height": 89
+  },
+  {
+    "name": "potters-field",
+    "sheet": 2,
+    "x": 137,
+    "y": 244,
+    "width": 119,
+    "height": 82
+  },
+  {
+    "name": "resource-silo",
+    "sheet": 2,
+    "x": 257,
+    "y": 244,
+    "width": 81,
+    "height": 82
+  },
+  {
+    "name": "admiralty",
+    "sheet": 2,
+    "x": 339,
+    "y": 247,
+    "width": 75,
+    "height": 79
+  },
+  {
+    "name": "shipyard",
+    "sheet": 2,
+    "x": 415,
+    "y": 248,
+    "width": 92,
+    "height": 78
+  },
+  {
+    "name": "drawing-room",
+    "sheet": 2,
+    "x": 19,
+    "y": 392,
+    "width": 78,
+    "height": 87
+  },
+  {
+    "name": "marketplace",
+    "sheet": 2,
+    "x": 136,
+    "y": 393,
+    "width": 92,
+    "height": 86
+  },
+  {
+    "name": "bone-yard",
+    "sheet": 2,
+    "x": 267,
+    "y": 395,
+    "width": 93,
+    "height": 84
+  },
+  {
+    "name": "rot-cellar",
+    "sheet": 2,
+    "x": 399,
+    "y": 400,
+    "width": 90,
+    "height": 79
+  }
+]

@@ -80,6 +80,39 @@ export function plotEllipse(x, y, w) {
   return { cx: x, cy: y - ry * 0.72, rx, ry };
 }
 
+/**
+ * Surfaces of a "fine" site (`site.fine`): grass blades, cracked rock, worn
+ * earth and stones in many tones instead of flat patches, because a take
+ * copies what the sketch shows. `v` 0 (light) to 1 (dark) on a colour list.
+ */
+const ramp = (list, v, x, y) => {
+  const t = Math.max(0, Math.min(0.999, v + ((x + y) % 2 ? 0.035 : -0.035))) * (list.length - 1);
+  return mix(list[Math.floor(t)], list[Math.min(list.length - 1, Math.floor(t) + 1)], Math.round((t % 1) * 4) / 4);
+};
+const FINE = {
+  grass: (x, y, s, list) => ramp(list, noise(x / 60, y / 24, s) * 0.55 + noise(x / 9, y / 4, s + 1) * 0.35 + noise(x / 1.4, y / 3.2, s + 2) * 0.5 - 0.2, x, y),
+  earth: (x, y, s, list) => (hash(x, y, s + 3) > 0.985 ? list[0] : hash(x, y - 1, s + 3) > 0.985 ? list.at(-1) : ramp(list, noise(x / 14, y / 5, s + 4) * 0.4 + noise(x / 3, y / 1.6, s + 5) * 0.4, x, y)),
+  rock: (x, y, s, list) => {
+    const u = x / 15 + (noise(x / 20, y / 26, s + 6) - 0.5) * 1.3, col = Math.floor(u), f = u - col;
+    const ledge = (y + hash(col, 1, s) * 22 + f * 5) / 19, step = ledge - Math.floor(ledge);
+    const side = f < 0.12 ? 0.95 : f < 0.4 ? 0.08 : f < 0.7 ? 0.38 : 0.72;
+    return ramp(list, side + (step < 0.14 ? -0.25 : step > 0.86 ? 0.3 : 0) + (hash(col, Math.floor(ledge), s) - 0.5) * 0.3 + (noise(x / 2, y / 3, s + 7) - 0.5) * 0.3, x, y);
+  },
+};
+
+/** A bare crooked tree as strokes [x0, y0, x1, y1, width], trunk first. */
+function bareTree(t, seed) {
+  const out = [];
+  const grow = (x, y, angle, len, w, n) => {
+    const x1 = x + Math.cos(angle) * len, y1 = y - Math.sin(angle) * len;
+    out.push([x, y, x1, y1, w]);
+    if (n === 0) return;
+    for (const side of [-1, 1]) grow(x1, y1, angle + side * (0.35 + hash(Math.round(x1), n * 2 + side, seed) * 0.6), len * 0.68, Math.max(1, w * 0.6), n - 1);
+  };
+  grow(t.x, t.y, Math.PI / 2 + (hash(Math.round(t.x), 9, seed) - 0.5) * 0.5, t.h * 0.42, Math.max(2, t.h / 11), 3);
+  return out;
+}
+
 export function drawSketch(site) {
   const [W, H] = site.size;
   const out = blank(W, H);
@@ -101,6 +134,26 @@ export function drawSketch(site) {
       const t = Math.min(0.999, y / site.horizon) * (sky.length - 1);
       put(x, y, mix(sky[Math.floor(t)], sky[Math.min(sky.length - 1, Math.floor(t) + 1)], t % 1));
     }
+  // Loose shapes: a moon in the "sky" (behind the ridges), a bridge on the ground.
+  const shapes = (where) => {
+    for (const s of (site.shapes ?? []).filter((o) => (o.at ?? "ground") === where)) {
+      const c = cols(s.colours);
+      for (let y = 0; y < H; y += 1)
+        for (let x = 0; x < W; x += 1) {
+          if (s.poly ? !inside(x, y, s.poly) : Math.hypot((x - s.ellipse[0]) / s.ellipse[2], (y - s.ellipse[1]) / s.ellipse[3]) >= 1) continue;
+          put(x, y, c[noise(x / 9, y / 7, seed + 90) > 0.6 ? c.length - 1 : 0]);
+        }
+      if (s.glow)
+        for (let y = 0; y < H; y += 1)
+          for (let x = 0; x < W; x += 1) {
+            const away = Math.hypot(x - s.ellipse[0], y - s.ellipse[1]) - s.ellipse[2];
+            if (away < 0 || away > s.glow || y >= H) continue;
+            const at = (y * W + x) * 4, t = 0.55 * (1 - away / s.glow) ** 2 + ((x + y) % 2) * 0.03;
+            put(x, y, mix([out.data[at], out.data[at + 1], out.data[at + 2]], c[0], t));
+          }
+    }
+  };
+  shapes("sky");
   for (const [n, r] of (site.ridges ?? []).entries()) {
     const [lit, dark, cap] = cols(r.colours);
     for (let x = 0; x < W; x += 1) {
@@ -131,23 +184,27 @@ export function drawSketch(site) {
       const depth = (y - site.horizon) / (H - site.horizon);
       const patch = noise(x / 46, y / 20, seed + 5) * 0.7 + noise(x / 7, y / 4, seed + 6) * 0.3;
       let c = patch > 0.58 ? ground[0] : patch > 0.4 ? ground[1] : ground[2];
+      if (site.fine) c = FINE.grass(x, y, seed, ground);
       c = mix(c, parseColour(site.haze), Math.max(0, 0.32 - depth * 1.4));
       const inCrag = crag !== null && inside(x, y, crag.poly);
       if (inCrag && !inside(x, y, crag.top)) {
         const crack = noise(x / 6, y / 26, seed + 80);
         c = crack > 0.62 ? crag.face[0] : crack > 0.38 ? crag.face[1] : crag.face[2];
+        if (site.fine) c = FINE.rock(x, y, seed, crag.face);
         if (cake) c = cake(x, y);
-      } else if (inCrag) c = crag.grass[patch > 0.5 ? 0 : 1];
+      } else if (inCrag) c = site.fine ? FINE.grass(x, y, seed, crag.grass) : crag.grass[patch > 0.5 ? 0 : 1];
       const rough = (noise(x / 8, y / 5, seed + 9) - 0.5) * 6;
       const plot = Math.min(...plots.map((p) => (Math.hypot((x - p.cx) / p.rx, (y - p.cy) / p.ry) - 1) * p.ry), Infinity);
       const road = Math.min(...roads.map((r) => toLine(x, y, r.line, 1.5) - r.w * (0.6 + 0.4 * depth)), Infinity);
       const d = Math.min(plot, road) + rough * 0.6;
       if (d < 0) c = d > -1.6 ? dirt[2] : noise(x / 12, y / 5, seed + 20) > 0.55 ? dirt[0] : dirt[1];
+      if (site.fine && d < 0) c = d > -1.6 ? dirt.at(-1) : FINE.earth(x, y, seed, dirt);
       if (site.square) {
         const [sx, sy, rx, ry] = site.square;
         if (Math.hypot((x - sx) / rx, (y - sy) / ry) < 1) {
           const row = Math.floor(y / 5), ox = (row & 1) * 4;
           c = (x + ox) % 9 === 0 || y % 5 === 0 ? paving[1] : paving[0];
+          if (site.fine && c === paving[0]) c = mix(paving[0], paving[1], hash(row, Math.floor((x + ox) / 9), seed) * 0.6 + noise(x / 2, y / 2, seed) * 0.2);
         }
       }
       if (river !== null) {
@@ -158,6 +215,8 @@ export function drawSketch(site) {
       }
       put(x, y, c);
     }
+
+  shapes("ground");
 
   // Trees: a line of firs on the horizon, then the woods, back to front.
   const trees = [];
@@ -173,14 +232,18 @@ export function drawSketch(site) {
       const x = wood.x + Math.cos(a) * r * wood.rx, y = wood.y + Math.sin(a) * r * wood.ry;
       if (y < site.horizon + 4 || onSite(x, y, 9) || isWater(x, y)) continue;
       if (trees.some((t) => Math.hypot(t.x - x, (t.y - y) * 1.6) < wood.gap)) continue;
-      trees.push({ x, y, h: wood.h * (0.8 + hash(tries, n, seed + 102) * 0.4), fir: wood.fir === true, c });
+      trees.push({ x, y, h: wood.h * (0.8 + hash(tries, n, seed + 102) * 0.4), fir: wood.fir === true, bare: wood.bare === true, c });
       i += 1;
     }
   }
   trees.sort((a, b) => a.y - b.y);
   for (const t of trees) {
     const [lit, mid, dark, trunk] = t.c;
-    if (t.fir)
+    if (t.bare)
+      for (const [x0, y0, x1, y1, w] of bareTree(t, seed))
+        for (let k = 0, n = Math.ceil(Math.hypot(x1 - x0, y1 - y0)); k <= n; k += 1)
+          for (let i = 0; i < w; i += 1) put(Math.round(x0 + ((x1 - x0) * k) / (n || 1) - w / 2 + i), Math.round(y0 + ((y1 - y0) * k) / (n || 1)), i < w * 0.35 ? lit : mid);
+    else if (t.fir)
       for (let k = 0; k < t.h; k += 1) {
         const half = (k / t.h) * t.h * 0.3 * (0.72 + ((k % 6) / 6) * 0.4);
         for (let x = -half; x <= half; x += 1) put(Math.round(t.x + x), Math.round(t.y - t.h + k), x < -half * 0.3 ? lit : x < half * 0.4 ? mid : dark);
