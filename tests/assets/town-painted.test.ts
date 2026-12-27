@@ -1,0 +1,42 @@
+// The painted towns' art tool (bead border_marches-bzc.274): the committed
+// layout sketches and sheets are what the town sites derive, and the key
+// step cuts a sprite out of magenta without a pink fringe.
+import { execFileSync } from "node:child_process";
+import { fileURLToPath } from "node:url";
+import { describe, expect, it } from "vitest";
+
+const ROOT = fileURLToPath(new URL("../..", import.meta.url));
+
+/** Runs an inline module in Node (the art tools are untyped .mjs). */
+const node = (...args: string[]): string =>
+  execFileSync(process.execPath, args, { cwd: ROOT, encoding: "utf8" });
+
+describe("town-painted.mjs", () => {
+  it("derives every committed sketch and sheet from its town site", () => {
+    expect(node("tools/art/town-painted.mjs", "check")).toMatch(/^ok: /);
+  });
+});
+
+describe("the key step", () => {
+  it("drops magenta and specks, cleans the edge, keeps true violet", () => {
+    const out = node(
+      "--input-type=module",
+      "-e",
+      `import { blank, parseColour } from "./tools/art/lib/png.mjs";
+       import { derive } from "./tools/art/lib/steps.mjs";
+       const r = blank(12, 12, [255, 0, 255, 255]);
+       const put = (x, y, c) => r.data.set(parseColour(c), (y * 12 + x) * 4);
+       for (let y = 3; y < 9; y += 1) for (let x = 3; x < 9; x += 1) put(x, y, "#7a4fb5");
+       put(3, 5, "#a03ca0");
+       put(11, 0, "#ffffff");
+       const s = derive(r, [{ op: "key" }, { op: "trim" }]);
+       const at = (x, y) => [...s.data.subarray((y * s.width + x) * 4, (y * s.width + x) * 4 + 4)];
+       console.log(JSON.stringify({ size: [s.width, s.height], edge: at(0, 2), inner: at(3, 3) }));`,
+    );
+    expect(JSON.parse(out)).toEqual({
+      size: [6, 6],
+      edge: [60, 60, 60, 255],
+      inner: [122, 79, 181, 255],
+    });
+  });
+});

@@ -2,12 +2,12 @@ import { describe, expect, it } from "vitest";
 import { assetByKey } from "../../src/assets/manifest";
 import {
   PANORAMA_ASSETS,
-  PANORAMA_H,
   PANORAMA_LAYOUTS,
-  PANORAMA_W,
   panoramaLayout,
   panoramaScene,
+  panoramaSize,
   slotAnchor,
+  slotPlot,
   stageKey,
   type PanoramaLayout,
 } from "../../src/assets/town-panorama";
@@ -68,12 +68,13 @@ describe.each(Object.values(PANORAMA_LAYOUTS))(
     });
 
     it("draws every sprite it names, anchored inside the panorama", () => {
+      const { w, h } = panoramaSize(layout);
       for (const slot of layout.slots) {
         const { x, y } = slotAnchor(layout, slot);
         expect(x, slot.id).toBeGreaterThanOrEqual(0);
-        expect(x, slot.id).toBeLessThanOrEqual(PANORAMA_W);
-        expect(y, slot.id).toBeGreaterThan(PANORAMA_H / 3);
-        expect(y, slot.id).toBeLessThanOrEqual(PANORAMA_H);
+        expect(x, slot.id).toBeLessThanOrEqual(w);
+        expect(y, slot.id).toBeGreaterThan(h / 3);
+        expect(y, slot.id).toBeLessThanOrEqual(h);
         for (const stage of slot.stages) {
           const key = stageKey(layout.faction, stage);
           expect(() => assetByKey(key), key).not.toThrow();
@@ -121,7 +122,64 @@ describe("Realm town panorama", () => {
 
   it("grows the Magic Guild a storey a level, level 4 the tallest", () => {
     const hs = [1, 2, 3, 4].map((n) => realm.sprites[`magic-guild-${n}`]![1]);
-    expect(hs).toEqual([66, 101, 128, 154]);
+    // Repainted at 0.82 of the old sprites (bead bzc.274).
+    expect(hs).toEqual([54, 83, 105, 129]);
+  });
+
+  it("keeps every building clear of the edges the screen may cut", () => {
+    const { w, h } = panoramaSize(realm);
+    for (const slot of realm.slots) {
+      const { x, y } = slotAnchor(realm, slot);
+      expect(y, slot.id).toBeLessThanOrEqual(h - 20);
+      for (const stage of slot.stages) {
+        const [sw, sh] = realm.sprites[stage.sprite ?? ""]!;
+        expect(x - sw / 2, stage.building).toBeGreaterThanOrEqual(12);
+        expect(x + sw / 2, stage.building).toBeLessThanOrEqual(w - 12);
+        expect(y - sh, stage.building).toBeGreaterThanOrEqual(6);
+      }
+    }
+  });
+
+  it("stands each inland building on the plot painted for it", () => {
+    for (const slot of realm.slots) {
+      if (slot.coastal === true) continue;
+      expect(slot.plot, slot.id).toBeDefined();
+      const { x, y } = slotAnchor(realm, slot);
+      const p = slotPlot(realm, slot);
+      expect(Math.abs(x - p.cx), slot.id).toBeLessThanOrEqual(4);
+      expect(y, slot.id).toBeGreaterThan(p.cy);
+      expect(y, slot.id).toBeLessThanOrEqual(p.cy + p.ry + 8);
+    }
+  });
+
+  it("hides no building by more than a third in a full town", () => {
+    const pieces = panoramaScene(
+      realm,
+      realm.slots.flatMap((s) => s.stages.map((x) => x.building)),
+      { coastal: true },
+    ).map((p) => {
+      const { w, h } = assetByKey(p.key);
+      return { ...p, w, h, left: p.x - w / 2, top: p.y - h };
+    });
+    // By boxes, so the true share hidden is smaller.
+    pieces.forEach((back, i) => {
+      let hidden = 0;
+      for (let y = 0; y < back.h; y += 1)
+        for (let x = 0; x < back.w; x += 1)
+          if (
+            pieces
+              .slice(i + 1)
+              .some(
+                (f) =>
+                  back.left + x >= f.left &&
+                  back.left + x < f.left + f.w &&
+                  back.top + y >= f.top &&
+                  back.top + y < f.top + f.h,
+              )
+          )
+            hidden += 1;
+      expect(hidden / (back.w * back.h), back.building).toBeLessThan(1 / 3);
+    });
   });
 
   it("draws the highest stage built of a family, once", () => {

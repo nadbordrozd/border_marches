@@ -1,0 +1,723 @@
+{
+  "set": "town-painted-humans",
+  "bead": "border_marches-bzc.274",
+  "class": "towns",
+  "exploration": false,
+  "_doc": "The Realm's painted town panorama: one landscape repainted from the layout sketch (art/town-sites/humans.json) and every building repainted in place on two magenta sheets, cut back into sprites by the outputs (crop, key, trim; printed by tools/art/town-painted.mjs outputs). Class contract: docs/art/classes/towns.md, 'Painted panoramas'. Recipes are never edited after generation: add a new id (new seed) instead.",
+  "shared": {
+    "sketch": [
+      {
+        "file": "art/refs/town-panorama/humans/sketch.png",
+        "usage": "Exact layout to follow: keep every dirt path, bare earth plot, the paved square, the cliff, the river and the woods in the same places"
+      }
+    ],
+    "style": {
+      "file": "art/refs/town-panorama/painted-style.png"
+    },
+    "sheet1": {
+      "file": "art/refs/town-panorama/humans/sheet-1.png"
+    },
+    "sheet2": {
+      "file": "art/refs/town-panorama/humans/sheet-2.png"
+    },
+    "realmBuild": "Weathered cream limestone with individual blocks, textured blue slate and red clay roof tiles, white plaster between grained dark timbers, warm lit windows."
+  },
+  "defaults": {
+    "endpoint": "edit-images-v2",
+    "fragments": [
+      "class-town-sheet",
+      "town-painted-style"
+    ],
+    "noBackground": false,
+    "width": 512,
+    "height": 512
+  },
+  "recipes": [
+    {
+      "id": "land-a",
+      "concept": "LANDSCAPE from the sketch",
+      "endpoint": "generate-image-v2",
+      "width": 784,
+      "height": 336,
+      "seed": 27401,
+      "fragments": [
+        "class-town-land",
+        "town-painted-style"
+      ],
+      "references": "@sketch",
+      "styleImage": "@style",
+      "subject": "A golden late-afternoon valley: in the back centre a rocky crag with a sheer cliff face and a flat grassy top, one empty earth plot on it and a dirt path winding up its right side; a line of firs behind, big snow-capped mountains at the right and hazy far hills at the left; a stony river with a foaming current in the lower right corner; woods only at the far left and right edges. Textured flowery meadow, golden sky with soft clouds. Empty plots only: no buildings, no people, no text, no frame."
+    },
+    {
+      "id": "land-b",
+      "concept": "LANDSCAPE, a lower crag so the Royal Castle fits under the sky (sketch lowered)",
+      "endpoint": "generate-image-v2",
+      "width": 784,
+      "height": 336,
+      "seed": 27402,
+      "fragments": [
+        "class-town-land",
+        "town-painted-style"
+      ],
+      "references": "@sketch",
+      "styleImage": "@style",
+      "subject": "A golden late-afternoon valley: in the back centre a broad low rocky crag, no higher than the line of firs behind it, with a rugged cliff face and a flat grassy top, one empty earth plot on it and a dirt path winding up its right side; a third of the picture is open golden sky with soft clouds above big snow-capped mountains at the right and hazy far hills at the left; a small stony river in the lower right corner with grassy bank beside it; leafy green woods, their tops touched by golden light, only at the far left and right edges. Textured flowery green meadow. Empty plots only: no buildings, no people, no text, no frame."
+    },
+    {
+      "id": "land-c",
+      "concept": "LANDSCAPE: the lowered sketch with land-a as its style image",
+      "endpoint": "generate-image-v2",
+      "width": 784,
+      "height": 336,
+      "seed": 27403,
+      "fragments": [
+        "class-town-land",
+        "town-painted-style"
+      ],
+      "references": "@sketch",
+      "styleImage": {
+        "take": "land-a#0"
+      },
+      "subject": "A golden late-afternoon valley: in the back centre a broad rocky crag, no higher than the line of firs behind it, with a rugged, deeply cracked cliff face, boulders at its foot and a flat grassy top, one empty earth plot on it and a dirt path winding up its right side; the top third is golden sky with soft clouds above big snow-capped mountains at the right and hazy far hills at the left; a small foaming stony river in the lower right corner with boulders on its banks; leafy woods only at the far left and right edges. Meadow of fine grass blades, wild flowers and bushes. Empty plots only: no buildings, no people, no text, no frame."
+    },
+    {
+      "id": "sheet-1-a",
+      "concept": "SHEET 1: castle, guild, halls",
+      "seed": 27411,
+      "edit": "@sheet1",
+      "subject": "@realmBuild"
+    },
+    {
+      "id": "sheet-2-a",
+      "concept": "SHEET 2: dwellings, drills, harbour",
+      "seed": 27412,
+      "edit": "@sheet2",
+      "subject": "@realmBuild"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "public/assets/towns/panorama/humans/panorama.png",
+      "from": "land-a#0",
+      "steps": [
+        {
+          "op": "stretchRows",
+          "from": 0,
+          "to": 58,
+          "add": 20
+        }
+      ],
+      "width": 784,
+      "height": 356
+    },
+    {
+      "path": "public/assets/towns/panorama/humans/magic-guild-4.png",
+      "from": "sheet-1-a#0",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 0,
+          "y": 33,
+          "width": 62,
+          "height": 136
+        },
+        {
+          "op": "key"
+        },
+        {
+          "op": "trim"
+        }
+      ],
+      "width": 52,
+      "height": 129
+    },
+    {
+      "path": "public/assets/towns/panorama/humans/royal-castle.png",
+      "from": "sheet-1-a#0",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 62,
+          "y": 39,
+          "width": 115,
+          "height": 130
+        },
+        {
+          "op": "key"
+        },
+        {
+          "op": "trim"
+        }
+      ],
+      "width": 105,
+      "height": 120
+    },
+    {
+      "path": "public/assets/towns/panorama/humans/magic-guild-3.png",
+      "from": "sheet-1-a#0",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 177,
+          "y": 54,
+          "width": 61,
+          "height": 115
+        },
+        {
+          "op": "key"
+        },
+        {
+          "op": "trim"
+        }
+      ],
+      "width": 51,
+      "height": 105
+    },
+    {
+      "path": "public/assets/towns/panorama/humans/city-hall.png",
+      "from": "sheet-1-a#0",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 238,
+          "y": 55,
+          "width": 103,
+          "height": 114
+        },
+        {
+          "op": "key"
+        },
+        {
+          "op": "trim"
+        }
+      ],
+      "width": 93,
+      "height": 104
+    },
+    {
+      "path": "public/assets/towns/panorama/humans/town-hall.png",
+      "from": "sheet-1-a#0",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 341,
+          "y": 56,
+          "width": 97,
+          "height": 113
+        },
+        {
+          "op": "key"
+        },
+        {
+          "op": "trim"
+        }
+      ],
+      "width": 87,
+      "height": 103
+    },
+    {
+      "path": "public/assets/towns/panorama/humans/chapel-of-oaths.png",
+      "from": "sheet-1-a#0",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 438,
+          "y": 56,
+          "width": 71,
+          "height": 113
+        },
+        {
+          "op": "key"
+        },
+        {
+          "op": "trim"
+        }
+      ],
+      "width": 61,
+      "height": 103
+    },
+    {
+      "path": "public/assets/towns/panorama/humans/round-table.png",
+      "from": "sheet-1-a#0",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 0,
+          "y": 235,
+          "width": 104,
+          "height": 111
+        },
+        {
+          "op": "key"
+        },
+        {
+          "op": "trim"
+        }
+      ],
+      "width": 92,
+      "height": 99
+    },
+    {
+      "path": "public/assets/towns/panorama/humans/keep.png",
+      "from": "sheet-1-a#0",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 105,
+          "y": 241,
+          "width": 74,
+          "height": 105
+        },
+        {
+          "op": "key"
+        },
+        {
+          "op": "trim"
+        }
+      ],
+      "width": 62,
+      "height": 93
+    },
+    {
+      "path": "public/assets/towns/panorama/humans/village-hall.png",
+      "from": "sheet-1-a#0",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 180,
+          "y": 248,
+          "width": 91,
+          "height": 98
+        },
+        {
+          "op": "key"
+        },
+        {
+          "op": "trim"
+        }
+      ],
+      "width": 79,
+      "height": 86
+    },
+    {
+      "path": "public/assets/towns/panorama/humans/magic-guild-2.png",
+      "from": "sheet-1-a#0",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 272,
+          "y": 251,
+          "width": 53,
+          "height": 95
+        },
+        {
+          "op": "key"
+        },
+        {
+          "op": "trim"
+        }
+      ],
+      "width": 41,
+      "height": 83
+    },
+    {
+      "path": "public/assets/towns/panorama/humans/resource-silo.png",
+      "from": "sheet-1-a#0",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 326,
+          "y": 270,
+          "width": 74,
+          "height": 76
+        },
+        {
+          "op": "key"
+        },
+        {
+          "op": "trim"
+        }
+      ],
+      "width": 62,
+      "height": 64
+    },
+    {
+      "path": "public/assets/towns/panorama/humans/palisade.png",
+      "from": "sheet-1-a#0",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 401,
+          "y": 275,
+          "width": 105,
+          "height": 71
+        },
+        {
+          "op": "key"
+        },
+        {
+          "op": "trim"
+        }
+      ],
+      "width": 93,
+      "height": 59
+    },
+    {
+      "path": "public/assets/towns/panorama/humans/magic-guild-1.png",
+      "from": "sheet-1-a#0",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 47,
+          "y": 404,
+          "width": 69,
+          "height": 80
+        },
+        {
+          "op": "key"
+        },
+        {
+          "op": "trim"
+        }
+      ],
+      "width": 43,
+      "height": 54
+    },
+    {
+      "path": "public/assets/towns/panorama/humans/marketplace.png",
+      "from": "sheet-1-a#0",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 211,
+          "y": 405,
+          "width": 103,
+          "height": 79
+        },
+        {
+          "op": "key"
+        },
+        {
+          "op": "trim"
+        }
+      ],
+      "width": 77,
+      "height": 53
+    },
+    {
+      "path": "public/assets/towns/panorama/plot-sign.png",
+      "from": "sheet-1-a#0",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 409,
+          "y": 435,
+          "width": 54,
+          "height": 49
+        },
+        {
+          "op": "key"
+        },
+        {
+          "op": "trim"
+        }
+      ],
+      "width": 26,
+      "height": 22
+    },
+    {
+      "path": "public/assets/towns/panorama/humans/slayers-lodge.png",
+      "from": "sheet-2-a#0",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 0,
+          "y": 33,
+          "width": 108,
+          "height": 121
+        },
+        {
+          "op": "key"
+        },
+        {
+          "op": "trim"
+        }
+      ],
+      "width": 90,
+      "height": 103
+    },
+    {
+      "path": "public/assets/towns/panorama/humans/squires-hall.png",
+      "from": "sheet-2-a#0",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 109,
+          "y": 38,
+          "width": 120,
+          "height": 116
+        },
+        {
+          "op": "key"
+        },
+        {
+          "op": "trim"
+        }
+      ],
+      "width": 102,
+      "height": 98
+    },
+    {
+      "path": "public/assets/towns/panorama/humans/barracks.png",
+      "from": "sheet-2-a#0",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 230,
+          "y": 38,
+          "width": 115,
+          "height": 116
+        },
+        {
+          "op": "key"
+        },
+        {
+          "op": "trim"
+        }
+      ],
+      "width": 97,
+      "height": 98
+    },
+    {
+      "path": "public/assets/towns/panorama/humans/stables.png",
+      "from": "sheet-2-a#0",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 346,
+          "y": 43,
+          "width": 117,
+          "height": 111
+        },
+        {
+          "op": "key"
+        },
+        {
+          "op": "trim"
+        }
+      ],
+      "width": 99,
+      "height": 93
+    },
+    {
+      "path": "public/assets/towns/panorama/humans/lighthouse.png",
+      "from": "sheet-2-a#0",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 464,
+          "y": 59,
+          "width": 47,
+          "height": 95
+        },
+        {
+          "op": "key"
+        },
+        {
+          "op": "trim"
+        }
+      ],
+      "width": 29,
+      "height": 77
+    },
+    {
+      "path": "public/assets/towns/panorama/humans/friary.png",
+      "from": "sheet-2-a#0",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 0,
+          "y": 225,
+          "width": 96,
+          "height": 98
+        },
+        {
+          "op": "key"
+        },
+        {
+          "op": "trim"
+        }
+      ],
+      "width": 86,
+      "height": 88
+    },
+    {
+      "path": "public/assets/towns/panorama/humans/tavern.png",
+      "from": "sheet-2-a#0",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 96,
+          "y": 245,
+          "width": 84,
+          "height": 78
+        },
+        {
+          "op": "key"
+        },
+        {
+          "op": "trim"
+        }
+      ],
+      "width": 74,
+      "height": 68
+    },
+    {
+      "path": "public/assets/towns/panorama/humans/shipyard.png",
+      "from": "sheet-2-a#0",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 180,
+          "y": 246,
+          "width": 77,
+          "height": 77
+        },
+        {
+          "op": "key"
+        },
+        {
+          "op": "trim"
+        }
+      ],
+      "width": 67,
+      "height": 67
+    },
+    {
+      "path": "public/assets/towns/panorama/humans/admiralty.png",
+      "from": "sheet-2-a#0",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 257,
+          "y": 246,
+          "width": 76,
+          "height": 77
+        },
+        {
+          "op": "key"
+        },
+        {
+          "op": "trim"
+        }
+      ],
+      "width": 66,
+      "height": 67
+    },
+    {
+      "path": "public/assets/towns/panorama/humans/guardroom.png",
+      "from": "sheet-2-a#0",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 333,
+          "y": 247,
+          "width": 70,
+          "height": 76
+        },
+        {
+          "op": "key"
+        },
+        {
+          "op": "trim"
+        }
+      ],
+      "width": 60,
+      "height": 66
+    },
+    {
+      "path": "public/assets/towns/panorama/humans/archery-range.png",
+      "from": "sheet-2-a#0",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 403,
+          "y": 248,
+          "width": 109,
+          "height": 75
+        },
+        {
+          "op": "key"
+        },
+        {
+          "op": "trim"
+        }
+      ],
+      "width": 99,
+      "height": 65
+    },
+    {
+      "path": "public/assets/towns/panorama/humans/tithe-barn.png",
+      "from": "sheet-2-a#0",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 39,
+          "y": 390,
+          "width": 93,
+          "height": 90
+        },
+        {
+          "op": "key"
+        },
+        {
+          "op": "trim"
+        }
+      ],
+      "width": 67,
+      "height": 64
+    },
+    {
+      "path": "public/assets/towns/panorama/humans/tiltyard.png",
+      "from": "sheet-2-a#0",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 210,
+          "y": 395,
+          "width": 92,
+          "height": 85
+        },
+        {
+          "op": "key"
+        },
+        {
+          "op": "trim"
+        }
+      ],
+      "width": 66,
+      "height": 59
+    },
+    {
+      "path": "public/assets/towns/panorama/humans/butts.png",
+      "from": "sheet-2-a#0",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 380,
+          "y": 406,
+          "width": 91,
+          "height": 74
+        },
+        {
+          "op": "key"
+        },
+        {
+          "op": "trim"
+        }
+      ],
+      "width": 65,
+      "height": 48
+    }
+  ]
+}

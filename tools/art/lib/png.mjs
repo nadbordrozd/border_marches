@@ -352,3 +352,93 @@ export function alphaBounds(raster) {
       }
   return maxX < 0 ? null : { x: minX, y: minY, width: maxX - minX + 1, height: maxY - minY + 1 };
 }
+
+/**
+ * Cuts a sprite out of a flat magenta (#ff00ff) background: hard alpha, no
+ * pink fringe. A pixel whose red and blue both exceed its green by `cut`
+ * is background; one beside the background that still leans to magenta by
+ * `spill` has the magenta taken out of it (its outline stays dark). Loose
+ * specks of up to `speck` pixels are dropped. True violets survive: they
+ * lean far less than `cut`.
+ */
+export function keyColour(src, { cut = 110, spill = 22, speck = 12 } = {}) {
+  const { width: w, height: h } = src;
+  const out = { width: w, height: h, data: new Uint8Array(src.data) };
+  const d = out.data;
+  const lean = (i) => Math.min(d[i], d[i + 2]) - d[i + 1];
+  for (let i = 0; i < d.length; i += 4) {
+    if (d[i + 3] < 128 || lean(i) > cut) d.fill(0, i, i + 4);
+    else d[i + 3] = 255;
+  }
+  const around = (x, y) => {
+    const list = [];
+    for (let dy = -1; dy <= 1; dy += 1)
+      for (let dx = -1; dx <= 1; dx += 1)
+        if ((dx || dy) && x + dx >= 0 && y + dy >= 0 && x + dx < w && y + dy < h) list.push((y + dy) * w + x + dx);
+    return list;
+  };
+  const clear = new Uint8Array(w * h);
+  for (let k = 0; k < clear.length; k += 1) clear[k] = d[k * 4 + 3] === 0 ? 1 : 0;
+  for (let k = 0; k < clear.length; k += 1) {
+    const i = k * 4;
+    const m = lean(i);
+    if (clear[k] || m <= spill || !around(k % w, Math.floor(k / w)).some((n) => clear[n])) continue;
+    d[i] -= m;
+    d[i + 2] -= m;
+  }
+  // Loose specks.
+  const seen = new Uint8Array(clear);
+  for (let k = 0; k < seen.length; k += 1) {
+    if (seen[k]) continue;
+    const part = [k];
+    seen[k] = 1;
+    for (let at = 0; at < part.length; at += 1)
+      for (const n of around(part[at] % w, Math.floor(part[at] / w)))
+        if (!seen[n]) {
+          seen[n] = 1;
+          part.push(n);
+        }
+    if (part.length <= speck) for (const n of part) d.fill(0, n * 4, n * 4 + 4);
+  }
+  return out;
+}
+
+/** Smooth resize to any smaller size (area average), hard alpha kept. */
+export function shrink(src, width, height) {
+  if (width > src.width || height > src.height) throw new Error("shrink only makes an image smaller");
+  const out = blank(width, height);
+  const kx = src.width / width, ky = src.height / height;
+  for (let y = 0; y < height; y += 1)
+    for (let x = 0; x < width; x += 1) {
+      let r = 0, g = 0, b = 0, a = 0, all = 0;
+      for (let sy = Math.floor(y * ky); sy < Math.min(src.height, Math.ceil((y + 1) * ky)); sy += 1)
+        for (let sx = Math.floor(x * kx); sx < Math.min(src.width, Math.ceil((x + 1) * kx)); sx += 1) {
+          const cover = (Math.min(sx + 1, (x + 1) * kx) - Math.max(sx, x * kx)) * (Math.min(sy + 1, (y + 1) * ky) - Math.max(sy, y * ky));
+          const at = (sy * src.width + sx) * 4;
+          const alpha = (src.data[at + 3] / 255) * cover;
+          all += cover;
+          a += alpha;
+          r += src.data[at] * alpha;
+          g += src.data[at + 1] * alpha;
+          b += src.data[at + 2] * alpha;
+        }
+      if (a / all >= 0.5) out.data.set([Math.round(r / a), Math.round(g / a), Math.round(b / a), 255], (y * width + x) * 4);
+    }
+  return out;
+}
+
+/**
+ * Makes an image `add` rows taller by repeating rows evenly between rows
+ * `from` and `to` (a painted sky of level cloud streaks takes about a third
+ * more without showing it).
+ */
+export function stretchRows(src, { from = 0, to, add }) {
+  const span = to - from;
+  if (!(add > 0 && add <= span && from >= 0 && to <= src.height)) throw new Error("stretchRows wants 0 <= from < to <= height and add <= to - from");
+  const out = blank(src.width, src.height + add);
+  for (let y = 0; y < out.height; y += 1) {
+    const row = y < from ? y : y >= to + add ? y - add : from + Math.floor(((y - from) * span) / (span + add));
+    out.data.set(src.data.subarray(row * src.width * 4, (row + 1) * src.width * 4), y * src.width * 4);
+  }
+  return out;
+}

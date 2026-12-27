@@ -6,6 +6,7 @@ import {
   PANORAMA_W,
   buildingSprite,
   landView,
+  panoramaSize,
   type PanoramaLayout,
 } from "../../src/assets/town-panorama";
 import { townTree } from "../../src/data/factions";
@@ -92,13 +93,15 @@ describe.each(Object.values(PANORAMA_LAYOUTS))(
   (layout) => {
     it("lies inside the landscape, on the ground below the horizon", () => {
       const c = layout.landCrop;
+      const { w, h } = panoramaSize(layout);
       expect(c.w).toBeGreaterThan(0);
       expect(c.h).toBeGreaterThan(0);
       expect(c.x).toBeGreaterThanOrEqual(0);
       expect(c.y).toBeGreaterThanOrEqual(0);
-      expect(c.x + c.w).toBeLessThanOrEqual(PANORAMA_W);
-      expect(c.y + c.h).toBeLessThanOrEqual(PANORAMA_H);
-      expect(c.y + c.h).toBeGreaterThan(PANORAMA_H / 2);
+      expect(c.x + c.w).toBeLessThanOrEqual(w);
+      expect(c.y + c.h).toBeLessThanOrEqual(h);
+      // The painted lands' horizon stands at a third (bead bzc.274).
+      expect(c.y + c.h).toBeGreaterThan(h * 0.4);
     });
 
     it("shows every sprite whole in the detail window at both layouts", () => {
@@ -108,7 +111,12 @@ describe.each(Object.values(PANORAMA_LAYOUTS))(
           { w: 318, h: 214 },
           { w: 218, h: 58 },
         ]) {
-          const v = landView(layout.landCrop, { w, h }, box);
+          const v = landView(
+            layout.landCrop,
+            { w, h },
+            box,
+            panoramaSize(layout),
+          );
           expect(v.spriteX).toBeGreaterThanOrEqual(0);
           expect(v.spriteY).toBeGreaterThanOrEqual(0);
           expect(v.spriteX + v.spriteW).toBeLessThanOrEqual(box.w + 0.5);

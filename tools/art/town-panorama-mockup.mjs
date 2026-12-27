@@ -17,6 +17,7 @@ import path from "node:path";
 import process from "node:process";
 import { fileURLToPath } from "node:url";
 import { blank, composite, crop, decodePng, encodePng, scaleNearest } from "./lib/png.mjs";
+import { castShadows, SHADOW_RGB } from "../../src/assets/panorama-shadow.ts";
 import { panoramaLayout, panoramaScene, stageKey } from "../../src/assets/town-panorama.ts";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
@@ -65,11 +66,15 @@ function compose(built, coastal) {
   const canvas = decodePng(fs.readFileSync(path.join(ROOT, "public", fileOf(`panorama-${faction}-panorama`))));
   // As the town screen places them (src/ui/town-panorama.ts): a 64 px
   // town-screen sprite stands 2 px above its canvas foot.
-  for (const piece of panoramaScene(layout, built, { coastal })) {
+  const placed = panoramaScene(layout, built, { coastal }).map((piece) => {
     const sprite = load(piece.key);
     const lift = piece.key.startsWith("building-") ? 2 : 0;
-    composite(canvas, sprite, Math.round(piece.x - sprite.width / 2), piece.y - sprite.height + lift);
-  }
+    return { sprite, left: Math.round(piece.x - sprite.width / 2), top: piece.y - sprite.height + lift };
+  });
+  const shade = castShadows(canvas.width, canvas.height, placed.map(({ sprite, left, top }) => ({ left, top, w: sprite.width, h: sprite.height })));
+  for (let i = 0; i < shade.length; i += 1)
+    for (let k = 0; k < 3; k += 1) canvas.data[i * 4 + k] = Math.round(canvas.data[i * 4 + k] + ((SHADOW_RGB[k] - canvas.data[i * 4 + k]) * shade[i]) / 255);
+  for (const { sprite, left, top } of placed) composite(canvas, sprite, left, top);
   return canvas;
 }
 

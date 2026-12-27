@@ -1,0 +1,37 @@
+{
+  "land-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "follows the sketch plot for plot, a dramatic crag for the castle, golden light from the left; the river took the shipyard's plot, so the shipyard stands on its bank",
+    "at": "2026-12-26T23:46:22.548Z"
+  },
+  "sheet-1-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "every building repainted in place: slate and tile roofs, stone courses, lit left walls; guild levels 1-4 stay one growing tower",
+    "at": "2026-12-26T23:46:22.696Z"
+  },
+  "sheet-1-a#1": {
+    "verdict": "REJECTED",
+    "notes": "identical to candidate 0",
+    "at": "2026-12-26T23:46:22.860Z"
+  },
+  "sheet-2-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "every dwelling repainted in place with its creature or prop still readable",
+    "at": "2026-12-26T23:46:23.013Z"
+  },
+  "sheet-2-a#1": {
+    "verdict": "REJECTED",
+    "notes": "identical to candidate 0",
+    "at": "2026-12-26T23:46:23.359Z"
+  },
+  "land-b#0": {
+    "verdict": "REJECTED",
+    "notes": "follows the lowered sketch exactly but the meadow and plots are flat blocks of colour, not painted like land-a",
+    "at": "2026-12-26T23:50:16.428Z"
+  },
+  "land-c#0": {
+    "verdict": "REJECTED",
+    "notes": "land-a again: a style image of the same composition overrides the sketch; no lower crag",
+    "at": "2026-12-26T23:50:16.525Z"
+  }
+}

@@ -1,0 +1,234 @@
+[
+  {
+    "name": "magic-guild-4",
+    "sheet": 1,
+    "x": 0,
+    "y": 33,
+    "width": 62,
+    "height": 136
+  },
+  {
+    "name": "royal-castle",
+    "sheet": 1,
+    "x": 62,
+    "y": 39,
+    "width": 115,
+    "height": 130
+  },
+  {
+    "name": "magic-guild-3",
+    "sheet": 1,
+    "x": 177,
+    "y": 54,
+    "width": 61,
+    "height": 115
+  },
+  {
+    "name": "city-hall",
+    "sheet": 1,
+    "x": 238,
+    "y": 55,
+    "width": 103,
+    "height": 114
+  },
+  {
+    "name": "town-hall",
+    "sheet": 1,
+    "x": 341,
+    "y": 56,
+    "width": 97,
+    "height": 113
+  },
+  {
+    "name": "chapel-of-oaths",
+    "sheet": 1,
+    "x": 438,
+    "y": 56,
+    "width": 71,
+    "height": 113
+  },
+  {
+    "name": "round-table",
+    "sheet": 1,
+    "x": 0,
+    "y": 235,
+    "width": 104,
+    "height": 111
+  },
+  {
+    "name": "keep",
+    "sheet": 1,
+    "x": 105,
+    "y": 241,
+    "width": 74,
+    "height": 105
+  },
+  {
+    "name": "village-hall",
+    "sheet": 1,
+    "x": 180,
+    "y": 248,
+    "width": 91,
+    "height": 98
+  },
+  {
+    "name": "magic-guild-2",
+    "sheet": 1,
+    "x": 272,
+    "y": 251,
+    "width": 53,
+    "height": 95
+  },
+  {
+    "name": "resource-silo",
+    "sheet": 1,
+    "x": 326,
+    "y": 270,
+    "width": 74,
+    "height": 76
+  },
+  {
+    "name": "palisade",
+    "sheet": 1,
+    "x": 401,
+    "y": 275,
+    "width": 105,
+    "height": 71
+  },
+  {
+    "name": "magic-guild-1",
+    "sheet": 1,
+    "x": 47,
+    "y": 404,
+    "width": 69,
+    "height": 80
+  },
+  {
+    "name": "marketplace",
+    "sheet": 1,
+    "x": 211,
+    "y": 405,
+    "width": 103,
+    "height": 79
+  },
+  {
+    "name": "plot-sign",
+    "sheet": 1,
+    "x": 409,
+    "y": 435,
+    "width": 54,
+    "height": 49
+  },
+  {
+    "name": "slayers-lodge",
+    "sheet": 2,
+    "x": 0,
+    "y": 33,
+    "width": 108,
+    "height": 121
+  },
+  {
+    "name": "squires-hall",
+    "sheet": 2,
+    "x": 109,
+    "y": 38,
+    "width": 120,
+    "height": 116
+  },
+  {
+    "name": "barracks",
+    "sheet": 2,
+    "x": 230,
+    "y": 38,
+    "width": 115,
+    "height": 116
+  },
+  {
+    "name": "stables",
+    "sheet": 2,
+    "x": 346,
+    "y": 43,
+    "width": 117,
+    "height": 111
+  },
+  {
+    "name": "lighthouse",
+    "sheet": 2,
+    "x": 464,
+    "y": 59,
+    "width": 47,
+    "height": 95
+  },
+  {
+    "name": "friary",
+    "sheet": 2,
+    "x": 0,
+    "y": 225,
+    "width": 96,
+    "height": 98
+  },
+  {
+    "name": "tavern",
+    "sheet": 2,
+    "x": 96,
+    "y": 245,
+    "width": 84,
+    "height": 78
+  },
+  {
+    "name": "shipyard",
+    "sheet": 2,
+    "x": 180,
+    "y": 246,
+    "width": 77,
+    "height": 77
+  },
+  {
+    "name": "admiralty",
+    "sheet": 2,
+    "x": 257,
+    "y": 246,
+    "width": 76,
+    "height": 77
+  },
+  {
+    "name": "guardroom",
+    "sheet": 2,
+    "x": 333,
+    "y": 247,
+    "width": 70,
+    "height": 76
+  },
+  {
+    "name": "archery-range",
+    "sheet": 2,
+    "x": 403,
+    "y": 248,
+    "width": 109,
+    "height": 75
+  },
+  {
+    "name": "tithe-barn",
+    "sheet": 2,
+    "x": 39,
+    "y": 390,
+    "width": 93,
+    "height": 90
+  },
+  {
+    "name": "tiltyard",
+    "sheet": 2,
+    "x": 210,
+    "y": 395,
+    "width": 92,
+    "height": 85
+  },
+  {
+    "name": "butts",
+    "sheet": 2,
+    "x": 380,
+    "y": 406,
+    "width": 91,
+    "height": 74
+  }
+]

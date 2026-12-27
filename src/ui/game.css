@@ -3880,40 +3880,6 @@
   justify-content: center;
 }
 
-.gm-pano {
-  position: relative;
-  width: min(100cqw, 200cqh);
-  aspect-ratio: 2 / 1;
-  overflow: hidden;
-  box-shadow:
-    0 0 0 1px var(--gm-ink),
-    0 0 0 3px var(--gm-trim-dark),
-    0 0 0 4px var(--gm-ink);
-  image-rendering: pixelated;
-}
-
-.gm-pano-land,
-.gm-pano-piece {
-  position: absolute;
-  height: auto;
-  image-rendering: pixelated;
-  pointer-events: none;
-}
-
-.gm-pano-land {
-  inset: 0;
-  width: 100%;
-}
-
-.gm-pano-pointing {
-  cursor: pointer;
-}
-
-/* The hovered building lights up, its outline kept. */
-.gm-pano-piece.gm-pano-hot {
-  filter: brightness(1.18) drop-shadow(0 0 2px rgb(255 236 170 / 90%));
-}
-
 /* The foot: the dwellings beside the garrison and the visiting hero. */
 .gm-town-pano-foot {
   flex: none;

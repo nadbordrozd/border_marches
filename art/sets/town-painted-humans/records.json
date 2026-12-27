@@ -1,0 +1,272 @@
+{
+  "sheet-1-a": {
+    "id": "sheet-1-a",
+    "status": "DONE",
+    "endpoint": "edit-images-v2",
+    "jobId": "f654485a-a648-4162-8270-8c582ba5b07e",
+    "submittedAt": "2026-12-26T23:43:32.694Z",
+    "request": {
+      "endpoint": "edit-images-v2",
+      "layers": [
+        {
+          "source": "fragments/class-town-sheet.txt",
+          "text": "Repaint every building in this sprite sheet. Keep each building in exactly the same place, size, shape, viewing angle and design, including the small figures and props beside them. Lit walls on the left, cool shaded walls on the right. Keep the background flat pure magenta #ff00ff with nothing on it: no ground, no grass, no shadows on the background."
+        },
+        {
+          "source": "fragments/town-painted-style.txt",
+          "text": "Richly detailed painterly 16-bit pixel art with many tones and fine pixel clusters, like a classic 1990s fantasy strategy game town screen; warm golden low sun from the left, long soft shadows; no flat colour areas, no thick black outlines."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Weathered cream limestone with individual blocks, textured blue slate and red clay roof tiles, white plaster between grained dark timbers, warm lit windows."
+        }
+      ],
+      "edit_images": [
+        "file art/refs/town-panorama/humans/sheet-1.png sha256 dde90c55dc9639a625781ebc8fe0cd072425a53240d80f27176dc2001eb339b2"
+      ],
+      "method": "edit_with_text",
+      "image_size": {
+        "width": 512,
+        "height": 512
+      },
+      "seed": 27411,
+      "no_background": false,
+      "description": "Repaint every building in this sprite sheet. Keep each building in exactly the same place, size, shape, viewing angle and design, including the small figures and props beside them. Lit walls on the left, cool shaded walls on the right. Keep the background flat pure magenta #ff00ff with nothing on it: no ground, no grass, no shadows on the background. Richly detailed painterly 16-bit pixel art with many tones and fine pixel clusters, like a classic 1990s fantasy strategy game town screen; warm golden low sun from the left, long soft shadows; no flat colour areas, no thick black outlines. Weathered cream limestone with individual blocks, textured blue slate and red clay roof tiles, white plaster between grained dark timbers, warm lit windows."
+    },
+    "at": "2026-12-26T23:44:14.063Z",
+    "usageUsd": 0.15,
+    "candidates": [
+      {
+        "file": "sheet-1-a-0.png",
+        "sha256": "d07a491bc1ddb5aee315dcbebe2d52993e13b9028d5c58eff055098df8ad396b",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "file": "sheet-1-a-1.png",
+        "sha256": "d07a491bc1ddb5aee315dcbebe2d52993e13b9028d5c58eff055098df8ad396b",
+        "width": 512,
+        "height": 512
+      }
+    ]
+  },
+  "sheet-2-a": {
+    "id": "sheet-2-a",
+    "status": "DONE",
+    "endpoint": "edit-images-v2",
+    "jobId": "904f9397-f22c-484d-8d34-767b14a84ee2",
+    "submittedAt": "2026-12-26T23:43:34.962Z",
+    "request": {
+      "endpoint": "edit-images-v2",
+      "layers": [
+        {
+          "source": "fragments/class-town-sheet.txt",
+          "text": "Repaint every building in this sprite sheet. Keep each building in exactly the same place, size, shape, viewing angle and design, including the small figures and props beside them. Lit walls on the left, cool shaded walls on the right. Keep the background flat pure magenta #ff00ff with nothing on it: no ground, no grass, no shadows on the background."
+        },
+        {
+          "source": "fragments/town-painted-style.txt",
+          "text": "Richly detailed painterly 16-bit pixel art with many tones and fine pixel clusters, like a classic 1990s fantasy strategy game town screen; warm golden low sun from the left, long soft shadows; no flat colour areas, no thick black outlines."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Weathered cream limestone with individual blocks, textured blue slate and red clay roof tiles, white plaster between grained dark timbers, warm lit windows."
+        }
+      ],
+      "edit_images": [
+        "file art/refs/town-panorama/humans/sheet-2.png sha256 afcf6fde8b6e8cb638cf021961a002fa56f54e6f7752627fcf8f15b615979821"
+      ],
+      "method": "edit_with_text",
+      "image_size": {
+        "width": 512,
+        "height": 512
+      },
+      "seed": 27412,
+      "no_background": false,
+      "description": "Repaint every building in this sprite sheet. Keep each building in exactly the same place, size, shape, viewing angle and design, including the small figures and props beside them. Lit walls on the left, cool shaded walls on the right. Keep the background flat pure magenta #ff00ff with nothing on it: no ground, no grass, no shadows on the background. Richly detailed painterly 16-bit pixel art with many tones and fine pixel clusters, like a classic 1990s fantasy strategy game town screen; warm golden low sun from the left, long soft shadows; no flat colour areas, no thick black outlines. Weathered cream limestone with individual blocks, textured blue slate and red clay roof tiles, white plaster between grained dark timbers, warm lit windows."
+    },
+    "at": "2026-12-26T23:44:11.173Z",
+    "usageUsd": 0.15,
+    "candidates": [
+      {
+        "file": "sheet-2-a-0.png",
+        "sha256": "a72dfe9462d29468bf4355b8896277ecd719b838b8856694827b049994779eef",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "file": "sheet-2-a-1.png",
+        "sha256": "a72dfe9462d29468bf4355b8896277ecd719b838b8856694827b049994779eef",
+        "width": 512,
+        "height": 512
+      }
+    ]
+  },
+  "land-a": {
+    "id": "land-a",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "84e7d1d3-622d-4751-9044-f53f125be150",
+    "submittedAt": "2026-12-26T23:44:59.298Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/class-town-land.txt",
+          "text": "Repaint reference image 1 as a town-site landscape seen from a high viewpoint, with exactly the same layout: every bare trodden earth plot, the dirt roads joining them, the round paved square, the river, the woods and the cliff stay in the same places at the same sizes. Every plot is flat empty trampled earth."
+        },
+        {
+          "source": "fragments/town-painted-style.txt",
+          "text": "Richly detailed painterly 16-bit pixel art with many tones and fine pixel clusters, like a classic 1990s fantasy strategy game town screen; warm golden low sun from the left, long soft shadows; no flat colour areas, no thick black outlines."
+        },
+        {
+          "source": "recipe subject",
+          "text": "A golden late-afternoon valley: in the back centre a rocky crag with a sheer cliff face and a flat grassy top, one empty earth plot on it and a dirt path winding up its right side; a line of firs behind, big snow-capped mountains at the right and hazy far hills at the left; a stony river with a foaming current in the lower right corner; woods only at the far left and right edges. Textured flowery meadow, golden sky with soft clouds. Empty plots only: no buildings, no people, no text, no frame."
+        }
+      ],
+      "style_image": {
+        "source": "file art/refs/town-panorama/painted-style.png sha256 bcd5be626ab2b8cadf8cddb0997f8b9c73a00174e33ad0cc8eb99b7ec7dab0bf"
+      },
+      "reference_images": [
+        {
+          "source": "file art/refs/town-panorama/humans/sketch.png sha256 e84beb6675d75d58f4d57d3f5bf805ec017671401f9d225578ad4edb9079e5a3",
+          "usage": "Exact layout to follow: keep every dirt path, bare earth plot, the paved square, the cliff, the river and the woods in the same places"
+        }
+      ],
+      "image_size": {
+        "width": 784,
+        "height": 336
+      },
+      "no_background": false,
+      "seed": 27401,
+      "style_options": {
+        "color_palette": true,
+        "outline": true,
+        "detail": true,
+        "shading": true
+      },
+      "description": "Repaint reference image 1 as a town-site landscape seen from a high viewpoint, with exactly the same layout: every bare trodden earth plot, the dirt roads joining them, the round paved square, the river, the woods and the cliff stay in the same places at the same sizes. Every plot is flat empty trampled earth. Richly detailed painterly 16-bit pixel art with many tones and fine pixel clusters, like a classic 1990s fantasy strategy game town screen; warm golden low sun from the left, long soft shadows; no flat colour areas, no thick black outlines. A golden late-afternoon valley: in the back centre a rocky crag with a sheer cliff face and a flat grassy top, one empty earth plot on it and a dirt path winding up its right side; a line of firs behind, big snow-capped mountains at the right and hazy far hills at the left; a stony river with a foaming current in the lower right corner; woods only at the far left and right edges. Textured flowery meadow, golden sky with soft clouds. Empty plots only: no buildings, no people, no text, no frame."
+    },
+    "at": "2026-12-26T23:46:06.297Z",
+    "usageUsd": 0.15,
+    "candidates": [
+      {
+        "file": "land-a-0.png",
+        "sha256": "7337ac9ef1b1e6fedf4f0bb4810b0f08cf89217b7b145c752a2b212843c4df32",
+        "width": 784,
+        "height": 336
+      }
+    ]
+  },
+  "land-b": {
+    "id": "land-b",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "7d4720ec-9d67-4a3f-a821-d41d05a89621",
+    "submittedAt": "2026-12-26T23:47:22.420Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/class-town-land.txt",
+          "text": "Repaint reference image 1 as a town-site landscape seen from a high viewpoint, with exactly the same layout: every bare trodden earth plot, the dirt roads joining them, the round paved square, the river, the woods and the cliff stay in the same places at the same sizes. Every plot is flat empty trampled earth."
+        },
+        {
+          "source": "fragments/town-painted-style.txt",
+          "text": "Richly detailed painterly 16-bit pixel art with many tones and fine pixel clusters, like a classic 1990s fantasy strategy game town screen; warm golden low sun from the left, long soft shadows; no flat colour areas, no thick black outlines."
+        },
+        {
+          "source": "recipe subject",
+          "text": "A golden late-afternoon valley: in the back centre a broad low rocky crag, no higher than the line of firs behind it, with a rugged cliff face and a flat grassy top, one empty earth plot on it and a dirt path winding up its right side; a third of the picture is open golden sky with soft clouds above big snow-capped mountains at the right and hazy far hills at the left; a small stony river in the lower right corner with grassy bank beside it; leafy green woods, their tops touched by golden light, only at the far left and right edges. Textured flowery green meadow. Empty plots only: no buildings, no people, no text, no frame."
+        }
+      ],
+      "style_image": {
+        "source": "file art/refs/town-panorama/painted-style.png sha256 bcd5be626ab2b8cadf8cddb0997f8b9c73a00174e33ad0cc8eb99b7ec7dab0bf"
+      },
+      "reference_images": [
+        {
+          "source": "file art/refs/town-panorama/humans/sketch.png sha256 e32622ebc99e3b1b024ac93190ee711fd58210d05a3e434fd2604c039f7f09f0",
+          "usage": "Exact layout to follow: keep every dirt path, bare earth plot, the paved square, the cliff, the river and the woods in the same places"
+        }
+      ],
+      "image_size": {
+        "width": 784,
+        "height": 336
+      },
+      "no_background": false,
+      "seed": 27402,
+      "style_options": {
+        "color_palette": true,
+        "outline": true,
+        "detail": true,
+        "shading": true
+      },
+      "description": "Repaint reference image 1 as a town-site landscape seen from a high viewpoint, with exactly the same layout: every bare trodden earth plot, the dirt roads joining them, the round paved square, the river, the woods and the cliff stay in the same places at the same sizes. Every plot is flat empty trampled earth. Richly detailed painterly 16-bit pixel art with many tones and fine pixel clusters, like a classic 1990s fantasy strategy game town screen; warm golden low sun from the left, long soft shadows; no flat colour areas, no thick black outlines. A golden late-afternoon valley: in the back centre a broad low rocky crag, no higher than the line of firs behind it, with a rugged cliff face and a flat grassy top, one empty earth plot on it and a dirt path winding up its right side; a third of the picture is open golden sky with soft clouds above big snow-capped mountains at the right and hazy far hills at the left; a small stony river in the lower right corner with grassy bank beside it; leafy green woods, their tops touched by golden light, only at the far left and right edges. Textured flowery green meadow. Empty plots only: no buildings, no people, no text, no frame."
+    },
+    "at": "2026-12-26T23:48:40.074Z",
+    "usageUsd": 0.15,
+    "candidates": [
+      {
+        "file": "land-b-0.png",
+        "sha256": "64f431f321b72d57b6712d7d5dac7a0d34b249b61103eafa76a375c03b5bff1d",
+        "width": 784,
+        "height": 336
+      }
+    ]
+  },
+  "land-c": {
+    "id": "land-c",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "d419126c-1eb6-4e10-88dc-26df5cfc7749",
+    "submittedAt": "2026-12-26T23:48:57.228Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/class-town-land.txt",
+          "text": "Repaint reference image 1 as a town-site landscape seen from a high viewpoint, with exactly the same layout: every bare trodden earth plot, the dirt roads joining them, the round paved square, the river, the woods and the cliff stay in the same places at the same sizes. Every plot is flat empty trampled earth."
+        },
+        {
+          "source": "fragments/town-painted-style.txt",
+          "text": "Richly detailed painterly 16-bit pixel art with many tones and fine pixel clusters, like a classic 1990s fantasy strategy game town screen; warm golden low sun from the left, long soft shadows; no flat colour areas, no thick black outlines."
+        },
+        {
+          "source": "recipe subject",
+          "text": "A golden late-afternoon valley: in the back centre a broad rocky crag, no higher than the line of firs behind it, with a rugged, deeply cracked cliff face, boulders at its foot and a flat grassy top, one empty earth plot on it and a dirt path winding up its right side; the top third is golden sky with soft clouds above big snow-capped mountains at the right and hazy far hills at the left; a small foaming stony river in the lower right corner with boulders on its banks; leafy woods only at the far left and right edges. Meadow of fine grass blades, wild flowers and bushes. Empty plots only: no buildings, no people, no text, no frame."
+        }
+      ],
+      "style_image": {
+        "source": "take town-painted-humans/land-a#0 sha256 7337ac9ef1b1e6fedf4f0bb4810b0f08cf89217b7b145c752a2b212843c4df32"
+      },
+      "reference_images": [
+        {
+          "source": "file art/refs/town-panorama/humans/sketch.png sha256 e32622ebc99e3b1b024ac93190ee711fd58210d05a3e434fd2604c039f7f09f0",
+          "usage": "Exact layout to follow: keep every dirt path, bare earth plot, the paved square, the cliff, the river and the woods in the same places"
+        }
+      ],
+      "image_size": {
+        "width": 784,
+        "height": 336
+      },
+      "no_background": false,
+      "seed": 27403,
+      "style_options": {
+        "color_palette": true,
+        "outline": true,
+        "detail": true,
+        "shading": true
+      },
+      "description": "Repaint reference image 1 as a town-site landscape seen from a high viewpoint, with exactly the same layout: every bare trodden earth plot, the dirt roads joining them, the round paved square, the river, the woods and the cliff stay in the same places at the same sizes. Every plot is flat empty trampled earth. Richly detailed painterly 16-bit pixel art with many tones and fine pixel clusters, like a classic 1990s fantasy strategy game town screen; warm golden low sun from the left, long soft shadows; no flat colour areas, no thick black outlines. A golden late-afternoon valley: in the back centre a broad rocky crag, no higher than the line of firs behind it, with a rugged, deeply cracked cliff face, boulders at its foot and a flat grassy top, one empty earth plot on it and a dirt path winding up its right side; the top third is golden sky with soft clouds above big snow-capped mountains at the right and hazy far hills at the left; a small foaming stony river in the lower right corner with boulders on its banks; leafy woods only at the far left and right edges. Meadow of fine grass blades, wild flowers and bushes. Empty plots only: no buildings, no people, no text, no frame."
+    },
+    "at": "2026-12-26T23:49:54.270Z",
+    "usageUsd": 0.15,
+    "candidates": [
+      {
+        "file": "land-c-0.png",
+        "sha256": "d494c3dc05d62f50a4f9e87376a251939a20fbeff3dfed69a1284472877b294c",
+        "width": 784,
+        "height": 336
+      }
+    ]
+  }
+}

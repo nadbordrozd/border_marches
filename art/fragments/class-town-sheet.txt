@@ -1,0 +1,1 @@
+Repaint every building in this sprite sheet. Keep each building in exactly the same place, size, shape, viewing angle and design, including the small figures and props beside them. Lit walls on the left, cool shaded walls on the right. Keep the background flat pure magenta #ff00ff with nothing on it: no ground, no grass, no shadows on the background.

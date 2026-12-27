@@ -30,9 +30,10 @@ import {
   fail, loadConfig, parseArgs, readJson, rel, sha256, withLock, writeFileAtomic, writeJsonAtomic,
 } from "./lib/common.mjs";
 import {
-  alphaBounds, applyEdits, blank, checker, composite, crop, decodePng, downscale, encodePng, fillRect, flipX,
-  hasTransparency, imageSize, pad, parseColour, pixelSha256, plate, scaleNearest,
+  alphaBounds, blank, checker, composite, decodePng, encodePng, fillRect, hasTransparency, imageSize, parseColour,
+  pixelSha256, scaleNearest,
 } from "./lib/png.mjs";
+import { derive as deriveSteps } from "./lib/steps.mjs";
 import { drawText, GLYPH_H, textWidth } from "./lib/font.mjs";
 import * as pixellab from "./lib/pixellab.mjs";
 
@@ -169,7 +170,14 @@ function requestFor(state, r) {
   if (sizeIssues.length) fail(`${r.id}: ${r.width}x${r.height} for ${r.endpoint}: ${sizeIssues.join("; ")}`);
   const body = {};
   const snapshot = { endpoint: r.endpoint, layers };
-  if (rule?.edit) {
+  if (rule?.editFrames) {
+    if (!r.edit) fail(`${r.id}: ${r.endpoint} wants "edit": { "take" | "file" }`);
+    const src = imageSource(state, r.edit);
+    const size = imageSize(src.bytes);
+    body.edit_images = [{ image: { base64: pixellab.dataUrl(src.bytes) }, width: size.width, height: size.height }];
+    snapshot.edit_images = [src.label];
+    Object.assign(body, { method: "edit_with_text", description: text, image_size: { width: r.width, height: r.height }, seed: r.seed, no_background: r.noBackground });
+  } else if (rule?.edit) {
     if (!r.edit) fail(`${r.id}: ${r.endpoint} wants "edit": { "take" | "file" }`);
     const src = imageSource(state, r.edit);
     body.image = { base64: pixellab.dataUrl(src.bytes) };
@@ -207,7 +215,7 @@ function requestFor(state, r) {
     body[key] = { type: "base64", base64: src.bytes.toString("base64"), format: "png" };
     snapshot[key] = src.label;
   }
-  const { description: _d, image: _i, style_image: _s, reference_images: _r, color_image: _c, init_image: _n, ...plain } = body;
+  const { description: _d, image: _i, edit_images: _e, style_image: _s, reference_images: _r, color_image: _c, init_image: _n, ...plain } = body;
   return { body, snapshot: { ...snapshot, ...plain, description: text } };
 }
 
@@ -371,16 +379,6 @@ async function verdict(args, kind) {
 
 // ------------------------------------------------------------------ derive
 
-const STEPS = {
-  crop: (r, s) => crop(r, s.x, s.y, s.width, s.height),
-  scale: (r, s) => scaleNearest(r, s.factor),
-  downscale: (r, s) => downscale(r, s.factor),
-  edits: (r, s) => applyEdits(r, s.pixels ?? []),
-  plate: (r, s) => plate(r, s.size, s.scale ?? 1, s.background),
-  pad: (r, s) => pad(r, s.width, s.height, s.anchor),
-  flipX: (r) => flipX(r),
-};
-
 function derive(state, output) {
   const { id, n } = parseTake(output.from);
   const v = state.verdicts[`${id}#${n}`];
@@ -390,11 +388,11 @@ function derive(state, output) {
   if (!fs.existsSync(file)) throw new Error(`${output.path}: master ${rel(cfg.root, file)} is missing`);
   const bytes = fs.readFileSync(file);
   if (sha256(bytes) !== candidate.sha256) throw new Error(`${rel(cfg.root, file)} is not the recorded ${output.from}`);
-  let raster = decodePng(bytes);
-  for (const step of output.steps ?? []) {
-    const fn = STEPS[step.op];
-    if (fn === undefined) throw new Error(`${output.path}: unknown step ${step.op} (known: ${Object.keys(STEPS).join(", ")})`);
-    raster = fn(raster, step);
+  let raster;
+  try {
+    raster = deriveSteps(decodePng(bytes), output.steps);
+  } catch (error) {
+    throw new Error(`${output.path}: ${error.message}`);
   }
   if (output.width !== undefined && (raster.width !== output.width || raster.height !== output.height))
     throw new Error(`${output.path}: derives ${raster.width}x${raster.height}, expected ${output.width}x${output.height}`);
@@ -452,6 +450,16 @@ function validate(args) {
     for (const [id, record] of Object.entries(state.records)) {
       if (!ids.has(id)) problems.push(`${set}: record ${id} has no recipe (recipes are never deleted after generation)`);
       if (record.status === "SUBMITTED") problems.push(`${set}/${id}: job ${record.jobId} never finished; resume it`);
+      // The committed inputs (layout sketches, sheets) of accepted takes stay the ones sent.
+      if (!Object.entries(state.verdicts).some(([k, v]) => k.startsWith(`${id}#`) && v.verdict === "ACCEPTED")) continue;
+      const { edit_images: frames = [], reference_images: refs = [], style_image: style } = record.request ?? {};
+      for (const label of [...frames, ...refs.map((x) => x.source), style?.source]) {
+        const [, file, hash] = /^file (art\/refs\/.+) sha256 ([0-9a-f]{64})$/.exec(label ?? "") ?? [];
+        if (file === undefined) continue;
+        const full = path.join(cfg.root, file);
+        if (!fs.existsSync(full)) problems.push(`${set}/${id}: input ${file} is missing`);
+        else if (sha256(fs.readFileSync(full)) !== hash) problems.push(`${set}/${id}: input ${file} is not the recorded one`);
+      }
     }
     for (const [key, v] of Object.entries(state.verdicts)) {
       const { id, n } = parseTake(key);

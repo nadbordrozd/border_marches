@@ -1545,3 +1545,8 @@
 {"at":"2026-12-07T19:45:13.578Z","set":"town-panorama-dwarves","id":"harbour-a","endpoint":"generate-image-v2","usd":0.08045726291338604}
 {"at":"2026-12-07T19:46:15.521Z","set":"town-panorama-dwarves","id":"boiler-a","endpoint":"generate-image-v2","usd":0.08058346605300903}
 {"at":"2026-12-07T19:51:56.133Z","set":"town-panorama-dwarves","id":"guild-b","endpoint":"generate-image-v2","usd":0.08035009492768182}
+{"at":"2026-12-26T23:44:11.176Z","set":"town-painted-humans","id":"sheet-2-a","endpoint":"edit-images-v2","usd":0.15}
+{"at":"2026-12-26T23:44:14.064Z","set":"town-painted-humans","id":"sheet-1-a","endpoint":"edit-images-v2","usd":0.15}
+{"at":"2026-12-26T23:46:06.297Z","set":"town-painted-humans","id":"land-a","endpoint":"generate-image-v2","usd":0.15}
+{"at":"2026-12-26T23:48:40.074Z","set":"town-painted-humans","id":"land-b","endpoint":"generate-image-v2","usd":0.15}
+{"at":"2026-12-26T23:49:54.271Z","set":"town-painted-humans","id":"land-c","endpoint":"generate-image-v2","usd":0.15}

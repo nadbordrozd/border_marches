@@ -1,6 +1,7 @@
 /**
  * The town panorama (beads border_marches-bzc.265 and bzc.266): one empty
- * 640 x 320 landscape per faction and separate transparent building
+ * landscape per faction (640 x 320, or the layout's own `size`: the painted
+ * towns of bead bzc.274 are larger) and separate transparent building
  * sprites in the same pixel size, placed at fixed slots and drawn back to
  * front by what the town has built, as on the town screens of Heroes of
  * Might and Magic III. It is the town screen of every faction that has a
@@ -31,7 +32,10 @@ import { LOST_WORLD_PANORAMA } from "./panoramas/lost-world.ts";
 import { REALM_PANORAMA } from "./panoramas/humans.ts";
 import { RESTLESS_PANORAMA } from "./panoramas/undead.ts";
 
-/** Native size of a panorama; the screen shows it scaled up, crisp. */
+/**
+ * Native size of a panorama whose layout names none (the ones not painted
+ * yet); the screen shows it scaled up, crisp. See `panoramaSize`.
+ */
 export const PANORAMA_W = 640;
 export const PANORAMA_H = 320;
 
@@ -75,6 +79,12 @@ export interface PanoramaSlot {
   readonly addOnTo?: string;
   /** A harbour slot, drawn only in a town with a dock. */
   readonly coastal?: boolean;
+  /**
+   * The bare earth painted for it in the landscape: its middle and half
+   * sizes, in panorama pixels. Without one, `slotPlot` guesses it from the
+   * widest stage.
+   */
+  readonly plot?: readonly [cx: number, cy: number, rx: number, ry: number];
 }
 
 /**
@@ -93,6 +103,8 @@ export interface LandCrop {
 
 export interface PanoramaLayout {
   readonly faction: TownArtFaction;
+  /** The landscape's native size; 640 x 320 when left out. */
+  readonly size?: readonly [number, number];
   /** The Build screen detail pane's window on the landscape. */
   readonly landCrop: LandCrop;
   /** Panorama sprites and their sizes (the derived files). */
@@ -117,6 +129,15 @@ export function panoramaLayout(faction: string): PanoramaLayout | undefined {
   return PANORAMA_LAYOUTS[faction as TownArtFaction];
 }
 
+/** A layout's landscape size, in panorama pixels. */
+export function panoramaSize(layout: Pick<PanoramaLayout, "size">): {
+  readonly w: number;
+  readonly h: number;
+} {
+  const [w, h] = layout.size ?? [PANORAMA_W, PANORAMA_H];
+  return { w, h };
+}
+
 /** A slot's anchor in panorama pixels (an add-on's from its parent's). */
 export function slotAnchor(
   layout: PanoramaLayout,
@@ -136,8 +157,7 @@ export const PANORAMA_ASSETS: readonly PanoramaAsset[] = Object.values(
   {
     key: `panorama-${layout.faction}-panorama`,
     path: `assets/towns/panorama/${layout.faction}/panorama.png`,
-    w: PANORAMA_W,
-    h: PANORAMA_H,
+    ...panoramaSize(layout),
     category: "town-panorama",
     faction: layout.faction,
     name: "panorama",
@@ -152,6 +172,42 @@ export const PANORAMA_ASSETS: readonly PanoramaAsset[] = Object.values(
     name,
   })),
 ]);
+
+/** A patch of ground: an ellipse, in panorama pixels. */
+export interface PlotArea {
+  readonly cx: number;
+  readonly cy: number;
+  readonly rx: number;
+  readonly ry: number;
+}
+
+/** The ground a slot's building stands on (its painted plot, or a guess). */
+export function slotPlot(layout: PanoramaLayout, slot: PanoramaSlot): PlotArea {
+  if (slot.plot !== undefined) {
+    const [cx, cy, rx, ry] = slot.plot;
+    return { cx, cy, rx, ry };
+  }
+  const { x, y } = slotAnchor(layout, slot);
+  const w = Math.max(
+    ...slot.stages.map((s) =>
+      s.sprite === null ? 56 : (layout.sprites[s.sprite]?.[0] ?? 56),
+    ),
+  );
+  const ry = Math.max(9, w * 0.2);
+  return { cx: x, cy: y - ry * 0.8, rx: w * 0.5, ry };
+}
+
+/**
+ * The wooden sign on a plot where the town can build (bead bzc.274),
+ * shared by every faction.
+ */
+export const PLOT_SIGN: ImageAsset & { readonly category: "town-panorama" } = {
+  key: "panorama-plot-sign",
+  path: "assets/towns/panorama/plot-sign.png",
+  w: 26,
+  h: 22,
+  category: "town-panorama",
+};
 
 /** One sprite to draw: its asset key and its bottom-centre anchor. */
 export interface PanoramaPiece {
@@ -254,12 +310,16 @@ const VIEW_FOOT = 6;
  * number when it is 1 or more (crisp pixels), else the fraction that
  * fits. The sprite's foot stands `VIEW_FOOT` px above the window's
  * bottom, on the crop's bottom centre; the view keeps inside the
- * landscape where it can.
+ * landscape (`land`, its native size) where it can.
  */
 export function landView(
   crop: LandCrop,
   sprite: { readonly w: number; readonly h: number },
   box: { readonly w: number; readonly h: number },
+  land: { readonly w: number; readonly h: number } = {
+    w: PANORAMA_W,
+    h: PANORAMA_H,
+  },
 ): LandView {
   const fit = Math.min(
     (box.w - 2 * VIEW_SIDE) / sprite.w,
@@ -284,16 +344,16 @@ export function landView(
     return Math.min(Math.max(whole ? Math.round(want) : want, 0), max);
   };
   const left =
-    viewW >= PANORAMA_W
-      ? (PANORAMA_W - viewW) / 2
-      : place(footX - viewW / 2, viewW, PANORAMA_W);
-  const top = place(footY + VIEW_FOOT / scale - viewH, viewH, PANORAMA_H);
+    viewW >= land.w
+      ? (land.w - viewW) / 2
+      : place(footX - viewW / 2, viewW, land.w);
+  const top = place(footY + VIEW_FOOT / scale - viewH, viewH, land.h);
   const spriteW = sprite.w * scale;
   const spriteH = sprite.h * scale;
   return {
     scale,
-    landW: PANORAMA_W * scale,
-    landH: PANORAMA_H * scale,
+    landW: land.w * scale,
+    landH: land.h * scale,
     landX: Math.round(-left * scale),
     landY: Math.round(-top * scale),
     spriteW,

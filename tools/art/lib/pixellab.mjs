@@ -24,8 +24,9 @@ export const ENDPOINTS = {
   "create-image-pixen": { sync: true, multipleOf: 4, min: 16, maxArea: 512 * 512, squareBelow: 32, maxNoBackgroundArea: 65_536, maxDescription: 2000 },
   "create-image-pixflux": { sync: true, min: 16, maxSide: 400, maxDescription: 2000 },
   "create-image-bitforge": { sync: true, min: 16, maxSide: 200, maxDescription: 2000 },
-  "generate-image-v2": { sync: false, min: 16, maxDescription: 2000 },
+  "generate-image-v2": { sync: false, min: 16, wideMax: [792, 336], maxDescription: 2000 },
   "generate-ui-v2": { sync: false, min: 16, maxDescription: 2000 },
+  "edit-images-v2": { sync: false, min: 32, maxSide: 512, edit: true, editFrames: true, maxDescription: 2000 },
   "edit-image-pixen": { sync: false, multipleOf: 4, min: 16, maxArea: 256 * 256, maxSide: 256, edit: true, maxDescription: 2000 },
 };
 
@@ -38,6 +39,7 @@ export function sizeProblems(endpoint, width, height, noBackground) {
   if (rule.multipleOf && (width % rule.multipleOf || height % rule.multipleOf)) out.push(`sides must be multiples of ${rule.multipleOf}`);
   if (rule.maxArea && width * height > rule.maxArea) out.push(`area must be at most ${rule.maxArea} px`);
   if (rule.maxSide && (width > rule.maxSide || height > rule.maxSide)) out.push(`sides must be at most ${rule.maxSide}`);
+  if (rule.wideMax && width > height * 2.1 && (width > rule.wideMax[0] || height > rule.wideMax[1])) out.push(`a wide image must be at most ${rule.wideMax.join("x")}`);
   if (rule.squareBelow && (width < rule.squareBelow || height < rule.squareBelow) && width !== height) out.push(`must be square when a side is below ${rule.squareBelow}`);
   if (rule.maxNoBackgroundArea && noBackground && width * height > rule.maxNoBackgroundArea) out.push(`transparent background needs area <= ${rule.maxNoBackgroundArea}`);
   return out;

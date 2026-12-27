@@ -335,6 +335,80 @@ Ironclad Board repeated the Dry Dock's iron hull (asked again with "No boat,
 no hull"). The Dry Dock's stone trough is the dock itself, not a slab under
 a building. 8 calls, US$0.66.
 
+## Painted panoramas (bzc.274)
+
+The direction for every town screen since 2026-12-26 (the orchestrator's
+diagnosis of the user's "ugly as heck"; the user may overrule): the
+panorama is **one painted picture**, a deliberate exception to the bold,
+flat chibi style of the map. Many tones and fine pixel clusters, low
+golden light from the left, no flat fields, no thick black outline, like a
+1990s strategy game's town screen. The Realm is painted; the other five
+factions keep their 640 x 320 panoramas below (they still work: a layout
+carries its own `size`) until bead `border_marches-bzc.276`.
+
+What makes it work: the land is painted **from a layout sketch** drawn from
+data, so there is a bare earth plot where each building goes; and all
+buildings are repainted **together on one sheet**, at their final size, so
+they share one light, one palette and one pixel size and are never
+resampled.
+
+Realm (set `art/sets/town-painted-humans`, site `art/town-sites/humans.json`):
+land 784 x 356, 28 sprites and the hammer sign shared by every faction
+(`public/assets/towns/panorama/plot-sign.png`), 5 calls, US$0.75.
+
+### Repainting a faction
+
+1. **Sources**: point the faction's old outputs (`art/sets/town-panorama-<f>`)
+   at `art/refs/town-panorama/<faction>/sprites/<name>.png` instead of
+   `public/`, `git mv` the files there, and look for sprites cut off by
+   their old canvas: a missing roof peak or foot line is mended with `pad`
+   and `edits` steps before the repaint copies the fault.
+2. **Site**: copy `art/town-sites/humans.json`: size **784 x 336** (the API's
+   limit for this shape is 792 x 336), horizon, ridges, `ground`, `dirt`
+   and `paving` colours, crag, square, roads, river, woods (thin, only at
+   the far edges), and `plots` (`[slot, x, y, building width]`: x the
+   building's centre, y its bottom row). Four staggered rows about 80 px
+   apart keep every door visible: back row about y 150, middle about 235,
+   front about 315, the fort on its crag. Buildings stand at 0.82 of the old
+   sprites. `sheets` lists the sprites on each 512 x 512 sheet (about 15;
+   a growing family stays on one sheet).
+3. `node tools/art/town-painted.mjs sketch <faction>` and `pack <faction>`
+   write the inputs to `art/refs/town-panorama/<faction>/`. Compose the old
+   sprites on the sketch and look at it before spending anything.
+4. **Land**: `generate-image-v2` with fragments `class-town-land` and
+   `town-painted-style`, the sketch as `references` (usage "Exact layout to
+   follow: ..."), style image `art/refs/town-panorama/painted-style.png`, and
+   the scenery in the subject. US$0.15.
+   - The take keeps x positions but paints everything 10-15 px higher at the
+     back than the sketch, and the crag about 30 px higher: draw the crag low.
+   - Never use a land of the same composition as the style image: the take
+     comes back as that land and ignores the sketch.
+   - Too little sky for the fort: a `stretchRows` output step repeats sky
+     rows (the Realm: 20 rows over rows 0-58) and does not show.
+5. **Sheets**: `edit-images-v2` with `"edit": { "file": ".../sheet-1.png" }`,
+   fragments `class-town-sheet` and `town-painted-style`, the faction's
+   materials in the subject. US$0.15 a sheet; it returns the same image
+   twice (reject the second).
+6. `accept` the takes, then `node tools/art/town-painted.mjs outputs <faction>
+   <take of sheet 1> <take of sheet 2>` prints the outputs (`crop` the cell,
+   `key` out the magenta, `trim`); `bake`, and copy the sizes into the layout.
+7. **Layout**: set `size`, the sprite sizes, and move each slot to where its
+   plot was really painted; measure the plot into `plot: [cx, cy, rx, ry]`
+   (hover and click on empty ground use it). Buildings at least 24 px from
+   the bottom, clear of the sides, none more than a third hidden
+   (`tests/assets/town-panorama.test.ts` has the Realm's checks). Check with
+   `town-panorama-mockup.mjs` (it draws the shadows too), then on the screen.
+
+### The view
+
+`townPanoramaView` (`src/ui/town-panorama.ts`, `town-panorama.css`) covers its
+box edge to edge, centred, cutting sky and foreground that do not fit; a box
+between 2.2 and 2.4 times as wide as high shows the painted lands best. Cast
+shadows are code (`src/assets/panorama-shadow.ts`). Hover draws a gold outline
+and a name plate; the card follows once the pointer rests. Options `plots`
+with `onPickPlot` make the empty plots live (a hammer sign where the town can
+build, the building's ghost on hover) and `badge` puts a count on a pennant.
+
 ## Town panorama (bzc.265, bzc.266)
 
 Canonical since bead bzc.266 (the direction approved by the orchestrator
@@ -348,6 +422,11 @@ screen, and `?townpano=0` shows the old screen for any faction. Set
 the scene in `src/assets/town-panorama.ts`, the view in
 `src/ui/town-panorama.ts`, mock-ups by
 `node tools/art/town-panorama-mockup.mjs [--faction <id>] [--out <dir>]`.
+
+Everything below is the first, flat style: still what the Horde, Restless,
+Candy Kingdom, Deepforge and Lost World show, and where the sprites to
+repaint come from. The Realm's sprites of this style are kept in
+`art/refs/town-panorama/humans/sprites/`.
 
 - **Panorama**: `generate-image-v2`, opaque, 640 x 320 (shown at x2 on
   1280 px, x2.6 on 1920 px), layers `style`, `light-south-west`,
@@ -484,6 +563,8 @@ under the fire ring are cleared by an `edits` step.
 
 ### Adding a faction's panorama (data only)
 
+For a new faction's first sprites; then repaint them (above).
+
 1. **Landscape**: in `art/sets/town-panorama/recipes.json` add a recipe
    like `pano-town-a` with the faction's map town as the style image (a
    `shared` entry like `realmTown`) and its colours in the subject; keep
@@ -531,7 +612,8 @@ under the fire ring are cleared by an `edits` step.
 | Level towns (Lost World, goblin; levels 1-3), neutral village | 88 x 96, 96 x 100, 96 x 104; 72 x 72 | `chunky-towns` | `public/assets/towns/{dinosaur,goblin}-city-{1,2,3}.png`, `village.png` | `townAsset(obj)`, the Lost World town screen |
 | Building sprite, one per building of each tree (25 x 6) | 64 x 64 | `chunky-buildings` | `public/assets/towns/buildings/<faction>/<building>.png` | `buildingArt(faction, building)` |
 | Town-screen backdrop, one per faction | 256 x 224 (shown x2) | `town-backdrops` | `public/assets/towns/backdrops/<faction>.png` | `townBackdrop(faction)` |
-| Town panorama: landscape and one sprite per building (the Realm; the Horde since bzc.268; the Restless since bzc.267; the Deepforge since bzc.270) | 640 x 320; sprites cropped, 31-128 x 54-156 | `town-panorama`, `town-panorama-goblins`, `town-panorama-undead`, `town-panorama-dwarves` | `public/assets/towns/panorama/<faction>/{panorama,<building>}.png` | `panoramaLayout(faction)`, `panoramaScene` |
+| Painted town panorama of the Realm (bzc.274): landscape and one sprite per building; the plot sign | 784 x 356; sprites 29-105 x 48-129; 26 x 22 | `town-painted-humans` | `public/assets/towns/panorama/humans/{panorama,<building>}.png`, `public/assets/towns/panorama/plot-sign.png` | `panoramaLayout("humans")`, `PLOT_SIGN` |
+| Town panorama: landscape and one sprite per building (the Horde since bzc.268; the Restless since bzc.267; the Deepforge since bzc.270) | 640 x 320; sprites cropped, 31-128 x 54-156 | `town-panorama-goblins`, `town-panorama-undead`, `town-panorama-dwarves` | `public/assets/towns/panorama/<faction>/{panorama,<building>}.png` | `panoramaLayout(faction)`, `panoramaScene` |
 | Town panorama of the Candy Kingdom: landscape and one sprite per building | 640 x 320; sprites cropped, 38-124 x 67-156 | `town-panorama-candy` | `public/assets/towns/panorama/candy/{panorama,<building>}.png` | `panoramaLayout("candy")` |
 | Town panorama of the Lost World: landscape and one sprite per building | 640 x 320; sprites cropped, 59-128 x 53-128 | `town-panorama-lost-world` | `public/assets/towns/panorama/lost-world/{panorama,<building>}.png` | `panoramaLayout("lost-world")` |
 

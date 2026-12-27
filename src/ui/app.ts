@@ -49,6 +49,7 @@ import { installTooltips, setTip } from "./tooltip.ts";
 import "./game.css";
 // After game.css: the town's restyle (bead bzc.272) overrides its rules.
 import "./town.css";
+import "./town-panorama.css";
 
 /**
  * Every map size's name and the players a random map of it takes (bead

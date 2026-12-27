@@ -22,6 +22,7 @@ never add packages to the project. Keys come from the environment only:
 | `art/masters/<set>/<id>-<n>.png` | accepted takes, byte-identical to the recorded candidate | yes |
 | `art/costs.jsonl` | one line per provider call with its US$ cost | yes |
 | `~/.studio-raw/<repo> (or $STUDIO_RAW_DIR)/<set>/` | every raw take, lossless | **no** (outside the repo) |
+| `art/refs/`, `art/town-sites/` | images sent to PixelLab that are not takes (layout sketches, sprite sheets) and the data they are drawn from; `validate` checks an accepted take's inputs against its record | yes |
 | the game's own paths (`outputs[].path`) | files derived from masters by `bake` | yes |
 
 ## Commands
@@ -36,6 +37,7 @@ node tools/art/studio-art.mjs accept hero hero-b 0 --notes "clearest silhouette"
 node tools/art/studio-art.mjs reject hero hero-a 0 --notes "ground plate under the feet"
 node tools/art/studio-art.mjs bake hero                            # derive outputs[] into the game
 node tools/art/studio-art.mjs validate                             # hashes, verdicts, derivations, no keys
+node tools/art/town-painted.mjs sketch|pack|outputs|check <faction> # inputs of a painted town panorama
 node tools/art/studio-art.mjs plan                                 # status and spend of every set
 node tools/art/studio-art.mjs inventory --write docs/art/ASSET_INVENTORY.md
 node tools/art/sfx.mjs plan | generate --only ui.click | accept ui.click 1 --notes "..." | validate
@@ -71,7 +73,9 @@ the subject, then `Must not include: <negatives>` (no endpoint honours a
 separate negative field). Output steps: `crop {x,y,width,height}`,
 `scale {factor}` (nearest), `downscale {factor}` (pixel-art aware),
 `edits {pixels: [[x,y,"#rrggbb"|"transparent"]]}`, `plate {size,scale,background}`,
-`pad {width,height,anchor}`, `flipX`. Only PNG outputs are derived.
+`pad {width,height,anchor}`, `flipX`, `key {cut,spill,speck}` (cuts a sprite out
+of flat magenta: hard alpha, no pink edge, violets kept), `trim` (to the opaque
+box), `stretchRows {from,to,add}` (repeats sky rows). Only PNG outputs are derived.
 
 ## PixelLab endpoints (v2, `https://api.pixellab.ai/v2`, docs at `/v2/llms.txt`)
 
@@ -80,7 +84,8 @@ separate negative field). Output steps: `crop {x,y,width,height}`,
 | `create-image-pixen` | default for sprites, icons, buildings; synchronous; options `outline`, `detail`, `view` (side, low top-down, high top-down), `direction` | sides multiple of 4, 16..512x512 area, square below 32, transparent up to 65,536 px |
 | `edit-image-pixen` | change an accepted take ("remove the ground plate") | async job, sides multiple of 4, max 256x256 |
 | `create-image-pixflux` | flat-shaded fields and terrain; `shading`, `color_image` forced palette (`colorImage`) | max 400 px a side; not deterministic |
-| `generate-image-v2` | style transfer from an accepted take (`styleImage`), up to 4 `references` | async job |
+| `generate-image-v2` | style transfer from an accepted take (`styleImage`), up to 4 `references` with a `usage` text (a layout sketch to follow) | async job; wide images at most 792x336, 16:9 at most 688x384 |
+| `edit-images-v2` | repaint a whole sheet of sprites in place (`edit`: `{ "take" }` or `{ "file" }`), see [classes/towns.md](classes/towns.md#painted-panoramas-bzc274) | async job, one frame up to 512x512, US$0.15 |
 | `GET /balance` | remaining credits (`balance`) | |
 
 Typical cost: under US$0.01 per small Pixen image (2026-10).
