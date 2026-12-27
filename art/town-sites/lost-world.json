@@ -1,0 +1,85 @@
+{
+  "faction": "lost-world",
+  "set": "town-painted-lost-world",
+  "_doc": "The Lost World's town site (bead border_marches-bzc.281): a steaming jungle basin at humid sunrise. The fort's cliff stands at the back right, a waterfall leaps off its left shoulder and the turquoise river runs across the picture to the front left, so the town has two banks. The waterfall is the river's own line, started on the cliff top. Read by tools/art/town-painted.mjs; see docs/art/classes/towns.md, 'Painted panoramas'. Plots are [slot, x, y, building width]: x the building's centre, y its bottom row.",
+  "scale": 0.82,
+  "sheets": [
+    [
+      "log-palisade", "boulder-wall", "thunder-rock", "magic-guild-1", "magic-guild-2", "magic-guild-3", "magic-guild-4",
+      "village-hall", "town-hall", "city-hall", "marketplace", "resource-silo", "amber-pit", "stamping-ground"
+    ],
+    [
+      "cave", "bola-pit", "spitter-nest", "acid-pool", "raptor-pen", "fern-thicket", "spirit-lodge", "horn-grounds",
+      "tyrants-lair", "the-hot-springs", "tavern", "shipyard", "admiralty", "lighthouse"
+    ]
+  ],
+  "size": [784, 336],
+  "seed": 281,
+  "horizon": 104,
+  "haze": "#cfe3d2",
+  "sky": ["#3f8f9e", "#6fb8b4", "#b9d8bd", "#f3d9b0", "#ffc79a"],
+  "ridges": [
+    { "p": [[0, 84], [70, 72], [150, 86], [230, 78], [420, 84], [520, 70], [600, 66], [700, 72], [784, 58]], "colours": ["#9cc4bd", "#86b0ae"] },
+    { "p": [[303, 36], [331, 36]], "colours": ["#ffb454", "#ff7a34"] },
+    { "p": [[205, 104], [254, 76], [290, 44], [302, 31], [308, 40], [326, 41], [333, 32], [344, 44], [380, 76], [434, 104]], "colours": ["#94809a", "#665d7c"] },
+    { "p": [[0, 88], [60, 94], [140, 90], [250, 99], [390, 97], [470, 90], [640, 90], [784, 82]], "colours": ["#4f9471", "#357a62"] }
+  ],
+  "ground": ["#4fae4a", "#35923f", "#1f7440"],
+  "dirt": ["#c98262", "#ad6448", "#7a3f35"],
+  "paving": ["#a7a89c", "#6f7670"],
+  "crag": {
+    "poly": [[436, 190], [440, 158], [450, 132], [478, 117], [540, 108], [610, 107], [650, 116], [668, 136], [674, 160], [682, 182], [620, 192], [540, 197], [480, 197]],
+    "top": [[450, 132], [478, 117], [540, 108], [610, 107], [650, 116], [668, 136], [628, 147], [560, 151], [490, 146]],
+    "face": ["#7f9a72", "#5e7a60", "#3f5650"],
+    "grass": ["#56b04c", "#3c9443"]
+  },
+  "square": [262, 236, 50, 17],
+  "roads": [
+    { "w": 6, "p": [[72, 165], [150, 178], [215, 205], [250, 232]] },
+    { "w": 5, "p": [[182, 158], [205, 182], [232, 215]] },
+    { "w": 5, "p": [[270, 160], [268, 195], [264, 225]] },
+    { "w": 7, "p": [[75, 243], [160, 243], [262, 238]] },
+    { "w": 7, "p": [[262, 238], [345, 243], [430, 247], [520, 240], [622, 238], [690, 256]] },
+    { "w": 5, "p": [[345, 240], [378, 205], [400, 166]] },
+    { "w": 6, "p": [[622, 236], [664, 210], [700, 184], [676, 160], [640, 138], [580, 134]] },
+    { "w": 7, "p": [[262, 244], [225, 292], [150, 318], [70, 320]] },
+    { "w": 7, "p": [[520, 242], [500, 280], [486, 318]] },
+    { "w": 7, "p": [[355, 322], [420, 324], [486, 320], [578, 318], [690, 322]] }
+  ],
+  "plots": [
+    ["fort", 572, 138, 105],
+    ["hall", 80, 168, 98],
+    ["tyrants-lair", 186, 160, 102],
+    ["amber-pit", 270, 158, 64],
+    ["guild", 400, 168, 54],
+    ["hot-springs", 716, 184, 104],
+    ["raptor-pen", 76, 247, 104],
+    ["fern-thicket", 162, 247, 68],
+    ["spirit-lodge", 345, 246, 98],
+    ["stamping-ground", 528, 243, 80],
+    ["silo", 618, 242, 54],
+    ["horn-grounds", 706, 262, 100],
+    ["cave", 72, 322, 102],
+    ["bola-pit", 156, 324, 56],
+    ["admiralty", 224, 298, 64],
+    ["shipyard", 350, 324, 64],
+    ["lighthouse", 414, 324, 48],
+    ["spitter-nest", 488, 324, 100],
+    ["acid-pool", 576, 324, 60],
+    ["tavern", 690, 326, 86]
+  ],
+  "river": {
+    "w": 18,
+    "p": [[474, 124], [472, 150], [468, 184], [452, 206], [438, 236], [404, 268], [342, 290], [288, 312], [262, 356]],
+    "water": ["#dff5ee", "#36b8b4"],
+    "bank": "#8c8f7c"
+  },
+  "woods": [
+    { "x": 0, "y": 176, "rx": 22, "ry": 60, "n": 11, "gap": 16, "h": 36, "colours": ["#6fc04c", "#2f8b3f", "#17553a", "#5f4632"] },
+    { "x": 0, "y": 318, "rx": 18, "ry": 50, "n": 6, "gap": 18, "h": 36, "colours": ["#6fc04c", "#2f8b3f", "#17553a", "#5f4632"] },
+    { "x": 782, "y": 200, "rx": 20, "ry": 60, "n": 10, "gap": 16, "h": 36, "colours": ["#6fc04c", "#2f8b3f", "#17553a", "#5f4632"] },
+    { "x": 784, "y": 318, "rx": 26, "ry": 40, "n": 7, "gap": 18, "h": 36, "colours": ["#6fc04c", "#2f8b3f", "#17553a", "#5f4632"] },
+    { "x": 200, "y": 112, "rx": 215, "ry": 8, "n": 24, "gap": 14, "h": 24, "colours": ["#5fae5a", "#2f8450", "#1c5a45", "#5f4632"] },
+    { "x": 730, "y": 118, "rx": 60, "ry": 10, "n": 8, "gap": 14, "h": 26, "colours": ["#5fae5a", "#2f8450", "#1c5a45", "#5f4632"] }
+  ]
+}

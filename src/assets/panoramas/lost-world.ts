@@ -1,13 +1,14 @@
 /**
- * The Lost World's town panorama (bead border_marches-bzc.271): a sunny
- * jungle valley under a turquoise and orange sky with the plateau and a
- * smoking volcano on the horizon, the fort on the flat grey rock in the
- * back centre, the huts, pens and nests spread over the grass, the harbour
- * on the turquoise stream at the front right. Plain data, read by
- * src/assets/town-panorama.ts; sprites from the studio set
- * `art/sets/town-panorama-lost-world`. Positions are panorama pixels
- * (640 x 320): x the sprite's centre, y its bottom row; an add-on's are
- * offsets from its dwelling's slot.
+ * The Lost World's town panorama, painted (bead border_marches-bzc.281): a
+ * steaming jungle basin at humid sunrise. A smoking volcano stands over the
+ * mist at the left, the fort on a vine-hung cliff at the right; a waterfall
+ * leaps off the cliff and its turquoise river runs to the front left, so
+ * the camp lies on two banks, the harbour on both sides of the water. Plain
+ * data, read by src/assets/town-panorama.ts; the land and sprites come from
+ * the studio set `art/sets/town-painted-lost-world`. Positions are panorama
+ * pixels: x the sprite's centre, y its bottom row; an add-on's are offsets
+ * from its dwelling's slot. `plot` is the earth painted for the slot,
+ * measured on the land.
  */
 import type { PanoramaLayout, PanoramaStage } from "../town-panorama.ts";
 
@@ -17,37 +18,38 @@ const one = (building: string, sprite = building): PanoramaStage[] => [
 
 export const LOST_WORLD_PANORAMA: PanoramaLayout = {
   faction: "lost-world",
-  // The lawn between the mud patches, the plateau behind (bzc.273).
-  landCrop: { x: 255, y: 187, w: 150, h: 105 },
+  size: [784, 350],
+  // The lair's plot, the misty jungle and the volcano's slope behind (bzc.273).
+  landCrop: { x: 150, y: 62, w: 150, h: 105 },
   sprites: {
-    "log-palisade": [128, 90],
-    "boulder-wall": [128, 93],
-    "thunder-rock": [128, 126],
-    "village-hall": [99, 84],
-    "town-hall": [119, 92],
-    "city-hall": [108, 126],
-    "magic-guild-1": [64, 53],
-    "magic-guild-2": [64, 82],
-    "magic-guild-3": [64, 106],
-    "magic-guild-4": [64, 128],
-    cave: [125, 111],
-    "spitter-nest": [122, 97],
-    "raptor-pen": [128, 127],
-    "spirit-lodge": [121, 125],
-    "horn-grounds": [123, 122],
-    "tyrants-lair": [125, 122],
-    marketplace: [79, 78],
-    "resource-silo": [64, 78],
-    tavern: [96, 96],
-    "stamping-ground": [96, 82],
-    "bola-pit": [68, 75],
-    "acid-pool": [71, 61],
-    "fern-thicket": [83, 77],
-    "amber-pit": [78, 73],
-    "the-hot-springs": [127, 128],
-    shipyard: [78, 65],
-    lighthouse: [59, 77],
-    admiralty: [78, 74],
+    "log-palisade": [107, 75],
+    "boulder-wall": [105, 77],
+    "thunder-rock": [105, 104],
+    "magic-guild-1": [52, 43],
+    "magic-guild-2": [52, 67],
+    "magic-guild-3": [52, 87],
+    "magic-guild-4": [52, 105],
+    "village-hall": [81, 69],
+    "town-hall": [98, 75],
+    "city-hall": [89, 103],
+    marketplace: [65, 64],
+    "resource-silo": [52, 64],
+    tavern: [86, 79],
+    "amber-pit": [64, 60],
+    "stamping-ground": [79, 67],
+    "the-hot-springs": [104, 105],
+    cave: [103, 91],
+    "bola-pit": [56, 61],
+    "spitter-nest": [100, 80],
+    "acid-pool": [58, 50],
+    "raptor-pen": [105, 104],
+    "fern-thicket": [68, 63],
+    "spirit-lodge": [99, 103],
+    "horn-grounds": [101, 100],
+    "tyrants-lair": [103, 100],
+    shipyard: [64, 53],
+    admiralty: [64, 61],
+    lighthouse: [48, 63],
   },
   slots: [
     {
@@ -57,23 +59,10 @@ export const LOST_WORLD_PANORAMA: PanoramaLayout = {
         { building: "fort-2", sprite: "boulder-wall" },
         { building: "fort-3", sprite: "thunder-rock" },
       ],
-      x: 330,
-      y: 148,
+      x: 564,
+      y: 128,
+      plot: [564, 118, 57, 14],
     },
-    { id: "amber-pit", stages: one("amber-pit"), x: 128, y: 150 },
-    { id: "hot-springs", stages: one("the-hot-springs"), x: 205, y: 176 },
-    {
-      id: "guild",
-      stages: [1, 2, 3, 4].map((n) => ({
-        building: `magic-guild-${n}`,
-        sprite: `magic-guild-${n}`,
-      })),
-      x: 462,
-      y: 166,
-    },
-    { id: "silo", stages: one("resource-silo"), x: 408, y: 178 },
-    { id: "tyrants-lair", stages: one("tyrants-lair"), x: 576, y: 178 },
-    { id: "stamping-ground", stages: one("stamping-ground"), x: 290, y: 204 },
     {
       id: "hall",
       stages: [
@@ -81,57 +70,151 @@ export const LOST_WORLD_PANORAMA: PanoramaLayout = {
         { building: "town-hall", sprite: "town-hall" },
         { building: "city-hall", sprite: "city-hall" },
       ],
-      x: 64,
-      y: 232,
+      x: 95,
+      y: 171,
+      plot: [99, 161, 49, 18],
     },
-    { id: "marketplace", stages: one("marketplace"), x: 362, y: 230 },
-    { id: "spirit-lodge", stages: one("spirit-lodge"), x: 455, y: 254 },
-    { id: "horn-grounds", stages: one("horn-grounds"), x: 556, y: 252 },
-    { id: "raptor-pen", stages: one("raptor-pen"), x: 186, y: 262 },
+    {
+      id: "tyrants-lair",
+      stages: one("tyrants-lair"),
+      x: 197,
+      y: 168,
+      plot: [197, 155, 50, 17],
+    },
+    {
+      id: "amber-pit",
+      stages: one("amber-pit"),
+      x: 279,
+      y: 166,
+      plot: [279, 156, 33, 13],
+    },
+    {
+      id: "guild",
+      stages: [1, 2, 3, 4].map((n) => ({
+        building: `magic-guild-${n}`,
+        sprite: `magic-guild-${n}`,
+      })),
+      x: 401,
+      y: 175,
+      plot: [401, 166, 29, 11],
+    },
+    {
+      id: "hot-springs",
+      stages: one("the-hot-springs"),
+      x: 699,
+      y: 185,
+      plot: [699, 174, 52, 20],
+    },
+    {
+      id: "marketplace",
+      stages: one("marketplace"),
+      x: 270,
+      y: 254,
+      plot: [270, 243, 47, 17],
+    },
+    {
+      id: "spirit-lodge",
+      stages: one("spirit-lodge"),
+      x: 353,
+      y: 252,
+      plot: [353, 237, 49, 20],
+    },
+    {
+      id: "stamping-ground",
+      stages: one("stamping-ground"),
+      x: 523,
+      y: 247,
+      plot: [523, 235, 40, 15],
+    },
+    {
+      id: "silo",
+      stages: one("resource-silo"),
+      x: 610,
+      y: 248,
+      plot: [610, 239, 27, 12],
+    },
+    {
+      id: "horn-grounds",
+      stages: one("horn-grounds"),
+      x: 691,
+      y: 259,
+      plot: [691, 251, 51, 21],
+    },
+    {
+      id: "raptor-pen",
+      stages: one("raptor-pen"),
+      x: 96,
+      y: 260,
+      plot: [92, 237, 55, 21],
+    },
     {
       id: "fern-thicket",
       stages: one("fern-thicket"),
       addOnTo: "raptor-pen",
-      x: 92,
-      y: -6,
+      x: 82,
+      y: -8,
+      plot: [178, 242, 32, 14],
     },
-    { id: "cave", stages: one("cave"), x: 62, y: 318 },
+    {
+      id: "cave",
+      stages: one("cave"),
+      x: 90,
+      y: 325,
+      plot: [90, 310, 51, 20],
+    },
     {
       id: "bola-pit",
       stages: one("bola-pit"),
       addOnTo: "cave",
-      x: 96,
-      y: 0,
+      x: 82,
+      y: 1,
+      plot: [172, 320, 28, 12],
     },
-    { id: "spitter-nest", stages: one("spitter-nest"), x: 262, y: 318 },
+    {
+      id: "spitter-nest",
+      stages: one("spitter-nest"),
+      x: 482,
+      y: 326,
+      plot: [482, 312, 51, 20],
+    },
     {
       id: "acid-pool",
       stages: one("acid-pool"),
       addOnTo: "spitter-nest",
-      x: 92,
+      x: 86,
       y: 0,
+      plot: [568, 319, 28, 12],
     },
-    { id: "tavern", stages: one("tavern"), x: 396, y: 300 },
+    {
+      id: "tavern",
+      stages: one("tavern"),
+      x: 677,
+      y: 326,
+      plot: [674, 316, 45, 17],
+    },
     {
       id: "shipyard",
       stages: one("shipyard"),
       coastal: true,
-      x: 468,
-      y: 320,
+      x: 351,
+      y: 325,
+      plot: [351, 321, 32, 12],
     },
     {
       id: "admiralty",
       stages: one("admiralty"),
       coastal: true,
-      x: 560,
-      y: 320,
+      x: 234,
+      y: 304,
+      plot: [234, 294, 33, 13],
     },
     {
       id: "lighthouse",
       stages: one("lighthouse"),
       coastal: true,
-      x: 616,
-      y: 308,
+      x: 412,
+      y: 326,
+      plot: [412, 321, 22, 10],
     },
   ],
 };

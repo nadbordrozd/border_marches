@@ -1,0 +1,216 @@
+{
+  "land-a": {
+    "id": "land-a",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "86e9c074-08a5-432c-b76b-41ed10a6a94a",
+    "submittedAt": "2026-12-27T00:20:31.508Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/class-town-land.txt",
+          "text": "Repaint reference image 1 as a town-site landscape seen from a high viewpoint, with exactly the same layout: every bare trodden earth plot, the dirt roads joining them, the round paved square, the river, the woods and the cliff stay in the same places at the same sizes. Every plot is flat empty trampled earth."
+        },
+        {
+          "source": "fragments/town-painted-style.txt",
+          "text": "Richly detailed painterly 16-bit pixel art with many tones and fine pixel clusters, like a classic 1990s fantasy strategy game town screen; warm golden low sun from the left, long soft shadows; no flat colour areas, no thick black outlines."
+        },
+        {
+          "source": "recipe subject",
+          "text": "A prehistoric steaming jungle basin at humid sunrise, NOT a golden meadow: colours are lush emerald grass (#4fae4a, #1f7440), red clay earth (#c98262, #7a3f35), turquoise water (#36b8b4) and a teal sky (#3f8f9e) melting into peach (#ffc79a) at the horizon. Far off left of centre a violet-grey volcano with a glowing crater and a tall plume of smoke lit pink. At the right a mossy green cliff hung with vines, one empty plot on its flat top; a white waterfall drops down its left end into a misty pool, and the clear turquoise river runs from it to the bottom left of centre between boulders. Paint the round trees as jungle: coconut palms, tree ferns and broad-leaved giants, a hazy line of them behind, big palms and giant fern fronds at the far left and right edges. Low white mist between the far trees. Grass of fine blades with small ferns, red and white flowers and mossy stones. The round floor is made of big flat stone slabs. Empty plots only: no buildings, no animals, no people, no text, no frame."
+        }
+      ],
+      "style_image": {
+        "source": "file art/refs/town-panorama/painted-style.png sha256 bcd5be626ab2b8cadf8cddb0997f8b9c73a00174e33ad0cc8eb99b7ec7dab0bf"
+      },
+      "reference_images": [
+        {
+          "source": "file art/refs/town-panorama/lost-world/sketch.png sha256 5d7507c849a22360a95e13acab720a6d57472aec32aa39535780c210a025bd48",
+          "usage": "Exact layout to follow: keep every bare earth plot, dirt path, the round stone floor, the cliff at the right, the waterfall, the river and the volcano in the same places"
+        }
+      ],
+      "image_size": {
+        "width": 784,
+        "height": 336
+      },
+      "no_background": false,
+      "seed": 28101,
+      "style_options": {
+        "color_palette": false,
+        "outline": true,
+        "detail": true,
+        "shading": true
+      },
+      "description": "Repaint reference image 1 as a town-site landscape seen from a high viewpoint, with exactly the same layout: every bare trodden earth plot, the dirt roads joining them, the round paved square, the river, the woods and the cliff stay in the same places at the same sizes. Every plot is flat empty trampled earth. Richly detailed painterly 16-bit pixel art with many tones and fine pixel clusters, like a classic 1990s fantasy strategy game town screen; warm golden low sun from the left, long soft shadows; no flat colour areas, no thick black outlines. A prehistoric steaming jungle basin at humid sunrise, NOT a golden meadow: colours are lush emerald grass (#4fae4a, #1f7440), red clay earth (#c98262, #7a3f35), turquoise water (#36b8b4) and a teal sky (#3f8f9e) melting into peach (#ffc79a) at the horizon. Far off left of centre a violet-grey volcano with a glowing crater and a tall plume of smoke lit pink. At the right a mossy green cliff hung with vines, one empty plot on its flat top; a white waterfall drops down its left end into a misty pool, and the clear turquoise river runs from it to the bottom left of centre between boulders. Paint the round trees as jungle: coconut palms, tree ferns and broad-leaved giants, a hazy line of them behind, big palms and giant fern fronds at the far left and right edges. Low white mist between the far trees. Grass of fine blades with small ferns, red and white flowers and mossy stones. The round floor is made of big flat stone slabs. Empty plots only: no buildings, no animals, no people, no text, no frame."
+    },
+    "at": "2026-12-27T00:21:43.804Z",
+    "usageUsd": 0.15,
+    "candidates": [
+      {
+        "file": "land-a-0.png",
+        "sha256": "92b75ebf1d0735993b4955d5a1f10f9b930ff7f810e7124075b94425927e6694",
+        "width": 784,
+        "height": 336
+      }
+    ]
+  },
+  "sheet-1-a": {
+    "id": "sheet-1-a",
+    "status": "DONE",
+    "endpoint": "edit-images-v2",
+    "jobId": "7aa45658-beb7-4a24-a8b9-eb14b8fe6e93",
+    "submittedAt": "2026-12-27T00:21:44.047Z",
+    "request": {
+      "endpoint": "edit-images-v2",
+      "layers": [
+        {
+          "source": "fragments/class-town-sheet.txt",
+          "text": "Repaint every building in this sprite sheet. Keep each building in exactly the same place, size, shape, viewing angle and design, including the small figures and props beside them. Lit walls on the left, cool shaded walls on the right. Keep the background flat pure magenta #ff00ff with nothing on it: no ground, no grass, no shadows on the background."
+        },
+        {
+          "source": "fragments/town-painted-style.txt",
+          "text": "Richly detailed painterly 16-bit pixel art with many tones and fine pixel clusters, like a classic 1990s fantasy strategy game town screen; warm golden low sun from the left, long soft shadows; no flat colour areas, no thick black outlines."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Shaggy layered tawny thatch with single straws, grained dark timber and bark, mossy rounded grey boulders with cracks, polished ivory bones and tusks, spotted hides, bright orange feathers. The four guild totems are one carved wooden pole growing a head at a time, same width, the tallest with the feather crown. Flat magenta shows through the tusk gates and inside the log and boulder rings."
+        }
+      ],
+      "edit_images": [
+        "file art/refs/town-panorama/lost-world/sheet-1.png sha256 1599d6eb6e794c4e3ca21a3ffe3c65c3ca32a51fac4f69c6153b434a508aa650"
+      ],
+      "method": "edit_with_text",
+      "image_size": {
+        "width": 512,
+        "height": 512
+      },
+      "seed": 28111,
+      "no_background": false,
+      "description": "Repaint every building in this sprite sheet. Keep each building in exactly the same place, size, shape, viewing angle and design, including the small figures and props beside them. Lit walls on the left, cool shaded walls on the right. Keep the background flat pure magenta #ff00ff with nothing on it: no ground, no grass, no shadows on the background. Richly detailed painterly 16-bit pixel art with many tones and fine pixel clusters, like a classic 1990s fantasy strategy game town screen; warm golden low sun from the left, long soft shadows; no flat colour areas, no thick black outlines. Shaggy layered tawny thatch with single straws, grained dark timber and bark, mossy rounded grey boulders with cracks, polished ivory bones and tusks, spotted hides, bright orange feathers. The four guild totems are one carved wooden pole growing a head at a time, same width, the tallest with the feather crown. Flat magenta shows through the tusk gates and inside the log and boulder rings."
+    },
+    "at": "2026-12-27T00:22:30.770Z",
+    "usageUsd": 0.15,
+    "candidates": [
+      {
+        "file": "sheet-1-a-0.png",
+        "sha256": "3dc30da50c3025875454cc472b00da59295af5facf20a60e3c1d66e8c6c7aa87",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "file": "sheet-1-a-1.png",
+        "sha256": "3dc30da50c3025875454cc472b00da59295af5facf20a60e3c1d66e8c6c7aa87",
+        "width": 512,
+        "height": 512
+      }
+    ]
+  },
+  "sheet-2-a": {
+    "id": "sheet-2-a",
+    "status": "DONE",
+    "endpoint": "edit-images-v2",
+    "jobId": "5384af2a-eff2-43fa-a89c-88ac5e65d64f",
+    "submittedAt": "2026-12-27T00:22:30.981Z",
+    "request": {
+      "endpoint": "edit-images-v2",
+      "layers": [
+        {
+          "source": "fragments/class-town-sheet.txt",
+          "text": "Repaint every building in this sprite sheet. Keep each building in exactly the same place, size, shape, viewing angle and design, including the small figures and props beside them. Lit walls on the left, cool shaded walls on the right. Keep the background flat pure magenta #ff00ff with nothing on it: no ground, no grass, no shadows on the background."
+        },
+        {
+          "source": "fragments/town-painted-style.txt",
+          "text": "Richly detailed painterly 16-bit pixel art with many tones and fine pixel clusters, like a classic 1990s fantasy strategy game town screen; warm golden low sun from the left, long soft shadows; no flat colour areas, no thick black outlines."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Shaggy layered tawny thatch with single straws, grained dark timber and bark, mossy rounded grey boulders with cracks, polished ivory bones and tusks, spotted hides, bright orange feathers. Dinosaurs in rich cobalt blue with orange crests and scales catching the light, glowing fires, turquoise steaming pool, white steam. Flat magenta shows through the fences and between the ribs and reeds."
+        }
+      ],
+      "edit_images": [
+        "file art/refs/town-panorama/lost-world/sheet-2.png sha256 5d216840a99af66d28b4fff1a51e07b986581b38cb9a23ff3e7b536a942057ec"
+      ],
+      "method": "edit_with_text",
+      "image_size": {
+        "width": 512,
+        "height": 512
+      },
+      "seed": 28112,
+      "no_background": false,
+      "description": "Repaint every building in this sprite sheet. Keep each building in exactly the same place, size, shape, viewing angle and design, including the small figures and props beside them. Lit walls on the left, cool shaded walls on the right. Keep the background flat pure magenta #ff00ff with nothing on it: no ground, no grass, no shadows on the background. Richly detailed painterly 16-bit pixel art with many tones and fine pixel clusters, like a classic 1990s fantasy strategy game town screen; warm golden low sun from the left, long soft shadows; no flat colour areas, no thick black outlines. Shaggy layered tawny thatch with single straws, grained dark timber and bark, mossy rounded grey boulders with cracks, polished ivory bones and tusks, spotted hides, bright orange feathers. Dinosaurs in rich cobalt blue with orange crests and scales catching the light, glowing fires, turquoise steaming pool, white steam. Flat magenta shows through the fences and between the ribs and reeds."
+    },
+    "at": "2026-12-27T00:23:27.575Z",
+    "usageUsd": 0.15,
+    "candidates": [
+      {
+        "file": "sheet-2-a-0.png",
+        "sha256": "b1dee3aad638e3ff4acb3722c796c6e1d2717052471df900bd2ad0277d3e969f",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "file": "sheet-2-a-1.png",
+        "sha256": "b1dee3aad638e3ff4acb3722c796c6e1d2717052471df900bd2ad0277d3e969f",
+        "width": 512,
+        "height": 512
+      }
+    ]
+  },
+  "land-b": {
+    "id": "land-b",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "b3314603-5dd9-452c-9791-967e836389f8",
+    "submittedAt": "2026-12-27T00:24:59.660Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/class-town-land.txt",
+          "text": "Repaint reference image 1 as a town-site landscape seen from a high viewpoint, with exactly the same layout: every bare trodden earth plot, the dirt roads joining them, the round paved square, the river, the woods and the cliff stay in the same places at the same sizes. Every plot is flat empty trampled earth."
+        },
+        {
+          "source": "fragments/town-painted-style.txt",
+          "text": "Richly detailed painterly 16-bit pixel art with many tones and fine pixel clusters, like a classic 1990s fantasy strategy game town screen; warm golden low sun from the left, long soft shadows; no flat colour areas, no thick black outlines."
+        },
+        {
+          "source": "recipe subject",
+          "text": "The same steaming jungle basin at humid sunrise: teal sky (#3f8f9e) melting into peach (#ffc79a), violet volcano with a glowing crater and pink smoke, white mist under the far trees, mossy cliff hung with vines, the waterfall, the turquoise river (#17b8a0) with boulders, emerald grass with ferns and red and white flowers, big palms and fern fronds at both edges. Change only this: every earth plot and path becomes natural trampled jungle earth, all in one quiet umber brown (#8f6244, #75503a, #5c3d30), its surface worked with fine gravel, small pebbles, footprints, dry leaves and a few grass tufts, its rim ragged where grass and moss creep in; no red, no flat discs of colour. The round floor becomes big irregular grey flagstones with moss in the joints, not bricks. Empty plots only: no buildings, no animals, no people, no text, no frame."
+        }
+      ],
+      "style_image": {
+        "source": "file art/refs/town-panorama/painted-style.png sha256 bcd5be626ab2b8cadf8cddb0997f8b9c73a00174e33ad0cc8eb99b7ec7dab0bf"
+      },
+      "reference_images": [
+        {
+          "source": "take town-painted-lost-world/land-a#0 sha256 92b75ebf1d0735993b4955d5a1f10f9b930ff7f810e7124075b94425927e6694",
+          "usage": "The landscape to repaint: keep everything in exactly the same place, shape and colour, and change only the bare earth plots, the paths and the round stone floor"
+        }
+      ],
+      "image_size": {
+        "width": 784,
+        "height": 336
+      },
+      "no_background": false,
+      "seed": 28102,
+      "style_options": {
+        "color_palette": false,
+        "outline": true,
+        "detail": true,
+        "shading": true
+      },
+      "description": "Repaint reference image 1 as a town-site landscape seen from a high viewpoint, with exactly the same layout: every bare trodden earth plot, the dirt roads joining them, the round paved square, the river, the woods and the cliff stay in the same places at the same sizes. Every plot is flat empty trampled earth. Richly detailed painterly 16-bit pixel art with many tones and fine pixel clusters, like a classic 1990s fantasy strategy game town screen; warm golden low sun from the left, long soft shadows; no flat colour areas, no thick black outlines. The same steaming jungle basin at humid sunrise: teal sky (#3f8f9e) melting into peach (#ffc79a), violet volcano with a glowing crater and pink smoke, white mist under the far trees, mossy cliff hung with vines, the waterfall, the turquoise river (#17b8a0) with boulders, emerald grass with ferns and red and white flowers, big palms and fern fronds at both edges. Change only this: every earth plot and path becomes natural trampled jungle earth, all in one quiet umber brown (#8f6244, #75503a, #5c3d30), its surface worked with fine gravel, small pebbles, footprints, dry leaves and a few grass tufts, its rim ragged where grass and moss creep in; no red, no flat discs of colour. The round floor becomes big irregular grey flagstones with moss in the joints, not bricks. Empty plots only: no buildings, no animals, no people, no text, no frame."
+    },
+    "at": "2026-12-27T00:26:07.896Z",
+    "usageUsd": 0.15,
+    "candidates": [
+      {
+        "file": "land-b-0.png",
+        "sha256": "91922a6add72ed526dcf1662c235c59333db9f8154b655759eda4776c6d92ef1",
+        "width": 784,
+        "height": 336
+      }
+    ]
+  }
+}

@@ -1,0 +1,226 @@
+[
+  {
+    "name": "magic-guild-4",
+    "sheet": 1,
+    "x": 0,
+    "y": 34,
+    "width": 72,
+    "height": 125
+  },
+  {
+    "name": "thunder-rock",
+    "sheet": 1,
+    "x": 73,
+    "y": 35,
+    "width": 127,
+    "height": 124
+  },
+  {
+    "name": "city-hall",
+    "sheet": 1,
+    "x": 201,
+    "y": 36,
+    "width": 109,
+    "height": 123
+  },
+  {
+    "name": "magic-guild-3",
+    "sheet": 1,
+    "x": 311,
+    "y": 52,
+    "width": 72,
+    "height": 107
+  },
+  {
+    "name": "boulder-wall",
+    "sheet": 1,
+    "x": 384,
+    "y": 62,
+    "width": 127,
+    "height": 97
+  },
+  {
+    "name": "log-palisade",
+    "sheet": 1,
+    "x": 0,
+    "y": 229,
+    "width": 125,
+    "height": 93
+  },
+  {
+    "name": "town-hall",
+    "sheet": 1,
+    "x": 126,
+    "y": 229,
+    "width": 116,
+    "height": 93
+  },
+  {
+    "name": "village-hall",
+    "sheet": 1,
+    "x": 243,
+    "y": 235,
+    "width": 99,
+    "height": 87
+  },
+  {
+    "name": "magic-guild-2",
+    "sheet": 1,
+    "x": 343,
+    "y": 237,
+    "width": 70,
+    "height": 85
+  },
+  {
+    "name": "stamping-ground",
+    "sheet": 1,
+    "x": 414,
+    "y": 237,
+    "width": 97,
+    "height": 85
+  },
+  {
+    "name": "marketplace",
+    "sheet": 1,
+    "x": 21,
+    "y": 389,
+    "width": 91,
+    "height": 90
+  },
+  {
+    "name": "resource-silo",
+    "sheet": 1,
+    "x": 155,
+    "y": 389,
+    "width": 78,
+    "height": 90
+  },
+  {
+    "name": "amber-pit",
+    "sheet": 1,
+    "x": 276,
+    "y": 393,
+    "width": 90,
+    "height": 86
+  },
+  {
+    "name": "magic-guild-1",
+    "sheet": 1,
+    "x": 409,
+    "y": 410,
+    "width": 78,
+    "height": 69
+  },
+  {
+    "name": "the-hot-springs",
+    "sheet": 2,
+    "x": 0,
+    "y": 36,
+    "width": 114,
+    "height": 115
+  },
+  {
+    "name": "raptor-pen",
+    "sheet": 2,
+    "x": 115,
+    "y": 37,
+    "width": 115,
+    "height": 114
+  },
+  {
+    "name": "spirit-lodge",
+    "sheet": 2,
+    "x": 231,
+    "y": 38,
+    "width": 109,
+    "height": 113
+  },
+  {
+    "name": "horn-grounds",
+    "sheet": 2,
+    "x": 341,
+    "y": 41,
+    "width": 111,
+    "height": 110
+  },
+  {
+    "name": "lighthouse",
+    "sheet": 2,
+    "x": 453,
+    "y": 78,
+    "width": 58,
+    "height": 73
+  },
+  {
+    "name": "tyrants-lair",
+    "sheet": 2,
+    "x": 0,
+    "y": 223,
+    "width": 113,
+    "height": 110
+  },
+  {
+    "name": "cave",
+    "sheet": 2,
+    "x": 113,
+    "y": 232,
+    "width": 113,
+    "height": 101
+  },
+  {
+    "name": "spitter-nest",
+    "sheet": 2,
+    "x": 226,
+    "y": 243,
+    "width": 110,
+    "height": 90
+  },
+  {
+    "name": "tavern",
+    "sheet": 2,
+    "x": 336,
+    "y": 243,
+    "width": 97,
+    "height": 90
+  },
+  {
+    "name": "fern-thicket",
+    "sheet": 2,
+    "x": 433,
+    "y": 260,
+    "width": 78,
+    "height": 73
+  },
+  {
+    "name": "bola-pit",
+    "sheet": 2,
+    "x": 20,
+    "y": 397,
+    "width": 82,
+    "height": 87
+  },
+  {
+    "name": "admiralty",
+    "sheet": 2,
+    "x": 143,
+    "y": 397,
+    "width": 90,
+    "height": 87
+  },
+  {
+    "name": "shipyard",
+    "sheet": 2,
+    "x": 274,
+    "y": 405,
+    "width": 90,
+    "height": 79
+  },
+  {
+    "name": "acid-pool",
+    "sheet": 2,
+    "x": 405,
+    "y": 408,
+    "width": 84,
+    "height": 76
+  }
+]

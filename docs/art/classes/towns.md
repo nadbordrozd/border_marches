@@ -532,8 +532,27 @@ steam tank rolling out of the Boiler Works, the walking Ironclad beside the
 Great Foundry. The Great Boiler is the giant brass-banded copper boiler at
 the shelf's left, the Deep Shaft's headframe on the shelf's right.
 
-Lost World (bzc.271, set `art/sets/town-panorama-lost-world`, layout
-`src/assets/panoramas/lost-world.ts`): the landscape and 28 sprites in 14
+Lost World, painted (bzc.281, set `art/sets/town-painted-lost-world`, site
+`art/town-sites/lost-world.json`; the method of
+[Painted panoramas](#painted-panoramas-bzc274)): land 784 x 350 and 28
+sprites, 4 calls, US$0.60. A steaming jungle basin at humid sunrise, teal
+sky into peach, a violet volcano smoking over a white mist; the fort on a
+vine-hung green cliff at the back right, a waterfall off its left end and
+the turquoise river across the picture to the front left, so the camp has
+two banks (the Canoe Council on the left one, the Dugout Yard and the beacon
+on the right). The waterfall is the site's `river` line begun on the cliff
+top. The style image is the Realm's gold, so `color_palette` is false and
+every colour is a hex in the subject. The first land had the right places
+but flat coral earth; `land-b` repainted **that take** (as the reference,
+not the style image) asking only for other earth and paving, and kept
+everything else in place: the cheap way to fix one thing in a good land.
+The thatch comes back a sunlit tawny brown (about `#c18a49`). A back-row
+building with a low door (the Town Hall) needs the tall sprite in front of
+it 15 px lower than the plot rows suggest. What the flat style was (its
+sprites are in `art/refs/town-panorama/lost-world/sprites/`):
+
+Lost World, flat (bzc.271, set `art/sets/town-panorama-lost-world`): the
+landscape and 28 sprites in 14
 calls (US$1.20), palette of section 10.1 above (brown thatch, leopard hide,
 stone grey, bone cream, crest orange; dino blue on the creatures). The
 ground is a sunny jungle valley of grass with trampled earth under a
@@ -615,7 +634,7 @@ For a new faction's first sprites; then repaint them (above).
 | Painted town panorama of the Realm (bzc.274): landscape and one sprite per building; the plot sign | 784 x 356; sprites 29-105 x 48-129; 26 x 22 | `town-painted-humans` | `public/assets/towns/panorama/humans/{panorama,<building>}.png`, `public/assets/towns/panorama/plot-sign.png` | `panoramaLayout("humans")`, `PLOT_SIGN` |
 | Town panorama: landscape and one sprite per building (the Horde since bzc.268; the Restless since bzc.267; the Deepforge since bzc.270) | 640 x 320; sprites cropped, 31-128 x 54-156 | `town-panorama-goblins`, `town-panorama-undead`, `town-panorama-dwarves` | `public/assets/towns/panorama/<faction>/{panorama,<building>}.png` | `panoramaLayout(faction)`, `panoramaScene` |
 | Town panorama of the Candy Kingdom: landscape and one sprite per building | 640 x 320; sprites cropped, 38-124 x 67-156 | `town-panorama-candy` | `public/assets/towns/panorama/candy/{panorama,<building>}.png` | `panoramaLayout("candy")` |
-| Town panorama of the Lost World: landscape and one sprite per building | 640 x 320; sprites cropped, 59-128 x 53-128 | `town-panorama-lost-world` | `public/assets/towns/panorama/lost-world/{panorama,<building>}.png` | `panoramaLayout("lost-world")` |
+| Painted town panorama of the Lost World (bzc.281): landscape and one sprite per building | 784 x 350; sprites 48-107 x 43-105 | `town-painted-lost-world` | `public/assets/towns/panorama/lost-world/{panorama,<building>}.png` | `panoramaLayout("lost-world")` |
 
 The lookups are in `src/assets/town-art.ts`; the data lists (building ids per
 faction, fort and Keystone buildings) are in `src/assets/town-buildings.ts`.

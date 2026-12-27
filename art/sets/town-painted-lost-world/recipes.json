@@ -1,0 +1,902 @@
+{
+  "set": "town-painted-lost-world",
+  "bead": "border_marches-bzc.281",
+  "class": "towns",
+  "exploration": false,
+  "_doc": "The Lost World's painted town panorama: a steaming jungle basin at humid sunrise, repainted from the layout sketch (art/town-sites/lost-world.json), and every building repainted in place on two magenta sheets, cut back into sprites by the outputs (crop, key, trim; printed by tools/art/town-painted.mjs outputs). Thunder Rock's drum came back as an open bucket; an edits step stretches its pale skin over the top again. The style image is the Realm's golden valley, so color_palette is off and the colours are hex in the subject. Class contract: docs/art/classes/towns.md, 'Painted panoramas'. Recipes are never edited after generation: add a new id (new seed) instead.",
+  "shared": {
+    "sketch": [
+      {
+        "file": "art/refs/town-panorama/lost-world/sketch.png",
+        "usage": "Exact layout to follow: keep every bare earth plot, dirt path, the round stone floor, the cliff at the right, the waterfall, the river and the volcano in the same places"
+      }
+    ],
+    "style": {
+      "file": "art/refs/town-panorama/painted-style.png"
+    },
+    "noPal": {
+      "color_palette": false,
+      "outline": true,
+      "detail": true,
+      "shading": true
+    },
+    "sheet1": {
+      "file": "art/refs/town-panorama/lost-world/sheet-1.png"
+    },
+    "sheet2": {
+      "file": "art/refs/town-panorama/lost-world/sheet-2.png"
+    }
+  },
+  "defaults": {
+    "endpoint": "edit-images-v2",
+    "fragments": [
+      "class-town-sheet",
+      "town-painted-style"
+    ],
+    "noBackground": false,
+    "width": 512,
+    "height": 512
+  },
+  "recipes": [
+    {
+      "id": "land-a",
+      "concept": "LANDSCAPE from the sketch: the jungle basin",
+      "endpoint": "generate-image-v2",
+      "width": 784,
+      "height": 336,
+      "seed": 28101,
+      "fragments": [
+        "class-town-land",
+        "town-painted-style"
+      ],
+      "references": "@sketch",
+      "styleImage": "@style",
+      "styleOptions": "@noPal",
+      "subject": "A prehistoric steaming jungle basin at humid sunrise, NOT a golden meadow: colours are lush emerald grass (#4fae4a, #1f7440), red clay earth (#c98262, #7a3f35), turquoise water (#36b8b4) and a teal sky (#3f8f9e) melting into peach (#ffc79a) at the horizon. Far off left of centre a violet-grey volcano with a glowing crater and a tall plume of smoke lit pink. At the right a mossy green cliff hung with vines, one empty plot on its flat top; a white waterfall drops down its left end into a misty pool, and the clear turquoise river runs from it to the bottom left of centre between boulders. Paint the round trees as jungle: coconut palms, tree ferns and broad-leaved giants, a hazy line of them behind, big palms and giant fern fronds at the far left and right edges. Low white mist between the far trees. Grass of fine blades with small ferns, red and white flowers and mossy stones. The round floor is made of big flat stone slabs. Empty plots only: no buildings, no animals, no people, no text, no frame."
+    },
+    {
+      "id": "land-b",
+      "concept": "LANDSCAPE: land-a repainted with calmer, natural earth plots (land-a's are flat coral discs in two different reds)",
+      "endpoint": "generate-image-v2",
+      "width": 784,
+      "height": 336,
+      "seed": 28102,
+      "fragments": [
+        "class-town-land",
+        "town-painted-style"
+      ],
+      "references": [
+        {
+          "take": "land-a#0",
+          "usage": "The landscape to repaint: keep everything in exactly the same place, shape and colour, and change only the bare earth plots, the paths and the round stone floor"
+        }
+      ],
+      "styleImage": "@style",
+      "styleOptions": "@noPal",
+      "subject": "The same steaming jungle basin at humid sunrise: teal sky (#3f8f9e) melting into peach (#ffc79a), violet volcano with a glowing crater and pink smoke, white mist under the far trees, mossy cliff hung with vines, the waterfall, the turquoise river (#17b8a0) with boulders, emerald grass with ferns and red and white flowers, big palms and fern fronds at both edges. Change only this: every earth plot and path becomes natural trampled jungle earth, all in one quiet umber brown (#8f6244, #75503a, #5c3d30), its surface worked with fine gravel, small pebbles, footprints, dry leaves and a few grass tufts, its rim ragged where grass and moss creep in; no red, no flat discs of colour. The round floor becomes big irregular grey flagstones with moss in the joints, not bricks. Empty plots only: no buildings, no animals, no people, no text, no frame."
+    },
+    {
+      "id": "sheet-1-a",
+      "concept": "SHEET 1: the fort's stages, the totem guild, the halls, the economy",
+      "seed": 28111,
+      "edit": "@sheet1",
+      "subject": "Shaggy layered tawny thatch with single straws, grained dark timber and bark, mossy rounded grey boulders with cracks, polished ivory bones and tusks, spotted hides, bright orange feathers. The four guild totems are one carved wooden pole growing a head at a time, same width, the tallest with the feather crown. Flat magenta shows through the tusk gates and inside the log and boulder rings."
+    },
+    {
+      "id": "sheet-2-a",
+      "concept": "SHEET 2: the dwellings with their creatures, their drills, the hot springs, the tavern, the harbour",
+      "seed": 28112,
+      "edit": "@sheet2",
+      "subject": "Shaggy layered tawny thatch with single straws, grained dark timber and bark, mossy rounded grey boulders with cracks, polished ivory bones and tusks, spotted hides, bright orange feathers. Dinosaurs in rich cobalt blue with orange crests and scales catching the light, glowing fires, turquoise steaming pool, white steam. Flat magenta shows through the fences and between the ribs and reeds."
+    }
+  ],
+  "outputs": [
+    {
+      "path": "public/assets/towns/panorama/lost-world/panorama.png",
+      "from": "land-b#0",
+      "steps": [
+        {
+          "op": "stretchRows",
+          "from": 0,
+          "to": 38,
+          "add": 14
+        }
+      ],
+      "width": 784,
+      "height": 350
+    },
+    {
+      "path": "public/assets/towns/panorama/lost-world/magic-guild-4.png",
+      "from": "sheet-1-a#0",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 0,
+          "y": 34,
+          "width": 72,
+          "height": 125
+        },
+        {
+          "op": "key"
+        },
+        {
+          "op": "trim"
+        }
+      ],
+      "width": 52,
+      "height": 105
+    },
+    {
+      "path": "public/assets/towns/panorama/lost-world/thunder-rock.png",
+      "from": "sheet-1-a#0",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 73,
+          "y": 35,
+          "width": 127,
+          "height": 124
+        },
+        {
+          "op": "key"
+        },
+        {
+          "op": "trim"
+        },
+        {
+          "op": "edits",
+          "pixels": [
+            [
+              48,
+              2,
+              "#ecd3a0"
+            ],
+            [
+              49,
+              2,
+              "#f3e0b4"
+            ],
+            [
+              50,
+              2,
+              "#ecd3a0"
+            ],
+            [
+              51,
+              2,
+              "#ecd3a0"
+            ],
+            [
+              52,
+              2,
+              "#ecd3a0"
+            ],
+            [
+              53,
+              2,
+              "#e0bf8b"
+            ],
+            [
+              54,
+              2,
+              "#e0bf8b"
+            ],
+            [
+              55,
+              2,
+              "#ecd3a0"
+            ],
+            [
+              46,
+              3,
+              "#f3e0b4"
+            ],
+            [
+              47,
+              3,
+              "#f3e0b4"
+            ],
+            [
+              48,
+              3,
+              "#f3e0b4"
+            ],
+            [
+              49,
+              3,
+              "#ecd3a0"
+            ],
+            [
+              50,
+              3,
+              "#ecd3a0"
+            ],
+            [
+              51,
+              3,
+              "#f3e0b4"
+            ],
+            [
+              52,
+              3,
+              "#e0bf8b"
+            ],
+            [
+              53,
+              3,
+              "#e0bf8b"
+            ],
+            [
+              54,
+              3,
+              "#e0bf8b"
+            ],
+            [
+              55,
+              3,
+              "#cda876"
+            ],
+            [
+              56,
+              3,
+              "#cda876"
+            ],
+            [
+              57,
+              3,
+              "#cda876"
+            ],
+            [
+              47,
+              4,
+              "#ecd3a0"
+            ],
+            [
+              48,
+              4,
+              "#f3e0b4"
+            ],
+            [
+              49,
+              4,
+              "#ecd3a0"
+            ],
+            [
+              50,
+              4,
+              "#ecd3a0"
+            ],
+            [
+              51,
+              4,
+              "#ecd3a0"
+            ],
+            [
+              52,
+              4,
+              "#e0bf8b"
+            ],
+            [
+              53,
+              4,
+              "#e0bf8b"
+            ],
+            [
+              54,
+              4,
+              "#ecd3a0"
+            ],
+            [
+              55,
+              4,
+              "#cda876"
+            ],
+            [
+              56,
+              4,
+              "#cda876"
+            ],
+            [
+              57,
+              4,
+              "#cda876"
+            ],
+            [
+              48,
+              5,
+              "#ecd3a0"
+            ],
+            [
+              49,
+              5,
+              "#ecd3a0"
+            ],
+            [
+              50,
+              5,
+              "#f3e0b4"
+            ],
+            [
+              51,
+              5,
+              "#e0bf8b"
+            ],
+            [
+              52,
+              5,
+              "#e0bf8b"
+            ],
+            [
+              53,
+              5,
+              "#e0bf8b"
+            ],
+            [
+              54,
+              5,
+              "#cda876"
+            ],
+            [
+              55,
+              5,
+              "#cda876"
+            ],
+            [
+              56,
+              5,
+              "#cda876"
+            ]
+          ]
+        }
+      ],
+      "width": 105,
+      "height": 104
+    },
+    {
+      "path": "public/assets/towns/panorama/lost-world/city-hall.png",
+      "from": "sheet-1-a#0",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 201,
+          "y": 36,
+          "width": 109,
+          "height": 123
+        },
+        {
+          "op": "key"
+        },
+        {
+          "op": "trim"
+        }
+      ],
+      "width": 89,
+      "height": 103
+    },
+    {
+      "path": "public/assets/towns/panorama/lost-world/magic-guild-3.png",
+      "from": "sheet-1-a#0",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 311,
+          "y": 52,
+          "width": 72,
+          "height": 107
+        },
+        {
+          "op": "key"
+        },
+        {
+          "op": "trim"
+        }
+      ],
+      "width": 52,
+      "height": 87
+    },
+    {
+      "path": "public/assets/towns/panorama/lost-world/boulder-wall.png",
+      "from": "sheet-1-a#0",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 384,
+          "y": 62,
+          "width": 127,
+          "height": 97
+        },
+        {
+          "op": "key"
+        },
+        {
+          "op": "trim"
+        }
+      ],
+      "width": 105,
+      "height": 77
+    },
+    {
+      "path": "public/assets/towns/panorama/lost-world/log-palisade.png",
+      "from": "sheet-1-a#0",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 0,
+          "y": 229,
+          "width": 125,
+          "height": 93
+        },
+        {
+          "op": "key"
+        },
+        {
+          "op": "trim"
+        }
+      ],
+      "width": 107,
+      "height": 75
+    },
+    {
+      "path": "public/assets/towns/panorama/lost-world/town-hall.png",
+      "from": "sheet-1-a#0",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 126,
+          "y": 229,
+          "width": 116,
+          "height": 93
+        },
+        {
+          "op": "key"
+        },
+        {
+          "op": "trim"
+        }
+      ],
+      "width": 98,
+      "height": 75
+    },
+    {
+      "path": "public/assets/towns/panorama/lost-world/village-hall.png",
+      "from": "sheet-1-a#0",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 243,
+          "y": 235,
+          "width": 99,
+          "height": 87
+        },
+        {
+          "op": "key"
+        },
+        {
+          "op": "trim"
+        }
+      ],
+      "width": 81,
+      "height": 69
+    },
+    {
+      "path": "public/assets/towns/panorama/lost-world/magic-guild-2.png",
+      "from": "sheet-1-a#0",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 343,
+          "y": 237,
+          "width": 70,
+          "height": 85
+        },
+        {
+          "op": "key"
+        },
+        {
+          "op": "trim"
+        }
+      ],
+      "width": 52,
+      "height": 67
+    },
+    {
+      "path": "public/assets/towns/panorama/lost-world/stamping-ground.png",
+      "from": "sheet-1-a#0",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 414,
+          "y": 237,
+          "width": 97,
+          "height": 85
+        },
+        {
+          "op": "key"
+        },
+        {
+          "op": "trim"
+        }
+      ],
+      "width": 79,
+      "height": 67
+    },
+    {
+      "path": "public/assets/towns/panorama/lost-world/marketplace.png",
+      "from": "sheet-1-a#0",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 21,
+          "y": 389,
+          "width": 91,
+          "height": 90
+        },
+        {
+          "op": "key"
+        },
+        {
+          "op": "trim"
+        }
+      ],
+      "width": 65,
+      "height": 64
+    },
+    {
+      "path": "public/assets/towns/panorama/lost-world/resource-silo.png",
+      "from": "sheet-1-a#0",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 155,
+          "y": 389,
+          "width": 78,
+          "height": 90
+        },
+        {
+          "op": "key"
+        },
+        {
+          "op": "trim"
+        }
+      ],
+      "width": 52,
+      "height": 64
+    },
+    {
+      "path": "public/assets/towns/panorama/lost-world/amber-pit.png",
+      "from": "sheet-1-a#0",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 276,
+          "y": 393,
+          "width": 90,
+          "height": 86
+        },
+        {
+          "op": "key"
+        },
+        {
+          "op": "trim"
+        }
+      ],
+      "width": 64,
+      "height": 60
+    },
+    {
+      "path": "public/assets/towns/panorama/lost-world/magic-guild-1.png",
+      "from": "sheet-1-a#0",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 409,
+          "y": 410,
+          "width": 78,
+          "height": 69
+        },
+        {
+          "op": "key"
+        },
+        {
+          "op": "trim"
+        }
+      ],
+      "width": 52,
+      "height": 43
+    },
+    {
+      "path": "public/assets/towns/panorama/lost-world/the-hot-springs.png",
+      "from": "sheet-2-a#0",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 0,
+          "y": 36,
+          "width": 114,
+          "height": 115
+        },
+        {
+          "op": "key"
+        },
+        {
+          "op": "trim"
+        }
+      ],
+      "width": 104,
+      "height": 105
+    },
+    {
+      "path": "public/assets/towns/panorama/lost-world/raptor-pen.png",
+      "from": "sheet-2-a#0",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 115,
+          "y": 37,
+          "width": 115,
+          "height": 114
+        },
+        {
+          "op": "key"
+        },
+        {
+          "op": "trim"
+        }
+      ],
+      "width": 105,
+      "height": 104
+    },
+    {
+      "path": "public/assets/towns/panorama/lost-world/spirit-lodge.png",
+      "from": "sheet-2-a#0",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 231,
+          "y": 38,
+          "width": 109,
+          "height": 113
+        },
+        {
+          "op": "key"
+        },
+        {
+          "op": "trim"
+        }
+      ],
+      "width": 99,
+      "height": 103
+    },
+    {
+      "path": "public/assets/towns/panorama/lost-world/horn-grounds.png",
+      "from": "sheet-2-a#0",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 341,
+          "y": 41,
+          "width": 111,
+          "height": 110
+        },
+        {
+          "op": "key"
+        },
+        {
+          "op": "trim"
+        }
+      ],
+      "width": 101,
+      "height": 100
+    },
+    {
+      "path": "public/assets/towns/panorama/lost-world/lighthouse.png",
+      "from": "sheet-2-a#0",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 453,
+          "y": 78,
+          "width": 58,
+          "height": 73
+        },
+        {
+          "op": "key"
+        },
+        {
+          "op": "trim"
+        }
+      ],
+      "width": 48,
+      "height": 63
+    },
+    {
+      "path": "public/assets/towns/panorama/lost-world/tyrants-lair.png",
+      "from": "sheet-2-a#0",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 0,
+          "y": 223,
+          "width": 113,
+          "height": 110
+        },
+        {
+          "op": "key"
+        },
+        {
+          "op": "trim"
+        }
+      ],
+      "width": 103,
+      "height": 100
+    },
+    {
+      "path": "public/assets/towns/panorama/lost-world/cave.png",
+      "from": "sheet-2-a#0",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 113,
+          "y": 232,
+          "width": 113,
+          "height": 101
+        },
+        {
+          "op": "key"
+        },
+        {
+          "op": "trim"
+        }
+      ],
+      "width": 103,
+      "height": 91
+    },
+    {
+      "path": "public/assets/towns/panorama/lost-world/spitter-nest.png",
+      "from": "sheet-2-a#0",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 226,
+          "y": 243,
+          "width": 110,
+          "height": 90
+        },
+        {
+          "op": "key"
+        },
+        {
+          "op": "trim"
+        }
+      ],
+      "width": 100,
+      "height": 80
+    },
+    {
+      "path": "public/assets/towns/panorama/lost-world/tavern.png",
+      "from": "sheet-2-a#0",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 336,
+          "y": 243,
+          "width": 97,
+          "height": 90
+        },
+        {
+          "op": "key"
+        },
+        {
+          "op": "trim"
+        }
+      ],
+      "width": 86,
+      "height": 79
+    },
+    {
+      "path": "public/assets/towns/panorama/lost-world/fern-thicket.png",
+      "from": "sheet-2-a#0",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 433,
+          "y": 260,
+          "width": 78,
+          "height": 73
+        },
+        {
+          "op": "key"
+        },
+        {
+          "op": "trim"
+        }
+      ],
+      "width": 68,
+      "height": 63
+    },
+    {
+      "path": "public/assets/towns/panorama/lost-world/bola-pit.png",
+      "from": "sheet-2-a#0",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 20,
+          "y": 397,
+          "width": 82,
+          "height": 87
+        },
+        {
+          "op": "key"
+        },
+        {
+          "op": "trim"
+        }
+      ],
+      "width": 56,
+      "height": 61
+    },
+    {
+      "path": "public/assets/towns/panorama/lost-world/admiralty.png",
+      "from": "sheet-2-a#0",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 143,
+          "y": 397,
+          "width": 90,
+          "height": 87
+        },
+        {
+          "op": "key"
+        },
+        {
+          "op": "trim"
+        }
+      ],
+      "width": 64,
+      "height": 61
+    },
+    {
+      "path": "public/assets/towns/panorama/lost-world/shipyard.png",
+      "from": "sheet-2-a#0",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 274,
+          "y": 405,
+          "width": 90,
+          "height": 79
+        },
+        {
+          "op": "key"
+        },
+        {
+          "op": "trim"
+        }
+      ],
+      "width": 64,
+      "height": 53
+    },
+    {
+      "path": "public/assets/towns/panorama/lost-world/acid-pool.png",
+      "from": "sheet-2-a#0",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 405,
+          "y": 408,
+          "width": 84,
+          "height": 76
+        },
+        {
+          "op": "key"
+        },
+        {
+          "op": "trim"
+        }
+      ],
+      "width": 58,
+      "height": 50
+    }
+  ]
+}

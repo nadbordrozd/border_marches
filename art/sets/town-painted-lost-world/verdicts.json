@@ -1,0 +1,32 @@
+{
+  "land-a#0": {
+    "verdict": "REJECTED",
+    "notes": "right composition, but the earth plots are flat coral discs in two different reds and the round floor is brickwork; repainted from this take as land-b",
+    "at": "2026-12-27T00:26:40.274Z"
+  },
+  "sheet-1-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "every building repainted in place: straw thatch, mossy boulders, ivory tusks; guild heads 1-4 stay one growing pole",
+    "at": "2026-12-27T00:23:57.318Z"
+  },
+  "sheet-1-a#1": {
+    "verdict": "REJECTED",
+    "notes": "identical to candidate 0",
+    "at": "2026-12-27T00:23:57.367Z"
+  },
+  "sheet-2-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "every dwelling repainted in place with its creature still readable: blue dinosaurs with orange crests, fires, steam",
+    "at": "2026-12-27T00:23:57.417Z"
+  },
+  "sheet-2-a#1": {
+    "verdict": "REJECTED",
+    "notes": "identical to candidate 0",
+    "at": "2026-12-27T00:23:57.464Z"
+  },
+  "land-b#0": {
+    "verdict": "ACCEPTED",
+    "notes": "land-a kept place for place with natural umber earth plots (gravel, footprints, ragged grassy rims) and mossy flagstones; the empty start town now reads as a clearing, not as red discs",
+    "at": "2026-12-27T00:26:19.161Z"
+  }
+}
