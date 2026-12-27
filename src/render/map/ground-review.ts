@@ -27,6 +27,10 @@
  *                      the badlands ground: a look to judge, not a terrain
  *                      the maps have
  *
+ *   ?groundFiles=png   the grounds read from their PNGs instead of the packed
+ *                      files (bead bzc.284), so that the review pack can
+ *                      serve others at those addresses; G0 does so too
+ *
  * A leaf module (types only from ground.ts) so the painter can read it.
  */
 import type { PixelImage } from "./ground";
@@ -57,6 +61,8 @@ export interface GroundReview {
   readonly edgeLine: boolean;
   /** Tree sprites drawn this many times larger (1: as made). */
   readonly treeScale: number;
+  /** The grounds from their PNGs, not the packed files (bead bzc.284). */
+  readonly png: boolean;
   /** The Martian regolith texture in place of the badlands (bead bzc.178). */
   readonly regolith: boolean;
 }
@@ -79,6 +85,7 @@ export const NO_REVIEW: GroundReview = {
   edgeAmp: 1,
   edgeLine: true,
   treeScale: 1,
+  png: false,
   regolith: false,
 };
 
@@ -97,6 +104,7 @@ export const GROUND_REVIEW_VARIANTS: Readonly<
     ...G1,
     name: "G0",
     legacy: true,
+    png: true,
     spill: true,
     drift: 0,
     patches: false,
@@ -130,10 +138,12 @@ export function parseGroundReview(search: string): GroundReview {
   const treeScale =
     Number.isFinite(scale) && scale >= 0.5 && scale <= 3 ? scale : 1;
   const regolith = params.get("regolith") === "1";
+  const png = params.get("groundFiles") === "png";
   if (
     variant === undefined &&
     intensity === undefined &&
     treeScale === 1 &&
+    !png &&
     !regolith
   )
     return NO_REVIEW;
@@ -147,7 +157,7 @@ export function parseGroundReview(search: string): GroundReview {
           name: `${base.name}@${intensity}`,
           ...atIntensity(intensity),
         };
-  return { ...tuned, treeScale, regolith };
+  return { ...tuned, treeScale, png: png || base.png, regolith };
 }
 
 let current: GroundReview | null = null;

@@ -17,6 +17,7 @@ import {
   type Difficulty,
 } from "../core/ai/difficulty.ts";
 import type { GameState, PlayerSetup } from "../core/game/index.ts";
+import { humanPlayer } from "../core/game/players.ts";
 import { findFaction, playableFactions } from "../data/factions.ts";
 import { CREATURES, getCreature } from "../data/creatures.ts";
 import { MAX_PLAYERS, MIN_PLAYERS, playerColour } from "../data/players.ts";
@@ -36,12 +37,21 @@ import {
   findNamedMap,
   type NamedMapDef,
 } from "../core/map/named.ts";
-import { button, el, img, kbd, wait } from "./dom.ts";
+import { FilesFailedError } from "../render/map/asset-files.ts";
+import {
+  ALWAYS_NEEDED,
+  COMMONEST_GROUNDS,
+  filesForGround,
+  filesForMap,
+} from "../render/map/packs.ts";
+import { button, el, img, kbd } from "./dom.ts";
 import { playGame } from "./game.ts";
-import { loadGameMapAssets } from "./hero-sprite.ts";
+import { fetchMapFilesAhead, loadGameMapAssets } from "./hero-sprite.ts";
+import { openLoadingScreen, painted } from "./loading-screen.ts";
+import type { LoadingScreen } from "./loading-screen.ts";
 import { installMagicWheel, magicWheelButton } from "./magic-wheel.ts";
 import { magicWheelModel } from "./magic-wheel-model.ts";
-import { minimapPixels } from "./minimap.ts";
+import { namedPlayerSetups } from "./named-setup.ts";
 import { browserStorage, readSave, saveGame } from "./save.ts";
 import type { SaveStorage } from "./save.ts";
 import { installUiSounds, soundControl } from "./sound-control.ts";
@@ -184,25 +194,6 @@ export interface GameSetup {
 }
 
 /**
- * The players of a named map: the human takes seat 0 with its faction and
- * the computer the map's recommended factions for the other seats; when
- * the human picks a faction recommended for another seat, the two swap.
- */
-export function namedPlayerSetups(
-  def: NamedMapDef,
-  faction: FactionId,
-): PlayerSetup[] {
-  const factions = [...def.factions];
-  const k = factions.indexOf(faction);
-  if (k > 0) factions[k] = factions[0] ?? faction;
-  factions[0] = faction;
-  return factions.map((f, i) => ({
-    kind: i === 0 ? "human" : "ai",
-    faction: f,
-  }));
-}
-
-/**
  * The players of a new game: the human first with its faction, then AI
  * players, each on the next playable faction after the human's in turn
  * (so a four-player game has four of the six factions).
@@ -305,37 +296,49 @@ export function randomMapRows(mapId: string | null): {
 }
 
 /**
- * Minimap pixels of each named map at its start, unfogged (the poster
- * thumbnail of the map picker); built once per page, after the menu shows.
+ * Each named map's poster, its minimap at the start (tools/menu-posters.mjs):
+ * building seven maps here held up the menu's clicks (bead bzc.284).
  */
-const mapPosters = new Map<string, ImageData | null>();
+const MAP_POSTERS = import.meta.glob<string>("../assets/posters/*.png", {
+  eager: true,
+  query: "?url",
+  import: "default",
+});
 
-function namedMapPoster(def: NamedMapDef): ImageData | null {
-  if (mapPosters.has(def.id)) return mapPosters.get(def.id) ?? null;
-  let poster: ImageData | null = null;
-  try {
-    const state = createGame({
-      seed: def.seed,
-      size: def.size,
-      players: def.players,
-      faction: def.factions[0] ?? "humans",
-      map: def.id,
-    });
-    // Player -1 sees no fog: the whole map, every town in its owner colour.
-    poster = new ImageData(
-      minimapPixels(state, -1),
-      state.map.width,
-      state.map.height,
-    );
-  } catch (error) {
-    console.error(error);
-  }
-  mapPosters.set(def.id, poster);
+function mapPoster(def: NamedMapDef, className: string): HTMLImageElement {
+  const poster = el("img.gm-map-poster");
+  poster.classList.add(className);
+  poster.src = MAP_POSTERS[`../assets/posters/${def.id}.png`] ?? "";
+  poster.alt = "";
+  poster.draggable = false;
   return poster;
 }
 
+/**
+ * Fetches the map's art while the player chooses (bead bzc.284): what a
+ * saved game needs first, then what every map needs, then the grounds, the
+ * commonest first. Not when the player asked to save data.
+ */
+function fetchArtAhead(saved: GameState | null): void {
+  const { connection } = navigator as Navigator & {
+    connection?: { saveData?: boolean };
+  };
+  if (connection?.saveData === true) return;
+  fetchMapFilesAhead([
+    ...(saved === null ? [] : filesForMap(saved.map)),
+    ...ALWAYS_NEEDED,
+    ...COMMONEST_GROUNDS.flatMap(filesForGround),
+  ]);
+}
+
+/** A game to play and the screen that covers the page until it shows. */
+interface StartedGame {
+  readonly state: GameState;
+  readonly loading: LoadingScreen;
+}
+
 /** Shows the main menu until a game is started or continued. */
-function mainMenu(params: URLSearchParams): Promise<GameState> {
+function mainMenu(params: URLSearchParams): Promise<StartedGame> {
   return new Promise((resolve) => {
     const host = document.getElementById("ui") ?? document.body;
     const root = el("div.gm-menu");
@@ -488,27 +491,8 @@ function mainMenu(params: URLSearchParams): Promise<GameState> {
     seedInput.addEventListener("input", renderSummary);
 
     // ------------------------------------------------ map column
-    const posterCanvases = new Map<string, HTMLCanvasElement[]>();
-    const paintPoster = (canvas: HTMLCanvasElement, data: ImageData): void => {
-      canvas.width = data.width;
-      canvas.height = data.height;
-      canvas.getContext("2d")?.putImageData(data, 0, 0);
-      canvas.classList.add("gm-ready");
-    };
-    const posterCanvas = (def: NamedMapDef, cls: string): HTMLCanvasElement => {
-      const canvas = el("canvas.gm-map-poster");
-      canvas.classList.add(cls);
-      canvas.setAttribute("aria-hidden", "true");
-      const list = posterCanvases.get(def.id) ?? [];
-      list.push(canvas);
-      posterCanvases.set(def.id, list);
-      const ready = mapPosters.get(def.id);
-      if (ready) paintPoster(canvas, ready);
-      return canvas;
-    };
     const mapRow = el("div.gm-map-row");
     const mapIntro = el("div.gm-map-intro");
-    const bigPosters = new Map<string, HTMLCanvasElement>();
     const randomNote = el(
       "p.gm-map-note",
       "A fresh map from the seed (under Options): every player starts with a town and a hero; neutral towns, mines, monsters and treasure lie between.",
@@ -548,7 +532,7 @@ function mainMenu(params: URLSearchParams): Promise<GameState> {
       );
       b.append(
         c.def !== undefined
-          ? posterCanvas(c.def, "gm-map-thumb")
+          ? mapPoster(c.def, "gm-map-thumb")
           : el("span.gm-map-thumb.gm-map-random", "?"),
         el(
           "span.gm-map-text",
@@ -575,13 +559,8 @@ function mainMenu(params: URLSearchParams): Promise<GameState> {
       randomNote.hidden = def !== undefined;
       mapIntro.replaceChildren();
       if (def !== undefined) {
-        let big = bigPosters.get(def.id);
-        if (big === undefined) {
-          big = posterCanvas(def, "gm-map-poster-big");
-          bigPosters.set(def.id, big);
-        }
         mapIntro.append(
-          big,
+          mapPoster(def, "gm-map-poster-big"),
           el("p", def.intro),
           el("p.gm-map-setup", `Recommended: ${def.setup}`),
         );
@@ -695,20 +674,50 @@ function mainMenu(params: URLSearchParams): Promise<GameState> {
       status.textContent = "An older saved game was upgraded.";
     }
 
-    const start = async (make: () => GameState): Promise<void> => {
-      status.textContent = "Preparing the marches...";
-      root.classList.add("gm-loading");
-      await wait(30); // let the status paint
+    const start = async (
+      side: FactionId,
+      day: number,
+      make: () => GameState,
+    ): Promise<void> => {
+      if (root.inert) return; // already starting
+      status.textContent = "";
+      const loading = openLoadingScreen(host, {
+        title: `${findFaction(side)?.name ?? "The marches"}, day ${day}`,
+        hero: img(heroArt(factionShowcase(side).heroClass).key),
+      });
+      root.inert = true;
+      loading.stage("Raising the land...");
+      // The map is not known yet; what every map needs comes meanwhile.
+      fetchMapFilesAhead(ALWAYS_NEEDED);
       try {
+        await painted();
         const state = make();
-        await loadGameMapAssets();
+        loading.stage("Loading the map's pictures...");
+        for (;;) {
+          try {
+            await loadGameMapAssets(state.map, loading.progress);
+            break;
+          } catch (error) {
+            if (!(error instanceof FilesFailedError)) throw error;
+            if ((await loading.failed()) === "retry") {
+              loading.stage("Loading the map's pictures...");
+              continue;
+            }
+            loading.close();
+            root.inert = false;
+            return;
+          }
+        }
+        loading.stage("Painting the map...");
+        await painted();
         boxWatch?.disconnect();
         root.remove();
-        resolve(state);
+        resolve({ state, loading });
       } catch (error) {
         console.error(error);
+        loading.close();
+        root.inert = false;
         status.textContent = `Could not start: ${String(error)}`;
-        root.classList.remove("gm-loading");
       }
     };
 
@@ -719,7 +728,7 @@ function mainMenu(params: URLSearchParams): Promise<GameState> {
       () => {
         const raw = seedInput.value.trim();
         const seed = /^\d+$/.test(raw) ? Number(raw) >>> 0 : randomSeed();
-        void start(() => {
+        void start(faction, 1, () => {
           const state = createGame({
             seed,
             size,
@@ -742,7 +751,12 @@ function mainMenu(params: URLSearchParams): Promise<GameState> {
         ? null
         : button(
             `Continue (day ${saved.day})`,
-            () => void start(() => saved),
+            () =>
+              void start(
+                saved.players[humanPlayer(saved)]?.faction ?? faction,
+                saved.day,
+                () => saved,
+              ),
             "gm-btn gm-primary gm-menu-main gm-menu-continue",
           );
 
@@ -872,21 +886,24 @@ function mainMenu(params: URLSearchParams): Promise<GameState> {
       params.delete("gallery"); // once: not again after a game
       void openGalleryFromMenu(tab);
     }
-    // Posters: one named map per tick once the menu has painted.
-    NAMED_MAPS.forEach((def, i) => {
-      setTimeout(
-        () => {
-          if (!root.isConnected) return;
-          const data = namedMapPoster(def);
-          if (data === null) return;
-          for (const c of posterCanvases.get(def.id) ?? []) {
-            paintPoster(c, data);
-          }
-        },
-        120 + i * 80,
-      );
+    void picturesHere(root).then(() => {
+      if (root.isConnected && !root.inert) fetchArtAhead(saved);
     });
   });
+}
+
+/** Resolves once every picture in `root` has come or failed. */
+async function picturesHere(root: HTMLElement): Promise<void> {
+  await Promise.all(
+    [...root.querySelectorAll("img")].map(
+      (image) =>
+        image.complete ||
+        new Promise((resolve) => {
+          image.addEventListener("load", resolve, { once: true });
+          image.addEventListener("error", resolve, { once: true });
+        }),
+    ),
+  );
 }
 
 /** Menu, game, menu, ... */
@@ -897,8 +914,17 @@ export async function startGameApp(params: URLSearchParams): Promise<void> {
   installTooltips();
   installMagicWheel();
   for (;;) {
-    const state = await mainMenu(params);
+    const { state, loading } = await mainMenu(params);
     params.delete("autostart");
-    await playGame(state);
+    try {
+      await playGame(state, () => {
+        // The view paints on the next frame; the screen goes after it.
+        void painted()
+          .then(painted)
+          .then(() => loading.close());
+      });
+    } finally {
+      loading.close();
+    }
   }
 }

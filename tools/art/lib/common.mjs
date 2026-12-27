@@ -41,6 +41,8 @@ export function loadConfig(root = repoRoot()) {
     maxCallsPerRun: cfg.maxCallsPerRun ?? 4,
     defaultEndpoint: cfg.defaultEndpoint ?? "create-image-pixen",
     sfxDir: path.join(root, cfg.sfxDir ?? "audio/sfx"),
+    // The project's own tools whose `validate` is part of this one's.
+    validators: cfg.validators ?? [],
   };
 }
 

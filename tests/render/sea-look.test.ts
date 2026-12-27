@@ -16,7 +16,7 @@ import { buildNamedMap } from "../../src/core/map/named.ts";
 import { createMap, objectCells } from "../../src/core/map/types.ts";
 import type { GameMap, MapObject } from "../../src/core/map/types.ts";
 import { SEA_OBJECT_TYPE_IDS } from "../../src/data/sea-objects.ts";
-import { mapAssetList } from "../../src/render/map/assets.ts";
+import { mapAssetList } from "../../src/render/map/asset-list.ts";
 import { groundOf, objectEntries } from "../../src/render/map/scene.ts";
 import {
   PERCH_ROCKS,

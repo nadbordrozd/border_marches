@@ -1,0 +1,141 @@
+/* The loading screen between the menu and the map (loading-screen.ts). */
+
+.gm-load {
+  --gm-load: 0%;
+
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  outline: none;
+  background:
+    radial-gradient(ellipse at 50% 30%, rgb(70 90 40 / 45%), transparent 60%),
+    radial-gradient(ellipse at 50% 120%, rgb(120 70 20 / 35%), transparent 55%),
+    var(--gm-ink);
+}
+
+.gm-load-box {
+  width: min(520px, 100%);
+  box-sizing: border-box;
+  padding: 22px 32px 20px;
+  background: var(--gm-wood-bg);
+  box-shadow: var(--gm-frame-shadow);
+}
+
+.gm-load-title {
+  margin: 0;
+  font:
+    bold 22px Georgia,
+    "Times New Roman",
+    serif;
+  color: var(--gm-gold, #ffd65c);
+  text-align: center;
+  text-shadow: 0 2px 0 #000;
+}
+
+/* The hero stands on the bar at the end of what has loaded. */
+.gm-load-road {
+  position: relative;
+  margin-top: 8px;
+  padding-top: 92px;
+}
+
+.gm-load-hero {
+  position: absolute;
+  bottom: 12px;
+  left: var(--gm-load);
+  translate: -50% 0;
+  image-rendering: pixelated;
+  filter: drop-shadow(0 3px 2px rgb(0 0 0 / 55%));
+}
+
+.gm-load-track {
+  height: 14px;
+  overflow: hidden;
+  background: rgb(10 8 5 / 75%);
+  box-shadow: var(--gm-inset-shadow);
+}
+
+.gm-load-fill {
+  width: var(--gm-load);
+  height: 100%;
+  background: linear-gradient(
+    var(--gm-trim-light),
+    var(--gm-trim) 45%,
+    var(--gm-trim-dark)
+  );
+}
+
+.gm-load-line {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 1.5em;
+  margin-top: 10px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.gm-load-line p {
+  margin: 0;
+}
+
+.gm-load-amount {
+  color: var(--gm-gold-dim, #c9b06a);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.gm-load-problem p {
+  margin: 12px 0 0;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--gm-parchment);
+}
+
+.gm-load-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.gm-load-failed .gm-load-fill {
+  filter: grayscale(0.8);
+}
+
+/* A phone held upright: room for the stage and the amount on one line. */
+@media (max-width: 480px) {
+  .gm-load {
+    padding: 12px;
+  }
+
+  .gm-load-box {
+    padding-inline: 18px;
+  }
+}
+
+/* Full motion: the bar glides and the hero bobs as it walks. */
+html:not([data-motion="reduced"]) .gm-load-hero,
+html:not([data-motion="reduced"]) .gm-load-fill {
+  transition:
+    left 0.25s linear,
+    width 0.25s linear;
+}
+
+html:not([data-motion="reduced"]) .gm-load:not(.gm-load-failed) .gm-load-hero {
+  animation: gm-load-walk 0.5s ease-in-out infinite alternate;
+}
+
+@keyframes gm-load-walk {
+  from {
+    transform: translateY(0) rotate(-2deg);
+  }
+
+  to {
+    transform: translateY(-4px) rotate(2deg);
+  }
+}

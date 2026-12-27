@@ -3,5 +3,6 @@
   "rawDir": "~/.studio-raw/{repo}",
   "sfxDir": "audio/sfx",
   "maxCallsPerRun": 4,
-  "defaultEndpoint": "create-image-pixen"
+  "defaultEndpoint": "create-image-pixen",
+  "validators": ["tools/art/map-packs.mjs"]
 }

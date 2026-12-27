@@ -4,6 +4,7 @@
 import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
+import { HEAVY_TIMEOUT } from "../timeouts.ts";
 
 const ROOT = fileURLToPath(new URL("../..", import.meta.url));
 
@@ -12,9 +13,14 @@ const node = (...args: string[]): string =>
   execFileSync(process.execPath, args, { cwd: ROOT, encoding: "utf8" });
 
 describe("town-painted.mjs", () => {
-  it("derives every committed sketch and sheet from its town site", () => {
-    expect(node("tools/art/town-painted.mjs", "check")).toMatch(/^ok: /);
-  });
+  // About 25 s alone; past the default limit when workers share the machine.
+  it(
+    "derives every committed sketch and sheet from its town site",
+    () => {
+      expect(node("tools/art/town-painted.mjs", "check")).toMatch(/^ok: /);
+    },
+    HEAVY_TIMEOUT,
+  );
 });
 
 describe("the key step", () => {

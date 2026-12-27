@@ -31,7 +31,7 @@ import { MAP_SIZES, WATER_MODES, generateMap } from "../../core/map/generate";
 import { findPathInContext } from "../../core/game/pathfinding";
 import { buildNamedMap } from "../../core/map/named";
 import { playableFactions } from "../../data/factions";
-import { loadMapAssets } from "./assets";
+import { MapArt } from "./assets";
 import { artifactShowcase } from "./artifact-showcase";
 import { seaShowcase } from "./sea-showcase";
 import { decorationShowcase } from "./decoration-showcase";
@@ -275,7 +275,6 @@ export async function startMapDebug(
   route: Route,
 ): Promise<void> {
   const params = route.params;
-  const assets = await loadMapAssets(import.meta.env.BASE_URL);
   const which = params.get("map");
   const size = params.get("size");
   const players = Number(params.get("players"));
@@ -326,7 +325,15 @@ export async function startMapDebug(
       if (faction !== undefined) o.data = { ...o.data, faction };
     }
   }
-  const view = createMapView(canvas, assets);
+  const art = new MapArt(import.meta.env.BASE_URL);
+  const view = createMapView(
+    canvas,
+    await art.load(
+      showcase === null
+        ? map
+        : { cells: map.cells, decorations: showcase.decorations },
+    ),
+  );
   view.setMap(map);
   view.setTerrainMotion(params.get("motion") !== "0");
   if (showcase !== null) view.setDecorations(showcase.decorations);

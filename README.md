@@ -47,7 +47,9 @@ runs and checks the median; run it on a quiet machine (`npm run perf -- --runs
 - `src/data/` static game data (faction, creatures, buildings).
 - `src/render/` canvas renderers; `src/ui/` DOM panels and screens;
   `src/main.ts` entry, `src/router.ts` query router.
-- `public/assets/` images served as-is.
+- `public/assets/` images served as-is; `public/assets/packed/` the map's
+  sprites and grounds as a few files, derived from them (`npm run map:packs`
+  after a change; `docs/design/LOADING.md`).
 - `tests/` mirrors `src/`; `tests/fixtures/small-map.ts` is a hand-written
   24x18 map for renderer and rules work.
 - `tools/art/`, `art/`, `docs/art/` the studio asset pipeline (see

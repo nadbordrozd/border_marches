@@ -21,6 +21,8 @@
     "check": "npm run format:check && npm run lint && npm run typecheck && npm run test && npm run build",
     "map:ascii": "node tests/print-map.ts",
     "map:poster": "node tools/map-poster.mjs",
+    "menu:posters": "node tools/menu-posters.mjs",
+    "map:packs": "node tools/art/map-packs.mjs pack",
     "review:grounds": "node tools/ground-review.mjs",
     "screens": "node tests/ui/screens-check.mjs"
   },

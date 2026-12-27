@@ -17,7 +17,7 @@ import { iconFor, iconIds } from "../../src/assets/icons.ts";
 import { assetByKey, CELL_PX } from "../../src/assets/manifest.ts";
 import { ARTIFACT_CLOTH } from "../../src/assets/map-objects.ts";
 import { findArtifact } from "../../src/data/artifacts.ts";
-import { mapAssetList } from "../../src/render/map/assets.ts";
+import { mapAssetList } from "../../src/render/map/asset-list.ts";
 import { artifactShowcase } from "../../src/render/map/artifact-showcase.ts";
 import {
   ARTIFACT_SEAT_PX,

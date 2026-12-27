@@ -22,6 +22,7 @@
 //
 // Only `generate`, `resume` and `balance` call PixelLab. The key comes from
 // PIXELLAB_API_KEY and is never printed or stored. See docs/art/PIPELINE.md.
+import { spawnSync } from "node:child_process";
 import { randomUUID } from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
@@ -504,11 +505,21 @@ function validate(args) {
     if (/Bearer\s+[A-Za-z0-9._-]{12,}/.test(text)) problems.push(`${rel(cfg.root, file)} contains a Bearer token`);
     if (/base64,[A-Za-z0-9+/=]{200,}/.test(text)) problems.push(`${rel(cfg.root, file)} contains an embedded image payload`);
   }
+  // Files derived from the outputs by the project's own tools (config `validators`).
+  const notes = [];
+  if (!args._[1])
+    for (const tool of cfg.validators) {
+      const run = spawnSync(process.execPath, [path.join(cfg.root, tool), "validate"], { cwd: cfg.root, encoding: "utf8" });
+      const said = `${run.stdout}${run.stderr}`.trim();
+      if (run.status === 0) notes.push(said);
+      else problems.push(`${tool} validate:\n${said}`);
+    }
   if (problems.length) {
     for (const p of problems) console.log(`FAIL ${p}`);
     console.log(`${problems.length} problem(s)`);
     process.exit(1);
   }
+  for (const note of notes) console.log(note);
   console.log(`ok: ${sets.length} set(s), ${masters} master(s), ${outputs} output(s) verified`);
 }
 

@@ -292,7 +292,7 @@ const CANDIDATES = args.candidates
         );
         return {
           id: `C-${name}`,
-          query: "",
+          query: "groundFiles=png",
           label: `C-${name} ${label}`,
           about: `Candidate ${name}: ${label} (files ${[...files.keys()].join(", ")} from ${relative(ROOT, dir)}).`,
           kind: "ground",

@@ -18,7 +18,8 @@
 .gm-menu,
 .gm-town,
 .gm-backdrop,
-.gm-end {
+.gm-end,
+.gm-load {
   pointer-events: auto;
   color: var(--gm-text);
   font:
@@ -581,11 +582,6 @@
 .gm-menu-status:empty,
 .gm-menu-status:not(:empty) + .gm-keys {
   display: none;
-}
-
-.gm-loading .gm-btn {
-  pointer-events: none;
-  opacity: 0.6;
 }
 
 .gm-keys {

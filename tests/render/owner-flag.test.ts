@@ -30,7 +30,7 @@ import {
   waveFrame,
   waveShift,
 } from "../../src/render/map/owner-flag";
-import { mapAssetList } from "../../src/render/map/assets";
+import { mapAssetList } from "../../src/render/map/asset-list";
 import {
   compareEntries,
   objectEntries,

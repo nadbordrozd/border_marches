@@ -35,6 +35,7 @@
  * and the fog of war, its puffs and lift (fog-of-war-v7.ts, fog-puff-v7.ts,
  * fog-lift-v7.ts).
  */
+import MAP_PACKS from "./map-packs.json";
 import { FOREST_FAMILY, FOREST_GROUNDS, GROUND_FAMILY } from "./ground-family";
 import type { ForestGround } from "./ground-family";
 import type { ResourceId, Terrain } from "../core/map/types";
@@ -114,9 +115,25 @@ export interface Point {
   readonly y: number;
 }
 
+/**
+ * The ground textures by PNG path, as the smaller lossless files that ship
+ * in their place (bead bzc.284, tools/art/map-packs.mjs): the same pixels,
+ * and one copy for the map, the battles and the town.
+ */
+const PACKED_TEXTURES: ReadonlyMap<string, string> = new Map(
+  Object.values(
+    MAP_PACKS.files as Readonly<
+      Record<string, { path: string; hash: string; source?: string }>
+    >,
+  ).flatMap(({ path, hash, source }) =>
+    source === undefined ? [] : [[source, `${path}?v=${hash}`] as const],
+  ),
+);
+
 /** The URL of an asset for a page served from `base` (Vite's BASE_URL). */
 export function assetUrl(asset: Pick<ImageAsset, "path">, base = "/"): string {
-  return `${base.endsWith("/") ? base : `${base}/`}${asset.path}`;
+  const path = PACKED_TEXTURES.get(asset.path) ?? asset.path;
+  return `${base.endsWith("/") ? base : `${base}/`}${path}`;
 }
 
 // ------------------------------------------------------------------ units

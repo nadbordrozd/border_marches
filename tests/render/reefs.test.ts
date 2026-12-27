@@ -10,7 +10,7 @@ import { REEF_ASSETS } from "../../src/assets/reefs.ts";
 import { buildNamedMap } from "../../src/core/map/named.ts";
 import { createMap } from "../../src/core/map/types.ts";
 import type { GameMap, Obstacle, Terrain } from "../../src/core/map/types.ts";
-import { mapAssetList } from "../../src/render/map/assets.ts";
+import { mapAssetList } from "../../src/render/map/asset-list.ts";
 import { placeReefs, reefCells, reefView } from "../../src/render/map/reefs.ts";
 import { planTerrain } from "../../src/render/map/terrain-plan.ts";
 

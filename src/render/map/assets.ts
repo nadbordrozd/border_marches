@@ -1,41 +1,23 @@
 /**
- * Loads the images the adventure map draws (from src/assets/manifest.ts)
- * and reads the pixels of the rasters the ground painter samples (the
- * textured grounds and the water tiles).
+ * Loads the images the adventure map draws (from src/assets/manifest.ts, as
+ * the packed files of packs.ts) and reads the pixels of the rasters the
+ * ground painter samples (the textured grounds and the water tiles).
  */
 import {
-  GROUND_EDGE_MASK,
   GROUND_OVERLAYS,
   GROUND_TERRAINS,
   GROUND_TEXTURES,
   REGOLITH_REVIEW_TEXTURE,
-  HERO_ASSETS,
-  MOUNTAIN_PIECES,
-  TOWN_3X2_ASSETS,
-  DOODAD_ASSETS,
-  OBJECT_ASSETS,
-  TOWN_ASSETS,
-  UNIT_ASSETS,
   WATER_TILES,
-  assetUrl,
 } from "../../assets/manifest";
-import type { GroundTerrain, ImageAsset } from "../../assets/manifest";
-import { DECORATION_ASSETS } from "../../assets/decorations";
-import { FALLBACK_ICON_ASSETS, iconFor, iconIds } from "../../assets/icons";
-import {
-  ARTIFACT_CLOTH,
-  MAP_OBJECT_ASSETS,
-  SHIP_ASSETS,
-} from "../../assets/map-objects";
-import { OWNER_FLAG } from "../../assets/owner-flag";
-import { PEAK_ASSETS } from "../../assets/peaks";
-import { REEF_ASSETS } from "../../assets/reefs";
-import { SCENERY_ASSETS } from "../../assets/scenery";
-import { SEA_SCENERY_IMAGES } from "../../assets/sea-scenery";
-import { TREE_ASSETS } from "../../assets/trees";
+import type { GroundTerrain } from "../../assets/manifest";
+import { AssetFiles, packedFile } from "./asset-files";
+import type { Progress } from "./asset-files";
 import { GROUND_CALM, calmTexture } from "./ground";
 import type { EdgeMask, GroundCalm, GroundSources, PixelImage } from "./ground";
 import { groundReview, scaleContrast } from "./ground-review";
+import { filesForMap } from "./packs";
+import type { DrawnMap } from "./packs";
 import { glowOverlay } from "./terrain-motion";
 import type { GlowOverlay } from "./terrain-motion";
 
@@ -91,126 +73,144 @@ function readPixels(
   };
 }
 
-/** The manifest entries the map draws. */
-export function mapAssetList(): ImageAsset[] {
-  return [
-    // Review only (bead bzc.178): the regolith, loaded when the URL asks.
-    ...(groundReview().regolith ? [REGOLITH_REVIEW_TEXTURE] : []),
-    ...Object.values(GROUND_TEXTURES),
-    ...Object.values(GROUND_OVERLAYS).filter((a) => a !== undefined),
-    GROUND_EDGE_MASK,
-    ...WATER_TILES,
-    ...MOUNTAIN_PIECES,
-    ...TOWN_3X2_ASSETS,
-    ...DOODAD_ASSETS,
-    ...SCENERY_ASSETS,
-    // Sea scenery (bzc.201): small things afloat on open water.
-    ...SEA_SCENERY_IMAGES,
-    ...DECORATION_ASSETS,
-    ...TREE_ASSETS,
-    ...PEAK_ASSETS,
-    // The reef rocks of the naval maps (bzc.176).
-    ...REEF_ASSETS,
-    ...TOWN_ASSETS,
-    ...UNIT_ASSETS,
-    ...HERO_ASSETS,
-    ...OBJECT_ASSETS,
-    ...MAP_OBJECT_ASSETS,
-    // Loose artifacts are drawn as their own icon on a cloth (bzc.105).
-    ARTIFACT_CLOTH,
-    // Ships (bzc.158): the sailing and pirate looks; the moored one is the
-    // Moored Boat's object art above.
-    ...SHIP_ASSETS,
-    // The owner flag, recoloured per player when drawn (bead bzc.146).
-    OWNER_FLAG,
-    // Each artifact's own icon as the map draws it: its 64 px redraw (beads
-    // bzc.233, bzc.236), and the 32 px fallback for an unknown id.
-    ...iconIds("artifact").map((id) => iconFor("artifact", id).asset),
-    FALLBACK_ICON_ASSETS.artifact,
-  ];
-}
-
 /** Review only (bead bzc.144, G0): the steppe calm of before bead bzc.138. */
 const REVIEW_LEGACY_CALM: Readonly<Partial<Record<GroundTerrain, GroundCalm>>> =
   { steppe: { radius: 40, flatten: 0.85, contrast: 0.8, dark: 0.6 } };
 
-/** Loads everything the map draws; `base` is Vite's BASE_URL. */
-export async function loadMapAssets(base = "/"): Promise<MapAssets> {
-  const list = mapAssetList();
-  const loaded = await Promise.all(
-    list.map(
-      async (asset) =>
-        [asset.key, await loadImage(assetUrl(asset, base))] as const,
-    ),
-  );
-  const images = new Map<string, CanvasImageSource>(loaded);
-  const get = (asset: ImageAsset): CanvasImageSource => {
-    const image = images.get(asset.key);
-    if (image === undefined)
-      throw new Error(`map renderer: missing ${asset.key}`);
-    return image;
-  };
-  // The ground intensity and the review switches (beads bzc.164 and bzc.144,
-  // ground-intensity.ts and ground-review.ts).
-  const review = groundReview();
-  const textures = Object.fromEntries(
-    GROUND_TERRAINS.map((terrain) => {
-      const asset = GROUND_TEXTURES[terrain];
-      const image = get(
-        review.regolith && terrain === "badlands"
-          ? REGOLITH_REVIEW_TEXTURE
-          : asset,
-      );
-      // G0 reads the pre-bzc.138 texture files (served by the review pack)
-      // at their own size and calms the steppe as it was then.
-      const legacy = review.legacy && image instanceof HTMLImageElement;
-      const pixels = legacy
-        ? readPixels(image, image.naturalWidth, image.naturalHeight)
-        : readPixels(image, asset.w, asset.h);
-      // Calmer textures where the source is too busy (bead xaj.27).
-      const calm = review.legacy
-        ? REVIEW_LEGACY_CALM[terrain]
-        : GROUND_CALM[terrain];
-      const calmed = calm === undefined ? pixels : calmTexture(pixels, calm);
-      // The texture contrast at the ground intensity (ground-intensity.ts,
-      // bead bzc.164): scaled round the mean once here, never re-baked.
-      return [
-        terrain,
-        review.contrast === 1 ? calmed : scaleContrast(calmed, review.contrast),
-      ];
-    }),
-  ) as Record<GroundTerrain, PixelImage>;
-  // The lava glowing in a ground's cracks (beads bzc.83, bzc.177).
-  const overlays: Partial<Record<GroundTerrain, GlowOverlay>> = {};
-  for (const terrain of GROUND_TERRAINS) {
-    const asset = GROUND_OVERLAYS[terrain];
-    if (asset !== undefined)
-      overlays[terrain] = glowOverlay(readPixels(get(asset), asset.w, asset.h));
+const TEXTURE_TERRAIN: ReadonlyMap<string, GroundTerrain> = new Map(
+  GROUND_TERRAINS.map((terrain) => [GROUND_TEXTURES[terrain].key, terrain]),
+);
+const OVERLAY_TERRAIN: ReadonlyMap<string, GroundTerrain> = new Map(
+  GROUND_TERRAINS.flatMap((terrain) => {
+    const overlay = GROUND_OVERLAYS[terrain];
+    return overlay === undefined ? [] : [[overlay.key, terrain] as const];
+  }),
+);
+
+/**
+ * The map's art on one page (bead bzc.284): what each map needs is loaded
+ * as packed files (packs.ts, asset-files.ts) and kept for the next game.
+ */
+export class MapArt {
+  private readonly files: AssetFiles;
+  private readonly opened = new Set<string>();
+  private readonly images = new Map<string, CanvasImageSource>();
+  private readonly textures: Partial<Record<GroundTerrain, PixelImage>> = {};
+  private readonly overlays: Partial<Record<GroundTerrain, GlowOverlay>> = {};
+  private edge: EdgeMask | undefined;
+
+  /** `base` is Vite's BASE_URL. */
+  constructor(private readonly base = "/") {
+    this.files = new AssetFiles(base);
   }
-  // The border brush (bead bzc.138): one byte per pixel, from its grey.
-  const edgePixels = readPixels(
-    get(GROUND_EDGE_MASK),
-    GROUND_EDGE_MASK.w,
-    GROUND_EDGE_MASK.h,
-  );
-  const edge: EdgeMask = {
-    size: GROUND_EDGE_MASK.w,
-    values: Uint8Array.from(
-      { length: GROUND_EDGE_MASK.w * GROUND_EDGE_MASK.h },
-      (_, p) => edgePixels.data[p * 4] ?? 128,
-    ),
-  };
-  const water = (depth: "shallow" | "deep"): PixelImage[] =>
-    WATER_TILES.filter((tile) => tile.depth === depth).map((tile) =>
-      readPixels(get(tile), tile.w, tile.h),
-    );
+
+  /** Fetches packed files ahead of need, a few at a time, in this order. */
+  fetchAhead(names: readonly string[]): void {
+    this.files.fetchAhead(names);
+  }
+
+  /**
+   * Loads what the view needs to draw `map`, telling `onProgress` the bytes
+   * that are here. Rejects with a FilesFailedError; calling it again asks
+   * only for what is missing.
+   */
+  async load(map: DrawnMap, onProgress?: Progress): Promise<MapAssets> {
+    const names = filesForMap(map);
+    const blobs = await this.files.load(names, onProgress);
+    for (const [name, blob] of blobs) {
+      if (this.opened.has(name)) continue;
+      await this.open(name, blob);
+      this.opened.add(name);
+    }
+    const water = (depth: "shallow" | "deep"): PixelImage[] =>
+      WATER_TILES.filter((tile) => tile.depth === depth).map((tile) => {
+        const image = this.images.get(tile.key);
+        if (image === undefined)
+          throw new Error(`map renderer: missing ${tile.key}`);
+        return readPixels(image, tile.w, tile.h);
+      });
+    return {
+      images: this.images,
+      ground: {
+        textures: this.textures,
+        overlays: this.overlays,
+        ...(this.edge === undefined ? {} : { edge: this.edge }),
+        water: { shallow: water("shallow"), deep: water("deep") },
+      },
+    };
+  }
+
+  /** Decodes a file: a sheet into its sprites, a texture into pixels. */
+  private async open(name: string, blob: Blob): Promise<void> {
+    // Unmultiplied: an overlay's see-through colours keep their last bit.
+    const bitmap = await createImageBitmap(blob, { premultiplyAlpha: "none" });
+    const { sprites } = packedFile(name);
+    if (sprites !== undefined) {
+      const cut = await Promise.all(
+        Object.entries(sprites).map(
+          async ([key, box]) =>
+            [key, await createImageBitmap(bitmap, ...box)] as const,
+        ),
+      );
+      for (const [key, image] of cut) this.images.set(key, image);
+    } else {
+      const png = reviewPng(name);
+      const pixels =
+        png === null
+          ? readPixels(bitmap, bitmap.width, bitmap.height)
+          : await pngPixels(`${this.base}${png}`);
+      const ground = TEXTURE_TERRAIN.get(name);
+      const over = OVERLAY_TERRAIN.get(name);
+      if (ground !== undefined)
+        this.textures[ground] = groundTexture(ground, pixels);
+      else if (over !== undefined) this.overlays[over] = glowOverlay(pixels);
+      else this.edge = edgeMask(pixels);
+    }
+    bitmap.close();
+  }
+}
+
+/**
+ * The PNG that a review (ground-review.ts) reads in place of a packed
+ * texture, or null: the regolith for the badlands, or the texture's own PNG
+ * (the review pack serves other files at those addresses).
+ */
+function reviewPng(name: string): string | null {
+  const review = groundReview();
+  if (review.regolith && name === GROUND_TEXTURES.badlands.key)
+    return REGOLITH_REVIEW_TEXTURE.path;
+  return review.png ? (packedFile(name).source ?? null) : null;
+}
+
+async function pngPixels(url: string): Promise<PixelImage> {
+  const image = await loadImage(url);
+  return readPixels(image, image.naturalWidth, image.naturalHeight);
+}
+
+/**
+ * A ground's texture as the painter samples it: calmer where the source is
+ * too busy (bead xaj.27; G0 calms the steppe as it was then) and with its
+ * contrast at the ground intensity (ground-intensity.ts, bead bzc.164),
+ * scaled round the mean once here, never re-baked.
+ */
+function groundTexture(terrain: GroundTerrain, pixels: PixelImage): PixelImage {
+  const review = groundReview();
+  const calm = review.legacy
+    ? REVIEW_LEGACY_CALM[terrain]
+    : GROUND_CALM[terrain];
+  const calmed = calm === undefined ? pixels : calmTexture(pixels, calm);
+  return review.contrast === 1
+    ? calmed
+    : scaleContrast(calmed, review.contrast);
+}
+
+/** The border brush (bead bzc.138): one byte per pixel, from its grey. */
+function edgeMask({ width, height, data }: PixelImage): EdgeMask {
   return {
-    images,
-    ground: {
-      textures,
-      overlays,
-      edge,
-      water: { shallow: water("shallow"), deep: water("deep") },
-    },
+    size: width,
+    values: Uint8Array.from(
+      { length: width * height },
+      (_, p) => data[p * 4] ?? 128,
+    ),
   };
 }

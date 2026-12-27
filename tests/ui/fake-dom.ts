@@ -61,6 +61,15 @@ export class FakeElement {
       } else this.children.push(n);
     }
   }
+  replaceChildren(...nodes: Array<FakeElement | string>): void {
+    this.children.length = 0;
+    this.append(...nodes);
+  }
+  /** The element that last took the focus, whichever document it is in. */
+  static focused: FakeElement | null = null;
+  focus(): void {
+    FakeElement.focused = this;
+  }
   setAttribute(k: string, v: string): void {
     this.attributes.set(k, v);
   }

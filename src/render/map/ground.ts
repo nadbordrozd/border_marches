@@ -192,7 +192,8 @@ export function calmTexture(image: PixelImage, calm: GroundCalm): PixelImage {
 }
 
 export interface GroundSources {
-  readonly textures: Readonly<Record<GroundTerrain, PixelImage>>;
+  /** Of the grounds the map has (others may be missing, bead bzc.284). */
+  readonly textures: Readonly<Partial<Record<GroundTerrain, PixelImage>>>;
   /**
    * Overlays laid over a ground's texture at their own period (bead
    * bzc.83: the volcanic lava, terrain-motion.ts glowOverlay).

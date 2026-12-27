@@ -272,11 +272,18 @@ export interface GameExit {
   reason: "menu" | "won" | "lost";
 }
 
-/** Runs one game until the player wins, loses or quits to the menu. */
-export async function playGame(initial: GameState): Promise<GameExit> {
-  const assets = await loadGameMapAssets();
+/**
+ * Runs one game until the player wins, loses or quits to the menu;
+ * `onShown` is called once the screen stands (its map paints next).
+ */
+export async function playGame(
+  initial: GameState,
+  onShown?: () => void,
+): Promise<GameExit> {
+  const assets = await loadGameMapAssets(initial.map);
   return new Promise((resolve) => {
     new GameScreen(initial, assets, resolve);
+    onShown?.();
   });
 }
 

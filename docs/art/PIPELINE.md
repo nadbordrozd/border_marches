@@ -37,6 +37,7 @@ node tools/art/studio-art.mjs accept hero hero-b 0 --notes "clearest silhouette"
 node tools/art/studio-art.mjs reject hero hero-a 0 --notes "ground plate under the feet"
 node tools/art/studio-art.mjs bake hero                            # derive outputs[] into the game
 node tools/art/studio-art.mjs validate                             # hashes, verdicts, derivations, no keys
+node tools/art/map-packs.mjs pack                          # after changing a map sprite or ground: the packed files the map loads
 node tools/art/town-painted.mjs sketch|pack|outputs|check <faction> # inputs of a painted town panorama
 node tools/art/town-style.mjs [<faction>]                          # its style image in another light
 node tools/art/studio-art.mjs plan                                 # status and spend of every set
