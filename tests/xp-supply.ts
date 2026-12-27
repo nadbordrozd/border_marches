@@ -29,7 +29,7 @@
  */
 import { generateMap } from "../src/core/map/generate.ts";
 import type { MapSize } from "../src/core/map/generate.ts";
-import { NAMED_MAPS, buildNamedMap } from "../src/core/map/named.ts";
+import { MATCH_MAPS, buildNamedMap } from "../src/core/map/named.ts";
 import { rollGuards } from "../src/core/map/guard-roll.ts";
 import { DAY_MP, startTownsOf, travelCosts } from "../src/core/map/fairness.ts";
 import { isNavalMap } from "../src/core/game/naval.ts";
@@ -284,7 +284,7 @@ function measure(label: string, map: GameMap): void {
   }
 }
 
-for (const def of NAMED_MAPS) {
+for (const def of MATCH_MAPS) {
   measure(def.id, rollGuards(buildNamedMap(def), def.seed));
 }
 for (const size of SIZES) {

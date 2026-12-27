@@ -246,7 +246,7 @@ export interface TownState {
   name: string;
   /** Built buildings, in BUILDING_IDS order. */
   buildings: BuildingId[];
-  /** One building per town per day. */
+  /** One building per town per day (never set on a demo map, demo.ts). */
   builtToday: boolean;
   /** Stock of each built dwelling, keyed by creature. */
   dwellings: Partial<Record<CreatureId, DwellingState>>;

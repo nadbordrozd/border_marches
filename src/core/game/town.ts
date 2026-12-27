@@ -44,6 +44,7 @@ import {
   findHero,
   heroesOf,
   heroInTown,
+  isDemo,
   slotFor,
   success,
 } from "./state.ts";
@@ -126,9 +127,9 @@ const BUILD_ERRORS = {
 } as const;
 
 /**
- * Builds in a town: one building per town per day, requirements met, cost
- * paid by the owner on its turn. A new dwelling is stocked with one week's
- * growth.
+ * Builds in a town: one building per town per day (any number on a demo
+ * map, demo.ts), requirements met, cost paid by the owner on its turn. A
+ * new dwelling is stocked with one week's growth.
  */
 export function build(
   state: GameState,
@@ -159,7 +160,7 @@ export function build(
   const order = townTree(town.faction)?.order ?? [];
   town.buildings = [...town.buildings, building];
   town.buildings.sort((a, b) => order.indexOf(a) - order.indexOf(b));
-  town.builtToday = true;
+  town.builtToday = !isDemo(state);
   if (def.dwelling !== undefined) {
     const g = builtStock(
       dwellingGrowth(town, def.dwelling),

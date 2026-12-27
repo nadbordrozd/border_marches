@@ -27,7 +27,11 @@ import {
 import { generateMapWithInfo } from "../../../src/core/map/generate.ts";
 import type { MapSize } from "../../../src/core/map/generate.ts";
 import { isMystery } from "../../../src/core/map/mystery.ts";
-import { NAMED_MAPS, buildNamedMap } from "../../../src/core/map/named.ts";
+import {
+  MATCH_MAPS,
+  NAMED_MAPS,
+  buildNamedMap,
+} from "../../../src/core/map/named.ts";
 import {
   findObstructions,
   isBuilding,
@@ -215,7 +219,7 @@ describe(
     it("are not on the older named maps (their edits name artifacts by id)", () => {
       // Bead bzc.129: a map drawn on today's generator (gen.current) has
       // them, as a random map does.
-      for (const def of NAMED_MAPS) {
+      for (const def of MATCH_MAPS) {
         const bags = buildNamedMap(def).objects.filter(isMystery).length;
         // The Saltglass Isles (bead bzc.161) are half water, so fewer.
         if (def.gen?.current === true)

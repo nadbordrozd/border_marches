@@ -183,6 +183,7 @@ export {
   devResourceGift,
   devRevealMap,
 } from "./dev.ts";
+export { finishTown } from "./demo.ts";
 export {
   endDay,
   endTurn,
@@ -314,6 +315,7 @@ export {
   inSight,
   isExplored,
   townAtHero,
+  isDemo,
   siegeLevel,
   townsOf,
   towerHarm,

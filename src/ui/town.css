@@ -125,6 +125,17 @@
   left: 50%;
 }
 
+/* A demo map's "Finish this town" (bead bzc.289), in the picture's sky. */
+.gm-town-finish {
+  position: absolute;
+  z-index: 3;
+  top: 14px;
+  right: 16px;
+  min-height: 44px;
+  padding: 8px 18px;
+  font-size: 15px;
+}
+
 /* ------------------------------------------------------------ the picture */
 
 /* All the space between the bars, edge to edge. */

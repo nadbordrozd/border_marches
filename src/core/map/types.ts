@@ -171,19 +171,31 @@ export interface MapObject {
   data: Record<string, unknown>;
 }
 
+/**
+ * What a demo map changes in the rules (bead bzc.289, src/core/game/demo.ts).
+ * It is part of the map, so a saved game keeps it.
+ */
+export interface MapDemo {
+  /** Player 0's treasury at the start, instead of the usual one. */
+  treasury: Record<ResourceId, number>;
+}
+
 /** Expected `data` keys per kind (documentation and casting aid). */
 export interface MapObjectData {
   /**
    * `owner` is a player index, or null when neutral. A neutral town with
    * `hold: false` is an ordinary town defended by `garrison`; otherwise it
    * is the Warlord's Hold. `start` marks a player start (owned, or open when
-   * that player is not in the game).
+   * that player is not in the game). `home` marks an owned town the map
+   * gives its own `faction`, whatever its owner plays, with a hero of that
+   * faction standing in it at the start (bead bzc.289).
    */
   town: {
     faction: string;
     owner: number | null;
     hold?: boolean;
     start?: number;
+    home?: boolean;
     garrison?: Array<{ creature: string; count: number }>;
   };
   /** `value`: the prize value from src/data/mapObjects.ts. */
@@ -255,6 +267,8 @@ export interface GameMap {
   currents?: SeaCurrent[];
   /** Streams (bead bzc.182); absent: none (older maps). */
   streams?: MapStream[];
+  /** A demo map's rules (bead bzc.289); absent: an ordinary game. */
+  demo?: MapDemo;
 }
 
 /** A cell with default values: `{ terrain, obstacle: "none", road: false }`. */

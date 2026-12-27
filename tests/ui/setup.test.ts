@@ -64,6 +64,7 @@ describe("map sizes like Heroes (bead bzc.147)", () => {
       "saltglass-isles": "Medium 72x72",
       "tenfold-shore": "Large 108x108",
       "quartered-crown": "Large 108x108",
+      "grand-tour": "Small+ 48x48",
     });
   });
 

@@ -4,7 +4,7 @@
  * modified), so derived state follows: fog through `explored`, a new
  * dwelling's stock, Drill flags, guild spells for a hero in the town.
  * The UI offers them only in dev mode (src/ui/dev-mode.ts); no rule or AI
- * calls them.
+ * calls them, but a demo map finishes a town with devBuildAll (demo.ts).
  */
 import { RESOURCE_IDS } from "../../data/economy.ts";
 import { townTree } from "../../data/factions.ts";

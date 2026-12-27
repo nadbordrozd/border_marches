@@ -12,7 +12,7 @@ import type {
   PlayerCount,
   WaterMode,
 } from "../core/map/gen/config.ts";
-import type { Obstacle, Terrain } from "../core/map/types.ts";
+import type { MapDemo, Obstacle, Terrain } from "../core/map/types.ts";
 import type { MapZoneKind } from "./mapObjects.ts";
 import type { ObjectTypeId } from "./objectTypes.ts";
 import type { FactionId } from "./types.ts";
@@ -196,6 +196,11 @@ export interface NamedMapGen {
   chart?: MapChart;
   /** Sea zones of each sea (inclusive range), `current` maps with water. */
   seaZones?: readonly [number, number];
+  /**
+   * Bead bzc.289: only the neutral stacks the edits draw stand on the map;
+   * the generator's own guards, passes and bottlenecks are left open.
+   */
+  guardsByHand?: boolean;
 }
 
 export interface NamedMapDef {
@@ -213,6 +218,13 @@ export interface NamedMapDef {
   /** One line on the recommended setup. */
   setup: string;
   edits: readonly MapEdit[];
+  /**
+   * A demo map (bead bzc.289): the player is alone on it, with the towns its
+   * edits mark `home`, and the game has no end. `players` and `factions` then
+   * only say what the generator starts from. No match is played on it, so it
+   * is not in {@link MATCH_MAPS}.
+   */
+  demo?: MapDemo;
 }
 
 /**
@@ -4244,6 +4256,187 @@ const QUARTERED_CROWN: NamedMapDef = {
   ],
 };
 
+/** Bead bzc.289: generated towns made player 0's, each of its own faction. */
+function homeTowns(
+  list: ReadonlyArray<
+    readonly [
+      id: string,
+      at: XY,
+      faction: FactionId,
+      name: string,
+      where: string,
+    ]
+  >,
+): MapEdit[] {
+  return list.map(([id, at, faction, name, where]) => ({
+    op: "set",
+    id,
+    at,
+    data: { owner: 0, home: true, faction, name },
+    note: `A home town of the ${faction} ${where}.`,
+  }));
+}
+
+/** Bead bzc.289: six weak creatures camping near each listed town. */
+function weakBands(
+  list: ReadonlyArray<readonly [town: FactionId, at: XY, creature: string]>,
+): MapEdit[] {
+  return list.map(([town, at, creature]) => ({
+    op: "guard",
+    id: `band-${town}`,
+    at,
+    creature,
+    count: 6,
+    value: 0,
+    guards: [],
+    note: `A weak band near the ${town} town, for a quick battle.`,
+  }));
+}
+
+/**
+ * The demo map (bead bzc.289): six towns, one of each faction on its own
+ * ground, all the player's, ringed close by roads on one small island. No
+ * rival and no goal: a map to look through every town and its screens on.
+ */
+const GRAND_TOUR: NamedMapDef = {
+  id: "grand-tour",
+  name: "The Grand Tour",
+  intro:
+    "A demo, not a match. Six factions share one island and all six towns are yours: Oathmere, Lychgate, Grabbit, Kettlehold, Sugarloaf and Stonejaw, each with a hero at home. The treasury pays for everything, a town may put up any number of buildings a day, and one button finishes a town at a stroke. A weak band camps near each town for a quick battle. No rivals, nothing to win.",
+  size: "SM",
+  // The generator's two starts are two of the six towns.
+  players: 2,
+  seed: 230,
+  gen: {
+    current: true,
+    water: "inland",
+    secondaryShare: [0, 0],
+    guardsByHand: true,
+    chart: {
+      wobble: 2.5,
+      // Clockwise from the north-west corner; the points above the map keep
+      // its top edge land. Each side town has the sea at its back.
+      land: [
+        [0.13, -0.05],
+        [0.87, -0.05],
+        [0.9, 0.14],
+        [0.87, 0.3],
+        [0.89, 0.46],
+        [0.87, 0.64],
+        [0.89, 0.76],
+        [0.76, 0.81],
+        [0.63, 0.77],
+        [0.5, 0.81],
+        [0.37, 0.77],
+        [0.24, 0.81],
+        [0.11, 0.76],
+        [0.13, 0.64],
+        [0.11, 0.46],
+        [0.13, 0.3],
+        [0.1, 0.14],
+      ],
+      // 0-1: the generator's starts; 2-5: the other towns; 6: the Hold.
+      zones: [
+        {
+          at: [0.5, 0.68],
+          role: "start",
+          player: 0,
+          ground: "grass",
+          town: [0.5, 0.72],
+        },
+        {
+          at: [0.23, 0.3],
+          role: "start",
+          player: 1,
+          ground: "wasteland",
+          town: [0.19, 0.33],
+        },
+        { at: [0.5, 0.4], role: "town", ground: "badlands", town: [0.5, 0.41] },
+        {
+          at: [0.77, 0.3],
+          role: "town",
+          ground: "volcanic",
+          town: [0.81, 0.33],
+        },
+        {
+          at: [0.23, 0.66],
+          role: "town",
+          ground: "frosting",
+          town: [0.19, 0.64],
+        },
+        {
+          at: [0.77, 0.66],
+          role: "town",
+          ground: "jungle",
+          town: [0.81, 0.64],
+        },
+        { at: [0.5, 0.09], role: "hold", ground: "sand", town: [0.5, 0.1] },
+      ],
+      links: [
+        [0, 2],
+        [0, 4],
+        [0, 5],
+        [1, 2],
+        [1, 4],
+        [2, 3],
+        [3, 5],
+        [2, 6],
+      ],
+      isles: [{ at: [0.68, 0.92], radius: [6, 2.5], ground: "snow" }],
+      lakes: [],
+    },
+  },
+  factions: ["humans", "undead"],
+  setup:
+    "pick any faction: you hold a town of each, and the game opens on your pick.",
+  demo: { treasury: { gold: 900000, wood: 2000, ore: 1500, essence: 600 } },
+  edits: [
+    {
+      op: "remove",
+      id: "coral-grotto-2",
+      at: [38, 42],
+      note: "A grotto shut in by the snow isle's woods, out of a ship's reach.",
+    },
+    // Every home town brings its own hero.
+    {
+      op: "remove",
+      id: "hero-start-0",
+      at: [22, 35],
+      note: "The home towns bring their own heroes.",
+    },
+    {
+      op: "remove",
+      id: "hero-start-1",
+      at: [9, 16],
+      note: "The home towns bring their own heroes.",
+    },
+    ...homeTowns([
+      ["town-1", [22, 34], "humans", "Oathmere", "in the southern meadows"],
+      ["town-2", [9, 15], "undead", "Lychgate", "in the western wastes"],
+      [
+        "town-3",
+        [23, 19],
+        "goblins",
+        "Grabbit",
+        "in the badlands, the one inland town",
+      ],
+      ["town-4", [38, 15], "dwarves", "Kettlehold", "beside the lava"],
+      ["town-5", [9, 30], "candy", "Sugarloaf", "on the frosting"],
+      ["town-6", [38, 32], "lost-world", "Stonejaw", "in the jungle"],
+    ]),
+    // Six tier-1 creatures each, about a quarter of a starting army, off
+    // the roads: a battle for whoever wants one.
+    ...weakBands([
+      ["humans", [26, 36], "goblin"],
+      ["undead", [9, 18], "gingerbread-man"],
+      ["goblins", [24, 22], "squire"],
+      ["dwarves", [41, 17], "caveman"],
+      ["candy", [8, 32], "skeleton"],
+      ["lost-world", [41, 34], "tinker"],
+    ]),
+  ],
+};
+
 export const NAMED_MAPS: readonly NamedMapDef[] = [
   KEEPERS_TOLL,
   HOURGLASS_MARCHES,
@@ -4252,4 +4445,10 @@ export const NAMED_MAPS: readonly NamedMapDef[] = [
   SALTGLASS_ISLES,
   TENFOLD_SHORE,
   QUARTERED_CROWN,
+  GRAND_TOUR,
 ];
+
+/** The named maps a match is played on: all but the demo maps. */
+export const MATCH_MAPS: readonly NamedMapDef[] = NAMED_MAPS.filter(
+  (m) => m.demo === undefined,
+);

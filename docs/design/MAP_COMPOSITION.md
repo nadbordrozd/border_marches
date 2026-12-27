@@ -1295,6 +1295,29 @@ objects, 222 neutral stacks, 41 banks, 47 mines.
 | Bays between unlinked zones, a 0.36 warp                         | A continent's ragged coast and a random map's wandering borders, without cutting a chart link or the fairness   |
 | The Realm in the snow and the Lost World in the swamp as neutral | No faction has snow or swamp as home; each sits by its own start's ground                                       |
 
+## 19. Bead bzc.289: the Grand Tour, a demo map
+
+The Grand Tour (`grand-tour`, Small+ 48x48, last in the setup list and marked
+"Demo") is for looking through every town and its screens, not for a match.
+`?map=grand-tour&autostart=1` opens it at once. It is a drawn layout (section 18) of one island: six home lands, each on a faction's own ground, and the
+Warlord's Hold in the north.
+
+- The player is alone and owns six towns, one of each faction whatever faction
+  is picked, each with a hero of its faction standing in it (`data.home` on a
+  town, set by the map's edits; `src/core/game/newGame.ts`). The towns are at
+  most about two days apart by road; all but Grabbit are on the coast.
+- The map carries its rules (`GameMap.demo`, from the definition's `demo`), so
+  a save keeps them: the whole map is seen, the treasury pays for every
+  building and recruit, each hero carries a Keystone, a town may build any
+  number of times a day, "Finish this town" on the town screen raises the rest
+  for nothing (`src/core/game/demo.ts`), and the game has no goal and no end.
+  Needs and costs of buildings hold as ever.
+- The only neutral stacks are six weak bands, one near each town
+  (`gen.guardsByHand`); banks keep their guards.
+- Tests and simulations that compare or balance maps loop over `MATCH_MAPS`
+  (every named map without `demo`); those that check a map is sound loop over
+  `NAMED_MAPS`. `players: 2` on the definition only feeds the generator.
+
 [rmg]: https://vcmi.eu/developers/RMG_Description/
 [tpl]: https://vcmi.eu/modders/Random_Map_Template
 [tp]: https://sources.debian.org/src/vcmi/1.6.5%2Bdfsg-2/lib/rmg/modificators/TreasurePlacer.cpp

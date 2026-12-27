@@ -26,7 +26,7 @@ import {
 } from "../../../src/core/map/fairness.ts";
 import { generateMap } from "../../../src/core/map/generate.ts";
 import type { MapSize, WaterMode } from "../../../src/core/map/generate.ts";
-import { NAMED_MAPS, buildNamedMap } from "../../../src/core/map/named.ts";
+import { MATCH_MAPS, buildNamedMap } from "../../../src/core/map/named.ts";
 import type { GameMap } from "../../../src/core/map/types.ts";
 import { getCreature } from "../../../src/data/creatures.ts";
 import {
@@ -151,7 +151,7 @@ describe("artifacts by tier (bzc.202)", { timeout: HEAVY_TIMEOUT }, () => {
   });
 
   it("named maps: each tier lies under the guard it asks for", () => {
-    for (const def of NAMED_MAPS) {
+    for (const def of MATCH_MAPS) {
       const map = buildNamedMap(def);
       const days = nearestDays(map);
       // A named map's first two days keep their balance as authored: a

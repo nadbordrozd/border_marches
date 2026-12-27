@@ -220,7 +220,11 @@ describe("winter zones in the generator", { timeout: HEAVY_TIMEOUT }, () => {
       // Or draws a snow land itself (bead bzc.196).
       const winter =
         (def.gen?.landscapes?.winter ?? 0) > 0 ||
-        (def.gen?.chart?.zones.some((z) => z.ground === "snow") ?? false);
+        [
+          ...(def.gen?.chart?.zones ?? []),
+          // An isle of it too (bead bzc.289, the Grand Tour).
+          ...(def.gen?.chart?.isles ?? []),
+        ].some((z) => z.ground === "snow");
       const snow = snowCells(generateNamedBase(def));
       if (winter) expect(snow, def.id).toBeGreaterThan(0);
       else expect(snow, def.id).toBe(0);

@@ -59,6 +59,14 @@ export function success(
   return { ok: true, state, events };
 }
 
+/**
+ * Whether the game is on a demo map (bead bzc.289), one to look through
+ * every town and its screens on: see demo.ts for what it changes.
+ */
+export function isDemo(state: GameState): boolean {
+  return state.map.demo !== undefined;
+}
+
 /** Common guard: the game is running and no battle is waiting. */
 export function checkPlaying(state: GameState): CommandResult | null {
   if (state.status !== "playing") return fail("game-over", "the game is over");

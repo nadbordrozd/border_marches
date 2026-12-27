@@ -39,6 +39,16 @@ function playerOf(obj: MapObject): number | null {
   return typeof p === "number" && Number.isInteger(p) && p >= 0 ? p : null;
 }
 
+/**
+ * An owned town the map gives its own faction and a hero (`data.home`, bead
+ * bzc.289): a start by itself, without a hero start.
+ */
+export function isHomeTown(obj: MapObject): boolean {
+  return (
+    obj.kind === "town" && obj.data["home"] === true && playerOf(obj) !== null
+  );
+}
+
 /** The starts a map defines, by player index. */
 export function mapStarts(map: GameMap): StartSite[] {
   const out: StartSite[] = [];
@@ -265,6 +275,8 @@ function heroCellNear(
 export function prepareStarts(map: GameMap, players: number): GameMap {
   let objects: MapObject[] = map.objects.map((o) => ({ ...o }));
   const starts = new Set(mapStarts(map).map((s) => s.player));
+  for (const o of map.objects)
+    if (isHomeTown(o)) starts.add(playerOf(o) as number);
   if (!starts.has(0)) throw new Error("map has no hero start for player 0");
   // A player with a town but no hero start is present too.
   for (const o of map.objects) {
@@ -287,7 +299,9 @@ export function prepareStarts(map: GameMap, players: number): GameMap {
     return [o];
   });
   const home = must0(
-    objects.find((o) => o.kind === "hero-start" && playerOf(o) === 0),
+    objects.find(
+      (o) => playerOf(o) === 0 && (o.kind === "hero-start" || isHomeTown(o)),
+    ),
   );
   for (let p = 1; p < players; p++) {
     if (starts.has(p)) continue;

@@ -2046,6 +2046,16 @@
   box-shadow: 0 0 0 1px var(--gm-ink);
 }
 
+/* More than three towns: lower pictures, so two rows fit the panel. */
+.gm-town-list-many .gm-town-pic {
+  height: 38px;
+}
+
+.gm-town-list-many .gm-town-pic-art {
+  transform-origin: 50% 0;
+  transform: translateY(-4px) scale(0.75);
+}
+
 /* No backdrop (Lost World, neutral towns): sky over a field. */
 .gm-town-pic-plain {
   background: linear-gradient(#9cc6e4 0 38%, #7aa851 38% 100%);

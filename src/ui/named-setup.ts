@@ -15,11 +15,13 @@ export { NAMED_MAPS };
  * The players of a named map: the human takes seat 0 with its faction and
  * the computer the map's recommended factions for the other seats; when
  * the human picks a faction recommended for another seat, the two swap.
+ * On a demo map (bead bzc.289) the human is alone.
  */
 export function namedPlayerSetups(
   def: NamedMapDef,
   faction: FactionId,
 ): PlayerSetup[] {
+  if (def.demo !== undefined) return [{ kind: "human", faction }];
   const factions = [...def.factions];
   const k = factions.indexOf(faction);
   if (k > 0) factions[k] = factions[0] ?? faction;

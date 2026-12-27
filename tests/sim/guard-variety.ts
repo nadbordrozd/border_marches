@@ -23,7 +23,7 @@ import type { MapSize } from "../../src/core/map/gen/config.ts";
 import type { GameMap } from "../../src/core/map/types.ts";
 import { getCreature } from "../../src/data/creatures.ts";
 import { guardCandidates } from "../../src/data/guardPool.ts";
-import { NAMED_MAPS } from "../../src/data/named-maps.ts";
+import { MATCH_MAPS } from "../../src/data/named-maps.ts";
 
 const TIERS = [1, 2, 3, 4, 5, 6];
 
@@ -116,7 +116,7 @@ export function main(args: readonly string[]): number {
   const tiers = opt.has("tiers");
   const rows: Row[] = [];
   if (opt.get("named") !== "false") {
-    for (const def of NAMED_MAPS) {
+    for (const def of MATCH_MAPS) {
       rows.push(measure(`named ${def.id}`, buildNamedMap(def.id)));
     }
     print(rows, tiers);

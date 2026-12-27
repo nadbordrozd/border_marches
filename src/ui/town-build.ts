@@ -17,6 +17,7 @@ import {
   buildStatus,
   growthText,
   heroInTownOf,
+  isDemo,
   shipBuyReason,
   shipBuyStatus,
   shipPrice,
@@ -478,6 +479,15 @@ export function arrowTarget(
   return (best as { i: number; d: number } | null)?.i ?? null;
 }
 
+/** How much this town can still build today, in one sentence. */
+export function buildRule(state: GameState, town: TownState): string {
+  if (isDemo(state))
+    return "A demo map: this town can put up any number of buildings a day.";
+  return town.builtToday
+    ? "This town has built today. The next building can go up tomorrow."
+    : "Each town can raise one building a day.";
+}
+
 /**
  * Opens the dialog on building `start` (else on the first one worth
  * building) and answers with what to do next.
@@ -507,9 +517,7 @@ export async function openBuildDialog(
   const result = await modal<{ choice: BuildChoice | null } | null>({
     title: `Build in ${town.name}`,
     className: "gm-build-dialog",
-    sentence: town.builtToday
-      ? "This town has built today. The next building can go up tomorrow."
-      : "Each town can raise one building a day.",
+    sentence: buildRule(state, town),
     body: parts.body,
     buttons: [
       { label: "", value: answer, primary: true },

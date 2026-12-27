@@ -28,7 +28,7 @@ import {
 import { guardClass, raiseStack } from "../../../src/core/map/gen/fortify.ts";
 import { generateMapWithInfo } from "../../../src/core/map/generate.ts";
 import type { GenerateInfo, MapSize } from "../../../src/core/map/generate.ts";
-import { buildNamedMap, NAMED_MAPS } from "../../../src/core/map/named.ts";
+import { buildNamedMap, MATCH_MAPS } from "../../../src/core/map/named.ts";
 import type { GameMap, MapObject } from "../../../src/core/map/types.ts";
 import { isPickup } from "../../../src/core/game/site-state.ts";
 
@@ -237,7 +237,7 @@ describe("more on the map (bzc.181)", { timeout: HEAVY_TIMEOUT }, () => {
   });
 
   it("furnishes the named maps too", () => {
-    for (const def of NAMED_MAPS) {
+    for (const def of MATCH_MAPS) {
       const map = buildNamedMap(def);
       const held = heldCells(map);
       const open = openGround(map);

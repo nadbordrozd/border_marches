@@ -342,6 +342,13 @@ interface StartedGame {
   readonly loading: LoadingScreen;
 }
 
+/** The line under a named map's name in the setup list. */
+export function namedMapHint(def: NamedMapDef): string {
+  return def.demo === undefined
+    ? `${def.players} players, ${MAP_SIZE_INFO[def.size].label}`
+    : "Demo: a town of every faction, no rivals";
+}
+
 /** Shows the main menu until a game is started or continued. */
 function mainMenu(params: URLSearchParams): Promise<StartedGame> {
   return new Promise((resolve) => {
@@ -522,7 +529,7 @@ function mainMenu(params: URLSearchParams): Promise<StartedGame> {
       ...NAMED_MAPS.map((m) => ({
         id: m.id,
         label: m.name,
-        hint: `${m.players} players, ${MAP_SIZE_INFO[m.size].label}`,
+        hint: namedMapHint(m),
         def: m,
       })),
     ];
@@ -567,7 +574,10 @@ function mainMenu(params: URLSearchParams): Promise<StartedGame> {
         mapIntro.append(
           mapPoster(def, "gm-map-poster-big"),
           el("p", def.intro),
-          el("p.gm-map-setup", `Recommended: ${def.setup}`),
+          el(
+            "p.gm-map-setup",
+            `${def.demo === undefined ? "Recommended" : "Demo"}: ${def.setup}`,
+          ),
         );
       }
       renderSummary();

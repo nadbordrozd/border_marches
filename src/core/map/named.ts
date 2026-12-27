@@ -62,7 +62,7 @@ import {
 import type { GameMap, MapCell, MapObject } from "./types.ts";
 
 export type { MapEdit, NamedMapDef } from "../../data/named-maps.ts";
-export { NAMED_MAPS } from "../../data/named-maps.ts";
+export { MATCH_MAPS, NAMED_MAPS } from "../../data/named-maps.ts";
 
 /** The named map definition with this id, or undefined. */
 export function findNamedMap(id: string): NamedMapDef | undefined {
@@ -1024,6 +1024,12 @@ export function buildNamedMap(defOrId: NamedMapDef | string): GameMap {
   // Bead bzc.183: and lava on the volcanic ground.
   addLava(map, cfg.waters, clear);
   furnishMap(map, cfg, clear, freeBelow);
+  // Bead bzc.289: a map whose guards are all its edits' own, as drawn.
+  const byHand = def.gen?.guardsByHand === true;
+  if (byHand)
+    map.objects = map.objects.filter(
+      (o) => o.kind !== "monster" || drawn.has(o.id),
+    );
   // Bead bzc.184: every guard an edit did not draw by creature is stated as
   // a tier and a count; a new game rolls its creature (newGame).
   const byCreature = new Set(
@@ -1038,7 +1044,7 @@ export function buildNamedMap(defOrId: NamedMapDef | string): GameMap {
     ),
   );
   // Bead bzc.244: toughened for what they hold first, as on a random map.
-  toughenGuards(map, { fixed: (o) => byCreature.has(o.id) });
+  if (!byHand) toughenGuards(map, { fixed: (o) => byCreature.has(o.id) });
   specifyGuards(map, { own, fixed: (o) => byCreature.has(o.id) });
   // Decorations last, seeded from the map, round the edited objects too
   // (bead bzc.72).
@@ -1052,5 +1058,8 @@ export function buildNamedMap(defOrId: NamedMapDef | string): GameMap {
   // The preview (setup posters, tools) shows the roll of the map's seed.
   // A new map object: the game caches a map's seas and docks by object
   // (game/naval.ts), and the generator read them before the edits.
-  return { ...rollGuards(map, def.seed) };
+  return {
+    ...rollGuards(map, def.seed),
+    ...(def.demo !== undefined ? { demo: def.demo } : {}),
+  };
 }

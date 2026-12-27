@@ -1094,6 +1094,8 @@ class GameScreen {
     const towns = this.ownTowns();
     const buildable = new Set(buildableTowns(this.state, this.human));
     const list = el("div.gm-town-list");
+    // Two rows of three show whole (bead bzc.289).
+    if (towns.length > 3) list.classList.add("gm-town-list-many");
     towns.forEach((id, i) => {
       const row = townRow(this.state, id, buildable.has(id));
       if (row === null) return;

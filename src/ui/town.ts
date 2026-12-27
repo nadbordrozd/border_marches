@@ -24,8 +24,10 @@ import { panoramaLayout } from "../assets/town-panorama.ts";
 import {
   build,
   buyShip,
+  finishTown,
   hasMarketplace,
   heroInTownOf,
+  isDemo,
   isNavalMap,
   recruitAllPlan,
   shipBuyReason,
@@ -48,7 +50,16 @@ import { RESOURCE_IDS } from "../data/economy.ts";
 import { buildingDef, findFaction, townTree } from "../data/factions.ts";
 import { HARBOUR_SHIPYARD } from "../data/naval.ts";
 import type { BuildingId, CreatureId } from "../data/types.ts";
-import { costView, el, img, imageUrl, kbd, keyButton, toast } from "./dom.ts";
+import {
+  button,
+  costView,
+  el,
+  img,
+  imageUrl,
+  kbd,
+  keyButton,
+  toast,
+} from "./dom.ts";
 import { guildLevels, guildView } from "./guild-learning.ts";
 import { openHeroScreen } from "./hero-screen.ts";
 import type { HeroScreenHost } from "./hero-screen.ts";
@@ -283,6 +294,15 @@ export function openTownScreen(host: TownHost, townId: string): Promise<void> {
         void showLearnt(host.state(), result.events, owner);
     };
 
+    /** Raises everything the town still lacks (a demo map, bead bzc.289). */
+    const doFinish = (): void => {
+      if (!run(finishTown(host.state(), townId))) return;
+      playSound("build");
+      fxEvent("ui.build.complete");
+      const name = host.state().towns[townId]?.name ?? "The town";
+      toast(`${name} is finished: every building stands.`, "gain");
+    };
+
     /** Opens the Magic Guild: every level and the visiting hero's states. */
     const openGuild = (): void => {
       const state = host.state();
@@ -402,6 +422,19 @@ export function openTownScreen(host: TownHost, townId: string): Promise<void> {
 
     const scene = (state: GameState, town: TownState): HTMLElement => {
       const layout = panoramaLayout(town.faction);
+      const plots = buildPlots(state, town);
+      let finish: HTMLElement | null = null;
+      if (isDemo(state) && plots.length > 0) {
+        finish = button(
+          "Finish this town",
+          doFinish,
+          "gm-btn gm-primary gm-town-finish",
+        );
+        setTip(
+          finish,
+          "Raises every building this town still lacks, at no cost. Only on this demo map.",
+        );
+      }
       return el(
         "div.gm-town-scene",
         layout === undefined
@@ -412,7 +445,7 @@ export function openTownScreen(host: TownHost, townId: string): Promise<void> {
               coastal: townDock(state.map, town.id) !== null,
               tip: (b) => panoramaTip(town, b),
               onPick: pickInPanorama,
-              plots: buildPlots(state, town).map((p) => ({
+              plots: plots.map((p) => ({
                 ...p,
                 tip: () => plotTip(state, town, p),
               })),
@@ -420,6 +453,7 @@ export function openTownScreen(host: TownHost, townId: string): Promise<void> {
               badge: (b) => dwellingBadge(town, b),
               raised,
             }),
+        finish,
       );
     };
 
@@ -504,7 +538,9 @@ export function openTownScreen(host: TownHost, townId: string): Promise<void> {
               el(
                 "div.gm-tip-line.gm-tip-dim",
                 // Not "raise": that is a battle keyword, and its card would open.
-                "Each town can build once a day.",
+                isDemo(state)
+                  ? "On this demo map a town can build as often as you like."
+                  : "Each town can build once a day.",
               ),
             ]),
           run: () => openBuild(),

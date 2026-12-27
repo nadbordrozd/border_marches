@@ -22,6 +22,8 @@ import {
   travelCosts,
 } from "../../../src/core/map/fairness.ts";
 import {
+  // Balance and content sweeps: a demo map is no match (bead bzc.289).
+  MATCH_MAPS,
   NAMED_MAPS,
   buildNamedMap,
   findNamedMap,
@@ -385,6 +387,21 @@ const SNAPSHOT: Record<
       ["town-11", 53, 53, "Warlord's Hold"],
     ],
   },
+  // The demo map (bead bzc.289), tested in tests/ui/grand-tour.test.ts.
+  "grand-tour": {
+    base: "4badb0b4",
+    built: "086c8026",
+    objects: 150,
+    towns: [
+      ["town-1", 22, 34, "Oathmere"],
+      ["town-2", 9, 15, "Lychgate"],
+      ["town-3", 23, 19, "Grabbit"],
+      ["town-4", 38, 15, "Kettlehold"],
+      ["town-5", 9, 30, "Sugarloaf"],
+      ["town-6", 38, 32, "Stonejaw"],
+      ["town-7", 23, 6, "Warlord's Hold"],
+    ],
+  },
 };
 
 /** Each map's puzzles: the gated vault valley and the Marvel cleft. */
@@ -424,7 +441,7 @@ const PUZZLES: Record<
 };
 
 describe("named maps", { timeout: HEAVY_TIMEOUT }, () => {
-  it("ships three two-player, three three-player and one four-player map", () => {
+  it("ships three two-player, three three-player and one four-player map, and a demo", () => {
     expect(NAMED_MAPS.map((m) => [m.id, m.players, m.size])).toEqual([
       ["keepers-toll", 2, "SM"],
       ["hourglass-marches", 3, "M"],
@@ -433,6 +450,7 @@ describe("named maps", { timeout: HEAVY_TIMEOUT }, () => {
       ["saltglass-isles", 2, "M"],
       ["tenfold-shore", 3, "L"],
       ["quartered-crown", 4, "L"],
+      ["grand-tour", 2, "SM"],
     ]);
     for (const id of ["hourglass-marches", "ninefold-landfall"]) {
       expect(def(id).factions).toEqual(["humans", "undead", "goblins"]);
@@ -497,7 +515,7 @@ describe("named maps", { timeout: HEAVY_TIMEOUT }, () => {
   });
 
   it("is dense: several of every object family and 20 visitable per 100 cells", () => {
-    for (const m of NAMED_MAPS) {
+    for (const m of MATCH_MAPS) {
       const map = mapOf(m.id);
       for (const [family, types] of Object.entries(FAMILIES)) {
         const n = map.objects.filter((o) =>
@@ -511,7 +529,7 @@ describe("named maps", { timeout: HEAVY_TIMEOUT }, () => {
   });
 
   it("places map-authored events and signs with text", () => {
-    for (const m of NAMED_MAPS) {
+    for (const m of MATCH_MAPS) {
       const map = mapOf(m.id);
       const events = map.objects.filter((o) => o.data["type"] === "event-tile");
       const signs = map.objects.filter((o) => o.data["type"] === "sign");
@@ -594,7 +612,7 @@ describe("named maps", { timeout: HEAVY_TIMEOUT }, () => {
   });
 
   it("gives every start a fair share: towns, mines, loot, sites and fights", () => {
-    for (const m of NAMED_MAPS) {
+    for (const m of MATCH_MAPS) {
       const report = startFairness(mapOf(m.id));
       const spread = (xs: number[]): number =>
         Math.max(...xs) - Math.min(...xs);
@@ -653,7 +671,7 @@ describe("named maps", { timeout: HEAVY_TIMEOUT }, () => {
   });
 
   it("uses a broad mix: 55 or more of the 62 catalogue types", () => {
-    for (const m of NAMED_MAPS) {
+    for (const m of MATCH_MAPS) {
       const types = new Set(
         mapOf(m.id)
           .objects.map((o) => o.data["type"])

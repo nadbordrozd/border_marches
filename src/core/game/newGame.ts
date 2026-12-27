@@ -11,6 +11,8 @@
  *   `true` is the Hold whatever its faction, `false` a neutral town (its
  *   `data.start` marks an open player start). Optional `data.name` (string)
  *   names the town.
+ *   An owned town with `data.home` keeps its own `data.faction` and starts
+ *   with a hero of that faction standing in it (bead bzc.289).
  * - hero-start: the start hero of `data.player`.
  * - monster: `data.creature` must be a creature id from src/data (any
  *   creature); `data.count` >= 1. A stated guard (`data.roll`, and
@@ -29,6 +31,7 @@ import { getCreature, isCreatureId } from "../../data/creatures.ts";
 import { DEFAULT_FACTION } from "../../data/defaults.ts";
 import { STARTING_RESOURCES, RESOURCE_IDS } from "../../data/economy.ts";
 import { townTree } from "../../data/factions.ts";
+import { KEYSTONE_ITEM } from "../../data/factionTowns.ts";
 import { HOLD_GARRISON, HOLD_NAME } from "../../data/neutrals.ts";
 import { findHeroDef, playerColour, rosterFor } from "../../data/players.ts";
 import type { CreatureId, FactionId, ResourceId } from "../../data/types.ts";
@@ -37,10 +40,11 @@ import type { GameMap, MapObject } from "../map/types.ts";
 import { createRng, deriveSeed } from "../rng.ts";
 import { HARBOUR_SHIPYARD } from "../../data/naval.ts";
 import { fixDailyMaxima, isNavalMap, settleNavalState } from "./naval.ts";
+import { giveArtifact } from "./artifacts.ts";
 import { drawFromPool, newHeroState, refreshTaverns } from "./players.ts";
 import { builtStock } from "./progression.ts";
 import { mineResourceOf } from "./site-state.ts";
-import { prepareStarts } from "./starts.ts";
+import { isHomeTown, prepareStarts } from "./starts.ts";
 import { addToArmy, emptyArmy, revealAll } from "./state.ts";
 import type {
   GameState,
@@ -271,8 +275,15 @@ export function newGame(
       kind: setup.kind,
       faction: setup.faction,
       colour: playerColour(id).id,
-      resources: { ...STARTING_RESOURCES },
-      explored: new Array<boolean>(map.width * map.height).fill(false),
+      resources: {
+        ...(id === 0 && map.demo !== undefined
+          ? map.demo.treasury
+          : STARTING_RESOURCES),
+      },
+      // A demo map lies open: nothing to explore.
+      explored: new Array<boolean>(map.width * map.height).fill(
+        id === 0 && map.demo !== undefined,
+      ),
       eliminated: false,
       townlessDays: 0,
       tavern: { offer: [], retreated: [] },
@@ -299,6 +310,21 @@ export function newGame(
   };
 
   const heroes: HeroState[] = [];
+  const startHero = (
+    id: string,
+    player: number,
+    faction: FactionId,
+    at: MapObject,
+    ...labels: string[]
+  ): HeroState => {
+    const rng = createRng(deriveSeed(seed, "start-hero", player, ...labels));
+    const defId = drawFromPool(state, rng, faction);
+    const def = defId === null ? undefined : findHeroDef(defId);
+    if (def === undefined) throw new Error("the hero roster is empty");
+    const hero = newHeroState(id, def, player, at.x, at.y);
+    heroes.push(hero);
+    return hero;
+  };
   const namesUsed = new Map<string, number>();
   const townName = (faction: FactionId, obj: MapObject): string => {
     if (typeof obj.data["name"] === "string") return obj.data["name"];
@@ -316,18 +342,17 @@ export function newGame(
       case "hero-start": {
         const player = obj.data["player"] as number;
         const setup = setups.get(player) as PlayerSetup;
-        const rng = createRng(deriveSeed(seed, "start-hero", player));
-        const defId = drawFromPool(state, rng, setup.faction);
-        const def = defId === null ? undefined : findHeroDef(defId);
-        if (def === undefined) throw new Error("the hero roster is empty");
-        heroes.push(newHeroState(`hero-${player}`, def, player, obj.x, obj.y));
+        startHero(`hero-${player}`, player, setup.faction, obj);
         break;
       }
       case "town": {
         const owner = townOwner(obj);
         const faction = obj.data["faction"];
         if (owner !== null) {
-          const f = (setups.get(owner) as PlayerSetup).faction;
+          const home = isHomeTown(obj);
+          const f = home
+            ? (faction as FactionId)
+            : (setups.get(owner) as PlayerSetup).faction;
           const town = newFactionTown(obj.id, f, owner, townName(f, obj));
           withShipyard(map, obj, town);
           // A player's starting town begins with a militia (RULES_V2 5.5).
@@ -335,6 +360,11 @@ export function newGame(
             addToArmy(town.garrison, s.creature, s.count);
           }
           state.towns[obj.id] = town;
+          if (home) {
+            const hero = startHero(`hero-${obj.id}`, owner, f, obj, obj.id);
+            // A demo's towns can raise their Keystone building too.
+            if (map.demo !== undefined) giveArtifact(hero, KEYSTONE_ITEM);
+          }
         } else if (
           obj.data["hold"] !== true &&
           typeof faction === "string" &&
@@ -397,10 +427,16 @@ export function newGame(
   if (!heroes.some((h) => h.owner === 0)) {
     throw new Error("map has no hero start for player 0");
   }
-  state.heroes = heroes.sort((a, b) => a.owner - b.owner);
+  // By player; among a player's home heroes its own faction's comes first
+  // (the game opens on the first hero).
+  const stranger = (h: HeroState): number =>
+    findHeroDef(h.defId)?.faction === setups.get(h.owner)?.faction ? 0 : 1;
+  state.heroes = heroes.sort(
+    (a, b) => a.owner - b.owner || stranger(a) - stranger(b),
+  );
 
   const holds = Object.values(state.towns).filter((t) => t.isHold);
-  if (players.length === 1 && holds.length > 0) {
+  if (map.demo === undefined && players.length === 1 && holds.length > 0) {
     state.scenario = { kind: "capture-towns", townIds: holds.map((t) => t.id) };
   }
   // Naval maps (bead bzc.149): moored boats become ships; sea maxima.
