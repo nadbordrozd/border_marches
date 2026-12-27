@@ -342,8 +342,9 @@ diagnosis of the user's "ugly as heck"; the user may overrule): the
 panorama is **one painted picture**, a deliberate exception to the bold,
 flat chibi style of the map. Many tones and fine pixel clusters, low
 golden light from the left, no flat fields, no thick black outline, like a
-1990s strategy game's town screen. The Realm is painted; the other five
-factions keep their 640 x 320 panoramas below (they still work: a layout
+1990s strategy game's town screen. The Realm, the Horde, the Candy
+Kingdom and the Lost World are painted; the Restless and the Deepforge
+keep their 640 x 320 panoramas below (they still work: a layout
 carries its own `size`) until bead `border_marches-bzc.276`.
 
 What makes it work: the land is painted **from a layout sketch** drawn from
@@ -355,6 +356,18 @@ resampled.
 Realm (set `art/sets/town-painted-humans`, site `art/town-sites/humans.json`):
 land 784 x 356, 28 sprites and the hammer sign shared by every faction
 (`public/assets/towns/panorama/plot-sign.png`), 5 calls, US$0.75.
+
+Horde (bead bzc.278, set `art/sets/town-painted-goblins`, site
+`art/town-sites/goblins.json`): a war camp in a red mesa canyon at burning
+sunset, land 770 x 340 (the sun setting at the left, the fort and the Great
+Flinger on two steps of a mesa right of the middle, the creek at the front
+left), 27 sprites, 4 calls, US$0.60. The style image lent detail and shading
+only (`styleOptions.color_palette: false`). The first land kept the sketch's
+plots and brick square as flat colour; a second call with that land as its
+only reference and "Change only this: every pale plot ..." painted them and
+kept everything else (it came back with a cream margin: `crop`). Hand edits:
+the green witch-light and the loot's gold, from the old sprites. The crag's
+polygons may hold several rocks joined by zero-width bridges.
 
 Candy Kingdom (bzc.279, set `art/sets/town-painted-candy`, site
 `art/town-sites/candy.json`): land 784 x 336 (as painted: no sky rows added)
@@ -440,8 +453,8 @@ the scene in `src/assets/town-panorama.ts`, the view in
 `src/ui/town-panorama.ts`, mock-ups by
 `node tools/art/town-panorama-mockup.mjs [--faction <id>] [--out <dir>]`.
 
-Everything below is the first, flat style: still what the Horde, Restless,
-Candy Kingdom, Deepforge and Lost World show, and where the sprites to
+Everything below is the first, flat style: still what the
+Restless and Deepforge show, and where the sprites to
 repaint come from. The Realm's sprites of this style are kept in
 `art/refs/town-panorama/humans/sprites/`.
 
@@ -649,7 +662,8 @@ For a new faction's first sprites; then repaint them (above).
 | Building sprite, one per building of each tree (25 x 6) | 64 x 64 | `chunky-buildings` | `public/assets/towns/buildings/<faction>/<building>.png` | `buildingArt(faction, building)` |
 | Town-screen backdrop, one per faction | 256 x 224 (shown x2) | `town-backdrops` | `public/assets/towns/backdrops/<faction>.png` | `townBackdrop(faction)` |
 | Painted town panorama of the Realm (bzc.274): landscape and one sprite per building; the plot sign | 784 x 356; sprites 29-105 x 48-129; 26 x 22 | `town-painted-humans` | `public/assets/towns/panorama/humans/{panorama,<building>}.png`, `public/assets/towns/panorama/plot-sign.png` | `panoramaLayout("humans")`, `PLOT_SIGN` |
-| Town panorama: landscape and one sprite per building (the Horde since bzc.268; the Restless since bzc.267; the Deepforge since bzc.270) | 640 x 320; sprites cropped, 31-128 x 54-156 | `town-panorama-goblins`, `town-panorama-undead`, `town-panorama-dwarves` | `public/assets/towns/panorama/<faction>/{panorama,<building>}.png` | `panoramaLayout(faction)`, `panoramaScene` |
+| Painted town panorama of the Horde (bzc.278): landscape and one sprite per building | 770 x 340; sprites 34-105 x 44-105 | `town-painted-goblins` | `public/assets/towns/panorama/goblins/{panorama,<building>}.png` | `panoramaLayout("goblins")` |
+| Town panorama: landscape and one sprite per building (the Restless since bzc.267; the Deepforge since bzc.270) | 640 x 320; sprites cropped, 31-128 x 54-156 | `town-panorama-undead`, `town-panorama-dwarves` | `public/assets/towns/panorama/<faction>/{panorama,<building>}.png` | `panoramaLayout(faction)`, `panoramaScene` |
 | Town panorama of the Candy Kingdom: landscape and one sprite per building (painted, bzc.279) | 784 x 336; sprites cropped, 31-102 x 55-128 | `town-painted-candy` | `public/assets/towns/panorama/candy/{panorama,<building>}.png` | `panoramaLayout("candy")` |
 | Painted town panorama of the Lost World (bzc.281): landscape and one sprite per building | 784 x 350; sprites 48-107 x 43-105 | `town-painted-lost-world` | `public/assets/towns/panorama/lost-world/{panorama,<building>}.png` | `panoramaLayout("lost-world")` |
 

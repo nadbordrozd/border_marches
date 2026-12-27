@@ -1,0 +1,79 @@
+{
+  "faction": "goblins",
+  "set": "town-painted-goblins",
+  "_doc": "The Horde's town site (bead border_marches-bzc.278): a war camp in a red mesa canyon at burning sunset. The fort stands on the upper step of a great stepped mesa right of the middle, the Great Flinger on the lower step, the muddy creek runs out at the front left. Read by tools/art/town-painted.mjs; see docs/art/classes/towns.md, 'Painted panoramas'. Plots are [slot, x, y, building width]: x the building's centre, y its bottom row. The crag's polygons hold three rocks (the mesa and a canyon wall at each side), joined by zero-width bridges.",
+  "scale": 0.82,
+  "sheets": [
+    [
+      "stakes", "scrap-wall", "skull-tower", "magic-guild-1", "magic-guild-2", "magic-guild-3",
+      "village-hall", "town-hall", "city-hall", "great-flinger", "launch-ramp", "resource-silo", "marketplace"
+    ],
+    [
+      "goblin-holes", "mosh-pit", "powder-shed", "pitch-vats", "wolf-kennels", "racing-track", "hex-hut", "ogre-pit",
+      "boss-tent", "tavern", "loot-pile", "shipyard", "admiralty", ["lighthouse", 0.95]
+    ]
+  ],
+  "size": [784, 336],
+  "seed": 278,
+  "horizon": 104,
+  "haze": "#e0884a",
+  "sky": ["#4a2a5e", "#8e3560", "#d2503f", "#f2883a", "#ffd06a"],
+  "ridges": [
+    { "p": [[0, 88], [150, 86], [160, 66], [196, 64], [204, 84], [250, 86], [262, 74], [300, 74], [310, 88], [784, 88]], "colours": ["#c2607a", "#9a4a70"] },
+    { "p": [[0, 28], [34, 30], [44, 52], [74, 54], [84, 84], [100, 92], [360, 96], [372, 74], [420, 72], [428, 50], [640, 50], [650, 34], [712, 32], [720, 18], [784, 14]], "colours": ["#c05038", "#86303a"] }
+  ],
+  "ground": ["#b8603a", "#a04e32", "#853d2e"],
+  "dirt": ["#e0a868", "#cc8e50", "#7c4630"],
+  "paving": ["#c99a78", "#8a5648"],
+  "crag": {
+    "poly": [[0, 100], [30, 104], [38, 150], [34, 196], [0, 204], [0, 188], [312, 188], [314, 168], [322, 152], [352, 144], [428, 143], [446, 122], [478, 111], [590, 109], [618, 122], [628, 156], [640, 186], [588, 206], [470, 210], [400, 212], [336, 206], [312, 188], [0, 188]],
+    "top": [[314, 168], [322, 152], [352, 144], [428, 143], [446, 122], [478, 111], [590, 109], [618, 122], [600, 146], [520, 150], [462, 148], [444, 174], [400, 178], [336, 176]],
+    "face": ["#d8683e", "#a5422f", "#6a2a30"],
+    "grass": ["#c06a40", "#a85636"]
+  },
+  "square": [398, 236, 52, 18],
+  "roads": [
+    { "w": 12, "p": [[404, 342], [412, 300], [402, 240]] },
+    { "w": 7, "p": [[384, 226], [350, 210], [300, 196], [292, 180], [318, 172], [350, 166]] },
+    { "w": 6, "p": [[420, 164], [444, 152], [462, 138], [500, 136]] },
+    { "w": 6, "p": [[292, 184], [262, 162], [180, 158], [92, 158]] },
+    { "w": 7, "p": [[356, 236], [300, 232], [214, 240], [130, 232]] },
+    { "w": 7, "p": [[440, 238], [494, 240], [600, 242], [700, 238]] },
+    { "w": 5, "p": [[640, 236], [664, 190], [696, 156]] },
+    { "w": 5, "p": [[126, 230], [92, 236], [66, 240]] },
+    { "w": 7, "p": [[408, 306], [330, 312], [240, 312], [176, 312]] },
+    { "w": 7, "p": [[410, 308], [456, 312], [540, 314], [680, 314]] }
+  ],
+  "plots": [
+    ["fort", 526, 142, 105],
+    ["great-flinger", 384, 172, 98],
+    ["hall", 92, 162, 98],
+    ["guild", 180, 158, 52],
+    ["hex-hut", 254, 164, 74],
+    ["launch-ramp", 698, 158, 62],
+    ["silo", 134, 236, 60],
+    ["tavern", 214, 244, 66],
+    ["loot-pile", 302, 236, 76],
+    ["ogre-pit", 498, 243, 98],
+    ["racing-track", 604, 246, 62],
+    ["wolf-kennels", 700, 242, 100],
+    ["admiralty", 62, 243, 58],
+    ["shipyard", 172, 316, 60],
+    ["pitch-vats", 242, 314, 64],
+    ["powder-shed", 328, 318, 100],
+    ["mosh-pit", 460, 316, 64],
+    ["goblin-holes", 548, 319, 100],
+    ["boss-tent", 688, 319, 100]
+  ],
+  "river": {
+    "w": 17,
+    "p": [[-24, 262], [34, 274], [78, 292], [108, 316], [124, 352]],
+    "water": ["#d8a05c", "#5f7a58"],
+    "bank": "#5e3428"
+  },
+  "woods": [
+    { "x": 4, "y": 222, "rx": 16, "ry": 26, "n": 4, "gap": 12, "h": 24, "colours": ["#d07048", "#96442f", "#5e2830", "#5e2830"] },
+    { "x": 776, "y": 200, "rx": 18, "ry": 64, "n": 9, "gap": 18, "h": 34, "colours": ["#d07048", "#96442f", "#5e2830", "#5e2830"] },
+    { "x": 776, "y": 316, "rx": 14, "ry": 30, "n": 4, "gap": 14, "h": 26, "colours": ["#d07048", "#96442f", "#5e2830", "#5e2830"] }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "land-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "follows the sketch plot for plot: a stepped mesa glowing on its sunward side, the sun setting behind far buttes at the left, ribcages, cactus and cracked red ground; nothing like the Realm's valley",
+    "at": "2026-12-27T00:23:10.776Z"
+  },
+  "sheet-1-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "every building repainted in place, warm lit left walls; hall, fort and guild keep their stages",
+    "at": "2026-12-27T00:23:10.856Z"
+  },
+  "sheet-1-a#1": {
+    "verdict": "REJECTED",
+    "notes": "identical to candidate 0",
+    "at": "2026-12-27T00:23:10.935Z"
+  },
+  "sheet-2-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "every dwelling repainted in place, all creatures readable",
+    "at": "2026-12-27T00:23:11.016Z"
+  },
+  "sheet-2-a#1": {
+    "verdict": "REJECTED",
+    "notes": "identical to candidate 0",
+    "at": "2026-12-27T00:23:11.099Z"
+  },
+  "land-b#0": {
+    "verdict": "ACCEPTED",
+    "notes": "land-a with every plot and road painted as rutted, cracked dust and a ring of broken sandstone for the market; the take has a cream margin (5 px left, 7 right, 2 below), cropped off in the output",
+    "at": "2026-12-27T00:25:45.751Z"
+  }
+}

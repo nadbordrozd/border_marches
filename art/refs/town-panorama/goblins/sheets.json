@@ -1,0 +1,218 @@
+[
+  {
+    "name": "skull-tower",
+    "sheet": 1,
+    "x": 0,
+    "y": 40,
+    "width": 117,
+    "height": 117
+  },
+  {
+    "name": "magic-guild-3",
+    "sheet": 1,
+    "x": 117,
+    "y": 40,
+    "width": 60,
+    "height": 117
+  },
+  {
+    "name": "great-flinger",
+    "sheet": 1,
+    "x": 177,
+    "y": 43,
+    "width": 113,
+    "height": 114
+  },
+  {
+    "name": "city-hall",
+    "sheet": 1,
+    "x": 290,
+    "y": 45,
+    "width": 112,
+    "height": 112
+  },
+  {
+    "name": "magic-guild-2",
+    "sheet": 1,
+    "x": 402,
+    "y": 52,
+    "width": 60,
+    "height": 105
+  },
+  {
+    "name": "magic-guild-1",
+    "sheet": 1,
+    "x": 462,
+    "y": 95,
+    "width": 46,
+    "height": 62
+  },
+  {
+    "name": "town-hall",
+    "sheet": 1,
+    "x": 0,
+    "y": 238,
+    "width": 97,
+    "height": 96
+  },
+  {
+    "name": "village-hall",
+    "sheet": 1,
+    "x": 97,
+    "y": 253,
+    "width": 82,
+    "height": 81
+  },
+  {
+    "name": "resource-silo",
+    "sheet": 1,
+    "x": 179,
+    "y": 259,
+    "width": 70,
+    "height": 75
+  },
+  {
+    "name": "launch-ramp",
+    "sheet": 1,
+    "x": 249,
+    "y": 261,
+    "width": 72,
+    "height": 73
+  },
+  {
+    "name": "scrap-wall",
+    "sheet": 1,
+    "x": 321,
+    "y": 268,
+    "width": 110,
+    "height": 66
+  },
+  {
+    "name": "marketplace",
+    "sheet": 1,
+    "x": 431,
+    "y": 274,
+    "width": 77,
+    "height": 60
+  },
+  {
+    "name": "stakes",
+    "sheet": 1,
+    "x": 201,
+    "y": 408,
+    "width": 110,
+    "height": 70
+  },
+  {
+    "name": "boss-tent",
+    "sheet": 2,
+    "x": 0,
+    "y": 35,
+    "width": 121,
+    "height": 116
+  },
+  {
+    "name": "hex-hut",
+    "sheet": 2,
+    "x": 121,
+    "y": 38,
+    "width": 96,
+    "height": 113
+  },
+  {
+    "name": "powder-shed",
+    "sheet": 2,
+    "x": 217,
+    "y": 40,
+    "width": 120,
+    "height": 111
+  },
+  {
+    "name": "ogre-pit",
+    "sheet": 2,
+    "x": 337,
+    "y": 40,
+    "width": 118,
+    "height": 111
+  },
+  {
+    "name": "lighthouse",
+    "sheet": 2,
+    "x": 455,
+    "y": 57,
+    "width": 56,
+    "height": 94
+  },
+  {
+    "name": "goblin-holes",
+    "sheet": 2,
+    "x": 0,
+    "y": 221,
+    "width": 123,
+    "height": 109
+  },
+  {
+    "name": "wolf-kennels",
+    "sheet": 2,
+    "x": 123,
+    "y": 229,
+    "width": 123,
+    "height": 101
+  },
+  {
+    "name": "tavern",
+    "sheet": 2,
+    "x": 246,
+    "y": 244,
+    "width": 87,
+    "height": 86
+  },
+  {
+    "name": "loot-pile",
+    "sheet": 2,
+    "x": 333,
+    "y": 245,
+    "width": 99,
+    "height": 85
+  },
+  {
+    "name": "admiralty",
+    "sheet": 2,
+    "x": 432,
+    "y": 250,
+    "width": 79,
+    "height": 80
+  },
+  {
+    "name": "shipyard",
+    "sheet": 2,
+    "x": 18,
+    "y": 396,
+    "width": 90,
+    "height": 83
+  },
+  {
+    "name": "mosh-pit",
+    "sheet": 2,
+    "x": 145,
+    "y": 402,
+    "width": 92,
+    "height": 77
+  },
+  {
+    "name": "pitch-vats",
+    "sheet": 2,
+    "x": 274,
+    "y": 405,
+    "width": 92,
+    "height": 74
+  },
+  {
+    "name": "racing-track",
+    "sheet": 2,
+    "x": 403,
+    "y": 407,
+    "width": 89,
+    "height": 72
+  }
+]
