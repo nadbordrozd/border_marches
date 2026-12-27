@@ -67,18 +67,12 @@
     padding: 4px 6px;
   }
 
-  /* The setup (bead bzc.285): its Options fold is a target too, and its
-     taller header buttons leave the columns less of the screen, so New game
-     still shows without scrolling the page. (This file loads before
-     game.css, hence the longer selectors.) */
+  /* The setup (bead bzc.285): its Options fold is a target too. (This file
+     loads before game.css, hence the longer selectors.) */
   .gm-new-bar .gm-options summary {
     align-items: center;
     min-height: 44px;
     box-sizing: border-box;
-  }
-
-  .gm-menu .gm-new-cols {
-    --gm-menu-chrome: 214px;
   }
 
   @media (max-height: 800px) {

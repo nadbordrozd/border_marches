@@ -601,13 +601,33 @@
  * short for the cards scrolls the page as before.
  */
 @media (min-width: 1000px) {
-  /* One header line: the subtitle wraps before the buttons do. */
+  /*
+   * The box fills the screen and the columns take what the header and the
+   * New game bar leave, whatever their heights (bead bzc.287); content too
+   * tall for the screen still grows the box, and the menu scrolls.
+   */
+  .gm-menu {
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+  }
+
+  .gm-menu-box {
+    flex: 1 0 auto;
+  }
+
+  .gm-new {
+    flex: 1 0 auto;
+  }
+
+  /* One header line: the subtitle wraps before the buttons do, and the
+     title never does. */
   .gm-menu-head {
     flex-wrap: nowrap;
   }
 
-  .gm-menu-titles {
-    min-width: 0;
+  .gm-title {
+    white-space: nowrap;
   }
 
   .gm-menu-actions .gm-btn {
@@ -615,10 +635,8 @@
   }
 
   .gm-new-cols {
+    flex: 1 0 auto;
     grid-template-rows: minmax(0, 1fr) auto;
-    /* The header, the bar and the paddings take about 190 px (more by
-       touch: viewport.css). */
-    min-height: calc(100vh - var(--gm-menu-top) - var(--gm-menu-chrome, 190px));
   }
 
   .gm-new-map {
@@ -650,6 +668,30 @@
 
   .gm-new-map > .gm-more-below {
     mask-image: linear-gradient(to bottom, #000 calc(100% - 32px), transparent);
+  }
+}
+
+/* With a saved game a narrower header has no room for Continue beside the
+   Gallery: it stands over it, both as tall as the sound settings. */
+@media (min-width: 1000px) and (max-width: 1179px) {
+  .gm-menu-head:has(.gm-menu-continue) {
+    column-gap: 12px;
+  }
+
+  .gm-menu-actions:has(.gm-menu-continue) {
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  .gm-menu-actions .gm-menu-continue {
+    min-width: 0;
+    padding: 5px 10px;
+    font-size: 14px;
+  }
+
+  .gm-menu-continue + .gm-menu-gallery {
+    padding: 4px 10px;
+    font-size: 13px;
   }
 }
 

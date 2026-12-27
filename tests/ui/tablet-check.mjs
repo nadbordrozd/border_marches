@@ -9,7 +9,8 @@
 //
 // A size ending in "t" is a touch tablet (hasTouch, mobile, coarse
 // pointer, device pixel ratio 2); without it a desktop with a mouse.
-// Default: 1024x768t,768x1024t,1180x820t,820x1180t,1280x800.
+// Default: 1024x768t,768x1024t,1180x820t,820x1180t,1024x768,1280x800,
+// 1440x900.
 //
 // Checks, by touch: the rotate card shows upright and only upright; the
 // map and battle canvases match their box after a turn of the device (the
@@ -19,7 +20,8 @@
 // second tap on the same target acts; a tap on another side of an enemy
 // changes the attack's side; a long press opens a stack's details; the last
 // blow brings the result, whose OK a tap closes; New game is on screen on
-// the setup, and no button on any of them is smaller than 40 px. By
+// the setup, without a save and with one (day 1 and day 100), for every
+// faction and map; no button on any of them is smaller than 40 px. By
 // mouse: no rotate card in a narrow window, hover still shows the map card.
 //
 // Headless system Chrome, muted (--mute-audio, ?mute=1), its own profile
@@ -46,7 +48,10 @@ for (const a of process.argv.slice(2)) {
   if (m) flags[m[1]] = m[2];
 }
 const OUT = resolve(flags.out ?? ".orchestration/tablet");
-const SIZES = (flags.size ?? "1024x768t,768x1024t,1180x820t,820x1180t,1280x800")
+const SIZES = (
+  flags.size ??
+  "1024x768t,768x1024t,1180x820t,820x1180t,1024x768,1280x800,1440x900"
+)
   .split(",")
   .map((s) => {
     const m = /^(\d+)x(\d+)(t?)$/.exec(s);
@@ -435,11 +440,55 @@ const idle = () =>
   waitFor("window.__bmGame && !window.__bmGame.busy()", "idle", 30000);
 
 // ------------------------------------------------------------- steps
+const SETUP = "?mute=1&seed=4242&size=S&players=2&faction=humans";
+
+/**
+ * The setup as it stands: New game wholly on screen, nothing to scroll and
+ * a one-line title, for every faction and map. `what` names the state.
+ */
+async function setupFits(what) {
+  const bad = await evaluate(`(async () => {
+    const out = new Set();
+    const menu = document.querySelector('.gm-menu');
+    const newGame = document.querySelector('.gm-menu-new');
+    const title = document.querySelector('.gm-title');
+    const see = async (b, name) => {
+      b?.click();
+      await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+      const r = newGame.getBoundingClientRect();
+      if (r.height === 0 || r.top < 0 || r.bottom > innerHeight)
+        out.add(name + ': New game at y ' + Math.round(r.top) + '-' + Math.round(r.bottom) + ' of ' + innerHeight);
+      const over = menu.scrollHeight - menu.clientHeight;
+      if (over > 0) out.add(name + ': scrolls ' + over + ' px');
+      const wide = menu.scrollWidth - menu.clientWidth;
+      if (wide > 0) out.add(name + ': ' + wide + ' px too wide');
+    };
+    const lines = title.getBoundingClientRect().height / parseFloat(getComputedStyle(title).lineHeight);
+    if (lines > 1.5) out.add('title on ' + Math.round(lines) + ' lines');
+    const maps = [...document.querySelectorAll('.gm-map-choice')];
+    const factions = [...document.querySelectorAll('.gm-faction-card')];
+    const name = (b, s) => b.querySelector(s).textContent;
+    await see(null, 'as opened');
+    for (const m of maps)
+      for (const f of factions) {
+        m.click();
+        await see(f, name(m, '.gm-map-name') + ' + ' + name(f, '.gm-faction-name'));
+      }
+    maps[0].click();
+    factions[0].click();
+    return [...out];
+  })()`);
+  check(
+    bad.length === 0,
+    `setup ${what} fits for every faction and map${bad.length > 0 ? ` (${bad.length} misfits): ${bad.slice(0, 3).join("; ")}` : ""}`,
+  );
+}
+
 async function setupScreen(size) {
   await go("?mute=1");
   await waitFor("document.querySelector('.gm-menu')", "menu");
   await evaluate("localStorage.clear()");
-  await go("?mute=1&seed=4242&size=S&players=2&faction=humans");
+  await go(SETUP);
   await waitFor("document.querySelector('.gm-menu')", "menu");
   await sleep(700);
   await shot("setup");
@@ -451,59 +500,50 @@ async function setupScreen(size) {
       portrait ? "rotate card shown upright" : "no rotate card sideways",
     );
   } else check(!(await rotateShown()), "no rotate card with a mouse");
-  if (size.touch && !portrait) {
-    check(
-      await evaluate(`(() => {
-        const r = document.querySelector('.gm-menu-new').getBoundingClientRect();
-        return r.height > 0 && r.top >= 0 && r.bottom <= innerHeight;
-      })()`),
-      "New game is on screen without scrolling",
-    );
-    const over = await evaluate(
-      "(() => { const m = document.querySelector('.gm-menu'); return m.scrollHeight - m.clientHeight; })()",
-    );
-    check(over <= 0, `the setup fits the screen (${over} px over)`);
-    // Whatever is chosen: a longer faction text or map story never pushes
-    // New game off the screen.
-    const pushed = await evaluate(`(async () => {
-      const out = [];
-      const newGame = document.querySelector('.gm-menu-new');
-      const see = async (b, name) => {
-        b.click();
-        await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
-        const past = Math.round(newGame.getBoundingClientRect().bottom - innerHeight);
-        if (past > 0) out.push(name + ' ' + past + ' px');
-      };
-      const maps = [...document.querySelectorAll('.gm-map-choice')];
-      const factions = [...document.querySelectorAll('.gm-faction-card')];
-      const name = (b, s) => b.querySelector(s).textContent;
-      for (const b of factions) await see(b, name(b, '.gm-faction-name'));
-      for (const b of maps) await see(b, name(b, '.gm-map-name'));
-      maps[0].click();
-      factions[0].click();
-      return out;
-    })()`);
-    check(
-      pushed.length === 0,
-      `New game stays on screen for every faction and map ${pushed.join(", ")}`,
-    );
-    const pickMap = (i) =>
-      evaluate(`document.querySelectorAll('.gm-map-choice')[${i}].click()`);
-    await pickMap(1);
-    await sleep(300);
-    await shot("setup-named-map");
-    await pickMap(0);
+  if (portrait) return;
+  await setupFits("without a save");
+  const small = async (what) => {
+    if (!size.touch) return;
+    const list = await smallTargets(true);
+    if (list.length > 0)
+      fail(
+        `small touch targets on setup ${what}: ${list.slice(0, 8).join(", ")}`,
+      );
+    else note(`ok: setup buttons ${what} at least 40 px`);
+  };
+  if (size.touch)
     check(
       !(await evaluate(
         "/\\bclick\\b|Space/i.test(document.querySelector('.gm-keys').textContent)",
       )),
       "the setup's controls line speaks of touch",
     );
-    const small = await smallTargets(true);
-    if (small.length > 0)
-      fail(`small touch targets on setup: ${small.slice(0, 8).join(", ")}`);
-    else note("ok: setup buttons at least 40 px");
+  await small("without a save");
+  // A saved game adds Continue to the header (bead bzc.287): a new game
+  // saves itself; day 100 is the same save with its day changed.
+  await go(`${SETUP}&autostart=1`);
+  await waitFor("window.__bmGame", "adventure map", 30000);
+  await idle();
+  for (const day of [1, 100]) {
+    await evaluate(`(() => {
+      const raw = JSON.parse(localStorage.getItem('border-marches.save'));
+      raw.state.day = ${day};
+      localStorage.setItem('border-marches.save', JSON.stringify(raw));
+    })()`);
+    await go(SETUP);
+    await waitFor("document.querySelector('.gm-menu')", "menu");
+    await sleep(700);
+    const label = await evaluate(
+      "document.querySelector('.gm-menu-continue')?.textContent ?? ''",
+    );
+    check(label === `Continue (day ${day})`, `a save offers "${label}"`);
+    await shot(`setup-save-day${day}`);
+    await setupFits(`with a day ${day} save`);
+    await small(`with a day ${day} save`);
   }
+  await evaluate("document.querySelectorAll('.gm-map-choice')[1].click()");
+  await sleep(300);
+  await shot("setup-save-named-map");
 }
 
 /** A free cell two or three steps from the selected hero. */
