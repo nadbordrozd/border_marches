@@ -3,7 +3,7 @@
   "bead": "border_marches-bzc.270",
   "class": "towns",
   "exploration": false,
-  "_doc": "The Deepforge's town panorama (bead bzc.270), the method of the Realm's and the Horde's (art/sets/town-panorama, art/sets/town-panorama-goblins): one empty 640x320 mountain plateau with a flat-topped rock shelf in the back centre for the fort, and one transparent sprite per building of the Steamworks in the same pixel size, styled on the Deepforge's map town (chunky-towns/dwarves-fort-s1) in the Deepforge palette of bzc.133 (verdigris roofs over warm grey stone, copper, iron, brass only on trim; no yellow roofs, no black smoke, no lava). Dwellings show their creature (dwarves and machines). Class contract: docs/art/classes/towns.md, 'Town panorama'. Recipes are never edited after generation: add a new id (new seed) instead. '@name' values come from shared.",
+  "_doc": "The Deepforge's town panorama (bead bzc.270), the method of the Realm's and the Horde's (art/sets/town-panorama, art/sets/town-panorama-goblins): one empty 640x320 mountain plateau with a flat-topped rock shelf in the back centre for the fort, and one transparent sprite per building of the Steamworks in the same pixel size, styled on the Deepforge's map town (chunky-towns/dwarves-fort-s1) in the Deepforge palette of bzc.133 (verdigris roofs over warm grey stone, copper, iron, brass only on trim; no yellow roofs, no black smoke, no lava). Dwellings show their creature (dwarves and machines). Class contract: docs/art/classes/towns.md, 'Town panorama'. Repainted by art/sets/town-painted-dwarves (bead bzc.280): the outputs here are its sources, art/refs/town-panorama/dwarves/sprites. Recipes are never edited after generation: add a new id (new seed) instead. '@name' values come from shared.",
   "shared": {
     "dwarvesTown": {
       "file": "art/masters/chunky-towns/dwarves-fort-s1-0.png",
@@ -191,13 +191,13 @@
   ],
   "outputs": [
     {
-      "path": "public/assets/towns/panorama/dwarves/panorama.png",
+      "path": "art/refs/town-panorama/dwarves/sprites/panorama.png",
       "from": "pano-a#0",
       "width": 640,
       "height": 320
     },
     {
-      "path": "public/assets/towns/panorama/dwarves/riveted-palisade.png",
+      "path": "art/refs/town-panorama/dwarves/sprites/riveted-palisade.png",
       "from": "fort-a#0",
       "steps": [
         {
@@ -212,7 +212,7 @@
       "height": 54
     },
     {
-      "path": "public/assets/towns/panorama/dwarves/ironbound-wall.png",
+      "path": "art/refs/town-panorama/dwarves/sprites/ironbound-wall.png",
       "from": "fort-a#1",
       "steps": [
         {
@@ -227,7 +227,7 @@
       "height": 71
     },
     {
-      "path": "public/assets/towns/panorama/dwarves/gun-keep.png",
+      "path": "art/refs/town-panorama/dwarves/sprites/gun-keep.png",
       "from": "fort-a#2",
       "steps": [
         {
@@ -242,7 +242,7 @@
       "height": 125
     },
     {
-      "path": "public/assets/towns/panorama/dwarves/village-hall.png",
+      "path": "art/refs/town-panorama/dwarves/sprites/village-hall.png",
       "from": "hall-a#0",
       "steps": [
         {
@@ -257,7 +257,7 @@
       "height": 80
     },
     {
-      "path": "public/assets/towns/panorama/dwarves/town-hall.png",
+      "path": "art/refs/town-panorama/dwarves/sprites/town-hall.png",
       "from": "hall-a#1",
       "steps": [
         {
@@ -272,7 +272,7 @@
       "height": 117
     },
     {
-      "path": "public/assets/towns/panorama/dwarves/city-hall.png",
+      "path": "art/refs/town-panorama/dwarves/sprites/city-hall.png",
       "from": "hall-a#3",
       "steps": [
         {
@@ -287,7 +287,7 @@
       "height": 126
     },
     {
-      "path": "public/assets/towns/panorama/dwarves/magic-guild-1.png",
+      "path": "art/refs/town-panorama/dwarves/sprites/magic-guild-1.png",
       "from": "guild-a#0",
       "steps": [
         {
@@ -302,7 +302,7 @@
       "height": 70
     },
     {
-      "path": "public/assets/towns/panorama/dwarves/magic-guild-2.png",
+      "path": "art/refs/town-panorama/dwarves/sprites/magic-guild-2.png",
       "from": "guild-a#1",
       "steps": [
         {
@@ -317,7 +317,7 @@
       "height": 112
     },
     {
-      "path": "public/assets/towns/panorama/dwarves/magic-guild-3.png",
+      "path": "art/refs/town-panorama/dwarves/sprites/magic-guild-3.png",
       "from": "guild-a#2",
       "steps": [
         {
@@ -332,7 +332,7 @@
       "height": 143
     },
     {
-      "path": "public/assets/towns/panorama/dwarves/magic-guild-4.png",
+      "path": "art/refs/town-panorama/dwarves/sprites/magic-guild-4.png",
       "from": "guild-b#0",
       "steps": [
         {
@@ -347,7 +347,7 @@
       "height": 179
     },
     {
-      "path": "public/assets/towns/panorama/dwarves/marketplace.png",
+      "path": "art/refs/town-panorama/dwarves/sprites/marketplace.png",
       "from": "econ-a#0",
       "steps": [
         {
@@ -362,7 +362,7 @@
       "height": 62
     },
     {
-      "path": "public/assets/towns/panorama/dwarves/resource-silo.png",
+      "path": "art/refs/town-panorama/dwarves/sprites/resource-silo.png",
       "from": "econ-a#1",
       "steps": [
         {
@@ -377,7 +377,7 @@
       "height": 74
     },
     {
-      "path": "public/assets/towns/panorama/dwarves/tavern.png",
+      "path": "art/refs/town-panorama/dwarves/sprites/tavern.png",
       "from": "econ-b#0",
       "steps": [
         {
@@ -392,7 +392,7 @@
       "height": 81
     },
     {
-      "path": "public/assets/towns/panorama/dwarves/tinkers-workshop.png",
+      "path": "art/refs/town-panorama/dwarves/sprites/tinkers-workshop.png",
       "from": "dwell-a#2",
       "steps": [
         {
@@ -407,7 +407,7 @@
       "height": 124
     },
     {
-      "path": "public/assets/towns/panorama/dwarves/rivet-range.png",
+      "path": "art/refs/town-panorama/dwarves/sprites/rivet-range.png",
       "from": "dwell-a#3",
       "steps": [
         {
@@ -422,7 +422,7 @@
       "height": 122
     },
     {
-      "path": "public/assets/towns/panorama/dwarves/gyro-hangar.png",
+      "path": "art/refs/town-panorama/dwarves/sprites/gyro-hangar.png",
       "from": "dwell-b#2",
       "steps": [
         {
@@ -437,7 +437,7 @@
       "height": 125
     },
     {
-      "path": "public/assets/towns/panorama/dwarves/mortar-yard.png",
+      "path": "art/refs/town-panorama/dwarves/sprites/mortar-yard.png",
       "from": "dwell-b#1",
       "steps": [
         {
@@ -452,7 +452,7 @@
       "height": 96
     },
     {
-      "path": "public/assets/towns/panorama/dwarves/boiler-works.png",
+      "path": "art/refs/town-panorama/dwarves/sprites/boiler-works.png",
       "from": "dwell-c#2",
       "steps": [
         {
@@ -467,7 +467,7 @@
       "height": 123
     },
     {
-      "path": "public/assets/towns/panorama/dwarves/great-foundry.png",
+      "path": "art/refs/town-panorama/dwarves/sprites/great-foundry.png",
       "from": "dwell-c#3",
       "steps": [
         {
@@ -482,7 +482,7 @@
       "height": 125
     },
     {
-      "path": "public/assets/towns/panorama/dwarves/scrap-heap.png",
+      "path": "art/refs/town-panorama/dwarves/sprites/scrap-heap.png",
       "from": "drill-a#2",
       "steps": [
         {
@@ -497,7 +497,7 @@
       "height": 66
     },
     {
-      "path": "public/assets/towns/panorama/dwarves/rivet-forge.png",
+      "path": "art/refs/town-panorama/dwarves/sprites/rivet-forge.png",
       "from": "drill-a#1",
       "steps": [
         {
@@ -512,7 +512,7 @@
       "height": 75
     },
     {
-      "path": "public/assets/towns/panorama/dwarves/powder-magazine.png",
+      "path": "art/refs/town-panorama/dwarves/sprites/powder-magazine.png",
       "from": "drill-b#0",
       "steps": [
         {
@@ -527,7 +527,7 @@
       "height": 73
     },
     {
-      "path": "public/assets/towns/panorama/dwarves/deep-shaft.png",
+      "path": "art/refs/town-panorama/dwarves/sprites/deep-shaft.png",
       "from": "drill-b#1",
       "steps": [
         {
@@ -542,7 +542,7 @@
       "height": 83
     },
     {
-      "path": "public/assets/towns/panorama/dwarves/repair-yard.png",
+      "path": "art/refs/town-panorama/dwarves/sprites/repair-yard.png",
       "from": "econ-b#3",
       "steps": [
         {
@@ -557,7 +557,7 @@
       "height": 81
     },
     {
-      "path": "public/assets/towns/panorama/dwarves/the-great-boiler.png",
+      "path": "art/refs/town-panorama/dwarves/sprites/the-great-boiler.png",
       "from": "boiler-a#2",
       "steps": [
         {
@@ -572,7 +572,7 @@
       "height": 125
     },
     {
-      "path": "public/assets/towns/panorama/dwarves/shipyard.png",
+      "path": "art/refs/town-panorama/dwarves/sprites/shipyard.png",
       "from": "harbour-a#0",
       "steps": [
         {
@@ -587,7 +587,7 @@
       "height": 78
     },
     {
-      "path": "public/assets/towns/panorama/dwarves/lighthouse.png",
+      "path": "art/refs/town-panorama/dwarves/sprites/lighthouse.png",
       "from": "harbour-a#1",
       "steps": [
         {
@@ -602,7 +602,7 @@
       "height": 82
     },
     {
-      "path": "public/assets/towns/panorama/dwarves/admiralty.png",
+      "path": "art/refs/town-panorama/dwarves/sprites/admiralty.png",
       "from": "harbour-a#2",
       "steps": [
         {

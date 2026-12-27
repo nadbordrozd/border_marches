@@ -1,0 +1,80 @@
+{
+  "faction": "dwarves",
+  "set": "town-painted-dwarves",
+  "_doc": "The Deepforge's town site (bead border_marches-bzc.280): what the layout sketch draws and how the building sheets are packed. Read by tools/art/town-painted.mjs; see docs/art/classes/towns.md, 'Painted panoramas'. Plots are [slot, x, y, building width]: x the building's centre, y its bottom row. The Gun Keep and the mine stand on a long rock terrace at the right, the harbour on a frozen lake at the front left.",
+  "scale": 0.82,
+  "sheets": [
+    [
+      ["riveted-palisade", 0.96], ["ironbound-wall", 0.96], ["gun-keep", 0.96], "magic-guild-1", "magic-guild-2", "magic-guild-3", "magic-guild-4",
+      "village-hall", "town-hall", "city-hall", "the-great-boiler", "deep-shaft", "resource-silo", "marketplace"
+    ],
+    [
+      "tinkers-workshop", "scrap-heap", "rivet-range", "rivet-forge", "mortar-yard", "powder-magazine", "gyro-hangar",
+      "boiler-works", "great-foundry", "repair-yard", "tavern", "shipyard", "admiralty", ["lighthouse", 0.92]
+    ]
+  ],
+  "size": [784, 336],
+  "seed": 280,
+  "horizon": 104,
+  "haze": "#93a6cc",
+  "sky": ["#1c2a55", "#2f4579", "#5b6ea6", "#a88fae", "#e2a58e"],
+  "ridges": [
+    { "p": [[0, 58], [70, 74], [150, 52], [240, 78], [330, 60], [560, 86], [650, 72], [784, 60]], "colours": ["#8a95bd", "#7381ae", "#c9d4ec"], "snow": 14 },
+    { "p": [[0, 30], [50, 12], [96, 44], [150, 70], [230, 84], [300, 72], [364, 40], [412, 10], [446, 4], [486, 36], [530, 70], [600, 92], [690, 84], [736, 44], [784, 14]], "colours": ["#5f74a6", "#3f5286", "#dbe6f7"], "snow": 34 },
+    { "p": [[0, 88], [128, 92], [238, 98], [368, 94], [568, 100], [784, 92]], "colours": ["#7f93bf", "#61769f"] }
+  ],
+  "ground": ["#a9bcdf", "#8ba1cb", "#6f86b4"],
+  "dirt": ["#80705f", "#685a4e", "#463d3a"],
+  "paving": ["#8d8f9a", "#5f626f"],
+  "crag": {
+    "poly": [[416, 200], [428, 168], [446, 148], [474, 126], [520, 114], [600, 108], [690, 108], [784, 112], [784, 190], [740, 194], [690, 204], [640, 192], [596, 208], [548, 198], [500, 210], [456, 198]],
+    "top": [[446, 148], [474, 126], [520, 114], [600, 108], [690, 108], [784, 112], [784, 146], [720, 142], [650, 150], [580, 146], [500, 156]],
+    "face": ["#8a90a6", "#5d6480", "#3b4260"],
+    "grass": ["#a3b6da", "#8399c4"]
+  },
+  "square": [248, 236, 52, 17],
+  "roads": [
+    { "w": 11, "p": [[404, 342], [398, 304], [360, 266], [300, 246], [248, 238]] },
+    { "w": 7, "p": [[300, 246], [370, 236], [410, 214], [424, 186], [452, 160], [510, 142], [592, 136], [700, 136]] },
+    { "w": 6, "p": [[232, 226], [222, 194], [222, 158]] },
+    { "w": 5, "p": [[222, 180], [160, 166], [100, 154]] },
+    { "w": 5, "p": [[228, 186], [280, 178], [332, 164]] },
+    { "w": 6, "p": [[204, 236], [140, 226], [66, 220]] },
+    { "w": 6, "p": [[190, 238], [152, 256], [126, 276]] },
+    { "w": 7, "p": [[330, 250], [384, 238], [490, 242], [580, 242], [700, 236]] },
+    { "w": 7, "p": [[398, 310], [330, 312], [236, 312]] },
+    { "w": 7, "p": [[398, 310], [446, 314], [534, 314], [640, 316], [730, 312]] }
+  ],
+  "plots": [
+    ["fort", 596, 144, 118],
+    ["deep-shaft", 716, 144, 66],
+    ["great-boiler", 98, 158, 87],
+    ["hall", 222, 162, 99],
+    ["guild", 332, 170, 46],
+    ["silo", 72, 226, 52],
+    ["tavern", 142, 232, 61],
+    ["boiler-works", 376, 243, 103],
+    ["mortar-yard", 492, 241, 102],
+    ["powder-magazine", 586, 242, 65],
+    ["gyro-hangar", 700, 242, 95],
+    ["rivet-forge", 236, 316, 55],
+    ["rivet-range", 324, 318, 102],
+    ["scrap-heap", 452, 316, 59],
+    ["tinkers-workshop", 542, 320, 104],
+    ["great-foundry", 646, 321, 98],
+    ["repair-yard", 734, 316, 66],
+    ["admiralty", 124, 284, 62]
+  ],
+  "river": {
+    "w": 34,
+    "p": [[-24, 288], [30, 300], [84, 324], [120, 356]],
+    "water": ["#cfe0f2", "#6d92bd"],
+    "bank": "#7f8aa6"
+  },
+  "treeline": { "from": 0, "to": 784, "y": 112, "gap": 12, "h": 28, "skip": [[440, 784]], "colours": ["#a9bddb", "#3f5f70", "#24394f"] },
+  "woods": [
+    { "x": 8, "y": 172, "rx": 26, "ry": 60, "n": 14, "gap": 15, "h": 42, "fir": true, "colours": ["#b3c6e2", "#3f6270", "#22384c"] },
+    { "x": 280, "y": 122, "rx": 150, "ry": 9, "n": 16, "gap": 15, "h": 30, "fir": true, "colours": ["#b3c6e2", "#3f6270", "#22384c"] },
+    { "x": 776, "y": 186, "rx": 18, "ry": 60, "n": 10, "gap": 15, "h": 42, "fir": true, "colours": ["#b3c6e2", "#3f6270", "#22384c"] }
+  ]
+}

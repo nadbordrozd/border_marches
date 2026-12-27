@@ -1,0 +1,37 @@
+{
+  "sheet-1-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "every building repainted in place: riveted verdigris roofs, polished copper, granite courses, a little snow on the ledges; guild levels 1-4 stay one growing coil tower",
+    "at": "2026-12-27T00:30:13.816Z"
+  },
+  "sheet-1-a#1": {
+    "verdict": "REJECTED",
+    "notes": "identical to candidate 0",
+    "at": "2026-12-27T00:30:14.090Z"
+  },
+  "sheet-2-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "every dwelling repainted in place, gyrocopter, Ironclad, locomotive, marksman and tinker all readable; furnace mouths glow",
+    "at": "2026-12-27T00:30:14.362Z"
+  },
+  "sheet-2-a#1": {
+    "verdict": "REJECTED",
+    "notes": "identical to candidate 0",
+    "at": "2026-12-27T00:30:14.596Z"
+  },
+  "land-a#0": {
+    "verdict": "REJECTED",
+    "notes": "follows the sketch exactly but keeps its flat blocks of colour: plots, snow and cliff are not painted",
+    "at": "2026-12-27T00:30:14.840Z"
+  },
+  "land-c#0": {
+    "verdict": "ACCEPTED",
+    "notes": "the best of three: rose afterglow behind craggy peaks, icicle-hung blue cliff, frozen lake, frosted textured plots, lantern light; letter-like marks in the bottom right corner are painted over by an edits step",
+    "at": "2026-12-27T00:32:30.013Z"
+  },
+  "land-b#0": {
+    "verdict": "REJECTED",
+    "notes": "same picture as land-c, but its plots are flat dark discs",
+    "at": "2026-12-27T00:32:30.088Z"
+  }
+}

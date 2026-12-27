@@ -1,0 +1,226 @@
+[
+  {
+    "name": "magic-guild-4",
+    "sheet": 1,
+    "x": 0,
+    "y": 31,
+    "width": 56,
+    "height": 157
+  },
+  {
+    "name": "gun-keep",
+    "sheet": 1,
+    "x": 56,
+    "y": 58,
+    "width": 130,
+    "height": 130
+  },
+  {
+    "name": "magic-guild-3",
+    "sheet": 1,
+    "x": 186,
+    "y": 61,
+    "width": 62,
+    "height": 127
+  },
+  {
+    "name": "city-hall",
+    "sheet": 1,
+    "x": 248,
+    "y": 75,
+    "width": 112,
+    "height": 113
+  },
+  {
+    "name": "the-great-boiler",
+    "sheet": 1,
+    "x": 360,
+    "y": 75,
+    "width": 99,
+    "height": 113
+  },
+  {
+    "name": "magic-guild-1",
+    "sheet": 1,
+    "x": 459,
+    "y": 121,
+    "width": 53,
+    "height": 67
+  },
+  {
+    "name": "town-hall",
+    "sheet": 1,
+    "x": 0,
+    "y": 249,
+    "width": 95,
+    "height": 108
+  },
+  {
+    "name": "magic-guild-2",
+    "sheet": 1,
+    "x": 96,
+    "y": 253,
+    "width": 63,
+    "height": 104
+  },
+  {
+    "name": "ironbound-wall",
+    "sheet": 1,
+    "x": 160,
+    "y": 277,
+    "width": 131,
+    "height": 80
+  },
+  {
+    "name": "deep-shaft",
+    "sheet": 1,
+    "x": 292,
+    "y": 277,
+    "width": 78,
+    "height": 80
+  },
+  {
+    "name": "village-hall",
+    "sheet": 1,
+    "x": 371,
+    "y": 279,
+    "width": 73,
+    "height": 78
+  },
+  {
+    "name": "resource-silo",
+    "sheet": 1,
+    "x": 445,
+    "y": 284,
+    "width": 63,
+    "height": 73
+  },
+  {
+    "name": "riveted-palisade",
+    "sheet": 1,
+    "x": 69,
+    "y": 410,
+    "width": 144,
+    "height": 78
+  },
+  {
+    "name": "marketplace",
+    "sheet": 1,
+    "x": 351,
+    "y": 411,
+    "width": 92,
+    "height": 77
+  },
+  {
+    "name": "gyro-hangar",
+    "sheet": 2,
+    "x": 0,
+    "y": 34,
+    "width": 112,
+    "height": 117
+  },
+  {
+    "name": "great-foundry",
+    "sheet": 2,
+    "x": 112,
+    "y": 34,
+    "width": 112,
+    "height": 117
+  },
+  {
+    "name": "tinkers-workshop",
+    "sheet": 2,
+    "x": 224,
+    "y": 35,
+    "width": 119,
+    "height": 116
+  },
+  {
+    "name": "boiler-works",
+    "sheet": 2,
+    "x": 343,
+    "y": 36,
+    "width": 117,
+    "height": 115
+  },
+  {
+    "name": "lighthouse",
+    "sheet": 2,
+    "x": 460,
+    "y": 62,
+    "width": 48,
+    "height": 89
+  },
+  {
+    "name": "rivet-range",
+    "sheet": 2,
+    "x": 0,
+    "y": 215,
+    "width": 126,
+    "height": 122
+  },
+  {
+    "name": "mortar-yard",
+    "sheet": 2,
+    "x": 126,
+    "y": 236,
+    "width": 124,
+    "height": 101
+  },
+  {
+    "name": "repair-yard",
+    "sheet": 2,
+    "x": 250,
+    "y": 249,
+    "width": 89,
+    "height": 88
+  },
+  {
+    "name": "tavern",
+    "sheet": 2,
+    "x": 339,
+    "y": 249,
+    "width": 83,
+    "height": 88
+  },
+  {
+    "name": "shipyard",
+    "sheet": 2,
+    "x": 422,
+    "y": 251,
+    "width": 89,
+    "height": 86
+  },
+  {
+    "name": "rivet-forge",
+    "sheet": 2,
+    "x": 20,
+    "y": 395,
+    "width": 83,
+    "height": 87
+  },
+  {
+    "name": "admiralty",
+    "sheet": 2,
+    "x": 144,
+    "y": 395,
+    "width": 87,
+    "height": 87
+  },
+  {
+    "name": "powder-magazine",
+    "sheet": 2,
+    "x": 272,
+    "y": 396,
+    "width": 91,
+    "height": 86
+  },
+  {
+    "name": "scrap-heap",
+    "sheet": 2,
+    "x": 404,
+    "y": 402,
+    "width": 85,
+    "height": 80
+  }
+]

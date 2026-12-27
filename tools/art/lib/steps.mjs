@@ -2,6 +2,7 @@
 // a raster and its step and returns a new raster. Shared by studio-art.mjs
 // (bake, validate) and town-painted.mjs (outputs).
 import { alphaBounds, applyEdits, crop, downscale, flipX, keyColour, pad, plate, scaleNearest, stretchRows } from "./png.mjs";
+import { workEarth } from "./town-earth.mjs";
 
 export const STEPS = {
   crop: (r, s) => crop(r, s.x, s.y, s.width, s.height),
@@ -12,6 +13,7 @@ export const STEPS = {
   pad: (r, s) => pad(r, s.width, s.height, s.anchor),
   flipX: (r) => flipX(r),
   stretchRows: (r, s) => stretchRows(r, s),
+  earth: (r, s) => workEarth(r, s),
   key: (r, s) => keyColour(r, s),
   trim: (r) => {
     const b = alphaBounds(r);

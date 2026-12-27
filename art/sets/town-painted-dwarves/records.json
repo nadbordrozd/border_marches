@@ -1,0 +1,274 @@
+{
+  "land-a": {
+    "id": "land-a",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "42766bf2-79b6-4dcd-a4cb-c656a0600282",
+    "submittedAt": "2026-12-27T00:20:25.484Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/class-town-land.txt",
+          "text": "Repaint reference image 1 as a town-site landscape seen from a high viewpoint, with exactly the same layout: every bare trodden earth plot, the dirt roads joining them, the round paved square, the river, the woods and the cliff stay in the same places at the same sizes. Every plot is flat empty trampled earth."
+        },
+        {
+          "source": "fragments/town-painted-style-dusk.txt",
+          "text": "Richly detailed painterly 16-bit pixel art with many tones and fine pixel clusters, like a classic 1990s fantasy strategy game town screen; cold blue winter dusk, pale light from the left, warm orange furnace glow; no flat colour areas, no thick black outlines."
+        },
+        {
+          "source": "recipe subject",
+          "text": "A snowy mountain site at cold blue dusk: indigo sky #1c2a55 fading to #5b6ea6 and a thin rose glow #e2a58e behind the peaks, a few stars and torn clouds; towering snow-capped peaks close by with blue rock faces; at the right a long rock terrace with a rugged cracked slate-blue cliff hung with icicles, two earth plots on its flat snowy top and a path climbing its left end; deep snow #8ba1cb with lit drifts #dbe6f7, blue hollows, half-buried boulders and frosted tufts; dark pines loaded with snow only at the far edges and under the peaks; a frozen lake of cracked steel-blue ice #6d92bd in the lower left corner with a stony shore. Small iron lantern posts beside the roads throw warm orange light #ff9a3c on the snow. Empty plots only: no buildings, no people, no text, no frame."
+        }
+      ],
+      "style_image": {
+        "source": "file art/refs/town-panorama/painted-style.png sha256 bcd5be626ab2b8cadf8cddb0997f8b9c73a00174e33ad0cc8eb99b7ec7dab0bf"
+      },
+      "reference_images": [
+        {
+          "source": "file art/refs/town-panorama/dwarves/sketch.png sha256 f7025fb154a33673cf73afea0d3d4640a92cb7c7316562829e24265232410d83",
+          "usage": "Exact layout to follow: keep every dirt path, bare earth plot, the paved square, the rock terrace, the frozen lake, the peaks and the pines in the same places, and these cold blue colours"
+        }
+      ],
+      "image_size": {
+        "width": 784,
+        "height": 336
+      },
+      "no_background": false,
+      "seed": 28001,
+      "style_options": {
+        "color_palette": false,
+        "outline": true,
+        "detail": true,
+        "shading": true
+      },
+      "description": "Repaint reference image 1 as a town-site landscape seen from a high viewpoint, with exactly the same layout: every bare trodden earth plot, the dirt roads joining them, the round paved square, the river, the woods and the cliff stay in the same places at the same sizes. Every plot is flat empty trampled earth. Richly detailed painterly 16-bit pixel art with many tones and fine pixel clusters, like a classic 1990s fantasy strategy game town screen; cold blue winter dusk, pale light from the left, warm orange furnace glow; no flat colour areas, no thick black outlines. A snowy mountain site at cold blue dusk: indigo sky #1c2a55 fading to #5b6ea6 and a thin rose glow #e2a58e behind the peaks, a few stars and torn clouds; towering snow-capped peaks close by with blue rock faces; at the right a long rock terrace with a rugged cracked slate-blue cliff hung with icicles, two earth plots on its flat snowy top and a path climbing its left end; deep snow #8ba1cb with lit drifts #dbe6f7, blue hollows, half-buried boulders and frosted tufts; dark pines loaded with snow only at the far edges and under the peaks; a frozen lake of cracked steel-blue ice #6d92bd in the lower left corner with a stony shore. Small iron lantern posts beside the roads throw warm orange light #ff9a3c on the snow. Empty plots only: no buildings, no people, no text, no frame."
+    },
+    "at": "2026-12-27T00:21:27.553Z",
+    "usageUsd": 0.15,
+    "candidates": [
+      {
+        "file": "land-a-0.png",
+        "sha256": "d776b2ca1b8cb156f71934b60e7ba4a5528c627eeae86be1b1330b8749794b76",
+        "width": 784,
+        "height": 336
+      }
+    ]
+  },
+  "sheet-1-a": {
+    "id": "sheet-1-a",
+    "status": "DONE",
+    "endpoint": "edit-images-v2",
+    "jobId": "14cf59a0-6a51-47d0-b295-bcdf489e7ae6",
+    "submittedAt": "2026-12-27T00:21:27.788Z",
+    "request": {
+      "endpoint": "edit-images-v2",
+      "layers": [
+        {
+          "source": "fragments/class-town-sheet.txt",
+          "text": "Repaint every building in this sprite sheet. Keep each building in exactly the same place, size, shape, viewing angle and design, including the small figures and props beside them. Lit walls on the left, cool shaded walls on the right. Keep the background flat pure magenta #ff00ff with nothing on it: no ground, no grass, no shadows on the background."
+        },
+        {
+          "source": "fragments/town-painted-style-dusk.txt",
+          "text": "Richly detailed painterly 16-bit pixel art with many tones and fine pixel clusters, like a classic 1990s fantasy strategy game town screen; cold blue winter dusk, pale light from the left, warm orange furnace glow; no flat colour areas, no thick black outlines."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Pale warm-grey granite with individual blocks, verdigris green copper roof plates with seams and rivets, polished copper pipes and boilers with bright highlights, blued iron plates, brass gears; windows, furnace mouths and doors glow bright orange; a thin line of snow on the upper roof edges. Bright and clear, lighter than a night scene."
+        }
+      ],
+      "edit_images": [
+        "file art/refs/town-panorama/dwarves/sheet-1.png sha256 0bf1f21ec8580ee458c1438280c309f6784bb4d2bec1571bfd8ff13d9bc55b2a"
+      ],
+      "method": "edit_with_text",
+      "image_size": {
+        "width": 512,
+        "height": 512
+      },
+      "seed": 28011,
+      "no_background": false,
+      "description": "Repaint every building in this sprite sheet. Keep each building in exactly the same place, size, shape, viewing angle and design, including the small figures and props beside them. Lit walls on the left, cool shaded walls on the right. Keep the background flat pure magenta #ff00ff with nothing on it: no ground, no grass, no shadows on the background. Richly detailed painterly 16-bit pixel art with many tones and fine pixel clusters, like a classic 1990s fantasy strategy game town screen; cold blue winter dusk, pale light from the left, warm orange furnace glow; no flat colour areas, no thick black outlines. Pale warm-grey granite with individual blocks, verdigris green copper roof plates with seams and rivets, polished copper pipes and boilers with bright highlights, blued iron plates, brass gears; windows, furnace mouths and doors glow bright orange; a thin line of snow on the upper roof edges. Bright and clear, lighter than a night scene."
+    },
+    "at": "2026-12-27T00:27:42.063Z",
+    "usageUsd": 0.15,
+    "candidates": [
+      {
+        "file": "sheet-1-a-0.png",
+        "sha256": "e9fed40bd543e4c5da24116b7972c1bca4f398016c06221558b5c9d12940c649",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "file": "sheet-1-a-1.png",
+        "sha256": "e9fed40bd543e4c5da24116b7972c1bca4f398016c06221558b5c9d12940c649",
+        "width": 512,
+        "height": 512
+      }
+    ]
+  },
+  "sheet-2-a": {
+    "id": "sheet-2-a",
+    "status": "DONE",
+    "endpoint": "edit-images-v2",
+    "jobId": "eaffa157-c900-473b-b05c-e49ee6beedad",
+    "submittedAt": "2026-12-27T00:27:42.304Z",
+    "request": {
+      "endpoint": "edit-images-v2",
+      "layers": [
+        {
+          "source": "fragments/class-town-sheet.txt",
+          "text": "Repaint every building in this sprite sheet. Keep each building in exactly the same place, size, shape, viewing angle and design, including the small figures and props beside them. Lit walls on the left, cool shaded walls on the right. Keep the background flat pure magenta #ff00ff with nothing on it: no ground, no grass, no shadows on the background."
+        },
+        {
+          "source": "fragments/town-painted-style-dusk.txt",
+          "text": "Richly detailed painterly 16-bit pixel art with many tones and fine pixel clusters, like a classic 1990s fantasy strategy game town screen; cold blue winter dusk, pale light from the left, warm orange furnace glow; no flat colour areas, no thick black outlines."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Pale warm-grey granite with individual blocks, verdigris green copper roof plates with seams and rivets, polished copper pipes and boilers with bright highlights, blued iron plates, brass gears; windows, furnace mouths and doors glow bright orange; a thin line of snow on the upper roof edges. Bright and clear, lighter than a night scene."
+        }
+      ],
+      "edit_images": [
+        "file art/refs/town-panorama/dwarves/sheet-2.png sha256 6f1726af5a2d7126bcdd4a7aedbf8648a030fb8d37a8a9a91128ec9fd79be0d9"
+      ],
+      "method": "edit_with_text",
+      "image_size": {
+        "width": 512,
+        "height": 512
+      },
+      "seed": 28012,
+      "no_background": false,
+      "description": "Repaint every building in this sprite sheet. Keep each building in exactly the same place, size, shape, viewing angle and design, including the small figures and props beside them. Lit walls on the left, cool shaded walls on the right. Keep the background flat pure magenta #ff00ff with nothing on it: no ground, no grass, no shadows on the background. Richly detailed painterly 16-bit pixel art with many tones and fine pixel clusters, like a classic 1990s fantasy strategy game town screen; cold blue winter dusk, pale light from the left, warm orange furnace glow; no flat colour areas, no thick black outlines. Pale warm-grey granite with individual blocks, verdigris green copper roof plates with seams and rivets, polished copper pipes and boilers with bright highlights, blued iron plates, brass gears; windows, furnace mouths and doors glow bright orange; a thin line of snow on the upper roof edges. Bright and clear, lighter than a night scene."
+    },
+    "at": "2026-12-27T00:28:24.469Z",
+    "usageUsd": 0.15,
+    "candidates": [
+      {
+        "file": "sheet-2-a-0.png",
+        "sha256": "9a35b349538468e10373c68d213aaf7eaa265b65c7c906c3276beb91ec53a536",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "file": "sheet-2-a-1.png",
+        "sha256": "9a35b349538468e10373c68d213aaf7eaa265b65c7c906c3276beb91ec53a536",
+        "width": 512,
+        "height": 512
+      }
+    ]
+  },
+  "land-b": {
+    "id": "land-b",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "e55b990e-3edb-4dfd-b365-0460f2c11fb7",
+    "submittedAt": "2026-12-27T00:28:51.011Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/class-town-land.txt",
+          "text": "Repaint reference image 1 as a town-site landscape seen from a high viewpoint, with exactly the same layout: every bare trodden earth plot, the dirt roads joining them, the round paved square, the river, the woods and the cliff stay in the same places at the same sizes. Every plot is flat empty trampled earth."
+        },
+        {
+          "source": "fragments/town-painted-style-dusk.txt",
+          "text": "Richly detailed painterly 16-bit pixel art with many tones and fine pixel clusters, like a classic 1990s fantasy strategy game town screen; cold blue winter dusk, pale light from the left, warm orange furnace glow; no flat colour areas, no thick black outlines."
+        },
+        {
+          "source": "recipe subject",
+          "text": "A snowy mountain forge site at blue dusk: indigo sky with torn clouds lit rose from below, orange afterglow behind the peaks; huge craggy snow peaks close by, dark rock ribs between bright snowfields; at the right a long rock terrace with a rugged, deeply cracked blue-grey cliff, ledges, icicles and fallen boulders at its foot, two plots on its snowy top. Sparkling snow of fine clusters, wind-blown ridges, blue hollows, frosted grass tufts, half-buried stones. Every plot and road is quiet umber trampled earth with gravel, ruts, footprints and snow creeping over ragged rims; the round floor is worn grey flagstones with snow in the joints. Dark pines heavy with snow only at the far edges and under the peaks; a frozen lake of cracked glittering ice with a stony shore in the lower left corner. A few small iron lantern posts beside the roads cast warm orange light on the snow. Empty plots only: no buildings, no people, no text, no frame."
+        }
+      ],
+      "style_image": {
+        "source": "file art/refs/town-panorama/dwarves/style.png sha256 829e4563fce7b0affaf2e624b2a4e5e32fcc94d5821bb7340605b52da0090cb3",
+        "usage": "The painting style to match: brushwork, snow texture, craggy rock shading, colours and light. Not its layout"
+      },
+      "reference_images": [
+        {
+          "source": "file art/refs/town-panorama/dwarves/sketch.png sha256 8e3370de7c810361c7b1479cca52a6c1df49eb5ba7316ebbfbf5c6af5b377299",
+          "usage": "A rough map of where things go, not a finished picture: keep every path, bare plot, the paved floor, the rock terrace, the frozen lake, the peaks and the pines in the same places, but its flat blocks of colour and hard edges are placeholders to be painted over with rich texture"
+        }
+      ],
+      "image_size": {
+        "width": 784,
+        "height": 336
+      },
+      "no_background": false,
+      "seed": 28002,
+      "style_options": {
+        "color_palette": true,
+        "outline": true,
+        "detail": true,
+        "shading": true
+      },
+      "description": "Repaint reference image 1 as a town-site landscape seen from a high viewpoint, with exactly the same layout: every bare trodden earth plot, the dirt roads joining them, the round paved square, the river, the woods and the cliff stay in the same places at the same sizes. Every plot is flat empty trampled earth. Richly detailed painterly 16-bit pixel art with many tones and fine pixel clusters, like a classic 1990s fantasy strategy game town screen; cold blue winter dusk, pale light from the left, warm orange furnace glow; no flat colour areas, no thick black outlines. A snowy mountain forge site at blue dusk: indigo sky with torn clouds lit rose from below, orange afterglow behind the peaks; huge craggy snow peaks close by, dark rock ribs between bright snowfields; at the right a long rock terrace with a rugged, deeply cracked blue-grey cliff, ledges, icicles and fallen boulders at its foot, two plots on its snowy top. Sparkling snow of fine clusters, wind-blown ridges, blue hollows, frosted grass tufts, half-buried stones. Every plot and road is quiet umber trampled earth with gravel, ruts, footprints and snow creeping over ragged rims; the round floor is worn grey flagstones with snow in the joints. Dark pines heavy with snow only at the far edges and under the peaks; a frozen lake of cracked glittering ice with a stony shore in the lower left corner. A few small iron lantern posts beside the roads cast warm orange light on the snow. Empty plots only: no buildings, no people, no text, no frame."
+    },
+    "at": "2026-12-27T00:30:04.342Z",
+    "usageUsd": 0.15,
+    "candidates": [
+      {
+        "file": "land-b-0.png",
+        "sha256": "26443ee275c6ee9e60f3470f16ee96e03672a803f02c5b7f01b926aa90407368",
+        "width": 784,
+        "height": 336
+      }
+    ]
+  },
+  "land-c": {
+    "id": "land-c",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "eac69c08-225e-4a86-8553-24933a8ef330",
+    "submittedAt": "2026-12-27T00:30:42.948Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/class-town-land.txt",
+          "text": "Repaint reference image 1 as a town-site landscape seen from a high viewpoint, with exactly the same layout: every bare trodden earth plot, the dirt roads joining them, the round paved square, the river, the woods and the cliff stay in the same places at the same sizes. Every plot is flat empty trampled earth."
+        },
+        {
+          "source": "fragments/town-painted-style-dusk.txt",
+          "text": "Richly detailed painterly 16-bit pixel art with many tones and fine pixel clusters, like a classic 1990s fantasy strategy game town screen; cold blue winter dusk, pale light from the left, warm orange furnace glow; no flat colour areas, no thick black outlines."
+        },
+        {
+          "source": "recipe subject",
+          "text": "The same snowy mountain forge site at blue dusk: rose and orange afterglow behind huge craggy snow peaks, dark pines, the long icicle-hung blue cliff at the right, the frozen cracked lake with its boulders at the lower left, iron lantern posts by the roads. Change only this: every earth plot and road becomes natural frozen trampled earth in quiet mid grey-browns (#8d7a6b, #75645a, #5b4d49), its surface worked in many tones with fine gravel, pebbles, boot prints, cart ruts and small patches of trodden snow, its rim ragged and dusted with frost; no dark flat discs, no camouflage patches. The snow becomes finely worked too: sparkling grains, soft wind-blown ripples, blue shadows in the hollows, frosted grass tufts and small stones, no flat patches. The lanterns cast small soft pools of warm light. Empty plots only: no buildings, no people, no text, no frame."
+        }
+      ],
+      "style_image": {
+        "source": "file art/refs/town-panorama/dwarves/style.png sha256 829e4563fce7b0affaf2e624b2a4e5e32fcc94d5821bb7340605b52da0090cb3",
+        "usage": "The painting style to match: brushwork, snow texture, craggy rock shading, colours and light. Not its layout"
+      },
+      "reference_images": [
+        {
+          "source": "take town-painted-dwarves/land-b#0 sha256 26443ee275c6ee9e60f3470f16ee96e03672a803f02c5b7f01b926aa90407368",
+          "usage": "The landscape to repaint: keep everything in exactly the same place, shape and size, same sky, peaks, pines, cliff, ice and boulders; change only the surface of the earth plots, the roads and the snow"
+        }
+      ],
+      "image_size": {
+        "width": 784,
+        "height": 336
+      },
+      "no_background": false,
+      "seed": 28003,
+      "style_options": {
+        "color_palette": true,
+        "outline": true,
+        "detail": true,
+        "shading": true
+      },
+      "description": "Repaint reference image 1 as a town-site landscape seen from a high viewpoint, with exactly the same layout: every bare trodden earth plot, the dirt roads joining them, the round paved square, the river, the woods and the cliff stay in the same places at the same sizes. Every plot is flat empty trampled earth. Richly detailed painterly 16-bit pixel art with many tones and fine pixel clusters, like a classic 1990s fantasy strategy game town screen; cold blue winter dusk, pale light from the left, warm orange furnace glow; no flat colour areas, no thick black outlines. The same snowy mountain forge site at blue dusk: rose and orange afterglow behind huge craggy snow peaks, dark pines, the long icicle-hung blue cliff at the right, the frozen cracked lake with its boulders at the lower left, iron lantern posts by the roads. Change only this: every earth plot and road becomes natural frozen trampled earth in quiet mid grey-browns (#8d7a6b, #75645a, #5b4d49), its surface worked in many tones with fine gravel, pebbles, boot prints, cart ruts and small patches of trodden snow, its rim ragged and dusted with frost; no dark flat discs, no camouflage patches. The snow becomes finely worked too: sparkling grains, soft wind-blown ripples, blue shadows in the hollows, frosted grass tufts and small stones, no flat patches. The lanterns cast small soft pools of warm light. Empty plots only: no buildings, no people, no text, no frame."
+    },
+    "at": "2026-12-27T00:31:40.516Z",
+    "usageUsd": 0.15,
+    "candidates": [
+      {
+        "file": "land-c-0.png",
+        "sha256": "80089514fe29c6c4f0a6c0669a31228b37c32c8813141c18e3df05f37637c5fe",
+        "width": 784,
+        "height": 336
+      }
+    ]
+  }
+}

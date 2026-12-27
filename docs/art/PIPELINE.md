@@ -75,7 +75,8 @@ separate negative field). Output steps: `crop {x,y,width,height}`,
 `edits {pixels: [[x,y,"#rrggbb"|"transparent"]]}`, `plate {size,scale,background}`,
 `pad {width,height,anchor}`, `flipX`, `key {colour,cut,spill,speck}` (cuts a sprite out
 of flat magenta, or `colour`: hard alpha, no pink edge, violets kept), `trim` (to the opaque
-box), `stretchRows {from,to,add}` (repeats sky rows). Only PNG outputs are derived.
+box), `stretchRows {from,to,add}` (repeats sky rows), `earth
+{mean,keep,from,seed}` (grain on a painted land's flat plots). Only PNG outputs are derived.
 
 ## PixelLab endpoints (v2, `https://api.pixellab.ai/v2`, docs at `/v2/llms.txt`)
 

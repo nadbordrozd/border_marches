@@ -342,10 +342,9 @@ diagnosis of the user's "ugly as heck"; the user may overrule): the
 panorama is **one painted picture**, a deliberate exception to the bold,
 flat chibi style of the map. Many tones and fine pixel clusters, low
 golden light from the left, no flat fields, no thick black outline, like a
-1990s strategy game's town screen. The Realm, the Horde, the Candy
-Kingdom, the Lost World and the Restless are painted; the Deepforge
-keeps its 640 x 320 panorama below (it still works: a layout
-carries its own `size`) until bead `border_marches-bzc.276`.
+1990s strategy game's town screen. All six towns are painted: the Realm,
+the Horde, the Restless, the Candy Kingdom, the Deepforge and the Lost
+World.
 
 What makes it work: the land is painted **from a layout sketch** drawn from
 data, so there is a bare earth plot where each building goes; and all
@@ -356,6 +355,16 @@ resampled.
 Realm (set `art/sets/town-painted-humans`, site `art/town-sites/humans.json`):
 land 784 x 356, 28 sprites and the hammer sign shared by every faction
 (`public/assets/towns/panorama/plot-sign.png`), 5 calls, US$0.75.
+
+Deepforge (bzc.280, set `art/sets/town-painted-dwarves`, site
+`art/town-sites/dwarves.json`): land 784 x 354, 28 sprites, 5 calls,
+US$0.75. A forge town in deep snow at blue dusk: a rose afterglow behind
+craggy peaks, the Gun Keep (at 0.96 of the old sprite, the rest at 0.82) and
+the mine on a long icicle-hung rock terrace at the right, the Great Boiler,
+the hall and the coil guild under the peaks at the left, the harbour on the
+shore of a frozen lake at the front left, lanterns by the roads. Fragment
+`town-painted-style-dusk` replaces the golden light. Its style image is the
+shared one recoloured to snow at dusk (see step 4 below).
 
 Restless (bzc.277, set `art/sets/town-painted-undead`, site
 `art/town-sites/undead.json`): land 784 x 336, 29 sprites, 5 calls, US$0.75.
@@ -427,6 +436,16 @@ and the bakery's mint awning pink (take a, re-rolled).
      back than the sketch, and the crag about 30 px higher: draw the crag low.
    - Never use a land of the same composition as the style image: the take
      comes back as that land and ignores the sketch.
+   - Another light than the Realm's gold: give the land **a style image in the
+     faction's own colours**. `tools/art/town-cold-style.mjs` recolours the
+     shared style image to snow at dusk, brushwork untouched; with it and
+     `color_palette` on, the Deepforge's sky, cliff and ice were painted at
+     once, where the golden image with `color_palette` off had given back the
+     sketch's flat blocks. Call the sketch "a rough map, not a finished
+     picture" in its usage line.
+   - Plots still flat: repaint the take once from itself ("change only the
+     plots, roads and snow"); two-tone blobs left after that get grain, ruts
+     and pebbles from the `earth` output step (`tools/art/lib/town-earth.mjs`).
    - Too little sky for the fort: a `stretchRows` output step repeats sky
      rows (the Realm: 20 rows over rows 0-58) and does not show.
 5. **Sheets**: `edit-images-v2` with `"edit": { "file": ".../sheet-1.png" }`,
@@ -470,10 +489,9 @@ the scene in `src/assets/town-panorama.ts`, the view in
 `src/ui/town-panorama.ts`, mock-ups by
 `node tools/art/town-panorama-mockup.mjs [--faction <id>] [--out <dir>]`.
 
-Everything below is the first, flat style: still what the
-Deepforge shows, and where the sprites to
-repaint come from. The Realm's sprites of this style are kept in
-`art/refs/town-panorama/humans/sprites/`.
+Everything below is the first, flat style, which no town shows any more: it
+is where the repainted sprites came from. They are kept in
+`art/refs/town-panorama/<faction>/sprites/`.
 
 - **Panorama**: `generate-image-v2`, opaque, 640 x 320 (shown at x2 on
   1280 px, x2.6 on 1920 px), layers `style`, `light-south-west`,
@@ -559,8 +577,9 @@ grotto. The Four O'Clock is the tall cuckoo-clock tower at the hill's
 left; the Larder was re-rolled at 96 px without its board (the first was
 larger than the halls).
 
-Deepforge (bzc.270, set `art/sets/town-panorama-dwarves`, layout
-`src/assets/panoramas/dwarves.ts`): the landscape and 28 sprites in 15
+Deepforge (bzc.270, set `art/sets/town-panorama-dwarves`; repainted by
+bzc.280, these sprites now in `art/refs/town-panorama/dwarves/sprites/`):
+the landscape and 28 sprites in 15
 calls (US$1.35), style image the Deepforge fort town, the bzc.133 palette
 (verdigris roofs over warm grey stone, copper, iron, brass on trim only).
 The ground is a stone plateau of flagstones and mossy lawns under an amber
@@ -679,9 +698,9 @@ For a new faction's first sprites; then repaint them (above).
 | Building sprite, one per building of each tree (25 x 6) | 64 x 64 | `chunky-buildings` | `public/assets/towns/buildings/<faction>/<building>.png` | `buildingArt(faction, building)` |
 | Town-screen backdrop, one per faction | 256 x 224 (shown x2) | `town-backdrops` | `public/assets/towns/backdrops/<faction>.png` | `townBackdrop(faction)` |
 | Painted town panorama of the Realm (bzc.274): landscape and one sprite per building; the plot sign | 784 x 356; sprites 29-105 x 48-129; 26 x 22 | `town-painted-humans` | `public/assets/towns/panorama/humans/{panorama,<building>}.png`, `public/assets/towns/panorama/plot-sign.png` | `panoramaLayout("humans")`, `PLOT_SIGN` |
+| Painted town panorama of the Deepforge (bzc.280): landscape and one sprite per building | 784 x 354; sprites 34-120 x 51-147 | `town-painted-dwarves` | `public/assets/towns/panorama/dwarves/{panorama,<building>}.png` | `panoramaLayout("dwarves")` |
 | Painted town panorama of the Restless (bzc.277): landscape and one sprite per building | 784 x 336; sprites 32-104 x 45-128 | `town-painted-undead` | `public/assets/towns/panorama/undead/{panorama,<building>}.png` | `panoramaLayout("undead")` |
 | Painted town panorama of the Horde (bzc.278): landscape and one sprite per building | 770 x 340; sprites 34-105 x 44-105 | `town-painted-goblins` | `public/assets/towns/panorama/goblins/{panorama,<building>}.png` | `panoramaLayout("goblins")` |
-| Town panorama: landscape and one sprite per building (the Deepforge since bzc.270) | 640 x 320; sprites cropped, 31-128 x 54-156 | `town-panorama-dwarves` | `public/assets/towns/panorama/dwarves/{panorama,<building>}.png` | `panoramaLayout(faction)`, `panoramaScene` |
 | Town panorama of the Candy Kingdom: landscape and one sprite per building (painted, bzc.279) | 784 x 336; sprites cropped, 31-102 x 55-128 | `town-painted-candy` | `public/assets/towns/panorama/candy/{panorama,<building>}.png` | `panoramaLayout("candy")` |
 | Painted town panorama of the Lost World (bzc.281): landscape and one sprite per building | 784 x 350; sprites 48-107 x 43-105 | `town-painted-lost-world` | `public/assets/towns/panorama/lost-world/{panorama,<building>}.png` | `panoramaLayout("lost-world")` |
 
