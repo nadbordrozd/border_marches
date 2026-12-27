@@ -1,0 +1,226 @@
+[
+  {
+    "name": "magic-guild-4",
+    "sheet": 1,
+    "x": 0,
+    "y": 29,
+    "width": 68,
+    "height": 144
+  },
+  {
+    "name": "magic-guild-3",
+    "sheet": 1,
+    "x": 68,
+    "y": 52,
+    "width": 67,
+    "height": 121
+  },
+  {
+    "name": "sugar-glass-keep",
+    "sheet": 1,
+    "x": 135,
+    "y": 53,
+    "width": 118,
+    "height": 120
+  },
+  {
+    "name": "the-four-oclock",
+    "sheet": 1,
+    "x": 253,
+    "y": 53,
+    "width": 73,
+    "height": 120
+  },
+  {
+    "name": "city-hall",
+    "sheet": 1,
+    "x": 326,
+    "y": 56,
+    "width": 118,
+    "height": 117
+  },
+  {
+    "name": "magic-guild-2",
+    "sheet": 1,
+    "x": 444,
+    "y": 75,
+    "width": 64,
+    "height": 98
+  },
+  {
+    "name": "town-hall",
+    "sheet": 1,
+    "x": 0,
+    "y": 232,
+    "width": 109,
+    "height": 112
+  },
+  {
+    "name": "gingerbread-wall",
+    "sheet": 1,
+    "x": 109,
+    "y": 234,
+    "width": 118,
+    "height": 110
+  },
+  {
+    "name": "village-hall",
+    "sheet": 1,
+    "x": 227,
+    "y": 247,
+    "width": 91,
+    "height": 97
+  },
+  {
+    "name": "candy-cane-fence",
+    "sheet": 1,
+    "x": 318,
+    "y": 248,
+    "width": 118,
+    "height": 96
+  },
+  {
+    "name": "resource-silo",
+    "sheet": 1,
+    "x": 436,
+    "y": 266,
+    "width": 75,
+    "height": 78
+  },
+  {
+    "name": "larder",
+    "sheet": 1,
+    "x": 44,
+    "y": 398,
+    "width": 91,
+    "height": 88
+  },
+  {
+    "name": "magic-guild-1",
+    "sheet": 1,
+    "x": 224,
+    "y": 399,
+    "width": 65,
+    "height": 87
+  },
+  {
+    "name": "marketplace",
+    "sheet": 1,
+    "x": 378,
+    "y": 399,
+    "width": 89,
+    "height": 87
+  },
+  {
+    "name": "rock-candy-grotto",
+    "sheet": 2,
+    "x": 0,
+    "y": 36,
+    "width": 107,
+    "height": 113
+  },
+  {
+    "name": "taffy-ranch",
+    "sheet": 2,
+    "x": 108,
+    "y": 41,
+    "width": 112,
+    "height": 108
+  },
+  {
+    "name": "sugarplum-bower",
+    "sheet": 2,
+    "x": 221,
+    "y": 41,
+    "width": 105,
+    "height": 108
+  },
+  {
+    "name": "gingerbread-house",
+    "sheet": 2,
+    "x": 327,
+    "y": 43,
+    "width": 103,
+    "height": 106
+  },
+  {
+    "name": "tavern",
+    "sheet": 2,
+    "x": 431,
+    "y": 65,
+    "width": 79,
+    "height": 84
+  },
+  {
+    "name": "mint-range",
+    "sheet": 2,
+    "x": 0,
+    "y": 219,
+    "width": 112,
+    "height": 110
+  },
+  {
+    "name": "gummy-den",
+    "sheet": 2,
+    "x": 112,
+    "y": 225,
+    "width": 112,
+    "height": 104
+  },
+  {
+    "name": "bakery",
+    "sheet": 2,
+    "x": 224,
+    "y": 244,
+    "width": 71,
+    "height": 85
+  },
+  {
+    "name": "bread-oven",
+    "sheet": 2,
+    "x": 295,
+    "y": 246,
+    "width": 79,
+    "height": 83
+  },
+  {
+    "name": "admiralty",
+    "sheet": 2,
+    "x": 374,
+    "y": 247,
+    "width": 75,
+    "height": 82
+  },
+  {
+    "name": "mint-press",
+    "sheet": 2,
+    "x": 449,
+    "y": 249,
+    "width": 62,
+    "height": 80
+  },
+  {
+    "name": "lighthouse",
+    "sheet": 2,
+    "x": 46,
+    "y": 391,
+    "width": 57,
+    "height": 92
+  },
+  {
+    "name": "pulling-hooks",
+    "sheet": 2,
+    "x": 196,
+    "y": 394,
+    "width": 88,
+    "height": 89
+  },
+  {
+    "name": "shipyard",
+    "sheet": 2,
+    "x": 377,
+    "y": 402,
+    "width": 87,
+    "height": 81
+  }
+]

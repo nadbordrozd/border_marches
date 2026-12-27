@@ -356,6 +356,20 @@ Realm (set `art/sets/town-painted-humans`, site `art/town-sites/humans.json`):
 land 784 x 356, 28 sprites and the hammer sign shared by every faction
 (`public/assets/towns/panorama/plot-sign.png`), 5 calls, US$0.75.
 
+Candy Kingdom (bzc.279, set `art/sets/town-painted-candy`, site
+`art/town-sites/candy.json`): land 784 x 336 (as painted: no sky rows added)
+and 28 sprites, 4 calls, US$0.60. Fresh pastel morning light: a mint
+frosting valley with piped swirls and sprinkles, pale biscuit plots and
+paths, whipped-cream mountains at the left, candyfloss trees at the edges.
+The fort stands on a round jam-and-cream layer cake **right** of the middle
+(the sketch draws it with `crag.layers`), the raspberry syrup river and the
+harbour are at the front **left**: the Realm's composition turned round.
+Its sheets are flat **blue** (`"key": "#0000ff"` in the site, fragment
+`class-town-sheet-blue`): magenta lies next to its pinks and violets, while
+its sprites hold almost no blue. Name every part's colour in a sheet's
+subject: "strawberry-pink roofs" alone turned the Mint Range's mint roof
+and the bakery's mint awning pink (take a, re-rolled).
+
 ### Repainting a faction
 
 1. **Sources**: point the faction's old outputs (`art/sets/town-panorama-<f>`)
@@ -391,7 +405,7 @@ land 784 x 356, 28 sprites and the hammer sign shared by every faction
    twice (reject the second).
 6. `accept` the takes, then `node tools/art/town-painted.mjs outputs <faction>
    <take of sheet 1> <take of sheet 2>` prints the outputs (`crop` the cell,
-   `key` out the magenta, `trim`); `bake`, and copy the sizes into the layout.
+   `key` out the flat colour, `trim`); `bake`, and copy the sizes into the layout.
 7. **Layout**: set `size`, the sprite sizes, and move each slot to where its
    plot was really painted; measure the plot into `plot: [cx, cy, rx, ry]`
    (hover and click on empty ground use it). Buildings at least 24 px from
@@ -494,8 +508,8 @@ calls (US$0.73). Every building has a slot and its own sprite; the full
 town covers the meadow with buildings overlapping like Heroes III's, each
 still readable and hoverable.
 
-Candy Kingdom (bzc.269, set `art/sets/town-panorama-candy`, layout
-`src/assets/panoramas/candy.ts`): the landscape and 28 sprites in 17 calls
+Candy Kingdom (bzc.269, set `art/sets/town-panorama-candy`; repainted by
+bzc.279, see "Painted panoramas"): the landscape and 28 sprites in 17 calls
 (US$1.51), style image the Candy fort town. The ground is **mint frosting**
 under a pink sky with pink and mint gumdrop hills, lollipops and candy
 canes at the edges and a turquoise syrup stream; a pink frosting take was
@@ -636,7 +650,7 @@ For a new faction's first sprites; then repaint them (above).
 | Town-screen backdrop, one per faction | 256 x 224 (shown x2) | `town-backdrops` | `public/assets/towns/backdrops/<faction>.png` | `townBackdrop(faction)` |
 | Painted town panorama of the Realm (bzc.274): landscape and one sprite per building; the plot sign | 784 x 356; sprites 29-105 x 48-129; 26 x 22 | `town-painted-humans` | `public/assets/towns/panorama/humans/{panorama,<building>}.png`, `public/assets/towns/panorama/plot-sign.png` | `panoramaLayout("humans")`, `PLOT_SIGN` |
 | Town panorama: landscape and one sprite per building (the Horde since bzc.268; the Restless since bzc.267; the Deepforge since bzc.270) | 640 x 320; sprites cropped, 31-128 x 54-156 | `town-panorama-goblins`, `town-panorama-undead`, `town-panorama-dwarves` | `public/assets/towns/panorama/<faction>/{panorama,<building>}.png` | `panoramaLayout(faction)`, `panoramaScene` |
-| Town panorama of the Candy Kingdom: landscape and one sprite per building | 640 x 320; sprites cropped, 38-124 x 67-156 | `town-panorama-candy` | `public/assets/towns/panorama/candy/{panorama,<building>}.png` | `panoramaLayout("candy")` |
+| Town panorama of the Candy Kingdom: landscape and one sprite per building (painted, bzc.279) | 784 x 336; sprites cropped, 31-102 x 55-128 | `town-painted-candy` | `public/assets/towns/panorama/candy/{panorama,<building>}.png` | `panoramaLayout("candy")` |
 | Painted town panorama of the Lost World (bzc.281): landscape and one sprite per building | 784 x 350; sprites 48-107 x 43-105 | `town-painted-lost-world` | `public/assets/towns/panorama/lost-world/{panorama,<building>}.png` | `panoramaLayout("lost-world")` |
 
 The lookups are in `src/assets/town-art.ts`; the data lists (building ids per

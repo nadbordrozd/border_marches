@@ -1,0 +1,212 @@
+{
+  "land-a": {
+    "id": "land-a",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "3d23adf2-18c7-4656-ac3f-2108652f7193",
+    "submittedAt": "2026-12-27T00:21:25.807Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/class-town-land-candy.txt",
+          "text": "Repaint reference image 1 as a town-site landscape seen from a high viewpoint, with exactly the same layout: every bare biscuit-crumb plot, the biscuit paths joining them, the round peppermint-tiled square, the syrup river, the candyfloss woods and the layer cake stay in the same places at the same sizes. Every plot is flat, empty, pale biscuit crumb."
+        },
+        {
+          "source": "fragments/town-painted-style-candy.txt",
+          "text": "Richly detailed painterly 16-bit pixel art with many tones and fine pixel clusters, like a classic 1990s fantasy strategy game town screen; fresh clear pastel morning light from the left, soft lilac shadows; no flat colour areas, no thick black outlines."
+        },
+        {
+          "source": "recipe subject",
+          "text": "A sugar valley in pastel morning light: rolling meadow of piped mint frosting #b8ecd0 with #7fcbad shadows, swirls, pink sugar flowers and rainbow sprinkles; pale biscuit paths #e8c48c. Right of the middle a huge round layer cake as the castle hill: straight sides of golden sponge, strawberry jam and cream layers, white icing dripping over the rim, one empty plot on its flat iced top. At the left tall whipped-cream mountains #fffaf4 with lilac shadows, pink gumdrop hills beyond; a row of mint gumdrop trees on the horizon; pink candyfloss trees and lollipops only at the far left and right edges. A glossy raspberry syrup river #dc5c8f with cream foam in the lower left corner. Clear blue sky #8fcdf0 turning pink #ffd0de at the horizon, soft cotton-candy clouds. Empty plots only: no buildings, no people, no text, no frame."
+        }
+      ],
+      "style_image": {
+        "source": "file art/refs/town-panorama/painted-style.png sha256 bcd5be626ab2b8cadf8cddb0997f8b9c73a00174e33ad0cc8eb99b7ec7dab0bf",
+        "usage": "copy only the fine painterly pixel detail and shading; not its colours, not its layout"
+      },
+      "reference_images": [
+        {
+          "source": "file art/refs/town-panorama/candy/sketch.png sha256 c0efb9ea11345f11dc35320cecac4ffa632fc73384e1ca95cccff8fb5bb79a3c",
+          "usage": "Exact layout and colours to follow: keep every biscuit path, bare biscuit plot, the round tiled square, the layer cake, the pink syrup river, the white mountains and the pink woods in the same places"
+        }
+      ],
+      "image_size": {
+        "width": 784,
+        "height": 336
+      },
+      "no_background": false,
+      "seed": 27901,
+      "style_options": {
+        "color_palette": false,
+        "outline": true,
+        "detail": true,
+        "shading": true
+      },
+      "description": "Repaint reference image 1 as a town-site landscape seen from a high viewpoint, with exactly the same layout: every bare biscuit-crumb plot, the biscuit paths joining them, the round peppermint-tiled square, the syrup river, the candyfloss woods and the layer cake stay in the same places at the same sizes. Every plot is flat, empty, pale biscuit crumb. Richly detailed painterly 16-bit pixel art with many tones and fine pixel clusters, like a classic 1990s fantasy strategy game town screen; fresh clear pastel morning light from the left, soft lilac shadows; no flat colour areas, no thick black outlines. A sugar valley in pastel morning light: rolling meadow of piped mint frosting #b8ecd0 with #7fcbad shadows, swirls, pink sugar flowers and rainbow sprinkles; pale biscuit paths #e8c48c. Right of the middle a huge round layer cake as the castle hill: straight sides of golden sponge, strawberry jam and cream layers, white icing dripping over the rim, one empty plot on its flat iced top. At the left tall whipped-cream mountains #fffaf4 with lilac shadows, pink gumdrop hills beyond; a row of mint gumdrop trees on the horizon; pink candyfloss trees and lollipops only at the far left and right edges. A glossy raspberry syrup river #dc5c8f with cream foam in the lower left corner. Clear blue sky #8fcdf0 turning pink #ffd0de at the horizon, soft cotton-candy clouds. Empty plots only: no buildings, no people, no text, no frame."
+    },
+    "at": "2026-12-27T00:22:28.122Z",
+    "usageUsd": 0.15,
+    "candidates": [
+      {
+        "file": "land-a-0.png",
+        "sha256": "0a360080e0a2c4f4177d54c82eedd6ad495caf460e9fab77877024239f971d94",
+        "width": 784,
+        "height": 336
+      }
+    ]
+  },
+  "sheet-1-a": {
+    "id": "sheet-1-a",
+    "status": "DONE",
+    "endpoint": "edit-images-v2",
+    "jobId": "9ae50613-7a4d-4f02-92e8-a77deda680d9",
+    "submittedAt": "2026-12-27T00:22:28.318Z",
+    "request": {
+      "endpoint": "edit-images-v2",
+      "layers": [
+        {
+          "source": "fragments/class-town-sheet-blue.txt",
+          "text": "Repaint every building in this sprite sheet. Keep each building in exactly the same place, size, shape, viewing angle and design, including the small figures and props beside them. Lit walls on the left, cool shaded walls on the right. Keep the background flat pure blue #0000ff with nothing on it: no ground, no grass, no shadows on the background."
+        },
+        {
+          "source": "fragments/town-painted-style-candy.txt",
+          "text": "Richly detailed painterly 16-bit pixel art with many tones and fine pixel clusters, like a classic 1990s fantasy strategy game town screen; fresh clear pastel morning light from the left, soft lilac shadows; no flat colour areas, no thick black outlines."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Baked gingerbread walls with crumb texture and sugar grain, glossy strawberry-pink frosting roofs with thick white icing drips and highlights, twisted red and white candy canes, mint sugar shutters, glittering sugar crystals and translucent jelly, warm glowing windows."
+        }
+      ],
+      "edit_images": [
+        "file art/refs/town-panorama/candy/sheet-1.png sha256 33e5bd6f5d391973aea0e753681d013b1d1a2a4c6641c23fcbdacf527a6e4d19"
+      ],
+      "method": "edit_with_text",
+      "image_size": {
+        "width": 512,
+        "height": 512
+      },
+      "seed": 27911,
+      "no_background": false,
+      "description": "Repaint every building in this sprite sheet. Keep each building in exactly the same place, size, shape, viewing angle and design, including the small figures and props beside them. Lit walls on the left, cool shaded walls on the right. Keep the background flat pure blue #0000ff with nothing on it: no ground, no grass, no shadows on the background. Richly detailed painterly 16-bit pixel art with many tones and fine pixel clusters, like a classic 1990s fantasy strategy game town screen; fresh clear pastel morning light from the left, soft lilac shadows; no flat colour areas, no thick black outlines. Baked gingerbread walls with crumb texture and sugar grain, glossy strawberry-pink frosting roofs with thick white icing drips and highlights, twisted red and white candy canes, mint sugar shutters, glittering sugar crystals and translucent jelly, warm glowing windows."
+    },
+    "at": "2026-12-27T00:23:04.334Z",
+    "usageUsd": 0.15,
+    "candidates": [
+      {
+        "file": "sheet-1-a-0.png",
+        "sha256": "1da280b5b83b0b0093e807c13e499cc0afd0e630d5fee66ec002f534436b8f97",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "file": "sheet-1-a-1.png",
+        "sha256": "1da280b5b83b0b0093e807c13e499cc0afd0e630d5fee66ec002f534436b8f97",
+        "width": 512,
+        "height": 512
+      }
+    ]
+  },
+  "sheet-2-a": {
+    "id": "sheet-2-a",
+    "status": "DONE",
+    "endpoint": "edit-images-v2",
+    "jobId": "34f2ac08-b3f0-436b-955d-29dfb733945e",
+    "submittedAt": "2026-12-27T00:23:04.574Z",
+    "request": {
+      "endpoint": "edit-images-v2",
+      "layers": [
+        {
+          "source": "fragments/class-town-sheet-blue.txt",
+          "text": "Repaint every building in this sprite sheet. Keep each building in exactly the same place, size, shape, viewing angle and design, including the small figures and props beside them. Lit walls on the left, cool shaded walls on the right. Keep the background flat pure blue #0000ff with nothing on it: no ground, no grass, no shadows on the background."
+        },
+        {
+          "source": "fragments/town-painted-style-candy.txt",
+          "text": "Richly detailed painterly 16-bit pixel art with many tones and fine pixel clusters, like a classic 1990s fantasy strategy game town screen; fresh clear pastel morning light from the left, soft lilac shadows; no flat colour areas, no thick black outlines."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Baked gingerbread walls with crumb texture and sugar grain, glossy strawberry-pink frosting roofs with thick white icing drips and highlights, twisted red and white candy canes, mint sugar shutters, glittering sugar crystals and translucent jelly, warm glowing windows."
+        }
+      ],
+      "edit_images": [
+        "file art/refs/town-panorama/candy/sheet-2.png sha256 a376c8ddcc6ff4de0e812b3b5e8a0496d0d4b5a42ab63bf53372ddbdacab2a6d"
+      ],
+      "method": "edit_with_text",
+      "image_size": {
+        "width": 512,
+        "height": 512
+      },
+      "seed": 27912,
+      "no_background": false,
+      "description": "Repaint every building in this sprite sheet. Keep each building in exactly the same place, size, shape, viewing angle and design, including the small figures and props beside them. Lit walls on the left, cool shaded walls on the right. Keep the background flat pure blue #0000ff with nothing on it: no ground, no grass, no shadows on the background. Richly detailed painterly 16-bit pixel art with many tones and fine pixel clusters, like a classic 1990s fantasy strategy game town screen; fresh clear pastel morning light from the left, soft lilac shadows; no flat colour areas, no thick black outlines. Baked gingerbread walls with crumb texture and sugar grain, glossy strawberry-pink frosting roofs with thick white icing drips and highlights, twisted red and white candy canes, mint sugar shutters, glittering sugar crystals and translucent jelly, warm glowing windows."
+    },
+    "at": "2026-12-27T00:23:40.549Z",
+    "usageUsd": 0.15,
+    "candidates": [
+      {
+        "file": "sheet-2-a-0.png",
+        "sha256": "644833fa366265768badead8b41fb6cd598af9c86c743d67e0fb53e0f47c1153",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "file": "sheet-2-a-1.png",
+        "sha256": "644833fa366265768badead8b41fb6cd598af9c86c743d67e0fb53e0f47c1153",
+        "width": 512,
+        "height": 512
+      }
+    ]
+  },
+  "sheet-2-b": {
+    "id": "sheet-2-b",
+    "status": "DONE",
+    "endpoint": "edit-images-v2",
+    "jobId": "ad0e393e-2ee1-4057-88cf-1893af83fff1",
+    "submittedAt": "2026-12-27T00:24:08.019Z",
+    "request": {
+      "endpoint": "edit-images-v2",
+      "layers": [
+        {
+          "source": "fragments/class-town-sheet-blue.txt",
+          "text": "Repaint every building in this sprite sheet. Keep each building in exactly the same place, size, shape, viewing angle and design, including the small figures and props beside them. Lit walls on the left, cool shaded walls on the right. Keep the background flat pure blue #0000ff with nothing on it: no ground, no grass, no shadows on the background."
+        },
+        {
+          "source": "fragments/town-painted-style-candy.txt",
+          "text": "Richly detailed painterly 16-bit pixel art with many tones and fine pixel clusters, like a classic 1990s fantasy strategy game town screen; fresh clear pastel morning light from the left, soft lilac shadows; no flat colour areas, no thick black outlines."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Keep every colour of each building: the open archery stall in the middle row keeps its smooth mint-green #7fd6b5 frosted roof with white icing swirls, the cupcake bakery its mint-green and white striped awning, the pink taffy cowboy his brown hat. Baked gingerbread walls with crumb texture and sugar grain, glossy strawberry-pink frosting on the other roofs with thick white icing drips and highlights, twisted red and white candy canes, mint sugar shutters, glittering sugar crystals and translucent jelly, warm glowing windows."
+        }
+      ],
+      "edit_images": [
+        "file art/refs/town-panorama/candy/sheet-2.png sha256 a376c8ddcc6ff4de0e812b3b5e8a0496d0d4b5a42ab63bf53372ddbdacab2a6d"
+      ],
+      "method": "edit_with_text",
+      "image_size": {
+        "width": 512,
+        "height": 512
+      },
+      "seed": 27913,
+      "no_background": false,
+      "description": "Repaint every building in this sprite sheet. Keep each building in exactly the same place, size, shape, viewing angle and design, including the small figures and props beside them. Lit walls on the left, cool shaded walls on the right. Keep the background flat pure blue #0000ff with nothing on it: no ground, no grass, no shadows on the background. Richly detailed painterly 16-bit pixel art with many tones and fine pixel clusters, like a classic 1990s fantasy strategy game town screen; fresh clear pastel morning light from the left, soft lilac shadows; no flat colour areas, no thick black outlines. Keep every colour of each building: the open archery stall in the middle row keeps its smooth mint-green #7fd6b5 frosted roof with white icing swirls, the cupcake bakery its mint-green and white striped awning, the pink taffy cowboy his brown hat. Baked gingerbread walls with crumb texture and sugar grain, glossy strawberry-pink frosting on the other roofs with thick white icing drips and highlights, twisted red and white candy canes, mint sugar shutters, glittering sugar crystals and translucent jelly, warm glowing windows."
+    },
+    "at": "2026-12-27T00:24:44.654Z",
+    "usageUsd": 0.15,
+    "candidates": [
+      {
+        "file": "sheet-2-b-0.png",
+        "sha256": "581c8d9d1bae0c8166b8c1b4d2a3bbe715e6723573e0a617227e8f0a69f1ca37",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "file": "sheet-2-b-1.png",
+        "sha256": "581c8d9d1bae0c8166b8c1b4d2a3bbe715e6723573e0a617227e8f0a69f1ca37",
+        "width": 512,
+        "height": 512
+      }
+    ]
+  }
+}

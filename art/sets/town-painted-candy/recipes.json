@@ -1,0 +1,695 @@
+{
+  "set": "town-painted-candy",
+  "bead": "border_marches-bzc.279",
+  "class": "towns",
+  "exploration": false,
+  "_doc": "The Candy Kingdom's painted town panorama: one landscape repainted from the layout sketch (art/town-sites/candy.json) and every building repainted in place on two flat blue sheets, cut back into sprites by the outputs (crop, key, trim; printed by tools/art/town-painted.mjs outputs). The method is the Realm's (art/sets/town-painted-humans); the sheets are blue, not magenta, because the sprites are full of pink and violet and hold almost no blue (116 pixels lean to it by more than 40, none by 80). Class contract: docs/art/classes/towns.md, 'Painted panoramas'. Recipes are never edited after generation: add a new id (new seed) instead.",
+  "shared": {
+    "sketch": [
+      {
+        "file": "art/refs/town-panorama/candy/sketch.png",
+        "usage": "Exact layout and colours to follow: keep every biscuit path, bare biscuit plot, the round tiled square, the layer cake, the pink syrup river, the white mountains and the pink woods in the same places"
+      }
+    ],
+    "style": {
+      "file": "art/refs/town-panorama/painted-style.png",
+      "usage": "copy only the fine painterly pixel detail and shading; not its colours, not its layout"
+    },
+    "ownColours": {
+      "color_palette": false,
+      "outline": true,
+      "detail": true,
+      "shading": true
+    },
+    "sheet1": { "file": "art/refs/town-panorama/candy/sheet-1.png" },
+    "sheet2": { "file": "art/refs/town-panorama/candy/sheet-2.png" },
+    "candyBuild": "Baked gingerbread walls with crumb texture and sugar grain, glossy strawberry-pink frosting roofs with thick white icing drips and highlights, twisted red and white candy canes, mint sugar shutters, glittering sugar crystals and translucent jelly, warm glowing windows."
+  },
+  "defaults": {
+    "endpoint": "edit-images-v2",
+    "fragments": ["class-town-sheet-blue", "town-painted-style-candy"],
+    "noBackground": false,
+    "width": 512,
+    "height": 512
+  },
+  "recipes": [
+    {
+      "id": "land-a",
+      "concept": "LANDSCAPE from the sketch",
+      "endpoint": "generate-image-v2",
+      "width": 784,
+      "height": 336,
+      "seed": 27901,
+      "fragments": ["class-town-land-candy", "town-painted-style-candy"],
+      "references": "@sketch",
+      "styleImage": "@style",
+      "styleOptions": "@ownColours",
+      "subject": "A sugar valley in pastel morning light: rolling meadow of piped mint frosting #b8ecd0 with #7fcbad shadows, swirls, pink sugar flowers and rainbow sprinkles; pale biscuit paths #e8c48c. Right of the middle a huge round layer cake as the castle hill: straight sides of golden sponge, strawberry jam and cream layers, white icing dripping over the rim, one empty plot on its flat iced top. At the left tall whipped-cream mountains #fffaf4 with lilac shadows, pink gumdrop hills beyond; a row of mint gumdrop trees on the horizon; pink candyfloss trees and lollipops only at the far left and right edges. A glossy raspberry syrup river #dc5c8f with cream foam in the lower left corner. Clear blue sky #8fcdf0 turning pink #ffd0de at the horizon, soft cotton-candy clouds. Empty plots only: no buildings, no people, no text, no frame."
+    },
+    {
+      "id": "sheet-1-a",
+      "concept": "SHEET 1: fort, guild, halls, clock, stores",
+      "seed": 27911,
+      "edit": "@sheet1",
+      "subject": "@candyBuild"
+    },
+    {
+      "id": "sheet-2-a",
+      "concept": "SHEET 2: dwellings, drills, harbour",
+      "seed": 27912,
+      "edit": "@sheet2",
+      "subject": "@candyBuild"
+    },
+    {
+      "id": "sheet-2-b",
+      "concept": "SHEET 2 again: sheet-2-a turned the Mint Range's mint roof and the bakery's awning pink; every part's colour named",
+      "seed": 27913,
+      "edit": "@sheet2",
+      "subject": "Keep every colour of each building: the open archery stall in the middle row keeps its smooth mint-green #7fd6b5 frosted roof with white icing swirls, the cupcake bakery its mint-green and white striped awning, the pink taffy cowboy his brown hat. Baked gingerbread walls with crumb texture and sugar grain, glossy strawberry-pink frosting on the other roofs with thick white icing drips and highlights, twisted red and white candy canes, mint sugar shutters, glittering sugar crystals and translucent jelly, warm glowing windows."
+    }
+  ],
+  "outputs": [
+    {
+      "path": "public/assets/towns/panorama/candy/panorama.png",
+      "from": "land-a#0",
+      "width": 784,
+      "height": 336
+    },
+    {
+      "path": "public/assets/towns/panorama/candy/magic-guild-4.png",
+      "from": "sheet-1-a#0",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 0,
+          "y": 29,
+          "width": 68,
+          "height": 144
+        },
+        {
+          "op": "key",
+          "colour": "#0000ff"
+        },
+        {
+          "op": "trim"
+        }
+      ],
+      "width": 52,
+      "height": 128
+    },
+    {
+      "path": "public/assets/towns/panorama/candy/magic-guild-3.png",
+      "from": "sheet-1-a#0",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 68,
+          "y": 52,
+          "width": 67,
+          "height": 121
+        },
+        {
+          "op": "key",
+          "colour": "#0000ff"
+        },
+        {
+          "op": "trim"
+        }
+      ],
+      "width": 51,
+      "height": 105
+    },
+    {
+      "path": "public/assets/towns/panorama/candy/sugar-glass-keep.png",
+      "from": "sheet-1-a#0",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 135,
+          "y": 53,
+          "width": 118,
+          "height": 120
+        },
+        {
+          "op": "key",
+          "colour": "#0000ff"
+        },
+        {
+          "op": "trim"
+        }
+      ],
+      "width": 102,
+      "height": 104
+    },
+    {
+      "path": "public/assets/towns/panorama/candy/the-four-oclock.png",
+      "from": "sheet-1-a#0",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 253,
+          "y": 53,
+          "width": 73,
+          "height": 120
+        },
+        {
+          "op": "key",
+          "colour": "#0000ff"
+        },
+        {
+          "op": "trim"
+        }
+      ],
+      "width": 57,
+      "height": 104
+    },
+    {
+      "path": "public/assets/towns/panorama/candy/city-hall.png",
+      "from": "sheet-1-a#0",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 326,
+          "y": 56,
+          "width": 118,
+          "height": 117
+        },
+        {
+          "op": "key",
+          "colour": "#0000ff"
+        },
+        {
+          "op": "trim"
+        }
+      ],
+      "width": 102,
+      "height": 101
+    },
+    {
+      "path": "public/assets/towns/panorama/candy/magic-guild-2.png",
+      "from": "sheet-1-a#0",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 444,
+          "y": 75,
+          "width": 64,
+          "height": 98
+        },
+        {
+          "op": "key",
+          "colour": "#0000ff"
+        },
+        {
+          "op": "trim"
+        }
+      ],
+      "width": 48,
+      "height": 82
+    },
+    {
+      "path": "public/assets/towns/panorama/candy/town-hall.png",
+      "from": "sheet-1-a#0",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 0,
+          "y": 232,
+          "width": 109,
+          "height": 112
+        },
+        {
+          "op": "key",
+          "colour": "#0000ff"
+        },
+        {
+          "op": "trim"
+        }
+      ],
+      "width": 93,
+      "height": 96
+    },
+    {
+      "path": "public/assets/towns/panorama/candy/gingerbread-wall.png",
+      "from": "sheet-1-a#0",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 109,
+          "y": 234,
+          "width": 118,
+          "height": 110
+        },
+        {
+          "op": "key",
+          "colour": "#0000ff"
+        },
+        {
+          "op": "trim"
+        }
+      ],
+      "width": 102,
+      "height": 94
+    },
+    {
+      "path": "public/assets/towns/panorama/candy/village-hall.png",
+      "from": "sheet-1-a#0",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 227,
+          "y": 247,
+          "width": 91,
+          "height": 97
+        },
+        {
+          "op": "key",
+          "colour": "#0000ff"
+        },
+        {
+          "op": "trim"
+        }
+      ],
+      "width": 75,
+      "height": 81
+    },
+    {
+      "path": "public/assets/towns/panorama/candy/candy-cane-fence.png",
+      "from": "sheet-1-a#0",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 318,
+          "y": 248,
+          "width": 118,
+          "height": 96
+        },
+        {
+          "op": "key",
+          "colour": "#0000ff"
+        },
+        {
+          "op": "trim"
+        }
+      ],
+      "width": 102,
+      "height": 80
+    },
+    {
+      "path": "public/assets/towns/panorama/candy/resource-silo.png",
+      "from": "sheet-1-a#0",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 436,
+          "y": 266,
+          "width": 75,
+          "height": 78
+        },
+        {
+          "op": "key",
+          "colour": "#0000ff"
+        },
+        {
+          "op": "trim"
+        }
+      ],
+      "width": 59,
+      "height": 62
+    },
+    {
+      "path": "public/assets/towns/panorama/candy/larder.png",
+      "from": "sheet-1-a#0",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 44,
+          "y": 398,
+          "width": 91,
+          "height": 88
+        },
+        {
+          "op": "key",
+          "colour": "#0000ff"
+        },
+        {
+          "op": "trim"
+        }
+      ],
+      "width": 65,
+      "height": 62
+    },
+    {
+      "path": "public/assets/towns/panorama/candy/magic-guild-1.png",
+      "from": "sheet-1-a#0",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 224,
+          "y": 399,
+          "width": 65,
+          "height": 87
+        },
+        {
+          "op": "key",
+          "colour": "#0000ff"
+        },
+        {
+          "op": "trim"
+        }
+      ],
+      "width": 39,
+      "height": 61
+    },
+    {
+      "path": "public/assets/towns/panorama/candy/marketplace.png",
+      "from": "sheet-1-a#0",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 378,
+          "y": 399,
+          "width": 89,
+          "height": 87
+        },
+        {
+          "op": "key",
+          "colour": "#0000ff"
+        },
+        {
+          "op": "trim"
+        }
+      ],
+      "width": 63,
+      "height": 61
+    },
+    {
+      "path": "public/assets/towns/panorama/candy/rock-candy-grotto.png",
+      "from": "sheet-2-b#0",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 0,
+          "y": 36,
+          "width": 107,
+          "height": 113
+        },
+        {
+          "op": "key",
+          "colour": "#0000ff"
+        },
+        {
+          "op": "trim"
+        }
+      ],
+      "width": 97,
+      "height": 103
+    },
+    {
+      "path": "public/assets/towns/panorama/candy/taffy-ranch.png",
+      "from": "sheet-2-b#0",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 108,
+          "y": 41,
+          "width": 112,
+          "height": 108
+        },
+        {
+          "op": "key",
+          "colour": "#0000ff"
+        },
+        {
+          "op": "trim"
+        }
+      ],
+      "width": 102,
+      "height": 98
+    },
+    {
+      "path": "public/assets/towns/panorama/candy/sugarplum-bower.png",
+      "from": "sheet-2-b#0",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 221,
+          "y": 41,
+          "width": 105,
+          "height": 108
+        },
+        {
+          "op": "key",
+          "colour": "#0000ff"
+        },
+        {
+          "op": "trim"
+        }
+      ],
+      "width": 95,
+      "height": 98
+    },
+    {
+      "path": "public/assets/towns/panorama/candy/gingerbread-house.png",
+      "from": "sheet-2-b#0",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 327,
+          "y": 43,
+          "width": 103,
+          "height": 106
+        },
+        {
+          "op": "key",
+          "colour": "#0000ff"
+        },
+        {
+          "op": "trim"
+        }
+      ],
+      "width": 93,
+      "height": 96
+    },
+    {
+      "path": "public/assets/towns/panorama/candy/tavern.png",
+      "from": "sheet-2-b#0",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 431,
+          "y": 65,
+          "width": 79,
+          "height": 84
+        },
+        {
+          "op": "key",
+          "colour": "#0000ff"
+        },
+        {
+          "op": "trim"
+        }
+      ],
+      "width": 69,
+      "height": 66
+    },
+    {
+      "path": "public/assets/towns/panorama/candy/mint-range.png",
+      "from": "sheet-2-b#0",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 0,
+          "y": 219,
+          "width": 112,
+          "height": 110
+        },
+        {
+          "op": "key",
+          "colour": "#0000ff"
+        },
+        {
+          "op": "trim"
+        }
+      ],
+      "width": 98,
+      "height": 96
+    },
+    {
+      "path": "public/assets/towns/panorama/candy/gummy-den.png",
+      "from": "sheet-2-b#0",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 112,
+          "y": 225,
+          "width": 112,
+          "height": 104
+        },
+        {
+          "op": "key",
+          "colour": "#0000ff"
+        },
+        {
+          "op": "trim"
+        }
+      ],
+      "width": 98,
+      "height": 90
+    },
+    {
+      "path": "public/assets/towns/panorama/candy/bakery.png",
+      "from": "sheet-2-b#0",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 224,
+          "y": 244,
+          "width": 71,
+          "height": 85
+        },
+        {
+          "op": "key",
+          "colour": "#0000ff"
+        },
+        {
+          "op": "trim"
+        }
+      ],
+      "width": 57,
+      "height": 71
+    },
+    {
+      "path": "public/assets/towns/panorama/candy/bread-oven.png",
+      "from": "sheet-2-b#0",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 295,
+          "y": 246,
+          "width": 79,
+          "height": 83
+        },
+        {
+          "op": "key",
+          "colour": "#0000ff"
+        },
+        {
+          "op": "trim"
+        }
+      ],
+      "width": 65,
+      "height": 69
+    },
+    {
+      "path": "public/assets/towns/panorama/candy/admiralty.png",
+      "from": "sheet-2-b#0",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 374,
+          "y": 247,
+          "width": 75,
+          "height": 82
+        },
+        {
+          "op": "key",
+          "colour": "#0000ff"
+        },
+        {
+          "op": "trim"
+        }
+      ],
+      "width": 61,
+      "height": 68
+    },
+    {
+      "path": "public/assets/towns/panorama/candy/mint-press.png",
+      "from": "sheet-2-b#0",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 449,
+          "y": 249,
+          "width": 62,
+          "height": 80
+        },
+        {
+          "op": "key",
+          "colour": "#0000ff"
+        },
+        {
+          "op": "trim"
+        }
+      ],
+      "width": 48,
+      "height": 66
+    },
+    {
+      "path": "public/assets/towns/panorama/candy/lighthouse.png",
+      "from": "sheet-2-b#0",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 46,
+          "y": 391,
+          "width": 57,
+          "height": 92
+        },
+        {
+          "op": "key",
+          "colour": "#0000ff"
+        },
+        {
+          "op": "trim"
+        }
+      ],
+      "width": 31,
+      "height": 69
+    },
+    {
+      "path": "public/assets/towns/panorama/candy/pulling-hooks.png",
+      "from": "sheet-2-b#0",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 196,
+          "y": 394,
+          "width": 88,
+          "height": 89
+        },
+        {
+          "op": "key",
+          "colour": "#0000ff"
+        },
+        {
+          "op": "trim"
+        }
+      ],
+      "width": 62,
+      "height": 63
+    },
+    {
+      "path": "public/assets/towns/panorama/candy/shipyard.png",
+      "from": "sheet-2-b#0",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 377,
+          "y": 402,
+          "width": 87,
+          "height": 81
+        },
+        {
+          "op": "key",
+          "colour": "#0000ff"
+        },
+        {
+          "op": "trim"
+        }
+      ],
+      "width": 61,
+      "height": 55
+    }
+  ]
+}

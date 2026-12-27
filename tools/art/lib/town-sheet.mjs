@@ -2,10 +2,11 @@
 // edit-images-v2, and cutting the repainted sheets back into sprites (bead
 // border_marches-bzc.274). Sprites are packed at their final size, so the
 // repainted pixels are used as they come.
-import { blank, composite, shrink } from "./png.mjs";
+import { blank, composite, parseColour, shrink } from "./png.mjs";
 
 export const SHEET = 512;
-export const KEY = [255, 0, 255, 255];
+/** The flat background of a sheet, unless the site names its own `key`. */
+export const KEY = "#ff00ff";
 /** Half the least gap between two sprites: a cell's margin. */
 const MARGIN = 5;
 
@@ -36,7 +37,7 @@ export function packSheets(site, load) {
     }
     const height = shelves.reduce((h, s) => h + s.height, 0);
     if (height > SHEET) throw new Error(`sheet ${n + 1}: its sprites need ${height} px of ${SHEET}; move some to another sheet`);
-    const out = blank(SHEET, SHEET, KEY);
+    const out = blank(SHEET, SHEET, parseColour(site.key ?? KEY));
     const gapY = Math.floor((SHEET - height) / shelves.length);
     let y = Math.floor(gapY / 2);
     for (const shelf of shelves) {
@@ -58,5 +59,5 @@ export function packSheets(site, load) {
   return { sheets, cells };
 }
 
-/** The output steps that cut one repainted cell back into a sprite. */
-export const cutSteps = (cell) => [{ op: "crop", x: cell.x, y: cell.y, width: cell.width, height: cell.height }, { op: "key" }, { op: "trim" }];
+/** The output steps that cut one repainted cell back into a sprite (`key`: the site's own background colour). */
+export const cutSteps = (cell, key) => [{ op: "crop", x: cell.x, y: cell.y, width: cell.width, height: cell.height }, key === undefined ? { op: "key" } : { op: "key", colour: key }, { op: "trim" }];

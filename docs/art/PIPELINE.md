@@ -73,8 +73,8 @@ the subject, then `Must not include: <negatives>` (no endpoint honours a
 separate negative field). Output steps: `crop {x,y,width,height}`,
 `scale {factor}` (nearest), `downscale {factor}` (pixel-art aware),
 `edits {pixels: [[x,y,"#rrggbb"|"transparent"]]}`, `plate {size,scale,background}`,
-`pad {width,height,anchor}`, `flipX`, `key {cut,spill,speck}` (cuts a sprite out
-of flat magenta: hard alpha, no pink edge, violets kept), `trim` (to the opaque
+`pad {width,height,anchor}`, `flipX`, `key {colour,cut,spill,speck}` (cuts a sprite out
+of flat magenta, or `colour`: hard alpha, no pink edge, violets kept), `trim` (to the opaque
 box), `stretchRows {from,to,add}` (repeats sky rows). Only PNG outputs are derived.
 
 ## PixelLab endpoints (v2, `https://api.pixellab.ai/v2`, docs at `/v2/llms.txt`)

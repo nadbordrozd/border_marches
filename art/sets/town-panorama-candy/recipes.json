@@ -201,13 +201,13 @@
   ],
   "outputs": [
     {
-      "path": "public/assets/towns/panorama/candy/panorama.png",
+      "path": "art/refs/town-panorama/candy/sprites/panorama.png",
       "from": "pano-mint-a#0",
       "width": 640,
       "height": 320
     },
     {
-      "path": "public/assets/towns/panorama/candy/candy-cane-fence.png",
+      "path": "art/refs/town-panorama/candy/sprites/candy-cane-fence.png",
       "from": "fence-b#2",
       "steps": [
         {
@@ -222,7 +222,7 @@
       "height": 98
     },
     {
-      "path": "public/assets/towns/panorama/candy/gingerbread-wall.png",
+      "path": "art/refs/town-panorama/candy/sprites/gingerbread-wall.png",
       "from": "fort-a#1",
       "steps": [
         {
@@ -237,7 +237,7 @@
       "height": 115
     },
     {
-      "path": "public/assets/towns/panorama/candy/sugar-glass-keep.png",
+      "path": "art/refs/town-panorama/candy/sprites/sugar-glass-keep.png",
       "from": "fort-a#2",
       "steps": [
         {
@@ -252,7 +252,7 @@
       "height": 127
     },
     {
-      "path": "public/assets/towns/panorama/candy/the-four-oclock.png",
+      "path": "art/refs/town-panorama/candy/sprites/the-four-oclock.png",
       "from": "spec-a#2",
       "steps": [
         {
@@ -267,7 +267,7 @@
       "height": 127
     },
     {
-      "path": "public/assets/towns/panorama/candy/magic-guild-1.png",
+      "path": "art/refs/town-panorama/candy/sprites/magic-guild-1.png",
       "from": "guild-a#0",
       "steps": [
         {
@@ -282,7 +282,7 @@
       "height": 74
     },
     {
-      "path": "public/assets/towns/panorama/candy/magic-guild-2.png",
+      "path": "art/refs/town-panorama/candy/sprites/magic-guild-2.png",
       "from": "guild-a#1",
       "steps": [
         {
@@ -297,7 +297,7 @@
       "height": 100
     },
     {
-      "path": "public/assets/towns/panorama/candy/magic-guild-3.png",
+      "path": "art/refs/town-panorama/candy/sprites/magic-guild-3.png",
       "from": "guild-a#2",
       "steps": [
         {
@@ -312,7 +312,7 @@
       "height": 128
     },
     {
-      "path": "public/assets/towns/panorama/candy/magic-guild-4.png",
+      "path": "art/refs/town-panorama/candy/sprites/magic-guild-4.png",
       "from": "guild-b#0",
       "steps": [
         {
@@ -327,7 +327,7 @@
       "height": 156
     },
     {
-      "path": "public/assets/towns/panorama/candy/village-hall.png",
+      "path": "art/refs/town-panorama/candy/sprites/village-hall.png",
       "from": "hall-a#0",
       "steps": [
         {
@@ -342,7 +342,7 @@
       "height": 99
     },
     {
-      "path": "public/assets/towns/panorama/candy/town-hall.png",
+      "path": "art/refs/town-panorama/candy/sprites/town-hall.png",
       "from": "hall-a#1",
       "steps": [
         {
@@ -357,7 +357,7 @@
       "height": 117
     },
     {
-      "path": "public/assets/towns/panorama/candy/city-hall.png",
+      "path": "art/refs/town-panorama/candy/sprites/city-hall.png",
       "from": "hall-a#3",
       "steps": [
         {
@@ -372,7 +372,7 @@
       "height": 123
     },
     {
-      "path": "public/assets/towns/panorama/candy/marketplace.png",
+      "path": "art/refs/town-panorama/candy/sprites/marketplace.png",
       "from": "econ-a#2",
       "steps": [
         {
@@ -387,7 +387,7 @@
       "height": 74
     },
     {
-      "path": "public/assets/towns/panorama/candy/resource-silo.png",
+      "path": "art/refs/town-panorama/candy/sprites/resource-silo.png",
       "from": "econ-a#1",
       "steps": [
         {
@@ -402,7 +402,7 @@
       "height": 76
     },
     {
-      "path": "public/assets/towns/panorama/candy/tavern.png",
+      "path": "art/refs/town-panorama/candy/sprites/tavern.png",
       "from": "econ-b#0",
       "steps": [
         {
@@ -417,7 +417,7 @@
       "height": 90
     },
     {
-      "path": "public/assets/towns/panorama/candy/bakery.png",
+      "path": "art/refs/town-panorama/candy/sprites/bakery.png",
       "from": "econ-b#1",
       "steps": [
         {
@@ -432,7 +432,7 @@
       "height": 86
     },
     {
-      "path": "public/assets/towns/panorama/candy/larder.png",
+      "path": "art/refs/town-panorama/candy/sprites/larder.png",
       "from": "larder-b#2",
       "steps": [
         {
@@ -447,7 +447,7 @@
       "height": 76
     },
     {
-      "path": "public/assets/towns/panorama/candy/gingerbread-house.png",
+      "path": "art/refs/town-panorama/candy/sprites/gingerbread-house.png",
       "from": "dwell-a#0",
       "steps": [
         {
@@ -462,7 +462,7 @@
       "height": 117
     },
     {
-      "path": "public/assets/towns/panorama/candy/bread-oven.png",
+      "path": "art/refs/town-panorama/candy/sprites/bread-oven.png",
       "from": "drill-a#2",
       "steps": [
         {
@@ -477,7 +477,7 @@
       "height": 84
     },
     {
-      "path": "public/assets/towns/panorama/candy/mint-range.png",
+      "path": "art/refs/town-panorama/candy/sprites/mint-range.png",
       "from": "dwell-b#2",
       "steps": [
         {
@@ -492,7 +492,7 @@
       "height": 117
     },
     {
-      "path": "public/assets/towns/panorama/candy/mint-press.png",
+      "path": "art/refs/town-panorama/candy/sprites/mint-press.png",
       "from": "drill-a#1",
       "steps": [
         {
@@ -507,7 +507,7 @@
       "height": 80
     },
     {
-      "path": "public/assets/towns/panorama/candy/taffy-ranch.png",
+      "path": "art/refs/town-panorama/candy/sprites/taffy-ranch.png",
       "from": "dwell-b#3",
       "steps": [
         {
@@ -522,7 +522,7 @@
       "height": 120
     },
     {
-      "path": "public/assets/towns/panorama/candy/pulling-hooks.png",
+      "path": "art/refs/town-panorama/candy/sprites/pulling-hooks.png",
       "from": "drill-b#0",
       "steps": [
         {
@@ -537,7 +537,7 @@
       "height": 77
     },
     {
-      "path": "public/assets/towns/panorama/candy/sugarplum-bower.png",
+      "path": "art/refs/town-panorama/candy/sprites/sugarplum-bower.png",
       "from": "dwell-c#2",
       "steps": [
         {
@@ -552,7 +552,7 @@
       "height": 119
     },
     {
-      "path": "public/assets/towns/panorama/candy/gummy-den.png",
+      "path": "art/refs/town-panorama/candy/sprites/gummy-den.png",
       "from": "dwell-c#1",
       "steps": [
         {
@@ -567,7 +567,7 @@
       "height": 110
     },
     {
-      "path": "public/assets/towns/panorama/candy/rock-candy-grotto.png",
+      "path": "art/refs/town-panorama/candy/sprites/rock-candy-grotto.png",
       "from": "dwell-a#3",
       "steps": [
         {
@@ -582,7 +582,7 @@
       "height": 125
     },
     {
-      "path": "public/assets/towns/panorama/candy/shipyard.png",
+      "path": "art/refs/town-panorama/candy/sprites/shipyard.png",
       "from": "drill-b#1",
       "steps": [
         {
@@ -597,7 +597,7 @@
       "height": 67
     },
     {
-      "path": "public/assets/towns/panorama/candy/admiralty.png",
+      "path": "art/refs/town-panorama/candy/sprites/admiralty.png",
       "from": "harbour-a#2",
       "steps": [
         {
@@ -612,7 +612,7 @@
       "height": 83
     },
     {
-      "path": "public/assets/towns/panorama/candy/lighthouse.png",
+      "path": "art/refs/town-panorama/candy/sprites/lighthouse.png",
       "from": "harbour-a#1",
       "steps": [
         {

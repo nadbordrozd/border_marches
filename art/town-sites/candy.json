@@ -1,0 +1,87 @@
+{
+  "faction": "candy",
+  "set": "town-painted-candy",
+  "_doc": "The Candy Kingdom's town site (bead border_marches-bzc.279): what the layout sketch draws and how the building sheets are packed; the fields are those of humans.json. The fort's crag is a layer cake right of the middle (`layers`, `sag`), the syrup river crosses the front left corner. The sheets stand on flat blue (`key`), the one pure colour these pink, violet, mint and red sprites hardly use.",
+  "scale": 0.82,
+  "key": "#0000ff",
+  "sheets": [
+    [
+      "candy-cane-fence", "gingerbread-wall", "sugar-glass-keep", "magic-guild-1", "magic-guild-2", "magic-guild-3", "magic-guild-4",
+      "village-hall", "town-hall", "city-hall", "the-four-oclock", "resource-silo", "marketplace", "larder"
+    ],
+    [
+      "gingerbread-house", "bread-oven", "mint-range", "mint-press", "taffy-ranch", "pulling-hooks", "sugarplum-bower", "gummy-den",
+      "rock-candy-grotto", "tavern", "bakery", "shipyard", "admiralty", "lighthouse"
+    ]
+  ],
+  "size": [784, 336],
+  "seed": 279,
+  "horizon": 102,
+  "haze": "#f6dfe8",
+  "sky": ["#7cc4ee", "#a6daf4", "#d3ecf6", "#fbe3ea", "#ffc9da"],
+  "ridges": [
+    { "p": [[0, 70], [110, 74], [330, 62], [440, 76], [540, 60], [640, 72], [720, 58], [784, 66]], "colours": ["#f0bcd6", "#d79bc6"] },
+    { "p": [[0, 58], [34, 40], [70, 54], [118, 14], [150, 38], [176, 30], [222, 62], [268, 48], [318, 74], [372, 90], [784, 104]], "colours": ["#f3dcd8", "#c3a6d2", "#fffaf4"], "snow": 34 },
+    { "p": [[0, 96], [90, 86], [210, 94], [330, 86], [450, 94], [590, 84], [700, 90], [784, 82]], "colours": ["#a9dcc4", "#86c5b0"] }
+  ],
+  "ground": ["#c3efd6", "#9fdfc0", "#7fcbad"],
+  "dirt": ["#efd09a", "#dfb577", "#a9743f"],
+  "paving": ["#fff1ee", "#e58fb0"],
+  "crag": {
+    "poly": [[404, 132], [409, 125], [424, 118], [447, 113], [476, 110], [508, 109], [540, 110], [569, 113], [592, 118], [607, 125], [612, 132], [612, 178], [607, 185], [592, 192], [569, 197], [540, 200], [508, 201], [476, 200], [447, 197], [424, 192], [409, 185], [404, 178]],
+    "top": [[612, 132], [607, 139], [592, 146], [569, 151], [540, 154], [508, 155], [476, 154], [447, 151], [424, 146], [409, 139], [404, 132], [409, 125], [424, 118], [447, 113], [476, 110], [508, 109], [540, 110], [569, 113], [592, 118], [607, 125]],
+    "face": ["#f0cf9b", "#d9a566", "#b47a43"],
+    "grass": ["#fff6ee", "#fbd3e0"],
+    "layers": [["#fff6ee", 52], ["#e2b073", 12], ["#e4709f", 5], ["#fff6ee", 4], ["#d9a566", 13], ["#fbd3e0", 20]],
+    "sag": 22
+  },
+  "square": [412, 240, 56, 19],
+  "roads": [
+    { "w": 11, "p": [[508, 344], [496, 306], [462, 276], [418, 242]] },
+    { "w": 6, "p": [[424, 236], [462, 214], [550, 209], [626, 196], [638, 164], [612, 140], [560, 134]] },
+    { "w": 6, "p": [[396, 232], [372, 200], [372, 158]] },
+    { "w": 5, "p": [[372, 178], [300, 176], [280, 150]] },
+    { "w": 5, "p": [[300, 178], [220, 176], [180, 150]] },
+    { "w": 5, "p": [[222, 176], [150, 178], [90, 154]] },
+    { "w": 7, "p": [[380, 238], [326, 224], [250, 223], [166, 238], [82, 232]] },
+    { "w": 7, "p": [[446, 238], [546, 227], [626, 226], [712, 236]] },
+    { "w": 5, "p": [[626, 192], [670, 176], [676, 154]] },
+    { "w": 7, "p": [[500, 310], [420, 306], [312, 304]] },
+    { "w": 7, "p": [[500, 310], [586, 306], [676, 308]] },
+    { "w": 5, "p": [[250, 232], [236, 262], [222, 288]] }
+  ],
+  "plots": [
+    ["fort", 508, 144, 100],
+    ["rock-candy-grotto", 84, 158, 97],
+    ["guild", 180, 152, 54],
+    ["hall", 282, 157, 101],
+    ["four-oclock", 372, 160, 58],
+    ["sugarplum-bower", 678, 160, 95],
+    ["taffy-ranch", 82, 238, 101],
+    ["pulling-hooks", 166, 242, 62],
+    ["tavern", 249, 227, 69],
+    ["bakery", 326, 227, 57],
+    ["larder", 548, 230, 65],
+    ["silo", 628, 229, 60],
+    ["gummy-den", 712, 241, 97],
+    ["admiralty", 212, 298, 61],
+    ["gingerbread-house", 300, 313, 93],
+    ["bread-oven", 386, 315, 65],
+    ["mint-range", 602, 313, 98],
+    ["mint-press", 692, 316, 52]
+  ],
+  "river": {
+    "w": 22,
+    "p": [[-30, 264], [36, 282], [96, 300], [142, 320], [178, 352]],
+    "water": ["#ffb3cd", "#dc5c8f"],
+    "bank": "#fff1e4"
+  },
+  "treeline": { "from": 0, "to": 784, "y": 104, "gap": 13, "h": 22, "skip": [[392, 624]], "colours": ["#9fe0c4", "#63b79a", "#3f8f7e"] },
+  "woods": [
+    { "x": 6, "y": 190, "rx": 26, "ry": 56, "n": 12, "gap": 18, "h": 36, "colours": ["#ffd7e6", "#f3a0c6", "#c4649f", "#fff1e4"] },
+    { "x": 776, "y": 190, "rx": 26, "ry": 60, "n": 12, "gap": 18, "h": 36, "colours": ["#ffd7e6", "#f3a0c6", "#c4649f", "#fff1e4"] },
+    { "x": 764, "y": 312, "rx": 30, "ry": 34, "n": 9, "gap": 17, "h": 36, "colours": ["#ffd7e6", "#f3a0c6", "#c4649f", "#fff1e4"] },
+    { "x": 200, "y": 114, "rx": 170, "ry": 9, "n": 13, "gap": 18, "h": 24, "colours": ["#ffd7e6", "#f3a0c6", "#c4649f", "#fff1e4"] },
+    { "x": 706, "y": 114, "rx": 80, "ry": 9, "n": 7, "gap": 18, "h": 24, "colours": ["#ffd7e6", "#f3a0c6", "#c4649f", "#fff1e4"] }
+  ]
+}

@@ -8,7 +8,8 @@
 //       -> art/refs/town-panorama/<faction>/sketch.png, the land's reference
 //   node tools/art/town-painted.mjs pack <faction>
 //       packs the faction's old sprites (art/refs/town-panorama/<faction>/
-//       sprites/) at their final size on flat #ff00ff, 512 x 512 a sheet
+//       sprites/) at their final size on flat #ff00ff (or the site's `key`),
+//       512 x 512 a sheet
 //       -> sheet-<n>.png and sheets.json (each sprite's cell)
 //   node tools/art/town-painted.mjs outputs <faction> <take-of-sheet-1> [<take-of-sheet-2> ...]
 //       prints the recipe outputs that cut the repainted sheets back into
@@ -76,7 +77,7 @@ try {
     const out = cells.map((cell) => {
       const take = rest[cell.sheet - 1];
       if (take === undefined) throw new Error(`no take given for sheet ${cell.sheet}`);
-      const steps = cutSteps(cell);
+      const steps = cutSteps(cell, site(faction).key);
       const { width, height } = deriveSteps(master(take), steps);
       return { path: `public/assets/towns/panorama/${faction}/${cell.name}.png`, from: take, steps, width, height };
     });

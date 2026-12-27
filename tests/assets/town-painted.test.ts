@@ -39,4 +39,25 @@ describe("the key step", () => {
       inner: [122, 79, 181, 255],
     });
   });
+
+  it("keys out another flat colour, keeping hot pink (bzc.279)", () => {
+    const out = node(
+      "--input-type=module",
+      "-e",
+      `import { blank, parseColour } from "./tools/art/lib/png.mjs";
+       import { derive } from "./tools/art/lib/steps.mjs";
+       const r = blank(10, 10, [0, 0, 255, 255]);
+       const put = (x, y, c) => r.data.set(parseColour(c), (y * 10 + x) * 4);
+       for (let y = 2; y < 8; y += 1) for (let x = 2; x < 8; x += 1) put(x, y, "#ff3cd0");
+       put(2, 4, "#40408c");
+       const s = derive(r, [{ op: "key", colour: "#0000ff" }, { op: "trim" }]);
+       const at = (x, y) => [...s.data.subarray((y * s.width + x) * 4, (y * s.width + x) * 4 + 4)];
+       console.log(JSON.stringify({ size: [s.width, s.height], edge: at(0, 2), rim: at(0, 0) }));`,
+    );
+    expect(JSON.parse(out)).toEqual({
+      size: [6, 6],
+      edge: [64, 64, 64, 255],
+      rim: [255, 60, 208, 255],
+    });
+  });
 });

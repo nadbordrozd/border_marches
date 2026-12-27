@@ -359,13 +359,19 @@ export function alphaBounds(raster) {
  * is background; one beside the background that still leans to magenta by
  * `spill` has the magenta taken out of it (its outline stays dark). Loose
  * specks of up to `speck` pixels are dropped. True violets survive: they
- * lean far less than `cut`.
+ * lean far less than `cut`. `colour` names another flat background made of
+ * full and empty channels (#0000ff for a town full of pinks): the lean is
+ * then its full channels over its empty ones.
  */
-export function keyColour(src, { cut = 110, spill = 22, speck = 12 } = {}) {
+export function keyColour(src, { colour = "#ff00ff", cut = 110, spill = 22, speck = 12 } = {}) {
   const { width: w, height: h } = src;
   const out = { width: w, height: h, data: new Uint8Array(src.data) };
   const d = out.data;
-  const lean = (i) => Math.min(d[i], d[i + 2]) - d[i + 1];
+  const channels = parseColour(colour).slice(0, 3);
+  const full = [0, 1, 2].filter((c) => channels[c] === 255);
+  const empty = [0, 1, 2].filter((c) => channels[c] === 0);
+  if (full.length === 0 || empty.length === 0 || full.length + empty.length !== 3) throw new Error(`key: ${colour} is not a full, pure colour`);
+  const lean = (i) => Math.min(...full.map((c) => d[i + c])) - Math.max(...empty.map((c) => d[i + c]));
   for (let i = 0; i < d.length; i += 4) {
     if (d[i + 3] < 128 || lean(i) > cut) d.fill(0, i, i + 4);
     else d[i + 3] = 255;
@@ -383,8 +389,7 @@ export function keyColour(src, { cut = 110, spill = 22, speck = 12 } = {}) {
     const i = k * 4;
     const m = lean(i);
     if (clear[k] || m <= spill || !around(k % w, Math.floor(k / w)).some((n) => clear[n])) continue;
-    d[i] -= m;
-    d[i + 2] -= m;
+    for (const c of full) d[i + c] -= m;
   }
   // Loose specks.
   const seen = new Uint8Array(clear);

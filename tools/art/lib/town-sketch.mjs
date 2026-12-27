@@ -113,6 +113,17 @@ export function drawSketch(site) {
     }
   }
   const crag = site.crag ? { ...site.crag, face: cols(site.crag.face), grass: cols(site.crag.grass) } : null;
+  // A cake instead of cracked rock: `layers` ([colour, rows], top down, repeating), curving down by `sag` rows at the middle.
+  const layers = (crag?.layers ?? []).map(([colour, rows]) => ({ colour: parseColour(colour), rows }));
+  const span = layers.reduce((sum, l) => sum + l.rows, 0);
+  const cake = span === 0 ? null : (x, y) => {
+    const xs = crag.poly.map((p) => p[0]);
+    const [left, right] = [Math.min(...xs), Math.max(...xs)];
+    const off = (x - (left + right) / 2) / ((right - left) / 2);
+    let row = y - Math.min(...crag.top.map((p) => p[1])) + (crag.sag ?? 0) * off * off + (noise(x / 7, 5, seed + 81) - 0.5) * 3;
+    row = ((row % span) + span) % span;
+    return layers.find((l) => (row -= l.rows) < 0).colour;
+  };
   const isWater = (x, y) => river !== null && toLine(x, y, river.line, 1.35) < river.w * (0.55 + 0.45 * ((y - site.horizon) / (H - site.horizon)));
   const onSite = (x, y, m) => plots.some((p) => Math.hypot((x - p.cx) / (p.rx + m), (y - p.cy) / (p.ry + m)) < 1) || roads.some((r) => toLine(x, y, r.line, 1.5) < r.w + m);
   for (let x = 0; x < W; x += 1)
@@ -125,6 +136,7 @@ export function drawSketch(site) {
       if (inCrag && !inside(x, y, crag.top)) {
         const crack = noise(x / 6, y / 26, seed + 80);
         c = crack > 0.62 ? crag.face[0] : crack > 0.38 ? crag.face[1] : crag.face[2];
+        if (cake) c = cake(x, y);
       } else if (inCrag) c = crag.grass[patch > 0.5 ? 0 : 1];
       const rough = (noise(x / 8, y / 5, seed + 9) - 0.5) * 6;
       const plot = Math.min(...plots.map((p) => (Math.hypot((x - p.cx) / p.rx, (y - p.cy) / p.ry) - 1) * p.ry), Infinity);

@@ -1,0 +1,37 @@
+{
+  "land-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "follows the sketch plot for plot; a jam-and-cream layer cake for the fort, whipped-cream mountains, piped mint swirls, a foaming raspberry syrup river; pastel morning light, nothing like the Realm's valley",
+    "at": "2026-12-27T00:25:30.549Z"
+  },
+  "sheet-1-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "every building repainted in place: crumbed gingerbread, glossy icing, lit windows; guild levels 1-4 stay one growing macaron spire, the halls one growing cake",
+    "at": "2026-12-27T00:25:30.619Z"
+  },
+  "sheet-1-a#1": {
+    "verdict": "REJECTED",
+    "notes": "identical to candidate 0",
+    "at": "2026-12-27T00:25:30.688Z"
+  },
+  "sheet-2-a#0": {
+    "verdict": "REJECTED",
+    "notes": "beautiful, but the Mint Range's mint roof and the bakery's mint awning came back pink and red, and the taffy wrangler blurs",
+    "at": "2026-12-27T00:25:30.757Z"
+  },
+  "sheet-2-a#1": {
+    "verdict": "REJECTED",
+    "notes": "identical to candidate 0",
+    "at": "2026-12-27T00:25:30.822Z"
+  },
+  "sheet-2-b#0": {
+    "verdict": "ACCEPTED",
+    "notes": "every dwelling repainted in place with its creature readable and its own colours: mint range and awning, pink wrangler in a brown hat, sugarplum purple on the fairy only",
+    "at": "2026-12-27T00:25:30.889Z"
+  },
+  "sheet-2-b#1": {
+    "verdict": "REJECTED",
+    "notes": "identical to candidate 0",
+    "at": "2026-12-27T00:25:30.957Z"
+  }
+}
