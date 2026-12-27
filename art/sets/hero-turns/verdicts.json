@@ -1,0 +1,1802 @@
+{
+  "knight-errant-a#0": {
+    "verdict": "REJECTED",
+    "notes": "the sprite that was sent, unchanged: the game keeps its own file",
+    "at": "2026-12-27T15:15:31.560Z"
+  },
+  "knight-errant-a#1": {
+    "verdict": "ACCEPTED",
+    "notes": "rider and mount face the way it says, same rider, mount and size",
+    "at": "2026-12-27T15:15:31.679Z"
+  },
+  "knight-errant-a#2": {
+    "verdict": "ACCEPTED",
+    "notes": "rider and mount face the way it says; loose pixels edited out",
+    "at": "2026-12-27T15:15:31.791Z"
+  },
+  "knight-errant-a#3": {
+    "verdict": "ACCEPTED",
+    "notes": "rider and mount face the way it says, same rider, mount and size",
+    "at": "2026-12-27T15:15:31.902Z"
+  },
+  "knight-errant-a#4": {
+    "verdict": "REJECTED",
+    "notes": "seen straight from behind: north, not north-west",
+    "at": "2026-12-27T15:15:32.037Z"
+  },
+  "knight-errant-a#5": {
+    "verdict": "ACCEPTED",
+    "notes": "rider and mount face the way it says, same rider, mount and size",
+    "at": "2026-12-27T15:15:32.155Z"
+  },
+  "knight-errant-a#6": {
+    "verdict": "REJECTED",
+    "notes": "the sword stands across his face",
+    "at": "2026-12-27T15:15:32.256Z"
+  },
+  "knight-errant-a#7": {
+    "verdict": "ACCEPTED",
+    "notes": "rider and mount face the way it says, same rider, mount and size",
+    "at": "2026-12-27T15:15:32.382Z"
+  },
+  "enchanter-a#0": {
+    "verdict": "REJECTED",
+    "notes": "the sprite that was sent, unchanged: the game keeps its own file",
+    "at": "2026-12-27T15:15:32.515Z"
+  },
+  "enchanter-a#1": {
+    "verdict": "ACCEPTED",
+    "notes": "rider and mount face the way it says, same rider, mount and size",
+    "at": "2026-12-27T15:15:32.626Z"
+  },
+  "enchanter-a#2": {
+    "verdict": "ACCEPTED",
+    "notes": "rider and mount face the way it says, same rider, mount and size",
+    "at": "2026-12-27T15:15:32.738Z"
+  },
+  "enchanter-a#3": {
+    "verdict": "ACCEPTED",
+    "notes": "rider and mount face the way it says, same rider, mount and size",
+    "at": "2026-12-27T15:15:32.859Z"
+  },
+  "enchanter-a#4": {
+    "verdict": "REJECTED",
+    "notes": "the unicorn's head is all but hidden: reads as north",
+    "at": "2026-12-27T15:15:32.967Z"
+  },
+  "enchanter-a#5": {
+    "verdict": "ACCEPTED",
+    "notes": "rider and mount face the way it says, same rider, mount and size",
+    "at": "2026-12-27T15:15:33.075Z"
+  },
+  "enchanter-a#6": {
+    "verdict": "ACCEPTED",
+    "notes": "rider and mount face the way it says, same rider, mount and size",
+    "at": "2026-12-27T15:15:33.183Z"
+  },
+  "enchanter-a#7": {
+    "verdict": "ACCEPTED",
+    "notes": "rider and mount face the way it says, same rider, mount and size",
+    "at": "2026-12-27T15:15:33.291Z"
+  },
+  "revenant-a#0": {
+    "verdict": "REJECTED",
+    "notes": "the sprite that was sent, unchanged: the game keeps its own file",
+    "at": "2026-12-27T15:15:33.397Z"
+  },
+  "revenant-a#1": {
+    "verdict": "ACCEPTED",
+    "notes": "rider and mount face the way it says, same rider, mount and size",
+    "at": "2026-12-27T15:15:33.507Z"
+  },
+  "revenant-a#2": {
+    "verdict": "ACCEPTED",
+    "notes": "rider and mount face the way it says, same rider, mount and size",
+    "at": "2026-12-27T15:15:33.616Z"
+  },
+  "revenant-a#3": {
+    "verdict": "ACCEPTED",
+    "notes": "rider and mount face the way it says, same rider, mount and size",
+    "at": "2026-12-27T15:15:33.723Z"
+  },
+  "revenant-a#4": {
+    "verdict": "ACCEPTED",
+    "notes": "rider and mount face the way it says, same rider, mount and size",
+    "at": "2026-12-27T15:15:33.836Z"
+  },
+  "revenant-a#5": {
+    "verdict": "ACCEPTED",
+    "notes": "rider and mount face the way it says, same rider, mount and size",
+    "at": "2026-12-27T15:15:33.943Z"
+  },
+  "revenant-a#6": {
+    "verdict": "ACCEPTED",
+    "notes": "rider and mount face the way it says, same rider, mount and size",
+    "at": "2026-12-27T15:15:34.042Z"
+  },
+  "revenant-a#7": {
+    "verdict": "ACCEPTED",
+    "notes": "rider and mount face the way it says, same rider, mount and size",
+    "at": "2026-12-27T15:15:34.159Z"
+  },
+  "mortician-a#0": {
+    "verdict": "REJECTED",
+    "notes": "the sprite that was sent, unchanged: the game keeps its own file",
+    "at": "2026-12-27T15:15:34.265Z"
+  },
+  "mortician-a#1": {
+    "verdict": "ACCEPTED",
+    "notes": "rider and mount face the way it says, same rider, mount and size",
+    "at": "2026-12-27T15:15:34.413Z"
+  },
+  "mortician-a#2": {
+    "verdict": "ACCEPTED",
+    "notes": "rider and mount face the way it says, same rider, mount and size",
+    "at": "2026-12-27T15:15:34.556Z"
+  },
+  "mortician-a#3": {
+    "verdict": "REJECTED",
+    "notes": "the plume and a loose ear stick out like things he holds",
+    "at": "2026-12-27T15:15:34.663Z"
+  },
+  "mortician-a#4": {
+    "verdict": "ACCEPTED",
+    "notes": "rider and mount face the way it says, same rider, mount and size",
+    "at": "2026-12-27T15:15:34.771Z"
+  },
+  "mortician-a#5": {
+    "verdict": "ACCEPTED",
+    "notes": "rider and mount face the way it says, same rider, mount and size",
+    "at": "2026-12-27T15:15:34.881Z"
+  },
+  "mortician-a#6": {
+    "verdict": "REJECTED",
+    "notes": "plume and bell tangled in front of his chin",
+    "at": "2026-12-27T15:15:34.986Z"
+  },
+  "mortician-a#7": {
+    "verdict": "ACCEPTED",
+    "notes": "rider and mount face the way it says, same rider, mount and size",
+    "at": "2026-12-27T15:15:35.095Z"
+  },
+  "warlord-a#0": {
+    "verdict": "REJECTED",
+    "notes": "the sprite that was sent, unchanged: the game keeps its own file",
+    "at": "2026-12-27T15:15:35.195Z"
+  },
+  "warlord-a#1": {
+    "verdict": "REJECTED",
+    "notes": "only a white scrap of the axe shows behind the helmet",
+    "at": "2026-12-27T15:15:35.305Z"
+  },
+  "warlord-a#2": {
+    "verdict": "ACCEPTED",
+    "notes": "rider and mount face the way it says, same rider, mount and size",
+    "at": "2026-12-27T15:15:35.424Z"
+  },
+  "warlord-a#3": {
+    "verdict": "ACCEPTED",
+    "notes": "rider and mount face the way it says, same rider, mount and size",
+    "at": "2026-12-27T15:15:35.540Z"
+  },
+  "warlord-a#4": {
+    "verdict": "ACCEPTED",
+    "notes": "rider and mount face the way it says, same rider, mount and size",
+    "at": "2026-12-27T15:15:35.642Z"
+  },
+  "warlord-a#5": {
+    "verdict": "REJECTED",
+    "notes": "the axe blade covers his face",
+    "at": "2026-12-27T15:15:35.750Z"
+  },
+  "warlord-a#6": {
+    "verdict": "ACCEPTED",
+    "notes": "rider and mount face the way it says, same rider, mount and size",
+    "at": "2026-12-27T15:15:35.855Z"
+  },
+  "warlord-a#7": {
+    "verdict": "ACCEPTED",
+    "notes": "rider and mount face the way it says, same rider, mount and size",
+    "at": "2026-12-27T15:15:35.960Z"
+  },
+  "weatherwitch-a#0": {
+    "verdict": "REJECTED",
+    "notes": "the sprite that was sent, unchanged: the game keeps its own file",
+    "at": "2026-12-27T15:15:36.069Z"
+  },
+  "weatherwitch-a#1": {
+    "verdict": "ACCEPTED",
+    "notes": "rider and mount face the way it says; loose pixels edited out",
+    "at": "2026-12-27T15:15:36.191Z"
+  },
+  "weatherwitch-a#2": {
+    "verdict": "ACCEPTED",
+    "notes": "rider and mount face the way it says; loose pixels edited out",
+    "at": "2026-12-27T15:15:36.295Z"
+  },
+  "weatherwitch-a#3": {
+    "verdict": "ACCEPTED",
+    "notes": "rider and mount face the way it says, same rider, mount and size",
+    "at": "2026-12-27T15:15:36.405Z"
+  },
+  "weatherwitch-a#4": {
+    "verdict": "REJECTED",
+    "notes": "the ram's head is hidden: the same picture as north",
+    "at": "2026-12-27T15:15:36.524Z"
+  },
+  "weatherwitch-a#5": {
+    "verdict": "ACCEPTED",
+    "notes": "rider and mount face the way it says; loose pixels edited out",
+    "at": "2026-12-27T15:15:36.643Z"
+  },
+  "weatherwitch-a#6": {
+    "verdict": "REJECTED",
+    "notes": "the flame burns over her face",
+    "at": "2026-12-27T15:15:36.817Z"
+  },
+  "weatherwitch-a#7": {
+    "verdict": "REJECTED",
+    "notes": "the flame burns over her face",
+    "at": "2026-12-27T15:15:36.938Z"
+  },
+  "nutcracker-a#0": {
+    "verdict": "REJECTED",
+    "notes": "the sprite that was sent, unchanged: the game keeps its own file",
+    "at": "2026-12-27T15:15:37.032Z"
+  },
+  "nutcracker-a#1": {
+    "verdict": "ACCEPTED",
+    "notes": "rider and mount face the way it says, same rider, mount and size",
+    "at": "2026-12-27T15:15:37.144Z"
+  },
+  "nutcracker-a#2": {
+    "verdict": "ACCEPTED",
+    "notes": "rider and mount face the way it says, same rider, mount and size",
+    "at": "2026-12-27T15:15:37.257Z"
+  },
+  "nutcracker-a#3": {
+    "verdict": "REJECTED",
+    "notes": "horse and rockers point north-east",
+    "at": "2026-12-27T15:15:37.358Z"
+  },
+  "nutcracker-a#4": {
+    "verdict": "REJECTED",
+    "notes": "straight from behind: north, not north-west",
+    "at": "2026-12-27T15:15:37.461Z"
+  },
+  "nutcracker-a#5": {
+    "verdict": "REJECTED",
+    "notes": "he looks away from the horse's way",
+    "at": "2026-12-27T15:15:37.566Z"
+  },
+  "nutcracker-a#6": {
+    "verdict": "REJECTED",
+    "notes": "the back of his head on a horse going west",
+    "at": "2026-12-27T15:15:37.676Z"
+  },
+  "nutcracker-a#7": {
+    "verdict": "REJECTED",
+    "notes": "the horse is turned to the south-west",
+    "at": "2026-12-27T15:15:37.785Z"
+  },
+  "confectioner-a#0": {
+    "verdict": "REJECTED",
+    "notes": "the sprite that was sent, unchanged: the game keeps its own file",
+    "at": "2026-12-27T15:15:37.892Z"
+  },
+  "confectioner-a#1": {
+    "verdict": "ACCEPTED",
+    "notes": "rider and mount face the way it says, same rider, mount and size",
+    "at": "2026-12-27T15:15:38.003Z"
+  },
+  "confectioner-a#2": {
+    "verdict": "ACCEPTED",
+    "notes": "rider and mount face the way it says, same rider, mount and size",
+    "at": "2026-12-27T15:15:38.120Z"
+  },
+  "confectioner-a#3": {
+    "verdict": "REJECTED",
+    "notes": "the pig's tail is a black zero",
+    "at": "2026-12-27T15:15:38.233Z"
+  },
+  "confectioner-a#4": {
+    "verdict": "ACCEPTED",
+    "notes": "rider and mount face the way it says, same rider, mount and size",
+    "at": "2026-12-27T15:15:38.342Z"
+  },
+  "confectioner-a#5": {
+    "verdict": "ACCEPTED",
+    "notes": "rider and mount face the way it says, same rider, mount and size",
+    "at": "2026-12-27T15:15:38.456Z"
+  },
+  "confectioner-a#6": {
+    "verdict": "ACCEPTED",
+    "notes": "rider and mount face the way it says, same rider, mount and size",
+    "at": "2026-12-27T15:15:38.572Z"
+  },
+  "confectioner-a#7": {
+    "verdict": "ACCEPTED",
+    "notes": "rider and mount face the way it says, same rider, mount and size",
+    "at": "2026-12-27T15:15:38.680Z"
+  },
+  "thane-a#0": {
+    "verdict": "REJECTED",
+    "notes": "the sprite that was sent, unchanged: the game keeps its own file",
+    "at": "2026-12-27T15:15:38.782Z"
+  },
+  "thane-a#1": {
+    "verdict": "ACCEPTED",
+    "notes": "rider and mount face the way it says, same rider, mount and size",
+    "at": "2026-12-27T15:15:38.895Z"
+  },
+  "thane-a#2": {
+    "verdict": "REJECTED",
+    "notes": "the hammer lies behind the helmet like a crown; two steam puffs",
+    "at": "2026-12-27T15:15:39.006Z"
+  },
+  "thane-a#3": {
+    "verdict": "REJECTED",
+    "notes": "two steam puffs",
+    "at": "2026-12-27T15:15:39.116Z"
+  },
+  "thane-a#4": {
+    "verdict": "REJECTED",
+    "notes": "the ram's head is hidden: the same picture as north",
+    "at": "2026-12-27T15:15:39.226Z"
+  },
+  "thane-a#5": {
+    "verdict": "ACCEPTED",
+    "notes": "rider and mount face the way it says, same rider, mount and size",
+    "at": "2026-12-27T15:15:39.334Z"
+  },
+  "thane-a#6": {
+    "verdict": "REJECTED",
+    "notes": "the hammer covers his cheek and beard",
+    "at": "2026-12-27T15:15:39.443Z"
+  },
+  "thane-a#7": {
+    "verdict": "ACCEPTED",
+    "notes": "rider and mount face the way it says, same rider, mount and size",
+    "at": "2026-12-27T15:15:39.554Z"
+  },
+  "artificer-a#0": {
+    "verdict": "REJECTED",
+    "notes": "the sprite that was sent, unchanged: the game keeps its own file",
+    "at": "2026-12-27T15:15:39.660Z"
+  },
+  "artificer-a#1": {
+    "verdict": "REJECTED",
+    "notes": "the trident covers his face",
+    "at": "2026-12-27T15:15:39.792Z"
+  },
+  "artificer-a#2": {
+    "verdict": "ACCEPTED",
+    "notes": "rider and mount face the way it says, same rider, mount and size",
+    "at": "2026-12-27T15:15:39.929Z"
+  },
+  "artificer-a#3": {
+    "verdict": "ACCEPTED",
+    "notes": "rider and mount face the way it says, same rider, mount and size",
+    "at": "2026-12-27T15:15:40.039Z"
+  },
+  "artificer-a#4": {
+    "verdict": "ACCEPTED",
+    "notes": "rider and mount face the way it says, same rider, mount and size",
+    "at": "2026-12-27T15:15:40.147Z"
+  },
+  "artificer-a#5": {
+    "verdict": "ACCEPTED",
+    "notes": "rider and mount face the way it says, same rider, mount and size",
+    "at": "2026-12-27T15:15:40.257Z"
+  },
+  "artificer-a#6": {
+    "verdict": "ACCEPTED",
+    "notes": "rider and mount face the way it says, same rider, mount and size",
+    "at": "2026-12-27T15:15:40.369Z"
+  },
+  "artificer-a#7": {
+    "verdict": "REJECTED",
+    "notes": "the steam reads as a white beard",
+    "at": "2026-12-27T15:15:40.474Z"
+  },
+  "beastcaller-a#0": {
+    "verdict": "REJECTED",
+    "notes": "the sprite that was sent, unchanged: the game keeps its own file",
+    "at": "2026-12-27T15:15:40.582Z"
+  },
+  "beastcaller-a#1": {
+    "verdict": "REJECTED",
+    "notes": "the rider does not turn with her mount",
+    "at": "2026-12-27T15:15:40.698Z"
+  },
+  "beastcaller-a#2": {
+    "verdict": "REJECTED",
+    "notes": "the rider does not turn with her mount",
+    "at": "2026-12-27T15:15:40.836Z"
+  },
+  "beastcaller-a#3": {
+    "verdict": "REJECTED",
+    "notes": "the rider does not turn with her mount",
+    "at": "2026-12-27T15:15:40.939Z"
+  },
+  "beastcaller-a#4": {
+    "verdict": "REJECTED",
+    "notes": "the rider does not turn with her mount",
+    "at": "2026-12-27T15:15:41.047Z"
+  },
+  "beastcaller-a#5": {
+    "verdict": "REJECTED",
+    "notes": "the rider does not turn with her mount",
+    "at": "2026-12-27T15:15:41.154Z"
+  },
+  "beastcaller-a#6": {
+    "verdict": "REJECTED",
+    "notes": "the rider does not turn with her mount",
+    "at": "2026-12-27T15:15:41.261Z"
+  },
+  "beastcaller-a#7": {
+    "verdict": "REJECTED",
+    "notes": "the rider does not turn with her mount",
+    "at": "2026-12-27T15:15:41.369Z"
+  },
+  "chieftain-a#0": {
+    "verdict": "REJECTED",
+    "notes": "the sprite that was sent, unchanged: the game keeps its own file",
+    "at": "2026-12-27T15:15:41.474Z"
+  },
+  "chieftain-a#1": {
+    "verdict": "ACCEPTED",
+    "notes": "rider and mount face the way it says, same rider, mount and size",
+    "at": "2026-12-27T15:15:41.583Z"
+  },
+  "chieftain-a#2": {
+    "verdict": "ACCEPTED",
+    "notes": "rider and mount face the way it says, same rider, mount and size",
+    "at": "2026-12-27T15:15:41.744Z"
+  },
+  "chieftain-a#3": {
+    "verdict": "ACCEPTED",
+    "notes": "rider and mount face the way it says, same rider, mount and size",
+    "at": "2026-12-27T15:15:41.855Z"
+  },
+  "chieftain-a#4": {
+    "verdict": "ACCEPTED",
+    "notes": "rider and mount face the way it says, same rider, mount and size",
+    "at": "2026-12-27T15:15:41.965Z"
+  },
+  "chieftain-a#5": {
+    "verdict": "ACCEPTED",
+    "notes": "rider and mount face the way it says, same rider, mount and size",
+    "at": "2026-12-27T15:15:42.074Z"
+  },
+  "chieftain-a#6": {
+    "verdict": "ACCEPTED",
+    "notes": "rider and mount face the way it says, same rider, mount and size",
+    "at": "2026-12-27T15:15:42.186Z"
+  },
+  "chieftain-a#7": {
+    "verdict": "ACCEPTED",
+    "notes": "rider and mount face the way it says, same rider, mount and size",
+    "at": "2026-12-27T15:15:42.301Z"
+  },
+  "ship-sailing-a#0": {
+    "verdict": "REJECTED",
+    "notes": "the sprite that was sent, unchanged: the game keeps its own file",
+    "at": "2026-12-27T15:15:42.408Z"
+  },
+  "ship-sailing-a#1": {
+    "verdict": "ACCEPTED",
+    "notes": "bow the right way, same hull, bare mast",
+    "at": "2026-12-27T15:15:42.518Z"
+  },
+  "ship-sailing-a#2": {
+    "verdict": "ACCEPTED",
+    "notes": "bow the right way, same hull, bare mast",
+    "at": "2026-12-27T15:15:42.626Z"
+  },
+  "ship-sailing-a#3": {
+    "verdict": "ACCEPTED",
+    "notes": "bow the right way, same hull, bare mast",
+    "at": "2026-12-27T15:15:42.732Z"
+  },
+  "ship-sailing-a#4": {
+    "verdict": "ACCEPTED",
+    "notes": "bow the right way, same hull, bare mast",
+    "at": "2026-12-27T15:15:42.846Z"
+  },
+  "ship-sailing-a#5": {
+    "verdict": "ACCEPTED",
+    "notes": "rider and mount face the way it says; loose pixels edited out",
+    "at": "2026-12-27T15:15:42.958Z"
+  },
+  "ship-sailing-a#6": {
+    "verdict": "ACCEPTED",
+    "notes": "bow the right way, same hull, bare mast",
+    "at": "2026-12-27T15:15:43.068Z"
+  },
+  "ship-sailing-a#7": {
+    "verdict": "ACCEPTED",
+    "notes": "bow the right way, same hull, bare mast",
+    "at": "2026-12-27T15:15:43.179Z"
+  },
+  "knight-errant-b#0": {
+    "verdict": "REJECTED",
+    "notes": "the sprite that was sent, unchanged: the game keeps its own file",
+    "at": "2026-12-27T15:15:43.300Z"
+  },
+  "knight-errant-b#1": {
+    "verdict": "REJECTED",
+    "notes": "a facing that was sent along, unchanged",
+    "at": "2026-12-27T15:15:43.410Z"
+  },
+  "knight-errant-b#2": {
+    "verdict": "REJECTED",
+    "notes": "a facing that was sent along, unchanged",
+    "at": "2026-12-27T15:15:43.523Z"
+  },
+  "knight-errant-b#3": {
+    "verdict": "REJECTED",
+    "notes": "a facing that was sent along, unchanged",
+    "at": "2026-12-27T15:15:43.638Z"
+  },
+  "knight-errant-b#4": {
+    "verdict": "REJECTED",
+    "notes": "a facing that was sent along, unchanged",
+    "at": "2026-12-27T15:15:43.797Z"
+  },
+  "knight-errant-b#5": {
+    "verdict": "REJECTED",
+    "notes": "a facing that was sent along, unchanged",
+    "at": "2026-12-27T15:15:43.925Z"
+  },
+  "knight-errant-b#6": {
+    "verdict": "ACCEPTED",
+    "notes": "rider and mount face the way it says, same rider, mount and size",
+    "at": "2026-12-27T15:15:44.038Z"
+  },
+  "knight-errant-b#7": {
+    "verdict": "REJECTED",
+    "notes": "a facing that was sent along, unchanged",
+    "at": "2026-12-27T15:15:44.144Z"
+  },
+  "knight-errant-c#0": {
+    "verdict": "REJECTED",
+    "notes": "the sprite that was sent, unchanged: the game keeps its own file",
+    "at": "2026-12-27T15:15:44.300Z"
+  },
+  "knight-errant-c#1": {
+    "verdict": "REJECTED",
+    "notes": "a facing that was sent along, unchanged",
+    "at": "2026-12-27T15:15:44.429Z"
+  },
+  "knight-errant-c#2": {
+    "verdict": "REJECTED",
+    "notes": "a facing that was sent along, unchanged",
+    "at": "2026-12-27T15:15:44.541Z"
+  },
+  "knight-errant-c#3": {
+    "verdict": "REJECTED",
+    "notes": "a facing that was sent along, unchanged",
+    "at": "2026-12-27T15:15:44.654Z"
+  },
+  "knight-errant-c#4": {
+    "verdict": "REJECTED",
+    "notes": "a facing that was sent along, unchanged",
+    "at": "2026-12-27T15:15:44.765Z"
+  },
+  "knight-errant-c#5": {
+    "verdict": "REJECTED",
+    "notes": "a facing that was sent along, unchanged",
+    "at": "2026-12-27T15:15:44.877Z"
+  },
+  "knight-errant-c#6": {
+    "verdict": "REJECTED",
+    "notes": "as good as b, one is enough",
+    "at": "2026-12-27T15:15:44.987Z"
+  },
+  "knight-errant-c#7": {
+    "verdict": "REJECTED",
+    "notes": "a facing that was sent along, unchanged",
+    "at": "2026-12-27T15:15:45.124Z"
+  },
+  "mortician-b#0": {
+    "verdict": "REJECTED",
+    "notes": "the sprite that was sent, unchanged: the game keeps its own file",
+    "at": "2026-12-27T15:15:45.279Z"
+  },
+  "mortician-b#1": {
+    "verdict": "REJECTED",
+    "notes": "a facing that was sent along, unchanged",
+    "at": "2026-12-27T15:15:45.387Z"
+  },
+  "mortician-b#2": {
+    "verdict": "REJECTED",
+    "notes": "a facing that was sent along, unchanged",
+    "at": "2026-12-27T15:15:45.493Z"
+  },
+  "mortician-b#3": {
+    "verdict": "ACCEPTED",
+    "notes": "rider and mount face the way it says, same rider, mount and size",
+    "at": "2026-12-27T15:15:45.607Z"
+  },
+  "mortician-b#4": {
+    "verdict": "REJECTED",
+    "notes": "a facing that was sent along, unchanged",
+    "at": "2026-12-27T15:15:45.714Z"
+  },
+  "mortician-b#5": {
+    "verdict": "REJECTED",
+    "notes": "a facing that was sent along, unchanged",
+    "at": "2026-12-27T15:15:45.834Z"
+  },
+  "mortician-b#6": {
+    "verdict": "ACCEPTED",
+    "notes": "rider and mount face the way it says, same rider, mount and size",
+    "at": "2026-12-27T15:15:45.951Z"
+  },
+  "mortician-b#7": {
+    "verdict": "REJECTED",
+    "notes": "a facing that was sent along, unchanged",
+    "at": "2026-12-27T15:15:46.057Z"
+  },
+  "mortician-c#0": {
+    "verdict": "REJECTED",
+    "notes": "the sprite that was sent, unchanged: the game keeps its own file",
+    "at": "2026-12-27T15:15:46.161Z"
+  },
+  "mortician-c#1": {
+    "verdict": "REJECTED",
+    "notes": "a facing that was sent along, unchanged",
+    "at": "2026-12-27T15:15:46.268Z"
+  },
+  "mortician-c#2": {
+    "verdict": "REJECTED",
+    "notes": "a facing that was sent along, unchanged",
+    "at": "2026-12-27T15:15:46.378Z"
+  },
+  "mortician-c#3": {
+    "verdict": "REJECTED",
+    "notes": "the plume hangs clear of the donkey's head",
+    "at": "2026-12-27T15:15:46.485Z"
+  },
+  "mortician-c#4": {
+    "verdict": "REJECTED",
+    "notes": "a facing that was sent along, unchanged",
+    "at": "2026-12-27T15:15:46.593Z"
+  },
+  "mortician-c#5": {
+    "verdict": "REJECTED",
+    "notes": "a facing that was sent along, unchanged",
+    "at": "2026-12-27T15:15:46.700Z"
+  },
+  "mortician-c#6": {
+    "verdict": "REJECTED",
+    "notes": "as good as b, one is enough",
+    "at": "2026-12-27T15:15:46.814Z"
+  },
+  "mortician-c#7": {
+    "verdict": "REJECTED",
+    "notes": "a facing that was sent along, unchanged",
+    "at": "2026-12-27T15:15:46.932Z"
+  },
+  "warlord-b#0": {
+    "verdict": "REJECTED",
+    "notes": "the sprite that was sent, unchanged: the game keeps its own file",
+    "at": "2026-12-27T15:15:47.083Z"
+  },
+  "warlord-b#1": {
+    "verdict": "REJECTED",
+    "notes": "the axe reads less well than in c",
+    "at": "2026-12-27T15:15:47.196Z"
+  },
+  "warlord-b#2": {
+    "verdict": "REJECTED",
+    "notes": "a facing that was sent along, unchanged",
+    "at": "2026-12-27T15:15:47.306Z"
+  },
+  "warlord-b#3": {
+    "verdict": "REJECTED",
+    "notes": "a facing that was sent along, unchanged",
+    "at": "2026-12-27T15:15:47.413Z"
+  },
+  "warlord-b#4": {
+    "verdict": "REJECTED",
+    "notes": "a facing that was sent along, unchanged",
+    "at": "2026-12-27T15:15:47.522Z"
+  },
+  "warlord-b#5": {
+    "verdict": "REJECTED",
+    "notes": "the axe blade covers his eyes",
+    "at": "2026-12-27T15:15:47.646Z"
+  },
+  "warlord-b#6": {
+    "verdict": "REJECTED",
+    "notes": "a facing that was sent along, unchanged",
+    "at": "2026-12-27T15:15:47.795Z"
+  },
+  "warlord-b#7": {
+    "verdict": "REJECTED",
+    "notes": "a facing that was sent along, unchanged",
+    "at": "2026-12-27T15:15:47.909Z"
+  },
+  "warlord-c#0": {
+    "verdict": "REJECTED",
+    "notes": "the sprite that was sent, unchanged: the game keeps its own file",
+    "at": "2026-12-27T15:15:48.017Z"
+  },
+  "warlord-c#1": {
+    "verdict": "ACCEPTED",
+    "notes": "rider and mount face the way it says, same rider, mount and size",
+    "at": "2026-12-27T15:15:48.132Z"
+  },
+  "warlord-c#2": {
+    "verdict": "REJECTED",
+    "notes": "a facing that was sent along, unchanged",
+    "at": "2026-12-27T15:15:48.246Z"
+  },
+  "warlord-c#3": {
+    "verdict": "REJECTED",
+    "notes": "a facing that was sent along, unchanged",
+    "at": "2026-12-27T15:15:48.360Z"
+  },
+  "warlord-c#4": {
+    "verdict": "REJECTED",
+    "notes": "a facing that was sent along, unchanged",
+    "at": "2026-12-27T15:15:48.479Z"
+  },
+  "warlord-c#5": {
+    "verdict": "ACCEPTED",
+    "notes": "rider and mount face the way it says, same rider, mount and size",
+    "at": "2026-12-27T15:15:48.597Z"
+  },
+  "warlord-c#6": {
+    "verdict": "REJECTED",
+    "notes": "a facing that was sent along, unchanged",
+    "at": "2026-12-27T15:15:48.709Z"
+  },
+  "warlord-c#7": {
+    "verdict": "REJECTED",
+    "notes": "a facing that was sent along, unchanged",
+    "at": "2026-12-27T15:15:48.826Z"
+  },
+  "weatherwitch-b#0": {
+    "verdict": "REJECTED",
+    "notes": "the sprite that was sent, unchanged: the game keeps its own file",
+    "at": "2026-12-27T15:15:48.983Z"
+  },
+  "weatherwitch-b#1": {
+    "verdict": "REJECTED",
+    "notes": "a facing that was sent along, unchanged",
+    "at": "2026-12-27T15:15:49.101Z"
+  },
+  "weatherwitch-b#2": {
+    "verdict": "REJECTED",
+    "notes": "a facing that was sent along, unchanged",
+    "at": "2026-12-27T15:15:49.271Z"
+  },
+  "weatherwitch-b#3": {
+    "verdict": "REJECTED",
+    "notes": "a facing that was sent along, unchanged",
+    "at": "2026-12-27T15:15:49.412Z"
+  },
+  "weatherwitch-b#4": {
+    "verdict": "REJECTED",
+    "notes": "a facing that was sent along, unchanged",
+    "at": "2026-12-27T15:15:49.549Z"
+  },
+  "weatherwitch-b#5": {
+    "verdict": "REJECTED",
+    "notes": "a facing that was sent along, unchanged",
+    "at": "2026-12-27T15:15:49.663Z"
+  },
+  "weatherwitch-b#6": {
+    "verdict": "REJECTED",
+    "notes": "the flame burns over her cheek",
+    "at": "2026-12-27T15:15:49.778Z"
+  },
+  "weatherwitch-b#7": {
+    "verdict": "ACCEPTED",
+    "notes": "rider and mount face the way it says; loose pixels edited out",
+    "at": "2026-12-27T15:15:49.927Z"
+  },
+  "weatherwitch-c#0": {
+    "verdict": "REJECTED",
+    "notes": "the sprite that was sent, unchanged: the game keeps its own file",
+    "at": "2026-12-27T15:15:50.065Z"
+  },
+  "weatherwitch-c#1": {
+    "verdict": "REJECTED",
+    "notes": "a facing that was sent along, unchanged",
+    "at": "2026-12-27T15:15:50.229Z"
+  },
+  "weatherwitch-c#2": {
+    "verdict": "REJECTED",
+    "notes": "a facing that was sent along, unchanged",
+    "at": "2026-12-27T15:15:50.335Z"
+  },
+  "weatherwitch-c#3": {
+    "verdict": "REJECTED",
+    "notes": "a facing that was sent along, unchanged",
+    "at": "2026-12-27T15:15:50.450Z"
+  },
+  "weatherwitch-c#4": {
+    "verdict": "REJECTED",
+    "notes": "a facing that was sent along, unchanged",
+    "at": "2026-12-27T15:15:50.562Z"
+  },
+  "weatherwitch-c#5": {
+    "verdict": "REJECTED",
+    "notes": "a facing that was sent along, unchanged",
+    "at": "2026-12-27T15:15:50.676Z"
+  },
+  "weatherwitch-c#6": {
+    "verdict": "REJECTED",
+    "notes": "the flame sits on her nose",
+    "at": "2026-12-27T15:15:50.799Z"
+  },
+  "weatherwitch-c#7": {
+    "verdict": "REJECTED",
+    "notes": "as good as b, one is enough",
+    "at": "2026-12-27T15:15:50.918Z"
+  },
+  "nutcracker-b#0": {
+    "verdict": "REJECTED",
+    "notes": "the sprite that was sent, unchanged: the game keeps its own file",
+    "at": "2026-12-27T15:15:51.043Z"
+  },
+  "nutcracker-b#1": {
+    "verdict": "REJECTED",
+    "notes": "a facing that was sent along, unchanged",
+    "at": "2026-12-27T15:15:51.159Z"
+  },
+  "nutcracker-b#2": {
+    "verdict": "REJECTED",
+    "notes": "a facing that was sent along, unchanged",
+    "at": "2026-12-27T15:15:51.274Z"
+  },
+  "nutcracker-b#3": {
+    "verdict": "ACCEPTED",
+    "notes": "rider and mount face the way it says, same rider, mount and size",
+    "at": "2026-12-27T15:15:51.389Z"
+  },
+  "nutcracker-b#4": {
+    "verdict": "REJECTED",
+    "notes": "a facing that was sent along, unchanged",
+    "at": "2026-12-27T15:15:51.505Z"
+  },
+  "nutcracker-b#5": {
+    "verdict": "REJECTED",
+    "notes": "the cane covers his face",
+    "at": "2026-12-27T15:15:51.627Z"
+  },
+  "nutcracker-b#6": {
+    "verdict": "ACCEPTED",
+    "notes": "rider and mount face the way it says, same rider, mount and size",
+    "at": "2026-12-27T15:15:51.783Z"
+  },
+  "nutcracker-b#7": {
+    "verdict": "ACCEPTED",
+    "notes": "rider and mount face the way it says, same rider, mount and size",
+    "at": "2026-12-27T15:15:51.949Z"
+  },
+  "nutcracker-c#0": {
+    "verdict": "REJECTED",
+    "notes": "the sprite that was sent, unchanged: the game keeps its own file",
+    "at": "2026-12-27T15:15:52.071Z"
+  },
+  "nutcracker-c#1": {
+    "verdict": "REJECTED",
+    "notes": "a facing that was sent along, unchanged",
+    "at": "2026-12-27T15:15:52.185Z"
+  },
+  "nutcracker-c#2": {
+    "verdict": "REJECTED",
+    "notes": "a facing that was sent along, unchanged",
+    "at": "2026-12-27T15:15:52.302Z"
+  },
+  "nutcracker-c#3": {
+    "verdict": "REJECTED",
+    "notes": "as good as b, one is enough",
+    "at": "2026-12-27T15:15:52.494Z"
+  },
+  "nutcracker-c#4": {
+    "verdict": "REJECTED",
+    "notes": "a facing that was sent along, unchanged",
+    "at": "2026-12-27T15:15:52.616Z"
+  },
+  "nutcracker-c#5": {
+    "verdict": "REJECTED",
+    "notes": "the cane stands across his face",
+    "at": "2026-12-27T15:15:52.745Z"
+  },
+  "nutcracker-c#6": {
+    "verdict": "REJECTED",
+    "notes": "as good as b, one is enough",
+    "at": "2026-12-27T15:15:52.855Z"
+  },
+  "nutcracker-c#7": {
+    "verdict": "REJECTED",
+    "notes": "as good as b, one is enough",
+    "at": "2026-12-27T15:15:52.961Z"
+  },
+  "confectioner-b#0": {
+    "verdict": "REJECTED",
+    "notes": "the sprite that was sent, unchanged: the game keeps its own file",
+    "at": "2026-12-27T15:15:53.075Z"
+  },
+  "confectioner-b#1": {
+    "verdict": "REJECTED",
+    "notes": "a facing that was sent along, unchanged",
+    "at": "2026-12-27T15:15:53.200Z"
+  },
+  "confectioner-b#2": {
+    "verdict": "REJECTED",
+    "notes": "a facing that was sent along, unchanged",
+    "at": "2026-12-27T15:15:53.312Z"
+  },
+  "confectioner-b#3": {
+    "verdict": "REJECTED",
+    "notes": "the pig's tail is a ring with a dot",
+    "at": "2026-12-27T15:15:53.458Z"
+  },
+  "confectioner-b#4": {
+    "verdict": "REJECTED",
+    "notes": "a facing that was sent along, unchanged",
+    "at": "2026-12-27T15:15:53.575Z"
+  },
+  "confectioner-b#5": {
+    "verdict": "REJECTED",
+    "notes": "a facing that was sent along, unchanged",
+    "at": "2026-12-27T15:15:53.694Z"
+  },
+  "confectioner-b#6": {
+    "verdict": "REJECTED",
+    "notes": "a facing that was sent along, unchanged",
+    "at": "2026-12-27T15:15:53.808Z"
+  },
+  "confectioner-b#7": {
+    "verdict": "REJECTED",
+    "notes": "a facing that was sent along, unchanged",
+    "at": "2026-12-27T15:15:53.931Z"
+  },
+  "confectioner-c#0": {
+    "verdict": "REJECTED",
+    "notes": "the sprite that was sent, unchanged: the game keeps its own file",
+    "at": "2026-12-27T15:15:54.049Z"
+  },
+  "confectioner-c#1": {
+    "verdict": "REJECTED",
+    "notes": "a facing that was sent along, unchanged",
+    "at": "2026-12-27T15:15:54.172Z"
+  },
+  "confectioner-c#2": {
+    "verdict": "REJECTED",
+    "notes": "a facing that was sent along, unchanged",
+    "at": "2026-12-27T15:15:54.284Z"
+  },
+  "confectioner-c#3": {
+    "verdict": "ACCEPTED",
+    "notes": "rider and mount face the way it says, same rider, mount and size",
+    "at": "2026-12-27T15:15:54.396Z"
+  },
+  "confectioner-c#4": {
+    "verdict": "REJECTED",
+    "notes": "a facing that was sent along, unchanged",
+    "at": "2026-12-27T15:15:54.510Z"
+  },
+  "confectioner-c#5": {
+    "verdict": "REJECTED",
+    "notes": "a facing that was sent along, unchanged",
+    "at": "2026-12-27T15:15:54.627Z"
+  },
+  "confectioner-c#6": {
+    "verdict": "REJECTED",
+    "notes": "a facing that was sent along, unchanged",
+    "at": "2026-12-27T15:15:54.745Z"
+  },
+  "confectioner-c#7": {
+    "verdict": "REJECTED",
+    "notes": "a facing that was sent along, unchanged",
+    "at": "2026-12-27T15:15:54.871Z"
+  },
+  "thane-b#0": {
+    "verdict": "REJECTED",
+    "notes": "the sprite that was sent, unchanged: the game keeps its own file",
+    "at": "2026-12-27T15:15:54.988Z"
+  },
+  "thane-b#1": {
+    "verdict": "REJECTED",
+    "notes": "a facing that was sent along, unchanged",
+    "at": "2026-12-27T15:15:55.105Z"
+  },
+  "thane-b#2": {
+    "verdict": "REJECTED",
+    "notes": "the hammer reads as a knob on the helmet",
+    "at": "2026-12-27T15:15:55.229Z"
+  },
+  "thane-b#3": {
+    "verdict": "REJECTED",
+    "notes": "as good as c, one is enough",
+    "at": "2026-12-27T15:15:55.346Z"
+  },
+  "thane-b#4": {
+    "verdict": "REJECTED",
+    "notes": "a facing that was sent along, unchanged",
+    "at": "2026-12-27T15:15:55.464Z"
+  },
+  "thane-b#5": {
+    "verdict": "REJECTED",
+    "notes": "a facing that was sent along, unchanged",
+    "at": "2026-12-27T15:15:55.582Z"
+  },
+  "thane-b#6": {
+    "verdict": "ACCEPTED",
+    "notes": "rider and mount face the way it says, same rider, mount and size",
+    "at": "2026-12-27T15:15:55.703Z"
+  },
+  "thane-b#7": {
+    "verdict": "REJECTED",
+    "notes": "a facing that was sent along, unchanged",
+    "at": "2026-12-27T15:15:55.825Z"
+  },
+  "thane-c#0": {
+    "verdict": "REJECTED",
+    "notes": "the sprite that was sent, unchanged: the game keeps its own file",
+    "at": "2026-12-27T15:15:55.944Z"
+  },
+  "thane-c#1": {
+    "verdict": "REJECTED",
+    "notes": "a facing that was sent along, unchanged",
+    "at": "2026-12-27T15:15:56.060Z"
+  },
+  "thane-c#2": {
+    "verdict": "ACCEPTED",
+    "notes": "rider and mount face the way it says, same rider, mount and size",
+    "at": "2026-12-27T15:15:56.176Z"
+  },
+  "thane-c#3": {
+    "verdict": "ACCEPTED",
+    "notes": "rider and mount face the way it says, same rider, mount and size",
+    "at": "2026-12-27T15:15:56.318Z"
+  },
+  "thane-c#4": {
+    "verdict": "REJECTED",
+    "notes": "a facing that was sent along, unchanged",
+    "at": "2026-12-27T15:15:56.435Z"
+  },
+  "thane-c#5": {
+    "verdict": "REJECTED",
+    "notes": "a facing that was sent along, unchanged",
+    "at": "2026-12-27T15:15:56.573Z"
+  },
+  "thane-c#6": {
+    "verdict": "REJECTED",
+    "notes": "the steam puff is stuck to a red scrap",
+    "at": "2026-12-27T15:15:56.692Z"
+  },
+  "thane-c#7": {
+    "verdict": "REJECTED",
+    "notes": "a facing that was sent along, unchanged",
+    "at": "2026-12-27T15:15:56.808Z"
+  },
+  "artificer-b#0": {
+    "verdict": "REJECTED",
+    "notes": "the sprite that was sent, unchanged: the game keeps its own file",
+    "at": "2026-12-27T15:15:56.929Z"
+  },
+  "artificer-b#1": {
+    "verdict": "ACCEPTED",
+    "notes": "rider and mount face the way it says, same rider, mount and size",
+    "at": "2026-12-27T15:15:57.068Z"
+  },
+  "artificer-b#2": {
+    "verdict": "REJECTED",
+    "notes": "a facing that was sent along, unchanged",
+    "at": "2026-12-27T15:15:57.191Z"
+  },
+  "artificer-b#3": {
+    "verdict": "REJECTED",
+    "notes": "a facing that was sent along, unchanged",
+    "at": "2026-12-27T15:15:57.305Z"
+  },
+  "artificer-b#4": {
+    "verdict": "REJECTED",
+    "notes": "a facing that was sent along, unchanged",
+    "at": "2026-12-27T15:15:57.419Z"
+  },
+  "artificer-b#5": {
+    "verdict": "REJECTED",
+    "notes": "a facing that was sent along, unchanged",
+    "at": "2026-12-27T15:15:57.540Z"
+  },
+  "artificer-b#6": {
+    "verdict": "REJECTED",
+    "notes": "a facing that was sent along, unchanged",
+    "at": "2026-12-27T15:15:57.658Z"
+  },
+  "artificer-b#7": {
+    "verdict": "REJECTED",
+    "notes": "the steam reads as a white beard",
+    "at": "2026-12-27T15:15:57.779Z"
+  },
+  "artificer-c#0": {
+    "verdict": "REJECTED",
+    "notes": "the sprite that was sent, unchanged: the game keeps its own file",
+    "at": "2026-12-27T15:15:57.898Z"
+  },
+  "artificer-c#1": {
+    "verdict": "REJECTED",
+    "notes": "the trident covers his face",
+    "at": "2026-12-27T15:15:58.013Z"
+  },
+  "artificer-c#2": {
+    "verdict": "REJECTED",
+    "notes": "a facing that was sent along, unchanged",
+    "at": "2026-12-27T15:15:58.126Z"
+  },
+  "artificer-c#3": {
+    "verdict": "REJECTED",
+    "notes": "a facing that was sent along, unchanged",
+    "at": "2026-12-27T15:15:58.253Z"
+  },
+  "artificer-c#4": {
+    "verdict": "REJECTED",
+    "notes": "a facing that was sent along, unchanged",
+    "at": "2026-12-27T15:15:58.415Z"
+  },
+  "artificer-c#5": {
+    "verdict": "REJECTED",
+    "notes": "a facing that was sent along, unchanged",
+    "at": "2026-12-27T15:15:58.537Z"
+  },
+  "artificer-c#6": {
+    "verdict": "REJECTED",
+    "notes": "a facing that was sent along, unchanged",
+    "at": "2026-12-27T15:15:58.650Z"
+  },
+  "artificer-c#7": {
+    "verdict": "ACCEPTED",
+    "notes": "rider and mount face the way it says, same rider, mount and size",
+    "at": "2026-12-27T15:15:58.777Z"
+  },
+  "beastcaller-b#0": {
+    "verdict": "REJECTED",
+    "notes": "the sprite that was sent, unchanged: the game keeps its own file",
+    "at": "2026-12-27T15:15:58.910Z"
+  },
+  "beastcaller-b#1": {
+    "verdict": "REJECTED",
+    "notes": "the horn covers her eye",
+    "at": "2026-12-27T15:15:59.027Z"
+  },
+  "beastcaller-b#2": {
+    "verdict": "ACCEPTED",
+    "notes": "used for east: rider and mount both in profile to the right, the horn clear of her face",
+    "at": "2026-12-27T15:15:59.166Z"
+  },
+  "beastcaller-b#3": {
+    "verdict": "ACCEPTED",
+    "notes": "rider and mount face the way it says, same rider, mount and size",
+    "at": "2026-12-27T15:15:59.313Z"
+  },
+  "beastcaller-b#4": {
+    "verdict": "ACCEPTED",
+    "notes": "rider and mount face the way it says, same rider, mount and size",
+    "at": "2026-12-27T15:15:59.459Z"
+  },
+  "beastcaller-b#5": {
+    "verdict": "REJECTED",
+    "notes": "her back to us while the mount goes west",
+    "at": "2026-12-27T15:15:59.582Z"
+  },
+  "beastcaller-b#6": {
+    "verdict": "ACCEPTED",
+    "notes": "used for west: rider and mount both to the left, the horn before her",
+    "at": "2026-12-27T15:15:59.714Z"
+  },
+  "beastcaller-b#7": {
+    "verdict": "ACCEPTED",
+    "notes": "rider and mount face the way it says, same rider, mount and size",
+    "at": "2026-12-27T15:15:59.838Z"
+  },
+  "beastcaller-c#0": {
+    "verdict": "REJECTED",
+    "notes": "the sprite that was sent, unchanged: the game keeps its own file",
+    "at": "2026-12-27T15:15:59.957Z"
+  },
+  "beastcaller-c#1": {
+    "verdict": "REJECTED",
+    "notes": "she faces us, the horn is gone",
+    "at": "2026-12-27T15:16:00.075Z"
+  },
+  "beastcaller-c#2": {
+    "verdict": "ACCEPTED",
+    "notes": "rider and mount both turned away to the right",
+    "at": "2026-12-27T15:16:00.195Z"
+  },
+  "beastcaller-c#3": {
+    "verdict": "REJECTED",
+    "notes": "as good as b, one is enough",
+    "at": "2026-12-27T15:16:00.317Z"
+  },
+  "beastcaller-c#4": {
+    "verdict": "REJECTED",
+    "notes": "horn and beater tangled",
+    "at": "2026-12-27T15:16:00.439Z"
+  },
+  "beastcaller-c#5": {
+    "verdict": "REJECTED",
+    "notes": "horn and beater are gone",
+    "at": "2026-12-27T15:16:00.556Z"
+  },
+  "beastcaller-c#6": {
+    "verdict": "REJECTED",
+    "notes": "the saddle grew to a green bundle",
+    "at": "2026-12-27T15:16:00.673Z"
+  },
+  "beastcaller-c#7": {
+    "verdict": "REJECTED",
+    "notes": "the mount goes south-east",
+    "at": "2026-12-27T15:16:00.790Z"
+  },
+  "ship-moored-a#0": {
+    "verdict": "REJECTED",
+    "notes": "the sprite that was sent, unchanged: the game keeps its own file",
+    "at": "2026-12-27T15:16:00.910Z"
+  },
+  "ship-moored-a#1": {
+    "verdict": "ACCEPTED",
+    "notes": "bow the right way, same hull, bare mast",
+    "at": "2026-12-27T15:16:01.032Z"
+  },
+  "ship-moored-a#2": {
+    "verdict": "ACCEPTED",
+    "notes": "bow the right way, same hull, bare mast",
+    "at": "2026-12-27T15:16:01.163Z"
+  },
+  "ship-moored-a#3": {
+    "verdict": "ACCEPTED",
+    "notes": "bow the right way, same hull, bare mast",
+    "at": "2026-12-27T15:16:01.281Z"
+  },
+  "ship-moored-a#4": {
+    "verdict": "ACCEPTED",
+    "notes": "bow the right way, same hull, bare mast",
+    "at": "2026-12-27T15:16:01.410Z"
+  },
+  "ship-moored-a#5": {
+    "verdict": "ACCEPTED",
+    "notes": "bow the right way, same hull, bare mast",
+    "at": "2026-12-27T15:16:01.536Z"
+  },
+  "ship-moored-a#6": {
+    "verdict": "ACCEPTED",
+    "notes": "bow the right way, same hull, bare mast",
+    "at": "2026-12-27T15:16:01.666Z"
+  },
+  "ship-moored-a#7": {
+    "verdict": "ACCEPTED",
+    "notes": "bow the right way, same hull, bare mast",
+    "at": "2026-12-27T15:16:01.790Z"
+  },
+  "nutcracker-d#0": {
+    "verdict": "REJECTED",
+    "notes": "the sprite that was sent, unchanged: the game keeps its own file",
+    "at": "2026-12-27T15:16:01.904Z"
+  },
+  "nutcracker-d#1": {
+    "verdict": "REJECTED",
+    "notes": "a facing that was sent along, unchanged",
+    "at": "2026-12-27T15:16:02.023Z"
+  },
+  "nutcracker-d#2": {
+    "verdict": "REJECTED",
+    "notes": "a facing that was sent along, unchanged",
+    "at": "2026-12-27T15:16:02.144Z"
+  },
+  "nutcracker-d#3": {
+    "verdict": "REJECTED",
+    "notes": "a facing that was sent along, unchanged",
+    "at": "2026-12-27T15:16:02.271Z"
+  },
+  "nutcracker-d#4": {
+    "verdict": "ACCEPTED",
+    "notes": "used for west: in clear profile to the left, the cane before him",
+    "at": "2026-12-27T15:16:02.397Z"
+  },
+  "nutcracker-d#5": {
+    "verdict": "REJECTED",
+    "notes": "a facing that was sent along, unchanged",
+    "at": "2026-12-27T15:16:02.522Z"
+  },
+  "nutcracker-d#6": {
+    "verdict": "REJECTED",
+    "notes": "a facing that was sent along, unchanged",
+    "at": "2026-12-27T15:16:02.641Z"
+  },
+  "nutcracker-d#7": {
+    "verdict": "REJECTED",
+    "notes": "a facing that was sent along, unchanged",
+    "at": "2026-12-27T15:16:02.764Z"
+  },
+  "weatherwitch-d#0": {
+    "verdict": "REJECTED",
+    "notes": "the sprite that was sent, unchanged: the game keeps its own file",
+    "at": "2026-12-27T15:16:02.897Z"
+  },
+  "weatherwitch-d#1": {
+    "verdict": "REJECTED",
+    "notes": "a facing that was sent along, unchanged",
+    "at": "2026-12-27T15:16:03.041Z"
+  },
+  "weatherwitch-d#2": {
+    "verdict": "REJECTED",
+    "notes": "a facing that was sent along, unchanged",
+    "at": "2026-12-27T15:16:03.180Z"
+  },
+  "weatherwitch-d#3": {
+    "verdict": "REJECTED",
+    "notes": "a facing that was sent along, unchanged",
+    "at": "2026-12-27T15:16:03.324Z"
+  },
+  "weatherwitch-d#4": {
+    "verdict": "ACCEPTED",
+    "notes": "rider and mount face the way it says; loose pixels edited out",
+    "at": "2026-12-27T15:16:03.457Z"
+  },
+  "weatherwitch-d#5": {
+    "verdict": "REJECTED",
+    "notes": "a facing that was sent along, unchanged",
+    "at": "2026-12-27T15:16:03.614Z"
+  },
+  "weatherwitch-d#6": {
+    "verdict": "REJECTED",
+    "notes": "a facing that was sent along, unchanged",
+    "at": "2026-12-27T15:16:03.757Z"
+  },
+  "weatherwitch-d#7": {
+    "verdict": "REJECTED",
+    "notes": "a facing that was sent along, unchanged",
+    "at": "2026-12-27T15:16:03.912Z"
+  },
+  "thane-d#0": {
+    "verdict": "REJECTED",
+    "notes": "the sprite that was sent, unchanged: the game keeps its own file",
+    "at": "2026-12-27T15:16:04.038Z"
+  },
+  "thane-d#1": {
+    "verdict": "REJECTED",
+    "notes": "a facing that was sent along, unchanged",
+    "at": "2026-12-27T15:16:04.158Z"
+  },
+  "thane-d#2": {
+    "verdict": "REJECTED",
+    "notes": "a facing that was sent along, unchanged",
+    "at": "2026-12-27T15:16:04.337Z"
+  },
+  "thane-d#3": {
+    "verdict": "REJECTED",
+    "notes": "a facing that was sent along, unchanged",
+    "at": "2026-12-27T15:16:04.471Z"
+  },
+  "thane-d#4": {
+    "verdict": "ACCEPTED",
+    "notes": "rider and mount face the way it says, same rider, mount and size",
+    "at": "2026-12-27T15:16:04.629Z"
+  },
+  "thane-d#5": {
+    "verdict": "REJECTED",
+    "notes": "a facing that was sent along, unchanged",
+    "at": "2026-12-27T15:16:04.773Z"
+  },
+  "thane-d#6": {
+    "verdict": "REJECTED",
+    "notes": "a facing that was sent along, unchanged",
+    "at": "2026-12-27T15:16:04.896Z"
+  },
+  "thane-d#7": {
+    "verdict": "REJECTED",
+    "notes": "a facing that was sent along, unchanged",
+    "at": "2026-12-27T15:16:05.024Z"
+  },
+  "enchanter-d#0": {
+    "verdict": "REJECTED",
+    "notes": "the sprite that was sent, unchanged: the game keeps its own file",
+    "at": "2026-12-27T15:16:05.146Z"
+  },
+  "enchanter-d#1": {
+    "verdict": "REJECTED",
+    "notes": "a facing that was sent along, unchanged",
+    "at": "2026-12-27T15:16:05.270Z"
+  },
+  "enchanter-d#2": {
+    "verdict": "REJECTED",
+    "notes": "a facing that was sent along, unchanged",
+    "at": "2026-12-27T15:16:05.400Z"
+  },
+  "enchanter-d#3": {
+    "verdict": "REJECTED",
+    "notes": "a facing that was sent along, unchanged",
+    "at": "2026-12-27T15:16:05.551Z"
+  },
+  "enchanter-d#4": {
+    "verdict": "ACCEPTED",
+    "notes": "rider and mount face the way it says, same rider, mount and size",
+    "at": "2026-12-27T15:16:05.719Z"
+  },
+  "enchanter-d#5": {
+    "verdict": "REJECTED",
+    "notes": "a facing that was sent along, unchanged",
+    "at": "2026-12-27T15:16:05.842Z"
+  },
+  "enchanter-d#6": {
+    "verdict": "REJECTED",
+    "notes": "a facing that was sent along, unchanged",
+    "at": "2026-12-27T15:16:05.961Z"
+  },
+  "enchanter-d#7": {
+    "verdict": "REJECTED",
+    "notes": "a facing that was sent along, unchanged",
+    "at": "2026-12-27T15:16:06.082Z"
+  },
+  "knight-errant-d#0": {
+    "verdict": "REJECTED",
+    "notes": "the sprite that was sent, unchanged: the game keeps its own file",
+    "at": "2026-12-27T15:16:06.206Z"
+  },
+  "knight-errant-d#1": {
+    "verdict": "REJECTED",
+    "notes": "a facing that was sent along, unchanged",
+    "at": "2026-12-27T15:16:06.325Z"
+  },
+  "knight-errant-d#2": {
+    "verdict": "REJECTED",
+    "notes": "a facing that was sent along, unchanged",
+    "at": "2026-12-27T15:16:06.446Z"
+  },
+  "knight-errant-d#3": {
+    "verdict": "REJECTED",
+    "notes": "a facing that was sent along, unchanged",
+    "at": "2026-12-27T15:16:06.567Z"
+  },
+  "knight-errant-d#4": {
+    "verdict": "ACCEPTED",
+    "notes": "rider and mount face the way it says, same rider, mount and size",
+    "at": "2026-12-27T15:16:06.703Z"
+  },
+  "knight-errant-d#5": {
+    "verdict": "REJECTED",
+    "notes": "a facing that was sent along, unchanged",
+    "at": "2026-12-27T15:16:06.850Z"
+  },
+  "knight-errant-d#6": {
+    "verdict": "REJECTED",
+    "notes": "a facing that was sent along, unchanged",
+    "at": "2026-12-27T15:16:06.974Z"
+  },
+  "knight-errant-d#7": {
+    "verdict": "REJECTED",
+    "notes": "a facing that was sent along, unchanged",
+    "at": "2026-12-27T15:16:07.100Z"
+  },
+  "beastcaller-d#0": {
+    "verdict": "REJECTED",
+    "notes": "the sprite that was sent, unchanged: the game keeps its own file",
+    "at": "2026-12-27T15:16:07.222Z"
+  },
+  "beastcaller-d#1": {
+    "verdict": "REJECTED",
+    "notes": "the horn covers her eyes",
+    "at": "2026-12-27T15:16:07.357Z"
+  },
+  "beastcaller-d#2": {
+    "verdict": "REJECTED",
+    "notes": "a facing that was sent along, unchanged",
+    "at": "2026-12-27T15:16:07.481Z"
+  },
+  "beastcaller-d#3": {
+    "verdict": "REJECTED",
+    "notes": "a facing that was sent along, unchanged",
+    "at": "2026-12-27T15:16:07.607Z"
+  },
+  "beastcaller-d#4": {
+    "verdict": "REJECTED",
+    "notes": "a facing that was sent along, unchanged",
+    "at": "2026-12-27T15:16:07.729Z"
+  },
+  "beastcaller-d#5": {
+    "verdict": "REJECTED",
+    "notes": "her back to us while the mount goes west",
+    "at": "2026-12-27T15:16:07.855Z"
+  },
+  "beastcaller-d#6": {
+    "verdict": "ACCEPTED",
+    "notes": "rider and mount face the way it says, same rider, mount and size",
+    "at": "2026-12-27T15:16:07.988Z"
+  },
+  "beastcaller-d#7": {
+    "verdict": "REJECTED",
+    "notes": "a facing that was sent along, unchanged",
+    "at": "2026-12-27T15:16:08.157Z"
+  },
+  "beastcaller-e#0": {
+    "verdict": "REJECTED",
+    "notes": "the sprite that was sent, unchanged: the game keeps its own file",
+    "at": "2026-12-27T15:16:08.280Z"
+  },
+  "beastcaller-e#1": {
+    "verdict": "REJECTED",
+    "notes": "the horn covers her eyes",
+    "at": "2026-12-27T15:16:08.400Z"
+  },
+  "beastcaller-e#2": {
+    "verdict": "REJECTED",
+    "notes": "a facing that was sent along, unchanged",
+    "at": "2026-12-27T15:16:08.519Z"
+  },
+  "beastcaller-e#3": {
+    "verdict": "REJECTED",
+    "notes": "a facing that was sent along, unchanged",
+    "at": "2026-12-27T15:16:08.651Z"
+  },
+  "beastcaller-e#4": {
+    "verdict": "REJECTED",
+    "notes": "a facing that was sent along, unchanged",
+    "at": "2026-12-27T15:16:08.781Z"
+  },
+  "beastcaller-e#5": {
+    "verdict": "REJECTED",
+    "notes": "her back to us while the mount goes west",
+    "at": "2026-12-27T15:16:08.920Z"
+  },
+  "beastcaller-e#6": {
+    "verdict": "REJECTED",
+    "notes": "as good as d, one is enough",
+    "at": "2026-12-27T15:16:09.053Z"
+  },
+  "beastcaller-e#7": {
+    "verdict": "REJECTED",
+    "notes": "a facing that was sent along, unchanged",
+    "at": "2026-12-27T15:16:09.173Z"
+  },
+  "nutcracker-e#0": {
+    "verdict": "REJECTED",
+    "notes": "the sprite that was sent, unchanged: the game keeps its own file",
+    "at": "2026-12-27T15:16:09.311Z"
+  },
+  "nutcracker-e#1": {
+    "verdict": "REJECTED",
+    "notes": "a facing that was sent along, unchanged",
+    "at": "2026-12-27T15:16:09.492Z"
+  },
+  "nutcracker-e#2": {
+    "verdict": "REJECTED",
+    "notes": "a facing that was sent along, unchanged",
+    "at": "2026-12-27T15:16:09.622Z"
+  },
+  "nutcracker-e#3": {
+    "verdict": "REJECTED",
+    "notes": "a facing that was sent along, unchanged",
+    "at": "2026-12-27T15:16:09.745Z"
+  },
+  "nutcracker-e#4": {
+    "verdict": "REJECTED",
+    "notes": "a facing that was sent along, unchanged",
+    "at": "2026-12-27T15:16:09.866Z"
+  },
+  "nutcracker-e#5": {
+    "verdict": "REJECTED",
+    "notes": "the cane stands across his face",
+    "at": "2026-12-27T15:16:09.993Z"
+  },
+  "nutcracker-e#6": {
+    "verdict": "REJECTED",
+    "notes": "a facing that was sent along, unchanged",
+    "at": "2026-12-27T15:16:10.121Z"
+  },
+  "nutcracker-e#7": {
+    "verdict": "REJECTED",
+    "notes": "a facing that was sent along, unchanged",
+    "at": "2026-12-27T15:16:10.241Z"
+  },
+  "weatherwitch-e#0": {
+    "verdict": "REJECTED",
+    "notes": "the sprite that was sent, unchanged: the game keeps its own file",
+    "at": "2026-12-27T15:16:10.367Z"
+  },
+  "weatherwitch-e#1": {
+    "verdict": "REJECTED",
+    "notes": "a facing that was sent along, unchanged",
+    "at": "2026-12-27T15:16:10.488Z"
+  },
+  "weatherwitch-e#2": {
+    "verdict": "REJECTED",
+    "notes": "a facing that was sent along, unchanged",
+    "at": "2026-12-27T15:16:10.628Z"
+  },
+  "weatherwitch-e#3": {
+    "verdict": "REJECTED",
+    "notes": "a facing that was sent along, unchanged",
+    "at": "2026-12-27T15:16:10.750Z"
+  },
+  "weatherwitch-e#4": {
+    "verdict": "REJECTED",
+    "notes": "a facing that was sent along, unchanged",
+    "at": "2026-12-27T15:16:10.876Z"
+  },
+  "weatherwitch-e#5": {
+    "verdict": "REJECTED",
+    "notes": "a facing that was sent along, unchanged",
+    "at": "2026-12-27T15:16:11.006Z"
+  },
+  "weatherwitch-e#6": {
+    "verdict": "ACCEPTED",
+    "notes": "rider and mount face the way it says; loose pixels edited out",
+    "at": "2026-12-27T15:16:11.130Z"
+  },
+  "weatherwitch-e#7": {
+    "verdict": "REJECTED",
+    "notes": "a facing that was sent along, unchanged",
+    "at": "2026-12-27T15:16:11.256Z"
+  },
+  "nutcracker-f#0": {
+    "verdict": "REJECTED",
+    "notes": "the sprite that was sent, unchanged: the game keeps its own file",
+    "at": "2026-12-27T15:16:11.387Z"
+  },
+  "nutcracker-f#1": {
+    "verdict": "REJECTED",
+    "notes": "a facing that was sent along, unchanged",
+    "at": "2026-12-27T15:16:11.518Z"
+  },
+  "nutcracker-f#2": {
+    "verdict": "REJECTED",
+    "notes": "a facing that was sent along, unchanged",
+    "at": "2026-12-27T15:16:11.652Z"
+  },
+  "nutcracker-f#3": {
+    "verdict": "REJECTED",
+    "notes": "a facing that was sent along, unchanged",
+    "at": "2026-12-27T15:16:11.780Z"
+  },
+  "nutcracker-f#4": {
+    "verdict": "REJECTED",
+    "notes": "a facing that was sent along, unchanged",
+    "at": "2026-12-27T15:16:11.921Z"
+  },
+  "nutcracker-f#5": {
+    "verdict": "REJECTED",
+    "notes": "the cane stands across his face",
+    "at": "2026-12-27T15:16:12.106Z"
+  },
+  "nutcracker-f#6": {
+    "verdict": "REJECTED",
+    "notes": "a facing that was sent along, unchanged",
+    "at": "2026-12-27T15:16:12.236Z"
+  },
+  "nutcracker-f#7": {
+    "verdict": "REJECTED",
+    "notes": "a facing that was sent along, unchanged",
+    "at": "2026-12-27T15:16:12.369Z"
+  },
+  "weatherwitch-f#0": {
+    "verdict": "REJECTED",
+    "notes": "the sprite that was sent, unchanged: the game keeps its own file",
+    "at": "2026-12-27T15:16:12.498Z"
+  },
+  "weatherwitch-f#1": {
+    "verdict": "REJECTED",
+    "notes": "a facing that was sent along, unchanged",
+    "at": "2026-12-27T15:16:12.622Z"
+  },
+  "weatherwitch-f#2": {
+    "verdict": "REJECTED",
+    "notes": "a facing that was sent along, unchanged",
+    "at": "2026-12-27T15:16:12.747Z"
+  },
+  "weatherwitch-f#3": {
+    "verdict": "REJECTED",
+    "notes": "a facing that was sent along, unchanged",
+    "at": "2026-12-27T15:16:12.873Z"
+  },
+  "weatherwitch-f#4": {
+    "verdict": "REJECTED",
+    "notes": "a facing that was sent along, unchanged",
+    "at": "2026-12-27T15:16:13.043Z"
+  },
+  "weatherwitch-f#5": {
+    "verdict": "REJECTED",
+    "notes": "a facing that was sent along, unchanged",
+    "at": "2026-12-27T15:16:13.235Z"
+  },
+  "weatherwitch-f#6": {
+    "verdict": "REJECTED",
+    "notes": "the flame sits on her cheek",
+    "at": "2026-12-27T15:16:13.368Z"
+  },
+  "weatherwitch-f#7": {
+    "verdict": "REJECTED",
+    "notes": "a facing that was sent along, unchanged",
+    "at": "2026-12-27T15:16:13.540Z"
+  },
+  "nutcracker-g#0": {
+    "verdict": "REJECTED",
+    "notes": "the sprite that was sent, unchanged: the game keeps its own file",
+    "at": "2026-12-27T15:16:13.674Z"
+  },
+  "nutcracker-g#1": {
+    "verdict": "REJECTED",
+    "notes": "a facing that was sent along, unchanged",
+    "at": "2026-12-27T15:16:13.809Z"
+  },
+  "nutcracker-g#2": {
+    "verdict": "REJECTED",
+    "notes": "a facing that was sent along, unchanged",
+    "at": "2026-12-27T15:16:13.952Z"
+  },
+  "nutcracker-g#3": {
+    "verdict": "REJECTED",
+    "notes": "a facing that was sent along, unchanged",
+    "at": "2026-12-27T15:16:14.081Z"
+  },
+  "nutcracker-g#4": {
+    "verdict": "ACCEPTED",
+    "notes": "rider and mount face the way it says, same rider, mount and size",
+    "at": "2026-12-27T15:16:14.215Z"
+  },
+  "nutcracker-g#5": {
+    "verdict": "REJECTED",
+    "notes": "a facing that was sent along, unchanged",
+    "at": "2026-12-27T15:16:14.352Z"
+  },
+  "nutcracker-g#6": {
+    "verdict": "REJECTED",
+    "notes": "a facing that was sent along, unchanged",
+    "at": "2026-12-27T15:16:14.498Z"
+  },
+  "nutcracker-g#7": {
+    "verdict": "REJECTED",
+    "notes": "a facing that was sent along, unchanged",
+    "at": "2026-12-27T15:16:14.631Z"
+  },
+  "nutcracker-h#0": {
+    "verdict": "REJECTED",
+    "notes": "the sprite that was sent, unchanged: the game keeps its own file",
+    "at": "2026-12-27T15:16:14.757Z"
+  },
+  "nutcracker-h#1": {
+    "verdict": "REJECTED",
+    "notes": "a facing that was sent along, unchanged",
+    "at": "2026-12-27T15:16:14.888Z"
+  },
+  "nutcracker-h#2": {
+    "verdict": "REJECTED",
+    "notes": "a facing that was sent along, unchanged",
+    "at": "2026-12-27T15:16:15.018Z"
+  },
+  "nutcracker-h#3": {
+    "verdict": "REJECTED",
+    "notes": "a facing that was sent along, unchanged",
+    "at": "2026-12-27T15:16:15.148Z"
+  },
+  "nutcracker-h#4": {
+    "verdict": "REJECTED",
+    "notes": "nearly the same picture as west",
+    "at": "2026-12-27T15:16:15.286Z"
+  },
+  "nutcracker-h#5": {
+    "verdict": "REJECTED",
+    "notes": "a facing that was sent along, unchanged",
+    "at": "2026-12-27T15:16:15.418Z"
+  },
+  "nutcracker-h#6": {
+    "verdict": "REJECTED",
+    "notes": "a facing that was sent along, unchanged",
+    "at": "2026-12-27T15:16:15.548Z"
+  },
+  "nutcracker-h#7": {
+    "verdict": "REJECTED",
+    "notes": "a facing that was sent along, unchanged",
+    "at": "2026-12-27T15:16:15.679Z"
+  }
+}

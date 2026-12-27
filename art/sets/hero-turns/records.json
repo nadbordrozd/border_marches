@@ -1,0 +1,3816 @@
+{
+  "knight-errant-a": {
+    "id": "knight-errant-a",
+    "status": "DONE",
+    "endpoint": "generate-8-rotations-v3",
+    "jobId": "c52ec0d4-19fc-408e-9469-47dfefc3cc21",
+    "submittedAt": "2026-12-27T14:52:16.042Z",
+    "request": {
+      "endpoint": "generate-8-rotations-v3",
+      "layers": [],
+      "first_frame": "file public/assets/units/hero-knight-errant.png sha256 1a0a459c59687ea2dcae7cbf4d873583c3443da86e354a8be12378b0fe146433",
+      "first_frame_direction": "south-east",
+      "no_background": true,
+      "seed": 11,
+      "description": ""
+    },
+    "at": "2026-12-27T14:52:36.752Z",
+    "usageUsd": 0.012757495568858253,
+    "candidates": [
+      {
+        "file": "knight-errant-a-0.png",
+        "sha256": "0fc8b59ae7544cabf4ccaa3110ae3eb5693005411b70e161cd57770574db896e",
+        "width": 72,
+        "height": 88,
+        "direction": "south-east"
+      },
+      {
+        "file": "knight-errant-a-1.png",
+        "sha256": "d4bab2978eda8d75090f750a72934fbe360b788d540ab1765cb8dd16d59ea342",
+        "width": 72,
+        "height": 88,
+        "direction": "east"
+      },
+      {
+        "file": "knight-errant-a-2.png",
+        "sha256": "6d2c368fafaa283349438b74d437b119bc7cadf8838cae879edb1474c88dd5e0",
+        "width": 72,
+        "height": 88,
+        "direction": "north-east"
+      },
+      {
+        "file": "knight-errant-a-3.png",
+        "sha256": "978bf5c6ff4f8e61e255051ffd2652ca2a0949dab24adeb7584a002aa1ece83c",
+        "width": 72,
+        "height": 88,
+        "direction": "north"
+      },
+      {
+        "file": "knight-errant-a-4.png",
+        "sha256": "148bc056f2d31b3738ed5ea75ddac7668d2da2a8b03ae2be49e5c180df6a160f",
+        "width": 72,
+        "height": 88,
+        "direction": "north-west"
+      },
+      {
+        "file": "knight-errant-a-5.png",
+        "sha256": "3b3ad15ef328e84304d41b71cc8ac4c5cd66352d5421d8710e69db4380509ad2",
+        "width": 72,
+        "height": 88,
+        "direction": "west"
+      },
+      {
+        "file": "knight-errant-a-6.png",
+        "sha256": "638030e6711e3bb0d6553dab5cc55c7fbf330d71bcf11ddbff8da5feeb6eb796",
+        "width": 72,
+        "height": 88,
+        "direction": "south-west"
+      },
+      {
+        "file": "knight-errant-a-7.png",
+        "sha256": "ea94dd6fea2da5b88d88d9d1e8ba8d64931dca5ce85f4bbd07b362554da14ed0",
+        "width": 72,
+        "height": 88,
+        "direction": "south"
+      }
+    ]
+  },
+  "enchanter-a": {
+    "id": "enchanter-a",
+    "status": "DONE",
+    "endpoint": "generate-8-rotations-v3",
+    "jobId": "5e7f6ef6-393a-4afe-815e-e3e8807d3943",
+    "submittedAt": "2026-12-27T14:52:36.832Z",
+    "request": {
+      "endpoint": "generate-8-rotations-v3",
+      "layers": [],
+      "first_frame": "file public/assets/units/hero-enchanter.png sha256 cc9ae87c1ed160f26f8e697bcad137b837849c589851a2374a5c859d8330e37c",
+      "first_frame_direction": "south-east",
+      "no_background": true,
+      "seed": 11,
+      "description": ""
+    },
+    "at": "2026-12-27T14:52:57.377Z",
+    "usageUsd": 0.012475477033191257,
+    "candidates": [
+      {
+        "file": "enchanter-a-0.png",
+        "sha256": "cce81e1f52d8d7c7327c6541bba5c9138536d583ce7693f9fba5dfb4f4ad4884",
+        "width": 72,
+        "height": 88,
+        "direction": "south-east"
+      },
+      {
+        "file": "enchanter-a-1.png",
+        "sha256": "1819536be447f7437f856d6388f6d4d2885759bcb42924dc5f87841fc1309801",
+        "width": 72,
+        "height": 88,
+        "direction": "east"
+      },
+      {
+        "file": "enchanter-a-2.png",
+        "sha256": "385375fa2ffd1db3e5be6c03cf66e692fdd9217851dcbed136f3bb44ad60ee07",
+        "width": 72,
+        "height": 88,
+        "direction": "north-east"
+      },
+      {
+        "file": "enchanter-a-3.png",
+        "sha256": "4f5f3ce92bc0d875a4c63c69fda3b791d8d2718406f37695bed90b46b81d73cf",
+        "width": 72,
+        "height": 88,
+        "direction": "north"
+      },
+      {
+        "file": "enchanter-a-4.png",
+        "sha256": "ee63c6d7a0e55d2089c1c8bc12b150d2a4879ee0b16e7435fadae4fda0794559",
+        "width": 72,
+        "height": 88,
+        "direction": "north-west"
+      },
+      {
+        "file": "enchanter-a-5.png",
+        "sha256": "53918a1c64bf6b440f4af5977a8c26da5e01138fcf42a89115f68bf572ec8ce9",
+        "width": 72,
+        "height": 88,
+        "direction": "west"
+      },
+      {
+        "file": "enchanter-a-6.png",
+        "sha256": "7f407e557a7c8d68f2ff5712a31a9317331705580c449d6d8fa5835feaf5c6bf",
+        "width": 72,
+        "height": 88,
+        "direction": "south-west"
+      },
+      {
+        "file": "enchanter-a-7.png",
+        "sha256": "3c79589a53c66ddf37dee943ddcf387edad6bd597369afa0ded889c4b7600d07",
+        "width": 72,
+        "height": 88,
+        "direction": "south"
+      }
+    ]
+  },
+  "revenant-a": {
+    "id": "revenant-a",
+    "status": "DONE",
+    "endpoint": "generate-8-rotations-v3",
+    "jobId": "49635c4e-4629-48dc-8209-23124750c1dc",
+    "submittedAt": "2026-12-27T14:52:57.472Z",
+    "request": {
+      "endpoint": "generate-8-rotations-v3",
+      "layers": [],
+      "first_frame": "file public/assets/units/hero-revenant.png sha256 7ba3ec50d656c8dfac34acad20af76685f9590cb6924f3ef138058b717ccf900",
+      "first_frame_direction": "south-east",
+      "no_background": true,
+      "seed": 11,
+      "description": ""
+    },
+    "at": "2026-12-27T14:53:12.907Z",
+    "usageUsd": 0.012095019347137876,
+    "candidates": [
+      {
+        "file": "revenant-a-0.png",
+        "sha256": "a3c9c37a0d286002f3e9ed622a986f3cd27e3b988db4c2ca8972298fef2de145",
+        "width": 72,
+        "height": 88,
+        "direction": "south-east"
+      },
+      {
+        "file": "revenant-a-1.png",
+        "sha256": "8b8bda328577723b8351bbfa16e72b88b409e649113f80d7975ec857060842a4",
+        "width": 72,
+        "height": 88,
+        "direction": "east"
+      },
+      {
+        "file": "revenant-a-2.png",
+        "sha256": "45e8e0dd61f629d3d06224369d098954b1edc6189c3bcbacaffe47f1ad82e520",
+        "width": 72,
+        "height": 88,
+        "direction": "north-east"
+      },
+      {
+        "file": "revenant-a-3.png",
+        "sha256": "931961212b476fd4a7bcc012aef5904f82d6574c78bacfd5e5f529028c457bfd",
+        "width": 72,
+        "height": 88,
+        "direction": "north"
+      },
+      {
+        "file": "revenant-a-4.png",
+        "sha256": "d95ec92febe0756e0ac57ecf4dccb2f42d26d029f2030f3ff09b6c341e84c6d9",
+        "width": 72,
+        "height": 88,
+        "direction": "north-west"
+      },
+      {
+        "file": "revenant-a-5.png",
+        "sha256": "4e43d87d8a4c1ca5ac0de722eaf691a9149f8e5b17ebeb951c52abf76fb42444",
+        "width": 72,
+        "height": 88,
+        "direction": "west"
+      },
+      {
+        "file": "revenant-a-6.png",
+        "sha256": "bae84d7dda432af9a7704c6617d488d096e00d5b584b9be5951c2cc04b1c8e6a",
+        "width": 72,
+        "height": 88,
+        "direction": "south-west"
+      },
+      {
+        "file": "revenant-a-7.png",
+        "sha256": "d36b2309d3b23ccf67b12cb085ad28e1bb9a8f7d02f68b3c337cb54464340215",
+        "width": 72,
+        "height": 88,
+        "direction": "south"
+      }
+    ]
+  },
+  "mortician-a": {
+    "id": "mortician-a",
+    "status": "DONE",
+    "endpoint": "generate-8-rotations-v3",
+    "jobId": "44f370ae-e340-4b16-996f-42f652f86b82",
+    "submittedAt": "2026-12-27T14:53:13.033Z",
+    "request": {
+      "endpoint": "generate-8-rotations-v3",
+      "layers": [],
+      "first_frame": "file public/assets/units/hero-mortician.png sha256 837484b3055dc26b872773aada7e1fb821d1ddf3033c4fc54ad12742f387e6f4",
+      "first_frame_direction": "south-east",
+      "no_background": true,
+      "seed": 11,
+      "description": ""
+    },
+    "at": "2026-12-27T14:53:33.664Z",
+    "usageUsd": 0.012599678251478407,
+    "candidates": [
+      {
+        "file": "mortician-a-0.png",
+        "sha256": "3d757f5db6b944c4f4112a941bffece7bc11edfcf9e3da4d2927de77ad095cd0",
+        "width": 72,
+        "height": 88,
+        "direction": "south-east"
+      },
+      {
+        "file": "mortician-a-1.png",
+        "sha256": "c6681b6f2ef516d5e581197d5d8d6567397f618ba49696a90b6661e676c9d1dc",
+        "width": 72,
+        "height": 88,
+        "direction": "east"
+      },
+      {
+        "file": "mortician-a-2.png",
+        "sha256": "5b19a40690773e8f0beee6125524bc2a9b8c61b4c7a4e589984fc85e5bf0498a",
+        "width": 72,
+        "height": 88,
+        "direction": "north-east"
+      },
+      {
+        "file": "mortician-a-3.png",
+        "sha256": "02fb8de81addc5dd6bd6f94823ed62d6ed30f9518cedac8f9dc1e0d92a78db94",
+        "width": 72,
+        "height": 88,
+        "direction": "north"
+      },
+      {
+        "file": "mortician-a-4.png",
+        "sha256": "df123e053f081ce1efb6cf408e2dd644aa1927fc97e30f5d79d0c3c0c521c5b6",
+        "width": 72,
+        "height": 88,
+        "direction": "north-west"
+      },
+      {
+        "file": "mortician-a-5.png",
+        "sha256": "da9b3d3ce07bab3a8e6f9ac378d71219cad79aa963ab6b067ba19fe9295816f5",
+        "width": 72,
+        "height": 88,
+        "direction": "west"
+      },
+      {
+        "file": "mortician-a-6.png",
+        "sha256": "5d701f4afbc713bdba7a39cf8d0271bb3cef2aca48f7402adee4d046e218a567",
+        "width": 72,
+        "height": 88,
+        "direction": "south-west"
+      },
+      {
+        "file": "mortician-a-7.png",
+        "sha256": "d16380d5b5b857e90b72615b126e308c81ceffa6ba5dae569b9e5e5b84bfd2d4",
+        "width": 72,
+        "height": 88,
+        "direction": "south"
+      }
+    ]
+  },
+  "warlord-a": {
+    "id": "warlord-a",
+    "status": "DONE",
+    "endpoint": "generate-8-rotations-v3",
+    "jobId": "0eaf37b2-d949-43da-a8f4-ce27d3abec39",
+    "submittedAt": "2026-12-27T14:53:33.746Z",
+    "request": {
+      "endpoint": "generate-8-rotations-v3",
+      "layers": [],
+      "first_frame": "file public/assets/units/hero-warlord.png sha256 7ece7c54d3a3406f44c59f13f52ee2398d248500e811451e94bb576b01a8f6b8",
+      "first_frame_direction": "south-east",
+      "no_background": true,
+      "seed": 11,
+      "description": ""
+    },
+    "at": "2026-12-27T14:53:54.468Z",
+    "usageUsd": 0.012528022554185655,
+    "candidates": [
+      {
+        "file": "warlord-a-0.png",
+        "sha256": "9898d1664754f606601a0a5d46083eb57c58e2bb698d157bba83bf8ef6a7f114",
+        "width": 72,
+        "height": 88,
+        "direction": "south-east"
+      },
+      {
+        "file": "warlord-a-1.png",
+        "sha256": "f6d8442cb4931b9c52a26de9aa6b758e4c762fa3597947802918e9dc9e598a14",
+        "width": 72,
+        "height": 88,
+        "direction": "east"
+      },
+      {
+        "file": "warlord-a-2.png",
+        "sha256": "7385602aed83603e9b2fa8bb98ec8a9980191ab0fb154cb815745f0743a211f0",
+        "width": 72,
+        "height": 88,
+        "direction": "north-east"
+      },
+      {
+        "file": "warlord-a-3.png",
+        "sha256": "81b80796ab5441c34d21f4d8694366379c489cb4f5da16b4fa5f70e59252f503",
+        "width": 72,
+        "height": 88,
+        "direction": "north"
+      },
+      {
+        "file": "warlord-a-4.png",
+        "sha256": "50fdba7eaa8f026d63cba9c32c15da3bc8566b7c0ead9886f3be880edf4cfde6",
+        "width": 72,
+        "height": 88,
+        "direction": "north-west"
+      },
+      {
+        "file": "warlord-a-5.png",
+        "sha256": "137d5253cb9021b39d603ee75ce6f68de3f84474a16e40424b90e748aceb79c5",
+        "width": 72,
+        "height": 88,
+        "direction": "west"
+      },
+      {
+        "file": "warlord-a-6.png",
+        "sha256": "504a8d21d58cb378a8ce0a3e89be875978745d28e3276fd8c38cb5bd9e137ed6",
+        "width": 72,
+        "height": 88,
+        "direction": "south-west"
+      },
+      {
+        "file": "warlord-a-7.png",
+        "sha256": "d563bf18480bdbf6e6e715fc331f84f5097f2e3001289e9d08d9b3ccf89f8a8f",
+        "width": 72,
+        "height": 88,
+        "direction": "south"
+      }
+    ]
+  },
+  "weatherwitch-a": {
+    "id": "weatherwitch-a",
+    "status": "DONE",
+    "endpoint": "generate-8-rotations-v3",
+    "jobId": "9b330971-50ee-4f9b-b8f7-7e7ff679adc3",
+    "submittedAt": "2026-12-27T14:53:54.550Z",
+    "request": {
+      "endpoint": "generate-8-rotations-v3",
+      "layers": [],
+      "first_frame": "file public/assets/units/hero-weatherwitch.png sha256 78a55ff4c78d195d058f0a2396767f9c62f564c90173aefd4192592e52a658ea",
+      "first_frame_direction": "south-east",
+      "no_background": true,
+      "seed": 11,
+      "description": ""
+    },
+    "at": "2026-12-27T14:54:09.946Z",
+    "usageUsd": 0.011842699421776666,
+    "candidates": [
+      {
+        "file": "weatherwitch-a-0.png",
+        "sha256": "70146b496e76cd878673a2cd554bac4d4b5fd82343fbe7453ff49dae3b3c35b5",
+        "width": 72,
+        "height": 88,
+        "direction": "south-east"
+      },
+      {
+        "file": "weatherwitch-a-1.png",
+        "sha256": "8bcd4c24f067ea703ca64e9dacbaa6ad8bd32b244e83eb632ab7bea4fcc0fb57",
+        "width": 72,
+        "height": 88,
+        "direction": "east"
+      },
+      {
+        "file": "weatherwitch-a-2.png",
+        "sha256": "9ff5812d39ca7bfa5704d3eed4a0b847bbdf3e25ac71cf4b1114e1f25461352b",
+        "width": 72,
+        "height": 88,
+        "direction": "north-east"
+      },
+      {
+        "file": "weatherwitch-a-3.png",
+        "sha256": "707ce28b5ee0ad0ac88eaeab7c28ab802dc5f027793329f71bf1c93b74b9c332",
+        "width": 72,
+        "height": 88,
+        "direction": "north"
+      },
+      {
+        "file": "weatherwitch-a-4.png",
+        "sha256": "5c9cb0630a35566b875c5e9ce6f1a787d8445ebed1ce8f82e49e36658469ac47",
+        "width": 72,
+        "height": 88,
+        "direction": "north-west"
+      },
+      {
+        "file": "weatherwitch-a-5.png",
+        "sha256": "4a5a2bff4f01e11d3e9770d070bb365785bd702b601b0eb34027803d351c43d0",
+        "width": 72,
+        "height": 88,
+        "direction": "west"
+      },
+      {
+        "file": "weatherwitch-a-6.png",
+        "sha256": "1d3f20e2c86b849f6bbe039a4d7ac19558bd4c9cd2c23733ee4d2da1edb1b7b2",
+        "width": 72,
+        "height": 88,
+        "direction": "south-west"
+      },
+      {
+        "file": "weatherwitch-a-7.png",
+        "sha256": "e3559d06d2bef2a064c3aabb0bfb7f865f643b4e9b2a729c1164eefe29b18648",
+        "width": 72,
+        "height": 88,
+        "direction": "south"
+      }
+    ]
+  },
+  "nutcracker-a": {
+    "id": "nutcracker-a",
+    "status": "DONE",
+    "endpoint": "generate-8-rotations-v3",
+    "jobId": "ae5a1163-d459-49a6-80bd-73db844124a8",
+    "submittedAt": "2026-12-27T14:54:10.015Z",
+    "request": {
+      "endpoint": "generate-8-rotations-v3",
+      "layers": [],
+      "first_frame": "file public/assets/units/hero-nutcracker.png sha256 02c541dcce3d68e82cb21c936b512b009aab1be8f4e7dcedda5b4c28aa524f3b",
+      "first_frame_direction": "south-east",
+      "no_background": true,
+      "seed": 11,
+      "description": ""
+    },
+    "at": "2026-12-27T14:54:31.095Z",
+    "usageUsd": 0.0122197904586792,
+    "candidates": [
+      {
+        "file": "nutcracker-a-0.png",
+        "sha256": "13132d67bd7a35760bc8b40bf3cab34e2b3be86a35af6b4dc8500e2e8cc0365d",
+        "width": 72,
+        "height": 88,
+        "direction": "south-east"
+      },
+      {
+        "file": "nutcracker-a-1.png",
+        "sha256": "0fe8abf40829652d22106d5edd2b3743cae684bfb5bb96b266f61ce30b327aa8",
+        "width": 72,
+        "height": 88,
+        "direction": "east"
+      },
+      {
+        "file": "nutcracker-a-2.png",
+        "sha256": "92b85e321f2734351f47122931a49338a37178985d22f2b16c134ac831a659f3",
+        "width": 72,
+        "height": 88,
+        "direction": "north-east"
+      },
+      {
+        "file": "nutcracker-a-3.png",
+        "sha256": "685a7bb19129a9bb0313e6dc23ad8e117bcf369187db2cefd8ff5764d31b7ae1",
+        "width": 72,
+        "height": 88,
+        "direction": "north"
+      },
+      {
+        "file": "nutcracker-a-4.png",
+        "sha256": "15b1104e89dc8aec41af49e29bd7e430a8550d009199c48d58b906f4be32fc3a",
+        "width": 72,
+        "height": 88,
+        "direction": "north-west"
+      },
+      {
+        "file": "nutcracker-a-5.png",
+        "sha256": "e6ca4c1e6630503f1450cde411656618cdbbf38f708db9da37084e61f9a162c4",
+        "width": 72,
+        "height": 88,
+        "direction": "west"
+      },
+      {
+        "file": "nutcracker-a-6.png",
+        "sha256": "452ac5ecf2a14dfadfa95cdf559f7df0c63cff362dfa81225fde7c0cb4e46434",
+        "width": 72,
+        "height": 88,
+        "direction": "south-west"
+      },
+      {
+        "file": "nutcracker-a-7.png",
+        "sha256": "357fb7cb998d8484dee3a4c91747267859e004d7acca4c2e1ad4dbbceee9de09",
+        "width": 72,
+        "height": 88,
+        "direction": "south"
+      }
+    ]
+  },
+  "confectioner-a": {
+    "id": "confectioner-a",
+    "status": "DONE",
+    "endpoint": "generate-8-rotations-v3",
+    "jobId": "4fa4af82-4434-4c50-8cc6-75d132b927ea",
+    "submittedAt": "2026-12-27T14:54:31.176Z",
+    "request": {
+      "endpoint": "generate-8-rotations-v3",
+      "layers": [],
+      "first_frame": "file public/assets/units/hero-confectioner.png sha256 7d41653df89ffa1b83fb02938ceec8f45aaf3002038a906a8f05f1e669410b31",
+      "first_frame_direction": "south-east",
+      "no_background": true,
+      "seed": 11,
+      "description": ""
+    },
+    "at": "2026-12-27T14:54:51.770Z",
+    "usageUsd": 0.012101273987028333,
+    "candidates": [
+      {
+        "file": "confectioner-a-0.png",
+        "sha256": "2feb00f14869efe97fc7c0fa50f53b9e4873c03561f2fe0983b7f578576409be",
+        "width": 72,
+        "height": 88,
+        "direction": "south-east"
+      },
+      {
+        "file": "confectioner-a-1.png",
+        "sha256": "933fbb8a7d5514705d370baf59e4a32691901beb5bcd07c3a052d51a32a4e416",
+        "width": 72,
+        "height": 88,
+        "direction": "east"
+      },
+      {
+        "file": "confectioner-a-2.png",
+        "sha256": "9aa350c2468b24f95904f6af223b433de754a028f09e63c004d81827d801e46e",
+        "width": 72,
+        "height": 88,
+        "direction": "north-east"
+      },
+      {
+        "file": "confectioner-a-3.png",
+        "sha256": "8e5a985e2db873901cb99650c249dd5a35c0de9c9f6ee59f92e99512aae387d9",
+        "width": 72,
+        "height": 88,
+        "direction": "north"
+      },
+      {
+        "file": "confectioner-a-4.png",
+        "sha256": "af2fe883be4a69bd344ebdf3c87087ebf28a561f488c308b2a8c09b3a1daf838",
+        "width": 72,
+        "height": 88,
+        "direction": "north-west"
+      },
+      {
+        "file": "confectioner-a-5.png",
+        "sha256": "fe4d6d65cd727a1c1405a639c7d36b52fed7636480b376423fdd8deea8f16434",
+        "width": 72,
+        "height": 88,
+        "direction": "west"
+      },
+      {
+        "file": "confectioner-a-6.png",
+        "sha256": "750ae0176d1def3076fd86c054e4f9f3a75d5efd7d1910a8f5f40a8930aae7f5",
+        "width": 72,
+        "height": 88,
+        "direction": "south-west"
+      },
+      {
+        "file": "confectioner-a-7.png",
+        "sha256": "a016a6c861521882a5a5db8324bc8416fb70a9ef8df6766986b0c32092b52b78",
+        "width": 72,
+        "height": 88,
+        "direction": "south"
+      }
+    ]
+  },
+  "thane-a": {
+    "id": "thane-a",
+    "status": "DONE",
+    "endpoint": "generate-8-rotations-v3",
+    "jobId": "b83b837a-9691-42ab-bf65-a7a44ef849a3",
+    "submittedAt": "2026-12-27T14:54:51.847Z",
+    "request": {
+      "endpoint": "generate-8-rotations-v3",
+      "layers": [],
+      "first_frame": "file public/assets/units/hero-thane.png sha256 7f3a362677e493f9321eb764da3cda7fe9a89c6134402b8509e997e6acc059b5",
+      "first_frame_direction": "south-east",
+      "no_background": true,
+      "seed": 11,
+      "description": ""
+    },
+    "at": "2026-12-27T14:55:12.449Z",
+    "usageUsd": 0.012246544520060222,
+    "candidates": [
+      {
+        "file": "thane-a-0.png",
+        "sha256": "3c4a24060a59d98f7064be729c479be8ba51c18947b746272184a791b2c10fe1",
+        "width": 72,
+        "height": 88,
+        "direction": "south-east"
+      },
+      {
+        "file": "thane-a-1.png",
+        "sha256": "2cc72bd80fe0ca1f3382a0679b04ffe5e32092fb20e32f1a4a80dcfb4c3417e6",
+        "width": 72,
+        "height": 88,
+        "direction": "east"
+      },
+      {
+        "file": "thane-a-2.png",
+        "sha256": "e32cf84404490d617b3eebd6cfdecca1b57c3eefd63c4d4797c0504ce871241d",
+        "width": 72,
+        "height": 88,
+        "direction": "north-east"
+      },
+      {
+        "file": "thane-a-3.png",
+        "sha256": "4c72643c5656a2148b662a6c69c6b308436f702092198108ed4f375db08c2341",
+        "width": 72,
+        "height": 88,
+        "direction": "north"
+      },
+      {
+        "file": "thane-a-4.png",
+        "sha256": "aadbb0c65ea413ba44dae8ccb98d9c2e52ea64cecc33c931783bfa09f69c6c82",
+        "width": 72,
+        "height": 88,
+        "direction": "north-west"
+      },
+      {
+        "file": "thane-a-5.png",
+        "sha256": "69dffb2d512d7ab500dd5051e4bdbf320ed1bb2f2e303bf2390e1e265a6b4764",
+        "width": 72,
+        "height": 88,
+        "direction": "west"
+      },
+      {
+        "file": "thane-a-6.png",
+        "sha256": "43b4d9f883a87804d023011b13ab6e2c5099acf5abe627ef8f8b69b1357b5dcb",
+        "width": 72,
+        "height": 88,
+        "direction": "south-west"
+      },
+      {
+        "file": "thane-a-7.png",
+        "sha256": "159a6031536e0c1bf7aef63097f89faabea4d4e9aca5dd40b50c77d2bd3b82eb",
+        "width": 72,
+        "height": 88,
+        "direction": "south"
+      }
+    ]
+  },
+  "artificer-a": {
+    "id": "artificer-a",
+    "status": "DONE",
+    "endpoint": "generate-8-rotations-v3",
+    "jobId": "40f8e817-4e75-4c18-8563-94966e09660d",
+    "submittedAt": "2026-12-27T14:55:12.583Z",
+    "request": {
+      "endpoint": "generate-8-rotations-v3",
+      "layers": [],
+      "first_frame": "file public/assets/units/hero-artificer.png sha256 0a59bf40bf34ecfd0ae1aef0b026bf74c91b2abff53a81244a696a5a26392bee",
+      "first_frame_direction": "south-east",
+      "no_background": true,
+      "seed": 11,
+      "description": ""
+    },
+    "at": "2026-12-27T14:55:33.151Z",
+    "usageUsd": 0.012382373915778266,
+    "candidates": [
+      {
+        "file": "artificer-a-0.png",
+        "sha256": "40fdc41195f101c4196e55d803240f7dad273e1dbdb824cb5cbfe9557edcb1cd",
+        "width": 72,
+        "height": 88,
+        "direction": "south-east"
+      },
+      {
+        "file": "artificer-a-1.png",
+        "sha256": "33425bf403ecb2b50406a7f8022148c7448c60ad6dad7f1159ea3ccd93b0b283",
+        "width": 72,
+        "height": 88,
+        "direction": "east"
+      },
+      {
+        "file": "artificer-a-2.png",
+        "sha256": "853ac51ab3e088aba8cee7de06a0ad984a8f00b18309d3439916f8712191f698",
+        "width": 72,
+        "height": 88,
+        "direction": "north-east"
+      },
+      {
+        "file": "artificer-a-3.png",
+        "sha256": "70fa15b377f0d6440780f60874cd19f7412599817ddd9dac20111d4121f85449",
+        "width": 72,
+        "height": 88,
+        "direction": "north"
+      },
+      {
+        "file": "artificer-a-4.png",
+        "sha256": "689031d7b8a9e1a6b2c11310d8bd8f38f8b586cd062cd28a6bbc576eb2d11241",
+        "width": 72,
+        "height": 88,
+        "direction": "north-west"
+      },
+      {
+        "file": "artificer-a-5.png",
+        "sha256": "2e317d7310a015329920c7cbfeb0afba5a3bf035f62d2182863f50f49ab10179",
+        "width": 72,
+        "height": 88,
+        "direction": "west"
+      },
+      {
+        "file": "artificer-a-6.png",
+        "sha256": "91b9216e3d7e71060e1551d9441ff398dbdf425c7f9db762faff8bbdf8e58ec1",
+        "width": 72,
+        "height": 88,
+        "direction": "south-west"
+      },
+      {
+        "file": "artificer-a-7.png",
+        "sha256": "e87170dfbd2d48927d124bc640887a9e8298ab2d52326b02aceb0c3fe7ef2989",
+        "width": 72,
+        "height": 88,
+        "direction": "south"
+      }
+    ]
+  },
+  "beastcaller-a": {
+    "id": "beastcaller-a",
+    "status": "DONE",
+    "endpoint": "generate-8-rotations-v3",
+    "jobId": "dc6fd1d8-8381-427a-8d10-6fbfecbeefdf",
+    "submittedAt": "2026-12-27T14:55:33.242Z",
+    "request": {
+      "endpoint": "generate-8-rotations-v3",
+      "layers": [],
+      "first_frame": "file public/assets/units/hero-beastcaller.png sha256 79eca215aa128d41401d14d099b6abb810d7502d6ea6b71dd436075ca066056a",
+      "first_frame_direction": "south-east",
+      "no_background": true,
+      "seed": 11,
+      "description": ""
+    },
+    "at": "2026-12-27T14:55:53.883Z",
+    "usageUsd": 0.012271202266216278,
+    "candidates": [
+      {
+        "file": "beastcaller-a-0.png",
+        "sha256": "6718156a8c739a6eb8fd02d613d3a9af28bedef3f866d33e4121018c0cb30019",
+        "width": 72,
+        "height": 88,
+        "direction": "south-east"
+      },
+      {
+        "file": "beastcaller-a-1.png",
+        "sha256": "32dbffc599c722eb00669ed49c92995fcc8c6f7af2deb84a6e53e4895f65d739",
+        "width": 72,
+        "height": 88,
+        "direction": "east"
+      },
+      {
+        "file": "beastcaller-a-2.png",
+        "sha256": "d19ebf09bf9e7c0a6648c28a5f79db19d81c9e601647788aa00830c4dba4c9df",
+        "width": 72,
+        "height": 88,
+        "direction": "north-east"
+      },
+      {
+        "file": "beastcaller-a-3.png",
+        "sha256": "6f40470596cd3511836c17fa44b7c83614c4088a379b47f27ccaf0834704cfc1",
+        "width": 72,
+        "height": 88,
+        "direction": "north"
+      },
+      {
+        "file": "beastcaller-a-4.png",
+        "sha256": "32ed8c6927219f1efda2fd3d3b36c60688f760ad94861b9d4886b36aac1c0bed",
+        "width": 72,
+        "height": 88,
+        "direction": "north-west"
+      },
+      {
+        "file": "beastcaller-a-5.png",
+        "sha256": "8297a6eb61e3ce11d16571badd623ef79b79feb9e83a31731e7571e4b1b9e705",
+        "width": 72,
+        "height": 88,
+        "direction": "west"
+      },
+      {
+        "file": "beastcaller-a-6.png",
+        "sha256": "8d7ce601511994301cc1cda3b2075df501cbcc3a7cbb83dd14b9b18a46a167ec",
+        "width": 72,
+        "height": 88,
+        "direction": "south-west"
+      },
+      {
+        "file": "beastcaller-a-7.png",
+        "sha256": "4ad8ef976aab4aa7c3058d2de8b2a8c6816a4c667342a782ca5e46d3c85430c6",
+        "width": 72,
+        "height": 88,
+        "direction": "south"
+      }
+    ]
+  },
+  "chieftain-a": {
+    "id": "chieftain-a",
+    "status": "DONE",
+    "endpoint": "generate-8-rotations-v3",
+    "jobId": "fe526b1f-500e-4909-b0bb-88dd2ad32287",
+    "submittedAt": "2026-12-27T14:55:53.995Z",
+    "request": {
+      "endpoint": "generate-8-rotations-v3",
+      "layers": [],
+      "first_frame": "file public/assets/units/dinosaur-chieftain.png sha256 e587569800fd092cca13c688f8d3ae4197c830a360d297a46b165137d6c50070",
+      "first_frame_direction": "south-east",
+      "no_background": true,
+      "seed": 11,
+      "description": ""
+    },
+    "at": "2026-12-27T14:56:14.673Z",
+    "usageUsd": 0.012146094540754954,
+    "candidates": [
+      {
+        "file": "chieftain-a-0.png",
+        "sha256": "0fa4dbaba444b7075218df95bd5c3af84147e3741ae372891d180b183c8f4590",
+        "width": 72,
+        "height": 88,
+        "direction": "south-east"
+      },
+      {
+        "file": "chieftain-a-1.png",
+        "sha256": "c2acedf03e8c0d505f74c58b9f1d45992965fc1dcae8ed5112becdfaf0569991",
+        "width": 72,
+        "height": 88,
+        "direction": "east"
+      },
+      {
+        "file": "chieftain-a-2.png",
+        "sha256": "0d4900f36ab32e577a2c008b7a5f7e4a214f51cd7542454c76d33387103a62d1",
+        "width": 72,
+        "height": 88,
+        "direction": "north-east"
+      },
+      {
+        "file": "chieftain-a-3.png",
+        "sha256": "a8b4930c0e5b24cadb707c0ff3ee4057936da6b7e174dcce3bb60be66c10543e",
+        "width": 72,
+        "height": 88,
+        "direction": "north"
+      },
+      {
+        "file": "chieftain-a-4.png",
+        "sha256": "f350a25e0bc1169e5eed933d6e3540d250156ce5bdc9e965f90811e931480f41",
+        "width": 72,
+        "height": 88,
+        "direction": "north-west"
+      },
+      {
+        "file": "chieftain-a-5.png",
+        "sha256": "6ba0e4e0df00f1b6504fccb1e429e849e4310c64a1212c26a07d3c352d54dafd",
+        "width": 72,
+        "height": 88,
+        "direction": "west"
+      },
+      {
+        "file": "chieftain-a-6.png",
+        "sha256": "9e1ef384edac37ceea1d32bb7fb18312a14f634ac0f7c4e25e1aa711fa2aae31",
+        "width": 72,
+        "height": 88,
+        "direction": "south-west"
+      },
+      {
+        "file": "chieftain-a-7.png",
+        "sha256": "6e83a3adced52ba71c26beacef318f94b7e9f922e3d5687fb268ae5a67a248ca",
+        "width": 72,
+        "height": 88,
+        "direction": "south"
+      }
+    ]
+  },
+  "ship-sailing-a": {
+    "id": "ship-sailing-a",
+    "status": "DONE",
+    "endpoint": "generate-8-rotations-v3",
+    "jobId": "af1d6868-6e2c-47cb-9e6b-280a964c72ba",
+    "submittedAt": "2026-12-27T14:56:14.770Z",
+    "request": {
+      "endpoint": "generate-8-rotations-v3",
+      "layers": [],
+      "first_frame": "file public/assets/objects/map/ship-sailing.png sha256 2525c2909816835177268204be5d9411dab11d479d233c89d21cb12fa3e7bb2e",
+      "first_frame_direction": "south-east",
+      "no_background": true,
+      "seed": 11,
+      "description": ""
+    },
+    "at": "2026-12-27T14:56:35.424Z",
+    "usageUsd": 0.012887371983793047,
+    "candidates": [
+      {
+        "file": "ship-sailing-a-0.png",
+        "sha256": "d18a43f5b4730e639b4b1c8c997d1fe00ae298b0314b730201f7064ca6c12618",
+        "width": 96,
+        "height": 85,
+        "direction": "south-east"
+      },
+      {
+        "file": "ship-sailing-a-1.png",
+        "sha256": "7b04e18ff6cd0b805f10cfb52e75faf660b93fd6f1ebecb5c6c835c7a03ad65c",
+        "width": 96,
+        "height": 85,
+        "direction": "east"
+      },
+      {
+        "file": "ship-sailing-a-2.png",
+        "sha256": "1ae0efc7568b81cfc32df32634c95bcd9043615a815f13e40f3867251a09b7e2",
+        "width": 96,
+        "height": 85,
+        "direction": "north-east"
+      },
+      {
+        "file": "ship-sailing-a-3.png",
+        "sha256": "8905864f361dabecc96f57008854826ff4b7636fa8166fc91227eb7005667cd5",
+        "width": 96,
+        "height": 85,
+        "direction": "north"
+      },
+      {
+        "file": "ship-sailing-a-4.png",
+        "sha256": "0e3c770321f255fbfd3ac1c47aaa5085faa27ba7e6026188a909de4f066a7e22",
+        "width": 96,
+        "height": 85,
+        "direction": "north-west"
+      },
+      {
+        "file": "ship-sailing-a-5.png",
+        "sha256": "891a6aeb64a30646847c22b5f8116ba26c238d50b84c8ffd63b45e0305c8673e",
+        "width": 96,
+        "height": 85,
+        "direction": "west"
+      },
+      {
+        "file": "ship-sailing-a-6.png",
+        "sha256": "ef8c726f4fc74f4582f17bded228e62a1c4cab8e5159430d7b27b0bca55fb38e",
+        "width": 96,
+        "height": 85,
+        "direction": "south-west"
+      },
+      {
+        "file": "ship-sailing-a-7.png",
+        "sha256": "23580e6b63d4e09aebcc3bc60b2eb1e058663923999c9c3cee6ab3733d4e9212",
+        "width": 96,
+        "height": 85,
+        "direction": "south"
+      }
+    ]
+  },
+  "knight-errant-b": {
+    "id": "knight-errant-b",
+    "status": "DONE",
+    "endpoint": "generate-8-rotations-v3",
+    "jobId": "5f0149e0-bde3-4c80-a27f-94e239526826",
+    "submittedAt": "2026-12-27T14:57:11.238Z",
+    "request": {
+      "endpoint": "generate-8-rotations-v3",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "A knight in a helmet with a red plume riding a chestnut horse. He holds his sword up beside him, away from his face; his face and moustache are clear to see."
+        }
+      ],
+      "first_frame": "file public/assets/units/hero-knight-errant.png sha256 1a0a459c59687ea2dcae7cbf4d873583c3443da86e354a8be12378b0fe146433",
+      "direction_images": {
+        "east": "take hero-turns/knight-errant-a#1 sha256 d4bab2978eda8d75090f750a72934fbe360b788d540ab1765cb8dd16d59ea342",
+        "north-east": "take hero-turns/knight-errant-a#2 sha256 6d2c368fafaa283349438b74d437b119bc7cadf8838cae879edb1474c88dd5e0",
+        "north": "take hero-turns/knight-errant-a#3 sha256 978bf5c6ff4f8e61e255051ffd2652ca2a0949dab24adeb7584a002aa1ece83c",
+        "north-west": "take hero-turns/knight-errant-a#4 sha256 148bc056f2d31b3738ed5ea75ddac7668d2da2a8b03ae2be49e5c180df6a160f",
+        "west": "take hero-turns/knight-errant-a#5 sha256 3b3ad15ef328e84304d41b71cc8ac4c5cd66352d5421d8710e69db4380509ad2",
+        "south": "take hero-turns/knight-errant-a#7 sha256 ea94dd6fea2da5b88d88d9d1e8ba8d64931dca5ce85f4bbd07b362554da14ed0"
+      },
+      "first_frame_direction": "south-east",
+      "no_background": true,
+      "seed": 21,
+      "view": "low top-down",
+      "description": "A knight in a helmet with a red plume riding a chestnut horse. He holds his sword up beside him, away from his face; his face and moustache are clear to see."
+    },
+    "at": "2026-12-27T14:57:37.376Z",
+    "usageUsd": 0.01304491972261005,
+    "candidates": [
+      {
+        "file": "knight-errant-b-0.png",
+        "sha256": "0fc8b59ae7544cabf4ccaa3110ae3eb5693005411b70e161cd57770574db896e",
+        "width": 72,
+        "height": 88,
+        "direction": "south-east"
+      },
+      {
+        "file": "knight-errant-b-1.png",
+        "sha256": "d4bab2978eda8d75090f750a72934fbe360b788d540ab1765cb8dd16d59ea342",
+        "width": 72,
+        "height": 88,
+        "direction": "east"
+      },
+      {
+        "file": "knight-errant-b-2.png",
+        "sha256": "6d2c368fafaa283349438b74d437b119bc7cadf8838cae879edb1474c88dd5e0",
+        "width": 72,
+        "height": 88,
+        "direction": "north-east"
+      },
+      {
+        "file": "knight-errant-b-3.png",
+        "sha256": "978bf5c6ff4f8e61e255051ffd2652ca2a0949dab24adeb7584a002aa1ece83c",
+        "width": 72,
+        "height": 88,
+        "direction": "north"
+      },
+      {
+        "file": "knight-errant-b-4.png",
+        "sha256": "148bc056f2d31b3738ed5ea75ddac7668d2da2a8b03ae2be49e5c180df6a160f",
+        "width": 72,
+        "height": 88,
+        "direction": "north-west"
+      },
+      {
+        "file": "knight-errant-b-5.png",
+        "sha256": "3b3ad15ef328e84304d41b71cc8ac4c5cd66352d5421d8710e69db4380509ad2",
+        "width": 72,
+        "height": 88,
+        "direction": "west"
+      },
+      {
+        "file": "knight-errant-b-6.png",
+        "sha256": "3df84718240e6c54dc0481eb1a9856da21fca9e8fd61a8b51b80cf061aa301ee",
+        "width": 72,
+        "height": 88,
+        "direction": "south-west"
+      },
+      {
+        "file": "knight-errant-b-7.png",
+        "sha256": "ea94dd6fea2da5b88d88d9d1e8ba8d64931dca5ce85f4bbd07b362554da14ed0",
+        "width": 72,
+        "height": 88,
+        "direction": "south"
+      }
+    ]
+  },
+  "knight-errant-c": {
+    "id": "knight-errant-c",
+    "status": "DONE",
+    "endpoint": "generate-8-rotations-v3",
+    "jobId": "732bb832-cbae-49c2-afb1-d46ed1d49a3b",
+    "submittedAt": "2026-12-27T14:57:37.530Z",
+    "request": {
+      "endpoint": "generate-8-rotations-v3",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "A knight in a helmet with a red plume riding a chestnut horse. He holds his sword up beside him, away from his face; his face and moustache are clear to see."
+        }
+      ],
+      "first_frame": "file public/assets/units/hero-knight-errant.png sha256 1a0a459c59687ea2dcae7cbf4d873583c3443da86e354a8be12378b0fe146433",
+      "direction_images": {
+        "east": "take hero-turns/knight-errant-a#1 sha256 d4bab2978eda8d75090f750a72934fbe360b788d540ab1765cb8dd16d59ea342",
+        "north-east": "take hero-turns/knight-errant-a#2 sha256 6d2c368fafaa283349438b74d437b119bc7cadf8838cae879edb1474c88dd5e0",
+        "north": "take hero-turns/knight-errant-a#3 sha256 978bf5c6ff4f8e61e255051ffd2652ca2a0949dab24adeb7584a002aa1ece83c",
+        "north-west": "take hero-turns/knight-errant-a#4 sha256 148bc056f2d31b3738ed5ea75ddac7668d2da2a8b03ae2be49e5c180df6a160f",
+        "west": "take hero-turns/knight-errant-a#5 sha256 3b3ad15ef328e84304d41b71cc8ac4c5cd66352d5421d8710e69db4380509ad2",
+        "south": "take hero-turns/knight-errant-a#7 sha256 ea94dd6fea2da5b88d88d9d1e8ba8d64931dca5ce85f4bbd07b362554da14ed0"
+      },
+      "first_frame_direction": "south-east",
+      "no_background": true,
+      "seed": 22,
+      "view": "low top-down",
+      "description": "A knight in a helmet with a red plume riding a chestnut horse. He holds his sword up beside him, away from his face; his face and moustache are clear to see."
+    },
+    "at": "2026-12-27T14:58:08.397Z",
+    "usageUsd": 0.014886496788925594,
+    "candidates": [
+      {
+        "file": "knight-errant-c-0.png",
+        "sha256": "0fc8b59ae7544cabf4ccaa3110ae3eb5693005411b70e161cd57770574db896e",
+        "width": 72,
+        "height": 88,
+        "direction": "south-east"
+      },
+      {
+        "file": "knight-errant-c-1.png",
+        "sha256": "d4bab2978eda8d75090f750a72934fbe360b788d540ab1765cb8dd16d59ea342",
+        "width": 72,
+        "height": 88,
+        "direction": "east"
+      },
+      {
+        "file": "knight-errant-c-2.png",
+        "sha256": "6d2c368fafaa283349438b74d437b119bc7cadf8838cae879edb1474c88dd5e0",
+        "width": 72,
+        "height": 88,
+        "direction": "north-east"
+      },
+      {
+        "file": "knight-errant-c-3.png",
+        "sha256": "978bf5c6ff4f8e61e255051ffd2652ca2a0949dab24adeb7584a002aa1ece83c",
+        "width": 72,
+        "height": 88,
+        "direction": "north"
+      },
+      {
+        "file": "knight-errant-c-4.png",
+        "sha256": "148bc056f2d31b3738ed5ea75ddac7668d2da2a8b03ae2be49e5c180df6a160f",
+        "width": 72,
+        "height": 88,
+        "direction": "north-west"
+      },
+      {
+        "file": "knight-errant-c-5.png",
+        "sha256": "3b3ad15ef328e84304d41b71cc8ac4c5cd66352d5421d8710e69db4380509ad2",
+        "width": 72,
+        "height": 88,
+        "direction": "west"
+      },
+      {
+        "file": "knight-errant-c-6.png",
+        "sha256": "e6bf40d1b88a992816249684e11d38d76ddbc5d40cb3a044200a7d26c14ef2b8",
+        "width": 72,
+        "height": 88,
+        "direction": "south-west"
+      },
+      {
+        "file": "knight-errant-c-7.png",
+        "sha256": "ea94dd6fea2da5b88d88d9d1e8ba8d64931dca5ce85f4bbd07b362554da14ed0",
+        "width": 72,
+        "height": 88,
+        "direction": "south"
+      }
+    ]
+  },
+  "mortician-b": {
+    "id": "mortician-b",
+    "status": "DONE",
+    "endpoint": "generate-8-rotations-v3",
+    "jobId": "9aa850f6-5ef3-4030-bcf0-84b2e680000a",
+    "submittedAt": "2026-12-27T14:58:08.507Z",
+    "request": {
+      "endpoint": "generate-8-rotations-v3",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "An undertaker in a tall top hat riding a grey donkey. The black feather plume stands on the donkey's own head between its ears; the undertaker holds a small brass bell in his hand."
+        }
+      ],
+      "first_frame": "file public/assets/units/hero-mortician.png sha256 837484b3055dc26b872773aada7e1fb821d1ddf3033c4fc54ad12742f387e6f4",
+      "direction_images": {
+        "east": "take hero-turns/mortician-a#1 sha256 c6681b6f2ef516d5e581197d5d8d6567397f618ba49696a90b6661e676c9d1dc",
+        "north-east": "take hero-turns/mortician-a#2 sha256 5b19a40690773e8f0beee6125524bc2a9b8c61b4c7a4e589984fc85e5bf0498a",
+        "north-west": "take hero-turns/mortician-a#4 sha256 df123e053f081ce1efb6cf408e2dd644aa1927fc97e30f5d79d0c3c0c521c5b6",
+        "west": "take hero-turns/mortician-a#5 sha256 da9b3d3ce07bab3a8e6f9ac378d71219cad79aa963ab6b067ba19fe9295816f5",
+        "south": "take hero-turns/mortician-a#7 sha256 d16380d5b5b857e90b72615b126e308c81ceffa6ba5dae569b9e5e5b84bfd2d4"
+      },
+      "first_frame_direction": "south-east",
+      "no_background": true,
+      "seed": 21,
+      "view": "low top-down",
+      "description": "An undertaker in a tall top hat riding a grey donkey. The black feather plume stands on the donkey's own head between its ears; the undertaker holds a small brass bell in his hand."
+    },
+    "at": "2026-12-27T14:58:29.041Z",
+    "usageUsd": 0.012904797282483843,
+    "candidates": [
+      {
+        "file": "mortician-b-0.png",
+        "sha256": "3d757f5db6b944c4f4112a941bffece7bc11edfcf9e3da4d2927de77ad095cd0",
+        "width": 72,
+        "height": 88,
+        "direction": "south-east"
+      },
+      {
+        "file": "mortician-b-1.png",
+        "sha256": "c6681b6f2ef516d5e581197d5d8d6567397f618ba49696a90b6661e676c9d1dc",
+        "width": 72,
+        "height": 88,
+        "direction": "east"
+      },
+      {
+        "file": "mortician-b-2.png",
+        "sha256": "5b19a40690773e8f0beee6125524bc2a9b8c61b4c7a4e589984fc85e5bf0498a",
+        "width": 72,
+        "height": 88,
+        "direction": "north-east"
+      },
+      {
+        "file": "mortician-b-3.png",
+        "sha256": "443a8fa77e6be2e346b945d513d03169f10c3bf1b1c357340223ff77223d850a",
+        "width": 72,
+        "height": 88,
+        "direction": "north"
+      },
+      {
+        "file": "mortician-b-4.png",
+        "sha256": "df123e053f081ce1efb6cf408e2dd644aa1927fc97e30f5d79d0c3c0c521c5b6",
+        "width": 72,
+        "height": 88,
+        "direction": "north-west"
+      },
+      {
+        "file": "mortician-b-5.png",
+        "sha256": "da9b3d3ce07bab3a8e6f9ac378d71219cad79aa963ab6b067ba19fe9295816f5",
+        "width": 72,
+        "height": 88,
+        "direction": "west"
+      },
+      {
+        "file": "mortician-b-6.png",
+        "sha256": "fc6b1c63cecfe567c506eb834aa2a3f443f4d8b48630c66ddbfefba0f80c42c0",
+        "width": 72,
+        "height": 88,
+        "direction": "south-west"
+      },
+      {
+        "file": "mortician-b-7.png",
+        "sha256": "d16380d5b5b857e90b72615b126e308c81ceffa6ba5dae569b9e5e5b84bfd2d4",
+        "width": 72,
+        "height": 88,
+        "direction": "south"
+      }
+    ]
+  },
+  "mortician-c": {
+    "id": "mortician-c",
+    "status": "DONE",
+    "endpoint": "generate-8-rotations-v3",
+    "jobId": "c598c0da-79ba-45c8-a838-161f26307f4a",
+    "submittedAt": "2026-12-27T14:58:29.174Z",
+    "request": {
+      "endpoint": "generate-8-rotations-v3",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "An undertaker in a tall top hat riding a grey donkey. The black feather plume stands on the donkey's own head between its ears; the undertaker holds a small brass bell in his hand."
+        }
+      ],
+      "first_frame": "file public/assets/units/hero-mortician.png sha256 837484b3055dc26b872773aada7e1fb821d1ddf3033c4fc54ad12742f387e6f4",
+      "direction_images": {
+        "east": "take hero-turns/mortician-a#1 sha256 c6681b6f2ef516d5e581197d5d8d6567397f618ba49696a90b6661e676c9d1dc",
+        "north-east": "take hero-turns/mortician-a#2 sha256 5b19a40690773e8f0beee6125524bc2a9b8c61b4c7a4e589984fc85e5bf0498a",
+        "north-west": "take hero-turns/mortician-a#4 sha256 df123e053f081ce1efb6cf408e2dd644aa1927fc97e30f5d79d0c3c0c521c5b6",
+        "west": "take hero-turns/mortician-a#5 sha256 da9b3d3ce07bab3a8e6f9ac378d71219cad79aa963ab6b067ba19fe9295816f5",
+        "south": "take hero-turns/mortician-a#7 sha256 d16380d5b5b857e90b72615b126e308c81ceffa6ba5dae569b9e5e5b84bfd2d4"
+      },
+      "first_frame_direction": "south-east",
+      "no_background": true,
+      "seed": 22,
+      "view": "low top-down",
+      "description": "An undertaker in a tall top hat riding a grey donkey. The black feather plume stands on the donkey's own head between its ears; the undertaker holds a small brass bell in his hand."
+    },
+    "at": "2026-12-27T14:59:00.082Z",
+    "usageUsd": 0.015015339579847124,
+    "candidates": [
+      {
+        "file": "mortician-c-0.png",
+        "sha256": "3d757f5db6b944c4f4112a941bffece7bc11edfcf9e3da4d2927de77ad095cd0",
+        "width": 72,
+        "height": 88,
+        "direction": "south-east"
+      },
+      {
+        "file": "mortician-c-1.png",
+        "sha256": "c6681b6f2ef516d5e581197d5d8d6567397f618ba49696a90b6661e676c9d1dc",
+        "width": 72,
+        "height": 88,
+        "direction": "east"
+      },
+      {
+        "file": "mortician-c-2.png",
+        "sha256": "5b19a40690773e8f0beee6125524bc2a9b8c61b4c7a4e589984fc85e5bf0498a",
+        "width": 72,
+        "height": 88,
+        "direction": "north-east"
+      },
+      {
+        "file": "mortician-c-3.png",
+        "sha256": "6dbd8e337e8d3e3478ab4692a4935828e8a41d39f08430b0a9218a04fd1db2db",
+        "width": 72,
+        "height": 88,
+        "direction": "north"
+      },
+      {
+        "file": "mortician-c-4.png",
+        "sha256": "df123e053f081ce1efb6cf408e2dd644aa1927fc97e30f5d79d0c3c0c521c5b6",
+        "width": 72,
+        "height": 88,
+        "direction": "north-west"
+      },
+      {
+        "file": "mortician-c-5.png",
+        "sha256": "da9b3d3ce07bab3a8e6f9ac378d71219cad79aa963ab6b067ba19fe9295816f5",
+        "width": 72,
+        "height": 88,
+        "direction": "west"
+      },
+      {
+        "file": "mortician-c-6.png",
+        "sha256": "39011ae2cb2e733d814161b5d2d81da33a2f16e270c8beea5270351a6c997c23",
+        "width": 72,
+        "height": 88,
+        "direction": "south-west"
+      },
+      {
+        "file": "mortician-c-7.png",
+        "sha256": "d16380d5b5b857e90b72615b126e308c81ceffa6ba5dae569b9e5e5b84bfd2d4",
+        "width": 72,
+        "height": 88,
+        "direction": "south"
+      }
+    ]
+  },
+  "warlord-b": {
+    "id": "warlord-b",
+    "status": "DONE",
+    "endpoint": "generate-8-rotations-v3",
+    "jobId": "c9ec4133-e90c-4487-8df8-3453a477bb82",
+    "submittedAt": "2026-12-27T14:59:00.357Z",
+    "request": {
+      "endpoint": "generate-8-rotations-v3",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "A goblin warlord in a brass helmet riding a grey boar. He holds a big axe upright in his raised hand, clear of his head; his green face and long nose are clear to see in profile."
+        }
+      ],
+      "first_frame": "file public/assets/units/hero-warlord.png sha256 7ece7c54d3a3406f44c59f13f52ee2398d248500e811451e94bb576b01a8f6b8",
+      "direction_images": {
+        "north-east": "take hero-turns/warlord-a#2 sha256 7385602aed83603e9b2fa8bb98ec8a9980191ab0fb154cb815745f0743a211f0",
+        "north": "take hero-turns/warlord-a#3 sha256 81b80796ab5441c34d21f4d8694366379c489cb4f5da16b4fa5f70e59252f503",
+        "north-west": "take hero-turns/warlord-a#4 sha256 50fdba7eaa8f026d63cba9c32c15da3bc8566b7c0ead9886f3be880edf4cfde6",
+        "south-west": "take hero-turns/warlord-a#6 sha256 504a8d21d58cb378a8ce0a3e89be875978745d28e3276fd8c38cb5bd9e137ed6",
+        "south": "take hero-turns/warlord-a#7 sha256 d563bf18480bdbf6e6e715fc331f84f5097f2e3001289e9d08d9b3ccf89f8a8f"
+      },
+      "first_frame_direction": "south-east",
+      "no_background": true,
+      "seed": 21,
+      "view": "low top-down",
+      "description": "A goblin warlord in a brass helmet riding a grey boar. He holds a big axe upright in his raised hand, clear of his head; his green face and long nose are clear to see in profile."
+    },
+    "at": "2026-12-27T14:59:21.092Z",
+    "usageUsd": 0.013057516389422947,
+    "candidates": [
+      {
+        "file": "warlord-b-0.png",
+        "sha256": "9898d1664754f606601a0a5d46083eb57c58e2bb698d157bba83bf8ef6a7f114",
+        "width": 72,
+        "height": 88,
+        "direction": "south-east"
+      },
+      {
+        "file": "warlord-b-1.png",
+        "sha256": "836b7c6ae8143bc192d3a422f74aee457d52fb2281cc978feca9cb22693cd62c",
+        "width": 72,
+        "height": 88,
+        "direction": "east"
+      },
+      {
+        "file": "warlord-b-2.png",
+        "sha256": "7385602aed83603e9b2fa8bb98ec8a9980191ab0fb154cb815745f0743a211f0",
+        "width": 72,
+        "height": 88,
+        "direction": "north-east"
+      },
+      {
+        "file": "warlord-b-3.png",
+        "sha256": "81b80796ab5441c34d21f4d8694366379c489cb4f5da16b4fa5f70e59252f503",
+        "width": 72,
+        "height": 88,
+        "direction": "north"
+      },
+      {
+        "file": "warlord-b-4.png",
+        "sha256": "50fdba7eaa8f026d63cba9c32c15da3bc8566b7c0ead9886f3be880edf4cfde6",
+        "width": 72,
+        "height": 88,
+        "direction": "north-west"
+      },
+      {
+        "file": "warlord-b-5.png",
+        "sha256": "3d74a3cda8b0035bc90bddae084975a58d09016b69af6e9131933897024343ae",
+        "width": 72,
+        "height": 88,
+        "direction": "west"
+      },
+      {
+        "file": "warlord-b-6.png",
+        "sha256": "504a8d21d58cb378a8ce0a3e89be875978745d28e3276fd8c38cb5bd9e137ed6",
+        "width": 72,
+        "height": 88,
+        "direction": "south-west"
+      },
+      {
+        "file": "warlord-b-7.png",
+        "sha256": "d563bf18480bdbf6e6e715fc331f84f5097f2e3001289e9d08d9b3ccf89f8a8f",
+        "width": 72,
+        "height": 88,
+        "direction": "south"
+      }
+    ]
+  },
+  "warlord-c": {
+    "id": "warlord-c",
+    "status": "DONE",
+    "endpoint": "generate-8-rotations-v3",
+    "jobId": "effb29d4-dbf1-484e-b986-d701e0d61013",
+    "submittedAt": "2026-12-27T14:59:21.244Z",
+    "request": {
+      "endpoint": "generate-8-rotations-v3",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "A goblin warlord in a brass helmet riding a grey boar. He holds a big axe upright in his raised hand, clear of his head; his green face and long nose are clear to see in profile."
+        }
+      ],
+      "first_frame": "file public/assets/units/hero-warlord.png sha256 7ece7c54d3a3406f44c59f13f52ee2398d248500e811451e94bb576b01a8f6b8",
+      "direction_images": {
+        "north-east": "take hero-turns/warlord-a#2 sha256 7385602aed83603e9b2fa8bb98ec8a9980191ab0fb154cb815745f0743a211f0",
+        "north": "take hero-turns/warlord-a#3 sha256 81b80796ab5441c34d21f4d8694366379c489cb4f5da16b4fa5f70e59252f503",
+        "north-west": "take hero-turns/warlord-a#4 sha256 50fdba7eaa8f026d63cba9c32c15da3bc8566b7c0ead9886f3be880edf4cfde6",
+        "south-west": "take hero-turns/warlord-a#6 sha256 504a8d21d58cb378a8ce0a3e89be875978745d28e3276fd8c38cb5bd9e137ed6",
+        "south": "take hero-turns/warlord-a#7 sha256 d563bf18480bdbf6e6e715fc331f84f5097f2e3001289e9d08d9b3ccf89f8a8f"
+      },
+      "first_frame_direction": "south-east",
+      "no_background": true,
+      "seed": 22,
+      "view": "low top-down",
+      "description": "A goblin warlord in a brass helmet riding a grey boar. He holds a big axe upright in his raised hand, clear of his head; his green face and long nose are clear to see in profile."
+    },
+    "at": "2026-12-27T14:59:47.109Z",
+    "usageUsd": 0.01320885283417172,
+    "candidates": [
+      {
+        "file": "warlord-c-0.png",
+        "sha256": "9898d1664754f606601a0a5d46083eb57c58e2bb698d157bba83bf8ef6a7f114",
+        "width": 72,
+        "height": 88,
+        "direction": "south-east"
+      },
+      {
+        "file": "warlord-c-1.png",
+        "sha256": "f4d51a5a8732b7a7aec14dfbd69f87fb6a6c5cb3b21fa39b2ce07ad40a6762c6",
+        "width": 72,
+        "height": 88,
+        "direction": "east"
+      },
+      {
+        "file": "warlord-c-2.png",
+        "sha256": "7385602aed83603e9b2fa8bb98ec8a9980191ab0fb154cb815745f0743a211f0",
+        "width": 72,
+        "height": 88,
+        "direction": "north-east"
+      },
+      {
+        "file": "warlord-c-3.png",
+        "sha256": "81b80796ab5441c34d21f4d8694366379c489cb4f5da16b4fa5f70e59252f503",
+        "width": 72,
+        "height": 88,
+        "direction": "north"
+      },
+      {
+        "file": "warlord-c-4.png",
+        "sha256": "50fdba7eaa8f026d63cba9c32c15da3bc8566b7c0ead9886f3be880edf4cfde6",
+        "width": 72,
+        "height": 88,
+        "direction": "north-west"
+      },
+      {
+        "file": "warlord-c-5.png",
+        "sha256": "e1870392e60c170584a9723f0d0ecd7b3b2e3ffd87c8c4aa000dec54438f59e9",
+        "width": 72,
+        "height": 88,
+        "direction": "west"
+      },
+      {
+        "file": "warlord-c-6.png",
+        "sha256": "504a8d21d58cb378a8ce0a3e89be875978745d28e3276fd8c38cb5bd9e137ed6",
+        "width": 72,
+        "height": 88,
+        "direction": "south-west"
+      },
+      {
+        "file": "warlord-c-7.png",
+        "sha256": "d563bf18480bdbf6e6e715fc331f84f5097f2e3001289e9d08d9b3ccf89f8a8f",
+        "width": 72,
+        "height": 88,
+        "direction": "south"
+      }
+    ]
+  },
+  "weatherwitch-b": {
+    "id": "weatherwitch-b",
+    "status": "DONE",
+    "endpoint": "generate-8-rotations-v3",
+    "jobId": "5d777c77-6800-43a7-a6a4-11f347e8eeab",
+    "submittedAt": "2026-12-27T14:59:47.254Z",
+    "request": {
+      "endpoint": "generate-8-rotations-v3",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "A goblin witch wearing a cooking pot as a hat, riding a cream ram. She holds a small burning lantern out to the side, away from her face; her green face is clear to see."
+        }
+      ],
+      "first_frame": "file public/assets/units/hero-weatherwitch.png sha256 78a55ff4c78d195d058f0a2396767f9c62f564c90173aefd4192592e52a658ea",
+      "direction_images": {
+        "east": "take hero-turns/weatherwitch-a#1 sha256 8bcd4c24f067ea703ca64e9dacbaa6ad8bd32b244e83eb632ab7bea4fcc0fb57",
+        "north-east": "take hero-turns/weatherwitch-a#2 sha256 9ff5812d39ca7bfa5704d3eed4a0b847bbdf3e25ac71cf4b1114e1f25461352b",
+        "north": "take hero-turns/weatherwitch-a#3 sha256 707ce28b5ee0ad0ac88eaeab7c28ab802dc5f027793329f71bf1c93b74b9c332",
+        "north-west": "take hero-turns/weatherwitch-a#4 sha256 5c9cb0630a35566b875c5e9ce6f1a787d8445ebed1ce8f82e49e36658469ac47",
+        "west": "take hero-turns/weatherwitch-a#5 sha256 4a5a2bff4f01e11d3e9770d070bb365785bd702b601b0eb34027803d351c43d0"
+      },
+      "first_frame_direction": "south-east",
+      "no_background": true,
+      "seed": 21,
+      "view": "low top-down",
+      "description": "A goblin witch wearing a cooking pot as a hat, riding a cream ram. She holds a small burning lantern out to the side, away from her face; her green face is clear to see."
+    },
+    "at": "2026-12-27T15:00:13.124Z",
+    "usageUsd": 0.012974127650260925,
+    "candidates": [
+      {
+        "file": "weatherwitch-b-0.png",
+        "sha256": "41b9261e36df07278f3a695ac435df9cbeca5221a9081419e71f889dc246f664",
+        "width": 72,
+        "height": 88,
+        "direction": "south-east"
+      },
+      {
+        "file": "weatherwitch-b-1.png",
+        "sha256": "8bcd4c24f067ea703ca64e9dacbaa6ad8bd32b244e83eb632ab7bea4fcc0fb57",
+        "width": 72,
+        "height": 88,
+        "direction": "east"
+      },
+      {
+        "file": "weatherwitch-b-2.png",
+        "sha256": "9ff5812d39ca7bfa5704d3eed4a0b847bbdf3e25ac71cf4b1114e1f25461352b",
+        "width": 72,
+        "height": 88,
+        "direction": "north-east"
+      },
+      {
+        "file": "weatherwitch-b-3.png",
+        "sha256": "707ce28b5ee0ad0ac88eaeab7c28ab802dc5f027793329f71bf1c93b74b9c332",
+        "width": 72,
+        "height": 88,
+        "direction": "north"
+      },
+      {
+        "file": "weatherwitch-b-4.png",
+        "sha256": "5c9cb0630a35566b875c5e9ce6f1a787d8445ebed1ce8f82e49e36658469ac47",
+        "width": 72,
+        "height": 88,
+        "direction": "north-west"
+      },
+      {
+        "file": "weatherwitch-b-5.png",
+        "sha256": "4a5a2bff4f01e11d3e9770d070bb365785bd702b601b0eb34027803d351c43d0",
+        "width": 72,
+        "height": 88,
+        "direction": "west"
+      },
+      {
+        "file": "weatherwitch-b-6.png",
+        "sha256": "9ad70ace5abbd9298d6424b3ef1890e1548dae40830d659fcf9a119006d70cb8",
+        "width": 72,
+        "height": 88,
+        "direction": "south-west"
+      },
+      {
+        "file": "weatherwitch-b-7.png",
+        "sha256": "ac76fffd835eb04ac732b7469deb59c55c7f251410ecbd76f6ab352e5fbcf0c2",
+        "width": 72,
+        "height": 88,
+        "direction": "south"
+      }
+    ]
+  },
+  "weatherwitch-c": {
+    "id": "weatherwitch-c",
+    "status": "DONE",
+    "endpoint": "generate-8-rotations-v3",
+    "jobId": "15a8d366-5e21-4bf4-a533-e99979f80fd7",
+    "submittedAt": "2026-12-27T15:00:13.272Z",
+    "request": {
+      "endpoint": "generate-8-rotations-v3",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "A goblin witch wearing a cooking pot as a hat, riding a cream ram. She holds a small burning lantern out to the side, away from her face; her green face is clear to see."
+        }
+      ],
+      "first_frame": "file public/assets/units/hero-weatherwitch.png sha256 78a55ff4c78d195d058f0a2396767f9c62f564c90173aefd4192592e52a658ea",
+      "direction_images": {
+        "east": "take hero-turns/weatherwitch-a#1 sha256 8bcd4c24f067ea703ca64e9dacbaa6ad8bd32b244e83eb632ab7bea4fcc0fb57",
+        "north-east": "take hero-turns/weatherwitch-a#2 sha256 9ff5812d39ca7bfa5704d3eed4a0b847bbdf3e25ac71cf4b1114e1f25461352b",
+        "north": "take hero-turns/weatherwitch-a#3 sha256 707ce28b5ee0ad0ac88eaeab7c28ab802dc5f027793329f71bf1c93b74b9c332",
+        "north-west": "take hero-turns/weatherwitch-a#4 sha256 5c9cb0630a35566b875c5e9ce6f1a787d8445ebed1ce8f82e49e36658469ac47",
+        "west": "take hero-turns/weatherwitch-a#5 sha256 4a5a2bff4f01e11d3e9770d070bb365785bd702b601b0eb34027803d351c43d0"
+      },
+      "first_frame_direction": "south-east",
+      "no_background": true,
+      "seed": 22,
+      "view": "low top-down",
+      "description": "A goblin witch wearing a cooking pot as a hat, riding a cream ram. She holds a small burning lantern out to the side, away from her face; her green face is clear to see."
+    },
+    "at": "2026-12-27T15:00:39.166Z",
+    "usageUsd": 0.012782704201009538,
+    "candidates": [
+      {
+        "file": "weatherwitch-c-0.png",
+        "sha256": "41b9261e36df07278f3a695ac435df9cbeca5221a9081419e71f889dc246f664",
+        "width": 72,
+        "height": 88,
+        "direction": "south-east"
+      },
+      {
+        "file": "weatherwitch-c-1.png",
+        "sha256": "8bcd4c24f067ea703ca64e9dacbaa6ad8bd32b244e83eb632ab7bea4fcc0fb57",
+        "width": 72,
+        "height": 88,
+        "direction": "east"
+      },
+      {
+        "file": "weatherwitch-c-2.png",
+        "sha256": "9ff5812d39ca7bfa5704d3eed4a0b847bbdf3e25ac71cf4b1114e1f25461352b",
+        "width": 72,
+        "height": 88,
+        "direction": "north-east"
+      },
+      {
+        "file": "weatherwitch-c-3.png",
+        "sha256": "707ce28b5ee0ad0ac88eaeab7c28ab802dc5f027793329f71bf1c93b74b9c332",
+        "width": 72,
+        "height": 88,
+        "direction": "north"
+      },
+      {
+        "file": "weatherwitch-c-4.png",
+        "sha256": "5c9cb0630a35566b875c5e9ce6f1a787d8445ebed1ce8f82e49e36658469ac47",
+        "width": 72,
+        "height": 88,
+        "direction": "north-west"
+      },
+      {
+        "file": "weatherwitch-c-5.png",
+        "sha256": "4a5a2bff4f01e11d3e9770d070bb365785bd702b601b0eb34027803d351c43d0",
+        "width": 72,
+        "height": 88,
+        "direction": "west"
+      },
+      {
+        "file": "weatherwitch-c-6.png",
+        "sha256": "70502ef77a527b68c6d5723a5ffd5834fe5aa3c912723e133f14559cdfa946cc",
+        "width": 72,
+        "height": 88,
+        "direction": "south-west"
+      },
+      {
+        "file": "weatherwitch-c-7.png",
+        "sha256": "3471cf4ee51a18b8d6c06e67175c69296d333c4aff6242416a44eeeb865f87c8",
+        "width": 72,
+        "height": 88,
+        "direction": "south"
+      }
+    ]
+  },
+  "nutcracker-b": {
+    "id": "nutcracker-b",
+    "status": "DONE",
+    "endpoint": "generate-8-rotations-v3",
+    "jobId": "e9573c40-f3d2-4981-8817-49061eeb2137",
+    "submittedAt": "2026-12-27T15:00:39.273Z",
+    "request": {
+      "endpoint": "generate-8-rotations-v3",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "A wooden nutcracker soldier in a tall black hat with a white beard, riding a rocking horse on striped rockers. Rider and horse face exactly the same way. He holds a candy cane beside him, clear of his face."
+        }
+      ],
+      "first_frame": "file public/assets/units/hero-nutcracker.png sha256 02c541dcce3d68e82cb21c936b512b009aab1be8f4e7dcedda5b4c28aa524f3b",
+      "direction_images": {
+        "east": "take hero-turns/nutcracker-a#1 sha256 0fe8abf40829652d22106d5edd2b3743cae684bfb5bb96b266f61ce30b327aa8",
+        "north-east": "take hero-turns/nutcracker-a#2 sha256 92b85e321f2734351f47122931a49338a37178985d22f2b16c134ac831a659f3",
+        "north-west": "take hero-turns/nutcracker-a#4 sha256 15b1104e89dc8aec41af49e29bd7e430a8550d009199c48d58b906f4be32fc3a"
+      },
+      "first_frame_direction": "south-east",
+      "no_background": true,
+      "seed": 21,
+      "view": "low top-down",
+      "description": "A wooden nutcracker soldier in a tall black hat with a white beard, riding a rocking horse on striped rockers. Rider and horse face exactly the same way. He holds a candy cane beside him, clear of his face."
+    },
+    "at": "2026-12-27T15:01:10.202Z",
+    "usageUsd": 0.014220595041910807,
+    "candidates": [
+      {
+        "file": "nutcracker-b-0.png",
+        "sha256": "be0f272020e69cb18fc3edadc82ab41bd441baad5247e809ade951a16c437e96",
+        "width": 72,
+        "height": 88,
+        "direction": "south-east"
+      },
+      {
+        "file": "nutcracker-b-1.png",
+        "sha256": "0fe8abf40829652d22106d5edd2b3743cae684bfb5bb96b266f61ce30b327aa8",
+        "width": 72,
+        "height": 88,
+        "direction": "east"
+      },
+      {
+        "file": "nutcracker-b-2.png",
+        "sha256": "92b85e321f2734351f47122931a49338a37178985d22f2b16c134ac831a659f3",
+        "width": 72,
+        "height": 88,
+        "direction": "north-east"
+      },
+      {
+        "file": "nutcracker-b-3.png",
+        "sha256": "ba26e1a06ab7b73b63ed954b92aa3d2327cf640671368e2f7f756ffd7a588036",
+        "width": 72,
+        "height": 88,
+        "direction": "north"
+      },
+      {
+        "file": "nutcracker-b-4.png",
+        "sha256": "15b1104e89dc8aec41af49e29bd7e430a8550d009199c48d58b906f4be32fc3a",
+        "width": 72,
+        "height": 88,
+        "direction": "north-west"
+      },
+      {
+        "file": "nutcracker-b-5.png",
+        "sha256": "102a764383eb6a33c477115563e437d7764b48950a3762d449f212588d2c8787",
+        "width": 72,
+        "height": 88,
+        "direction": "west"
+      },
+      {
+        "file": "nutcracker-b-6.png",
+        "sha256": "6abd80b3c59a9ae81e48e730fe20e9c35c0c4a2ae72527b76896425e01850d22",
+        "width": 72,
+        "height": 88,
+        "direction": "south-west"
+      },
+      {
+        "file": "nutcracker-b-7.png",
+        "sha256": "f1092f8aa336ce4241ffdc5ff6e3647473d01bbcf1ca8b798e0ab097e86ade4f",
+        "width": 72,
+        "height": 88,
+        "direction": "south"
+      }
+    ]
+  },
+  "nutcracker-c": {
+    "id": "nutcracker-c",
+    "status": "DONE",
+    "endpoint": "generate-8-rotations-v3",
+    "jobId": "1740b1b4-d5f5-4ce2-a2dc-5b86da92c0f6",
+    "submittedAt": "2026-12-27T15:01:10.448Z",
+    "request": {
+      "endpoint": "generate-8-rotations-v3",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "A wooden nutcracker soldier in a tall black hat with a white beard, riding a rocking horse on striped rockers. Rider and horse face exactly the same way. He holds a candy cane beside him, clear of his face."
+        }
+      ],
+      "first_frame": "file public/assets/units/hero-nutcracker.png sha256 02c541dcce3d68e82cb21c936b512b009aab1be8f4e7dcedda5b4c28aa524f3b",
+      "direction_images": {
+        "east": "take hero-turns/nutcracker-a#1 sha256 0fe8abf40829652d22106d5edd2b3743cae684bfb5bb96b266f61ce30b327aa8",
+        "north-east": "take hero-turns/nutcracker-a#2 sha256 92b85e321f2734351f47122931a49338a37178985d22f2b16c134ac831a659f3",
+        "north-west": "take hero-turns/nutcracker-a#4 sha256 15b1104e89dc8aec41af49e29bd7e430a8550d009199c48d58b906f4be32fc3a"
+      },
+      "first_frame_direction": "south-east",
+      "no_background": true,
+      "seed": 22,
+      "view": "low top-down",
+      "description": "A wooden nutcracker soldier in a tall black hat with a white beard, riding a rocking horse on striped rockers. Rider and horse face exactly the same way. He holds a candy cane beside him, clear of his face."
+    },
+    "at": "2026-12-27T15:01:36.170Z",
+    "usageUsd": 0.013192169421248966,
+    "candidates": [
+      {
+        "file": "nutcracker-c-0.png",
+        "sha256": "be0f272020e69cb18fc3edadc82ab41bd441baad5247e809ade951a16c437e96",
+        "width": 72,
+        "height": 88,
+        "direction": "south-east"
+      },
+      {
+        "file": "nutcracker-c-1.png",
+        "sha256": "0fe8abf40829652d22106d5edd2b3743cae684bfb5bb96b266f61ce30b327aa8",
+        "width": 72,
+        "height": 88,
+        "direction": "east"
+      },
+      {
+        "file": "nutcracker-c-2.png",
+        "sha256": "92b85e321f2734351f47122931a49338a37178985d22f2b16c134ac831a659f3",
+        "width": 72,
+        "height": 88,
+        "direction": "north-east"
+      },
+      {
+        "file": "nutcracker-c-3.png",
+        "sha256": "3fef641fe082c9e227cdc650224d82de2f0e0085bf02f8294527966f244a0532",
+        "width": 72,
+        "height": 88,
+        "direction": "north"
+      },
+      {
+        "file": "nutcracker-c-4.png",
+        "sha256": "15b1104e89dc8aec41af49e29bd7e430a8550d009199c48d58b906f4be32fc3a",
+        "width": 72,
+        "height": 88,
+        "direction": "north-west"
+      },
+      {
+        "file": "nutcracker-c-5.png",
+        "sha256": "1893aeb1ce5d10188b040fcb301dd1dd46ee25f349198c368aa6c557dcede3f3",
+        "width": 72,
+        "height": 88,
+        "direction": "west"
+      },
+      {
+        "file": "nutcracker-c-6.png",
+        "sha256": "60b61193f53ebc5a48368c49448bd375f7f10333a1a5f8ce7fc892f80f6b43dd",
+        "width": 72,
+        "height": 88,
+        "direction": "south-west"
+      },
+      {
+        "file": "nutcracker-c-7.png",
+        "sha256": "06710a47393c5215dc0172b9134a287cb46fe14f4495243905401a157bf54db3",
+        "width": 72,
+        "height": 88,
+        "direction": "south"
+      }
+    ]
+  },
+  "confectioner-b": {
+    "id": "confectioner-b",
+    "status": "DONE",
+    "endpoint": "generate-8-rotations-v3",
+    "jobId": "427ee72d-df20-4f21-b84b-92d36dfb54d0",
+    "submittedAt": "2026-12-27T15:01:36.355Z",
+    "request": {
+      "endpoint": "generate-8-rotations-v3",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "A granny baker riding a pink pig. From behind the pig has one small curly pink tail."
+        }
+      ],
+      "first_frame": "file public/assets/units/hero-confectioner.png sha256 7d41653df89ffa1b83fb02938ceec8f45aaf3002038a906a8f05f1e669410b31",
+      "direction_images": {
+        "east": "take hero-turns/confectioner-a#1 sha256 933fbb8a7d5514705d370baf59e4a32691901beb5bcd07c3a052d51a32a4e416",
+        "north-east": "take hero-turns/confectioner-a#2 sha256 9aa350c2468b24f95904f6af223b433de754a028f09e63c004d81827d801e46e",
+        "north-west": "take hero-turns/confectioner-a#4 sha256 af2fe883be4a69bd344ebdf3c87087ebf28a561f488c308b2a8c09b3a1daf838",
+        "west": "take hero-turns/confectioner-a#5 sha256 fe4d6d65cd727a1c1405a639c7d36b52fed7636480b376423fdd8deea8f16434",
+        "south-west": "take hero-turns/confectioner-a#6 sha256 750ae0176d1def3076fd86c054e4f9f3a75d5efd7d1910a8f5f40a8930aae7f5",
+        "south": "take hero-turns/confectioner-a#7 sha256 a016a6c861521882a5a5db8324bc8416fb70a9ef8df6766986b0c32092b52b78"
+      },
+      "first_frame_direction": "south-east",
+      "no_background": true,
+      "seed": 21,
+      "view": "low top-down",
+      "description": "A granny baker riding a pink pig. From behind the pig has one small curly pink tail."
+    },
+    "at": "2026-12-27T15:02:17.543Z",
+    "usageUsd": 0.016269592437479233,
+    "candidates": [
+      {
+        "file": "confectioner-b-0.png",
+        "sha256": "467904ce08680926fd37a5c6e5a6b4d23b791f48b4a0984d79947ecd8970d8f8",
+        "width": 72,
+        "height": 88,
+        "direction": "south-east"
+      },
+      {
+        "file": "confectioner-b-1.png",
+        "sha256": "933fbb8a7d5514705d370baf59e4a32691901beb5bcd07c3a052d51a32a4e416",
+        "width": 72,
+        "height": 88,
+        "direction": "east"
+      },
+      {
+        "file": "confectioner-b-2.png",
+        "sha256": "9aa350c2468b24f95904f6af223b433de754a028f09e63c004d81827d801e46e",
+        "width": 72,
+        "height": 88,
+        "direction": "north-east"
+      },
+      {
+        "file": "confectioner-b-3.png",
+        "sha256": "52ef925ed0e83bdc97b5922c495171170d66329ebd99550412e1ea501553d08e",
+        "width": 72,
+        "height": 88,
+        "direction": "north"
+      },
+      {
+        "file": "confectioner-b-4.png",
+        "sha256": "af2fe883be4a69bd344ebdf3c87087ebf28a561f488c308b2a8c09b3a1daf838",
+        "width": 72,
+        "height": 88,
+        "direction": "north-west"
+      },
+      {
+        "file": "confectioner-b-5.png",
+        "sha256": "fe4d6d65cd727a1c1405a639c7d36b52fed7636480b376423fdd8deea8f16434",
+        "width": 72,
+        "height": 88,
+        "direction": "west"
+      },
+      {
+        "file": "confectioner-b-6.png",
+        "sha256": "750ae0176d1def3076fd86c054e4f9f3a75d5efd7d1910a8f5f40a8930aae7f5",
+        "width": 72,
+        "height": 88,
+        "direction": "south-west"
+      },
+      {
+        "file": "confectioner-b-7.png",
+        "sha256": "a016a6c861521882a5a5db8324bc8416fb70a9ef8df6766986b0c32092b52b78",
+        "width": 72,
+        "height": 88,
+        "direction": "south"
+      }
+    ]
+  },
+  "confectioner-c": {
+    "id": "confectioner-c",
+    "status": "DONE",
+    "endpoint": "generate-8-rotations-v3",
+    "jobId": "5691ee44-7e35-4500-a19d-b4362f1eb2b0",
+    "submittedAt": "2026-12-27T15:02:17.685Z",
+    "request": {
+      "endpoint": "generate-8-rotations-v3",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "A granny baker riding a pink pig. From behind the pig has one small curly pink tail."
+        }
+      ],
+      "first_frame": "file public/assets/units/hero-confectioner.png sha256 7d41653df89ffa1b83fb02938ceec8f45aaf3002038a906a8f05f1e669410b31",
+      "direction_images": {
+        "east": "take hero-turns/confectioner-a#1 sha256 933fbb8a7d5514705d370baf59e4a32691901beb5bcd07c3a052d51a32a4e416",
+        "north-east": "take hero-turns/confectioner-a#2 sha256 9aa350c2468b24f95904f6af223b433de754a028f09e63c004d81827d801e46e",
+        "north-west": "take hero-turns/confectioner-a#4 sha256 af2fe883be4a69bd344ebdf3c87087ebf28a561f488c308b2a8c09b3a1daf838",
+        "west": "take hero-turns/confectioner-a#5 sha256 fe4d6d65cd727a1c1405a639c7d36b52fed7636480b376423fdd8deea8f16434",
+        "south-west": "take hero-turns/confectioner-a#6 sha256 750ae0176d1def3076fd86c054e4f9f3a75d5efd7d1910a8f5f40a8930aae7f5",
+        "south": "take hero-turns/confectioner-a#7 sha256 a016a6c861521882a5a5db8324bc8416fb70a9ef8df6766986b0c32092b52b78"
+      },
+      "first_frame_direction": "south-east",
+      "no_background": true,
+      "seed": 22,
+      "view": "low top-down",
+      "description": "A granny baker riding a pink pig. From behind the pig has one small curly pink tail."
+    },
+    "at": "2026-12-27T15:02:58.914Z",
+    "usageUsd": 0.01645858369933234,
+    "candidates": [
+      {
+        "file": "confectioner-c-0.png",
+        "sha256": "467904ce08680926fd37a5c6e5a6b4d23b791f48b4a0984d79947ecd8970d8f8",
+        "width": 72,
+        "height": 88,
+        "direction": "south-east"
+      },
+      {
+        "file": "confectioner-c-1.png",
+        "sha256": "933fbb8a7d5514705d370baf59e4a32691901beb5bcd07c3a052d51a32a4e416",
+        "width": 72,
+        "height": 88,
+        "direction": "east"
+      },
+      {
+        "file": "confectioner-c-2.png",
+        "sha256": "9aa350c2468b24f95904f6af223b433de754a028f09e63c004d81827d801e46e",
+        "width": 72,
+        "height": 88,
+        "direction": "north-east"
+      },
+      {
+        "file": "confectioner-c-3.png",
+        "sha256": "3586d776e3fb8e6a3bd177181c3262169979e7c88b4739149fa74f7bf5bde4c3",
+        "width": 72,
+        "height": 88,
+        "direction": "north"
+      },
+      {
+        "file": "confectioner-c-4.png",
+        "sha256": "af2fe883be4a69bd344ebdf3c87087ebf28a561f488c308b2a8c09b3a1daf838",
+        "width": 72,
+        "height": 88,
+        "direction": "north-west"
+      },
+      {
+        "file": "confectioner-c-5.png",
+        "sha256": "fe4d6d65cd727a1c1405a639c7d36b52fed7636480b376423fdd8deea8f16434",
+        "width": 72,
+        "height": 88,
+        "direction": "west"
+      },
+      {
+        "file": "confectioner-c-6.png",
+        "sha256": "750ae0176d1def3076fd86c054e4f9f3a75d5efd7d1910a8f5f40a8930aae7f5",
+        "width": 72,
+        "height": 88,
+        "direction": "south-west"
+      },
+      {
+        "file": "confectioner-c-7.png",
+        "sha256": "a016a6c861521882a5a5db8324bc8416fb70a9ef8df6766986b0c32092b52b78",
+        "width": 72,
+        "height": 88,
+        "direction": "south"
+      }
+    ]
+  },
+  "thane-b": {
+    "id": "thane-b",
+    "status": "DONE",
+    "endpoint": "generate-8-rotations-v3",
+    "jobId": "c1e10f52-7b73-44d3-b310-c9bc4c449cbb",
+    "submittedAt": "2026-12-27T15:02:59.022Z",
+    "request": {
+      "endpoint": "generate-8-rotations-v3",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "A dwarf with a brass helmet riding a clockwork ram with big horns. He holds a big hammer up beside his head, clear of the helmet and the face."
+        }
+      ],
+      "first_frame": "file public/assets/units/hero-thane.png sha256 7f3a362677e493f9321eb764da3cda7fe9a89c6134402b8509e997e6acc059b5",
+      "direction_images": {
+        "east": "take hero-turns/thane-a#1 sha256 2cc72bd80fe0ca1f3382a0679b04ffe5e32092fb20e32f1a4a80dcfb4c3417e6",
+        "north-west": "take hero-turns/thane-a#4 sha256 aadbb0c65ea413ba44dae8ccb98d9c2e52ea64cecc33c931783bfa09f69c6c82",
+        "west": "take hero-turns/thane-a#5 sha256 69dffb2d512d7ab500dd5051e4bdbf320ed1bb2f2e303bf2390e1e265a6b4764",
+        "south": "take hero-turns/thane-a#7 sha256 159a6031536e0c1bf7aef63097f89faabea4d4e9aca5dd40b50c77d2bd3b82eb"
+      },
+      "first_frame_direction": "south-east",
+      "no_background": true,
+      "seed": 21,
+      "view": "low top-down",
+      "description": "A dwarf with a brass helmet riding a clockwork ram with big horns. He holds a big hammer up beside his head, clear of the helmet and the face."
+    },
+    "at": "2026-12-27T15:03:45.404Z",
+    "usageUsd": 0.01701781295405494,
+    "candidates": [
+      {
+        "file": "thane-b-0.png",
+        "sha256": "610ea006d029c58790836828db11e92c4f0f91edad074b48bb435b288c431ecf",
+        "width": 72,
+        "height": 88,
+        "direction": "south-east"
+      },
+      {
+        "file": "thane-b-1.png",
+        "sha256": "2cc72bd80fe0ca1f3382a0679b04ffe5e32092fb20e32f1a4a80dcfb4c3417e6",
+        "width": 72,
+        "height": 88,
+        "direction": "east"
+      },
+      {
+        "file": "thane-b-2.png",
+        "sha256": "569244427a8b71b3a73911a90252020fb0f264796d848b795be5c2d11eb7a0a6",
+        "width": 72,
+        "height": 88,
+        "direction": "north-east"
+      },
+      {
+        "file": "thane-b-3.png",
+        "sha256": "38c998de7dcbbbe0ec3e02a4a4ec3b3de5eff39e814ae8d22dae231d60a08c2a",
+        "width": 72,
+        "height": 88,
+        "direction": "north"
+      },
+      {
+        "file": "thane-b-4.png",
+        "sha256": "aadbb0c65ea413ba44dae8ccb98d9c2e52ea64cecc33c931783bfa09f69c6c82",
+        "width": 72,
+        "height": 88,
+        "direction": "north-west"
+      },
+      {
+        "file": "thane-b-5.png",
+        "sha256": "69dffb2d512d7ab500dd5051e4bdbf320ed1bb2f2e303bf2390e1e265a6b4764",
+        "width": 72,
+        "height": 88,
+        "direction": "west"
+      },
+      {
+        "file": "thane-b-6.png",
+        "sha256": "cfea792a179ba74a4496d9a236349e00ce5af223ea819becd2953a152ff51375",
+        "width": 72,
+        "height": 88,
+        "direction": "south-west"
+      },
+      {
+        "file": "thane-b-7.png",
+        "sha256": "159a6031536e0c1bf7aef63097f89faabea4d4e9aca5dd40b50c77d2bd3b82eb",
+        "width": 72,
+        "height": 88,
+        "direction": "south"
+      }
+    ]
+  },
+  "thane-c": {
+    "id": "thane-c",
+    "status": "DONE",
+    "endpoint": "generate-8-rotations-v3",
+    "jobId": "d0f64d27-601c-4a3e-8133-ed13415f258e",
+    "submittedAt": "2026-12-27T15:03:45.596Z",
+    "request": {
+      "endpoint": "generate-8-rotations-v3",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "A dwarf with a brass helmet riding a clockwork ram with big horns. He holds a big hammer up beside his head, clear of the helmet and the face."
+        }
+      ],
+      "first_frame": "file public/assets/units/hero-thane.png sha256 7f3a362677e493f9321eb764da3cda7fe9a89c6134402b8509e997e6acc059b5",
+      "direction_images": {
+        "east": "take hero-turns/thane-a#1 sha256 2cc72bd80fe0ca1f3382a0679b04ffe5e32092fb20e32f1a4a80dcfb4c3417e6",
+        "north-west": "take hero-turns/thane-a#4 sha256 aadbb0c65ea413ba44dae8ccb98d9c2e52ea64cecc33c931783bfa09f69c6c82",
+        "west": "take hero-turns/thane-a#5 sha256 69dffb2d512d7ab500dd5051e4bdbf320ed1bb2f2e303bf2390e1e265a6b4764",
+        "south": "take hero-turns/thane-a#7 sha256 159a6031536e0c1bf7aef63097f89faabea4d4e9aca5dd40b50c77d2bd3b82eb"
+      },
+      "first_frame_direction": "south-east",
+      "no_background": true,
+      "seed": 22,
+      "view": "low top-down",
+      "description": "A dwarf with a brass helmet riding a clockwork ram with big horns. He holds a big hammer up beside his head, clear of the helmet and the face."
+    },
+    "at": "2026-12-27T15:04:11.339Z",
+    "usageUsd": 0.01310820170243581,
+    "candidates": [
+      {
+        "file": "thane-c-0.png",
+        "sha256": "610ea006d029c58790836828db11e92c4f0f91edad074b48bb435b288c431ecf",
+        "width": 72,
+        "height": 88,
+        "direction": "south-east"
+      },
+      {
+        "file": "thane-c-1.png",
+        "sha256": "2cc72bd80fe0ca1f3382a0679b04ffe5e32092fb20e32f1a4a80dcfb4c3417e6",
+        "width": 72,
+        "height": 88,
+        "direction": "east"
+      },
+      {
+        "file": "thane-c-2.png",
+        "sha256": "990896c35d7654c176b495ad8276d212d643b892cf64b29a8e60691145fe8f95",
+        "width": 72,
+        "height": 88,
+        "direction": "north-east"
+      },
+      {
+        "file": "thane-c-3.png",
+        "sha256": "d593e913e87601d55338a996ad25f54f00457358f80d5c2038e78108f52eaee1",
+        "width": 72,
+        "height": 88,
+        "direction": "north"
+      },
+      {
+        "file": "thane-c-4.png",
+        "sha256": "aadbb0c65ea413ba44dae8ccb98d9c2e52ea64cecc33c931783bfa09f69c6c82",
+        "width": 72,
+        "height": 88,
+        "direction": "north-west"
+      },
+      {
+        "file": "thane-c-5.png",
+        "sha256": "69dffb2d512d7ab500dd5051e4bdbf320ed1bb2f2e303bf2390e1e265a6b4764",
+        "width": 72,
+        "height": 88,
+        "direction": "west"
+      },
+      {
+        "file": "thane-c-6.png",
+        "sha256": "1b66f92787a31a3bd63f819c278369ace05f21029738dc30ee942d88353e475d",
+        "width": 72,
+        "height": 88,
+        "direction": "south-west"
+      },
+      {
+        "file": "thane-c-7.png",
+        "sha256": "159a6031536e0c1bf7aef63097f89faabea4d4e9aca5dd40b50c77d2bd3b82eb",
+        "width": 72,
+        "height": 88,
+        "direction": "south"
+      }
+    ]
+  },
+  "artificer-b": {
+    "id": "artificer-b",
+    "status": "DONE",
+    "endpoint": "generate-8-rotations-v3",
+    "jobId": "8f9e1c96-f831-4472-b183-6e45c43241b2",
+    "submittedAt": "2026-12-27T15:04:11.494Z",
+    "request": {
+      "endpoint": "generate-8-rotations-v3",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "A bearded inventor in a top hat riding a walking copper kettle. He holds a trident up beside him, clear of his face and his red beard; a thin wisp of steam rises from the spout."
+        }
+      ],
+      "first_frame": "file public/assets/units/hero-artificer.png sha256 0a59bf40bf34ecfd0ae1aef0b026bf74c91b2abff53a81244a696a5a26392bee",
+      "direction_images": {
+        "north-east": "take hero-turns/artificer-a#2 sha256 853ac51ab3e088aba8cee7de06a0ad984a8f00b18309d3439916f8712191f698",
+        "north": "take hero-turns/artificer-a#3 sha256 70fa15b377f0d6440780f60874cd19f7412599817ddd9dac20111d4121f85449",
+        "north-west": "take hero-turns/artificer-a#4 sha256 689031d7b8a9e1a6b2c11310d8bd8f38f8b586cd062cd28a6bbc576eb2d11241",
+        "west": "take hero-turns/artificer-a#5 sha256 2e317d7310a015329920c7cbfeb0afba5a3bf035f62d2182863f50f49ab10179",
+        "south-west": "take hero-turns/artificer-a#6 sha256 91b9216e3d7e71060e1551d9441ff398dbdf425c7f9db762faff8bbdf8e58ec1"
+      },
+      "first_frame_direction": "south-east",
+      "no_background": true,
+      "seed": 21,
+      "view": "low top-down",
+      "description": "A bearded inventor in a top hat riding a walking copper kettle. He holds a trident up beside him, clear of his face and his red beard; a thin wisp of steam rises from the spout."
+    },
+    "at": "2026-12-27T15:04:32.193Z",
+    "usageUsd": 0.012948079314496782,
+    "candidates": [
+      {
+        "file": "artificer-b-0.png",
+        "sha256": "40fdc41195f101c4196e55d803240f7dad273e1dbdb824cb5cbfe9557edcb1cd",
+        "width": 72,
+        "height": 88,
+        "direction": "south-east"
+      },
+      {
+        "file": "artificer-b-1.png",
+        "sha256": "0a0cc0e417b6b952a54f61a7ef701ad13eaa1cd89aecbf3df7a7a7d366c0bab9",
+        "width": 72,
+        "height": 88,
+        "direction": "east"
+      },
+      {
+        "file": "artificer-b-2.png",
+        "sha256": "853ac51ab3e088aba8cee7de06a0ad984a8f00b18309d3439916f8712191f698",
+        "width": 72,
+        "height": 88,
+        "direction": "north-east"
+      },
+      {
+        "file": "artificer-b-3.png",
+        "sha256": "70fa15b377f0d6440780f60874cd19f7412599817ddd9dac20111d4121f85449",
+        "width": 72,
+        "height": 88,
+        "direction": "north"
+      },
+      {
+        "file": "artificer-b-4.png",
+        "sha256": "689031d7b8a9e1a6b2c11310d8bd8f38f8b586cd062cd28a6bbc576eb2d11241",
+        "width": 72,
+        "height": 88,
+        "direction": "north-west"
+      },
+      {
+        "file": "artificer-b-5.png",
+        "sha256": "2e317d7310a015329920c7cbfeb0afba5a3bf035f62d2182863f50f49ab10179",
+        "width": 72,
+        "height": 88,
+        "direction": "west"
+      },
+      {
+        "file": "artificer-b-6.png",
+        "sha256": "91b9216e3d7e71060e1551d9441ff398dbdf425c7f9db762faff8bbdf8e58ec1",
+        "width": 72,
+        "height": 88,
+        "direction": "south-west"
+      },
+      {
+        "file": "artificer-b-7.png",
+        "sha256": "76289c0c25f8ae41165a627e3cd2cca0c0ca82a831f91d1862b6092863d218e1",
+        "width": 72,
+        "height": 88,
+        "direction": "south"
+      }
+    ]
+  },
+  "artificer-c": {
+    "id": "artificer-c",
+    "status": "DONE",
+    "endpoint": "generate-8-rotations-v3",
+    "jobId": "aefee98d-ae69-4639-ad3f-7b8f6bd49a20",
+    "submittedAt": "2026-12-27T15:04:32.362Z",
+    "request": {
+      "endpoint": "generate-8-rotations-v3",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "A bearded inventor in a top hat riding a walking copper kettle. He holds a trident up beside him, clear of his face and his red beard; a thin wisp of steam rises from the spout."
+        }
+      ],
+      "first_frame": "file public/assets/units/hero-artificer.png sha256 0a59bf40bf34ecfd0ae1aef0b026bf74c91b2abff53a81244a696a5a26392bee",
+      "direction_images": {
+        "north-east": "take hero-turns/artificer-a#2 sha256 853ac51ab3e088aba8cee7de06a0ad984a8f00b18309d3439916f8712191f698",
+        "north": "take hero-turns/artificer-a#3 sha256 70fa15b377f0d6440780f60874cd19f7412599817ddd9dac20111d4121f85449",
+        "north-west": "take hero-turns/artificer-a#4 sha256 689031d7b8a9e1a6b2c11310d8bd8f38f8b586cd062cd28a6bbc576eb2d11241",
+        "west": "take hero-turns/artificer-a#5 sha256 2e317d7310a015329920c7cbfeb0afba5a3bf035f62d2182863f50f49ab10179",
+        "south-west": "take hero-turns/artificer-a#6 sha256 91b9216e3d7e71060e1551d9441ff398dbdf425c7f9db762faff8bbdf8e58ec1"
+      },
+      "first_frame_direction": "south-east",
+      "no_background": true,
+      "seed": 22,
+      "view": "low top-down",
+      "description": "A bearded inventor in a top hat riding a walking copper kettle. He holds a trident up beside him, clear of his face and his red beard; a thin wisp of steam rises from the spout."
+    },
+    "at": "2026-12-27T15:04:52.933Z",
+    "usageUsd": 0.013149470726648967,
+    "candidates": [
+      {
+        "file": "artificer-c-0.png",
+        "sha256": "40fdc41195f101c4196e55d803240f7dad273e1dbdb824cb5cbfe9557edcb1cd",
+        "width": 72,
+        "height": 88,
+        "direction": "south-east"
+      },
+      {
+        "file": "artificer-c-1.png",
+        "sha256": "fa1e7cbe0ac5399ecc32089c0cf97fb066890b01198ece42aeae3451e41f6548",
+        "width": 72,
+        "height": 88,
+        "direction": "east"
+      },
+      {
+        "file": "artificer-c-2.png",
+        "sha256": "853ac51ab3e088aba8cee7de06a0ad984a8f00b18309d3439916f8712191f698",
+        "width": 72,
+        "height": 88,
+        "direction": "north-east"
+      },
+      {
+        "file": "artificer-c-3.png",
+        "sha256": "70fa15b377f0d6440780f60874cd19f7412599817ddd9dac20111d4121f85449",
+        "width": 72,
+        "height": 88,
+        "direction": "north"
+      },
+      {
+        "file": "artificer-c-4.png",
+        "sha256": "689031d7b8a9e1a6b2c11310d8bd8f38f8b586cd062cd28a6bbc576eb2d11241",
+        "width": 72,
+        "height": 88,
+        "direction": "north-west"
+      },
+      {
+        "file": "artificer-c-5.png",
+        "sha256": "2e317d7310a015329920c7cbfeb0afba5a3bf035f62d2182863f50f49ab10179",
+        "width": 72,
+        "height": 88,
+        "direction": "west"
+      },
+      {
+        "file": "artificer-c-6.png",
+        "sha256": "91b9216e3d7e71060e1551d9441ff398dbdf425c7f9db762faff8bbdf8e58ec1",
+        "width": 72,
+        "height": 88,
+        "direction": "south-west"
+      },
+      {
+        "file": "artificer-c-7.png",
+        "sha256": "e70520748d53199e598fbc9319e8892314f190b3cf94319bf72daa4a732c2692",
+        "width": 72,
+        "height": 88,
+        "direction": "south"
+      }
+    ]
+  },
+  "beastcaller-b": {
+    "id": "beastcaller-b",
+    "status": "DONE",
+    "endpoint": "generate-8-rotations-v3",
+    "jobId": "c41ad83a-2731-4d76-9285-203257c71502",
+    "submittedAt": "2026-12-27T15:04:53.013Z",
+    "request": {
+      "endpoint": "generate-8-rotations-v3",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "A cavegirl with wild red hair riding a small blue horned dinosaur with orange back plates. She sits facing forward: her face, her chest and the dinosaur's head all point exactly the same way. She holds a drumstick beater with a white fluffy head in one hand and blows a small curled horn."
+        }
+      ],
+      "first_frame": "file public/assets/units/hero-beastcaller.png sha256 79eca215aa128d41401d14d099b6abb810d7502d6ea6b71dd436075ca066056a",
+      "first_frame_direction": "south-east",
+      "no_background": true,
+      "seed": 21,
+      "description": "A cavegirl with wild red hair riding a small blue horned dinosaur with orange back plates. She sits facing forward: her face, her chest and the dinosaur's head all point exactly the same way. She holds a drumstick beater with a white fluffy head in one hand and blows a small curled horn."
+    },
+    "at": "2026-12-27T15:05:13.761Z",
+    "usageUsd": 0.012135977533128527,
+    "candidates": [
+      {
+        "file": "beastcaller-b-0.png",
+        "sha256": "6718156a8c739a6eb8fd02d613d3a9af28bedef3f866d33e4121018c0cb30019",
+        "width": 72,
+        "height": 88,
+        "direction": "south-east"
+      },
+      {
+        "file": "beastcaller-b-1.png",
+        "sha256": "2b1d4c6add0d21e65da6f1ce5cc4791ee34ad468e3954286feb67e54bcbc0e83",
+        "width": 72,
+        "height": 88,
+        "direction": "east"
+      },
+      {
+        "file": "beastcaller-b-2.png",
+        "sha256": "378326b7bc1ef649822d40e731b008e00f4246f2bb793ffdfa2f41a50d26398e",
+        "width": 72,
+        "height": 88,
+        "direction": "north-east"
+      },
+      {
+        "file": "beastcaller-b-3.png",
+        "sha256": "a1d8c10f2c50ce622444a772473615463b5c6c3fab520df577b90317281eaa12",
+        "width": 72,
+        "height": 88,
+        "direction": "north"
+      },
+      {
+        "file": "beastcaller-b-4.png",
+        "sha256": "d05af6e7b9774708452db722e71aa2714ed5fa121ea3244b61388aefe7e6aced",
+        "width": 72,
+        "height": 88,
+        "direction": "north-west"
+      },
+      {
+        "file": "beastcaller-b-5.png",
+        "sha256": "3935d865eefe7398048433d4c363706cef09d11760c5a146a32cbd068f31c79f",
+        "width": 72,
+        "height": 88,
+        "direction": "west"
+      },
+      {
+        "file": "beastcaller-b-6.png",
+        "sha256": "1f8cd524d6bcdbb5bb1cd27a2b8cae6d4c868c55fef2538f7768c44805ea3b0b",
+        "width": 72,
+        "height": 88,
+        "direction": "south-west"
+      },
+      {
+        "file": "beastcaller-b-7.png",
+        "sha256": "1c3f4082a9f314e48cbf1396b6c17c3c91c6037af4138b75b8089f40d6f001ba",
+        "width": 72,
+        "height": 88,
+        "direction": "south"
+      }
+    ]
+  },
+  "beastcaller-c": {
+    "id": "beastcaller-c",
+    "status": "DONE",
+    "endpoint": "generate-8-rotations-v3",
+    "jobId": "19c63a7d-0f58-43ce-ab2d-9062261e58a3",
+    "submittedAt": "2026-12-27T15:05:13.878Z",
+    "request": {
+      "endpoint": "generate-8-rotations-v3",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "A cavegirl with wild red hair riding a small blue horned dinosaur with orange back plates. She sits facing forward: her face, her chest and the dinosaur's head all point exactly the same way. She holds a drumstick beater with a white fluffy head in one hand and blows a small curled horn."
+        }
+      ],
+      "first_frame": "file public/assets/units/hero-beastcaller.png sha256 79eca215aa128d41401d14d099b6abb810d7502d6ea6b71dd436075ca066056a",
+      "first_frame_direction": "south-east",
+      "no_background": true,
+      "seed": 22,
+      "description": "A cavegirl with wild red hair riding a small blue horned dinosaur with orange back plates. She sits facing forward: her face, her chest and the dinosaur's head all point exactly the same way. She holds a drumstick beater with a white fluffy head in one hand and blows a small curled horn."
+    },
+    "at": "2026-12-27T15:05:29.260Z",
+    "usageUsd": 0.01212110917435752,
+    "candidates": [
+      {
+        "file": "beastcaller-c-0.png",
+        "sha256": "6718156a8c739a6eb8fd02d613d3a9af28bedef3f866d33e4121018c0cb30019",
+        "width": 72,
+        "height": 88,
+        "direction": "south-east"
+      },
+      {
+        "file": "beastcaller-c-1.png",
+        "sha256": "335c3ef5779dc7897c45f0531e01595a37410d5c6f00be695684bb78b551d73e",
+        "width": 72,
+        "height": 88,
+        "direction": "east"
+      },
+      {
+        "file": "beastcaller-c-2.png",
+        "sha256": "0760fa31dddf9c50ac6fd025d24cd8777f5662f82ee44b5a820a497116a1f04d",
+        "width": 72,
+        "height": 88,
+        "direction": "north-east"
+      },
+      {
+        "file": "beastcaller-c-3.png",
+        "sha256": "4cbaede8f00f2d9dd828a2de87d81ac08c1f7365b7a5a834895387eb21760fa5",
+        "width": 72,
+        "height": 88,
+        "direction": "north"
+      },
+      {
+        "file": "beastcaller-c-4.png",
+        "sha256": "c32d18dea4edd3cfc22d47fafced18e6c0db152e13bc6cf34735ce7599a5583f",
+        "width": 72,
+        "height": 88,
+        "direction": "north-west"
+      },
+      {
+        "file": "beastcaller-c-5.png",
+        "sha256": "9274d189f3edf6c5969d4d5297b6cd7912ab34a7bd2cb1243ac0f81ac752f3e7",
+        "width": 72,
+        "height": 88,
+        "direction": "west"
+      },
+      {
+        "file": "beastcaller-c-6.png",
+        "sha256": "c9436232534b648d9b563a44f27e45ab871fcaec5523e257dd546195e801dc44",
+        "width": 72,
+        "height": 88,
+        "direction": "south-west"
+      },
+      {
+        "file": "beastcaller-c-7.png",
+        "sha256": "500d81ed124c52323080c5c3f9ab2cb6e8ccaec94a1ff57aea3e4738d98a5e2b",
+        "width": 72,
+        "height": 88,
+        "direction": "south"
+      }
+    ]
+  },
+  "ship-moored-a": {
+    "id": "ship-moored-a",
+    "status": "DONE",
+    "endpoint": "generate-8-rotations-v3",
+    "jobId": "85cbeca5-a1e0-4deb-aff6-c7ced302fd6e",
+    "submittedAt": "2026-12-27T15:05:29.340Z",
+    "request": {
+      "endpoint": "generate-8-rotations-v3",
+      "layers": [],
+      "first_frame": "file public/assets/objects/map/moored-boat.png sha256 09c8cdf645ccd00396b6a75da550a3da3bb829e853fd484306bdc8d3cd0a8be6",
+      "first_frame_direction": "south-east",
+      "no_background": true,
+      "seed": 11,
+      "description": ""
+    },
+    "at": "2026-12-27T15:05:45.079Z",
+    "usageUsd": 0.011814242170916664,
+    "candidates": [
+      {
+        "file": "ship-moored-a-0.png",
+        "sha256": "e34dc6efb6f17ce18de326b07914ade9e921807def1886b7887f1bcf6e5ae33e",
+        "width": 96,
+        "height": 82,
+        "direction": "south-east"
+      },
+      {
+        "file": "ship-moored-a-1.png",
+        "sha256": "517e440ae457b7fe67126491ea572b20f35c71579853052fc8b6b0dfbab5f92c",
+        "width": 96,
+        "height": 82,
+        "direction": "east"
+      },
+      {
+        "file": "ship-moored-a-2.png",
+        "sha256": "a2db432258d67e26a04cbf1ff27e775a9c973f638b11912730be585807f69dc8",
+        "width": 96,
+        "height": 82,
+        "direction": "north-east"
+      },
+      {
+        "file": "ship-moored-a-3.png",
+        "sha256": "8d7674e64b1be018a154dcc8a6b32f6812b2908a63aa999de8e527517ced1cba",
+        "width": 96,
+        "height": 82,
+        "direction": "north"
+      },
+      {
+        "file": "ship-moored-a-4.png",
+        "sha256": "153b340420ab307d13856e7b25b69d1dbda97eb261eba5f0cb78a8ba06726404",
+        "width": 96,
+        "height": 82,
+        "direction": "north-west"
+      },
+      {
+        "file": "ship-moored-a-5.png",
+        "sha256": "6f30c4b1a8696a9a4b256717737a8afd1d12c2203da3c8650059e7a2b2b79dbb",
+        "width": 96,
+        "height": 82,
+        "direction": "west"
+      },
+      {
+        "file": "ship-moored-a-6.png",
+        "sha256": "7c100a526f8b06a06c02dec0e00907e1afc6863757aa358680048c90c86a9e43",
+        "width": 96,
+        "height": 82,
+        "direction": "south-west"
+      },
+      {
+        "file": "ship-moored-a-7.png",
+        "sha256": "581be1145e45fe3a24daf530a3365fcc160bd888ede6b766404c434536c0c785",
+        "width": 96,
+        "height": 82,
+        "direction": "south"
+      }
+    ]
+  },
+  "nutcracker-d": {
+    "id": "nutcracker-d",
+    "status": "DONE",
+    "endpoint": "generate-8-rotations-v3",
+    "jobId": "e7e44209-bda5-4c30-ae24-c804f04ad631",
+    "submittedAt": "2026-12-27T15:06:26.159Z",
+    "request": {
+      "endpoint": "generate-8-rotations-v3",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "A wooden nutcracker soldier in a tall black hat riding a rocking horse on striped rockers. In the north-west view we see them from behind, turned to the left: the mount's head is in plain sight on the left and its tail on the right."
+        }
+      ],
+      "first_frame": "file public/assets/units/hero-nutcracker.png sha256 02c541dcce3d68e82cb21c936b512b009aab1be8f4e7dcedda5b4c28aa524f3b",
+      "direction_images": {
+        "east": "take hero-turns/nutcracker-a#1 sha256 0fe8abf40829652d22106d5edd2b3743cae684bfb5bb96b266f61ce30b327aa8",
+        "north-east": "take hero-turns/nutcracker-a#2 sha256 92b85e321f2734351f47122931a49338a37178985d22f2b16c134ac831a659f3",
+        "north": "take hero-turns/nutcracker-b#3 sha256 ba26e1a06ab7b73b63ed954b92aa3d2327cf640671368e2f7f756ffd7a588036",
+        "west": "take hero-turns/nutcracker-c#5 sha256 1893aeb1ce5d10188b040fcb301dd1dd46ee25f349198c368aa6c557dcede3f3",
+        "south-west": "take hero-turns/nutcracker-b#6 sha256 6abd80b3c59a9ae81e48e730fe20e9c35c0c4a2ae72527b76896425e01850d22",
+        "south": "take hero-turns/nutcracker-b#7 sha256 f1092f8aa336ce4241ffdc5ff6e3647473d01bbcf1ca8b798e0ab097e86ade4f"
+      },
+      "first_frame_direction": "south-east",
+      "no_background": true,
+      "seed": 31,
+      "view": "low top-down",
+      "description": "A wooden nutcracker soldier in a tall black hat riding a rocking horse on striped rockers. In the north-west view we see them from behind, turned to the left: the mount's head is in plain sight on the left and its tail on the right."
+    },
+    "at": "2026-12-27T15:06:51.820Z",
+    "usageUsd": 0.013263966096772089,
+    "candidates": [
+      {
+        "file": "nutcracker-d-0.png",
+        "sha256": "be0f272020e69cb18fc3edadc82ab41bd441baad5247e809ade951a16c437e96",
+        "width": 72,
+        "height": 88,
+        "direction": "south-east"
+      },
+      {
+        "file": "nutcracker-d-1.png",
+        "sha256": "0fe8abf40829652d22106d5edd2b3743cae684bfb5bb96b266f61ce30b327aa8",
+        "width": 72,
+        "height": 88,
+        "direction": "east"
+      },
+      {
+        "file": "nutcracker-d-2.png",
+        "sha256": "92b85e321f2734351f47122931a49338a37178985d22f2b16c134ac831a659f3",
+        "width": 72,
+        "height": 88,
+        "direction": "north-east"
+      },
+      {
+        "file": "nutcracker-d-3.png",
+        "sha256": "ba26e1a06ab7b73b63ed954b92aa3d2327cf640671368e2f7f756ffd7a588036",
+        "width": 72,
+        "height": 88,
+        "direction": "north"
+      },
+      {
+        "file": "nutcracker-d-4.png",
+        "sha256": "a4333d6819f6119f2a2158914839c62094bdc6f40a372f006ef83ab0a44153de",
+        "width": 72,
+        "height": 88,
+        "direction": "north-west"
+      },
+      {
+        "file": "nutcracker-d-5.png",
+        "sha256": "1893aeb1ce5d10188b040fcb301dd1dd46ee25f349198c368aa6c557dcede3f3",
+        "width": 72,
+        "height": 88,
+        "direction": "west"
+      },
+      {
+        "file": "nutcracker-d-6.png",
+        "sha256": "6abd80b3c59a9ae81e48e730fe20e9c35c0c4a2ae72527b76896425e01850d22",
+        "width": 72,
+        "height": 88,
+        "direction": "south-west"
+      },
+      {
+        "file": "nutcracker-d-7.png",
+        "sha256": "f1092f8aa336ce4241ffdc5ff6e3647473d01bbcf1ca8b798e0ab097e86ade4f",
+        "width": 72,
+        "height": 88,
+        "direction": "south"
+      }
+    ]
+  },
+  "weatherwitch-d": {
+    "id": "weatherwitch-d",
+    "status": "DONE",
+    "endpoint": "generate-8-rotations-v3",
+    "jobId": "84cc87ce-4f24-492f-835b-964f88f34731",
+    "submittedAt": "2026-12-27T15:06:52.037Z",
+    "request": {
+      "endpoint": "generate-8-rotations-v3",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "A goblin witch wearing a cooking pot as a hat, riding a cream ram. In the north-west view we see them from behind, turned to the left: the mount's head is in plain sight on the left and its tail on the right."
+        }
+      ],
+      "first_frame": "file public/assets/units/hero-weatherwitch.png sha256 78a55ff4c78d195d058f0a2396767f9c62f564c90173aefd4192592e52a658ea",
+      "direction_images": {
+        "east": "take hero-turns/weatherwitch-a#1 sha256 8bcd4c24f067ea703ca64e9dacbaa6ad8bd32b244e83eb632ab7bea4fcc0fb57",
+        "north-east": "take hero-turns/weatherwitch-a#2 sha256 9ff5812d39ca7bfa5704d3eed4a0b847bbdf3e25ac71cf4b1114e1f25461352b",
+        "north": "take hero-turns/weatherwitch-a#3 sha256 707ce28b5ee0ad0ac88eaeab7c28ab802dc5f027793329f71bf1c93b74b9c332",
+        "west": "take hero-turns/weatherwitch-a#5 sha256 4a5a2bff4f01e11d3e9770d070bb365785bd702b601b0eb34027803d351c43d0",
+        "south-west": "take hero-turns/weatherwitch-b#6 sha256 9ad70ace5abbd9298d6424b3ef1890e1548dae40830d659fcf9a119006d70cb8",
+        "south": "take hero-turns/weatherwitch-b#7 sha256 ac76fffd835eb04ac732b7469deb59c55c7f251410ecbd76f6ab352e5fbcf0c2"
+      },
+      "first_frame_direction": "south-east",
+      "no_background": true,
+      "seed": 31,
+      "view": "low top-down",
+      "description": "A goblin witch wearing a cooking pot as a hat, riding a cream ram. In the north-west view we see them from behind, turned to the left: the mount's head is in plain sight on the left and its tail on the right."
+    },
+    "at": "2026-12-27T15:07:27.991Z",
+    "usageUsd": 0.015369353857305316,
+    "candidates": [
+      {
+        "file": "weatherwitch-d-0.png",
+        "sha256": "41b9261e36df07278f3a695ac435df9cbeca5221a9081419e71f889dc246f664",
+        "width": 72,
+        "height": 88,
+        "direction": "south-east"
+      },
+      {
+        "file": "weatherwitch-d-1.png",
+        "sha256": "8bcd4c24f067ea703ca64e9dacbaa6ad8bd32b244e83eb632ab7bea4fcc0fb57",
+        "width": 72,
+        "height": 88,
+        "direction": "east"
+      },
+      {
+        "file": "weatherwitch-d-2.png",
+        "sha256": "9ff5812d39ca7bfa5704d3eed4a0b847bbdf3e25ac71cf4b1114e1f25461352b",
+        "width": 72,
+        "height": 88,
+        "direction": "north-east"
+      },
+      {
+        "file": "weatherwitch-d-3.png",
+        "sha256": "707ce28b5ee0ad0ac88eaeab7c28ab802dc5f027793329f71bf1c93b74b9c332",
+        "width": 72,
+        "height": 88,
+        "direction": "north"
+      },
+      {
+        "file": "weatherwitch-d-4.png",
+        "sha256": "52c8dbd552e221803ab343257f23dd17811b1dbed70adb5730960842154b25fe",
+        "width": 72,
+        "height": 88,
+        "direction": "north-west"
+      },
+      {
+        "file": "weatherwitch-d-5.png",
+        "sha256": "4a5a2bff4f01e11d3e9770d070bb365785bd702b601b0eb34027803d351c43d0",
+        "width": 72,
+        "height": 88,
+        "direction": "west"
+      },
+      {
+        "file": "weatherwitch-d-6.png",
+        "sha256": "9ad70ace5abbd9298d6424b3ef1890e1548dae40830d659fcf9a119006d70cb8",
+        "width": 72,
+        "height": 88,
+        "direction": "south-west"
+      },
+      {
+        "file": "weatherwitch-d-7.png",
+        "sha256": "ac76fffd835eb04ac732b7469deb59c55c7f251410ecbd76f6ab352e5fbcf0c2",
+        "width": 72,
+        "height": 88,
+        "direction": "south"
+      }
+    ]
+  },
+  "thane-d": {
+    "id": "thane-d",
+    "status": "DONE",
+    "endpoint": "generate-8-rotations-v3",
+    "jobId": "fec54223-7b04-4645-be08-e30f648cad2e",
+    "submittedAt": "2026-12-27T15:07:28.109Z",
+    "request": {
+      "endpoint": "generate-8-rotations-v3",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "A dwarf with a brass helmet riding a clockwork ram with big horns. In the north-west view we see them from behind, turned to the left: the mount's head is in plain sight on the left and its tail on the right."
+        }
+      ],
+      "first_frame": "file public/assets/units/hero-thane.png sha256 7f3a362677e493f9321eb764da3cda7fe9a89c6134402b8509e997e6acc059b5",
+      "direction_images": {
+        "east": "take hero-turns/thane-a#1 sha256 2cc72bd80fe0ca1f3382a0679b04ffe5e32092fb20e32f1a4a80dcfb4c3417e6",
+        "north-east": "take hero-turns/thane-c#2 sha256 990896c35d7654c176b495ad8276d212d643b892cf64b29a8e60691145fe8f95",
+        "north": "take hero-turns/thane-c#3 sha256 d593e913e87601d55338a996ad25f54f00457358f80d5c2038e78108f52eaee1",
+        "west": "take hero-turns/thane-a#5 sha256 69dffb2d512d7ab500dd5051e4bdbf320ed1bb2f2e303bf2390e1e265a6b4764",
+        "south-west": "take hero-turns/thane-b#6 sha256 cfea792a179ba74a4496d9a236349e00ce5af223ea819becd2953a152ff51375",
+        "south": "take hero-turns/thane-a#7 sha256 159a6031536e0c1bf7aef63097f89faabea4d4e9aca5dd40b50c77d2bd3b82eb"
+      },
+      "first_frame_direction": "south-east",
+      "no_background": true,
+      "seed": 31,
+      "view": "low top-down",
+      "description": "A dwarf with a brass helmet riding a clockwork ram with big horns. In the north-west view we see them from behind, turned to the left: the mount's head is in plain sight on the left and its tail on the right."
+    },
+    "at": "2026-12-27T15:07:58.970Z",
+    "usageUsd": 0.014272398352622985,
+    "candidates": [
+      {
+        "file": "thane-d-0.png",
+        "sha256": "610ea006d029c58790836828db11e92c4f0f91edad074b48bb435b288c431ecf",
+        "width": 72,
+        "height": 88,
+        "direction": "south-east"
+      },
+      {
+        "file": "thane-d-1.png",
+        "sha256": "2cc72bd80fe0ca1f3382a0679b04ffe5e32092fb20e32f1a4a80dcfb4c3417e6",
+        "width": 72,
+        "height": 88,
+        "direction": "east"
+      },
+      {
+        "file": "thane-d-2.png",
+        "sha256": "990896c35d7654c176b495ad8276d212d643b892cf64b29a8e60691145fe8f95",
+        "width": 72,
+        "height": 88,
+        "direction": "north-east"
+      },
+      {
+        "file": "thane-d-3.png",
+        "sha256": "d593e913e87601d55338a996ad25f54f00457358f80d5c2038e78108f52eaee1",
+        "width": 72,
+        "height": 88,
+        "direction": "north"
+      },
+      {
+        "file": "thane-d-4.png",
+        "sha256": "b358822e9f8519905a6c2cdfcfa0b601adefa0db3b051fccfc317345897c239d",
+        "width": 72,
+        "height": 88,
+        "direction": "north-west"
+      },
+      {
+        "file": "thane-d-5.png",
+        "sha256": "69dffb2d512d7ab500dd5051e4bdbf320ed1bb2f2e303bf2390e1e265a6b4764",
+        "width": 72,
+        "height": 88,
+        "direction": "west"
+      },
+      {
+        "file": "thane-d-6.png",
+        "sha256": "cfea792a179ba74a4496d9a236349e00ce5af223ea819becd2953a152ff51375",
+        "width": 72,
+        "height": 88,
+        "direction": "south-west"
+      },
+      {
+        "file": "thane-d-7.png",
+        "sha256": "159a6031536e0c1bf7aef63097f89faabea4d4e9aca5dd40b50c77d2bd3b82eb",
+        "width": 72,
+        "height": 88,
+        "direction": "south"
+      }
+    ]
+  },
+  "enchanter-d": {
+    "id": "enchanter-d",
+    "status": "DONE",
+    "endpoint": "generate-8-rotations-v3",
+    "jobId": "3e34131d-4745-4cb0-a4bd-d0eea63ccc92",
+    "submittedAt": "2026-12-27T15:07:59.138Z",
+    "request": {
+      "endpoint": "generate-8-rotations-v3",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "An enchantress in a pointed red hat riding a white unicorn. In the north-west view we see them from behind, turned to the left: the mount's head is in plain sight on the left and its tail on the right."
+        }
+      ],
+      "first_frame": "file public/assets/units/hero-enchanter.png sha256 cc9ae87c1ed160f26f8e697bcad137b837849c589851a2374a5c859d8330e37c",
+      "direction_images": {
+        "east": "take hero-turns/enchanter-a#1 sha256 1819536be447f7437f856d6388f6d4d2885759bcb42924dc5f87841fc1309801",
+        "north-east": "take hero-turns/enchanter-a#2 sha256 385375fa2ffd1db3e5be6c03cf66e692fdd9217851dcbed136f3bb44ad60ee07",
+        "north": "take hero-turns/enchanter-a#3 sha256 4f5f3ce92bc0d875a4c63c69fda3b791d8d2718406f37695bed90b46b81d73cf",
+        "west": "take hero-turns/enchanter-a#5 sha256 53918a1c64bf6b440f4af5977a8c26da5e01138fcf42a89115f68bf572ec8ce9",
+        "south-west": "take hero-turns/enchanter-a#6 sha256 7f407e557a7c8d68f2ff5712a31a9317331705580c449d6d8fa5835feaf5c6bf",
+        "south": "take hero-turns/enchanter-a#7 sha256 3c79589a53c66ddf37dee943ddcf387edad6bd597369afa0ded889c4b7600d07"
+      },
+      "first_frame_direction": "south-east",
+      "no_background": true,
+      "seed": 31,
+      "view": "low top-down",
+      "description": "An enchantress in a pointed red hat riding a white unicorn. In the north-west view we see them from behind, turned to the left: the mount's head is in plain sight on the left and its tail on the right."
+    },
+    "at": "2026-12-27T15:08:30.015Z",
+    "usageUsd": 0.01494990379942788,
+    "candidates": [
+      {
+        "file": "enchanter-d-0.png",
+        "sha256": "7f693acb78aa2de5c8919b864517b674832cb27e5bd23fa4cdc9c63d2bf73a56",
+        "width": 72,
+        "height": 88,
+        "direction": "south-east"
+      },
+      {
+        "file": "enchanter-d-1.png",
+        "sha256": "1819536be447f7437f856d6388f6d4d2885759bcb42924dc5f87841fc1309801",
+        "width": 72,
+        "height": 88,
+        "direction": "east"
+      },
+      {
+        "file": "enchanter-d-2.png",
+        "sha256": "385375fa2ffd1db3e5be6c03cf66e692fdd9217851dcbed136f3bb44ad60ee07",
+        "width": 72,
+        "height": 88,
+        "direction": "north-east"
+      },
+      {
+        "file": "enchanter-d-3.png",
+        "sha256": "4f5f3ce92bc0d875a4c63c69fda3b791d8d2718406f37695bed90b46b81d73cf",
+        "width": 72,
+        "height": 88,
+        "direction": "north"
+      },
+      {
+        "file": "enchanter-d-4.png",
+        "sha256": "2839194340d48c613696d79c5e6d26d2e4091177c72459e8d7a39911e19aa0d7",
+        "width": 72,
+        "height": 88,
+        "direction": "north-west"
+      },
+      {
+        "file": "enchanter-d-5.png",
+        "sha256": "53918a1c64bf6b440f4af5977a8c26da5e01138fcf42a89115f68bf572ec8ce9",
+        "width": 72,
+        "height": 88,
+        "direction": "west"
+      },
+      {
+        "file": "enchanter-d-6.png",
+        "sha256": "7f407e557a7c8d68f2ff5712a31a9317331705580c449d6d8fa5835feaf5c6bf",
+        "width": 72,
+        "height": 88,
+        "direction": "south-west"
+      },
+      {
+        "file": "enchanter-d-7.png",
+        "sha256": "3c79589a53c66ddf37dee943ddcf387edad6bd597369afa0ded889c4b7600d07",
+        "width": 72,
+        "height": 88,
+        "direction": "south"
+      }
+    ]
+  },
+  "knight-errant-d": {
+    "id": "knight-errant-d",
+    "status": "DONE",
+    "endpoint": "generate-8-rotations-v3",
+    "jobId": "095a7131-a27b-4550-9a8d-702eb35891ba",
+    "submittedAt": "2026-12-27T15:08:30.152Z",
+    "request": {
+      "endpoint": "generate-8-rotations-v3",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "A knight in a helmet with a red plume riding a chestnut horse. In the north-west view we see them from behind, turned to the left: the mount's head is in plain sight on the left and its tail on the right."
+        }
+      ],
+      "first_frame": "file public/assets/units/hero-knight-errant.png sha256 1a0a459c59687ea2dcae7cbf4d873583c3443da86e354a8be12378b0fe146433",
+      "direction_images": {
+        "east": "take hero-turns/knight-errant-a#1 sha256 d4bab2978eda8d75090f750a72934fbe360b788d540ab1765cb8dd16d59ea342",
+        "north-east": "take hero-turns/knight-errant-a#2 sha256 6d2c368fafaa283349438b74d437b119bc7cadf8838cae879edb1474c88dd5e0",
+        "north": "take hero-turns/knight-errant-a#3 sha256 978bf5c6ff4f8e61e255051ffd2652ca2a0949dab24adeb7584a002aa1ece83c",
+        "west": "take hero-turns/knight-errant-a#5 sha256 3b3ad15ef328e84304d41b71cc8ac4c5cd66352d5421d8710e69db4380509ad2",
+        "south-west": "take hero-turns/knight-errant-b#6 sha256 3df84718240e6c54dc0481eb1a9856da21fca9e8fd61a8b51b80cf061aa301ee",
+        "south": "take hero-turns/knight-errant-a#7 sha256 ea94dd6fea2da5b88d88d9d1e8ba8d64931dca5ce85f4bbd07b362554da14ed0"
+      },
+      "first_frame_direction": "south-east",
+      "no_background": true,
+      "seed": 31,
+      "view": "low top-down",
+      "description": "A knight in a helmet with a red plume riding a chestnut horse. In the north-west view we see them from behind, turned to the left: the mount's head is in plain sight on the left and its tail on the right."
+    },
+    "at": "2026-12-27T15:09:11.332Z",
+    "usageUsd": 0.016218227452701992,
+    "candidates": [
+      {
+        "file": "knight-errant-d-0.png",
+        "sha256": "0fc8b59ae7544cabf4ccaa3110ae3eb5693005411b70e161cd57770574db896e",
+        "width": 72,
+        "height": 88,
+        "direction": "south-east"
+      },
+      {
+        "file": "knight-errant-d-1.png",
+        "sha256": "d4bab2978eda8d75090f750a72934fbe360b788d540ab1765cb8dd16d59ea342",
+        "width": 72,
+        "height": 88,
+        "direction": "east"
+      },
+      {
+        "file": "knight-errant-d-2.png",
+        "sha256": "6d2c368fafaa283349438b74d437b119bc7cadf8838cae879edb1474c88dd5e0",
+        "width": 72,
+        "height": 88,
+        "direction": "north-east"
+      },
+      {
+        "file": "knight-errant-d-3.png",
+        "sha256": "978bf5c6ff4f8e61e255051ffd2652ca2a0949dab24adeb7584a002aa1ece83c",
+        "width": 72,
+        "height": 88,
+        "direction": "north"
+      },
+      {
+        "file": "knight-errant-d-4.png",
+        "sha256": "ae422a1da49f06d05a6eb3c9c1cc869b8fe015dc086b6e1fd426132e7ac2612c",
+        "width": 72,
+        "height": 88,
+        "direction": "north-west"
+      },
+      {
+        "file": "knight-errant-d-5.png",
+        "sha256": "3b3ad15ef328e84304d41b71cc8ac4c5cd66352d5421d8710e69db4380509ad2",
+        "width": 72,
+        "height": 88,
+        "direction": "west"
+      },
+      {
+        "file": "knight-errant-d-6.png",
+        "sha256": "3df84718240e6c54dc0481eb1a9856da21fca9e8fd61a8b51b80cf061aa301ee",
+        "width": 72,
+        "height": 88,
+        "direction": "south-west"
+      },
+      {
+        "file": "knight-errant-d-7.png",
+        "sha256": "ea94dd6fea2da5b88d88d9d1e8ba8d64931dca5ce85f4bbd07b362554da14ed0",
+        "width": 72,
+        "height": 88,
+        "direction": "south"
+      }
+    ]
+  },
+  "beastcaller-d": {
+    "id": "beastcaller-d",
+    "status": "DONE",
+    "endpoint": "generate-8-rotations-v3",
+    "jobId": "5fe550e1-552b-475f-9d32-d662872c7a1b",
+    "submittedAt": "2026-12-27T15:09:11.444Z",
+    "request": {
+      "endpoint": "generate-8-rotations-v3",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "A cavegirl with wild red hair riding a small blue horned dinosaur with orange back plates. She always looks the way the dinosaur walks: in the west view her face is in profile on the left, in the east view in profile on the right. She blows a small curled horn held in front of her mouth, never over her eyes, and holds a drumstick beater with a white fluffy head."
+        }
+      ],
+      "first_frame": "file public/assets/units/hero-beastcaller.png sha256 79eca215aa128d41401d14d099b6abb810d7502d6ea6b71dd436075ca066056a",
+      "direction_images": {
+        "north-east": "take hero-turns/beastcaller-b#2 sha256 378326b7bc1ef649822d40e731b008e00f4246f2bb793ffdfa2f41a50d26398e",
+        "north": "take hero-turns/beastcaller-b#3 sha256 a1d8c10f2c50ce622444a772473615463b5c6c3fab520df577b90317281eaa12",
+        "north-west": "take hero-turns/beastcaller-b#4 sha256 d05af6e7b9774708452db722e71aa2714ed5fa121ea3244b61388aefe7e6aced",
+        "south": "take hero-turns/beastcaller-b#7 sha256 1c3f4082a9f314e48cbf1396b6c17c3c91c6037af4138b75b8089f40d6f001ba"
+      },
+      "first_frame_direction": "south-east",
+      "no_background": true,
+      "seed": 31,
+      "view": "low top-down",
+      "description": "A cavegirl with wild red hair riding a small blue horned dinosaur with orange back plates. She always looks the way the dinosaur walks: in the west view her face is in profile on the left, in the east view in profile on the right. She blows a small curled horn held in front of her mouth, never over her eyes, and holds a drumstick beater with a white fluffy head."
+    },
+    "at": "2026-12-27T15:09:32.123Z",
+    "usageUsd": 0.01311257568995158,
+    "candidates": [
+      {
+        "file": "beastcaller-d-0.png",
+        "sha256": "6718156a8c739a6eb8fd02d613d3a9af28bedef3f866d33e4121018c0cb30019",
+        "width": 72,
+        "height": 88,
+        "direction": "south-east"
+      },
+      {
+        "file": "beastcaller-d-1.png",
+        "sha256": "69726bea405dd8b269ed64dd307d373832cd1046ac71e73ed2dd7089bd95603f",
+        "width": 72,
+        "height": 88,
+        "direction": "east"
+      },
+      {
+        "file": "beastcaller-d-2.png",
+        "sha256": "378326b7bc1ef649822d40e731b008e00f4246f2bb793ffdfa2f41a50d26398e",
+        "width": 72,
+        "height": 88,
+        "direction": "north-east"
+      },
+      {
+        "file": "beastcaller-d-3.png",
+        "sha256": "a1d8c10f2c50ce622444a772473615463b5c6c3fab520df577b90317281eaa12",
+        "width": 72,
+        "height": 88,
+        "direction": "north"
+      },
+      {
+        "file": "beastcaller-d-4.png",
+        "sha256": "d05af6e7b9774708452db722e71aa2714ed5fa121ea3244b61388aefe7e6aced",
+        "width": 72,
+        "height": 88,
+        "direction": "north-west"
+      },
+      {
+        "file": "beastcaller-d-5.png",
+        "sha256": "58f2163ac65e716c58e808cf2919ca2825b58bf48234e9b0bcbb27a5b12cabbe",
+        "width": 72,
+        "height": 88,
+        "direction": "west"
+      },
+      {
+        "file": "beastcaller-d-6.png",
+        "sha256": "75d92759262a0bf70f54c7ac5963071e17194470c91662c92ec304878fff68fd",
+        "width": 72,
+        "height": 88,
+        "direction": "south-west"
+      },
+      {
+        "file": "beastcaller-d-7.png",
+        "sha256": "1c3f4082a9f314e48cbf1396b6c17c3c91c6037af4138b75b8089f40d6f001ba",
+        "width": 72,
+        "height": 88,
+        "direction": "south"
+      }
+    ]
+  },
+  "beastcaller-e": {
+    "id": "beastcaller-e",
+    "status": "DONE",
+    "endpoint": "generate-8-rotations-v3",
+    "jobId": "235422cb-393a-4290-bbea-1f0fc160718f",
+    "submittedAt": "2026-12-27T15:09:32.283Z",
+    "request": {
+      "endpoint": "generate-8-rotations-v3",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "A cavegirl with wild red hair riding a small blue horned dinosaur with orange back plates. She always looks the way the dinosaur walks: in the west view her face is in profile on the left, in the east view in profile on the right. She blows a small curled horn held in front of her mouth, never over her eyes, and holds a drumstick beater with a white fluffy head."
+        }
+      ],
+      "first_frame": "file public/assets/units/hero-beastcaller.png sha256 79eca215aa128d41401d14d099b6abb810d7502d6ea6b71dd436075ca066056a",
+      "direction_images": {
+        "north-east": "take hero-turns/beastcaller-b#2 sha256 378326b7bc1ef649822d40e731b008e00f4246f2bb793ffdfa2f41a50d26398e",
+        "north": "take hero-turns/beastcaller-b#3 sha256 a1d8c10f2c50ce622444a772473615463b5c6c3fab520df577b90317281eaa12",
+        "north-west": "take hero-turns/beastcaller-b#4 sha256 d05af6e7b9774708452db722e71aa2714ed5fa121ea3244b61388aefe7e6aced",
+        "south": "take hero-turns/beastcaller-b#7 sha256 1c3f4082a9f314e48cbf1396b6c17c3c91c6037af4138b75b8089f40d6f001ba"
+      },
+      "first_frame_direction": "south-east",
+      "no_background": true,
+      "seed": 32,
+      "view": "low top-down",
+      "description": "A cavegirl with wild red hair riding a small blue horned dinosaur with orange back plates. She always looks the way the dinosaur walks: in the west view her face is in profile on the left, in the east view in profile on the right. She blows a small curled horn held in front of her mouth, never over her eyes, and holds a drumstick beater with a white fluffy head."
+    },
+    "at": "2026-12-27T15:10:08.153Z",
+    "usageUsd": 0.01616889814535777,
+    "candidates": [
+      {
+        "file": "beastcaller-e-0.png",
+        "sha256": "6718156a8c739a6eb8fd02d613d3a9af28bedef3f866d33e4121018c0cb30019",
+        "width": 72,
+        "height": 88,
+        "direction": "south-east"
+      },
+      {
+        "file": "beastcaller-e-1.png",
+        "sha256": "bf81eff332c535942458fda344d4c9bbd26745d9f02b31d54b122331c1b574f2",
+        "width": 72,
+        "height": 88,
+        "direction": "east"
+      },
+      {
+        "file": "beastcaller-e-2.png",
+        "sha256": "378326b7bc1ef649822d40e731b008e00f4246f2bb793ffdfa2f41a50d26398e",
+        "width": 72,
+        "height": 88,
+        "direction": "north-east"
+      },
+      {
+        "file": "beastcaller-e-3.png",
+        "sha256": "a1d8c10f2c50ce622444a772473615463b5c6c3fab520df577b90317281eaa12",
+        "width": 72,
+        "height": 88,
+        "direction": "north"
+      },
+      {
+        "file": "beastcaller-e-4.png",
+        "sha256": "d05af6e7b9774708452db722e71aa2714ed5fa121ea3244b61388aefe7e6aced",
+        "width": 72,
+        "height": 88,
+        "direction": "north-west"
+      },
+      {
+        "file": "beastcaller-e-5.png",
+        "sha256": "aa35c00a026af7ca2f36b325b5628df80b72a63728534e73f70ccceedc532bd5",
+        "width": 72,
+        "height": 88,
+        "direction": "west"
+      },
+      {
+        "file": "beastcaller-e-6.png",
+        "sha256": "e0391bbe404db9d05da7a4031937a2a504382cbf8f828207d18933442b066b3f",
+        "width": 72,
+        "height": 88,
+        "direction": "south-west"
+      },
+      {
+        "file": "beastcaller-e-7.png",
+        "sha256": "1c3f4082a9f314e48cbf1396b6c17c3c91c6037af4138b75b8089f40d6f001ba",
+        "width": 72,
+        "height": 88,
+        "direction": "south"
+      }
+    ]
+  },
+  "nutcracker-e": {
+    "id": "nutcracker-e",
+    "status": "DONE",
+    "endpoint": "generate-8-rotations-v3",
+    "jobId": "7cd5b582-8a03-4761-bf9d-b766721493ff",
+    "submittedAt": "2026-12-27T15:11:56.618Z",
+    "request": {
+      "endpoint": "generate-8-rotations-v3",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "A wooden nutcracker soldier in a tall black hat riding a rocking horse. In the west view his face, white moustache and beard are in clear profile on the left, and he holds the candy cane low against the horse's neck, below his chin."
+        }
+      ],
+      "first_frame": "file public/assets/units/hero-nutcracker.png sha256 02c541dcce3d68e82cb21c936b512b009aab1be8f4e7dcedda5b4c28aa524f3b",
+      "direction_images": {
+        "east": "take hero-turns/nutcracker-a#1 sha256 0fe8abf40829652d22106d5edd2b3743cae684bfb5bb96b266f61ce30b327aa8",
+        "north-east": "take hero-turns/nutcracker-a#2 sha256 92b85e321f2734351f47122931a49338a37178985d22f2b16c134ac831a659f3",
+        "north": "take hero-turns/nutcracker-b#3 sha256 ba26e1a06ab7b73b63ed954b92aa3d2327cf640671368e2f7f756ffd7a588036",
+        "north-west": "take hero-turns/nutcracker-d#4 sha256 a4333d6819f6119f2a2158914839c62094bdc6f40a372f006ef83ab0a44153de",
+        "south-west": "take hero-turns/nutcracker-b#6 sha256 6abd80b3c59a9ae81e48e730fe20e9c35c0c4a2ae72527b76896425e01850d22",
+        "south": "take hero-turns/nutcracker-b#7 sha256 f1092f8aa336ce4241ffdc5ff6e3647473d01bbcf1ca8b798e0ab097e86ade4f"
+      },
+      "first_frame_direction": "south-east",
+      "no_background": true,
+      "seed": 41,
+      "view": "low top-down",
+      "description": "A wooden nutcracker soldier in a tall black hat riding a rocking horse. In the west view his face, white moustache and beard are in clear profile on the left, and he holds the candy cane low against the horse's neck, below his chin."
+    },
+    "at": "2026-12-27T15:12:32.728Z",
+    "usageUsd": 0.015179046226872338,
+    "candidates": [
+      {
+        "file": "nutcracker-e-0.png",
+        "sha256": "be0f272020e69cb18fc3edadc82ab41bd441baad5247e809ade951a16c437e96",
+        "width": 72,
+        "height": 88,
+        "direction": "south-east"
+      },
+      {
+        "file": "nutcracker-e-1.png",
+        "sha256": "0fe8abf40829652d22106d5edd2b3743cae684bfb5bb96b266f61ce30b327aa8",
+        "width": 72,
+        "height": 88,
+        "direction": "east"
+      },
+      {
+        "file": "nutcracker-e-2.png",
+        "sha256": "92b85e321f2734351f47122931a49338a37178985d22f2b16c134ac831a659f3",
+        "width": 72,
+        "height": 88,
+        "direction": "north-east"
+      },
+      {
+        "file": "nutcracker-e-3.png",
+        "sha256": "ba26e1a06ab7b73b63ed954b92aa3d2327cf640671368e2f7f756ffd7a588036",
+        "width": 72,
+        "height": 88,
+        "direction": "north"
+      },
+      {
+        "file": "nutcracker-e-4.png",
+        "sha256": "a4333d6819f6119f2a2158914839c62094bdc6f40a372f006ef83ab0a44153de",
+        "width": 72,
+        "height": 88,
+        "direction": "north-west"
+      },
+      {
+        "file": "nutcracker-e-5.png",
+        "sha256": "5fcaf641582f1139d710d1241cd42b41ee8623669dd28d77e94d5fcb1bdb9814",
+        "width": 72,
+        "height": 88,
+        "direction": "west"
+      },
+      {
+        "file": "nutcracker-e-6.png",
+        "sha256": "6abd80b3c59a9ae81e48e730fe20e9c35c0c4a2ae72527b76896425e01850d22",
+        "width": 72,
+        "height": 88,
+        "direction": "south-west"
+      },
+      {
+        "file": "nutcracker-e-7.png",
+        "sha256": "f1092f8aa336ce4241ffdc5ff6e3647473d01bbcf1ca8b798e0ab097e86ade4f",
+        "width": 72,
+        "height": 88,
+        "direction": "south"
+      }
+    ]
+  },
+  "weatherwitch-e": {
+    "id": "weatherwitch-e",
+    "status": "DONE",
+    "endpoint": "generate-8-rotations-v3",
+    "jobId": "431adcef-b0a9-48c3-a4f4-ec687c6fd8c1",
+    "submittedAt": "2026-12-27T15:12:32.885Z",
+    "request": {
+      "endpoint": "generate-8-rotations-v3",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "A goblin witch wearing a cooking pot as a hat, riding a cream ram. In the south-west view she stretches her arm out to the left, over the ram's head, so that the lantern and its flame are well away from her green face."
+        }
+      ],
+      "first_frame": "file public/assets/units/hero-weatherwitch.png sha256 78a55ff4c78d195d058f0a2396767f9c62f564c90173aefd4192592e52a658ea",
+      "direction_images": {
+        "east": "take hero-turns/weatherwitch-a#1 sha256 8bcd4c24f067ea703ca64e9dacbaa6ad8bd32b244e83eb632ab7bea4fcc0fb57",
+        "north-east": "take hero-turns/weatherwitch-a#2 sha256 9ff5812d39ca7bfa5704d3eed4a0b847bbdf3e25ac71cf4b1114e1f25461352b",
+        "north": "take hero-turns/weatherwitch-a#3 sha256 707ce28b5ee0ad0ac88eaeab7c28ab802dc5f027793329f71bf1c93b74b9c332",
+        "north-west": "take hero-turns/weatherwitch-d#4 sha256 52c8dbd552e221803ab343257f23dd17811b1dbed70adb5730960842154b25fe",
+        "west": "take hero-turns/weatherwitch-a#5 sha256 4a5a2bff4f01e11d3e9770d070bb365785bd702b601b0eb34027803d351c43d0",
+        "south": "take hero-turns/weatherwitch-b#7 sha256 ac76fffd835eb04ac732b7469deb59c55c7f251410ecbd76f6ab352e5fbcf0c2"
+      },
+      "first_frame_direction": "south-east",
+      "no_background": true,
+      "seed": 41,
+      "view": "low top-down",
+      "description": "A goblin witch wearing a cooking pot as a hat, riding a cream ram. In the south-west view she stretches her arm out to the left, over the ram's head, so that the lantern and its flame are well away from her green face."
+    },
+    "at": "2026-12-27T15:13:03.807Z",
+    "usageUsd": 0.014347047646840413,
+    "candidates": [
+      {
+        "file": "weatherwitch-e-0.png",
+        "sha256": "41b9261e36df07278f3a695ac435df9cbeca5221a9081419e71f889dc246f664",
+        "width": 72,
+        "height": 88,
+        "direction": "south-east"
+      },
+      {
+        "file": "weatherwitch-e-1.png",
+        "sha256": "8bcd4c24f067ea703ca64e9dacbaa6ad8bd32b244e83eb632ab7bea4fcc0fb57",
+        "width": 72,
+        "height": 88,
+        "direction": "east"
+      },
+      {
+        "file": "weatherwitch-e-2.png",
+        "sha256": "9ff5812d39ca7bfa5704d3eed4a0b847bbdf3e25ac71cf4b1114e1f25461352b",
+        "width": 72,
+        "height": 88,
+        "direction": "north-east"
+      },
+      {
+        "file": "weatherwitch-e-3.png",
+        "sha256": "707ce28b5ee0ad0ac88eaeab7c28ab802dc5f027793329f71bf1c93b74b9c332",
+        "width": 72,
+        "height": 88,
+        "direction": "north"
+      },
+      {
+        "file": "weatherwitch-e-4.png",
+        "sha256": "52c8dbd552e221803ab343257f23dd17811b1dbed70adb5730960842154b25fe",
+        "width": 72,
+        "height": 88,
+        "direction": "north-west"
+      },
+      {
+        "file": "weatherwitch-e-5.png",
+        "sha256": "4a5a2bff4f01e11d3e9770d070bb365785bd702b601b0eb34027803d351c43d0",
+        "width": 72,
+        "height": 88,
+        "direction": "west"
+      },
+      {
+        "file": "weatherwitch-e-6.png",
+        "sha256": "23970fd072f73ee5f6b35ceb1abd2db2f0311e804e082f9d6d2619be3d8792e4",
+        "width": 72,
+        "height": 88,
+        "direction": "south-west"
+      },
+      {
+        "file": "weatherwitch-e-7.png",
+        "sha256": "ac76fffd835eb04ac732b7469deb59c55c7f251410ecbd76f6ab352e5fbcf0c2",
+        "width": 72,
+        "height": 88,
+        "direction": "south"
+      }
+    ]
+  },
+  "nutcracker-f": {
+    "id": "nutcracker-f",
+    "status": "DONE",
+    "endpoint": "generate-8-rotations-v3",
+    "jobId": "2e86d545-1da1-4f31-a4a2-9ff710192cd8",
+    "submittedAt": "2026-12-27T15:13:03.923Z",
+    "request": {
+      "endpoint": "generate-8-rotations-v3",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "A wooden nutcracker soldier in a tall black hat riding a rocking horse. In the west view his face, white moustache and beard are in clear profile on the left, and he holds the candy cane low against the horse's neck, below his chin."
+        }
+      ],
+      "first_frame": "file public/assets/units/hero-nutcracker.png sha256 02c541dcce3d68e82cb21c936b512b009aab1be8f4e7dcedda5b4c28aa524f3b",
+      "direction_images": {
+        "east": "take hero-turns/nutcracker-a#1 sha256 0fe8abf40829652d22106d5edd2b3743cae684bfb5bb96b266f61ce30b327aa8",
+        "north-east": "take hero-turns/nutcracker-a#2 sha256 92b85e321f2734351f47122931a49338a37178985d22f2b16c134ac831a659f3",
+        "north": "take hero-turns/nutcracker-b#3 sha256 ba26e1a06ab7b73b63ed954b92aa3d2327cf640671368e2f7f756ffd7a588036",
+        "north-west": "take hero-turns/nutcracker-d#4 sha256 a4333d6819f6119f2a2158914839c62094bdc6f40a372f006ef83ab0a44153de",
+        "south-west": "take hero-turns/nutcracker-b#6 sha256 6abd80b3c59a9ae81e48e730fe20e9c35c0c4a2ae72527b76896425e01850d22",
+        "south": "take hero-turns/nutcracker-b#7 sha256 f1092f8aa336ce4241ffdc5ff6e3647473d01bbcf1ca8b798e0ab097e86ade4f"
+      },
+      "first_frame_direction": "south-east",
+      "no_background": true,
+      "seed": 42,
+      "view": "low top-down",
+      "description": "A wooden nutcracker soldier in a tall black hat riding a rocking horse. In the west view his face, white moustache and beard are in clear profile on the left, and he holds the candy cane low against the horse's neck, below his chin."
+    },
+    "at": "2026-12-27T15:13:40.023Z",
+    "usageUsd": 0.01609665215677685,
+    "candidates": [
+      {
+        "file": "nutcracker-f-0.png",
+        "sha256": "be0f272020e69cb18fc3edadc82ab41bd441baad5247e809ade951a16c437e96",
+        "width": 72,
+        "height": 88,
+        "direction": "south-east"
+      },
+      {
+        "file": "nutcracker-f-1.png",
+        "sha256": "0fe8abf40829652d22106d5edd2b3743cae684bfb5bb96b266f61ce30b327aa8",
+        "width": 72,
+        "height": 88,
+        "direction": "east"
+      },
+      {
+        "file": "nutcracker-f-2.png",
+        "sha256": "92b85e321f2734351f47122931a49338a37178985d22f2b16c134ac831a659f3",
+        "width": 72,
+        "height": 88,
+        "direction": "north-east"
+      },
+      {
+        "file": "nutcracker-f-3.png",
+        "sha256": "ba26e1a06ab7b73b63ed954b92aa3d2327cf640671368e2f7f756ffd7a588036",
+        "width": 72,
+        "height": 88,
+        "direction": "north"
+      },
+      {
+        "file": "nutcracker-f-4.png",
+        "sha256": "a4333d6819f6119f2a2158914839c62094bdc6f40a372f006ef83ab0a44153de",
+        "width": 72,
+        "height": 88,
+        "direction": "north-west"
+      },
+      {
+        "file": "nutcracker-f-5.png",
+        "sha256": "dd6418a8a6e95c889ff48d7d3fe30314c9bdc5d22f9d35ba0bb2c2905d634976",
+        "width": 72,
+        "height": 88,
+        "direction": "west"
+      },
+      {
+        "file": "nutcracker-f-6.png",
+        "sha256": "6abd80b3c59a9ae81e48e730fe20e9c35c0c4a2ae72527b76896425e01850d22",
+        "width": 72,
+        "height": 88,
+        "direction": "south-west"
+      },
+      {
+        "file": "nutcracker-f-7.png",
+        "sha256": "f1092f8aa336ce4241ffdc5ff6e3647473d01bbcf1ca8b798e0ab097e86ade4f",
+        "width": 72,
+        "height": 88,
+        "direction": "south"
+      }
+    ]
+  },
+  "weatherwitch-f": {
+    "id": "weatherwitch-f",
+    "status": "DONE",
+    "endpoint": "generate-8-rotations-v3",
+    "jobId": "bfc178f4-fa8d-4278-841e-6d7edba3499c",
+    "submittedAt": "2026-12-27T15:13:40.138Z",
+    "request": {
+      "endpoint": "generate-8-rotations-v3",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "A goblin witch wearing a cooking pot as a hat, riding a cream ram. In the south-west view she stretches her arm out to the left, over the ram's head, so that the lantern and its flame are well away from her green face."
+        }
+      ],
+      "first_frame": "file public/assets/units/hero-weatherwitch.png sha256 78a55ff4c78d195d058f0a2396767f9c62f564c90173aefd4192592e52a658ea",
+      "direction_images": {
+        "east": "take hero-turns/weatherwitch-a#1 sha256 8bcd4c24f067ea703ca64e9dacbaa6ad8bd32b244e83eb632ab7bea4fcc0fb57",
+        "north-east": "take hero-turns/weatherwitch-a#2 sha256 9ff5812d39ca7bfa5704d3eed4a0b847bbdf3e25ac71cf4b1114e1f25461352b",
+        "north": "take hero-turns/weatherwitch-a#3 sha256 707ce28b5ee0ad0ac88eaeab7c28ab802dc5f027793329f71bf1c93b74b9c332",
+        "north-west": "take hero-turns/weatherwitch-d#4 sha256 52c8dbd552e221803ab343257f23dd17811b1dbed70adb5730960842154b25fe",
+        "west": "take hero-turns/weatherwitch-a#5 sha256 4a5a2bff4f01e11d3e9770d070bb365785bd702b601b0eb34027803d351c43d0",
+        "south": "take hero-turns/weatherwitch-b#7 sha256 ac76fffd835eb04ac732b7469deb59c55c7f251410ecbd76f6ab352e5fbcf0c2"
+      },
+      "first_frame_direction": "south-east",
+      "no_background": true,
+      "seed": 42,
+      "view": "low top-down",
+      "description": "A goblin witch wearing a cooking pot as a hat, riding a cream ram. In the south-west view she stretches her arm out to the left, over the ram's head, so that the lantern and its flame are well away from her green face."
+    },
+    "at": "2026-12-27T15:14:05.833Z",
+    "usageUsd": 0.01315445354912016,
+    "candidates": [
+      {
+        "file": "weatherwitch-f-0.png",
+        "sha256": "41b9261e36df07278f3a695ac435df9cbeca5221a9081419e71f889dc246f664",
+        "width": 72,
+        "height": 88,
+        "direction": "south-east"
+      },
+      {
+        "file": "weatherwitch-f-1.png",
+        "sha256": "8bcd4c24f067ea703ca64e9dacbaa6ad8bd32b244e83eb632ab7bea4fcc0fb57",
+        "width": 72,
+        "height": 88,
+        "direction": "east"
+      },
+      {
+        "file": "weatherwitch-f-2.png",
+        "sha256": "9ff5812d39ca7bfa5704d3eed4a0b847bbdf3e25ac71cf4b1114e1f25461352b",
+        "width": 72,
+        "height": 88,
+        "direction": "north-east"
+      },
+      {
+        "file": "weatherwitch-f-3.png",
+        "sha256": "707ce28b5ee0ad0ac88eaeab7c28ab802dc5f027793329f71bf1c93b74b9c332",
+        "width": 72,
+        "height": 88,
+        "direction": "north"
+      },
+      {
+        "file": "weatherwitch-f-4.png",
+        "sha256": "52c8dbd552e221803ab343257f23dd17811b1dbed70adb5730960842154b25fe",
+        "width": 72,
+        "height": 88,
+        "direction": "north-west"
+      },
+      {
+        "file": "weatherwitch-f-5.png",
+        "sha256": "4a5a2bff4f01e11d3e9770d070bb365785bd702b601b0eb34027803d351c43d0",
+        "width": 72,
+        "height": 88,
+        "direction": "west"
+      },
+      {
+        "file": "weatherwitch-f-6.png",
+        "sha256": "92c329bc2e8f376255be75503fc50658d1bf4bfb7e64c097b37494533588b001",
+        "width": 72,
+        "height": 88,
+        "direction": "south-west"
+      },
+      {
+        "file": "weatherwitch-f-7.png",
+        "sha256": "ac76fffd835eb04ac732b7469deb59c55c7f251410ecbd76f6ab352e5fbcf0c2",
+        "width": 72,
+        "height": 88,
+        "direction": "south"
+      }
+    ]
+  },
+  "nutcracker-g": {
+    "id": "nutcracker-g",
+    "status": "DONE",
+    "endpoint": "generate-8-rotations-v3",
+    "jobId": "30b21b82-eaa7-427e-b3f5-d6310b07cda0",
+    "submittedAt": "2026-12-27T15:14:30.773Z",
+    "request": {
+      "endpoint": "generate-8-rotations-v3",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "A wooden nutcracker soldier in a tall black hat riding a rocking horse on striped rockers. In the north-west view we see the back of his red coat and white hair, and beyond him, on the left, the horse's head; the horse's pink tail is nearest to us on the right."
+        }
+      ],
+      "first_frame": "file public/assets/units/hero-nutcracker.png sha256 02c541dcce3d68e82cb21c936b512b009aab1be8f4e7dcedda5b4c28aa524f3b",
+      "direction_images": {
+        "east": "take hero-turns/nutcracker-a#1 sha256 0fe8abf40829652d22106d5edd2b3743cae684bfb5bb96b266f61ce30b327aa8",
+        "north-east": "take hero-turns/nutcracker-a#2 sha256 92b85e321f2734351f47122931a49338a37178985d22f2b16c134ac831a659f3",
+        "north": "take hero-turns/nutcracker-b#3 sha256 ba26e1a06ab7b73b63ed954b92aa3d2327cf640671368e2f7f756ffd7a588036",
+        "west": "take hero-turns/nutcracker-d#4 sha256 a4333d6819f6119f2a2158914839c62094bdc6f40a372f006ef83ab0a44153de",
+        "south-west": "take hero-turns/nutcracker-b#6 sha256 6abd80b3c59a9ae81e48e730fe20e9c35c0c4a2ae72527b76896425e01850d22",
+        "south": "take hero-turns/nutcracker-b#7 sha256 f1092f8aa336ce4241ffdc5ff6e3647473d01bbcf1ca8b798e0ab097e86ade4f"
+      },
+      "first_frame_direction": "south-east",
+      "no_background": true,
+      "seed": 51,
+      "view": "low top-down",
+      "description": "A wooden nutcracker soldier in a tall black hat riding a rocking horse on striped rockers. In the north-west view we see the back of his red coat and white hair, and beyond him, on the left, the horse's head; the horse's pink tail is nearest to us on the right."
+    },
+    "at": "2026-12-27T15:14:56.470Z",
+    "usageUsd": 0.0132135016851955,
+    "candidates": [
+      {
+        "file": "nutcracker-g-0.png",
+        "sha256": "be0f272020e69cb18fc3edadc82ab41bd441baad5247e809ade951a16c437e96",
+        "width": 72,
+        "height": 88,
+        "direction": "south-east"
+      },
+      {
+        "file": "nutcracker-g-1.png",
+        "sha256": "0fe8abf40829652d22106d5edd2b3743cae684bfb5bb96b266f61ce30b327aa8",
+        "width": 72,
+        "height": 88,
+        "direction": "east"
+      },
+      {
+        "file": "nutcracker-g-2.png",
+        "sha256": "92b85e321f2734351f47122931a49338a37178985d22f2b16c134ac831a659f3",
+        "width": 72,
+        "height": 88,
+        "direction": "north-east"
+      },
+      {
+        "file": "nutcracker-g-3.png",
+        "sha256": "ba26e1a06ab7b73b63ed954b92aa3d2327cf640671368e2f7f756ffd7a588036",
+        "width": 72,
+        "height": 88,
+        "direction": "north"
+      },
+      {
+        "file": "nutcracker-g-4.png",
+        "sha256": "d2f9eb3e3c04ed9e23357b9784e2cbb8cafd5f6dddf9e8153beb0ad5a0bd0d9c",
+        "width": 72,
+        "height": 88,
+        "direction": "north-west"
+      },
+      {
+        "file": "nutcracker-g-5.png",
+        "sha256": "a4333d6819f6119f2a2158914839c62094bdc6f40a372f006ef83ab0a44153de",
+        "width": 72,
+        "height": 88,
+        "direction": "west"
+      },
+      {
+        "file": "nutcracker-g-6.png",
+        "sha256": "6abd80b3c59a9ae81e48e730fe20e9c35c0c4a2ae72527b76896425e01850d22",
+        "width": 72,
+        "height": 88,
+        "direction": "south-west"
+      },
+      {
+        "file": "nutcracker-g-7.png",
+        "sha256": "f1092f8aa336ce4241ffdc5ff6e3647473d01bbcf1ca8b798e0ab097e86ade4f",
+        "width": 72,
+        "height": 88,
+        "direction": "south"
+      }
+    ]
+  },
+  "nutcracker-h": {
+    "id": "nutcracker-h",
+    "status": "DONE",
+    "endpoint": "generate-8-rotations-v3",
+    "jobId": "c2279275-363d-436d-9bb6-75586d372d66",
+    "submittedAt": "2026-12-27T15:14:56.589Z",
+    "request": {
+      "endpoint": "generate-8-rotations-v3",
+      "layers": [
+        {
+          "source": "recipe subject",
+          "text": "A wooden nutcracker soldier in a tall black hat riding a rocking horse on striped rockers. In the north-west view we see the back of his red coat and white hair, and beyond him, on the left, the horse's head; the horse's pink tail is nearest to us on the right."
+        }
+      ],
+      "first_frame": "file public/assets/units/hero-nutcracker.png sha256 02c541dcce3d68e82cb21c936b512b009aab1be8f4e7dcedda5b4c28aa524f3b",
+      "direction_images": {
+        "east": "take hero-turns/nutcracker-a#1 sha256 0fe8abf40829652d22106d5edd2b3743cae684bfb5bb96b266f61ce30b327aa8",
+        "north-east": "take hero-turns/nutcracker-a#2 sha256 92b85e321f2734351f47122931a49338a37178985d22f2b16c134ac831a659f3",
+        "north": "take hero-turns/nutcracker-b#3 sha256 ba26e1a06ab7b73b63ed954b92aa3d2327cf640671368e2f7f756ffd7a588036",
+        "west": "take hero-turns/nutcracker-d#4 sha256 a4333d6819f6119f2a2158914839c62094bdc6f40a372f006ef83ab0a44153de",
+        "south-west": "take hero-turns/nutcracker-b#6 sha256 6abd80b3c59a9ae81e48e730fe20e9c35c0c4a2ae72527b76896425e01850d22",
+        "south": "take hero-turns/nutcracker-b#7 sha256 f1092f8aa336ce4241ffdc5ff6e3647473d01bbcf1ca8b798e0ab097e86ade4f"
+      },
+      "first_frame_direction": "south-east",
+      "no_background": true,
+      "seed": 52,
+      "view": "low top-down",
+      "description": "A wooden nutcracker soldier in a tall black hat riding a rocking horse on striped rockers. In the north-west view we see the back of his red coat and white hair, and beyond him, on the left, the horse's head; the horse's pink tail is nearest to us on the right."
+    },
+    "at": "2026-12-27T15:15:17.118Z",
+    "usageUsd": 0.012907463259167142,
+    "candidates": [
+      {
+        "file": "nutcracker-h-0.png",
+        "sha256": "be0f272020e69cb18fc3edadc82ab41bd441baad5247e809ade951a16c437e96",
+        "width": 72,
+        "height": 88,
+        "direction": "south-east"
+      },
+      {
+        "file": "nutcracker-h-1.png",
+        "sha256": "0fe8abf40829652d22106d5edd2b3743cae684bfb5bb96b266f61ce30b327aa8",
+        "width": 72,
+        "height": 88,
+        "direction": "east"
+      },
+      {
+        "file": "nutcracker-h-2.png",
+        "sha256": "92b85e321f2734351f47122931a49338a37178985d22f2b16c134ac831a659f3",
+        "width": 72,
+        "height": 88,
+        "direction": "north-east"
+      },
+      {
+        "file": "nutcracker-h-3.png",
+        "sha256": "ba26e1a06ab7b73b63ed954b92aa3d2327cf640671368e2f7f756ffd7a588036",
+        "width": 72,
+        "height": 88,
+        "direction": "north"
+      },
+      {
+        "file": "nutcracker-h-4.png",
+        "sha256": "ddbf4d4a5750780827830cbb5db3e5c6c695db524988d63f3a9da7af1399e0e4",
+        "width": 72,
+        "height": 88,
+        "direction": "north-west"
+      },
+      {
+        "file": "nutcracker-h-5.png",
+        "sha256": "a4333d6819f6119f2a2158914839c62094bdc6f40a372f006ef83ab0a44153de",
+        "width": 72,
+        "height": 88,
+        "direction": "west"
+      },
+      {
+        "file": "nutcracker-h-6.png",
+        "sha256": "6abd80b3c59a9ae81e48e730fe20e9c35c0c4a2ae72527b76896425e01850d22",
+        "width": 72,
+        "height": 88,
+        "direction": "south-west"
+      },
+      {
+        "file": "nutcracker-h-7.png",
+        "sha256": "f1092f8aa336ce4241ffdc5ff6e3647473d01bbcf1ca8b798e0ab097e86ade4f",
+        "width": 72,
+        "height": 88,
+        "direction": "south"
+      }
+    ]
+  }
+}

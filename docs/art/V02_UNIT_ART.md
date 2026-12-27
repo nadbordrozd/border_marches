@@ -15,7 +15,9 @@ Code: `src/assets/v02-units.ts` registers the sprites (spread into
 `UNIT_ASSETS` and `HERO_ASSETS`); `src/assets/unit-art.ts` looks them up by
 game id: `unitArt(creatureId)`, `heroArt(classId)`, `unitPortrait`,
 `heroPortrait`, `hasUnitArt`, `hasHeroArt`. Unknown ids fall back to a
-placeholder (`stray-shade` for creatures, `dinosaur-chieftain` for heroes).
+placeholder (`stray-shade` for creatures, `hero-knight-errant` for heroes).
+On the adventure map a hero shows one of eight facings, turned from this
+sprite: [classes/hero-turns.md](classes/hero-turns.md).
 
 ## Creatures
 

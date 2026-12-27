@@ -15,6 +15,8 @@
  * ./object-art.ts, which also covers the types that reuse older art (mines,
  * pickups, the chest, the wishing well) and falls back to a placeholder.
  */
+import { DEFAULT_FACING } from "./hero-turns.ts";
+import type { Facing, Turned } from "./hero-turns.ts";
 import type { ImageAsset, Point } from "./manifest.ts";
 import type { FlagAnchor } from "./owner-flag.ts";
 
@@ -619,8 +621,9 @@ export const MAP_OBJECT_ASSETS: readonly MapObjectAsset[] = ART_ROWS.map(
 export type ShipLook = "sailing" | "moored" | "pirate";
 
 /**
- * A ship sprite (bead bzc.158, set `ships`): one facing only, bow to the
- * right, never mirrored; 96 px wide on its one cell (8 px over each side).
+ * A ship sprite (bead bzc.158, set `ships`), its bow to the right, never
+ * mirrored: the south-east one; the ships a hero sails have the other
+ * seven facings too ({@link shipArt}). 96 px wide on its one cell (8 px over each side).
  * The foot is the bottom centre, the hull's waterline; the bob and the wake
  * are drawn in code.
  */
@@ -682,3 +685,75 @@ export const SHIP_ART: Readonly<Record<ShipLook, ShipArt>> = {
 
 /** The ship sprites that are not object art (the moored one is). */
 export const SHIP_ASSETS: readonly ImageAsset[] = [SAILING_SHIP, PIRATE_SHIP];
+
+/**
+ * The ships turned to the other seven directions (bead bzc.290, set
+ * hero-turns), on the canvas of the ship they turn: the row of the hull's
+ * lowest pixel, and where the owner flag is planted on the mast (as high
+ * over the waterline as on the south-east ship, so it stays put in a turn).
+ */
+const SHIP_TURNS: Readonly<
+  Record<
+    "sailing" | "moored",
+    Readonly<Record<Turned, readonly [foot: number, mast: Point]>>
+  >
+> = {
+  sailing: {
+    east: [84, { x: 51, y: 14 }],
+    south: [84, { x: 48, y: 14 }],
+    "south-west": [84, { x: 47, y: 14 }],
+    west: [84, { x: 47, y: 14 }],
+    "north-west": [84, { x: 47, y: 14 }],
+    north: [84, { x: 49, y: 14 }],
+    "north-east": [84, { x: 51, y: 14 }],
+  },
+  moored: {
+    east: [80, { x: 47, y: 13 }],
+    south: [81, { x: 47, y: 14 }],
+    "south-west": [81, { x: 47, y: 14 }],
+    west: [80, { x: 46, y: 13 }],
+    "north-west": [81, { x: 47, y: 14 }],
+    north: [80, { x: 48, y: 13 }],
+    "north-east": [80, { x: 47, y: 13 }],
+  },
+};
+
+const TURNED_SHIPS = new Map(
+  (["sailing", "moored"] as const).flatMap((look) => {
+    const ship = SHIP_ART[look];
+    return Object.entries(SHIP_TURNS[look]).map(
+      ([facing, [foot, mast]]): [string, ShipArt] => {
+        const file = `ship-${look}-${facing}`;
+        const { w, h } = ship.asset;
+        return [
+          `${look}-${facing}`,
+          {
+            look,
+            asset: {
+              key: `map-object-${file}`,
+              path: `assets/objects/map/turned/${file}.png`,
+              w,
+              h,
+              category: "map-object",
+            },
+            foot: { x: ship.foot.x, y: foot },
+            source: `hero-turns/ship-${look}-a`,
+            mast: { ...mast, pole: ship.mast?.pole ?? 0 },
+          },
+        ];
+      },
+    );
+  }),
+);
+
+export const SHIP_TURN_ASSETS: readonly ImageAsset[] = [
+  ...TURNED_SHIPS.values(),
+].map((ship) => ship.asset);
+
+/** A ship whose bow points `facing` (the pirate ship has one facing). */
+export function shipArt(
+  look: ShipLook,
+  facing: Facing = DEFAULT_FACING,
+): ShipArt {
+  return TURNED_SHIPS.get(`${look}-${facing}`) ?? SHIP_ART[look];
+}

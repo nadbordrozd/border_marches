@@ -91,9 +91,36 @@ added over a moon, a mist's hard edge thinned). Only PNG outputs are derived.
 | `create-image-pixflux` | flat-shaded fields and terrain; `shading`, `color_image` forced palette (`colorImage`) | max 400 px a side; not deterministic |
 | `generate-image-v2` | style transfer from an accepted take (`styleImage`), up to 4 `references` with a `usage` text (a layout sketch to follow) | async job; wide images at most 792x336, 16:9 at most 688x384 |
 | `edit-images-v2` | repaint a whole sheet of sprites in place (`edit`: `{ "take" }` or `{ "file" }`), see [classes/towns.md](classes/towns.md#painted-panoramas-bzc274) | async job, one frame up to 512x512, US$0.15 |
+| `generate-8-rotations-v3` | turn a sprite to the eight directions: `firstFrame` (`{ "take" }` or `{ "file" }`) and the `firstDirection` it faces; see [Turning a sprite](#turning-a-sprite) | async job, up to 256x256, about US$0.013 for all eight |
 | `GET /balance` | remaining credits (`balance`) | |
 
 Typical cost: under US$0.01 per small Pixen image (2026-10).
+
+## Turning a sprite
+
+```json
+{ "id": "knight-a", "endpoint": "generate-8-rotations-v3", "width": 72, "height": 88, "seed": 11,
+  "firstFrame": { "file": "public/assets/units/hero-knight-errant.png" }, "firstDirection": "south-east" },
+{ "id": "knight-b", "endpoint": "generate-8-rotations-v3", "width": 72, "height": 88, "seed": 21,
+  "firstFrame": { "file": "public/assets/units/hero-knight-errant.png" }, "firstDirection": "south-east",
+  "directionImages": { "east": { "take": "knight-a#1" }, "south": { "take": "knight-a#7" } },
+  "options": { "view": "low top-down" }, "subject": "A knight ... He holds his sword up beside him, away from his face." }
+```
+
+- One call gives **eight candidates, clockwise from `firstDirection`** (from
+  south-east: 0 south-east, 1 east, 2 north-east, 3 north, 4 north-west,
+  5 west, 6 south-west, 7 south). Candidate 0 is the sprite sent. The record
+  keeps each one's `direction`, and `accept` and `reject` take the direction
+  in place of the number: `accept hero-turns knight-a north --notes "..."`.
+  Every direction has a verdict of its own.
+- To redo only the bad directions, send up to six good ones as
+  `directionImages` (all on one canvas size; `options.view` is then
+  required). They come back unchanged and the new ones are drawn to match;
+  the price is the same.
+- No prompt is needed the first time; a `subject` saying where a prop is held
+  helps on a second try.
+- `validate` checks that `firstFrame` is still the sprite that was sent: when
+  the game's sprite is redrawn, its other directions must be made again.
 
 ## Workflow for a class
 

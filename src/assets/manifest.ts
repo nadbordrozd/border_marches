@@ -44,7 +44,13 @@ import { ALL_ICON_ASSETS } from "./icons";
 import { BATTLE_PIECE_ASSETS } from "./battle-pieces";
 import { BATTLE_SCENERY_ASSETS } from "./battle-scenery";
 import { BATTLE_TOWN_ASSETS } from "./battle-towns";
-import { ARTIFACT_CLOTH, MAP_OBJECT_ASSETS, SHIP_ASSETS } from "./map-objects";
+import { turnedHeroes } from "./hero-turns";
+import {
+  ARTIFACT_CLOTH,
+  MAP_OBJECT_ASSETS,
+  SHIP_ASSETS,
+  SHIP_TURN_ASSETS,
+} from "./map-objects";
 import { OWNER_FLAG } from "./owner-flag";
 import { PEAK_ASSETS } from "./peaks";
 import { REEF_ASSETS } from "./reefs";
@@ -446,6 +452,9 @@ export const HERO_ASSETS: readonly UnitAsset[] = [
   // The v0.2 hero classes, mounted (beads bzc.14 and, Candy, bzc.113).
   ...V02_HERO_ASSETS,
 ];
+
+/** The heroes turned to the other seven directions (hero-turns.ts). */
+export const HERO_TURN_ASSETS: readonly UnitAsset[] = turnedHeroes(HERO_ASSETS);
 
 export const PORTRAIT_ASSETS: readonly PortraitAsset[] = [
   ...[...UNIT_ASSETS, ...HERO_ASSETS].map((asset) =>
@@ -1443,6 +1452,7 @@ export const ALL_ASSETS: readonly ImageAsset[] = [
   REGOLITH_REVIEW_TEXTURE,
   ...UNIT_ASSETS,
   ...HERO_ASSETS,
+  ...HERO_TURN_ASSETS,
   ...PORTRAIT_ASSETS,
   ...TOWN_ASSETS,
   ...Object.values(GROUND_TEXTURES),
@@ -1468,6 +1478,7 @@ export const ALL_ASSETS: readonly ImageAsset[] = [
   ...MAP_OBJECT_ASSETS,
   ARTIFACT_CLOTH,
   ...SHIP_ASSETS,
+  ...SHIP_TURN_ASSETS,
   OWNER_FLAG,
   ...BUILDING_ART_ASSETS,
   ...TOWN_BACKDROP_ASSETS,

@@ -161,7 +161,8 @@ take with an empty middle read as a hole or a pond. NAVAL.md 10.2 wanted
 only the rim with the water spinning in code; the render bead can spin an
 overlay on top, or cut the middle with a recorded `edits` step.
 
-**Ships** (set `ships`, 96 x 88 canvas, one facing, never mirrored): the
+**Ships** (set `ships`, 96 x 88 canvas, never mirrored; the ships a hero
+sails have seven more facings, [hero-turns.md](hero-turns.md)): the
 sailing ship `sailing-b#2` (96 x 85), the moored ship `moored-a#0` (96 x
 82, made with the sailing take as a reference image so the hull matches;
 it is also the Moored Boat object's art, `moored-boat.png`), the pirate

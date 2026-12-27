@@ -4,6 +4,7 @@
  * ship it boards goes along; a landing leaves it moored). Pure
  * (unit-tested).
  */
+import type { Facing } from "../assets/hero-turns.ts";
 import { isSeaCell, shipAt, shipOfHero, shipsOf } from "../core/game/naval.ts";
 import type { GameEvent, GameState, HeroState } from "../core/game/types.ts";
 import { SHIP_PRICE } from "../data/naval.ts";
@@ -46,12 +47,13 @@ export function carryStep(
 /**
  * The ships to draw for `state`: ships moved by a walk being shown at
  * their positions in `moved`; a ship is sailing when a shown hero stands
- * on its cell (`heroes`, as drawn).
+ * on its cell (`heroes`, as drawn); `facing` says which way each points.
  */
 export function mapShips(
   state: GameState,
   heroes: ReadonlyArray<{ id: string; x: number; y: number }>,
   moved: ReadonlyMap<string, { x: number; y: number }> = new Map(),
+  facing?: (shipId: string) => Facing,
 ): MapShip[] {
   return shipsOf(state).map((ship) => {
     const at = moved.get(ship.id) ?? { x: ship.x, y: ship.y };
@@ -62,6 +64,7 @@ export function mapShips(
       y: at.y,
       ...(ship.owner === null ? {} : { colour: playerColour(ship.owner).hex }),
       ...(aboard === undefined ? {} : { heroId: aboard.id }),
+      ...(facing === undefined ? {} : { facing: facing(ship.id) }),
     };
   });
 }

@@ -28,7 +28,14 @@ export const ENDPOINTS = {
   "generate-ui-v2": { sync: false, min: 16, maxDescription: 2000 },
   "edit-images-v2": { sync: false, min: 32, maxSide: 512, edit: true, editFrames: true, maxDescription: 2000 },
   "edit-image-pixen": { sync: false, multipleOf: 4, min: 16, maxArea: 256 * 256, maxSide: 256, edit: true, maxDescription: 2000 },
+  "generate-8-rotations-v3": { sync: false, min: 16, maxSide: 256, rotations: true, maxDescription: 2000 },
 };
+
+/** The way a sprite faces, clockwise as seen from above (south: towards the camera). */
+export const DIRECTIONS = ["south", "south-east", "east", "north-east", "north", "north-west", "west", "south-west"];
+
+/** The frames of a rotation: `first`, then clockwise. */
+export const directionsFrom = (first) => DIRECTIONS.map((_, k) => DIRECTIONS[(DIRECTIONS.indexOf(first) + k) % 8]);
 
 export function sizeProblems(endpoint, width, height, noBackground) {
   const rule = ENDPOINTS[endpoint];

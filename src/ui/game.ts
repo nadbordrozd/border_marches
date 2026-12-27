@@ -57,7 +57,7 @@ import { getHeroClass } from "../data/hero.ts";
 import { OBJECT_TYPES } from "../data/objectTypes.ts";
 import { MAX_HEROES, playerColour } from "../data/players.ts";
 import { createMapView, ZOOM_STEPS } from "../render/map/map-view.ts";
-import { dailyMaxOf, isSeaCell } from "../core/game/naval.ts";
+import { dailyMaxOf, isSeaCell, shipsOf } from "../core/game/naval.ts";
 import {
   carriedAtStart,
   carryStep,
@@ -124,6 +124,7 @@ import {
   unpinTip,
 } from "./tooltip.ts";
 import { dateLabel, objectAt, stackPhrase } from "./format.ts";
+import { Facings } from "./hero-facing.ts";
 import { loadGameMapAssets } from "./hero-sprite.ts";
 import {
   endTurnDialog,
@@ -391,6 +392,8 @@ class GameScreen {
   private plan: { x: number; y: number; path: Path } | null = null;
   /** Ships moved by a walk being shown, until the state catches up. */
   private readonly walkShips = new Map<string, { x: number; y: number }>();
+  /** Which way the heroes and ships on the map look (bead bzc.290). */
+  private readonly facings = new Facings();
   /** A map spell's target tapped once by finger, waiting for its second. */
   private readonly aimTap = new TapConfirm();
   /** The last click on a town, for double-clicks (map-clicks.ts). */
@@ -1182,6 +1185,10 @@ class GameScreen {
   /** Re-syncs every part of the screen with the state. */
   private refresh(): void {
     this.walkShips.clear();
+    this.facings.keep([
+      ...this.state.heroes.filter((h) => h.alive).map((h) => h.id),
+      ...shipsOf(this.state).map((s) => s.id),
+    ]);
     const objects = displayObjects(this.state);
     const sig = objectsSignature(objects);
     if (sig !== this.objectsSig) {
@@ -1214,27 +1221,36 @@ class GameScreen {
           x,
           y,
           unit: heroArt(h.heroClass).key,
+          facing: this.facings.of(h.id),
           colour: playerColour(h.owner).hex,
           // Aboard a ship (bead bzc.149): only heroes afloat stand at sea.
           ...(isSeaCell(state.map, x, y) ? { afloat: true } : {}),
         };
       });
     this.view.setHeroes(shown);
-    this.view.setShips(mapShips(state, shown, this.walkShips));
+    this.view.setShips(
+      mapShips(state, shown, this.walkShips, (id) => this.facings.of(id)),
+    );
   }
 
   /**
-   * A walk being shown moves the ship it carries (bead bzc.149): call
-   * before showing the hero on (x, y); `carried` is the ship it had.
+   * A step of a walk being shown: the hero turns to it, and the ship it
+   * carries moves and turns along (bead bzc.149). Call before showing the
+   * hero on `to`; `carried` is the ship it had.
    */
-  private carryShip(
+  private takeStep(
     state: GameState,
+    heroId: string,
     carried: CarriedShip | null,
-    x: number,
-    y: number,
+    from: { x: number; y: number },
+    to: { x: number; y: number },
   ): CarriedShip | null {
-    const next = carryStep(state, carried, x, y);
-    if (next !== null) this.walkShips.set(next.shipId, { x, y });
+    this.facings.turn(heroId, from, to);
+    const next = carryStep(state, carried, to.x, to.y);
+    if (next !== null) {
+      this.walkShips.set(next.shipId, to);
+      this.facings.turn(next.shipId, from, to);
+    }
     return next;
   }
 
@@ -1667,7 +1683,8 @@ class GameScreen {
     const hero = this.hero();
     if (hero === undefined) return;
     const target = { x: this.plan.x, y: this.plan.y };
-    const result = moveHeroAlong(this.state, hero.id, this.plan.path.steps);
+    const { steps } = this.plan.path;
+    const result = moveHeroAlong(this.state, hero.id, steps);
     if (!result.ok) {
       toast(result.message);
       this.clearPlan();
@@ -1686,7 +1703,10 @@ class GameScreen {
     closeTips();
     // The camera comes back to the hero first if the player looked away.
     await this.view.glideTo(hero.x, hero.y, reducedMotion());
-    if (moved?.type === "moved") await this.animateWalk(hero, moved.cells);
+    if (moved?.type === "moved") {
+      await this.animateWalk(hero, moved.cells);
+      this.facings.moved(this.state, moved, result.events, steps);
+    }
     this.state = result.state;
     const arrived = !(moved?.type === "moved" && moved.stop === "no-mp");
     this.busy = false;
@@ -1746,7 +1766,7 @@ class GameScreen {
       );
       this.view.setExplored(explored);
       const wasAboard = carried !== null;
-      carried = this.carryShip(this.state, carried, x, y);
+      carried = this.takeStep(this.state, hero.id, carried, prev, { x, y });
       this.syncHeroes({ id: hero.id, x, y });
       const still = reducedMotion();
       if (still) this.view.centerOn(x, y);
@@ -2446,7 +2466,11 @@ class GameScreen {
         const step = aiStep(this.state, this.controllers, this.resolver);
         const before = this.state;
         const walk = step.events.find((e) => e.type === "moved");
-        if (walk?.type === "moved") await this.animateAiWalk(before, walk);
+        if (walk?.type === "moved") {
+          await this.animateAiWalk(before, walk);
+          const path = step.action?.type === "move" ? step.action.path : [];
+          this.facings.moved(before, walk, step.events, path);
+        }
         this.state = step.state;
         this.refresh();
         await this.afterTurnEvents(step.events);
@@ -2536,12 +2560,8 @@ class GameScreen {
     let prev = { x: hero.x, y: hero.y };
     let carried = carriedAtStart(before, hero);
     for (const [x, y] of walk.cells) {
-      if (!(seen(x, y) || seen(prev.x, prev.y))) {
-        carried = carryStep(before, carried, x, y);
-        if (carried !== null) this.walkShips.set(carried.shipId, { x, y });
-      }
+      carried = this.takeStep(before, hero.id, carried, prev, { x, y });
       if (seen(x, y) || seen(prev.x, prev.y)) {
-        carried = this.carryShip(before, carried, x, y);
         this.syncHeroes({ id: hero.id, x, y }, before);
         await this.view.walkHero(hero.id, prev, { x, y }, AI_WALK_MS);
       }

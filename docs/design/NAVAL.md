@@ -865,8 +865,9 @@ masthead sailing or moored; an unowned boat flies none, like an unowned mine
 have the flag").
 
 The hero is not drawn aboard (the captain stands in for it), as in Heroes;
-the hero's portrait shows on hover. One facing only; the bob and the wake
-are code.
+the hero's portrait shows on hover. A ship points the way it sails, in eight
+drawn facings, and keeps its heading when moored (bead bzc.290; the pirate
+ship has one facing); the bob and the wake are code.
 
 ### 10.2 Every asset
 

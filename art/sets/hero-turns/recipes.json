@@ -1,0 +1,1952 @@
+{
+  "set": "hero-turns",
+  "bead": "border_marches-bzc.290",
+  "class": "units",
+  "exploration": false,
+  "_doc": "The adventure map's heroes turned to the eight directions they ride in (bead border_marches-bzc.290): generate-8-rotations-v3 turns the shipped 72x88 sprite, which stays the south-east one, clockwise: south-east, east, north-east, north, north-west, west, south-west, south (candidates 0 to 7; 0 is the sprite sent). See docs/art/classes/hero-turns.md. Recipes are never edited after generation: add a new id (new seed) instead.",
+  "defaults": {
+    "endpoint": "generate-8-rotations-v3",
+    "fragments": [],
+    "noBackground": true
+  },
+  "recipes": [
+    {
+      "id": "knight-errant-a",
+      "concept": "KNIGHT-ERRANT",
+      "width": 72,
+      "height": 88,
+      "seed": 11,
+      "firstFrame": {
+        "file": "public/assets/units/hero-knight-errant.png"
+      },
+      "firstDirection": "south-east"
+    },
+    {
+      "id": "enchanter-a",
+      "concept": "ENCHANTER",
+      "width": 72,
+      "height": 88,
+      "seed": 11,
+      "firstFrame": {
+        "file": "public/assets/units/hero-enchanter.png"
+      },
+      "firstDirection": "south-east"
+    },
+    {
+      "id": "revenant-a",
+      "concept": "REVENANT",
+      "width": 72,
+      "height": 88,
+      "seed": 11,
+      "firstFrame": {
+        "file": "public/assets/units/hero-revenant.png"
+      },
+      "firstDirection": "south-east"
+    },
+    {
+      "id": "mortician-a",
+      "concept": "MORTICIAN",
+      "width": 72,
+      "height": 88,
+      "seed": 11,
+      "firstFrame": {
+        "file": "public/assets/units/hero-mortician.png"
+      },
+      "firstDirection": "south-east"
+    },
+    {
+      "id": "warlord-a",
+      "concept": "WARLORD",
+      "width": 72,
+      "height": 88,
+      "seed": 11,
+      "firstFrame": {
+        "file": "public/assets/units/hero-warlord.png"
+      },
+      "firstDirection": "south-east"
+    },
+    {
+      "id": "weatherwitch-a",
+      "concept": "WEATHERWITCH",
+      "width": 72,
+      "height": 88,
+      "seed": 11,
+      "firstFrame": {
+        "file": "public/assets/units/hero-weatherwitch.png"
+      },
+      "firstDirection": "south-east"
+    },
+    {
+      "id": "nutcracker-a",
+      "concept": "NUTCRACKER",
+      "width": 72,
+      "height": 88,
+      "seed": 11,
+      "firstFrame": {
+        "file": "public/assets/units/hero-nutcracker.png"
+      },
+      "firstDirection": "south-east"
+    },
+    {
+      "id": "confectioner-a",
+      "concept": "CONFECTIONER",
+      "width": 72,
+      "height": 88,
+      "seed": 11,
+      "firstFrame": {
+        "file": "public/assets/units/hero-confectioner.png"
+      },
+      "firstDirection": "south-east"
+    },
+    {
+      "id": "thane-a",
+      "concept": "THANE",
+      "width": 72,
+      "height": 88,
+      "seed": 11,
+      "firstFrame": {
+        "file": "public/assets/units/hero-thane.png"
+      },
+      "firstDirection": "south-east"
+    },
+    {
+      "id": "artificer-a",
+      "concept": "ARTIFICER",
+      "width": 72,
+      "height": 88,
+      "seed": 11,
+      "firstFrame": {
+        "file": "public/assets/units/hero-artificer.png"
+      },
+      "firstDirection": "south-east"
+    },
+    {
+      "id": "beastcaller-a",
+      "concept": "BEASTCALLER",
+      "width": 72,
+      "height": 88,
+      "seed": 11,
+      "firstFrame": {
+        "file": "public/assets/units/hero-beastcaller.png"
+      },
+      "firstDirection": "south-east"
+    },
+    {
+      "id": "chieftain-a",
+      "concept": "CHIEFTAIN",
+      "width": 72,
+      "height": 88,
+      "seed": 11,
+      "firstFrame": {
+        "file": "public/assets/units/dinosaur-chieftain.png"
+      },
+      "firstDirection": "south-east"
+    },
+    {
+      "id": "ship-sailing-a",
+      "concept": "SHIP SAILING",
+      "width": 96,
+      "height": 85,
+      "seed": 11,
+      "firstFrame": {
+        "file": "public/assets/objects/map/ship-sailing.png"
+      },
+      "firstDirection": "south-east"
+    },
+    {
+      "id": "knight-errant-b",
+      "concept": "KNIGHT-ERRANT",
+      "width": 72,
+      "height": 88,
+      "seed": 21,
+      "firstFrame": {
+        "file": "public/assets/units/hero-knight-errant.png"
+      },
+      "firstDirection": "south-east",
+      "directionImages": {
+        "east": {
+          "take": "knight-errant-a#1"
+        },
+        "north-east": {
+          "take": "knight-errant-a#2"
+        },
+        "north": {
+          "take": "knight-errant-a#3"
+        },
+        "north-west": {
+          "take": "knight-errant-a#4"
+        },
+        "west": {
+          "take": "knight-errant-a#5"
+        },
+        "south": {
+          "take": "knight-errant-a#7"
+        }
+      },
+      "options": {
+        "view": "low top-down"
+      },
+      "subject": "A knight in a helmet with a red plume riding a chestnut horse. He holds his sword up beside him, away from his face; his face and moustache are clear to see."
+    },
+    {
+      "id": "knight-errant-c",
+      "concept": "KNIGHT-ERRANT",
+      "width": 72,
+      "height": 88,
+      "seed": 22,
+      "firstFrame": {
+        "file": "public/assets/units/hero-knight-errant.png"
+      },
+      "firstDirection": "south-east",
+      "directionImages": {
+        "east": {
+          "take": "knight-errant-a#1"
+        },
+        "north-east": {
+          "take": "knight-errant-a#2"
+        },
+        "north": {
+          "take": "knight-errant-a#3"
+        },
+        "north-west": {
+          "take": "knight-errant-a#4"
+        },
+        "west": {
+          "take": "knight-errant-a#5"
+        },
+        "south": {
+          "take": "knight-errant-a#7"
+        }
+      },
+      "options": {
+        "view": "low top-down"
+      },
+      "subject": "A knight in a helmet with a red plume riding a chestnut horse. He holds his sword up beside him, away from his face; his face and moustache are clear to see."
+    },
+    {
+      "id": "mortician-b",
+      "concept": "MORTICIAN",
+      "width": 72,
+      "height": 88,
+      "seed": 21,
+      "firstFrame": {
+        "file": "public/assets/units/hero-mortician.png"
+      },
+      "firstDirection": "south-east",
+      "directionImages": {
+        "east": {
+          "take": "mortician-a#1"
+        },
+        "north-east": {
+          "take": "mortician-a#2"
+        },
+        "north-west": {
+          "take": "mortician-a#4"
+        },
+        "west": {
+          "take": "mortician-a#5"
+        },
+        "south": {
+          "take": "mortician-a#7"
+        }
+      },
+      "options": {
+        "view": "low top-down"
+      },
+      "subject": "An undertaker in a tall top hat riding a grey donkey. The black feather plume stands on the donkey's own head between its ears; the undertaker holds a small brass bell in his hand."
+    },
+    {
+      "id": "mortician-c",
+      "concept": "MORTICIAN",
+      "width": 72,
+      "height": 88,
+      "seed": 22,
+      "firstFrame": {
+        "file": "public/assets/units/hero-mortician.png"
+      },
+      "firstDirection": "south-east",
+      "directionImages": {
+        "east": {
+          "take": "mortician-a#1"
+        },
+        "north-east": {
+          "take": "mortician-a#2"
+        },
+        "north-west": {
+          "take": "mortician-a#4"
+        },
+        "west": {
+          "take": "mortician-a#5"
+        },
+        "south": {
+          "take": "mortician-a#7"
+        }
+      },
+      "options": {
+        "view": "low top-down"
+      },
+      "subject": "An undertaker in a tall top hat riding a grey donkey. The black feather plume stands on the donkey's own head between its ears; the undertaker holds a small brass bell in his hand."
+    },
+    {
+      "id": "warlord-b",
+      "concept": "WARLORD",
+      "width": 72,
+      "height": 88,
+      "seed": 21,
+      "firstFrame": {
+        "file": "public/assets/units/hero-warlord.png"
+      },
+      "firstDirection": "south-east",
+      "directionImages": {
+        "north-east": {
+          "take": "warlord-a#2"
+        },
+        "north": {
+          "take": "warlord-a#3"
+        },
+        "north-west": {
+          "take": "warlord-a#4"
+        },
+        "south-west": {
+          "take": "warlord-a#6"
+        },
+        "south": {
+          "take": "warlord-a#7"
+        }
+      },
+      "options": {
+        "view": "low top-down"
+      },
+      "subject": "A goblin warlord in a brass helmet riding a grey boar. He holds a big axe upright in his raised hand, clear of his head; his green face and long nose are clear to see in profile."
+    },
+    {
+      "id": "warlord-c",
+      "concept": "WARLORD",
+      "width": 72,
+      "height": 88,
+      "seed": 22,
+      "firstFrame": {
+        "file": "public/assets/units/hero-warlord.png"
+      },
+      "firstDirection": "south-east",
+      "directionImages": {
+        "north-east": {
+          "take": "warlord-a#2"
+        },
+        "north": {
+          "take": "warlord-a#3"
+        },
+        "north-west": {
+          "take": "warlord-a#4"
+        },
+        "south-west": {
+          "take": "warlord-a#6"
+        },
+        "south": {
+          "take": "warlord-a#7"
+        }
+      },
+      "options": {
+        "view": "low top-down"
+      },
+      "subject": "A goblin warlord in a brass helmet riding a grey boar. He holds a big axe upright in his raised hand, clear of his head; his green face and long nose are clear to see in profile."
+    },
+    {
+      "id": "weatherwitch-b",
+      "concept": "WEATHERWITCH",
+      "width": 72,
+      "height": 88,
+      "seed": 21,
+      "firstFrame": {
+        "file": "public/assets/units/hero-weatherwitch.png"
+      },
+      "firstDirection": "south-east",
+      "directionImages": {
+        "east": {
+          "take": "weatherwitch-a#1"
+        },
+        "north-east": {
+          "take": "weatherwitch-a#2"
+        },
+        "north": {
+          "take": "weatherwitch-a#3"
+        },
+        "north-west": {
+          "take": "weatherwitch-a#4"
+        },
+        "west": {
+          "take": "weatherwitch-a#5"
+        }
+      },
+      "options": {
+        "view": "low top-down"
+      },
+      "subject": "A goblin witch wearing a cooking pot as a hat, riding a cream ram. She holds a small burning lantern out to the side, away from her face; her green face is clear to see."
+    },
+    {
+      "id": "weatherwitch-c",
+      "concept": "WEATHERWITCH",
+      "width": 72,
+      "height": 88,
+      "seed": 22,
+      "firstFrame": {
+        "file": "public/assets/units/hero-weatherwitch.png"
+      },
+      "firstDirection": "south-east",
+      "directionImages": {
+        "east": {
+          "take": "weatherwitch-a#1"
+        },
+        "north-east": {
+          "take": "weatherwitch-a#2"
+        },
+        "north": {
+          "take": "weatherwitch-a#3"
+        },
+        "north-west": {
+          "take": "weatherwitch-a#4"
+        },
+        "west": {
+          "take": "weatherwitch-a#5"
+        }
+      },
+      "options": {
+        "view": "low top-down"
+      },
+      "subject": "A goblin witch wearing a cooking pot as a hat, riding a cream ram. She holds a small burning lantern out to the side, away from her face; her green face is clear to see."
+    },
+    {
+      "id": "nutcracker-b",
+      "concept": "NUTCRACKER",
+      "width": 72,
+      "height": 88,
+      "seed": 21,
+      "firstFrame": {
+        "file": "public/assets/units/hero-nutcracker.png"
+      },
+      "firstDirection": "south-east",
+      "directionImages": {
+        "east": {
+          "take": "nutcracker-a#1"
+        },
+        "north-east": {
+          "take": "nutcracker-a#2"
+        },
+        "north-west": {
+          "take": "nutcracker-a#4"
+        }
+      },
+      "options": {
+        "view": "low top-down"
+      },
+      "subject": "A wooden nutcracker soldier in a tall black hat with a white beard, riding a rocking horse on striped rockers. Rider and horse face exactly the same way. He holds a candy cane beside him, clear of his face."
+    },
+    {
+      "id": "nutcracker-c",
+      "concept": "NUTCRACKER",
+      "width": 72,
+      "height": 88,
+      "seed": 22,
+      "firstFrame": {
+        "file": "public/assets/units/hero-nutcracker.png"
+      },
+      "firstDirection": "south-east",
+      "directionImages": {
+        "east": {
+          "take": "nutcracker-a#1"
+        },
+        "north-east": {
+          "take": "nutcracker-a#2"
+        },
+        "north-west": {
+          "take": "nutcracker-a#4"
+        }
+      },
+      "options": {
+        "view": "low top-down"
+      },
+      "subject": "A wooden nutcracker soldier in a tall black hat with a white beard, riding a rocking horse on striped rockers. Rider and horse face exactly the same way. He holds a candy cane beside him, clear of his face."
+    },
+    {
+      "id": "confectioner-b",
+      "concept": "CONFECTIONER",
+      "width": 72,
+      "height": 88,
+      "seed": 21,
+      "firstFrame": {
+        "file": "public/assets/units/hero-confectioner.png"
+      },
+      "firstDirection": "south-east",
+      "directionImages": {
+        "east": {
+          "take": "confectioner-a#1"
+        },
+        "north-east": {
+          "take": "confectioner-a#2"
+        },
+        "north-west": {
+          "take": "confectioner-a#4"
+        },
+        "west": {
+          "take": "confectioner-a#5"
+        },
+        "south-west": {
+          "take": "confectioner-a#6"
+        },
+        "south": {
+          "take": "confectioner-a#7"
+        }
+      },
+      "options": {
+        "view": "low top-down"
+      },
+      "subject": "A granny baker riding a pink pig. From behind the pig has one small curly pink tail."
+    },
+    {
+      "id": "confectioner-c",
+      "concept": "CONFECTIONER",
+      "width": 72,
+      "height": 88,
+      "seed": 22,
+      "firstFrame": {
+        "file": "public/assets/units/hero-confectioner.png"
+      },
+      "firstDirection": "south-east",
+      "directionImages": {
+        "east": {
+          "take": "confectioner-a#1"
+        },
+        "north-east": {
+          "take": "confectioner-a#2"
+        },
+        "north-west": {
+          "take": "confectioner-a#4"
+        },
+        "west": {
+          "take": "confectioner-a#5"
+        },
+        "south-west": {
+          "take": "confectioner-a#6"
+        },
+        "south": {
+          "take": "confectioner-a#7"
+        }
+      },
+      "options": {
+        "view": "low top-down"
+      },
+      "subject": "A granny baker riding a pink pig. From behind the pig has one small curly pink tail."
+    },
+    {
+      "id": "thane-b",
+      "concept": "THANE",
+      "width": 72,
+      "height": 88,
+      "seed": 21,
+      "firstFrame": {
+        "file": "public/assets/units/hero-thane.png"
+      },
+      "firstDirection": "south-east",
+      "directionImages": {
+        "east": {
+          "take": "thane-a#1"
+        },
+        "north-west": {
+          "take": "thane-a#4"
+        },
+        "west": {
+          "take": "thane-a#5"
+        },
+        "south": {
+          "take": "thane-a#7"
+        }
+      },
+      "options": {
+        "view": "low top-down"
+      },
+      "subject": "A dwarf with a brass helmet riding a clockwork ram with big horns. He holds a big hammer up beside his head, clear of the helmet and the face."
+    },
+    {
+      "id": "thane-c",
+      "concept": "THANE",
+      "width": 72,
+      "height": 88,
+      "seed": 22,
+      "firstFrame": {
+        "file": "public/assets/units/hero-thane.png"
+      },
+      "firstDirection": "south-east",
+      "directionImages": {
+        "east": {
+          "take": "thane-a#1"
+        },
+        "north-west": {
+          "take": "thane-a#4"
+        },
+        "west": {
+          "take": "thane-a#5"
+        },
+        "south": {
+          "take": "thane-a#7"
+        }
+      },
+      "options": {
+        "view": "low top-down"
+      },
+      "subject": "A dwarf with a brass helmet riding a clockwork ram with big horns. He holds a big hammer up beside his head, clear of the helmet and the face."
+    },
+    {
+      "id": "artificer-b",
+      "concept": "ARTIFICER",
+      "width": 72,
+      "height": 88,
+      "seed": 21,
+      "firstFrame": {
+        "file": "public/assets/units/hero-artificer.png"
+      },
+      "firstDirection": "south-east",
+      "directionImages": {
+        "north-east": {
+          "take": "artificer-a#2"
+        },
+        "north": {
+          "take": "artificer-a#3"
+        },
+        "north-west": {
+          "take": "artificer-a#4"
+        },
+        "west": {
+          "take": "artificer-a#5"
+        },
+        "south-west": {
+          "take": "artificer-a#6"
+        }
+      },
+      "options": {
+        "view": "low top-down"
+      },
+      "subject": "A bearded inventor in a top hat riding a walking copper kettle. He holds a trident up beside him, clear of his face and his red beard; a thin wisp of steam rises from the spout."
+    },
+    {
+      "id": "artificer-c",
+      "concept": "ARTIFICER",
+      "width": 72,
+      "height": 88,
+      "seed": 22,
+      "firstFrame": {
+        "file": "public/assets/units/hero-artificer.png"
+      },
+      "firstDirection": "south-east",
+      "directionImages": {
+        "north-east": {
+          "take": "artificer-a#2"
+        },
+        "north": {
+          "take": "artificer-a#3"
+        },
+        "north-west": {
+          "take": "artificer-a#4"
+        },
+        "west": {
+          "take": "artificer-a#5"
+        },
+        "south-west": {
+          "take": "artificer-a#6"
+        }
+      },
+      "options": {
+        "view": "low top-down"
+      },
+      "subject": "A bearded inventor in a top hat riding a walking copper kettle. He holds a trident up beside him, clear of his face and his red beard; a thin wisp of steam rises from the spout."
+    },
+    {
+      "id": "beastcaller-b",
+      "concept": "BEASTCALLER",
+      "width": 72,
+      "height": 88,
+      "seed": 21,
+      "firstFrame": {
+        "file": "public/assets/units/hero-beastcaller.png"
+      },
+      "firstDirection": "south-east",
+      "subject": "A cavegirl with wild red hair riding a small blue horned dinosaur with orange back plates. She sits facing forward: her face, her chest and the dinosaur's head all point exactly the same way. She holds a drumstick beater with a white fluffy head in one hand and blows a small curled horn."
+    },
+    {
+      "id": "beastcaller-c",
+      "concept": "BEASTCALLER",
+      "width": 72,
+      "height": 88,
+      "seed": 22,
+      "firstFrame": {
+        "file": "public/assets/units/hero-beastcaller.png"
+      },
+      "firstDirection": "south-east",
+      "subject": "A cavegirl with wild red hair riding a small blue horned dinosaur with orange back plates. She sits facing forward: her face, her chest and the dinosaur's head all point exactly the same way. She holds a drumstick beater with a white fluffy head in one hand and blows a small curled horn."
+    },
+    {
+      "id": "ship-moored-a",
+      "concept": "SHIP MOORED",
+      "width": 96,
+      "height": 82,
+      "seed": 11,
+      "firstFrame": {
+        "file": "public/assets/objects/map/moored-boat.png"
+      },
+      "firstDirection": "south-east"
+    },
+    {
+      "id": "nutcracker-d",
+      "concept": "NUTCRACKER",
+      "width": 72,
+      "height": 88,
+      "firstFrame": {
+        "file": "public/assets/units/hero-nutcracker.png"
+      },
+      "firstDirection": "south-east",
+      "seed": 31,
+      "directionImages": {
+        "east": {
+          "take": "nutcracker-a#1"
+        },
+        "north-east": {
+          "take": "nutcracker-a#2"
+        },
+        "north": {
+          "take": "nutcracker-b#3"
+        },
+        "west": {
+          "take": "nutcracker-c#5"
+        },
+        "south-west": {
+          "take": "nutcracker-b#6"
+        },
+        "south": {
+          "take": "nutcracker-b#7"
+        }
+      },
+      "options": {
+        "view": "low top-down"
+      },
+      "subject": "A wooden nutcracker soldier in a tall black hat riding a rocking horse on striped rockers. In the north-west view we see them from behind, turned to the left: the mount's head is in plain sight on the left and its tail on the right."
+    },
+    {
+      "id": "weatherwitch-d",
+      "concept": "WEATHERWITCH",
+      "width": 72,
+      "height": 88,
+      "firstFrame": {
+        "file": "public/assets/units/hero-weatherwitch.png"
+      },
+      "firstDirection": "south-east",
+      "seed": 31,
+      "directionImages": {
+        "east": {
+          "take": "weatherwitch-a#1"
+        },
+        "north-east": {
+          "take": "weatherwitch-a#2"
+        },
+        "north": {
+          "take": "weatherwitch-a#3"
+        },
+        "west": {
+          "take": "weatherwitch-a#5"
+        },
+        "south-west": {
+          "take": "weatherwitch-b#6"
+        },
+        "south": {
+          "take": "weatherwitch-b#7"
+        }
+      },
+      "options": {
+        "view": "low top-down"
+      },
+      "subject": "A goblin witch wearing a cooking pot as a hat, riding a cream ram. In the north-west view we see them from behind, turned to the left: the mount's head is in plain sight on the left and its tail on the right."
+    },
+    {
+      "id": "thane-d",
+      "concept": "THANE",
+      "width": 72,
+      "height": 88,
+      "firstFrame": {
+        "file": "public/assets/units/hero-thane.png"
+      },
+      "firstDirection": "south-east",
+      "seed": 31,
+      "directionImages": {
+        "east": {
+          "take": "thane-a#1"
+        },
+        "north-east": {
+          "take": "thane-c#2"
+        },
+        "north": {
+          "take": "thane-c#3"
+        },
+        "west": {
+          "take": "thane-a#5"
+        },
+        "south-west": {
+          "take": "thane-b#6"
+        },
+        "south": {
+          "take": "thane-a#7"
+        }
+      },
+      "options": {
+        "view": "low top-down"
+      },
+      "subject": "A dwarf with a brass helmet riding a clockwork ram with big horns. In the north-west view we see them from behind, turned to the left: the mount's head is in plain sight on the left and its tail on the right."
+    },
+    {
+      "id": "enchanter-d",
+      "concept": "ENCHANTER",
+      "width": 72,
+      "height": 88,
+      "firstFrame": {
+        "file": "public/assets/units/hero-enchanter.png"
+      },
+      "firstDirection": "south-east",
+      "seed": 31,
+      "directionImages": {
+        "east": {
+          "take": "enchanter-a#1"
+        },
+        "north-east": {
+          "take": "enchanter-a#2"
+        },
+        "north": {
+          "take": "enchanter-a#3"
+        },
+        "west": {
+          "take": "enchanter-a#5"
+        },
+        "south-west": {
+          "take": "enchanter-a#6"
+        },
+        "south": {
+          "take": "enchanter-a#7"
+        }
+      },
+      "options": {
+        "view": "low top-down"
+      },
+      "subject": "An enchantress in a pointed red hat riding a white unicorn. In the north-west view we see them from behind, turned to the left: the mount's head is in plain sight on the left and its tail on the right."
+    },
+    {
+      "id": "knight-errant-d",
+      "concept": "KNIGHT-ERRANT",
+      "width": 72,
+      "height": 88,
+      "firstFrame": {
+        "file": "public/assets/units/hero-knight-errant.png"
+      },
+      "firstDirection": "south-east",
+      "seed": 31,
+      "directionImages": {
+        "east": {
+          "take": "knight-errant-a#1"
+        },
+        "north-east": {
+          "take": "knight-errant-a#2"
+        },
+        "north": {
+          "take": "knight-errant-a#3"
+        },
+        "west": {
+          "take": "knight-errant-a#5"
+        },
+        "south-west": {
+          "take": "knight-errant-b#6"
+        },
+        "south": {
+          "take": "knight-errant-a#7"
+        }
+      },
+      "options": {
+        "view": "low top-down"
+      },
+      "subject": "A knight in a helmet with a red plume riding a chestnut horse. In the north-west view we see them from behind, turned to the left: the mount's head is in plain sight on the left and its tail on the right."
+    },
+    {
+      "id": "beastcaller-d",
+      "concept": "BEASTCALLER",
+      "width": 72,
+      "height": 88,
+      "firstFrame": {
+        "file": "public/assets/units/hero-beastcaller.png"
+      },
+      "firstDirection": "south-east",
+      "seed": 31,
+      "directionImages": {
+        "north-east": {
+          "take": "beastcaller-b#2"
+        },
+        "north": {
+          "take": "beastcaller-b#3"
+        },
+        "north-west": {
+          "take": "beastcaller-b#4"
+        },
+        "south": {
+          "take": "beastcaller-b#7"
+        }
+      },
+      "options": {
+        "view": "low top-down"
+      },
+      "subject": "A cavegirl with wild red hair riding a small blue horned dinosaur with orange back plates. She always looks the way the dinosaur walks: in the west view her face is in profile on the left, in the east view in profile on the right. She blows a small curled horn held in front of her mouth, never over her eyes, and holds a drumstick beater with a white fluffy head."
+    },
+    {
+      "id": "beastcaller-e",
+      "concept": "BEASTCALLER",
+      "width": 72,
+      "height": 88,
+      "firstFrame": {
+        "file": "public/assets/units/hero-beastcaller.png"
+      },
+      "firstDirection": "south-east",
+      "seed": 32,
+      "directionImages": {
+        "north-east": {
+          "take": "beastcaller-b#2"
+        },
+        "north": {
+          "take": "beastcaller-b#3"
+        },
+        "north-west": {
+          "take": "beastcaller-b#4"
+        },
+        "south": {
+          "take": "beastcaller-b#7"
+        }
+      },
+      "options": {
+        "view": "low top-down"
+      },
+      "subject": "A cavegirl with wild red hair riding a small blue horned dinosaur with orange back plates. She always looks the way the dinosaur walks: in the west view her face is in profile on the left, in the east view in profile on the right. She blows a small curled horn held in front of her mouth, never over her eyes, and holds a drumstick beater with a white fluffy head."
+    },
+    {
+      "id": "nutcracker-e",
+      "concept": "NUTCRACKER",
+      "width": 72,
+      "height": 88,
+      "firstFrame": {
+        "file": "public/assets/units/hero-nutcracker.png"
+      },
+      "firstDirection": "south-east",
+      "seed": 41,
+      "directionImages": {
+        "east": {
+          "take": "nutcracker-a#1"
+        },
+        "north-east": {
+          "take": "nutcracker-a#2"
+        },
+        "north": {
+          "take": "nutcracker-b#3"
+        },
+        "north-west": {
+          "take": "nutcracker-d#4"
+        },
+        "south-west": {
+          "take": "nutcracker-b#6"
+        },
+        "south": {
+          "take": "nutcracker-b#7"
+        }
+      },
+      "options": {
+        "view": "low top-down"
+      },
+      "subject": "A wooden nutcracker soldier in a tall black hat riding a rocking horse. In the west view his face, white moustache and beard are in clear profile on the left, and he holds the candy cane low against the horse's neck, below his chin."
+    },
+    {
+      "id": "weatherwitch-e",
+      "concept": "WEATHERWITCH",
+      "width": 72,
+      "height": 88,
+      "firstFrame": {
+        "file": "public/assets/units/hero-weatherwitch.png"
+      },
+      "firstDirection": "south-east",
+      "seed": 41,
+      "directionImages": {
+        "east": {
+          "take": "weatherwitch-a#1"
+        },
+        "north-east": {
+          "take": "weatherwitch-a#2"
+        },
+        "north": {
+          "take": "weatherwitch-a#3"
+        },
+        "north-west": {
+          "take": "weatherwitch-d#4"
+        },
+        "west": {
+          "take": "weatherwitch-a#5"
+        },
+        "south": {
+          "take": "weatherwitch-b#7"
+        }
+      },
+      "options": {
+        "view": "low top-down"
+      },
+      "subject": "A goblin witch wearing a cooking pot as a hat, riding a cream ram. In the south-west view she stretches her arm out to the left, over the ram's head, so that the lantern and its flame are well away from her green face."
+    },
+    {
+      "id": "nutcracker-f",
+      "concept": "NUTCRACKER",
+      "width": 72,
+      "height": 88,
+      "firstFrame": {
+        "file": "public/assets/units/hero-nutcracker.png"
+      },
+      "firstDirection": "south-east",
+      "seed": 42,
+      "directionImages": {
+        "east": {
+          "take": "nutcracker-a#1"
+        },
+        "north-east": {
+          "take": "nutcracker-a#2"
+        },
+        "north": {
+          "take": "nutcracker-b#3"
+        },
+        "north-west": {
+          "take": "nutcracker-d#4"
+        },
+        "south-west": {
+          "take": "nutcracker-b#6"
+        },
+        "south": {
+          "take": "nutcracker-b#7"
+        }
+      },
+      "options": {
+        "view": "low top-down"
+      },
+      "subject": "A wooden nutcracker soldier in a tall black hat riding a rocking horse. In the west view his face, white moustache and beard are in clear profile on the left, and he holds the candy cane low against the horse's neck, below his chin."
+    },
+    {
+      "id": "weatherwitch-f",
+      "concept": "WEATHERWITCH",
+      "width": 72,
+      "height": 88,
+      "firstFrame": {
+        "file": "public/assets/units/hero-weatherwitch.png"
+      },
+      "firstDirection": "south-east",
+      "seed": 42,
+      "directionImages": {
+        "east": {
+          "take": "weatherwitch-a#1"
+        },
+        "north-east": {
+          "take": "weatherwitch-a#2"
+        },
+        "north": {
+          "take": "weatherwitch-a#3"
+        },
+        "north-west": {
+          "take": "weatherwitch-d#4"
+        },
+        "west": {
+          "take": "weatherwitch-a#5"
+        },
+        "south": {
+          "take": "weatherwitch-b#7"
+        }
+      },
+      "options": {
+        "view": "low top-down"
+      },
+      "subject": "A goblin witch wearing a cooking pot as a hat, riding a cream ram. In the south-west view she stretches her arm out to the left, over the ram's head, so that the lantern and its flame are well away from her green face."
+    },
+    {
+      "id": "nutcracker-g",
+      "concept": "NUTCRACKER",
+      "width": 72,
+      "height": 88,
+      "firstFrame": {
+        "file": "public/assets/units/hero-nutcracker.png"
+      },
+      "firstDirection": "south-east",
+      "seed": 51,
+      "directionImages": {
+        "east": {
+          "take": "nutcracker-a#1"
+        },
+        "north-east": {
+          "take": "nutcracker-a#2"
+        },
+        "north": {
+          "take": "nutcracker-b#3"
+        },
+        "west": {
+          "take": "nutcracker-d#4"
+        },
+        "south-west": {
+          "take": "nutcracker-b#6"
+        },
+        "south": {
+          "take": "nutcracker-b#7"
+        }
+      },
+      "options": {
+        "view": "low top-down"
+      },
+      "subject": "A wooden nutcracker soldier in a tall black hat riding a rocking horse on striped rockers. In the north-west view we see the back of his red coat and white hair, and beyond him, on the left, the horse's head; the horse's pink tail is nearest to us on the right."
+    },
+    {
+      "id": "nutcracker-h",
+      "concept": "NUTCRACKER",
+      "width": 72,
+      "height": 88,
+      "firstFrame": {
+        "file": "public/assets/units/hero-nutcracker.png"
+      },
+      "firstDirection": "south-east",
+      "seed": 52,
+      "directionImages": {
+        "east": {
+          "take": "nutcracker-a#1"
+        },
+        "north-east": {
+          "take": "nutcracker-a#2"
+        },
+        "north": {
+          "take": "nutcracker-b#3"
+        },
+        "west": {
+          "take": "nutcracker-d#4"
+        },
+        "south-west": {
+          "take": "nutcracker-b#6"
+        },
+        "south": {
+          "take": "nutcracker-b#7"
+        }
+      },
+      "options": {
+        "view": "low top-down"
+      },
+      "subject": "A wooden nutcracker soldier in a tall black hat riding a rocking horse on striped rockers. In the north-west view we see the back of his red coat and white hair, and beyond him, on the left, the horse's head; the horse's pink tail is nearest to us on the right."
+    }
+  ],
+  "outputs": [
+    {
+      "path": "public/assets/units/turned/hero-knight-errant-east.png",
+      "from": "knight-errant-a#1",
+      "width": 72,
+      "height": 88
+    },
+    {
+      "path": "public/assets/units/turned/hero-knight-errant-north-east.png",
+      "from": "knight-errant-a#2",
+      "steps": [
+        {
+          "op": "edits",
+          "pixels": [
+            [
+              31,
+              4,
+              "transparent"
+            ],
+            [
+              32,
+              4,
+              "transparent"
+            ],
+            [
+              30,
+              5,
+              "transparent"
+            ],
+            [
+              31,
+              5,
+              "transparent"
+            ],
+            [
+              32,
+              5,
+              "transparent"
+            ],
+            [
+              29,
+              6,
+              "transparent"
+            ],
+            [
+              30,
+              6,
+              "transparent"
+            ],
+            [
+              31,
+              6,
+              "transparent"
+            ],
+            [
+              32,
+              6,
+              "transparent"
+            ],
+            [
+              33,
+              5,
+              "transparent"
+            ],
+            [
+              33,
+              6,
+              "transparent"
+            ],
+            [
+              32,
+              7,
+              "#020003"
+            ]
+          ]
+        }
+      ],
+      "width": 72,
+      "height": 88
+    },
+    {
+      "path": "public/assets/units/turned/hero-knight-errant-north.png",
+      "from": "knight-errant-a#3",
+      "width": 72,
+      "height": 88
+    },
+    {
+      "path": "public/assets/units/turned/hero-knight-errant-north-west.png",
+      "from": "knight-errant-d#4",
+      "width": 72,
+      "height": 88
+    },
+    {
+      "path": "public/assets/units/turned/hero-knight-errant-west.png",
+      "from": "knight-errant-a#5",
+      "width": 72,
+      "height": 88
+    },
+    {
+      "path": "public/assets/units/turned/hero-knight-errant-south-west.png",
+      "from": "knight-errant-b#6",
+      "width": 72,
+      "height": 88
+    },
+    {
+      "path": "public/assets/units/turned/hero-knight-errant-south.png",
+      "from": "knight-errant-a#7",
+      "width": 72,
+      "height": 88
+    },
+    {
+      "path": "public/assets/units/turned/hero-enchanter-east.png",
+      "from": "enchanter-a#1",
+      "width": 72,
+      "height": 88
+    },
+    {
+      "path": "public/assets/units/turned/hero-enchanter-north-east.png",
+      "from": "enchanter-a#2",
+      "width": 72,
+      "height": 88
+    },
+    {
+      "path": "public/assets/units/turned/hero-enchanter-north.png",
+      "from": "enchanter-a#3",
+      "width": 72,
+      "height": 88
+    },
+    {
+      "path": "public/assets/units/turned/hero-enchanter-north-west.png",
+      "from": "enchanter-d#4",
+      "width": 72,
+      "height": 88
+    },
+    {
+      "path": "public/assets/units/turned/hero-enchanter-west.png",
+      "from": "enchanter-a#5",
+      "width": 72,
+      "height": 88
+    },
+    {
+      "path": "public/assets/units/turned/hero-enchanter-south-west.png",
+      "from": "enchanter-a#6",
+      "width": 72,
+      "height": 88
+    },
+    {
+      "path": "public/assets/units/turned/hero-enchanter-south.png",
+      "from": "enchanter-a#7",
+      "width": 72,
+      "height": 88
+    },
+    {
+      "path": "public/assets/units/turned/hero-revenant-east.png",
+      "from": "revenant-a#1",
+      "width": 72,
+      "height": 88
+    },
+    {
+      "path": "public/assets/units/turned/hero-revenant-north-east.png",
+      "from": "revenant-a#2",
+      "width": 72,
+      "height": 88
+    },
+    {
+      "path": "public/assets/units/turned/hero-revenant-north.png",
+      "from": "revenant-a#3",
+      "width": 72,
+      "height": 88
+    },
+    {
+      "path": "public/assets/units/turned/hero-revenant-north-west.png",
+      "from": "revenant-a#4",
+      "width": 72,
+      "height": 88
+    },
+    {
+      "path": "public/assets/units/turned/hero-revenant-west.png",
+      "from": "revenant-a#5",
+      "width": 72,
+      "height": 88
+    },
+    {
+      "path": "public/assets/units/turned/hero-revenant-south-west.png",
+      "from": "revenant-a#6",
+      "width": 72,
+      "height": 88
+    },
+    {
+      "path": "public/assets/units/turned/hero-revenant-south.png",
+      "from": "revenant-a#7",
+      "width": 72,
+      "height": 88
+    },
+    {
+      "path": "public/assets/units/turned/hero-mortician-east.png",
+      "from": "mortician-a#1",
+      "width": 72,
+      "height": 88
+    },
+    {
+      "path": "public/assets/units/turned/hero-mortician-north-east.png",
+      "from": "mortician-a#2",
+      "width": 72,
+      "height": 88
+    },
+    {
+      "path": "public/assets/units/turned/hero-mortician-north.png",
+      "from": "mortician-b#3",
+      "width": 72,
+      "height": 88
+    },
+    {
+      "path": "public/assets/units/turned/hero-mortician-north-west.png",
+      "from": "mortician-a#4",
+      "width": 72,
+      "height": 88
+    },
+    {
+      "path": "public/assets/units/turned/hero-mortician-west.png",
+      "from": "mortician-a#5",
+      "width": 72,
+      "height": 88
+    },
+    {
+      "path": "public/assets/units/turned/hero-mortician-south-west.png",
+      "from": "mortician-b#6",
+      "width": 72,
+      "height": 88
+    },
+    {
+      "path": "public/assets/units/turned/hero-mortician-south.png",
+      "from": "mortician-a#7",
+      "width": 72,
+      "height": 88
+    },
+    {
+      "path": "public/assets/units/turned/hero-warlord-east.png",
+      "from": "warlord-c#1",
+      "width": 72,
+      "height": 88
+    },
+    {
+      "path": "public/assets/units/turned/hero-warlord-north-east.png",
+      "from": "warlord-a#2",
+      "width": 72,
+      "height": 88
+    },
+    {
+      "path": "public/assets/units/turned/hero-warlord-north.png",
+      "from": "warlord-a#3",
+      "width": 72,
+      "height": 88
+    },
+    {
+      "path": "public/assets/units/turned/hero-warlord-north-west.png",
+      "from": "warlord-a#4",
+      "width": 72,
+      "height": 88
+    },
+    {
+      "path": "public/assets/units/turned/hero-warlord-west.png",
+      "from": "warlord-c#5",
+      "width": 72,
+      "height": 88
+    },
+    {
+      "path": "public/assets/units/turned/hero-warlord-south-west.png",
+      "from": "warlord-a#6",
+      "width": 72,
+      "height": 88
+    },
+    {
+      "path": "public/assets/units/turned/hero-warlord-south.png",
+      "from": "warlord-a#7",
+      "width": 72,
+      "height": 88
+    },
+    {
+      "path": "public/assets/units/turned/hero-weatherwitch-east.png",
+      "from": "weatherwitch-a#1",
+      "steps": [
+        {
+          "op": "edits",
+          "pixels": [
+            [
+              65,
+              14,
+              "transparent"
+            ],
+            [
+              65,
+              15,
+              "transparent"
+            ],
+            [
+              64,
+              15,
+              "transparent"
+            ],
+            [
+              63,
+              15,
+              "transparent"
+            ],
+            [
+              66,
+              14,
+              "transparent"
+            ]
+          ]
+        }
+      ],
+      "width": 72,
+      "height": 88
+    },
+    {
+      "path": "public/assets/units/turned/hero-weatherwitch-north-east.png",
+      "from": "weatherwitch-a#2",
+      "steps": [
+        {
+          "op": "edits",
+          "pixels": [
+            [
+              50,
+              15,
+              "transparent"
+            ],
+            [
+              51,
+              15,
+              "transparent"
+            ],
+            [
+              52,
+              15,
+              "transparent"
+            ],
+            [
+              63,
+              12,
+              "transparent"
+            ]
+          ]
+        }
+      ],
+      "width": 72,
+      "height": 88
+    },
+    {
+      "path": "public/assets/units/turned/hero-weatherwitch-north.png",
+      "from": "weatherwitch-a#3",
+      "width": 72,
+      "height": 88
+    },
+    {
+      "path": "public/assets/units/turned/hero-weatherwitch-north-west.png",
+      "from": "weatherwitch-d#4",
+      "steps": [
+        {
+          "op": "edits",
+          "pixels": [
+            [
+              12,
+              25,
+              "transparent"
+            ]
+          ]
+        }
+      ],
+      "width": 72,
+      "height": 88
+    },
+    {
+      "path": "public/assets/units/turned/hero-weatherwitch-west.png",
+      "from": "weatherwitch-a#5",
+      "steps": [
+        {
+          "op": "edits",
+          "pixels": [
+            [
+              4,
+              15,
+              "transparent"
+            ],
+            [
+              5,
+              16,
+              "transparent"
+            ],
+            [
+              6,
+              17,
+              "transparent"
+            ],
+            [
+              6,
+              16,
+              "transparent"
+            ],
+            [
+              5,
+              15,
+              "transparent"
+            ]
+          ]
+        }
+      ],
+      "width": 72,
+      "height": 88
+    },
+    {
+      "path": "public/assets/units/turned/hero-weatherwitch-south-west.png",
+      "from": "weatherwitch-e#6",
+      "steps": [
+        {
+          "op": "edits",
+          "pixels": [
+            [
+              9,
+              14,
+              "transparent"
+            ]
+          ]
+        }
+      ],
+      "width": 72,
+      "height": 88
+    },
+    {
+      "path": "public/assets/units/turned/hero-weatherwitch-south.png",
+      "from": "weatherwitch-b#7",
+      "steps": [
+        {
+          "op": "edits",
+          "pixels": [
+            [
+              60,
+              27,
+              "transparent"
+            ]
+          ]
+        }
+      ],
+      "width": 72,
+      "height": 88
+    },
+    {
+      "path": "public/assets/units/turned/hero-nutcracker-east.png",
+      "from": "nutcracker-a#1",
+      "width": 72,
+      "height": 88
+    },
+    {
+      "path": "public/assets/units/turned/hero-nutcracker-north-east.png",
+      "from": "nutcracker-a#2",
+      "width": 72,
+      "height": 88
+    },
+    {
+      "path": "public/assets/units/turned/hero-nutcracker-north.png",
+      "from": "nutcracker-b#3",
+      "width": 72,
+      "height": 88
+    },
+    {
+      "path": "public/assets/units/turned/hero-nutcracker-north-west.png",
+      "from": "nutcracker-g#4",
+      "width": 72,
+      "height": 88
+    },
+    {
+      "path": "public/assets/units/turned/hero-nutcracker-west.png",
+      "from": "nutcracker-d#4",
+      "width": 72,
+      "height": 88
+    },
+    {
+      "path": "public/assets/units/turned/hero-nutcracker-south-west.png",
+      "from": "nutcracker-b#6",
+      "width": 72,
+      "height": 88
+    },
+    {
+      "path": "public/assets/units/turned/hero-nutcracker-south.png",
+      "from": "nutcracker-b#7",
+      "width": 72,
+      "height": 88
+    },
+    {
+      "path": "public/assets/units/turned/hero-confectioner-east.png",
+      "from": "confectioner-a#1",
+      "width": 72,
+      "height": 88
+    },
+    {
+      "path": "public/assets/units/turned/hero-confectioner-north-east.png",
+      "from": "confectioner-a#2",
+      "width": 72,
+      "height": 88
+    },
+    {
+      "path": "public/assets/units/turned/hero-confectioner-north.png",
+      "from": "confectioner-c#3",
+      "width": 72,
+      "height": 88
+    },
+    {
+      "path": "public/assets/units/turned/hero-confectioner-north-west.png",
+      "from": "confectioner-a#4",
+      "width": 72,
+      "height": 88
+    },
+    {
+      "path": "public/assets/units/turned/hero-confectioner-west.png",
+      "from": "confectioner-a#5",
+      "width": 72,
+      "height": 88
+    },
+    {
+      "path": "public/assets/units/turned/hero-confectioner-south-west.png",
+      "from": "confectioner-a#6",
+      "width": 72,
+      "height": 88
+    },
+    {
+      "path": "public/assets/units/turned/hero-confectioner-south.png",
+      "from": "confectioner-a#7",
+      "width": 72,
+      "height": 88
+    },
+    {
+      "path": "public/assets/units/turned/hero-thane-east.png",
+      "from": "thane-a#1",
+      "width": 72,
+      "height": 88
+    },
+    {
+      "path": "public/assets/units/turned/hero-thane-north-east.png",
+      "from": "thane-c#2",
+      "width": 72,
+      "height": 88
+    },
+    {
+      "path": "public/assets/units/turned/hero-thane-north.png",
+      "from": "thane-c#3",
+      "width": 72,
+      "height": 88
+    },
+    {
+      "path": "public/assets/units/turned/hero-thane-north-west.png",
+      "from": "thane-d#4",
+      "width": 72,
+      "height": 88
+    },
+    {
+      "path": "public/assets/units/turned/hero-thane-west.png",
+      "from": "thane-a#5",
+      "width": 72,
+      "height": 88
+    },
+    {
+      "path": "public/assets/units/turned/hero-thane-south-west.png",
+      "from": "thane-b#6",
+      "width": 72,
+      "height": 88
+    },
+    {
+      "path": "public/assets/units/turned/hero-thane-south.png",
+      "from": "thane-a#7",
+      "width": 72,
+      "height": 88
+    },
+    {
+      "path": "public/assets/units/turned/hero-artificer-east.png",
+      "from": "artificer-b#1",
+      "width": 72,
+      "height": 88
+    },
+    {
+      "path": "public/assets/units/turned/hero-artificer-north-east.png",
+      "from": "artificer-a#2",
+      "width": 72,
+      "height": 88
+    },
+    {
+      "path": "public/assets/units/turned/hero-artificer-north.png",
+      "from": "artificer-a#3",
+      "width": 72,
+      "height": 88
+    },
+    {
+      "path": "public/assets/units/turned/hero-artificer-north-west.png",
+      "from": "artificer-a#4",
+      "width": 72,
+      "height": 88
+    },
+    {
+      "path": "public/assets/units/turned/hero-artificer-west.png",
+      "from": "artificer-a#5",
+      "width": 72,
+      "height": 88
+    },
+    {
+      "path": "public/assets/units/turned/hero-artificer-south-west.png",
+      "from": "artificer-a#6",
+      "width": 72,
+      "height": 88
+    },
+    {
+      "path": "public/assets/units/turned/hero-artificer-south.png",
+      "from": "artificer-c#7",
+      "width": 72,
+      "height": 88
+    },
+    {
+      "path": "public/assets/units/turned/hero-beastcaller-east.png",
+      "from": "beastcaller-b#2",
+      "width": 72,
+      "height": 88
+    },
+    {
+      "path": "public/assets/units/turned/hero-beastcaller-north-east.png",
+      "from": "beastcaller-c#2",
+      "width": 72,
+      "height": 88
+    },
+    {
+      "path": "public/assets/units/turned/hero-beastcaller-north.png",
+      "from": "beastcaller-b#3",
+      "width": 72,
+      "height": 88
+    },
+    {
+      "path": "public/assets/units/turned/hero-beastcaller-north-west.png",
+      "from": "beastcaller-b#4",
+      "width": 72,
+      "height": 88
+    },
+    {
+      "path": "public/assets/units/turned/hero-beastcaller-west.png",
+      "from": "beastcaller-b#6",
+      "width": 72,
+      "height": 88
+    },
+    {
+      "path": "public/assets/units/turned/hero-beastcaller-south-west.png",
+      "from": "beastcaller-d#6",
+      "width": 72,
+      "height": 88
+    },
+    {
+      "path": "public/assets/units/turned/hero-beastcaller-south.png",
+      "from": "beastcaller-b#7",
+      "width": 72,
+      "height": 88
+    },
+    {
+      "path": "public/assets/units/turned/dinosaur-chieftain-east.png",
+      "from": "chieftain-a#1",
+      "width": 72,
+      "height": 88
+    },
+    {
+      "path": "public/assets/units/turned/dinosaur-chieftain-north-east.png",
+      "from": "chieftain-a#2",
+      "width": 72,
+      "height": 88
+    },
+    {
+      "path": "public/assets/units/turned/dinosaur-chieftain-north.png",
+      "from": "chieftain-a#3",
+      "width": 72,
+      "height": 88
+    },
+    {
+      "path": "public/assets/units/turned/dinosaur-chieftain-north-west.png",
+      "from": "chieftain-a#4",
+      "width": 72,
+      "height": 88
+    },
+    {
+      "path": "public/assets/units/turned/dinosaur-chieftain-west.png",
+      "from": "chieftain-a#5",
+      "width": 72,
+      "height": 88
+    },
+    {
+      "path": "public/assets/units/turned/dinosaur-chieftain-south-west.png",
+      "from": "chieftain-a#6",
+      "width": 72,
+      "height": 88
+    },
+    {
+      "path": "public/assets/units/turned/dinosaur-chieftain-south.png",
+      "from": "chieftain-a#7",
+      "width": 72,
+      "height": 88
+    },
+    {
+      "path": "public/assets/objects/map/turned/ship-sailing-east.png",
+      "from": "ship-sailing-a#1",
+      "width": 96,
+      "height": 85
+    },
+    {
+      "path": "public/assets/objects/map/turned/ship-sailing-north-east.png",
+      "from": "ship-sailing-a#2",
+      "width": 96,
+      "height": 85
+    },
+    {
+      "path": "public/assets/objects/map/turned/ship-sailing-north.png",
+      "from": "ship-sailing-a#3",
+      "width": 96,
+      "height": 85
+    },
+    {
+      "path": "public/assets/objects/map/turned/ship-sailing-north-west.png",
+      "from": "ship-sailing-a#4",
+      "width": 96,
+      "height": 85
+    },
+    {
+      "path": "public/assets/objects/map/turned/ship-sailing-west.png",
+      "from": "ship-sailing-a#5",
+      "steps": [
+        {
+          "op": "edits",
+          "pixels": [
+            [
+              50,
+              30,
+              "transparent"
+            ],
+            [
+              51,
+              30,
+              "transparent"
+            ],
+            [
+              52,
+              20,
+              "transparent"
+            ],
+            [
+              58,
+              20,
+              "transparent"
+            ]
+          ]
+        }
+      ],
+      "width": 96,
+      "height": 85
+    },
+    {
+      "path": "public/assets/objects/map/turned/ship-sailing-south-west.png",
+      "from": "ship-sailing-a#6",
+      "width": 96,
+      "height": 85
+    },
+    {
+      "path": "public/assets/objects/map/turned/ship-sailing-south.png",
+      "from": "ship-sailing-a#7",
+      "width": 96,
+      "height": 85
+    },
+    {
+      "path": "public/assets/objects/map/turned/ship-moored-east.png",
+      "from": "ship-moored-a#1",
+      "width": 96,
+      "height": 82
+    },
+    {
+      "path": "public/assets/objects/map/turned/ship-moored-north-east.png",
+      "from": "ship-moored-a#2",
+      "width": 96,
+      "height": 82
+    },
+    {
+      "path": "public/assets/objects/map/turned/ship-moored-north.png",
+      "from": "ship-moored-a#3",
+      "width": 96,
+      "height": 82
+    },
+    {
+      "path": "public/assets/objects/map/turned/ship-moored-north-west.png",
+      "from": "ship-moored-a#4",
+      "width": 96,
+      "height": 82
+    },
+    {
+      "path": "public/assets/objects/map/turned/ship-moored-west.png",
+      "from": "ship-moored-a#5",
+      "width": 96,
+      "height": 82
+    },
+    {
+      "path": "public/assets/objects/map/turned/ship-moored-south-west.png",
+      "from": "ship-moored-a#6",
+      "width": 96,
+      "height": 82
+    },
+    {
+      "path": "public/assets/objects/map/turned/ship-moored-south.png",
+      "from": "ship-moored-a#7",
+      "width": 96,
+      "height": 82
+    }
+  ]
+}

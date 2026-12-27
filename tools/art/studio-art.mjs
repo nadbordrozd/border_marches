@@ -162,6 +162,36 @@ function imageSource(state, source) {
   fail("an image source wants { take } or { file }");
 }
 
+const PNG_BODY = (bytes) => ({ type: "base64", base64: bytes.toString("base64"), format: "png" });
+
+/** The sprites a rotation turns: the one it starts from and any directions already drawn. */
+function rotationInputs(state, r, body, snapshot) {
+  const first = r.firstDirection;
+  if (!r.firstFrame || !pixellab.DIRECTIONS.includes(first)) fail(`${r.id}: ${r.endpoint} wants "firstFrame": { "take" | "file" } and "firstDirection", one of ${pixellab.DIRECTIONS.join(", ")}`);
+  const input = (source, what) => {
+    const src = imageSource(state, source);
+    const size = imageSize(src.bytes);
+    if (size.width !== r.width || size.height !== r.height) fail(`${r.id}: ${what} is ${size.width}x${size.height}, the recipe says ${r.width}x${r.height}`);
+    return src;
+  };
+  const frame = input(r.firstFrame, "firstFrame");
+  body.first_frame = PNG_BODY(frame.bytes);
+  body.first_frame_direction = first;
+  snapshot.first_frame = frame.label;
+  const drawn = Object.entries(r.directionImages ?? {});
+  if (drawn.length === 0) return;
+  if (drawn.length > 6) fail(`${r.id}: at most 6 directionImages`);
+  if (!r.options?.view) fail(`${r.id}: directionImages want options.view`);
+  body.direction_images = {};
+  snapshot.direction_images = {};
+  for (const [direction, source] of drawn) {
+    if (!pixellab.DIRECTIONS.includes(direction) || direction === first) fail(`${r.id}: directionImages.${direction} is not another direction`);
+    const src = input(source, `directionImages.${direction}`);
+    body.direction_images[direction] = PNG_BODY(src.bytes);
+    snapshot.direction_images[direction] = src.label;
+  }
+}
+
 function requestFor(state, r) {
   const { text, layers } = description(r);
   const rule = pixellab.ENDPOINTS[r.endpoint];
@@ -184,6 +214,9 @@ function requestFor(state, r) {
     body.image = { base64: pixellab.dataUrl(src.bytes) };
     snapshot.image = src.label;
     Object.assign(body, { description: text, width: r.width, height: r.height, seed: r.seed, no_background: r.noBackground });
+  } else if (rule?.rotations) {
+    rotationInputs(state, r, body, snapshot);
+    Object.assign(body, { ...(text ? { description: text } : {}), no_background: r.noBackground, seed: r.seed });
   } else {
     Object.assign(body, { description: text, image_size: { width: r.width, height: r.height }, no_background: r.noBackground, seed: r.seed });
   }
@@ -216,7 +249,7 @@ function requestFor(state, r) {
     body[key] = { type: "base64", base64: src.bytes.toString("base64"), format: "png" };
     snapshot[key] = src.label;
   }
-  const { description: _d, image: _i, edit_images: _e, style_image: _s, reference_images: _r, color_image: _c, init_image: _n, ...plain } = body;
+  const { description: _d, image: _i, edit_images: _e, style_image: _s, reference_images: _r, color_image: _c, init_image: _n, first_frame: _f, direction_images: _t, ...plain } = body;
   return { body, snapshot: { ...snapshot, ...plain, description: text } };
 }
 
@@ -293,11 +326,15 @@ async function finish(state, id, jobId, response, result) {
   const images = pixellab.imagesOf(result ?? response);
   if (images.length === 0) throw new Error(`${id}: the response held no image`);
   fs.mkdirSync(path.join(cfg.rawDir, state.set), { recursive: true });
+  // A rotation's frames go clockwise from the direction it was given.
+  const first = state.records[id]?.request?.first_frame_direction;
+  const directions = first === undefined ? [] : pixellab.directionsFrom(first);
+  if (first !== undefined && images.length !== directions.length) throw new Error(`${id}: ${images.length} frames, expected ${directions.length}`);
   const candidates = images.map((bytes, index) => {
     const file = `${id}-${index}.png`;
     writeFileAtomic(rawFile(state.set, file), bytes);
     const size = imageSize(bytes) ?? {};
-    return { file, sha256: sha256(bytes), width: size.width, height: size.height };
+    return { file, sha256: sha256(bytes), width: size.width, height: size.height, ...(directions[index] ? { direction: directions[index] } : {}) };
   });
   const usd = pixellab.usageUsd(result, response);
   await updateJson(state.set, recordsFile(state.set), (records) => ({
@@ -354,9 +391,11 @@ async function resume(args) {
 }
 
 async function verdict(args, kind) {
-  const [, set, id, n] = args._;
-  if (n === undefined || !args.notes) fail(`${kind.toLowerCase()} wants <set> <id> <candidate> --notes "why"`);
+  const [, set, id, pick] = args._;
+  if (pick === undefined || !args.notes) fail(`${kind.toLowerCase()} wants <set> <id> <candidate> --notes "why"`);
   const state = loadSet(set);
+  // A rotation's frame may be named by its direction.
+  const n = pixellab.DIRECTIONS.includes(pick) ? (state.records[id]?.candidates ?? []).findIndex((c) => c.direction === pick) : pick;
   const candidate = recordedCandidate(state, id, Number(n));
   const key = `${id}#${Number(n)}`;
   const master = masterFile(set, id, Number(n));
@@ -453,9 +492,10 @@ function validate(args) {
       if (record.status === "SUBMITTED") problems.push(`${set}/${id}: job ${record.jobId} never finished; resume it`);
       // The committed inputs (layout sketches, sheets) of accepted takes stay the ones sent.
       if (!Object.entries(state.verdicts).some(([k, v]) => k.startsWith(`${id}#`) && v.verdict === "ACCEPTED")) continue;
-      const { edit_images: frames = [], reference_images: refs = [], style_image: style } = record.request ?? {};
-      for (const label of [...frames, ...refs.map((x) => x.source), style?.source]) {
-        const [, file, hash] = /^file (art\/refs\/.+) sha256 ([0-9a-f]{64})$/.exec(label ?? "") ?? [];
+      const { edit_images: frames = [], reference_images: refs = [], style_image: style, first_frame: turned } = record.request ?? {};
+      for (const label of [...frames, ...refs.map((x) => x.source), style?.source, turned]) {
+        // A turned sprite's own file counts too: redrawn, its other directions are stale.
+        const [, file, hash] = (label === turned ? /^file (.+) sha256 ([0-9a-f]{64})$/ : /^file (art\/refs\/.+) sha256 ([0-9a-f]{64})$/).exec(label ?? "") ?? [];
         if (file === undefined) continue;
         const full = path.join(cfg.root, file);
         if (!fs.existsSync(full)) problems.push(`${set}/${id}: input ${file} is missing`);
@@ -566,7 +606,7 @@ function sheetItemsFromSet(args) {
         console.log(`skip ${id}#${n}: no raw take on this machine`);
         return;
       }
-      items.push({ label: `${id}#${n}`, sub: v ? v.verdict : "TO REVIEW", status: v?.verdict, raster: decodePng(fs.readFileSync(file)) });
+      items.push({ label: `${id}#${n}${candidate.direction ? ` ${candidate.direction}` : ""}`, sub: v ? v.verdict : "TO REVIEW", status: v?.verdict, raster: decodePng(fs.readFileSync(file)) });
     });
   }
   return items;

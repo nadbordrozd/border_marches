@@ -57,6 +57,9 @@ Chrome, empty cache, HTTP/2 as GitHub Pages serves it, a new Medium game
   `tests/ui/named-posters.test.ts` fails when a map no longer looks like
   its poster.
 
+Since the measurement the `common` sheet grew by 173 KB (804 to 977 KB) for
+the 98 turned heroes and ships of bead bzc.290.
+
 What is left after the click is mostly the page's own work: making the map,
 toning the sprites and painting the first ground.
 

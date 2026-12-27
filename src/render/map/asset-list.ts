@@ -5,6 +5,7 @@ import {
   GROUND_OVERLAYS,
   GROUND_TEXTURES,
   HERO_ASSETS,
+  HERO_TURN_ASSETS,
   OBJECT_ASSETS,
   TOWN_3X2_ASSETS,
   TOWN_ASSETS,
@@ -18,6 +19,7 @@ import {
   ARTIFACT_CLOTH,
   MAP_OBJECT_ASSETS,
   SHIP_ASSETS,
+  SHIP_TURN_ASSETS,
 } from "../../assets/map-objects";
 import { OWNER_FLAG } from "../../assets/owner-flag";
 import { PEAK_ASSETS } from "../../assets/peaks";
@@ -43,6 +45,9 @@ export function mapSpriteList(): ImageAsset[] {
     ...TOWN_ASSETS,
     ...UNIT_ASSETS,
     ...HERO_ASSETS,
+    // The heroes and ships turned to the way they go (bead bzc.290).
+    ...HERO_TURN_ASSETS,
+    ...SHIP_TURN_ASSETS,
     ...OBJECT_ASSETS,
     ...MAP_OBJECT_ASSETS,
     // Loose artifacts are drawn as their own icon on a cloth (bzc.105).

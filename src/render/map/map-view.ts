@@ -36,7 +36,14 @@
  * (0.75, 1, 1.5, 2); the world origin is snapped to whole device pixels and
  * whole device scales draw nearest-neighbour, fractional ones smoothed.
  */
-import { CELL_PX, HERO_ASSETS, UNIT_ASSETS } from "../../assets/manifest";
+import { DEFAULT_FACING, turnedKey } from "../../assets/hero-turns";
+import type { Facing } from "../../assets/hero-turns";
+import {
+  CELL_PX,
+  HERO_ASSETS,
+  HERO_TURN_ASSETS,
+  UNIT_ASSETS,
+} from "../../assets/manifest";
 import type { UnitAsset } from "../../assets/manifest";
 import type { GameMap, MapObject } from "../../core/map/types";
 import type { MapAssets, Surface } from "./assets";
@@ -144,7 +151,7 @@ import {
 } from "./input";
 import type { Glide } from "./input";
 import { pathMarkers } from "./path-markers";
-import { SHIP_ART } from "../../assets/map-objects";
+import { SHIP_ART, shipArt } from "../../assets/map-objects";
 import {
   artSprite,
   onDeck,
@@ -178,12 +185,14 @@ export interface MapHero {
   readonly id: string;
   readonly x: number;
   readonly y: number;
-  /** Unit or hero sprite key; the Lost World Chieftain by default. */
+  /** Unit or hero sprite key; {@link DEFAULT_HERO} when absent. */
   readonly unit?: string;
   /** Owner's flag colour (CSS colour); drawn as a pennant over the hero. */
   readonly colour?: string;
   /** Aboard a ship (bead bzc.149): drawn standing on its deck. */
   readonly afloat?: boolean;
+  /** The way it looks (bead bzc.290); south-east when absent. */
+  readonly facing?: Facing;
 }
 
 /**
@@ -234,6 +243,8 @@ export interface MapShip {
    * the hero stands on its deck. Absent: moored, sail furled.
    */
   readonly heroId?: string;
+  /** The way its bow points (bead bzc.290); south-east when absent. */
+  readonly facing?: Facing;
 }
 
 export interface Cell {
@@ -951,11 +962,11 @@ export function createMapView(
     installCanopyBands(images, plan.bands);
   };
 
-  /** A ship's sprite: its art, else the placeholder. */
+  /** A ship's sprite: its art the way it goes, else the placeholder. */
   const shipSprite = (ship: MapShip): ShipSprite => {
     const look = shipLook(ship.heroId !== undefined);
-    const art = SHIP_ART[look];
-    if (images.has(art.asset.key)) return artSprite(art);
+    for (const art of [shipArt(look, ship.facing), SHIP_ART[look]])
+      if (images.has(art.asset.key)) return artSprite(art);
     const drawn = placeholderShip(look === "sailing");
     if (!images.has(drawn.key)) images.set(drawn.key, drawn.surface);
     if (!images.has(drawn.frontKey)) images.set(drawn.frontKey, drawn.front);
@@ -999,7 +1010,9 @@ export function createMapView(
     }
     for (const hero of heroes) {
       const key = hero.unit ?? DEFAULT_HERO;
+      const turned = turnedKey(key, hero.facing ?? DEFAULT_FACING);
       const unit =
+        HERO_TURN_ASSETS.find((u) => u.key === turned) ??
         HERO_ASSETS.find((u) => u.key === key) ??
         UNIT_ASSETS.find((u) => u.key === key) ??
         (HERO_ASSETS[0] as UnitAsset);
