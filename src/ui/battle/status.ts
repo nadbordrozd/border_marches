@@ -79,6 +79,17 @@ export const BATTLE_TOUCH: ReadonlyArray<readonly [string, string]> = [
   ["Drag", "Move a stack while deploying"],
 ];
 
+/**
+ * The keys to list: a touch-first device has no mouse, so its list leaves
+ * out the mouse's rows (the touch controls above say the same by finger).
+ */
+export function battleKeys(
+  touchFirst: boolean,
+): ReadonlyArray<readonly [string, string]> {
+  const mouse = new Set(["Click", "Right-click", "Hover"]);
+  return touchFirst ? BATTLE_KEYS.filter(([k]) => !mouse.has(k)) : BATTLE_KEYS;
+}
+
 /** How the line is coloured. */
 export type StatusTone =
   /** A click does something: move, cast, use. */

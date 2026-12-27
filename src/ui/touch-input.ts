@@ -170,11 +170,12 @@ export class DoubleTap {
 
 /**
  * The words of a status line or toast for a touch screen: "Click again"
- * becomes "Tap again", "Right-click" and "hover" become "long-press", and
- * so on.
+ * becomes "Tap again", "Right-click" and "hover" become "long-press", the
+ * Space key is left out, and so on.
  */
 export function touchWords(text: string): string {
   return text
+    .replace(/ or press Space\b/g, "")
     .replace(/\bRight-click\b/g, "Long-press")
     .replace(/\bright-click\b/g, "long-press")
     .replace(/\bHover\b/g, "Long-press")

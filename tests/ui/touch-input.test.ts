@@ -189,6 +189,12 @@ describe("touchWords", () => {
     ).toBe(
       "Tap the map to plan Abbess Wilhelmina's path; long-press anything for details.",
     );
+    // A tablet has no Space key.
+    expect(
+      touchWords(
+        "Click the target again or press Space to walk: arrives today.",
+      ),
+    ).toBe("Tap the target again to walk: arrives today.");
     // Other words stay.
     expect(touchWords("Clicked clicks")).toBe("Clicked clicks");
   });

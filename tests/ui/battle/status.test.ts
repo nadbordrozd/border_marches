@@ -33,7 +33,11 @@ import {
   giveTurn,
   scenarioSetup,
 } from "../../../src/ui/battle/scenarios.ts";
-import { statusLine } from "../../../src/ui/battle/status.ts";
+import {
+  BATTLE_KEYS,
+  battleKeys,
+  statusLine,
+} from "../../../src/ui/battle/status.ts";
 import type { ActStatus, StatusMode } from "../../../src/ui/battle/status.ts";
 import { at, battle, unit } from "./helpers.ts";
 
@@ -332,5 +336,16 @@ describe("action bar labels (UI2-05)", () => {
     });
     for (const a of bar) expect(a.short, a.key).toBeTruthy();
     expect(bar.find((a) => a.key === "wait")?.short).toBe("Wait");
+  });
+});
+
+describe("the keys help on a tablet (bead bzc.285)", () => {
+  it("leaves out the mouse's rows and keeps every key", () => {
+    const keys = (touch: boolean) => battleKeys(touch).map(([k]) => k);
+    expect(keys(false)).toEqual(BATTLE_KEYS.map(([k]) => k));
+    expect(keys(true)).toEqual(
+      keys(false).filter((k) => !["Click", "Right-click", "Hover"].includes(k)),
+    );
+    expect(keys(true).length).toBe(keys(false).length - 3);
   });
 });

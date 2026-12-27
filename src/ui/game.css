@@ -292,6 +292,8 @@
 
 /* (Not `.gm-map`: that class is the adventure map canvas.) */
 .gm-map-choice {
+  /* The list scrolls; a row never shrinks under its thumbnail. */
+  flex: none;
   display: grid;
   grid-template-columns: 40px minmax(0, 1fr);
   align-items: center;
@@ -598,7 +600,7 @@
  * list first, then a long map story, each in its own box. A screen too
  * short for the cards scrolls the page as before.
  */
-@media (min-width: 1100px) {
+@media (min-width: 1000px) {
   /* One header line: the subtitle wraps before the buttons do. */
   .gm-menu-head {
     flex-wrap: nowrap;
@@ -614,8 +616,9 @@
 
   .gm-new-cols {
     grid-template-rows: minmax(0, 1fr) auto;
-    /* The header, the bar and the paddings take about 190 px. */
-    min-height: calc(100vh - var(--gm-menu-top) - 190px);
+    /* The header, the bar and the paddings take about 190 px (more by
+       touch: viewport.css). */
+    min-height: calc(100vh - var(--gm-menu-top) - var(--gm-menu-chrome, 190px));
   }
 
   .gm-new-map {
@@ -650,8 +653,17 @@
   }
 }
 
-/* Below 1100 px the columns stack and the menu scrolls. */
-@media (max-width: 1099px) {
+/* A small tablet (1024 px): the faction cards get the wider column, so
+   the hero stands clear of the creatures. */
+@media (min-width: 1000px) and (max-width: 1099px) {
+  .gm-new-cols {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr);
+    column-gap: 18px;
+  }
+}
+
+/* Below 1000 px the columns stack and the menu scrolls. */
+@media (max-width: 999px) {
   .gm-new-cols {
     grid-template-columns: minmax(0, 1fr);
   }

@@ -1086,6 +1086,15 @@
 
 /* A finger needs bigger targets (bead bzc.223). */
 @media (hover: none) and (pointer: coarse) {
+  .bm-battle .bm-btn {
+    min-height: 40px;
+  }
+
+  /* The result's OK is the only way on (bead bzc.285). */
+  .bm-battle .bm-ok {
+    min-height: 44px;
+  }
+
   .bm-strip-buttons .bm-btn,
   .bm-cast-strip .bm-toggle,
   .bm-book .bm-cast-switch,

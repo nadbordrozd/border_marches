@@ -2,8 +2,8 @@
 // Tablet check (bead border_marches-bzc.223): touch emulation at tablet
 // sizes in both orientations, and a plain desktop, on the setup screen, the
 // adventure map, a town and a battle. Not a simulation: one new game on a
-// small seeded map and the battle debug route; one hero step and one battle
-// action, both by scripted taps.
+// small seeded map and the battle debug route's hand-built battles; one hero
+// step and three battle actions, all by scripted taps.
 //
 //   node tests/ui/tablet-check.mjs [--out=<dir>] [--size=1024x768t,...]
 //
@@ -17,7 +17,9 @@
 // long press pins the cell's card without planning; a drag pans and a
 // pinch zooms; a tap on the battle field previews (nothing moves) and a
 // second tap on the same target acts; a tap on another side of an enemy
-// changes the attack's side; a long press opens a stack's details. By
+// changes the attack's side; a long press opens a stack's details; the last
+// blow brings the result, whose OK a tap closes; New game is on screen on
+// the setup, and no button on any of them is smaller than 40 px. By
 // mouse: no rotate card in a narrow window, hover still shows the map card.
 //
 // Headless system Chrome, muted (--mute-audio, ?mute=1), its own profile
@@ -403,11 +405,16 @@ const canvasMismatch = (selector) =>
     if (r.right > innerWidth + 1 || r.bottom > innerHeight + 1) out.push('box past the window');
     return out.join('; ');
   })()`);
-/** Visible buttons smaller than 40 px either way (touch target survey). */
-const smallTargets = () =>
+/**
+ * Buttons smaller than 40 px either way (touch target survey). With
+ * `scroll`, buttons further down a scrolling screen are brought into view
+ * and measured too.
+ */
+const smallTargets = (scroll = false) =>
   evaluate(`(() => {
     const out = [];
     for (const b of document.querySelectorAll('button, [role=button], summary, .gm-btn')) {
+      if (${scroll}) b.scrollIntoView({ block: 'center' });
       const r = b.getBoundingClientRect();
       if (r.width === 0 || r.height === 0) continue;
       if (getComputedStyle(b).visibility === 'hidden') continue;
@@ -445,7 +452,54 @@ async function setupScreen(size) {
     );
   } else check(!(await rotateShown()), "no rotate card with a mouse");
   if (size.touch && !portrait) {
-    const small = await smallTargets();
+    check(
+      await evaluate(`(() => {
+        const r = document.querySelector('.gm-menu-new').getBoundingClientRect();
+        return r.height > 0 && r.top >= 0 && r.bottom <= innerHeight;
+      })()`),
+      "New game is on screen without scrolling",
+    );
+    const over = await evaluate(
+      "(() => { const m = document.querySelector('.gm-menu'); return m.scrollHeight - m.clientHeight; })()",
+    );
+    check(over <= 0, `the setup fits the screen (${over} px over)`);
+    // Whatever is chosen: a longer faction text or map story never pushes
+    // New game off the screen.
+    const pushed = await evaluate(`(async () => {
+      const out = [];
+      const newGame = document.querySelector('.gm-menu-new');
+      const see = async (b, name) => {
+        b.click();
+        await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+        const past = Math.round(newGame.getBoundingClientRect().bottom - innerHeight);
+        if (past > 0) out.push(name + ' ' + past + ' px');
+      };
+      const maps = [...document.querySelectorAll('.gm-map-choice')];
+      const factions = [...document.querySelectorAll('.gm-faction-card')];
+      const name = (b, s) => b.querySelector(s).textContent;
+      for (const b of factions) await see(b, name(b, '.gm-faction-name'));
+      for (const b of maps) await see(b, name(b, '.gm-map-name'));
+      maps[0].click();
+      factions[0].click();
+      return out;
+    })()`);
+    check(
+      pushed.length === 0,
+      `New game stays on screen for every faction and map ${pushed.join(", ")}`,
+    );
+    const pickMap = (i) =>
+      evaluate(`document.querySelectorAll('.gm-map-choice')[${i}].click()`);
+    await pickMap(1);
+    await sleep(300);
+    await shot("setup-named-map");
+    await pickMap(0);
+    check(
+      !(await evaluate(
+        "/\\bclick\\b|Space/i.test(document.querySelector('.gm-keys').textContent)",
+      )),
+      "the setup's controls line speaks of touch",
+    );
+    const small = await smallTargets(true);
     if (small.length > 0)
       fail(`small touch targets on setup: ${small.slice(0, 8).join(", ")}`);
     else note("ok: setup buttons at least 40 px");
@@ -736,13 +790,16 @@ const legal = () =>
   })()`);
 
 async function battleScreen(size) {
-  // The first player turn with a melee attack on offer (touch only).
-  for (const steps of size.touch && size.w > size.h ? [2, 4, 6, 9, 12] : [2]) {
-    await go(`?mute=1&view=battle&scenario=realm&steps=${steps}`);
-    await waitFor("window.__bmBattle", "battle", 30000);
-    await sleep(2800);
-    if (twoSided(await legal()) !== null) break;
-  }
+  // By touch a hand-built battle whose first turn has an enemy to strike
+  // from several sides (pinned by battle/touch-scenarios.test.ts); no AI
+  // plays before it, so balance changes cannot take the attack away.
+  await go(
+    size.touch
+      ? "?mute=1&view=battle&scenario=touch&steps=0&active=a0"
+      : "?mute=1&view=battle&scenario=realm&steps=2",
+  );
+  await waitFor("window.__bmBattle", "battle", 30000);
+  await sleep(2800);
   check(
     (await canvasMismatch(".bm-battle canvas")) === "",
     `battle canvas fits: ${await canvasMismatch(".bm-battle canvas")}`,
@@ -829,7 +886,7 @@ async function battleScreen(size) {
       "second tap on the same side attacks",
     );
     await shot("battle-attack-done");
-  } else fail("no enemy to attack from two sides in the first turns");
+  } else fail("no enemy to attack from two sides in the hand-built battle");
   // A move: tap previews the path, tap again moves.
   await waitFor(
     "window.__bmBattle && window.__bmBattle.intent && !document.querySelector('.bm-debug-result')",
@@ -882,6 +939,34 @@ async function battleScreen(size) {
   await shot("battle-turned-back");
 }
 
+/** The last blow, then the result: its buttons, and OK by a tap. */
+async function resultScreen(size) {
+  if (!size.touch || size.h > size.w) return;
+  await go("?mute=1&view=battle&scenario=last-blow&steps=0&active=a0");
+  await waitFor("window.__bmBattle", "battle", 30000);
+  await sleep(2800);
+  const [side] = await sideTaps("d0");
+  if (side === undefined) return fail("no last blow to strike");
+  await tap(side.x, side.y, 500);
+  await tap(side.x, side.y, 500);
+  await waitFor("document.querySelector('.bm-ok')", "battle result");
+  await sleep(500);
+  await shot("battle-result");
+  const small = await smallTargets();
+  if (small.length > 0)
+    fail(`small touch targets on the result: ${small.slice(0, 10).join(", ")}`);
+  else note("ok: result buttons at least 40 px");
+  const ok = await evaluate(`(() => {
+    const r = document.querySelector('.bm-ok').getBoundingClientRect();
+    return { x: r.x + r.width / 2, y: r.y + r.height / 2 };
+  })()`);
+  await tap(ok.x, ok.y, 800);
+  check(
+    await evaluate("document.querySelector('.bm-ok') === null"),
+    "a tap on OK closes the result",
+  );
+}
+
 async function narrowDesktop() {
   await emulate(700, 1000, false);
   await go("?mute=1");
@@ -908,6 +993,7 @@ try {
       if (only.includes("battle")) {
         await freshTab(size);
         await battleScreen(size);
+        await resultScreen(size);
       }
       if (!size.touch) await narrowDesktop();
     } catch (error) {

@@ -14,6 +14,7 @@ import { spawn } from "node:child_process";
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { xpForLevel } from "../../src/core/game/progression.ts";
 
 const BASE = process.argv[2] ?? "http://localhost:6302/";
 const OUT = process.argv[3] ?? ".orchestration/screens/xaj18";
@@ -630,7 +631,7 @@ async function main() {
   // ------------------------------------------------ final battle level-up
   await editSave(`
     const h = s.heroes.find((x) => x.owner === 0 && x.alive);
-    h.pendingLevelUps = 0; h.xp = 399; h.mp = 3000;
+    h.pendingLevelUps = 0; h.level = 1; h.xp = ${xpForLevel(2) - 1}; h.mp = 3000;
     for (const t of Object.values(s.towns)) t.owner = 0;
     const last = s.players.find((p) => p.id !== 0);
     for (const p of s.players) if (p.id !== 0 && p !== last) p.eliminated = true;

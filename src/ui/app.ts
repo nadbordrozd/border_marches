@@ -56,6 +56,7 @@ import { browserStorage, readSave, saveGame } from "./save.ts";
 import type { SaveStorage } from "./save.ts";
 import { installUiSounds, soundControl } from "./sound-control.ts";
 import { installTooltips, setTip } from "./tooltip.ts";
+import { touchDevice } from "./touch.ts";
 import "./game.css";
 // The town screen and its dialogs (bead bzc.275), over game.css's dialogs.
 import "./town.css";
@@ -87,6 +88,10 @@ export const SETUP_SIZES: readonly MapSize[] = ["S", "M", "L"];
 
 /** The setup screen's size when the address names none. */
 export const DEFAULT_SETUP_SIZE: MapSize = "M";
+
+/** The controls line beside New game on a tablet, which has no keys. */
+export const SETUP_TOUCH_HINT =
+  "Tap a cell to plan a path, tap it again to walk. Long-press anything for its card.";
 
 /**
  * The setup screen's Water (docs/design/NAVAL.md 8.1, bead bzc.155), after
@@ -805,20 +810,23 @@ function mainMenu(params: URLSearchParams): Promise<StartedGame> {
 
     // The sound settings sit in the header and the keys in the New game
     // bar, so the six faction cards and the bar fit 768 px (bead bzc.219).
-    const keys = el(
-      "div.gm-keys",
-      "Click a cell to plan a path, click again or ",
-      kbd("Space"),
-      " to walk. ",
-      kbd("E"),
-      " end turn, ",
-      kbd("H"),
-      " next hero, ",
-      kbd("T"),
-      " town, ",
-      kbd("?"),
-      " all keys.",
-    );
+    // A touch-first device reads its gestures there instead (bead bzc.285).
+    const keys = touchDevice()
+      ? el("div.gm-keys", SETUP_TOUCH_HINT)
+      : el(
+          "div.gm-keys",
+          "Click a cell to plan a path, click again or ",
+          kbd("Space"),
+          " to walk. ",
+          kbd("E"),
+          " end turn, ",
+          kbd("H"),
+          " next hero, ",
+          kbd("T"),
+          " town, ",
+          kbd("?"),
+          " all keys.",
+        );
     root.append(
       el(
         "div.gm-menu-box",

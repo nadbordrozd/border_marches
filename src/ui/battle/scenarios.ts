@@ -284,6 +284,43 @@ const SCENARIOS: Readonly<Record<string, Scenario>> = {
       fx.summon(SEEDLING, 12, { col: 11, row: 5 }, { side: "defender" });
     },
   },
+  // Tap controls (tests/ui/tablet-check.mjs, bead bzc.285), opened with
+  // active=a0: the Squires can strike the Ogres beside them from several
+  // hexes, neither stack dies of it and the Longbowmen have room to move.
+  // Hand-built with no AI steps, so balance and AI changes do not move it.
+  touch: {
+    terrain: "grass",
+    attacker: {
+      faction: "humans",
+      heroName: "Sir Aldric",
+      command: "swear-in",
+      commandC: 2,
+      itemActs: ["a-pinch-of-sand"],
+      stacks: [
+        ["squire", 200, 6, 5],
+        ["longbowman", 40, 1, 2],
+      ],
+    },
+    defender: {
+      faction: null,
+      heroName: null,
+      stacks: [["ogre", 25, 8, 5]],
+    },
+  },
+  // One blow from the result screen, opened with active=a0.
+  "last-blow": {
+    terrain: "grass",
+    attacker: {
+      faction: "humans",
+      heroName: "Sir Aldric",
+      stacks: [["squire", 200, 6, 5]],
+    },
+    defender: {
+      faction: null,
+      heroName: null,
+      stacks: [["goblin", 1, 8, 5]],
+    },
+  },
 };
 
 export function scenarioNames(): string[] {

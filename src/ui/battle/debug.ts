@@ -21,7 +21,9 @@
  *   speed=1|2|4    animation speed
  *   terrain=jungle battle ground
  *   scenario=realm|horde|restless  a hand-built v0.2 faction battle with a
- *                  hero's Command and item act (scenarios.ts)
+ *                  hero's Command and item act (scenarios.ts);
+ *                  scenario=touch|last-blow with steps=0&active=a0 is the
+ *                  tablet check's (tests/ui/tablet-check.mjs)
  *   active=a2      hand the turn to that stack
  *   do=steps       a screenshot script, e.g. do=key:1;hover:d0 (runScript)
  *   armies=humans,undead   a faction battle with heroes (debug-armies.ts);

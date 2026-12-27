@@ -178,7 +178,7 @@ import type { SiegePieceId } from "../../core/battle/index.ts";
 import { DeployPhase } from "./deploy.ts";
 import type { ActionIcon, BarAction, BarContext } from "./actions.ts";
 import { renderActPanel, renderActionBar, showActionTip } from "./actionbar.ts";
-import { BATTLE_KEYS, BATTLE_TOUCH, statusLine } from "./status.ts";
+import { BATTLE_TOUCH, battleKeys, statusLine } from "./status.ts";
 import type { ActHover, ActStatus, StatusLine, StatusMode } from "./status.ts";
 import { noTargetReason as spellNoTarget } from "./spell-targets.ts";
 import { iconElement } from "../icons.ts";
@@ -207,7 +207,7 @@ import {
   withHearten,
 } from "./targeting.ts";
 import type { ActMode, AfterChoice, Choice, ModeKind } from "./targeting.ts";
-import { fromLongPress, isTouch, touchCapable } from "../touch.ts";
+import { fromLongPress, isTouch, touchCapable, touchDevice } from "../touch.ts";
 import { TapConfirm, touchWords } from "../touch-input.ts";
 import "./battle.css";
 
@@ -2410,7 +2410,7 @@ class BattleScreen {
         el("div", "bm-help-title", "Battle keys"),
       );
     box.append(
-      helpTable(BATTLE_KEYS),
+      helpTable(battleKeys(touchDevice())),
       el(
         "div",
         "bm-dim bm-help-close",

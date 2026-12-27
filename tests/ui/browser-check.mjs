@@ -2,21 +2,29 @@
 // Scripted (not AI) browser check of the game loop, bead border_marches-xaj.10.
 //
 //   npx vite --port 6291 --strictPort &   (or any running dev/preview server)
-//   node tests/ui/browser-check.mjs [url] [screens-dir]
+//   node tests/ui/browser-check.mjs [url] [screens-dir] [town]
 //
 // Runs headless system Chrome (muted) through the Chrome DevTools Protocol:
 // new game (seed 4242, size S) -> walk to a pickup -> town: build, recruit ->
-// a hand-built save (hero 5 XP short of level 2, RULES_V2 3.2: 400) -> battle (opened, then
+// a hand-built save (hero 5 XP short of level 2, RULES_V2 3.2) -> battle (opened, then
 // auto-combat) -> level-up dialog. Saves 1440x900 screenshots of the
 // adventure, town, battle and level-up screens and prints a JSON summary.
 // Exits non-zero when a step fails.
+//
+// Pass `town` as the third argument to stop after the town: a new game, one
+// walk, one building, one recruit; no day ends, no AI plays and no battle is
+// fought. Without it the check plays on (AI turns for up to six days and a
+// whole auto-combat), so it is a play-through and runs only when authorised.
 import { spawn } from "node:child_process";
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { xpForLevel } from "../../src/core/game/progression.ts";
 
 const BASE = process.argv[2] ?? "http://localhost:6291/";
 const OUT = process.argv[3] ?? ".orchestration/screens/xaj10";
+const NEARLY_LEVEL_2 = xpForLevel(2) - 5;
+const TOWN_ONLY = process.argv[4] === "town";
 const CHROME =
   process.env.CHROME ??
   "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
@@ -227,11 +235,12 @@ async function main() {
   const s3 = await game("state()");
   const before = s2.heroes[0].army.reduce((n, s) => n + (s?.count ?? 0), 0);
   const after = s3.heroes[0].army.reduce((n, s) => n + (s?.count ?? 0), 0);
-  const garrison = s3.towns[townId].garrison.reduce(
-    (n, s) => n + (s?.count ?? 0),
-    0,
-  );
-  if (after + garrison <= before) throw new Error("recruit did not happen");
+  const garrisonOf = (s) =>
+    s.towns[townId].garrison.reduce((n, g) => n + (g?.count ?? 0), 0);
+  const garrison = garrisonOf(s3);
+  // The town starts with a garrison: count it on both sides.
+  if (after + garrison <= before + garrisonOf(s2))
+    throw new Error("recruit did not happen");
   step(`recruited: army ${before} -> ${after}, garrison ${garrison}`);
   // The Recruit dialog stays open for the next creature: close it, then
   // the town.
@@ -244,6 +253,10 @@ async function main() {
     "window.dispatchEvent(new KeyboardEvent('keydown', {key: 'Escape'}))",
   );
   await waitFor("!document.querySelector('.gm-town')", "town closed");
+  if (TOWN_ONLY) {
+    step("stopped after the town: no turn ended, no battle fought");
+    return;
+  }
 
   // 4. End the day (auto-save), then a hand-built save: 5 XP short of level 2.
   await game("key('e')");
@@ -254,7 +267,7 @@ async function main() {
   await evaluate(`(() => {
     const raw = JSON.parse(localStorage.getItem('border-marches.save'));
     if (raw.state.day !== 2) throw new Error('save is not day 2');
-    raw.state.heroes[0].xp = 395;
+    raw.state.heroes[0].xp = ${NEARLY_LEVEL_2};
     localStorage.setItem('border-marches.save', JSON.stringify(raw));
   })()`);
   url.search = "";
@@ -265,7 +278,7 @@ async function main() {
   }
   await waitFor("window.__bmGame", "adventure screen");
   await idle();
-  step("continued the saved game (hero XP 395)");
+  step(`continued the saved game (hero XP ${NEARLY_LEVEL_2})`);
 
   // 5. Battle: walk to a monster over up to 6 days.
   let fought = false;

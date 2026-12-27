@@ -67,6 +67,36 @@
     padding: 4px 6px;
   }
 
+  /* The setup (bead bzc.285): its Options fold is a target too, and its
+     taller header buttons leave the columns less of the screen, so New game
+     still shows without scrolling the page. (This file loads before
+     game.css, hence the longer selectors.) */
+  .gm-new-bar .gm-options summary {
+    align-items: center;
+    min-height: 44px;
+    box-sizing: border-box;
+  }
+
+  .gm-menu .gm-new-cols {
+    --gm-menu-chrome: 214px;
+  }
+
+  @media (max-height: 800px) {
+    .gm-menu > .gm-menu-box {
+      gap: 8px;
+      padding-top: 8px;
+      padding-bottom: 8px;
+    }
+  }
+
+  /* A small tablet's status line: "long-press" is a long word. */
+  @media (max-width: 1100px) {
+    .gm-hint-line.gm-hint-none .gm-hint-text {
+      font-size: 11px;
+      -webkit-line-clamp: 3;
+    }
+  }
+
   /* Scrolling panels keep their scroll to themselves. */
   .gm-dialog,
   .gm-dialog-body,
@@ -80,7 +110,8 @@
 #bm-rotate {
   position: fixed;
   inset: 0;
-  z-index: 1000;
+  /* Over every card and tooltip (theme.css, 2000). */
+  z-index: 3000;
   display: none;
   align-items: center;
   justify-content: center;

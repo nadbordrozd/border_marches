@@ -503,7 +503,8 @@ export function openTownScreen(host: TownHost, townId: string): Promise<void> {
                 : `${todo.text}.`,
               el(
                 "div.gm-tip-line.gm-tip-dim",
-                "Each town can raise one building a day.",
+                // Not "raise": that is a battle keyword, and its card would open.
+                "Each town can build once a day.",
               ),
             ]),
           run: () => openBuild(),
