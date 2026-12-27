@@ -214,4 +214,54 @@ export const DEEPFORGE_PANORAMA: PanoramaLayout = {
       plot: [652, 323, 53, 20],
     },
   ],
+  // Steam from the stacks, lit furnaces and the hovering Gyrocopter.
+  life: {
+    smoke: { tones: ["#eaedea", "#c3d6d8", "#a8afb2"], lean: 10 },
+    dust: ["#c3d6d8", "#a8afb2"],
+    sprites: {
+      tavern: { smoke: [[45, 9, 1]], stillSmoke: [[43, 0, 13, 7]] },
+      "town-hall": {
+        smoke: [[67, 9, 1]],
+        glows: [[23, 56, 13, 17]],
+      },
+      "city-hall": {
+        smoke: [[67, 8, 1]],
+        stillSmoke: [
+          [34, 3, 11, 7],
+          [66, 0, 11, 6],
+        ],
+      },
+      "boiler-works": { smoke: [[72, 11, 1.7]], stillSmoke: [[62, 0, 38, 11]] },
+      "the-great-boiler": {
+        smoke: [[47, 5, 1.4]],
+        stillSmoke: [[57, 0, 22, 10]],
+        glows: [[54, 70, 18, 20]],
+      },
+      "rivet-forge": {
+        smoke: [[34, 10, 1]],
+        stillSmoke: [[31, 0, 13, 8]],
+        glows: [[21, 33, 12, 11]],
+      },
+      "great-foundry": {
+        smoke: [[34, 1, 1.3]],
+        glows: [
+          [4, 62, 16, 31],
+          [11, 27, 8, 11],
+          [31, 27, 8, 13],
+          [8, 45, 8, 10],
+          [31, 47, 9, 12],
+          [45, 47, 8, 11],
+          [55, 46, 7, 11],
+          [30, 73, 12, 8],
+        ],
+      },
+      "gyro-hangar": {
+        floats: [43, 0, 55, 38],
+        rotors: [
+          [43, 4, 24, 11],
+          [67, 0, 30, 9],
+        ],
+      },
+    },
+  },
 };

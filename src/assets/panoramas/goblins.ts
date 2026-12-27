@@ -219,4 +219,34 @@ export const HORDE_PANORAMA: PanoramaLayout = {
       plot: [60, 239, 32, 12],
     },
   ],
+  // Fires, stovepipe smoke and the evening light on the creek.
+  life: {
+    water: [
+      {
+        boxes: [
+          [0, 266, 66, 50],
+          [40, 280, 95, 60],
+        ],
+        body: ["#a3813e", "#e7934d"],
+        glint: ["#f5e2cc", "#e7934d"],
+        flow: [0.6, 0.3],
+        glints: 9,
+        blinks: 30,
+      },
+    ],
+    smoke: { tones: ["#c8aa81", "#967e68", "#716055"], lean: 8 },
+    dust: ["#d8964f", "#c88148"],
+    sprites: {
+      tavern: { smoke: [[55, 6, 1]] },
+      "powder-shed": { smoke: [[86, 1, 1]], glows: [[57, 62, 9, 9]] },
+      lighthouse: { flames: [[9, 0, 18, 18]] },
+      "pitch-vats": {
+        glows: [
+          [11, 19, 23, 17],
+          [33, 27, 22, 17],
+        ],
+      },
+      "hex-hut": { flames: [[12, 29, 9, 13]] },
+    },
+  },
 };

@@ -3,6 +3,7 @@
 // (bake, validate) and town-painted.mjs (outputs).
 import { alphaBounds, applyEdits, crop, downscale, flipX, keyColour, pad, plate, scaleNearest, stretchRows } from "./png.mjs";
 import { workEarth } from "./town-earth.mjs";
+import { lampGlow } from "./town-lamps.mjs";
 import { skyAbove, thinMist } from "./town-night.mjs";
 
 export const STEPS = {
@@ -15,6 +16,7 @@ export const STEPS = {
   flipX: (r) => flipX(r),
   stretchRows: (r, s) => stretchRows(r, s),
   earth: (r, s) => workEarth(r, s),
+  lampGlow: (r, s) => lampGlow(r, s),
   skyAbove: (r, s) => skyAbove(r, s),
   thinMist: (r, s) => thinMist(r, s),
   key: (r, s) => keyColour(r, s),

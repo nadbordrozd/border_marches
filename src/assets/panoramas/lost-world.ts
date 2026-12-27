@@ -221,4 +221,52 @@ export const LOST_WORLD_PANORAMA: PanoramaLayout = {
       plot: [412, 321, 22, 10],
     },
   ],
+  // The waterfall and river, the smoking volcano, and fires.
+  life: {
+    water: [
+      {
+        boxes: [
+          [250, 200, 215, 150],
+          [446, 184, 40, 20],
+        ],
+        body: ["#14c19a", "#0fa090", "#087f7c"],
+        glint: ["#c5f4e7", "#14c19a"],
+        flow: [-0.8, 0.5],
+        glints: 18,
+        blinks: 70,
+      },
+      {
+        boxes: [[458, 116, 28, 72]],
+        body: ["#0fa090", "#14c19a"],
+        glint: ["#c5f4e7", "#087f7c"],
+        flow: [0, 3],
+        glints: 26,
+        blinks: 0,
+        falls: true,
+      },
+    ],
+    plume: {
+      box: [300, 0, 120, 54],
+      tones: ["#ac96ab", "#cba3ac", "#eeb2af", "#fac2a1"],
+      path: [
+        [317, 55],
+        [317, 38],
+        [315, 28],
+        [330, 13],
+        [352, 4],
+        [400, -6],
+      ],
+    },
+    smoke: { tones: ["#efe0f3", "#efe0f3", "#c3c1d8"], lean: 6 },
+    dust: ["#ac7750", "#8a5c43"],
+    sprites: {
+      lighthouse: { flames: [[12, 0, 24, 23]] },
+      cave: { flames: [[46, 50, 24, 25]] },
+      tavern: { flames: [[7, 64, 16, 11]] },
+      "the-hot-springs": {
+        smoke: [[54, 33, 2]],
+        stillSmoke: [[38, 0, 34, 30]],
+      },
+    },
+  },
 };

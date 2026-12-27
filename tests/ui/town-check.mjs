@@ -5,6 +5,7 @@
 //
 //   node tests/ui/town-check.mjs [--out=<dir>] [--size=1280x800,1440x900]
 //                                [--only=start,build]   (shots by prefix)
+//                                [--part=life]   (the moving parts alone)
 //
 // Headless system Chrome, muted (--mute-audio, ?mute=1), its own Vite,
 // profile and DevTools port. At every size, of every state: nothing
@@ -20,6 +21,11 @@
 // of each painted town, inland and on the coast, with and without a hero,
 // town-<id>-{start,full}[-coast][-hero]: no building, sign or count is cut
 // at the picture's edges.
+// The moving parts of every painted town (bead bzc.283): they run, cost less
+// than 2 ms of script a frame, and stand still under a dialog, in a hidden
+// tab, with either setting off and after the town is left. With --part=life,
+// also 8 frames of each half a second apart (life-<id>.png, a strip of the
+// places in LIFE_CROPS) and the whole town (life-<id>-full).
 // Prints one JSON line; exits non-zero on a page error or a failed check.
 import { spawn } from "node:child_process";
 import {
@@ -34,6 +40,12 @@ import { createServer } from "node:net";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import {
+  blank,
+  composite,
+  decodePng,
+  encodePng,
+} from "../../tools/art/lib/png.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
 const flags = {};
@@ -492,6 +504,120 @@ async function panoramaClicks() {
   await sleep(200);
 }
 
+/** Where each town moves, in land pixels: the strip's crop. */
+const LIFE_CROPS = {
+  humans: [570, 262, 214, 90],
+  undead: [70, 118, 210, 118],
+  goblins: [0, 180, 400, 160],
+  candy: [0, 170, 420, 180],
+  dwarves: [40, 40, 240, 290],
+  "lost-world": [290, 0, 220, 330],
+};
+
+/** The moving parts: running, cheap, and still when they should be. */
+async function movingTowns() {
+  const stats = () =>
+    evaluate(
+      "import('/src/ui/town-life.ts').then((m) => ({ ...m.lifeStats }))",
+    );
+  /** Frames drawn in a while, and the script time of one. */
+  const count = async (ms) => {
+    const a = await stats();
+    await sleep(ms);
+    const b = await stats();
+    const frames = b.frames - a.frames;
+    return { frames, ms: frames === 0 ? 0 : (b.totalMs - a.totalMs) / frames };
+  };
+  const still = async (what) => {
+    await sleep(200);
+    const { frames } = await count(700);
+    check(frames === 0, `${what} ${W}x${H}: ${frames} frames drawn`);
+  };
+  const setting = (call) =>
+    evaluate(`import('/src/ui/motion.ts').then((m) => { m.${call}; })`);
+  /** Land pixels of the living canvases that are not blank. */
+  const drawn = () =>
+    evaluate(`[...document.querySelectorAll('.gm-pano-life')].filter((c) => {
+      const d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data;
+      for (let i = 3; i < d.length; i += 4) if (d[i] > 0) return true;
+      return false;
+    }).length`);
+  const everything =
+    "p.resources = { gold: 60000, wood: 90, ore: 90, essence: 90 }; all(tree.order);";
+  const costs = {};
+  for (const f of FACTIONS) {
+    await open(f, everything, 700);
+    const { frames, ms } = await count(2000);
+    costs[f] = Number(ms.toFixed(2));
+    check(
+      frames >= 6 && frames <= 16 && ms < 2,
+      `${f} ${W}x${H}: ${frames} frames in 2 s, ${ms.toFixed(2)} ms each`,
+    );
+    if (flags.part === "life") await strip(f);
+  }
+  console.log(`- life ${W}x${H}, ms a frame: ${JSON.stringify(costs)}`);
+  await key("b");
+  await still("under the Build dialog");
+  await key("b");
+  check((await count(700)).frames > 0, "it goes on when the dialog closes");
+  await key("r");
+  await still("under the Recruit dialog");
+  check((await drawn()) > 0, "the last frame stays under a dialog");
+  await key("Escape");
+  const hide = (hidden) =>
+    evaluate(`(() => {
+      Object.defineProperty(document, 'hidden', { configurable: true, get: () => ${hidden} });
+      document.dispatchEvent(new Event('visibilitychange'));
+    })()`);
+  await hide(true);
+  await still("in a hidden tab");
+  await hide(false);
+  check((await count(700)).frames > 0, "it goes on when the tab is back");
+  for (const [off, on] of [
+    ["setMotionPref('reduced')", "setMotionPref('auto')"],
+    ["setTerrainMotionPref(false)", "setTerrainMotionPref(true)"],
+  ]) {
+    await setting(off);
+    await still(off);
+    check((await drawn()) === 0, `${off}: the painting alone is left`);
+    await setting(on);
+    check((await count(700)).frames > 0, `it goes on after ${on}`);
+  }
+  await send("Emulation.setEmulatedMedia", {
+    features: [{ name: "prefers-reduced-motion", value: "reduce" }],
+  });
+  await still("with the system's reduced motion");
+  await send("Emulation.setEmulatedMedia", { features: [] });
+  await closeTown();
+  await still("after the town is left");
+}
+
+/** Eight frames of a town's moving places, and the whole town. */
+async function strip(f) {
+  const [x, y, w, h] = LIFE_CROPS[f];
+  const clip = await evaluate(`(() => {
+    const r = document.querySelector('.gm-pano-world').getBoundingClientRect();
+    const px = parseFloat(document.querySelector('.gm-pano-world').style.getPropertyValue('--gm-land-px'));
+    return { x: Math.max(r.x + ${x} * px, 0), y: Math.max(r.y + ${y} * px, 0), width: ${w} * px, height: ${h} * px, scale: 1 };
+  })()`);
+  const frames = [];
+  for (let i = 0; i < 8; i++) {
+    const r = await send("Page.captureScreenshot", { format: "png", clip });
+    frames.push(decodePng(Buffer.from(r.data, "base64")));
+    await sleep(430);
+  }
+  const { width, height } = frames[0];
+  const sheet = blank(4 * width + 12, 2 * height + 4, [255, 255, 255, 255]);
+  frames.forEach((frame, i) =>
+    composite(sheet, frame, (i % 4) * (width + 4), (i >> 2) * (height + 4)),
+  );
+  const file = join(OUT, `life-${f}-${W}x${H}.png`);
+  writeFileSync(file, encodePng(sheet));
+  shots.push(file);
+  console.log(`- ${file}`);
+  await shot(`life-${f}-full`);
+}
+
 async function dryTowns() {
   // Day 1: what a new player sees.
   await sleep(2500); // the map's own "Day 1" toast has gone
@@ -682,6 +808,15 @@ async function main() {
   BASE = await startServer();
   await startChrome();
   await resize(...SIZES[0]);
+  if (flags.part === "life") {
+    // On the coast: every building, the harbour too.
+    await load(true);
+    for (const size of SIZES) {
+      await resize(...size);
+      await movingTowns();
+    }
+    return;
+  }
   await load(false);
   for (const size of SIZES) {
     await resize(...size);
@@ -698,6 +833,7 @@ async function main() {
     await resize(...size);
     await navalTowns();
     await paintedTowns(true);
+    await movingTowns();
   }
 }
 

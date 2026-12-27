@@ -509,6 +509,41 @@ building's own roof. The town's bottom bar keeps the box at 2.2 to 2.4
 all six towns, at the start and full, inland and coastal, with and without a
 hero, at 1280 x 800, 1440 x 900 and 1920 x 1080.
 
+### Moving parts (bzc.283)
+
+Code only, no art: a layout's `life` (`src/assets/panoramas/<faction>.ts`)
+says what moves, `src/assets/panorama-life.ts` draws a frame from the painted
+pixels, `src/ui/town-life.ts` keeps the time (7 frames a second).
+
+| Town            | What moves                                                              |
+| --------------- | ----------------------------------------------------------------------- |
+| Realm           | river, Tavern smoke, a few birds                                        |
+| Restless        | moonlit river, mist, a few bats                                         |
+| Horde           | creek, stovepipe smoke, fires                                           |
+| Candy Kingdom   | syrup river, chimney smoke, the floating Sugarplum                      |
+| Deepforge       | steam, furnace glow, the hovering Gyrocopter                            |
+| Lost World      | waterfall and river, volcano plume and hot-spring steam, fires          |
+
+- Two or three effects a town, in whole land pixels, in the painting's own
+  colours. The hammer signs and counts must stay the loudest things: they and
+  the nearer buildings always lie over the moving parts.
+- Water is found by its painted colours (`body`) inside `boxes`; smoke needs a
+  chimney really on the sprite (`smoke: [x, y, size]` in sprite pixels) and
+  rises only while that building stands. Smoke painted on a sprite is listed
+  in `stillSmoke` and taken off while the real one rises.
+- It stands still under a dialog and in a hidden tab. "Animated terrain" off or
+  reduced motion shows the bare painting.
+- No drifting clouds: sky, clouds and peaks are one finished painting, and
+  moving a part of it smears the rest.
+- A building raised just now drops in (`gm-pano-raised`, `town-panorama.css`)
+  and lands in a puff of dust (`dust`, the plot's colours).
+- Judge motion from frames: `node tools/art/town-life-strip.mjs --faction
+  <f> --crop x,y,w,h` (no browser), or `node tests/ui/town-check.mjs
+  --part=life` (the real screen, with the cost of a frame).
+- Lantern light painted as flat patches: the `lampGlow` output step
+  (`tools/art/lib/town-lamps.mjs`, the Deepforge) takes them off and lays
+  soft pools.
+
 ## First sprites of a town panorama (bzc.265 to bzc.273)
 
 The town screen is one empty landscape per faction with a transparent sprite

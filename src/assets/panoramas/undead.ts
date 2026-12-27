@@ -223,4 +223,39 @@ export const RESTLESS_PANORAMA: PanoramaLayout = {
       y: 328,
     },
   ],
+  // The moonlit river, mist in the hollows and now and then a few bats.
+  life: {
+    water: [
+      {
+        boxes: [
+          [115, 124, 110, 122],
+          [50, 272, 110, 86],
+        ],
+        body: ["#26326b", "#9690b1", "#7c7ba5", "#b4b5d7"],
+        glint: ["#f4f0dc", "#9690b1"],
+        flow: [-0.15, 0.2],
+        glints: 20,
+        blinks: 60,
+      },
+    ],
+    mist: {
+      colour: "#9690b1",
+      banks: [
+        [84, 158, 46, 8],
+        [208, 196, 30, 6],
+        [430, 143, 34, 6],
+        [398, 188, 32, 6],
+      ],
+    },
+    flock: {
+      shape: "bat",
+      colour: "#140c2b",
+      box: [0, 8, 784, 80],
+      count: 5,
+      speed: 3,
+      rest: 200,
+    },
+    dust: ["#7f6d79", "#6e5c6a"],
+    sprites: {},
+  },
 };

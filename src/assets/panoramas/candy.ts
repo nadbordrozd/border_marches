@@ -218,4 +218,29 @@ export const CANDY_PANORAMA: PanoramaLayout = {
       y: 333,
     },
   ],
+  // The syrup river, sugary chimney smoke and the hovering Sugarplum.
+  life: {
+    water: [
+      {
+        boxes: [
+          [0, 276, 100, 52],
+          [72, 298, 118, 60],
+        ],
+        body: ["#dc5c8f", "#faa3c1", "#b6386e", "#fff1e4", "#e87a9a"],
+        glint: ["#fffaf4", "#faa3c1"],
+        foam: "#fbdaa5",
+        flow: [0.8, 0.35],
+        glints: 14,
+        blinks: 80,
+      },
+    ],
+    smoke: { tones: ["#fffaf4", "#ffd7e6", "#e6b8d8"], lean: 7 },
+    dust: ["#fff1e4", "#fbdaa5"],
+    sprites: {
+      tavern: { smoke: [[55, 11, 1]], stillSmoke: [[55, 0, 6, 6]] },
+      "gingerbread-house": { smoke: [[28, 3, 1.3]] },
+      "bread-oven": { smoke: [[23, 10, 1]], stillSmoke: [[20, 0, 14, 6]] },
+      "sugarplum-bower": { floats: [60, 0, 35, 34] },
+    },
+  },
 };

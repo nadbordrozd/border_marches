@@ -23,6 +23,7 @@
  * building's, `landView` stands it on the layout's `landCrop`.
  */
 import type { ImageAsset } from "./manifest";
+import type { TownLife } from "./panorama-life.ts";
 import type { ShadowColour } from "./panorama-shadow.ts";
 import type { TownArtFaction } from "./town-buildings";
 import { CANDY_PANORAMA } from "./panoramas/candy.ts";
@@ -111,6 +112,8 @@ export interface PanoramaLayout {
   /** Panorama sprites and their sizes (the derived files). */
   readonly sprites: Readonly<Record<string, readonly [number, number]>>;
   readonly slots: readonly PanoramaSlot[];
+  /** What moves in the picture (bead bzc.283); nothing when left out. */
+  readonly life?: TownLife;
 }
 
 /** The factions with a panorama town screen. */

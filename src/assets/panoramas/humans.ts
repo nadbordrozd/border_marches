@@ -213,4 +213,28 @@ export const REALM_PANORAMA: PanoramaLayout = {
       plot: [712, 277, 36, 14],
     },
   ],
+  // The river, the Tavern's chimney and now and then a few birds.
+  life: {
+    water: [
+      {
+        boxes: [[545, 284, 239, 72]],
+        body: ["#6f7491", "#4a4e66", "#b2b7c5", "#97969b"],
+        glint: ["#e8f1f5", "#b2b7c5"],
+        flow: [-1.2, 0.45],
+        glints: 26,
+        blinks: 90,
+      },
+    ],
+    flock: {
+      shape: "bird",
+      colour: "#66554e",
+      box: [0, 6, 784, 70],
+      count: 4,
+      speed: 2,
+      rest: 180,
+    },
+    smoke: { tones: ["#f7ecdf", "#b2b7c5", "#97969b"], lean: 9 },
+    dust: ["#cb9970", "#a77547"],
+    sprites: { tavern: { smoke: [[55, 3, 1]] } },
+  },
 };

@@ -48,7 +48,6 @@ import { RESOURCE_IDS } from "../data/economy.ts";
 import { buildingDef, findFaction, townTree } from "../data/factions.ts";
 import { HARBOUR_SHIPYARD } from "../data/naval.ts";
 import type { BuildingId, CreatureId } from "../data/types.ts";
-import { bump } from "./anim.ts";
 import { costView, el, img, imageUrl, kbd, keyButton, toast } from "./dom.ts";
 import { guildLevels, guildView } from "./guild-learning.ts";
 import { openHeroScreen } from "./hero-screen.ts";
@@ -194,6 +193,8 @@ export function openTownScreen(host: TownHost, townId: string): Promise<void> {
     let closeBuild: (() => void) | null = null;
     /** The open Recruit dialog's R key, else null. */
     let recruiting: RecruitControls | null = null;
+    /** The building being raised, while the town is drawn with it. */
+    let raised: BuildingId | null = null;
     // A one-shot of the faction's town life as the screen opens.
     const ambience = townCue(host.state().towns[townId]?.faction);
     if (ambience !== null) playSound(ambience);
@@ -269,14 +270,13 @@ export function openTownScreen(host: TownHost, townId: string): Promise<void> {
 
     const doBuild = (id: BuildingId): void => {
       const result = build(host.state(), townId, id);
-      if (!run(result)) return;
+      // The new building drops into place where it stands.
+      raised = id;
+      const ok = run(result);
+      raised = null;
+      if (!ok) return;
       playSound("build");
-      // The new building flashes gold and settles where it stands.
       fxEvent("ui.build.complete");
-      for (const node of root.querySelectorAll(
-        `.gm-pano-piece[data-building="${id}"]`,
-      ))
-        bump(node, "gm-just-built");
       // A guild level built while a hero is in town: its new pages.
       const owner = host.state().towns[townId]?.owner ?? null;
       if (result.ok && owner !== null)
@@ -418,6 +418,7 @@ export function openTownScreen(host: TownHost, townId: string): Promise<void> {
               })),
               onPickPlot: openBuild,
               badge: (b) => dwellingBadge(town, b),
+              raised,
             }),
       );
     };

@@ -15,7 +15,20 @@
  * plate; its card (`tip`) follows once the pointer rests. With `plots`,
  * the empty plots are live too: a hammer sign stands where the town can
  * build, and hover shows the building to come as a ghost on its plot.
+ *
+ * The layout's moving parts (`life`, bead bzc.283) are canvases between the
+ * pieces: what moves on the land lies under every building, a chimney's
+ * smoke right over its own, and the signs and pennants over all of it.
+ * src/ui/town-life.ts keeps the time.
  */
+import {
+  dustLayer,
+  landLayers,
+  livingSprite,
+  smokeLayer,
+  type LifeLayer,
+  type LivingSprite,
+} from "../assets/panorama-life.ts";
 import { castShadows, SHADOW_RGB } from "../assets/panorama-shadow.ts";
 import {
   PLOT_SIGN,
@@ -34,7 +47,9 @@ import {
 import { assetByKey } from "../assets/manifest.ts";
 import { buildingDef } from "../data/factions.ts";
 import { el, img, imageUrl } from "./dom.ts";
+import { reducedMotion } from "./motion.ts";
 import { hideTip, moveTip, showTipAt, type TipContent } from "./tooltip.ts";
+import { imagePixels, startTownLife, type LifeCanvas } from "./town-life.ts";
 
 /** Whether a plot's building can be built today, and if not, why. */
 export type PlotState = "can" | "short" | "locked";
@@ -68,10 +83,13 @@ export interface PanoramaViewOptions {
   readonly onPickPlot?: (building: string) => void;
   /** A short count on a pennant over a building, or null for none. */
   readonly badge?: (building: string) => string | null;
+  /** The building raised just now: it drops into place in a puff of dust. */
+  readonly raised?: string | null;
 }
 
 /** A sprite and where it stands, in panorama pixels. */
 interface Sprite {
+  readonly key: string;
   readonly source: HTMLImageElement;
   readonly left: number;
   readonly top: number;
@@ -87,6 +105,10 @@ interface Target extends Sprite {
   readonly node: HTMLCanvasElement;
   /** Opaque pixels, row by row, once the image is read (else the box). */
   mask: Uint8Array | null;
+  /** The sprite as it moves: its frames, and the canvas they are put on. */
+  living?: { readonly sprite: LivingSprite; readonly sheet: HTMLCanvasElement };
+  /** Whether `living` is shown instead of the painted sprite. */
+  alive?: boolean;
   readonly plot?: PanoramaPlot;
   /** The empty ground that answers for the plot; null beside a building. */
   readonly area?: PlotArea | null;
@@ -109,6 +131,8 @@ const CARD_MS = 420;
  * keep 24 px of foreground to spare.
  */
 const CUT_TOP = 0.25;
+/** A cast shadow this deep (of 255) dims the water's glints. */
+const IN_SHADE = 40;
 
 const PLOT_WORDS: Readonly<Record<PlotState, string>> = {
   can: "Click to build",
@@ -155,23 +179,31 @@ function whenLoaded(image: HTMLImageElement, then: () => void): void {
 const pct = (v: number, of: number): string => `${(v / of) * 100}%`;
 
 /** `sprite` in one flat colour, on a canvas with the rim round it. */
-function silhouette(sprite: Sprite, colour: string): HTMLCanvasElement | null {
+function silhouette(
+  sprite: Sprite,
+  source: CanvasImageSource,
+  colour: string,
+): HTMLCanvasElement | null {
   const canvas = sheet(sprite.w + 2 * RIM, sprite.h + 2 * RIM);
   const ctx = canvas?.getContext("2d") ?? null;
   if (canvas === null || ctx === null) return null;
-  ctx.drawImage(sprite.source, RIM, RIM);
+  ctx.drawImage(source, RIM, RIM);
   ctx.globalCompositeOperation = "source-in";
   ctx.fillStyle = colour;
   ctx.fillRect(0, 0, canvas.width, canvas.height);
   return canvas;
 }
 
-/** Draws a sprite at `scale` on its rimmed canvas, outlined when hot. */
+/**
+ * Draws a sprite at `scale` on its rimmed canvas, outlined when hot; `source`
+ * is its image, or a frame of it.
+ */
 function paintSprite(
   node: HTMLCanvasElement,
   sprite: Sprite,
   scale: number,
   hot: boolean,
+  source: CanvasImageSource = sprite.source,
 ): void {
   if (typeof node.getContext !== "function") return;
   if (!sprite.source.complete || sprite.source.naturalWidth === 0) return;
@@ -191,7 +223,7 @@ function paintSprite(
       [2, GOLD_EDGE],
       [1, GOLD],
     ] as const) {
-      const flat = silhouette(sprite, colour);
+      const flat = silhouette(sprite, source, colour);
       if (flat === null) break;
       for (let dy = -reach; dy <= reach; dy += 1)
         for (let dx = -reach; dx <= reach; dx += 1)
@@ -199,7 +231,7 @@ function paintSprite(
             ctx.drawImage(flat, dx * scale, dy * scale, w, h);
     }
   ctx.drawImage(
-    sprite.source,
+    source,
     RIM * scale,
     RIM * scale,
     sprite.w * scale,
@@ -269,6 +301,7 @@ export function townPanoramaView(opts: PanoramaViewOptions): HTMLElement {
     // A 64 px town-screen sprite stands 2 px above its canvas foot.
     const lift = key.startsWith("building-") ? 2 : 0;
     return {
+      key,
       source: img(key),
       left: Math.round(x - asset.w / 2),
       top: y - asset.h + lift,
@@ -289,10 +322,18 @@ export function townPanoramaView(opts: PanoramaViewOptions): HTMLElement {
   /** Buildings and ghosts with their bottom rows, to stack back to front. */
   const layers: { readonly y: number; readonly node: HTMLElement }[] = [];
   const paint = (t: Target): void => {
-    paintSprite(t.node, t, zoom, t === hot);
+    paintSprite(
+      t.node,
+      t,
+      zoom,
+      t === hot,
+      t.alive === true ? t.living?.sheet : undefined,
+    );
     if (t.ghost !== undefined)
       paintSprite(t.ghost.node, t.ghost.sprite, zoom, t === hot);
   };
+  /** The cast shadows, once the land is painted. */
+  let shade: Uint8ClampedArray | null = null;
   const paintLand = (): void => {
     if (typeof landNode.getContext !== "function") return;
     if (!landImage.complete || landImage.naturalWidth === 0) return;
@@ -303,7 +344,7 @@ export function townPanoramaView(opts: PanoramaViewOptions): HTMLElement {
     const out = landNode.getContext("2d");
     if (flat === null || ctx === null || out === null) return;
     ctx.drawImage(landImage, 0, 0);
-    const shade = castShadows(
+    shade ??= castShadows(
       size.w,
       size.h,
       targets.filter((t) => t.kind === "building"),
@@ -318,6 +359,35 @@ export function townPanoramaView(opts: PanoramaViewOptions): HTMLElement {
     if (over !== null) ctx.drawImage(over, 0, 0);
     out.imageSmoothingEnabled = false;
     out.drawImage(flat, 0, 0, landNode.width, landNode.height);
+  };
+
+  // ----------------------------------------------------- the moving parts
+  const { life } = layout;
+  const spriteKey = `panorama-${layout.faction}-`;
+  const moving: LifeCanvas[] = [];
+  /** A layer's canvas, its box at (left, top) of the land. */
+  const lifeCanvas = (layer: LifeLayer, left = 0, top = 0): LifeCanvas => {
+    const [x, y, w, h] = layer.box;
+    const node = el("canvas.gm-pano-life");
+    node.style.left = pct(left + x, size.w);
+    node.style.top = pct(top + y, size.h);
+    node.style.width = pct(w, size.w);
+    node.style.height = pct(h, size.h);
+    return { layer, node };
+  };
+  /** The living sprites at a frame, or as painted. */
+  const paintLiving = (tick: number | null): void => {
+    for (const t of targets) {
+      if (t.living === undefined) continue;
+      const data = tick === null ? null : t.living.sprite.frame(tick);
+      if (data !== null)
+        t.living.sheet
+          .getContext("2d")
+          ?.putImageData(new ImageData(data, t.w, t.h), 0, 0);
+      else if (t.alive === (tick !== null)) continue;
+      t.alive = tick !== null;
+      paint(t);
+    }
   };
 
   const scene = panoramaScene(layout, opts.built, {
@@ -336,6 +406,15 @@ export function townPanoramaView(opts: PanoramaViewOptions): HTMLElement {
       mask: null,
     });
     layers.push({ y: piece.y, node });
+    if (life === undefined || !piece.key.startsWith(spriteKey)) continue;
+    const smoke = smokeLayer(life, piece.key.slice(spriteKey.length));
+    if (smoke === null) continue;
+    const canvas = {
+      ...lifeCanvas(smoke, sprite.left, sprite.top),
+      fresh: piece.building === opts.raised && !reducedMotion(),
+    };
+    moving.push(canvas);
+    layers.push({ y: piece.y, node: canvas.node });
   }
 
   // The plots: a sign over the buildings and, on empty ground, a ghost.
@@ -406,12 +485,62 @@ export function townPanoramaView(opts: PanoramaViewOptions): HTMLElement {
   for (const t of targets) {
     whenLoaded(t.source, () => {
       t.mask = alphaMask(t.source, t.w, t.h);
+      if (life !== undefined && t.key.startsWith(spriteKey)) {
+        const pixels = imagePixels(t.key, t.source, t.w, t.h);
+        const sprite =
+          pixels === null
+            ? null
+            : livingSprite(life, t.key.slice(spriteKey.length), pixels);
+        const canvas = sprite === null ? null : sheet(t.w, t.h);
+        if (sprite !== null && canvas !== null)
+          t.living = { sprite, sheet: canvas };
+      }
       paint(t);
     });
     if (t.ghost !== undefined)
       whenLoaded(t.ghost.sprite.source, () => paint(t));
   }
-  whenLoaded(landImage, paintLand);
+  whenLoaded(landImage, () => {
+    paintLand();
+    const land =
+      life === undefined
+        ? null
+        : imagePixels(`${spriteKey}panorama`, landImage, size.w, size.h);
+    if (life === undefined || land === null) return;
+    const under = landLayers(
+      life,
+      land,
+      (x, y) => (shade?.[y * size.w + x] ?? 0) > IN_SHADE,
+    ).map((layer) => lifeCanvas(layer));
+    landNode.after(...under.map((l) => l.node));
+    moving.push(...under);
+  });
+
+  // A building raised just now drops in; its dust follows.
+  const raised = reducedMotion()
+    ? undefined
+    : targets.find((t) => t.kind === "building" && t.building === opts.raised);
+  let dust: LifeCanvas | null = null;
+  if (raised !== undefined) {
+    raised.node.classList.add("gm-pano-raised");
+    raised.node.addEventListener("animationend", () =>
+      raised.node.classList.remove("gm-pano-raised"),
+    );
+    if (life !== undefined) {
+      dust = lifeCanvas(dustLayer(life.dust, raised), raised.left, raised.top);
+      raised.node.after(dust.node);
+    }
+  }
+  const alive =
+    life === undefined
+      ? null
+      : startTownLife({
+          view,
+          layers: moving,
+          dust,
+          zoom: () => zoom,
+          sprites: paintLiving,
+        });
 
   // ------------------------------------------------------------- the fit
   let fitted = { scale: 1, left: 0, top: 0 };
@@ -422,12 +551,14 @@ export function townPanoramaView(opts: PanoramaViewOptions): HTMLElement {
     world.style.height = `${size.h * fitted.scale}px`;
     world.style.left = `${fitted.left}px`;
     world.style.top = `${fitted.top}px`;
+    world.style.setProperty("--gm-land-px", `${fitted.scale}px`);
     const dpr = typeof devicePixelRatio === "number" ? devicePixelRatio : 1;
     const next = Math.min(6, Math.max(1, Math.ceil(fitted.scale * dpr - 0.01)));
     if (next === zoom) return;
     zoom = next;
     paintLand();
     for (const t of targets) paint(t);
+    alive?.redraw();
   };
   if (typeof ResizeObserver !== "undefined")
     new ResizeObserver(() => fit(view.clientWidth, view.clientHeight)).observe(
