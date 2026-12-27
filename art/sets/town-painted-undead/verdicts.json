@@ -1,8 +1,8 @@
 {
   "land-b#0": {
-    "verdict": "ACCEPTED",
-    "notes": "a moonlit valley in many tones: soft moon glow and clouds, mist in the hollows, gravestones, an arched bridge, a cracked ridge; every plot where the sketch has it; the front of the river came out flat, ripples added by an edits step",
-    "at": "2026-12-27T00:26:43.076Z"
+    "verdict": "REJECTED",
+    "notes": "replaced by land-e (bead bzc.282): its ridge repeats the sketch's rock cells, grass and river are flat",
+    "at": "2026-12-27T01:06:35.191Z"
   },
   "land-a#0": {
     "verdict": "REJECTED",
@@ -33,5 +33,15 @@
     "verdict": "REJECTED",
     "notes": "land-b again with greyer grass: the same rock cells along the ridge, the same flat blue river, plots only a little more pebbled; land-b stays",
     "at": "2026-12-27T00:34:32.172Z"
+  },
+  "land-d#0": {
+    "verdict": "ACCEPTED",
+    "notes": "sky, moon, trees, bridge and gravestones are right; the base of the ground collage land-e repaints (its ridge, grass and plots are the sketch's flat areas)",
+    "at": "2026-12-27T01:03:49.566Z"
+  },
+  "land-e#0": {
+    "verdict": "ACCEPTED",
+    "notes": "natural craggy cliff, fine grass, glittering river; the plateau came back about 45 px higher than the sketch: sky added above, slots moved",
+    "at": "2026-12-27T01:06:35.106Z"
   }
 }

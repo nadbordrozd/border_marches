@@ -22,8 +22,12 @@ const TALL = 84;
 const DEPTH = 0.58;
 const SOFT = 2;
 
-/** The colour of a shadow: a warm dark violet, never black. */
-export const SHADOW_RGB: readonly [number, number, number] = [30, 20, 38];
+/**
+ * The colour of a shadow where the layout names none (`shadow`): a warm dark
+ * violet, never black.
+ */
+export type ShadowColour = readonly [number, number, number];
+export const SHADOW_RGB: ShadowColour = [30, 20, 38];
 
 /** Averages each value of a row or column with the `r` on either side. */
 function blurLine(

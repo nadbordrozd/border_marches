@@ -1,8 +1,8 @@
 {
   "pano-a#0": {
-    "verdict": "ACCEPTED",
-    "notes": "picked landscape: a wide flat-topped grey rock shelf with steps in the back centre under snowy blue-grey mountains and an amber sky, the cobbled road climbing to it, wide open lawns and flagstone ground across the front for the town, pines, boulders and coal heaps only at the edges, the blue stream at the front right for the harbour",
-    "at": "2026-12-07T19:42:42.802Z"
+    "verdict": "REJECTED",
+    "notes": "retired: the flat landscape, replaced by the painted land (beads bzc.274 to bzc.282)",
+    "at": "2026-12-27T01:18:10.371Z"
   },
   "pano-b#0": {
     "verdict": "REJECTED",

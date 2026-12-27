@@ -72,8 +72,9 @@ function compose(built, coastal) {
     return { sprite, left: Math.round(piece.x - sprite.width / 2), top: piece.y - sprite.height + lift };
   });
   const shade = castShadows(canvas.width, canvas.height, placed.map(({ sprite, left, top }) => ({ left, top, w: sprite.width, h: sprite.height })));
+  const dark = layout.shadow ?? SHADOW_RGB;
   for (let i = 0; i < shade.length; i += 1)
-    for (let k = 0; k < 3; k += 1) canvas.data[i * 4 + k] = Math.round(canvas.data[i * 4 + k] + ((SHADOW_RGB[k] - canvas.data[i * 4 + k]) * shade[i]) / 255);
+    for (let k = 0; k < 3; k += 1) canvas.data[i * 4 + k] = Math.round(canvas.data[i * 4 + k] + ((dark[k] - canvas.data[i * 4 + k]) * shade[i]) / 255);
   for (const { sprite, left, top } of placed) composite(canvas, sprite, left, top);
   return canvas;
 }

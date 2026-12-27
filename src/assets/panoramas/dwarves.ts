@@ -19,6 +19,8 @@ const one = (building: string, sprite = building): PanoramaStage[] => [
 export const DEEPFORGE_PANORAMA: PanoramaLayout = {
   faction: "dwarves",
   size: [784, 354],
+  // Snow at dusk: deep blue.
+  shadow: [22, 36, 92],
   // The hall's own plot, the pines and the evening glow behind (bzc.273).
   landCrop: { x: 146, y: 83, w: 150, h: 105 },
   sprites: {
@@ -117,6 +119,7 @@ export const DEEPFORGE_PANORAMA: PanoramaLayout = {
       stages: one("mortar-yard"),
       x: 493,
       y: 258,
+      badge: [-6, 15],
       plot: [495, 242, 55, 22],
     },
     {
@@ -192,6 +195,7 @@ export const DEEPFORGE_PANORAMA: PanoramaLayout = {
       stages: one("rivet-range"),
       x: 325,
       y: 332,
+      badge: [-4, 88],
       plot: [323, 320, 56, 23],
     },
     {
@@ -199,6 +203,7 @@ export const DEEPFORGE_PANORAMA: PanoramaLayout = {
       stages: one("tinkers-workshop"),
       x: 546,
       y: 334,
+      badge: [-16, 27],
       plot: [543, 322, 54, 21],
     },
     {

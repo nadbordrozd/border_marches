@@ -271,5 +271,119 @@
         "height": 336
       }
     ]
+  },
+  "land-d": {
+    "id": "land-d",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "f27b0f5a-025c-41e2-903e-7e709c64795b",
+    "submittedAt": "2026-12-27T01:01:14.040Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/class-town-land.txt",
+          "text": "Repaint reference image 1 as a town-site landscape seen from a high viewpoint, with exactly the same layout: every bare trodden earth plot, the dirt roads joining them, the round paved square, the river, the woods and the cliff stay in the same places at the same sizes. Every plot is flat empty trampled earth."
+        },
+        {
+          "source": "fragments/town-painted-moonlit.txt",
+          "text": "Richly detailed painterly 16-bit pixel art with many tones and fine pixel clusters, like a classic 1990s fantasy strategy game town screen; night, cold pale moonlight from the upper left, long soft shadows to the right; dark but clearly readable; no flat colour areas, no thick black outlines."
+        },
+        {
+          "source": "recipe subject",
+          "text": "A haunted churchyard valley on a bright full-moon night: a huge pale cratered moon with a soft halo, low in a violet sky with torn clouds edged silver and lit rose at the horizon, stars, jagged purple mountains. At the right a long broken ridge of weathered violet-grey rock, natural and craggy like the cliff in the style image: overhanging bluffs, deep slanting fissures, ledges with hanging grass, scree and fallen boulders at its foot, jagged spires at both ends, moonlit on the left and deep violet in shade; no crystals, no columns, no blocks; two empty plots on its grassy top. A slow dark indigo river from the back left to the front left corner, ripples and broken silver moonlight on it, reeds and stones on the banks, a small arched mossy stone bridge. Dark teal night meadow in clumps of fine grass blades with silver dew, ferns, brambles, dead leaves, tilted gravestones, iron crosses, toadstools and pale flowers between the plots; low blue mist in the hollows, never over a plot. Plots and paths are natural trampled dusky earth with gravel, ruts and leaves, grass creeping over ragged rims, no hard outline; the round square is worn cracked flagstones. Tall crooked leafless black trees frame the far left and right edges. Empty plots only: no buildings, no people, no text, no frame."
+        }
+      ],
+      "style_image": {
+        "source": "file art/refs/town-panorama/undead/style.png sha256 93ebeed6a6edbdf390ad6ba54f5f54a62012982566dfe293dbbc0f93d3605534",
+        "usage": "The painting style to match: brushwork, grass texture, craggy rock shading, colours and light. Not its layout, not its round leafy trees"
+      },
+      "reference_images": [
+        {
+          "source": "file art/refs/town-panorama/undead/sketch.png sha256 4f5eb83b8fa179ac7369db065870bd2f7915a0591c5a9c80f1ac512a81ebf949",
+          "usage": "A rough map of where things go, not a finished picture: keep every path, bare plot, the paved square, the rock ridge, the river, the bridge, the moon, the mountains and the bare trees in the same places at the same sizes, but its flat blocks of colour and hard edges are placeholders to be painted over with rich texture"
+        }
+      ],
+      "image_size": {
+        "width": 784,
+        "height": 336
+      },
+      "no_background": false,
+      "seed": 28201,
+      "style_options": {
+        "color_palette": true,
+        "outline": true,
+        "detail": true,
+        "shading": true
+      },
+      "description": "Repaint reference image 1 as a town-site landscape seen from a high viewpoint, with exactly the same layout: every bare trodden earth plot, the dirt roads joining them, the round paved square, the river, the woods and the cliff stay in the same places at the same sizes. Every plot is flat empty trampled earth. Richly detailed painterly 16-bit pixel art with many tones and fine pixel clusters, like a classic 1990s fantasy strategy game town screen; night, cold pale moonlight from the upper left, long soft shadows to the right; dark but clearly readable; no flat colour areas, no thick black outlines. A haunted churchyard valley on a bright full-moon night: a huge pale cratered moon with a soft halo, low in a violet sky with torn clouds edged silver and lit rose at the horizon, stars, jagged purple mountains. At the right a long broken ridge of weathered violet-grey rock, natural and craggy like the cliff in the style image: overhanging bluffs, deep slanting fissures, ledges with hanging grass, scree and fallen boulders at its foot, jagged spires at both ends, moonlit on the left and deep violet in shade; no crystals, no columns, no blocks; two empty plots on its grassy top. A slow dark indigo river from the back left to the front left corner, ripples and broken silver moonlight on it, reeds and stones on the banks, a small arched mossy stone bridge. Dark teal night meadow in clumps of fine grass blades with silver dew, ferns, brambles, dead leaves, tilted gravestones, iron crosses, toadstools and pale flowers between the plots; low blue mist in the hollows, never over a plot. Plots and paths are natural trampled dusky earth with gravel, ruts and leaves, grass creeping over ragged rims, no hard outline; the round square is worn cracked flagstones. Tall crooked leafless black trees frame the far left and right edges. Empty plots only: no buildings, no people, no text, no frame."
+    },
+    "at": "2026-12-27T01:02:15.757Z",
+    "usageUsd": 0.15,
+    "candidates": [
+      {
+        "file": "land-d-0.png",
+        "sha256": "02ea0cdc8d79907962b4602b5a27eb589d34170a6798f0cc14bef62585c0ae78",
+        "width": 784,
+        "height": 336
+      }
+    ]
+  },
+  "land-e": {
+    "id": "land-e",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "2cf6ef52-58d9-46a0-8832-6db58e748948",
+    "submittedAt": "2026-12-27T01:04:34.351Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/class-town-land.txt",
+          "text": "Repaint reference image 1 as a town-site landscape seen from a high viewpoint, with exactly the same layout: every bare trodden earth plot, the dirt roads joining them, the round paved square, the river, the woods and the cliff stay in the same places at the same sizes. Every plot is flat empty trampled earth."
+        },
+        {
+          "source": "fragments/town-painted-moonlit.txt",
+          "text": "Richly detailed painterly 16-bit pixel art with many tones and fine pixel clusters, like a classic 1990s fantasy strategy game town screen; night, cold pale moonlight from the upper left, long soft shadows to the right; dark but clearly readable; no flat colour areas, no thick black outlines."
+        },
+        {
+          "source": "recipe subject",
+          "text": "A haunted churchyard valley on a bright full-moon night, finished as one seamless hand-painted picture: huge pale cratered moon with a soft halo, violet sky with torn clouds edged silver, rose glow at the horizon, stars, jagged purple mountains. At the right the natural craggy cliffs of weathered violet-grey rock, their left faces silver with moonlight, their right faces deep violet, grassy ledges, hanging roots, scree and fallen boulders at the foot; two empty plots on the grassy plateau above, a few dark firs and leaning crosses behind them. The slow dark indigo river with fine ripples and broken silver moonlight, reeds and stones along its banks, the mossy arched stone bridge. The meadow is dense fine grass in clumps and tufts, dark teal in the hollows, silver-green where the moon falls, with ferns, brambles, tilted gravestones, iron crosses, toadstools, small pale flowers; soft low blue mist at the back, never over a plot. Plots and paths are natural trampled dusky mauve-brown earth with fine gravel, ruts and leaves, grass creeping over their ragged rims, no outline, no square patches. The square is worn cracked flagstones with moss in the joints. Crooked leafless black trees frame the far left and right edges. Empty plots only: no buildings, no people, no text, no frame."
+        }
+      ],
+      "style_image": {
+        "source": "file art/refs/town-panorama/undead/style.png sha256 93ebeed6a6edbdf390ad6ba54f5f54a62012982566dfe293dbbc0f93d3605534",
+        "usage": "The painting style to match: brushwork, grass texture, craggy rock shading, colours and light. Not its layout, not its round leafy trees"
+      },
+      "reference_images": [
+        {
+          "source": "file art/refs/town-panorama/undead/collage.png sha256 ab561631a1a875208c54956cd66e25e70473a2e8750d723444f22324fbe6c6c9",
+          "usage": "The picture to finish: keep every plot, path, the paved square, both cliffs, the river, the bridge, the moon, the mountains, trees and gravestones in exactly the same place, shape and size, and its fine surfaces; blend its pieces into one painting"
+        }
+      ],
+      "image_size": {
+        "width": 784,
+        "height": 336
+      },
+      "no_background": false,
+      "seed": 28202,
+      "style_options": {
+        "color_palette": true,
+        "outline": true,
+        "detail": true,
+        "shading": true
+      },
+      "description": "Repaint reference image 1 as a town-site landscape seen from a high viewpoint, with exactly the same layout: every bare trodden earth plot, the dirt roads joining them, the round paved square, the river, the woods and the cliff stay in the same places at the same sizes. Every plot is flat empty trampled earth. Richly detailed painterly 16-bit pixel art with many tones and fine pixel clusters, like a classic 1990s fantasy strategy game town screen; night, cold pale moonlight from the upper left, long soft shadows to the right; dark but clearly readable; no flat colour areas, no thick black outlines. A haunted churchyard valley on a bright full-moon night, finished as one seamless hand-painted picture: huge pale cratered moon with a soft halo, violet sky with torn clouds edged silver, rose glow at the horizon, stars, jagged purple mountains. At the right the natural craggy cliffs of weathered violet-grey rock, their left faces silver with moonlight, their right faces deep violet, grassy ledges, hanging roots, scree and fallen boulders at the foot; two empty plots on the grassy plateau above, a few dark firs and leaning crosses behind them. The slow dark indigo river with fine ripples and broken silver moonlight, reeds and stones along its banks, the mossy arched stone bridge. The meadow is dense fine grass in clumps and tufts, dark teal in the hollows, silver-green where the moon falls, with ferns, brambles, tilted gravestones, iron crosses, toadstools, small pale flowers; soft low blue mist at the back, never over a plot. Plots and paths are natural trampled dusky mauve-brown earth with fine gravel, ruts and leaves, grass creeping over their ragged rims, no outline, no square patches. The square is worn cracked flagstones with moss in the joints. Crooked leafless black trees frame the far left and right edges. Empty plots only: no buildings, no people, no text, no frame."
+    },
+    "at": "2026-12-27T01:05:36.943Z",
+    "usageUsd": 0.15,
+    "candidates": [
+      {
+        "file": "land-e-0.png",
+        "sha256": "92e15ff6c85aa1e32c36135011495a21f809126506e165cc7431a5eef6f499bb",
+        "width": 784,
+        "height": 336
+      }
+    ]
   }
 }

@@ -175,7 +175,7 @@ describe("learning feedback", () => {
     const m = learntModel(r.state, e.heroId, e.townId, e.spells)!;
     expect(m.spells.map((x) => x.id)).toEqual(e.spells);
     expect(m.title).toBe(`${m.heroName} learns ${e.spells.length} spells`);
-    expect(m.sentence).toMatch(/Mage Guild of/);
+    expect(m.sentence).toMatch(/Magic Guild of/);
     expect(m.consequence).toMatch(/need \w+ rank 2/);
   });
 

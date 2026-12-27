@@ -135,6 +135,28 @@ describe("townPanoramaView", () => {
     expect(badge.textContent).toBe("14");
     expect(badge.dataset["building"]).toBe("squires-hall");
   });
+
+  it("pins a count where the slot says, clear of the building's best part", () => {
+    const slot = realm.slots.find((s) => s.id === "squires-hall")!;
+    const at = (badge?: readonly [number, number]): string => {
+      const v = view({
+        layout: {
+          ...realm,
+          slots: realm.slots.map((s) =>
+            s !== slot || badge === undefined ? s : { ...s, badge },
+          ),
+        },
+        badge: () => "7",
+      });
+      return v
+        .all("gm-pano-badge")
+        .find((n) => n.dataset["building"] === "squires-hall")!.style
+        .top as string;
+    };
+    const { h } = panoramaSize(realm);
+    expect(parseFloat(at([5, 20]))).toBeCloseTo(((slot.y - 20) / h) * 100, 5);
+    expect(at()).not.toBe(at([5, 20]));
+  });
 });
 
 describe("castShadows", () => {

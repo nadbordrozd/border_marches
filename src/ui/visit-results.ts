@@ -434,7 +434,7 @@ export function siteResult(
       : undefined;
   let note = scrollNote(hero, taughtSpell(obj), text);
   if (note === null && skill?.family === "school" && /learns/.test(text))
-    note = `${skill.ranks[0].text} The Mage Guilds of your towns now teach them.`;
+    note = `${skill.ranks[0].text} The Magic Guilds of your towns now teach them.`;
   // An Aurora Spire's school rank (bead bzc.87): what the new rank allows.
   const aurora =
     objectTypeOf(obj) === "aurora-spire" ? auroraSkill(obj) : undefined;

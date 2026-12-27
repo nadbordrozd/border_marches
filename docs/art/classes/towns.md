@@ -14,7 +14,9 @@ town art added in the same style on 2026-11-27 (bead
 `border_marches-bzc.133`, see [Deepforge town art](#deepforge-town-art-bzc133)); the Lost
 World's camp stage, backdrop and buildings added in the same style on
 2026-11-30 (bead `border_marches-bzc.215`, see
-[Lost World town art](#lost-world-town-art-bzc215)). Specialises
+[Lost World town art](#lost-world-town-art-bzc215)); the town screens of all
+six factions painted on 2026-12-26 and 27 (beads `border_marches-bzc.274` to
+`bzc.282`, see [Painted panoramas](#painted-panoramas-bzc274)). Specialises
 [`../ART_DIRECTION.md`](../ART_DIRECTION.md) for the faction towns: their
 map sprites and their town-screen art (building sprites and backdrops).
 
@@ -366,22 +368,19 @@ shore of a frozen lake at the front left, lanterns by the roads. Fragment
 `town-painted-style-dusk` replaces the golden light. Its style image is the
 shared one recoloured to snow at dusk (see step 4 below).
 
-Restless (bzc.277, set `art/sets/town-painted-undead`, site
-`art/town-sites/undead.json`): land 784 x 336, 29 sprites, 5 calls, US$0.75.
-A churchyard valley at night: a huge moon at the left, the Black Gate and the
-Wailing Tower on a broken ridge at the right, a dark river from the back left
-to the front left with a bridge to the Magic Guild's bank. Night light comes
-from its own fragment, `town-painted-moonlit`, with `color_palette: false` and
-every colour as hex. Dark towns read when the lit stone is lighter than the
-grass: ask for "lit faces clearly lighter than mid grey". The first take copied
-the sketch's flat patches, so the site is `"fine": true`: the sketch draws grass
-blades, cracked rock and pebbled earth in many tones, and the take paints them
-richer still, everything where the sketch has it. `shapes` draws loose things (a moon with
-its `glow`, a bridge) and `bare` woods are leafless trees.
-The take also copies the sketch's rock as it is, so the ridge kept its even
-columns; a third land with the second as its layout reference and a long
-request for new surfaces came back the same: `fine` rock must be irregular in
-the sketch, not mended afterwards.
+Restless (bzc.277, land repainted by bzc.282, set
+`art/sets/town-painted-undead`, site `art/town-sites/undead.json`): land
+784 x 358, 29 sprites, 7 calls, US$1.05. A churchyard valley at night: a huge
+moon at the left, the Black Gate and the Wailing Tower on a high craggy cliff
+at the right, a glittering dark river from the back left to the front left
+with a bridge to the Magic Guild's bank. Night light comes from its own
+fragment, `town-painted-moonlit`, and its own style image. Dark towns read
+when the lit stone is lighter than the grass: ask for "lit faces clearly
+lighter than mid grey". `shapes` in the site draw loose things (a moon with
+its `glow`, a bridge, slabs of rock) and `bare` woods are leafless trees.
+How the land got its surfaces, after three takes that kept the sketch's (a
+"fine" sketch with grass and rock drawn in many tones came back as those
+same rock cells): see "Surfaces still flat" in step 4 below.
 
 Horde (bead bzc.278, set `art/sets/town-painted-goblins`, site
 `art/town-sites/goblins.json`): a war camp in a red mesa canyon at burning
@@ -396,7 +395,7 @@ the green witch-light and the loot's gold, from the old sprites. The crag's
 polygons may hold several rocks joined by zero-width bridges.
 
 Candy Kingdom (bzc.279, set `art/sets/town-painted-candy`, site
-`art/town-sites/candy.json`): land 784 x 336 (as painted: no sky rows added)
+`art/town-sites/candy.json`): land 784 x 358 (22 sky rows added by bzc.282)
 and 28 sprites, 4 calls, US$0.60. Fresh pastel morning light: a mint
 frosting valley with piped swirls and sprinkles, pale biscuit plots and
 paths, whipped-cream mountains at the left, candyfloss trees at the edges.
@@ -408,6 +407,23 @@ Its sheets are flat **blue** (`"key": "#0000ff"` in the site, fragment
 its sprites hold almost no blue. Name every part's colour in a sheet's
 subject: "strawberry-pink roofs" alone turned the Mint Range's mint roof
 and the bakery's mint awning pink (take a, re-rolled).
+
+Lost World (bzc.281, set `art/sets/town-painted-lost-world`, site
+`art/town-sites/lost-world.json`): land 784 x 350 and 28
+sprites, 4 calls, US$0.60. A steaming jungle basin at humid sunrise, teal
+sky into peach, a violet volcano smoking over a white mist; the fort on a
+vine-hung green cliff at the back right, a waterfall off its left end and
+the turquoise river across the picture to the front left, so the camp has
+two banks (the Canoe Council on the left one, the Dugout Yard and the beacon
+on the right). The waterfall is the site's `river` line begun on the cliff
+top. The style image is the Realm's gold, so `color_palette` is false and
+every colour is a hex in the subject. The first land had the right places
+but flat coral earth; `land-b` repainted **that take** (as the reference,
+not the style image) asking only for other earth and paving, and kept
+everything else in place: the cheap way to fix one thing in a good land.
+The thatch comes back a sunlit tawny brown (about `#c18a49`). A back-row
+building with a low door (the Town Hall) needs the tall sprite in front of
+it 15 px lower than the plot rows suggest.
 
 ### Repainting a faction
 
@@ -437,8 +453,9 @@ and the bakery's mint awning pink (take a, re-rolled).
    - Never use a land of the same composition as the style image: the take
      comes back as that land and ignores the sketch.
    - Another light than the Realm's gold: give the land **a style image in the
-     faction's own colours**. `tools/art/town-cold-style.mjs` recolours the
-     shared style image to snow at dusk, brushwork untouched; with it and
+     faction's own colours**. `node tools/art/town-style.mjs [<faction>]`
+     recolours the shared style image (colour lists in
+     `tools/art/lib/town-light.mjs`), brushwork untouched; with it and
      `color_palette` on, the Deepforge's sky, cliff and ice were painted at
      once, where the golden image with `color_palette` off had given back the
      sketch's flat blocks. Call the sketch "a rough map, not a finished
@@ -446,8 +463,20 @@ and the bakery's mint awning pink (take a, re-rolled).
    - Plots still flat: repaint the take once from itself ("change only the
      plots, roads and snow"); two-tone blobs left after that get grain, ruts
      and pebbles from the `earth` output step (`tools/art/lib/town-earth.mjs`).
+   - Surfaces still flat, rock above all: PixelLab copies the surfaces it is
+     shown, so show it painted ones. `node tools/art/town-collage.mjs` lays
+     the cliffs, grass and earth of the finished golden lands, recoloured,
+     over the first take; a second call with that collage as its reference
+     ("the picture to finish ... blend its pieces into one painting")
+     returned one painting with natural rock and fine grass. It may lift a
+     plateau: measure the plots again.
+   - Mist or sky to mend: the `thinMist` and `skyAbove` output steps
+     (`tools/art/lib/town-night.mjs`); `skyAbove` adds rows over a moon,
+     whose halo goes on, where `stretchRows` would stretch it.
    - Too little sky for the fort: a `stretchRows` output step repeats sky
-     rows (the Realm: 20 rows over rows 0-58) and does not show.
+     rows (the Realm: 20 rows over rows 0-58) and does not show. A land wants
+     340 to 358 rows: a lower one loses its left and right edges at
+     1440 x 900.
 5. **Sheets**: `edit-images-v2` with `"edit": { "file": ".../sheet-1.png" }`,
    fragments `class-town-sheet` and `town-painted-style`, the faction's
    materials in the subject. US$0.15 a sheet; it returns the same image
@@ -457,7 +486,11 @@ and the bakery's mint awning pink (take a, re-rolled).
    `key` out the flat colour, `trim`); `bake`, and copy the sizes into the layout.
 7. **Layout**: set `size`, the sprite sizes, and move each slot to where its
    plot was really painted; measure the plot into `plot: [cx, cy, rx, ry]`
-   (hover and click on empty ground use it). Buildings at least 24 px from
+   (hover and click on empty ground use it). `shadow` is the colour of the
+   cast shadows (lilac for Candy, deep blue on snow, deep violet at night;
+   else a warm dark violet). A count hangs on the middle of the roof; where
+   that hides a creature or a target, `badge: [dx, up]` puts it elsewhere on
+   the building, from its foot. Buildings at least 24 px from
    the bottom, clear of the sides, none more than a third hidden
    (`tests/assets/town-panorama.test.ts` has the Realm's checks). Check with
    `town-panorama-mockup.mjs` (it draws the shadows too), then on the screen.
@@ -472,198 +505,62 @@ and a name plate; the card follows once the pointer rests. Options `plots`
 with `onPickPlot` make the empty plots live (a hammer sign where the town can
 build, the building's ghost on hover) and `badge` pins a count to the
 building's own roof. The town's bottom bar keeps the box at 2.2 to 2.4
-(`town.css`); `tests/ui/town-check.mjs` checks that nothing is cut.
+(`town.css`); `tests/ui/town-check.mjs` checks that nothing is cut:
+all six towns, at the start and full, inland and coastal, with and without a
+hero, at 1280 x 800, 1440 x 900 and 1920 x 1080.
 
-## Town panorama (bzc.265, bzc.266)
+## First sprites of a town panorama (bzc.265 to bzc.273)
 
-Canonical since bead bzc.266 (the direction approved by the orchestrator
-on the user's request; the user may overrule). The town screen of every
-faction with a panorama is a Heroes III-style panorama: one empty
-landscape per faction with a transparent sprite per building, drawn at
-fixed slots back to front by what is built. Since bead bzc.275 it takes
-the whole width between the town's two bars, and Build and Recruit are
-dialogs over it; the old screen and its `?townpano=0` switch are gone (a
-town with no panorama, the Warlord's Hold, shows its map town). Set
-`art/sets/town-panorama`; layouts in `src/assets/panoramas/<faction>.ts`,
-the scene in `src/assets/town-panorama.ts`, the view in
-`src/ui/town-panorama.ts`, mock-ups by
-`node tools/art/town-panorama-mockup.mjs [--faction <id>] [--out <dir>]`.
+The town screen is one empty landscape per faction with a transparent sprite
+per building, drawn at fixed slots back to front by what is built, as in
+Heroes III. Layouts are in `src/assets/panoramas/<faction>.ts`, the scene in
+`src/assets/town-panorama.ts`, the view in `src/ui/town-panorama.ts`, mock-ups
+come from `node tools/art/town-panorama-mockup.mjs [--faction <id>] [--out <dir>]`.
+A town with no panorama (the Warlord's Hold) shows its map town.
 
-Everything below is the first, flat style, which no town shows any more: it
-is where the repainted sprites came from. They are kept in
-`art/refs/town-panorama/<faction>/sprites/`.
+The first, flat style is retired: no town shows it and its landscapes are
+deleted (their recipes and records stay in `art/sets/town-panorama*`). Its
+building sprites are kept in `art/refs/town-panorama/<faction>/sprites/`, for
+the painted sheets were made from them. What it taught still holds for a new
+faction's first sprites:
 
-- **Panorama**: `generate-image-v2`, opaque, 640 x 320 (shown at x2 on
-  1280 px, x2.6 on 1920 px), layers `style`, `light-south-west`,
-  `class-town-panorama`, style image the faction's map town with
-  `color_palette: false` and the colours as hex in the subject: a sky, far
-  hills, a flat-topped hill in the back centre for the fort, a road up to
-  it, open lawns, trees only at the edges, a stream at the front right for
-  the harbour. US$0.15 a take. Pixen (low top-down) drew a village of
-  little houses in both takes despite "no buildings": rejected.
 - **Buildings**: `generate-image-v2`, transparent, layers `style`,
   `light-south-west`, `class-pano-building`, style image the faction's map
-  town (`color_palette: true`); 128 x 128 (96 x 96 for small ones and
-  add-ons, 64 x 128 or 64 x 160 for a tower) returns 4 candidates for
-  US$0.08, the same pixel size as the panorama. A list in order ("each
-  image a different one of these 2 ..., two takes of each in this order:
-  A (...); B (...); A; B") gives two buildings a call. The whole prompt
-  must stay under 2,000 characters, and `class-pano-building` already
-  forbids flags, banners and pennants: do not ask for them. Sprites are
-  cropped to their opaque box (a `crop` step); the bottom row stands on
-  the slot. Ask for "whole and inside the image with an empty margin all
-  round" for wide low things (a tiltyard, a shipyard): the first takes
-  were cut by the canvas edges.
+  town; 128 x 128 (96 x 96 for small ones and add-ons, 64 x 160 or 64 x 192
+  for a tower) returns 4 candidates for US$0.08. A list in order ("each image
+  a different one of these 2 ..., two takes of each in this order: A (...);
+  B (...); A; B") gives two buildings a call. The whole prompt stays under
+  2,000 characters. Ask for "whole and inside the image with an empty margin
+  all round" for wide low things.
 - **Growth**: one call with the stages in order ("the same hall at a
-  different stage: ...") keeps the body: Village, Town and City Hall,
-  Keep and Royal Castle, Magic Guild levels 1-4 asked as a third, half,
-  three quarters and all of the image tall. A stage that comes out no
-  taller than the one before is re-rolled alone on a taller canvas with
-  the previous stage as a `references` take ("draw this same tower ...
-  grown one storey taller"): the Realm's guild level 4 (`guild-b`,
-  64 x 160, 154 px against level 3's 128).
-- **Creatures**: generated into the dwelling ("a small chibi squire ...
-  at the door", "a white horse looking out of the door", "a small chibi
-  dragonslayer standing on the roof ridge") read well at the building's
-  scale. Pasting the 56-88 px unit sprites beside a dwelling made the
-  creatures as tall as the buildings: dropped.
-- **Drills** are add-ons: their own low sprite (the Realm's Butts a turf
-  bank with targets, Guardroom a little guard tower, Tiltyard a striped
-  tilt barrier and tent) on a slot anchored to the dwelling's slot
-  (`addOnTo`), so it always stands beside it and is hovered and clicked on
-  its own.
-- **Harbour** buildings stand on the stream at the front right, on
-  `coastal` slots drawn only in a town with a dock (`townDock`).
-- Buildings without a panorama sprite fall back to their 64 x 64
-  `chunky-buildings` sprite, which shares the style but is smaller and
-  seen a little more from above: a stop-gap while a faction is drawn.
-- **Build dialog** (bzc.273, bzc.275): its cards and detail show the
-  same panorama sprites (`buildingSprite(faction, building)`; each level
-  of a hall, fort or guild is its own building, an add-on has its own
-  sprite). A card shrinks the sprite to fit, never
-  enlarges it, so a growing building still grows from level to level. The
-  detail pane stands it on the faction's empty landscape at the layout's
-  `landCrop` (x, y, w, h in panorama pixels; the foot at the bottom
-  centre, on open ground), land and sprite at one scale (`landView`): x1
-  at 1280 x 800, x2 at 1920 x 1080 when the sprite fits, smaller only to
-  fit a tall sprite.
-
-Realm: the landscape and 26 sprites. bzc.266 drew the Palisade, Round
-Table, Chapel of Oaths, Friary (with its friar), Squires' Hall (squire),
-Barracks (man-at-arms), Butts, Guardroom, Tiltyard, Tithe Barn, Resource
-Silo, Shipyard, Admiralty and Lighthouse and a taller guild level 4 in 9
-calls (US$0.73). Every building has a slot and its own sprite; the full
-town covers the meadow with buildings overlapping like Heroes III's, each
-still readable and hoverable.
-
-Candy Kingdom (bzc.269, set `art/sets/town-panorama-candy`; repainted by
-bzc.279, see "Painted panoramas"): the landscape and 28 sprites in 17 calls
-(US$1.51), style image the Candy fort town. The ground is **mint frosting**
-under a pink sky with pink and mint gumdrop hills, lollipops and candy
-canes at the edges and a turquoise syrup stream; a pink frosting take was
-as pretty but the pink roofs and cake halls blurred into it. The halls are
-the gingerbread layer cake of bzc.114 (two tiers; three with the cuckoo
-gable; a cherry dome over the gable), the guild a macaron spire a macaron
-taller each level (level 4 re-rolled on 64 x 160 from level 3), the fort a
-candy-cane fence, gingerbread wall and sugar-glass keep on one iced
-gingerbread board that sits on the hill like a cake board (the first fence
-was an empty slab; re-rolled with the wall as reference, a gate of crossed
-canes between lollipops and a gumdrop hut). Every dwelling has its
-creature: the gingerbread man at his door, the peppermint archer drawing
-by the targets, the taffy cowboy lassoing on his corral, the Sugarplum
-hovering at her spun-sugar bower (purple on her only), the gummy bear
-grinning by his gumdrop den, the rock-candy dragon on top of the crystal
-grotto. The Four O'Clock is the tall cuckoo-clock tower at the hill's
-left; the Larder was re-rolled at 96 px without its board (the first was
-larger than the halls).
-
-Deepforge (bzc.270, set `art/sets/town-panorama-dwarves`; repainted by
-bzc.280, these sprites now in `art/refs/town-panorama/dwarves/sprites/`):
-the landscape and 28 sprites in 15
-calls (US$1.35), style image the Deepforge fort town, the bzc.133 palette
-(verdigris roofs over warm grey stone, copper, iron, brass on trim only).
-The ground is a stone plateau of flagstones and mossy lawns under an amber
-sky and snowy blue-grey mountains, a flat rock shelf with steps for the
-fort, a cobbled road and a blue mountain stream; a stonier take was
-rejected because its pine forest filled a sixth of the width at each side.
-The halls are the barrel-vaulted stone hall of bzc.133 growing to the
-clock gable and the copper-domed City Hall, the guild a copper coil spire a
-coil taller each level (level 4 re-rolled on 64 x 192 from level 3, which
-came out only 7 px shorter), the fort a riveted iron wall, an iron-banded
-stone wall and the round iron Gun Keep with its brass cannon. Every
-dwelling has its creature: the goggled tinker with his wrench, the rivet
-gunner firing at the iron target wall, the gyrocopter hovering over its
-domed hangar, the round-eyed clockwork mortar in its sandbag ring, the
-steam tank rolling out of the Boiler Works, the walking Ironclad beside the
-Great Foundry. The Great Boiler is the giant brass-banded copper boiler at
-the shelf's left, the Deep Shaft's headframe on the shelf's right.
-
-Lost World, painted (bzc.281, set `art/sets/town-painted-lost-world`, site
-`art/town-sites/lost-world.json`; the method of
-[Painted panoramas](#painted-panoramas-bzc274)): land 784 x 350 and 28
-sprites, 4 calls, US$0.60. A steaming jungle basin at humid sunrise, teal
-sky into peach, a violet volcano smoking over a white mist; the fort on a
-vine-hung green cliff at the back right, a waterfall off its left end and
-the turquoise river across the picture to the front left, so the camp has
-two banks (the Canoe Council on the left one, the Dugout Yard and the beacon
-on the right). The waterfall is the site's `river` line begun on the cliff
-top. The style image is the Realm's gold, so `color_palette` is false and
-every colour is a hex in the subject. The first land had the right places
-but flat coral earth; `land-b` repainted **that take** (as the reference,
-not the style image) asking only for other earth and paving, and kept
-everything else in place: the cheap way to fix one thing in a good land.
-The thatch comes back a sunlit tawny brown (about `#c18a49`). A back-row
-building with a low door (the Town Hall) needs the tall sprite in front of
-it 15 px lower than the plot rows suggest. What the flat style was (its
-sprites are in `art/refs/town-panorama/lost-world/sprites/`):
-
-Lost World, flat (bzc.271, set `art/sets/town-panorama-lost-world`): the
-landscape and 28 sprites in 14
-calls (US$1.20), palette of section 10.1 above (brown thatch, leopard hide,
-stone grey, bone cream, crest orange; dino blue on the creatures). The
-ground is a sunny jungle valley of grass with trampled earth under a
-turquoise sky fading to orange, the blue-grey plateau and a smoking volcano
-on the horizon, a flat grey rock for the fort, a dirt track, a turquoise
-stream at the front right, palms, giant ferns and boulders at the edges
-(first take, style image the fort town). The buildings first took the fort
-town as style image too, and the halls came out in its golden thatch
-(`#d39e45`, `#f9c25e`) despite `color_palette: false`: every later recipe
-uses the **camp** (`lost-world-camp-a`, no thatch) as style image, and the
-re-rolled halls are brown (`#b37d41`). The halls are the round hut with the
-bone over its door, the longhouse with the orange raptor head on its ridge
-and the longhouse on stilts under a tall cone of orange feathers; the guild
-a totem pole a carved dinosaur head taller each level (53, 82, 106, 128
-px, first take); the fort a ring of log stakes, a ring of boulders and
-Thunder Rock, each behind the bone-arch gate. Every dwelling has its
-creature: the leopard-skinned caveman waving his club at the Cave, the
-spitter in its nest of blue eggs, the raptor leaping out of its pen, the
-shaman with his drum at the spiral-painted lodge, the triceratops in its
-corral, the T-Rex roaring under the rib-bone arch. The Hot Springs is a
-steaming pool with a waterfall and a blue long-necked dinosaur bathing, at
-the rock's left; takes with the bone-arch gate were rejected as the fort's.
-The Dugout Yard (a canoe on rollers before a boat shed) and the Canoe
-Council (a leopard-hide hall built as an upturned canoe) stand on the
-stream, the Signal Fire on its far bank. The Tavern's two stray pixels
-under the fire ring are cleared by an `edits` step.
+  different stage: ..."). A stage no taller than the one before is re-rolled
+  alone on a taller canvas with the previous stage as a `references` take.
+- **Creatures** are generated into the dwelling ("a small chibi squire ... at
+  the door"); pasted unit sprites are as tall as the buildings.
+- **Drills** are add-ons: their own low sprite on a slot anchored to the
+  dwelling's (`addOnTo`), hovered and clicked on their own.
+- **Harbour** buildings stand on `coastal` slots, drawn only in a town with a
+  dock (`townDock`).
+- **Colour**: a style image's roofs win over the hex in the prompt; take one
+  without the colour you do not want.
+- **Build dialog**: its cards and detail show the same sprites
+  (`buildingSprite(faction, building)`), never enlarged, on the layout's
+  `landCrop` (x, y, w, h in panorama pixels; the foot at the bottom centre, on
+  open ground), land and sprite at one scale (`landView`).
 
 ### Adding a faction's panorama (data only)
 
 For a new faction's first sprites; then repaint them (above).
 
-1. **Landscape**: in `art/sets/town-panorama/recipes.json` add a recipe
-   like `pano-town-a` with the faction's map town as the style image (a
-   `shared` entry like `realmTown`) and its colours in the subject; keep
-   the flat-topped hill in the back centre, the road, open lawns, trees
-   only at the edges and a stream at the front right. Accept one take and
-   add the output `public/assets/towns/panorama/<faction>/panorama.png`
-   (640 x 320, no steps).
+1. **Landscape**: none of its own; paint it from the start
+   ([Repainting a faction](#repainting-a-faction)).
 2. **Buildings**: recipes as above (a `shared` style image like
    `realmBuild` from the faction's map town), two buildings a call, for
    every building of the tree (FACTION_*.md section 9): the three fort
    stages, the four guild levels, the Drills and the harbour included.
    Review each on `sheet` contact sheets, `accept` or `reject` it with a
    reason, and add one output per sprite,
-   `public/assets/towns/panorama/<faction>/<name>.png`, with a `crop` step
+   `art/refs/town-panorama/<faction>/sprites/<name>.png`, with a `crop` step
    to the take's opaque box; `bake`.
 3. **Layout**: copy `src/assets/panoramas/humans.ts` to
    `src/assets/panoramas/<faction>.ts`. `sprites` lists every derived file
@@ -699,9 +596,9 @@ For a new faction's first sprites; then repaint them (above).
 | Town-screen backdrop, one per faction | 256 x 224 (shown x2) | `town-backdrops` | `public/assets/towns/backdrops/<faction>.png` | `townBackdrop(faction)` |
 | Painted town panorama of the Realm (bzc.274): landscape and one sprite per building; the plot sign | 784 x 356; sprites 29-105 x 48-129; 26 x 22 | `town-painted-humans` | `public/assets/towns/panorama/humans/{panorama,<building>}.png`, `public/assets/towns/panorama/plot-sign.png` | `panoramaLayout("humans")`, `PLOT_SIGN` |
 | Painted town panorama of the Deepforge (bzc.280): landscape and one sprite per building | 784 x 354; sprites 34-120 x 51-147 | `town-painted-dwarves` | `public/assets/towns/panorama/dwarves/{panorama,<building>}.png` | `panoramaLayout("dwarves")` |
-| Painted town panorama of the Restless (bzc.277): landscape and one sprite per building | 784 x 336; sprites 32-104 x 45-128 | `town-painted-undead` | `public/assets/towns/panorama/undead/{panorama,<building>}.png` | `panoramaLayout("undead")` |
+| Painted town panorama of the Restless (bzc.277): landscape and one sprite per building | 784 x 358; sprites 32-104 x 45-128 | `town-painted-undead` | `public/assets/towns/panorama/undead/{panorama,<building>}.png` | `panoramaLayout("undead")` |
 | Painted town panorama of the Horde (bzc.278): landscape and one sprite per building | 770 x 340; sprites 34-105 x 44-105 | `town-painted-goblins` | `public/assets/towns/panorama/goblins/{panorama,<building>}.png` | `panoramaLayout("goblins")` |
-| Town panorama of the Candy Kingdom: landscape and one sprite per building (painted, bzc.279) | 784 x 336; sprites cropped, 31-102 x 55-128 | `town-painted-candy` | `public/assets/towns/panorama/candy/{panorama,<building>}.png` | `panoramaLayout("candy")` |
+| Town panorama of the Candy Kingdom: landscape and one sprite per building (painted, bzc.279) | 784 x 358; sprites cropped, 31-102 x 55-128 | `town-painted-candy` | `public/assets/towns/panorama/candy/{panorama,<building>}.png` | `panoramaLayout("candy")` |
 | Painted town panorama of the Lost World (bzc.281): landscape and one sprite per building | 784 x 350; sprites 48-107 x 43-105 | `town-painted-lost-world` | `public/assets/towns/panorama/lost-world/{panorama,<building>}.png` | `panoramaLayout("lost-world")` |
 
 The lookups are in `src/assets/town-art.ts`; the data lists (building ids per

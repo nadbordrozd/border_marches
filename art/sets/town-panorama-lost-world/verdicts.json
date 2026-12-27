@@ -1,8 +1,8 @@
 {
   "pano-a#0": {
-    "verdict": "ACCEPTED",
-    "notes": "prehistoric jungle valley: turquoise-to-orange sky, blue-grey plateau and smoking volcano, flat grey rock hill in the back centre for the fort, track up to it, open grass, ferns, palms and boulders at the edges, turquoise stream at the front right",
-    "at": "2026-12-07T19:48:03.679Z"
+    "verdict": "REJECTED",
+    "notes": "retired: the flat landscape, replaced by the painted land (beads bzc.274 to bzc.282)",
+    "at": "2026-12-27T01:18:10.553Z"
   },
   "dwell-a#2": {
     "verdict": "ACCEPTED",

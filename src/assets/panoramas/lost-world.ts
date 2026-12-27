@@ -79,6 +79,7 @@ export const LOST_WORLD_PANORAMA: PanoramaLayout = {
       stages: one("tyrants-lair"),
       x: 197,
       y: 168,
+      badge: [31, 81],
       plot: [197, 155, 50, 17],
     },
     {
@@ -138,6 +139,7 @@ export const LOST_WORLD_PANORAMA: PanoramaLayout = {
       stages: one("horn-grounds"),
       x: 691,
       y: 259,
+      badge: [29, 83],
       plot: [691, 251, 51, 21],
     },
     {
@@ -145,6 +147,7 @@ export const LOST_WORLD_PANORAMA: PanoramaLayout = {
       stages: one("raptor-pen"),
       x: 96,
       y: 260,
+      badge: [-8, 82],
       plot: [92, 237, 55, 21],
     },
     {
@@ -175,6 +178,7 @@ export const LOST_WORLD_PANORAMA: PanoramaLayout = {
       stages: one("spitter-nest"),
       x: 482,
       y: 326,
+      badge: [-1, 15],
       plot: [482, 312, 51, 20],
     },
     {

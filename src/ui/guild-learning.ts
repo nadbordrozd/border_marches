@@ -363,7 +363,7 @@ export function learntModel(
     heroId,
     heroName: hero.name,
     townName: town.name,
-    sentence: `The Mage Guild of ${town.name} teaches ${hero.name} ${n === 1 ? "a new page" : `${n} new pages`} for the spellbook, free.`,
+    sentence: `The Magic Guild of ${town.name} teaches ${hero.name} ${n === 1 ? "a new page" : `${n} new pages`} for the spellbook, free.`,
     spells: list,
     consequence: withheld(state, town, hero),
   };
@@ -406,7 +406,7 @@ export function noSchoolModel(
   return {
     title: `${hero.name} learns no spells`,
     heroId,
-    sentence: `Every hero has a spellbook, and a guild teaches its spells free, but only in a school the hero has a rank in. ${hero.name} has no school of magic, so the Mage Guild of ${town.name} teaches nothing.`,
+    sentence: `Every hero has a spellbook, and a guild teaches its spells free, but only in a school the hero has a rank in. ${hero.name} has no school of magic, so the Magic Guild of ${town.name} teaches nothing.`,
     howTo: `${rankHowTo(state, hero, [])} ${RANK_RULE}`,
     scrolls:
       "Without a school, scrolls still work: any hero can cast one once, at no mana.",
@@ -449,7 +449,7 @@ export function siteLearningLine(
     if (skill?.family !== "school" || skill.school === undefined) return null;
     if (hero.skills.some((s) => s.id === skill.id)) return null;
     return {
-      text: `${skill.name} gives ${SCHOOL_NAMES[skill.school]} rank 1: your Mage Guilds then teach ${hero.name} its tier 1 and 2 spells.`,
+      text: `${skill.name} gives ${SCHOOL_NAMES[skill.school]} rank 1: your Magic Guilds then teach ${hero.name} its tier 1 and 2 spells.`,
       tone: "good",
     };
   }
@@ -474,21 +474,21 @@ export function guildCardLine(
   const ranks = heroMagic(hero).schoolRanks;
   if (SCHOOLS.every((s) => ranks[s] <= 0))
     return {
-      text: `Mage Guild ${view.built}: ${hero.name} has no school of magic and learns nothing here.`,
+      text: `Magic Guild ${view.built}: ${hero.name} has no school of magic and learns nothing here.`,
       tone: "bad",
     };
   if (fresh > 0)
     return {
-      text: `Mage Guild ${view.built}: ${hero.name} learns ${fresh} new ${fresh === 1 ? "spell" : "spells"} here.`,
+      text: `Magic Guild ${view.built}: ${hero.name} learns ${fresh} new ${fresh === 1 ? "spell" : "spells"} here.`,
       tone: "good",
     };
   if (blocked > 0)
     return {
-      text: `Mage Guild ${view.built}: ${hero.name} knows all it can learn here; ${blocked} more need a higher school rank.`,
+      text: `Magic Guild ${view.built}: ${hero.name} knows all it can learn here; ${blocked} more need a higher school rank.`,
       tone: "dim",
     };
   return {
-    text: `Mage Guild ${view.built}: ${hero.name} knows every spell here.`,
+    text: `Magic Guild ${view.built}: ${hero.name} knows every spell here.`,
     tone: "dim",
   };
 }

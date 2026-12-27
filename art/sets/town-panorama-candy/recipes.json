@@ -201,12 +201,6 @@
   ],
   "outputs": [
     {
-      "path": "art/refs/town-panorama/candy/sprites/panorama.png",
-      "from": "pano-mint-a#0",
-      "width": 640,
-      "height": 320
-    },
-    {
       "path": "art/refs/town-panorama/candy/sprites/candy-cane-fence.png",
       "from": "fence-b#2",
       "steps": [

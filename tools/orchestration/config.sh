@@ -41,7 +41,7 @@ INTEGRATE_STEPS="format lint typecheck focused unit art build"
 WORKTREE_ROOT=".claude/worktrees"
 
 # Appended to every published commit message. Update it to the model in use.
-COMMIT_TRAILER="Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
+COMMIT_TRAILER="Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>"
 
 # Extra PATH entries for tools that are not on PATH on this machine (node, bd).
 # Entries that do not exist are harmless, so cloud sessions can share this file.

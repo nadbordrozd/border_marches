@@ -16,7 +16,10 @@
 // today-build (built today), tavern, market, guild, full (every building, both armies full, a
 // long name), full-build, full-recruit, picked (a stack picked up),
 // hold (a town of no faction), faction-<id> and faction-<id>-build,
-// coastal, coastal-build, bought (the dock taken), landlocked-build.
+// coastal, coastal-build, bought (the dock taken), landlocked-build; and
+// of each painted town, inland and on the coast, with and without a hero,
+// town-<id>-{start,full}[-coast][-hero]: no building, sign or count is cut
+// at the picture's edges.
 // Prints one JSON line; exits non-zero on a page error or a failed check.
 import { spawn } from "node:child_process";
 import {
@@ -73,7 +76,7 @@ const deadline = setTimeout(() => {
   console.log(JSON.stringify({ ok: false, timeout: true }));
   cleanup();
   process.exit(2);
-}, 300000);
+}, 540000);
 
 function freePort() {
   return new Promise((ok, no) => {
@@ -237,16 +240,26 @@ async function go(search) {
 
 let BASE = "";
 
+const FACTIONS = [
+  "humans",
+  "undead",
+  "goblins",
+  "candy",
+  "dwarves",
+  "lost-world",
+];
+
 /**
- * A hand-built save: the human's towns in a row, one of each faction and
- * one of none; with `naval`, a sea to the east and the first town on it.
- * Built in the page from the game's own modules.
+ * A hand-built save: the human's towns, one of each faction and one of
+ * none; with `naval`, a sea to the east with a town of each faction on it
+ * and one more ("inland") away from it. Built in the page from the game's
+ * own modules.
  */
 const save = (naval) => `(async () => {
   const g = await import('/src/core/game/index.ts');
   const save = await import('/src/ui/save.ts');
   const naval = ${naval};
-  const W = 36, H = 18;
+  const W = 36, H = naval ? 46 : 18;
   const cells = [];
   for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
     const sea = naval && x >= 27 && x <= 33;
@@ -262,9 +275,17 @@ const save = (naval) => `(async () => {
     width: W, height: H, seed: 275, ...(naval ? { naval: true } : {}), cells,
     objects: [
       town('humans', 'humans', 24, 9, 0),
-      town('undead', 'undead', 4, 4), town('goblins', 'goblins', 9, 4),
-      town('candy', 'candy', 14, 4), town('dwarves', 'dwarves', 4, 12),
-      town('lost-world', 'lost-world', 9, 12), town('hold', 'neutral', 14, 12),
+      ...(naval
+        ? [
+            town('undead', 'undead', 24, 18), town('goblins', 'goblins', 24, 24),
+            town('candy', 'candy', 24, 30), town('dwarves', 'dwarves', 24, 36),
+            town('lost-world', 'lost-world', 24, 42), town('inland', 'goblins', 9, 4),
+          ]
+        : [
+            town('undead', 'undead', 4, 4), town('goblins', 'goblins', 9, 4),
+            town('candy', 'candy', 14, 4), town('dwarves', 'dwarves', 4, 12),
+            town('lost-world', 'lost-world', 9, 12), town('hold', 'neutral', 14, 12),
+          ]),
       obj('hero-start-0', 'hero-start', 24, 13, { player: 0 }),
     ],
   };
@@ -272,7 +293,7 @@ const save = (naval) => `(async () => {
   s.players[0].explored = s.players[0].explored.map(() => true);
   for (const t of Object.values(s.towns)) t.owner = 0;
   save.saveGame(localStorage, s);
-  return { dock: g.townDock(s.map, 'humans'), towns: Object.keys(s.towns) };
+  return { docks: Object.keys(s.towns).filter((id) => g.townDock(s.map, id) !== null) };
 })()`;
 
 /** Loads a save into the game. */
@@ -314,7 +335,7 @@ const click = async (sel) => {
 };
 
 /** Opens a town after `patch` (a body over s, t: the town, p, h: the hero). */
-async function open(id, patch = "") {
+async function open(id, patch = "", rest = 350) {
   if (await has(".gm-town")) await closeTown();
   await evaluate(`(async () => {
     const s = window.__bmGame.state();
@@ -338,7 +359,7 @@ async function open(id, patch = "") {
     window.__bmGame.openTown(${JSON.stringify(id)});
   })()`);
   await waitFor("document.querySelector('.gm-town')", `town ${id}`);
-  await sleep(350);
+  await sleep(rest);
 }
 async function closeTown() {
   for (let i = 0; i < 4 && (await has(".gm-town")); i++) await key("Escape");
@@ -375,17 +396,19 @@ async function fits(name) {
 }
 /**
  * The painted town's stage: about 2.2 to 2.4 times as wide as high, no
- * building or sign cut at its edges.
+ * building, sign or count cut at its edges (a piece's canvas has a rim of
+ * 2 panorama pixels round the sprite).
  */
 async function staged(name) {
   const stage = await evaluate(`(() => {
-    const view = document.querySelector('.gm-pano[data-faction="humans"]');
+    const view = document.querySelector('.gm-pano');
     if (!view) return null;
     const box = view.getBoundingClientRect();
-    const cut = [...view.querySelectorAll('.gm-pano-piece, .gm-pano-sign')].filter((n) => {
+    const rim = (2 * view.querySelector('.gm-pano-world').getBoundingClientRect().height) / 336;
+    const cut = [...view.querySelectorAll('.gm-pano-piece, .gm-pano-sign, .gm-pano-badge')].filter((n) => {
       const r = n.getBoundingClientRect();
-      const rim = 6;
-      return r.width > 0 && (r.left < box.left - rim || r.right > box.right + rim || r.top < box.top - rim || r.bottom > box.bottom + rim);
+      const by = n.classList.contains('gm-pano-badge') ? 0 : rim;
+      return r.width > 0 && (r.left < box.left - by || r.right > box.right + by || r.top < box.top - by || r.bottom > box.bottom + by);
     }).map((n) => n.dataset.building ?? n.dataset.plot);
     return { shape: box.width / box.height, cut };
   })()`);
@@ -394,6 +417,25 @@ async function staged(name) {
     stage.shape > 2.15 && stage.shape < 2.45 && stage.cut.length === 0,
     `${name} ${W}x${H}: stage ${stage.shape.toFixed(2)}, cut: ${stage.cut.join(", ")}`,
   );
+}
+
+/** Every painted town as it starts and full, with a hero and without. */
+async function paintedTowns(coast) {
+  for (const f of FACTIONS)
+    for (const state of ["start", "full"])
+      for (const hero of [false, true]) {
+        await open(
+          f,
+          `p.resources = { gold: 60000, wood: 90, ore: 90, essence: 90 };
+          ${state === "full" ? `all(tree.order.filter((b) => ${coast} || !tree.buildings[b].harbour));` : ""}
+          ${hero ? "visit(); h.army = Array.from({ length: 7 }, () => stack(s.heroes[0].army[0].creature, 12));" : ""}`,
+          120,
+        );
+        const name = `town-${f}-${state}${coast ? "-coast" : ""}${hero ? "-hero" : ""}`;
+        await staged(name);
+        await shot(name);
+      }
+  await closeTown();
 }
 const see = async (name) => {
   await fits(name);
@@ -626,7 +668,7 @@ async function navalTowns() {
     `a ship bought: ${JSON.stringify(ship)}`,
   );
   await see("bought");
-  await open("goblins");
+  await open("inland");
   check(!(await has('[data-action="ship"]')), "no ship in a landlocked town");
   await key("b");
   await click('.gm-build-main[data-building="shipyard"]');
@@ -644,12 +686,18 @@ async function main() {
   for (const size of SIZES) {
     await resize(...size);
     await dryTowns();
+    await paintedTowns(false);
   }
   const made = await load(true);
-  check(made.dock !== null, "the first town has a dock");
+  check(
+    FACTIONS.every((f) => made.docks.includes(f)) &&
+      !made.docks.includes("inland"),
+    `towns with a dock: ${made.docks.join(", ")}`,
+  );
   for (const size of SIZES) {
     await resize(...size);
     await navalTowns();
+    await paintedTowns(true);
   }
 }
 

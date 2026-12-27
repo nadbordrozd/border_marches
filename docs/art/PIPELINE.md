@@ -38,6 +38,7 @@ node tools/art/studio-art.mjs reject hero hero-a 0 --notes "ground plate under t
 node tools/art/studio-art.mjs bake hero                            # derive outputs[] into the game
 node tools/art/studio-art.mjs validate                             # hashes, verdicts, derivations, no keys
 node tools/art/town-painted.mjs sketch|pack|outputs|check <faction> # inputs of a painted town panorama
+node tools/art/town-style.mjs [<faction>]                          # its style image in another light
 node tools/art/studio-art.mjs plan                                 # status and spend of every set
 node tools/art/studio-art.mjs inventory --write docs/art/ASSET_INVENTORY.md
 node tools/art/sfx.mjs plan | generate --only ui.click | accept ui.click 1 --notes "..." | validate
@@ -76,7 +77,9 @@ separate negative field). Output steps: `crop {x,y,width,height}`,
 `pad {width,height,anchor}`, `flipX`, `key {colour,cut,spill,speck}` (cuts a sprite out
 of flat magenta, or `colour`: hard alpha, no pink edge, violets kept), `trim` (to the opaque
 box), `stretchRows {from,to,add}` (repeats sky rows), `earth
-{mean,keep,from,seed}` (grain on a painted land's flat plots). Only PNG outputs are derived.
+{mean,keep,from,seed}` (grain on a painted land's flat plots), `skyAbove
+{add,moon,row,cloud,seed}` and `thinMist {x,y,width,height,colour,seed}` (night sky
+added over a moon, a mist's hard edge thinned). Only PNG outputs are derived.
 
 ## PixelLab endpoints (v2, `https://api.pixellab.ai/v2`, docs at `/v2/llms.txt`)
 

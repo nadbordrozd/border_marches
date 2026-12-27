@@ -1,8 +1,8 @@
 {
   "pano-town-a#0": {
-    "verdict": "ACCEPTED",
-    "notes": "picked panorama: flat-topped hill in the back centre for the keep, road up to it, open lawns left, right and front, oaks only at the edges, a stream at the front right; chunky flat colours, black outlines, true 1x pixels (pixel-size.mjs); reads like the adventure map",
-    "at": "2026-12-07T18:19:19.014Z"
+    "verdict": "REJECTED",
+    "notes": "retired: the flat landscape, replaced by the painted land (beads bzc.274 to bzc.282)",
+    "at": "2026-12-27T01:18:10.189Z"
   },
   "pano-town-b#0": {
     "verdict": "REJECTED",

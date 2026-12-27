@@ -1,9 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { assetByKey } from "../../src/assets/manifest";
 import {
-  PANORAMA_H,
   PANORAMA_LAYOUTS,
-  PANORAMA_W,
   buildingSprite,
   landView,
   panoramaSize,
@@ -134,12 +132,13 @@ describe.each(Object.values(PANORAMA_LAYOUTS))(
 
 describe("landView", () => {
   const crop = { x: 75, y: 150, w: 150, h: 105 };
+  const land = { w: 640, h: 320 };
 
   it("draws land and sprite at one whole scale, foot on the crop's bottom centre", () => {
-    const v = landView(crop, { w: 128, h: 128 }, { w: 218, h: 150 });
+    const v = landView(crop, { w: 128, h: 128 }, { w: 218, h: 150 }, land);
     expect(v.scale).toBe(1);
-    expect(v.landW).toBe(PANORAMA_W);
-    expect(v.landH).toBe(PANORAMA_H);
+    expect(v.landW).toBe(land.w);
+    expect(v.landH).toBe(land.h);
     expect(v.spriteW).toBe(128);
     // The foot 6 px above the window's bottom, at land row 255.
     expect(v.spriteY + v.spriteH).toBe(144);
@@ -150,28 +149,28 @@ describe("landView", () => {
   });
 
   it("zooms to x2 on a big window when the sprite fits", () => {
-    const v = landView(crop, { w: 79, h: 59 }, { w: 318, h: 214 });
+    const v = landView(crop, { w: 79, h: 59 }, { w: 318, h: 214 }, land);
     expect(v.scale).toBe(2);
     expect(v.spriteW).toBe(158);
-    expect(v.landW).toBe(PANORAMA_W * 2);
+    expect(v.landW).toBe(land.w * 2);
   });
 
   it("stays at x1 for a sprite too big for x2", () => {
-    const v = landView(crop, { w: 128, h: 128 }, { w: 318, h: 214 });
+    const v = landView(crop, { w: 128, h: 128 }, { w: 318, h: 214 }, land);
     expect(v.scale).toBe(1);
   });
 
   it("shrinks below x1 to fit a tall sprite in a short window", () => {
-    const v = landView(crop, { w: 64, h: 154 }, { w: 218, h: 58 });
+    const v = landView(crop, { w: 64, h: 154 }, { w: 218, h: 58 }, land);
     expect(v.scale).toBeCloseTo(46 / 154, 5);
     expect(v.spriteH).toBeCloseTo(46, 5);
   });
 
   it("keeps the view inside the landscape near its edge", () => {
     const edge = { x: 0, y: 200, w: 40, h: 120 };
-    const v = landView(edge, { w: 30, h: 30 }, { w: 218, h: 150 });
+    const v = landView(edge, { w: 30, h: 30 }, { w: 218, h: 150 }, land);
     expect(v.landX).toBeLessThanOrEqual(0);
-    expect(v.landY).toBeGreaterThanOrEqual(-(PANORAMA_H * v.scale - 150));
+    expect(v.landY).toBeGreaterThanOrEqual(-(land.h * v.scale - 150));
     expect(v.landY).toBeLessThanOrEqual(0);
   });
 });

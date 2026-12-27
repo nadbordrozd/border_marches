@@ -72,8 +72,9 @@
     {
       "path": "public/assets/towns/panorama/candy/panorama.png",
       "from": "land-a#0",
+      "steps": [{ "op": "stretchRows", "from": 0, "to": 56, "add": 22 }],
       "width": 784,
-      "height": 336
+      "height": 358
     },
     {
       "path": "public/assets/towns/panorama/candy/magic-guild-4.png",

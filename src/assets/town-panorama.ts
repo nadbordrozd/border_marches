@@ -1,8 +1,7 @@
 /**
  * The town panorama (beads border_marches-bzc.265 and bzc.266): one empty
- * landscape per faction (640 x 320, or the layout's own `size`: the painted
- * towns of bead bzc.274 are larger) and separate transparent building
- * sprites in the same pixel size, placed at fixed slots and drawn back to
+ * painted landscape per faction (bead bzc.274) and separate transparent
+ * building sprites in the same pixel size, placed at fixed slots and drawn back to
  * front by what the town has built, as on the town screens of Heroes of
  * Might and Magic III. It is the town screen of every faction that has a
  * layout here.
@@ -13,17 +12,18 @@
  * dwelling's slot (`addOnTo`), so it always stands beside it. Harbour slots
  * are `coastal`: drawn only in a town with a dock.
  *
- * Studio set `art/sets/town-panorama`; buildings without a panorama sprite
+ * Studio sets `art/sets/town-painted-<faction>`; buildings without a panorama sprite
  * fall back to their 64 x 64 town-screen sprite (`building-<faction>-<id>`),
  * which shares the map towns' style. Each faction's layout is plain data in
  * `src/assets/panoramas/<faction>.ts`, registered in PANORAMA_LAYOUTS
- * below; adding a faction is data alone (docs/art/classes/towns.md, "Town
- * panorama"). The town screen and the mock-up script
+ * below; adding a faction is data alone (docs/art/classes/towns.md, "Painted
+ * panoramas"). The town screen and the mock-up script
  * (`tools/art/town-panorama-mockup.mjs`) compose the same scene. The Build
  * screen (bzc.273) shows the same sprites: `buildingSprite` finds a
  * building's, `landView` stands it on the layout's `landCrop`.
  */
 import type { ImageAsset } from "./manifest";
+import type { ShadowColour } from "./panorama-shadow.ts";
 import type { TownArtFaction } from "./town-buildings";
 import { CANDY_PANORAMA } from "./panoramas/candy.ts";
 import { DEEPFORGE_PANORAMA } from "./panoramas/dwarves.ts";
@@ -31,13 +31,6 @@ import { HORDE_PANORAMA } from "./panoramas/goblins.ts";
 import { LOST_WORLD_PANORAMA } from "./panoramas/lost-world.ts";
 import { REALM_PANORAMA } from "./panoramas/humans.ts";
 import { RESTLESS_PANORAMA } from "./panoramas/undead.ts";
-
-/**
- * Native size of a panorama whose layout names none (the ones not painted
- * yet); the screen shows it scaled up, crisp. See `panoramaSize`.
- */
-export const PANORAMA_W = 640;
-export const PANORAMA_H = 320;
 
 export interface PanoramaAsset extends ImageAsset {
   readonly category: "town-panorama";
@@ -85,6 +78,12 @@ export interface PanoramaSlot {
    * widest stage.
    */
   readonly plot?: readonly [cx: number, cy: number, rx: number, ry: number];
+  /**
+   * The middle of its count pennant, in panorama pixels right of and above
+   * its foot (x, y), where the usual place on the roof would hide the
+   * building's best part (its creature, its target).
+   */
+  readonly badge?: readonly [dx: number, up: number];
 }
 
 /**
@@ -103,8 +102,10 @@ export interface LandCrop {
 
 export interface PanoramaLayout {
   readonly faction: TownArtFaction;
-  /** The landscape's native size; 640 x 320 when left out. */
-  readonly size?: readonly [number, number];
+  /** The landscape's native size. */
+  readonly size: readonly [number, number];
+  /** The colour of the cast shadows; SHADOW_RGB when left out. */
+  readonly shadow?: ShadowColour;
   /** The Build screen detail pane's window on the landscape. */
   readonly landCrop: LandCrop;
   /** Panorama sprites and their sizes (the derived files). */
@@ -134,7 +135,7 @@ export function panoramaSize(layout: Pick<PanoramaLayout, "size">): {
   readonly w: number;
   readonly h: number;
 } {
-  const [w, h] = layout.size ?? [PANORAMA_W, PANORAMA_H];
+  const [w, h] = layout.size;
   return { w, h };
 }
 
@@ -316,10 +317,7 @@ export function landView(
   crop: LandCrop,
   sprite: { readonly w: number; readonly h: number },
   box: { readonly w: number; readonly h: number },
-  land: { readonly w: number; readonly h: number } = {
-    w: PANORAMA_W,
-    h: PANORAMA_H,
-  },
+  land: { readonly w: number; readonly h: number },
 ): LandView {
   const fit = Math.min(
     (box.w - 2 * VIEW_SIDE) / sprite.w,

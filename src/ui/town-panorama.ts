@@ -105,12 +105,10 @@ const GOLD_EDGE = "#6b3d0c";
 /** How long the pointer rests before a card opens, ms. */
 const CARD_MS = 420;
 /**
- * Of the rows that do not fit, the share cut at the top. The painted lands
- * keep 24 px of foreground to spare; the older 640 x 320 ones have
- * buildings down to their last row, so they give up more sky.
+ * Of the rows that do not fit, the share cut at the top: the painted lands
+ * keep 24 px of foreground to spare.
  */
 const CUT_TOP = 0.25;
-const CUT_TOP_OLD = 0.8;
 
 const PLOT_WORDS: Readonly<Record<PlotState, string>> = {
   can: "Click to build",
@@ -240,13 +238,12 @@ export function shownPlots(
 export function coverFit(
   land: { readonly w: number; readonly h: number },
   box: { readonly w: number; readonly h: number },
-  cutTop = CUT_TOP,
 ): { readonly scale: number; readonly left: number; readonly top: number } {
   const scale = Math.max(box.w / land.w, box.h / land.h);
   return {
     scale,
     left: Math.round((box.w - land.w * scale) / 2),
-    top: Math.round((box.h - land.h * scale) * cutTop),
+    top: Math.round((box.h - land.h * scale) * CUT_TOP),
   };
 }
 
@@ -313,7 +310,7 @@ export function townPanoramaView(opts: PanoramaViewOptions): HTMLElement {
     );
     const cast = ctx.createImageData(size.w, size.h);
     for (let i = 0; i < shade.length; i += 1) {
-      cast.data.set(SHADOW_RGB, i * 4);
+      cast.data.set(layout.shadow ?? SHADOW_RGB, i * 4);
       cast.data[i * 4 + 3] = shade[i] ?? 0;
     }
     const over = sheet(size.w, size.h);
@@ -394,10 +391,15 @@ export function townPanoramaView(opts: PanoramaViewOptions): HTMLElement {
     if (text === null) continue;
     const badge = el("div.gm-pano-badge", el("span", text));
     badge.dataset["building"] = t.building;
-    badge.style.left = pct(t.left + t.w / 2, size.w);
+    const slot = layout.slots.find((s) =>
+      s.stages.some((stage) => stage.building === t.building),
+    );
     // On its own roof: over it, the pennant would hang before the building
-    // behind; at its foot, before the one in front.
-    badge.style.top = pct(t.top + t.h * BADGE_AT, size.h);
+    // behind; at its foot, before the one in front. A slot may name a better
+    // place.
+    const [dx, up] = slot?.badge ?? [0, Math.round(t.h * (1 - BADGE_AT))];
+    badge.style.left = pct(t.left + t.w / 2 + dx, size.w);
+    badge.style.top = pct(t.top + t.h - up, size.h);
     world.append(badge);
   }
 
@@ -415,11 +417,7 @@ export function townPanoramaView(opts: PanoramaViewOptions): HTMLElement {
   let fitted = { scale: 1, left: 0, top: 0 };
   const fit = (w: number, h: number): void => {
     if (w <= 0 || h <= 0) return;
-    fitted = coverFit(
-      size,
-      { w, h },
-      layout.size === undefined ? CUT_TOP_OLD : CUT_TOP,
-    );
+    fitted = coverFit(size, { w, h });
     world.style.width = `${size.w * fitted.scale}px`;
     world.style.height = `${size.h * fitted.scale}px`;
     world.style.left = `${fitted.left}px`;

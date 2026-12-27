@@ -1,8 +1,8 @@
 {
   "pano-town-a#0": {
-    "verdict": "ACCEPTED",
-    "notes": "dusk churchyard valley: moon top left, flat hill in the back centre for the Black Gate, flagstone path up to it, open lawns, dead trees and gravestones only at the edges, stream at the front right",
-    "at": "2026-12-07T19:12:37.151Z"
+    "verdict": "REJECTED",
+    "notes": "retired: the flat landscape, replaced by the painted land (beads bzc.274 to bzc.282)",
+    "at": "2026-12-27T01:18:10.633Z"
   },
   "pano-town-b#0": {
     "verdict": "REJECTED",

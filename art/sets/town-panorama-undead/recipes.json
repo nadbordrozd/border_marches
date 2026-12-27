@@ -197,12 +197,6 @@
   ],
   "outputs": [
     {
-      "path": "art/refs/town-panorama/undead/sprites/panorama.png",
-      "from": "pano-town-a#0",
-      "width": 640,
-      "height": 320
-    },
-    {
       "path": "art/refs/town-panorama/undead/sprites/village-hall.png",
       "from": "hall-a#0",
       "steps": [

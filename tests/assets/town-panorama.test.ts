@@ -72,7 +72,8 @@ describe.each(Object.values(PANORAMA_LAYOUTS))(
         const { x, y } = slotAnchor(layout, slot);
         expect(x, slot.id).toBeGreaterThanOrEqual(0);
         expect(x, slot.id).toBeLessThanOrEqual(w);
-        expect(y, slot.id).toBeGreaterThan(h / 3);
+        // The Restless's cliff top is the highest ground: 112 of 358.
+        expect(y, slot.id).toBeGreaterThan(h * 0.3);
         expect(y, slot.id).toBeLessThanOrEqual(h);
         for (const stage of slot.stages) {
           const key = stageKey(layout.faction, stage);
@@ -84,6 +85,19 @@ describe.each(Object.values(PANORAMA_LAYOUTS))(
       );
       for (const sprite of Object.keys(layout.sprites))
         expect(used.has(sprite), sprite).toBe(true);
+    });
+
+    it("pins each count on its own building", () => {
+      for (const slot of layout.slots) {
+        if (slot.badge === undefined) continue;
+        const { building, sprite } = slot.stages[0]!;
+        expect(buildingDef(layout.faction, building)?.dwelling).toBeDefined();
+        const [w, h] = layout.sprites[sprite ?? ""]!;
+        const [dx, up] = slot.badge;
+        expect(Math.abs(dx), slot.id).toBeLessThanOrEqual(w / 2);
+        expect(up, slot.id).toBeGreaterThan(0);
+        expect(up, slot.id).toBeLessThan(h);
+      }
     });
 
     it("grows: each family's stages are at least as tall as the last", () => {

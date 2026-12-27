@@ -95,6 +95,7 @@ export const HORDE_PANORAMA: PanoramaLayout = {
       stages: one("hex-hut"),
       x: 249,
       y: 168,
+      badge: [6, 79],
       plot: [248, 157, 40, 15],
     },
     {
@@ -137,6 +138,7 @@ export const HORDE_PANORAMA: PanoramaLayout = {
       stages: one("ogre-pit"),
       x: 490,
       y: 248,
+      badge: [-31, 27],
       plot: [490, 233, 52, 20],
     },
     {
@@ -174,6 +176,7 @@ export const HORDE_PANORAMA: PanoramaLayout = {
       stages: one("goblin-holes"),
       x: 541,
       y: 316,
+      badge: [2, 39],
       plot: [540, 306, 53, 21],
     },
     {
@@ -189,6 +192,7 @@ export const HORDE_PANORAMA: PanoramaLayout = {
       stages: one("boss-tent"),
       x: 677,
       y: 316,
+      badge: [-29, 56],
       plot: [677, 307, 52, 21],
     },
     {

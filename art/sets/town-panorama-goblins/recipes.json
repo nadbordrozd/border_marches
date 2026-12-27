@@ -188,12 +188,6 @@
   ],
   "outputs": [
     {
-      "path": "art/refs/town-panorama/goblins/sprites/panorama.png",
-      "from": "pano-a#0",
-      "width": 640,
-      "height": 320
-    },
-    {
       "path": "art/refs/town-panorama/goblins/sprites/stakes.png",
       "from": "fort-a#0",
       "steps": [

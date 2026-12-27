@@ -10,5 +10,9 @@
   `node tools/art/town-painted.mjs sketch|pack <faction>` from
   `art/town-sites/<faction>.json`; the images PixelLab was sent. `studio-art.mjs validate` fails when one differs from what an accepted take's
   record says was sent.
-- `dwarves/style.png`: the Deepforge's style image, `painted-style.png`
-  recoloured to snow at dusk by `node tools/art/town-cold-style.mjs`.
+- `dwarves/style.png`, `undead/style.png`: the style images of the Deepforge's
+  and the Restless's lands, `painted-style.png` recoloured (snow at dusk,
+  moonlit night) by `node tools/art/town-style.mjs`.
+- `undead/collage.png`: the Restless's first land with painted cliffs, grass,
+  earth and water laid over its flat areas by `node tools/art/town-collage.mjs`;
+  the reference of the land in use.

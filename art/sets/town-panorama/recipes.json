@@ -358,12 +358,6 @@
   ],
   "outputs": [
     {
-      "path": "art/refs/town-panorama/humans/sprites/panorama.png",
-      "from": "pano-town-a#0",
-      "width": 640,
-      "height": 320
-    },
-    {
       "path": "art/refs/town-panorama/humans/sprites/keep.png",
       "from": "castle-a#0",
       "steps": [
