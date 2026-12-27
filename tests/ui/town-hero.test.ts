@@ -7,11 +7,8 @@ import { newGame } from "../../src/core/game/index.ts";
 import type { CommandResult, GameState } from "../../src/core/game/index.ts";
 import { generateMap } from "../../src/core/map/generate.ts";
 import type { HeroScreenHost } from "../../src/ui/hero-screen.ts";
-import {
-  openHeroFromTown,
-  visitingHeroLead,
-  type TownHost,
-} from "../../src/ui/town.ts";
+import { openHeroFromTown, type TownHost } from "../../src/ui/town.ts";
+import { visitingHeroLead } from "../../src/ui/town-armies.ts";
 import { useFakeDocument, type FakeElement } from "./fake-dom.ts";
 
 useFakeDocument();

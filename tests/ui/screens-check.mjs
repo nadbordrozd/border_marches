@@ -46,10 +46,12 @@
 //   (checks the swap in the state and swaps back), meeting-path,
 //   meeting-path-hover, meeting-walk (bead bzc.254: the second hero moved a few cells off and
 //   the save reloaded; a click plans the walk to meet it, a second click
-//   walks and opens the meeting; checks the status line and adjacency), town-<faction>, town-pano-hover and town-build (bead bzc.272: a
-//   panorama town's dwelling card and its Build screen; town-build-poor:
-//   the same short of resources, re-opened with B), town-hover,
-//   town-hall (a selected tile), recruit, market,
+//   walks and opens the meeting; checks the status line and adjacency), town-<faction>,
+//   town-hover (the Build button's card), town-build (bead bzc.275: the
+//   Build dialog over the town, opened with B), town-build-hover,
+//   town-build-chosen (another card), town-build-poor (the same short of
+//   resources), recruit (the Recruit dialog, R), market (the real states of
+//   the town screen: tests/ui/town-check.mjs),
 //   town-visiting, town-hero-sheet (bead bzc.94: the visiting hero's
 //   portrait opens the hero sheet over the town; checks the way back),
 //   prebattle,
@@ -1305,83 +1307,82 @@ async function townScreens() {
     if (want(`town-${faction}`)) await shot(`town-${faction}`);
     if (first) {
       first = false;
-      // A panorama town (bead bzc.272): a dwelling's card in the strip, then
-      // its Build screen (the hall) for the hover and hall shots.
-      if (await evaluate("Boolean(document.querySelector('.gm-pano'))")) {
-        await hoverShot("town-pano-hover", ".gm-dwell", 20, 20);
-        await park();
-        if (await clickFirst(".gm-town-pano-switch")) {
-          await waitFor("document.querySelector('.gm-hall')", "hall");
-          await sleep(500);
-          if (want("town-build")) await shot("town-build");
-          if (want("town-build-poor")) {
-            // Short of resources (bead bzc.272): the owner keeps 1500 gold
-            // and 2 of the rest, B twice re-renders the hall, then back.
-            await evaluate(`(() => {
-              const s = window.__bmGame.state();
-              const p = s.players.find((x) => x.id === s.towns[${JSON.stringify(id)}].owner);
-              window.__poor = { ...p.resources };
-              for (const r of Object.keys(p.resources))
-                p.resources[r] = Math.min(p.resources[r], r === 'gold' ? 1500 : 2);
-            })()`);
-            const b =
-              "window.dispatchEvent(new KeyboardEvent('keydown', { key: 'b' }))";
-            await evaluate(b);
-            await evaluate(b);
-            await sleep(400);
-            if (
-              await evaluate(
-                "Boolean(document.querySelector('.gm-hall-resources'))",
-              )
-            )
-              await shot("town-build-poor");
-            else
-              fail(
-                "town-build-poor",
-                "B twice did not re-open the hall short of resources",
-              );
-            await evaluate(`(() => {
-              const s = window.__bmGame.state();
-              const p = s.players.find((x) => x.id === s.towns[${JSON.stringify(id)}].owner);
-              Object.assign(p.resources, window.__poor);
-            })()`);
-            await evaluate(b);
-            await evaluate(b);
-            await sleep(200);
-          }
-        }
-      }
-      await hoverShot("town-hover", ".gm-hall-tile, .gm-building", 30, 20);
-      if (want("town-hall")) {
-        // The hall (bead bzc.60): pick a tile that is not selected yet.
-        const tile = await evaluate(`(() => {
-          const all = [...document.querySelectorAll('.gm-hall-tile')];
-          const t = all.filter((x) => !x.classList.contains('gm-selected'))[Math.floor(all.length / 2)] ?? null;
-          if (!t) return null;
-          t.click();
-          return t.dataset.building ?? t.textContent.slice(0, 30);
+      // The two dialogs over the town (bead bzc.275).
+      await hoverShot(
+        "town-hover",
+        '.gm-town-act[data-action="build"]',
+        30,
+        20,
+      );
+      await park();
+      const openBuild = async () => {
+        await key("b");
+        await waitFor("document.querySelector('.gm-build-card')", "Build");
+        await sleep(400);
+      };
+      await openBuild();
+      if (want("town-build")) await shot("town-build");
+      await hoverShot(
+        "town-build-hover",
+        '.gm-build-main[aria-pressed="false"]',
+        30,
+        20,
+      );
+      await park();
+      if (want("town-build-chosen")) {
+        // Pick a card that is not chosen yet.
+        const card = await evaluate(`(() => {
+          const all = [...document.querySelectorAll('.gm-build-main[aria-pressed="false"]')];
+          const t = all[Math.floor(all.length / 2)] ?? null;
+          t?.click();
+          return t?.dataset.building ?? null;
         })()`);
-        if (tile === null) skip("town-hall", "no hall tiles (.gm-hall-tile)");
+        if (card === null) fail("town-build-chosen", "no cards");
         else {
           await park();
-          await sleep(500);
-          note(`hall tile: ${tile}`);
-          await shot("town-hall");
+          await sleep(300);
+          note(`building chosen: ${card}`);
+          await shot("town-build-chosen");
         }
       }
+      await key("b");
+      await sleep(300);
+      if (want("town-build-poor")) {
+        // The owner keeps 1500 gold and 2 of the rest for the step.
+        const owner = `s.players.find((x) => x.id === s.towns[${JSON.stringify(id)}].owner)`;
+        await evaluate(`(() => {
+          const s = window.__bmGame.state();
+          const p = ${owner};
+          window.__poor = { ...p.resources };
+          for (const r of Object.keys(p.resources))
+            p.resources[r] = Math.min(p.resources[r], r === 'gold' ? 1500 : 2);
+        })()`);
+        await openBuild();
+        await shot("town-build-poor");
+        await key("b");
+        await sleep(300);
+        await evaluate(`(() => {
+          const s = window.__bmGame.state();
+          Object.assign(${owner}.resources, window.__poor);
+        })()`);
+      }
       if (want("recruit")) {
-        const opened =
-          (await clickFirst(".gm-stock")) ||
-          (await clickText(".gm-town button", "Recruit"));
-        if (opened) {
+        await key("r");
+        if (
+          await waitMaybe("document.querySelector('.gm-recruit-card')", 3000)
+        ) {
           await sleep(400);
           await shot("recruit");
           await escape();
           await sleep(200);
-        } else skip("recruit", "no recruit button");
+        } else skip("recruit", "R opened no Recruit dialog");
       }
       if (want("market")) {
-        if (await clickText(".gm-town button", "Marketplace")) {
+        if (
+          await clickFirst(
+            '.gm-town-act[data-action="market"]:not(.gm-town-act-unbuilt)',
+          )
+        ) {
           await sleep(400);
           await shot("market");
           await escape();
@@ -1878,11 +1879,13 @@ async function pinScreens() {
     await sleep(500);
     if (
       want("pin-town") &&
-      (await pinShot("pin-town", ".gm-hall-tile", 30, 20))
+      (await clickFirst('.gm-town-act[data-action="build"]')) &&
+      (await waitMaybe("document.querySelector('.gm-build-card')", 3000)) &&
+      (await pinShot("pin-town", ".gm-build-main", 30, 20))
     ) {
-      // A left click on another tile closes the card and selects nothing.
+      // A left click on another card closes it and selects nothing.
       const other = await evaluate(`(() => {
-        const t = [...document.querySelectorAll('.gm-hall-tile')].filter((x) => !x.classList.contains('gm-selected'))[3];
+        const t = [...document.querySelectorAll('.gm-build-main')].filter((x) => x.ariaPressed !== 'true')[3];
         if (!t) return null;
         const b = t.getBoundingClientRect();
         return { x: Math.round(b.x + b.width / 2), y: Math.round(b.y + b.height / 2), id: t.dataset.building };
@@ -1890,7 +1893,7 @@ async function pinScreens() {
       if (other) {
         await leftClick(other.x, other.y, 400);
         const selected = await evaluate(
-          `Boolean(document.querySelector('.gm-hall-tile.gm-selected[data-building=${JSON.stringify(other.id)}]'))`,
+          `Boolean(document.querySelector('.gm-build-main[aria-pressed="true"][data-building=${JSON.stringify(other.id)}]'))`,
         );
         if ((await pinnedText()) !== null)
           fail("pin-town", "a click elsewhere left the card pinned");
@@ -1898,12 +1901,18 @@ async function pinScreens() {
           fail("pin-town", `the closing click also selected ${other.id}`);
         else note(`pin-town: the closing click did not select ${other.id}`);
       }
+      await escape(); // the Build dialog
+      await sleep(300);
     }
     await park();
     if (want("pin-dwelling")) {
-      await pinShot("pin-dwelling", ".gm-town [data-creature]", 20, 20);
+      await clickFirst('.gm-town-act[data-action="recruit"]');
+      await sleep(400);
+      await pinShot("pin-dwelling", ".gm-recruit-pic", 20, 20);
       await escape();
       await sleep(200);
+      await escape(); // the Recruit dialog
+      await sleep(300);
     }
     await escape();
     await waitFor("!document.querySelector('.gm-town')", "town closed");
@@ -1956,7 +1965,7 @@ async function siteScreen() {
 /**
  * Magic made visible (bead bzc.81): the hero placed next to a human town
  * with guild levels 1-2 and Storm and Bloom rank 1 steps in: the learn
- * dialog, then the Mage Guild dialog and a guild tile's pane; a hero with
+ * dialog, then the Magic Guild dialog and a built guild level in Build; a hero with
  * no school steps in: the one-time explanation; a Roadside Inn and a buried
  * cache by the hero: the bought rumour's dialog and its area on the map.
  */
@@ -1981,7 +1990,7 @@ const MAGIC_SETUP = `
 
 async function magicScreens() {
   if (!wantFamily("magic")) return;
-  // The learn dialog, the guild dialog and a guild tile's pane.
+  // The learn dialog, the guild dialog and a guild level's detail.
   await editSave(`${MAGIC_SETUP}
     const t = Object.values(s.towns).find((x) => x.faction === 'humans');
     const o = s.map.objects.find((x) => x.id === t.id);
@@ -2014,18 +2023,24 @@ async function magicScreens() {
   await park();
   await sleep(400);
   if (want("magic-guild")) {
-    if (await clickText(".gm-town button", "Mage Guild")) {
+    if (await clickFirst('.gm-town-act[data-action="guild"]')) {
       await sleep(500);
       await shot("magic-guild");
       await escape();
       await sleep(300);
-    } else fail("magic-guild", "no Mage Guild button");
+    } else fail("magic-guild", "no Magic Guild button");
   }
   if (want("magic-guild-pane")) {
-    await clickFirst('.gm-hall-tile[data-building="magic-guild-1"]');
+    // Level 2 stands: the card offers level 3, a level button shows it.
+    await key("b");
+    await sleep(400);
+    await clickFirst('.gm-build-main[data-building="magic-guild-3"]');
+    await clickText(".gm-build-level", "Level 2");
     await park();
     await sleep(400);
     await shot("magic-guild-pane");
+    await escape();
+    await sleep(300);
   }
   await escape();
   await waitFor("!document.querySelector('.gm-town')", "town closed");

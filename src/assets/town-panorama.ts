@@ -5,7 +5,7 @@
  * sprites in the same pixel size, placed at fixed slots and drawn back to
  * front by what the town has built, as on the town screens of Heroes of
  * Might and Magic III. It is the town screen of every faction that has a
- * layout here (the Realm since bzc.266); `?townpano=0` shows the old one.
+ * layout here.
  *
  * A slot holds one building family, lowest stage first (the Magic Guild's
  * levels, Palisade, Keep and Royal Castle, the three halls); the highest

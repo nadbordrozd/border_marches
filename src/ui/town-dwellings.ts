@@ -1,14 +1,16 @@
 /**
- * The town's dwellings strip and recruit dialog (bead border_marches-bzc.61,
- * docs/design/UI_V2.md UI2-10): the pure part, with no DOM, so the unit
- * tier can check it.
+ * The town's dwellings and recruiting (beads border_marches-bzc.61 and
+ * bzc.275, docs/design/UI_V2.md UI2-10): the pure part, with no DOM, so the
+ * unit tier can check it.
  *
  * - {@link dwellingStrip} lists the faction's dwellings in tier order, each
  *   with its creature, whether it is built, the creatures available and
  *   the weekly growth.
- * - {@link recruitQuote} is the recruit dialog's four boxes, Heroes III
- *   style: cost each, available, to recruit and total, with the most the
- *   player can recruit and, when that is none, why.
+ * - {@link recruitSummary} is the line under the town bar's Recruit button,
+ *   {@link dwellingBadge} the count on a dwelling in the panorama.
+ * - {@link recruitQuote} is a recruit card's numbers: cost each, available,
+ *   to recruit and total, with the most the player can recruit and, when
+ *   that is none, why.
  * - {@link recruitAllSummary} and {@link RECRUIT_ALL_BLOCKED} are the
  *   "Recruit all" button's toast and disabled tooltip (bead bzc.104).
  */
@@ -79,6 +81,33 @@ export function dwellingStrip(town: TownState): DwellingView[] {
   });
 }
 
+/** Is anyone waiting to be recruited? The line under "Recruit". */
+export function recruitSummary(strip: readonly DwellingView[]): {
+  readonly text: string;
+  readonly waiting: number;
+} {
+  const waiting = strip.reduce((n, d) => n + d.available, 0);
+  if (waiting > 0) return { text: `${waiting} waiting`, waiting };
+  return {
+    text: strip.some((d) => d.built) ? "None left this week" : "No dwellings",
+    waiting,
+  };
+}
+
+/**
+ * The count shown on a dwelling in the panorama (bead bzc.274's `badge`):
+ * the creatures waiting there, or null with none or for any other building.
+ */
+export function dwellingBadge(
+  town: TownState,
+  building: BuildingId,
+): string | null {
+  const creature = buildingDef(town.faction, building)?.dwelling;
+  if (creature === undefined || !town.buildings.includes(building)) return null;
+  const n = town.dwellings[creature]?.available ?? 0;
+  return n > 0 ? String(n) : null;
+}
+
 /** Days from `day` to the next weekly growth (day 1 of the next week). */
 export function daysToGrowth(day: number): number {
   return (
@@ -87,7 +116,7 @@ export function daysToGrowth(day: number): number {
   );
 }
 
-/** The strip's foot line: when the dwellings next grow. */
+/** When the dwellings next grow. */
 export function growthNote(day: number): string {
   const n = daysToGrowth(day);
   return n === 1
@@ -95,7 +124,7 @@ export function growthNote(day: number): string {
     : `New creatures arrive in ${n} days.`;
 }
 
-/** The recruit dialog's numbers for `count` creatures. */
+/** A recruit card's numbers for `count` creatures. */
 export interface RecruitQuote {
   /** Cost of one creature. */
   readonly each: ResourceAmounts;

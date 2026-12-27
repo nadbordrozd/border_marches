@@ -637,7 +637,7 @@ async function townScreen(size) {
       fail(`small touch targets in town: ${small.slice(0, 10).join(", ")}`);
     else note("ok: town buttons at least 40 px");
     const b = await evaluate(`(() => {
-      const n = document.querySelector('.gm-town .gm-hall-tile');
+      const n = document.querySelector('.gm-town .gm-town-act');
       if (!n) return null;
       const r = n.getBoundingClientRect();
       return { x: r.x + r.width / 2, y: r.y + r.height / 2 };
@@ -648,6 +648,23 @@ async function townScreen(size) {
       check(card !== null, `long press in town pins a card (${card})`);
       await shot("town-longpress");
       await tap(8, size.h - 8, 400);
+    }
+    // The two dialogs' own buttons (bead bzc.275).
+    for (const k of ["b", "r"]) {
+      const press = (name) =>
+        evaluate(
+          `window.dispatchEvent(new KeyboardEvent('keydown', {key: '${name}', bubbles: true}))`,
+        );
+      await press(k);
+      await sleep(500);
+      const what = k === "b" ? "build" : "recruit";
+      await shot(`town-${what}`);
+      const less = await smallTargets();
+      if (less.length > 0)
+        fail(`small touch targets in ${what}: ${less.slice(0, 10).join(", ")}`);
+      else note(`ok: ${what} dialog buttons at least 40 px`);
+      await press("Escape");
+      await sleep(400);
     }
   }
   await evaluate(

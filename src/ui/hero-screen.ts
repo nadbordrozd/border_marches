@@ -1558,6 +1558,8 @@ export interface ArmyBandOptions extends HeroArmyOptions {
    * none); unset, the viewing player's.
    */
   drills?: readonly string[];
+  /** Low slots (the town bar, bead bzc.275): portraits, not whole figures. */
+  portraits?: boolean;
 }
 
 /**
@@ -1592,7 +1594,17 @@ export function armyBand(
       if (hint !== null) setTip(cell, `Empty slot\n${hint}`);
     } else {
       const creature = v.creature;
-      cell.append(...armyFigure(creature, v.count));
+      cell.append(
+        ...(options.portraits === true
+          ? [
+              img(
+                `portrait-${getCreature(creature).sprite}`,
+                "hs-army-portrait",
+              ),
+              el("span.hs-army-count", String(v.count)),
+            ]
+          : armyFigure(creature, v.count)),
+      );
       // The creature's home land behind it (bead bzc.248).
       standInHome(cell, creature, v.slot);
       cell.setAttribute("aria-label", `${v.count} ${v.name}`);

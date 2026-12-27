@@ -12,7 +12,6 @@ import {
   type PanoramaLayout,
 } from "../../src/assets/town-panorama";
 import { buildingDef, townTree } from "../../src/data/factions";
-import { townPanoramaEnabled } from "../../src/ui/town-panorama";
 
 /** The tallest sprite of a stage, in panorama pixels. */
 function stageHeight(layout: PanoramaLayout, sprite: string | null): number {
@@ -226,12 +225,5 @@ describe("Realm town panorama", () => {
         .map((p) => p.building)
         .sort(),
     ).toEqual(["admiralty", "lighthouse", "shipyard", "village-hall"]);
-  });
-
-  it("is the town screen unless ?townpano=0", () => {
-    expect(townPanoramaEnabled("")).toBe(true);
-    expect(townPanoramaEnabled("?townpano=1")).toBe(true);
-    expect(townPanoramaEnabled("?mute=1&townpano=0")).toBe(false);
-    expect(townPanoramaEnabled("?townpano=false")).toBe(false);
   });
 });

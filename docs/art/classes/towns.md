@@ -407,7 +407,9 @@ between 2.2 and 2.4 times as wide as high shows the painted lands best. Cast
 shadows are code (`src/assets/panorama-shadow.ts`). Hover draws a gold outline
 and a name plate; the card follows once the pointer rests. Options `plots`
 with `onPickPlot` make the empty plots live (a hammer sign where the town can
-build, the building's ghost on hover) and `badge` puts a count on a pennant.
+build, the building's ghost on hover) and `badge` pins a count to the
+building's own roof. The town's bottom bar keeps the box at 2.2 to 2.4
+(`town.css`); `tests/ui/town-check.mjs` checks that nothing is cut.
 
 ## Town panorama (bzc.265, bzc.266)
 
@@ -415,9 +417,10 @@ Canonical since bead bzc.266 (the direction approved by the orchestrator
 on the user's request; the user may overrule). The town screen of every
 faction with a panorama is a Heroes III-style panorama: one empty
 landscape per faction with a transparent sprite per building, drawn at
-fixed slots back to front by what is built; the hall (the build screen)
-opens from it with "Build". Factions without a panorama keep the old
-screen, and `?townpano=0` shows the old screen for any faction. Set
+fixed slots back to front by what is built. Since bead bzc.275 it takes
+the whole width between the town's two bars, and Build and Recruit are
+dialogs over it; the old screen and its `?townpano=0` switch are gone (a
+town with no panorama, the Warlord's Hold, shows its map town). Set
 `art/sets/town-panorama`; layouts in `src/assets/panoramas/<faction>.ts`,
 the scene in `src/assets/town-panorama.ts`, the view in
 `src/ui/town-panorama.ts`, mock-ups by
@@ -472,11 +475,11 @@ repaint come from. The Realm's sprites of this style are kept in
 - Buildings without a panorama sprite fall back to their 64 x 64
   `chunky-buildings` sprite, which shares the style but is smaller and
   seen a little more from above: a stop-gap while a faction is drawn.
-- **Build screen** (bzc.273): the hall's tiles and detail pane show the
+- **Build dialog** (bzc.273, bzc.275): its cards and detail show the
   same panorama sprites (`buildingSprite(faction, building)`; each level
   of a hall, fort or guild is its own building, an add-on has its own
-  sprite), on the old screen too. A tile shrinks the sprite to fit, never
-  enlarges it, so a growing building still grows from tile to tile. The
+  sprite). A card shrinks the sprite to fit, never
+  enlarges it, so a growing building still grows from level to level. The
   detail pane stands it on the faction's empty landscape at the layout's
   `landCrop` (x, y, w, h in panorama pixels; the foot at the bottom
   centre, on open ground), land and sprite at one scale (`landView`): x1

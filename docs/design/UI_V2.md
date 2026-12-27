@@ -325,6 +325,12 @@ are separate panels.
 
 Changes:
 
+Replaced by bead bzc.275 (the user found the result ugly and hard to
+read): two bars and the panorama; Build and Recruit as dialogs over it; one
+card a building family with its state in words ("Needs 5 more wood"); no
+hero row without a hero. See `src/ui/town.ts`. The list below is the record
+of the screen before it.
+
 1. P1 Build grid as a Heroes hall (UI2-09): rows Hall, Fort, Economy,
    Magic and Specials, then the dwellings in tier columns; each building a
    compact tile (icon, name, and a name bar coloured green for "can build

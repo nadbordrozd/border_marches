@@ -12,27 +12,6 @@
   background: #2a2418;
 }
 
-/* On the town screen: the whole stage, without its old frame and bars. */
-.gm-town-pano-stage:has(> .gm-pano) {
-  padding: 0;
-}
-
-.gm-town-pano-stage:has(> .gm-pano)::before,
-.gm-town-pano-stage:has(> .gm-pano)::after {
-  content: none;
-}
-
-.gm-town-pano-stage > .gm-pano {
-  width: 100%;
-  box-shadow: none;
-}
-
-/* The small picture over the hall. */
-.gm-town-pano-thumb > .gm-pano {
-  height: auto;
-  aspect-ratio: 2.2 / 1;
-}
-
 /* The land at its cover fit; the view sets its box. */
 .gm-pano-world {
   position: absolute;
@@ -122,7 +101,7 @@
 }
 
 .gm-pano-plate-note {
-  font-size: 12px;
+  font-size: 13px;
   color: var(--gm-parchment);
 }
 
@@ -134,21 +113,30 @@
   color: #f0a08a;
 }
 
-/* A count on a small pennant over a building: a swallow-tailed flag. */
+/*
+ * A count on a small pennant pinned to a building's roof: a swallow-tailed
+ * flag of pale linen with a dark line round it, to read on any roof.
+ */
 .gm-pano-badge {
   position: absolute;
   z-index: 1;
-  min-width: 26px;
-  padding: 1px 13px 2px 7px;
-  transform: translateY(-100%);
+  transform: translate(-50%, -50%);
   pointer-events: none;
-  font-size: 13px;
+  filter: drop-shadow(1px 0 0 var(--gm-ink)) drop-shadow(-1px 0 0 var(--gm-ink))
+    drop-shadow(0 1px 0 var(--gm-ink)) drop-shadow(0 -1px 0 var(--gm-ink))
+    drop-shadow(0 2px 2px rgb(0 0 0 / 50%));
+}
+
+.gm-pano-badge > span {
+  display: block;
+  min-width: 20px;
+  padding: 1px 13px 2px 8px;
+  font-size: 14px;
   font-weight: 700;
-  line-height: 17px;
-  color: #fff3cf;
+  line-height: 18px;
+  color: #3a1c08;
   text-align: center;
-  text-shadow: 0 1px 0 rgb(0 0 0 / 70%);
-  background: linear-gradient(#c23a2e, #8d1f1c);
+  background: linear-gradient(#fff3cf, #ecd59a);
   clip-path: polygon(0 0, 100% 0, calc(100% - 7px) 50%, 100% 100%, 0 100%);
-  border-left: 3px solid #e7c46a;
+  border-left: 3px solid #a8281f;
 }

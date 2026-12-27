@@ -47,7 +47,7 @@ import type { SaveStorage } from "./save.ts";
 import { installUiSounds, soundControl } from "./sound-control.ts";
 import { installTooltips, setTip } from "./tooltip.ts";
 import "./game.css";
-// After game.css: the town's restyle (bead bzc.272) overrides its rules.
+// The town screen and its dialogs (bead bzc.275), over game.css's dialogs.
 import "./town.css";
 import "./town-panorama.css";
 

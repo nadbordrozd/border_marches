@@ -1,891 +1,1441 @@
 /*
- * The town screen's dress (bead bzc.272): the panorama, its header and foot,
- * and the hall (the Build screen), in the adventure map's carved wood and
- * gold. Loaded after game.css (app.ts), so these rules restyle its town
- * sections; layout and sizes for 1280x800 and 1920x1080 stay there unless
- * noted. No art beyond the town's own: the land picture
- * (`--gm-town-land`, set by town.ts) fills the panorama's letterbox and
- * stands under the building in the hall's detail pane.
+ * The town screen (rebuilt in bead border_marches-bzc.275; src/ui/town.ts):
+ * a top bar, the panorama over the whole width, a bottom bar with the
+ * actions and the armies, and the Build and Recruit dialogs over the
+ * dimmed panorama. Carved wood with one gold line per bar; the chosen
+ * building stands on parchment. One frame per region: what is inside a bar
+ * or a dialog is set apart by space and tone, not by more frames. Text is
+ * 13 px or larger.
  */
 
 .gm-town {
-  /* A recessed panel: dark wood with a gold hairline inside. */
-  --gm-town-panel-bg:
-    linear-gradient(rgb(255 236 190 / 3%), rgb(0 0 0 / 16%)), #1c150d;
-  --gm-town-panel-shadow:
-    0 0 0 1px var(--gm-ink), inset 0 0 0 1px rgb(201 154 60 / 55%),
-    inset 0 0 0 2px var(--gm-ink), inset 0 2px 10px rgb(0 0 0 / 50%),
-    0 3px 8px rgb(0 0 0 / 35%);
-  /* The carved frame around a picture: ink, gold, ink, wood, ink. */
-  --gm-town-frame:
-    0 0 0 1px var(--gm-ink), 0 0 0 3px var(--gm-trim), 0 0 0 4px var(--gm-ink),
-    0 0 0 8px #3b2b17, 0 0 0 9px var(--gm-ink),
-    0 0 0 10px rgb(201 154 60 / 35%), 0 12px 30px rgb(0 0 0 / 70%);
-  --gm-town-frame-small:
-    0 0 0 1px var(--gm-ink), 0 0 0 3px var(--gm-trim-dark),
-    0 0 0 4px var(--gm-ink), 0 4px 12px rgb(0 0 0 / 55%);
-  /* Tile states: a light and a dark stop each. */
-  --gm-hall-can-1: #56b236;
-  --gm-hall-can-2: #2c6a1a;
-  --gm-hall-res-1: #d9862c;
-  --gm-hall-res-2: #8a4210;
-  --gm-hall-req-1: #93392a;
-  --gm-hall-req-2: #561a12;
-  --gm-hall-built-1: #f6d97a;
-  --gm-hall-built-2: #b8892a;
-  --gm-hall-tom-1: #66805c;
-  --gm-hall-tom-2: #3a4c35;
+  --gm-town-slot: 74px;
+  --gm-town-portrait: 48px;
+  --gm-town-green: #a5e87e;
+  --gm-town-amber: #f5b455;
 
-  background:
-    radial-gradient(
-      ellipse 90% 70% at 50% 35%,
-      rgb(110 76 34 / 30%),
-      transparent 75%
-    ),
-    var(--gm-wood-bg);
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  background: var(--gm-ink);
 }
 
-/* ------------------------------------------------------------ header */
+/* ------------------------------------------------------------ top bar */
 
 .gm-town-header {
   position: relative;
-  z-index: 3;
+  z-index: 2;
   flex: none;
-  gap: 10px;
-  min-height: 52px;
-  padding: 5px 14px 9px;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 24px;
+  padding: 7px 16px 10px;
+  background: var(--gm-wood-bg);
   box-shadow:
-    inset 0 1px 0 rgb(255 230 170 / 10%),
     inset 0 -2px 0 var(--gm-ink),
     inset 0 -3px 0 var(--gm-trim),
-    inset 0 -4px 0 var(--gm-ink),
-    0 4px 12px rgb(0 0 0 / 55%);
+    0 3px 14px rgb(0 0 0 / 55%);
+}
+
+.gm-town-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.gm-town-names {
+  min-width: 0;
 }
 
 .gm-town-name {
-  gap: 9px;
-  font-size: 25px;
-  letter-spacing: 0.01em;
-  text-shadow:
-    0 2px 0 var(--gm-ink),
-    0 0 14px rgb(255 190 80 / 18%);
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font:
+    bold 24px/1.1 Georgia,
+    "Times New Roman",
+    serif;
+  color: var(--gm-gold);
+  text-shadow: 0 2px 0 var(--gm-ink);
 }
 
 /* The faction's colour as a pennant with a notched foot. */
 .gm-town-chip-big {
-  position: relative;
   flex: none;
-  width: 14px;
-  height: 27px;
-  margin-top: 2px;
-  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 78%, 0 100%);
-}
-
-.gm-town-chip-big::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    90deg,
-    rgb(255 255 255 / 30%),
-    transparent 45%,
-    rgb(0 0 0 / 30%)
-  );
+  width: 16px;
+  height: 38px;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 80%, 0 100%);
 }
 
 .gm-town-sub {
-  gap: 2px 14px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
   margin-top: 2px;
-  font-size: 11px;
+  white-space: nowrap;
+  font-size: 13px;
+  color: var(--gm-parchment);
 }
 
 .gm-town-faction {
   font:
-    italic 12px Georgia,
+    italic 14px Georgia,
     serif;
   color: var(--gm-gold-dim);
 }
 
-/* The treasury on a recessed plaque. */
-.gm-town-header .gm-resources {
-  gap: 12px;
-  padding: 3px 10px 3px 6px;
-  background: rgb(10 8 5 / 45%);
-  border-radius: 2px;
-  box-shadow: var(--gm-inset-shadow);
-}
-
-.gm-town-header > .gm-btn {
+.gm-town-income {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
+  gap: 5px;
+  cursor: default;
+}
+
+.gm-town-header .gm-resources {
+  gap: 18px;
+}
+
+.gm-town-header .gm-res-amount {
+  font-size: 16px;
+}
+
+.gm-town-header .gm-res-income {
+  font-size: 13px;
+}
+
+.gm-town-exit {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.gm-town-leave {
   min-height: 40px;
-  white-space: nowrap;
+  padding: 6px 16px;
+  font-size: 15px;
 }
 
-.gm-town-header .gm-town-tool {
-  gap: 6px;
-  padding: 2px 11px 2px 4px;
+/* Toasts hang under the top bar: the treasury stays in sight. */
+:has(> .gm-town) > .gm-toasts {
+  top: 72px;
+  left: 50%;
 }
 
-.gm-town-header .gm-town-tool .gm-kbd {
-  margin-left: 0;
-}
+/* ------------------------------------------------------------ the picture */
 
-/* Build (and Town in the hall) stands apart from the shops. */
-.gm-town-header .gm-town-pano-switch {
-  margin-left: 6px;
-  color: #fff4d0;
-  font-weight: bold;
-  background: linear-gradient(#6a5030, #45331d 55%, #33261a);
-  box-shadow:
-    inset 0 1px 0 #a8844a,
-    inset 0 -1px 0 #1c140b,
-    0 0 0 1px var(--gm-trim-dark),
-    0 1px 0 var(--gm-ink);
-}
-
-/* The day's building is still to go up: a green pip on Build. */
-.gm-town-build-ready::after {
-  content: "";
-  position: absolute;
-  top: -4px;
-  right: -4px;
-  width: 11px;
-  height: 11px;
-  border-radius: 50%;
-  background: radial-gradient(circle at 35% 30%, #c4f5a0, #4cb52c 60%, #22600f);
-  box-shadow:
-    0 0 0 1px var(--gm-ink),
-    0 0 7px rgb(120 230 80 / 70%);
-}
-
-/* With a Build button, its pip and card say whether the day's build is
-   left; the header keeps to one line at 1280 px. */
-.gm-town-pano-mode .gm-town-stat[data-built] {
-  display: none;
-}
-
-.gm-town-header .gm-btn.gm-primary {
-  margin-left: 6px;
-}
-
-/* ------------------------------------------------------------ panorama */
-
-.gm-town-pano-main {
-  gap: 0;
-  padding: 0;
-}
-
-/*
- * The stage: the town's land, blurred and darkened, fills what the 2:1
- * panorama leaves at the sides (or above and below); a vignette closes
- * the edges. The panorama sits in a carved frame.
- */
-.gm-town-pano-stage {
+/* All the space between the bars, edge to edge. */
+.gm-town-scene {
   position: relative;
+  flex: 1;
+  min-height: 0;
   overflow: hidden;
-  padding: 10px 14px;
+  background: #14100b;
 }
 
-.gm-town-pano-stage::before {
-  content: "";
-  position: absolute;
-  inset: -40px;
-  background: var(--gm-town-land) center 70% / cover no-repeat;
-  filter: blur(18px) brightness(0.42) saturate(0.85) sepia(0.25);
-}
-
-.gm-town-pano-stage::after {
-  content: "";
+/* A town with no panorama (the Warlord's Hold): its map town, enlarged. */
+.gm-town-clearing {
   position: absolute;
   inset: 0;
-  pointer-events: none;
-  background:
-    radial-gradient(
-      ellipse 75% 85% at 50% 50%,
-      transparent 40%,
-      rgb(11 8 5 / 75%) 100%
-    ),
-    linear-gradient(rgb(11 8 5 / 35%), transparent 18%);
+  overflow: hidden;
+  background-size: 480px 480px;
+  image-rendering: pixelated;
 }
 
-.gm-town-pano-stage .gm-pano {
-  z-index: 1;
-  width: min(calc(100cqw - 22px), calc(200cqh - 44px));
-  box-shadow: var(--gm-town-frame);
+.gm-town-sky {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 40%;
+  background: linear-gradient(#e9b26a, #d98c4a 60%, rgb(160 110 60 / 0%));
 }
 
-/* The foot: a wooden bar under the panorama, a gold trim along its top. */
-.gm-town-pano-foot {
+.gm-town-city {
+  position: absolute;
+  z-index: 3;
+  left: 50%;
+  bottom: 8%;
+  transform: translateX(-50%);
+  image-rendering: pixelated;
+  filter: drop-shadow(0 8px 6px rgb(0 0 0 / 45%));
+}
+
+.gm-town-tree {
+  position: absolute;
+  image-rendering: pixelated;
+}
+
+/* ------------------------------------------------------------ bottom bar */
+
+.gm-town-bar {
   position: relative;
   z-index: 2;
-  gap: 12px;
-  padding: 9px 12px 8px;
+  flex: none;
+  display: flex;
+  align-items: stretch;
+  gap: 18px;
+  padding: 14px 16px 12px;
   background: var(--gm-wood-bg);
   box-shadow:
     inset 0 2px 0 var(--gm-ink),
     inset 0 3px 0 var(--gm-trim),
-    inset 0 4px 0 var(--gm-ink),
-    0 -6px 16px rgb(0 0 0 / 50%);
-}
-
-.gm-town-pano-foot .gm-town-stock,
-.gm-town-pano-foot .gm-town-armies {
-  padding: 5px 6px;
-  background: var(--gm-town-panel-bg);
-  box-shadow: var(--gm-town-panel-shadow);
-}
-
-.gm-town-pano-foot .gm-town-stock {
-  flex-basis: 310px;
-}
-
-.gm-town-pano-foot .gm-dwell-foot {
-  padding-top: 6px;
-}
-
-.gm-town-pano-foot .gm-dwell-count .gm-stock-count {
-  font-size: 13px;
-}
-
-/* ------------------------------------------------------------ panels */
-
-/* The hall (Build screen) and the old town screen: framed panels. */
-.gm-town-main {
-  gap: 14px;
-  padding: 12px 14px 12px;
-}
-
-.gm-town-right {
-  gap: 12px;
-}
-
-.gm-town-left {
-  gap: 14px;
-}
-
-/* The old screen's picture: the backdrop's own 448 px (2x), no gap. */
-.gm-town-left .gm-town-view {
-  flex-basis: 448px;
-  margin: 4px 4px 0;
-  box-shadow: var(--gm-town-frame-small);
-}
-
-.gm-town-pano-thumb {
-  margin: 4px 4px 0;
-}
-
-.gm-town-pano-thumb .gm-pano {
-  box-shadow: var(--gm-town-frame-small);
-}
-
-.gm-town-stock,
-.gm-town-main .gm-town-armies,
-.gm-hall,
-.gm-hall-detail {
-  background: var(--gm-town-panel-bg);
-  box-shadow: var(--gm-town-panel-shadow);
-}
-
-.gm-town-left .gm-town-stock {
-  margin: 0 4px;
-  padding: 8px 10px 9px;
-}
-
-.gm-town-stock .gm-rule {
-  margin-bottom: 8px;
-  padding-bottom: 4px;
-  font-size: 16px;
-  letter-spacing: 0.02em;
-  border-bottom-color: rgb(201 154 60 / 40%);
-}
-
-.gm-town-main .gm-town-armies {
-  gap: 5px;
-  padding: 6px 7px;
-}
-
-/* ------------------------------------------------------------ dwellings */
-
-.gm-town .gm-dwell {
-  border-radius: 2px;
-  background:
-    radial-gradient(
-      ellipse 80% 60% at 50% 30%,
-      rgb(255 222 150 / 8%),
-      transparent 75%
-    ),
-    linear-gradient(#2c2116, #18120b);
-  box-shadow:
-    0 0 0 1px var(--gm-ink),
-    inset 0 0 0 1px #5e4421,
-    inset 0 1px 0 1px rgb(255 232 180 / 6%);
-  transition:
-    box-shadow 80ms,
-    transform 60ms;
-}
-
-.gm-town .gm-dwell.gm-stock:hover {
-  transform: translateY(-1px);
-  box-shadow:
-    0 0 0 1px var(--gm-ink),
-    inset 0 0 0 1px var(--gm-trim-light),
-    0 0 10px rgb(255 214 92 / 35%);
-}
-
-.gm-town .gm-dwell-locked {
-  background: linear-gradient(#1d1710, #120d08);
-}
-
-.gm-town .gm-dwell-locked:hover {
-  box-shadow:
-    0 0 0 1px var(--gm-ink),
-    inset 0 0 0 1px var(--gm-trim-dark),
-    0 0 6px rgb(255 214 92 / 15%);
-}
-
-.gm-town .gm-dwell-pic.gm-home {
-  box-shadow:
-    0 0 0 1px var(--gm-ink),
-    0 0 0 2px rgb(201 154 60 / 30%);
-}
-
-.gm-town .gm-dwell-count .gm-stock-count {
-  color: #fff4d0;
-  text-shadow: 0 1px 0 var(--gm-ink);
-}
-
-.gm-town .gm-dwell-empty .gm-stock-count {
-  color: var(--gm-dim);
+    0 -4px 16px rgb(0 0 0 / 55%);
 }
 
 /*
- * The hall's recruit column: each cell a little diorama, the portrait at
- * its foot in the creature's home land, the land's sky above (the cells
- * share the column's height, tall at 1920x1080). The land's horizon stays
- * behind the shoulders: 50 px - 22/48 of the portrait from the foot.
+ * The painted land is best about 2.2 times as wide as high: on a squarer
+ * window the bar takes the rest, up to its height with a visiting hero, so
+ * no building is cut at the sides.
  */
-.gm-town-left .gm-dwell {
-  justify-content: flex-end;
-  gap: 2px;
-  padding: 4px 4px 6px;
+.gm-town-bar {
+  box-sizing: border-box;
+  min-height: min(184px, calc(100vh - 64px - 100vw / 2.2));
 }
 
-.gm-town-left .gm-dwell-pic.gm-home {
-  flex: 1 1 auto;
-  align-items: flex-end;
-  width: 100%;
-  min-height: 52px;
-  background-size: 768px 236px;
-  background-position: left calc(50% + var(--home-x, 0px)) bottom -78px;
+.gm-town-tip-cost {
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
 
-/* Locked: the sky greys with the land (game.css blends the layers). */
-.gm-town-left .gm-dwell-locked .gm-dwell-pic.gm-home {
-  background-color: var(--home-sky);
-  background-size:
-    auto,
-    auto,
-    768px 236px;
-  background-position:
-    0 0,
-    0 0,
-    left calc(50% + var(--home-x, 0px)) bottom -78px;
+.gm-town-actions {
+  flex: 0 0 440px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
 }
 
-.gm-town-left .gm-dwell-name {
-  margin-top: 3px;
+/* The coast has a fourth small button. */
+.gm-town-actions[data-shops="4"] {
+  flex-basis: 580px;
+}
+
+/* A town with nothing to build or recruit says so. */
+.gm-town-acts-none {
+  margin: auto 0;
+  font-size: 14px;
+  color: var(--gm-parchment);
+}
+
+.gm-town-acts-big,
+.gm-town-acts-small {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 8px;
+}
+
+.gm-town-acts-big {
+  flex: 1;
+}
+
+/* As wide as their words, the rest shared out. */
+.gm-town-acts-small {
+  grid-auto-columns: auto;
+}
+
+.gm-town-act {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  min-height: 42px;
+  padding: 2px 8px 3px 5px;
+  text-align: left;
+}
+
+.gm-town-act-icon {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+}
+
+.gm-town-act-icon img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.gm-town-act-text {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.2;
+}
+
+.gm-town-act-label {
+  white-space: nowrap;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.gm-town-act-line {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 13px;
+  font-weight: normal;
+  color: #cdbb93;
+}
+
+.gm-town-act-line .gm-cost {
+  flex-wrap: nowrap;
+  gap: 2px 5px;
+}
+
+.gm-town-act-big {
+  gap: 11px;
+  min-height: 58px;
+  padding: 4px 12px 5px 9px;
+}
+
+.gm-town-act-big .gm-town-act-icon {
+  width: 48px;
+  height: 48px;
+}
+
+.gm-town-act-big .gm-town-act-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
   font:
-    bold 12px Georgia,
+    bold 20px/1.15 Georgia,
     serif;
+}
+
+.gm-town-act.gm-primary .gm-town-act-line {
+  color: #fff0c4;
+}
+
+/* Not built here: greyed, but it still leads to the Build dialog. */
+.gm-town-act-unbuilt {
+  background: linear-gradient(#33281a, #241b11);
+  box-shadow:
+    inset 0 1px 0 #4c3a22,
+    0 1px 0 var(--gm-ink);
+}
+
+.gm-town-act-unbuilt .gm-town-act-icon {
+  filter: grayscale(1) brightness(0.7);
+}
+
+.gm-town-act-unbuilt .gm-town-act-label,
+.gm-town-act-unbuilt .gm-town-act-line {
+  color: #a5977c;
 }
 
 /* ------------------------------------------------------------ armies */
 
-.gm-town .gm-town-army-lead {
-  border-color: var(--gm-trim-dark);
-  box-shadow: inset 0 1px 0 rgb(255 232 180 / 8%);
-}
-
-.gm-town .gm-town-army-crest {
-  background:
-    linear-gradient(var(--gm-faction-colour) 0 4px, transparent 4px),
-    radial-gradient(ellipse at 50% 45%, rgb(255 214 92 / 16%), transparent 70%),
-    linear-gradient(#2e2317, #18120b);
-}
-
-.gm-town .gm-town-army-caption {
-  background: linear-gradient(rgb(10 8 5 / 70%), rgb(10 8 5 / 92%));
-  border-top: 1px solid rgb(201 154 60 / 35%);
-}
-
-/* Empty slots: recessed sockets of warm wood, not black holes. */
-.gm-town .gm-town-armies .hs-army-slot:not(.gm-home) {
-  background:
-    radial-gradient(
-      ellipse 50% 22% at 50% 88%,
-      rgb(150 170 90 / 14%),
-      transparent 100%
-    ),
-    radial-gradient(
-      ellipse 70% 60% at 50% 40%,
-      rgb(255 222 150 / 5%),
-      transparent 80%
-    ),
-    linear-gradient(#2a2016, #19130c);
-  border-color: #4d3a20;
-  box-shadow: inset 0 2px 6px rgb(0 0 0 / 45%);
-}
-
-.gm-town .gm-town-army-nobody {
-  background: linear-gradient(#1f1810, #15100a);
-  border-style: dashed;
-  border-color: rgb(201 154 60 / 30%);
-}
-
-/* No hero: the dimmed row carries a plaque saying who would stand there. */
-.gm-town-army-vacant-band {
-  position: relative;
+.gm-town-armies {
+  flex: 1;
   min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 7px;
 }
 
-.gm-town .gm-town-army-vacant .hs-army-slot {
-  opacity: 0.3;
+/* Both rows on one grid: who, then seven slots of the same width. */
+.gm-town-army-row {
+  display: grid;
+  grid-template-columns: 122px minmax(0, 1fr);
+  gap: 8px;
 }
 
-.gm-town-army-vacant-note {
-  position: absolute;
-  inset: 0;
+.gm-town-army-lead {
+  box-sizing: border-box;
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-end;
   gap: 3px;
-  padding: 0 16px;
+  min-width: 0;
+  height: var(--gm-town-slot);
+  padding: 0 2px 1px;
+  cursor: default;
+}
+
+.gm-town-army-art {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+}
+
+.gm-town-army-art-town {
+  width: 76px;
+  height: 48px;
+  object-fit: contain;
+}
+
+.gm-town-army-portrait {
+  flex: none;
+  width: 48px;
+  height: 48px;
+  image-rendering: pixelated;
+  box-shadow:
+    0 0 0 1px var(--gm-ink),
+    0 0 0 2px var(--gm-trim);
+}
+
+.gm-town-army-caption {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font:
+    bold 13px/17px Georgia,
+    serif;
+  color: var(--gm-gold-dim);
+}
+
+/* A button (bead bzc.94): a click opens the hero sheet over the town. */
+.gm-town-army-hero {
+  background: none;
+  border: 0;
+  color: inherit;
+  cursor: pointer;
+}
+
+.gm-town-army-hero:hover .gm-town-army-portrait {
+  filter: brightness(1.12);
+  box-shadow:
+    0 0 0 1px var(--gm-ink),
+    0 0 0 2px var(--gm-trim-light),
+    0 0 10px rgb(255 214 92 / 45%);
+}
+
+.gm-town-army-hero:hover .gm-town-army-caption {
+  color: var(--gm-gold);
+}
+
+.gm-town-armies .hs-army-slot {
+  box-sizing: border-box;
+  height: var(--gm-town-slot);
+  border-radius: 3px;
+}
+
+/* A stack: its portrait at the foot of its home land. */
+.gm-town-armies .hs-army-slot.gm-home {
+  border-color: var(--gm-ink);
+  background-position:
+    0 0,
+    calc(50% + var(--home-x, 0px)) 100%;
+}
+
+.gm-town-armies .hs-army-portrait {
+  position: absolute;
+  left: calc(50% - var(--gm-town-portrait) / 2);
+  bottom: 0;
+  width: var(--gm-town-portrait);
+  height: var(--gm-town-portrait);
+  image-rendering: pixelated;
   pointer-events: none;
-  text-align: center;
-  font-size: 11px;
+}
+
+.gm-town-armies .hs-army-count {
+  right: 3px;
+  left: auto;
+  font:
+    bold 13px/17px Verdana,
+    sans-serif;
+}
+
+/* An empty slot is a faint outline, no more. */
+.gm-town-armies .hs-army-empty {
+  background: rgb(0 0 0 / 14%);
+  border-color: rgb(201 154 60 / 20%);
+}
+
+.gm-town-armies .hs-army-empty .hs-army-spot {
+  display: none;
+}
+
+.gm-town-armies .hs-army-clickable:hover {
+  border-color: var(--gm-gold-dim);
+}
+
+.gm-town-armies .hs-army-slot.hs-selected {
+  border-color: var(--gm-gold);
+  box-shadow:
+    0 0 0 1px var(--gm-gold),
+    0 0 12px rgb(255 214 92 / 55%);
+}
+
+/* A stack is picked up: every other slot asks for it. */
+.gm-town-armies .hs-army-target {
+  border: 1px dashed var(--gm-gold-dim);
+}
+
+.gm-town-armies .hs-army-empty.hs-army-target {
+  background: rgb(255 214 92 / 8%);
+}
+
+.gm-town-armies .hs-army-slot[draggable="true"] {
+  cursor: grab;
+}
+
+.gm-town-armies .hs-army-slot.gm-dragging {
+  opacity: 0.45;
+}
+
+.gm-town-armies .hs-army-slot.gm-drop-over {
+  border: 1px solid var(--gm-gold);
+  background-color: rgb(255 214 92 / 18%);
+}
+
+.gm-town-army-none {
+  padding-left: 130px;
+  font-size: 13px;
   color: var(--gm-dim);
 }
 
-.gm-town-army-vacant-note b {
+/* ------------------------------------------------------- the two dialogs */
+
+.gm-modal.gm-build-dialog,
+.gm-modal.gm-recruit-dialog {
+  max-width: none;
+  max-height: calc(100vh - 16px);
+  padding: 14px 20px 18px;
+}
+
+.gm-build-dialog > .gm-modal-title,
+.gm-recruit-dialog > .gm-modal-title {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-size: 23px;
+}
+
+.gm-build-dialog > .gm-modal-body,
+.gm-recruit-dialog > .gm-modal-body {
+  margin: 0;
+}
+
+/* The buttons stand where they act; the shell's own row is left empty. */
+.gm-recruit-dialog > .gm-modal-buttons {
+  display: none;
+}
+
+/* A plain gold word to follow: another building. */
+.gm-build-link {
+  padding: 0;
+  font: inherit;
+  color: var(--gm-gold-dim);
+  text-align: left;
+  text-decoration: underline;
+  text-decoration-color: rgb(201 154 60 / 55%);
+  text-underline-offset: 3px;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.gm-build-link:hover {
+  color: var(--gm-gold);
+}
+
+/* ------------------------------------------------------------ Build */
+
+.gm-modal.gm-build-dialog {
+  /* The buildings grow with the room; three rows of cards always fit. */
+  --gm-build-pic: clamp(74px, calc((100vh - 512px) / 3.4), 132px);
+
+  position: relative;
+  width: min(1240px, calc(100vw - 24px));
+}
+
+.gm-build-dialog > .gm-dialog-sentence {
+  margin: 2px 0 10px;
+  font-size: 14px;
+  color: var(--gm-dim);
+}
+
+.gm-build-dialog > .gm-modal-buttons {
+  position: absolute;
+  top: 14px;
+  right: 20px;
+  padding: 0;
+  border: 0;
+}
+
+.gm-build {
+  display: flex;
+  gap: 20px;
+}
+
+/* Six cards across; a group is three of them, or all six. */
+.gm-build-groups {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-content: space-between;
+  gap: 12px 22px;
+}
+
+.gm-build-group[data-group="dwellings"] {
+  grid-column: 1 / -1;
+}
+
+.gm-build-group > h4 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 6px;
   font:
-    bold 14px Georgia,
+    bold 14px/16px Georgia,
     serif;
   color: var(--gm-gold-dim);
-  text-shadow: 0 1px 0 var(--gm-ink);
 }
 
-.gm-town-army-vacant-note span {
-  max-width: 420px;
-}
-
-/* ------------------------------------------------------------ the hall */
-
-.gm-town {
-  --gm-hall-label-w: 17px;
-}
-
-.gm-hall {
-  gap: 7px 9px;
-  padding: 9px 10px 10px;
-}
-
-/* A group's name on a carved strip beside its tiles. */
-.gm-hall-label {
-  font-size: 10px;
-  letter-spacing: 0.16em;
-  color: var(--gm-parchment);
-  text-shadow: 0 1px 0 var(--gm-ink);
-  background: linear-gradient(90deg, #4c381d, #2b1f11);
-  border-left: 0;
-  box-shadow:
-    0 0 0 1px var(--gm-ink),
-    inset 0 0 0 1px rgb(201 154 60 / 40%);
-}
-
-/* A tile: the building on a softly lit wood panel over its name plate. */
-.gm-hall-tile {
-  position: relative;
-  overflow: hidden;
-  border-radius: 2px;
-  background:
-    radial-gradient(
-      ellipse 70% 55% at 50% 60%,
-      rgb(255 222 150 / 14%),
-      transparent 72%
-    ),
-    linear-gradient(#33271a, #1b140c);
-  box-shadow:
-    0 0 0 1px var(--gm-ink),
-    inset 0 0 0 1px #5e4421,
-    inset 0 1px 0 1px rgb(255 232 180 / 7%);
-  transition:
-    box-shadow 80ms,
-    transform 60ms,
-    filter 80ms;
-}
-
-.gm-hall-tile:hover {
-  transform: translateY(-1px);
-  filter: brightness(1.08);
-  box-shadow:
-    0 0 0 1px var(--gm-ink),
-    inset 0 0 0 1px var(--gm-trim-light),
-    0 3px 8px rgb(0 0 0 / 50%);
-}
-
-.gm-hall-tile.gm-selected {
-  box-shadow:
-    0 0 0 1px var(--gm-ink),
-    0 0 0 3px var(--gm-gold),
-    0 0 0 4px var(--gm-ink),
-    0 0 14px rgb(255 214 92 / 55%);
-}
-
-/* Can be built today: a green glow rises behind the building. */
-.gm-hall-can {
-  background:
-    radial-gradient(
-      ellipse 70% 55% at 50% 62%,
-      rgb(130 230 90 / 20%),
-      transparent 72%
-    ),
-    linear-gradient(#2f2b18, #1b170c);
-}
-
-.gm-hall-today .gm-hall-can {
-  background:
-    radial-gradient(
-      ellipse 70% 55% at 50% 60%,
-      rgb(255 222 150 / 10%),
-      transparent 72%
-    ),
-    linear-gradient(#2d2419, #1a140c);
-}
-
-/* Missing requirements: the building dimmed, a padlock in the corner. */
-.gm-hall-requirements {
-  background: linear-gradient(#211a12, #140f09);
-}
-
-.gm-hall-requirements .gm-hall-art-img {
-  filter: grayscale(0.6) brightness(0.6);
-}
-
-/*
- * A panorama sprite on a tile (bead bzc.273): never larger than drawn,
- * shrunk to fit the art box with its shape kept, standing on the box's
- * bottom, centred; clear of the corner seal's column where it is tall.
- */
-.gm-hall-art .gm-hall-art-img.gm-pano-art {
-  align-self: flex-end;
-  width: auto;
-  height: auto;
-  max-width: calc(100% - 8px);
-  max-height: calc(100% - 3px);
-  margin-bottom: 1px;
-  image-rendering: auto;
-}
-
-/* The panorama's darker sprites keep their shapes when locked. */
-.gm-hall-requirements .gm-hall-art-img.gm-pano-art {
-  filter: grayscale(0.55) brightness(0.72);
-}
-
-.gm-hall-name {
-  min-height: 22px;
-  border-top: 1px solid var(--gm-ink);
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 22%);
-  letter-spacing: 0.01em;
-}
-
-.gm-hall-can .gm-hall-name,
-.gm-hall-badge-can {
-  background: linear-gradient(var(--gm-hall-can-1), var(--gm-hall-can-2));
-}
-
-.gm-hall-resources .gm-hall-name,
-.gm-hall-badge-resources {
-  background: linear-gradient(var(--gm-hall-res-1), var(--gm-hall-res-2));
-}
-
-.gm-hall-requirements .gm-hall-name,
-.gm-hall-badge-requirements {
-  background: linear-gradient(var(--gm-hall-req-1), var(--gm-hall-req-2));
-  color: #f1d2c8;
-}
-
-.gm-hall-built .gm-hall-name,
-.gm-hall-badge-built {
-  background: linear-gradient(var(--gm-hall-built-1), var(--gm-hall-built-2));
-  color: #241605;
-}
-
-.gm-hall-today .gm-hall-can .gm-hall-name,
-.gm-hall-badge-tomorrow {
-  background: linear-gradient(var(--gm-hall-tom-1), var(--gm-hall-tom-2));
-}
-
-.gm-hall-landlocked .gm-hall-name,
-.gm-hall-badge-landlocked {
-  background: linear-gradient(#77736c, #4b4844);
-}
-
-/*
- * A corner mark for each state that is not "can build", so the state reads
- * without its colour: a gold seal with a tick (built), a padlock (needs
- * another building first), a coin with "!" (short of resources).
- */
-.gm-hall-built::after,
-.gm-hall-resources::after,
-.gm-hall-requirements::after,
-.gm-hall-built::before,
-.gm-hall-requirements::before {
+.gm-build-group > h4::after {
   content: "";
-  position: absolute;
-  z-index: 1;
-  pointer-events: none;
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, rgb(201 154 60 / 45%), transparent);
 }
 
-.gm-hall-built::after,
-.gm-hall-resources::after {
-  top: 4px;
-  right: 4px;
-  width: 16px;
-  height: 16px;
-  border-radius: 50%;
-  box-shadow:
-    0 0 0 1px var(--gm-ink),
-    0 1px 2px rgb(0 0 0 / 60%);
+.gm-build-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
 }
 
-.gm-hall-built::after {
-  background: radial-gradient(circle at 35% 30%, #fff3b8, #e0b440 55%, #8a6418);
+.gm-build-group[data-group="dwellings"] .gm-build-row {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
 }
 
-.gm-hall-built::before {
-  z-index: 2;
-  top: 7px;
-  right: 10px;
-  width: 4px;
-  height: 7px;
-  border: solid #2a1a05;
-  border-width: 0 2px 2px 0;
-  transform: rotate(45deg);
-}
-
-.gm-hall-resources::after {
-  content: "!";
-  font:
-    bold 11px/16px Verdana,
-    sans-serif;
-  text-align: center;
-  color: #2a1505;
-  background: radial-gradient(circle at 35% 30%, #ffd9a0, #e08a2c 55%, #8a4210);
-}
-
-/* The padlock: a body and its shackle. */
-.gm-hall-requirements::after {
-  top: 11px;
-  right: 6px;
-  width: 13px;
-  height: 10px;
-  border-radius: 1px;
-  background: linear-gradient(#e8c77a, #a77d2e);
+.gm-build-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  background: linear-gradient(#35291a, #261c11);
+  border-radius: 4px;
   box-shadow: 0 0 0 1px var(--gm-ink);
 }
 
-.gm-hall-requirements::before {
-  top: 5px;
-  right: 9px;
-  width: 3px;
-  height: 5px;
-  border: 2px solid #d7b465;
-  border-bottom: 0;
-  border-radius: 4px 4px 0 0;
-  filter: drop-shadow(0 0 1px var(--gm-ink));
+.gm-build-main,
+.gm-build-drill {
+  min-width: 0;
+  font: inherit;
+  color: inherit;
+  text-align: center;
+  background: none;
+  border: 0;
+  cursor: pointer;
 }
 
-/* ------------------------------------------------------------ detail */
-
-.gm-hall-detail {
-  gap: 8px;
-  padding: 12px 14px 14px;
+.gm-build-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  padding: 6px 5px 7px;
 }
 
-.gm-hall-detail-name {
-  padding-bottom: 6px;
-  font-size: 21px;
-  border-bottom: 1px solid rgb(201 154 60 / 40%);
+.gm-build-main:hover,
+.gm-build-drill:hover {
+  background: rgb(255 226 150 / 9%);
 }
 
-.gm-hall-badge {
-  padding: 2px 10px;
-  border-radius: 1px;
-  letter-spacing: 0.03em;
-  box-shadow:
-    0 0 0 1px var(--gm-ink),
-    inset 0 1px 0 rgb(255 255 255 / 22%);
+.gm-build-dialog button:focus-visible {
+  outline-offset: -2px;
 }
 
-/*
- * The building in a framed window on the town's own land, at the art's
- * pixel scale (2x, 3x in the large layout), its foot on the near ground.
- */
-.gm-hall-detail-art {
-  --gm-hall-scale: 2;
-
-  align-self: stretch;
-  width: auto;
-  height: calc(var(--gm-hall-big) + 22px);
+.gm-build-pic {
+  position: relative;
+  display: flex;
   align-items: flex-end;
-  padding-bottom: 6px;
-  margin: 2px 2px 4px;
-  background-color: #6f8f4a;
-  background-image:
-    radial-gradient(
-      ellipse 60% 22% at 50% 92%,
-      rgb(0 0 0 / 30%),
-      transparent 100%
-    ),
-    var(--gm-town-land);
-  background-repeat: no-repeat;
-  background-size:
-    100% 100%,
-    calc(var(--gm-town-land-w) * var(--gm-hall-scale)) auto;
-  background-position:
-    0 0,
-    var(--gm-town-land-at, 50% 88%);
-  box-shadow: var(--gm-town-frame-small);
+  justify-content: center;
+  align-self: stretch;
+  height: var(--gm-build-pic);
+  margin-bottom: 4px;
+}
+
+/* Shrunk to fit, never enlarged: a growing building grows on its card. */
+.gm-build-img {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+}
+
+/* Room for the level lozenges beside the building. */
+.gm-build-pic:has(.gm-build-pips) {
+  padding-left: 18px;
+}
+
+.gm-build-words {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+/* A group alone on its row: the words beside the picture. */
+.gm-build-group.gm-build-wide {
+  grid-column: 1 / -1;
+}
+
+.gm-build-wide .gm-build-main {
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 12px 6px 8px;
+  text-align: left;
+}
+
+.gm-build-wide .gm-build-pic {
+  flex: none;
+  align-self: center;
+  width: 104px;
+  margin: 0;
+}
+
+/* Short enough to show whole; the chosen building's sheet has the rule. */
+.gm-build-does {
+  margin-top: 3px;
+  font-size: 13px;
+  line-height: 16px;
+  color: #cdbb93;
+}
+
+.gm-build-is-locked .gm-build-does {
+  color: var(--gm-dim);
+}
+
+.gm-build-img-small {
   image-rendering: pixelated;
 }
 
-/* The Realm's panorama land: the grass left of the road, hills behind. */
-.gm-town-pano-mode .gm-hall-detail-art {
-  --gm-town-land-at: 18% 44%;
+.gm-build-creature {
+  position: absolute;
+  right: 2px;
+  bottom: 0;
+  width: 36px;
+  height: 36px;
+  background: #1b150d;
+  border-radius: 3px;
+  box-shadow:
+    0 0 0 1px var(--gm-ink),
+    0 0 0 2px rgb(201 154 60 / 50%);
 }
 
-.gm-hall-detail-art > img:first-child {
-  position: relative;
+/* Levels built, one lozenge each. */
+.gm-build-pips {
+  position: absolute;
+  top: 2px;
+  left: 3px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
 }
 
-.gm-hall-detail-portrait {
-  right: 6px;
-  bottom: 6px;
+.gm-build-pips i {
+  width: 8px;
+  height: 8px;
+  background: #15100a;
+  box-shadow: 0 0 0 1px #8d6f3a;
+  transform: rotate(45deg);
 }
 
-.gm-hall-detail-guild .gm-hall-detail-art {
-  align-self: stretch;
-  width: auto;
-  height: 58px;
-  padding-bottom: 3px;
+.gm-build-pips .gm-build-pip-on {
+  background: linear-gradient(135deg, #ffe9a0, #d79f32);
+  box-shadow: 0 0 0 1px var(--gm-ink);
+}
+
+.gm-build-name {
+  font:
+    bold 14px/17px Georgia,
+    serif;
+  color: var(--gm-parchment);
+}
+
+.gm-build-line {
+  font-size: 13px;
+  line-height: 16px;
+}
+
+/* The five ways a card reads: the words say it, the tone follows. */
+.gm-build-can {
+  font-weight: bold;
+  color: var(--gm-town-green, #a5e87e);
+}
+
+.gm-build-wait {
+  color: #b9cfa6;
+}
+
+.gm-build-short {
+  color: var(--gm-town-amber, #f5b455);
+}
+
+.gm-build-locked {
+  color: var(--gm-dim);
+}
+
+.gm-build-built {
+  color: var(--gm-gold-dim);
+}
+
+.gm-build-built::before {
+  content: "✓ ";
+  font-weight: bold;
+}
+
+.gm-build-is-can {
+  background:
+    radial-gradient(
+      ellipse 80% 60% at 50% 45%,
+      rgb(190 235 120 / 20%),
+      transparent 75%
+    ),
+    linear-gradient(#4a3c20, #352915);
+  box-shadow:
+    0 0 0 1px var(--gm-ink),
+    inset 0 0 0 1px rgb(150 215 100 / 55%);
+}
+
+.gm-build-is-locked .gm-build-img {
+  filter: grayscale(0.7) brightness(0.62);
+}
+
+.gm-build-is-locked .gm-build-creature {
+  filter: grayscale(0.8) brightness(0.75);
+}
+
+.gm-build-is-locked .gm-build-name {
+  color: #b9a985;
+}
+
+.gm-build-card.gm-selected {
+  box-shadow:
+    0 0 0 1px var(--gm-ink),
+    0 0 0 3px var(--gm-gold),
+    0 0 14px rgb(255 214 92 / 45%);
+}
+
+/* The dwelling's Drill: a second line on its card. */
+.gm-build-drill {
+  display: flex;
+  flex-direction: column;
+  padding: 3px 5px 5px;
+  background: rgb(0 0 0 / 22%);
+}
+
+.gm-build-drill-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font:
+    bold 13px/16px Georgia,
+    serif;
+  color: #cdbb93;
+}
+
+.gm-build-drill-chosen .gm-build-drill {
+  background: rgb(255 214 92 / 16%);
+}
+
+/* The chosen building on a sheet of parchment, its button at the foot. */
+.gm-build-detail {
+  --gm-gold-dim: #6b3f0a;
+  --gm-dim: #6f5a37;
+  --gm-text: #2e1d0b;
+  --gm-good: #2c6a15;
+  --gm-bad: #9b2415;
+  --gm-red: #9b2415;
+
+  box-sizing: border-box;
+  flex: 0 0 304px;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding: 14px 16px 16px;
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--gm-text);
+  background:
+    radial-gradient(
+      ellipse 90% 80% at 50% 40%,
+      rgb(255 248 220 / 50%),
+      transparent 75%
+    ),
+    linear-gradient(#e6d3a1, #d2b87e);
+  border-radius: 3px;
+  box-shadow:
+    0 0 0 1px var(--gm-ink),
+    inset 0 0 26px rgb(120 78 24 / 45%);
+}
+
+.gm-build-text {
+  flex: 1;
+  min-height: 0;
+}
+
+.gm-build-title {
+  margin: 0 0 8px;
+  font:
+    bold 22px/1.1 Georgia,
+    serif;
+  color: #4a260a;
+}
+
+.gm-build-levels {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 9px;
+}
+
+.gm-build-level {
+  flex: 1;
+  padding: 3px 2px;
+  font: inherit;
+  font-size: 13px;
+  white-space: nowrap;
+  color: #5b431d;
+  background: rgb(110 72 22 / 16%);
+  border: 0;
+  border-radius: 3px;
+  cursor: pointer;
+}
+
+.gm-build-level:hover {
+  background: rgb(110 72 22 / 30%);
+}
+
+.gm-build-level-built::before {
+  content: "✓ ";
+}
+
+.gm-build-level.gm-selected {
+  font-weight: bold;
+  color: #fff4d0;
+  background: #7a4c18;
 }
 
 /*
- * A building with a panorama sprite (bead bzc.273): the sprite on its
- * faction's landscape, both at one scale (town-panorama.ts sets the land's
- * size and offset and the sprite's box).
+ * The building on its faction's land (town-panorama.ts buildingOnLand sets
+ * the land's size and offset and the sprite's box).
  */
-.gm-hall-detail-art.gm-hall-land {
-  display: block;
+.gm-hall-land {
+  position: relative;
+  height: clamp(130px, calc(100vh - 640px), 230px);
+  margin-bottom: 9px;
   overflow: hidden;
-  padding: 0;
   background-color: #2a2418;
   background-image: var(--gm-land);
   background-size: var(--gm-land-size);
   background-position: var(--gm-land-at);
   background-repeat: no-repeat;
+  border-radius: 2px;
+  box-shadow:
+    0 0 0 1px #4a2f10,
+    0 2px 6px rgb(60 34 6 / 50%);
   image-rendering: pixelated;
 }
 
-.gm-hall-detail-art.gm-hall-land-small {
+.gm-hall-land-small {
   image-rendering: auto;
 }
 
-.gm-hall-detail-art > img.gm-hall-land-sprite {
+.gm-hall-land-sprite {
   position: absolute;
   max-width: none;
   image-rendering: inherit;
 }
 
-.gm-hall-effect {
-  line-height: 1.45;
+.gm-build-effect,
+.gm-build-note {
+  margin: 0 0 7px;
+}
+
+.gm-build-note {
+  font-size: 13px;
+  color: #5b431d;
+}
+
+.gm-build-creature-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.gm-build-creature-line img {
+  width: 36px;
+  height: 36px;
+}
+
+.gm-build-fact {
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr);
+  gap: 2px 8px;
+  padding: 6px 0;
+  border-top: 1px solid rgb(110 72 22 / 30%);
+}
+
+.gm-build-fact > h4 {
+  margin: 0;
+  font:
+    bold 14px/20px Georgia,
+    serif;
+  color: #6b3f0a;
+}
+
+.gm-build-costs {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.gm-build-cost {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  line-height: 22px;
+}
+
+.gm-build-cost img {
+  width: 22px;
+  height: 22px;
+}
+
+.gm-build-cost.gm-short {
+  font-weight: bold;
+  color: #a5200f;
+}
+
+.gm-build-cost.gm-short span {
+  font-size: 13px;
+}
+
+.gm-build-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1px 12px;
+  line-height: 20px;
+}
+
+.gm-build-detail .gm-build-link {
+  color: #6b3f0a;
+  text-decoration-color: rgb(107 63 10 / 50%);
+}
+
+.gm-build-detail .gm-build-link:hover {
+  color: #a5200f;
+}
+
+.gm-build-detail .gm-build-met {
+  color: #2c6a15;
+}
+
+.gm-build-met::before {
+  content: "✓ ";
+}
+
+.gm-build-detail .gm-build-missing {
+  font-weight: bold;
+  color: #a5200f;
+}
+
+.gm-build-guild {
+  margin: 6px 0 8px;
+}
+
+/* The schools' bright names are made for dark wood, not for parchment. */
+.gm-build-detail [class*="gm-kw"] {
+  color: #5a2d06;
+}
+
+.gm-build-foot {
+  padding-top: 10px;
+}
+
+.gm-build-foot .gm-build-act {
+  width: 100%;
+  max-width: none;
+  min-height: 46px;
+  padding: 8px 10px;
+  font:
+    bold 18px/1.15 Georgia,
+    serif;
+}
+
+/* It says why it cannot be pressed, so its words stay readable. */
+.gm-build-foot .gm-build-act:disabled {
+  font-size: 15px;
+  color: #efe2bf;
+  background: linear-gradient(#77654a, #5f4f37);
+  box-shadow: 0 0 0 1px #4a3a22;
+  opacity: 1;
+  filter: none;
+}
+
+.gm-build-act:disabled .gm-kbd {
+  display: none;
+}
+
+/* ------------------------------------------------------------ Recruit */
+
+.gm-modal.gm-recruit-dialog {
+  width: max-content;
+  min-width: 560px;
+  max-width: calc(100vw - 24px);
+}
+
+.gm-recruit {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding-top: 12px;
+}
+
+.gm-recruit-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 330px);
+  justify-content: center;
+  gap: 12px;
+}
+
+.gm-recruit-cards[data-cards="1"] {
+  grid-template-columns: 380px;
+}
+
+.gm-recruit-cards[data-cards="2"],
+.gm-recruit-cards[data-cards="4"] {
+  grid-template-columns: repeat(2, 350px);
+}
+
+.gm-recruit-card {
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr);
+  align-content: start;
+  gap: 10px 14px;
+  padding: 12px;
+  background: linear-gradient(#3b2e1c, #2a1f12);
+  border-radius: 4px;
+  box-shadow: 0 0 0 1px var(--gm-ink);
+}
+
+.gm-recruit-card.gm-recruit-focus {
+  box-shadow:
+    0 0 0 1px var(--gm-ink),
+    0 0 0 3px var(--gm-gold);
+}
+
+.gm-recruit-pic {
+  position: relative;
+  height: 112px;
+  background-color: var(--home-sky);
+  background-image: var(--home);
+  background-position: calc(50% + var(--home-x, 0px)) 100%;
+  background-repeat: no-repeat;
+  border-radius: 3px;
+  box-shadow: 0 0 0 1px var(--gm-ink);
+  image-rendering: pixelated;
+}
+
+.gm-recruit-portrait {
+  position: absolute;
+  left: calc(50% - 48px);
+  bottom: 0;
+  width: 96px;
+  height: 96px;
+  image-rendering: pixelated;
+}
+
+.gm-recruit-facts {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 14px;
+}
+
+.gm-recruit-name {
+  margin: 0 0 2px;
+  font:
+    bold 18px/1.1 Georgia,
+    serif;
+  color: var(--gm-gold);
+}
+
+.gm-recruit-facts .gm-stock-count {
+  display: inline-block;
+  font-size: 19px;
+  line-height: 20px;
+  color: #fff4d0;
+}
+
+.gm-recruit-facts .gm-dim {
+  font-size: 13px;
+}
+
+.gm-recruit-each {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: auto;
+}
+
+.gm-recruit-pick,
+.gm-recruit-act,
+.gm-recruit-why {
+  grid-column: 1 / -1;
+}
+
+.gm-recruit-pick {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.gm-recruit-pick .gm-slider {
+  min-width: 0;
+}
+
+.gm-recruit-step {
+  min-width: 40px;
+  padding: 4px 8px;
+}
+
+.gm-recruit-act {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 40px;
+  font-size: 15px;
+  font-weight: bold;
+}
+
+.gm-recruit-act .gm-cost-part {
+  color: #f3e3b5;
+}
+
+.gm-recruit-why {
+  font-size: 13px;
+  color: var(--gm-dim);
+}
+
+.gm-recruit-idle .gm-recruit-pic {
+  filter: saturate(0.45) brightness(0.75);
+}
+
+/* What is not built yet: one line each, to the Build dialog. */
+.gm-recruit-missing {
+  display: grid;
+  grid-template-columns: repeat(2, max-content);
+  justify-content: center;
+  gap: 4px 34px;
+}
+
+.gm-recruit-missing .gm-build-link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+}
+
+.gm-recruit-missing-pic {
+  width: 24px;
+  height: 24px;
+  filter: grayscale(0.7) brightness(0.8);
+}
+
+.gm-recruit-foot {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-top: 12px;
+  border-top: 1px solid rgb(201 154 60 / 30%);
+}
+
+.gm-recruit-note {
+  flex: 1;
+  font-size: 13px;
+}
+
+.gm-recruit-foot > .gm-btn {
+  min-height: 42px;
+  padding: 6px 16px;
+  font-size: 15px;
+}
+
+.gm-recruit-all {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.gm-recruit-all .gm-kbd {
+  order: 1;
+  margin-left: 0;
+}
+
+/* ------------------------------------------------------------ shops */
+
+.gm-modal .gm-tavern {
+  gap: 12px;
+  min-width: 480px;
+  padding: 4px;
+  font-size: 13px;
+  background: none;
+  box-shadow: none;
+}
+
+.gm-modal.gm-guild-dialog {
+  max-width: 720px;
+}
+
+.gm-guild-level-head,
+.gm-guild-dialog .gm-guild-howto {
+  font-size: 13px;
+}
+
+.gm-tavern-why {
+  margin: 0;
+  font-size: 14px;
   color: var(--gm-parchment);
 }
 
-.gm-hall-line {
-  font-style: italic;
+.gm-tavern-hero {
+  gap: 12px;
 }
 
-.gm-hall-row {
-  align-items: center;
-  padding: 2px 8px;
-  background: rgb(10 8 5 / 40%);
-  box-shadow: inset 0 0 0 1px rgb(201 154 60 / 20%);
+.gm-tavern-portrait {
+  width: 48px;
+  height: 48px;
 }
 
-.gm-hall-key {
-  font-size: 11px;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
+.gm-tavern-name {
+  font:
+    bold 16px/1.2 Georgia,
+    serif;
+  color: var(--gm-gold-dim);
 }
 
-.gm-hall-link {
-  border-radius: 1px;
+.gm-market-col {
+  min-width: 190px;
 }
 
-.gm-hall-actions .gm-btn {
-  padding: 8px 12px;
-  font-size: 15px;
-  letter-spacing: 0.03em;
+.gm-market-res {
+  align-content: center;
+  min-height: 46px;
+  font-size: 14px;
 }
 
-.gm-hall-why {
-  font-style: italic;
+.gm-market-res small {
+  font-size: 13px;
+}
+
+.gm-market-quote {
+  font-size: 14px;
+}
+
+/* ------------------------------------------------------------ larger */
+
+/* Room for the portraits at twice their size. */
+@media (min-width: 1400px) and (min-height: 860px) {
+  .gm-town {
+    --gm-town-slot: 88px;
+    --gm-town-portrait: 96px;
+  }
+
+  /* A bust may lose its lowest rows; the picture above gets the height. */
+  .gm-town-armies .hs-army-portrait {
+    bottom: -10px;
+  }
+
+  .gm-town-army-art,
+  .gm-town-army-portrait {
+    width: 60px;
+    height: 60px;
+  }
+
+  .gm-town-army-art-town {
+    width: 96px;
+    height: 60px;
+  }
 }
 
 @media (min-width: 1600px) and (min-height: 1000px) {
-  .gm-hall-detail-art {
-    --gm-hall-scale: 3;
+  .gm-town-name {
+    font-size: 28px;
   }
 
-  .gm-hall-detail-guild .gm-hall-detail-art {
-    height: 116px;
+  .gm-town-actions {
+    flex-basis: 500px;
   }
 
-  .gm-town-left .gm-dwell-pic.gm-home {
-    min-height: 100px;
-    background-position: left calc(50% + var(--home-x, 0px)) bottom -56px;
+  .gm-town-actions[data-shops="4"] {
+    flex-basis: 640px;
   }
 
-  .gm-town-left .gm-dwell-locked .gm-dwell-pic.gm-home {
-    background-position:
-      0 0,
-      0 0,
-      left calc(50% + var(--home-x, 0px)) bottom -56px;
+  .gm-town-act-big .gm-town-act-label {
+    font-size: 24px;
   }
 
-  .gm-town-left .gm-dwell-name {
+  .gm-town-act-big .gm-town-act-line {
+    font-size: 15px;
+  }
+
+  .gm-town-act-big .gm-town-act-icon {
+    width: 64px;
+    height: 64px;
+  }
+
+  .gm-town-act {
+    min-height: 50px;
+  }
+
+  .gm-town-act-label,
+  .gm-town-act-line {
     font-size: 14px;
   }
-}
 
-/*
- * Below 1000 px of height the hall's army rows take the panorama foot's
- * short slots, so the Realm's five rows of tiles fit 1280x800 unscrolled.
- */
-@media (max-height: 999px) {
-  .gm-town-main .gm-town-army-row {
-    grid-template-columns: 90px minmax(0, 1fr);
+  .gm-town-army-row {
+    grid-template-columns: 150px minmax(0, 1fr);
   }
 
-  .gm-town-main .gm-town-armies .hs-army-slot {
-    height: 84px;
+  .gm-town-army-none {
+    padding-left: 158px;
+    font-size: 14px;
   }
 
-  .gm-town-main .gm-town-army-lead {
-    height: 86px;
+  .gm-town-army-caption {
+    font-size: 15px;
+    line-height: 20px;
+  }
+
+  .gm-modal.gm-build-dialog {
+    width: 1480px;
+  }
+
+  .gm-build-detail {
+    flex-basis: 370px;
+    font-size: 15px;
+  }
+
+  .gm-build-line,
+  .gm-build-drill-name {
+    font-size: 14px;
+    line-height: 18px;
+  }
+
+  .gm-build-name {
+    font-size: 16px;
+    line-height: 20px;
+  }
+
+  .gm-build-creature {
+    width: 48px;
+    height: 48px;
   }
 }

@@ -601,7 +601,7 @@ async function main() {
     );
   const wood0 = await headerWood();
   await evaluate(`(() => {
-    const b = [...document.querySelectorAll('.gm-town button')].find((n) => n.textContent.trim().startsWith('Marketplace'));
+    const b = document.querySelector('.gm-town-act[data-action="market"]');
     b.click();
   })()`);
   await waitFor("document.querySelector('.gm-market')", "marketplace");

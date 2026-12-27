@@ -1,9 +1,9 @@
 /**
- * The Mage Guild in the town screen (bead bzc.81): each guild spell with
+ * The Magic Guild in the town screen (bead bzc.81): each guild spell with
  * its icon, name and where it stands for the hero in the town ("Learnt",
  * "Can't learn yet: needs Storm rank 2", "Not built"), and how a school
  * rank is had. The detail pane of a guild building lists its own level;
- * the Mage Guild button opens every level in the dialog shell. The models
+ * the Magic Guild button opens every level in the dialog shell. The models
  * are guild-learning.ts's.
  */
 import { namedHeroPortrait } from "../assets/unit-art.ts";
@@ -57,7 +57,7 @@ export function guildLevelPane(view: GuildView, level: number): HTMLElement {
   return box;
 }
 
-/** Every level of the guild, as the Mage Guild dialog's body. */
+/** Every level of the guild, as the Magic Guild dialog's body. */
 export function guildLevelsView(view: GuildView): HTMLElement {
   const box = el("div.gm-guild-levels");
   for (const lv of view.levels) {
@@ -102,10 +102,10 @@ export async function showLearnt(
   }
 }
 
-/** Opens the Mage Guild: every level, the hero's states and the rule. */
+/** Opens the Magic Guild: every level, the hero's states and the rule. */
 export function guildDialog(townName: string, view: GuildView): Promise<void> {
   return dialog<undefined>({
-    title: `Mage Guild of ${townName}`,
+    title: `Magic Guild of ${townName}`,
     className: "gm-guild-dialog",
     sentence: view.summary,
     body: guildLevelsView(view),

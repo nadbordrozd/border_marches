@@ -202,24 +202,28 @@ async function main() {
   await game("key('t')");
   await waitFor("document.querySelector('.gm-town')", "town screen");
   const townId = Object.values(s1.towns).find((t) => t.owner === 0).id;
-  // The hall's detail pane opens on the first building buildable today.
-  const built = await clickText(".gm-hall-detail .gm-btn.gm-primary", "Build");
+  // The Build dialog opens on the first building buildable today.
+  await evaluate(
+    "window.dispatchEvent(new KeyboardEvent('keydown', {key: 'b'}))",
+  );
+  await waitFor("document.querySelector('.gm-build-act')", "Build dialog");
+  const built = await clickText(".gm-build-act", "Build");
   if (!built) throw new Error("nothing to build");
   const s2 = await game("state()");
   if (!s2.towns[townId].builtToday) throw new Error("build did not happen");
   step(`built: ${s2.towns[townId].buildings.join(", ")}`);
   if (
     !(await evaluate(
-      "(() => { const b = document.querySelector('.gm-stock:not(:disabled)'); if (!b) return false; b.click(); return true; })()",
+      "(() => { const b = document.querySelector('.gm-town-act[data-action=recruit]'); if (!b) return false; b.click(); return true; })()",
     ))
   ) {
     throw new Error("no recruit button");
   }
-  await waitFor("document.querySelector('.gm-modal')", "recruit dialog");
+  await waitFor("document.querySelector('.gm-recruit-card')", "recruit dialog");
   await evaluate(
     "(() => { const s = document.querySelector('.gm-modal .gm-slider'); s.value = String(Math.min(5, Number(s.max))); s.dispatchEvent(new Event('input')); })()",
   );
-  await clickText(".gm-modal button", "Recruit");
+  await clickText(".gm-recruit-act", "Recruit");
   const s3 = await game("state()");
   const before = s2.heroes[0].army.reduce((n, s) => n + (s?.count ?? 0), 0);
   const after = s3.heroes[0].army.reduce((n, s) => n + (s?.count ?? 0), 0);
@@ -229,6 +233,11 @@ async function main() {
   );
   if (after + garrison <= before) throw new Error("recruit did not happen");
   step(`recruited: army ${before} -> ${after}, garrison ${garrison}`);
+  // The Recruit dialog stays open for the next creature: close it, then
+  // the town.
+  await evaluate(
+    "window.dispatchEvent(new KeyboardEvent('keydown', {key: 'Escape'}))",
+  );
   await sleep(300);
   await shot("town");
   await evaluate(

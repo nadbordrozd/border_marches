@@ -2,8 +2,7 @@
  * The town panorama view (beads border_marches-bzc.265, bzc.266 and
  * bzc.274): the faction's empty landscape with a sprite for every building
  * the town has, drawn back to front at its slot
- * (src/assets/town-panorama.ts), as on the town screens of Heroes III
- * (`?townpano=0` shows the old screen instead).
+ * (src/assets/town-panorama.ts), as on the town screens of Heroes III.
  *
  * The view fills its box edge to edge: the land covers it, centred, and
  * what does not fit is cut at the edges (mostly sky and foreground). Land,
@@ -36,19 +35,6 @@ import { assetByKey } from "../assets/manifest.ts";
 import { buildingDef } from "../data/factions.ts";
 import { el, img, imageUrl } from "./dom.ts";
 import { hideTip, moveTip, showTipAt, type TipContent } from "./tooltip.ts";
-
-/**
- * False when the query string turns the panorama off (`?townpano=0` or
- * `false`, to compare with the old town screen); true otherwise.
- */
-export function townPanoramaEnabled(search: string): boolean {
-  try {
-    const v = new URLSearchParams(search).get("townpano");
-    return v !== "0" && v !== "false";
-  } catch {
-    return true;
-  }
-}
 
 /** Whether a plot's building can be built today, and if not, why. */
 export type PlotState = "can" | "short" | "locked";
@@ -110,6 +96,8 @@ interface Target extends Sprite {
   };
 }
 
+/** How far down a building its pennant is pinned. */
+const BADGE_AT = 0.36;
 /** Room round a sprite's canvas for its outline, panorama pixels. */
 const RIM = 2;
 const GOLD = "#ffd96a";
@@ -404,10 +392,12 @@ export function townPanoramaView(opts: PanoramaViewOptions): HTMLElement {
     const text =
       t.kind === "building" ? (opts.badge?.(t.building) ?? null) : null;
     if (text === null) continue;
-    const badge = el("div.gm-pano-badge", text);
+    const badge = el("div.gm-pano-badge", el("span", text));
     badge.dataset["building"] = t.building;
     badge.style.left = pct(t.left + t.w / 2, size.w);
-    badge.style.top = pct(Math.max(t.top, 16), size.h);
+    // On its own roof: over it, the pennant would hang before the building
+    // behind; at its foot, before the one in front.
+    badge.style.top = pct(t.top + t.h * BADGE_AT, size.h);
     world.append(badge);
   }
 

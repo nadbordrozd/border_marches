@@ -56,10 +56,15 @@
     min-width: 40px;
   }
 
-  /* The town hall's "Requires" and "Opens" links. */
-  .gm-town .gm-hall-link {
+  /* The Build dialog's "Needs" and "Opens" links, its level buttons and
+     the Recruit dialog's "Build ..." lines. */
+  .gm-build-link,
+  .gm-build-level {
     min-height: 40px;
-    padding: 4px 10px;
+  }
+
+  .gm-build-link {
+    padding: 4px 6px;
   }
 
   /* Scrolling panels keep their scroll to themselves. */

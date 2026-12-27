@@ -7,12 +7,11 @@
 //
 // Headless system Chrome, muted (--mute-audio, ?mute=1), its own Vite,
 // profile and DevTools port. Shots (file harbour-<name>-<W>x<H>.png):
-//   coastal-top (the hall as it opens, as on a dry map), coastal (scrolled
-//   to the Harbour row closing the hall, the Royal Docks
-//   selected and "Buy a ship" ready), bought (the ship on the dock, the
-//   button greyed: the dock is taken), landlocked (a town far from the
-//   sea: the harbour greyed "Landlocked"), map (the bought ship moored at
-//   the town's dock).
+//   coastal-top (the town as it opens, "Buy a ship" on its bar), coastal
+//   (the Build dialog, its Harbour cards, the Royal Docks chosen and "Buy a
+//   ship" ready), bought (the ship on the dock, the button greyed: the dock
+//   is taken), landlocked (a town far from the sea: the harbour greyed "No
+//   sea here", no ship to buy), map (the bought ship moored at the dock).
 // Prints one JSON line; exits non-zero on a page error or a failed check.
 import { spawn } from "node:child_process";
 import {
@@ -275,11 +274,12 @@ const clickSel = (sel) =>
     return true;
   })()`);
 
-/** Scrolls the hall to its Harbour row (it closes the hall, after the dwellings). */
-const showHarbour = () =>
-  evaluate(
-    `document.querySelector('[data-group="harbour"]')?.scrollIntoView({ block: 'nearest' })`,
+const press = async (key) => {
+  await evaluate(
+    `window.dispatchEvent(new KeyboardEvent('keydown', { key: '${key}' }))`,
   );
+  await sleep(300);
+};
 
 async function main() {
   mkdirSync(OUT, { recursive: true });
@@ -305,46 +305,39 @@ async function main() {
     waitFor("window.__bmGame && !window.__bmGame.busy()", "idle");
   await idle();
 
-  // The coastal town: the Harbour row and the Shipyard's card.
+  // The coastal town: the Harbour cards and the Shipyard's detail.
   await evaluate("window.__bmGame.openTown('town-0')");
   await waitFor("document.querySelector('.gm-town')", "town screen");
+  await shot("coastal-top");
+  await press("b");
   const row = await evaluate(
-    `[...document.querySelectorAll('[data-group="harbour"] .gm-hall-tile')].map((n) => n.dataset.building + ':' + n.dataset.state)`,
+    `[...document.querySelectorAll('[data-group="harbour"] .gm-build-main')].map((n) => n.dataset.building + ':' + n.dataset.tone)`,
   );
   check(
     JSON.stringify(row) ===
       JSON.stringify([
         "shipyard:built",
         "lighthouse:built",
-        "admiralty:requirements",
+        "admiralty:locked",
       ]),
-    `harbour row ${JSON.stringify(row)}`,
-  );
-  // As it opens: everything a dry map's hall shows, in place.
-  await shot("coastal-top");
-  check(
-    await clickSel('.gm-hall [data-building="shipyard"]'),
-    "the Royal Docks tile",
-  );
-  await showHarbour();
-  const ready = await evaluate(
-    `[...document.querySelectorAll('.gm-buy-ship')].map((b) => b.disabled)`,
+    `harbour cards ${JSON.stringify(row)}`,
   );
   check(
-    JSON.stringify(ready) === "[false,false]",
-    `buy buttons ready ${JSON.stringify(ready)}`,
+    await clickSel('.gm-build-main[data-building="shipyard"]'),
+    "the Royal Docks card",
   );
+  const act = await evaluate(
+    "(() => { const b = document.querySelector('.gm-build-act'); return b.textContent + (b.disabled ? ' (off)' : ''); })()",
+  );
+  check(/^Buy a ship/.test(act) && !/off/.test(act), `its button: ${act}`);
   await shot("coastal");
 
-  // Buy one: the ship on the dock, then the button refuses (dock taken).
-  check(
-    await clickSel(".gm-town-header .gm-buy-ship"),
-    "the header's Buy a ship",
-  );
+  // Buy one: the ship on the dock, then the bar's button refuses.
+  check(await clickSel(".gm-build-act"), "the dialog's Buy a ship");
   await sleep(400);
   const after = await evaluate(`(() => {
     const s = window.__bmGame.state();
-    const b = document.querySelector('.gm-town-header .gm-buy-ship');
+    const b = document.querySelector('.gm-town-act[data-action="ship"]');
     return { ships: s.ships, gold: s.players[0].resources.gold, wood: s.players[0].resources.wood, disabled: b.disabled, title: b.title };
   })()`);
   check(
@@ -362,37 +355,36 @@ async function main() {
     after.disabled && /dock is taken/.test(after.title),
     `refused: ${after.title}`,
   );
-  await showHarbour();
   await shot("bought");
-  await evaluate(
-    "window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }))",
-  );
+  await press("Escape");
   await waitFor("!document.querySelector('.gm-town')", "town closed");
 
-  // The landlocked town: the harbour shown greyed, the button refuses.
+  // The landlocked town: the harbour shown greyed, no ship to buy.
   await evaluate("window.__bmGame.openTown('town-1')");
   await waitFor("document.querySelector('.gm-town')", "landlocked town");
   check(
-    await clickSel('.gm-hall [data-building="shipyard"]'),
-    "the landlocked Royal Docks tile",
+    (await evaluate("document.querySelector('[data-action=\"ship\"]')")) ===
+      null,
+    "no ship button inland",
   );
-  await showHarbour();
+  await press("b");
+  check(
+    await clickSel('.gm-build-main[data-building="shipyard"]'),
+    "the landlocked Royal Docks card",
+  );
   const land = await evaluate(`(() => {
-    const tiles = [...document.querySelectorAll('[data-group="harbour"] .gm-hall-tile')].map((n) => n.dataset.state);
-    const b = document.querySelector('.gm-town-header .gm-buy-ship');
-    const why = document.querySelector('.gm-hall-detail .gm-hall-why');
-    return { tiles, title: b && b.title, why: why && why.textContent };
+    const cards = [...document.querySelectorAll('[data-group="harbour"] .gm-build-main')].map((n) => n.dataset.tone);
+    const b = document.querySelector('.gm-build-act');
+    return { cards, why: b.disabled ? b.textContent : null };
   })()`);
   check(
-    land.tiles.every((t) => t === "landlocked") && land.tiles.length === 3,
-    `landlocked tiles ${JSON.stringify(land.tiles)}`,
+    land.cards.every((t) => t === "locked") && land.cards.length === 3,
+    `landlocked cards ${JSON.stringify(land.cards)}`,
   );
-  check(/Landlocked/.test(land.title ?? ""), `button: ${land.title}`);
-  check(/Landlocked/.test(land.why ?? ""), `detail: ${land.why}`);
+  check(/No sea here/.test(land.why ?? ""), `detail: ${land.why}`);
   await shot("landlocked");
-  await evaluate(
-    "window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }))",
-  );
+  await press("Escape");
+  await press("Escape");
   await waitFor("!document.querySelector('.gm-town')", "town closed again");
   await idle();
   await shot("map");
