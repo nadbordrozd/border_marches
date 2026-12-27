@@ -25,7 +25,7 @@ import { tipCard } from "../tooltip.ts";
 import { SCHOOL_COLOURS, SCHOOL_NAMES, castSteps } from "./magic.ts";
 import type { BookEntry } from "./magic.ts";
 import { renderSpread } from "../spellbook-spread.ts";
-import { isTouch } from "../touch.ts";
+import { isTouch, words } from "../touch.ts";
 import type { SchoolRanks, SpreadCard } from "../spellbook-spread.ts";
 
 /** No rank in any school: every frame plain. */
@@ -44,7 +44,7 @@ function el<K extends keyof HTMLElementTagNameMap>(
 ): HTMLElementTagNameMap[K] {
   const e = document.createElement(tag);
   if (className) e.className = className;
-  if (text) e.textContent = text;
+  if (text) e.textContent = words(text);
   return e;
 }
 

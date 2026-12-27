@@ -810,23 +810,27 @@ function mainMenu(params: URLSearchParams): Promise<StartedGame> {
 
     // The sound settings sit in the header and the keys in the New game
     // bar, so the six faction cards and the bar fit 768 px (bead bzc.219).
-    // A touch-first device reads its gestures there instead (bead bzc.285).
-    const keys = touchDevice()
-      ? el("div.gm-keys", SETUP_TOUCH_HINT)
-      : el(
-          "div.gm-keys",
-          "Click a cell to plan a path, click again or ",
-          kbd("Space"),
-          " to walk. ",
-          kbd("E"),
-          " end turn, ",
-          kbd("H"),
-          " next hero, ",
-          kbd("T"),
-          " town, ",
-          kbd("?"),
-          " all keys.",
-        );
+    // A touch-first device reads its gestures there instead (bead bzc.285),
+    // and the keys once it has some (bead bzc.286).
+    const keyHint = el(
+      "div.gm-keys",
+      "Click a cell to plan a path, click again or ",
+      kbd("Space"),
+      " to walk. ",
+      kbd("E"),
+      " end turn, ",
+      kbd("H"),
+      " next hero, ",
+      kbd("T"),
+      " town, ",
+      kbd("?"),
+      " all keys.",
+    );
+    const keys = [keyHint];
+    if (touchDevice()) {
+      keyHint.classList.add("bm-keys-only");
+      keys.unshift(el("div.gm-keys.bm-touch-only", SETUP_TOUCH_HINT));
+    }
     root.append(
       el(
         "div.gm-menu-box",
@@ -870,7 +874,7 @@ function mainMenu(params: URLSearchParams): Promise<StartedGame> {
           el(
             "div.gm-new-bar",
             options,
-            el("div.gm-new-bar-mid", status, keys),
+            el("div.gm-new-bar-mid", status, ...keys),
             newButton,
           ),
         ),

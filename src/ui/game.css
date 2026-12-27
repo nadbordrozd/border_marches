@@ -582,7 +582,7 @@
 }
 
 .gm-menu-status:empty,
-.gm-menu-status:not(:empty) + .gm-keys {
+.gm-menu-status:not(:empty) ~ .gm-keys {
   display: none;
 }
 

@@ -11,6 +11,8 @@
  *   that follows does nothing else.
  * - DoubleTap: two taps on one element in quick succession are a
  *   double-click, whatever the browser does with them.
+ * - The keys a text or a badge names are hidden from a tablet until a real
+ *   key is pressed (withoutKeys, realKeyPress; the switch is in touch.ts).
  * - The map's own pan and pinch zoom live with its other input rules
  *   (src/render/map/input.ts: TOUCH_SLOP_PX, PinchSteps).
  *
@@ -174,14 +176,76 @@ export class DoubleTap {
  * Space key is left out, and so on.
  */
 export function touchWords(text: string): string {
-  return text
-    .replace(/ or press Space\b/g, "")
-    .replace(/\bRight-click\b/g, "Long-press")
-    .replace(/\bright-click\b/g, "long-press")
-    .replace(/\bHover\b/g, "Long-press")
-    .replace(/\bhover\b/g, "long-press")
-    .replace(/\bDouble-click\b/g, "Double-tap")
-    .replace(/\bdouble-click\b/g, "double-tap")
-    .replace(/\bClick\b/g, "Tap")
-    .replace(/\bclick\b/g, "tap");
+  return (
+    text
+      .replace(/ or press Space\b/g, "")
+      // Half a stack goes with the Shift key held: no finger does that.
+      .replace(/ Shift-click[^.]*\./g, "")
+      .replace(/\bRight-click\b/g, "Long-press")
+      .replace(/\bright-click\b/g, "long-press")
+      .replace(/\bHover\b/g, "Long-press")
+      .replace(/\bhover\b/g, "long-press")
+      .replace(/\bDouble-click\b/g, "Double-tap")
+      .replace(/\bdouble-click\b/g, "double-tap")
+      .replace(/\bClick\b/g, "Tap")
+      .replace(/\bclick\b/g, "tap")
+  );
+}
+
+/**
+ * What becomes of the keys a text names on a device without a keyboard
+ * (bead border_marches-bzc.286): where a button does the same, the button
+ * is named; else the mention goes. Applied in this order.
+ */
+const KEY_WORDS: ReadonlyArray<readonly [RegExp, string]> = [
+  // A button does the same.
+  [/^Enter: \w+ (.+) \(Backspace goes back, Esc cancels\)$/, "$1: tap Use"],
+  [/ Enter uses it now\./, " Tap Use to use it now."],
+  [/, or Enter to stay \(Esc cancels the attack\)/, ", or tap Stay"],
+  [/\bPress H to /g, "Tap it to "],
+  [/\bPress E to end the turn\b/, "Tap End turn"],
+  [/ H selects the next hero; E ends/, " Pick another hero or end"],
+  [/; D stokes\b/, "; Defend stokes"],
+  [/, D only Defends\b/, ", so Defend only defends"],
+  [/ \(A takes over\)/, " (tap Auto to take over)"],
+  [/ Esc cancels\.$/, " Tap Spells to cancel."],
+  [/, or Esc to cancel\./, ", or tap Spells to cancel."],
+  [/^Point at or Tab to (.+) for details; .+$/, "Tap $1 for details."],
+  // Nothing to press instead: the mention goes.
+  [/^Keys and how\b/, "How"],
+  [/,? or ↑ ↓ and Enter(?:; 0 for automatic)?/g, ""],
+  [/ or press (?:Space|[A-Z])\b/g, ""],
+  [/,? or Esc\b/g, ""],
+  [/; Space skips an animation\b/, ""],
+  [/ \((?:Esc|Enter|Space|↑ ↓)[^)]*\)/g, ""],
+  [/ \([A-Z] (?:opens|ends) [^)]*\)/g, ""],
+  [/ \([A-Z?]\)/g, ""],
+  // A button's own label, and the rows of the catapult's list.
+  [/ (?:Esc|⌫|⏎)$/, ""],
+  [/(?:^| · )key \d$/, ""],
+];
+
+/** `text` for a device without a keyboard: it names no keys. */
+export function withoutKeys(text: string): string {
+  let out = text;
+  for (const [key, instead] of KEY_WORDS) out = out.replace(key, instead);
+  return out;
+}
+
+/** Keys with a name rather than a character that only a keyboard sends. */
+const NAMED_KEYS =
+  /^(?:Escape|Enter|Tab|Backspace|Delete|Home|End|PageUp|PageDown|Arrow(?:Up|Down|Left|Right)|F\d{1,2})$/;
+
+/**
+ * Whether a key press shows that the device has a real keyboard. A key that
+ * goes into a text field may come from the on-screen keyboard, which opens
+ * for nothing else, so it does not count; nor do a tablet's own buttons
+ * (volume, back), whose key names are not listed here.
+ *
+ * What this cannot tell: a real keyboard used only to type into a field
+ * goes unnoticed until its first press elsewhere, and an on-screen keyboard
+ * that some tool keeps open without a field counts as real.
+ */
+export function realKeyPress(key: string, inTextField: boolean): boolean {
+  return !inTextField && ([...key].length === 1 || NAMED_KEYS.test(key));
 }

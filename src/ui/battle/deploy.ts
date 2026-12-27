@@ -25,6 +25,7 @@ import type {
   Hex,
 } from "../../core/battle/index.ts";
 import type { HexMark, Overlay } from "../../render/battle/scene.ts";
+import { words } from "../touch.ts";
 import { creatureName } from "./preview.ts";
 import type { StatusLine } from "./status.ts";
 
@@ -35,7 +36,7 @@ function el<K extends keyof HTMLElementTagNameMap>(
 ): HTMLElementTagNameMap[K] {
   const e = document.createElement(tag);
   if (className) e.className = className;
-  if (text) e.textContent = text;
+  if (text) e.textContent = words(text);
   return e;
 }
 

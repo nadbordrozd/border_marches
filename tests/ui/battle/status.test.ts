@@ -35,10 +35,13 @@ import {
 } from "../../../src/ui/battle/scenarios.ts";
 import {
   BATTLE_KEYS,
+  BATTLE_TOUCH,
+  BATTLE_TOUCH_BUTTONS,
   battleKeys,
   statusLine,
 } from "../../../src/ui/battle/status.ts";
 import type { ActStatus, StatusMode } from "../../../src/ui/battle/status.ts";
+import { touchWords, withoutKeys } from "../../../src/ui/touch-input.ts";
 import { at, battle, unit } from "./helpers.ts";
 
 const turn = (intent: HoverIntent, stepAfter = 0): StatusMode => ({
@@ -347,5 +350,19 @@ describe("the keys help on a tablet (bead bzc.285)", () => {
       keys(false).filter((k) => !["Click", "Right-click", "Hover"].includes(k)),
     );
     expect(keys(true).length).toBe(keys(false).length - 3);
+  });
+
+  it("explains the buttons without a key or a mouse (bead bzc.286)", () => {
+    const rows = [...BATTLE_TOUCH, ...BATTLE_TOUCH_BUTTONS];
+    for (const [name, what] of rows) {
+      const line = `${name}: ${what}`;
+      expect(line).not.toMatch(
+        /click|hover|(?<!Long-)\bpress\b|\bkey|\bEsc|Enter/i,
+      );
+      expect(withoutKeys(touchWords(line))).toBe(line);
+    }
+    const names = BATTLE_TOUCH_BUTTONS.map(([k]) => k).join(" ");
+    for (const n of ["Wait", "Defend", "Undo", "Echo", "Fuel", "Catapult"])
+      expect(names).toContain(n);
   });
 });

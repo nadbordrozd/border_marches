@@ -75,8 +75,36 @@ export const BATTLE_TOUCH: ReadonlyArray<readonly [string, string]> = [
     "Show what it would do: the path, the side an attack comes from (tap another side of the enemy to change it), the damage, kills and retaliation",
   ],
   ["Tap again", "Do it: move, attack, shoot, use, cast on that target"],
-  ["Long-press", "A stack's details, a button's card (as a right-click)"],
+  ["Long-press", "A stack's details, a button's card"],
   ["Drag", "Move a stack while deploying"],
+];
+
+/**
+ * What the key list explains besides the keys, for a device without any
+ * (bead bzc.286): the same rules under the names on the buttons.
+ */
+export const BATTLE_TOUCH_BUTTONS: ReadonlyArray<readonly [string, string]> = [
+  [
+    "Spells",
+    "A tap on a spell with no target casts it; otherwise its targets glow: tap one to see the effect, again to cast",
+  ],
+  [
+    "Echo, Fuel",
+    "Arm it for the cast: Echo makes a condition last longer, Fuel burns one to double the spell",
+  ],
+  ["Wait", "Act again later this round"],
+  [
+    "Defend",
+    "+30% Defense until the stack's next turn; a Deepforge native (or a stack with the Pocket Boiler) also Stokes: Steam +1, at most 3",
+  ],
+  ["Undo", "Take back the last action this round"],
+  [
+    "Catapult",
+    "In a siege: aim it at a wall piece or the gate, or leave it on automatic",
+  ],
+  ["Back, Cancel", "Back one target; leave the chosen spell or act"],
+  ["Auto", "The computer plays your side; tap again to take over"],
+  ["Speed", "How fast the animations run"],
 ];
 
 /**

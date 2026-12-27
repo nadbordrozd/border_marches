@@ -51,6 +51,11 @@ export function installUiSounds(): void {
   });
 }
 
+/** Tells the touch slider's track how far it is filled (viewport.css). */
+function fillTo(input: HTMLInputElement): void {
+  input.style.setProperty("--gm-fill", `${input.value}%`);
+}
+
 function slider(
   label: string,
   value: number,
@@ -63,6 +68,7 @@ function slider(
   input.step = "5";
   input.value = String(Math.round(value * 100));
   input.setAttribute("aria-label", `${label} volume`);
+  fillTo(input);
   input.addEventListener("input", () => onInput(Number(input.value) / 100));
   input.addEventListener("change", () => playSound("ui.click"));
   return { row: el("label.gm-sound-row", el("span", label), input), input };
@@ -135,6 +141,8 @@ export function soundControl(): HTMLElement {
     box.classList.toggle("gm-muted", s.muted);
     master.input.value = String(Math.round(s.master * 100));
     effects.input.value = String(Math.round(s.effects * 100));
+    fillTo(master.input);
+    fillTo(effects.input);
   };
   sync(system.current);
   let seen = false;

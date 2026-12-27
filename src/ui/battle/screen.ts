@@ -178,7 +178,12 @@ import type { SiegePieceId } from "../../core/battle/index.ts";
 import { DeployPhase } from "./deploy.ts";
 import type { ActionIcon, BarAction, BarContext } from "./actions.ts";
 import { renderActPanel, renderActionBar, showActionTip } from "./actionbar.ts";
-import { BATTLE_TOUCH, battleKeys, statusLine } from "./status.ts";
+import {
+  BATTLE_TOUCH,
+  BATTLE_TOUCH_BUTTONS,
+  battleKeys,
+  statusLine,
+} from "./status.ts";
 import type { ActHover, ActStatus, StatusLine, StatusMode } from "./status.ts";
 import { noTargetReason as spellNoTarget } from "./spell-targets.ts";
 import { iconElement } from "../icons.ts";
@@ -207,7 +212,13 @@ import {
   withHearten,
 } from "./targeting.ts";
 import type { ActMode, AfterChoice, Choice, ModeKind } from "./targeting.ts";
-import { fromLongPress, isTouch, touchCapable, touchDevice } from "../touch.ts";
+import {
+  fromLongPress,
+  isTouch,
+  touchCapable,
+  touchDevice,
+  words,
+} from "../touch.ts";
 import { TapConfirm, touchWords } from "../touch-input.ts";
 import "./battle.css";
 
@@ -332,7 +343,7 @@ function el<K extends keyof HTMLElementTagNameMap>(
 ): HTMLElementTagNameMap[K] {
   const e = document.createElement(tag);
   if (className) e.className = className;
-  if (text) e.textContent = text;
+  if (text) e.textContent = words(text);
   return e;
 }
 
@@ -2393,24 +2404,36 @@ class BattleScreen {
       for (const [k, what] of rows) {
         const tr = el("tr");
         const key = el("td", "bm-help-key");
-        key.append(el("kbd", "", k));
-        tr.append(key, el("td", "", what));
+        const chip = el("kbd");
+        chip.textContent = k;
+        key.append(chip);
+        // The key list keeps its keys: it only shows once there are some.
+        const text = el("td");
+        text.textContent = isTouch() ? touchWords(what) : what;
+        tr.append(key, text);
         table.append(tr);
       }
       return table;
     };
-    // A touch screen lists its controls first (bead bzc.223).
+    const part = (
+      title: string,
+      rows: ReadonlyArray<readonly [string, string]>,
+      only = "",
+    ): HTMLElement => {
+      const node = el("div", only);
+      node.append(el("div", "bm-help-title", title), helpTable(rows));
+      return node;
+    };
+    // A touch screen lists its controls first (bead bzc.223); a touch-first
+    // device then its buttons, or the keys once it has some (bzc.286).
     const touch = touchCapable();
-    box.replaceChildren(
-      el("div", "bm-help-title", touch ? "Touch" : "Battle keys"),
-    );
-    if (touch)
-      box.append(
-        helpTable(BATTLE_TOUCH),
-        el("div", "bm-help-title", "Battle keys"),
-      );
+    const tablet = touchDevice();
+    box.replaceChildren();
+    if (touch) box.append(part("Touch", BATTLE_TOUCH));
+    if (tablet)
+      box.append(part("Buttons", BATTLE_TOUCH_BUTTONS, "bm-touch-only"));
     box.append(
-      helpTable(battleKeys(touchDevice())),
+      part("Battle keys", battleKeys(tablet), tablet ? "bm-keys-only" : ""),
       el(
         "div",
         "bm-dim bm-help-close",
@@ -2816,11 +2839,9 @@ class BattleScreen {
       this.deploying !== null ? "" : (this.log[this.log.length - 1] ?? "");
     // By finger (bead bzc.223): "tap" for "click", and a previewed target
     // says that a second tap does it.
-    let text = line.text;
-    if (isTouch()) {
-      text = touchWords(text);
-      if (this.tapConfirm.current() !== null) text += " · tap again to do it";
-    }
+    let text = words(line.text);
+    if (isTouch() && this.tapConfirm.current() !== null)
+      text += " · tap again to do it";
     const look = JSON.stringify([line, text, log]);
     if (look === this.statusLook) return;
     this.statusLook = look;
@@ -3447,14 +3468,12 @@ class BattleScreen {
 
   /** What to click now, in the strip's words. */
   private castPrompt(c: Casting, step: string | null): string {
-    const click = isTouch() ? "Tap" : "Click";
     if (step === "condition" && c.pickFor !== null)
-      return `${click} a condition of ${this.targetName(c.pickFor)}`;
-    if (step === "choice") return `${click} +2 or −2`;
-    const p = stepPrompt(c.entry.id, c.targets)
-      .replace(/^Choose\b/, click)
+      return `Click a condition of ${this.targetName(c.pickFor)}`;
+    if (step === "choice") return "Click +2 or −2";
+    return stepPrompt(c.entry.id, c.targets)
+      .replace(/^Choose\b/, "Click")
       .replace(/\.$/, "");
-    return isTouch() ? touchWords(p) : p;
   }
 
   /**
@@ -3649,13 +3668,7 @@ class BattleScreen {
       box.append(
         rulesText(st, { tag: "div", className: "bm-info-status", hover: true }),
       );
-    box.append(
-      el(
-        "div",
-        "bm-dim bm-info-close",
-        isTouch() ? "Tap to close" : "Click or Esc to close",
-      ),
-    );
+    box.append(el("div", "bm-dim bm-info-close", "Click or Esc to close"));
     box.hidden = false;
   }
 

@@ -11,7 +11,7 @@
 
 import { iconElement } from "../icons.ts";
 import { rulesText } from "../keywords.ts";
-import { fromLongPress } from "../touch.ts";
+import { fromLongPress, keysShown, words } from "../touch.ts";
 import { actionTooltip, shortLabel } from "./actions.ts";
 import type { ActionIcon, BarAction } from "./actions.ts";
 import type { CastPreview, ConditionOption } from "./magic.ts";
@@ -23,7 +23,7 @@ function el<K extends keyof HTMLElementTagNameMap>(
 ): HTMLElementTagNameMap[K] {
   const e = document.createElement(tag);
   if (className) e.className = className;
-  if (text) e.textContent = text;
+  if (text) e.textContent = words(text);
   return e;
 }
 
@@ -117,7 +117,10 @@ export function showActionTip(
   const t = actionTooltip(a);
   tip.replaceChildren();
   const head = el("div", "bm-act-tip-head");
-  head.append(actionIcon(a.icon), el("span", "bm-act-tip-title", t.title));
+  head.append(
+    actionIcon(a.icon),
+    el("span", "bm-act-tip-title", keysShown() ? t.title : a.label),
+  );
   tip.append(head);
   for (const line of t.lines)
     tip.append(rulesText(line, { tag: "div", className: "bm-act-tip-line" }));

@@ -9,7 +9,9 @@ import {
   LongPress,
   TapConfirm,
   TOUCH_SLOP_PX,
+  realKeyPress,
   touchWords,
+  withoutKeys,
 } from "../../src/ui/touch-input.ts";
 import {
   DRAG_SLOP_PX,
@@ -195,7 +197,127 @@ describe("touchWords", () => {
         "Click the target again or press Space to walk: arrives today.",
       ),
     ).toBe("Tap the target again to walk: arrives today.");
+    expect(
+      touchWords("Click: move the picked stack here. Shift-click: move half."),
+    ).toBe("Tap: move the picked stack here.");
     // Other words stay.
     expect(touchWords("Clicked clicks")).toBe("Clicked clicks");
+  });
+});
+
+describe("withoutKeys (bead bzc.286)", () => {
+  it.each([
+    ["Enter: use Bomb (Backspace goes back, Esc cancels)", "Bomb: tap Use"],
+    [
+      "Choose a hex. Enter uses it now.",
+      "Choose a hex. Tap Use to use it now.",
+    ],
+    [
+      "Click a green hex to step there after the attack, or Enter to stay (Esc cancels the attack)",
+      "Click a green hex to step there after the attack, or tap Stay",
+    ],
+    [
+      "click a green hex (up to 3 hexes from where they strike), or Stay (Enter).",
+      "click a green hex (up to 3 hexes from where they strike), or Stay.",
+    ],
+    [
+      "Press H to spend it. (A move or a Wait",
+      "Tap it to spend it. (A move or a Wait",
+    ],
+    [
+      "Every hero has moved. Press E to end the turn.",
+      "Every hero has moved. Tap End turn.",
+    ],
+    [
+      "Ada is tired. H selects the next hero; E ends the turn.",
+      "Ada is tired. Pick another hero or end the turn.",
+    ],
+    ["; D stokes: Steam 1 to 2", "; Defend stokes: Steam 1 to 2"],
+    [
+      "; Steam 3 is full, D only Defends",
+      "; Steam 3 is full, so Defend only defends",
+    ],
+    [
+      "Auto-combat plays your side (A takes over)",
+      "Auto-combat plays your side (tap Auto to take over)",
+    ],
+    [
+      "Haste: click a glowing target to cast. Esc cancels.",
+      "Haste: click a glowing target to cast. Tap Spells to cancel.",
+    ],
+    [
+      "Not a valid target: click a glowing cell, or Esc to cancel.",
+      "Not a valid target: click a glowing cell, or tap Spells to cancel.",
+    ],
+    [
+      "No effect: full. Click a glowing cell, or Esc.",
+      "No effect: full. Click a glowing cell.",
+    ],
+    ["Click a stack for Nettle (Esc to cancel)", "Click a stack for Nettle"],
+    ["Wait for the animation (Space skips it)", "Wait for the animation"],
+    ["place them (Esc puts them back)", "place them"],
+    ["Animation speed (S); Space skips an animation", "Animation speed"],
+    ["Keys and how to play a battle (?)", "How to play a battle"],
+    [
+      "Click a piece on the field, or ↑ ↓ and Enter; 0 for automatic.",
+      "Click a piece on the field.",
+    ],
+    [
+      "aim the next throws (↑ ↓ and Enter; 0 automatic; Esc cancels)",
+      "aim the next throws",
+    ],
+    ["aim · key 0", "aim"],
+    ["key 3", ""],
+    ["Click or press M to open it.", "Click to open it."],
+    ["Click or Esc to close", "Click to close"],
+    [
+      "No heroes: hire one in a town's tavern (T opens the town).",
+      "No heroes: hire one in a town's tavern.",
+    ],
+    [
+      "Dig for buried treasure on the hero's cell (G).",
+      "Dig for buried treasure on the hero's cell.",
+    ],
+    ["Cancel Esc", "Cancel"],
+    ["Back ⌫", "Back"],
+    ["Stay ⏎", "Stay"],
+    ["Close (Esc)", "Close"],
+    ["Echo (E)", "Echo"],
+  ])("%s", (text, without) => {
+    expect(withoutKeys(text)).toBe(without);
+  });
+
+  it("leaves everything else alone", () => {
+    for (const text of [
+      "Esc",
+      "Enter Oathmere",
+      "Goblins (3)",
+      "Move here (3 hexes)",
+      "Accord 4, Bloom 3",
+      "Tap Enter",
+      "Attack Ogres: 52 damage · no retaliation",
+    ])
+      expect(withoutKeys(text)).toBe(text);
+  });
+});
+
+describe("realKeyPress (bead bzc.286)", () => {
+  it("counts characters and a keyboard's own keys", () => {
+    for (const key of ["e", " ", "?", "é", "Escape", "Enter", "ArrowUp", "F5"])
+      expect(realKeyPress(key, false), key).toBe(true);
+  });
+
+  it("does not count a text field's keys or a tablet's buttons", () => {
+    for (const key of ["e", "Enter", "Backspace"])
+      expect(realKeyPress(key, true), key).toBe(false);
+    for (const key of [
+      "Unidentified",
+      "Process",
+      "AudioVolumeUp",
+      "GoBack",
+      "BrowserBack",
+      "Shift",
+    ])
+      expect(realKeyPress(key, false), key).toBe(false);
   });
 });

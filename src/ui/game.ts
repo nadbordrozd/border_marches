@@ -185,8 +185,8 @@ import {
   type MapAction,
 } from "./map-clicks.ts";
 import { cursorImage, cursorStyle } from "./cursors.ts";
-import { isTouch, touchCapable } from "./touch.ts";
-import { TapConfirm, TOUCH_SLOP_PX, touchWords } from "./touch-input.ts";
+import { isTouch, keysShown, touchCapable, touchDevice } from "./touch.ts";
+import { TapConfirm, TOUCH_SLOP_PX } from "./touch-input.ts";
 
 /** The human player in the MVP flow (RULES_V2 5.1: player 0). */
 export const PLAYER = 0;
@@ -328,16 +328,20 @@ function previewStep(map: GameMap, s: Path["steps"][number]): PreviewStep {
 export const ADVENTURE_TOUCH: readonly (readonly [string, string])[] = [
   ["Tap", "Show a cell: its card, the path and what a tap does"],
   ["Tap again", "Do it: walk, attack, visit, cast"],
-  ["Long-press", "Pin the card of anything (a right-click)"],
-  ["Double-tap", "What a double-click does (open a town, a hero)"],
+  ["Long-press", "Pin the card of anything"],
+  ["Double-tap", "Open a town, a hero's sheet"],
   ["Drag", "Pan the map"],
   ["Pinch", "Zoom"],
 ];
 
 function keysTable(): HTMLElement {
   const table = el("table.gm-table.gm-keys-table");
-  for (const [key, what] of ADVENTURE_KEYS)
+  const tablet = touchDevice();
+  for (const [key, what] of ADVENTURE_KEYS) {
+    // The touch controls say by finger what the mouse's row says.
+    if (tablet && key === "Click") continue;
     table.append(el("tr", el("td", kbd(key)), el("td", what)));
+  }
   if (!touchCapable()) return table;
   const touch = el("table.gm-table.gm-keys-table");
   for (const [key, what] of ADVENTURE_TOUCH)
@@ -346,14 +350,13 @@ function keysTable(): HTMLElement {
     "div",
     el("h3.gm-rule", "Touch"),
     touch,
-    el("h3.gm-rule", "Keyboard"),
-    table,
+    // A tablet lists its keys once it has some (bead bzc.286).
+    el(
+      tablet ? "div.bm-keys-only" : "div",
+      el("h3.gm-rule", "Keyboard"),
+      table,
+    ),
   );
-}
-
-/** Status and toast words for the input in use ("Tap again" by finger). */
-function words(text: string): string {
-  return isTouch() ? touchWords(text) : text;
 }
 
 class GameScreen {
@@ -851,7 +854,7 @@ class GameScreen {
     this.hint.className = `gm-hint-line gm-hint-${kind}`;
     this.hint.replaceChildren(
       ...(icon === null ? [] : [icon]),
-      el("span.gm-hint-text", words(this.hintText())),
+      el("span.gm-hint-text", this.hintText()),
     );
     this.renderPlanMeter();
   }
@@ -2777,7 +2780,7 @@ class GameScreen {
           value: "load",
           disabled: savedDay === null,
         },
-        { label: "Keys", value: "keys" },
+        { label: keysShown() ? "Keys" : "Controls", value: "keys" },
         { label: "Quit to menu", value: "quit" },
         { label: "Back", value: "stay" },
       ],

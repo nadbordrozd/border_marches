@@ -232,6 +232,13 @@ button:disabled .gm-kbd {
 
 /* ------------------------------------------------------------ focus */
 
+/* Whatever has no ring of its own, the battle screen included (bead
+   bzc.286): never the browser's blue one. No specificity: any rule wins. */
+:where(:focus-visible) {
+  outline: 2px solid var(--gm-focus);
+  outline-offset: 1px;
+}
+
 .gm-game :focus-visible,
 .gm-menu :focus-visible,
 .gm-town :focus-visible,

@@ -7,12 +7,14 @@ import { assetByKey, assetUrl, RESOURCE_ITEMS } from "../assets/manifest.ts";
 import type { ResourceId } from "../core/map/types.ts";
 import { RESOURCE_IDS, RESOURCE_NAMES } from "../data/economy.ts";
 import type { ResourceAmounts } from "../data/types.ts";
-import { isTouch } from "./touch.ts";
-import { touchWords } from "./touch-input.ts";
+import { words } from "./touch.ts";
 
 type Child = Node | string | null | undefined | false;
 
-/** `el("div.a.b", child, ...)`: a tag with optional classes, and children. */
+/**
+ * `el("div.a.b", child, ...)`: a tag with optional classes, and children.
+ * Texts are put in the words of the input in use ("tap" by finger).
+ */
 export function el<K extends keyof HTMLElementTagNameMap>(
   spec: K | `${K}.${string}`,
   ...children: Child[]
@@ -22,7 +24,7 @@ export function el<K extends keyof HTMLElementTagNameMap>(
   if (classes.length > 0) node.className = classes.join(" ");
   for (const c of children) {
     if (c === null || c === undefined || c === false) continue;
-    node.append(c);
+    node.append(typeof c === "string" ? words(c) : c);
   }
   return node;
 }
@@ -35,14 +37,16 @@ export function button(
   const b = el("button");
   b.type = "button";
   b.className = className;
-  b.textContent = label;
+  b.textContent = words(label);
   b.addEventListener("click", onClick);
   return b;
 }
 
 /** A small key chip ("E") shown on buttons and in hints. */
 export function kbd(key: string): HTMLElement {
-  return el("kbd.gm-kbd", key);
+  const chip = el("kbd.gm-kbd");
+  chip.textContent = key;
+  return chip;
 }
 
 /**
@@ -139,8 +143,7 @@ export function toast(
     stack = el("div.gm-toasts");
     host.append(stack);
   }
-  // By finger, "Click again to go" reads "Tap again to go" (bzc.223).
-  const node = el("div.gm-toast", isTouch() ? touchWords(text) : text);
+  const node = el("div.gm-toast", text);
   node.classList.add(`gm-toast-${kind}`);
   stack.append(node);
   setTimeout(() => node.remove(), kind === "week" ? 3200 : 2200);

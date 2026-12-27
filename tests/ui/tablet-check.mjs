@@ -24,6 +24,13 @@
 // faction and map; no button on any of them is smaller than 40 px. By
 // mouse: no rotate card in a narrow window, hover still shows the map card.
 //
+// Bead bzc.286, by touch: no screen, card or help shows a key badge or
+// names a key, a click or a hover; a character typed into a text field
+// changes nothing, a real key anywhere else (a DevTools key event) brings
+// the badges and the key lists back; the volume sliders are 40 px tall and
+// apart; the battle help fits without scrolling. Everywhere: the result's
+// OK has the game's gold ring. By mouse: the badges are there from the start.
+//
 // Headless system Chrome, muted (--mute-audio, ?mute=1), its own profile
 // and Vite server. Prints one JSON summary line; exits non-zero on a
 // failed check or a page error.
@@ -431,6 +438,88 @@ const smallTargets = (scroll = false) =>
     }
     return out;
   })()`);
+/** Key badges on screen, and visible texts that name a key or the mouse. */
+const KEY_RULE =
+  /\b(?:[Rr]ight-|[Dd]ouble-|[Ss]hift-)?[Cc]lick\b|\b[Hh]over\b|\b[Pp]ress(?: [A-Z]\b| Space)|\bEsc\b|\bBackspace\b|\bEnter(?::| uses| to )|\([A-Z?]\)|⌫|⏎|↑/;
+const KEY_TALK = KEY_RULE.source;
+const badges = () =>
+  evaluate(`[...document.querySelectorAll('.gm-kbd, .bm-act-key')]
+    .filter((n) => n.getClientRects().length > 0).map((n) => n.textContent)`);
+/**
+ * No badge and no such text on the screen as it stands, nor in the card of
+ * anything on it: every element with a card is right-clicked by script (the
+ * event a long press sends) and its pinned card read.
+ */
+async function noKeys(where) {
+  const list = await badges();
+  const talk = await evaluate(`(() => {
+    const bad = /${KEY_TALK}/;
+    const out = new Set();
+    const see = (text, from) => {
+      for (const line of text.split("\\n")) if (bad.test(line)) out.add(from + line.trim().slice(0, 90));
+    };
+    see(document.body.innerText, '');
+    let cards = 0;
+    for (const n of [...document.querySelectorAll('[data-tip], [title], .bm-act-wrap')]) {
+      if (n.getClientRects().length === 0) continue;
+      const r = n.getBoundingClientRect();
+      n.dispatchEvent(new MouseEvent('contextmenu', { bubbles: true, cancelable: true, clientX: r.x + 3, clientY: r.y + 3 }));
+      const pin = document.querySelector('#gm-tip-pin.gm-tip-on');
+      if (pin === null) continue;
+      cards++;
+      see(pin.innerText, 'card: ');
+      window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+    }
+    return { cards, bad: [...out] };
+  })()`);
+  check(
+    list.length === 0 && talk.bad.length === 0,
+    `${where}: no keys, clicks or hovers, ${talk.cards} cards read${
+      list.length > 0 ? `; badges ${list.join(" ")}` : ""
+    }${talk.bad.length > 0 ? `; ${talk.bad.slice(0, 6).join(" | ")}` : ""}`,
+  );
+}
+/** A key from a real keyboard (trusted, unlike a scripted KeyboardEvent). */
+async function realKey(key) {
+  const text = key.length === 1 ? { text: key } : {};
+  await send("Input.dispatchKeyEvent", { type: "keyDown", key, ...text });
+  await send("Input.dispatchKeyEvent", { type: "keyUp", key });
+  await sleep(200);
+}
+/** The volume sliders: 40 px tall, apart, and a finger moves them. */
+async function sliders(where) {
+  const boxes =
+    await evaluate(`[...document.querySelectorAll('.gm-sound-slider')]
+    .filter((n) => n.getClientRects().length > 0)
+    .map((n) => { const r = n.getBoundingClientRect(); return { x: r.x, y: r.y, w: r.width, h: r.height, v: Number(n.value) }; })`);
+  const [a, b] = boxes;
+  if (b === undefined) return fail(`${where}: no two sliders`);
+  const gap = Math.max(b.x - (a.x + a.w), b.y - (a.y + a.h));
+  check(
+    boxes.every((r) => r.h >= 40 && r.w >= 90) && gap >= 8,
+    `${where}: sliders ${boxes.map((r) => `${Math.round(r.w)}x${Math.round(r.h)}`).join(", ")}, ${Math.round(gap)} px apart`,
+  );
+  // At the bottom edge of the hit area, on the far side of its thumb.
+  await tap(b.x + b.w * (b.v > 50 ? 0.25 : 0.75), b.y + b.h - 4);
+  const now = await evaluate(
+    "[...document.querySelectorAll('.gm-sound-slider')].filter((n) => n.getClientRects().length > 0).map((n) => Number(n.value))",
+  );
+  check(
+    now[0] === a.v && now[1] !== b.v,
+    `${where}: a tap on the second slider moves it alone (${b.v} to ${now[1]})`,
+  );
+}
+/** The focused element's ring is the game's gold. */
+async function goldRing(where) {
+  const ring = await evaluate(`(() => {
+    const s = getComputedStyle(document.activeElement);
+    return document.activeElement.className + ' ' + s.outlineStyle + ' ' + s.outlineWidth + ' ' + s.outlineColor;
+  })()`);
+  check(
+    / solid 2px rgb\(255, 224, 138\)$/.test(ring),
+    `${where}: gold focus ring (${ring})`,
+  );
+}
 const pinned = () =>
   evaluate(
     "(() => { const p = document.querySelector('#gm-tip-pin.gm-tip-on'); return p ? p.innerText.trim().slice(0, 60) : null; })()",
@@ -519,6 +608,27 @@ async function setupScreen(size) {
       "the setup's controls line speaks of touch",
     );
   await small("without a save");
+  if (size.touch) {
+    await noKeys("setup");
+    await sliders("setup");
+    await shot("setup-sliders");
+    // A character typed into the seed field may come from the on-screen
+    // keyboard; one pressed anywhere else does not.
+    await evaluate(`(() => {
+      document.querySelector('.gm-options').open = true;
+      document.querySelector('.gm-options input').focus();
+    })()`);
+    await realKey("7");
+    check((await badges()).length === 0, "a key typed into a field is no key");
+    await evaluate(`(() => {
+      document.activeElement.blur();
+      document.querySelector('.gm-options').open = false;
+    })()`);
+    await realKey("z");
+    check((await badges()).length >= 5, "a real key brings the setup's keys");
+    await setupFits("with a keyboard");
+    await shot("setup-keyboard");
+  } else check((await badges()).length >= 5, "the setup shows its keys");
   // A saved game adds Continue to the header (bead bzc.287): a new game
   // saves itself; day 100 is the same save with its day changed.
   await go(`${SETUP}&autostart=1`);
@@ -564,6 +674,35 @@ const FREE_CELL = `(() => {
   return null;
 })()`;
 
+const scriptKey = (key) =>
+  evaluate(
+    `window.dispatchEvent(new KeyboardEvent('keydown', {key: '${key}', bubbles: true}))`,
+  );
+
+/** The map's own screens and dialogs by touch: no keys, no clicks. */
+async function mapDialogs() {
+  await noKeys("map");
+  for (const [key, name] of [
+    ["i", "hero sheet"],
+    ["k", "kingdom"],
+    ["m", "spellbook"],
+    ["o", "menu"],
+    ["?", "controls"],
+  ]) {
+    await scriptKey(key);
+    await sleep(600);
+    await noKeys(name);
+    if (name === "menu") {
+      const less = await smallTargets();
+      check(less.length === 0, `menu buttons at least 40 px ${less}`);
+      await sliders("menu");
+    }
+    await shot(`map-${name.replace(" ", "-")}`);
+    await scriptKey("Escape");
+    await sleep(400);
+  }
+}
+
 async function mapScreen(size) {
   await go("?mute=1&seed=4242&size=S&players=2&faction=humans&autostart=1");
   await waitFor("window.__bmGame", "adventure map", 30000);
@@ -583,7 +722,8 @@ async function mapScreen(size) {
       !/\bClick\b|\bclick\b/.test(first),
       `first status by touch: "${first}"`,
     );
-  }
+    if (size.w > size.h) await mapDialogs();
+  } else check((await badges()).length >= 8, "the map shows its key badges");
   if (!size.touch) {
     // Desktop unchanged: the mouse hovers a cell's card, a click plans and
     // a second click walks.
@@ -714,6 +854,24 @@ async function mapScreen(size) {
     `turned back: map canvas fits ${await canvasMismatch(".gm-map")}`,
   );
   await shot("map-turned-back");
+  // Last on this page: a real key brings the badges back.
+  check((await badges()).length === 0, "still no badges on the map");
+  await realKey("z");
+  check((await badges()).length >= 8, "a real key brings the map's badges");
+  await scriptKey("?");
+  await sleep(500);
+  check(
+    /Keyboard[\s\S]*Walk the planned path/.test(
+      await evaluate("document.querySelector('.gm-keys-dialog')?.innerText"),
+    ),
+    "with a keyboard the controls list the keys",
+  );
+  await shot("map-keyboard");
+  await scriptKey("Escape");
+  await sleep(400);
+  await go("?mute=1&seed=4242&size=S&players=2&faction=humans&autostart=1");
+  await waitFor("window.__bmGame", "adventure map", 30000);
+  await idle();
 }
 
 async function townScreen(size) {
@@ -726,6 +884,7 @@ async function townScreen(size) {
   await sleep(800);
   await shot("town");
   if (size.touch) {
+    await noKeys("town");
     const small = await smallTargets();
     if (small.length > 0)
       fail(`small touch targets in town: ${small.slice(0, 10).join(", ")}`);
@@ -757,6 +916,7 @@ async function townScreen(size) {
       if (less.length > 0)
         fail(`small touch targets in ${what}: ${less.slice(0, 10).join(", ")}`);
       else note(`ok: ${what} dialog buttons at least 40 px`);
+      await noKeys(what);
       await press("Escape");
       await sleep(400);
     }
@@ -851,8 +1011,36 @@ async function battleScreen(size) {
     if (small.length > 0)
       fail(`small touch targets in battle: ${small.slice(0, 10).join(", ")}`);
     else note("ok: battle buttons at least 40 px");
+    await noKeys("battle");
+    // The bar's cards open on a real long press only.
+    const bar = await evaluate(
+      "[...document.querySelectorAll('.bm-act-wrap')].map((n) => { const r = n.getBoundingClientRect(); return { x: r.x + r.width / 2, y: r.y + r.height / 2 }; })",
+    );
+    const cards = [];
+    for (const p of bar) {
+      await longPress(p.x, p.y, 100);
+      cards.push(
+        await evaluate(
+          "(() => { const t = document.querySelector('.bm-act-tip'); return t.hidden ? '' : t.innerText; })()",
+        ),
+      );
+    }
+    await shot("battle-bar-card");
+    await tap(size.w / 2, 20);
+    const named = cards.filter((t) => t === "" || KEY_RULE.test(t));
+    check(
+      bar.length >= 3 && named.length === 0,
+      `the ${bar.length} cards of the action bar name no keys ${named.join(" | ")}`,
+    );
+    await scriptKey("b");
+    await sleep(500);
+    await noKeys("battle spellbook");
+    await shot("battle-book");
+    await scriptKey("Escape");
+    await sleep(300);
   }
   if (!size.touch) {
+    check((await badges()).length >= 3, "the battle shows its key badges");
     // Desktop unchanged: a mouse click on a shaded hex moves at once.
     const acts = await legal();
     const mv = acts.find((a) => a.type === "move");
@@ -963,7 +1151,25 @@ async function battleScreen(size) {
       "document.querySelector('.bm-help:not([hidden])')?.innerText ?? ''",
     );
     check(/Touch[\s\S]*Long-press/.test(text), "battle help lists touch");
+    await noKeys("battle help");
+    const over = () =>
+      evaluate(
+        "(() => { const h = document.querySelector('.bm-help'); return h.scrollHeight - h.clientHeight; })()",
+      );
+    check((await over()) <= 0, `battle help fits (${await over()} px over)`);
     await shot("battle-help");
+    // A real key brings the bar's badges and the open list's keys.
+    await realKey("z");
+    const listed = await evaluate(
+      "document.querySelector('.bm-help').innerText",
+    );
+    check(
+      (await badges()).length >= 3 &&
+        /Battle keys/.test(listed) &&
+        !/Buttons/.test(listed),
+      "a real key brings the battle's badges and key list",
+    );
+    await shot("battle-help-keyboard");
     await tap(help.x, help.y, 400);
   }
   // Turn the device mid-battle: upright then back.
@@ -981,17 +1187,26 @@ async function battleScreen(size) {
 
 /** The last blow, then the result: its buttons, and OK by a tap. */
 async function resultScreen(size) {
-  if (!size.touch || size.h > size.w) return;
+  if (size.h > size.w) return;
   await go("?mute=1&view=battle&scenario=last-blow&steps=0&active=a0");
   await waitFor("window.__bmBattle", "battle", 30000);
   await sleep(2800);
-  const [side] = await sideTaps("d0");
-  if (side === undefined) return fail("no last blow to strike");
-  await tap(side.x, side.y, 500);
-  await tap(side.x, side.y, 500);
+  if (size.touch) {
+    const [side] = await sideTaps("d0");
+    if (side === undefined) return fail("no last blow to strike");
+    await tap(side.x, side.y, 500);
+    await tap(side.x, side.y, 500);
+  } else {
+    const at = await battle("state().stacks.find((s) => s.id === 'd0').hex");
+    const p = await hexPoint(at.col, at.row, -0.4, 0);
+    await mouseClick(p.x, p.y);
+  }
   await waitFor("document.querySelector('.bm-ok')", "battle result");
   await sleep(500);
   await shot("battle-result");
+  await goldRing("battle result");
+  if (!size.touch) return;
+  await noKeys("battle result");
   const small = await smallTargets();
   if (small.length > 0)
     fail(`small touch targets on the result: ${small.slice(0, 10).join(", ")}`);

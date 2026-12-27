@@ -91,6 +91,109 @@
     }
   }
 
+  /* No keyboard until a real key is pressed (touch.ts, bead bzc.286): no
+     key badges, no key lists. */
+  html:not(.bm-keyboard)
+    :is(.gm-kbd, .bm-act-key, .hs-book-kbd, .bm-keys-only) {
+    display: none;
+  }
+
+  html.bm-keyboard .bm-touch-only {
+    display: none;
+  }
+
+  /* The sound settings (bead bzc.286): the buttons in one row, the two
+     volumes side by side under them, each 40 px tall with a thumb to
+     match. */
+  .gm-sound.gm-sound {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 4px 8px;
+  }
+
+  .gm-sound .gm-btn {
+    grid-row: 1;
+    grid-column: span 2;
+    min-width: 0;
+    padding: 2px 6px;
+    font-size: 11px;
+  }
+
+  .gm-sound .gm-sound-row {
+    grid-column: span 3;
+  }
+
+  .gm-sound .gm-sound-row + .gm-sound-row {
+    padding-left: 8px;
+  }
+
+  .gm-sound .gm-sound-slider {
+    height: 40px;
+    background: none;
+    -webkit-appearance: none;
+    appearance: none;
+  }
+
+  .gm-sound-slider::-webkit-slider-runnable-track {
+    height: 8px;
+    background: linear-gradient(
+      to right,
+      var(--gm-trim) var(--gm-fill, 50%),
+      #14100a var(--gm-fill, 50%)
+    );
+    border: 1px solid var(--gm-trim-dark);
+    border-radius: 5px;
+  }
+
+  .gm-sound-slider::-webkit-slider-thumb {
+    width: 26px;
+    height: 26px;
+    margin-top: -10px;
+    background: radial-gradient(
+      circle at 40% 35%,
+      var(--gm-trim-light),
+      var(--gm-trim)
+    );
+    border: 2px solid var(--gm-ink);
+    border-radius: 50%;
+    -webkit-appearance: none;
+    appearance: none;
+  }
+
+  .gm-sound-slider::-moz-range-track {
+    height: 6px;
+    background: #14100a;
+    border: 1px solid var(--gm-trim-dark);
+    border-radius: 5px;
+  }
+
+  .gm-sound-slider::-moz-range-progress {
+    height: 6px;
+    background: var(--gm-trim);
+    border-radius: 5px;
+  }
+
+  .gm-sound-slider::-moz-range-thumb {
+    width: 22px;
+    height: 22px;
+    background: var(--gm-trim-light);
+    border: 2px solid var(--gm-ink);
+    border-radius: 50%;
+  }
+
+  /* Beside the title and Continue on the smallest tablets. */
+  .gm-menu .gm-menu-head .gm-sound {
+    width: 350px;
+  }
+
+  /* The battle help: its parts share one column of names. */
+  .bm-help > div + div:not(.bm-help-close) {
+    margin-top: 8px;
+  }
+
+  .bm-help-key {
+    width: 88px;
+  }
+
   /* Scrolling panels keep their scroll to themselves. */
   .gm-dialog,
   .gm-dialog-body,

@@ -14,10 +14,29 @@
  * - Two quick taps on one place send a `dblclick`, so what a double-click
  *   does on the desktop (open a town building, equip an item, pick a
  *   spell) works on every touch browser alike.
+ * - A touch-first device shows no keyboard badges and names no keys until a
+ *   real key is pressed (bead bzc.286): `keysShown()` is that switch.
+ *   viewport.css hides the badges (.gm-kbd, .bm-act-key) and whatever is
+ *   marked `bm-keys-only` while <html> lacks the class `bm-keyboard`, and
+ *   `words(text)` rewrites every text; the element builders call it, so no
+ *   screen has to.
  * - `isTouch(event)` tells a screen whether an event came from a finger,
  *   for the tap-to-preview, tap-again-to-confirm rules (TapConfirm).
  */
-import { DoubleTap, LongPress, LONG_PRESS_MS } from "./touch-input.ts";
+import {
+  DoubleTap,
+  LongPress,
+  LONG_PRESS_MS,
+  realKeyPress,
+  touchWords,
+  withoutKeys,
+} from "./touch-input.ts";
+
+/** Live: a tablet that gets a trackpad stops matching. */
+const touchFirst =
+  typeof window !== "undefined" && typeof window.matchMedia === "function"
+    ? window.matchMedia("(hover: none) and (pointer: coarse)")
+    : null;
 
 let installed = false;
 /**
@@ -25,12 +44,9 @@ let installed = false;
  * any press, a touch-first device counts as touch, so the first status
  * line already says "tap" there.
  */
-let lastType =
-  typeof window !== "undefined" &&
-  typeof window.matchMedia === "function" &&
-  window.matchMedia("(hover: none) and (pointer: coarse)").matches
-    ? "touch"
-    : "mouse";
+let lastType = touchFirst?.matches === true ? "touch" : "mouse";
+/** A real key was pressed since the page loaded. */
+let keyboard = false;
 let lastDownAt = 0;
 /** The element the long press started on. */
 let pressTarget: Element | null = null;
@@ -70,11 +86,25 @@ export function fromLongPress(e: Event): boolean {
  * A laptop with a touch screen is not one (its mouse hovers).
  */
 export function touchDevice(): boolean {
-  return (
-    typeof window !== "undefined" &&
-    typeof window.matchMedia === "function" &&
-    window.matchMedia("(hover: none) and (pointer: coarse)").matches
-  );
+  return touchFirst?.matches === true;
+}
+
+/**
+ * Whether the game shows its keys: always on a desktop, on a touch-first
+ * device once a real key was pressed.
+ */
+export function keysShown(): boolean {
+  return keyboard || !touchDevice();
+}
+
+/**
+ * `text` for the input in use: "tap" for "click" by finger, and no keys
+ * while none are shown. The element builders (dom.ts, dialog.ts and the
+ * battle's) pass every text through here.
+ */
+export function words(text: string): string {
+  const shown = keysShown() ? text : withoutKeys(text);
+  return isTouch() ? touchWords(shown) : shown;
 }
 
 /** Any touch screen at all (the help panels list the touch controls). */
@@ -93,6 +123,23 @@ function editable(target: EventTarget | null): boolean {
     target instanceof HTMLSelectElement ||
     (target instanceof HTMLElement && target.isContentEditable)
   );
+}
+
+/** A field that opens the on-screen keyboard (a slider does not). */
+function typesText(target: EventTarget | null): boolean {
+  if (target instanceof HTMLInputElement)
+    return !/^(?:range|checkbox|radio|button|submit|reset|color|file)$/.test(
+      target.type,
+    );
+  return editable(target) && !(target instanceof HTMLSelectElement);
+}
+
+/** The first real key brings the badges and the key lists back. */
+function onKeyDown(e: KeyboardEvent): void {
+  if (keyboard || !e.isTrusted) return;
+  if (!realKeyPress(e.key, typesText(e.target))) return;
+  keyboard = true;
+  document.documentElement.classList.add("bm-keyboard");
 }
 
 function fire(): void {
@@ -224,6 +271,7 @@ function onNativeDouble(e: MouseEvent): void {
 export function installTouch(): void {
   if (installed || typeof window === "undefined") return;
   installed = true;
+  window.addEventListener("keydown", onKeyDown, true);
   window.addEventListener("pointerdown", onDown, true);
   window.addEventListener("pointermove", onMove, {
     capture: true,

@@ -16,6 +16,7 @@
  */
 import { fxEvent } from "../audio/fx.ts";
 import { reducedMotion } from "./motion.ts";
+import { words } from "./touch.ts";
 import "./dialog.css";
 
 export interface DialogButton<T> {
@@ -109,7 +110,7 @@ function node<K extends keyof HTMLElementTagNameMap>(
   if (className !== "") n.className = className;
   for (const c of children) {
     if (c === null || c === undefined || c === false) continue;
-    n.append(c);
+    n.append(typeof c === "string" ? words(c) : c);
   }
   return n;
 }

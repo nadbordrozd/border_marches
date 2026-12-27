@@ -22,6 +22,7 @@ import {
 } from "../data/keywords.ts";
 import { el } from "./dom.ts";
 import { iconElement } from "./icons.ts";
+import { words } from "./touch.ts";
 import "./keywords.css";
 
 const SCHOOL_TONE: Readonly<Record<string, string>> = {
@@ -74,7 +75,7 @@ export function rulesText(
 ): HTMLElement {
   const node = el(
     options.tag ?? "span",
-    ...keywordNodes(text, options.hover ?? false),
+    ...keywordNodes(words(text), options.hover ?? false),
   );
   if (options.className) node.className = options.className;
   return node;
