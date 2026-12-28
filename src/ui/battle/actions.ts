@@ -193,7 +193,7 @@ function abilityActions(
       group: "stack",
       label: def.name,
       hotkey: "",
-      icon: { glyph: abilityGlyph(a) },
+      icon: abilityIcon(a),
       rule: actDef(def.act).text,
       usage,
       state: st,
@@ -205,16 +205,39 @@ function abilityActions(
   return out;
 }
 
-/** Glyphs for activated abilities without an icon of their own. */
-const ABILITY_GLYPHS: Readonly<Record<string, string>> = {
-  hurl: "⇶",
-  attend: "✦",
-  mesmerise: "◉",
-  bomb: "✹",
+/**
+ * The icon of each activated ability: the content icon that shows what it
+ * does (bead bzc.293; they drew text glyphs, most of them the same star).
+ * Patch Up, Tend and Siren Song are the abilities creatures have now; the
+ * others are read only by old battle saves.
+ */
+export const ABILITY_ICONS: Readonly<
+  Record<string, { readonly icon: IconKind; readonly id: string }>
+> = {
+  "patch-up": { icon: "ground", id: "wreck" },
+  tend: { icon: "artifact", id: "watering-can" },
+  "siren-song": { icon: "artifact", id: "mermaids-comb" },
+  hurl: { icon: "spell", id: "gust" },
+  attend: { icon: "condition", id: "heartened" },
+  mesmerise: { icon: "condition", id: "turned" },
+  "sugar-rush": { icon: "condition", id: "hastened" },
+  "reel-in": { icon: "spell", id: "tow-line" },
+  bomb: { icon: "spell", id: "set-off" },
+  lob: { icon: "spell", id: "broadside" },
+  stamp: { icon: "artifact", id: "notarys-seal" },
+  "cold-front": { icon: "spell", id: "cold-snap" },
+  "wind-up": { icon: "spell", id: "wind" },
+  extra: { icon: "spell", id: "quick-march" },
+  "takes-the-blame": { icon: "spell", id: "scapegoat" },
+  advance: { icon: "artifact", id: "iou-pad" },
+  tow: { icon: "spell", id: "tow-line" },
+  carry: { icon: "artifact", id: "the-bellhops-cap" },
+  breath: { icon: "spell", id: "wildfire" },
 };
 
-export function abilityGlyph(id: string): string {
-  return ABILITY_GLYPHS[id] ?? "✷";
+/** An activated ability's icon; the sword of the Attack stat if unlisted. */
+export function abilityIcon(id: string): ActionIcon {
+  return ABILITY_ICONS[id] ?? { icon: "stat", id: "attack" };
 }
 
 function shootHexAction(
@@ -236,7 +259,7 @@ function shootHexAction(
     group: "stack",
     label: `${def.name} a hex`,
     hotkey: "",
-    icon: { glyph: abilityGlyph(id) },
+    icon: abilityIcon(id),
     rule: def.description,
     usage: `Uses one of its shots (${s.shotsLeft} of ${s.creature.shots ?? 0} left). Aim at any hex, empty or not; to bomb an enemy, just click it.`,
     state: reason === null ? "ready" : s.shotsLeft <= 0 ? "used" : "blocked",

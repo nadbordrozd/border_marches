@@ -16,7 +16,12 @@ import {
 } from "../../core/battle/index.ts";
 import type { Hex, StackId } from "../../core/battle/index.ts";
 import type { BattleArt } from "./assets.ts";
-import { conditionIcon, groundIcon, shellMarkerIcon } from "./assets.ts";
+import {
+  conditionIcon,
+  groundIcon,
+  shellMarkerIcon,
+  unitImage,
+} from "./assets.ts";
 import {
   BADGE_SIZE,
   CHIP_DX,
@@ -496,8 +501,8 @@ function unitSprite(
   art: BattleArt,
   u: UnitView,
 ): { img: Sprite; left: number; top: number } | null {
-  const entry = art.units.get(u.creatureId);
-  if (!entry) return null;
+  const entry = unitImage(art.units, u.creatureId);
+  if (entry === null) return null;
   const flip = u.facing === "left";
   const img: Sprite = flip ? mirrored(entry.img) : entry.img;
   const f = entry.asset.feet;
@@ -549,14 +554,10 @@ function drawUnit(
   now: number,
   reduced: boolean,
 ): void {
-  const entry = art.units.get(u.creatureId);
+  const entry = unitImage(art.units, u.creatureId);
+  // Still loading (its file failed once): its count chip marks the hex.
+  if (entry === null) return;
   ctx.globalAlpha = u.alpha;
-  if (!entry) {
-    ctx.fillStyle = SIDE_COLORS[u.side].chip;
-    ctx.fillRect(Math.round(u.x - 14), Math.round(u.y - 40 - u.lift), 28, 40);
-    ctx.globalAlpha = 1;
-    return;
-  }
   const { asset } = entry;
   // Every creature's art faces right; a stack facing left is mirrored.
   const flip = u.facing === "left";

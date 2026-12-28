@@ -1619,6 +1619,9 @@
 {"at":"2026-12-27T15:14:05.834Z","set":"hero-turns","id":"weatherwitch-f","endpoint":"generate-8-rotations-v3","usd":0.01315445354912016}
 {"at":"2026-12-27T15:14:56.471Z","set":"hero-turns","id":"nutcracker-g","endpoint":"generate-8-rotations-v3","usd":0.0132135016851955}
 {"at":"2026-12-27T15:15:17.119Z","set":"hero-turns","id":"nutcracker-h","endpoint":"generate-8-rotations-v3","usd":0.012907463259167142}
+{"at":"2026-12-28T11:15:40.935Z","set":"strays","id":"shade-c","endpoint":"create-image-pixen","usd":0.006576337522930569}
+{"at":"2026-12-28T11:15:56.165Z","set":"strays","id":"shade-d","endpoint":"create-image-pixen","usd":0.006573012775844998}
+{"at":"2026-12-28T11:16:12.906Z","set":"strays","id":"shade-e","endpoint":"create-image-pixen","usd":0.005766417132483589}
 {"at":"2026-12-28T11:09:42.866Z","set":"hero-portraits","id":"wat-a","endpoint":"create-image-pixen","usd":0.006312049627304077}
 {"at":"2026-12-28T11:09:43.147Z","set":"hero-portraits","id":"wilhelmina-a","endpoint":"create-image-pixen","usd":0.006329142332077027}
 {"at":"2026-12-28T11:09:43.465Z","set":"hero-portraits","id":"aldous-a","endpoint":"create-image-pixen","usd":0.006345558060540093}

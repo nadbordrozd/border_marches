@@ -8,7 +8,7 @@
 
 import { engineSetupFromGame, getStack } from "../../core/battle/index.ts";
 import { Draft, Resolver } from "../../core/battle/resolve.ts";
-import { SEEDLING } from "../../core/magic/index.ts";
+import { HERMIT_CRAB, SEEDLING, SHADE } from "../../core/magic/index.ts";
 import type {
   BattleSetup as EngineBattleSetup,
   BattleState,
@@ -282,6 +282,54 @@ const SCENARIOS: Readonly<Record<string, Scenario>> = {
     decorate: (fx) => {
       fx.summon(SEEDLING, 12, { col: 3, row: 5 }, { side: "attacker" });
       fx.summon(SEEDLING, 12, { col: 11, row: 5 }, { side: "defender" });
+    },
+  },
+  // Art review (bead bzc.293): every creature that can join a battle, on
+  // both sides, beside the Restless who raise the Shades, and every kind of
+  // ground a battle can lay. `terrain=` shows it on another ground.
+  joined: {
+    terrain: "wasteland",
+    attacker: {
+      faction: "undead",
+      heroName: "Morwen Ashe",
+      stacks: [
+        ["skeleton", 30, 2, 1],
+        ["banshee", 6, 2, 3],
+        ["gravecaller", 5, 2, 9],
+      ],
+    },
+    defender: {
+      faction: null,
+      heroName: null,
+      stacks: [["squire", 20, 12, 1]],
+    },
+    decorate: (fx) => {
+      for (const [creature, row] of [
+        [SHADE, 5],
+        [SEEDLING, 7],
+        [HERMIT_CRAB, 9],
+      ] as const) {
+        fx.summon(creature, 12, { col: 4, row }, { side: "attacker" });
+        fx.summon(creature, 12, { col: 10, row }, { side: "defender" });
+      }
+      (
+        [
+          "corpse",
+          "bones",
+          "wreck",
+          "sweets",
+          "fire",
+          "brambles",
+          "mist",
+        ] as const
+      ).forEach((kind, i) =>
+        fx.addGround({
+          hex: { col: 4 + i, row: 2 },
+          kind,
+          size: 5,
+          clock: null,
+        }),
+      );
     },
   },
   // Tap controls (tests/ui/tablet-check.mjs, bead bzc.285), opened with

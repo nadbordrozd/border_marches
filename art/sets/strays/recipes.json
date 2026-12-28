@@ -3,7 +3,7 @@
   "bead": "border_marches-bzc.14",
   "class": "units",
   "exploration": false,
-  "_doc": "The v0.2 strays, caretakers and summons that no Pulp Wars sprite fits (docs/design/CONTENT_CREATURES.md); the reused ones are byte-identical imports listed in docs/art/IMPORTED_FROM_PULP_WARS.md. Neutral creatures belong to no faction, so their colours avoid the three faction signatures (Realm crimson with gold-yellow, Restless near-black with violet, Horde lime with hazard yellow); every colour is in the subject. Figures use the unit class; the pumpkin and the seedling use the Pulp Wars creature class (no weapon, no clothes). Small creatures are generated small and padded bottom-centred into 56x80. Faces south-east, never mirrored. Recipes are never edited after generation: add a new id (new seed) instead.",
+  "_doc": "The v0.2 strays, caretakers and summons that no Pulp Wars sprite fits (docs/design/CONTENT_CREATURES.md); the reused ones are byte-identical imports listed in docs/art/IMPORTED_FROM_PULP_WARS.md. Neutral creatures belong to no faction, so their colours avoid the three faction signatures (Realm crimson with gold-yellow, Restless near-black with violet, Horde lime with hazard yellow); every colour is in the subject. Figures use the unit class; the pumpkin and the seedling use the Pulp Wars creature class (no weapon, no clothes). Small creatures are generated small and padded bottom-centred into 56x80. Faces south-east, never mirrored. Recipes are never edited after generation: add a new id (new seed) instead. The Shade is the exception since bead bzc.293: the Restless raise it, so it wears their violet.",
   "shared": {
     "piece": {
       "outline": "single color black outline",
@@ -266,6 +266,54 @@
       },
       "subject": "Remove all ground: erase the isometric block of soil, grass and snow under the spirit, leaving that area transparent, so the spirit floats on a transparent background with nothing at all under it. Keep the spirit, its colours, the curly tail, the thick black outline and the art style exactly the same.",
       "notes": "Ground-removal edit of shade-b#0."
+    },
+    {
+      "id": "shade-c",
+      "concept": "SHADE",
+      "width": 48,
+      "height": 72,
+      "options": "@piece",
+      "fragments": [
+        "style",
+        "camera-three-quarter",
+        "light-south-west"
+      ],
+      "negative": "ground, floor, soil, grass, puddle, base, shadow on the ground, legs, feet, weapon, staff, lantern, skull face, bones, ears, tail, animal, smile, white cream robe",
+      "seed": 54611,
+      "subject": "Subject: Shade, one small chunky cute ghost of the undead hovering in the air: a floating hooded shroud in pale icy lilac and pale blue, a big round hood about half of its height, a black hollow inside the hood with two big glowing violet eyes, two short ghostly sleeves reaching forward to the right, the shroud tapers down into a ragged wispy hem that ends in one curling wisp; no legs and no feet; solid opaque colours, thick single-colour black outline; the tip of the wisp is the lowest thing in the image.",
+      "notes": "Bead bzc.293: the Shade is what the Restless raise, and shade-b read as a grey smiling imp beside them: a hooded ghost in their colours (near-black hollow, violet eyes), its body pale so it reads on dark grounds."
+    },
+    {
+      "id": "shade-d",
+      "concept": "SHADE",
+      "width": 48,
+      "height": 72,
+      "options": "@piece",
+      "fragments": [
+        "style",
+        "camera-three-quarter",
+        "light-south-west"
+      ],
+      "negative": "ground, floor, soil, grass, puddle, base, shadow on the ground, legs, feet, weapon, staff, lantern, skull face, bones, ears, tail, animal, smile, white cream robe",
+      "seed": 54612,
+      "subject": "Subject: Shade, a classic bedsheet-like phantom raised by a necromancer, small, chunky and spooky-cute, floating in the air: a big round head and shoulders covered by a tattered glowing pale violet-blue burial shroud, dark violet shadow folds, two big round black eye holes with bright violet sparks in them and a small open wailing mouth, both arms raised under the cloth to scare, the bottom of the shroud torn into three wavy wisps; no legs and no feet; solid opaque colours, thick single-colour black outline.",
+      "notes": "Bead bzc.293: the Shade is what the Restless raise, and shade-b read as a grey smiling imp beside them: a hooded ghost in their colours (near-black hollow, violet eyes), its body pale so it reads on dark grounds."
+    },
+    {
+      "id": "shade-e",
+      "concept": "SHADE",
+      "width": 48,
+      "height": 72,
+      "options": "@piece",
+      "fragments": [
+        "style",
+        "camera-three-quarter",
+        "light-south-west"
+      ],
+      "negative": "ground, floor, soil, grass, puddle, base, shadow on the ground, legs, feet, weapon, staff, lantern, skull face, bones, ears, tail, animal, smile, white cream robe",
+      "seed": 54613,
+      "subject": "Subject: Shade, one hovering spectre, small and chunky with a big head: a deep violet hood and ragged cape, a pale glowing blue-white ghost face with two bright violet eyes, pale glowing ghost hands stretched out like claws, and a pale blue-white misty body that streams away into a single wavy wisp instead of legs; solid opaque colours, thick single-colour black outline; the tip of the wisp is the lowest thing in the image.",
+      "notes": "Bead bzc.293: the Shade is what the Restless raise, and shade-b read as a grey smiling imp beside them: a hooded ghost in their colours (near-black hollow, violet eyes), its body pale so it reads on dark grounds."
     }
   ],
   "outputs": [
@@ -554,7 +602,7 @@
     },
     {
       "path": "public/assets/units/stray-shade.png",
-      "from": "shade-b-clean#0",
+      "from": "shade-e#0",
       "steps": [
         {
           "op": "pad",
@@ -568,7 +616,7 @@
     },
     {
       "path": "public/assets/portraits/stray-shade.png",
-      "from": "shade-b-clean#0",
+      "from": "shade-e#0",
       "steps": [
         {
           "op": "crop",

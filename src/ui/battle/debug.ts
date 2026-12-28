@@ -24,6 +24,8 @@
  *                  hero's Command and item act (scenarios.ts);
  *                  scenario=touch|last-blow with steps=0&active=a0 is the
  *                  tablet check's (tests/ui/tablet-check.mjs)
+ *                  scenario=joined shows every creature that can join a
+ *                  battle and every ground kind; terrain= sets its ground
  *   active=a2      hand the turn to that stack
  *   do=steps       a screenshot script, e.g. do=key:1;hover:d0 (runScript)
  *   armies=humans,undead   a faction battle with heroes (debug-armies.ts);
@@ -500,7 +502,9 @@ export function startBattleDebug(route: Route): void {
           terrain === undefined ? undefined : battleGround(terrain),
         );
   const base =
-    sc?.game ??
+    (sc !== null && terrain !== undefined
+      ? { ...sc.game, terrain }
+      : sc?.game) ??
     naval ??
     factionBattleSetup(
       p,

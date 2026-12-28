@@ -89,7 +89,7 @@ export const UNIT_OPAQUE_TOP: Readonly<Record<string, number>> = {
   "stray-prize-pumpkin": 6,
   "stray-seedling": 26,
   "stray-sexton": 6,
-  "stray-shade": 11,
+  "stray-shade": 13,
   "stray-whipping-boy": 15,
   swordsman: 4,
   "undead-banshee": 9,

@@ -123,6 +123,10 @@ export const CREATURE_MELEE: Readonly<Record<string, MeleeStyle>> = {
   hammerhead: "bite",
   "sea-serpent": "bite",
   kraken: "bash",
+  // Summons
+  seedling: "bash",
+  shade: "claw",
+  "hermit-crab": "bite",
 };
 
 export function meleeStyle(creatureId: string): MeleeStyle {

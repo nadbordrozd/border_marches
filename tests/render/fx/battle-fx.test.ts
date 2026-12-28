@@ -23,8 +23,11 @@ import type {
   BattleState,
   Hex,
 } from "../../../src/core/battle/index.ts";
-import { registerSpells } from "../../../src/core/magic/index.ts";
-import { BATTLE_SPELLS } from "../../../src/core/magic/index.ts";
+import {
+  BATTLE_SPELLS,
+  SUMMONED_CREATURES,
+  registerSpells,
+} from "../../../src/core/magic/index.ts";
 import {
   CREATURES,
   creatureAbilities,
@@ -91,12 +94,17 @@ describe("projectiles", () => {
 
 describe("blows, areas and abilities", () => {
   it("gives every creature a melee style", () => {
-    for (const id of Object.keys(CREATURES)) {
+    // The summoned creatures too (bead bzc.293).
+    const fighters = [
+      ...Object.keys(CREATURES),
+      ...Object.keys(SUMMONED_CREATURES),
+    ];
+    for (const id of fighters) {
       expect(CREATURE_MELEE[id], id).toBeDefined();
       expect(MELEE_STYLES).toContain(CREATURE_MELEE[id]);
     }
     for (const id of Object.keys(CREATURE_MELEE))
-      expect(Object.hasOwn(CREATURES, id), id).toBe(true);
+      expect(fighters, id).toContain(id);
   });
 
   it("draws the area of every area attack a creature has", () => {

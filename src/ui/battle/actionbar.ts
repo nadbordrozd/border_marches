@@ -34,10 +34,15 @@ export function actionIcon(icon: ActionIcon): HTMLElement {
     g.setAttribute("aria-hidden", "true");
     return g;
   }
-  return iconElement(icon.icon, icon.id, {
+  const e = iconElement(icon.icon, icon.id, {
     className: "bm-act-icon",
     framed: false,
   });
+  // The button's own card names the action; the icon may be borrowed (Tend
+  // shows the Watering Can), so its name would mislead.
+  e.removeAttribute("title");
+  e.querySelector("img")?.setAttribute("alt", "");
+  return e;
 }
 
 const GROUP_NAMES = {

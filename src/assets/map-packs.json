@@ -2,8 +2,8 @@
  "files": {
   "common": {
    "path": "assets/packed/common.webp",
-   "hash": "4eada6f6e7",
-   "bytes": 976650,
+   "hash": "c73691680e",
+   "bytes": 978160,
    "sprites": {
     "candy-hamlet-3x2": [ 0, 0, 240, 184 ],
     "candy-palace-3x2": [ 240, 0, 240, 184 ],

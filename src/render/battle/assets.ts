@@ -2,7 +2,12 @@
  * Image loading for the battle screen and the choice of art per obstacle.
  */
 
-import { heroArt, namedHeroPortrait, unitArt } from "../../assets/unit-art.ts";
+import {
+  heroArt,
+  namedHeroPortrait,
+  unitArt,
+  unitPortrait,
+} from "../../assets/unit-art.ts";
 import { battleScenery } from "../../assets/battle-scenery.ts";
 import { battleTownLook } from "../../assets/battle-towns.ts";
 import type { BattleTownLook } from "../../assets/battle-towns.ts";
@@ -24,7 +29,6 @@ import type { TownImages } from "./town.ts";
 import {
   FOREST_SETS,
   GROUND_TEXTURES,
-  assetByKey,
   assetUrl,
   mountainPieces,
 } from "../../assets/manifest.ts";
@@ -35,6 +39,7 @@ import type {
 } from "../../assets/manifest.ts";
 import type { Terrain } from "../../core/map/types.ts";
 import { conditionKindIds, hexIndex } from "../../core/battle/index.ts";
+import { SUMMONED_CREATURES } from "../../core/magic/index.ts";
 import type { Hex } from "../../core/battle/index.ts";
 import { hashInts } from "../../core/rng.ts";
 import { MARKER_ICONS, iconFor } from "../../assets/icons.ts";
@@ -178,12 +183,21 @@ export function loadImage(
     p = new Promise((resolve, reject) => {
       const img = new Image();
       img.onload = () => resolve(img);
-      img.onerror = () => reject(new Error(`cannot load ${url}`));
+      img.onerror = () => {
+        // A failed file may be asked for again.
+        cache.delete(url);
+        reject(new Error(`cannot load ${url}`));
+      };
       img.src = url;
     });
     cache.set(url, p);
   }
   return p;
+}
+
+/** URL of a creature's 48x48 portrait (the queue, cards, the result). */
+export function creaturePortraitUrl(creatureId: string): string {
+  return assetUrl(unitPortrait(creatureId), baseUrl());
 }
 
 /** The battle ground for a map terrain (water never hosts a battle). */
@@ -198,6 +212,46 @@ export function battleGround(terrain: Terrain): GroundTerrain {
  */
 export function unitAssetFor(creatureId: string): UnitAsset {
   return unitArt(creatureId);
+}
+
+/** A creature's sprite, loaded. */
+export interface UnitImage {
+  readonly img: HTMLImageElement;
+  readonly asset: UnitAsset;
+}
+
+/**
+ * Every creature a battle may draw: the armies' own and the ones that can
+ * join while it is fought ({@link SUMMONED_CREATURES}: Seedlings, Shades,
+ * Hermit Crabs), on either side. A creature raised from remains fell in this
+ * battle, so it is one of the armies' (bead bzc.293).
+ */
+export function battleCreatureIds(armies: readonly string[]): string[] {
+  return [...new Set([...armies, ...Object.keys(SUMMONED_CREATURES)])];
+}
+
+/** Sprites asked for after their battle opened, by creature id. */
+const lateUnits = new Map<string, UnitImage | null>();
+
+/**
+ * The sprite of a creature on the field, or null while it loads. The battle
+ * loads every creature of {@link battleCreatureIds} before it opens; one that
+ * is missing all the same (its file failed) is asked for here once more.
+ */
+export function unitImage(
+  units: ReadonlyMap<string, UnitImage>,
+  id: string,
+): UnitImage | null {
+  const have = units.get(id) ?? lateUnits.get(id);
+  if (have !== undefined) return have;
+  if (typeof Image === "undefined") return null;
+  lateUnits.set(id, null);
+  const asset = unitArt(id);
+  void loadImage(asset).then(
+    (img) => void lateUnits.set(id, { img, asset }),
+    () => {},
+  );
+  return null;
 }
 
 /**
@@ -285,15 +339,12 @@ export interface BattleArt {
   readonly land?: HTMLImageElement;
   /** A sea layout's look (render/battle/naval.ts); absent on land. */
   readonly naval?: NavalArt;
-  readonly units: ReadonlyMap<
-    string,
-    { img: HTMLImageElement; asset: UnitAsset }
-  >;
+  /** Every creature that fights or may join ({@link battleCreatureIds}). */
+  readonly units: ReadonlyMap<string, UnitImage>;
   readonly obstacles: ReadonlyMap<
     number,
     { img: HTMLImageElement; art: ObstacleArt }
   >;
-  readonly portraits: ReadonlyMap<string, string>;
   /**
    * The terrain's backdrop, decals and side scenery (bead bzc.224), a sea
    * layout's naval scene (bead bzc.229), or absent: a land terrain
@@ -548,6 +599,7 @@ async function loadNavalImages(): Promise<NavalImages> {
 export async function loadBattleArt(
   terrain: GroundTerrain,
   seed: number,
+  /** The armies' creatures; those that may join later are added here. */
   creatureIds: readonly string[],
   obstacles: readonly Hex[],
   /** A sea layout: its look, and a pier's land terrain. */
@@ -566,11 +618,13 @@ export async function loadBattleArt(
     preloadGroundIcons(GROUND_ICON_KINDS),
     preloadConditionIcons(conditionKindIds()),
   ]);
-  const unitEntries = await Promise.all(
-    [...new Set(creatureIds)].map(async (id) => {
+  const units = new Map<string, UnitImage>();
+  await Promise.all(
+    battleCreatureIds(creatureIds).map(async (id) => {
       const asset = unitArt(id);
-      const img = await loadImage(asset);
-      return [id, { img, asset }] as const;
+      const img = await loadImage(asset).catch(() => null);
+      // A failed sprite must not stop the battle: unitImage asks again.
+      if (img !== null) units.set(id, { img, asset });
     }),
   );
   // A pier's rocks stand on its land half: that terrain's obstacles.
@@ -582,13 +636,6 @@ export async function loadBattleArt(
       return [hexIndex(h), { img, art }] as const;
     }),
   );
-  const portraits = new Map<string, string>();
-  for (const id of creatureIds) {
-    const asset = unitArt(id);
-    portraits.set(id, assetUrl(assetByKey(asset.portrait), baseUrl()));
-  }
-  const units = new Map<string, { img: HTMLImageElement; asset: UnitAsset }>();
-  for (const [id, entry] of unitEntries) units.set(id, entry);
   await iconsP;
   const water = naval ? waterTile() : null;
   const land = landP ? await landP : undefined;
@@ -624,6 +671,5 @@ export async function loadBattleArt(
     ...(dressed ? { naval: dressed } : {}),
     units,
     obstacles: new Map(obstacleEntries),
-    portraits,
   };
 }

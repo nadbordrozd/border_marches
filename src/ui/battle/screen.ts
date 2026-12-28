@@ -54,6 +54,7 @@ import { battleCue, victoryCue } from "../../audio/cues.ts";
 import { playSound } from "../../audio/sound.ts";
 import {
   battleGround,
+  creaturePortraitUrl,
   heroPortraitUrl,
   loadBattleArt,
 } from "../../render/battle/assets.ts";
@@ -2561,16 +2562,11 @@ class BattleScreen {
     );
     t.dataset["flip"] = e.key;
     t.setAttribute("aria-label", `${e.name} ${e.count}`);
-    const src = this.art?.portraits.get(e.creatureId);
-    if (src) {
-      const img = el("img", "bm-q-img");
-      img.src = src;
-      img.alt = "";
-      img.draggable = false;
-      t.append(img);
-    } else {
-      t.append(el("span", "bm-q-img bm-q-letter", e.name.slice(0, 1)));
-    }
+    const img = el("img", "bm-q-img");
+    img.src = creaturePortraitUrl(e.creatureId);
+    img.alt = "";
+    img.draggable = false;
+    t.append(img);
     t.append(el("span", "bm-q-count", queueCount(e.count)));
     setTip(t, () => this.queueCard(e));
     t.addEventListener("pointerenter", () => {
@@ -2629,13 +2625,9 @@ class BattleScreen {
       cell.append(el("b", "", st.value));
       stats.append(cell);
     }
-    const src = this.art?.portraits.get(stack.creature.id);
-    let icon: HTMLImageElement | undefined;
-    if (src) {
-      icon = el("img", "bm-q-card-img");
-      icon.src = src;
-      icon.alt = "";
-    }
+    const icon = el("img", "bm-q-card-img");
+    icon.src = creaturePortraitUrl(stack.creature.id);
+    icon.alt = "";
     return tipCard(
       `${info.title} \u00d7${info.count}`,
       [
@@ -2651,7 +2643,7 @@ class BattleScreen {
           "Click to find it on the field; right-click it there for the full card.",
         ),
       ],
-      { subtitle: `${whose} \u00b7 ${when}`, ...(icon ? { icon } : {}) },
+      { subtitle: `${whose} \u00b7 ${when}`, icon },
     );
   }
 
@@ -3565,13 +3557,10 @@ class BattleScreen {
     box.replaceChildren();
     box.className = `bm-info bm-${info.side}`;
     const head = el("div", "bm-info-head");
-    const src = this.art?.portraits.get(stack.creature.id);
-    if (src) {
-      const img = el("img", "bm-portrait");
-      img.src = src;
-      img.alt = "";
-      head.append(img);
-    }
+    const img = el("img", "bm-portrait");
+    img.src = creaturePortraitUrl(stack.creature.id);
+    img.alt = "";
+    head.append(img);
     const title = el("div", "");
     title.append(
       el("div", "bm-info-title", `${info.title} ×${info.count}`),
@@ -3719,13 +3708,10 @@ class BattleScreen {
       );
       for (const r of losses[side]) {
         const row = el("div", "bm-result-row");
-        const src = this.art?.portraits.get(r.creature);
-        if (src) {
-          const img = el("img", "bm-portrait");
-          img.src = src;
-          img.alt = "";
-          row.append(img);
-        }
+        const img = el("img", "bm-portrait");
+        img.src = creaturePortraitUrl(r.creature);
+        img.alt = "";
+        row.append(img);
         const def = getCreature(r.creature);
         row.append(
           el("span", "", r.lost === 1 ? def.name : def.plural),

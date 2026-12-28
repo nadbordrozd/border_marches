@@ -380,8 +380,20 @@ bead's worktree (`lostworld-vs-deepforge-busts.png`, `lineup-mounted.png`,
 | No faction prompt layer; colours in each subject | The 2000-character description cap, as for the Chieftain |
 | Strays avoid the three faction signatures | They belong to nobody; each has its own colours |
 | Small creatures generated small and padded | LESSONS 4.1: Pixen fills its canvas; tier 1 strays, the Squire and the summons read smaller |
-| The Shade is new rather than a reused zombie or wight | A hovering shadow matches Fade (mist on death); the zombie and wight stay free |
+| The Shade is new rather than a reused zombie or wight | A hovering spirit matches Fade (mist on death); the zombie and wight stay free |
+| The Shade was redrawn (`shade-e#0`, bead bzc.293): a hooded violet spectre with a pale face, hands and wisp | Only the Restless raise it, so it wears their violet, and the pale parts read as a ghost on every ground; the first one was a smiling grey imp that belonged to nobody |
 | Ground plates removed by edits, not re-rolls | Edits keep the accepted design (Newsie, Loan Shark, Shade) |
+
+## Creatures that join a battle
+
+A battle loads the sprites of `battleCreatureIds` (`src/render/battle/assets.ts`):
+both armies' creatures and every one of `SUMMONED_CREATURES` (Seedling, Shade,
+Hermit Crab). A new summon goes into that table and needs a sprite, a portrait
+and a blow in `CREATURE_MELEE`. `tests/render/battle/battle-art.test.ts` casts
+every page and item and fails when a creature joins that is not loaded, or when
+a creature, condition, ground, page, item or ability button has no art of its
+own. `?view=battle&scenario=joined&terrain=<ground>` shows the three summons on
+both sides and every ground mark.
 
 ## Review evidence
 

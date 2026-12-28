@@ -126,7 +126,7 @@ const UNIT_ROWS: readonly Row[] = [
   ["stray-prize-pumpkin", "neutral", 72, 88, [80, 18, 60, 17, 60]],
   ["stray-beanstalk-giant", "neutral", 88, 104, [96, 26, 65, 16, 66]],
   ["stray-seedling", "neutral", 56, 80, [77, 19, 38, 10, 43]],
-  ["stray-shade", "neutral", 56, 80, [60, 12, 36, 9, 44]],
+  ["stray-shade", "neutral", 56, 80, [75, 8, 27, 7, 38]],
   // Sea guardians and the summoned Hermit Crab: new (set sea-units, bead
   // bzc.157, docs/design/NAVAL.md section 10.2). The Jellyfish, the Giant
   // Crab and the Hermit Crab are small takes padded bottom-centred into

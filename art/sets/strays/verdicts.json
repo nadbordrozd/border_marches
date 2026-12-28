@@ -123,5 +123,20 @@
     "verdict": "REJECTED",
     "notes": "same edit, a slightly softer outline than #0; #0 kept",
     "at": "2026-11-24T23:14:03.841Z"
+  },
+  "shade-e#0": {
+    "verdict": "ACCEPTED",
+    "notes": "a hooded spectre in the Restless's violet, pale face, hands and wisp read on light and dark, faces south-east, distinct from the Banshee",
+    "at": "2026-12-28T11:16:40.473Z"
+  },
+  "shade-c#0": {
+    "verdict": "REJECTED",
+    "notes": "hood reads as a space helmet, faces the viewer",
+    "at": "2026-12-28T11:16:40.846Z"
+  },
+  "shade-d#0": {
+    "verdict": "REJECTED",
+    "notes": "faces the viewer with arms up, not south-east; a bedsheet, no Restless colours",
+    "at": "2026-12-28T11:16:41.217Z"
   }
 }
