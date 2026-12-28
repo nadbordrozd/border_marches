@@ -47,6 +47,7 @@
  * volcanic ground, and their bridges are of stone.
  */
 import { CELL_PX } from "../../assets/manifest";
+import { artFor, PICKUP_LIFT } from "../../assets/object-art";
 import { lakeShores } from "../../core/map/lakes";
 import type { GroundTerrain } from "../../assets/manifest";
 import { TERRAINS, objectBounds } from "../../core/map/types";
@@ -812,9 +813,11 @@ export function groundPatches(
   for (const obj of objects) {
     if (!PATCH_KINDS.has(obj.kind)) continue;
     const b = objectBounds(obj);
+    // A pickup among them (a campfire) is raised, its earth with it.
+    const pickup = artFor(String(obj.data["type"] ?? ""))?.seat === "pickup";
     out.push({
       cx: (b.x + b.w / 2) * CELL,
-      cy: (b.y + b.h) * CELL - 0.32 * b.h * CELL,
+      cy: (b.y + b.h - 0.32 * b.h) * CELL - (pickup ? PICKUP_LIFT : 0),
       rx: 0.42 * b.w * CELL + 6,
       ry: 0.24 * b.h * CELL + 6,
     });

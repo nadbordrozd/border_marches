@@ -45,6 +45,7 @@ import {
   UNIT_ASSETS,
 } from "../../assets/manifest";
 import type { UnitAsset } from "../../assets/manifest";
+import { objectCells } from "../../core/map/types";
 import type { GameMap, MapObject } from "../../core/map/types";
 import type { MapAssets, Surface } from "./assets";
 import { context2d, createSurface } from "./assets";
@@ -126,12 +127,16 @@ import {
 } from "./decorations";
 import type { PlacedDecoration } from "./decorations";
 import {
+  atBuilding,
   compareEntries,
   decorationEntries,
   groundOf,
   objectEntries,
+  overFog,
   ownerFlagEntry,
+  raisedOver,
   unitEntry,
+  unitLift,
 } from "./scene";
 import type { SceneEntry, SpriteOp } from "./scene";
 import { OWNER_FLAG } from "../../assets/owner-flag";
@@ -321,6 +326,12 @@ export interface MapView {
   cellToScreen(x: number, y: number): { x: number; y: number };
   /** The cell under canvas CSS pixel (sx, sy), or null off the map. */
   screenToCell(sx: number, sy: number): Cell | null;
+  /**
+   * The cell a pointer at a canvas point means (bead bzc.291): the cell
+   * under it, or the one below when the point is on the body of a unit or
+   * a pickup standing there and the cell itself shows nothing.
+   */
+  pickCell(sx: number, sy: number): Cell | null;
   onHover(callback: (cell: Cell | null) => void): void;
   onClick(callback: (cell: Cell, event: PointerEvent) => void): void;
   /** Draws a frame now. */
@@ -354,6 +365,11 @@ export interface MapView {
   flagPoint(x: number, y: number): { x: number; y: number } | null;
   /** Revealed fog fades out instead of vanishing (false: snaps). */
   setFogFade(on: boolean): void;
+  /**
+   * How far above its anchored seat a hero is drawn, world pixels (bead
+   * bzc.291); 0 at a building's door or afloat. Effects at a hero add it.
+   */
+  heroLift(id: string): number;
   /** World pixel of a cell's centre. */
   cellCentre(x: number, y: number): { x: number; y: number };
   /**
@@ -833,8 +849,14 @@ export function createMapView(
   // Motion (bead bzc.26): the fog being faded out, hero offsets, effects.
   let fadingFog: Map<string, Chunk> | null = null;
   let fogFadeStart = 0;
+  /** What was explored before the fade in progress (null: everything). */
+  let fogFadeFrom: Uint8Array | null = null;
+  /** Reused surfaces for the pieces shown whole over the fog's edge. */
+  const cutouts: Surface[] = [];
   let fogFade = true;
   const heroOffsets = new Map<string, { dx: number; dy: number }>();
+  /** The pixels of the units pointed at, read once each (pickCell). */
+  const unitRasters = new Map<string, Raster | null>();
   const flagRaises = new Map<string, number>();
   const fx = new FxField(400);
   let animating = false;
@@ -973,6 +995,24 @@ export function createMapView(
     return placeholderSprite(drawn);
   };
 
+  /** A hero's sprite: turned the way it looks. */
+  const heroUnit = (hero: MapHero): UnitAsset => {
+    const key = hero.unit ?? DEFAULT_HERO;
+    const turned = turnedKey(key, hero.facing ?? DEFAULT_FACING);
+    return (
+      HERO_TURN_ASSETS.find((u) => u.key === turned) ??
+      HERO_ASSETS.find((u) => u.key === key) ??
+      UNIT_ASSETS.find((u) => u.key === key) ??
+      (HERO_ASSETS[0] as UnitAsset)
+    );
+  };
+
+  /** How far a hero on `cell` is raised onto the units' ground line. */
+  const liftAt = (hero: MapHero, cell: Cell): number =>
+    hero.afloat === true || atBuilding(objects, cell.x, cell.y)
+      ? 0
+      : unitLift(heroUnit(hero));
+
   const rebuildForeground = (): void => {
     // The ground lookup serves both the sea monsters (bzc.201) and the
     // mines' biome looks (bzc.200).
@@ -1009,14 +1049,10 @@ export function createMapView(
       entries.push(...shipEntries(art, ship.x, ship.y, ship.heroId, flag));
     }
     for (const hero of heroes) {
-      const key = hero.unit ?? DEFAULT_HERO;
-      const turned = turnedKey(key, hero.facing ?? DEFAULT_FACING);
-      const unit =
-        HERO_TURN_ASSETS.find((u) => u.key === turned) ??
-        HERO_ASSETS.find((u) => u.key === key) ??
-        UNIT_ASSETS.find((u) => u.key === key) ??
-        (HERO_ASSETS[0] as UnitAsset);
-      const e = unitEntry(unit, hero.x, hero.y, { objectId: hero.id });
+      const e = unitEntry(heroUnit(hero), hero.x, hero.y, {
+        objectId: hero.id,
+        anchored: liftAt(hero, hero) === 0,
+      });
       // Afloat: the ship art's own captain stands in for the hero (NAVAL
       // 10.1); the placeholder shows it on its deck.
       if (hidden.has(hero.id)) continue;
@@ -1163,6 +1199,22 @@ export function createMapView(
     );
     images.set(s.key, surface);
     return surface;
+  };
+
+  /** Whether a unit's sprite, drawn 1:1, covers a world pixel. */
+  const opaqueAt = (s: SpriteOp, wx: number, wy: number): boolean => {
+    const px = Math.floor(wx - s.dx);
+    const py = Math.floor(wy - s.dy);
+    if (px < 0 || py < 0 || px >= s.sw || py >= s.sh) return false;
+    let raster = unitRasters.get(s.key);
+    if (raster === undefined) {
+      raster = rasterOf(s.key);
+      unitRasters.set(s.key, raster);
+    }
+    return (
+      raster !== null &&
+      (raster.data[(py * raster.width + px) * 4 + 3] ?? 0) > 0
+    );
   };
 
   const drawSprites = (ctx: Context, e: SceneEntry): void => {
@@ -1758,19 +1810,85 @@ export function createMapView(
    * The heroes' pennants (owner flags are sprites, bead bzc.146). A hero
    * aboard has none: its ship's flag shows the owner (bead bzc.192).
    */
-  const drawFlags = (ctx: Context): void => {
+  const drawFlags = (ctx: Context, only?: ReadonlySet<string>): void => {
     for (const h of heroes) {
+      if (only !== undefined && !only.has(h.id)) continue;
       if (h.colour === undefined || !isExplored(h.x, h.y)) continue;
       if (flaggedAboard.has(h.id)) continue;
       const off = heroOffsets.get(h.id);
       drawPennant(
         ctx,
         h.x * CELL + CELL / 2 + 12 + (off?.dx ?? 0),
-        h.y * CELL + 10 + (off?.dy ?? 0),
+        h.y * CELL + 10 - liftAt(h, h) + (off?.dy ?? 0),
         h.colour,
         20,
       );
     }
+  };
+
+  /**
+   * Whatever is raised beside the fog (bead bzc.291), cut out of the frame
+   * before the fog is laid over it: the frame's own pixels inside each
+   * outline, so what stands in front of a piece still hides it and nothing
+   * of the unexplored cells shows. Returns a function that puts back the
+   * pieces a mask explored, with their pennants.
+   */
+  const cutOverFog = (
+    ctx: Context,
+    shown: readonly SceneEntry[],
+    left: number,
+    top: number,
+    scale: number,
+  ): ((mask?: Uint8Array) => void) => {
+    if (map === null) return () => undefined;
+    const { width, height } = map;
+    const before = fadingFog === null ? null : fogFadeFrom;
+    const wasExplored = (x: number, y: number): boolean =>
+      before === null || before[y * width + x] !== 0;
+    const pieces = shown
+      .filter(
+        (e) =>
+          overFog(e, isExplored, width, height) ||
+          (before !== null && overFog(e, wasExplored, width, height)),
+      )
+      .map((e, i) => {
+        const off =
+          e.objectId === undefined ? undefined : heroOffsets.get(e.objectId);
+        const dx = left + (off?.dx ?? 0) * scale;
+        const dy = top + (off?.dy ?? 0) * scale;
+        const x = Math.floor(dx + e.x0 * scale);
+        const y = Math.floor(dy + e.y0 * scale);
+        const w = Math.ceil((e.x1 - e.x0) * scale) + 2;
+        const h = Math.ceil((e.y1 - e.y0) * scale) + 2;
+        let surface = cutouts[i];
+        if (surface === undefined || surface.width < w || surface.height < h) {
+          surface = createSurface(w, h);
+          cutouts[i] = surface;
+        }
+        const c = context2d(surface);
+        c.setTransform(1, 0, 0, 1, 0, 0);
+        c.globalCompositeOperation = "source-over";
+        c.clearRect(0, 0, surface.width, surface.height);
+        c.setTransform(scale, 0, 0, scale, dx - x, dy - y);
+        c.imageSmoothingEnabled = !isWhole(scale);
+        drawSprites(c, e);
+        c.setTransform(1, 0, 0, 1, 0, 0);
+        c.globalCompositeOperation = "source-in";
+        c.drawImage(canvas, -x, -y);
+        return { e, surface, x, y, w, h };
+      });
+    return (mask) => {
+      const back = pieces.filter(
+        ({ e }) => mask === undefined || mask[e.row * width + e.col] !== 0,
+      );
+      if (back.length === 0) return;
+      ctx.save();
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      for (const { surface, x, y, w, h } of back)
+        ctx.drawImage(surface, 0, 0, w, h, x, y, w, h);
+      ctx.restore();
+      drawFlags(ctx, new Set(back.map(({ e }) => e.objectId ?? "")));
+    };
   };
 
   /** Renders every frame while something moves; stops when all is still. */
@@ -1805,7 +1923,11 @@ export function createMapView(
     const count = monster.data["count"];
     const text = typeof count === "number" ? String(count) : "?";
     const x = cell.x * CELL + CELL / 2;
-    const y = cell.y * CELL + CELL - 6;
+    // On the monster's feet; at sea they are lower in the cell.
+    const lift =
+      foreground.find((e) => e.objectId === monster.id && e.lift !== undefined)
+        ?.lift ?? 0;
+    const y = cell.y * CELL + CELL - 6 - lift;
     ctx.font = "bold 12px Georgia, serif";
     const w = Math.max(22, ctx.measureText(text).width + 12);
     ctx.fillStyle = "rgba(20, 16, 10, 0.85)";
@@ -2244,12 +2366,14 @@ export function createMapView(
     drawTargets(ctx, now);
     drawFx(ctx, fx, now);
     if (explored !== null) {
+      const putBack = cutOverFog(ctx, shown, ox * dpr, oy * dpr, scale);
       for (let cy = r0; cy <= r1; cy += 1)
         for (let cx = c0; cx <= c1; cx += 1) {
           const chunk = fogChunkAt(cx, cy);
           if (chunk.surface !== null)
             ctx.drawImage(chunk.surface, cx * CHUNK_PX, cy * CHUNK_PX);
         }
+      putBack();
       // The fog as it was, fading out over the new fog (a reveal).
       const k = (now - fogFadeStart) / FOG_FADE_MS;
       if (fadingFog !== null && k < 1) {
@@ -2261,6 +2385,8 @@ export function createMapView(
               ctx.drawImage(chunk.surface, cx * CHUNK_PX, cy * CHUNK_PX);
           }
         ctx.globalAlpha = 1;
+        // What was in sight already stays whole; the rest fades in.
+        if (fogFadeFrom !== null) putBack(fogFadeFrom);
       } else fadingFog = null;
     }
     ctx.setTransform(1, 0, 0, 1, 0, 0);
@@ -2392,7 +2518,7 @@ export function createMapView(
       clampCamera();
       requestRender();
     } else if (out.kind === "hover" && !touch) {
-      setHovered(view.screenToCell(out.x, out.y));
+      setHovered(view.pickCell(out.x, out.y));
       startTicking();
     }
   };
@@ -2407,7 +2533,7 @@ export function createMapView(
     // A finger leaves no pointer resting at an edge to scroll the map.
     if (touch) input.pointerLeave();
     if (!click) return;
-    const cell = view.screenToCell(event.offsetX, event.offsetY);
+    const cell = view.pickCell(event.offsetX, event.offsetY);
     if (cell === null) return;
     // A tap shows what a hover shows (the cell's card, the status line),
     // even on the cell tapped before, then clicks.
@@ -2494,6 +2620,10 @@ export function createMapView(
     setExplored(mask) {
       if (map === null) return;
       const was = explored;
+      const fadeFrom = (): void => {
+        fogFadeFrom = was;
+        fogFadeStart = performance.now();
+      };
       if (mask === null) {
         if (explored === null) return;
         explored = null;
@@ -2541,12 +2671,12 @@ export function createMapView(
         }
         if (fogFade && fading.size > 0) {
           fadingFog = fading;
-          fogFadeStart = performance.now();
+          fadeFrom();
           animate();
         }
       } else if (fogFade && fogChunks.size > 0) {
         fadingFog = fogChunks;
-        fogFadeStart = performance.now();
+        fadeFrom();
         fogChunks = new Map();
         animate();
       } else fogChunks.clear();
@@ -2682,6 +2812,27 @@ export function createMapView(
         ? { x, y }
         : null;
     },
+    pickCell(sx, sy) {
+      if (map === null) return null;
+      const own = view.screenToCell(sx, sy);
+      if (
+        own !== null &&
+        isExplored(own.x, own.y) &&
+        (heroes.some((h) => h.x === own.x && h.y === own.y) ||
+          objects.some(
+            (o) =>
+              o.kind !== "hero-start" &&
+              o.kind !== "buried" &&
+              objectCells(o).some(([x, y]) => x === own.x && y === own.y),
+          ))
+      )
+        return own;
+      const { wx, wy } = screenToWorld(sx, sy);
+      const over = raisedOver(foreground, wx, wy, (s) => opaqueAt(s, wx, wy));
+      return over === undefined || !visibleEntry(over)
+        ? own
+        : { x: over.col, y: over.row };
+    },
     onHover(callback) {
       hoverCallback = callback;
     },
@@ -2714,7 +2865,11 @@ export function createMapView(
       }
       stopGlide();
       const dx0 = (from.x - to.x) * CELL;
-      const dy0 = (from.y - to.y) * CELL;
+      // Up onto a doorstep or down from it, the seat changes on the way.
+      const hero = heroes.find((h) => h.id === id);
+      const rise =
+        hero === undefined ? 0 : liftAt(hero, to) - liftAt(hero, from);
+      const dy0 = (from.y - to.y) * CELL + rise;
       const t0 = performance.now();
       heroOffsets.set(id, { dx: dx0, dy: dy0 });
       animate();
@@ -2762,6 +2917,10 @@ export function createMapView(
     setFogFade(on) {
       fogFade = on;
       if (!on) fadingFog = null;
+    },
+    heroLift(id) {
+      const hero = heroes.find((h) => h.id === id);
+      return hero === undefined ? 0 : liftAt(hero, hero);
     },
     cellCentre: (x, y) => ({ x: x * CELL + CELL / 2, y: y * CELL + CELL / 2 }),
     setTerrainMotion(on) {

@@ -3,6 +3,7 @@
  * as its own icon on a cloth, its card names it and shows it; a Mystery Bag
  * keeps its artifact secret until it is opened.
  */
+import { PICKUP_LIFT } from "../../src/assets/object-art.ts";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
@@ -108,12 +109,13 @@ describe("a loose artifact on the map (bead bzc.105)", () => {
       64,
     ]);
     expect(icon?.dw ?? icon?.sw).toBe(64);
+    // On land every pickup is raised by PICKUP_LIFT (bead bzc.291).
     // Inside its column; like a tree or a town it may rise a little into
     // the row above (its top rows are transparent margin), never below.
     for (const s of [cloth!, icon!]) {
       expect(s.dx).toBeGreaterThanOrEqual(3 * CELL_PX);
       expect(s.dx + s.sw).toBeLessThanOrEqual(4 * CELL_PX);
-      expect(s.dy).toBeGreaterThanOrEqual(2 * CELL_PX - 16);
+      expect(s.dy).toBeGreaterThanOrEqual(2 * CELL_PX - 16 - PICKUP_LIFT);
       expect(s.dy + s.sh).toBeLessThanOrEqual(3 * CELL_PX);
     }
     expect(icon!.dy + icon!.sh).toBeGreaterThan(cloth!.dy);
@@ -135,7 +137,8 @@ describe("a loose artifact on the map (bead bzc.105)", () => {
   });
 
   it("seats every icon by its lowest opaque row, thin ones too (bead bzc.240)", () => {
-    const footY = 3 * CELL_PX - 16;
+    // Raised by PICKUP_LIFT since bead bzc.291: level with the units.
+    const footY = 3 * CELL_PX - 16 - PICKUP_LIFT;
     const art = (id: string) => {
       const [e] = objectEntries([loose("la", id, 3, 2)]);
       const [cloth, icon] = e!.sprites;
@@ -155,8 +158,10 @@ describe("a loose artifact on the map (bead bzc.105)", () => {
       const opaqueBottom =
         icon.dy + artifactOpaqueBottom(iconFor("artifact", id).asset);
       expect(opaqueBottom, id).toBe(footY - ARTIFACT_SEAT_PX);
-      // Within its column, rising at most 16 px into the row above.
-      expect(icon.dy, id).toBeGreaterThanOrEqual(2 * CELL_PX - 16);
+      // Within its column, at most 16 px and the lift into the row above.
+      expect(icon.dy, id).toBeGreaterThanOrEqual(
+        2 * CELL_PX - 16 - PICKUP_LIFT,
+      );
       expect(icon.dy + icon.sh, id).toBeLessThanOrEqual(3 * CELL_PX);
     }
     // The Odd Cufflink (13 empty rows) sits 13 rows lower than a

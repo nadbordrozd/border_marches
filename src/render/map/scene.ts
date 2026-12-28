@@ -40,7 +40,12 @@ import {
   ownerFlagAnchor,
   type FlagAnchor,
 } from "../../assets/owner-flag";
-import { artFor, placeArt, SEAT_PX } from "../../assets/object-art";
+import {
+  artFor,
+  PICKUP_LIFT,
+  placeArt,
+  SEAT_PX,
+} from "../../assets/object-art";
 import type { MapObjectArt } from "../../assets/object-art";
 import { iconFor } from "../../assets/icons";
 import { ARTIFACT_OPAQUE_BOTTOM } from "../../assets/artifact-bounds";
@@ -78,6 +83,7 @@ import { buildPeakField, placePeaks } from "./peaks";
 import type { PeakField, PeakSprite, PeakTable, PlacedPeak } from "./peaks";
 import type { PlacedReef } from "./reefs";
 import type { SceneryPlacement } from "./scenery";
+import { fogBits } from "./fog";
 import type { SeaBake } from "./sea-paint";
 import type { SeaSceneryPlacement } from "./sea-scenery";
 import {
@@ -194,6 +200,11 @@ export interface SceneEntry {
   readonly cells?: readonly (readonly [number, number])[];
   /** Object id, for hover lookups. */
   readonly objectId?: string;
+  /**
+   * How far a unit or a loose pickup is raised from its seat near the
+   * cell's bottom edge ({@link unitLift}, {@link PICKUP_LIFT}).
+   */
+  readonly lift?: number;
 }
 
 const PASS_ORDER: Readonly<Record<Pass, number>> = {
@@ -221,7 +232,7 @@ function entry(
   layer: number,
   sprites: SpriteOp[],
   shadows: ShadowOp[] = [],
-  extra: Partial<Pick<SceneEntry, "cells" | "objectId">> = {},
+  extra: Partial<Pick<SceneEntry, "cells" | "objectId" | "lift">> = {},
 ): SceneEntry {
   let x0 = Infinity;
   let y0 = Infinity;
@@ -842,7 +853,7 @@ export function artifactOpaqueBottom(icon: ImageAsset): number {
  */
 export function artifactPickupEntry(obj: MapObject, id: string): SceneEntry {
   const footX = obj.x * CELL + CELL / 2;
-  const footY = (obj.y + 1) * CELL - SEAT_PX.pickup;
+  const footY = (obj.y + 1) * CELL - SEAT_PX.pickup - PICKUP_LIFT;
   const cloth = ARTIFACT_CLOTH;
   const icon = iconFor("artifact", id).asset;
   const clothX = Math.round(footX - cloth.foot.x);
@@ -875,7 +886,7 @@ export function artifactPickupEntry(obj: MapObject, id: string): SceneEntry {
       },
     ],
     groundShadows(footX, footY, cloth.w * 0.85, { depth: 6, cast: 0.5 }),
-    { cells: objectCells(obj), objectId: obj.id },
+    { cells: objectCells(obj), objectId: obj.id, lift: PICKUP_LIFT },
   );
 }
 
@@ -945,15 +956,106 @@ export function mineArt(
   return artFor(mineType(obj), mineBiome(obj, groundAt));
 }
 
-/** A unit sprite standing on cell (x, y): its anchor on the cell centre. */
+/**
+ * The row of its cell every unit on land stands on (bead bzc.291), as a
+ * `contactY`: one past its lowest pixel. A road runs along the middle of its
+ * cells (road.ts; its dirt spans about rows 35 to 44), so the hooves, which
+ * lie in the four rows above, straddle the middle of the road. Heroes and
+ * wandering monsters share the line, on a road and off it.
+ */
+export const UNIT_GROUND_Y = 42;
+
+/**
+ * How far above its anchored seat (the anchor on the cell's centre, the
+ * feet near the cell's bottom edge) a unit stands to be on
+ * {@link UNIT_GROUND_Y}.
+ */
+export function unitLift(unit: UnitAsset): number {
+  return CELL / 2 - unit.anchor.y + unit.feet.contactY - UNIT_GROUND_Y;
+}
+
+/**
+ * The raised entry (a unit or a loose pickup) whose sprite is under world
+ * pixel (wx, wy) in the cell above its own, or undefined. Only the rows
+ * that were its own cell's before it was raised count, so the rest of the
+ * cell above, its centre too, stays that cell's. `opaque` says whether a
+ * sprite covers the pixel.
+ */
+export function raisedOver(
+  entries: readonly SceneEntry[],
+  wx: number,
+  wy: number,
+  opaque: (sprite: SpriteOp) => boolean,
+): SceneEntry | undefined {
+  const col = Math.floor(wx / CELL);
+  const row = Math.floor(wy / CELL) + 1;
+  return entries.find(
+    (e) =>
+      e.lift !== undefined &&
+      e.lift > 0 &&
+      e.row === row &&
+      e.col === col &&
+      wy + e.lift >= row * CELL &&
+      e.sprites.some(opaque),
+  );
+}
+
+/**
+ * Whether an entry is shown whole over the edge of the fog (bead bzc.291):
+ * raised, on an explored cell, with fog beside it. Its head stands in the
+ * cell above, which the fog would cover.
+ */
+export function overFog(
+  e: SceneEntry,
+  explored: (x: number, y: number) => boolean,
+  width: number,
+  height: number,
+): boolean {
+  return (
+    (e.lift ?? 0) > 0 &&
+    explored(e.col, e.row) &&
+    fogBits(explored, width, height, e.col, e.row) !== 0
+  );
+}
+
+/**
+ * Whether cell (x, y) is the entrance of a building (a town, mine, dwelling
+ * or other site, not a pickup). Buildings stand near the bottom edge of
+ * their cells, so a hero on the doorstep keeps its anchored seat there: on
+ * the units' line it would ride over the roofs.
+ */
+export function atBuilding(
+  objects: readonly MapObject[],
+  x: number,
+  y: number,
+): boolean {
+  return objects.some((o) => {
+    if (o.x !== x || o.y !== y) return false;
+    if (o.kind === "town" || o.kind === "mine") return true;
+    if (!SITE_KINDS.has(o.kind) || shownArtifact(o) !== null) return false;
+    return (
+      artFor(String(o.data["type"] ?? ""), artVariantOf(o))?.seat === "site"
+    );
+  });
+}
+
+/**
+ * A unit sprite standing on cell (x, y), its feet on
+ * {@link UNIT_GROUND_Y}; `anchored` puts its anchor on the cell centre
+ * instead (at a building's door, and for a hero on a ship's deck).
+ */
 export function unitEntry(
   unit: UnitAsset,
   x: number,
   y: number,
-  extra: Partial<Pick<SceneEntry, "cells" | "objectId">> = {},
+  extra: Partial<Pick<SceneEntry, "cells" | "objectId">> & {
+    readonly anchored?: boolean;
+  } = {},
 ): SceneEntry {
+  const { anchored = false, ...rest } = extra;
+  const lift = anchored ? 0 : unitLift(unit);
   const left = x * CELL + CELL / 2 - unit.anchor.x;
-  const top = y * CELL + CELL / 2 - unit.anchor.y;
+  const top = y * CELL + CELL / 2 - unit.anchor.y - lift;
   return entry(
     "FOREGROUND",
     y,
@@ -971,7 +1073,7 @@ export function unitEntry(
       },
     ],
     [unitShadow(unit, left, top)],
-    { cells: [[x, y]], ...extra },
+    { cells: [[x, y]], lift, ...rest },
   );
 }
 
@@ -1128,6 +1230,7 @@ export function objectEntries(
       if (art === null) continue;
       const p = placeArt(art, box.x, box.y, box.w, box.h);
       const pickup = art.seat === "pickup";
+      const lift = pickup ? PICKUP_LIFT : 0;
       // On the water (bead bzc.201): no shadow; sunk or collared.
       const look = SEA_SITE_LOOKS[type];
       if (look !== undefined) {
@@ -1171,16 +1274,16 @@ export function objectEntries(
               sw: art.asset.w,
               sh: art.asset.h,
               dx: p.x,
-              dy: p.y,
+              dy: p.y - lift,
             },
           ],
           groundShadows(
             p.x + art.foot.x,
-            p.y + art.foot.y,
+            p.y - lift + art.foot.y,
             Math.min(art.asset.w * 0.9, box.w * CELL),
             pickup ? { depth: 6, cast: 0.5 } : {},
           ),
-          { cells, objectId: obj.id },
+          { cells, objectId: obj.id, lift },
         ),
       );
     } else if (obj.kind === "pickup") {
@@ -1201,19 +1304,19 @@ export function objectEntries(
               sw: art.asset.w,
               sh: art.asset.h,
               dx: p.x,
-              dy: p.y,
+              dy: p.y - PICKUP_LIFT,
             },
           ],
           groundShadows(
             p.x + art.foot.x,
-            p.y + art.foot.y,
+            p.y - PICKUP_LIFT + art.foot.y,
             art.asset.w * 0.85,
             {
               depth: 6,
               cast: 0.5,
             },
           ),
-          { cells, objectId: obj.id },
+          { cells, objectId: obj.id, lift: PICKUP_LIFT },
         ),
       );
     } else if (obj.kind === "monster" && groundAt?.(obj.x, obj.y) === "water") {

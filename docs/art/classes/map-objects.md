@@ -266,7 +266,7 @@ They replace the older 40 px art on the map, the hover card and the gallery
 files stay, no longer drawn). The artifact icon cannot be enlarged (1:1
 only), so its cloth became a plump tasselled cushion; its bottom rests 14 px
 above the cushion's foot. The pickup seat moved from 22 to 16 px above the
-cell's bottom.
+cell's bottom (on land another 18 px higher since bead bzc.291).
 
 ### Flotsam looks (bead bzc.242)
 
@@ -293,7 +293,7 @@ bundles.
 | Footprint | Generated on | Derived file | Seat |
 | --- | --- | --- | --- |
 | 1x1 site | 64 x 64 | opaque box + 1 px (about 30-56 x 40-62) | foot 4 px above the cell's bottom |
-| 1x1 pickup (resource piles, chest, campfire, scroll, sealed box, Mystery Bag, artifact cushion, sea pickups) | 64 x 64 (bzc.194; the event shimmer and the older loose artifact stay 40 x 40) | opaque box + 1 px (about 46-62 wide, 35-58 tall) | foot 16 px above the cell's bottom (about mid-cell) |
+| 1x1 pickup (resource piles, chest, campfire, scroll, sealed box, Mystery Bag, artifact cushion, sea pickups) | 64 x 64 (bzc.194; the event shimmer and the older loose artifact stay 40 x 40) | opaque box + 1 px (about 46-62 wide, 35-58 tall) | on land foot on row 46, 34 px above the cell's bottom: its base is on the middle of a road, level with heroes and monsters (`PICKUP_LIFT`, bzc.291); at sea 16 px above the bottom |
 | 2x2 site | 128 x 128 | opaque box + 1 px (about 70-128 wide) | foot 4 px above the footprint's bottom |
 | 3x2 vault | 200 x 144 | opaque box + 1 px | foot 4 px above the footprint's bottom |
 

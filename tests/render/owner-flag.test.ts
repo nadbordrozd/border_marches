@@ -35,6 +35,7 @@ import {
   compareEntries,
   objectEntries,
   ownerFlagEntry,
+  atBuilding,
   unitEntry,
 } from "../../src/render/map/scene";
 
@@ -251,7 +252,10 @@ describe("the flag in the draw order", () => {
   if (building === undefined) throw new Error("no town entry");
   const flag = ownerFlagEntry(building, "#d8402f", "5,6");
   if (flag === null) throw new Error("no flag entry");
-  const hero = unitEntry(HERO_ASSETS[0] ?? (undefined as never), 5, 6);
+  // At an entrance a hero keeps its anchored seat (bead bzc.291).
+  const hero = unitEntry(HERO_ASSETS[0] ?? (undefined as never), 5, 6, {
+    anchored: atBuilding([town], 5, 6),
+  });
 
   it("is planted at the town sprite's anchor", () => {
     const anchor = OWNER_FLAG_ANCHORS["realm-castle-3x2"];

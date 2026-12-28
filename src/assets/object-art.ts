@@ -43,6 +43,15 @@ export const SEAT_PX: Readonly<Record<MapObjectSeat, number>> = {
   pickup: 16,
 };
 
+/**
+ * How far a loose pickup on land is raised from the pickup seat (bead
+ * bzc.291): its foot comes to row 46 of the cell, so its base, some 14 rows
+ * deep, lies on the middle of a road and level with the heroes and monsters
+ * beside it (UNIT_GROUND_Y in src/render/map/scene.ts). Pickups at sea keep
+ * the plain seat.
+ */
+export const PICKUP_LIFT = 18;
+
 /** The placeholder: the imported roadside shrine. */
 const PLACEHOLDER = { key: "shrine", foot: { x: 42, y: 60 } } as const;
 

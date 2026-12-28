@@ -1307,7 +1307,7 @@ class GameScreen {
     e.preventDefault();
     if (this.inputBlocked()) return;
     const rect = this.canvas.getBoundingClientRect();
-    const cell = this.view.screenToCell(
+    const cell = this.view.pickCell(
       e.clientX - rect.left,
       e.clientY - rect.top,
     );
@@ -2229,7 +2229,8 @@ class GameScreen {
     const hero = this.state.heroes.find((h) => h.id === heroId);
     if (hero === undefined || reducedMotion()) return false;
     fxEvent("map.levelup.burst");
-    const c = this.view.cellCentre(hero.x, hero.y);
+    const centre = this.view.cellCentre(hero.x, hero.y);
+    const c = { x: centre.x, y: centre.y - this.view.heroLift(hero.id) };
     this.view.spawnFx((field, clock) => {
       fxBurst(field, clock, { x: c.x, y: c.y + 4 }, PALETTES.gold, 22);
       fxSparkle(
@@ -2717,7 +2718,9 @@ class GameScreen {
     const now = performance.now();
     const start = Math.max(now, this.floatQueue);
     this.floatQueue = start + FLOAT_GAP_MS;
-    const lift = CELL_PX * 0.6 * this.view.getZoom();
+    const lift =
+      (CELL_PX * 0.6 + (hero === undefined ? 0 : this.view.heroLift(hero.id))) *
+      this.view.getZoom();
     floatText({ x: at.x, y: at.y - lift }, text, kind, start - now);
   }
 

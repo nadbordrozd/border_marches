@@ -35,6 +35,12 @@ the adventure map face where they are riding", and whether PixelLab can make
   anchor by the difference of the measured `contactY`, so a turn neither lifts
   nor sinks the hero. The figure is centred on the canvas in every facing, so
   the anchor's column stays.
+- On the map the feet of every hero and land monster stand on row 42 of the
+  cell (`UNIT_GROUND_Y` in `src/render/map/scene.ts`, bead bzc.291), so hooves
+  are on the middle of a road, and the line is the same off the road. On a
+  building's entrance and on a ship's deck a hero keeps its anchored seat.
+  Beside the fog a unit is shown whole, its head over the fog of the cell
+  above, once its own cell is explored.
 - Feet are measured, not typed: `node art/review/hero-turns.mjs measure`.
 - A ship's flag is planted on the mast's own columns, as high over the
   waterline as on the south-east ship.
