@@ -60,6 +60,8 @@ import { TREE_ASSETS } from "./trees";
 import { BUILDING_ART_ASSETS, TOWN_BACKDROP_ASSETS } from "./town-buildings";
 import { PANORAMA_ASSETS, PLOT_SIGN } from "./town-panorama";
 import {
+  NAMED_HERO_FACE_PORTRAITS,
+  NAMED_HERO_LARGE_PORTRAITS,
   NAMED_HERO_PORTRAITS,
   V02_HERO_ASSETS,
   V02_UNIT_ASSETS,
@@ -462,6 +464,9 @@ export const PORTRAIT_ASSETS: readonly PortraitAsset[] = [
   ),
   // The named heroes' own portraits (beads bzc.29 and, Candy, bzc.113).
   ...NAMED_HERO_PORTRAITS,
+  // Their large paintings and the faces cut from them (bead bzc.295).
+  ...NAMED_HERO_LARGE_PORTRAITS,
+  ...NAMED_HERO_FACE_PORTRAITS,
 ];
 
 // ------------------------------------------------------------------ towns

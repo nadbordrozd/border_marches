@@ -1,0 +1,432 @@
+{
+  "wat-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "freckled ginger archer with a lopsided grin under the green hood, whole red feather, bow and quiver, target in the oak wood",
+    "at": "2026-12-28T11:23:21.543Z"
+  },
+  "wilhelmina-a#0": {
+    "verdict": "REJECTED",
+    "notes": "the peaked hood hides the hat and her smile is thin and uneasy",
+    "at": "2026-12-28T11:23:21.666Z"
+  },
+  "aldous-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "grizzled captain with the eyepatch, one steady eye, battlements under evening clouds; sterner than the others, as he should be",
+    "at": "2026-12-28T11:23:21.805Z"
+  },
+  "ysolde-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "bright confident smile under the polished helmet, golden braid, lance with its pennant, tournament tents at sunset; plume runs to the top edge",
+    "at": "2026-12-28T11:23:21.930Z"
+  },
+  "cuthbert-a#0": {
+    "verdict": "REJECTED",
+    "notes": "sits on a horse, which is the one thing he cannot do; grumpy, and the gauntlet crowds the picture",
+    "at": "2026-12-28T11:23:22.062Z"
+  },
+  "tobias-a#0": {
+    "verdict": "REJECTED",
+    "notes": "a round-spectacled schoolboy in a striped tie: another book's wizard, not Tobias",
+    "at": "2026-12-28T11:23:22.184Z"
+  },
+  "rosamund-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "calm pale-eyed lake lady, water lily, veil and drop of light, moonlit mere with reeds",
+    "at": "2026-12-28T11:23:22.305Z"
+  },
+  "wilhelmina-b#0": {
+    "verdict": "ACCEPTED",
+    "notes": "round rosy old face with a small knowing smile, gold spectacles, wimple and pointed hat, glowing heart, stained glass",
+    "at": "2026-12-28T11:23:22.426Z"
+  },
+  "maud-a#0": {
+    "verdict": "REJECTED",
+    "notes": "reads as a man; no bargaining look",
+    "at": "2026-12-28T11:23:22.549Z"
+  },
+  "cuthbert-b#0": {
+    "verdict": "REJECTED",
+    "notes": "a one-pixel black frame round the picture and a garbled plaster",
+    "at": "2026-12-28T11:23:22.664Z"
+  },
+  "tobias-b#0": {
+    "verdict": "REJECTED",
+    "notes": "the hat is cut off and the nose is a cruel caricature",
+    "at": "2026-12-28T11:23:22.835Z"
+  },
+  "tobias-c#0": {
+    "verdict": "ACCEPTED",
+    "notes": "his own person: chin beard, brass spectacles, ink on the cheek, whole hat and quill, shelves of scrolls",
+    "at": "2026-12-28T11:23:22.976Z"
+  },
+  "cuthbert-c#0": {
+    "verdict": "ACCEPTED",
+    "notes": "sheepish blue eyes, plaster across a big red nose, white walrus moustache, crooked dented helmet with its bent plume; the valley and blue-roofed castle",
+    "at": "2026-12-28T11:23:23.136Z"
+  },
+  "maud-b#0": {
+    "verdict": "ACCEPTED",
+    "notes": "shrewd motherly bargaining smile, copper curls, purse of coins, market at dusk",
+    "at": "2026-12-28T11:23:23.314Z"
+  },
+  "graves-a#0": {
+    "verdict": "REJECTED",
+    "notes": "a handsome man with yellow skin, not an undertaker",
+    "at": "2026-12-28T11:23:23.452Z"
+  },
+  "bartholomew-a#0": {
+    "verdict": "REJECTED",
+    "notes": "the monocle became an eyepatch with a gold disc, the coat dark green",
+    "at": "2026-12-28T11:23:23.641Z"
+  },
+  "ophelia-a#0": {
+    "verdict": "REJECTED",
+    "notes": "a thick black frame round the picture",
+    "at": "2026-12-28T11:23:23.758Z"
+  },
+  "mortimer-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "stiff skull knight with a grey cobweb beard and a spider on its thread, ruined tower with ravens",
+    "at": "2026-12-28T11:23:23.960Z"
+  },
+  "jeb-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "the friendliest skull: gap-toothed grin, wisps of hair, rusty shovel, violet crystal, foggy graveyard; the one hand is a clean bony fist",
+    "at": "2026-12-28T11:23:24.089Z"
+  },
+  "agatha-a#0": {
+    "verdict": "REJECTED",
+    "notes": "good, but grim and stiff beside the second take; the pearls hang broken",
+    "at": "2026-12-28T11:23:24.233Z"
+  },
+  "hester-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "stern old widow with a hidden joke at the mouth, violet cameo, veil, a small ghost at her shoulder, crooked manor",
+    "at": "2026-12-28T11:23:24.383Z"
+  },
+  "ophelia-b#0": {
+    "verdict": "ACCEPTED",
+    "notes": "pale medium with half-closed violet eyes, lace veil, crystal ball and candle; the corner of the hat touches the top edge",
+    "at": "2026-12-28T11:23:24.555Z"
+  },
+  "graves-b#0": {
+    "verdict": "ACCEPTED",
+    "notes": "long pale undertaker with small dark spectacles, whole top hat, lily, candles; black hair keeps him apart from Doctor Crane",
+    "at": "2026-12-28T11:23:24.706Z"
+  },
+  "agatha-b#0": {
+    "verdict": "ACCEPTED",
+    "notes": "haughty skull with painted brows and rouge, beehive hair with the ruby tiara, pearls, mausoleum in the moonlight",
+    "at": "2026-12-28T11:23:24.877Z"
+  },
+  "ignatius-a#0": {
+    "verdict": "REJECTED",
+    "notes": "took the crane literally: a real beak",
+    "at": "2026-12-28T11:23:25.008Z"
+  },
+  "bartholomew-b#0": {
+    "verdict": "ACCEPTED",
+    "notes": "skull colonel with a real glass monocle and a huge moustache, black and violet dress uniform, medals, tattered flags",
+    "at": "2026-12-28T11:23:25.179Z"
+  },
+  "nix-a#0": {
+    "verdict": "REJECTED",
+    "notes": "a dark band frames the picture and the gold bits float on the fur",
+    "at": "2026-12-28T11:23:25.306Z"
+  },
+  "olga-a#0": {
+    "verdict": "REJECTED",
+    "notes": "good, but reads as a man in braids",
+    "at": "2026-12-28T11:23:25.431Z"
+  },
+  "grukk-a#0": {
+    "verdict": "REJECTED",
+    "notes": "too few teeth for Manyteeth, helmet more blue than gold",
+    "at": "2026-12-28T11:23:25.671Z"
+  },
+  "zizzik-a#0": {
+    "verdict": "REJECTED",
+    "notes": "well painted but an old man; Zizzik is young",
+    "at": "2026-12-28T11:23:26.000Z"
+  },
+  "skarn-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "mid-shout with eyes squeezed shut, tongue and fangs, scar, tin megaphone on its strap, war drums and bonfire",
+    "at": "2026-12-28T11:23:26.216Z"
+  },
+  "squall-a#0": {
+    "verdict": "REJECTED",
+    "notes": "a flat sign of a lightning bolt in the sky and a nose tip in another colour",
+    "at": "2026-12-28T11:23:26.347Z"
+  },
+  "ignatius-b#0": {
+    "verdict": "REJECTED",
+    "notes": "a fine old gentleman, but without the long nose nobody would know him",
+    "at": "2026-12-28T11:23:26.466Z"
+  },
+  "snagga-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "the tower of steaming kettles is whole, round red cheeks and a gap-toothed grin, camp kitchen",
+    "at": "2026-12-28T11:23:26.630Z"
+  },
+  "pim-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "sooty chubby face with a one-toothed naughty grin, burst tin hat, lit bomb at the cheek, powder barrels",
+    "at": "2026-12-28T11:23:26.796Z"
+  },
+  "squall-b#0": {
+    "verdict": "REJECTED",
+    "notes": "the pot floats off her head and the bolt grows out of it",
+    "at": "2026-12-28T11:23:26.983Z"
+  },
+  "nix-b#0": {
+    "verdict": "ACCEPTED",
+    "notes": "sideways yellow eyes and a gold tooth, stolen earrings and chains, treasure cave by torchlight",
+    "at": "2026-12-28T11:23:27.113Z"
+  },
+  "graves-c#0": {
+    "verdict": "REJECTED",
+    "notes": "lovely sad face, but white hair and small glasses make him a second Doctor Crane",
+    "at": "2026-12-28T11:23:27.353Z"
+  },
+  "walnut-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "the true old nutcracker: walnut in the hinged jaw, monocle, star, white whiskers, chocolate mountains",
+    "at": "2026-12-28T11:23:27.603Z"
+  },
+  "humbug-a#0": {
+    "verdict": "REJECTED",
+    "notes": "not grumpy, a twin of Kernel's first take",
+    "at": "2026-12-28T11:23:27.775Z"
+  },
+  "kernel-a#0": {
+    "verdict": "REJECTED",
+    "notes": "the standard nutcracker: white hair and beard, no young captain",
+    "at": "2026-12-28T11:23:28.012Z"
+  },
+  "brittle-a#0": {
+    "verdict": "REJECTED",
+    "notes": "a moustache and beard on the lady",
+    "at": "2026-12-28T11:23:28.230Z"
+  },
+  "praline-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "sly half smile, beauty mark, glossy beehive with cap and bow, little gold bell, lit cake window",
+    "at": "2026-12-28T11:23:28.507Z"
+  },
+  "treacle-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "very old kind face with tiny eyes and a chin mole, big mob cap, dripping ladle, copper pans and hearth",
+    "at": "2026-12-28T11:23:28.685Z"
+  },
+  "fondant-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "laughing pink-cheeked aunt with flour on her nose and mint hair in curlers; the egg-timer came out as a pocket watch with sand in it",
+    "at": "2026-12-28T11:23:28.872Z"
+  },
+  "humbug-b#0": {
+    "verdict": "REJECTED",
+    "notes": "a square block for a head",
+    "at": "2026-12-28T11:23:29.001Z"
+  },
+  "gingersnap-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "round nose and enormous spectacles, ginger hair, knitted shawl with the gingerbread man, iced cottage in the snow",
+    "at": "2026-12-28T11:23:29.130Z"
+  },
+  "ignatius-c#0": {
+    "verdict": "ACCEPTED",
+    "notes": "the crane's nose, pince-nez, white whiskers and a disapproving eye, stethoscope, skeleton and jars; he has a moustache the prompt did not ask for",
+    "at": "2026-12-28T11:23:29.309Z"
+  },
+  "kernel-b#0": {
+    "verdict": "REJECTED",
+    "notes": "best grin, but the shako and plume are cut off",
+    "at": "2026-12-28T11:23:29.425Z"
+  },
+  "brittle-b#0": {
+    "verdict": "REJECTED",
+    "notes": "the plume is cut off",
+    "at": "2026-12-28T11:23:29.585Z"
+  },
+  "hilde-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "freckled determined smile, ram horns and goggles, ginger braids, golden star, mountain gate in the snow",
+    "at": "2026-12-28T11:23:29.722Z"
+  },
+  "brakka-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "fierce black-bearded lord with iron nuts on the braids, brass helmet and goggles, forge hall",
+    "at": "2026-12-28T11:23:29.887Z"
+  },
+  "gristle-a#0": {
+    "verdict": "REJECTED",
+    "notes": "the nose is two shiny red balls",
+    "at": "2026-12-28T11:23:30.006Z"
+  },
+  "silas-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "prim calculating look through the monocle, pointed grey beard, quill and ledger, vault door and gold bars",
+    "at": "2026-12-28T11:23:30.125Z"
+  },
+  "dunstan-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "belly laugh with coal on the cheeks, lit miner's lamp, pickaxe, coal mine",
+    "at": "2026-12-28T11:23:30.248Z"
+  },
+  "mags-a#0": {
+    "verdict": "REJECTED",
+    "notes": "elf ears and a boy's face",
+    "at": "2026-12-28T11:23:30.386Z"
+  },
+  "mags-b#0": {
+    "verdict": "REJECTED",
+    "notes": "charming, but elf ears; the wrench turns into her strap",
+    "at": "2026-12-28T11:23:30.568Z"
+  },
+  "gristle-b#0": {
+    "verdict": "ACCEPTED",
+    "notes": "scarred squinting veteran under a copper pot with its handle, tangled grey beard, rivet gun, mine props",
+    "at": "2026-12-28T11:23:30.690Z"
+  },
+  "humbug-c#0": {
+    "verdict": "REJECTED",
+    "notes": "a pumpkin of a head with a strip of grey cloth for a chin",
+    "at": "2026-12-28T11:23:30.806Z"
+  },
+  "valvina-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "warm knowing smile and red cheeks, huge bun with a spanner in it, small hat, gauges, red valve wheel and steam",
+    "at": "2026-12-28T11:23:30.949Z"
+  },
+  "brittle-c#0": {
+    "verdict": "ACCEPTED",
+    "notes": "wooden doll face with painted cheeks and one raised brow, braids, whole shako and plume, gummy bear on her shoulder",
+    "at": "2026-12-28T11:23:31.069Z"
+  },
+  "kernel-c#0": {
+    "verdict": "ACCEPTED",
+    "notes": "dashing painted-wood captain with a cocky grin and curled moustache, peppermint badge, gingerbread castle; the tip of the plume leaves the top edge",
+    "at": "2026-12-28T11:23:31.199Z"
+  },
+  "ula-a#0": {
+    "verdict": "REJECTED",
+    "notes": "a coarse caricature that reads as a man, not Big Mama Ula, and off her colouring",
+    "at": "2026-12-28T11:23:31.467Z"
+  },
+  "nell-a#0": {
+    "verdict": "REJECTED",
+    "notes": "pointed ears and a brown clown nose; the shell is a shapeless disc",
+    "at": "2026-12-28T11:23:31.689Z"
+  },
+  "grok-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "broad stubborn grin under the full feather crown, triceratops horn, volcano and triceratops at sunset",
+    "at": "2026-12-28T11:23:31.839Z"
+  },
+  "ysra-a#0": {
+    "verdict": "REJECTED",
+    "notes": "a modern hair clip, and she looks a child",
+    "at": "2026-12-28T11:23:31.964Z"
+  },
+  "mogra-a#0": {
+    "verdict": "REJECTED",
+    "notes": "reads as a man",
+    "at": "2026-12-28T11:23:32.120Z"
+  },
+  "tusk-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "shiny head, one tooth, beard with bones, stone axe, painted cave wall by firelight",
+    "at": "2026-12-28T11:23:32.330Z"
+  },
+  "mogra-b#0": {
+    "verdict": "ACCEPTED",
+    "notes": "amber eyes and a fanged half smile, claw-mark paint, high ponytail, raptor in the ferns",
+    "at": "2026-12-28T11:23:32.509Z"
+  },
+  "ula-b#0": {
+    "verdict": "ACCEPTED",
+    "notes": "big warm smile, rosy cheeks, bone hoops, feathers and piled curls, hide tents and stars",
+    "at": "2026-12-28T11:23:32.714Z"
+  },
+  "dura-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "deep laughing wrinkles, bun with the bone, rattle with its sprout, drying herbs and pot",
+    "at": "2026-12-28T11:23:32.973Z"
+  },
+  "orla-a#0": {
+    "verdict": "REJECTED",
+    "notes": "the mouth is a smudge and the stone circle a well",
+    "at": "2026-12-28T11:23:33.193Z"
+  },
+  "ysra-b#0": {
+    "verdict": "ACCEPTED",
+    "notes": "shy closed smile and big eyes, whole fern garland, baby dinosaur on her shoulder, waterfall",
+    "at": "2026-12-28T11:23:33.365Z"
+  },
+  "imra-a#0": {
+    "verdict": "REJECTED",
+    "notes": "reads as a boy",
+    "at": "2026-12-28T11:23:33.578Z"
+  },
+  "mags-c#0": {
+    "verdict": "ACCEPTED",
+    "notes": "a broad cheeky dwarf face with a gap in the teeth and no elf ears, auburn mop, sparking wrench, coils",
+    "at": "2026-12-28T11:23:33.735Z"
+  },
+  "humbug-d#0": {
+    "verdict": "ACCEPTED",
+    "notes": "scowling wooden corporal biting the coin, whole humbug-striped cap, sentry box in the snow",
+    "at": "2026-12-28T11:23:33.908Z"
+  },
+  "grukk-b#0": {
+    "verdict": "ACCEPTED",
+    "notes": "the enormous grin is crowded with crooked teeth at last, spiked golden helmet, tooth necklace, mesa camp",
+    "at": "2026-12-28T11:23:34.086Z"
+  },
+  "nell-b#0": {
+    "verdict": "ACCEPTED",
+    "notes": "lopsided innocent grin with a soot smudge, pigtails, hat too big for her, fizzing bomb, racks of shells",
+    "at": "2026-12-28T11:23:34.219Z"
+  },
+  "graves-d#0": {
+    "verdict": "REJECTED",
+    "notes": "the top hat is cut off and the jaw is a grey patch",
+    "at": "2026-12-28T11:23:34.340Z"
+  },
+  "imra-b#0": {
+    "verdict": "ACCEPTED",
+    "notes": "proud dimpled smile, auburn curls, two blue-speckled eggs in the nest, long-neck in the haze",
+    "at": "2026-12-28T11:23:34.465Z"
+  },
+  "squall-c#0": {
+    "verdict": "ACCEPTED",
+    "notes": "gleeful crone with a curling nose, one snaggle tooth, hair streaming in the wind, tin pot with rods, lightning behind",
+    "at": "2026-12-28T11:23:34.615Z"
+  },
+  "orla-b#0": {
+    "verdict": "ACCEPTED",
+    "notes": "singing with eyes shut in pure joy, braids and bone beads, standing stones and moon",
+    "at": "2026-12-28T11:23:34.776Z"
+  },
+  "zizzik-b#0": {
+    "verdict": "ACCEPTED",
+    "notes": "young, wide-eyed and twitchy with crackling cat whiskers, goggles on the tin hat, copper coils",
+    "at": "2026-12-28T11:23:34.954Z"
+  },
+  "olga-b#0": {
+    "verdict": "ACCEPTED",
+    "notes": "clearly a woman now: ginger braids and brow, dark lips round two tusks, horned helmet, fur, forge",
+    "at": "2026-12-28T11:23:35.106Z"
+  },
+  "ophelia-c#0": {
+    "verdict": "REJECTED",
+    "notes": "a candle is painted on her cheek",
+    "at": "2026-12-28T11:23:35.279Z"
+  },
+  "ophelia-d#0": {
+    "verdict": "REJECTED",
+    "notes": "a candle is painted on her cheek again",
+    "at": "2026-12-28T11:23:35.433Z"
+  }
+}

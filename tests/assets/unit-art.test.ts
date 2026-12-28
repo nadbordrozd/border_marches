@@ -288,6 +288,27 @@ describe("unit art lookups", () => {
     expect(keys.size).toBe(48);
   });
 
+  it("gives each named hero a large painting and a face cut from it (bead bzc.295)", () => {
+    const keys = new Set<string>();
+    for (const { id, heroClass } of NAMED_HEROES)
+      for (const [kind, w, h] of [
+        ["large", 160, 192],
+        ["face", 96, 96],
+      ] as const) {
+        const asset = assetByKey(`portrait-${kind}-${id}`);
+        expect(asset).toMatchObject({
+          path: `assets/portraits/${kind}/named-${id}.png`,
+          w,
+          h,
+          category: "portrait",
+          unit: heroArt(heroClass).key,
+        });
+        expect(existsSync(join(PUBLIC, asset.path)), asset.path).toBe(true);
+        keys.add(asset.key);
+      }
+    expect(keys.size).toBe(2 * 48);
+  });
+
   it.each([
     ["Candy Kingdom", CANDY_NAMED_HEROES],
     ["Deepforge", DWARVES_NAMED_HEROES],

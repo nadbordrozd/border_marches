@@ -242,3 +242,33 @@ export const NAMED_HERO_PORTRAITS: readonly PortraitAsset[] =
     category: "portrait",
     unit,
   }));
+
+/**
+ * The named heroes' large painted portraits (set hero-portraits, bead
+ * border_marches-bzc.295; docs/art/classes/portraits.md): 160 x 192, a full
+ * picture with a background of its own. No screen preloads them: load one
+ * when it is shown.
+ */
+export const NAMED_HERO_LARGE_PORTRAITS: readonly PortraitAsset[] =
+  NAMED_HERO_ROWS.map(([heroId, unit]) => ({
+    key: `portrait-large-${heroId}`,
+    path: `assets/portraits/large/named-${heroId}.png`,
+    w: 160,
+    h: 192,
+    category: "portrait",
+    unit,
+  }));
+
+/**
+ * The faces of the same pictures: 96 x 96 of their own pixels, for a 48 px
+ * slot (one art pixel per device pixel on a 2x screen).
+ */
+export const NAMED_HERO_FACE_PORTRAITS: readonly PortraitAsset[] =
+  NAMED_HERO_ROWS.map(([heroId, unit]) => ({
+    key: `portrait-face-${heroId}`,
+    path: `assets/portraits/face/named-${heroId}.png`,
+    w: 96,
+    h: 96,
+    category: "portrait",
+    unit,
+  }));

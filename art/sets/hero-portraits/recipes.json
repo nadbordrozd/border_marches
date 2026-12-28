@@ -1,0 +1,1549 @@
+{
+  "set": "hero-portraits",
+  "bead": "border_marches-bzc.295",
+  "class": "portraits",
+  "exploration": false,
+  "_doc": "Large painted portraits of the 48 named heroes (NAMED_HEROES in src/data/classes.ts), 160 x 192 with a background: see docs/art/classes/portraits.md. Every subject is the whole prompt, in the order the approved probe used: 'Portrait of <person>. <the hero's own background>. <the style sentence, the same for all>'; no fragments, because the fragments of this repository describe the bold chibi sprites and would come before the person. Each hero is the person of its 48 px portrait (set named-heroes). The second output of a hero is a 96 x 96 crop of the same master, not scaled. Recipes are never edited after generation: add a new id (new seed) instead.",
+  "shared": {
+    "painted": {
+      "outline": "lineless",
+      "detail": "highly detailed"
+    }
+  },
+  "defaults": {
+    "endpoint": "create-image-pixen",
+    "fragments": [],
+    "noBackground": false,
+    "options": "@painted",
+    "width": 160,
+    "height": 192
+  },
+  "recipes": [
+    {
+      "id": "cuthbert-a",
+      "concept": "SIR CUTHBERT THE UNHORSED",
+      "seed": 7,
+      "subject": "Portrait of an old knight who keeps falling off his horse: round ruddy face with a sheepish good-humoured smile and kind blue eyes, huge bushy white walrus moustache, a small plaster on his bruised nose, dented open-faced steel helmet with a bent crimson plume, crimson surcoat with a golden cross over steel pauldrons. Behind him a sunny green valley with a blue-roofed castle. Classic 1990s fantasy strategy game hero portrait, head and shoulders filling the frame, three-quarter view, painterly shading with rich warm light from the upper left, detailed expressive face with character, dark soft background, full bleed picture to every edge, no frame, no text"
+    },
+    {
+      "id": "wat-a",
+      "concept": "WAT GREENHOOD",
+      "seed": 101,
+      "subject": "Portrait of a cheeky young yeoman archer of eighteen, head turned to the left: freckled face with a lopsided grin and one raised eyebrow, messy ginger hair falling out of a forest green hood with a small crimson feather, crimson surcoat with a golden cross, a longbow and white-fletched arrows over his shoulder. Behind him an old oak wood at dusk with a straw archery target. Classic 1990s fantasy strategy game hero portrait, head and shoulders filling the frame, three-quarter view, painterly shading with rich warm light from the upper left, detailed expressive face with character, dark soft background, full bleed picture to every edge, no frame, no text"
+    },
+    {
+      "id": "ysolde-a",
+      "concept": "DAME YSOLDE BRIGHTLANCE",
+      "seed": 102,
+      "subject": "Portrait of a brave young lady knight, chin up, head turned to the right: bright confident smile, strong jaw, clear green eyes, a long thick golden braid over one shoulder, polished shining open-faced steel helmet with a tall crimson plume, crimson surcoat with a golden cross over steel pauldrons, a lance with a small crimson pennant beside her. Behind her a tournament field with striped tents in golden evening light. Classic 1990s fantasy strategy game hero portrait, head and shoulders filling the frame, three-quarter view, painterly shading with rich warm light from the upper left, detailed expressive face with character, dark soft background, full bleed picture to every edge, no frame, no text"
+    },
+    {
+      "id": "aldous-a",
+      "concept": "CAPTAIN ALDOUS FERROW",
+      "seed": 103,
+      "subject": "Portrait of a veteran captain of knights of about fifty: warm dark brown skin, a stern but kind weathered face, short grizzled grey-black beard, a black leather eyepatch over one eye, the other eye steady and wise, open-faced steel helmet with a short crimson plume, crimson surcoat with a golden cross over steel pauldrons. Behind him castle battlements with a crimson banner under heavy evening clouds. Classic 1990s fantasy strategy game hero portrait, head and shoulders filling the frame, three-quarter view, painterly shading with rich warm light from the upper left, detailed expressive face with character, dark soft background, full bleed picture to every edge, no frame, no text"
+    },
+    {
+      "id": "wilhelmina-a",
+      "concept": "ABBESS WILHELMINA",
+      "seed": 104,
+      "subject": "Portrait of a kindly elderly abbess and healer: round wrinkled rosy face with a twinkling motherly smile, small round gold spectacles low on her nose, a cream wimple around her face under a tall pointed crimson hat with a golden band, crimson and cream robe, a softly glowing golden heart charm on a chain on her chest. Behind her a candlelit abbey cloister with a stained glass window. Classic 1990s fantasy strategy game hero portrait, head and shoulders filling the frame, three-quarter view, painterly shading with rich warm light from the upper left, detailed expressive face with character, dark soft background, full bleed picture to every edge, no frame, no text"
+    },
+    {
+      "id": "tobias-a",
+      "concept": "MASTER TOBIAS QUILL",
+      "seed": 105,
+      "subject": "Portrait of an eager young scholar wizard, head turned to the left: thin clever face with a dreamy absent-minded smile, big round spectacles, curly ink-black hair, an ink smudge on his cheek, a tall pointed crimson hat with a golden band, crimson and cream robe, a big white quill pen tucked behind his ear. Behind him tall library shelves of old books and a candle. Classic 1990s fantasy strategy game hero portrait, head and shoulders filling the frame, three-quarter view, painterly shading with rich warm light from the upper left, detailed expressive face with character, dark soft background, full bleed picture to every edge, no frame, no text"
+    },
+    {
+      "id": "cuthbert-b",
+      "concept": "SIR CUTHBERT THE UNHORSED",
+      "seed": 111,
+      "subject": "Portrait of a clumsy, lovable old knight: round ruddy face with a sheepish apologetic smile and raised eyebrows, kind blue eyes, a huge bushy white walrus moustache with a clean chin, a small plaster on his bruised red nose, a badly dented open-faced steel helmet sitting crooked with a bent crimson plume, crimson surcoat with a golden cross over steel pauldrons. Behind him a sunny green valley with a blue-roofed castle. Classic 1990s fantasy strategy game hero portrait, head and shoulders filling the frame, three-quarter view, painterly shading with rich warm light from the upper left, detailed expressive face with character, dark soft background, full bleed picture to every edge, no frame, no text"
+    },
+    {
+      "id": "wilhelmina-b",
+      "concept": "ABBESS WILHELMINA",
+      "seed": 114,
+      "subject": "Portrait of a kindly plump elderly abbess and healer, head tilted to the left: round wrinkled rosy face with a big warm grandmotherly smile and crinkled laughing eyes, small round gold spectacles, a cream wimple around her face under a tall pointed crimson hat with a golden band, crimson and cream robe, a softly glowing golden heart charm on a chain on her chest. Behind her a candlelit abbey cloister with a stained glass window. Classic 1990s fantasy strategy game hero portrait, head and shoulders filling the frame, three-quarter view, painterly shading with rich warm light from the upper left, detailed expressive face with character, dark soft background, full bleed picture to every edge, no frame, no text"
+    },
+    {
+      "id": "tobias-b",
+      "concept": "MASTER TOBIAS QUILL",
+      "seed": 115,
+      "subject": "Portrait of a lanky young court scribe and enchanter of twenty-five, head turned to the left: long thin face with a long pointed nose and a wispy chin beard, a delighted absent-minded smile, small half-moon reading spectacles, short curly ink-black hair, an ink smudge on his cheek, a tall pointed crimson hat with a golden band, a crimson robe with a wide cream collar, a big white quill pen tucked behind his ear. Behind him a scriptorium desk with scrolls and a candle. Classic 1990s fantasy strategy game hero portrait, head and shoulders filling the frame, three-quarter view, painterly shading with rich warm light from the upper left, detailed expressive face with character, dark soft background, full bleed picture to every edge, no frame, no text"
+    },
+    {
+      "id": "rosamund-a",
+      "concept": "LADY ROSAMUND OF THE MERE",
+      "seed": 106,
+      "subject": "Portrait of a serene lake enchantress of about thirty, head turned to the right: calm gentle oval face with a faint secret smile, grey-blue eyes, very long straight black hair with a white water lily in it, a tall pointed crimson hat with a flowing cream veil, crimson and cream gown, a small glowing pale blue water drop floating by her shoulder. Behind her a misty moonlit lake with reeds and lilies. Classic 1990s fantasy strategy game hero portrait, head and shoulders filling the frame, three-quarter view, painterly shading with rich warm light from the upper left, detailed expressive face with character, dark soft background, full bleed picture to every edge, no frame, no text"
+    },
+    {
+      "id": "maud-a",
+      "concept": "REEVE MAUD PENNYWISE",
+      "seed": 107,
+      "subject": "Portrait of a plump shrewd middle-aged village reeve: round face with rosy cheeks, one eyebrow raised and a knowing bargaining smile, sharp hazel eyes, curly copper-red hair, a tall pointed crimson hat with a golden band and a shiny gold coin tucked in it, crimson and cream gown, a fat leather coin purse hanging on a cord round her neck. Behind her a village market with thatched houses at dusk. Classic 1990s fantasy strategy game hero portrait, head and shoulders filling the frame, three-quarter view, painterly shading with rich warm light from the upper left, detailed expressive face with character, dark soft background, full bleed picture to every edge, no frame, no text"
+    },
+    {
+      "id": "cuthbert-c",
+      "concept": "SIR CUTHBERT THE UNHORSED",
+      "seed": 121,
+      "subject": "Portrait of a clumsy, lovable old knight: round ruddy face with a sheepish apologetic smile and raised white eyebrows, kind blue eyes, a huge bushy white walrus moustache, a small white sticking plaster across the bridge of his big red nose, a badly dented open-faced steel helmet sitting crooked with a bent crimson plume, crimson surcoat with a golden cross over steel pauldrons. Behind him a sunny green valley with a blue-roofed castle. Classic 1990s fantasy strategy game hero portrait, head and shoulders filling the frame, three-quarter view, painterly shading with rich warm light from the upper left, detailed expressive face with character, dark soft background, full bleed picture to every edge, no frame, no text"
+    },
+    {
+      "id": "tobias-c",
+      "concept": "MASTER TOBIAS QUILL",
+      "seed": 125,
+      "subject": "Portrait of a lanky young court scribe and enchanter of twenty-five, head turned to the left: narrow freckled face with a short dark chin beard, a delighted absent-minded smile and raised eyebrows, large round brass spectacles, short curly ink-black hair, an ink smudge on his cheek, a wide-brimmed pointed crimson wizard hat with a golden band, a crimson robe with a wide cream collar, a big white quill pen tucked behind his ear. Behind him a scriptorium with shelves of scrolls and a candle. Classic 1990s fantasy strategy game hero portrait, head and shoulders filling the frame, three-quarter view, painterly shading with rich warm light from the upper left, detailed expressive face with character, dark soft background, full bleed picture to every edge, no frame, no text"
+    },
+    {
+      "id": "maud-b",
+      "concept": "REEVE MAUD PENNYWISE",
+      "seed": 127,
+      "subject": "Portrait of a plump shrewd middle-aged village woman, head turned to the left: round motherly face with rosy cheeks and full lips, one eyebrow raised and a knowing bargaining smile, sharp hazel eyes, long curly copper-red hair falling on her shoulders, small gold earrings, a tall pointed crimson hat with a golden band, crimson and cream gown with a laced bodice, a fat leather purse spilling shiny gold coins at the bottom of the picture. Behind her a village market with thatched houses at dusk. Classic 1990s fantasy strategy game hero portrait, head and shoulders filling the frame, three-quarter view, painterly shading with rich warm light from the upper left, detailed expressive face with character, dark soft background, full bleed picture to every edge, no frame, no text"
+    },
+    {
+      "id": "mortimer-a",
+      "concept": "SIR MORTIMER STILLSTANDING",
+      "seed": 201,
+      "subject": "Portrait of an undead knight who has stood on guard for three hundred years, stiffly upright, head turned to the right: long pale ivory skull face with glowing violet eyes and a dutiful solemn look, a long stringy grey cobweb beard hanging from the jaw, tall dented dark iron helmet with a tarnished bronze rim and a tall straight black plume, a small spider hanging from it, dark iron pauldrons, ragged black cape with violet trim. Behind him the ruined gate of an old castle with ravens under a violet night sky. Classic 1990s fantasy strategy game hero portrait, head and shoulders filling the frame, three-quarter view, painterly shading with rich warm light from the upper left, detailed expressive face with character, dark soft background, full bleed picture to every edge, no frame, no text"
+    },
+    {
+      "id": "agatha-a",
+      "concept": "THE DOWAGER COUNTESS AGATHA",
+      "seed": 7,
+      "subject": "Portrait of an undead dowager countess: a gaunt elegant pale skull-like face with violet glowing eyes, piled white hair with a small ruby tiara, a high black lace collar and purple silk gown. Behind her a moonlit churchyard with a crooked mausoleum. A pearl necklace at her throat. Classic 1990s fantasy strategy game hero portrait, head and shoulders filling the frame, three-quarter view, painterly shading with rich warm light from the upper left, detailed expressive face with character, dark soft background, full bleed picture to every edge, no frame, no text"
+    },
+    {
+      "id": "bartholomew-a",
+      "concept": "COLONEL BARTHOLOMEW DUST",
+      "seed": 203,
+      "subject": "Portrait of a pompous undead colonel, chest puffed out, head turned to the left: pale ivory skull face with glowing violet eyes, a huge bushy grey handlebar moustache, a gold monocle over one eye, dented dark iron helmet with a tarnished bronze rim and a ragged black plume, dark iron pauldrons, two bronze medals and a violet sash on his chest. Behind him a dusty old battlefield with tattered flags in pale evening light. Classic 1990s fantasy strategy game hero portrait, head and shoulders filling the frame, three-quarter view, painterly shading with rich warm light from the upper left, detailed expressive face with character, dark soft background, full bleed picture to every edge, no frame, no text"
+    },
+    {
+      "id": "jeb-a",
+      "concept": "OLD JEB THE GRAVEDIGGER",
+      "seed": 204,
+      "subject": "Portrait of a cheerful old undead gravedigger: pale ivory skull face with a huge friendly gap-toothed grin and glowing violet eyes, a few wisps of white hair, dented dark iron helmet pushed back on his head, ragged black cape with violet trim, a small glowing violet crystal on a string at his neck, a rusty shovel over one shoulder. Behind him a foggy night graveyard with crooked headstones and a lantern. Classic 1990s fantasy strategy game hero portrait, head and shoulders filling the frame, three-quarter view, painterly shading with rich warm light from the upper left, detailed expressive face with character, dark soft background, full bleed picture to every edge, no frame, no text"
+    },
+    {
+      "id": "graves-a",
+      "concept": "MR GRAVES, FUNERAL DIRECTOR",
+      "seed": 205,
+      "subject": "Portrait of a solemn polite undertaker, head tilted slightly: long gaunt pale yellowish face with hollow cheeks, a tiny professional smile, slicked black hair, small round dark spectacles, a very tall black top hat with a violet band, black frock coat with a cream collar, black silk tie and a white lily in the buttonhole. Behind him a funeral parlour with rows of candles and dark violet drapes. Classic 1990s fantasy strategy game hero portrait, head and shoulders filling the frame, three-quarter view, painterly shading with rich warm light from the upper left, detailed expressive face with character, dark soft background, full bleed picture to every edge, no frame, no text"
+    },
+    {
+      "id": "ophelia-a",
+      "concept": "MADAME OPHELIA VEIL",
+      "seed": 206,
+      "subject": "Portrait of a mysterious lady spirit medium of about forty, head turned to the right: pale face with half-closed violet eyes, a knowing sideways glance and dark violet lips, long straight black hair, a small black top hat with a violet band and a black lace veil over one eye, black frock coat with a black lace collar, lit by a violet candle flame beside her. Behind her a seance room with velvet curtains and a glowing crystal ball. Classic 1990s fantasy strategy game hero portrait, head and shoulders filling the frame, three-quarter view, painterly shading with rich warm light from the upper left, detailed expressive face with character, dark soft background, full bleed picture to every edge, no frame, no text"
+    },
+    {
+      "id": "agatha-b",
+      "concept": "THE DOWAGER COUNTESS AGATHA",
+      "seed": 212,
+      "subject": "Portrait of an undead dowager countess, chin raised haughtily, head turned to the left: an elegant ivory skull face with arched painted eyebrows, glowing violet eyes looking down her nose and a trace of violet rouge on the cheekbones, towering piled white hair with a small ruby tiara, a high black lace collar, a neat pearl choker and a purple silk gown. Behind her a moonlit churchyard with a crooked mausoleum. Classic 1990s fantasy strategy game hero portrait, head and shoulders filling the frame, three-quarter view, painterly shading with rich warm light from the upper left, detailed expressive face with character, dark soft background, full bleed picture to every edge, no frame, no text"
+    },
+    {
+      "id": "bartholomew-b",
+      "concept": "COLONEL BARTHOLOMEW DUST",
+      "seed": 213,
+      "subject": "Portrait of a pompous undead colonel, chest puffed out, head turned to the left: pale ivory skull face with glowing violet eyes, one of them behind a round glass monocle in a gold rim, a huge bushy grey handlebar moustache, dented dark iron helmet with a tarnished bronze rim and a ragged black plume, a black dress uniform with violet trim, dark iron pauldrons and two bronze medals. Behind him a dusty old battlefield with tattered flags in pale evening light. Classic 1990s fantasy strategy game hero portrait, head and shoulders filling the frame, three-quarter view, painterly shading with rich warm light from the upper left, detailed expressive face with character, dark soft background, full bleed picture to every edge, no frame, no text"
+    },
+    {
+      "id": "graves-b",
+      "concept": "MR GRAVES, FUNERAL DIRECTOR",
+      "seed": 215,
+      "subject": "Portrait of a solemn elderly undertaker, head tilted politely: a very long gaunt pale waxy face with hollow cheeks, deep-set eyes behind small round dark spectacles, thin lips in a tiny professional smile, slicked black hair, a very tall black top hat with a violet band and a long black ribbon, black frock coat with a cream collar, black silk tie and a white lily in the buttonhole. Behind him a funeral parlour with rows of candles and dark violet drapes. Classic 1990s fantasy strategy game hero portrait, head and shoulders filling the frame, three-quarter view, painterly shading with rich warm light from the upper left, detailed expressive face with character, dark soft background, full bleed picture to every edge, no frame, no text"
+    },
+    {
+      "id": "ophelia-b",
+      "concept": "MADAME OPHELIA VEIL",
+      "seed": 216,
+      "subject": "Portrait of a mysterious lady spirit medium of about forty, head turned to the right: pale face with half-closed violet eyes, a knowing sideways glance and dark violet lips, long straight black hair, a small black top hat with a violet band and a black lace veil falling over half her face, black dress with a high black lace collar, a violet candle flame lighting her cheek. Behind her a seance room with dark velvet curtains and a glowing crystal ball. Classic 1990s fantasy strategy game hero portrait, head and shoulders filling the frame, three-quarter view, painterly shading with rich warm light from the upper left, detailed expressive face with character, dark soft background, full bleed picture to every edge, no frame, no text"
+    },
+    {
+      "id": "ignatius-a",
+      "concept": "DOCTOR IGNATIUS CRANE",
+      "seed": 207,
+      "subject": "Portrait of a thin fussy elderly doctor, head turned to the right in three-quarter view: pale bony face with a very long pointed nose like a crane's beak, bushy white mutton-chop sideburns, silver pince-nez glasses, pursed lips and one white eyebrow raised in disapproval, a short black top hat with a violet band, black frock coat with a cream collar, a silver stethoscope round his neck. Behind him a dim study with shelves of glass jars and a hanging skeleton. Classic 1990s fantasy strategy game hero portrait, head and shoulders filling the frame, three-quarter view, painterly shading with rich warm light from the upper left, detailed expressive face with character, dark soft background, full bleed picture to every edge, no frame, no text"
+    },
+    {
+      "id": "hester-a",
+      "concept": "WIDOW HESTER BLACKWOOD",
+      "seed": 208,
+      "subject": "Portrait of a stern old widow, head turned to the left: pale wrinkled face with sunken violet eyes, a sharp chin and a tight-lipped frown that hides a joke, grey hair in a tight bun, a black hat with a violet band and a long black mourning veil streaming back, black dress with a cream collar and a violet cameo brooch, a tiny pale violet ghost peeping over her shoulder. Behind her a crooked manor house on a hill with bare trees under the moon. Classic 1990s fantasy strategy game hero portrait, head and shoulders filling the frame, three-quarter view, painterly shading with rich warm light from the upper left, detailed expressive face with character, dark soft background, full bleed picture to every edge, no frame, no text"
+    },
+    {
+      "id": "grukk-a",
+      "concept": "GRUKK MANYTEETH",
+      "seed": 301,
+      "subject": "Portrait of a scrappy goblin warlord: broad green face with an enormous proud grin crammed with far too many crooked cream teeth, tiny gleeful eyes, a big flat nose, long pointed ears with a bite out of one, battered golden spiked helmet, shaggy cream fur collar over leather, a necklace of big teeth. Behind him a war camp under a red mesa at dusk. Classic 1990s fantasy strategy game hero portrait, head and shoulders filling the frame, three-quarter view, painterly shading with rich warm light from the upper left, detailed expressive face with character, dark soft background, full bleed picture to every edge, no frame, no text"
+    },
+    {
+      "id": "olga-a",
+      "concept": "BIG OLGA ANVILFIST",
+      "seed": 302,
+      "subject": "Portrait of a huge burly goblin warrior woman, head turned to the right: broad green face with small tusks and a confident lopsided smirk, heavy eyebrows, long pointed ears with iron rings, two thick ginger braids, battered golden helmet with two short horns, massive shoulders under a shaggy cream fur collar, dark iron armour. Behind her a goblin forge with an anvil and glowing coals. Classic 1990s fantasy strategy game hero portrait, head and shoulders filling the frame, three-quarter view, painterly shading with rich warm light from the upper left, detailed expressive face with character, dark soft background, full bleed picture to every edge, no frame, no text"
+    },
+    {
+      "id": "skarn-a",
+      "concept": "SKARN THE LOUD",
+      "seed": 303,
+      "subject": "Portrait of a bellowing goblin warlord, head thrown back: green face with a scar across one cheek, eyes squeezed shut, mouth wide open in a tremendous shout showing his tongue and crooked teeth, long pointed ears, battered golden helmet with a tall spike, shaggy cream fur collar, a battered tin megaphone hanging on a strap across his chest. Behind him a red canyon with war drums and a bonfire at dusk. Classic 1990s fantasy strategy game hero portrait, head and shoulders filling the frame, three-quarter view, painterly shading with rich warm light from the upper left, detailed expressive face with character, dark soft background, full bleed picture to every edge, no frame, no text"
+    },
+    {
+      "id": "nix-a",
+      "concept": "NIX FINGERS",
+      "seed": 304,
+      "subject": "Portrait of a sly skinny goblin thief, head turned to the left: narrow green face with a long thin nose, sneaky half-closed yellow eyes looking sideways and a crafty smirk with one gold tooth, long pointed ears full of stolen gold earrings, a golden helmet too big for him tilted over one eye, cream fur collar hung with stolen necklaces and gold coins. Behind him a dark cave heaped with stolen treasure. Classic 1990s fantasy strategy game hero portrait, head and shoulders filling the frame, three-quarter view, painterly shading with rich warm light from the upper left, detailed expressive face with character, dark soft background, full bleed picture to every edge, no frame, no text"
+    },
+    {
+      "id": "squall-a",
+      "concept": "OLD MOTHER SQUALL",
+      "seed": 305,
+      "subject": "Portrait of an ancient goblin storm witch: wrinkled green face with a long hooked nose with a wart, one big snaggle tooth and wild delighted eyes, long pointed ears, huge white hair blown sideways by the wind, a dented tin pot hat with a small lightning rod, a yellow knitted shawl. Behind her a dark thunderstorm over the steppe with a yellow lightning bolt. Classic 1990s fantasy strategy game hero portrait, head and shoulders filling the frame, three-quarter view, painterly shading with rich warm light from the upper left, detailed expressive face with character, dark soft background, full bleed picture to every edge, no frame, no text"
+    },
+    {
+      "id": "zizzik-a",
+      "concept": "ZIZZIK SPARKWHISKER",
+      "seed": 306,
+      "subject": "Portrait of a young twitchy goblin inventor, head turned to the right: thin green face with huge excited eyes, a wide nervous grin, long frazzled white whiskers crackling with little yellow sparks, long pointed ears, round brass goggles pushed up on a dented tin pot hat with a small lightning rod, a yellow scarf. Behind him a dark workshop hut with copper coils and blue sparks. Classic 1990s fantasy strategy game hero portrait, head and shoulders filling the frame, three-quarter view, painterly shading with rich warm light from the upper left, detailed expressive face with character, dark soft background, full bleed picture to every edge, no frame, no text"
+    },
+    {
+      "id": "graves-c",
+      "concept": "MR GRAVES, FUNERAL DIRECTOR",
+      "seed": 225,
+      "subject": "Portrait of a solemn elderly undertaker with chalk-white skin: a very long narrow gaunt face, sunken cheeks, high forehead, heavy-lidded mournful eyes behind small round spectacles, thin lips in a tiny professional smile, slicked black hair, a very tall black top hat with a violet band, black frock coat with a cream collar, black silk tie and a white lily in the buttonhole. Behind him a funeral parlour with rows of candles and dark violet drapes. Classic 1990s fantasy strategy game hero portrait, head and shoulders filling the frame, three-quarter view, painterly shading with rich warm light from the upper left, detailed expressive face with character, dark soft background, full bleed picture to every edge, no frame, no text"
+    },
+    {
+      "id": "ignatius-b",
+      "concept": "DOCTOR IGNATIUS CRANE",
+      "seed": 217,
+      "subject": "Portrait of a thin fussy elderly doctor with ashen pale skin, head turned to the right: bony face with a long thin sharp human nose, silver pince-nez glasses, big bushy white mutton-chop sideburns and a bare chin, pursed lips and one white eyebrow raised in disapproval, a short black top hat with a violet band, black frock coat with a cream collar, a silver stethoscope round his neck. Behind him a dim study with shelves of glass jars and a hanging skeleton. Classic 1990s fantasy strategy game hero portrait, head and shoulders filling the frame, three-quarter view, painterly shading with rich warm light from the upper left, detailed expressive face with character, dark soft background, full bleed picture to every edge, no frame, no text"
+    },
+    {
+      "id": "nix-b",
+      "concept": "NIX FINGERS",
+      "seed": 314,
+      "subject": "Portrait of a sly skinny goblin thief, head turned to the left: narrow green face with a long thin nose, sneaky half-closed yellow eyes looking sideways and a crafty smirk with one gold tooth, long pointed ears full of stolen gold earrings, a dented golden helmet too big for him slipping over one eyebrow, cream fur collar hung with stolen necklaces and gold coins. Behind him a cave heaped with stolen treasure in torchlight. Classic 1990s fantasy strategy game hero portrait, head and shoulders filling the frame, three-quarter view, painterly shading with rich warm light from the upper left, detailed expressive face with character, dark soft background, full bleed picture to every edge, no frame, no text"
+    },
+    {
+      "id": "squall-b",
+      "concept": "OLD MOTHER SQUALL",
+      "seed": 315,
+      "subject": "Portrait of an ancient goblin storm witch, head turned to the left: wrinkled green face with a long hooked green nose with a wart, a cackling grin with one big snaggle tooth, one eye wide and one eye squinting, long pointed ears, huge wild white hair blown sideways by the wind, a dented tin pot hat with a small lightning rod, a yellow knitted shawl. Behind her dark storm clouds over the steppe lit by distant lightning. Classic 1990s fantasy strategy game hero portrait, head and shoulders filling the frame, three-quarter view, painterly shading with rich warm light from the upper left, detailed expressive face with character, dark soft background, full bleed picture to every edge, no frame, no text"
+    },
+    {
+      "id": "snagga-a",
+      "concept": "SNAGGA THREE-KETTLES",
+      "seed": 307,
+      "subject": "Portrait of a plump cosy goblin storm witch: round green face with fat cheeks, a big gap-toothed grin and merry little eyes, long pointed ears, frizzy grey hair, a tall hat made of three dented tin kettles stacked on top of each other with white steam puffing from the spouts, a yellow shawl. Behind her a goblin camp kitchen with steaming cauldrons at night. Classic 1990s fantasy strategy game hero portrait, head and shoulders filling the frame, three-quarter view, painterly shading with rich warm light from the upper left, detailed expressive face with character, dark soft background, full bleed picture to every edge, no frame, no text"
+    },
+    {
+      "id": "pim-a",
+      "concept": "PIM POWDERKEG",
+      "seed": 308,
+      "subject": "Portrait of a small round goblin bomb maker girl, head turned to the right: chubby green face smudged with black soot, singed frizzy eyebrows, huge sparkling delighted eyes and a naughty grin with one tooth missing, long pointed ears, a scorched dented tin pot hat, a yellow scarf, a round black bomb with a lit sparking fuse beside her cheek. Behind her a powder store with stacked barrels and drifting smoke. Classic 1990s fantasy strategy game hero portrait, head and shoulders filling the frame, three-quarter view, painterly shading with rich warm light from the upper left, detailed expressive face with character, dark soft background, full bleed picture to every edge, no frame, no text"
+    },
+    {
+      "id": "kernel-a",
+      "concept": "CAPTAIN KERNEL CRACKWELL",
+      "seed": 401,
+      "subject": "Portrait of a dashing young wooden toy-soldier nutcracker captain with a glossy painted wooden face: big confident blue eyes, round rosy painted cheeks, a square hinged wooden jaw with a bright grin of white teeth, a curled black painted moustache, a very tall black shako hat with a red and white peppermint swirl badge and a pink plume, a candy-cane red coat with white icing frogging and golden epaulettes. Behind him a gingerbread castle at pink dusk. Classic 1990s fantasy strategy game hero portrait, head and shoulders filling the frame, three-quarter view, painterly shading with rich warm light from the upper left, detailed expressive face with character, dark soft background, full bleed picture to every edge, no frame, no text"
+    },
+    {
+      "id": "brittle-a",
+      "concept": "DAME BRITTLE HAZELBY",
+      "seed": 402,
+      "subject": "Portrait of a brave wooden toy-soldier nutcracker lady with a glossy painted wooden face, head turned to the right: big determined brown eyes with long painted lashes, round rosy cheeks, a square hinged wooden jaw with a proud smile, two hazelnut-brown braids, a tall black shako hat with a pink plume and an amber toffee badge, a candy-cane red coat with white icing frogging, a small red gummy bear sitting on her shoulder. Behind her a forest of candy canes and frosted trees. Classic 1990s fantasy strategy game hero portrait, head and shoulders filling the frame, three-quarter view, painterly shading with rich warm light from the upper left, detailed expressive face with character, dark soft background, full bleed picture to every edge, no frame, no text"
+    },
+    {
+      "id": "walnut-a",
+      "concept": "MAJOR WALNUT THUMPS",
+      "seed": 403,
+      "subject": "Portrait of a stout old wooden toy-soldier nutcracker major with a painted wooden face, head turned to the left: a huge square hinged jaw cracking a big brown walnut between white teeth, bushy white eyebrows, big white mutton-chop sideburns, a gold monocle, a very tall black shako hat with a golden star and a pink plume, a candy-cane red coat with white icing frogging and big golden epaulettes. Behind him chocolate mountains with white icing on the peaks. Classic 1990s fantasy strategy game hero portrait, head and shoulders filling the frame, three-quarter view, painterly shading with rich warm light from the upper left, detailed expressive face with character, dark soft background, full bleed picture to every edge, no frame, no text"
+    },
+    {
+      "id": "humbug-a",
+      "concept": "CORPORAL HUMBUG",
+      "seed": 404,
+      "subject": "Portrait of a grumpy little wooden toy-soldier nutcracker corporal with a painted wooden face: a sour suspicious frown, narrowed eyes under heavy black brows, a big square hinged jaw clamping a shiny gold coin between white teeth, a short black brush moustache, a squat cap striped in cream and dark brown like a humbug sweet, a candy-cane red coat with white icing frogging. Behind him a striped sentry box by a sugar gate on a snowy night. Classic 1990s fantasy strategy game hero portrait, head and shoulders filling the frame, three-quarter view, painterly shading with rich warm light from the upper left, detailed expressive face with character, dark soft background, full bleed picture to every edge, no frame, no text"
+    },
+    {
+      "id": "praline-a",
+      "concept": "MADAME PRALINE",
+      "seed": 405,
+      "subject": "Portrait of an elegant middle-aged pastry chef lady, head turned to the left: a sly charming half smile, half-closed brown eyes, a beauty mark, a towering glossy praline-brown beehive hairdo with a small white frilly cap and a pink bow, pearl earrings, a strawberry pink dress with a white frilly apron bib and a little gold bell pinned on it. Behind her a patisserie window with cakes and macaroons in lamplight. Classic 1990s fantasy strategy game hero portrait, head and shoulders filling the frame, three-quarter view, painterly shading with rich warm light from the upper left, detailed expressive face with character, dark soft background, full bleed picture to every edge, no frame, no text"
+    },
+    {
+      "id": "treacle-a",
+      "concept": "OLD MOTHER TREACLE",
+      "seed": 406,
+      "subject": "Portrait of a very old round granny cook: a kindly deeply wrinkled face with a toothless smile, tiny squinting happy eyes, a hairy mole on her chin, grey hair in a bun under a big white frilly mob cap with a pink ribbon, a strawberry pink shawl over a white apron, a wooden ladle dripping golden treacle beside her. Behind her a cosy dark kitchen with copper pans and a glowing hearth. Classic 1990s fantasy strategy game hero portrait, head and shoulders filling the frame, three-quarter view, painterly shading with rich warm light from the upper left, detailed expressive face with character, dark soft background, full bleed picture to every edge, no frame, no text"
+    },
+    {
+      "id": "kernel-b",
+      "concept": "CAPTAIN KERNEL CRACKWELL",
+      "seed": 411,
+      "subject": "Portrait of a dashing young toy soldier captain made of painted wood, like a carved marionette, head turned to the right: smooth glossy wooden face with visible wood grain and a hinged jaw line, big confident blue eyes, round rosy painted cheeks, a bright cocky grin of white teeth, a thin curled black painted moustache, short painted black hair, a clean wooden chin, a tall black shako hat with a red and white peppermint swirl badge and a pink plume, a candy-cane red coat with white icing frogging and golden epaulettes. Behind him a gingerbread castle at pink dusk. Classic 1990s fantasy strategy game hero portrait, head and shoulders filling the frame, three-quarter view, painterly shading with rich warm light from the upper left, detailed expressive face with character, dark soft background, full bleed picture to every edge, no frame, no text"
+    },
+    {
+      "id": "brittle-b",
+      "concept": "DAME BRITTLE HAZELBY",
+      "seed": 412,
+      "subject": "Portrait of a brave young toy soldier woman made of painted wood, like a carved wooden doll, head turned to the right: smooth glossy feminine wooden face with visible wood grain and a hinged jaw line, big determined brown eyes with long painted lashes, round rosy painted cheeks, small nose, a proud red-lipped smile, two hazelnut-brown braids, a tall black shako hat with a pink plume and an amber toffee badge, a candy-cane red coat with white icing frogging, a small red gummy bear sitting on her shoulder. Behind her a forest of candy canes and frosted trees at dusk. Classic 1990s fantasy strategy game hero portrait, head and shoulders filling the frame, three-quarter view, painterly shading with rich warm light from the upper left, detailed expressive face with character, dark soft background, full bleed picture to every edge, no frame, no text"
+    },
+    {
+      "id": "humbug-b",
+      "concept": "CORPORAL HUMBUG",
+      "seed": 414,
+      "subject": "Portrait of a grumpy little toy soldier corporal made of painted wood, like a carved marionette, head turned to the left: square glossy wooden face with visible wood grain, angry slanted black eyebrows, narrowed suspicious eyes, a short black brush moustache, a big square hinged jaw clenching a shiny gold coin between white teeth, short black hair, a squat flat cap striped in cream and dark brown, a candy-cane red coat with white icing frogging and golden corporal stripes. Behind him a striped sentry box by a sugar gate on a snowy night. Classic 1990s fantasy strategy game hero portrait, head and shoulders filling the frame, three-quarter view, painterly shading with rich warm light from the upper left, detailed expressive face with character, dark soft background, full bleed picture to every edge, no frame, no text"
+    },
+    {
+      "id": "fondant-a",
+      "concept": "AUNTIE FONDANT",
+      "seed": 407,
+      "subject": "Portrait of a plump cheerful middle-aged aunt baker, head turned to the right: a big beaming laughing smile, very pink round cheeks, a dab of flour on her nose, curly pastel mint-green hair in curlers under a white frilly mob cap with a pink ribbon, a strawberry pink dress with a white frilly apron bib, a brass hourglass egg-timer on a chain round her neck. Behind her a warm bakery with an oven and shelves of iced buns. Classic 1990s fantasy strategy game hero portrait, head and shoulders filling the frame, three-quarter view, painterly shading with rich warm light from the upper left, detailed expressive face with character, dark soft background, full bleed picture to every edge, no frame, no text"
+    },
+    {
+      "id": "gingersnap-a",
+      "concept": "GRANNY GINGERSNAP",
+      "seed": 408,
+      "subject": "Portrait of a tiny very old grandmother baker, head tilted: a sweet crinkly mischievous smile, a big round nose, enormous round spectacles that magnify her eyes, faded ginger curls turning white under a white frilly mob cap with a pink ribbon, a gingerbread-brown knitted shawl over a strawberry pink dress, a gingerbread man cookie with white icing peeping out of her shawl. Behind her a gingerbread cottage with icing on the roof in a snowy evening. Classic 1990s fantasy strategy game hero portrait, head and shoulders filling the frame, three-quarter view, painterly shading with rich warm light from the upper left, detailed expressive face with character, dark soft background, full bleed picture to every edge, no frame, no text"
+    },
+    {
+      "id": "ignatius-c",
+      "concept": "DOCTOR IGNATIUS CRANE",
+      "seed": 227,
+      "subject": "Portrait of a thin fussy elderly doctor with ashen pale skin, head turned to the right: bony clean-shaven face with a very long thin pointed human nose, small silver pince-nez glasses, big fluffy white side whiskers on both cheeks, bare upper lip and bare chin, pursed lips and one white eyebrow raised in disapproval, a short black top hat with a violet band, black frock coat with a cream collar and black tie, a doctor's silver stethoscope hanging round his neck. Behind him a dim study with shelves of glass jars and a hanging skeleton. Classic 1990s fantasy strategy game hero portrait, head and shoulders filling the frame, three-quarter view, painterly shading with rich warm light from the upper left, detailed expressive face with character, dark soft background, full bleed picture to every edge, no frame, no text"
+    },
+    {
+      "id": "brakka-a",
+      "concept": "THANE BRAKKA BOLTBEARD",
+      "seed": 501,
+      "subject": "Portrait of a burly middle-aged dwarf lord: a fierce proud grin, thick black eyebrows, broad broken nose, a huge jet-black beard braided into two forks with big iron bolts and nuts threaded on the braids, brass goggles pushed up on a polished brass helmet with a verdigris green crest, verdigris green pauldrons with brass rivets. Behind him a great dwarven hall with pillars and a glowing lava forge. Classic 1990s fantasy strategy game hero portrait, head and shoulders filling the frame, three-quarter view, painterly shading with rich warm light from the upper left, detailed expressive face with character, dark soft background, full bleed picture to every edge, no frame, no text"
+    },
+    {
+      "id": "gristle-a",
+      "concept": "OLD GRISTLE COPPERPOT",
+      "seed": 502,
+      "subject": "Portrait of a very old grumpy dwarf veteran, head turned to the left: a scarred wrinkled face with one eye squeezed shut and the other glaring, bushy grey eyebrows, a big red nose, a long tangled grey beard, a dented copper cooking pot with a handle worn as a helmet with brass goggles on it, verdigris green pauldrons with brass rivets, the brass barrel of a rivet gun over his shoulder. Behind him a dark mine tunnel with a barricade of barrels and a lantern. Classic 1990s fantasy strategy game hero portrait, head and shoulders filling the frame, three-quarter view, painterly shading with rich warm light from the upper left, detailed expressive face with character, dark soft background, full bleed picture to every edge, no frame, no text"
+    },
+    {
+      "id": "hilde-a",
+      "concept": "CAPTAIN HILDE IRONKETTLE",
+      "seed": 503,
+      "subject": "Portrait of a brave young dwarf woman captain, head turned to the right: broad freckled face with a determined smile and bright brown eyes, two thick ginger braids with brass rings, brass goggles pushed up on a polished brass helmet with a verdigris green crest and two curly iron ram horns, verdigris green pauldrons with brass rivets and a golden star. Behind her a mountain fortress gate in falling snow at dusk. Classic 1990s fantasy strategy game hero portrait, head and shoulders filling the frame, three-quarter view, painterly shading with rich warm light from the upper left, detailed expressive face with character, dark soft background, full bleed picture to every edge, no frame, no text"
+    },
+    {
+      "id": "dunstan-a",
+      "concept": "FOREMAN DUNSTAN COALBRIGHT",
+      "seed": 504,
+      "subject": "Portrait of a jolly round dwarf foreman, head tilted back: a broad belly-laughing smile, coal-smudged rosy cheeks, crinkled eyes, a short bushy dark brown beard, a polished brass helmet with a glowing miner's lamp on its front, brass goggles hanging round his neck, verdigris green pauldrons with brass rivets, an iron pickaxe over one shoulder. Behind him a coal mine with a loaded cart and hanging lanterns. Classic 1990s fantasy strategy game hero portrait, head and shoulders filling the frame, three-quarter view, painterly shading with rich warm light from the upper left, detailed expressive face with character, dark soft background, full bleed picture to every edge, no frame, no text"
+    },
+    {
+      "id": "mags-a",
+      "concept": "MAGS SPARKWRENCH",
+      "seed": 505,
+      "subject": "Portrait of a spunky young dwarf woman inventor, head turned to the left: a big cheeky grin with a gap between her front teeth, freckles, bright green eyes, short messy auburn hair sticking out in all directions, a tall iron-grey top hat with a verdigris green band and brass goggles on the brim, a copper-coloured coat with brass buttons, a big brass wrench over her shoulder crackling with small blue sparks. Behind her a workshop with brass coils throwing blue lightning. Classic 1990s fantasy strategy game hero portrait, head and shoulders filling the frame, three-quarter view, painterly shading with rich warm light from the upper left, detailed expressive face with character, dark soft background, full bleed picture to every edge, no frame, no text"
+    },
+    {
+      "id": "silas-a",
+      "concept": "SILAS LEDGERBY",
+      "seed": 506,
+      "subject": "Portrait of a prim thin-faced elderly dwarf moneylender, chin raised, head turned to the right: a polite calculating smile, a gold monocle, a neat pointed silver-grey beard, a tall iron-grey top hat with a verdigris green band and small brass goggles on the brim, a copper-coloured coat with brass buttons over a white collar, a quill behind his ear and a green ledger book under his arm. Behind him a vault with a round brass door and stacked gold bars. Classic 1990s fantasy strategy game hero portrait, head and shoulders filling the frame, three-quarter view, painterly shading with rich warm light from the upper left, detailed expressive face with character, dark soft background, full bleed picture to every edge, no frame, no text"
+    },
+    {
+      "id": "kernel-c",
+      "concept": "CAPTAIN KERNEL CRACKWELL",
+      "seed": 421,
+      "subject": "Portrait of a dashing young toy soldier captain made of painted wood, like a carved marionette, head turned to the right: smooth glossy wooden face with visible wood grain and a hinged jaw line, big confident blue eyes, round rosy painted cheeks, a bright cocky grin of white teeth, a thin curled black painted moustache, short painted black hair, a clean wooden chin, a black shako hat with a red and white peppermint swirl badge and a pink plume, a candy-cane red coat with white icing frogging and golden epaulettes. The whole hat and plume fit in the picture with sky above them. Behind him a gingerbread castle at pink dusk. Classic 1990s fantasy strategy game hero portrait, head and shoulders filling the frame, three-quarter view, painterly shading with rich warm light from the upper left, detailed expressive face with character, dark soft background, full bleed picture to every edge, no frame, no text"
+    },
+    {
+      "id": "brittle-c",
+      "concept": "DAME BRITTLE HAZELBY",
+      "seed": 422,
+      "subject": "Portrait of a brave young toy soldier woman made of painted wood, like a carved wooden doll, head turned to the left: smooth glossy feminine wooden face with visible wood grain and a hinged jaw line, big determined brown eyes with long painted lashes, one eyebrow raised, round rosy painted cheeks, a proud red-lipped smile, two hazelnut-brown braids, a black shako hat with a pink plume and an amber toffee badge, a candy-cane red coat with white icing frogging, a small red gummy bear sitting on her shoulder. The whole hat and plume fit in the picture with sky above them. Behind her a forest of candy canes and frosted trees at dusk. Classic 1990s fantasy strategy game hero portrait, head and shoulders filling the frame, three-quarter view, painterly shading with rich warm light from the upper left, detailed expressive face with character, dark soft background, full bleed picture to every edge, no frame, no text"
+    },
+    {
+      "id": "humbug-c",
+      "concept": "CORPORAL HUMBUG",
+      "seed": 424,
+      "subject": "Portrait of a grumpy little toy soldier corporal made of painted wood, like a carved nutcracker doll, head turned to the left: round glossy wooden head with visible wood grain, angry slanted black eyebrows, narrowed suspicious eyes, rosy painted cheeks, a short black brush moustache, a big hinged wooden jaw clenching a shiny gold coin between white teeth, no beard, a squat cap striped in cream and chocolate brown like a humbug sweet, a candy-cane red coat with white icing frogging and golden epaulettes. Behind him a striped sentry box by a sugar gate on a snowy night. Classic 1990s fantasy strategy game hero portrait, head and shoulders filling the frame, three-quarter view, painterly shading with rich warm light from the upper left, detailed expressive face with character, dark soft background, full bleed picture to every edge, no frame, no text"
+    },
+    {
+      "id": "gristle-b",
+      "concept": "OLD GRISTLE COPPERPOT",
+      "seed": 512,
+      "subject": "Portrait of a very old grumpy dwarf veteran, head turned to the left: a scarred wrinkled face with one eye squeezed shut and the other glaring, bushy grey eyebrows, a broad round weathered nose, a long tangled grey beard, a dented copper cooking pot with a handle worn upside down as a helmet with brass goggles on it, verdigris green pauldrons with brass rivets, the brass barrel of a rivet gun over his shoulder. Behind him a dark mine tunnel with wooden props and a lantern. Classic 1990s fantasy strategy game hero portrait, head and shoulders filling the frame, three-quarter view, painterly shading with rich warm light from the upper left, detailed expressive face with character, dark soft background, full bleed picture to every edge, no frame, no text"
+    },
+    {
+      "id": "mags-b",
+      "concept": "MAGS SPARKWRENCH",
+      "seed": 515,
+      "subject": "Portrait of a spunky young dwarf woman inventor, stocky with a round face and round human ears, head turned to the left: a big cheeky grin with a gap between her front teeth, freckles, bright green eyes with lashes, short messy auburn hair sticking out in all directions, a tall iron-grey top hat with a verdigris green band and brass goggles on the brim, a copper-coloured coat with brass buttons, a big brass wrench over her shoulder crackling with small blue sparks. Behind her a workshop with brass coils throwing blue lightning. Classic 1990s fantasy strategy game hero portrait, head and shoulders filling the frame, three-quarter view, painterly shading with rich warm light from the upper left, detailed expressive face with character, dark soft background, full bleed picture to every edge, no frame, no text"
+    },
+    {
+      "id": "valvina-a",
+      "concept": "AUNTIE VALVINA STEAMWRIGHT",
+      "seed": 507,
+      "subject": "Portrait of a plump cheerful old dwarf aunt, head turned to the right: rosy round cheeks, laughing wrinkles and a warm knowing smile, grey hair in a huge bun held with brass pins and a small brass spanner, a small iron-grey top hat with a verdigris green band and brass goggles perched on top, a copper-coloured coat with brass buttons and a round brass pressure gauge brooch. Behind her a boiler room with brass pipes, a big red valve wheel and puffs of steam. Classic 1990s fantasy strategy game hero portrait, head and shoulders filling the frame, three-quarter view, painterly shading with rich warm light from the upper left, detailed expressive face with character, dark soft background, full bleed picture to every edge, no frame, no text"
+    },
+    {
+      "id": "nell-a",
+      "concept": "NELL FUSEWRIGHT",
+      "seed": 508,
+      "subject": "Portrait of a cheeky dwarf apprentice girl, head tilted, round face with round human ears: a mischievous lopsided grin, a soot-smudged nose, wide innocent blue eyes, two short ginger pigtails, a tall iron-grey top hat too big for her with a verdigris green band and brass goggles on the brim, a copper-coloured coat with brass buttons, a round black iron shell with a lit fizzing orange fuse sticking out of a satchel on her shoulder. Behind her an armoury with racks of iron shells and a lantern. Classic 1990s fantasy strategy game hero portrait, head and shoulders filling the frame, three-quarter view, painterly shading with rich warm light from the upper left, detailed expressive face with character, dark soft background, full bleed picture to every edge, no frame, no text"
+    },
+    {
+      "id": "grok-a",
+      "concept": "GROK THUNDERFOOT",
+      "seed": 601,
+      "subject": "Portrait of a huge burly young caveman chief: tanned broad face with a big square jaw and a booming toothy grin, heavy brow, shaggy brown hair and stubbly brown beard, a tall crown of bright orange feathers on a bone-white headband, orange war paint stripes on his cheeks, a leopard-print fur cape over massive shoulders, a big cream triceratops horn on a cord round his neck. Behind him a smoking volcano and the silhouette of a triceratops at sunset. Classic 1990s fantasy strategy game hero portrait, head and shoulders filling the frame, three-quarter view, painterly shading with rich warm light from the upper left, detailed expressive face with character, dark soft background, full bleed picture to every edge, no frame, no text"
+    },
+    {
+      "id": "mogra-a",
+      "concept": "MOGRA SWIFTCLAW",
+      "seed": 602,
+      "subject": "Portrait of a fierce young cavewoman hunter, head turned to the right, chin low: tanned face with sharp narrowed amber eyes and a dangerous half smile, long black hair in a high wild ponytail, a crown of bright orange feathers on a bone-white headband, bold orange war paint slashes like claw marks across her cheeks, a leopard-print fur cape, a necklace of curved cream raptor claws. Behind her dark jungle ferns with two raptor silhouettes. Classic 1990s fantasy strategy game hero portrait, head and shoulders filling the frame, three-quarter view, painterly shading with rich warm light from the upper left, detailed expressive face with character, dark soft background, full bleed picture to every edge, no frame, no text"
+    },
+    {
+      "id": "ula-a",
+      "concept": "BIG MAMA ULA",
+      "seed": 603,
+      "subject": "Portrait of a big round jolly middle-aged cavewoman chief, head thrown back: dark tan face with rosy round cheeks, eyes creased with laughter and a huge laughing open mouth, a big bushy bun of curly black hair, big round cream bone earrings, a crown of bright orange feathers on a bone-white headband, orange war paint dots on her cheeks, a leopard-print fur cape over broad shoulders. Behind her a village of hide huts around a bonfire in the evening. Classic 1990s fantasy strategy game hero portrait, head and shoulders filling the frame, three-quarter view, painterly shading with rich warm light from the upper left, detailed expressive face with character, dark soft background, full bleed picture to every edge, no frame, no text"
+    },
+    {
+      "id": "tusk-a",
+      "concept": "OLD TUSK",
+      "seed": 604,
+      "subject": "Portrait of a very old caveman elder, head turned to the left: wrinkled tanned face with a shiny bald head, bushy white eyebrows, a wise squinting smile with one single big tooth, a long white beard with a bone bead, a small crown of three bright orange feathers on a bone-white headband, orange war paint on his cheeks, a leopard-print fur cape, a stone axe over one shoulder. Behind him a firelit cave wall painted with ochre animals. Classic 1990s fantasy strategy game hero portrait, head and shoulders filling the frame, three-quarter view, painterly shading with rich warm light from the upper left, detailed expressive face with character, dark soft background, full bleed picture to every edge, no frame, no text"
+    },
+    {
+      "id": "ysra-a",
+      "concept": "YSRA FERNWHISPER",
+      "seed": 605,
+      "subject": "Portrait of a gentle young cavewoman beast-caller, head turned to the left: soft tanned face with big friendly brown eyes and a shy closed-mouth smile, long wavy chestnut hair with a cream bone clip, a garland of green fern fronds on her head, small orange war paint dots on her cheeks, a leopard-print fur cloak, a tiny green baby dinosaur peeping from her hair on her shoulder. Behind her a misty fern forest with a waterfall. Classic 1990s fantasy strategy game hero portrait, head and shoulders filling the frame, three-quarter view, painterly shading with rich warm light from the upper left, detailed expressive face with character, dark soft background, full bleed picture to every edge, no frame, no text"
+    },
+    {
+      "id": "mogra-b",
+      "concept": "MOGRA SWIFTCLAW",
+      "seed": 612,
+      "subject": "Portrait of a fierce beautiful young cavewoman hunter, head turned to the right, chin low: golden tan feminine face with high cheekbones, sharp narrowed amber eyes with dark lashes and a dangerous fanged half smile, long black hair in a high wild ponytail, a crown of bright orange feathers on a bone-white headband, bold orange war paint slashes like claw marks across her cheeks, a leopard-print fur cape, a necklace of curved cream raptor claws. Behind her dark jungle ferns with two raptor silhouettes. Classic 1990s fantasy strategy game hero portrait, head and shoulders filling the frame, three-quarter view, painterly shading with rich warm light from the upper left, detailed expressive face with character, dark soft background, full bleed picture to every edge, no frame, no text"
+    },
+    {
+      "id": "ula-b",
+      "concept": "BIG MAMA ULA",
+      "seed": 613,
+      "subject": "Portrait of a big plump jolly middle-aged cavewoman matriarch, head tilted to the left: round motherly golden tan face with a double chin, rosy cheeks, eyes creased with laughter and a big warm laughing smile, curly black hair piled up in a big bushy bun, big round cream bone hoop earrings, a crown of bright orange feathers on a cream headband, small orange war paint dots on her cheeks, a thick leopard-print fur cape over broad shoulders. Behind her tents of mammoth hide and tusks around a bonfire under evening stars. Classic 1990s fantasy strategy game hero portrait, head and shoulders filling the frame, three-quarter view, painterly shading with rich warm light from the upper left, detailed expressive face with character, dark soft background, full bleed picture to every edge, no frame, no text"
+    },
+    {
+      "id": "ysra-b",
+      "concept": "YSRA FERNWHISPER",
+      "seed": 615,
+      "subject": "Portrait of a gentle cavewoman beast-caller of about twenty-five, head turned to the left: soft golden tan face with big friendly brown eyes and a shy closed-mouth smile, long wavy loose chestnut hair pinned with a small cream bone, a garland of green fern fronds on her head, small orange war paint dots on her cheeks, a leopard-print fur cloak, a tiny green baby dinosaur peeping over her shoulder. Behind her a misty fern forest with a waterfall. Classic 1990s fantasy strategy game hero portrait, head and shoulders filling the frame, three-quarter view, painterly shading with rich warm light from the upper left, detailed expressive face with character, dark soft background, full bleed picture to every edge, no frame, no text"
+    },
+    {
+      "id": "dura-a",
+      "concept": "GRANNY DURA",
+      "seed": 606,
+      "subject": "Portrait of a kind old cavewoman healer granny, head turned to the right: golden tan deeply wrinkled face with a warm toothy smile and twinkling eyes, rosy cheeks, grey hair in a big round bun stuck through with a cream bone, orange war paint dots on her cheeks, a leopard-print fur shawl, a cream bone rattle with a green sprout tied to it tucked in her shawl. Behind her a cave hung with bundles of dried herbs and a bubbling pot. Classic 1990s fantasy strategy game hero portrait, head and shoulders filling the frame, three-quarter view, painterly shading with rich warm light from the upper left, detailed expressive face with character, dark soft background, full bleed picture to every edge, no frame, no text"
+    },
+    {
+      "id": "orla-a",
+      "concept": "ORLA BONESINGER",
+      "seed": 607,
+      "subject": "Portrait of a cavewoman singer lost in her song, head turned to the right and tilted up: golden tan face with eyes closed blissfully and mouth open singing, two long black braids tied with cream bone beads, a cream bone pinned in her hair, orange war paint stripes on her cheeks, a leopard-print fur cloak, a necklace of little cream bones. Behind her a stone circle under a big moon and a starry sky with sparks from a campfire. Classic 1990s fantasy strategy game hero portrait, head and shoulders filling the frame, three-quarter view, painterly shading with rich warm light from the upper left, detailed expressive face with character, dark soft background, full bleed picture to every edge, no frame, no text"
+    },
+    {
+      "id": "imra-a",
+      "concept": "IMRA EGGWATCHER",
+      "seed": 608,
+      "subject": "Portrait of a round-faced cheerful young cavewoman, head tilted: golden tan face with big friendly hazel eyes, dimples and a proud beaming smile, short curly auburn hair with a cream bone pin, orange war paint dots on her cheeks, a leopard-print fur cloak, a twig nest with two big cream eggs speckled with blue in front of her at the bottom of the picture. Behind her a sunny nesting ground with a long-necked dinosaur in the haze. Classic 1990s fantasy strategy game hero portrait, head and shoulders filling the frame, three-quarter view, painterly shading with rich warm light from the upper left, detailed expressive face with character, dark soft background, full bleed picture to every edge, no frame, no text"
+    },
+    {
+      "id": "mags-c",
+      "concept": "MAGS SPARKWRENCH",
+      "seed": 525,
+      "subject": "Portrait of a spunky young dwarf woman inventor, stocky with a broad round face, head turned to the left: a big cheeky grin with a gap between her front teeth, freckles, bright green eyes with lashes, chin-length messy auburn curls covering her ears, a tall iron-grey top hat with a verdigris green band and brass goggles on the brim, a copper-coloured coat with brass buttons, a big brass wrench over her shoulder crackling with small blue sparks. Behind her a workshop with brass coils throwing blue lightning. Classic 1990s fantasy strategy game hero portrait, head and shoulders filling the frame, three-quarter view, painterly shading with rich warm light from the upper left, detailed expressive face with character, dark soft background, full bleed picture to every edge, no frame, no text"
+    },
+    {
+      "id": "nell-b",
+      "concept": "NELL FUSEWRIGHT",
+      "seed": 518,
+      "subject": "Portrait of a cheeky young dwarf woman apprentice, stocky with a broad round face, head turned to the right: a mischievous lopsided grin, a smudge of soot on her cheek, wide innocent blue eyes, thick ginger hair over her ears in two short pigtails, a tall iron-grey top hat too big for her with a verdigris green band and brass goggles on the brim, a copper-coloured coat with brass buttons, a round black iron bomb with a lit fizzing orange fuse beside her. Behind her an armoury with racks of iron shells and a lantern. Classic 1990s fantasy strategy game hero portrait, head and shoulders filling the frame, three-quarter view, painterly shading with rich warm light from the upper left, detailed expressive face with character, dark soft background, full bleed picture to every edge, no frame, no text"
+    },
+    {
+      "id": "grukk-b",
+      "concept": "GRUKK MANYTEETH",
+      "seed": 311,
+      "subject": "Portrait of a scrappy goblin warlord: broad green face split by an enormous proud open grin with two crowded rows of dozens of small crooked cream teeth, tiny gleeful eyes, a big flat nose, long pointed ears with a bite out of one, battered golden helmet with a tall spike, shaggy cream fur collar over leather, a necklace of big teeth. Behind him a war camp under a red mesa at dusk. Classic 1990s fantasy strategy game hero portrait, head and shoulders filling the frame, three-quarter view, painterly shading with rich warm light from the upper left, detailed expressive face with character, dark soft background, full bleed picture to every edge, no frame, no text"
+    },
+    {
+      "id": "humbug-d",
+      "concept": "CORPORAL HUMBUG",
+      "seed": 434,
+      "subject": "Portrait of a grumpy short toy soldier corporal made of painted wood, like a carved wooden doll, head turned to the left: broad glossy wooden face with visible wood grain and a hinged jaw line, thick black eyebrows drawn down in a scowl, narrowed suspicious eyes, rosy painted cheeks, a short black brush moustache, clenched white teeth biting a shiny gold coin, a clean wooden chin, short black hair, a squat round cap striped in cream and chocolate brown like a humbug sweet, a candy-cane red coat with white icing frogging and golden epaulettes. The whole hat fits in the picture. Behind him a striped sentry box by a sugar gate on a snowy night. Classic 1990s fantasy strategy game hero portrait, head and shoulders filling the frame, three-quarter view, painterly shading with rich warm light from the upper left, detailed expressive face with character, dark soft background, full bleed picture to every edge, no frame, no text"
+    },
+    {
+      "id": "orla-b",
+      "concept": "ORLA BONESINGER",
+      "seed": 617,
+      "subject": "Portrait of a cavewoman singer lost in her song, head tilted to the left: golden tan heart-shaped face with eyes closed blissfully in happy curves and mouth wide open in a joyful song, two long black braids tied with cream bone beads, a cream bone pinned in her hair, orange war paint stripes on her cheeks, a leopard-print fur cloak, a necklace of little cream bones. Behind her tall standing stones under a big moon and a starry sky with sparks rising from a campfire. Classic 1990s fantasy strategy game hero portrait, head and shoulders filling the frame, three-quarter view, painterly shading with rich warm light from the upper left, detailed expressive face with character, dark soft background, full bleed picture to every edge, no frame, no text"
+    },
+    {
+      "id": "imra-b",
+      "concept": "IMRA EGGWATCHER",
+      "seed": 618,
+      "subject": "Portrait of a round-faced cheerful young cavewoman with a soft feminine face, head tilted to the right: golden tan skin, big friendly hazel eyes with long lashes, dimples and a proud beaming smile, bouncy shoulder-length auburn curls with a cream bone pin, small orange war paint dots on her cheeks, bone earrings, a leopard-print fur cloak, a twig nest with two big cream eggs speckled with blue in front of her at the bottom of the picture. Behind her a sunny nesting ground with a long-necked dinosaur in the haze. Classic 1990s fantasy strategy game hero portrait, head and shoulders filling the frame, three-quarter view, painterly shading with rich warm light from the upper left, detailed expressive face with character, dark soft background, full bleed picture to every edge, no frame, no text"
+    },
+    {
+      "id": "graves-d",
+      "concept": "MR GRAVES, FUNERAL DIRECTOR",
+      "seed": 235,
+      "subject": "Portrait of a solemn undertaker of about sixty with chalk-white skin: a very long narrow gaunt face, sunken cheeks, sad drooping eyebrows, heavy-lidded mournful eyes behind small round dark spectacles, thin lips in a tiny professional smile, flat slicked jet-black hair, a very tall black top hat with a violet band, black frock coat with a cream collar, black silk tie and a white lily in the buttonhole. Behind him a funeral parlour with rows of candles and dark violet drapes. Classic 1990s fantasy strategy game hero portrait, head and shoulders filling the frame, three-quarter view, painterly shading with rich warm light from the upper left, detailed expressive face with character, dark soft background, full bleed picture to every edge, no frame, no text"
+    },
+    {
+      "id": "squall-c",
+      "concept": "OLD MOTHER SQUALL",
+      "seed": 325,
+      "subject": "Portrait of an ancient goblin storm witch, head turned to the left: deeply wrinkled green face with a long crooked green nose with a wart, a cackling grin with one big snaggle tooth, wild delighted orange eyes, long pointed ears, huge wild white hair streaming sideways in the wind, a dented tin pot worn upside down as a hat with a thin copper lightning rod on top, a yellow knitted shawl. Behind her dark storm clouds over the steppe split by a bolt of lightning. Classic 1990s fantasy strategy game hero portrait, head and shoulders filling the frame, three-quarter view, painterly shading with rich warm light from the upper left, detailed expressive face with character, dark soft background, full bleed picture to every edge, no frame, no text"
+    },
+    {
+      "id": "ophelia-c",
+      "concept": "MADAME OPHELIA VEIL",
+      "seed": 226,
+      "subject": "Portrait of a mysterious lady spirit medium of about forty, head turned to the right: chalk-pale face with half-closed violet eyes, a knowing sideways glance and dark violet lips, long straight black hair, a very small black top hat with a violet band, worn low, and a black lace veil falling over half her face, high-necked black lace dress with a violet brooch, a violet candle flame lighting her cheek. The whole hat fits in the picture with room above it. Behind her a seance room with dark velvet curtains and a glowing crystal ball. Classic 1990s fantasy strategy game hero portrait, head and shoulders filling the frame, three-quarter view, painterly shading with rich warm light from the upper left, detailed expressive face with character, dark soft background, full bleed picture to every edge, no frame, no text"
+    },
+    {
+      "id": "zizzik-b",
+      "concept": "ZIZZIK SPARKWHISKER",
+      "seed": 316,
+      "subject": "Portrait of a very young skinny twitchy goblin boy inventor, head turned to the right: smooth youthful green face with huge excited round yellow eyes and a wide nervous grin, thin long cat-like white whiskers sticking out from his cheeks and crackling with little yellow sparks, very long pointed ears, round brass goggles pushed up on a dented tin pot hat with a small lightning rod, a yellow scarf. Behind him a dark workshop hut with copper coils and blue sparks. Classic 1990s fantasy strategy game hero portrait, head and shoulders filling the frame, three-quarter view, painterly shading with rich warm light from the upper left, detailed expressive face with character, dark soft background, full bleed picture to every edge, no frame, no text"
+    },
+    {
+      "id": "olga-b",
+      "concept": "BIG OLGA ANVILFIST",
+      "seed": 312,
+      "subject": "Portrait of a huge burly goblin warrior woman, head turned to the right: broad round feminine green face with full dark lips, two small tusks and a confident lopsided smirk, eyelashes, one ginger eyebrow raised, long pointed ears with iron rings, two thick ginger braids, battered golden helmet with two short horns, massive shoulders under a shaggy cream fur collar, dark iron armour. Behind her a goblin forge with an anvil and glowing coals. Classic 1990s fantasy strategy game hero portrait, head and shoulders filling the frame, three-quarter view, painterly shading with rich warm light from the upper left, detailed expressive face with character, dark soft background, full bleed picture to every edge, no frame, no text"
+    },
+    {
+      "id": "ophelia-d",
+      "concept": "MADAME OPHELIA VEIL",
+      "seed": 236,
+      "subject": "Portrait of a mysterious lady spirit medium of about forty, head turned to the right: chalk-pale face with half-closed violet eyes, a knowing sideways glance and dark violet lips, long straight black hair, a small low black top hat with a violet band and a black lace veil hanging over one eye, a high-necked black dress with a lace collar and a violet brooch, violet candlelight on her cheek. The hat is small and the night sky of the room shows above it. Behind her a seance room with dark velvet curtains, a violet candle and a glowing crystal ball. Classic 1990s fantasy strategy game hero portrait, head and shoulders filling the frame, three-quarter view, painterly shading with rich warm light from the upper left, detailed expressive face with character, dark soft background, full bleed picture to every edge, no frame, no text"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "public/assets/portraits/large/named-cuthbert.png",
+      "from": "cuthbert-c#0",
+      "width": 160,
+      "height": 192
+    },
+    {
+      "path": "public/assets/portraits/face/named-cuthbert.png",
+      "from": "cuthbert-c#0",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 30,
+          "y": 30,
+          "width": 96,
+          "height": 96
+        }
+      ],
+      "width": 96,
+      "height": 96
+    },
+    {
+      "path": "public/assets/portraits/large/named-wat.png",
+      "from": "wat-a#0",
+      "width": 160,
+      "height": 192
+    },
+    {
+      "path": "public/assets/portraits/face/named-wat.png",
+      "from": "wat-a#0",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 30,
+          "y": 16,
+          "width": 96,
+          "height": 96
+        }
+      ],
+      "width": 96,
+      "height": 96
+    },
+    {
+      "path": "public/assets/portraits/large/named-ysolde.png",
+      "from": "ysolde-a#0",
+      "width": 160,
+      "height": 192
+    },
+    {
+      "path": "public/assets/portraits/face/named-ysolde.png",
+      "from": "ysolde-a#0",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 42,
+          "y": 18,
+          "width": 96,
+          "height": 96
+        }
+      ],
+      "width": 96,
+      "height": 96
+    },
+    {
+      "path": "public/assets/portraits/large/named-aldous.png",
+      "from": "aldous-a#0",
+      "width": 160,
+      "height": 192
+    },
+    {
+      "path": "public/assets/portraits/face/named-aldous.png",
+      "from": "aldous-a#0",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 32,
+          "y": 26,
+          "width": 96,
+          "height": 96
+        }
+      ],
+      "width": 96,
+      "height": 96
+    },
+    {
+      "path": "public/assets/portraits/large/named-wilhelmina.png",
+      "from": "wilhelmina-b#0",
+      "width": 160,
+      "height": 192
+    },
+    {
+      "path": "public/assets/portraits/face/named-wilhelmina.png",
+      "from": "wilhelmina-b#0",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 28,
+          "y": 22,
+          "width": 96,
+          "height": 96
+        }
+      ],
+      "width": 96,
+      "height": 96
+    },
+    {
+      "path": "public/assets/portraits/large/named-tobias.png",
+      "from": "tobias-c#0",
+      "width": 160,
+      "height": 192
+    },
+    {
+      "path": "public/assets/portraits/face/named-tobias.png",
+      "from": "tobias-c#0",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 28,
+          "y": 38,
+          "width": 96,
+          "height": 96
+        }
+      ],
+      "width": 96,
+      "height": 96
+    },
+    {
+      "path": "public/assets/portraits/large/named-rosamund.png",
+      "from": "rosamund-a#0",
+      "width": 160,
+      "height": 192
+    },
+    {
+      "path": "public/assets/portraits/face/named-rosamund.png",
+      "from": "rosamund-a#0",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 36,
+          "y": 22,
+          "width": 96,
+          "height": 96
+        }
+      ],
+      "width": 96,
+      "height": 96
+    },
+    {
+      "path": "public/assets/portraits/large/named-maud.png",
+      "from": "maud-b#0",
+      "width": 160,
+      "height": 192
+    },
+    {
+      "path": "public/assets/portraits/face/named-maud.png",
+      "from": "maud-b#0",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 34,
+          "y": 26,
+          "width": 96,
+          "height": 96
+        }
+      ],
+      "width": 96,
+      "height": 96
+    },
+    {
+      "path": "public/assets/portraits/large/named-mortimer.png",
+      "from": "mortimer-a#0",
+      "width": 160,
+      "height": 192
+    },
+    {
+      "path": "public/assets/portraits/face/named-mortimer.png",
+      "from": "mortimer-a#0",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 46,
+          "y": 28,
+          "width": 96,
+          "height": 96
+        }
+      ],
+      "width": 96,
+      "height": 96
+    },
+    {
+      "path": "public/assets/portraits/large/named-agatha.png",
+      "from": "agatha-b#0",
+      "width": 160,
+      "height": 192
+    },
+    {
+      "path": "public/assets/portraits/face/named-agatha.png",
+      "from": "agatha-b#0",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 32,
+          "y": 30,
+          "width": 96,
+          "height": 96
+        }
+      ],
+      "width": 96,
+      "height": 96
+    },
+    {
+      "path": "public/assets/portraits/large/named-bartholomew.png",
+      "from": "bartholomew-b#0",
+      "width": 160,
+      "height": 192
+    },
+    {
+      "path": "public/assets/portraits/face/named-bartholomew.png",
+      "from": "bartholomew-b#0",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 22,
+          "y": 24,
+          "width": 96,
+          "height": 96
+        }
+      ],
+      "width": 96,
+      "height": 96
+    },
+    {
+      "path": "public/assets/portraits/large/named-jeb.png",
+      "from": "jeb-a#0",
+      "width": 160,
+      "height": 192
+    },
+    {
+      "path": "public/assets/portraits/face/named-jeb.png",
+      "from": "jeb-a#0",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 30,
+          "y": 33,
+          "width": 96,
+          "height": 96
+        }
+      ],
+      "width": 96,
+      "height": 96
+    },
+    {
+      "path": "public/assets/portraits/large/named-graves.png",
+      "from": "graves-b#0",
+      "width": 160,
+      "height": 192
+    },
+    {
+      "path": "public/assets/portraits/face/named-graves.png",
+      "from": "graves-b#0",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 36,
+          "y": 18,
+          "width": 96,
+          "height": 96
+        }
+      ],
+      "width": 96,
+      "height": 96
+    },
+    {
+      "path": "public/assets/portraits/large/named-ophelia.png",
+      "from": "ophelia-b#0",
+      "width": 160,
+      "height": 192
+    },
+    {
+      "path": "public/assets/portraits/face/named-ophelia.png",
+      "from": "ophelia-b#0",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 44,
+          "y": 26,
+          "width": 96,
+          "height": 96
+        }
+      ],
+      "width": 96,
+      "height": 96
+    },
+    {
+      "path": "public/assets/portraits/large/named-ignatius.png",
+      "from": "ignatius-c#0",
+      "width": 160,
+      "height": 192
+    },
+    {
+      "path": "public/assets/portraits/face/named-ignatius.png",
+      "from": "ignatius-c#0",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 42,
+          "y": 36,
+          "width": 96,
+          "height": 96
+        }
+      ],
+      "width": 96,
+      "height": 96
+    },
+    {
+      "path": "public/assets/portraits/large/named-hester.png",
+      "from": "hester-a#0",
+      "width": 160,
+      "height": 192
+    },
+    {
+      "path": "public/assets/portraits/face/named-hester.png",
+      "from": "hester-a#0",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 30,
+          "y": 22,
+          "width": 96,
+          "height": 96
+        }
+      ],
+      "width": 96,
+      "height": 96
+    },
+    {
+      "path": "public/assets/portraits/large/named-grukk.png",
+      "from": "grukk-b#0",
+      "width": 160,
+      "height": 192
+    },
+    {
+      "path": "public/assets/portraits/face/named-grukk.png",
+      "from": "grukk-b#0",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 34,
+          "y": 40,
+          "width": 96,
+          "height": 96
+        }
+      ],
+      "width": 96,
+      "height": 96
+    },
+    {
+      "path": "public/assets/portraits/large/named-olga.png",
+      "from": "olga-b#0",
+      "width": 160,
+      "height": 192
+    },
+    {
+      "path": "public/assets/portraits/face/named-olga.png",
+      "from": "olga-b#0",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 40,
+          "y": 18,
+          "width": 96,
+          "height": 96
+        }
+      ],
+      "width": 96,
+      "height": 96
+    },
+    {
+      "path": "public/assets/portraits/large/named-skarn.png",
+      "from": "skarn-a#0",
+      "width": 160,
+      "height": 192
+    },
+    {
+      "path": "public/assets/portraits/face/named-skarn.png",
+      "from": "skarn-a#0",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 48,
+          "y": 39,
+          "width": 96,
+          "height": 96
+        }
+      ],
+      "width": 96,
+      "height": 96
+    },
+    {
+      "path": "public/assets/portraits/large/named-nix.png",
+      "from": "nix-b#0",
+      "width": 160,
+      "height": 192
+    },
+    {
+      "path": "public/assets/portraits/face/named-nix.png",
+      "from": "nix-b#0",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 34,
+          "y": 32,
+          "width": 96,
+          "height": 96
+        }
+      ],
+      "width": 96,
+      "height": 96
+    },
+    {
+      "path": "public/assets/portraits/large/named-squall.png",
+      "from": "squall-c#0",
+      "width": 160,
+      "height": 192
+    },
+    {
+      "path": "public/assets/portraits/face/named-squall.png",
+      "from": "squall-c#0",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 16,
+          "y": 42,
+          "width": 96,
+          "height": 96
+        }
+      ],
+      "width": 96,
+      "height": 96
+    },
+    {
+      "path": "public/assets/portraits/large/named-zizzik.png",
+      "from": "zizzik-b#0",
+      "width": 160,
+      "height": 192
+    },
+    {
+      "path": "public/assets/portraits/face/named-zizzik.png",
+      "from": "zizzik-b#0",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 46,
+          "y": 48,
+          "width": 96,
+          "height": 96
+        }
+      ],
+      "width": 96,
+      "height": 96
+    },
+    {
+      "path": "public/assets/portraits/large/named-snagga.png",
+      "from": "snagga-a#0",
+      "width": 160,
+      "height": 192
+    },
+    {
+      "path": "public/assets/portraits/face/named-snagga.png",
+      "from": "snagga-a#0",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 37,
+          "y": 56,
+          "width": 96,
+          "height": 96
+        }
+      ],
+      "width": 96,
+      "height": 96
+    },
+    {
+      "path": "public/assets/portraits/large/named-pim.png",
+      "from": "pim-a#0",
+      "width": 160,
+      "height": 192
+    },
+    {
+      "path": "public/assets/portraits/face/named-pim.png",
+      "from": "pim-a#0",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 34,
+          "y": 41,
+          "width": 96,
+          "height": 96
+        }
+      ],
+      "width": 96,
+      "height": 96
+    },
+    {
+      "path": "public/assets/portraits/large/named-kernel.png",
+      "from": "kernel-c#0",
+      "width": 160,
+      "height": 192
+    },
+    {
+      "path": "public/assets/portraits/face/named-kernel.png",
+      "from": "kernel-c#0",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 42,
+          "y": 38,
+          "width": 96,
+          "height": 96
+        }
+      ],
+      "width": 96,
+      "height": 96
+    },
+    {
+      "path": "public/assets/portraits/large/named-brittle.png",
+      "from": "brittle-c#0",
+      "width": 160,
+      "height": 192
+    },
+    {
+      "path": "public/assets/portraits/face/named-brittle.png",
+      "from": "brittle-c#0",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 24,
+          "y": 30,
+          "width": 96,
+          "height": 96
+        }
+      ],
+      "width": 96,
+      "height": 96
+    },
+    {
+      "path": "public/assets/portraits/large/named-walnut.png",
+      "from": "walnut-a#0",
+      "width": 160,
+      "height": 192
+    },
+    {
+      "path": "public/assets/portraits/face/named-walnut.png",
+      "from": "walnut-a#0",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 30,
+          "y": 38,
+          "width": 96,
+          "height": 96
+        }
+      ],
+      "width": 96,
+      "height": 96
+    },
+    {
+      "path": "public/assets/portraits/large/named-humbug.png",
+      "from": "humbug-d#0",
+      "width": 160,
+      "height": 192
+    },
+    {
+      "path": "public/assets/portraits/face/named-humbug.png",
+      "from": "humbug-d#0",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 28,
+          "y": 40,
+          "width": 96,
+          "height": 96
+        }
+      ],
+      "width": 96,
+      "height": 96
+    },
+    {
+      "path": "public/assets/portraits/large/named-praline.png",
+      "from": "praline-a#0",
+      "width": 160,
+      "height": 192
+    },
+    {
+      "path": "public/assets/portraits/face/named-praline.png",
+      "from": "praline-a#0",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 32,
+          "y": 34,
+          "width": 96,
+          "height": 96
+        }
+      ],
+      "width": 96,
+      "height": 96
+    },
+    {
+      "path": "public/assets/portraits/large/named-treacle.png",
+      "from": "treacle-a#0",
+      "width": 160,
+      "height": 192
+    },
+    {
+      "path": "public/assets/portraits/face/named-treacle.png",
+      "from": "treacle-a#0",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 30,
+          "y": 28,
+          "width": 96,
+          "height": 96
+        }
+      ],
+      "width": 96,
+      "height": 96
+    },
+    {
+      "path": "public/assets/portraits/large/named-fondant.png",
+      "from": "fondant-a#0",
+      "width": 160,
+      "height": 192
+    },
+    {
+      "path": "public/assets/portraits/face/named-fondant.png",
+      "from": "fondant-a#0",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 36,
+          "y": 22,
+          "width": 96,
+          "height": 96
+        }
+      ],
+      "width": 96,
+      "height": 96
+    },
+    {
+      "path": "public/assets/portraits/large/named-gingersnap.png",
+      "from": "gingersnap-a#0",
+      "width": 160,
+      "height": 192
+    },
+    {
+      "path": "public/assets/portraits/face/named-gingersnap.png",
+      "from": "gingersnap-a#0",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 26,
+          "y": 24,
+          "width": 96,
+          "height": 96
+        }
+      ],
+      "width": 96,
+      "height": 96
+    },
+    {
+      "path": "public/assets/portraits/large/named-brakka.png",
+      "from": "brakka-a#0",
+      "width": 160,
+      "height": 192
+    },
+    {
+      "path": "public/assets/portraits/face/named-brakka.png",
+      "from": "brakka-a#0",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 33,
+          "y": 18,
+          "width": 96,
+          "height": 96
+        }
+      ],
+      "width": 96,
+      "height": 96
+    },
+    {
+      "path": "public/assets/portraits/large/named-gristle.png",
+      "from": "gristle-b#0",
+      "width": 160,
+      "height": 192
+    },
+    {
+      "path": "public/assets/portraits/face/named-gristle.png",
+      "from": "gristle-b#0",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 22,
+          "y": 30,
+          "width": 96,
+          "height": 96
+        }
+      ],
+      "width": 96,
+      "height": 96
+    },
+    {
+      "path": "public/assets/portraits/large/named-hilde.png",
+      "from": "hilde-a#0",
+      "width": 160,
+      "height": 192
+    },
+    {
+      "path": "public/assets/portraits/face/named-hilde.png",
+      "from": "hilde-a#0",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 34,
+          "y": 20,
+          "width": 96,
+          "height": 96
+        }
+      ],
+      "width": 96,
+      "height": 96
+    },
+    {
+      "path": "public/assets/portraits/large/named-dunstan.png",
+      "from": "dunstan-a#0",
+      "width": 160,
+      "height": 192
+    },
+    {
+      "path": "public/assets/portraits/face/named-dunstan.png",
+      "from": "dunstan-a#0",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 42,
+          "y": 20,
+          "width": 96,
+          "height": 96
+        }
+      ],
+      "width": 96,
+      "height": 96
+    },
+    {
+      "path": "public/assets/portraits/large/named-mags.png",
+      "from": "mags-c#0",
+      "width": 160,
+      "height": 192
+    },
+    {
+      "path": "public/assets/portraits/face/named-mags.png",
+      "from": "mags-c#0",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 26,
+          "y": 42,
+          "width": 96,
+          "height": 96
+        }
+      ],
+      "width": 96,
+      "height": 96
+    },
+    {
+      "path": "public/assets/portraits/large/named-silas.png",
+      "from": "silas-a#0",
+      "width": 160,
+      "height": 192
+    },
+    {
+      "path": "public/assets/portraits/face/named-silas.png",
+      "from": "silas-a#0",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 40,
+          "y": 33,
+          "width": 96,
+          "height": 96
+        }
+      ],
+      "width": 96,
+      "height": 96
+    },
+    {
+      "path": "public/assets/portraits/large/named-valvina.png",
+      "from": "valvina-a#0",
+      "width": 160,
+      "height": 192
+    },
+    {
+      "path": "public/assets/portraits/face/named-valvina.png",
+      "from": "valvina-a#0",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 36,
+          "y": 29,
+          "width": 96,
+          "height": 96
+        }
+      ],
+      "width": 96,
+      "height": 96
+    },
+    {
+      "path": "public/assets/portraits/large/named-nell.png",
+      "from": "nell-b#0",
+      "width": 160,
+      "height": 192
+    },
+    {
+      "path": "public/assets/portraits/face/named-nell.png",
+      "from": "nell-b#0",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 40,
+          "y": 33,
+          "width": 96,
+          "height": 96
+        }
+      ],
+      "width": 96,
+      "height": 96
+    },
+    {
+      "path": "public/assets/portraits/large/named-grok.png",
+      "from": "grok-a#0",
+      "width": 160,
+      "height": 192
+    },
+    {
+      "path": "public/assets/portraits/face/named-grok.png",
+      "from": "grok-a#0",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 34,
+          "y": 24,
+          "width": 96,
+          "height": 96
+        }
+      ],
+      "width": 96,
+      "height": 96
+    },
+    {
+      "path": "public/assets/portraits/large/named-mogra.png",
+      "from": "mogra-b#0",
+      "width": 160,
+      "height": 192
+    },
+    {
+      "path": "public/assets/portraits/face/named-mogra.png",
+      "from": "mogra-b#0",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 44,
+          "y": 19,
+          "width": 96,
+          "height": 96
+        }
+      ],
+      "width": 96,
+      "height": 96
+    },
+    {
+      "path": "public/assets/portraits/large/named-ula.png",
+      "from": "ula-b#0",
+      "width": 160,
+      "height": 192
+    },
+    {
+      "path": "public/assets/portraits/face/named-ula.png",
+      "from": "ula-b#0",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 24,
+          "y": 36,
+          "width": 96,
+          "height": 96
+        }
+      ],
+      "width": 96,
+      "height": 96
+    },
+    {
+      "path": "public/assets/portraits/large/named-tusk.png",
+      "from": "tusk-a#0",
+      "width": 160,
+      "height": 192
+    },
+    {
+      "path": "public/assets/portraits/face/named-tusk.png",
+      "from": "tusk-a#0",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 26,
+          "y": 28,
+          "width": 96,
+          "height": 96
+        }
+      ],
+      "width": 96,
+      "height": 96
+    },
+    {
+      "path": "public/assets/portraits/large/named-ysra.png",
+      "from": "ysra-b#0",
+      "width": 160,
+      "height": 192
+    },
+    {
+      "path": "public/assets/portraits/face/named-ysra.png",
+      "from": "ysra-b#0",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 20,
+          "y": 18,
+          "width": 96,
+          "height": 96
+        }
+      ],
+      "width": 96,
+      "height": 96
+    },
+    {
+      "path": "public/assets/portraits/large/named-dura.png",
+      "from": "dura-a#0",
+      "width": 160,
+      "height": 192
+    },
+    {
+      "path": "public/assets/portraits/face/named-dura.png",
+      "from": "dura-a#0",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 36,
+          "y": 29,
+          "width": 96,
+          "height": 96
+        }
+      ],
+      "width": 96,
+      "height": 96
+    },
+    {
+      "path": "public/assets/portraits/large/named-orla.png",
+      "from": "orla-b#0",
+      "width": 160,
+      "height": 192
+    },
+    {
+      "path": "public/assets/portraits/face/named-orla.png",
+      "from": "orla-b#0",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 24,
+          "y": 15,
+          "width": 96,
+          "height": 96
+        }
+      ],
+      "width": 96,
+      "height": 96
+    },
+    {
+      "path": "public/assets/portraits/large/named-imra.png",
+      "from": "imra-b#0",
+      "width": 160,
+      "height": 192
+    },
+    {
+      "path": "public/assets/portraits/face/named-imra.png",
+      "from": "imra-b#0",
+      "steps": [
+        {
+          "op": "crop",
+          "x": 28,
+          "y": 18,
+          "width": 96,
+          "height": 96
+        }
+      ],
+      "width": 96,
+      "height": 96
+    }
+  ]
+}
