@@ -200,6 +200,26 @@
     width: 88px;
   }
 
+  /* A small tablet with a keyboard lists the touch controls and the keys
+     (bead bzc.288): side by side, so the help fits without scrolling. */
+  @media (max-height: 840px) {
+    html.bm-keyboard .bm-help:not([hidden]) {
+      display: grid;
+      grid-template-columns: 320px minmax(0, 1fr);
+      column-gap: 24px;
+      width: 800px;
+      max-width: calc(100% - 32px);
+    }
+
+    html.bm-keyboard .bm-help > .bm-keys-only {
+      margin-top: 0;
+    }
+
+    .bm-help > .bm-help-close {
+      grid-column: 1 / -1;
+    }
+  }
+
   /* Scrolling panels keep their scroll to themselves. */
   .gm-dialog,
   .gm-dialog-body,

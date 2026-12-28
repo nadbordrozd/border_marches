@@ -46,6 +46,7 @@ import {
   type HeroState,
   type LevelUpOffer,
   type SkillOffer,
+  type SlotRef,
 } from "../core/game/index.ts";
 import type { ArmySlots } from "../core/game/types.ts";
 import { getCreature, isCreatureId } from "../data/creatures.ts";
@@ -86,6 +87,7 @@ import { iconFor, type IconKind } from "../assets/icons.ts";
 import { isSpell, spellInfo } from "../core/magic/catalog.ts";
 import { button, el, img, kbd, modal, resourceIcon } from "./dom.ts";
 import { iconElement } from "./icons.ts";
+import { ArmyPick, PART_REFUSED } from "./army.ts";
 import { armyValue } from "./hints.ts";
 import { creatureTip, spellTip } from "./info-tips.ts";
 import { magicWheelButton } from "./magic-wheel.ts";
@@ -1027,8 +1029,8 @@ export async function openHeroScreen(
   heroId: string,
 ): Promise<BookChoice> {
   let selected: Selection = null;
-  /** The army slot picked to move, merge, swap or split. */
-  let armySel: number | null = null;
+  /** The army's stack picked to move, merge, swap or split. */
+  const armyPick = new ArmyPick();
   /** The spell picked in the book, handed to the game as the sheet closes. */
   let picked: BookChoice = null;
   let close: (() => void) | null = null;
@@ -1316,7 +1318,14 @@ export async function openHeroScreen(
       el("div.hs-columns", left, middle, right),
       heroArmySection(
         h.army,
-        editable ? { selected: armySel, onSlot: onArmySlot } : {},
+        editable
+          ? {
+              selected: armyPick.slotOf("hero"),
+              onSlot: onArmySlot,
+              part: (count) => armyPick.partOf(count),
+            }
+          : {},
+        editable ? armyPick.strip({ hero: h.army }) : null,
       ),
     );
     if (focusKey !== null) {
@@ -1327,32 +1336,29 @@ export async function openHeroScreen(
 
   /**
    * Click a stack, then a slot: move, merge or swap (transferStack within
-   * one army); shift-click the target to split the stack in half.
+   * one army), as many as the strip says; shift-click: half of the stack.
    */
   const onArmySlot = (slot: number, e: MouseEvent): void => {
     const h = hero();
     if (h === undefined) return;
-    const from = armySel;
-    armySel = null;
-    if (from === null || from === slot) {
-      if (from === null && h.army[slot] != null) armySel = slot;
+    const from = armyPick.ref;
+    const to: SlotRef = { army: "hero", slot };
+    if (from === null) {
+      if (h.army[slot] != null) armyPick.take(to);
       render();
       return;
     }
-    const stack = h.army[from];
-    const count =
-      stack != null && e.shiftKey ? Math.floor(stack.count / 2) : undefined;
-    if (stack != null && count !== 0) {
-      host.run(
-        transferStack(host.state(), {
-          heroId,
-          from: { army: "hero", slot: from },
-          to: { army: "hero", slot },
-          ...(count !== undefined ? { count } : {}),
-        }),
-      );
-    }
-    render();
+    armyPick.put(
+      { hero: h.army },
+      from,
+      to,
+      e.shiftKey,
+      (plan) => {
+        host.run(transferStack(host.state(), { heroId, ...plan }));
+        render();
+      },
+      render,
+    );
   };
 
   /**
@@ -1495,6 +1501,8 @@ export interface HeroArmyOptions {
   selected?: number | null;
   /** Makes the slots clickable (rearranging); read-only without it. */
   onSlot?: (slot: number, e: MouseEvent) => void;
+  /** How many of the picked stack of `count` go; null: all of it. */
+  part?: (count: number) => number | null;
 }
 
 /**
@@ -1526,11 +1534,13 @@ export function armyFigure(creature: string, count: number): HTMLElement[] {
  * The hero sheet's Army section (beads tez, bzc.45): one cell per army
  * slot, empty ones included, each filled one with the creature's battle
  * sprite standing on the ground line and its count; the creature card on
- * hover; the army's fight value in the head.
+ * hover; the army's fight value in the head, and the strip of a picked
+ * stack (army.ts, bead bzc.288) at its right end.
  */
 export function heroArmySection(
   army: ArmySlots,
   options: HeroArmyOptions = {},
+  strip: HTMLElement | null = null,
 ): HTMLElement {
   const views = armySlotViews(army);
   const filled = views.filter((v) => v.creature !== null).length;
@@ -1543,6 +1553,7 @@ export function heroArmySection(
     "div.hs-army-head",
     el("h3", `Army (${filled} / ${views.length})`),
     value,
+    strip,
   );
   return el("section.hs-army-section", head, armyBand(army, options));
 }
@@ -1583,15 +1594,23 @@ export function armyBand(
     cell.setAttribute("data-slot", String(v.slot));
     // What a click does here, at the foot of the slot's card (bead bzc.69:
     // the section's instruction line moved into the cards).
-    const hint =
+    const from =
+      elsewhere ?? (picked === null ? null : (views[picked] ?? null));
+    const hint = (): string | null =>
       onSlot === undefined
         ? null
-        : armySlotHint(views, picked, v.slot, elsewhere);
+        : armySlotHint(
+            views,
+            picked,
+            v.slot,
+            elsewhere,
+            from === null ? null : (options.part?.(from.count) ?? null),
+          );
     if (v.creature === null) {
       cell.classList.add("hs-army-empty");
       cell.append(el("span.hs-army-spot"));
       cell.setAttribute("aria-label", "Empty slot");
-      if (hint !== null) setTip(cell, `Empty slot\n${hint}`);
+      if (hint() !== null) setTip(cell, () => `Empty slot\n${hint() ?? ""}`);
     } else {
       const creature = v.creature;
       cell.append(
@@ -1609,7 +1628,7 @@ export function armyBand(
       standInHome(cell, creature, v.slot);
       cell.setAttribute("aria-label", `${v.count} ${v.name}`);
       setTip(cell, () =>
-        withHint(creatureTip(creature, v.count, options.drills), hint),
+        withHint(creatureTip(creature, v.count, options.drills), hint()),
       );
     }
     if (picked === v.slot) cell.classList.add("hs-selected");
@@ -1634,32 +1653,34 @@ export function armyBand(
  * stack up, or, with one picked, move, merge or swap it (shift-click
  * splits). Null when a click does nothing (an empty slot, nothing picked).
  * `elsewhere` is a stack picked up in another army (the town's other row):
- * it stands in for `picked`.
+ * it stands in for `picked`. `part` is how many of it the strip lets go,
+ * when not all.
  */
 export function armySlotHint(
   views: readonly ArmySlotView[],
   picked: number | null,
   slot: number,
   elsewhere: ArmySlotView | null = null,
+  part: number | null = null,
 ): string | null {
   const here = views[slot];
   if (here === undefined) return null;
   if (elsewhere === null && picked === null) {
     return here.creature === null
       ? null
-      : "Click to pick this stack up, then click another slot to move, merge or swap it. Shift-click there to split it.";
+      : `Click to pick this stack up, then click another slot to move, merge or swap it.${here.count > 1 ? " A slider then sets how many go. Shift-click there to send half." : ""}`;
   }
   if (elsewhere === null && picked === slot)
     return "Picked up. Click it again to put it back.";
   const from = elsewhere ?? (picked === null ? undefined : views[picked]);
   if (from === undefined || from.creature === null) return null;
   if (here.creature === null) {
-    return "Click: move the picked stack here. Shift-click: move half of it.";
+    return `Click: move ${part === null ? "the picked stack" : `${part} of the picked stack`} here. Shift-click: move half of it.`;
   }
   if (here.creature === from.creature) {
-    return "Click: merge the picked stack into this one. Shift-click: move half of it.";
+    return `Click: merge ${part === null ? "the picked stack" : `${part} of the picked stack`} into this one. Shift-click: move half of it.`;
   }
-  return "Click: swap the two stacks.";
+  return part === null ? "Click: swap the two stacks." : PART_REFUSED;
 }
 
 /** A hover card with a dim last line (the click hint), if any. */

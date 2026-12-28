@@ -1,0 +1,102 @@
+/*
+ * The strip of a picked stack (src/ui/army.ts, bead border_marches-bzc.288):
+ * how many of it move, on the town's bar, the meeting and the hero sheet. A
+ * little carved plate that floats where its screen has room (town.css,
+ * hero.css), so nothing under it moves; the slider and the Half button are
+ * 40 px tall for a finger.
+ */
+.gm-split {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  box-sizing: border-box;
+  height: 44px;
+  padding: 0 2px 0 12px;
+  background: var(--gm-wood-bg);
+  border: 1px solid var(--gm-trim);
+  border-radius: 3px;
+  box-shadow:
+    0 0 0 1px var(--gm-ink),
+    0 3px 10px rgb(0 0 0 / 55%);
+}
+
+.gm-split-count {
+  flex: none;
+  font:
+    bold 15px Georgia,
+    serif;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  white-space: nowrap;
+  color: var(--gm-gold);
+}
+
+.gm-split-slider {
+  flex: 1;
+  min-width: 0;
+  height: 40px;
+  margin: 0;
+  background: none;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.gm-split-slider::-webkit-slider-runnable-track {
+  height: 8px;
+  background: linear-gradient(
+    to right,
+    var(--gm-trim) var(--gm-fill, 100%),
+    #14100a var(--gm-fill, 100%)
+  );
+  border: 1px solid var(--gm-trim-dark);
+  border-radius: 5px;
+}
+
+.gm-split-slider::-webkit-slider-thumb {
+  width: 24px;
+  height: 24px;
+  margin-top: -9px;
+  background: radial-gradient(
+    circle at 40% 35%,
+    var(--gm-trim-light),
+    var(--gm-trim)
+  );
+  border: 2px solid var(--gm-ink);
+  border-radius: 50%;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.gm-split-slider::-moz-range-track {
+  height: 6px;
+  background: #14100a;
+  border: 1px solid var(--gm-trim-dark);
+  border-radius: 5px;
+}
+
+.gm-split-slider::-moz-range-progress {
+  height: 6px;
+  background: var(--gm-trim);
+  border-radius: 5px;
+}
+
+.gm-split-slider::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  background: var(--gm-trim-light);
+  border: 2px solid var(--gm-ink);
+  border-radius: 50%;
+}
+
+.gm-split-slider:focus-visible {
+  outline: 2px solid var(--gm-focus);
+  outline-offset: -2px;
+}
+
+.gm-split-half {
+  flex: none;
+  min-width: 60px;
+  height: 40px;
+  padding: 0 12px;
+}

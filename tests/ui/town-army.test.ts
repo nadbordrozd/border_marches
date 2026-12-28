@@ -16,7 +16,7 @@ import type { ArmySlots, TownState } from "../../src/core/game/types.ts";
 import { getCreature } from "../../src/data/creatures.ts";
 import { FACTIONS, buildingDef, townTree } from "../../src/data/factions.ts";
 import type { CreatureId, FactionId } from "../../src/data/types.ts";
-import { townArmyMove } from "../../src/ui/army.ts";
+import { ArmyPick, PART_REFUSED, townArmyMove } from "../../src/ui/army.ts";
 import {
   armyBand,
   armySlotHint,
@@ -141,6 +141,102 @@ describe("townArmyMove", () => {
       creature: squire,
       count: 12,
     });
+  });
+});
+
+describe("ArmyPick (bead bzc.288)", () => {
+  const both = { garrison, hero: heroArmy };
+  const picked = (n?: number): ArmyPick => {
+    const p = new ArmyPick();
+    p.take(G(0));
+    if (n !== undefined) p.choose(n, 24);
+    return p;
+  };
+
+  it("moves, merges and swaps whole stacks while the slider is untouched", () => {
+    for (const to of [H(1), G(6), H(0)]) {
+      const p = picked();
+      expect(p.plan(both, G(0), to, false)).toEqual({
+        kind: "move",
+        move: { from: G(0), to },
+      });
+      expect(p.ref).toBeNull();
+    }
+  });
+
+  it("moves the chosen part into an empty slot or the same creature", () => {
+    for (const to of [H(1), G(6)])
+      expect(picked(7).plan(both, G(0), to, false)).toEqual({
+        kind: "move",
+        move: { from: G(0), to, count: 7 },
+      });
+  });
+
+  it("refuses a part on another creature and keeps the pick", () => {
+    const p = picked(7);
+    expect(p.plan(both, G(0), H(0), false)).toEqual({
+      kind: "refused",
+      why: PART_REFUSED,
+    });
+    expect(p.ref).toEqual(G(0));
+    expect(p.partOf(24)).toBe(7);
+  });
+
+  it("still sends half with shift, whatever the slider says", () => {
+    expect(picked(7).plan(both, G(0), H(1), true)).toEqual({
+      kind: "move",
+      move: { from: G(0), to: H(1), count: 12 },
+    });
+  });
+
+  it("drags another stack whole while one is picked", () => {
+    expect(picked(7).plan(both, G(2), H(1), false)).toEqual({
+      kind: "move",
+      move: { from: G(2), to: H(1) },
+    });
+  });
+
+  it("keeps the choice between one and all, and forgets it with the pick", () => {
+    const p = picked(0);
+    expect(p.partOf(24)).toBe(1);
+    p.choose(99, 24);
+    expect(p.partOf(24)).toBeNull();
+    p.choose(7, 24);
+    // The stack shrank meanwhile: all of what is left.
+    expect(p.partOf(7)).toBeNull();
+    p.take(G(2));
+    expect(p.partOf(9)).toBeNull();
+  });
+
+  it("shows a strip for two or more: the count, a slider, Half", () => {
+    const p = picked();
+    const strip = node(p.strip(both));
+    expect(strip.all("gm-split-count")[0]?.textContent).toBe("24 of 24");
+    const slider = strip.all("gm-split-slider")[0]!;
+    expect([slider["min"], slider["max"], slider["value"]]).toEqual([
+      "1",
+      "24",
+      "24",
+    ]);
+    slider["value"] = "7";
+    for (const f of slider.listeners.get("input") ?? []) f({});
+    expect(strip.all("gm-split-count")[0]?.textContent).toBe("7 of 24");
+    for (const f of strip.all("gm-split-half")[0]!.listeners.get("click") ?? [])
+      f({});
+    expect(p.partOf(24)).toBe(12);
+    p.take(G(6));
+    expect(p.strip(both)).toBeNull();
+    p.drop();
+    expect(p.strip(both)).toBeNull();
+  });
+
+  it("says in the slots' cards how many go", () => {
+    const views = armySlotViews(heroArmy);
+    const archers = armySlotViews(garrison)[2]!;
+    const squires = armySlotViews(garrison)[0]!;
+    expect(armySlotHint(views, null, 1, archers, 4)).toContain("move 4 of");
+    expect(armySlotHint(views, null, 0, archers, 4)).toContain("merge 4 of");
+    expect(armySlotHint(views, null, 0, squires, 4)).toBe(PART_REFUSED);
   });
 });
 

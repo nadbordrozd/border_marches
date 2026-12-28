@@ -2651,12 +2651,18 @@ class GameScreen {
     else if (pick?.kind === "town") await this.openTown(pick.id);
   }
 
-  /** The adventure spellbook (RULES_V2 2.8) of the selected hero. */
+  /**
+   * The adventure spellbook (RULES_V2 2.8) of the selected hero; while a
+   * spell is aimed, the button (or M) only cancels the aim (bead bzc.288).
+   */
   private async spellbook(): Promise<void> {
     if (this.inputBlocked()) return;
+    if (this.aiming !== null) {
+      this.stopAiming();
+      return;
+    }
     const hero = this.hero();
     if (hero === undefined) return;
-    if (this.aiming !== null) this.stopAiming();
     this.screenOpen = true;
     const choice = await openAdventureBook(this.state, hero);
     this.screenOpen = false;

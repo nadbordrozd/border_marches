@@ -2,7 +2,8 @@
  * The armies on the town bar (beads border_marches-bzc.61 and bzc.275): the
  * garrison and, when a hero stands in the gate, the hero's army under it,
  * slot for slot. A click picks a stack up and a click elsewhere puts it
- * down (move, merge or swap; shift: half); a stack can also be dragged.
+ * down (move, merge or swap; shift: half); a stack can also be dragged. The
+ * strip above the bar says how many of the picked stack go (bead bzc.288).
  * With no hero there is one row and one short line, so the panorama keeps
  * the room.
  */
@@ -20,7 +21,7 @@ import type {
 } from "../core/game/index.ts";
 import { buildingDef, findFaction } from "../data/factions.ts";
 import { getHeroClass } from "../data/hero.ts";
-import { townArmyMove, wireArmyDrag, type ArmyDrag } from "./army.ts";
+import { ArmyPick, wireArmyDrag, type ArmyDrag } from "./army.ts";
 import { el, img } from "./dom.ts";
 import { armyBand, armySlotViews } from "./hero-screen.ts";
 import type { ArmySlotView } from "./hero-screen.ts";
@@ -119,7 +120,7 @@ export interface TownArmyRows {
 
 /** The army rows of one open town: they remember the stack picked up. */
 export function townArmyRows(host: TownArmyHost): TownArmyRows {
-  let selected: SlotRef | null = null;
+  const pick = new ArmyPick();
   const dragging: ArmyDrag = { from: null };
   /** The armies on screen, by row. */
   let rows: { garrison: ArmySlots; hero: ArmySlots | undefined } = {
@@ -128,41 +129,45 @@ export function townArmyRows(host: TownArmyHost): TownArmyRows {
   };
   let heroId: string | undefined;
 
-  const move = (from: SlotRef, to: SlotRef, half: boolean): void => {
-    selected = null;
-    const plan = townArmyMove(rows, from, to, half);
-    if (plan === null) {
-      host.redraw();
-      return;
-    }
-    host.run(
-      transferStack(host.state(), {
-        ...(heroId !== undefined ? { heroId } : {}),
-        townId: host.townId,
-        ...plan,
-      }),
+  const move = (from: SlotRef, to: SlotRef, half: boolean): void =>
+    pick.put(
+      rows,
+      from,
+      to,
+      half,
+      (plan) =>
+        host.run(
+          transferStack(host.state(), {
+            ...(heroId !== undefined ? { heroId } : {}),
+            townId: host.townId,
+            ...plan,
+          }),
+        ),
+      () => host.redraw(),
     );
-  };
 
   const band = (army: "garrison" | "hero", slots: ArmySlots): HTMLElement => {
+    const from = pick.ref;
     const elsewhere: ArmySlotView | null =
-      selected === null || selected.army === army
+      from === null || from.army === army
         ? null
-        : (armySlotViews(rows[selected.army as "garrison" | "hero"] ?? [])[
-            selected.slot
+        : (armySlotViews(rows[from.army as "garrison" | "hero"] ?? [])[
+            from.slot
           ] ?? null);
     const node = armyBand(slots, {
       portraits: true,
-      selected: selected?.army === army ? selected.slot : null,
+      selected: pick.slotOf(army),
       pickedElsewhere: elsewhere,
+      part: (count) => pick.partOf(count),
       onSlot: (slot, e) => {
-        if (selected === null) {
-          if (slots[slot] != null) selected = { army, slot };
+        const held = pick.ref;
+        if (held === null) {
+          if (slots[slot] != null) pick.take({ army, slot });
           host.redraw();
-        } else if (selected.army === army && selected.slot === slot) {
-          selected = null;
+        } else if (held.army === army && held.slot === slot) {
+          pick.drop();
           host.redraw();
-        } else move(selected, { army, slot }, e.shiftKey);
+        } else move(held, { army, slot }, e.shiftKey);
       },
     });
     wireArmyDrag(node, army, slots, dragging, host.root, move);
@@ -185,6 +190,7 @@ export function townArmyRows(host: TownArmyHost): TownArmyRows {
       heroId = hero?.id;
       const box = el(
         "div.gm-town-armies",
+        pick.strip(rows),
         row("garrison", garrisonLead(town, hero), town.garrison),
       );
       box.style.setProperty(
@@ -202,7 +208,7 @@ export function townArmyRows(host: TownArmyHost): TownArmyRows {
       }
       const lead = visitingHeroLead(hero, (id) => {
         // A stack picked up is put back: the sheet may move the army.
-        selected = null;
+        pick.drop();
         host.openHero(id);
       });
       box.append(row("hero", lead, hero.army));

@@ -352,6 +352,15 @@
   gap: 7px;
 }
 
+/* The picked stack's strip stands on the bar's edge, over the picture's
+   foreground (bead bzc.288). */
+.gm-town-armies > .gm-split {
+  position: absolute;
+  right: 16px;
+  bottom: calc(100% + 6px);
+  width: 340px;
+}
+
 /* Both rows on one grid: who, then seven slots of the same width. */
 .gm-town-army-row {
   display: grid;

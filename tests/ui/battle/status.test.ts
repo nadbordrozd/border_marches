@@ -293,7 +293,9 @@ describe("statusLine", () => {
     expect(statusLine(field(), { kind: "auto" }).text).toBe(
       "Auto-combat plays your side: Raptors ×7 (A takes over)",
     );
-    expect(statusLine(field(), { kind: "busy" }).text).toMatch(/Space skips/);
+    expect(statusLine(field(), { kind: "busy" }).text).toBe(
+      "Wait for the animation (click or Space skips it)",
+    );
     expect(statusLine(field(), { kind: "over" }).text).toBe(
       "The battle is over.",
     );

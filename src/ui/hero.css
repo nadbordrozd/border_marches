@@ -8,10 +8,25 @@
   width: 1220px;
 }
 
+/* In the title's band, clear of its line and of the numbers under it. */
 .hs-dialog > .gm-modal-buttons {
   position: absolute;
-  top: 10px;
-  right: 16px;
+  top: 7px;
+  right: 14px;
+  padding: 0;
+  border: 0;
+}
+
+.hs-dialog > .gm-modal-title {
+  min-height: 33px;
+  box-sizing: border-box;
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .hs-dialog > .gm-modal-title {
+    min-height: 41px;
+    padding-top: 4px;
+  }
 }
 
 .hs-dialog > .gm-modal-body {
@@ -612,7 +627,7 @@
    little tighter so the sheet still fits 1280x800; where six such tiles
    would not fit a row, at exactly half in a 32 px box. */
 .hs-tile:has(> .hs-tile-icon-big) {
-  padding: 3px 4px 2px;
+  padding: 3px 0 2px;
 }
 
 .hs-tile-icon-big {
@@ -639,25 +654,7 @@
   margin-top: 6px;
 }
 
-@media (max-width: 1179px) {
-  .hs-tile-icon-big {
-    --icon-px: 1px !important;
-  }
-
-  .hs-tile-icon-big > img {
-    width: 32px;
-    height: 32px;
-  }
-}
-
-/* As .gm-icon-fine: a lower-density screen smooths the half size. */
-@media (max-width: 1179px) and (max-resolution: 1.99dppx) {
-  .hs-tile-icon-big > img {
-    image-rendering: auto;
-  }
-}
-
-/* A long name wraps to a second line rather than losing its end. */
+/* A long name wraps rather than losing its end. */
 .hs-tile-name {
   display: -webkit-box;
   max-width: 100%;
@@ -668,8 +665,8 @@
   color: var(--gm-text);
   text-align: center;
   -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
-  line-clamp: 2;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
 }
 
 .hs-tile-sub {
@@ -926,6 +923,32 @@
   grid-row: 2;
 }
 
+/* Tall enough for the picked stack's strip, picked or not (bead bzc.288). */
+.hs-meet-army-head {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  height: 46px;
+  margin-bottom: 5px;
+}
+
+.hs-meet-army-head h3 {
+  flex: 1;
+  margin: 0;
+}
+
+.hs-meet-army-head .gm-split {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: min(330px, calc(100% - 84px));
+}
+
+.hs-meet-right .hs-meet-army-head .gm-split {
+  right: auto;
+  left: 0;
+}
+
 .hs-meet-worn {
   grid-row: 3;
 }
@@ -1145,6 +1168,7 @@
 }
 
 .hs-army-head {
+  position: relative;
   display: flex;
   align-items: baseline;
   gap: 14px;
@@ -1158,6 +1182,16 @@
     bold 14px Georgia,
     serif;
   color: var(--gm-gold-dim);
+}
+
+/* The picked stack's strip (bead bzc.288), up from the head's line under
+   the scroll case. */
+.hs-army-head .gm-split {
+  position: absolute;
+  z-index: 2;
+  right: 0;
+  bottom: 2px;
+  width: 313px;
 }
 
 .hs-army-value {
@@ -1429,4 +1463,219 @@
 .hs-card-details:focus-visible {
   color: var(--gm-ink);
   background: var(--gm-gold);
+}
+
+/* A specialty in two words may take two lines (bead bzc.288); its 48 px
+   portrait reaches past the icon's spot. */
+.hs-mini[data-stat="specialty"] .hs-mini-value {
+  font-size: 13px;
+  line-height: 15px;
+  white-space: normal;
+}
+
+.hs-mini[data-stat="specialty"] > .hs-mini-portrait {
+  margin-right: 4px;
+}
+
+/*
+ * Narrower than the full sheet (bead bzc.288): every number and name still
+ * in full. The numbers' tiles get the room of a smaller head; skills and
+ * feats stand three in a row, the icon beside its name, as tall as the one
+ * row of six they replace; the bags' cells are 44 px.
+ */
+@media (max-width: 1251px) {
+  .hs-top {
+    grid-template-columns: 236px auto minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .hs-id {
+    gap: 10px;
+  }
+
+  .hs-name {
+    font-size: 17px;
+  }
+
+  .hs-primaries {
+    grid-template-columns: repeat(4, 70px);
+    gap: 5px;
+  }
+
+  .hs-pstat-name {
+    font-size: 10px;
+    letter-spacing: 0.5px;
+  }
+
+  .hs-minis {
+    gap: 5px;
+  }
+
+  .hs-mini {
+    gap: 5px;
+    padding: 0 3px 0 2px;
+  }
+
+  .hs-mini-value {
+    font-size: 14px;
+  }
+
+  .hs-mini[data-stat="specialty"] .hs-mini-value {
+    font-size: 12px;
+    line-height: 14px;
+  }
+
+  /* Many schools stand in two rows beside the book, not under it. */
+  .hs-book-row {
+    column-gap: 12px;
+  }
+
+  .hs-ranks {
+    flex: 1 1 130px;
+    flex-wrap: wrap;
+  }
+
+  .hs-columns {
+    grid-template-columns: minmax(0, 1fr) 212px 284px;
+    gap: 14px;
+  }
+
+  .hs-far .hs-grid {
+    grid-template-columns: repeat(6, 44px);
+    gap: 4px;
+  }
+
+  .hs-far .hs-cell {
+    width: 44px;
+    height: 44px;
+  }
+
+  .hs-far .hs-item {
+    width: 38px;
+    height: 38px;
+  }
+
+  .hs-army-head .gm-split {
+    width: 284px;
+  }
+
+  .hs-left .hs-tiles {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 4px;
+  }
+
+  .hs-left .hs-tile,
+  .hs-left .hs-tile:has(> .hs-tile-icon-big) {
+    display: grid;
+    grid-template-rows: auto auto;
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: 4px;
+    align-content: center;
+    align-items: center;
+    min-height: 42px;
+    padding: 1px 1px 1px 2px;
+  }
+
+  .hs-left .hs-tile-icon {
+    grid-row: 1 / -1;
+    margin: 0;
+  }
+
+  .hs-left .hs-tile-name {
+    align-self: end;
+    line-height: 12px;
+    text-align: left;
+  }
+
+  .hs-left .hs-tile-sub {
+    align-self: start;
+    line-height: 12px;
+  }
+
+  /* A vow's name says what it is and takes three lines. */
+  .hs-left .hs-vow .hs-tile-name {
+    grid-row: 1 / -1;
+    align-self: center;
+    color: #d9a8ff;
+  }
+
+  .hs-left .hs-vow .hs-tile-sub {
+    display: none;
+  }
+
+  /* A 64 px icon at exactly half. */
+  .hs-tile-icon-big {
+    --icon-px: 1px !important;
+  }
+
+  .hs-tile-icon-big > img {
+    width: 32px;
+    height: 32px;
+  }
+}
+
+/* As .gm-icon-fine: a lower-density screen smooths the half size. */
+@media (max-width: 1251px) and (max-resolution: 1.99dppx) {
+  .hs-tile-icon-big > img {
+    image-rendering: auto;
+  }
+}
+
+/* A small window held upright: the numbers under the head, the bags side
+   by side under the doll. */
+@media (max-width: 999px) {
+  .hs-top {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .hs-minis {
+    grid-column: 1 / -1;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+
+  .hs-columns {
+    grid-template-columns: minmax(0, 1fr) 212px;
+  }
+
+  .hs-far {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: 380px minmax(0, 1fr);
+    column-gap: 14px;
+    align-items: end;
+  }
+
+  /* A Packrat's 16 slots and 12 scrolls in two rows each. */
+  .hs-far > .hs-grid {
+    grid-template-columns: repeat(8, 44px);
+  }
+
+  .hs-far > .hs-scrolls {
+    grid-template-columns: repeat(6, 44px);
+  }
+
+  .hs-far > :is(.hs-icon-head, .hs-scrolls) {
+    grid-column: 2;
+  }
+
+  .hs-far > :is(h3:first-child, .hs-icon-head) {
+    grid-row: 1;
+  }
+
+  .hs-far > .hs-grid {
+    grid-row: 2;
+  }
+
+  .hs-far > .hs-details {
+    grid-column: 1 / -1;
+  }
+
+  /* The narrow column's strip takes its whole head, over "Army". */
+  .hs-meet-army-head .gm-split {
+    width: 100%;
+  }
+
+  .hs-army-section {
+    margin-top: 32px;
+  }
 }

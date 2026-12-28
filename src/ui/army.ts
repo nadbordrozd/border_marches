@@ -2,15 +2,18 @@
  * A row of 7 army slots (portrait + count), used by the hero panel; and
  * the move rules of the screens that draw the hero sheet's army band: the
  * town's garrison and visiting-hero rows (bead bzc.61) and the meeting of
- * two heroes (bead bzc.64), with its whole-army swap and stack drag.
+ * two heroes (bead bzc.64), with its whole-army swap and stack drag; and
+ * the stack picked up on any of them, with the strip that says how many of
+ * it move (bead bzc.288).
  */
 import type { SlotRef } from "../core/game/index.ts";
 import type { ArmySlots } from "../core/game/types.ts";
 import { getCreature } from "../data/creatures.ts";
 import { creatureCount } from "./format.ts";
-import { el, img } from "./dom.ts";
+import { button, el, img, toast } from "./dom.ts";
 import { creatureTip } from "./info-tips.ts";
 import { setTip } from "./tooltip.ts";
+import "./army.css";
 
 export interface ArmyRowOptions {
   /** Slot index highlighted as selected. */
@@ -172,6 +175,161 @@ export function swapArmiesPlan(
   for (const k of heroOnly) steps.push({ from: H(k), to: O(k) });
   for (const k of otherOnly) steps.push({ from: O(k), to: H(k) });
   return steps;
+}
+
+/** Why a part of a stack cannot go onto another creature. */
+export const PART_REFUSED =
+  "Only a whole stack swaps places. A part goes into an empty slot or joins the same creature.";
+
+/** What putting a stack down comes to: see {@link ArmyPick.plan}. */
+export type PutDown =
+  | { readonly kind: "move"; readonly move: TownArmyMove }
+  /** Nothing to do: the pick is dropped. */
+  | { readonly kind: "none" }
+  /** Not possible, and the stack stays picked up. */
+  | { readonly kind: "refused"; readonly why: string };
+
+/**
+ * The stack picked up on a screen of army bands and how many of it move
+ * (bead bzc.288): all of it, until the strip's slider or its Half button
+ * says fewer. One per screen: the town's rows, the meeting, the hero sheet.
+ */
+export class ArmyPick {
+  private from: SlotRef | null = null;
+  /** How many move; null: the whole stack. */
+  private part: number | null = null;
+
+  /** The slot the stack was picked up from, or null. */
+  get ref(): SlotRef | null {
+    return this.from;
+  }
+
+  /** The picked slot when it is one of `army`'s, else null. */
+  slotOf(army: SlotRef["army"]): number | null {
+    return this.from?.army === army ? this.from.slot : null;
+  }
+
+  take(from: SlotRef): void {
+    this.from = from;
+    this.part = null;
+  }
+
+  drop(): void {
+    this.from = null;
+    this.part = null;
+  }
+
+  /** How many of a stack of `count` move: 1 to all. */
+  choose(n: number, count: number): void {
+    const k = Math.max(1, Math.min(count, Math.round(n)));
+    this.part = k === count ? null : k;
+  }
+
+  /** How many move when only a part of the stack does, else null. */
+  partOf(count: number): number | null {
+    return this.part !== null && this.part < count ? this.part : null;
+  }
+
+  /**
+   * What a click or a drop from `from` onto `to` does: the move, with the
+   * chosen part of the picked stack, or half of it with `half` (shift).
+   * Drops the pick unless the part cannot go there.
+   */
+  plan(
+    armies: ArmiesByRef,
+    from: SlotRef,
+    to: SlotRef,
+    half: boolean,
+  ): PutDown {
+    const move = armyMove(armies, from, to, half);
+    const stack = armies[from.army]?.[from.slot] ?? null;
+    const mine =
+      this.from?.army === from.army && this.from.slot === from.slot && !half;
+    const part = mine && stack !== null ? this.partOf(stack.count) : null;
+    if (move !== null && stack !== null && part !== null) {
+      const there = armies[to.army]?.[to.slot] ?? null;
+      if (there !== null && there.creature !== stack.creature)
+        return { kind: "refused", why: PART_REFUSED };
+      this.drop();
+      return { kind: "move", move: { ...move, count: part } };
+    }
+    this.drop();
+    return move === null ? { kind: "none" } : { kind: "move", move };
+  }
+
+  /**
+   * Puts a stack down as {@link plan} says: `run` gets the move, `redraw`
+   * runs when there is none; a refusal is a toast and changes nothing.
+   */
+  put(
+    armies: ArmiesByRef,
+    from: SlotRef,
+    to: SlotRef,
+    half: boolean,
+    run: (move: TownArmyMove) => void,
+    redraw: () => void,
+  ): void {
+    const p = this.plan(armies, from, to, half);
+    if (p.kind === "move") run(p.move);
+    else if (p.kind === "refused") toast(p.why);
+    else redraw();
+  }
+
+  /**
+   * The strip for the picked stack: "7 of 14", a slider from one to all and
+   * a Half button. Null with nothing picked or a single creature. It keeps
+   * its own numbers: moving the slider redraws nothing else.
+   */
+  strip(armies: ArmiesByRef): HTMLElement | null {
+    const stack =
+      this.from === null
+        ? null
+        : (armies[this.from.army]?.[this.from.slot] ?? null);
+    if (stack === null || stack.count < 2) return null;
+    const { count } = stack;
+    const text = el("span.gm-split-count");
+    text.style.minWidth = `${String(count).length * 2 + 3}ch`;
+    const slider = el("input.gm-split-slider");
+    slider.type = "range";
+    slider.min = "1";
+    slider.max = String(count);
+    slider.step = "1";
+    slider.setAttribute("aria-label", "How many to move");
+    const show = (): void => {
+      const n = this.partOf(count) ?? count;
+      slider.value = String(n);
+      slider.style.setProperty(
+        "--gm-fill",
+        `${((n - 1) / (count - 1)) * 100}%`,
+      );
+      slider.setAttribute("aria-valuetext", `${n} of ${count}`);
+      text.textContent = `${n} of ${count}`;
+    };
+    slider.addEventListener("input", () => {
+      this.choose(Number(slider.value), count);
+      show();
+    });
+    const half = button(
+      "Half",
+      () => {
+        this.choose(Math.floor(count / 2), count);
+        show();
+      },
+      "gm-btn gm-split-half",
+    );
+    setTip(
+      half,
+      "Move half of the stack. Shift-click on a slot does the same.",
+    );
+    show();
+    const strip = el("div.gm-split", text, slider, half);
+    strip.setAttribute("role", "group");
+    strip.setAttribute(
+      "aria-label",
+      `Split ${creatureCount(stack.creature, count)}`,
+    );
+    return strip;
+  }
 }
 
 /** The stack being dragged on a screen of army bands, shared by its bands. */

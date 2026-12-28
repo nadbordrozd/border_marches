@@ -354,6 +354,8 @@ function delay(ms: number): Promise<void> {
 
 /** How long a clicked queue portrait's stack blinks on the field. */
 const QUEUE_FLASH_MS = 1300;
+/** Clicks this soon after one that skipped an animation do nothing. */
+const SKIP_GRACE_MS = 400;
 
 /** A small hourglass (the round chip, scheduled events). */
 function hourglass(): HTMLElement {
@@ -375,6 +377,8 @@ export interface BattleHook {
   armed(): string | null;
   /** What the pointer or the last tap means on the field. */
   intent(): HoverIntent["kind"];
+  /** Whether an animation plays. */
+  animating(): boolean;
   /** The cast being aimed: its page, chosen targets and next step. */
   cast(): {
     readonly spell: string;
@@ -478,6 +482,10 @@ class BattleScreen {
   private intent: HoverIntent = { kind: "none" };
   private auto: boolean;
   private animating = false;
+  /** The press under way began while an animation played: it skips it. */
+  private pressSkips = false;
+  /** When a click last skipped an animation. */
+  private skippedAt = -Infinity;
   private pendingAction: ((a: BattleAction | "undo") => void) | null = null;
   private infoFor: StackId | null = null;
   /** The stack whose queue portrait is under the pointer (UI2-03). */
@@ -584,7 +592,8 @@ class BattleScreen {
     this.container.append(root);
 
     this.autoBtn.title = "Auto-combat: the AI plays your side (A)";
-    this.speedBtn.title = "Animation speed (S); Space skips an animation";
+    this.speedBtn.title =
+      "Animation speed (S); a click on the field or Space skips an animation";
     this.helpBtn.title = "Keys and how to play a battle (?)";
     this.helpBtn.setAttribute("aria-label", "Keys and controls (?)");
 
@@ -628,6 +637,7 @@ class BattleScreen {
       state: () => this.state,
       armed: () => this.tapConfirm.current(),
       intent: () => this.intent.kind,
+      animating: () => this.animating,
       cast: () => {
         const c = this.casting;
         return c === null
@@ -816,6 +826,8 @@ class BattleScreen {
   ): Promise<void> {
     this.animating = true;
     this.refreshButtons();
+    // At once, not at the first logged blow: how to skip it (bzc.288).
+    this.renderPanel();
     await this.animator.play(events, before, after, action);
     this.animating = false;
     syncScene(this.scene, after);
@@ -972,6 +984,9 @@ class BattleScreen {
   }
 
   private onPointerDown(e: PointerEvent): void {
+    if (e.button === 0)
+      this.pressSkips =
+        this.animating || performance.now() - this.skippedAt < SKIP_GRACE_MS;
     if (this.deploying === null || e.button !== 0) return;
     const h = this.hexOf(e);
     this.dragFrom = this.deploying.canDrag(h) ? h : null;
@@ -989,6 +1004,23 @@ class BattleScreen {
     this.updateHover();
   }
 
+  /**
+   * A click on the field while an animation plays skips it, as Space does
+   * (bead bzc.288), and does nothing else: a press that began during the
+   * animation gives no order even when the animation ended under it, and
+   * neither do the quick clicks after a skip. True when the click is spent.
+   */
+  private skipClick(e: MouseEvent): boolean {
+    const spent = this.animating || this.pressSkips;
+    this.pressSkips = false;
+    if (!spent || this.deploying !== null) return false;
+    this.skippedAt = performance.now();
+    // A finger does not rest there: no hover comes of it.
+    if (isTouch(e)) this.pointer = null;
+    if (this.animating) this.animator.skip();
+    return true;
+  }
+
   private onClick(e: MouseEvent): void {
     if (!this.info.hidden) {
       this.closeInfo();
@@ -1000,6 +1032,7 @@ class BattleScreen {
       this.closeBook();
       return;
     }
+    if (this.skipClick(e)) return;
     if (this.deploying !== null) {
       if (this.suppressClick) this.suppressClick = false;
       else this.deploying.click(this.hexOf(e));
@@ -2891,6 +2924,11 @@ class BattleScreen {
       return;
     }
     if (!this.pendingAction || this.animating || !this.isPlayerTurn()) return;
+    // The lit button of a spell being aimed only puts it out (bzc.288).
+    if (this.casting !== null && this.casting.entry.source !== "creature") {
+      this.cancelCast();
+      return;
+    }
     this.cancelCast();
     this.cancelAim();
     this.cancelAfter();

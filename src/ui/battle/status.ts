@@ -61,7 +61,7 @@ export const BATTLE_KEYS: ReadonlyArray<readonly [string, string]> = [
   ["Esc", "Cancel the chosen spell or act; close a panel"],
   ["A", "Auto-combat on or off"],
   ["S", "Animation speed"],
-  ["Space", "Skip the animation"],
+  ["Space", "Skip the animation (so does a click)"],
   ["?", "This list"],
 ];
 
@@ -104,7 +104,7 @@ export const BATTLE_TOUCH_BUTTONS: ReadonlyArray<readonly [string, string]> = [
   ],
   ["Back, Cancel", "Back one target; leave the chosen spell or act"],
   ["Auto", "The computer plays your side; tap again to take over"],
-  ["Speed", "How fast the animations run"],
+  ["Speed", "How fast the animations run; a tap on the field skips one"],
 ];
 
 /**
@@ -398,7 +398,10 @@ export function statusLine(state: BattleState, mode: StatusMode): StatusLine {
         tone: "enemy",
       };
     case "busy":
-      return { text: "Wait for the animation (Space skips it)", tone: "idle" };
+      return {
+        text: "Wait for the animation (click or Space skips it)",
+        tone: "idle",
+      };
     case "turn":
       return turnLine(state, mode);
     case "act":

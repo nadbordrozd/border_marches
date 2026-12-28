@@ -254,9 +254,15 @@ describe("withoutKeys (bead bzc.286)", () => {
       "No effect: full. Click a glowing cell.",
     ],
     ["Click a stack for Nettle (Esc to cancel)", "Click a stack for Nettle"],
-    ["Wait for the animation (Space skips it)", "Wait for the animation"],
+    [
+      "Wait for the animation (click or Space skips it)",
+      "Wait for the animation (click skips it)",
+    ],
     ["place them (Esc puts them back)", "place them"],
-    ["Animation speed (S); Space skips an animation", "Animation speed"],
+    [
+      "Animation speed (S); a click on the field or Space skips an animation",
+      "Animation speed; a click on the field skips an animation",
+    ],
     ["Keys and how to play a battle (?)", "How to play a battle"],
     [
       "Click a piece on the field, or ↑ ↓ and Enter; 0 for automatic.",

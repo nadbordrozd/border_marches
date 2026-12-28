@@ -216,7 +216,7 @@ const KEY_WORDS: ReadonlyArray<readonly [RegExp, string]> = [
   [/,? or ↑ ↓ and Enter(?:; 0 for automatic)?/g, ""],
   [/ or press (?:Space|[A-Z])\b/g, ""],
   [/,? or Esc\b/g, ""],
-  [/; Space skips an animation\b/, ""],
+  [/ or Space (?=skips\b)/, " "],
   [/ \((?:Esc|Enter|Space|↑ ↓)[^)]*\)/g, ""],
   [/ \([A-Z] (?:opens|ends) [^)]*\)/g, ""],
   [/ \([A-Z?]\)/g, ""],

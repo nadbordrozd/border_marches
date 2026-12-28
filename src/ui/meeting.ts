@@ -5,7 +5,8 @@
  * army band; the worn items and the backpack and scroll case as icons.
  * Between the columns, "Swap armies" and "All items" in each direction.
  * Stacks move as in the town (click to pick up, click to put down, shift
- * for half, or drag); items go across by a click or a drag. Each slot's
+ * for half, or drag; the strip beside "Army" says how many of a picked
+ * stack go, bead bzc.288); items go across by a click or a drag. Each slot's
  * and item's hover card says what a click does.
  */
 import {
@@ -26,9 +27,10 @@ import { SLOT_NAMES, WORN_SLOTS, wornDef } from "../data/artifacts.ts";
 import { getHeroClass } from "../data/classes.ts";
 import { PRIMARY_STATS, STAT_NAMES } from "../data/effects.ts";
 import {
-  armyMove,
+  ArmyPick,
   swapArmiesPlan,
   wireArmyDrag,
+  type ArmiesByRef,
   type ArmyDrag,
 } from "./army.ts";
 import { button, el, img, modal, toast } from "./dom.ts";
@@ -160,7 +162,7 @@ export async function openMeeting(
 ): Promise<void> {
   const body = el("div.hs-meet");
   /** The stack picked up by a click, if any. */
-  let picked: SlotRef | null = null;
+  const picked = new ArmyPick();
   const drag: ArmyDrag = { from: null };
   /** The item being dragged, if any: whose and where from. */
   let itemDrag: { heroId: string; ref: ItemRef } | null = null;
@@ -178,38 +180,44 @@ export async function openMeeting(
     render();
   };
 
-  /** A click or a drop moves a stack (shift: half), as in the town. */
-  const move = (from: SlotRef, to: SlotRef, half: boolean): void => {
-    picked = null;
+  const armies = (): ArmiesByRef => {
     const both = heroes();
-    if (both === null) return;
-    const plan = armyMove(
-      { hero: both[0].army, other: both[1].army },
+    return both === null ? {} : { hero: both[0].army, other: both[1].army };
+  };
+
+  /** A click or a drop moves a stack (shift: half), as in the town. */
+  const move = (from: SlotRef, to: SlotRef, half: boolean): void =>
+    picked.put(
+      armies(),
       from,
       to,
       half,
+      (plan) =>
+        run(
+          transferStack(host.state(), {
+            heroId,
+            otherHeroId: otherId,
+            ...plan,
+          }),
+        ),
+      () => render(),
     );
-    if (plan === null) {
-      render();
-      return;
-    }
-    run(transferStack(host.state(), { heroId, otherHeroId: otherId, ...plan }));
-  };
 
   const onSlot =
     (army: SlotRef["army"], slots: HeroState["army"]) =>
     (slot: number, e: MouseEvent): void => {
-      if (picked === null) {
-        if (slots[slot] != null) picked = { army, slot };
+      const held = picked.ref;
+      if (held === null) {
+        if (slots[slot] != null) picked.take({ army, slot });
         render();
         return;
       }
-      if (picked.army === army && picked.slot === slot) {
-        picked = null;
+      if (held.army === army && held.slot === slot) {
+        picked.drop();
         render();
         return;
       }
-      move(picked, { army, slot }, e.shiftKey);
+      move(held, { army, slot }, e.shiftKey);
     };
 
   const give = (from: HeroState, to: HeroState, ref: ItemRef): void =>
@@ -323,19 +331,25 @@ export async function openMeeting(
 
     // ---- the army band, as on the hero sheet and in the town
     const pickedView = (): ArmySlotView | null => {
-      if (picked === null || picked.army === army) return null;
-      return armySlotViews(other.army)[picked.slot] ?? null;
+      const held = picked.ref;
+      if (held === null || held.army === army) return null;
+      return armySlotViews(other.army)[held.slot] ?? null;
     };
     const band = armyBand(h.army, {
-      selected: picked?.army === army ? picked.slot : null,
+      selected: picked.slotOf(army),
       pickedElsewhere: pickedView(),
+      part: (count) => picked.partOf(count),
       onSlot: onSlot(army, h.army),
     });
     wireArmyDrag(band, army, h.army, drag, body, move);
     const filled = h.army.filter((s) => s !== null).length;
     const armyBox = el(
       "section.hs-meet-army",
-      el("h3", `Army ${filled} / ${h.army.length}`),
+      el(
+        "div.hs-meet-army-head",
+        el("h3", `Army ${filled} / ${h.army.length}`),
+        picked.slotOf(army) === null ? null : picked.strip(armies()),
+      ),
       band,
     );
 
@@ -440,7 +454,7 @@ export async function openMeeting(
       "Swap armies",
       `Swap the two armies, slot for slot: ${a.name} takes ${b.name}'s army and ${b.name} takes ${a.name}'s.`,
       () => {
-        picked = null;
+        picked.drop();
         run(swapArmies(host.state(), heroId, otherId));
       },
     );
