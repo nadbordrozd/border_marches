@@ -2,9 +2,7 @@
  * The town's two shops, each a dialog over the panorama: the Tavern (hire a
  * hero, RULES_V2 5.4) and the Marketplace (trade resources).
  */
-import { namedHeroPortrait } from "../assets/unit-art.ts";
 import { playSound } from "../audio/sound.ts";
-import { specialtyText } from "../core/game/effects.ts";
 import {
   hireHero,
   marketQuote,
@@ -19,14 +17,71 @@ import {
   RESOURCE_NAMES,
 } from "../data/economy.ts";
 import { getHeroClass } from "../data/hero.ts";
-import { findHeroDef, HIRE_COST, MAX_HEROES } from "../data/players.ts";
-import { button, el, img, modal, resourceIcon } from "./dom.ts";
+import {
+  findHeroDef,
+  HIRE_COST,
+  MAX_HEROES,
+  type HeroDef,
+} from "../data/players.ts";
+import { button, el, modal, resourceIcon } from "./dom.ts";
+import {
+  bioText,
+  heroFace,
+  heroPortraitFrame,
+  heroStory,
+  specialBlock,
+} from "./hero-portrait.ts";
 import { setTip, tipCard } from "./tooltip.ts";
 import type { TownHost } from "./town.ts";
 
+/** At most this many heroes stand side by side in the tavern. */
+export const TAVERN_ABREAST = 3;
+
+/** One of the tavern's heroes, as its card shows them. */
+interface TavernGuest {
+  readonly def: HeroDef;
+  /** "Warlord, level 1". */
+  readonly rank: string;
+  readonly retreated: boolean;
+}
+
 /**
- * The tavern (RULES_V2 5.4): this week's offer and retreated heroes. Hiring
- * closes the dialog; `changed` re-renders the town behind it.
+ * A hero for hire (bead bzc.297): name, class and level, the large
+ * portrait, the special with its rule, the life story, and Hire.
+ */
+export function tavernCard(guest: TavernGuest, hire: HTMLElement): HTMLElement {
+  const { def } = guest;
+  const story = heroStory(def.id);
+  const card = el(
+    "article.gm-tavern-hero",
+    heroPortraitFrame(def.id, def.heroClass, "gm-tavern-portrait"),
+    el(
+      "div.gm-tavern-head",
+      el("h3.gm-tavern-name", def.name),
+      el("div.gm-tavern-rank", guest.rank),
+      story === null ? null : specialBlock(story),
+    ),
+    story === null ? null : bioText(story),
+    el(
+      "div.gm-tavern-foot",
+      el(
+        "span.gm-tavern-army",
+        guest.retreated
+          ? "Retreated from a battle: comes back with a small starting army."
+          : "Comes with a small starting army.",
+      ),
+      hire,
+    ),
+  );
+  card.dataset["hero"] = def.id;
+  return card;
+}
+
+/**
+ * The tavern (RULES_V2 5.4): this week's offer and retreated heroes, each a
+ * card of their own, side by side up to {@link TAVERN_ABREAST}; more than
+ * that, a row of faces to choose whose card shows. Hiring closes the
+ * dialog; `changed` re-renders the town behind it.
  */
 export async function openTavern(
   host: TownHost,
@@ -34,6 +89,8 @@ export async function openTavern(
   changed: () => void,
 ): Promise<void> {
   let closeButton: HTMLButtonElement | null = null;
+  /** Whose card shows when not all fit. */
+  let shown: string | null = null;
   const body = el("div.gm-tavern");
   const render = (): void => {
     body.replaceChildren();
@@ -48,9 +105,23 @@ export async function openTavern(
     const count = state.heroes.filter(
       (h) => h.alive && h.owner === town.owner,
     ).length;
-    const offer = tavernOffer(state, town.owner);
-    if (offer.length === 0) {
+    const guests = tavernOffer(state, town.owner).flatMap(
+      (entry): TavernGuest[] => {
+        const def = findHeroDef(entry.defId);
+        if (def === undefined) return [];
+        const known = state.heroes.find((h) => h.defId === entry.defId);
+        return [
+          {
+            def,
+            rank: `${getHeroClass(def.heroClass).name}, level ${known?.level ?? 1}`,
+            retreated: entry.retreated,
+          },
+        ];
+      },
+    );
+    if (guests.length === 0) {
       body.append(el("div.gm-dim", "Nobody this week. New faces next week."));
+      return;
     }
     // Why nobody can be hired now: one line, the same for all of them.
     const reason = occupied
@@ -60,17 +131,21 @@ export async function openTavern(
         : (player?.resources.gold ?? 0) < HIRE_COST
           ? `Hiring costs ${HIRE_COST} gold: more than you have.`
           : null;
-    if (reason !== null && offer.length > 0)
-      body.append(el("p.gm-tavern-why", reason));
-    for (const entry of offer) {
-      const def = findHeroDef(entry.defId);
-      if (def === undefined) continue;
-      const known = state.heroes.find((h) => h.defId === entry.defId);
-      const level = known?.level ?? 1;
+    body.append(
+      reason === null
+        ? el(
+            "p.gm-tavern-why",
+            guests.length === 1
+              ? "One hero is looking for work."
+              : "These heroes are looking for work. Who shall it be?",
+          )
+        : el("p.gm-tavern-why.gm-tavern-no", reason),
+    );
+    const card = (guest: TavernGuest): HTMLElement => {
       const hire = button(
         `Hire (${HIRE_COST} gold)`,
         () => {
-          if (host.run(hireHero(host.state(), townId, entry.defId))) {
+          if (host.run(hireHero(host.state(), townId, guest.def.id))) {
             playSound("recruit");
             changed();
             closeButton?.click();
@@ -79,52 +154,51 @@ export async function openTavern(
         "gm-btn gm-primary",
       );
       hire.disabled = reason !== null;
-      if (reason !== null) hire.title = reason;
-      const row = el(
-        "div.gm-tavern-hero",
-        img(
-          namedHeroPortrait(entry.defId, def.heroClass).key,
-          "gm-tavern-portrait",
-        ),
-        el(
-          "div.gm-tavern-text",
-          el("div.gm-tavern-name", def.name),
-          el(
-            "div.gm-dim",
-            `${getHeroClass(def.heroClass).name}, level ${level}` +
-              (entry.retreated ? " (retreated)" : ""),
-          ),
-          def.specialty !== undefined
-            ? el("div.gm-tavern-spec", specialtyText(def.specialty))
-            : null,
-        ),
+      setTip(
         hire,
+        reason ??
+          `Hiring costs ${HIRE_COST} gold; ${guest.def.name} appears in the town gate.`,
       );
-      setTip(row.querySelector(".gm-tavern-text") ?? row, () =>
-        tipCard(
-          def.name,
-          [
-            def.specialty !== undefined
-              ? `Specialty: ${specialtyText(def.specialty)}`
-              : null,
-            entry.retreated
-              ? "Retreated from a battle: comes back with the army left at home."
-              : "Comes with a small starting army.",
-            `Hiring costs ${HIRE_COST} gold; the hero appears in the town gate.`,
-          ],
-          {
-            icon: img(namedHeroPortrait(entry.defId, def.heroClass).key),
-            subtitle: `${getHeroClass(def.heroClass).name}, level ${level}`,
-          },
-        ),
-      );
+      return tavernCard(guest, hire);
+    };
+    if (guests.length <= TAVERN_ABREAST) {
+      const row = el("div.gm-tavern-row", ...guests.map(card));
+      row.dataset["n"] = String(guests.length);
       body.append(row);
+      return;
     }
+    const chosen = guests.find((g) => g.def.id === shown) ?? guests[0];
+    if (chosen === undefined) return;
+    body.append(
+      el(
+        "div.gm-tavern-faces",
+        ...guests.map((g) => {
+          const face = el(
+            "button.gm-tavern-face",
+            heroFace({ defId: g.def.id, heroClass: g.def.heroClass }, 48),
+          );
+          face.type = "button";
+          face.setAttribute("aria-label", `${g.def.name}, ${g.rank}`);
+          face.setAttribute("aria-pressed", String(g === chosen));
+          if (g === chosen) face.classList.add("gm-selected");
+          setTip(face, () => tipCard(g.def.name, [], { subtitle: g.rank }));
+          face.addEventListener("click", () => {
+            shown = g.def.id;
+            render();
+          });
+          return face;
+        }),
+      ),
+    );
+    const row = el("div.gm-tavern-row", card(chosen));
+    row.dataset["n"] = "1";
+    body.append(row);
   };
   render();
   await modal<undefined>({
     title: "Tavern",
     body,
+    className: "gm-tavern-dialog",
     buttons: [{ label: "Close", value: undefined }],
     cancel: undefined,
     onOpen: (buttons) => {

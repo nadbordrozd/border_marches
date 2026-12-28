@@ -197,11 +197,13 @@ export function heroEffects(hero: HeroState): SourcedEffect[] {
       push({ kind: "feat", id, label: def.name }, def.effects);
     }
   }
-  const spec = heroSpecialty(hero);
-  if (spec !== undefined) {
+  const def = findHeroDef(hero.defId);
+  if (def?.specialty !== undefined) {
     push(
-      { kind: "specialty", id: "specialty", label: "Specialty" },
-      specialtyEffects(spec),
+      // The special's own name: the sources of a number and the battle's
+      // forecasts show the label.
+      { kind: "specialty", id: "specialty", label: def.special ?? "Special" },
+      specialtyEffects(def.specialty),
     );
   }
   for (const id of hero.worn) {

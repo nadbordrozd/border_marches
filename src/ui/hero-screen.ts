@@ -19,7 +19,6 @@ import {
   destroyArtifact,
   effectsOf,
   equip,
-  heroSpecialty,
   heroStats,
   holdsUnspentPage,
   manaRegen,
@@ -31,7 +30,6 @@ import {
   schoolRank,
   scrollCaseSize,
   sightRadius,
-  specialtyText,
   statBreakdown,
   transferStack,
   unequip,
@@ -61,12 +59,8 @@ import {
   type ArtifactDef,
   type SlotKind,
 } from "../data/artifacts.ts";
-import {
-  namedHeroPortrait,
-  unitArt,
-  unitPortrait,
-} from "../assets/unit-art.ts";
-import { COMMANDS, getHeroClass, type Specialty } from "../data/classes.ts";
+import { unitArt } from "../assets/unit-art.ts";
+import { COMMANDS, getHeroClass } from "../data/classes.ts";
 import {
   PRIMARY_STATS,
   SCHOOLS,
@@ -85,7 +79,7 @@ import {
 import { MAX_SKILLS, findSkill } from "../data/skills.ts";
 import { iconFor, type IconKind } from "../assets/icons.ts";
 import { isSpell, spellInfo } from "../core/magic/catalog.ts";
-import { button, el, img, kbd, modal, resourceIcon } from "./dom.ts";
+import { button, el, img, kbd, modal } from "./dom.ts";
 import { iconElement } from "./icons.ts";
 import { ArmyPick, PART_REFUSED } from "./army.ts";
 import { armyValue } from "./hints.ts";
@@ -100,6 +94,13 @@ import {
   type TipBody,
 } from "./tooltip.ts";
 import { standInHome } from "./creature-backdrop.ts";
+import {
+  bioText,
+  heroPortraitFrame,
+  heroStory,
+  specialBlock,
+  specialCard,
+} from "./hero-portrait.ts";
 import "./hero.css";
 
 /** What the hero screens need from the game screen. */
@@ -612,7 +613,7 @@ function signed(n: number): string {
  * fill up, and the explanation in its hover card (right-click pins it).
  */
 export interface StatTileView {
-  /** The stat icon's id; a specialty brings its own picture instead. */
+  /** The stat icon's id. */
   readonly icon: string;
   readonly label: string;
   readonly value: string;
@@ -620,8 +621,6 @@ export interface StatTileView {
   readonly pct?: number;
   readonly tone?: "good" | "bad";
   readonly card: () => TipBody;
-  /** A picture to show instead of the stat icon (the specialty's). */
-  readonly picture?: () => HTMLElement;
 }
 
 /** The four primary stats with the sources that make them up. */
@@ -679,57 +678,11 @@ function effectLines(
   );
 }
 
-/** The specialty's picture: its spell, creature, resource, Command or icon. */
-function specialtyPicture(spec: Specialty): HTMLElement {
-  switch (spec.kind) {
-    case "spell":
-      return iconElement("spell", spec.spell, { framed: false });
-    case "creature":
-      return el(
-        "span.hs-mini-portrait",
-        img(unitPortrait(spec.creature).key, "hs-mini-portrait-img"),
-      );
-    case "resource":
-      return el(
-        "span.hs-mini-res",
-        resourceIcon(
-          spec.resource === "wood-ore" ? "wood" : spec.resource,
-          "hs-mini-res-img",
-        ),
-      );
-    case "command":
-      return statIcon("command");
-    case "knack":
-      return iconElement(spec.icon.kind, spec.icon.id, { framed: false });
-  }
-}
-
-/** The specialty in two words, for under its picture. */
-function specialtyWord(spec: Specialty): string {
-  switch (spec.kind) {
-    case "spell":
-      return isSpell(spec.spell) ? spellInfo(spec.spell).name : spec.spell;
-    case "creature":
-      return isCreatureId(spec.creature)
-        ? getCreature(spec.creature).plural
-        : spec.creature;
-    case "resource":
-      return spec.resource === "gold"
-        ? "+250 gold"
-        : spec.resource === "wood-ore"
-          ? "Wood, ore"
-          : "Essence";
-    case "command":
-      return "C +1";
-    case "knack":
-      return spec.word;
-  }
-}
-
 /**
  * The other numbers (bead bzc.82): level, experience, mana, movement,
- * morale, luck, sight, the Command and the specialty, each an icon with its
- * number; what it means and where it comes from in the hover card.
+ * morale, luck, sight and the Command, each an icon with its number; what
+ * it means and where it comes from in the hover card. The special has its
+ * own place on the sheet (hero-portrait.ts, bead bzc.297).
  */
 export function otherStatViews(h: HeroState): StatTileView[] {
   const next = xpForLevel(h.level + 1);
@@ -744,7 +697,6 @@ export function otherStatViews(h: HeroState): StatTileView[] {
   const luck = armyLuck(h);
   const cls = getHeroClass(h.heroClass);
   const command = COMMANDS[cls.command];
-  const spec = heroSpecialty(h);
   const tone = (n: number): Pick<StatTileView, "tone"> =>
     n > 0 ? { tone: "good" } : n < 0 ? { tone: "bad" } : {};
   const pct = (a: number, b: number): number =>
@@ -887,25 +839,12 @@ export function otherStatViews(h: HeroState): StatTileView[] {
         ),
     });
   }
-  if (spec !== undefined) {
-    views.push({
-      icon: "specialty",
-      label: "Specialty",
-      value: specialtyWord(spec),
-      picture: () => specialtyPicture(spec),
-      card: () =>
-        tipCard(specialtyWord(spec), [specialtyText(spec)], {
-          icon: specialtyPicture(spec),
-          subtitle: `${h.name}'s specialty`,
-        }),
-    });
-  }
   return views;
 }
 
 /** One number as a tile: `big` for the primary stats (2x icon, caption). */
 export function statTile(view: StatTileView, big = false): HTMLElement {
-  const picture = view.picture?.() ?? statIcon(view.icon, big ? 2 : 1);
+  const picture = statIcon(view.icon, big ? 2 : 1);
   const value = el(
     big ? "span.hs-pstat-value" : "span.hs-mini-value",
     view.value,
@@ -1013,8 +952,9 @@ function iconHead(icon: string, text: string): HTMLElement {
 
 /**
  * The hero sheet (bead bzc.82, laid out like the Heroes II hero screen):
- * the portrait, name and class at the top left, the four primary stats as
- * big icons beside them and the other numbers as small ones; then the
+ * the name and class as its title; the large framed portrait at the top
+ * left with the hero's special and bio beside it (bead bzc.297), the four
+ * primary stats as big icons and the other numbers as small ones; then the
  * skills and feats as icon rows, the paper doll with the spellbook button
  * under it, the backpack and scroll case; the army band at the bottom.
  * Click an item to select it (its details and actions show), double-click
@@ -1095,35 +1035,55 @@ export async function openHeroScreen(
     });
   };
 
+  /** The framed portrait, one node for as long as the sheet is open. */
+  let frame: HTMLElement | null = null;
+  const portrait = (h: HeroState): HTMLElement =>
+    (frame ??= heroPortraitFrame(h.defId, h.heroClass, "hs-portrait"));
+
+  /** The dialog's title: name, level and class, and a level-up waiting. */
+  const titled = (h: HeroState): void => {
+    body
+      .closest(".gm-dialog")
+      ?.querySelector(".gm-modal-title")
+      ?.replaceChildren(
+        el("span.hs-name", h.name),
+        el(
+          "span.hs-class",
+          `Level ${h.level} ${getHeroClass(h.heroClass).name}`,
+        ),
+        ...(h.pendingLevelUps > 0
+          ? [
+              el(
+                "span.hs-pending",
+                `Level ${pendingLevel(h)}: a ${h.levelUpStep === "feat" ? "feat" : "skill"} choice is waiting.`,
+              ),
+            ]
+          : []),
+      );
+  };
+
   const render = (): void => {
     const h = hero();
     if (h === undefined) return;
     const cls = getHeroClass(h.heroClass);
 
-    // ---- top: who, the four primary stats, the other numbers
-    const id = el(
-      "div.hs-id",
-      img(namedHeroPortrait(h.defId, h.heroClass).key, "hs-portrait", 2),
-      el(
-        "div.hs-id-text",
-        el("div.hs-name", h.name),
-        el("div.hs-class", `Level ${h.level} ${cls.name}`),
-        h.pendingLevelUps > 0
-          ? el(
-              "div.hs-pending",
-              `Level ${pendingLevel(h)}: a ${h.levelUpStep === "feat" ? "feat" : "skill"} choice is waiting.`,
-            )
-          : null,
-      ),
-    );
+    // ---- top: who the hero is, the four primary stats, the other numbers
+    titled(h);
+    const story = heroStory(h.defId);
     const top = el(
       "div.hs-top",
-      id,
+      portrait(h),
+      story === null
+        ? el("div.hs-story")
+        : el("div.hs-story", specialBlock(story), bioText(story)),
       el(
-        "div.hs-primaries",
-        ...primaryStatViews(h).map((v) => statTile(v, true)),
+        "div.hs-numbers",
+        el(
+          "div.hs-primaries",
+          ...primaryStatViews(h).map((v) => statTile(v, true)),
+        ),
+        el("div.hs-minis", ...otherStatViews(h).map((v) => statTile(v))),
       ),
-      el("div.hs-minis", ...otherStatViews(h).map((v) => statTile(v))),
     );
 
     // ---- left: skills and feats as icon rows; the book and school ranks
@@ -1463,6 +1423,8 @@ export async function openHeroScreen(
       cancel: undefined,
       onOpen: (buttons) => {
         close = () => buttons[0]?.click();
+        const h = hero();
+        if (h !== undefined) titled(h);
       },
     });
   } finally {
@@ -1826,7 +1788,6 @@ export function levelUpDialog(
   state: GameState,
   hero: HeroState,
   offer: LevelUpOffer,
-  portrait: string,
 ): Promise<number> {
   const cls = getHeroClass(hero.heroClass);
   const cards =
@@ -1838,20 +1799,38 @@ export function levelUpDialog(
     offer.step === "skill"
       ? `${hero.name} reached level ${offer.level}: +1 ${STAT_NAMES[patternStat(cls, offer.level)]} from the ${cls.name}'s pattern. Choose a skill.`
       : `Every third level brings a feat. Choose one; a vow binds the hero for good.`;
+  const story = heroStory(hero.defId);
+  // Who levels up at the left: the portrait, the special and the numbers.
+  const who = el(
+    "div.hs-draft-who",
+    heroPortraitFrame(hero.defId, hero.heroClass),
+    el(
+      "div.hs-draft-facts",
+      el("div.hs-class", `Level ${offer.level} ${cls.name}`),
+      story === null
+        ? null
+        : setTip(el("div.hs-draft-special", story.special), () =>
+            specialCard(story),
+          ),
+      el(
+        "div.hs-draft-stats",
+        ...PRIMARY_STATS.map((s) => {
+          const cell = el(
+            "span.gm-stat",
+            statIcon(s),
+            el("span.gm-stat-value", String(stats[s])),
+          );
+          cell.setAttribute("aria-label", `${STAT_NAMES[s]} ${stats[s]}`);
+          return setTip(cell, `${STAT_NAMES[s]} ${stats[s]}`);
+        }),
+      ),
+      el("div.gm-dim", `Skills ${hero.skills.length} / ${MAX_SKILLS}`),
+    ),
+  );
   const body = el(
     "div.hs-draft",
-    el(
-      "div.hs-draft-top",
-      img(portrait, "gm-levelup-portrait", 2),
-      el(
-        "div",
-        el("p", intro),
-        el(
-          "p.gm-dim",
-          `${cls.name}. ${PRIMARY_STATS.map((s) => `${STAT_NAMES[s]} ${stats[s]}`).join(", ")}. Skills ${hero.skills.length} / ${MAX_SKILLS}.`,
-        ),
-      ),
-    ),
+    who,
+    el("p.hs-draft-intro", intro),
     el("div.hs-cards", ...cards),
   );
   void state;

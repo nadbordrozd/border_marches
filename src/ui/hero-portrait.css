@@ -1,0 +1,173 @@
+/*
+ * The painted heroes (src/ui/hero-portrait.ts, bead border_marches-bzc.297):
+ * the carved gold frame of a large portrait, the small faces, the special
+ * and the bio.
+ */
+
+/* The frame: ink, a carved gold moulding lit from the upper left, ink, and
+   a gold stud on each corner. 160x192 inside, always. */
+.hp-frame {
+  --hp-moulding: 5px;
+
+  position: relative;
+  flex: none;
+  box-sizing: content-box;
+  width: 160px;
+  height: 192px;
+  padding: 1px;
+  background: var(--gm-ink);
+  border: var(--hp-moulding) solid var(--gm-trim);
+  border-color: #f0ca70 #8a6226 #6f4c1c #d9ab4a;
+  box-shadow:
+    0 0 0 1px var(--gm-ink),
+    0 3px 10px rgb(0 0 0 / 55%);
+}
+
+/* A groove along the moulding. */
+.hp-frame::before {
+  position: absolute;
+  inset: calc(-1 * var(--hp-moulding) + 2px);
+  border: 1px solid rgb(60 36 10 / 55%);
+  content: "";
+  pointer-events: none;
+}
+
+/* The corner studs: a diamond of gold with an ink rim. */
+.hp-frame::after {
+  --stud: linear-gradient(135deg, #ffe9a8, #c99a3c 55%, #7a5320);
+
+  position: absolute;
+  inset: calc(-1 * var(--hp-moulding) - 2px);
+  background:
+    var(--stud) 0 0 / 9px 9px,
+    var(--stud) 100% 0 / 9px 9px,
+    var(--stud) 0 100% / 9px 9px,
+    var(--stud) 100% 100% / 9px 9px;
+  background-repeat: no-repeat;
+  filter: drop-shadow(0 0 0.5px var(--gm-ink)) drop-shadow(0 0 0.5px #000);
+  content: "";
+  pointer-events: none;
+}
+
+.hp-paint {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 160px;
+  height: 192px;
+  overflow: hidden;
+  background: radial-gradient(
+    ellipse at 40% 35%,
+    #4a3a28,
+    #2a2018 60%,
+    #1a140e
+  );
+}
+
+/* The picture lies a little behind its frame. */
+.hp-paint::after {
+  position: absolute;
+  inset: 0;
+  box-shadow:
+    inset 0 2px 5px rgb(0 0 0 / 55%),
+    inset 0 0 0 1px rgb(0 0 0 / 35%);
+  content: "";
+  pointer-events: none;
+}
+
+.hp-img {
+  display: block;
+  image-rendering: pixelated;
+  opacity: 1;
+  transition: opacity 0.18s ease-out;
+}
+
+.hp-loading .hp-img {
+  opacity: 0;
+}
+
+/* A face in a slot. */
+.hp-face {
+  display: block;
+  image-rendering: pixelated;
+  background: #2a2018;
+}
+
+/* As .gm-icon-fine: a lower-density screen smooths the half size. */
+@media (max-resolution: 1.99dppx) {
+  .hp-face-half {
+    image-rendering: auto;
+  }
+}
+
+/* The special: its picture at the left, the name in gold, the rule. */
+.hp-special {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  column-gap: 10px;
+  text-align: left;
+  cursor: help;
+}
+
+.hp-special-pic {
+  display: flex;
+  grid-row: 1 / -1;
+  align-items: center;
+  justify-content: center;
+  align-self: start;
+  width: 48px;
+  height: 48px;
+  overflow: hidden;
+  line-height: 0;
+  background:
+    radial-gradient(ellipse at 50% 40%, rgb(255 214 92 / 16%), transparent 70%),
+    var(--gm-wood-dark);
+  box-shadow:
+    0 0 0 1px var(--gm-ink),
+    inset 0 0 0 1px var(--gm-trim);
+}
+
+.hp-special-pic img {
+  image-rendering: pixelated;
+}
+
+.hp-special-name {
+  font:
+    bold 17px/20px Georgia,
+    serif;
+  color: var(--gm-gold);
+  text-shadow: 0 1px 0 #000;
+}
+
+.hp-special-rule {
+  font:
+    13px/17px Georgia,
+    serif;
+  color: var(--gm-parchment);
+}
+
+/* The special's name before its rule in a hover card. */
+.gm-tip-line > b.hp-lead {
+  color: var(--gm-gold, #ffd65c);
+}
+
+.hp-bio {
+  margin: 0;
+  font:
+    italic 14px/19px Georgia,
+    serif;
+  color: #cdbf9f;
+  text-align: left;
+}
+
+.hp-tip-bio {
+  margin-top: 6px !important;
+  padding-top: 5px;
+  font:
+    italic 13px/18px Georgia,
+    serif;
+  color: #cdbf9f;
+  border-top: 1px solid rgb(201 154 60 / 35%);
+}

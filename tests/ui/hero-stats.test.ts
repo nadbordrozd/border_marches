@@ -1,8 +1,8 @@
 // The hero sheet's numbers as icons (bead border_marches-bzc.82, Heroes II
 // style): the four primary stats as big icons with the number under them;
-// level, experience, mana, movement, morale, luck, sight, the Command and
-// the specialty as small icons with their number; the explanations in the
-// shared tooltip; the spells behind a spellbook button that counts pages.
+// level, experience, mana, movement, morale, luck, sight and the Command as
+// small icons with their number; the explanations in the shared tooltip; the
+// spells behind a spellbook button that counts pages.
 import { describe, expect, it } from "vitest";
 import {
   armyLuck,
@@ -14,7 +14,6 @@ import {
 } from "../../src/core/game/index.ts";
 import { cloneState } from "../../src/core/game/state.ts";
 import { iconFor } from "../../src/assets/icons.ts";
-import { NAMED_HEROES } from "../../src/data/classes.ts";
 import { PRIMARY_STATS } from "../../src/data/effects.ts";
 import {
   moveSteps,
@@ -91,7 +90,6 @@ describe("hero sheet other numbers", () => {
       expect(ids).toContain(id);
     }
     for (const v of views) {
-      if (v.picture !== undefined) continue; // the specialty's own picture
       expect(iconFor("stat", v.icon).fallback).toBe(false);
       const tile = node(statTile(v));
       expect(tile.classList.contains("hs-mini")).toBe(true);
@@ -101,20 +99,9 @@ describe("hero sheet other numbers", () => {
     }
   });
 
-  it("shows a knack with its own icon, a short word and its rules", () => {
+  it("leaves the special to its own place on the sheet", () => {
     const { h } = game();
-    const knacks = NAMED_HEROES.filter((d) => d.specialty.kind === "knack");
-    expect(knacks).toHaveLength(7);
-    for (const d of knacks) {
-      if (d.specialty.kind !== "knack") continue;
-      const { icon, word, text } = d.specialty;
-      expect(iconFor(icon.kind, icon.id).fallback, d.id).toBe(false);
-      h.defId = d.id;
-      const view = otherStatViews(h).find((v) => v.icon === "specialty");
-      expect(view?.value, d.id).toBe(word);
-      expect(word.length, d.id).toBeLessThanOrEqual(10);
-      expect(cardText(view?.card()), d.id).toContain(text);
-    }
+    expect(otherStatViews(h).map((v) => v.icon)).not.toContain("specialty");
   });
 
   it("shows movement as steps on grass, the points in the card", () => {

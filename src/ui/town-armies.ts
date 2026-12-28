@@ -8,7 +8,6 @@
  * the room.
  */
 import { buildingArt, townArt } from "../assets/town-art.ts";
-import { namedHeroPortrait } from "../assets/unit-art.ts";
 import { siegeWorksText } from "../core/battle/siege.ts";
 import { fortLevel, transferStack } from "../core/game/index.ts";
 import type {
@@ -23,6 +22,7 @@ import { buildingDef, findFaction } from "../data/factions.ts";
 import { getHeroClass } from "../data/hero.ts";
 import { ArmyPick, wireArmyDrag, type ArmyDrag } from "./army.ts";
 import { el, img } from "./dom.ts";
+import { heroFace, heroStory, specialLine } from "./hero-portrait.ts";
 import { armyBand, armySlotViews } from "./hero-screen.ts";
 import type { ArmySlotView } from "./hero-screen.ts";
 import { setTip, tipCard } from "./tooltip.ts";
@@ -35,10 +35,10 @@ export function visitingHeroLead(
   hero: HeroState,
   onOpen: (heroId: string) => void,
 ): HTMLButtonElement {
-  const portrait = namedHeroPortrait(hero.defId, hero.heroClass);
+  const story = heroStory(hero.defId);
   const lead = el(
     "button.gm-town-army-lead.gm-town-army-hero",
-    img(portrait.key, "gm-town-army-portrait"),
+    heroFace(hero, 48, "gm-town-army-portrait"),
     el("span.gm-town-army-caption", hero.name),
   );
   lead.type = "button";
@@ -48,11 +48,12 @@ export function visitingHeroLead(
     tipCard(
       hero.name,
       [
+        story === null ? null : specialLine(story),
         "Visiting the town: move stacks between the hero and the garrison.",
         "Click the portrait for the hero sheet.",
       ],
       {
-        icon: img(portrait.key),
+        icon: heroFace(hero, 48),
         subtitle: `${getHeroClass(hero.heroClass).name}, level ${hero.level}`,
       },
     ),

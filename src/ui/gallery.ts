@@ -18,7 +18,6 @@
  */
 import type { BattleState, Condition } from "../core/battle/index.ts";
 import { conditionKind, groundKind } from "../core/battle/index.ts";
-import { specialtyText } from "../core/game/index.ts";
 import { SUMMONED_CREATURES, isSpell, spellInfo } from "../core/magic/index.ts";
 import { COMMANDS, HERO_CLASSES, NAMED_HEROES } from "../data/classes.ts";
 import { getCreature, isCreatureId } from "../data/creatures.ts";
@@ -53,6 +52,7 @@ import {
   type GalleryFilter,
   type GalleryTabId,
 } from "./gallery-data.ts";
+import { bioText, heroStory, specialLine } from "./hero-portrait.ts";
 import { itemTooltip } from "./hero-screen.ts";
 import { iconElement } from "./icons.ts";
 import { iconFor } from "../assets/icons.ts";
@@ -122,10 +122,14 @@ function picture(art: GalleryArt, scale: number): HTMLElement {
 function figure(art: GalleryArt): HTMLElement {
   const { w, h } = artSize(art);
   const scale = enlargedScale(w, h);
+  const painting = art.type === "asset" && art.painting === true;
   const fig = el(
     "figure.gx-fig",
-    el("div.gx-pics", picture(art, 1), picture(art, scale)),
-    el("figcaption", `${art.label} · ${w}x${h}, x1 and x${scale}`),
+    el("div.gx-pics", painting ? null : picture(art, 1), picture(art, scale)),
+    el(
+      "figcaption",
+      `${art.label} · ${w}x${h}, ${painting ? "" : "x1 and "}x${scale}`,
+    ),
   );
   if (w + w * scale > WIDE_PX) fig.classList.add("gx-fig-wide");
   return fig;
@@ -232,14 +236,14 @@ function heroCard(id: string): TipBody {
   const hero = NAMED_HEROES.find((h) => h.id === id);
   if (hero === undefined) return id;
   const cls = HERO_CLASSES[hero.heroClass];
+  const story = heroStory(id);
+  const bio = story === null ? null : bioText(story);
+  if (bio !== null) bio.dataset["kwSkip"] = "";
   return tipCard(
     hero.name,
     [
-      el(
-        "div.gm-tip-line",
-        el("b.gm-tip-ability", "Specialty"),
-        `: ${specialtyText(hero.specialty)}`,
-      ),
+      story === null ? null : specialLine(story),
+      bio,
       cls === undefined
         ? null
         : el(

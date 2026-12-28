@@ -12,7 +12,7 @@
  */
 import { decorationById, decorationLook } from "../assets/decorations.ts";
 import { assetByKey } from "../assets/manifest.ts";
-import { namedHeroPortrait } from "../assets/unit-art.ts";
+import { heroPicture } from "../assets/unit-art.ts";
 import { artFor } from "../assets/object-art.ts";
 import type { MapObjectArt } from "../assets/object-art.ts";
 import {
@@ -75,6 +75,7 @@ import {
   stopsWords,
   whenWords,
 } from "./map-clicks.ts";
+import { heroStory } from "./hero-portrait.ts";
 import { displayObjects } from "./objects.ts";
 import { readyToHire } from "./side-panel.ts";
 import { tipCard } from "./tooltip.ts";
@@ -126,6 +127,8 @@ export type CardLine =
   | {
       readonly kind: "text";
       readonly text: string;
+      /** A name in gold before the text ("Long Shot: ..."). */
+      readonly lead?: string;
       readonly tone?: "good" | "bad" | "dim" | "hint";
       /**
        * Flavour or a stat readout, not rules: its words are never taken
@@ -308,8 +311,8 @@ function guardStacks(state: GameState, obj: MapObject): ArmyLike[] {
 // ------------------------------------------------------------ heroes
 
 /**
- * A hero's card: portrait, level and class, stats, and the army as
- * portraits. Another player's hero shows the threat word instead of
+ * A hero's card: the face, level and class, stats, the special and the
+ * army as portraits. Another player's hero shows the threat word instead of
  * moves and mana.
  */
 export function heroCard(
@@ -323,6 +326,11 @@ export function heroCard(
   const afloat = isAfloat(state, hero);
   const lines: Array<CardLine | null> = [];
   const army = hero.army.filter((s) => s !== null);
+  const story = heroStory(hero.defId);
+  const special: CardLine | null =
+    story === null
+      ? null
+      : { kind: "text", lead: story.special, text: story.rule };
   if (own) {
     const st = heroStats(hero);
     lines.push(
@@ -337,6 +345,7 @@ export function heroCard(
         // Afloat, the day's sea maximum (bead bzc.149).
         text: `Moves ${hero.mp} / ${dailyMaxOf(state, hero)}${afloat ? " at sea" : ""} · Mana ${hero.mana} / ${maxMana(hero)}`,
       },
+      special,
       stacksLine("Army", army) ?? {
         kind: "text",
         text: "No army",
@@ -353,6 +362,7 @@ export function heroCard(
   } else {
     const me = selected(state, player, selectedId);
     lines.push(
+      special,
       stacksLine("Army", army),
       threatLine(me, army),
       pathLineTo(state, me, hero.x, hero.y),
@@ -365,7 +375,7 @@ export function heroCard(
         ? `Level ${hero.level} ${cls}`
         : `Level ${hero.level} ${cls} · ${playerColour(hero.owner).name}`) +
       (afloat ? " · aboard a ship" : ""),
-    picture: picture(namedHeroPortrait(hero.defId, hero.heroClass).key),
+    picture: picture(heroPicture(hero.defId, "face", hero.heroClass).key),
     lines: lines.filter((l): l is CardLine => l !== null),
   };
 }
@@ -876,6 +886,10 @@ function lineView(line: CardLine): HTMLElement {
     case "text": {
       const node = el(
         `div.gm-tip-line${line.tone === undefined ? "" : `.gm-tip-${line.tone}`}`,
+        line.lead === undefined
+          ? null
+          : el("b.gm-tip-ability.hp-lead", line.lead),
+        line.lead === undefined ? null : ": ",
         ...textWithIcons(line.text),
       );
       if (line.plain === true) node.dataset["kwSkip"] = "";

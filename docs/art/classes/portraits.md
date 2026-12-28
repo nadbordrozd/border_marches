@@ -13,9 +13,13 @@ gate portraits but, like, halfway there" (2026-12-28).
   master, not scaled, for small slots: drawn at 48 CSS px it is one art pixel
   per device pixel on a 2x screen. Manifest key `portrait-face-<id>`.
 - Set `hero-portraits`; both outputs of a hero come from one accepted take.
-- No screen draws them yet, and nothing preloads them: about 12 KB and 5 KB
-  each. Keep them out of the first download
-  ([LOADING.md](../../design/LOADING.md)) and load one when it is shown.
+- `src/ui/hero-portrait.ts` draws them (bead bzc.297). The large one stands
+  1:1 in its gold frame on the hero sheet, in the tavern, the level-up
+  window, the meeting and at the end of a game; the face at 96 or 48 CSS px
+  everywhere else (a 1x screen smooths the 48 px one). They are no part of
+  the first download ([LOADING.md](../../design/LOADING.md)), about 12 KB and
+  5 KB each: a screen loads what it shows, and the player's own heroes and
+  the tavern's guests are fetched ahead.
 - The 48 x 48 portraits (set `named-heroes`) and the class portraits stay.
 
 ## Style

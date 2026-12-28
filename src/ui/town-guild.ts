@@ -6,7 +6,7 @@
  * the Magic Guild button opens every level in the dialog shell. The models
  * are guild-learning.ts's.
  */
-import { namedHeroPortrait } from "../assets/unit-art.ts";
+import { heroPicture } from "../assets/unit-art.ts";
 import type { GameEvent, GameState } from "../core/game/index.ts";
 import { iconElement } from "./icons.ts";
 import { el } from "./dom.ts";
@@ -97,7 +97,7 @@ export async function showLearnt(
     if (model === null) continue;
     await learntDialog(
       model,
-      namedHeroPortrait(hero.defId, hero.heroClass).key,
+      heroPicture(hero.defId, "face", hero.heroClass).key,
     );
   }
 }

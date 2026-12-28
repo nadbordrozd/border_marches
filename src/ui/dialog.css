@@ -115,7 +115,6 @@
 .gm-dialog-portrait {
   width: 48px;
   height: 48px;
-  image-rendering: pixelated;
   box-shadow: 0 0 0 1px var(--gm-trim-dark);
 }
 
@@ -139,7 +138,7 @@
 /* ------------------------------------------------------------ pre-battle */
 
 .gm-modal.gm-battle-confirm {
-  max-width: min(760px, calc(100vw - 32px));
+  max-width: min(860px, calc(100vw - 32px));
 }
 
 .gm-battle-armies {
@@ -163,11 +162,34 @@
   color: #e0a080;
 }
 
+/* The hero who leads an army, beside it (bead bzc.297). */
+.gm-battle-army:has(> .gm-battle-army-hero) {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  gap: 14px;
+  align-items: end;
+}
+
 .gm-battle-army-hero {
-  width: 24px;
-  height: 24px;
-  image-rendering: pixelated;
-  box-shadow: 0 0 0 1px var(--gm-trim-dark);
+  margin-bottom: 11px;
+  box-shadow:
+    0 0 0 1px var(--gm-ink),
+    0 0 0 3px var(--gm-trim),
+    0 0 0 4px var(--gm-ink);
+}
+
+.gm-battle-army-troops {
+  min-width: 0;
+}
+
+/* The count in the slot's corner, whole however narrow the slot. */
+.gm-battle-band .hs-army-count {
+  right: 2px;
+  left: auto;
+}
+
+.gm-battle-army:has(> .gm-battle-army-hero) .gm-battle-band {
+  justify-content: start;
 }
 
 /* The hero sheet's band with only the stacks that fight, centred. */
@@ -277,11 +299,10 @@
 }
 
 .gm-dialog-hero {
-  display: block;
-  image-rendering: pixelated;
   box-shadow:
     0 0 0 1px var(--gm-ink),
-    0 0 0 2px var(--gm-trim-dark);
+    0 0 0 3px var(--gm-trim),
+    0 0 0 4px var(--gm-ink);
 }
 
 .gm-result-icons {

@@ -55,7 +55,6 @@ import { playSound } from "../../audio/sound.ts";
 import {
   battleGround,
   creaturePortraitUrl,
-  heroPortraitUrl,
   loadBattleArt,
 } from "../../render/battle/assets.ts";
 import type { BattleArt } from "../../render/battle/assets.ts";
@@ -96,6 +95,7 @@ import { conditionCard } from "./condition-card.ts";
 import { roundLimitInfo, stackInfo } from "./info.ts";
 import { QUEUE_MAX, queueCount, queueSlots, turnQueue } from "./queue.ts";
 import type { QueueEntry } from "./queue.ts";
+import { heroFace, heroStory, specialLine } from "../hero-portrait.ts";
 import { setTip, tipCard } from "../tooltip.ts";
 import { hoverIntent, indexLegalActions, pointAtField } from "./intent.ts";
 import type { HoverIntent, LegalIndex } from "./intent.ts";
@@ -2413,12 +2413,26 @@ class BattleScreen {
     for (const side of ["attacker", "defender"] as const) {
       const hero = this.setup[side].hero;
       if (hero === null) continue;
-      const img = el("img", `bm-hero-portrait bm-${side}`);
-      img.src = heroPortraitUrl(hero);
+      const who = {
+        defId: hero.defId ?? "",
+        ...(hero.heroClass === undefined ? {} : { heroClass: hero.heroClass }),
+      };
+      const img = heroFace(who, 48, `bm-hero-portrait bm-${side}`);
       img.alt = hero.name ?? "Hero";
-      img.title = `${hero.name ?? "Hero"} (${
-        this.playerSides.has(side) ? "your hero" : "enemy hero"
-      }): Attack ${hero.attack}, Defense ${hero.defense}`;
+      const story = heroStory(who.defId);
+      setTip(img, () =>
+        tipCard(
+          hero.name ?? "Hero",
+          [
+            `Attack ${hero.attack}, Defense ${hero.defense}`,
+            story === null ? null : specialLine(story),
+          ],
+          {
+            icon: heroFace(who, 96),
+            subtitle: this.playerSides.has(side) ? "Your hero" : "Enemy hero",
+          },
+        ),
+      );
       if (side === "attacker") this.barRow.prepend(img);
       else this.barRow.append(img);
     }

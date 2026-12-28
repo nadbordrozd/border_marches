@@ -14,6 +14,7 @@ import {
   hasNamedHeroPortrait,
   hasUnitArt,
   heroArt,
+  heroPicture,
   heroPortrait,
   namedHeroPortrait,
   PLACEHOLDER_HERO,
@@ -398,5 +399,31 @@ describe("unit art lookups", () => {
       expect(feet.footLeft, unit.key).toBeLessThan(feet.footRight);
       expect(feet.baseRight, unit.key).toBeLessThanOrEqual(w);
     }
+  });
+});
+
+describe("painted hero portraits (beads bzc.295, bzc.297)", () => {
+  it("finds every named hero's painting and its face", () => {
+    for (const { id, heroClass } of NAMED_HEROES) {
+      const large = heroPicture(id, "large", heroClass);
+      expect(large, id).toMatchObject({
+        key: `portrait-large-${id}`,
+        w: 160,
+        h: 192,
+      });
+      const face = heroPicture(id, "face", heroClass);
+      expect(face, id).toMatchObject({
+        key: `portrait-face-${id}`,
+        w: 96,
+        h: 96,
+      });
+    }
+  });
+
+  it("falls back to the class portrait for an unnamed hero", () => {
+    for (const size of ["large", "face"] as const)
+      expect(heroPicture("nobody", size, "warlord").key).toBe(
+        heroPortrait("warlord").key,
+      );
   });
 });

@@ -397,20 +397,25 @@
 }
 
 /* The heroes leading the sides, at the ends of the action bar row (the
-   attacker's at the left), at their native 48 px. */
+   attacker's at the left): the face at 48 px in a gold frame with the
+   side's colour round it. */
 .bm-hero-portrait {
+  --side: #4a7fd0;
+
   flex: 0 0 auto;
   align-self: center;
-  width: 48px;
-  height: 48px;
-  box-sizing: border-box;
-  image-rendering: pixelated;
-  border: 1px solid #4a7fd0;
+  margin: 0 4px;
   background: #1a2a44;
+  box-shadow:
+    0 0 0 1px #0b0805,
+    0 0 0 3px #c99a3c,
+    0 0 0 4px var(--side);
+  cursor: help;
 }
 
 .bm-hero-portrait.bm-defender {
-  border-color: #c04848;
+  --side: #d05050;
+
   background: #3d1a1a;
 }
 

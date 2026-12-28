@@ -7,13 +7,18 @@
  * instead of throwing, so new content can ship before its art.
  *
  * Which sprite each id uses, new or reused, is recorded in
- * docs/art/V02_UNIT_ART.md. The 24 named heroes have their own portraits
- * (bead border_marches-bzc.29): {@link namedHeroPortrait}.
+ * docs/art/V02_UNIT_ART.md. The 48 named heroes have their own portraits
+ * (beads border_marches-bzc.29 and bzc.295): {@link heroPicture} for the
+ * painted ones the screens show, {@link namedHeroPortrait} for the 48 px one.
  */
 import { findHeroDef } from "../data/players.ts";
 import { assetByKey, HERO_ASSETS, UNIT_ASSETS } from "./manifest";
 import type { PortraitAsset, UnitAsset } from "./manifest";
-import { NAMED_HERO_PORTRAITS } from "./v02-units";
+import {
+  NAMED_HERO_FACE_PORTRAITS,
+  NAMED_HERO_LARGE_PORTRAITS,
+  NAMED_HERO_PORTRAITS,
+} from "./v02-units";
 
 /** Creature id -> UNIT_ASSETS key. */
 export const CREATURE_ART: Readonly<Record<string, string>> = {
@@ -213,4 +218,39 @@ export function namedHeroPortrait(
   const own = NAMED.get(artId(heroId));
   if (own !== undefined) return own;
   return heroPortrait(heroClass ?? findHeroDef(heroId)?.heroClass ?? "");
+}
+
+/** `large`: the painting, 160x192; `face`: its 96x96 crop. */
+export type HeroPictureSize = "large" | "face";
+
+const PAINTED: Readonly<
+  Record<HeroPictureSize, ReadonlyMap<string, PortraitAsset>>
+> = {
+  large: new Map(
+    NAMED_HERO_LARGE_PORTRAITS.map((a) => [
+      a.key.slice("portrait-large-".length),
+      a,
+    ]),
+  ),
+  face: new Map(
+    NAMED_HERO_FACE_PORTRAITS.map((a) => [
+      a.key.slice("portrait-face-".length),
+      a,
+    ]),
+  ),
+};
+
+/**
+ * The painted portrait of a named hero (bead border_marches-bzc.295), whole
+ * or the face alone; the 48x48 portrait of its class when it has none (an
+ * unnamed hero): a caller sizes the box, not the picture.
+ */
+export function heroPicture(
+  heroId: string,
+  size: HeroPictureSize,
+  heroClass?: string,
+): PortraitAsset {
+  return (
+    PAINTED[size].get(artId(heroId)) ?? namedHeroPortrait(heroId, heroClass)
+  );
 }

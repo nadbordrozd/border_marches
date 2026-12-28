@@ -36,6 +36,7 @@ import {
   chestTerms,
   mineIncome,
   mineName,
+  tavernOffer,
   townsOf,
   xpForLevel,
 } from "../core/game/index.ts";
@@ -148,12 +149,17 @@ import {
   type VisitArea,
   type VisitResult,
 } from "./visit-results.ts";
-import { heroArt, namedHeroPortrait } from "../assets/unit-art.ts";
+import { heroArt, heroPicture } from "../assets/unit-art.ts";
 import {
   levelUpDialog,
   openHeroScreen,
   type HeroScreenHost,
 } from "./hero-screen.ts";
+import {
+  heroFace,
+  heroPortraitFrame,
+  preloadHeroPortraits,
+} from "./hero-portrait.ts";
 import { openMeeting } from "./meeting.ts";
 import {
   heroCard,
@@ -198,6 +204,9 @@ const AI_WALK_MS = 70;
 const FLOAT_GAP_MS = 380;
 /** How long a rumour's area pulses on the map after "Show on map" (ms). */
 const AREA_MARK_MS = 7000;
+
+/** How long after the map stands the own heroes' paintings are fetched. */
+const PORTRAITS_AFTER_MS = 2000;
 
 /** The page hook the scripted browser check drives (window.__bmGame). */
 export interface GameHook {
@@ -508,6 +517,11 @@ class GameScreen {
       this.updateViewport();
       this.syncInput();
     }, 120);
+    // The paintings of the hero sheet are no part of the first load.
+    window.setTimeout(() => {
+      if (!this.finished)
+        preloadHeroPortraits(heroesOf(this.state, this.human));
+    }, PORTRAITS_AFTER_MS);
     // The computer players before the human's seat move first; their banner
     // stands where the toast would.
     if (this.state.currentPlayer === this.human)
@@ -938,13 +952,7 @@ class GameScreen {
       const item = el(
         "button.gm-hero-row",
         bar("mp", row.mpPct),
-        el(
-          "span.gm-hero-row-frame",
-          img(
-            namedHeroPortrait(h.defId, h.heroClass).key,
-            "gm-hero-row-portrait",
-          ),
-        ),
+        el("span.gm-hero-row-frame", heroFace(h, 48, "gm-hero-row-portrait")),
         bar("mana", row.manaPct),
         el("span.gm-hero-row-name", h.name),
       );
@@ -975,10 +983,7 @@ class GameScreen {
     this.mpMeter = null;
     if (hero === undefined) return;
     const cls = getHeroClass(hero.heroClass);
-    const portrait = img(
-      namedHeroPortrait(hero.defId, hero.heroClass).key,
-      "gm-hero-portrait",
-    );
+    const portrait = heroFace(hero, 96, "gm-hero-portrait");
     setTip(portrait, "Centre the map on the hero. Double-click: hero sheet.");
     // Right-click: the hero's own card, as in the hero list (UI2-18).
     setPinTip(portrait, () => this.heroTip(hero));
@@ -1027,6 +1032,7 @@ class GameScreen {
       el("div.gm-hero-name", hero.name),
       el("div.gm-hero-class", `Level ${hero.level} ${cls.name}`),
       sheet,
+      statLine,
     );
     this.mpMeter = meter(
       "mp",
@@ -1036,7 +1042,6 @@ class GameScreen {
     );
     this.heroPanel.append(
       el("div.gm-hero-top", portrait, head),
-      statLine,
       el(
         "div.gm-hero-meters",
         this.mpMeter,
@@ -1849,7 +1854,7 @@ class GameScreen {
       this.noSchoolExplained = true;
       await noSchoolDialog(
         model,
-        namedHeroPortrait(hero.defId, hero.heroClass).key,
+        heroPicture(hero.defId, "face", hero.heroClass).key,
       );
       return;
     }
@@ -2284,9 +2289,9 @@ class GameScreen {
       const offer = levelUpOffer(this.state, hero.id);
       if (offer === null) return;
       playSound("level-up");
+      preloadHeroPortraits([hero]);
       if (this.levelBurst(hero.id)) await wait(420);
-      const portrait = namedHeroPortrait(hero.defId, hero.heroClass).key;
-      const choice = await levelUpDialog(this.state, hero, offer, portrait);
+      const choice = await levelUpDialog(this.state, hero, offer);
       if (this.run(chooseLevelUp(this.state, hero.id, choice)) === null) return;
     }
   }
@@ -2599,6 +2604,13 @@ class GameScreen {
     if (this.screenOpen || this.finished) return;
     this.screenOpen = true;
     closeTips();
+    // Whoever the hero sheet or the tavern may show from here.
+    const owner = this.state.towns[townId]?.owner ?? null;
+    if (owner !== null)
+      preloadHeroPortraits([
+        ...heroesOf(this.state, owner),
+        ...tavernOffer(this.state, owner),
+      ]);
     await openTownScreen(
       {
         state: () => this.state,
@@ -2913,11 +2925,7 @@ class GameScreen {
       el(
         "div.gm-end-box",
         best !== null
-          ? img(
-              namedHeroPortrait(best.defId, best.heroClass).key,
-              "gm-end-portrait",
-              2,
-            )
+          ? heroPortraitFrame(best.defId, best.heroClass, "gm-end-portrait")
           : null,
         el("h1", won ? "Victory!" : "Defeat"),
         el("p.gm-end-text", text),

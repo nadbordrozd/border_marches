@@ -307,6 +307,11 @@
   max-width: 72ch;
 }
 
+/* A hero's life story (bead bzc.297). */
+.gx-text .hp-bio {
+  margin: 6px 0;
+}
+
 /*
  * A card's keyword boxes (bead bzc.67): the in-game boxes (keywords.css),
  * laid flat in a grid across the card under its text. The header toggle

@@ -1090,21 +1090,9 @@
   color: var(--gm-dim);
 }
 
-.gm-chest-img,
-.gm-levelup-portrait {
+.gm-chest-img {
   image-rendering: pixelated;
   flex: 0 0 auto;
-}
-
-.gm-levelup-body {
-  display: flex;
-  gap: 12px;
-  align-items: center;
-}
-
-.gm-levelup-portrait {
-  border: 1px solid var(--gm-edge);
-  background: #2c3a1e;
 }
 
 .gm-toasts {
@@ -1367,44 +1355,6 @@
 
 .gm-warn {
   color: var(--gm-red);
-}
-
-.gm-tavern {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  min-width: 260px;
-  padding: 8px;
-  background: var(--gm-wood-dark);
-  border: 1px solid var(--gm-edge);
-}
-
-.gm-tavern h3 {
-  margin: 0;
-  color: var(--gm-gold-dim);
-  font-size: 14px;
-}
-
-.gm-tavern-hero {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.gm-tavern-portrait {
-  width: 36px;
-  height: 36px;
-  image-rendering: pixelated;
-  border: 1px solid var(--gm-edge);
-}
-
-.gm-tavern-text {
-  flex: 1;
-}
-
-.gm-tavern-name {
-  color: var(--gm-text);
-  font-weight: bold;
 }
 
 .gm-table {
@@ -1904,11 +1854,8 @@
 }
 
 .gm-hero-row-portrait {
-  display: block;
   width: 48px;
   height: 48px;
-  background: #2c3a1e;
-  image-rendering: pixelated;
 }
 
 .gm-hero-row.gm-tired .gm-hero-row-portrait {
@@ -2159,10 +2106,12 @@
   margin: 0;
 }
 
+/* The face at its own 96 px (bead bzc.297), the name, the sheet button and
+   the four numbers beside it. */
 .gm-hero-portrait {
   flex: none;
-  width: 48px;
-  height: 48px;
+  width: 96px;
+  height: 96px;
   border: 0;
   box-shadow:
     0 0 0 1px var(--gm-ink),
@@ -2509,13 +2458,7 @@
 }
 
 .gm-end-portrait {
-  display: block;
-  margin: 0 auto 6px;
-  image-rendering: pixelated;
-  box-shadow:
-    0 0 0 1px var(--gm-ink),
-    0 0 0 3px var(--gm-trim),
-    0 0 0 4px var(--gm-ink);
+  margin: 0 auto 14px;
 }
 
 .gm-end-box h1 {
@@ -2689,17 +2632,6 @@
 
 /* ------------------------------------------------------------ shops */
 
-.gm-tavern {
-  background: rgb(10 8 5 / 50%);
-  border: 0;
-  box-shadow: var(--gm-inset-shadow);
-}
-
-.gm-tavern h3 {
-  font: var(--gm-heading);
-  color: var(--gm-gold);
-}
-
 .gm-tip-ability {
   color: var(--gm-gold-dim);
 }
@@ -2728,17 +2660,6 @@
 .gm-menu .gm-sound {
   padding: 8px 0 2px;
   border-top: 1px solid rgb(201 154 60 / 25%);
-}
-
-/* The Tavern dialog. */
-.gm-modal .gm-tavern {
-  min-width: 380px;
-  padding: 8px 10px;
-}
-
-.gm-tavern-spec {
-  color: var(--gm-gold-dim);
-  font-size: 13px;
 }
 
 /* ------------------------------------------------------------ dialogs */

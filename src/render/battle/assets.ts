@@ -2,12 +2,7 @@
  * Image loading for the battle screen and the choice of art per obstacle.
  */
 
-import {
-  heroArt,
-  namedHeroPortrait,
-  unitArt,
-  unitPortrait,
-} from "../../assets/unit-art.ts";
+import { heroArt, unitArt, unitPortrait } from "../../assets/unit-art.ts";
 import { battleScenery } from "../../assets/battle-scenery.ts";
 import { battleTownLook } from "../../assets/battle-towns.ts";
 import type { BattleTownLook } from "../../assets/battle-towns.ts";
@@ -158,20 +153,6 @@ export const GROUND_ICON_KINDS = [
 
 function baseUrl(): string {
   return import.meta.env.BASE_URL;
-}
-
-/**
- * URL of the 48x48 portrait of the hero leading a side: the named hero's own
- * portrait, else its class's (bead bzc.29).
- */
-export function heroPortraitUrl(hero: {
-  readonly defId?: string;
-  readonly heroClass?: string;
-}): string {
-  return assetUrl(
-    namedHeroPortrait(hero.defId ?? "", hero.heroClass),
-    baseUrl(),
-  );
 }
 
 export function loadImage(

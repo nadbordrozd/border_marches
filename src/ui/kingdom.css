@@ -212,19 +212,27 @@
   width: 48px;
   height: 48px;
   margin-left: 2px;
-  background: #2c3a1e;
-  box-shadow: inset 0 0 0 1px var(--gm-ink);
-}
-
-.kd-portrait-img {
-  display: block;
-  width: 48px;
-  height: 48px;
-  image-rendering: pixelated;
+  box-shadow:
+    0 0 0 1px var(--gm-ink),
+    0 0 0 2px var(--gm-trim-dark);
 }
 
 .kd-tired .kd-portrait-img {
   filter: saturate(0.35) brightness(0.8);
+}
+
+/* The hero's special, by its name (bead bzc.297). */
+.kd-special {
+  overflow: hidden;
+  width: fit-content;
+  max-width: 100%;
+  font:
+    bold 12px/15px Georgia,
+    serif;
+  color: var(--gm-gold-dim);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: help;
 }
 
 .kd-level-up {

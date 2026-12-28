@@ -1,8 +1,11 @@
 /**
  * The meeting of two own heroes side by side (RULES_V2 5.3; bead
  * border_marches-bzc.64, UI2-14): two mirrored columns, one per hero, as
- * Heroes III's trade screen: portrait, name and stats; the hero sheet's
- * army band; the worn items and the backpack and scroll case as icons.
+ * Heroes III's trade screen: the large portrait (bead bzc.297), name,
+ * special and stats; the hero sheet's army band; the worn items and the
+ * backpack and scroll case as icons. On a small screen (tablets) the bands
+ * show portraits and the items stand in short rows, so that nothing of one
+ * hero reaches into the middle.
  * Between the columns, "Swap armies" and "All items" in each direction.
  * Stacks move as in the town (click to pick up, click to put down, shift
  * for half, or drag; the strip beside "Army" says how many of a picked
@@ -22,7 +25,6 @@ import {
   type ItemRef,
   type SlotRef,
 } from "../core/game/index.ts";
-import { namedHeroPortrait } from "../assets/unit-art.ts";
 import { SLOT_NAMES, WORN_SLOTS, wornDef } from "../data/artifacts.ts";
 import { getHeroClass } from "../data/classes.ts";
 import { PRIMARY_STATS, STAT_NAMES } from "../data/effects.ts";
@@ -33,7 +35,12 @@ import {
   type ArmiesByRef,
   type ArmyDrag,
 } from "./army.ts";
-import { button, el, img, modal, toast } from "./dom.ts";
+import { button, el, modal, toast } from "./dom.ts";
+import {
+  heroPortraitFrame,
+  heroStory,
+  heroStoryCard,
+} from "./hero-portrait.ts";
 import {
   armyBand,
   armySlotViews,
@@ -145,6 +152,9 @@ export function giveAllItems(
   return { result: { ok: true, state: s, events: [] }, given, kept };
 }
 
+/** As hero.css: below this a column is too narrow for whole figures. */
+const SMALL_SCREEN = "(max-width: 1251px)";
+
 /** The items and scrolls a hero holds (worn, carried, scrolls). */
 export function itemCount(h: HeroState): number {
   return (
@@ -161,6 +171,22 @@ export async function openMeeting(
   otherId: string,
 ): Promise<void> {
   const body = el("div.hs-meet");
+  const small = window.matchMedia(SMALL_SCREEN);
+  /** The framed portraits, one node each for as long as the window is open. */
+  const frames = new Map<string, HTMLElement>();
+  const portraitOf = (h: HeroState): HTMLElement => {
+    const known = frames.get(h.id);
+    if (known !== undefined) return known;
+    const frame = heroPortraitFrame(h.defId, h.heroClass, "hs-meet-portrait");
+    setTip(frame, () =>
+      heroStoryCard(
+        h.defId,
+        `Level ${h.level} ${getHeroClass(h.heroClass).name}`,
+      ),
+    );
+    frames.set(h.id, frame);
+    return frame;
+  };
   /** The stack picked up by a click, if any. */
   const picked = new ArmyPick();
   const drag: ArmyDrag = { from: null };
@@ -290,10 +316,10 @@ export async function openMeeting(
   ): HTMLElement => {
     const army = refOf(h.id);
     const cls = getHeroClass(h.heroClass);
-    const portrait = namedHeroPortrait(h.defId, h.heroClass);
+    const story = heroStory(h.defId);
     const st = heroStats(h);
 
-    // ---- portrait, name, class and level, the four stats, moves and mana
+    // ---- portrait, name, class, special, the four stats, moves and mana
     const statLine = el("div.gm-hero-statline.hs-meet-stats");
     for (const stat of PRIMARY_STATS) {
       const icon = iconElement("stat", stat, { className: "gm-stat-icon" });
@@ -315,11 +341,21 @@ export async function openMeeting(
     };
     const head = el(
       "div.hs-meet-head",
-      img(portrait.key, "hs-portrait hs-meet-portrait", 2),
+      portraitOf(h),
       el(
         "div.hs-meet-id",
         el("div.hs-name", h.name),
         el("div.hs-class", `Level ${h.level} ${cls.name}`),
+        story === null
+          ? null
+          : setTip(
+              el(
+                "div.hs-meet-special",
+                el("div.hs-meet-special-name", story.special),
+                el("div.hs-meet-special-rule", story.rule),
+              ),
+              () => heroStoryCard(h.defId, `Level ${h.level} ${cls.name}`),
+            ),
         statLine,
         el(
           "div.gm-hero-meters.hs-meet-meters",
@@ -340,6 +376,7 @@ export async function openMeeting(
       pickedElsewhere: pickedView(),
       part: (count) => picked.partOf(count),
       onSlot: onSlot(army, h.army),
+      portraits: small.matches,
     });
     wireArmyDrag(band, army, h.army, drag, body, move);
     const filled = h.army.filter((s) => s !== null).length;
@@ -406,28 +443,23 @@ export async function openMeeting(
       }
       scrolls.append(cell);
     }
-    const bags = el(
-      "section.hs-meet-bags",
+    const items = el(
+      "div.hs-meet-items",
+      wornBox,
       el(
-        "div",
+        "section.hs-meet-packs",
         el("h3", `Backpack ${slots.length} / ${backpackSize(h)}`),
         pack,
       ),
       el(
-        "div",
+        "section.hs-meet-case",
         el("h3", `Scrolls ${h.scrolls.length} / ${scrollCaseSize(h)}`),
         scrolls,
       ),
     );
-    for (const zone of [wornBox, bags]) dropZone(zone, h);
+    dropZone(items, h);
 
-    const col = el(
-      `div.hs-meet-col.hs-meet-${side}`,
-      head,
-      armyBox,
-      wornBox,
-      bags,
-    );
+    const col = el(`div.hs-meet-col.hs-meet-${side}`, head, armyBox, items);
     col.dataset["hero"] = h.id;
     return col;
   };
@@ -495,11 +527,17 @@ export async function openMeeting(
   };
 
   render();
-  await modal<undefined>({
-    title: "Heroes meet",
-    body,
-    className: "hs-meet-dialog",
-    buttons: [{ label: "Done", value: undefined, primary: true }],
-    cancel: undefined,
-  });
+  // A tablet turned, a window resized: the bands change their pictures.
+  small.addEventListener("change", render);
+  try {
+    await modal<undefined>({
+      title: "Heroes meet",
+      body,
+      className: "hs-meet-dialog",
+      buttons: [{ label: "Done", value: undefined, primary: true }],
+      cancel: undefined,
+    });
+  } finally {
+    small.removeEventListener("change", render);
+  }
 }

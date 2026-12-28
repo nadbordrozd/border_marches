@@ -57,7 +57,7 @@ import {
   hasNamedHeroPortrait,
   hasUnitArt,
   heroArt,
-  namedHeroPortrait,
+  heroPicture,
   unitArt,
 } from "../assets/unit-art.ts";
 
@@ -90,7 +90,13 @@ export type GalleryKind =
 
 /** One picture of an entry: a manifest image or a content icon. */
 export type GalleryArt =
-  | { readonly type: "asset"; readonly key: string; readonly label: string }
+  | {
+      readonly type: "asset";
+      readonly key: string;
+      readonly label: string;
+      /** A painting: enlarged only, native size would say no more. */
+      readonly painting?: true;
+    }
   | {
       readonly type: "icon";
       readonly icon: IconKind;
@@ -383,7 +389,12 @@ function heroSections(): GallerySection[] {
           name: h.name,
           faction: h.faction,
           art: [
-            asset(namedHeroPortrait(h.id, h.heroClass).key, "Portrait"),
+            {
+              type: "asset",
+              key: heroPicture(h.id, "large", h.heroClass).key,
+              label: "Portrait",
+              painting: true,
+            },
             asset(heroArt(h.heroClass).key, "Map sprite (class)"),
           ],
           artNote: hasNamedHeroPortrait(h.id)

@@ -459,11 +459,21 @@
 }
 
 .gm-town-armies .hs-army-count {
-  right: 3px;
+  right: 2px;
   left: auto;
   font:
     bold 13px/17px Verdana,
     sans-serif;
+}
+
+/* A small tablet's slot is 32 px: four digits whole (bead bzc.297). */
+@media (max-width: 1251px) {
+  .gm-town-armies .hs-army-count {
+    right: 0;
+    padding: 0 2px;
+    font: bold 11px/15px sans-serif;
+    letter-spacing: -0.3px;
+  }
 }
 
 /* An empty slot is a faint outline, no more. */
@@ -1299,16 +1309,197 @@
   margin-left: 0;
 }
 
-/* ------------------------------------------------------------ shops */
+/* ------------------------------------------------------------ tavern */
 
-.gm-modal .gm-tavern {
-  gap: 12px;
-  min-width: 480px;
-  padding: 4px;
-  font-size: 13px;
-  background: none;
-  box-shadow: none;
+/* The heroes for hire (bead bzc.297), each a card: the framed portrait with
+   name, class and special beside it, the life story under them, Hire at the
+   foot. Three abreast, the portrait stands over its name. */
+.gm-modal.gm-tavern-dialog {
+  position: relative;
+  width: fit-content;
+  min-width: min(560px, calc(100vw - 32px));
+  max-width: min(1220px, calc(100vw - 32px));
+  max-height: calc(100vh - 16px);
+  padding-top: 12px;
 }
+
+.gm-tavern-why {
+  margin: 0;
+  font:
+    italic 15px/1.35 Georgia,
+    serif;
+  color: var(--gm-parchment);
+  text-align: center;
+}
+
+.gm-modal-body .gm-tavern-why {
+  margin-bottom: 10px;
+}
+
+.gm-tavern-why.gm-tavern-no {
+  color: #ffb27a;
+}
+
+.gm-tavern-row {
+  display: grid;
+  grid-auto-columns: minmax(0, 480px);
+  grid-auto-flow: column;
+  gap: 14px;
+  justify-content: center;
+}
+
+.gm-tavern-row[data-n="1"] {
+  grid-auto-columns: minmax(0, 560px);
+}
+
+.gm-tavern-row[data-n="3"] {
+  grid-auto-columns: minmax(0, 384px);
+}
+
+.gm-tavern-hero {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 12px 16px;
+  padding: 16px;
+  background:
+    radial-gradient(
+      ellipse 70% 45% at 25% 22%,
+      rgb(255 190 90 / 13%),
+      transparent 100%
+    ),
+    rgb(10 8 5 / 50%);
+  box-shadow: var(--gm-inset-shadow);
+}
+
+.gm-tavern-head {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.gm-modal .gm-tavern-name {
+  margin: 0;
+  font:
+    bold 20px/1.15 Georgia,
+    serif;
+  color: var(--gm-gold);
+  text-shadow: 0 2px 0 #000;
+}
+
+.gm-tavern-rank {
+  margin: 3px 0 12px;
+  font:
+    14px/18px Georgia,
+    serif;
+  color: var(--gm-gold-dim);
+}
+
+.gm-tavern-hero .hp-bio,
+.gm-tavern-foot {
+  grid-column: 1 / -1;
+}
+
+.gm-tavern-foot {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.gm-tavern-foot .gm-btn {
+  flex: none;
+  padding: 7px 14px;
+}
+
+.gm-tavern-army {
+  font-size: 12px;
+  color: var(--gm-dim);
+}
+
+.gm-tavern-row[data-n="3"] .gm-tavern-hero {
+  grid-template-rows: auto auto 1fr auto;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+  padding: 14px 12px 12px;
+}
+
+.gm-tavern-row[data-n="3"] .gm-tavern-portrait {
+  justify-self: center;
+}
+
+.gm-tavern-row[data-n="3"] :is(.gm-tavern-name, .gm-tavern-rank) {
+  text-align: center;
+}
+
+.gm-tavern-row[data-n="3"] .gm-tavern-rank {
+  margin-bottom: 8px;
+}
+
+/* A pillar: no room for the special's picture. */
+@media (max-width: 1251px) {
+  .gm-tavern-row[data-n="3"] .hp-special {
+    display: block;
+    text-align: center;
+  }
+
+  .gm-tavern-row[data-n="3"] .hp-special-pic {
+    display: none;
+  }
+
+  .gm-tavern-row[data-n="3"] .hp-bio {
+    font-size: 13px;
+    line-height: 17px;
+  }
+
+  .gm-tavern-row[data-n="3"] .gm-tavern-foot {
+    flex-direction: column;
+    gap: 6px;
+    text-align: center;
+  }
+}
+
+@media (max-width: 999px) {
+  .gm-tavern-row {
+    gap: 8px;
+  }
+
+  .gm-tavern-row[data-n="2"] .gm-tavern-hero {
+    grid-template-rows: auto auto 1fr auto;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .gm-tavern-row[data-n="2"] .gm-tavern-portrait {
+    justify-self: center;
+  }
+}
+
+/* More heroes than stand abreast: their faces to choose from. */
+.gm-tavern-faces {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  margin-bottom: 12px;
+}
+
+.gm-tavern-face {
+  padding: 3px;
+  background: var(--gm-ink);
+  border: 2px solid var(--gm-trim-dark);
+  cursor: pointer;
+}
+
+.gm-tavern-face:hover {
+  border-color: var(--gm-trim-light);
+}
+
+.gm-tavern-face.gm-selected {
+  border-color: var(--gm-gold);
+  box-shadow: 0 0 8px rgb(255 214 92 / 45%);
+}
+
+/* ------------------------------------------------------------ shops */
 
 .gm-modal.gm-guild-dialog {
   max-width: 720px;
@@ -1317,28 +1508,6 @@
 .gm-guild-level-head,
 .gm-guild-dialog .gm-guild-howto {
   font-size: 13px;
-}
-
-.gm-tavern-why {
-  margin: 0;
-  font-size: 14px;
-  color: var(--gm-parchment);
-}
-
-.gm-tavern-hero {
-  gap: 12px;
-}
-
-.gm-tavern-portrait {
-  width: 48px;
-  height: 48px;
-}
-
-.gm-tavern-name {
-  font:
-    bold 16px/1.2 Georgia,
-    serif;
-  color: var(--gm-gold-dim);
 }
 
 .gm-market-col {
@@ -1373,8 +1542,7 @@
     bottom: -10px;
   }
 
-  .gm-town-army-art,
-  .gm-town-army-portrait {
+  .gm-town-army-art {
     width: 60px;
     height: 60px;
   }

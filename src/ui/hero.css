@@ -6,10 +6,15 @@
   position: relative;
   max-width: min(1220px, calc(100vw - 32px));
   width: 1220px;
+  max-height: calc(100vh - 16px);
+  padding-top: 11px;
+  padding-bottom: 9px;
 }
 
-/* In the title's band, clear of its line and of the numbers under it. */
-.hs-dialog > .gm-modal-buttons {
+/* In the title's band, clear of its line and of what is under it. */
+.hs-dialog > .gm-modal-buttons,
+.gm-tavern-dialog > .gm-modal-buttons,
+.hs-meet-dialog > .gm-modal-buttons {
   position: absolute;
   top: 7px;
   right: 14px;
@@ -17,39 +22,74 @@
   border: 0;
 }
 
-.hs-dialog > .gm-modal-title {
+.hs-dialog > .gm-modal-title,
+.gm-tavern-dialog > .gm-modal-title,
+.hs-meet-dialog > .gm-modal-title {
   min-height: 33px;
+  margin-bottom: 7px;
+  padding-bottom: 6px;
   box-sizing: border-box;
 }
 
+/* The title says who it is: the name, then level and class. */
+.hs-dialog > .gm-modal-title {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 14px;
+  align-items: baseline;
+  justify-content: center;
+  /* Clear of Close, and centred. */
+  padding-right: 130px;
+  padding-left: 130px;
+}
+
 @media (hover: none) and (pointer: coarse) {
-  .hs-dialog > .gm-modal-title {
+  .hs-dialog > .gm-modal-title,
+  .gm-tavern-dialog > .gm-modal-title,
+  .hs-meet-dialog > .gm-modal-title {
     min-height: 41px;
     padding-top: 4px;
   }
 }
 
-.hs-dialog > .gm-modal-body {
+.hs-dialog > .gm-modal-body,
+.gm-tavern-dialog > .gm-modal-body {
   margin-bottom: 0;
 }
 
 .gm-modal.hs-draft-dialog {
-  max-width: min(760px, calc(100vw - 32px));
-  width: 760px;
+  max-width: min(980px, calc(100vw - 32px));
+  width: 980px;
 }
 
-/* Bead bzc.82 (Heroes II hero screen): the top band holds who the hero
-   is, the four primary stats as big icons with their numbers and the
-   other numbers as small icons; skills, feats, doll, backpack and scroll
-   case in three columns under it; the army band at the bottom. */
+/* Bead bzc.82 (Heroes II hero screen), bzc.297: the top band holds the
+   large portrait, who the hero is (the special and the life story) and the
+   numbers: the four primary stats as big icons over the others as small
+   ones; skills, feats, doll, backpack and scroll case in three columns
+   under it; the army band at the bottom. The band is as tall as the framed
+   portrait, whoever the hero is. */
 .hs-top {
   display: grid;
-  grid-template-columns: 290px auto minmax(0, 1fr);
-  gap: 18px;
-  align-items: center;
-  padding-bottom: 10px;
-  margin-bottom: 4px;
+  grid-template-columns: auto minmax(0, 1fr) 540px;
+  gap: 20px;
+  align-items: stretch;
+  padding: 1px 1px 6px;
   border-bottom: 1px solid var(--gm-edge);
+}
+
+.hs-story {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  justify-content: center;
+  min-width: 0;
+}
+
+.hs-numbers {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  gap: 6px;
+  min-width: 0;
 }
 
 .hs-columns {
@@ -60,7 +100,7 @@
 }
 
 .hs-col h3 {
-  margin: 10px 0 6px;
+  margin: 10px 0 5px;
   font:
     bold 14px Georgia,
     serif;
@@ -68,26 +108,8 @@
   border-bottom: 1px solid var(--gm-edge);
 }
 
-.hs-col > h3:first-child {
-  margin-top: 6px;
-}
-
-.hs-id {
-  display: flex;
-  gap: 12px;
-  align-items: center;
-  min-width: 0;
-}
-
-.hs-id-text {
-  min-width: 0;
-}
-
-.hs-portrait {
-  flex: none;
-  border: 2px solid var(--gm-edge);
-  background: var(--gm-wood-dark);
-  image-rendering: pixelated;
+.hs-col > h3 {
+  margin-top: 5px;
 }
 
 .hs-name {
@@ -104,8 +126,19 @@
 }
 
 .hs-class {
-  margin-top: 2px;
   font-size: 14px;
+}
+
+.hs-dialog .hs-class,
+.hs-dialog .hs-pending {
+  font:
+    bold 14px Georgia,
+    serif;
+  text-shadow: 0 1px 0 #000;
+}
+
+.hs-dialog .hs-class {
+  color: var(--gm-parchment);
 }
 
 .hs-pending,
@@ -118,8 +151,8 @@
 /* The four primary stats: caption, the icon at 2x, the number. */
 .hs-primaries {
   display: grid;
-  grid-template-columns: repeat(4, 92px);
-  gap: 8px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
 }
 
 .hs-pstat,
@@ -145,7 +178,9 @@
   flex-direction: column;
   gap: 2px;
   align-items: center;
-  padding: 5px 4px 6px;
+  justify-content: center;
+  min-width: 0;
+  padding: 2px 4px;
 }
 
 .hs-pstat-name {
@@ -186,17 +221,17 @@
    for mana, movement and experience. */
 .hs-minis {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 5px 6px;
 }
 
 .hs-mini {
   display: flex;
-  gap: 8px;
+  gap: 6px;
   align-items: center;
   min-width: 0;
   height: 40px;
-  padding: 0 8px 0 3px;
+  padding: 0 4px 0 3px;
 }
 
 .hs-mini > :first-child {
@@ -213,7 +248,7 @@
 .hs-mini-value {
   overflow: hidden;
   font:
-    bold 15px/18px Georgia,
+    bold 14px/18px Georgia,
     serif;
   color: var(--gm-text);
   white-space: nowrap;
@@ -247,22 +282,6 @@
 
 .hs-bar-experience .hs-bar-fill {
   background: #e8b923;
-}
-
-/* A specialty's picture: a creature portrait or resource kept at its own
-   size, centred on the 32 px icon spot. */
-.hs-mini-portrait,
-.hs-mini-res {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 32px;
-  height: 32px;
-  overflow: visible;
-}
-
-.hs-mini-portrait-img {
-  image-rendering: pixelated;
 }
 
 /* The schools the hero has a rank in, beside the spellbook button. */
@@ -302,7 +321,7 @@
   flex-wrap: wrap;
   gap: 6px 16px;
   align-items: center;
-  margin-top: 12px;
+  margin-top: 6px;
 }
 
 .hs-book-row .hs-unspent-row {
@@ -313,7 +332,7 @@
   display: flex;
   gap: 10px;
   align-items: center;
-  padding: 4px 14px 4px 6px;
+  padding: 0 14px 0 6px;
   font: inherit;
   color: var(--gm-text);
   text-align: left;
@@ -763,12 +782,80 @@
   gap: 6px;
 }
 
-/* Level-up draft. */
-.hs-draft-top {
+/* Level-up draft: who levels up at the left (bead bzc.297), the news and
+   the cards beside them. */
+.hs-draft {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  gap: 10px 20px;
+}
+
+.hs-draft-who {
   display: flex;
-  gap: 12px;
+  flex-direction: column;
+  grid-row: 1 / -1;
+  gap: 10px;
   align-items: center;
-  margin-bottom: 12px;
+  width: 174px;
+  padding-top: 1px;
+}
+
+.hs-draft-facts {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  align-items: center;
+  width: 100%;
+  text-align: center;
+}
+
+.hs-draft-facts .hs-class {
+  font:
+    bold 14px Georgia,
+    serif;
+  color: var(--gm-parchment);
+}
+
+.hs-draft-special {
+  font:
+    bold 15px/18px Georgia,
+    serif;
+  color: var(--gm-gold);
+  cursor: help;
+}
+
+.hs-draft-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  width: 100%;
+}
+
+.gm-modal-body .hs-draft-intro {
+  align-self: center;
+  margin: 0;
+  font:
+    15px/1.4 Georgia,
+    serif;
+  color: var(--gm-parchment);
+}
+
+@media (max-width: 999px) {
+  .hs-draft-who {
+    flex-direction: row;
+    grid-row: 1;
+    grid-column: 1;
+    width: auto;
+  }
+
+  .hs-draft-facts {
+    width: 180px;
+  }
+
+  .hs-cards {
+    grid-column: 1 / -1;
+  }
 }
 
 .hs-cards {
@@ -874,19 +961,17 @@
   color: var(--gm-gold);
 }
 
-/* The meeting (bead bzc.64, UI2-14): two mirrored hero columns on one grid,
-   so their rows line up; swap and give-all buttons between them; Done in
-   the title bar as on the hero sheet. */
+/* The meeting (bead bzc.64, UI2-14; laid out anew in bzc.297): two mirrored
+   hero columns on one grid, so their rows line up; swap and give-all
+   buttons in a middle of their own; Done in the title bar as on the hero
+   sheet. The column's own width decides how its items stand, so nothing of
+   a hero reaches into the middle. */
 .gm-modal.hs-meet-dialog {
   position: relative;
   width: min(1400px, calc(100vw - 32px));
   max-width: none;
-}
-
-.hs-meet-dialog > .gm-modal-buttons {
-  position: absolute;
-  top: 10px;
-  right: 16px;
+  max-height: calc(100vh - 16px);
+  padding-top: 12px;
 }
 
 .hs-meet-dialog > .gm-modal-body {
@@ -896,7 +981,7 @@
 .hs-meet {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 100px minmax(0, 1fr);
-  gap: 8px 16px;
+  gap: 10px 16px;
   align-items: start;
 }
 
@@ -915,8 +1000,9 @@
 .hs-meet-head {
   grid-row: 1;
   display: flex;
-  gap: 12px;
+  gap: 16px;
   align-items: center;
+  padding: 1px;
 }
 
 .hs-meet-army {
@@ -949,14 +1035,17 @@
   left: 0;
 }
 
-.hs-meet-worn {
+/* The worn items in one row, the backpack and the scroll case under it. */
+.hs-meet-items {
+  display: grid;
   grid-row: 3;
+  grid-template-columns: auto auto;
+  gap: 8px 20px;
+  justify-content: start;
 }
 
-.hs-meet-bags {
-  grid-row: 4;
-  display: flex;
-  gap: 20px;
+.hs-meet-worn {
+  grid-column: 1 / -1;
 }
 
 .hs-meet h3 {
@@ -970,31 +1059,38 @@
 
 /* Mirrored: the right hero's portrait at the outer edge, its text and
    item rows flush right. */
-.hs-meet-right.hs-meet-col > .hs-meet-head {
+.hs-meet-right > .hs-meet-head {
   flex-direction: row-reverse;
   text-align: right;
 }
 
-.hs-meet-right.hs-meet-col h3 {
+.hs-meet-right h3 {
   text-align: right;
 }
 
-.hs-meet-right.hs-meet-col > .hs-meet-bags {
-  flex-direction: row-reverse;
-}
-
-.hs-meet-right.hs-meet-col .hs-meet-worn-row {
+.hs-meet-right > .hs-meet-items {
   justify-content: end;
 }
 
+.hs-meet-right .hs-meet-case {
+  grid-row: 2;
+  grid-column: 1;
+}
+
+.hs-meet-right .hs-meet-packs {
+  grid-row: 2;
+  grid-column: 2;
+}
+
 .hs-meet-portrait {
-  flex: none;
+  cursor: help;
 }
 
 .hs-meet-id {
   display: flex;
+  flex: 1;
   flex-direction: column;
-  gap: 3px;
+  gap: 4px;
   min-width: 0;
 }
 
@@ -1002,12 +1098,33 @@
   align-items: flex-end;
 }
 
+.hs-meet-special {
+  margin-bottom: 4px;
+  cursor: help;
+}
+
+.hs-meet-special-name {
+  font:
+    bold 15px/19px Georgia,
+    serif;
+  color: var(--gm-gold);
+}
+
+.hs-meet-special-rule {
+  font:
+    13px/17px Georgia,
+    serif;
+  color: var(--gm-parchment);
+}
+
 .hs-meet-stats {
-  width: 240px;
+  width: 100%;
+  max-width: 260px;
 }
 
 .hs-meet-meters.gm-hero-meters {
-  width: 240px;
+  width: 100%;
+  max-width: 260px;
   grid-template-columns: 1fr 1fr;
 }
 
@@ -1021,8 +1138,8 @@
   height: 44px;
 }
 
-.hs-meet-worn-row .hs-slot .hs-item,
-.hs-meet-bags .hs-item {
+.hs-meet-items .hs-slot .hs-item,
+.hs-meet-items .hs-item {
   width: 38px;
   height: 38px;
 }
@@ -1042,9 +1159,44 @@
   gap: 4px;
 }
 
-.hs-meet-bags .hs-cell {
+.hs-meet-items .hs-cell {
+  box-sizing: border-box;
   width: 44px;
   height: 44px;
+}
+
+.hs-meet-right .hs-grid {
+  justify-content: end;
+}
+
+/* The count in the slot's corner, whole however narrow the slot. */
+.hs-meet .hs-army-count {
+  right: 2px;
+  left: auto;
+}
+
+/* A band of portraits (small screens): low slots. */
+.hs-meet .hs-army-slot:has(> .hs-army-portrait),
+.hs-meet .hs-army:has(.hs-army-portrait) .hs-army-slot {
+  height: 66px;
+}
+
+.hs-meet .hs-army-portrait {
+  position: absolute;
+  bottom: 0;
+  left: calc(50% - 24px);
+  width: 48px;
+  height: 48px;
+  image-rendering: pixelated;
+  pointer-events: none;
+}
+
+.hs-meet .hs-army:has(.hs-army-portrait) .hs-army-spot {
+  top: auto;
+  bottom: 6px;
+  left: calc(50% - 15px);
+  width: 30px;
+  height: 9px;
 }
 
 /* The middle: Swap armies beside the bands, All items beside the items. */
@@ -1062,7 +1214,7 @@
 }
 
 .hs-meet-mid-items {
-  grid-row: 3 / span 2;
+  grid-row: 3;
 }
 
 .hs-meet-btn {
@@ -1076,7 +1228,7 @@
 
 .hs-meet-glyph {
   font-size: 24px;
-  line-height: 1;
+  line-height: 30px;
 }
 
 .hs-meet-label {
@@ -1164,7 +1316,7 @@
 /* Bead tez: the army travelling with the hero, one cell per slot; bead
    bzc.45: each stack as it stands in battle, no captions. */
 .hs-army-section {
-  margin-top: 10px;
+  margin-top: 6px;
 }
 
 .hs-army-head {
@@ -1172,7 +1324,7 @@
   display: flex;
   align-items: baseline;
   gap: 14px;
-  margin-bottom: 5px;
+  margin-bottom: 4px;
   border-bottom: 1px solid var(--gm-edge);
 }
 
@@ -1210,7 +1362,7 @@
 /* A slot is a patch of ground; ARMY_GROUND_Y (104 px) is where feet stand. */
 .hs-army-slot {
   position: relative;
-  height: 118px;
+  height: 112px;
   min-width: 0;
   overflow: hidden;
   background:
@@ -1465,18 +1617,6 @@
   background: var(--gm-gold);
 }
 
-/* A specialty in two words may take two lines (bead bzc.288); its 48 px
-   portrait reaches past the icon's spot. */
-.hs-mini[data-stat="specialty"] .hs-mini-value {
-  font-size: 13px;
-  line-height: 15px;
-  white-space: normal;
-}
-
-.hs-mini[data-stat="specialty"] > .hs-mini-portrait {
-  margin-right: 4px;
-}
-
 /*
  * Narrower than the full sheet (bead bzc.288): every number and name still
  * in full. The numbers' tiles get the room of a smaller head; skills and
@@ -1485,49 +1625,87 @@
  */
 @media (max-width: 1251px) {
   .hs-top {
-    grid-template-columns: 236px auto minmax(0, 1fr);
-    gap: 12px;
+    grid-template-columns: auto minmax(0, 1fr) 398px;
+    gap: 14px;
   }
 
-  .hs-id {
-    gap: 10px;
+  .hs-story {
+    gap: 6px;
   }
 
-  .hs-name {
-    font-size: 17px;
+  .hs-story .hp-special-rule {
+    font-size: 12px;
+    line-height: 15px;
+  }
+
+  .hs-story .hp-bio {
+    font-size: 13px;
+    line-height: 16px;
+  }
+
+  .hs-numbers {
+    gap: 4px;
   }
 
   .hs-primaries {
-    grid-template-columns: repeat(4, 70px);
-    gap: 5px;
+    gap: 4px;
+  }
+
+  /* The caption over the icon, the number beside it. */
+  .hs-pstat {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 1px 0;
+    align-content: center;
+    padding: 1px 2px;
   }
 
   .hs-pstat-name {
+    grid-column: 1 / -1;
     font-size: 10px;
     letter-spacing: 0.5px;
+    text-align: center;
+  }
+
+  .hs-pstat-value {
+    font-size: 21px;
+    text-align: center;
   }
 
   .hs-minis {
-    gap: 5px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 4px;
   }
 
   .hs-mini {
     gap: 5px;
+    height: 34px;
+    box-sizing: border-box;
     padding: 0 3px 0 2px;
   }
 
-  .hs-mini-value {
-    font-size: 14px;
-  }
-
-  .hs-mini[data-stat="specialty"] .hs-mini-value {
-    font-size: 12px;
-    line-height: 14px;
-  }
-
-  /* Many schools stand in two rows beside the book, not under it. */
+  /* The book gives way to five schools and the wheel in one row; more
+     stand in two rows beside it, not under it. */
   .hs-book-row {
-    column-gap: 12px;
+    column-gap: 10px;
+  }
+
+  .hs-ranks {
+    gap: 4px;
+  }
+
+  .hs-book-btn {
+    gap: 6px;
+    padding: 0 8px 0 2px;
+  }
+
+  .hs-book-title {
+    font-size: 15px;
+  }
+
+  .hs-doll {
+    gap: 3px;
+    padding: 3px 0;
   }
 
   .hs-ranks {
@@ -1614,6 +1792,84 @@
   }
 }
 
+/* The meeting on a tablet: worn items in two rows of six, the backpack
+   under them, the scroll case beside both. */
+@media (max-width: 1251px) {
+  .hs-meet {
+    grid-template-columns: minmax(0, 1fr) 84px minmax(0, 1fr);
+    gap: 8px 12px;
+  }
+
+  .hs-meet-head {
+    gap: 12px;
+  }
+
+  .hs-meet-special-rule {
+    font-size: 12px;
+    line-height: 15px;
+  }
+
+  .hs-meet .hs-army {
+    gap: 4px;
+  }
+
+  .hs-meet-items {
+    grid-template-columns: auto auto;
+    gap: 6px 16px;
+    justify-content: space-between;
+  }
+
+  .hs-meet-right > .hs-meet-items {
+    justify-content: space-between;
+  }
+
+  .hs-meet-worn {
+    grid-column: 1;
+  }
+
+  .hs-meet-case {
+    grid-row: 1 / span 2;
+    grid-column: 2;
+  }
+
+  .hs-meet-right .hs-meet-worn {
+    grid-column: 2;
+  }
+
+  .hs-meet-right .hs-meet-case {
+    grid-row: 1 / span 2;
+    grid-column: 1;
+  }
+
+  .hs-meet-worn-row,
+  .hs-meet-pack {
+    grid-template-columns: repeat(6, 42px);
+    gap: 3px;
+  }
+
+  .hs-meet-scrolls {
+    grid-template-columns: repeat(3, 42px);
+    gap: 3px;
+  }
+
+  .hs-meet-worn-row .hs-slot {
+    height: 42px;
+  }
+
+  .hs-meet-items .hs-cell {
+    width: 42px;
+    height: 42px;
+  }
+
+  .hs-meet-btn {
+    padding: 6px 2px;
+  }
+
+  .hs-meet-label {
+    font-size: 11px;
+  }
+}
+
 /* As .gm-icon-fine: a lower-density screen smooths the half size. */
 @media (max-width: 1251px) and (max-resolution: 1.99dppx) {
   .hs-tile-icon-big > img {
@@ -1621,16 +1877,57 @@
   }
 }
 
-/* A small window held upright: the numbers under the head, the bags side
-   by side under the doll. */
+/* The smallest tablet: the story needs the width of the special's
+   picture, which is in its card. */
+@media (min-width: 1000px) and (max-width: 1100px) {
+  .hs-story .hp-special {
+    display: block;
+  }
+
+  .hs-story .hp-special-pic {
+    display: none;
+  }
+}
+
+/* A small window held upright: the numbers under the portrait, the bags
+   side by side under the doll. */
 @media (max-width: 999px) {
   .hs-top {
-    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .hs-portrait {
+    grid-row: 1 / span 2;
+  }
+
+  /* The four stats under the story, small as the other numbers. */
+  .hs-numbers {
+    display: contents;
+  }
+
+  .hs-top {
+    row-gap: 6px;
+  }
+
+  .hs-pstat {
+    display: flex;
+    flex-direction: row;
+    gap: 8px;
+    height: 34px;
+  }
+
+  .hs-pstat-name {
+    display: none;
+  }
+
+  .hs-pstat > .gm-icon > img {
+    width: 32px;
+    height: 32px;
   }
 
   .hs-minis {
     grid-column: 1 / -1;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 
   .hs-columns {
@@ -1668,6 +1965,63 @@
 
   .hs-far > .hs-details {
     grid-column: 1 / -1;
+  }
+
+  /* The meeting: the hero's numbers in two rows, the army in two, the
+     scroll case under the backpack. */
+  .hs-meet {
+    grid-template-columns: minmax(0, 1fr) 76px minmax(0, 1fr);
+    column-gap: 8px;
+  }
+
+  .hs-meet-head {
+    gap: 8px;
+  }
+
+  /* The rule is in the card. */
+  .hs-meet-special-rule {
+    display: none;
+  }
+
+  .hs-meet .hs-name {
+    font-size: 17px;
+  }
+
+  .hs-meet-stats .gm-stat {
+    gap: 0;
+    padding: 0;
+    font-size: 13px;
+  }
+
+  .hs-meet-stats.gm-hero-statline {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .hs-meet-meters.gm-hero-meters {
+    grid-template-columns: 1fr;
+  }
+
+  .hs-meet .hs-army {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .hs-meet-left .hs-meet-items,
+  .hs-meet-right .hs-meet-items {
+    grid-template-columns: auto;
+    justify-content: start;
+  }
+
+  .hs-meet-right .hs-meet-items {
+    justify-content: end;
+  }
+
+  .hs-meet .hs-meet-items > * {
+    grid-row: auto;
+    grid-column: 1;
+  }
+
+  .hs-meet-scrolls {
+    grid-template-columns: repeat(6, 42px);
   }
 
   /* The narrow column's strip takes its whole head, over "Army". */

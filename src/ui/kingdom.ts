@@ -15,7 +15,6 @@
  * adventure screen (src/ui/game.ts) opens the dialog and acts on the pick.
  */
 import { buildingArt } from "../assets/town-art.ts";
-import { namedHeroPortrait } from "../assets/unit-art.ts";
 import type { GameState, HeroState } from "../core/game/index.ts";
 import type { ResourceId } from "../core/map/types.ts";
 import { siegeWorksText } from "../core/battle/siege.ts";
@@ -23,6 +22,7 @@ import { HOLD_SIEGE_LEVEL } from "../data/neutrals.ts";
 import { RESOURCE_NAMES } from "../data/economy.ts";
 import { MAX_HEROES } from "../data/players.ts";
 import { costView, el, img, modal, resourceIcon } from "./dom.ts";
+import { heroFace, heroStory, heroStoryCard } from "./hero-portrait.ts";
 import { creatureCount } from "./format.ts";
 import { creatureTip } from "./info-tips.ts";
 import {
@@ -93,11 +93,16 @@ export function heroRowView(
   const hero = row.hero;
   const portrait = el(
     "span.kd-portrait",
-    img(namedHeroPortrait(hero.defId, hero.heroClass).key, "kd-portrait-img"),
+    heroFace(hero, 48, "kd-portrait-img"),
     row.levelUp ? el("span.kd-level-up", "+") : null,
   );
   const tipHero = tips.hero;
   if (tipHero !== undefined) setTip(portrait, () => tipHero(hero));
+  // The special by its name; the rule and the life story in its card.
+  const story = heroStory(hero.defId);
+  const special = story === null ? null : el("span.kd-special", story.special);
+  if (special !== null)
+    setTip(special, () => heroStoryCard(hero.defId, row.title));
   const node = el(
     "button.kd-row.kd-hero-row",
     portrait,
@@ -105,6 +110,7 @@ export function heroRowView(
       "span.kd-name",
       el("span.kd-name-main", row.name),
       el("span.kd-name-sub", row.title),
+      special,
     ),
     el(
       "span.kd-meters",

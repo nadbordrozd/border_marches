@@ -18,7 +18,7 @@
  *   crest; a click selects that hero or opens that town.
  */
 import { assetByKey } from "../assets/manifest.ts";
-import { namedHeroPortrait } from "../assets/unit-art.ts";
+import { heroPicture } from "../assets/unit-art.ts";
 import {
   battlePlayers,
   describeSite,
@@ -46,6 +46,7 @@ import { dialog } from "./dialog.ts";
 import type { DialogButton, DialogChoice, DialogOptions } from "./dialog.ts";
 import { costView, el, img } from "./dom.ts";
 import { creatureCount } from "./format.ts";
+import { portraitImg } from "./hero-portrait.ts";
 import { armyBand } from "./hero-screen.ts";
 import { ODDS_TEXT, battleOdds } from "./hints.ts";
 import type { Odds, TurnWarning } from "./hints.ts";
@@ -135,7 +136,7 @@ function sideArmy(side: BattleSide, fallback: string): PreBattleArmy {
     label: hero?.name ?? fallback,
     portrait:
       hero?.defId !== undefined || hero?.heroClass !== undefined
-        ? namedHeroPortrait(hero.defId ?? "", hero.heroClass ?? "").key
+        ? heroPicture(hero.defId ?? "", "face", hero.heroClass ?? "").key
         : null,
     stacks: side.stacks.map((s) => ({ creature: s.creature, count: s.count })),
   };
@@ -240,12 +241,14 @@ function bandView(army: PreBattleArmy, kind: "own" | "enemy"): HTMLElement {
   const band = armyBand(slots, kind === "enemy" ? { drills: [] } : {});
   band.classList.add("gm-battle-band");
   band.style.setProperty("--slots", String(Math.max(1, slots.length)));
-  const head = el(
-    "div.gm-battle-army-head",
-    army.portrait === null ? null : img(army.portrait, "gm-battle-army-hero"),
-    el("span", army.label),
-  );
-  return el(`div.gm-battle-army.gm-battle-army-${kind}`, head, band);
+  const head = el("div.gm-battle-army-head", el("span", army.label));
+  const troops = el("div.gm-battle-army-troops", head, band);
+  const box = el(`div.gm-battle-army.gm-battle-army-${kind}`);
+  // The hero who leads it, beside the army (bead bzc.297).
+  if (army.portrait !== null)
+    box.append(portraitImg(army.portrait, 96, "gm-battle-army-hero"));
+  box.append(troops);
+  return box;
 }
 
 function estimateView(model: PreBattleModel): HTMLElement | null {
@@ -351,7 +354,7 @@ export function retreatModel(
     portrait:
       hero === undefined
         ? null
-        : namedHeroPortrait(hero.defId, hero.heroClass).key,
+        : heroPicture(hero.defId, "face", hero.heroClass).key,
     sentence: `${name} flees without a fight, and the battle is lost.`,
     lost,
     kept,
@@ -386,7 +389,9 @@ export function retreatDialogOptions(
     title: model.title,
     className: "gm-retreat-dialog",
     picture:
-      model.portrait === null ? null : img(model.portrait, "gm-dialog-hero", 2),
+      model.portrait === null
+        ? null
+        : portraitImg(model.portrait, 96, "gm-dialog-hero"),
     sentence: model.sentence,
     body: el(
       "div.gm-retreat-lists",
@@ -603,7 +608,7 @@ export function endTurnRows(
       text: w.text,
       action: "Select the hero",
       portrait:
-        h === undefined ? null : namedHeroPortrait(h.defId, h.heroClass).key,
+        h === undefined ? null : heroPicture(h.defId, "face", h.heroClass).key,
       crest: null,
     };
   });
@@ -624,7 +629,8 @@ export function endTurnChoice(value: string): EndTurnChoice {
 }
 
 function rowPicture(row: EndTurnRow): HTMLElement | null {
-  if (row.portrait !== null) return img(row.portrait, "gm-dialog-portrait");
+  if (row.portrait !== null)
+    return portraitImg(row.portrait, 48, "gm-dialog-portrait");
   if (row.crest === null) return null;
   const crest = el("span.gm-town-crest.gm-dialog-crest");
   crest.style.setProperty("--crest", row.crest);
@@ -708,7 +714,8 @@ export function learntDialog(
   return dialog<undefined>({
     title: model.title,
     className: "gm-result-dialog",
-    picture: portrait === null ? null : img(portrait, "gm-dialog-hero", 2),
+    picture:
+      portrait === null ? null : portraitImg(portrait, 96, "gm-dialog-hero"),
     sentence: model.sentence,
     body: inspectTiles(learntIcons(model)),
     consequence:
@@ -728,7 +735,8 @@ export function noSchoolDialog(
   return dialog<undefined>({
     title: model.title,
     className: "gm-noschool-dialog",
-    picture: portrait === null ? null : img(portrait, "gm-dialog-hero", 2),
+    picture:
+      portrait === null ? null : portraitImg(portrait, 96, "gm-dialog-hero"),
     sentence: model.sentence,
     body: el(
       "div.gm-noschool-body",

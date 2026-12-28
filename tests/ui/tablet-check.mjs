@@ -38,12 +38,18 @@
 // strip, which moves nothing and covers no slot; its slider and Half button
 // set how many go, and a tap on a slot moves that many; part of a stack on
 // another creature is refused and stays picked. The hero sheet with large
-// numbers, every skill, feat and vow and the longest specialties cuts off no
+// numbers, every skill, feat and vow and the longest specials cuts off no
 // text, overlaps nothing with Close and does not scroll, at every size,
 // upright included. Spells (and M) while a spell is aimed cancels the aim
 // and opens no book, on the map and in battle. In battle a tap or click
 // during an animation skips it and gives no order, nor does a press that
 // outlives the animation. With a keyboard the battle help still fits.
+//
+// Bead bzc.297, by touch and by mouse, on the Grand Tour: the hero sheet, the
+// tavern (one to three heroes abreast, and more behind their faces), the
+// meeting and the level-up window with the heroes of the longest life story,
+// special, rule and name: every text whole, no part over another, nothing
+// scrolls, the large portrait at 160x192.
 //
 // Headless system Chrome, muted (--mute-audio, ?mute=1), its own profile
 // and Vite server. Prints one JSON summary line; exits non-zero on a
@@ -1305,62 +1311,98 @@ async function splitScreens(size) {
 }
 
 /**
+ * Page function: what is wrong with the open dialog `box`. Text cut off,
+ * past its own tile or past the dialog; scrolling; two of `parts` over each
+ * other; a large portrait at another size than 160x192.
+ */
+const WHOLE = `(box, tiles, parts) => {
+  const out = new Set();
+  const say = (n) => n.className.toString().split(' ')[0] + ' "' + n.textContent.trim().slice(0, 40) + '"';
+  if (box.scrollHeight > box.clientHeight || box.scrollWidth > box.clientWidth)
+    out.add('scrolls ' + (box.scrollHeight - box.clientHeight) + ' px down, ' + (box.scrollWidth - box.clientWidth) + ' px across');
+  const walk = document.createTreeWalker(box, NodeFilter.SHOW_TEXT);
+  for (let t = walk.nextNode(); t !== null; t = walk.nextNode()) {
+    const at = t.parentElement;
+    if (t.textContent.trim() === '' || at.getClientRects().length === 0) continue;
+    const what = t.textContent.trim();
+    if (getComputedStyle(at).display !== 'inline' &&
+      (at.scrollWidth > at.clientWidth + 1 || at.scrollHeight > at.clientHeight + 1))
+      out.add('cut: ' + what);
+    const range = document.createRange();
+    range.selectNodeContents(t);
+    const r = range.getBoundingClientRect();
+    const tile = (at.closest(tiles) ?? box).getBoundingClientRect();
+    if (r.left < tile.left - 0.5 || r.right > tile.right + 0.5 || r.top < tile.top - 1 || r.bottom > tile.bottom + 1)
+      out.add('past its tile: ' + what);
+  }
+  const list = [...box.querySelectorAll(parts)].filter((n) => n.getClientRects().length > 0);
+  for (const [i, a] of list.entries())
+    for (const b of list.slice(i + 1)) {
+      if (a.contains(b) || b.contains(a)) continue;
+      const p = a.getBoundingClientRect();
+      const q = b.getBoundingClientRect();
+      if (p.left < q.right - 1 && q.left < p.right - 1 && p.top < q.bottom - 1 && q.top < p.bottom - 1)
+        out.add(say(a) + ' over ' + say(b));
+    }
+  for (const n of box.querySelectorAll('.hp-img')) {
+    const r = n.getBoundingClientRect();
+    if (r.width !== 160 || r.height !== 192 || n.naturalWidth !== 160) out.add('portrait at ' + r.width + 'x' + r.height);
+  }
+  return [...out];
+}`;
+/** Page expression: the named heroes with the most to say, longest first. */
+const TALKERS = `(async () => {
+  const { NAMED_HEROES } = await import('/src/data/classes.ts');
+  const { specialtyText } = await import('/src/core/game/effects.ts');
+  const all = Object.values(NAMED_HEROES);
+  const top = (f) => [...all].sort((p, q) => f(q) - f(p))[0];
+  const bio = (d) => d.bio.length;
+  const rule = (d) => specialtyText(d.specialty).length;
+  return [...new Set([
+    top((d) => bio(d) + rule(d)), top(bio), top(rule),
+    top((d) => d.special.length), top((d) => d.name.length),
+    ...[...all].sort((p, q) => bio(q) + rule(q) - bio(p) - rule(p)),
+  ])];
+})()`;
+
+/**
  * The hero sheet with large numbers: every skill, feat and vow, six at a
- * time, on the heroes with the longest specialties. No text is cut off,
- * Close overlaps nothing and nothing scrolls.
+ * time, on the heroes with the most to say. No text is cut off, nothing
+ * overlaps and nothing scrolls.
  */
 async function heroSheetFits() {
   await grandTour();
   const bad = await evaluate(`(async () => {
     const { SKILLS } = await import('/src/data/skills.ts');
     const { FEATS } = await import('/src/data/feats.ts');
-    const { NAMED_HEROES } = await import('/src/data/classes.ts');
-    const { otherStatViews } = await import('/src/ui/hero-screen.ts');
+    const whole = ${WHOLE};
+    const heroes = await ${TALKERS};
     const g = window.__bmGame;
     const h = g.state().heroes.find((x) => x.id === g.selectedHero());
     const all = (c) => Object.values(c);
     const skills = all(SKILLS).map((s) => s.id);
     const feats = all(FEATS).map((f) => f.id);
-    const word = (d) => otherStatViews({ ...h, defId: d.id, heroClass: d.heroClass ?? h.heroClass }).at(-1).value;
-    const heroes = all(NAMED_HEROES).sort((p, q) => word(q).length - word(p).length || q.name.length - p.name.length);
     Object.assign(h, { level: 30, xp: 234567, attack: 38, defense: 36, power: 40, lore: 40, mana: 388, mp: 123400, maxMp: 123400 });
     const wait = (ms) => new Promise((r) => setTimeout(r, ms));
     const out = new Set();
-    const rounds = Math.ceil(Math.max(skills.length, feats.length) / 6);
+    const rounds = Math.max(6, Math.ceil(Math.max(skills.length, feats.length) / 6));
     const six = (list, i) => Array.from({ length: 6 }, (_, k) => list[(i * 6 + k) % list.length]);
     for (let i = rounds - 1; i >= 0; i--) {
       h.defId = heroes[i].id;
       h.name = heroes[i].name;
+      h.heroClass = heroes[i].heroClass;
       h.skills = six(skills, i).map((id) => ({ id, rank: 2 }));
       h.feats = six(feats, i);
       g.key('i');
-      await wait(200);
+      await wait(300);
       const box = document.querySelector('.hs-dialog');
       if (!box) { out.add('no sheet'); break; }
-      if (box.scrollHeight > box.clientHeight || box.scrollWidth > box.clientWidth)
-        out.add('scrolls ' + (box.scrollHeight - box.clientHeight) + ' px with ' + [...h.skills.map((x) => x.id), ...h.feats].join(' ') + '; columns ' + [...box.querySelectorAll('.hs-top, .hs-col')].map((n) => n.className.split(' ').at(-1) + ' ' + n.offsetHeight).join(' '));
-      const close = box.querySelector('.gm-modal-buttons .gm-btn').getBoundingClientRect();
-      const walk = document.createTreeWalker(box, NodeFilter.SHOW_TEXT);
-      for (let t = walk.nextNode(); t !== null; t = walk.nextNode()) {
-        const at = t.parentElement;
-        if (t.textContent.trim() === '' || at.getClientRects().length === 0) continue;
-        const what = t.textContent.trim();
-        if (getComputedStyle(at).display !== 'inline' &&
-          (at.scrollWidth > at.clientWidth + 1 || at.scrollHeight > at.clientHeight + 1))
-          out.add('cut: ' + what);
-        const range = document.createRange();
-        range.selectNodeContents(t);
-        const r = range.getBoundingClientRect();
-        const tile = (at.closest('.hs-mini, .hs-pstat, .hs-tile, .hs-id, .gm-btn, .hs-book-btn') ?? box).getBoundingClientRect();
-        if (r.left < tile.left - 0.5 || r.right > tile.right + 0.5 || r.top < tile.top - 1 || r.bottom > tile.bottom + 1)
-          out.add('past its tile: ' + what);
-      }
-      for (const n of box.querySelectorAll('.hs-mini, .hs-pstat, .hs-id, .gm-modal-title')) {
-        const r = n.getBoundingClientRect();
-        const title = n.classList.contains('gm-modal-title');
-        if (title ? r.bottom < close.bottom : r.left < close.right && r.right > close.left && r.top < close.bottom && r.bottom > close.top)
-          out.add('Close over ' + n.textContent.trim());
-      }
+      for (const why of whole(box,
+        '.hs-mini, .hs-pstat, .hs-tile, .hp-special, .hp-bio, .hs-story, .gm-btn, .hs-book-btn, .gm-modal-title',
+        '.gm-modal-buttons .gm-btn, .hs-name, .hs-class, .hp-frame, .hp-special, .hp-bio, .hs-pstat, .hs-mini, .hs-col, .hs-army-box, .hs-army-section'))
+        out.add(heroes[i].id + ': ' + why + (why.startsWith('scrolls') ? ' with ' + [...h.skills.map((x) => x.id), ...h.feats].join(' ') + '; ' + [...box.querySelectorAll('.hs-top, .hs-top > *, .hs-col')].map((n) => n.className.split(' ').at(-1) + ' ' + n.offsetHeight).join(' ') : ''));
+      const box2 = box.querySelector('.hs-story');
+      if (!box2.textContent.includes(heroes[i].bio) || !box2.textContent.includes(heroes[i].special)) out.add(heroes[i].id + ': no story');
       if (i > 0) {
         window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
         await wait(180);
@@ -1370,11 +1412,131 @@ async function heroSheetFits() {
   })()`);
   check(
     bad.bad.length === 0,
-    `hero sheet: every text whole on ${bad.rounds} heroes${bad.bad.length > 0 ? `; ${bad.bad.slice(0, 8).join(" | ")}` : ""}`,
+    `hero sheet: every text whole on ${bad.rounds} heroes, special and story included${bad.bad.length > 0 ? `; ${bad.bad.slice(0, 8).join(" | ")}` : ""}`,
   );
   await shot("hero-sheet-large");
   await scriptKey("Escape");
   await sleep(300);
+}
+
+/**
+ * The tavern, the meeting and the level-up window with the heroes who have
+ * the most to say (bead bzc.297).
+ */
+async function storyScreens() {
+  const at = await grandTour();
+  const town = JSON.stringify(at.town);
+  for (const n of [1, 2, 3, 5]) {
+    const bad = await evaluate(`(async () => {
+      const whole = ${WHOLE};
+      const heroes = (await ${TALKERS}).slice(0, ${n});
+      const s = structuredClone(window.__bmGame.state());
+      const player = s.players.find((p) => p.id === s.towns[${town}].owner);
+      const base = s.heroes[0];
+      s.heroes = s.heroes.filter((h) => !heroes.some((d) => d.id === h.defId));
+      player.tavern.offer = heroes.slice(0, Math.min(2, ${n} - (${n} > 2 ? 1 : 0))).map((d) => d.id);
+      player.tavern.retreated = heroes.slice(player.tavern.offer.length).map((d, i) => {
+        s.heroes.push({ ...structuredClone(base), id: 'back' + i, defId: d.id, name: d.name, heroClass: d.heroClass, alive: false, x: -1, y: -1, level: 12 });
+        return { heroId: 'back' + i, refreshesLeft: 2 };
+      });
+      const { openTavern } = await import('/src/ui/town-shops.ts');
+      void openTavern({ state: () => s, run: () => false }, ${town}, () => {});
+      const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+      await wait(500);
+      const out = new Set();
+      const box = document.querySelector('.gm-tavern-dialog');
+      if (!box) return ['no tavern'];
+      const look = () => {
+        for (const why of whole(box, '.hp-special, .hp-bio, .gm-tavern-head, .gm-tavern-hero, .gm-btn',
+          '.hp-frame, .gm-tavern-name, .gm-tavern-rank, .hp-special, .hp-bio, .gm-tavern-army, .gm-btn, .gm-tavern-face')) out.add(why);
+        const text = box.textContent;
+        const shown = [...box.querySelectorAll('.gm-tavern-hero')].map((c) => heroes.find((d) => d.id === c.dataset.hero));
+        for (const d of shown) if (!text.includes(d.bio) || !text.includes(d.special)) out.add(d.id + ': no story');
+        return shown.length;
+      };
+      const faces = box.querySelectorAll('.gm-tavern-face').length;
+      if (faces !== (${n} > 3 ? ${n} : 0)) out.add(faces + ' faces');
+      if (look() !== (${n} > 3 ? 1 : ${n})) out.add('wrong number of cards');
+      for (let i = 1; i < faces; i++) {
+        box.querySelectorAll('.gm-tavern-face')[i].click();
+        await wait(200);
+        look();
+        if (box.querySelector('.gm-tavern-hero').dataset.hero !== heroes[i].id) out.add('face ' + i + ' shows another');
+      }
+      return [...out];
+    })()`);
+    check(
+      bad.length === 0,
+      `tavern with ${n}: every text whole${bad.length > 0 ? `; ${bad.slice(0, 8).join(" | ")}` : ""}`,
+    );
+    await shot(`tavern-${n}`);
+    await scriptKey("Escape");
+    await sleep(300);
+  }
+  const meet = await evaluate(`(async () => {
+    const whole = ${WHOLE};
+    const heroes = await ${TALKERS};
+    const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+    const { openMeeting } = await import('/src/ui/meeting.ts');
+    const out = new Set();
+    for (let i = 4; i >= 0; i -= 2) {
+      const s = structuredClone(window.__bmGame.state());
+      const pair = [${JSON.stringify(at.a)}, ${JSON.stringify(at.b)}].map((id) => s.heroes.find((h) => h.id === id));
+      pair.forEach((h, k) => {
+        const d = heroes[i + k];
+        Object.assign(h, { defId: d.id, name: d.name, heroClass: d.heroClass, level: 30, attack: 38, defense: 36, power: 40, lore: 40, mana: 388, mp: 3400, maxMp: 3400 });
+        h.army = ['squire', 'longbowman', 'knight', 'friar', 'skeleton', 'ghoul', 'vampire'].map((creature, n) => ({ creature, count: 1025 + n * 111 }));
+      });
+      void openMeeting({ state: () => s, run: () => false }, pair[0].id, pair[1].id);
+      await wait(500);
+      const box = document.querySelector('.hs-meet-dialog');
+      if (!box) return ['no meeting'];
+      for (const why of whole(box, '.hs-meet-id, .hs-army-count, .hs-army-slot, .gm-btn, .hs-meet-head',
+        '.gm-btn, .hp-frame, .hs-name, .hs-class, .hs-meet-special, .hs-meet-stats, .hs-meet-meters, .hs-army-slot, .hs-meet-items .hs-slot, .hs-meet-items .hs-cell, .hs-meet h3')) out.add(heroes[i].id + ': ' + why);
+      if (i > 0) {
+        window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+        await wait(250);
+      }
+    }
+    return [...out];
+  })()`);
+  check(
+    meet.length === 0,
+    `meeting: every text whole, nothing over another${meet.length > 0 ? `; ${meet.slice(0, 8).join(" | ")}` : ""}`,
+  );
+  await shot("meeting-large");
+  await scriptKey("Escape");
+  await sleep(300);
+  const level = await evaluate(`(async () => {
+    const whole = ${WHOLE};
+    const heroes = await ${TALKERS};
+    const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+    const { levelUpDialog } = await import('/src/ui/hero-screen.ts');
+    const { levelUpOffer } = await import('/src/core/game/index.ts');
+    const out = new Set();
+    for (const [i, d] of heroes.slice(0, 5).entries()) {
+      const s = structuredClone(window.__bmGame.state());
+      const h = s.heroes.find((x) => x.id === ${JSON.stringify(at.a)});
+      Object.assign(h, { defId: d.id, name: d.name, heroClass: d.heroClass, level: 9, pendingLevelUps: 1, levelUpStep: i % 2 === 0 ? 'skill' : 'feat', attack: 38, defense: 36, power: 40, lore: 40 });
+      const offer = levelUpOffer(s, h.id);
+      if (offer === null) continue;
+      void levelUpDialog(s, h, offer);
+      await wait(1100);
+      const box = document.querySelector('.hs-draft-dialog');
+      if (!box) return ['no level-up window'];
+      for (const why of whole(box, '.hs-draft-facts, .hs-draft-intro, .gm-stat, .gm-btn', '.hp-frame, .hs-draft-facts, .hs-draft-intro, .hs-card, .gm-btn')) out.add(d.id + ': ' + why);
+      if (i < 4) {
+        box.querySelector('.gm-modal-buttons .gm-btn').click();
+        await wait(250);
+      }
+    }
+    return [...out];
+  })()`);
+  check(
+    level.length === 0,
+    `level-up window: every text whole${level.length > 0 ? `; ${level.slice(0, 8).join(" | ")}` : ""}`,
+  );
+  await shot("level-up");
 }
 
 /** Spells, or M, while a spell is aimed on the map: only the aim ends. */
@@ -1696,92 +1858,118 @@ async function battleScreen(size) {
  */
 async function skipScreen(size) {
   if (size.touch && size.h > size.w) return;
-  for (const how of ["look", "tap", "held"]) {
-    // Look and tap: the bowmen shoot and the squires are next. Held: the squires
-    // defend, the ogres strike and the bowmen are next.
-    const [first, next] = how === "held" ? ["a0", "a1"] : ["a1", "a0"];
-    await go(`?mute=1&view=battle&scenario=touch&steps=0&active=${first}`);
-    await waitFor("window.__bmBattle", "battle", 30000);
-    await sleep(2800);
-    if (how !== "held") {
-      const ogres = await battle("state().stacks.find((x) => x.id === 'd0')");
-      const at = await hexPoint(ogres.hex.col, ogres.hex.row);
-      await press(size, at);
-      if (size.touch) await press(size, at, 60);
-    } else await scriptKey("d");
-    await waitFor(
-      `window.__bmBattle.animating() && window.__bmBattle.state().activeStackId === '${next}'`,
-      `an animation before ${next}`,
-      8000,
+  for (const how of ["look", "tap", "held"]) await skipScene(size, how);
+}
+
+/** One scene of skipScreen. */
+async function skipScene(size, how) {
+  // Look and tap: the bowmen shoot and the squires are next. Held: the squires
+  // defend, the ogres strike and the bowmen are next.
+  const [first, next] = how === "held" ? ["a0", "a1"] : ["a1", "a0"];
+  await go(`?mute=1&view=battle&scenario=touch&steps=0&active=${first}`);
+  await waitFor("window.__bmBattle", "battle", 30000);
+  await sleep(2800);
+  // On a busy machine the short animation can end before the press arrives,
+  // so it plays eight times as long here; only a skip ends it early.
+  await evaluate(`(async () => {
+    const { Animator } = await import('/src/ui/battle/animate.ts');
+    const tween = Animator.prototype.tween;
+    Animator.prototype.tween = function (ms, step) {
+      return tween.call(this, ms * 8, step);
+    };
+  })()`);
+  if (how !== "held") {
+    const ogres = await battle("state().stacks.find((x) => x.id === 'd0')");
+    const at = await hexPoint(ogres.hex.col, ogres.hex.row);
+    if (size.touch) await press(size, at);
+    await press(size, at, 0);
+  } else await scriptKey("d");
+  // Watched frame by frame: the animation is short, the press must be in it.
+  const seen = await evaluate(`new Promise((done) => {
+    const b = window.__bmBattle;
+    const t0 = performance.now();
+    const look = () => {
+      if (b.animating() && b.state().activeStackId === '${next}') done(true);
+      else if (performance.now() - t0 > 8000) done(false);
+      else requestAnimationFrame(look);
+    };
+    look();
+  })`);
+  if (!seen)
+    throw new Error(`timed out waiting for an animation before ${next}`);
+  if (how === "look") {
+    const text = await evaluate(
+      "document.querySelector('.bm-status-text').textContent",
     );
-    if (how === "look") {
-      const text = await evaluate(
-        "document.querySelector('.bm-status-text').textContent",
-      );
-      check(
-        size.touch
-          ? text === "Wait for the animation (tap skips it)"
-          : text === "Wait for the animation (click or Space skips it)",
-        `the hint during an animation: "${text}"`,
-      );
-      await shot("battle-animation");
-      continue;
-    }
-    const mv = (await legal()).find((a) => a.type === "move");
-    const p = await hexPoint(mv.to.col, mv.to.row);
-    const before = JSON.stringify(await battle("state()"));
-    const playing = await battle("animating()");
-    if (how === "tap") await press(size, p, 60);
-    else {
-      // The animation ends (here by Space) under the finger or the button.
-      if (size.touch) await touchAt("touchStart", [[p.x, p.y]]);
-      else {
-        await mouseMove(p.x, p.y, 30);
-        await send("Input.dispatchMouseEvent", {
-          type: "mousePressed",
-          x: p.x,
-          y: p.y,
-          button: "left",
-          buttons: 1,
-          clickCount: 1,
-        });
-      }
-      await scriptKey(" ");
-      await sleep(80);
-      if (size.touch) await touchAt("touchEnd", []);
-      else
-        await send("Input.dispatchMouseEvent", {
-          type: "mouseReleased",
-          x: p.x,
-          y: p.y,
-          button: "left",
-          clickCount: 1,
-        });
-      await sleep(60);
-    }
-    const over = !(await battle("animating()"));
-    await sleep(500);
-    const quiet = await evaluate(
-      "(document.querySelector('.bm-info')?.hidden ?? true) && window.__bmBattle.armed() === null",
-    );
-    check(
-      playing &&
-        over &&
-        quiet &&
-        JSON.stringify(await battle("state()")) === before,
-      how === "tap"
-        ? "a press during an animation skips it, gives no order and opens no card"
-        : "a press that outlives the animation gives no order",
-    );
-    // The next press is an order again (by finger, its preview).
-    await press(size, p, 600);
     check(
       size.touch
-        ? (await battle("armed()"))?.startsWith("move:")
-        : JSON.stringify(await battle("state()")) !== before,
-      "the next press counts again",
+        ? text === "Wait for the animation (tap skips it)"
+        : text === "Wait for the animation (click or Space skips it)",
+      `the hint during an animation: "${text}"`,
     );
+    await shot("battle-animation");
+    return;
   }
+  const mv = (await legal()).find((a) => a.type === "move");
+  const p = await hexPoint(mv.to.col, mv.to.row);
+  const before = JSON.stringify(await battle("state()"));
+  await evaluate(`(() => {
+      window.__pressPlaying = null;
+      addEventListener("pointerdown", () => {
+        window.__pressPlaying = window.__bmBattle.animating();
+      }, { capture: true, once: true });
+    })()`);
+  if (how === "tap") await press(size, p, 60);
+  else {
+    // The animation ends (here by Space) under the finger or the button.
+    if (size.touch) await touchAt("touchStart", [[p.x, p.y]]);
+    else {
+      await mouseMove(p.x, p.y, 30);
+      await send("Input.dispatchMouseEvent", {
+        type: "mousePressed",
+        x: p.x,
+        y: p.y,
+        button: "left",
+        buttons: 1,
+        clickCount: 1,
+      });
+    }
+    await scriptKey(" ");
+    await sleep(80);
+    if (size.touch) await touchAt("touchEnd", []);
+    else
+      await send("Input.dispatchMouseEvent", {
+        type: "mouseReleased",
+        x: p.x,
+        y: p.y,
+        button: "left",
+        clickCount: 1,
+      });
+    await sleep(60);
+  }
+  const over = !(await battle("animating()"));
+  const playing = await evaluate("window.__pressPlaying");
+  await sleep(500);
+  const quiet = await evaluate(
+    "(document.querySelector('.bm-info')?.hidden ?? true) && window.__bmBattle.armed() === null",
+  );
+  check(
+    playing &&
+      over &&
+      quiet &&
+      JSON.stringify(await battle("state()")) === before,
+    how === "tap"
+      ? "a press during an animation skips it, gives no order and opens no card"
+      : "a press that outlives the animation gives no order",
+  );
+  // The next press is an order again (by finger, its preview).
+  await press(size, p, 600);
+  check(
+    size.touch
+      ? (await battle("armed()"))?.startsWith("move:")
+      : JSON.stringify(await battle("state()")) !== before,
+    "the next press counts again",
+  );
 }
 
 /** Spells in battle while a hero spell is aimed: only the aim ends. */
@@ -1875,6 +2063,7 @@ try {
         await freshTab(size);
         await splitScreens(size);
         await heroSheetFits();
+        await storyScreens();
         await aimCancel(size);
       }
       if (only.includes("battle")) {

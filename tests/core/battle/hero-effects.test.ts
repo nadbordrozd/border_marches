@@ -105,7 +105,7 @@ describe("hero modifiers in battle", () => {
       hexesMoved: 0,
     });
     expect(b.attackModifiers).toContainEqual(
-      expect.objectContaining({ label: "Specialty", amount: 2 }),
+      expect.objectContaining({ label: "Long Shot", amount: 2 }),
     );
     const a0 = state.stacks.find((x) => x.id === "a0")!;
     expect(a0.creature.speed).toBe(5); // squires unchanged at 5
