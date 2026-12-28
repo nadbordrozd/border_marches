@@ -110,16 +110,18 @@ const startTowns = (map: GameMap): MapObject[] =>
  * tier and strength with a map-wide penalty on repeats, and every guard
  * class and attrition factor raised, BALANCE.md 21: only guard creatures,
  * tiers, counts and fight values, bank guards and neutral garrisons
- * changed; cells and placements are the same).
+ * changed; cells and placements are the same), and by bead bzc.294 (chests
+ * give 1000 XP, rich ones 2000, were 750 and 1500: only those numbers
+ * changed; with the old ones the bzc.261 pins hold).
  */
 const DRY: Record<string, string> = {
-  "S:1": "e0d73790",
-  "S:2": "f2ad7161",
-  "S:3": "241aef14",
-  "M:1": "afa402e0",
-  "M:2": "55449951",
-  "M:3": "ffeedc3e",
-  "L:1": "c25c2ef8",
+  "S:1": "7e88e96d",
+  "S:2": "fc5345d4",
+  "S:3": "497b288d",
+  "M:1": "ec0fd22f",
+  "M:2": "0305d6db",
+  "M:3": "e549e01d",
+  "L:1": "7a7788d8",
 };
 
 describe(

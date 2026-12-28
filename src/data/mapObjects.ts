@@ -25,6 +25,7 @@ import {
   type ObjectTypeDef,
   type ObjectTypeId,
 } from "./objectTypes.ts";
+import { CHEST } from "./economy.ts";
 import { SEA_OBJECT_TYPE_IDS } from "./sea-objects.ts";
 
 /** Kinds of zone the generator lays out. */
@@ -258,7 +259,12 @@ export const MAP_OBJECT_ROWS: readonly MapObjectRow[] = [
     visit: "any",
     weights: { start: 2, middle: 3, town: 3, hold: 3 },
     guard: "auto",
-    data: { resource: "gold", amount: 1000, chest: true, xp: 750 },
+    data: {
+      resource: "gold",
+      amount: CHEST.gold,
+      chest: true,
+      xp: CHEST.xp,
+    },
   },
   ...OBJECT_TYPE_IDS.map((t) => OBJECT_TYPES[t])
     .filter((d) => d.weight > 0 && !TABLE_ROWS_DONE.has(d.id))

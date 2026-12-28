@@ -15,12 +15,13 @@ export const ARMY_SLOTS = 7;
 
 /**
  * Total XP needed for level L (RULES_V2 3.2, ECONOMY.md 9):
- * 100 x (L - 1) x (L + 20), so level 2 needs 2200 and each level costs
- * 200 more than the one before. No cap. (Bead bzc.262: was
- * 100 x (L - 1) x (L + 2), several levels in the first two days.)
+ * 0 at level 1, else 100 x (L - 1) x (L + 20) - 1200. Level 2 needs 1000,
+ * what a treasure chest gives (economy.ts CHEST); level 3 costs 2400 and
+ * each later level 200 more than the one before. No cap. (Bead bzc.294 took
+ * the 1200 off: the first level at 2200 came too late.)
  */
 export function xpCurve(level: number): number {
-  return 100 * (level - 1) * (level + 20);
+  return level <= 1 ? 0 : 100 * (level - 1) * (level + 20) - 1200;
 }
 
 /** Sight radius in cells (RULES_V2 3.9); skills and items add to it. */

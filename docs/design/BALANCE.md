@@ -2250,6 +2250,13 @@ gives 2300-2800 against the table's 2900, and week 3 (a valuable guard,
 about 2000, a rich one and a near one) about 3900 against 4200: within the
 estimate's precision, so the later rows stand.
 
+The levels in that paragraph are of the curve before bead bzc.262. On bead
+bzc.294's (1000 XP for level 2, 3400 for level 3, 6000 for level 4;
+[ECONOMY.md section 9](ECONOMY.md#9-experience-curve)) and a chest of 1000
+XP, the same 1800 XP from week 1's guards is level 2, and so is 2800
+with one chest taken as XP. ECONOMY 9.4 has the pace by day at the guard
+XP of section 21.
+
 ### 19.5 How the runs were made
 
 5868 battles in all, no whole-game or AI-against-AI runs: the harness's new

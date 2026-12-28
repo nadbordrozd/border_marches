@@ -813,13 +813,15 @@ stats sum to 6, with Power and Lore each at least 1.
 The total XP needed for level L is
 
 ```text
-XP(L) = 100 x (L - 1) x (L + 20)
+XP(1) = 0;  XP(L) = 100 x (L - 1) x (L + 20) - 1200 for L >= 2
 ```
 
-so level 2 needs 2200, level 3 needs 4600, level 10 needs 27,000, level
-15 needs 49,000 and level 20 needs 76,000; each level costs 200 XP more
-than the one before. Bead bzc.262 set it (it was 100 x (L - 1) x (L + 2),
-which gave several levels in the first two days). This replaces the MVP
+so level 2 needs 1000, level 3 needs 3400, level 10 needs 25,800, level
+15 needs 47,800 and level 20 needs 74,800; level 3 costs 2400 and each
+later level 200 XP more than the one before. A treasure chest taken as
+experience gives 1000: a new hero's first chest is its first level, and
+three chests alone are not its second. Bead bzc.294 set it (bead bzc.262's
+had no - 1200, so the first level at 2200 came too late). This replaces the MVP
 table of GAME_DESIGN 6.1; the reasoning, the measured XP supply and the
 pace against feats are in
 [ECONOMY.md section 9](ECONOMY.md#9-experience-curve). There is no level

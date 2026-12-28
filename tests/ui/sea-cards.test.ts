@@ -131,7 +131,7 @@ describe("sea object cards (bzc.151)", () => {
   it("a Sea Chest is pictured as itself with its offer", () => {
     const c = card(world(), 6, 9);
     expect(c.title).toBe("Sea Chest");
-    expect(textOf(c)).toMatch(/1500 gold or 1000 experience/);
+    expect(textOf(c)).toMatch(/1500 gold or 1500 experience/);
     expect(c.picture?.key).toBe(artFor("sea-chest")?.asset.key);
   });
 

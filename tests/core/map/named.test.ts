@@ -45,6 +45,7 @@ import { isMystery } from "../../../src/core/map/mystery.ts";
 import { tierClassOf } from "../../../src/core/map/artifact-tiers.ts";
 import { guardHolding, toughenedFv } from "../../../src/core/map/guard-roll.ts";
 import { CANDY_SITES } from "../../../src/core/map/gen/candy.ts";
+import { CHEST, RICH_CHEST } from "../../../src/data/economy.ts";
 import { WINTER_SITES } from "../../../src/core/map/gen/objects.ts";
 import { SWAMP_SITES } from "../../../src/core/map/gen/swamp.ts";
 import { VOLCANIC_SITES } from "../../../src/core/map/gen/volcanic.ts";
@@ -165,6 +166,9 @@ const SNAPSHOT: Record<
     towns: Array<[string, number, number, string | null]>;
   }
 > = {
+  // Bead bzc.294: chests give 1000 XP (rich 2000, Sea Chest 1500; were 750,
+  // 1500, 1000), so every pin moved by those numbers alone: with the old
+  // amounts put back every fingerprint is the one pinned before.
   // Bead bzc.117: the Candy Kingdom joined the outpost pool, the neutral
   // town factions and the artifact pool (the Flypaper Ribbon), so every
   // base moved: outposts' creatures, neutral town factions and loose
@@ -253,10 +257,10 @@ const SNAPSHOT: Record<
   // guard's statement names its start (`home`); nothing placed moved and
   // the object counts hold.
   "keepers-toll": {
-    base: "39c86d7a",
+    base: "a1d9fd64",
     // Bead bzc.110: buildings moved out of the ways (the oasis that had
     // no room removed by an edit).
-    built: "ca86d151",
+    built: "42e5e1a7",
     objects: 380,
     towns: [
       ["town-1", 7, 7, null],
@@ -267,10 +271,10 @@ const SNAPSHOT: Record<
     ],
   },
   "hourglass-marches": {
-    base: "1a5776a8",
+    base: "2c6f67bc",
     // Bead bzc.110: buildings moved out of the ways. Bead bzc.249: fourteen
     // site guards by the two northern starts (the fill makes room).
-    built: "28550927",
+    built: "8ae03cff",
     objects: 779,
     towns: [
       ["town-1", 30, 60, null],
@@ -285,14 +289,14 @@ const SNAPSHOT: Record<
   // Bead bzc.102: the Ninefold Landfall is generated with the map
   // composition (treasure clusters, clearings, ponds) and re-authored.
   "ninefold-landfall": {
-    base: "9a6ebd1a",
+    base: "e0792aa7",
     // Bead bzc.110: buildings moved out of the ways. Bead bzc.125: the
     // lava fields' own decorations and props, and an Infernal Forge, a
     // Brimstone Pit and a Shrine of Embers added by the edits in place of
     // two learning stones (the base is unchanged). Bead bzc.183: lava lakes
     // and streams on the volcanic ground (here and on the Folly). Bead
     // bzc.249: seventeen site guards by the Realm and the Restless.
-    built: "62d2a37c",
+    built: "e56a9eae",
     objects: 917,
     towns: [
       ["town-1", 62, 59, null],
@@ -308,8 +312,8 @@ const SNAPSHOT: Record<
   // bzc.135: its base moved only by the seeded faction of Compass Rose
   // (town-5, undead to humans), which its edits pin to humans.
   "cartographers-folly": {
-    base: "022193d5",
-    built: "33c4d210",
+    base: "7a815fe2",
+    built: "00ecf5d8",
     objects: 831,
     towns: [
       ["town-1", 59, 8, null],
@@ -331,8 +335,8 @@ const SNAPSHOT: Record<
   // same places) and the drift is 2.5 times as thick and closer-set (twelve
   // objects more).
   "saltglass-isles": {
-    base: "c927b3ad",
-    built: "2695a194",
+    base: "f4f02201",
+    built: "718b06b7",
     objects: 520,
     towns: [
       ["town-1", 16, 18, null],
@@ -351,8 +355,8 @@ const SNAPSHOT: Record<
   // or more from every start (six objects more). Bead bzc.249: 21 site
   // guards by the Realm and the Candy Kingdom.
   "tenfold-shore": {
-    base: "db66c6b0",
-    built: "aa985a8f",
+    base: "797c058b",
+    built: "1817be3b",
     objects: 1295,
     towns: [
       ["town-1", 20, 33, null],
@@ -370,8 +374,8 @@ const SNAPSHOT: Record<
   // its ragged coast and own zone warp (MapChart.warp, opt-in), seed 37.
   // Bead bzc.249: twelve site guards, nine by the western start.
   "quartered-crown": {
-    base: "d44bb74d",
-    built: "38c3024e",
+    base: "a124d175",
+    built: "9e929b50",
     objects: 1162,
     towns: [
       ["town-1", 53, 21, null],
@@ -389,8 +393,8 @@ const SNAPSHOT: Record<
   },
   // The demo map (bead bzc.289), tested in tests/ui/grand-tour.test.ts.
   "grand-tour": {
-    base: "4badb0b4",
-    built: "086c8026",
+    base: "2071f886",
+    built: "522bdd76",
     objects: 150,
     towns: [
       ["town-1", 22, 34, "Oathmere"],
@@ -495,6 +499,17 @@ describe("named maps", { timeout: HEAVY_TIMEOUT }, () => {
           .filter((o) => o.kind === "town")
           .map((o) => [o.id, o.x, o.y, o.data["name"] ?? null]),
       ).toEqual(want?.towns);
+    }
+  });
+
+  it("pins no chest's experience but an ordinary or a rich one's (bzc.294)", () => {
+    for (const m of NAMED_MAPS) {
+      for (const o of mapOf(m.id).objects) {
+        if (o.data["chest"] !== true || o.data["xp"] === undefined) continue;
+        expect([CHEST.xp, RICH_CHEST.xp], `${m.id} ${o.id}`).toContain(
+          o.data["xp"],
+        );
+      }
     }
   });
 

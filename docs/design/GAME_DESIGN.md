@@ -118,12 +118,12 @@ may take the militia along instead.
 ### 6.1 Experience and levels
 
 XP gained in a battle = the total HP of enemy creatures killed (count killed x
-creature HP). A treasure chest can also give 750 XP
+creature HP). A treasure chest can also give 1000 XP
 ([ECONOMY.md](ECONOMY.md#5-pickups)).
 
 The total XP needed for each level is the rule of
 [RULES_V2.md section 3.2](RULES_V2.md#32-experience-and-levels):
-XP(L) = 100 x (L - 1) x (L + 20) (bead bzc.262). It replaces the MVP table
+XP(L) = 100 x (L - 1) x (L + 20) - 1200 from level 2 (bead bzc.294). It replaces the MVP table
 that stood here.
 
 On each level gained, the player picks one of two offers: **+1 Attack** or
@@ -189,7 +189,7 @@ extra cost. Lava does no damage. See
 | Neutral stack  | **Zone of control** (Heroes III style): a hero that enters any of the 8 cells around a neutral stack ends its move there and the stack attacks. Clicking a stack moves the hero next to it and attacks. Paths never pass through a guarded cell except as their last step. On a naval map the zone covers only cells of the stack's own element, sea or land (NAVAL 2.7). |
 | Mine           | Visiting flags it for the player; it pays daily from the next day ([ECONOMY.md](ECONOMY.md#4-mines)). Flags cannot be lost in the MVP.                                                                                                                                                                                                                                    |
 | Pickup         | A hero next to it takes it and it leaves the map; until then it blocks its cell (superseded by [RULES_V2 5.6](RULES_V2.md#56-mines-dwellings-and-flags)).                                                                                                                                                                                                                 |
-| Treasure chest | A pickup: taking it asks 1000 gold or 750 XP.                                                                                                                                                                                                                                                                                                                             |
+| Treasure chest | A pickup: taking it asks 1000 gold or 1000 XP.                                                                                                                                                                                                                                                                                                                            |
 | Own town       | Visiting opens the town screen (build, recruit, swap armies).                                                                                                                                                                                                                                                                                                             |
 | Warlord's Hold | Visiting starts the battle against its garrison.                                                                                                                                                                                                                                                                                                                          |
 

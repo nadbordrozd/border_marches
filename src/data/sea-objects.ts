@@ -86,7 +86,7 @@ export const FERRY_MP = 300;
  * A Sea Chest (NAVAL 5.6): gold or experience; the rich chest of rings 2-3
  * holds a Trinket and this much gold.
  */
-export const SEA_CHEST = { gold: 1500, xp: 1000, richGold: 500 } as const;
+export const SEA_CHEST = { gold: 1500, xp: 1500, richGold: 500 } as const;
 
 /** A Castaway's experience when the army has no room for the strays. */
 export const CASTAWAY_XP = 1000;

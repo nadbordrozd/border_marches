@@ -99,7 +99,7 @@ import {
 } from "./forge.ts";
 import { maxMana, schoolRank, vowRestrictions } from "./effects.ts";
 import { dockOccupant } from "./harbour.ts";
-import { gainXp, skillBarred, vowBarsCreature } from "./hero.ts";
+import { gainXp, skillBarred, vowBarsCreature, xpToLevel } from "./hero.ts";
 import {
   addShip,
   isAfloat,
@@ -109,7 +109,6 @@ import {
   shipOfHero,
 } from "./naval.ts";
 import { heroByDef, newHeroState, startingArmy } from "./players.ts";
-import { xpForLevel } from "./progression.ts";
 import { canAfford, subtractResources } from "./resources.ts";
 import {
   gateOpen,
@@ -1459,7 +1458,7 @@ export function visitSite(
         return null;
       }
       markUsed(state, obj, hero);
-      gainXp(hero, Math.max(0, xpForLevel(hero.level + 1) - hero.xp), events);
+      gainXp(hero, xpToLevel(hero, hero.level + 1), events);
       say(events, hero, obj, "Tree of Knowledge: the hero gains a level.");
       return null;
     }
@@ -2343,7 +2342,7 @@ function freePrisoner(
   }
   const level = num(obj, "level", 3);
   if (freed.level < level) {
-    gainXp(freed, Math.max(0, xpForLevel(level) - freed.xp), events);
+    gainXp(freed, xpToLevel(freed, level), events);
   }
   freed.mp = 0;
   markUsed(state, obj, hero);
@@ -2486,7 +2485,7 @@ export function useSite(
       const price = (obj.data["price"] as ResourceAmounts | undefined) ?? {};
       player.resources = subtractResources(player.resources, price);
       markUsed(next, obj, hero);
-      gainXp(hero, Math.max(0, xpForLevel(hero.level + 1) - hero.xp), events);
+      gainXp(hero, xpToLevel(hero, hero.level + 1), events);
       say(events, hero, obj, "Tree of Knowledge: the hero gains a level.");
       break;
     }

@@ -68,9 +68,16 @@ export const PICKUPS: Readonly<Record<ResourceId, PickupDef>> = {
 
 /**
  * Treasure chest: a pickup map object with `data.chest === true` (no
- * resource). The player chooses gold or experience.
+ * resource). The player chooses gold or experience: enough for a new
+ * hero's first level (hero.ts xpCurve; bead bzc.294, was 750).
  */
-export const CHEST = { name: "Treasure chest", gold: 1000, xp: 750 } as const;
+export const CHEST = { name: "Treasure chest", gold: 1000, xp: 1000 } as const;
+
+/** The rich treasure chest of rings 2-3: twice an ordinary one. */
+export const RICH_CHEST = {
+  gold: 2 * CHEST.gold,
+  xp: 2 * CHEST.xp,
+} as const;
 
 /** Marketplace prices in gold (ECONOMY.md section 7). Gold itself is 1. */
 export const MARKET_BUY_PRICE: Readonly<Record<ResourceId, number>> = {

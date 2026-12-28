@@ -127,12 +127,12 @@ describe("hero sheet other numbers", () => {
   it("shows experience with its progress to the next level", () => {
     const { h } = game();
     h.level = 2;
-    // Level 2 at 2200, level 3 at 4600 (bead bzc.262's curve).
-    h.xp = 3400;
+    // Level 2 at 1000, level 3 at 3400 (bead bzc.294's curve).
+    h.xp = 1700;
     const xp = otherStatViews(h).find((v) => v.icon === "experience");
-    expect(xp?.value).toBe("3400");
-    expect(xp?.pct).toBeCloseTo((1200 / 2400) * 100);
-    expect(cardText(xp?.card())).toContain("Level 3 at 4600: 1200 to go.");
+    expect(xp?.value).toBe("1700");
+    expect(xp?.pct).toBeCloseTo((700 / 2400) * 100);
+    expect(cardText(xp?.card())).toContain("Level 3 at 3400: 1700 to go.");
   });
 
   it("writes morale and luck signed, with their rule in the card", () => {

@@ -705,7 +705,7 @@ describe("the sea pickups (NAVAL 5.6)", () => {
     expect(isAfloat(r.state, hero(r.state))).toBe(true);
   });
 
-  it("a Sea Chest offers 1500 gold or 1000 experience", () => {
+  it("a Sea Chest offers 1500 gold or 1500 experience", () => {
     let s = game([], [site("chest", "sea-chest", 9, 6), boat("b", 8, 6)]);
     s = afloat(s, 8, 6);
     const a = step(s, [9, 6]);
@@ -720,7 +720,8 @@ describe("the sea pickups (NAVAL 5.6)", () => {
     expect(g.collected).toContain("chest");
     const xp = hero(a.state).xp;
     const x = ok(takeChest(a.state, "hero-0", "chest", "xp")).state;
-    expect(hero(x).xp).toBe(xp + 1000);
+    // Gold for gold, like the land chest (bead bzc.294; was 1000).
+    expect(hero(x).xp).toBe(xp + 1500);
   });
 
   it("a rich Sea Chest gives its Trinket and 500 gold", () => {

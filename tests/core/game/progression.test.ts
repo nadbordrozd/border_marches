@@ -12,6 +12,13 @@ import {
   weeklyGrowth,
   xpForLevel,
 } from "../../../src/core/game/index.ts";
+import { xpPercent } from "../../../src/core/game/effects.ts";
+import { gainXp, xpToLevel } from "../../../src/core/game/hero.ts";
+import { newHeroState } from "../../../src/core/game/players.ts";
+import type { HeroState } from "../../../src/core/game/types.ts";
+import { CHEST, RICH_CHEST } from "../../../src/data/economy.ts";
+import { HERO_ROSTER } from "../../../src/data/players.ts";
+import { SEA_CHEST } from "../../../src/data/sea-objects.ts";
 
 describe("calendar", () => {
   it("counts 7-day weeks and 4-week months from day 1", () => {
@@ -43,31 +50,74 @@ describe("calendar", () => {
 
 describe("experience", () => {
   it("has the documented thresholds", () => {
-    // RULES_V2 3.2 / ECONOMY 9: 100 x (L - 1) x (L + 20) (bead bzc.262:
-    // was 100 x (L - 1) x (L + 2), several levels in the first two days).
+    // RULES_V2 3.2 / ECONOMY 9: 100 x (L - 1) x (L + 20) - 1200 from level 2
+    // (bead bzc.294 took the 1200 off: the first level came too late).
     expect([1, 2, 3, 4, 10, 15, 20].map(xpForLevel)).toEqual([
-      0, 2200, 4600, 7200, 27_000, 49_000, 76_000,
+      0, 1000, 3400, 6000, 25_800, 47_800, 74_800,
     ]);
-    expect(xpForLevel(30)).toBe(145_000);
-    // Each level costs 200 more than the one before.
-    for (let l = 3; l <= 40; l++) {
-      expect(
-        xpForLevel(l) -
-          xpForLevel(l - 1) -
-          (xpForLevel(l - 1) - xpForLevel(l - 2)),
-      ).toBe(200);
-    }
+    expect(xpForLevel(30)).toBe(143_800);
+    // Level 2 costs 1000, level 3 2400, then each 200 more than the last.
+    const cost = (l: number): number => xpForLevel(l) - xpForLevel(l - 1);
+    expect([2, 3, 4, 5, 6].map(cost)).toEqual([1000, 2400, 2600, 2800, 3000]);
+    for (let l = 4; l <= 40; l++) expect(cost(l) - cost(l - 1)).toBe(200);
   });
 
   it("maps XP to levels at the exact thresholds", () => {
     expect(levelForXp(0)).toBe(1);
-    // The new curve's thresholds (bead bzc.262).
-    expect(levelForXp(2199)).toBe(1);
-    expect(levelForXp(2200)).toBe(2);
-    expect(levelForXp(4599)).toBe(2);
-    expect(levelForXp(4600)).toBe(3);
-    expect(levelForXp(48_999)).toBe(14);
-    expect(levelForXp(49_000)).toBe(15);
+    // The new curve's thresholds (bead bzc.294).
+    expect(levelForXp(999)).toBe(1);
+    expect(levelForXp(1000)).toBe(2);
+    expect(levelForXp(3399)).toBe(2);
+    expect(levelForXp(3400)).toBe(3);
+    expect(levelForXp(47_799)).toBe(14);
+    expect(levelForXp(47_800)).toBe(15);
+  });
+});
+
+describe("the first chest (bead bzc.294)", () => {
+  it("is worth exactly the first level, and three are not worth the second", () => {
+    expect(levelForXp(CHEST.xp)).toBe(2);
+    expect(levelForXp(CHEST.xp - 1)).toBe(1);
+    expect(levelForXp(3 * CHEST.xp)).toBe(2);
+  });
+
+  it("of any kind gives a new hero one level, even with +20% experience", () => {
+    for (const c of [CHEST, RICH_CHEST, SEA_CHEST]) {
+      for (const rank of [0, 2]) {
+        const h = newHeroState("h", HERO_ROSTER[0]!, 0, 0, 0);
+        h.skills = rank === 0 ? [] : [{ id: "quick-study", rank }];
+        expect(xpPercent(h)).toBe(10 * rank);
+        gainXp(h, c.xp, []);
+        expect(h).toMatchObject({ level: 2, pendingLevelUps: 1 });
+      }
+    }
+  });
+});
+
+describe("a hero saved on the curve before bead bzc.294", () => {
+  const saved = (level: number, xp: number): HeroState => {
+    const def = HERO_ROSTER[0]!;
+    return { ...newHeroState("h", def, 0, 0, 0), level, xp };
+  };
+  const old = (l: number): number => 100 * (l - 1) * (l + 20);
+
+  it("never loses a level, and each level it gains waits for its choice", () => {
+    for (let l = 1; l <= 30; l++) {
+      for (const xp of [old(l), old(l + 1) - 1]) {
+        const h = saved(l, xp);
+        gainXp(h, 1, []);
+        expect(h.level).toBe(Math.max(l, levelForXp(xp + 1)));
+        expect(h.pendingLevelUps).toBe(h.level - l);
+        expect(h.level - l).toBeLessThanOrEqual(1);
+      }
+    }
+  });
+
+  it("still needs XP for a level it has the XP of, so a Tree gives it", () => {
+    // 4500 XP was level 2; the new curve puts level 3 at 3400.
+    expect(xpToLevel(saved(2, 4500), 3)).toBe(1);
+    // 49,000 XP was level 15; the new curve puts level 16 at 52,800.
+    expect(xpToLevel(saved(15, 49_000), 16)).toBe(3800);
   });
 });
 

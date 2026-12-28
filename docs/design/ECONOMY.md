@@ -93,13 +93,13 @@ Taken from a next cell (the pile blocks its own cell until then;
 fixed by the map seed when the map is generated (shown before pickup on
 hover).
 
-| Pickup           | Amount                                  | Start region target              |
-| ---------------- | --------------------------------------- | -------------------------------- |
-| Wood pile        | 5-10 wood                               | 3-4 within 1 day of the town     |
-| Ore pile         | 3-6 ore                                 | 1-2 within 1 day                 |
-| Essence crystals | 2-4 essence                             | 1 within 1 day, more further out |
-| Gold pile        | 300-800 gold, in steps of 100           | 2-3 within 1 day                 |
-| Treasure chest   | The player chooses: 1000 gold or 750 XP | 1 within 1 day                   |
+| Pickup           | Amount                                   | Start region target              |
+| ---------------- | ---------------------------------------- | -------------------------------- |
+| Wood pile        | 5-10 wood                                | 3-4 within 1 day of the town     |
+| Ore pile         | 3-6 ore                                  | 1-2 within 1 day                 |
+| Essence crystals | 2-4 essence                              | 1 within 1 day, more further out |
+| Gold pile        | 300-800 gold, in steps of 100            | 2-3 within 1 day                 |
+| Treasure chest   | The player chooses: 1000 gold or 1000 XP | 1 within 1 day                   |
 
 ## 6. Buildings every town shares
 
@@ -396,31 +396,56 @@ this section records why. Feats come every third level, so the curve sets
 how many a hero drafts in a game; the target is level 14 to 15 and five
 feats by the end of week 8.
 
-**The table** (bead bzc.262). Total XP needed for level L:
+**The table** (bead bzc.294). Total XP needed for level L:
 
 ```text
-XP(L) = 100 x (L - 1) x (L + 20)
+XP(1) = 0
+XP(L) = 100 x (L - 1) x (L + 20) - 1200   for L >= 2
 ```
 
-| Level |     XP |     | Level |     XP |     | Level |      XP |
-| ----: | -----: | --- | ----: | -----: | --- | ----: | ------: |
-|     2 |   2200 |     |     9 | 23,200 |     |    16 |  54,000 |
-|     3 |   4600 |     |    10 | 27,000 |     |    17 |  59,200 |
-|     4 |   7200 |     |    11 | 31,000 |     |    18 |  64,600 |
-|     5 | 10,000 |     |    12 | 35,200 |     |    19 |  70,200 |
-|     6 | 13,000 |     |    13 | 39,600 |     |    20 |  76,000 |
-|     7 | 16,200 |     |    14 | 44,200 |     |    25 | 108,000 |
-|     8 | 19,600 |     |    15 | 49,000 |     |    30 | 145,000 |
+| Level |      XP | This level costs | XP before bzc.294 | It cost |
+| ----: | ------: | ---------------: | ----------------: | ------: |
+|     2 |    1000 |             1000 |              2200 |    2200 |
+|     3 |    3400 |             2400 |              4600 |    2400 |
+|     4 |    6000 |             2600 |              7200 |    2600 |
+|     5 |    8800 |             2800 |            10,000 |    2800 |
+|     6 |  11,800 |             3000 |            13,000 |    3000 |
+|     7 |  15,000 |             3200 |            16,200 |    3200 |
+|     8 |  18,400 |             3400 |            19,600 |    3400 |
+|     9 |  22,000 |             3600 |            23,200 |    3600 |
+|    10 |  25,800 |             3800 |            27,000 |    3800 |
+|    11 |  29,800 |             4000 |            31,000 |    4000 |
+|    12 |  34,000 |             4200 |            35,200 |    4200 |
+|    13 |  38,400 |             4400 |            39,600 |    4400 |
+|    14 |  43,000 |             4600 |            44,200 |    4600 |
+|    15 |  47,800 |             4800 |            49,000 |    4800 |
+|    16 |  52,800 |             5000 |            54,000 |    5000 |
+|    17 |  58,000 |             5200 |            59,200 |    5200 |
+|    18 |  63,400 |             5400 |            64,600 |    5400 |
+|    19 |  69,000 |             5600 |            70,200 |    5600 |
+|    20 |  74,800 |             5800 |            76,000 |    5800 |
+|    25 | 106,800 |             6800 |           108,000 |    6800 |
+|    30 | 143,800 |             7800 |           145,000 |    7800 |
 
-Level 2 costs 2200 and each level costs 200 XP more than the one before
-(2400 for level 3, 2600 for level 4): the old formula's shape with every
-level 1800 XP dearer (it is 100 x (L - 1) x (L + 2) + 1800 x (L - 1)).
-There is no cap and no change of formula at any level.
+Level 2 costs 1000, exactly a treasure chest taken as experience; level 3
+costs 2400 and each later level 200 XP more than the one before. It is bead
+bzc.262's table with 1200 XP off the first level, and every later level
+costs what it did. There is no cap and no other change of formula.
 
-### 9.1 Why it changed
+### 9.1 Why it changed, twice
 
-The user (bead bzc.262): "the level progression is too fast. I'm getting
-multiple level ups in the first 2 days. too much". The old table,
+Bead bzc.294, the user: "level progression should be such that collecting
+the first chest and taking exp should level you up 1 level. Then it gets
+gradually slower but I feel that first level up took too long. Maybe the
+exp from a chest was too low too". Under bead bzc.262's table level 2 was
+2200 XP, three chests of 750. Now the chest gives 1000 XP and level 2 costs
+1000; three chests (3000) stay at level 2, and the later levels keep their
+costs. Rejected: 200 x (L - 1) x (L + 3) (1000, 2400, 4200, ...), because
+its cheap third level gave two or more level-ups by day 2 on 51 of the 70
+starts of 9.2 (23 on this table), the complaint of bead bzc.262.
+
+Before that, bead bzc.262, the user: "the level progression is too fast.
+I'm getting multiple level ups in the first 2 days. too much". The old table,
 100 x (L - 1) x (L + 2), put level 2 at 400 XP and level 3 at 1000. Its
 supply estimate (9.5) counted guards and took the chest as gold, but a
 start's first two days also hold a chest and one or two Learning Stones,
@@ -463,60 +488,76 @@ floor. P10 / median / p90 of the 70 starts:
   twice the median's).
 - The floors agree with the old estimate's later weeks times 1.3 (19,500
   by week 4 and 47,000 by week 8, enemy heroes and towns included).
-- Re-measured on the maps of bead bzc.261 itself (`--guard-scale 1`): its
-  stronger mine and treasure guards wait longer for an army big enough, so
-  the first week has fewer fights (median 3) and less XP (p10 / median /
-  p90 1544 / 2578 / 4408 by day 2, 2092 / 4556 / 7302 by week 1), and the
-  later weeks pay a little more (11,114 by week 2, 23,119 by week 4 and
-  48,717 by week 8, medians). On this table: levels 1 / 2 / 2 by day 2 (6
-  of the 70 starts take two), 1 / 2 / 4 by week 1 (level 3 early in week
-  2), 4 / 5 / 6 by week 2, 7 / 8 / 10 by week 4 and 13 / 14 / 16 by week 8.
+- That table is bead bzc.262's, before bead bzc.261's stronger guards were
+  on the maps. Re-measured on today's maps and chests (bead bzc.294,
+  `--guard-scale 1`), the numbers the pace of 9.4 is read from:
 
-### 9.3 Fixed XP stays
+| By         | Guard XP                 | Fixed XP (median, p90) | Total                    | Fights |
+| ---------- | ------------------------ | ---------------------- | ------------------------ | -----: |
+| Day 2      | 476 / 948 / 1200         | 2000, 4000             | 1858 / 3013 / 5089       |      2 |
+| End week 1 | 858 / 1950 / 2488        | 3000, 6500             | 2342 / 5089 / 8145       |      3 |
+| End week 2 | 5793 / 7190 / 8694       | 5000, 10,500           | 8504 / 11,724 / 16,881   |      8 |
+| End week 4 | 15,104 / 16,864 / 19,107 | 6000, 12,500           | 19,654 / 24,036 / 31,519 |     16 |
+| End week 8 | 34,975 / 39,393 / 46,961 | 10,000, 21,000         | 42,509 / 50,156 / 64,247 |     32 |
 
-The chest (750 XP), the Learning Stone (1000), the Sphinx (2500), the
-belfries, sealed boxes, seer huts, sea sites and the named maps' events
-keep their XP, and an XP is still worth 1.3 gold in a prize's value. A
-chest is now about a third of an early level (2200-2600), not nearly two.
+### 9.3 Fixed XP
 
-Doubling every fixed amount with the curve (and halving an XP's value, so
-no prize moved) was measured too, with 100 x (L - 1) x (L + 25) for the
+Bead bzc.294 raised the chests alone, to an XP for each gold offered: the
+treasure chest 1000 (was 750), the rich one of rings 2-3 2000 (was 1500)
+and the Sea Chest 1500 (was 1000). The Learning Stone (1000), the Castaway
+(1000), the Sirens' Rock (2000), the Sphinx (2500), the belfries, sealed
+boxes, seer huts and the named maps' events keep their XP, and an XP is
+still worth 1.3 gold in a prize's value. A chest's value on the map stays
+its gold, so no guard or placement moved.
+
+What bead bzc.262 tried, on its own curve: doubling every fixed amount
+with the curve (and halving an XP's value, so no prize moved) was measured too, with 100 x (L - 1) x (L + 25) for the
 same median pace: a chest would be about half an early level, but the
 uneven fixed XP near home would decide the first days. A tour that takes
 every chest as XP and every Learning Stone takes two levels by day 2 on 27
-of the 70 starts that way, against 9 on this table, so the user's "too
+of the 70 starts that way, against 9 on its own table, so the user's "too
 much" decided it.
 
 ### 9.4 The pace
 
-Levels of the 70 starts' main heroes, p10 / median / p90:
+Levels of the 70 starts' main heroes, p10 / median / p90, on the supply
+measured on today's maps (9.2). "Guards only" takes every chest as gold and
+visits nothing that gives XP; "everything" takes every chest as XP and
+every Learning Stone, Sphinx and prize on the way. A player is between.
 
-| End of | Old curve    | New curve                                           | Target               | Feats (median) |
-| ------ | ------------ | --------------------------------------------------- | -------------------- | -------------: |
-| Day 2  | 4 / 5 / 6    | 1 / 2 / 3                                           | at most one level-up |              0 |
-| Week 1 | 6 / 7 / 9    | 2 / 3 / 4                                           | about 3              |              1 |
-| Week 2 | 8 / 9 / 11   | 4 / 5 / 6                                           | 5-6                  |              1 |
-| Week 4 | 12 / 14 / 16 | 7 / 8 / 10 (about 9 with enemy heroes and towns)    | about 10             |              2 |
-| Week 8 | 18 / 20 / 22 | 12 / 13 / 15 (about 15 with enemy heroes and towns) | 14-15                |              4 |
+| End of | Before bzc.294, everything | Guards only  | Everything   | Feats (median) |
+| ------ | -------------------------- | ------------ | ------------ | -------------: |
+| Day 2  | 1 / 2 / 2                  | 1 / 1 / 2    | 2 / 2 / 3    |              0 |
+| Week 1 | 1 / 2 / 4                  | 1 / 2 / 2    | 2 / 3 / 4    |            0-1 |
+| Week 2 | 4 / 5 / 6                  | 3 / 4 / 4    | 4 / 5 / 7    |              1 |
+| Week 4 | 7 / 8 / 10                 | 7 / 7 / 8    | 8 / 9 / 11   |            2-3 |
+| Week 8 | 13 / 14 / 16               | 12 / 13 / 14 | 13 / 15 / 18 |            4-5 |
 
-- The median start takes one level by day 2 and its first feat (level 3)
-  at the end of week 1. A tour that takes every chest as XP and every
-  Learning Stone still takes two levels by day 2 on 9 of the 70 starts,
-  those with two or three Learning Stones and a chest within two days; on
-  the old curve every start took two or more and 46 of them four or more.
+- One chest as XP and the median start's two fights by day 2 (1000 + 948)
+  is level 2: one level-up. With at most 1000 fixed XP, none of the 70
+  starts reaches level 3 by day 2.
+- A tour that takes everything has one level-up by day 2 on 45 of the 70
+  starts, two on 21, three on 2 and none on 2. Two or more need Learning
+  Stones or other fixed XP besides the chest and the fights.
 - The Command's second step (C = 2 at level 5) comes in week 2 as before;
-  the Library (level 8) in week 4 instead of week 2; seer huts' level
-  quests (5 to 8) and quest gates (level 6) in weeks 2 to 4.
-- A hired hero starts at level 1 with no XP: level 2 is a chest and a
-  Learning Stone and a fight, or four early fights. A prisoner is raised to
-  its level (3, 5 or 7) on this curve.
+  the Library (level 8) in weeks 3 to 4; seer huts' level quests (5 to 8)
+  and quest gates (level 6) in weeks 2 to 4.
+- A hired hero starts at level 1 with no XP: level 2 is a chest, a Learning
+  Stone or two early fights. A prisoner is raised to its level (3, 5 or 7)
+  on this curve.
 - The adventure AI reads levels, not XP (a main hero below level 10 with
   4000 gold takes a chest as XP); it is unchanged.
+- An XP bonus (a skill's or an artifact's percentage) applies to a chest
+  too: one chest of any kind still stops at level 2 (a rich one with +20%
+  is 2400), but three ordinary ones with +20% are 3600, level 3.
+- A saved hero keeps its level and its XP. One whose XP passes a level on
+  this curve gets it with its next XP (at most one level that way), with
+  its choices. Chests on a saved map keep the amounts they were saved with.
 - The battle harness's week N heroes (tests/sim/attrition.ts `WEEK_LEVEL`:
-  levels 2, 5, 7, 10, 12, and 14 for week 6) assume the old pace; on this
-  curve the middle of weeks 1-6 is about levels 2, 4, 6, 8, 9 and 11.
+  levels 2, 5, 7, 10, 12, and 14 for week 6) are within about two levels
+  of this pace.
 - If the supply moves (guard strength, map density), re-measure with
-  tests/xp-supply.ts: the 20 sets the early levels, the 100 the late ones.
+  tests/xp-supply.ts, which prints the levels too.
 
 ### 9.5 Before bead bzc.262
 
@@ -531,19 +572,20 @@ the measurement of 9.2 counts.
 
 ## 10. Changes
 
-| Change                                                                                                                           | Why                                                                                                     |
-| -------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
-| Hall incomes are totals that replace each other; no income on day 1; mines pay from the day after flagging                       | MVP brief left them unstated                                                                            |
-| Resource-to-resource trades go through gold at the listed rates                                                                  | "Trade resources at fixed rates" gave only gold rates                                                   |
-| Start-region generator targets for mines and pickups                                                                             | The sanity passes depend on them                                                                        |
-| Pickup amounts shown on hover before collection                                                                                  | Deterministic pillar: no hidden numbers                                                                 |
-| v0.2: halls, forts, the Marketplace, Silo and guilds cost the same in every faction                                              | "Normalised across factions": a faction's lean shows in its dwellings, Drills and creatures only        |
-| v0.2: forts are three plain levels; no growth building below the Keystone Hall                                                   | RULES_V2 5.5 and the taxonomy; growth bonuses are the Keystone's prize                                  |
-| v0.2: the City Hall needs a Marketplace as well as Fort 1                                                                        | Gives the cheapest building a place in every opening                                                    |
-| v0.2: guild levels cost 0, 1, 2, 4, 6 essence                                                                                    | Essence is the magic resource; a level 5 guild is a 13-essence project                                  |
-| v0.2: Drills are per-player flags, sold on the map at twice the gold                                                             | No drilled and undrilled stacks to track; a captured or lost town cannot split an army's abilities      |
-| v0.2: the Keystone Hall gives +2000 gold, +50% growth and one faction power, and costs only the Keystone                         | The grail building of the taxonomy (7.3)                                                                |
-| v0.2: the XP table becomes 100 x (L - 1) x (L + 2)                                                                               | Section 9; the rule is in RULES_V2 3.2 and GAME_DESIGN 6.1 points to it                                 |
-| v0.2 round 2 (bzc.36): Goblin 38, Vampire 1200, Late King 3000, Dragonslayer 4000; 8.2 and 8.3 recomputed by tests/sim/ledger.ts | Simulated battles ([BALANCE.md](BALANCE.md) section 8); the ledgers had kept the pre-bzc.24 prices      |
-| bzc.243: tier 4-6 dwellings at Heroes prices (about 5000, 12,000 and 25,000 gold; the tier 6 with 15-20 essence)                 | The tier 6 came in week 2; the user's call is not before week 4-5 ([BALANCE.md](BALANCE.md) section 14) |
-| bzc.262: the XP table becomes 100 x (L - 1) x (L + 20); fixed XP amounts stay                                                    | "Multiple level ups in the first 2 days"; section 9 measures the supply                                 |
+| Change                                                                                                                                       | Why                                                                                                     |
+| -------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
+| Hall incomes are totals that replace each other; no income on day 1; mines pay from the day after flagging                                   | MVP brief left them unstated                                                                            |
+| Resource-to-resource trades go through gold at the listed rates                                                                              | "Trade resources at fixed rates" gave only gold rates                                                   |
+| Start-region generator targets for mines and pickups                                                                                         | The sanity passes depend on them                                                                        |
+| Pickup amounts shown on hover before collection                                                                                              | Deterministic pillar: no hidden numbers                                                                 |
+| v0.2: halls, forts, the Marketplace, Silo and guilds cost the same in every faction                                                          | "Normalised across factions": a faction's lean shows in its dwellings, Drills and creatures only        |
+| v0.2: forts are three plain levels; no growth building below the Keystone Hall                                                               | RULES_V2 5.5 and the taxonomy; growth bonuses are the Keystone's prize                                  |
+| v0.2: the City Hall needs a Marketplace as well as Fort 1                                                                                    | Gives the cheapest building a place in every opening                                                    |
+| v0.2: guild levels cost 0, 1, 2, 4, 6 essence                                                                                                | Essence is the magic resource; a level 5 guild is a 13-essence project                                  |
+| v0.2: Drills are per-player flags, sold on the map at twice the gold                                                                         | No drilled and undrilled stacks to track; a captured or lost town cannot split an army's abilities      |
+| v0.2: the Keystone Hall gives +2000 gold, +50% growth and one faction power, and costs only the Keystone                                     | The grail building of the taxonomy (7.3)                                                                |
+| v0.2: the XP table becomes 100 x (L - 1) x (L + 2)                                                                                           | Section 9; the rule is in RULES_V2 3.2 and GAME_DESIGN 6.1 points to it                                 |
+| v0.2 round 2 (bzc.36): Goblin 38, Vampire 1200, Late King 3000, Dragonslayer 4000; 8.2 and 8.3 recomputed by tests/sim/ledger.ts             | Simulated battles ([BALANCE.md](BALANCE.md) section 8); the ledgers had kept the pre-bzc.24 prices      |
+| bzc.243: tier 4-6 dwellings at Heroes prices (about 5000, 12,000 and 25,000 gold; the tier 6 with 15-20 essence)                             | The tier 6 came in week 2; the user's call is not before week 4-5 ([BALANCE.md](BALANCE.md) section 14) |
+| bzc.262: the XP table becomes 100 x (L - 1) x (L + 20); fixed XP amounts stay                                                                | "Multiple level ups in the first 2 days"; section 9 measures the supply                                 |
+| bzc.294: the XP table becomes 100 x (L - 1) x (L + 20) - 1200 from level 2; chests give an XP for each gold: 1000, rich 2000, Sea Chest 1500 | The first chest taken as experience is the first level (section 9.1)                                    |

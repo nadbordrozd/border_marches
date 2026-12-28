@@ -20,6 +20,7 @@ import {
   type ArtifactTier,
 } from "../../../data/artifacts.ts";
 import { CREATURES } from "../../../data/creatures.ts";
+import { CHEST, RICH_CHEST } from "../../../data/economy.ts";
 import {
   battleSpellsOfTier,
   findMapSpell,
@@ -578,9 +579,9 @@ export function rollContents(
             return { chest: true, artifact: a, value: artifactValue(a, 2000) };
           }
         }
-        return { chest: true, gold: 2000, xp: 1500, value: 2000 };
+        return { chest: true, ...RICH_CHEST, value: 2000 };
       }
-      return { chest: true, gold: 1000, xp: 750, value: 1000 };
+      return { chest: true, gold: CHEST.gold, xp: CHEST.xp, value: 1000 };
     }
     case "campfire":
       return {

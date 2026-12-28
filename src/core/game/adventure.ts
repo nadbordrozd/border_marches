@@ -585,7 +585,7 @@ export function visitObject(
 
 /**
  * A chest's two offers: its own `data.gold` and `data.xp`, else a treasure
- * chest's (1000 gold or 750 XP) or a Sea Chest's (1500 or 1000, bead
+ * chest's (1000 gold or 1000 XP) or a Sea Chest's (1500 or 1500, bead
  * bzc.151).
  */
 export function chestTerms(obj: MapObject): { gold: number; xp: number } {
@@ -600,7 +600,7 @@ export function chestTerms(obj: MapObject): { gold: number; xp: number } {
   };
 }
 
-/** Takes the treasure chest next to the hero: 1000 gold or 750 XP. */
+/** Takes the treasure chest next to the hero: 1000 gold or 1000 XP. */
 export function takeChest(
   state: GameState,
   heroId: string,

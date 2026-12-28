@@ -198,7 +198,7 @@ Command.
 - **H4.** Levels raise the hero's own combat values and offer skills from the
   five held trees.
 
-**Ours.** The MVP already gives the hit points killed and a chest's 750 XP.
+**Ours.** The MVP already gives the hit points killed and a chest's 1000 XP.
 v0.2 offers one of three per level (a new skill or a rank) and a feat draft
 every third level, about 6 or 7 per game; no hard level cap. Target: **8 XP
 sources**: battles, treasure chests, the Learning Stone, the Tree of

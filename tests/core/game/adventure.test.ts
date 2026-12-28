@@ -208,7 +208,7 @@ describe("moveHeroAlong", () => {
     expect(findPath(next, "hero-0", 4, 0)!.total).toBe(200);
   });
 
-  it("offers a treasure chest: 1000 gold or 750 XP", () => {
+  it("offers a treasure chest: 1000 gold or 1000 XP", () => {
     const s = gameOn(
       field(4, 1),
       [pickup("chest", 2, 0, { chest: true })],
@@ -237,11 +237,35 @@ describe("moveHeroAlong", () => {
     );
 
     const xp = ok(takeChest(moved.state, "hero-0", "chest", "xp")).state;
-    // 750 XP is a third of level 2 (2200 since bead bzc.262; was 400).
-    expect(xp.heroes[0]).toMatchObject({ xp: 750, level: 1 });
+    // The first chest is the first level (bead bzc.294; was 750 of 2200).
+    expect(xp.heroes[0]).toMatchObject({
+      xp: 1000,
+      level: 2,
+      pendingLevelUps: 1,
+    });
     expect(errorOf(takeChest(s, "hero-0", "chest", "xp"))).toBe(
       "not-on-object",
     );
+  });
+
+  it("gives a new hero one level for three chests, not two", () => {
+    let s = gameOn(
+      field(3, 2),
+      [
+        pickup("a", 1, 0, { chest: true }),
+        pickup("b", 1, 1, { chest: true }),
+        pickup("c", 0, 1, { chest: true }),
+      ],
+      0,
+      0,
+    );
+    for (const id of ["a", "b", "c"])
+      s = ok(takeChest(s, "hero-0", id, "xp")).state;
+    expect(s.heroes[0]).toMatchObject({
+      xp: 3000,
+      level: 2,
+      pendingLevelUps: 1,
+    });
   });
 
   it("starts a battle on entering a zone of control", () => {

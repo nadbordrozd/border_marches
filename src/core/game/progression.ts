@@ -42,8 +42,8 @@ export function isGrowthDay(day: number): boolean {
 }
 
 /**
- * Total XP needed to reach `level` (level 1 = 0): 100 x (L - 1) x (L + 20)
- * (RULES_V2 3.2).
+ * Total XP needed to reach `level` (level 1 = 0):
+ * 100 x (L - 1) x (L + 20) - 1200 (RULES_V2 3.2).
  */
 export function xpForLevel(level: number): number {
   if (!Number.isInteger(level) || level < 1) {

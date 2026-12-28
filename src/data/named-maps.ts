@@ -981,7 +981,7 @@ const HOURGLASS_MARCHES: NamedMapDef = {
       id: "chest-south-a",
       type: "treasure-chest",
       at: [24, 66],
-      data: { resource: "gold", amount: 1000, chest: true, xp: 750 },
+      data: { resource: "gold", amount: 1000, chest: true, xp: 1000 },
       note: "A chest in a nook west of the southern start, 0.6 days out.",
     },
     {
@@ -989,7 +989,7 @@ const HOURGLASS_MARCHES: NamedMapDef = {
       id: "chest-south-b",
       type: "treasure-chest",
       at: [39, 59],
-      data: { resource: "gold", amount: 1000, chest: true, xp: 750 },
+      data: { resource: "gold", amount: 1000, chest: true, xp: 1000 },
       note: "A chest beside the eastern road out of the southern start, 0.6 days out.",
     },
     {
@@ -997,7 +997,7 @@ const HOURGLASS_MARCHES: NamedMapDef = {
       id: "chest-south-c",
       type: "treasure-chest",
       at: [24, 51],
-      data: { resource: "gold", amount: 1000, chest: true, xp: 750 },
+      data: { resource: "gold", amount: 1000, chest: true, xp: 1000 },
       note: "A chest at the north end of the southern start's land, 0.8 days out.",
     },
     {
@@ -1005,7 +1005,7 @@ const HOURGLASS_MARCHES: NamedMapDef = {
       id: "chest-northwest",
       type: "treasure-chest",
       at: [20, 27],
-      data: { resource: "gold", amount: 1000, chest: true, xp: 750 },
+      data: { resource: "gold", amount: 1000, chest: true, xp: 1000 },
       note: "A chest south-east of the north-western start, 0.7 days out.",
     },
     // A find beside each start's road, the same for all three.
@@ -1508,7 +1508,7 @@ const NINEFOLD_LANDFALL: NamedMapDef = {
       id: "chest-west",
       type: "treasure-chest",
       at: [5, 39],
-      data: { resource: "gold", amount: 1000, chest: true, xp: 750 },
+      data: { resource: "gold", amount: 1000, chest: true, xp: 1000 },
       note: "A chest in a meadow nook west of the western start, 0.9 days out.",
     },
     // A find beside each start's road, the same for all three.
@@ -1885,7 +1885,7 @@ const NINEFOLD_LANDFALL: NamedMapDef = {
       id: "chest-southeast",
       type: "treasure-chest",
       at: [68, 57],
-      data: { resource: "gold", amount: 1000, chest: true, xp: 750 },
+      data: { resource: "gold", amount: 1000, chest: true, xp: 1000 },
       note: "Free loot: a chest north-east of the south-eastern start, 0.9 days out (its Wonders' guards closed some off: it had 5000 to pick up within two days against 7100 and 7700).",
     },
     {
@@ -3570,7 +3570,7 @@ const TENFOLD_SHORE: NamedMapDef = {
       id: "chest-candy",
       type: "treasure-chest",
       at: [85, 33],
-      data: { resource: "gold", amount: 1000, chest: true, xp: 750 },
+      data: { resource: "gold", amount: 1000, chest: true, xp: 1000 },
       note: "A chest by the Candy Kingdom's town.",
     },
     {
@@ -3578,7 +3578,7 @@ const TENFOLD_SHORE: NamedMapDef = {
       id: "chest-horde",
       type: "treasure-chest",
       at: [52, 80],
-      data: { resource: "gold", amount: 1000, chest: true, xp: 750 },
+      data: { resource: "gold", amount: 1000, chest: true, xp: 1000 },
       note: "A chest by the Horde's town.",
     },
     // Bead bzc.249: every guard has a floor (bzc.244), so the first fights
@@ -4000,7 +4000,7 @@ const QUARTERED_CROWN: NamedMapDef = {
       id: "chest-realm-a",
       type: "treasure-chest",
       at: [50, 22],
-      data: { resource: "gold", amount: 1000, chest: true, xp: 750 },
+      data: { resource: "gold", amount: 1000, chest: true, xp: 1000 },
       note: "A chest west of the Realm's town.",
     },
     {
@@ -4008,7 +4008,7 @@ const QUARTERED_CROWN: NamedMapDef = {
       id: "chest-realm-b",
       type: "treasure-chest",
       at: [55, 24],
-      data: { resource: "gold", amount: 1000, chest: true, xp: 750 },
+      data: { resource: "gold", amount: 1000, chest: true, xp: 1000 },
       note: "A chest south-east of the Realm's town.",
     },
     {
@@ -4016,7 +4016,7 @@ const QUARTERED_CROWN: NamedMapDef = {
       id: "chest-realm-c",
       type: "treasure-chest",
       at: [51, 19],
-      data: { resource: "gold", amount: 1000, chest: true, xp: 750 },
+      data: { resource: "gold", amount: 1000, chest: true, xp: 1000 },
       note: "A chest on the shore north-west of the Realm's town.",
     },
     {
@@ -4062,7 +4062,7 @@ const QUARTERED_CROWN: NamedMapDef = {
       id: "chest-horde",
       type: "treasure-chest",
       at: [87, 51],
-      data: { resource: "gold", amount: 1000, chest: true, xp: 750 },
+      data: { resource: "gold", amount: 1000, chest: true, xp: 1000 },
       note: "A chest north-west of the Horde's town (its free loot was the least, 8750).",
     },
     // The two isles with nothing to sail for get sea Wonders.

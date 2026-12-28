@@ -6,7 +6,7 @@
  * paths at one starting hero's day (1500 movement points, fairness.ts
  * DAY_MP), and reports what it holds by day 2 and the ends of weeks 1, 2,
  * 4 and 8 (weeks 4 and 8 leave out enemy heroes and towns, so they are a
- * floor). See docs/design/ECONOMY.md section 9.
+ * floor), with the levels that XP makes on the game's curve. See docs/design/ECONOMY.md section 9.
  *
  *   node tests/xp-supply.ts [--guard-scale 1.3] [--fixed-scale 1] [--uncapped] [--each]
  *
@@ -33,6 +33,7 @@ import { MATCH_MAPS, buildNamedMap } from "../src/core/map/named.ts";
 import { rollGuards } from "../src/core/map/guard-roll.ts";
 import { DAY_MP, startTownsOf, travelCosts } from "../src/core/map/fairness.ts";
 import { isNavalMap } from "../src/core/game/naval.ts";
+import { levelForXp } from "../src/core/game/progression.ts";
 import { getCreature } from "../src/data/creatures.ts";
 import { guardStrength } from "../src/data/guardPool.ts";
 import { SPHINX_XP } from "../src/data/objectTypes.ts";
@@ -321,5 +322,22 @@ WINDOWS.forEach((d, k) => {
   const all = g.map((x, i) => x + FIXED_SCALE * (f[i] ?? 0));
   console.log(
     `| ${d} | ${q(g, 0.1)} / ${q(g, 0.5)} / ${q(g, 0.9)} / ${Math.max(...g)} | ${q(f, 0.5)} / ${q(f, 0.9)} / ${Math.max(...f)} | ${q(all, 0.1)} / ${q(all, 0.5)} / ${q(all, 0.9)} / ${Math.max(...all)} | ${q(n, 0.5)} |`,
+  );
+});
+console.log(
+  "| by day | level, no fixed XP p10 / median / p90 | level, all of it p10 / median / p90 / max | starts at 1, 2, 3, 4, 5+ |",
+);
+WINDOWS.forEach((d, k) => {
+  const at = (r: Row): { guard: number; fixed: number } =>
+    r.windows[k] ?? { guard: 0, fixed: 0 };
+  const g = rows.map((r) => levelForXp(at(r).guard));
+  const all = rows.map((r) =>
+    levelForXp(at(r).guard + FIXED_SCALE * at(r).fixed),
+  );
+  const count = [1, 2, 3, 4, 5].map(
+    (l) => all.filter((x) => (l === 5 ? x >= 5 : x === l)).length,
+  );
+  console.log(
+    `| ${d} | ${q(g, 0.1)} / ${q(g, 0.5)} / ${q(g, 0.9)} | ${q(all, 0.1)} / ${q(all, 0.5)} / ${q(all, 0.9)} / ${Math.max(...all)} | ${count.join(", ")} |`,
   );
 });

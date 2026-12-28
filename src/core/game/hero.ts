@@ -36,7 +36,7 @@ import { createRng, deriveSeed, type Rng } from "../rng.ts";
 import { SEAFARING_SKILL, SEAFARING_WEIGHT } from "../../data/naval.ts";
 import { vowRestrictions, xpPercent } from "./effects.ts";
 import { isNavalMap } from "./naval.ts";
-import { levelForXp } from "./progression.ts";
+import { levelForXp, xpForLevel } from "./progression.ts";
 import { cloneState, fail, findHero, must, success } from "./state.ts";
 import type {
   CommandResult,
@@ -90,6 +90,14 @@ export function gainXp(
     events.push({ type: "stat-gained", heroId: hero.id, stat });
   }
   hero.level = Math.max(hero.level, level);
+}
+
+/**
+ * The XP that takes a hero to `level`. At least 1: a hero saved on an older
+ * curve may already hold that XP, and any XP then gives it the level.
+ */
+export function xpToLevel(hero: HeroState, level: number): number {
+  return Math.max(1, xpForLevel(level) - hero.xp);
 }
 
 /** The level whose choice is pending next. */

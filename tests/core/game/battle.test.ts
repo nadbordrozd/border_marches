@@ -156,7 +156,7 @@ describe("applyBattleResult", () => {
     const hero = state.heroes[0]!;
     expect(hero.army[0]).toBeNull();
     expect(hero.xp).toBe(260 * 28); // 7280
-    // RULES_V2 3.2: level 4 needs 100 x 3 x 24 = 7200, level 5 10,000.
+    // RULES_V2 3.2: level 4 needs 100 x 3 x 24 - 1200 = 6000, level 5 8800.
     expect(hero.level).toBe(4);
     expect(hero.pendingLevelUps).toBe(3);
     expect(events.filter((e) => e.type === "level-up")).toEqual([
