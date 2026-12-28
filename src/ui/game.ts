@@ -189,8 +189,6 @@ import { cursorImage, cursorStyle } from "./cursors.ts";
 import { isTouch, keysShown, touchCapable, touchDevice } from "./touch.ts";
 import { TapConfirm, TOUCH_SLOP_PX } from "./touch-input.ts";
 
-/** The human player in the MVP flow (RULES_V2 5.1: player 0). */
-export const PLAYER = 0;
 const STEP_MS = 110;
 /** Pause per visible AI step, so the human can follow it. */
 const AI_STEP_MS = 90;
@@ -424,6 +422,8 @@ class GameScreen {
   private learntQueue: GameEvent[] = [];
   /** Whether the no-school explanation was shown this game. */
   private noSchoolExplained = false;
+  /** A day or week that began and is not announced yet. */
+  private dawn: "day" | "week" | null = null;
   /** Clears a rumour's marked area. */
   private markTimer = 0;
   /**
@@ -508,7 +508,10 @@ class GameScreen {
       this.updateViewport();
       this.syncInput();
     }, 120);
-    toast(dateLabel(this.state.day));
+    // The computer players before the human's seat move first; their banner
+    // stands where the toast would.
+    if (this.state.currentPlayer === this.human)
+      toast(dateLabel(this.state.day));
     // Hook for the scripted browser check (tools and evidence only).
     window.__bmGame = {
       state: () => this.state,
@@ -2432,9 +2435,19 @@ class GameScreen {
       )
         this.learntQueue.push(e);
     if (this.checkEnd()) return;
-    const week = events.some((e) => e.type === "new-week");
-    const day = events.some((e) => e.type === "new-day");
-    if (week) {
+    if (events.some((e) => e.type === "new-week")) this.dawn = "week";
+    else if (events.some((e) => e.type === "new-day")) this.dawn ??= "day";
+    // The computer players before the human's seat move first: the day is
+    // announced when it is the human's turn (bead bzc.292).
+    if (this.state.currentPlayer === this.human) this.announceDay();
+    await Promise.resolve();
+  }
+
+  /** The banner of a new day or week, once. */
+  private announceDay(): void {
+    const { dawn } = this;
+    this.dawn = null;
+    if (dawn === "week") {
       playSound("new-week");
       const c = calendar(this.state.day);
       dayBanner(
@@ -2446,11 +2459,10 @@ class GameScreen {
         `Week ${c.weekOfGame}: creatures grow, taverns refresh`,
         "quiet",
       );
-    } else if (day) {
+    } else if (dawn === "day") {
       playSound("new-day");
       dayBanner(dateLabel(this.state.day), "A new day", "day");
     }
-    await Promise.resolve();
   }
 
   /** Plays AI turns until it is the human's turn again (or the game ends). */
@@ -2837,6 +2849,7 @@ class GameScreen {
       const hero = this.hero();
       if (hero !== undefined) this.view.centerOn(hero.x, hero.y);
       this.note(`Loaded the save of day ${this.state.day}.`);
+      if (this.state.currentPlayer !== this.human) await this.runAiTurns();
     } else if (choice === "quit") {
       const sure = await modal<"quit" | "stay">({
         title: "Return to the main menu?",

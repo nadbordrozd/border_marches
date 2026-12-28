@@ -1,14 +1,13 @@
 /**
- * The game route: main menu with the new-game setup in two columns (bead
- * bzc.66: left the map, random by size and players or a named map with its
- * poster; right the human's faction as three cards; the computer players'
- * difficulty and the seed folded under Options) and Continue when a save
- * exists, then
- * the adventure screen until the game ends or the player quits back to the
- * menu. The menu also opens the gallery (src/ui/gallery.ts; `?gallery=<tab>`
+ * The game route: main menu with the new-game setup in two columns (left
+ * the maps; right the row of players, who holds which colour and faction,
+ * bead bzc.292, over the chosen map's poster or the random map's size,
+ * players and water; the computer players' difficulty and the seed folded
+ * under Options) and Continue when a save exists, then the adventure screen
+ * until the game ends or the player quits back to the menu. The menu also opens the gallery (src/ui/gallery.ts; `?gallery=<tab>`
  * opens it at once).
  */
-import { newGame } from "../core/game/index.ts";
+import { newGame, resolveFactions } from "../core/game/index.ts";
 import {
   applyDifficulty,
   DIFFICULTIES,
@@ -16,13 +15,12 @@ import {
   isDifficulty,
   type Difficulty,
 } from "../core/ai/difficulty.ts";
-import type { GameState, PlayerSetup } from "../core/game/index.ts";
+import type { GameState, SeatSetup } from "../core/game/index.ts";
 import { humanPlayer } from "../core/game/players.ts";
 import { findFaction, playableFactions } from "../data/factions.ts";
-import { CREATURES, getCreature } from "../data/creatures.ts";
 import { MAX_PLAYERS, MIN_PLAYERS, playerColour } from "../data/players.ts";
-import { heroArt, unitArt } from "../assets/unit-art.ts";
-import type { CreatureId, FactionId } from "../data/types.ts";
+import { heroArt } from "../assets/unit-art.ts";
+import type { FactionId } from "../data/types.ts";
 import {
   MAP_SIZES,
   WATER_MODES,
@@ -50,13 +48,27 @@ import { fetchMapFilesAhead, loadGameMapAssets } from "./hero-sprite.ts";
 import { openLoadingScreen, painted } from "./loading-screen.ts";
 import type { LoadingScreen } from "./loading-screen.ts";
 import { installMagicWheel, magicWheelButton } from "./magic-wheel.ts";
-import { magicWheelModel } from "./magic-wheel-model.ts";
-import { namedPlayerSetups } from "./named-setup.ts";
+import type { PosterStarts } from "./named-setup.ts";
 import { browserStorage, readSave, saveGame } from "./save.ts";
 import type { SaveStorage } from "./save.ts";
+import { createSeatRow, factionShowcase } from "./seat-row.ts";
+import {
+  applyLocks,
+  defaultSeating,
+  locksFromAddress,
+  readSeats,
+  resizeSeating,
+  seatingFromAddress,
+  seatSetups,
+  writeSeats,
+  type SeatFaction,
+  type Seating,
+  type SeatLocks,
+} from "./seats.ts";
 import { installUiSounds, soundControl } from "./sound-control.ts";
 import { installTooltips, setTip } from "./tooltip.ts";
 import { touchDevice } from "./touch.ts";
+import MAP_STARTS from "../assets/posters/starts.json";
 import "./game.css";
 // The town screen and its dialogs (bead bzc.275), over game.css's dialogs.
 import "./town.css";
@@ -178,8 +190,16 @@ export interface GameSetup {
   size: MapSize;
   /** Two to four. */
   players: number;
-  /** The human's faction (player 0). */
-  faction: FactionId;
+  /** The human's faction, or Random, drawn from the seed. */
+  faction: SeatFaction;
+  /** The human's seat: its colour and its start on the map (default 0). */
+  seat?: number;
+  /**
+   * Every seat's faction, the human's included (then `faction` is not
+   * read); without it the computers take the map's own factions, or those
+   * after the human's in turn.
+   */
+  factions?: readonly SeatFaction[];
   /**
    * A named map's id (src/data/named-maps.ts): the map, its size and its
    * player count come from it, and size and players are ignored; the seed
@@ -198,23 +218,28 @@ export interface GameSetup {
   difficulty?: Difficulty;
 }
 
-/**
- * The players of a new game: the human first with its faction, then AI
- * players, each on the next playable faction after the human's in turn
- * (so a four-player game has four of the six factions).
- */
-export function playerSetups(setup: GameSetup): PlayerSetup[] {
+/** The seats of a new game: a named map's own number, and its locks. */
+export function setupSeating(setup: GameSetup): Seating {
   const named = setup.map === undefined ? undefined : findNamedMap(setup.map);
-  if (named !== undefined) return namedPlayerSetups(named, setup.faction);
-  const playable = playableFactions().map((f) => f.id);
-  const start = Math.max(0, playable.indexOf(setup.faction));
-  return Array.from({ length: setup.players }, (_, i) => ({
-    kind: i === 0 ? "human" : "ai",
-    faction:
-      i === 0
-        ? setup.faction
-        : (playable[(start + i) % playable.length] ?? setup.faction),
-  }));
+  const own = named?.factions ?? setup.players;
+  const count = typeof own === "number" ? own : own.length;
+  const seat = setup.seat ?? 0;
+  const seating =
+    setup.factions === undefined
+      ? defaultSeating(own, seat, setup.faction)
+      : resizeSeating({ human: seat, factions: setup.factions }, count);
+  return applyLocks(seating, named?.locks ?? []);
+}
+
+/**
+ * The players of a new game, by seat: the human in its own, a computer
+ * player in every other. On a demo map (bead bzc.289) the human is alone.
+ */
+export function playerSetups(setup: GameSetup): SeatSetup[] {
+  const named = setup.map === undefined ? undefined : findNamedMap(setup.map);
+  if (named?.demo !== undefined)
+    return [{ kind: "human", faction: setup.faction }];
+  return seatSetups(setupSeating(setup));
 }
 
 /**
@@ -234,7 +259,7 @@ function createMapGame(setup: GameSetup): GameState {
     // and taverns; the map itself is the definition's.
     return newGame(buildNamedMap(def), {
       seed: setup.seed,
-      players: namedPlayerSetups(def, setup.faction),
+      players: playerSetups(setup),
     });
   }
   const players = playersFor(setup.size, setup.players);
@@ -246,44 +271,6 @@ function createMapGame(setup: GameSetup): GameState {
     ...(water !== "none" ? { water } : {}),
   });
   return newGame(map, { players: playerSetups(setup) });
-}
-
-/**
- * The play style line of each faction card on the setup screen (bead
- * bzc.66): one style word, then what the birthright does in practice. The
- * longer blurb is the card's tooltip and the detail line under the cards.
- */
-const PLAY_STYLE: Readonly<Partial<Record<FactionId, string>>> = {
-  humans: "Steady: paired stacks share heals and swap places.",
-  undead: "Attrition: the fallen rise once; outlast the enemy.",
-  goblins: "Swarm: surround one target; every friend by it adds Attack.",
-  candy: "Clinging: what you strike stays put; then shoot or run.",
-  dwarves: "Siege: Defend to stoke steam; let them come to you.",
-  "lost-world": "Charge: keep your distance, then run in and hit hardest.",
-};
-
-/**
- * What a faction card shows: the faction's first hero class and three of
- * its creatures (the lowest tier, a middle one and the highest).
- */
-export function factionShowcase(faction: FactionId): {
-  heroClass: string;
-  creatures: CreatureId[];
-} {
-  const def = findFaction(faction);
-  const line = Object.values(CREATURES)
-    .filter((c) => c.faction === faction)
-    .sort((a, b) => a.tier - b.tier);
-  const picks = [
-    line[0],
-    line[Math.floor((line.length - 1) / 2)],
-    line[line.length - 1],
-  ];
-  const creatures: CreatureId[] = [];
-  for (const c of picks) {
-    if (c !== undefined && !creatures.includes(c.id)) creatures.push(c.id);
-  }
-  return { heroClass: def?.heroClasses[0] ?? "knight-errant", creatures };
 }
 
 /**
@@ -317,6 +304,39 @@ function mapPoster(def: NamedMapDef, className: string): HTMLImageElement {
   poster.alt = "";
   poster.draggable = false;
   return poster;
+}
+
+/**
+ * The chosen map's big poster with a shield on every start town in its
+ * player colour (bead bzc.292), and `mark`, which gilds the human's and
+ * raises the one of the seat pointed at.
+ */
+function markedPoster(def: NamedMapDef): {
+  root: HTMLElement;
+  mark: (human: number, lit: number | null) => void;
+} {
+  const root = el("div.gm-map-big", mapPoster(def, "gm-map-poster-big"));
+  const starts: PosterStarts =
+    (MAP_STARTS as Record<string, PosterStarts>)[def.id] ?? [];
+  const pins = starts.flatMap((towns, seat) =>
+    towns.map(([x = 0, y = 0]) => {
+      const pin = el("span.gm-start", el("span.gm-start-shield"));
+      pin.style.left = `${x}%`;
+      pin.style.top = `${y}%`;
+      pin.style.setProperty("--seat", playerColour(seat).hex);
+      root.append(pin);
+      return { pin, seat };
+    }),
+  );
+  return {
+    root,
+    mark: (human, lit) => {
+      for (const { pin, seat } of pins) {
+        pin.classList.toggle("gm-start-mine", seat === human);
+        pin.classList.toggle("gm-start-lit", seat === lit);
+      }
+    },
+  };
 }
 
 /**
@@ -383,6 +403,7 @@ function mainMenu(params: URLSearchParams): Promise<StartedGame> {
             renderSizes();
             renderPlayers();
             renderWater();
+            renderSeats();
           },
           "gm-btn gm-size",
         );
@@ -400,6 +421,7 @@ function mainMenu(params: URLSearchParams): Promise<StartedGame> {
           () => {
             players = playersFor(size, n);
             renderPlayers();
+            renderSeats();
           },
           "gm-btn gm-size",
         );
@@ -505,10 +527,7 @@ function mainMenu(params: URLSearchParams): Promise<StartedGame> {
     // ------------------------------------------------ map column
     const mapRow = el("div.gm-map-row");
     const mapIntro = el("div.gm-map-intro");
-    const randomNote = el(
-      "p.gm-map-note",
-      "A fresh map from the seed (under Options): every player starts with a town and a hero; neutral towns, mines, monsters and treasure lie between.",
-    );
+    const mapStory = el("p.gm-map-story");
     const sizeField = el("div.gm-field", el("label", "Map size"), sizeRow);
     const playersField = el("div.gm-field", el("label", "Players"), playersRow);
     // The row, then what the chosen Water makes under it.
@@ -516,6 +535,12 @@ function mainMenu(params: URLSearchParams): Promise<StartedGame> {
       "div.gm-water",
       el("div.gm-field", el("label", "Water"), waterRow),
       waterBlurb,
+    );
+    const randomBox = el(
+      "div.gm-map-random-box",
+      sizeField,
+      playersField,
+      waterField,
     );
     // One row per map: a poster thumbnail, its name and its own details,
     // all visible in the row, so no tooltip repeats them (bead bzc.42).
@@ -533,12 +558,14 @@ function mainMenu(params: URLSearchParams): Promise<StartedGame> {
         def: m,
       })),
     ];
+    let poster: ReturnType<typeof markedPoster> | null = null;
     const mapButtons = choices.map((c) => {
       const b = button(
         "",
         () => {
           mapId = c.id;
           renderMaps();
+          renderSeats();
         },
         "gm-btn gm-map-choice",
       );
@@ -562,121 +589,125 @@ function mainMenu(params: URLSearchParams): Promise<StartedGame> {
         mapButtons[i]?.setAttribute("aria-pressed", String(selected));
       });
       const rows = randomMapRows(mapId);
-      sizeField.hidden = !rows.size;
-      playersField.hidden = !rows.players;
-      waterField.hidden = !rows.water;
+      randomBox.hidden = !rows.size;
       seedField.hidden = !rows.seed;
       const def = mapId === null ? undefined : findNamedMap(mapId);
       mapIntro.hidden = def === undefined;
-      randomNote.hidden = def !== undefined;
-      mapIntro.replaceChildren();
-      if (def !== undefined) {
-        mapIntro.append(
-          mapPoster(def, "gm-map-poster-big"),
-          el("p", def.intro),
-          el(
-            "p.gm-map-setup",
-            `${def.demo === undefined ? "Recommended" : "Demo"}: ${def.setup}`,
-          ),
-        );
-      }
+      poster = def === undefined ? null : markedPoster(def);
+      mapStory.textContent = def?.intro ?? "";
+      mapStory.scrollTop = 0;
+      if (poster !== null) mapIntro.replaceChildren(poster.root, mapStory);
       renderSummary();
       requestAnimationFrame(markMore);
     };
     // On a short screen the map list and a long story scroll in their own
     // boxes (bead bzc.219); each fades at the foot while more lies below.
     const markMore = (): void => {
-      for (const box of [mapRow, mapIntro]) {
+      for (const box of [mapRow, mapStory]) {
         const below = box.scrollHeight - box.scrollTop - box.clientHeight;
         box.classList.toggle("gm-more-below", below > 1);
       }
     };
     mapRow.addEventListener("scroll", markMore, { passive: true });
-    mapIntro.addEventListener("scroll", markMore, { passive: true });
+    mapStory.addEventListener("scroll", markMore, { passive: true });
     const boxWatch =
       typeof ResizeObserver === "undefined"
         ? null
         : new ResizeObserver(markMore);
     boxWatch?.observe(mapRow);
-    boxWatch?.observe(mapIntro);
-    renderMaps();
+    boxWatch?.observe(mapStory);
 
-    // ------------------------------------------------ faction column
-    const wanted = playableFactions().find(
-      (f) => f.id === params.get("faction"),
-    );
-    let faction: FactionId =
-      wanted?.id ?? playableFactions()[0]?.id ?? "humans";
-    const factionCards = el("div.gm-faction-cards");
-    const factionDetail = el("div.gm-faction-detail");
-    const cards = playableFactions().map((f) => {
-      const show = factionShowcase(f.id);
-      const card = button(
-        "",
-        () => {
-          faction = f.id;
-          renderFactions();
-        },
-        "gm-btn gm-faction-card",
+    // ------------------------------------------------ seats
+    // Every map has its own seats once it was shown; a map shown for the
+    // first time gets its own factions, with the human's seat and faction
+    // carried over. The random map's are all four, shown up to its number
+    // of players, so a seat that goes and comes back keeps its faction.
+    const storage = browserStorage();
+    const kept = readSeats(storage);
+    const wanted =
+      playableFactions().find((f) => f.id === params.get("faction"))?.id ??
+      (params.get("faction") === "random" ? "random" : undefined);
+    const seatings = new Map<string | null, Seating>();
+    const fresh = (id: string | null, from: Seating): Seating =>
+      defaultSeating(
+        (id === null ? undefined : findNamedMap(id))?.factions ?? MAX_PLAYERS,
+        from.human,
+        from.factions[from.human] ?? "humans",
       );
-      card.style.setProperty("--gm-faction-colour", f.colour ?? "#6b5a3e");
-      const army = el("span.gm-faction-army");
-      for (const id of show.creatures) {
-        const sprite = img(unitArt(id).key, "gm-faction-unit");
-        sprite.alt = getCreature(id).name;
-        army.append(sprite);
-      }
-      card.append(
-        img(heroArt(show.heroClass).key, "gm-faction-hero"),
-        el(
-          "span.gm-faction-text",
-          el("span.gm-faction-name", f.name),
-          el("span.gm-faction-style", PLAY_STYLE[f.id] ?? f.blurb),
-        ),
-        army,
-      );
-      factionCards.append(card);
-      return { id: f.id, card };
-    });
-    const wheelModel = magicWheelModel();
-    const wheelButton = magicWheelButton(() => ({ faction }));
-    const renderFactions = (): void => {
-      for (const { id, card } of cards) {
-        card.classList.toggle("gm-selected", id === faction);
-        card.setAttribute("aria-pressed", String(id === faction));
-      }
-      const chosen = findFaction(faction);
-      factionDetail.replaceChildren(
-        el("p", el("b", `${chosen?.name ?? ""}. `), chosen?.blurb ?? ""),
-      );
-      if (chosen?.birthright !== undefined) {
-        factionDetail.append(
-          el(
-            "p.gm-faction-birthright",
-            el("b", `Faction trait, ${chosen.birthright.name}: `),
-            chosen.birthright.text,
-          ),
-        );
-      }
-      // Its magic in one line and the wheel (bead bzc.100).
-      const magic = wheelModel.factions.find((f) => f.id === faction);
-      if (magic !== undefined && magic.magical) {
-        const row = el(
-          "p.gm-faction-magic",
-          el("b", "Magic: "),
-          magic.schools
-            .map(
-              (s) =>
-                `${wheelModel.schools.find((x) => x.id === s)?.name ?? s} ${magic.weights[s]}`,
-            )
-            .join(", "),
-          `; guild to level ${magic.guildCap}. `,
-        );
-        row.append(wheelButton);
-        factionDetail.append(row);
-      }
+    {
+      const human = Number(params.get("seat") ?? kept?.human ?? 0) || 0;
+      const first =
+        wanted === undefined && kept !== null
+          ? mapId === null
+            ? kept
+            : fresh(mapId, kept)
+          : defaultSeating(
+              (mapId === null ? undefined : findNamedMap(mapId))?.factions ??
+                MAX_PLAYERS,
+              human,
+              wanted ?? "humans",
+            );
+      seatings.set(mapId, seatingFromAddress(first, params));
+    }
+    const addressLocks = locksFromAddress(params.get("locks"));
+    const mapDef = (): NamedMapDef | undefined =>
+      mapId === null ? undefined : findNamedMap(mapId);
+    const locksNow = (): SeatLocks =>
+      addressLocks.length > 0 ? addressLocks : (mapDef()?.locks ?? []);
+    /** The seats as they show: the map's number of players, its locks. */
+    const seatsNow = (): Seating => {
+      const all = seatings.get(mapId);
+      if (all === undefined) throw new Error("the map has no seats yet");
+      const count = mapDef()?.factions.length ?? players;
+      return applyLocks(resizeSeating(all, count), locksNow());
     };
-    renderFactions();
+    let lit: number | null = null;
+    const markStarts = (): void => poster?.mark(seatsNow().human, lit);
+    const seatRow = createSeatRow({
+      change: (next) => {
+        const rest = seatings.get(mapId)?.factions.slice(next.factions.length);
+        const all = {
+          human: next.human,
+          factions: [...next.factions, ...(rest ?? [])],
+        };
+        seatings.set(mapId, all);
+        writeSeats(storage, all);
+        renderSeats();
+      },
+      light: (seat) => {
+        lit = seat;
+        markStarts();
+      },
+    });
+    let seatsOf = mapId;
+    const renderSeats = (): void => {
+      if (!seatings.has(mapId)) {
+        const before = seatings.get(seatsOf);
+        seatings.set(
+          mapId,
+          fresh(mapId, before ?? { human: 0, factions: ["humans"] }),
+        );
+      }
+      seatsOf = mapId;
+      // On a demo map the player is alone and holds a town of every faction.
+      const demo = mapDef()?.demo !== undefined;
+      seatRow.root.hidden = demo;
+      sideTitle.textContent = demo
+        ? (mapDef()?.name ?? "")
+        : "Choose your side";
+      wheelButton.hidden = demo;
+      mapIntro.classList.toggle("gm-map-demo", demo);
+      seatRow.show(seatsNow(), locksNow());
+      markStarts();
+    };
+    const wheelButton = magicWheelButton(() => {
+      const { human, factions } = seatsNow();
+      const mine = factions[human];
+      return mine === undefined || mine === "random" ? {} : { faction: mine };
+    });
+    const sideTitle = el("h2");
+    renderMaps();
+    renderSeats();
 
     // ------------------------------------------------ status, start
     const status = el("div.gm-menu-status");
@@ -743,16 +774,23 @@ function mainMenu(params: URLSearchParams): Promise<StartedGame> {
       () => {
         const raw = seedInput.value.trim();
         const seed = /^\d+$/.test(raw) ? Number(raw) >>> 0 : randomSeed();
-        void start(faction, 1, () => {
-          const state = createGame({
-            seed,
-            size,
-            players,
-            faction,
-            difficulty,
-            water,
-            ...(mapId !== null ? { map: mapId } : {}),
-          });
+        const { human, factions } = seatsNow();
+        const setup: GameSetup = {
+          seed,
+          size,
+          players,
+          faction: factions[human] ?? "humans",
+          seat: human,
+          factions,
+          difficulty,
+          water,
+          ...(mapId !== null ? { map: mapId } : {}),
+        };
+        const me = resolveFactions(playerSetups(setup), seed).find(
+          (p) => p.kind === "human",
+        );
+        void start(me?.faction ?? "humans", 1, () => {
+          const state = createGame(setup);
           saveGame(browserStorage(), state);
           return state;
         });
@@ -768,7 +806,7 @@ function mainMenu(params: URLSearchParams): Promise<StartedGame> {
             `Continue (day ${saved.day})`,
             () =>
               void start(
-                saved.players[humanPlayer(saved)]?.faction ?? faction,
+                saved.players[humanPlayer(saved)]?.faction ?? "humans",
                 saved.day,
                 () => saved,
               ),
@@ -815,11 +853,8 @@ function mainMenu(params: URLSearchParams): Promise<StartedGame> {
       ),
     );
 
-    const you = el("span.gm-turn-chip");
-    you.style.background = playerColour(0).hex;
-
     // The sound settings sit in the header and the keys in the New game
-    // bar, so the six faction cards and the bar fit 768 px (bead bzc.219).
+    // bar, so the columns and the bar fit 768 px (bead bzc.219).
     // A touch-first device reads its gestures there instead (bead bzc.285),
     // and the keys once it has some (bead bzc.286).
     const keyHint = el(
@@ -861,25 +896,14 @@ function mainMenu(params: URLSearchParams): Promise<StartedGame> {
           "section.gm-new",
           el(
             "div.gm-new-cols",
+            el("div.gm-new-col.gm-new-map", el("h2", "Choose a map"), mapRow),
             el(
-              "div.gm-new-col.gm-new-map",
-              el("h2", "Choose a map"),
-              mapRow,
+              "div.gm-new-col.gm-new-side",
+              el("div.gm-side-head", sideTitle, wheelButton),
+              seatRow.root,
               mapIntro,
-              sizeField,
-              playersField,
-              waterField,
-              randomNote,
+              randomBox,
             ),
-            el(
-              "div.gm-new-col.gm-new-faction",
-              el("h2", you, "Choose your faction"),
-              factionCards,
-            ),
-            // Under the map column on a wide screen, so six faction cards
-            // and the New game bar fit 768 px (beads bzc.135, bzc.219);
-            // after the cards when the columns stack.
-            factionDetail,
           ),
           el(
             "div.gm-new-bar",

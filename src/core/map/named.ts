@@ -61,7 +61,7 @@ import {
 } from "./types.ts";
 import type { GameMap, MapCell, MapObject } from "./types.ts";
 
-export type { MapEdit, NamedMapDef } from "../../data/named-maps.ts";
+export type { MapEdit, NamedMapDef, SeatLock } from "../../data/named-maps.ts";
 export { MATCH_MAPS, NAMED_MAPS } from "../../data/named-maps.ts";
 
 /** The named map definition with this id, or undefined. */

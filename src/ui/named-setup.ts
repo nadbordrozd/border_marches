@@ -1,36 +1,14 @@
 /**
- * The players and the poster of a named map. Pure, without the page:
- * tools/menu-posters.mjs draws the menu's posters from it.
+ * The poster and the start towns of a named map. Pure, without the page:
+ * tools/menu-posters.mjs writes the menu's posters from it.
  */
 import { newGame } from "../core/game/index.ts";
-import type { PlayerSetup } from "../core/game/index.ts";
+import type { GameState } from "../core/game/index.ts";
 import { buildNamedMap, NAMED_MAPS } from "../core/map/named.ts";
 import type { NamedMapDef } from "../core/map/named.ts";
-import type { FactionId } from "../data/types.ts";
 import { minimapPixels } from "./minimap.ts";
 
 export { NAMED_MAPS };
-
-/**
- * The players of a named map: the human takes seat 0 with its faction and
- * the computer the map's recommended factions for the other seats; when
- * the human picks a faction recommended for another seat, the two swap.
- * On a demo map (bead bzc.289) the human is alone.
- */
-export function namedPlayerSetups(
-  def: NamedMapDef,
-  faction: FactionId,
-): PlayerSetup[] {
-  if (def.demo !== undefined) return [{ kind: "human", faction }];
-  const factions = [...def.factions];
-  const k = factions.indexOf(faction);
-  if (k > 0) factions[k] = factions[0] ?? faction;
-  factions[0] = faction;
-  return factions.map((f, i) => ({
-    kind: i === 0 ? "human" : "ai",
-    faction: f,
-  }));
-}
 
 export interface PosterPixels {
   readonly width: number;
@@ -38,16 +16,57 @@ export interface PosterPixels {
   readonly pixels: Uint8ClampedArray<ArrayBuffer>;
 }
 
-/** Minimap pixels of a named map at its start, unfogged. */
-export function namedMapPixels(def: NamedMapDef): PosterPixels {
-  const state = newGame(buildNamedMap(def), {
+/** A named map's game at its start, with its own factions. */
+function posterGame(def: NamedMapDef): GameState {
+  return newGame(buildNamedMap(def), {
     seed: def.seed,
-    players: namedPlayerSetups(def, def.factions[0] ?? "humans"),
+    players:
+      def.demo === undefined
+        ? def.factions.map((faction) => ({ kind: "ai", faction }))
+        : [{ kind: "human", faction: def.factions[0] ?? "humans" }],
   });
+}
+
+/** Minimap pixels of a named map at its start, unfogged. */
+export function namedMapPixels(
+  def: NamedMapDef,
+  state: GameState = posterGame(def),
+): PosterPixels {
   // Player -1 sees no fog: the whole map, every town in its owner colour.
   return {
     width: state.map.width,
     height: state.map.height,
     pixels: minimapPixels(state, -1),
   };
+}
+
+/** Where each seat's start towns stand on the poster, in percent. */
+export type PosterStarts = ReadonlyArray<ReadonlyArray<readonly number[]>>;
+
+/**
+ * The middle of every start town, by seat: src/assets/posters/starts.json,
+ * which the setup marks on the poster (bead bzc.292). A demo map has none:
+ * nobody picks a seat there.
+ */
+export function namedMapStarts(
+  def: NamedMapDef,
+  state: GameState = posterGame(def),
+): PosterStarts {
+  if (def.demo !== undefined) return [];
+  const { map } = state;
+  const percent = (sum: number, cells: number, side: number): number =>
+    Math.round((1000 * (sum / cells + 0.5)) / side) / 10;
+  return state.players.map((p) =>
+    map.objects
+      .filter((o) => o.kind === "town" && state.towns[o.id]?.owner === p.id)
+      .map((o) => {
+        const cells = [[o.x, o.y] as const, ...o.blocked];
+        const sum = (axis: 0 | 1): number =>
+          cells.reduce((n, c) => n + c[axis], 0);
+        return [
+          percent(sum(0), cells.length, map.width),
+          percent(sum(1), cells.length, map.height),
+        ];
+      }),
+  );
 }

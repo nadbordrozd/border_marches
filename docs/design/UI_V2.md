@@ -145,6 +145,35 @@ Changes:
    there is none; New game is the gold button otherwise. (UI2-16)
 3. P3 The seed and the computer difficulty move under an "Options" fold;
    defaults stay as now. (UI2-16)
+4. The faction cards gave way to a row of players (bead bzc.292), see below.
+
+#### The row of players (bead bzc.292)
+
+A colour is a seat: red, blue, green and purple are players 0 to 3, each with
+the map's own start, and move in that order. The setup shows one shield per
+seat, in its colour, with a creature of its faction for a crest.
+
+| Input                                              | Effect                                                                     |
+| -------------------------------------------------- | -------------------------------------------------------------------------- |
+| Click or tap a shield                              | The next faction, and Random after the last; right- or Shift-click go back |
+| Click or tap the badge under another seat's shield | You play that colour; the factions stay where they are                     |
+| Hover (long-press by touch)                        | The faction's card: army, play style, trait, magic                         |
+
+- The only text is the faction's name and "You"; a gold rim marks your seat.
+- Any mix goes, repeats included. Random is drawn from the game's seed when
+  the game starts, and is a faction nobody else has while one is left.
+- On a named map the poster shows each start in its seat's colour, and raises
+  the one whose shield is under the pointer. A random map has no picture yet.
+- A map may lock seats: `NamedMapDef.locks`, one `{ faction?, kind? }` or null
+  per seat. A locked shield or badge shows a padlock, does not change, and its
+  card says why. No shipped map locks any.
+- A demo map has no rivals and shows no row.
+- The last seat and factions are remembered in the browser. The address takes
+  `seat=` (0 to 3) and `factions=` (a comma list; an empty place keeps the
+  default) beside `faction=`, which is your own seat's. `locks=` is for checks
+  only, e.g. `locks=goblins,,ai,human+undead`.
+- The posters' starts are generated with them: `npm run menu:posters` writes
+  `src/assets/posters/starts.json`.
 
 ### Gallery
 

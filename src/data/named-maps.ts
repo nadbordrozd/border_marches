@@ -203,20 +203,32 @@ export interface NamedMapGen {
   guardsByHand?: boolean;
 }
 
+/** What a map fixes of one seat on the setup screen. */
+export interface SeatLock {
+  /** Always this faction. */
+  readonly faction?: FactionId;
+  /** Always the human's seat, or always a computer's. */
+  readonly kind?: "human" | "ai";
+}
+
 export interface NamedMapDef {
   id: string;
   name: string;
-  /** One paragraph for the setup screen. */
+  /** One paragraph for the setup screen; starts by colour, as any faction
+   * may play them. */
   intro: string;
   size: MapSize;
   players: PlayerCount;
   seed: number;
   /** Generator options (absent on the first two maps). */
   gen?: NamedMapGen;
-  /** Recommended faction per player slot (slot 0 is the human). */
+  /** The faction each seat (player colour) has until the player picks. */
   factions: readonly FactionId[];
-  /** One line on the recommended setup. */
-  setup: string;
+  /**
+   * What the map fixes per seat (bead bzc.292), by player index; a seat
+   * without an entry, or null, is free. No shipped map locks a seat.
+   */
+  locks?: readonly (SeatLock | null)[];
   edits: readonly MapEdit[];
   /**
    * A demo map (bead bzc.289): the player is alone on it, with the towns its
@@ -240,8 +252,6 @@ const KEEPERS_TOLL: NamedMapDef = {
   players: 2,
   seed: 23,
   factions: ["humans", "undead"],
-  setup:
-    "You as The Realm in the north-west against The Restless (computer) in the south-east; any faction can take either seat.",
   edits: [
     {
       op: "set",
@@ -547,13 +557,11 @@ const HOURGLASS_MARCHES: NamedMapDef = {
   id: "hourglass-marches",
   name: "The Hourglass Marches",
   intro:
-    "Three castaway courts land on the Marches in the same week: the Realm's knights in the southern jungle, the Restless in the north-western meadows and the Goblin Horde on the eastern steppe. The Hourglass with No Bottom landed with them and broke in three. A seer in the Hold's ring will trade the Upper Bulb for a deed done; a beanstalk giant sits on a Pinch of Sand in the cleft south of the Hold; and the Lower Bulb waits in a Keepers' Vault in the northern hills, behind blue gates whose key the keymaster sells beside the Hold. Assemble the Hourglass and time stops for your army alone. Victory: be the last court standing.",
+    "Three castaway courts land on the Marches in the same week: Red in the southern jungle, Blue in the north-western meadows and Green on the eastern steppe. The Hourglass with No Bottom landed with them and broke in three. A seer in the Hold's ring will trade the Upper Bulb for a deed done; a beanstalk giant sits on a Pinch of Sand in the cleft south of the Hold; and the Lower Bulb waits in a Keepers' Vault in the northern hills, behind blue gates whose key the keymaster sells beside the Hold. Assemble the Hourglass and time stops for your army alone. Victory: be the last court standing.",
   size: "M",
   players: 3,
   seed: 92,
   factions: ["humans", "undead", "goblins"],
-  setup:
-    "You as The Realm in the south, The Restless (computer) in the north-west and The Goblin Horde (computer) in the east; pick any faction and the computer takes the other two.",
   edits: [
     {
       op: "set",
@@ -1175,7 +1183,7 @@ const NINEFOLD_LANDFALL: NamedMapDef = {
   id: "ninefold-landfall",
   name: "The Ninefold Landfall",
   intro:
-    "Nine worlds sank on the same night and landed here together, stitched into one patchwork shore: meadow, jungle and steppe, red badlands and grey waste, a frozen north, a field of lava, a desert round an oasis lake, and the sea. Three courts wake among them: the Realm in the south-eastern jungle, the Restless in the western meadows and the Goblin Horde on the northern steppe. One drowned world buried its giant with the Second Left Glove, and the landing tore it in three: the Thumb lies with a king in the Pyramid beside the oasis, the Lining in the Frost Giant's Barrow under the northern snow, and the Odd Cufflink under four tyrant lizards at the bottom of the lava fields. Between them wait the Sphinx and her riddles, the Sun Temple, the Aurora Spire, the walruses' rookery and more treasure than any one world ever held. Victory: be the last court standing.",
+    "Nine worlds sank on the same night and landed here together, stitched into one patchwork shore: meadow, jungle and steppe, red badlands and grey waste, a frozen north, a field of lava, a desert round an oasis lake, and the sea. Three courts wake among them: Red in the south-eastern jungle, Blue in the western meadows and Green on the northern steppe. One drowned world buried its giant with the Second Left Glove, and the landing tore it in three: the Thumb lies with a king in the Pyramid beside the oasis, the Lining in the Frost Giant's Barrow under the northern snow, and the Odd Cufflink under four tyrant lizards at the bottom of the lava fields. Between them wait the Sphinx and her riddles, the Sun Temple, the Aurora Spire, the walruses' rookery and more treasure than any one world ever held. Victory: be the last court standing.",
   size: "M",
   players: 3,
   seed: 4354,
@@ -1186,8 +1194,6 @@ const NINEFOLD_LANDFALL: NamedMapDef = {
     composition: true,
   },
   factions: ["humans", "undead", "goblins"],
-  setup:
-    "You as The Realm in the south-east, The Restless (computer) in the west and The Goblin Horde (computer) in the north; pick any faction and the computer takes the other two.",
   edits: [
     // Names.
     {
@@ -1954,7 +1960,7 @@ const CARTOGRAPHERS_FOLLY: NamedMapDef = {
   id: "cartographers-folly",
   name: "The Cartographer's Folly",
   intro:
-    "The Royal Cartographer was told to draw every land of the world on one sheet. Short of vellum and of time, he drew them all side by side, and the world, not daring to contradict a royal map, moved to match. The Realm wakes in the north-eastern jungle and the Goblin Horde in the south-western meadows, with every land between them: steppe and red badlands, the grey waste, a frozen west, a desert round twin oasis lakes, a field of lava, the Candy Kingdom's sugar meadow on the northern shore, a swamp in the south, and the sea. Each land keeps its own wonders: the Pyramid and the Sphinx, the Frost Giant's Barrow and the Aurora Spire, the Infernal Forge and the Brimstone Pit, the Gingerbread Cottage and the Sugar Fountain, the Drowned Temple and the Witch's Hut. Three neutral towns of the Restless, the Realm and the Candy Kingdom wait to be taken, and the Warlord's Hold sits where the ink was spilled. Victory: be the last court standing.",
+    "The Royal Cartographer was told to draw every land of the world on one sheet. Short of vellum and of time, he drew them all side by side, and the world, not daring to contradict a royal map, moved to match. Red wakes in the north-eastern jungle and Blue in the south-western meadows, with every land between them: steppe and red badlands, the grey waste, a frozen west, a desert round twin oasis lakes, a field of lava, the Candy Kingdom's sugar meadow on the northern shore, a swamp in the south, and the sea. Each land keeps its own wonders: the Pyramid and the Sphinx, the Frost Giant's Barrow and the Aurora Spire, the Infernal Forge and the Brimstone Pit, the Gingerbread Cottage and the Sugar Fountain, the Drowned Temple and the Witch's Hut. Three neutral towns of the Restless, the Realm and the Candy Kingdom wait to be taken, and the Warlord's Hold sits where the ink was spilled. Victory: be the last court standing.",
   size: "M",
   players: 2,
   seed: 2853,
@@ -1967,8 +1973,6 @@ const CARTOGRAPHERS_FOLLY: NamedMapDef = {
     secondaryShare: [0.14, 0.2],
   },
   factions: ["humans", "goblins"],
-  setup:
-    "You as The Realm in the north-east, The Goblin Horde (computer) in the south-west; pick any faction and the computer takes the other.",
   edits: [
     // Names: one neutral town of each faction the starts are not.
     {
@@ -2168,7 +2172,7 @@ const SALTGLASS_ISLES: NamedMapDef = {
   id: "saltglass-isles",
   name: "The Saltglass Isles",
   intro:
-    "A bright sea strewn with sea glass, and eight islands round a ninth. The Realm wakes in the north-west and the Candy Kingdom in the south-east, each with a harbour and a boat at the dock. Round them lie a pirate island, a reef island where sirens sing, a jungle, a lighthouse town with a shipwright, a snowy islet with walruses and a swamp with a ferry of its own. A current runs clockwise round the islands, and three wrecks rot in the south-western graveyard. In the middle sits the Warlord's Hold, reached by ship only past a Kraken, or on lily pads from the swamp. Victory: be the last lord standing.",
+    "A bright sea strewn with sea glass, and eight islands round a ninth. Red wakes in the north-west and Blue in the south-east, each with a harbour and a boat at the dock. Round them lie a pirate island, a reef island where sirens sing, a jungle, a lighthouse town with a shipwright, a snowy islet with walruses and a swamp with a ferry of its own. A current runs clockwise round the islands, and three wrecks rot in the south-western graveyard. In the middle sits the Warlord's Hold, reached by ship only past a Kraken, or on lily pads from the swamp. Victory: be the last lord standing.",
   size: "M",
   players: 2,
   seed: 3174,
@@ -2194,8 +2198,6 @@ const SALTGLASS_ISLES: NamedMapDef = {
     },
   },
   factions: ["humans", "candy"],
-  setup:
-    "A sea map: you as The Realm in the north-west against the Candy Kingdom (computer) in the south-east; any faction can take either seat.",
   edits: [
     // The ring's two neutral towns.
     {
@@ -2990,7 +2992,7 @@ const TENFOLD_SHORE: NamedMapDef = {
   id: "tenfold-shore",
   name: "The Tenfold Shore",
   intro:
-    "Ten lands on one great shore, with the sea along the south and both sides: snow, ash and lava in the north, a desert crossroads in the middle, meadows, steppe, badlands, swamp, jungle and frosting round it. The Realm wakes in the western meadows, the Candy Kingdom on the eastern steppe and the Goblin Horde in the southern jungle, each with a harbour on the water. The Warlord's Hold squats in the northern wastes. Out in the southern sea lie Parrot Cay and Cinder Isle, each hoarding a sea treasure. Victory: be the last lord standing.",
+    "Ten lands on one great shore, with the sea along the south and both sides: snow, ash and lava in the north, a desert crossroads in the middle, meadows, steppe, badlands, swamp, jungle and frosting round it. Red wakes in the western meadows, Blue on the eastern steppe and Green in the southern jungle, each with a harbour on the water. The Warlord's Hold squats in the northern wastes. Out in the southern sea lie Parrot Cay and Cinder Isle, each hoarding a sea treasure. Victory: be the last lord standing.",
   size: "L",
   players: 3,
   seed: 5007,
@@ -3121,8 +3123,6 @@ const TENFOLD_SHORE: NamedMapDef = {
     },
   },
   factions: ["humans", "candy", "goblins"],
-  setup:
-    "Three lords: you as The Realm in the west against the Candy Kingdom and the Goblin Horde (computer); any faction can take any seat.",
   edits: [
     // Reeds beside dunes read as a mistake (MAP_COMPOSITION section 8):
     // a strip of meadow parts the swamp from the desert.
@@ -3639,7 +3639,7 @@ const QUARTERED_CROWN: NamedMapDef = {
   id: "quartered-crown",
   name: "The Quartered Crown",
   intro:
-    "One great land quartered among four lords, with the sea all round it. The Realm wakes in the northern meadows, the Goblin Horde in the eastern badlands, the Lost World in the southern jungle and the Restless in the western wastes, each with a harbour on the water. Four long headlands reach out between them, with a neutral town on each: Emberholm in the lava, Brittle Harbour on the frosting, Fernmouth in the swamp and Rimewatch in the snow. Every road inland crosses steppe, meadow or jungle to the desert at the heart of the Crown, where the Warlord's Hold squats. Eight isles lie in the gulfs between the headlands, each with a prize, and two with towns of their own: Gallowmere in the north and Scrapjaw in the south. Victory: be the last lord standing.",
+    "One great land quartered among four lords, with the sea all round it. Red wakes in the northern meadows, Blue in the eastern badlands, Green in the southern jungle and Purple in the western wastes, each with a harbour on the water. Four long headlands reach out between them, with a neutral town on each: Emberholm in the lava, Brittle Harbour on the frosting, Fernmouth in the swamp and Rimewatch in the snow. Every road inland crosses steppe, meadow or jungle to the desert at the heart of the Crown, where the Warlord's Hold squats. Eight isles lie in the gulfs between the headlands, each with a prize, and two with towns of their own: Gallowmere in the north and Scrapjaw in the south. Victory: be the last lord standing.",
   size: "L",
   players: 4,
   seed: 37,
@@ -3868,8 +3868,6 @@ const QUARTERED_CROWN: NamedMapDef = {
     },
   },
   factions: ["humans", "goblins", "lost-world", "undead"],
-  setup:
-    "Four lords: you as The Realm in the north against the Goblin Horde, the Lost World and the Restless (computer); any faction can take any seat.",
   edits: [
     // A built Shipyard at each start (as on the Tenfold Shore).
     {
@@ -4387,8 +4385,6 @@ const GRAND_TOUR: NamedMapDef = {
     },
   },
   factions: ["humans", "undead"],
-  setup:
-    "pick any faction: you hold a town of each, and the game opens on your pick.",
   demo: { treasury: { gold: 900000, wood: 2000, ore: 1500, essence: 600 } },
   edits: [
     {

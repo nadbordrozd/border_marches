@@ -413,7 +413,7 @@ export function eliminate(
   events.push({ type: "player-eliminated", player: player.id });
 }
 
-/** The human's player index (RULES_V2 5.1: player 0). */
+/** The human's player index: any seat (RULES_V2 5.1); 0 without a human. */
 export function humanPlayer(state: GameState): number {
   return state.players.find((p) => p.kind === "human")?.id ?? 0;
 }

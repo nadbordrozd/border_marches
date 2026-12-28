@@ -101,7 +101,8 @@
 /*
  * The main menu and new-game setup (bead bzc.66, UI_V2 UI2-16): a header
  * with the title, the sound settings, Continue and the Gallery; the setup
- * in two columns (left the map, right the faction cards); a bar with the
+ * in two columns (left the maps; right the row of players, seat-row.css,
+ * over the map's poster and story); a bar with the
  * Options fold, the keys and New game. Fits 1366x768 and 1280x800 without
  * scrolling the page (bead bzc.219).
  */
@@ -193,32 +194,10 @@
   border-top: 1px solid var(--gm-trim-dark);
 }
 
-/*
- * The map column, with the chosen faction's detail under it, beside the
- * faction cards (six cards, two a row, and the bar fit a 1280 x 800
- * screen).
- */
 .gm-new-cols {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  grid-template-rows: auto 1fr;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr);
   gap: 10px 24px;
-  align-items: start;
-}
-
-.gm-new-map {
-  grid-column: 1;
-  grid-row: 1;
-}
-
-.gm-new-faction {
-  grid-column: 2;
-  grid-row: 1 / span 2;
-}
-
-.gm-new-cols > .gm-faction-detail {
-  grid-column: 1;
-  grid-row: 2;
 }
 
 .gm-new-col {
@@ -242,10 +221,29 @@
   gap: 10px;
 }
 
+/* The button hangs over the line, so both columns start level. */
+.gm-side-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  height: 21px;
+}
+
+.gm-side-head .mw-open {
+  margin-bottom: -4px;
+  padding: 1px 9px;
+  font-size: 12px;
+}
+
 .gm-field[hidden],
-.gm-water[hidden],
-.gm-map-intro[hidden] {
+.gm-side-head .mw-open[hidden],
+.gm-map-intro[hidden],
+.gm-map-random-box[hidden] {
   display: none;
+}
+
+.gm-map-random-box .gm-size {
+  padding: 10px 4px;
 }
 
 .gm-field label {
@@ -356,145 +354,147 @@
   color: var(--gm-gold-dim);
 }
 
+/* The chosen map: its poster with the starts, and its story beside it. */
 .gm-map-intro {
   display: grid;
-  grid-template-columns: 120px minmax(0, 1fr);
-  gap: 6px 12px;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  flex: 1 1 0;
+  gap: 14px;
+  min-height: 0;
+  max-height: 352px;
   padding: 10px;
   font-size: 12px;
-  line-height: 1.45;
+  line-height: 1.5;
   background: rgb(10 8 5 / 50%);
   box-shadow: var(--gm-inset-shadow);
 }
 
+.gm-map-story {
+  align-self: start;
+  max-height: 100%;
+  margin: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--gm-trim-dark) transparent;
+}
+
+.gm-map-big {
+  position: relative;
+  align-self: start;
+  aspect-ratio: 1;
+  height: 100%;
+  max-width: 300px;
+  max-height: 300px;
+}
+
 .gm-map-poster-big {
-  grid-row: span 2;
-  width: 120px;
-  height: 120px;
+  display: block;
+  width: 100%;
+  height: 100%;
   background: var(--gm-ink);
   box-shadow: 0 0 0 1px var(--gm-trim-dark);
 }
 
-.gm-map-intro p {
-  margin: 0;
+/* A demo has no players to seat: a bigger poster over its story. */
+.gm-map-demo {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr) auto;
+  max-height: 568px;
 }
 
-.gm-map-note {
-  margin: 2px 0 0;
-  font-size: 12px;
-  line-height: 1.45;
-  color: var(--gm-dim);
+.gm-map-demo .gm-map-big {
+  justify-self: center;
+  max-width: 440px;
+  max-height: 440px;
 }
 
-.gm-map-intro .gm-map-setup {
-  color: var(--gm-gold-dim);
+/* A start: a small shield in its player's colour (bead bzc.292). */
+.gm-start {
+  position: absolute;
+  z-index: 1;
+  width: 0;
+  height: 0;
+  pointer-events: none;
 }
 
-/* ------------------------------------------------ faction column */
-
-/*
- * Six factions since the Lost World (bead bzc.217): two cards a row, each
- * with its name and play style over its hero and its lowest and highest
- * creatures (the middle one of the showcase is left out for the width).
- */
-.gm-faction-cards {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 6px;
+.gm-start-shield {
+  position: absolute;
+  top: -11px;
+  left: -9px;
+  width: 18px;
+  height: 21px;
+  background: var(--gm-ink);
+  clip-path: polygon(0 0, 100% 0, 100% 58%, 50% 100%, 0 58%);
+  transition: transform 120ms ease-out;
 }
 
-.gm-btn.gm-faction-card {
-  display: grid;
-  grid-template-columns: 72px minmax(0, 1fr);
-  grid-template-rows: auto auto;
-  align-items: end;
-  gap: 2px 8px;
-  padding: 6px 10px 2px;
-  border-left: 5px solid var(--gm-faction-colour, #6b5a3e);
-  text-align: left;
+.gm-start-shield::before,
+.gm-start-shield::after {
+  position: absolute;
+  inset: 1px 1px 1.5px;
+  background: #d8cdb4;
+  clip-path: inherit;
+  content: "";
 }
 
-.gm-faction-card .gm-faction-text {
-  grid-column: 1 / -1;
-  grid-row: 1;
-  align-self: start;
+.gm-start-shield::after {
+  inset: 3px 3px 4px;
+  background: var(--seat);
 }
 
-.gm-faction-card .gm-faction-hero {
-  grid-column: 1;
-  grid-row: 2;
+.gm-start-mine {
+  z-index: 2;
 }
 
-.gm-faction-card .gm-faction-army {
-  grid-column: 2;
-  grid-row: 2;
-  justify-self: end;
+.gm-start-mine .gm-start-shield {
+  transform: scale(1.3);
 }
 
-.gm-faction-army .gm-faction-unit:nth-child(2) {
-  display: none;
+.gm-start-mine .gm-start-shield::before {
+  background: var(--gm-gold);
 }
 
-.gm-faction-hero,
-.gm-faction-unit {
-  image-rendering: pixelated;
-  filter: drop-shadow(0 3px 2px rgb(0 0 0 / 55%));
+.gm-start-lit {
+  z-index: 3;
 }
 
-.gm-faction-text {
-  align-self: center;
+.gm-start-lit .gm-start-shield {
+  transform: scale(1.75);
+}
+
+.gm-start-lit::before {
+  position: absolute;
+  top: -27px;
+  left: -27px;
+  width: 54px;
+  height: 54px;
+  box-sizing: border-box;
+  border: 3px solid var(--gm-gold);
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 1px var(--gm-ink),
+    inset 0 0 0 1px var(--gm-ink);
+  animation: gm-start-ring 260ms ease-out;
+  content: "";
+}
+
+@keyframes gm-start-ring {
+  from {
+    opacity: 0;
+    transform: scale(1.7);
+  }
+}
+
+.gm-map-random-box {
   display: flex;
+  flex: none;
   flex-direction: column;
-  gap: 4px;
-  min-width: 0;
-}
-
-.gm-faction-name {
-  font:
-    bold 17px Georgia,
-    serif;
-  color: var(--gm-gold-dim);
-}
-
-.gm-faction-style {
-  font-size: 12px;
-  line-height: 1.35;
-}
-
-.gm-faction-army {
-  display: flex;
-  align-items: flex-end;
-  gap: 2px;
-  padding: 0 4px 1px;
-  border-bottom: 1px solid rgb(201 154 60 / 35%);
-}
-
-.gm-faction-card.gm-selected .gm-faction-name {
-  color: var(--gm-gold);
-}
-
-.gm-faction-card:not(.gm-selected) img {
-  filter: saturate(0.55) brightness(0.8) drop-shadow(0 3px 2px rgb(0 0 0 / 55%));
-}
-
-.gm-faction-card:not(.gm-selected) .gm-faction-style {
-  color: var(--gm-dim);
-}
-
-/* Room for the longest faction text, so the bar below never moves. */
-.gm-faction-detail {
-  min-height: calc(5 * 1.45em);
-  font-size: 12px;
-  line-height: 1.45;
-  color: var(--gm-dim);
-}
-
-.gm-faction-detail p {
-  margin: 0;
-}
-
-.gm-faction-detail b {
-  color: var(--gm-gold-dim);
+  gap: 14px;
+  padding: 16px 14px;
+  background: rgb(10 8 5 / 50%);
+  box-shadow: var(--gm-inset-shadow);
 }
 
 /* ------------------------------------------------ bar: options, new game */
@@ -593,18 +593,15 @@
 }
 
 /*
- * Two columns (bead bzc.219): the faction cards set the least height of
- * the setup, which otherwise fills the screen down to the New game bar, so
- * the bar shows without scrolling whenever the cards fit (1366x768 and up).
- * The map column takes the height it is given and scrolls inside: the map
- * list first, then a long map story, each in its own box. A screen too
- * short for the cards scrolls the page as before.
+ * Two columns (beads bzc.219, bzc.292): the setup fills the screen down to
+ * the New game bar. The map list takes the height it is given and scrolls
+ * inside; so does a long story beside its poster. A screen too short for
+ * the row of players and a small poster scrolls the page.
  */
 @media (min-width: 1000px) {
   /*
    * The box fills the screen and the columns take what the header and the
-   * New game bar leave, whatever their heights (bead bzc.287); content too
-   * tall for the screen still grows the box, and the menu scrolls.
+   * New game bar leave, whatever their heights (bead bzc.287).
    */
   .gm-menu {
     flex-direction: column;
@@ -636,39 +633,25 @@
 
   .gm-new-cols {
     flex: 1 0 auto;
-    grid-template-rows: minmax(0, 1fr) auto;
+    grid-template-rows: minmax(400px, 1fr);
   }
 
-  .gm-new-map {
-    align-self: stretch;
+  .gm-new-col {
     contain: size;
   }
+}
 
-  .gm-new-map > * {
-    flex: none;
-  }
+.gm-new-map > .gm-map-row {
+  flex: 0 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--gm-trim-dark) transparent;
+}
 
-  .gm-new-map > .gm-map-row {
-    flex: 0 1 auto;
-    min-height: 150px;
-    overflow-y: auto;
-    overscroll-behavior: contain;
-    scrollbar-width: thin;
-    scrollbar-color: var(--gm-trim-dark) transparent;
-  }
-
-  .gm-new-map > .gm-map-intro {
-    flex: 0 1 auto;
-    min-height: 140px;
-    overflow-y: auto;
-    overscroll-behavior: contain;
-    scrollbar-width: thin;
-    scrollbar-color: var(--gm-trim-dark) transparent;
-  }
-
-  .gm-new-map > .gm-more-below {
-    mask-image: linear-gradient(to bottom, #000 calc(100% - 32px), transparent);
-  }
+.gm-new .gm-more-below {
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 32px), transparent);
 }
 
 /* With a saved game a narrower header has no room for Continue beside the
@@ -695,40 +678,40 @@
   }
 }
 
-/* A small tablet (1024 px): the faction cards get the wider column, so
-   the hero stands clear of the creatures. */
-@media (min-width: 1000px) and (max-width: 1099px) {
-  .gm-new-cols {
-    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr);
-    column-gap: 18px;
-  }
-}
-
-/* Below 1000 px the columns stack and the menu scrolls. */
+/*
+ * Below 1000 px the columns stack: the list, then the players and the map;
+ * a tablet held upright still shows all of it.
+ */
 @media (max-width: 999px) {
+  .gm-menu {
+    --gm-menu-top: 8px;
+  }
+
+  .gm-menu-box {
+    gap: 8px;
+  }
+
   .gm-new-cols {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .gm-new-cols {
-    grid-template-rows: none;
+  .gm-new-map > .gm-map-row {
+    max-height: 174px;
   }
 
-  .gm-new-map,
-  .gm-new-faction,
-  .gm-new-cols > .gm-faction-detail {
-    grid-column: auto;
-    grid-row: auto;
+  .gm-new-side .gm-map-intro {
+    flex: none;
+    height: 260px;
+  }
+
+  .gm-new-side .gm-map-demo {
+    height: 420px;
   }
 }
 
 @media (max-width: 640px) {
   .gm-menu-box {
     padding: 14px 16px 10px;
-  }
-
-  .gm-faction-cards {
-    grid-template-columns: minmax(0, 1fr);
   }
 
   .gm-new-bar {

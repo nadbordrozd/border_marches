@@ -273,7 +273,11 @@ const SVG_NS = "http://www.w3.org/2000/svg";
 
 /** A glyph as an inline SVG at `scale` px per pixel, in currentColor. */
 export function glyph(name: SideGlyph, scale = 2): SVGSVGElement {
-  const rows = GLYPHS[name];
+  return pixelGlyph(GLYPHS[name], scale);
+}
+
+/** Square pixel rows ('#' is a pixel) as an inline SVG, in currentColor. */
+export function pixelGlyph(rows: readonly string[], scale = 2): SVGSVGElement {
   const size = rows.length;
   const svg = document.createElementNS(SVG_NS, "svg");
   svg.setAttribute("class", "gm-glyph");

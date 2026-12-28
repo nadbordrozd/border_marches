@@ -153,11 +153,13 @@ export function keywordCard(id: string): HTMLElement {
 
 /**
  * Highlights a tooltip card's keywords and returns it with their boxes
- * beside it (or the card alone when it mentions none).
+ * beside it (or the card alone when it mentions none, or is marked
+ * `gm-tip-plain`: a short card beside things it must not cover).
  */
 export function withKeywordBoxes(card: Node): Node {
   if (!(card instanceof HTMLElement)) return card;
   if (card.classList.contains("gm-kw-col")) return card;
+  if (card.classList.contains("gm-tip-plain")) return card;
   const ids = highlightKeywords(card);
   const col = keywordColumn(ids);
   if (col === null) return card;

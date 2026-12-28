@@ -14,9 +14,11 @@ export {
   newFactionTown,
   newLostWorldTown,
   pickupInfo,
+  resolveFactions,
   type NewGameOptions,
   type PickupInfo,
   type PlayerSetup,
+  type SeatSetup,
 } from "./newGame.ts";
 export { mapStarts, prepareStarts, type StartSite } from "./starts.ts";
 export {

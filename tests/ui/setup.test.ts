@@ -9,6 +9,8 @@ import { HEAVY_TIMEOUT } from "../timeouts.ts";
 import { DEFAULT_GEN_CONFIG, MAP_SIZES } from "../../src/core/map/generate.ts";
 import { NAMED_MAPS, buildNamedMap } from "../../src/core/map/named.ts";
 import { hasHeroArt, hasUnitArt } from "../../src/assets/unit-art.ts";
+import { endTurn, humanPlayer, mapStarts } from "../../src/core/game/index.ts";
+import { settleOutcome } from "../../src/core/game/players.ts";
 import { getCreature } from "../../src/data/creatures.ts";
 import { playableFactions } from "../../src/data/factions.ts";
 import {
@@ -16,7 +18,6 @@ import {
   MAP_SIZE_INFO,
   SETUP_SIZES,
   createGame,
-  factionShowcase,
   playerSetups,
   playersFor,
   randomMapRows,
@@ -27,6 +28,8 @@ import {
   waterFor,
   writeWaterSetting,
 } from "../../src/ui/app.ts";
+import { readSave, saveGame } from "../../src/ui/save.ts";
+import { factionShowcase } from "../../src/ui/seat-row.ts";
 import { WATER_MODES } from "../../src/core/map/generate.ts";
 import { HARBOUR_SHIPYARD } from "../../src/data/naval.ts";
 
@@ -166,6 +169,124 @@ describe(
       expect(mine).toHaveLength(2);
       for (const t of mine) expect(t.buildings).toContain(HARBOUR_SHIPYARD);
       expect((isles.ships ?? []).length).toBeGreaterThanOrEqual(2);
+    });
+  },
+);
+
+describe(
+  "any seat, any faction (bead bzc.292)",
+  { timeout: HEAVY_TIMEOUT },
+  () => {
+    const base = {
+      seed: 11,
+      size: "S" as const,
+      players: 4,
+      faction: "undead" as const,
+      map: "quartered-crown",
+    };
+
+    it("starts the human in each of the four colours, on that colour's start", () => {
+      const starts = mapStarts(buildNamedMap("quartered-crown"));
+      const factions = ["humans", "undead", "goblins", "dwarves"] as const;
+      for (const seat of [0, 1, 2, 3]) {
+        const s = createGame({ ...base, seat, factions });
+        expect(humanPlayer(s)).toBe(seat);
+        expect(s.players.map((p) => p.kind)).toEqual(
+          [0, 1, 2, 3].map((i) => (i === seat ? "human" : "ai")),
+        );
+        expect(s.players.map((p) => p.faction)).toEqual(factions);
+        expect(s.players.map((p) => p.colour)).toEqual([
+          "red",
+          "blue",
+          "green",
+          "purple",
+        ]);
+        // Red moves first whoever plays it.
+        expect(s.currentPlayer).toBe(0);
+        const town = s.towns[starts[seat]!.townId!]!;
+        expect([town.owner, town.faction]).toEqual([seat, factions[seat]]);
+        const hero = s.heroes.find((h) => h.owner === seat)!;
+        expect([hero.x, hero.y]).toEqual([starts[seat]!.x, starts[seat]!.y]);
+        // The human's own ground is what it sees.
+        expect(s.players[seat]!.explored[hero.y * s.map.width + hero.x]).toBe(
+          true,
+        );
+      }
+    });
+
+    it("lets the human win, lose and act from another seat than the first", () => {
+      const s = createGame({ ...base, seat: 2 });
+      let now = s;
+      for (const p of [0, 1]) {
+        expect(now.currentPlayer).toBe(p);
+        const r = endTurn(now);
+        if (!r.ok) throw new Error(r.message);
+        now = r.state;
+      }
+      expect([now.currentPlayer, now.day]).toEqual([2, 1]);
+      const out = (gone: number[]) => {
+        const t = structuredClone(now);
+        for (const p of t.players) p.eliminated = gone.includes(p.id);
+        settleOutcome(t, []);
+        return t.status;
+      };
+      expect(out([0])).toBe("playing");
+      expect(out([0, 1, 3])).toBe("won");
+      expect(out([2])).toBe("lost");
+      // Its save is read back in its seat.
+      const kept = new Map<string, string>();
+      const storage = {
+        getItem: (k: string) => kept.get(k) ?? null,
+        setItem: (k: string, v: string) => void kept.set(k, v),
+        removeItem: (k: string) => void kept.delete(k),
+      };
+      expect(saveGame(storage, now)).toBe(true);
+      const again = readSave(storage);
+      expect(again.kind === "ok" && humanPlayer(again.state)).toBe(2);
+    });
+
+    it("gives Hard's head start to the first seat when a computer has it", () => {
+      const hard = createGame({ ...base, seat: 1, difficulty: "hard" });
+      const gold = hard.players.map((p) => p.resources.gold);
+      expect(gold[0]).toBeGreaterThan(gold[1]!);
+      expect(gold[2]).toBe(gold[0]);
+    });
+
+    it("draws Random from the game's seed, on a random map too", () => {
+      const four = (seed: number) =>
+        createGame({
+          seed,
+          size: "M",
+          players: 4,
+          faction: "random",
+          seat: 1,
+          factions: ["random", "random", "goblins", "random"],
+        }).players.map((p) => p.faction);
+      const a = four(5);
+      expect(four(5)).toEqual(a);
+      expect(a[2]).toBe("goblins");
+      // Nobody draws what another has.
+      expect(new Set(a).size).toBe(4);
+      expect(a).not.toContain("random");
+    });
+
+    it("takes the same faction for every seat", () => {
+      const all = createGame({
+        ...base,
+        factions: ["candy", "candy", "candy", "candy"],
+      });
+      const homes = Object.values(all.towns).filter((t) => t.owner !== null);
+      expect(homes.map((t) => t.faction)).toEqual(Array(4).fill("candy"));
+      expect(new Set(all.heroes.map((h) => h.defId)).size).toBe(4);
+    });
+
+    it("keeps old addresses: a faction alone is the first seat's", () => {
+      expect(playerSetups(base).map((p) => [p.kind, p.faction])).toEqual([
+        ["human", "undead"],
+        ["ai", "goblins"],
+        ["ai", "lost-world"],
+        ["ai", "humans"],
+      ]);
     });
   },
 );

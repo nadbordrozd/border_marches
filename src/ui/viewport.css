@@ -67,6 +67,12 @@
     padding: 4px 6px;
   }
 
+  /* The magic wheel's button is 40 px tall and hangs over its line: clear
+     of the header's rule. */
+  .gm-menu .gm-new {
+    padding-top: 18px;
+  }
+
   /* The setup (bead bzc.285): its Options fold is a target too. (This file
      loads before game.css, hence the longer selectors.) */
   .gm-new-bar .gm-options summary {

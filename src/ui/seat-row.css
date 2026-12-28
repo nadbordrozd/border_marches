@@ -1,0 +1,344 @@
+/*
+ * The setup's row of players (bead bzc.292): shields in the player colours
+ * on a sunk wooden shelf. The human's shield has the gold rim and the glow,
+ * the computers' an iron one.
+ */
+
+.seat-row {
+  display: flex;
+  justify-content: space-evenly;
+  gap: 4px;
+  padding: 12px 6px 9px;
+  background:
+    linear-gradient(rgb(0 0 0 / 35%), transparent 40%), rgb(10 8 5 / 55%);
+  box-shadow: var(--gm-inset-shadow);
+}
+
+.seat-row[hidden] {
+  display: none;
+}
+
+.seat {
+  position: relative;
+  flex: 0 1 136px;
+  min-width: 0;
+}
+
+.seat-crest {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  background: none;
+  border: 0;
+}
+
+.seat-crest[aria-disabled="true"] {
+  cursor: default;
+}
+
+.seat-shield {
+  position: relative;
+  display: block;
+  flex: none;
+  width: 112px;
+  height: 128px;
+  transition:
+    filter 80ms,
+    transform 60ms;
+}
+
+/* The field and the head, cut to the shield. */
+.seat-field {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(
+      ellipse 62% 56% at 50% 42%,
+      rgb(255 246 214 / 42%),
+      transparent 72%
+    ),
+    linear-gradient(rgb(255 255 255 / 10%), rgb(0 0 0 / 42%)), var(--seat);
+  clip-path: path("M5 7Q31 11 56 4Q81 11 107 7V72Q106 104 56 123Q6 104 5 72Z");
+}
+
+.seat-head {
+  position: absolute;
+  top: 15px;
+  left: 8px;
+  width: 96px;
+  height: 96px;
+  image-rendering: pixelated;
+  filter: drop-shadow(0 2px 0 rgb(0 0 0 / 45%));
+}
+
+.seat-is-random .seat-head {
+  display: none;
+}
+
+.seat-random {
+  position: absolute;
+  inset: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding-bottom: 8px;
+  font:
+    bold 78px Georgia,
+    "Times New Roman",
+    serif;
+  color: var(--gm-trim-light);
+  text-shadow:
+    2px 0 0 var(--gm-ink),
+    -2px 0 0 var(--gm-ink),
+    0 2px 0 var(--gm-ink),
+    0 -2px 0 var(--gm-ink),
+    0 5px 0 rgb(0 0 0 / 50%);
+}
+
+.seat-is-random .seat-random {
+  display: flex;
+}
+
+.seat-turned {
+  animation: seat-turn 170ms ease-out;
+}
+
+@keyframes seat-turn {
+  from {
+    opacity: 0;
+    transform: translateY(-14px);
+  }
+}
+
+.seat-rim {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: none;
+  filter: drop-shadow(0 3px 3px rgb(0 0 0 / 55%));
+}
+
+.seat-rim-ink {
+  stroke: var(--gm-ink);
+  stroke-width: 9px;
+}
+
+.seat-rim-metal {
+  stroke: #6d6253;
+  stroke-width: 5px;
+}
+
+.seat-rim-light {
+  stroke: #9a8d78;
+  stroke-width: 1.2px;
+}
+
+.seat-mine .seat-rim-ink {
+  stroke-width: 12px;
+}
+
+.seat-mine .seat-rim-metal {
+  stroke: var(--gm-trim);
+  stroke-width: 8px;
+}
+
+.seat-mine .seat-rim-light {
+  stroke: #ffe9ac;
+  stroke-width: 2px;
+}
+
+.seat-mine .seat-shield {
+  filter: drop-shadow(0 0 9px rgb(255 206 84 / 55%));
+}
+
+.seat-crest:not([aria-disabled="true"]):hover .seat-shield {
+  filter: brightness(1.14);
+}
+
+.seat-mine .seat-crest:not([aria-disabled="true"]):hover .seat-shield {
+  filter: brightness(1.12) drop-shadow(0 0 11px rgb(255 206 84 / 75%));
+}
+
+.seat-crest:not([aria-disabled="true"]):active .seat-shield {
+  transform: translateY(2px);
+}
+
+/* ------------------------------------------------ the faction's name */
+
+.seat-name {
+  margin-top: 13px;
+  font:
+    bold 14px/1.2 Georgia,
+    "Times New Roman",
+    serif;
+  color: var(--gm-gold-dim);
+  text-align: center;
+  text-shadow: 0 1px 0 #000;
+  white-space: nowrap;
+}
+
+.seat-mine .seat-name {
+  color: var(--gm-gold);
+}
+
+/* ------------------------------------------------ the badge at its foot */
+
+.seat-badge {
+  position: absolute;
+  top: 99px;
+  left: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 48px;
+  height: 44px;
+  padding: 0;
+  font: inherit;
+  cursor: pointer;
+  background: none;
+  border: 0;
+  transform: translateX(-50%);
+}
+
+.seat-badge[aria-disabled="true"] {
+  cursor: default;
+}
+
+.seat-plate {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  height: 24px;
+  padding: 0 7px;
+  color: #cdbf9f;
+  background: linear-gradient(#4a4033, #2a231a);
+  border-radius: 4px;
+  box-shadow:
+    0 0 0 1px var(--gm-ink),
+    0 0 0 2px #6d6253,
+    0 0 0 3px var(--gm-ink),
+    0 3px 5px rgb(0 0 0 / 60%);
+}
+
+.seat-mine .seat-plate {
+  color: #2b1c05;
+  background: linear-gradient(#ffe08a, #c08d2e);
+  box-shadow:
+    0 0 0 1px var(--gm-ink),
+    0 0 0 2px var(--gm-trim),
+    0 0 0 3px var(--gm-ink),
+    0 3px 5px rgb(0 0 0 / 60%);
+}
+
+.seat-mark {
+  display: flex;
+}
+
+.seat-you {
+  font:
+    bold 13px/1 Georgia,
+    "Times New Roman",
+    serif;
+}
+
+.seat-mark-human,
+.seat-mark-lock,
+.seat-you,
+.seat-mine .seat-mark-ai {
+  display: none;
+}
+
+.seat-mine .seat-mark-human,
+.seat-kind-fixed .seat-mark-lock {
+  display: flex;
+}
+
+.seat-mine .seat-you {
+  display: block;
+}
+
+/* Pointed at, a computer's badge offers the crown. */
+.seat:not(.seat-mine):not(.seat-kind-fixed) .seat-badge:hover .seat-plate,
+.seat:not(.seat-mine):not(.seat-kind-fixed)
+  .seat-badge:focus-visible
+  .seat-plate {
+  color: var(--gm-gold);
+  box-shadow:
+    0 0 0 1px var(--gm-ink),
+    0 0 0 2px var(--gm-trim-light),
+    0 0 0 3px var(--gm-ink),
+    0 0 10px rgb(255 214 92 / 45%);
+}
+
+.seat:not(.seat-mine):not(.seat-kind-fixed) .seat-badge:hover .seat-mark-human,
+.seat:not(.seat-mine):not(.seat-kind-fixed)
+  .seat-badge:focus-visible
+  .seat-mark-human {
+  display: flex;
+}
+
+.seat:not(.seat-mine):not(.seat-kind-fixed) .seat-badge:hover .seat-mark-ai,
+.seat:not(.seat-mine):not(.seat-kind-fixed)
+  .seat-badge:focus-visible
+  .seat-mark-ai {
+  display: none;
+}
+
+/* ------------------------------------------------ the map's padlock */
+
+.seat-lock {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  color: var(--gm-trim-light);
+  background: #241c13;
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 1px var(--gm-ink),
+    0 0 0 2px var(--gm-trim),
+    0 0 0 3px var(--gm-ink);
+}
+
+.seat-fixed .seat-lock {
+  display: flex;
+}
+
+/* ------------------------------------------------ the hover card */
+
+.seat-tip-army {
+  display: flex;
+  gap: 2px;
+  align-items: flex-end;
+  margin: 2px 0 6px;
+  padding-bottom: 1px;
+  border-bottom: 1px solid rgb(201 154 60 / 35%);
+}
+
+.seat-tip-army img {
+  width: 64px;
+  height: auto;
+  image-rendering: pixelated;
+}
+
+.seat-tip b {
+  color: var(--gm-trim-light);
+}
+
+/* A phone held upright: smaller shields. */
+@media (max-width: 560px) {
+  .seat-row {
+    zoom: 0.72;
+  }
+}

@@ -21,7 +21,9 @@
 // changes the attack's side; a long press opens a stack's details; the last
 // blow brings the result, whose OK a tap closes; New game is on screen on
 // the setup, without a save and with one (day 1 and day 100), for every
-// faction and map; no button on any of them is smaller than 40 px. By
+// map, faction and number of players; no button on any of them is smaller
+// than 40 px. The setup's row of players (bead bzc.292), by touch and by
+// mouse: a shield's faction, a badge's seat, a map's locks, the starts. By
 // mouse: no rotate card in a narrow window, hover still shows the map card.
 //
 // Bead bzc.286, by touch: no screen, card or help shows a key badge or
@@ -533,7 +535,9 @@ const SETUP = "?mute=1&seed=4242&size=S&players=2&faction=humans";
 
 /**
  * The setup as it stands: New game wholly on screen, nothing to scroll and
- * a one-line title, for every faction and map. `what` names the state.
+ * a one-line title, for every map, every number of players of a random map
+ * and every faction of the first seat; no crest or name runs out of the row
+ * of players. `what` names the state.
  */
 async function setupFits(what) {
   const bad = await evaluate(`(async () => {
@@ -541,8 +545,8 @@ async function setupFits(what) {
     const menu = document.querySelector('.gm-menu');
     const newGame = document.querySelector('.gm-menu-new');
     const title = document.querySelector('.gm-title');
-    const see = async (b, name) => {
-      b?.click();
+    const row = document.querySelector('.seat-row');
+    const see = async (name) => {
       await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
       const r = newGame.getBoundingClientRect();
       if (r.height === 0 || r.top < 0 || r.bottom > innerHeight)
@@ -551,26 +555,206 @@ async function setupFits(what) {
       if (over > 0) out.add(name + ': scrolls ' + over + ' px');
       const wide = menu.scrollWidth - menu.clientWidth;
       if (wide > 0) out.add(name + ': ' + wide + ' px too wide');
+      const box = row.getBoundingClientRect();
+      for (const n of row.querySelectorAll('.seat-shield, .seat-name')) {
+        const s = n.getBoundingClientRect();
+        if (s.left < box.left || s.right > box.right || s.bottom > box.bottom)
+          out.add(name + ': ' + (n.textContent || 'a shield') + ' runs out of the row');
+      }
+      const bar = document.querySelector('.gm-new-bar').getBoundingClientRect();
+      for (const n of document.querySelectorAll('.gm-map-intro, .gm-map-random-box, .gm-map-row, .gm-map-big')) {
+        const s = n.getBoundingClientRect();
+        if (s.height > 0 && s.bottom > bar.top) out.add(name + ': ' + n.className + ' runs under the bar');
+      }
     };
     const lines = title.getBoundingClientRect().height / parseFloat(getComputedStyle(title).lineHeight);
     if (lines > 1.5) out.add('title on ' + Math.round(lines) + ' lines');
     const maps = [...document.querySelectorAll('.gm-map-choice')];
-    const factions = [...document.querySelectorAll('.gm-faction-card')];
     const name = (b, s) => b.querySelector(s).textContent;
-    await see(null, 'as opened');
-    for (const m of maps)
-      for (const f of factions) {
-        m.click();
-        await see(f, name(m, '.gm-map-name') + ' + ' + name(f, '.gm-faction-name'));
+    await see('as opened');
+    const cycle = async (where) => {
+      for (let i = 0; i < 7; i++) {
+        const crest = row.querySelector('.seat-crest');
+        if (row.hidden) return see(where);
+        crest.click();
+        await see(where + ' + ' + name(crest, '.seat-name'));
       }
+    };
+    for (const m of maps) {
+      m.click();
+      await cycle(name(m, '.gm-map-name'));
+    }
     maps[0].click();
-    factions[0].click();
+    const press = (text) => [...document.querySelectorAll('.gm-map-random-box .gm-size')].find((b) => b.textContent.startsWith(text)).click();
+    press('Medium');
+    for (const n of [3, 4]) {
+      press(n + ' players');
+      await cycle(n + ' players');
+    }
+    press('Small');
+    press('2 players');
     return [...out];
   })()`);
   check(
     bad.length === 0,
-    `setup ${what} fits for every faction and map${bad.length > 0 ? ` (${bad.length} misfits): ${bad.slice(0, 3).join("; ")}` : ""}`,
+    `setup ${what} fits for every map, faction and number of players${bad.length > 0 ? ` (${bad.length} misfits): ${bad.slice(0, 3).join("; ")}` : ""}`,
   );
+}
+
+/** Each seat as it shows, e.g. "undead you". */
+const seats = () =>
+  evaluate(`[...document.querySelectorAll('.seat')].map((n) =>
+    n.dataset.faction + (n.classList.contains('seat-mine') ? ' you' : ''))`);
+/** The middle of a seat's shield or badge. */
+const seatPoint = (seat, part) =>
+  evaluate(`(() => {
+    const r = document.querySelectorAll('.seat ${part}')[${seat}].getBoundingClientRect();
+    return { x: r.x + r.width / 2, y: r.y + r.height / 2 };
+  })()`);
+/** The seats whose start is raised on the poster. */
+const litStart = () =>
+  evaluate(
+    "[...document.querySelectorAll('.gm-start')].findIndex((n) => n.classList.contains('gm-start-lit'))",
+  );
+
+/**
+ * The row of players (bead bzc.292), by the input of the device: a press on
+ * a shield changes its faction, one on another seat's badge takes the seat;
+ * a map's locks hold; the start of the seat in hand is raised on the poster;
+ * a demo map has no row.
+ */
+async function seatRow(size) {
+  const CROWN = "?mute=1&seed=4242&map=quartered-crown";
+  const open = async (search) => {
+    await go(search);
+    await waitFor("document.querySelector('.seat')", "the row of players");
+    await sleep(600);
+  };
+  const at = async (seat, part, press) => {
+    const p = await seatPoint(seat, part);
+    await press(p.x, p.y);
+    return (await seats()).join(", ");
+  };
+  const press = size.touch ? tap : mouseClick;
+  const is = (got, want, what) =>
+    check(got === want, `${what}${got === want ? "" : `: ${got}`}`);
+  await open(`${CROWN}&factions=humans,goblins,lost-world,undead`);
+  await shot("seats-4");
+  const sizes = await evaluate(
+    `[...document.querySelectorAll('.seat-crest, .seat-badge')].map((n) => { const r = n.getBoundingClientRect(); return Math.min(r.width, r.height); })`,
+  );
+  check(
+    sizes.length === 8 && Math.min(...sizes) >= 44,
+    `the shields and badges are at least 44 px (${Math.round(Math.min(...sizes))})`,
+  );
+  is(
+    await at(1, ".seat-shield", press),
+    "humans you, candy, lost-world, undead",
+    "a press on a shield brings the next faction",
+  );
+  check((await litStart()) === 1, "and raises that seat's start on the poster");
+  is(
+    await at(2, ".seat-badge", press),
+    "humans, candy, lost-world you, undead",
+    "a press on another seat's badge takes the seat, factions stay",
+  );
+  await shot("seats-taken");
+  if (size.touch) {
+    is(
+      await at(0, ".seat-shield", longPress),
+      "humans, candy, lost-world you, undead",
+      "a long press changes nothing",
+    );
+    const card = await evaluate(
+      "document.querySelector('#gm-tip-pin.gm-tip-on')?.innerText ?? ''",
+    );
+    check(
+      /The Realm/.test(card) && !KEY_RULE.test(card),
+      `and pins the faction's card (${card.split("\n")[0]})`,
+    );
+    await shot("seats-card");
+    await tap(size.w / 2, 20);
+  } else {
+    const other = async (button, modifiers) => {
+      const p = await seatPoint(1, ".seat-shield");
+      for (const type of ["mousePressed", "mouseReleased"])
+        await send("Input.dispatchMouseEvent", {
+          type,
+          ...p,
+          button,
+          modifiers,
+          clickCount: 1,
+        });
+      await sleep(400);
+      return (await seats())[1];
+    };
+    check(
+      (await other("right", 0)) === "goblins" && (await pinned()) === null,
+      "a right-click brings the faction before, and pins no card",
+    );
+    check((await other("left", 8)) === "undead", "and so does a Shift-click");
+    const tip = await evaluate(`(() => {
+      const t = document.querySelector('#gm-tip.gm-tip-on');
+      if (!t) return null;
+      const row = document.querySelector('.seat-row').getBoundingClientRect();
+      const r = t.getBoundingClientRect();
+      return { text: t.innerText, clear: r.right <= row.left || r.top >= row.bottom };
+    })()`);
+    check(
+      /The Restless/.test(tip?.text ?? "") && (tip?.clear || size.w < 1000),
+      "the card shows the new faction, clear of the row",
+    );
+    await shot("seats-card");
+    await evaluate("document.querySelectorAll('.seat-crest')[3].focus()");
+    await send("Input.dispatchKeyEvent", {
+      type: "keyDown",
+      key: "Enter",
+      code: "Enter",
+      windowsVirtualKeyCode: 13,
+      text: "\r",
+    });
+    await send("Input.dispatchKeyEvent", {
+      type: "keyUp",
+      key: "Enter",
+      code: "Enter",
+      windowsVirtualKeyCode: 13,
+    });
+    await sleep(300);
+    check((await seats())[3] === "goblins", "Enter on a shield works too");
+  }
+  // Remembered for the next visit, on another map too.
+  await open("?mute=1&seed=4242&size=M&players=3");
+  check(
+    (await seats()).length === 3 && /you/.test((await seats())[2]),
+    `three players, and you keep your seat (${(await seats()).join(", ")})`,
+  );
+  await shot("seats-3");
+  // A map's locks (none of the shipped maps has any): red is always the
+  // goblins, purple always a computer.
+  await open(
+    `${CROWN}&factions=humans,undead,candy,dwarves&seat=1&locks=goblins,,,ai`,
+  );
+  const locked = "goblins, undead you, candy, dwarves";
+  is((await seats()).join(", "), locked, "a map's locks hold from the start");
+  is(await at(0, ".seat-shield", press), locked, "a locked shield stays");
+  is(await at(3, ".seat-badge", press), locked, "a locked seat stays");
+  check(
+    (await evaluate(
+      "[...document.querySelectorAll('.seat-lock, .seat-mark-lock')].filter((n) => n.getClientRects().length > 0).length",
+    )) === 2,
+    "each lock shows its padlock",
+  );
+  await shot("seats-locked");
+  await go("?mute=1&map=grand-tour");
+  await waitFor("document.querySelector('.gm-menu')", "menu");
+  check(
+    await evaluate(
+      "document.querySelector('.seat-row').getClientRects().length === 0",
+    ),
+    "a demo map has no row of players",
+  );
+  await shot("seats-demo");
+  await evaluate("localStorage.clear()");
 }
 
 async function setupScreen(size) {
@@ -589,8 +773,9 @@ async function setupScreen(size) {
       portrait ? "rotate card shown upright" : "no rotate card sideways",
     );
   } else check(!(await rotateShown()), "no rotate card with a mouse");
-  if (portrait) return;
+  // Upright the rotate card covers the page, which still fits under it.
   await setupFits("without a save");
+  if (portrait) return;
   const small = async (what) => {
     if (!size.touch) return;
     const list = await smallTargets(true);
@@ -608,6 +793,10 @@ async function setupScreen(size) {
       "the setup's controls line speaks of touch",
     );
   await small("without a save");
+  await seatRow(size);
+  await go(SETUP);
+  await waitFor("document.querySelector('.gm-menu')", "menu");
+  await sleep(700);
   if (size.touch) {
     await noKeys("setup");
     await sliders("setup");

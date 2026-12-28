@@ -634,13 +634,6 @@
   }
 }
 
-.gm-faction-magic .mw-open {
-  margin-top: 2px;
-  padding: 1px 8px;
-  font-size: 12px;
-  vertical-align: middle;
-}
-
 /* Big windows: the stage zooms up; the caption grows with it. */
 @media (min-width: 1600px) and (min-height: 1000px) {
   .mw-aside {

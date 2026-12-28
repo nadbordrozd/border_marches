@@ -31,7 +31,7 @@
  */
 import { el } from "./dom.ts";
 import { keywordCard, withKeywordBoxes } from "./keywords.ts";
-import { installTouch } from "./touch.ts";
+import { fromLongPress, installTouch } from "./touch.ts";
 import "./theme.css";
 
 export type TipBody = string | Node;
@@ -109,7 +109,7 @@ export function setInspect<T extends HTMLElement>(
 export interface TipCardOptions {
   icon?: Node | null;
   subtitle?: string | null;
-  /** Extra class on the card, e.g. "gm-tip-warn". */
+  /** Extra classes on the card, e.g. "gm-tip-warn". */
   className?: string;
 }
 
@@ -129,7 +129,7 @@ export function tipCard(
     ),
   );
   const card = el("div.gm-tip-card", head);
-  if (options.className) card.classList.add(options.className);
+  if (options.className) card.classList.add(...options.className.split(" "));
   for (const line of lines) {
     if (line === null || line === undefined || line === false) continue;
     card.append(typeof line === "string" ? el("div.gm-tip-line", line) : line);
@@ -216,8 +216,37 @@ function fill(
   return p;
 }
 
-function position(p: HTMLElement, x: number, y: number): void {
+/** What a node's card stands to the left of, when there is room. */
+const besides = new WeakMap<Element, Element>();
+
+/**
+ * `node`'s card opens to the left of `anchor`, at its top, instead of at the
+ * pointer, so it covers neither the node nor its neighbours (the setup's row
+ * of players); where there is no room on the left it opens as usual.
+ */
+export function setTipBeside<T extends Element>(node: T, anchor: Element): T {
+  besides.set(node, anchor);
+  return node;
+}
+
+function position(
+  p: HTMLElement,
+  x: number,
+  y: number,
+  node: Element | null = null,
+): void {
   const r = p.getBoundingClientRect();
+  const anchor = node === null ? undefined : besides.get(node);
+  if (anchor !== undefined) {
+    const at = anchor.getBoundingClientRect();
+    const left = at.left - GAP - r.width;
+    if (left >= MARGIN) {
+      const lowest = window.innerHeight - MARGIN - r.height;
+      p.style.left = `${Math.round(left)}px`;
+      p.style.top = `${Math.round(Math.max(MARGIN, Math.min(at.top, lowest)))}px`;
+      return;
+    }
+  }
   const { left, top } = placeTip(
     x,
     y,
@@ -247,7 +276,8 @@ export function showTipAt(x: number, y: number, content: TipContent): void {
 
 /** Moves a visible tip to follow the pointer. */
 export function moveTip(x: number, y: number): void {
-  if (panel?.classList.contains("gm-tip-on") === true) position(panel, x, y);
+  if (panel?.classList.contains("gm-tip-on") === true)
+    position(panel, x, y, current);
 }
 
 export function hideTip(): void {
@@ -256,6 +286,20 @@ export function hideTip(): void {
   panel?.classList.remove("gm-tip-on");
   current = null;
   manual = false;
+}
+
+/**
+ * Shows `node`'s card again after a click changed what it says (every press
+ * hides it): at the mouse, or under the node after a key press (no point).
+ */
+export function retip(node: Element, x?: number, y?: number): void {
+  const r = node.getBoundingClientRect();
+  showFor(
+    node,
+    x ?? r.left + Math.min(24, r.width / 2),
+    y ?? r.bottom - 6,
+    true,
+  );
 }
 
 /** Whether a tip is showing (tests, the browser check). */
@@ -318,7 +362,7 @@ export function pinTipAt(
   // Every keyword in the card (and in its boxes) shows its box on hover.
   for (const kw of p.querySelectorAll<HTMLElement>(".gm-kw[data-kw]"))
     kw.dataset["kwTip"] = "";
-  position(p, x, y);
+  position(p, x, y, anchor);
   pinAnchor = anchor;
   return true;
 }
@@ -371,10 +415,31 @@ function pinTarget(target: EventTarget | null): Element | null {
   return tipped;
 }
 
+/**
+ * Right-clicking `node` calls `act` instead of pinning its card (the
+ * setup's crests: the previous faction). A long press still pins the card.
+ */
+export function setRightClick<T extends HTMLElement>(
+  node: T,
+  act: (e: MouseEvent) => void,
+): T {
+  node.dataset["ownMenu"] = "";
+  node.addEventListener("contextmenu", (e) => {
+    if (!fromLongPress(e)) act(e);
+  });
+  return node;
+}
+
 /** Right-click (or the menu key) on the page: pin the card under it. */
 function onContextMenu(e: MouseEvent): void {
   if (editable(e.target)) return;
   e.preventDefault();
+  if (
+    e.target instanceof Element &&
+    e.target.closest("[data-own-menu]") !== null &&
+    !fromLongPress(e)
+  )
+    return;
   if (inPin(e.target)) return;
   const node = pinTarget(e.target);
   // Nothing with a card: the canvases (map, battle) handle their own.
@@ -521,7 +586,7 @@ function showFor(node: Element, x: number, y: number, now: boolean): void {
       );
       p.style.left = `${left}px`;
       p.style.top = `${top}px`;
-    } else position(p, x, y);
+    } else position(p, x, y, node);
   };
   if (now || Date.now() - lastHidden < SKIM_MS || tipVisible()) go();
   else showTimer = window.setTimeout(go, TIP_DELAY_MS);

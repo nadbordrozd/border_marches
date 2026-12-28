@@ -1110,7 +1110,9 @@ and Luck (6). They appear in the rehearsal of the battle's first screen.
 
 ### 5.1 Players and the day
 
-- Two to four players. Player 0 is the human; the others are AI. Each
+- Two to four players. A player's index is its seat:
+  colour (red, blue, green, purple), start and place in the turn order. One
+  seat is the human's, any of them (bead bzc.292); the others are AI. Each
   starts with one town and one hero. `Owner` stays a player index or
   `null` for neutral.
 - A player may have at most **8 heroes** on the map.

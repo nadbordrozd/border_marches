@@ -775,15 +775,15 @@ async function menuScreens() {
     }
   }
   if (wantFamily("wheel")) {
-    // The new-game faction column's wheel; the card hovers go with it.
-    await wheelScreen("wheel-menu", ".gm-faction-magic .mw-open", true);
+    // The wheel beside the setup's row of players; the card hovers go with it.
+    await wheelScreen("wheel-menu", ".gm-side-head .mw-open", true);
   }
 }
 
 /**
  * Bead bzc.219: on a two-column screen (1100 px wide or more) at least 768
- * px tall, New game shows without scrolling the page, and the faction cards
- * stay above the bar.
+ * px tall, New game shows without scrolling the page, and the players and the
+ * map beside them stay above the bar.
  */
 async function menuFits(name) {
   if (W < 1100 || H < 768) return;
@@ -791,7 +791,7 @@ async function menuFits(name) {
     const menu = document.querySelector('.gm-menu');
     const bar = document.querySelector('.gm-new-bar').getBoundingClientRect();
     const go = document.querySelector('.gm-menu-new').getBoundingClientRect();
-    const cards = document.querySelector('.gm-faction-cards').getBoundingClientRect();
+    const cards = document.querySelector('.gm-new-side').getBoundingClientRect();
     const list = document.querySelector('.gm-map-row');
     return { pageScrolls: menu.scrollHeight > menu.clientHeight + 1,
       newBottom: Math.round(go.bottom), cardsBottom: Math.round(cards.bottom),

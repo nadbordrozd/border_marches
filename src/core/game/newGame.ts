@@ -24,13 +24,16 @@
  *
  * With `options.players` the map is first given exactly that many starts
  * ({@link prepareStarts}); without it, the map's own starts decide the
- * players (player 0 human, the rest AI). A player that `options.players`
- * does not give a faction plays {@link DEFAULT_FACTION} (the Realm).
+ * players (player 0 human, the rest AI). A player's index is its seat: its
+ * colour and its start on the map. The human may hold any seat (bead
+ * bzc.292). A player that `options.players` does not give a faction plays
+ * {@link DEFAULT_FACTION} (the Realm); "random" is drawn from the seed
+ * ({@link resolveFactions}).
  */
 import { getCreature, isCreatureId } from "../../data/creatures.ts";
 import { DEFAULT_FACTION } from "../../data/defaults.ts";
 import { STARTING_RESOURCES, RESOURCE_IDS } from "../../data/economy.ts";
-import { townTree } from "../../data/factions.ts";
+import { playableFactions, townTree } from "../../data/factions.ts";
 import { KEYSTONE_ITEM } from "../../data/factionTowns.ts";
 import { HOLD_GARRISON, HOLD_NAME } from "../../data/neutrals.ts";
 import { findHeroDef, playerColour, rosterFor } from "../../data/players.ts";
@@ -59,17 +62,43 @@ export type PickupInfo =
   | { type: "resource"; resource: ResourceId; amount: number }
   | { type: "chest" };
 
-/** One player of a new game, by index (RULES_V2 5.1: player 0 is human). */
+/** One player of a new game, by index: its seat (RULES_V2 5.1). */
 export interface PlayerSetup {
   kind: PlayerKind;
   faction: FactionId;
+}
+
+/** A seat as the setup screen gives it: its faction may still be drawn. */
+export interface SeatSetup {
+  kind: PlayerKind;
+  faction: FactionId | "random";
 }
 
 export interface NewGameOptions {
   /** Feeds battle, tavern and hero seeds (default: the map's seed). */
   seed?: number;
   /** One to four players; see the module comment. */
-  players?: PlayerSetup[];
+  players?: readonly SeatSetup[];
+}
+
+/**
+ * The players with every "random" faction drawn from the game's seed, in
+ * seat order: one that no other player has, while any is left.
+ */
+export function resolveFactions(
+  players: readonly SeatSetup[],
+  seed: number,
+): PlayerSetup[] {
+  const playable = playableFactions().map((f) => f.id);
+  const taken = new Set(players.map((p) => p.faction));
+  return players.map(({ kind, faction }, seat) => {
+    if (faction !== "random") return { kind, faction };
+    const free = playable.filter((f) => !taken.has(f));
+    const rng = createRng(deriveSeed(seed, "random-faction", seat));
+    const drawn = rng.pick(free.length > 0 ? free : playable);
+    taken.add(drawn);
+    return { kind, faction: drawn };
+  });
 }
 
 function isResourceId(value: unknown): value is ResourceId {
@@ -254,12 +283,16 @@ export function newGame(
     seed,
   );
   const ids = mapPlayers(map);
+  const given =
+    opts.players === undefined
+      ? undefined
+      : resolveFactions(opts.players, seed);
   const setups = new Map<number, PlayerSetup>();
   ids.forEach((id) => {
     setups.set(id, {
       kind: id === 0 ? "human" : "ai",
       faction: DEFAULT_FACTION,
-      ...opts.players?.[id],
+      ...given?.[id],
     });
   });
   for (const [id, setup] of setups) {
