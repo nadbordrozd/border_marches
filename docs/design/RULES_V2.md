@@ -612,7 +612,7 @@ hero can learn and adds to Power for that school's pages.
 | In a guild town | A hero that starts the day in a town of its own player with a Magic Guild of level 1 or more has full mana     |
 | Above maximum   | Map sites may raise mana above the maximum once; it does not regenerate while above                            |
 | Cost by tier    | Tier 1: 4. Tier 2: 7. Tier 3: 10. Tier 4: 14. Tier 5: 20. A spell may list its own cost within 2 of its tier's |
-| Cost modifiers  | Percentages (skills, artifacts) apply to the listed cost, rounded up, minimum 1                                |
+| Cost modifiers  | Percentages (skills, artifacts, a half-mana specialty, 3.7) apply to the listed cost, rounded up, minimum 1    |
 
 Mana is an expedition budget: nothing returns mana during a battle except
 a rule that consumes something finite, and never the full cost of the page
@@ -934,16 +934,46 @@ data:
   to it each make a melee Strike against it, in timeline order; it
   retaliates once".
 
-**Specialty.** Each named hero has one specialty, one sentence, of one of
-these forms (numbers fixed here so heroes are comparable):
+**Specialty.** Each named hero has one specialty with a name of its own
+(the hero's **special**: Sir Cuthbert's is "Back in the Saddle"), one
+sentence, of one of these forms (numbers fixed here so heroes are
+comparable):
 
 | Form     | Rule                                                                                                                           |
 | -------- | ------------------------------------------------------------------------------------------------------------------------------ |
 | Creature | Stacks of one named creature in this hero's army get +1 Attack and +1 Defense, plus 1 more per 5 hero levels, and +1 Speed     |
-| Spell    | The hero starts with one named page of tier 1 or 2 and casts it at +2 Power, plus 1 more per 5 levels                          |
-| Skill    | The hero starts with one named skill at rank 2 instead of one of the class's starting skills                                   |
+| Spell    | The hero starts with one named page of tier 1 or 2 and casts it at +2 Power, plus 1 more per 5 levels; two variants below      |
 | Resource | While the hero is on the map its player gains one of: 250 gold each day; 1 wood and 1 ore each day; 1 essence every second day |
 | Command  | The hero's Command counts C one higher                                                                                         |
+| Knack    | A rule only this hero has, from the table below, worth about two skill ranks                                                   |
+
+A Spell specialty must give its hero something real, so two cases differ
+(bead bzc.296, checked for every hero by `hero-specials.test.ts`):
+
+- **Power does nothing for the page** (Share, Pass on, Late Bell,
+  Treacle): the hero starts with it and casts it for **half the mana**
+  instead of at extra Power. The half multiplies with the hero's other
+  cost percentages and is rounded up once, at least 1 (2.3).
+- **The class already starts with the page** (Mend for an Enchanter, Jolt
+  for an Artificer, Nettle for a Beastcaller): the hero casts it at **+3
+  Power**, plus 1 more per 5 levels, in place of the page it did not gain.
+
+Every hero starts with the class's two starting skills at rank 1. The
+**Knack** replaced the Skill form (a starting skill at rank 2) in bead
+bzc.296: seven heroes had it, and a rank any hero can learn says nothing
+about who they are. A knack is built only from effects that skills, feats
+and artifacts already use, so the engine and the computer player need no
+rule of their own for it.
+
+| Special (hero)                            | Rule                                                                                                       | Measured against                                                                                                                                        |
+| ----------------------------------------- | ---------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Roll Call (Captain Aldous Ferrow)         | After a battle the hero wins, each stack regains 2/10 of the creatures it lost, rounded down               | Twice the Field Surgeon feat, with which it adds; in the middle game it saves about what the 250 gold a day of a Resource specialty pays, early on less |
+| Still Waters (Lady Rosamund of the Mere)  | +2 daily mana return; swamp costs this hero 100 per straight step                                          | Two ranks of Deep Wells without their maximum mana, and one terrain of Trailcraft 3                                                                     |
+| Quiet, Please (Doctor Ignatius Crane)     | Battle start: the strongest enemy shooter is Hushed, clock 2                                               | A free Hush Now (tier 1) each battle; nothing against an army that does not shoot                                                                       |
+| Strong Tea (Snagga Three-Kettles)         | Battle start: the hero's three weakest stacks are Fired Up 3, clock 3                                      | More Attack than a Creature specialty gives, on small stacks and for three rounds only                                                                  |
+| Five More Minutes (Auntie Fondant)        | +200 movement points a day, on land                                                                        | Between Wayfaring 1 (+150 on a day of 1500) and 2 (+300)                                                                                                |
+| Warm Boilers (Auntie Valvina Steamwright) | Battle start: the hero's two strongest stacks have Steam 1                                                 | Lucky Streak 2 (one blow each at x 150%), but a retaliation spends it too                                                                               |
+| Sing Along (Orla Bonesinger)              | +1 Morale; a neutral stack whose FV is at most 20% of this army's has no zone of control against this hero | Banner 1 and half of Silver Tongue 2                                                                                                                    |
 
 ### 3.8 Natives, guests and birthrights
 

@@ -248,6 +248,11 @@ export type HeroEffect =
   | { kind: "field-surgeon"; tenths: number }
   /** A spell page the hero casts at extra Power (a Spell specialty). */
   | { kind: "spell-power"; spell: string; amount: number; perLevels: number }
+  /**
+   * One spell's page costs this much more mana (negative is cheaper), on
+   * top of `mana-cost-percent`: the two multiply (a Spell specialty).
+   */
+  | { kind: "spell-cost-percent"; spell: string; percent: number }
   /** Silver Tongue: hiring at outposts, stray huts and lodges is cheaper. */
   | { kind: "hire-discount"; percent: number }
   /**

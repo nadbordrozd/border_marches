@@ -25,7 +25,8 @@
  * for the Deepforge, bzc.130; for the Lost World, bzc.212).
  */
 import type { Terrain } from "../core/map/types.ts";
-import type { PrimaryStat } from "./effects.ts";
+import type { HeroEffect, PrimaryStat } from "./effects.ts";
+import { HERO_LORE } from "./hero-lore.ts";
 import type { SkillId } from "./skills.ts";
 import type { CreatureId, FactionId } from "./types.ts";
 
@@ -832,14 +833,38 @@ export function getHeroClass(id: string): HeroClassDef {
 export type Specialty =
   /** Stacks of one creature: +1 Attack and Defense (+1 per 5 levels), +1 Speed. */
   | { kind: "creature"; creature: string }
-  /** Starts with one tier 1-2 page, cast at +2 Power (+1 per 5 levels). */
-  | { kind: "spell"; spell: string }
-  /** Starts with this skill at rank 2 instead of `replaces`. */
-  | { kind: "skill"; skill: SkillId; replaces: SkillId }
+  /** Starts with one tier 1-2 page, cast better: {@link SpellBenefit}. */
+  | { kind: "spell"; spell: string; benefit?: SpellBenefit }
   /** Daily: 250 gold; 1 wood and 1 ore; or 1 essence every second day. */
   | { kind: "resource"; resource: "gold" | "wood-ore" | "essence" }
   /** The Command counts C one higher. */
-  | { kind: "command" };
+  | { kind: "command" }
+  /** A rule of the hero's own, worth about two skill ranks. */
+  | Knack;
+
+/**
+ * How a Spell specialty's page is better than anyone else's (RULES_V2 3.7):
+ *
+ * - absent: +2 Power, +1 per 5 levels (the spell must grow with Power);
+ * - "half-mana": half the mana, for a spell Power does nothing for;
+ * - "class-page": +3 Power, +1 per 5 levels, when the class already starts
+ *   with the page, so the hero gains no page.
+ */
+export type SpellBenefit = "half-mana" | "class-page";
+
+/**
+ * The knack form (bead bzc.296): one hero's own rule, made of effects the
+ * engine already reads. `text` is its rules line with the exact numbers.
+ */
+export interface Knack {
+  kind: "knack";
+  effects: readonly HeroEffect[];
+  text: string;
+  /** A word or two for the hero sheet's tile. */
+  word: string;
+  /** The icon that stands for it. */
+  icon: { kind: "stat" | "condition" | "feat"; id: string };
+}
 
 /** A named hero of the v0.2 factions (FACTION_* section 8). */
 export interface NamedHeroDef {
@@ -848,6 +873,10 @@ export interface NamedHeroDef {
   heroClass: string;
   faction: FactionId;
   specialty: Specialty;
+  /** The specialty's own name, unique among heroes (hero-lore.ts). */
+  special: string;
+  /** One paragraph about the hero, 45 to 75 words (hero-lore.ts). */
+  bio: string;
 }
 
 function named(
@@ -856,12 +885,16 @@ function named(
   heroClass: string,
   specialty: Specialty,
 ): NamedHeroDef {
+  const lore = HERO_LORE[id];
+  if (lore === undefined) throw new Error(`hero "${id}" has no lore`);
   return {
     id,
     name,
     heroClass,
     faction: getHeroClass(heroClass).faction,
     specialty,
+    special: lore.special,
+    bio: lore.bio,
   };
 }
 
@@ -869,9 +902,8 @@ function named(
  * The 48 named heroes (FACTION_HUMANS, FACTION_UNDEAD, FACTION_GOBLINS,
  * FACTION_CANDY, FACTION_DWARVES and FACTION_LOST_WORLD section 8; a
  * faction's heroes join the hero pool once it is playable, or when a player
- * plays it, src/data/players.ts `rosterFor`). Skill names map to skill ids as in the file comment
- * (Leadership -> banner, Armour -> bulwark, Accord -> covenant, Hush ->
- * quietus, Storm -> stormcalling).
+ * plays it, src/data/players.ts `rosterFor`). Their specials' names and
+ * their bios are in hero-lore.ts.
  */
 export const NAMED_HEROES: readonly NamedHeroDef[] = [
   // The Realm
@@ -887,22 +919,32 @@ export const NAMED_HEROES: readonly NamedHeroDef[] = [
     kind: "command",
   }),
   named("aldous", "Captain Aldous Ferrow", "knight-errant", {
-    kind: "skill",
-    skill: "banner",
-    replaces: "bulwark",
+    kind: "knack",
+    effects: [{ kind: "field-surgeon", tenths: 2 }],
+    text: "After a battle you win, each of your stacks gets back a fifth of the creatures it lost (rounded down).",
+    word: "Fewer lost",
+    icon: { kind: "feat", id: "field-surgeon" },
   }),
   named("wilhelmina", "Abbess Wilhelmina", "enchanter", {
     kind: "spell",
     spell: "mend",
+    benefit: "class-page",
   }),
   named("tobias", "Master Tobias Quill", "enchanter", {
     kind: "spell",
     spell: "share",
+    benefit: "half-mana",
   }),
   named("rosamund", "Lady Rosamund of the Mere", "enchanter", {
-    kind: "skill",
-    skill: "greencraft",
-    replaces: "greencraft",
+    kind: "knack",
+    // Swamp costs 175 a step: 75 less is what grass costs.
+    effects: [
+      { kind: "mana-regen", amount: 2 },
+      { kind: "terrain-cost", terrain: "swamp", reduce: 75 },
+    ],
+    text: "2 more mana comes back each day, and swamp costs this hero no more than grass.",
+    word: "+2 mana",
+    icon: { kind: "stat", id: "mana" },
   }),
   named("maud", "Reeve Maud Pennywise", "enchanter", {
     kind: "resource",
@@ -927,15 +969,28 @@ export const NAMED_HEROES: readonly NamedHeroDef[] = [
   named("graves", "Mr Graves, Funeral Director", "mortician", {
     kind: "spell",
     spell: "pass-on",
+    benefit: "half-mana",
   }),
   named("ophelia", "Madame Ophelia Veil", "mortician", {
     kind: "spell",
     spell: "second-shift",
   }),
   named("ignatius", "Doctor Ignatius Crane", "mortician", {
-    kind: "skill",
-    skill: "quietus",
-    replaces: "quietus",
+    kind: "knack",
+    effects: [
+      {
+        kind: "battle-start",
+        rule: {
+          side: "enemy",
+          selector: "strongest-shooter",
+          condition: "hushed",
+          clock: 2,
+        },
+      },
+    ],
+    text: "The strongest enemy stack that shoots starts each battle Hushed for 2 rounds.",
+    word: "Hushed",
+    icon: { kind: "condition", id: "hushed" },
   }),
   named("hester", "Widow Hester Blackwood", "mortician", {
     kind: "creature",
@@ -964,9 +1019,23 @@ export const NAMED_HEROES: readonly NamedHeroDef[] = [
     spell: "set-off",
   }),
   named("snagga", "Snagga Three-Kettles", "weatherwitch", {
-    kind: "skill",
-    skill: "stormcalling",
-    replaces: "stormcalling",
+    kind: "knack",
+    effects: [
+      {
+        kind: "battle-start",
+        rule: {
+          side: "own",
+          selector: "weakest",
+          count: 3,
+          condition: "fired-up",
+          size: 3,
+          clock: 3,
+        },
+      },
+    ],
+    text: "Your three weakest stacks start each battle Fired Up 3 for 3 rounds.",
+    word: "Fired Up",
+    icon: { kind: "condition", id: "fired-up" },
   }),
   named("pim", "Pim Powderkeg", "weatherwitch", {
     kind: "creature",
@@ -989,15 +1058,19 @@ export const NAMED_HEROES: readonly NamedHeroDef[] = [
   named("praline", "Madame Praline", "confectioner", {
     kind: "spell",
     spell: "late-bell",
+    benefit: "half-mana",
   }),
   named("treacle", "Old Mother Treacle", "confectioner", {
     kind: "spell",
     spell: "treacle",
+    benefit: "half-mana",
   }),
   named("fondant", "Auntie Fondant", "confectioner", {
-    kind: "skill",
-    skill: "horology",
-    replaces: "horology",
+    kind: "knack",
+    effects: [{ kind: "movement-flat", amount: 200 }],
+    text: "200 more movement points each day on land: two more steps on grass.",
+    word: "+2 steps",
+    icon: { kind: "stat", id: "movement" },
   }),
   named("gingersnap", "Granny Gingersnap", "confectioner", {
     kind: "creature",
@@ -1020,15 +1093,30 @@ export const NAMED_HEROES: readonly NamedHeroDef[] = [
   named("mags", "Mags Sparkwrench", "artificer", {
     kind: "spell",
     spell: "jolt",
+    benefit: "class-page",
   }),
   named("silas", "Silas Ledgerby", "artificer", {
     kind: "spell",
     spell: "on-credit",
   }),
   named("valvina", "Auntie Valvina Steamwright", "artificer", {
-    kind: "skill",
-    skill: "stormcalling",
-    replaces: "stormcalling",
+    kind: "knack",
+    effects: [
+      {
+        kind: "battle-start",
+        rule: {
+          side: "own",
+          selector: "strongest",
+          count: 2,
+          condition: "steam",
+          size: 1,
+          clock: null,
+        },
+      },
+    ],
+    text: "Your two strongest stacks start each battle with Steam 1.",
+    word: "Steam",
+    icon: { kind: "condition", id: "steam" },
   }),
   named("nell", "Nell Fusewright", "artificer", {
     kind: "creature",
@@ -1053,15 +1141,21 @@ export const NAMED_HEROES: readonly NamedHeroDef[] = [
   named("ysra", "Ysra Fernwhisper", "beastcaller", {
     kind: "spell",
     spell: "nettle",
+    benefit: "class-page",
   }),
   named("dura", "Granny Dura", "beastcaller", {
     kind: "spell",
     spell: "regrow",
   }),
   named("orla", "Orla Bonesinger", "beastcaller", {
-    kind: "skill",
-    skill: "greencraft",
-    replaces: "greencraft",
+    kind: "knack",
+    effects: [
+      { kind: "morale", amount: 1 },
+      { kind: "parley", percent: 20 },
+    ],
+    text: "+1 Morale. Neutral stacks with at most 20% of this army's fight value have no zone of control against this hero.",
+    word: "+1 Morale",
+    icon: { kind: "stat", id: "morale" },
   }),
   named("imra", "Imra Eggwatcher", "beastcaller", {
     kind: "creature",

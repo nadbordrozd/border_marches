@@ -216,8 +216,15 @@ export function spellCastLines(d: SpellDef): string[] {
   ];
 }
 
-/** A spell's card: school, tier, mana and its effect at Power `power`. */
-export function spellTip(id: string, power?: number): HTMLElement | string {
+/**
+ * A spell's card: school, tier, mana and its effect at Power `power`;
+ * `mana` is what a hero pays for the page, else its listed cost.
+ */
+export function spellTip(
+  id: string,
+  power?: number,
+  mana?: number,
+): HTMLElement | string {
   if (isBattleSpell(id)) {
     const d = spellDef(id);
     return tipCard(
@@ -235,7 +242,7 @@ export function spellTip(id: string, power?: number): HTMLElement | string {
       ],
       {
         icon: iconElement("spell", id),
-        subtitle: `${SCHOOL_LABEL[d.school] ?? d.school} ${d.tier} · ${d.mana} mana · battle`,
+        subtitle: `${SCHOOL_LABEL[d.school] ?? d.school} ${d.tier} · ${mana ?? d.mana} mana · battle`,
       },
     );
   }

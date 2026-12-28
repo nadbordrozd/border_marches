@@ -241,6 +241,7 @@ export {
   heroCastPower,
   listedMana,
   manaCost,
+  pageMana,
   opposedSchools,
   schoolRelation,
   sideMagicFromSetup,

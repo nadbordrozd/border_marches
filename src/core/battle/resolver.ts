@@ -113,6 +113,7 @@ export function magicFromProfile(p: HeroBattleProfile): MagicSetup {
     ...(Object.keys(p.spellPower ?? {}).length > 0
       ? { spellPower: p.spellPower }
       : {}),
+    ...(p.spellCost !== undefined ? { spellCost: p.spellCost } : {}),
     ...((p.startSpent ?? []).length > 0 ? { startSpent: p.startSpent } : {}),
     ...(p.unspentPage !== undefined ? { unspentPage: p.unspentPage } : {}),
   };

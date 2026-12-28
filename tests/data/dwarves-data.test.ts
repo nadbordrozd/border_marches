@@ -359,9 +359,10 @@ describe("Classes, Commands and named heroes (sections 7, 8)", () => {
       { kind: "creature", creature: "rivet-gunner" },
       { kind: "command" },
       { kind: "resource", resource: "wood-ore" },
-      { kind: "spell", spell: "jolt" },
+      // The Artificer already starts with Jolt (bzc.296).
+      { kind: "spell", spell: "jolt", benefit: "class-page" },
       { kind: "spell", spell: "on-credit" },
-      { kind: "skill", skill: "stormcalling", replaces: "stormcalling" },
+      expect.objectContaining({ kind: "knack" }), // valvina (bzc.296)
       { kind: "creature", creature: "mortar" },
     ]);
     expect(spellInfo("on-credit")).toMatchObject({ school: "hush", tier: 1 });

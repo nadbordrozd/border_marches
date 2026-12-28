@@ -9,7 +9,12 @@
  */
 
 import type { School } from "../battle/index.ts";
-import { RANK_MAX_TIER, SCHOOLS } from "../battle/index.ts";
+import {
+  clampPower,
+  pageMana,
+  RANK_MAX_TIER,
+  SCHOOLS,
+} from "../battle/index.ts";
 import {
   heroStats,
   manaCostPercent,
@@ -19,9 +24,12 @@ import {
   schoolRank,
   scrollCaseSize,
   scrollPower,
+  spellCostPercent,
+  spellPowerBonus,
   vowRestrictions,
 } from "../game/effects.ts";
 import type { GameState, HeroState } from "../game/types.ts";
+import { spellInfo } from "./catalog.ts";
 
 /** What magic needs from a hero. */
 export interface HeroMagic {
@@ -102,6 +110,27 @@ export function heroMagic(hero: HeroState): HeroMagic {
     fuelMax: ruleSwitches(hero).includes("fuel-uses-plus-1") ? 2 : 1,
     ...vowMagic(hero),
   };
+}
+
+/** Mana this hero pays for a battle page, as in battle (RULES_V2 2.3). */
+export function battlePageMana(hero: HeroState, spellId: string): number {
+  return pageMana(
+    spellInfo(spellId).mana,
+    Math.max(1, 100 + manaCostPercent(hero)),
+    spellCostPercent(hero, spellId),
+  );
+}
+
+/** The Power this hero casts a battle page or scroll at (RULES_V2 2.4). */
+export function battlePagePower(
+  hero: HeroState,
+  spellId: string,
+  scroll: boolean,
+): number {
+  return clampPower(
+    (scroll ? scrollPower(hero) : pagePower(hero, spellInfo(spellId).school)) +
+      spellPowerBonus(hero, spellId),
+  );
 }
 
 /** The vows' limits on learning pages (never-cast, max-school-rank). */

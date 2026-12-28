@@ -154,7 +154,10 @@ function contentNames(): Array<{ from: string; name: string }> {
   for (const s of Object.values(SKILLS)) add(`skill ${s?.id}`, s?.name);
   for (const f of FEAT_LIST) add(`feat ${f.id}`, f.name);
   for (const [id, c] of Object.entries(COMMANDS)) add(`command ${id}`, c.name);
-  for (const h of NAMED_HEROES) add(`hero ${h.id}`, h.name);
+  for (const h of NAMED_HEROES) {
+    add(`hero ${h.id}`, h.name);
+    add(`special ${h.id}`, h.special);
+  }
   const abilities = new Set<string>();
   for (const c of Object.values(CREATURES)) {
     add(`creature ${c.id}`, c.name);

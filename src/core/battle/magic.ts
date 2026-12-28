@@ -91,6 +91,7 @@ export function sideMagicFromSetup(m: MagicSetup): SideMagic {
     neverCast: [...(m.neverCast ?? [])],
     noCastRounds: m.noCastRounds ?? null,
     ...(m.spellPower !== undefined ? { spellPower: { ...m.spellPower } } : {}),
+    ...(m.spellCost !== undefined ? { spellCost: { ...m.spellCost } } : {}),
     ...(m.unspentPage !== undefined ? { unspentPage: m.unspentPage } : {}),
     casts: [],
   };
@@ -101,9 +102,24 @@ export function listedMana(def: ActDef): number {
   return def.mana ?? TIER_MANA[def.tier ?? 1] ?? 4;
 }
 
-/** Mana a page costs this hero: percentages, rounded up, at least 1 (2.3). */
-export function manaCost(def: ActDef, magic: SideMagic): number {
-  return Math.max(1, Math.ceil((listedMana(def) * magic.costPercent) / 100));
+/** Listed mana after a hero's and a spell's own percentage (2.3, 3.7). */
+export function pageMana(listed: number, hero: number, own: number): number {
+  return Math.max(1, Math.ceil((listed * hero * own) / 10000));
+}
+
+/**
+ * Mana a page costs this hero: the hero's percentage times the spell's own
+ * (a Spell specialty, 3.7), rounded up once, at least 1 (2.3).
+ */
+export function manaCost(
+  def: ActDef,
+  magic: Pick<SideMagic, "costPercent" | "spellCost">,
+): number {
+  return pageMana(
+    listedMana(def),
+    magic.costPercent,
+    magic.spellCost?.[def.id] ?? 100,
+  );
 }
 
 /** Effective Power of a hero's page or scroll (2.4, 2.5). */

@@ -370,16 +370,20 @@ Specialty forms and numbers are those of RULES_V2 3.7. Eight, as for the
 other factions (four per class). Ids are the first distinctive word of each
 name, as the Candy Kingdom's.
 
-| Hero                       | Id        | Class     | Specialty                                    |
-| -------------------------- | --------- | --------- | -------------------------------------------- |
-| Thane Brakka Boltbeard     | `brakka`  | Thane     | Creature: Steam Tanks                        |
-| Old Gristle Copperpot      | `gristle` | Thane     | Creature: Rivet Gunners                      |
-| Captain Hilde Ironkettle   | `hilde`   | Thane     | Command: Ramming Speed counts C one higher   |
-| Foreman Dunstan Coalbright | `dunstan` | Thane     | Resource: 1 wood and 1 ore each day          |
-| Mags Sparkwrench           | `mags`    | Artificer | Spell: Jolt                                  |
-| Silas Ledgerby             | `silas`   | Artificer | Spell: On Credit                             |
-| Auntie Valvina Steamwright | `valvina` | Artificer | Skill: Storm at rank 2 (in place of Storm 1) |
-| Nell Fusewright            | `nell`    | Artificer | Creature: Mortars                            |
+Each hero's special has a name of its own, and each hero a short life
+story: both are in `src/data/hero-lore.ts` (bead bzc.296). A **Knack** is a
+rule only that hero has (RULES_V2 3.7).
+
+| Hero                       | Id        | Class     | Special            | Specialty                                          |
+| -------------------------- | --------- | --------- | ------------------ | -------------------------------------------------- |
+| Thane Brakka Boltbeard     | `brakka`  | Thane     | Spare Bolts        | Creature: Steam Tanks                              |
+| Old Gristle Copperpot      | `gristle` | Thane     | Squint and Squeeze | Creature: Rivet Gunners                            |
+| Captain Hilde Ironkettle   | `hilde`   | Thane     | Horns Down         | Command: Ramming Speed counts C one higher         |
+| Foreman Dunstan Coalbright | `dunstan` | Thane     | Rich Seam          | Resource: 1 wood and 1 ore each day                |
+| Mags Sparkwrench           | `mags`    | Artificer | Live Wire          | Spell: Jolt, at +3 Power                           |
+| Silas Ledgerby             | `silas`   | Artificer | Easy Terms         | Spell: On Credit                                   |
+| Auntie Valvina Steamwright | `valvina` | Artificer | Warm Boilers       | Knack: the two strongest stacks start with Steam 1 |
+| Nell Fusewright            | `nell`    | Artificer | Stand Well Back    | Creature: Mortars                                  |
 
 On Credit is the Hush tier 1 page (heal 25 + 12 P, reviving, and a
 Reckoning of the same size, clock 3): repairs on account, from the

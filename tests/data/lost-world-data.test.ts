@@ -399,9 +399,10 @@ describe("Classes, Commands and named heroes (sections 7, 8)", () => {
       { kind: "creature", creature: "raptor" },
       { kind: "command" },
       { kind: "resource", resource: "wood-ore" },
-      { kind: "spell", spell: "nettle" },
+      // The Beastcaller already starts with Nettle (bzc.296).
+      { kind: "spell", spell: "nettle", benefit: "class-page" },
       { kind: "spell", spell: "regrow" },
-      { kind: "skill", skill: "greencraft", replaces: "greencraft" },
+      expect.objectContaining({ kind: "knack" }), // orla (bzc.296)
       { kind: "creature", creature: "spitter" },
     ]);
     expect(spellInfo("regrow")).toMatchObject({ school: "bloom", tier: 2 });

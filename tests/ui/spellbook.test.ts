@@ -53,6 +53,19 @@ function learn(pages: string[], scrolls: string[], mana = 10): GameState {
   return s;
 }
 
+describe("the battle pages of the map's book", () => {
+  it("shows what this hero pays: half mana for a Spell special's page", () => {
+    const s = learn(["treacle", "jolt"], ["treacle"]);
+    const costs = () =>
+      bookPages(s, hero(s)).battle.map((p) => [p.id, p.scroll, p.cost]);
+    expect(costs()).toContainEqual(["treacle", false, "7 mana"]);
+    hero(s).defId = "treacle"; // Old Mother Treacle
+    expect(costs()).toContainEqual(["treacle", false, "4 mana"]);
+    expect(costs()).toContainEqual(["treacle", true, "scroll"]);
+    expect(costs()).toContainEqual(["jolt", false, "4 mana"]);
+  });
+});
+
 describe("the adventure book", () => {
   it("puts castable adventure pages first, then the greyed ones", () => {
     // Parley has no neutral stack in reach; Saved Hour can always save.

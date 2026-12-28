@@ -81,8 +81,6 @@ describe("v0.2 faction data", () => {
       const cls = getHeroClass(h.heroClass);
       expect(cls.faction).toBe(h.faction);
       const sp = h.specialty;
-      if (sp.kind === "skill")
-        expect(cls.startingSkills, h.id).toContain(sp.replaces);
       if (sp.kind === "creature")
         expect(getCreature(sp.creature).faction).toBe(h.faction);
     }

@@ -6,14 +6,18 @@
  */
 import { describe, expect, it } from "vitest";
 import {
+  act as actDef,
   actionError,
   applyAction,
+  manaCost,
   neighbors,
   type BattleAction,
   type BattleState,
   type Hex,
 } from "../../../src/core/battle/index.ts";
+import { heroManaCost } from "../../../src/core/battle/magic.ts";
 import { ITEM_ACT_IDS } from "../../../src/core/battle/hero-effects.ts";
+import { heroBook } from "../../../src/ui/battle/magic.ts";
 import { heroBattleProfile } from "../../../src/core/game/index.ts";
 import { unspentPageOf } from "../../../src/core/game/battle-profile.ts";
 import { magicFromProfile } from "../../../src/core/battle/resolver.ts";
@@ -180,8 +184,63 @@ describe("pages and the hero profile", () => {
     h.level = 10;
     h.pages = [...h.pages, "mend"];
     const p = heroBattleProfile(h);
-    expect(p.spellPower).toEqual({ mend: 4 }); // 2 + 10 / 5
-    expect(magicFromProfile(p).spellPower).toEqual({ mend: 4 });
+    expect(p.spellPower).toEqual({ mend: 5 }); // 3 + 10 / 5: a class page (bzc.296)
+    expect(magicFromProfile(p).spellPower).toEqual({ mend: 5 });
+  });
+
+  it("a half-mana Spell specialty makes that one page cheaper in battle", () => {
+    const h = hero(); // Old Mother Treacle: Treacle, 7 mana listed
+    h.defId = "treacle";
+    h.pages = ["treacle", "jolt"];
+    h.mana = 4;
+    const fight = (magic = magicFromProfile(heroBattleProfile(h))) =>
+      battle({
+        mine: [{ hex: { col: 1, row: 1 } }],
+        theirs: [{ hex: CENTRE }],
+        magic,
+      });
+    const cost = (s: BattleState, act: string) =>
+      heroManaCost(s, "attacker", actDef(act), false);
+    const s = fight();
+    expect(cost(s, "treacle")).toBe(4); // 7 / 2, rounded up
+    expect(cost(s, "jolt")).toBe(4); // its listed cost: untouched
+    // The computer player prices a cast with the same number.
+    expect(manaCost(actDef("treacle"), s.sides.attacker.magic!)).toBe(4);
+    // The battle book shows it, and the cast takes it.
+    const entry = heroBook(s, "attacker").find((e) => e.id === "treacle");
+    expect(entry).toMatchObject({ mana: 4, status: "ready" });
+    const cast: BattleAction = {
+      type: "heroAct",
+      stackId: "a0",
+      act: "treacle",
+      targets: [{ hex: CENTRE }],
+    };
+    expect(actionError(s, cast)).toBeNull();
+    expect(applyAction(s, cast).state.sides.attacker.magic?.mana).toBe(0);
+    // The same hero without the special cannot pay for it.
+    h.defId = "nobody";
+    expect(actionError(fight(), cast)).toBe("needs 7 mana, the hero has 4");
+  });
+
+  it("half mana multiplies with other reductions, rounds once, at least 1", () => {
+    const h = hero();
+    h.defId = "treacle";
+    h.pages = ["treacle"];
+    const m = magicFromProfile(heroBattleProfile(h));
+    const cost = (costPercent: number) =>
+      heroManaCost(
+        battle({
+          mine: [{ hex: { col: 1, row: 1 } }],
+          theirs: [{ hex: CENTRE }],
+          magic: { ...m, costPercent },
+        }),
+        "attacker",
+        actDef("treacle"),
+        false,
+      );
+    expect(cost(50)).toBe(2); // 7 x 50% x 50% = 1.75
+    expect(cost(80)).toBe(3); // 2.8
+    expect(cost(1)).toBe(1);
   });
 
   it("a Spell specialty casts its spell at +2 Power (+1 per 5 levels)", () => {

@@ -23,6 +23,7 @@
  * | commandStrength     | command-bonus                                 |
  * | battle.ts profile   | strike-percent, stack-stats, battle-start,    |
  * |                     | switch, spell-power, mana-cost-percent,       |
+ * |                     | spell-cost-percent,                           |
  * |                     | missing-page                                  |
  * | hirePrice, parley.. | hire-discount, parley (Silver Tongue)         |
  * | sellPercent         | sell-percent (Packrat 2)                      |
@@ -102,11 +103,16 @@ export function specialtyEffects(spec: Specialty): HeroEffect[] {
         },
       ];
     case "spell":
+      if (spec.benefit === "half-mana") {
+        return [
+          { kind: "spell-cost-percent", spell: spec.spell, percent: -50 },
+        ];
+      }
       return [
         {
           kind: "spell-power",
           spell: spec.spell,
-          amount: 2,
+          amount: spec.benefit === "class-page" ? 3 : 2,
           perLevels: LEVELS_PER_STEP,
         },
       ];
@@ -120,16 +126,17 @@ export function specialtyEffects(spec: Specialty): HeroEffect[] {
       return [{ kind: "income", resources: { essence: 1 }, everyDays: 2 }];
     case "command":
       return [{ kind: "command-bonus", amount: 1 }];
-    case "skill":
-      // Applied when the hero is created (a starting skill at rank 2).
-      return [];
+    case "knack":
+      return [...spec.effects];
   }
 }
 
-/** A spell id as words: "pass-on" -> "Pass on". */
+/** A spell id as its name: "pass-on" -> "Pass On". */
 function spellLabel(id: string): string {
-  const words = id.replace(/-/g, " ");
-  return words.charAt(0).toUpperCase() + words.slice(1);
+  return id
+    .split("-")
+    .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
+    .join(" ");
 }
 
 /** One line describing a specialty, for the hero screen. */
@@ -139,11 +146,13 @@ export function specialtyText(spec: Specialty): string {
       const name = getCreature(spec.creature as CreatureId).plural;
       return `${name} in this hero's army get +1 Attack, +1 Defense and +1 Speed; Attack and Defense grow by 1 more every 5 hero levels.`;
     }
-    case "spell":
-      return `Starts knowing ${spellLabel(spec.spell)} and casts it at +2 Power, plus 1 more every 5 hero levels.`;
-    case "skill": {
-      const name = findSkill(spec.skill)?.name ?? spec.skill;
-      return `Starts with the ${name} skill at rank 2.`;
+    case "spell": {
+      const name = spellLabel(spec.spell);
+      if (spec.benefit === "half-mana")
+        return `Starts knowing ${name} and casts it for half the mana.`;
+      return spec.benefit === "class-page"
+        ? `Casts ${name} at +3 Power, plus 1 more every 5 hero levels.`
+        : `Starts knowing ${name} and casts it at +2 Power, plus 1 more every 5 hero levels.`;
     }
     case "resource":
       return spec.resource === "gold"
@@ -153,6 +162,8 @@ export function specialtyText(spec: Specialty): string {
           : "+1 essence every second day while the hero is on the map.";
     case "command":
       return "The hero's Command works as if C were 1 higher.";
+    case "knack":
+      return spec.text;
   }
 }
 
@@ -330,6 +341,18 @@ export function manaCostPercent(hero: HeroState): number {
     (n, e) => n + e.effect.percent,
     0,
   );
+}
+
+/**
+ * What a page of one spell costs of its usual mana, in percent (100 without
+ * a Spell specialty that halves it, RULES_V2 3.7). It multiplies with
+ * {@link manaCostPercent}.
+ */
+export function spellCostPercent(hero: HeroState, spell: string): number {
+  let pct = 100;
+  for (const { effect } of effectsOf(hero, "spell-cost-percent"))
+    if (effect.spell === spell) pct = (pct * (100 + effect.percent)) / 100;
+  return pct;
 }
 
 /** Maximum mana (RULES_V2 2.3): 10 x Lore, then percentages. */

@@ -29,6 +29,7 @@ import {
   hasEffect,
   heroEffects,
   highestTierPage,
+  spellCostPercent,
   spellPowerBonus,
   heroStats,
   manaCostPercent,
@@ -76,6 +77,8 @@ export interface HeroBattleProfile {
   restrictions: VowRestriction[];
   /** Extra Power per spell id (a Spell specialty, RULES_V2 3.7). */
   spellPower: Record<string, number>;
+  /** Mana cost percentage per spell id, where not 100 (3.7). */
+  spellCost?: Record<string, number>;
   /** Pages spent before round 1 (The Missing Page). */
   startSpent: string[];
   /** The page that is never spent (The Unspent Page), if worn. */
@@ -158,9 +161,12 @@ export function heroBattleProfile(hero: HeroState): HeroBattleProfile {
   }
   const switches = ruleSwitches(hero);
   const spellPower: Record<string, number> = {};
+  const spellCost: Record<string, number> = {};
   for (const id of new Set([...hero.pages, ...hero.scrolls])) {
     const n = spellPowerBonus(hero, id);
     if (n !== 0) spellPower[id] = n;
+    const pct = spellCostPercent(hero, id);
+    if (pct !== 100) spellCost[id] = pct;
   }
   const missing = hasEffect(hero, "missing-page")
     ? highestTierPage(hero.pages, pageInfo)
@@ -191,6 +197,7 @@ export function heroBattleProfile(hero: HeroState): HeroBattleProfile {
     manaCostPercent: manaCostPercent(hero),
     restrictions: vowRestrictions(hero),
     spellPower,
+    ...(Object.keys(spellCost).length > 0 ? { spellCost } : {}),
     startSpent: missing !== undefined && missing !== unspent ? [missing] : [],
     ...(unspent !== undefined ? { unspentPage: unspent } : {}),
   };

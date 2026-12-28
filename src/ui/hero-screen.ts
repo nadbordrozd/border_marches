@@ -679,13 +679,11 @@ function effectLines(
   );
 }
 
-/** The specialty's picture: its spell, skill, creature, resource or Command. */
+/** The specialty's picture: its spell, creature, resource, Command or icon. */
 function specialtyPicture(spec: Specialty): HTMLElement {
   switch (spec.kind) {
     case "spell":
       return iconElement("spell", spec.spell, { framed: false });
-    case "skill":
-      return iconElement("skill", spec.skill, { framed: false });
     case "creature":
       return el(
         "span.hs-mini-portrait",
@@ -701,6 +699,8 @@ function specialtyPicture(spec: Specialty): HTMLElement {
       );
     case "command":
       return statIcon("command");
+    case "knack":
+      return iconElement(spec.icon.kind, spec.icon.id, { framed: false });
   }
 }
 
@@ -709,8 +709,6 @@ function specialtyWord(spec: Specialty): string {
   switch (spec.kind) {
     case "spell":
       return isSpell(spec.spell) ? spellInfo(spec.spell).name : spec.spell;
-    case "skill":
-      return findSkill(spec.skill)?.name ?? spec.skill;
     case "creature":
       return isCreatureId(spec.creature)
         ? getCreature(spec.creature).plural
@@ -723,6 +721,8 @@ function specialtyWord(spec: Specialty): string {
           : "Essence";
     case "command":
       return "C +1";
+    case "knack":
+      return spec.word;
   }
 }
 

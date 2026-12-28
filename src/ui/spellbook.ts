@@ -23,6 +23,8 @@ import {
   ADVENTURE_SPELLS,
   adventureManaCost,
   adventurePower,
+  battlePageMana,
+  battlePagePower,
   heroMagic,
   isAdventureSpell,
   isBattleSpell,
@@ -157,7 +159,7 @@ export function bookPages(
           school: d.school,
           tier: d.tier,
           scroll,
-          cost: scroll ? "scroll" : `${d.mana} mana`,
+          cost: scroll ? "scroll" : `${battlePageMana(hero, id)} mana`,
           usable: null,
         });
       }
@@ -343,9 +345,7 @@ export function openAdventureBook(
       p.usable !== null &&
       ADVENTURE_SPELLS.some((x) => x.id === p.id)
         ? adventurePower(hero, p.id, p.scroll)
-        : p.scroll
-          ? m.scrollPower
-          : m.pagePower[p.school];
+        : battlePagePower(hero, p.id, p.scroll);
 
     /** A page's details line under its sentence (bead bzc.235), or "". */
     const moreLine = (text: string | undefined): HTMLElement | string =>
@@ -435,7 +435,14 @@ export function openAdventureBook(
       status: "",
       cards: bookCards(
         pages,
-        (p) => () => spellTip(p.id, pagePower(p)),
+        (p) => () =>
+          spellTip(
+            p.id,
+            pagePower(p),
+            isBattleSpell(p.id) && !p.scroll
+              ? battlePageMana(hero, p.id)
+              : undefined,
+          ),
         (p) => {
           const s = ADVENTURE_SPELLS.find((x) => x.id === p.id);
           const power = pagePower(p);

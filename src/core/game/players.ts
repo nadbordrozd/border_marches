@@ -132,25 +132,12 @@ export function startingArmy(heroClass: string): HeroState["army"] {
   return army;
 }
 
-/**
- * Starting skills of a named hero: the class's two at rank 1, with a Skill
- * specialty's skill at rank 2 in place of the one it replaces (3.7).
- */
+/** Starting skills of a named hero: the class's two at rank 1 (3.6). */
 export function startingSkills(def: HeroDef): HeroState["skills"] {
-  const cls = getHeroClass(def.heroClass);
-  const spec = def.specialty;
-  const skills = cls.startingSkills.map((id) => ({
-    id: id as string,
+  return getHeroClass(def.heroClass).startingSkills.map((id) => ({
+    id,
     rank: 1,
   }));
-  if (spec?.kind === "skill") {
-    const i = skills.findIndex((s) => s.id === spec.replaces);
-    const entry = { id: spec.skill as string, rank: 2 };
-    if (i >= 0) skills[i] = entry;
-    else if (!skills.some((s) => s.id === spec.skill)) skills.push(entry);
-    else skills.forEach((s) => s.id === spec.skill && (s.rank = 2));
-  }
-  return skills;
 }
 
 /** Starting pages: the class's page and a Spell specialty's (3.6, 3.7). */

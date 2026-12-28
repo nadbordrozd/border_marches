@@ -216,16 +216,20 @@ it is the faction's opposed school with no weight in its guild.
 
 ## 8. Named heroes
 
-| Hero                        | Class     | Specialty                                  |
-| --------------------------- | --------- | ------------------------------------------ |
-| Sir Mortimer Stillstanding  | Revenant  | Creature: Skeletons                        |
-| The Dowager Countess Agatha | Revenant  | Creature: Vampires                         |
-| Colonel Bartholomew Dust    | Revenant  | Command: One More Time counts C one higher |
-| Old Jeb the Gravedigger     | Revenant  | Resource: 1 essence every second day       |
-| Mr Graves, Funeral Director | Mortician | Spell: Pass on                             |
-| Madame Ophelia Veil         | Mortician | Spell: Second Shift                        |
-| Doctor Ignatius Crane       | Mortician | Skill: Hush at rank 2 (in place of Hush 1) |
-| Widow Hester Blackwood      | Mortician | Creature: Banshees                         |
+Each hero's special has a name of its own, and each hero a short life
+story: both are in `src/data/hero-lore.ts` (bead bzc.296). A **Knack** is a
+rule only that hero has (RULES_V2 3.7).
+
+| Hero                        | Class     | Special            | Specialty                                                           |
+| --------------------------- | --------- | ------------------ | ------------------------------------------------------------------- |
+| Sir Mortimer Stillstanding  | Revenant  | Never Lie Down     | Creature: Skeletons                                                 |
+| The Dowager Countess Agatha | Revenant  | The Guest List     | Creature: Vampires                                                  |
+| Colonel Bartholomew Dust    | Revenant  | Up You Get         | Command: One More Time counts C one higher                          |
+| Old Jeb the Gravedigger     | Revenant  | Deep Digging       | Resource: 1 essence every second day                                |
+| Mr Graves, Funeral Director | Mortician | Forwarding Address | Spell: Pass on, for half the mana                                   |
+| Madame Ophelia Veil         | Mortician | Anybody There?     | Spell: Second Shift                                                 |
+| Doctor Ignatius Crane       | Mortician | Quiet, Please      | Knack: the strongest enemy stack that shoots starts Hushed, clock 2 |
+| Widow Hester Blackwood      | Mortician | A Good Cry         | Creature: Banshees                                                  |
 
 ## 9. Town: the Churchyard
 

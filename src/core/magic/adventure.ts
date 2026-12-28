@@ -8,7 +8,7 @@
  */
 
 import { getCreature } from "../../data/creatures.ts";
-import { clampPower } from "../battle/index.ts";
+import { clampPower, pageMana } from "../battle/index.ts";
 import type { MagicOutcome } from "../battle/index.ts";
 import {
   checkTurn,
@@ -31,6 +31,7 @@ import type {
 import {
   adventureMagicBonus,
   freeAdventureSpells,
+  spellCostPercent,
   spellPowerBonus,
 } from "../game/effects.ts";
 import {
@@ -133,7 +134,11 @@ export function adventureManaCost(hero: HeroState, spellId: string): number {
     1,
     m.costPercent + adventureMagicBonus(hero).costPercent,
   );
-  return Math.max(1, Math.ceil((adventureSpell(spellId).mana * pct) / 100));
+  return pageMana(
+    adventureSpell(spellId).mana,
+    pct,
+    spellCostPercent(hero, spellId),
+  );
 }
 
 /** Why the hero cannot cast this adventure spell now, or null. */

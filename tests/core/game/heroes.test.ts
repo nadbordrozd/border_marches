@@ -95,16 +95,17 @@ describe("classes (RULES_V2 3.1, 3.6)", () => {
   });
 
   it("builds a level-1 hero with full mana and movement from its army", () => {
-    const def = HERO_ROSTER.find((h) => h.specialty?.kind === "skill")!;
+    const def = HERO_ROSTER.find((h) => h.id === "aldous")!;
     const h = newHeroState("h", def, 0, 0, 0);
     expect(h).toMatchObject({ attack: 2, defense: 2, power: 1, lore: 1 });
     expect(h.mana).toBe(10);
     // Speed 4 at the slowest: 1300 + 50 x 4 (RULES_V2 3.9).
     expect(h.maxMp).toBeGreaterThanOrEqual(1500);
-    // A Skill specialty: rank 2 in place of the class skill it replaces.
-    const spec = def.specialty as { skill: string; replaces: string };
-    expect(h.skills).toContainEqual({ id: spec.skill, rank: 2 });
-    expect(h.skills.map((x) => x.id)).not.toContain(spec.replaces);
+    // The class's two skills at rank 1 (no Skill specialty since bzc.296).
+    expect(h.skills).toEqual([
+      { id: "banner", rank: 1 },
+      { id: "bulwark", rank: 1 },
+    ]);
   });
 });
 

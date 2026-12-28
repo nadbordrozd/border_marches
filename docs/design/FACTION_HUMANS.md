@@ -225,16 +225,20 @@ changing places is legal, and the enemy may change them back on its turn.
 
 Specialty forms and numbers are those of RULES_V2 3.7.
 
-| Hero                      | Class         | Specialty                                     |
-| ------------------------- | ------------- | --------------------------------------------- |
-| Sir Cuthbert the Unhorsed | Knight Errant | Creature: Knights                             |
-| Wat Greenhood             | Knight Errant | Creature: Longbowmen                          |
-| Dame Ysolde Brightlance   | Knight Errant | Command: Single Combat counts C one higher    |
-| Captain Aldous Ferrow     | Knight Errant | Skill: Leadership at rank 2 (replaces Armour) |
-| Abbess Wilhelmina         | Enchanter     | Spell: Mend                                   |
-| Master Tobias Quill       | Enchanter     | Spell: Share                                  |
-| Lady Rosamund of the Mere | Enchanter     | Skill: Bloom at rank 2 (in place of Bloom 1)  |
-| Reeve Maud Pennywise      | Enchanter     | Resource: 250 gold each day                   |
+Each hero's special has a name of its own, and each hero a short life
+story: both are in `src/data/hero-lore.ts` (bead bzc.296). A **Knack** is a
+rule only that hero has (RULES_V2 3.7).
+
+| Hero                      | Class         | Special            | Specialty                                                                               |
+| ------------------------- | ------------- | ------------------ | --------------------------------------------------------------------------------------- |
+| Sir Cuthbert the Unhorsed | Knight Errant | Back in the Saddle | Creature: Knights                                                                       |
+| Wat Greenhood             | Knight Errant | Long Shot          | Creature: Longbowmen                                                                    |
+| Dame Ysolde Brightlance   | Knight Errant | Eyes on Me         | Command: Single Combat counts C one higher                                              |
+| Captain Aldous Ferrow     | Knight Errant | Roll Call          | Knack: after a battle he wins, each stack gets back a fifth of its losses, rounded down |
+| Abbess Wilhelmina         | Enchanter     | Good as New        | Spell: Mend, at +3 Power                                                                |
+| Master Tobias Quill       | Enchanter     | Fair Copy          | Spell: Share, for half the mana                                                         |
+| Lady Rosamund of the Mere | Enchanter     | Still Waters       | Knack: 2 more mana a day; swamp costs her what grass does                               |
+| Reeve Maud Pennywise      | Enchanter     | Every Last Penny   | Resource: 250 gold each day                                                             |
 
 ## 9. Town: the Castle
 

@@ -507,16 +507,20 @@ other factions (four per class). The ids are eight of the sixteen MVP
 stand-in Chieftains (`src/data/players.ts`), kept so saves and tests that
 name them still resolve; the other eight retire (bead 1).
 
-| Hero             | Id      | Class       | Specialty                                    |
-| ---------------- | ------- | ----------- | -------------------------------------------- |
-| Grok Thunderfoot | `grok`  | Chieftain   | Creature: Triceratops                        |
-| Mogra Swiftclaw  | `mogra` | Chieftain   | Creature: Raptors                            |
-| Big Mama Ula     | `ula`   | Chieftain   | Command: Stampede counts C one higher        |
-| Old Tusk         | `tusk`  | Chieftain   | Resource: 1 wood and 1 ore each day          |
-| Ysra Fernwhisper | `ysra`  | Beastcaller | Spell: Nettle                                |
-| Granny Dura      | `dura`  | Beastcaller | Spell: Regrow                                |
-| Orla Bonesinger  | `orla`  | Beastcaller | Skill: Bloom at rank 2 (in place of Bloom 1) |
-| Imra Eggwatcher  | `imra`  | Beastcaller | Creature: Spitters                           |
+Each hero's special has a name of its own, and each hero a short life
+story: both are in `src/data/hero-lore.ts` (bead bzc.296). A **Knack** is a
+rule only that hero has (RULES_V2 3.7).
+
+| Hero             | Id      | Class       | Special           | Specialty                                                                                            |
+| ---------------- | ------- | ----------- | ----------------- | ---------------------------------------------------------------------------------------------------- |
+| Grok Thunderfoot | `grok`  | Chieftain   | One of the Herd   | Creature: Triceratops                                                                                |
+| Mogra Swiftclaw  | `mogra` | Chieftain   | Clever Girls      | Creature: Raptors                                                                                    |
+| Big Mama Ula     | `ula`   | Chieftain   | Everybody Run     | Command: Stampede counts C one higher                                                                |
+| Old Tusk         | `tusk`  | Chieftain   | Sticks and Stones | Resource: 1 wood and 1 ore each day                                                                  |
+| Ysra Fernwhisper | `ysra`  | Beastcaller | Ask Nicely        | Spell: Nettle, at +3 Power                                                                           |
+| Granny Dura      | `dura`  | Beastcaller | Walk It Off       | Spell: Regrow                                                                                        |
+| Orla Bonesinger  | `orla`  | Beastcaller | Sing Along        | Knack: +1 Morale; neutral stacks of at most 20% of her army's FV have no zone of control against her |
+| Imra Eggwatcher  | `imra`  | Beastcaller | Mind the Eggs     | Creature: Spitters                                                                                   |
 
 Regrow is the Bloom tier 2 heal (30 + 15 P, reviving): Granny Dura sends
 the charges back in. Granny Dura does not start in Bloom 2; the page is her

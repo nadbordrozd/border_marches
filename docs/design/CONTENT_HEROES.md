@@ -137,60 +137,64 @@ creature tag (1).
 
 The five forms and their numbers are RULES_V2 3.7. This is the list the
 faction documents draw named heroes' specialties from; a faction may add
-its own creatures and, for a Spell specialty, any tier 1 or 2 page.
+its own creatures and, for a Spell specialty, any tier 1 or 2 page. Each
+hero's specialty has a name of its own, its **special**, and each hero a
+short life story: `src/data/hero-lore.ts`, the names also in the faction
+documents' section 8.
 
-| Form     | Specialty                                 | Note                           |
-| -------- | ----------------------------------------- | ------------------------------ |
-| Spell    | Poultice                                  | Bloom tier 1                   |
-| Spell    | Thornskin                                 | Bloom tier 1                   |
-| Spell    | Regrow                                    | Bloom tier 2                   |
-| Spell    | Scapegoat                                 | Accord tier 2 (bzc.235)        |
-| Spell    | Close Ranks                               | Accord tier 1                  |
-| Spell    | Sign Here                                 | Accord tier 2                  |
-| Spell    | First Bell                                | Clock tier 1                   |
-| Spell    | Appointment                               | Clock tier 1                   |
-| Spell    | Quick March                               | Clock tier 2                   |
-| Spell    | On Credit                                 | Hush tier 1                    |
-| Spell    | Bad Omen                                  | Hush tier 1                    |
-| Spell    | Second Shift                              | Hush tier 2                    |
-| Spell    | Jolt                                      | Storm tier 1                   |
-| Spell    | Hothead                                   | Storm tier 1                   |
-| Spell    | Broadside                                 | Storm tier 2                   |
-| Skill    | Onslaught                                 | Army                           |
-| Skill    | Bulwark                                   | Army                           |
-| Skill    | Marksmanship                              | Army                           |
-| Skill    | Banner                                    | Army                           |
-| Skill    | Vanguard                                  | Army                           |
-| Skill    | Wayfaring                                 | Journey                        |
-| Skill    | Stewardship                               | Journey                        |
-| Skill    | Deep Wells                                | Journey                        |
-| Skill    | Packrat                                   | Journey                        |
-| Skill    | Silver Tongue                             | Journey                        |
-| Resource | 250 gold each day                         | RULES_V2 3.7                   |
-| Resource | 1 wood and 1 ore each day                 | RULES_V2 3.7                   |
-| Resource | 1 essence every second day                | RULES_V2 3.7                   |
-| Command  | The hero's Command counts C one higher    | RULES_V2 3.7                   |
-| Creature | Bellhops                                  | Stray; for a wandering hero    |
-| Creature | Notaries                                  | Caretaker                      |
-| Creature | Whipping Boys                             | Stray                          |
-| Creature | Winders                                   | Caretaker                      |
-| Creature | Any native creature of the hero's faction | Named by the faction documents |
+| Form     | Specialty                                 | Note                                |
+| -------- | ----------------------------------------- | ----------------------------------- |
+| Spell    | Poultice                                  | Bloom tier 1                        |
+| Spell    | Thornskin                                 | Bloom tier 1                        |
+| Spell    | Regrow                                    | Bloom tier 2                        |
+| Spell    | Scapegoat                                 | Accord tier 2 (bzc.235)             |
+| Spell    | Close Ranks                               | Accord tier 1                       |
+| Spell    | Sign Here                                 | Accord tier 2                       |
+| Spell    | First Bell                                | Clock tier 1                        |
+| Spell    | Appointment                               | Clock tier 1                        |
+| Spell    | Quick March                               | Clock tier 2                        |
+| Spell    | On Credit                                 | Hush tier 1                         |
+| Spell    | Bad Omen                                  | Hush tier 1                         |
+| Spell    | Second Shift                              | Hush tier 2                         |
+| Spell    | Jolt                                      | Storm tier 1                        |
+| Spell    | Hothead                                   | Storm tier 1                        |
+| Spell    | Broadside                                 | Storm tier 2                        |
+| Resource | 250 gold each day                         | RULES_V2 3.7                        |
+| Resource | 1 wood and 1 ore each day                 | RULES_V2 3.7                        |
+| Resource | 1 essence every second day                | RULES_V2 3.7                        |
+| Command  | The hero's Command counts C one higher    | RULES_V2 3.7                        |
+| Knack    | Roll Call                                 | Captain Aldous Ferrow; RULES_V2 3.7 |
+| Knack    | Still Waters                              | Lady Rosamund of the Mere           |
+| Knack    | Quiet, Please                             | Doctor Ignatius Crane               |
+| Knack    | Strong Tea                                | Snagga Three-Kettles                |
+| Knack    | Five More Minutes                         | Auntie Fondant                      |
+| Knack    | Warm Boilers                              | Auntie Valvina Steamwright          |
+| Knack    | Sing Along                                | Orla Bonesinger                     |
+| Creature | Bellhops                                  | Stray; for a wandering hero         |
+| Creature | Notaries                                  | Caretaker                           |
+| Creature | Whipping Boys                             | Stray                               |
+| Creature | Winders                                   | Caretaker                           |
+| Creature | Any native creature of the hero's faction | Named by the faction documents      |
 
-34 entries: 15 spells (three per school), 10 skills, 3 resources,
-1 Command and 5 creature entries. The Candy Kingdom's named heroes
+31 entries: 15 spells (three per school), 3 resources, 1 Command, 7 knacks
+and 5 creature entries. The ten Skill entries (a skill at rank 2) left with
+their form in bead bzc.296, which gave the seven heroes who had one a knack
+each. The Candy Kingdom's named heroes
 ([FACTION_CANDY.md](FACTION_CANDY.md#8-named-heroes)) add two faction
-pages, Late Bell (Clock tier 1) and Treacle (Clock tier 2), and a school
-skill at rank 2 in place of rank 1 (Auntie Fondant's Horology). The
-Deepforge's ([FACTION_DWARVES.md](FACTION_DWARVES.md#8-named-heroes)) draw
-from the list as it is (Jolt, On Credit, the Command, wood and ore, their
-own Steam Tanks, Rivet Gunners and Mortars) and add a school skill at rank
-2 in place of rank 1 (Auntie Valvina's Stormcalling). The Lost World's
+pages, Late Bell (Clock tier 1) and Treacle (Clock tier 2). The Deepforge's
+([FACTION_DWARVES.md](FACTION_DWARVES.md#8-named-heroes)) draw from the
+list as it is (Jolt, On Credit, the Command, wood and ore, their own Steam
+Tanks, Rivet Gunners and Mortars). The Lost World's
 ([FACTION_LOST_WORLD.md](FACTION_LOST_WORLD.md#8-named-heroes), in every
 game's hero pool and tavern since bead bzc.217) draw Regrow, the Command
 (Stampede), wood and ore and their own Triceratops, Raptors and Spitters
-from the list, add one faction page, Nettle (Bloom tier 1, Ysra
-Fernwhisper's), and a school skill at rank 2 in place of rank 1 (Orla
-Bonesinger's Bloom).
+from the list and add one faction page, Nettle (Bloom tier 1, Ysra
+Fernwhisper's).
+
+A Spell entry is +2 Power on its page, except where that would give
+nothing: Share, Pass on, Late Bell and Treacle, which Power does not
+change, are cast for half the mana, and Mend, Jolt and Nettle, with which
+their heroes' classes already start, are cast at +3 Power (RULES_V2 3.7).
 
 ## 5. Decisions made here
 

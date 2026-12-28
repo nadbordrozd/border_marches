@@ -55,6 +55,9 @@ export interface HeroDef {
   faction: FactionId;
   /** One specialty of RULES_V2 3.7 (src/data/classes.ts). */
   specialty?: Specialty;
+  /** The specialty's own name and the hero's story (src/data/hero-lore.ts). */
+  special?: string;
+  bio?: string;
 }
 
 /** Every named hero (four per class, src/data/classes.ts). */

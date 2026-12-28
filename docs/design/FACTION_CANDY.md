@@ -295,16 +295,20 @@ holds a line and answers blows.
 Specialty forms and numbers are those of RULES_V2 3.7. Eight, as for the
 other factions (four per class).
 
-| Hero                     | Class        | Specialty                                    |
-| ------------------------ | ------------ | -------------------------------------------- |
-| Captain Kernel Crackwell | Nutcracker   | Creature: Peppermint Archers                 |
-| Dame Brittle Hazelby     | Nutcracker   | Creature: Gummy Bears                        |
-| Major Walnut Thumps      | Nutcracker   | Command: Crack! counts C one higher          |
-| Corporal Humbug          | Nutcracker   | Resource: 250 gold each day                  |
-| Madame Praline           | Confectioner | Spell: Late Bell                             |
-| Old Mother Treacle       | Confectioner | Spell: Treacle                               |
-| Auntie Fondant           | Confectioner | Skill: Clock at rank 2 (in place of Clock 1) |
-| Granny Gingersnap        | Confectioner | Creature: Gingerbread Men                    |
+Each hero's special has a name of its own, and each hero a short life
+story: both are in `src/data/hero-lore.ts` (bead bzc.296). A **Knack** is a
+rule only that hero has (RULES_V2 3.7).
+
+| Hero                     | Class        | Special           | Specialty                                 |
+| ------------------------ | ------------ | ----------------- | ----------------------------------------- |
+| Captain Kernel Crackwell | Nutcracker   | Not Yet           | Creature: Peppermint Archers              |
+| Dame Brittle Hazelby     | Nutcracker   | Bear Hug          | Creature: Gummy Bears                     |
+| Major Walnut Thumps      | Nutcracker   | Hard Nut          | Command: Crack! counts C one higher       |
+| Corporal Humbug          | Nutcracker   | Petty Cash        | Resource: 250 gold each day               |
+| Madame Praline           | Confectioner | Fashionably Late  | Spell: Late Bell, for half the mana       |
+| Old Mother Treacle       | Confectioner | Slow Pour         | Spell: Treacle, for half the mana         |
+| Auntie Fondant           | Confectioner | Five More Minutes | Knack: +200 movement points a day on land |
+| Granny Gingersnap        | Confectioner | Family Recipe     | Creature: Gingerbread Men                 |
 
 Treacle is the Clock tier 2 area page (Slowed 1, clock 3, on a hex and the
 six around it); CONTENT_HEROES 4 lets a faction name any tier 1 or 2 page.

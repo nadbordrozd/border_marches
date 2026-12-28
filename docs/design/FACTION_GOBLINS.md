@@ -236,16 +236,20 @@ the caster's own stacks too, unless the Launch Ramp makes natives Launched.
 
 ## 8. Named heroes
 
-| Hero                 | Class        | Specialty                                    |
-| -------------------- | ------------ | -------------------------------------------- |
-| Grukk Manyteeth      | Warlord      | Creature: Goblins                            |
-| Big Olga Anvilfist   | Warlord      | Creature: Ogres                              |
-| Skarn the Loud       | Warlord      | Command: Heave-Ho counts C one higher        |
-| Nix Fingers          | Warlord      | Resource: 250 gold each day                  |
-| Old Mother Squall    | Weatherwitch | Spell: Thunderclap                           |
-| Zizzik Sparkwhisker  | Weatherwitch | Spell: Set off                               |
-| Snagga Three-Kettles | Weatherwitch | Skill: Storm at rank 2 (in place of Storm 1) |
-| Pim Powderkeg        | Weatherwitch | Creature: Bomb Chuckers                      |
+Each hero's special has a name of its own, and each hero a short life
+story: both are in `src/data/hero-lore.ts` (bead bzc.296). A **Knack** is a
+rule only that hero has (RULES_V2 3.7).
+
+| Hero                 | Class        | Special          | Specialty                                                 |
+| -------------------- | ------------ | ---------------- | --------------------------------------------------------- |
+| Grukk Manyteeth      | Warlord      | One Big Litter   | Creature: Goblins                                         |
+| Big Olga Anvilfist   | Warlord      | Best of Three    | Creature: Ogres                                           |
+| Skarn the Loud       | Warlord      | Outside Voice    | Command: Heave-Ho counts C one higher                     |
+| Nix Fingers          | Warlord      | Loose Change     | Resource: 250 gold each day                               |
+| Old Mother Squall    | Weatherwitch | The Bad Knee     | Spell: Thunderclap                                        |
+| Zizzik Sparkwhisker  | Weatherwitch | Don't Touch That | Spell: Set off                                            |
+| Snagga Three-Kettles | Weatherwitch | Strong Tea       | Knack: the three weakest stacks start Fired Up 3, clock 3 |
+| Pim Powderkeg        | Weatherwitch | Short Fuse       | Creature: Bomb Chuckers                                   |
 
 ## 9. Town: the Warcamp
 

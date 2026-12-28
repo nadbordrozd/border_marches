@@ -103,6 +103,8 @@ export interface MagicSetup {
   readonly noCastRounds?: "1-2" | "after-3" | "even";
   /** Extra Power for named spells (a Spell specialty, RULES_V2 3.7). */
   readonly spellPower?: { readonly [spell: string]: number };
+  /** Mana cost percentage of named spells, where not 100 (the same). */
+  readonly spellCost?: { readonly [spell: string]: number };
   /** Pages spent before round 1 (The Missing Page). */
   readonly startSpent?: readonly string[];
   /** The one page that is never spent (The Unspent Page). */
@@ -133,6 +135,8 @@ export interface SideMagic {
   readonly manaSpent: number;
   /** Extra Power for named spells (a Spell specialty). */
   readonly spellPower?: { readonly [spell: string]: number };
+  /** Mana cost percentage of named spells, where not 100 (the same). */
+  readonly spellCost?: { readonly [spell: string]: number };
   /** The page that is never spent (The Unspent Page), if any. */
   readonly unspentPage?: string;
   /** Hero casts this battle in order: round and school (switches). */

@@ -322,9 +322,10 @@ describe("Classes, Commands and named heroes (sections 7, 8)", () => {
       { kind: "creature", creature: "gummy-bear" },
       { kind: "command" },
       { kind: "resource", resource: "gold" },
-      { kind: "spell", spell: "late-bell" },
-      { kind: "spell", spell: "treacle" },
-      { kind: "skill", skill: "horology", replaces: "horology" },
+      // Power does nothing for these two pages (bzc.296).
+      { kind: "spell", spell: "late-bell", benefit: "half-mana" },
+      { kind: "spell", spell: "treacle", benefit: "half-mana" },
+      expect.objectContaining({ kind: "knack" }), // fondant (bzc.296)
       { kind: "creature", creature: "gingerbread-man" },
     ]);
     const ids = candy.map((h) => h.id);
