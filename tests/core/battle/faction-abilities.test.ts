@@ -340,6 +340,34 @@ describe("The Realm's abilities", () => {
     );
   });
 
+  it("Single Combat: levels stop at 3 rounds, a bonus always adds its own", () => {
+    // Dame Ysolde and Drill Sergeant gained nothing from level 5 on (bead
+    // bzc.298). [C, bonus in it, rounds]
+    for (const [commandC, commandBonus, clock] of [
+      [1, 0, 2],
+      [2, 0, 3],
+      [5, 0, 3],
+      [2, 1, 3], // Ysolde at level 1
+      [3, 1, 4], // from level 5
+      [6, 1, 4],
+    ] as const) {
+      const s = battle(
+        {
+          hero: { ...HERO, command: "single-combat", commandC, commandBonus },
+          stacks: [unit("knight", 2, at(7, 5))],
+        },
+        { stacks: [unit("orc-brute", 10, at(8, 5))] },
+      );
+      const after = play(s, {
+        type: "heroAct",
+        stackId: "a0",
+        act: "single-combat",
+        targets: [{ stack: "a0" }, { stack: "d0" }],
+      }).state;
+      expect(getStack(after, "d0").conditions[0]?.clock).toBe(clock);
+    }
+  });
+
   it("Swear In takes up to C pairs and refuses stacks already Sworn", () => {
     const s = battle(
       {

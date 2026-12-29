@@ -104,6 +104,7 @@ import {
   toLandPoints,
   toSeaPoints,
 } from "./naval.ts";
+import { pacified } from "../magic/hero.ts";
 import { gateOpen, inSanctuary, isPickup } from "./site-state.ts";
 import { findHero } from "./state.ts";
 import type { GameState, HeroState } from "./types.ts";
@@ -322,9 +323,7 @@ export function moveContext(
   const collected = new Set(state.collected);
   // Adventure magic (src/core/magic/adventure.ts): Parley and Green Road.
   const magic = state.magic?.heroes[hero.id];
-  const parley = new Set(
-    magic?.parleyDay === state.day ? (magic.parley ?? []) : [],
-  );
+  const parley = pacified(state, hero);
   const forestCost =
     magic?.greenRoadDay === state.day ? GREEN_ROAD_MOVE_COST : null;
   // Lily Road (NAVAL 7.1): shallow water on lily pads, today only.

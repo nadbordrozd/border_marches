@@ -370,12 +370,6 @@ export const KEYWORDS: readonly KeywordDef[] = [
     text: "The hero's class order, once a battle, before a friendly stack acts. It costs no mana and does not use the round's cast.",
   },
   {
-    id: "c",
-    term: "C",
-    forms: ["C"],
-    text: "The strength of the hero's Command: 1, plus 1 for every 5 hero levels.",
-  },
-  {
     id: "morale",
     term: "Morale",
     forms: ["Morale"],

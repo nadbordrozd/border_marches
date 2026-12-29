@@ -104,7 +104,7 @@ function oneStack(opts: {
       return "no such stack";
     }
     if (them.id === me.id) return "choose another stack";
-    if (opts.adjacent === true && !isAdjacent(me.hex, them.hex)) {
+    if (opts.adjacent === true && !withinReach(state, me, me, them)) {
       return "the stack must be adjacent";
     }
     if (

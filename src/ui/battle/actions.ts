@@ -18,6 +18,7 @@ import {
   act as actDef,
   bears,
   canShoot,
+  commandBonus,
   commandC,
   conditionKind,
   getStack,
@@ -40,12 +41,13 @@ import type {
 } from "../../core/battle/index.ts";
 import type { IconKind } from "../../assets/icons.ts";
 import { isBattleSpell, spellDef } from "../../core/magic/index.ts";
+import { COMMANDS } from "../../data/classes.ts";
 import { creatureBook, heroBook } from "./magic.ts";
 import {
   castHasTarget,
   noTargetReason as spellNoTarget,
 } from "./spell-targets.ts";
-import { anyTarget, canHearten, startMode, targetBounds } from "./targeting.ts";
+import { anyTarget, canHearten, startMode } from "./targeting.ts";
 import type { ModeKind } from "./targeting.ts";
 import { catapultBarAction } from "./siege-ui.ts";
 
@@ -86,7 +88,7 @@ export interface BarAction {
   readonly state: ActionState;
   /** Why it cannot be used now, or null. */
   readonly reason: string | null;
-  /** A short badge: "C 2", "used", "every turn", a mana count. */
+  /** A short badge: "once", "used", "every turn", a mana count. */
   readonly badge: string | null;
   /** For a toggle (Heartened): whether it is on. */
   readonly on?: boolean;
@@ -362,7 +364,10 @@ function heroActions(
   // The Command.
   if (hero.command !== undefined && hasAct(hero.command)) {
     const def = actDef(hero.command);
-    const c = commandC(state, side);
+    const rule = COMMANDS[def.id]?.rule(
+      commandC(state, side),
+      commandBonus(state, side),
+    );
     const err = heroActError(state, side, def.id);
     let reason: string | null = null;
     let st: ActionState = "ready";
@@ -379,29 +384,17 @@ function heroActions(
       st = "blocked";
       reason = noTargetReason(state, "command", def.id);
     }
-    let times = "";
-    if (state.activeStackId !== null && def.maxTargets) {
-      const b = targetBounds(state, {
-        kind: "command",
-        id: def.id,
-        actorId: state.activeStackId,
-        targets: [],
-        pickFor: null,
-      });
-      if (b.max > b.min)
-        times = `, up to ${(b.max - b.min) / b.step + 1} times`;
-    }
     out.push({
       key: `command:${def.id}`,
       group: "hero",
       label: def.name,
       hotkey: "C",
       icon: { icon: "skill", id: "banner" },
-      rule: def.text,
-      usage: `Once per battle, ${heroName}'s Command. Use it before this stack acts. Here C = ${c}${times}.`,
+      rule: rule ?? def.text,
+      usage: `Once per battle, ${heroName}'s Command. Use it before this stack acts.`,
       state: st,
       reason,
-      badge: sideState.commandUsed ? "used" : `C${c}`,
+      badge: sideState.commandUsed ? "used" : "once",
       mode: { kind: "command", id: def.id },
     });
   }

@@ -22,7 +22,7 @@ registerCandy();
 registerDwarves();
 registerLostWorld();
 
-export { commandC } from "./common.ts";
+export { commandBonus, commandC } from "./common.ts";
 export { CHAPEL_OF_OATHS } from "./humans.ts";
 export { LAUNCH_RAMP, lineDirection } from "./goblins.ts";
 export { reelInLimits } from "./candy.ts";

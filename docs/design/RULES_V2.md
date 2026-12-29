@@ -928,7 +928,12 @@ data:
 - It scales with hero level through **C = 1 + floor(level / 5)** (1 at
   levels 1 to 4, 2 at 5 to 9, and so on). The Command's text uses C for
   one number (stacks affected, hexes, points of a modifier, rounds of a
-  clock up to 3).
+  clock up to 3). A special or Drill Sergeant that raises C adds its own
+  round on top of that limit of 3: Single Combat lasts min(3, C without
+  the bonus + 1) rounds, plus the bonus (bead bzc.298).
+- The letter C is for these documents. A player reads the number itself:
+  the hero's own on the hero sheet and in battle, elsewhere the number at
+  level 1 and what 5 levels add (bead bzc.302).
 - Its effect is built from the verbs of 1.7. The concept's Stampede is
   the model: "choose an enemy stack; up to C + 1 friendly stacks adjacent
   to it each make a melee Strike against it, in timeline order; it

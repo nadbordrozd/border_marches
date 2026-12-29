@@ -176,6 +176,9 @@ function armyFromGame(
                 itemActs: profile.itemActs,
                 command: profile.command,
                 commandC: profile.commandStrength,
+                ...(profile.commandBonus !== undefined
+                  ? { commandBonus: profile.commandBonus }
+                  : {}),
               }
             : {}),
         }

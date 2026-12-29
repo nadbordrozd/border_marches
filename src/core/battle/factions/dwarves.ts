@@ -289,7 +289,7 @@ export function registerDwarves(): void {
       if (ctx.kind !== "shot") return null;
       if (owner.side !== ctx.attacker.side || owner.id === ctx.defender.id)
         return null;
-      if (!isAdjacent(owner.hex, ctx.defender.hex)) return null;
+      if (!withinReach(ctx.state, owner, owner, ctx.defender)) return null;
       return {
         source: "spotter",
         label: "Spotter",

@@ -22,7 +22,7 @@ import { heroPicture } from "../assets/unit-art.ts";
 import {
   battlePlayers,
   describeSite,
-  dwellingOffer,
+  hireOffer,
   objectName,
   siteOptions,
 } from "../core/game/index.ts";
@@ -425,6 +425,8 @@ export interface SiteChoiceModel {
   readonly portrait: string | null;
   /** What it costs, when the words do not say (a hire). */
   readonly cost: ResourceAmounts | null;
+  /** Why the price is better than usual ("Silver Tongue 2: 20% less gold"). */
+  readonly reason: string | null;
   /**
    * The one thing it offers (bead bzc.108: a ware to buy, an item to sell,
    * a vault's prize, a skill to forget), shown as an inspectable icon.
@@ -468,7 +470,7 @@ export function siteDialogModel(
       last === null
         ? "Anything else?"
         : `${withoutName(names, last)} Anything else?`;
-  const offer = dwellingOffer(state, obj);
+  const offer = hireOffer(state, hero, obj);
   const choices = siteOptions(state, hero, obj).map((o): SiteChoiceModel => {
     const hire = /^hire:(\d+)$/.exec(o.id);
     const n = hire === null ? 0 : Number(hire[1]);
@@ -489,6 +491,7 @@ export function siteDialogModel(
           ? creatureAsset(offer.creature).portrait
           : null,
       cost,
+      reason: o.reason ?? null,
       item: optionItem(state, hero, obj, o.id),
     };
   });
@@ -538,8 +541,13 @@ export function siteDialog(model: SiteDialogModel): Promise<string> {
       c.why !== null
         ? capital(c.why)
         : c.cost !== null
-          ? el("span", "Costs ", costView(c.cost))
-          : null,
+          ? el(
+              "span",
+              "Costs ",
+              costView(c.cost),
+              c.reason === null ? "" : ` (${c.reason})`,
+            )
+          : c.reason,
     disabled: c.disabled,
     // The one thing to do here is the default; with several, none is.
     primary: enabled.length === 1 && enabled[0] === c,

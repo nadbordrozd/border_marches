@@ -108,6 +108,11 @@
   color: var(--gm-dim);
 }
 
+/* On the default row's gold the dim grey of a price does not read. */
+.gm-dialog-choice.gm-primary .gm-dialog-choice-note {
+  color: #f6e8c4;
+}
+
 .gm-dialog-choice:disabled .gm-dialog-choice-note {
   color: var(--gm-bad);
 }

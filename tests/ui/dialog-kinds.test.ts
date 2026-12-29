@@ -194,6 +194,14 @@ describe("site dialog", () => {
     expect(n).toBeGreaterThan(0);
     expect(hire.portrait).toBeTruthy();
     expect(hire.cost?.gold).toBe((getCreature("goblin").cost.gold ?? 0) * n);
+    expect(hire.reason).toBeNull();
+    // Silver Tongue (bead bzc.298): the lower price and why.
+    hero.skills = [{ id: "silver-tongue", rank: 2 }];
+    const cheap = siteDialogModel(s, hero, obj, "Faction Outpost: 5.", true)
+      .choices[0]!;
+    const each = Math.ceil(((getCreature("goblin").cost.gold ?? 0) * 80) / 100);
+    expect(cheap.cost?.gold).toBe(each * n);
+    expect(cheap.reason).toBe("Silver Tongue 2: 20% less gold");
   });
 });
 

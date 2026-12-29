@@ -5,7 +5,7 @@
  * Volley, Paragon, Pin Down) and the Sworn deployment rule stay registered.
  */
 
-import { COMMANDS } from "../../../data/classes.ts";
+import { COMMANDS, challengeRounds } from "../../../data/classes.ts";
 import { isAlive, withinReach } from "../abilities.ts";
 import { adjacentBonus } from "../creature-abilities.ts";
 import { canShoot } from "../engine.ts";
@@ -17,6 +17,7 @@ import {
 } from "../registry.ts";
 import type { BattleStack, StackId } from "../types.ts";
 import {
+  commandBonus,
   commandC,
   enemiesOf,
   friendsOf,
@@ -347,12 +348,15 @@ export function registerHumans(): void {
         ]),
       ),
     resolve(fx, actorId, t) {
-      const c = commandC(fx.state, fx.sideOf(actorId));
+      const side = fx.sideOf(actorId);
       const friend = targetStack(t[0]) as StackId;
       const foe = targetStack(t[1]) as StackId;
       fx.link(foe, friend, {
         kind: "challenged",
-        clock: Math.min(3, c + 1),
+        clock: challengeRounds(
+          commandC(fx.state, side),
+          commandBonus(fx.state, side),
+        ),
         source: "single-combat",
       });
     },

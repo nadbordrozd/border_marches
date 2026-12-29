@@ -15,6 +15,7 @@ import {
   assemble,
   backpackSize,
   chooseUnspentPage,
+  commandBonus,
   commandStrength,
   destroyArtifact,
   effectsOf,
@@ -620,6 +621,8 @@ export interface StatTileView {
   /** 0..100: a bar under the value (mana, movement, experience). */
   readonly pct?: number;
   readonly tone?: "good" | "bad";
+  /** A small line over a tile's value (the Command's own name). */
+  readonly caption?: string;
   readonly card: () => TipBody;
 }
 
@@ -827,14 +830,25 @@ export function otherStatViews(h: HeroState): StatTileView[] {
   ];
   if (command !== undefined) {
     const c = commandStrength(h);
+    const bonus = commandBonus(h);
     views.push({
       icon: "command",
       label: "Command",
-      value: `C ${c}`,
+      value: command.tile(c, bonus),
+      caption: command.name,
       card: () =>
         tipCard(
-          `${command.name} (C ${c})`,
-          [command.text, "C is 1, plus 1 for every 5 hero levels."],
+          command.name,
+          [
+            command.rule(c, bonus),
+            // Said only while more levels still add something.
+            ...(command.tile(c + 1, bonus) === command.tile(c, bonus)
+              ? []
+              : [command.grows]),
+            ...effectsOf(h, "command-bonus").map((e) =>
+              sourceLine(`${e.source.label}: one step stronger`),
+            ),
+          ],
           { icon: statIcon("command"), subtitle: "Class order, once a battle" },
         ),
     });
@@ -850,7 +864,15 @@ export function statTile(view: StatTileView, big = false): HTMLElement {
     view.value,
   );
   if (view.tone !== undefined) value.classList.add(`hs-${view.tone}`);
-  const text = big ? null : el("div.hs-mini-text", value);
+  const text = big
+    ? null
+    : el(
+        "div.hs-mini-text",
+        view.caption === undefined
+          ? null
+          : el("span.hs-mini-caption", view.caption),
+        value,
+      );
   const tile =
     text === null
       ? el("div.hs-pstat", el("span.hs-pstat-name", view.label), picture, value)
@@ -862,7 +884,12 @@ export function statTile(view: StatTileView, big = false): HTMLElement {
     (text ?? tile).append(el(`span.hs-bar.hs-bar-${view.icon}`, fill));
   }
   tile.tabIndex = 0;
-  tile.setAttribute("aria-label", `${view.label} ${view.value}`);
+  tile.setAttribute(
+    "aria-label",
+    [view.label, view.caption, view.value]
+      .filter((t) => t !== undefined)
+      .join(" "),
+  );
   setTip(tile, view.card);
   return tile;
 }

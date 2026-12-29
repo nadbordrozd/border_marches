@@ -357,7 +357,7 @@ describe("Classes, Commands and named heroes (sections 7, 8)", () => {
     expect(deep.map((h) => h.specialty)).toEqual([
       { kind: "creature", creature: "steam-tank" },
       { kind: "creature", creature: "rivet-gunner" },
-      { kind: "command" },
+      { kind: "command", command: "ramming-speed" },
       { kind: "resource", resource: "wood-ore" },
       // The Artificer already starts with Jolt (bzc.296).
       { kind: "spell", spell: "jolt", benefit: "class-page" },

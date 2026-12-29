@@ -397,7 +397,7 @@ describe("Classes, Commands and named heroes (sections 7, 8)", () => {
     expect(lost.map((h) => h.specialty)).toEqual([
       { kind: "creature", creature: "triceratops" },
       { kind: "creature", creature: "raptor" },
-      { kind: "command" },
+      { kind: "command", command: "stampede" },
       { kind: "resource", resource: "wood-ore" },
       // The Beastcaller already starts with Nettle (bzc.296).
       { kind: "spell", spell: "nettle", benefit: "class-page" },

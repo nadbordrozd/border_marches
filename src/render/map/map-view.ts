@@ -305,6 +305,8 @@ export interface MapView {
    * a stepped pulse over the units (null clears).
    */
   setTargetCells(cells: readonly Cell[] | null): void;
+  /** Marked cells (buried caches): a red cross on each, over the fog too. */
+  setMarks(cells: readonly Cell[]): void;
   setZoom(zoom: number, anchor?: { sx: number; sy: number }): void;
   getZoom(): number;
   /** Centres the view on cell (x, y) at once (stops a glide). */
@@ -795,6 +797,7 @@ export function createMapView(
   let selected: Cell | null = null;
   let hovered: Cell | null = null;
   let targets: readonly Cell[] | null = null;
+  let marks: readonly Cell[] = [];
   let explored: Uint8Array | null = null;
 
   let layout: GroundLayout | null = null;
@@ -1741,6 +1744,33 @@ export function createMapView(
     }
   };
 
+  /** Marked cells: a painted red cross with a dark edge, as on an old map. */
+  const drawMarks = (ctx: Context): void => {
+    if (marks.length === 0) return;
+    ctx.save();
+    ctx.lineCap = "round";
+    for (const [width, colour] of [
+      [13, "#2a120c"],
+      [7.5, "#d8301f"],
+      [2.5, "#ff8a6a"],
+    ] as const) {
+      ctx.lineWidth = width;
+      ctx.strokeStyle = colour;
+      ctx.beginPath();
+      for (const c of marks) {
+        const x = (c.x + 0.5) * CELL;
+        const y = (c.y + 0.5) * CELL;
+        const r = CELL * 0.24;
+        ctx.moveTo(x - r, y - r);
+        ctx.lineTo(x + r, y + r);
+        ctx.moveTo(x + r, y - r);
+        ctx.lineTo(x - r, y + r);
+      }
+      ctx.stroke();
+    }
+    ctx.restore();
+  };
+
   /** Valid spell targets: a gold outline with a stepped pulse. */
   const drawTargets = (ctx: Context, now: number): void => {
     if (targets === null || targets.length === 0) return;
@@ -2389,6 +2419,7 @@ export function createMapView(
         if (fogFadeFrom !== null) putBack(fogFadeFrom);
       } else fadingFog = null;
     }
+    drawMarks(ctx);
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     stat.lastFrameMs = performance.now() - t0;
   };
@@ -2728,6 +2759,15 @@ export function createMapView(
     },
     setSelected(cell) {
       selected = cell;
+      requestRender();
+    },
+    setMarks(cells) {
+      if (
+        cells.length === marks.length &&
+        cells.every((c, i) => c.x === marks[i]?.x && c.y === marks[i]?.y)
+      )
+        return;
+      marks = [...cells];
       requestRender();
     },
     setTargetCells(cells) {

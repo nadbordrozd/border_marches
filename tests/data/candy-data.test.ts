@@ -320,7 +320,7 @@ describe("Classes, Commands and named heroes (sections 7, 8)", () => {
     expect(candy.map((h) => h.specialty)).toEqual([
       { kind: "creature", creature: "peppermint-archer" },
       { kind: "creature", creature: "gummy-bear" },
-      { kind: "command" },
+      { kind: "command", command: "crack" },
       { kind: "resource", resource: "gold" },
       // Power does nothing for these two pages (bzc.296).
       { kind: "spell", spell: "late-bell", benefit: "half-mana" },

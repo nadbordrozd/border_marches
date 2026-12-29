@@ -70,7 +70,7 @@ export const FEAT_LIST: readonly FeatDef[] = [
     "spillover",
     "Spillover",
     ["greencraft", "quietus", "stormcalling"],
-    "The first bane you place each battle also lands on a stack of your choice next to its target.",
+    "The first bane your hero's spells or items put on an enemy each battle also lands on the strongest enemy stack next to it.",
   ),
   rule(
     "bonfire",
@@ -371,7 +371,7 @@ export const FEAT_LIST: readonly FeatDef[] = [
     ["banner", "lucky-streak"],
     { kind: "barred-tag", tag: "wreck" },
     "Your army can have no creatures that leave a wreck when they die (machines).",
-    "The first time each battle one of your stacks uses Heartened, it keeps it.",
+    "Each of your stacks keeps Heartened the first time it uses it in a battle.",
     [{ kind: "switch", id: "heartened-survives-once" }],
   ),
 ];

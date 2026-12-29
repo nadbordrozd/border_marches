@@ -18,6 +18,7 @@
  */
 
 import { COMMANDS } from "../../../data/classes.ts";
+import { withinReach } from "../abilities.ts";
 import { hexDistance, isAdjacent } from "../hex.ts";
 import { hasConditionKind, registerAbility, registerAct } from "../registry.ts";
 import { stackTotalHp } from "../resolve.ts";
@@ -203,7 +204,7 @@ export function registerLostWorld(): void {
     damageMultiplier(ctx, owner) {
       const a = ctx.attacker;
       if (a.id === owner.id || a.side === owner.side) return null;
-      if (!isAdjacent(owner.hex, a.hex)) return null;
+      if (!withinReach(ctx.state, owner, owner, a)) return null;
       return {
         source: "roar",
         label: "Roar",

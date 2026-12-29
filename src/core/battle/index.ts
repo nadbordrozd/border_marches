@@ -75,6 +75,7 @@ export {
 export {
   CHAPEL_OF_OATHS,
   LAUNCH_RAMP,
+  commandBonus,
   commandC,
   SHELL_EFFECT,
   isMachine,

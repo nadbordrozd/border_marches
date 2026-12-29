@@ -659,9 +659,9 @@ the wave never drowns anyone. It works on land too.
 The tenth Journey skill (CONTENT_HEROES 1 lists nine; RULES_V2 3.4 allows
 9-10).
 
-| Skill         | Heroes analogue | Rank 1                                                                        | Rank 2                                                                                   | Rank 3                                     | Might | Magic |
-| ------------- | --------------- | ----------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- | ------------------------------------------ | ----- | ----- |
-| **Seafaring** | Navigation      | +10% sea movement; landing is an ordinary step, not the end of the day (2.3). | +20%; +2 sight afloat; whirlpools take nothing; your deck gun deals 15 more Harm a rank. | +30%; your army never makes a Wet Landing. | 4     | 3     |
+| Skill         | Heroes analogue | Rank 1                                                                                                                 | Rank 2                                          | Rank 3                                     | Might | Magic |
+| ------------- | --------------- | ---------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------- | ------------------------------------------ | ----- | ----- |
+| **Seafaring** | Navigation      | +10% sea movement; landing is an ordinary step, not the end of the day (2.3); your deck gun deals 15 more Harm a rank. | +20%; +2 sight afloat; whirlpools take nothing. | +30%; your army never makes a Wet Landing. | 4     | 3     |
 
 The deck gun's "+15 a rank" is already in 3.3's formula. On a map that is
 not naval, Seafaring's weight is 0 in every offer (it is never drawn), and

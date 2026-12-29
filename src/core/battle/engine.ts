@@ -1703,9 +1703,10 @@ function graveKeeps(
 
 /**
  * Rules that act after a hero act resolves: Spillover (the side's first
- * bane each battle spills to an adjacent stack), The Odd Cufflink (a page
+ * bane on an enemy each battle spills to the strongest enemy stack next to
+ * it, never to the caster's own), The Odd Cufflink (a page
  * opposed to the previous page fires up the strongest stack) and Drill
- * Sergeant (stacks a Command chooses or moves).
+ * Sergeant (own stacks a Command chooses, moves or makes Strike).
  */
 function afterHeroAct(
   d: Draft,
@@ -1731,7 +1732,9 @@ function afterHeroAct(
       (e) =>
         e.type === "condition" &&
         e.change === "landed" &&
-        e.condition.polarity === "bane",
+        e.condition.polarity === "bane" &&
+        d.has(e.stackId) &&
+        d.get(e.stackId).side !== side,
     );
     if (
       bane !== undefined &&
@@ -1746,9 +1749,7 @@ function afterHeroAct(
           t.hex,
           (s) => s.id !== holder && s.side === t.side,
         );
-        const to =
-          strongestOf(pool, t.side, 1)[0] ??
-          adjacentStacks(d.stacks, t.hex, (s) => s.id !== holder)[0];
+        const to = strongestOf(pool, t.side, 1)[0];
         const c = bane.condition;
         if (to !== undefined)
           d.within(idx, "spillover", () => {
@@ -1792,7 +1793,10 @@ function afterHeroAct(
   ) {
     const touched = new Set<StackId>();
     for (const t of targets) if ("stack" in t) touched.add(t.stack);
-    for (const e of made) if (e.type === "move") touched.add(e.stackId);
+    for (const e of made) {
+      if (e.type === "move") touched.add(e.stackId);
+      if (e.type === "damage" && e.kind === "melee") touched.add(e.sourceId);
+    }
     d.within(idx, "drill-sergeant", () => {
       for (const sid of touched) {
         if (!fx.isAlive(sid) || d.get(sid).side !== side) continue;

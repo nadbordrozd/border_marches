@@ -75,6 +75,12 @@ export interface HeroMagicStore {
   parley?: string[];
   /** Parley's day. */
   parleyDay?: number;
+  /**
+   * Letter of Safe Conduct: monster ids without zone of control for every
+   * hero of this hero's player on `conductDay`.
+   */
+  conduct?: string[];
+  conductDay?: number;
 }
 
 /** Magic on the game state (optional: older saves have none). */
@@ -168,6 +174,24 @@ export function withHeroMagic(hero: HeroState, patch: HeroMagicPatch): void {
 
 export function storeOf(state: GameState, heroId: string): HeroMagicStore {
   return state.magic?.heroes[heroId] ?? { castToday: [] };
+}
+
+/**
+ * The neutral stacks with no zone of control against the hero today: its
+ * own Parleys, and the Letters of Safe Conduct any hero of its player used.
+ */
+export function pacified(state: GameState, hero: HeroState): Set<string> {
+  const out = new Set<string>();
+  const own = storeOf(state, hero.id);
+  if (own.parleyDay === state.day)
+    for (const id of own.parley ?? []) out.add(id);
+  for (const h of state.heroes) {
+    if (h.owner !== hero.owner) continue;
+    const store = storeOf(state, h.id);
+    if (store.conductDay === state.day)
+      for (const id of store.conduct ?? []) out.add(id);
+  }
+  return out;
 }
 
 /** Mutable access to a hero's day store, in place. */

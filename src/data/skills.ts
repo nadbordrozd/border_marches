@@ -211,15 +211,15 @@ const ROWS: SkillDef[] = [
     ),
   },
   {
-    // Reach of "adjacent" abilities (core/battle/abilities.ts withinReach).
+    // Reach of "next to" abilities (core/battle/abilities.ts withinReach).
     id: "long-shadow",
     name: "Long Shadow",
     family: "army",
     ranks: steps(
       [
-        'Abilities of your strongest stack that say "adjacent" reach stacks up to 2 hexes away.',
-        'Abilities of your two strongest stacks that say "adjacent" reach stacks up to 2 hexes away.',
-        'Abilities of all your stacks that say "adjacent" reach stacks up to 2 hexes away.',
+        'Where an ability of your strongest stack says "next to" or "adjacent", it reaches 2 hexes instead of 1. Splash damage and extra blows do not.',
+        'Where an ability of your two strongest stacks says "next to" or "adjacent", it reaches 2 hexes instead of 1. Splash damage and extra blows do not.',
+        'Where an ability of any of your stacks says "next to" or "adjacent", it reaches 2 hexes instead of 1. Splash damage and extra blows do not.',
       ],
       (r) => [{ kind: "switch", id: LONG_SHADOW[r - 1] as RuleSwitchId }],
     ),
@@ -244,18 +244,18 @@ const ROWS: SkillDef[] = [
     family: "army",
     ranks: [
       {
-        text: "Each stack your Command picks or moves gains Fired Up 2 for 2 rounds.",
+        text: "Each of your own stacks that your Command picks, moves or makes Strike gains Fired Up 2 for 2 rounds.",
         effects: [{ kind: "switch", id: "drill-sergeant-1" }],
       },
       {
-        text: "Each stack your Command picks or moves gains Fired Up 2 for 2 rounds, and your Command works as if C were 1 higher.",
+        text: "Each of your own stacks that your Command picks, moves or makes Strike gains Fired Up 2 for 2 rounds. Your Command is as strong as 5 more hero levels would make it.",
         effects: [
           { kind: "switch", id: "drill-sergeant-1" },
           { kind: "command-bonus", amount: 1 },
         ],
       },
       {
-        text: "Each stack your Command picks or moves gains Fired Up 2 and Shielded 3 for 2 rounds, and your Command works as if C were 1 higher.",
+        text: "Each of your own stacks that your Command picks, moves or makes Strike gains Fired Up 2 and Shielded 3 for 2 rounds. Your Command is as strong as 5 more hero levels would make it.",
         effects: [
           { kind: "switch", id: "drill-sergeant-3" },
           { kind: "command-bonus", amount: 1 },
@@ -353,11 +353,11 @@ const ROWS: SkillDef[] = [
     family: "journey",
     ranks: [
       {
-        text: "Jungle, badlands and wasteland cost 25 fewer movement points a step, but never less than grass (100).",
+        text: "Land that is harder to cross than grass costs 25 fewer movement points a step, but never less than grass (100).",
         effects: [{ kind: "terrain-cost", reduce: 25 }],
       },
       {
-        text: "Jungle, badlands and wasteland cost 50 fewer movement points a step, but never less than grass (100).",
+        text: "Land that is harder to cross than grass costs 50 fewer movement points a step, but never less than grass (100).",
         effects: [{ kind: "terrain-cost", reduce: 50 }],
       },
       {
@@ -464,18 +464,18 @@ const ROWS: SkillDef[] = [
     family: "journey",
     ranks: [
       {
-        text: "10% more sea movement; landing is an ordinary step, not the end of the day.",
+        text: "10% more sea movement; landing is an ordinary step, not the end of the day; your deck gun deals 15 more Harm.",
         effects: [{ kind: "sea-movement-percent", percent: 10 }],
       },
       {
-        text: "20% more sea movement and 2 more sight afloat; landing is an ordinary step; whirlpools take nothing; your deck gun deals 15 more Harm a rank.",
+        text: "20% more sea movement and 2 more sight afloat; landing is an ordinary step; whirlpools take nothing; your deck gun deals 30 more Harm.",
         effects: [
           { kind: "sea-movement-percent", percent: 20 },
           { kind: "sea-sight", amount: 2 },
         ],
       },
       {
-        text: "As rank 2 with 30% more sea movement, and your army never makes a Wet Landing.",
+        text: "As rank 2 with 30% more sea movement and 45 more deck gun Harm, and your army never makes a Wet Landing.",
         effects: [
           { kind: "sea-movement-percent", percent: 30 },
           { kind: "sea-sight", amount: 2 },

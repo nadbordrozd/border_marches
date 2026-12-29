@@ -339,6 +339,19 @@ describe("casting rules", () => {
     const plain = cast(board(), "hush-now", [S("d0")]).state;
     expect(kinds(plain, "d1")).not.toContain("hushed");
   });
+
+  it("Spillover never lands on the caster's own stack", () => {
+    // d0's only neighbours are the caster's a1 and a2.
+    const s0 = withRules(
+      board({ theirs: [{ hex: at(0) }, { hex: { col: 13, row: 9 } }] }),
+      "attacker",
+      ["spillover"],
+    );
+    const s1 = cast(s0, "hush-now", [S("d0")]).state;
+    expect(kinds(s1, "d0")).toContain("hushed");
+    for (const id of ["a0", "a1", "a2", "d1"])
+      expect(kinds(s1, id), id).not.toContain("hushed");
+  });
 });
 
 describe("clock rules", () => {
@@ -672,6 +685,34 @@ describe("gates, shooting, timeline and the Command", () => {
     const s = command(["drill-sergeant-3"]);
     expect(cond(s, "a1", "fired-up")?.size).toBe(2);
     expect(cond(s, "a1", "shielded")?.size).toBe(3);
+  });
+});
+
+describe("Drill Sergeant and the stacks a Command makes Strike", () => {
+  it("Stampede's own strikers gain it, the enemy picked does not", () => {
+    const s0 = withRules(board(), "attacker", ["drill-sergeant-1"]);
+    const side = s0.sides.attacker;
+    const s = applyAction(
+      {
+        ...s0,
+        sides: {
+          ...s0.sides,
+          attacker: {
+            ...side,
+            hero: { ...side.hero!, command: "stampede", commandC: 1 },
+          },
+        },
+      },
+      {
+        type: "heroAct",
+        stackId: "a0",
+        act: "stampede",
+        targets: [S("d0")],
+      },
+    ).state;
+    expect(cond(s, "a1", "fired-up")?.size).toBe(2);
+    expect(kinds(s, "a0")).not.toContain("fired-up");
+    expect(kinds(s, "d0")).not.toContain("fired-up");
   });
 });
 

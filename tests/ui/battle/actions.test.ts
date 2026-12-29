@@ -87,12 +87,12 @@ describe("the action bar", () => {
       /at most 40 HP per Ogre, never on a Shielded one/,
     );
     expect(byKey(bar, "command:heave-ho")).toMatchObject({
-      badge: "C2",
+      badge: "once",
       icon: { icon: "skill", id: "banner" },
     });
-    expect(byKey(bar, "command:heave-ho").usage).toMatch(
-      /C = 2, up to 3 times\.$/,
-    );
+    // The rule has this hero's number in place of C (bead bzc.302).
+    expect(byKey(bar, "command:heave-ho").rule).toMatch(/^Up to 3 times: /);
+    expect(byKey(bar, "command:heave-ho").usage).not.toMatch(/\bC\b/);
     expect(byKey(bar, "item:a-pinch-of-sand").icon).toEqual({
       icon: "artifact",
       id: "a-pinch-of-sand",

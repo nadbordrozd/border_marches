@@ -127,10 +127,11 @@ export type ConsumableUse =
   | { kind: "mark-cache" }
   /**
    * An adjacent neutral stack of FV at most `maxFightValue` has no zone of
-   * control against the hero until the day ends (Letter of Safe Conduct).
+   * control against the player's heroes until the day ends (Letter of Safe
+   * Conduct).
    */
   | { kind: "safe-conduct"; maxFightValue: number }
-  /** Dig now for `movement` points (Collapsible Shovel; deferred). */
+  /** Dig now for `movement` points (Collapsible Shovel). */
   | { kind: "dig"; movement: number };
 
 export interface ConsumableDef {

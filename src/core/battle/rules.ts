@@ -25,7 +25,7 @@ type Sides = {
 const isAlive = (s: BattleStack): boolean => s.count > 0;
 
 /**
- * Long Shadow: how far an ability of `owner` that says "adjacent" reaches
+ * Long Shadow: how far an ability of `owner` that says "next to" reaches
  * (1, or 2 for the side's strongest one, two or all stacks by rank).
  */
 export function abilityReach(

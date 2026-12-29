@@ -245,6 +245,16 @@
   min-width: 0;
 }
 
+/* What a Command's number belongs to: "Heave-Ho" over "3 pushes". */
+.hs-mini-caption {
+  overflow: hidden;
+  font-size: 11px;
+  line-height: 13px;
+  color: var(--gm-dim);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 .hs-mini-value {
   overflow: hidden;
   font:

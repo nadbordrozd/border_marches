@@ -21,6 +21,7 @@ import {
   fortLevel,
   guardsOf,
   heroStats,
+  markedCells,
   maxMana,
   pickupInfo,
   siteGuard,
@@ -764,6 +765,28 @@ export function objectPictureKey(obj: MapObject, map?: GameMap): string | null {
  * (describeCell). Null off the map.
  */
 export function mapCard(
+  state: GameState,
+  player: number,
+  x: number,
+  y: number,
+  heroId?: string,
+): MapCard | null {
+  const card = cellCard(state, player, x, y, heroId);
+  if (
+    card === null ||
+    !markedCells(state, player).some((c) => c[0] === x && c[1] === y)
+  )
+    return card;
+  return {
+    ...card,
+    lines: [{ kind: "text", text: BURIED_HERE, tone: "good" }, ...card.lines],
+    small: false,
+  };
+}
+
+const BURIED_HERE = "Something is buried here: stand on this cell and dig.";
+
+function cellCard(
   state: GameState,
   player: number,
   x: number,

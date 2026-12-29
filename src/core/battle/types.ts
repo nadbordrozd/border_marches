@@ -155,6 +155,8 @@ export interface HeroBattleStats {
   readonly command?: string;
   /** C for the Command (the profile's commandStrength). Default 1. */
   readonly commandC?: number;
+  /** The part of C that is not from levels (a special, Drill Sergeant). */
+  readonly commandBonus?: number;
   /**
    * Item acts (RULES_V2 4.6 form 4) of the hero's worn artifacts: act ids
    * of kind "item" this side may use, once per battle each. Absent: none.

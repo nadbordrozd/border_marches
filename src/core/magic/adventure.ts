@@ -567,6 +567,8 @@ export function magicDayStart(
   store.castToday = [];
   delete store.parley;
   delete store.parleyDay;
+  delete store.conduct;
+  delete store.conductDay;
   if (store.saved) {
     hero.mp = Math.min(DAILY_MP_CAP, hero.mp + store.saved);
     delete store.saved;

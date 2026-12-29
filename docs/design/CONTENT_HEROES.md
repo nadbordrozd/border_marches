@@ -27,18 +27,18 @@ school skills.
 
 ### Army skills (10)
 
-| Skill              | Heroes analogue            | Rank 1                                                                      | Rank 2                                                 | Rank 3                                                 | Might | Magic |
-| ------------------ | -------------------------- | --------------------------------------------------------------------------- | ------------------------------------------------------ | ------------------------------------------------------ | ----- | ----- |
-| **Onslaught**      | Offence                    | Melee Strikes by your stacks are x 110%.                                    | x 120%.                                                | x 130%.                                                | 8     | 3     |
-| **Marksmanship**   | Archery                    | Shots by your stacks are x 110%.                                            | x 120%.                                                | x 130%.                                                | 6     | 3     |
-| **Bulwark**        | Armour                     | Strikes against your stacks are x 90%.                                      | x 80%.                                                 | x 70%.                                                 | 8     | 4     |
-| **Riposte**        | Retaliation                | Your strongest stack may retaliate twice per round.                         | Your two strongest stacks may.                         | Your three strongest stacks may.                       | 5     | 2     |
-| **Long Shadow**    | Aura reach                 | Abilities of your strongest stack that say "adjacent" reach 2 hexes.        | The same for your two strongest stacks.                | The same for all your stacks.                          | 4     | 4     |
-| **Vanguard**       | Tactics                    | Before round 1 you may rearrange your stacks within your deployment column. | Within your first 2 columns.                           | Within your first 3 columns.                           | 6     | 3     |
-| **Banner**         | Leadership                 | +1 Morale.                                                                  | +2 Morale.                                             | +3 Morale.                                             | 7     | 3     |
-| **Lucky Streak**   | Luck                       | +1 Luck.                                                                    | +2 Luck.                                               | +3 Luck.                                               | 5     | 4     |
-| **Drill Sergeant** | Command strength           | Each stack your Command chooses or moves gains Fired Up 2, clock 2.         | Also: your Command counts C one higher.                | Also: each such stack gains Shielded 3, clock 2.       | 6     | 2     |
-| **Ambush**         | Start-of-battle conditions | Your fastest stack starts each battle Hastened, clock 1.                    | Also: your strongest stack starts Shielded 3, clock 3. | Also: the fastest enemy stack starts Delayed, clock 1. | 5     | 4     |
+| Skill              | Heroes analogue            | Rank 1                                                                                                               | Rank 2                                                 | Rank 3                                                 | Might | Magic |
+| ------------------ | -------------------------- | -------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------ | ------------------------------------------------------ | ----- | ----- |
+| **Onslaught**      | Offence                    | Melee Strikes by your stacks are x 110%.                                                                             | x 120%.                                                | x 130%.                                                | 8     | 3     |
+| **Marksmanship**   | Archery                    | Shots by your stacks are x 110%.                                                                                     | x 120%.                                                | x 130%.                                                | 6     | 3     |
+| **Bulwark**        | Armour                     | Strikes against your stacks are x 90%.                                                                               | x 80%.                                                 | x 70%.                                                 | 8     | 4     |
+| **Riposte**        | Retaliation                | Your strongest stack may retaliate twice per round.                                                                  | Your two strongest stacks may.                         | Your three strongest stacks may.                       | 5     | 2     |
+| **Long Shadow**    | Aura reach                 | Abilities of your strongest stack that say "next to" or "adjacent" reach 2 hexes (not splash damage or extra blows). | The same for your two strongest stacks.                | The same for all your stacks.                          | 4     | 4     |
+| **Vanguard**       | Tactics                    | Before round 1 you may rearrange your stacks within your deployment column.                                          | Within your first 2 columns.                           | Within your first 3 columns.                           | 6     | 3     |
+| **Banner**         | Leadership                 | +1 Morale.                                                                                                           | +2 Morale.                                             | +3 Morale.                                             | 7     | 3     |
+| **Lucky Streak**   | Luck                       | +1 Luck.                                                                                                             | +2 Luck.                                               | +3 Luck.                                               | 5     | 4     |
+| **Drill Sergeant** | Command strength           | Each of your own stacks your Command chooses, moves or makes Strike gains Fired Up 2, clock 2.                       | Also: your Command counts C one higher.                | Also: each such stack gains Shielded 3, clock 2.       | 6     | 2     |
+| **Ambush**         | Start-of-battle conditions | Your fastest stack starts each battle Hastened, clock 1.                                                             | Also: your strongest stack starts Shielded 3, clock 3. | Also: the fastest enemy stack starts Delayed, clock 1. | 5     | 4     |
 
 ### Journey skills (9)
 
@@ -71,7 +71,7 @@ acts.
 
 | Feat                   | Tags (offer weight)               | Rule                                                                                                                       | Kinds                               |
 | ---------------------- | --------------------------------- | -------------------------------------------------------------------------------------------------------------------------- | ----------------------------------- |
-| **Spillover**          | Greencraft, Quietus, Stormcalling | The first bane you place each battle also lands on one stack of your choice adjacent to its target.                        | -                                   |
+| **Spillover**          | Greencraft, Quietus, Stormcalling | The first bane your spells or items put on an enemy each battle also lands on the strongest enemy stack adjacent to it.    | -                                   |
 | **Bonfire**            | Stormcalling, Quietus             | Your Fuel triples the spell's size instead of doubling it.                                                                 | -                                   |
 | **Long Echo**          | Covenant, Horology                | Your Echo adds 2 rounds instead of 1.                                                                                      | -                                   |
 | **Gleaner**            | Quietus                           | Each time one of your rules uses remains, your hero regains 2 mana.                                                        | uses remains                        |
@@ -127,7 +127,7 @@ at least one of the three feats in a draft is not a vow.
 | **Vow of Empty Pockets**        | Stormcalling, Quietus      | Both Pocket slots must stay empty.                | You may Fuel twice per battle.                                                                     |
 | **Vow of the Barefoot Pilgrim** | Wayfaring, Trailcraft      | The Feet slot must stay empty.                    | All passable terrain costs this hero 100 per straight step, and it has +200 movement points.       |
 | **Vow of Bare Hands**           | Bulwark, Covenant          | Both Ring slots must stay empty.                  | A gated condition treats your stacks as having twice their HP.                                     |
-| **Vow of Flesh and Blood**      | Banner, Lucky Streak       | Your army may contain no creature tagged `wreck`. | Heartened on your stacks survives its first use each battle.                                       |
+| **Vow of Flesh and Blood**      | Banner, Lucky Streak       | Your army may contain no creature tagged `wreck`. | Heartened on each of your stacks survives that stack's first use of it each battle.                |
 
 Restriction kinds used: a school never cast (3), rounds without casting
 (3), a maximum school rank (2), an empty artifact slot kind (3), a barred
@@ -142,39 +142,39 @@ hero's specialty has a name of its own, its **special**, and each hero a
 short life story: `src/data/hero-lore.ts`, the names also in the faction
 documents' section 8.
 
-| Form     | Specialty                                 | Note                                |
-| -------- | ----------------------------------------- | ----------------------------------- |
-| Spell    | Poultice                                  | Bloom tier 1                        |
-| Spell    | Thornskin                                 | Bloom tier 1                        |
-| Spell    | Regrow                                    | Bloom tier 2                        |
-| Spell    | Scapegoat                                 | Accord tier 2 (bzc.235)             |
-| Spell    | Close Ranks                               | Accord tier 1                       |
-| Spell    | Sign Here                                 | Accord tier 2                       |
-| Spell    | First Bell                                | Clock tier 1                        |
-| Spell    | Appointment                               | Clock tier 1                        |
-| Spell    | Quick March                               | Clock tier 2                        |
-| Spell    | On Credit                                 | Hush tier 1                         |
-| Spell    | Bad Omen                                  | Hush tier 1                         |
-| Spell    | Second Shift                              | Hush tier 2                         |
-| Spell    | Jolt                                      | Storm tier 1                        |
-| Spell    | Hothead                                   | Storm tier 1                        |
-| Spell    | Broadside                                 | Storm tier 2                        |
-| Resource | 250 gold each day                         | RULES_V2 3.7                        |
-| Resource | 1 wood and 1 ore each day                 | RULES_V2 3.7                        |
-| Resource | 1 essence every second day                | RULES_V2 3.7                        |
-| Command  | The hero's Command counts C one higher    | RULES_V2 3.7                        |
-| Knack    | Roll Call                                 | Captain Aldous Ferrow; RULES_V2 3.7 |
-| Knack    | Still Waters                              | Lady Rosamund of the Mere           |
-| Knack    | Quiet, Please                             | Doctor Ignatius Crane               |
-| Knack    | Strong Tea                                | Snagga Three-Kettles                |
-| Knack    | Five More Minutes                         | Auntie Fondant                      |
-| Knack    | Warm Boilers                              | Auntie Valvina Steamwright          |
-| Knack    | Sing Along                                | Orla Bonesinger                     |
-| Creature | Bellhops                                  | Stray; for a wandering hero         |
-| Creature | Notaries                                  | Caretaker                           |
-| Creature | Whipping Boys                             | Stray                               |
-| Creature | Winders                                   | Caretaker                           |
-| Creature | Any native creature of the hero's faction | Named by the faction documents      |
+| Form     | Specialty                                                                                         | Note                                |
+| -------- | ------------------------------------------------------------------------------------------------- | ----------------------------------- |
+| Spell    | Poultice                                                                                          | Bloom tier 1                        |
+| Spell    | Thornskin                                                                                         | Bloom tier 1                        |
+| Spell    | Regrow                                                                                            | Bloom tier 2                        |
+| Spell    | Scapegoat                                                                                         | Accord tier 2 (bzc.235)             |
+| Spell    | Close Ranks                                                                                       | Accord tier 1                       |
+| Spell    | Sign Here                                                                                         | Accord tier 2                       |
+| Spell    | First Bell                                                                                        | Clock tier 1                        |
+| Spell    | Appointment                                                                                       | Clock tier 1                        |
+| Spell    | Quick March                                                                                       | Clock tier 2                        |
+| Spell    | On Credit                                                                                         | Hush tier 1                         |
+| Spell    | Bad Omen                                                                                          | Hush tier 1                         |
+| Spell    | Second Shift                                                                                      | Hush tier 2                         |
+| Spell    | Jolt                                                                                              | Storm tier 1                        |
+| Spell    | Hothead                                                                                           | Storm tier 1                        |
+| Spell    | Broadside                                                                                         | Storm tier 2                        |
+| Resource | 250 gold each day                                                                                 | RULES_V2 3.7                        |
+| Resource | 1 wood and 1 ore each day                                                                         | RULES_V2 3.7                        |
+| Resource | 1 essence every second day                                                                        | RULES_V2 3.7                        |
+| Command  | The hero's Command counts C one higher, said in that Command's own numbers (`COMMANDS` `special`) | RULES_V2 3.7                        |
+| Knack    | Roll Call                                                                                         | Captain Aldous Ferrow; RULES_V2 3.7 |
+| Knack    | Still Waters                                                                                      | Lady Rosamund of the Mere           |
+| Knack    | Quiet, Please                                                                                     | Doctor Ignatius Crane               |
+| Knack    | Strong Tea                                                                                        | Snagga Three-Kettles                |
+| Knack    | Five More Minutes                                                                                 | Auntie Fondant                      |
+| Knack    | Warm Boilers                                                                                      | Auntie Valvina Steamwright          |
+| Knack    | Sing Along                                                                                        | Orla Bonesinger                     |
+| Creature | Bellhops                                                                                          | Stray; for a wandering hero         |
+| Creature | Notaries                                                                                          | Caretaker                           |
+| Creature | Whipping Boys                                                                                     | Stray                               |
+| Creature | Winders                                                                                           | Caretaker                           |
+| Creature | Any native creature of the hero's faction                                                         | Named by the faction documents      |
 
 31 entries: 15 spells (three per school), 3 resources, 1 Command, 7 knacks
 and 5 creature entries. The ten Skill entries (a skill at rank 2) left with

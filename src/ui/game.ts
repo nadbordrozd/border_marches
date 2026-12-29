@@ -29,6 +29,7 @@ import {
   inSight,
   isLilyStep,
   levelUpOffer,
+  markedCells,
   maxMana,
   moveHeroAlong,
   sightRadius,
@@ -435,6 +436,8 @@ class GameScreen {
   private dawn: "day" | "week" | null = null;
   /** Clears a rumour's marked area. */
   private markTimer = 0;
+  /** The marked caches already shown ("x,y"); null before the first draw. */
+  private knownMarks: Set<string> | null = null;
   /**
    * An adventure spell aimed on the map (bead bzc.47): its valid targets
    * glow and the next click on one casts.
@@ -1236,9 +1239,26 @@ class GameScreen {
         };
       });
     this.view.setHeroes(shown);
+    this.syncMarks();
     this.view.setShips(
       mapShips(state, shown, this.walkShips, (id) => this.facings.of(id)),
     );
+  }
+
+  /**
+   * The crosses of the player's marked buried caches (Dowse, the Dog-Eared
+   * Map). A new one is said and shown: the camera glides to it.
+   */
+  private syncMarks(): void {
+    const cells = markedCells(this.state, this.human);
+    this.view.setMarks(cells.map(([x, y]) => ({ x, y })));
+    const known = this.knownMarks;
+    this.knownMarks = new Set(cells.map(([x, y]) => `${x},${y}`));
+    if (known === null) return;
+    const fresh = cells.find(([x, y]) => !known.has(`${x},${y}`));
+    if (fresh === undefined) return;
+    toast("A buried cache is marked with a red cross. Dig there to find it.");
+    void this.view.glideTo(fresh[0], fresh[1], reducedMotion());
   }
 
   /**

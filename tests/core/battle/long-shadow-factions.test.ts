@@ -1,7 +1,8 @@
 /**
  * Long Shadow (CONTENT_HEROES.md army skills) reaches the v0.2 faction
- * abilities whose rule text makes "adjacent" the ability's reach: Shield
- * Bearer, Bodyguard, Hurl, and the old Attend and Mesmerise. Faction
+ * abilities whose rule text makes "next to" or "adjacent" the ability's
+ * reach: Shield Bearer, Bodyguard, Hurl, Roar, Spotter, Tend (bead
+ * bzc.298), and the old Attend and Mesmerise. Faction
  * traits (Shield Wall), area shapes (Bomb, Stomp), positioning (Cannonball)
  * and Commands stay strictly adjacent.
  */
@@ -184,5 +185,67 @@ describe("Long Shadow reaches faction abilities", () => {
         targets: [{ stack: "a1" }],
       }),
     ).toBe("it must be adjacent");
+  });
+
+  it("Roar and Spotter reach 2 hexes, Tend picks a stack 2 hexes away", () => {
+    const percents = (s: BattleState, id: string, targetId: string) => {
+      const { events } = play(until(s, id), {
+        type: "shoot",
+        stackId: id,
+        targetId,
+      });
+      const hit = events.find((e) => e.type === "damage");
+      if (hit?.type !== "damage") throw new Error("no shot");
+      return hit.breakdown.abilityMultipliers.map((m) => m.source);
+    };
+    // The T-Rexes stand 2 hexes from the enemy shooter.
+    const roar = battle(
+      {
+        stacks: [
+          unit("t-rex", 3, at(8, 5), { abilities: ["roar"] }),
+          unit("squire", 9, at(1, 1)),
+        ],
+      },
+      { stacks: [unit("longbowman", 5, at(10, 5))] },
+    );
+    expect(percents(roar, "d0", "a1")).not.toContain("roar");
+    expect(percents(withRules(roar, "attacker", LONG), "d0", "a1")).toContain(
+      "roar",
+    );
+    // The Gyrocopters stand 2 hexes from the target.
+    const spot = battle(
+      {
+        stacks: [
+          unit("gyrocopter", 3, at(8, 5), { abilities: ["spotter"] }),
+          unit("rivet-gunner", 9, at(1, 5)),
+        ],
+      },
+      { stacks: [unit("orc-brute", 20, at(10, 5))] },
+    );
+    expect(percents(spot, "a1", "d0")).not.toContain("spotter");
+    expect(percents(withRules(spot, "attacker", LONG), "a1", "d0")).toContain(
+      "spotter",
+    );
+    const tend = battle(
+      {
+        stacks: [
+          unit("groundskeeper", 5, at(2, 4), { abilities: ["tend"] }),
+          unit("squire", 2, at(4, 4)),
+        ],
+      },
+      { stacks: [unit("orc-brute", 5, at(14, 5))] },
+    );
+    const act = {
+      type: "ability" as const,
+      stackId: "a0",
+      ability: "tend",
+      targets: [{ stack: "a1" }],
+    };
+    expect(actionError(until(tend, "a0"), act)).toBe(
+      "the stack must be adjacent",
+    );
+    expect(
+      actionError(until(withRules(tend, "attacker", LONG), "a0"), act),
+    ).toBe(null);
   });
 });

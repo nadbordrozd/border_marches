@@ -64,77 +64,158 @@ export interface HeroClassDef {
   portrait: string;
 }
 
-/** A Command (RULES_V2 3.7): once per battle, scales with C. */
+/**
+ * A Command (RULES_V2 3.7): once per battle, scales with the hero's level
+ * through C = 1 + floor(level / 5), plus what a special or Drill Sergeant
+ * adds. The letter C is the documents' and the code's: every text a player
+ * reads has the number in its place (bead bzc.302).
+ */
 export interface CommandDef {
   id: string;
   name: string;
-  /** The rule, using C = 1 + floor(level / 5). */
+  /** The rule at level 1 and how it grows, where no hero is known. */
   text: string;
+  /** The rule for one hero: `c` is C, `bonus` the part of it not from levels. */
+  rule: (c: number, bonus?: number) => string;
+  /** What 5 more levels add. */
+  grows: string;
+  /** The number that grows, for the hero sheet's tile ("3 stacks"). */
+  tile: (c: number, bonus?: number) => string;
+  /** The Command special in this Command's own numbers (a hero has it). */
+  special?: string;
+}
+
+/** Single Combat: levels alone make it at most this many rounds. */
+const CHALLENGE_LEVEL_ROUNDS = 3;
+
+/**
+ * The rounds of Single Combat: C + 1, where levels alone reach 3 at most
+ * and a bonus to C (Dame Ysolde, Drill Sergeant) always adds its own round.
+ */
+export function challengeRounds(c: number, bonus = 0): number {
+  return Math.min(CHALLENGE_LEVEL_ROUNDS, c - bonus + 1) + bonus;
+}
+
+const count = (n: number, one: string): string =>
+  `${n} ${n === 1 ? one : `${one}${one.endsWith("x") ? "es" : "s"}`}`;
+
+function command(d: Omit<CommandDef, "text">): CommandDef {
+  return { ...d, text: `${d.rule(1)} ${d.grows}` };
 }
 
 export const COMMANDS: Readonly<Record<string, CommandDef>> = {
-  stampede: {
+  stampede: command({
     id: "stampede",
     name: "Stampede",
-    text: "Pick an enemy stack. Up to C + 1 of your stacks next to it each Strike it in melee, in turn order; it retaliates only once.",
-  },
-  tame: {
+    rule: (c) =>
+      `Pick an enemy stack. Up to ${c + 1} of your stacks next to it each Strike it in melee, in turn order; it retaliates only once.`,
+    grows: "1 more stack every 5 hero levels.",
+    tile: (c) => count(c + 1, "stack"),
+    special:
+      "Stampede calls in 1 more stack: up to 3 at level 1 instead of 2, and 1 more every 5 hero levels.",
+  }),
+  tame: command({
     id: "tame",
     name: "Tame",
-    text: "Pick an enemy stack with at most 60 + 60 x C HP left. It becomes Turned for 1 round: until the end of the round it fights for you.",
-  },
-  "single-combat": {
+    rule: (c) =>
+      `Pick an enemy stack with at most ${60 + 60 * c} HP left. It becomes Turned for 1 round: until the end of the round it fights for you.`,
+    grows: "60 more HP every 5 hero levels.",
+    tile: (c) => `${60 + 60 * c} HP`,
+  }),
+  "single-combat": command({
     id: "single-combat",
     name: "Single Combat",
-    text: "Pick one of your stacks and an enemy stack. The enemy is Challenged by yours for C + 1 rounds (at most 3): its Strikes on anyone else do half damage.",
-  },
-  "swear-in": {
+    rule: (c, bonus) =>
+      `Pick one of your stacks and an enemy stack. The enemy is Challenged by yours for ${challengeRounds(c, bonus)} rounds: its Strikes on anyone else do half damage.`,
+    grows: "1 more round from hero level 5.",
+    tile: (c, bonus) => count(challengeRounds(c, bonus), "round"),
+    special:
+      "Single Combat lasts 1 round longer: 3 rounds at level 1 instead of 2, and 4 from level 5 instead of 3.",
+  }),
+  "swear-in": command({
     id: "swear-in",
     name: "Swear In",
-    text: "Up to C times: pick two stacks, friend or foe, that are not Sworn. They become Sworn to each other.",
-  },
-  "one-more-time": {
+    rule: (c) =>
+      `${c === 1 ? "Pick" : `Up to ${c} times: pick`} two stacks, friend or foe, that are not Sworn. They become Sworn to each other.`,
+    grows: "1 more pair every 5 hero levels.",
+    tile: (c) => count(c, "pair"),
+  }),
+  "one-more-time": command({
     id: "one-more-time",
     name: "One More Time",
-    text: "Pick up to C of your stacks that were not summoned. The next time each one dies and leaves remains, it gets up again.",
-  },
-  "last-rites": {
+    rule: (c) =>
+      c === 1
+        ? "Pick one of your stacks that was not summoned. The next time it dies and leaves remains, it gets up again."
+        : `Pick up to ${c} of your stacks that were not summoned. The next time each one dies and leaves remains, it gets up again.`,
+    grows: "1 more stack every 5 hero levels.",
+    tile: (c) => count(c, "stack"),
+    special:
+      "One More Time works on 1 more stack: up to 2 at level 1 instead of 1, and 1 more every 5 hero levels.",
+  }),
+  "last-rites": command({
     id: "last-rites",
     name: "Last Rites",
-    text: "Pick remains on the field and use them up. Every enemy stack within C hexes of them becomes Shaken and Jinxed 25 for 2 rounds.",
-  },
-  "heave-ho": {
+    rule: (c) =>
+      `Pick remains on the field and use them up. Every enemy stack within ${count(c, "hex")} of them becomes Shaken and Jinxed 25 for 2 rounds.`,
+    grows: "1 hex farther every 5 hero levels.",
+    tile: (c) => count(c, "hex"),
+  }),
+  "heave-ho": command({
     id: "heave-ho",
     name: "Heave-Ho",
-    text: "Up to C + 1 times: pick one of your stacks and a hex in a straight line from it. The stack is pushed 4 hexes toward that hex.",
-  },
-  kaboom: {
+    rule: (c) =>
+      `Up to ${c + 1} times: pick one of your stacks and a hex in a straight line from it. The stack is pushed 4 hexes toward that hex.`,
+    grows: "1 more push every 5 hero levels.",
+    tile: (c) => `${c + 1} pushes`,
+    special:
+      "Heave-Ho works 1 more time: up to 3 pushes at level 1 instead of 2, and 1 more every 5 hero levels.",
+  }),
+  kaboom: command({
     id: "kaboom",
     name: "Kaboom",
-    text: "Pick a hex. Every stack on it or next to it, friend or foe, takes 30 x C Harm.",
-  },
-  crack: {
+    rule: (c) =>
+      `Pick a hex. Every stack on it or next to it, friend or foe, takes ${30 * c} Harm.`,
+    grows: "30 more Harm every 5 hero levels.",
+    tile: (c) => `${30 * c} Harm`,
+  }),
+  crack: command({
     id: "crack",
     name: "Crack!",
-    text: "Pick an enemy stack that is Stuck. Up to C + 1 of your stacks next to it each Strike it in melee, in turn order; it retaliates only once.",
-  },
-  "come-in-dear": {
+    rule: (c) =>
+      `Pick an enemy stack that is Stuck. Up to ${c + 1} of your stacks next to it each Strike it in melee, in turn order; it retaliates only once.`,
+    grows: "1 more stack every 5 hero levels.",
+    tile: (c) => count(c + 1, "stack"),
+    special:
+      "Crack! calls in 1 more stack: up to 3 at level 1 instead of 2, and 1 more every 5 hero levels.",
+  }),
+  "come-in-dear": command({
     id: "come-in-dear",
     name: "Come In, Dear",
-    text: "Pick an enemy stack and one of your stacks within C + 4 hexes of it. The enemy is pulled toward yours until it is next to it, and becomes Stuck for 2 rounds.",
-  },
-  "ramming-speed": {
+    rule: (c) =>
+      `Pick an enemy stack and one of your stacks within ${c + 4} hexes of it. The enemy is pulled toward yours until next to it, and becomes Stuck for 2 rounds.`,
+    grows: "1 hex farther every 5 hero levels.",
+    tile: (c) => count(c + 4, "hex"),
+  }),
+  "ramming-speed": command({
     id: "ramming-speed",
     name: "Ramming Speed",
-    text: "Pick one of your stacks and an enemy in a straight line at most 4 + C hexes away. Yours is pushed toward it until it stops; if it stops next to it, it Strikes it in melee, not retaliated.",
-  },
+    rule: (c) =>
+      `Pick one of your stacks and an enemy in a straight line at most ${4 + c} hexes away. Yours is pushed toward it. If it stops next to it, it Strikes in melee, not retaliated.`,
+    grows: "1 hex farther every 5 hero levels.",
+    tile: (c) => count(4 + c, "hex"),
+    special:
+      "Ramming Speed reaches 1 hex farther: 6 hexes at level 1 instead of 5, and 1 more every 5 hero levels.",
+  }),
   // FACTION_DWARVES 7's Overpressure: the id keeps the document's word;
   // the name fits the action bar's 11-character line (bead bzc.130).
-  overpressure: {
+  overpressure: command({
     id: "overpressure",
     name: "Blow Off Steam",
-    text: "Pick a stack with Steam. Its Steam ends, and every other stack next to it, friend or foe, takes Harm of 15 x C per point of that Steam.",
-  },
+    rule: (c) =>
+      `Pick a stack with Steam. Its Steam ends, and every other stack next to it, friend or foe, takes ${15 * c} Harm per point of that Steam.`,
+    grows: "15 more Harm a point every 5 hero levels.",
+    tile: (c) => `${15 * c} Harm`,
+  }),
 };
 
 /** The faction tables' 24 kinds, in the documents' order. */
@@ -837,8 +918,8 @@ export type Specialty =
   | { kind: "spell"; spell: string; benefit?: SpellBenefit }
   /** Daily: 250 gold; 1 wood and 1 ore; or 1 essence every second day. */
   | { kind: "resource"; resource: "gold" | "wood-ore" | "essence" }
-  /** The Command counts C one higher. */
-  | { kind: "command" }
+  /** The class's own Command counts C one higher (its `special` text). */
+  | { kind: "command"; command: string }
   /** A rule of the hero's own, worth about two skill ranks. */
   | Knack;
 
@@ -860,8 +941,6 @@ export interface Knack {
   kind: "knack";
   effects: readonly HeroEffect[];
   text: string;
-  /** A word or two for the hero sheet's tile. */
-  word: string;
   /** The icon that stands for it. */
   icon: { kind: "stat" | "condition" | "feat"; id: string };
 }
@@ -917,12 +996,12 @@ export const NAMED_HEROES: readonly NamedHeroDef[] = [
   }),
   named("ysolde", "Dame Ysolde Brightlance", "knight-errant", {
     kind: "command",
+    command: "single-combat",
   }),
   named("aldous", "Captain Aldous Ferrow", "knight-errant", {
     kind: "knack",
     effects: [{ kind: "field-surgeon", tenths: 2 }],
     text: "After a battle you win, each of your stacks gets back a fifth of the creatures it lost (rounded down).",
-    word: "Fewer lost",
     icon: { kind: "feat", id: "field-surgeon" },
   }),
   named("wilhelmina", "Abbess Wilhelmina", "enchanter", {
@@ -943,7 +1022,6 @@ export const NAMED_HEROES: readonly NamedHeroDef[] = [
       { kind: "terrain-cost", terrain: "swamp", reduce: 75 },
     ],
     text: "2 more mana comes back each day, and swamp costs this hero no more than grass.",
-    word: "+2 mana",
     icon: { kind: "stat", id: "mana" },
   }),
   named("maud", "Reeve Maud Pennywise", "enchanter", {
@@ -961,6 +1039,7 @@ export const NAMED_HEROES: readonly NamedHeroDef[] = [
   }),
   named("bartholomew", "Colonel Bartholomew Dust", "revenant", {
     kind: "command",
+    command: "one-more-time",
   }),
   named("jeb", "Old Jeb the Gravedigger", "revenant", {
     kind: "resource",
@@ -989,7 +1068,6 @@ export const NAMED_HEROES: readonly NamedHeroDef[] = [
       },
     ],
     text: "The strongest enemy stack that shoots starts each battle Hushed for 2 rounds.",
-    word: "Hushed",
     icon: { kind: "condition", id: "hushed" },
   }),
   named("hester", "Widow Hester Blackwood", "mortician", {
@@ -1005,7 +1083,10 @@ export const NAMED_HEROES: readonly NamedHeroDef[] = [
     kind: "creature",
     creature: "ogre",
   }),
-  named("skarn", "Skarn the Loud", "warlord", { kind: "command" }),
+  named("skarn", "Skarn the Loud", "warlord", {
+    kind: "command",
+    command: "heave-ho",
+  }),
   named("nix", "Nix Fingers", "warlord", {
     kind: "resource",
     resource: "gold",
@@ -1034,7 +1115,6 @@ export const NAMED_HEROES: readonly NamedHeroDef[] = [
       },
     ],
     text: "Your three weakest stacks start each battle Fired Up 3 for 3 rounds.",
-    word: "Fired Up",
     icon: { kind: "condition", id: "fired-up" },
   }),
   named("pim", "Pim Powderkeg", "weatherwitch", {
@@ -1050,7 +1130,10 @@ export const NAMED_HEROES: readonly NamedHeroDef[] = [
     kind: "creature",
     creature: "gummy-bear",
   }),
-  named("walnut", "Major Walnut Thumps", "nutcracker", { kind: "command" }),
+  named("walnut", "Major Walnut Thumps", "nutcracker", {
+    kind: "command",
+    command: "crack",
+  }),
   named("humbug", "Corporal Humbug", "nutcracker", {
     kind: "resource",
     resource: "gold",
@@ -1069,7 +1152,6 @@ export const NAMED_HEROES: readonly NamedHeroDef[] = [
     kind: "knack",
     effects: [{ kind: "movement-flat", amount: 200 }],
     text: "200 more movement points each day on land: two more steps on grass.",
-    word: "+2 steps",
     icon: { kind: "stat", id: "movement" },
   }),
   named("gingersnap", "Granny Gingersnap", "confectioner", {
@@ -1085,7 +1167,10 @@ export const NAMED_HEROES: readonly NamedHeroDef[] = [
     kind: "creature",
     creature: "rivet-gunner",
   }),
-  named("hilde", "Captain Hilde Ironkettle", "thane", { kind: "command" }),
+  named("hilde", "Captain Hilde Ironkettle", "thane", {
+    kind: "command",
+    command: "ramming-speed",
+  }),
   named("dunstan", "Foreman Dunstan Coalbright", "thane", {
     kind: "resource",
     resource: "wood-ore",
@@ -1115,7 +1200,6 @@ export const NAMED_HEROES: readonly NamedHeroDef[] = [
       },
     ],
     text: "Your two strongest stacks start each battle with Steam 1.",
-    word: "Steam",
     icon: { kind: "condition", id: "steam" },
   }),
   named("nell", "Nell Fusewright", "artificer", {
@@ -1133,7 +1217,10 @@ export const NAMED_HEROES: readonly NamedHeroDef[] = [
     kind: "creature",
     creature: "raptor",
   }),
-  named("ula", "Big Mama Ula", "chieftain", { kind: "command" }),
+  named("ula", "Big Mama Ula", "chieftain", {
+    kind: "command",
+    command: "stampede",
+  }),
   named("tusk", "Old Tusk", "chieftain", {
     kind: "resource",
     resource: "wood-ore",
@@ -1154,7 +1241,6 @@ export const NAMED_HEROES: readonly NamedHeroDef[] = [
       { kind: "parley", percent: 20 },
     ],
     text: "+1 Morale. Neutral stacks with at most 20% of this army's fight value have no zone of control against this hero.",
-    word: "+1 Morale",
     icon: { kind: "stat", id: "morale" },
   }),
   named("imra", "Imra Eggwatcher", "beastcaller", {

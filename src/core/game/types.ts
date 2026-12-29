@@ -572,4 +572,6 @@ export interface SiteOption {
   label: string;
   /** Unavailable now (shown greyed, with the reason). */
   disabled?: string;
+  /** Why the price is better than usual ("Silver Tongue 2: 20% less gold"). */
+  reason?: string;
 }

@@ -97,7 +97,16 @@ import {
   forgeWonder,
   reforge,
 } from "./forge.ts";
-import { maxMana, schoolRank, vowRestrictions } from "./effects.ts";
+import {
+  hireCost,
+  hireDiscountReason,
+  maxMana,
+  schoolRank,
+  sellPercent,
+  sellPrice,
+  sellReason,
+  vowRestrictions,
+} from "./effects.ts";
 import { dockOccupant } from "./harbour.ts";
 import { gainXp, skillBarred, vowBarsCreature, xpToLevel } from "./hero.ts";
 import {
@@ -583,8 +592,18 @@ function lodgeOpen(state: GameState, obj: MapObject, player: number): boolean {
   );
 }
 
-function maxHire(state: GameState, hero: HeroState, obj: MapObject): number {
+/** A dwelling's offer at this hero's own price (Silver Tongue). */
+export function hireOffer(
+  state: GameState,
+  hero: HeroState,
+  obj: MapObject,
+): ReturnType<typeof dwellingOffer> {
   const offer = dwellingOffer(state, obj);
+  return offer === null ? null : { ...offer, cost: hireCost(hero, offer.cost) };
+}
+
+function maxHire(state: GameState, hero: HeroState, obj: MapObject): number {
+  const offer = hireOffer(state, hero, obj);
   const p = findPlayer(state, hero.owner);
   if (offer === null || p === undefined) return 0;
   if (slotFor(hero.army, offer.creature) < 0) return 0;
@@ -1086,6 +1105,9 @@ function addBuff(hero: HeroState, buff: string): boolean {
   return true;
 }
 
+const because = (reason: string | null): { reason?: string } =>
+  reason === null ? {} : { reason };
+
 /** The options a site offers this hero now (empty: no choice). */
 export function siteOptions(
   state: GameState,
@@ -1114,6 +1136,7 @@ export function siteOptions(
       out.push({
         id: `hire:${n}`,
         label: `Hire ${n} ${n === 1 ? d.name : d.plural}`,
+        ...because(hireDiscountReason(hero)),
         ...(why !== undefined ? { disabled: why } : {}),
       });
       break;
@@ -1259,13 +1282,15 @@ export function siteOptions(
         if (def === undefined || def.kind === "relic") return;
         out.push({
           id: `sell:${i}`,
-          label: `Sell ${def.name} for ${Math.floor(def.value / 2)} gold`,
+          label: `Sell ${def.name} for ${sellPrice(hero, def.value)} gold`,
+          ...because(sellReason(hero)),
         });
       });
       hero.scrolls.forEach((sp, i) => {
         out.push({
           id: `sell-scroll:${i}`,
-          label: `Sell a scroll of ${spellName(sp)} for ${Math.floor(itemValue(`scroll:${sp}`) / 2)} gold`,
+          label: `Sell a scroll of ${spellName(sp)} for ${sellPrice(hero, itemValue(`scroll:${sp}`))} gold`,
+          ...because(sellReason(hero)),
         });
       });
       break;
@@ -2453,7 +2478,7 @@ export function useSite(
   const s = siteFor(next, obj.id);
   switch (verb) {
     case "hire": {
-      const offer = must(dwellingOffer(next, obj), "offer");
+      const offer = must(hireOffer(next, hero, obj), "offer");
       const n = Math.min(Number(arg), maxHire(next, hero, obj));
       if (n <= 0) return fail("stock", "nothing to hire");
       for (const r of RESOURCE_IDS)
@@ -2537,7 +2562,7 @@ export function useSite(
       const a = hero.backpack[Number(arg)];
       if (a === undefined) return fail("bad-item", "no such item");
       hero.backpack.splice(Number(arg), 1);
-      const gold = Math.floor(itemValue(a) / 2);
+      const gold = sellPrice(hero, itemValue(a));
       player.resources.gold += gold;
       say(events, hero, obj, `Sold ${itemName(a)} for ${gold} gold.`);
       break;
@@ -2546,7 +2571,7 @@ export function useSite(
       const sp = hero.scrolls[Number(arg)];
       if (sp === undefined) return fail("bad-item", "no such scroll");
       hero.scrolls.splice(Number(arg), 1);
-      const gold = Math.floor(itemValue(`scroll:${sp}`) / 2);
+      const gold = sellPrice(hero, itemValue(`scroll:${sp}`));
       player.resources.gold += gold;
       say(
         events,
@@ -3151,6 +3176,15 @@ export function describeSite(
     case "loose-scroll":
       what = `A scroll of ${spellName(str(obj, "spell"))}.`;
       break;
+    case "tollhouse": {
+      const why = hero === undefined ? null : sellReason(hero);
+      if (hero !== undefined && why !== null)
+        what = def.text.replace(
+          "at half value",
+          `at ${sellPercent(hero)}% of their value (${why.split(":")[0]})`,
+        );
+      break;
+    }
     case "campfire":
       what = `${num(obj, "gold")} gold and ${num(obj, "amount")} ${str(obj, "resource")}.`;
       break;
@@ -3163,9 +3197,13 @@ export function describeSite(
     case "walrus-rookery":
     case "pirate-cove":
     case "siren-grotto": {
-      const offer = dwellingOffer(state, obj);
+      const offer =
+        hero === undefined
+          ? dwellingOffer(state, obj)
+          : hireOffer(state, hero, obj);
       if (offer !== null) {
-        what = `${def.text} ${dwellingStock(state, obj)} ${getCreature(offer.creature).plural} for ${prizeText(offer.cost)} each.`;
+        const why = hero === undefined ? null : hireDiscountReason(hero);
+        what = `${def.text} ${dwellingStock(state, obj)} ${getCreature(offer.creature).plural} for ${prizeText(offer.cost)} each${why === null ? "" : ` (${why})`}.`;
       }
       if (t === "caretaker-lodge" && !lodgeOpen(state, obj, player)) {
         const q = questOf(obj);

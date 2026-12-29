@@ -180,7 +180,7 @@ Carried in the backpack and used on the adventure map.
 | **Witch-Hazel**            | Potion | 600   | In the hero's next battle its weakest stack starts with Mending 10, clock 4.                                                   |
 | **Late-Harvest Cordial**   | Potion | 600   | In the hero's next battle its strongest stack starts with Ripening 20, clock 4.                                                |
 | **Elixir of Hindsight**    | Potion | 1000  | The hero's next skill offer or feat draft is redrawn once, with the seed advanced by one.                                      |
-| **Dog-Eared Map**          | Paper  | 800   | Marks the exact cell of the nearest buried cache.                                                                              |
+| **Dog-Eared Map**          | Paper  | 800   | Marks the exact cell of the nearest buried cache not marked yet, with a red cross on the map.                                  |
 | **Letter of Safe Conduct** | Paper  | 1200  | A neutral stack adjacent to the hero with stack FV at most 3000 has no zone of control against this player until the day ends. |
 | **Signal Lantern**         | Tool   | 500   | Reveals the cells in a disc of radius 8 around the hero.                                                                       |
 | **Collapsible Shovel**     | Tool   | 500   | The hero digs now for 300 movement points, whatever it has already spent today.                                                |

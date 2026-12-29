@@ -25,6 +25,7 @@ import type {
 import {
   armyLuck,
   armyMorale,
+  commandBonus,
   commandStrength,
   hasEffect,
   heroEffects,
@@ -64,6 +65,8 @@ export interface HeroBattleProfile {
   /** Class Command id and its C (RULES_V2 3.7). */
   command: string;
   commandStrength: number;
+  /** The part of it that is not from levels; absent when 0. */
+  commandBonus?: number;
   /** Known spells and the scroll case (bead bzc.9 casts them). */
   pages: string[];
   scrolls: string[];
@@ -189,6 +192,7 @@ export function heroBattleProfile(hero: HeroState): HeroBattleProfile {
     switches,
     command: getHeroClass(hero.heroClass).command,
     commandStrength: commandStrength(hero),
+    ...(commandBonus(hero) > 0 ? { commandBonus: commandBonus(hero) } : {}),
     pages: [...hero.pages],
     scrolls: [...hero.scrolls],
     schoolRanks,

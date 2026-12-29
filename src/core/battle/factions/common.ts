@@ -100,6 +100,11 @@ export function commandC(state: BattleState, side: BattleSide): number {
   return Math.max(1, state.sides[side].hero?.commandC ?? 1);
 }
 
+/** The part of {@link commandC} that is not from the hero's level. */
+export function commandBonus(state: BattleState, side: BattleSide): number {
+  return state.sides[side].hero?.commandBonus ?? 0;
+}
+
 /** The flags of a side's battle setup. */
 export function sideFlags(state: BattleState, side: BattleSide): string[] {
   return [...(state.sides[side].flags ?? [])];

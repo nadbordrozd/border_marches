@@ -25,8 +25,8 @@
  * |                     | switch, spell-power, mana-cost-percent,       |
  * |                     | spell-cost-percent,                           |
  * |                     | missing-page                                  |
- * | hirePrice, parley.. | hire-discount, parley (Silver Tongue)         |
- * | sellPercent         | sell-percent (Packrat 2)                      |
+ * | hireCost, parley..  | hire-discount, parley (Silver Tongue)         |
+ * | sellPrice           | sell-percent (Packrat 2)                      |
  * | adventureMagicBonus | adventure-magic (Wayfinder)                   |
  *
  * Pure functions of a HeroState; nothing here changes the state.
@@ -37,7 +37,7 @@ import {
   findArtifact,
   wornDef,
 } from "../../data/artifacts.ts";
-import { getHeroClass, type Specialty } from "../../data/classes.ts";
+import { COMMANDS, getHeroClass, type Specialty } from "../../data/classes.ts";
 import { getCreature } from "../../data/creatures.ts";
 import type {
   HeroEffect,
@@ -63,7 +63,11 @@ import {
 import { findHeroDef } from "../../data/players.ts";
 import { siteBuffEffect } from "../../data/objectTypes.ts";
 import { findSkill } from "../../data/skills.ts";
-import type { CreatureId, Resources } from "../../data/types.ts";
+import type {
+  CreatureId,
+  ResourceAmounts,
+  Resources,
+} from "../../data/types.ts";
 import type { Terrain } from "../map/types.ts";
 import { fightValue } from "./progression.ts";
 import { emptyResources } from "./resources.ts";
@@ -161,7 +165,7 @@ export function specialtyText(spec: Specialty): string {
           ? "+1 wood and +1 ore each day while the hero is on the map."
           : "+1 essence every second day while the hero is on the map.";
     case "command":
-      return "The hero's Command works as if C were 1 higher.";
+      return COMMANDS[spec.command]?.special ?? "";
     case "knack":
       return spec.text;
   }
@@ -521,13 +525,17 @@ export function scrollCaseSize(hero: HeroState): number {
   );
 }
 
-/** C of the Command (RULES_V2 3.7): 1 + floor(level / 5) + bonuses. */
-export function commandStrength(hero: HeroState): number {
-  const bonus = effectsOf(hero, "command-bonus").reduce(
+/** The part of C that a special or Drill Sergeant adds. */
+export function commandBonus(hero: HeroState): number {
+  return effectsOf(hero, "command-bonus").reduce(
     (n, e) => n + e.effect.amount,
     0,
   );
-  return 1 + Math.floor(hero.level / LEVELS_PER_STEP) + bonus;
+}
+
+/** C of the Command (RULES_V2 3.7): 1 + floor(level / 5) + bonuses. */
+export function commandStrength(hero: HeroState): number {
+  return 1 + Math.floor(hero.level / LEVELS_PER_STEP) + commandBonus(hero);
 }
 
 /** Rule switches the hero carries into battle (form 5), unique, in order. */
@@ -548,17 +556,42 @@ export function armyFightValue(hero: HeroState): number {
   return fv;
 }
 
+/** The source with the highest percentage, or null when there is none. */
+function bestPercent<
+  T extends { source: EffectSource; effect: { percent: number } },
+>(list: readonly T[]): T | null {
+  let best: T | null = null;
+  for (const e of list)
+    if (best === null || e.effect.percent > best.effect.percent) best = e;
+  return best;
+}
+
 /** Silver Tongue's hiring discount in percent (the best source). */
 export function hireDiscountPercent(hero: HeroState): number {
-  return effectsOf(hero, "hire-discount").reduce(
-    (n, e) => Math.max(n, e.effect.percent),
-    0,
-  );
+  return bestPercent(effectsOf(hero, "hire-discount"))?.effect.percent ?? 0;
 }
 
 /** Hiring price after Silver Tongue, rounded up. */
 export function hirePrice(hero: HeroState, gold: number): number {
   return Math.ceil((gold * (100 - hireDiscountPercent(hero))) / 100);
+}
+
+/** What one creature costs this hero at a map dwelling: gold discounted. */
+export function hireCost(
+  hero: HeroState,
+  cost: ResourceAmounts,
+): ResourceAmounts {
+  return cost.gold === undefined
+    ? cost
+    : { ...cost, gold: hirePrice(hero, cost.gold) };
+}
+
+/** Why hiring is cheaper: "Silver Tongue 2: 20% less gold", or null. */
+export function hireDiscountReason(hero: HeroState): string | null {
+  const best = bestPercent(effectsOf(hero, "hire-discount"));
+  return best === null
+    ? null
+    : `${best.source.label}: ${best.effect.percent}% less gold`;
 }
 
 /**
@@ -572,12 +605,28 @@ export function parleyPercent(hero: HeroState): number {
   );
 }
 
+/** What sites pay for an item without Packrat, percent of its value. */
+const SELL_PERCENT = 50;
+
 /** What sites pay for the hero's artifacts and scrolls, percent of value. */
 export function sellPercent(hero: HeroState): number {
   return effectsOf(hero, "sell-percent").reduce(
     (n, e) => Math.max(n, e.effect.percent),
-    50,
+    SELL_PERCENT,
   );
+}
+
+/** What a site pays the hero for an item of this value, rounded down. */
+export function sellPrice(hero: HeroState, value: number): number {
+  return Math.floor((value * sellPercent(hero)) / 100);
+}
+
+/** Why a sale pays more: "Packrat 2: 75% of its value", or null. */
+export function sellReason(hero: HeroState): string | null {
+  const best = bestPercent(effectsOf(hero, "sell-percent"));
+  return best === null || best.effect.percent <= SELL_PERCENT
+    ? null
+    : `${best.source.label}: ${best.effect.percent}% of its value`;
 }
 
 /** Wayfinder's adventure-spell numbers (the best rank held). */

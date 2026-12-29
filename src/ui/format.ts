@@ -21,7 +21,7 @@ import {
   heroMagic,
   inMonsterSpellRange,
   spellInfo,
-  storeOf,
+  pacified,
 } from "../core/magic/index.ts";
 import { getCreature } from "../data/creatures.ts";
 import { CHEST, RESOURCE_IDS, RESOURCE_NAMES } from "../data/economy.ts";
@@ -143,8 +143,7 @@ export function monsterSpellLine(
   hero: GameState["heroes"][number],
   monster: { id: string; x: number; y: number },
 ): string | null {
-  const store = storeOf(state, hero.id);
-  if (store.parleyDay === state.day && store.parley?.includes(monster.id))
+  if (pacified(state, hero).has(monster.id))
     return "Parleyed: no zone of control against you today.";
   const m = heroMagic(hero);
   const names = MONSTER_SPELLS.filter(

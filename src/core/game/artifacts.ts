@@ -15,6 +15,7 @@ import {
 } from "../../data/artifacts.ts";
 import { getCreature } from "../../data/creatures.ts";
 import type { ResourceAmounts } from "../../data/types.ts";
+import type { MapObject } from "../map/types.ts";
 import { mutableStore } from "../magic/hero.ts";
 import { backpackSize, scrollCaseSize } from "./effects.ts";
 import { fightValue } from "./progression.ts";
@@ -340,18 +341,18 @@ export function useConsumable(
   }
   const cache = use.kind === "mark-cache" ? nearestBuried(state, hero) : null;
   if (use.kind === "mark-cache" && cache === null) {
-    return fail("no-target", "no buried cache on this map");
+    return fail("no-target", "no unmarked buried cache is left on this map");
   }
   const next = cloneState(state);
   const h = must(findHero(next, heroId), "hero");
   h.backpack.splice(index, 1);
   switch (use.kind) {
     case "safe-conduct": {
-      // Recorded like Parley: no zone of control for this hero today.
+      // No zone of control against any of the player's heroes today.
       const store = mutableStore(next, heroId);
-      if (store.parleyDay !== next.day) store.parley = [];
-      store.parleyDay = next.day;
-      store.parley = [...(store.parley ?? []), conduct as string];
+      if (store.conductDay !== next.day) store.conduct = [];
+      store.conductDay = next.day;
+      store.conduct = [...(store.conduct ?? []), conduct as string];
       break;
     }
     case "mark-cache": {
@@ -412,15 +413,44 @@ export function safeConductTarget(
   return best?.id ?? null;
 }
 
-/** Dog-Eared Map's cell: the nearest buried object (ties: object order). */
+/** Whether something still lies buried under a map object's cell. */
+function stillBuried(state: GameState, o: MapObject): boolean {
+  return (
+    (o.kind === "buried" || o.data["buried"] === true) &&
+    !state.collected.includes(o.id)
+  );
+}
+
+/**
+ * The cells a player has marked (Dowse, the Dog-Eared Map) where something
+ * still lies buried: the map draws a cross on each.
+ */
+export function markedCells(
+  state: GameState,
+  player: number,
+): Array<[number, number]> {
+  const marks = state.magic?.marks?.[String(player)] ?? [];
+  return marks.filter(([x, y]) =>
+    state.map.objects.some(
+      (o) => o.x === x && o.y === y && stillBuried(state, o),
+    ),
+  );
+}
+
+/**
+ * Dog-Eared Map's cell: the nearest buried object the hero's player has
+ * not marked yet and nobody has dug up (ties: object order).
+ */
 export function nearestBuried(
   state: GameState,
   hero: HeroState,
 ): [number, number] | null {
   let best: [number, number] | null = null;
   let bestD = Infinity;
+  const marked = markedCells(state, hero.owner);
   for (const o of state.map.objects) {
-    if (o.data["buried"] !== true) continue;
+    if (!stillBuried(state, o)) continue;
+    if (marked.some(([x, y]) => x === o.x && y === o.y)) continue;
     const d = chebyshev(o.x, o.y, hero.x, hero.y);
     if (d < bestD) {
       best = [o.x, o.y];

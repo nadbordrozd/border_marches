@@ -15,6 +15,7 @@ import {
   cloneState,
   findPath,
   heroBattleProfile,
+  markedCells,
   maxMana,
   moveContext,
   moveHeroAlong,
@@ -28,6 +29,7 @@ import {
   adventurePower,
   canLearn,
   heroMagic,
+  pacified,
   registerSpells,
 } from "../../../src/core/magic/index.ts";
 import {
@@ -147,14 +149,38 @@ describe("consumables: every row", () => {
     );
     const s = ok(useConsumable(s0, "hero-0", 0)).state;
     expect(s.magic?.marks?.["0"]).toEqual([[4, 1]]);
+    expect(markedCells(s, 0)).toEqual([[4, 1]]);
+    // A second map marks the next one, not the same again (bead bzc.298).
+    const again = cloneState(s);
+    hero(again).backpack = ["dog-eared-map"];
+    const s2 = ok(useConsumable(again, "hero-0", 0)).state;
+    expect(markedCells(s2, 0)).toEqual([
+      [4, 1],
+      [9, 3],
+    ]);
+    expect(markedCells(s2, 1)).toEqual([]);
+    // Everything marked: refused, item kept.
+    hero(s2).backpack = ["dog-eared-map"];
+    expect(errorOf(useConsumable(s2, "hero-0", 0))).toBe("no-target");
+    // A cache already dug up is no longer marked, nor found.
+    const dug = cloneState(s0);
+    dug.collected = [...dug.collected, "cache-near"];
+    const s3 = ok(useConsumable(dug, "hero-0", 0)).state;
+    expect(markedCells(s3, 0)).toEqual([[9, 3]]);
   });
 
   it("Letter of Safe Conduct: an adjacent weak stack loses its zone of control", () => {
     const s0 = game((h) => (h.backpack = ["letter-of-safe-conduct"]));
     const guarded = moveContext(s0, hero(s0));
     const s = ok(useConsumable(s0, "hero-0", 0)).state;
-    expect(s.magic?.heroes["hero-0"]?.parley).toEqual(["m"]);
+    // "Your heroes": the letter has a list of its own that every hero of
+    // the player reads, not the bearer's Parley list (bead bzc.298).
+    expect(s.magic?.heroes["hero-0"]?.conduct).toEqual(["m"]);
     expect(moveContext(s, hero(s))).not.toEqual(guarded);
+    const mate = { ...hero(s), id: "mate" };
+    expect(pacified(s, mate).has("m")).toBe(true);
+    expect(pacified(s, { ...mate, owner: 1 }).has("m")).toBe(false);
+    expect(pacified({ ...s, day: s.day + 1 }, hero(s)).size).toBe(0);
     // Nothing weak enough beside the hero: refused, item kept.
     const far = game((h) => {
       h.backpack = ["letter-of-safe-conduct"];
