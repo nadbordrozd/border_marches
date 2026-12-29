@@ -32,6 +32,7 @@ export const CANDY_PANORAMA: PanoramaLayout = {
     "magic-guild-2": [48, 82],
     "magic-guild-3": [51, 105],
     "magic-guild-4": [52, 128],
+    "magic-guild-5": [70, 142],
     "village-hall": [75, 81],
     "town-hall": [93, 96],
     "city-hall": [102, 101],
@@ -74,7 +75,7 @@ export const CANDY_PANORAMA: PanoramaLayout = {
     },
     {
       id: "guild",
-      stages: [1, 2, 3, 4].map((n) => ({
+      stages: [1, 2, 3, 4, 5].map((n) => ({
         building: `magic-guild-${n}`,
         sprite: `magic-guild-${n}`,
       })),

@@ -1,0 +1,1042 @@
+{
+  "sample-a#0": {
+    "verdict": "REJECTED",
+    "notes": "both frown and stand apart like a pattern",
+    "at": "2026-12-29T00:27:30.309Z"
+  },
+  "sample-a#1": {
+    "verdict": "ACCEPTED",
+    "notes": "two smiling gingerbread men with candy-cane spears, overlapping like a squad; a pair even at half size",
+    "at": "2026-12-29T00:27:30.994Z"
+  },
+  "sample-a#2": {
+    "verdict": "REJECTED",
+    "notes": "spears swung overhead crowd the corners, angry faces",
+    "at": "2026-12-29T00:27:31.624Z"
+  },
+  "sample-a#3": {
+    "verdict": "REJECTED",
+    "notes": "mirror-image twins, spears cut into the arms",
+    "at": "2026-12-29T00:27:32.319Z"
+  },
+  "sample-a#4": {
+    "verdict": "REJECTED",
+    "notes": "whole barrel with a small flame: a bonfire, not a blast",
+    "at": "2026-12-29T00:27:32.946Z"
+  },
+  "sample-a#5": {
+    "verdict": "REJECTED",
+    "notes": "grey smoke blots the split barrel at half size",
+    "at": "2026-12-29T00:27:33.766Z"
+  },
+  "sample-a#6": {
+    "verdict": "ACCEPTED",
+    "notes": "a red barrel blown in two by a fireball with a flying hoop: barrel and blast both read at 32 px",
+    "at": "2026-12-29T00:27:34.294Z"
+  },
+  "sample-a#7": {
+    "verdict": "REJECTED",
+    "notes": "burst hides the barrel, close to Broadside's explosion",
+    "at": "2026-12-29T00:27:34.851Z"
+  },
+  "sample-a#8": {
+    "verdict": "REJECTED",
+    "notes": "plain steel, duller than #10",
+    "at": "2026-12-29T00:27:35.565Z"
+  },
+  "sample-a#9": {
+    "verdict": "REJECTED",
+    "notes": "turned aside with one shoulder dark, sparkle lost",
+    "at": "2026-12-29T00:27:36.236Z"
+  },
+  "sample-a#10": {
+    "verdict": "ACCEPTED",
+    "notes": "steel breastplate with big gold shoulders and white sparkles, the brightest of the four",
+    "at": "2026-12-29T00:27:36.816Z"
+  },
+  "sample-a#11": {
+    "verdict": "REJECTED",
+    "notes": "a broken hip plate reads as damage",
+    "at": "2026-12-29T00:27:37.526Z"
+  },
+  "sample-a#12": {
+    "verdict": "REJECTED",
+    "notes": "calm waving bust, not climbing out",
+    "at": "2026-12-29T00:27:38.189Z"
+  },
+  "sample-a#13": {
+    "verdict": "REJECTED",
+    "notes": "turned away, one arm; flatter silhouette",
+    "at": "2026-12-29T00:27:38.755Z"
+  },
+  "sample-a#14": {
+    "verdict": "ACCEPTED",
+    "notes": "a skeleton hauling itself out of a mound with both arms, bone on brown; the raising of Skeletons",
+    "at": "2026-12-29T00:27:39.496Z"
+  },
+  "sample-a#15": {
+    "verdict": "REJECTED",
+    "notes": "small mound, the raised hand touches the edge",
+    "at": "2026-12-29T00:27:40.080Z"
+  },
+  "realm-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "a blue shield with three spears fanned out behind it, symmetrical and planted: a line that holds; apart from Close Ranks' three shields and Sanctuary Oath's hand",
+    "at": "2026-12-29T00:27:40.695Z"
+  },
+  "realm-a#1": {
+    "verdict": "REJECTED",
+    "notes": "spears fan to one side only, looks tipped over",
+    "at": "2026-12-29T00:27:41.216Z"
+  },
+  "realm-a#2": {
+    "verdict": "REJECTED",
+    "notes": "gold cracks on the shield read as damage",
+    "at": "2026-12-29T00:27:41.677Z"
+  },
+  "realm-a#3": {
+    "verdict": "REJECTED",
+    "notes": "leaning shield, not a planted line",
+    "at": "2026-12-29T00:27:42.367Z"
+  },
+  "realm-a#4": {
+    "verdict": "REJECTED",
+    "notes": "horse bust like a chess knight, no gallop",
+    "at": "2026-12-29T00:27:42.880Z"
+  },
+  "realm-a#5": {
+    "verdict": "REJECTED",
+    "notes": "horse bust cut at the neck",
+    "at": "2026-12-29T00:27:43.372Z"
+  },
+  "realm-a#6": {
+    "verdict": "REJECTED",
+    "notes": "horse bust, the lance cuts across the muzzle",
+    "at": "2026-12-29T00:27:43.877Z"
+  },
+  "realm-a#7": {
+    "verdict": "ACCEPTED",
+    "notes": "a whole armoured horse at the gallop with a striped lance and speed lines: a charge at a glance",
+    "at": "2026-12-29T00:27:44.473Z"
+  },
+  "realm-a#8": {
+    "verdict": "ACCEPTED",
+    "notes": "seven red-feathered arrows flying together, steel heads clear on light and dark",
+    "at": "2026-12-29T00:27:44.889Z"
+  },
+  "realm-a#9": {
+    "verdict": "REJECTED",
+    "notes": "arrows tangle in a clump in the middle",
+    "at": "2026-12-29T00:27:45.511Z"
+  },
+  "realm-a#10": {
+    "verdict": "REJECTED",
+    "notes": "densest tangle, brown on dark at half size",
+    "at": "2026-12-29T00:27:46.379Z"
+  },
+  "realm-a#11": {
+    "verdict": "REJECTED",
+    "notes": "only six arrows with holes between them",
+    "at": "2026-12-29T00:27:46.952Z"
+  },
+  "realm-a#12": {
+    "verdict": "REJECTED",
+    "notes": "plain crown and thin sparkles",
+    "at": "2026-12-29T00:27:47.402Z"
+  },
+  "realm-a#13": {
+    "verdict": "ACCEPTED",
+    "notes": "a gold crown over broken shackles in green healing sparkles: freed and healed",
+    "at": "2026-12-29T00:27:47.959Z"
+  },
+  "realm-a#14": {
+    "verdict": "REJECTED",
+    "notes": "red gem, small crown, sparkles hardly show",
+    "at": "2026-12-29T00:27:48.608Z"
+  },
+  "realm-a#15": {
+    "verdict": "REJECTED",
+    "notes": "dark chain fragments get lost on the dark panel",
+    "at": "2026-12-29T00:27:49.070Z"
+  },
+  "realm-b#0": {
+    "verdict": "ACCEPTED",
+    "notes": "two Squires as the unit looks (round helmet, red tunic, red shield with a gold cross) marching side by side",
+    "at": "2026-12-29T00:27:49.581Z"
+  },
+  "realm-b#1": {
+    "verdict": "REJECTED",
+    "notes": "plume and gold visor: knights, not Squires",
+    "at": "2026-12-29T00:27:50.155Z"
+  },
+  "realm-b#2": {
+    "verdict": "REJECTED",
+    "notes": "a plumed closed helmet: a knight, not a Squire",
+    "at": "2026-12-29T00:27:50.614Z"
+  },
+  "realm-b#3": {
+    "verdict": "REJECTED",
+    "notes": "spiked helmet, not the unit's",
+    "at": "2026-12-29T00:27:51.095Z"
+  },
+  "realm-b#4": {
+    "verdict": "REJECTED",
+    "notes": "a flat green puddle, no overflow",
+    "at": "2026-12-29T00:27:51.677Z"
+  },
+  "realm-b#5": {
+    "verdict": "REJECTED",
+    "notes": "smaller overflow than #7, stem merges with the sun",
+    "at": "2026-12-29T00:27:52.191Z"
+  },
+  "realm-b#6": {
+    "verdict": "REJECTED",
+    "notes": "green drops look like slime falling in",
+    "at": "2026-12-29T00:27:52.743Z"
+  },
+  "realm-b#7": {
+    "verdict": "ACCEPTED",
+    "notes": "a rising sun behind a jewelled goblet overflowing with green light; the fullest overflow of the four",
+    "at": "2026-12-29T00:27:53.345Z"
+  },
+  "realm-b#8": {
+    "verdict": "REJECTED",
+    "notes": "the boot sits on top of the ice, not in it",
+    "at": "2026-12-29T00:27:53.843Z"
+  },
+  "realm-b#9": {
+    "verdict": "REJECTED",
+    "notes": "boot faded under the ice, unclear at half size",
+    "at": "2026-12-29T00:27:54.365Z"
+  },
+  "realm-b#10": {
+    "verdict": "ACCEPTED",
+    "notes": "a boot frozen in ice, gripped by a skeleton hand: slowed and cold; the boot stays dark and clear",
+    "at": "2026-12-29T00:27:54.776Z"
+  },
+  "realm-b#11": {
+    "verdict": "REJECTED",
+    "notes": "boot tipped sideways, reads as a kick",
+    "at": "2026-12-29T00:27:55.361Z"
+  },
+  "realm-b#12": {
+    "verdict": "ACCEPTED",
+    "notes": "a wide red mouth with four long fangs and a drop of blood, symmetrical and bold",
+    "at": "2026-12-29T00:27:55.843Z"
+  },
+  "realm-b#13": {
+    "verdict": "REJECTED",
+    "notes": "narrower mouth, fangs shorter",
+    "at": "2026-12-29T00:27:56.275Z"
+  },
+  "realm-b#14": {
+    "verdict": "REJECTED",
+    "notes": "seen from the side with a hole through it",
+    "at": "2026-12-29T00:27:56.661Z"
+  },
+  "realm-b#15": {
+    "verdict": "REJECTED",
+    "notes": "small mouth, more lipstick than vampire",
+    "at": "2026-12-29T00:27:57.112Z"
+  },
+  "restless-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "a big lilac ghost with raised claws and a gaping mouth, facing you; apart from Second Shift's little ghost with a lantern",
+    "at": "2026-12-29T00:27:57.479Z"
+  },
+  "restless-a#1": {
+    "verdict": "REJECTED",
+    "notes": "turned away in profile, no claws",
+    "at": "2026-12-29T00:27:57.834Z"
+  },
+  "restless-a#2": {
+    "verdict": "REJECTED",
+    "notes": "angry, not screaming; arms cross in front of it",
+    "at": "2026-12-29T00:27:58.224Z"
+  },
+  "restless-a#3": {
+    "verdict": "REJECTED",
+    "notes": "waving cheerfully, arms thin",
+    "at": "2026-12-29T00:27:58.501Z"
+  },
+  "restless-a#4": {
+    "verdict": "ACCEPTED",
+    "notes": "a bone plague mask with green eyes, full face in a thick green cloud; reads at 32 px",
+    "at": "2026-12-29T00:27:58.818Z"
+  },
+  "restless-a#5": {
+    "verdict": "REJECTED",
+    "notes": "thin green wisps, dark hood lost on the dark panel",
+    "at": "2026-12-29T00:27:59.069Z"
+  },
+  "restless-a#6": {
+    "verdict": "REJECTED",
+    "notes": "goggles and strap read as a pilot's helmet",
+    "at": "2026-12-29T00:27:59.437Z"
+  },
+  "restless-a#7": {
+    "verdict": "REJECTED",
+    "notes": "empty eye socket, a bird's skull",
+    "at": "2026-12-29T00:27:59.733Z"
+  },
+  "restless-a#8": {
+    "verdict": "REJECTED",
+    "notes": "only fingertips on the door's edge",
+    "at": "2026-12-29T00:27:59.999Z"
+  },
+  "restless-a#9": {
+    "verdict": "REJECTED",
+    "notes": "a second hand at the foot, no skull on the door",
+    "at": "2026-12-29T00:28:00.364Z"
+  },
+  "restless-a#10": {
+    "verdict": "ACCEPTED",
+    "notes": "a plum door ajar with a skull knocker, green light and a skeleton arm reaching out round it",
+    "at": "2026-12-29T00:28:00.667Z"
+  },
+  "restless-a#11": {
+    "verdict": "REJECTED",
+    "notes": "dark recessed door, fingertips only",
+    "at": "2026-12-29T00:28:01.005Z"
+  },
+  "restless-a#12": {
+    "verdict": "ACCEPTED",
+    "notes": "a blood-red moon with three bats and a plum cloud, the bats clear of each other",
+    "at": "2026-12-29T00:28:01.355Z"
+  },
+  "restless-a#13": {
+    "verdict": "REJECTED",
+    "notes": "four bats and two clouds crowd the moon",
+    "at": "2026-12-29T00:28:01.741Z"
+  },
+  "restless-a#14": {
+    "verdict": "REJECTED",
+    "notes": "dark crimson, bats perched on it like an apple's stalk",
+    "at": "2026-12-29T00:28:02.067Z"
+  },
+  "restless-a#15": {
+    "verdict": "REJECTED",
+    "notes": "clouds cover the moon, tiny bats",
+    "at": "2026-12-29T00:28:02.390Z"
+  },
+  "horde-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "two green goblin hands heaving up a huge grey boulder, symmetrical: about to be thrown",
+    "at": "2026-12-29T00:28:02.722Z"
+  },
+  "horde-a#1": {
+    "verdict": "REJECTED",
+    "notes": "right arm in shadow, half hidden",
+    "at": "2026-12-29T00:28:02.986Z"
+  },
+  "horde-a#2": {
+    "verdict": "REJECTED",
+    "notes": "one hand hidden behind the rock",
+    "at": "2026-12-29T00:28:03.284Z"
+  },
+  "horde-a#3": {
+    "verdict": "REJECTED",
+    "notes": "one hand: a caught ball",
+    "at": "2026-12-29T00:28:03.550Z"
+  },
+  "horde-a#4": {
+    "verdict": "REJECTED",
+    "notes": "a standing boot on a star, no kick",
+    "at": "2026-12-29T00:28:03.850Z"
+  },
+  "horde-a#5": {
+    "verdict": "REJECTED",
+    "notes": "small star, the sole is dark",
+    "at": "2026-12-29T00:28:04.140Z"
+  },
+  "horde-a#6": {
+    "verdict": "REJECTED",
+    "notes": "patched boot with two sparks, muddled",
+    "at": "2026-12-29T00:28:04.299Z"
+  },
+  "horde-a#7": {
+    "verdict": "ACCEPTED",
+    "notes": "a boot kicking with a big yellow impact star: the kick that hurries a stack up",
+    "at": "2026-12-29T00:28:04.568Z"
+  },
+  "horde-a#8": {
+    "verdict": "ACCEPTED",
+    "notes": "a cracked pot with its cork popping, a green cloud and flies: a bomb that stinks",
+    "at": "2026-12-29T00:28:04.882Z"
+  },
+  "horde-a#9": {
+    "verdict": "REJECTED",
+    "notes": "no cork, the cloud is thin",
+    "at": "2026-12-29T00:28:05.098Z"
+  },
+  "horde-a#10": {
+    "verdict": "REJECTED",
+    "notes": "cloud like a head of lettuce",
+    "at": "2026-12-29T00:28:05.382Z"
+  },
+  "horde-a#11": {
+    "verdict": "REJECTED",
+    "notes": "thin smoke strings, busy stripes",
+    "at": "2026-12-29T00:28:05.637Z"
+  },
+  "horde-a#12": {
+    "verdict": "REJECTED",
+    "notes": "one goblin with two clubs, no mob",
+    "at": "2026-12-29T00:28:05.931Z"
+  },
+  "horde-a#13": {
+    "verdict": "REJECTED",
+    "notes": "the second goblin looks asleep",
+    "at": "2026-12-29T00:28:06.123Z"
+  },
+  "horde-a#14": {
+    "verdict": "ACCEPTED",
+    "notes": "goblins shouting shoulder to shoulder with a torch and a fist: a mob; apart from the feat's crossed pitchfork and torch",
+    "at": "2026-12-29T00:28:06.479Z"
+  },
+  "horde-a#15": {
+    "verdict": "REJECTED",
+    "notes": "one cheering goblin, no mob",
+    "at": "2026-12-29T00:28:06.915Z"
+  },
+  "horde-b#0": {
+    "verdict": "REJECTED",
+    "notes": "no sound waves; a snail shell",
+    "at": "2026-12-29T00:28:07.239Z"
+  },
+  "horde-b#1": {
+    "verdict": "REJECTED",
+    "notes": "no sound waves, small mouth",
+    "at": "2026-12-29T00:28:07.583Z"
+  },
+  "horde-b#2": {
+    "verdict": "REJECTED",
+    "notes": "thin waves and stray sparkles, a drinking horn",
+    "at": "2026-12-29T00:28:07.854Z"
+  },
+  "horde-b#3": {
+    "verdict": "ACCEPTED",
+    "notes": "a fat curled horn with iron bands and big red sound waves: loud; apart from Forced March's brass bugle",
+    "at": "2026-12-29T00:28:08.168Z"
+  },
+  "horde-b#4": {
+    "verdict": "ACCEPTED",
+    "notes": "a club smashing straight down into rocks in a red shock burst, light wood clear on dark",
+    "at": "2026-12-29T00:28:08.499Z"
+  },
+  "horde-b#5": {
+    "verdict": "REJECTED",
+    "notes": "dark club lost on the dark panel",
+    "at": "2026-12-29T00:28:08.743Z"
+  },
+  "horde-b#6": {
+    "verdict": "REJECTED",
+    "notes": "diagonal club with lightning zigzags, no blow",
+    "at": "2026-12-29T00:28:09.092Z"
+  },
+  "horde-b#7": {
+    "verdict": "REJECTED",
+    "notes": "no shock burst, dark and quiet",
+    "at": "2026-12-29T00:28:09.435Z"
+  },
+  "horde-b#8": {
+    "verdict": "ACCEPTED",
+    "notes": "a pink candy shooting off with yellow speed streaks: fast and sweet",
+    "at": "2026-12-29T00:28:09.749Z"
+  },
+  "horde-b#9": {
+    "verdict": "REJECTED",
+    "notes": "streaks too thin to read as speed",
+    "at": "2026-12-29T00:28:10.067Z"
+  },
+  "horde-b#10": {
+    "verdict": "REJECTED",
+    "notes": "a candy standing still among sparkles",
+    "at": "2026-12-29T00:28:10.493Z"
+  },
+  "horde-b#11": {
+    "verdict": "REJECTED",
+    "notes": "a plain candy, no speed",
+    "at": "2026-12-29T00:28:10.751Z"
+  },
+  "horde-b#12": {
+    "verdict": "REJECTED",
+    "notes": "toffee runs down like laces, no strings",
+    "at": "2026-12-29T00:28:10.974Z"
+  },
+  "horde-b#13": {
+    "verdict": "ACCEPTED",
+    "notes": "a buckled boot held in a toffee puddle by thick strings; the strings read at half size",
+    "at": "2026-12-29T00:28:11.231Z"
+  },
+  "horde-b#14": {
+    "verdict": "REJECTED",
+    "notes": "splashing mud, not sticky",
+    "at": "2026-12-29T00:28:11.514Z"
+  },
+  "horde-b#15": {
+    "verdict": "REJECTED",
+    "notes": "two boots, busy laces",
+    "at": "2026-12-29T00:28:11.814Z"
+  },
+  "candy-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "a wedge of cream cake with jam and a cherry in blue sparkles; the clearest wedge",
+    "at": "2026-12-29T00:28:12.131Z"
+  },
+  "candy-a#1": {
+    "verdict": "REJECTED",
+    "notes": "no cherry, a sandwich at half size",
+    "at": "2026-12-29T00:28:12.398Z"
+  },
+  "candy-a#2": {
+    "verdict": "REJECTED",
+    "notes": "dripping front hides the wedge",
+    "at": "2026-12-29T00:28:12.565Z"
+  },
+  "candy-a#3": {
+    "verdict": "REJECTED",
+    "notes": "no cherry, flat top",
+    "at": "2026-12-29T00:28:12.858Z"
+  },
+  "candy-a#4": {
+    "verdict": "ACCEPTED",
+    "notes": "a pink brain in an ice cube with icicles: says its name at 32 px",
+    "at": "2026-12-29T00:28:13.126Z"
+  },
+  "candy-a#5": {
+    "verdict": "REJECTED",
+    "notes": "round ice like a crystal ball, no icicles",
+    "at": "2026-12-29T00:28:13.364Z"
+  },
+  "candy-a#6": {
+    "verdict": "REJECTED",
+    "notes": "tall narrow block, small brain",
+    "at": "2026-12-29T00:28:13.802Z"
+  },
+  "candy-a#7": {
+    "verdict": "REJECTED",
+    "notes": "wide block, cracks cross the brain",
+    "at": "2026-12-29T00:28:14.106Z"
+  },
+  "candy-a#8": {
+    "verdict": "REJECTED",
+    "notes": "loose beads in a ring, nothing falls",
+    "at": "2026-12-29T00:28:14.467Z"
+  },
+  "candy-a#9": {
+    "verdict": "REJECTED",
+    "notes": "a clump of beads, off centre",
+    "at": "2026-12-29T00:28:14.794Z"
+  },
+  "candy-a#10": {
+    "verdict": "REJECTED",
+    "notes": "two loose groups of beads",
+    "at": "2026-12-29T00:28:15.121Z"
+  },
+  "candy-a#11": {
+    "verdict": "REJECTED",
+    "notes": "loose beads, nothing falls",
+    "at": "2026-12-29T00:28:15.442Z"
+  },
+  "candy-a#12": {
+    "verdict": "REJECTED",
+    "notes": "upright and awake, not crashed",
+    "at": "2026-12-29T00:28:15.779Z"
+  },
+  "candy-a#13": {
+    "verdict": "ACCEPTED",
+    "notes": "a glum half-asleep snail with a lollipop shell, its stick showing: slow and sweet",
+    "at": "2026-12-29T00:28:16.086Z"
+  },
+  "candy-a#14": {
+    "verdict": "REJECTED",
+    "notes": "no lollipop stick, a plain pink snail",
+    "at": "2026-12-29T00:28:16.360Z"
+  },
+  "candy-a#15": {
+    "verdict": "REJECTED",
+    "notes": "head tucked under, dark shell",
+    "at": "2026-12-29T00:28:16.626Z"
+  },
+  "candy-b#0": {
+    "verdict": "REJECTED",
+    "notes": "no blanket, a toy lying on its back",
+    "at": "2026-12-29T00:28:16.906Z"
+  },
+  "candy-b#1": {
+    "verdict": "ACCEPTED",
+    "notes": "a pink gummy bear asleep under a striped blanket on a big pillow, no letters; apart from Lullaby's moon",
+    "at": "2026-12-29T00:28:17.184Z"
+  },
+  "candy-b#2": {
+    "verdict": "REJECTED",
+    "notes": "no blanket, face hidden",
+    "at": "2026-12-29T00:28:17.550Z"
+  },
+  "candy-b#3": {
+    "verdict": "REJECTED",
+    "notes": "darker blanket covers most of the bear",
+    "at": "2026-12-29T00:28:17.959Z"
+  },
+  "candy-b#4": {
+    "verdict": "ACCEPTED",
+    "notes": "a yellow spark leaping between two brass balls on coils, level and clear",
+    "at": "2026-12-29T00:28:18.337Z"
+  },
+  "candy-b#5": {
+    "verdict": "REJECTED",
+    "notes": "two thin sparks make a ring",
+    "at": "2026-12-29T00:28:18.760Z"
+  },
+  "candy-b#6": {
+    "verdict": "REJECTED",
+    "notes": "spark broken into bits",
+    "at": "2026-12-29T00:28:19.003Z"
+  },
+  "candy-b#7": {
+    "verdict": "REJECTED",
+    "notes": "spark frays into splinters",
+    "at": "2026-12-29T00:28:19.305Z"
+  },
+  "candy-b#8": {
+    "verdict": "ACCEPTED",
+    "notes": "a riveted iron shield with a wrench on its brass bolt: plate being fitted; light rim holds it on dark",
+    "at": "2026-12-29T00:28:19.681Z"
+  },
+  "candy-b#9": {
+    "verdict": "REJECTED",
+    "notes": "left side sinks into the dark panel",
+    "at": "2026-12-29T00:28:19.939Z"
+  },
+  "candy-b#10": {
+    "verdict": "REJECTED",
+    "notes": "dull rim, wrench overhangs",
+    "at": "2026-12-29T00:28:20.173Z"
+  },
+  "candy-b#11": {
+    "verdict": "REJECTED",
+    "notes": "bolt half hidden, darkest rim",
+    "at": "2026-12-29T00:28:20.463Z"
+  },
+  "candy-b#12": {
+    "verdict": "ACCEPTED",
+    "notes": "two brass clockwork dwarfs with green caps, keys and guns, both faces and guns clear",
+    "at": "2026-12-29T00:28:20.764Z"
+  },
+  "candy-b#13": {
+    "verdict": "REJECTED",
+    "notes": "the front gunner's key hides the other",
+    "at": "2026-12-29T00:28:21.003Z"
+  },
+  "candy-b#14": {
+    "verdict": "REJECTED",
+    "notes": "guns cross, faces merge",
+    "at": "2026-12-29T00:28:21.280Z"
+  },
+  "candy-b#15": {
+    "verdict": "REJECTED",
+    "notes": "face left: summoned stacks stand on the caster's side facing right",
+    "at": "2026-12-29T00:28:21.603Z"
+  },
+  "forge-a#0": {
+    "verdict": "REJECTED",
+    "notes": "the fire is tiny: a gauge, not something overheating (redone as a boiler)",
+    "at": "2026-12-29T00:28:21.903Z"
+  },
+  "forge-a#1": {
+    "verdict": "REJECTED",
+    "notes": "the fire is tiny, one puff",
+    "at": "2026-12-29T00:28:22.224Z"
+  },
+  "forge-a#2": {
+    "verdict": "REJECTED",
+    "notes": "a handle like a mug",
+    "at": "2026-12-29T00:28:22.512Z"
+  },
+  "forge-a#3": {
+    "verdict": "REJECTED",
+    "notes": "needle at the low end",
+    "at": "2026-12-29T00:28:22.869Z"
+  },
+  "forge-a#4": {
+    "verdict": "REJECTED",
+    "notes": "short flame, ball at the muzzle",
+    "at": "2026-12-29T00:28:23.143Z"
+  },
+  "forge-a#5": {
+    "verdict": "REJECTED",
+    "notes": "no smoke, weaker shot than #7",
+    "at": "2026-12-29T00:28:23.420Z"
+  },
+  "forge-a#6": {
+    "verdict": "REJECTED",
+    "notes": "brown bands: not the Deepforge's green",
+    "at": "2026-12-29T00:28:23.777Z"
+  },
+  "forge-a#7": {
+    "verdict": "ACCEPTED",
+    "notes": "a green-banded brass cannon firing a black ball in a long flame; the longest shot line; apart from Opening Salvo's charcoal cannon",
+    "at": "2026-12-29T00:28:24.012Z"
+  },
+  "forge-a#8": {
+    "verdict": "REJECTED",
+    "notes": "a box fort, not a wall (redone)",
+    "at": "2026-12-29T00:28:24.362Z"
+  },
+  "forge-a#9": {
+    "verdict": "REJECTED",
+    "notes": "a brown box with a gold band (redone)",
+    "at": "2026-12-29T00:28:24.645Z"
+  },
+  "forge-a#10": {
+    "verdict": "REJECTED",
+    "notes": "a brown box with a gold band (redone)",
+    "at": "2026-12-29T00:28:24.898Z"
+  },
+  "forge-a#11": {
+    "verdict": "REJECTED",
+    "notes": "a brown box with a gold band (redone)",
+    "at": "2026-12-29T00:28:25.207Z"
+  },
+  "forge-a#12": {
+    "verdict": "REJECTED",
+    "notes": "three bolts for a spell that strikes four (redone)",
+    "at": "2026-12-29T00:28:25.499Z"
+  },
+  "forge-a#13": {
+    "verdict": "REJECTED",
+    "notes": "three bolts for a spell that strikes four (redone)",
+    "at": "2026-12-29T00:28:25.760Z"
+  },
+  "forge-a#14": {
+    "verdict": "REJECTED",
+    "notes": "three bolts for a spell that strikes four (redone)",
+    "at": "2026-12-29T00:28:26.042Z"
+  },
+  "forge-a#15": {
+    "verdict": "REJECTED",
+    "notes": "three bolts for a spell that strikes four (redone)",
+    "at": "2026-12-29T00:28:26.301Z"
+  },
+  "forge-b#0": {
+    "verdict": "REJECTED",
+    "notes": "smaller button than #1",
+    "at": "2026-12-29T00:28:26.560Z"
+  },
+  "forge-b#1": {
+    "verdict": "ACCEPTED",
+    "notes": "a huge red button on a brass box with warning stripes: do not press",
+    "at": "2026-12-29T00:28:26.888Z"
+  },
+  "forge-b#2": {
+    "verdict": "REJECTED",
+    "notes": "button tipped like a lid",
+    "at": "2026-12-29T00:28:27.195Z"
+  },
+  "forge-b#3": {
+    "verdict": "REJECTED",
+    "notes": "brass box busier than the button",
+    "at": "2026-12-29T00:28:27.534Z"
+  },
+  "forge-b#4": {
+    "verdict": "ACCEPTED",
+    "notes": "a round black rock glowing with lava cracks and little flames; apart from The Sky Falls' flaming tail",
+    "at": "2026-12-29T00:28:27.883Z"
+  },
+  "forge-b#5": {
+    "verdict": "REJECTED",
+    "notes": "a pile of stones, thin smoke",
+    "at": "2026-12-29T00:28:28.196Z"
+  },
+  "forge-b#6": {
+    "verdict": "REJECTED",
+    "notes": "a volcano, not a rock to throw",
+    "at": "2026-12-29T00:28:28.463Z"
+  },
+  "forge-b#7": {
+    "verdict": "REJECTED",
+    "notes": "holes like a cheese",
+    "at": "2026-12-29T00:28:28.812Z"
+  },
+  "forge-b#8": {
+    "verdict": "REJECTED",
+    "notes": "arrows stuck in it: the hide failed",
+    "at": "2026-12-29T00:28:29.079Z"
+  },
+  "forge-b#9": {
+    "verdict": "REJECTED",
+    "notes": "thin tail club, arrows fly off high",
+    "at": "2026-12-29T00:28:29.332Z"
+  },
+  "forge-b#10": {
+    "verdict": "REJECTED",
+    "notes": "one arrow, dark back",
+    "at": "2026-12-29T00:28:29.680Z"
+  },
+  "forge-b#11": {
+    "verdict": "ACCEPTED",
+    "notes": "an armoured ankylosaurus with two arrows snapping off its back: the hide that takes less",
+    "at": "2026-12-29T00:28:30.000Z"
+  },
+  "forge-b#12": {
+    "verdict": "REJECTED",
+    "notes": "the second raptor is only a tail and legs",
+    "at": "2026-12-29T00:28:30.195Z"
+  },
+  "forge-b#13": {
+    "verdict": "REJECTED",
+    "notes": "the second raptor hides behind the first",
+    "at": "2026-12-29T00:28:30.503Z"
+  },
+  "forge-b#14": {
+    "verdict": "REJECTED",
+    "notes": "two raptors but no orange crests",
+    "at": "2026-12-29T00:28:30.742Z"
+  },
+  "forge-b#15": {
+    "verdict": "REJECTED",
+    "notes": "feathers on the tails, crests small",
+    "at": "2026-12-29T00:28:30.965Z"
+  },
+  "lost-a#0": {
+    "verdict": "REJECTED",
+    "notes": "low crest, jaw half in shadow",
+    "at": "2026-12-29T00:28:31.219Z"
+  },
+  "lost-a#1": {
+    "verdict": "ACCEPTED",
+    "notes": "three red claw slashes ending in cream claws: savage and simple",
+    "at": "2026-12-29T00:28:31.392Z"
+  },
+  "lost-a#2": {
+    "verdict": "REJECTED",
+    "notes": "thin dark rim, lost on the dark panel",
+    "at": "2026-12-29T00:28:31.769Z"
+  },
+  "lost-a#3": {
+    "verdict": "REJECTED",
+    "notes": "the three merge into a wall of blue",
+    "at": "2026-12-29T00:28:32.002Z"
+  },
+  "lost-a#4": {
+    "verdict": "REJECTED",
+    "notes": "the same picture as The Sky Falls with a palm (redone)",
+    "at": "2026-12-29T00:28:32.249Z"
+  },
+  "lost-a#5": {
+    "verdict": "ACCEPTED",
+    "notes": "a T-Rex head with a tall orange crest roaring sound waves, jaws widest",
+    "at": "2026-12-29T00:28:32.493Z"
+  },
+  "lost-a#6": {
+    "verdict": "REJECTED",
+    "notes": "thinner slashes",
+    "at": "2026-12-29T00:28:32.863Z"
+  },
+  "lost-a#7": {
+    "verdict": "ACCEPTED",
+    "notes": "a black bubbling pit with a skull and ribs sunk in it; the light mud rim holds it on dark",
+    "at": "2026-12-29T00:28:33.132Z"
+  },
+  "lost-a#8": {
+    "verdict": "ACCEPTED",
+    "notes": "a triceratops charging head on out of a dust cloud, two more at its sides",
+    "at": "2026-12-29T00:28:33.373Z"
+  },
+  "lost-a#9": {
+    "verdict": "REJECTED",
+    "notes": "the same picture as The Sky Falls with a palm (redone)",
+    "at": "2026-12-29T00:28:33.619Z"
+  },
+  "lost-a#10": {
+    "verdict": "REJECTED",
+    "notes": "sound waves broken into splinters",
+    "at": "2026-12-29T00:28:33.806Z"
+  },
+  "lost-a#11": {
+    "verdict": "REJECTED",
+    "notes": "slashes run the other way, claws touch the edge",
+    "at": "2026-12-29T00:28:34.070Z"
+  },
+  "lost-a#12": {
+    "verdict": "REJECTED",
+    "notes": "ribs look like loose teeth",
+    "at": "2026-12-29T00:28:34.329Z"
+  },
+  "lost-a#13": {
+    "verdict": "REJECTED",
+    "notes": "five heads, a jumble at half size",
+    "at": "2026-12-29T00:28:34.623Z"
+  },
+  "lost-a#14": {
+    "verdict": "REJECTED",
+    "notes": "the same picture as The Sky Falls with a palm (redone)",
+    "at": "2026-12-29T00:28:35.010Z"
+  },
+  "lost-a#15": {
+    "verdict": "REJECTED",
+    "notes": "small crest, waves thinner than #5",
+    "at": "2026-12-29T00:28:35.275Z"
+  },
+  "reroll-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "a candyfloss cloud raining big coloured gumballs, some still in it; colours clear at 32 px",
+    "at": "2026-12-29T00:28:35.543Z"
+  },
+  "reroll-a#1": {
+    "verdict": "REJECTED",
+    "notes": "gumballs scattered over the cloud like berries",
+    "at": "2026-12-29T00:28:35.764Z"
+  },
+  "reroll-a#2": {
+    "verdict": "REJECTED",
+    "notes": "cloud too big, the hail is tiny",
+    "at": "2026-12-29T00:28:36.061Z"
+  },
+  "reroll-a#3": {
+    "verdict": "REJECTED",
+    "notes": "cloud too big, the hail is tiny",
+    "at": "2026-12-29T00:28:36.341Z"
+  },
+  "reroll-a#4": {
+    "verdict": "ACCEPTED",
+    "notes": "a long flat wall of riveted steel plates with battlements: a wall at a glance",
+    "at": "2026-12-29T00:28:36.655Z"
+  },
+  "reroll-a#5": {
+    "verdict": "REJECTED",
+    "notes": "rust makes it look old and weak",
+    "at": "2026-12-29T00:28:36.947Z"
+  },
+  "reroll-a#6": {
+    "verdict": "REJECTED",
+    "notes": "rust and dents, no brass rivets",
+    "at": "2026-12-29T00:28:37.486Z"
+  },
+  "reroll-a#7": {
+    "verdict": "REJECTED",
+    "notes": "rust, crooked foot",
+    "at": "2026-12-29T00:28:37.815Z"
+  },
+  "reroll-a#8": {
+    "verdict": "REJECTED",
+    "notes": "a camp fire round a stone",
+    "at": "2026-12-29T00:28:38.210Z"
+  },
+  "reroll-a#9": {
+    "verdict": "REJECTED",
+    "notes": "a fried egg of rock, no scale",
+    "at": "2026-12-29T00:28:38.595Z"
+  },
+  "reroll-a#10": {
+    "verdict": "REJECTED",
+    "notes": "lava blotches, no scale",
+    "at": "2026-12-29T00:28:39.037Z"
+  },
+  "reroll-a#11": {
+    "verdict": "REJECTED",
+    "notes": "a camp fire round a stone",
+    "at": "2026-12-29T00:28:39.316Z"
+  },
+  "reroll-a#12": {
+    "verdict": "REJECTED",
+    "notes": "three bolts again, thin",
+    "at": "2026-12-29T00:28:39.674Z"
+  },
+  "reroll-a#13": {
+    "verdict": "REJECTED",
+    "notes": "three bolts again, crowded in the middle",
+    "at": "2026-12-29T00:28:39.916Z"
+  },
+  "reroll-a#14": {
+    "verdict": "ACCEPTED",
+    "notes": "a dark cloud; its three bolts re-laid as four by recorded edits, one for each of the four stacks it strikes",
+    "at": "2026-12-29T00:28:40.432Z"
+  },
+  "reroll-a#15": {
+    "verdict": "REJECTED",
+    "notes": "three bolts again, uneven",
+    "at": "2026-12-29T00:28:40.971Z"
+  },
+  "reroll-b#0": {
+    "verdict": "ACCEPTED",
+    "notes": "a colossal glowing rock over a tiny jungle hill with palms and a dinosaur looking up: its size is the joke; apart from The Sky Falls' brown meteor",
+    "at": "2026-12-29T00:28:41.633Z"
+  },
+  "reroll-b#1": {
+    "verdict": "REJECTED",
+    "notes": "striped like a planet, tail longer than the rock",
+    "at": "2026-12-29T00:28:42.298Z"
+  },
+  "reroll-b#2": {
+    "verdict": "REJECTED",
+    "notes": "swirls like a lollipop",
+    "at": "2026-12-29T00:28:42.875Z"
+  },
+  "reroll-b#3": {
+    "verdict": "REJECTED",
+    "notes": "hill fills the square's foot, dinosaur lost on it",
+    "at": "2026-12-29T00:28:43.894Z"
+  },
+  "reroll-b#4": {
+    "verdict": "REJECTED",
+    "notes": "scene slides off to the right, flames in bits",
+    "at": "2026-12-29T00:28:45.101Z"
+  },
+  "reroll-b#5": {
+    "verdict": "REJECTED",
+    "notes": "crests as big as peacocks' tails",
+    "at": "2026-12-29T00:28:45.905Z"
+  },
+  "reroll-b#6": {
+    "verdict": "REJECTED",
+    "notes": "no crests",
+    "at": "2026-12-29T00:28:47.059Z"
+  },
+  "reroll-b#7": {
+    "verdict": "REJECTED",
+    "notes": "heads merge",
+    "at": "2026-12-29T00:28:48.386Z"
+  },
+  "reroll-b#8": {
+    "verdict": "ACCEPTED",
+    "notes": "two crested blue raptors side by side, both heads and jaws clear: the unit's own look",
+    "at": "2026-12-29T00:28:49.801Z"
+  },
+  "reroll-b#9": {
+    "verdict": "REJECTED",
+    "notes": "cool rim, small flames",
+    "at": "2026-12-29T00:28:51.097Z"
+  },
+  "reroll-b#10": {
+    "verdict": "REJECTED",
+    "notes": "a barrel with a camp fire, not hot itself",
+    "at": "2026-12-29T00:28:52.397Z"
+  },
+  "reroll-b#11": {
+    "verdict": "ACCEPTED",
+    "notes": "a boiler glowing red with splitting seams, fire on top, steam and a gauge",
+    "at": "2026-12-29T00:28:53.772Z"
+  },
+  "reroll-b#12": {
+    "verdict": "REJECTED",
+    "notes": "no fire round it: a red moon",
+    "at": "2026-12-29T00:28:55.936Z"
+  },
+  "reroll-b#13": {
+    "verdict": "REJECTED",
+    "notes": "a red pot with four torches, no steam",
+    "at": "2026-12-29T00:28:57.184Z"
+  },
+  "reroll-b#14": {
+    "verdict": "REJECTED",
+    "notes": "a red ball with two torches",
+    "at": "2026-12-29T00:28:57.971Z"
+  },
+  "reroll-b#15": {
+    "verdict": "REJECTED",
+    "notes": "a brass pot with a slit, not glowing",
+    "at": "2026-12-29T00:28:59.983Z"
+  }
+}

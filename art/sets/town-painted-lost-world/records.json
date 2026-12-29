@@ -212,5 +212,147 @@
         "height": 336
       }
     ]
+  },
+  "guild-5-a": {
+    "id": "guild-5-a",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "0e4ce733-ce6b-4033-a280-45c7366fae25",
+    "submittedAt": "2026-12-29T00:12:58.528Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/town-painted-style.txt",
+          "text": "Richly detailed painterly 16-bit pixel art with many tones and fine pixel clusters, like a classic 1990s fantasy strategy game town screen; warm golden low sun from the left, long soft shadows; no flat colour areas, no thick black outlines."
+        },
+        {
+          "source": "recipe subject",
+          "text": "One building alone: a giant carved wooden totem pole, the full height of the image, on a ring of round grey stones: five stacked fierce tyrannosaur heads of warm brown wood #9b6529 with cream teeth and glowing orange eyes, the top head much bigger with its jaws open and a bright orange glow inside; wide carved wooden wings spread from the middle of the pole, painted with orange #fe7500 and cream stripes; two big curved cream mammoth tusks at the foot; a tall crest of orange feathers on top. Seen from the front and slightly above, lit on the left, cool shade on the right. It stands on the bottom edge, its foot flat, no ground under it."
+        }
+      ],
+      "style_image": {
+        "source": "file art/refs/town-panorama/lost-world/guild-top.png sha256 5b43183c6af0839c42682e83cbc18505890fb5e4e7fcbccaa95430e701e2e479",
+        "usage": "copy the painterly brushwork, the materials, the light from the left, the thin dark outline and the pixel size; the new tower is taller and grander than this one"
+      },
+      "reference_images": [
+        {
+          "source": "file art/refs/town-panorama/lost-world/guild-family.png sha256 8fd15c7feb161efa817d0d98bbbb52ee28a1a150d518d8c33789e8f3aff42d72",
+          "usage": "the same Magic Guild at levels 1 to 4: draw the next, taller and grander level 5 of this tower, with the same materials, colours, light, viewing angle and pixel size"
+        }
+      ],
+      "image_size": {
+        "width": 76,
+        "height": 148
+      },
+      "no_background": true,
+      "seed": 30551,
+      "style_options": {
+        "color_palette": true,
+        "outline": true,
+        "detail": true,
+        "shading": true
+      },
+      "description": "Richly detailed painterly 16-bit pixel art with many tones and fine pixel clusters, like a classic 1990s fantasy strategy game town screen; warm golden low sun from the left, long soft shadows; no flat colour areas, no thick black outlines. One building alone: a giant carved wooden totem pole, the full height of the image, on a ring of round grey stones: five stacked fierce tyrannosaur heads of warm brown wood #9b6529 with cream teeth and glowing orange eyes, the top head much bigger with its jaws open and a bright orange glow inside; wide carved wooden wings spread from the middle of the pole, painted with orange #fe7500 and cream stripes; two big curved cream mammoth tusks at the foot; a tall crest of orange feathers on top. Seen from the front and slightly above, lit on the left, cool shade on the right. It stands on the bottom edge, its foot flat, no ground under it. Must not include: ground, grass, rock base, cast shadow, people, flag, text, frame, yellow roof."
+    },
+    "at": "2026-12-29T00:13:45.285Z",
+    "usageUsd": 0.08062596517139012,
+    "candidates": [
+      {
+        "file": "guild-5-a-0.png",
+        "sha256": "5d5a96c66b7e09e46be28a95dcb77448f907ad99d5a0f1869fc93cfd75400759",
+        "width": 76,
+        "height": 148
+      },
+      {
+        "file": "guild-5-a-1.png",
+        "sha256": "6dafa27622fa356925da23f3624a073afd1cae0216f9bcf6e799b6528f0846a4",
+        "width": 76,
+        "height": 148
+      },
+      {
+        "file": "guild-5-a-2.png",
+        "sha256": "2de7bf5da03c58764775abb675ccb7e8ae958dd4a52f9ca258556a59526d1257",
+        "width": 76,
+        "height": 148
+      },
+      {
+        "file": "guild-5-a-3.png",
+        "sha256": "759490f28460b0ed891bad24a9dcf6b6d24e63474318e7695428c934bd7c54e2",
+        "width": 76,
+        "height": 148
+      }
+    ]
+  },
+  "guild-5-b": {
+    "id": "guild-5-b",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "60d1eb87-2b0a-49bc-a189-8cc8ffc72103",
+    "submittedAt": "2026-12-29T00:14:50.557Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/town-painted-style.txt",
+          "text": "Richly detailed painterly 16-bit pixel art with many tones and fine pixel clusters, like a classic 1990s fantasy strategy game town screen; warm golden low sun from the left, long soft shadows; no flat colour areas, no thick black outlines."
+        },
+        {
+          "source": "recipe subject",
+          "text": "One building alone, whole, wide empty space all round it: a giant carved wooden totem pole on a ring of round grey stones: five stacked fierce tyrannosaur heads of warm brown wood #9b6529 with cream teeth and glowing orange eyes, the top head much bigger with its jaws open and a bright orange glow inside; two short carved wooden wings raised at the middle of the pole, their rounded feather tips complete, painted orange #fe7500 and cream; two big curved cream mammoth tusks at the foot; a complete fan of pointed orange feathers on top. Seen from the front and slightly above, lit on the left, cool shade on the right. It stands on the bottom edge, its foot flat, no ground under it."
+        }
+      ],
+      "style_image": {
+        "source": "file art/refs/town-panorama/lost-world/guild-top.png sha256 5b43183c6af0839c42682e83cbc18505890fb5e4e7fcbccaa95430e701e2e479",
+        "usage": "copy the painterly brushwork, the materials, the light from the left, the thin dark outline and the pixel size; the new tower is taller and grander than this one"
+      },
+      "reference_images": [
+        {
+          "source": "file art/refs/town-panorama/lost-world/guild-family.png sha256 8fd15c7feb161efa817d0d98bbbb52ee28a1a150d518d8c33789e8f3aff42d72",
+          "usage": "the same Magic Guild at levels 1 to 4: draw the next, taller and grander level 5 of this tower, with the same materials, colours, light, viewing angle and pixel size"
+        }
+      ],
+      "image_size": {
+        "width": 108,
+        "height": 152
+      },
+      "no_background": true,
+      "seed": 30552,
+      "style_options": {
+        "color_palette": true,
+        "outline": true,
+        "detail": true,
+        "shading": true
+      },
+      "description": "Richly detailed painterly 16-bit pixel art with many tones and fine pixel clusters, like a classic 1990s fantasy strategy game town screen; warm golden low sun from the left, long soft shadows; no flat colour areas, no thick black outlines. One building alone, whole, wide empty space all round it: a giant carved wooden totem pole on a ring of round grey stones: five stacked fierce tyrannosaur heads of warm brown wood #9b6529 with cream teeth and glowing orange eyes, the top head much bigger with its jaws open and a bright orange glow inside; two short carved wooden wings raised at the middle of the pole, their rounded feather tips complete, painted orange #fe7500 and cream; two big curved cream mammoth tusks at the foot; a complete fan of pointed orange feathers on top. Seen from the front and slightly above, lit on the left, cool shade on the right. It stands on the bottom edge, its foot flat, no ground under it. Must not include: ground, grass, rock base, cast shadow, people, flag, text, frame, yellow roof, cropped."
+    },
+    "at": "2026-12-29T00:15:48.195Z",
+    "usageUsd": 0.11525815100140042,
+    "candidates": [
+      {
+        "file": "guild-5-b-0.png",
+        "sha256": "4de22d6f6595b3cd56a6819b82e254eae4048ec3a442cead615826062d4635cf",
+        "width": 108,
+        "height": 152
+      },
+      {
+        "file": "guild-5-b-1.png",
+        "sha256": "9b53009627770f523b4a6898616d4041d8654fb77e4def0c04cfa1203a56a30a",
+        "width": 108,
+        "height": 152
+      },
+      {
+        "file": "guild-5-b-2.png",
+        "sha256": "ac17ba2090d1bae6b6cd4c5d3f2cef77ca4713ed04f0ee482c529890d17c2bcc",
+        "width": 108,
+        "height": 152
+      },
+      {
+        "file": "guild-5-b-3.png",
+        "sha256": "4fa529335c72f62e57ff0b2a594ccd67a391bd6a5a469f99943fad44e7c149f5",
+        "width": 108,
+        "height": 152
+      }
+    ]
   }
 }

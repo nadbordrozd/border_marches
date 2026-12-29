@@ -29,6 +29,7 @@ export const REALM_PANORAMA: PanoramaLayout = {
     "magic-guild-2": [41, 83],
     "magic-guild-3": [51, 105],
     "magic-guild-4": [52, 129],
+    "magic-guild-5": [68, 142],
     "village-hall": [79, 86],
     "town-hall": [87, 103],
     "city-hall": [93, 104],
@@ -77,7 +78,7 @@ export const REALM_PANORAMA: PanoramaLayout = {
     },
     {
       id: "guild",
-      stages: [1, 2, 3, 4].map((n) => ({
+      stages: [1, 2, 3, 4, 5].map((n) => ({
         building: `magic-guild-${n}`,
         sprite: `magic-guild-${n}`,
       })),

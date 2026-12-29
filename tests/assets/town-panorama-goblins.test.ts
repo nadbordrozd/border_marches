@@ -33,10 +33,13 @@ describe("Horde town panorama", () => {
         });
   });
 
-  it("grows the guild (capped at level 3), the fort and the hall", () => {
+  it("grows the guild to level 5, the fort and the hall", () => {
     // Repainted at 0.82 of the old sprites (bead bzc.278).
     const h = (s: string) => horde.sprites[s]![1];
-    expect([1, 2, 3].map((n) => h(`magic-guild-${n}`))).toEqual([50, 93, 105]);
+    // Levels 4 and 5 painted for the five-level guilds (bead bzc.305).
+    expect([1, 2, 3, 4, 5].map((n) => h(`magic-guild-${n}`))).toEqual([
+      50, 93, 105, 125, 150,
+    ]);
     expect(["stakes", "scrap-wall", "skull-tower"].map(h)).toEqual([
       44, 56, 105,
     ]);

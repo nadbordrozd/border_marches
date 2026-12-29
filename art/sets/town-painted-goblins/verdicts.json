@@ -28,5 +28,45 @@
     "verdict": "ACCEPTED",
     "notes": "land-a with every plot and road painted as rutted, cracked dust and a ring of broken sandstone for the market; the take has a cream margin (5 px left, 7 right, 2 below), cropped off in the output",
     "at": "2026-12-27T00:25:45.751Z"
+  },
+  "guild-4-a#2": {
+    "verdict": "ACCEPTED",
+    "notes": "level 3's crooked huts grown a storey, a green cauldron on a side platform, the bone charm branch kept on top; same boards, moss and light",
+    "at": "2026-12-29T00:16:05.380Z"
+  },
+  "guild-4-a#0": {
+    "verdict": "REJECTED",
+    "notes": "good, but the green flame on top is kept for level 5 and the scaffold is a tangle at native size",
+    "at": "2026-12-29T00:16:05.622Z"
+  },
+  "guild-4-a#1": {
+    "verdict": "REJECTED",
+    "notes": "a neat steep spire: reads as a finished top level, not level 4",
+    "at": "2026-12-29T00:16:05.841Z"
+  },
+  "guild-4-a#3": {
+    "verdict": "REJECTED",
+    "notes": "a big hut on a thin stem, top heavy; another silhouette than levels 2 and 3",
+    "at": "2026-12-29T00:16:06.080Z"
+  },
+  "guild-5-a#2": {
+    "verdict": "ACCEPTED",
+    "notes": "level 4 grown with a hut on stilts at each side and a horned cauldron of green fire on top; the lowest of the four, so the flame stays in the sky",
+    "at": "2026-12-29T00:17:13.180Z"
+  },
+  "guild-5-a#0": {
+    "verdict": "REJECTED",
+    "notes": "good, but five px taller (its flame leaves the view) and a hut on one side only",
+    "at": "2026-12-29T00:17:13.576Z"
+  },
+  "guild-5-a#1": {
+    "verdict": "REJECTED",
+    "notes": "tallest, its flame touches the canvas top; the cauldron is heavier than the tower",
+    "at": "2026-12-29T00:17:14.224Z"
+  },
+  "guild-5-a#3": {
+    "verdict": "REJECTED",
+    "notes": "grey smoke smothers the flame, right hut cut off by the canvas",
+    "at": "2026-12-29T00:17:14.758Z"
   }
 }

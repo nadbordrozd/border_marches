@@ -268,5 +268,75 @@
         "height": 336
       }
     ]
+  },
+  "guild-5-a": {
+    "id": "guild-5-a",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "f3b50ac1-5f1c-445c-a837-d200e4e917a7",
+    "submittedAt": "2026-12-29T00:10:37.215Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/town-painted-style.txt",
+          "text": "Richly detailed painterly 16-bit pixel art with many tones and fine pixel clusters, like a classic 1990s fantasy strategy game town screen; warm golden low sun from the left, long soft shadows; no flat colour areas, no thick black outlines."
+        },
+        {
+          "source": "recipe subject",
+          "text": "One building alone: a royal wizard tower, the Magic Guild at its last and grandest stage, five storeys of weathered cream limestone blocks #d8c9a3, the full height of the image. A broad base with two crenellated corner turrets and an arched door with an iron grille; a ring balcony; two smaller side turrets with pointed blue slate roofs half way up; a timber-framed top storey with warm lit windows; a tall steep blue slate spire #3d6fb0 crowned by a big shining gold star, a gold ring of stars circling the spire. Seen from the front and slightly above, lit walls on the left, cool shade on the right. It stands on the bottom edge, its foot flat, no ground under it."
+        }
+      ],
+      "style_image": {
+        "source": "file art/refs/town-panorama/humans/guild-top.png sha256 f745f3c241070d6dab7a2a6f401bc8abdbeed15ca45e878b41465453bc0b9862",
+        "usage": "copy the painterly brushwork, the materials, the light from the left, the thin dark outline and the pixel size; the new tower is taller and grander than this one"
+      },
+      "reference_images": [
+        {
+          "source": "file art/refs/town-panorama/humans/guild-family.png sha256 d7c8fcbbe0fc67fbcfd3c397dc2688bcdb3ded7fb6b17be6102cf8cd07fa4d7e",
+          "usage": "the same Magic Guild at levels 1 to 4: draw the next, taller and grander level 5 of this tower, with the same stone, roof, windows, light, viewing angle and pixel size"
+        }
+      ],
+      "image_size": {
+        "width": 72,
+        "height": 156
+      },
+      "no_background": true,
+      "seed": 30511,
+      "style_options": {
+        "color_palette": true,
+        "outline": true,
+        "detail": true,
+        "shading": true
+      },
+      "description": "Richly detailed painterly 16-bit pixel art with many tones and fine pixel clusters, like a classic 1990s fantasy strategy game town screen; warm golden low sun from the left, long soft shadows; no flat colour areas, no thick black outlines. One building alone: a royal wizard tower, the Magic Guild at its last and grandest stage, five storeys of weathered cream limestone blocks #d8c9a3, the full height of the image. A broad base with two crenellated corner turrets and an arched door with an iron grille; a ring balcony; two smaller side turrets with pointed blue slate roofs half way up; a timber-framed top storey with warm lit windows; a tall steep blue slate spire #3d6fb0 crowned by a big shining gold star, a gold ring of stars circling the spire. Seen from the front and slightly above, lit walls on the left, cool shade on the right. It stands on the bottom edge, its foot flat, no ground under it. Must not include: ground, grass, rock base, pedestal, cast shadow, people, flag, banner, text, frame."
+    },
+    "at": "2026-12-29T00:11:23.730Z",
+    "candidates": [
+      {
+        "file": "guild-5-a-0.png",
+        "sha256": "acfaa6324d8a8a3654a2709707f25b8be9e5214e9067d6433974eacc436c013f",
+        "width": 72,
+        "height": 156
+      },
+      {
+        "file": "guild-5-a-1.png",
+        "sha256": "49b17a2a4851152912ecd0072d81a080b209fbc7993fb32f0538ceeaadcdfa4c",
+        "width": 72,
+        "height": 156
+      },
+      {
+        "file": "guild-5-a-2.png",
+        "sha256": "7d57d1dc3b5569e69566cec052616a8a14d6b98ab6d3f6832754768ccdcc71a0",
+        "width": 72,
+        "height": 156
+      },
+      {
+        "file": "guild-5-a-3.png",
+        "sha256": "05a79b8ff1582d58074d8fe7d4fdfde973a0217663938e1b60395066d62402e8",
+        "width": 72,
+        "height": 156
+      }
+    ]
   }
 }

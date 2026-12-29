@@ -36,6 +36,16 @@
     "coldStyle": {
       "file": "art/refs/town-panorama/dwarves/style.png",
       "usage": "The painting style to match: brushwork, snow texture, craggy rock shading, colours and light. Not its layout"
+    },
+    "guildFamily": [
+      {
+        "file": "art/refs/town-panorama/dwarves/guild-family.png",
+        "usage": "the same Magic Guild at levels 1 to 4: draw the next, taller and grander level 5 of this tower, with the same materials, colours, light, viewing angle and pixel size"
+      }
+    ],
+    "guildTop": {
+      "file": "art/refs/town-panorama/dwarves/guild-top.png",
+      "usage": "copy the painterly brushwork, the materials, the light from the left, the thin dark outline and the pixel size; the new tower is taller and grander than this one"
     }
   },
   "defaults": {
@@ -113,6 +123,22 @@
       "seed": 28012,
       "edit": "@sheet2",
       "subject": "@forgeBuild"
+    },
+    {
+      "id": "guild-5-a",
+      "concept": "MAGIC GUILD level 5: the lightning coil tower grown taller and grander (bead bzc.305)",
+      "endpoint": "generate-image-v2",
+      "width": 76,
+      "height": 168,
+      "seed": 30541,
+      "fragments": [
+        "town-painted-style-dusk"
+      ],
+      "noBackground": true,
+      "references": "@guildFamily",
+      "styleImage": "@guildTop",
+      "subject": "One building alone: a mighty dwarven lightning tower, the full height of the image: a broad stepped base of big pale granite blocks with iron bands and a round furnace door glowing orange; a thick central column of polished copper coils #c7683a between granite rings; two shorter copper coil pillars beside it, each with a brass ball on top, joined to the column by brass pipes; a big verdigris green copper dome #3aa38f with rivets; on the dome a tall brass mast with a great shining brass ball, crackling with pale blue-white lightning that leaps down to the two side balls. Seen from the front and slightly above, lit on the left, cool shade on the right. It stands on the bottom edge, its foot flat, no ground under it.",
+      "negative": "ground, grass, rock base, cast shadow, people, flag, text, frame, yellow roof"
     }
   ],
   "outputs": [
@@ -904,6 +930,248 @@
       ],
       "width": 51,
       "height": 91
+    },
+    {
+      "path": "public/assets/towns/panorama/dwarves/magic-guild-5.png",
+      "from": "guild-5-a#0",
+      "steps": [
+        {
+          "op": "trim"
+        },
+        {
+          "op": "pad",
+          "width": 78,
+          "height": 160,
+          "anchor": "bottom"
+        },
+        {
+          "op": "edits",
+          "pixels": [
+            [
+              0,
+              135,
+              "#26232b"
+            ],
+            [
+              77,
+              135,
+              "#1d1b26"
+            ],
+            [
+              0,
+              136,
+              "#26232b"
+            ],
+            [
+              77,
+              136,
+              "#1d1b26"
+            ],
+            [
+              0,
+              137,
+              "#26232b"
+            ],
+            [
+              77,
+              137,
+              "#1d1b26"
+            ],
+            [
+              0,
+              138,
+              "#26232b"
+            ],
+            [
+              77,
+              138,
+              "#1d1b26"
+            ],
+            [
+              0,
+              139,
+              "#26232b"
+            ],
+            [
+              77,
+              139,
+              "#1d1b26"
+            ],
+            [
+              0,
+              140,
+              "#26232b"
+            ],
+            [
+              77,
+              140,
+              "#1d1b26"
+            ],
+            [
+              0,
+              141,
+              "#26232b"
+            ],
+            [
+              77,
+              141,
+              "#1d1b26"
+            ],
+            [
+              0,
+              142,
+              "#26232b"
+            ],
+            [
+              77,
+              142,
+              "#1d1b26"
+            ],
+            [
+              0,
+              143,
+              "#26232b"
+            ],
+            [
+              77,
+              143,
+              "#1d1b26"
+            ],
+            [
+              0,
+              144,
+              "#26232b"
+            ],
+            [
+              77,
+              144,
+              "#1d1b26"
+            ],
+            [
+              0,
+              145,
+              "#26232b"
+            ],
+            [
+              77,
+              145,
+              "#1d1b26"
+            ],
+            [
+              0,
+              146,
+              "#26232b"
+            ],
+            [
+              77,
+              146,
+              "#1d1b26"
+            ],
+            [
+              0,
+              147,
+              "#26232b"
+            ],
+            [
+              77,
+              147,
+              "#1d1b26"
+            ],
+            [
+              0,
+              148,
+              "#26232b"
+            ],
+            [
+              77,
+              148,
+              "#1d1b26"
+            ],
+            [
+              0,
+              149,
+              "#26232b"
+            ],
+            [
+              77,
+              149,
+              "#1d1b26"
+            ],
+            [
+              0,
+              150,
+              "#26232b"
+            ],
+            [
+              77,
+              150,
+              "#1d1b26"
+            ],
+            [
+              0,
+              151,
+              "#26232b"
+            ],
+            [
+              77,
+              151,
+              "#1d1b26"
+            ],
+            [
+              0,
+              152,
+              "#26232b"
+            ],
+            [
+              77,
+              152,
+              "#1d1b26"
+            ],
+            [
+              0,
+              153,
+              "#26232b"
+            ],
+            [
+              77,
+              153,
+              "#1d1b26"
+            ],
+            [
+              0,
+              154,
+              "#26232b"
+            ],
+            [
+              77,
+              154,
+              "#1d1b26"
+            ],
+            [
+              0,
+              155,
+              "#26232b"
+            ],
+            [
+              77,
+              155,
+              "#1d1b26"
+            ],
+            [
+              0,
+              156,
+              "#26232b"
+            ],
+            [
+              77,
+              156,
+              "#1d1b26"
+            ]
+          ]
+        }
+      ],
+      "width": 78,
+      "height": 160
     },
     {
       "path": "public/assets/towns/panorama/dwarves/ironbound-wall.png",

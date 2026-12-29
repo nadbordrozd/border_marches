@@ -495,6 +495,28 @@ it 15 px lower than the plot rows suggest.
    (`tests/assets/town-panorama.test.ts` has the Realm's checks). Check with
    `town-panorama-mockup.mjs` (it draws the shadows too), then on the screen.
 
+### A new level of a painted building (bzc.305)
+
+The Magic Guild has five painted levels in every town (Horde 4 and 5, and 5
+for the Realm, Candy, Deepforge and Lost World were added; the Restless had
+theirs). One building does not need a sheet:
+
+- `generate-image-v2` at the sprite's own size (about 72 x 156, 4 takes,
+  US$0.08), no background, fragment: the town's painted style alone. The
+  painted family in a row (`art/refs/town-panorama/<f>/guild-family.png`) is
+  the reference ("draw the next, taller and grander level"), the highest
+  level the style image (`guild-top.png`). For two new levels, accept the
+  first and use it as the reference of the second.
+- Ask for one or two new parts that change the silhouette (side turrets, coil
+  pillars, wings, a cauldron): height alone hardly shows in the town.
+- Leave the canvas 20 px wider than the building: anything wide (wings, side
+  turrets) is otherwise cut off straight at the edge. The Deepforge's base
+  ends at the canvas edge and got its outline by `pad` and `edits`.
+- Stand every take on its plot in the full town before choosing. Its top must
+  stay 12 px under the land's top edge, or a wide window cuts it
+  (`node tests/ui/town-check.mjs --part=towns` checks the running town).
+- A level the rules cannot build yet may be in the layout: it is not shown.
+
 ### The view
 
 `townPanoramaView` (`src/ui/town-panorama.ts`, `town-panorama.css`) covers its

@@ -31,6 +31,8 @@ export const HORDE_PANORAMA: PanoramaLayout = {
     "magic-guild-1": [34, 50],
     "magic-guild-2": [48, 93],
     "magic-guild-3": [48, 105],
+    "magic-guild-4": [52, 125],
+    "magic-guild-5": [84, 150],
     marketplace: [67, 50],
     "resource-silo": [60, 65],
     tavern: [67, 66],
@@ -82,7 +84,7 @@ export const HORDE_PANORAMA: PanoramaLayout = {
     },
     {
       id: "guild",
-      stages: [1, 2, 3].map((n) => ({
+      stages: [1, 2, 3, 4, 5].map((n) => ({
         building: `magic-guild-${n}`,
         sprite: `magic-guild-${n}`,
       })),

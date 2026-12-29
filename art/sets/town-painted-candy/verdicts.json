@@ -33,5 +33,25 @@
     "verdict": "REJECTED",
     "notes": "identical to candidate 0",
     "at": "2026-12-27T00:25:30.957Z"
+  },
+  "guild-5-a#1": {
+    "verdict": "ACCEPTED",
+    "notes": "macarons with lit windows, sugar-glass balcony, two macaron turrets and a big star in a pink and mint swirl; whole at the edges",
+    "at": "2026-12-29T00:17:15.136Z"
+  },
+  "guild-5-a#0": {
+    "verdict": "REJECTED",
+    "notes": "tilted, unlit sugar-glass storey that reads as a glitch; loose sparkles",
+    "at": "2026-12-29T00:17:15.611Z"
+  },
+  "guild-5-a#2": {
+    "verdict": "REJECTED",
+    "notes": "turrets cut off at both canvas edges, a snowflake instead of the star",
+    "at": "2026-12-29T00:17:16.055Z"
+  },
+  "guild-5-a#3": {
+    "verdict": "REJECTED",
+    "notes": "turrets cut off at both canvas edges, flags on them",
+    "at": "2026-12-29T00:17:16.569Z"
   }
 }

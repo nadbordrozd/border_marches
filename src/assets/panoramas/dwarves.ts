@@ -34,6 +34,7 @@ export const DEEPFORGE_PANORAMA: PanoramaLayout = {
     "magic-guild-2": [51, 91],
     "magic-guild-3": [52, 117],
     "magic-guild-4": [46, 147],
+    "magic-guild-5": [78, 160],
     marketplace: [66, 51],
     "resource-silo": [51, 61],
     tavern: [61, 66],
@@ -92,7 +93,7 @@ export const DEEPFORGE_PANORAMA: PanoramaLayout = {
     },
     {
       id: "guild",
-      stages: [1, 2, 3, 4].map((n) => ({
+      stages: [1, 2, 3, 4, 5].map((n) => ({
         building: `magic-guild-${n}`,
         sprite: `magic-guild-${n}`,
       })),

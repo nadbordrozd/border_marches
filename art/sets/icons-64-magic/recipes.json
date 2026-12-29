@@ -1,0 +1,492 @@
+{
+  "set": "icons-64-magic",
+  "bead": "border_marches-bzc.305",
+  "class": "icons",
+  "exploration": false,
+  "_doc": "One 64 x 64 page icon for each of the 45 new spells of the factions' own spellbooks (bead bzc.305, docs/art/classes/icons.md 'Faction spells'). The stable recipe of icons-64-spells: generate-image-v2 at native size, 16 candidates a call, up to 5 subjects a call, the accepted 64 px pickup chest as style image. Recipes are never edited after generation: add a new id (new seed) instead.",
+  "shared": {
+    "styleChest": {
+      "file": "art/masters/big-pickups/treasures-a-0.png",
+      "usage": "copy only the thick black outline, the pixel size, the chunky shapes, the flat shading with one shadow tone and one highlight and the slightly-from-above front viewing angle; not the subject, not the colours and not the layout"
+    },
+    "styleOpts": {
+      "color_palette": false,
+      "outline": true,
+      "detail": true,
+      "shading": true
+    }
+  },
+  "defaults": {
+    "endpoint": "generate-image-v2",
+    "fragments": [
+      "style",
+      "light-south-west",
+      "class-icon-64"
+    ],
+    "noBackground": true,
+    "styleImage": "@styleChest",
+    "styleOptions": "@styleOpts"
+  },
+  "recipes": [
+    {
+      "id": "sample-a",
+      "concept": "SPELLS (gingerbread-guard boom-barrel shining-armour up-again)",
+      "width": 64,
+      "height": 64,
+      "seed": 30501,
+      "covers": [
+        "gingerbread-guard",
+        "boom-barrel",
+        "shining-armour",
+        "up-again"
+      ],
+      "subject": "Subject: the visible effect of one magic spell, drawn as one chunky thing, each image a different one of these 4 things, each about equally often: (1) two cheerful brown #b5622e gingerbread men side by side with white icing trim and candy buttons, each holding a red and white candy-cane spear; (2) a fat red #d9472b wooden gunpowder barrel with dark iron hoops bursting open in an orange and yellow explosion, staves flying, its fuse sparking; (3) a gleaming polished steel breastplate with gold trim and shoulder plates and a blue #3f7fd9 gem, big white star sparkles on it; (4) a cheerful bone-white skeleton climbing up out of a mound of brown earth, one bony arm raised high, small plum #8a63b8 sparkles."
+    },
+    {
+      "id": "realm-a",
+      "concept": "SPELLS (hold-the-line charge royal-volley royal-pardon)",
+      "width": 64,
+      "height": 64,
+      "seed": 30502,
+      "covers": [
+        "hold-the-line",
+        "charge",
+        "royal-volley",
+        "royal-pardon"
+      ],
+      "subject": "Subject: the visible effect of one magic spell, drawn as one chunky thing, each image a different one of these 4 things, each about equally often: (1) one tall blue #3f7fd9 kite shield with a gold rim planted upright, three long steel-tipped wooden spears bristling out from behind it in a fan; (2) the head of a white warhorse in steel head armour with a red plume, galloping to the right, a red and white striped lance levelled beside it, speed lines behind; (3) a dense volley of six fat arrows with red #d9472b feathers and steel heads raining down steeply from the top left to the bottom right; (4) a pair of broken open iron shackles with a snapped chain, a golden royal crown above them, green #4caf50 healing sparkles all round."
+    },
+    {
+      "id": "realm-b",
+      "concept": "SPELLS (reinforcements miracle-at-dawn grave-chill blood-thirst)",
+      "width": 64,
+      "height": 64,
+      "seed": 30503,
+      "covers": [
+        "reinforcements",
+        "miracle-at-dawn",
+        "grave-chill",
+        "blood-thirst"
+      ],
+      "subject": "Subject: the visible effect of one magic spell, drawn as one chunky thing, each image a different one of these 4 things, each about equally often: (1) two little squires in round steel helmets and red tunics marching side by side, each with a red shield with a gold cross and a short sword; (2) a big golden sun half risen with broad bright rays, a golden goblet in front of it overflowing with shining green #4caf50 and gold light; (3) a brown leather boot frozen solid in a jagged chunk of pale blue ice, gripped from below by a bony skeleton hand, icicles hanging; (4) a wide open vampire mouth with red lips and two long white fangs, big drops of red blood dripping from the fangs."
+    },
+    {
+      "id": "restless-a",
+      "concept": "SPELLS (terror plague deaths-door the-long-night)",
+      "width": 64,
+      "height": 64,
+      "seed": 30504,
+      "covers": [
+        "terror",
+        "plague",
+        "deaths-door",
+        "the-long-night"
+      ],
+      "subject": "Subject: the visible effect of one magic spell, drawn as one chunky thing, each image a different one of these 4 things, each about equally often: (1) a huge pale lilac screaming ghost with hollow black eyes and a gaping black mouth, both clawed hands raised to scare; (2) a bone-white plague doctor mask with a long curved beak and round green glass eyes, a sickly green cloud with two black flies curling round it; (3) an arched heavy plum #8a63b8 wooden door with a bone skull knocker, standing ajar, eerie bright green light pouring out and a skeleton hand pulling it open; (4) an enormous blood-red full moon with three black bats flying across it, a wisp of plum #8a63b8 cloud in front."
+    },
+    {
+      "id": "horde-a",
+      "concept": "SPELLS (big-rock hurry-up stink-bomb mob-rule)",
+      "width": 64,
+      "height": 64,
+      "seed": 30505,
+      "covers": [
+        "big-rock",
+        "hurry-up",
+        "stink-bomb",
+        "mob-rule"
+      ],
+      "subject": "Subject: the visible effect of one magic spell, drawn as one chunky thing, each image a different one of these 4 things, each about equally often: (1) two green goblin hands heaving up one enormous lumpy grey boulder, about to throw it; (2) a big brown leather boot giving a hard kick to the right, a yellow impact star at its toe and speed lines behind it; (3) a round cracked clay pot with a cork popping out, thick swirling green stink clouds pouring from it, two black flies; (4) three angry shouting green goblins packed shoulder to shoulder, shaking a club, a torch and a fist in the air."
+    },
+    {
+      "id": "horde-b",
+      "concept": "SPELLS (big-loud-horn smash-everything sugar-rush sticky-toffee)",
+      "width": 64,
+      "height": 64,
+      "seed": 30506,
+      "covers": [
+        "big-loud-horn",
+        "smash-everything",
+        "sugar-rush",
+        "sticky-toffee"
+      ],
+      "subject": "Subject: the visible effect of one magic spell, drawn as one chunky thing, each image a different one of these 4 things, each about equally often: (1) a gigantic curled brown and cream ram's horn war horn with iron bands, blaring, big red #d9472b sound waves bursting from its mouth; (2) an enormous wooden club studded with iron spikes smashing straight down, chunks of grey stone and a red #d9472b shock burst flying up from the blow; (3) a big round pink candy in a twisted wrapper shooting to the right like a rocket, a trail of yellow speed streaks and sugar sparkles behind it; (4) a brown boot pulled upward but stuck fast in a puddle of glossy golden-brown toffee, thick toffee strings stretching from its sole."
+    },
+    {
+      "id": "candy-a",
+      "concept": "SPELLS (slice-of-cake brain-freeze gumball-hail sugar-crash)",
+      "width": 64,
+      "height": 64,
+      "seed": 30507,
+      "covers": [
+        "slice-of-cake",
+        "brain-freeze",
+        "gumball-hail",
+        "sugar-crash"
+      ],
+      "subject": "Subject: the visible effect of one magic spell, drawn as one chunky thing, each image a different one of these 4 things, each about equally often: (1) a fat triangular slice of cream layer cake with strawberry jam, white icing and a red cherry on top, blue #3f7fd9 sparkles round it; (2) a pink cartoon brain frozen inside a jagged block of pale blue ice, frost and icicles on it; (3) seven big shiny gumballs in red, blue, yellow, green and pink falling fast from the top, white motion streaks above them; (4) a sad drooping snail with half-closed sleepy eyes, its shell a big pink and white swirl lollipop."
+    },
+    {
+      "id": "candy-b",
+      "concept": "SPELLS (nap-time chain-spark plate-up clockwork-gunners)",
+      "width": 64,
+      "height": 64,
+      "seed": 30508,
+      "covers": [
+        "nap-time",
+        "chain-spark",
+        "plate-up",
+        "clockwork-gunners"
+      ],
+      "subject": "Subject: the visible effect of one magic spell, drawn as one chunky thing, each image a different one of these 4 things, each about equally often: (1) a fat pink gummy bear fast asleep on a big white pillow, tucked under a pale blue striped blanket; (2) two shiny brass balls on short copper coils, one big jagged yellow electric spark leaping between them; (3) a thick six-sided dark iron #4a4f57 shield plate with big brass rivets round its rim, a steel wrench tightening a big brass bolt in its middle; (4) two sturdy little brass clockwork dwarf robots side by side with green caps and wind-up keys on their backs, each aiming a brass rivet gun."
+    },
+    {
+      "id": "forge-a",
+      "concept": "SPELLS (overheat cannon-shot iron-wall thunderhead)",
+      "width": 64,
+      "height": 64,
+      "seed": 30509,
+      "covers": [
+        "overheat",
+        "cannon-shot",
+        "iron-wall",
+        "thunderhead"
+      ],
+      "subject": "Subject: the visible effect of one magic spell, drawn as one chunky thing, each image a different one of these 4 things, each about equally often: (1) a round brass pressure gauge, its needle deep in the red zone, the glass cracking, white steam jets and orange flames bursting from its sides; (2) a fat short brass cannon barrel with green copper bands firing to the right, a black cannonball flying out in a long straight orange flame; (3) a wide thick wall of riveted dark iron plates with square battlements on top and brass bands across it; (4) a towering dark blue-grey thundercloud with four thick yellow lightning bolts striking down from it side by side."
+    },
+    {
+      "id": "forge-b",
+      "concept": "SPELLS (the-big-red-button hot-rock thick-hide call-the-pack)",
+      "width": 64,
+      "height": 64,
+      "seed": 30510,
+      "covers": [
+        "the-big-red-button",
+        "hot-rock",
+        "thick-hide",
+        "call-the-pack"
+      ],
+      "subject": "Subject: the visible effect of one magic spell, drawn as one chunky thing, each image a different one of these 4 things, each about equally often: (1) a huge shiny red push button on a chunky brass box with black and yellow warning stripes round its edge; (2) one round lumpy black rock glowing with bright orange lava cracks, little flames and a curl of smoke on top; (3) a stocky brown ankylosaurus with bony armour plates and spikes on its back, two arrows snapping in half against its hide; (4) two blue raptors with orange feather crests and orange stripes running side by side to the right, jaws open."
+    },
+    {
+      "id": "lost-a",
+      "concept": "SPELLS (roar blood-frenzy tar-pit trample the-big-one)",
+      "width": 64,
+      "height": 64,
+      "seed": 30512,
+      "covers": [
+        "roar",
+        "blood-frenzy",
+        "tar-pit",
+        "trample",
+        "the-big-one"
+      ],
+      "subject": "Subject: the visible effect of one magic spell, drawn as one chunky thing, each image a different one of these 5 things, each about equally often: (1) the head of a blue tyrannosaurus with an orange crest roaring to the right, jaws wide open, bold white and orange sound waves bursting out; (2) three huge parallel bright red #d9472b claw slashes, drops flying, a sharp cream dinosaur claw at the end of each; (3) a round pool of glossy black tar with a brown muddy rim, big bubbles popping, a cream dinosaur skull and ribs half sunk in it; (4) a charging blue triceratops with an orange-edged frill seen head on, horns lowered, two more behind it, a big brown dust cloud; (5) a gigantic burning meteor smashing into the ground, a ring of orange fire and flying rocks round it, one tiny palm tree beside it."
+    },
+    {
+      "id": "reroll-a",
+      "concept": "SPELLS again (gumball-hail iron-wall the-big-one thunderhead)",
+      "width": 64,
+      "height": 64,
+      "seed": 30513,
+      "covers": [
+        "gumball-hail",
+        "iron-wall",
+        "the-big-one",
+        "thunderhead"
+      ],
+      "subject": "Subject: the visible effect of one magic spell, drawn as one chunky thing, each image a different one of these 4 things, each about equally often: (1) a fluffy pink candyfloss cloud with big shiny red, blue, yellow and green gumballs hailing down out of it, white streaks above each ball; (2) a long straight wall seen from the front, three wide riveted steel-grey iron plates side by side with brass rivets, square battlements along the top; a flat wall, not a box, not a tower; (3) a giant glowing crater of cracked earth, a colossal round rock buried half deep in the middle of it, a ring of tall orange and yellow flames all round the rim; (4) a dark blue-grey thundercloud with exactly four thick yellow lightning bolts striking down from it in a row, spread wide apart."
+    },
+    {
+      "id": "reroll-b",
+      "concept": "SPELLS again (the-big-one call-the-pack overheat)",
+      "width": 64,
+      "height": 64,
+      "seed": 30514,
+      "covers": [
+        "the-big-one",
+        "call-the-pack",
+        "overheat"
+      ],
+      "subject": "Subject: the visible effect of one magic spell, drawn as one chunky thing, each image a different one of these 3 things, each about equally often: (1) a colossal round falling asteroid seen head on, glowing red and orange with white-hot cracks and a rim of fire, so huge it fills the sky, hanging right over a tiny green jungle hill with three tiny palm trees and one tiny blue long-necked dinosaur looking up at it; (2) two blue raptors with big orange feather crests on their heads and orange stripes, standing side by side a little apart, both facing right, jaws open, heads clear of each other; (3) a fat riveted brass boiler glowing red-hot in the middle, its seams splitting, orange flames and white steam bursting out of every side, a small gauge with its needle in the red."
+    }
+  ],
+  "outputs": [
+    {
+      "path": "public/assets/icons/spells-64/gingerbread-guard.png",
+      "from": "sample-a#1",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/spells-64/boom-barrel.png",
+      "from": "sample-a#6",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/spells-64/shining-armour.png",
+      "from": "sample-a#10",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/spells-64/up-again.png",
+      "from": "sample-a#14",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/spells-64/hold-the-line.png",
+      "from": "realm-a#0",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/spells-64/charge.png",
+      "from": "realm-a#7",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/spells-64/royal-volley.png",
+      "from": "realm-a#8",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/spells-64/royal-pardon.png",
+      "from": "realm-a#13",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/spells-64/reinforcements.png",
+      "from": "realm-b#0",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/spells-64/miracle-at-dawn.png",
+      "from": "realm-b#7",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/spells-64/grave-chill.png",
+      "from": "realm-b#10",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/spells-64/blood-thirst.png",
+      "from": "realm-b#12",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/spells-64/terror.png",
+      "from": "restless-a#0",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/spells-64/plague.png",
+      "from": "restless-a#4",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/spells-64/deaths-door.png",
+      "from": "restless-a#10",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/spells-64/the-long-night.png",
+      "from": "restless-a#12",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/spells-64/big-rock.png",
+      "from": "horde-a#0",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/spells-64/hurry-up.png",
+      "from": "horde-a#7",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/spells-64/stink-bomb.png",
+      "from": "horde-a#8",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/spells-64/mob-rule.png",
+      "from": "horde-a#14",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/spells-64/big-loud-horn.png",
+      "from": "horde-b#3",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/spells-64/smash-everything.png",
+      "from": "horde-b#4",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/spells-64/sugar-rush.png",
+      "from": "horde-b#8",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/spells-64/sticky-toffee.png",
+      "from": "horde-b#13",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/spells-64/slice-of-cake.png",
+      "from": "candy-a#0",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/spells-64/brain-freeze.png",
+      "from": "candy-a#4",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/spells-64/sugar-crash.png",
+      "from": "candy-a#13",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/spells-64/nap-time.png",
+      "from": "candy-b#1",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/spells-64/chain-spark.png",
+      "from": "candy-b#4",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/spells-64/plate-up.png",
+      "from": "candy-b#8",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/spells-64/clockwork-gunners.png",
+      "from": "candy-b#12",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/spells-64/cannon-shot.png",
+      "from": "forge-a#7",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/spells-64/the-big-red-button.png",
+      "from": "forge-b#1",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/spells-64/hot-rock.png",
+      "from": "forge-b#4",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/spells-64/thick-hide.png",
+      "from": "forge-b#11",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/spells-64/blood-frenzy.png",
+      "from": "lost-a#1",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/spells-64/roar.png",
+      "from": "lost-a#5",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/spells-64/tar-pit.png",
+      "from": "lost-a#7",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/spells-64/trample.png",
+      "from": "lost-a#8",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/spells-64/gumball-hail.png",
+      "from": "reroll-a#0",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/spells-64/iron-wall.png",
+      "from": "reroll-a#4",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/spells-64/thunderhead.png",
+      "from": "reroll-a#14",
+      "steps": [
+        {
+          "op": "edits",
+          "pixels": [[7,35,"#0b0b14"],[8,35,"#0b0b14"],[9,35,"#0b0b14"],[10,35,"#0b0b14"],[11,35,"#0b0b14"],[12,35,"#0b0b14"],[13,35,"transparent"],[14,35,"transparent"],[15,35,"transparent"],[16,35,"transparent"],[17,35,"transparent"],[18,35,"transparent"],[19,35,"#0b0b14"],[20,35,"#0b0b14"],[21,35,"#0b0b14"],[26,35,"#0b0b14"],[27,35,"#0b0b14"],[28,35,"#0b0b14"],[29,35,"#0b0b14"],[30,35,"#0b0b14"],[31,35,"#0b0b14"],[32,35,"#0b0b14"],[33,35,"#0b0b14"],[44,35,"#0b0b14"],[45,35,"#0b0b14"],[46,35,"transparent"],[47,35,"transparent"],[48,35,"transparent"],[49,35,"transparent"],[50,35,"#0b0b14"],[51,35,"#0b0b14"],[52,35,"#0b0b14"],[53,35,"#0b0b14"],[54,35,"#0b0b14"],[55,35,"#0b0b14"],[56,35,"#0b0b14"],[57,35,"#0b0b14"],[7,36,"#d59a22"],[8,36,"#fee243"],[9,36,"#feef59"],[10,36,"#feef59"],[11,36,"#ffe65a"],[12,36,"transparent"],[13,36,"transparent"],[14,36,"transparent"],[15,36,"transparent"],[16,36,"transparent"],[17,36,"transparent"],[22,36,"#0b0b14"],[23,36,"#0b0b14"],[24,36,"#0b0b14"],[25,36,"#0b0b14"],[26,36,"#bf7925"],[27,36,"transparent"],[28,36,"transparent"],[29,36,"transparent"],[30,36,"transparent"],[31,36,"transparent"],[32,36,"transparent"],[33,36,"transparent"],[34,36,"#0b0b14"],[42,36,"#0b0b14"],[43,36,"#0b0b14"],[44,36,"transparent"],[45,36,"transparent"],[46,36,"transparent"],[47,36,"transparent"],[48,36,"transparent"],[49,36,"transparent"],[50,36,"#fee243"],[51,36,"#fee243"],[52,36,"#fce733"],[53,36,"#fce733"],[54,36,"#fce733"],[6,37,"#0f0600"],[7,37,"#feef6b"],[8,37,"#feef59"],[9,37,"#feef59"],[10,37,"#fee243"],[11,37,"#050200"],[12,37,"transparent"],[13,37,"transparent"],[14,37,"transparent"],[15,37,"transparent"],[16,37,"transparent"],[21,37,"#d59a22"],[22,37,"#fee243"],[23,37,"#feef59"],[24,37,"#feef59"],[25,37,"#ffe65a"],[26,37,"transparent"],[27,37,"transparent"],[28,37,"transparent"],[29,37,"transparent"],[30,37,"transparent"],[31,37,"transparent"],[32,37,"transparent"],[33,37,"transparent"],[34,37,"#050200"],[35,37,"#0b0b14"],[36,37,"#0b0b14"],[37,37,"#0b0b14"],[38,37,"#0b0b14"],[39,37,"#0b0b14"],[40,37,"#0b0b14"],[41,37,"#0b0b14"],[42,37,"#0e0603"],[44,37,"transparent"],[45,37,"transparent"],[46,37,"transparent"],[47,37,"transparent"],[48,37,"transparent"],[49,37,"transparent"],[50,37,"#020305"],[51,37,"#fee243"],[52,37,"#fee243"],[53,37,"#fce733"],[54,37,"#fce733"],[55,37,"#fee243"],[56,37,"#050200"],[5,38,"#050200"],[6,38,"#ffe65a"],[7,38,"#feef59"],[8,38,"#feef59"],[9,38,"#feef59"],[10,38,"#e3a733"],[11,38,"#050200"],[12,38,"#050200"],[13,38,"#060502"],[14,38,"#060502"],[15,38,"transparent"],[16,38,"transparent"],[17,38,"transparent"],[18,38,"transparent"],[19,38,"transparent"],[20,38,"#0f0600"],[21,38,"#feef6b"],[22,38,"#feef59"],[23,38,"#feef59"],[24,38,"#fee243"],[25,38,"#050200"],[26,38,"transparent"],[27,38,"transparent"],[28,38,"transparent"],[29,38,"transparent"],[30,38,"transparent"],[31,38,"transparent"],[32,38,"transparent"],[33,38,"transparent"],[34,38,"#0e0603"],[35,38,"#fce733"],[36,38,"#fce733"],[37,38,"#fce733"],[38,38,"#fce733"],[39,38,"#fce733"],[40,38,"#ffe65a"],[41,38,"#050200"],[44,38,"transparent"],[45,38,"transparent"],[46,38,"transparent"],[47,38,"transparent"],[48,38,"transparent"],[49,38,"transparent"],[50,38,"#060502"],[51,38,"#fee243"],[52,38,"#fee243"],[53,38,"#fce733"],[54,38,"#fce733"],[55,38,"#fee243"],[56,38,"#050200"],[4,39,"#050200"],[5,39,"#893d1a"],[6,39,"#fee243"],[7,39,"#feef59"],[8,39,"#feef59"],[9,39,"#feef59"],[10,39,"#fee243"],[11,39,"#eeca37"],[12,39,"#ffe65a"],[13,39,"#fee243"],[14,39,"#fee243"],[15,39,"#050200"],[16,39,"transparent"],[17,39,"transparent"],[18,39,"transparent"],[19,39,"#050200"],[20,39,"#ffe65a"],[21,39,"#feef59"],[22,39,"#feef59"],[23,39,"#feef59"],[24,39,"#e3a733"],[25,39,"#050200"],[26,39,"#050200"],[27,39,"#060502"],[28,39,"#060502"],[29,39,"transparent"],[30,39,"transparent"],[31,39,"transparent"],[32,39,"transparent"],[33,39,"transparent"],[34,39,"#0e0603"],[35,39,"#fee243"],[36,39,"#fce733"],[37,39,"#fce733"],[38,39,"#fce733"],[39,39,"#fee243"],[40,39,"#997851"],[41,39,"#020305"],[45,39,"transparent"],[46,39,"transparent"],[47,39,"transparent"],[48,39,"transparent"],[49,39,"transparent"],[50,39,"transparent"],[51,39,"#060502"],[52,39,"#fee243"],[53,39,"#fee243"],[54,39,"#fce733"],[55,39,"#fee243"],[56,39,"#dcb344"],[57,39,"#050200"],[4,40,"#050200"],[5,40,"#ffe65a"],[6,40,"#ffe65a"],[7,40,"#feef6b"],[8,40,"#feef6b"],[9,40,"#feef59"],[10,40,"#feef6b"],[11,40,"#feef6b"],[12,40,"#feef59"],[13,40,"#e9be2f"],[14,40,"#73602c"],[15,40,"#050200"],[16,40,"transparent"],[17,40,"transparent"],[18,40,"#050200"],[19,40,"#893d1a"],[20,40,"#fee243"],[21,40,"#feef59"],[22,40,"#feef59"],[23,40,"#feef59"],[24,40,"#fee243"],[25,40,"#eeca37"],[26,40,"#ffe65a"],[27,40,"#fee243"],[28,40,"#fee243"],[29,40,"#050200"],[30,40,"transparent"],[31,40,"transparent"],[32,40,"transparent"],[33,40,"#050101"],[34,40,"#e3a733"],[35,40,"#feef6b"],[36,40,"#feef6b"],[37,40,"#feef6b"],[38,40,"#feef59"],[39,40,"#fee243"],[40,40,"#050101"],[45,40,"transparent"],[46,40,"transparent"],[47,40,"transparent"],[48,40,"transparent"],[49,40,"transparent"],[50,40,"transparent"],[51,40,"#050200"],[52,40,"#9a755b"],[53,40,"#fee243"],[54,40,"#feef59"],[55,40,"#feef59"],[56,40,"#feef6b"],[57,40,"#050101"],[4,41,"#050200"],[5,41,"#020305"],[6,41,"#0e0603"],[7,41,"#050200"],[8,41,"#350802"],[9,41,"#e3a733"],[10,41,"#feef6b"],[11,41,"#feef59"],[12,41,"#fee243"],[13,41,"#fae370"],[14,41,"#050200"],[15,41,"transparent"],[16,41,"transparent"],[17,41,"transparent"],[18,41,"#050200"],[19,41,"#ffe65a"],[20,41,"#ffe65a"],[21,41,"#feef6b"],[22,41,"#feef6b"],[23,41,"#feef59"],[24,41,"#feef6b"],[25,41,"#feef6b"],[26,41,"#feef59"],[27,41,"#e9be2f"],[28,41,"#73602c"],[29,41,"#050200"],[30,41,"transparent"],[31,41,"transparent"],[32,41,"transparent"],[33,41,"#0e0603"],[34,41,"#eeca37"],[35,41,"#feef6b"],[36,41,"#feef6b"],[37,41,"#feef6b"],[38,41,"#feef6b"],[39,41,"#050101"],[40,41,"#050200"],[46,41,"transparent"],[47,41,"transparent"],[48,41,"transparent"],[49,41,"transparent"],[50,41,"transparent"],[51,41,"transparent"],[53,41,"#ffe65a"],[54,41,"#feef59"],[55,41,"#feef59"],[56,41,"#feef59"],[57,41,"#e3a733"],[58,41,"#050101"],[7,42,"#050101"],[8,42,"#d59a22"],[9,42,"#feef59"],[10,42,"#feef59"],[11,42,"#fee243"],[12,42,"#ebc954"],[13,42,"#050101"],[14,42,"transparent"],[15,42,"transparent"],[16,42,"transparent"],[17,42,"transparent"],[18,42,"#050200"],[19,42,"#020305"],[20,42,"#0e0603"],[21,42,"#050200"],[22,42,"#350802"],[23,42,"#e3a733"],[24,42,"#feef6b"],[25,42,"#feef59"],[26,42,"#fee243"],[27,42,"#fae370"],[28,42,"#050200"],[29,42,"transparent"],[30,42,"transparent"],[31,42,"transparent"],[33,42,"#bf7925"],[34,42,"#feef6b"],[35,42,"#feef6b"],[36,42,"#feef6b"],[37,42,"#feef6b"],[38,42,"#d59a22"],[39,42,"#0e0603"],[40,42,"#050200"],[41,42,"#050101"],[42,42,"#050101"],[43,42,"#050200"],[44,42,"transparent"],[45,42,"transparent"],[46,42,"transparent"],[47,42,"transparent"],[48,42,"transparent"],[49,42,"#060502"],[50,42,"#050101"],[51,42,"#050101"],[52,42,"#050101"],[53,42,"#050200"],[54,42,"#feef6b"],[55,42,"#feef59"],[56,42,"#feef59"],[57,42,"#feef6b"],[58,42,"#060502"],[7,43,"#060502"],[8,43,"#fee243"],[9,43,"#feef59"],[10,43,"#feef59"],[11,43,"#fae370"],[12,43,"#050101"],[13,43,"transparent"],[14,43,"transparent"],[15,43,"transparent"],[16,43,"transparent"],[17,43,"transparent"],[21,43,"#050101"],[22,43,"#d59a22"],[23,43,"#feef59"],[24,43,"#feef59"],[25,43,"#fee243"],[26,43,"#ebc954"],[27,43,"#050101"],[28,43,"transparent"],[29,43,"transparent"],[30,43,"transparent"],[31,43,"transparent"],[32,43,"#060502"],[33,43,"#ffe65a"],[34,43,"#feef6b"],[35,43,"#feef6b"],[36,43,"#feef6b"],[37,43,"#feef6b"],[38,43,"#fee243"],[39,43,"#eeca37"],[40,43,"#eeca37"],[41,43,"#eeca37"],[42,43,"#e9be2f"],[43,43,"#ebc954"],[44,43,"#050200"],[45,43,"transparent"],[46,43,"transparent"],[47,43,"transparent"],[48,43,"transparent"],[49,43,"#050200"],[50,43,"#eeca37"],[51,43,"#eeca37"],[52,43,"#eeca37"],[53,43,"#eeca37"],[54,43,"#feef59"],[55,43,"#feef59"],[56,43,"#feef59"],[57,43,"#feef59"],[58,43,"#fae370"],[59,43,"#050200"],[6,44,"#0e0603"],[7,44,"#d59a22"],[8,44,"#fee243"],[9,44,"#fce733"],[10,44,"#ffe65a"],[11,44,"#050200"],[12,44,"transparent"],[13,44,"transparent"],[14,44,"transparent"],[15,44,"transparent"],[16,44,"transparent"],[21,44,"#060502"],[22,44,"#fee243"],[23,44,"#feef59"],[24,44,"#feef59"],[25,44,"#fae370"],[26,44,"#050101"],[27,44,"transparent"],[28,44,"transparent"],[29,44,"transparent"],[30,44,"transparent"],[31,44,"#060502"],[32,44,"#050101"],[34,44,"#feef6b"],[35,44,"#feef6b"],[36,44,"#feef6b"],[37,44,"#feef6b"],[38,44,"#feef6b"],[39,44,"#feef6b"],[40,44,"#feef6b"],[41,44,"#feef6b"],[42,44,"#ebc954"],[43,44,"#0f0600"],[44,44,"transparent"],[45,44,"transparent"],[46,44,"transparent"],[47,44,"transparent"],[48,44,"transparent"],[49,44,"#050200"],[50,44,"#ebc954"],[51,44,"#eeca37"],[52,44,"#feef6b"],[53,44,"#feef6b"],[54,44,"#feef6b"],[55,44,"#feef59"],[56,44,"#feef6b"],[57,44,"#feef6b"],[58,44,"#ffe65a"],[59,44,"#0e0603"],[6,45,"#050200"],[7,45,"#ffe65a"],[8,45,"#fee243"],[9,45,"#fae370"],[10,45,"#0f0600"],[11,45,"transparent"],[12,45,"transparent"],[13,45,"transparent"],[14,45,"transparent"],[15,45,"transparent"],[20,45,"#0e0603"],[21,45,"#d59a22"],[22,45,"#fee243"],[23,45,"#fce733"],[24,45,"#ffe65a"],[25,45,"#050200"],[26,45,"transparent"],[27,45,"transparent"],[28,45,"transparent"],[29,45,"transparent"],[30,45,"transparent"],[31,45,"#0e0603"],[32,45,"#e9be2f"],[33,45,"#ffe65a"],[34,45,"#feef6b"],[35,45,"#feef6b"],[36,45,"#feef6b"],[37,45,"#feef59"],[38,45,"#feef6b"],[39,45,"#feef6b"],[40,45,"#feef6b"],[41,45,"#eeca37"],[42,45,"#0e0603"],[44,45,"transparent"],[45,45,"transparent"],[46,45,"transparent"],[47,45,"transparent"],[48,45,"transparent"],[49,45,"transparent"],[50,45,"#060502"],[51,45,"#fae370"],[52,45,"#feef6b"],[53,45,"#feef6b"],[54,45,"#feef6b"],[55,45,"#e9be2f"],[56,45,"#0e0603"],[57,45,"#050200"],[58,45,"#060502"],[5,46,"#050200"],[6,46,"#572b0b"],[7,46,"#eeca37"],[8,46,"#ffe65a"],[9,46,"#0f0600"],[10,46,"transparent"],[11,46,"transparent"],[12,46,"transparent"],[13,46,"transparent"],[14,46,"transparent"],[20,46,"#050200"],[21,46,"#ffe65a"],[22,46,"#fee243"],[23,46,"#fae370"],[24,46,"#0f0600"],[25,46,"transparent"],[26,46,"transparent"],[27,46,"transparent"],[28,46,"transparent"],[29,46,"transparent"],[30,46,"transparent"],[31,46,"#050101"],[32,46,"#e3a733"],[33,46,"#e3a733"],[34,46,"#e3a733"],[35,46,"#e3a733"],[36,46,"#d59a22"],[37,46,"#e9be2f"],[38,46,"#feef6b"],[39,46,"#feef6b"],[40,46,"#feef6b"],[41,46,"#ebc954"],[42,46,"#060502"],[45,46,"transparent"],[46,46,"transparent"],[47,46,"transparent"],[48,46,"transparent"],[49,46,"transparent"],[50,46,"transparent"],[51,46,"#060502"],[52,46,"#fae370"],[53,46,"#feef6b"],[54,46,"#feef6b"],[55,46,"#e9be2f"],[56,46,"#050200"],[5,47,"#050200"],[6,47,"#fce733"],[7,47,"#eeca37"],[8,47,"#050101"],[10,47,"transparent"],[11,47,"transparent"],[12,47,"transparent"],[13,47,"transparent"],[19,47,"#050200"],[20,47,"#572b0b"],[21,47,"#eeca37"],[22,47,"#ffe65a"],[23,47,"#0f0600"],[24,47,"transparent"],[25,47,"transparent"],[26,47,"transparent"],[27,47,"transparent"],[28,47,"transparent"],[29,47,"transparent"],[30,47,"transparent"],[31,47,"transparent"],[32,47,"#050101"],[34,47,"#0e0603"],[35,47,"#050101"],[36,47,"#0e0603"],[37,47,"#e9be2f"],[38,47,"#feef6b"],[39,47,"#feef6b"],[40,47,"#dcb344"],[41,47,"#0e0603"],[46,47,"transparent"],[47,47,"transparent"],[48,47,"transparent"],[49,47,"transparent"],[50,47,"transparent"],[51,47,"transparent"],[52,47,"#060502"],[53,47,"#fae370"],[54,47,"#feef59"],[55,47,"#feef59"],[56,47,"#893d1a"],[57,47,"#050200"],[4,48,"#050200"],[5,48,"#c58c31"],[6,48,"#eeca37"],[7,48,"#ebc954"],[8,48,"#020305"],[9,48,"transparent"],[10,48,"transparent"],[11,48,"transparent"],[12,48,"transparent"],[13,48,"transparent"],[19,48,"#050200"],[20,48,"#fce733"],[21,48,"#eeca37"],[22,48,"#050101"],[27,48,"transparent"],[28,48,"transparent"],[29,48,"transparent"],[30,48,"transparent"],[31,48,"transparent"],[32,48,"transparent"],[33,48,"transparent"],[35,48,"#050101"],[36,48,"#e3a733"],[37,48,"#fee243"],[38,48,"#feef6b"],[39,48,"#feef6b"],[40,48,"#dcb344"],[41,48,"#050101"],[47,48,"transparent"],[48,48,"transparent"],[49,48,"transparent"],[50,48,"transparent"],[51,48,"transparent"],[53,48,"#050200"],[54,48,"#fee243"],[55,48,"#fee243"],[56,48,"#eeca37"],[57,48,"#050200"],[4,49,"#0e0603"],[5,49,"#e9be2f"],[6,49,"#ebc954"],[7,49,"#050101"],[9,49,"transparent"],[10,49,"transparent"],[11,49,"transparent"],[12,49,"transparent"],[18,49,"#050200"],[19,49,"#c58c31"],[20,49,"#eeca37"],[21,49,"#ebc954"],[22,49,"#020305"],[27,49,"transparent"],[28,49,"transparent"],[29,49,"transparent"],[30,49,"transparent"],[31,49,"transparent"],[32,49,"transparent"],[35,49,"#0e0603"],[36,49,"#e3a733"],[37,49,"#feef59"],[38,49,"#feef59"],[39,49,"#e5c259"],[40,49,"#0e0603"],[48,49,"transparent"],[49,49,"transparent"],[50,49,"transparent"],[51,49,"transparent"],[52,49,"transparent"],[54,49,"#0f0600"],[55,49,"#ffe65a"],[56,49,"#eeca37"],[57,49,"#ebc954"],[58,49,"#060502"],[3,50,"#060502"],[4,50,"#d59a22"],[5,50,"#ebc954"],[6,50,"#050101"],[8,50,"transparent"],[9,50,"transparent"],[10,50,"transparent"],[11,50,"transparent"],[18,50,"#0e0603"],[19,50,"#e9be2f"],[20,50,"#ebc954"],[21,50,"#050101"],[26,50,"transparent"],[27,50,"transparent"],[28,50,"transparent"],[29,50,"transparent"],[30,50,"transparent"],[31,50,"transparent"],[34,50,"#050200"],[35,50,"#572b0b"],[36,50,"#fae370"],[37,50,"#feef6b"],[38,50,"#ffe65a"],[39,50,"#060502"],[49,50,"transparent"],[50,50,"transparent"],[51,50,"transparent"],[52,50,"transparent"],[55,50,"#0f0600"],[56,50,"#e9be2f"],[57,50,"#eeca37"],[58,50,"#060502"],[3,51,"#060502"],[4,51,"#ebc954"],[5,51,"#050101"],[8,51,"transparent"],[9,51,"transparent"],[10,51,"transparent"],[17,51,"#060502"],[18,51,"#d59a22"],[19,51,"#ebc954"],[20,51,"#050101"],[26,51,"transparent"],[27,51,"transparent"],[28,51,"transparent"],[29,51,"transparent"],[30,51,"transparent"],[31,51,"transparent"],[34,51,"#050200"],[35,51,"#ffe65a"],[36,51,"#feef6b"],[37,51,"#feef6b"],[38,51,"#050200"],[39,51,"#050200"],[50,51,"transparent"],[51,51,"transparent"],[52,51,"transparent"],[53,51,"transparent"],[56,51,"#0e0603"],[57,51,"#ebc954"],[58,51,"#3b2d1f"],[59,51,"#0e0603"],[4,52,"#050200"],[9,52,"transparent"],[17,52,"#060502"],[18,52,"#ebc954"],[19,52,"#050101"],[26,52,"transparent"],[27,52,"transparent"],[28,52,"transparent"],[29,52,"transparent"],[30,52,"transparent"],[34,52,"#050200"],[35,52,"#feef6b"],[36,52,"#fee243"],[37,52,"#73602c"],[38,52,"#060502"],[50,52,"transparent"],[51,52,"transparent"],[52,52,"transparent"],[53,52,"transparent"],[56,52,"#0e0603"],[57,52,"#3b2d1f"],[58,52,"#ebc954"],[59,52,"#0e0603"],[18,53,"#050200"],[25,53,"transparent"],[26,53,"transparent"],[27,53,"transparent"],[28,53,"transparent"],[29,53,"transparent"],[33,53,"#060502"],[34,53,"#e9be2f"],[35,53,"#fee243"],[36,53,"#ffe65a"],[37,53,"#0e0603"],[51,53,"transparent"],[52,53,"transparent"],[53,53,"transparent"],[57,53,"#050200"],[58,53,"#ffe65a"],[59,53,"#0e0603"],[25,54,"transparent"],[26,54,"transparent"],[27,54,"transparent"],[28,54,"transparent"],[33,54,"#0e0603"],[34,54,"#e9be2f"],[35,54,"#ebc954"],[36,54,"#0e0603"],[52,54,"transparent"],[58,54,"#050200"],[24,55,"transparent"],[25,55,"transparent"],[26,55,"transparent"],[27,55,"transparent"],[32,55,"#0e0603"],[33,55,"#e3a733"],[34,55,"#e9be2f"],[35,55,"#050200"],[53,55,"transparent"],[24,56,"transparent"],[25,56,"transparent"],[26,56,"transparent"],[27,56,"transparent"],[32,56,"#0e0603"],[33,56,"#e9be2f"],[34,56,"#9a755b"],[35,56,"#050200"],[24,57,"transparent"],[25,57,"transparent"],[26,57,"transparent"],[32,57,"#0f0600"],[33,57,"#ebc954"],[34,57,"#050200"],[23,58,"transparent"],[24,58,"transparent"],[25,58,"transparent"],[26,58,"transparent"],[31,58,"#050200"],[32,58,"#ebc954"],[33,58,"#0f0600"],[34,58,"#060606"],[24,59,"transparent"],[32,59,"#060502"]]
+        }
+      ],
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/spells-64/the-big-one.png",
+      "from": "reroll-b#0",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/spells-64/call-the-pack.png",
+      "from": "reroll-b#8",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/spells-64/overheat.png",
+      "from": "reroll-b#11",
+      "width": 64,
+      "height": 64
+    }
+  ]
+}

@@ -496,6 +496,85 @@ export const CREATURE_PAGE_ICONS: Readonly<Record<string, PageIcon>> = {
   "last-breath": pageIcon("Last Breath", "hush", "last-breath"),
 };
 
+/** A spell of a faction's own spellbook, with its 64 px icon. */
+export interface FactionSpellIcon {
+  readonly name: string;
+  readonly school: SchoolId;
+  /** The faction whose Magic Guild always holds it. */
+  readonly faction: string;
+  readonly asset: IconAsset;
+}
+
+/**
+ * The 45 new spells of the factions' own spellbooks (bead bzc.305, set
+ * `art/sets/icons-64-magic`), by content id, framed in their school's
+ * colour; `iconFor("spell", id)` finds them. The other three own spells
+ * (Mend, Last Breath and War Paint) are {@link CREATURE_PAGE_ICONS}. They
+ * are kept out of the catalogue, whose every spell is one the rules know.
+ */
+export const FACTION_SPELL_ICONS: Readonly<Record<string, FactionSpellIcon>> =
+  Object.fromEntries(
+    (
+      [
+        // Realm
+        ["Hold the Line", "accord", "humans"],
+        ["Charge!", "accord", "humans"],
+        ["Royal Volley", "storm", "humans"],
+        ["Royal Pardon", "bloom", "humans"],
+        ["Reinforcements", "accord", "humans"],
+        ["Shining Armour", "accord", "humans"],
+        ["Miracle at Dawn", "bloom", "humans"],
+        // Restless
+        ["Grave Chill", "hush", "undead"],
+        ["Up Again", "hush", "undead"],
+        ["Blood Thirst", "hush", "undead"],
+        ["Terror", "clock", "undead"],
+        ["Plague", "hush", "undead"],
+        ["Death's Door", "hush", "undead"],
+        ["The Long Night", "hush", "undead"],
+        // Goblin Horde
+        ["Big Rock", "storm", "goblins"],
+        ["Hurry Up!", "clock", "goblins"],
+        ["Stink Bomb", "hush", "goblins"],
+        ["Mob Rule", "bloom", "goblins"],
+        ["Boom Barrel", "storm", "goblins"],
+        ["Big Loud Horn", "storm", "goblins"],
+        ["Smash Everything!", "storm", "goblins"],
+        // Candy Kingdom
+        ["Sugar Rush", "clock", "candy"],
+        ["Sticky Toffee", "clock", "candy"],
+        ["Slice of Cake", "accord", "candy"],
+        ["Gingerbread Guard", "accord", "candy"],
+        ["Brain Freeze", "clock", "candy"],
+        ["Gumball Hail", "clock", "candy"],
+        ["Sugar Crash", "clock", "candy"],
+        ["Nap Time", "clock", "candy"],
+        // Deepforge
+        ["Chain Spark", "storm", "dwarves"],
+        ["Plate Up", "hush", "dwarves"],
+        ["Clockwork Gunners", "clock", "dwarves"],
+        ["Overheat", "storm", "dwarves"],
+        ["Cannon Shot", "storm", "dwarves"],
+        ["Iron Wall", "hush", "dwarves"],
+        ["Thunderhead", "storm", "dwarves"],
+        ["The Big Red Button", "storm", "dwarves"],
+        // Lost World
+        ["Hot Rock", "storm", "lost-world"],
+        ["Thick Hide", "bloom", "lost-world"],
+        ["Call the Pack", "bloom", "lost-world"],
+        ["Roar", "accord", "lost-world"],
+        ["Blood Frenzy", "bloom", "lost-world"],
+        ["Tar Pit", "accord", "lost-world"],
+        ["Trample", "bloom", "lost-world"],
+        ["The Big One", "storm", "lost-world"],
+      ] satisfies readonly (readonly [string, SchoolId, string])[]
+    ).map(([name, school, faction]) => {
+      const id = contentId(name);
+      const asset = iconAsset("spell", id, `${FOLDER.spell}-64`, 64);
+      return [id, { name, school, faction, asset }];
+    }),
+  );
+
 /** One fallback per kind, for ids without an icon of their own. */
 export const FALLBACK_ICON_ASSETS: Readonly<Record<IconKind, IconAsset>> =
   Object.fromEntries(
@@ -514,6 +593,7 @@ export const ALL_ICON_ASSETS: readonly IconAsset[] = [
   ...Object.values(CREATURE_PAGE_ICONS).flatMap((page) =>
     page.small === undefined ? [page.asset] : [page.asset, page.small],
   ),
+  ...Object.values(FACTION_SPELL_ICONS).map((spell) => spell.asset),
   ...Object.values(FALLBACK_ICON_ASSETS),
 ];
 
@@ -587,6 +667,19 @@ export function iconFor(
       asset:
         size === 16 || size === 32 ? (page.small ?? page.asset) : page.asset,
       frame: ICON_FRAMES[page.school],
+      fallback: false,
+    };
+  const factionSpell =
+    kind === "spell" && Object.hasOwn(FACTION_SPELL_ICONS, id)
+      ? FACTION_SPELL_ICONS[id]
+      : undefined;
+  if (factionSpell !== undefined)
+    return {
+      kind,
+      id,
+      name: factionSpell.name,
+      asset: factionSpell.asset,
+      frame: ICON_FRAMES[factionSpell.school],
       fallback: false,
     };
   const alias =

@@ -29,6 +29,7 @@ export const LOST_WORLD_PANORAMA: PanoramaLayout = {
     "magic-guild-2": [52, 67],
     "magic-guild-3": [52, 87],
     "magic-guild-4": [52, 105],
+    "magic-guild-5": [86, 140],
     "village-hall": [81, 69],
     "town-hall": [98, 75],
     "city-hall": [89, 103],
@@ -91,7 +92,7 @@ export const LOST_WORLD_PANORAMA: PanoramaLayout = {
     },
     {
       id: "guild",
-      stages: [1, 2, 3, 4].map((n) => ({
+      stages: [1, 2, 3, 4, 5].map((n) => ({
         building: `magic-guild-${n}`,
         sprite: `magic-guild-${n}`,
       })),

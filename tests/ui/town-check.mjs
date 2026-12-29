@@ -6,6 +6,7 @@
 //   node tests/ui/town-check.mjs [--out=<dir>] [--size=1280x800,1440x900]
 //                                [--only=start,build]   (shots by prefix)
 //                                [--part=life]   (the moving parts alone)
+//                                [--part=towns]  (the painted towns alone)
 //
 // Headless system Chrome, muted (--mute-audio, ?mute=1), its own Vite,
 // profile and DevTools port. At every size, of every state: nothing
@@ -20,7 +21,8 @@
 // coastal, coastal-build, bought (the dock taken), landlocked-build; and
 // of each painted town, inland and on the coast, with and without a hero,
 // town-<id>-{start,full}[-coast][-hero]: no building, sign or count is cut
-// at the picture's edges.
+// at the picture's edges. A full one shows its Magic Guild at the highest
+// level painted, also where the rules stop lower (bead bzc.305).
 // The moving parts of every painted town (bead bzc.283): they run, cost less
 // than 2 ms of script a frame, and stand still under a dialog, in a hidden
 // tab, with either setting off and after the town is left. With --part=life,
@@ -439,7 +441,12 @@ async function paintedTowns(coast) {
         await open(
           f,
           `p.resources = { gold: 60000, wood: 90, ore: 90, essence: 90 };
-          ${state === "full" ? `all(tree.order.filter((b) => ${coast} || !tree.buildings[b].harbour));` : ""}
+          ${
+            state === "full"
+              ? `all(tree.order.filter((b) => ${coast} || !tree.buildings[b].harbour));
+          for (let n = 1; n <= 5; n++) if (!t.buildings.includes('magic-guild-' + n)) t.buildings.push('magic-guild-' + n);`
+              : ""
+          }
           ${hero ? "visit(); h.army = Array.from({ length: 7 }, () => stack(s.heroes[0].army[0].creature, 12));" : ""}`,
           120,
         );
@@ -820,7 +827,7 @@ async function main() {
   await load(false);
   for (const size of SIZES) {
     await resize(...size);
-    await dryTowns();
+    if (flags.part !== "towns") await dryTowns();
     await paintedTowns(false);
   }
   const made = await load(true);
@@ -831,9 +838,9 @@ async function main() {
   );
   for (const size of SIZES) {
     await resize(...size);
-    await navalTowns();
+    if (flags.part !== "towns") await navalTowns();
     await paintedTowns(true);
-    await movingTowns();
+    if (flags.part !== "towns") await movingTowns();
   }
 }
 

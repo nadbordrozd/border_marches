@@ -212,5 +212,147 @@
         "height": 336
       }
     ]
+  },
+  "guild-4-a": {
+    "id": "guild-4-a",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "e96595c9-482f-463f-9592-6de4c2e56ffe",
+    "submittedAt": "2026-12-29T00:12:58.550Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/town-painted-style.txt",
+          "text": "Richly detailed painterly 16-bit pixel art with many tones and fine pixel clusters, like a classic 1990s fantasy strategy game town screen; warm golden low sun from the left, long soft shadows; no flat colour areas, no thick black outlines."
+        },
+        {
+          "source": "recipe subject",
+          "text": "One building alone: a goblin shaman's magic tower of crooked weathered planks #8a5a32, one storey taller than the reference, filling the full height of the image. A broad plank base with ladders; three stacked crooked huts, each with its own mossy green shingle roof #6e8b3d, leaning this way and that; a scrap-iron cauldron on a side platform boiling over with glowing green brew; windows glowing bright witch-green #92ef66; bone charms on ropes; a horned ox skull over the door; at the top a pointed mossy roof with a small green flame. Seen from the front and slightly above, lit on the left, cool shade on the right. It stands on the bottom edge, its foot flat, no ground under it."
+        }
+      ],
+      "style_image": {
+        "source": "file art/refs/town-panorama/goblins/guild-top.png sha256 60a447163739715ea72b1c2b74a8be6ef28ef8612d0866dc37d636c79da5f46d",
+        "usage": "copy the painterly brushwork, the materials, the light from the left, the thin dark outline and the pixel size; the new tower is taller and grander than this one"
+      },
+      "reference_images": [
+        {
+          "source": "file art/refs/town-panorama/goblins/guild-family.png sha256 574ff39767ba3cabdf1f8be445a675c3069240ef72c7e8e91c5157c061da6f3a",
+          "usage": "the same Magic Guild at levels 1 to 3: draw the next, taller and grander level 4 of this tower, with the same materials, colours, light, viewing angle and pixel size"
+        }
+      ],
+      "image_size": {
+        "width": 68,
+        "height": 132
+      },
+      "no_background": true,
+      "seed": 30521,
+      "style_options": {
+        "color_palette": true,
+        "outline": true,
+        "detail": true,
+        "shading": true
+      },
+      "description": "Richly detailed painterly 16-bit pixel art with many tones and fine pixel clusters, like a classic 1990s fantasy strategy game town screen; warm golden low sun from the left, long soft shadows; no flat colour areas, no thick black outlines. One building alone: a goblin shaman's magic tower of crooked weathered planks #8a5a32, one storey taller than the reference, filling the full height of the image. A broad plank base with ladders; three stacked crooked huts, each with its own mossy green shingle roof #6e8b3d, leaning this way and that; a scrap-iron cauldron on a side platform boiling over with glowing green brew; windows glowing bright witch-green #92ef66; bone charms on ropes; a horned ox skull over the door; at the top a pointed mossy roof with a small green flame. Seen from the front and slightly above, lit on the left, cool shade on the right. It stands on the bottom edge, its foot flat, no ground under it. Must not include: ground, grass, rock base, cast shadow, people, flag, text, frame, yellow roof."
+    },
+    "at": "2026-12-29T00:13:34.816Z",
+    "usageUsd": 0.08063858744833205,
+    "candidates": [
+      {
+        "file": "guild-4-a-0.png",
+        "sha256": "408c79a5a2acf626a2526aabaab5b57c5f297825b16fa957ff0a41a9000be8f4",
+        "width": 68,
+        "height": 132
+      },
+      {
+        "file": "guild-4-a-1.png",
+        "sha256": "3ead85f1db25bbaef050ad6bb0e1a721a1270d67efbccc5a761081dc301535ff",
+        "width": 68,
+        "height": 132
+      },
+      {
+        "file": "guild-4-a-2.png",
+        "sha256": "73ce0d05886f089ad4a5b71c27b897bf32621e9f065fe1cfd0c2238dd859ccda",
+        "width": 68,
+        "height": 132
+      },
+      {
+        "file": "guild-4-a-3.png",
+        "sha256": "002617eef353967eb951a252fc26f2af25a9de0b57d346227a184494345831b3",
+        "width": 68,
+        "height": 132
+      }
+    ]
+  },
+  "guild-5-a": {
+    "id": "guild-5-a",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "27ea3cbb-dd38-4e80-b341-ff5b394dcdf0",
+    "submittedAt": "2026-12-29T00:16:06.815Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/town-painted-style.txt",
+          "text": "Richly detailed painterly 16-bit pixel art with many tones and fine pixel clusters, like a classic 1990s fantasy strategy game town screen; warm golden low sun from the left, long soft shadows; no flat colour areas, no thick black outlines."
+        },
+        {
+          "source": "recipe subject",
+          "text": "One building alone, whole, with empty space at its left and right: a goblin shaman's great magic tower of crooked weathered planks #8a5a32, the full height of the image. A wide plank base with ladders and a big horned ox skull over the door; five stacked crooked huts with mossy green shingle roofs #6e8b3d; two smaller leaning huts on stilts lashed to its left and right side; bone charms on ropes; windows glowing bright witch-green #92ef66; at the very top a big scrap-iron cauldron held between two huge curved cream horns, a tall roaring witch-green flame rising from it. Seen from the front and slightly above, lit on the left, cool shade on the right. It stands on the bottom edge, its foot flat, no ground under it."
+        }
+      ],
+      "style_image": {
+        "source": "file art/refs/town-panorama/goblins/guild-top.png sha256 60a447163739715ea72b1c2b74a8be6ef28ef8612d0866dc37d636c79da5f46d",
+        "usage": "copy the painterly brushwork, the materials, the light from the left, the thin dark outline and the pixel size; the new tower is taller and grander than this one"
+      },
+      "reference_images": [
+        {
+          "source": "take town-painted-goblins/guild-4-a#2 sha256 73ce0d05886f089ad4a5b71c27b897bf32621e9f065fe1cfd0c2238dd859ccda",
+          "usage": "the Magic Guild at level 4: draw this same crooked plank tower, the same boards, mossy roofs, bone charms, cauldron, green light, viewing angle and pixel size, grown taller, wider and grander to level 5"
+        }
+      ],
+      "image_size": {
+        "width": 84,
+        "height": 156
+      },
+      "no_background": true,
+      "seed": 30522,
+      "style_options": {
+        "color_palette": true,
+        "outline": true,
+        "detail": true,
+        "shading": true
+      },
+      "description": "Richly detailed painterly 16-bit pixel art with many tones and fine pixel clusters, like a classic 1990s fantasy strategy game town screen; warm golden low sun from the left, long soft shadows; no flat colour areas, no thick black outlines. One building alone, whole, with empty space at its left and right: a goblin shaman's great magic tower of crooked weathered planks #8a5a32, the full height of the image. A wide plank base with ladders and a big horned ox skull over the door; five stacked crooked huts with mossy green shingle roofs #6e8b3d; two smaller leaning huts on stilts lashed to its left and right side; bone charms on ropes; windows glowing bright witch-green #92ef66; at the very top a big scrap-iron cauldron held between two huge curved cream horns, a tall roaring witch-green flame rising from it. Seen from the front and slightly above, lit on the left, cool shade on the right. It stands on the bottom edge, its foot flat, no ground under it. Must not include: ground, grass, rock base, cast shadow, people, flag, text, frame, yellow roof."
+    },
+    "at": "2026-12-29T00:16:43.090Z",
+    "usageUsd": 0.08052824404504565,
+    "candidates": [
+      {
+        "file": "guild-5-a-0.png",
+        "sha256": "118a27f9555f68bf87c4f4a4456f48801c51404fc79d28ab13f6e0513e8cb6af",
+        "width": 84,
+        "height": 156
+      },
+      {
+        "file": "guild-5-a-1.png",
+        "sha256": "b26597a3724e7d19dee0b38244453ff5b742e4663e5011ccea7db9bd136c6541",
+        "width": 84,
+        "height": 156
+      },
+      {
+        "file": "guild-5-a-2.png",
+        "sha256": "74ffc6cead07552e50a9e4b2bfe99449c71491528de350d674218ea7dd37b6e7",
+        "width": 84,
+        "height": 156
+      },
+      {
+        "file": "guild-5-a-3.png",
+        "sha256": "ef28463baa8e9778192258d27a29836d6132f83a3d4ed37da261fec922c0f1b0",
+        "width": 84,
+        "height": 156
+      }
+    ]
   }
 }

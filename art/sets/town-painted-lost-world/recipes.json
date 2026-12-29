@@ -25,6 +25,16 @@
     },
     "sheet2": {
       "file": "art/refs/town-panorama/lost-world/sheet-2.png"
+    },
+    "guildFamily": [
+      {
+        "file": "art/refs/town-panorama/lost-world/guild-family.png",
+        "usage": "the same Magic Guild at levels 1 to 4: draw the next, taller and grander level 5 of this tower, with the same materials, colours, light, viewing angle and pixel size"
+      }
+    ],
+    "guildTop": {
+      "file": "art/refs/town-panorama/lost-world/guild-top.png",
+      "usage": "copy the painterly brushwork, the materials, the light from the left, the thin dark outline and the pixel size; the new tower is taller and grander than this one"
     }
   },
   "defaults": {
@@ -88,6 +98,38 @@
       "seed": 28112,
       "edit": "@sheet2",
       "subject": "Shaggy layered tawny thatch with single straws, grained dark timber and bark, mossy rounded grey boulders with cracks, polished ivory bones and tusks, spotted hides, bright orange feathers. Dinosaurs in rich cobalt blue with orange crests and scales catching the light, glowing fires, turquoise steaming pool, white steam. Flat magenta shows through the fences and between the ribs and reeds."
+    },
+    {
+      "id": "guild-5-a",
+      "concept": "MAGIC GUILD level 5: the dinosaur totem grown taller and grander (bead bzc.305)",
+      "endpoint": "generate-image-v2",
+      "width": 76,
+      "height": 148,
+      "seed": 30551,
+      "fragments": [
+        "town-painted-style"
+      ],
+      "noBackground": true,
+      "references": "@guildFamily",
+      "styleImage": "@guildTop",
+      "subject": "One building alone: a giant carved wooden totem pole, the full height of the image, on a ring of round grey stones: five stacked fierce tyrannosaur heads of warm brown wood #9b6529 with cream teeth and glowing orange eyes, the top head much bigger with its jaws open and a bright orange glow inside; wide carved wooden wings spread from the middle of the pole, painted with orange #fe7500 and cream stripes; two big curved cream mammoth tusks at the foot; a tall crest of orange feathers on top. Seen from the front and slightly above, lit on the left, cool shade on the right. It stands on the bottom edge, its foot flat, no ground under it.",
+      "negative": "ground, grass, rock base, cast shadow, people, flag, text, frame, yellow roof"
+    },
+    {
+      "id": "guild-5-b",
+      "concept": "MAGIC GUILD level 5 again on a wider canvas: guild-5-a's wings were cut off at both sides (bead bzc.305)",
+      "endpoint": "generate-image-v2",
+      "width": 108,
+      "height": 152,
+      "seed": 30552,
+      "fragments": [
+        "town-painted-style"
+      ],
+      "noBackground": true,
+      "references": "@guildFamily",
+      "styleImage": "@guildTop",
+      "subject": "One building alone, whole, wide empty space all round it: a giant carved wooden totem pole on a ring of round grey stones: five stacked fierce tyrannosaur heads of warm brown wood #9b6529 with cream teeth and glowing orange eyes, the top head much bigger with its jaws open and a bright orange glow inside; two short carved wooden wings raised at the middle of the pole, their rounded feather tips complete, painted orange #fe7500 and cream; two big curved cream mammoth tusks at the foot; a complete fan of pointed orange feathers on top. Seen from the front and slightly above, lit on the left, cool shade on the right. It stands on the bottom edge, its foot flat, no ground under it.",
+      "negative": "ground, grass, rock base, cast shadow, people, flag, text, frame, yellow roof, cropped"
     }
   ],
   "outputs": [
@@ -603,6 +645,17 @@
       ],
       "width": 52,
       "height": 43
+    },
+    {
+      "path": "public/assets/towns/panorama/lost-world/magic-guild-5.png",
+      "from": "guild-5-b#0",
+      "steps": [
+        {
+          "op": "trim"
+        }
+      ],
+      "width": 86,
+      "height": 140
     },
     {
       "path": "public/assets/towns/panorama/lost-world/the-hot-springs.png",

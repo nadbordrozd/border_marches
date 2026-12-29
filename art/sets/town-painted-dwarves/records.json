@@ -270,5 +270,76 @@
         "height": 336
       }
     ]
+  },
+  "guild-5-a": {
+    "id": "guild-5-a",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "658e43ca-e62b-4203-9046-d97c053b57ea",
+    "submittedAt": "2026-12-29T00:12:58.521Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/town-painted-style-dusk.txt",
+          "text": "Richly detailed painterly 16-bit pixel art with many tones and fine pixel clusters, like a classic 1990s fantasy strategy game town screen; cold blue winter dusk, pale light from the left, warm orange furnace glow; no flat colour areas, no thick black outlines."
+        },
+        {
+          "source": "recipe subject",
+          "text": "One building alone: a mighty dwarven lightning tower, the full height of the image: a broad stepped base of big pale granite blocks with iron bands and a round furnace door glowing orange; a thick central column of polished copper coils #c7683a between granite rings; two shorter copper coil pillars beside it, each with a brass ball on top, joined to the column by brass pipes; a big verdigris green copper dome #3aa38f with rivets; on the dome a tall brass mast with a great shining brass ball, crackling with pale blue-white lightning that leaps down to the two side balls. Seen from the front and slightly above, lit on the left, cool shade on the right. It stands on the bottom edge, its foot flat, no ground under it."
+        }
+      ],
+      "style_image": {
+        "source": "file art/refs/town-panorama/dwarves/guild-top.png sha256 7bd2f67f852f1a80a78b2227772bca61909ede0c641c5b97096fa8ba98f132ce",
+        "usage": "copy the painterly brushwork, the materials, the light from the left, the thin dark outline and the pixel size; the new tower is taller and grander than this one"
+      },
+      "reference_images": [
+        {
+          "source": "file art/refs/town-panorama/dwarves/guild-family.png sha256 20e2471d4a704c9b27248ce3b2d3d728c8c7ca2117880afeec0d3d588c75441b",
+          "usage": "the same Magic Guild at levels 1 to 4: draw the next, taller and grander level 5 of this tower, with the same materials, colours, light, viewing angle and pixel size"
+        }
+      ],
+      "image_size": {
+        "width": 76,
+        "height": 168
+      },
+      "no_background": true,
+      "seed": 30541,
+      "style_options": {
+        "color_palette": true,
+        "outline": true,
+        "detail": true,
+        "shading": true
+      },
+      "description": "Richly detailed painterly 16-bit pixel art with many tones and fine pixel clusters, like a classic 1990s fantasy strategy game town screen; cold blue winter dusk, pale light from the left, warm orange furnace glow; no flat colour areas, no thick black outlines. One building alone: a mighty dwarven lightning tower, the full height of the image: a broad stepped base of big pale granite blocks with iron bands and a round furnace door glowing orange; a thick central column of polished copper coils #c7683a between granite rings; two shorter copper coil pillars beside it, each with a brass ball on top, joined to the column by brass pipes; a big verdigris green copper dome #3aa38f with rivets; on the dome a tall brass mast with a great shining brass ball, crackling with pale blue-white lightning that leaps down to the two side balls. Seen from the front and slightly above, lit on the left, cool shade on the right. It stands on the bottom edge, its foot flat, no ground under it. Must not include: ground, grass, rock base, cast shadow, people, flag, text, frame, yellow roof."
+    },
+    "at": "2026-12-29T00:13:29.424Z",
+    "usageUsd": 0.0806873296101888,
+    "candidates": [
+      {
+        "file": "guild-5-a-0.png",
+        "sha256": "1709693969fe0e850c6c08d4a6cea3649ab4fab5298c52959ed7f81162bd3309",
+        "width": 76,
+        "height": 168
+      },
+      {
+        "file": "guild-5-a-1.png",
+        "sha256": "62058dc2f17cd64cd16753a39ac8e79b5fa4c22cec84b41aa6928c4fd86057be",
+        "width": 76,
+        "height": 168
+      },
+      {
+        "file": "guild-5-a-2.png",
+        "sha256": "4afeaba0aa572eed5779c6bb1450e0f48740edeb65f0f6470a8d9cd129545882",
+        "width": 76,
+        "height": 168
+      },
+      {
+        "file": "guild-5-a-3.png",
+        "sha256": "1f8d726e646fc11b9dad9f223629ec8ebe8efc0a68568c6a39baf3ce5c163506",
+        "width": 76,
+        "height": 168
+      }
+    ]
   }
 }

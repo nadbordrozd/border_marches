@@ -765,6 +765,85 @@ recipe: 64 px, box-filtered half and x2 on light and dark),
 and light); screenshots `.orchestration/icons-spells/shots-dpr1/` and
 `shots-dpr2/` (with `icons-1280x800.json`).
 
+### Faction spells (bead `border_marches-bzc.305`)
+
+Every faction has a spellbook of eight spells of its own. Mend, Last Breath
+and War Paint had icons (the creature pages); the other 45 are the set
+`art/sets/icons-64-magic`, files `public/assets/icons/spells-64/<id>.png`,
+listed in `FACTION_SPELL_ICONS` (`src/assets/icons.ts`) with their school and
+faction. `iconFor("spell", name)` finds them like any spell. They stay out of
+`icon-catalogue.json`, whose every spell must be one the rules know.
+
+- Same recipe as the spells above. The picture is the plain sentence of the
+  spell: a summon shows two of the very creature that comes (the Squire's
+  helmet and shield, the Raptor's crest), a blast the thing that goes off, a
+  boon or curse one object that says it (a boot stuck in toffee, a kick, a
+  snail with a lollipop shell).
+- Kept apart: The Big One is a glowing rock over a tiny jungle, because a
+  falling meteor is The Sky Falls, which can be a guest in the same guild;
+  Cannon Shot is brass with green bands, Opening Salvo charcoal; Big Loud
+  Horn a ram's horn, Forced March a bugle; Terror a big ghost with claws,
+  Second Shift a small one with a lantern; Nap Time a sleeping bear, Lullaby
+  a moon.
+- Redone: loose gumballs, a box fort for Iron Wall, the meteor, raptors
+  without crests, a gauge with a tiny flame for Overheat. PixelLab draws
+  three bolts however many are asked for: Thunderhead strikes four stacks,
+  so its bolts are laid out as four by recorded `edits`.
+- Review sheets: `node art/review/faction-magic-sheet.mjs <folder>` draws all
+  48 spells by faction and level at half size, 1:1 and x2 on light and dark,
+  and every guild at its five levels.
+
+| Id | Faction, school | Take | Icon |
+| --- | --- | --- | --- |
+| `hold-the-line` | Realm, Accord | `realm-a#0` | a blue shield with three spears fanned out behind it, symmetrical and planted: a line that holds; apart from Close Ranks' three shields and Sanctuary Oath's hand |
+| `charge` | Realm, Accord | `realm-a#7` | a whole armoured horse at the gallop with a striped lance and speed lines: a charge at a glance |
+| `royal-volley` | Realm, Storm | `realm-a#8` | seven red-feathered arrows flying together, steel heads clear on light and dark |
+| `royal-pardon` | Realm, Bloom | `realm-a#13` | a gold crown over broken shackles in green healing sparkles: freed and healed |
+| `reinforcements` | Realm, Accord | `realm-b#0` | two Squires as the unit looks (round helmet, red tunic, red shield with a gold cross) marching side by side |
+| `shining-armour` | Realm, Accord | `sample-a#10` | steel breastplate with big gold shoulders and white sparkles, the brightest of the four |
+| `miracle-at-dawn` | Realm, Bloom | `realm-b#7` | a rising sun behind a jewelled goblet overflowing with green light; the fullest overflow of the four |
+| `grave-chill` | Restless, Hush | `realm-b#10` | a boot frozen in ice, gripped by a skeleton hand: slowed and cold; the boot stays dark and clear |
+| `up-again` | Restless, Hush | `sample-a#14` | a skeleton hauling itself out of a mound with both arms, bone on brown; the raising of Skeletons |
+| `blood-thirst` | Restless, Hush | `realm-b#12` | a wide red mouth with four long fangs and a drop of blood, symmetrical and bold |
+| `terror` | Restless, Clock | `restless-a#0` | a big lilac ghost with raised claws and a gaping mouth, facing you; apart from Second Shift's little ghost with a lantern |
+| `plague` | Restless, Hush | `restless-a#4` | a bone plague mask with green eyes, full face in a thick green cloud; reads at 32 px |
+| `deaths-door` | Restless, Hush | `restless-a#10` | a plum door ajar with a skull knocker, green light and a skeleton arm reaching out round it |
+| `the-long-night` | Restless, Hush | `restless-a#12` | a blood-red moon with three bats and a plum cloud, the bats clear of each other |
+| `big-rock` | Horde, Storm | `horde-a#0` | two green goblin hands heaving up a huge grey boulder, symmetrical: about to be thrown |
+| `hurry-up` | Horde, Clock | `horde-a#7` | a boot kicking with a big yellow impact star: the kick that hurries a stack up |
+| `stink-bomb` | Horde, Hush | `horde-a#8` | a cracked pot with its cork popping, a green cloud and flies: a bomb that stinks |
+| `mob-rule` | Horde, Bloom | `horde-a#14` | goblins shouting shoulder to shoulder with a torch and a fist: a mob; apart from the feat's crossed pitchfork and torch |
+| `boom-barrel` | Horde, Storm | `sample-a#6` | a red barrel blown in two by a fireball with a flying hoop: barrel and blast both read at 32 px |
+| `big-loud-horn` | Horde, Storm | `horde-b#3` | a fat curled horn with iron bands and big red sound waves: loud; apart from Forced March's brass bugle |
+| `smash-everything` | Horde, Storm | `horde-b#4` | a club smashing straight down into rocks in a red shock burst, light wood clear on dark |
+| `sugar-rush` | Candy, Clock | `horde-b#8` | a pink candy shooting off with yellow speed streaks: fast and sweet |
+| `sticky-toffee` | Candy, Clock | `horde-b#13` | a buckled boot held in a toffee puddle by thick strings; the strings read at half size |
+| `slice-of-cake` | Candy, Accord | `candy-a#0` | a wedge of cream cake with jam and a cherry in blue sparkles; the clearest wedge |
+| `gingerbread-guard` | Candy, Accord | `sample-a#1` | two smiling gingerbread men with candy-cane spears, overlapping like a squad; a pair even at half size |
+| `brain-freeze` | Candy, Clock | `candy-a#4` | a pink brain in an ice cube with icicles: says its name at 32 px |
+| `gumball-hail` | Candy, Clock | `reroll-a#0` | a candyfloss cloud raining big coloured gumballs, some still in it; colours clear at 32 px |
+| `sugar-crash` | Candy, Clock | `candy-a#13` | a glum half-asleep snail with a lollipop shell, its stick showing: slow and sweet |
+| `nap-time` | Candy, Clock | `candy-b#1` | a pink gummy bear asleep under a striped blanket on a big pillow, no letters; apart from Lullaby's moon |
+| `chain-spark` | Deepforge, Storm | `candy-b#4` | a yellow spark leaping between two brass balls on coils, level and clear |
+| `plate-up` | Deepforge, Hush | `candy-b#8` | a riveted iron shield with a wrench on its brass bolt: plate being fitted; light rim holds it on dark |
+| `clockwork-gunners` | Deepforge, Clock | `candy-b#12` | two brass clockwork dwarfs with green caps, keys and guns, both faces and guns clear |
+| `overheat` | Deepforge, Storm | `reroll-b#11` | a boiler glowing red with splitting seams, fire on top, steam and a gauge |
+| `cannon-shot` | Deepforge, Storm | `forge-a#7` | a green-banded brass cannon firing a black ball in a long flame; the longest shot line; apart from Opening Salvo's charcoal cannon |
+| `iron-wall` | Deepforge, Hush | `reroll-a#4` | a long flat wall of riveted steel plates with battlements: a wall at a glance |
+| `thunderhead` | Deepforge, Storm | `reroll-a#14` | a dark cloud; its three bolts re-laid as four by recorded edits, one for each of the four stacks it strikes |
+| `the-big-red-button` | Deepforge, Storm | `forge-b#1` | a huge red button on a brass box with warning stripes: do not press |
+| `hot-rock` | Lost World, Storm | `forge-b#4` | a round black rock glowing with lava cracks and little flames; apart from The Sky Falls' flaming tail |
+| `thick-hide` | Lost World, Bloom | `forge-b#11` | an armoured ankylosaurus with two arrows snapping off its back: the hide that takes less |
+| `call-the-pack` | Lost World, Bloom | `reroll-b#8` | two crested blue raptors side by side, both heads and jaws clear: the unit's own look |
+| `roar` | Lost World, Accord | `lost-a#5` | a T-Rex head with a tall orange crest roaring sound waves, jaws widest |
+| `blood-frenzy` | Lost World, Bloom | `lost-a#1` | three red claw slashes ending in cream claws: savage and simple |
+| `tar-pit` | Lost World, Accord | `lost-a#7` | a black bubbling pit with a skull and ribs sunk in it; the light mud rim holds it on dark |
+| `trample` | Lost World, Bloom | `lost-a#8` | a triceratops charging head on out of a dust cloud, two more at its sides |
+| `the-big-one` | Lost World, Storm | `reroll-b#0` | a colossal glowing rock over a tiny jungle hill with palms and a dinosaur looking up: its size is the joke; apart from The Sky Falls' brown meteor |
+
+13 calls, 208 takes, 45 accepted; every other take rejected with its reason in
+`verdicts.json`.
+
 ### Artifacts (bead `border_marches-bzc.236`)
 
 Every artifact (95: the three samples above and 92 new) has a 64 px icon,

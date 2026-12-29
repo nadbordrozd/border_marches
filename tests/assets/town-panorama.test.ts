@@ -33,7 +33,13 @@ describe.each(Object.values(PANORAMA_LAYOUTS))(
         s.stages.map((x) => x.building),
       );
       expect(new Set(slotted).size).toBe(slotted.length);
-      expect([...slotted].sort()).toEqual([...(tree?.order ?? [])].sort());
+      // Every guild is painted to level 5 (bead bzc.305), also where the rules
+      // stop lower yet: a painted level the tree lacks is never shown.
+      const order = tree?.order ?? [];
+      const ahead = ["magic-guild-4", "magic-guild-5"].filter(
+        (b) => !order.includes(b),
+      );
+      expect([...slotted].sort()).toEqual([...order, ...ahead].sort());
       const ids = layout.slots.map((s) => s.id);
       expect(new Set(ids).size).toBe(ids.length);
     });
@@ -133,10 +139,12 @@ describe("Realm town panorama", () => {
         });
   });
 
-  it("grows the Magic Guild a storey a level, level 4 the tallest", () => {
-    const hs = [1, 2, 3, 4].map((n) => realm.sprites[`magic-guild-${n}`]![1]);
+  it("grows the Magic Guild a storey a level, level 5 the tallest", () => {
+    const hs = [1, 2, 3, 4, 5].map(
+      (n) => realm.sprites[`magic-guild-${n}`]![1],
+    );
     // Repainted at 0.82 of the old sprites (bead bzc.274).
-    expect(hs).toEqual([54, 83, 105, 129]);
+    expect(hs).toEqual([54, 83, 105, 129, 142]);
   });
 
   it("keeps every building clear of the edges the screen may cut", () => {

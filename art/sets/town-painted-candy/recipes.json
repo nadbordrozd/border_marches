@@ -21,13 +21,30 @@
       "detail": true,
       "shading": true
     },
-    "sheet1": { "file": "art/refs/town-panorama/candy/sheet-1.png" },
-    "sheet2": { "file": "art/refs/town-panorama/candy/sheet-2.png" },
-    "candyBuild": "Baked gingerbread walls with crumb texture and sugar grain, glossy strawberry-pink frosting roofs with thick white icing drips and highlights, twisted red and white candy canes, mint sugar shutters, glittering sugar crystals and translucent jelly, warm glowing windows."
+    "sheet1": {
+      "file": "art/refs/town-panorama/candy/sheet-1.png"
+    },
+    "sheet2": {
+      "file": "art/refs/town-panorama/candy/sheet-2.png"
+    },
+    "candyBuild": "Baked gingerbread walls with crumb texture and sugar grain, glossy strawberry-pink frosting roofs with thick white icing drips and highlights, twisted red and white candy canes, mint sugar shutters, glittering sugar crystals and translucent jelly, warm glowing windows.",
+    "guildFamily": [
+      {
+        "file": "art/refs/town-panorama/candy/guild-family.png",
+        "usage": "the same Magic Guild at levels 1 to 4: draw the next, taller and grander level 5 of this tower, with the same materials, colours, light, viewing angle and pixel size"
+      }
+    ],
+    "guildTop": {
+      "file": "art/refs/town-panorama/candy/guild-top.png",
+      "usage": "copy the painterly brushwork, the materials, the light from the left, the thin dark outline and the pixel size; the new tower is taller and grander than this one"
+    }
   },
   "defaults": {
     "endpoint": "edit-images-v2",
-    "fragments": ["class-town-sheet-blue", "town-painted-style-candy"],
+    "fragments": [
+      "class-town-sheet-blue",
+      "town-painted-style-candy"
+    ],
     "noBackground": false,
     "width": 512,
     "height": 512
@@ -40,7 +57,10 @@
       "width": 784,
       "height": 336,
       "seed": 27901,
-      "fragments": ["class-town-land-candy", "town-painted-style-candy"],
+      "fragments": [
+        "class-town-land-candy",
+        "town-painted-style-candy"
+      ],
       "references": "@sketch",
       "styleImage": "@style",
       "styleOptions": "@ownColours",
@@ -66,13 +86,36 @@
       "seed": 27913,
       "edit": "@sheet2",
       "subject": "Keep every colour of each building: the open archery stall in the middle row keeps its smooth mint-green #7fd6b5 frosted roof with white icing swirls, the cupcake bakery its mint-green and white striped awning, the pink taffy cowboy his brown hat. Baked gingerbread walls with crumb texture and sugar grain, glossy strawberry-pink frosting on the other roofs with thick white icing drips and highlights, twisted red and white candy canes, mint sugar shutters, glittering sugar crystals and translucent jelly, warm glowing windows."
+    },
+    {
+      "id": "guild-5-a",
+      "concept": "MAGIC GUILD level 5: the macaron tower grown taller and grander (bead bzc.305)",
+      "endpoint": "generate-image-v2",
+      "width": 72,
+      "height": 160,
+      "seed": 30531,
+      "fragments": [
+        "town-painted-style-candy"
+      ],
+      "noBackground": true,
+      "references": "@guildFamily",
+      "styleImage": "@guildTop",
+      "subject": "One building alone: a grand magic tower of giant stacked macarons, the full height of the image: six wide macarons in turn strawberry pink #f28cb0, mint green #9fe0c4 and vanilla cream #f7e6c8 with white cream filling, a little arched door in the lowest; two smaller macaron side turrets with pink icing cones at its foot; a ring balcony of clear sugar glass; sugar-glass windows glowing warm yellow; at the top a tall strawberry icing cone dripping white icing, crowned by a big golden star with a swirl of pink and mint sugar sparkles round it. Seen from the front and slightly above, lit on the left, cool shade on the right. It stands on the bottom edge, its foot flat, no ground under it.",
+      "negative": "ground, grass, rock base, cast shadow, people, flag, text, frame, purple"
     }
   ],
   "outputs": [
     {
       "path": "public/assets/towns/panorama/candy/panorama.png",
       "from": "land-a#0",
-      "steps": [{ "op": "stretchRows", "from": 0, "to": 56, "add": 22 }],
+      "steps": [
+        {
+          "op": "stretchRows",
+          "from": 0,
+          "to": 56,
+          "add": 22
+        }
+      ],
       "width": 784,
       "height": 358
     },
@@ -361,6 +404,17 @@
       ],
       "width": 39,
       "height": 61
+    },
+    {
+      "path": "public/assets/towns/panorama/candy/magic-guild-5.png",
+      "from": "guild-5-a#1",
+      "steps": [
+        {
+          "op": "trim"
+        }
+      ],
+      "width": 70,
+      "height": 142
     },
     {
       "path": "public/assets/towns/panorama/candy/marketplace.png",

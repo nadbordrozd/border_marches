@@ -34,9 +34,9 @@ describe("Lost World town panorama", () => {
   });
 
   it("grows the totem-pole guild a head taller every level", () => {
-    const hs = [1, 2, 3, 4].map((n) => lw.sprites[`magic-guild-${n}`]![1]);
+    const hs = [1, 2, 3, 4, 5].map((n) => lw.sprites[`magic-guild-${n}`]![1]);
     // Repainted at 0.82 of the old sprites (bead bzc.281).
-    expect(hs).toEqual([43, 67, 87, 105]);
+    expect(hs).toEqual([43, 67, 87, 105, 140]);
   });
 
   it("keeps every building clear of the edges the screen may cut", () => {

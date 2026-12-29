@@ -36,8 +36,8 @@ describe("Deepforge town panorama", () => {
   it("grows the guild a storey a level, the fort and the hall", () => {
     // Repainted at 0.82 of the old sprites, the fort at 0.96 (bzc.280).
     const h = (s: string) => forge.sprites[s]![1];
-    expect([1, 2, 3, 4].map((n) => h(`magic-guild-${n}`))).toEqual([
-      55, 91, 117, 147,
+    expect([1, 2, 3, 4, 5].map((n) => h(`magic-guild-${n}`))).toEqual([
+      55, 91, 117, 147, 160,
     ]);
     expect(["riveted-palisade", "ironbound-wall", "gun-keep"].map(h)).toEqual([
       52, 68, 120,

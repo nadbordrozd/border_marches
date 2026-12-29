@@ -34,9 +34,11 @@ describe("Candy Kingdom town panorama", () => {
   });
 
   it("grows the macaron guild taller every level", () => {
-    const hs = [1, 2, 3, 4].map((n) => candy.sprites[`magic-guild-${n}`]![1]);
-    // Repainted at 0.82 of the old sprites (bead bzc.279).
-    expect(hs).toEqual([61, 82, 105, 128]);
+    const hs = [1, 2, 3, 4, 5].map(
+      (n) => candy.sprites[`magic-guild-${n}`]![1],
+    );
+    // Repainted at 0.82 of the old sprites (bead bzc.279); level 5 is bead bzc.305.
+    expect(hs).toEqual([61, 82, 105, 128, 142]);
   });
 
   it("keeps every building clear of the edges the screen may cut", () => {

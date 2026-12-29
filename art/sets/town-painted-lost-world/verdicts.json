@@ -28,5 +28,45 @@
     "verdict": "ACCEPTED",
     "notes": "land-a kept place for place with natural umber earth plots (gravel, footprints, ragged grassy rims) and mossy flagstones; the empty start town now reads as a clearing, not as red discs",
     "at": "2026-12-27T00:26:19.161Z"
+  },
+  "guild-5-a#0": {
+    "verdict": "REJECTED",
+    "notes": "wings cut off straight at both canvas edges (redone wider as guild-5-b)",
+    "at": "2026-12-29T00:17:18.395Z"
+  },
+  "guild-5-a#1": {
+    "verdict": "REJECTED",
+    "notes": "wings cut off straight at both canvas edges (redone wider as guild-5-b)",
+    "at": "2026-12-29T00:17:18.749Z"
+  },
+  "guild-5-a#2": {
+    "verdict": "REJECTED",
+    "notes": "wings cut off at both sides and the feather crest at the top",
+    "at": "2026-12-29T00:17:19.321Z"
+  },
+  "guild-5-a#3": {
+    "verdict": "REJECTED",
+    "notes": "wings cut off at both sides and the feather crest at the top",
+    "at": "2026-12-29T00:17:19.934Z"
+  },
+  "guild-5-b#0": {
+    "verdict": "ACCEPTED",
+    "notes": "five dinosaur heads, a roaring top head with fire in its jaws, raised orange wings whole, tusks at the foot; twice level 4's presence",
+    "at": "2026-12-29T00:17:20.643Z"
+  },
+  "guild-5-b#1": {
+    "verdict": "REJECTED",
+    "notes": "wings stretched flat like a crossbar, the heads lower down turn to mush",
+    "at": "2026-12-29T00:17:20.971Z"
+  },
+  "guild-5-b#2": {
+    "verdict": "REJECTED",
+    "notes": "ringed worm-like tusks, no fire in the jaws",
+    "at": "2026-12-29T00:17:21.599Z"
+  },
+  "guild-5-b#3": {
+    "verdict": "REJECTED",
+    "notes": "pale wings compete with the tusks, the fire is a flat red patch",
+    "at": "2026-12-29T00:17:21.989Z"
   }
 }

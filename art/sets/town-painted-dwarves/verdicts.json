@@ -33,5 +33,25 @@
     "verdict": "REJECTED",
     "notes": "same picture as land-c, but its plots are flat dark discs",
     "at": "2026-12-27T00:32:30.088Z"
+  },
+  "guild-5-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "green dome, brass ball, two coil pillars and lightning leaping down to them; clean and in the town's palette; the base ends at the canvas edge and gets an outline by recorded edits",
+    "at": "2026-12-29T00:17:17.075Z"
+  },
+  "guild-5-a#1": {
+    "verdict": "REJECTED",
+    "notes": "floating grey spikes round the dome and lightning wide of the pillars",
+    "at": "2026-12-29T00:17:17.500Z"
+  },
+  "guild-5-a#2": {
+    "verdict": "REJECTED",
+    "notes": "copper dome instead of the town's green; base cut off at both sides",
+    "at": "2026-12-29T00:17:17.759Z"
+  },
+  "guild-5-a#3": {
+    "verdict": "REJECTED",
+    "notes": "copper dome instead of the town's green; pipes hide the coils",
+    "at": "2026-12-29T00:17:18.141Z"
   }
 }

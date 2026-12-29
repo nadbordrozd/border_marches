@@ -26,6 +26,22 @@
         "take": "land-a#0",
         "usage": "The picture to repaint: keep the whole composition, every plot, road, rock and colour exactly in place; only the flat pale plots, the flat roads and the brick floor gain rich painted detail"
       }
+    ],
+    "guildFamily": [
+      {
+        "file": "art/refs/town-panorama/goblins/guild-family.png",
+        "usage": "the same Magic Guild at levels 1 to 3: draw the next, taller and grander level 4 of this tower, with the same materials, colours, light, viewing angle and pixel size"
+      }
+    ],
+    "guildTop": {
+      "file": "art/refs/town-panorama/goblins/guild-top.png",
+      "usage": "copy the painterly brushwork, the materials, the light from the left, the thin dark outline and the pixel size; the new tower is taller and grander than this one"
+    },
+    "guild4": [
+      {
+        "take": "guild-4-a#2",
+        "usage": "the Magic Guild at level 4: draw this same crooked plank tower, the same boards, mossy roofs, bone charms, cauldron, green light, viewing angle and pixel size, grown taller, wider and grander to level 5"
+      }
     ]
   },
   "defaults": {
@@ -94,6 +110,38 @@
       "seed": 27812,
       "edit": "@sheet2",
       "subject": "@hordeBuild"
+    },
+    {
+      "id": "guild-4-a",
+      "concept": "MAGIC GUILD level 4: the level 3 tower grown a storey (bead bzc.305)",
+      "endpoint": "generate-image-v2",
+      "width": 68,
+      "height": 132,
+      "seed": 30521,
+      "fragments": [
+        "town-painted-style"
+      ],
+      "noBackground": true,
+      "references": "@guildFamily",
+      "styleImage": "@guildTop",
+      "subject": "One building alone: a goblin shaman's magic tower of crooked weathered planks #8a5a32, one storey taller than the reference, filling the full height of the image. A broad plank base with ladders; three stacked crooked huts, each with its own mossy green shingle roof #6e8b3d, leaning this way and that; a scrap-iron cauldron on a side platform boiling over with glowing green brew; windows glowing bright witch-green #92ef66; bone charms on ropes; a horned ox skull over the door; at the top a pointed mossy roof with a small green flame. Seen from the front and slightly above, lit on the left, cool shade on the right. It stands on the bottom edge, its foot flat, no ground under it.",
+      "negative": "ground, grass, rock base, cast shadow, people, flag, text, frame, yellow roof"
+    },
+    {
+      "id": "guild-5-a",
+      "concept": "MAGIC GUILD level 5: the level 4 tower grown taller and grander (bead bzc.305)",
+      "endpoint": "generate-image-v2",
+      "width": 84,
+      "height": 156,
+      "seed": 30522,
+      "fragments": [
+        "town-painted-style"
+      ],
+      "noBackground": true,
+      "references": "@guild4",
+      "styleImage": "@guildTop",
+      "subject": "One building alone, whole, with empty space at its left and right: a goblin shaman's great magic tower of crooked weathered planks #8a5a32, the full height of the image. A wide plank base with ladders and a big horned ox skull over the door; five stacked crooked huts with mossy green shingle roofs #6e8b3d; two smaller leaning huts on stilts lashed to its left and right side; bone charms on ropes; windows glowing bright witch-green #92ef66; at the very top a big scrap-iron cauldron held between two huge curved cream horns, a tall roaring witch-green flame rising from it. Seen from the front and slightly above, lit on the left, cool shade on the right. It stands on the bottom edge, its foot flat, no ground under it.",
+      "negative": "ground, grass, rock base, cast shadow, people, flag, text, frame, yellow roof"
     }
   ],
   "outputs": [
@@ -728,6 +776,28 @@
       ],
       "width": 34,
       "height": 50
+    },
+    {
+      "path": "public/assets/towns/panorama/goblins/magic-guild-4.png",
+      "from": "guild-4-a#2",
+      "steps": [
+        {
+          "op": "trim"
+        }
+      ],
+      "width": 52,
+      "height": 125
+    },
+    {
+      "path": "public/assets/towns/panorama/goblins/magic-guild-5.png",
+      "from": "guild-5-a#2",
+      "steps": [
+        {
+          "op": "trim"
+        }
+      ],
+      "width": 84,
+      "height": 150
     },
     {
       "path": "public/assets/towns/panorama/goblins/town-hall.png",

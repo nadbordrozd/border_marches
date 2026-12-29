@@ -5,6 +5,7 @@ import {
   ALL_ICON_ASSETS,
   contentId,
   CREATURE_PAGE_ICONS,
+  FACTION_SPELL_ICONS,
   FALLBACK_ICON_ASSETS,
   ICON_ASSETS,
   ICON_FRAMES,
@@ -187,6 +188,44 @@ describe("content icons", () => {
     expect(iconFor("spell", "mend").asset).not.toBe(
       iconFor("spell", "regrow").asset,
     );
+  });
+
+  it("gives every faction spell its own 64 px icon in its school's frame (bead bzc.305)", () => {
+    // 48 own spells, 8 a faction; Mend, Last Breath and War Paint are pages.
+    const spells = Object.entries(FACTION_SPELL_ICONS);
+    const count: Record<string, number> = {};
+    for (const [id, spell] of spells) {
+      count[spell.faction] = (count[spell.faction] ?? 0) + 1;
+      const ref = iconFor("spell", spell.name);
+      expect([ref.id, ref.name, ref.fallback, ref.frame]).toEqual([
+        id,
+        spell.name,
+        false,
+        ICON_FRAMES[spell.school],
+      ]);
+      expect([ref.asset.path, ref.asset.w]).toEqual([
+        `assets/icons/spells-64/${id}.png`,
+        64,
+      ]);
+      expect(iconFor("spell", id, 32).asset).toBe(ref.asset);
+      // Never an id the catalogue or a creature page already has.
+      expect(iconIds("spell")).not.toContain(id);
+      expect(Object.keys(CREATURE_PAGE_ICONS)).not.toContain(id);
+    }
+    expect(count).toEqual({
+      humans: 7,
+      undead: 7,
+      goblins: 7,
+      candy: 8,
+      dwarves: 8,
+      "lost-world": 8,
+    });
+    // No two of them share a picture.
+    const files = spells.map(([, s]) =>
+      readFileSync(join(ROOT, "public", s.asset.path)).toString("base64"),
+    );
+    expect(new Set(files).size).toBe(45);
+    expect(iconFor("spell", "Death's Door").id).toBe("deaths-door");
   });
 
   it("draws the Realm's conditions, Sweets and the Keystone with their own icons", () => {

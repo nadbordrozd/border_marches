@@ -208,5 +208,76 @@
         "height": 512
       }
     ]
+  },
+  "guild-5-a": {
+    "id": "guild-5-a",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "65091bd0-f77b-471c-9cf3-ffb022ffdb72",
+    "submittedAt": "2026-12-29T00:12:58.521Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/town-painted-style-candy.txt",
+          "text": "Richly detailed painterly 16-bit pixel art with many tones and fine pixel clusters, like a classic 1990s fantasy strategy game town screen; fresh clear pastel morning light from the left, soft lilac shadows; no flat colour areas, no thick black outlines."
+        },
+        {
+          "source": "recipe subject",
+          "text": "One building alone: a grand magic tower of giant stacked macarons, the full height of the image: six wide macarons in turn strawberry pink #f28cb0, mint green #9fe0c4 and vanilla cream #f7e6c8 with white cream filling, a little arched door in the lowest; two smaller macaron side turrets with pink icing cones at its foot; a ring balcony of clear sugar glass; sugar-glass windows glowing warm yellow; at the top a tall strawberry icing cone dripping white icing, crowned by a big golden star with a swirl of pink and mint sugar sparkles round it. Seen from the front and slightly above, lit on the left, cool shade on the right. It stands on the bottom edge, its foot flat, no ground under it."
+        }
+      ],
+      "style_image": {
+        "source": "file art/refs/town-panorama/candy/guild-top.png sha256 de24394f31e96a109e76eb3678f8b30177640f3bd09027a0b24a42beb6ff6682",
+        "usage": "copy the painterly brushwork, the materials, the light from the left, the thin dark outline and the pixel size; the new tower is taller and grander than this one"
+      },
+      "reference_images": [
+        {
+          "source": "file art/refs/town-panorama/candy/guild-family.png sha256 9fe4798ba7924ab06f2f73577e3905b1603cde9485f15fa6125a0964e6d1fa74",
+          "usage": "the same Magic Guild at levels 1 to 4: draw the next, taller and grander level 5 of this tower, with the same materials, colours, light, viewing angle and pixel size"
+        }
+      ],
+      "image_size": {
+        "width": 72,
+        "height": 160
+      },
+      "no_background": true,
+      "seed": 30531,
+      "style_options": {
+        "color_palette": true,
+        "outline": true,
+        "detail": true,
+        "shading": true
+      },
+      "description": "Richly detailed painterly 16-bit pixel art with many tones and fine pixel clusters, like a classic 1990s fantasy strategy game town screen; fresh clear pastel morning light from the left, soft lilac shadows; no flat colour areas, no thick black outlines. One building alone: a grand magic tower of giant stacked macarons, the full height of the image: six wide macarons in turn strawberry pink #f28cb0, mint green #9fe0c4 and vanilla cream #f7e6c8 with white cream filling, a little arched door in the lowest; two smaller macaron side turrets with pink icing cones at its foot; a ring balcony of clear sugar glass; sugar-glass windows glowing warm yellow; at the top a tall strawberry icing cone dripping white icing, crowned by a big golden star with a swirl of pink and mint sugar sparkles round it. Seen from the front and slightly above, lit on the left, cool shade on the right. It stands on the bottom edge, its foot flat, no ground under it. Must not include: ground, grass, rock base, cast shadow, people, flag, text, frame, purple."
+    },
+    "at": "2026-12-29T00:13:34.658Z",
+    "usageUsd": 0.08068190312385559,
+    "candidates": [
+      {
+        "file": "guild-5-a-0.png",
+        "sha256": "c067a354c342250ca1dcd215992bc3a4a2b914969ec0155acaf12262ce001dcd",
+        "width": 72,
+        "height": 160
+      },
+      {
+        "file": "guild-5-a-1.png",
+        "sha256": "ae76693e9ebc711b8e52ae51f9d664d00bfccf25d0795611e68c242ae470cfb0",
+        "width": 72,
+        "height": 160
+      },
+      {
+        "file": "guild-5-a-2.png",
+        "sha256": "be1751709c5a68995ba385dc1d9baa678c8c8c40b4d97061c4123bf5b4b86938",
+        "width": 72,
+        "height": 160
+      },
+      {
+        "file": "guild-5-a-3.png",
+        "sha256": "71d624711c701da96c832e49cd55fcd623e250479f3dfb0b92d321ea71f07ea6",
+        "width": 72,
+        "height": 160
+      }
+    ]
   }
 }

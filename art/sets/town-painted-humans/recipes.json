@@ -20,7 +20,17 @@
     "sheet2": {
       "file": "art/refs/town-panorama/humans/sheet-2.png"
     },
-    "realmBuild": "Weathered cream limestone with individual blocks, textured blue slate and red clay roof tiles, white plaster between grained dark timbers, warm lit windows."
+    "realmBuild": "Weathered cream limestone with individual blocks, textured blue slate and red clay roof tiles, white plaster between grained dark timbers, warm lit windows.",
+    "guildFamily": [
+      {
+        "file": "art/refs/town-panorama/humans/guild-family.png",
+        "usage": "the same Magic Guild at levels 1 to 4: draw the next, taller and grander level 5 of this tower, with the same stone, roof, windows, light, viewing angle and pixel size"
+      }
+    ],
+    "guildTop": {
+      "file": "art/refs/town-panorama/humans/guild-top.png",
+      "usage": "copy the painterly brushwork, the materials, the light from the left, the thin dark outline and the pixel size; the new tower is taller and grander than this one"
+    }
   },
   "defaults": {
     "endpoint": "edit-images-v2",
@@ -93,6 +103,22 @@
       "seed": 27412,
       "edit": "@sheet2",
       "subject": "@realmBuild"
+    },
+    {
+      "id": "guild-5-a",
+      "concept": "MAGIC GUILD level 5: the level 4 tower grown taller and grander (bead bzc.305)",
+      "endpoint": "generate-image-v2",
+      "width": 72,
+      "height": 156,
+      "seed": 30511,
+      "fragments": [
+        "town-painted-style"
+      ],
+      "noBackground": true,
+      "references": "@guildFamily",
+      "styleImage": "@guildTop",
+      "subject": "One building alone: a royal wizard tower, the Magic Guild at its last and grandest stage, five storeys of weathered cream limestone blocks #d8c9a3, the full height of the image. A broad base with two crenellated corner turrets and an arched door with an iron grille; a ring balcony; two smaller side turrets with pointed blue slate roofs half way up; a timber-framed top storey with warm lit windows; a tall steep blue slate spire #3d6fb0 crowned by a big shining gold star, a gold ring of stars circling the spire. Seen from the front and slightly above, lit walls on the left, cool shade on the right. It stands on the bottom edge, its foot flat, no ground under it.",
+      "negative": "ground, grass, rock base, pedestal, cast shadow, people, flag, banner, text, frame"
     }
   ],
   "outputs": [
@@ -382,6 +408,17 @@
       ],
       "width": 43,
       "height": 54
+    },
+    {
+      "path": "public/assets/towns/panorama/humans/magic-guild-5.png",
+      "from": "guild-5-a#2",
+      "steps": [
+        {
+          "op": "trim"
+        }
+      ],
+      "width": 68,
+      "height": 142
     },
     {
       "path": "public/assets/towns/panorama/humans/marketplace.png",
