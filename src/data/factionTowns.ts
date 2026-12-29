@@ -70,7 +70,6 @@ interface FactionNames {
   fort: readonly [string, string, string];
   /** Shipyard, Lighthouse and Admiralty (NAVAL 5.7). */
   harbour: readonly [string, string, string];
-  guildCap: 3 | 4 | 5;
   keystone: { id: string; name: string; special: string; effect: string };
 }
 
@@ -81,6 +80,7 @@ function b(
   return { startBuilt: false, requires: [], ...def };
 }
 
+/** Every faction's Magic Guild has five levels (MAGIC_V3.md rule 1). */
 const GUILD_COSTS: readonly ResourceAmounts[] = [
   { gold: 1500, wood: 5, ore: 5 },
   { gold: 1500, wood: 5, ore: 5, essence: 1 },
@@ -91,10 +91,10 @@ const GUILD_COSTS: readonly ResourceAmounts[] = [
 
 const GUILD_TEXT = [
   "Teaches four tier 1 spells; heroes in town start each day with full mana",
-  "Teaches three tier 2 spells, one of them a condition tool",
+  "Teaches three tier 2 spells",
   "Teaches three tier 3 spells; takes a cursed artifact off a hero for 2000 gold",
   "Teaches two tier 4 spells",
-  "Teaches one tier 5 spell",
+  "Teaches two tier 5 spells",
 ];
 
 /** The buildings every town shares (ECONOMY 6.1, 6.2). */
@@ -170,7 +170,7 @@ function commonBuildings(names: FactionNames): BuildingDef[] {
       effect: "Hire heroes for 2500 gold",
     }),
   ];
-  for (let level = 1; level <= names.guildCap; level++) {
+  for (let level = 1; level <= GUILD_COSTS.length; level++) {
     out.push(
       b({
         id: `magic-guild-${level}`,
@@ -303,7 +303,6 @@ export const REALM_TREE: TreeData = assemble(
   {
     fort: ["Palisade", "Keep", "Royal Castle"],
     harbour: ["Royal Docks", "Harbour Light", "Admiralty"],
-    guildCap: 4,
     keystone: {
       id: "round-table",
       name: "Round Table",
@@ -412,7 +411,6 @@ export const CHURCHYARD_TREE: TreeData = assemble(
   {
     fort: ["Iron Railings", "Lych Wall", "Black Gate"],
     harbour: ["Bone Wharf", "Corpse-Candle Tower", "Ghost Fleet Office"],
-    guildCap: 5,
     keystone: {
       id: "hall-of-ancestors",
       name: "Hall of Ancestors",
@@ -522,7 +520,6 @@ export const WARCAMP_TREE: TreeData = assemble(
   {
     fort: ["Stakes", "Scrap Wall", "Skull Tower"],
     harbour: ["Raft Yard", "Bonfire Beacon", "Pirate King's Tent"],
-    guildCap: 3,
     keystone: {
       id: "great-flinger",
       name: "The Great Flinger",
@@ -624,7 +621,6 @@ export const CONFECTIONERY_TREE: TreeData = assemble(
   {
     fort: ["Candy-Cane Fence", "Gingerbread Wall", "Sugar-Glass Keep"],
     harbour: ["Gumdrop Marina", "Peppermint Light", "Licorice Admiralty"],
-    guildCap: 4,
     keystone: {
       id: "the-four-oclock",
       name: "The Four O'Clock",
@@ -735,7 +731,6 @@ export const STEAMWORKS_TREE: TreeData = assemble(
   {
     fort: ["Riveted Palisade", "Ironbound Wall", "Gun Keep"],
     harbour: ["Dry Dock", "Lamp Engine", "Ironclad Board"],
-    guildCap: 4,
     keystone: {
       id: "the-great-boiler",
       name: "The Great Boiler",
@@ -846,7 +841,6 @@ export const BIG_ROCK_TREE: TreeData = assemble(
   {
     fort: ["Log Palisade", "Boulder Wall", "Thunder Rock"],
     harbour: ["Dugout Yard", "Signal Fire", "Canoe Council"],
-    guildCap: 4,
     keystone: {
       id: "the-hot-springs",
       name: "The Hot Springs",

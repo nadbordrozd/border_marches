@@ -405,7 +405,7 @@ function townCard(faction: string): TipBody {
                 ([s, w]) =>
                   `${SCHOOL_NAMES[s as keyof typeof SCHOOL_NAMES] ?? s} ${w}`,
               )
-              .join(", ")}; guild up to level ${f.guildCap ?? "?"}.`,
+              .join(", ")}; Magic Guild of ${f.guildCap ?? "?"} levels.`,
           ),
     ],
     { subtitle: "Faction town" },

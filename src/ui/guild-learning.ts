@@ -1,21 +1,24 @@
 /**
- * Magic learning made visible (bead bzc.81). The rule stays RULES_V2 2.2
- * and 2.9: every hero has a book, and a hero in its own town learns every
- * guild spell its school ranks allow, at once and for free (rank 1 teaches
- * tiers 1-2, rank 2 tiers 1-4, rank 3 all five). These plain models say,
+ * Magic learning made visible (bead bzc.81). The rule is RULES_V2 2.2 and
+ * 2.9 with MAGIC_V3.md rule 5 (`learnBlock` in core/magic/hero.ts): every
+ * hero has a book, and a hero in its own town learns, at once and for free,
+ * every guild spell its school ranks allow (rank 1 teaches tiers 1-2, rank 2
+ * tiers 1-4, rank 3 all five) and its own faction's by hero level. These plain models say,
  * per guild spell and hero, whether it is learnt and if not why, and how a
  * school rank is had; the town screen, the learn dialogs and the map card
  * draw them (unit-tested in tests/ui/guild-learning.test.ts).
  */
 import type { School } from "../core/battle/index.ts";
-import { RANK_MAX_TIER, SCHOOLS } from "../core/battle/index.ts";
+import { SCHOOLS } from "../core/battle/index.ts";
 import type { GameState, HeroState, TownState } from "../core/game/index.ts";
 import { isNavalMap } from "../core/game/index.ts";
 import {
-  canLearn,
+  OWN_SPELL_LEVEL,
   guildLevelOf,
   heroMagic,
   isSpell,
+  learnBlock,
+  rankForTier,
   spellInfo,
   townGuild,
 } from "../core/magic/index.ts";
@@ -24,6 +27,9 @@ import { SCHOOL_NAMES } from "../data/effects.ts";
 import { buildingDef } from "../data/factions.ts";
 import { getHeroClass } from "../data/hero.ts";
 import { SKILLS, type SkillDef } from "../data/skills.ts";
+import { spellOwner } from "./spell-owner.ts";
+
+export { rankForTier } from "../core/magic/index.ts";
 
 /** Where one guild spell stands for one hero (or for nobody). */
 export type GuildSpellState =
@@ -35,6 +41,8 @@ export type GuildSpellState =
       readonly school: School;
       readonly rank: number;
     }
+  /** Its own faction's spell: from this hero level (or by school rank). */
+  | { readonly kind: "needs-level"; readonly level: number }
   /** A vow bars the school outright. */
   | { readonly kind: "barred"; readonly school: School }
   /** A vow caps the school's rank below what the tier needs. */
@@ -47,12 +55,6 @@ export type GuildSpellState =
   | { readonly kind: "not-built"; readonly level: number }
   /** Built, and no hero is in the town to learn it. */
   | { readonly kind: "no-hero" };
-
-/** The school rank a spell tier needs (RANK_MAX_TIER: 0, 2, 4, 5). */
-export function rankForTier(tier: number): number {
-  const r = RANK_MAX_TIER.findIndex((max) => max >= tier);
-  return r < 0 ? 3 : r;
-}
 
 /**
  * Where guild spell `spell` of guild level `level` stands for `hero` in a
@@ -68,17 +70,18 @@ export function guildSpellState(
   if (hero?.pages.includes(spell) === true) return { kind: "learnt" };
   if (level > built) return { kind: "not-built", level };
   if (hero === undefined) return { kind: "no-hero" };
-  const info = spellInfo(spell);
-  const m = heroMagic(hero);
-  const need = rankForTier(info.tier);
-  if (m.barred?.includes(info.school) === true)
-    return { kind: "barred", school: info.school };
-  const cap = m.rankCap?.[info.school];
-  if (cap !== undefined && cap < need)
-    return { kind: "capped", school: info.school, rank: need, cap };
-  if (m.schoolRanks[info.school] < need)
-    return { kind: "needs-rank", school: info.school, rank: need };
-  return { kind: "learns" };
+  const block = learnBlock(heroMagic(hero), spell);
+  switch (block?.kind) {
+    case undefined:
+      return { kind: "learns" };
+    case "rank":
+      return { kind: "needs-rank", school: block.school, rank: block.rank };
+    case "level":
+      return { kind: "needs-level", level: block.level };
+    case "barred":
+    case "capped":
+      return block;
+  }
 }
 
 /** The state as the guild shows it under a spell. */
@@ -89,7 +92,9 @@ export function guildStateText(st: GuildSpellState): string {
     case "learns":
       return "Learns it at the next day's start here";
     case "needs-rank":
-      return `Can't learn yet: needs ${SCHOOL_NAMES[st.school]} rank ${st.rank}`;
+      return `Needs ${SCHOOL_NAMES[st.school]} rank ${st.rank}`;
+    case "needs-level":
+      return `Needs hero level ${st.level}`;
     case "barred":
       return `Can't learn: a vow bars ${SCHOOL_NAMES[st.school]}`;
     case "capped":
@@ -135,9 +140,39 @@ function listWords(parts: readonly string[]): string {
   return `${parts.slice(0, -1).join(", ")} and ${parts[parts.length - 1]}`;
 }
 
-/** The rule in one sentence. */
+/** The school ranks' rule in one sentence. */
 export const RANK_RULE =
   "School rank 1 teaches tiers 1 and 2, rank 2 tiers 1 to 4, rank 3 all five.";
+
+/** The hero levels' rule in one sentence (OWN_SPELL_LEVEL). */
+export const LEVEL_RULE = `A hero learns its own faction's spells without any school: tiers 1 and 2 at once, tier 3 from hero level ${OWN_SPELL_LEVEL[3]}, tier 4 from level ${OWN_SPELL_LEVEL[4]}, tier 5 from level ${OWN_SPELL_LEVEL[5]}.`;
+
+/** Both rules, for a guild shown with nobody to learn there. */
+const LEARN_RULES = `${LEVEL_RULE} Other spells need a school skill. ${RANK_RULE}`;
+
+/** The lowest hero level that opens one more own spell, or null. */
+function nextLevel(states: readonly GuildSpellState[]): number | null {
+  const levels = states.flatMap((s) =>
+    s.kind === "needs-level" ? [s.level] : [],
+  );
+  return levels.length === 0 ? null : Math.min(...levels);
+}
+
+/**
+ * Whether a hero with no school rank finds nothing here to learn, now or by
+ * growing: every spell waits for a school.
+ */
+function needsASchool(
+  hero: HeroState,
+  states: readonly GuildSpellState[],
+): boolean {
+  const ranks = heroMagic(hero).schoolRanks;
+  return (
+    SCHOOLS.every((s) => ranks[s] <= 0) &&
+    states.length > 0 &&
+    states.every((s) => s.kind === "needs-rank" || s.kind === "barred")
+  );
+}
 
 /**
  * How a hero gets the school ranks it lacks (null: it lacks none): the
@@ -206,6 +241,8 @@ export interface GuildSpellView {
   readonly school: School;
   readonly tier: number;
   readonly level: number;
+  /** "Realm" for that faction's own spell, null for a guest (MAGIC_V3.md). */
+  readonly owner: string | null;
   readonly state: GuildSpellState;
   readonly text: string;
   readonly tone: "good" | "bad" | "dim";
@@ -267,6 +304,7 @@ export function guildView(
           school: info.school,
           tier: info.tier,
           level,
+          owner: spellOwner(id),
           state: st,
           text: guildStateText(st),
           tone: guildStateTone(st),
@@ -282,19 +320,25 @@ export function guildView(
   if (built === 0) {
     summary =
       "No guild is built yet. Build Magic Guild 1, and a hero who visits learns its spells at once, free.";
-    howTo = RANK_RULE;
+    howTo = LEARN_RULES;
   } else if (hero === undefined) {
     summary =
-      "A hero who visits learns these spells at once and for free, as far as its school ranks allow.";
-    howTo = RANK_RULE;
+      "A hero who visits learns these spells at once and for free, as far as its level and schools allow.";
+    howTo = LEARN_RULES;
   } else {
     const learnt = states.filter((s) => s.kind === "learnt").length;
-    const noSchool = SCHOOLS.every((s) => heroMagic(hero).schoolRanks[s] <= 0);
+    const noSchool = needsASchool(hero, states);
     summary = noSchool
       ? `${hero.name} has no school of magic, so the guild cannot teach them anything yet.`
       : `${hero.name} has learnt ${learnt} of the ${builtSpells.length} spells built here.`;
+    const lines: string[] = [];
+    if (nextLevel(states) !== null) lines.push(LEVEL_RULE);
     if (need.size > 0 || noSchool)
-      howTo = `${rankHowTo(state, hero, noSchool ? [] : [...need.keys()])} ${RANK_RULE}`;
+      lines.push(
+        rankHowTo(state, hero, noSchool ? [] : [...need.keys()]),
+        RANK_RULE,
+      );
+    if (lines.length > 0) howTo = lines.join(" ");
   }
   return {
     hero: hero === undefined ? null : { id: hero.id, name: hero.name },
@@ -335,7 +379,11 @@ function withheld(state: GameState, town: TownState, hero: HeroState) {
     .filter((s) => s.tone === "bad");
   if (blocked.length === 0) return null;
   const need = neededRanks(blocked.map((s) => s.state));
-  const ranks = [...need].map(([s, r]) => `${SCHOOL_NAMES[s]} rank ${r}`);
+  const level = nextLevel(blocked.map((s) => s.state));
+  const ranks = [
+    ...(level === null ? [] : [`hero level ${level}`]),
+    ...[...need].map(([s, r]) => `${SCHOOL_NAMES[s]} rank ${r}`),
+  ];
   const n = blocked.length;
   return ranks.length > 0
     ? `${n} more ${n === 1 ? "spell" : "spells"} here ${n === 1 ? "needs" : "need"} ${listWords(ranks)}.`
@@ -370,8 +418,9 @@ export function learntModel(
 }
 
 /**
- * Whether entering the town should explain why the hero learnt nothing:
- * its own town with a guild built, and no school rank at all.
+ * Whether entering the town should explain why the hero learnt nothing: its
+ * own town with a guild built, no school rank at all, and no spell of the
+ * hero's own faction there.
  */
 export function learnsNothingForNoSchool(
   state: GameState,
@@ -382,8 +431,14 @@ export function learnsNothingForNoSchool(
   const town = state.towns[townId];
   if (hero === undefined || town === undefined) return false;
   if (town.owner !== hero.owner || guildLevelOf(town) === 0) return false;
-  const ranks = heroMagic(hero).schoolRanks;
-  return SCHOOLS.every((s) => ranks[s] <= 0);
+  const view = guildView(state, town, hero);
+  if (view === null) return false;
+  return needsASchool(
+    hero,
+    view.levels
+      .filter((l) => l.built)
+      .flatMap((l) => l.spells.map((s) => s.state)),
+  );
 }
 
 export interface NoSchoolModel {
@@ -406,7 +461,7 @@ export function noSchoolModel(
   return {
     title: `${hero.name} learns no spells`,
     heroId,
-    sentence: `Every hero has a spellbook, and a guild teaches its spells free, but only in a school the hero has a rank in. ${hero.name} has no school of magic, so the Magic Guild of ${town.name} teaches nothing.`,
+    sentence: `Every hero has a spellbook, and a guild teaches its spells free, but only its own faction's, or those of a school it has a rank in. ${hero.name} has no school of magic, so the Magic Guild of ${town.name} teaches nothing.`,
     howTo: `${rankHowTo(state, hero, [])} ${RANK_RULE}`,
     scrolls:
       "Without a school, scrolls still work: any hero can cast one once, at no mana.",
@@ -433,10 +488,7 @@ export function siteLearningLine(
       return { text: `${hero.name} already knows it.`, tone: "dim" };
     const info = spellInfo(spell);
     const need = rankForTier(info.tier);
-    const m = heroMagic(hero);
-    const ok =
-      canLearn(m, info.school, info.tier) && m.schoolRanks[info.school] >= need;
-    return ok
+    return learnBlock(heroMagic(hero), spell) === null
       ? { text: `${hero.name} learns it as a page.`, tone: "good" }
       : {
           text: `${hero.name} has no ${SCHOOL_NAMES[info.school]} rank ${need}: only a scroll (one cast).`,
@@ -471,8 +523,12 @@ export function guildCardLine(
   const spells = view.levels.filter((l) => l.built).flatMap((l) => l.spells);
   const fresh = spells.filter((s) => s.state.kind === "learns").length;
   const blocked = spells.filter((s) => s.tone === "bad").length;
-  const ranks = heroMagic(hero).schoolRanks;
-  if (SCHOOLS.every((s) => ranks[s] <= 0))
+  if (
+    needsASchool(
+      hero,
+      spells.map((s) => s.state),
+    )
+  )
     return {
       text: `Magic Guild ${view.built}: ${hero.name} has no school of magic and learns nothing here.`,
       tone: "bad",
@@ -484,7 +540,7 @@ export function guildCardLine(
     };
   if (blocked > 0)
     return {
-      text: `Magic Guild ${view.built}: ${hero.name} knows all it can learn here; ${blocked} more need a higher school rank.`,
+      text: `Magic Guild ${view.built}: ${hero.name} knows all it can learn here; ${blocked} more need a higher level or school rank.`,
       tone: "dim",
     };
   return {

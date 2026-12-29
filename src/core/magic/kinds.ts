@@ -17,6 +17,7 @@ import {
 import type {
   BattleCreatureStats,
   ConditionKindDef,
+  Effects,
   GroundKindDef,
 } from "../battle/index.ts";
 import {
@@ -336,11 +337,114 @@ export const MAGIC_CONDITION_KINDS: readonly ConditionKindDef[] = [
   },
 ];
 
+/**
+ * The kinds the faction books share (docs/design/MAGIC_V3.md, bead
+ * bzc.303). Only what no kind above, no engine kind and no faction kind
+ * (Stuck) already does.
+ */
+export const BOOK_CONDITION_KINDS: readonly ConditionKindDef[] = [
+  {
+    id: "double-blow",
+    name: "Double Blow",
+    school: "accord",
+    polarity: "boon",
+    defaultClock: null,
+    text: () => "Its next attack or shot deals double damage; then this ends.",
+    strikeMultiplier(ctx, holder) {
+      if (holder.id !== ctx.attacker.id) return null;
+      if (ctx.kind !== "melee" && ctx.kind !== "shot") return null;
+      return { source: "double-blow", label: "Double Blow", percent: 200 };
+    },
+    onStrike(ctx, holder, c) {
+      if (holder.id !== ctx.attacker.id) return null;
+      if (ctx.kind !== "melee" && ctx.kind !== "shot") return null;
+      return (fx) => {
+        fx.endCondition(holder.id, c.uid);
+      };
+    },
+  },
+  {
+    id: "armoured",
+    name: "Armoured",
+    school: "accord",
+    polarity: "boon",
+    defaultClock: 2,
+    text: (c) =>
+      `Attacks deal ${Math.min(75, c.size)}% less damage to it ${clockText(c.clock)}.`,
+    strikeMultiplier(ctx, holder, c) {
+      if (holder.id !== ctx.defender.id) return null;
+      return {
+        source: "armoured",
+        label: "Armoured",
+        percent: 100 - Math.min(75, c.size),
+      };
+    },
+  },
+  {
+    id: "enraged",
+    name: "Enraged",
+    school: "storm",
+    polarity: "boon",
+    defaultClock: 2,
+    text: (c) =>
+      `Its attacks deal ${c.size}% more damage ${clockText(c.clock)}.`,
+    strikeMultiplier(ctx, holder, c) {
+      if (holder.id !== ctx.attacker.id) return null;
+      return { source: "enraged", label: "Enraged", percent: 100 + c.size };
+    },
+  },
+  {
+    id: "bloodthirsty",
+    name: "Bloodthirsty",
+    school: "hush",
+    polarity: "boon",
+    defaultClock: 3,
+    text: (c) =>
+      `It heals ${Math.min(100, c.size)}% of the damage its attacks deal, bringing back its dead, ${clockText(c.clock)}.`,
+    onStrike(ctx, holder, c) {
+      if (holder.id !== ctx.attacker.id) return null;
+      const me = holder.id;
+      return (fx) => {
+        const x = Math.floor((damageDealt(fx) * Math.min(100, c.size)) / 100);
+        if (x > 0 && fx.isAlive(me)) fx.heal(me, x, { revive: true });
+      };
+    },
+  },
+  {
+    id: "terrified",
+    name: "Terrified",
+    school: "hush",
+    polarity: "bane",
+    cannotRetaliate: true,
+    defaultClock: 2,
+    text: (c) => `It cannot strike back ${clockText(c.clock)}.`,
+  },
+  {
+    id: "dazed",
+    name: "Dazed",
+    school: "clock",
+    polarity: "bane",
+    hold: true,
+    cannotAct: true,
+    defaultClock: 2,
+    text: () => "It misses its next turn, but still strikes back.",
+  },
+];
+
+/** The HP a Strike took, read from the Strike that caused this reaction. */
+function damageDealt(fx: Effects): number {
+  const cause = fx.cause;
+  if (cause === null || cause.type !== "damage") return 0;
+  return cause.redirectedTo === null ? cause.hpLost : cause.damage;
+}
+
 /** Fixed maximum sizes (CONTENT_SPELLS 2.1); others are 3 x the size. */
 export const MAX_SIZE: Readonly<Record<string, number>> = {
   warded: 75,
   mollified: 75,
   drenched: 100,
+  armoured: 75,
+  bloodthirsty: 100,
 };
 
 /** The three ground kinds (CONTENT_SPELLS 2.2). */
@@ -441,7 +545,7 @@ export const SUMMONED_CREATURES: Readonly<Record<string, BattleCreatureStats>> =
 /** Registers the kinds and the summoned creatures' abilities once. */
 export function registerMagicKinds(): void {
   if (hasConditionKind("mending")) return;
-  for (const k of MAGIC_CONDITION_KINDS) {
+  for (const k of [...MAGIC_CONDITION_KINDS, ...BOOK_CONDITION_KINDS]) {
     // Test or debug content may already have registered a kind of this id.
     if (!hasConditionKind(k.id)) registerConditionKind(k);
   }

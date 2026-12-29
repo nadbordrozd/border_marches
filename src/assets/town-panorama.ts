@@ -267,6 +267,7 @@ export function panoramaScene(
  * of a growing building is its own building id ("town-hall", "fort-2",
  * "magic-guild-3"), so the level asked for is the sprite returned; an
  * add-on (a Drill) has its own slot and sprite, not its dwelling's.
+ * A Magic Guild level with no sprite yet shows the highest lower level's.
  * `layout` defaults to the faction's registered one.
  */
 export function buildingSprite(
@@ -281,7 +282,10 @@ export function buildingSprite(
         const key = `panorama-${layout.faction}-${stage.sprite}`;
         return PANORAMA_ASSETS.find((a) => a.key === key) ?? null;
       }
-  return null;
+  const guild = /^magic-guild-(\d)$/.exec(building);
+  return guild !== null && Number(guild[1]) > 1
+    ? buildingSprite(faction, `magic-guild-${Number(guild[1]) - 1}`, layout)
+    : null;
 }
 
 /** How a building and its patch of land fill a window, in CSS pixels. */

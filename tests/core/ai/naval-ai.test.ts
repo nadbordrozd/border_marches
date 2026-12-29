@@ -281,7 +281,10 @@ describe("the harbour in the build order (NAVAL 12)", () => {
     const none = order(t, { harbour: { ...base, ships: 0 } });
     const one = order(t, { harbour: { ...base, ships: 1 } });
     expect(one.indexOf("lighthouse")).toBeLessThan(none.indexOf("lighthouse"));
-    expect(none.indexOf("lighthouse")).toBe(none.length - 1);
+    // Last but for Magic Guild 5, which every faction has (bead bzc.303).
+    expect(none.slice(none.indexOf("lighthouse") + 1)).toEqual([
+      "magic-guild-5",
+    ]);
     expect(one.indexOf("admiralty")).toBeGreaterThan(one.indexOf("lighthouse"));
   });
 

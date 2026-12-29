@@ -297,12 +297,12 @@ function learnKit(
   seed: number,
   rng: Rng,
 ): void {
-  const { weights, cap, alsoFirst } = factionMagic(faction);
+  const { weights, cap } = factionMagic(faction);
   const offer = guildSpells(
     deriveSeed(seed, `book:${faction}`),
     weights,
     cap,
-    alsoFirst,
+    faction,
   );
   const level = Math.min(cap, kit.guild);
   hero.pages = [

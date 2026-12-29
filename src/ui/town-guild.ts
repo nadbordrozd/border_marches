@@ -1,8 +1,8 @@
 /**
  * The Magic Guild in the town screen (bead bzc.81): each guild spell with
  * its icon, name and where it stands for the hero in the town ("Learnt",
- * "Can't learn yet: needs Storm rank 2", "Not built"), and how a school
- * rank is had. The detail pane of a guild building lists its own level;
+ * "Needs hero level 6", "Needs Storm rank 2", "Not built"), whose spell it
+ * is (the faction's own first, MAGIC_V3.md) and how a school rank is had. The detail pane of a guild building lists its own level;
  * the Magic Guild button opens every level in the dialog shell. The models
  * are guild-learning.ts's.
  */
@@ -27,7 +27,11 @@ export function guildSpellRow(s: GuildSpellView): HTMLElement {
     icon,
     el(
       "span.gm-guild-spell-text",
-      el("span.gm-guild-spell-name", s.name),
+      el(
+        "span.gm-guild-spell-name",
+        s.name,
+        s.owner === null ? null : el("span.gm-guild-owner", s.owner),
+      ),
       rulesText(s.text, {
         className: `gm-guild-state gm-guild-${s.tone}`,
         hover: true,
@@ -36,6 +40,7 @@ export function guildSpellRow(s: GuildSpellView): HTMLElement {
   );
   row.dataset["spell"] = s.id;
   row.dataset["state"] = s.state.kind;
+  if (s.owner !== null) row.classList.add("gm-guild-own");
   if (s.state.kind === "not-built") row.classList.add("gm-guild-unbuilt");
   // Offered spells open the spellbook's card on click too (bead bzc.108).
   setInspect(icon, () => spellTip(s.id), `spell:${s.id}`);

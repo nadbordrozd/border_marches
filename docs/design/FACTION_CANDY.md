@@ -55,13 +55,10 @@ damage or numbers.
 | ------ | ----: | -----: | ----: | ---: | ----: |
 | Weight |     1 |      3 |     4 |    2 |     0 |
 
-- **Magic Guild cap: level 4.** The heaviest school is Clock; level 1
-  always holds a Clock page, which the Confectioner (who starts in Clock)
-  can always learn, so no second guarantee is needed. The level 2 condition
-  tool is Wind, Share, Pass on or Feed (never Set off). Tier 5 pages
-  (Double Time among them) come only from shrines and scrolls: a whole army
-  Heartened beside its Dragons is the strongest round the Kingdom
-  could play, and it should be found, not built.
+- **Magic Guild: five levels**, with the Kingdom's own spells always in it
+  ([MAGIC_V3.md](MAGIC_V3.md) section 3; the cap was level 4 until bead
+  bzc.303). The weights above choose the guests; the heaviest school is
+  Clock.
 - **Where it sits on the wheel.** The wheel places a faction at the
   direction of its weights summed as vectors (`leaningAngle`,
   `src/ui/magic-wheel-model.ts`). These weights put the Kingdom at 126
@@ -326,7 +323,7 @@ building per day. Costs marked "common" are in
 | Gingerbread Wall                 | common (Fort 2)                         | Candy-Cane Fence            | Fort level 2                                                                                                                                                                                        |
 | Sugar-Glass Keep                 | common (Fort 3)                         | Gingerbread Wall, City Hall | Fort level 3 with its tower                                                                                                                                                                         |
 | Marketplace, Resource Silo       | common                                  | common                      | Trade; +1 wood and +1 ore a day                                                                                                                                                                     |
-| Magic Guild 1 to 4               | common                                  | common                      | Capped at level 4                                                                                                                                                                                   |
+| Magic Guild 1 to 5               | common                                  | common                      | All five levels                                                                                                                                                                                     |
 | Tavern                           | (start)                                 | -                           | Hire heroes                                                                                                                                                                                         |
 | Gingerbread House (T1)           | (start)                                 | -                           | Gingerbread Men                                                                                                                                                                                     |
 | Mint Range (T2)                  | 750 gold, 5 wood, 1 essence             | Gingerbread House           | Peppermint Archers                                                                                                                                                                                  |
@@ -341,7 +338,7 @@ building per day. Costs marked "common" are in
 | Larder (special)                 | 3000 gold, 5 wood, 3 essence            | Sugarplum Bower             | While its owner holds it, in that player's battles: when a native stack ends a walk on sweets, the sweets are consumed and the stack gains Hastened, clock 2, and is healed 5 x its count, reviving |
 | The Four O'Clock (Keystone Hall) | the Keystone                            | City Hall                   | Common Keystone effects, and every native stack in its owner's armies starts each battle Hastened, clock 1                                                                                          |
 
-Every building: 78,250 gold, 165 wood, 82 ore, 49 essence (25 buildings
+Every building: 81,750 gold, 175 wood, 92 ore, 55 essence (26 buildings
 with the three the town starts with and the Four O'Clock). The tier 6 chain
 (Mint Range, Candy-Cane Fence, Taffy Ranch, Sugarplum Bower, Gummy Den,
 Rock Candy Grotto) costs 45,950 gold, 70 wood, 20 ore and 33 essence: the
@@ -629,7 +626,7 @@ and "cannot walk", round-end extra turns, the per-round melee flag) and 1b
 | The faction is called the Candy Kingdom (orchestrator's call), id `candy`         | The user's words; the concept's "Sweetlands" sketch is superseded                                                                                                                                                          |
 | The birthright is Sticky (melee makes Stuck), not the concept's Edible            | Stuck is a rule a spectator sees in one round, a thing other rules can move and burn, and the pull's partner; Edible spent creatures for good and needed a new verb                                                        |
 | Stuck is a condition that stops walking only, never acting                        | It cannot lock a stack out of the battle, so it is not a Hold; a stuck stack always has someone in reach                                                                                                                   |
-| Clock 4, Accord 3, Hush 2, Bloom 1, Storm 0; guild cap 4                          | The widest empty arc of the wheel, midway between the Realm and the Restless; Storm is opposed to both main schools; tier 5 Double Time with Afters is too much to build                                                   |
+| Clock 4, Accord 3, Hush 2, Bloom 1, Storm 0; guild cap 4 (5 since bead bzc.303)   | The widest empty arc of the wheel, midway between the Realm and the Restless; Storm is opposed to both main schools; tier 5 Double Time with Afters is too much to build                                                   |
 | The Kingdom pulls (Reel In, Come In, Dear) where the Horde pushes                 | One clear physical verb per faction; pushes and pulls meet at Cannonball (6.3)                                                                                                                                             |
 | The tier 6 is a dragon whose bent rule is a round-end second turn                 | A Clock-shaped top tier that pays off holding enemies in place; a dragon for the Realm's Dragonslayer to meet                                                                                                              |
 | The tier 5 is a tank (Chewy) rather than a second damage dealer                   | Someone has to stand beside the stuck enemy and take its blows                                                                                                                                                             |

@@ -114,14 +114,16 @@ const startTowns = (map: GameMap): MapObject[] =>
  * give 1000 XP, rich ones 2000, were 750 and 1500: only those numbers
  * changed; with the old ones the bzc.261 pins hold).
  */
+// Bead bzc.303: the condition tools are tier 3, so shrines and scrolls hold
+// other spells (nothing else differs).
 const DRY: Record<string, string> = {
-  "S:1": "7e88e96d",
-  "S:2": "fc5345d4",
-  "S:3": "497b288d",
-  "M:1": "ec0fd22f",
-  "M:2": "0305d6db",
-  "M:3": "e549e01d",
-  "L:1": "7a7788d8",
+  "S:1": "fbda7367",
+  "S:2": "56296734",
+  "S:3": "edff7b92",
+  "M:1": "00bedeb4",
+  "M:2": "5e735b42",
+  "M:3": "91b78a26",
+  "L:1": "4d79540e",
 };
 
 describe(

@@ -1,0 +1,251 @@
+# Magic v3: a spellbook for every faction
+
+Bead bzc.303 (the frame and the Realm's book); the other five books are
+bzc.304, the art bzc.305. This document adds to
+[RULES_V2.md](RULES_V2.md) section 2 and replaces what it says about guild
+offers, guild caps and learning (2.2, 2.7, 2.9). The shared spells stay in
+[CONTENT_SPELLS.md](CONTENT_SPELLS.md).
+
+The user's request: "I want 5 levels of magic for each faction. they need to
+be varied and powerful and easy to understand (at least the first ones, it's
+ok if they get more complicated later on."
+
+## 1. What was wrong
+
+- No faction had magic of its own: 50 spells in five shared schools, of which
+  a guild drew 13. Guilds stopped at level 3 (the Horde), 4 (four factions) or
+  5 (the Restless).
+- Level 2 always held a condition tool (Feed, Share, Wind, Pass On, Set Off):
+  bookkeeping on other effects, not a spell a new player understands.
+- High levels were weak: The Sky Falls (level 5) deals 117 at Power 3 while
+  Jolt (level 1) deals 50.
+- A might hero with no school skill could learn nothing, so half the heroes
+  never used the guild.
+
+## 2. The rules
+
+1. **Five levels for everyone.** Every faction's Magic Guild has five levels.
+   Level 4 needs a City Hall; costs are in [ECONOMY.md](ECONOMY.md).
+2. **Own spells.** Every faction has a spellbook of eight spells: 2, 2, 2, 1
+   and 1 for levels 1 to 5. They are always in that faction's guild, in every
+   game.
+3. **Guests.** Each level also offers spells of the shared schools, drawn by
+   the town's seed and the faction's school weights: 2, 1, 1, 1, 1. A guild
+   shows 4, 3, 3, 2 and 2 spells. While a book is unfinished, a guest takes
+   each empty own slot, and level 1 then still holds a spell of the faction's
+   heaviest school.
+4. **Condition tools** are tier 3 guests and never guaranteed (8 mana, were
+   tier 2 for 7).
+5. **Learning.** A hero learns its own faction's spells by hero level alone,
+   with no skill:
+
+   | Spell level | From hero level |
+   | ----------: | --------------: |
+   |        1, 2 |               1 |
+   |           3 |               4 |
+   |           4 |               6 |
+   |           5 |               9 |
+
+   The school skill opens them too, whichever comes first, and still adds
+   Power. Heroes of other factions, and all guests, need the school skill
+   (RULES_V2 2.2). Vows bar as before. The guild says why a spell cannot be
+   learnt: "Needs hero level 6", "Needs Storm rank 2".
+
+6. **Schools stay.** An own spell has a school: its colour, its Power bonus,
+   Echo and Fuel. Own spells are not in the shared pool: shrines, scrolls and
+   scholars do not hand them out.
+7. **Once a battle.** A page is cast once per battle and a hero casts once a
+   round, so a level 5 spell may decide a battle.
+8. **Text.** One short plain sentence with real numbers. Levels 1 and 2 use no
+   condition name and none of "Harm", "Hold", "gate" or "bane"; the details go
+   into the second line (`more`).
+9. **Yardstick** (P is Power). An "enemy" area spares own stacks unless the
+   text says otherwise.
+
+   | Spell level | One enemy  | Every enemy, or a big area | A summon's HP |
+   | ----------: | ---------- | -------------------------- | ------------- |
+   |           1 | 25 + 12 P  | -                          | -             |
+   |           2 | 40 + 18 P  | -                          | 40 + 20 P     |
+   |           3 | 60 + 28 P  | 20 + 9 P                   | 60 + 30 P     |
+   |           4 | 110 + 45 P | 45 + 20 P                  | -             |
+   |           5 | -          | 80 + 34 P                  | -             |
+
+Fuel doubles the damage, the heal or the summon where there is one, else the
+size where that is sane, else the spell cannot be Fuelled. Summoned creatures
+leave after the battle. No spell brings an army back larger than it started
+the battle.
+
+Guild offers are worked out from the seed and never stored, so the towns of a
+saved game show the new offers as soon as it is loaded.
+
+## 3. The books
+
+The mana is by level: 4, 7, 10, 14, 20.
+
+### The Realm (faith, banners, knights): built
+
+| Level | Spell           | School | What it does                                                                                                 |
+| ----: | --------------- | ------ | ------------------------------------------------------------------------------------------------------------ |
+|     1 | Mend            | Bloom  | Heals one stack for 20 + 10 P HP and brings back dead creatures.                                             |
+|     1 | Hold the Line   | Accord | All your stacks get +3 Defense for 2 rounds.                                                                 |
+|     2 | Charge!         | Accord | One of your stacks deals double damage with its next attack.                                                 |
+|     2 | Royal Volley    | Storm  | Arrows deal 40 + 18 P damage to one enemy stack.                                                             |
+|     3 | Royal Pardon    | Bloom  | Heals all your stacks for 20 + 10 P HP, bringing back dead creatures, and ends every harmful effect on them. |
+|     3 | Reinforcements  | Accord | Calls Squires worth 60 + 30 P HP to an empty hex to fight for you this battle.                               |
+|     4 | Shining Armour  | Accord | All your stacks take 40% less damage from attacks for 2 rounds.                                              |
+|     5 | Miracle at Dawn | Bloom  | All your stacks heal 100 + 40 P HP; dead creatures and even fallen stacks come back.                         |
+
+Two calls made while building it. Royal Pardon revives (the design did not
+say): a heal that does not can only fill the top creature of a stack, a few HP
+of the 50 the text promises. A fallen stack that Miracle at Dawn brings back
+stands where it fell, uses up its own remains, and is kept after a won battle,
+as one that rose by Rise Again is.
+
+### The Restless (cold, hunger, the dead rising)
+
+| Level | Spell          | School | What it does                                                                                                                      |
+| ----: | -------------- | ------ | --------------------------------------------------------------------------------------------------------------------------------- |
+|     1 | Last Breath    | Hush   | Built: deals 20 + 10 P damage to one stack.                                                                                       |
+|     1 | Grave Chill    | Hush   | One enemy stack moves 2 hexes less and deals 25% less damage for 3 rounds.                                                        |
+|     2 | Up Again       | Hush   | Skeletons worth 40 + 20 P HP rise for you from any fallen stack, friend or foe.                                                   |
+|     2 | Blood Thirst   | Hush   | For 3 rounds one of your stacks heals half the damage it deals, bringing back its dead.                                           |
+|     3 | Terror         | Clock  | No enemy stack can strike back for 2 rounds.                                                                                      |
+|     3 | Plague         | Hush   | One enemy stack loses 25 + 11 P HP at each of its turns for 3 rounds, and stacks of its side next to it catch it.                 |
+|     4 | Death's Door   | Hush   | Deals 110 + 45 P damage to one enemy stack; if it dies, it rises as Skeletons on your side.                                       |
+|     5 | The Long Night | Hush   | For 3 rounds, every enemy stack loses 30 + 13 P HP at the start of each round and your most wounded stack heals half of all that. |
+
+### The Goblin Horde (noise, mobs, explosions)
+
+| Level | Spell             | School | What it does                                                                            |
+| ----: | ----------------- | ------ | --------------------------------------------------------------------------------------- |
+|     1 | War Paint         | Bloom  | Built: your stack deals 10 + 2 P% more damage for 3 rounds, growing by 10% each turn.   |
+|     1 | Big Rock          | Storm  | Deals 25 + 12 P damage to one enemy stack and knocks it back 1 hex.                     |
+|     2 | Hurry Up!         | Clock  | One of your stacks takes an extra turn this round.                                      |
+|     2 | Stink Bomb        | Hush   | Stacks on a hex and the 6 around it take 20 + 9 P damage and cannot shoot for 2 rounds. |
+|     3 | Mob Rule          | Bloom  | All your stacks get +1 Attack for each stack you have on the field, for 3 rounds.       |
+|     3 | Boom Barrel       | Storm  | Deals 45 + 20 P damage to every stack on a hex and the 6 around it, friend or foe.      |
+|     4 | Big Loud Horn     | Storm  | All your stacks get +4 Attack and +2 Speed for 2 rounds and act first.                  |
+|     5 | Smash Everything! | Storm  | For 2 rounds all your stacks deal double damage, but have 4 less Defense.               |
+
+### The Candy Kingdom (sugar, syrup, stopped clocks)
+
+| Level | Spell             | School | What it does                                                                                 |
+| ----: | ----------------- | ------ | -------------------------------------------------------------------------------------------- |
+|     1 | Sugar Rush        | Clock  | One of your stacks moves 3 hexes further, gets +2 Attack and acts first for 2 rounds.        |
+|     1 | Sticky Toffee     | Clock  | One enemy stack cannot walk for 2 rounds.                                                    |
+|     2 | Slice of Cake     | Accord | Heals one of your stacks for 40 + 18 P HP and ends every harmful effect on it.               |
+|     2 | Gingerbread Guard | Accord | Gingerbread Men worth 40 + 20 P HP join you on an empty hex for this battle.                 |
+|     3 | Brain Freeze      | Clock  | One enemy stack of any size misses its next turn.                                            |
+|     3 | Gumball Hail      | Clock  | Deals 20 + 9 P damage to every enemy stack.                                                  |
+|     4 | Sugar Crash       | Clock  | For 2 rounds every enemy stack acts last, moves 2 hexes less and deals 25% less damage.      |
+|     5 | Nap Time          | Clock  | Every enemy stack falls asleep and misses its next turn. A stack that takes damage wakes up. |
+
+### The Deepforge (sparks, plate, big guns)
+
+| Level | Spell              | School | What it does                                                                                          |
+| ----: | ------------------ | ------ | ----------------------------------------------------------------------------------------------------- |
+|     1 | Chain Spark        | Storm  | Deals 25 + 12 P damage to one enemy stack and half as much to one enemy stack next to it.             |
+|     1 | Plate Up           | Hush   | One of your stacks gets +4 Defense for 3 rounds.                                                      |
+|     2 | Clockwork Gunners  | Clock  | Rivet Gunners worth 40 + 20 P HP join you on an empty hex for this battle.                            |
+|     2 | Overheat           | Storm  | One of your stacks deals 50% more damage for 2 rounds, but takes 6 + 3 P damage at each of its turns. |
+|     3 | Cannon Shot        | Storm  | Deals 60 + 22 P damage to every stack in one row, friend or foe.                                      |
+|     3 | Iron Wall          | Hush   | Puts up a wall on 3 hexes in a line for 3 rounds. Nobody can walk through it.                         |
+|     4 | Thunderhead        | Storm  | Lightning deals 70 + 30 P damage to each of the four strongest enemy stacks.                          |
+|     5 | The Big Red Button | Storm  | Deals 120 + 48 P damage to every enemy stack and a quarter of that to your own.                       |
+
+### The Lost World (beasts, tar, a falling star)
+
+| Level | Spell         | School | What it does                                                                                                          |
+| ----: | ------------- | ------ | --------------------------------------------------------------------------------------------------------------------- |
+|     1 | Hot Rock      | Storm  | Deals 18 + 8 P damage to one enemy stack, and 6 + 3 P more at each of its next 2 turns.                               |
+|     1 | Thick Hide    | Bloom  | One of your stacks takes 30% less damage from attacks for 3 rounds.                                                   |
+|     2 | Call the Pack | Bloom  | Raptors worth 40 + 20 P HP join you on an empty hex for this battle.                                                  |
+|     2 | Roar          | Accord | One enemy stack is driven back 3 hexes and cannot strike back this round or the next.                                 |
+|     3 | Blood Frenzy  | Bloom  | One of your stacks deals 50% more damage and moves 2 hexes further for 3 rounds.                                      |
+|     3 | Tar Pit       | Accord | Stacks on a hex and the 6 around it cannot walk for 2 rounds.                                                         |
+|     4 | Trample       | Bloom  | A herd runs down a row and the rows beside it: 60 + 26 P damage to every enemy stack there.                           |
+|     5 | The Big One   | Storm  | A meteor: 140 + 56 P damage to every stack within 2 hexes of a hex, friend or foe, and the ground burns for 2 rounds. |
+
+## 4. How to add a faction spell
+
+One file per faction: `src/core/magic/factions/<faction>.ts`. Nothing else in
+the engine needs a line for a spell that only uses what is below; the guild,
+the spellbooks, the wheel, the gallery and the AI read the file.
+
+1. **Add the spell to the book's `ownSpells` list**, in level order: `id` (the
+   name in kebab case, no punctuation: `deaths-door`, `hurry-up`; the icon has
+   the same key), `name`, `school`, `tier`, `mana` (4, 7, 10, 14, 20),
+   `target`, `fuel` (what Fuel doubles, in words, or null), `scale` when there
+   is a number, `text(p)`, `more(p)` and `resolve`. `factions/humans.ts` has
+   an example of each shape.
+2. **Pick the target rule** (`targets.ts`): `enemy`, `friendly`, `stack`,
+   `freeHex`, `anyRemains` (friend or foe), `area1` to `area3`, `line3`,
+   `row`, `row3` (a row and the rows beside it), or with no choice
+   `allFriendly` and `allEnemies`. When a spell touches less than its rule
+   does (an area that spares own stacks), give `touches` too, with the same
+   list `resolve` uses, so that Echo and Fuel count the right stacks. A
+   spell that calls or raises a roster creature names it in `summons`, so
+   that the battle loads its picture.
+3. **Write `resolve` with the helpers** (`helpers.ts`):
+
+   | To do this                                | Use                                                                           |
+   | ----------------------------------------- | ----------------------------------------------------------------------------- |
+   | Damage                                    | `fx.harm(id, x, { fuelled: c.fuelled })`: Fuel is counted there, not by `dbl` |
+   | A heal, a size, a budget                  | `dbl(n(base, per, c.power), c)`                                               |
+   | Every enemy; the enemies on some hexes    | `foesOf(state, c.side)`; `foesOn(state, c.side, hexes)`                       |
+   | End every harmful effect                  | `endBanes(fx, id)`                                                            |
+   | A condition with a size                   | `addSized(fx, id, kind, size, clock)`                                         |
+   | Miss the next turn; its clock             | `loseNextTurn(fx, id)`; `nextTurnClock(state, id)` (Asleep for Nap Time)      |
+   | A roster creature on a free hex           | `summonRoster(fx, creature, budget, hex, c.side)`, `rosterCount` in the text  |
+   | A roster creature out of remains          | `raiseRoster(fx, creature, budget, hex, c.side)`                              |
+   | A fallen stack back                       | `fallenOf(state, side)` and `bringBack(fx, id, health)`                       |
+   | Push away, pull, an extra turn, act first | `fx.push`, `fx.pull`, `fx.extraTurn`, `fx.hasten`, `fx.delay`                 |
+   | Burning ground, a wall for some rounds    | `fx.addGround` with `fire`, or `rock` with a `clock`                          |
+
+4. **Reuse a condition before making one.** "For N rounds" is clock N; clocks
+   count down at the end of each round.
+
+   | Effect                            | Kind                                |
+   | --------------------------------- | ----------------------------------- |
+   | More or less Defense              | `shielded`, `venomed`               |
+   | More Attack                       | `fired-up`                          |
+   | Faster, slower                    | `quickened`, `slowed`               |
+   | Acts first, acts last             | `hastened`, `delayed`               |
+   | Its attacks deal N% more, N% less | `enraged`, `mollified`              |
+   | Attacks deal N% less to it        | `armoured`                          |
+   | Its next attack deals double      | `double-blow`                       |
+   | Heals N% of the damage it deals   | `bloodthirsty`                      |
+   | Cannot strike back, walk, shoot   | `terrified`, `stuck`, `hushed`      |
+   | Damage at each of its turns       | `burning`                           |
+   | Misses its next turn              | `dazed`; `asleep` (damage wakes it) |
+
+   A kind that only one spell needs (Plague's catching) goes in the same
+   file's `conditions`, with an entry in `src/data/keywords.ts`, an icon or an
+   alias in `CONDITION_ICON_ALIASES` (`src/assets/icons.ts`) and a worth in
+   `conditionWorth` (`src/core/battle/ai.ts`; without one it counts as a mild
+   effect). An effect at the start of a later round (The Long Night) goes in
+   `effects` and is booked with `fx.schedule`.
+
+5. **Give it a look**: a line in `SPELL_FX` (`src/render/fx/spell-fx.ts`).
+   Without one it takes its school's.
+6. **Test it** as `tests/core/magic/faction-humans.test.ts` does: what each
+   spell does on a small field, and that the battle AI casts it when it is
+   good. The AI scores a cast by trying it, so a spell needs no AI code; it
+   overlooks only what the board does not show at once, such as an effect
+   booked for a later round.
+
+## 5. The shared conditions of the books
+
+New with this bead; each borrows an icon until it has its own.
+
+| Condition    | What it says                                                        | Icon borrowed |
+| ------------ | ------------------------------------------------------------------- | ------------- |
+| Double Blow  | Its next attack or shot deals double damage; then this ends.        | Lucky         |
+| Armoured     | Attacks deal N% less damage to it (at most 75%).                    | Shielded      |
+| Enraged      | Its attacks deal N% more damage.                                    | Fired Up      |
+| Bloodthirsty | It heals N% of the damage its attacks deal, bringing back its dead. | Leeched       |
+| Terrified    | It cannot strike back.                                              | Shaken        |
+| Dazed        | It misses its next turn, but still strikes back.                    | Asleep        |
+
+Dazed is a Hold with no gate: it takes a stack of any size, and Wary keeps it
+from being held twice in a row.

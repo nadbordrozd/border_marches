@@ -623,6 +623,20 @@ export interface SpellIconAlias {
  */
 export const SPELL_ICON_ALIASES: Readonly<Record<string, SpellIconAlias>> = {};
 
+/**
+ * Conditions of the factions' spellbooks (MAGIC_V3.md) that borrow the icon
+ * of the condition nearest in meaning until they have one of their own: an
+ * icon in the catalogue under the condition's id is taken first.
+ */
+export const CONDITION_ICON_ALIASES: Readonly<Record<string, string>> = {
+  "double-blow": "lucky",
+  armoured: "shielded",
+  enraged: "fired-up",
+  bloodthirsty: "leeched",
+  terrified: "shaken",
+  dazed: "asleep",
+};
+
 export interface IconRef {
   readonly kind: IconKind;
   /** The normalised content id. */
@@ -697,6 +711,16 @@ export function iconFor(
     };
   }
   const content = iconContent(kind, id);
+  if (
+    kind === "condition" &&
+    content === undefined &&
+    Object.hasOwn(CONDITION_ICON_ALIASES, id)
+  )
+    return {
+      ...iconFor(kind, CONDITION_ICON_ALIASES[id] as string, size),
+      id,
+      name: idOrName,
+    };
   const key = `${kind}:${id}`;
   const own =
     (size === 16 ? SMALL_BY_ID.get(key) : undefined) ??

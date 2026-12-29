@@ -17,10 +17,12 @@ import {
   groundKindIds,
 } from "../core/battle/index.ts";
 import {
+  FACTION_BOOKS,
   SUMMONED_CREATURES,
   allSpells,
   registerSpells,
 } from "../core/magic/index.ts";
+import { shortFactionName } from "./spell-owner.ts";
 import {
   ARTIFACT_LIST,
   HELD_ARTIFACTS,
@@ -429,7 +431,11 @@ function spellSections(): GallerySection[] {
           name: s.name,
           art: [icon("spell", s.id)],
           artNote: iconNote("spell", s.id),
-          facets: { school: s.school, tier: String(s.tier) },
+          facets: {
+            school: s.school,
+            tier: String(s.tier),
+            faction: s.faction ?? "shared",
+          },
         })),
     ),
   );
@@ -449,6 +455,19 @@ function spellFilters(sections: readonly GallerySection[]): GalleryFilter[] {
       sections,
     ),
     filterRow("tier", "Tier", tierOptions(tiers), sections),
+    // Whose spell it is (MAGIC_V3.md): a faction's own, or a shared one.
+    filterRow(
+      "faction",
+      "Faction",
+      [
+        ...FACTION_BOOKS.map((b) => ({
+          value: b.faction,
+          label: shortFactionName(b.faction),
+        })),
+        { value: "shared", label: "Shared" },
+      ],
+      sections,
+    ),
   ];
 }
 

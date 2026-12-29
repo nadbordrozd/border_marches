@@ -12,7 +12,11 @@
  *   grammar=1      decorate the start with conditions, a link, ground and a
  *                  scheduled event (battle grammar UI check, RULES_V2 1)
  *   magic=1        the hero brings a spellbook (pages of every school,
- *                  scrolls, 60 mana) and Shamans cast Mend and Thunderclap
+ *                  scrolls, 60 mana) and Shamans cast Mend and Thunderclap;
+ *                  magic=humans (any faction) that faction's own eight
+ *                  spells instead (MAGIC_V3.md)
+ *   hurt=a0:60,a1:999   those stacks start with that much damage taken (a
+ *                  fallen one leaves its remains)
  *   book=1         open the spellbook once the field is on screen
  *   items=1        the hero wears every item-act artifact (Tinderbox, Cider
  *                  Flask, The Bellhop's Cap, A Pinch of Sand) and its
@@ -65,7 +69,7 @@ import type {
   MagicSetup,
 } from "../../core/battle/index.ts";
 import { casterOf, registerCreatureCaster } from "../../core/battle/index.ts";
-import { registerSpells } from "../../core/magic/index.ts";
+import { factionSpells, registerSpells } from "../../core/magic/index.ts";
 import { ITEM_ACT_IDS, startRuleRefs } from "../../core/battle/hero-effects.ts";
 
 const CREATURE_STUB = {
@@ -167,6 +171,19 @@ export function debugSiege(
       towerHarm: town.fortLevel >= 3 ? 20 + 10 * dwellings : null,
     },
   };
+}
+
+/** Damage already taken by some stacks (`hurt=a0:60,a1:999`). */
+export function debugHurt(state: BattleState, spec: string): BattleState {
+  const d = new Draft(state);
+  const fx = new Resolver(d, () => false);
+  d.beginStep();
+  for (const part of spec.split(",")) {
+    const [id = "", n = ""] = part.split(":");
+    if (Number(n) > 0 && state.stacks.some((s) => s.id === id))
+      d.within(null, "debug", () => void fx.harm(id, Number(n)));
+  }
+  return d.toState();
 }
 
 /**
@@ -523,7 +540,8 @@ export function startBattleDebug(route: Route): void {
           ...debugSiege(town, p.get("towers")),
         };
   if (p.has("armies") || naval !== null) registerSpells();
-  const magic = p.get("magic") === "1" || sc !== null;
+  const own = factionSpells(p.get("magic") ?? "").map((s) => s.id);
+  const magic = p.get("magic") === "1" || own.length > 0 || sc !== null;
   if (magic) {
     registerSpells();
     if (!casterOf({ ...CAVE_SHAMAN }))
@@ -534,6 +552,8 @@ export function startBattleDebug(route: Route): void {
         castCap: 8,
       });
   }
+  const book: MagicSetup =
+    own.length > 0 ? { ...DEBUG_BOOK, pages: own, scrolls: [] } : DEBUG_BOOK;
   const items = p.get("items") === "1";
   if (items) registerSpells();
   const withItems = (base: EngineBattleSetup): EngineBattleSetup =>
@@ -564,7 +584,7 @@ export function startBattleDebug(route: Route): void {
   const engineSetup = (): EngineBattleSetup => {
     const base = withItems(sc?.engine ?? engineSetupFromGame(setup));
     return magic
-      ? { ...base, attacker: { ...base.attacker, magic: DEBUG_BOOK } }
+      ? { ...base, attacker: { ...base.attacker, magic: book } }
       : base;
   };
   let state: BattleState | undefined =
@@ -593,6 +613,9 @@ export function startBattleDebug(route: Route): void {
   const walls = p.get("walls");
   if (walls !== null)
     state = debugWalls(state ?? createBattle(engineSetup()).state, walls);
+  const hurt = p.get("hurt");
+  if (hurt !== null)
+    state = debugHurt(state ?? createBattle(engineSetup()).state, hurt);
   const activeParam = p.get("active");
   if (activeParam !== null) {
     try {

@@ -88,6 +88,14 @@ export const SPELL_FX: Readonly<Record<string, SpellFx>> = {
   // NAVAL 7.2 (bead bzc.154): a rain-coloured wave over the row.
   "tidal-wave": { shape: "wave", element: "rain" },
   thunderclap: { shape: "burst", element: "lightning" },
+  // The Realm's own spells (MAGIC_V3.md, bead bzc.303).
+  "hold-the-line": { shape: "wave" },
+  charge: { shape: "touch" },
+  "royal-volley": { shape: "bolt", element: "wind" },
+  "royal-pardon": { shape: "wave" },
+  reinforcements: { shape: "summon" },
+  "shining-armour": { shape: "wave" },
+  "miracle-at-dawn": { shape: "wave" },
 };
 
 /** Each school's look for a spell with no entry. */

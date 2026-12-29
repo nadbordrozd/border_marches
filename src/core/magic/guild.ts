@@ -1,31 +1,41 @@
 /**
- * Magic guilds (RULES_V2.md 2.9): what each level of a town's guild
- * teaches, drawn once per town from a seed and the faction's school
+ * Magic guilds (RULES_V2.md 2.9, MAGIC_V3.md): what each level of a town's
+ * guild teaches: the faction's own spells, always, and guests from the
+ * shared schools, drawn once per town from a seed and the faction's school
  * weights, visible before building; and learning on a hero's visit.
  *
- * The faction bead (bzc.11) calls {@link guildSpells} with its weights and
- * guild cap, or {@link townGuild} with a town; {@link FACTION_SCHOOL_WEIGHTS}
- * holds the documented weights of the three v0.2 factions.
+ * Nothing of an offer is stored: it is worked out from the seed each time,
+ * so a saved game's towns show the current rules' offers.
  */
 
 import { createRng, deriveSeed } from "../rng.ts";
 import type { School } from "../battle/index.ts";
 import { SCHOOLS } from "../battle/index.ts";
-import { allSpells, spellInfo } from "./catalog.ts";
+import { allSpells } from "./catalog.ts";
 import type { SpellInfo } from "./catalog.ts";
-import { canLearn } from "./hero.ts";
+import { factionSpells } from "./factions/index.ts";
+import { learnBlock } from "./hero.ts";
 import type { HeroMagic } from "./hero.ts";
 
 export type SchoolWeights = { readonly [S in School]: number };
 
-/** Spells offered per guild level 1..5 (index = level - 1); tier = level. */
-export const GUILD_OFFERS: readonly number[] = [4, 3, 3, 2, 1];
+/** The faction's own spells per guild level 1..5 (index = level - 1). */
+export const OWN_OFFERS: readonly number[] = [2, 2, 2, 1, 1];
+
+/** Guests from the shared schools per guild level 1..5. */
+export const GUEST_OFFERS: readonly number[] = [2, 1, 1, 1, 1];
+
+/** Spells offered per guild level 1..5: 4, 3, 3, 2, 2; tier = level. */
+export const GUILD_OFFERS: readonly number[] = OWN_OFFERS.map(
+  (own, i) => own + (GUEST_OFFERS[i] as number),
+);
 
 export const MAX_GUILD_LEVEL = 5;
 
 /**
- * Weights and guild caps from FACTION_HUMANS/UNDEAD/GOBLINS/CANDY/DWARVES/
- * LOST_WORLD section 2.
+ * The guests' school weights from FACTION_HUMANS/UNDEAD/GOBLINS/CANDY/
+ * DWARVES/LOST_WORLD section 2. Every faction's guild has five levels
+ * (MAGIC_V3.md rule 1).
  */
 export const FACTION_SCHOOL_WEIGHTS: Readonly<
   Record<
@@ -33,19 +43,12 @@ export const FACTION_SCHOOL_WEIGHTS: Readonly<
     {
       readonly weights: SchoolWeights;
       readonly cap: number;
-      /**
-       * A second school whose battle page level 1 also guarantees (the
-       * Realm's Bloom since balance round 4: the Enchanter starts in Bloom,
-       * so its first guild visit always finds a page it can learn).
-       */
-      readonly alsoFirst?: School;
     }
   >
 > = {
   humans: {
     weights: { bloom: 3, accord: 4, clock: 2, hush: 0, storm: 1 },
-    cap: 4,
-    alsoFirst: "bloom",
+    cap: 5,
   },
   undead: {
     weights: { bloom: 0, accord: 1, clock: 3, hush: 4, storm: 2 },
@@ -53,25 +56,19 @@ export const FACTION_SCHOOL_WEIGHTS: Readonly<
   },
   goblins: {
     weights: { bloom: 4, accord: 0, clock: 2, hush: 2, storm: 2 },
-    cap: 3,
+    cap: 5,
   },
-  // FACTION_CANDY 2: level 1 always holds a Clock page (the heaviest), which
-  // the Confectioner can always learn, so no second guarantee.
   candy: {
     weights: { bloom: 1, accord: 3, clock: 4, hush: 2, storm: 0 },
-    cap: 4,
+    cap: 5,
   },
-  // FACTION_DWARVES 2: level 1 always holds a Storm page (the heaviest),
-  // which the Artificer can always learn, so no second guarantee.
   dwarves: {
     weights: { bloom: 1, accord: 0, clock: 2, hush: 3, storm: 4 },
-    cap: 4,
+    cap: 5,
   },
-  // FACTION_LOST_WORLD 2: level 1 always holds a Bloom page (the heaviest),
-  // which the Beastcaller can always learn, so no second guarantee.
   "lost-world": {
     weights: { bloom: 4, accord: 3, clock: 0, hush: 1, storm: 2 },
-    cap: 4,
+    cap: 5,
   },
 };
 
@@ -87,7 +84,6 @@ export const EVEN_WEIGHTS: SchoolWeights = {
 export function factionMagic(faction: string): {
   weights: SchoolWeights;
   cap: number;
-  alsoFirst?: School;
 } {
   return FACTION_SCHOOL_WEIGHTS[faction] ?? { weights: EVEN_WEIGHTS, cap: 5 };
 }
@@ -127,19 +123,21 @@ function heaviest(weights: SchoolWeights): School {
 
 /**
  * The spells of every guild level of one town, levels 1 to `cap` (index =
- * level - 1), drawn without replacement, weighted by school (2.9).
- * Guarantees: level 1 has a spell of the heaviest school, and a battle
- * spell of `alsoFirst` when given; level 2 has exactly one condition tool,
- * of a school weighted above 0. The pool holds
- * battle and adventure spells; faction-only pages are not in it, and the
- * naval spells only when `naval` (NAVAL 7.5: filtered before drawing, so a
- * map that is not naval draws exactly what it drew before them).
+ * level - 1): first `faction`'s own spells of that tier (MAGIC_V3.md rule
+ * 2), then guests drawn without replacement from the shared pool, weighted
+ * by school (rule 3). A guest also takes each own slot the faction's book
+ * does not fill yet; then, and with no faction, level 1 keeps its guarantee
+ * of a spell of the heaviest school, so a new hero finds something to learn.
+ *
+ * The pool holds battle and adventure spells; own spells and creature pages
+ * are not in it, and the naval spells only when `naval` (NAVAL 7.5: filtered
+ * before drawing, so a map that is not naval draws as if there were none).
  */
 export function guildSpells(
   seed: number,
   weights: SchoolWeights,
   cap = MAX_GUILD_LEVEL,
-  alsoFirst?: School,
+  faction?: string,
   naval = false,
 ): string[][] {
   validate(weights);
@@ -147,50 +145,27 @@ export function guildSpells(
   const pool = allSpells().filter(
     (s) => s.pool && weights[s.school] > 0 && (naval || !s.naval),
   );
+  const book = faction === undefined ? [] : factionSpells(faction);
   const levels: string[][] = [];
   for (let level = 1; level <= Math.min(cap, MAX_GUILD_LEVEL); level++) {
-    const want = GUILD_OFFERS[level - 1] as number;
+    const own = book.filter((s) => s.tier === level).map((s) => s.id);
+    const want = Math.max(0, (GUILD_OFFERS[level - 1] as number) - own.length);
     let tierPool = pool.filter((s) => s.tier === level);
-    const chosen: SpellInfo[] = [];
+    const guests: SpellInfo[] = [];
     const take = (s: SpellInfo | null): void => {
       if (!s) return;
-      chosen.push(s);
+      guests.push(s);
       tierPool = tierPool.filter((x) => x.id !== s.id);
     };
-    if (level === 1) {
+    if (level === 1 && own.length < (OWN_OFFERS[0] as number)) {
       const top = heaviest(weights);
-      take(
-        pick(
-          rng,
-          tierPool.filter((s) => s.school === top),
-          weights,
-        ),
-      );
-      if (alsoFirst !== undefined && alsoFirst !== top)
-        take(
-          pick(
-            rng,
-            tierPool.filter(
-              (s) => s.school === alsoFirst && s.kind === "battle",
-            ),
-            weights,
-          ),
-        );
+      const first = tierPool.filter((s) => s.school === top);
+      take(pick(rng, first, weights));
     }
-    if (level === 2) {
-      take(
-        pick(
-          rng,
-          tierPool.filter((s) => s.tool),
-          weights,
-        ),
-      );
-      tierPool = tierPool.filter((s) => !s.tool);
-    }
-    while (chosen.length < want && tierPool.length > 0) {
+    while (guests.length < want && tierPool.length > 0) {
       take(pick(rng, tierPool, weights));
     }
-    levels.push(chosen.map((s) => s.id));
+    levels.push([...own, ...guests.map((s) => s.id)]);
   }
   return levels;
 }
@@ -209,12 +184,12 @@ export function townGuild(
   town: { readonly id: string; readonly faction: string },
   naval = false,
 ): string[][] {
-  const { weights, cap, alsoFirst } = factionMagic(town.faction);
+  const { weights, cap } = factionMagic(town.faction);
   return guildSpells(
     townGuildSeed(gameSeed, town.id),
     weights,
     cap,
-    alsoFirst,
+    town.faction,
     naval,
   );
 }
@@ -246,9 +221,8 @@ export function learnableFromGuild(
   const out: string[] = [];
   for (const ids of offer.slice(0, level)) {
     for (const id of ids) {
-      const s = spellInfo(id);
       if (magic.knownSpells.includes(id)) continue;
-      if (canLearn(magic, s.school, s.tier)) out.push(id);
+      if (learnBlock(magic, id) === null) out.push(id);
     }
   }
   return out;

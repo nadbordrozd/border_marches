@@ -119,10 +119,10 @@ requirements and effects do not. One building per town per day.
 | Marketplace   | 500 gold, 5 wood                      | -                              | Trade ([section 7](#7-marketplace))                         |
 | Resource Silo | 1500 gold, 5 ore                      | Marketplace                    | +1 wood and +1 ore a day                                    |
 | Magic Guild 1 | 1500 gold, 5 wood, 5 ore              | -                              | Four tier 1 spells; heroes here start the day at full mana  |
-| Magic Guild 2 | 1500 gold, 5 wood, 5 ore, 1 essence   | Magic Guild 1                  | Three tier 2 spells, one a condition tool                   |
+| Magic Guild 2 | 1500 gold, 5 wood, 5 ore, 1 essence   | Magic Guild 1                  | Three tier 2 spells                                         |
 | Magic Guild 3 | 2000 gold, 5 wood, 5 ore, 2 essence   | Magic Guild 2                  | Three tier 3 spells; lifts curses for 2000 gold             |
-| Magic Guild 4 | 2500 gold, 10 wood, 10 ore, 4 essence | Magic Guild 3, City Hall       | Two tier 4 spells (not the Horde)                           |
-| Magic Guild 5 | 3500 gold, 10 wood, 10 ore, 6 essence | Magic Guild 4                  | One tier 5 spell (the Restless only)                        |
+| Magic Guild 4 | 2500 gold, 10 wood, 10 ore, 4 essence | Magic Guild 3, City Hall       | Two tier 4 spells                                           |
+| Magic Guild 5 | 3500 gold, 10 wood, 10 ore, 6 essence | Magic Guild 4                  | Two tier 5 spells                                           |
 | Tavern        | (start)                               | -                              | Hire a hero for 2500 gold (RULES_V2 5.4)                    |
 
 Fort levels do not change creature growth

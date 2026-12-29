@@ -8,6 +8,7 @@
 //
 //   node tests/ui/casting-check.mjs [--out=<dir>] [--size=1280x800,1024x768t]
 //                                   [--only=damage,area,...]
+//                                   [--faction=humans]
 //
 // Flows: damage (Jolt on an enemy), area (Broadside), ally (a buff on one
 // of yours), all (Orchard Day: no aiming), two (Scapegoat: two stacks),
@@ -15,6 +16,11 @@
 // the action bar), item (the Tinderbox: an item act with no target),
 // map-all (Dowse on the map), map-aim (Ask the Dead on a map cell). A flow
 // whose spell cannot be cast in its battle is skipped with a note.
+// With --faction, instead one flow per spell of that faction's own book
+// (MAGIC_V3.md), named by its id: a wounded army with one stack fallen;
+// and "guild", that faction's Magic Guild with all five levels built and a
+// level 1 hero who has just walked in (every spell's state, a spell that
+// needs a higher hero level pointed at, the hero's spellbook).
 // Whatever confirmation the UI asks for (a Cast or Use button, a second
 // tap) is taken and counted.
 //
@@ -53,7 +59,8 @@ const CHROME =
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 const BATTLE = "?mute=1&view=battle&scenario=realm&steps=0";
-const FLOWS = [
+const OWN = `?mute=1&view=battle&armies=${flags.faction},undead&magic=${flags.faction}&seed=7&steps=0&active=a0&hurt=a0:40,a1:60,a2:999`;
+let FLOWS = [
   { name: "damage", spell: "jolt", url: BATTLE, prefer: "enemy" },
   { name: "area", spell: "broadside", url: BATTLE, prefer: "enemy" },
   {
@@ -553,6 +560,67 @@ function skip(why) {
   return false;
 }
 
+/** The faction's guild at level 5 with a hero in town, then its book. */
+async function guildFlow(size) {
+  await go(
+    `?mute=1&seed=4242&size=S&players=2&faction=${flags.faction}&autostart=1`,
+  );
+  await waitFor("window.__bmGame", "adventure map", 30000);
+  await waitFor("!window.__bmGame.busy()", "idle", 30000);
+  await sleep(2600);
+  await evaluate(`(async () => {
+    const g = window.__bmGame;
+    const s = g.state();
+    const h = s.heroes.find((x) => x.id === g.selectedHero());
+    const t = Object.values(s.towns).find((x) => x.owner === h.owner);
+    const o = s.map.objects.find((x) => x.id === t.id);
+    [h.x, h.y] = [o.x, o.y];
+    for (let n = 1; n <= 5; n++)
+      if (!t.buildings.includes('magic-guild-' + n)) t.buildings.push('magic-guild-' + n);
+    const m = await import('/src/core/magic/index.ts');
+    h.pages = [...new Set([...h.pages, ...m.factionSpells(t.faction).filter((x) => x.tier <= 2).map((x) => x.id)])];
+    h.mana = 20;
+    g.openTown(t.id);
+  })()`);
+  await waitFor("document.querySelector('.gm-town')", "the town");
+  await sleep(900);
+  await shot("town");
+  const guild = await centre('[data-action="guild"]');
+  if (!guild) return skip("no guild button");
+  await input("open the guild", "click", guild, size);
+  await sleep(500);
+  await shot("guild");
+  const bad = await evaluate(`(() => {
+    const out = [];
+    const root = document.querySelector('.gm-guild-dialog') ?? document.body;
+    for (const n of root.querySelectorAll('*')) {
+      const r = n.getBoundingClientRect();
+      if (r.width === 0 || !n.childElementCount && !n.textContent.trim()) continue;
+      if (r.right > innerWidth + 1 || r.bottom > innerHeight + 1) out.push('outside: ' + n.className);
+      if (n.scrollWidth > n.clientWidth + 1 && getComputedStyle(n).overflowX === 'hidden') out.push('cut: ' + n.className + ' ' + n.textContent.trim().slice(0, 30));
+    }
+    return [...new Set(out)].slice(0, 8);
+  })()`);
+  if (bad.length > 0) failures.push(`${TAG} guild: ${bad.join("; ")}`);
+  const late = await centre(".gm-guild-dialog [data-state='needs-level']");
+  if (late) await input("a spell for a higher level", "click", late, size);
+  await key("Escape");
+  await key("Escape");
+  await key("Escape");
+  await sleep(500);
+  await input("the hero's spellbook", "key", "m", size);
+  await sleep(500);
+  await shot("book");
+  const tab = await evaluate(`(() => {
+    const b = [...document.querySelectorAll('.gm-book-dialog button')].find((x) => /^Combat/.test(x.textContent.trim()));
+    if (!b) return null;
+    const r = b.getBoundingClientRect();
+    return { x: r.x + r.width / 2, y: r.y + r.height / 2 };
+  })()`);
+  if (tab) await input("battle pages", "click", tab, size);
+  return true;
+}
+
 async function mapFlow(f, size) {
   await go("?mute=1&seed=4242&size=S&players=2&faction=humans&autostart=1");
   await waitFor("window.__bmGame", "adventure map", 30000);
@@ -648,6 +716,19 @@ try {
   BASE = await startServer();
   await startChrome();
   console.log(`- server ${BASE}, out ${OUT}`);
+  if (flags.faction) {
+    await go("?mute=1&view=gallery");
+    const book = await evaluate(
+      `import('/src/core/magic/index.ts').then((m) => m.factionSpells(${JSON.stringify(flags.faction)}).map((s) => [s.id, s.target]))`,
+    );
+    FLOWS = book.map(([id, target]) => ({
+      name: id,
+      spell: id,
+      url: OWN,
+      prefer: target === "friendly" ? "friendly" : "enemy",
+    }));
+    FLOWS.push({ name: "guild", spell: "guild", guild: true });
+  }
   const only = flags.only ? flags.only.split(",") : null;
   for (const size of SIZES) {
     TAG = `${size.w}x${size.h}${size.touch ? "-touch" : "-mouse"}`;
@@ -657,7 +738,11 @@ try {
       const spec = { ...f };
       try {
         await freshTab(size);
-        const ok = await (f.map ? mapFlow(spec, size) : battleFlow(spec, size));
+        const ok = await (f.guild
+          ? guildFlow(size)
+          : f.map
+            ? mapFlow(spec, size)
+            : battleFlow(spec, size));
         rows.push({
           size: TAG,
           flow: f.name,

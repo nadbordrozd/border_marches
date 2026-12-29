@@ -168,7 +168,7 @@ export const FACTIONS: readonly FactionDef[] = [
       ability: "shield-wall",
     },
     schools: { bloom: 3, accord: 4, clock: 2, hush: 0, storm: 1 },
-    guildCap: 4,
+    guildCap: 5,
   },
   {
     id: "undead",
@@ -202,7 +202,7 @@ export const FACTIONS: readonly FactionDef[] = [
       ability: "gang-up",
     },
     schools: { bloom: 4, accord: 0, clock: 2, hush: 2, storm: 2 },
-    guildCap: 3,
+    guildCap: 5,
   },
   {
     id: "candy",
@@ -219,7 +219,7 @@ export const FACTIONS: readonly FactionDef[] = [
       ability: "sticky",
     },
     schools: { bloom: 1, accord: 3, clock: 4, hush: 2, storm: 0 },
-    guildCap: 4,
+    guildCap: 5,
   },
   {
     id: "dwarves",
@@ -236,7 +236,7 @@ export const FACTIONS: readonly FactionDef[] = [
       ability: "stoke",
     },
     schools: { bloom: 1, accord: 0, clock: 2, hush: 3, storm: 4 },
-    guildCap: 4,
+    guildCap: 5,
   },
   {
     id: "lost-world",
@@ -253,7 +253,7 @@ export const FACTIONS: readonly FactionDef[] = [
       ability: "running-start",
     },
     schools: { bloom: 4, accord: 3, clock: 0, hush: 1, storm: 2 },
-    guildCap: 4,
+    guildCap: 5,
   },
 ];
 

@@ -256,11 +256,14 @@ const SNAPSHOT: Record<
   // guards hold other tiers, counts and fight values, and a start-area
   // guard's statement names its start (`home`); nothing placed moved and
   // the object counts hold.
+  // Bead bzc.303 (MAGIC_V3 rule 4): the five condition tools went from tier
+  // 2 to 3, so shrines, scholars and scroll prizes of those tiers hold other
+  // spells on every map; nothing else differs.
   "keepers-toll": {
-    base: "a1d9fd64",
+    base: "cdbab0b0",
     // Bead bzc.110: buildings moved out of the ways (the oasis that had
     // no room removed by an edit).
-    built: "42e5e1a7",
+    built: "f7bf1ac5",
     objects: 380,
     towns: [
       ["town-1", 7, 7, null],
@@ -271,10 +274,10 @@ const SNAPSHOT: Record<
     ],
   },
   "hourglass-marches": {
-    base: "2c6f67bc",
+    base: "76d091fd",
     // Bead bzc.110: buildings moved out of the ways. Bead bzc.249: fourteen
     // site guards by the two northern starts (the fill makes room).
-    built: "8ae03cff",
+    built: "c87ac3e2",
     objects: 779,
     towns: [
       ["town-1", 30, 60, null],
@@ -289,14 +292,14 @@ const SNAPSHOT: Record<
   // Bead bzc.102: the Ninefold Landfall is generated with the map
   // composition (treasure clusters, clearings, ponds) and re-authored.
   "ninefold-landfall": {
-    base: "e0792aa7",
+    base: "353de783",
     // Bead bzc.110: buildings moved out of the ways. Bead bzc.125: the
     // lava fields' own decorations and props, and an Infernal Forge, a
     // Brimstone Pit and a Shrine of Embers added by the edits in place of
     // two learning stones (the base is unchanged). Bead bzc.183: lava lakes
     // and streams on the volcanic ground (here and on the Folly). Bead
     // bzc.249: seventeen site guards by the Realm and the Restless.
-    built: "e56a9eae",
+    built: "a48812f6",
     objects: 917,
     towns: [
       ["town-1", 62, 59, null],
@@ -312,8 +315,8 @@ const SNAPSHOT: Record<
   // bzc.135: its base moved only by the seeded faction of Compass Rose
   // (town-5, undead to humans), which its edits pin to humans.
   "cartographers-folly": {
-    base: "7a815fe2",
-    built: "00ecf5d8",
+    base: "07345c53",
+    built: "980112f1",
     objects: 831,
     towns: [
       ["town-1", 59, 8, null],
@@ -335,8 +338,8 @@ const SNAPSHOT: Record<
   // same places) and the drift is 2.5 times as thick and closer-set (twelve
   // objects more).
   "saltglass-isles": {
-    base: "f4f02201",
-    built: "718b06b7",
+    base: "6fc66243",
+    built: "d8ba61dd",
     objects: 520,
     towns: [
       ["town-1", 16, 18, null],
@@ -355,8 +358,8 @@ const SNAPSHOT: Record<
   // or more from every start (six objects more). Bead bzc.249: 21 site
   // guards by the Realm and the Candy Kingdom.
   "tenfold-shore": {
-    base: "797c058b",
-    built: "1817be3b",
+    base: "f67de8db",
+    built: "b48ed0df",
     objects: 1295,
     towns: [
       ["town-1", 20, 33, null],
@@ -374,8 +377,8 @@ const SNAPSHOT: Record<
   // its ragged coast and own zone warp (MapChart.warp, opt-in), seed 37.
   // Bead bzc.249: twelve site guards, nine by the western start.
   "quartered-crown": {
-    base: "a124d175",
-    built: "9e929b50",
+    base: "5034cf14",
+    built: "c438f04f",
     objects: 1162,
     towns: [
       ["town-1", 53, 21, null],
@@ -393,8 +396,8 @@ const SNAPSHOT: Record<
   },
   // The demo map (bead bzc.289), tested in tests/ui/grand-tour.test.ts.
   "grand-tour": {
-    base: "2071f886",
-    built: "522bdd76",
+    base: "160165b3",
+    built: "33a16dbf",
     objects: 150,
     towns: [
       ["town-1", 22, 34, "Oathmere"],

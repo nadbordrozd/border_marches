@@ -21,7 +21,7 @@ import {
   stepHex,
   turnOrder,
 } from "../battle/index.ts";
-import { hasRule } from "../battle/rules.ts";
+import { hasRule, otherSide } from "../battle/rules.ts";
 import { siegeBlocks } from "../battle/siege.ts";
 import type {
   ActTarget,
@@ -63,8 +63,12 @@ export type TargetRule =
   | "wind"
   /** A hex holding remains of a stack the caster's side owned. */
   | "remains"
+  /** A hex holding remains of any stack, friend or foe (MAGIC_V3.md). */
+  | "anyRemains"
   /** Every stack of the caster's side (no choice). */
   | "allFriendly"
+  /** Every enemy stack (no choice; MAGIC_V3.md). */
+  | "allEnemies"
   /** Every remains of the caster's side (no choice). */
   | "allRemains"
   /** The friendly stack about to act (no choice). */
@@ -73,7 +77,9 @@ export type TargetRule =
    * One row of hexes, chosen by any hex in it (Tidal Wave, NAVAL 7.2):
    * every stack standing in the row.
    */
-  | "row";
+  | "row"
+  /** A row and the rows beside it, chosen by any hex of the middle row. */
+  | "row3";
 
 export const TARGET_COUNT: Readonly<Record<TargetRule, number>> = {
   stack: 1,
@@ -91,10 +97,13 @@ export const TARGET_COUNT: Readonly<Record<TargetRule, number>> = {
   passOn: 2,
   wind: 2,
   remains: 1,
+  anyRemains: 1,
   allFriendly: 0,
+  allEnemies: 0,
   allRemains: 0,
   active: 0,
   row: 1,
+  row3: 1,
 };
 
 export const AREA_RADIUS: Partial<Record<TargetRule, number>> = {
@@ -120,7 +129,9 @@ export function targetSteps(
     case "area2":
     case "area3":
     case "remains":
+    case "anyRemains":
     case "row":
+    case "row3":
       return ["hex"];
     case "line3":
       return ["hex", "hex", "hex"];
@@ -132,6 +143,7 @@ export function targetSteps(
     case "wind":
       return ["condition", "choice"];
     case "allFriendly":
+    case "allEnemies":
     case "allRemains":
     case "active":
       return [];
@@ -231,6 +243,11 @@ export function rowHexes(row: number): Hex[] {
   return out;
 }
 
+/** Every hex of a row and the rows beside it that are on the field. */
+export function row3Hexes(row: number): Hex[] {
+  return [row - 1, row, row + 1].flatMap((r) => rowHexes(r)).filter(inBounds);
+}
+
 /** A hex and every hex within `r` of it, in field (row) order. */
 export function discHexes(center: Hex, r: number): Hex[] {
   const out: Hex[] = [];
@@ -299,6 +316,13 @@ export function ownRemains(state: BattleState, side: BattleSide): Hex[] {
         g.remains !== null &&
         remainsQualify(state, side, g.remains.owner),
     )
+    .map((g) => g.hex);
+}
+
+/** Hexes holding remains of any stack, friend or foe, in field order. */
+export function anyRemains(state: BattleState): Hex[] {
+  return state.ground
+    .filter((g) => g.class === "remains" && g.remains !== null)
     .map((g) => g.hex);
 }
 
@@ -438,12 +462,19 @@ export function targetRuleError(
         ? null
         : "the remains must be of a stack your side owned";
     }
+    case "anyRemains": {
+      if (!isHexTarget(t0)) return "choose remains";
+      const g = groundAt(state, hexOf(t0));
+      return g && g.class === "remains" && g.remains ? null : "choose remains";
+    }
     case "allFriendly":
+    case "allEnemies":
     case "allRemains":
       return null;
     case "active":
       return null;
     case "row":
+    case "row3":
       if (!isHexTarget(t0) || !inBounds(hexOf(t0))) return "choose a row";
       return null;
   }
@@ -579,10 +610,23 @@ export function ruleCandidates(
     }
     case "remains":
       return ownRemains(state, side).map((h) => [{ hex: h }]);
+    case "anyRemains":
+      return anyRemains(state).map((h) => [{ hex: h }]);
     case "allFriendly":
+    case "allEnemies":
     case "allRemains":
     case "active":
       return [[]];
+    case "row3": {
+      // One target per middle row that would touch an enemy.
+      const rows = new Set<number>();
+      for (const s of enemies)
+        for (const r of [s.hex.row - 1, s.hex.row, s.hex.row + 1])
+          if (inBounds({ col: 0, row: r })) rows.add(r);
+      return [...rows]
+        .sort((a, b) => a - b)
+        .map((row) => [{ hex: { col: Math.floor(BATTLE_WIDTH / 2), row } }]);
+    }
     case "row": {
       // One target per row holding an enemy, aimed at its middle hex.
       const rows = [...new Set(enemies.map((s) => s.hex.row))].sort(
@@ -626,13 +670,18 @@ export function ruleTouches(
       return [conditionOf(t0).stack, stackOf(t1)];
     case "allFriendly":
       return sideStacks(state, casterSide(state, actorId));
+    case "allEnemies":
+      return sideStacks(state, otherSide(casterSide(state, actorId)));
     case "active":
       return [actorId];
     case "row":
       return stacksOn(state, rowHexes(hexOf(t0).row));
+    case "row3":
+      return stacksOn(state, row3Hexes(hexOf(t0).row));
     case "freeHex":
     case "line3":
     case "remains":
+    case "anyRemains":
     case "allRemains":
       return [];
   }

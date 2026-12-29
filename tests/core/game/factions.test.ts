@@ -79,11 +79,12 @@ function rich(s: GameState): GameState {
 const TOTALS: Record<string, [number, number, number, number, number]> = {
   // [buildings, gold, wood, ore, essence] (FACTION_* section 9); the tier
   // 4-6 dwellings at Heroes prices since bead bzc.243 (BALANCE.md 14).
-  humans: [25, 80500, 175, 119, 36],
+  // Magic Guild 5 (and the Horde's 4) joined with bead bzc.303.
+  humans: [26, 84000, 185, 129, 42],
   undead: [26, 84000, 127, 157, 54],
-  goblins: [24, 73000, 204, 87, 30],
-  candy: [25, 78250, 165, 82, 49],
-  dwarves: [25, 78800, 135, 155, 36],
+  goblins: [26, 79000, 224, 107, 40],
+  candy: [26, 81750, 175, 92, 55],
+  dwarves: [26, 82300, 145, 165, 42],
 };
 
 const FIRST_DWELLING: Record<string, [string, string, number]> = {

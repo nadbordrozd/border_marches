@@ -65,6 +65,8 @@ describe("hallLayout", () => {
       "magic-guild-2",
       "magic-guild-3",
       "magic-guild-4",
+      // Every faction's guild has five levels (bead bzc.303).
+      "magic-guild-5",
     ]);
     expect(row("specials")).toEqual([
       "tithe-barn",

@@ -66,7 +66,15 @@ import {
   scuttleTargets,
 } from "../magic/naval-spells.ts";
 import { SHIP_PRICE } from "../../data/naval.ts";
-import { registerSpells } from "../magic/index.ts";
+import {
+  SCROLL_VALUE,
+  guildLevelOf,
+  heroMagic,
+  learnableFromGuild,
+  registerSpells,
+  spellInfo,
+  townGuild,
+} from "../magic/index.ts";
 import { adventureSpell, isAdventureSpell } from "../magic/catalog.ts";
 import { RANK_MAX_TIER } from "../battle/index.ts";
 import {
@@ -108,6 +116,7 @@ import {
   type PendingBattle,
   type PlayerController,
   type TownState,
+  isNavalMap,
 } from "../game/index.ts";
 import { canCarry } from "../game/artifacts.ts";
 import { scrollCaseSize } from "../game/effects.ts";
@@ -551,6 +560,8 @@ export class AdventureAi implements PlayerController {
   private readonly mains = new Map<number, string>();
   /** "<player>:<town>" -> last day the main hero took troops there. */
   private readonly lastPickup = new Map<string, number>();
+  /** {@link lessonsAt} by town, guild level, hero, its level, book, skills. */
+  private readonly lessons = new Map<string, number>();
   /** Player -> towns it has owned (to retake one it lost). */
   private readonly ownedTowns = new Map<number, Set<string>>();
   private dangerCache: { key: string; danger: Map<number, number> } | null =
@@ -1136,6 +1147,26 @@ export class AdventureAi implements PlayerController {
       }
     }
     return watch;
+  }
+
+  /** What the guild pages the hero would learn in the town are worth. */
+  private lessonsAt(
+    state: GameState,
+    town: TownState,
+    hero: HeroState,
+  ): number {
+    const level = guildLevelOf(town);
+    if (level === 0) return 0;
+    const key = `${state.seed}:${town.id}:${level}:${hero.id}:${hero.level}:${hero.pages.length}:${hero.skills.map((k) => `${k.id}${k.rank}`).join()}`;
+    const known = this.lessons.get(key);
+    if (known !== undefined) return known;
+    const offer = townGuild(state.seed, town, isNavalMap(state.map));
+    const value = learnableFromGuild(heroMagic(hero), offer, level).reduce(
+      (v, id) => v + (SCROLL_VALUE[spellInfo(id).tier] ?? 0),
+      0,
+    );
+    this.lessons.set(key, value);
+    return value;
   }
 
   /** A town's defence: its garrison with the fort, and a hero in it. */
@@ -3070,6 +3101,9 @@ export class AdventureAi implements PlayerController {
       if (hero.backpack.includes(KEYSTONE_ITEM) && keystoneHallReady(town)) {
         value += KEYSTONE_HOME_VALUE;
       }
+      // Its guild teaches the main hero something new (MAGIC_V3.md): a
+      // guild level built or a hero level gained since the last visit.
+      if (isMain) value += this.lessonsAt(state, town, hero);
       if (isMain) {
         // Worth the trip only when it adds a good share to the army, and
         // not back and forth (iteration 1): within a few days of the last

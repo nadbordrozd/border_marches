@@ -26,16 +26,28 @@ import {
 } from "../../src/ui/guild-learning.ts";
 import { field, gameOn, ok, town } from "../core/game/helpers.ts";
 
-/** A humans town at (2, 1) with `level` guild levels; a hero with no school. */
+/**
+ * A humans town at (2, 1) with `level` guild levels; a hero with no school,
+ * of another faction (a Mortician), so every spell needs its school.
+ */
 function withGuild(level: number): GameState {
   const s = cloneState(gameOn(field(5, 3), [town("t", 2, 1, 0)], 0, 1));
   const t = s.towns.t!;
   t.faction = "humans";
   for (let l = 1; l <= level; l++) t.buildings.push(`magic-guild-${l}`);
   const h = s.heroes[0]!;
+  h.heroClass = "mortician";
   h.feats = [];
   h.pages = [];
   h.skills = [];
+  return s;
+}
+
+/** The same with a Realm hero: its own faction's spells go by level. */
+function realmHero(level: number, heroLevel: number): GameState {
+  const s = withGuild(level);
+  s.heroes[0]!.heroClass = "knight-errant";
+  s.heroes[0]!.level = heroLevel;
   return s;
 }
 
@@ -87,7 +99,10 @@ describe("guild spell state", () => {
     expect(guildStateText({ kind: "learnt" })).toBe("Learnt");
     expect(
       guildStateText({ kind: "needs-rank", school: "storm", rank: 2 }),
-    ).toBe("Can't learn yet: needs Storm rank 2");
+    ).toBe("Needs Storm rank 2");
+    expect(guildStateText({ kind: "needs-level", level: 6 })).toBe(
+      "Needs hero level 6",
+    );
     expect(guildStateText({ kind: "not-built", level: 3 })).toBe("Not built");
     expect(guildStateText({ kind: "no-hero" })).toMatch(/hero who visits/);
   });
@@ -101,7 +116,7 @@ describe("guild view", () => {
     expect(v.levels.length).toBeGreaterThanOrEqual(3);
     const built = v.levels.filter((l) => l.built).flatMap((l) => l.spells);
     expect(built.every((x) => x.state.kind === "needs-rank")).toBe(true);
-    expect(built[0]!.text).toMatch(/^Can't learn yet: needs \w+ rank 1$/);
+    expect(built[0]!.text).toMatch(/^Needs \w+ rank 1$/);
     expect(
       v.levels
         .filter((l) => !l.built)
@@ -161,6 +176,42 @@ describe("guild view", () => {
     expect(rankHowTo(s, s.heroes[0], ["storm"])).toMatch(
       /seen a Tutor's Hut that teaches Stormcalling/,
     );
+  });
+});
+
+describe("a hero in its own faction's guild (MAGIC_V3 rule 5)", () => {
+  it("own spells say whose they are and which hero level they need", () => {
+    const s = realmHero(5, 3);
+    const v = guildView(s, s.towns.t!, s.heroes[0])!;
+    expect(v.levels).toHaveLength(5);
+    const own = v.levels.flatMap((l) => l.spells).filter((x) => x.owner);
+    expect(own.map((x) => [x.name, x.owner, x.text])).toEqual([
+      ["Mend", "Realm", "Learns it at the next day's start here"],
+      ["Hold the Line", "Realm", "Learns it at the next day's start here"],
+      ["Charge!", "Realm", "Learns it at the next day's start here"],
+      ["Royal Volley", "Realm", "Learns it at the next day's start here"],
+      ["Royal Pardon", "Realm", "Needs hero level 4"],
+      ["Reinforcements", "Realm", "Needs hero level 4"],
+      ["Shining Armour", "Realm", "Needs hero level 6"],
+      ["Miracle at Dawn", "Realm", "Needs hero level 9"],
+    ]);
+    expect(v.summary).toMatch(/has learnt 0 of the 14 spells/);
+    expect(v.howTo).toMatch(/tier 3 from hero level 4/);
+  });
+
+  it("a might hero with no school learns, and is told what is next", () => {
+    const s0 = realmHero(3, 1);
+    expect(learnsNothingForNoSchool(s0, "hero-0", "t")).toBe(false);
+    expect(guildCardLine(s0, s0.towns.t!, s0.heroes[0])?.text).toMatch(
+      /learns 4 new spells here/,
+    );
+    const r = enter(s0);
+    const e = r.events.find((x) => x.type === "spells-learnt");
+    if (e?.type !== "spells-learnt") throw new Error("learnt nothing");
+    expect(e.spells).toHaveLength(4);
+    expect(
+      learntModel(r.state, e.heroId, e.townId, e.spells)!.consequence,
+    ).toMatch(/need hero level 4/);
   });
 });
 

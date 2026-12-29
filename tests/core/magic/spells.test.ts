@@ -1,6 +1,6 @@
 /**
- * Every battle spell of CONTENT_SPELLS.md section 3 (and the three faction
- * pages), batched by school, each on a hand-built state. The hero casts at
+ * Every battle spell of CONTENT_SPELLS.md section 3 (and the creature
+ * and starting pages), batched by school, each on a hand-built state. The hero casts at
  * Power 2 (Power 2, school rank 1) unless a test says otherwise.
  *
  * Field: a0 (1,5) leads (Speed 9); a1 (1,6) is adjacent to it; d0 (8,5)
@@ -114,7 +114,7 @@ function nextRound(state: BattleState): BattleState {
 }
 
 describe("the spell list", () => {
-  it("has 50 battle spells, ten per school, tiers 3, 3, 2, 1, 1", () => {
+  it("has 50 shared battle spells, ten per school, tiers 3, 2, 3, 1, 1", () => {
     const pool = poolBattleSpells();
     expect(pool).toHaveLength(50);
     for (const school of ["bloom", "accord", "clock", "hush", "storm"]) {
@@ -122,7 +122,9 @@ describe("the spell list", () => {
         .filter((s) => s.school === school)
         .map((s) => s.tier)
         .sort();
-      expect(tiers).toEqual([1, 1, 1, 2, 2, 2, 3, 3, 4, 5]);
+      // Each school's condition tool is tier 3 since bead bzc.303 (MAGIC_V3
+      // rule 4), so tier 2 has one spell less and tier 3 one more.
+      expect(tiers).toEqual([1, 1, 1, 2, 2, 3, 3, 3, 4, 5]);
     }
   });
 
@@ -136,7 +138,7 @@ describe("the spell list", () => {
     }
   });
 
-  it("the five tools are tier 2, one per school, with no size", () => {
+  it("the five tools are tier 3 (MAGIC_V3 rule 4), one per school, with no size", () => {
     const tools = BATTLE_SPELLS.filter((s) => s.tool);
     expect(tools.map((s) => s.id).sort()).toEqual([
       "feed",
@@ -146,7 +148,7 @@ describe("the spell list", () => {
       "wind",
     ]);
     for (const t of tools) {
-      expect(t.tier).toBe(2);
+      expect(t.tier).toBe(3);
       expect(t.fuel).toBeNull();
     }
   });

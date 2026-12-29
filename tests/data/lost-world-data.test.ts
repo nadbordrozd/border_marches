@@ -152,7 +152,8 @@ describe("The faction record (sections 1, 2, 3)", () => {
       heroClasses: ["chieftain", "beastcaller"],
       colour: "#fe7500",
       birthright: { name: "Running Start", ability: "running-start" },
-      guildCap: 4,
+      // Five levels for every faction since bead bzc.303 (MAGIC_V3 rule 1).
+      guildCap: 5,
     });
     expect(ability("running-start").name).toBe("Running Start");
     expect(playableFactions().map((f) => f.id)).toContain("lost-world");
@@ -172,11 +173,12 @@ describe("The faction record (sections 1, 2, 3)", () => {
     });
   });
 
-  it("the guild: four levels, a Bloom page at level 1, never Clock", () => {
+  it("the guild: five levels, a Bloom page at level 1, never Clock", () => {
     const { weights, cap } = FACTION_SCHOOL_WEIGHTS["lost-world"]!;
     for (const seed of [1, 2, 3, 17, 99]) {
       const levels = guildSpells(seed, weights, cap);
-      expect(levels).toHaveLength(4);
+      // MAGIC_V3 rule 1: five levels (four before bead bzc.303).
+      expect(levels).toHaveLength(5);
       expect(levels[0]!.some((id) => spellInfo(id).school === "bloom")).toBe(
         true,
       );
@@ -301,8 +303,10 @@ describe("The Big Rock (section 9)", () => {
       // Bead bzc.243: 15,000 gold, 73 wood, 8 ore, 7 essence before.
     ).toEqual([46000, 98, 15, 27]);
     const own = TREE.order.filter((id) => b(id).harbour === undefined);
-    expect(own).toHaveLength(25);
-    expect(sum(own)).toEqual([79300, 198, 87, 42]);
+    // Magic Guild 5 joined (bead bzc.303): 3500 gold, 10 wood, 10 ore,
+    // 6 essence more.
+    expect(own).toHaveLength(26);
+    expect(sum(own)).toEqual([82800, 208, 97, 48]);
     // bzc.215 drew a sprite for each, by the building's name in kebab case.
     const kebab = (name: string) =>
       name

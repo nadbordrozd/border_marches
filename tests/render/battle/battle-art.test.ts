@@ -25,6 +25,7 @@ import { Draft, Resolver } from "../../../src/core/battle/resolve.ts";
 import {
   BATTLE_SPELLS,
   SUMMONED_CREATURES,
+  bookSummons,
   registerSpells,
 } from "../../../src/core/magic/index.ts";
 import { CREATURES, creatureAbilities } from "../../../src/data/creatures.ts";
@@ -128,7 +129,10 @@ function grimoire(): BattleState {
 describe("creatures that join during a battle", () => {
   it("are all among the creatures the battle loads", () => {
     const before = grimoire();
-    const loaded = battleCreatureIds(before.stacks.map((s) => s.creature.id));
+    const loaded = battleCreatureIds([
+      ...before.stacks.map((s) => s.creature.id),
+      ...bookSummons(before),
+    ]);
     const joined = new Set<string>();
     const tried = new Set<string>();
     // One cast of every page and one use of every item, each on its own.
@@ -161,9 +165,16 @@ describe("creatures that join during a battle", () => {
     ])
       expect(tried, id).toContain(id);
     // Every summon there is was brought in by one of them (and Curtain Call
-    // raises one of the armies' own).
+    // raises one of the armies' own), or by a faction's own spell (bzc.303).
+    expect(bookSummons(before)).toContain("squire");
     expect([...joined].sort()).toEqual(
-      ["ghoul", ...Object.keys(SUMMONED_CREATURES)].sort(),
+      [
+        ...new Set([
+          "ghoul",
+          ...Object.keys(SUMMONED_CREATURES),
+          ...bookSummons(before),
+        ]),
+      ].sort(),
     );
   });
 

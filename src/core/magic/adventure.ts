@@ -58,6 +58,7 @@ import type { AdventureSpellDef } from "./catalog.ts";
 import { guildLevelOf, learnableFromGuild, townGuild } from "./guild.ts";
 import {
   canLearn,
+  learnBlock,
   heroMagic,
   mutableStore,
   storeOf,
@@ -623,10 +624,9 @@ export function teachSpell(
   hero: HeroState,
   spellId: string,
 ): "page" | "scroll" | "known" | "full" {
-  const s = spellInfo(spellId);
   const m = heroMagic(hero);
   if (m.knownSpells.includes(spellId)) return "known";
-  if (canLearn(m, s.school, s.tier)) {
+  if (learnBlock(m, spellId) === null) {
     withHeroMagic(hero, { knownSpells: [...m.knownSpells, spellId] });
     return "page";
   }

@@ -46,6 +46,7 @@ import type { AdventureAim, AdventureUsable } from "./adventure-targets.ts";
 import { rulesText } from "./keywords.ts";
 import { spellTip } from "./info-tips.ts";
 import { SCHOOL_COLOURS, SCHOOL_NAMES } from "./battle/magic.ts";
+import { spellOwner } from "./spell-owner.ts";
 import { medallion, renderSpread } from "./spellbook-spread.ts";
 import type { BookContext, SpreadCard } from "./spellbook-spread.ts";
 
@@ -215,7 +216,7 @@ export function bookCards(
       context,
       tier: p.tier,
       cost: p.cost,
-      note: p.scroll ? "scroll" : null,
+      note: p.scroll ? "scroll" : spellOwner(p.id),
       reason,
       short: reason === null ? null : shortReason(reason),
       away: context === "combat",

@@ -596,6 +596,8 @@ hero can learn and adds to Power for that school's pages.
 |           2 | Tiers 1 to 4  |                                  +2 |
 |           3 | Tiers 1 to 5  |                                  +4 |
 
+- A spell of the hero's own faction is also learnt by hero level alone, with
+  no rank ([MAGIC_V3.md](MAGIC_V3.md) rule 5).
 - Learning needs the rank at the moment of learning. A learnt page is kept
   if the rank is later lost.
 - A hero who meets a spell it cannot learn gets nothing from a guild and a
@@ -713,8 +715,8 @@ have schools and can be Echoed or burnt by a hero's cast.
 
 ### 2.7 The five condition tools
 
-Each school has one **tool**, a tier 2 battle spell with no size (so it
-cannot be Fuelled). They are in every game's spell pool. They work on
+Each school has one **tool**, a tier 3 battle spell (tier 2
+until bead bzc.303) with no size (so it cannot be Fuelled). They are in every game's spell pool. They work on
 conditions of every school.
 
 | Tool    | School | Exact rule                                                                                                                                                      |
@@ -764,27 +766,28 @@ The reference set, one per school (content may add more):
 
 ### 2.9 Magic guilds
 
-A town's **Magic Guild** has levels 1 to 5, built in order. A faction may
-cap its guild below 5 (set in faction data, with building costs).
+A town's **Magic Guild** has levels 1 to 5 in every faction, built in order.
+Each faction has eight spells of its own, always in its guild; the rest are
+guests drawn from the shared schools. The books, and how a hero learns its own
+faction's spells by hero level, are in [MAGIC_V3.md](MAGIC_V3.md).
 
-| Guild level | Spells offered | Tier |
-| ----------: | -------------: | ---: |
-|           1 |              4 |    1 |
-|           2 |              3 |    2 |
-|           3 |              3 |    3 |
-|           4 |              2 |    4 |
-|           5 |              1 |    5 |
+| Guild level | Own spells | Guests | Tier |
+| ----------: | ---------: | -----: | ---: |
+|           1 |          2 |      2 |    1 |
+|           2 |          2 |      1 |    2 |
+|           3 |          2 |      1 |    3 |
+|           4 |          1 |      1 |    4 |
+|           5 |          1 |      1 |    5 |
 
-- The spells of all five levels of every town are drawn when the map is
+- The guests of all five levels of every town are drawn when the map is
   created, seeded per town, without replacement within a town, and are
   visible on the town screen before building.
 - Drawing is weighted by the faction's school weights (faction data, 0 to
   4 per school; at least two schools above 0).
-- Guarantees: level 1 has at least one spell of the faction's heaviest
-  school (and, for a faction that names a second school, one battle
-  spell of that school: the Realm's Bloom since balance round 4); level 2
-  of every town has exactly one condition tool, of a school the faction
-  weights above 0.
+- Guarantees: every own spell. Where a faction's book has no spell for a slot
+  yet, a guest takes it, and level 1 then has at least one spell of the
+  faction's heaviest school. The condition tools are tier 3 guests like any
+  other (until bead bzc.303 every level 2 held one).
 - A hero in a town of its own player learns, at once and free, every
   guild spell it is able to learn (on entering, when a level is built
   while it is there, and at the start of each day).

@@ -24,6 +24,7 @@ import { rulesText } from "../keywords.ts";
 import { tipCard } from "../tooltip.ts";
 import { SCHOOL_COLOURS, SCHOOL_NAMES, castSteps } from "./magic.ts";
 import type { BookEntry } from "./magic.ts";
+import { spellOwner } from "../spell-owner.ts";
 import { renderSpread } from "../spellbook-spread.ts";
 import { isTouch, words } from "../touch.ts";
 import type { SchoolRanks, SpreadCard } from "../spellbook-spread.ts";
@@ -305,7 +306,7 @@ export function battleCards(view: BookView): {
             ? t.group.label
             : item
               ? "item"
-              : null,
+              : spellOwner(e.id),
       reason: ready ? null : (e.reason ?? pageCaption(e)),
       short: ready ? null : pageCaption(e),
       className: `bm-spell bm-st-${e.status}${item ? " bm-item" : ""}`,

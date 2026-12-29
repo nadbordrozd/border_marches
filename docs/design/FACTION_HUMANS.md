@@ -36,11 +36,10 @@ landfalls whether they asked or not.
 | ------ | ----: | -----: | ----: | ---: | ----: |
 | Weight |     3 |      4 |     2 |    0 |     1 |
 
-- **Magic Guild cap: level 4.** The heaviest school is Accord; level 1
-  also always holds a Bloom battle page (Poultice, Thornskin or Nettle),
-  so the Enchanter, who starts in Bloom, learns one on its first visit
-  (balance round 4, [BALANCE.md](BALANCE.md) section 10). The level 2
-  condition tool is Share, Feed or Wind (never Pass on).
+- **Magic Guild: five levels**, with the Realm's own eight spells always in
+  it (Mend to Miracle at Dawn, [MAGIC_V3.md](MAGIC_V3.md) section 3). The
+  weights above choose the guests; the heaviest school is Accord. Until bead
+  bzc.303 the cap was level 4 and level 1 always held a Bloom page.
 - **What the wheel gives the Realm.** Accord and Bloom are both opposed to
   Hush, so every Shaken or Jinxed the Restless put on a Realm stack is Fuel
   for a doubled heal or link spell. A Swear In link makes Share and shared
@@ -253,7 +252,7 @@ per day. Costs marked "common" are in
 | Keep                        | common (Fort 2)                         | Palisade        | Fort level 2                                                                |
 | Royal Castle                | common (Fort 3)                         | Keep, City Hall | Fort level 3 with its tower                                                 |
 | Marketplace, Resource Silo  | common                                  | common          | Trade; +1 wood and +1 ore a day                                             |
-| Magic Guild 1 to 4          | common                                  | common          | Capped at level 4                                                           |
+| Magic Guild 1 to 5          | common                                  | common          | All five levels                                                             |
 | Tavern                      | (start)                                 | -               | Hire heroes (RULES_V2 5.4)                                                  |
 | Squires' Hall (T1)          | (start)                                 | -               | Squires                                                                     |
 | Archery Range (T2)          | 800 gold, 5 wood, 2 ore                 | Squires' Hall   | Longbowmen                                                                  |
@@ -268,7 +267,7 @@ per day. Costs marked "common" are in
 | Chapel of Oaths (special)   | 3000 gold, 10 wood, 5 ore, 2 essence    | Friary          | While its owner holds it, in that player's battles Shield Wall may reach +9 |
 | Round Table (Keystone Hall) | the Keystone                            | City Hall       | Common Keystone effects, and every army of its owner has Morale +2          |
 
-Every building: 80,500 gold, 175 wood, 119 ore, 36 essence (25 buildings
+Every building: 84,000 gold, 185 wood, 129 ore, 42 essence (26 buildings
 with the three the town starts with and the Round Table). The tier 6 chain
 (Archery Range, Palisade, Barracks, Friary, Stables, Slayers' Lodge) costs
 46,000 gold, 75 wood, 42 ore and 22 essence. The tier 4-6 dwellings cost
@@ -299,7 +298,7 @@ insignia, not a new sprite.
 | Swear In has no side requirement                                                   | Law 5; an oath with the enemy is the kind of trick the concept wants                                             |
 | The Dragonslayer is a human, with unlimited retaliation as its bent rule           | The mirror of the T-Rex's Terror; it turns Single Combat into a trap                                             |
 | Charge is the MVP rule, reused                                                     | Already implemented and tested                                                                                   |
-| Guild capped at 4; Hush weight 0                                                   | A might-leaning faction; Hush is the Realm's opposed school twice over                                           |
+| Guild capped at 4 (five levels since bead bzc.303); Hush weight 0                  | A might-leaning faction; Hush is the Realm's opposed school twice over                                           |
 | Native terrain Grass gives no discount                                             | Grass and Steppe already cost 100; no terrain in the MVP list suits a storybook kingdom better                   |
 | New condition kind Challenged, with one maker                                      | Needed for the Command; the content bead should add two makers (an artifact, a stray) to meet the admission rule |
 

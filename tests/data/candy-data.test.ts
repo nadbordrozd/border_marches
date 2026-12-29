@@ -101,7 +101,8 @@ describe("The faction record (sections 1, 2, 3)", () => {
       heroClasses: ["nutcracker", "confectioner"],
       colour: "#e2589b",
       birthright: { name: "Sticky", ability: "sticky" },
-      guildCap: 4,
+      // Five levels for every faction since bead bzc.303 (MAGIC_V3 rule 1).
+      guildCap: 5,
     });
     expect(ability("sticky").name).toBe("Sticky");
   });
@@ -119,19 +120,21 @@ describe("The faction record (sections 1, 2, 3)", () => {
       cap: CANDY.guildCap,
     });
     const guild = TREE.order.filter((b) => b.startsWith("magic-guild-"));
-    expect(guild).toEqual([1, 2, 3, 4].map((n) => `magic-guild-${n}`));
+    expect(guild).toEqual([1, 2, 3, 4, 5].map((n) => `magic-guild-${n}`));
   });
 
-  it("the guild: four levels, a Clock page at level 1, never Storm", () => {
+  it("the guild: five levels, a Clock page at level 1, never Storm", () => {
     const { weights, cap } = FACTION_SCHOOL_WEIGHTS["candy"]!;
     for (const seed of [1, 2, 3, 17, 99]) {
       const levels = guildSpells(seed, weights, cap);
-      expect(levels).toHaveLength(4);
+      // MAGIC_V3 rule 1: five levels (four before bead bzc.303).
+      expect(levels).toHaveLength(5);
       expect(levels[0]!.some((id) => spellInfo(id).school === "clock")).toBe(
         true,
       );
-      expect(levels[1]!.filter((id) => spellInfo(id).tool)).toHaveLength(1);
-      expect(levels[1]).not.toContain("set-off");
+      // The tools are tier 3 guests now, never at level 2 (rule 4).
+      expect(levels[1]!.filter((id) => spellInfo(id).tool)).toHaveLength(0);
+      expect(levels[2]).not.toContain("set-off");
       for (const id of levels.flat())
         expect(spellInfo(id).school, id).not.toBe("storm");
     }

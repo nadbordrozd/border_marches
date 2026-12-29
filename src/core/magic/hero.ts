@@ -29,6 +29,7 @@ import {
   vowRestrictions,
 } from "../game/effects.ts";
 import type { GameState, HeroState } from "../game/types.ts";
+import { getHeroClass } from "../../data/classes.ts";
 import { spellInfo } from "./catalog.ts";
 
 /** What magic needs from a hero. */
@@ -57,6 +58,12 @@ export interface HeroMagic {
    */
   readonly barred?: readonly School[];
   readonly rankCap?: { readonly [S in School]?: number };
+  /**
+   * The hero's own faction and level: its faction's spells are learnt by
+   * level (MAGIC_V3.md, {@link learnBlock}).
+   */
+  readonly faction?: string;
+  readonly level?: number;
 }
 
 /** Day effects of adventure spells (RULES_V2 2.8, CONTENT_SPELLS 4). */
@@ -115,6 +122,8 @@ export function heroMagic(hero: HeroState): HeroMagic {
     costPercent: Math.max(1, 100 + manaCostPercent(hero)),
     fuelMax: ruleSwitches(hero).includes("fuel-uses-plus-1") ? 2 : 1,
     ...vowMagic(hero),
+    faction: getHeroClass(hero.heroClass).faction,
+    level: hero.level,
   };
 }
 
@@ -201,6 +210,67 @@ export function mutableStore(state: GameState, heroId: string): HeroMagicStore {
   const cur = m.heroes[heroId] ?? { castToday: [] };
   m.heroes = { ...m.heroes, [heroId]: cur };
   return cur;
+}
+
+/**
+ * The hero level from which a hero learns its own faction's spells of each
+ * tier, school skill or not (index = tier; MAGIC_V3.md rule 5).
+ */
+export const OWN_SPELL_LEVEL: readonly number[] = [0, 1, 1, 4, 6, 9];
+
+/** The school rank a spell tier needs (RANK_MAX_TIER: 0, 2, 4, 5). */
+export function rankForTier(tier: number): number {
+  const r = RANK_MAX_TIER.findIndex((max) => max >= tier);
+  return r < 0 ? 3 : r;
+}
+
+/** Why a hero cannot learn a spell. */
+export type LearnBlock =
+  /** A vow bars the school outright. */
+  | { readonly kind: "barred"; readonly school: School }
+  /** A vow caps the school's rank below what the tier needs. */
+  | {
+      readonly kind: "capped";
+      readonly school: School;
+      readonly rank: number;
+      readonly cap: number;
+    }
+  /** Its own faction's spell: this hero level, or the school rank. */
+  | {
+      readonly kind: "level";
+      readonly level: number;
+      readonly school: School;
+      readonly rank: number;
+    }
+  /** The school rank is too low. */
+  | { readonly kind: "rank"; readonly school: School; readonly rank: number };
+
+/**
+ * Why this hero cannot learn the spell, or null when it can: the one rule
+ * of guilds, sites and the guild screen (RULES_V2 2.2, MAGIC_V3.md rule 5).
+ * A spell needs its school's rank; a spell of the hero's own faction is
+ * also open from a hero level, whichever comes first. Vows bar both ways.
+ */
+export function learnBlock(
+  magic: Pick<
+    HeroMagic,
+    "schoolRanks" | "barred" | "rankCap" | "faction" | "level"
+  >,
+  spellId: string,
+): LearnBlock | null {
+  const { school, tier, faction } = spellInfo(spellId);
+  if (canLearn(magic, school, tier)) return null;
+  if (magic.barred?.includes(school)) return { kind: "barred", school };
+  const rank = rankForTier(tier);
+  const cap = magic.rankCap?.[school];
+  if (cap !== undefined && cap < rank)
+    return { kind: "capped", school, rank, cap };
+  if (faction === null || faction !== magic.faction)
+    return { kind: "rank", school, rank };
+  const level = OWN_SPELL_LEVEL[tier] ?? 1;
+  return (magic.level ?? 1) >= level
+    ? null
+    : { kind: "level", level, school, rank };
 }
 
 /** Whether the hero's school rank allows learning a spell of this tier. */

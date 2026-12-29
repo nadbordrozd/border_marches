@@ -257,6 +257,8 @@ export interface SpellInfo {
   readonly tool: boolean;
   /** Drawn by guilds and shrines. */
   readonly pool: boolean;
+  /** The faction whose own spell it is (MAGIC_V3.md); null: shared. */
+  readonly faction: string | null;
   /** Drawn only on naval maps (NAVAL 7.5, bead bzc.154). */
   readonly naval: boolean;
   text(p: number): string;
@@ -276,6 +278,7 @@ const INFO = new Map<string, SpellInfo>([
       kind: "battle",
       tool: s.tool === true,
       pool: s.pool !== false,
+      faction: s.faction ?? null,
       naval: s.naval === true,
       text: (p) => s.text(p),
       more: (p) => s.more?.(p) ?? "",
@@ -292,6 +295,7 @@ const INFO = new Map<string, SpellInfo>([
       kind: "adventure",
       tool: false,
       pool: true,
+      faction: null,
       naval: s.naval === true,
       text: (p) => s.text(p),
       more: (p) => s.more?.(p) ?? "",

@@ -51,6 +51,7 @@ export type TargetIcon =
   | "condition"
   | "remains"
   | "all"
+  | "foes"
   | "self";
 
 export interface TargetKind {
@@ -104,12 +105,18 @@ export function targetKind(rule: TargetRule): TargetKind {
       return { icon: "remains", label: "Remains of one of your stacks" };
     case "allFriendly":
       return { icon: "all", label: "All your stacks (no aiming)" };
+    case "allEnemies":
+      return { icon: "foes", label: "Every enemy stack (no aiming)" };
+    case "anyRemains":
+      return { icon: "remains", label: "Any fallen stack's remains" };
     case "allRemains":
       return { icon: "remains", label: "All your remains (no aiming)" };
     case "active":
       return { icon: "self", label: "The stack about to act (no aiming)" };
     case "row":
       return { icon: "line", label: "A whole row of hexes" };
+    case "row3":
+      return { icon: "line", label: "A row and the rows beside it" };
   }
 }
 
@@ -151,10 +158,14 @@ export function noTargetReason(rule: TargetRule): string {
     case "remains":
     case "allRemains":
       return "No remains of your stacks on the field";
+    case "anyRemains":
+      return "No fallen stack's remains on the field";
     case "allFriendly":
+    case "allEnemies":
     case "active":
       return "Nothing it can affect now";
     case "row":
+    case "row3":
       return "No row it can be aimed at";
   }
 }
@@ -421,6 +432,7 @@ export function castHasTarget(state: BattleState, entry: Entry): boolean {
 function everyOf(rule: TargetRule): string {
   switch (rule) {
     case "enemy":
+    case "allEnemies":
       return "every enemy";
     case "friendly":
     case "twoFriendly":

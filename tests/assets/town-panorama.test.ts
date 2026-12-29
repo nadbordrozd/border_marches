@@ -3,6 +3,7 @@ import { assetByKey } from "../../src/assets/manifest";
 import {
   PANORAMA_ASSETS,
   PANORAMA_LAYOUTS,
+  buildingSprite,
   panoramaLayout,
   panoramaScene,
   panoramaSize,
@@ -33,13 +34,7 @@ describe.each(Object.values(PANORAMA_LAYOUTS))(
         s.stages.map((x) => x.building),
       );
       expect(new Set(slotted).size).toBe(slotted.length);
-      // Every guild is painted to level 5 (bead bzc.305), also where the rules
-      // stop lower yet: a painted level the tree lacks is never shown.
-      const order = tree?.order ?? [];
-      const ahead = ["magic-guild-4", "magic-guild-5"].filter(
-        (b) => !order.includes(b),
-      );
-      expect([...slotted].sort()).toEqual([...order, ...ahead].sort());
+      expect([...slotted].sort()).toEqual([...(tree?.order ?? [])].sort());
       const ids = layout.slots.map((s) => s.id);
       expect(new Set(ids).size).toBe(ids.length);
     });
@@ -119,6 +114,17 @@ describe.each(Object.values(PANORAMA_LAYOUTS))(
     });
   },
 );
+
+describe("a building with no sprite yet", () => {
+  it("shows the next lower Magic Guild level's, and nothing else guesses", () => {
+    for (const layout of Object.values(PANORAMA_LAYOUTS)) {
+      const f = layout.faction;
+      expect(buildingSprite(f, "magic-guild-5"), f).not.toBeNull();
+      expect(buildingSprite(f, "magic-guild-4"), f).not.toBeNull();
+      expect(buildingSprite(f, "no-such-building"), f).toBeNull();
+    }
+  });
+});
 
 describe("Realm town panorama", () => {
   const realm = panoramaLayout("humans")!;

@@ -610,6 +610,49 @@ export const KEYWORDS: readonly KeywordDef[] = [
     "Every Strike of its next attack, shot or retaliation deals 50% more damage per point of size; then Steam ends. At most 3; it never cools down.",
     "boon",
   ),
+  // The conditions the factions' own spells share (MAGIC_V3.md, bzc.303).
+  condition(
+    "double-blow",
+    "Double Blow",
+    "Accord boon",
+    "Its next attack or shot deals double damage; then this ends.",
+    "boon",
+  ),
+  condition(
+    "armoured",
+    "Armoured",
+    "Accord boon",
+    "Attacks deal less damage to it: its size in percent, at most 75.",
+    "boon",
+  ),
+  condition(
+    "enraged",
+    "Enraged",
+    "Storm boon",
+    "Its attacks deal more damage: its size in percent.",
+    "boon",
+  ),
+  condition(
+    "bloodthirsty",
+    "Bloodthirsty",
+    "Hush boon",
+    "Heals a share of the damage its attacks deal (its size in percent), bringing back its dead.",
+    "boon",
+  ),
+  condition(
+    "terrified",
+    "Terrified",
+    "Hush bane",
+    "Cannot strike back.",
+    "bane",
+  ),
+  condition(
+    "dazed",
+    "Dazed",
+    "Clock bane · Hold",
+    "Misses its next turn, but still strikes back.",
+    "bane",
+  ),
 ];
 
 const BY_ID: ReadonlyMap<string, KeywordDef> = new Map(
@@ -649,6 +692,7 @@ export const NAMES: readonly string[] = [
   "Border Gate",
   "Drill Sergeant",
   "Drill Yard",
+  "Hold the Line",
   "Hush Now",
   "Long Echo",
   "Loose Scroll",

@@ -62,6 +62,7 @@ function parts(icon: TargetIcon): SVGElement[] {
         }),
       ];
     case "all":
+    case "foes":
       return [
         [4, 4.5],
         [10, 4.5],
@@ -71,7 +72,7 @@ function parts(icon: TargetIcon): SVGElement[] {
           cx: cx as number,
           cy: cy as number,
           r: 2.6,
-          fill: FRIEND,
+          fill: icon === "foes" ? ENEMY : FRIEND,
         }),
       );
     case "self":

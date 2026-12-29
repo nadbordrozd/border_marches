@@ -366,10 +366,26 @@
   color: var(--gm-gold);
 }
 
+/* MAGIC_V3 (bead bzc.303): up to four spells a level, one row each, the
+   columns in line from level to level. */
+.gm-modal.gm-guild-dialog:has(.gm-guild-levels) {
+  width: min(980px, calc(100vw - 32px));
+  max-width: none;
+}
+
 .gm-guild-levels .gm-guild-list {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-  gap: 6px 12px;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px 10px;
+}
+
+/* The faction's own spells wear its name. */
+.gm-guild-owner {
+  margin-left: 6px;
+  font-size: 13px;
+  font-weight: normal;
+  color: var(--gm-gold);
+  white-space: nowrap;
 }
 
 .gm-guild-howto {

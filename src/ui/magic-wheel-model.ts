@@ -26,6 +26,7 @@ import {
   schoolRelation,
 } from "../core/battle/index.ts";
 import type { School } from "../core/battle/index.ts";
+import { factionSpells } from "../core/magic/factions/index.ts";
 import { factionMagic } from "../core/magic/guild.ts";
 import { ARTIFACT_LIST } from "../data/artifacts.ts";
 import { getHeroClass } from "../data/classes.ts";
@@ -75,6 +76,13 @@ export interface WheelFaction {
   readonly weights: Readonly<Record<School, number>>;
   /** Schools its guild teaches, heaviest first (ties in wheel order). */
   readonly schools: readonly School[];
+  /** Its own spells, always in its guild, level 1 first (MAGIC_V3.md). */
+  readonly spells: ReadonlyArray<{
+    readonly id: string;
+    readonly name: string;
+    readonly school: School;
+    readonly tier: number;
+  }>;
   /** Highest Magic Guild level its towns can build; 0 without magic. */
   readonly guildCap: number;
   /**
@@ -178,6 +186,12 @@ function wheelFaction(f: FactionDef): WheelFaction {
     playable: f.available && f.town !== null,
     weights,
     schools,
+    spells: factionSpells(f.id).map((s) => ({
+      id: s.id,
+      name: s.name,
+      school: s.school,
+      tier: s.tier,
+    })),
     guildCap: magic === null ? 0 : magic.cap,
     angle: magical ? leaningAngle(weights) : null,
     hero: {

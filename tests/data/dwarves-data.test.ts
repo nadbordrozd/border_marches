@@ -133,7 +133,8 @@ describe("The faction record (sections 1, 2, 3)", () => {
       heroClasses: ["thane", "artificer"],
       colour: "#3aa38f",
       birthright: { name: "Stoke", ability: "stoke" },
-      guildCap: 4,
+      // Five levels for every faction since bead bzc.303 (MAGIC_V3 rule 1).
+      guildCap: 5,
     });
     expect(ability("stoke").name).toBe("Stoke");
     expect(playableFactions().map((f) => f.id)).toContain("dwarves");
@@ -152,18 +153,20 @@ describe("The faction record (sections 1, 2, 3)", () => {
       cap: DWARVES.guildCap,
     });
     const guild = TREE.order.filter((b) => b.startsWith("magic-guild-"));
-    expect(guild).toEqual([1, 2, 3, 4].map((n) => `magic-guild-${n}`));
+    expect(guild).toEqual([1, 2, 3, 4, 5].map((n) => `magic-guild-${n}`));
   });
 
-  it("the guild: four levels, a Storm page at level 1, never Accord", () => {
+  it("the guild: five levels, a Storm page at level 1, never Accord", () => {
     const { weights, cap } = FACTION_SCHOOL_WEIGHTS["dwarves"]!;
     for (const seed of [1, 2, 3, 17, 99]) {
       const levels = guildSpells(seed, weights, cap);
-      expect(levels).toHaveLength(4);
+      // MAGIC_V3 rule 1: five levels (four before bead bzc.303).
+      expect(levels).toHaveLength(5);
       expect(levels[0]!.some((id) => spellInfo(id).school === "storm")).toBe(
         true,
       );
-      expect(levels[1]!.filter((id) => spellInfo(id).tool)).toHaveLength(1);
+      // The tools are tier 3 guests now, never at level 2 (rule 4).
+      expect(levels[1]!.filter((id) => spellInfo(id).tool)).toHaveLength(0);
       for (const id of levels.flat())
         expect(spellInfo(id).school, id).not.toBe("accord");
     }
@@ -274,11 +277,13 @@ describe("The Steamworks (section 9)", () => {
       ]),
       // Bead bzc.243: 15,000 gold, 45 wood, 36 ore, 5 essence before.
     ).toEqual([46000, 55, 68, 22]);
-    // 25 buildings with the three the town starts with and the Keystone,
+    // 26 buildings with the three the town starts with and the Keystone,
     // besides the shared harbour of naval maps (NAVAL 5.7).
     const own = TREE.order.filter((id) => b(id).harbour === undefined);
-    expect(own).toHaveLength(25);
-    expect(sum(own)).toEqual([78800, 135, 155, 36]);
+    // Magic Guild 5 joined (bead bzc.303): 3500 gold, 10 wood, 10 ore,
+    // 6 essence more.
+    expect(own).toHaveLength(26);
+    expect(sum(own)).toEqual([82300, 145, 165, 42]);
   });
 
   it("the neutral garrison and town names", () => {

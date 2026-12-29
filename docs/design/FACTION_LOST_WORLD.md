@@ -62,11 +62,10 @@ to come; the Lost World wants room to run. What the player looks at is the
 | ------ | ----: | -----: | ----: | ---: | ----: |
 | Weight |     4 |      3 |     0 |    1 |     2 |
 
-- **Magic Guild cap: level 4.** The heaviest school is Bloom; level 1
-  always holds a Bloom page, which the Beastcaller (who starts in Bloom) can
-  always learn, so no second guarantee is needed. The level 2 condition tool
-  is Feed, Share, Pass on or Set off (never Wind: Clock weighs 0). Tier 5
-  pages (Second Spring among them) come only from shrines and scrolls.
+- **Magic Guild: five levels**, with the Lost World's own spells always in it
+  ([MAGIC_V3.md](MAGIC_V3.md) section 3; the cap was level 4 until bead
+  bzc.303). The weights above choose the guests; the heaviest school is
+  Bloom.
 - **Where it sits on the wheel.** `leaningAngle` puts these weights at
   **4.4 degrees**, length 4.75: next to Bloom at the top of the wheel,
   between the Horde (306) and the Realm (54), 49.6 degrees from the Realm and
@@ -543,7 +542,7 @@ and names are the MVP's; the MVP's Palisade and Stockade retire (section
 | Boulder Wall                    | common (Fort 2)                         | Log Palisade               | Fort level 2                                                                                                                                       |
 | Thunder Rock                    | common (Fort 3)                         | Boulder Wall, City Hall    | Fort level 3 with its tower                                                                                                                        |
 | Marketplace, Resource Silo      | common                                  | common                     | Trade; +1 wood and +1 ore a day                                                                                                                    |
-| Magic Guild 1 to 4              | common                                  | common                     | Capped at level 4                                                                                                                                  |
+| Magic Guild 1 to 5              | common                                  | common                     | All five levels                                                                                                                                    |
 | Tavern                          | (start)                                 | -                          | Hire heroes                                                                                                                                        |
 | Cave (T1)                       | (start)                                 | -                          | Cavemen                                                                                                                                            |
 | Spitter Nest (T2)               | 800 gold, 8 wood                        | Cave                       | Spitters                                                                                                                                           |
@@ -558,7 +557,7 @@ and names are the MVP's; the MVP's Palisade and Stockade retire (section
 | Stamping Ground (special)       | 3000 gold, 10 wood, 5 ore, 2 essence    | Horn Grounds               | In its owner's battles, the owner's natives' Running Start can reach +12 Attack (six hexes)                                                        |
 | The Hot Springs (Keystone Hall) | the Keystone                            | City Hall                  | Common Keystone effects, and every native stack in its owner's armies starts each battle bearing Mending of size 10 x its creatures' tier, clock 3 |
 
-Every building: 79,300 gold, 198 wood, 87 ore, 42 essence (25 buildings
+Every building: 82,800 gold, 208 wood, 97 ore, 48 essence (26 buildings
 with the three the town starts with and the Hot Springs). The tier 6 chain
 (Spitter Nest, Log Palisade, Raptor Pen, Spirit Lodge, Horn Grounds,
 Tyrant's Lair) costs 46,000 gold, 98 wood, 15 ore and 27 essence: the
@@ -947,7 +946,7 @@ the conditional strikes twice and strike and return, Roar's aura) and 1b
 | The faction keeps its MVP name, id `lost-world`, colour and six creature ids; the town is the Big Rock                                                                        | The brief asks to reuse ids; saves, sprites, tests and the MVP's art all key on them                                                                                                                                                                             |
 | The birthright is Running Start (+2 Attack a hex run, at most +8), not the concept's The Pack                                                                                 | A tactic none of the five has: the run-up, the Deepforge's opposite. The Pack is Gang Up's shape with extra Strikes                                                                                                                                              |
 | The run is the hex distance from the turn's starting hex, not the path                                                                                                        | No loops or detours to farm the bonus; a stack that starts adjacent has nothing to run with, which is the counter                                                                                                                                                |
-| Bloom 4, Accord 3, Clock 0, Hush 1, Storm 2; guild cap 4                                                                                                                      | The last wide arc of the wheel (4.4 degrees, between the Horde and the Realm); Bloom is the jungle and the concept's leaning; Clock 0 is "the land that time forgot"                                                                                             |
+| Bloom 4, Accord 3, Clock 0, Hush 1, Storm 2; guild cap 4 (5 since bead bzc.303)                                                                                               | The last wide arc of the wheel (4.4 degrees, between the Horde and the Realm); Bloom is the jungle and the concept's leaning; Clock 0 is "the land that time forgot"                                                                                             |
 | Four dinosaurs and two tribesmen: Caveman, Spitter, Raptor, Shaman, Triceratops, T-Rex                                                                                        | The user's "mostly dinos and cavemen in leopard skins"; the MVP's six, whose art is already accepted                                                                                                                                                             |
 | One activated creature, the Shaman (War Paint), and it no longer shoots                                                                                                       | CREATURES_V3's one caster per faction; every other faction's tier 4 caster fights in melee                                                                                                                                                                       |
 | Spear Toss is a battle-start shot at x 50% on the strongest enemy stack, and the Cavemen have no shots                                                                        | A hunters' volley with no UI; no shots keeps them out of the shooter rules (no melee halving, no x 1.25 fight value, no shooting-guard scaling). At x 100% the T2 v T1 step inverts (-40 in the model)                                                           |

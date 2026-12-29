@@ -1,9 +1,8 @@
 /**
  * The battle spells of CONTENT_SPELLS.md section 3 (fifty, ten per school),
  * the naval Tidal Wave (NAVAL 7.2, bead bzc.154; drawn only on naval maps)
- * plus the faction pages the faction documents define by their RULES_V2
- * 2.4 budget (Mend, Thunderclap, War Paint, Last Breath; not in the guild
- * pool). Each spell is data (school, tier, mana, target rule, what Fuel
+ * plus the creature page Thunderclap (RULES_V2 2.4; not in the guild pool)
+ * and the factions' own spells (factions/, MAGIC_V3.md). Each spell is data (school, tier, mana, target rule, what Fuel
  * doubles, its Power scaling) plus a resolve function written only in the
  * verbs of the grammar ({@link Effects}).
  *
@@ -17,10 +16,14 @@ import {
   getStack,
   groundAt,
   hasAct,
+  hasConditionKind,
+  hasGroundKind,
   isAlive,
   neighbors,
   registerAct,
+  registerConditionKind,
   registerEffect,
+  registerGroundKind,
   stepHex,
 } from "../battle/index.ts";
 import type {
@@ -28,19 +31,13 @@ import type {
   BattleState,
   CastContext,
   Effects,
-  Gate,
   Hex,
   School,
   StackId,
 } from "../battle/index.ts";
 import { CONCH_SUMMON_HP } from "../../data/naval.ts";
-import {
-  HERMIT_CRAB,
-  MAX_SIZE,
-  SHADE,
-  SEEDLING,
-  registerMagicKinds,
-} from "./kinds.ts";
+import type { CreatureId } from "../../data/types.ts";
+import { HERMIT_CRAB, SHADE, SEEDLING, registerMagicKinds } from "./kinds.ts";
 import {
   AREA_RADIUS,
   TARGET_COUNT,
@@ -65,6 +62,17 @@ import {
   targetRuleError,
 } from "./targets.ts";
 import type { TargetRule } from "./targets.ts";
+import { FACTION_BOOKS } from "./factions/index.ts";
+import {
+  addSized,
+  bears,
+  dbl,
+  endKind,
+  holdGate,
+  raise,
+  scaled,
+  summonBudget,
+} from "./helpers.ts";
 
 /** One battle spell (RULES_V2 2.2). */
 export interface SpellDef {
@@ -80,6 +88,13 @@ export interface SpellDef {
   readonly tool?: boolean;
   /** In the guild and shrine pool (default true). */
   readonly pool?: boolean;
+  /**
+   * The faction whose own spell it is (MAGIC_V3.md): always in that
+   * faction's guild, learnt by its heroes by level, never in the pool.
+   */
+  readonly faction?: string;
+  /** The roster creature it calls or raises, so the battle loads its art. */
+  readonly summons?: CreatureId;
   /** Drawn only on naval maps (NAVAL 7.5, bead bzc.154). */
   readonly naval?: boolean;
   /** The scaling number as base + per x P, for display. */
@@ -115,67 +130,8 @@ export interface SpellDef {
   ): void;
 }
 
-/** base + per x P. */
-export function scaled(base: number, per: number, p: number): number {
-  return base + per * p;
-}
-
-/** A Fuelled size: doubled, or tripled with Bonfire (fuel-triples). */
-function dbl(x: number, c: CastContext): number {
-  return c.fuelled ? (c.fuelFactor ?? 2) * x : x;
-}
-
-function bears(fx: Effects, id: StackId, kind: string): boolean {
-  return fx.stack(id).conditions.some((c) => c.kind === kind);
-}
-
-function endKind(fx: Effects, id: StackId, kind: string): void {
-  const c = fx.stack(id).conditions.find((x) => x.kind === kind);
-  if (c) fx.endCondition(id, c.uid);
-}
-
-function hpGate(max: number): Gate {
-  return { measure: "hp", max };
-}
-
-/** A Hold's gate: base, doubled by Fuel. */
-function holdGate(base: number, c: CastContext): Gate {
-  return hpGate(dbl(base, c));
-}
-
-function capped(kind: string, size: number): number {
-  const m = MAX_SIZE[kind];
-  return m === undefined ? size : Math.min(m, size);
-}
-
-/** Adds a sized condition; the size counts Fuel and the kind's cap. */
-function addSized(
-  fx: Effects,
-  target: StackId,
-  kind: string,
-  size: number,
-  clock: number,
-): void {
-  const s = capped(kind, size);
-  const m = MAX_SIZE[kind];
-  fx.addCondition(target, {
-    kind,
-    size: s,
-    clock,
-    ...(m !== undefined ? { maxSize: m } : {}),
-  });
-}
-
-function summonBudget(
-  creature: { readonly hp: number },
-  budget: number,
-): number {
-  return Math.max(1, Math.floor(budget / creature.hp));
-}
-
-function freeNow(fx: Effects, h: Hex): boolean {
-  return isFreeHex(fx.state, h);
-}
+/** Fuel, sizes, summons: helpers.ts. */
+export { scaled } from "./helpers.ts";
 
 const n = scaled;
 
@@ -238,8 +194,8 @@ const BLOOM: SpellDef[] = [
     id: "feed",
     name: "Feed",
     school: "bloom",
-    tier: 2,
-    mana: 7,
+    tier: 3,
+    mana: 8,
     target: "condition",
     fuel: null,
     tool: true,
@@ -456,8 +412,8 @@ const ACCORD: SpellDef[] = [
     id: "share",
     name: "Share",
     school: "accord",
-    tier: 2,
-    mana: 7,
+    tier: 3,
+    mana: 8,
     target: "share",
     fuel: null,
     tool: true,
@@ -648,8 +604,8 @@ const CLOCK: SpellDef[] = [
     id: "wind",
     name: "Wind",
     school: "clock",
-    tier: 2,
-    mana: 7,
+    tier: 3,
+    mana: 8,
     target: "wind",
     fuel: null,
     tool: true,
@@ -759,29 +715,6 @@ const CLOCK: SpellDef[] = [
 // ---------------------------------------------------------------------------
 // Hush: remains, drain, debts, switching off
 
-/** Raises a summon on remains: refused (remains kept) if the hex is taken. */
-function raise(
-  fx: Effects,
-  h: Hex,
-  side: CastContext["side"],
-  pick: (remains: NonNullable<ReturnType<typeof groundAt>>["remains"]) => {
-    creature: Parameters<Effects["summon"]>[0];
-    count: number;
-  } | null,
-): StackId | null {
-  const g = groundAt(fx.state, h);
-  if (!g || g.class !== "remains" || !g.remains) return null;
-  if (!freeNow(fx, h)) return null;
-  const choice = pick(g.remains);
-  if (!choice) return null;
-  const living = fx.state.stacks.filter(
-    (s) => isAlive(s) && s.owner === side,
-  ).length;
-  if (living >= 10) return null;
-  fx.useRemains(h);
-  return fx.summon(choice.creature, choice.count, h, { side });
-}
-
 const HUSH: SpellDef[] = [
   {
     id: "hush-now",
@@ -836,8 +769,8 @@ const HUSH: SpellDef[] = [
     id: "pass-on",
     name: "Pass On",
     school: "hush",
-    tier: 2,
-    mana: 7,
+    tier: 3,
+    mana: 8,
     target: "passOn",
     fuel: null,
     tool: true,
@@ -1045,8 +978,8 @@ const STORM: SpellDef[] = [
     id: "set-off",
     name: "Set Off",
     school: "storm",
-    tier: 2,
-    mana: 7,
+    tier: 3,
+    mana: 8,
     target: "condition",
     fuel: null,
     tool: true,
@@ -1219,29 +1152,10 @@ const STORM: SpellDef[] = [
 ];
 
 // ---------------------------------------------------------------------------
-// Faction pages (FACTION_HUMANS, FACTION_GOBLINS, FACTION_LOST_WORLD,
-// FACTION_UNDEAD): named by the faction documents and defined there by
-// their 2.4 budget. Not drawn by guilds; creature casters and starting
-// heroes list them.
+// Creature pages: named by a faction document and defined there by its 2.4
+// budget. Not drawn by guilds; creature casters list them.
 
-const FACTION_PAGES: SpellDef[] = [
-  {
-    id: "mend",
-    name: "Mend",
-    school: "bloom",
-    tier: 1,
-    mana: 4,
-    target: "stack",
-    fuel: "The heal",
-    pool: false,
-    scale: { base: 20, per: 10 },
-    text: (p) =>
-      `Heals one stack for ${n(20, 10, p)} HP and brings back dead creatures.`,
-    more: () => "It revives: fallen creatures of the stack come back.",
-    resolve(fx, _a, t, c) {
-      fx.heal(stackOf(t[0]), dbl(n(20, 10, c.power), c), { revive: true });
-    },
-  },
+const CREATURE_PAGES: SpellDef[] = [
   {
     id: "thunderclap",
     name: "Thunderclap",
@@ -1262,49 +1176,20 @@ const FACTION_PAGES: SpellDef[] = [
         });
     },
   },
-  // FACTION_LOST_WORLD 5: the Shamans' page (no hero starts with it).
-  {
-    id: "war-paint",
-    name: "War Paint",
-    school: "bloom",
-    tier: 1,
-    mana: 4,
-    target: "friendly",
-    fuel: "Ripening's size",
-    pool: false,
-    scale: { base: 10, per: 2 },
-    text: (p) =>
-      `Your stack deals ${n(10, 2, p)}% more damage for 3 rounds, growing by 10% each turn.`,
-    more: (p) => `The stack is Ripening ${n(10, 2, p)}.`,
-    resolve(fx, _a, t, c) {
-      addSized(fx, stackOf(t[0]), "ripening", dbl(n(10, 2, c.power), c), 3);
-    },
-  },
-  {
-    id: "last-breath",
-    name: "Last Breath",
-    school: "hush",
-    tier: 1,
-    mana: 4,
-    target: "stack",
-    fuel: "The Harm",
-    pool: false,
-    scale: { base: 20, per: 10 },
-    text: (p) => `Deals ${n(20, 10, p)} damage to one stack.`,
-    resolve(fx, _a, t, c) {
-      fx.harm(stackOf(t[0]), n(20, 10, c.power), { fuelled: c.fuelled });
-    },
-  },
 ];
 
-/** Every battle spell, by school, in CONTENT_SPELLS order. */
+/**
+ * Every battle spell: the shared ones by school in CONTENT_SPELLS order, the
+ * creature pages, then each faction's own (MAGIC_V3.md).
+ */
 export const BATTLE_SPELLS: readonly SpellDef[] = [
   ...BLOOM,
   ...ACCORD,
   ...CLOCK,
   ...HUSH,
   ...STORM,
-  ...FACTION_PAGES,
+  ...CREATURE_PAGES,
+  ...FACTION_BOOKS.flatMap((b) => b.spells),
 ];
 
 const BY_ID = new Map(BATTLE_SPELLS.map((s) => [s.id, s]));
@@ -1317,6 +1202,22 @@ export function spellDef(id: string): SpellDef {
 
 export function isBattleSpell(id: string): boolean {
   return BY_ID.has(id);
+}
+
+/**
+ * The roster creatures the two heroes' pages and scrolls can call into this
+ * battle ({@link SpellDef.summons}), for the art it loads.
+ */
+export function bookSummons(state: BattleState): CreatureId[] {
+  const out = new Set<CreatureId>();
+  for (const side of ["attacker", "defender"] as const) {
+    const magic = state.sides[side].magic;
+    for (const id of [...(magic?.pages ?? []), ...(magic?.scrolls ?? [])]) {
+      const summons = BY_ID.get(id)?.summons;
+      if (summons !== undefined) out.add(summons);
+    }
+  }
+  return [...out];
 }
 
 /**
@@ -1387,6 +1288,14 @@ export function registerSpells(): void {
     const a = args as { target: string; x: number; fuelled: boolean };
     if (fx.isAlive(a.target)) fx.harm(a.target, a.x, { fuelled: a.fuelled });
   });
+  for (const book of FACTION_BOOKS) {
+    for (const k of book.conditions ?? [])
+      if (!hasConditionKind(k.id)) registerConditionKind(k);
+    for (const g of book.grounds ?? [])
+      if (!hasGroundKind(g.id)) registerGroundKind(g);
+    for (const [id, run] of Object.entries(book.effects ?? {}))
+      registerEffect(id, run);
+  }
   for (const s of BATTLE_SPELLS) {
     if (hasAct(s.id)) continue;
     registerAct({

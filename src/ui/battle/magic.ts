@@ -40,6 +40,7 @@ import {
   AREA_RADIUS,
   discHexes,
   isBattleSpell,
+  row3Hexes,
   rowHexes,
   spellDef,
   targetSteps,
@@ -398,8 +399,12 @@ export function stepPrompt(
         : "Wind it forward or back.";
     case "remains":
       return "Choose remains of one of your stacks.";
+    case "anyRemains":
+      return "Choose any fallen stack's remains.";
     case "row":
-      return "Choose a hex: the wave sweeps its whole row.";
+      return "Choose a hex: the spell takes its whole row.";
+    case "row3":
+      return "Choose a hex: the spell takes its row and the rows beside it.";
     case "stack":
       return "Choose a stack.";
     default:
@@ -624,6 +629,7 @@ export function spellAreaHexes(spellId: string, centre: Hex): Hex[] {
   if (isItemAct(spellId)) return [centre];
   // Tidal Wave (NAVAL 7.2): the whole row.
   if (spellDef(spellId).target === "row") return rowHexes(centre.row);
+  if (spellDef(spellId).target === "row3") return row3Hexes(centre.row);
   const r = AREA_RADIUS[spellDef(spellId).target];
   return r === undefined ? [centre] : discHexes(centre, r);
 }

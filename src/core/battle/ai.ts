@@ -1149,6 +1149,27 @@ function conditionWorth(
     case "lucky":
       worth = 0.5 * t * value;
       break;
+    // The faction books' kinds (MAGIC_V3.md).
+    case "double-blow":
+      // Lucky's worth for twice the bonus.
+      worth = t * value;
+      break;
+    case "armoured":
+    case "enraged":
+      worth = 0.01 * s * t * rounds * value;
+      break;
+    case "bloodthirsty":
+      // Heals only what is missing, so half of what the size says.
+      worth = 0.005 * s * t * rounds * value;
+      break;
+    case "terrified":
+      // The retaliations it denies are counted besides (denialWorth).
+      worth = 0.2 * t * rounds * value;
+      break;
+    case "dazed":
+      // One lost turn, whatever its clock says.
+      worth = 1.5 * t * value;
+      break;
     case "jinxed":
       worth = (0.01 * s + 0.2) * t * rounds * value;
       break;

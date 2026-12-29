@@ -32,6 +32,7 @@ import type { TownState } from "../core/game/index.ts";
 import { SCHOOL_COLOURS } from "./battle/magic.ts";
 import { costView, el, img } from "./dom.ts";
 import { iconElement } from "./icons.ts";
+import { spellOwner } from "./spell-owner.ts";
 import { tipCard } from "./tooltip.ts";
 
 export const SCHOOL_LABEL: Readonly<Record<string, string>> = {
@@ -227,6 +228,7 @@ export function spellTip(
 ): HTMLElement | string {
   if (isBattleSpell(id)) {
     const d = spellDef(id);
+    const owner = spellOwner(id);
     return tipCard(
       d.name,
       [
@@ -242,7 +244,7 @@ export function spellTip(
       ],
       {
         icon: iconElement("spell", id),
-        subtitle: `${SCHOOL_LABEL[d.school] ?? d.school} ${d.tier} · ${mana ?? d.mana} mana · battle`,
+        subtitle: `${SCHOOL_LABEL[d.school] ?? d.school} ${d.tier} · ${mana ?? d.mana} mana · battle${owner === null ? "" : ` · ${owner} spell`}`,
       },
     );
   }

@@ -286,9 +286,16 @@ function factionCard(model: MagicWheelModel, f: WheelFaction): HTMLElement {
   return wheelTip(
     f.name,
     [
+      f.spells.length === 0
+        ? null
+        : el(
+            "div.gm-tip-line",
+            el("b", "Its own spells: "),
+            f.spells.map((s) => `${s.name} (${s.tier})`).join(", "),
+          ),
       el(
         "div.gm-tip-line",
-        el("b", "Its guild teaches: "),
+        el("b", "Guests in its guild: "),
         f.schools
           .map((s) => `${schoolOf(model, s).name} ${pipText(f.weights[s])}`)
           .join(", "),
@@ -298,7 +305,7 @@ function factionCard(model: MagicWheelModel, f: WheelFaction): HTMLElement {
         : `Never ${never.map((s) => s.name).join(" or ")}: learn those at shrines or in captured towns.`,
       el(
         "div.gm-tip-line.gm-tip-dim",
-        "Pips: how often the guild draws that school's spells (out of 4).",
+        "Pips: how often the guild draws that school's guests (out of 4).",
       ),
       f.hero.school === null
         ? null
@@ -307,7 +314,7 @@ function factionCard(model: MagicWheelModel, f: WheelFaction): HTMLElement {
         ? null
         : el("div.gm-tip-line.gm-tip-dim", "Not playable in this version."),
     ],
-    { icon: portrait, subtitle: `Magic Guild up to level ${f.guildCap}` },
+    { icon: portrait, subtitle: `Magic Guild of ${f.guildCap} levels` },
   );
 }
 
@@ -746,7 +753,15 @@ export function magicWheelView(
           ),
         );
       }
-      card.append(grid, el("span.mw-fnote", `Guild to level ${f.guildCap}`));
+      card.append(
+        grid,
+        el(
+          "span.mw-fnote",
+          f.spells.length === 0
+            ? "Magic Guild"
+            : `${f.spells.length} own spell${f.spells.length === 1 ? "" : "s"}`,
+        ),
+      );
     } else {
       card.append(
         el("span.mw-fnote", "No Magic Guild"),

@@ -135,6 +135,7 @@ import type {
   CastSwitch,
 } from "./cast-flow.ts";
 import {
+  bookSummons,
   isAdventureSpell,
   isBattleSpell,
   registerSpells,
@@ -723,7 +724,7 @@ class BattleScreen {
     this.art = await loadBattleArt(
       battleGround(this.setup.terrain),
       this.state.seed,
-      engineStacks.map((s) => s.creature.id),
+      [...engineStacks.map((s) => s.creature.id), ...bookSummons(this.state)],
       drawnObstacles(this.state),
       naval
         ? {

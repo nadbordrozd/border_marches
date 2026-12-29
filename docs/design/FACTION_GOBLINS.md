@@ -37,10 +37,10 @@ a faction; strays and caretakers take over guard duty (concept section 7).
 | ------ | ----: | -----: | ----: | ---: | ----: |
 | Weight |     4 |      0 |     2 |    2 |     2 |
 
-- **Magic Guild cap: level 3.** The Horde learns tier 4 and 5 pages only in
-  captured towns and at shrines, and leans on scrolls. The heaviest school
-  is Bloom; the level 2 condition tool is Set off, Feed, Pass on or Wind
-  (never Share). Storm comes first with the Weatherwitch herself
+- **Magic Guild: five levels**, with the Horde's own spells always in it
+  ([MAGIC_V3.md](MAGIC_V3.md) section 3; the cap was level 3 until bead
+  bzc.303). The weights above choose the guests; the heaviest school is
+  Bloom. Storm comes first with the Weatherwitch herself
   (Stormcalling and Thunderclap) and the Boomshamans; the guild leaned
   Storm 4, Bloom 3 until balance round 3 ([BALANCE.md](BALANCE.md)
   section 9), when a Weatherwitch with three or four Storm damage pages
@@ -264,7 +264,7 @@ per day. Costs marked "common" are in
 | Scrap Wall                        | common (Fort 2)                         | Stakes                | Fort level 2                                                                                                                          |
 | Skull Tower                       | common (Fort 3)                         | Scrap Wall, City Hall | Fort level 3 with its tower                                                                                                           |
 | Marketplace, Resource Silo        | common                                  | common                | Trade; +1 wood and +1 ore a day                                                                                                       |
-| Magic Guild 1 to 3                | common                                  | common                | Capped at level 3                                                                                                                     |
+| Magic Guild 1 to 5                | common                                  | common                | All five levels                                                                                                                       |
 | Tavern                            | (start)                                 | -                     | Hire heroes                                                                                                                           |
 | Goblin Holes (T1)                 | (start)                                 | -                     | Goblins                                                                                                                               |
 | Powder Shed (T2)                  | 700 gold, 8 wood                        | Goblin Holes          | Bomb Chuckers                                                                                                                         |
@@ -284,7 +284,7 @@ more hexes and stops adjacent to an enemy stack, it makes a special Strike
 on the stack that stopped it, or else on the nearest adjacent enemy, at +25%
 for each hex it was moved (max +150%). It is not retaliated.
 
-Every building: 73,000 gold, 204 wood, 87 ore, 30 essence (24 buildings
+Every building: 79,000 gold, 224 wood, 107 ore, 40 essence (26 buildings
 with the three the town starts with and the Great Flinger). The tier 6
 chain (Powder Shed, Stakes, Wolf Kennels, Hex Hut, Ogre Pit, Boss Tent)
 costs 43,200 gold, 101 wood, 30 ore and 22 essence: the cheapest in gold and
@@ -315,7 +315,7 @@ neutral guards and strays. Launched has a tumbling flight animation.
 | The Wolf Riders' Worry is renamed Savage Bite (same rule)                                  | The name CREATURES_V3 uses                                                                                                     |
 | Launched also blocks conditions, and a native on the centre hex is thrown toward the enemy | "Unharmed" should mean it; bombing your own goblins forward is still a trick for a player with the Ramp                        |
 | The Warboss's bent rule is an area melee attack that spares friends                        | A boss in a crowd of goblins must be safe to use                                                                               |
-| Guild capped at 3; Accord weight 0                                                         | The might faction of the three; its magic is creature casters, Commands and scrolls (the Weatherwitch starts with Scrollcraft) |
+| Guild capped at 3 (five levels since bead bzc.303); Accord weight 0                        | The might faction of the three; its magic is creature casters, Commands and scrolls (the Weatherwitch starts with Scrollcraft) |
 | The cheapest roster and tier 6 chain                                                       | Gang Up and area damage are not in the fight value formula                                                                     |
 | The Loot Pile pays gold equal to battle XP                                                 | An income that rewards fighting instead of waiting; about 1100 gold in week 1 and 5000 in week 4 for one busy hero             |
 | Thunderclap is named here before the spell list exists                                     | The Boomshaman and the Weatherwitch need a page; it is defined by its RULES_V2 2.4 budget                                      |
