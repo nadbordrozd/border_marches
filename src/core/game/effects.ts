@@ -12,7 +12,8 @@
  * | heroStats           | stat (clamped 0..40)                          |
  * | schoolRank          | school-rank                                   |
  * | pagePower           | school-rank bonus, school-power, page-power   |
- * | maxMana, manaRegen  | max-mana-percent, mana-regen (and Lore)       |
+ * | maxMana, manaRegen  | max-mana-percent, mana-regen (and Lore),      |
+ * |                     | full-mana                                     |
  * | movementPoints      | movement-percent, movement-flat               |
  * | terrainProfile      | terrain-cost (and the class native terrain)   |
  * | sightRadius         | sight                                         |
@@ -28,6 +29,12 @@
  * | hireCost, parley..  | hire-discount, parley (Silver Tongue)         |
  * | sellPrice           | sell-percent (Packrat 2)                      |
  * | adventureMagicBonus | adventure-magic (Wayfinder)                   |
+ * | aftermath.ts        | field-surgeon, losses-return, raise-skeletons,|
+ * |                     | battle-gold (through the battle profile)      |
+ * | growthPercent       | growth-percent (Recruiting Poster)            |
+ * | readsHeroes         | reads-heroes (Opera Glasses)                  |
+ * | tomes.ts tomeSpells | knows-faction-spells (the six tomes)          |
+ * | town-bell.ts        | town-bell (The Town Bell)                     |
  *
  * Pure functions of a HeroState; nothing here changes the state.
  */
@@ -386,6 +393,8 @@ export function manaRegen(hero: HeroState): number {
 export function regeneratedMana(hero: HeroState): number {
   const max = maxMana(hero);
   if (hero.mana >= max) return hero.mana;
+  // Bottomless Teapot.
+  if (hasEffect(hero, "full-mana")) return max;
   return Math.min(max, hero.mana + manaRegen(hero));
 }
 
@@ -474,6 +483,22 @@ export function sightRadius(hero: HeroState, afloat = false): number {
       0,
     );
   return clamp(HERO_SIGHT + add, 0, MAX_SIGHT);
+}
+
+/**
+ * Whether the hero reads the enemy heroes it sees: their stats, mana and
+ * artifacts (Opera Glasses).
+ */
+export function readsHeroes(hero: HeroState): boolean {
+  return hasEffect(hero, "reads-heroes");
+}
+
+/** Weekly growth the hero adds in its player's towns, in percent. */
+export function growthPercent(hero: HeroState): number {
+  return effectsOf(hero, "growth-percent").reduce(
+    (n, e) => Math.max(n, e.effect.percent),
+    0,
+  );
 }
 
 /** XP gain percentage modifier (RULES_V2 3.2). */

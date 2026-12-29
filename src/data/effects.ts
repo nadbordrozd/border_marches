@@ -9,7 +9,7 @@
  * or src/core/game/battle.ts (`heroBattleProfile`, battle numbers).
  */
 import type { Terrain } from "../core/map/types.ts";
-import type { ResourceAmounts } from "./types.ts";
+import type { FactionId, ResourceAmounts } from "./types.ts";
 
 /** The four primary stats (RULES_V2 3.1). */
 export type PrimaryStat = "attack" | "defense" | "power" | "lore";
@@ -66,6 +66,18 @@ export interface BattleStartRule {
 }
 
 /**
+ * What an artifact does at the start of every battle round (bead bzc.307):
+ * `heal` heals the side's most wounded stack, bringing back its dead;
+ * `strike` deals damage to the strongest enemy stack. `perLevel` adds that
+ * much for each level of the hero.
+ */
+export interface RoundStartRule {
+  act: "heal" | "strike";
+  amount: number;
+  perLevel?: number;
+}
+
+/**
  * Hero battle rules the engine reads by id (core/battle/rules.ts
  * `hasRule`): the rule switches of RULES_V2 4.6 form 5 and
  * CONTENT_ARTIFACTS 7, and the feat, vow, skill and artifact rules that
@@ -76,11 +88,11 @@ export interface BattleStartRule {
 export const RULE_SWITCH_IDS = [
   // Casting (core/battle/magic.ts secondCastError, engine.ts heroAct)
   "second-cast-other-school", // The Second Left Glove (bead bzc.245)
-  "second-cast-opposed-round-1", // The Glove's Thumb
-  "second-cast-round-1", // Vow of the Opening
+  "second-cast-round-1", // The Glove's Thumb, Vow of the Opening
+  "second-cast-once", // Tinderbox
   "first-scroll-free", // Packrat 3
-  "opposed-page-discount", // The Glove's Lining
-  "opposed-cast-fires-up", // The Odd Cufflink
+  "cast-fires-up", // The Odd Cufflink
+  "spell-damage-30", // Leaky Bucket (resolve.ts harm)
   "unspent-page", // The Unspent Page (its page rides in MagicSetup)
   "tier1-twice", // The Torn Corner
   "scrolls-kept", // Vow of the Borrowed Book
@@ -94,15 +106,12 @@ export const RULE_SWITCH_IDS = [
   "spillover", // Spillover
   // Clocks (engine.ts endRound)
   "own-clocks-frozen", // The Hourglass with No Bottom
-  "own-bane-clocks-frozen", // The Upper Bulb
-  "strongest-boon-clocks-frozen", // The Lower Bulb
+  "banes-1-shorter", // The Upper Bulb (resolve.ts land)
+  "boons-1-longer", // The Lower Bulb (resolve.ts land)
   // Links (resolve.ts land, kill, transfer)
   "link-passes", // Treaty Ink
   "links-clockless", // Vow of the Still Air
-  "link-clock-plus-1", // The Quill
-  "scapegoat-no-backlash", // The Blotter
   // Ground and remains
-  "remains-any-owner", // Sexton's Spade (core/magic/targets.ts)
   "gleaner", // Gleaner
   "mirror-ward", // Mirror Ward
   "firewalkers", // Firewalkers
@@ -143,16 +152,9 @@ export const RULE_SWITCH_IDS = [
   "bloodletting",
   "thicker-than-water",
   "blaze-of-glory",
-  "gardeners-apron",
-  "hedge-clipper-shears",
-  "lightning-rod",
-  "metronome-spurs",
-  "bailiffs-greatcoat",
-  "whetstone-pendant",
   // Retaliation reactions (core/battle/resolve.ts retaliate)
   "flypaper-ribbon", // Flypaper Ribbon (FACTION_CANDY 5.2)
-  // Steam (core/battle/factions/dwarves.ts, engine.ts defend)
-  "pocket-boiler", // Pocket Boiler (FACTION_DWARVES 5.2)
+  // Steam (core/battle/factions/dwarves.ts)
   "scalding", // Scalding (FACTION_DWARVES 5.2)
 ] as const;
 
@@ -226,6 +228,12 @@ export type HeroEffect =
       percent: number;
       /** Only Strikes against a stack bearing one of these kinds. */
       targetBears?: readonly string[];
+      /** Only for the side's strongest stack (bead bzc.307). */
+      strongest?: true;
+      /** Only in the battle's first so many rounds. */
+      rounds?: number;
+      /** Only while the stack Defends. */
+      defending?: true;
     }
   /**
    * Flat stack stats: every stack of the army, or stacks of one creature
@@ -239,13 +247,43 @@ export type HeroEffect =
       defense?: number;
       speed?: number;
       perLevels?: number;
+      /** The other army's stacks instead (Hedge-Clipper Shears). */
+      side?: "enemy";
     }
   /** The Command's C counts higher (RULES_V2 3.7). */
   | { kind: "command-bonus"; amount: number }
   | { kind: "battle-start"; rule: BattleStartRule }
+  /** The fastest enemy stack misses its turn in round 1 (Pocket Watch). */
+  | { kind: "fastest-enemy-late" }
+  | { kind: "round-start"; rule: RoundStartRule }
+  /**
+   * The side's strongest stack heals this share of the damage its Strikes
+   * deal, bringing back its dead (Bloodstone Ring).
+   */
+  | { kind: "strongest-drains"; percent: number }
   | { kind: "switch"; id: RuleSwitchId }
   /** After a battle you win, each stack regains `tenths`/10 of its losses. */
   | { kind: "field-surgeon"; tenths: number }
+  /**
+   * After a battle you win (core/game/aftermath.ts, bead bzc.307):
+   * `percent` of the creatures each stack lost come back (Gardener's
+   * Apron); Skeletons worth `percent` of the HP of everything that died on
+   * both sides join the army (Sexton's Spade); gold, more by hero level
+   * (Bailiff's Greatcoat).
+   */
+  | { kind: "losses-return"; percent: number }
+  | { kind: "raise-skeletons"; percent: number }
+  | { kind: "battle-gold"; amount: number; perLevel: number }
+  /** Starts every day with full mana (Bottomless Teapot). */
+  | { kind: "full-mana" }
+  /** Weekly growth in the player's towns, at least 1 more (the Poster). */
+  | { kind: "growth-percent"; percent: number }
+  /** Once a day, back to the nearest own town (The Town Bell). */
+  | { kind: "town-bell" }
+  /** The stats, mana and artifacts of enemy heroes in its sight. */
+  | { kind: "reads-heroes" }
+  /** Casts the faction's own spells up to that level (the six tomes). */
+  | { kind: "knows-faction-spells"; faction: FactionId; maxTier: number }
   /** A spell page the hero casts at extra Power (a Spell specialty). */
   | { kind: "spell-power"; spell: string; amount: number; perLevels: number }
   /**

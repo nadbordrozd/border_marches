@@ -209,6 +209,8 @@ export {
   HERO_START_EFFECT,
   heroAbilityIds,
   heroSpeedBonus,
+  heroStackNotes,
+  leadStackId,
   selectStacks,
   stackAbilityId,
   startRuleRefs,
@@ -300,3 +302,4 @@ export {
   towerStanding,
 } from "./siege.ts";
 export { SIEGE_CATAPULT_RULE, SIEGE_TOWER_RULE } from "./siege-round.ts";
+export { ARTIFACT_RULE } from "./engine.ts";

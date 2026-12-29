@@ -386,9 +386,9 @@ describe("Outside the faction (section 5.2)", () => {
       slot: "pocket",
       grade: "wonder",
       value: 4000,
-      effects: [{ kind: "switch", id: "pocket-boiler" }],
+      // Half damage while Defending (bead bzc.307; it made Steam before).
+      effects: [{ kind: "strike-percent", percent: -50, defending: true }],
     });
-    expect(RULE_SWITCH_IDS).toContain("pocket-boiler");
   });
 
   it("Scalding is a feat tagged Stormcalling and Bulwark", () => {
@@ -416,13 +416,13 @@ describe("In games since the integration bead (bzc.135)", () => {
   });
 
   it("the Pocket Boiler is in the Mystery Bags, the map pool and the gallery", () => {
-    expect([...HELD_ARTIFACTS]).toEqual([]);
+    expect(HELD_ARTIFACTS.has("pocket-boiler")).toBe(false);
     expect(mysteryPool("wonder")).toContain("pocket-boiler");
     const shown = galleryTab("artifacts").sections.flatMap((s) =>
       s.entries.map((e) => e.id),
     );
     expect(shown).toContain("pocket-boiler");
-    expect(shown).toHaveLength(ARTIFACT_LIST.length);
+    expect(shown).toHaveLength(ARTIFACT_LIST.length - HELD_ARTIFACTS.size);
   });
 
   it("Scalding is drafted and in the gallery", () => {

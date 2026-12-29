@@ -52,7 +52,7 @@ describe("content icons", () => {
     );
     expect(counts).toEqual({
       spell: 65,
-      artifact: 95,
+      artifact: 107,
       condition: 30,
       ground: 8,
       skill: 25,
@@ -145,9 +145,7 @@ describe("content icons", () => {
     expect(whip.name).toBe("Ringmaster's Whip");
     expect(whip.frame).toBe(ICON_FRAMES.trinket);
     expect(iconFor("spell", "The Sky Falls").frame).toBe(ICON_FRAMES.storm);
-    expect(iconFor("artifact", "The Upper Bulb").frame).toBe(
-      ICON_FRAMES.cursed,
-    );
+    expect(iconFor("artifact", "The Albatross").frame).toBe(ICON_FRAMES.cursed);
     expect(iconFor("artifact", "Treaty Ink").frame).toBe(ICON_FRAMES.marvel);
     expect(iconFor("skill", "Quietus").frame).toBe(ICON_FRAMES.hush);
     expect(iconFor("skill", "Packrat").frame).toBe(ICON_FRAMES.skill);

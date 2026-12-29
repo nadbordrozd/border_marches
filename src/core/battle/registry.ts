@@ -245,6 +245,8 @@ export interface Effects {
   delay(stackId: StackId, clock?: number): LandResult;
   hasten(stackId: StackId, clock?: number): LandResult;
   extraTurn(stackId: StackId): boolean;
+  /** The stack misses its next turn (Winter's Pocket Watch). */
+  missTurn(stackId: StackId): boolean;
   schedule(event: {
     readonly round: number;
     readonly phase: "start" | "end";

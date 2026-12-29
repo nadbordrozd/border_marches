@@ -63,8 +63,9 @@ describe("artifact data (RULES_V2 4.2, 4.5)", () => {
       expect(pieces.every((p) => p.pieceOf === a.id)).toBe(true);
       expect(pieces.every((p) => p.grade === "wonder")).toBe(true);
       expect(pieces.every((p) => p.value === PIECE_VALUE)).toBe(true);
-      // A Marvel with a cursed piece is cursed (4.5).
-      expect(a.cursed === true).toBe(pieces.some((p) => p.cursed === true));
+      // A Marvel with a cursed piece is cursed (4.5); the Hourglass is by
+      // itself (its Upper Bulb no longer is, bead bzc.307).
+      if (pieces.some((p) => p.cursed === true)) expect(a.cursed).toBe(true);
     }
   });
 });

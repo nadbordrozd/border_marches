@@ -3755,5 +3755,440 @@
         "height": 64
       }
     ]
+  },
+  "artifacts-aa": {
+    "id": "artifacts-aa",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "47cc18dc-2795-42e8-9e4d-d240b3dca0c9",
+    "submittedAt": "2026-12-29T00:53:09.953Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-icon-64.txt",
+          "text": "Class: one menu icon drawn like the map pickups and creatures of the same game: a single chunky illustrated thing seen from the front, camera slightly above, thick black outline, flat saturated colours with one shadow tone and one highlight, a few clear details: a real object, not a flat symbol. It floats alone, centred, filling most of the square; nothing behind or under it."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: one magic item from a hero's backpack, each image a different one of these 4 things, each about equally often: (1) a big shiny brass #e8b923 town bell hanging from a short thick oak wood beam #8a5a2c with two iron straps, its clapper showing below the rim, a red #c0392b pull rope hanging from it; (2) a little round green #4caf50 tree in a fat terracotta #c8703a flower pot, big gold #ffd23f coins growing on it like fruit, one coin lying by the pot; (3) a sturdy wooden wagon wheel #a5692f with eight thick spokes, a dark iron #5d6878 rim and a big brass hub, standing upright and facing the viewer, a small olive green canvas sack tied to it; (4) a fat round blue #3f7fd9 porcelain teapot with white dots and a gold knob on its lid, a curl of glowing pale blue #9fe0ff steam rising from its spout."
+        }
+      ],
+      "style_image": {
+        "source": "file art/masters/big-pickups/treasures-a-0.png sha256 1e1712e2f16b5eeff9890333083467387a49a80c595e51c747f6ec98e08b4ec8",
+        "usage": "copy only the thick black outline, the pixel size, the chunky shapes, the flat shading with one shadow tone and one highlight and the slightly-from-above front viewing angle; not the subject, not the colours and not the layout"
+      },
+      "image_size": {
+        "width": 64,
+        "height": 64
+      },
+      "no_background": true,
+      "seed": 30701,
+      "style_options": {
+        "color_palette": false,
+        "outline": true,
+        "detail": true,
+        "shading": true
+      },
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one menu icon drawn like the map pickups and creatures of the same game: a single chunky illustrated thing seen from the front, camera slightly above, thick black outline, flat saturated colours with one shadow tone and one highlight, a few clear details: a real object, not a flat symbol. It floats alone, centred, filling most of the square; nothing behind or under it. Subject: one magic item from a hero's backpack, each image a different one of these 4 things, each about equally often: (1) a big shiny brass #e8b923 town bell hanging from a short thick oak wood beam #8a5a2c with two iron straps, its clapper showing below the rim, a red #c0392b pull rope hanging from it; (2) a little round green #4caf50 tree in a fat terracotta #c8703a flower pot, big gold #ffd23f coins growing on it like fruit, one coin lying by the pot; (3) a sturdy wooden wagon wheel #a5692f with eight thick spokes, a dark iron #5d6878 rim and a big brass hub, standing upright and facing the viewer, a small olive green canvas sack tied to it; (4) a fat round blue #3f7fd9 porcelain teapot with white dots and a gold knob on its lid, a curl of glowing pale blue #9fe0ff steam rising from its spout. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, border, badge, medallion, circular background, square background, ground patch, pedestal, platform, shadow on the ground, numbers, writing, face on an object."
+    },
+    "at": "2026-12-29T00:54:06.980Z",
+    "usageUsd": 0.08177573670281305,
+    "candidates": [
+      {
+        "file": "artifacts-aa-0.png",
+        "sha256": "53e1440870ada249ea89e61676c0a00662537dbfd75e204848d9893ced12495e",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "artifacts-aa-1.png",
+        "sha256": "cecc39a680563bcf8b6531e3366d67357b4f5bd1b9af73043472afbff8eb0968",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "artifacts-aa-2.png",
+        "sha256": "9cb0cfbd89a7b5abf894f8ffa70e70fb534638d3bc5b42d80644d5b41fa970db",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "artifacts-aa-3.png",
+        "sha256": "2908407f846f1dcdd10da7e3cc30c412005b1186b120d9c4df58dc5a789c98e7",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "artifacts-aa-4.png",
+        "sha256": "73d11a10cb33fb24760e822e60a66fa656c077fcfee0fa97464c7a174aecc558",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "artifacts-aa-5.png",
+        "sha256": "45e986eade81d826d72d53a6e929cdec07435357ddd578ae1350fbc9fd0b2ca2",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "artifacts-aa-6.png",
+        "sha256": "18ee2f7708d686d4f8014e85768fb85ae149e56a8b26a08b85881907878de2c7",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "artifacts-aa-7.png",
+        "sha256": "1d2bbae9f8d679adbf28c9d7f9922bb52c4d5c25cf9dfd33ffe761913b525609",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "artifacts-aa-8.png",
+        "sha256": "76483188fa82d88d21cd7af19c892404034ae4743690035b956c86fe924d41a8",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "artifacts-aa-9.png",
+        "sha256": "d189a748f85340c7fc762f2b4252409c12c812ae6a06754f556985b3b8733353",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "artifacts-aa-10.png",
+        "sha256": "8f9383eee9b06aec1cad14bbc93b4fcf665028996dcd93c0324d21342b3f11e9",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "artifacts-aa-11.png",
+        "sha256": "d46e64945ebe231f9f0ed3605957888227c91d4abd9c3f431c8e5e8d3f29d6ba",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "artifacts-aa-12.png",
+        "sha256": "1a6fbcd0e94a999aa33cdb75ee15046ad64d011bab79b6eda9a50a49321ba337",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "artifacts-aa-13.png",
+        "sha256": "61389c8ab954ce66441995fc87fe3a88ea032098376547ba59474e553c650c6e",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "artifacts-aa-14.png",
+        "sha256": "c344c75b4a84b97548ef1ecd2809990a01c133738f68abaff29bbad11521ee8a",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "artifacts-aa-15.png",
+        "sha256": "3fc6bf4feab69e89a2c7ca3a5bd0200b2a58c9112a41cb9af6897a71ae293f37",
+        "width": 64,
+        "height": 64
+      }
+    ]
+  },
+  "artifacts-ab": {
+    "id": "artifacts-ab",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "1d9cdd52-8c69-445c-8b07-b410c68bf306",
+    "submittedAt": "2026-12-29T00:54:42.185Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-icon-64.txt",
+          "text": "Class: one menu icon drawn like the map pickups and creatures of the same game: a single chunky illustrated thing seen from the front, camera slightly above, thick black outline, flat saturated colours with one shadow tone and one highlight, a few clear details: a real object, not a flat symbol. It floats alone, centred, filling most of the square; nothing behind or under it."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: one magic item from a hero's backpack, each image a different one of these 4 things, each about equally often: (1) an unrolled cream #efe3c4 parchment poster, on it a big painted red #c0392b pointing hand and a small blue shield below it, no writing; (2) a pair of small gold #e8b923 opera glasses with mother-of-pearl white barrels, two round shiny blue lenses and a slim gold handle on one side; (3) a thick closed royal blue #2f5fc0 hymn book with gold corners, a big gold sunburst on its cover, a gold clasp; (4) a thick closed battered plum purple #6a4a90 book, a pale bone #e8e0c8 skull with closed sleepy eyes in the middle of its cover, a small pale green candle burning on top of it."
+        }
+      ],
+      "style_image": {
+        "source": "file art/masters/big-pickups/treasures-a-0.png sha256 1e1712e2f16b5eeff9890333083467387a49a80c595e51c747f6ec98e08b4ec8",
+        "usage": "copy only the thick black outline, the pixel size, the chunky shapes, the flat shading with one shadow tone and one highlight and the slightly-from-above front viewing angle; not the subject, not the colours and not the layout"
+      },
+      "image_size": {
+        "width": 64,
+        "height": 64
+      },
+      "no_background": true,
+      "seed": 30702,
+      "style_options": {
+        "color_palette": false,
+        "outline": true,
+        "detail": true,
+        "shading": true
+      },
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one menu icon drawn like the map pickups and creatures of the same game: a single chunky illustrated thing seen from the front, camera slightly above, thick black outline, flat saturated colours with one shadow tone and one highlight, a few clear details: a real object, not a flat symbol. It floats alone, centred, filling most of the square; nothing behind or under it. Subject: one magic item from a hero's backpack, each image a different one of these 4 things, each about equally often: (1) an unrolled cream #efe3c4 parchment poster, on it a big painted red #c0392b pointing hand and a small blue shield below it, no writing; (2) a pair of small gold #e8b923 opera glasses with mother-of-pearl white barrels, two round shiny blue lenses and a slim gold handle on one side; (3) a thick closed royal blue #2f5fc0 hymn book with gold corners, a big gold sunburst on its cover, a gold clasp; (4) a thick closed battered plum purple #6a4a90 book, a pale bone #e8e0c8 skull with closed sleepy eyes in the middle of its cover, a small pale green candle burning on top of it. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, border, badge, medallion, circular background, square background, ground patch, pedestal, platform, shadow on the ground, numbers, writing, face on an object."
+    },
+    "at": "2026-12-29T00:55:44.032Z",
+    "usageUsd": 0.08202534582879809,
+    "candidates": [
+      {
+        "file": "artifacts-ab-0.png",
+        "sha256": "01ad0550df839e2e05e6bc06fd94b9769cea39d50b58405120bf90a2847ce815",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "artifacts-ab-1.png",
+        "sha256": "26a9c42112095cb41874aa3d5de3e085d3530de3165a1b8c214a4bab18fbdac8",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "artifacts-ab-2.png",
+        "sha256": "90fd734aee525613cba0e65e8548c6c57c5ddfc4ad0539deffcc1a5b799e94be",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "artifacts-ab-3.png",
+        "sha256": "90cb9f0a02a45e90357fda4ec0b82a9649e059e2ebf0df00f8b9c2547c7b4947",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "artifacts-ab-4.png",
+        "sha256": "0a59e79c3faadfae153d490349447e884959c022914f77243beb0df6a9b4be84",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "artifacts-ab-5.png",
+        "sha256": "4c8314f6796e58af1983af29968d09c315a55c6d9bc8d2516ab1b5b8e2184e32",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "artifacts-ab-6.png",
+        "sha256": "cc4bf9b50b3beda8e8c7832f44cd2971adc556f4d0bc2192f7ddfbefc15584a2",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "artifacts-ab-7.png",
+        "sha256": "805f27c19bf7dce5a9159865a93010f2d0622f54fbc15ebf409274ed8a8ead2a",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "artifacts-ab-8.png",
+        "sha256": "8b86631c59bf703efdb1b2fe6ac094e3c611da3cd7394019a07a383a779f4363",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "artifacts-ab-9.png",
+        "sha256": "74d6a547ffaef47a5563bb8b46e201bc73cc234a9bf264bc31f1ad79a3f9fc9e",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "artifacts-ab-10.png",
+        "sha256": "980f717bab13f7007f031fc82e6432bc7ae635382569cdddf75cb265ec55479b",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "artifacts-ab-11.png",
+        "sha256": "0d6ce7c3e78a0016a5811d20887d8a813ce92c7a6f7383edd690e66b608302c2",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "artifacts-ab-12.png",
+        "sha256": "4d566539da2b36c2ad833665ed376a8c4a126dba70168b03f2413da1cb6c1358",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "artifacts-ab-13.png",
+        "sha256": "85cc3cf3780b4da98dcfc9031c544f58ec5a814286a02b99e1107e7ca4046757",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "artifacts-ab-14.png",
+        "sha256": "95d9256b7a8bed155e93cacf97745da10847b9248d24855f3c1defa86fa75072",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "artifacts-ab-15.png",
+        "sha256": "f7b4153cba2f7b26c0c9fff4f232c3e0e4bd90dbf545fdc72a8debab1b941308",
+        "width": 64,
+        "height": 64
+      }
+    ]
+  },
+  "artifacts-ac": {
+    "id": "artifacts-ac",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "cb018885-83ad-4a57-ab2b-0543fc635bd5",
+    "submittedAt": "2026-12-29T00:55:44.235Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-south-west.txt",
+          "text": "Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right."
+        },
+        {
+          "source": "fragments/class-icon-64.txt",
+          "text": "Class: one menu icon drawn like the map pickups and creatures of the same game: a single chunky illustrated thing seen from the front, camera slightly above, thick black outline, flat saturated colours with one shadow tone and one highlight, a few clear details: a real object, not a flat symbol. It floats alone, centred, filling most of the square; nothing behind or under it."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: one magic item from a hero's backpack, each image a different one of these 4 things, each about equally often: (1) a thick closed scruffy green #6b9a2c leather book with crooked stitches, a brass #d4a017 war horn strapped across its cover with red string; (2) a thick closed pink #f48fb1 cookbook with a white lace edge, a red and white striped candy cane and a brown gingerbread heart on its cover, a wooden spoon stuck in it; (3) a thick closed book with riveted copper #c8703a plates for covers, a big brass #d4a017 cog wheel on the front, a small steel wrench held by a strap on its side; (4) a heavy slab of grey-brown #a08a6c stone shaped like an open book lying flat, a red ochre #b8452a painted running dinosaur on the left page and a red ochre hand print on the right page."
+        }
+      ],
+      "style_image": {
+        "source": "file art/masters/big-pickups/treasures-a-0.png sha256 1e1712e2f16b5eeff9890333083467387a49a80c595e51c747f6ec98e08b4ec8",
+        "usage": "copy only the thick black outline, the pixel size, the chunky shapes, the flat shading with one shadow tone and one highlight and the slightly-from-above front viewing angle; not the subject, not the colours and not the layout"
+      },
+      "image_size": {
+        "width": 64,
+        "height": 64
+      },
+      "no_background": true,
+      "seed": 30703,
+      "style_options": {
+        "color_palette": false,
+        "outline": true,
+        "detail": true,
+        "shading": true
+      },
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: the sun is low in the south-west, at the bottom left of the image: faces turned to the left or to the viewer are lit, faces turned to the right are in shadow, snow is brightest on its left side, and nothing is lit from the right. Class: one menu icon drawn like the map pickups and creatures of the same game: a single chunky illustrated thing seen from the front, camera slightly above, thick black outline, flat saturated colours with one shadow tone and one highlight, a few clear details: a real object, not a flat symbol. It floats alone, centred, filling most of the square; nothing behind or under it. Subject: one magic item from a hero's backpack, each image a different one of these 4 things, each about equally often: (1) a thick closed scruffy green #6b9a2c leather book with crooked stitches, a brass #d4a017 war horn strapped across its cover with red string; (2) a thick closed pink #f48fb1 cookbook with a white lace edge, a red and white striped candy cane and a brown gingerbread heart on its cover, a wooden spoon stuck in it; (3) a thick closed book with riveted copper #c8703a plates for covers, a big brass #d4a017 cog wheel on the front, a small steel wrench held by a strap on its side; (4) a heavy slab of grey-brown #a08a6c stone shaped like an open book lying flat, a red ochre #b8452a painted running dinosaur on the left page and a red ochre hand print on the right page. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, border, badge, medallion, circular background, square background, ground patch, pedestal, platform, shadow on the ground, numbers, writing, face on an object."
+    },
+    "at": "2026-12-29T00:56:31.001Z",
+    "usageUsd": 0.0810998890399933,
+    "candidates": [
+      {
+        "file": "artifacts-ac-0.png",
+        "sha256": "b1fc0747c6d847f3fe45900b3b61d75b558acb939a9e4ab0a6b60bc249cc7871",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "artifacts-ac-1.png",
+        "sha256": "20e71461a5fd8039efbcac8abeef818fa7ac2f5c19d5037ad0856a05ae59d255",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "artifacts-ac-2.png",
+        "sha256": "d58dd1cef39416b8b1c1574d0a11252f59f44e44e476f5c3b7140e230b2269d7",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "artifacts-ac-3.png",
+        "sha256": "49492b3d000284817e2763ab8db98e8db5ce8949440eebeda589597369cbde43",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "artifacts-ac-4.png",
+        "sha256": "83abc4d006eaeb0b54b386d793f2b223c544ea867b8d479c4879ffcfbc73aab7",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "artifacts-ac-5.png",
+        "sha256": "eeb7890dbfdb1881e8edf31f904d9c7a70581cf09d549aa2857b0c4c8e96f0a8",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "artifacts-ac-6.png",
+        "sha256": "5b50ecf66c6fb1d3bbbb6c9b203c5955e4b5a744e7499889dfca76b02d40d6bf",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "artifacts-ac-7.png",
+        "sha256": "d2433cb98e1415fe69bdfae78770d17dd6167484694ad0df8f21f1a5bec79b3d",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "artifacts-ac-8.png",
+        "sha256": "fa1d26b6e9f8d3c93990141a01414c76e9d145d1e77cbf380dcf30e6b2474a74",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "artifacts-ac-9.png",
+        "sha256": "e1cda88ea1341f25fa74018e546cbe418cbfa2e097e6e78e87b6be1f33e61552",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "artifacts-ac-10.png",
+        "sha256": "81ef284e2562a15381ec11a22519640e0da4269f3d5ccb243db62ae45030d38c",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "artifacts-ac-11.png",
+        "sha256": "7903138c008c1ed3d175a1349e5359382bc4d543bd88e5e6d88aaea3692ff3e9",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "artifacts-ac-12.png",
+        "sha256": "1a1273ad464b475284a233bf276a4346024b02d0971137dd86122a339c59af98",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "artifacts-ac-13.png",
+        "sha256": "7dbcd7268a240eed48e6f9835fd23624afe8ed9753277887679074477ff76074",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "artifacts-ac-14.png",
+        "sha256": "3c01f05ecbfbfef9c215b64e2df926a4883687c7d73d11bfe881eeefb9f3e1ed",
+        "width": 64,
+        "height": 64
+      },
+      {
+        "file": "artifacts-ac-15.png",
+        "sha256": "2365cce7aaba1b8b7ea270f26c95e1fe7318e8851b7ad0d442f7f92d56d93575",
+        "width": 64,
+        "height": 64
+      }
+    ]
   }
 }

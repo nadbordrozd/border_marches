@@ -17,6 +17,7 @@
 import {
   dwellingGrowth,
   maxAffordable,
+  posterGrowth,
   scaleResources,
 } from "../core/game/index.ts";
 import type {
@@ -52,10 +53,14 @@ export interface DwellingView {
    * (one every two weeks) or 1.5 (one, then two); words by growthText.
    */
   readonly growth: number;
+  /** Creatures a Recruiting Poster adds to that in a week it grows. */
+  readonly poster: number;
 }
 
-/** The faction's dwellings in tier order; empty for a town with no tree. */
-export function dwellingStrip(town: TownState): DwellingView[] {
+/**
+ * `percent`: what the player's Recruiting Poster adds a week
+ * (playerGrowthPercent). The faction's dwellings in tier order; empty for a town with no tree. */
+export function dwellingStrip(town: TownState, percent = 0): DwellingView[] {
   const tree = townTree(town.faction);
   if (tree === undefined) return [];
   const bonus = town.buildings.some(
@@ -65,6 +70,7 @@ export function dwellingStrip(town: TownState): DwellingView[] {
     const building = column.buildings[0];
     if (building === undefined) return [];
     const built = town.buildings.includes(building);
+    const growth = dwellingGrowth(town, column.creature) * (bonus ? 1.5 : 1);
     return [
       {
         building,
@@ -75,7 +81,8 @@ export function dwellingStrip(town: TownState): DwellingView[] {
         available: built
           ? (town.dwellings[column.creature]?.available ?? 0)
           : 0,
-        growth: dwellingGrowth(town, column.creature) * (bonus ? 1.5 : 1),
+        growth,
+        poster: growth < 1 ? 0 : posterGrowth(growth, percent),
       },
     ];
   });

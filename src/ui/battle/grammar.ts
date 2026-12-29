@@ -429,7 +429,10 @@ export function intentMarkers(
       return {
         stackId: it.stackId,
         target: null,
-        text: `${conditionKind(it.skippedBy ?? "frozen").name}: skips`,
+        text:
+          it.skippedBy === null
+            ? "misses its turn"
+            : `${conditionKind(it.skippedBy).name}: skips`,
       };
     }
     if (a.type === "attack" || a.type === "shoot") {

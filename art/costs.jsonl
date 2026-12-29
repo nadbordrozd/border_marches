@@ -1708,6 +1708,9 @@
 {"at":"2026-12-28T11:20:53.726Z","set":"hero-portraits","id":"olga-b","endpoint":"create-image-pixen","usd":0.0063544316291809086}
 {"at":"2026-12-28T11:20:55.184Z","set":"hero-portraits","id":"ophelia-c","endpoint":"create-image-pixen","usd":0.0064753305912017825}
 {"at":"2026-12-28T11:22:37.480Z","set":"hero-portraits","id":"ophelia-d","endpoint":"create-image-pixen","usd":0.006380550066630046}
+{"at":"2026-12-29T00:54:06.982Z","set":"icons-64-artifacts","id":"artifacts-aa","endpoint":"generate-image-v2","usd":0.08177573670281305}
+{"at":"2026-12-29T00:55:44.034Z","set":"icons-64-artifacts","id":"artifacts-ab","endpoint":"generate-image-v2","usd":0.08202534582879809}
+{"at":"2026-12-29T00:56:31.003Z","set":"icons-64-artifacts","id":"artifacts-ac","endpoint":"generate-image-v2","usd":0.0810998890399933}
 {"at":"2026-12-29T00:11:23.731Z","set":"town-painted-humans","id":"guild-5-a","endpoint":"generate-image-v2","usd":null}
 {"at":"2026-12-29T00:11:33.991Z","set":"icons-64-magic","id":"sample-a","endpoint":"generate-image-v2","usd":null}
 {"at":"2026-12-29T00:13:29.427Z","set":"town-painted-dwarves","id":"guild-5-a","endpoint":"generate-image-v2","usd":0.0806873296101888}

@@ -118,10 +118,8 @@ describe("the action bar", () => {
       reason: "Used this battle (once per battle)",
       badge: "used",
     });
-    expect(byKey(bar, "item:a-pinch-of-sand")).toMatchObject({
-      state: "blocked",
-      reason: "No valid target (a condition with a clock is needed)",
-    });
+    // Every own stack may take the Pinch's extra turn.
+    expect(byKey(bar, "item:a-pinch-of-sand").state).toBe("ready");
     expect(byKey(bar, "wait").reason).toBe("Already waited this round");
     expect(byKey(bar, "undo").reason).toBe("Nothing to take back this round");
     expect(byKey(bar, "spells").reason).toBe("No spellbook");

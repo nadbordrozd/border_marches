@@ -35,6 +35,8 @@ import type { AiMode } from "./ai.ts";
 import {
   heroAbilityIds,
   heroSpeedBonus,
+  HERO_LATE_EFFECT,
+  roundRuleRefs,
   startRuleRefs,
 } from "./hero-effects.ts";
 import type {
@@ -122,7 +124,9 @@ export function magicFromProfile(p: HeroBattleProfile): MagicSetup {
 /** Hero ability ids of one game side (core/battle/hero-effects.ts). */
 function sideAbilities(side: GameBattleSide, which: BattleSide): string[] {
   const p = side.hero?.profile;
-  return p === undefined ? [] : heroAbilityIds(which, p.strikes, p.stacks);
+  return p === undefined
+    ? []
+    : heroAbilityIds(which, p.strikes, p.stacks, p.drains ?? []);
 }
 
 /**
@@ -134,6 +138,7 @@ function sideAbilities(side: GameBattleSide, which: BattleSide): string[] {
 function armyFromGame(
   side: GameBattleSide,
   heroAbilities: readonly string[],
+  foe: GameBattleSide,
 ): BattleArmySetup {
   const profile = side.hero?.profile;
   const faction = side.faction ?? null;
@@ -161,6 +166,7 @@ function armyFromGame(
   const morale = (profile?.morale ?? 0) + roundTable;
   const startRules = [
     ...(profile !== undefined ? startRuleRefs(profile.startRules) : []),
+    ...(profile?.fastestEnemyLate === true ? [{ id: HERO_LATE_EFFECT }] : []),
     // The birthright's deployment rule runs after artifacts' (FACTION_HUMANS 3).
     ...(birthright?.startRule !== undefined
       ? [{ id: birthright.startRule }]
@@ -197,6 +203,9 @@ function armyFromGame(
         }
       : {}),
     ...(startRules.length > 0 ? { startRules } : {}),
+    ...((profile?.roundRules ?? []).length > 0
+      ? { roundRules: roundRuleRefs(profile?.roundRules ?? []) }
+      : {}),
     // Naval (NAVAL.md 3.3, 3.4): a ship's deck gun, a beach's Wet Landing.
     ...(side.deckGun !== undefined && side.deckGun > 0
       ? { deckGun: side.deckGun }
@@ -211,7 +220,10 @@ function armyFromGame(
     stacks: side.stacks.map((s, slot) => {
       const cdef = getCreature(s.creature);
       const base = battleStatsFromCreature(cdef);
-      const speed = heroSpeedBonus(profile?.stacks ?? [], s.creature);
+      // The enemy hero may slow them (Hedge-Clipper Shears), to at least 1.
+      const speed =
+        heroSpeedBonus(profile?.stacks ?? [], s.creature) +
+        heroSpeedBonus(foe.hero?.profile?.stacks ?? [], s.creature, "enemy");
       const native = faction !== null && cdef.faction === faction;
       const extra = [
         ...drills
@@ -224,7 +236,7 @@ function armyFromGame(
       return {
         creature: {
           ...base,
-          speed: base.speed + speed,
+          speed: Math.max(1, base.speed + speed),
           abilities: [...base.abilities, ...extra, ...heroAbilities],
         },
         count: s.count,
@@ -247,8 +259,8 @@ export function engineSetupFromGame(setup: GameBattleSetup): BattleSetup {
   ];
   return {
     seed: setup.seed,
-    attacker: armyFromGame(setup.attacker, abilities),
-    defender: armyFromGame(setup.defender, abilities),
+    attacker: armyFromGame(setup.attacker, abilities, setup.defender),
+    defender: armyFromGame(setup.defender, abilities, setup.attacker),
     ...(setup.layout !== undefined && setup.layout !== "land"
       ? { layout: setup.layout }
       : {}),

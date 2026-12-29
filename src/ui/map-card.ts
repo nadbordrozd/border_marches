@@ -21,6 +21,7 @@ import {
   fortLevel,
   guardsOf,
   heroStats,
+  readsHeroes,
   markedCells,
   maxMana,
   pickupInfo,
@@ -28,7 +29,8 @@ import {
   townIncome,
 } from "../core/game/index.ts";
 import type { GameState, HeroState, ShipState } from "../core/game/index.ts";
-import { dailyMaxOf, isAfloat, shipAt } from "../core/game/naval.ts";
+import { inSight } from "../core/game/state.ts";
+import { dailyMaxOf, heroSight, isAfloat, shipAt } from "../core/game/naval.ts";
 import { SEA_MOVE_BASE } from "../data/naval.ts";
 import { mineIncome, mineName, objectTypeOf } from "../core/game/site-state.ts";
 import { propAt } from "../core/map/types.ts";
@@ -311,10 +313,48 @@ function guardStacks(state: GameState, obj: MapObject): ArmyLike[] {
 
 // ------------------------------------------------------------ heroes
 
+/** Opera Glasses: a hero of `player` wearing them has this one in sight. */
+export function readByGlasses(
+  state: GameState,
+  hero: HeroState,
+  player: number,
+): boolean {
+  return state.heroes.some(
+    (h) =>
+      h.alive &&
+      h.owner === player &&
+      readsHeroes(h) &&
+      inSight(hero.x - h.x, hero.y - h.y, heroSight(state, h)),
+  );
+}
+
+/** An enemy hero's stats, mana and worn artifacts (Opera Glasses). */
+function enemySheet(hero: HeroState): CardLine[] {
+  const st = heroStats(hero);
+  const worn = hero.worn.flatMap((id) =>
+    id === null ? [] : [findArtifact(id)?.name ?? id],
+  );
+  return [
+    {
+      kind: "text",
+      text: `Attack ${st.attack}, Defense ${st.defense}, Power ${st.power}, Lore ${st.lore}`,
+      plain: true,
+    },
+    { kind: "text", text: `Mana ${hero.mana} / ${maxMana(hero)}` },
+    {
+      kind: "text",
+      lead: "Wears",
+      text: worn.length > 0 ? `${worn.join(", ")}.` : "no artifacts.",
+      plain: true,
+    },
+  ];
+}
+
 /**
  * A hero's card: the face, level and class, stats, the special and the
  * army as portraits. Another player's hero shows the threat word instead of
- * moves and mana.
+ * moves and mana; its stats, mana and artifacts only in sight of a hero
+ * wearing Opera Glasses.
  */
 export function heroCard(
   state: GameState,
@@ -363,6 +403,7 @@ export function heroCard(
   } else {
     const me = selected(state, player, selectedId);
     lines.push(
+      ...(readByGlasses(state, hero, player) ? enemySheet(hero) : []),
       special,
       stacksLine("Army", army),
       threatLine(me, army),

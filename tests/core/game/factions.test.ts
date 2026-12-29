@@ -373,6 +373,14 @@ describe("Setup and the map", () => {
       ]);
       expect(namedConfig(def).objects?.lootWithout, def.id).toEqual([
         "pocket-boiler",
+        // Bead bzc.307's wonders re-rolled the Folly's loot too.
+        "the-town-bell",
+        "money-tree-in-a-pot",
+        "quartermasters-wagon-wheel",
+        "bottomless-teapot",
+        "recruiting-poster",
+        "opera-glasses",
+        "the-royal-hymnal",
       ]);
     }
     // Loot left out holds only for the generation it is given to.

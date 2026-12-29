@@ -1,15 +1,12 @@
 /**
  * Steam (FACTION_DWARVES.md section 3): the condition the Deepforge's
- * Stoke, its Great Boiler and the Pocket Boiler make. The kind itself is
- * registered with the faction's content (factions/dwarves.ts); this module
- * holds the one operation the engine and the content share, so the
- * Pocket Boiler (engine.ts, a Defend) and Stoke grow Steam the same way.
+ * Stoke and its Great Boiler make. The kind itself is registered with the
+ * faction's content (factions/dwarves.ts); this module holds how it grows.
  */
 
 import { ability } from "./registry.ts";
 import type { Effects } from "./registry.ts";
-import { hasRule } from "./rules.ts";
-import type { BattleStack, BattleState, StackId } from "./types.ts";
+import type { BattleStack, StackId } from "./types.ts";
 
 /** The Steam condition kind's id. */
 export const STEAM = "steam";
@@ -23,17 +20,10 @@ export function steamOf(stack: BattleStack): number {
   return stack.conditions.find((c) => c.kind === STEAM)?.size ?? 0;
 }
 
-/**
- * Whether the stack's Defend also stokes it: a native's Stoke (an ability
- * with an `onDefend` hook) or its side's Pocket Boiler (engine.ts Defend).
- */
-export function stokesOnDefend(
-  state: BattleState,
-  stack: BattleStack,
-): boolean {
-  return (
-    stack.creature.abilities.some((a) => ability(a).onDefend !== undefined) ||
-    hasRule(state, stack.side, "pocket-boiler")
+/** Whether the stack's Defend also stokes it (an `onDefend` hook: Stoke). */
+export function stokesOnDefend(stack: BattleStack): boolean {
+  return stack.creature.abilities.some(
+    (a) => ability(a).onDefend !== undefined,
   );
 }
 

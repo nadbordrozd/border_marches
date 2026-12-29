@@ -22,6 +22,7 @@
  */
 import type {
   BattleStartRule,
+  RoundStartRule,
   StackSelector,
   StrikeFilter,
 } from "../../data/effects.ts";
@@ -34,11 +35,15 @@ import {
   registerAbility,
   registerAct,
   registerEffect,
+  type AbilityDef,
   type EffectFn,
 } from "./registry.ts";
-import { effectiveSpeed, sideOf } from "./resolve.ts";
-import { isAdjacent } from "./hex.ts";
+import { bears, canTeleportTo, effectiveSpeed, sideOf } from "./resolve.ts";
+import { hexIndex, inBounds, neighbors, type Hex } from "./hex.ts";
+import { otherSide, strongestOf } from "./rules.ts";
 import type {
+  BattleCreatureStats,
+  ActTarget,
   BattleSide,
   BattleStack,
   BattleState,
@@ -61,6 +66,21 @@ export interface HeroStrikeModifier {
   percent: number;
   /** Only against a stack bearing one of these condition kinds. */
   targetBears?: readonly string[];
+  /** Only for the side's strongest stack ({@link leadStackId}). */
+  strongest?: true;
+  /** Only in the battle's first so many rounds. */
+  rounds?: number;
+  /** Only while the stack Defends ("taken" only). */
+  defending?: true;
+}
+
+/**
+ * The side's strongest stack heals `percent` of the damage its Strikes
+ * deal, bringing back its dead (Bloodstone Ring).
+ */
+export interface HeroDrainModifier {
+  label: string;
+  percent: number;
 }
 
 /** Flat stats for the side's stacks, or one creature's (a specialty). */
@@ -71,6 +91,42 @@ export interface HeroStackModifier {
   attack: number;
   defense: number;
   speed: number;
+  /** The other army's stacks instead of the hero's own. */
+  side?: "enemy";
+}
+
+/** One creature's fight value (it is asked for on every Strike). */
+const fightValues = new WeakMap<BattleCreatureStats, number>();
+function creatureValue(c: BattleCreatureStats): number {
+  let v = fightValues.get(c);
+  if (v === undefined) {
+    v = creatureFightValue(c);
+    fightValues.set(c, v);
+  }
+  return v;
+}
+
+/**
+ * The stack an artifact's "your strongest stack" names for the whole
+ * battle (bead bzc.307): of the side's own living stacks (none summoned),
+ * the one that was worth most when the battle began, so losses do not
+ * move the bonus from stack to stack; when it dies the next one has it.
+ */
+export function leadStackId(
+  stacks: readonly BattleStack[],
+  side: BattleSide,
+): string | null {
+  let best: BattleStack | null = null;
+  let bestValue = -1;
+  for (const s of stacks) {
+    if (s.owner !== side || s.summoned || !isAlive(s)) continue;
+    const v = s.initialCount * creatureValue(s.creature);
+    if (v > bestValue) {
+      best = s;
+      bestValue = v;
+    }
+  }
+  return best?.id ?? null;
 }
 
 const registered = new Set<string>();
@@ -104,6 +160,17 @@ export function strikeModifierText(m: HeroStrikeModifier): string {
     hasConditionKind(k) ? conditionKind(k).name : k,
   );
   const upper = strikes.charAt(0).toUpperCase() + strikes.slice(1);
+  if (m.strongest === true || m.defending === true) {
+    const who = m.strongest === true ? "The strongest stack" : "A stack";
+    const verb = m.direction === "dealt" ? "deals" : "takes";
+    const from = m.direction === "dealt" ? "" : " from attacks";
+    const when =
+      (m.defending === true ? " while it Defends" : "") +
+      (m.rounds === undefined
+        ? ""
+        : ` in the first ${m.rounds === 1 ? "round" : `${m.rounds} rounds`}`);
+    return `${who} ${verb} ${amount}${from}${when}.`;
+  }
   if (m.direction === "dealt") {
     const to = names.length > 0 ? ` to ${orList(names)} stacks` : "";
     return `${upper} by this side's stacks deal ${amount}${to} (hero).`;
@@ -132,15 +199,56 @@ function key(text: string): string {
   return text.replace(/[^a-z0-9.-]+/gi, "_");
 }
 
+/** Whether a modifier's stack, round and Defend limits let it act now. */
+function strikeApplies(
+  m: HeroStrikeModifier,
+  state: Pick<BattleState, "stacks" | "round">,
+  side: BattleSide,
+  owner: BattleStack,
+): boolean {
+  if (m.rounds !== undefined && state.round > m.rounds) return false;
+  if (m.defending === true && !owner.defending) return false;
+  return m.strongest !== true || leadStackId(state.stacks, side) === owner.id;
+}
+
+/**
+ * Hero abilities that act on some stacks only, or some of the time: whether
+ * each acts on this stack now. The stack's card shows them
+ * ({@link heroStackNotes}); the rest are the whole army's.
+ */
+const notes = new Map<
+  string,
+  (state: BattleState, stack: BattleStack) => boolean
+>();
+
+/** The hero abilities acting on this very stack now, to show on its card. */
+export function heroStackNotes(
+  state: BattleState,
+  stack: BattleStack,
+): string[] {
+  return stack.creature.abilities.filter(
+    (id) =>
+      id.startsWith(`${HERO_ABILITY_PREFIX}${sideOf(stack)}:`) &&
+      notes.get(id)?.(state, stack) === true,
+  );
+}
+
 /** The ability id of a Strike percentage of `side`, registered on first use. */
 export function strikeAbilityId(
   side: BattleSide,
   m: HeroStrikeModifier,
 ): string {
   const bears = (m.targetBears ?? []).join("+");
-  const id = `${HERO_ABILITY_PREFIX}${side}:strike:${m.strike}:${m.direction}:${m.percent}:${bears}:${key(m.label)}`;
+  const only = [
+    ...(m.strongest === true ? ["strongest"] : []),
+    ...(m.rounds !== undefined ? [`rounds-${m.rounds}`] : []),
+    ...(m.defending === true ? ["defending"] : []),
+  ];
+  const id = `${HERO_ABILITY_PREFIX}${side}:strike:${m.strike}:${m.direction}:${m.percent}:${bears}:${key(m.label)}${only.map((x) => `:${x}`).join("")}`;
   if (registered.has(id)) return id;
   registered.add(id);
+  if (m.strongest === true || m.rounds !== undefined || m.defending === true)
+    notes.set(id, (state, stack) => strikeApplies(m, state, side, stack));
   const percent = 100 + m.percent;
   registerAbility({
     id,
@@ -152,6 +260,7 @@ export function strikeAbilityId(
       }
       const mine = m.direction === "dealt" ? ctx.attacker : ctx.defender;
       if (owner.id !== mine.id) return null;
+      if (!strikeApplies(m, ctx.state, side, owner)) return null;
       if (
         m.targetBears !== undefined &&
         !ctx.defender.conditions.some((c) => m.targetBears?.includes(c.kind))
@@ -196,28 +305,62 @@ export function stackAbilityId(
   return id;
 }
 
+/** The ability id of a strongest-stack drain, registered on first use. */
+export function drainAbilityId(side: BattleSide, m: HeroDrainModifier): string {
+  const id = `${HERO_ABILITY_PREFIX}${side}:drain:${m.percent}:${key(m.label)}`;
+  if (registered.has(id)) return id;
+  registered.add(id);
+  const applies = (state: BattleState, s: BattleStack): boolean =>
+    sideOf(s) === side && leadStackId(state.stacks, side) === s.id;
+  notes.set(id, applies);
+  const onStrike: AbilityDef["onStrike"] = (ctx, owner) => {
+    if (owner.id !== ctx.attacker.id || !applies(ctx.state, owner)) return null;
+    return (fx) => {
+      const cause = fx.cause;
+      if (cause === null || cause.type !== "damage") return;
+      const dealt = cause.redirectedTo === null ? cause.hpLost : cause.damage;
+      const x = Math.floor((dealt * m.percent) / 100);
+      if (x > 0) fx.heal(owner.id, x, { revive: true });
+    };
+  };
+  registerAbility({
+    id,
+    name: m.label,
+    description: `The strongest stack heals ${m.percent}% of the damage it deals, bringing back its dead.`,
+    onStrike,
+  });
+  return id;
+}
+
 /** Every hero ability id of one side's modifiers. */
 export function heroAbilityIds(
   side: BattleSide,
   strikes: readonly HeroStrikeModifier[],
   stacks: readonly HeroStackModifier[],
+  drains: readonly HeroDrainModifier[] = [],
 ): string[] {
   const out: string[] = [];
   for (const m of strikes) out.push(strikeAbilityId(side, m));
   for (const m of stacks) {
-    const id = stackAbilityId(side, m);
+    const id = stackAbilityId(m.side === "enemy" ? otherSide(side) : side, m);
     if (id !== null) out.push(id);
   }
+  for (const m of drains) out.push(drainAbilityId(side, m));
   return out;
 }
 
-/** Speed a side's hero adds to stacks of one creature (stack-stats speed). */
+/**
+ * Speed a side's hero adds to stacks of one creature (stack-stats speed);
+ * `whose` "enemy": what it takes from the other army's.
+ */
 export function heroSpeedBonus(
   stacks: readonly HeroStackModifier[],
   creature: string,
+  whose: "own" | "enemy" = "own",
 ): number {
   let n = 0;
   for (const m of stacks) {
+    if ((m.side ?? "own") !== whose) continue;
     if (m.creature === undefined || m.creature === creature) n += m.speed;
   }
   return n;
@@ -264,13 +407,10 @@ export function selectStacks(
     .map(({ s }) => s);
 }
 
-const other = (side: BattleSide): BattleSide =>
-  side === "attacker" ? "defender" : "attacker";
-
 const heroStart: EffectFn = (fx, args, owner) => {
   const rule = args as unknown as BattleStartRule & { source?: string };
   if (!hasConditionKind(rule.condition)) return; // kind not implemented yet
-  const side = rule.side === "own" ? owner.side : other(owner.side);
+  const side = rule.side === "own" ? owner.side : otherSide(owner.side);
   const spec: ConditionSpec = {
     kind: rule.condition,
     ...(rule.size !== undefined ? { size: rule.size } : {}),
@@ -287,7 +427,7 @@ const heroStart: EffectFn = (fx, args, owner) => {
   )) {
     if (rule.linkTo !== undefined) {
       const farSide =
-        rule.linkTo.side === "own" ? owner.side : other(owner.side);
+        rule.linkTo.side === "own" ? owner.side : otherSide(owner.side);
       const far = selectStacks(
         fx.state.stacks,
         farSide,
@@ -312,51 +452,70 @@ export function startRuleRefs(
   }));
 }
 
-// ---------------------------------------------------------------- item acts
+/** The fastest enemy stack misses its next turn (Winter's Pocket Watch). */
+export const HERO_LATE_EFFECT = "hero-late";
 
-/**
- * A Pinch of Sand (CONTENT_ARTIFACTS 5): change one condition's clock by
- * 2, as the Wind tool. Target: { stack, condition }. Direction: longer for
- * a boon on the hero's side or a bane on the other, shorter otherwise
- * (Holds only shorten; the verb enforces it).
- */
-registerAct({
-  id: "a-pinch-of-sand",
-  name: "A Pinch of Sand",
-  text: "Pick a condition. It lasts 2 rounds longer if it is a boon on your stack or a bane on an enemy, or 2 rounds shorter otherwise.",
-  kind: "item",
-  targets: 1,
-  targetKinds: ["condition"],
-  check(state, _actorId, targets) {
-    const t = targets[0];
-    if (targets.length !== 1 || t === undefined || !("condition" in t)) {
-      return "choose one condition";
-    }
-    const s = state.stacks.find((x) => x.id === t.stack);
-    const c = s?.conditions.find((x) => x.uid === t.condition);
-    if (c === undefined) return "no such condition";
-    return c.clock === null ? "the condition has no clock" : null;
-  },
-  aiTargets: (state) =>
-    state.stacks.flatMap((s) =>
-      s.count > 0
-        ? s.conditions
-            .filter((c) => c.clock !== null)
-            .map((c) => [{ stack: s.id, condition: c.uid }])
-        : [],
-    ),
-  resolve(fx, actorId, targets) {
-    const t = targets[0];
-    if (t === undefined || !("condition" in t)) return;
-    const s = fx.stack(t.stack);
-    const c = s.conditions.find((x) => x.uid === t.condition);
-    if (c === undefined) return;
-    const heroSide = fx.sideOf(actorId);
-    const friendly = sideOf(s) === heroSide;
-    const longer = (c.polarity === "boon") === friendly;
-    fx.windCondition(t.stack, t.condition, longer ? 2 : -2);
-  },
+registerEffect(HERO_LATE_EFFECT, (fx, _args, owner) => {
+  const s = selectStacks(fx.state.stacks, otherSide(owner.side), "fastest")[0];
+  if (s !== undefined) fx.missTurn(s.id);
 });
+
+/** The effect an artifact's rule for the start of every round names. */
+export const HERO_ROUND_EFFECT = "hero-round";
+
+/** HP the stack has lost since the battle began. */
+export function missingHp(s: BattleStack): number {
+  const now = s.count > 0 ? (s.count - 1) * s.creature.hp + s.topHp : 0;
+  return s.initialCount * s.creature.hp - now;
+}
+
+/** The side's living stack that has lost the most HP, or null. */
+export function mostWounded(
+  stacks: readonly BattleStack[],
+  side: BattleSide,
+): BattleStack | null {
+  let best: BattleStack | null = null;
+  let bestLoss = 0;
+  for (const s of stacks) {
+    if (!isAlive(s) || sideOf(s) !== side) continue;
+    const loss = missingHp(s);
+    if (loss > bestLoss) {
+      best = s;
+      bestLoss = loss;
+    }
+  }
+  return best;
+}
+
+registerEffect(HERO_ROUND_EFFECT, (fx, args, owner) => {
+  const rule = args as unknown as {
+    act: RoundStartRule["act"];
+    amount: number;
+  };
+  if (rule.act === "heal") {
+    const s = mostWounded(fx.state.stacks, owner.side);
+    if (s !== null) fx.heal(s.id, rule.amount, { revive: true });
+    return;
+  }
+  const foe = strongestOf(fx.state.stacks, otherSide(owner.side), 1)[0];
+  if (foe !== undefined) fx.harm(foe.id, rule.amount);
+});
+
+/** A hero's round-start rules (`amount` with its level) for the setup. */
+export function roundRuleRefs(
+  rules: ReadonlyArray<{
+    act: RoundStartRule["act"];
+    amount: number;
+    source: string;
+  }>,
+): EffectRef[] {
+  return rules.map(({ act, amount, source }) => ({
+    id: HERO_ROUND_EFFECT,
+    args: { act, amount, source },
+  }));
+}
+
+// ---------------------------------------------------------------- item acts
 
 /** The side the active stack (the hero's acting stack) fights for. */
 function actorSide(state: BattleState, actorId: string): BattleSide | null {
@@ -364,109 +523,135 @@ function actorSide(state: BattleState, actorId: string): BattleSide | null {
   return a === undefined ? null : sideOf(a);
 }
 
+/** The living stack of the hero's side a target names, or a refusal. */
+function ownTarget(
+  state: BattleState,
+  actorId: string,
+  t: ActTarget | undefined,
+): BattleStack | string {
+  if (t === undefined || !("stack" in t)) return "choose one of your stacks";
+  const s = state.stacks.find((x) => x.id === t.stack);
+  if (s === undefined || !isAlive(s)) return "no such stack";
+  return sideOf(s) === actorSide(state, actorId)
+    ? s
+    : "the stack must be one of yours";
+}
+
+function ownStacks(state: BattleState, actorId: string): BattleStack[] {
+  const side = actorSide(state, actorId);
+  return state.stacks.filter((s) => isAlive(s) && sideOf(s) === side);
+}
+
+/** A Pinch of Sand (CONTENT_ARTIFACTS 5): one own stack, an extra turn. */
+registerAct({
+  id: "a-pinch-of-sand",
+  name: "A Pinch of Sand",
+  text: "One of your stacks takes an extra turn, right after this one.",
+  kind: "item",
+  targets: 1,
+  targetKinds: ["stack"],
+  check(state, actorId, targets) {
+    const s = ownTarget(state, actorId, targets[0]);
+    if (typeof s === "string") return s;
+    if (bears(s, "cannotAct")) return "the stack cannot act";
+    return s.extraTurnRound === state.round
+      ? "the stack has had its extra turn this round"
+      : null;
+  },
+  aiTargets: (state, actorId) =>
+    ownStacks(state, actorId).map((s) => [{ stack: s.id }]),
+  resolve(fx, _actorId, targets) {
+    const t = targets[0];
+    if (t !== undefined && "stack" in t) fx.extraTurn(t.stack);
+  },
+});
+
+/** Free neighbours of `hex` the stack could stand on. */
+function landings(state: BattleState, s: BattleStack, hex: Hex): Hex[] {
+  return neighbors(hex).filter(
+    (h) => inBounds(h) && canTeleportTo(state, s.id, h),
+  );
+}
+
 /**
- * The Bellhop's Cap (CONTENT_ARTIFACTS 3): choose one of your stacks, then
- * move one condition from a stack adjacent to it to another stack adjacent
- * to it (landing rules apply). Targets: { stack: hub }, { stack, condition
- * } (the condition to move), { stack } (where it goes).
+ * The Bellhop's Cap (CONTENT_ARTIFACTS 3): one own stack to any free hex.
+ * Targets: { stack }, { hex }.
  */
 registerAct({
   id: "the-bellhops-cap",
   name: "The Bellhop's Cap",
-  text: "Pick one of your stacks. Move a condition from a stack next to it onto another stack next to it, if that stack can take it.",
+  text: "Move one of your stacks to any free hex.",
   kind: "item",
-  targets: 3,
-  targetKinds: ["stack", "condition", "stack"],
+  targets: 2,
+  targetKinds: ["stack", "hex"],
   check(state, actorId, targets) {
-    const [hubT, fromT, toT] = targets;
-    if (
-      targets.length !== 3 ||
-      hubT === undefined ||
-      !("stack" in hubT) ||
-      fromT === undefined ||
-      !("condition" in fromT) ||
-      toT === undefined ||
-      !("stack" in toT)
-    ) {
-      return "choose one of your stacks, a condition beside it and a stack beside it";
-    }
-    const find = (id: string): BattleStack | undefined =>
-      state.stacks.find((x) => x.id === id && isAlive(x));
-    const hub = find(hubT.stack);
-    const from = find(fromT.stack);
-    const to = find(toT.stack);
-    if (hub === undefined || from === undefined || to === undefined)
-      return "no such stack";
-    if (sideOf(hub) !== actorSide(state, actorId))
-      return "the first stack must be one of yours";
-    if (!isAdjacent(hub.hex, from.hex) || !isAdjacent(hub.hex, to.hex))
-      return "both stacks must be adjacent to your stack";
-    if (from.id === to.id) return "the condition must move to another stack";
-    return from.conditions.some((c) => c.uid === fromT.condition)
+    const s = ownTarget(state, actorId, targets[0]);
+    if (typeof s === "string") return s;
+    const to = targets[1];
+    if (to === undefined || !("hex" in to)) return "choose a free hex";
+    return inBounds(to.hex) && canTeleportTo(state, s.id, to.hex)
       ? null
-      : "no such condition";
+      : "the hex is not free";
+  },
+  // The AI brings its two strongest melee stacks beside the strongest
+  // enemies, shooters first.
+  aiTargets(state, actorId) {
+    const side = actorSide(state, actorId);
+    if (side === null) return [];
+    const mine = strongestOf(state.stacks, side, 7)
+      .filter((s) => (s.creature.shots ?? 0) === 0)
+      .slice(0, 2);
+    const foes = strongestOf(state.stacks, otherSide(side), 7);
+    const shooters = foes.filter((s) => s.shotsLeft > 0);
+    const goals = [...shooters, ...foes.filter((s) => s.shotsLeft <= 0)].slice(
+      0,
+      3,
+    );
+    const seen = new Set<string>();
+    return mine.flatMap((s) =>
+      goals.flatMap((g) =>
+        landings(state, s, g.hex)
+          .slice(0, 2)
+          .flatMap((hex) => {
+            const k = `${s.id}:${hexIndex(hex)}`;
+            if (seen.has(k)) return [];
+            seen.add(k);
+            return [[{ stack: s.id }, { hex }]];
+          }),
+      ),
+    );
   },
   resolve(fx, _actorId, targets) {
-    const from = targets[1];
-    const to = targets[2];
-    if (from === undefined || !("condition" in from)) return;
-    if (to === undefined || !("stack" in to)) return;
-    fx.moveCondition(from.stack, from.condition, to.stack);
+    const [who, to] = targets;
+    if (who === undefined || !("stack" in who)) return;
+    if (to !== undefined && "hex" in to) fx.teleport(who.stack, to.hex);
   },
 });
 
-/**
- * Tinderbox (CONTENT_ARTIFACTS 3): the side's spent Fuel is restored, so
- * it may Fuel once more this battle (never above 3, RULES_V2 1.11).
- */
-registerAct({
-  id: "tinderbox",
-  name: "Tinderbox",
-  text: "Get your Fuel back, so you can Fuel a second time this battle.",
-  kind: "item",
-  targets: 0,
-  check(state, actorId) {
-    const side = actorSide(state, actorId);
-    const m = side === null ? undefined : state.sides[side].magic;
-    if (m === undefined) return "the hero has no magic";
-    return m.fuelMax >= 3 ? "Fuel is already at its most" : null;
-  },
-  resolve(fx, actorId) {
-    fx.changeMagic(fx.sideOf(actorId), (m) => ({
-      ...m,
-      fuelMax: Math.min(3, m.fuelMax + 1),
-    }));
-  },
-});
+/** Cider Flask's Heal (CONTENT_ARTIFACTS 3). */
+export const CIDER_FLASK_HEAL = 150;
 
-/**
- * Cider Flask (CONTENT_ARTIFACTS 3): end Ripening on one of your stacks;
- * it heals 3 x that size in HP, reviving. Target: { stack, condition }.
- */
+/** Cider Flask: one own stack that has lost health heals, reviving. */
 registerAct({
   id: "cider-flask",
   name: "Cider Flask",
-  text: "End Ripening on one of your stacks. It heals 3 HP for each point of Ripening, reviving.",
+  text: `One of your stacks heals ${CIDER_FLASK_HEAL} HP, bringing back its dead.`,
   kind: "item",
   targets: 1,
-  targetKinds: ["condition"],
+  targetKinds: ["stack"],
   check(state, actorId, targets) {
-    const t = targets[0];
-    if (targets.length !== 1 || t === undefined || !("condition" in t))
-      return "choose Ripening on one of your stacks";
-    const s = state.stacks.find((x) => x.id === t.stack);
-    if (s === undefined || sideOf(s) !== actorSide(state, actorId))
-      return "the stack must be one of yours";
-    const c = s.conditions.find((x) => x.uid === t.condition);
-    return c?.kind === "ripening" ? null : "choose a Ripening";
+    const s = ownTarget(state, actorId, targets[0]);
+    if (typeof s === "string") return s;
+    return missingHp(s) > 0 ? null : "the stack has lost no health";
   },
+  aiTargets: (state, actorId) =>
+    ownStacks(state, actorId)
+      .filter((s) => missingHp(s) > 0)
+      .map((s) => [{ stack: s.id }]),
   resolve(fx, _actorId, targets) {
     const t = targets[0];
-    if (t === undefined || !("condition" in t)) return;
-    const c = fx.stack(t.stack).conditions.find((x) => x.uid === t.condition);
-    if (c === undefined) return;
-    fx.endCondition(t.stack, c.uid);
-    fx.heal(t.stack, 3 * c.size, { revive: true });
+    if (t !== undefined && "stack" in t)
+      fx.heal(t.stack, CIDER_FLASK_HEAL, { revive: true });
   },
 });
 
@@ -478,7 +663,6 @@ registerAct({
 export const ITEM_ACT_IDS: readonly string[] = [
   "a-pinch-of-sand",
   "the-bellhops-cap",
-  "tinderbox",
   "cider-flask",
   "conch-of-the-deep",
 ];

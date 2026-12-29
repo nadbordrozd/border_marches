@@ -27,6 +27,7 @@ import {
   defendedDefense,
   effectiveSpeed,
   fightValueLeft,
+  heroStackNotes,
   isAdjacent,
   isAlive,
   retaliationsLeft,
@@ -51,6 +52,9 @@ export interface StatLine {
   /** How it is made up, e.g. "8 base, +2 hero, +2 War Drums"; "" if plain. */
   readonly note: string;
 }
+
+const lowerFirst = (t: string): string =>
+  t.charAt(0).toLowerCase() + t.slice(1).replace(/\.$/, "");
 
 /** One of a stack's abilities with its full text. */
 export interface AbilityLine {
@@ -268,6 +272,13 @@ export function stackInfo(state: BattleState, stack: BattleStack): StackInfo {
 
   const statuses: string[] = [];
   for (const cd of stack.conditions) statuses.push(conditionTooltip(state, cd));
+  // What the hero's artifacts do for this very stack ("your strongest
+  // stack", while it Defends), and a turn one makes it miss.
+  for (const id of heroStackNotes(state, stack)) {
+    const a = abilityDef(id);
+    statuses.push(`${a.name}: ${lowerFirst(a.description)}`);
+  }
+  if (stack.missesTurn === true) statuses.push("Misses its next turn");
   if (stack.wary > 0)
     statuses.push(
       `Wary: refuses Holds for ${stack.wary} round${stack.wary === 1 ? "" : "s"} (counting this one)`,

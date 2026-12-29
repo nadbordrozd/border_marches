@@ -208,6 +208,8 @@ export interface BattleArmySetup {
    * in this order through the effect registry.
    */
   readonly startRules?: readonly EffectRef[];
+  /** Artifact rules resolved at the start of every round, in this order. */
+  readonly roundRules?: readonly EffectRef[];
   /**
    * The birthright of this army's faction (RULES_V2 3.8): an ability id
    * every native stack gains at deployment.
@@ -426,6 +428,16 @@ export interface BattleStack {
    * Dash; FACTION_LOST_WORLD 3). Absent: the hex it stands on when it acts.
    */
   readonly turnStartHex?: Hex;
+  /**
+   * It misses its next turn (Winter's Pocket Watch); cleared when it has.
+   * It may still strike back. Absent: it does not.
+   */
+  readonly missesTurn?: boolean;
+  /**
+   * It is taking an extra turn before its own turn of the round (A Pinch of
+   * Sand on a stack yet to act), which it still has. Absent: no.
+   */
+  readonly turnStillDue?: boolean;
   /** Once-per-battle abilities this stack has used. */
   readonly abilitiesUsed: readonly string[];
   /**
@@ -500,6 +512,8 @@ export interface BattleSideState {
   readonly itemActsUsed: readonly string[];
   /** The hero's battle rules (BattleArmySetup.rules). Absent: none. */
   readonly rules?: readonly string[];
+  /** Rules at the start of every round (BattleArmySetup.roundRules). */
+  readonly roundRules?: readonly EffectRef[];
   /** Once-per-battle rule uses ("spillover", "seed-bombs:a2", ...). */
   readonly rulesUsed?: readonly string[];
   /** Battle-setup flags (BattleArmySetup.flags). Default none. */
@@ -836,7 +850,8 @@ export type BattleEventBody =
   | {
       readonly type: "turnSkipped";
       readonly stackId: StackId;
-      readonly condition: string;
+      /** The condition that holds it; null: a rule made it miss its turn. */
+      readonly condition: string | null;
     }
   | {
       readonly type: "move";

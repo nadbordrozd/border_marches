@@ -36,6 +36,8 @@ import {
   unequip,
   unspentPageChoices,
   unspentPageOf,
+  bellTown,
+  ringBell,
   useConsumable,
   wearError,
   xpForLevel,
@@ -48,6 +50,7 @@ import {
   type SlotRef,
 } from "../core/game/index.ts";
 import type { ArmySlots } from "../core/game/types.ts";
+import { knownPages } from "../core/game/tomes.ts";
 import { getCreature, isCreatureId } from "../data/creatures.ts";
 import {
   CONSUMABLES_PER_SLOT,
@@ -926,7 +929,7 @@ export function schoolRankRow(h: HeroState): HTMLElement | null {
 
 /** Pages and scrolls in the hero's book: the spellbook button's count. */
 export function bookCount(h: HeroState): { pages: number; scrolls: number } {
-  return { pages: h.pages.length, scrolls: h.scrolls.length };
+  return { pages: knownPages(h).length, scrolls: h.scrolls.length };
 }
 
 /**
@@ -1349,6 +1352,27 @@ export async function openHeroScreen(
   };
 
   /**
+   * The Town Bell's button: which town it goes to, or why it cannot be
+   * rung now. Ringing closes the sheet, so the map shows the journey.
+   */
+  const bell = (h: HeroState): HTMLElement[] => {
+    const to = bellTown(host.state(), h);
+    const label =
+      "reason" in to ? "Ring the bell" : `Ring it: to ${to.town.name}`;
+    const b = button(label, () => {
+      if (host.run(ringBell(host.state(), heroId))) close?.();
+      else render();
+    });
+    b.classList.add("hs-bell");
+    if ("reason" in to) {
+      b.disabled = true;
+      b.title = to.reason;
+      return [b, el("span.hs-dim.hs-bell-note", to.reason)];
+    }
+    return [b];
+  };
+
+  /**
    * The selected item's text and the actions it allows; null when there is
    * nothing to show (what clicks do is in the items' hover cards).
    */
@@ -1397,6 +1421,7 @@ export async function openHeroScreen(
           "Cursed: lifted at a curse-lifting site, a Magic Guild 3 town, or on defeat.";
       }
       actions.append(b);
+      if (h.worn[sel.index] === "the-town-bell") actions.append(...bell(h));
     } else if (def?.kind === "consumable") {
       actions.append(
         button("Use", () =>

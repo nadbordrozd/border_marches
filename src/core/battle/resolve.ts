@@ -189,6 +189,7 @@ export function bears(
     | "hold"
   >,
 ): boolean {
+  if (flag === "cannotAct" && stack.missesTurn === true) return true;
   return stack.conditions.some((c) => conditionKind(c.kind)[flag] === true);
 }
 
@@ -1425,23 +1426,26 @@ export class Resolver implements Effects {
     const target = d.get(targetId);
     if (!viaLink && harmSpared(d, target)) x = 0;
     const percents: number[] = [];
-    let warded = 0;
     if (!viaLink) {
       for (const c of target.conditions) {
         const p = conditionKind(c.kind).harmTakenPercent?.(target, c);
-        if (p !== undefined && p !== null) {
-          percents.push(p);
-          if (c.kind === "warded") warded = p;
-        }
+        if (p !== undefined && p !== null) percents.push(p);
       }
+      // Leaky Bucket: the hero's own spells.
+      const a = d.acting;
+      if (
+        a !== null &&
+        (a.by === "page" || a.by === "scroll") &&
+        hasRule(d, a.side, "spell-damage-30")
+      )
+        percents.push(130);
     }
     // Bonfire: Fuel triples instead of doubling (fuel-triples).
     if (fuelled && (d.acting?.fuelFactor ?? 2) === 3) percents.push(150);
     const { harm, q } = viaLink
       ? { harm: x, q: { num: 1, den: 1 } }
       : computeHarm(x, percents, fuelled);
-    if (!viaLink && x > 0)
-      this.harmReactions(target, x, harm, percents, warded);
+    if (!viaLink && x > 0) this.harmReactions(target);
     const link = viaLink ? null : redirectLinkOf(target);
     if (harm > 0 && link && link.link !== null && this.isAlive(link.link)) {
       const far = link.link;
@@ -1501,12 +1505,7 @@ export class Resolver implements Effects {
   ): void {
     const d = this.d;
     const farHp = stackTotalHp(d.get(farId));
-    const near = d.get(nearId);
-    // The Blotter: a Scapegoat's excess does not come back.
-    const excess =
-      kind === "scapegoat" && hasRule(d, near.side, "scapegoat-no-backlash")
-        ? 0
-        : Math.max(0, amount - farHp);
+    const excess = Math.max(0, amount - farHp);
     const idx = d.emit({
       type: "linkTransfer",
       nearId,
@@ -2075,12 +2074,21 @@ export class Resolver implements Effects {
         "both ends of a link would be the same stack",
       );
     }
-    // Links a side makes: Vow of the Still Air (clockless), The Quill (+1).
+    // Links a side makes: Vow of the Still Air (clockless).
     let c = incoming;
     if (mode === "landed" && c.link !== null && d.acting !== null) {
       const maker = d.acting.side;
       if (hasRule(d, maker, "links-clockless")) c = { ...c, clock: null };
-      else if (c.clock !== null && hasRule(d, maker, "link-clock-plus-1"))
+    }
+    // The Bulbs: on the side's stacks banes last 1 round less (never less
+    // than 1), boons 1 round more.
+    if (mode === "landed" && c.clock !== null) {
+      if (c.polarity === "bane" && hasRule(d, target.side, "banes-1-shorter"))
+        c = { ...c, clock: Math.max(1, c.clock - 1) };
+      else if (
+        c.polarity === "boon" &&
+        hasRule(d, target.side, "boons-1-longer")
+      )
         c = { ...c, clock: Math.min(MAX_CLOCK, c.clock + 1) };
     }
     // 3. Hold rules.
@@ -2311,33 +2319,13 @@ export class Resolver implements Effects {
   }
 
   /**
-   * Rules reacting to Harm a stack is about to take (`x` before, `harm`
-   * after the percentages): Lightning Rod and Chain Lightning. Both queue
-   * reactions, so they resolve after the Harm.
+   * The rule reacting to Harm a stack is about to take: Chain Lightning.
+   * It queues a reaction, so it resolves after the Harm.
    */
-  private harmReactions(
-    target: BattleStack,
-    x: number,
-    harm: number,
-    percents: readonly number[],
-    warded: number,
-  ): void {
+  private harmReactions(target: BattleStack): void {
     const d = this.d;
     const side = target.side;
     const cause = d.events.length - 1;
-    // Lightning Rod: what Warded prevented strikes the nearest enemy.
-    if (warded > 0 && warded < 100 && hasRule(d, side, "lightning-rod")) {
-      const rest = percents.slice();
-      rest.splice(rest.indexOf(warded), 1);
-      const prevented = Math.max(0, computeHarm(x, rest).harm - harm);
-      const foe = nearestStack(d.stacks, target.hex, (s) => s.side !== side);
-      if (prevented > 0 && foe !== null && d.rule !== "lightning-rod") {
-        const foeId = foe.id;
-        d.trigger(target.id, "lightning-rod", Math.max(0, cause), (fx) => {
-          fx.harm(foeId, prevented);
-        });
-      }
-    }
     // Chain Lightning: a page's Harm to a Drenched enemy jumps for 15.
     const a = d.acting;
     if (
@@ -2521,6 +2509,12 @@ export class Resolver implements Effects {
     d.update(stackId, { extraTurnRound: d.round });
     if (!d.extraTurns.includes(stackId)) d.extraTurns.push(stackId);
     d.emit({ type: "extraTurn", stackId, granted: true });
+    return true;
+  }
+
+  missTurn(stackId: StackId): boolean {
+    if (!this.isAlive(stackId)) return false;
+    this.d.update(stackId, { missesTurn: true });
     return true;
   }
 
@@ -2772,6 +2766,20 @@ registerEffect(GET_UP_EFFECT, (fx, args) => {
   if (!keep) fx.useRemains(remains.hex);
   fx.getUp(stackId, getUpHealth(fx.state, fx.stack(stackId)), remains.hex);
 });
+
+/** Whether a teleport may put this stack on `hex` (free, and open to it). */
+export function canTeleportTo(
+  state: BattleState,
+  stackId: StackId,
+  hex: Hex,
+): boolean {
+  const s = state.stacks.find((x) => x.id === stackId);
+  return (
+    s !== undefined &&
+    isAlive(s) &&
+    isFree(new Draft(state), hex, s.creature, s.side)
+  );
+}
 
 /** Index of free hexes, for tests and content. */
 export function freeHexes(state: BattleState): Hex[] {

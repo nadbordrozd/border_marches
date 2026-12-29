@@ -11,6 +11,7 @@ import { fxEvent } from "../audio/fx.ts";
 import { playSound } from "../audio/sound.ts";
 import {
   growthText,
+  playerGrowthPercent,
   heroInTownOf,
   recruit,
   recruitAll,
@@ -91,7 +92,11 @@ function cardView(
       "div.gm-recruit-facts",
       el("h3.gm-recruit-name", c.plural),
       el("div", waiting, v.available === 1 ? " waits" : " waiting"),
-      el("div.gm-dim", growthText(v.growth)),
+      el(
+        "div.gm-dim",
+        growthText(v.growth) +
+          (v.poster > 0 ? `, +${v.poster} from the Recruiting Poster` : ""),
+      ),
       el("div.gm-recruit-each", each, " each"),
     ),
   );
@@ -238,7 +243,10 @@ export async function openRecruitDialog(
     const state = host.state();
     const town = state.towns[townId];
     if (town === undefined) return;
-    const strip = dwellingStrip(town);
+    const strip = dwellingStrip(
+      town,
+      town.owner === null ? 0 : playerGrowthPercent(state, town.owner),
+    );
     const built = strip.filter((d) => d.built);
     const cards = el(
       "div.gm-recruit-cards",

@@ -148,7 +148,8 @@ function artifactsOf(
     if (!naval && isNavalArtifact(a.id)) return false;
     if (grade === "consumable") return a.kind === "consumable";
     if (a.kind !== "worn") return false;
-    if (grade === "cursed") return isCursed(a.id);
+    // A Marvel is never loot whole, the cursed Hourglass neither.
+    if (grade === "cursed") return isCursed(a.id) && a.grade !== "marvel";
     if (grade === "piece") return a.pieceOf !== undefined;
     if (isCursed(a.id) || a.pieceOf !== undefined || a.grade === "marvel") {
       return false;

@@ -105,23 +105,21 @@ export function decodePng(buf) {
     const filter = raw[y * (stride + 1)];
     const line = raw.subarray(y * (stride + 1) + 1, (y + 1) * (stride + 1));
     const out = rows.subarray(y * stride, (y + 1) * stride);
-    for (let x = 0; x < stride; x += 1) {
-      const a = x >= bpp ? out[x - bpp] : 0;
-      const b = previous[x];
-      const c = x >= bpp ? previous[x - bpp] : 0;
-      let value = line[x];
-      if (filter === 1) value += a;
-      else if (filter === 2) value += b;
-      else if (filter === 3) value += (a + b) >> 1;
-      else if (filter === 4) {
-        const p = a + b - c;
-        const pa = Math.abs(p - a);
-        const pb = Math.abs(p - b);
-        const pc = Math.abs(p - c);
-        value += pa <= pb && pa <= pc ? a : pb <= pc ? b : c;
-      } else if (filter !== 0) throw new Error(`bad PNG filter ${filter}`);
-      out[x] = value & 255;
-    }
+    if (filter === 0) out.set(line);
+    else if (filter === 1) for (let x = 0; x < stride; x += 1) out[x] = line[x] + (x >= bpp ? out[x - bpp] : 0);
+    else if (filter === 2) for (let x = 0; x < stride; x += 1) out[x] = line[x] + previous[x];
+    else if (filter === 3) for (let x = 0; x < stride; x += 1) out[x] = line[x] + (((x >= bpp ? out[x - bpp] : 0) + previous[x]) >> 1);
+    else if (filter === 4)
+      for (let x = 0; x < stride; x += 1) {
+        const a = x >= bpp ? out[x - bpp] : 0;
+        const b = previous[x];
+        const c = x >= bpp ? previous[x - bpp] : 0;
+        const pa = Math.abs(b - c);
+        const pb = Math.abs(a - c);
+        const pc = Math.abs(a + b - c - c);
+        out[x] = line[x] + (pa <= pb && pa <= pc ? a : pb <= pc ? b : c);
+      }
+    else throw new Error(`bad PNG filter ${filter}`);
     previous = out;
   }
   const max = (1 << depth) - 1;
@@ -136,6 +134,10 @@ export function decodePng(buf) {
   const scale = (v) => (depth >= 8 ? v : Math.round((v * 255) / max));
   const result = blank(width, height);
   const d = result.data;
+  if (colour === 6 && depth === 8) {
+    d.set(rows);
+    return result;
+  }
   for (let y = 0; y < height; y += 1)
     for (let x = 0; x < width; x += 1) {
       const o = (y * width + x) * 4;

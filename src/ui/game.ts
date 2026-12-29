@@ -2030,7 +2030,9 @@ class GameScreen {
               this.note(
                 e.via === "tow-line"
                   ? "The tow line hauls you to the pylon."
-                  : "The waystone carries you.",
+                  : e.via === "town-bell"
+                    ? "The bell brings you home."
+                    : "The waystone carries you.",
               );
           }
           break;

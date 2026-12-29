@@ -665,6 +665,20 @@
   flex: 1;
 }
 
+.bm-result-gains {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 10px 0 14px;
+}
+
+.bm-result-gain {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #9fe08a;
+}
+
 .bm-result-xp {
   margin: 6px 0 10px;
   font-size: 15px;

@@ -205,7 +205,10 @@ export interface Intent {
   /** null when the stack's turn will be skipped (`skippedBy`). */
   readonly action: BattleAction | null;
   readonly rehearsal: Rehearsal | null;
-  /** The condition that skips its turn (Frozen, Asleep), or null. */
+  /**
+   * The condition that skips its turn (Frozen, Asleep); null: none, or
+   * (with a null action) an artifact makes it miss the turn.
+   */
   readonly skippedBy: string | null;
 }
 
@@ -227,12 +230,12 @@ export function enemyIntents(
     const s = getStack(state, id);
     if (!isAlive(s) || s.side === viewerSide) continue;
     const held = s.conditions.find((c) => conditionKind(c.kind).cannotAct);
-    if (held) {
+    if (held !== undefined || s.missesTurn === true) {
       out.push({
         stackId: id,
         action: null,
         rehearsal: null,
-        skippedBy: held.kind,
+        skippedBy: held?.kind ?? null,
       });
       continue;
     }

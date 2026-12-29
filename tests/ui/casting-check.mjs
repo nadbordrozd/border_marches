@@ -13,7 +13,7 @@
 // Flows: damage (Jolt on an enemy), area (Broadside), ally (a buff on one
 // of yours), all (Orchard Day: no aiming), two (Scapegoat: two stacks),
 // wind (a condition, then +2 or -2), creature (a Shaman's War Paint from
-// the action bar), item (the Tinderbox: an item act with no target),
+// the action bar), item (A Pinch of Sand: one of your stacks),
 // map-all (Dowse on the map), map-aim (Ask the Dead on a map cell). A flow
 // whose spell cannot be cast in its battle is skipped with a note.
 // With --faction, instead one flow per spell of that faction's own book
@@ -81,10 +81,9 @@ let FLOWS = [
   },
   {
     name: "item",
-    spell: "tinderbox",
-    // The Tinderbox needs a hero with magic (it raises the Fuel limit).
+    spell: "a-pinch-of-sand",
     url: "?mute=1&view=battle&items=1&magic=1&seed=7&steps=0",
-    bar: "item:tinderbox",
+    bar: "item:a-pinch-of-sand",
   },
   { name: "map-all", spell: "dowse", map: true },
   { name: "map-aim", spell: "ask-the-dead", map: true },

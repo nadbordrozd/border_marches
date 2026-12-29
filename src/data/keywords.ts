@@ -382,12 +382,6 @@ export const KEYWORDS: readonly KeywordDef[] = [
     text: "From -3 to +3. At the start of a battle, Luck +n makes the n strongest stacks Lucky; -n makes them Jinxed.",
   },
   {
-    id: "item-act",
-    term: "Item act",
-    forms: [cap("item acts?")],
-    text: "An artifact's own action, once a battle, used by the hero before a friendly stack acts. It does not use the round's cast.",
-  },
-  {
     id: "native",
     term: "Native",
     forms: [cap("natives?")],

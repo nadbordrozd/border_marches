@@ -15,6 +15,7 @@ import {
   isAdjacent,
   neighbors,
   previewAttack,
+  registerAct,
   sameHex,
 } from "../../../src/core/battle/index.ts";
 import type {
@@ -233,11 +234,57 @@ describe("a Command with several targets", () => {
   });
 });
 
-describe("a condition step (A Pinch of Sand)", () => {
+/** No item asks for a condition since bead bzc.307; spells still do. */
+registerAct({
+  id: "test-wind",
+  name: "Wind",
+  text: "",
+  kind: "item",
+  targets: 1,
+  targetKinds: ["condition"],
+  check: (state, _actorId, targets) => {
+    const t = targets[0];
+    if (t === undefined || !("condition" in t)) return "choose a condition";
+    const c = getStack(state, t.stack).conditions.find(
+      (x) => x.uid === t.condition,
+    );
+    return c === undefined || c.clock === null ? "no clock" : null;
+  },
+  resolve(fx, _actorId, targets) {
+    const t = targets[0];
+    if (t !== undefined && "condition" in t)
+      fx.windCondition(t.stack, t.condition, 2);
+  },
+});
+
+describe("the Bellhop's Cap", () => {
+  it("asks for one of the hero's stacks, then a free hex", () => {
+    const s = giveTurn(
+      battle(
+        {
+          hero: { ...HERO, itemActs: ["the-bellhops-cap"] },
+          stacks: [unit("knight", 2, at(1, 5)), unit("squire", 9, at(1, 7))],
+        },
+        { stacks: [unit("goblin", 10, at(12, 5))] },
+      ),
+      "a0",
+    );
+    const m = startMode(s, "item", "the-bellhops-cap");
+    expect(stacksOf(choices(s, m)).sort()).toEqual(["a0", "a1"]);
+    const second = addTarget(m, S("a1"));
+    expect(stepKind(second, 1)).toBe("hex");
+    const hexes = choices(s, second);
+    expect(hexes.length).toBeGreaterThan(100);
+    const act = modeAction(s, addTarget(second, { hex: at(11, 5) }));
+    expect(getStack(applyAction(s, act).state, "a1").hex).toEqual(at(11, 5));
+  });
+});
+
+describe("a condition step", () => {
   const base = giveTurn(
     battle(
       {
-        hero: { ...HERO, itemActs: ["a-pinch-of-sand"] },
+        hero: { ...HERO, itemActs: ["test-wind"] },
         stacks: [unit("knight", 2, at(1, 5))],
       },
       { stacks: [unit("goblin", 10, at(12, 5))] },
@@ -246,9 +293,7 @@ describe("a condition step (A Pinch of Sand)", () => {
   );
 
   it("offers only clocked conditions, then those of the picked stack", () => {
-    expect(anyTarget(base, startMode(base, "item", "a-pinch-of-sand"))).toBe(
-      false,
-    );
+    expect(anyTarget(base, startMode(base, "item", "test-wind"))).toBe(false);
     const s: BattleState = {
       ...base,
       stacks: base.stacks.map((x) =>
@@ -275,7 +320,7 @@ describe("a condition step (A Pinch of Sand)", () => {
           : x,
       ),
     };
-    const m = startMode(s, "item", "a-pinch-of-sand");
+    const m = startMode(s, "item", "test-wind");
     const list = choices(s, m);
     expect(list.map((c) => c.target)).toEqual([{ stack: "d0", condition: 50 }]);
     const picked = pickStack(m, "d0");

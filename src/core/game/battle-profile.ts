@@ -14,11 +14,13 @@ import { getHeroClass } from "../../data/classes.ts";
 import {
   SCHOOLS,
   type BattleStartRule,
+  type RoundStartRule,
   type RuleSwitchId,
   type School,
   type VowRestriction,
 } from "../../data/effects.ts";
 import type {
+  HeroDrainModifier,
   HeroStackModifier,
   HeroStrikeModifier,
 } from "../battle/hero-effects.ts";
@@ -42,7 +44,24 @@ import {
   vowRestrictions,
 } from "./effects.ts";
 import { isSpell, spellInfo } from "../magic/catalog.ts";
+import { knownPages } from "./tomes.ts";
 import type { HeroState } from "./types.ts";
+
+/** What the hero's skills and artifacts give after a battle won. */
+export interface BattleSpoils {
+  /** Tenths of each stack's losses (Field Surgeon). */
+  surgeonTenths: number;
+  /** Percent of each stack's losses (Gardener's Apron). */
+  returnPercent: number;
+  /** Percent of the HP of all the dead that joins as Skeletons (Spade). */
+  raisePercent: number;
+  /** Gold (Bailiff's Greatcoat), with the hero's level. */
+  gold: number;
+  /** Who gives each, for the result window. */
+  returnFrom: string[];
+  raiseFrom: string | null;
+  goldFrom: string | null;
+}
 
 export interface HeroBattleProfile {
   level: number;
@@ -58,6 +77,18 @@ export interface HeroBattleProfile {
   stacks: HeroStackModifier[];
   /** Battle-start rules in source order, with their source label. */
   startRules: Array<{ rule: BattleStartRule; source: string }>;
+  /** The strongest stack heals from what it deals (Bloodstone Ring). */
+  drains?: HeroDrainModifier[];
+  /** Winter's Pocket Watch: the fastest enemy stack misses round 1. */
+  fastestEnemyLate?: true;
+  /** Rules at the start of every round, their amounts with the level. */
+  roundRules?: Array<{
+    act: RoundStartRule["act"];
+    amount: number;
+    source: string;
+  }>;
+  /** What a battle won gives afterwards (core/game/aftermath.ts). */
+  spoils?: BattleSpoils;
   /** Item act ids of worn artifacts. */
   itemActs: string[];
   /** Rule switches (form 5) for the engine and magic. */
@@ -100,14 +131,17 @@ function pageInfo(id: string): { tier: number; mana: number } | undefined {
  * highest-tier battle page (ties: costliest, then book order).
  */
 export function unspentPageOf(hero: HeroState): string | undefined {
-  if (hero.unspentPage !== undefined && hero.pages.includes(hero.unspentPage))
+  if (
+    hero.unspentPage !== undefined &&
+    knownPages(hero).includes(hero.unspentPage)
+  )
     return hero.unspentPage;
-  return highestTierPage(hero.pages, pageInfo);
+  return highestTierPage(knownPages(hero), pageInfo);
 }
 
 /** The pages The Unspent Page may keep: the battle pages in the book. */
 export function unspentPageChoices(hero: HeroState): string[] {
-  return hero.pages.filter((id) => pageInfo(id) !== undefined);
+  return knownPages(hero).filter((id) => pageInfo(id) !== undefined);
 }
 
 /** Whether the hero holds The Unspent Page's rule (the Marvel). */
@@ -121,6 +155,18 @@ export function heroBattleProfile(hero: HeroState): HeroBattleProfile {
   const strikes: HeroStrikeModifier[] = [];
   const stacks: HeroStackModifier[] = [];
   const startRules: HeroBattleProfile["startRules"] = [];
+  const drains: HeroDrainModifier[] = [];
+  const roundRules: NonNullable<HeroBattleProfile["roundRules"]> = [];
+  const spoils: BattleSpoils = {
+    surgeonTenths: 0,
+    returnPercent: 0,
+    raisePercent: 0,
+    gold: 0,
+    returnFrom: [],
+    raiseFrom: null,
+    goldFrom: null,
+  };
+  let late = false;
   for (const { source, effect } of heroEffects(hero)) {
     if (effect.kind === "strike-percent") {
       strikes.push({
@@ -131,6 +177,9 @@ export function heroBattleProfile(hero: HeroState): HeroBattleProfile {
         ...(effect.targetBears !== undefined
           ? { targetBears: effect.targetBears }
           : {}),
+        ...(effect.strongest === true ? { strongest: true as const } : {}),
+        ...(effect.rounds !== undefined ? { rounds: effect.rounds } : {}),
+        ...(effect.defending === true ? { defending: true as const } : {}),
       });
     } else if (effect.kind === "stack-stats") {
       const extra =
@@ -145,9 +194,31 @@ export function heroBattleProfile(hero: HeroState): HeroBattleProfile {
         attack,
         defense,
         speed: effect.speed ?? 0,
+        ...(effect.side === "enemy" ? { side: "enemy" as const } : {}),
       });
     } else if (effect.kind === "battle-start") {
       startRules.push({ rule: effect.rule, source: source.label });
+    } else if (effect.kind === "fastest-enemy-late") late = true;
+    else if (effect.kind === "strongest-drains")
+      drains.push({ label: source.label, percent: effect.percent });
+    else if (effect.kind === "round-start")
+      roundRules.push({
+        act: effect.rule.act,
+        amount: effect.rule.amount + (effect.rule.perLevel ?? 0) * hero.level,
+        source: source.label,
+      });
+    else if (effect.kind === "field-surgeon") {
+      spoils.surgeonTenths += effect.tenths;
+      spoils.returnFrom.push(source.label);
+    } else if (effect.kind === "losses-return") {
+      spoils.returnPercent += effect.percent;
+      spoils.returnFrom.push(source.label);
+    } else if (effect.kind === "raise-skeletons") {
+      spoils.raisePercent += effect.percent;
+      spoils.raiseFrom = source.label;
+    } else if (effect.kind === "battle-gold") {
+      spoils.gold += effect.amount + effect.perLevel * hero.level;
+      spoils.goldFrom = source.label;
     }
   }
   const itemActs: string[] = [];
@@ -165,14 +236,14 @@ export function heroBattleProfile(hero: HeroState): HeroBattleProfile {
   const switches = ruleSwitches(hero);
   const spellPower: Record<string, number> = {};
   const spellCost: Record<string, number> = {};
-  for (const id of new Set([...hero.pages, ...hero.scrolls])) {
+  for (const id of new Set([...knownPages(hero), ...hero.scrolls])) {
     const n = spellPowerBonus(hero, id);
     if (n !== 0) spellPower[id] = n;
     const pct = spellCostPercent(hero, id);
     if (pct !== 100) spellCost[id] = pct;
   }
   const missing = hasEffect(hero, "missing-page")
-    ? highestTierPage(hero.pages, pageInfo)
+    ? highestTierPage(knownPages(hero), pageInfo)
     : undefined;
   const unspent = switches.includes("unspent-page")
     ? unspentPageOf(hero)
@@ -188,12 +259,18 @@ export function heroBattleProfile(hero: HeroState): HeroBattleProfile {
     strikes,
     stacks,
     startRules,
+    ...(drains.length > 0 ? { drains } : {}),
+    ...(late ? { fastestEnemyLate: true as const } : {}),
+    ...(roundRules.length > 0 ? { roundRules } : {}),
+    ...(spoils.returnFrom.length > 0 || spoils.raisePercent + spoils.gold > 0
+      ? { spoils }
+      : {}),
     itemActs,
     switches,
     command: getHeroClass(hero.heroClass).command,
     commandStrength: commandStrength(hero),
     ...(commandBonus(hero) > 0 ? { commandBonus: commandBonus(hero) } : {}),
-    pages: [...hero.pages],
+    pages: knownPages(hero),
     scrolls: [...hero.scrolls],
     schoolRanks,
     pagePower: powers,

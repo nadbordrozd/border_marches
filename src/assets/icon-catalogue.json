@@ -718,6 +718,78 @@
       "grade": "wonder",
       "slot": "Pocket"
     },
+    "the-town-bell": {
+      "name": "The Town Bell",
+      "frame": "wonder",
+      "grade": "wonder",
+      "slot": "Pocket"
+    },
+    "money-tree-in-a-pot": {
+      "name": "Money Tree in a Pot",
+      "frame": "wonder",
+      "grade": "wonder",
+      "slot": "Pocket"
+    },
+    "quartermasters-wagon-wheel": {
+      "name": "Quartermaster's Wagon Wheel",
+      "frame": "wonder",
+      "grade": "wonder",
+      "slot": "Shield"
+    },
+    "bottomless-teapot": {
+      "name": "Bottomless Teapot",
+      "frame": "wonder",
+      "grade": "wonder",
+      "slot": "Pocket"
+    },
+    "recruiting-poster": {
+      "name": "Recruiting Poster",
+      "frame": "wonder",
+      "grade": "wonder",
+      "slot": "Cloak"
+    },
+    "opera-glasses": {
+      "name": "Opera Glasses",
+      "frame": "wonder",
+      "grade": "wonder",
+      "slot": "Head"
+    },
+    "the-royal-hymnal": {
+      "name": "The Royal Hymnal",
+      "frame": "wonder",
+      "grade": "wonder",
+      "slot": "Pocket"
+    },
+    "the-book-of-the-dead-tired": {
+      "name": "The Book of the Dead Tired",
+      "frame": "wonder",
+      "grade": "wonder",
+      "slot": "Pocket"
+    },
+    "loud-noises-volume-one": {
+      "name": "Loud Noises, Volume One",
+      "frame": "wonder",
+      "grade": "wonder",
+      "slot": "Pocket"
+    },
+    "grandmothers-cookbook": {
+      "name": "Grandmother's Cookbook",
+      "frame": "wonder",
+      "grade": "wonder",
+      "slot": "Pocket"
+    },
+    "the-owners-manual": {
+      "name": "The Owner's Manual",
+      "frame": "wonder",
+      "grade": "wonder",
+      "slot": "Pocket"
+    },
+    "cave-paintings-portable-edition": {
+      "name": "Cave Paintings, Portable Edition",
+      "frame": "wonder",
+      "grade": "wonder",
+      "slot": "Pocket"
+    },
     "the-albatross": {
       "name": "The Albatross",
       "frame": "cursed",
@@ -774,8 +846,8 @@
     },
     "the-upper-bulb": {
       "name": "The Upper Bulb",
-      "frame": "cursed",
-      "grade": "cursed",
+      "frame": "piece",
+      "grade": "piece",
       "slot": "Pocket"
     },
     "the-lower-bulb": {

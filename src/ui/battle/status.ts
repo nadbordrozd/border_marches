@@ -224,8 +224,8 @@ function stackLabel(state: BattleState, id: string): string {
  * What D does besides Defend for a stack that Stokes (FACTION_DWARVES 3):
  * "; D stokes: Steam 1 to 2", or that its Steam is full; "" for others.
  */
-function stokeHint(state: BattleState, a: BattleStack): string {
-  if (!stokesOnDefend(state, a)) return "";
+function stokeHint(a: BattleStack): string {
+  if (!stokesOnDefend(a)) return "";
   const n = steamOf(a);
   if (n >= STEAM_MAX) return `; Steam ${n} is full, D only Defends`;
   return n === 0 ? "; D stokes: Steam 1" : `; D stokes: Steam ${n} to ${n + 1}`;
@@ -306,11 +306,11 @@ function turnLine(
       // A Stuck stack, or the Dragons' Afters turn, cannot walk.
       if (a !== null && cannotWalk(state, a))
         return {
-          text: `${who}: ${a.aftersRound === state.round ? "Afters, no walking" : "cannot walk this turn"}; click an enemy to attack${stokeHint(state, a)}`,
+          text: `${who}: ${a.aftersRound === state.round ? "Afters, no walking" : "cannot walk this turn"}; click an enemy to attack${stokeHint(a)}`,
           tone: "idle",
         };
       return {
-        text: `${who}: click a shaded hex to move or an enemy to attack${mode.swaps ? ", or a ⇄ partner to swap" : ""}${a !== null ? stokeHint(state, a) : ""}`,
+        text: `${who}: click a shaded hex to move or an enemy to attack${mode.swaps ? ", or a ⇄ partner to swap" : ""}${a !== null ? stokeHint(a) : ""}`,
         tone: "idle",
       };
   }

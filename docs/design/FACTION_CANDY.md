@@ -194,10 +194,10 @@ stacks of the creature (ECONOMY 6.3).
 
 Stuck needs makers and users outside the Kingdom (section 3):
 
-| Kind   | Name                 | Slot, value  | Rule                                                                                                            | Kinds       |
-| ------ | -------------------- | ------------ | --------------------------------------------------------------------------------------------------------------- | ----------- |
-| Wonder | **Flypaper Ribbon**  | Pocket, 4000 | Reaction: the first time each of your stacks retaliates in a battle, the stack it strikes gains Stuck, clock 2. | makes Stuck |
-| Feat   | **Pile On** (change) | -            | Strikes by your stacks against a Delayed, Slowed, Shaken or Stuck stack are x 125%.                             | uses Stuck  |
+| Kind   | Name                 | Slot, value  | Rule                                                                                                                 | Kinds       |
+| ------ | -------------------- | ------------ | -------------------------------------------------------------------------------------------------------------------- | ----------- |
+| Wonder | **Flypaper Ribbon**  | Pocket, 4000 | The first time each of your stacks strikes back in a battle, the attacker cannot walk for 2 rounds (Stuck, clock 2). | makes Stuck |
+| Feat   | **Pile On** (change) | -            | Strikes by your stacks against a Delayed, Slowed, Shaken or Stuck stack are x 125%.                                  | uses Stuck  |
 
 ## 6. Combos
 

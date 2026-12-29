@@ -11,6 +11,7 @@
  */
 import {
   ARTIFACT_LIST,
+  HELD_ARTIFACTS,
   isCursed,
   isNavalArtifact,
   type ArtifactDef,
@@ -73,6 +74,7 @@ function wearable(grade: "trinket" | "wonder"): ArtifactDef[] {
       a.grade === grade &&
       a.pieceOf === undefined &&
       !isCursed(a.id) &&
+      !HELD_ARTIFACTS.has(a.id) &&
       (naval || !isNavalArtifact(a.id)),
   );
 }

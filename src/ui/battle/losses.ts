@@ -7,10 +7,12 @@
  * shows everything lost, and a stack that rose again counts what stands.
  * Summoned stacks are not part of either army and are left out.
  */
+import { RAISED_CREATURE, battleAftermath } from "../../core/game/aftermath.ts";
 import type {
   BattleResult as GameBattleResult,
   BattleSetup as GameBattleSetup,
 } from "../../core/game/battle.ts";
+import { getCreature } from "../../data/creatures.ts";
 import type { CreatureId } from "../../data/types.ts";
 
 /** A creature and how many of it, as in an army slot. */
@@ -89,3 +91,65 @@ export function battleLosses(
 
 /** The line a side with no losses shows instead of rows. */
 export const NO_LOSSES = "No losses";
+
+const counted = (creature: CreatureId, n: number): string => {
+  const c = getCreature(creature);
+  return `${n} ${n === 1 ? c.name : c.plural}`;
+};
+
+/** "3 Squires, 2 Knights and 1 Raptor". */
+function listed(parts: readonly string[]): string {
+  return parts.length < 2
+    ? (parts[0] ?? "")
+    : `${parts.slice(0, -1).join(", ")} and ${parts.at(-1)}`;
+}
+
+/** One gain of a battle won, for the result window. */
+export interface GainLine {
+  readonly creature: CreatureId | null;
+  readonly text: string;
+}
+
+/**
+ * What the battle gives `side`'s hero afterwards, a line for each: its
+ * creatures that come back, the Skeletons that join, the gold (the same
+ * numbers applyBattleResult writes, core/game/aftermath.ts).
+ */
+export function aftermathLines(
+  setup: GameBattleSetup,
+  result: GameBattleResult,
+  side: "attacker" | "defender",
+): GainLine[] {
+  const after = battleAftermath(setup, result);
+  if (after === null || after.side !== side) return [];
+  const out: GainLine[] = [];
+  const back = new Map<CreatureId, number>();
+  setup[side].stacks.forEach((s, i) => {
+    const n = after.back[i] ?? 0;
+    if (n > 0) back.set(s.creature, (back.get(s.creature) ?? 0) + n);
+  });
+  if (back.size > 0) {
+    const rows = [...back];
+    const total = rows.reduce((n, [, x]) => n + x, 0);
+    out.push({
+      creature: rows[0]?.[0] ?? null,
+      text: `${listed(after.backFrom)}: ${listed(rows.map(([c, n]) => counted(c, n)))} ${total === 1 ? "comes" : "come"} back.`,
+    });
+  }
+  if (after.raised !== null) {
+    const { count, from, noRoom } = after.raised;
+    const who = counted(RAISED_CREATURE, count);
+    out.push({
+      creature: RAISED_CREATURE,
+      text: noRoom
+        ? `${from}: ${who} could join, but your army has no free slot.`
+        : `${from}: ${who} ${count === 1 ? "joins" : "join"} your army.`,
+    });
+  }
+  if (after.gold > 0)
+    out.push({
+      creature: null,
+      text: `${after.goldFrom ?? "Artifacts"}: +${after.gold} gold.`,
+    });
+  return out;
+}

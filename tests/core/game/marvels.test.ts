@@ -175,12 +175,20 @@ describe("Marvels are the great artifacts (bead bzc.245)", () => {
     const still = later.stacks.find((x) => x.id === strongest.id)!;
     expect(still.conditions.map((c) => c.kind)).toContain("scapegoat");
     // Damage to our strongest goes to their strongest instead.
+    // (Theirs is made big enough to take the whole Jolt: what a dying end
+    // cannot take comes back.)
+    const big = {
+      ...later,
+      stacks: later.stacks.map((x) =>
+        x.id === "d0" ? { ...x, count: 40, initialCount: 40 } : x,
+      ),
+    };
     const hit = applyAction(
-      later,
-      castAction(later, "jolt", [S(strongest.id)]),
+      big,
+      castAction(big, "jolt", [S(strongest.id)]),
     ).state;
-    expect(hpLost(later, hit, strongest.id)).toBe(0);
-    expect(hpLost(later, hit, "d0")).toBeGreaterThan(0);
+    expect(hpLost(big, hit, strongest.id)).toBe(0);
+    expect(hpLost(big, hit, "d0")).toBeGreaterThan(0);
   });
 
   it("The Unspent Page: +5 Power and +5 Lore", () => {

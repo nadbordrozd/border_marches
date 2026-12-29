@@ -100,7 +100,8 @@ import { setTip, tipCard } from "../tooltip.ts";
 import { hoverIntent, indexLegalActions, pointAtField } from "./intent.ts";
 import type { HoverIntent, LegalIndex } from "./intent.ts";
 import { conjugate, creatureName, summarizePreview } from "./preview.ts";
-import { battleLosses, NO_LOSSES } from "./losses.ts";
+import { effectLogLine } from "./effect-log.ts";
+import { aftermathLines, battleLosses, NO_LOSSES } from "./losses.ts";
 import { getCreature } from "../../data/creatures.ts";
 import {
   castAction,
@@ -231,6 +232,10 @@ import "./battle.css";
 
 function actName(id: string): string {
   return hasAct(id) ? act(id).name : id;
+}
+
+function actKindOf(id: string): string | null {
+  return hasAct(id) ? act(id).kind : null;
 }
 
 /** An act being aimed from the action bar (targeting.ts). */
@@ -1878,7 +1883,7 @@ class BattleScreen {
     this.casting = null;
     this.afterStep = null;
     const mode = startMode(this.state, kind, id);
-    // An act with no target (Tinderbox) is used on the press (bead
+    // An act with no target is used on the press (bead
     // bzc.234): there is nothing to aim, so nothing to confirm.
     if (isFull(this.state, mode) && isComplete(this.state, mode)) {
       const action = modeAction(this.state, mode, mode.targets, null);
@@ -2286,7 +2291,7 @@ class BattleScreen {
         preview: usePreview,
         hovered: (a.hover?.preview ?? null) !== null,
         chosen,
-        // An act with no targets (Tinderbox) is used on the bar press
+        // An act with no targets is used on the bar press
         // (startAim); the box's Use stays for a press that could not.
         canUse:
           complete &&
@@ -2925,10 +2930,12 @@ class BattleScreen {
     else if (e.type === "heroAct" && e.cast) {
       const name = this.setup[e.side]?.hero?.name ?? "The hero";
       line = `${name} casts ${actName(e.act)} (Power ${e.cast.power}${e.cast.scroll ? ", scroll" : `, ${e.cast.mana} mana`}${e.cast.fuelled ? ", Fuelled" : ""}${e.cast.echoed ? ", Echo" : ""})`;
-    } else if (e.type === "creatureCast")
+    } else if (e.type === "heroAct" && actKindOf(e.act) === "item")
+      line = `${this.setup[e.side]?.hero?.name ?? "The hero"} uses ${actName(e.act)}`;
+    else if (e.type === "creatureCast")
       line = `${does(e.stackId, "cast")} ${actName(e.spell)} (Power ${e.power})`;
-    else if (e.type === "heal")
-      line = `${does(e.stackId, "regenerate")} ${e.amount} HP`;
+    else if (e.type === "heal" || e.type === "harm" || e.type === "turnSkipped")
+      line = effectLogLine(e, before);
     else line = siegeLogLine(e, before);
     if (line !== null) {
       this.log.push(line);
@@ -3793,6 +3800,23 @@ class BattleScreen {
           `Your hero gains ${engine.killedHp.attacker} experience.`,
         ),
       );
+    }
+    // Creatures back, Skeletons, gold (bead bzc.307).
+    const gains = aftermathLines(this.setup, result, player);
+    if (gains.length > 0) {
+      const list = el("div", "bm-result-gains");
+      for (const g of gains) {
+        const row = el("div", "bm-result-gain");
+        if (g.creature !== null) {
+          const img = el("img", "bm-portrait");
+          img.src = creaturePortraitUrl(g.creature);
+          img.alt = "";
+          row.append(img);
+        }
+        row.append(el("span", "", g.text));
+        list.append(row);
+      }
+      box.append(list);
     }
     const ok = el("button", "bm-btn bm-ok", "OK");
     box.append(ok);

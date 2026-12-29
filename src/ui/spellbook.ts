@@ -19,6 +19,7 @@
 
 import type { School } from "../core/battle/index.ts";
 import type { GameState, HeroState } from "../core/game/index.ts";
+import { tomeSpells } from "../core/game/tomes.ts";
 import {
   ADVENTURE_SPELLS,
   adventureManaCost,
@@ -104,6 +105,8 @@ export interface BookPage {
    * pages: null (they are cast in battle).
    */
   readonly usable: AdventureUsable | null;
+  /** Lent by a worn tome, not in the hero's own book. */
+  readonly lent?: true;
 }
 
 /** Whether a page can be cast from the book now. */
@@ -120,7 +123,8 @@ export function bookPages(
   hero: HeroState,
 ): Record<BookTab, BookPage[]> {
   const m = heroMagic(hero);
-  const known = new Set(m.knownSpells);
+  const lent = new Set(tomeSpells(hero));
+  const known = new Set([...m.knownSpells, ...lent]);
   // Adventure pages an artifact grants (the Ship in a Bottle, NAVAL 7.4).
   const adventureKnown = new Set(known);
   for (const s of ADVENTURE_SPELLS)
@@ -161,6 +165,7 @@ export function bookPages(
           tier: d.tier,
           scroll,
           cost: scroll ? "scroll" : `${battlePageMana(hero, id)} mana`,
+          ...(!scroll && lent.has(id) ? { lent: true as const } : {}),
           usable: null,
         });
       }
@@ -216,7 +221,11 @@ export function bookCards(
       context,
       tier: p.tier,
       cost: p.cost,
-      note: p.scroll ? "scroll" : spellOwner(p.id),
+      note: p.scroll
+        ? "scroll"
+        : p.lent === true
+          ? "from a tome"
+          : spellOwner(p.id),
       reason,
       short: reason === null ? null : shortReason(reason),
       away: context === "combat",

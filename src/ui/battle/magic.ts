@@ -125,7 +125,7 @@ export function heroBook(state: BattleState, side: BattleSide): BookEntry[] {
     state.activeStackId !== null &&
     getStack(state, state.activeStackId).side === side;
   // A second cast this round when a rule allows it (the Glove, Vow of the
-  // Opening, Packrat 3's free scroll).
+  // Opening, Tinderbox, Packrat 3's free scroll).
   const castUsedFor = (id: string, scroll: boolean): boolean =>
     state.sides[side].castRound === state.round &&
     secondCastError(state, side, actDef(id), scroll) !== null;
@@ -217,12 +217,11 @@ export function heroBook(state: BattleState, side: BattleSide): BookEntry[] {
  * steps the battle screen walks, as for spells.
  */
 export const ITEM_ACT_STEPS: Readonly<
-  Record<string, readonly ("stack" | "condition")[]>
+  Record<string, readonly ("stack" | "hex")[]>
 > = {
-  tinderbox: [],
-  "a-pinch-of-sand": ["condition"],
-  "cider-flask": ["condition"],
-  "the-bellhops-cap": ["stack", "condition", "stack"],
+  "a-pinch-of-sand": ["stack"],
+  "cider-flask": ["stack"],
+  "the-bellhops-cap": ["stack", "hex"],
 };
 
 export function isItemAct(id: string): boolean {
@@ -338,17 +337,15 @@ export function castSteps(
 function itemPrompt(id: string, i: number): string {
   switch (id) {
     case "a-pinch-of-sand":
-      return "Choose a stack, then the condition whose clock moves by 2.";
+      return "Choose the stack that takes an extra turn.";
     case "cider-flask":
-      return "Choose one of your stacks, then its Ripening.";
+      return "Choose one of your stacks that has lost health.";
     case "conch-of-the-deep":
       return "Choose a free hex for the Hermit Crabs (sea hexes too).";
     case "the-bellhops-cap":
       return i === 0
-        ? "Choose one of your stacks."
-        : i === 1
-          ? "Choose a stack beside it, then the condition to move."
-          : "Choose the stack beside yours that receives it.";
+        ? "Choose the stack to move."
+        : "Choose the free hex it moves to.";
     default:
       return "Ready to use.";
   }
@@ -575,6 +572,10 @@ export function castPreview(
           ? `${name} ${roundsChange(was ? was.clock : undefined, e.condition.clock)}`
           : `${name} grows to ${e.condition.size}`;
       moved.set(e.stackId, [...(moved.get(e.stackId) ?? []), what]);
+      continue;
+    }
+    if (e.type === "extraTurn" && e.granted) {
+      moved.set(e.stackId, [...(moved.get(e.stackId) ?? []), "an extra turn"]);
       continue;
     }
     if (e.type !== "move" || e.mode === "walk") continue;

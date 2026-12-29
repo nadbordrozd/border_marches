@@ -159,7 +159,18 @@ const NAMED_CONFIG: {
     // Nor the Pocket Boiler in their generated loot (bead bzc.135): on the
     // Cartographer's Folly, authored on today's generator, the new Wonder
     // re-rolled the loot and moved 64 objects (guards and fill after it).
-    lootWithout: ["pocket-boiler"],
+    // Nor the wonders of bead bzc.307, for the same reason (an edit may
+    // place one by hand; mystery boxes and later loot do hold them).
+    lootWithout: [
+      "pocket-boiler",
+      "the-town-bell",
+      "money-tree-in-a-pot",
+      "quartermasters-wagon-wheel",
+      "bottomless-teapot",
+      "recruiting-poster",
+      "opera-glasses",
+      "the-royal-hymnal",
+    ],
     // Nor the tier draws of bead bzc.202: a base keeps the loot its edits
     // were written on (its guards follow their artifacts' tiers after the
     // edits, fortifyObjects).

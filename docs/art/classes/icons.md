@@ -954,6 +954,18 @@ in its own set `art/sets/icons-64-artifacts` (the samples stay in
 | `whetstone-pendant` | Wonder | `artifacts-m#8` | a grey whetstone on a leather cord with a tiny dagger hanging beside it |
 | `flypaper-ribbon` | Wonder | `artifacts-m#14` | a curling yellow flypaper strip from a red cap with grey flies stuck on it |
 | `pocket-boiler` | Wonder | `artifacts-n#0` | a round copper boiler with brass bands, a glowing firebox, a chimney with a white puff and a strap |
+| `the-town-bell` | Wonder (bzc.307) | `artifacts-aa#3` | a brass town bell hanging from an oak beam with a red pull rope |
+| `money-tree-in-a-pot` | Wonder (bzc.307) | `artifacts-aa#6` | a round green tree in a terracotta pot, gold coins for fruit, one fallen by the pot |
+| `quartermasters-wagon-wheel` | Wonder (bzc.307) | `artifacts-aa#9` | an iron-rimmed wooden wagon wheel with a brass hub and an olive sack leaning on it |
+| `bottomless-teapot` | Wonder (bzc.307) | `artifacts-aa#14` | a round blue teapot with white dots and a gold knob, pale blue steam pouring from the spout |
+| `recruiting-poster` | Wonder (bzc.307) | `artifacts-ab#13` | a curled parchment with a red pointing hand and a small blue shield, no writing |
+| `opera-glasses` | Wonder (bzc.307) | `artifacts-ab#11` | gold and mother-of-pearl opera glasses with blue lenses and a side handle |
+| `the-royal-hymnal` | Wonder (bzc.307) | `artifacts-ab#8` | a royal blue hymn book standing upright, gold corners, clasp and sunburst |
+| `the-book-of-the-dead-tired` | Wonder (bzc.307) | `artifacts-ab#12` | a plum book with a sleepy skull and a candle burning on it |
+| `loud-noises-volume-one` | Wonder (bzc.307) | `artifacts-ac#8` | a stitched green book with a brass war horn strapped to it |
+| `grandmothers-cookbook` | Wonder (bzc.307) | `artifacts-ac#9` | a pink cookbook with a lace edge, a candy cane, a gingerbread heart and a wooden spoon |
+| `the-owners-manual` | Wonder (bzc.307) | `artifacts-ac#14` | a copper-plated book with a brass cog and a wrench on its side |
+| `cave-paintings-portable-edition` | Wonder (bzc.307) | `artifacts-ac#11` | an open stone book with a red ochre dinosaur and hand print |
 | `the-albatross` | cursed Wonder | `artifacts-o#6` | a white sea bird with spread wings and an orange beak, a heavy rope round its neck |
 | `coat-of-embers` | cursed Wonder | `artifacts-p#2` | a dark red long coat with flames on its hem and sickly green smoke |
 | `iou-pad` | cursed Wonder | `artifacts-o#8` | a little notepad with its red cover flipped over, a pencil and a sickly green stain |
@@ -963,7 +975,7 @@ in its own set `art/sets/icons-64-artifacts` (the samples stay in
 | `the-gloves-thumb` | Marvel piece | `artifacts-q#8` | a golden armoured thumb of jointed plates with a red gem |
 | `the-gloves-lining` | Marvel piece | `artifacts-y#4` | a flat red silk inner glove with gold seams, fingers spread: the lining of a glove, unlike the brown Second Left Glove |
 | `the-odd-cufflink` | Marvel piece | `artifacts-r#4` | one gold cufflink with a square red gem and its swivel bar: unlike the rings |
-| `the-upper-bulb` | Marvel piece (cursed) | `artifacts-q#3` | one hourglass bulb with a gold cap and ring, sand trickling out of its open neck below: half an hourglass, not a potion |
+| `the-upper-bulb` | Marvel piece | `artifacts-q#3` | one hourglass bulb with a gold cap and ring, sand trickling out of its open neck below: half an hourglass, not a potion |
 | `the-lower-bulb` | Marvel piece | `artifacts-r#9` | a glass bowl of gold sand on a gold foot: the bottom of an hourglass, unlike the Upper Bulb |
 | `a-pinch-of-sand` | Marvel piece | `artifacts-s#0` | a little open pouch spilling a heap of glittering gold sand |
 | `the-quill` | Marvel piece | `artifacts-r#12` | a big white quill, diagonal, its tip dipped in blue ink with a drop |

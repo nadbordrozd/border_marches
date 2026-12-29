@@ -28,9 +28,11 @@ import { SEA_OBJECT_TYPE_IDS } from "../../../src/data/sea-objects.ts";
 // Bead bzc.110: the buildings that keep a way round move the fill again
 // (a fallen adventurer on S seeds 27, 28 and 29 of 1-30, was 7, 19, 27
 // and 28), so S 27.
+// Bead bzc.307: six new Wonders in the loot re-roll the fill (a fallen
+// adventurer on S seeds 19, 28, 29 and 31 now, not 27), so S 28.
 // The 48x48 and 72x72 maps (SM and M since bead bzc.147: M and L before).
 const SEEDS: Record<"S" | "SM" | "M", readonly number[]> = {
-  S: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 21, 27],
+  S: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 21, 28],
   SM: [1, 2, 3, 4, 5, 6, 16],
   M: [1, 2, 3, 4],
 };

@@ -73,7 +73,7 @@ describe("swaps (Sworn)", () => {
 });
 
 describe("previews of positional acts and clocks", () => {
-  it("names the push of a Hurl and the clock a Pinch of Sand winds", () => {
+  it("names the push of a Hurl and the extra turn of a Pinch of Sand", () => {
     const s = giveTurn(
       battle(
         {
@@ -98,15 +98,13 @@ describe("previews of positional acts and clocks", () => {
       decorateScenario("realm", createBattle(sc.engine).state),
       "a0",
     );
-    const uid = getStack(r, "d0").conditions[0]?.uid ?? -1;
     const pinch = castPreview(r, {
       type: "heroAct",
       stackId: "a0",
       act: "a-pinch-of-sand",
-      targets: [{ stack: "d0", condition: uid }],
+      targets: [{ stack: "a1" }],
     });
-    expect(pinch.summary).toEqual(["Goblins: Shaken for 2 → 4 rounds"]);
-    expect(pinch.lines).toContain("Shaken on Goblins now lasts 4 rounds");
+    expect(pinch.summary).toEqual([expect.stringMatching(/: an extra turn$/)]);
   });
 
   it("words a condition's new length in rounds, never as a clock", () => {

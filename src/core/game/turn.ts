@@ -13,12 +13,13 @@ import {
   refreshTaverns,
   settleOutcome,
 } from "./players.ts";
-import { isGrowthDay, weeklyGrowth } from "./progression.ts";
+import { isGrowthDay, posterGrowth, weeklyGrowth } from "./progression.ts";
 import { magicDayEnd, magicDayStart } from "../magic/adventure.ts";
 import { addResources, emptyResources } from "./resources.ts";
 import {
   builtDefs,
   dwellingGrowth,
+  playerGrowthPercent,
   checkPlaying,
   cloneState,
   heroesOf,
@@ -97,8 +98,11 @@ export function startHeroDay(hero: HeroState): void {
   hero.mana = regeneratedMana(hero);
 }
 
-/** Adds one week of growth to every built dwelling of a town, in place. */
-export function growTown(town: TownState): void {
+/**
+ * Adds one week of growth to every built dwelling of a town, in place;
+ * `percent` more with a Recruiting Poster.
+ */
+export function growTown(town: TownState, percent = 0): void {
   const defs = builtDefs(town);
   const stockade = defs.some((d) => d.growthBonus === true);
   for (const def of defs) {
@@ -111,7 +115,7 @@ export function growTown(town: TownState): void {
       d.remainder,
     );
     town.dwellings[creature] = {
-      available: d.available + g.added,
+      available: d.available + g.added + posterGrowth(g.added, percent),
       remainder: g.remainder,
     };
   }
@@ -140,7 +144,12 @@ export function startDay(state: GameState, events: GameEvent[]): void {
   }
   settleOutcome(state, events);
   if (isGrowthDay(state.day)) {
-    for (const town of Object.values(state.towns)) growTown(town);
+    for (const town of Object.values(state.towns)) {
+      growTown(
+        town,
+        town.owner === null ? 0 : playerGrowthPercent(state, town.owner),
+      );
+    }
     refreshTaverns(state);
     events.push({ type: "new-week", day: state.day });
     events.push({ type: "tavern-refresh", day: state.day });

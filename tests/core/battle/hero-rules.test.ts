@@ -5,7 +5,6 @@
  */
 import { describe, expect, it } from "vitest";
 import {
-  act as actOf,
   actionError,
   applyAction,
   canShoot,
@@ -23,13 +22,12 @@ import {
   type Hex,
   type StackId,
 } from "../../../src/core/battle/index.ts";
-import { heroCastError, heroManaCost } from "../../../src/core/battle/magic.ts";
+import { heroCastError } from "../../../src/core/battle/magic.ts";
 import { Draft, Resolver } from "../../../src/core/battle/resolve.ts";
 import {
   abilityReach,
   retaliationLimit,
 } from "../../../src/core/battle/rules.ts";
-import { remainsQualify } from "../../../src/core/magic/targets.ts";
 import { RULE_SWITCH_IDS } from "../../../src/data/effects.ts";
 import { magicFromProfile } from "../../../src/core/battle/resolver.ts";
 import type { HeroBattleProfile } from "../../../src/core/game/battle-profile.ts";
@@ -156,22 +154,53 @@ describe("casting rules", () => {
     ).toMatch(/already cast/);
   });
 
-  rule("second-cast-opposed-round-1", "only in round 1", () => {
-    const s0 = withRules(board(), "attacker", ["second-cast-opposed-round-1"]);
-    const s1 = cast(s0, "nettle", [S("d0")]).state;
-    expect(actionError(s1, castAction(s1, "hush-now", [S("d0")]))).toBeNull();
-    const r2 = cast({ ...s0, round: 2 }, "nettle", [S("d0")]).state;
-    expect(actionError(r2, castAction(r2, "hush-now", [S("d0")]))).toMatch(
-      /already cast/,
-    );
-  });
-
   rule("second-cast-round-1", "Vow of the Opening: any school", () => {
     const s0 = withRules(board(), "attacker", ["second-cast-round-1"]);
     const s1 = cast(s0, "nettle", [S("d0")]).state;
     expect(actionError(s1, castAction(s1, "jolt", [S("d0")]))).toBeNull();
     const s2 = cast(s1, "jolt", [S("d0")]).state;
     expect(heroActError(s2, "attacker", "hush-now")).toMatch(/twice/);
+  });
+
+  rule("second-cast-once", "Tinderbox: a second spell, once a battle", () => {
+    const s0 = withRules(board(), "attacker", ["second-cast-once"]);
+    const s1 = cast(s0, "nettle", [S("d0")]).state;
+    // The first cast does not use it up; the second, of any school, does.
+    expect(s1.sides.attacker.rulesUsed).toEqual([]);
+    const s2 = cast(s1, "jolt", [S("d0")]).state;
+    expect(s2.sides.attacker.rulesUsed).toEqual(["second-cast-once"]);
+    expect(heroActError(s2, "attacker", "hush-now")).toMatch(/twice/);
+    const r2 = cast({ ...s2, round: 2 }, "hush-now", [S("d0")]).state;
+    expect(actionError(r2, castAction(r2, "on-credit", [S("d0")]))).toMatch(
+      /already cast/,
+    );
+    // Beside the Glove it is kept for a second spell of the same school.
+    const both = withRules(board(), "attacker", [
+      "second-cast-other-school",
+      "second-cast-once",
+    ]);
+    const b2 = cast(cast(both, "nettle", [S("d0")]).state, "jolt", [
+      S("d0"),
+    ]).state;
+    expect(b2.sides.attacker.rulesUsed).toEqual([]);
+  });
+
+  rule("cast-fires-up", "The Odd Cufflink: every spell", () => {
+    const s0 = withRules(board(), "attacker", ["cast-fires-up"]);
+    const s1 = cast(s0, "nettle", [S("d0")]).state;
+    expect(cond(s1, "a0", "fired-up")).toMatchObject({ size: 3, clock: 2 });
+  });
+
+  rule("spell-damage-30", "Leaky Bucket: 30% more", () => {
+    const base = patch(board(), "d0", { count: 60, initialCount: 60 });
+    const x = hpLost(base, cast(base, "jolt", [S("d0")]).state, "d0");
+    const wet = withRules(base, "attacker", ["spell-damage-30"]);
+    expect(hpLost(wet, cast(wet, "jolt", [S("d0")]).state, "d0")).toBe(
+      Math.floor(x * 1.3),
+    );
+    // Not the enemy's own effects on us.
+    const foe = withRules(base, "defender", ["spell-damage-30"]);
+    expect(hpLost(foe, cast(foe, "jolt", [S("d0")]).state, "d0")).toBe(x);
   });
 
   rule("first-scroll-free", "Packrat 3: the first scroll is free", () => {
@@ -188,46 +217,6 @@ describe("casting rules", () => {
     expect(
       actionError(s2, castAction(s2, "jolt", [S("d0")], { scroll: true })),
     ).toMatch(/already cast/);
-  });
-
-  rule("opposed-page-discount", "The Glove's Lining: 25% off", () => {
-    const base = board();
-    const m = base.sides.attacker.magic!;
-    const s = withRules(
-      {
-        ...base,
-        round: 2,
-        sides: {
-          ...base.sides,
-          attacker: {
-            ...base.sides.attacker,
-            magic: {
-              ...m,
-              casts: [
-                { round: 1, school: "bloom", scroll: false, free: false },
-              ],
-            },
-          },
-        },
-      },
-      "attacker",
-      ["opposed-page-discount"],
-    );
-    // Deadline is Clock tier 4 (14 mana), opposed to Bloom: 11.
-    expect(heroManaCost(s, "attacker", actOf("deadline"), false)).toBe(11);
-    // Jolt is Storm, allied to Bloom: full price.
-    expect(heroManaCost(s, "attacker", actOf("jolt"), false)).toBe(4);
-  });
-
-  rule("opposed-cast-fires-up", "The Odd Cufflink", () => {
-    const s0 = withRules(board(), "attacker", [
-      "second-cast-other-school",
-      "opposed-cast-fires-up",
-    ]);
-    const s1 = cast(s0, "nettle", [S("d0")]).state;
-    expect(kinds(s1, "a0")).not.toContain("fired-up");
-    const s2 = cast(s1, "hush-now", [S("d0")]).state;
-    expect(kinds(s2, "a0")).toContain("fired-up");
   });
 
   rule("unspent-page", "The Unspent Page's page is never spent", () => {
@@ -377,21 +366,30 @@ describe("clock rules", () => {
     expect(kinds(toRound(withClocks([]), 2), "a1")).not.toContain("fired-up");
   });
 
-  rule("own-bane-clocks-frozen", "The Upper Bulb: banes only", () => {
-    const s = toRound(withClocks(["own-bane-clocks-frozen"]), 2);
-    expect(kinds(s, "a1")).toContain("slowed");
-    expect(kinds(s, "a1")).not.toContain("fired-up");
+  rule("banes-1-shorter", "The Upper Bulb: banes end a round sooner", () => {
+    const clock = (rules: string[]): number | null | undefined => {
+      const { d, fx: r } = fx(withRules(board(), "attacker", rules));
+      r.addCondition("a1", { kind: "slowed", size: 2, clock: 3 });
+      return cond(d.toState(), "a1", "slowed")?.clock;
+    };
+    expect(clock([])).toBe(3);
+    expect(clock(["banes-1-shorter"])).toBe(2);
+    // Never to nothing, and never the enemy's.
+    const { d, fx: r } = fx(
+      withRules(board(), "attacker", ["banes-1-shorter"]),
+    );
+    r.addCondition("a1", { kind: "slowed", size: 2, clock: 1 });
+    r.addCondition("d0", { kind: "slowed", size: 2, clock: 3 });
+    expect(cond(d.toState(), "a1", "slowed")?.clock).toBe(1);
+    expect(cond(d.toState(), "d0", "slowed")?.clock).toBe(3);
   });
 
-  rule("strongest-boon-clocks-frozen", "The Lower Bulb", () => {
-    const s0 = patch(withClocks(["strongest-boon-clocks-frozen"]), "a1", {
-      count: 40,
-      initialCount: 40,
-    });
-    const s = toRound(s0, 2);
-    expect(kinds(s, "a1")).toContain("fired-up");
-    expect(kinds(s, "a1")).not.toContain("slowed");
-    expect(kinds(s, "a2")).not.toContain("fired-up");
+  rule("boons-1-longer", "The Lower Bulb: boons last a round more", () => {
+    const { d, fx: r } = fx(withRules(board(), "attacker", ["boons-1-longer"]));
+    r.addCondition("a1", { kind: "fired-up", size: 2, clock: 2 });
+    r.addCondition("d0", { kind: "fired-up", size: 2, clock: 2 });
+    expect(cond(d.toState(), "a1", "fired-up")?.clock).toBe(3);
+    expect(cond(d.toState(), "d0", "fired-up")?.clock).toBe(2);
   });
 });
 
@@ -420,46 +418,9 @@ describe("link rules", () => {
     const s1 = cast(s0, "scapegoat", [S("a1"), S("a2")]).state;
     expect(cond(s1, "a1", "scapegoat")?.clock).toBeNull();
   });
-
-  rule("link-clock-plus-1", "The Quill", () => {
-    const plain = cast(board(), "scapegoat", [S("a1"), S("a2")]).state;
-    const quill = cast(
-      withRules(board(), "attacker", ["link-clock-plus-1"]),
-      "scapegoat",
-      [S("a1"), S("a2")],
-    ).state;
-    expect(cond(quill, "a1", "scapegoat")!.clock).toBe(
-      cond(plain, "a1", "scapegoat")!.clock! + 1,
-    );
-  });
-
-  rule("scapegoat-no-backlash", "The Blotter", () => {
-    const linked = (rules: string[]): BattleState =>
-      withRules(
-        withConditions(patch(board(), "a2", { count: 1 }), "a1", [
-          { kind: "scapegoat", link: "a2", clock: 3 },
-        ]),
-        "attacker",
-        rules,
-      );
-    const hit = (s: BattleState): number => {
-      const { d, fx: r } = fx(s);
-      r.harm("a1", 40);
-      return totalHp(stack(s, "a1")) - totalHp(d.get("a1"));
-    };
-    expect(hit(linked([]))).toBe(30);
-    expect(hit(linked(["scapegoat-no-backlash"]))).toBe(0);
-  });
 });
 
 describe("ground and remains rules", () => {
-  rule("remains-any-owner", "Sexton's Spade", () => {
-    const s = board();
-    expect(remainsQualify(s, "attacker", "defender")).toBe(false);
-    const spade = withRules(s, "attacker", ["remains-any-owner"]);
-    expect(remainsQualify(spade, "attacker", "defender")).toBe(true);
-  });
-
   rule("gleaner", "using remains returns 2 mana", () => {
     const withCorpse = (s: BattleState): BattleState => ({
       ...s,
@@ -839,12 +800,6 @@ describe("condition-kind rules", () => {
     ).toBe(15);
   });
 
-  rule("gardeners-apron", "Mending's heal venoms adjacent enemies", () => {
-    const { d } = turnStart(["gardeners-apron"], { kind: "mending", size: 10 });
-    expect(d.get("d0").conditions.map((c) => c.kind)).toContain("venomed");
-    expect(d.get("d1").conditions.map((c) => c.kind)).not.toContain("venomed");
-  });
-
   rule("harvest", "Ripening grows by 20", () => {
     const { d } = turnStart(["harvest"], { kind: "ripening", size: 10 });
     expect(
@@ -914,10 +869,6 @@ describe("condition-kind rules", () => {
     expect(thorns([]).kinds).not.toContain("venomed");
   });
 
-  rule("hedge-clipper-shears", "Thorned's Harm slows the striker", () => {
-    expect(thorns(["hedge-clipper-shears"]).kinds).toContain("slowed");
-  });
-
   rule("burr", "Thorned answers shots", () => {
     expect(thorns([], "shot").lost).toBe(0);
     expect(thorns(["burr"], "shot").lost).toBeGreaterThan(0);
@@ -945,20 +896,6 @@ describe("condition-kind rules", () => {
       )?.amount;
     expect(mod(s)).toBeUndefined();
     expect(mod(withRules(s, "attacker", ["quickstep"]))).toBe(4);
-  });
-
-  rule("metronome-spurs", "a Quickened stack's Strike slows", () => {
-    const s = withRules(
-      withConditions(board(), "a1", [{ kind: "quickened", size: 2 }]),
-      "attacker",
-      ["metronome-spurs"],
-    );
-    const { d, fx: r } = fx(patch(s, "d0", { count: 200, initialCount: 200 }));
-    r.strikeKind("a1", "d0", "melee", 0);
-    r.resolveReactions();
-    expect(d.get("d0").conditions.find((c) => c.kind === "slowed")?.size).toBe(
-      1,
-    );
   });
 
   rule("flypaper-ribbon", "a stack's first retaliation sticks", () => {
@@ -997,32 +934,6 @@ describe("condition-kind rules", () => {
     ).toBe(true);
   });
 
-  rule(
-    "pocket-boiler",
-    "a stack that Defends gains Steam, to at most 3",
-    () => {
-      const s0 = board();
-      const id = s0.activeStackId as StackId;
-      const side = stack(s0, id).side;
-      const s = withRules(s0, side, ["pocket-boiler"]);
-      const after = applyAction(s, { type: "defend", stackId: id }).state;
-      expect(cond(after, id, "steam")).toMatchObject({ size: 1, clock: null });
-      // It grows by 1 and stops at 3.
-      const fed = withRules(
-        withConditions(s0, id, [
-          { kind: "steam", size: 3, maxSize: 3, clock: null },
-        ]),
-        side,
-        ["pocket-boiler"],
-      );
-      const top = applyAction(fed, { type: "defend", stackId: id }).state;
-      expect(cond(top, id, "steam")?.size).toBe(3);
-      // Without the rule, a plain Defend.
-      const plain = applyAction(s0, { type: "defend", stackId: id }).state;
-      expect(cond(plain, id, "steam")).toBeUndefined();
-    },
-  );
-
   rule("scalding", "spent Steam leaves Burning of 5 x its size", () => {
     const s = withRules(
       withConditions(board(), "a1", [
@@ -1058,19 +969,6 @@ describe("condition-kind rules", () => {
     expect(totalHp(stack(s, "d0")) - totalHp(d.get("d0"))).toBe(10);
   });
 
-  rule("bailiffs-greatcoat", "an enemy's Reckoning heals your weakest", () => {
-    const s = withRules(
-      withConditions(patch(board(), "a2", { count: 2 }), "d0", [
-        { kind: "reckoning", size: 20 },
-      ]),
-      "attacker",
-      ["bailiffs-greatcoat"],
-    );
-    const { d, fx: r } = fx(s);
-    r.expire("d0", cond(s, "d0", "reckoning")!.uid);
-    expect(totalHp(d.get("a2")) - totalHp(stack(s, "a2"))).toBe(20);
-  });
-
   rule(
     "blaze-of-glory",
     "Fired Up expiring sets adjacent enemies alight",
@@ -1090,33 +988,6 @@ describe("condition-kind rules", () => {
       );
     },
   );
-
-  rule("lightning-rod", "Warded's prevented Harm strikes back", () => {
-    const s = withRules(
-      withConditions(board(), "a1", [{ kind: "warded", size: 30 }]),
-      "attacker",
-      ["lightning-rod"],
-    );
-    const { d, fx: r } = fx(s);
-    r.harm("a1", 40);
-    r.resolveReactions();
-    expect(totalHp(stack(s, "d0")) - totalHp(d.get("d0"))).toBe(12);
-  });
-
-  rule("whetstone-pendant", "a Fired Up kill gives Heartened", () => {
-    const s = withRules(
-      withConditions(patch(board(), "d0", { count: 1 }), "a1", [
-        { kind: "fired-up", size: 2 },
-      ]),
-      "attacker",
-      ["whetstone-pendant"],
-    );
-    const { d, fx: r } = fx(s);
-    r.strikeKind("a1", "d0", "melee", 0);
-    r.resolveReactions();
-    expect(d.get("d0").count).toBe(0);
-    expect(d.get("a1").conditions.map((c) => c.kind)).toContain("heartened");
-  });
 });
 
 describe("profile switches (adventure to battle)", () => {

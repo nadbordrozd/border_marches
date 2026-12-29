@@ -117,6 +117,8 @@ export interface HeroState {
    * divisible by 3) its feat draft (RULES_V2 3.3).
    */
   levelUpStep: "skill" | "feat";
+  /** The day it last rang the Town Bell (town-bell.ts); absent: never. */
+  bellDay?: number;
   /** The next offer or draft is redrawn once (Elixir of Hindsight). */
   redraw: boolean;
   /**
@@ -403,7 +405,7 @@ export type GameEvent =
       x: number;
       y: number;
       /** What carried the hero (absent: a waystone). */
-      via?: "tow-line" | "whirlpool" | "ferry-landing";
+      via?: "tow-line" | "whirlpool" | "ferry-landing" | "town-bell";
     }
   /** A dig: what was found (null: nothing). */
   | { type: "dug"; heroId: string; found: string | null }
@@ -501,6 +503,17 @@ export type GameEvent =
       artifacts: string[];
     }
   | { type: "turn"; player: number }
+  /**
+   * After a battle won (aftermath.ts): creatures back, Skeletons raised,
+   * gold taken. The battle's result window has shown it.
+   */
+  | {
+      type: "battle-aftermath";
+      heroId: string;
+      back: number;
+      raised: number;
+      gold: number;
+    }
   /** Loot Pile: gold for a battle won. */
   | { type: "loot"; player: number; gold: number }
   /** A Drill flag gained (ECONOMY 6.3). */
@@ -564,6 +577,7 @@ export type CommandError =
   | "site-used"
   | "locked"
   | "no-dig"
+  | "no-bell"
   | "landlocked";
 
 /** A choice a site offers (useSite). */

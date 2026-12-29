@@ -18,9 +18,8 @@
  *   hurt=a0:60,a1:999   those stacks start with that much damage taken (a
  *                  fallen one leaves its remains)
  *   book=1         open the spellbook once the field is on screen
- *   items=1        the hero wears every item-act artifact (Tinderbox, Cider
- *                  Flask, The Bellhop's Cap, A Pinch of Sand) and its
- *                  strongest stack starts Ripening 20 (the Flask's target)
+ *   items=1        the hero wears every item-act artifact (Cider Flask, The
+ *                  Bellhop's Cap, A Pinch of Sand, the Conch)
  *   auto=1         auto-resolve: AI on both sides, straight to the result
  *   speed=1|2|4    animation speed
  *   terrain=jungle battle ground
@@ -70,7 +69,7 @@ import type {
 } from "../../core/battle/index.ts";
 import { casterOf, registerCreatureCaster } from "../../core/battle/index.ts";
 import { factionSpells, registerSpells } from "../../core/magic/index.ts";
-import { ITEM_ACT_IDS, startRuleRefs } from "../../core/battle/hero-effects.ts";
+import { ITEM_ACT_IDS } from "../../core/battle/hero-effects.ts";
 
 const CREATURE_STUB = {
   id: "",
@@ -563,21 +562,6 @@ export function startBattleDebug(route: Route): void {
           attacker: {
             ...base.attacker,
             hero: { ...base.attacker.hero, itemActs: ITEM_ACT_IDS },
-            startRules: [
-              ...(base.attacker.startRules ?? []),
-              ...startRuleRefs([
-                {
-                  rule: {
-                    side: "own",
-                    selector: "strongest",
-                    condition: "ripening",
-                    size: 20,
-                    clock: 4,
-                  },
-                  source: "Late-Harvest Cordial",
-                },
-              ]),
-            ],
           },
         }
       : base;

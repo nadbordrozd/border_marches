@@ -55,16 +55,17 @@ import {
   heroCastError,
   heroCastPower,
   heroManaCost,
-  schoolRelation,
+  TINDERBOX_RULE,
   secondCastError,
+  takesTinderbox,
 } from "./magic.ts";
 import { adjacentStacks, hasRule, otherSide, strongestOf } from "./rules.ts";
 import { isMoat, isStanding, siegePiece } from "./siege.ts";
 import { siegeRoundStart } from "./siege-round.ts";
-import { stoke } from "./steam.ts";
 import type { Acting } from "./resolve.ts";
 import type {
   CastInfo,
+  EffectRef,
   JsonValue,
   ActTarget,
   AttackAction,
@@ -750,14 +751,8 @@ function endRound(d: Draft, fx: Resolver): void {
   fx.resolveReactions();
   if (checkWinner(d)) return;
   // 3. Clocks tick: conditions in field order and list order, then ground.
-  // The Hourglass and its bulbs stop clocks on a side's stacks (Holds
-  // always tick).
+  // The Hourglass stops clocks on a side's stacks (Holds always tick).
   d.beginStep();
-  const strongest = new Set(
-    (["attacker", "defender"] as const).flatMap((side) =>
-      strongestOf(d.stacks, side, 1).map((x) => x.id),
-    ),
-  );
   for (const s of d.stacks.slice()) {
     if (!fx.isAlive(s.id)) continue;
     for (const c of d.get(s.id).conditions) {
@@ -765,14 +760,7 @@ function endRound(d: Draft, fx: Resolver): void {
       const cur = d.get(s.id).conditions.find((x) => x.uid === c.uid);
       if (!cur) continue;
       const side = d.get(s.id).side;
-      const stopped =
-        !cur.hold &&
-        (hasRule(d, side, "own-clocks-frozen") ||
-          (cur.polarity === "bane" &&
-            hasRule(d, side, "own-bane-clocks-frozen")) ||
-          (cur.polarity === "boon" &&
-            strongest.has(s.id) &&
-            hasRule(d, side, "strongest-boon-clocks-frozen")));
+      const stopped = !cur.hold && hasRule(d, side, "own-clocks-frozen");
       const next = {
         ...cur,
         roundsBorne: cur.roundsBorne + 1,
@@ -807,6 +795,15 @@ function endRound(d: Draft, fx: Resolver): void {
   if (d.round >= roundLimitOf(d)) finish(d, roundLimitWinner(d), "roundLimit");
 }
 
+/** The event rule of what an artifact itself does on the board. */
+export const ARTIFACT_RULE = "artifact:";
+
+/** The artifact's name a round-start rule carries in its arguments. */
+function roundRuleSource(ref: EffectRef): string {
+  const args = ref.args as { readonly source?: unknown } | undefined;
+  return typeof args?.source === "string" ? args.source : ref.id;
+}
+
 function startRound(d: Draft, fx: Resolver, round: number): void {
   d.round = round;
   for (const s of d.stacks) {
@@ -828,6 +825,18 @@ function startRound(d: Draft, fx: Resolver, round: number): void {
   if (checkWinner(d)) return;
   fx.fireScheduled("start");
   if (d.winner !== null) return;
+  // Artifacts that act every round (Watering Can, Lightning Rod).
+  for (const side of ["attacker", "defender"] as const) {
+    for (const ref of d.sides[side].roundRules ?? []) {
+      const source = roundRuleSource(ref);
+      d.beginStep();
+      d.within(null, `${ARTIFACT_RULE}${source}`, () =>
+        effect(ref.id)(fx, ref.args, { side, source }),
+      );
+      fx.resolveReactions();
+      if (checkWinner(d)) return;
+    }
+  }
   d.queue = d.stacks
     .filter(isAlive)
     .sort(compareTurnOrder)
@@ -875,6 +884,20 @@ export function turnOrder(state: BattleState): StackId[] {
 }
 
 /**
+ * The active stack's turn is over: it leaves the round's order, unless this
+ * was an extra turn taken before its own.
+ */
+function endOfTurn(d: Draft, id: StackId): void {
+  d.activeStackId = null;
+  if (d.get(id).turnStillDue === true) {
+    d.update(id, { turnStillDue: false });
+    return;
+  }
+  d.queue = d.queue.filter((x) => x !== id);
+  d.waiting = d.waiting.filter((x) => x !== id);
+}
+
+/**
  * Turn start (1.6 step 3.1): ground, conditions, abilities. Returns false
  * when the turn is skipped (dead, Frozen or Asleep).
  */
@@ -886,6 +909,8 @@ function beginTurn(
 ): boolean {
   d.activeStackId = id;
   d.emit({ type: "turnStart", stackId: id });
+  if (extra && (d.queue.includes(id) || d.waiting.includes(id)))
+    d.update(id, { turnStillDue: true });
   const s = d.get(id);
   // The run's start (FACTION_LOST_WORLD 3): where it stands as each of
   // its turns begins (a Wait's later turn and an extra turn too).
@@ -928,11 +953,16 @@ function beginTurn(
   const held = d
     .get(id)
     .conditions.find((c) => conditionKind(c.kind).cannotAct);
-  if (held) {
-    d.emit({ type: "turnSkipped", stackId: id, condition: held.kind });
-    d.queue = d.queue.filter((x) => x !== id);
-    d.waiting = d.waiting.filter((x) => x !== id);
-    d.activeStackId = null;
+  // Winter's Pocket Watch: it misses this turn.
+  const late = d.get(id).missesTurn === true;
+  if (held !== undefined || late) {
+    if (late) d.update(id, { missesTurn: false });
+    d.emit({
+      type: "turnSkipped",
+      stackId: id,
+      condition: held?.kind ?? null,
+    });
+    endOfTurn(d, id);
     return false;
   }
   return true;
@@ -1271,9 +1301,9 @@ export function applyAction(
         scroll &&
         hasRule(d, side, "first-scroll-free") &&
         fx.useRule(side, "first-scroll-free");
-      const previousPage = [...(magic?.casts ?? [])]
-        .reverse()
-        .find((c) => !c.scroll);
+      // Tinderbox: the round's second cast no other rule allows uses it up.
+      if (def.kind === "cast" && !free && takesTinderbox(d, side, def))
+        fx.useRule(side, TINDERBOX_RULE);
       if (def.kind === "cast") {
         const power = magic ? heroCastPower(magic, def, scroll) : 0;
         const mana = magic ? heroManaCost(d, side, def, scroll) : 0;
@@ -1391,9 +1421,6 @@ export function applyAction(
         afterHeroAct(d, fx, idx, before, action.targets, {
           side,
           kind: def.kind,
-          school: def.school ?? null,
-          scroll,
-          previousPageSchool: previousPage?.school ?? null,
         });
         fx.resolveReactions();
       } finally {
@@ -1414,18 +1441,13 @@ export function applyAction(
     case "defend": {
       d.update(id, { defending: true });
       d.emit({ type: "defend", stackId: id });
-      // Rules on Defending: Stoke (FACTION_DWARVES 3), and the Pocket
-      // Boiler (5.2) for a stack that does not Stoke already.
+      // Rules on Defending: Stoke (FACTION_DWARVES 3).
       const s = d.get(id);
-      let stoked = false;
       for (const a of s.creature.abilities) {
         const def = ability(a);
         if (!def.onDefend || !fx.isAlive(id)) continue;
-        stoked = true;
         d.within(null, `ability:${a}`, () => def.onDefend?.(fx, id));
       }
-      if (!stoked && hasRule(d, s.side, "pocket-boiler"))
-        d.within(null, "pocket-boiler", () => stoke(fx, id));
       break;
     }
     case "move": {
@@ -1537,9 +1559,7 @@ export function applyAction(
       });
     }
   }
-  d.queue = d.queue.filter((x) => x !== id);
-  d.waiting = d.waiting.filter((x) => x !== id);
-  d.activeStackId = null;
+  endOfTurn(d, id);
   advance(d, fx);
   return { state: d.toState(), events: d.events };
 }
@@ -1704,9 +1724,9 @@ function graveKeeps(
 /**
  * Rules that act after a hero act resolves: Spillover (the side's first
  * bane on an enemy each battle spills to the strongest enemy stack next to
- * it, never to the caster's own), The Odd Cufflink (a page
- * opposed to the previous page fires up the strongest stack) and Drill
- * Sergeant (own stacks a Command chooses, moves or makes Strike).
+ * it, never to the caster's own), The Odd Cufflink (every cast fires up the
+ * strongest stack) and Drill Sergeant (own stacks a Command chooses, moves
+ * or makes Strike).
  */
 function afterHeroAct(
   d: Draft,
@@ -1717,9 +1737,6 @@ function afterHeroAct(
   info: {
     readonly side: BattleSide;
     readonly kind: string;
-    readonly school: string | null;
-    readonly scroll: boolean;
-    readonly previousPageSchool: string | null;
   },
 ): void {
   const { side } = info;
@@ -1767,15 +1784,7 @@ function afterHeroAct(
       }
     }
   }
-  if (
-    info.kind === "cast" &&
-    !info.scroll &&
-    info.school !== null &&
-    info.previousPageSchool !== null &&
-    hasRule(d, side, "opposed-cast-fires-up") &&
-    schoolRelation(info.previousPageSchool as never, info.school as never) ===
-      "opposed"
-  ) {
+  if (info.kind === "cast" && hasRule(d, side, "cast-fires-up")) {
     const top = strongestOf(d.stacks, side, 1)[0];
     if (top !== undefined)
       d.within(idx, "the-odd-cufflink", () =>

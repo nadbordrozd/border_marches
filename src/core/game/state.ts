@@ -8,6 +8,7 @@ import {
 } from "../../data/factions.ts";
 import { getCreature } from "../../data/creatures.ts";
 import { ARMY_SLOTS, TOWN_SIGHT } from "../../data/hero.ts";
+import { growthPercent } from "./effects.ts";
 import { heroSight } from "./naval.ts";
 import { HOLD_SIEGE_LEVEL } from "../../data/neutrals.ts";
 import type { BuildingDef, BuildingId, CreatureId } from "../../data/types.ts";
@@ -216,6 +217,17 @@ export function dwellingGrowth(town: TownState, creature: CreatureId): number {
       growth += def.growthExtra.amount;
   }
   return growth;
+}
+
+/**
+ * Weekly growth, in percent, that the player's heroes on the map add in all
+ * its towns (Recruiting Poster); two posters do not add up.
+ */
+export function playerGrowthPercent(state: GameState, player: number): number {
+  return heroesOf(state, player).reduce(
+    (n, h) => Math.max(n, growthPercent(h)),
+    0,
+  );
 }
 
 /**

@@ -2,8 +2,12 @@
  * Artifacts and consumables (CONTENT_ARTIFACTS.md, RULES_V2 section 4):
  * all 80 catalogue kinds (30 Trinkets, 20 Wonders, 6 cursed Wonders, 12
  * Marvel pieces, 12 consumables) and the 4 assembled Marvels, the two
- * faction Wonders, and the naval layer's eight sea artifacts (NAVAL.md
- * 7.4, `naval: true`: drawn only on naval maps).
+ * faction Wonders, the six Wonders of the map (bead bzc.307), and the
+ * naval layer's eight sea artifacts (NAVAL.md 7.4, `naval: true`: drawn
+ * only on naval maps).
+ *
+ * A Wonder's or piece's text is one plain sentence with its numbers and no
+ * condition name, and it does something strong found alone (bzc.307).
  *
  * Ids are the catalogue names in kebab case (src/assets/icons.ts
  * `contentId`), and each row carries its gold value: map placement and
@@ -11,7 +15,8 @@
  *
  * A worn artifact's `effects` apply to its hero (src/data/effects.ts
  * kinds): stat modifiers (form 1), battle-start rules (form 2), reactions
- * and rule switches (forms 3 and 5, as `switch` ids the grammar reads). An
+ * and rule switches (forms 3 and 5, as `switch` ids the grammar reads),
+ * rules of every battle round and of a battle won. An
  * item act (form 4) names a battle act of kind "item" registered in
  * src/core/battle/hero-effects.ts. Consumables have no slot and a `use`.
  *
@@ -451,23 +456,23 @@ const ROWS: ArtifactDef[] = [
     "Winter's Pocket Watch",
     "pocket",
     6000,
-    "In each battle, the fastest enemy stack starts Frozen for 1 round.",
-    [start("enemy", "fastest", "frozen", 1)],
+    "The fastest enemy stack misses its turn in the first round of every battle.",
+    [{ kind: "fastest-enemy-late" }],
   ),
   wonder(
     "sextons-spade",
     "Sexton's Spade",
     "weapon",
     5000,
-    "Everything of yours that uses remains can use any stack's remains, friend's or foe's.",
-    [sw("remains-any-owner")],
+    "After a battle you win, Skeletons worth a tenth of the health of everything that died on both sides join your army.",
+    [{ kind: "raise-skeletons", percent: 10 }],
   ),
   wonder(
     "the-bellhops-cap",
     "The Bellhop's Cap",
     "head",
     6000,
-    "Item act: pick one of your stacks. Move a condition from a stack next to it onto another stack next to it, if that stack can take it.",
+    "Once a battle, move one of your stacks to any free hex.",
     [],
     { itemActs: ["the-bellhops-cap"] },
   ),
@@ -476,48 +481,47 @@ const ROWS: ArtifactDef[] = [
     "Tinderbox",
     "pocket",
     5000,
-    "Item act: get your Fuel back, so you can Fuel a second time this battle.",
-    [],
-    { itemActs: ["tinderbox"] },
+    "Once a battle, your hero may cast a second spell in the same round.",
+    [sw("second-cast-once")],
   ),
   wonder(
     "watering-can",
     "Watering Can",
     "pocket",
     4000,
-    "In each battle, your weakest stack starts Mending 12 for 4 rounds.",
-    [start("own", "weakest", "mending", 4, { size: 12 })],
+    "At the start of every battle round your most wounded stack heals 25 HP, bringing back its dead.",
+    [{ kind: "round-start", rule: { act: "heal", amount: 25 } }],
   ),
   wonder(
     "gardeners-apron",
     "Gardener's Apron",
     "torso",
     4000,
-    "When Mending heals one of your stacks, every enemy stack next to it gains Venomed 2 for 2 rounds.",
-    [sw("gardeners-apron")],
+    "After a battle you win, a quarter of the creatures you lost come back.",
+    [{ kind: "losses-return", percent: 25 }],
   ),
   wonder(
     "thornmail-vest",
     "Thornmail Vest",
     "torso",
     5000,
-    "In every battle, your strongest stack is Thorned 12 throughout.",
-    [start("own", "strongest", "thorned", null, { size: 12 })],
+    "An enemy that hits any of your stacks in melee takes 10 damage each time.",
+    [start("own", "all", "thorned", null, { size: 10 })],
   ),
   wonder(
     "hedge-clipper-shears",
     "Hedge-Clipper Shears",
     "weapon",
     4000,
-    "When Thorned on your stack deals Harm, the attacker gains Slowed 2 for 2 rounds.",
-    [sw("hedge-clipper-shears")],
+    "Every enemy stack moves 1 hex less in battle.",
+    [{ kind: "stack-stats", speed: -1, side: "enemy" }],
   ),
   wonder(
     "cider-flask",
     "Cider Flask",
     "pocket",
     4000,
-    "Item act: end Ripening on one of your stacks. It heals 3 HP for each point of Ripening, reviving.",
+    "Once a battle, one of your stacks heals 150 HP, bringing back its dead.",
     [],
     { itemActs: ["cider-flask"] },
   ),
@@ -526,11 +530,16 @@ const ROWS: ArtifactDef[] = [
     "Notary's Seal",
     "ring",
     5000,
-    "In each battle, your strongest stack starts with a Scapegoat link to your weakest stack for 3 rounds: damage to it is taken by the weakest.",
+    "Your strongest stack takes half damage from attacks in the first 2 rounds of every battle.",
     [
-      start("own", "strongest", "scapegoat", 3, {
-        linkTo: { side: "own", selector: "weakest" },
-      }),
+      {
+        kind: "strike-percent",
+        strike: "all",
+        direction: "taken",
+        percent: -50,
+        strongest: true,
+        rounds: 2,
+      },
     ],
   ),
   wonder(
@@ -538,55 +547,55 @@ const ROWS: ArtifactDef[] = [
     "Umbrella of State",
     "shield",
     5000,
-    "In each battle, every stack of yours starts Warded 30 for 3 rounds.",
-    [start("own", "all", "warded", 3, { size: 30 })],
+    "All your stacks take 30% less damage from spells, all battle.",
+    [start("own", "all", "warded", null, { size: 30 })],
   ),
   wonder(
     "lightning-rod",
     "Lightning Rod",
     "weapon",
     5000,
-    "When Warded saves your stack from Harm, the nearest enemy stack takes the Harm that was saved.",
-    [sw("lightning-rod")],
+    "At the start of every battle round lightning deals 20 damage, and 5 more per hero level, to the strongest enemy stack.",
+    [{ kind: "round-start", rule: { act: "strike", amount: 20, perLevel: 5 } }],
   ),
   wonder(
     "pressed-olive-branch",
     "Pressed Olive Branch",
     "neck",
     4000,
-    "In each battle, the strongest enemy stack starts Mollified 30 for 2 rounds.",
-    [start("enemy", "strongest", "mollified", 2, { size: 30 })],
+    "The strongest enemy stack deals 30% less damage, all battle.",
+    [start("enemy", "strongest", "mollified", null, { size: 30 })],
   ),
   wonder(
     "drum-majors-baton",
     "Drum Major's Baton",
     "weapon",
     4000,
-    "In each battle, your two slowest stacks start Quickened 2 for 3 rounds.",
-    [start("own", "slowest", "quickened", 3, { size: 2, count: 2 })],
+    "All your stacks move 1 hex further in battle.",
+    [{ kind: "stack-stats", speed: 1 }],
   ),
   wonder(
     "metronome-spurs",
     "Metronome Spurs",
     "feet",
     4000,
-    "When a Quickened stack of yours Strikes, its target gains Slowed 1 for 2 rounds.",
-    [sw("metronome-spurs")],
+    "All your stacks act before the enemy in the first round of every battle.",
+    [start("own", "all", "hastened", 1)],
   ),
   wonder(
     "bailiffs-greatcoat",
     "Bailiff's Greatcoat",
     "cloak",
     5000,
-    "When a Reckoning falls due on an enemy stack, your weakest stack heals that much HP, reviving.",
-    [sw("bailiffs-greatcoat")],
+    "After every battle you win you collect 500 gold, and 100 more per hero level.",
+    [{ kind: "battle-gold", amount: 500, perLevel: 100 }],
   ),
   wonder(
     "felt-slippers-of-the-night-shift",
     "Felt Slippers of the Night Shift",
     "feet",
     4000,
-    "In each battle, the strongest enemy shooter starts Hushed for 2 rounds: it cannot shoot.",
+    "The strongest enemy shooter cannot shoot in the first 2 rounds of every battle.",
     [start("enemy", "strongest-shooter", "hushed", 2)],
   ),
   wonder(
@@ -594,29 +603,32 @@ const ROWS: ArtifactDef[] = [
     "Bloodstone Ring",
     "ring",
     5000,
-    "In each battle, the strongest enemy stack starts Leeched 10 for 3 rounds, linked to your weakest stack: each turn it takes 10 Harm and yours heals 10.",
-    [
-      start("enemy", "strongest", "leeched", 3, {
-        size: 10,
-        linkTo: { side: "own", selector: "weakest" },
-      }),
-    ],
+    "Your strongest stack heals a quarter of the damage it deals, bringing back its dead.",
+    [{ kind: "strongest-drains", percent: 25 }],
   ),
   wonder(
     "leaky-bucket",
     "Leaky Bucket",
     "head",
     4000,
-    "In each battle, the strongest enemy stack starts Drenched 50 for 3 rounds.",
-    [start("enemy", "strongest", "drenched", 3, { size: 50 })],
+    "Your damage spells deal 30% more damage.",
+    [sw("spell-damage-30")],
   ),
   wonder(
     "whetstone-pendant",
     "Whetstone Pendant",
     "neck",
     6000,
-    "When a Fired Up stack of yours kills a whole stack, it becomes Heartened for 1 round.",
-    [sw("whetstone-pendant")],
+    "Your strongest stack deals 25% more damage.",
+    [
+      {
+        kind: "strike-percent",
+        strike: "all",
+        direction: "dealt",
+        percent: 25,
+        strongest: true,
+      },
+    ],
   ),
   // FACTION_CANDY 5.2: a maker of Stuck outside the Candy Kingdom.
   wonder(
@@ -624,17 +636,130 @@ const ROWS: ArtifactDef[] = [
     "Flypaper Ribbon",
     "pocket",
     4000,
-    "The first time each of your stacks retaliates in a battle, the stack it strikes becomes Stuck for 2 rounds.",
+    "The first time each of your stacks strikes back in a battle, the attacker cannot walk for 2 rounds.",
     [sw("flypaper-ribbon")],
   ),
-  // FACTION_DWARVES 5.2: a maker of Steam outside the Deepforge.
+  // FACTION_DWARVES 5.2 (it made Steam until bead bzc.307).
   wonder(
     "pocket-boiler",
     "Pocket Boiler",
     "pocket",
     4000,
-    "Your stacks that Defend also gain Steam 1, or their Steam grows by 1, to at most 3.",
-    [sw("pocket-boiler")],
+    "Your stacks that Defend take half damage from attacks until their next turn.",
+    [
+      {
+        kind: "strike-percent",
+        strike: "all",
+        direction: "taken",
+        percent: -50,
+        defending: true,
+      },
+    ],
+  ),
+
+  // ------------------------------------------------ Wonders of the map (6)
+  // Bead bzc.307: what they do shows on the adventure map.
+  wonder(
+    "the-town-bell",
+    "The Town Bell",
+    "pocket",
+    5000,
+    "Once a day, ring it to bring this hero to your nearest town; it takes all the movement the hero has left.",
+    [{ kind: "town-bell" }],
+  ),
+  wonder(
+    "money-tree-in-a-pot",
+    "Money Tree in a Pot",
+    "pocket",
+    8000,
+    "+500 gold each day while the hero is on the map.",
+    [{ kind: "income", resources: { gold: 500 } }],
+  ),
+  wonder(
+    "quartermasters-wagon-wheel",
+    "Quartermaster's Wagon Wheel",
+    "shield",
+    5000,
+    "+1 wood and +1 ore each day, and +1 essence every second day, while the hero is on the map.",
+    [
+      { kind: "income", resources: { wood: 1, ore: 1 } },
+      { kind: "income", resources: { essence: 1 }, everyDays: 2 },
+    ],
+  ),
+  wonder(
+    "bottomless-teapot",
+    "Bottomless Teapot",
+    "pocket",
+    5000,
+    "This hero starts every day with full mana.",
+    [{ kind: "full-mana" }],
+  ),
+  wonder(
+    "recruiting-poster",
+    "Recruiting Poster",
+    "cloak",
+    5000,
+    "Each new week, every dwelling in your towns grows 10% more creatures, at least 1 more.",
+    [{ kind: "growth-percent", percent: 10 }],
+  ),
+  wonder(
+    "opera-glasses",
+    "Opera Glasses",
+    "head",
+    5000,
+    "This hero sees 5 cells farther, and sees the stats, mana and artifacts of every enemy hero in its sight.",
+    [{ kind: "sight", amount: 5 }, { kind: "reads-heroes" }],
+  ),
+
+  // --------------------------------------------------------- Tomes (6)
+  // Bead bzc.307: one a faction, lending its own spells (MAGIC_V3.md).
+  wonder(
+    "the-royal-hymnal",
+    "The Royal Hymnal",
+    "pocket",
+    5000,
+    "This hero can cast the Realm's own spells of levels 1 to 3, whatever its own faction.",
+    [{ kind: "knows-faction-spells", faction: "humans", maxTier: 3 }],
+  ),
+  wonder(
+    "the-book-of-the-dead-tired",
+    "The Book of the Dead Tired",
+    "pocket",
+    5000,
+    "This hero can cast the Restless' own spells of levels 1 to 3, whatever its own faction.",
+    [{ kind: "knows-faction-spells", faction: "undead", maxTier: 3 }],
+  ),
+  wonder(
+    "loud-noises-volume-one",
+    "Loud Noises, Volume One",
+    "pocket",
+    5000,
+    "This hero can cast the Goblin Horde's own spells of levels 1 to 3, whatever its own faction.",
+    [{ kind: "knows-faction-spells", faction: "goblins", maxTier: 3 }],
+  ),
+  wonder(
+    "grandmothers-cookbook",
+    "Grandmother's Cookbook",
+    "pocket",
+    5000,
+    "This hero can cast the Candy Kingdom's own spells of levels 1 to 3, whatever its own faction.",
+    [{ kind: "knows-faction-spells", faction: "candy", maxTier: 3 }],
+  ),
+  wonder(
+    "the-owners-manual",
+    "The Owner's Manual",
+    "pocket",
+    5000,
+    "This hero can cast the Deepforge's own spells of levels 1 to 3, whatever its own faction.",
+    [{ kind: "knows-faction-spells", faction: "dwarves", maxTier: 3 }],
+  ),
+  wonder(
+    "cave-paintings-portable-edition",
+    "Cave Paintings, Portable Edition",
+    "pocket",
+    5000,
+    "This hero can cast the Lost World's own spells of levels 1 to 3, whatever its own faction.",
+    [{ kind: "knows-faction-spells", faction: "lost-world", maxTier: 3 }],
   ),
 
   // ------------------------------------------------ Cursed Wonders (6)
@@ -643,7 +768,7 @@ const ROWS: ArtifactDef[] = [
     "The Albatross",
     "neck",
     4000,
-    "+4 Attack and +4 Defense. Drawback: in every battle your strongest stack is Jinxed 30 throughout.",
+    "+4 Attack and +4 Defense. Drawback: your strongest stack takes 30% more damage from attacks and cannot strike back.",
     [
       stat("attack", 4),
       stat("defense", 4),
@@ -656,7 +781,7 @@ const ROWS: ArtifactDef[] = [
     "Coat of Embers",
     "cloak",
     4000,
-    "Every stack of yours starts each battle Fired Up 4 for 3 rounds. Drawback: each one also starts Burning 8 for 3 rounds.",
+    "All your stacks have +4 Attack in the first 3 rounds of every battle. Drawback: each of them takes 8 damage a round in those rounds.",
     [
       start("own", "all", "fired-up", 3, { size: 4 }),
       start("own", "all", "burning", 3, { size: 8 }),
@@ -668,7 +793,7 @@ const ROWS: ArtifactDef[] = [
     "IOU Pad",
     "pocket",
     4000,
-    "+3 Power. Drawback: your strongest stack starts each battle with Reckoning 80: it takes 80 Harm after 3 rounds.",
+    "+3 Power. Drawback: your strongest stack takes 80 damage at the end of round 3 of every battle.",
     [stat("power", 3), start("own", "strongest", "reckoning", 3, { size: 80 })],
     { cursed: true },
   ),
@@ -677,7 +802,7 @@ const ROWS: ArtifactDef[] = [
     "Sleeping Cap of the Night Watch",
     "head",
     4000,
-    "+4 Lore and 2 more mana back each day. Drawback: your fastest stack starts each battle Asleep for 2 rounds, however big it is.",
+    "+4 Lore and 2 more mana back each day. Drawback: your fastest stack sleeps through the first 2 rounds of every battle, unless something damages it.",
     [
       stat("lore", 4),
       { kind: "mana-regen", amount: 2 },
@@ -690,7 +815,7 @@ const ROWS: ArtifactDef[] = [
     "Ball and Chain",
     "feet",
     4000,
-    "+5 Defense. Drawback: every stack of yours starts each battle Delayed for 2 rounds.",
+    "+5 Defense. Drawback: all your stacks act after the enemy and cannot wait in the first 2 rounds of every battle.",
     [stat("defense", 5), start("own", "all", "delayed", 2)],
     { cursed: true },
   ),
@@ -699,7 +824,7 @@ const ROWS: ArtifactDef[] = [
     "The Thirteenth Chime",
     "ring",
     4000,
-    "+3 Power and +3 Lore. Drawback: your two strongest stacks start each battle Shaken for 3 rounds.",
+    "+3 Power and +3 Lore. Drawback: your 2 strongest stacks act last and cannot wait in the first 3 rounds of every battle.",
     [
       stat("power", 3),
       stat("lore", 3),
@@ -713,7 +838,7 @@ const ROWS: ArtifactDef[] = [
     "the-second-left-glove",
     "The Second Left Glove",
     "ring",
-    "+4 Power and +4 Lore, and your hero may cast two pages every round if the second is of a different school from the first.",
+    "+4 Power and +4 Lore, and your hero may cast two spells every round if they are of different schools.",
     [stat("power", 4), stat("lore", 4), sw("second-cast-other-school")],
     ["the-gloves-thumb", "the-gloves-lining", "the-odd-cufflink"],
   ),
@@ -722,30 +847,30 @@ const ROWS: ArtifactDef[] = [
     "The Glove's Thumb",
     "ring",
     "the-second-left-glove",
-    "In round 1 your hero may cast two pages, if the second is of a school opposed to the first.",
-    [sw("second-cast-opposed-round-1")],
+    "In round 1 of every battle your hero may cast two spells.",
+    [sw("second-cast-round-1")],
   ),
   piece(
     "the-gloves-lining",
     "The Glove's Lining",
     "cloak",
     "the-second-left-glove",
-    "A page costs 25% less mana if its school is opposed to the school of the page you cast the round before.",
-    [sw("opposed-page-discount")],
+    "Your spells cost 25% less mana.",
+    [{ kind: "mana-cost-percent", percent: -25 }],
   ),
   piece(
     "the-odd-cufflink",
     "The Odd Cufflink",
     "ring",
     "the-second-left-glove",
-    "When you cast a page of a school opposed to your last page this battle, your strongest stack gains Fired Up 3 for 2 rounds.",
-    [sw("opposed-cast-fires-up")],
+    "Whenever your hero casts a spell, your strongest stack gets +3 Attack for 2 rounds.",
+    [sw("cast-fires-up")],
   ),
   marvel(
     "the-hourglass-with-no-bottom",
     "The Hourglass with No Bottom",
     "pocket",
-    "Every stack of yours has +2 Speed and is Hastened all battle, and no condition on your stacks counts down, banes and debts included (Holds still do).",
+    "All your stacks move 2 hexes further and act before the enemy all battle, and no effect on your stacks, good or bad, wears off, except those that stop a stack from acting.",
     [
       { kind: "stack-stats", speed: 2 },
       start("own", "all", "hastened", null),
@@ -759,24 +884,23 @@ const ROWS: ArtifactDef[] = [
     "The Upper Bulb",
     "pocket",
     "the-hourglass-with-no-bottom",
-    "Banes on your stacks never count down, except Holds.",
-    [sw("own-bane-clocks-frozen")],
-    { cursed: true },
+    "Harmful effects on your stacks end 1 round sooner.",
+    [sw("banes-1-shorter")],
   ),
   piece(
     "the-lower-bulb",
     "The Lower Bulb",
     "neck",
     "the-hourglass-with-no-bottom",
-    "Boons on your strongest stack never count down.",
-    [sw("strongest-boon-clocks-frozen")],
+    "Helpful effects on your stacks last 1 round longer.",
+    [sw("boons-1-longer")],
   ),
   piece(
     "a-pinch-of-sand",
     "A Pinch of Sand",
     "pocket",
     "the-hourglass-with-no-bottom",
-    "Item act: pick a condition. It lasts 2 rounds longer if it is a boon on your stack or a bane on an enemy, or 2 rounds shorter otherwise.",
+    "Once a battle, one of your stacks takes an extra turn.",
     [],
     { itemActs: ["a-pinch-of-sand"] },
   ),
@@ -784,8 +908,10 @@ const ROWS: ArtifactDef[] = [
     "treaty-ink",
     "Treaty Ink",
     "pocket",
-    "All battle, damage to your strongest stack goes to the strongest enemy stack (a Scapegoat link), and when a linked stack dies its end jumps to the nearest living stack, friend or foe.",
+    "+3 Power and +3 Lore, and all battle the damage done to your strongest stack hits the strongest enemy stack instead; when either dies, the nearest stack takes its place.",
     [
+      stat("power", 3),
+      stat("lore", 3),
       start("own", "strongest", "scapegoat", null, {
         linkTo: { side: "enemy", selector: "strongest" },
       }),
@@ -798,23 +924,31 @@ const ROWS: ArtifactDef[] = [
     "The Quill",
     "weapon",
     "treaty-ink",
-    "Links your side makes last 1 round longer.",
-    [sw("link-clock-plus-1")],
+    "+2 Power and +2 Lore.",
+    [stat("power", 2), stat("lore", 2)],
   ),
   piece(
     "the-blotter",
     "The Blotter",
     "shield",
     "treaty-ink",
-    "When the far end of a Scapegoat link on your stack dies, the Harm it could not take is not passed back to your stack.",
-    [sw("scapegoat-no-backlash")],
+    "Your strongest stack takes 25% less damage from attacks, all battle.",
+    [
+      {
+        kind: "strike-percent",
+        strike: "all",
+        direction: "taken",
+        percent: -25,
+        strongest: true,
+      },
+    ],
   ),
   piece(
     "the-unsigned-treaty",
     "The Unsigned Treaty",
     "torso",
     "treaty-ink",
-    "In each battle, your strongest stack starts with a Scapegoat link to the strongest enemy stack for 1 round: damage to yours is taken by theirs.",
+    "In the first round of every battle, damage to your strongest stack hits the strongest enemy stack instead.",
     [
       start("own", "strongest", "scapegoat", 1, {
         linkTo: { side: "enemy", selector: "strongest" },
@@ -825,7 +959,7 @@ const ROWS: ArtifactDef[] = [
     "the-unspent-page",
     "The Unspent Page",
     "neck",
-    "+5 Power and +5 Lore, and one page you pick when you put this on is never spent in battle (it still costs mana and the round's cast).",
+    "+5 Power and +5 Lore, and one spell you pick when you put this on can be cast again and again in a battle.",
     [stat("power", 5), stat("lore", 5), sw("unspent-page")],
     ["the-torn-corner", "bookbinders-thread", "the-missing-page"],
   ),
@@ -834,7 +968,7 @@ const ROWS: ArtifactDef[] = [
     "The Torn Corner",
     "pocket",
     "the-unspent-page",
-    "Each of your tier 1 pages can be cast twice a battle.",
+    "Each of your level 1 spells can be cast twice a battle.",
     [sw("tier1-twice")],
   ),
   piece(
@@ -850,7 +984,7 @@ const ROWS: ArtifactDef[] = [
     "The Missing Page",
     "head",
     "the-unspent-page",
-    "+4 Power, but your highest-tier page starts every battle already spent (on a tie, the costliest, then the first in the book).",
+    "+4 Power, but your hero cannot cast its highest-level spell in battle.",
     [stat("power", 4), { kind: "missing-page" }],
   ),
 
@@ -997,7 +1131,7 @@ const ROWS: ArtifactDef[] = [
     "Ship in a Bottle",
     "pocket",
     4500,
-    "Once a day the hero may cast Call the Boat without mana or school rank, at Power at least 2.",
+    "Once a day the hero may cast Call the Boat for free, without knowing it.",
     [{ kind: "free-adventure-spell", spell: "call-the-boat", minPower: 2 }],
     { naval: true },
   ),
@@ -1006,7 +1140,7 @@ const ROWS: ArtifactDef[] = [
     "Ship's Anchor",
     "shield",
     4500,
-    "In each battle, your slowest stack starts Shielded 4 for 3 rounds and Stuck for 2 rounds.",
+    "Your slowest stack has +4 Defense in the first 3 rounds of every battle, but cannot walk in the first 2.",
     [
       start("own", "slowest", "shielded", 3, { size: 4 }),
       start("own", "slowest", "stuck", 2),
@@ -1018,7 +1152,7 @@ const ROWS: ArtifactDef[] = [
     "Conch of the Deep",
     "pocket",
     5000,
-    "Item act: summon Hermit Crabs worth 120 HP (12 crabs) on a free hex; a sea hex is free to them.",
+    "Once a battle, 12 Hermit Crabs join your side on a free hex, on land or at sea.",
     [],
     { itemActs: ["conch-of-the-deep"], naval: true },
   ),
@@ -1027,7 +1161,7 @@ const ROWS: ArtifactDef[] = [
     "Corsair's Cutlass",
     "weapon",
     5000,
-    "In each battle, your fastest stack starts Fired Up 3 and Hastened, both for 2 rounds.",
+    "Your fastest stack has +3 Attack and acts before the enemy in the first 2 rounds of every battle.",
     [
       start("own", "fastest", "fired-up", 2, { size: 3 }),
       start("own", "fastest", "hastened", 2),
@@ -1039,7 +1173,7 @@ const ROWS: ArtifactDef[] = [
     "The Drowned Man's Locket",
     "neck",
     4000,
-    "+15% sea movement and +2 Defense. Drawback: in every battle your strongest stack is Drenched 50 throughout.",
+    "+15% sea movement and +2 Defense. Drawback: your strongest stack takes 50% more damage from spells, all battle.",
     [
       { kind: "sea-movement-percent", percent: 15 },
       stat("defense", 2),
@@ -1099,10 +1233,18 @@ export const DEFERRED_ARTIFACTS: Readonly<Record<string, string>> = {};
 
 /**
  * Artifacts in the catalogue but kept out of the game's loot for now: no
- * generated map, Mystery Bag or gallery page holds them. Empty since the
- * Deepforge's integration bead (bzc.135) let the Pocket Boiler in.
+ * generated map, Mystery Bag or gallery page holds them. A tome waits while
+ * its faction's book lacks some of the six spells of levels 1 to 3, or it
+ * would lend little or nothing; bead bzc.312 releases these five together,
+ * once every book is written (tests/core/game/tomes.test.ts).
  */
-export const HELD_ARTIFACTS: ReadonlySet<string> = new Set<string>();
+export const HELD_ARTIFACTS: ReadonlySet<string> = new Set<string>([
+  "the-book-of-the-dead-tired",
+  "loud-noises-volume-one",
+  "grandmothers-cookbook",
+  "the-owners-manual",
+  "cave-paintings-portable-edition",
+]);
 
 ROWS.push(KEYSTONE);
 
@@ -1174,7 +1316,10 @@ function effectPoints(e: HeroEffect): number | undefined {
     case "sea-movement-percent":
       return per * e.percent;
     case "income":
-      return per * (e.resources.gold ?? 0);
+      // Other resources than gold have no formula.
+      return Object.keys(e.resources).some((r) => r !== "gold")
+        ? undefined
+        : per * (e.resources.gold ?? 0);
     case "terrain-cost":
       return per;
     default:
@@ -1185,11 +1330,13 @@ function effectPoints(e: HeroEffect): number | undefined {
 /**
  * The stat total of a worn artifact (power points of its form-1 effects),
  * or undefined when it also has a battle rule, reaction, rule switch or
- * item act (forms 2-5), which no formula rates.
+ * item act (forms 2-5), which no formula rates, and for a Marvel piece.
  */
 export function statPoints(def: ArtifactDef): number | undefined {
   if (def.kind !== "worn") return undefined;
   if ((def.itemActs?.length ?? 0) > 0) return undefined;
+  // A Marvel piece counts what it is worth towards its Marvel too.
+  if (def.pieceOf !== undefined) return undefined;
   let total = 0;
   for (const e of def.effects) {
     const p = effectPoints(e);
@@ -1289,6 +1436,17 @@ const TIER_OF: Readonly<Record<string, ArtifactTier>> = (() => {
       "leaky-bucket",
       "flypaper-ribbon",
       "pocket-boiler",
+      "the-town-bell",
+      "quartermasters-wagon-wheel",
+      "bottomless-teapot",
+      "recruiting-poster",
+      "opera-glasses",
+      "the-royal-hymnal",
+      "the-book-of-the-dead-tired",
+      "loud-noises-volume-one",
+      "grandmothers-cookbook",
+      "the-owners-manual",
+      "cave-paintings-portable-edition",
       "the-albatross",
       "coat-of-embers",
       "iou-pad",
@@ -1305,6 +1463,7 @@ const TIER_OF: Readonly<Record<string, ArtifactTier>> = (() => {
       "winters-pocket-watch",
       "the-bellhops-cap",
       "whetstone-pendant",
+      "money-tree-in-a-pot",
       "the-second-left-glove",
       "the-gloves-thumb",
       "the-gloves-lining",

@@ -131,7 +131,7 @@ Strike the bearer makes in its next attack, shot or retaliation is x (100 +
   when the stack expects to be hit (the defended, stoked retaliation), and
   for the Commands and abilities that read Steam.
 - Guests in a Deepforge army do not stoke: their Defend is the ordinary one.
-  A guest can still bear Steam (a Bellhop's Carry, the Pocket Boiler).
+  A guest can still bear Steam (a Bellhop's Carry).
 - **Counters are in the grammar.** Set off ends it for Harm to its bearer;
   any Accord or Clock page with a size burns it as Fuel; a Bellhop carries it
   away; shots hit a stoked stack without meeting its retaliation; Jinxed
@@ -247,13 +247,14 @@ Cut by CREATURES_V3: Salvage, Lob and Incendiary Shells.
 
 Steam needs makers and users outside the Deepforge (section 3):
 
-| Kind   | Name              | Slot, value  | Rule                                                                                                             | Kinds                     |
-| ------ | ----------------- | ------------ | ---------------------------------------------------------------------------------------------------------------- | ------------------------- |
-| Wonder | **Pocket Boiler** | Pocket, 4000 | Your stacks that Defend also gain Steam 1, or their Steam grows by 1, to at most 3 (as the Deepforge's Stoke).   | makes Steam               |
-| Feat   | **Scalding**      | -            | When Steam on your stack is spent by a Strike, the stack struck gains Burning of 5 x that Steam's size, clock 2. | uses Steam; makes Burning |
+| Kind   | Name              | Slot, value  | Rule                                                                                                              | Kinds                     |
+| ------ | ----------------- | ------------ | ----------------------------------------------------------------------------------------------------------------- | ------------------------- |
+| Wonder | **Pocket Boiler** | Pocket, 4000 | Your stacks that Defend take half damage from attacks until their next turn (bead bzc.307; it made Steam before). | -                         |
+| Feat   | **Scalding**      | -            | When Steam on your stack is spent by a Strike, the stack struck gains Burning of 5 x that Steam's size, clock 2.  | uses Steam; makes Burning |
 
 Scalding's tags are Stormcalling and Bulwark (CONTENT_HEROES 2). The
-Pocket Boiler gives any army Stoke; in a Deepforge army it is for the guests.
+Pocket Boiler gave any army Stoke until bead bzc.307 made it a shield for
+any stack that Defends.
 
 ## 6. Combos
 
@@ -756,7 +757,7 @@ bzc.125 publishes first.
 | Lob is a shot override with a scheduled effect `dwarves:shell` (bead 1)                                      | As the Bomb: the shot spends its use at once and schedules the landing; the area's side is the Mortars' when it lands; the splash catches the Mortars too if they stand next to the hex; a dud lands silently. `pendingShells(state)` lists the shells in the air for the hex markers, the timeline tile (bead 7) and the AI (bead 6)                                                                                                                               |
 | Spotter does not stack through a `stackKey` on Strike multipliers (bead 1)                                   | Flat modifiers already had one; multipliers now keep the largest of each key                                                                                                                                                                                                                                                                                                                                                                                        |
 | Turret is an ability flag, `pointBlank` (bead 1)                                                             | Read by `canShoot` (an enemy next to it does not stop the shot) and by the Strike maths (no halving in melee)                                                                                                                                                                                                                                                                                                                                                       |
-| Stoke is an ability hook on Defend, `onDefend`; the Pocket Boiler is read in the engine's Defend (bead 1)    | One Defend stokes once: a native with the Pocket Boiler still gains 1, not 2. The feed by 1 is `stoke` in `core/battle/steam.ts`, shared by both                                                                                                                                                                                                                                                                                                                    |
+| Stoke is an ability hook on Defend, `onDefend` (bead 1)                                                      | One Defend stokes once. The feed by 1 is `stoke` in `core/battle/steam.ts`                                                                                                                                                                                                                                                                                                                                                                                          |
 | Salvage's repeat uses go through Patch Up's own check (`repeatByCheck`, bead 1)                              | The engine leaves a once-per-battle ability's repeat to its act, which allows it only with Salvage and a wreck on or next to the Tinkers; the wreck on their hex goes first, then E, SE, SW, W, NW, NE                                                                                                                                                                                                                                                              |
 | The Repair Yard's third adds to Field Surgeon's tenth before rounding (bead 1)                               | Lost x (tenths / 10 + 1/3), rounded down, for each machine stack of the winning hero, attacker or defender                                                                                                                                                                                                                                                                                                                                                          |
 | Until bead 7 the Deepforge stays off maps, the pool, the draft and the gallery (bead 1)                      | `available: false`; its creatures are out of the outpost pool; `HELD_ARTIFACTS` keeps the Pocket Boiler off generated maps, Mystery Bags and the gallery, `HELD_FEATS` keeps Scalding out of the draft and the gallery; bead 7 empties both, so no fingerprint moves now. The town art falls back to the MVP family until bead 4                                                                                                                                    |

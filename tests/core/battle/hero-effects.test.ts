@@ -150,12 +150,11 @@ describe("hero modifiers in battle", () => {
 });
 
 describe("battle-start rules, Morale and item acts", () => {
-  it("Winter's Pocket Watch freezes the fastest enemy stack at deployment", () => {
+  it("Winter's Pocket Watch: the fastest enemy stack misses round 1", () => {
     const state = fight((h) => (h.worn[9] = "winters-pocket-watch"));
-    const frozen = state.stacks.filter((x) =>
-      x.conditions.some((c) => c.kind === "frozen"),
+    expect(state.stacks.filter((x) => x.missesTurn).map((x) => x.side)).toEqual(
+      ["defender"],
     );
-    expect(frozen.map((x) => x.side)).toEqual(["defender"]);
   });
 
   it("the cursed Albatross jinxes the hero's own strongest stack", () => {

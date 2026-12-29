@@ -799,10 +799,13 @@ export class Animator {
       case "turnSkipped": {
         const u = this.unit(e.stackId);
         if (!u) return;
-        this.text(`${conditionKind(e.condition).name}: skips`, "#cfe6ff", {
-          x: u.x,
-          y: u.y - 64,
-        });
+        this.text(
+          e.condition === null
+            ? "Misses its turn"
+            : `${conditionKind(e.condition).name}: skips`,
+          "#cfe6ff",
+          { x: u.x, y: u.y - 64 },
+        );
         if (deco && e.condition === "asleep")
           sparkle(
             this.scene.fx,

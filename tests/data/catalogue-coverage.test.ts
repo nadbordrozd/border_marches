@@ -58,15 +58,17 @@ describe("catalogue coverage", () => {
     }
   });
 
-  it("artifacts: all 80 kinds and 4 Marvels, ids from names, with values", () => {
+  it("artifacts: every kind and Marvel, ids from names, with values", () => {
     // The 84 catalogue kinds, the Candy Kingdom's Flypaper Ribbon
     // (FACTION_CANDY 5.2, icon bead bzc.112), the Deepforge's Pocket Boiler
     // (FACTION_DWARVES 5.2, icon wired in bead bzc.135) and the Keystone, a
     // relic of the map objects (not a catalogue kind) with an icon by its
-    // game id (bead 9is), and the eight sea artifacts (NAVAL 7.4).
-    expect(ids("artifact")).toHaveLength(95);
-    // The 84, the Flypaper Ribbon, the Pocket Boiler and the sea eight.
-    expect(ARTIFACT_LIST.filter((a) => a.kind !== "relic")).toHaveLength(94);
+    // game id (bead 9is), the eight sea artifacts (NAVAL 7.4) and the
+    // six wonders of the map and the six tomes (bead bzc.307).
+    expect(ids("artifact")).toHaveLength(107);
+    // The 84, the Flypaper Ribbon, the Pocket Boiler, the sea eight, the map six
+    // and the six tomes.
+    expect(ARTIFACT_LIST.filter((a) => a.kind !== "relic")).toHaveLength(106);
     const listed = new Set(ids("artifact"));
     for (const a of ARTIFACT_LIST) expect(listed.has(a.id), a.id).toBe(true);
     for (const id of ids("artifact")) {
@@ -85,8 +87,9 @@ describe("catalogue coverage", () => {
       ).length;
     // 30 and three sea Trinkets.
     expect(grade("trinket")).toBe(33);
-    // 20, the Flypaper Ribbon, the Pocket Boiler and four sea Wonders.
-    expect(grade("wonder")).toBe(26);
+    // 20, the Flypaper Ribbon, the Pocket Boiler, four sea Wonders, six of the map
+    // and six tomes.
+    expect(grade("wonder")).toBe(38);
     expect(
       ARTIFACT_LIST.filter(
         (a) =>

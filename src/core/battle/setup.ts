@@ -337,6 +337,9 @@ export function fieldState(setup: BattleSetup): BattleState {
     ...(army.hero !== null && (army.rules ?? []).length > 0
       ? { rules: [...(army.rules ?? [])], rulesUsed: [] }
       : {}),
+    ...((army.roundRules ?? []).length > 0
+      ? { roundRules: [...(army.roundRules ?? [])] }
+      : {}),
     flags: army.flags ?? [],
     ...(army.hero !== null && army.magic
       ? { magic: sideMagicFromSetup(army.magic) }

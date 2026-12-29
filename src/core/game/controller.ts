@@ -38,6 +38,7 @@ import {
 } from "./battle.ts";
 import { chooseLevelUp, levelUpOffer, type LevelUpOffer } from "./hero.ts";
 import { findPath, reachableCells } from "./pathfinding.ts";
+import { ringBell } from "./town-bell.ts";
 import { buyShip } from "./harbour.ts";
 import { dismissHero, hireHero } from "./players.ts";
 import { maxAffordable } from "./resources.ts";
@@ -56,6 +57,8 @@ import type { CommandResult, GameEvent, GameState } from "./types.ts";
 
 /** Everything a player can do on its turn, as data. */
 export type GameAction =
+  /** The Town Bell: to the hero's nearest town. */
+  | { type: "ring-bell"; heroId: string }
   | { type: "move"; heroId: string; path: Array<{ x: number; y: number }> }
   | { type: "build"; townId: string; building: BuildingId }
   /** Buy a ship at a town's Shipyard onto its dock (NAVAL 2.2). */
@@ -123,6 +126,8 @@ export function applyAction(
       return equip(state, action.heroId, action.index, action.slot);
     case "unequip":
       return unequip(state, action.heroId, action.slot);
+    case "ring-bell":
+      return ringBell(state, action.heroId);
     case "use-item":
       return useConsumable(state, action.heroId, action.index);
     case "assemble":

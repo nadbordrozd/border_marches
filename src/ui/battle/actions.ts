@@ -147,9 +147,9 @@ function noTargetReason(
       : "No valid target in place";
   }
   if (kind === "item" && id === "a-pinch-of-sand")
-    return "No valid target (a condition with a clock is needed)";
+    return "No stack of yours can take an extra turn";
   if (kind === "item" && id === "cider-flask")
-    return "No valid target (one of your stacks bearing Ripening is needed)";
+    return "None of your stacks has lost health";
   if (kind === "page" && isBattleSpell(id))
     return spellNoTarget(spellDef(id).target);
   return "No valid target";
@@ -440,16 +440,12 @@ function heroActions(
 
 /**
  * The Defend button: a stack that Stokes (FACTION_DWARVES 3: a Deepforge
- * native, or any stack with the Pocket Boiler) shows it as Stoke, with the
+ * native) shows it as Stoke, with the
  * Steam it would reach.
  */
-function defendLook(
-  state: BattleState,
-  s: BattleStack | null,
-): { label: string; rule: string } {
+function defendLook(s: BattleStack | null): { label: string; rule: string } {
   const plain = "End the turn: +30% Defense until the stack's next turn.";
-  if (s === null || !stokesOnDefend(state, s))
-    return { label: "Defend", rule: plain };
+  if (s === null || !stokesOnDefend(s)) return { label: "Defend", rule: plain };
   const n = steamOf(s);
   return {
     label: "Stoke",
@@ -460,13 +456,9 @@ function defendLook(
   };
 }
 
-function turnActions(
-  state: BattleState,
-  s: BattleStack | null,
-  ctx: BarContext,
-): BarAction[] {
+function turnActions(s: BattleStack | null, ctx: BarContext): BarAction[] {
   const not = ctx.notTurnReason ?? "Not your turn";
-  const defend = defendLook(state, s);
+  const defend = defendLook(s);
   let waitReason: string | null = null;
   if (!ctx.playerTurn) waitReason = not;
   else if (s?.waitedThisRound) waitReason = "Already waited this round";
@@ -539,7 +531,7 @@ export function actionBar(state: BattleState, ctx: BarContext): BarAction[] {
     const cat = catapultBarAction(state, ctx);
     if (cat) out.push(cat);
   }
-  out.push(...turnActions(state, s, ctx));
+  out.push(...turnActions(s, ctx));
   let digit = 1;
   return out.map((a) => ({
     ...a,

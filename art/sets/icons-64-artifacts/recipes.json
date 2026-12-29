@@ -385,6 +385,48 @@
         "collapsible-shovel"
       ],
       "subject": "Subject: one magic item from a hero's backpack, every image this same thing: a small folding camp shovel opened out and lying diagonally from the bottom left to the top right, a short olive green #6b7d3a handle with a round ring grip at its end, a big shiny brass #d4a017 hinge joint in the middle, a small pointed bright steel #c8d4e0 blade with a white shine at the top right, a khaki canvas strap wound round the handle. The brass hinge is big and plain to see."
+    },
+    {
+      "id": "artifacts-aa",
+      "concept": "ARTIFACTS (the-town-bell money-tree-in-a-pot quartermasters-wagon-wheel bottomless-teapot; bead bzc.307)",
+      "width": 64,
+      "height": 64,
+      "seed": 30701,
+      "covers": [
+        "the-town-bell",
+        "money-tree-in-a-pot",
+        "quartermasters-wagon-wheel",
+        "bottomless-teapot"
+      ],
+      "subject": "Subject: one magic item from a hero's backpack, each image a different one of these 4 things, each about equally often: (1) a big shiny brass #e8b923 town bell hanging from a short thick oak wood beam #8a5a2c with two iron straps, its clapper showing below the rim, a red #c0392b pull rope hanging from it; (2) a little round green #4caf50 tree in a fat terracotta #c8703a flower pot, big gold #ffd23f coins growing on it like fruit, one coin lying by the pot; (3) a sturdy wooden wagon wheel #a5692f with eight thick spokes, a dark iron #5d6878 rim and a big brass hub, standing upright and facing the viewer, a small olive green canvas sack tied to it; (4) a fat round blue #3f7fd9 porcelain teapot with white dots and a gold knob on its lid, a curl of glowing pale blue #9fe0ff steam rising from its spout."
+    },
+    {
+      "id": "artifacts-ab",
+      "concept": "ARTIFACTS (recruiting-poster opera-glasses the-royal-hymnal the-book-of-the-dead-tired; bead bzc.307)",
+      "width": 64,
+      "height": 64,
+      "seed": 30702,
+      "covers": [
+        "recruiting-poster",
+        "opera-glasses",
+        "the-royal-hymnal",
+        "the-book-of-the-dead-tired"
+      ],
+      "subject": "Subject: one magic item from a hero's backpack, each image a different one of these 4 things, each about equally often: (1) an unrolled cream #efe3c4 parchment poster, on it a big painted red #c0392b pointing hand and a small blue shield below it, no writing; (2) a pair of small gold #e8b923 opera glasses with mother-of-pearl white barrels, two round shiny blue lenses and a slim gold handle on one side; (3) a thick closed royal blue #2f5fc0 hymn book with gold corners, a big gold sunburst on its cover, a gold clasp; (4) a thick closed battered plum purple #6a4a90 book, a pale bone #e8e0c8 skull with closed sleepy eyes in the middle of its cover, a small pale green candle burning on top of it."
+    },
+    {
+      "id": "artifacts-ac",
+      "concept": "ARTIFACTS (loud-noises-volume-one grandmothers-cookbook the-owners-manual cave-paintings-portable-edition; bead bzc.307)",
+      "width": 64,
+      "height": 64,
+      "seed": 30703,
+      "covers": [
+        "loud-noises-volume-one",
+        "grandmothers-cookbook",
+        "the-owners-manual",
+        "cave-paintings-portable-edition"
+      ],
+      "subject": "Subject: one magic item from a hero's backpack, each image a different one of these 4 things, each about equally often: (1) a thick closed scruffy green #6b9a2c leather book with crooked stitches, a brass #d4a017 war horn strapped across its cover with red string; (2) a thick closed pink #f48fb1 cookbook with a white lace edge, a red and white striped candy cane and a brown gingerbread heart on its cover, a wooden spoon stuck in it; (3) a thick closed book with riveted copper #c8703a plates for covers, a big brass #d4a017 cog wheel on the front, a small steel wrench held by a strap on its side; (4) a heavy slab of grey-brown #a08a6c stone shaped like an open book lying flat, a red ochre #b8452a painted running dinosaur on the left page and a red ochre hand print on the right page."
     }
   ],
   "outputs": [
@@ -937,6 +979,78 @@
     {
       "path": "public/assets/icons/artifacts-64/collapsible-shovel.png",
       "from": "artifacts-z#1",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/artifacts-64/the-town-bell.png",
+      "from": "artifacts-aa#3",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/artifacts-64/money-tree-in-a-pot.png",
+      "from": "artifacts-aa#6",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/artifacts-64/quartermasters-wagon-wheel.png",
+      "from": "artifacts-aa#9",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/artifacts-64/bottomless-teapot.png",
+      "from": "artifacts-aa#14",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/artifacts-64/recruiting-poster.png",
+      "from": "artifacts-ab#13",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/artifacts-64/opera-glasses.png",
+      "from": "artifacts-ab#11",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/artifacts-64/the-royal-hymnal.png",
+      "from": "artifacts-ab#8",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/artifacts-64/the-book-of-the-dead-tired.png",
+      "from": "artifacts-ab#12",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/artifacts-64/loud-noises-volume-one.png",
+      "from": "artifacts-ac#8",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/artifacts-64/grandmothers-cookbook.png",
+      "from": "artifacts-ac#9",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/artifacts-64/the-owners-manual.png",
+      "from": "artifacts-ac#14",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "path": "public/assets/icons/artifacts-64/cave-paintings-portable-edition.png",
+      "from": "artifacts-ac#11",
       "width": 64,
       "height": 64
     }

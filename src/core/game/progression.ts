@@ -78,6 +78,16 @@ export function weeklyGrowth(
 }
 
 /**
+ * What a Recruiting Poster of `percent` adds to a dwelling that grew by
+ * `added` this week: at least one creature, none in a week without growth
+ * (a heavyweight that grows every second week).
+ */
+export function posterGrowth(added: number, percent: number): number {
+  if (added <= 0 || percent <= 0) return 0;
+  return Math.max(1, Math.floor((added * percent) / 100));
+}
+
+/**
  * The stock of a dwelling the day it is built: a week's growth, and at
  * least one creature (a heavyweight that grows one every two weeks still
  * has one to recruit at once; its next comes two weeks later).

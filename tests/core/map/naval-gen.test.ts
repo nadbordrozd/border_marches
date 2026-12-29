@@ -112,18 +112,21 @@ const startTowns = (map: GameMap): MapObject[] =>
  * tiers, counts and fight values, bank guards and neutral garrisons
  * changed; cells and placements are the same), and by bead bzc.294 (chests
  * give 1000 XP, rich ones 2000, were 750 and 1500: only those numbers
- * changed; with the old ones the bzc.261 pins hold).
+ * changed; with the old ones the bzc.261 pins hold), and by bead bzc.307
+ * (seven new Wonders in the loot, the Upper Bulb no longer cursed and no whole
+ * Marvel as cursed loot: the artifacts drawn changed, their guards with them,
+ * and the objects placed after them).
  */
 // Bead bzc.303: the condition tools are tier 3, so shrines and scrolls hold
 // other spells (nothing else differs).
 const DRY: Record<string, string> = {
-  "S:1": "fbda7367",
-  "S:2": "56296734",
-  "S:3": "edff7b92",
-  "M:1": "00bedeb4",
-  "M:2": "5e735b42",
-  "M:3": "91b78a26",
-  "L:1": "4d79540e",
+  "S:1": "c12699df",
+  "S:2": "d2ead7dd",
+  "S:3": "2724cafb",
+  "M:1": "7b7f1491",
+  "M:2": "d395d9cb",
+  "M:3": "a092b809",
+  "L:1": "ee93f0be",
 };
 
 describe(

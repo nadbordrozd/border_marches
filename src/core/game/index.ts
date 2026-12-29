@@ -296,6 +296,7 @@ export {
   isGrowthDay,
   xpForLevel,
   levelForXp,
+  posterGrowth,
   weeklyGrowth,
   builtStock,
   growthText,
@@ -333,3 +334,11 @@ export {
   subtractResources,
   toResources,
 } from "./resources.ts";
+export {
+  RAISED_CREATURE,
+  battleAftermath,
+  type BattleAftermath,
+} from "./aftermath.ts";
+export { bellTown, hasTownBell, ringBell } from "./town-bell.ts";
+export { readsHeroes } from "./effects.ts";
+export { playerGrowthPercent } from "./state.ts";

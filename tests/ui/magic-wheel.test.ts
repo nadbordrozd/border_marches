@@ -92,14 +92,11 @@ describe("magic wheel model: schools and links", () => {
     );
   });
 
-  it("explains allied and opposed in play: Echo, Fuel, the Glove", () => {
+  it("explains allied and opposed in play: Echo and Fuel", () => {
     expect(model.echo).toMatch(/allied/);
     expect(model.fuel).toMatch(/opposed/);
-    const names = model.opposedArtifacts.map((a) => a.name);
-    // Bead bzc.245: the assembled Glove takes any other school now; its
-    // three pieces still pay for opposed ones.
-    expect(names).toContain("The Glove's Thumb");
-    expect(names.length).toBeGreaterThanOrEqual(3);
+    // Bead bzc.307: the Glove's pieces no longer pay for opposed spells.
+    expect(model.opposedArtifacts).toEqual([]);
   });
 });
 

@@ -1,8 +1,7 @@
 /**
  * The battle AI's second cast in a round (bead bzc.247): with the Second
- * Left Glove (second-cast-other-school), its Thumb
- * (second-cast-opposed-round-1) or Vow of the Opening
- * (second-cast-round-1) the hero casts again in the same turn when a
+ * Left Glove (second-cast-other-school), its Thumb or Vow of the Opening
+ * (second-cast-round-1), or Tinderbox (second-cast-once) the hero casts again in the same turn when a
  * legal page is worth it; without a source, or with only a page the
  * source does not allow, it casts once. Hand-built boards: our ogres
  * beside theirs, Soft Words (Accord) and Hothead (Storm, opposed to
@@ -27,7 +26,7 @@ import { at } from "./faction-helpers.ts";
 registerSpells();
 
 const GLOVE = "second-cast-other-school";
-const THUMB = "second-cast-opposed-round-1";
+const TINDER = "second-cast-once";
 const OPENING = "second-cast-round-1";
 
 /** Our big stack beside a big enemy; the attacker's hero has `rules`. */
@@ -90,13 +89,18 @@ describe("battle AI second casts (bzc.247)", () => {
     expect(heroCasts(melee(["hothead", "jolt"], [GLOVE]))).toEqual(["jolt"]);
   });
 
-  it("the Thumb: a second page of an opposed school in round 1 only", () => {
-    const pages = ["hothead", "soft-words"];
-    expect(heroCasts(melee(pages, [THUMB]))).toEqual(["soft-words", "hothead"]);
-    expect(heroCasts(melee(pages, [THUMB], 2))).toEqual(["soft-words"]);
+  it("Tinderbox: a second spell in any round, once a battle", () => {
+    const pages = ["hothead", "jolt"];
+    expect(heroCasts(melee(pages, [TINDER]))).toEqual(["jolt", "hothead"]);
+    expect(heroCasts(melee(pages, [TINDER], 3))).toEqual(["jolt", "hothead"]);
+    const spent = melee(pages, [TINDER]);
+    const attacker = { ...spent.sides.attacker, rulesUsed: [TINDER] };
+    expect(
+      heroCasts({ ...spent, sides: { ...spent.sides, attacker } }),
+    ).toEqual(["jolt"]);
   });
 
-  it("Vow of the Opening: a second page of any school in round 1 only", () => {
+  it("the Thumb and Vow of the Opening: a second page of any school in round 1 only", () => {
     const pages = ["hothead", "jolt"];
     expect(heroCasts(melee(pages, [OPENING]))).toEqual(["jolt", "hothead"]);
     expect(heroCasts(melee(pages, [OPENING], 2))).toEqual(["jolt"]);
@@ -104,7 +108,7 @@ describe("battle AI second casts (bzc.247)", () => {
 
   it("the fast mode takes the second cast in the same turn too", () => {
     const pages = ["hothead", "soft-words"];
-    for (const rule of [GLOVE, THUMB, OPENING]) {
+    for (const rule of [GLOVE, TINDER, OPENING]) {
       const memo = createAiMemo();
       expect(
         heroCasts(melee(pages, [rule]), { mode: "fast", memo }),

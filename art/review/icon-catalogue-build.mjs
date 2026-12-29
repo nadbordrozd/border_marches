@@ -110,6 +110,21 @@ addIdIfAbsent("artifact", "flypaper-ribbon", "Flypaper Ribbon", "wonder", { grad
 // 3 lists it.
 addIdIfAbsent("condition", "steam", "Steam", "storm", { school: "storm", polarity: "boon" });
 addIdIfAbsent("artifact", "pocket-boiler", "Pocket Boiler", "wonder", { grade: "wonder", slot: "Pocket" });
+// Bead bzc.307: the six Wonders of the map and the six tomes (CONTENT_ARTIFACTS 3).
+for (const [id, name, slot] of [
+  ["the-town-bell", "The Town Bell", "Pocket"],
+  ["money-tree-in-a-pot", "Money Tree in a Pot", "Pocket"],
+  ["quartermasters-wagon-wheel", "Quartermaster's Wagon Wheel", "Shield"],
+  ["bottomless-teapot", "Bottomless Teapot", "Pocket"],
+  ["recruiting-poster", "Recruiting Poster", "Cloak"],
+  ["opera-glasses", "Opera Glasses", "Head"],
+  ["the-royal-hymnal", "The Royal Hymnal", "Pocket"],
+  ["the-book-of-the-dead-tired", "The Book of the Dead Tired", "Pocket"],
+  ["loud-noises-volume-one", "Loud Noises, Volume One", "Pocket"],
+  ["grandmothers-cookbook", "Grandmother's Cookbook", "Pocket"],
+  ["the-owners-manual", "The Owner's Manual", "Pocket"],
+  ["cave-paintings-portable-edition", "Cave Paintings, Portable Edition", "Pocket"],
+]) addIdIfAbsent("artifact", id, name, "wonder", { grade: "wonder", slot });
 // Bead bzc.239: the Deepforge's Scalding feat (FACTION_DWARVES 5.2; data in
 // src/data/feats.ts since bead bzc.135). CONTENT_HEROES 2 lists it in the
 // feat table since that bead, so this line adds nothing; it stays in case

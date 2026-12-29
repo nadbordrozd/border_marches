@@ -141,13 +141,11 @@ export function heroCastPower(
 }
 
 /**
- * Mana a hero cast costs now (RULES_V2 2.3) with the hero's rules: a
- * scroll is free unless Vow of the Borrowed Book keeps it (then it costs
- * its page's mana); The Glove's Lining makes a page of a school opposed to
- * a page cast the round before 25% cheaper (rounded up, at least 1).
+ * Mana a hero cast costs now (RULES_V2 2.3): a scroll is free unless Vow of
+ * the Borrowed Book keeps it (then it costs its page's mana).
  */
 export function heroManaCost(
-  state: Pick<BattleState, "sides" | "round">,
+  state: Pick<BattleState, "sides">,
   side: BattleSide,
   def: ActDef,
   scroll: boolean,
@@ -155,22 +153,7 @@ export function heroManaCost(
   const magic = state.sides[side].magic;
   if (!magic) return 0;
   if (scroll && !hasRule(state, side, "scrolls-kept")) return 0;
-  let cost = manaCost(def, magic);
-  if (
-    !scroll &&
-    def.school &&
-    hasRule(state, side, "opposed-page-discount") &&
-    (magic.casts ?? []).some(
-      (c) =>
-        c.round === state.round - 1 &&
-        !c.scroll &&
-        c.school !== null &&
-        schoolRelation(c.school, def.school as School) === "opposed",
-    )
-  ) {
-    cost = Math.max(1, Math.ceil((cost * 3) / 4));
-  }
-  return cost;
+  return manaCost(def, magic);
 }
 
 /**
@@ -196,9 +179,9 @@ export function timesSpent(magic: SideMagic, actId: string): number {
  * Why the hero of `side`, having cast already this round, cannot cast
  * `def` again now, or null when a rule allows it (RULES_V2 1.11: at most
  * two casts a round): Packrat 3's first scroll is free; the Glove allows
- * a second page of a different school in any round (bead bzc.245), its
- * Thumb a second of an opposed school in round 1; Vow of the Opening a
- * second of any school in round 1.
+ * a second page of a different school in any round (bead bzc.245); its
+ * Thumb and Vow of the Opening any second spell in round 1; Tinderbox any
+ * second spell, once a battle.
  */
 export function secondCastError(
   state: Pick<BattleState, "sides" | "round">,
@@ -219,24 +202,56 @@ export function secondCastError(
   );
   if (now.length >= 2) return "the hero has already cast twice this round";
   if (now.length === 0) return magic ? null : used;
+  const ruled = ruledSecondCast(state, side, def, now[0]?.school ?? null);
+  if (ruled === null || tinderboxReady(state, side)) return null;
+  return ruled;
+}
+
+/** Tinderbox's rule id, and the key its one use a battle is noted under. */
+export const TINDERBOX_RULE = "second-cast-once";
+
+/** The hero wears Tinderbox and has not used it this battle. */
+export function tinderboxReady(
+  state: Pick<BattleState, "sides">,
+  side: BattleSide,
+): boolean {
+  return (
+    hasRule(state, side, TINDERBOX_RULE) &&
+    !ruleUsed(state, side, TINDERBOX_RULE)
+  );
+}
+
+/** Whether casting `def` now would use Tinderbox's second cast up. */
+export function takesTinderbox(
+  state: Pick<BattleState, "sides" | "round">,
+  side: BattleSide,
+  def: ActDef,
+): boolean {
+  if (!tinderboxReady(state, side)) return false;
+  const now = (state.sides[side].magic?.casts ?? []).filter(
+    (c) => c.round === state.round && !c.free,
+  );
+  return (
+    now.length === 1 &&
+    ruledSecondCast(state, side, def, now[0]?.school ?? null) !== null
+  );
+}
+
+/** Why no rule but Tinderbox allows the round's second cast, or null. */
+function ruledSecondCast(
+  state: Pick<BattleState, "sides" | "round">,
+  side: BattleSide,
+  def: ActDef,
+  first: School | null,
+): string | null {
   if (state.round === 1 && hasRule(state, side, "second-cast-round-1"))
     return null;
-  const first = now[0]?.school ?? null;
-  // The Glove: any other school (an opposed one, the Thumb's, is other).
+  // The Glove: any other school.
   if (hasRule(state, side, "second-cast-other-school"))
     return def.school && first !== null && def.school !== first
       ? null
       : "the second cast this round must be of a different school from the first";
-  const opposedAllowed =
-    state.round === 1 && hasRule(state, side, "second-cast-opposed-round-1");
-  if (!opposedAllowed) return used;
-  if (
-    def.school &&
-    first !== null &&
-    schoolRelation(first, def.school) === "opposed"
-  )
-    return null;
-  return "the second cast this round must be of a school opposed to the first";
+  return "the hero has already cast this round";
 }
 
 /** Effective Power of a creature caster stack, read at the cast (2.6). */

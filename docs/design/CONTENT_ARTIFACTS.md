@@ -2,9 +2,8 @@
 
 Status: content for v0.2 (bead `border_marches-bzc.6`, 2026-11-24).
 
-82 artifact kinds for v0.2: 30 Trinkets, 22 Wonders (the Candy Kingdom's
-Flypaper Ribbon and the Deepforge's Pocket Boiler the last), 6 cursed
-Wonders, 12 Marvel pieces that assemble into 4 Marvels, and 12
+94 artifact kinds: 30 Trinkets, 34 Wonders (six of them for the adventure
+map and six tomes, bead bzc.307), 6 cursed Wonders, 12 Marvel pieces that assemble into 4 Marvels, and 12
 consumables. The naval layer adds eight sea artifacts, drawn only on naval
 maps ([NAVAL.md](NAVAL.md) 7.4 and 7.5, bead bzc.154).
 [RULES_V2.md](RULES_V2.md) section 4 governs. Condition kinds are defined
@@ -17,11 +16,14 @@ in [CONTENT_SPELLS.md](CONTENT_SPELLS.md).
   the price: sites sell at value and buy at half. Values sit around the
   grade values of RULES_V2 4.2 (Trinket 2000, Wonder 5000, piece 6000,
   Marvel 20000).
-- **Form** is one of the five forms of RULES_V2 4.6. "Battle start" rules
+- **Form** is one of the five forms of RULES_V2 4.6. A
+  piece of text never names a form or a condition (section 11). "Battle start" rules
   resolve as visible steps before round 1 and use selectors (strongest,
   weakest, fastest; slowest is the lowest Speed, ties to the lowest field
   order). "Item act" is once per battle, before a friendly stack acts.
   "Reaction" fires once per action in the heroes' place in the order.
+  Bead bzc.307 added two forms: rules that act at the start of every battle
+  round, and rules that act after a battle won (`src/core/game/aftermath.ts`).
 - "Your" means the side the hero commands when the rule acts. Conditions
   made by artifacts have the school of their kind and count as tier 1 for
   Trinkets, 3 for Wonders and pieces, 5 for Marvels (charge, RULES_V2 2.7).
@@ -63,55 +65,98 @@ Stat modifiers only.
 | **Thermos of Strong Tea**      | Pocket | 1500  | +2 daily mana return.                            |
 | **Scholar's Bookmark**         | Pocket | 1500  | +10% to every XP gain.                           |
 
-## 3. Wonders (22)
+## 3. Wonders (34)
 
-The twenty-first, the Flypaper Ribbon, came with the Candy Kingdom
-([FACTION_CANDY.md](FACTION_CANDY.md#52-new-content-outside-the-faction))
-and is found on maps like any other Wonder since bead bzc.117; the
-twenty-second, the Pocket Boiler, came with the Deepforge
-([FACTION_DWARVES.md](FACTION_DWARVES.md#52-new-content-outside-the-faction))
-and is found since bead bzc.135 (not on the named maps, whose generated
-loot stays as it was authored).
+Rewritten in bead bzc.307 (section 11): each does something strong found
+alone, and says it in one plain sentence with its numbers. The Flypaper
+Ribbon came with the Candy Kingdom
+([FACTION_CANDY.md](FACTION_CANDY.md#52-new-content-outside-the-faction)),
+the Pocket Boiler with the Deepforge
+([FACTION_DWARVES.md](FACTION_DWARVES.md#52-new-content-outside-the-faction)).
 
-| Wonder                               | Slot   | Value | Form         | Rule                                                                                                                             | Kinds                          |
-| ------------------------------------ | ------ | ----- | ------------ | -------------------------------------------------------------------------------------------------------------------------------- | ------------------------------ |
-| **Winter's Pocket Watch**            | Pocket | 6000  | Battle start | The fastest enemy stack starts Frozen, clock 1.                                                                                  | makes Frozen                   |
-| **Sexton's Spade**                   | Weapon | 5000  | Uses ground  | Your rules that use remains may use the remains of any stack, whoever owned it.                                                  | uses remains                   |
-| **The Bellhop's Cap**                | Head   | 6000  | Item act     | Choose one of your stacks; move one condition from a stack adjacent to it to another stack adjacent to it (landing rules apply). | -                              |
-| **Tinderbox**                        | Pocket | 5000  | Item act     | Your spent Fuel is restored, so you may Fuel a second time this battle.                                                          | -                              |
-| **Watering Can**                     | Pocket | 4000  | Battle start | Your weakest stack starts with Mending 12, clock 4.                                                                              | makes Mending                  |
-| **Gardener's Apron**                 | Torso  | 4000  | Reaction     | When Mending heals a stack of yours, each enemy stack adjacent to it gains Venomed 2, clock 2.                                   | makes Venomed; uses Mending    |
-| **Thornmail Vest**                   | Torso  | 5000  | Battle start | Your strongest stack starts with Thorned 12, clockless.                                                                          | makes Thorned                  |
-| **Hedge-Clipper Shears**             | Weapon | 4000  | Reaction     | When Thorned on your stack deals Harm, the striker gains Slowed 2, clock 2.                                                      | makes Slowed; uses Thorned     |
-| **Cider Flask**                      | Pocket | 4000  | Item act     | End Ripening on one of your stacks; it heals 3 x that size in HP, reviving.                                                      | uses Ripening                  |
-| **Notary's Seal**                    | Ring   | 5000  | Battle start | Your strongest stack starts with a Scapegoat link to your weakest stack, clock 3.                                                | makes Scapegoat                |
-| **Umbrella of State**                | Shield | 5000  | Battle start | Every stack of yours starts Warded 30, clock 3.                                                                                  | makes Warded                   |
-| **Lightning Rod**                    | Weapon | 5000  | Reaction     | When Warded lowers Harm to your stack, the amount prevented is dealt as Harm to the nearest enemy stack.                         | uses Warded                    |
-| **Pressed Olive Branch**             | Neck   | 4000  | Battle start | The strongest enemy stack starts Mollified 30, clock 2.                                                                          | makes Mollified                |
-| **Drum Major's Baton**               | Weapon | 4000  | Battle start | Your two slowest stacks start Quickened 2, clock 3.                                                                              | makes Quickened                |
-| **Metronome Spurs**                  | Feet   | 4000  | Reaction     | When a Quickened stack of yours Strikes, the target gains Slowed 1, clock 2.                                                     | makes Slowed; uses Quickened   |
-| **Bailiff's Greatcoat**              | Cloak  | 5000  | Reaction     | When a Reckoning expires on an enemy stack, your weakest stack heals that amount, reviving.                                      | uses Reckoning                 |
-| **Felt Slippers of the Night Shift** | Feet   | 4000  | Battle start | The enemy shooter with the highest stack fight value starts Hushed, clock 2.                                                     | makes Hushed                   |
-| **Bloodstone Ring**                  | Ring   | 5000  | Battle start | The strongest enemy stack starts with a Leeched link to your weakest stack, size 10, clock 3.                                    | makes Leeched                  |
-| **Leaky Bucket**                     | Head   | 4000  | Battle start | The strongest enemy stack starts Drenched 50, clock 3.                                                                           | makes Drenched                 |
-| **Whetstone Pendant**                | Neck   | 6000  | Reaction     | When a Fired Up stack of yours kills a stack, it gains Heartened, clock 1.                                                       | makes Heartened; uses Fired Up |
-| **Flypaper Ribbon**                  | Pocket | 4000  | Reaction     | The first time each of your stacks retaliates in a battle, the stack it strikes gains Stuck, clock 2.                            | makes Stuck                    |
-| **Pocket Boiler**                    | Pocket | 4000  | Reaction     | Your stacks that Defend also gain Steam 1, or their Steam grows by 1, to at most 3 (as the Deepforge's Stoke).                   | makes Steam                    |
+"Your strongest stack" for an effect that lasts all battle is the stack
+worth the most when the battle began, however many it has lost since; when
+it dies, the next one takes its place. "Once a battle" is an item the hero
+uses before one of its stacks acts; it does not use the round's spell.
+
+| Wonder                               | Slot   | Value | Rule, as the game says it                                                                                              |
+| ------------------------------------ | ------ | ----- | ---------------------------------------------------------------------------------------------------------------------- |
+| **Winter's Pocket Watch**            | Pocket | 6000  | The fastest enemy stack misses its turn in the first round of every battle.                                            |
+| **Sexton's Spade**                   | Weapon | 5000  | After a battle you win, Skeletons worth a tenth of the health of everything that died on both sides join your army.    |
+| **The Bellhop's Cap**                | Head   | 6000  | Once a battle, move one of your stacks to any free hex.                                                                |
+| **Tinderbox**                        | Pocket | 5000  | Once a battle, your hero may cast a second spell in the same round.                                                    |
+| **Watering Can**                     | Pocket | 4000  | At the start of every battle round your most wounded stack heals 25 HP, bringing back its dead.                        |
+| **Gardener's Apron**                 | Torso  | 4000  | After a battle you win, a quarter of the creatures you lost come back.                                                 |
+| **Thornmail Vest**                   | Torso  | 5000  | An enemy that hits any of your stacks in melee takes 10 damage each time.                                              |
+| **Hedge-Clipper Shears**             | Weapon | 4000  | Every enemy stack moves 1 hex less in battle.                                                                          |
+| **Cider Flask**                      | Pocket | 4000  | Once a battle, one of your stacks heals 150 HP, bringing back its dead.                                                |
+| **Notary's Seal**                    | Ring   | 5000  | Your strongest stack takes half damage from attacks in the first 2 rounds of every battle.                             |
+| **Umbrella of State**                | Shield | 5000  | All your stacks take 30% less damage from spells, all battle.                                                          |
+| **Lightning Rod**                    | Weapon | 5000  | At the start of every battle round lightning deals 20 damage, and 5 more per hero level, to the strongest enemy stack. |
+| **Pressed Olive Branch**             | Neck   | 4000  | The strongest enemy stack deals 30% less damage, all battle.                                                           |
+| **Drum Major's Baton**               | Weapon | 4000  | All your stacks move 1 hex further in battle.                                                                          |
+| **Metronome Spurs**                  | Feet   | 4000  | All your stacks act before the enemy in the first round of every battle.                                               |
+| **Bailiff's Greatcoat**              | Cloak  | 5000  | After every battle you win you collect 500 gold, and 100 more per hero level.                                          |
+| **Felt Slippers of the Night Shift** | Feet   | 4000  | The strongest enemy shooter cannot shoot in the first 2 rounds of every battle.                                        |
+| **Bloodstone Ring**                  | Ring   | 5000  | Your strongest stack heals a quarter of the damage it deals, bringing back its dead.                                   |
+| **Leaky Bucket**                     | Head   | 4000  | Your damage spells deal 30% more damage.                                                                               |
+| **Whetstone Pendant**                | Neck   | 6000  | Your strongest stack deals 25% more damage.                                                                            |
+| **Flypaper Ribbon**                  | Pocket | 4000  | The first time each of your stacks strikes back in a battle, the attacker cannot walk for 2 rounds.                    |
+| **Pocket Boiler**                    | Pocket | 4000  | Your stacks that Defend take half damage from attacks until their next turn.                                           |
+
+### 3.1 Wonders of the map (6)
+
+They work on the adventure map. The named maps' generated loot leaves them
+out (their other objects would move); bags, sites and later loot hold them.
+
+| Wonder                          | Slot   | Value | Rule, as the game says it                                                                                 |
+| ------------------------------- | ------ | ----- | --------------------------------------------------------------------------------------------------------- |
+| **The Town Bell**               | Pocket | 5000  | Once a day, ring it to bring this hero to your nearest town; it takes all the movement the hero has left. |
+| **Money Tree in a Pot**         | Pocket | 8000  | +500 gold each day while the hero is on the map.                                                          |
+| **Quartermaster's Wagon Wheel** | Shield | 5000  | +1 wood and +1 ore each day, and +1 essence every second day, while the hero is on the map.               |
+| **Bottomless Teapot**           | Pocket | 5000  | This hero starts every day with full mana.                                                                |
+| **Recruiting Poster**           | Cloak  | 5000  | Each new week, every dwelling in your towns grows 10% more creatures, at least 1 more.                    |
+| **Opera Glasses**               | Head   | 5000  | This hero sees 5 cells farther, and sees the stats, mana and artifacts of every enemy hero in its sight.  |
+
+| Rule                    | How it is counted                                                                                                                                                                                                                                        |
+| ----------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| The Town Bell           | From the hero sheet: pick the bell, then **Ring it** (the button names the town). The nearest town counts cells as a king moves; a town whose gate another hero holds is passed over. Not at sea, not with no movement left, not from one of your towns. |
+| Money Tree, Wagon Wheel | Paid with the day's income, in the income's own list.                                                                                                                                                                                                    |
+| Bottomless Teapot       | At the day's start; mana above the maximum is kept.                                                                                                                                                                                                      |
+| Recruiting Poster       | On day 1 of a week, for every built dwelling that grows that week: a tenth, rounded down, at least 1. Two posters do not add up. The recruit window shows it.                                                                                            |
+| Opera Glasses           | The card of an enemy hero within the wearer's sight.                                                                                                                                                                                                     |
+
+### 3.2 Tomes (6)
+
+One for each faction. While a hero wears it, that faction's own spells of
+levels 1 to 3 ([MAGIC_V3.md](MAGIC_V3.md)) are in its spellbook, marked
+"from a tome", at the usual mana and Power; taken off, they are gone. A guild
+still teaches the same spells for good. A tome is in the loot once its
+faction's book has all six of those spells: today the Royal Hymnal; the
+other five wait in `HELD_ARTIFACTS` for bead bzc.304.
+
+| Tome                                 | Slot   | Value | Rule, as the game says it                                                                     |
+| ------------------------------------ | ------ | ----- | --------------------------------------------------------------------------------------------- |
+| **The Royal Hymnal**                 | Pocket | 5000  | This hero can cast the Realm's own spells of levels 1 to 3, whatever its own faction.         |
+| **The Book of the Dead Tired**       | Pocket | 5000  | This hero can cast the Restless' own spells of levels 1 to 3, whatever its own faction.       |
+| **Loud Noises, Volume One**          | Pocket | 5000  | This hero can cast the Goblin Horde's own spells of levels 1 to 3, whatever its own faction.  |
+| **Grandmother's Cookbook**           | Pocket | 5000  | This hero can cast the Candy Kingdom's own spells of levels 1 to 3, whatever its own faction. |
+| **The Owner's Manual**               | Pocket | 5000  | This hero can cast the Deepforge's own spells of levels 1 to 3, whatever its own faction.     |
+| **Cave Paintings, Portable Edition** | Pocket | 5000  | This hero can cast the Lost World's own spells of levels 1 to 3, whatever its own faction.    |
 
 ## 4. Cursed Wonders (6)
 
 Labelled cursed everywhere, worn by choice, then stuck until lifted
-(RULES_V2 4.3). Each drawback is a battle-start condition, so it can be
-moved, burnt as Fuel or set off like any other.
+(RULES_V2 4.3).
 
-| Cursed Wonder                       | Slot   | Value | Bonus                                            | Drawback at battle start                                     |
-| ----------------------------------- | ------ | ----- | ------------------------------------------------ | ------------------------------------------------------------ |
-| **The Albatross**                   | Neck   | 4000  | +4 Attack and +4 Defense.                        | Your strongest stack starts Jinxed 30, clockless.            |
-| **Coat of Embers**                  | Cloak  | 4000  | Every stack of yours starts Fired Up 4, clock 3. | Every stack of yours starts Burning 8, clock 3.              |
-| **IOU Pad**                         | Pocket | 4000  | +3 Power.                                        | Your strongest stack starts with a Reckoning of 80, clock 3. |
-| **Sleeping Cap of the Night Watch** | Head   | 4000  | +4 Lore and +2 daily mana return.                | Your fastest stack starts Asleep, clock 2, with no gate.     |
-| **Ball and Chain**                  | Feet   | 4000  | +5 Defense.                                      | Every stack of yours starts Delayed, clock 2.                |
-| **The Thirteenth Chime**            | Ring   | 4000  | +3 Power and +3 Lore.                            | Your two strongest stacks start Shaken, clock 3.             |
+| Cursed Wonder                       | Slot   | Value | Rule, as the game says it                                                                                                                           |
+| ----------------------------------- | ------ | ----- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **The Albatross**                   | Neck   | 4000  | +4 Attack and +4 Defense. Drawback: your strongest stack takes 30% more damage from attacks and cannot strike back.                                 |
+| **Coat of Embers**                  | Cloak  | 4000  | All your stacks have +4 Attack in the first 3 rounds of every battle. Drawback: each of them takes 8 damage a round in those rounds.                |
+| **IOU Pad**                         | Pocket | 4000  | +3 Power. Drawback: your strongest stack takes 80 damage at the end of round 3 of every battle.                                                     |
+| **Sleeping Cap of the Night Watch** | Head   | 4000  | +4 Lore and 2 more mana back each day. Drawback: your fastest stack sleeps through the first 2 rounds of every battle, unless something damages it. |
+| **Ball and Chain**                  | Feet   | 4000  | +5 Defense. Drawback: all your stacks act after the enemy and cannot wait in the first 2 rounds of every battle.                                    |
+| **The Thirteenth Chime**            | Ring   | 4000  | +3 Power and +3 Lore. Drawback: your 2 strongest stacks act last and cannot wait in the first 3 rounds of every battle.                             |
 
 ## 5. Marvels and their pieces (4 Marvels, 12 pieces)
 
@@ -128,43 +173,43 @@ given below as **Rule**; section 10 lists the change.
 
 ### The Second Left Glove
 
-Slot: Ring. Value 20000. **Rule:** +4 Power and +4 Lore, and your hero may cast two pages every round if the second is of a different school from the first. Rule switch: a second cast in every round, of any school other than the first's.
+Slot: Ring. Value 20000. **Rule:** +4 Power and +4 Lore, and your hero may cast two spells every round if they are of different schools.
 
-| Piece                  | Slot  | Value | Form          | Rule                                                                                                                        |
-| ---------------------- | ----- | ----- | ------------- | --------------------------------------------------------------------------------------------------------------------------- |
-| **The Glove's Thumb**  | Ring  | 6000  | Rule switch   | In round 1 your hero may cast twice; the second page must be of a school opposed to the first.                              |
-| **The Glove's Lining** | Cloak | 6000  | Stat modifier | A page of a school opposed to the page you cast in the round before costs 25% less mana.                                    |
-| **The Odd Cufflink**   | Ring  | 6000  | Reaction      | When you cast a page of a school opposed to your previous page this battle, your strongest stack gains Fired Up 3, clock 2. |
+| Piece                  | Slot  | Value | Rule, as the game says it                                                           |
+| ---------------------- | ----- | ----- | ----------------------------------------------------------------------------------- |
+| **The Glove's Thumb**  | Ring  | 6000  | In round 1 of every battle your hero may cast two spells.                           |
+| **The Glove's Lining** | Cloak | 6000  | Your spells cost 25% less mana.                                                     |
+| **The Odd Cufflink**   | Ring  | 6000  | Whenever your hero casts a spell, your strongest stack gets +3 Attack for 2 rounds. |
 
 ### The Hourglass with No Bottom
 
-Slot: Pocket. Value 20000. Cursed, because the Upper Bulb is. **Rule:** Every stack of yours has +2 Speed and is Hastened all battle, and no condition on your stacks counts down, banes and debts included (Holds still do). Stack stats: +2 Speed for every stack. Battle start: every stack of yours starts Hastened, clockless. Rule switch: clocks on conditions on your stacks do not tick, Holds excepted: boons, banes and debts alike (the drawback).
+Slot: Pocket. Value 20000. Cursed. **Rule:** All your stacks move 2 hexes further and act before the enemy all battle, and no effect on your stacks, good or bad, wears off, except those that stop a stack from acting.
 
-| Piece                       | Slot   | Value | Form        | Rule                                                                    |
-| --------------------------- | ------ | ----- | ----------- | ----------------------------------------------------------------------- |
-| **The Upper Bulb** (cursed) | Pocket | 6000  | Rule switch | Clocks on banes on your stacks do not tick, Holds excepted.             |
-| **The Lower Bulb**          | Neck   | 6000  | Rule switch | Clocks on boons on your strongest stack do not tick.                    |
-| **A Pinch of Sand**         | Pocket | 6000  | Item act    | Change one condition's clock by 2 either way, exactly as the Wind tool. |
+| Piece               | Slot   | Value | Rule, as the game says it                              |
+| ------------------- | ------ | ----- | ------------------------------------------------------ |
+| **The Upper Bulb**  | Pocket | 6000  | Harmful effects on your stacks end 1 round sooner.     |
+| **The Lower Bulb**  | Neck   | 6000  | Helpful effects on your stacks last 1 round longer.    |
+| **A Pinch of Sand** | Pocket | 6000  | Once a battle, one of your stacks takes an extra turn. |
 
 ### Treaty Ink
 
-Slot: Pocket. Value 20000. **Rule:** All battle, damage to your strongest stack goes to the strongest enemy stack (a Scapegoat link), and when a linked stack dies its end jumps to the nearest living stack, friend or foe. Battle start: your strongest stack starts with a Scapegoat link to the strongest enemy stack, clockless. Rule switch: when a linked stack dies, its end of the link passes to the nearest living stack, friend or foe.
+Slot: Pocket. Value 20000. **Rule:** +3 Power and +3 Lore, and all battle the damage done to your strongest stack hits the strongest enemy stack instead; when either dies, the nearest stack takes its place.
 
-| Piece                   | Slot   | Value | Form         | Rule                                                                                                    |
-| ----------------------- | ------ | ----- | ------------ | ------------------------------------------------------------------------------------------------------- |
-| **The Quill**           | Weapon | 6000  | Reaction     | When your side makes a link, its clock is 1 longer.                                                     |
-| **The Blotter**         | Shield | 6000  | Reaction     | When the far end of a Scapegoat link on your stack dies, the excess Harm does not return to your stack. |
-| **The Unsigned Treaty** | Torso  | 6000  | Battle start | Your strongest stack starts with a Scapegoat link to the strongest enemy stack, clock 1.                |
+| Piece                   | Slot   | Value | Rule, as the game says it                                                                                  |
+| ----------------------- | ------ | ----- | ---------------------------------------------------------------------------------------------------------- |
+| **The Quill**           | Weapon | 6000  | +2 Power and +2 Lore.                                                                                      |
+| **The Blotter**         | Shield | 6000  | Your strongest stack takes 25% less damage from attacks, all battle.                                       |
+| **The Unsigned Treaty** | Torso  | 6000  | In the first round of every battle, damage to your strongest stack hits the strongest enemy stack instead. |
 
 ### The Unspent Page
 
-Slot: Neck. Value 20000. **Rule:** +5 Power and +5 Lore, and one page you pick when you put this on is never spent in battle (it still costs mana and the round's cast). Rule switch: one page, chosen on the map when the Marvel is put on, is never spent; it still costs mana and a cast.
+Slot: Neck. Value 20000. **Rule:** +5 Power and +5 Lore, and one spell you pick when you put this on can be cast again and again in a battle.
 
-| Piece                   | Slot   | Value | Form          | Rule                                                                                                  |
-| ----------------------- | ------ | ----- | ------------- | ----------------------------------------------------------------------------------------------------- |
-| **The Torn Corner**     | Pocket | 6000  | Rule switch   | Each of your tier 1 pages may be cast twice per battle.                                               |
-| **Bookbinder's Thread** | Ring   | 6000  | Rule switch   | The first scroll you cast each battle is not destroyed.                                               |
-| **The Missing Page**    | Head   | 6000  | Stat modifier | +4 Power, and your highest-tier page (ties: the costliest, then book order) starts each battle spent. |
+| Piece                   | Slot   | Value | Rule, as the game says it                                              |
+| ----------------------- | ------ | ----- | ---------------------------------------------------------------------- |
+| **The Torn Corner**     | Pocket | 6000  | Each of your level 1 spells can be cast twice a battle.                |
+| **Bookbinder's Thread** | Ring   | 6000  | The first scroll you cast each battle is not used up.                  |
+| **The Missing Page**    | Head   | 6000  | +4 Power, but your hero cannot cast its highest-level spell in battle. |
 
 ## 6. Consumables (12)
 
@@ -213,18 +258,20 @@ ones this catalogue uses, artifacts, feats and vows together.
 | Switch                                                         | Used by                                                                                                         | Bound by                           |
 | -------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- | ---------------------------------- |
 | Second cast in a round, of a school other than the first's     | The Second Left Glove (bead bzc.245; it was opposed only)                                                       | Casts 2 per round (RULES_V2 1.11)  |
-| Second cast in round 1, of a school opposed to the first       | The Glove's Thumb                                                                                               | Casts 2 per round (RULES_V2 1.11)  |
-| Second cast in round 1, any school                             | Vow of the Opening                                                                                              | Casts 2 per round                  |
+| Any second spell, once a battle                                | Tinderbox (bead bzc.307)                                                                                        | Casts 2 per round                  |
+| Second cast in round 1, any school                             | Vow of the Opening, The Glove's Thumb                                                                           | Casts 2 per round                  |
 | The first scroll each battle does not use the cast             | Packrat rank 3                                                                                                  | Casts 2 per round                  |
-| Clocks on conditions on own stacks do not tick, Holds excepted | The Hourglass with No Bottom; banes only: The Upper Bulb; boons on the strongest stack only: The Lower Bulb     | Never Holds                        |
+| Clocks on conditions on own stacks do not tick, Holds excepted | The Hourglass with No Bottom                                                                                    | Never Holds                        |
+| Banes on own stacks land 1 round shorter; boons 1 round longer | The Upper Bulb; The Lower Bulb                                                                                  | At least 1 round; at most 9        |
+| Every cast gives the strongest stack +3 Attack for 2 rounds    | The Odd Cufflink                                                                                                | Casts 2 per round                  |
+| The hero's damage spells deal 30% more                         | Leaky Bucket                                                                                                    | Harm caps                          |
 | A dying link passes its end to the nearest living stack        | Treaty Ink                                                                                                      | One link of each kind per stack    |
 | Links made by this side are clockless                          | Vow of the Still Air                                                                                            | A link still ends when an end dies |
 | One chosen page is not spent                                   | The Unspent Page                                                                                                | Mana, one cast a round             |
 | Tier 1 pages have two uses                                     | The Torn Corner                                                                                                 | Two, not more                      |
 | Hush pages cast on own stacks or remains are not spent         | Vow of the Grave                                                                                                | Mana, remains                      |
 | Scrolls are not destroyed                                      | Bookbinder's Thread (the first each battle); Vow of the Borrowed Book (all, at mana cost, once per battle each) | One cast a round                   |
-| Remains of any owner qualify                                   | Sexton's Spade                                                                                                  | Remains are consumed               |
-| Fuel uses +1                                                   | Tinderbox (as an item act); Vow of Empty Pockets                                                                | Fuel 3 per battle                  |
+| Fuel uses +1                                                   | Vow of Empty Pockets                                                                                            | Fuel 3 per battle                  |
 | Fuel triples                                                   | Bonfire                                                                                                         | Harm and Strike caps               |
 | Echo adds 2                                                    | Long Echo                                                                                                       | Clock 9                            |
 | Own Storm pages do not harm own stacks                         | Vow of the Pyre                                                                                                 | -                                  |
@@ -232,15 +279,15 @@ ones this catalogue uses, artifacts, feats and vows together.
 
 ## 8. Decisions made here
 
-| Decision                                                                 | Why                                                                                          |
-| ------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------- |
-| Values vary inside a grade (Trinkets 1000 to 3000, Wonders 4000 to 6000) | A +1 and a +3 item should not draw the same guard                                            |
-| Sexton's Spade and Tinderbox stay Wonders, as in the concept             | The Spade uses ground, and the Tinderbox is written as an item act, so both fit forms 2 to 4 |
-| The Albatross's Jinx is clockless and has no gate                        | It must still be worth carrying across in round 3                                            |
-| The Sleeping Cap's Asleep has no gate                                    | A gated curse would simply miss a big stack; the Hold rules already cap it at two rounds     |
-| Four Marvels: Glove, Hourglass, Treaty Ink, Unspent Page                 | The four concept Marvels that are one engine switch each                                     |
-| Consumables stack three to a backpack slot                               | Twelve slots are otherwise spent on potions                                                  |
-| No Trinket sets                                                          | Not one of the five forms (taxonomy 5.3)                                                     |
+| Decision                                                                 | Why                                                                                |
+| ------------------------------------------------------------------------ | ---------------------------------------------------------------------------------- |
+| Values vary inside a grade (Trinkets 1000 to 3000, Wonders 4000 to 6000) | A +1 and a +3 item should not draw the same guard                                  |
+| Sexton's Spade and Tinderbox stay Wonders, as in the concept             | Bead bzc.307 gave both a rule that works alone                                     |
+| The Albatross's drawback lasts all battle                                | It must still be worth lifting in round 3                                          |
+| The Sleeping Cap always puts the stack to sleep                          | A curse that misses a big stack would be none; the Hold rules cap it at two rounds |
+| Four Marvels: Glove, Hourglass, Treaty Ink, Unspent Page                 | The four concept Marvels that are one engine switch each                           |
+| Consumables stack three to a backpack slot                               | Twelve slots are otherwise spent on potions                                        |
+| No Trinket sets                                                          | Not one of the five forms (taxonomy 5.3)                                           |
 
 ## 9. Tiers (bead bzc.202)
 
@@ -258,18 +305,18 @@ Attack (`artifactPower`):
   1.5, 10% more experience 1.5, 15% more sea movement 2, +2 sight afloat 2
   (`STAT_POINTS`). Each such artifact's value is exactly its points times
   1000, so the values are these stat totals.
-- Any other artifact (a battle-start rule, reaction, rule switch or item
-  act, with any drawback) is rated at its value in thousands: no formula
+- Any other artifact (a rule in or after battle, a rule switch, an item,
+  another resource than gold, and any Marvel piece; with any drawback) is rated at its value in thousands: no formula
   rates a rule, and the values were set by power (section 1, section 8: "a
   +1 and a +3 item should not draw the same guard"). A consumable counts its
   one use the same way.
 
-| Tier        | Power       | What                                                                                                              | Count | Where it lies (MAP_COMPOSITION 17)                                                                         |
-| ----------- | ----------- | ----------------------------------------------------------------------------------------------------------------- | ----- | ---------------------------------------------------------------------------------------------------------- |
-| 1 Minor     | 1.5 or less | Tin Sabre, Pot Lid, Galoshes, Spyglass, Thermos of Strong Tea, Scholar's Bookmark; the 12 consumables             | 18    | Anywhere, unguarded too                                                                                    |
-| 2 Major     | 2-3         | The other 24 Trinkets and the 3 sea Trinkets                                                                      | 27    | Behind a guard                                                                                             |
-| 3 Grand     | 4-5         | 19 Wonders, the 6 cursed Wonders and the 5 sea Wonders                                                            | 30    | Behind a guard of the valuable class (8 recruit weeks) or stronger; in a start area only the strange thing |
-| 4 Legendary | 6 and up    | Winter's Pocket Watch, the Bellhop's Cap, the Whetstone Pendant; the 12 Marvel pieces and 4 Marvels; the Keystone | 20    | Behind a legendary guard (10.5 recruit weeks), two days or more from every start                           |
+| Tier        | Power       | What                                                                                                                                       | Count | Where it lies (MAP_COMPOSITION 17)                                                                         |
+| ----------- | ----------- | ------------------------------------------------------------------------------------------------------------------------------------------ | ----- | ---------------------------------------------------------------------------------------------------------- |
+| 1 Minor     | 1.5 or less | Tin Sabre, Pot Lid, Galoshes, Spyglass, Thermos of Strong Tea, Scholar's Bookmark; the 12 consumables                                      | 18    | Anywhere, unguarded too                                                                                    |
+| 2 Major     | 2-3         | The other 24 Trinkets and the 3 sea Trinkets                                                                                               | 27    | Behind a guard                                                                                             |
+| 3 Grand     | 4-5         | 30 Wonders, the 6 cursed Wonders and the 5 sea Wonders                                                                                     | 41    | Behind a guard of the valuable class (8 recruit weeks) or stronger; in a start area only the strange thing |
+| 4 Legendary | 6 and up    | Winter's Pocket Watch, the Bellhop's Cap, the Whetstone Pendant, the Money Tree in a Pot; the 12 Marvel pieces and 4 Marvels; the Keystone | 21    | Behind a legendary guard (10.5 recruit weeks), two days or more from every start                           |
 
 Every artifact of a tier is stronger than every artifact of the tiers below
 (`tests/data/artifact-tiers.test.ts` checks it, that every artifact has a
@@ -280,7 +327,7 @@ grades say what kind of rule an artifact has, tiers how strong it is.
 | Decision                                             | Why                                                                                                              |
 | ---------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
 | Four tiers named Minor, Major, Grand, Legendary      | "Relic" is the Keystone's kind already; four bands fit the four guard steps (free, a guard, valuable, legendary) |
-| The three 6000 Wonders are Legendary with the pieces | They are rated as high as a piece; a piece's set is worth more, but one piece alone does what a Wonder does      |
+| The three 6000 Wonders are Legendary with the pieces | They are rated as high as a piece; a piece's set is worth more. The Money Tree (8000: 500 gold a day) joins them |
 | Cursed Wonders are Grand                             | Their bonuses (up to +8 stats) are Legendary-sized; their drawbacks bring them down to a Wonder's value          |
 | Consumables are Minor                                | One use; the dearest (Letter of Safe Conduct, 1200) is still worth less than a +2 Trinket                        |
 
@@ -322,3 +369,36 @@ class. Pieces inside banks (the Keeper's Vault, the large Landfall Wreck,
 the Kraken's Deep) are guarded by the bank's own class by value instead
 (section 9 counts what a hero picks up, not a bank's hoard), and a seer
 hut may pay one as a quest reward.
+
+## 11. Artifacts that work alone (bead bzc.307)
+
+The user: "look into magic and artifacts... they need to be varied and
+powerful and easy to understand". Until then about half the Wonders only
+changed another effect (Gardener's Apron, the Lightning Rod, the Bailiff's
+Greatcoat, the Metronome Spurs, the Whetstone Pendant), spoke in condition
+names, or did nothing found alone; hardly any did anything on the map.
+
+The rule for every Wonder and Marvel piece: it does something strong found
+**alone**, and its text is **one plain sentence with its numbers** and no
+condition name. Slots, values, ids, pictures and names stayed, so old saves
+keep working.
+
+| Decision                                                                                                                                                                                               | Why                                                                                                  |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------- |
+| "Strongest stack" all battle: the one worth most at the start, then the next                                                                                                                           | A bonus that jumped from stack to stack as counts fall would be hard to follow                       |
+| What an artifact makes a stack do shows on the stack's card, the forecast and the log, by the artifact's name                                                                                          | The player should see where a number comes from                                                      |
+| Conditions stay behind the plain words where one fits exactly (Umbrella: Warded 30; Vest: Thorned 10; Olive Branch: Mollified 30; Spurs: Hastened 1; Slippers: Hushed 2; Unsigned Treaty: Scapegoat 1) | They already show, stack and are undone by the same spells                                           |
+| Winter's Pocket Watch no longer freezes                                                                                                                                                                | A frozen stack also breaks free when struck; "misses its turn" is one rule and it still strikes back |
+| A Pinch of Sand never costs the stack its own turn                                                                                                                                                     | An extra turn given to a stack yet to act used to replace its turn                                   |
+| Gardener's Apron rounds to the nearest, and works when the enemy retreats                                                                                                                              | A quarter of two dead Knights rounded down is nothing                                                |
+| Skeletons join a stack of Skeletons or a free slot, else none come                                                                                                                                     | An army never drops a stack by itself                                                                |
+| The Spade is the only artifact that makes an army larger than it was                                                                                                                                   | The Apron, the Watering Can, the Cider Flask and the Bloodstone Ring stop at what the stack had      |
+| The Upper Bulb is no longer cursed; the Hourglass still is                                                                                                                                             | A piece that helps alone needs no curse; two Speed and first move for all is worth one               |
+| Treaty Ink also gives +3 Power and +3 Lore                                                                                                                                                             | Its pieces now stand alone (+2 and +2, 25% less damage, round 1), so the set needed more             |
+| Money Tree in a Pot: 8000, Legendary                                                                                                                                                                   | 500 gold a day is a second town hall                                                                 |
+| Quartermaster's Wagon Wheel: essence every second day                                                                                                                                                  | One essence a day, the dearest resource, would outweigh the wood and ore                             |
+| Opera Glasses read the enemy hero, not the army                                                                                                                                                        | Exact army numbers are already shown to everyone                                                     |
+| Named maps leave the new Wonders out of their generated loot                                                                                                                                           | A new Wonder in the pool re-rolled the loot and moved the objects their edits name                   |
+
+The condition tables of CONTENT_SPELLS list what made
+and used each condition before this bead.

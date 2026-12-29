@@ -22,14 +22,7 @@ import { heroBattleProfile } from "../../../src/core/game/index.ts";
 import { unspentPageOf } from "../../../src/core/game/battle-profile.ts";
 import { magicFromProfile } from "../../../src/core/battle/resolver.ts";
 import { ARTIFACT_LIST } from "../../../src/data/artifacts.ts";
-import {
-  battle,
-  C,
-  S,
-  kinds,
-  stack,
-  withConditions,
-} from "../magic/helpers.ts";
+import { battle, S, stack } from "../magic/helpers.ts";
 import { field, gameOn } from "../game/helpers.ts";
 
 const CENTRE: Hex = { col: 7, row: 5 };
@@ -81,67 +74,71 @@ describe("item acts", () => {
     expect([...acts].sort()).toEqual([...ITEM_ACT_IDS].sort());
   });
 
-  it("Tinderbox: one more Fuel, once per battle", () => {
-    const s0 = board(["tinderbox"]);
-    expect(s0.sides.attacker.magic!.fuelMax).toBe(1);
-    const s1 = applyAction(s0, item(s0, "tinderbox", [])).state;
-    expect(s1.sides.attacker.magic!.fuelMax).toBe(2);
-    expect(actionError(s1, item(s1, "tinderbox", []))).toMatch(/used/);
-    expect(actionError(board([]), item(s0, "tinderbox", []))).toMatch(
+  it("Cider Flask: 150 HP to one of your stacks, once, reviving", () => {
+    const s0 = board(["cider-flask"]);
+    const act = item(s0, "cider-flask", [S("a1")]);
+    expect(actionError(s0, act)).toBeNull();
+    const s1 = applyAction(s0, act).state;
+    expect(stack(s1, "a1").count).toBe(10); // 5 of 10 dead, never more back
+    expect(actionError(s1, item(s1, "cider-flask", [S("a1")]))).toMatch(/used/);
+    expect(actionError(s0, item(s0, "cider-flask", [S("d0")]))).toMatch(
+      /yours/,
+    );
+    expect(actionError(s0, item(s0, "cider-flask", [S("a2")]))).toMatch(
+      /lost no health/,
+    );
+    expect(actionError(board([]), item(s0, "cider-flask", [S("a1")]))).toMatch(
       /no such item/,
     );
   });
 
-  it("Cider Flask: ends Ripening and heals 3 x its size, reviving", () => {
-    const s0 = withConditions(board(["cider-flask"]), "a1", [
-      { kind: "ripening", size: 10 },
-    ]);
-    const s1 = applyAction(
-      s0,
-      item(s0, "cider-flask", [C(s0, "a1", "ripening")]),
-    ).state;
-    expect(kinds(s1, "a1")).not.toContain("ripening");
-    expect(stack(s1, "a1").count).toBe(8); // 5 + 30 HP of 10-HP Pikemen
-    const foe = withConditions(board(["cider-flask"]), "d0", [
-      { kind: "ripening", size: 10 },
-    ]);
-    expect(
-      actionError(foe, item(foe, "cider-flask", [C(foe, "d0", "ripening")])),
-    ).toMatch(/yours/);
-  });
-
-  it("The Bellhop's Cap: moves a condition between two stacks beside yours", () => {
-    const s0 = withConditions(board(["the-bellhops-cap"]), "a2", [
-      { kind: "slowed", size: 2, clock: 2 },
-    ]);
-    const act = item(s0, "the-bellhops-cap", [
-      S("a1"),
-      C(s0, "a2", "slowed"),
-      S("d0"),
-    ]);
+  it("The Bellhop's Cap: one of your stacks to any free hex", () => {
+    const s0 = board(["the-bellhops-cap"]);
+    const far: Hex = { col: 13, row: 9 };
+    const act = item(s0, "the-bellhops-cap", [S("a1"), { hex: far }]);
     expect(actionError(s0, act)).toBeNull();
     const s1 = applyAction(s0, act).state;
-    expect(kinds(s1, "a2")).not.toContain("slowed");
-    expect(kinds(s1, "d0")).toContain("slowed");
-    expect(
-      actionError(
-        s0,
-        item(s0, "the-bellhops-cap", [S("d0"), C(s0, "a2", "slowed"), S("a1")]),
-      ),
-    ).toMatch(/yours/);
+    expect(stack(s1, "a1").hex).toEqual(far);
+    expect(s1.activeStackId).toBe(s0.activeStackId); // it takes no turn
+    const bad = (t: Parameters<typeof item>[2]) =>
+      actionError(s0, item(s0, "the-bellhops-cap", t));
+    expect(bad([S("d0"), { hex: far }])).toMatch(/yours/);
+    expect(bad([S("a1"), { hex: around[0] as Hex }])).toMatch(/not free/);
   });
 
-  it("A Pinch of Sand: winds a clock by 2 the helpful way", () => {
-    const s0 = withConditions(board(["a-pinch-of-sand"]), "a1", [
-      { kind: "fired-up", size: 2, clock: 2 },
-    ]);
-    const s1 = applyAction(
-      s0,
-      item(s0, "a-pinch-of-sand", [C(s0, "a1", "fired-up")]),
-    ).state;
-    expect(
-      stack(s1, "a1").conditions.find((c) => c.kind === "fired-up")?.clock,
-    ).toBe(4);
+  it("A Pinch of Sand: the stack acts again right after this turn", () => {
+    const s0 = board(["a-pinch-of-sand"]);
+    const s1 = applyAction(s0, item(s0, "a-pinch-of-sand", [S("a1")])).state;
+    const s2 = applyAction(s1, {
+      type: "defend",
+      stackId: s1.activeStackId as string,
+    }).state;
+    expect(s2.activeStackId).toBe("a1");
+    const turns = (s: BattleState): number => {
+      let n = 0;
+      for (let x = s; x.round === 1; n++) {
+        if (n > 20) break;
+        x = applyAction(x, {
+          type: "defend",
+          stackId: x.activeStackId as string,
+        }).state;
+      }
+      return n;
+    };
+    expect(turns(s1)).toBe(turns(s0) + 1);
+    expect(actionError(s0, item(s0, "a-pinch-of-sand", [S("d0")]))).toMatch(
+      /yours/,
+    );
+  });
+
+  it("the computer player's item targets are legal", () => {
+    for (const id of ["a-pinch-of-sand", "cider-flask", "the-bellhops-cap"]) {
+      const s0 = board([id]);
+      const targets = actDef(id).aiTargets!(s0, s0.activeStackId as string);
+      expect(targets.length, id).toBeGreaterThan(0);
+      for (const t of targets)
+        expect(actionError(s0, item(s0, id, t)), id).toBeNull();
+    }
   });
 });
 

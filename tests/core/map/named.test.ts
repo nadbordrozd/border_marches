@@ -259,11 +259,15 @@ const SNAPSHOT: Record<
   // Bead bzc.303 (MAGIC_V3 rule 4): the five condition tools went from tier
   // 2 to 3, so shrines, scholars and scroll prizes of those tiers hold other
   // spells on every map; nothing else differs.
+  // Bead bzc.307 (artifacts): the Upper Bulb is no longer cursed, whole
+  // Marvels are no cursed loot and some Wonders changed value, so a few
+  // artifacts drawn, with their guards, are others (1-5 objects a map on
+  // six maps); nothing placed moved. The six new Wonders are left out.
   "keepers-toll": {
-    base: "cdbab0b0",
+    base: "63d88418",
     // Bead bzc.110: buildings moved out of the ways (the oasis that had
     // no room removed by an edit).
-    built: "f7bf1ac5",
+    built: "82ad3bc5",
     objects: 380,
     towns: [
       ["town-1", 7, 7, null],
@@ -277,7 +281,7 @@ const SNAPSHOT: Record<
     base: "76d091fd",
     // Bead bzc.110: buildings moved out of the ways. Bead bzc.249: fourteen
     // site guards by the two northern starts (the fill makes room).
-    built: "c87ac3e2",
+    built: "788b9562",
     objects: 779,
     towns: [
       ["town-1", 30, 60, null],
@@ -315,8 +319,8 @@ const SNAPSHOT: Record<
   // bzc.135: its base moved only by the seeded faction of Compass Rose
   // (town-5, undead to humans), which its edits pin to humans.
   "cartographers-folly": {
-    base: "07345c53",
-    built: "980112f1",
+    base: "88d44d1d",
+    built: "02943309",
     objects: 831,
     towns: [
       ["town-1", 59, 8, null],
@@ -358,8 +362,8 @@ const SNAPSHOT: Record<
   // or more from every start (six objects more). Bead bzc.249: 21 site
   // guards by the Realm and the Candy Kingdom.
   "tenfold-shore": {
-    base: "f67de8db",
-    built: "b48ed0df",
+    base: "4fa4f978",
+    built: "93df941a",
     objects: 1295,
     towns: [
       ["town-1", 20, 33, null],
@@ -377,8 +381,8 @@ const SNAPSHOT: Record<
   // its ragged coast and own zone warp (MapChart.warp, opt-in), seed 37.
   // Bead bzc.249: twelve site guards, nine by the western start.
   "quartered-crown": {
-    base: "5034cf14",
-    built: "c438f04f",
+    base: "8c9d0451",
+    built: "3508c226",
     objects: 1162,
     towns: [
       ["town-1", 53, 21, null],
@@ -396,8 +400,8 @@ const SNAPSHOT: Record<
   },
   // The demo map (bead bzc.289), tested in tests/ui/grand-tour.test.ts.
   "grand-tour": {
-    base: "160165b3",
-    built: "33a16dbf",
+    base: "30f704f2",
+    built: "4037fd0e",
     objects: 150,
     towns: [
       ["town-1", 22, 34, "Oathmere"],

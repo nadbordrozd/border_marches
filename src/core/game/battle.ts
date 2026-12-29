@@ -33,7 +33,7 @@ import {
 } from "../../data/naval.ts";
 import type { BattleLayout } from "../battle/types.ts";
 import { getHeroClass } from "../../data/hero.ts";
-import { REPAIR_YARD_SHARE, SPECIALS } from "../../data/factionTowns.ts";
+import { SPECIALS } from "../../data/factionTowns.ts";
 import type { CreatureId, FactionId } from "../../data/types.ts";
 import type { Terrain } from "../map/types.ts";
 import { deriveSeed } from "../rng.ts";
@@ -43,9 +43,16 @@ import {
   takePickupAfterFight,
   visitAtHero,
 } from "./adventure.ts";
+import {
+  RAISED_CREATURE,
+  battleAftermath,
+  killedHp,
+  lastStand,
+  type BattleAftermath,
+} from "./aftermath.ts";
 import { heroArtifacts, spoilsEvent, takeSpoils } from "./artifacts.ts";
 import { heroBattleProfile, type HeroBattleProfile } from "./battle-profile.ts";
-import { effectsOf, heroStats } from "./effects.ts";
+import { heroStats } from "./effects.ts";
 import { deckGunBonus } from "./harbour.ts";
 import { gainXp } from "./hero.ts";
 import {
@@ -579,37 +586,6 @@ function validSurvivors(
 
 const total = (ns: readonly number[]): number => ns.reduce((a, b) => a + b, 0);
 
-/**
- * The last stand (RULES_V2 1.12): a winner left with no creatures keeps
- * one creature of its weakest stack, the one with the lowest fight value
- * per creature (the first in deployment order on a tie). Null when the
- * side brought no stacks.
- */
-function lastStand(
-  stacks: readonly BattleStack[],
-): { survivors: number[]; index: number } | null {
-  let index = -1;
-  let best = Infinity;
-  stacks.forEach((s, i) => {
-    const fv = getCreature(s.creature).fightValue;
-    if (fv < best) {
-      best = fv;
-      index = i;
-    }
-  });
-  if (index < 0) return null;
-  return { survivors: stacks.map((_, i) => (i === index ? 1 : 0)), index };
-}
-
-/** XP for killing: total HP of the creatures of `stacks` that died. */
-function killedHp(stacks: readonly BattleStack[], survivors: number[]): number {
-  let xp = 0;
-  stacks.forEach((s, i) => {
-    xp += (s.count - (survivors[i] ?? 0)) * getCreature(s.creature).hp;
-  });
-  return xp;
-}
-
 /** Writes survivors back into army slots, in place. */
 function applySurvivors(
   army: ArmySlots,
@@ -640,43 +616,48 @@ function takeArtifacts(
   events.push(spoilsEvent(winner, loser, moved));
 }
 
-/** A machine leaves a wreck (FACTION_DWARVES 1). */
-function isMachineCreature(creature: CreatureId): boolean {
-  return getCreature(creature).tags?.remains === "wreck";
-}
-
 /**
- * Field Surgeon (CONTENT_HEROES 2), in place: after a won battle each
- * stack regains tenths of the creatures it lost, rounded down. The
- * Repair Yard (FACTION_DWARVES 9), when the hero's owner holds one, adds
- * a third for each machine stack: the two shares add before rounding.
+ * Writes what the battle gives its winner (aftermath.ts), in place: its
+ * creatures back, the Spade's Skeletons, the Greatcoat's gold.
  */
-function fieldSurgeon(
+function takeAftermath(
   state: GameState,
   hero: HeroState,
+  after: BattleAftermath | null,
   stacks: readonly BattleStack[],
   slots: readonly number[],
-  survivors: readonly number[],
+  events: GameEvent[],
 ): void {
-  const tenths = effectsOf(hero, "field-surgeon").reduce(
-    (n, e) => n + e.effect.tenths,
-    0,
-  );
-  const yard = playerSpecials(state, hero.owner).includes(SPECIALS.repairYard);
-  if (tenths <= 0 && !yard) return;
-  const { num, den } = REPAIR_YARD_SHARE;
+  if (after === null) return;
   slots.forEach((slot, i) => {
+    const back = after.back[i] ?? 0;
     const creature = stacks[i]?.creature;
-    if (creature === undefined) return;
-    const before = stacks[i]?.count ?? 0;
-    const lost = before - (survivors[i] ?? 0);
-    // tenths / 10 + (machine ? num / den : 0), over 10 x den.
-    const share =
-      tenths * den + (yard && isMachineCreature(creature) ? 10 * num : 0);
-    const back = Math.floor((lost * share) / (10 * den));
-    if (back <= 0) return;
-    const s = hero.army[slot];
-    hero.army[slot] = { creature, count: (s?.count ?? 0) + back };
+    if (back <= 0 || creature === undefined) return;
+    hero.army[slot] = {
+      creature,
+      count: (hero.army[slot]?.count ?? 0) + back,
+    };
+  });
+  const raised = after.raised;
+  if (raised !== null && !raised.noRoom) {
+    const same = hero.army.findIndex((s) => s?.creature === RAISED_CREATURE);
+    const slot = same >= 0 ? same : hero.army.findIndex((s) => s === null);
+    if (slot >= 0)
+      hero.army[slot] = {
+        creature: RAISED_CREATURE,
+        count: (hero.army[slot]?.count ?? 0) + raised.count,
+      };
+  }
+  if (after.gold > 0) {
+    const p = findPlayer(state, hero.owner);
+    if (p !== undefined) p.resources.gold += after.gold;
+  }
+  events.push({
+    type: "battle-aftermath",
+    heroId: hero.id,
+    back: after.back.reduce((a, b) => a + b, 0),
+    raised: raised === null || raised.noRoom ? 0 : raised.count,
+    gold: after.gold,
   });
 }
 
@@ -831,15 +812,14 @@ export function applyBattleResult(
       );
     }
     if (foe !== undefined) {
-      if (retreat === undefined) {
-        fieldSurgeon(
-          next,
-          foe,
-          setup.defender.stacks,
-          defenderSlots,
-          defenderSurvivors,
-        );
-      }
+      takeAftermath(
+        next,
+        foe,
+        battleAftermath(setup, result),
+        setup.defender.stacks,
+        defenderSlots,
+        events,
+      );
       gainXp(foe, killedHp(setup.attacker.stacks, attackerSurvivors), events);
     }
     heroLost(next, hero, foe, retreat === "attacker", events);
@@ -847,15 +827,14 @@ export function applyBattleResult(
     return success(next, events);
   }
 
-  if (retreat === undefined) {
-    fieldSurgeon(
-      next,
-      hero,
-      setup.attacker.stacks,
-      attackerSlots,
-      attackerSurvivors,
-    );
-  }
+  takeAftermath(
+    next,
+    hero,
+    battleAftermath(setup, result),
+    setup.attacker.stacks,
+    attackerSlots,
+    events,
+  );
   const xp = killedHp(setup.defender.stacks, defenderSurvivors);
   gainXp(hero, xp, events);
   // Loot Pile (FACTION_GOBLINS 9): gold equal to the battle's XP, once.
