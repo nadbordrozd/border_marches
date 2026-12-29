@@ -114,7 +114,10 @@ export function terrainObjects(map: GameMap): MapObject[] {
   return map.objects.filter((o) => o.kind !== "buried");
 }
 
-/** Object entrances next to a road: the road runs into them. */
+/**
+ * Object entrances next to a road, diagonally too: the road runs into them
+ * (`roadChains` says which road cell joins the door, if any).
+ */
 export function roadEnds(
   map: GameMap,
   objects: readonly MapObject[],
@@ -127,6 +130,10 @@ export function roadEnds(
       [1, 0],
       [-1, 0],
       [0, -1],
+      [-1, 1],
+      [1, 1],
+      [-1, -1],
+      [1, -1],
     ].some(([dx = 0, dy = 0]) => {
       const x = obj.x + dx;
       const y = obj.y + dy;

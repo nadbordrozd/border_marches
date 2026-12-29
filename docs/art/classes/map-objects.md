@@ -473,9 +473,14 @@ and boats fly none.
 - **Review.** `tests/ui/owner-flag-check.mjs` (muted, hand-built
   ownership on the map debug page): 1280 x 800 shots of each town, native
   and 2x crops of towns and sites, four wave frames.
-- The faction outposts keep their baked faction flags (the undead's purple
-  pennant, the goblins' green flags, the candy pink one); the owner flag
-  stands apart on its own roof or tower.
+- **No player colours in baked cloth** (bead bzc.172, from bzc.163). Flags,
+  pennants and hanging banners painted into a site are undyed cloth, so only
+  the owner flag shows a player's colour: ash linen on the undead outpost
+  (it had read as the Purple player's), tan canvas on the goblins', cream on
+  the humans' and the candy one, off-white on the arena and the rally camp.
+  Made by recorded `edits` steps in the `map-objects` set, no new takes. The
+  pirate cove's flag stays black, and the keymasters' tents and border gates
+  keep their colours: there the colour names the key.
 
 ## Acceptance
 

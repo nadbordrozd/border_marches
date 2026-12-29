@@ -27,6 +27,7 @@
  * players (player 0 human, the rest AI). A player's index is its seat: its
  * colour and its start on the map. The human may hold any seat (bead
  * bzc.292). A player that `options.players` does not give a faction plays
+ * the one its town on the map names (bead bzc.172), else
  * {@link DEFAULT_FACTION} (the Realm); "random" is drawn from the seed
  * ({@link resolveFactions}).
  */
@@ -263,6 +264,22 @@ function mapPlayers(map: GameMap): number[] {
 }
 
 /**
+ * The faction the map gives a player: that of its first town with a
+ * playable one (a `home` town keeps its own whoever owns it, so it says
+ * nothing about its owner). Undefined when the map leaves it open.
+ */
+function mapFaction(map: GameMap, player: number): FactionId | undefined {
+  for (const obj of map.objects) {
+    if (obj.kind !== "town" || isHomeTown(obj)) continue;
+    if (townOwner(obj) !== player) continue;
+    const faction = obj.data["faction"];
+    if (typeof faction === "string" && townTree(faction) !== undefined)
+      return faction as FactionId;
+  }
+  return undefined;
+}
+
+/**
  * The initial state for a map. `options` may be a seed (the MVP
  * signature). Throws when the map has no hero start for player 0, a
  * faction has no town data, or objects have bad data.
@@ -291,7 +308,7 @@ export function newGame(
   ids.forEach((id) => {
     setups.set(id, {
       kind: id === 0 ? "human" : "ai",
-      faction: DEFAULT_FACTION,
+      faction: mapFaction(map, id) ?? DEFAULT_FACTION,
       ...given?.[id],
     });
   });

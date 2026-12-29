@@ -9,7 +9,18 @@ import {
   moveHeroAlong,
   newGame,
 } from "../../../src/core/game/index.ts";
+import { playerSpecials } from "../../../src/core/game/state.ts";
+import { generateMap } from "../../../src/core/map/generate.ts";
+import { buildNamedMap } from "../../../src/core/map/named.ts";
 import { DEFAULT_FACTION } from "../../../src/data/defaults.ts";
+import {
+  buildingDef,
+  playableFactions,
+  townTree,
+} from "../../../src/data/factions.ts";
+import { ADMIRALTY_SPECIAL } from "../../../src/data/naval.ts";
+import { findHeroDef } from "../../../src/data/players.ts";
+import { HEAVY_TIMEOUT } from "../../timeouts.ts";
 import { buildSmallMap } from "../../fixtures/small-map.ts";
 import { ok } from "./helpers.ts";
 
@@ -136,6 +147,69 @@ describe("newGame on the small fixture map", () => {
     );
     expect(() => newGame(badMonster)).toThrow(/dragon/);
   });
+});
+
+describe("a town's faction (bead bzc.172)", () => {
+  const withFaction = (faction: string) => {
+    const map = buildSmallMap();
+    map.objects = map.objects.map((o) =>
+      o.id === "town-1" ? { ...o, data: { ...o.data, faction } } : o,
+    );
+    return map;
+  };
+
+  it("comes from the map object when the player is given none", () => {
+    for (const { id } of playableFactions()) {
+      const s = newGame(withFaction(id));
+      expect(s.players[0]!.faction).toBe(id);
+      const town = s.towns["town-1"]!;
+      expect(town.faction).toBe(id);
+      expect(findHeroDef(s.heroes[0]!.defId)?.faction).toBe(id);
+      // So its special buildings count, the Admiralty among them.
+      town.buildings.push("admiralty");
+      expect(playerSpecials(s, 0)).toContain(ADMIRALTY_SPECIAL);
+    }
+  });
+
+  it("is the player's own when the setup gives one", () => {
+    const s = newGame(withFaction("undead"), {
+      players: [{ kind: "human", faction: "dwarves" }],
+    });
+    expect(s.players[0]!.faction).toBe("dwarves");
+    expect(s.towns["town-1"]!.faction).toBe("dwarves");
+  });
+
+  it(
+    "is right for every town of a real game, whoever sits where",
+    { timeout: HEAVY_TIMEOUT },
+    () => {
+      const factions = playableFactions().map((f) => f.id);
+      for (const map of [
+        buildNamedMap("keepers-toll"),
+        generateMap(3, { size: "S", players: 4, activePlayers: 4 }),
+      ]) {
+        const seats = map.objects.filter((o) => o.kind === "hero-start").length;
+        factions.forEach((_, turn) => {
+          const players = Array.from({ length: seats }, (_v, k) => ({
+            kind: k === 0 ? ("human" as const) : ("ai" as const),
+            faction: factions[(turn + k) % factions.length]!,
+          }));
+          const s = newGame(map, { players });
+          for (const town of Object.values(s.towns)) {
+            if (town.isHold) continue;
+            if (town.owner !== null)
+              expect(town.faction).toBe(players[town.owner]!.faction);
+            const tree = townTree(town.faction)!;
+            expect(
+              tree.order.some(
+                (b) => buildingDef(town.faction, b)?.special !== undefined,
+              ),
+            ).toBe(true);
+          }
+        });
+      }
+    },
+  );
 });
 
 describe("determinism", () => {

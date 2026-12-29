@@ -139,9 +139,11 @@ export interface RoadSegment {
  * The road graph's paths: chains of road cells between junctions and ends
  * (a node with other than two links), as lists of cells. A road cell links
  * its orthogonal road neighbours, and a diagonal one only when neither
- * shared corner cell is a road node (a genuinely diagonal road: a turn
+ * shared corner cell is a road cell (a genuinely diagonal road: a turn
  * stays an L, a junction a plain T or plus). `extraNodes` (object
- * entrances) join orthogonal road cells only, one each.
+ * entrances) join one orthogonal road cell, or with none the ends of the
+ * spurs one cell diagonally off; they never cut the road that passes them: a
+ * road laid round a mine often goes diagonally past its door (bead bzc.172).
  */
 export function roadChains(
   map: GameMap,
@@ -193,9 +195,10 @@ export function roadChains(
         const other = kindAt(x + dx, y + dy);
         if (other === 0 || (own === 2 && other === 2)) continue;
         if (dx !== 0 && dy !== 0) {
-          // Diagonal: only between road cells, and only round no corner.
+          // Diagonal: only between road cells, and only round no road
+          // corner. A door at the corner is no road: the track passes it.
           if (own !== 1 || other !== 1) continue;
-          if (kindAt(x + dx, y) !== 0 || kindAt(x, y + dy) !== 0) continue;
+          if (kindAt(x + dx, y) === 1 || kindAt(x, y + dy) === 1) continue;
         }
         link(y * width + x, (y + dy) * width + x + dx);
       }
@@ -207,6 +210,23 @@ export function roadChains(
     for (const other of list.slice(1)) unlink(index, other);
   }
   const degree = (index: number): number => adjacency.get(index)?.length ?? 0;
+  // A spur that ends one cell diagonally off a door runs on up to it.
+  const ends = Array.from(node, (kind, k) => kind === 1 && degree(k) <= 1);
+  node.forEach((kind, index) => {
+    if (kind !== 2 || degree(index) > 0) return;
+    const x = index % width;
+    const y = Math.floor(index / width);
+    for (const [dx, dy] of [
+      [-1, 1],
+      [1, 1],
+      [-1, -1],
+      [1, -1],
+    ] as const) {
+      const other = (y + dy) * width + x + dx;
+      if (kindAt(x + dx, y + dy) === 1 && ends[other] === true)
+        link(index, other);
+    }
+  });
   const seen = new Set<string>();
   const edgeKey = (a: number, b: number): string =>
     a < b ? `${a}:${b}` : `${b}:${a}`;

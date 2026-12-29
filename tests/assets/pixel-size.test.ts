@@ -22,6 +22,7 @@ import type { SceneEntry } from "../../src/render/map/scene.ts";
 import { DECORATIONS } from "../../src/assets/decorations.ts";
 import { PEAK_ASSETS } from "../../src/assets/peaks.ts";
 import type { MapObject } from "../../src/core/map/types.ts";
+import { HEAVY_TIMEOUT } from "../timeouts.ts";
 
 const ASSETS = join(import.meta.dirname, "..", "..", "public", "assets");
 
@@ -73,16 +74,20 @@ describe("the map's pixel grid", () => {
     expect(pixelSize(noise(96, 3)).size).toBeCloseTo(3, 1);
   });
 
-  it("has no enlarged sprite", () => {
-    const found = SPRITE_DIRS.flatMap((dir) => pngFiles(join(ASSETS, dir)))
-      .map((file) => ({
-        file: relative(ASSETS, file),
-        size: pixelSizeOfFile(file).size,
-      }))
-      .filter(({ size }) => size > 1)
-      .map(({ file, size }) => `${file} (pixels ${size} wide)`);
-    expect(found).toEqual([]);
-  });
+  it(
+    "has no enlarged sprite",
+    () => {
+      const found = SPRITE_DIRS.flatMap((dir) => pngFiles(join(ASSETS, dir)))
+        .map((file) => ({
+          file: relative(ASSETS, file),
+          size: pixelSizeOfFile(file).size,
+        }))
+        .filter(({ size }) => size > 1)
+        .map(({ file, size }) => `${file} (pixels ${size} wide)`);
+      expect(found).toEqual([]);
+    },
+    HEAVY_TIMEOUT,
+  );
 
   it("draws peaks, decorations, doodads and objects 1:1", () => {
     const entries: SceneEntry[] = [

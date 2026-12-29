@@ -22,6 +22,7 @@ import {
   placeArt,
   SEAT_PX,
 } from "../../src/assets/object-art";
+import { PLAYER_COLOURS } from "../../src/data/players";
 
 const PUBLIC = join(import.meta.dirname, "..", "..", "public");
 
@@ -50,6 +51,31 @@ function rgbaOf(path: string): { w: number; h: number; px: Uint8Array } {
   }
   return { w, h, px };
 }
+
+describe("flags painted into a site (bzc.172)", () => {
+  // Only the owner flag shows a player's colour.
+  it.each([
+    "faction-outpost-undead",
+    "faction-outpost-goblins",
+    "faction-outpost-humans",
+    "arena",
+  ])("%s has no cloth near a player's colour", (name) => {
+    const { px } = rgbaOf(`assets/objects/map/${name}.png`);
+    for (const { id, hex } of PLAYER_COLOURS) {
+      const [r = 0, g = 0, b = 0] = [1, 3, 5].map((k) =>
+        Number.parseInt(hex.slice(k, k + 2), 16),
+      );
+      let near = 0;
+      for (let i = 0; i < px.length; i += 4)
+        if (
+          px[i + 3] === 255 &&
+          Math.hypot(px[i]! - r, px[i + 1]! - g, px[i + 2]! - b) < 65
+        )
+          near += 1;
+      expect(near, id).toBe(0);
+    }
+  });
+});
 
 describe("map object types (bzc.16)", () => {
   it("list the 62 catalogued types, 53 core and 9 stretch, and the 4 winter sites (bzc.87)", () => {

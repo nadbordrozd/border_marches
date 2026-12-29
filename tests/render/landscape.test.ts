@@ -12,6 +12,7 @@ import {
   roadSegments,
 } from "../../src/render/map/road.ts";
 import type { RoadSegment } from "../../src/render/map/road.ts";
+import { roadEnds, terrainObjects } from "../../src/render/map/terrain-plan.ts";
 import { findPathInContext } from "../../src/core/game/pathfinding.ts";
 import { objectBlockedSet } from "../../src/core/map/types.ts";
 import { buildNamedMap } from "../../src/core/map/named.ts";
@@ -116,6 +117,90 @@ describe("grid roads", () => {
     for (const s of roadSegments(map))
       expect(s.length).toBeCloseTo(CELL * Math.SQRT2, 6);
   });
+
+  // Bead bzc.172: a road laid round a mine goes diagonally past its door.
+  it("draws a diagonal road past a door at its corner, and the door's stub", () => {
+    const map = roadMap(5, 5, [
+      [0, 0],
+      [1, 0],
+      [2, 1],
+      [3, 1],
+    ]);
+    // The door at (2, 0) stands at the corner of the diagonal step.
+    const links = roadSegments(map, [[2, 0]]).length;
+    expect(links).toBe(4);
+    const [mx, my] = centre(1.5, 0.5);
+    expect(roadDistance(roadSegments(map, [[2, 0]]), mx, my)).toBeLessThan(1);
+  });
+
+  it("runs a spur's end up to a door one cell diagonally off, not a road that passes", () => {
+    const spur = roadMap(5, 5, [
+      [0, 3],
+      [1, 3],
+    ]);
+    const [dx, dy] = centre(2, 2);
+    expect(roadDistance(roadSegments(spur, [[2, 2]]), dx, dy)).toBeLessThan(1);
+    // Two spurs that end at one door both reach it.
+    const two = roadMap(5, 5, [
+      [0, 3],
+      [1, 3],
+      [3, 1],
+      [4, 1],
+    ]);
+    expect(roadSegments(two, [[2, 2]])).toHaveLength(4);
+    const passing = roadMap(5, 5, [
+      [0, 3],
+      [1, 3],
+      [1, 4],
+    ]);
+    expect(roadSegments(passing, [[2, 2]])).toHaveLength(2);
+  });
+
+  it(
+    "joins every two neighbouring road cells on real maps",
+    { timeout: HEAVY_TIMEOUT },
+    () => {
+      for (const map of [
+        buildNamedMap("keepers-toll"),
+        generateMap(5, { size: "S" }),
+        generateMap(6, { size: "S" }),
+      ]) {
+        const { width } = map;
+        const isRoad = (x: number, y: number): boolean =>
+          x >= 0 && x < width && map.cells[y * width + x]?.road === true;
+        const drawn = new Set<string>();
+        for (const { cells } of roadChains(
+          map,
+          roadEnds(map, terrainObjects(map)),
+        ))
+          cells.slice(1).forEach((to, k) => {
+            const from = cells[k]!;
+            drawn.add(`${from.join()} ${to.join()}`);
+            drawn.add(`${to.join()} ${from.join()}`);
+          });
+        const cut: string[] = [];
+        map.cells.forEach((cell, i) => {
+          if (!cell.road) return;
+          const x = i % width;
+          const y = Math.floor(i / width);
+          for (const [dx, dy] of [
+            [1, 0],
+            [0, 1],
+            [1, 1],
+            [-1, 1],
+          ] as const) {
+            if (!isRoad(x + dx, y + dy)) continue;
+            // A turn is an L through its road corner.
+            if (dx !== 0 && dy !== 0)
+              if (isRoad(x + dx, y) || isRoad(x, y + dy)) continue;
+            const link = `${x},${y} ${x + dx},${y + dy}`;
+            if (!drawn.has(link)) cut.push(link);
+          }
+        });
+        expect(cut).toEqual([]);
+      }
+    },
+  );
 
   it("joins every arm of a plain T at the junction cell", () => {
     const map = roadMap(7, 7, [
