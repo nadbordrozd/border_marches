@@ -456,12 +456,18 @@ function defendLook(s: BattleStack | null): { label: string; rule: string } {
   };
 }
 
-function turnActions(s: BattleStack | null, ctx: BarContext): BarAction[] {
+function turnActions(
+  state: BattleState,
+  s: BattleStack | null,
+  ctx: BarContext,
+): BarAction[] {
   const not = ctx.notTurnReason ?? "Not your turn";
   const defend = defendLook(s);
   let waitReason: string | null = null;
   if (!ctx.playerTurn) waitReason = not;
   else if (s?.waitedThisRound) waitReason = "Already waited this round";
+  else if (s?.owedTurnRound === state.round)
+    waitReason = "An extra turn: its own turn is still to come";
   else if (s && bears(s, "cannotWait")) {
     const c = s.conditions.find((x) => conditionKind(x.kind).cannotWait);
     waitReason = `${c ? conditionKind(c.kind).name : "A condition"} forbids waiting`;
@@ -531,7 +537,7 @@ export function actionBar(state: BattleState, ctx: BarContext): BarAction[] {
     const cat = catapultBarAction(state, ctx);
     if (cat) out.push(cat);
   }
-  out.push(...turnActions(s, ctx));
+  out.push(...turnActions(state, s, ctx));
   let digit = 1;
   return out.map((a) => ({
     ...a,

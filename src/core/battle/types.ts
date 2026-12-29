@@ -412,6 +412,12 @@ export interface BattleStack {
   /** Round in which this stack was granted its extra turn (0: never). */
   readonly extraTurnRound: number;
   /**
+   * Round in which this stack is taking its extra turn before its own turn
+   * of the round (Hurry Up! or A Pinch of Sand on a stack yet to act): its
+   * place in the order is kept, and its own turn still comes. Absent or 0: no turn is owed.
+   */
+  readonly owedTurnRound?: number;
+  /**
    * Round in which this stack was granted its round-end turn (Afters); in
    * that turn it cannot walk. Absent: never.
    */
@@ -433,11 +439,6 @@ export interface BattleStack {
    * It may still strike back. Absent: it does not.
    */
   readonly missesTurn?: boolean;
-  /**
-   * It is taking an extra turn before its own turn of the round (A Pinch of
-   * Sand on a stack yet to act), which it still has. Absent: no.
-   */
-  readonly turnStillDue?: boolean;
   /** Once-per-battle abilities this stack has used. */
   readonly abilitiesUsed: readonly string[];
   /**

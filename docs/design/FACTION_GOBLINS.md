@@ -37,16 +37,16 @@ a faction; strays and caretakers take over guard duty (concept section 7).
 | ------ | ----: | -----: | ----: | ---: | ----: |
 | Weight |     4 |      0 |     2 |    2 |     2 |
 
-- **Magic Guild: five levels**, with the Horde's own spells always in it
-  ([MAGIC_V3.md](MAGIC_V3.md) section 3; the cap was level 3 until bead
-  bzc.303). The weights above choose the guests; the heaviest school is
-  Bloom. Storm comes first with the Weatherwitch herself
-  (Stormcalling and Thunderclap) and the Boomshamans; the guild leaned
-  Storm 4, Bloom 3 until balance round 3 ([BALANCE.md](BALANCE.md)
-  section 9), when a Weatherwitch with three or four Storm damage pages
-  at level 5 won four battles in five against the other magic heroes.
-  Balance round 4 (section 10) moved one more weight from Storm to Clock
-  (Clock 2, Storm 2; was Clock 1, Storm 3).
+- **Magic Guild: five levels**, with the Horde's own eight spells always in it
+  (War Paint to Smash Everything!, [MAGIC_V3.md](MAGIC_V3.md) section 3; the
+  cap was level 3 until bead bzc.303). The weights above choose the guests;
+  the heaviest school is Bloom. Storm comes first with the Weatherwitch
+  herself (Stormcalling and Thunderclap) and the Boomshamans; the guild leaned
+  Storm 4, Bloom 3 until balance round 3 ([BALANCE.md](BALANCE.md) section 9),
+  when a Weatherwitch with three or four Storm damage pages at level 5 won
+  four battles in five against the other magic heroes. Balance round 4
+  (section 10) moved one more weight from Storm to Clock (Clock 2, Storm 2;
+  was Clock 1, Storm 3).
 - **What the wheel gives the Horde.** Storm owns area Harm. A goblin army
   surrounds what it fights, so its area pages hit its own stacks unless its
   town has the Launch Ramp (section 9). Storm is opposed to Accord and Clock: a Challenged or a Delayed on the

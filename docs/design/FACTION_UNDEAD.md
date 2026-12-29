@@ -35,9 +35,9 @@ polite reminders. The Restless keep getting up.
 | ------ | ----: | -----: | ----: | ---: | ----: |
 | Weight |     0 |      1 |     3 |    4 |     2 |
 
-- **Magic Guild: five levels**, with the Restless' own spells always in it
-  ([MAGIC_V3.md](MAGIC_V3.md) section 3). The weights above choose the
-  guests; the heaviest school is Hush.
+- **Magic Guild: five levels**, with the Restless' own eight spells always in
+  it (Last Breath to The Long Night, [MAGIC_V3.md](MAGIC_V3.md) section 3).
+  The weights above choose the guests; the heaviest school is Hush.
 - **What the wheel gives the Restless.** Hush is opposed to Bloom and
   Accord. The Ghouls' Grave Rot (Venomed, a Bloom bane) is home-made Fuel
   on an enemy stack (a Sworn link on a Realm stack is not Fuel, since

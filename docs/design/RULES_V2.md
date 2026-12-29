@@ -274,7 +274,9 @@ round: stack turns and scheduled events.
       (1.7), in any order, before the stack acts.
    4. The stack acts. Reactions resolve (1.10).
    5. If it was granted an extra turn, that turn follows at once, starting
-      at step 3.
+      at step 3. An extra turn given to another stack (Hurry Up!, A
+      Pinch of Sand) comes after the turn now being taken; a stack still to act then keeps its
+      own turn of the round as well, and cannot Wait in the extra one.
 4. **Round end.** Scheduled events due at round end fire in order of
    creation. Conditions' round-end hooks fire in field order, list order.
    Then every clock ticks: conditions in field order and list order, then

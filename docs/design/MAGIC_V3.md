@@ -101,31 +101,57 @@ of the 50 the text promises. A fallen stack that Miracle at Dawn brings back
 stands where it fell, uses up its own remains, and is kept after a won battle,
 as one that rose by Rise Again is.
 
-### The Restless (cold, hunger, the dead rising)
+### The Restless (cold, hunger, the dead rising): built
 
-| Level | Spell          | School | What it does                                                                                                                      |
-| ----: | -------------- | ------ | --------------------------------------------------------------------------------------------------------------------------------- |
-|     1 | Last Breath    | Hush   | Built: deals 20 + 10 P damage to one stack.                                                                                       |
-|     1 | Grave Chill    | Hush   | One enemy stack moves 2 hexes less and deals 25% less damage for 3 rounds.                                                        |
-|     2 | Up Again       | Hush   | Skeletons worth 40 + 20 P HP rise for you from any fallen stack, friend or foe.                                                   |
-|     2 | Blood Thirst   | Hush   | For 3 rounds one of your stacks heals half the damage it deals, bringing back its dead.                                           |
-|     3 | Terror         | Clock  | No enemy stack can strike back for 2 rounds.                                                                                      |
-|     3 | Plague         | Hush   | One enemy stack loses 25 + 11 P HP at each of its turns for 3 rounds, and stacks of its side next to it catch it.                 |
-|     4 | Death's Door   | Hush   | Deals 110 + 45 P damage to one enemy stack; if it dies, it rises as Skeletons on your side.                                       |
-|     5 | The Long Night | Hush   | For 3 rounds, every enemy stack loses 30 + 13 P HP at the start of each round and your most wounded stack heals half of all that. |
+| Level | Spell          | School | What it does                                                                                                                    |
+| ----: | -------------- | ------ | ------------------------------------------------------------------------------------------------------------------------------- |
+|     1 | Last Breath    | Hush   | Built: deals 20 + 10 P damage to one stack.                                                                                     |
+|     1 | Grave Chill    | Hush   | One enemy stack moves 2 hexes less and deals 25% less damage for 3 rounds.                                                      |
+|     2 | Up Again       | Hush   | Skeletons worth 40 + 20 P HP rise for you from any fallen stack, friend or foe.                                                 |
+|     2 | Blood Thirst   | Hush   | For 3 rounds one of your stacks heals half the damage it deals, bringing back its dead.                                         |
+|     3 | Terror         | Clock  | No enemy stack can strike back for 2 rounds.                                                                                    |
+|     3 | Plague         | Hush   | One enemy stack loses 25 + 11 P HP at each of its turns for 3 rounds, and stacks of its side next to it catch it.               |
+|     4 | Death's Door   | Hush   | Deals 110 + 45 P damage to one enemy stack; if it dies, it rises as Skeletons on your side.                                     |
+|     5 | The Long Night | Hush   | For 3 rounds, every enemy stack loses 30 + 13 P HP at the end of each round and your most wounded stack heals half of all that. |
 
-### The Goblin Horde (noise, mobs, explosions)
+Calls made while building it (bzc.304):
 
-| Level | Spell             | School | What it does                                                                            |
-| ----: | ----------------- | ------ | --------------------------------------------------------------------------------------- |
-|     1 | War Paint         | Bloom  | Built: your stack deals 10 + 2 P% more damage for 3 rounds, growing by 10% each turn.   |
-|     1 | Big Rock          | Storm  | Deals 25 + 12 P damage to one enemy stack and knocks it back 1 hex.                     |
-|     2 | Hurry Up!         | Clock  | One of your stacks takes an extra turn this round.                                      |
-|     2 | Stink Bomb        | Hush   | Stacks on a hex and the 6 around it take 20 + 9 P damage and cannot shoot for 2 rounds. |
-|     3 | Mob Rule          | Bloom  | All your stacks get +1 Attack for each stack you have on the field, for 3 rounds.       |
-|     3 | Boom Barrel       | Storm  | Deals 45 + 20 P damage to every stack on a hex and the 6 around it, friend or foe.      |
-|     4 | Big Loud Horn     | Storm  | All your stacks get +4 Attack and +2 Speed for 2 rounds and act first.                  |
-|     5 | Smash Everything! | Storm  | For 2 rounds all your stacks deal double damage, but have 4 less Defense.               |
+- **The Long Night** strikes at the end of each round, this one included, not
+  at the start of the next: the clock on each stack then says exactly how many
+  nights are left. It is a condition on every enemy stack standing when it is
+  cast, so everyone sees it, and what ends harmful effects ends it. Each loss
+  heals the caster's most wounded stack for half, its dead too.
+- **Plague** spreads as a sick stack's turn starts, with the rounds it has
+  left, so it ends for all of them at once and cannot go round for ever.
+- **Death's Door** raises Skeletons worth the HP the stack had left when the
+  spell struck. A summoned stack leaves nothing to rise.
+- Skeletons raised by a spell are there for this battle, do not rise again and
+  never join the army.
+
+### The Goblin Horde (noise, mobs, explosions): built
+
+| Level | Spell             | School | What it does                                                                                                  |
+| ----: | ----------------- | ------ | ------------------------------------------------------------------------------------------------------------- |
+|     1 | War Paint         | Bloom  | Built: your stack deals 10 + 2 P% more damage for 3 rounds, growing by 10% each turn.                         |
+|     1 | Big Rock          | Storm  | Deals 25 + 12 P damage to one enemy stack and knocks it back 1 hex.                                           |
+|     2 | Hurry Up!         | Clock  | One of your stacks takes an extra turn this round.                                                            |
+|     2 | Stink Bomb        | Hush   | Every stack on a hex and the 6 around it, friend or foe, takes 20 + 9 P damage and cannot shoot for 2 rounds. |
+|     3 | Mob Rule          | Bloom  | All your stacks get +1 Attack for each stack you have on the field, for 3 rounds.                             |
+|     3 | Boom Barrel       | Storm  | Deals 45 + 20 P damage to every stack on a hex and the 6 around it, friend or foe.                            |
+|     4 | Big Loud Horn     | Storm  | All your stacks get +4 Attack and +2 Speed for 2 rounds and act first.                                        |
+|     5 | Smash Everything! | Storm  | For 2 rounds all your stacks deal double damage, but have 4 less Defense.                                     |
+
+Calls made while building it (bzc.304):
+
+- **Big Rock** pushes away from the caster's side of the field. With another
+  stack, a wall, a rock or the field's edge behind it, the stack stays where
+  it is and takes the damage only.
+- **Hurry Up!** gives the extra turn right after the turn now being taken. A
+  stack still to act (or one that Waited) keeps its own turn as well; the
+  extra one cannot Wait. One extra turn per stack and round holds, so it never
+  chains (RULES_V2 1.6). The queue shows the extra turn as a "+" tile.
+- **Mob Rule** counts the stacks when it is cast. **Smash Everything!** cannot
+  be Fuelled.
 
 ### The Candy Kingdom (sugar, syrup, stopped clocks): built
 
@@ -291,6 +317,17 @@ New with bead bzc.303. Each has an icon of its own since bead bzc.310
 | Bloodthirsty | It heals N% of the damage its attacks deal, bringing back its dead. | Fangs            |
 | Terrified    | It cannot strike back.                                              | A screaming face |
 | Dazed        | It misses its next turn, but still strikes back.                    | A blue spiral    |
+
+The Restless' own two (bzc.304), in their file:
+
+| Condition  | What it says                                                                                              | Icon        |
+| ---------- | --------------------------------------------------------------------------------------------------------- | ----------- |
+| Plague     | It loses its size in HP at the start of each of its turns; stacks of its side next to it catch it.        | the spell's |
+| Long Night | It loses its size in HP at the end of each round; the other side's most wounded stack heals half of that. | the spell's |
+
+HP lost to a condition shows the condition's name above the number. Both
+show their spell's 64 px painting as the badge until they have 16 px icons of
+their own.
 
 Dazed is a Hold with no gate: it takes a stack of any size, and Wary keeps it
 from being held twice in a row.

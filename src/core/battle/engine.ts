@@ -509,6 +509,8 @@ export function actionError(
   switch (action.type) {
     case "wait":
       if (s.waitedThisRound) return "already waited this round";
+      // Its own turn is still to come: waiting would only throw one away.
+      if (s.owedTurnRound === state.round) return "it acts again later anyway";
       return bears(s, "cannotWait") ? "this stack cannot Wait" : null;
     case "defend":
       return null;
@@ -884,13 +886,14 @@ export function turnOrder(state: BattleState): StackId[] {
 }
 
 /**
- * The active stack's turn is over: it leaves the round's order, unless this
- * was an extra turn taken before its own.
+ * The active stack's turn is over: it leaves the order of the round, unless
+ * that was an extra turn taken before its own (Hurry Up!, A Pinch of Sand;
+ * {@link BattleStack.owedTurnRound}).
  */
-function endOfTurn(d: Draft, id: StackId): void {
+function turnTaken(d: Draft, id: StackId): void {
   d.activeStackId = null;
-  if (d.get(id).turnStillDue === true) {
-    d.update(id, { turnStillDue: false });
+  if (d.get(id).owedTurnRound === d.round) {
+    d.update(id, { owedTurnRound: 0 });
     return;
   }
   d.queue = d.queue.filter((x) => x !== id);
@@ -909,8 +912,6 @@ function beginTurn(
 ): boolean {
   d.activeStackId = id;
   d.emit({ type: "turnStart", stackId: id });
-  if (extra && (d.queue.includes(id) || d.waiting.includes(id)))
-    d.update(id, { turnStillDue: true });
   const s = d.get(id);
   // The run's start (FACTION_LOST_WORLD 3): where it stands as each of
   // its turns begins (a Wait's later turn and an extra turn too).
@@ -962,7 +963,7 @@ function beginTurn(
       stackId: id,
       condition: held?.kind ?? null,
     });
-    endOfTurn(d, id);
+    turnTaken(d, id);
     return false;
   }
   return true;
@@ -975,6 +976,10 @@ function advance(d: Draft, fx: Resolver): void {
     while (d.extraTurns.length > 0) {
       const id = d.extraTurns.shift() as StackId;
       if (!fx.isAlive(id)) continue;
+      // A stack still to act this round keeps its place (Hurry Up!,
+      // A Pinch of Sand).
+      if (d.queue.includes(id) || d.waiting.includes(id))
+        d.update(id, { owedTurnRound: d.round });
       if (beginTurn(d, fx, id, true)) return;
       if (d.winner !== null) return;
     }
@@ -1559,7 +1564,7 @@ export function applyAction(
       });
     }
   }
-  endOfTurn(d, id);
+  turnTaken(d, id);
   advance(d, fx);
   return { state: d.toState(), events: d.events };
 }

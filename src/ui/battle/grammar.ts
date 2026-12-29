@@ -16,6 +16,7 @@ import {
   groundKind,
   hasAbility,
   hasAct,
+  hasConditionKind,
   hexIndex,
   isAlive,
   turnOrder,
@@ -129,6 +130,8 @@ export interface TimelineEntry {
    * the end of the round's turns, after its ordinary one.
    */
   readonly afters?: boolean;
+  /** An extra turn granted and still to come (Hurry Up!), in its own slot. */
+  readonly extra?: boolean;
   /**
    * A Mortar shell in the air (FACTION_DWARVES 5, Lob): where it lands, the
    * round at whose start it does and the Mortars that lobbed it.
@@ -146,6 +149,24 @@ export interface TimelineEntry {
 }
 
 /**
+ * The turns still to come this round, the current one first: a stack with
+ * an extra turn granted (Hurry Up!) has a slot for it besides its own.
+ */
+function turnSlots(
+  state: BattleState,
+): { readonly id: StackId; readonly extra: boolean }[] {
+  const out: { id: StackId; extra: boolean }[] = [];
+  const active = state.activeStackId;
+  if (active !== null) out.push({ id: active, extra: false });
+  for (const id of state.extraTurns)
+    out.push({ id, extra: getStack(state, id).aftersRound !== state.round });
+  for (const id of turnOrder({ ...state, activeStackId: null, extraTurns: [] }))
+    if (id !== active || getStack(state, id).owedTurnRound === state.round)
+      out.push({ id, extra: false });
+  return out;
+}
+
+/**
  * The visible timeline of this round (1.6): stacks in the order they will
  * act (extra turns, then the queue and waiting stacks by timeline class),
  * then the round-end turns still due (Afters, `aftersDue`), then the
@@ -153,10 +174,11 @@ export interface TimelineEntry {
  */
 export function timelineEntries(state: BattleState): TimelineEntry[] {
   const out: TimelineEntry[] = [];
-  for (const id of turnOrder(state)) {
+  for (const { id, extra } of turnSlots(state)) {
     const s = getStack(state, id);
     if (!isAlive(s)) continue;
     const notes: string[] = [];
+    if (extra) notes.push("extra turn");
     if (state.waiting.includes(id)) notes.push("waiting");
     for (const c of s.conditions) {
       const t = conditionKind(c.kind).timelineClass;
@@ -169,6 +191,7 @@ export function timelineEntries(state: BattleState): TimelineEntry[] {
       label: `${creatureName(s.creature, s.count)} ${s.count}`,
       side: s.side,
       note: notes.join(", "),
+      ...(extra ? { extra } : {}),
     });
   }
   if (state.winner === null) {
@@ -222,6 +245,18 @@ export function timelineEntries(state: BattleState): TimelineEntry[] {
     });
   }
   return out;
+}
+
+/**
+ * The condition that took HP by itself (Plague, The Long Night, Burning),
+ * from the rule on the event: its name and school; else null.
+ */
+export function harmCause(
+  e: Extract<BattleEvent, { type: "harm" }>,
+): { readonly name: string; readonly school: School } | null {
+  if (e.harm <= 0 || !e.rule.startsWith("condition:")) return null;
+  const kind = e.rule.slice("condition:".length);
+  return hasConditionKind(kind) ? conditionKind(kind) : null;
 }
 
 /** Names as the chain prints them, read from the state before the action. */

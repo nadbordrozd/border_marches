@@ -880,6 +880,8 @@ class Context {
    * round count it only while it is active ({@link stillToAct}).
    */
   readonly selfId: string | null;
+  /** This decision is that stack's extra turn ({@link extraTurnWorth}). */
+  readonly inExtraTurn: boolean;
   /**
    * The enemy's live shooters out-shoot this side's (fight value): waiting
    * out of reach costs it shots ({@link underFireCost}).
@@ -899,6 +901,9 @@ class Context {
     this.w = w;
     this.me = me;
     this.selfId = state.activeStackId;
+    this.inExtraTurn = state.stacks.some(
+      (s) => s.id === state.activeStackId && s.extraTurnRound === state.round,
+    );
     this.limits = LIMITS[mode];
     this.mode = mode;
     this.memo = memo;
@@ -1246,6 +1251,11 @@ function conditionWorth(
       break;
     case "burning":
     case "leeched":
+      worth = Math.min(s * rounds * vph, value);
+      break;
+    // The Restless' Long Night (MAGIC_V3.md): it strikes at the end of this
+    // round too, so every round left is a loss. What it heals is extra.
+    case "long-night":
       worth = Math.min(s * rounds * vph, value);
       break;
     case "reckoning":
@@ -1995,6 +2005,79 @@ function stillToAct(ctx: Context, state: BattleState, x: BattleStack): boolean {
 }
 
 // ---------------------------------------------------------------------------
+// The Restless' and the Horde's spells (MAGIC_V3.md, bead bzc.304)
+
+/** Plague (the Restless' condition; core/magic/factions/undead.ts). */
+const PLAGUE = "plague";
+/** What a turn of Plague a neighbour has yet to catch counts for. */
+const PLAGUE_CATCH = 0.7;
+/** What an extra turn's strike counts for: the target may strike back. */
+const EXTRA_TURN = 0.7;
+
+/**
+ * What Plague `c` costs `s`'s side: the HP `s` loses at each turn it has
+ * left while it lasts, and a share of what the stacks of its side next to
+ * it will lose once they catch it (so a sick stack is kept apart).
+ */
+function plagueWorth(
+  state: BattleState,
+  s: BattleStack,
+  alive: readonly BattleStack[],
+  c: Condition,
+): number {
+  const clock = c.clock ?? 3;
+  // It bites as a turn starts: this round's bite may be over.
+  const left = (x: BattleStack): number =>
+    x.turnStartedRound === state.round ? clock - 1 : clock;
+  const loss = (x: BattleStack, n: number): number =>
+    Math.min(c.size * n * aiValuePerHp(x.creature), stackValue(x));
+  const turns = left(s);
+  if (turns <= 0) return 0;
+  let v = loss(s, turns);
+  for (const x of alive) {
+    if (x.id === s.id || x.side !== s.side || !isAdjacent(x.hex, s.hex))
+      continue;
+    if (x.conditions.some((y) => y.kind === PLAGUE)) continue;
+    v += PLAGUE_CATCH * loss(x, Math.min(turns, left(x)));
+  }
+  return v;
+}
+
+/**
+ * What the extra turns granted but not yet taken are worth to `ctx.me`
+ * (Hurry Up!): the best strike in reach of each such stack, from where it
+ * stands. The stack whose extra turn has just begun still counts, unless
+ * this decision is that turn.
+ */
+function extraTurnWorth(
+  ctx: Context,
+  state: BattleState,
+  alive: readonly BattleStack[],
+): number {
+  let v = 0;
+  for (const a of alive) {
+    const due =
+      state.extraTurns.includes(a.id) ||
+      (state.activeStackId === a.id &&
+        a.extraTurnRound === state.round &&
+        !(a.id === ctx.selfId && ctx.inExtraTurn));
+    if (!due || bears(a, "cannotAct")) continue;
+    const near = alive.some(
+      (e) => e.side !== a.side && isAdjacent(e.hex, a.hex),
+    );
+    const s = striker(a, a.hex, near, alive, spotMap(alive, a.side));
+    let best = 0;
+    for (const b of alive) {
+      if (b.side === a.side) continue;
+      const x = strikeValue(ctx, state, s, b, b.hex, 0);
+      if (x > best) best = x;
+    }
+    v += (a.side === ctx.me ? 1 : -1) * EXTRA_TURN * best;
+  }
+  return v;
+}
+
+// ---------------------------------------------------------------------------
 // Deck guns (NAVAL.md 3.3 and 12)
 
 /** A scheduled deck gun's Harm (its event's `harm` argument), or 0. */
@@ -2075,6 +2158,10 @@ function staticValue(
         v += sign * ripeningWorth(ctx, state, s, alive, c);
         continue;
       }
+      if (c.kind === PLAGUE) {
+        v -= sign * plagueWorth(state, s, alive, c);
+        continue;
+      }
       const kind = conditionKind(c.kind);
       // A condition that takes retaliations away (Blinding Spit's Jinxed)
       // is worth those it denies, besides its own worth below.
@@ -2092,6 +2179,7 @@ function staticValue(
     }
     if (s.getsUp === true) v += sign * 0.3 * getUpValue(state, s);
   }
+  v += extraTurnWorth(ctx, state, alive);
   if (state.scheduled.length > 0) v += deckGunsOn(ctx, state, alive);
   for (const e of state.scheduled) {
     if (e.effect.id !== GET_UP_EFFECT) continue;

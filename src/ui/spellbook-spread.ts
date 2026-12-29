@@ -499,7 +499,10 @@ export function renderSpread(
     b.append(
       medallion(card, ranks),
       ...(card.note ? [el("span.sb-note", card.note)] : []),
-      el("span.sb-name", card.name),
+      el(
+        `span.sb-name${card.name.length > 15 ? ".sb-name-long" : ""}`,
+        card.name,
+      ),
       el("span.sb-meta", card.cost),
       ...(card.line ? [el("span.sb-line", card.line)] : []),
     );

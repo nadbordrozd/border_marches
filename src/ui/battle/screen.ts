@@ -2669,7 +2669,7 @@ class BattleScreen {
       "span",
       `bm-q bm-${e.side}${e.now ? " bm-q-now" : ""}${
         e.round > this.state.round ? " bm-q-next" : ""
-      }${e.afters ? " bm-q-afters" : ""}`,
+      }${e.afters || e.extra === true ? " bm-q-afters" : ""}`,
     );
     t.dataset["flip"] = e.key;
     t.setAttribute("aria-label", `${e.name} ${e.count}`);

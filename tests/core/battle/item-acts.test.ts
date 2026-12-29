@@ -18,6 +18,7 @@ import {
 import { heroManaCost } from "../../../src/core/battle/magic.ts";
 import { ITEM_ACT_IDS } from "../../../src/core/battle/hero-effects.ts";
 import { heroBook } from "../../../src/ui/battle/magic.ts";
+import { turnQueue } from "../../../src/ui/battle/queue.ts";
 import { heroBattleProfile } from "../../../src/core/game/index.ts";
 import { unspentPageOf } from "../../../src/core/game/battle-profile.ts";
 import { magicFromProfile } from "../../../src/core/battle/resolver.ts";
@@ -129,6 +130,21 @@ describe("item acts", () => {
     expect(actionError(s0, item(s0, "a-pinch-of-sand", [S("d0")]))).toMatch(
       /yours/,
     );
+  });
+
+  it("A Pinch of Sand: the queue shows the extra turn besides its own", () => {
+    const s0 = board(["a-pinch-of-sand"]);
+    const s1 = applyAction(s0, item(s0, "a-pinch-of-sand", [S("a1")])).state;
+    const now = s0.activeStackId as string;
+    const keys = (s: BattleState): string[] => turnQueue(s).map((e) => e.key);
+    expect(turnQueue(s1)[1]).toMatchObject({ id: "a1", extra: true });
+    expect(keys(s1).slice(0, 2)).toEqual([now, "a1:extra"]);
+    expect(keys(s1)).toContain("a1");
+    // Taken: its own turn is still in the queue, and it cannot Wait first.
+    const s2 = applyAction(s1, { type: "defend", stackId: now }).state;
+    expect(keys(s2)[0]).toBe("a1:extra");
+    expect(keys(s2)).toContain("a1");
+    expect(actionError(s2, { type: "wait", stackId: "a1" })).toMatch(/again/);
   });
 
   it("the computer player's item targets are legal", () => {

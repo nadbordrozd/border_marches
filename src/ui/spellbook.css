@@ -294,6 +294,12 @@
   overflow-wrap: anywhere;
 }
 
+/* "Smash Everything!" on one line of the narrow cell. */
+.sb-name-long {
+  font-size: 10px;
+  letter-spacing: -0.2px;
+}
+
 .sb-meta {
   font-size: 11px;
   line-height: 13px;

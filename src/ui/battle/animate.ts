@@ -12,6 +12,7 @@
  * snaps units and draws no particles, holding only beats with news.
  */
 
+import { harmCause } from "./grammar.ts";
 import { conditionKind, hexIndex } from "../../core/battle/index.ts";
 import type {
   ActTarget,
@@ -697,6 +698,14 @@ export class Animator {
         if (!t || e.harm === 0) return;
         if (e.redirectedTo === null) t.count = e.countAfter;
         this.text(`−${e.harm}`, "#ff9a40", { x: t.x, y: t.y - 58 }, true);
+        // Lost to a condition in a later round (Plague, The Long Night,
+        // Burning): its name says why (bead bzc.304).
+        const why = harmCause(e);
+        if (why !== null)
+          this.text(why.name, SCHOOL_COLORS[why.school], {
+            x: t.x,
+            y: t.y - 74,
+          });
         if (e.kills > 0)
           this.text(
             `${e.kills} slain`,

@@ -641,7 +641,12 @@ export const SPELL_ICON_ALIASES: Readonly<Record<string, SpellIconAlias>> = {};
  * icon in the catalogue under the condition's id is taken first. The six
  * shared ones have their own since bead bzc.310.
  */
-export const CONDITION_ICON_ALIASES: Readonly<Record<string, string>> = {};
+export const CONDITION_ICON_ALIASES: Readonly<Record<string, string>> = {
+  // These two show the 64 px painting of the spell that lays them, until
+  // they have a 16 px take of their own (bead bzc.304).
+  plague: "plague",
+  "long-night": "the-long-night",
+};
 
 export interface IconRef {
   readonly kind: IconKind;
@@ -721,12 +726,20 @@ export function iconFor(
     kind === "condition" &&
     content === undefined &&
     Object.hasOwn(CONDITION_ICON_ALIASES, id)
-  )
+  ) {
+    const from = CONDITION_ICON_ALIASES[id] as string;
     return {
-      ...iconFor(kind, CONDITION_ICON_ALIASES[id] as string, size),
+      ...iconFor(
+        Object.hasOwn(FACTION_SPELL_ICONS, from) ? "spell" : kind,
+        from,
+        size,
+      ),
+      kind,
       id,
       name: idOrName,
+      frame: null,
     };
+  }
   const key = `${kind}:${id}`;
   const own =
     (size === 16 ? SMALL_BY_ID.get(key) : undefined) ??

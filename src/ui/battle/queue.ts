@@ -42,6 +42,8 @@ export type QueueEntry =
       readonly note: string;
       /** Its round-end turn (Afters): a second slot after the round's turns. */
       readonly afters: boolean;
+      /** An extra turn still to come (Hurry Up!), besides its own slot. */
+      readonly extra?: boolean;
     }
   | {
       readonly kind: "event";
@@ -89,6 +91,25 @@ export function queueSlots(width: number): number {
   const room = width - QUEUE_NOW_W - QUEUE_DIVIDER_W;
   const more = Math.floor(room / QUEUE_TILE_W);
   return Math.max(1, Math.min(QUEUE_MAX, 1 + Math.max(0, more)));
+}
+
+/**
+ * A stack's slots have their own keys: its own turn (the stack id), Afters
+ * and an extra turn, the one it is taking now included while its own is
+ * still to come.
+ */
+function slotKey(
+  t: {
+    readonly id: string;
+    readonly afters?: boolean;
+    readonly extra?: boolean;
+  },
+  now: boolean,
+  state: BattleState,
+): string {
+  if (t.afters === true) return `${t.id}:afters`;
+  const owed = getStack(state, t.id).owedTurnRound === state.round;
+  return t.extra === true || (now && owed) ? `${t.id}:extra` : t.id;
 }
 
 /**
@@ -154,7 +175,7 @@ export function turnQueue(
       i === 0 && !over && t.afters !== true && state.activeStackId === t.id;
     out.push({
       kind: "stack",
-      key: t.afters === true ? `${t.id}:afters` : t.id,
+      key: slotKey(t, now, state),
       id: t.id,
       side: s.side,
       creatureId: s.creature.id,
@@ -165,6 +186,7 @@ export function turnQueue(
       note: t.note,
       // Its second slot, or the Afters turn it is taking now.
       afters: t.afters === true || (now && s.aftersRound === round),
+      ...(t.extra === true ? { extra: true } : {}),
     });
     tiles++;
   });

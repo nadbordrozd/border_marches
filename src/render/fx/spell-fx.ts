@@ -96,6 +96,22 @@ export const SPELL_FX: Readonly<Record<string, SpellFx>> = {
   reinforcements: { shape: "summon" },
   "shining-armour": { shape: "wave" },
   "miracle-at-dawn": { shape: "wave" },
+  // The Restless' own spells (MAGIC_V3.md, bead bzc.304).
+  "grave-chill": { shape: "bolt", element: "frost" },
+  "up-again": { shape: "summon" },
+  "blood-thirst": { shape: "touch" },
+  terror: { shape: "bolt" },
+  plague: { shape: "bolt" },
+  "deaths-door": { shape: "bolt" },
+  "the-long-night": { shape: "bolt" },
+  // The Goblin Horde's.
+  "big-rock": { shape: "bolt", element: "wind" },
+  "hurry-up": { shape: "touch" },
+  "stink-bomb": { shape: "burst" },
+  "mob-rule": { shape: "wave" },
+  "boom-barrel": { shape: "burst", element: "fire" },
+  "big-loud-horn": { shape: "wave", element: "wind" },
+  "smash-everything": { shape: "wave", element: "fire" },
   // The Lost World's own spells (MAGIC_V3.md, bead bzc.310).
   "hot-rock": { shape: "bolt", element: "fire" },
   "thick-hide": { shape: "touch" },

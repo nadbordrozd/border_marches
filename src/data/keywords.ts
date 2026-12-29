@@ -641,6 +641,21 @@ export const KEYWORDS: readonly KeywordDef[] = [
     "Heals a share of the damage its attacks deal (its size in percent), bringing back its dead.",
     "boon",
   ),
+  // The Restless' own (MAGIC_V3.md, bzc.304).
+  condition(
+    "plague",
+    "Plague",
+    "Hush bane",
+    "Loses its size in HP at the start of each of its turns, and stacks of its side next to it catch it.",
+    "bane",
+  ),
+  condition(
+    "long-night",
+    "Long Night",
+    "Hush bane",
+    "Loses its size in HP at the end of each round, and the most wounded stack of the other side heals half of that.",
+    "bane",
+  ),
   condition(
     "terrified",
     "Terrified",
@@ -689,6 +704,7 @@ export interface KeywordMatch {
  * itself, or listed here, and that every name listed here exists.
  */
 export const NAMES: readonly string[] = [
+  "Big Rock",
   "Black Gate",
   "Blow Off Steam",
   "Border Gate",
@@ -708,6 +724,7 @@ export const NAMES: readonly string[] = [
   "Sirens' Rock",
   "Steam Tank",
   "The Four O'Clock",
+  "The Long Night",
   "Thunder Rock",
 ];
 

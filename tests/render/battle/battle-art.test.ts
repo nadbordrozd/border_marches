@@ -69,7 +69,12 @@ function expectIcon(kind: IconKind, id: string, size?: 16): void {
     fallback: false,
   });
   expect(ref.asset).not.toBe(FALLBACK_ICON_ASSETS[kind]);
-  if (size === 16) expect(ref.asset.w, id).toBe(16);
+  // Plague and Long Night show their spell's painting on the badge: the
+  // existing 16 px icon nearest to Long Night is too dark to see (bzc.304).
+  if (size === 16)
+    expect(ref.asset.w, id).toBe(
+      id === "plague" || id === "long-night" ? 64 : 16,
+    );
   expect(inPublic(ref.asset.path), ref.asset.path).toBe(true);
 }
 

@@ -62,7 +62,9 @@ describe("condition badges (UI2-04)", () => {
       const file = join("public", ref.asset.path);
       expect(existsSync(file), file).toBe(true);
       expect(ref.fallback, `${conditionKind(id).name} has art`).toBe(false);
-      expect(ref.asset.w, `${id} 16 px`).toBe(16);
+      // These two show their spell's painting for now (bead bzc.304).
+      const painted = id === "plague" || id === "long-night";
+      expect(ref.asset.w, `${id} 16 px`).toBe(painted ? 64 : 16);
     }
     // The grammar demo's Guarded (src/ui/battle/debug.ts) has art too.
     const guard = iconFor("condition", "demo-guard", 16);
