@@ -1,4 +1,4 @@
-/* global Buffer, URL, WebSocket, console, fetch, process, setTimeout, clearTimeout */
+/* global AbortController, Buffer, URL, WebSocket, console, fetch, process, setTimeout */
 // Casting walkthrough (bead border_marches-bzc.234): every kind of cast
 // played as a player would, with the mouse at 1280x800 and by touch at
 // 1024x768, counting each click, tap and key from "I want to cast" to "it
@@ -29,6 +29,13 @@
 // Headless system Chrome, muted (--mute-audio, ?mute=1), its own profile
 // and Vite server. Prints a table of the counts and one JSON summary line;
 // exits non-zero on a page error or a cast that did not happen.
+//
+// Every wait has a limit, counted in time the computer is awake
+// (awake-timer.mjs): the stalls of bead border_marches-bzc.311 were a
+// sleeping Mac. A wait that runs out names the flow, its last step and the
+// page, and says whether the page still answers; the next flow gets a new
+// browser. A reload in the middle of a flow (a source file was edited while
+// the check ran) fails that flow by name.
 import { spawn } from "node:child_process";
 import {
   existsSync,
@@ -42,6 +49,7 @@ import { createServer } from "node:net";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { awakeTimeout } from "./awake-timer.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
 const flags = {};
@@ -107,15 +115,23 @@ const errors = [];
 const shots = [];
 const failures = [];
 const rows = [];
+/** What the check is doing, for the message of a wait that runs out. */
+let doing = "starting";
+/** Page loads of the current tab, and how many of them the check asked for. */
+let loads = 0;
+let asked = 0;
+/** The top of the page's call stack, once the debugger has paused it. */
+let pausedAt = null;
 
-function cleanup() {
+function stopChrome() {
   try {
     ws?.close();
   } catch {
     // closed
   }
+  for (const p of pending.values()) p.reject(new Error("browser stopped"));
+  pending.clear();
   chrome?.kill("SIGKILL");
-  server?.kill("SIGTERM");
   if (profile !== null) {
     try {
       rmSync(profile, { recursive: true, force: true });
@@ -124,11 +140,54 @@ function cleanup() {
     }
   }
 }
-const deadline = setTimeout(() => {
-  console.error("FAIL: the check passed its 600 s limit");
-  cleanup();
-  process.exit(2);
-}, 600000);
+function cleanup() {
+  stopChrome();
+  server?.kill("SIGTERM");
+}
+const where = () =>
+  `${flow ? `${TAG} ${flow.name}, ` : ""}${doing}${flow?.url ? `, page ${flow.url}` : ""}`;
+const stopDeadline = awakeTimeout(
+  600000,
+  () => {
+    console.error(`FAIL: the check passed its 600 s limit (${where()})`);
+    console.error(JSON.stringify({ failures, errors }));
+    cleanup();
+    process.exit(2);
+  },
+  (ms) =>
+    console.log(
+      `- the computer slept (or stood still) for ${Math.round(ms / 1000)} s: ${where()}`,
+    ),
+);
+for (const signal of ["SIGINT", "SIGTERM"])
+  process.on(signal, () => {
+    console.error(`FAIL: stopped by ${signal} (${where()})`);
+    cleanup();
+    process.exit(2);
+  });
+
+/** `promise`, or an error once `ms` of awake time have passed. */
+function within(promise, ms, what) {
+  return new Promise((ok, no) => {
+    const stop = awakeTimeout(ms, () =>
+      no(new Error(`${what}: no answer in ${ms} ms`)),
+    );
+    promise.then(ok, no).finally(stop);
+  });
+}
+/** A request to the browser's own DevTools address. */
+async function browserAsk(path, method = "GET") {
+  const abort = new AbortController();
+  const ask = fetch(`http://127.0.0.1:${cdpPort}${path}`, {
+    method,
+    signal: abort.signal,
+  }).then((r) => r.text());
+  try {
+    return await within(ask, 20000, `browser ${path}`);
+  } finally {
+    abort.abort();
+  }
+}
 
 function freePort() {
   return new Promise((ok, no) => {
@@ -154,14 +213,19 @@ async function startServer() {
   server.stdout.on("data", (d) => (log += d));
   server.stderr.on("data", (d) => (log += d));
   const url = `http://127.0.0.1:${port}/`;
-  const t0 = Date.now();
-  while (Date.now() - t0 < 60000) {
-    try {
-      if ((await fetch(url)).ok) return url;
-    } catch {
-      // not yet
+  let late = false;
+  const stop = awakeTimeout(60000, () => (late = true));
+  try {
+    while (!late) {
+      try {
+        if ((await within(fetch(url), 20000, "Vite")).ok) return url;
+      } catch {
+        // not yet
+      }
+      await sleep(200);
     }
-    await sleep(200);
+  } finally {
+    stop();
   }
   throw new Error(`Vite did not answer on ${url}:\n${log.slice(-2000)}`);
 }
@@ -188,26 +252,31 @@ async function startChrome() {
   for (let i = 0; i < 100 && !target; i++) {
     await sleep(200);
     try {
-      const port = Number(readFileSync(portFile, "utf8").split("\n")[0]);
-      if (!port) continue;
-      const list = await (await fetch(`http://127.0.0.1:${port}/json`)).json();
+      cdpPort = Number(readFileSync(portFile, "utf8").split("\n")[0]);
+      if (!cdpPort) continue;
+      const list = JSON.parse(await browserAsk("/json"));
       target = list.find((t) => t.type === "page");
     } catch {
       // starting
     }
   }
   if (!target) throw new Error("Chrome did not start");
-  cdpPort = Number(readFileSync(portFile, "utf8").split("\n")[0]);
   await attach(target);
 }
 
 async function attach(target) {
   pageId = target.id;
   ws = new WebSocket(target.webSocketDebuggerUrl);
-  await new Promise((ok, no) => {
-    ws.onopen = ok;
-    ws.onerror = no;
-  });
+  loads = 0;
+  asked = 0;
+  await within(
+    new Promise((ok, no) => {
+      ws.onopen = ok;
+      ws.onerror = () => no(new Error("no connection to the page"));
+    }),
+    20000,
+    "connection to the page",
+  );
   ws.onmessage = (event) => {
     const msg = JSON.parse(event.data);
     if (msg.id && pending.has(msg.id)) {
@@ -216,6 +285,13 @@ async function attach(target) {
       if (msg.error) p.reject(new Error(`${p.method}: ${msg.error.message}`));
       else p.resolve(msg.result);
     }
+    if (msg.method === "Page.frameNavigated" && !msg.params.frame.parentId)
+      loads++;
+    if (msg.method === "Debugger.paused")
+      pausedAt = msg.params.callFrames
+        .slice(0, 6)
+        .map((c) => `${c.functionName || "(anonymous)"} ${c.url}`)
+        .join(" < ");
     if (msg.method === "Runtime.exceptionThrown") {
       errors.push(
         msg.params.exceptionDetails.exception?.description ??
@@ -225,23 +301,37 @@ async function attach(target) {
   };
   await send("Runtime.enable");
   await send("Page.enable");
+  await send("Debugger.enable");
+}
+
+/** What the page does after a wait on it ran out. */
+async function pageState() {
+  try {
+    await send("Runtime.evaluate", { expression: "1" }, 5000);
+    return "the page still answers scripts";
+  } catch {
+    // Its main thread is busy, or the whole browser stands still.
+  }
+  pausedAt = null;
+  // This one is heard even in the middle of a busy script.
+  send("Debugger.pause", {}, 5000).catch(() => {});
+  await sleep(3000);
+  return pausedAt === null
+    ? "the page answers nothing and runs no script (the browser stands still)"
+    : `the page is busy in ${pausedAt}`;
 }
 
 /** A fresh tab for each flow (touch emulation survives in it). */
 async function freshTab(size) {
   const old = pageId;
-  const target = await (
-    await fetch(`http://127.0.0.1:${cdpPort}/json/new?about:blank`, {
-      method: "PUT",
-    })
-  ).json();
+  const target = JSON.parse(await browserAsk("/json/new?about:blank", "PUT"));
   try {
     ws.close();
   } catch {
     // closed
   }
   await attach(target);
-  await fetch(`http://127.0.0.1:${cdpPort}/json/close/${old}`).catch(() => {});
+  await browserAsk(`/json/close/${old}`).catch(() => {});
   await send("Emulation.setDeviceMetricsOverride", {
     width: size.w,
     height: size.h,
@@ -261,18 +351,20 @@ async function freshTab(size) {
 function send(method, params = {}, ms = 30000) {
   const id = nextId++;
   return new Promise((ok, no) => {
-    const timer = setTimeout(() => {
+    const stop = awakeTimeout(ms, () => {
       pending.delete(id);
-      no(new Error(`${method}: no answer in ${ms} ms`));
-    }, ms);
+      const error = new Error(`${method}: no answer in ${ms} ms`);
+      error.unanswered = true;
+      no(error);
+    });
     pending.set(id, {
       method,
       resolve: (v) => {
-        clearTimeout(timer);
+        stop();
         ok(v);
       },
       reject: (e) => {
-        clearTimeout(timer);
+        stop();
         no(e);
       },
     });
@@ -295,10 +387,16 @@ async function evaluate(expression) {
 }
 
 async function waitFor(expression, what, timeout = 20000) {
-  const t0 = Date.now();
-  while (Date.now() - t0 < timeout) {
-    if (await evaluate(`Boolean(${expression})`)) return true;
-    await sleep(100);
+  doing = `waiting for ${what}`;
+  let late = false;
+  const stop = awakeTimeout(timeout, () => (late = true));
+  try {
+    while (!late) {
+      if (await evaluate(`Boolean(${expression})`)) return true;
+      await sleep(100);
+    }
+  } finally {
+    stop();
   }
   throw new Error(`timed out waiting for ${what}`);
 }
@@ -306,6 +404,9 @@ async function waitFor(expression, what, timeout = 20000) {
 async function go(search) {
   const url = new URL(BASE);
   url.search = search;
+  doing = "opening the page";
+  if (flow) flow.url = url.href;
+  asked++;
   await send("Page.navigate", { url: url.href });
   await sleep(400);
 }
@@ -379,6 +480,7 @@ const hexPoint = (h) =>
 // ------------------------------------------------------------ a flow
 let flow = null;
 async function shot(label) {
+  doing = `screenshot "${label}"`;
   const r = await send("Page.captureScreenshot", { format: "png" });
   const n = String(flow.shots + 1).padStart(2, "0");
   flow.shots++;
@@ -392,6 +494,7 @@ async function shot(label) {
 /** One player input: a click, tap or key, with what it was for. */
 async function input(label, how, point, size) {
   flow.steps.push(label);
+  doing = label;
   if (how === "key") await key(point);
   else if (size.touch) await tap(point.x, point.y);
   else await mouseClick(point.x, point.y);
@@ -760,11 +863,17 @@ try {
       const spec = { ...f };
       try {
         await freshTab(size);
-        const ok = await (f.guild
+        let ok = await (f.guild
           ? guildFlow(size)
           : f.map
             ? mapFlow(spec, size)
             : battleFlow(spec, size));
+        if (loads > asked) {
+          ok = false;
+          failures.push(
+            `${TAG} ${f.name}: the page reloaded by itself (was a source file edited during the check?)`,
+          );
+        }
         rows.push({
           size: TAG,
           flow: f.name,
@@ -779,12 +888,13 @@ try {
         );
       } catch (error) {
         failed = true;
-        console.error(`FAIL at ${TAG} ${f.name}: ${error.message}`);
-        try {
-          await shot("failure");
-        } catch {
-          // no page
-        }
+        const reloaded = loads > asked ? "; the page reloaded by itself" : "";
+        console.error(`FAIL at ${where()}: ${error.message}${reloaded}`);
+        if (error.unanswered) console.error(`  ${await pageState()}`);
+        else await shot("failure").catch(() => {});
+        // Whatever hung must not reach the next flow.
+        stopChrome();
+        await startChrome();
       }
     }
   }
@@ -797,7 +907,7 @@ const ok = !failed && errors.length === 0 && failures.length === 0;
 console.log(
   JSON.stringify({ ok, out: OUT, shots: shots.length, failures, errors }),
 );
-clearTimeout(deadline);
+stopDeadline();
 cleanup();
 await sleep(300);
 process.exit(ok ? 0 : 1);
