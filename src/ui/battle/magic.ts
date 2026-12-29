@@ -10,6 +10,8 @@ import {
   appointmentOf,
   casterOf,
   conditionKind,
+  conditionName,
+  priceOf,
   creatureCastPower,
   creaturePagesLeft,
   echoError,
@@ -457,7 +459,7 @@ function describe(
   const s = getStack(state, ref.stack);
   const c = s.conditions.find((x) => x.uid === ref.condition);
   return {
-    kind: c ? conditionKind(c.kind).name : "?",
+    kind: c ? conditionName(c) : "?",
     who: creatureName(s.creature, Math.max(1, s.count)),
     clock: c?.clock ?? null,
   };
@@ -583,7 +585,7 @@ export function castPreview(
       e.type === "condition" &&
       (e.change === "wound" || e.change === "fed")
     ) {
-      const name = conditionKind(e.condition.kind).name;
+      const name = conditionName(e.condition);
       const was = state.stacks
         .find((x) => x.id === e.stackId)
         ?.conditions.find((c) => c.uid === e.condition.uid);
@@ -658,15 +660,17 @@ export function castPreview(
       );
     if (s.killed < 0) parts.push(`${-s.killed} back`);
     for (const k of s.conditionsGained) {
+      const c = r.after.stacks
+        .find((x) => x.id === s.stackId)
+        ?.conditions.find((x) => x.kind === k);
+      // What a spell costs its own side is said as the loss, with no "+".
+      if (c !== undefined && priceOf(c) !== null) {
+        parts.push(conditionName(c));
+        continue;
+      }
       // What Burning will cost is a number the player must see (Overheat).
-      const burn =
-        k === "burning"
-          ? r.after.stacks
-              .find((x) => x.id === s.stackId)
-              ?.conditions.find((c) => c.kind === k)
-          : undefined;
       parts.push(
-        `+${conditionKind(k).name}${burn ? ` (−${burn.size} HP at each of its turns)` : ""}`,
+        `+${conditionKind(k).name}${k === "burning" && c ? ` (−${c.size} HP at each of its turns)` : ""}`,
       );
     }
     for (const k of s.conditionsLost) parts.push(`−${conditionKind(k).name}`);

@@ -46,7 +46,7 @@ import {
 } from "../assets/town-panorama.ts";
 import { assetByKey } from "../assets/manifest.ts";
 import { buildingDef } from "../data/factions.ts";
-import { el, img, imageUrl } from "./dom.ts";
+import { el, img, paintBehind } from "./dom.ts";
 import { reducedMotion } from "./motion.ts";
 import { hideTip, moveTip, showTipAt, type TipContent } from "./tooltip.ts";
 import { imagePixels, startTownLife, type LifeCanvas } from "./town-life.ts";
@@ -689,10 +689,7 @@ export function buildingOnLand(
   if (layout === undefined || sprite === null) return null;
   const win = el("div.gm-hall-detail-art.gm-hall-land");
   win.dataset["faction"] = layout.faction;
-  win.style.setProperty(
-    "--gm-land",
-    `url("${imageUrl(`panorama-${layout.faction}-panorama`)}")`,
-  );
+  paintBehind(win, `panorama-${layout.faction}-panorama`);
   const node = img(sprite.key, "gm-hall-land-sprite");
   win.append(node);
   const place = (w: number, h: number): void => {

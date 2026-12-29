@@ -638,15 +638,10 @@ export const SPELL_ICON_ALIASES: Readonly<Record<string, SpellIconAlias>> = {};
 /**
  * Conditions of the factions' spellbooks (MAGIC_V3.md) that borrow the icon
  * of the condition nearest in meaning until they have one of their own: an
- * icon in the catalogue under the condition's id is taken first. The six
- * shared ones have their own since bead bzc.310.
+ * icon in the catalogue under the condition's id is taken first. Empty since
+ * bead bzc.312: every condition has its own; kept for one added without art.
  */
-export const CONDITION_ICON_ALIASES: Readonly<Record<string, string>> = {
-  // These two show the 64 px painting of the spell that lays them, until
-  // they have a 16 px take of their own (bead bzc.304).
-  plague: "plague",
-  "long-night": "the-long-night",
-};
+export const CONDITION_ICON_ALIASES: Readonly<Record<string, string>> = {};
 
 export interface IconRef {
   readonly kind: IconKind;

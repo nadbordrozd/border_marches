@@ -7,13 +7,17 @@
 import { describe, expect, it } from "vitest";
 import catalogue from "../../src/assets/icon-catalogue.json";
 import { contentId } from "../../src/assets/icons.ts";
-import { allSpells, adventureSpell } from "../../src/core/magic/index.ts";
+import {
+  FACTION_BOOKS,
+  adventureSpell,
+  allSpells,
+} from "../../src/core/magic/index.ts";
 import {
   ARTIFACT_LIST,
   DEFERRED_ARTIFACTS,
   findArtifact,
 } from "../../src/data/artifacts.ts";
-import { findFeat, isVow } from "../../src/data/feats.ts";
+import { FEAT_LIST, findFeat, isVow } from "../../src/data/feats.ts";
 import {
   DEFERRED_SKILLS,
   SKILL_IDS,
@@ -56,6 +60,22 @@ describe("catalogue coverage", () => {
       expect(isVow(def!)).toBe(true);
       expect(def!.restrictionText).toBeTruthy();
     }
+  });
+
+  it("no feat, vow, skill, spell or artifact shares a name (bzc.312)", () => {
+    // The Horde's spell Mob Rule and the feat of that name, now Up in Arms.
+    const kinds = new Map<string, string[]>();
+    const add = (kind: string, name: string): void => {
+      kinds.set(name, [...(kinds.get(name) ?? []), kind]);
+    };
+    for (const f of FEAT_LIST) add(isVow(f) ? "vow" : "feat", f.name);
+    for (const id of SKILL_IDS) add("skill", findSkill(id)!.name);
+    for (const s of allSpells()) add("spell", s.name);
+    for (const b of FACTION_BOOKS)
+      for (const s of b.spells) add("spell", s.name);
+    for (const a of ARTIFACT_LIST) add("artifact", a.name);
+    const shared = [...kinds].filter(([, of]) => new Set(of).size > 1);
+    expect(shared).toEqual([]);
   });
 
   it("artifacts: every kind and Marvel, ids from names, with values", () => {

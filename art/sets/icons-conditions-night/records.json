@@ -1,0 +1,848 @@
+{
+  "night-a-16": {
+    "id": "night-a-16",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "d5a48f64-5a6b-4432-b8fa-0a77ed401102",
+    "submittedAt": "2026-12-29T07:30:47.266Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-bottom-left.txt",
+          "text": "Light: lit from the bottom left; faces turned to the left are lit, faces turned to the right are in shadow."
+        },
+        {
+          "source": "fragments/class-symbol-16.txt",
+          "text": "Class: one tiny bold symbol sprite for a status marker: a single object with a very big simple silhouette, a thick single-colour black outline, two or three flat saturated colours, no small details; it must read at a glance at 16 pixels. It floats alone, centred, filling the square, on the empty transparent background: nothing is drawn behind or under it."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: each image shows exactly one of these 7 things, each thing about equally often: (1) a bone-white plague doctor mask with a long beak, from the side, one bright green eye; (2) a bone-white plague doctor mask from the front with two bright green eyes and a beak pointing down; (3) a bright red full moon with one black bat in front; (4) a bright red crescent moon with one yellow star; (5) a black bat with spread wings on a bright orange-red moon; (6) a blue shield with a gold rim broken in two halves by a wide crack; (7) a red shield with a gold rim split in two halves."
+        }
+      ],
+      "image_size": {
+        "width": 16,
+        "height": 16
+      },
+      "no_background": true,
+      "seed": 31211,
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: lit from the bottom left; faces turned to the left are lit, faces turned to the right are in shadow. Class: one tiny bold symbol sprite for a status marker: a single object with a very big simple silhouette, a thick single-colour black outline, two or three flat saturated colours, no small details; it must read at a glance at 16 pixels. It floats alone, centred, filling the square, on the empty transparent background: nothing is drawn behind or under it. Subject: each image shows exactly one of these 7 things, each thing about equally often: (1) a bone-white plague doctor mask with a long beak, from the side, one bright green eye; (2) a bone-white plague doctor mask from the front with two bright green eyes and a beak pointing down; (3) a bright red full moon with one black bat in front; (4) a bright red crescent moon with one yellow star; (5) a black bat with spread wings on a bright orange-red moon; (6) a blue shield with a gold rim broken in two halves by a wide crack; (7) a red shield with a gold rim split in two halves. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, border, round badge, medallion, button, circular background, square background, ground, pedestal, shadow on the ground, numbers."
+    },
+    "at": "2026-12-29T07:31:54.241Z",
+    "usageUsd": 0.08047912038697137,
+    "candidates": [
+      {
+        "file": "night-a-16-0.png",
+        "sha256": "3bebebf06667a9eb7a23e194ae6a1bd5e938c11a8be35e75734f990653e37037",
+        "width": 16,
+        "height": 16
+      },
+      {
+        "file": "night-a-16-1.png",
+        "sha256": "193a08d719a8565f04a6987a0d8154ca4ea6673a01d8c998a623a5e78369b467",
+        "width": 16,
+        "height": 16
+      },
+      {
+        "file": "night-a-16-2.png",
+        "sha256": "086a8511a6acc3dea6a9989aefab59e89c4c017c9bc66380b9cf6fd219bc5125",
+        "width": 16,
+        "height": 16
+      },
+      {
+        "file": "night-a-16-3.png",
+        "sha256": "1dfcaa541c58c4fbfaf9fbbcbc16455e4c20611edc97f71ec12132f43dc24762",
+        "width": 16,
+        "height": 16
+      },
+      {
+        "file": "night-a-16-4.png",
+        "sha256": "31bd1ff25a86f58d72bd9b57980637c51832c486386ef3259a618b950fe12b2d",
+        "width": 16,
+        "height": 16
+      },
+      {
+        "file": "night-a-16-5.png",
+        "sha256": "b87e3f5a62a289fec843af9853de3a73119323f0ddc8a37195a60fd742479de9",
+        "width": 16,
+        "height": 16
+      },
+      {
+        "file": "night-a-16-6.png",
+        "sha256": "bec99ebf745c88e33786eb22f1ca2001f47ddb99ba107d0ac2d743d6b6d62771",
+        "width": 16,
+        "height": 16
+      },
+      {
+        "file": "night-a-16-7.png",
+        "sha256": "0eb5c7b2b526fd873dfbf1592f92b95d1d0c9018549325b21748c5b124471363",
+        "width": 16,
+        "height": 16
+      },
+      {
+        "file": "night-a-16-8.png",
+        "sha256": "ac836688f56edd69497fe578ea6692f0a89ee6a396d25f5834cd85ded066ac33",
+        "width": 16,
+        "height": 16
+      },
+      {
+        "file": "night-a-16-9.png",
+        "sha256": "e8e4a4876062762bf67a7edd9cce0bfb7921f38c4ab6706cc75d86f1aac1e369",
+        "width": 16,
+        "height": 16
+      },
+      {
+        "file": "night-a-16-10.png",
+        "sha256": "cd1464d90fe0a23fc3c650a8a9a7249f89b1c6e9df5a7dc64e25e4f6abd40331",
+        "width": 16,
+        "height": 16
+      },
+      {
+        "file": "night-a-16-11.png",
+        "sha256": "d239c3f8b1dffcb41924512c88e5cf0df87d9dd70bf1a070516ed358bb1bda50",
+        "width": 16,
+        "height": 16
+      },
+      {
+        "file": "night-a-16-12.png",
+        "sha256": "357a0bf477a3cb216da2a7d98a6ce82a19457bc854fdec2b30e2c7e80b68a664",
+        "width": 16,
+        "height": 16
+      },
+      {
+        "file": "night-a-16-13.png",
+        "sha256": "759c88405303f66ea17c500143743ad9cc30701f51b8e79feab5449755bb79da",
+        "width": 16,
+        "height": 16
+      },
+      {
+        "file": "night-a-16-14.png",
+        "sha256": "98e9a4f231e7415e6171657042f2c174cdd6556bbfd9f2d7797f58b849e578df",
+        "width": 16,
+        "height": 16
+      },
+      {
+        "file": "night-a-16-15.png",
+        "sha256": "0d9c71c0768ab48a272121c710b79c9219c4245cc9d903cb9398f26621f1271c",
+        "width": 16,
+        "height": 16
+      },
+      {
+        "file": "night-a-16-16.png",
+        "sha256": "6155828fd2a72042df6b125674194e316410799bf54f8050b6d7ffd688a38c33",
+        "width": 16,
+        "height": 16
+      },
+      {
+        "file": "night-a-16-17.png",
+        "sha256": "6cabc7bcc5a75c350113891ca75318f980296bdf4fa256232e367ac4245a0299",
+        "width": 16,
+        "height": 16
+      },
+      {
+        "file": "night-a-16-18.png",
+        "sha256": "e4b5ac13889b690b2c71c8f7063773fcbf6aa5c449798506a4f356a45eca6652",
+        "width": 16,
+        "height": 16
+      },
+      {
+        "file": "night-a-16-19.png",
+        "sha256": "49220cb2052024070568f759d55ba2a36430deca979a55952eb5e200c448377c",
+        "width": 16,
+        "height": 16
+      },
+      {
+        "file": "night-a-16-20.png",
+        "sha256": "62be706c142c82ae05c88635c28fec3f025e3a4113ce69e4fb4610b2e6f24be8",
+        "width": 16,
+        "height": 16
+      },
+      {
+        "file": "night-a-16-21.png",
+        "sha256": "238633d352106f95a1ee315aa9e4dcc3633607fcee1c5896b98b007a0eccbc11",
+        "width": 16,
+        "height": 16
+      },
+      {
+        "file": "night-a-16-22.png",
+        "sha256": "9130b2b72a113fd1f29ffa29b2f20c1dd9db6d9a985d5b5fd8eaea31f9a5f7bf",
+        "width": 16,
+        "height": 16
+      },
+      {
+        "file": "night-a-16-23.png",
+        "sha256": "cb0f09adc2c28a735908f5ac14b54e45840ede6071721147fb6c64f5d2923e3b",
+        "width": 16,
+        "height": 16
+      },
+      {
+        "file": "night-a-16-24.png",
+        "sha256": "84ecf5655a463c31fbfe4ac271114aa8d9932aae556fb9e6f6a81289037004dd",
+        "width": 16,
+        "height": 16
+      },
+      {
+        "file": "night-a-16-25.png",
+        "sha256": "c8b0f94c59c619fd5b7a2a12b2a3073bbcfc30b5c76a7d7076afdb67d93852e3",
+        "width": 16,
+        "height": 16
+      },
+      {
+        "file": "night-a-16-26.png",
+        "sha256": "4b5f9678be266551bc0bf9eefe1c87e8897c023766be391a57ada88b96f6d3fd",
+        "width": 16,
+        "height": 16
+      },
+      {
+        "file": "night-a-16-27.png",
+        "sha256": "d8b22c192ba428cd700a92dfaa8c11efb71fa8cd3570ec78a1d2633ecbcdc215",
+        "width": 16,
+        "height": 16
+      },
+      {
+        "file": "night-a-16-28.png",
+        "sha256": "c195c5ad7447a3bc3a014fd7b4e190b57026ce3594800e355a7eb10eab3ee65a",
+        "width": 16,
+        "height": 16
+      },
+      {
+        "file": "night-a-16-29.png",
+        "sha256": "310083efcd425876c53ba07fb74152bbfe324097ed4133500e309b21c9ceb391",
+        "width": 16,
+        "height": 16
+      },
+      {
+        "file": "night-a-16-30.png",
+        "sha256": "d154f6ad35b0ff059f56f97d650e1aee8359765dccb83ec690a2a8736b40f7e3",
+        "width": 16,
+        "height": 16
+      },
+      {
+        "file": "night-a-16-31.png",
+        "sha256": "9c326b441206d8c2abb6fe673c0f3d78eae1d20a5e2b0e868e06679300eb8470",
+        "width": 16,
+        "height": 16
+      },
+      {
+        "file": "night-a-16-32.png",
+        "sha256": "faadd5b387e142046c083a5a27a12203cde41f342ca93bd35f3ca080b5999df9",
+        "width": 16,
+        "height": 16
+      },
+      {
+        "file": "night-a-16-33.png",
+        "sha256": "c7fac62b973236bde77959d8dee0fc81ca8a297a858d100036b6740f3362ca5b",
+        "width": 16,
+        "height": 16
+      },
+      {
+        "file": "night-a-16-34.png",
+        "sha256": "5f572ea7d6489970b014daf303eef56b2d2610175db81bed8e506dcb387cb86f",
+        "width": 16,
+        "height": 16
+      },
+      {
+        "file": "night-a-16-35.png",
+        "sha256": "0c5b7132f187de6b01bb79e8af0cb9b1fb97140a667f96cc732c026518e50ab6",
+        "width": 16,
+        "height": 16
+      },
+      {
+        "file": "night-a-16-36.png",
+        "sha256": "deb402250ab757aad568d752b3adebfd503a9627d6cd5899599027bcc9e349f2",
+        "width": 16,
+        "height": 16
+      },
+      {
+        "file": "night-a-16-37.png",
+        "sha256": "599a1fbeac41628339ceebecc5b539e0fb192c69d938db9c52c25c98d1c25317",
+        "width": 16,
+        "height": 16
+      },
+      {
+        "file": "night-a-16-38.png",
+        "sha256": "8085d1c1a6db9058295eb06dd89c46c2385e3af40ecdc4cf9879f398d5bda4df",
+        "width": 16,
+        "height": 16
+      },
+      {
+        "file": "night-a-16-39.png",
+        "sha256": "b9ec319a6506202c9288efb569fde6a5e9a435a6e1e5b9a62bfc444b6e08b8b2",
+        "width": 16,
+        "height": 16
+      },
+      {
+        "file": "night-a-16-40.png",
+        "sha256": "ea62eae73897a0a79e5bd8051158dc56ae9544f663f7e992e10c006541df7e3f",
+        "width": 16,
+        "height": 16
+      },
+      {
+        "file": "night-a-16-41.png",
+        "sha256": "7b6d9ce8dbf35d85f668e04fdad9b5d773946f2d17e31be1d3a781836e714506",
+        "width": 16,
+        "height": 16
+      },
+      {
+        "file": "night-a-16-42.png",
+        "sha256": "69c578f8b22b6c8ae36a43fdf5bbdd58b6e13c8d136f996c9073e1b8e0023fbf",
+        "width": 16,
+        "height": 16
+      },
+      {
+        "file": "night-a-16-43.png",
+        "sha256": "761419a9b2efb0a9bed4d6af578f8e6a53c5fedea6beb36af39dc464582ccae4",
+        "width": 16,
+        "height": 16
+      },
+      {
+        "file": "night-a-16-44.png",
+        "sha256": "11ee09d334d47d4506e427ccc165138a2adda2314b0b09a3d7283a54789f58f6",
+        "width": 16,
+        "height": 16
+      },
+      {
+        "file": "night-a-16-45.png",
+        "sha256": "d49ac8c203a9b9d6f38eab2a382ea4c1fbea905d22b6ddff1f8173eadde40298",
+        "width": 16,
+        "height": 16
+      },
+      {
+        "file": "night-a-16-46.png",
+        "sha256": "57697f78141b6a43a0b19bbdee719b535a2642a52bf03aa28f80e881ab851163",
+        "width": 16,
+        "height": 16
+      },
+      {
+        "file": "night-a-16-47.png",
+        "sha256": "f4be36dd5cc284f6171646e7ca28f693f23e50ff95782e324d4322bfbb2b7dfc",
+        "width": 16,
+        "height": 16
+      },
+      {
+        "file": "night-a-16-48.png",
+        "sha256": "40c6e1e504171fab78e24d504ff1010e6012e0128db7df1a6b19844471c43445",
+        "width": 16,
+        "height": 16
+      },
+      {
+        "file": "night-a-16-49.png",
+        "sha256": "f2bbd93cffad5f584cc221d1078f00e58782f0a4ca2631c43e84a27d36c1cf28",
+        "width": 16,
+        "height": 16
+      },
+      {
+        "file": "night-a-16-50.png",
+        "sha256": "4ef0040330109a71bb113b906b4e9bf3abb57df34137e97767824363f0c6d595",
+        "width": 16,
+        "height": 16
+      },
+      {
+        "file": "night-a-16-51.png",
+        "sha256": "ba154412b34c9da36c38a43dc6f729f617fb604853060755f318cd974f6b75d3",
+        "width": 16,
+        "height": 16
+      },
+      {
+        "file": "night-a-16-52.png",
+        "sha256": "2b88e28a2971c17d78aeb7494c405219994faffb06c9088909604e95252b3a07",
+        "width": 16,
+        "height": 16
+      },
+      {
+        "file": "night-a-16-53.png",
+        "sha256": "2996013b52d32aa2fcde977fd8fdedf5a54f0669be21005c7896c7ae14abc428",
+        "width": 16,
+        "height": 16
+      },
+      {
+        "file": "night-a-16-54.png",
+        "sha256": "e5f3d4c7689f27c72af9b61f86c6f5619aa4bc75d2e450a52582dc468b50b572",
+        "width": 16,
+        "height": 16
+      },
+      {
+        "file": "night-a-16-55.png",
+        "sha256": "3096206ff021da4d63826c7daa8f4902c05e01251fa835a9324339c69a98a4d5",
+        "width": 16,
+        "height": 16
+      },
+      {
+        "file": "night-a-16-56.png",
+        "sha256": "44eb043ad6f464dd6eb621d5afcf4a3131596c82280c46016bdf34eedfc5a832",
+        "width": 16,
+        "height": 16
+      },
+      {
+        "file": "night-a-16-57.png",
+        "sha256": "3d880dfbf3621da33adcb6c28f3b299eba1ae98860863dab0daa34d29475ec8b",
+        "width": 16,
+        "height": 16
+      },
+      {
+        "file": "night-a-16-58.png",
+        "sha256": "ae2a9562b85679a5a08994d43a243c841c728269f15291b6f73be132c484bd1a",
+        "width": 16,
+        "height": 16
+      },
+      {
+        "file": "night-a-16-59.png",
+        "sha256": "0179b14c74490897ce638dc99c98314e3da24206381b8d2b1c388932bca040fd",
+        "width": 16,
+        "height": 16
+      },
+      {
+        "file": "night-a-16-60.png",
+        "sha256": "dade1aa84692ac07ce108d0c96680d1bb89b8d0fac6d953f100eabae029d3845",
+        "width": 16,
+        "height": 16
+      },
+      {
+        "file": "night-a-16-61.png",
+        "sha256": "62f2e73206584f64bb4677cee5000bc4eadf1171f344ff443470abf88f83f35f",
+        "width": 16,
+        "height": 16
+      },
+      {
+        "file": "night-a-16-62.png",
+        "sha256": "fe5f2f6bdcb8fd3b9c284fefa4e17b17cefce77874e13fec0870c0a309174124",
+        "width": 16,
+        "height": 16
+      },
+      {
+        "file": "night-a-16-63.png",
+        "sha256": "526b345d9af27058569161ca8a471cf09b0b5097687483eaefce18a365c369d5",
+        "width": 16,
+        "height": 16
+      }
+    ]
+  },
+  "night-a": {
+    "id": "night-a",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "9d5bfa64-4f29-4bd3-ab1e-cff3ac632cf4",
+    "submittedAt": "2026-12-29T07:35:44.374Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-bottom-left.txt",
+          "text": "Light: lit from the bottom left; faces turned to the left are lit, faces turned to the right are in shadow."
+        },
+        {
+          "source": "fragments/class-symbol-32.txt",
+          "text": "Class: one bold chunky symbol sprite for a game menu: a single clear object with a big simple silhouette, a thick single-colour black outline, flat saturated colours with one shadow tone, very few details; it must read at a glance at 32 pixels. It floats alone, centred, filling most of the square, on the empty transparent background: nothing is drawn behind or under it."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: each image shows exactly one of these 7 things, each thing about equally often: (1) a bone-white plague doctor mask with a long curved beak, seen from the side, one round glowing bright green eye; (2) a bone-white plague doctor mask seen from the front, two round glowing bright green eyes, a beak pointing down, small green puffs beside it; (3) a big round bright crimson red full moon with one small black bat flying in front of it; (4) a big bright red crescent moon with one small yellow star; (5) a black bat with spread wings in front of a big bright orange-red moon; (6) a blue round-topped knight's shield broken in two halves by a wide jagged crack, gold rim; (7) a red wooden shield with a gold rim, split down the middle, its two halves falling apart."
+        }
+      ],
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "seed": 31201,
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: lit from the bottom left; faces turned to the left are lit, faces turned to the right are in shadow. Class: one bold chunky symbol sprite for a game menu: a single clear object with a big simple silhouette, a thick single-colour black outline, flat saturated colours with one shadow tone, very few details; it must read at a glance at 32 pixels. It floats alone, centred, filling most of the square, on the empty transparent background: nothing is drawn behind or under it. Subject: each image shows exactly one of these 7 things, each thing about equally often: (1) a bone-white plague doctor mask with a long curved beak, seen from the side, one round glowing bright green eye; (2) a bone-white plague doctor mask seen from the front, two round glowing bright green eyes, a beak pointing down, small green puffs beside it; (3) a big round bright crimson red full moon with one small black bat flying in front of it; (4) a big bright red crescent moon with one small yellow star; (5) a black bat with spread wings in front of a big bright orange-red moon; (6) a blue round-topped knight's shield broken in two halves by a wide jagged crack, gold rim; (7) a red wooden shield with a gold rim, split down the middle, its two halves falling apart. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, border, round badge, medallion, button, circular background, square background, ground, pedestal, shadow on the ground, numbers."
+    },
+    "at": "2026-12-29T07:52:28.090Z",
+    "usageUsd": 0.08245488288667467,
+    "candidates": [
+      {
+        "file": "night-a-0.png",
+        "sha256": "032f97385bfa185e290d19d9441019f748710e78a42b82e3e3dc81994c68226d",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "night-a-1.png",
+        "sha256": "c4062fc66a73c2c2d29b7fc28f450bce6db625d51002287e2b14ef6df206f6c6",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "night-a-2.png",
+        "sha256": "c3aa9da1919ecdd0e437148f2ca0aeb54f6b363f222904676381e663f36d95cb",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "night-a-3.png",
+        "sha256": "e4b368d0cab0b8060b77ea004aab395c4c5b7b3828a967ed5a3cd096f96a6e31",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "night-a-4.png",
+        "sha256": "5d8553eac77b367c29571627fadfd1c24f223eb5a4ca1c7c70aa5769efd34853",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "night-a-5.png",
+        "sha256": "852770dc41c60d5cd020a5df2e04aee3fea375eae0a6ad58c5ff310ea48762c6",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "night-a-6.png",
+        "sha256": "c2f287fb1b167d0fe6d1735291438e06af9aa8d0aaaa7c7055847e589c68d3e1",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "night-a-7.png",
+        "sha256": "c36770e964c37389cff7e3660a4a22f88ae6cc1074654bbe5560c7a0eca4c6b4",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "night-a-8.png",
+        "sha256": "729d21e3ef94c9adb43a005f33686c6e8d98051af5e3bd5e91bdd1843e5c652c",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "night-a-9.png",
+        "sha256": "32720e0d9fd44d067ca2f9e5a07ea8f64ac2743c85afb6f18f66a31fd56af2be",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "night-a-10.png",
+        "sha256": "1dbf813ec3c3185ec3dc0850adba03ef4d1a31d5ab5fa292e20b12abf2a6911d",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "night-a-11.png",
+        "sha256": "f42e6c49e0f2eee6e8847ef3f502380a112d7add25d378d24c8e283390fd7607",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "night-a-12.png",
+        "sha256": "110f3a2da202b1dabdfa917759a81e3c414e80569bf017b6f59793309dcd5b9e",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "night-a-13.png",
+        "sha256": "7d6a5a1f61bac08dd2271a93ff14ca61953410aca971972523d64a4ab3f82199",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "night-a-14.png",
+        "sha256": "c768541bcf64a3583d9569ac825be489eb0522b33186c7fa8404127c3bdbc650",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "night-a-15.png",
+        "sha256": "dd33b20b2ee91accb801873be80137504d47310a8c387ec654622e4e48a5209a",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "night-a-16.png",
+        "sha256": "cd56801a07035a2fde0bb0b36fe34d823fa25dc1542dec922ff7dbd5de8e2c7c",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "night-a-17.png",
+        "sha256": "f2dfa1273aa1f1e8fbe8b2e61403ba5550299d2518c856fc70df0354a79d3235",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "night-a-18.png",
+        "sha256": "7c40d6c1588c5d3faef572ec5364fc1fb9b8ac78e3d7cfcf060575ea7f272874",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "night-a-19.png",
+        "sha256": "f9a2dd8d278998b1b9794807817b7039c91a005275d533fc53c22efd9b53ec5d",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "night-a-20.png",
+        "sha256": "64f2ae8512b429c69eacc38a35655f1686a67b8c31276b7d519efce71fa7416b",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "night-a-21.png",
+        "sha256": "ef3910d1feddcf907c4918c92dfd23cf26581fd8304c380ee8757ed702230239",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "night-a-22.png",
+        "sha256": "2cc890cc3a720f5142a957d855ef29d0da198605ca0185ce3eedabec164aeafd",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "night-a-23.png",
+        "sha256": "260e368bc2a3d77c46aaa166ea83b97928679311a5ff4fd55ce73845e7cf751a",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "night-a-24.png",
+        "sha256": "82b3b2077e3e07af272f3e287ed890c7bc10d794e89a52c2ceb8eee5580737bb",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "night-a-25.png",
+        "sha256": "c39f58436bcc4118f34c6db96233a9e1148824b6c5fd89efa6269cefd1628c50",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "night-a-26.png",
+        "sha256": "2fa2d4e6d638ac0278554c77f6b99b7c5cc9f4de3b01caadd017c238400edf93",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "night-a-27.png",
+        "sha256": "6d5697105957653c1ab58354ab64870518561af100873fa093f660f27b9586af",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "night-a-28.png",
+        "sha256": "a39cf464ce5007c81f83fa33cc57569a71f483d285d2d3aaed71501fb0e4bf39",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "night-a-29.png",
+        "sha256": "f40929978f9a0a5369661b61ed36d63f629bc0964057c63db0b4f4bb52f73a66",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "night-a-30.png",
+        "sha256": "8353125cb842813ecfbb76a38a4381bb34db2afece250f44e56a98692cc39678",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "night-a-31.png",
+        "sha256": "16c76bb0c9a18b5a29aa67dccde4d2685d9f4c08c00d40510003f0445c97a739",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "night-a-32.png",
+        "sha256": "7519c2d076cb386e7c2e12cf09288ea9abb58130f25f109a59aec7a6fb4202cf",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "night-a-33.png",
+        "sha256": "cfc0fc00562415e732021d4705324ffc272057c670af2997d04f45b00f978f91",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "night-a-34.png",
+        "sha256": "071be41b3647dd206b22651a22ab85d44cef696a68973394378bedd9017a0258",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "night-a-35.png",
+        "sha256": "ccb111a4a15bc45cc109a32748cc2c5befbb51b5513d884061f31badfe85e582",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "night-a-36.png",
+        "sha256": "34b4602f013fa7a4f9dc39b5965f10ea13582e756e4334cf5ee4de9de1d2c61a",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "night-a-37.png",
+        "sha256": "319be719a41f4e700d1c8da5daf4b4bba1cb4dfe89afbb058355ab91acc2ea47",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "night-a-38.png",
+        "sha256": "727410137691f2fe6759fb308ee74f867d840c4fd1598a5e6217099484c89bde",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "night-a-39.png",
+        "sha256": "2d103c04a5fa8a455dd74b769952a867ad49dccd2f271995b29d4ee0c640069a",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "night-a-40.png",
+        "sha256": "2d4197487c93ee3bee5bdbc465a530563787804bbf3c3f7981f41c2ca100e439",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "night-a-41.png",
+        "sha256": "38959c952546d156d1e01bb25c977b8ce0f573509cddcadb95e2b53a327bf88f",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "night-a-42.png",
+        "sha256": "b178e3dde257cabe87cbfe108424d7d1e8b27a2b608d73bab7cb4a31910371f5",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "night-a-43.png",
+        "sha256": "c057bd514caf27d799727d8bdb8b531e43f033b44cd0d4932c50e85b0bcf876a",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "night-a-44.png",
+        "sha256": "8b2037121ef9126c42edebc2847f40e5ea3b20bc9d93b4871b3455d625772d98",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "night-a-45.png",
+        "sha256": "47e4ad09b27ddb7fa0146ebd61aa316cb404be72034bb51d5e9d03f20af49fde",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "night-a-46.png",
+        "sha256": "2c49b0a39fe7349400bd0c30db4ae07d74e491cc018ea6dc3e2ef393c56316bb",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "night-a-47.png",
+        "sha256": "a1ba56339e24b7711558a19d6c6a82e5d729e189381595ff9a752c9ae1bc177e",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "night-a-48.png",
+        "sha256": "49ff17e6e7527bc0cee89638a4241f92b7eda943dfbd550fe07cc0f3a7b64021",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "night-a-49.png",
+        "sha256": "d44f3f5f0b859a5a1ccb2199fb4b19c29b075b0b9eab89d7e0adc09df995cf54",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "night-a-50.png",
+        "sha256": "1234f0b1f4d7c8a549d76dfba4319351a1214796a77a20df001148700046829e",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "night-a-51.png",
+        "sha256": "33e1ee5be2666ed4eeed5165f666eb57e5b7bf2dda96339eeec83bfa03ed4b45",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "night-a-52.png",
+        "sha256": "4f09f553f7b53191caeff712960889c233c7f3385b6755f057c8e9ca21bf53b3",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "night-a-53.png",
+        "sha256": "63eed30d291e443fc6feb74e3922a8257a488fbeddc419cdffbdc0ce3907f434",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "night-a-54.png",
+        "sha256": "d994f0113c0fc8b819b7ddc7c73fdf4ce560ae8a66bd65ebb851c6f32227c19e",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "night-a-55.png",
+        "sha256": "15fe6a95bb64297bfd69ec1e35d449d06456ac3e5055cc30e9d42e48ba7fbaea",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "night-a-56.png",
+        "sha256": "0b52034b26af6bb42bfd47cbaa0c4cfbd558f2c0b9d5f39564660e14d009cac0",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "night-a-57.png",
+        "sha256": "74c89b023c0189585441c144556137c9444359a2c8e5493f2373c0a47e49615d",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "night-a-58.png",
+        "sha256": "06cf974043fd62e33e371f7871a4c81ceeb0a9bed7c607a02ac101250793cae8",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "night-a-59.png",
+        "sha256": "3c8ff00cfa7304b0e15302529d289a1699facf526c343be7d68dbe2044b552b5",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "night-a-60.png",
+        "sha256": "19631bff9b4c2d847f9dc882c201f200fda9c914e571d7a2ffcd337a2b75a1d3",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "night-a-61.png",
+        "sha256": "ea658bf0d5d5d53457140db3c157b3c1722e2f3eddfdda53fb9c7bac653d0974",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "night-a-62.png",
+        "sha256": "76b1b81e81863143fe630b51a36066a84f9af0838ba69f76c1cf3c523596dca4",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "night-a-63.png",
+        "sha256": "c71cb425b9935ecfe4e576fa7ce9cf93233327421a5070272da0747fb334ffe1",
+        "width": 32,
+        "height": 32
+      }
+    ]
+  }
+}

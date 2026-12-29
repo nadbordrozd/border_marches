@@ -100,7 +100,7 @@ export const FEAT_LIST: readonly FeatDef[] = [
   ),
   rule(
     "mob-rule",
-    "Mob Rule",
+    "Up in Arms",
     ["banner", "onslaught"],
     "When your stack ends Heartened to take an extra turn, it also gains Fired Up 3 for 2 rounds.",
   ),

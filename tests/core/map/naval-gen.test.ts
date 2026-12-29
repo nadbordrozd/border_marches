@@ -119,14 +119,16 @@ const startTowns = (map: GameMap): MapObject[] =>
  */
 // Bead bzc.303: the condition tools are tier 3, so shrines and scrolls hold
 // other spells (nothing else differs).
+// Bead bzc.312: the five other tomes are in the loot (left out of it, the
+// pins before hold).
 const DRY: Record<string, string> = {
-  "S:1": "c12699df",
-  "S:2": "d2ead7dd",
-  "S:3": "2724cafb",
-  "M:1": "7b7f1491",
-  "M:2": "d395d9cb",
-  "M:3": "a092b809",
-  "L:1": "ee93f0be",
+  "S:1": "69ba5329",
+  "S:2": "31982dc1",
+  "S:3": "b285b0a3",
+  "M:1": "d076cfd9",
+  "M:2": "4cddaa97",
+  "M:3": "c17c8cda",
+  "L:1": "8e5f9a68",
 };
 
 describe(

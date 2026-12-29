@@ -71,15 +71,12 @@ describe("the six tomes", () => {
     expect(heroBattleProfile(off.h).pages).toEqual(["jolt"]);
   });
 
-  it("wait outside the loot until their faction's book is written", () => {
-    // A tome whose book lacks some of its six low spells must be held. One
-    // whose book is complete may still be: bead bzc.312 releases the five
-    // together (HELD_ARTIFACTS in src/data/artifacts.ts), leaves them out of
-    // the named maps' loot (lootWithout in src/core/map/named.ts) and re-pins
-    // the random maps once.
+  it("are all in the loot, each lending its faction's six low spells (bzc.312)", () => {
+    expect(TOMES).toHaveLength(6);
     for (const t of TOMES) {
       const low = factionSpells(t.faction).filter((x) => x.tier <= t.maxTier);
-      if (low.length < 6) expect(HELD_ARTIFACTS.has(t.id), t.id).toBe(true);
+      expect(low, t.id).toHaveLength(6);
+      expect(HELD_ARTIFACTS.has(t.id), t.id).toBe(false);
     }
   });
 });

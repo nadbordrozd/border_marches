@@ -11,6 +11,8 @@ import {
   act,
   aftersDue,
   conditionKind,
+  conditionName,
+  priceOf,
   pendingShells,
   getStack,
   groundKind,
@@ -22,7 +24,9 @@ import {
   turnOrder,
 } from "../../core/battle/index.ts";
 import type {
+  ActTarget,
   AttackPreview,
+  BattleAction,
   BattleEvent,
   BattleSide,
   BattleState,
@@ -79,6 +83,12 @@ export function conditionTooltip(state: BattleState, c: Condition): string {
   return `${p.name} (${p.meta}): ${p.text}`;
 }
 
+/** A condition with its size, for a chip: "Lucky", "Burning 4", "−4 Defense". */
+export function sizedName(c: Condition): string {
+  const size = c.size !== 0 && priceOf(c) === null ? ` ${c.size}` : "";
+  return `${conditionName(c)}${size}`;
+}
+
 /**
  * A condition's tooltip in parts: its name, the "Bloom bane, size 3, 2
  * rounds left" line and what it does now (with the far end of a link).
@@ -88,9 +98,13 @@ export function conditionParts(
   c: Condition,
 ): { readonly name: string; readonly meta: string; readonly text: string } {
   const def = conditionKind(c.kind);
-  const bits = [`${SCHOOL_NAMES[c.school]} ${c.polarity}`];
+  const price = priceOf(c);
+  const bits =
+    price === null
+      ? [`${SCHOOL_NAMES[c.school]} ${c.polarity}`]
+      : [`the price of ${price}`];
   if (c.hold) bits.push("Hold");
-  if (c.size !== 0) bits.push(`size ${c.size}`);
+  if (c.size !== 0 && price === null) bits.push(`size ${c.size}`);
   bits.push(clockLabel(c.clock));
   if (c.gate)
     bits.push(
@@ -103,7 +117,7 @@ export function conditionParts(
     const far = state.stacks.find((s) => s.id === c.link);
     if (far) text += ` Linked to ${creatureName(far.creature, far.count)}.`;
   }
-  return { name: def.name, meta: bits.join(", "), text };
+  return { name: conditionName(c), meta: bits.join(", "), text };
 }
 
 export function groundTooltip(g: GroundFeature): string {
@@ -354,7 +368,7 @@ export function chainLines(
         out.push(`${name(e.stackId)} destroyed`);
         break;
       case "condition": {
-        const kind = conditionKind(e.condition.kind).name;
+        const kind = conditionName(e.condition);
         const who = name(e.stackId);
         const text: Record<typeof e.change, string> = {
           landed: `${kind} on ${who}`,
@@ -452,7 +466,7 @@ export interface IntentMarker {
   readonly text: string;
 }
 
-/** A short marker per enemy intent: "→ Raptors 42" / "moves" / "defends". */
+/** A short marker per enemy intent: "attack → Raptors 42", "Sting → Ogres". */
 export function intentMarkers(
   state: BattleState,
   intents: readonly Intent[],
@@ -481,11 +495,48 @@ export function intentMarkers(
         text: `${a.type === "shoot" ? "shoot" : "attack"} → ${name(a.targetId)}${dmg}`,
       };
     }
+    const { act, on } = intentAct(a);
     return {
       stackId: it.stackId,
-      target: null,
-      text:
-        a.type === "move" ? "move" : a.type === "defend" ? "defend" : a.type,
+      target: on,
+      text: on === null ? act : `${act} → ${name(on)}`,
     };
   });
+}
+
+/**
+ * An intent that is no plain attack or shot: the spell's or the ability's
+ * own name and the one stack it is aimed at (null: none, or several).
+ */
+function intentAct(a: BattleAction): {
+  readonly act: string;
+  readonly on: StackId | null;
+} {
+  const aimed = (targets: readonly ActTarget[]): StackId | null => {
+    const [t] = targets;
+    return targets.length === 1 && t !== undefined && "stack" in t
+      ? t.stack
+      : null;
+  };
+  switch (a.type) {
+    case "creatureCast":
+      return { act: actName(a.spell), on: aimed(a.targets) };
+    case "heroAct":
+      return { act: actName(a.act), on: aimed(a.targets) };
+    case "ability":
+      return { act: abilityName(a.ability), on: aimed(a.targets) };
+    case "attack":
+      return { act: "attack", on: a.targetId };
+    case "shoot":
+      return { act: "shoot", on: a.targetId };
+    case "shootHex":
+      return { act: "shoot at a hex", on: null };
+    case "aimCatapult":
+      return { act: "aim the catapult", on: null };
+    case "move":
+    case "wait":
+    case "defend":
+    case "retreat":
+      return { act: a.type, on: null };
+  }
 }

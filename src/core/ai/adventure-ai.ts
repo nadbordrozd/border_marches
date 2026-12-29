@@ -15,7 +15,9 @@
  *    hero is in town, at the week's end or under threat, else only what
  *    the key building being saved for leaves);
  * 4. a secondary hero next to the main hero hands it its troops;
- * 5. movement: each hero (the strongest, "main", first) picks the target
+ * 5. movement: a hero with the Town Bell rings it when a town of ours is
+ *    threatened and it is its best defender (ringHome); else each hero (the
+ *    strongest, "main", first) picks the target
  *    with the best net value per day of travel within a few days' reach:
  *    pickups, mines (also the enemy's), artifacts, dwellings, banks,
  *    shrines and other sites, towns, unexplored ground, own towns with
@@ -79,6 +81,7 @@ import { adventureSpell, isAdventureSpell } from "../magic/catalog.ts";
 import { RANK_MAX_TIER } from "../battle/index.ts";
 import {
   assemblable,
+  bellTown,
   calendar,
   heroBattle,
   heroesOf,
@@ -2077,6 +2080,8 @@ export class AdventureAi implements PlayerController {
         );
       }
       const anchored = threatened || held;
+      const bell = this.ringHome(turn, hero, targets[0]);
+      if (bell !== null) return bell;
       const tow = this.towLine(turn, hero, targets[0]);
       if (tow !== null) return tow;
       const road =
@@ -2208,6 +2213,43 @@ export class AdventureAi implements PlayerController {
       }
     }
     return null;
+  }
+
+  /**
+   * The Town Bell rung to defend a town (bead bzc.312): the one it goes to
+   * is threatened, this hero cannot walk there today, holds it with what
+   * the town has, and no hero of ours that could walk there today is as
+   * strong. Not when it is about to beat a rival hero itself: that may
+   * well be the one that threatens the town.
+   */
+  private ringHome(
+    turn: Turn,
+    hero: HeroState,
+    first: Target | undefined,
+  ): GameAction | null {
+    const { state } = turn;
+    const to = bellTown(state, hero);
+    if ("reason" in to) return null;
+    const threat = turn.threatened.get(to.town.id);
+    const o = townObject(state, to.town.id);
+    if (threat === undefined || o === undefined) return null;
+    if (
+      first !== undefined &&
+      first.key.startsWith("hero:") &&
+      first.cost <= landPointsNow(state, hero)
+    ) {
+      return null;
+    }
+    const cell = o.y * state.map.width + o.x;
+    const today = (h: HeroState): boolean =>
+      (this.reachOf(turn, h).cost.get(cell) ?? Infinity) <=
+      landPointsNow(state, h);
+    const mine = heroPower(hero);
+    if (mine + this.troopsAt(state, to.town) * 1.1 < threat * 0.9) return null;
+    if (today(hero)) return null;
+    if (turn.heroes.some((h) => h !== hero && heroPower(h) >= mine && today(h)))
+      return null;
+    return { type: "ring-bell", heroId: hero.id };
   }
 
   /**

@@ -158,6 +158,25 @@ export function itemTooltip(id: string): string {
   return `${head}\n${def.text}${piece}\nValue ${def.value} gold.`;
 }
 
+/** The same facts apart, for the hero sheet's card of a picked item. */
+function itemFacts(id: string): {
+  name: string;
+  kind: string[];
+  text: string;
+  value: string;
+} {
+  const def = findArtifact(id);
+  if (def === undefined) return { name: id, kind: [], text: "", value: "" };
+  const kind = [gradeLabel(def)];
+  if (def.kind === "worn") {
+    kind.push(SLOT_NAMES[def.slot]);
+    if (def.cursed === true) kind.push("cursed");
+    if (def.pieceOf !== undefined)
+      kind.push(`piece of ${wornDef(def.pieceOf)?.name ?? def.pieceOf}`);
+  }
+  return { name: def.name, kind, text: def.text, value: `${def.value} gold` };
+}
+
 /**
  * A content icon (bead bzc.17 art, src/ui/icons.ts) when the content has
  * its own, else null so the caller keeps its initials fallback.
@@ -345,8 +364,8 @@ export function fitNote(hero: HeroState, id: string): string {
     return `Worn on the ${where} slot, but ${why.charAt(0).toLowerCase()}${why.slice(1)}`;
   }
   return open.length > 1
-    ? `Worn on a ${where} slot: click a lit slot on the doll to wear it there.`
-    : `Worn on the ${where} slot: click the lit slot on the doll to wear it.`;
+    ? "Or click a lit slot on the doll."
+    : "Or click the lit slot on the doll.";
 }
 
 /** What a double-click or drag does with a worn or carried item. */
@@ -1295,11 +1314,16 @@ export async function openHeroScreen(
       "div.hs-col.hs-far",
       el("h3", `Backpack ${backpackSlots(h).length} / ${backpackSize(h)}`),
       pack,
-      scrollHead,
-      scrolls,
     );
-    const info = details(h);
-    if (info !== null) right.append(info);
+    // A picked item's card stands in the scroll case's place, so the army
+    // under it stays in the window (bead bzc.312); put down, the case is back.
+    const card = pickedCard(h);
+    if (card !== null) right.append(card);
+    else {
+      right.append(scrollHead, scrolls);
+      const line = newsLine(h);
+      if (line !== null) right.append(line);
+    }
 
     // Own stacks rearrange on the owner's turn, as in the town screen.
     const editable = h.owner === host.state().currentPlayer;
@@ -1372,45 +1396,61 @@ export async function openHeroScreen(
     return [b];
   };
 
+  const assembleButton = (id: string): HTMLButtonElement => {
+    const label = `Assemble ${wornDef(id)?.name ?? id}`;
+    const b = button(label, () => act(assemble(host.state(), heroId, id)));
+    b.title = label;
+    return b;
+  };
+
   /**
-   * The selected item's text and the actions it allows; null when there is
-   * nothing to show (what clicks do is in the items' hover cards).
+   * One line under the scroll case: Marvels whose pieces are all here, and
+   * what was drunk for the next battle; null when there is neither.
    */
-  const details = (h: HeroState): HTMLElement | null => {
-    const box = el("div.hs-details");
-    const marvels = assemblable(h);
-    for (const m of marvels) {
-      box.append(
-        button(`Assemble ${wornDef(m)?.name ?? m}`, () =>
-          act(assemble(host.state(), heroId, m)),
-        ),
-      );
-    }
+  const newsLine = (h: HeroState): HTMLElement | null => {
+    const box = el(
+      "div.hs-details.hs-news",
+      ...assemblable(h).map(assembleButton),
+    );
     if (h.nextBattle.length > 0) {
-      box.append(
-        el(
-          "div.hs-dim",
-          `Next battle: ${h.nextBattle
-            .map((id) => findArtifact(id)?.name ?? id)
-            .join(", ")}`,
-        ),
-      );
+      const text = `Next battle: ${h.nextBattle
+        .map((id) => findArtifact(id)?.name ?? id)
+        .join(", ")}`;
+      const line = el("div.hs-dim", text);
+      line.title = text;
+      box.append(line);
     }
-    const empty = box.childElementCount === 0 ? null : box;
-    if (selected === null) return empty;
+    return box.childElementCount === 0 ? null : box;
+  };
+
+  /**
+   * The picked item's card: what it is, what it does and the actions it
+   * allows (what clicks do is in the items' hover cards); null when none is.
+   */
+  const pickedCard = (h: HeroState): HTMLElement | null => {
+    if (selected === null) return null;
     const sel = selected;
     const id = sel.place === "worn" ? h.worn[sel.index] : h.backpack[sel.index];
-    if (id === undefined || id === null) return empty;
+    if (id === undefined || id === null) return null;
     const def = findArtifact(id);
-    const info = el(
-      "div.hs-info",
-      itemIcon(id),
-      el("pre.hs-text", itemTooltip(id)),
+    // Its icon is the lit cell, so the text has the card's whole width.
+    const { name, kind, text, value } = itemFacts(id);
+    const box = el(
+      "div.hs-details.hs-picked",
+      el("div.hs-picked-name", name),
+      el("div.hs-dim", [...kind, value].join(" · ")),
+      el("div.hs-text", text),
     );
+    const marvel =
+      def?.kind === "worn" && def.pieceOf !== undefined ? def.pieceOf : null;
+    const whole = marvel !== null && assemblable(h).includes(marvel);
     // Where a picked backpack item goes (bead bzc.108), as the doll shows.
     const note =
-      sel.place === "backpack" ? el("div.hs-fit-note", fitNote(h, id)) : null;
+      sel.place === "backpack" && !whole
+        ? el("div.hs-fit-note", fitNote(h, id))
+        : null;
     const actions = el("div.hs-actions");
+    if (whole) actions.append(assembleButton(marvel));
     if (sel.place === "worn") {
       const b = button("Take off", () =>
         act(unequip(host.state(), heroId, sel.index)),
@@ -1440,8 +1480,7 @@ export async function openHeroScreen(
         ),
       );
     }
-    box.append(info);
-    if (note !== null) box.append(note);
+    if (note !== null) actions.append(note);
     box.append(actions);
     return box;
   };

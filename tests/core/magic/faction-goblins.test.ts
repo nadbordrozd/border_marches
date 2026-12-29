@@ -10,7 +10,9 @@ import {
   act,
   applyAction,
   chooseAiAction,
+  conditionName,
   isLegalAction,
+  previewAttack,
 } from "../../../src/core/battle/index.ts";
 import type {
   BattleState,
@@ -18,6 +20,8 @@ import type {
 } from "../../../src/core/battle/index.ts";
 import { factionSpells } from "../../../src/core/magic/index.ts";
 import { castPreview } from "../../../src/ui/battle/magic.ts";
+import { conditionParts, sizedName } from "../../../src/ui/battle/grammar.ts";
+import { breakdownBonuses } from "../../../src/ui/battle/preview.ts";
 import { turnQueue } from "../../../src/ui/battle/queue.ts";
 import {
   BOOK,
@@ -288,6 +292,41 @@ describe("each spell", () => {
       hpLost(s0, strike(s0, "d0", "a1"), "a1"),
     );
     expect(kinds(s1, "d0")).toEqual([]);
+  });
+
+  it("Smash Everything!'s price reads as a loss, not as poison (bzc.312)", () => {
+    const s0 = field(
+      [{ creature: OGRE, count: 9, hex: { col: 4, row: 5 } }],
+      [{ creature: OGRE, count: 9, hex: { col: 5, row: 5 } }],
+    );
+    const s1 = cast(s0, "smash-everything", []).state;
+    const c = stack(s1, "a0").conditions.find((x) => x.kind === "venomed")!;
+    expect(c).toMatchObject({ size: 4, clock: 2 });
+    expect(conditionName(c)).toBe("−4 Defense");
+    expect(sizedName(c)).toBe("−4 Defense");
+    expect(conditionParts(s1, c)).toEqual({
+      name: "−4 Defense",
+      meta: "the price of Smash Everything!, 2 rounds left",
+      text: "-4 Defense (never below 0) for 2 rounds.",
+    });
+    const p = castPreview(s0, castAction(s0, "smash-everything", []));
+    expect(p.summary).toEqual(["Ogres: +Enraged, −4 Defense"]);
+    expect(p.lines.join("\n")).toMatch(/−4 Defense on/);
+    expect(p.lines.join("\n")).not.toMatch(/Venomed/);
+    // The forecast of a blow against it names the spell.
+    const at = { ...s1, activeStackId: "d0" };
+    const hit = previewAttack(at, {
+      type: "attack",
+      stackId: "d0",
+      targetId: "a0",
+      from: stack(at, "d0").hex,
+    });
+    expect(breakdownBonuses(hit.strike!.breakdown)).toContain(
+      "Smash Everything! −4 Def",
+    );
+    // An enemy's poison keeps its name.
+    const bitten = withConditions(s0, "a0", [{ kind: "venomed", size: 3 }]);
+    expect(conditionName(stack(bitten, "a0").conditions[0]!)).toBe("Venomed");
   });
 });
 

@@ -1233,12 +1233,17 @@ export const DEFERRED_ARTIFACTS: Readonly<Record<string, string>> = {};
 
 /**
  * Artifacts in the catalogue but kept out of the game's loot for now: no
- * generated map, Mystery Bag or gallery page holds them. A tome waits while
- * its faction's book lacks some of the six spells of levels 1 to 3, or it
- * would lend little or nothing; bead bzc.312 releases these five together,
- * once every book is written (tests/core/game/tomes.test.ts).
+ * generated map, Mystery Bag or gallery page holds them. None now: bead
+ * bzc.312 released the five tomes that waited for their factions' books.
  */
-export const HELD_ARTIFACTS: ReadonlySet<string> = new Set<string>([
+export const HELD_ARTIFACTS: ReadonlySet<string> = new Set<string>();
+
+/**
+ * The five tomes that joined the loot after the named maps were drawn (bead
+ * bzc.312). A named map rolls none of them (src/core/map/named.ts), so none
+ * changed; an edit may still place one.
+ */
+export const LATE_TOMES: ReadonlySet<string> = new Set<string>([
   "the-book-of-the-dead-tired",
   "loud-noises-volume-one",
   "grandmothers-cookbook",

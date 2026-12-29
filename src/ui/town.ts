@@ -55,9 +55,9 @@ import {
   costView,
   el,
   img,
-  imageUrl,
   kbd,
   keyButton,
+  paintBehind,
   toast,
 } from "./dom.ts";
 import { guildLevels, guildView } from "./guild-learning.ts";
@@ -173,7 +173,7 @@ const TREE_SPOTS: readonly (readonly [number, number])[] = [
 /** A town with no panorama (the Warlord's Hold): its map town in a clearing. */
 function clearing(town: TownState): HTMLElement {
   const view = el("div.gm-town-clearing");
-  view.style.backgroundImage = `url("${imageUrl(GROUND_TEXTURES.jungle.key)}")`;
+  paintBehind(view, GROUND_TEXTURES.jungle.key);
   view.append(el("div.gm-town-sky"));
   const trees = FOREST_SETS.jungle.pieces.filter((p) => p.shape === "2x2");
   // Two rows of palms down each side, nearer the edge nearer the eye; the

@@ -57,6 +57,37 @@ describe("turnQueue", () => {
     expect(new Set(q.map((e) => e.key)).size).toBe(q.length);
   });
 
+  it("shows a stack twice when A Pinch of Sand gives it an extra turn (bzc.312)", () => {
+    const s0 = battle(
+      [unit("raptor", 7, at(1, 1)), unit("caveman", 20, at(1, 4))],
+      [unit("ogre", 3, at(13, 4))],
+      { attack: 0, defense: 0, itemActs: ["a-pinch-of-sand"] },
+    );
+    expect(s0.activeStackId).toBe("a0");
+    const s1 = applyAction(s0, {
+      type: "heroAct",
+      stackId: "a0",
+      act: "a-pinch-of-sand",
+      targets: [{ stack: "a1" }],
+    }).state;
+    const tiles = (s: typeof s1) =>
+      turnQueue(s).flatMap((e) =>
+        e.kind === "stack" && e.round === 1 && e.id === "a1"
+          ? [[e.key, e.extra === true, e.now, e.note]]
+          : [],
+      );
+    expect(tiles(s1)).toEqual([
+      ["a1:extra", true, false, "extra turn"],
+      ["a1", false, false, ""],
+    ]);
+    // Taking it, the active tile keeps the "+" and its own turn stays.
+    const s2 = applyAction(s1, { type: "defend", stackId: "a0" }).state;
+    expect(tiles(s2)).toEqual([
+      ["a1:extra", true, true, "extra turn"],
+      ["a1", false, false, ""],
+    ]);
+  });
+
   it("carries side, portrait, count and plural name", () => {
     const s = six();
     const gob = turnQueue(s).find(

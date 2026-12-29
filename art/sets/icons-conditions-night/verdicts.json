@@ -1,0 +1,642 @@
+{
+  "night-a#0": {
+    "verdict": "ACCEPTED",
+    "notes": "plague: a beaked plague doctor's mask with one green eye: sickness, apart from Terrified's green face and Shaken's ghost",
+    "at": "2026-12-29T08:05:51.935Z"
+  },
+  "night-a#5": {
+    "verdict": "ACCEPTED",
+    "notes": "long-night: a black bat across a big orange moon: a night that will not end; warm, so not lost on dark ground",
+    "at": "2026-12-29T08:05:52.101Z"
+  },
+  "night-a#14": {
+    "verdict": "ACCEPTED",
+    "notes": "guard-down: a blue shield split in two: Defense lost, apart from Shielded's whole shield and Armoured's breastplate",
+    "at": "2026-12-29T08:05:52.241Z"
+  },
+  "night-a-16#16": {
+    "verdict": "ACCEPTED",
+    "notes": "plague: the same beaked mask as the 32 px icon, the green eye reads at 1x",
+    "at": "2026-12-29T08:05:52.397Z"
+  },
+  "night-a-16#45": {
+    "verdict": "ACCEPTED",
+    "notes": "long-night: the same bat on an orange moon; the wings reach past the moon, so it is a bat and not a face",
+    "at": "2026-12-29T08:05:52.540Z"
+  },
+  "night-a-16#22": {
+    "verdict": "ACCEPTED",
+    "notes": "guard-down: the split runs down the whole blue shield and no white pixels are left in it",
+    "at": "2026-12-29T08:05:52.679Z"
+  },
+  "night-a-16#0": {
+    "verdict": "REJECTED",
+    "notes": "spare: a plague mask like the accepted take",
+    "at": "2026-12-29T08:05:52.939Z"
+  },
+  "night-a-16#2": {
+    "verdict": "REJECTED",
+    "notes": "spare: a plague mask like the accepted take",
+    "at": "2026-12-29T08:05:53.079Z"
+  },
+  "night-a-16#8": {
+    "verdict": "REJECTED",
+    "notes": "spare: a plague mask like the accepted take",
+    "at": "2026-12-29T08:05:53.229Z"
+  },
+  "night-a-16#24": {
+    "verdict": "REJECTED",
+    "notes": "spare: a plague mask like the accepted take",
+    "at": "2026-12-29T08:05:53.364Z"
+  },
+  "night-a-16#48": {
+    "verdict": "REJECTED",
+    "notes": "spare: a plague mask like the accepted take",
+    "at": "2026-12-29T08:05:53.511Z"
+  },
+  "night-a-16#50": {
+    "verdict": "REJECTED",
+    "notes": "spare: a plague mask like the accepted take",
+    "at": "2026-12-29T08:05:53.645Z"
+  },
+  "night-a-16#56": {
+    "verdict": "REJECTED",
+    "notes": "spare: a plague mask like the accepted take",
+    "at": "2026-12-29T08:05:53.791Z"
+  },
+  "night-a-16#3": {
+    "verdict": "REJECTED",
+    "notes": "crimson moon with a small bat: a red ball at 1x",
+    "at": "2026-12-29T08:05:53.929Z"
+  },
+  "night-a-16#4": {
+    "verdict": "REJECTED",
+    "notes": "crimson moon with a small bat: a red ball at 1x",
+    "at": "2026-12-29T08:05:54.070Z"
+  },
+  "night-a-16#32": {
+    "verdict": "REJECTED",
+    "notes": "crimson moon with a small bat: a red ball at 1x",
+    "at": "2026-12-29T08:05:54.218Z"
+  },
+  "night-a-16#33": {
+    "verdict": "REJECTED",
+    "notes": "crimson moon with a small bat: a red ball at 1x",
+    "at": "2026-12-29T08:05:54.361Z"
+  },
+  "night-a-16#34": {
+    "verdict": "REJECTED",
+    "notes": "crimson moon with a small bat: a red ball at 1x",
+    "at": "2026-12-29T08:05:54.505Z"
+  },
+  "night-a-16#40": {
+    "verdict": "REJECTED",
+    "notes": "crimson moon with a small bat: a red ball at 1x",
+    "at": "2026-12-29T08:05:54.650Z"
+  },
+  "night-a-16#5": {
+    "verdict": "REJECTED",
+    "notes": "red crescent and star: a flag's emblem, not a night",
+    "at": "2026-12-29T08:05:54.790Z"
+  },
+  "night-a-16#12": {
+    "verdict": "REJECTED",
+    "notes": "red crescent and star: a flag's emblem, not a night",
+    "at": "2026-12-29T08:05:54.927Z"
+  },
+  "night-a-16#20": {
+    "verdict": "REJECTED",
+    "notes": "red crescent and star: a flag's emblem, not a night",
+    "at": "2026-12-29T08:05:55.062Z"
+  },
+  "night-a-16#28": {
+    "verdict": "REJECTED",
+    "notes": "red crescent and star: a flag's emblem, not a night",
+    "at": "2026-12-29T08:05:55.211Z"
+  },
+  "night-a-16#35": {
+    "verdict": "REJECTED",
+    "notes": "red crescent and star: a flag's emblem, not a night",
+    "at": "2026-12-29T08:05:55.348Z"
+  },
+  "night-a-16#43": {
+    "verdict": "REJECTED",
+    "notes": "red crescent and star: a flag's emblem, not a night",
+    "at": "2026-12-29T08:05:55.484Z"
+  },
+  "night-a-16#51": {
+    "verdict": "REJECTED",
+    "notes": "red crescent and star: a flag's emblem, not a night",
+    "at": "2026-12-29T08:05:55.627Z"
+  },
+  "night-a-16#59": {
+    "verdict": "REJECTED",
+    "notes": "red crescent and star: a flag's emblem, not a night",
+    "at": "2026-12-29T08:05:55.774Z"
+  },
+  "night-a-16#13": {
+    "verdict": "REJECTED",
+    "notes": "spare: a bat on the orange moon like the accepted take",
+    "at": "2026-12-29T08:05:55.915Z"
+  },
+  "night-a-16#21": {
+    "verdict": "REJECTED",
+    "notes": "spare: a bat on the orange moon like the accepted take",
+    "at": "2026-12-29T08:05:56.060Z"
+  },
+  "night-a-16#29": {
+    "verdict": "REJECTED",
+    "notes": "spare: a bat on the orange moon like the accepted take",
+    "at": "2026-12-29T08:05:56.209Z"
+  },
+  "night-a-16#36": {
+    "verdict": "REJECTED",
+    "notes": "spare: a bat on the orange moon like the accepted take",
+    "at": "2026-12-29T08:05:56.349Z"
+  },
+  "night-a-16#37": {
+    "verdict": "REJECTED",
+    "notes": "spare: a bat on the orange moon like the accepted take",
+    "at": "2026-12-29T08:05:56.491Z"
+  },
+  "night-a-16#44": {
+    "verdict": "REJECTED",
+    "notes": "spare: a bat on the orange moon like the accepted take",
+    "at": "2026-12-29T08:05:56.632Z"
+  },
+  "night-a-16#52": {
+    "verdict": "REJECTED",
+    "notes": "spare: a bat on the orange moon like the accepted take",
+    "at": "2026-12-29T08:05:56.771Z"
+  },
+  "night-a-16#60": {
+    "verdict": "REJECTED",
+    "notes": "spare: a bat on the orange moon like the accepted take",
+    "at": "2026-12-29T08:05:56.913Z"
+  },
+  "night-a-16#6": {
+    "verdict": "REJECTED",
+    "notes": "spare: a split blue shield like the accepted take",
+    "at": "2026-12-29T08:05:57.052Z"
+  },
+  "night-a-16#14": {
+    "verdict": "REJECTED",
+    "notes": "spare: a split blue shield like the accepted take",
+    "at": "2026-12-29T08:05:57.188Z"
+  },
+  "night-a-16#30": {
+    "verdict": "REJECTED",
+    "notes": "spare: a split blue shield like the accepted take",
+    "at": "2026-12-29T08:05:57.327Z"
+  },
+  "night-a-16#38": {
+    "verdict": "REJECTED",
+    "notes": "spare: a split blue shield like the accepted take",
+    "at": "2026-12-29T08:05:57.469Z"
+  },
+  "night-a-16#39": {
+    "verdict": "REJECTED",
+    "notes": "spare: a split blue shield like the accepted take",
+    "at": "2026-12-29T08:05:57.610Z"
+  },
+  "night-a-16#46": {
+    "verdict": "REJECTED",
+    "notes": "spare: a split blue shield like the accepted take",
+    "at": "2026-12-29T08:05:57.754Z"
+  },
+  "night-a-16#53": {
+    "verdict": "REJECTED",
+    "notes": "spare: a split blue shield like the accepted take",
+    "at": "2026-12-29T08:05:57.892Z"
+  },
+  "night-a-16#61": {
+    "verdict": "REJECTED",
+    "notes": "spare: a split blue shield like the accepted take",
+    "at": "2026-12-29T08:05:58.036Z"
+  },
+  "night-a-16#7": {
+    "verdict": "REJECTED",
+    "notes": "split red shield: red says attack here, blue is Defense's colour",
+    "at": "2026-12-29T08:05:58.192Z"
+  },
+  "night-a-16#15": {
+    "verdict": "REJECTED",
+    "notes": "split red shield: red says attack here, blue is Defense's colour",
+    "at": "2026-12-29T08:05:58.337Z"
+  },
+  "night-a-16#23": {
+    "verdict": "REJECTED",
+    "notes": "split red shield: red says attack here, blue is Defense's colour",
+    "at": "2026-12-29T08:05:58.478Z"
+  },
+  "night-a-16#31": {
+    "verdict": "REJECTED",
+    "notes": "split red shield: red says attack here, blue is Defense's colour",
+    "at": "2026-12-29T08:05:58.624Z"
+  },
+  "night-a-16#47": {
+    "verdict": "REJECTED",
+    "notes": "split red shield: red says attack here, blue is Defense's colour",
+    "at": "2026-12-29T08:05:58.767Z"
+  },
+  "night-a-16#54": {
+    "verdict": "REJECTED",
+    "notes": "split red shield: red says attack here, blue is Defense's colour",
+    "at": "2026-12-29T08:05:58.905Z"
+  },
+  "night-a-16#55": {
+    "verdict": "REJECTED",
+    "notes": "split red shield: red says attack here, blue is Defense's colour",
+    "at": "2026-12-29T08:05:59.041Z"
+  },
+  "night-a-16#62": {
+    "verdict": "REJECTED",
+    "notes": "split red shield: red says attack here, blue is Defense's colour",
+    "at": "2026-12-29T08:05:59.189Z"
+  },
+  "night-a-16#63": {
+    "verdict": "REJECTED",
+    "notes": "split red shield: red says attack here, blue is Defense's colour",
+    "at": "2026-12-29T08:05:59.318Z"
+  },
+  "night-a-16#1": {
+    "verdict": "REJECTED",
+    "notes": "mask from the front: reads as a skull at 1x",
+    "at": "2026-12-29T08:05:59.463Z"
+  },
+  "night-a-16#9": {
+    "verdict": "REJECTED",
+    "notes": "mask from the front: reads as a skull at 1x",
+    "at": "2026-12-29T08:05:59.613Z"
+  },
+  "night-a-16#10": {
+    "verdict": "REJECTED",
+    "notes": "mask from the front: reads as a skull at 1x",
+    "at": "2026-12-29T08:05:59.773Z"
+  },
+  "night-a-16#11": {
+    "verdict": "REJECTED",
+    "notes": "mask from the front: reads as a skull at 1x",
+    "at": "2026-12-29T08:05:59.922Z"
+  },
+  "night-a-16#17": {
+    "verdict": "REJECTED",
+    "notes": "mask from the front: reads as a skull at 1x",
+    "at": "2026-12-29T08:06:00.094Z"
+  },
+  "night-a-16#18": {
+    "verdict": "REJECTED",
+    "notes": "mask from the front: reads as a skull at 1x",
+    "at": "2026-12-29T08:06:00.232Z"
+  },
+  "night-a-16#19": {
+    "verdict": "REJECTED",
+    "notes": "mask from the front: reads as a skull at 1x",
+    "at": "2026-12-29T08:06:00.431Z"
+  },
+  "night-a-16#25": {
+    "verdict": "REJECTED",
+    "notes": "mask from the front: reads as a skull at 1x",
+    "at": "2026-12-29T08:06:00.607Z"
+  },
+  "night-a-16#26": {
+    "verdict": "REJECTED",
+    "notes": "mask from the front: reads as a skull at 1x",
+    "at": "2026-12-29T08:06:00.751Z"
+  },
+  "night-a-16#27": {
+    "verdict": "REJECTED",
+    "notes": "mask from the front: reads as a skull at 1x",
+    "at": "2026-12-29T08:06:00.901Z"
+  },
+  "night-a-16#41": {
+    "verdict": "REJECTED",
+    "notes": "mask from the front: reads as a skull at 1x",
+    "at": "2026-12-29T08:06:01.059Z"
+  },
+  "night-a-16#42": {
+    "verdict": "REJECTED",
+    "notes": "mask from the front: reads as a skull at 1x",
+    "at": "2026-12-29T08:06:01.306Z"
+  },
+  "night-a-16#49": {
+    "verdict": "REJECTED",
+    "notes": "mask from the front: reads as a skull at 1x",
+    "at": "2026-12-29T08:06:01.489Z"
+  },
+  "night-a-16#57": {
+    "verdict": "REJECTED",
+    "notes": "mask from the front: reads as a skull at 1x",
+    "at": "2026-12-29T08:06:01.648Z"
+  },
+  "night-a-16#58": {
+    "verdict": "REJECTED",
+    "notes": "mask from the front: reads as a skull at 1x",
+    "at": "2026-12-29T08:06:01.794Z"
+  },
+  "night-a#2": {
+    "verdict": "REJECTED",
+    "notes": "spare: a plague mask like the accepted take",
+    "at": "2026-12-29T08:06:01.948Z"
+  },
+  "night-a#8": {
+    "verdict": "REJECTED",
+    "notes": "spare: a plague mask like the accepted take",
+    "at": "2026-12-29T08:06:02.087Z"
+  },
+  "night-a#16": {
+    "verdict": "REJECTED",
+    "notes": "spare: a plague mask like the accepted take",
+    "at": "2026-12-29T08:06:02.229Z"
+  },
+  "night-a#24": {
+    "verdict": "REJECTED",
+    "notes": "spare: a plague mask like the accepted take",
+    "at": "2026-12-29T08:06:02.380Z"
+  },
+  "night-a#32": {
+    "verdict": "REJECTED",
+    "notes": "spare: a plague mask like the accepted take",
+    "at": "2026-12-29T08:06:02.518Z"
+  },
+  "night-a#40": {
+    "verdict": "REJECTED",
+    "notes": "spare: a plague mask like the accepted take",
+    "at": "2026-12-29T08:06:02.669Z"
+  },
+  "night-a#48": {
+    "verdict": "REJECTED",
+    "notes": "spare: a plague mask like the accepted take",
+    "at": "2026-12-29T08:06:02.817Z"
+  },
+  "night-a#56": {
+    "verdict": "REJECTED",
+    "notes": "spare: a plague mask like the accepted take",
+    "at": "2026-12-29T08:06:02.969Z"
+  },
+  "night-a#58": {
+    "verdict": "REJECTED",
+    "notes": "spare: a plague mask like the accepted take",
+    "at": "2026-12-29T08:06:03.114Z"
+  },
+  "night-a#1": {
+    "verdict": "REJECTED",
+    "notes": "mask from the front: reads as a skull at 1x",
+    "at": "2026-12-29T08:06:03.266Z"
+  },
+  "night-a#9": {
+    "verdict": "REJECTED",
+    "notes": "mask from the front: reads as a skull at 1x",
+    "at": "2026-12-29T08:06:03.417Z"
+  },
+  "night-a#10": {
+    "verdict": "REJECTED",
+    "notes": "mask from the front: reads as a skull at 1x",
+    "at": "2026-12-29T08:06:03.556Z"
+  },
+  "night-a#17": {
+    "verdict": "REJECTED",
+    "notes": "mask from the front: reads as a skull at 1x",
+    "at": "2026-12-29T08:06:03.696Z"
+  },
+  "night-a#18": {
+    "verdict": "REJECTED",
+    "notes": "mask from the front: reads as a skull at 1x",
+    "at": "2026-12-29T08:06:03.837Z"
+  },
+  "night-a#25": {
+    "verdict": "REJECTED",
+    "notes": "mask from the front: reads as a skull at 1x",
+    "at": "2026-12-29T08:06:03.983Z"
+  },
+  "night-a#26": {
+    "verdict": "REJECTED",
+    "notes": "mask from the front: reads as a skull at 1x",
+    "at": "2026-12-29T08:06:04.134Z"
+  },
+  "night-a#33": {
+    "verdict": "REJECTED",
+    "notes": "mask from the front: reads as a skull at 1x",
+    "at": "2026-12-29T08:06:04.278Z"
+  },
+  "night-a#34": {
+    "verdict": "REJECTED",
+    "notes": "mask from the front: reads as a skull at 1x",
+    "at": "2026-12-29T08:06:04.421Z"
+  },
+  "night-a#41": {
+    "verdict": "REJECTED",
+    "notes": "mask from the front: reads as a skull at 1x",
+    "at": "2026-12-29T08:06:04.577Z"
+  },
+  "night-a#42": {
+    "verdict": "REJECTED",
+    "notes": "mask from the front: reads as a skull at 1x",
+    "at": "2026-12-29T08:06:04.724Z"
+  },
+  "night-a#49": {
+    "verdict": "REJECTED",
+    "notes": "mask from the front: reads as a skull at 1x",
+    "at": "2026-12-29T08:06:04.866Z"
+  },
+  "night-a#50": {
+    "verdict": "REJECTED",
+    "notes": "mask from the front: reads as a skull at 1x",
+    "at": "2026-12-29T08:06:05.012Z"
+  },
+  "night-a#57": {
+    "verdict": "REJECTED",
+    "notes": "mask from the front: reads as a skull at 1x",
+    "at": "2026-12-29T08:06:05.179Z"
+  },
+  "night-a#3": {
+    "verdict": "REJECTED",
+    "notes": "crimson moon with a small bat: a red ball at 1x",
+    "at": "2026-12-29T08:06:05.316Z"
+  },
+  "night-a#11": {
+    "verdict": "REJECTED",
+    "notes": "crimson moon with a small bat: a red ball at 1x",
+    "at": "2026-12-29T08:06:05.457Z"
+  },
+  "night-a#19": {
+    "verdict": "REJECTED",
+    "notes": "crimson moon with a small bat: a red ball at 1x",
+    "at": "2026-12-29T08:06:05.608Z"
+  },
+  "night-a#27": {
+    "verdict": "REJECTED",
+    "notes": "crimson moon with a small bat: a red ball at 1x",
+    "at": "2026-12-29T08:06:05.744Z"
+  },
+  "night-a#35": {
+    "verdict": "REJECTED",
+    "notes": "crimson moon with a small bat: a red ball at 1x",
+    "at": "2026-12-29T08:06:05.893Z"
+  },
+  "night-a#43": {
+    "verdict": "REJECTED",
+    "notes": "crimson moon with a small bat: a red ball at 1x",
+    "at": "2026-12-29T08:06:06.038Z"
+  },
+  "night-a#51": {
+    "verdict": "REJECTED",
+    "notes": "crimson moon with a small bat: a red ball at 1x",
+    "at": "2026-12-29T08:06:06.198Z"
+  },
+  "night-a#4": {
+    "verdict": "REJECTED",
+    "notes": "red crescent and star: a flag's emblem, not a night",
+    "at": "2026-12-29T08:06:06.337Z"
+  },
+  "night-a#12": {
+    "verdict": "REJECTED",
+    "notes": "red crescent and star: a flag's emblem, not a night",
+    "at": "2026-12-29T08:06:06.473Z"
+  },
+  "night-a#20": {
+    "verdict": "REJECTED",
+    "notes": "red crescent and star: a flag's emblem, not a night",
+    "at": "2026-12-29T08:06:06.609Z"
+  },
+  "night-a#28": {
+    "verdict": "REJECTED",
+    "notes": "red crescent and star: a flag's emblem, not a night",
+    "at": "2026-12-29T08:06:06.822Z"
+  },
+  "night-a#36": {
+    "verdict": "REJECTED",
+    "notes": "red crescent and star: a flag's emblem, not a night",
+    "at": "2026-12-29T08:06:06.964Z"
+  },
+  "night-a#44": {
+    "verdict": "REJECTED",
+    "notes": "red crescent and star: a flag's emblem, not a night",
+    "at": "2026-12-29T08:06:07.109Z"
+  },
+  "night-a#52": {
+    "verdict": "REJECTED",
+    "notes": "red crescent and star: a flag's emblem, not a night",
+    "at": "2026-12-29T08:06:07.239Z"
+  },
+  "night-a#59": {
+    "verdict": "REJECTED",
+    "notes": "red crescent and star: a flag's emblem, not a night",
+    "at": "2026-12-29T08:06:07.376Z"
+  },
+  "night-a#60": {
+    "verdict": "REJECTED",
+    "notes": "red crescent and star: a flag's emblem, not a night",
+    "at": "2026-12-29T08:06:07.515Z"
+  },
+  "night-a#13": {
+    "verdict": "REJECTED",
+    "notes": "spare: a bat on the orange moon like the accepted take",
+    "at": "2026-12-29T08:06:07.677Z"
+  },
+  "night-a#21": {
+    "verdict": "REJECTED",
+    "notes": "spare: a bat on the orange moon like the accepted take",
+    "at": "2026-12-29T08:06:07.811Z"
+  },
+  "night-a#29": {
+    "verdict": "REJECTED",
+    "notes": "spare: a bat on the orange moon like the accepted take",
+    "at": "2026-12-29T08:06:07.956Z"
+  },
+  "night-a#37": {
+    "verdict": "REJECTED",
+    "notes": "spare: a bat on the orange moon like the accepted take",
+    "at": "2026-12-29T08:06:08.095Z"
+  },
+  "night-a#45": {
+    "verdict": "REJECTED",
+    "notes": "spare: a bat on the orange moon like the accepted take",
+    "at": "2026-12-29T08:06:08.248Z"
+  },
+  "night-a#53": {
+    "verdict": "REJECTED",
+    "notes": "spare: a bat on the orange moon like the accepted take",
+    "at": "2026-12-29T08:06:08.386Z"
+  },
+  "night-a#61": {
+    "verdict": "REJECTED",
+    "notes": "spare: a bat on the orange moon like the accepted take",
+    "at": "2026-12-29T08:06:08.538Z"
+  },
+  "night-a#6": {
+    "verdict": "REJECTED",
+    "notes": "spare: a split blue shield like the accepted take",
+    "at": "2026-12-29T08:06:08.681Z"
+  },
+  "night-a#22": {
+    "verdict": "REJECTED",
+    "notes": "spare: a split blue shield like the accepted take",
+    "at": "2026-12-29T08:06:08.826Z"
+  },
+  "night-a#30": {
+    "verdict": "REJECTED",
+    "notes": "spare: a split blue shield like the accepted take",
+    "at": "2026-12-29T08:06:08.980Z"
+  },
+  "night-a#38": {
+    "verdict": "REJECTED",
+    "notes": "spare: a split blue shield like the accepted take",
+    "at": "2026-12-29T08:06:09.129Z"
+  },
+  "night-a#46": {
+    "verdict": "REJECTED",
+    "notes": "spare: a split blue shield like the accepted take",
+    "at": "2026-12-29T08:06:09.290Z"
+  },
+  "night-a#54": {
+    "verdict": "REJECTED",
+    "notes": "spare: a split blue shield like the accepted take",
+    "at": "2026-12-29T08:06:09.425Z"
+  },
+  "night-a#62": {
+    "verdict": "REJECTED",
+    "notes": "spare: a split blue shield like the accepted take",
+    "at": "2026-12-29T08:06:09.588Z"
+  },
+  "night-a#7": {
+    "verdict": "REJECTED",
+    "notes": "split red shield: red says attack here, blue is Defense's colour",
+    "at": "2026-12-29T08:06:09.744Z"
+  },
+  "night-a#15": {
+    "verdict": "REJECTED",
+    "notes": "split red shield: red says attack here, blue is Defense's colour",
+    "at": "2026-12-29T08:06:09.890Z"
+  },
+  "night-a#23": {
+    "verdict": "REJECTED",
+    "notes": "split red shield: red says attack here, blue is Defense's colour",
+    "at": "2026-12-29T08:06:10.049Z"
+  },
+  "night-a#31": {
+    "verdict": "REJECTED",
+    "notes": "split red shield: red says attack here, blue is Defense's colour",
+    "at": "2026-12-29T08:06:10.204Z"
+  },
+  "night-a#39": {
+    "verdict": "REJECTED",
+    "notes": "split red shield: red says attack here, blue is Defense's colour",
+    "at": "2026-12-29T08:06:10.353Z"
+  },
+  "night-a#47": {
+    "verdict": "REJECTED",
+    "notes": "split red shield: red says attack here, blue is Defense's colour",
+    "at": "2026-12-29T08:06:10.493Z"
+  },
+  "night-a#55": {
+    "verdict": "REJECTED",
+    "notes": "split red shield: red says attack here, blue is Defense's colour",
+    "at": "2026-12-29T08:06:10.640Z"
+  },
+  "night-a#63": {
+    "verdict": "REJECTED",
+    "notes": "split red shield: red says attack here, blue is Defense's colour",
+    "at": "2026-12-29T08:06:10.783Z"
+  }
+}

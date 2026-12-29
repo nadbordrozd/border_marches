@@ -2003,8 +2003,8 @@ const CARTOGRAPHERS_FOLLY: NamedMapDef = {
       id: "mystery-bag-candy",
       type: "mystery-bag",
       at: [22, 7],
-      data: { grade: "wonder", value: 5000 },
-      note: "A Mystery Bag holding a Wonder in the open middle of the sugar meadow, which the generator left bare.",
+      data: { grade: "wonder", artifact: "bottomless-teapot", value: 5000 },
+      note: "A Mystery Bag holding a Wonder in the open middle of the sugar meadow, which the generator left bare; the Wonder is named, so new ones do not change it.",
     },
     {
       op: "guard",

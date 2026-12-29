@@ -156,7 +156,7 @@ describe("backpack slot fit (the doll lights where an item goes)", () => {
     for (const id of ["blue-tonic", "keystone"])
       expect(slotFits(wearer(), id).every((f) => f.fit === "off")).toBe(true);
     expect(fitNote(wearer(), "blue-tonic")).toMatch(/^Not worn/);
-    expect(fitNote(wearer(), "galoshes")).toMatch(/Feet slot: click the lit/);
+    expect(fitNote(wearer(), "galoshes")).toMatch(/click the lit slot/);
     expect(fitNote(wearer(), "knuckle-dusters")).toMatch(/click a lit slot/);
   });
 

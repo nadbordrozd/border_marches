@@ -12,6 +12,7 @@
  *
  * The definitions live in src/data/named-maps.ts.
  */
+import { LATE_TOMES } from "../../data/artifacts.ts";
 import { getCreature, isCreatureId } from "../../data/creatures.ts";
 import {
   NAMED_MAPS,
@@ -39,6 +40,7 @@ import { LEGACY_COMPOSITION, everySize } from "./gen/config.ts";
 import { openGround } from "./chokepoints.ts";
 import { DAY_MP, startTownsOf, travelCosts } from "./fairness.ts";
 import { fortifyObjects, strengthenGarrisons } from "./gen/fortify.ts";
+import { withLootWithout } from "./gen/contents.ts";
 import { furnishMap } from "./gen/litter.ts";
 import { addLava, addWaters } from "./gen/waters.ts";
 import { settleGround } from "./gen/settle.ts";
@@ -159,7 +161,7 @@ const NAMED_CONFIG: {
     // Nor the Pocket Boiler in their generated loot (bead bzc.135): on the
     // Cartographer's Folly, authored on today's generator, the new Wonder
     // re-rolled the loot and moved 64 objects (guards and fill after it).
-    // Nor the wonders of bead bzc.307, for the same reason (an edit may
+    // Nor the wonders and tomes of bead bzc.307, for the same reason (an edit may
     // place one by hand; mystery boxes and later loot do hold them).
     lootWithout: [
       "pocket-boiler",
@@ -170,6 +172,7 @@ const NAMED_CONFIG: {
       "recruiting-poster",
       "opera-glasses",
       "the-royal-hymnal",
+      ...LATE_TOMES,
     ],
     // Nor the tier draws of bead bzc.202: a base keeps the loot its edits
     // were written on (its guards follow their artifacts' tiers after the
@@ -938,6 +941,11 @@ function startCell(map: GameMap): number {
 export function buildNamedMap(defOrId: NamedMapDef | string): GameMap {
   const def = typeof defOrId === "string" ? findNamedMap(defOrId) : defOrId;
   if (def === undefined) throw new Error(`no named map ${String(defOrId)}`);
+  // What its guards and furnishing roll after the edits too.
+  return withLootWithout([...LATE_TOMES], () => buildFrom(def));
+}
+
+function buildFrom(def: NamedMapDef): GameMap {
   const { map, corridors, own, freeBelow, reefs, islets } =
     generateNamedBaseWithInfo(def);
   // Start towns carry their seat's recommended faction, so the map (and

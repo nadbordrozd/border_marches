@@ -320,7 +320,8 @@ const SNAPSHOT: Record<
   // (town-5, undead to humans), which its edits pin to humans.
   "cartographers-folly": {
     base: "88d44d1d",
-    built: "02943309",
+    // Bead bzc.312: its one derived bag now names the teapot it always held.
+    built: "69ae0a71",
     objects: 831,
     towns: [
       ["town-1", 59, 8, null],

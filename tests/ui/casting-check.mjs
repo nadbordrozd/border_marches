@@ -515,6 +515,11 @@ const targetHexes = (spell, source, prefer) =>
     const b = window.__bmBattle;
     const s = b.state();
     const c = b.cast();
+    // An item act (A Pinch of Sand) lists no targets: any stack of yours.
+    if (${JSON.stringify(source)} === 'item') {
+      const side = s.stacks.find((x) => x.id === s.activeStackId).side;
+      return s.stacks.filter((x) => x.count > 0 && x.side === side).map((x) => x.hex);
+    }
     const list = t.effectiveChoices(t.castChoices(s, { id: ${JSON.stringify(spell)}, source: ${JSON.stringify(source)} }, c ? c.targets : []));
     const me = s.stacks.find((x) => x.id === s.activeStackId).side;
     const score = (ch) => {
@@ -599,10 +604,17 @@ async function battleFlow(f, size) {
       await input(`tap again ${f.chosen}`, "click", cell, size);
   }
   const spell = f.chosen ?? spells[0];
-  const source = f.bar ? "creature" : "page";
+  const source = f.bar?.startsWith("item:")
+    ? "item"
+    : f.bar
+      ? "creature"
+      : "page";
   for (let guard = 0; guard < 8; guard++) {
     if (await battleChanged()) break;
-    const c = await castNow();
+    // An item act aims by itself, outside the cast's own state.
+    const c =
+      (await castNow()) ??
+      (source === "item" ? { step: "stack", targets: [] } : null);
     // A dialog or panel button for a named option (a condition, +2/-2).
     const option =
       (await centre(".bm-cast .bm-toggle[data-option]:not(:disabled)")) ??

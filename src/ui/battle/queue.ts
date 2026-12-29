@@ -42,7 +42,10 @@ export type QueueEntry =
       readonly note: string;
       /** Its round-end turn (Afters): a second slot after the round's turns. */
       readonly afters: boolean;
-      /** An extra turn still to come (Hurry Up!), besides its own slot. */
+      /**
+       * An extra turn (Hurry Up!, A Pinch of Sand) besides its own slot,
+       * still to come or being taken now.
+       */
       readonly extra?: boolean;
     }
   | {
@@ -173,6 +176,8 @@ export function turnQueue(
     const s = getStack(state, t.id);
     const now =
       i === 0 && !over && t.afters !== true && state.activeStackId === t.id;
+    // The extra turn it is taking now, its own still to come, keeps its "+".
+    const taking = now && s.owedTurnRound === round;
     out.push({
       kind: "stack",
       key: slotKey(t, now, state),
@@ -183,10 +188,10 @@ export function turnQueue(
       name: creatureName(s.creature, s.count),
       now,
       round,
-      note: t.note,
+      note: taking && t.note === "" ? "extra turn" : t.note,
       // Its second slot, or the Afters turn it is taking now.
       afters: t.afters === true || (now && s.aftersRound === round),
-      ...(t.extra === true ? { extra: true } : {}),
+      ...(t.extra === true || taking ? { extra: true } : {}),
     });
     tiles++;
   });

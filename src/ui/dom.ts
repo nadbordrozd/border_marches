@@ -70,6 +70,17 @@ export function imageUrl(key: string): string {
   return assetUrl(assetByKey(key), import.meta.env.BASE_URL);
 }
 
+/**
+ * Paints an asset behind an element. Always inline on the element, never
+ * handed to a stylesheet in a custom property: the build's asset URLs are
+ * relative ("./assets/..."), and a url() that arrives through var() is
+ * resolved against the stylesheet's own folder, assets/, not the page
+ * (bead bzc.312: the published Build window asked for assets/assets/...).
+ */
+export function paintBehind(node: HTMLElement, key: string): void {
+  node.style.backgroundImage = `url("${imageUrl(key)}")`;
+}
+
 export function img(key: string, className = "", scale = 1): HTMLImageElement {
   const asset = assetByKey(key);
   const image = el("img");

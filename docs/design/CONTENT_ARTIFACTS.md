@@ -131,9 +131,9 @@ out (their other objects would move); bags, sites and later loot hold them.
 One for each faction. While a hero wears it, that faction's own spells of
 levels 1 to 3 ([MAGIC_V3.md](MAGIC_V3.md)) are in its spellbook, marked
 "from a tome", at the usual mana and Power; taken off, they are gone. A guild
-still teaches the same spells for good. A tome is in the loot once its
-faction's book has all six of those spells: today the Royal Hymnal; the
-other five wait in `HELD_ARTIFACTS` for bead bzc.304.
+still teaches the same spells for good. All six are in the loot of generated
+maps, in Mystery Bags and in the gallery (bead bzc.312); the named maps keep
+the loot they were authored with (`lootWithout`), unless an edit places one.
 
 | Tome                                 | Slot   | Value | Rule, as the game says it                                                                     |
 | ------------------------------------ | ------ | ----- | --------------------------------------------------------------------------------------------- |

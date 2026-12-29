@@ -44,7 +44,13 @@ export type {
   StrikeContext,
   StrikeOptions,
 } from "./registry.ts";
-export { STANDARD_CONDITION_KINDS, STANDARD_GROUND_KINDS } from "./standard.ts";
+export {
+  PRICE,
+  STANDARD_CONDITION_KINDS,
+  STANDARD_GROUND_KINDS,
+  priceOf,
+} from "./standard.ts";
+export { conditionIconId, conditionName } from "./condition-name.ts";
 export {
   MAX_CLOCK,
   MAX_CONDITIONS,

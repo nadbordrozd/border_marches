@@ -11,6 +11,7 @@
  */
 
 import {
+  conditionIconId,
   conditionKind,
   getStack,
   groundKind,
@@ -35,6 +36,9 @@ export const SCHOOL_COLORS: Readonly<Record<School, string>> = {
   hush: "#b48cff",
   storm: "#ff7a45",
 };
+
+/** What one's own spell costs one's own army. */
+export const LOSS_COLOR = "#f29a7e";
 
 export const REMAINS_COLOR = "#c9b79a";
 
@@ -65,11 +69,15 @@ export function pipOf(c: {
   readonly hold?: boolean;
   readonly link?: StackId | null;
   readonly size?: number;
+  /** Where it comes from: a spell's own price has a badge of its own. */
+  readonly source?: string;
 }): ConditionPip {
+  const kind = conditionIconId({ kind: c.kind, source: c.source ?? "" });
   return {
     uid: c.uid,
-    kind: c.kind,
-    color: SCHOOL_COLORS[c.school],
+    kind,
+    // A spell's own price is a loss, not Bloom's green (bead bzc.312).
+    color: kind === c.kind ? SCHOOL_COLORS[c.school] : LOSS_COLOR,
     bane: c.polarity === "bane",
     hold: c.hold === true,
     linked: c.link !== undefined && c.link !== null,

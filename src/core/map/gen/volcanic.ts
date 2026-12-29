@@ -12,10 +12,12 @@
 import {
   ARTIFACT_LIST,
   HELD_ARTIFACTS,
+  LATE_TOMES,
   isCursed,
   isNavalArtifact,
   type ArtifactDef,
 } from "../../../data/artifacts.ts";
+import { leftOutOfLoot } from "./contents.ts";
 import { navalPoolsOn } from "./naval-pools.ts";
 import { CREATURES } from "../../../data/creatures.ts";
 import {
@@ -64,7 +66,9 @@ export function volcanicSites(st: GenState): VolcanicSite[] {
 
 /**
  * Wearable, uncursed artifacts of a grade, never a Marvel piece; the sea
- * artifacts only on a naval map (NAVAL 7.5).
+ * artifacts only on a naval map (NAVAL 7.5). Of what a named map leaves out
+ * of its loot only the late tomes stay out here: the other wonders are in
+ * the volcanic prizes of the one drawn with them (the Folly) already.
  */
 function wearable(grade: "trinket" | "wonder"): ArtifactDef[] {
   const naval = navalPoolsOn();
@@ -75,6 +79,7 @@ function wearable(grade: "trinket" | "wonder"): ArtifactDef[] {
       a.pieceOf === undefined &&
       !isCursed(a.id) &&
       !HELD_ARTIFACTS.has(a.id) &&
+      !(LATE_TOMES.has(a.id) && leftOutOfLoot(a.id)) &&
       (naval || !isNavalArtifact(a.id)),
   );
 }

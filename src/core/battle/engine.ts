@@ -1552,7 +1552,7 @@ export function applyAction(
           fx.useRule(side, `heartened:${id}`);
         if (!survives) fx.endCondition(id, h.uid);
         fx.extraTurn(id);
-        // Mob Rule: ending it for an extra turn gives Fired Up 3, clock 2.
+        // Up in Arms (mob-rule): ending it for an extra turn gives Fired Up 3, clock 2.
         if (!survives && hasRule(d, side, "mob-rule"))
           d.within(null, "mob-rule", () =>
             fx.addCondition(id, {

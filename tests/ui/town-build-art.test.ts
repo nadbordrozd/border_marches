@@ -19,7 +19,7 @@ describe("buildingOnLand", () => {
       ) as unknown as FakeElement | null;
       expect(win).not.toBeNull();
       expect(win!.classList.contains("gm-hall-land")).toBe(true);
-      expect(String(win!.style["--gm-land"])).toContain(
+      expect(String(win!.style["backgroundImage"])).toContain(
         `assets/towns/panorama/${faction}/panorama.png`,
       );
       const sprite = win!.one("gm-hall-land-sprite");

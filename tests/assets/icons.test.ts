@@ -1,3 +1,4 @@
+import { execFileSync } from "node:child_process";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
@@ -53,8 +54,9 @@ describe("content icons", () => {
     expect(counts).toEqual({
       spell: 65,
       artifact: 107,
-      // 30 and the six of the factions' spellbooks (bead bzc.310).
-      condition: 36,
+      // 30, the six of the factions' spellbooks (bead bzc.310), Plague, Long
+      // Night and the lowered Defense of a spell's price (bead bzc.312).
+      condition: 39,
       ground: 8,
       skill: 25,
       feat: 29,
@@ -62,6 +64,15 @@ describe("content icons", () => {
       stat: 14,
       school: 5,
     });
+  });
+
+  it("is what the content documents make (bead bzc.312)", () => {
+    // Throws, with the script's message, when the checked-in file is stale.
+    execFileSync(
+      process.execPath,
+      ["art/review/icon-catalogue-build.mjs", "--check"],
+      { cwd: ROOT, stdio: "pipe" },
+    );
   });
 
   it("derives every icon file from a studio output at its size", () => {
@@ -348,7 +359,7 @@ describe("content icons", () => {
   });
 
   it("has 16 px overlays for conditions only; other kinds keep their one file", () => {
-    expect(SMALL_ICON_ASSETS).toHaveLength(36);
+    expect(SMALL_ICON_ASSETS).toHaveLength(39);
     const small = iconFor("condition", "Burning", 16);
     expect([small.asset.w, small.fallback]).toEqual([16, false]);
     // bead bzc.241: a skill asked for 16 gets its 64 px redraw.

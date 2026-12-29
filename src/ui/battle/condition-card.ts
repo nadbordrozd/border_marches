@@ -6,6 +6,7 @@
  * terms their texts use beside it.
  */
 import {
+  conditionIconId,
   conditionKind,
   isAdjacent,
   pendingShells,
@@ -69,7 +70,9 @@ export function conditionCard(
     for (const { c } of order) {
       const p = conditionParts(state, c);
       const def = conditionKind(c.kind);
-      const icon = iconElement("condition", c.kind, { framed: false });
+      const icon = iconElement("condition", conditionIconId(c), {
+        framed: false,
+      });
       icon.removeAttribute("title");
       const meta = el("span.bm-cond-meta", ` · ${p.meta}`);
       meta.dataset["kwSkip"] = "";

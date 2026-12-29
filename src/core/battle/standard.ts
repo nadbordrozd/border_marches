@@ -6,6 +6,7 @@
 
 import type { ConditionKindDef, GroundKindDef } from "./registry.ts";
 import { hasRule } from "./rules.ts";
+import type { Condition } from "./types.ts";
 
 const plural = (n: number | null, word: string): string =>
   n === null ? "until the battle ends" : `${n} ${word}${n === 1 ? "" : "s"}`;
@@ -15,6 +16,18 @@ export function clockText(clock: number | null): string {
   return clock === null
     ? "until the battle ends"
     : `for ${plural(clock, "round")}`;
+}
+
+/**
+ * How the `source` of a condition starts that a spell lays on its own side
+ * as its price, before the spell's name: "price:Smash Everything!" (bead
+ * bzc.312).
+ */
+export const PRICE = "price:";
+
+/** The spell a condition is the price of; null for any other condition. */
+export function priceOf(c: Pick<Condition, "source">): string | null {
+  return c.source.startsWith(PRICE) ? c.source.slice(PRICE.length) : null;
 }
 
 export const STANDARD_CONDITION_KINDS: readonly ConditionKindDef[] = [
@@ -28,7 +41,11 @@ export const STANDARD_CONDITION_KINDS: readonly ConditionKindDef[] = [
     text: (c) => `-${c.size} Defense (never below 0) ${clockText(c.clock)}.`,
     defenseModifier(ctx, holder, c) {
       if (holder.id !== ctx.defender.id || c.size === 0) return null;
-      return { source: "venomed", label: "Venomed", amount: -c.size };
+      return {
+        source: "venomed",
+        label: priceOf(c) ?? "Venomed",
+        amount: -c.size,
+      };
     },
   },
   {

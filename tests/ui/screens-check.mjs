@@ -35,7 +35,8 @@
 //   adventure, adventure-hover-object, adventure-pickup (grab cursor),
 //   adventure-hover-resource, adventure-rich, endturn, hero, hero-hover,
 //   hero-hover-army, hero-hover-skill, hero-hover-feat, hero-hover-stat,
-//   hero-hover-mini, hero-book (the spellbook opened from the sheet),
+//   hero-hover-mini, hero-card and hero-card-bell (an item picked: checks
+//   every artifact's card against the window, bead bzc.312), hero-book (the spellbook opened from the sheet),
 //   kingdom, kingdom-hover, spellbook (adventure tab), spellbook-battle, adventure-aim,
 //   pin-map, pin-hero-row, pin-army, pin-spell, pin-keyword,
 //   pin-keyword-more, pin-town,
@@ -1111,6 +1112,124 @@ async function endTurnWarning() {
   else note(`end-turn warning: ${before.warnings.join("; ")}; day kept`);
 }
 
+/**
+ * The hero sheet with an item picked (bead bzc.312): every artifact in turn
+ * in the backpack, then worn, with a Marvel to assemble and a tonic drunk.
+ * The sheet must keep its height and show the card and the army whole. Shot
+ * with the longest card open, then with the Town Bell worn.
+ */
+async function heroCardFits() {
+  const report = await evaluate(`(async () => {
+    const arts = await import('/src/data/artifacts.ts');
+    const { itemTooltip } = await import('/src/ui/hero-screen.ts');
+    const h = window.__bmGame.state().heroes.find((x) => x.owner === 0 && x.alive);
+    window.__heroKeep = { worn: h.worn, backpack: h.backpack, nextBattle: h.nextBattle };
+    const tap = (key) => document.querySelector('[data-key="' + key + '"]')?.click();
+    const box = (sel) => document.querySelector(sel)?.getBoundingClientRect() ?? null;
+    /** The first problem of the open sheet, or null. */
+    const problem = () => {
+      const d = document.querySelector('.hs-dialog');
+      const r = d.getBoundingClientRect();
+      if (r.top < 0 || r.bottom > innerHeight) return 'the sheet leaves the window';
+      for (const n of [d, ...d.querySelectorAll('*')])
+        if (/(auto|scroll)/.test(getComputedStyle(n).overflowY) && n.scrollHeight > n.clientHeight + 1)
+          return (n.className || n.tagName) + ' scrolls ' + n.scrollHeight + ' > ' + n.clientHeight;
+      const army = box('.hs-army');
+      if (army === null || army.bottom > r.bottom || army.bottom > innerHeight) return 'the army is cut';
+      const card = document.querySelector('.hs-details');
+      if (card === null) return 'no card';
+      const c = card.getBoundingClientRect();
+      if (c.top < r.top || c.bottom > r.bottom || c.left < r.left || c.right > r.right) return 'the card leaves the sheet';
+      if (card.scrollHeight > card.clientHeight + 1) return 'the card is cut';
+      if (c.bottom > box('.hs-army-section').top + 1) return 'the card covers the army';
+      return null;
+    };
+    const bad = [];
+    const all = arts.ARTIFACT_LIST.filter((a) => a.kind !== 'relic');
+    const long = (a) => itemTooltip(a.id).length;
+    const plain = box('.hs-dialog')?.height;
+    let tallest = { id: '', h: 0 };
+    const measure = (id, how) => {
+      const why = problem();
+      if (why !== null) bad.push(id + ' ' + how + ': ' + why);
+      const height = box('.hs-details')?.height ?? 0;
+      if (height > tallest.h) tallest = { id, how, h: Math.round(height) };
+    };
+    // Two clicks on the army draw the sheet anew.
+    const redraw = () => {
+      for (let i = 0; i < 2; i++) document.querySelector('.hs-army-slot')?.click();
+    };
+    const none = () => arts.WORN_SLOTS.map(() => null);
+    const pickPack = (ids, name, how) => {
+      h.worn = none();
+      h.backpack = ids;
+      redraw();
+      tap('pack:0');
+      measure(name, how);
+      tap('pack:0');
+    };
+    for (const a of all) {
+      pickPack([a.id], a.id, 'picked');
+      if (a.kind !== 'worn') continue;
+      h.backpack = [];
+      const slot = arts.WORN_SLOTS.indexOf(a.slot);
+      h.worn[slot] = a.id;
+      redraw();
+      tap('doll:' + slot);
+      measure(a.id, 'worn');
+      h.worn = none();
+      redraw();
+      tap('doll:' + slot);
+    }
+    // The most the card ever holds: a Marvel to put together, two drinks for
+    // the next battle and a picked piece.
+    h.nextBattle = all.filter((a) => a.kind === 'consumable').slice(0, 2).map((a) => a.id);
+    for (const m of all.filter((a) => a.grade === 'marvel')) {
+      const pieces = all.filter((a) => a.pieceOf === m.id).map((a) => a.id);
+      if (pieces.length > 0) pickPack(pieces, m.id, 'in pieces');
+    }
+    // Nothing picked: the line under the scroll case, and a Packrat's bags.
+    const sheetFits = (how) => {
+      const d = document.querySelector('.hs-dialog');
+      if (d.scrollHeight > d.clientHeight + 1) bad.push('nothing picked, ' + how + ': the sheet scrolls ' + d.scrollHeight + ' > ' + d.clientHeight);
+    };
+    const pieces = all.filter((a) => a.pieceOf !== undefined).map((a) => a.id);
+    h.worn = none(); h.backpack = pieces.slice(0, 12); redraw();
+    sheetFits('a line under the case');
+    h.nextBattle = window.__heroKeep.nextBattle;
+    const skills = h.skills;
+    h.skills = [...skills, { id: 'packrat', rank: 3 }];
+    const wordy = [...all].sort((a, b) => long(b) - long(a)).slice(0, 12);
+    for (const a of wordy) pickPack([a.id], a.id, 'picked by a Packrat');
+    redraw();
+    if (document.querySelectorAll('.hs-far .hs-grid:not(.hs-scrolls) > .hs-cell').length !== 16) bad.push('no Packrat bags');
+    sheetFits('a Packrat');
+    h.skills = skills;
+    const longest = all.reduce((m, a) => (long(a) > long(m) ? a : m));
+    return { bad, plain, tallest, longest: longest.id, chars: long(longest), n: all.length };
+  })()`);
+  note(`hero-card: ${JSON.stringify({ ...report, bad: report.bad.length })}`);
+  for (const b of report.bad.slice(0, 8)) fail("hero-card", b);
+  const open = (body) =>
+    evaluate(`(async () => {
+      const arts = await import('/src/data/artifacts.ts');
+      const h = window.__bmGame.state().heroes.find((x) => x.owner === 0 && x.alive);
+      const redraw = () => { for (let i = 0; i < 2; i++) document.querySelector('.hs-army-slot')?.click(); };
+      ${body}
+    })()`);
+  await open(`h.worn = window.__heroKeep.worn; h.backpack = [${JSON.stringify(report.longest)}, ...window.__heroKeep.backpack.slice(1)];
+    redraw(); document.querySelector('[data-key="pack:0"]')?.click();`);
+  await park();
+  await sleep(300);
+  await shot("hero-card");
+  await open(`document.querySelector('[data-key="pack:0"]')?.click();
+    h.worn = arts.WORN_SLOTS.map((s, i) => s === 'pocket' && i === arts.WORN_SLOTS.indexOf('pocket') ? 'the-town-bell' : window.__heroKeep.worn[i]);
+    redraw(); document.querySelector('[data-key="doll:' + h.worn.indexOf('the-town-bell') + '"]')?.click();`);
+  await sleep(300);
+  await shot("hero-card-bell");
+  await open(`Object.assign(h, window.__heroKeep); redraw();`);
+}
+
 async function heroScreens() {
   if (!wantFamily("hero") && !want("wheel-hero")) return;
   await key("i");
@@ -1153,6 +1272,7 @@ async function heroScreens() {
   await hoverShot("hero-hover-feat", ".hs-tile.hs-feat, .hs-feat", 16, 16);
   await hoverShot("hero-hover-stat", ".hs-pstat, .hs-stat", 20, 10);
   await hoverShot("hero-hover-mini", ".hs-mini[data-stat='movement']", 12, 12);
+  if (want("hero-card")) await heroCardFits();
   // The spellbook button opens the book over the sheet (bead bzc.82);
   // Escape closes the book and leaves the sheet open.
   if (want("hero-book")) {

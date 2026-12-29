@@ -4,6 +4,7 @@
 // documents change; tests/assets/icons.test.ts checks the result.
 //
 //   node art/review/icon-catalogue-build.mjs && npx prettier --write src/assets/icon-catalogue.json
+//   node art/review/icon-catalogue-build.mjs --check   (says whether the file is what this makes)
 import fs from "node:fs";
 
 const read = (file) => fs.readFileSync(`docs/design/${file}`, "utf8").split("\n");
@@ -33,10 +34,14 @@ const at = (lines, heading) => {
   return i;
 };
 const school = (s) => s.toLowerCase();
+/** Feats renamed since their icon and game id were made: the id stays. */
+const KEPT_IDS = { "Up in Arms": "mob-rule", "Return in Kind": "shield-wall" };
+/** Ground with no icon of its own: Iron Wall is drawn as the Deepforge's wall. */
+const NO_ICON = new Set(["iron-wall"]);
 
 const catalogue = { spell: {}, artifact: {}, condition: {}, ground: {}, skill: {}, feat: {}, vow: {}, stat: {}, school: {} };
 const add = (kind, name, frame, extra = {}) => {
-  const id = contentId(name);
+  const id = KEPT_IDS[name] ?? contentId(name);
   if (catalogue[kind][id]) throw new Error(`duplicate ${kind} ${id}`);
   catalogue[kind][id] = { name, frame, ...extra };
 };
@@ -53,6 +58,7 @@ const cond = at(spells, "### 2.1 Conditions");
 for (const r of rows(spells, cond, at(spells, "### 2.2 Ground"))) add("condition", r.name, school(r.cells[0]), { school: school(r.cells[0]), polarity: r.cells[1] });
 const ground = at(spells, "### 2.2 Ground");
 for (const r of rows(spells, ground, at(spells, "### 2.3 Makers"))) {
+  if (NO_ICON.has(r.name)) continue;
   const s = r.cells[1] === "-" ? null : school(r.cells[1]);
   add("ground", r.name, s, { school: s, class: r.cells[0] });
 }
@@ -82,8 +88,7 @@ for (const line of arts.slice(at(arts, "## 5. Marvels"), at(arts, "## 6. Consuma
 
 // Content outside those tables (bead border_marches-9is), by its game id:
 // the Realm's two conditions (FACTION_HUMANS), the demo Guarded condition
-// of the battle grammar view (src/ui/battle/debug.ts), the Sweets remains
-// (RULES_V2) and the Keystone relic (CONTENT_MAP_OBJECTS 4), framed like
+// of the battle grammar view (src/ui/battle/debug.ts) and the Keystone relic (CONTENT_MAP_OBJECTS 4), framed like
 // the Marvels as the hero screen colours it.
 const addId = (kind, id, name, frame, extra = {}) => {
   if (catalogue[kind][id]) throw new Error(`duplicate ${kind} ${id}`);
@@ -92,7 +97,6 @@ const addId = (kind, id, name, frame, extra = {}) => {
 addId("condition", "sworn", "Sworn", "accord", { school: "accord", polarity: "boon" });
 addId("condition", "challenged", "Challenged", "accord", { school: "accord", polarity: "bane" });
 addId("condition", "demo-guard", "Guarded", "accord", { school: "accord", polarity: "boon", demo: true });
-addId("ground", "sweets", "sweets", null, { school: null, class: "remains" });
 addId("artifact", "keystone", "The Keystone", "marvel", { grade: "marvel", slot: null, relic: true });
 
 // Bead bzc.112: the Candy Kingdom's Stuck condition and the Flypaper Ribbon
@@ -120,6 +124,9 @@ for (const [id, name, s, polarity] of [
   ["terrified", "Terrified", "hush", "bane"],
   ["dazed", "Dazed", "clock", "bane"],
 ]) addIdIfAbsent("condition", id, name, s, { school: s, polarity });
+// Bead bzc.312: a Defense lost as the price of one's own spell (Smash
+// Everything!) has a badge of its own; it is not a condition kind.
+addId("condition", "guard-down", "Lowered Defense", "bloom", { school: "bloom", polarity: "bane" });
 // Bead bzc.307: the six Wonders of the map and the six tomes (CONTENT_ARTIFACTS 3).
 for (const [id, name, slot] of [
   ["the-town-bell", "The Town Bell", "Pocket"],
@@ -168,5 +175,12 @@ for (const s of ["Attack", "Defense", "Power", "Lore", "Mana", "Movement", "Expe
 for (const s of ["Bloom", "Accord", "Clock", "Hush", "Storm"]) add("school", s, school(s));
 
 const counts = Object.fromEntries(Object.entries(catalogue).map(([k, v]) => [k, Object.keys(v).length]));
-fs.writeFileSync("src/assets/icon-catalogue.json", `${JSON.stringify(catalogue, null, 1)}\n`);
+const FILE = "src/assets/icon-catalogue.json";
+if (process.argv.includes("--check")) {
+  const now = JSON.stringify(JSON.parse(fs.readFileSync(FILE, "utf8")));
+  if (now !== JSON.stringify(catalogue)) {
+    console.error(`${FILE} is not what the documents make: run this without --check`);
+    process.exit(1);
+  }
+} else fs.writeFileSync(FILE, `${JSON.stringify(catalogue, null, 1)}\n`);
 console.log(counts);

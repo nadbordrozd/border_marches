@@ -224,6 +224,26 @@ Rejected: a hammer with stars (one blow, and a thin handle at 16 px), a pink
 face with spiral eyes (the spirals are lost at 16 px), a scared mouse (a
 creature, not fear) and a round red angry face (a red ball at 16 px).
 
+## Plague, Long Night and the lowered Defense (bead `border_marches-bzc.312`)
+
+Set `art/sets/icons-conditions-night`, the same recipe: `night-a` at 32 px and
+`night-a-16` at 16 px, 2 calls, US$0.163. Plague and Long Night showed the
+64 px painting of their spell on the badge until then.
+
+| Id | Frame | Icon | 32 px / 16 px take |
+| --- | --- | --- | --- |
+| `plague` | Hush | a beaked plague doctor's mask with one green eye | `night-a#0` / `night-a-16#16` |
+| `long-night` | Hush | a black bat across a big orange moon | `night-a#5` / `night-a-16#45` |
+| `guard-down` | Bloom | a blue shield split in two: a Defense lost as the price of one's own spell (Smash Everything!); not a condition kind, `conditionIconId` picks it over Venomed's drop | `night-a#14` / `night-a-16#22` |
+
+Rejected: the mask from the front (a skull at 16 px), a crimson moon with a
+small bat (a red ball), a red crescent with a star (a flag's emblem) and a red
+shield (red is Attack's colour).
+
+`art/review/icon-catalogue-build.mjs --check` says whether
+`src/assets/icon-catalogue.json` is what the documents make; a test runs it.
+A renamed feat keeps its id there (`KEPT_IDS`).
+
 ## Naval content (bead `border_marches-bzc.159`)
 
 The naval spells, Seafaring and the sea artifacts

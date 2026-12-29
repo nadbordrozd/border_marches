@@ -4,6 +4,7 @@
  */
 
 import {
+  PRICE,
   conditionKind,
   getStack,
   type CastContext,
@@ -179,12 +180,16 @@ export const GOBLINS_BOOK: FactionBook = {
       fuel: null,
       text: () =>
         "For 2 rounds all your stacks deal double damage, but have 4 less Defense.",
-      more: () =>
-        "Shots and strikes back too. Each stack is Enraged 100 and Venomed 4.",
+      more: () => "Shots and strikes back too. Each stack is Enraged 100.",
       resolve(fx, _a, _t, c) {
         for (const id of sideStacks(fx.state, c.side)) {
           addSized(fx, id, "enraged", 100, 2);
-          addSized(fx, id, "venomed", 4, 2);
+          fx.addCondition(id, {
+            kind: "venomed",
+            size: 4,
+            clock: 2,
+            source: `${PRICE}Smash Everything!`,
+          });
         }
       },
     },

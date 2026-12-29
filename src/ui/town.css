@@ -985,7 +985,7 @@
 
 /*
  * The building on its faction's land (town-panorama.ts buildingOnLand sets
- * the land's size and offset and the sprite's box).
+ * the land's picture, size and offset and the sprite's box).
  */
 .gm-hall-land {
   position: relative;
@@ -993,7 +993,6 @@
   margin-bottom: 9px;
   overflow: hidden;
   background-color: #2a2418;
-  background-image: var(--gm-land);
   background-size: var(--gm-land-size);
   background-position: var(--gm-land-at);
   background-repeat: no-repeat;

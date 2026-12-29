@@ -90,7 +90,7 @@ import { Animator, nextSpeed, speedLabel } from "./animate.ts";
 import { onMotionChange, reducedMotion } from "../motion.ts";
 import { flipChildren } from "../anim.ts";
 import type { Speed } from "./animate.ts";
-import { badgeAt, intentMarkers } from "./grammar.ts";
+import { badgeAt, intentMarkers, sizedName } from "./grammar.ts";
 import { conditionCard } from "./condition-card.ts";
 import { roundLimitInfo, stackInfo } from "./info.ts";
 import { QUEUE_MAX, queueCount, queueSlots, turnQueue } from "./queue.ts";
@@ -157,7 +157,7 @@ import type { CastChoice } from "./spell-targets.ts";
 import {
   ability as abilityDef,
   act,
-  conditionKind,
+  conditionName,
   findPath,
   hasAct,
   sameHex,
@@ -1581,7 +1581,7 @@ class BattleScreen {
               el(
                 "div",
                 "bm-tip-cond",
-                `${conditionKind(cd.kind).name}${cd.clock === null ? "" : `, ${cd.clock} round${cd.clock === 1 ? "" : "s"} left`}`,
+                `${conditionName(cd)}${cd.clock === null ? "" : `, ${cd.clock} round${cd.clock === 1 ? "" : "s"} left`}`,
               ),
             );
         }
@@ -1650,7 +1650,7 @@ class BattleScreen {
             el(
               "div",
               "bm-tip-cond",
-              `${conditionKind(cd.kind).name}${cd.clock === null ? "" : `, ${cd.clock} round${cd.clock === 1 ? "" : "s"} left`}`,
+              `${conditionName(cd)}${cd.clock === null ? "" : `, ${cd.clock} round${cd.clock === 1 ? "" : "s"} left`}`,
             ),
           );
       }
@@ -2278,10 +2278,16 @@ class BattleScreen {
       const st = getStack(s, id);
       return creatureName(st.creature, Math.max(1, st.count));
     };
+    const named = (t: ConditionRef): string => {
+      const c = getStack(s, t.stack).conditions.find(
+        (x) => x.uid === t.condition,
+      );
+      return c ? conditionName(c) : "?";
+    };
     const chosen = mode.targets.map((t, i) => {
       const what =
         "condition" in t
-          ? `${conditionKind(getStack(s, t.stack).conditions.find((c) => c.uid === t.condition)?.kind ?? "").name} on ${name(t.stack)}`
+          ? `${named(t)} on ${name(t.stack)}`
           : "stack" in t
             ? name(t.stack)
             : "hex" in t
@@ -2305,7 +2311,7 @@ class BattleScreen {
           return {
             ref: t,
             label: cd
-              ? `${conditionKind(cd.kind).name}${cd.size ? ` ${cd.size}` : ""}${cd.clock === null ? "" : ` (${cd.clock})`}`
+              ? `${sizedName(cd)}${cd.clock === null ? "" : ` (${cd.clock})`}`
               : "?",
             effect: !pv.legal
               ? `Cannot: ${pv.message ?? ""}`
@@ -3576,7 +3582,7 @@ class BattleScreen {
             (y) => y.uid === t.condition,
           );
           return x
-            ? `${conditionKind(x.kind).name}${x.size ? ` ${x.size}` : ""}${x.clock === null ? "" : ` (${x.clock})`}`
+            ? `${sizedName(x)}${x.clock === null ? "" : ` (${x.clock})`}`
             : "?";
         }
         return "";

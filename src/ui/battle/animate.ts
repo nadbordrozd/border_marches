@@ -13,7 +13,11 @@
  */
 
 import { harmCause } from "./grammar.ts";
-import { conditionKind, hexIndex } from "../../core/battle/index.ts";
+import {
+  conditionKind,
+  conditionName,
+  hexIndex,
+} from "../../core/battle/index.ts";
 import type {
   ActTarget,
   BattleAction,
@@ -1290,7 +1294,7 @@ export class Animator {
     if (!u) return;
     const c = e.condition;
     const pip = pipOf(c);
-    const name = conditionKind(c.kind).name;
+    const name = conditionName(c);
     const deco = this.deco(beat);
     const fx = this.scene.fx;
     if (
@@ -1307,7 +1311,7 @@ export class Animator {
       if (deco) {
         this.scene.badges.push({
           stackId: u.id,
-          kind: c.kind,
+          kind: pip.kind,
           bane: pip.bane,
           mode: "land",
           t0: this.scene.now,
@@ -1393,7 +1397,7 @@ export class Animator {
       if (deco) {
         this.scene.badges.push({
           stackId: u.id,
-          kind: c.kind,
+          kind: pip.kind,
           bane: pip.bane,
           mode: "expire",
           t0: this.scene.now,

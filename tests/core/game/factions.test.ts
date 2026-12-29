@@ -381,6 +381,12 @@ describe("Setup and the map", () => {
         "recruiting-poster",
         "opera-glasses",
         "the-royal-hymnal",
+        // Bead bzc.312 released the other five tomes.
+        "the-book-of-the-dead-tired",
+        "loud-noises-volume-one",
+        "grandmothers-cookbook",
+        "the-owners-manual",
+        "cave-paintings-portable-edition",
       ]);
     }
     // Loot left out holds only for the generation it is given to.

@@ -94,12 +94,12 @@ import {
   button,
   el,
   img,
-  imageUrl,
   kbd,
   keyButton,
   modal,
   modalOpen,
   onModalChange,
+  paintBehind,
   resourceIcon,
   toast,
   wait,
@@ -1122,8 +1122,7 @@ class GameScreen {
       // name under it; the growth flag and BUILD badge on the picture.
       b.style.setProperty("--crest", row.colour);
       const pic = el("span.gm-town-pic");
-      if (row.backdrop !== null)
-        pic.style.backgroundImage = `url("${imageUrl(row.backdrop)}")`;
+      if (row.backdrop !== null) paintBehind(pic, row.backdrop);
       else pic.classList.add("gm-town-pic-plain");
       const sprite = img(row.art, "gm-town-pic-art");
       const at = row.thumb;

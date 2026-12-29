@@ -111,10 +111,10 @@ describe("gallery tabs match the registries", () => {
     }
   });
 
-  it("artifacts: every artifact, consumable and relic but the held tomes", () => {
-    // Five tomes wait for their factions' books (beads bzc.304, bzc.307).
-    expect(HELD_ARTIFACTS.size).toBe(5);
-    expect(count("artifacts")).toBe(ARTIFACT_LIST.length - HELD_ARTIFACTS.size);
+  it("artifacts: every artifact, consumable and relic, none held back", () => {
+    // The six tomes among them since every faction has its book (bzc.312).
+    expect(HELD_ARTIFACTS.size).toBe(0);
+    expect(count("artifacts")).toBe(ARTIFACT_LIST.length);
   });
 
   it("skills and feats: every skill row, feat and vow (none held back)", () => {

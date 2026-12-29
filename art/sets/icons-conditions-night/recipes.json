@@ -1,0 +1,98 @@
+{
+  "set": "icons-conditions-night",
+  "bead": "border_marches-bzc.312",
+  "class": "icons",
+  "exploration": false,
+  "_doc": "Badges of their own for the Restless's Plague and The Long Night (they showed their spell's 64 px painting) and for a Defense lost as a spell's own price (Smash Everything!), which showed Venomed's poison drop. Same recipe as set icons-conditions-books: 32x32 symbols on a transparent background and 16x16 takes of their own for the badge above a stack. Never downscaled or mirrored. Recipes are never edited after generation: add a new id (new seed) instead.",
+  "shared": {},
+  "defaults": {
+    "endpoint": "generate-image-v2",
+    "fragments": [
+      "style",
+      "light-bottom-left",
+      "class-symbol-32"
+    ],
+    "noBackground": true
+  },
+  "recipes": [
+    {
+      "id": "night-a",
+      "concept": "plague plague long-night long-night long-night guard-down guard-down",
+      "width": 32,
+      "height": 32,
+      "seed": 31201,
+      "covers": [
+        "plague",
+        "plague",
+        "long-night",
+        "long-night",
+        "long-night",
+        "guard-down",
+        "guard-down"
+      ],
+      "subject": "Subject: each image shows exactly one of these 7 things, each thing about equally often: (1) a bone-white plague doctor mask with a long curved beak, seen from the side, one round glowing bright green eye; (2) a bone-white plague doctor mask seen from the front, two round glowing bright green eyes, a beak pointing down, small green puffs beside it; (3) a big round bright crimson red full moon with one small black bat flying in front of it; (4) a big bright red crescent moon with one small yellow star; (5) a black bat with spread wings in front of a big bright orange-red moon; (6) a blue round-topped knight's shield broken in two halves by a wide jagged crack, gold rim; (7) a red wooden shield with a gold rim, split down the middle, its two halves falling apart.",
+      "notes": "Plague must stand apart from Terrified's green face and Shaken's ghost, the moon from Burning and Lucky, the broken shield from Armoured and Shielded."
+    },
+    {
+      "id": "night-a-16",
+      "concept": "plague plague long-night long-night long-night guard-down guard-down",
+      "width": 16,
+      "height": 16,
+      "seed": 31211,
+      "covers": [
+        "plague",
+        "plague",
+        "long-night",
+        "long-night",
+        "long-night",
+        "guard-down",
+        "guard-down"
+      ],
+      "subject": "Subject: each image shows exactly one of these 7 things, each thing about equally often: (1) a bone-white plague doctor mask with a long beak, from the side, one bright green eye; (2) a bone-white plague doctor mask from the front with two bright green eyes and a beak pointing down; (3) a bright red full moon with one black bat in front; (4) a bright red crescent moon with one yellow star; (5) a black bat with spread wings on a bright orange-red moon; (6) a blue shield with a gold rim broken in two halves by a wide crack; (7) a red shield with a gold rim split in two halves.",
+      "fragments": [
+        "style",
+        "light-bottom-left",
+        "class-symbol-16"
+      ],
+      "notes": "The 16 px badges above a stack in battle, made at 16 px (never a downscale)."
+    }
+  ],
+  "outputs": [
+    {
+      "path": "public/assets/icons/conditions/plague.png",
+      "from": "night-a#0",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "path": "public/assets/icons/conditions/long-night.png",
+      "from": "night-a#5",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "path": "public/assets/icons/conditions/guard-down.png",
+      "from": "night-a#14",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "path": "public/assets/icons/conditions-16/plague.png",
+      "from": "night-a-16#16",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "path": "public/assets/icons/conditions-16/long-night.png",
+      "from": "night-a-16#45",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "path": "public/assets/icons/conditions-16/guard-down.png",
+      "from": "night-a-16#22",
+      "width": 16,
+      "height": 16
+    }
+  ]
+}

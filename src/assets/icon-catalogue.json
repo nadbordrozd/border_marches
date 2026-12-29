@@ -22,7 +22,7 @@
       "name": "Feed",
       "frame": "bloom",
       "school": "bloom",
-      "tier": 2
+      "tier": 3
     },
     "regrow": {
       "name": "Regrow",
@@ -60,12 +60,6 @@
       "school": "bloom",
       "tier": 5
     },
-    "scapegoat": {
-      "name": "Scapegoat",
-      "frame": "accord",
-      "school": "accord",
-      "tier": 1
-    },
     "close-ranks": {
       "name": "Close Ranks",
       "frame": "accord",
@@ -78,20 +72,26 @@
       "school": "accord",
       "tier": 1
     },
+    "soft-words": {
+      "name": "Soft Words",
+      "frame": "accord",
+      "school": "accord",
+      "tier": 1
+    },
+    "scapegoat": {
+      "name": "Scapegoat",
+      "frame": "accord",
+      "school": "accord",
+      "tier": 2
+    },
     "share": {
       "name": "Share",
       "frame": "accord",
       "school": "accord",
-      "tier": 2
+      "tier": 3
     },
     "sign-here": {
       "name": "Sign Here",
-      "frame": "accord",
-      "school": "accord",
-      "tier": 2
-    },
-    "soft-words": {
-      "name": "Soft Words",
       "frame": "accord",
       "school": "accord",
       "tier": 2
@@ -142,7 +142,7 @@
       "name": "Wind",
       "frame": "clock",
       "school": "clock",
-      "tier": 2
+      "tier": 3
     },
     "treacle": {
       "name": "Treacle",
@@ -202,7 +202,7 @@
       "name": "Pass On",
       "frame": "hush",
       "school": "hush",
-      "tier": 2
+      "tier": 3
     },
     "lullaby": {
       "name": "Lullaby",
@@ -262,7 +262,7 @@
       "name": "Set Off",
       "frame": "storm",
       "school": "storm",
-      "tier": 2
+      "tier": 3
     },
     "broadside": {
       "name": "Broadside",
@@ -1213,25 +1213,6 @@
       "school": "storm",
       "polarity": "boon"
     },
-    "sworn": {
-      "name": "Sworn",
-      "frame": "accord",
-      "school": "accord",
-      "polarity": "boon"
-    },
-    "challenged": {
-      "name": "Challenged",
-      "frame": "accord",
-      "school": "accord",
-      "polarity": "bane"
-    },
-    "demo-guard": {
-      "name": "Guarded",
-      "frame": "accord",
-      "school": "accord",
-      "polarity": "boon",
-      "demo": true
-    },
     "double-blow": {
       "name": "Double Blow",
       "frame": "accord",
@@ -1266,6 +1247,43 @@
       "name": "Dazed",
       "frame": "clock",
       "school": "clock",
+      "polarity": "bane"
+    },
+    "plague": {
+      "name": "Plague",
+      "frame": "hush",
+      "school": "hush",
+      "polarity": "bane"
+    },
+    "long-night": {
+      "name": "Long Night",
+      "frame": "hush",
+      "school": "hush",
+      "polarity": "bane"
+    },
+    "sworn": {
+      "name": "Sworn",
+      "frame": "accord",
+      "school": "accord",
+      "polarity": "boon"
+    },
+    "challenged": {
+      "name": "Challenged",
+      "frame": "accord",
+      "school": "accord",
+      "polarity": "bane"
+    },
+    "demo-guard": {
+      "name": "Guarded",
+      "frame": "accord",
+      "school": "accord",
+      "polarity": "boon",
+      "demo": true
+    },
+    "guard-down": {
+      "name": "Lowered Defense",
+      "frame": "bloom",
+      "school": "bloom",
       "polarity": "bane"
     }
   },
@@ -1473,7 +1491,7 @@
       "frame": "feat"
     },
     "mob-rule": {
-      "name": "Mob Rule",
+      "name": "Up in Arms",
       "frame": "feat"
     },
     "double-or-nothing": {

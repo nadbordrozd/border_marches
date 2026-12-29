@@ -21,7 +21,7 @@ import {
   stepHex,
   turnOrder,
 } from "../battle/index.ts";
-import { hasRule, otherSide } from "../battle/rules.ts";
+import { otherSide } from "../battle/rules.ts";
 import { siegeBlocks } from "../battle/siege.ts";
 import type {
   ActTarget,
@@ -295,26 +295,12 @@ export function sideStacks(state: BattleState, side: BattleSide): StackId[] {
   );
 }
 
-/**
- * Whether `side`'s rules may use these remains: its own, or any owner's
- * with Sexton's Spade (remains-any-owner).
- */
-export function remainsQualify(
-  state: Pick<BattleState, "sides">,
-  side: BattleSide,
-  owner: BattleSide,
-): boolean {
-  return owner === side || hasRule(state, side, "remains-any-owner");
-}
-
-/** Hexes holding remains `side` may use, in field order. */
+/** Hexes holding remains `side` may use (its own dead's), in field order. */
 export function ownRemains(state: BattleState, side: BattleSide): Hex[] {
   return state.ground
     .filter(
       (g) =>
-        g.class === "remains" &&
-        g.remains !== null &&
-        remainsQualify(state, side, g.remains.owner),
+        g.class === "remains" && g.remains !== null && g.remains.owner === side,
     )
     .map((g) => g.hex);
 }
@@ -458,7 +444,7 @@ export function targetRuleError(
       if (!isHexTarget(t0)) return "choose remains";
       const g = groundAt(state, hexOf(t0));
       if (!g || g.class !== "remains" || !g.remains) return "choose remains";
-      return remainsQualify(state, side, g.remains.owner)
+      return g.remains.owner === side
         ? null
         : "the remains must be of a stack your side owned";
     }

@@ -26,14 +26,18 @@ import {
   type GameAction,
   type GameEvent,
   type GameState,
+  type HeroState,
   type PlayerController,
 } from "../../../src/core/game/index.ts";
 import type { MapObject } from "../../../src/core/map/types.ts";
 import { registerSpells } from "../../../src/core/magic/index.ts";
+import { WORN_SLOTS } from "../../../src/data/artifacts.ts";
 import { OBJECT_TYPES } from "../../../src/data/objectTypes.ts";
 import { buildMap, field, heroStart, pickup, town } from "../game/helpers.ts";
 
 registerSpells();
+
+const POCKET = WORN_SLOTS.indexOf("pocket");
 
 /** The attacker always wins, losing a tenth of every stack. */
 const winSome: BattleResolver = (setup) => ({
@@ -356,6 +360,68 @@ describe("guarded towns", () => {
     expect(state.collected).toContain("gold");
     const hero = state.heroes.find((h) => h.owner === 0)!;
     expect([hero.x, hero.y]).toEqual([0, 2]);
+  });
+
+  it("rings the Town Bell for a threatened town it cannot walk to (bzc.312)", () => {
+    // The capital stands at the west end with a rival hero ten cells from
+    // it; our hero, stronger than the rival, is forty cells away.
+    const far = (bell: boolean, over: Partial<HeroState> = {}): GameState => {
+      const s0 = duel(60);
+      return allSeen({
+        ...withGold(s0, 0),
+        day: 10,
+        towns: { ...s0.towns, t0: { ...s0.towns["t0"]!, garrison: army() } },
+        heroes: s0.heroes.map((h) =>
+          h.owner === 0
+            ? {
+                ...h,
+                x: 40,
+                y: 0,
+                army: army(["squire", 400]),
+                worn: h.worn.map((w, i) =>
+                  bell && i === POCKET ? "the-town-bell" : w,
+                ),
+                ...over,
+              }
+            : { ...h, x: 10, y: 2, army: army(["vampire", 6]) },
+        ),
+      });
+    };
+    const rung = turnActions(far(true), fast());
+    expect(rung.actions.some((a) => a.type === "ring-bell")).toBe(true);
+    const home = rung.state.heroes.find((h) => h.owner === 0)!;
+    expect([home.x, home.y, home.mp]).toEqual([0, 2, 0]);
+
+    const rings = (s: GameState): boolean =>
+      turnActions(s, fast()).actions.some((a) => a.type === "ring-bell");
+    // No bell; an army too small to hold the town; near enough to walk.
+    expect(rings(far(false))).toBe(false);
+    expect(rings(far(true, { army: army(["squire", 3]) }))).toBe(false);
+    expect(rings(far(true, { x: 6, y: 0 }))).toBe(false);
+    // The rival gone: no town is threatened.
+    const calm = far(true);
+    expect(
+      rings({ ...calm, heroes: calm.heroes.filter((h) => h.owner === 0) }),
+    ).toBe(false);
+    // Another hero of ours, as strong, can walk there today.
+    const two = far(true);
+    const mine = two.heroes.find((h) => h.owner === 0)!;
+    expect(
+      rings({
+        ...two,
+        heroes: [
+          ...two.heroes,
+          {
+            ...mine,
+            id: "hero-second",
+            x: 4,
+            y: 4,
+            army: army(["squire", 500]),
+            worn: mine.worn.map(() => null),
+          },
+        ],
+      }),
+    ).toBe(false);
   });
 
   it("does not hire into a town a stronger rival hero can reach", () => {

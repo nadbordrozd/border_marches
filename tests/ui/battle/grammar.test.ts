@@ -6,7 +6,11 @@ import {
   makeCondition,
   rehearse,
 } from "../../../src/core/battle/index.ts";
-import type { BattleState, Hex } from "../../../src/core/battle/index.ts";
+import type {
+  BattleAction,
+  BattleState,
+  Hex,
+} from "../../../src/core/battle/index.ts";
 import {
   SCHOOL_COLORS,
   chainLines,
@@ -155,5 +159,34 @@ describe("battle grammar view", () => {
     expect(marks).toHaveLength(1);
     expect(marks[0]!.stackId).toBe("d0");
     expect(marks[0]!.text).toMatch(/^attack → (Triceratops|Ogres) \d+$/);
+  });
+
+  it("intent markers name a spell or an ability, never a rule's word (bzc.312)", () => {
+    const s = board();
+    const [plain] = enemyIntents(s, "attacker");
+    const says = (action: BattleAction): string =>
+      intentMarkers(s, [{ ...plain!, action }])[0]!.text;
+    const stackId = "d0";
+    const on = (id: string) => [{ stack: id }];
+    expect(
+      says({
+        type: "creatureCast",
+        stackId,
+        spell: "thunderclap",
+        targets: on("a1"),
+      }),
+    ).toBe("Thunderclap → Ogres");
+    expect(
+      says({ type: "creatureCast", stackId, spell: "war-paint", targets: [] }),
+    ).toBe("War Paint");
+    expect(
+      says({ type: "ability", stackId, ability: "hurl", targets: on("a0") }),
+    ).toBe("Hurl → Triceratops");
+    expect(says({ type: "shootHex", stackId, at: at(6, 5) })).toBe(
+      "shoot at a hex",
+    );
+    expect(says({ type: "wait", stackId })).toBe("wait");
+    expect(says({ type: "defend", stackId })).toBe("defend");
+    expect(says({ type: "move", stackId, to: at(8, 5) })).toBe("move");
   });
 });

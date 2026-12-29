@@ -25,7 +25,6 @@ import {
   hasRule,
   nearestStack,
   otherSide,
-  stackValue,
 } from "../battle/rules.ts";
 import { STRAY_ABILITY_TEXT } from "../../data/strays.ts";
 
@@ -51,21 +50,7 @@ export const MAGIC_CONDITION_KINDS: readonly ConditionKindDef[] = [
       const x = fx.hasRule(side, "green-thumb")
         ? Math.floor((c.size * 3) / 2)
         : c.size;
-      const healed = fx.heal(holder, x, { revive: true });
-      // Gardener's Apron: adjacent enemies gain Venomed 2 for 2 rounds.
-      if (healed > 0 && fx.hasRule(side, "gardeners-apron")) {
-        const hex = fx.stack(holder).hex;
-        for (const foe of adjacentStacks(
-          fx.state.stacks,
-          hex,
-          (s) => s.side !== side,
-        ))
-          fx.addCondition(foe.id, {
-            kind: "venomed",
-            size: 2,
-            clock: 2,
-          });
-      }
+      fx.heal(holder, x, { revive: true });
     },
   },
   {
@@ -89,16 +74,10 @@ export const MAGIC_CONDITION_KINDS: readonly ConditionKindDef[] = [
       return (fx) => {
         const dealt = fx.harm(striker, c.size);
         if (dealt <= 0 || !fx.isAlive(striker)) return;
-        // Briar Patch and Hedge-Clipper Shears.
+        // Briar Patch: the striker is Venomed.
         if (fx.hasRule(side, "briar-patch"))
           fx.addCondition(striker, {
             kind: "venomed",
-            size: 2,
-            clock: 2,
-          });
-        if (fx.hasRule(side, "hedge-clipper-shears"))
-          fx.addCondition(striker, {
-            kind: "slowed",
             size: 2,
             clock: 2,
           });
@@ -192,15 +171,6 @@ export const MAGIC_CONDITION_KINDS: readonly ConditionKindDef[] = [
       if (!hasRule(ctx.state, holder.side, "quickstep")) return null;
       return { source: "quickstep", label: "Quickstep", amount: 2 * c.size };
     },
-    // Metronome Spurs: its Strikes leave the target Slowed 1 for 2 rounds.
-    onStrike(ctx, holder) {
-      if (holder.id !== ctx.attacker.id) return null;
-      if (!hasRule(ctx.state, holder.side, "metronome-spurs")) return null;
-      const target = ctx.defender.id;
-      return (fx) => {
-        fx.addCondition(target, { kind: "slowed", size: 1, clock: 2 });
-      };
-    },
   },
   {
     id: "slowed",
@@ -239,15 +209,6 @@ export const MAGIC_CONDITION_KINDS: readonly ConditionKindDef[] = [
         }
       }
       fx.harm(holder, owed);
-      // Bailiff's Greatcoat: the creditor's weakest stack heals the debt.
-      const creditor = otherSide(side);
-      if (fx.hasRule(creditor, "bailiffs-greatcoat")) {
-        const weakest = fx.state.stacks
-          .filter((s) => s.count > 0 && s.side === creditor)
-          .sort((a, b) => stackValue(a) - stackValue(b))[0];
-        if (weakest !== undefined)
-          fx.heal(weakest.id, c.size, { revive: true });
-      }
     },
   },
   {
@@ -306,17 +267,6 @@ export const MAGIC_CONDITION_KINDS: readonly ConditionKindDef[] = [
     attackModifier(ctx, holder, c) {
       if (holder.id !== ctx.attacker.id || c.size === 0) return null;
       return { source: "fired-up", label: "Fired Up", amount: c.size };
-    },
-    // Whetstone Pendant: a kill by it gives Heartened for 1 round.
-    onStrike(ctx, holder) {
-      if (holder.id !== ctx.attacker.id) return null;
-      if (!hasRule(ctx.state, holder.side, "whetstone-pendant")) return null;
-      const target = ctx.defender.id;
-      const me = holder.id;
-      return (fx) => {
-        if (!fx.isAlive(target) && fx.isAlive(me))
-          fx.addCondition(me, { kind: "heartened", clock: 1 });
-      };
     },
     // Blaze of Glory: on expiry, adjacent enemies gain Burning of twice
     // its size for 2 rounds.

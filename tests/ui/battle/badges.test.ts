@@ -15,6 +15,7 @@ import {
   CHIP_DX,
   CHIP_DY,
   CHIP_H,
+  LOSS_COLOR,
   MAX_BADGES,
   badgeAt,
   badgeRects,
@@ -62,13 +63,30 @@ describe("condition badges (UI2-04)", () => {
       const file = join("public", ref.asset.path);
       expect(existsSync(file), file).toBe(true);
       expect(ref.fallback, `${conditionKind(id).name} has art`).toBe(false);
-      // These two show their spell's painting for now (bead bzc.304).
-      const painted = id === "plague" || id === "long-night";
-      expect(ref.asset.w, `${id} 16 px`).toBe(painted ? 64 : 16);
+      expect(ref.asset.w, `${id} 16 px`).toBe(16);
     }
     // The grammar demo's Guarded (src/ui/battle/debug.ts) has art too.
     const guard = iconFor("condition", "demo-guard", 16);
     expect([guard.fallback, guard.asset.w]).toEqual([false, 16]);
+  });
+
+  it("a Defense lost as a spell's own price shows a split shield (bzc.312)", () => {
+    const price = {
+      uid: 1,
+      kind: "venomed",
+      school: "bloom",
+      polarity: "bane",
+      source: "price:Smash Everything!",
+    } as const;
+    expect(pipOf(price)).toMatchObject({
+      kind: "guard-down",
+      color: LOSS_COLOR,
+    });
+    expect(pipOf({ ...price, source: "Venom Spit" }).kind).toBe("venomed");
+    for (const size of [16, 32] as const) {
+      const ref = iconFor("condition", "guard-down", size);
+      expect([ref.fallback, ref.asset.w]).toEqual([false, size]);
+    }
   });
 
   it("shows at most three badges, Holds, links, banes then boons, and +N", () => {
