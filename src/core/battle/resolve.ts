@@ -1408,17 +1408,23 @@ export class Resolver implements Effects {
   harm(
     targetId: StackId,
     x: number,
-    options: { readonly fuelled?: boolean; readonly area?: AreaRef } = {},
+    options: {
+      readonly fuelled?: boolean;
+      readonly fuelFactor?: number;
+      readonly area?: AreaRef;
+    } = {},
   ): number {
     if (!this.isAlive(targetId)) return 0;
     if (options.area && this.intercepted(targetId, options.area)) return 0;
-    return this.harmInner(targetId, x, options.fuelled ?? false, false);
+    const factor = options.fuelFactor ?? this.d.acting?.fuelFactor ?? 2;
+    return this.harmInner(targetId, x, options.fuelled ? factor : 1, false);
   }
 
   private harmInner(
     targetId: StackId,
     x: number,
-    fuelled: boolean,
+    /** 1 without Fuel, 2, or 3 with Bonfire. */
+    fuel: number,
     viaLink: boolean,
   ): number {
     const d = this.d;
@@ -1441,10 +1447,10 @@ export class Resolver implements Effects {
         percents.push(130);
     }
     // Bonfire: Fuel triples instead of doubling (fuel-triples).
-    if (fuelled && (d.acting?.fuelFactor ?? 2) === 3) percents.push(150);
+    if (fuel === 3) percents.push(150);
     const { harm, q } = viaLink
       ? { harm: x, q: { num: 1, den: 1 } }
-      : computeHarm(x, percents, fuelled);
+      : computeHarm(x, percents, fuel > 1);
     if (!viaLink && x > 0) this.harmReactions(target);
     const link = viaLink ? null : redirectLinkOf(target);
     if (harm > 0 && link && link.link !== null && this.isAlive(link.link)) {
@@ -1515,8 +1521,8 @@ export class Resolver implements Effects {
       excess,
     });
     d.within(idx, null, () => {
-      this.harmInner(farId, amount, false, true);
-      if (excess > 0) this.harmInner(nearId, excess, false, true);
+      this.harmInner(farId, amount, 1, true);
+      if (excess > 0) this.harmInner(nearId, excess, 1, true);
     });
   }
 

@@ -11,6 +11,7 @@ import { describe, expect, it } from "vitest";
 import {
   actionError,
   applyAction,
+  appointmentOf,
   canShoot,
   conditionKind,
   conditionKindIds,
@@ -601,6 +602,51 @@ describe("Clock", () => {
     expect(hpLost(s0, s1, "d0")).toBe(0);
     const s2 = nextRound(s1);
     expect(hpLost(s1, s2, "d0")).toBe(58);
+  });
+
+  it("Fuel doubles Appointment and Bonfire triples it: the Harm to come is what lands (bzc.316)", () => {
+    const plain = field({ theirs: [{ hex: { col: 8, row: 5 }, count: 60 }] });
+    const venomed = withConditions(plain, "d0", [
+      { kind: "venomed", size: 1, clock: 3 },
+    ]);
+    const bonfire = (s: BattleState): BattleState => ({
+      ...s,
+      sides: {
+        ...s.sides,
+        attacker: { ...s.sides.attacker, rules: ["fuel-triples"] },
+      },
+    });
+    const fuel = ref(venomed, "d0", "venomed");
+    for (const [s, opts, harm] of [
+      [plain, {}, 58],
+      [bonfire(plain), {}, 58],
+      [venomed, { fuel }, 116],
+      [bonfire(venomed), { fuel }, 174],
+    ] as const) {
+      const after = cast(s, "appointment", [S("d0")], opts).state;
+      // The forecast and the battle AI read it here.
+      expect(appointmentOf(after.scheduled[0]!)?.harm).toBe(harm);
+      expect(hpLost(after, nextRound(after), "d0")).toBe(harm);
+    }
+  });
+
+  it("an Appointment in a battle saved before bzc.316 still lands", () => {
+    const s0 = field({ theirs: [{ hex: { col: 8, row: 5 }, count: 60 }] });
+    const s1 = cast(s0, "appointment", [S("d0")]).state;
+    for (const [fuelled, harm] of [
+      [false, 58],
+      [true, 116],
+    ] as const) {
+      const old: BattleState = {
+        ...s1,
+        scheduled: s1.scheduled.map((e) => ({
+          ...e,
+          effect: { ...e.effect, args: { target: "d0", x: 58, fuelled } },
+        })),
+      };
+      expect(appointmentOf(old.scheduled[0]!)?.harm).toBe(harm);
+      expect(hpLost(old, nextRound(old), "d0")).toBe(harm);
+    }
   });
 
   it("Wind adds or subtracts 2; at 0 it expires and the debt falls due", () => {

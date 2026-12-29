@@ -236,6 +236,35 @@ describe("the cast preview", () => {
     ]);
   });
 
+  it("the Fuel sentence and the forecast of an Appointment agree, with and without Bonfire (bzc.316)", () => {
+    const s = withConditions(field(), "d0", [
+      { kind: "venomed", size: 1, clock: 3 },
+    ]);
+    const bonfire: BattleState = {
+      ...s,
+      sides: {
+        ...s.sides,
+        attacker: { ...s.sides.attacker, rules: ["fuel-triples"] },
+      },
+    };
+    for (const [state, harm] of [
+      [s, 116],
+      [bonfire, 174],
+    ] as const) {
+      const fuel = fuelOptions(state, "appointment", [S("d0")])[0]!;
+      expect(fuel.effect).toBe(`Fuel: 58 damage becomes ${harm}, ends Venomed`);
+      const action = castAction(
+        state,
+        { id: "appointment", source: "page" },
+        [S("d0")],
+        { fuel: fuel.ref },
+      );
+      expect(castPreview(state, action).summary).toContain(
+        `Pikeman: −${harm} HP at the start of round 2`,
+      );
+    }
+  });
+
   it("a stack's card names the fire it stands in", () => {
     const { s, action } = bigOne();
     const after = applyAction(s, action).state;

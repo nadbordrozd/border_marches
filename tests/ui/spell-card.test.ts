@@ -149,8 +149,7 @@ describe("Fuel in numbers", () => {
     expect(at("the-big-red-button")).toBe(
       "216 damage and 54 to each of your own become 432 and 108",
     );
-    // Its blow falls next round, when Bonfire's third part is not counted.
-    expect(at("appointment", 3)).toBe("58 damage becomes 116");
+    expect(at("appointment", 3)).toBe("58 damage becomes 174");
   });
 
   it("is what the engine does: every one-target damage spell", () => {

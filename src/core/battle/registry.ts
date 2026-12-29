@@ -162,7 +162,15 @@ export interface Effects {
   harm(
     targetId: StackId,
     x: number,
-    options?: { readonly fuelled?: boolean; readonly area?: AreaRef },
+    options?: {
+      readonly fuelled?: boolean;
+      /**
+       * What Fuel multiplies it by, for Harm that lands after its cast
+       * (Appointment); else the acting hero's own, 2 or 3 with Bonfire.
+       */
+      readonly fuelFactor?: number;
+      readonly area?: AreaRef;
+    },
   ): number;
   /**
    * Heal (1.7). `shared` marks a Heal that arrived through a heal-sharing

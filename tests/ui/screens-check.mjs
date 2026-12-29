@@ -38,6 +38,8 @@
 //   hero-hover-mini, hero-card and hero-card-bell (an item picked: checks
 //   every artifact's card against the window, bead bzc.312), hero-book (the spellbook opened from the sheet),
 //   kingdom, kingdom-hover, spellbook (adventure tab), spellbook-battle, adventure-aim,
+//   spellbook-fit, spellbook-fit-combat (every spell in the book and every
+//   page turned: the Close button and the pane stay whole, bead bzc.316),
 //   pin-map, pin-hero-row, pin-army, pin-spell, pin-keyword,
 //   pin-keyword-more, pin-town,
 //   pin-dwelling, pin-battle (right-click pinned cards, UI2-18: checks the
@@ -1311,6 +1313,95 @@ const openBookTab = (label) =>
     return true;
   })()`);
 
+/**
+ * The map spellbook against the window (bead bzc.316): a hero who knows
+ * every spell, every page of both tabs turned and every spell shown in the
+ * side pane. Close must be whole and on top, the dialog must neither leave
+ * the window nor scroll, and the pane must show the longest text whole.
+ * Shot on each tab with its longest text open.
+ */
+async function bookFits() {
+  await evaluate(`(async () => {
+    const magic = await import('/src/core/magic/index.ts');
+    const h = window.__bmGame.state().heroes.find((x) => x.owner === 0 && x.alive);
+    window.__bookKeep = { pages: h.pages };
+    h.pages = [...magic.BATTLE_SPELLS, ...magic.ADVENTURE_SPELLS].map((x) => x.id);
+  })()`);
+  await key("m");
+  await waitMaybe("document.querySelector('.gm-book-dialog')", 3000);
+  await sleep(400);
+  for (const [label, name] of [
+    ["Adventure", "spellbook-fit"],
+    ["Combat", "spellbook-fit-combat"],
+  ]) {
+    if (!(await openBookTab(label))) {
+      fail(name, `no ${label} tab in the book`);
+      continue;
+    }
+    const report = await evaluate(`(() => {
+      const d = document.querySelector('.gm-book-dialog');
+      const pane = d.querySelector('.gm-book-detail');
+      const close = [...d.querySelectorAll('.gm-modal-buttons button')].at(-1);
+      const inside = (n, b) => {
+        const r = n.getBoundingClientRect();
+        return r.top >= b.top - 0.5 && r.bottom <= b.bottom + 0.5 &&
+          r.left >= b.left - 0.5 && r.right <= b.right + 0.5;
+      };
+      const problem = () => {
+        const b = d.getBoundingClientRect();
+        if (b.top < 0 || b.left < 0 || b.bottom > innerHeight || b.right > innerWidth)
+          return 'the book leaves the window';
+        for (const n of [d, ...d.querySelectorAll('.gm-modal-body, .gm-book-detail')])
+          if (n.scrollHeight > n.clientHeight + 1 || n.scrollWidth > n.clientWidth + 1)
+            return n.className + ' scrolls: ' + n.scrollWidth + 'x' + n.scrollHeight + ' in ' + n.clientWidth + 'x' + n.clientHeight;
+        for (const n of d.querySelectorAll('.sb-legend, .sb-tabs, .sb-ribbon, .gm-book-detail, .gm-book-status'))
+          if (!inside(n, b)) return n.className + ' leaves the book';
+        if (!inside(close, b)) return 'Close leaves the book';
+        const c = close.getBoundingClientRect();
+        for (const [x, y] of [[c.left + 3, c.top + 3], [c.right - 3, c.bottom - 3]])
+          if (!close.contains(document.elementFromPoint(x, y))) return 'Close is covered';
+        return null;
+      };
+      const bad = [];
+      let shown = 0;
+      let longest = { key: '', page: 0, h: 0 };
+      const next = () => [...d.querySelectorAll('.sb-page-right .sb-turn')].at(-1);
+      const back = () => d.querySelector('.sb-page-left .sb-turn');
+      let page = 0;
+      for (;;) {
+        for (const cell of d.querySelectorAll('.sb-cell')) {
+          cell.focus();
+          shown++;
+          const why = problem();
+          if (why !== null) bad.push(cell.dataset.key + ': ' + why);
+          const h = [...pane.children].reduce((n, c) => n + c.getBoundingClientRect().height, 0);
+          if (h > longest.h) longest = { key: cell.dataset.key, page, h: Math.round(h) };
+        }
+        if (next().hidden || next().disabled) break;
+        next().click();
+        page++;
+      }
+      for (let i = page; i > longest.page; i--) back().click();
+      d.querySelector('.sb-cell[data-key="' + longest.key + '"]').focus();
+      return { bad, shown, pages: page + 1, longest, pane: pane.clientHeight };
+    })()`);
+    for (const why of report.bad.slice(0, 5)) fail(name, why);
+    if (report.bad.length > 5)
+      fail(name, `and ${report.bad.length - 5} more spells`);
+    note(
+      `${label} book: ${report.shown} spells on ${report.pages} spreads; longest ${report.longest.key} (${report.longest.h} of ${report.pane} px)`,
+    );
+    await sleep(300);
+    await shot(name);
+  }
+  await escape();
+  await sleep(200);
+  await evaluate(`(() => {
+    const h = window.__bmGame.state().heroes.find((x) => x.owner === 0 && x.alive);
+    Object.assign(h, window.__bookKeep);
+  })()`);
+}
+
 /** An adventure spell aimed on the map: hover only, Escape cancels. */
 async function adventureAim() {
   if (!want("adventure-aim")) return;
@@ -1724,6 +1815,7 @@ async function richScreens() {
     }
     await escape();
     await sleep(200);
+    if (want("spellbook-fit")) await bookFits();
   }
   if (want("wheel-book")) {
     // The book's "Schools of magic" ribbon opens the wheel over the book.

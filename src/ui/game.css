@@ -2793,9 +2793,73 @@
 
 /* ------------------------------------------------------------ spellbook */
 
+/* Bead bzc.316: Close stands in the title's band, as on the hero sheet, so
+   the book is whole at 1024x768; in a lower window the body scrolls and
+   the title and Close stay. */
 .gm-modal.gm-book-dialog {
+  position: relative;
+  display: flex;
+  flex-direction: column;
   width: min(940px, 96vw);
   max-width: none;
+  max-height: calc(100vh - 16px);
+  padding-top: 11px;
+  padding-bottom: 12px;
+  overflow: hidden;
+}
+
+.gm-book-dialog > .gm-modal-title {
+  flex: none;
+  min-height: 33px;
+  margin-bottom: 7px;
+  /* Clear of Close, and centred. */
+  padding: 0 110px 6px;
+  box-sizing: border-box;
+}
+
+.gm-book-dialog > .gm-modal-buttons {
+  position: absolute;
+  top: 7px;
+  right: 14px;
+  padding: 0;
+  border: 0;
+}
+
+.gm-book-dialog > .gm-modal-body {
+  min-height: 0;
+  margin-bottom: 0;
+  overflow-y: auto;
+}
+
+/* The pane is as tall as the book beside it, never the reason it grows. */
+.gm-book-dialog .gm-book-detail {
+  box-sizing: border-box;
+  height: 0;
+  min-height: 100%;
+}
+
+/* No room for the pane beside the book: under it, at one height for every
+   spell so that the book does not move. */
+@media (max-width: 930px) {
+  .gm-book-dialog .gm-book-main {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .gm-book-dialog .gm-book-spread {
+    justify-self: center;
+  }
+
+  .gm-book-dialog .gm-book-detail {
+    height: 250px;
+    min-height: 0;
+  }
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .gm-book-dialog > .gm-modal-title {
+    min-height: 41px;
+    padding-top: 4px;
+  }
 }
 
 .gm-menu .gm-sound {

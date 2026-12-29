@@ -13,6 +13,7 @@
 
 import {
   APPOINTMENT_EFFECT,
+  appointmentArgs,
   conditionKind,
   getStack,
   groundAt,
@@ -28,7 +29,6 @@ import {
   stepHex,
 } from "../battle/index.ts";
 import type {
-  AppointmentArgs,
   ActTarget,
   BattleState,
   CastContext,
@@ -605,7 +605,7 @@ const CLOCK: SpellDef[] = [
     tier: 1,
     mana: 5,
     target: "stack",
-    fuel: (m, p) => harmed(Math.min(m, 2) * n(30, 14, p)),
+    fuel: (m, p) => harmed(m * n(30, 14, p)),
     scale: { base: 30, per: 14 },
     text: (p) =>
       `At the start of next round, one stack takes ${n(30, 14, p)} damage.`,
@@ -619,7 +619,7 @@ const CLOCK: SpellDef[] = [
           args: {
             target: stackOf(t[0]),
             x: n(30, 14, c.power),
-            fuelled: c.fuelled,
+            fuel: dbl(1, c),
           },
         },
       });
@@ -1320,8 +1320,9 @@ export function registerSpells(): void {
   registerConch();
   if (hasAct("jolt")) return;
   registerEffect(APPOINTMENT_EFFECT, (fx, args) => {
-    const a = args as unknown as AppointmentArgs;
-    if (fx.isAlive(a.target)) fx.harm(a.target, a.x, { fuelled: a.fuelled });
+    const { target, x, fuel } = appointmentArgs(args);
+    if (fx.isAlive(target))
+      fx.harm(target, x, { fuelled: fuel > 1, fuelFactor: fuel });
   });
   for (const book of FACTION_BOOKS) {
     for (const k of book.conditions ?? [])
