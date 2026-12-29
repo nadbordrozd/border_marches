@@ -53,7 +53,8 @@ describe("content icons", () => {
     expect(counts).toEqual({
       spell: 65,
       artifact: 107,
-      condition: 30,
+      // 30 and the six of the factions' spellbooks (bead bzc.310).
+      condition: 36,
       ground: 8,
       skill: 25,
       feat: 29,
@@ -347,7 +348,7 @@ describe("content icons", () => {
   });
 
   it("has 16 px overlays for conditions only; other kinds keep their one file", () => {
-    expect(SMALL_ICON_ASSETS).toHaveLength(30);
+    expect(SMALL_ICON_ASSETS).toHaveLength(36);
     const small = iconFor("condition", "Burning", 16);
     expect([small.asset.w, small.fallback]).toEqual([16, false]);
     // bead bzc.241: a skill asked for 16 gets its 64 px redraw.

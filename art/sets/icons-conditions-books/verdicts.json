@@ -1,0 +1,642 @@
+{
+  "books-a#1": {
+    "verdict": "ACCEPTED",
+    "notes": "double-blow: two steel swords side by side: 'twice' at a glance, upright and apart, so not Sworn's crossed swords",
+    "at": "2026-12-29T04:34:51.333Z"
+  },
+  "books-a#18": {
+    "verdict": "ACCEPTED",
+    "notes": "armoured: a steel breastplate with gold trim: plainly armour, not Shielded's round shield",
+    "at": "2026-12-29T04:34:51.751Z"
+  },
+  "books-a#19": {
+    "verdict": "ACCEPTED",
+    "notes": "enraged: an angry red bull with white horns and steam: rage at a glance, its horns set it apart from the other red icons",
+    "at": "2026-12-29T04:34:52.130Z"
+  },
+  "books-a#21": {
+    "verdict": "ACCEPTED",
+    "notes": "bloodthirsty: a red mouth with two long fangs and one drop: thirst, not Leeched's leech; cartoon, not gore",
+    "at": "2026-12-29T04:34:52.412Z"
+  },
+  "books-a#58": {
+    "verdict": "ACCEPTED",
+    "notes": "terrified: a green screaming face with its hands on its cheeks: louder than Shaken's pale ghost",
+    "at": "2026-12-29T04:34:52.756Z"
+  },
+  "books-a#54": {
+    "verdict": "ACCEPTED",
+    "notes": "dazed: a blue spiral with four yellow stars: dizzy, the same idea as the 16 px badge",
+    "at": "2026-12-29T04:34:53.002Z"
+  },
+  "books-a#0": {
+    "verdict": "REJECTED",
+    "notes": "hammer with stars: a blow, but not a double one",
+    "at": "2026-12-29T04:34:53.384Z"
+  },
+  "books-a#2": {
+    "verdict": "REJECTED",
+    "notes": "spare: the same idea as the accepted take",
+    "at": "2026-12-29T04:34:53.645Z"
+  },
+  "books-a#3": {
+    "verdict": "REJECTED",
+    "notes": "spare: the same idea as the accepted take",
+    "at": "2026-12-29T04:34:53.919Z"
+  },
+  "books-a#4": {
+    "verdict": "REJECTED",
+    "notes": "round red angry face: an emoji beside the bull",
+    "at": "2026-12-29T04:34:54.394Z"
+  },
+  "books-a#5": {
+    "verdict": "REJECTED",
+    "notes": "spare: the same idea as the accepted take",
+    "at": "2026-12-29T04:34:54.736Z"
+  },
+  "books-a#6": {
+    "verdict": "REJECTED",
+    "notes": "spare: the same idea as the accepted take",
+    "at": "2026-12-29T04:34:55.023Z"
+  },
+  "books-a#7": {
+    "verdict": "REJECTED",
+    "notes": "white mouse: reads as a creature, not fear",
+    "at": "2026-12-29T04:34:55.371Z"
+  },
+  "books-a#8": {
+    "verdict": "REJECTED",
+    "notes": "round red angry face: an emoji beside the bull",
+    "at": "2026-12-29T04:34:55.663Z"
+  },
+  "books-a#9": {
+    "verdict": "REJECTED",
+    "notes": "spare: the same idea as the accepted take",
+    "at": "2026-12-29T04:34:55.905Z"
+  },
+  "books-a#10": {
+    "verdict": "REJECTED",
+    "notes": "spare: the same idea as the accepted take",
+    "at": "2026-12-29T04:34:56.315Z"
+  },
+  "books-a#11": {
+    "verdict": "REJECTED",
+    "notes": "white mouse: reads as a creature, not fear",
+    "at": "2026-12-29T04:34:56.617Z"
+  },
+  "books-a#12": {
+    "verdict": "REJECTED",
+    "notes": "spare: the same idea as the accepted take",
+    "at": "2026-12-29T04:34:56.907Z"
+  },
+  "books-a#13": {
+    "verdict": "REJECTED",
+    "notes": "spare: the same idea as the accepted take",
+    "at": "2026-12-29T04:34:57.213Z"
+  },
+  "books-a#14": {
+    "verdict": "REJECTED",
+    "notes": "pink dizzy face: the spiral eyes are lost at 16 px, so icon and badge would differ",
+    "at": "2026-12-29T04:34:57.582Z"
+  },
+  "books-a#15": {
+    "verdict": "REJECTED",
+    "notes": "pink dizzy face: the spiral eyes are lost at 16 px, so icon and badge would differ",
+    "at": "2026-12-29T04:34:57.907Z"
+  },
+  "books-a#16": {
+    "verdict": "REJECTED",
+    "notes": "hammer with stars: a blow, but not a double one",
+    "at": "2026-12-29T04:34:58.332Z"
+  },
+  "books-a#17": {
+    "verdict": "REJECTED",
+    "notes": "spare: the same idea as the accepted take",
+    "at": "2026-12-29T04:34:58.652Z"
+  },
+  "books-a#20": {
+    "verdict": "REJECTED",
+    "notes": "round red angry face: an emoji beside the bull",
+    "at": "2026-12-29T04:34:58.963Z"
+  },
+  "books-a#22": {
+    "verdict": "REJECTED",
+    "notes": "spare: the same idea as the accepted take",
+    "at": "2026-12-29T04:34:59.238Z"
+  },
+  "books-a#23": {
+    "verdict": "REJECTED",
+    "notes": "pink dizzy face: the spiral eyes are lost at 16 px, so icon and badge would differ",
+    "at": "2026-12-29T04:34:59.566Z"
+  },
+  "books-a#24": {
+    "verdict": "REJECTED",
+    "notes": "hammer with stars: a blow, but not a double one",
+    "at": "2026-12-29T04:34:59.868Z"
+  },
+  "books-a#25": {
+    "verdict": "REJECTED",
+    "notes": "spare: the same idea as the accepted take",
+    "at": "2026-12-29T04:35:00.225Z"
+  },
+  "books-a#26": {
+    "verdict": "REJECTED",
+    "notes": "spare: the same idea as the accepted take",
+    "at": "2026-12-29T04:35:00.482Z"
+  },
+  "books-a#27": {
+    "verdict": "REJECTED",
+    "notes": "spare: the same idea as the accepted take",
+    "at": "2026-12-29T04:35:00.783Z"
+  },
+  "books-a#28": {
+    "verdict": "REJECTED",
+    "notes": "round red angry face: an emoji beside the bull",
+    "at": "2026-12-29T04:35:00.992Z"
+  },
+  "books-a#29": {
+    "verdict": "REJECTED",
+    "notes": "spare: the same idea as the accepted take",
+    "at": "2026-12-29T04:35:01.273Z"
+  },
+  "books-a#30": {
+    "verdict": "REJECTED",
+    "notes": "spare: the same idea as the accepted take",
+    "at": "2026-12-29T04:35:01.593Z"
+  },
+  "books-a#31": {
+    "verdict": "REJECTED",
+    "notes": "spare: the same idea as the accepted take",
+    "at": "2026-12-29T04:35:01.974Z"
+  },
+  "books-a#32": {
+    "verdict": "REJECTED",
+    "notes": "hammer with stars: a blow, but not a double one",
+    "at": "2026-12-29T04:35:02.247Z"
+  },
+  "books-a#33": {
+    "verdict": "REJECTED",
+    "notes": "spare: the same idea as the accepted take",
+    "at": "2026-12-29T04:35:02.586Z"
+  },
+  "books-a#34": {
+    "verdict": "REJECTED",
+    "notes": "spare: the same idea as the accepted take",
+    "at": "2026-12-29T04:35:02.909Z"
+  },
+  "books-a#35": {
+    "verdict": "REJECTED",
+    "notes": "white mouse: reads as a creature, not fear",
+    "at": "2026-12-29T04:35:03.301Z"
+  },
+  "books-a#36": {
+    "verdict": "REJECTED",
+    "notes": "spare: the same idea as the accepted take",
+    "at": "2026-12-29T04:35:03.675Z"
+  },
+  "books-a#37": {
+    "verdict": "REJECTED",
+    "notes": "spare: the same idea as the accepted take",
+    "at": "2026-12-29T04:35:04.003Z"
+  },
+  "books-a#38": {
+    "verdict": "REJECTED",
+    "notes": "spare: the same idea as the accepted take",
+    "at": "2026-12-29T04:35:04.265Z"
+  },
+  "books-a#39": {
+    "verdict": "REJECTED",
+    "notes": "pink dizzy face: the spiral eyes are lost at 16 px, so icon and badge would differ",
+    "at": "2026-12-29T04:35:04.533Z"
+  },
+  "books-a#40": {
+    "verdict": "REJECTED",
+    "notes": "round red angry face: an emoji beside the bull",
+    "at": "2026-12-29T04:35:04.825Z"
+  },
+  "books-a#41": {
+    "verdict": "REJECTED",
+    "notes": "spare: the same idea as the accepted take",
+    "at": "2026-12-29T04:35:05.258Z"
+  },
+  "books-a#42": {
+    "verdict": "REJECTED",
+    "notes": "spare: the same idea as the accepted take",
+    "at": "2026-12-29T04:35:05.586Z"
+  },
+  "books-a#43": {
+    "verdict": "REJECTED",
+    "notes": "spare: the same idea as the accepted take",
+    "at": "2026-12-29T04:35:05.844Z"
+  },
+  "books-a#44": {
+    "verdict": "REJECTED",
+    "notes": "round red angry face: an emoji beside the bull",
+    "at": "2026-12-29T04:35:06.141Z"
+  },
+  "books-a#45": {
+    "verdict": "REJECTED",
+    "notes": "spare: the same idea as the accepted take",
+    "at": "2026-12-29T04:35:06.476Z"
+  },
+  "books-a#46": {
+    "verdict": "REJECTED",
+    "notes": "spare: the same idea as the accepted take",
+    "at": "2026-12-29T04:35:06.717Z"
+  },
+  "books-a#47": {
+    "verdict": "REJECTED",
+    "notes": "white mouse: reads as a creature, not fear",
+    "at": "2026-12-29T04:35:06.982Z"
+  },
+  "books-a#48": {
+    "verdict": "REJECTED",
+    "notes": "round red angry face: an emoji beside the bull",
+    "at": "2026-12-29T04:35:07.260Z"
+  },
+  "books-a#49": {
+    "verdict": "REJECTED",
+    "notes": "spare: the same idea as the accepted take",
+    "at": "2026-12-29T04:35:07.487Z"
+  },
+  "books-a#50": {
+    "verdict": "REJECTED",
+    "notes": "spare: the same idea as the accepted take",
+    "at": "2026-12-29T04:35:07.794Z"
+  },
+  "books-a#51": {
+    "verdict": "REJECTED",
+    "notes": "spare: the same idea as the accepted take",
+    "at": "2026-12-29T04:35:08.190Z"
+  },
+  "books-a#52": {
+    "verdict": "REJECTED",
+    "notes": "round red angry face: an emoji beside the bull",
+    "at": "2026-12-29T04:35:08.487Z"
+  },
+  "books-a#53": {
+    "verdict": "REJECTED",
+    "notes": "spare: the same idea as the accepted take",
+    "at": "2026-12-29T04:35:08.893Z"
+  },
+  "books-a#55": {
+    "verdict": "REJECTED",
+    "notes": "white mouse: reads as a creature, not fear",
+    "at": "2026-12-29T04:35:09.144Z"
+  },
+  "books-a#56": {
+    "verdict": "REJECTED",
+    "notes": "round red angry face: an emoji beside the bull",
+    "at": "2026-12-29T04:35:09.492Z"
+  },
+  "books-a#57": {
+    "verdict": "REJECTED",
+    "notes": "spare: the same idea as the accepted take",
+    "at": "2026-12-29T04:35:09.853Z"
+  },
+  "books-a#59": {
+    "verdict": "REJECTED",
+    "notes": "spare: the same idea as the accepted take",
+    "at": "2026-12-29T04:35:10.152Z"
+  },
+  "books-a#60": {
+    "verdict": "REJECTED",
+    "notes": "white mouse: reads as a creature, not fear",
+    "at": "2026-12-29T04:35:10.506Z"
+  },
+  "books-a#61": {
+    "verdict": "REJECTED",
+    "notes": "spare: the same idea as the accepted take",
+    "at": "2026-12-29T04:35:10.867Z"
+  },
+  "books-a#62": {
+    "verdict": "REJECTED",
+    "notes": "spare: the same idea as the accepted take",
+    "at": "2026-12-29T04:35:11.170Z"
+  },
+  "books-a#63": {
+    "verdict": "REJECTED",
+    "notes": "pink dizzy face: the spiral eyes are lost at 16 px, so icon and badge would differ",
+    "at": "2026-12-29T04:35:11.476Z"
+  },
+  "books-a-16#9": {
+    "verdict": "ACCEPTED",
+    "notes": "double-blow: two broad blades side by side: both count at 16 px on light and dark",
+    "at": "2026-12-29T04:35:11.679Z"
+  },
+  "books-a-16#18": {
+    "verdict": "ACCEPTED",
+    "notes": "armoured: breastplate with gold shoulders and hem: reads at 16 px on light and dark",
+    "at": "2026-12-29T04:35:11.991Z"
+  },
+  "books-a-16#27": {
+    "verdict": "ACCEPTED",
+    "notes": "enraged: red bull head with white horns: the silhouette carries it at 16 px",
+    "at": "2026-12-29T04:35:12.302Z"
+  },
+  "books-a-16#35": {
+    "verdict": "ACCEPTED",
+    "notes": "bloodthirsty: red lips with two long white fangs: clear at 16 px",
+    "at": "2026-12-29T04:35:12.634Z"
+  },
+  "books-a-16#51": {
+    "verdict": "ACCEPTED",
+    "notes": "terrified: green face, white eyes and an open mouth: a scream at 16 px",
+    "at": "2026-12-29T04:35:12.900Z"
+  },
+  "books-a-16#38": {
+    "verdict": "ACCEPTED",
+    "notes": "dazed: blue spiral with two gold stars: the turn of the spiral is clear at 16 px",
+    "at": "2026-12-29T04:35:13.247Z"
+  },
+  "books-a-16#0": {
+    "verdict": "REJECTED",
+    "notes": "hammer: its handle is one thin line at 16 px and it says one blow",
+    "at": "2026-12-29T04:35:13.489Z"
+  },
+  "books-a-16#1": {
+    "verdict": "REJECTED",
+    "notes": "spare: the same idea as the accepted take",
+    "at": "2026-12-29T04:35:13.761Z"
+  },
+  "books-a-16#2": {
+    "verdict": "REJECTED",
+    "notes": "spare: the same idea as the accepted take",
+    "at": "2026-12-29T04:35:14.051Z"
+  },
+  "books-a-16#3": {
+    "verdict": "REJECTED",
+    "notes": "spare: the same idea as the accepted take",
+    "at": "2026-12-29T04:35:14.358Z"
+  },
+  "books-a-16#4": {
+    "verdict": "REJECTED",
+    "notes": "spare: the same idea as the accepted take",
+    "at": "2026-12-29T04:35:14.533Z"
+  },
+  "books-a-16#5": {
+    "verdict": "REJECTED",
+    "notes": "round red angry face: a red ball at 16 px",
+    "at": "2026-12-29T04:35:14.793Z"
+  },
+  "books-a-16#6": {
+    "verdict": "REJECTED",
+    "notes": "spare: the same idea as the accepted take",
+    "at": "2026-12-29T04:35:15.067Z"
+  },
+  "books-a-16#7": {
+    "verdict": "REJECTED",
+    "notes": "pink face: no spiral in the eyes at 16 px, reads as a crowned head",
+    "at": "2026-12-29T04:35:15.340Z"
+  },
+  "books-a-16#8": {
+    "verdict": "REJECTED",
+    "notes": "hammer: its handle is one thin line at 16 px and it says one blow",
+    "at": "2026-12-29T04:35:15.659Z"
+  },
+  "books-a-16#10": {
+    "verdict": "REJECTED",
+    "notes": "spare: the same idea as the accepted take",
+    "at": "2026-12-29T04:35:15.900Z"
+  },
+  "books-a-16#11": {
+    "verdict": "REJECTED",
+    "notes": "spare: the same idea as the accepted take",
+    "at": "2026-12-29T04:35:16.175Z"
+  },
+  "books-a-16#12": {
+    "verdict": "REJECTED",
+    "notes": "spare: the same idea as the accepted take",
+    "at": "2026-12-29T04:35:16.482Z"
+  },
+  "books-a-16#13": {
+    "verdict": "REJECTED",
+    "notes": "spare: the same idea as the accepted take",
+    "at": "2026-12-29T04:35:16.773Z"
+  },
+  "books-a-16#14": {
+    "verdict": "REJECTED",
+    "notes": "white mouse: a blur at 16 px",
+    "at": "2026-12-29T04:35:17.042Z"
+  },
+  "books-a-16#15": {
+    "verdict": "REJECTED",
+    "notes": "pink face: no spiral in the eyes at 16 px, reads as a crowned head",
+    "at": "2026-12-29T04:35:17.331Z"
+  },
+  "books-a-16#16": {
+    "verdict": "REJECTED",
+    "notes": "hammer: its handle is one thin line at 16 px and it says one blow",
+    "at": "2026-12-29T04:35:17.603Z"
+  },
+  "books-a-16#17": {
+    "verdict": "REJECTED",
+    "notes": "spare: the same idea as the accepted take",
+    "at": "2026-12-29T04:35:17.895Z"
+  },
+  "books-a-16#19": {
+    "verdict": "REJECTED",
+    "notes": "spare: the same idea as the accepted take",
+    "at": "2026-12-29T04:35:18.224Z"
+  },
+  "books-a-16#20": {
+    "verdict": "REJECTED",
+    "notes": "spare: the same idea as the accepted take",
+    "at": "2026-12-29T04:35:18.525Z"
+  },
+  "books-a-16#21": {
+    "verdict": "REJECTED",
+    "notes": "spare: the same idea as the accepted take",
+    "at": "2026-12-29T04:35:18.854Z"
+  },
+  "books-a-16#22": {
+    "verdict": "REJECTED",
+    "notes": "spare: the same idea as the accepted take",
+    "at": "2026-12-29T04:35:19.154Z"
+  },
+  "books-a-16#23": {
+    "verdict": "REJECTED",
+    "notes": "pink face: no spiral in the eyes at 16 px, reads as a crowned head",
+    "at": "2026-12-29T04:35:19.558Z"
+  },
+  "books-a-16#24": {
+    "verdict": "REJECTED",
+    "notes": "hammer: its handle is one thin line at 16 px and it says one blow",
+    "at": "2026-12-29T04:35:19.890Z"
+  },
+  "books-a-16#25": {
+    "verdict": "REJECTED",
+    "notes": "spare: the same idea as the accepted take",
+    "at": "2026-12-29T04:35:20.238Z"
+  },
+  "books-a-16#26": {
+    "verdict": "REJECTED",
+    "notes": "spare: the same idea as the accepted take",
+    "at": "2026-12-29T04:35:20.540Z"
+  },
+  "books-a-16#28": {
+    "verdict": "REJECTED",
+    "notes": "spare: the same idea as the accepted take",
+    "at": "2026-12-29T04:35:20.824Z"
+  },
+  "books-a-16#29": {
+    "verdict": "REJECTED",
+    "notes": "white mouse: a blur at 16 px",
+    "at": "2026-12-29T04:35:21.098Z"
+  },
+  "books-a-16#30": {
+    "verdict": "REJECTED",
+    "notes": "spare: the same idea as the accepted take",
+    "at": "2026-12-29T04:35:21.392Z"
+  },
+  "books-a-16#31": {
+    "verdict": "REJECTED",
+    "notes": "pink face: no spiral in the eyes at 16 px, reads as a crowned head",
+    "at": "2026-12-29T04:35:21.726Z"
+  },
+  "books-a-16#32": {
+    "verdict": "REJECTED",
+    "notes": "round red angry face: a red ball at 16 px",
+    "at": "2026-12-29T04:35:22.031Z"
+  },
+  "books-a-16#33": {
+    "verdict": "REJECTED",
+    "notes": "round red angry face: a red ball at 16 px",
+    "at": "2026-12-29T04:35:22.358Z"
+  },
+  "books-a-16#34": {
+    "verdict": "REJECTED",
+    "notes": "spare: the same idea as the accepted take",
+    "at": "2026-12-29T04:35:22.668Z"
+  },
+  "books-a-16#36": {
+    "verdict": "REJECTED",
+    "notes": "spare: the same idea as the accepted take",
+    "at": "2026-12-29T04:35:22.940Z"
+  },
+  "books-a-16#37": {
+    "verdict": "REJECTED",
+    "notes": "white mouse: a blur at 16 px",
+    "at": "2026-12-29T04:35:23.320Z"
+  },
+  "books-a-16#39": {
+    "verdict": "REJECTED",
+    "notes": "pink face: no spiral in the eyes at 16 px, reads as a crowned head",
+    "at": "2026-12-29T04:35:23.608Z"
+  },
+  "books-a-16#40": {
+    "verdict": "REJECTED",
+    "notes": "round red angry face: a red ball at 16 px",
+    "at": "2026-12-29T04:35:23.962Z"
+  },
+  "books-a-16#41": {
+    "verdict": "REJECTED",
+    "notes": "spare: the same idea as the accepted take",
+    "at": "2026-12-29T04:35:24.340Z"
+  },
+  "books-a-16#42": {
+    "verdict": "REJECTED",
+    "notes": "spare: the same idea as the accepted take",
+    "at": "2026-12-29T04:35:24.621Z"
+  },
+  "books-a-16#43": {
+    "verdict": "REJECTED",
+    "notes": "spare: the same idea as the accepted take",
+    "at": "2026-12-29T04:35:24.871Z"
+  },
+  "books-a-16#44": {
+    "verdict": "REJECTED",
+    "notes": "white mouse: a blur at 16 px",
+    "at": "2026-12-29T04:35:25.116Z"
+  },
+  "books-a-16#45": {
+    "verdict": "REJECTED",
+    "notes": "spare: the same idea as the accepted take",
+    "at": "2026-12-29T04:35:25.340Z"
+  },
+  "books-a-16#46": {
+    "verdict": "REJECTED",
+    "notes": "spare: the same idea as the accepted take",
+    "at": "2026-12-29T04:35:25.542Z"
+  },
+  "books-a-16#47": {
+    "verdict": "REJECTED",
+    "notes": "pink face: no spiral in the eyes at 16 px, reads as a crowned head",
+    "at": "2026-12-29T04:35:25.798Z"
+  },
+  "books-a-16#48": {
+    "verdict": "REJECTED",
+    "notes": "round red angry face: a red ball at 16 px",
+    "at": "2026-12-29T04:35:26.046Z"
+  },
+  "books-a-16#49": {
+    "verdict": "REJECTED",
+    "notes": "spare: the same idea as the accepted take",
+    "at": "2026-12-29T04:35:26.303Z"
+  },
+  "books-a-16#50": {
+    "verdict": "REJECTED",
+    "notes": "spare: the same idea as the accepted take",
+    "at": "2026-12-29T04:35:26.598Z"
+  },
+  "books-a-16#52": {
+    "verdict": "REJECTED",
+    "notes": "spare: the same idea as the accepted take",
+    "at": "2026-12-29T04:35:26.955Z"
+  },
+  "books-a-16#53": {
+    "verdict": "REJECTED",
+    "notes": "spare: the same idea as the accepted take",
+    "at": "2026-12-29T04:35:27.246Z"
+  },
+  "books-a-16#54": {
+    "verdict": "REJECTED",
+    "notes": "white mouse: a blur at 16 px",
+    "at": "2026-12-29T04:35:27.544Z"
+  },
+  "books-a-16#55": {
+    "verdict": "REJECTED",
+    "notes": "pink face: no spiral in the eyes at 16 px, reads as a crowned head",
+    "at": "2026-12-29T04:35:27.850Z"
+  },
+  "books-a-16#56": {
+    "verdict": "REJECTED",
+    "notes": "round red angry face: a red ball at 16 px",
+    "at": "2026-12-29T04:35:28.150Z"
+  },
+  "books-a-16#57": {
+    "verdict": "REJECTED",
+    "notes": "spare: the same idea as the accepted take",
+    "at": "2026-12-29T04:35:28.440Z"
+  },
+  "books-a-16#58": {
+    "verdict": "REJECTED",
+    "notes": "spare: the same idea as the accepted take",
+    "at": "2026-12-29T04:35:28.736Z"
+  },
+  "books-a-16#59": {
+    "verdict": "REJECTED",
+    "notes": "spare: the same idea as the accepted take",
+    "at": "2026-12-29T04:35:29.016Z"
+  },
+  "books-a-16#60": {
+    "verdict": "REJECTED",
+    "notes": "white mouse: a blur at 16 px",
+    "at": "2026-12-29T04:35:29.268Z"
+  },
+  "books-a-16#61": {
+    "verdict": "REJECTED",
+    "notes": "white mouse: a blur at 16 px",
+    "at": "2026-12-29T04:35:29.549Z"
+  },
+  "books-a-16#62": {
+    "verdict": "REJECTED",
+    "notes": "spare: the same idea as the accepted take",
+    "at": "2026-12-29T04:35:29.901Z"
+  },
+  "books-a-16#63": {
+    "verdict": "REJECTED",
+    "notes": "pink face: no spiral in the eyes at 16 px, reads as a crowned head",
+    "at": "2026-12-29T04:35:30.239Z"
+  }
+}

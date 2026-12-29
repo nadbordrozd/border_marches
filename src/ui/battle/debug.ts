@@ -15,8 +15,12 @@
  *                  scrolls, 60 mana) and Shamans cast Mend and Thunderclap;
  *                  magic=humans (any faction) that faction's own eight
  *                  spells instead (MAGIC_V3.md)
+ *   power=N        that hero's Power (3), before the school ranks add theirs
  *   hurt=a0:60,a1:999   those stacks start with that much damage taken (a
  *                  fallen one leaves its remains)
+ *   at=a1:7-5,d0:8-5   those stacks stand on these hexes (col-row)
+ *   cond=a1:armoured:40:2   conditions on stacks: kind, then size, then
+ *                  clock (both optional)
  *   book=1         open the spellbook once the field is on screen
  *   items=1        the hero wears every item-act artifact (Cider Flask, The
  *                  Bellhop's Cap, A Pinch of Sand, the Conch)
@@ -181,6 +185,41 @@ export function debugHurt(state: BattleState, spec: string): BattleState {
     const [id = "", n = ""] = part.split(":");
     if (Number(n) > 0 && state.stacks.some((s) => s.id === id))
       d.within(null, "debug", () => void fx.harm(id, Number(n)));
+  }
+  return d.toState();
+}
+
+/** Stacks put on other hexes (`at=a1:7-5,d0:8-5`). */
+export function debugPlaces(state: BattleState, spec: string): BattleState {
+  const to = new Map<string, { col: number; row: number }>();
+  for (const part of spec.split(",")) {
+    const m = /^(\w+):(\d+)-(\d+)$/.exec(part);
+    if (m) to.set(m[1] as string, { col: Number(m[2]), row: Number(m[3]) });
+  }
+  return {
+    ...state,
+    stacks: state.stacks.map((s) => ({ ...s, hex: to.get(s.id) ?? s.hex })),
+  };
+}
+
+/** Conditions put on stacks (`cond=a1:armoured:40:2,d0:dazed`). */
+export function debugConditions(state: BattleState, spec: string): BattleState {
+  const d = new Draft(state);
+  const fx = new Resolver(d, () => false);
+  d.beginStep();
+  for (const part of spec.split(",")) {
+    const [id = "", kind = "", size, clock] = part.split(":");
+    if (hasConditionKind(kind) && state.stacks.some((s) => s.id === id))
+      d.within(
+        null,
+        "debug",
+        () =>
+          void fx.addCondition(id, {
+            kind,
+            ...(size ? { size: Number(size) } : {}),
+            ...(clock ? { clock: Number(clock) } : {}),
+          }),
+      );
   }
   return d.toState();
 }
@@ -551,8 +590,12 @@ export function startBattleDebug(route: Route): void {
         castCap: 8,
       });
   }
-  const book: MagicSetup =
-    own.length > 0 ? { ...DEBUG_BOOK, pages: own, scrolls: [] } : DEBUG_BOOK;
+  const power = Number(p.get("power") ?? DEBUG_BOOK.power);
+  const book: MagicSetup = {
+    ...DEBUG_BOOK,
+    power: Number.isInteger(power) && power >= 0 ? power : DEBUG_BOOK.power,
+    ...(own.length > 0 ? { pages: own, scrolls: [] } : {}),
+  };
   const items = p.get("items") === "1";
   if (items) registerSpells();
   const withItems = (base: EngineBattleSetup): EngineBattleSetup =>
@@ -597,6 +640,12 @@ export function startBattleDebug(route: Route): void {
   const walls = p.get("walls");
   if (walls !== null)
     state = debugWalls(state ?? createBattle(engineSetup()).state, walls);
+  const places = p.get("at");
+  if (places !== null)
+    state = debugPlaces(state ?? createBattle(engineSetup()).state, places);
+  const conds = p.get("cond");
+  if (conds !== null)
+    state = debugConditions(state ?? createBattle(engineSetup()).state, conds);
   const hurt = p.get("hurt");
   if (hurt !== null)
     state = debugHurt(state ?? createBattle(engineSetup()).state, hurt);

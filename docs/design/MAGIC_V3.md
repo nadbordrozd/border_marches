@@ -181,18 +181,34 @@ Calls made while building it (bead bzc.309):
   instead of standing idle, and it values a wall by how much later the enemy
   arrives.
 
-### The Lost World (beasts, tar, a falling star)
+### The Lost World (beasts, tar, a falling star): built
 
 | Level | Spell         | School | What it does                                                                                                          |
 | ----: | ------------- | ------ | --------------------------------------------------------------------------------------------------------------------- |
 |     1 | Hot Rock      | Storm  | Deals 18 + 8 P damage to one enemy stack, and 6 + 3 P more at each of its next 2 turns.                               |
 |     1 | Thick Hide    | Bloom  | One of your stacks takes 30% less damage from attacks for 3 rounds.                                                   |
-|     2 | Call the Pack | Bloom  | Raptors worth 40 + 20 P HP join you on an empty hex for this battle.                                                  |
+|     2 | Call the Pack | Bloom  | Calls Raptors worth 40 + 20 P HP to an empty hex to fight for you this battle.                                        |
 |     2 | Roar          | Accord | One enemy stack is driven back 3 hexes and cannot strike back this round or the next.                                 |
 |     3 | Blood Frenzy  | Bloom  | One of your stacks deals 50% more damage and moves 2 hexes further for 3 rounds.                                      |
-|     3 | Tar Pit       | Accord | Stacks on a hex and the 6 around it cannot walk for 2 rounds.                                                         |
+|     3 | Tar Pit       | Accord | Stacks on a hex and the 6 around it, friend or foe, cannot walk for 2 rounds.                                         |
 |     4 | Trample       | Bloom  | A herd runs down a row and the rows beside it: 60 + 26 P damage to every enemy stack there.                           |
 |     5 | The Big One   | Storm  | A meteor: 140 + 56 P damage to every stack within 2 hexes of a hex, friend or foe, and the ground burns for 2 rounds. |
+
+Calls made while building it (bead bzc.310):
+
+- **Hot Rock** burns at the stack's next two turns whether or not it has acted
+  this round: a stack that has gets its Burning a round longer.
+- **Roar** pushes straight away from the caster's side, as Gust does, and
+  stops before a wall, a rock, a stack or the edge. A stack with no way back
+  stays where it is and is Terrified all the same; the forecast says "not
+  pushed: the way is blocked" (`pushes` on the spell).
+- **The Big One**'s ground is Fire of 15 + 6 P for 2 rounds; it replaces
+  remains, never a rock or a wall. Fuel doubles the blow, not the fire. The
+  forecast lists the caster's own losses first, in red, as "Your Raptors",
+  then the fire, then the enemy's (`hurtsOwn`, as for Cannon Shot).
+- The battle AI never ends a battle with a hero act that costs its own army
+  more than the enemy has left (`wastefulWin`, for every faction). It does not count the fire a stack is left
+  standing in.
 
 ## 4. How to add a faction spell
 
@@ -264,16 +280,17 @@ the spellbooks, the wheel, the gallery and the AI read the file.
 
 ## 5. The shared conditions of the books
 
-New with this bead; each borrows an icon until it has its own.
+New with bead bzc.303. Each has an icon of its own since bead bzc.310
+([icons.md](../art/classes/icons.md)).
 
-| Condition    | What it says                                                        | Icon borrowed |
-| ------------ | ------------------------------------------------------------------- | ------------- |
-| Double Blow  | Its next attack or shot deals double damage; then this ends.        | Lucky         |
-| Armoured     | Attacks deal N% less damage to it (at most 75%).                    | Shielded      |
-| Enraged      | Its attacks deal N% more damage.                                    | Fired Up      |
-| Bloodthirsty | It heals N% of the damage its attacks deal, bringing back its dead. | Leeched       |
-| Terrified    | It cannot strike back.                                              | Shaken        |
-| Dazed        | It misses its next turn, but still strikes back.                    | Asleep        |
+| Condition    | What it says                                                        | Icon             |
+| ------------ | ------------------------------------------------------------------- | ---------------- |
+| Double Blow  | Its next attack or shot deals double damage; then this ends.        | Two swords       |
+| Armoured     | Attacks deal N% less damage to it (at most 75%).                    | A breastplate    |
+| Enraged      | Its attacks deal N% more damage.                                    | A red bull       |
+| Bloodthirsty | It heals N% of the damage its attacks deal, bringing back its dead. | Fangs            |
+| Terrified    | It cannot strike back.                                              | A screaming face |
+| Dazed        | It misses its next turn, but still strikes back.                    | A blue spiral    |
 
 Dazed is a Hold with no gate: it takes a stack of any size, and Wary keeps it
 from being held twice in a row.

@@ -110,6 +110,16 @@ addIdIfAbsent("artifact", "flypaper-ribbon", "Flypaper Ribbon", "wonder", { grad
 // 3 lists it.
 addIdIfAbsent("condition", "steam", "Steam", "storm", { school: "storm", polarity: "boon" });
 addIdIfAbsent("artifact", "pocket-boiler", "Pocket Boiler", "wonder", { grade: "wonder", slot: "Pocket" });
+// Bead bzc.310: the six conditions the factions' spellbooks share
+// (MAGIC_V3 section 5), icons from the set icons-conditions-books.
+for (const [id, name, s, polarity] of [
+  ["double-blow", "Double Blow", "accord", "boon"],
+  ["armoured", "Armoured", "accord", "boon"],
+  ["enraged", "Enraged", "storm", "boon"],
+  ["bloodthirsty", "Bloodthirsty", "hush", "boon"],
+  ["terrified", "Terrified", "hush", "bane"],
+  ["dazed", "Dazed", "clock", "bane"],
+]) addIdIfAbsent("condition", id, name, s, { school: s, polarity });
 // Bead bzc.307: the six Wonders of the map and the six tomes (CONTENT_ARTIFACTS 3).
 for (const [id, name, slot] of [
   ["the-town-bell", "The Town Bell", "Pocket"],

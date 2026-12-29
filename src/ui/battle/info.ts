@@ -35,6 +35,7 @@ import {
   isRangedCreature,
   roundLimitOf,
   roundLimitWinner,
+  sameHex,
 } from "../../core/battle/index.ts";
 import type {
   BattleSide,
@@ -42,7 +43,7 @@ import type {
   BattleState,
   StrikeContext,
 } from "../../core/battle/index.ts";
-import { conditionTooltip } from "./grammar.ts";
+import { conditionTooltip, groundTooltip } from "./grammar.ts";
 import { creatureName } from "./preview.ts";
 
 export interface StatLine {
@@ -272,6 +273,12 @@ export function stackInfo(state: BattleState, stack: BattleStack): StackInfo {
 
   const statuses: string[] = [];
   for (const cd of stack.conditions) statuses.push(conditionTooltip(state, cd));
+  // Burning ground and brambles it stands in hurt it at its next turn.
+  const under = state.ground.find(
+    (g) => g.class === "hazard" && sameHex(g.hex, stack.hex),
+  );
+  if (under !== undefined && isAlive(stack))
+    statuses.push(`Stands in ${groundTooltip(under)}`);
   // What the hero's artifacts do for this very stack ("your strongest
   // stack", while it Defends), and a turn one makes it miss.
   for (const id of heroStackNotes(state, stack)) {

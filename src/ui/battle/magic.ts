@@ -532,7 +532,8 @@ export interface CastPreview {
   /**
    * Per stack touched: "Ogres: -80 HP, 8 killed; +Venomed". What the cast
    * costs the caster's own stacks comes first ("Your Tinkers: -66 HP, 7
-   * killed", {@link isOwnLoss}).
+   * killed", {@link isOwnLoss}), then the fallen stacks it brings back and
+   * the ground it sets on fire (bead bzc.310).
    */
   readonly summary: readonly string[];
 }
@@ -618,10 +619,29 @@ export function castPreview(
       r.after.stacks.find((x) => x.id === id);
     return st ? creatureName(st.creature, Math.max(1, st.count)) : id;
   };
+  // A push that its target's way back stops at once (Roar) shows nothing:
+  // say why. A stack that moved has its own words above.
+  const pushed = new Set(
+    r.steps.flatMap((e) =>
+      e.type === "move" && e.mode === "push" ? [e.stackId] : [],
+    ),
+  );
+  const blocked = (id: StackId): boolean =>
+    action.type === "heroAct" &&
+    isBattleSpell(action.act) &&
+    spellDef(action.act).pushes === true &&
+    !pushed.has(id) &&
+    r.after.stacks.some((x) => x.id === id && isAlive(x));
+  // Fallen stacks that stand up again (Miracle at Dawn), on their own lines.
+  const back = r.after.stacks.filter((s) => {
+    const b = state.stacks.find((x) => x.id === s.id);
+    return b !== undefined && !isAlive(b) && isAlive(s);
+  });
   const mine = state.stacks.find((x) => x.id === state.activeStackId)?.side;
   const losses: string[] = [];
   const others: string[] = [];
   for (const s of r.summary) {
+    if (back.some((x) => x.id === s.stackId)) continue;
     const who = state.stacks.find((x) => x.id === s.stackId);
     const loss = s.hpLost > 0 && who !== undefined && who.side === mine;
     const name = `${loss ? OWN_LOSS : ""}${nameOf(s.stackId)}`;
@@ -649,14 +669,33 @@ export function castPreview(
       );
     }
     for (const k of s.conditionsLost) parts.push(`−${conditionKind(k).name}`);
+    if (blocked(s.stackId)) parts.push("not pushed: the way is blocked");
     (loss ? losses : others).push(
       `${name}: ${parts.join(", ") || "no change"}`,
     );
   }
   if (r.after.winner !== null && r.after.winner !== mine)
     losses.unshift(`${OWN_LOSS}army would be gone: the battle is lost`);
+  // Ground set on fire (The Big One): what it does to who stands in it.
+  // Before the enemies, whose lines a small card may cut short.
+  const fire = r.steps.flatMap((e) =>
+    e.type === "ground" && e.change === "added" && e.feature.kind === "fire"
+      ? [e.feature]
+      : [],
+  )[0];
+  const burning =
+    fire === undefined
+      ? []
+      : [
+          `The ground burns ${roundsChange(undefined, fire.clock)}: ${fire.size} damage a turn`,
+        ];
   const summary = [
     ...losses,
+    ...back.map(
+      (s) =>
+        `${creatureName(s.creature, s.count)} ×${s.count} ${s.count === 1 ? "comes" : "come"} back from the dead`,
+    ),
+    ...burning,
     ...[...moved].map(([id, parts]) => `${nameOf(id)}: ${parts.join(", ")}`),
     ...others,
   ];

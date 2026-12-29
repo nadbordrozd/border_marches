@@ -16,7 +16,7 @@ and listed in `src/assets/icons.ts` (`ICON_ASSETS`, looked up with
 | --- | --- | --- |
 | `art/sets/icons-spells` | `spell` | 50 battle and 10 adventure spells ([CONTENT_SPELLS.md](../../design/CONTENT_SPELLS.md)) |
 | `art/sets/icons-artifacts` | `artifact` | 30 Trinkets, 20 Wonders, 6 cursed Wonders, 12 Marvel pieces, 4 assembled Marvels, 12 consumables ([CONTENT_ARTIFACTS.md](../../design/CONTENT_ARTIFACTS.md)), the Keystone relic |
-| `art/sets/icons-conditions` | `condition`, `ground` | 25 catalogue condition kinds plus Sworn, Challenged and the demo Guarded, 7 ground kinds plus Sweets; 16 px variants for stack overlays |
+| `art/sets/icons-conditions` | `condition`, `ground` | 25 catalogue condition kinds plus Sworn, Challenged and the demo Guarded, 7 ground kinds plus Sweets; 16 px variants for stack overlays; the spellbooks' six in `icons-conditions-books` |
 | `art/sets/icons-heroes` | `skill`, `feat`, `vow`, `stat`, `school`, `fallback` | 24 skills, 28 feats, 12 vows ([CONTENT_HEROES.md](../../design/CONTENT_HEROES.md)), the 14 hero-sheet stats (Attack, Defense, Power, Lore; Mana, Movement, Experience, Level, Sight, Morale, Luck, Command, Spellbook, Scroll case), the five school emblems, and one fallback per kind |
 
 Content ids are the catalogue names in kebab case without apostrophes
@@ -203,6 +203,26 @@ this take stays as War Paint's 32 px icon. The three strokes have no black outli
 in every candidate of the recipe; they read at 1x on light and dark and are
 accepted as paint, not an object. Rejected: horned handles (a helmet-like
 pot) and long drips (a leak or a tail at 1x); the other candidates are spares.
+
+## The spellbooks' shared conditions (bead `border_marches-bzc.310`)
+
+Set `art/sets/icons-conditions-books`, the condition recipe with one call at
+32 px (`books-a`) and one at 16 px (`books-a-16`): 2 calls, US$0.162. Six
+conditions that borrowed icons until then
+([MAGIC_V3.md](../../design/MAGIC_V3.md) section 5).
+
+| Id | Frame | Icon | 32 px / 16 px take |
+| --- | --- | --- | --- |
+| `double-blow` | Accord | two steel swords side by side (Sworn's are crossed and tied) | `books-a#1` / `books-a-16#9` |
+| `armoured` | Accord | a steel breastplate with gold trim (Shielded is a round shield) | `books-a#18` / `books-a-16#18` |
+| `enraged` | Storm | an angry red bull with white horns (Fired Up is a burning fist) | `books-a#19` / `books-a-16#27` |
+| `bloodthirsty` | Hush | a red mouth with two long fangs (Leeched is a leech) | `books-a#21` / `books-a-16#35` |
+| `terrified` | Hush | a green screaming face (Shaken is a pale ghost) | `books-a#58` / `books-a-16#51` |
+| `dazed` | Clock | a blue spiral with gold stars (Asleep is a cloud) | `books-a#54` / `books-a-16#38` |
+
+Rejected: a hammer with stars (one blow, and a thin handle at 16 px), a pink
+face with spiral eyes (the spirals are lost at 16 px), a scared mouse (a
+creature, not fear) and a round red angry face (a red ball at 16 px).
 
 ## Naval content (bead `border_marches-bzc.159`)
 

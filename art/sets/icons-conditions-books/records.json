@@ -1,0 +1,848 @@
+{
+  "books-a": {
+    "id": "books-a",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "d2eb9d88-65e0-462d-87fd-119e85050008",
+    "submittedAt": "2026-12-29T04:16:24.479Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-bottom-left.txt",
+          "text": "Light: lit from the bottom left; faces turned to the left are lit, faces turned to the right are in shadow."
+        },
+        {
+          "source": "fragments/class-symbol-32.txt",
+          "text": "Class: one bold chunky symbol sprite for a game menu: a single clear object with a big simple silhouette, a thick single-colour black outline, flat saturated colours with one shadow tone, very few details; it must read at a glance at 32 pixels. It floats alone, centred, filling most of the square, on the empty transparent background: nothing is drawn behind or under it."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: each image shows exactly one of these 10 things, each thing about equally often: (1) a big tilted steel war hammer with two bright yellow impact stars; (2) two short steel swords side by side pointing up, blue grips; (3) a shiny steel breastplate body armour with gold trim and round shoulder plates; (4) the head of an angry bright red bull with white horns and two white puffs of steam from its nose; (5) an angry round bright red face with slanted black eyebrows and clenched white teeth; (6) a wide open red mouth with two long pointed white vampire fangs and one red drop; (7) a pale green screaming face with huge round white eyes, a wide open black mouth and two hands on its cheeks; (8) a small white mouse standing up with huge round scared eyes and both paws on its mouth; (9) a fat blue spiral swirl with three small bright yellow stars around it; (10) a round pink face with white spiral eyes and three yellow stars above it."
+        }
+      ],
+      "image_size": {
+        "width": 32,
+        "height": 32
+      },
+      "no_background": true,
+      "seed": 31001,
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: lit from the bottom left; faces turned to the left are lit, faces turned to the right are in shadow. Class: one bold chunky symbol sprite for a game menu: a single clear object with a big simple silhouette, a thick single-colour black outline, flat saturated colours with one shadow tone, very few details; it must read at a glance at 32 pixels. It floats alone, centred, filling most of the square, on the empty transparent background: nothing is drawn behind or under it. Subject: each image shows exactly one of these 10 things, each thing about equally often: (1) a big tilted steel war hammer with two bright yellow impact stars; (2) two short steel swords side by side pointing up, blue grips; (3) a shiny steel breastplate body armour with gold trim and round shoulder plates; (4) the head of an angry bright red bull with white horns and two white puffs of steam from its nose; (5) an angry round bright red face with slanted black eyebrows and clenched white teeth; (6) a wide open red mouth with two long pointed white vampire fangs and one red drop; (7) a pale green screaming face with huge round white eyes, a wide open black mouth and two hands on its cheeks; (8) a small white mouse standing up with huge round scared eyes and both paws on its mouth; (9) a fat blue spiral swirl with three small bright yellow stars around it; (10) a round pink face with white spiral eyes and three yellow stars above it. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, border, round badge, medallion, button, circular background, square background, ground, pedestal, shadow on the ground, numbers."
+    },
+    "at": "2026-12-29T04:32:50.919Z",
+    "usageUsd": 0.08108604711956448,
+    "candidates": [
+      {
+        "file": "books-a-0.png",
+        "sha256": "dad460f0a45c12f28c2630b19ffc026c8280dee9e7d61288a3cd9804afce1648",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "books-a-1.png",
+        "sha256": "187b9d06bc27c4ff9370e53c2584b496128b140f1c1c9a5560b82ba7856def1c",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "books-a-2.png",
+        "sha256": "cf47b63fc4f5d7dc08b8ff62c5e0dbed7a6a22d3bf12c4e83332ec1a3abd3fcb",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "books-a-3.png",
+        "sha256": "bd314a0518891e567f851ad5adc1d355b4d329db712d050d78c54f6112ae77ae",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "books-a-4.png",
+        "sha256": "c3a6b39303d6829adf7e698a047787b7f5cb4dc6706b984190e7a04b21a10509",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "books-a-5.png",
+        "sha256": "599c8ef37665369cf0129765fc2c1426acb2763c2b111b0f79fca3fd991bcbe0",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "books-a-6.png",
+        "sha256": "374487f8a8860b131acfc9f166721c4e0b2eff66d5a58a1afd3686ce5f4c8158",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "books-a-7.png",
+        "sha256": "fd70981db161677eaf17abb7728ecc1cf6c5ee02165764ed9ff115d7d6d10f99",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "books-a-8.png",
+        "sha256": "7a20c512df145da7c4052819688f2a1ef99cd3af8b0d437f6e3f802086082943",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "books-a-9.png",
+        "sha256": "52a2b13bd42c7ff3b3096feab7aa7d909681059c2223cbaf6f81ecb11a4dfab3",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "books-a-10.png",
+        "sha256": "e1414710da38b9fb53e9da68b42bb32c69bf236b7da65104ad1b189b0d9c8710",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "books-a-11.png",
+        "sha256": "572279f756261f323e32c1d7d55f1f612bad68b11b6d6f9fb375119802449660",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "books-a-12.png",
+        "sha256": "e557e71f7cfc38e3a2d7b8941faf80202f150ad69df4d26b5f868919b2b4dea8",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "books-a-13.png",
+        "sha256": "67eb0fbf3d27121383ce4b954c141ae05deb43c0108c6084364c6f3ed20c9ca4",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "books-a-14.png",
+        "sha256": "5a210a8257043b8044eb6f76da36a37c49b35f51913e3fbfc1b39059332900fa",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "books-a-15.png",
+        "sha256": "39190429f20c509da992ba8103b57d575f763a6fe3c2b14bfdd9232cef1553df",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "books-a-16.png",
+        "sha256": "657ff611aa705371d724e4192dd3f9be01a292ebab833db743cfe3372cec4d9f",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "books-a-17.png",
+        "sha256": "16581153c43ee1fab9b20384077ad8acc99fb0aa8831a262ea70cf51b086f9f9",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "books-a-18.png",
+        "sha256": "5520141849a2ef72723259d0962d61e6352bc28eb9029f8180b8d66b4e4c113c",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "books-a-19.png",
+        "sha256": "fccb2e112a756bf144f05a7b7a9027be984c4dc9acae3aec5ec4cd84ce6453a7",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "books-a-20.png",
+        "sha256": "0bd82ddba2e94d0eb05aebbfca62344681bff22fbf0d20d137426da7a4733340",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "books-a-21.png",
+        "sha256": "57d1ce5f157740c5d900234cce69093adcaed221131edb3e476f763387b8c3a8",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "books-a-22.png",
+        "sha256": "b776fa13982209e559c00399803edf929e28d38c21d8a9a050caf9b97368d4bd",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "books-a-23.png",
+        "sha256": "02572af73297a96b30db00185dbbff3f84603504da65ebc76539a4263d55d007",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "books-a-24.png",
+        "sha256": "fbc4202562c0de37794d9532d6054fdea4ffa2d72c5adca8ad9f5c2fb434709b",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "books-a-25.png",
+        "sha256": "ecd44c39fc7c383e04f99fa9da64785dc7ad0793b3350dfe3baf9f574e3c369a",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "books-a-26.png",
+        "sha256": "b735a10d1b3a344449e6a74ca0801a58d55007c436c926f12b4d67b1dd3988c5",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "books-a-27.png",
+        "sha256": "fc9be989f38462acca92ac50be6af8b6ebd65365e2dd9df711ac81732d13d453",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "books-a-28.png",
+        "sha256": "c25c7a6cf20260935595f03ac82b61cab841143239baa196baaf50cf0053b483",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "books-a-29.png",
+        "sha256": "f66d5f507b1f2bb7f6133d0ef864d6c2d4fab5d0d0bfb3461140435a6b95ecda",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "books-a-30.png",
+        "sha256": "063c924086425ec7e08514412511cb2b834c5656d939cef799d2528fc7f39b77",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "books-a-31.png",
+        "sha256": "792e961bab898fbb34fa64ad36e89148786c6e9b6389c729750af3030e61e9dc",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "books-a-32.png",
+        "sha256": "02e27df8845f827c478d3133cc020f103aba2c56c25a542d547f0ef2dbcddb0d",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "books-a-33.png",
+        "sha256": "a8f39d12725ce9d5b72152f7fd470e3a5316249441be9201552ff724870e86b5",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "books-a-34.png",
+        "sha256": "38aa7851e1c8a18078784ab87e1c46254c30897e54c8219da87c43e48e5aa01c",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "books-a-35.png",
+        "sha256": "21ec3974f6fad34b412a651ffae1ecfe1aa2f228f1ab1e7545ce53bbd395194c",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "books-a-36.png",
+        "sha256": "73ba4ec7856a10e6cafd4e113597535ac54930b62b5b0833ef8bde8e987726d3",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "books-a-37.png",
+        "sha256": "a88d13a7cd1c27b3b1497875c191d76254036ad52d57e322ac214f617053238e",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "books-a-38.png",
+        "sha256": "ebd123b128ef7fca4b55cf14e3c2c263c081dbc8b962626fad98a2527930b40e",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "books-a-39.png",
+        "sha256": "1235df5f889946fc66c0668e977d5215cd17bf762fd9bc2d20d35bd8d1af22b1",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "books-a-40.png",
+        "sha256": "5d679f73e9eebccf89c29fcefcd74f9aa75a3bf3da6ca90a17f320fa64b5a19b",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "books-a-41.png",
+        "sha256": "93cc05e5ec3c2cb08e6581d447af4b3c7ba6e08ab0f040338140ea326330c0cf",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "books-a-42.png",
+        "sha256": "51b7fcda1112967c3dc2d2c9bbe56209d6c5bd0e7ab66d51e72b921970e4b3b1",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "books-a-43.png",
+        "sha256": "54c6e6a7f84b71313a2afbb6a528474119529fad72cdafc029abcdaa0728aaca",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "books-a-44.png",
+        "sha256": "bdc3cc4aa6513a17aff9a69f2f30a289f487b15f2a5b96bdb7110766ec4ef656",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "books-a-45.png",
+        "sha256": "a182910b3ed078f5ab21f7644a9de0f002f5437f70ca13df333664297bdf6e3e",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "books-a-46.png",
+        "sha256": "a24b8e7a686fca38245184b6cd44247447ddf6fc045cf9b9db7df13285e87b3e",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "books-a-47.png",
+        "sha256": "d2bfbbf4287a8c481d1a416393c844a285fb42f0ef2adfb9568a621d44f5ed3e",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "books-a-48.png",
+        "sha256": "50fd58d3efbcf7e0943a1221e2135ab084aad20e977f30aa6f11edbb0ec2d5c1",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "books-a-49.png",
+        "sha256": "2df18cebf3279ca88a7a841d8feb99f0c2bfd08194b2dcac1608c5dae2823794",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "books-a-50.png",
+        "sha256": "4f81cc8b242408e148500fea394244356924a44250f8bacb90311ed9b6edc186",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "books-a-51.png",
+        "sha256": "7a159ee3977059e600a032b908834f039602162822105eb3949c84e01f281142",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "books-a-52.png",
+        "sha256": "8d772b8d97fee1cd7c08d4dad3f4fdf618b9b8069e4d392a04ada10f43a78137",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "books-a-53.png",
+        "sha256": "54c58d65784444939a44434fda6c31023f006bcbfd6f9c65393b4c2a3a3ef78e",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "books-a-54.png",
+        "sha256": "1af5b2bf903f39474a1934a26924b207708bcb50d3b7a44829b9cb37076b41f8",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "books-a-55.png",
+        "sha256": "f29aea4656e0b9c8ca7ee09ed4b8d23bff48d9543800208f2584178154ea3511",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "books-a-56.png",
+        "sha256": "b6d5b64797983c808d437102a0270bbbfdd2801cea6d67af7936125ced9860d6",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "books-a-57.png",
+        "sha256": "e0fc439709a04fdaffc493260967d07c016cbfd322d5923a9e2cd4580de1a349",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "books-a-58.png",
+        "sha256": "d8f358d657c99d8451b74cc7150948fddbae201a81abd30b3bad9e163fa36224",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "books-a-59.png",
+        "sha256": "234ea05bb3d1b7eeae56d798253dec2ee749fdf69c87df6bcc13de169ea8ff15",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "books-a-60.png",
+        "sha256": "8fdd059b302ba1c936cc19104a53aa717d68e02f408b8544298cf838a9993937",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "books-a-61.png",
+        "sha256": "319e02127e69faef1ceeb80dbdfdcf7e8300c83d6809a5acda377c19eb5717b1",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "books-a-62.png",
+        "sha256": "8656f5cf7e3a820c1755930de0318277b018e9f857683c0b36bfece3719121b2",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "file": "books-a-63.png",
+        "sha256": "4cb6f0eaf8f7cdc067a08be6fa8a57e3c9b5c841246f67c6d90ef9d9a926f21b",
+        "width": 32,
+        "height": 32
+      }
+    ]
+  },
+  "books-a-16": {
+    "id": "books-a-16",
+    "status": "DONE",
+    "endpoint": "generate-image-v2",
+    "jobId": "95562417-463c-4668-82c0-7e5feb6c4824",
+    "submittedAt": "2026-12-29T04:32:51.059Z",
+    "request": {
+      "endpoint": "generate-image-v2",
+      "layers": [
+        {
+          "source": "fragments/style.txt",
+          "text": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful."
+        },
+        {
+          "source": "fragments/light-bottom-left.txt",
+          "text": "Light: lit from the bottom left; faces turned to the left are lit, faces turned to the right are in shadow."
+        },
+        {
+          "source": "fragments/class-symbol-16.txt",
+          "text": "Class: one tiny bold symbol sprite for a status marker: a single object with a very big simple silhouette, a thick single-colour black outline, two or three flat saturated colours, no small details; it must read at a glance at 16 pixels. It floats alone, centred, filling the square, on the empty transparent background: nothing is drawn behind or under it."
+        },
+        {
+          "source": "recipe subject",
+          "text": "Subject: each image shows exactly one of these 10 things, each thing about equally often: (1) a steel war hammer with two yellow impact stars; (2) two steel swords side by side pointing up; (3) a steel breastplate with gold trim; (4) an angry red bull head with white horns; (5) an angry red face with clenched white teeth; (6) a red mouth with two long white fangs; (7) a pale green screaming face with huge white eyes and an open black mouth; (8) a white mouse with huge scared eyes; (9) a blue spiral with three yellow stars; (10) a pink face with white spiral eyes and yellow stars above it."
+        }
+      ],
+      "image_size": {
+        "width": 16,
+        "height": 16
+      },
+      "no_background": true,
+      "seed": 31011,
+      "description": "Style: bold chibi pixel art for a playful turn-based strategy board game, a board game come to life: chunky simple shapes, flat colours with one shadow tone, low detail, clean readable silhouette that reads at a glance at small size, slightly silly and cheerful. Light: lit from the bottom left; faces turned to the left are lit, faces turned to the right are in shadow. Class: one tiny bold symbol sprite for a status marker: a single object with a very big simple silhouette, a thick single-colour black outline, two or three flat saturated colours, no small details; it must read at a glance at 16 pixels. It floats alone, centred, filling the square, on the empty transparent background: nothing is drawn behind or under it. Subject: each image shows exactly one of these 10 things, each thing about equally often: (1) a steel war hammer with two yellow impact stars; (2) two steel swords side by side pointing up; (3) a steel breastplate with gold trim; (4) an angry red bull head with white horns; (5) an angry red face with clenched white teeth; (6) a red mouth with two long white fangs; (7) a pale green screaming face with huge white eyes and an open black mouth; (8) a white mouse with huge scared eyes; (9) a blue spiral with three yellow stars; (10) a pink face with white spiral eyes and yellow stars above it. Must not include: photorealism, painterly brushwork, gradients, dithering, blur, thin outline, low-poly 3D, text, letters, frame, UI, cropped subject, border, round badge, medallion, button, circular background, square background, ground, pedestal, shadow on the ground, numbers."
+    },
+    "at": "2026-12-29T04:33:47.806Z",
+    "usageUsd": 0.08055255164040459,
+    "candidates": [
+      {
+        "file": "books-a-16-0.png",
+        "sha256": "1edd6f351346b9b6d9f5eb20dfef0f2965cdf8b5a81d1d64650f6bbdcd1383bf",
+        "width": 16,
+        "height": 16
+      },
+      {
+        "file": "books-a-16-1.png",
+        "sha256": "77b70067ef1daae6d92b99b72dcd7dc10d7158153ebbe77216eaee17491ae334",
+        "width": 16,
+        "height": 16
+      },
+      {
+        "file": "books-a-16-2.png",
+        "sha256": "01fffe53cb4da079e153b352934a6f90763e0d6c7be13bc3627cffb33b7b3d70",
+        "width": 16,
+        "height": 16
+      },
+      {
+        "file": "books-a-16-3.png",
+        "sha256": "2386c0cc1d822a36d53031a68ff9637b9470bb5a03d914427db8ad753f934b4f",
+        "width": 16,
+        "height": 16
+      },
+      {
+        "file": "books-a-16-4.png",
+        "sha256": "a438e7d24f91243cb39012f5dbaf93aa1da5531e4bcd2da409aba17e2a908a24",
+        "width": 16,
+        "height": 16
+      },
+      {
+        "file": "books-a-16-5.png",
+        "sha256": "03cced06a53ade2b9975066afaa4d9aa3ca9346de7e4ed0e5cf0aec6adb3e267",
+        "width": 16,
+        "height": 16
+      },
+      {
+        "file": "books-a-16-6.png",
+        "sha256": "68abe8cdd586860d50d5037ae63d20bafb8c18be79b11a9f23063a9ed6d6012a",
+        "width": 16,
+        "height": 16
+      },
+      {
+        "file": "books-a-16-7.png",
+        "sha256": "2614fdabd68505205f00b30bd1e190a3afe50951ef08aa91a1c9de356178d586",
+        "width": 16,
+        "height": 16
+      },
+      {
+        "file": "books-a-16-8.png",
+        "sha256": "59589dffb94773abb36739597df1acb71821800070e190655caa776dc6dea6b7",
+        "width": 16,
+        "height": 16
+      },
+      {
+        "file": "books-a-16-9.png",
+        "sha256": "79cf8babb89fa6d85ffd71a323d71ef07a09045e79e377e686656a180c4aadbc",
+        "width": 16,
+        "height": 16
+      },
+      {
+        "file": "books-a-16-10.png",
+        "sha256": "b79a952cb2378c57b7ee68f4e1d91c3b3e14f52184df48f2e630e3720a1c1493",
+        "width": 16,
+        "height": 16
+      },
+      {
+        "file": "books-a-16-11.png",
+        "sha256": "16e6030297dec06e1c1d1f0241a00ed22ade8768749f9b0cef697bdb2fb1d1d8",
+        "width": 16,
+        "height": 16
+      },
+      {
+        "file": "books-a-16-12.png",
+        "sha256": "e43a8c634ec681d5b055ebf13ff74c4dc1c0a454573f18da98574c6f57c95f3c",
+        "width": 16,
+        "height": 16
+      },
+      {
+        "file": "books-a-16-13.png",
+        "sha256": "e261b0931a058c3f24dba222896a566df8b22cd3259350c197b0a3cd27a4b73b",
+        "width": 16,
+        "height": 16
+      },
+      {
+        "file": "books-a-16-14.png",
+        "sha256": "55067ace23da691289c099f414e217ebb4e3db0635223b7d82f91baeed1aee85",
+        "width": 16,
+        "height": 16
+      },
+      {
+        "file": "books-a-16-15.png",
+        "sha256": "a4bfa6d7f4884e04349c5a887417aba7719f5375e36bf4a021e75fb7f07899a3",
+        "width": 16,
+        "height": 16
+      },
+      {
+        "file": "books-a-16-16.png",
+        "sha256": "c3ba6ae6f83d4595eceb28d0c9c27efb08bf7df0bd018de270fcfd0785e6bda8",
+        "width": 16,
+        "height": 16
+      },
+      {
+        "file": "books-a-16-17.png",
+        "sha256": "7ee5a28d9e29fbc69a45f18fc49467bf2378f3a49b617acbba66a8664bd87236",
+        "width": 16,
+        "height": 16
+      },
+      {
+        "file": "books-a-16-18.png",
+        "sha256": "f908462ca4005e58dddd4139c36789d6bc5914bf669d8820c69464fca9b68533",
+        "width": 16,
+        "height": 16
+      },
+      {
+        "file": "books-a-16-19.png",
+        "sha256": "436a8f1d1c1d4d7134ad453fd71f66293d9ec3a01f1d8692fc946df423fd4f74",
+        "width": 16,
+        "height": 16
+      },
+      {
+        "file": "books-a-16-20.png",
+        "sha256": "0f8357778698e612ffb47fd1c365fd398424b2b3dc7f634b04c313dd5b63dcd9",
+        "width": 16,
+        "height": 16
+      },
+      {
+        "file": "books-a-16-21.png",
+        "sha256": "4df648b16a0af7566d09bb400a35cc747950d8f447fffceff68d4c211343fc44",
+        "width": 16,
+        "height": 16
+      },
+      {
+        "file": "books-a-16-22.png",
+        "sha256": "40ad5cab09231f439c9b8e3e9b3f10f1282f1d06a31f514caa84cd2f7b672a7f",
+        "width": 16,
+        "height": 16
+      },
+      {
+        "file": "books-a-16-23.png",
+        "sha256": "e03f65dc206fdb95b97ef48ed892479a3ed6b29c2f4a06a1ff41e4a8f2e69fd8",
+        "width": 16,
+        "height": 16
+      },
+      {
+        "file": "books-a-16-24.png",
+        "sha256": "03b710f214b9c116ddeb0e32b47109d8f0da8863a4824cafd817d6e328565360",
+        "width": 16,
+        "height": 16
+      },
+      {
+        "file": "books-a-16-25.png",
+        "sha256": "2ae470e4d4b80d7c398a1407773e48d9ab8d0f865717c12e66bfc2d8d466ec9b",
+        "width": 16,
+        "height": 16
+      },
+      {
+        "file": "books-a-16-26.png",
+        "sha256": "93b88806d673329f6b30eb753b71e5d885ef06f09302fe86acc2408b850745ef",
+        "width": 16,
+        "height": 16
+      },
+      {
+        "file": "books-a-16-27.png",
+        "sha256": "eabbf04919cfe120c7852cbc13c54a14857d735523012aaf3446e8c28bf74c7a",
+        "width": 16,
+        "height": 16
+      },
+      {
+        "file": "books-a-16-28.png",
+        "sha256": "81d19cb17ebe769f34ca9cd8f62774ef20575d192e22ab2b767a8c5702b9bfdb",
+        "width": 16,
+        "height": 16
+      },
+      {
+        "file": "books-a-16-29.png",
+        "sha256": "552add977c2420a8d6be5b92333b47cd33ee3237c4d2c5366b7d2068dabbc9ed",
+        "width": 16,
+        "height": 16
+      },
+      {
+        "file": "books-a-16-30.png",
+        "sha256": "169ef0656819c3fea641e846674750da26e5f5eb980d685721cb8bc18f86ee02",
+        "width": 16,
+        "height": 16
+      },
+      {
+        "file": "books-a-16-31.png",
+        "sha256": "1193e06f82a45fe776b157694be3aa04e2e76bf60981a790feb23cc653eea7bb",
+        "width": 16,
+        "height": 16
+      },
+      {
+        "file": "books-a-16-32.png",
+        "sha256": "9d939c453499c8c37e9bd4addd958d09df47399cf6bf18b82350a0c55ded1aad",
+        "width": 16,
+        "height": 16
+      },
+      {
+        "file": "books-a-16-33.png",
+        "sha256": "5f1794950bb9e885573fedca911e204482aa1b65e54c688e87a71590e6d35fc4",
+        "width": 16,
+        "height": 16
+      },
+      {
+        "file": "books-a-16-34.png",
+        "sha256": "ee42be3b0902c64f8df37374679a19a8d6262fe8efa892299eed2cef5cd40a9b",
+        "width": 16,
+        "height": 16
+      },
+      {
+        "file": "books-a-16-35.png",
+        "sha256": "764235d6c4cf76b6201586b383f7b4109751bc7db073a23bceb80e8fde6f48a3",
+        "width": 16,
+        "height": 16
+      },
+      {
+        "file": "books-a-16-36.png",
+        "sha256": "5cf61fc75decd46214f6b728bf8b7ba5f350af052af96dcb94d73834516bcc5d",
+        "width": 16,
+        "height": 16
+      },
+      {
+        "file": "books-a-16-37.png",
+        "sha256": "17f37029436afe1eca0912bcfbcaa7e6cf02713c105ce69a5917765329fb01ec",
+        "width": 16,
+        "height": 16
+      },
+      {
+        "file": "books-a-16-38.png",
+        "sha256": "e48b65accfdc1e84d291c7996a8e9e44d46235cdc92768ebbe00dcd66614b6dd",
+        "width": 16,
+        "height": 16
+      },
+      {
+        "file": "books-a-16-39.png",
+        "sha256": "57c16ffdee2d39718be21bdafc4a36ea0dc0e7165512ca2071fb14030be073c2",
+        "width": 16,
+        "height": 16
+      },
+      {
+        "file": "books-a-16-40.png",
+        "sha256": "aee4a08643bedd5d6fadceb9cbd61406886bcd36f719cdede33120c82814d15c",
+        "width": 16,
+        "height": 16
+      },
+      {
+        "file": "books-a-16-41.png",
+        "sha256": "7bf5f92f2a7e01dcc1cf57506ac7b44aa78964fa7e3fc353a411b67f898e6b2f",
+        "width": 16,
+        "height": 16
+      },
+      {
+        "file": "books-a-16-42.png",
+        "sha256": "c0941c55e28021f470cb6c79241404b3a2c18329c186eb7a8d3ca8540b8c1fb7",
+        "width": 16,
+        "height": 16
+      },
+      {
+        "file": "books-a-16-43.png",
+        "sha256": "34d8f3a6d65de5d58972d17db25b2b7fe49b68cdd6a9b6496869f9c00ab94f4c",
+        "width": 16,
+        "height": 16
+      },
+      {
+        "file": "books-a-16-44.png",
+        "sha256": "a1b8a105eed801200ea4f37c8662eae8b1b20cf16b2e42209e9d02251cd9ae95",
+        "width": 16,
+        "height": 16
+      },
+      {
+        "file": "books-a-16-45.png",
+        "sha256": "6460f3749078428ea6fce45e1882e437d2c9746ea434d28f884a4c32053e308a",
+        "width": 16,
+        "height": 16
+      },
+      {
+        "file": "books-a-16-46.png",
+        "sha256": "4cf8ee3154d1b1bb323e9df931c9d91252eb80d20400d90b167cff2c6f73508f",
+        "width": 16,
+        "height": 16
+      },
+      {
+        "file": "books-a-16-47.png",
+        "sha256": "5fe441cd930cbd6930defdeceafcc922b9190a16fbd9c2c5e557cb8e806c8861",
+        "width": 16,
+        "height": 16
+      },
+      {
+        "file": "books-a-16-48.png",
+        "sha256": "ef24acbbc2a4e8b365ca8901aed9bc1424601a6655a8a3d58e67fa580ae3c2a8",
+        "width": 16,
+        "height": 16
+      },
+      {
+        "file": "books-a-16-49.png",
+        "sha256": "33edf2b81acbeca7d0b33a62017bcabe7287246f4c82eebf023f85f1f1a2d02e",
+        "width": 16,
+        "height": 16
+      },
+      {
+        "file": "books-a-16-50.png",
+        "sha256": "d995611e27f548f2863c36dcdcec77f2e1bf6bb05214b739e3fffc78da8dc832",
+        "width": 16,
+        "height": 16
+      },
+      {
+        "file": "books-a-16-51.png",
+        "sha256": "8c4c645f14968f0e40961d9a1be91eb8e85c9540867e2b64fd1397d17c551afa",
+        "width": 16,
+        "height": 16
+      },
+      {
+        "file": "books-a-16-52.png",
+        "sha256": "9ad64659358899b50db12ee0b75f7e04d73d8310c8320742524cdeb757dbd5a4",
+        "width": 16,
+        "height": 16
+      },
+      {
+        "file": "books-a-16-53.png",
+        "sha256": "b135ba963a7654fcfda4d3559037f634b3b831bb4a946c2905887eab03c510f1",
+        "width": 16,
+        "height": 16
+      },
+      {
+        "file": "books-a-16-54.png",
+        "sha256": "bfa2fa10ec083068ff9788e011b138d5b45ddeda6439b1f45d02aefbf47bbc42",
+        "width": 16,
+        "height": 16
+      },
+      {
+        "file": "books-a-16-55.png",
+        "sha256": "02acad7db9f11461e480973314a707e29461c7f20038bac41e5e9542c02c573a",
+        "width": 16,
+        "height": 16
+      },
+      {
+        "file": "books-a-16-56.png",
+        "sha256": "2496641bfde988fb9e5ab67e38be00f8cb35b75f695b0774815b94003431cbc5",
+        "width": 16,
+        "height": 16
+      },
+      {
+        "file": "books-a-16-57.png",
+        "sha256": "c3274eb2a228eea4bbe23e7e9a614eb3c629e6f579e9a608c03d9bc04d741ad8",
+        "width": 16,
+        "height": 16
+      },
+      {
+        "file": "books-a-16-58.png",
+        "sha256": "30afccea5a72913e468e1275d148acf715abe643e586d11e3ea1eaa9d4c5dbe3",
+        "width": 16,
+        "height": 16
+      },
+      {
+        "file": "books-a-16-59.png",
+        "sha256": "d974f0b204c4b91ea1520662cc0ea04139d5dede9c0a598816b8da800f4419b7",
+        "width": 16,
+        "height": 16
+      },
+      {
+        "file": "books-a-16-60.png",
+        "sha256": "b4cda62aefe204c8f5447cc30ad52f114f64edb6342b098990c9a51f5d203f03",
+        "width": 16,
+        "height": 16
+      },
+      {
+        "file": "books-a-16-61.png",
+        "sha256": "d857d828a732279e1f935a3d0e9bc5496b89f47b78865b97f84d361694a100bf",
+        "width": 16,
+        "height": 16
+      },
+      {
+        "file": "books-a-16-62.png",
+        "sha256": "94a6cc5d36910196fda0dce61ffcb4304d69889ccf273658a8d0c1ecd6ff6e86",
+        "width": 16,
+        "height": 16
+      },
+      {
+        "file": "books-a-16-63.png",
+        "sha256": "0a4e0921bdf818f4e20f65d078914ef069ff6142eef2e7f31289686f323d0c4d",
+        "width": 16,
+        "height": 16
+      }
+    ]
+  }
+}

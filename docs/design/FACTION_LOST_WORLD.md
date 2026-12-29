@@ -62,9 +62,11 @@ to come; the Lost World wants room to run. What the player looks at is the
 | ------ | ----: | -----: | ----: | ---: | ----: |
 | Weight |     4 |      3 |     0 |    1 |     2 |
 
-- **Magic Guild: five levels**, with the Lost World's own spells always in it
-  ([MAGIC_V3.md](MAGIC_V3.md) section 3; the cap was level 4 until bead
-  bzc.303). The weights above choose the guests; the heaviest school is
+- **Magic Guild: five levels**, with the Lost World's own eight spells always
+  in it (Hot Rock to The Big One, [MAGIC_V3.md](MAGIC_V3.md) section 3; the
+  cap was level 4 until bead bzc.303). They ask for room as the army does:
+  Blood Frenzy lengthens a run, Roar and Tar Pit keep the enemy at the far
+  end of one, and The Big One wants the enemy hit before the lines meet. The weights above choose the guests; the heaviest school is
   Bloom.
 - **Where it sits on the wheel.** `leaningAngle` puts these weights at
   **4.4 degrees**, length 4.75: next to Bloom at the top of the wheel,

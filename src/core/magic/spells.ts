@@ -95,6 +95,11 @@ export interface SpellDef {
   readonly faction?: string;
   /** The roster creature it calls or raises, so the battle loads its art. */
   readonly summons?: CreatureId;
+  /**
+   * It pushes its target (Roar): the forecast says so when the way is
+   * blocked at once and the stack stays where it is.
+   */
+  readonly pushes?: boolean;
   /** Drawn only on naval maps (NAVAL 7.5, bead bzc.154). */
   readonly naval?: boolean;
   /** The scaling number as base + per x P, for display. */
@@ -118,7 +123,7 @@ export interface SpellDef {
   ): string | null;
   /**
    * It hurts the caster's own stacks too, which its target line then says
-   * (Cannon Shot, The Big Red Button; bead bzc.309).
+   * (Cannon Shot, The Big Red Button, The Big One; bead bzc.309).
    */
   readonly hurtsOwn?: true;
   /** Stacks touched, when not the target rule's default. */

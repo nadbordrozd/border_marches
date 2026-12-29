@@ -1231,6 +1231,42 @@
       "school": "accord",
       "polarity": "boon",
       "demo": true
+    },
+    "double-blow": {
+      "name": "Double Blow",
+      "frame": "accord",
+      "school": "accord",
+      "polarity": "boon"
+    },
+    "armoured": {
+      "name": "Armoured",
+      "frame": "accord",
+      "school": "accord",
+      "polarity": "boon"
+    },
+    "enraged": {
+      "name": "Enraged",
+      "frame": "storm",
+      "school": "storm",
+      "polarity": "boon"
+    },
+    "bloodthirsty": {
+      "name": "Bloodthirsty",
+      "frame": "hush",
+      "school": "hush",
+      "polarity": "boon"
+    },
+    "terrified": {
+      "name": "Terrified",
+      "frame": "hush",
+      "school": "hush",
+      "polarity": "bane"
+    },
+    "dazed": {
+      "name": "Dazed",
+      "frame": "clock",
+      "school": "clock",
+      "polarity": "bane"
     }
   },
   "ground": {

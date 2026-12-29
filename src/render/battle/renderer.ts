@@ -29,7 +29,9 @@ import {
   CHIP_DX,
   CHIP_DY,
   CHIP_H,
+  INTENT_H,
   badgeRects,
+  besideBadges,
   visibleLinks,
 } from "./grammar-view.ts";
 import type { GroundMark } from "./grammar-view.ts";
@@ -1090,6 +1092,9 @@ function drawIntents(ctx: CanvasRenderingContext2D, scene: Scene): void {
   ctx.font = "bold 10px Verdana, Geneva, sans-serif";
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
+  const badges = [...scene.units.values()]
+    .filter((u) => u.visible && u.count > 0)
+    .map((u) => badgeRects(u, u.pips));
   for (const it of scene.intents) {
     const u = scene.units.get(it.stackId);
     if (!u || !u.visible) continue;
@@ -1106,13 +1111,13 @@ function drawIntents(ctx: CanvasRenderingContext2D, scene: Scene): void {
       ctx.restore();
     }
     const w = Math.ceil(ctx.measureText(it.text).width) + 10;
-    const x = Math.round(overField(u.x, w) - w / 2);
     const y = Math.round(u.y - 74);
+    const x = besideBadges(Math.round(overField(u.x, w) - w / 2), y, w, badges);
     ctx.fillStyle = "rgba(40, 12, 10, 0.86)";
     ctx.strokeStyle = "#ff8a6a";
     ctx.lineWidth = 1;
     ctx.beginPath();
-    ctx.roundRect(x, y, w, 14, 3);
+    ctx.roundRect(x, y, w, INTENT_H, 3);
     ctx.fill();
     ctx.stroke();
     ctx.fillStyle = "#ffe0d6";

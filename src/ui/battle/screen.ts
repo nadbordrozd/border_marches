@@ -1455,11 +1455,17 @@ class BattleScreen {
       const c = hexToStage(modeTip.hex);
       const above = this.toWrap({ x: c.x, y: c.y - 62 });
       const below = this.toWrap({ x: c.x, y: c.y + 40 });
-      let flip = above.y - this.tip.offsetHeight < 2;
-      const beside = flip ? null : this.besideStrip(above);
-      if (beside === null) flip = true;
-      this.tip.classList.toggle("bm-below", flip);
-      const p = beside ?? below;
+      // Never past the sides (bead bzc.310), and beside or below the cast
+      // strip when that would lie over it: a forecast is read whole.
+      const half = this.tip.offsetWidth / 2;
+      const room = this.stageWrap.clientWidth;
+      const x = Math.max(half + 4, Math.min(above.x, room - half - 4));
+      const beside =
+        above.y - this.tip.offsetHeight < 2
+          ? null
+          : this.besideStrip({ x, y: above.y });
+      this.tip.classList.toggle("bm-below", beside === null);
+      const p = beside ?? { x, y: below.y };
       this.tip.style.left = `${Math.round(p.x)}px`;
       this.tip.style.top = `${Math.round(p.y)}px`;
       return;

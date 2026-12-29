@@ -2338,6 +2338,22 @@ function sideValue(state: BattleState, side: BattleSide): number {
 // ---------------------------------------------------------------------------
 // Candidates
 
+/**
+ * A hero act that ends the battle at the price of more of its own army than
+ * the enemy has left (The Big One, MAGIC_V3.md, on the last few of them in
+ * the middle of one's own): a won battle counts above everything, so the
+ * price is weighed here. The stacks finish such an enemy for less.
+ */
+function wastefulWin(
+  before: BattleState,
+  after: BattleState,
+  me: BattleSide,
+): boolean {
+  if (after.winner !== me) return false;
+  const paid = sideValue(before, me) - sideValue(after, me);
+  return paid > 0 && paid > sideValue(before, enemySide(me));
+}
+
 /** A state with one stack placed on another hex (cheap move estimate). */
 function placed(state: BattleState, id: string, hex: Hex): BattleState {
   return {
@@ -3042,6 +3058,7 @@ export function chooseAiAction(
   let stackGain: number | null = null;
   let pick: { action: BattleAction; margin: number } | null = null;
   for (const { o } of heroes) {
+    if (wastefulWin(state, o.after, self.side)) continue;
     let value = o.value;
     if (o.after.winner === null && o.after.activeStackId === self.id) {
       if (lim.heroFollowUp) {

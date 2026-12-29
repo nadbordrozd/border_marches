@@ -19,11 +19,19 @@ import {
   spellAreaHexes,
   stepPrompt,
 } from "../../../src/ui/battle/magic.ts";
+import { stackInfo } from "../../../src/ui/battle/info.ts";
 import {
   lineEnd,
   spellTargetKind,
 } from "../../../src/ui/battle/spell-targets.ts";
-import { S, battle, cast, withConditions } from "../../core/magic/helpers.ts";
+import {
+  H,
+  S,
+  battle,
+  cast,
+  stack,
+  withConditions,
+} from "../../core/magic/helpers.ts";
 
 const field = (magic = {}) =>
   battle({
@@ -161,6 +169,81 @@ describe("the cast preview", () => {
     );
     expect(p.summary).toContain("Seedling ×10 join the battle");
   });
+
+  // Bead bzc.310: what the forecast of the strongest spells must not hide.
+  it("names the fallen stacks a spell brings back, first", () => {
+    const s0 = field();
+    const s = {
+      ...s0,
+      stacks: s0.stacks.map((x) =>
+        x.id === "a1"
+          ? { ...x, count: 0 }
+          : x.id === "a0"
+            ? { ...x, count: 4 }
+            : x,
+      ),
+    };
+    const p = castPreview(
+      s,
+      castAction(s, { id: "miracle-at-dawn", source: "page" }, []),
+    );
+    expect(p.summary).toEqual([
+      "Pikeman ×10 come back from the dead",
+      "Leader: +60 HP, 6 back",
+    ]);
+  });
+
+  const bigOne = () => {
+    const s = battle({
+      mine: [
+        { hex: { col: 1, row: 5 } },
+        { hex: { col: 7, row: 5 }, count: 40 },
+      ],
+      theirs: [
+        { hex: { col: 8, row: 5 }, count: 40 },
+        { hex: { col: 9, row: 5 }, count: 40 },
+      ],
+    });
+    return {
+      s,
+      action: castAction(s, { id: "the-big-one", source: "page" }, [H(8, 5)]),
+    };
+  };
+
+  it("says first what a spell does to the caster's own, then the fire", () => {
+    const { s, action } = bigOne();
+    expect(castPreview(s, action).summary).toEqual([
+      "Your Pikeman: −252 HP, 25 killed",
+      "The ground burns for 2 rounds: 27 damage a turn",
+      "Pikeman: −252 HP, 25 killed",
+      "Pikeman: −252 HP, 25 killed",
+    ]);
+  });
+
+  it("a stack's card names the fire it stands in", () => {
+    const { s, action } = bigOne();
+    const after = applyAction(s, action).state;
+    expect(stackInfo(after, stack(after, "d0")).statuses[0]).toBe(
+      "Stands in Fire (2 rounds left): Fire: 27 Harm to a stack that enters or starts its turn here.",
+    );
+    expect(stackInfo(after, stack(after, "a0")).statuses[0]).not.toMatch(
+      /Fire/,
+    );
+  });
+
+  it("says when a push has nowhere to go", () => {
+    const roar = (s: ReturnType<typeof field>) =>
+      castPreview(s, castAction(s, { id: "roar", source: "page" }, [S("d0")]))
+        .summary;
+    expect(roar(field())).toEqual(["Pikeman: pushed 3 hexes, +Terrified"]);
+    const held = battle({
+      mine: [{ hex: { col: 1, row: 5 } }],
+      theirs: [{ hex: { col: 8, row: 5 } }, { hex: { col: 9, row: 5 } }],
+    });
+    expect(roar(held)).toEqual([
+      "Pikeman: +Terrified, not pushed: the way is blocked",
+    ]);
+  });
 });
 
 describe("the forecast says what a cast costs you (bzc.309)", () => {
@@ -223,6 +306,7 @@ describe("the forecast says what a cast costs you (bzc.309)", () => {
       "Every stack, yours too (no aiming)",
     );
     expect(spellTargetKind("cannon-shot")?.label).toMatch(/your stacks too$/);
+    expect(spellTargetKind("the-big-one")?.label).toMatch(/your stacks too$/);
     expect(spellTargetKind("gumball-hail")?.label).toBe(
       "Every enemy stack (no aiming)",
     );

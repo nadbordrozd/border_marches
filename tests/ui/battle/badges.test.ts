@@ -19,6 +19,7 @@ import {
   badgeAt,
   badgeRects,
   badgeRow,
+  besideBadges,
   pipOf,
   visibleLinks,
 } from "../../../src/render/battle/grammar-view.ts";
@@ -155,5 +156,26 @@ describe("condition badges (UI2-04)", () => {
     expect(visibleLinks(links, "d1", "d0")).toEqual([links[0]]);
     expect(visibleLinks(links, "a2", "a0")).toEqual(links);
     expect(visibleLinks(links, "d1", "a3")).toEqual([]);
+  });
+
+  it("an intent label moves off the badges of the stack above (bzc.310)", () => {
+    // A stack two rows up, 96 px higher, with one condition.
+    const row = badgeRects({ x: 400, y: 104 }, [
+      pip("burning", { bane: true }),
+    ]);
+    const [r] = row;
+    const y = 200 - 74;
+    // Centred over the stack below it would lie on the badge.
+    expect(besideBadges(381, y, 38, [row])).toBe(r!.x - 38 - 3);
+    // At the field's edge it goes to the right of the badge.
+    expect(
+      besideBadges(10, y, 38, [
+        badgeRects({ x: 20, y: 104 }, [pip("burning")]),
+      ]),
+    ).toBe(20 + CHIP_DX + BADGE_SIZE + 3);
+    // Nowhere near one, or with none about, it stays.
+    expect(besideBadges(200, y, 38, [row])).toBe(200);
+    expect(besideBadges(381, y + 60, 38, [row])).toBe(381);
+    expect(besideBadges(381, y, 38, [[]])).toBe(381);
   });
 });

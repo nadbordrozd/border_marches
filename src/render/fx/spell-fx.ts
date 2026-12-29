@@ -96,6 +96,15 @@ export const SPELL_FX: Readonly<Record<string, SpellFx>> = {
   reinforcements: { shape: "summon" },
   "shining-armour": { shape: "wave" },
   "miracle-at-dawn": { shape: "wave" },
+  // The Lost World's own spells (MAGIC_V3.md, bead bzc.310).
+  "hot-rock": { shape: "bolt", element: "fire" },
+  "thick-hide": { shape: "touch" },
+  "call-the-pack": { shape: "summon" },
+  roar: { shape: "bolt", element: "wind" },
+  "blood-frenzy": { shape: "touch", element: "fire" },
+  "tar-pit": { shape: "burst" },
+  trample: { shape: "burst", element: "wind" },
+  "the-big-one": { shape: "burst", element: "fire" },
   // The Candy Kingdom's own spells (MAGIC_V3.md, bead bzc.309).
   "sugar-rush": { shape: "touch" },
   "sticky-toffee": { shape: "bolt" },

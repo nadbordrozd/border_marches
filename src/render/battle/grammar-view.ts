@@ -154,6 +154,33 @@ export function badgeRects(
   return out;
 }
 
+/** The height of an enemy intent label (renderer.ts). */
+export const INTENT_H = 14;
+
+/**
+ * Where an intent label goes: it hangs over a stack's head, right where the
+ * condition badges of a stack two rows up are, so it moves left of a badge
+ * row it would cover (right of it at the field's edge; bead bzc.310).
+ */
+export function besideBadges(
+  x: number,
+  y: number,
+  w: number,
+  rows: readonly (readonly BadgeRect[])[],
+): number {
+  for (const row of rows) {
+    const first = row[0];
+    const last = row[row.length - 1];
+    if (first === undefined || last === undefined) continue;
+    const end = last.x + last.w;
+    if (y >= first.y + first.h + 1 || y + INTENT_H <= first.y - 1) continue;
+    if (x >= end + 1 || x + w <= first.x - 1) continue;
+    const left = first.x - w - 3;
+    return left >= 0 ? left : end + 3;
+  }
+  return x;
+}
+
 /** The stack whose badge row is under `p`, if any (the last drawn wins). */
 export function badgeAt(
   units: Iterable<{

@@ -638,16 +638,10 @@ export const SPELL_ICON_ALIASES: Readonly<Record<string, SpellIconAlias>> = {};
 /**
  * Conditions of the factions' spellbooks (MAGIC_V3.md) that borrow the icon
  * of the condition nearest in meaning until they have one of their own: an
- * icon in the catalogue under the condition's id is taken first.
+ * icon in the catalogue under the condition's id is taken first. The six
+ * shared ones have their own since bead bzc.310.
  */
-export const CONDITION_ICON_ALIASES: Readonly<Record<string, string>> = {
-  "double-blow": "lucky",
-  armoured: "shielded",
-  enraged: "fired-up",
-  bloodthirsty: "leeched",
-  terrified: "shaken",
-  dazed: "asleep",
-};
+export const CONDITION_ICON_ALIASES: Readonly<Record<string, string>> = {};
 
 export interface IconRef {
   readonly kind: IconKind;

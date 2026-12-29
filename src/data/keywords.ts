@@ -695,6 +695,7 @@ export const NAMES: readonly string[] = [
   "Drill Sergeant",
   "Drill Yard",
   "Hold the Line",
+  "Hot Rock",
   "Hush Now",
   "Long Echo",
   "Loose Scroll",
