@@ -287,11 +287,12 @@ describe("statusLine", () => {
   it("enemy turn, auto-combat, animation and the end", () => {
     const s = { ...field(), activeStackId: "d0" };
     expect(statusLine(s, { kind: "enemy" })).toEqual({
-      text: "Enemy turn: Orc Brutes ×19",
+      // How to skip, on the enemy's turns too (bead bzc.299).
+      text: "Enemy turn: Orc Brutes ×19 · click or Space skips the animation",
       tone: "enemy",
     });
     expect(statusLine(field(), { kind: "auto" }).text).toBe(
-      "Auto-combat plays your side: Raptors ×7 (A takes over)",
+      "Auto-combat plays your side: Raptors ×7 (A takes over) · click or Space skips the animation",
     );
     expect(statusLine(field(), { kind: "busy" }).text).toBe(
       "Wait for the animation (click or Space skips it)",

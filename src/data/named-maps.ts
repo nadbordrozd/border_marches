@@ -214,8 +214,9 @@ export interface SeatLock {
 export interface NamedMapDef {
   id: string;
   name: string;
-  /** One paragraph for the setup screen; starts by colour, as any faction
-   * may play them. */
+  /** A short paragraph for the setup screen, up to 330 characters so that it
+   * shows whole on a 1024x768 tablet; starts by colour, as any faction may
+   * play them. */
   intro: string;
   size: MapSize;
   players: PlayerCount;
@@ -247,7 +248,7 @@ const KEEPERS_TOLL: NamedMapDef = {
   id: "keepers-toll",
   name: "The Keepers' Toll",
   intro:
-    "Two castaway lords wake on either side of a drowned crater, one in the north-west jungle and one in the south-east meadows. Between them squats the Warlord's Hold, ringed by tin titans still walking the Keepers' old patrols. Inside its walls a keymaster sells the red key that opens the toll gate at Tollbridge, and behind that gate waits the last Keepers' Vault. South of the Hold, in a cleft held by something far worse than tin, lies a Pinch of Sand from the Hourglass with No Bottom. Every valley between is crowded with mines, shrines and strays for hire. Victory: be the last lord standing.",
+    "Two castaway lords wake on either side of a drowned crater. Between them squats the Warlord's Hold, ringed by tin titans, where a keymaster sells the red key. Behind the toll gate it opens waits the last Keepers' Vault, and to the south something far worse than tin guards a Pinch of Sand. Victory: be the last lord standing.",
   size: "SM",
   players: 2,
   seed: 23,
@@ -557,7 +558,7 @@ const HOURGLASS_MARCHES: NamedMapDef = {
   id: "hourglass-marches",
   name: "The Hourglass Marches",
   intro:
-    "Three castaway courts land on the Marches in the same week: Red in the southern jungle, Blue in the north-western meadows and Green on the eastern steppe. The Hourglass with No Bottom landed with them and broke in three. A seer in the Hold's ring will trade the Upper Bulb for a deed done; a beanstalk giant sits on a Pinch of Sand in the cleft south of the Hold; and the Lower Bulb waits in a Keepers' Vault in the northern hills, behind blue gates whose key the keymaster sells beside the Hold. Assemble the Hourglass and time stops for your army alone. Victory: be the last court standing.",
+    "Three castaway courts land on the Marches, and the Hourglass with No Bottom lands with them, broken in three. A seer trades one part for a deed done, a beanstalk giant sits on another and a Keepers' Vault holds the last. Put it together and time stops for your army alone. Victory: be the last court standing.",
   size: "M",
   players: 3,
   seed: 92,
@@ -1183,7 +1184,7 @@ const NINEFOLD_LANDFALL: NamedMapDef = {
   id: "ninefold-landfall",
   name: "The Ninefold Landfall",
   intro:
-    "Nine worlds sank on the same night and landed here together, stitched into one patchwork shore: meadow, jungle and steppe, red badlands and grey waste, a frozen north, a field of lava, a desert round an oasis lake, and the sea. Three courts wake among them: Red in the south-eastern jungle, Blue in the western meadows and Green on the northern steppe. One drowned world buried its giant with the Second Left Glove, and the landing tore it in three: the Thumb lies with a king in the Pyramid beside the oasis, the Lining in the Frost Giant's Barrow under the northern snow, and the Odd Cufflink under four tyrant lizards at the bottom of the lava fields. Between them wait the Sphinx and her riddles, the Sun Temple, the Aurora Spire, the walruses' rookery and more treasure than any one world ever held. Victory: be the last court standing.",
+    "Nine worlds sank on one night and landed here together: meadow, jungle, steppe, badlands, waste, snow, lava, desert and sea. The Second Left Glove tore in three on the way down. Look for it in the Pyramid, the Frost Giant's Barrow and the lava fields. Victory: be the last court standing.",
   size: "M",
   players: 3,
   seed: 4354,
@@ -1960,7 +1961,7 @@ const CARTOGRAPHERS_FOLLY: NamedMapDef = {
   id: "cartographers-folly",
   name: "The Cartographer's Folly",
   intro:
-    "The Royal Cartographer was told to draw every land of the world on one sheet. Short of vellum and of time, he drew them all side by side, and the world, not daring to contradict a royal map, moved to match. Red wakes in the north-eastern jungle and Blue in the south-western meadows, with every land between them: steppe and red badlands, the grey waste, a frozen west, a desert round twin oasis lakes, a field of lava, the Candy Kingdom's sugar meadow on the northern shore, a swamp in the south, and the sea. Each land keeps its own wonders: the Pyramid and the Sphinx, the Frost Giant's Barrow and the Aurora Spire, the Infernal Forge and the Brimstone Pit, the Gingerbread Cottage and the Sugar Fountain, the Drowned Temple and the Witch's Hut. Three neutral towns of the Restless, the Realm and the Candy Kingdom wait to be taken, and the Warlord's Hold sits where the ink was spilled. Victory: be the last court standing.",
+    "Short of vellum, the Royal Cartographer drew every land of the world side by side, and the world moved to match. Red wakes in the north-eastern jungle, Blue in the south-western meadows. Three neutral towns wait to be taken, and the Warlord's Hold sits where the ink was spilled. Victory: be the last court standing.",
   size: "M",
   players: 2,
   seed: 2853,
@@ -2172,7 +2173,7 @@ const SALTGLASS_ISLES: NamedMapDef = {
   id: "saltglass-isles",
   name: "The Saltglass Isles",
   intro:
-    "A bright sea strewn with sea glass, and eight islands round a ninth. Red wakes in the north-west and Blue in the south-east, each with a harbour and a boat at the dock. Round them lie a pirate island, a reef island where sirens sing, a jungle, a lighthouse town with a shipwright, a snowy islet with walruses and a swamp with a ferry of its own. A current runs clockwise round the islands, and three wrecks rot in the south-western graveyard. In the middle sits the Warlord's Hold, reached by ship only past a Kraken, or on lily pads from the swamp. Victory: be the last lord standing.",
+    "A bright sea strewn with sea glass, and eight islands round a ninth. Red wakes in the north-west and Blue in the south-east, each with a boat at the dock. In the middle sits the Warlord's Hold, reached by ship past a Kraken or on lily pads from the swamp. Victory: be the last lord standing.",
   size: "M",
   players: 2,
   seed: 3174,
@@ -2992,7 +2993,7 @@ const TENFOLD_SHORE: NamedMapDef = {
   id: "tenfold-shore",
   name: "The Tenfold Shore",
   intro:
-    "Ten lands on one great shore, with the sea along the south and both sides: snow, ash and lava in the north, a desert crossroads in the middle, meadows, steppe, badlands, swamp, jungle and frosting round it. Red wakes in the western meadows, Blue on the eastern steppe and Green in the southern jungle, each with a harbour on the water. The Warlord's Hold squats in the northern wastes. Out in the southern sea lie Parrot Cay and Cinder Isle, each hoarding a sea treasure. Victory: be the last lord standing.",
+    "Ten lands on one great shore: snow, ash and lava in the north, a desert crossroads in the middle, the sea on three sides. Each of three courts has a harbour. The Warlord's Hold squats in the northern wastes, and two isles in the south each hoard a sea treasure. Victory: be the last lord standing.",
   size: "L",
   players: 3,
   seed: 5007,
@@ -3639,7 +3640,7 @@ const QUARTERED_CROWN: NamedMapDef = {
   id: "quartered-crown",
   name: "The Quartered Crown",
   intro:
-    "One great land quartered among four lords, with the sea all round it. Red wakes in the northern meadows, Blue in the eastern badlands, Green in the southern jungle and Purple in the western wastes, each with a harbour on the water. Four long headlands reach out between them, with a neutral town on each: Emberholm in the lava, Brittle Harbour on the frosting, Fernmouth in the swamp and Rimewatch in the snow. Every road inland crosses steppe, meadow or jungle to the desert at the heart of the Crown, where the Warlord's Hold squats. Eight isles lie in the gulfs between the headlands, each with a prize, and two with towns of their own: Gallowmere in the north and Scrapjaw in the south. Victory: be the last lord standing.",
+    "One great land quartered among four lords, with the sea all round it. Four headlands reach out between them, a neutral town on each, and every road inland meets at the Warlord's Hold in the desert. Eight isles lie in the gulfs, each with a prize and two with towns. Victory: be the last lord standing.",
   size: "L",
   players: 4,
   seed: 37,

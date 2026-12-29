@@ -52,7 +52,11 @@ export function namedMapStarts(
   def: NamedMapDef,
   state: GameState = posterGame(def),
 ): PosterStarts {
-  if (def.demo !== undefined) return [];
+  return def.demo === undefined ? startsOf(state) : [];
+}
+
+/** The middle of every player's towns, in percent of the map. */
+export function startsOf(state: GameState): PosterStarts {
   const { map } = state;
   const percent = (sum: number, cells: number, side: number): number =>
     Math.round((1000 * (sum / cells + 0.5)) / side) / 10;

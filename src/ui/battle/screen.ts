@@ -178,7 +178,12 @@ import { isLegalAction, isStanding, pieceAt } from "../../core/battle/index.ts";
 import type { SiegePieceId } from "../../core/battle/index.ts";
 import { DeployPhase } from "./deploy.ts";
 import type { ActionIcon, BarAction, BarContext } from "./actions.ts";
-import { renderActPanel, renderActionBar, showActionTip } from "./actionbar.ts";
+import {
+  actionIcon,
+  renderActPanel,
+  renderActionBar,
+  showActionTip,
+} from "./actionbar.ts";
 import {
   BATTLE_TOUCH,
   BATTLE_TOUCH_BUTTONS,
@@ -826,8 +831,9 @@ class BattleScreen {
   ): Promise<void> {
     this.animating = true;
     this.refreshButtons();
-    // At once, not at the first logged blow: how to skip it (bzc.288).
-    this.renderPanel();
+    // At once, not at the first logged blow: the action's forecast goes
+    // (bead bzc.299) and the status line says how to skip (bzc.288).
+    this.updateHover();
     await this.animator.play(events, before, after, action);
     this.animating = false;
     syncScene(this.scene, after);
@@ -2009,7 +2015,7 @@ class BattleScreen {
       el("div", "bm-cast-name", "Catapult"),
       el("div", "bm-dim", "· siege engine, aimed for free"),
     );
-    head.append(el("span", "bm-act-glyph", "◎"), title);
+    head.append(actionIcon({ drawn: "catapult" }), title);
     box.append(
       head,
       el(
@@ -2376,7 +2382,7 @@ class BattleScreen {
       (x) => (abilityDef(x).walkAfterAttack ?? 0) > 0,
     );
     const def = id ? abilityDef(id) : null;
-    const icon: ActionIcon = { glyph: "↺" };
+    const icon: ActionIcon = { icon: "stat", id: "movement" };
     this.castBox.classList.remove("bm-cast-strip");
     renderActPanel(
       this.castBox,
@@ -2946,6 +2952,8 @@ class BattleScreen {
     this.cancelCast();
     this.cancelAim();
     this.cancelAfter();
+    // One mode at a time: B while the catapult is aimed (bead bzc.299).
+    this.cancelCatapult();
     const side = heroSideNow(this.state, this.playerSides);
     // Pages with nothing to aim at are greyed with the reason (bzc.47).
     const pages = side
@@ -3152,6 +3160,7 @@ class BattleScreen {
   private startCast(entry: BookEntry): void {
     this.closeBook(true);
     this.aiming = null;
+    this.clearCatapult();
     this.afterStep = null;
     this.tapConfirm.reset();
     // A spell with no target casts on the pick (bead bzc.234).

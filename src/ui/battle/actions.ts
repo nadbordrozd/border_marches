@@ -49,12 +49,14 @@ import {
 } from "./spell-targets.ts";
 import { anyTarget, canHearten, startMode } from "./targeting.ts";
 import type { ModeKind } from "./targeting.ts";
+import type { DrawnIcon } from "./bar-icons.ts";
 import { catapultBarAction } from "./siege-ui.ts";
 
 export type ActionGroup = "stack" | "hero" | "siege" | "turn";
 
 export type ActionIcon =
-  { readonly icon: IconKind; readonly id: string } | { readonly glyph: string };
+  | { readonly icon: IconKind; readonly id: string }
+  | { readonly drawn: DrawnIcon };
 
 export type ActionState =
   /** Can be used now. */
@@ -478,7 +480,7 @@ function turnActions(
       group: "turn",
       label: "Wait",
       hotkey: "W",
-      icon: { glyph: "⧗" },
+      icon: { drawn: "wait" },
       rule: "Act again later this round, after every stack that has not acted (slowest waiting stack first).",
       usage: "Once per round",
       state: waitReason === null ? "ready" : "blocked",
@@ -502,7 +504,7 @@ function turnActions(
       group: "turn",
       label: "Undo",
       hotkey: "U",
-      icon: { glyph: "↶" },
+      icon: { drawn: "undo" },
       rule: "Take back your last action this round. Never across a round start, and never past an enemy hero's decision.",
       usage: "This round only",
       state: ctx.playerTurn && ctx.canUndo ? "ready" : "blocked",

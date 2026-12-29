@@ -1377,19 +1377,16 @@
   border-radius: 3px;
 }
 
-.bm-act-glyph {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  box-sizing: border-box;
+.bm-act-drawn {
+  flex: none;
   width: 32px;
   height: 32px;
-  font-size: 20px;
-  line-height: 1;
-  color: #ffe9a8;
   background: #241a0f;
-  border: 1px solid #6b5228;
-  border-radius: 4px;
+  border-radius: 3px;
+}
+
+.bm-act-drawn > svg {
+  display: block;
 }
 
 .bm-act .gm-icon.bm-act-icon,

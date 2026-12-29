@@ -238,6 +238,10 @@ describe("withoutKeys (bead bzc.286)", () => {
       "; Steam 3 is full, so Defend only defends",
     ],
     [
+      "Enemy turn: Ogres ×19 · click or Space skips the animation",
+      "Enemy turn: Ogres ×19 · click skips the animation",
+    ],
+    [
       "Auto-combat plays your side (A takes over)",
       "Auto-combat plays your side (tap Auto to take over)",
     ],

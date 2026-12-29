@@ -267,7 +267,7 @@ export function catapultBarAction(
     label: "Catapult",
     short: "Catapult",
     hotkey: CATAPULT_KEY,
-    icon: { glyph: "◎" },
+    icon: { drawn: "catapult" },
     rule: `Choose what your catapult throws at. At every round start it throws one stone at a standing wall piece or the gate: ${SIEGE_CATAPULT_HIT_PERCENT}% to hit, 1 HP a hit, and a piece at 0 HP falls to rubble. Left to itself it takes the gate first, then the wall nearest your strongest walker.`,
     usage:
       "Free: the turn goes on. The aim holds until that piece falls. Click a piece on the field, or ↑ ↓ and Enter; 0 for automatic.",

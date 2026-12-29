@@ -1104,6 +1104,8 @@ class GameScreen {
   }
 
   private renderTownPanel(): void {
+    const scrolled =
+      this.townPanel.querySelector(".gm-town-list")?.scrollTop ?? 0;
     this.townPanel.replaceChildren();
     const towns = this.ownTowns();
     const buildable = new Set(buildableTowns(this.state, this.human));
@@ -1154,6 +1156,16 @@ class GameScreen {
       );
       setTip(b, () => this.townTip(id));
       list.append(b);
+    });
+    // More towns than the panel shows: the list fades at its foot.
+    const markMore = (): void => {
+      const below = list.scrollHeight - list.scrollTop - list.clientHeight;
+      list.classList.toggle("gm-more-below", below > 1);
+    };
+    list.addEventListener("scroll", markMore, { passive: true });
+    requestAnimationFrame(() => {
+      list.scrollTop = scrolled;
+      markMore();
     });
     const player = this.player();
     this.townPanel.append(

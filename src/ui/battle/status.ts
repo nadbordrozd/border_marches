@@ -381,6 +381,9 @@ function actLine(a: ActStatus): StatusLine {
   };
 }
 
+/** How to skip what plays while the player has no order to give (bzc.299). */
+const SKIP_HINT = " · click or Space skips the animation";
+
 /** The status line for the screen's mode. */
 export function statusLine(state: BattleState, mode: StatusMode): StatusLine {
   const a = activeStack(state);
@@ -389,12 +392,12 @@ export function statusLine(state: BattleState, mode: StatusMode): StatusLine {
       return { text: "The battle is over.", tone: "idle" };
     case "enemy":
       return {
-        text: a ? `Enemy turn: ${stackLabel(state, a.id)}` : "Enemy turn",
+        text: `Enemy turn${a ? `: ${stackLabel(state, a.id)}` : ""}${SKIP_HINT}`,
         tone: "enemy",
       };
     case "auto":
       return {
-        text: `Auto-combat plays your side${a ? `: ${stackLabel(state, a.id)}` : ""} (A takes over)`,
+        text: `Auto-combat plays your side${a ? `: ${stackLabel(state, a.id)}` : ""} (A takes over)${SKIP_HINT}`,
         tone: "enemy",
       };
     case "busy":

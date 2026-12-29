@@ -28,6 +28,7 @@ import {
   waterFor,
   writeWaterSetting,
 } from "../../src/ui/app.ts";
+import { randomMap, randomMapPicture } from "../../src/ui/random-map.ts";
 import { readSave, saveGame } from "../../src/ui/save.ts";
 import { factionShowcase } from "../../src/ui/seat-row.ts";
 import { WATER_MODES } from "../../src/core/map/generate.ts";
@@ -169,6 +170,35 @@ describe(
       expect(mine).toHaveLength(2);
       for (const t of mine) expect(t.buildings).toContain(HARBOUR_SHIPYARD);
       expect((isles.ships ?? []).length).toBeGreaterThanOrEqual(2);
+    });
+  },
+);
+
+describe(
+  "a random map's picture (bead bzc.300)",
+  { timeout: HEAVY_TIMEOUT },
+  () => {
+    it.each([
+      { seed: 5, size: "S", players: 3, water: "none" },
+      { seed: 9, size: "M", players: 2, water: "islands" },
+    ] as const)("is the map the game makes: %o", (choice) => {
+      const picture = randomMapPicture(choice);
+      const game = createGame({ ...choice, faction: "humans" });
+      expect(JSON.stringify(randomMap(choice))).toBe(JSON.stringify(game.map));
+      const { width, height } = game.map;
+      expect([picture.width, picture.height]).toEqual([width, height]);
+      expect(picture.pixels).toHaveLength(width * height * 4);
+      // One start a seat, on that seat's own town.
+      expect(picture.starts).toHaveLength(choice.players);
+      picture.starts.forEach((towns, seat) => {
+        expect(towns).toHaveLength(1);
+        const town = game.map.objects.find(
+          (o) => o.kind === "town" && game.towns[o.id]?.owner === seat,
+        );
+        const [x = 0, y = 0] = towns[0] ?? [];
+        expect(Math.abs((x / 100) * width - (town?.x ?? 0))).toBeLessThan(3);
+        expect(Math.abs((y / 100) * height - (town?.y ?? 0))).toBeLessThan(3);
+      });
     });
   },
 );

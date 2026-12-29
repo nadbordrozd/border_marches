@@ -24,7 +24,6 @@ import type { FactionId } from "../data/types.ts";
 import {
   MAP_SIZES,
   WATER_MODES,
-  generateMap,
   waterModeFor,
   waterModesFor,
 } from "../core/map/generate.ts";
@@ -49,6 +48,8 @@ import { openLoadingScreen, painted } from "./loading-screen.ts";
 import type { LoadingScreen } from "./loading-screen.ts";
 import { installMagicWheel, magicWheelButton } from "./magic-wheel.ts";
 import type { PosterStarts } from "./named-setup.ts";
+import { randomMap } from "./random-map.ts";
+import type { RandomMapChoice, RandomMapPicture } from "./random-map.ts";
 import { browserStorage, readSave, saveGame } from "./save.ts";
 import type { SaveStorage } from "./save.ts";
 import { createSeatRow, factionShowcase } from "./seat-row.ts";
@@ -264,12 +265,7 @@ function createMapGame(setup: GameSetup): GameState {
   }
   const players = playersFor(setup.size, setup.players);
   const water = waterFor(setup.size, setup.water ?? DEFAULT_SETUP_WATER);
-  const map = generateMap(setup.seed, {
-    size: setup.size,
-    players,
-    activePlayers: players,
-    ...(water !== "none" ? { water } : {}),
-  });
+  const map = randomMap({ seed: setup.seed, size: setup.size, players, water });
   return newGame(map, { players: playerSetups(setup) });
 }
 
@@ -306,18 +302,30 @@ function mapPoster(def: NamedMapDef, className: string): HTMLImageElement {
   return poster;
 }
 
-/**
- * The chosen map's big poster with a shield on every start town in its
- * player colour (bead bzc.292), and `mark`, which gilds the human's and
- * raises the one of the seat pointed at.
- */
-function markedPoster(def: NamedMapDef): {
+/** A map's big picture; `mark` shows whose start is whose. */
+interface MarkedPoster {
   root: HTMLElement;
   mark: (human: number, lit: number | null) => void;
-} {
-  const root = el("div.gm-map-big", mapPoster(def, "gm-map-poster-big"));
-  const starts: PosterStarts =
-    (MAP_STARTS as Record<string, PosterStarts>)[def.id] ?? [];
+}
+
+/** A named map's poster with its starts marked. */
+function namedPoster(def: NamedMapDef): MarkedPoster {
+  return markedPoster(
+    mapPoster(def, "gm-map-poster-big"),
+    (MAP_STARTS as Record<string, PosterStarts>)[def.id] ?? [],
+  );
+}
+
+/**
+ * A map's big picture with a shield on every start town in its player
+ * colour (bead bzc.292), and `mark`, which gilds the human's and raises
+ * the one of the seat pointed at.
+ */
+function markedPoster(
+  picture: HTMLElement,
+  starts: PosterStarts,
+): MarkedPoster {
+  const root = el("div.gm-map-big", picture);
   const pins = starts.flatMap((towns, seat) =>
     towns.map(([x = 0, y = 0]) => {
       const pin = el("span.gm-start", el("span.gm-start-shield"));
@@ -337,6 +345,85 @@ function markedPoster(def: NamedMapDef): {
       }
     },
   };
+}
+
+/** A random map's picture, one pixel a cell. */
+function pictureCanvas(p: RandomMapPicture): HTMLCanvasElement {
+  const canvas = el("canvas.gm-map-poster.gm-map-poster-big");
+  canvas.width = p.width;
+  canvas.height = p.height;
+  canvas
+    .getContext("2d")
+    ?.putImageData(new ImageData(p.pixels, p.width, p.height), 0, 0);
+  return canvas;
+}
+
+/**
+ * The picture of the random map the rows and the seed make (bead bzc.300),
+ * drawn in a worker: the menu stays quick while it comes, and the last
+ * picture stays, dimmed. Without workers there is none.
+ */
+class RandomMapView {
+  readonly root = el("div.gm-random-picture");
+  private worker: Worker | null = null;
+  private wanted = "";
+  /** The choice the worker draws now, and whether it is the latest. */
+  private drawing: string | null = null;
+
+  constructor(private readonly drawn: (poster: MarkedPoster) => void) {}
+
+  show(choice: RandomMapChoice): void {
+    const key = JSON.stringify(choice);
+    if (key === this.wanted || typeof Worker === "undefined") return;
+    this.wanted = key;
+    this.root.classList.add("gm-waiting");
+    if (this.drawing === null) this.ask();
+  }
+
+  close(): void {
+    this.worker?.terminate();
+    this.worker = null;
+  }
+
+  /** One map at a time: what was chosen meanwhile is drawn next. */
+  private ask(): void {
+    this.worker ??= this.start();
+    this.drawing = this.wanted;
+    this.worker.postMessage(JSON.parse(this.wanted));
+  }
+
+  private start(): Worker {
+    const worker = new Worker(
+      new URL("./random-map.worker.ts", import.meta.url),
+      { type: "module" },
+    );
+    worker.addEventListener("message", (e: MessageEvent<RandomMapPicture>) => {
+      const latest = this.drawing === this.wanted;
+      this.drawing = null;
+      if (!latest) {
+        this.ask();
+        return;
+      }
+      const poster = markedPoster(pictureCanvas(e.data), e.data.starts);
+      this.root.replaceChildren(poster.root);
+      this.root.classList.remove("gm-waiting");
+      this.drawn(poster);
+    });
+    // No picture for this choice (no worker, or no such map): the frame
+    // stays empty and the next choice tries again.
+    worker.addEventListener("error", () => {
+      const latest = this.drawing === this.wanted;
+      this.drawing = null;
+      if (!latest) {
+        this.ask();
+        return;
+      }
+      this.wanted = "";
+      this.root.replaceChildren();
+      this.root.classList.remove("gm-waiting");
+    });
+    return worker;
+  }
 }
 
 /**
@@ -447,6 +534,7 @@ function mainMenu(params: URLSearchParams): Promise<StartedGame> {
             water = m;
             writeWaterSetting(browserStorage(), m);
             renderWater();
+            renderRandom();
           },
           "gm-btn gm-size",
         );
@@ -520,6 +608,7 @@ function mainMenu(params: URLSearchParams): Promise<StartedGame> {
       button("Random", () => {
         seedInput.value = String(randomSeed());
         renderSummary();
+        renderRandom();
       }),
     );
     seedInput.addEventListener("input", renderSummary);
@@ -536,12 +625,47 @@ function mainMenu(params: URLSearchParams): Promise<StartedGame> {
       el("div.gm-field", el("label", "Water"), waterRow),
       waterBlurb,
     );
+    // The map those rows make, its starts marked (bead bzc.300).
+    let randomPoster: MarkedPoster | null = null;
+    const randomView = new RandomMapView((drawn) => {
+      randomPoster = drawn;
+      if (mapId !== null) return;
+      poster = drawn;
+      markStarts();
+    });
+    const randomName = el("span.gm-random-name");
     const randomBox = el(
       "div.gm-map-random-box",
       sizeField,
       playersField,
       waterField,
+      el(
+        "div.gm-random-see",
+        randomView.root,
+        el(
+          "div.gm-random-side",
+          randomName,
+          button("Another map", () => {
+            seedInput.value = String(randomSeed());
+            renderSummary();
+            renderRandom();
+          }),
+        ),
+      ),
     );
+    /** The seed typed into the Options, or null when it is no number. */
+    const typedSeed = (): number | null => {
+      const raw = seedInput.value.trim();
+      return /^\d+$/.test(raw) ? Number(raw) >>> 0 : null;
+    };
+    const renderRandom = (): void => {
+      const seed = typedSeed();
+      randomName.textContent =
+        seed === null ? "A new map every game" : `Map ${seed}`;
+      randomView.root.hidden = seed === null;
+      if (autostart || seed === null || mapId !== null) return;
+      randomView.show({ seed, size, players, water: waterFor(size, water) });
+    };
     // One row per map: a poster thumbnail, its name and its own details,
     // all visible in the row, so no tooltip repeats them (bead bzc.42).
     const choices: Array<{
@@ -558,7 +682,7 @@ function mainMenu(params: URLSearchParams): Promise<StartedGame> {
         def: m,
       })),
     ];
-    let poster: ReturnType<typeof markedPoster> | null = null;
+    let poster: MarkedPoster | null = null;
     const mapButtons = choices.map((c) => {
       const b = button(
         "",
@@ -593,10 +717,11 @@ function mainMenu(params: URLSearchParams): Promise<StartedGame> {
       seedField.hidden = !rows.seed;
       const def = mapId === null ? undefined : findNamedMap(mapId);
       mapIntro.hidden = def === undefined;
-      poster = def === undefined ? null : markedPoster(def);
+      poster = def === undefined ? randomPoster : namedPoster(def);
       mapStory.textContent = def?.intro ?? "";
       mapStory.scrollTop = 0;
-      if (poster !== null) mapIntro.replaceChildren(poster.root, mapStory);
+      if (def !== undefined && poster !== null)
+        mapIntro.replaceChildren(poster.root, mapStory);
       renderSummary();
       requestAnimationFrame(markMore);
     };
@@ -699,6 +824,7 @@ function mainMenu(params: URLSearchParams): Promise<StartedGame> {
       mapIntro.classList.toggle("gm-map-demo", demo);
       seatRow.show(seatsNow(), locksNow());
       markStarts();
+      renderRandom();
     };
     const wheelButton = magicWheelButton(() => {
       const { human, factions } = seatsNow();
@@ -708,6 +834,7 @@ function mainMenu(params: URLSearchParams): Promise<StartedGame> {
     const sideTitle = el("h2");
     renderMaps();
     renderSeats();
+    seedInput.addEventListener("input", renderRandom);
 
     // ------------------------------------------------ status, start
     const status = el("div.gm-menu-status");
@@ -757,6 +884,7 @@ function mainMenu(params: URLSearchParams): Promise<StartedGame> {
         loading.stage("Painting the map...");
         await painted();
         boxWatch?.disconnect();
+        randomView.close();
         root.remove();
         resolve({ state, loading });
       } catch (error) {
@@ -772,8 +900,7 @@ function mainMenu(params: URLSearchParams): Promise<StartedGame> {
     const newButton = button(
       "New game",
       () => {
-        const raw = seedInput.value.trim();
-        const seed = /^\d+$/.test(raw) ? Number(raw) >>> 0 : randomSeed();
+        const seed = typedSeed() ?? randomSeed();
         const { human, factions } = seatsNow();
         const setup: GameSetup = {
           seed,

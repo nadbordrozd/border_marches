@@ -13,6 +13,7 @@ import { iconElement } from "../icons.ts";
 import { rulesText } from "../keywords.ts";
 import { fromLongPress, keysShown, words } from "../touch.ts";
 import { actionTooltip, shortLabel } from "./actions.ts";
+import { drawnIcon } from "./bar-icons.ts";
 import type { ActionIcon, BarAction } from "./actions.ts";
 import type { CastPreview, ConditionOption } from "./magic.ts";
 
@@ -27,10 +28,11 @@ function el<K extends keyof HTMLElementTagNameMap>(
   return e;
 }
 
-/** An action's icon: a content icon, or a glyph in the same 32 px box. */
+/** An action's icon: a content icon, or a drawn one in the same 32 px box. */
 export function actionIcon(icon: ActionIcon): HTMLElement {
-  if ("glyph" in icon) {
-    const g = el("span", "bm-act-glyph", icon.glyph);
+  if ("drawn" in icon) {
+    const g = el("span", "bm-act-drawn");
+    g.append(drawnIcon(icon.drawn));
     g.setAttribute("aria-hidden", "true");
     return g;
   }

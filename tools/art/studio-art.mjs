@@ -284,6 +284,8 @@ function statusOf(state, id) {
   const record = state.records[id];
   if (record === undefined) return "PENDING";
   if (record.status === "SUBMITTED") return "SUBMITTED";
+  // A failed request drew nothing: no candidates to judge (bead bzc.299).
+  if (record.candidates === undefined) return record.status ?? "FAILED";
   const verdicts = Object.entries(state.verdicts).filter(([k]) => k.startsWith(`${id}#`));
   if (verdicts.some(([, v]) => v.verdict === "ACCEPTED")) return "ACCEPTED";
   if (verdicts.length === record.candidates.length && verdicts.length > 0) return "REJECTED";
@@ -598,7 +600,7 @@ function sheetItemsFromSet(args) {
   for (const [id, record] of Object.entries(state.records)) {
     if (only && !only.has(id)) continue;
     if (record.status !== "DONE") continue;
-    record.candidates.forEach((candidate, n) => {
+    (record.candidates ?? []).forEach((candidate, n) => {
       const v = state.verdicts[`${id}#${n}`];
       if (args.accepted && v?.verdict !== "ACCEPTED") return;
       const file = [masterFile(args.set, id, n), rawFile(args.set, candidate.file)].find((f) => fs.existsSync(f));

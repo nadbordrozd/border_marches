@@ -462,6 +462,10 @@ describe("named maps", { timeout: HEAVY_TIMEOUT }, () => {
     for (const m of NAMED_MAPS) {
       expect(m.name.length).toBeGreaterThan(0);
       expect(m.intro.length).toBeGreaterThan(200);
+      // Whole beside its poster at 1024x768 (bead bzc.300); a demo's story
+      // stands under it, the full width.
+      if (m.demo === undefined)
+        expect(m.intro.length, m.id).toBeLessThanOrEqual(330);
       expect(m.factions).toHaveLength(m.players);
       for (const e of m.edits) expect(e.note.length).toBeGreaterThan(10);
     }
