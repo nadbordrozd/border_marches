@@ -18,6 +18,7 @@ import type { HeroFigure } from "./heroes.ts";
 import { paintScenery } from "./scenery.ts";
 import { NAVAL_SCENE } from "../../assets/battle-pieces.ts";
 import { paintNavalScene } from "./naval-scene.ts";
+import { stillContext, stillCopy } from "../still.ts";
 import type { NavalSceneImages, PierLand } from "./naval-scene.ts";
 import type { PaintedScenery, SceneryImages } from "./scenery.ts";
 import type { TownImages } from "./town.ts";
@@ -526,7 +527,7 @@ function mirroredCopy(img: HTMLImageElement): HTMLCanvasElement {
   const c = document.createElement("canvas");
   c.width = img.naturalWidth;
   c.height = img.naturalHeight;
-  const ctx = c.getContext("2d");
+  const ctx = stillContext(c);
   if (ctx !== null) {
     ctx.imageSmoothingEnabled = false;
     ctx.translate(c.width, 0);
@@ -559,7 +560,7 @@ function bannerFrames(
     const c = document.createElement("canvas");
     c.width = w;
     c.height = h;
-    c.getContext("2d")?.putImageData(
+    stillContext(c)?.putImageData(
       new ImageData(new Uint8ClampedArray(frame.data), w, h),
       0,
       0,
@@ -677,7 +678,9 @@ export async function loadBattleArt(
   const figures = await loadHeroes(heroes);
   return {
     ground,
-    ...(scenery !== undefined ? { scenery } : {}),
+    ...(scenery !== undefined
+      ? { scenery: { ...scenery, canvas: stillCopy(scenery.canvas) } }
+      : {}),
     heroes: figures,
     ...(townImages !== undefined ? { town: townImages } : {}),
     ...(land !== undefined ? { land } : {}),

@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { applyAction, chooseAiAction } from "../../../src/core/battle/index.ts";
 import type { BattleEvent } from "../../../src/core/battle/index.ts";
 import {
+  Animator,
   DURATIONS,
   SPEEDS,
   batchDuration,
@@ -9,6 +10,7 @@ import {
   nextSpeed,
   speedLabel,
 } from "../../../src/ui/battle/animate.ts";
+import { createScene } from "../../../src/render/battle/scene.ts";
 import { at, battle, unit } from "./helpers.ts";
 
 describe("animation timing", () => {
@@ -47,5 +49,33 @@ describe("animation timing", () => {
     ]);
     expect(nextSpeed(1)).toBe(2);
     expect(nextSpeed(Infinity)).toBe(1);
+  });
+});
+
+describe("a movement that fails to draw (bead bzc.314)", () => {
+  it("is over at once, so the battle does not wait for it, and the others go on", async () => {
+    const scene = createScene(
+      battle([unit("raptor", 7, at(2, 5))], [unit("orc-brute", 19, at(7, 5))]),
+    );
+    scene.now = 0;
+    const animator = new Animator(scene, {
+      onTurn: () => {},
+      onRound: () => {},
+      onLog: () => {},
+    });
+    const tweens = animator as unknown as {
+      tween(ms: number, step: (t: number) => void): Promise<void>;
+    };
+    const seen: number[] = [];
+    const broken = tweens.tween(100, () => {
+      throw new Error("no such stack");
+    });
+    const sound = tweens.tween(100, (t) => seen.push(t));
+    expect(() => animator.tick(50)).toThrow("no such stack");
+    await broken;
+    expect(() => animator.tick(120)).not.toThrow();
+    await sound;
+    expect(seen).toEqual([0.5, 1]);
+    expect(animator.busy).toBe(false);
   });
 });

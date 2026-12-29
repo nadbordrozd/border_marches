@@ -70,6 +70,7 @@ import {
   drawnObstacles,
   navalArtFor,
 } from "../../render/battle/naval.ts";
+import { frameLoop, resetCanvas } from "../../render/frames.ts";
 import { paintBackground, renderBattle } from "../../render/battle/renderer.ts";
 import { drawSceneryView } from "../../render/battle/scenery.ts";
 import { battleHeroLooks } from "./hero-looks.ts";
@@ -507,7 +508,10 @@ class BattleScreen {
     ctx: CanvasRenderingContext2D;
     fill: CanvasPattern;
   } | null = null;
-  private frame = 0;
+  /** Ends the frame loop. */
+  private stopFrames: () => void = () => undefined;
+  /** The last frame was cut short by an error. */
+  private frameBroke = false;
   private legal: LegalIndex = indexLegalActions([]);
   private pointer: Point | null = null;
   private intent: HoverIntent = { kind: "none" };
@@ -936,14 +940,18 @@ class BattleScreen {
   }
 
   private startFrames(): void {
-    const tick = (now: number): void => {
+    this.stopFrames = frameLoop("Drawing the battle", (now) => {
       this.scene.now = now;
-      this.animator.tick(now);
-      pruneEffects(this.scene);
-      this.draw();
-      this.frame = requestAnimationFrame(tick);
-    };
-    this.frame = requestAnimationFrame(tick);
+      if (this.frameBroke) resetCanvas(this.canvas);
+      this.frameBroke = true;
+      try {
+        this.animator.tick(now);
+      } finally {
+        pruneEffects(this.scene);
+        this.draw();
+      }
+      this.frameBroke = false;
+    });
   }
 
   private draw(): void {
@@ -984,21 +992,24 @@ class BattleScreen {
     const overlay = this.scene.overlay;
     const queued = this.queueOverlay();
     if (queued) this.scene.overlay = queued;
-    renderBattle(ctx, {
-      scene: this.scene,
-      art: this.art,
-      background: this.background,
-      obstacles: drawnObstacles(this.state),
-      activeId: this.animating ? null : this.state.activeStackId,
-      viewTop: -y / zoom,
-      hoverId: this.animating ? null : this.hoveredStackId(),
-    });
-    this.scene.overlay = overlay;
+    try {
+      renderBattle(ctx, {
+        scene: this.scene,
+        art: this.art,
+        background: this.background,
+        obstacles: drawnObstacles(this.state),
+        activeId: this.animating ? null : this.state.activeStackId,
+        viewTop: -y / zoom,
+        hoverId: this.animating ? null : this.hoveredStackId(),
+      });
+    } finally {
+      this.scene.overlay = overlay;
+    }
     this.drawBeacon(ctx);
   }
 
   private destroy(): void {
-    cancelAnimationFrame(this.frame);
+    this.stopFrames();
     for (const fn of this.cleanup) fn();
     this.root.remove();
   }

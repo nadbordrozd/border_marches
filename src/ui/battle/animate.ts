@@ -205,20 +205,28 @@ export class Animator {
     private readonly hooks: AnimatorHooks,
   ) {}
 
-  /** Advances the running tweens to the scene clock. */
+  /**
+   * Advances the running tweens to the scene clock. One that throws is over
+   * (the battle waits for its end) and the others go on; then its error is
+   * thrown.
+   */
   tick(now: number): void {
     const running = this.tweens;
     this.tweens = [];
+    const failed: unknown[] = [];
     for (const tw of running) {
       const t = tw.dur <= 0 ? 1 : (now - tw.start) / tw.dur;
-      if (t >= 1) {
-        tw.step(1);
+      try {
+        tw.step(Math.min(1, Math.max(0, t)));
+      } catch (error) {
+        failed.push(error);
         tw.done();
-      } else {
-        tw.step(Math.max(0, t));
-        this.tweens.push(tw);
+        continue;
       }
+      if (t >= 1) tw.done();
+      else this.tweens.push(tw);
     }
+    if (failed.length > 0) throw failed[0];
   }
 
   /** Finishes the current batch at once. */

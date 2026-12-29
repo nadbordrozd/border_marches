@@ -68,6 +68,7 @@ import {
 import type { PoolBubble } from "./bog-pools";
 import { paintFog } from "./fog";
 import { FxField, drawFx } from "../fx/field.ts";
+import { reportOnce, resetCanvas } from "../frames.ts";
 import type { FxClock } from "../fx/field.ts";
 import { GROUND_RANK, openWaterAt, paintGround } from "./ground";
 import type { GroundLayout, PixelImage } from "./ground";
@@ -1710,7 +1711,7 @@ export function createMapView(
     frameRequested = true;
     requestAnimationFrame(() => {
       frameRequested = false;
-      view.render();
+      renderFrame();
     });
   };
 
@@ -1937,7 +1938,7 @@ export function createMapView(
         heroOffsets.size > 0 ||
         targets !== null ||
         (fadingFog !== null && now - fogFadeStart < FOG_FADE_MS);
-      view.render();
+      renderFrame();
       if (busy) requestAnimationFrame(loop);
       else animating = false;
     };
@@ -2278,7 +2279,7 @@ export function createMapView(
     ) {
       lastMotionFrame = now;
       stat.motionFrames += 1;
-      render();
+      renderFrame();
     }
     motionLoopId = requestAnimationFrame(motionTick);
   };
@@ -2424,6 +2425,23 @@ export function createMapView(
     stat.lastFrameMs = performance.now() - t0;
   };
 
+  const reportFrame = reportOnce("Drawing the map");
+  let frameBroke = false;
+  /**
+   * A frame of an animation loop (bead bzc.314): one that fails is reported
+   * and leaves the loop, the glide or the walk that asked for it going.
+   */
+  const renderFrame = (): void => {
+    if (frameBroke) resetCanvas(canvas);
+    frameBroke = true;
+    try {
+      render();
+      frameBroke = false;
+    } catch (error) {
+      reportFrame(error);
+    }
+  };
+
   // ------------------------------------------------------------ input
 
   const input = new MapInput();
@@ -2450,7 +2468,7 @@ export function createMapView(
       camX += (vx * dt) / zoom;
       camY += (vy * dt) / zoom;
       clampCamera();
-      render();
+      renderFrame();
     }
     if (!input.wantsTicks(cssW, cssH)) {
       lastTick = 0;
@@ -2824,7 +2842,7 @@ export function createMapView(
           const at = glideAt(mine, clock);
           camX = at.x;
           camY = at.y;
-          render();
+          renderFrame();
           if (at.done) stopGlide();
           else requestAnimationFrame(step);
         };

@@ -35,6 +35,7 @@ import {
   visibleLinks,
 } from "./grammar-view.ts";
 import type { GroundMark } from "./grammar-view.ts";
+import { dimRgb, dimmed } from "./dim.ts";
 import { bannerBox, heroSpot, drawHero } from "./heroes.ts";
 import type { HeroSpot } from "./heroes.ts";
 import type { BattleSide } from "../../core/battle/index.ts";
@@ -51,6 +52,7 @@ import {
   stageToHex,
 } from "./geometry.ts";
 import type { Badge, Banner, HexMark, Scene, UnitView } from "./scene.ts";
+import { stillContext, stillCopy } from "../still.ts";
 import { drawFx, motifScale, pixLine } from "../fx/field.ts";
 import {
   drawDeckGuns,
@@ -128,7 +130,7 @@ export function paintBackground(art: BattleArt): HTMLCanvasElement {
     hexPath(ctx, hexFromIndex(i), 0.5);
     ctx.stroke();
   }
-  return c;
+  return stillCopy(c);
 }
 
 type Sprite = HTMLImageElement | HTMLCanvasElement;
@@ -142,7 +144,7 @@ function mirrored(img: Sprite): HTMLCanvasElement {
     m = document.createElement("canvas");
     m.width = img.width;
     m.height = img.height;
-    const ctx = m.getContext("2d");
+    const ctx = stillContext(m);
     if (ctx) {
       ctx.imageSmoothingEnabled = false;
       ctx.translate(img.width, 0);
@@ -168,7 +170,7 @@ function silhouette(img: Sprite, color = "#ff3b2a"): HTMLCanvasElement {
     s = document.createElement("canvas");
     s.width = img.width;
     s.height = img.height;
-    const ctx = s.getContext("2d");
+    const ctx = stillContext(s);
     if (ctx) {
       ctx.drawImage(img, 0, 0);
       ctx.globalCompositeOperation = "source-in";
@@ -553,12 +555,24 @@ function drawWallGhosts(
   }
 }
 
+/** The plain colours drawn on a stack, as they are and darkened. */
+const UNIT_COLOURS = {
+  lit: { shadow: "16, 20, 8", frost: "#ffffff", ripple: "#d8eef0" },
+  dim: {
+    shadow: dimRgb(16, 20, 8),
+    frost: `rgb(${dimRgb(255, 255, 255)})`,
+    ripple: `rgb(${dimRgb(216, 238, 240)})`,
+  },
+} as const;
+
 function drawUnit(
   ctx: CanvasRenderingContext2D,
   art: BattleArt,
   u: UnitView,
   now: number,
   reduced: boolean,
+  /** Targeting: this stack cannot be chosen, all of it is darkened. */
+  dim: boolean,
 ): void {
   const entry = unitImage(art.units, u.creatureId);
   // Still loading (its file failed once): its count chip marks the hex.
@@ -568,6 +582,8 @@ function drawUnit(
   // Every creature's art faces right; a stack facing left is mirrored.
   const flip = u.facing === "left";
   const img: Sprite = flip ? mirrored(entry.img) : entry.img;
+  const look = (s: Sprite): Sprite => (dim ? dimmed(s) : s);
+  const colours = dim ? UNIT_COLOURS.dim : UNIT_COLOURS.lit;
   const f = asset.feet;
   const footW = f.footRight - f.footLeft;
   // A Swimmer on a sea hex (NAVAL.md 3.8): its lower fifth below the
@@ -578,7 +594,7 @@ function drawUnit(
   if (!swimming) {
     // Contact shadow: a flat ellipse under the feet (no blur); it shrinks
     // while the stack is in the air.
-    ctx.fillStyle = "rgba(16, 20, 8, 0.28)";
+    ctx.fillStyle = `rgba(${colours.shadow}, 0.28)`;
     ctx.beginPath();
     ctx.ellipse(
       u.x,
@@ -599,13 +615,13 @@ function drawUnit(
   const footMid = (f.footLeft + f.footRight) / 2;
   const left = Math.round(u.x - (flip ? img.width - footMid : footMid));
   const top = Math.round(u.y - f.contactY - u.lift);
-  blitSquashed(ctx, img, left, top, u.squash);
+  blitSquashed(ctx, look(img), left, top, u.squash);
   if (hasPip(u, "frozen")) {
     // A hold: an icy tint over the sprite, with a few frost pixels.
     ctx.globalAlpha = u.alpha * 0.5;
-    blitSquashed(ctx, silhouette(img, "#9ee6ff"), left, top, u.squash);
+    blitSquashed(ctx, look(silhouette(img, "#9ee6ff")), left, top, u.squash);
     ctx.globalAlpha = u.alpha;
-    ctx.fillStyle = "#ffffff";
+    ctx.fillStyle = colours.frost;
     for (let i = 0; i < 4; i++)
       ctx.fillRect(
         left + 8 + ((i * 13) % Math.max(1, img.width - 16)),
@@ -616,23 +632,27 @@ function drawUnit(
   }
   if (u.flash > 0) {
     ctx.globalAlpha = u.alpha * Math.min(1, u.flash) * 0.7;
-    blitSquashed(ctx, silhouette(img), left, top, u.squash);
+    blitSquashed(ctx, look(silhouette(img)), left, top, u.squash);
   }
   if (u.glow && (u.glowK ?? 0) > 0) {
     // A buff, debuff or cast glow (bzc.208), in quarter steps.
     ctx.globalAlpha =
       u.alpha * (Math.ceil(Math.min(1, u.glowK ?? 0) * 4) / 4) * 0.55;
-    blitSquashed(ctx, silhouette(img, u.glow), left, top, u.squash);
+    blitSquashed(ctx, look(silhouette(img, u.glow)), left, top, u.squash);
   }
   if (swimming) {
     ctx.restore();
+    ctx.strokeStyle = colours.ripple;
     drawRipple(ctx, u.x, waterline, footW / 2 + 6, now, reduced, u.alpha);
   }
   ctx.globalAlpha = 1;
-  if (u.alpha > 0.5) drawIdleMarks(ctx, u, top, now, reduced);
+  if (u.alpha > 0.5) drawIdleMarks(ctx, u, top, now, reduced, dim);
 }
 
-/** The ripple ring round a Swimmer's waterline; it breathes slowly. */
+/**
+ * The ripple ring round a Swimmer's waterline, in the current stroke
+ * colour; it breathes slowly.
+ */
 function drawRipple(
   ctx: CanvasRenderingContext2D,
   x: number,
@@ -644,7 +664,6 @@ function drawRipple(
 ): void {
   const k = reduced ? 0 : Math.floor(((now / 700) % 3) as number);
   ctx.globalAlpha = alpha * 0.85;
-  ctx.strokeStyle = "#d8eef0";
   ctx.lineWidth = 1;
   ctx.beginPath();
   ctx.ellipse(
@@ -683,13 +702,14 @@ function sprite(
   pal: Palette,
   x: number,
   y: number,
+  dim: boolean,
 ): void {
   const scale = motifScale(shape);
   const img = shapeSprite(shape, pal, scale);
   if (!img) return;
   const { w, h } = shapeSize(shape);
   ctx.drawImage(
-    img as CanvasImageSource,
+    dim ? dimmed(img) : (img as CanvasImageSource),
     Math.round(x - (w * scale) / 2),
     Math.round(y - (h * scale) / 2),
   );
@@ -711,11 +731,12 @@ function drawIdleMarks(
   top: number,
   now: number,
   reduced: boolean,
+  dim: boolean,
 ): void {
   const hx = u.x + 12;
   const hy = top + 4;
   if (hasPip(u, "asleep")) {
-    if (reduced) sprite(ctx, "z", SCHOOL_PALETTES.hush, hx, hy - 6);
+    if (reduced) sprite(ctx, "z", SCHOOL_PALETTES.hush, hx, hy - 6, dim);
     else
       for (let i = 0; i < 3; i++) {
         const k = (now / 1400 + i / 3) % 1;
@@ -726,6 +747,7 @@ function drawIdleMarks(
           SCHOOL_PALETTES.hush,
           hx + k * 10 + Math.sin(k * 6) * 2,
           hy - k * 22,
+          dim,
         );
       }
   }
@@ -745,6 +767,7 @@ function drawIdleMarks(
         pal,
         u.x - 16 + spot(cycle + i, u.x) * 32,
         top + 6 + spot(u.y, cycle * 3 + i) * 30,
+        dim,
       );
     }
   }
@@ -1439,12 +1462,7 @@ export function renderBattle(
     if (d.kind === "unit") {
       // Targeting: stacks that cannot be chosen are darkened.
       const dim = focus?.dim === true && !focus.stacks.has(d.unit.id);
-      if (dim) {
-        ctx.save();
-        ctx.filter = "brightness(0.45) saturate(0.55)";
-      }
-      drawUnit(ctx, art, d.unit, scene.now, scene.reduced);
-      if (dim) ctx.restore();
+      drawUnit(ctx, art, d.unit, scene.now, scene.reduced, dim);
     } else if (d.kind === "hero") {
       const hero = art.heroes[d.side];
       if (hero) drawHero(ctx, d.side, hero, scene.now, scene.reduced, spot);

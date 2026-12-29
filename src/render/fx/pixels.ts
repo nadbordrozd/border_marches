@@ -157,7 +157,8 @@ export function shapeSprite(
   const { w, h } = maskSize(id);
   const pad = BARE.has(id) ? 0 : 1;
   const s = makeSurface((w + 2 * pad) * scale, (h + 2 * pad) * scale);
-  const ctx = s?.getContext("2d") as
+  // In main memory, as every picture drawn frame after frame (still.ts).
+  const ctx = s?.getContext("2d", { willReadFrequently: true }) as
     | CanvasRenderingContext2D
     | OffscreenCanvasRenderingContext2D
     | null
