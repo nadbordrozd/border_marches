@@ -1,12 +1,240 @@
 /**
- * The Deepforge's spellbook (docs/design/MAGIC_V3.md): sparks, plate and big guns.
- * Empty until its spells are written; its guild shows guests meanwhile.
+ * The Deepforge's spellbook (docs/design/MAGIC_V3.md): sparks, plate and big
+ * guns. Its strongest pages do not ask who stands in the way: Overheat,
+ * Cannon Shot and The Big Red Button hurt the Deepforge's own stacks too,
+ * and say so.
  */
 
+import type { BattleState, StackId } from "../../battle/index.ts";
+import { otherSide, stackValue, strongestOf } from "../../battle/rules.ts";
+import { getStack, isAlive } from "../../battle/index.ts";
+import {
+  addSized,
+  dbl,
+  foesOf,
+  rosterCount,
+  scaled as n,
+  summonRoster,
+} from "../helpers.ts";
+import {
+  adjacentStacks,
+  casterSide,
+  hexOf,
+  inTimelineOrder,
+  isFreeHex,
+  rowHexes,
+  sideStacks,
+  stackOf,
+  stacksOn,
+} from "../targets.ts";
 import { ownSpells } from "./types.ts";
 import type { FactionBook } from "./types.ts";
 
+/** Iron Wall's ground: a wall that goes by itself when its rounds are over. */
+export const IRON_WALL = "iron-wall";
+
+/** Thunderhead's bolts. */
+const BOLTS = 4;
+
+/**
+ * Where Chain Spark leaps: the strongest stack of the target's side next to
+ * it, or null when it stands alone.
+ */
+function sparkNext(state: BattleState, id: StackId): StackId | null {
+  const { side } = getStack(state, id);
+  const near = adjacentStacks(state, id)
+    .map((x) => getStack(state, x))
+    .filter((s) => s.side === side)
+    .sort((a, b) => stackValue(b) - stackValue(a));
+  return near[0]?.id ?? null;
+}
+
 export const DWARVES_BOOK: FactionBook = {
   faction: "dwarves",
-  spells: ownSpells("dwarves", []),
+  grounds: [
+    {
+      id: IRON_WALL,
+      name: "Iron Wall",
+      class: "blocking",
+      school: "hush",
+      defaultClock: 3,
+      text: () => "Nobody can walk through it; shots pass over it.",
+    },
+  ],
+  spells: ownSpells("dwarves", [
+    {
+      id: "chain-spark",
+      name: "Chain Spark",
+      school: "storm",
+      tier: 1,
+      mana: 4,
+      target: "enemy",
+      fuel: "The Harm",
+      scale: { base: 25, per: 12 },
+      text: (p) =>
+        `Deals ${n(25, 12, p)} damage to one enemy stack and ${Math.floor(n(25, 12, p) / 2)} to one enemy stack next to it.`,
+      more: () => "It leaps to the strongest stack next to the first.",
+      touches: (state, _a, t) => {
+        const id = stackOf(t[0]);
+        const next = sparkNext(state, id);
+        return next === null ? [id] : [id, next];
+      },
+      resolve(fx, _a, t, c) {
+        const id = stackOf(t[0]);
+        const x = n(25, 12, c.power);
+        // Chosen before the first blow: a stack it kills still passes it on.
+        const next = sparkNext(fx.state, id);
+        fx.harm(id, x, { fuelled: c.fuelled });
+        if (next !== null)
+          fx.harm(next, Math.floor(x / 2), { fuelled: c.fuelled });
+      },
+    },
+    {
+      id: "plate-up",
+      name: "Plate Up",
+      school: "hush",
+      tier: 1,
+      mana: 4,
+      target: "friendly",
+      fuel: "The Defense",
+      text: () => "One of your stacks gets +4 Defense for 3 rounds.",
+      more: () => "The stack is Shielded 4.",
+      resolve(fx, _a, t, c) {
+        addSized(fx, stackOf(t[0]), "shielded", dbl(4, c), 3);
+      },
+    },
+    {
+      id: "clockwork-gunners",
+      name: "Clockwork Gunners",
+      school: "clock",
+      tier: 2,
+      mana: 7,
+      target: "freeHex",
+      summons: "rivet-gunner",
+      fuel: "The summon budget",
+      scale: { base: 40, per: 20 },
+      text: (p) =>
+        `Calls ${rosterCount("rivet-gunner", n(40, 20, p))} Rivet Gunners to an empty hex to fight for you this battle.`,
+      more: (p) =>
+        `Rivet Gunners worth ${n(40, 20, p)} HP; they leave when the battle ends.`,
+      resolve(fx, _a, t, c) {
+        const budget = dbl(n(40, 20, c.power), c);
+        summonRoster(fx, "rivet-gunner", budget, hexOf(t[0]), c.side);
+      },
+    },
+    {
+      id: "overheat",
+      name: "Overheat",
+      school: "storm",
+      tier: 2,
+      mana: 7,
+      target: "friendly",
+      fuel: "The extra damage",
+      scale: { base: 6, per: 3 },
+      text: (p) =>
+        `One of your stacks deals 50% more damage for 2 rounds, but takes ${n(6, 3, p)} damage at each of its turns.`,
+      more: (p) =>
+        `The stack is Enraged 50 and Burning ${n(6, 3, p)}. A stack whose turn it is now burns from its next turn on.`,
+      resolve(fx, _a, t, c) {
+        const id = stackOf(t[0]);
+        addSized(fx, id, "enraged", dbl(50, c), 2);
+        addSized(fx, id, "burning", n(6, 3, c.power), 2);
+      },
+    },
+    {
+      id: "cannon-shot",
+      name: "Cannon Shot",
+      school: "storm",
+      tier: 3,
+      mana: 10,
+      target: "row",
+      fuel: "The Harm",
+      scale: { base: 60, per: 22 },
+      hurtsOwn: true,
+      text: (p) =>
+        `Deals ${n(60, 22, p)} damage to every stack in one row, friend or foe.`,
+      resolve(fx, _a, t, c) {
+        for (const id of stacksOn(fx.state, rowHexes(hexOf(t[0]).row)))
+          fx.harm(id, n(60, 22, c.power), { fuelled: c.fuelled });
+      },
+    },
+    {
+      id: "iron-wall",
+      name: "Iron Wall",
+      school: "hush",
+      tier: 3,
+      mana: 10,
+      target: "line3",
+      fuel: null,
+      text: () =>
+        "Puts up a wall on 3 empty hexes in a line for 3 rounds; nobody can walk through it.",
+      more: () =>
+        "Both sides walk around it; shots pass over it and fliers cross it. It cannot stand on a stack or its remains.",
+      check: (state, _a, t) =>
+        t.every(
+          (x) =>
+            isFreeHex(state, hexOf(x)) &&
+            !state.ground.some(
+              (g) =>
+                g.class === "remains" &&
+                g.hex.col === hexOf(x).col &&
+                g.hex.row === hexOf(x).row,
+            ),
+        )
+          ? null
+          : "the wall needs 3 empty hexes",
+      resolve(fx, _a, t) {
+        for (const x of t)
+          fx.addGround({ hex: hexOf(x), kind: IRON_WALL, clock: 3 });
+      },
+    },
+    {
+      id: "thunderhead",
+      name: "Thunderhead",
+      school: "storm",
+      tier: 4,
+      mana: 14,
+      target: "allEnemies",
+      fuel: "The Harm",
+      scale: { base: 70, per: 30 },
+      text: (p) =>
+        `Lightning deals ${n(70, 30, p)} damage to each of the four strongest enemy stacks.`,
+      more: () => "Strongest by the fight value of the whole stack.",
+      touches: (state, a) =>
+        strongestOf(state.stacks, otherSide(casterSide(state, a)), BOLTS).map(
+          (s) => s.id,
+        ),
+      resolve(fx, _a, _t, c) {
+        const { stacks } = fx.state;
+        for (const s of strongestOf(stacks, otherSide(c.side), BOLTS))
+          fx.harm(s.id, n(70, 30, c.power), { fuelled: c.fuelled });
+      },
+    },
+    {
+      id: "the-big-red-button",
+      name: "The Big Red Button",
+      school: "storm",
+      tier: 5,
+      mana: 20,
+      target: "allEnemies",
+      fuel: "The Harm",
+      scale: { base: 120, per: 48 },
+      hurtsOwn: true,
+      text: (p) =>
+        `Deals ${n(120, 48, p)} damage to every enemy stack and ${Math.floor(n(120, 48, p) / 4)} to each of your own.`,
+      touches: (state) =>
+        inTimelineOrder(
+          state,
+          state.stacks.filter(isAlive).map((s) => s.id),
+        ),
+      resolve(fx, _a, _t, c) {
+        const x = n(120, 48, c.power);
+        const own = sideStacks(fx.state, c.side);
+        for (const id of foesOf(fx.state, c.side))
+          fx.harm(id, x, { fuelled: c.fuelled });
+        for (const id of own)
+          fx.harm(id, Math.floor(x / 4), { fuelled: c.fuelled });
+      },
+    },
+  ]),
 };

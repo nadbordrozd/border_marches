@@ -4,7 +4,7 @@
 
 import { heroArt, unitArt, unitPortrait } from "../../assets/unit-art.ts";
 import { battleScenery } from "../../assets/battle-scenery.ts";
-import { battleTownLook } from "../../assets/battle-towns.ts";
+import { BATTLE_TOWNS, battleTownLook } from "../../assets/battle-towns.ts";
 import type { BattleTownLook } from "../../assets/battle-towns.ts";
 import { buildingArt, townArt, townArtFaction } from "../../assets/town-art.ts";
 import {
@@ -63,6 +63,37 @@ export function groundIcon(kind: string): HTMLImageElement | null {
   if (typeof Image === "undefined") return null;
   void loadImage(iconFor("ground", kind).asset).then(
     (img) => groundIcons.set(kind, img),
+    () => {},
+  );
+  return null;
+}
+
+/**
+ * Ground that stands up like an obstacle and is put there by a spell: Iron
+ * Wall (MAGIC_V3.md, bead bzc.309), one plate of the Deepforge's own town
+ * wall on each hex. It is a ground mark (groundMarks), so it comes and goes
+ * with its events, but is drawn among the stacks.
+ */
+const GROUND_PIECES: Readonly<Record<string, ImageAsset | undefined>> = {
+  "iron-wall": BATTLE_TOWNS.dwarves?.fort?.walls[0],
+};
+
+const groundPieces = new Map<string, HTMLImageElement | null>();
+
+/** Whether a ground kind is drawn standing (see {@link groundPiece}). */
+export function standsUp(kind: string): boolean {
+  return GROUND_PIECES[kind] !== undefined;
+}
+
+/** The standing piece of a ground kind, or null while it loads. */
+export function groundPiece(kind: string): HTMLImageElement | null {
+  const have = groundPieces.get(kind);
+  if (have !== undefined) return have;
+  const asset = GROUND_PIECES[kind];
+  if (asset === undefined || typeof Image === "undefined") return null;
+  groundPieces.set(kind, null);
+  void loadImage(asset).then(
+    (img) => void groundPieces.set(kind, img),
     () => {},
   );
   return null;
@@ -597,6 +628,7 @@ export async function loadBattleArt(
       : undefined;
   const iconsP = Promise.all([
     preloadGroundIcons(GROUND_ICON_KINDS),
+    Object.keys(GROUND_PIECES).map(groundPiece),
     preloadConditionIcons(conditionKindIds()),
   ]);
   const units = new Map<string, UnitImage>();

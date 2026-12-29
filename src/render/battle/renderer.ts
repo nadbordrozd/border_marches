@@ -19,7 +19,9 @@ import type { BattleArt } from "./assets.ts";
 import {
   conditionIcon,
   groundIcon,
+  groundPiece,
   shellMarkerIcon,
+  standsUp,
   unitImage,
 } from "./assets.ts";
 import {
@@ -30,6 +32,7 @@ import {
   badgeRects,
   visibleLinks,
 } from "./grammar-view.ts";
+import type { GroundMark } from "./grammar-view.ts";
 import { bannerBox, heroSpot, drawHero } from "./heroes.ts";
 import type { HeroSpot } from "./heroes.ts";
 import type { BattleSide } from "../../core/battle/index.ts";
@@ -490,6 +493,7 @@ type Drawable =
   | { kind: "obstacle"; y: number; index: number }
   | { kind: "piece"; y: number; index: number; piece: NavalPiece }
   | { kind: "siege"; y: number; piece: SiegeDrawable }
+  | { kind: "wall"; y: number; mark: GroundMark }
   | { kind: "catapult"; y: number };
 
 function hasPip(u: UnitView, kind: string): boolean {
@@ -781,6 +785,26 @@ function drawObstacle(
   }
 }
 
+/** A spell's wall on its hex (Iron Wall): it rises out of the ground. */
+function drawWallMark(
+  ctx: CanvasRenderingContext2D,
+  scene: Scene,
+  mark: GroundMark,
+): void {
+  const img = groundPiece(mark.kind);
+  if (!img) return;
+  const key = hexIndex(mark.hex);
+  const t0 = scene.groundGrow.get(key);
+  const k = t0 === undefined ? 1 : (scene.now - t0) / GROUND_GROW_MS;
+  if (k >= 1 && t0 !== undefined) scene.groundGrow.delete(key);
+  const h = Math.round(img.height * Math.min(1, Math.max(0, k)));
+  if (h <= 0) return;
+  const c = hexToStage(mark.hex);
+  const x = Math.round(c.x - img.width / 2);
+  const y = Math.round(c.y + OBSTACLE_FOOT - h);
+  ctx.drawImage(img, 0, 0, img.width, h, x, y, img.width, h);
+}
+
 /** The stack count chip under a unit: it carries news, so it is always on top. */
 function drawChip(
   ctx: CanvasRenderingContext2D,
@@ -960,6 +984,7 @@ function drawShellMarkers(ctx: CanvasRenderingContext2D, scene: Scene): void {
 /** Tinted hexes for non-blocking ground (hazards, surfaces, remains). */
 function drawGround(ctx: CanvasRenderingContext2D, scene: Scene): void {
   for (const g of scene.ground) {
+    if (standsUp(g.kind)) continue;
     hexPath(ctx, g.hex, 3);
     ctx.globalAlpha = 0.32;
     ctx.fillStyle = g.color;
@@ -1366,6 +1391,13 @@ export function renderBattle(
       index: hexIndex(o),
     });
   }
+  for (const mark of scene.ground)
+    if (standsUp(mark.kind))
+      drawables.push({
+        kind: "wall",
+        y: hexToStage(mark.hex).y + HEX_SIZE / 2,
+        mark,
+      });
   for (const [index, piece] of naval?.pieces ?? []) {
     drawables.push({
       kind: "piece",
@@ -1413,6 +1445,7 @@ export function renderBattle(
       if (hero) drawHero(ctx, d.side, hero, scene.now, scene.reduced, spot);
     } else if (d.kind === "piece") drawPiece(ctx, d.piece, d.index);
     else if (d.kind === "siege") d.piece.draw(ctx);
+    else if (d.kind === "wall") drawWallMark(ctx, scene, d.mark);
     else if (d.kind === "catapult") {
       if (siege) drawCatapult(ctx, siege.arm, catapultLoaded(siege));
     } else drawObstacle(ctx, art, d.index);

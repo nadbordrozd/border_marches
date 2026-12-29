@@ -17,7 +17,9 @@ import {
   heroCastPower,
   isAlive,
   act as actDef,
+  groundKind,
   rehearse,
+  sameHex,
   touchedStacks,
 } from "../../core/battle/index.ts";
 import {
@@ -46,6 +48,7 @@ import {
   targetSteps,
 } from "../../core/magic/index.ts";
 import { ICON_FRAMES } from "../../assets/icons.ts";
+import { isPassingWall } from "../../render/battle/grammar-view.ts";
 import { chainLines } from "./grammar.ts";
 import { creatureName } from "./preview.ts";
 
@@ -526,7 +529,11 @@ export interface CastPreview {
   readonly message: string | null;
   /** The exact chain, one line per step. */
   readonly lines: readonly string[];
-  /** Per stack touched: "Ogres: -80 HP, 8 killed; +Venomed". */
+  /**
+   * Per stack touched: "Ogres: -80 HP, 8 killed; +Venomed". What the cast
+   * costs the caster's own stacks comes first ("Your Tinkers: -66 HP, 7
+   * killed", {@link isOwnLoss}).
+   */
   readonly summary: readonly string[];
 }
 
@@ -545,6 +552,17 @@ export function roundsChange(
   if (was !== null && now !== null)
     return `for ${was} → ${now} round${now === 1 ? "" : "s"}`;
   return `for ${len(was)} → ${len(now)}`;
+}
+
+/** How a summary line about a loss of the caster's own side starts. */
+const OWN_LOSS = "Your ";
+
+/**
+ * Whether a line of a cast's summary is a loss of the caster's own side
+ * (Cannon Shot, The Big Red Button; bead bzc.309): shown in red.
+ */
+export function isOwnLoss(line: string): boolean {
+  return line.startsWith(OWN_LOSS);
 }
 
 /** The rehearsed cast (RULES_V2 1.13): exactly what applying it does. */
@@ -600,21 +618,58 @@ export function castPreview(
       r.after.stacks.find((x) => x.id === id);
     return st ? creatureName(st.creature, Math.max(1, st.count)) : id;
   };
-  const summary = r.summary.map((s) => {
-    const name = nameOf(s.stackId);
+  const mine = state.stacks.find((x) => x.id === state.activeStackId)?.side;
+  const losses: string[] = [];
+  const others: string[] = [];
+  for (const s of r.summary) {
+    const who = state.stacks.find((x) => x.id === s.stackId);
+    const loss = s.hpLost > 0 && who !== undefined && who.side === mine;
+    const name = `${loss ? OWN_LOSS : ""}${nameOf(s.stackId)}`;
     const parts: string[] = [...(moved.get(s.stackId) ?? [])];
     moved.delete(s.stackId);
     if (s.hpLost > 0) parts.push(`−${s.hpLost} HP`);
     if (s.hpLost < 0) parts.push(`+${-s.hpLost} HP`);
-    if (s.killed > 0) parts.push(`${s.killed} killed`);
+    if (s.killed > 0)
+      parts.push(
+        s.killed === who?.count && s.killed > 1
+          ? `all ${s.killed} killed`
+          : `${s.killed} killed`,
+      );
     if (s.killed < 0) parts.push(`${-s.killed} back`);
-    for (const k of s.conditionsGained) parts.push(`+${conditionKind(k).name}`);
+    for (const k of s.conditionsGained) {
+      // What Burning will cost is a number the player must see (Overheat).
+      const burn =
+        k === "burning"
+          ? r.after.stacks
+              .find((x) => x.id === s.stackId)
+              ?.conditions.find((c) => c.kind === k)
+          : undefined;
+      parts.push(
+        `+${conditionKind(k).name}${burn ? ` (−${burn.size} HP at each of its turns)` : ""}`,
+      );
+    }
     for (const k of s.conditionsLost) parts.push(`−${conditionKind(k).name}`);
-    return `${name}: ${parts.join(", ") || "no change"}`;
-  });
-  summary.unshift(
+    (loss ? losses : others).push(
+      `${name}: ${parts.join(", ") || "no change"}`,
+    );
+  }
+  if (r.after.winner !== null && r.after.winner !== mine)
+    losses.unshift(`${OWN_LOSS}army would be gone: the battle is lost`);
+  const summary = [
+    ...losses,
     ...[...moved].map(([id, parts]) => `${nameOf(id)}: ${parts.join(", ")}`),
+    ...others,
+  ];
+  // A wall for some rounds (Iron Wall): one line for all its hexes.
+  const walls = r.after.ground.filter(
+    (g) =>
+      isPassingWall(g) &&
+      !state.ground.some((x) => x.kind === g.kind && sameHex(x.hex, g.hex)),
   );
+  if (walls[0])
+    summary.push(
+      `${groundKind(walls[0].kind).name} on ${walls.length} hexes for ${walls[0].clock} rounds`,
+    );
   const summoned = r.after.stacks.filter(
     (s) => !state.stacks.some((x) => x.id === s.id) && isAlive(s),
   );

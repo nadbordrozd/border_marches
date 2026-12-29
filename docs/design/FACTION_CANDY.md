@@ -55,8 +55,8 @@ damage or numbers.
 | ------ | ----: | -----: | ----: | ---: | ----: |
 | Weight |     1 |      3 |     4 |    2 |     0 |
 
-- **Magic Guild: five levels**, with the Kingdom's own spells always in it
-  ([MAGIC_V3.md](MAGIC_V3.md) section 3; the cap was level 4 until bead
+- **Magic Guild: five levels**, with the Kingdom's own eight spells always in
+  it (Sugar Rush to Nap Time, [MAGIC_V3.md](MAGIC_V3.md) section 3; the cap was level 4 until bead
   bzc.303). The weights above choose the guests; the heaviest school is
   Clock.
 - **Where it sits on the wheel.** The wheel places a faction at the

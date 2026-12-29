@@ -127,31 +127,59 @@ as one that rose by Rise Again is.
 |     4 | Big Loud Horn     | Storm  | All your stacks get +4 Attack and +2 Speed for 2 rounds and act first.                  |
 |     5 | Smash Everything! | Storm  | For 2 rounds all your stacks deal double damage, but have 4 less Defense.               |
 
-### The Candy Kingdom (sugar, syrup, stopped clocks)
+### The Candy Kingdom (sugar, syrup, stopped clocks): built
 
-| Level | Spell             | School | What it does                                                                                 |
-| ----: | ----------------- | ------ | -------------------------------------------------------------------------------------------- |
-|     1 | Sugar Rush        | Clock  | One of your stacks moves 3 hexes further, gets +2 Attack and acts first for 2 rounds.        |
-|     1 | Sticky Toffee     | Clock  | One enemy stack cannot walk for 2 rounds.                                                    |
-|     2 | Slice of Cake     | Accord | Heals one of your stacks for 40 + 18 P HP and ends every harmful effect on it.               |
-|     2 | Gingerbread Guard | Accord | Gingerbread Men worth 40 + 20 P HP join you on an empty hex for this battle.                 |
-|     3 | Brain Freeze      | Clock  | One enemy stack of any size misses its next turn.                                            |
-|     3 | Gumball Hail      | Clock  | Deals 20 + 9 P damage to every enemy stack.                                                  |
-|     4 | Sugar Crash       | Clock  | For 2 rounds every enemy stack acts last, moves 2 hexes less and deals 25% less damage.      |
-|     5 | Nap Time          | Clock  | Every enemy stack falls asleep and misses its next turn. A stack that takes damage wakes up. |
+| Level | Spell             | School | What it does                                                                                         |
+| ----: | ----------------- | ------ | ---------------------------------------------------------------------------------------------------- |
+|     1 | Sugar Rush        | Clock  | One of your stacks moves 3 hexes further, gets +2 Attack and acts first for 2 rounds.                |
+|     1 | Sticky Toffee     | Clock  | One enemy stack cannot walk for 2 rounds.                                                            |
+|     2 | Slice of Cake     | Accord | Heals one of your stacks for 40 + 18 P HP, brings back its dead and ends every harmful effect on it. |
+|     2 | Gingerbread Guard | Accord | Bakes Gingerbread Men worth 40 + 20 P HP on an empty hex to fight for you this battle.               |
+|     3 | Brain Freeze      | Clock  | One enemy stack, however big, misses its next turn.                                                  |
+|     3 | Gumball Hail      | Clock  | Deals 20 + 9 P damage to every enemy stack.                                                          |
+|     4 | Sugar Crash       | Clock  | For 2 rounds every enemy stack acts last, moves 2 hexes less and deals 25% less damage.              |
+|     5 | Nap Time          | Clock  | Every enemy stack falls asleep and misses its next turn; any damage wakes a stack up.                |
 
-### The Deepforge (sparks, plate, big guns)
+Calls made while building it (bead bzc.309):
+
+- **Slice of Cake revives**, as Royal Pardon does and for the same reason.
+- **One missed turn, never two in a row.** Brain Freeze is Dazed, Nap Time is
+  Asleep. Both take this round's turn when it is still to come and the next
+  round's when the stack has acted, and both are Holds: a stack that has just
+  missed a turn is Wary, so neither spell nor any other Hold takes it before
+  it has had a turn. A sleeper does not strike back; a dazed stack does.
+
+### The Deepforge (sparks, plate, big guns): built
 
 | Level | Spell              | School | What it does                                                                                          |
 | ----: | ------------------ | ------ | ----------------------------------------------------------------------------------------------------- |
 |     1 | Chain Spark        | Storm  | Deals 25 + 12 P damage to one enemy stack and half as much to one enemy stack next to it.             |
 |     1 | Plate Up           | Hush   | One of your stacks gets +4 Defense for 3 rounds.                                                      |
-|     2 | Clockwork Gunners  | Clock  | Rivet Gunners worth 40 + 20 P HP join you on an empty hex for this battle.                            |
+|     2 | Clockwork Gunners  | Clock  | Calls Rivet Gunners worth 40 + 20 P HP to an empty hex to fight for you this battle.                  |
 |     2 | Overheat           | Storm  | One of your stacks deals 50% more damage for 2 rounds, but takes 6 + 3 P damage at each of its turns. |
 |     3 | Cannon Shot        | Storm  | Deals 60 + 22 P damage to every stack in one row, friend or foe.                                      |
-|     3 | Iron Wall          | Hush   | Puts up a wall on 3 hexes in a line for 3 rounds. Nobody can walk through it.                         |
+|     3 | Iron Wall          | Hush   | Puts up a wall on 3 empty hexes in a line for 3 rounds; nobody can walk through it.                   |
 |     4 | Thunderhead        | Storm  | Lightning deals 70 + 30 P damage to each of the four strongest enemy stacks.                          |
 |     5 | The Big Red Button | Storm  | Deals 120 + 48 P damage to every enemy stack and a quarter of that to your own.                       |
+
+Calls made while building it (bead bzc.309):
+
+- **Chain Spark leaps to the strongest** enemy stack beside its target, chosen
+  before the first blow, so it leaps on from a stack it kills. Halves and
+  quarters round down.
+- **Its own cost is said first.** The forecast of Cannon Shot and The Big Red
+  Button, on the field and in the spellbook, starts with "Your ..." for each
+  own stack hurt, in red, and warns when the cast would lose the battle. By
+  finger the Button's page shows this on the first tap and casts on the second. The
+  Button strikes the enemy first. Overheat's burn is a number in its text, in
+  its forecast and on the stack's card (Burning); Fuel doubles only its extra
+  damage.
+- **Iron Wall is a ground kind of its own** (`iron-wall`), not a `rock`: it is
+  drawn as plates of the Deepforge's town wall, says on its card how long it
+  stands, and takes only empty hexes without remains. The battle AI knows a
+  wall that goes by itself: with every way shut it closes in on the wall
+  instead of standing idle, and it values a wall by how much later the enemy
+  arrives.
 
 ### The Lost World (beasts, tar, a falling star)
 
@@ -200,7 +228,7 @@ the spellbooks, the wheel, the gallery and the AI read the file.
    | A roster creature out of remains          | `raiseRoster(fx, creature, budget, hex, c.side)`                              |
    | A fallen stack back                       | `fallenOf(state, side)` and `bringBack(fx, id, health)`                       |
    | Push away, pull, an extra turn, act first | `fx.push`, `fx.pull`, `fx.extraTurn`, `fx.hasten`, `fx.delay`                 |
-   | Burning ground, a wall for some rounds    | `fx.addGround` with `fire`, or `rock` with a `clock`                          |
+   | Burning ground, a wall for some rounds    | `fx.addGround` with `fire`, or `iron-wall` (its `clock` is 3)                 |
 
 4. **Reuse a condition before making one.** "For N rounds" is clock N; clocks
    count down at the end of each round.

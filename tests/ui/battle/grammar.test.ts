@@ -18,6 +18,8 @@ import {
   timelineEntries,
 } from "../../../src/ui/battle/grammar.ts";
 import "../../core/battle/content.ts";
+import { registerSpells } from "../../../src/core/magic/index.ts";
+import { drawnObstacles } from "../../../src/render/battle/naval.ts";
 import { OGRE, TROLL, TRICERATOPS } from "../../core/battle/fixtures.ts";
 import { patchStack, withFx } from "../../core/battle/helpers.ts";
 
@@ -82,6 +84,30 @@ describe("battle grammar view", () => {
     expect(groundMarks(s)).toEqual([
       { hex: at(9, 9), kind: "fire", color: SCHOOL_COLORS.storm, glyph: "F" },
     ]);
+  });
+
+  it("a spell's wall is a mark with its rounds, not an obstacle (bzc.309)", () => {
+    registerSpells();
+    const b = board();
+    const s = {
+      ...b,
+      ground: [
+        ...b.ground,
+        {
+          hex: at(4, 4),
+          kind: "iron-wall",
+          class: "blocking" as const,
+          school: "hush" as const,
+          size: 0,
+          clock: 3,
+          remains: null,
+          source: "iron-wall",
+        },
+      ],
+    };
+    expect(groundMarks(s).map((g) => g.kind)).toEqual(["fire", "iron-wall"]);
+    expect(drawnObstacles(s)).toEqual(drawnObstacles(b));
+    expect(drawnObstacles(s)).toHaveLength(1);
   });
 
   it("the chain reads one line per step", () => {

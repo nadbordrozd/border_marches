@@ -19,7 +19,11 @@ import type {
 } from "../../core/battle/index.ts";
 import { MARKER_ICONS } from "../../assets/icons.ts";
 import { assetUrl } from "../../assets/manifest.ts";
-import { badgeOrder, pipOf } from "../../render/battle/grammar-view.ts";
+import {
+  badgeOrder,
+  isPassingWall,
+  pipOf,
+} from "../../render/battle/grammar-view.ts";
 import { el } from "../dom.ts";
 import { iconElement } from "../icons.ts";
 import { highlightKeywords, keywordColumn } from "../keywords.ts";
@@ -93,7 +97,8 @@ export function conditionCard(
         ),
       );
   }
-  if (ground && ground.class !== "blocking")
+  // A wall that goes by itself (Iron Wall) says for how long it stands.
+  if (ground && (ground.class !== "blocking" || isPassingWall(ground)))
     rows.push(
       el(
         "div.bm-cond-row.bm-cond-plain",

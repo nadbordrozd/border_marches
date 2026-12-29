@@ -319,6 +319,13 @@
   font-weight: bold;
 }
 
+/* What a cast costs your own stacks (Cannon Shot, The Big Red Button). */
+.bm-tip-loss,
+.bm-book-loss {
+  color: #ff8f80;
+  font-weight: bold;
+}
+
 .bm-tip-none {
   color: #9be07a;
   font-weight: bold;

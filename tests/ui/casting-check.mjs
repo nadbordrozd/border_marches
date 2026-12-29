@@ -487,6 +487,9 @@ async function battleFlow(f, size) {
       await shot(`hover ${f.chosen}`);
     }
     await input(`pick ${f.chosen}`, "click", cell, size);
+    // By finger a page that costs your own stacks says so first (bzc.309).
+    if (size.touch && (await centre(".bm-book .bm-book-loss")))
+      await input(`tap again ${f.chosen}`, "click", cell, size);
   }
   const spell = f.chosen ?? spells[0];
   const source = f.bar ? "creature" : "page";

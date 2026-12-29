@@ -71,6 +71,11 @@ export interface SpreadCard {
   readonly line?: string | null;
   /** Why it cannot be cast now (dimmed), or null when it can. */
   readonly reason: string | null;
+  /**
+   * What a click costs the player's own stacks, or null (bead bzc.309):
+   * said on the hover card, which may cover the detail pane.
+   */
+  readonly loss?: () => string | null;
   /** The reason in two words, on the tag across the medallion. */
   readonly short?: string | null;
   /** Extra classes on the cell (the screens' own selectors). */
@@ -255,12 +260,14 @@ export function cardMeta(card: SpreadCard): string {
  */
 export function cardTip(card: SpreadCard, ranks: SchoolRanks): HTMLElement {
   const school = card.school;
+  const loss = card.reason === null ? (card.loss?.() ?? null) : null;
   return tipCard(
     card.name,
     [
       card.reason !== null
         ? el("div.gm-tip-line.gm-tip-bad", card.reason)
         : el("div.gm-tip-line.gm-tip-dim", "Click to cast."),
+      loss !== null ? el("div.gm-tip-line.gm-tip-bad", loss) : null,
       school !== null
         ? el(
             "div.gm-tip-line.gm-tip-dim.sb-tip-frame",

@@ -22,7 +22,7 @@ import { targetLine } from "../target-icon.ts";
 import { spellTargetKind } from "./spell-targets.ts";
 import { rulesText } from "../keywords.ts";
 import { tipCard } from "../tooltip.ts";
-import { SCHOOL_COLOURS, SCHOOL_NAMES, castSteps } from "./magic.ts";
+import { SCHOOL_COLOURS, SCHOOL_NAMES, castSteps, isOwnLoss } from "./magic.ts";
 import type { BookEntry } from "./magic.ts";
 import { spellOwner } from "../spell-owner.ts";
 import { renderSpread } from "../spellbook-spread.ts";
@@ -217,6 +217,7 @@ function pageDetail(
   box: HTMLElement,
   t: BookTile,
   forecast: readonly string[] | null,
+  tapped = false,
 ): void {
   const e = t.entry;
   const item = e.source === "item";
@@ -249,9 +250,20 @@ function pageDetail(
   if (kind) box.append(targetLine(kind, "bm-spell-target"));
   if (e.reason) box.append(el("div", "bm-spell-why", e.reason));
   else if (forecast !== null) {
-    const go = el("div", "bm-book-go", "No aiming: the click casts it. ");
-    if (forecast.length > 0)
-      go.append(el("span", "bm-book-forecast", forecast.join("; ")));
+    const go = el(
+      "div",
+      "bm-book-go",
+      tapped
+        ? "No aiming: tap it again to cast. "
+        : "No aiming: the click casts it. ",
+    );
+    // What it costs your own stacks first, in red (The Big Red Button).
+    const own = forecast.filter(isOwnLoss);
+    const rest = forecast.filter((s) => !isOwnLoss(s));
+    if (own.length > 0)
+      go.append(el("span", "bm-book-loss", `${own.join("; ")}. `));
+    if (rest.length > 0)
+      go.append(el("span", "bm-book-forecast", rest.join("; ")));
     box.append(go);
   }
 }
@@ -361,6 +373,8 @@ export function renderBook(
   const headBox = el("span", "bm-book-headbox");
   headBox.append(...(options.head ?? []), close);
   let shownTile: BookTile | null = null;
+  /** The costly page a finger has tapped once (bead bzc.309). */
+  let tapped: string | null = null;
   const forecastOf = (t: BookTile): readonly string[] | null =>
     t.entry.status === "ready" ? (options.forecast?.(t.entry) ?? null) : null;
   const { cards, tiles } = battleCards(view);
@@ -370,7 +384,14 @@ export function renderBook(
   renderSpread(host, {
     title: view.title,
     status: view.status,
-    cards,
+    cards: cards.map((c) => ({
+      ...c,
+      loss: () => {
+        const t = tiles.get(c.key);
+        const own = t ? (forecastOf(t) ?? []).filter(isOwnLoss) : [];
+        return own.length > 0 ? own.join("; ") : null;
+      },
+    })),
     ranks: view.ranks ?? NO_RANKS,
     context: "combat",
     mode: "hover",
@@ -388,6 +409,7 @@ export function renderBook(
     onShow: (card) => {
       const t = card === null ? undefined : tiles.get(card.key);
       shownTile = t ?? null;
+      tapped = null;
       if (t) {
         detail.hidden = false;
         pageDetail(detail, t, forecastOf(t));
@@ -416,13 +438,23 @@ export function renderBook(
     },
     onPick: (card) => {
       const t = tiles.get(card.key);
-      if (t && t.entry.status === "ready") onPick(t.entry);
+      if (!t || t.entry.status !== "ready") return undefined;
+      // A finger never hovered: a page that costs its own side (The Big Red
+      // Button) shows what first, and casts on the second tap.
+      const forecast = forecastOf(t) ?? [];
+      if (isTouch() && tapped !== card.key && forecast.some(isOwnLoss)) {
+        tapped = card.key;
+        pageDetail(detail, t, forecast, true);
+        return undefined;
+      }
+      onPick(t.entry);
+      return undefined;
     },
   });
   return {
     refresh: () => {
       if (shownTile !== null)
-        pageDetail(detail, shownTile, forecastOf(shownTile));
+        pageDetail(detail, shownTile, forecastOf(shownTile), tapped !== null);
     },
   };
 }

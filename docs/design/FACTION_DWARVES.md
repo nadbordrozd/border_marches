@@ -65,8 +65,9 @@ machine, native or not.
 | ------ | ----: | -----: | ----: | ---: | ----: |
 | Weight |     1 |      0 |     2 |    3 |     4 |
 
-- **Magic Guild: five levels**, with the Deepforge's own spells always in it
-  ([MAGIC_V3.md](MAGIC_V3.md) section 3; the cap was level 4 until bead
+- **Magic Guild: five levels**, with the Deepforge's own eight spells always
+  in it (Chain Spark to The Big Red Button, [MAGIC_V3.md](MAGIC_V3.md)
+  section 3; the cap was level 4 until bead
   bzc.303). The weights above choose the guests; the heaviest school is
   Storm.
 - **Where it sits on the wheel.** `leaningAngle` puts these weights at

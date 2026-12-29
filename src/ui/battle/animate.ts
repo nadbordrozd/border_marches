@@ -35,6 +35,7 @@ import { fxCues } from "../../audio/fx.ts";
 import {
   discHexes,
   isBattleSpell,
+  rowHexes,
   spellDef,
   spellRadius,
 } from "../../core/magic/index.ts";
@@ -822,7 +823,7 @@ export class Animator {
       case "ground": {
         if (e.change !== "added") return;
         const centre = hexToStage(e.feature.hex);
-        if (e.feature.class !== "blocking") {
+        {
           const key = hexIndex(e.feature.hex);
           const mark = groundMarks({
             ...this.batchBefore(),
@@ -1478,6 +1479,12 @@ export class Animator {
         const r = spellRadius(spellDef(id));
         if (r !== null)
           area = discHexes(centre, r).map((h) => {
+            const p = hexToStage(h);
+            return { x: p.x, y: p.y + 6 };
+          });
+        // Cannon Shot: the whole row lights up.
+        else if (spellDef(id).target === "row")
+          area = rowHexes(centre.row).map((h) => {
             const p = hexToStage(h);
             return { x: p.x, y: p.y + 6 };
           });

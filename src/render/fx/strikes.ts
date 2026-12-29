@@ -731,7 +731,7 @@ export interface AbilityLook {
 /** Every activated ability act (a test keeps the acts covered). */
 export const ABILITY_FX: Readonly<Record<string, AbilityLook>> = {
   hurl: { style: "heave", pal: PALETTES.dust },
-  "sugar-rush": { style: "candy", pal: PALETTES.candy },
+  "candy:sugar-rush": { style: "candy", pal: PALETTES.candy },
   "reel-in": { style: "rope", pal: PALETTES.taffy },
   mesmerise: { style: "spiral", pal: SCHOOL_PALETTES.hush },
   attend: { style: "touch", pal: PALETTES.boon },

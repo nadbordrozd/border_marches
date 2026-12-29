@@ -23,6 +23,7 @@ import type {
   Hex,
   School,
   StackId,
+  GroundFeature,
 } from "../../core/battle/index.ts";
 import type { Point } from "./geometry.ts";
 
@@ -230,10 +231,19 @@ export interface GroundMark {
   readonly glyph: string;
 }
 
-/** Non-blocking ground, for the hex tint (rocks have their own art). */
+/** A wall that goes by itself (Iron Wall, MAGIC_V3.md). */
+export function isPassingWall(g: GroundFeature): boolean {
+  return g.class === "blocking" && g.clock !== null && g.kind !== "rock";
+}
+
+/**
+ * Ground marked on its hex: what does not block (tinted, with its icon) and
+ * the walls a spell puts up for some rounds (drawn standing). The terrain's
+ * own obstacles have their art.
+ */
 export function groundMarks(state: BattleState): GroundMark[] {
   return state.ground
-    .filter((g) => g.class !== "blocking")
+    .filter((g) => g.class !== "blocking" || isPassingWall(g))
     .map((g) => ({
       hex: g.hex,
       kind: g.kind,

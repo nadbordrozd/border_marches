@@ -116,6 +116,11 @@ export interface SpellDef {
     actorId: StackId,
     targets: readonly ActTarget[],
   ): string | null;
+  /**
+   * It hurts the caster's own stacks too, which its target line then says
+   * (Cannon Shot, The Big Red Button; bead bzc.309).
+   */
+  readonly hurtsOwn?: true;
   /** Stacks touched, when not the target rule's default. */
   touches?(
     state: BattleState,

@@ -217,6 +217,14 @@ export const KEYWORDS: readonly KeywordDef[] = [
     text: "Water hexes of a naval battle. Only Swimmers walk into, through and stand on them; for every other stack they are blocking.",
   },
   {
+    // The Deepforge's spell (MAGIC_V3, bzc.309).
+    id: "iron-wall",
+    term: "Iron Wall",
+    forms: ["[Ii]ron [Ww]alls?"],
+    text: "A wall of plates on the field: blocking, like rock, until its rounds are over.",
+    icon: { kind: "ground", id: "rock" },
+  },
+  {
     id: "mast",
     term: "Mast",
     forms: ["masts?"],

@@ -112,6 +112,7 @@ import {
   fuelOptions,
   heroBook,
   heroSideNow,
+  isOwnLoss,
   nextStep,
   spellAreaHexes,
   stepPrompt,
@@ -149,6 +150,7 @@ import {
   castChoicesAt,
   choiceStacks,
   effectiveChoices,
+  lineEnd,
   withTargetStatus,
 } from "./spell-targets.ts";
 import type { CastChoice } from "./spell-targets.ts";
@@ -357,6 +359,24 @@ function el<K extends keyof HTMLElementTagNameMap>(
   if (className) e.className = className;
   if (text) e.textContent = words(text);
   return e;
+}
+
+/** Lines of a cast's forecast in its field tip, besides the own losses. */
+const TIP_SUMMARY = 4;
+
+/**
+ * A cast's forecast for its field tip: what it costs your own stacks, each
+ * in red and none left out (Cannon Shot), then the first few others.
+ */
+function summaryLines(summary: readonly string[]): HTMLElement[] {
+  const own = summary.filter(isOwnLoss);
+  const rest = summary.filter((s) => !isOwnLoss(s));
+  const more = rest.length - TIP_SUMMARY;
+  return [
+    ...own.map((s) => el("div", "bm-tip-loss", s)),
+    ...rest.slice(0, TIP_SUMMARY).map((s) => el("div", "bm-tip-act", s)),
+    ...(more > 0 ? [el("div", "bm-tip-cond", `and ${more} more`)] : []),
+  ];
 }
 
 function delay(ms: number): Promise<void> {
@@ -1395,6 +1415,33 @@ class BattleScreen {
           };
   }
 
+  /**
+   * Where the mode tip whose foot is at `p` clears the cast strip (bead
+   * bzc.309: the strip hid what a cast in the top row costs): moved aside
+   * as long as it still stands over its hex; null when it cannot.
+   */
+  private besideStrip(p: Point): Point | null {
+    if (this.castBox.hidden) return p;
+    const host = this.tip.offsetParent?.getBoundingClientRect();
+    if (!host) return p;
+    const strip = this.castBox.getBoundingClientRect();
+    const left = strip.left - host.left;
+    const right = strip.right - host.left;
+    const half = this.tip.offsetWidth / 2;
+    if (
+      p.y - this.tip.offsetHeight >= strip.bottom - host.top ||
+      p.x + half <= left ||
+      p.x - half >= right
+    )
+      return p;
+    const x = p.x < (left + right) / 2 ? left - 4 - half : right + 4 + half;
+    return Math.abs(x - p.x) <= half - 12 &&
+      x - half >= 2 &&
+      x + half <= host.width - 2
+      ? { x, y: p.y }
+      : null;
+  }
+
   /** The floating damage tooltip above the hovered target. */
   private placeTip(): void {
     const it = this.intent;
@@ -1408,9 +1455,11 @@ class BattleScreen {
       const c = hexToStage(modeTip.hex);
       const above = this.toWrap({ x: c.x, y: c.y - 62 });
       const below = this.toWrap({ x: c.x, y: c.y + 40 });
-      const flip = above.y - this.tip.offsetHeight < 2;
+      let flip = above.y - this.tip.offsetHeight < 2;
+      const beside = flip ? null : this.besideStrip(above);
+      if (beside === null) flip = true;
       this.tip.classList.toggle("bm-below", flip);
-      const p = flip ? below : above;
+      const p = beside ?? below;
       this.tip.style.left = `${Math.round(p.x)}px`;
       this.tip.style.top = `${Math.round(p.y)}px`;
       return;
@@ -1611,10 +1660,7 @@ class BattleScreen {
       for (const s of rest) lines.push(el("div", "bm-tip-act", s));
       if (rest.length === 0)
         lines.push(el("div", "bm-tip-cond", "No visible change"));
-    } else {
-      for (const s of p.summary.slice(0, 4))
-        lines.push(el("div", "bm-tip-act", s));
-    }
+    } else lines.push(...summaryLines(p.summary));
     // Echo and Fuel on this target: what the armed ones do, or that the
     // key would arm one (bead bzc.234).
     const full = c.hover?.full ?? null;
@@ -3496,6 +3542,12 @@ class BattleScreen {
     const first = c.targets[0];
     if (step === null && first !== undefined && "hex" in first)
       area = spellAreaHexes(c.entry.id, first.hex);
+    // A line of 3 (Iron Wall): all of it, from its second hex on.
+    if (at !== null && this.isLine(c) && step === "hex" && first !== undefined)
+      if ("hex" in first && this.choiceAt(at) !== null) {
+        const end = lineEnd(first.hex, at);
+        if (end !== null) area = [first.hex, at, end];
+      }
     if (area.length <= 1) area = [];
     // Stacks standing on lit hexes stay lit too.
     for (const st of s.stacks)

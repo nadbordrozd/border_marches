@@ -39,6 +39,7 @@ import {
 } from "../../../src/assets/unit-art.ts";
 import {
   GROUND_ICON_KINDS,
+  standsUp,
   battleCreatureIds,
   creaturePortraitUrl,
   loadBattleArt,
@@ -227,10 +228,11 @@ describe("everything a battle draws has art of its own", () => {
       expect(GROUND_ICON_KINDS, id).toContain(id);
     }
     // Rocks draw their terrain's obstacle; the sea is painted, and its mast,
-    // crates and reefs are pieces.
+    // crates and reefs are pieces. Iron Wall (bzc.309) draws wall plates.
     expect(
       groundKindIds().filter((id) => groundKind(id).class === "blocking"),
-    ).toEqual(["rock", "sea", "mast"]);
+    ).toEqual(["rock", "sea", "mast", "iron-wall"]);
+    expect(standsUp("iron-wall")).toBe(true);
     const pieces = Object.values(NAVAL_PIECE_ART).flat();
     expect(pieces.length).toBeGreaterThan(0);
     for (const asset of pieces)
@@ -249,7 +251,10 @@ describe("everything a battle draws has art of its own", () => {
     // Old saves' abilities too: every ability act there is.
     const acts = actIds().filter((id) => act(id).kind === "ability");
     for (const id of acts)
-      expect(ABILITY_ICONS[id.replace(/^(stray|sea):/, "")], id).toBeDefined();
+      expect(
+        ABILITY_ICONS[id.replace(/^(stray|sea|candy):/, "")],
+        id,
+      ).toBeDefined();
     for (const id of [...Object.keys(ABILITY_ICONS), "not-an-ability"]) {
       const icon = abilityIcon(id);
       if ("icon" in icon) expectIcon(icon.icon, icon.id);

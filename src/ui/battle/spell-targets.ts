@@ -123,7 +123,23 @@ export function targetKind(rule: TargetRule): TargetKind {
 /** The target type of a battle spell, or null for anything else. */
 export function spellTargetKind(spellId: string): TargetKind | null {
   if (isItemAct(spellId) || !isBattleSpell(spellId)) return null;
-  return targetKind(spellDef(spellId).target);
+  const def = spellDef(spellId);
+  const kind = targetKind(def.target);
+  if (def.hurtsOwn !== true) return kind;
+  // Cannon Shot, The Big Red Button: say whom else it hits.
+  return def.target === "allEnemies"
+    ? { icon: "all", label: "Every stack, yours too (no aiming)" }
+    : { ...kind, label: `${kind.label}, your stacks too` };
+}
+
+/**
+ * The third hex of a straight line of 3 (Brambles, Iron Wall) through `a`
+ * and its neighbour `b`, or null when it leaves the field.
+ */
+export function lineEnd(a: Hex, b: Hex): Hex | null {
+  const d = directionTo(a, b);
+  const next = d < 0 ? null : stepHex(b, d);
+  return next && inBounds(next) ? next : null;
 }
 
 /** Why a spell with this rule has nothing to aim at (book and bar). */
@@ -225,9 +241,8 @@ function stepCandidates(
             .filter(inBounds)
             .map((hex) => ({ hex }));
         if (t1 !== undefined && "hex" in t1) {
-          const d = directionTo(t0.hex, t1.hex);
-          const next = d < 0 ? null : stepHex(t1.hex, d);
-          return next && inBounds(next) ? [{ hex: next }] : [];
+          const next = lineEnd(t0.hex, t1.hex);
+          return next ? [{ hex: next }] : [];
         }
         return [];
       }

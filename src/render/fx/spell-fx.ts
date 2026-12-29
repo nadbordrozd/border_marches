@@ -96,6 +96,24 @@ export const SPELL_FX: Readonly<Record<string, SpellFx>> = {
   reinforcements: { shape: "summon" },
   "shining-armour": { shape: "wave" },
   "miracle-at-dawn": { shape: "wave" },
+  // The Candy Kingdom's own spells (MAGIC_V3.md, bead bzc.309).
+  "sugar-rush": { shape: "touch" },
+  "sticky-toffee": { shape: "bolt" },
+  "slice-of-cake": { shape: "touch" },
+  "gingerbread-guard": { shape: "summon" },
+  "brain-freeze": { shape: "bolt", element: "frost" },
+  "gumball-hail": { shape: "bolt" },
+  "sugar-crash": { shape: "bolt" },
+  "nap-time": { shape: "bolt" },
+  // The Deepforge's own spells (MAGIC_V3.md, bead bzc.309).
+  "chain-spark": { shape: "bolt", element: "lightning" },
+  "plate-up": { shape: "touch" },
+  "clockwork-gunners": { shape: "summon" },
+  overheat: { shape: "touch", element: "fire" },
+  "cannon-shot": { shape: "burst", element: "fire" },
+  "iron-wall": { shape: "ground" },
+  thunderhead: { shape: "bolt", element: "lightning" },
+  "the-big-red-button": { shape: "bolt", element: "fire" },
 };
 
 /** Each school's look for a spell with no entry. */

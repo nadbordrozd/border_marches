@@ -171,7 +171,8 @@ export function registerCandy(): void {
   });
 
   registerAct({
-    id: "sugar-rush",
+    // Not "sugar-rush": that is the Kingdom's spell (MAGIC_V3, bzc.309).
+    id: "candy:sugar-rush",
     name: "Sugar Rush",
     text: "Another friendly stack next to the Gingerbread Men becomes Hastened for 2 rounds. Gate 20 HP per Gingerbread Man.",
     kind: "ability",
@@ -202,7 +203,7 @@ export function registerCandy(): void {
     name: "Sugar Rush",
     description:
       "Once per battle, instead of attacking (it may move first): another friendly stack next to the Gingerbread Men becomes Hastened for 2 rounds. Gate 20 HP per Gingerbread Man.",
-    act: "sugar-rush",
+    act: "candy:sugar-rush",
     moveFirst: true,
   });
 

@@ -159,6 +159,7 @@ import {
 } from "./resolve.ts";
 import { STEAM, STEAM_PERCENT_PER_SIZE } from "./steam.ts";
 import type {
+  GroundFeature,
   ActTarget,
   BattleAction,
   BattleCreatureStats,
@@ -834,6 +835,11 @@ const SWIMMER: BattleCreatureStats = {
   abilities: ["swimmer"],
 };
 
+/** Walls that go by themselves (Iron Wall, MAGIC_V3.md): not the terrain's. */
+function passingWalls(state: BattleState): GroundFeature[] {
+  return state.ground.filter((g) => g.class === "blocking" && g.clock !== null);
+}
+
 class Context {
   readonly w: AiWeights;
   readonly me: BattleSide;
@@ -841,6 +847,16 @@ class Context {
   /** Walking distances for Swimmers (the sea open); `dist` without sea. */
   readonly swimDist: Uint8Array;
   readonly limits: Limits;
+  readonly mode: AiMode;
+  /**
+   * Walking distances as they will be once the passing walls are gone
+   * (Iron Wall), and the rounds until then; null on a field without one.
+   */
+  private readonly later: {
+    readonly walk: Uint8Array;
+    readonly swim: Uint8Array;
+    readonly rounds: number;
+  } | null;
   /**
    * This side presses (behind at the limit, a guard, the attacker, or a
    * melee standoff).
@@ -884,6 +900,7 @@ class Context {
     this.me = me;
     this.selfId = state.activeStackId;
     this.limits = LIMITS[mode];
+    this.mode = mode;
     this.memo = memo;
     if (
       memo !== null &&
@@ -906,6 +923,19 @@ class Context {
     this.swimDist = state.ground.some((g) => g.kind === "sea")
       ? distances(state, true)
       : this.dist;
+    const walls = passingWalls(state);
+    if (walls.length === 0) this.later = null;
+    else {
+      const open = {
+        ...state,
+        ground: state.ground.filter((g) => !walls.includes(g)),
+      };
+      this.later = {
+        walk: distances(open),
+        swim: distances(open, this.swimDist !== this.dist),
+        rounds: Math.max(...walls.map((g) => g.clock ?? 0)),
+      };
+    }
     this.seaGuard =
       w.seaGuardsAdvance > 0 &&
       this.swimDist !== this.dist &&
@@ -935,6 +965,23 @@ class Context {
   distance(a: Hex, b: Hex, swimmer = false): number {
     const t = swimmer ? this.swimDist : this.dist;
     return t[hexIndex(a) * BATTLE_HEX_COUNT + hexIndex(b)] as number;
+  }
+
+  /**
+   * The way from `a` to `b` that a passing wall shuts now: its steps once
+   * the wall is gone, and the rounds until then. So a stack behind a
+   * closed Iron Wall still closes in and waits by it instead of standing
+   * idle. Null when no wall that will go shuts it.
+   */
+  shutWay(
+    a: Hex,
+    b: Hex,
+    swimmer = false,
+  ): { readonly steps: number; readonly rounds: number } | null {
+    if (this.later === null) return null;
+    const t = swimmer ? this.later.swim : this.later.walk;
+    const steps = t[hexIndex(a) * BATTLE_HEX_COUNT + hexIndex(b)] as number;
+    return steps === 255 ? null : { steps, rounds: this.later.rounds };
   }
 
   /**
@@ -1615,8 +1662,15 @@ function strikeValue(
     // farther target waits until it can walk again.
     const reach = s.stuck > 0 ? 1 : s.reach;
     if (d > reach) {
-      if (far <= 0 || d === 255) return 0;
-      const turns = s.stuck + Math.max(0, d - s.reach) / s.speed;
+      if (far <= 0) return 0;
+      const shut =
+        d === 255 ? ctx.shutWay(s.hex, bHex, s.traits.swims) : undefined;
+      if (shut === null) return 0;
+      const turns =
+        shut === undefined
+          ? s.stuck + Math.max(0, d - s.reach) / s.speed
+          : Math.max(s.stuck, shut.rounds) +
+            Math.max(0, shut.steps - s.reach) / s.speed;
       const factor = far ** Math.min(6, turns);
       return factor * strikeOnly(ctx, state, s, b, bHex);
     }
@@ -1807,7 +1861,14 @@ function turnsToStandBy(ctx: Context, a: BattleStack, hex: Hex): number {
     ? hexDistance(a.hex, hex)
     : ctx.distance(a.hex, hex, traits.swims);
   if (d <= 1) return 0;
-  if (d === 255) return Infinity;
+  if (d === 255) {
+    const shut = ctx.shutWay(a.hex, hex, traits.swims);
+    if (shut === null) return Infinity;
+    return (
+      Math.max(stuckRounds(a), shut.rounds) +
+      Math.ceil((shut.steps - 1) / Math.max(1, effectiveSpeed(a)))
+    );
+  }
   return stuckRounds(a) + Math.ceil((d - 1) / Math.max(1, effectiveSpeed(a)));
 }
 
@@ -2430,6 +2491,24 @@ function better(a: Scored | null, b: Scored): Scored {
   return a === null || b.value > a.value ? b : a;
 }
 
+/**
+ * The context to judge the board after a hero act with: `ctx`, or one of
+ * its own when the act put up a wall (Iron Wall), whose walking distances
+ * the decision's board does not have yet.
+ */
+function contextAfter(
+  ctx: Context,
+  before: BattleState,
+  after: BattleState,
+): Context {
+  if (after.ground === before.ground || after.winner !== null) return ctx;
+  const added = passingWalls(after).some(
+    (g) =>
+      !before.ground.some((x) => x.class === "blocking" && sameAt(x, g.hex)),
+  );
+  return added ? new Context(after, ctx.me, ctx.w, ctx.mode) : ctx;
+}
+
 /** Hexes within `n` walking steps of `from` (Hit and Run candidates). */
 function hexesNear(ctx: Context, from: Hex, n: number): Hex[] {
   const out: Hex[] = [];
@@ -2700,6 +2779,8 @@ interface HeroOption extends Scored {
   /** Mana, scroll, Fuel or once-per-battle cost in value. */
   readonly cost: number;
   readonly kind: "cast" | "command" | "item";
+  /** What the board after it is judged with ({@link contextAfter}). */
+  readonly ctx: Context;
 }
 
 function conditionRefs(
@@ -2730,7 +2811,14 @@ function heroOptions(ctx: Context, state: BattleState): HeroOption[] {
   ): HeroOption | null => {
     if (actionError(state, action) !== null) return null;
     const s = rehearsed(ctx, state, action);
-    const o: HeroOption = { ...s, cost, kind };
+    const own = contextAfter(ctx, state, s.after);
+    const o: HeroOption = {
+      ...s,
+      ...(own === ctx ? {} : { value: evaluate(own, s.after) }),
+      cost,
+      kind,
+      ctx: own,
+    };
     out.push(o);
     return o;
   };
@@ -2840,7 +2928,7 @@ function heroOptions(ctx: Context, state: BattleState): HeroOption[] {
         if (actionError(state, action) !== null) continue;
         const s = rehearsed(ctx, state, action);
         if (next === null || s.value > next.value)
-          next = { ...s, cost: 0, kind };
+          next = { ...s, cost: 0, kind, ctx };
       }
       if (next === null || next.value <= best.value) break;
       out.push(next);
@@ -2958,7 +3046,7 @@ export function chooseAiAction(
     if (o.after.winner === null && o.after.activeStackId === self.id) {
       if (lim.heroFollowUp) {
         // One ply deeper: the hero act, then the stack's best action.
-        const follow = bestOf(scoreStackOptions(ctx, o.after));
+        const follow = bestOf(scoreStackOptions(o.ctx, o.after));
         if (follow) value = follow.value;
       } else {
         // The stack's best action is assumed to gain as much after the

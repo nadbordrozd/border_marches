@@ -23,6 +23,7 @@ import {
   seaTextureStyle,
 } from "../map/sea-texture.ts";
 import type { Rgb } from "../map/sea-texture.ts";
+import { isPassingWall } from "./grammar-view.ts";
 import {
   BATTLE_HEIGHT,
   BATTLE_WIDTH,
@@ -864,7 +865,7 @@ export function deckGunSides(
 /**
  * Blocking hexes drawn as ordinary obstacles (trees and rocks): every
  * blocking feature but the sea, masts, crates and reefs, which the naval
- * art draws.
+ * art draws, and a spell's wall (a ground mark).
  */
 export function drawnObstacles(state: {
   readonly ground: readonly GroundFeature[];
@@ -875,6 +876,7 @@ export function drawnObstacles(state: {
         g.class === "blocking" &&
         g.kind !== "sea" &&
         g.kind !== "mast" &&
+        !isPassingWall(g) &&
         g.look === undefined,
     )
     .map((g) => g.hex);

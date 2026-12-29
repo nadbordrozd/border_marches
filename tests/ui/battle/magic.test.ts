@@ -6,6 +6,7 @@
 
 import { describe, expect, it } from "vitest";
 import { applyAction } from "../../../src/core/battle/index.ts";
+import type { ActTarget, BattleState } from "../../../src/core/battle/index.ts";
 import {
   castAction,
   castPreview,
@@ -13,10 +14,15 @@ import {
   fuelOptions,
   heroBook,
   heroSideNow,
+  isOwnLoss,
   nextStep,
   spellAreaHexes,
   stepPrompt,
 } from "../../../src/ui/battle/magic.ts";
+import {
+  lineEnd,
+  spellTargetKind,
+} from "../../../src/ui/battle/spell-targets.ts";
 import { S, battle, cast, withConditions } from "../../core/magic/helpers.ts";
 
 const field = (magic = {}) =>
@@ -154,5 +160,71 @@ describe("the cast preview", () => {
       ]),
     );
     expect(p.summary).toContain("Seedling ×10 join the battle");
+  });
+});
+
+describe("the forecast says what a cast costs you (bzc.309)", () => {
+  const cost = (s: BattleState, id: string, targets: ActTarget[] = []) =>
+    castPreview(s, castAction(s, { id, source: "page" }, targets)).summary;
+
+  it("own losses come first and are named as yours, whole stacks too", () => {
+    const s = field({ pages: ["the-big-red-button", "cannon-shot"] });
+    const lines = cost(s, "the-big-red-button");
+    const own = lines.filter(isOwnLoss);
+    expect(own.length).toBe(
+      s.stacks.filter((x) => x.side === "attacker").length,
+    );
+    expect(lines.slice(0, own.length)).toEqual(own);
+    expect(own[0]).toMatch(/^Your .+: −\d+ HP, \d+ killed$/);
+    const small: BattleState = {
+      ...s,
+      stacks: s.stacks.map((x) => (x.id === "a1" ? { ...x, count: 2 } : x)),
+    };
+    expect(cost(small, "the-big-red-button").join("; ")).toContain(
+      "all 2 killed",
+    );
+  });
+
+  it("warns when the cast would lose the battle", () => {
+    const s = field({ pages: ["the-big-red-button"] });
+    const frail: BattleState = {
+      ...s,
+      stacks: s.stacks.map((x) =>
+        x.side === "attacker" ? { ...x, count: 1 } : { ...x, count: 900 },
+      ),
+    };
+    expect(cost(frail, "the-big-red-button")[0]).toBe(
+      "Your army would be gone: the battle is lost",
+    );
+  });
+
+  it("Overheat says what it burns", () => {
+    const s = field({ pages: ["overheat"] });
+    expect(cost(s, "overheat", [S("a1")]).join("; ")).toMatch(
+      /\+Burning \(−\d+ HP at each of its turns\)/,
+    );
+  });
+
+  it("Iron Wall is one line, and its line of 3 is known from the second hex", () => {
+    const s = field({ pages: ["iron-wall"] });
+    const at = [3, 4, 5].map((col) => ({ hex: { col, row: 5 } }));
+    expect(cost(s, "iron-wall", at)).toEqual([
+      "Iron Wall on 3 hexes for 3 rounds",
+    ]);
+    expect(lineEnd({ col: 3, row: 5 }, { col: 4, row: 5 })).toEqual({
+      col: 5,
+      row: 5,
+    });
+    expect(lineEnd({ col: 1, row: 5 }, { col: 0, row: 5 })).toBeNull();
+  });
+
+  it("the target line names your stacks where the spell hits them", () => {
+    expect(spellTargetKind("the-big-red-button")?.label).toBe(
+      "Every stack, yours too (no aiming)",
+    );
+    expect(spellTargetKind("cannon-shot")?.label).toMatch(/your stacks too$/);
+    expect(spellTargetKind("gumball-hail")?.label).toBe(
+      "Every enemy stack (no aiming)",
+    );
   });
 });
