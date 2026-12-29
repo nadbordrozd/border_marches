@@ -309,12 +309,6 @@ export const KEYWORDS: readonly KeywordDef[] = [
     text: "A spell on paper: any hero can cast it once, with no mana and no skill, and then it is gone.",
   },
   {
-    id: "condition-tool",
-    term: "Condition tool",
-    forms: [cap("condition tools?")],
-    text: "One spell per school that works on a condition already in play: Feed grows it, Share copies it, Wind changes its clock, Pass on moves it, Set off explodes it.",
-  },
-  {
     id: "touch",
     term: "Touch",
     forms: ["touch(?:es|ed)?"],
@@ -742,8 +736,8 @@ const MATCHERS: ReadonlyArray<{ id: string; re: RegExp }> = [
 
 /**
  * Every keyword in `text`, left to right, without overlaps: where two
- * match at one place the longer wins ("condition tool" over "condition"),
- * and a proper name (`NAMES`) hides the keywords inside it.
+ * match at one place the longer wins, and a proper name (`NAMES`) hides the
+ * keywords inside it.
  */
 export function findKeywords(text: string): KeywordMatch[] {
   const all: KeywordMatch[] = [];

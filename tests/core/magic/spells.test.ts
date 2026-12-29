@@ -172,6 +172,32 @@ describe("the spell list", () => {
     }
   });
 
+  it("level 1 and 2 say 'effect', never 'condition'; the tools give an example (bzc.306)", () => {
+    for (const s of poolBattleSpells(true))
+      expect(s.text(2), s.id).not.toMatch(/\b[Cc]onditions?\b|\b[Bb]anes?\b/);
+    expect(spellDef("feed").text(0)).toBe(
+      "One effect on a stack grows by half: +4 Defense becomes +6.",
+    );
+  });
+
+  it("a higher level deals more: one stack, and an area (bzc.306)", () => {
+    const at = (id: string): number => {
+      const { base, per } = spellDef(id).scale!;
+      return base + 3 * per;
+    };
+    const rising = (...ids: string[]): void => {
+      ids.reduce((low, id) => {
+        expect(at(id), `${low} < ${id}`).toBeGreaterThan(at(low));
+        return id;
+      });
+    };
+    rising("gust", "jolt", "appointment", "deadline");
+    rising("thunderclap", "broadside", "whiteout", "the-sky-falls");
+    rising("poultice", "regrow", "second-spring");
+    rising("sign-here", "change-of-heart");
+    rising("second-shift", "curtain-call");
+  });
+
   it("gives every school at least two plain level-1 pages (bzc.235)", () => {
     // One target a new player can read at a glance, one short sentence.
     const plain = new Set([
@@ -202,12 +228,16 @@ describe("the spell list", () => {
 });
 
 describe("Bloom", () => {
-  it("Poultice heals without reviving and ends Venomed", () => {
+  it("Poultice heals 15 + 8 P, reviving, and ends every harmful effect", () => {
     let s0 = patch(field(), "a1", { count: 5, topHp: 3 });
-    s0 = withConditions(s0, "a1", [{ kind: "venomed", size: 2, clock: 2 }]);
+    s0 = withConditions(s0, "a1", [
+      { kind: "venomed", size: 2, clock: 2 },
+      { kind: "jinxed", size: 25, clock: 3 },
+      { kind: "shielded", size: 2, clock: 3 },
+    ]);
     const s1 = cast(s0, "poultice", [S("a1")]).state;
-    expect(stack(s1, "a1")).toMatchObject({ count: 5, topHp: 10 });
-    expect(kinds(s1, "a1")).toEqual([]);
+    expect(stack(s1, "a1")).toMatchObject({ count: 8, topHp: 4 });
+    expect(kinds(s1, "a1")).toEqual(["shielded"]);
   });
 
   it("Thornskin: a melee striker takes Harm equal to Thorned's size", () => {
@@ -233,10 +263,10 @@ describe("Bloom", () => {
     expect(thorn).toMatchObject({ targetId: "d0", x: 12 });
   });
 
-  it("Nettle: Harm 12 + 6 P and Venomed 2", () => {
+  it("Nettle: Harm 20 + 9 P and Venomed 2", () => {
     const s0 = field();
     const s1 = cast(s0, "nettle", [S("d0")]).state;
-    expect(hpLost(s0, s1, "d0")).toBe(24);
+    expect(hpLost(s0, s1, "d0")).toBe(38);
     expect(stack(s1, "d0").conditions[0]).toMatchObject({
       kind: "venomed",
       size: 2,
@@ -256,18 +286,18 @@ describe("Bloom", () => {
     ).toBe("a Hold cannot be fed");
   });
 
-  it("Regrow heals 30 + 15 P, reviving, never above the initial count", () => {
+  it("Regrow heals 40 + 18 P, reviving, never above the initial count", () => {
     const s0 = patch(field(), "a1", { count: 5, topHp: 10 });
     const s1 = cast(s0, "regrow", [S("a1")]).state;
     expect(stack(s1, "a1")).toMatchObject({ count: 10, topHp: 10 });
   });
 
-  it("Sprout summons Seedlings worth 30 + 15 P HP for the caster's side", () => {
+  it("Sprout summons Seedlings worth 40 + 20 P HP for the caster's side", () => {
     const s0 = field();
     const s1 = cast(s0, "sprout", [H(4, 5)]).state;
     const seed = s1.stacks.find((s) => s.creature.id === "seedling");
     expect(seed).toMatchObject({
-      count: 10,
+      count: 13,
       owner: "attacker",
       summoned: true,
       hex: { col: 4, row: 5 },
@@ -293,7 +323,7 @@ describe("Bloom", () => {
     });
   });
 
-  it("Bramble Row: brambles 9 + 4 P on three hexes in a line", () => {
+  it("Bramble Row: brambles 20 + 9 P on three hexes in a line", () => {
     const s0 = field();
     const s1 = cast(s0, "bramble-row", [H(4, 5), H(5, 5), H(6, 5)]).state;
     expect(groundKinds(s1)).toEqual([
@@ -301,7 +331,7 @@ describe("Bloom", () => {
       "brambles@5,5",
       "brambles@6,5",
     ]);
-    expect(s1.ground.every((g) => g.size === 17 && g.clock === 3)).toBe(true);
+    expect(s1.ground.every((g) => g.size === 38 && g.clock === 3)).toBe(true);
     expect(
       actionError(
         s0,
@@ -318,26 +348,26 @@ describe("Bloom", () => {
       stackId: "a0",
       to: { col: 2, row: 5 },
     });
-    expect(hpLost(s1, step.state, "a0")).toBe(17);
+    expect(hpLost(s1, step.state, "a0")).toBe(38);
     expect(kinds(step.state, "a0")).toEqual(["slowed"]);
   });
 
-  it("Ripen: Ripening 20, maximum 60, Strikes x 120%", () => {
+  it("Ripen: Ripening 40, maximum 120, Strikes x 140%", () => {
     const s1 = cast(field(), "ripen", [S("a0")]).state;
     expect(stack(s1, "a0").conditions[0]).toMatchObject({
       kind: "ripening",
-      size: 20,
-      maxSize: 60,
+      size: 40,
+      maxSize: 120,
       clock: 3,
     });
   });
 
-  it("Orchard Day: every friendly stack gains Mending 10 + 4 P", () => {
+  it("Orchard Day: every friendly stack gains Mending 20 + 9 P", () => {
     const s1 = cast(field(), "orchard-day", []).state;
     for (const id of ["a0", "a1"])
       expect(stack(s1, id).conditions[0]).toMatchObject({
         kind: "mending",
-        size: 18,
+        size: 38,
       });
     expect(kinds(s1, "d0")).toEqual([]);
   });
@@ -351,13 +381,19 @@ describe("Bloom", () => {
     expect(stack(s1, "a1")).toMatchObject({ count: 7, topHp: 8 });
   });
 
-  it("Second Spring heals 54 + 21 P, twice that under Mending", () => {
-    let s0 = patch(field(), "a0", { count: 1, topHp: 1 });
+  it("Second Spring heals 90 + 36 P, twice that under Mending", () => {
+    const big = field({
+      mine: [
+        { hex: { col: 1, row: 5 }, count: 40 },
+        { hex: { col: 1, row: 6 }, count: 40 },
+      ],
+    });
+    let s0 = patch(big, "a0", { count: 1, topHp: 1 });
     s0 = patch(s0, "a1", { count: 1, topHp: 1 });
     s0 = withConditions(s0, "a1", [{ kind: "mending", size: 5, clock: 3 }]);
     const s1 = cast(s0, "second-spring", []).state;
-    expect(hpLost(s1, s0, "a0")).toBe(96);
-    expect(hpLost(s1, s0, "a1")).toBe(99); // 192 capped at 10 creatures
+    expect(hpLost(s1, s0, "a0")).toBe(162);
+    expect(hpLost(s1, s0, "a1")).toBe(324);
   });
 });
 
@@ -484,20 +520,20 @@ describe("Accord", () => {
     });
   });
 
-  it("Sanctuary Oath: Warded 30 on a stack and its friendly neighbours", () => {
+  it("Sanctuary Oath: Warded 40 on every friendly stack", () => {
     const s0 = field({
-      mine: [{ hex: { col: 1, row: 5 } }, { hex: { col: 1, row: 6 } }],
+      mine: [{ hex: { col: 1, row: 5 } }, { hex: { col: 1, row: 9 } }],
       theirs: [{ hex: { col: 2, row: 5 } }, { hex: { col: 8, row: 8 } }],
     });
-    const s1 = cast(s0, "sanctuary-oath", [S("a0")]).state;
+    const s1 = cast(s0, "sanctuary-oath", []).state;
     expect(stack(s1, "a0").conditions).toMatchObject([
-      { kind: "warded", size: 30, clock: 3 },
+      { kind: "warded", size: 40, clock: 3 },
     ]);
     expect(kinds(s1, "a1")).toEqual(["warded"]);
-    expect(kinds(s1, "d0")).toEqual([]); // an enemy neighbour gains nothing
-    // Warded 30: Harm taken x 70%.
+    expect(kinds(s1, "d0")).toEqual([]);
+    // Warded 40: Harm taken x 60%.
     const s2 = cast(nextRound(s1), "jolt", [S("a0")]).state;
-    expect(hpLost(s1, s2, "a0")).toBe(28);
+    expect(hpLost(s1, s2, "a0")).toBe(24);
   });
 
   it("Take Heart ends Shaken and adds Heartened 3", () => {
@@ -508,36 +544,31 @@ describe("Accord", () => {
     ]);
   });
 
-  it("Change of Heart: Turned clock 2 under gate 150 + 50 P", () => {
+  it("Change of Heart: Turned clock 2 under gate 200 + 80 P", () => {
     const s0 = field({ theirs: [{ hex: { col: 8, row: 5 }, count: 25 }] });
     const s1 = cast(s0, "change-of-heart", [S("d0")]).state;
     expect(stack(s1, "d0").conditions[0]).toMatchObject({
       kind: "turned",
       clock: 2,
-      gate: { max: 250 },
+      gate: { max: 360 },
     });
   });
 
-  it("The Long Table copies a friendly stack's boons to its friendly neighbours", () => {
-    let s0 = field({
-      mine: [{ hex: { col: 1, row: 5 } }, { hex: { col: 1, row: 6 } }],
-      theirs: [{ hex: { col: 2, row: 5 } }, { hex: { col: 8, row: 8 } }],
-    });
-    s0 = withConditions(s0, "a0", [
-      { kind: "shielded", size: 2, clock: 3 },
-      { kind: "burning", size: 4, clock: 2 },
-      { kind: "scapegoat", link: "a1", clock: 3 },
-    ]);
-    const s1 = cast(s0, "the-long-table", [S("a0")]).state;
-    expect(kinds(s1, "a1")).toEqual(["shielded"]); // no bane, no link
-    expect(kinds(s1, "d0")).toEqual([]); // never an enemy
-    expect(spellDef("the-long-table")).toMatchObject({
-      target: "friendly",
-      mana: 18,
-    });
-    expect(
-      actionError(s0, castAction(s0, "the-long-table", [S("d0")])),
-    ).toMatch(/friendly/);
+  it("The Long Table: Fired Up 5 and Shielded 5 on every friendly stack", () => {
+    const s0 = field();
+    const s1 = cast(s0, "the-long-table", []).state;
+    for (const id of ["a0", "a1"])
+      expect(stack(s1, id).conditions).toMatchObject([
+        { kind: "fired-up", size: 5, clock: 3 },
+        { kind: "shielded", size: 5, clock: 3 },
+      ]);
+    expect(kinds(s1, "d0")).toEqual([]);
+    // Fuel doubles both.
+    const jinxed = withConditions(s0, "a0", [{ kind: "hushed", clock: 2 }]);
+    const s2 = cast(jinxed, "the-long-table", [], {
+      fuel: ref(jinxed, "a0", "hushed"),
+    }).state;
+    expect(stack(s2, "a1").conditions.map((c) => c.size)).toEqual([10, 10]);
   });
 });
 
@@ -563,13 +594,13 @@ describe("Clock", () => {
     ).toMatchObject({ kind: "delayed", clock: 2 });
   });
 
-  it("Appointment schedules Harm 24 + 12 P for the next round start", () => {
+  it("Appointment schedules Harm 30 + 14 P for the next round start", () => {
     const s0 = field();
     const s1 = cast(s0, "appointment", [S("d0")]).state;
     expect(s1.scheduled).toHaveLength(1);
     expect(hpLost(s0, s1, "d0")).toBe(0);
     const s2 = nextRound(s1);
-    expect(hpLost(s1, s2, "d0")).toBe(48);
+    expect(hpLost(s1, s2, "d0")).toBe(58);
   });
 
   it("Wind adds or subtracts 2; at 0 it expires and the debt falls due", () => {
@@ -589,20 +620,26 @@ describe("Clock", () => {
     ).toBe("a Hold can only be shortened");
   });
 
-  it("Treacle slows every stack on a hex and the six around it", () => {
-    const s1 = cast(field(), "treacle", [H(8, 5)]).state;
+  it("Treacle slows every enemy stack on a hex and the six around it", () => {
+    const s0 = field({
+      mine: [{ hex: { col: 1, row: 5 } }, { hex: { col: 7, row: 5 } }],
+    });
+    const s1 = cast(s0, "treacle", [H(8, 5)]).state;
     expect(stack(s1, "d0").conditions[0]).toMatchObject({
       kind: "slowed",
-      size: 1,
+      size: 2,
       clock: 3,
     });
     expect(kinds(s1, "d1")).toEqual(["slowed"]);
-    expect(kinds(s1, "a0")).toEqual([]);
+    // Bead bzc.306: a friendly stack in the middle of it is spared.
+    expect(kinds(s1, "a1")).toEqual([]);
   });
 
-  it("Quick March: every friendly stack gains Quickened 1", () => {
+  it("Quick March: every friendly stack gains Quickened 2", () => {
     const s1 = cast(field(), "quick-march", []).state;
-    expect(kinds(s1, "a0")).toEqual(["quickened"]);
+    expect(stack(s1, "a0").conditions).toMatchObject([
+      { kind: "quickened", size: 2, clock: 2 },
+    ]);
     expect(kinds(s1, "a1")).toEqual(["quickened"]);
   });
 
@@ -628,16 +665,16 @@ describe("Clock", () => {
     expect(kinds(s1, "a1")).toEqual(["hastened"]);
   });
 
-  it("Deadline: Reckoning 75 + 30 P, clock 2, falls due as Harm", () => {
+  it("Deadline: Reckoning 150 + 60 P, clock 2, falls due as Harm", () => {
     const s0 = field({ theirs: [{ hex: { col: 8, row: 5 }, count: 40 }] });
     const s1 = cast(s0, "deadline", [S("d0")]).state;
     expect(stack(s1, "d0").conditions[0]).toMatchObject({
       kind: "reckoning",
-      size: 135,
+      size: 270,
       clock: 2,
     });
     const s2 = nextRound(nextRound(s1));
-    expect(hpLost(s1, s2, "d0")).toBe(135);
+    expect(hpLost(s1, s2, "d0")).toBe(270);
   });
 
   it("Double Time: Heartened clock 1 on every friendly stack", () => {
@@ -668,10 +705,10 @@ describe("Hush", () => {
   it("On Credit heals, reviving, and adds a Reckoning of the same size", () => {
     const s0 = patch(field(), "a1", { count: 2, topHp: 10 });
     const s1 = cast(s0, "on-credit", [S("a1")]).state;
-    expect(hpLost(s1, s0, "a1")).toBe(49);
+    expect(hpLost(s1, s0, "a1")).toBe(58);
     expect(stack(s1, "a1").conditions[0]).toMatchObject({
       kind: "reckoning",
-      size: 49,
+      size: 58,
       clock: 3,
     });
   });
@@ -682,8 +719,8 @@ describe("Hush", () => {
     const s1 = cast(s0, "on-credit", [S("a1")], {
       fuel: ref(s0, "a1", "mending"),
     }).state;
-    expect(hpLost(s1, s0, "a1")).toBe(90); // 98, capped at 10 creatures
-    expect(stack(s1, "a1").conditions[0]).toMatchObject({ size: 49 });
+    expect(hpLost(s1, s0, "a1")).toBe(90); // 116, capped at 10 creatures
+    expect(stack(s1, "a1").conditions[0]).toMatchObject({ size: 58 });
   });
 
   it("Bad Omen: Jinxed 25", () => {
@@ -724,12 +761,12 @@ describe("Hush", () => {
     ).toBe("choose a bane");
   });
 
-  it("Lullaby: Asleep under gate 75 + 25 P; Hushed does not change it", () => {
-    const small = field({ theirs: [{ hex: { col: 8, row: 5 }, count: 12 }] });
+  it("Lullaby: Asleep under gate 100 + 40 P; Hushed does not change it", () => {
+    const small = field({ theirs: [{ hex: { col: 8, row: 5 }, count: 18 }] });
     expect(kinds(cast(small, "lullaby", [S("d0")]).state, "d0")).toEqual([
       "asleep",
     ]);
-    const big = field({ theirs: [{ hex: { col: 8, row: 5 }, count: 13 }] });
+    const big = field({ theirs: [{ hex: { col: 8, row: 5 }, count: 19 }] });
     expect(kinds(cast(big, "lullaby", [S("d0")]).state, "d0")).toEqual([]);
     const hushed = withConditions(big, "d0", [{ kind: "hushed", clock: 2 }]);
     expect(kinds(cast(hushed, "lullaby", [S("d0")]).state, "d0")).toEqual([
@@ -743,7 +780,7 @@ describe("Hush", () => {
     const s1 = cast(s0, "second-shift", [H(4, 4)]).state;
     const shade = s1.stacks.find((s) => s.creature.id === "shade");
     expect(shade).toMatchObject({
-      count: 7,
+      count: 10,
       owner: "attacker",
       summoned: true,
     });
@@ -759,9 +796,9 @@ describe("Hush", () => {
     expect(stack(s1, "d0").conditions[0]).toMatchObject({
       kind: "leeched",
       link: "a1",
-      size: 29,
+      size: 47,
     });
-    // d0's turn start: it takes 29 Harm and a1 heals 29, reviving.
+    // d0's turn start: it takes 47 Harm and a1 heals 47, reviving.
     let s = s1;
     while (s.activeStackId !== "d0") {
       s = applyAction(s, {
@@ -769,15 +806,15 @@ describe("Hush", () => {
         stackId: s.activeStackId as string,
       }).state;
     }
-    expect(hpLost(s1, s, "d0")).toBe(29);
-    expect(hpLost(s, s1, "a1")).toBe(29);
+    expect(hpLost(s1, s, "d0")).toBe(47);
+    expect(hpLost(s, s1, "a1")).toBe(47);
   });
 
-  it("Curtain Call raises the recorded creature, 40 + 20 P HP worth", () => {
+  it("Curtain Call raises the recorded creature, 80 + 40 P HP worth", () => {
     const s0 = addRemains(field(), { col: 4, row: 4 }, "attacker");
     const s1 = cast(s0, "curtain-call", [H(4, 4)]).state;
     const back = s1.stacks.find((s) => s.summoned);
-    expect(back).toMatchObject({ count: 8 }); // 80 HP / 10
+    expect(back).toMatchObject({ count: 16 }); // 160 HP / 10
     expect(back?.creature.id).toBe("pike");
     // No cap at the dead stack's starting count: the budget alone decides.
     const few = {
@@ -787,7 +824,7 @@ describe("Hush", () => {
       ),
     };
     const s2 = cast(few, "curtain-call", [H(4, 4)]).state;
-    expect(s2.stacks.find((s) => s.summoned)).toMatchObject({ count: 8 });
+    expect(s2.stacks.find((s) => s.summoned)).toMatchObject({ count: 16 });
   });
 
   it("Pea Soup lays mist within 2: no shooting from it", () => {
@@ -801,7 +838,7 @@ describe("Hush", () => {
     s0 = addRemains(s0, { col: 6, row: 4 }, "defender");
     const s1 = cast(s0, "everybody-up", []).state;
     const shades = s1.stacks.filter((s) => s.creature.id === "shade");
-    expect(shades.map((s) => s.count)).toEqual([8, 8]);
+    expect(shades.map((s) => s.count)).toEqual([13, 13]);
     expect(groundKinds(s1)).toEqual(["corpse@6,4"]);
   });
 
@@ -823,11 +860,11 @@ describe("Storm", () => {
     expect(hpLost(s0, cast(s0, "jolt", [S("d0")]).state, "d0")).toBe(40);
   });
 
-  it("Gust harms 10 + 5 P and pushes 3 hexes toward the enemy's edge", () => {
+  it("Gust harms 15 + 7 P and pushes 3 hexes toward the enemy's edge", () => {
     const s0 = field();
     expect(spellDef("gust").target).toBe("stack");
     const s1 = cast(s0, "gust", [S("d0")]).state;
-    expect(hpLost(s0, s1, "d0")).toBe(20);
+    expect(hpLost(s0, s1, "d0")).toBe(29);
     expect(stack(s1, "d0").hex).toEqual({ col: 11, row: 5 });
     // A friendly stack goes the same way: forward, toward the enemy.
     const s2 = cast(s0, "gust", [S("a1")]).state;
@@ -867,7 +904,7 @@ describe("Storm", () => {
       ],
     };
     const s1 = cast(s0, "gust", [S("d0")]).state;
-    expect(hpLost(s0, s1, "d0")).toBe(27);
+    expect(hpLost(s0, s1, "d0")).toBe(36);
   });
 
   it("Hothead: Fired Up 3 on a friendly stack (bzc.235: no more Burning)", () => {
@@ -916,16 +953,16 @@ describe("Storm", () => {
   it("Broadside harms every stack on a hex and the six around it", () => {
     const s0 = field();
     const s1 = cast(s0, "broadside", [H(8, 5)]).state;
-    expect(hpLost(s0, s1, "d0")).toBe(36);
-    expect(hpLost(s0, s1, "d1")).toBe(36);
+    expect(hpLost(s0, s1, "d0")).toBe(47);
+    expect(hpLost(s0, s1, "d1")).toBe(47);
   });
 
-  it("Cold Snap: Frozen under gate 75 + 25 P; Drenched does not change it", () => {
-    const s0 = field({ theirs: [{ hex: { col: 8, row: 5 }, count: 12 }] });
+  it("Cold Snap: Frozen under gate 100 + 40 P; Drenched does not change it", () => {
+    const s0 = field({ theirs: [{ hex: { col: 8, row: 5 }, count: 18 }] });
     expect(kinds(cast(s0, "cold-snap", [S("d0")]).state, "d0")).toEqual([
       "frozen",
     ]);
-    const big = field({ theirs: [{ hex: { col: 8, row: 5 }, count: 13 }] });
+    const big = field({ theirs: [{ hex: { col: 8, row: 5 }, count: 19 }] });
     expect(kinds(cast(big, "cold-snap", [S("d0")]).state, "d0")).toEqual([]);
     const wet = withConditions(big, "d0", [
       { kind: "drenched", size: 40, clock: 3 },
@@ -935,8 +972,10 @@ describe("Storm", () => {
     ]);
   });
 
-  it("Downpour drenches stacks within 2 and puts out fire", () => {
-    let s0 = field();
+  it("Downpour drenches enemy stacks within 2 and puts out fire", () => {
+    let s0 = field({
+      mine: [{ hex: { col: 1, row: 5 } }, { hex: { col: 7, row: 7 } }],
+    });
     s0 = cast(s0, "wildfire", [H(6, 5)]).state;
     s0 = nextRound(s0);
     const s1 = cast(s0, "downpour", [H(8, 5)]).state;
@@ -944,6 +983,8 @@ describe("Storm", () => {
       kind: "drenched",
       size: 40,
     });
+    // Bead bzc.306: friendly stacks there are spared.
+    expect(kinds(s1, "a1")).toEqual([]);
     const far = s0.ground.filter(
       (g) => g.kind === "fire" && hexDistance(g.hex, { col: 8, row: 5 }) > 2,
     );
@@ -958,11 +999,11 @@ describe("Storm", () => {
     expect(hpLost(s0, cast(s0, "jolt", [S("d0")]).state, "d0")).toBe(56);
   });
 
-  it("Wildfire: fire 9 + 4 P on a hex and the six around it", () => {
+  it("Wildfire: fire 18 + 8 P on a hex and the six around it", () => {
     const s1 = cast(field(), "wildfire", [H(5, 5)]).state;
     const fire = s1.ground.filter((g) => g.kind === "fire");
     expect(fire).toHaveLength(7);
-    expect(fire.every((g) => g.size === 17 && g.clock === 3)).toBe(true);
+    expect(fire.every((g) => g.size === 34 && g.clock === 3)).toBe(true);
   });
 
   it("Whiteout harms within 2 and slows survivors", () => {
@@ -973,7 +1014,7 @@ describe("Storm", () => {
       ],
     });
     const s1 = cast(s0, "whiteout", [H(8, 5)]).state;
-    expect(hpLost(s0, s1, "d0")).toBe(66);
+    expect(hpLost(s0, s1, "d0")).toBe(112);
     expect(stack(s1, "d0").conditions[0]).toMatchObject({
       kind: "slowed",
       size: 2,
@@ -981,18 +1022,25 @@ describe("Storm", () => {
     });
   });
 
-  it("The Sky Falls skips Warded stacks and turns remains to fire", () => {
+  it("The Sky Falls: Harm 120 + 48 P within 3, friend or foe; remains burn", () => {
     let s0 = field({
       theirs: [
-        { hex: { col: 8, row: 5 }, count: 20 },
-        { hex: { col: 8, row: 6 }, count: 20 },
+        { hex: { col: 8, row: 5 }, count: 40 },
+        { hex: { col: 8, row: 6 }, count: 40 },
+      ],
+      mine: [
+        { hex: { col: 1, row: 5 } },
+        { hex: { col: 6, row: 5 }, count: 40 },
       ],
     });
     s0 = withConditions(s0, "d1", [{ kind: "warded", size: 40, clock: 3 }]);
     s0 = addRemains(s0, { col: 9, row: 4 }, "defender");
     const s1 = cast(s0, "the-sky-falls", [H(8, 5)]).state;
-    expect(hpLost(s0, s1, "d0")).toBe(96);
-    expect(hpLost(s0, s1, "d1")).toBe(0);
+    expect(hpLost(s0, s1, "d0")).toBe(216);
+    expect(hpLost(s0, s1, "a1")).toBe(216);
+    // Bead bzc.306: Warded cuts it by its size, as any Harm (it spared the
+    // stack whole, and Sanctuary Oath now covers a whole army).
+    expect(hpLost(s0, s1, "d1")).toBe(129);
     expect(groundKinds(s1)).toContain("fire@9,4");
   });
 });
@@ -1006,8 +1054,18 @@ describe("faction pages", () => {
   it("Thunderclap harms each stack on a hex and the six around it", () => {
     const s0 = field();
     const s1 = cast(s0, "thunderclap", [H(8, 5)]).state;
-    expect(hpLost(s0, s1, "d0")).toBe(24);
-    expect(hpLost(s0, s1, "d1")).toBe(24);
+    expect(hpLost(s0, s1, "d0")).toBe(29);
+    expect(hpLost(s0, s1, "d1")).toBe(29);
+  });
+
+  it("creatures keep the numbers of their own Second Shift and Thunderclap", () => {
+    // Bead bzc.306 raised the heroes' numbers only.
+    expect(spellDef("second-shift").more?.(2)).toMatch(/80 HP/);
+    expect(spellDef("second-shift").more?.(2, "creature")).toMatch(/60 HP/);
+    expect(spellDef("thunderclap").text(2)).toMatch(/Deals 29 damage/);
+    expect(spellDef("thunderclap").text(2, "creature")).toMatch(
+      /Deals 24 damage/,
+    );
   });
 
   it("Last Breath: Harm 20 + 10 P", () => {

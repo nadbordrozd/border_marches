@@ -32,44 +32,54 @@ in the faction documents, not here.
 
 ### 2.1 Conditions
 
-Eleven kinds are engine-standard (RULES_V2 1.3, marked "std"); fourteen are
-new here, the Candy Kingdom adds Stuck
-([FACTION_CANDY.md](FACTION_CANDY.md#3-birthright-sticky)) and the
-Deepforge Steam ([FACTION_DWARVES.md](FACTION_DWARVES.md#3-birthright-stoke)). Clocks shown are typical; each maker states its own. "3 x" is
-the default maximum of RULES_V2 1.3. A condition does not record the tier
-of its maker (the "charge" it fed went with bzc.71's Set Off, and the field
-with bzc.40). Only Turned, Asleep and Frozen are Holds; Scapegoat and
-Leeched are links.
+Eleven kinds are engine-standard (RULES_V2 1.3, marked "std"); fourteen came
+with the shared spells, the Candy Kingdom adds Stuck
+([FACTION_CANDY.md](FACTION_CANDY.md#3-birthright-sticky)), the Deepforge
+Steam ([FACTION_DWARVES.md](FACTION_DWARVES.md#3-birthright-stoke)), and the
+faction books of [MAGIC_V3.md](MAGIC_V3.md) eight more (marked "book"). Sworn
+is kept for old saves only. Clocks shown are typical; each maker states its
+own. "3 x" is the default maximum of RULES_V2 1.3. A condition does not record
+the tier of its maker (the "charge" it fed went with bzc.71's Set Off, and the
+field with bzc.40). Only Turned, Asleep, Frozen and Dazed are Holds; Scapegoat
+and Leeched are links.
 
-| Kind          | School | Polarity | Clock | Size                          | Gate                 | Notes     | Rule                                                                                                 |
-| ------------- | ------ | -------- | ----- | ----------------------------- | -------------------- | --------- | ---------------------------------------------------------------------------------------------------- |
-| **Venomed**   | Bloom  | bane     | 2-3   | Defense lost (max 3 x)        | -                    | std       | -size Defense, never below 0.                                                                        |
-| **Lucky**     | Bloom  | boon     | none  | -                             | -                    | std       | The bearer's next melee attack or shot (not a retaliation) is x 150%, then Lucky ends.               |
-| **Mending**   | Bloom  | boon     | 3     | HP healed per round (max 3 x) | -                    | -         | At the bearer's turn start it heals size HP, reviving.                                               |
-| **Thorned**   | Bloom  | boon     | 3     | Harm returned (max 3 x)       | -                    | -         | When the bearer is struck in melee, the striker takes Harm equal to size.                            |
-| **Ripening**  | Bloom  | boon     | 3     | percent (max 3 x)             | -                    | -         | Strikes by the bearer are x (100 + size)%, and at its turn start size grows by 10.                   |
-| **Turned**    | Accord | bane     | 1-2   | -                             | HP, set by the maker | std; Hold | The stack fights for the side opposite its owner.                                                    |
-| **Heartened** | Accord | boon     | none  | -                             | -                    | std       | After the bearer finishes a turn its side may end Heartened to give it an extra turn.                |
-| **Scapegoat** | Accord | boon     | 3     | -                             | -                    | link      | Redirect link (RULES_V2 1.4): damage to the bearer goes to the far end as Harm.                      |
-| **Shielded**  | Accord | boon     | 3     | Defense gained (max 3 x)      | -                    | -         | +size Defense.                                                                                       |
-| **Warded**    | Accord | boon     | 3     | percent (max 75)              | -                    | -         | Harm the bearer takes is x (100 - size)%.                                                            |
-| **Mollified** | Accord | bane     | 2-3   | percent (max 75)              | -                    | -         | Strikes by the bearer are x (100 - size)%.                                                           |
-| **Delayed**   | Clock  | bane     | 2     | -                             | -                    | std       | Timeline class last; the bearer cannot Wait.                                                         |
-| **Hastened**  | Clock  | boon     | 2     | -                             | -                    | std       | Timeline class first.                                                                                |
-| **Quickened** | Clock  | boon     | 2-3   | Speed gained (max 3 x)        | -                    | -         | +size Speed.                                                                                         |
-| **Slowed**    | Clock  | bane     | 2-3   | Speed lost (max 3 x)          | -                    | -         | -size Speed, never below 1.                                                                          |
-| **Stuck**     | Clock  | bane     | 2     | -                             | -                    | Candy     | The bearer cannot walk, nor use a rule that replaces its walk; pushes and pulls still move it.       |
-| **Asleep**    | Hush   | bane     | 2     | -                             | HP, set by the maker | std; Hold | Cannot act or retaliate; any damage it takes ends Asleep.                                            |
-| **Shaken**    | Hush   | bane     | 2-3   | -                             | -                    | std       | Timeline class last; the bearer cannot Wait.                                                         |
-| **Jinxed**    | Hush   | bane     | 3     | percent (max 3 x)             | -                    | std       | The bearer cannot retaliate, and Strikes against it are x (100 + size)%.                             |
-| **Reckoning** | Hush   | bane     | 2-3   | debt owed (max 3 x)           | -                    | -         | A debt: when its clock expires the bearer takes Harm equal to size.                                  |
-| **Hushed**    | Hush   | bane     | 2     | -                             | -                    | -         | The bearer cannot shoot.                                                                             |
-| **Leeched**   | Hush   | bane     | 2-3   | Harm per round (max 3 x)      | -                    | link      | At the bearer's turn start it takes Harm equal to size and the far end heals that much, reviving.    |
-| **Burning**   | Storm  | bane     | 2-3   | Harm per round (max 3 x)      | -                    | std       | At the bearer's turn start it takes Harm equal to size.                                              |
-| **Frozen**    | Storm  | bane     | 1-2   | -                             | HP, set by the maker | std; Hold | Cannot act or retaliate; the first Strike against it is x 200% and ends Frozen.                      |
-| **Drenched**  | Storm  | bane     | 2-3   | percent (max 100)             | -                    | -         | Harm the bearer takes is x (100 + size)%.                                                            |
-| **Fired Up**  | Storm  | boon     | 2-3   | Attack gained (max 3 x)       | -                    | -         | +size Attack.                                                                                        |
-| **Steam**     | Storm  | boon     | none  | 1 to 3 (max 3)                | -                    | Deepforge | Every Strike of the bearer's next attack, shot or retaliation is x (100 + 50 x size)%; then it ends. |
+| Kind             | School | Polarity | Clock         | Size                          | Gate                 | Notes      | Rule                                                                                                                                |
+| ---------------- | ------ | -------- | ------------- | ----------------------------- | -------------------- | ---------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| **Venomed**      | Bloom  | bane     | 2-3           | Defense lost (max 3 x)        | -                    | std        | -size Defense, never below 0.                                                                                                       |
+| **Lucky**        | Bloom  | boon     | none          | -                             | -                    | std        | The bearer's next melee attack or shot (not a retaliation) is x 150%, then Lucky ends.                                              |
+| **Mending**      | Bloom  | boon     | 3             | HP healed per round (max 3 x) | -                    | -          | At the bearer's turn start it heals size HP, reviving.                                                                              |
+| **Thorned**      | Bloom  | boon     | 3             | Harm returned (max 3 x)       | -                    | -          | When the bearer is struck in melee, the striker takes Harm equal to size.                                                           |
+| **Ripening**     | Bloom  | boon     | 3             | percent (max 3 x)             | -                    | -          | Strikes by the bearer are x (100 + size)%, and at its turn start size grows by 10.                                                  |
+| **Turned**       | Accord | bane     | 1-2           | -                             | HP, set by the maker | std; Hold  | The stack fights for the side opposite its owner.                                                                                   |
+| **Heartened**    | Accord | boon     | none          | -                             | -                    | std        | After the bearer finishes a turn its side may end Heartened to give it an extra turn.                                               |
+| **Scapegoat**    | Accord | boon     | 3             | -                             | -                    | link       | Redirect link (RULES_V2 1.4): damage to the bearer goes to the far end as Harm.                                                     |
+| **Shielded**     | Accord | boon     | 3             | Defense gained (max 3 x)      | -                    | -          | +size Defense.                                                                                                                      |
+| **Warded**       | Accord | boon     | 3             | percent (max 75)              | -                    | -          | Harm the bearer takes is x (100 - size)%.                                                                                           |
+| **Mollified**    | Accord | bane     | 2-3           | percent (max 75)              | -                    | -          | Strikes by the bearer are x (100 - size)%.                                                                                          |
+| **Delayed**      | Clock  | bane     | 2             | -                             | -                    | std        | Timeline class last; the bearer cannot Wait.                                                                                        |
+| **Hastened**     | Clock  | boon     | 2             | -                             | -                    | std        | Timeline class first.                                                                                                               |
+| **Quickened**    | Clock  | boon     | 2-3           | Speed gained (max 3 x)        | -                    | -          | +size Speed.                                                                                                                        |
+| **Slowed**       | Clock  | bane     | 2-3           | Speed lost (max 3 x)          | -                    | -          | -size Speed, never below 1.                                                                                                         |
+| **Stuck**        | Clock  | bane     | 2             | -                             | -                    | Candy      | The bearer cannot walk, nor use a rule that replaces its walk; pushes and pulls still move it.                                      |
+| **Asleep**       | Hush   | bane     | 2             | -                             | HP, set by the maker | std; Hold  | Cannot act or retaliate; any damage it takes ends Asleep.                                                                           |
+| **Shaken**       | Hush   | bane     | 2-3           | -                             | -                    | std        | Timeline class last; the bearer cannot Wait.                                                                                        |
+| **Jinxed**       | Hush   | bane     | 3             | percent (max 3 x)             | -                    | std        | The bearer cannot retaliate, and Strikes against it are x (100 + size)%.                                                            |
+| **Reckoning**    | Hush   | bane     | 2-3           | debt owed (max 3 x)           | -                    | -          | A debt: when its clock expires the bearer takes Harm equal to size.                                                                 |
+| **Hushed**       | Hush   | bane     | 2             | -                             | -                    | -          | The bearer cannot shoot.                                                                                                            |
+| **Leeched**      | Hush   | bane     | 2-3           | Harm per round (max 3 x)      | -                    | link       | At the bearer's turn start it takes Harm equal to size and the far end heals that much, reviving.                                   |
+| **Burning**      | Storm  | bane     | 2-3           | Harm per round (max 3 x)      | -                    | std        | At the bearer's turn start it takes Harm equal to size.                                                                             |
+| **Frozen**       | Storm  | bane     | 1-2           | -                             | HP, set by the maker | std; Hold  | Cannot act or retaliate; the first Strike against it is x 200% and ends Frozen.                                                     |
+| **Drenched**     | Storm  | bane     | 2-3           | percent (max 100)             | -                    | -          | Harm the bearer takes is x (100 + size)%.                                                                                           |
+| **Fired Up**     | Storm  | boon     | 2-3           | Attack gained (max 3 x)       | -                    | -          | +size Attack.                                                                                                                       |
+| **Steam**        | Storm  | boon     | none          | 1 to 3 (max 3)                | -                    | Deepforge  | Every Strike of the bearer's next attack, shot or retaliation is x (100 + 50 x size)%; then it ends.                                |
+| **Double Blow**  | Accord | boon     | none          | -                             | -                    | book       | The bearer's next melee attack or shot (not a retaliation) is x 200%, then it ends.                                                 |
+| **Armoured**     | Accord | boon     | 2-3           | percent (max 75)              | -                    | book       | Strikes against the bearer are x (100 - size)%; Harm is not reduced.                                                                |
+| **Enraged**      | Storm  | boon     | 2-3           | percent (max 3 x)             | -                    | book       | Strikes by the bearer are x (100 + size)%.                                                                                          |
+| **Bloodthirsty** | Hush   | boon     | 3             | percent (max 100)             | -                    | book       | The bearer heals size% of the damage its Strikes deal, reviving.                                                                    |
+| **Terrified**    | Hush   | bane     | 2             | -                             | -                    | book       | The bearer cannot retaliate.                                                                                                        |
+| **Dazed**        | Clock  | bane     | its next turn | -                             | -                    | book; Hold | The bearer misses its next turn; it still retaliates.                                                                               |
+| **Plague**       | Hush   | bane     | 3             | Harm per round (max 3 x)      | -                    | book       | At the bearer's turn start it takes Harm equal to size, and stacks of its side next to it catch it for the rounds left.             |
+| **Long Night**   | Hush   | bane     | 3             | Harm per round (max 3 x)      | -                    | book       | At the end of each round the bearer takes Harm equal to size; the other side's most wounded stack heals half of the loss, reviving. |
 
 ### 2.2 Ground
 
@@ -77,111 +87,84 @@ Ice from the concept is not used in v0.2: it needs the sliding law of a
 landfall. Sweets are the Candy Kingdom's remains: every Candy creature
 leaves them, and the Larder uses them.
 
-| Kind         | Class    | School | Size | Clock | Rule                                                                                                    |
-| ------------ | -------- | ------ | ---- | ----- | ------------------------------------------------------------------------------------------------------- |
-| **rock**     | blocking | -      | -    | none  | Nothing enters (the MVP obstacle).                                                                      |
-| **corpse**   | remains  | -      | -    | none  | Left by a dead stack tagged `corpse`; a rule that uses remains consumes it.                             |
-| **bones**    | remains  | -      | -    | none  | Left by a dead stack tagged `bones`; a rule that uses remains consumes it.                              |
-| **wreck**    | remains  | -      | -    | none  | Left by a dead stack tagged `wreck`; a rule that uses remains consumes it.                              |
-| **fire**     | hazard   | Storm  | Harm | 2-3   | A stack that enters it, or starts its turn in it, takes Harm equal to size.                             |
-| **brambles** | hazard   | Bloom  | Harm | 3     | A stack that enters it, or starts its turn in it, takes Harm equal to size and gains Slowed 1, clock 2. |
-| **mist**     | surface  | Hush   | -    | 2-3   | A stack standing in it cannot shoot, and shots against it are x 50%.                                    |
+| Kind          | Class    | School | Size | Clock | Rule                                                                                                    |
+| ------------- | -------- | ------ | ---- | ----- | ------------------------------------------------------------------------------------------------------- |
+| **rock**      | blocking | -      | -    | none  | Nothing enters (the MVP obstacle).                                                                      |
+| **corpse**    | remains  | -      | -    | none  | Left by a dead stack tagged `corpse`; a rule that uses remains consumes it.                             |
+| **bones**     | remains  | -      | -    | none  | Left by a dead stack tagged `bones`; a rule that uses remains consumes it.                              |
+| **wreck**     | remains  | -      | -    | none  | Left by a dead stack tagged `wreck`; a rule that uses remains consumes it.                              |
+| **fire**      | hazard   | Storm  | Harm | 2-3   | A stack that enters it, or starts its turn in it, takes Harm equal to size.                             |
+| **brambles**  | hazard   | Bloom  | Harm | 3     | A stack that enters it, or starts its turn in it, takes Harm equal to size and gains Slowed 1, clock 2. |
+| **mist**      | surface  | Hush   | -    | 2-3   | A stack standing in it cannot shoot, and shots against it are x 50%.                                    |
+| **sweets**    | remains  | -      | -    | none  | Left by a dead stack tagged `sweets`; a rule that uses remains consumes it.                             |
+| **iron-wall** | blocking | -      | -    | 3     | Nobody walks through it; shots pass over it and fliers cross it.                                        |
 
 ### 2.3 Makers and users
 
-The admission rule (RULES_V2 1.3): a new condition kind needs three makers
-and three users across at least two factions or schools. A **maker** is a
-rule that puts the kind on the board. A **user** is a rule other than the
-kind's own that names the kind and pays out because of it. The five tools,
-Echo and Fuel work on every kind and are not counted. Morale and Luck
-sources count as makers of Heartened and Lucky. "Sources" counts the
-distinct schools and source types (artifact, stray, army skill and so on)
-among a kind's makers and users. Faction creatures will add to these lists.
-The Lost World (FACTION_LOST_WORLD 5.2, playable since bead bzc.217) makes
-only existing kinds and adds a maker to six: Blinding Spit (Jinxed), Bolas
-(Slowed), Acid Spit (Venomed), War Paint (Ripening), the Hot Springs
-(Mending) and Tame (Turned). The Sources column is left as it was.
+A **maker** is a rule in play that puts the kind on the board. A **user** is a
+rule other than the kind's own that names the kind and pays out because of it.
+The five tools, Echo, Fuel, and rules that end or stretch every bane or boon
+(Poultice, Royal Pardon, the two Bulbs) work on all kinds and are not listed.
+Morale and Luck sources count as makers of Heartened and Lucky.
 
-| Kind          |     | Makers                                                                                                                                                                                                            | Users                                                                                                                                             | Sources |
-| ------------- | --- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
-| **Venomed**   | std | 4: Nettle (spell), Briar Patch (feat), Gardener's Apron (Wonder), Acid Spit (Spitter Drill)                                                                                                                       | 1: Poultice (spell)                                                                                                                               | 3       |
-| **Lucky**     | std | 4: Lucky Streak (skill), Four-Leaf Buttonhole (Trinket), Lucky Penny (Trinket), Jar of Fair Chances (consumable)                                                                                                  | 1: Double or Nothing (feat)                                                                                                                       | 3       |
-| **Mending**   | new | 5: Orchard Day (spell), Watering Can (Wonder), Witch-Hazel (consumable), Groundskeeper (creature), The Hot Springs (Keystone Hall)                                                                                | 3: Second Spring (spell), Green Thumb (feat), Gardener's Apron (Wonder)                                                                           | 3       |
-| **Thorned**   | new | 4: Thornskin (spell), Thornmail Vest (Wonder), Groundskeeper (creature), Jellyfish (creature)                                                                                                                     | 3: Briar Patch (feat), Burr (feat), Hedge-Clipper Shears (Wonder)                                                                                 | 3       |
-| **Ripening**  | new | 5: Ripen (spell), Windfall (feat), Late-Harvest Cordial (consumable), Prize Pumpkin (creature), War Paint (Shaman page)                                                                                           | 3: Harvest (feat), Windfall (feat), Cider Flask (Wonder)                                                                                          | 4       |
-| **Turned**    | std | 4: Sign Here (spell), Change of Heart (spell), Notary (creature), Tame (Beastcaller Command)                                                                                                                      | 0                                                                                                                                                 | 1       |
-| **Heartened** | std | 7: Take Heart (spell), Double Time (spell), Banner (skill), Regimental Sash (Trinket), Brass Bugle (Trinket), Whetstone Pendant (Wonder), Bottled Cheer (consumable)                                              | 2: Mob Rule (feat), Vow of Flesh and Blood (vow)                                                                                                  | 5       |
-| **Scapegoat** | new | 4: Scapegoat (spell), Notary's Seal (Wonder), The Unsigned Treaty (Marvel piece), Whipping Boy (creature)                                                                                                         | 4: Vow of the Still Air (vow), Treaty Ink (Marvel), The Quill (Marvel piece), The Blotter (Marvel piece)                                          | 4       |
-| **Shielded**  | new | 4: Close Ranks (spell), Drill Sergeant (skill), Ambush (skill), Tin Titan (creature)                                                                                                                              | 3: Return in Kind (feat), Gumshoe (creature), Ogre (creature)                                                                                     | 4       |
-| **Warded**    | new | 3: Sanctuary Oath (spell), Umbrella of State (Wonder), Deep-Sea Diver (creature)                                                                                                                                  | 3: The Sky Falls (spell), Mirror Ward (feat), Lightning Rod (Wonder)                                                                              | 5       |
-| **Mollified** | new | 4: Soft Words (spell), Pressed Olive Branch (Wonder), Crooner (creature), Siren (creature)                                                                                                                        | 3: Peace Dividend (feat), Notary (creature), Vampire (drill)                                                                                      | 5       |
-| **Delayed**   | std | 5: Late Bell (spell), Encore (spell), Ambush (skill), Ball and Chain (cursed Wonder), Winder (creature)                                                                                                           | 2: First Bell (spell), Pile On (feat)                                                                                                             | 4       |
-| **Hastened**  | std | 3: First Bell (spell), Forced March (spell), Ambush (skill)                                                                                                                                                       | 1: Late Bell (spell)                                                                                                                              | 2       |
-| **Quickened** | new | 3: Quick March (spell), Drum Major's Baton (Wonder), Newsie (creature)                                                                                                                                            | 3: Quickstep (feat), Metronome Spurs (Wonder), Winder (creature)                                                                                  | 4       |
-| **Slowed**    | new | 7: Bramble Row (spell), Treacle (spell), Whiteout (spell), Hedge-Clipper Shears (Wonder), Metronome Spurs (Wonder), Drowned Sailor (creature), Bolas (Caveman Drill)                                              | 3: Pile On (feat), Rigger (creature), Longbowman (drill)                                                                                          | 6       |
-| **Stuck**     | new | 4: Sticky (Candy birthright), Come In, Dear (Confectioner Command), Flypaper Ribbon (Wonder), Sea Serpent (creature)                                                                                              | 3: Sitting Ducks (Peppermint Archer), Crack! (Nutcracker Command), Pile On (feat)                                                                 | 5       |
-| **Asleep**    | std | 2: Lullaby (spell), Sleeping Cap of the Night Watch (cursed Wonder)                                                                                                                                               | 0                                                                                                                                                 | 2       |
-| **Shaken**    | std | 1: The Thirteenth Chime (cursed Wonder)                                                                                                                                                                           | 2: Take Heart (spell), Pile On (feat)                                                                                                             | 3       |
-| **Jinxed**    | std | 4: Bad Omen (spell), Double or Nothing (feat), The Albatross (cursed Wonder), Blinding Spit (Spitter)                                                                                                             | 0                                                                                                                                                 | 3       |
-| **Reckoning** | new | 4: Deadline (spell), On Credit (spell), IOU Pad (cursed Wonder), Loan Shark (creature)                                                                                                                            | 5: Co-signer (feat), Compound Interest (feat), Bailiff's Greatcoat (Wonder), The Hourglass with No Bottom (Marvel), The Upper Bulb (Marvel piece) | 6       |
-| **Hushed**    | new | 3: Hush Now (spell), Felt Slippers of the Night Shift (Wonder), Gremlin (creature)                                                                                                                                | 3: Gag Rule (feat), Gumshoe (creature), Vampire (drill)                                                                                           | 5       |
-| **Leeched**   | new | 3: Leech Line (spell), Bloodstone Ring (Wonder), Bog Leech (creature)                                                                                                                                             | 5: Bloodletting (feat), Thicker than Water (feat), Vow of the Still Air (vow), Treaty Ink (Marvel), The Quill (Marvel piece)                      | 5       |
-| **Burning**   | std | 2: Blaze of Glory (feat), Coat of Embers (cursed Wonder) (Hothead's left with bzc.235)                                                                                                                            | 2: Firewalkers (feat), Lamplighter (creature)                                                                                                     | 3       |
-| **Frozen**    | std | 3: Cold Snap (spell), Winter's Pocket Watch (Wonder), Rime Walrus (creature)                                                                                                                                      | 1: Cold Hands (feat)                                                                                                                              | 4       |
-| **Drenched**  | new | 3: Downpour (spell), Leaky Bucket (Wonder), Lagoon Lurker (creature)                                                                                                                                              | 3: Soaked Powder (feat), Chain Lightning (feat), Rime Walrus (creature)                                                                           | 4       |
-| **Fired Up**  | new | 8: Hothead (spell), Drill Sergeant (skill), Mob Rule (feat), Thicker than Water (feat), Coat of Embers (cursed Wonder), The Odd Cufflink (Marvel piece), Fire-Eater's Draught (consumable), Loan Shark (creature) | 3: Firewalkers (feat), Blaze of Glory (feat), Whetstone Pendant (Wonder)                                                                          | 7       |
-| **Steam**     | new | 3: Stoke (Deepforge birthright), The Great Boiler (Keystone Hall), Pocket Boiler (Wonder)                                                                                                                         | 3: Ram (Steam Tank), Overpressure (Artificer Command), Scalding (feat)                                                                            | 6       |
+These lists were read from the code in bead bzc.306. The admission rule of
+RULES_V2 1.3 (three makers and three users for a new kind) held when the kinds
+were made; it no longer does, and that is accepted. Beads bzc.188 and bzc.190
+([CREATURES_V3.md](CREATURES_V3.md) 3.6 and 6) took the condition rules off
+most creatures, and bead bzc.307 gave the Wonders plain effects of their own:
+the basic game comes before the condition web. The kinds of the faction books
+exist for one plain spell each and have no users on purpose.
 
-All 14 new kinds have at least three makers from at least two sources,
-and at least three users, except that bead `border_marches-bzc.188`
-([CREATURES_V3.md](CREATURES_V3.md)) retired the Vampire's Mesmerise and
-the Longbowman's Pin Down Drills (and with them the rows naming them
-below), which leaves Mollified, Hushed and Slowed with two users each;
-accepted. Bead `border_marches-bzc.71` took the spell
-riders that read a second condition out of eight spells (section 7),
-which left Mollified with 1 user and Shielded, Quickened, Slowed, Hushed
-and Drenched with 2. Bead `border_marches-bzc.40` gave them creature
-users, most of them the old softener riders moved from the Hold spells
-onto the creatures' own Holds:
+| Kind             |      | Makers                                                                                                                                                                                                                                                                                           | Users                                                                                     |
+| ---------------- | ---- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------- |
+| **Venomed**      | std  | Nettle, Smash Everything! (spells); Briar Patch (feat); Wolf Rider, Gumshoe (creatures); Grave Rot (Ghoul Drill), Acid Spit (Spitter Drill)                                                                                                                                                      | -                                                                                         |
+| **Lucky**        | std  | Lucky Streak (skill); Four-Leaf Buttonhole, Lucky Penny, Mermaid's Comb (Trinkets); Jar of Fair Chances (consumable); Launch Ramp (Horde building)                                                                                                                                               | Double or Nothing (feat)                                                                  |
+| **Mending**      | new  | Orchard Day (spell); Witch-Hazel (consumable); Groundskeeper (creature); The Hot Springs (Keystone Hall)                                                                                                                                                                                         | Second Spring (spell); Green Thumb (feat)                                                 |
+| **Thorned**      | new  | Thornskin (spell); Thornmail Vest (Wonder); Groundskeeper, Jellyfish (creatures)                                                                                                                                                                                                                 | Briar Patch, Burr (feats)                                                                 |
+| **Ripening**     | new  | Ripen, War Paint (spells; the Shaman casts War Paint); Windfall (feat); Late-Harvest Cordial (consumable)                                                                                                                                                                                        | Harvest, Windfall (feats)                                                                 |
+| **Turned**       | std  | Sign Here, Change of Heart (spells); Tame (Beastcaller Command)                                                                                                                                                                                                                                  | -                                                                                         |
+| **Heartened**    | std  | Take Heart, Double Time (spells); Banner (skill); Regimental Sash, Brass Bugle (Trinkets); Bottled Cheer (consumable); Round Table (Keystone Hall); Orla Bonesinger (hero)                                                                                                                       | Mob Rule (feat); Vow of Flesh and Blood (vow)                                             |
+| **Scapegoat**    | new  | Scapegoat (spell); Treaty Ink (Marvel); The Unsigned Treaty (Marvel piece)                                                                                                                                                                                                                       | Vow of the Still Air (vow); Treaty Ink (Marvel)                                           |
+| **Shielded**     | new  | Close Ranks, The Long Table, Hold the Line, Plate Up (spells); Drill Sergeant, Ambush (skills); Ship's Anchor (Wonder)                                                                                                                                                                           | Return in Kind (feat)                                                                     |
+| **Warded**       | new  | Sanctuary Oath (spell); Umbrella of State (Wonder)                                                                                                                                                                                                                                               | Mirror Ward (feat)                                                                        |
+| **Mollified**    | new  | Soft Words, Grave Chill, Sugar Crash (spells); Pressed Olive Branch (Wonder); Crooner, Siren (creatures)                                                                                                                                                                                         | Peace Dividend (feat)                                                                     |
+| **Delayed**      | std  | Late Bell, Encore (spells); Ambush (skill); Ball and Chain (cursed Wonder)                                                                                                                                                                                                                       | First Bell (spell); Pile On (feat)                                                        |
+| **Hastened**     | std  | First Bell, Forced March (spells); Ambush (skill); Metronome Spurs, Corsair's Cutlass (Wonders); The Hourglass with No Bottom (Marvel); Larder, The Four O'Clock (Candy buildings)                                                                                                               | Late Bell (spell)                                                                         |
+| **Quickened**    | new  | Quick March, Sugar Rush, Big Loud Horn, Blood Frenzy (spells)                                                                                                                                                                                                                                    | Quickstep (feat)                                                                          |
+| **Slowed**       | new  | Bramble Row, Treacle, Whiteout, Grave Chill, Sugar Crash (spells); Winder, Drowned Sailor (creatures); Cool Mint (Peppermint Archer Drill), Bolas (Caveman Drill)                                                                                                                                | Pile On (feat)                                                                            |
+| **Stuck**        | new  | Sticky (Candy birthright); Sticky Toffee, Tar Pit (spells); Come In, Dear (Confectioner Command); Flypaper Ribbon, Ship's Anchor (Wonders); Sea Serpent (creature)                                                                                                                               | Sitting Ducks (Peppermint Archer); Crack! (Nutcracker Command); Pile On (feat)            |
+| **Asleep**       | std  | Lullaby, Nap Time (spells); Sleeping Cap of the Night Watch (cursed Wonder)                                                                                                                                                                                                                      | -                                                                                         |
+| **Shaken**       | std  | Last Rites (Mortician Command); The Thirteenth Chime (cursed Wonder)                                                                                                                                                                                                                             | Take Heart (spell); Pile On (feat)                                                        |
+| **Jinxed**       | std  | Bad Omen (spell); Last Rites (Mortician Command); Double or Nothing (feat); The Albatross (cursed Wonder); Spitter (creature)                                                                                                                                                                    | -                                                                                         |
+| **Reckoning**    | new  | Deadline, On Credit (spells); IOU Pad (cursed Wonder)                                                                                                                                                                                                                                            | Co-signer, Compound Interest (feats)                                                      |
+| **Hushed**       | new  | Hush Now, Stink Bomb (spells); Felt Slippers of the Night Shift (Wonder); Doctor Ignatius Crane (hero)                                                                                                                                                                                           | Gag Rule (feat)                                                                           |
+| **Leeched**      | new  | Leech Line (spell)                                                                                                                                                                                                                                                                               | Bloodletting, Thicker than Water (feats); Vow of the Still Air (vow); Treaty Ink (Marvel) |
+| **Burning**      | std  | Hot Rock, Overheat (spells); Blaze of Glory, Scalding (feats); Coat of Embers (cursed Wonder); Lamplighter, Rivet Gunner (creatures); Fire Pots (Bomb Chucker Drill)                                                                                                                             | Firewalkers (feat); Red-Hot Rivets (Rivet Gunner Drill)                                   |
+| **Frozen**       | std  | Cold Snap (spell)                                                                                                                                                                                                                                                                                | Cold Hands (feat)                                                                         |
+| **Drenched**     | new  | Downpour (spell); The Drowned Man's Locket (cursed Wonder); a wet landing (NAVAL 3)                                                                                                                                                                                                              | Soaked Powder, Chain Lightning (feats)                                                    |
+| **Fired Up**     | new  | Hothead, The Long Table, Sugar Rush, Mob Rule, Big Loud Horn (spells); Drill Sergeant (skill); Mob Rule, Thicker than Water (feats); Coat of Embers (cursed Wonder); Corsair's Cutlass (Wonder); The Odd Cufflink (Marvel piece); Fire-Eater's Draught (consumable); Snagga Three-Kettles (hero) | Firewalkers, Blaze of Glory (feats)                                                       |
+| **Steam**        | new  | Stoke (Deepforge birthright); The Great Boiler (Keystone Hall); Auntie Valvina Steamwright (hero)                                                                                                                                                                                                | Ram (Steam Tank); Blow Off Steam (Artificer Command); Scalding (feat)                     |
+| **Double Blow**  | book | Charge! (spell)                                                                                                                                                                                                                                                                                  | -                                                                                         |
+| **Armoured**     | book | Shining Armour, Thick Hide (spells)                                                                                                                                                                                                                                                              | -                                                                                         |
+| **Enraged**      | book | Overheat, Smash Everything!, Blood Frenzy (spells)                                                                                                                                                                                                                                               | -                                                                                         |
+| **Bloodthirsty** | book | Blood Thirst (spell)                                                                                                                                                                                                                                                                             | -                                                                                         |
+| **Terrified**    | book | Terror, Roar (spells)                                                                                                                                                                                                                                                                            | -                                                                                         |
+| **Dazed**        | book | Brain Freeze (spell)                                                                                                                                                                                                                                                                             | -                                                                                         |
+| **Plague**       | book | Plague (spell)                                                                                                                                                                                                                                                                                   | -                                                                                         |
+| **Long Night**   | book | The Long Night (spell)                                                                                                                                                                                                                                                                           | -                                                                                         |
 
-| Kind      | New user                     | Rule                                                                                |
-| --------- | ---------------------------- | ----------------------------------------------------------------------------------- |
-| Mollified | Notary, Stamp                | The Turned gate (15 HP per Notary) is doubled against a Mollified stack             |
-| Mollified | Vampire, Mesmerise (drill)   | The Asleep gate (30 HP per Vampire) is doubled against a Hushed or Mollified stack  |
-| Hushed    | Vampire, Mesmerise (drill)   | As above                                                                            |
-| Drenched  | Rime Walrus, Cold Front      | The Frozen gate (15 HP per Walrus) is doubled against a Drenched stack              |
-| Slowed    | Longbowman, Pin Down (drill) | The Delayed gate (15 HP per Longbowman) is doubled against a Slowed stack           |
-| Quickened | Winder, Wind Up              | Quickened Winders reach 6 hexes instead of 3                                        |
-| Shielded  | Gumshoe, Dead to Rights      | Its shots ignore Shielded (CONTENT_CREATURES 2 always said so; now the engine does) |
-| Shielded  | Ogre, Hurl                   | Never works on a Shielded stack                                                     |
+Ground, read the same way (remains are made by any death; their users are the
+rules that use remains):
 
-Bead `border_marches-bzc.190` ([CREATURES_V3.md](CREATURES_V3.md) 3.6)
-then took the condition rules off the strays: the creature entries above
-and below for the Gremlin (Hushed), Notary (Stamp), Whipping Boy
-(Scapegoat), Loan Shark (Fired Up, Reckoning), Bog Leech (Leeched),
-Lagoon Lurker (Drenched), Fire-Eater (fire), Rime Walrus (Frozen,
-Drenched), Tin Titan (Shielded), Prize Pumpkin (Ripening), Winder (Delayed,
-Quickened), Newsie (Quickened), Rigger (fire, brambles), Gumshoe (Shielded,
-Hushed), Deep-Sea Diver (Warded) and Lamplighter (fire as a user) are gone,
-as are the combos of section 5 that open with them. The Lamplighter now
-makes Burning and the Winder Slowed. Accepted (CREATURES_V3 6): the basic
-game comes before the condition web.
-
-The standard kinds are exempt: for several of them (Jinxed, Asleep,
-Turned) the kind's own rule is the payoff, and the factions will add
-named users.
-
-Ground, counted the same way (remains are made by any death; the
-users listed for corpse, bones and wreck are the rules that use remains):
-
-| Kind         | Makers                                                            | Users                                                                                                                                                                          |
-| ------------ | ----------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| **corpse**   | Any death of a stack with that tag                                | 8: Second Shift (spell), Curtain Call (spell), Everybody Up (spell), The Sky Falls (spell), Gleaner (feat), Vow of the Grave (vow), Sexton's Spade (Wonder), Sexton (creature) |
-| **bones**    | Any death of a stack with that tag                                | 8: Second Shift (spell), Curtain Call (spell), Everybody Up (spell), The Sky Falls (spell), Gleaner (feat), Vow of the Grave (vow), Sexton's Spade (Wonder), Sexton (creature) |
-| **wreck**    | Any death of a stack with that tag                                | 8: Second Shift (spell), Curtain Call (spell), Everybody Up (spell), The Sky Falls (spell), Gleaner (feat), Vow of the Grave (vow), Sexton's Spade (Wonder), Sexton (creature) |
-| **fire**     | 3: Wildfire (spell), The Sky Falls (spell), Fire-Eater (creature) | 6: Gust (spell), Downpour (spell), Mirror Ward (feat), Firewalkers (feat), Lamplighter (creature), Rigger (creature)                                                           |
-| **brambles** | 3: Bramble Row (spell), Seed Bombs (feat), Seedling (creature)    | 3: Gust (spell), Mirror Ward (feat), Rigger (creature)                                                                                                                         |
-| **mist**     | 2: Pea Soup (spell), Shade (creature)                             | 0                                                                                                                                                                              |
+| Kind              | Makers                                                      | Users                                                                                                                                                                                              |
+| ----------------- | ----------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **corpse, bones** | Any death of a stack with that tag                          | Second Shift, Curtain Call, Everybody Up, The Sky Falls, Up Again, The Big One (spells); Gleaner (feat); Vow of the Grave (vow); Last Rites (Mortician Command); One More Time (Mortician Command) |
+| **wreck**         | Any death of a stack with that tag                          | As above                                                                                                                                                                                           |
+| **sweets**        | Any death of a stack with that tag                          | As above; Larder (Candy building)                                                                                                                                                                  |
+| **fire**          | Wildfire, The Sky Falls, The Big One (spells)               | Gust, Downpour (spells); Mirror Ward, Firewalkers (feats); Red-Hot Rivets (Rivet Gunner Drill)                                                                                                     |
+| **brambles**      | Bramble Row (spell); Seed Bombs (feat); Seedling (creature) | Gust (spell); Mirror Ward (feat)                                                                                                                                                                   |
+| **mist**          | Pea Soup (spell); Shade (creature)                          | -                                                                                                                                                                                                  |
+| **iron-wall**     | Iron Wall (spell)                                           | -                                                                                                                                                                                                  |
 
 ## 3. Battle spells
 
@@ -191,33 +174,33 @@ Healing, summoning, effects that grow. Allied: Storm, Accord. Opposed: Clock, Hu
 
 | Spell             | Tier | Mana | Target                                        | Effect                                                                                                | Fuel doubles       | Condition and ground kinds |
 | ----------------- | ---- | ---- | --------------------------------------------- | ----------------------------------------------------------------------------------------------------- | ------------------ | -------------------------- |
-| **Poultice**      | 1    | 4    | One stack                                     | Heal 20 + 10 P (no reviving), and end Venomed on the target.                                          | The heal           | uses Venomed               |
+| **Poultice**      | 1    | 4    | One stack                                     | End every bane on it, then heal 15 + 8 P, reviving.                                                   | The heal           | -                          |
 | **Thornskin**     | 1    | 4    | One stack                                     | Add Thorned, size 6 + 3 P, clock 3.                                                                   | Thorned's size     | makes Thorned              |
-| **Nettle**        | 1    | 4    | One stack                                     | Harm 12 + 6 P, and add Venomed 2, clock 3.                                                            | The Harm           | makes Venomed              |
+| **Nettle**        | 1    | 4    | One stack                                     | Harm 20 + 9 P, and add Venomed 2, clock 3.                                                            | The Harm           | makes Venomed              |
 | **Feed**          | 3    | 8    | One condition with size above 0               | Condition tool (RULES_V2 2.7): its size grows by half, rounded up, to at most its maximum; not Holds. | None (tool)        | -                          |
-| **Regrow**        | 2    | 8    | One stack                                     | Heal 30 + 15 P, reviving.                                                                             | The heal           | -                          |
-| **Sprout**        | 2    | 7    | One free hex                                  | Summon Seedlings worth 30 + 15 P HP (HP 6 each).                                                      | The summon budget  | -                          |
-| **Bramble Row**   | 3    | 10   | Three hexes in a straight line, none blocking | Add brambles, size 9 + 4 P, clock 3.                                                                  | The brambles' size | makes brambles, Slowed     |
-| **Ripen**         | 3    | 9    | One stack                                     | Add Ripening, size 20, clock 3.                                                                       | Ripening's size    | makes Ripening             |
-| **Orchard Day**   | 4    | 14   | Every stack of the caster's side              | Add Mending, size 10 + 4 P, clock 3.                                                                  | Mending's size     | makes Mending              |
-| **Second Spring** | 5    | 20   | Every stack of the caster's side              | Heal 54 + 21 P, reviving; a stack that bears Mending heals twice that.                                | The heal           | uses Mending               |
+| **Regrow**        | 2    | 8    | One stack                                     | Heal 40 + 18 P, reviving.                                                                             | The heal           | -                          |
+| **Sprout**        | 2    | 7    | One free hex                                  | Summon Seedlings worth 40 + 20 P HP (HP 6 each).                                                      | The summon budget  | -                          |
+| **Bramble Row**   | 3    | 10   | Three hexes in a straight line, none blocking | Add brambles, size 20 + 9 P, clock 3.                                                                 | The brambles' size | makes brambles, Slowed     |
+| **Ripen**         | 3    | 9    | One stack                                     | Add Ripening, size 40, clock 3.                                                                       | Ripening's size    | makes Ripening             |
+| **Orchard Day**   | 4    | 14   | Every stack of the caster's side              | Add Mending, size 20 + 9 P, clock 3.                                                                  | Mending's size     | makes Mending              |
+| **Second Spring** | 5    | 20   | Every stack of the caster's side              | Heal 90 + 36 P, reviving; a stack that bears Mending heals twice that.                                | The heal           | uses Mending               |
 
 ### 3.2 Accord
 
 Links, Turned, guarding, swaps. Allied: Bloom, Clock. Opposed: Hush, Storm.
 
-| Spell               | Tier | Mana | Target                          | Effect                                                                                                                    | Fuel doubles     | Condition and ground kinds   |
-| ------------------- | ---- | ---- | ------------------------------- | ------------------------------------------------------------------------------------------------------------------------- | ---------------- | ---------------------------- |
-| **Close Ranks**     | 1    | 4    | One friendly stack              | It and every stack adjacent to it that is friendly to the caster gain Shielded 2, clock 3.                                | Shielded's size  | makes Shielded               |
-| **Change Places**   | 1    | 5    | Two friendly stacks             | Swap their hexes.                                                                                                         | None             | -                            |
-| **Soft Words**      | 1    | 4    | One enemy stack                 | Add Mollified 25, clock 3.                                                                                                | Mollified's size | makes Mollified              |
-| **Scapegoat**       | 2    | 7    | Two friendly stacks             | The first gains a Scapegoat link to the second, clock 3.                                                                  | None             | makes Scapegoat              |
-| **Share**           | 3    | 8    | One condition on a linked stack | Condition tool: every stack linked to its bearer receives a copy (landing rules apply); not Holds, not links.             | None (tool)      | -                            |
-| **Sign Here**       | 2    | 8    | One enemy stack                 | Add Turned, clock 1, gate 75 + 25 P HP.                                                                                   | The gate         | makes Turned                 |
-| **Sanctuary Oath**  | 3    | 10   | One stack                       | It and every stack adjacent to it that is friendly to the caster gain Warded 30, clock 3.                                 | Warded's size    | makes Warded                 |
-| **Take Heart**      | 3    | 11   | One friendly stack              | End Shaken on the target, then add Heartened, clock 3.                                                                    | None             | makes Heartened; uses Shaken |
-| **Change of Heart** | 4    | 14   | One enemy stack                 | Add Turned, clock 2, gate 150 + 50 P HP.                                                                                  | The gate         | makes Turned                 |
-| **The Long Table**  | 5    | 18   | One friendly stack              | Every boon on it that is neither a Hold nor a link is copied to each friendly stack adjacent to it (landing rules apply). | None             | -                            |
+| Spell               | Tier | Mana | Target                           | Effect                                                                                                        | Fuel doubles     | Condition and ground kinds   |
+| ------------------- | ---- | ---- | -------------------------------- | ------------------------------------------------------------------------------------------------------------- | ---------------- | ---------------------------- |
+| **Close Ranks**     | 1    | 4    | One friendly stack               | It and every stack adjacent to it that is friendly to the caster gain Shielded 2, clock 3.                    | Shielded's size  | makes Shielded               |
+| **Change Places**   | 1    | 5    | Two friendly stacks              | Swap their hexes.                                                                                             | None             | -                            |
+| **Soft Words**      | 1    | 4    | One enemy stack                  | Add Mollified 25, clock 3.                                                                                    | Mollified's size | makes Mollified              |
+| **Scapegoat**       | 2    | 7    | Two friendly stacks              | The first gains a Scapegoat link to the second, clock 3.                                                      | None             | makes Scapegoat              |
+| **Share**           | 3    | 8    | One condition on a linked stack  | Condition tool: every stack linked to its bearer receives a copy (landing rules apply); not Holds, not links. | None (tool)      | -                            |
+| **Sign Here**       | 2    | 8    | One enemy stack                  | Add Turned, clock 1, gate 75 + 25 P HP.                                                                       | The gate         | makes Turned                 |
+| **Sanctuary Oath**  | 3    | 10   | Every stack of the caster's side | Add Warded 40, clock 3.                                                                                       | Warded's size    | makes Warded                 |
+| **Take Heart**      | 3    | 11   | One friendly stack               | End Shaken on the target, then add Heartened, clock 3.                                                        | None             | makes Heartened; uses Shaken |
+| **Change of Heart** | 4    | 14   | One enemy stack                  | Add Turned, clock 2, gate 200 + 80 P HP.                                                                      | The gate         | makes Turned                 |
+| **The Long Table**  | 5    | 18   | Every stack of the caster's side | Add Fired Up 5 and Shielded 5, clock 3.                                                                       | Both sizes       | makes Fired Up, Shielded     |
 
 ### 3.3 Clock
 
@@ -227,13 +210,13 @@ Turn order, extra and delayed turns, clocks and scheduled events. Allied: Accord
 | ---------------- | ---- | ---- | -------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- | ---------------- | ---------------------------- |
 | **First Bell**   | 1    | 4    | One stack                        | End Delayed on the target, then add Hastened, clock 2.                                                                                       | None             | makes Hastened; uses Delayed |
 | **Late Bell**    | 1    | 4    | One stack                        | End Hastened on the target, then add Delayed, clock 2.                                                                                       | None             | makes Delayed; uses Hastened |
-| **Appointment**  | 1    | 5    | One stack                        | Schedule, at the next round start: Harm 24 + 12 P to that stack.                                                                             | The Harm         | -                            |
+| **Appointment**  | 1    | 5    | One stack                        | Schedule, at the next round start: Harm 30 + 14 P to that stack.                                                                             | The Harm         | -                            |
 | **Wind**         | 3    | 8    | One condition with a clock       | Condition tool: add 2 to its clock (to at most 9) or subtract 2; at 0 it expires now and its expiry rule fires; Holds can only be shortened. | None (tool)      | -                            |
-| **Treacle**      | 2    | 7    | A hex and the six around it      | Each stack there gains Slowed 1, clock 3.                                                                                                    | Slowed's size    | makes Slowed                 |
-| **Quick March**  | 2    | 8    | Every stack of the caster's side | Add Quickened 1, clock 2.                                                                                                                    | Quickened's size | makes Quickened              |
+| **Treacle**      | 2    | 7    | A hex and the six around it      | Each enemy stack there gains Slowed 2, clock 3.                                                                                              | Slowed's size    | makes Slowed                 |
+| **Quick March**  | 2    | 8    | Every stack of the caster's side | Add Quickened 2, clock 2.                                                                                                                    | Quickened's size | makes Quickened              |
 | **Encore**       | 3    | 9    | The friendly stack about to act  | It takes an extra turn after this one, and then gains Delayed, clock 2.                                                                      | None             | makes Delayed                |
 | **Forced March** | 3    | 10   | Every stack of the caster's side | Add Hastened, clock 2.                                                                                                                       | None             | makes Hastened               |
-| **Deadline**     | 4    | 14   | One stack                        | Add Reckoning, size 75 + 30 P, clock 2.                                                                                                      | Reckoning's size | makes Reckoning              |
+| **Deadline**     | 4    | 14   | One stack                        | Add Reckoning, size 150 + 60 P, clock 2.                                                                                                     | Reckoning's size | makes Reckoning              |
 | **Double Time**  | 5    | 20   | Every stack of the caster's side | Add Heartened, clock 1 (an extra turn this round or never).                                                                                  | None             | makes Heartened              |
 
 ### 3.4 Hush
@@ -243,38 +226,38 @@ Remains, drain, debts, switching off. Allied: Clock, Storm. Opposed: Bloom, Acco
 | Spell            | Tier | Mana | Target                                                        | Effect                                                                                                 | Fuel doubles             | Condition and ground kinds |
 | ---------------- | ---- | ---- | ------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ | ------------------------ | -------------------------- |
 | **Hush Now**     | 1    | 4    | One stack                                                     | Add Hushed, clock 2.                                                                                   | None                     | makes Hushed               |
-| **On Credit**    | 1    | 4    | One stack                                                     | Heal 25 + 12 P, reviving, and add Reckoning of size 25 + 12 P, clock 3.                                | The heal (not the debt)  | makes Reckoning            |
+| **On Credit**    | 1    | 4    | One stack                                                     | Heal 30 + 14 P, reviving, and add Reckoning of size 30 + 14 P, clock 3.                                | The heal (not the debt)  | makes Reckoning            |
 | **Bad Omen**     | 1    | 4    | One stack                                                     | Add Jinxed, size 25, clock 3.                                                                          | Jinxed's size            | makes Jinxed               |
 | **Pass On**      | 3    | 8    | One bane and a stack adjacent to its bearer                   | Condition tool: the bane moves to that stack (landing rules apply; a refused bane stays where it was). | None (tool)              | -                          |
-| **Lullaby**      | 2    | 8    | One stack                                                     | Add Asleep, clock 2, gate 75 + 25 P HP.                                                                | The gate                 | makes Asleep               |
-| **Second Shift** | 2    | 7    | Remains of a stack the caster's side owned                    | Raise Shades worth 30 + 15 P HP on that hex (HP 8 each).                                               | The summon budget        | uses remains               |
-| **Leech Line**   | 3    | 10   | One enemy stack and one friendly stack                        | The first gains a Leeched link to the second, size 15 + 7 P, clock 3.                                  | Leeched's size           | makes Leeched              |
-| **Curtain Call** | 3    | 11   | Remains of a stack the caster's side owned                    | Raise the creature recorded in the remains, worth 40 + 20 P HP.                                        | The summon budget        | uses remains               |
+| **Lullaby**      | 2    | 8    | One stack                                                     | Add Asleep, clock 2, gate 100 + 40 P HP.                                                               | The gate                 | makes Asleep               |
+| **Second Shift** | 2    | 7    | Remains of a stack the caster's side owned                    | Raise Shades worth 40 + 20 P HP on that hex (HP 8 each).                                               | The summon budget        | uses remains               |
+| **Leech Line**   | 3    | 10   | One enemy stack and one friendly stack                        | The first gains a Leeched link to the second, size 25 + 11 P, clock 3.                                 | Leeched's size           | makes Leeched              |
+| **Curtain Call** | 3    | 11   | Remains of a stack the caster's side owned                    | Raise the creature recorded in the remains, worth 80 + 40 P HP.                                        | The summon budget        | uses remains               |
 | **Pea Soup**     | 4    | 13   | A hex and every hex within 2 of it                            | Add mist, clock 3.                                                                                     | None                     | makes mist                 |
-| **Everybody Up** | 5    | 20   | Every remains on the field of a stack the caster's side owned | Each is raised as Shades worth 40 + 15 P HP, in field row order, until the ten-stack limit.            | The summon budget (each) | uses remains               |
+| **Everybody Up** | 5    | 20   | Every remains on the field of a stack the caster's side owned | Each is raised as Shades worth 60 + 25 P HP, in field row order, until the ten-stack limit.            | The summon budget (each) | uses remains               |
 
 ### 3.5 Storm
 
 Area Harm, fire, cold, pushing. Allied: Hush, Bloom. Opposed: Accord, Clock.
 
-| Spell             | Tier | Mana | Target                                     | Effect                                                                                                                       | Fuel doubles    | Condition and ground kinds       |
-| ----------------- | ---- | ---- | ------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------- | --------------- | -------------------------------- |
-| **Jolt**          | 1    | 4    | One stack                                  | Harm 20 + 10 P.                                                                                                              | The Harm        | -                                |
-| **Gust**          | 1    | 4    | One stack                                  | Harm 10 + 5 P, then push it 3 hexes straight toward the caster's enemy's edge of the field (hazards on the way apply).       | The Harm        | uses fire, brambles              |
-| **Hothead**       | 1    | 4    | One friendly stack                         | Add Fired Up 3, clock 3.                                                                                                     | Fired Up's size | makes Fired Up                   |
-| **Set Off**       | 3    | 8    | One condition                              | Condition tool: it ends and its bearer takes Harm 8 + 4 P for each round it had left (clockless counts as 3; at most 3).     | None (tool)     | -                                |
-| **Broadside**     | 2    | 8    | A hex and the six around it                | Harm 18 + 9 P to each stack there, friend and foe.                                                                           | The Harm        | -                                |
-| **Cold Snap**     | 2    | 8    | One stack                                  | Add Frozen, clock 2, gate 75 + 25 P HP.                                                                                      | The gate        | makes Frozen                     |
-| **Downpour**      | 3    | 9    | A hex and every hex within 2 of it         | Each stack there gains Drenched 40, clock 3, and fire there ends.                                                            | Drenched's size | makes Drenched; uses fire        |
-| **Wildfire**      | 3    | 10   | A hex and the six around it, none blocking | Add fire, size 9 + 4 P, clock 3.                                                                                             | The fire's size | makes fire                       |
-| **Whiteout**      | 4    | 14   | A hex and every hex within 2 of it         | Harm 36 + 15 P to each stack there, friend and foe, and add Slowed 2, clock 2.                                               | The Harm        | makes Slowed                     |
-| **The Sky Falls** | 5    | 20   | A hex and every hex within 3 of it         | Harm 54 + 21 P to each stack there that does not bear Warded, friend and foe; remains there become fire of size 10, clock 3. | The Harm        | makes fire; uses Warded, remains |
+| Spell             | Tier | Mana | Target                                     | Effect                                                                                                                   | Fuel doubles    | Condition and ground kinds |
+| ----------------- | ---- | ---- | ------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------ | --------------- | -------------------------- |
+| **Jolt**          | 1    | 4    | One stack                                  | Harm 20 + 10 P.                                                                                                          | The Harm        | -                          |
+| **Gust**          | 1    | 4    | One stack                                  | Harm 15 + 7 P, then push it 3 hexes straight toward the caster's enemy's edge of the field (hazards on the way apply).   | The Harm        | uses fire, brambles        |
+| **Hothead**       | 1    | 4    | One friendly stack                         | Add Fired Up 3, clock 3.                                                                                                 | Fired Up's size | makes Fired Up             |
+| **Set Off**       | 3    | 8    | One condition                              | Condition tool: it ends and its bearer takes Harm 8 + 4 P for each round it had left (clockless counts as 3; at most 3). | None (tool)     | -                          |
+| **Broadside**     | 2    | 8    | A hex and the six around it                | Harm 25 + 11 P to each stack there, friend and foe.                                                                      | The Harm        | -                          |
+| **Cold Snap**     | 2    | 8    | One stack                                  | Add Frozen, clock 2, gate 100 + 40 P HP.                                                                                 | The gate        | makes Frozen               |
+| **Downpour**      | 3    | 9    | A hex and every hex within 2 of it         | Each enemy stack there gains Drenched 40, clock 3, and fire there ends.                                                  | Drenched's size | makes Drenched; uses fire  |
+| **Wildfire**      | 3    | 10   | A hex and the six around it, none blocking | Add fire, size 18 + 8 P, clock 3.                                                                                        | The fire's size | makes fire                 |
+| **Whiteout**      | 4    | 14   | A hex and every hex within 2 of it         | Harm 60 + 26 P to each stack there, friend and foe, and add Slowed 2, clock 2.                                           | The Harm        | makes Slowed               |
+| **The Sky Falls** | 5    | 20   | A hex and every hex within 3 of it         | Harm 120 + 48 P to each stack there, friend and foe; remains there become fire of size 10, clock 3.                      | The Harm        | makes fire; uses remains   |
 
 ### 3.6 Notes on the list
 
 - The five condition tools (Feed, Share, Wind, Pass On, Set Off) are the
   tools of RULES_V2 2.7, at tier 3 for 8 mana since bead bzc.303
-  ([MAGIC_V3.md](MAGIC_V3.md) rule 4; tier 2 for 7 before); Share and Set Off are the simpler forms of
+  ([MAGIC_V3.md](MAGIC_V3.md) rule 4; tier 2 for 7 before), offered by no guild since bead bzc.306; Share and Set Off are the simpler forms of
   section 7.
 - **Scapegoat** and **Broadside** are the concept's spells, both at tier 2
   (Scapegoat was tier 1 until bead bzc.235, section 8).
@@ -297,18 +280,18 @@ exist as scrolls. Parley and Opening Salvo reach a neutral stack within 2
 cells (Chebyshev), so the hero casts from outside its zone of control
 (RULES_V2 2.8).
 
-| Spell              | School | Tier | Mana | Other cost                           | Rule                                                                                                                                                                         | Scales           |
-| ------------------ | ------ | ---- | ---- | ------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------- |
-| **Green Road**     | Bloom  | 2    | 7    | -                                    | RULES_V2 2.8: until the day ends this hero may enter forest cells at a move cost of 200; a hero in forest at day end is moved back to the last non-forest cell of its path.  | -                |
-| **Second Helping** | Bloom  | 3    | 10   | -                                    | The map dwelling, outpost or stray hut the hero stands on gains creatures of its kind worth fight value 100 + 40 P (at least one); each dwelling accepts this once per week. | 100 + 40 P       |
-| **Parley**         | Accord | 3    | 10   | -                                    | RULES_V2 2.8: a neutral stack within 2 cells of the hero with stack FV at most 300 + 150 P has no zone of control against this player until the day ends.                    | 300 + 150 P      |
-| **Read the Seal**  | Accord | 1    | 4    | -                                    | Within 6 + P cells of the hero, show the contents of one sealed box, bank or vault, or the pages, scrolls, mana and backpack of one enemy hero.                              | 6 + P            |
-| **Borrowed Day**   | Clock  | 3    | 10   | -                                    | RULES_V2 2.8: the hero gains 300 + 50 P movement points now, at most 1000, and has that many fewer at the start of the next day.                                             | 300 + 50 P       |
-| **Saved Hour**     | Clock  | 1    | 4    | The points saved                     | The hero gives up any number of its remaining movement points, at most 200 + 50 P, and gains them at the start of the next day (the daily cap of 3000 still applies).        | 200 + 50 P       |
-| **Ask the Dead**   | Hush   | 1    | 4    | -                                    | RULES_V2 2.8: reveal the cells in a disc of radius 4 + floor(P / 2) around any explored cell within 15 cells of the hero.                                                    | 4 + floor(P / 2) |
-| **Dowse**          | Hush   | 2    | 7    | -                                    | Mark the exact cell of every buried cache, and of the buried Keystone, within 5 + P cells of the hero.                                                                       | 5 + P            |
-| **Tow Line**       | Storm  | 4    | 14   | All remaining movement, at least 300 | RULES_V2 2.8: the hero moves from a pylon it stands on to any pylon its player has visited.                                                                                  | -                |
-| **Opening Salvo**  | Storm  | 2    | 7    | 100 movement                         | A neutral stack within 2 cells of the hero takes Harm 30 + 15 P by the kill rule before any battle; it gives no XP, and a stack reduced to nothing is removed.               | 30 + 15 P        |
+| Spell              | School | Tier | Mana | Other cost                           | Rule                                                                                                                                                                                                  | Scales           |
+| ------------------ | ------ | ---- | ---- | ------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------- |
+| **Green Road**     | Bloom  | 2    | 7    | -                                    | RULES_V2 2.8: until the day ends this hero may enter forest cells at a move cost of 200; a hero in forest at day end is moved back to the last non-forest cell of its path.                           | -                |
+| **Second Helping** | Bloom  | 3    | 10   | -                                    | The map dwelling, outpost or stray hut the hero stands on gains creatures of its kind worth fight value 100 + 40 P (at least one); each dwelling accepts this once per week.                          | 100 + 40 P       |
+| **Parley**         | Accord | 3    | 10   | -                                    | RULES_V2 2.8: a neutral stack within 2 cells of the hero with stack FV at most 300 + 150 P has no zone of control against this player until the day ends.                                             | 300 + 150 P      |
+| **Read the Seal**  | Accord | 1    | 4    | -                                    | Within 6 + P cells of the hero, show, in a window, what one unopened Sealed Box or Mystery Bag its player has seen holds, or the pages, scrolls, mana, worn artifacts and backpack of one enemy hero. | 6 + P            |
+| **Borrowed Day**   | Clock  | 3    | 10   | -                                    | RULES_V2 2.8: the hero gains 300 + 50 P movement points now, at most 1000, and has that many fewer at the start of the next day.                                                                      | 300 + 50 P       |
+| **Saved Hour**     | Clock  | 1    | 4    | The points saved                     | The hero gives up any number of its remaining movement points, at most 200 + 50 P, and gains them at the start of the next day (the daily cap of 3000 still applies).                                 | 200 + 50 P       |
+| **Ask the Dead**   | Hush   | 1    | 4    | -                                    | RULES_V2 2.8: reveal the cells in a disc of radius 4 + floor(P / 2) around any explored cell within 15 cells of the hero.                                                                             | 4 + floor(P / 2) |
+| **Dowse**          | Hush   | 2    | 7    | -                                    | Mark the exact cell of every buried cache, and of the buried Keystone, within 5 + P cells of the hero.                                                                                                | 5 + P            |
+| **Tow Line**       | Storm  | 4    | 14   | All remaining movement, at least 300 | RULES_V2 2.8: the hero moves from a pylon it stands on to any pylon its player has visited.                                                                                                           | -                |
+| **Opening Salvo**  | Storm  | 2    | 7    | 100 movement                         | A neutral stack within 2 cells of the hero takes Harm 30 + 15 P by the kill rule before any battle; it gives no XP, and a stack reduced to nothing is removed.                                        | 30 + 15 P        |
 
 The naval layer adds four adventure spells (Call the Boat, Scuttle, Lily
 Road, Fair Wind) and one battle spell (Tidal Wave, Storm 4), drawn only on
@@ -317,8 +300,11 @@ bzc.154).
 
 ## 5. Cross-system combos
 
-Each is a chain the rules allow, not a scripted pair. "Price" is what it
-consumes.
+Each is a chain the rules allowed when it was written, not a scripted pair.
+"Price" is what it consumes. Combos that open with a stray's old rule went with
+bead bzc.190, and those that need an old Wonder's rule (Bailiff's Greatcoat,
+Sexton's Spade, The Upper Bulb) with bead bzc.307; section 2.3 says what still
+makes and uses each condition.
 
 1. **The scapegoat who signed nothing.** Notaries Stamp an enemy stack
    (Turned, clock 1) → the hero casts Scapegoat from one of its own stacks
@@ -327,9 +313,10 @@ consumes.
    the stack, so every Strike on the protected stack lands on the enemy as
    Harm. Price: the Stamp, one tier 2 page.
 2. **Everybody's weather but mine.** Umbrella of State (every stack of
-   mine starts Warded 30, clock 3) → The Sky Falls skips every Warded
-   stack → a 37-hex blast that hits only the enemy, cast into my own
-   melee. Price: a tier 5 page, and it must be cast by round 3.
+   mine starts Warded 30, clock 3) → The Sky Falls takes 30% less from my
+   stacks (it skipped Warded stacks until bead bzc.306) → a 37-hex blast
+   cast into my own melee that costs the enemy more. Price: a tier 5 page,
+   and it must be cast by round 3.
 3. **The Albatross changes necks.** The Albatross gives +4 Attack and
    +4 Defense and Jinxes my strongest stack → that stack walks up to the
    enemy's best → Bellhops beside both Carry the Jinxed across → the
@@ -342,7 +329,7 @@ consumes.
    heal is doubled. Other endings: Pass On hands the bill to an adjacent
    enemy; Co-signer sends half to the nearest enemy anyway. Price: one
    page and the battle's Fuel.
-5. **Compound interest.** Deadline puts a Reckoning of 75 + 30 P on an
+5. **Compound interest.** Deadline puts a Reckoning of 150 + 60 P on an
    enemy stack → a Winder adds 2 rounds to its clock → Feed grows it by
    half and Compound Interest by 10 more each round → when it finally
    falls due, Bailiff's Greatcoat heals my weakest stack by the same
@@ -365,12 +352,8 @@ consumes.
    Fuel, Freezes it → Cold Hands makes the thawing Strike x 300%, and
    Lucky takes it to the x 4 cap; every Harm it takes meanwhile is x 140%.
    Price: a tier 2 page, the battle's Fuel and a round of setup.
-9. **The long table.** A Prize Pumpkin starts with clockless Ripening →
-   Harvest grows it by 20 a round toward its maximum of 90 → The Long
-   Table copies the Ripening, a boon and clockless, onto every friendly
-   stack beside the Pumpkin → five stacks strike at up to x 190% for the
-   rest of the battle. Price: a tier 5 page, rank 3 in Covenant, a feat and a slow
-   tier 5 stray that must be kept alive.
+9. **The long table.** Gone with bead bzc.306: The Long Table no longer
+   copies boons (section 9).
 10. **The debtor who never pays.** The Upper Bulb, a cursed third of the
     Hourglass, stops the clocks on my banes → On Credit becomes a free
     reviving heal every battle and the IOU Pad a free +3 Power, since no
@@ -402,7 +385,7 @@ consumes.
 | Extra turns from spells are Heartened with a clock                          | No second extra-turn rule; Echo, Wind and Share work on them                                                             |
 | A Hold's gate is Power and Fuel only; no softener doubles it (bzc.71)       | One rule per spell; the three softeners keep their own effects (section 7)                                               |
 | Warded and Mollified cap at 75, Drenched at 100                             | Keeps Harm and Strike multipliers inside the caps of RULES_V2 1.11                                                       |
-| The Sky Falls skips Warded stacks                                           | The concept's Controlled Burn without a seam spell                                                                       |
+| The Sky Falls harms Warded stacks too (bzc.306)                             | It skipped them until Sanctuary Oath began to ward a whole army: a safe blast                                            |
 | Ice, sweets and blocking ground made by spells are left out                 | They need landfall laws or pathing work that v0.2 does not have                                                          |
 | The Understudy's Mask is left out                                           | Copying any ability cannot be written in one sentence of the grammar yet                                                 |
 | First Bell ends Delayed and Late Bell ends Hastened before adding their own | RULES_V2 does not say which timeline class wins when a stack bears both; proposed for the engine: Delayed and Shaken win |
@@ -649,69 +632,69 @@ rule changes, which only the level-1 pages got (8.3).
   condition name; `tests/ui/keywords.test.ts` now also reads the details
   lines, so every keyword they use has an entry.
 
-The texts after the bead, at Power 1:
+The texts as they are since bead bzc.306 (section 9), at Power 1:
 
 | Spell               | School, tier | Sentence (Power 1)                                                                                                | Details line                                                                                                     |
 | ------------------- | ------------ | ----------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
-| **Poultice**        | Bloom 1      | Heals one stack for 30 HP.                                                                                        | Also cures Venomed. It does not revive dead creatures.                                                           |
+| **Poultice**        | Bloom 1      | Heals one stack for 23 HP, brings back its dead and ends every harmful effect on it.                              | -                                                                                                                |
 | **Thornskin**       | Bloom 1      | For 3 rounds, anything that hits one stack in melee takes 9 damage back.                                          | The stack is Thorned 9.                                                                                          |
-| **Nettle**          | Bloom 1      | Deals 18 damage to one stack and lowers its Defense by 2 for 3 rounds.                                            | The Defense loss is Venomed 2.                                                                                   |
-| **Feed**            | Bloom 2      | The number of one condition grows by half.                                                                        | Condition tool: its size grows by half, rounded up, never past its maximum. Not Holds.                           |
-| **Regrow**          | Bloom 2      | Heals one stack for 45 HP and brings back dead creatures.                                                         | It revives: fallen creatures of the stack come back.                                                             |
-| **Sprout**          | Bloom 2      | Summons 7 Seedlings on an empty hex to fight for you.                                                             | Seedlings worth 45 HP, 6 HP each.                                                                                |
-| **Bramble Row**     | Bloom 3      | Grows brambles on 3 hexes in a line for 3 rounds: 13 damage to any stack that steps in.                           | A stack in the brambles also loses 1 Speed (Slowed 1), and is hurt again if it starts its turn there.            |
-| **Ripen**           | Bloom 3      | One stack deals 20% more damage for 3 rounds, growing by 10% each turn.                                           | The stack is Ripening 20.                                                                                        |
-| **Orchard Day**     | Bloom 4      | All your stacks heal 14 HP at the start of each of their turns, for 3 rounds.                                     | Mending 14: the healing revives dead creatures.                                                                  |
-| **Second Spring**   | Bloom 5      | All your stacks heal 75 HP and bring back dead creatures.                                                         | A stack with Mending heals twice as much.                                                                        |
+| **Nettle**          | Bloom 1      | Deals 29 damage to one stack and lowers its Defense by 2 for 3 rounds.                                            | The Defense loss is Venomed 2.                                                                                   |
+| **Feed**            | Bloom 3      | One effect on a stack grows by half: +4 Defense becomes +6.                                                       | Rounded up, up to the effect's limit. It must have a number.                                                     |
+| **Regrow**          | Bloom 2      | Heals one stack for 58 HP and brings back dead creatures.                                                         | It revives: fallen creatures of the stack come back.                                                             |
+| **Sprout**          | Bloom 2      | Summons 10 Seedlings on an empty hex to fight for you.                                                            | Seedlings worth 60 HP, 6 HP each.                                                                                |
+| **Bramble Row**     | Bloom 3      | Grows brambles on 3 hexes in a line for 3 rounds: 29 damage to any stack that steps in.                           | A stack in the brambles also loses 1 Speed (Slowed 1), and is hurt again if it starts its turn there.            |
+| **Ripen**           | Bloom 3      | One stack deals 40% more damage for 3 rounds, growing by 10% each turn.                                           | The stack is Ripening 40.                                                                                        |
+| **Orchard Day**     | Bloom 4      | All your stacks heal 29 HP at each of their turns for 3 rounds, bringing back their dead.                         | Each stack has Mending 29.                                                                                       |
+| **Second Spring**   | Bloom 5      | All your stacks heal 126 HP and bring back dead creatures.                                                        | A stack with Mending heals twice as much.                                                                        |
 | **Close Ranks**     | Accord 1     | Your stack and your stacks next to it get +2 Defense for 3 rounds.                                                | They are Shielded 2.                                                                                             |
 | **Change Places**   | Accord 1     | Two of your stacks swap places.                                                                                   | -                                                                                                                |
 | **Soft Words**      | Accord 1     | An enemy stack deals 25% less damage with its attacks for 3 rounds.                                               | It is Mollified 25.                                                                                              |
 | **Scapegoat**       | Accord 2     | For 3 rounds, damage to one of your stacks hits another of your stacks instead.                                   | Pick the stack to protect, then the one that takes its blows (a Scapegoat link); the blows arrive as Harm.       |
-| **Share**           | Accord 2     | Copies a condition from a linked stack onto every stack it is linked to.                                          | Condition tool. Not Holds or links.                                                                              |
+| **Share**           | Accord 3     | Copies one effect from a stack to every stack linked to it: +4 Defense on one becomes +4 on all.                  | Scapegoat and Leech Line link stacks. Not for the links themselves, sleep or frost.                              |
 | **Sign Here**       | Accord 2     | An enemy stack of up to 100 HP fights for you for 1 round.                                                        | It is Turned, a Hold; a bigger stack is not affected (gate 100 HP).                                              |
-| **Sanctuary Oath**  | Accord 3     | One stack and your stacks next to it take 30% less damage from spells and fire for 3 rounds.                      | They are Warded 30: it cuts Harm, not attacks.                                                                   |
+| **Sanctuary Oath**  | Accord 3     | All your stacks take 40% less damage from spells and fire for 3 rounds.                                           | Each stack is Warded 40. Attacks are not reduced.                                                                |
 | **Take Heart**      | Accord 3     | Your stack may take one extra turn in the next 3 rounds.                                                          | It is Heartened, and stops being Shaken.                                                                         |
-| **Change of Heart** | Accord 4     | An enemy stack of up to 200 HP fights for you for 2 rounds.                                                       | It is Turned, a Hold; a bigger stack is not affected (gate 200 HP).                                              |
-| **The Long Table**  | Accord 5     | Copies every boon on one of your stacks onto your stacks next to it.                                              | Holds and links are not copied.                                                                                  |
+| **Change of Heart** | Accord 4     | An enemy stack of up to 280 HP fights for you for 2 rounds.                                                       | It is Turned, a Hold; a bigger stack is not affected (gate 280 HP).                                              |
+| **The Long Table**  | Accord 5     | All your stacks get +5 Attack and +5 Defense for 3 rounds.                                                        | Each stack is Fired Up 5 and Shielded 5.                                                                         |
 | **First Bell**      | Clock 1      | One stack acts first each round for 2 rounds.                                                                     | It is Hastened, and stops being Delayed.                                                                         |
 | **Late Bell**       | Clock 1      | One stack acts last each round for 2 rounds and cannot wait.                                                      | It is Delayed, and stops being Hastened.                                                                         |
-| **Appointment**     | Clock 1      | At the start of next round, one stack takes 36 damage.                                                            | -                                                                                                                |
-| **Wind**            | Clock 2      | Makes a condition last 2 rounds longer or 2 rounds shorter.                                                       | Condition tool: at most 9 rounds; at 0 it runs out at once. Holds can only be shortened.                         |
-| **Treacle**         | Clock 2      | Every stack on a hex and the 6 around it loses 1 Speed for 3 rounds, friend or foe.                               | They are Slowed 1.                                                                                               |
-| **Quick March**     | Clock 2      | All your stacks get +1 Speed for 2 rounds.                                                                        | They are Quickened 1.                                                                                            |
+| **Appointment**     | Clock 1      | At the start of next round, one stack takes 44 damage.                                                            | -                                                                                                                |
+| **Wind**            | Clock 3      | One effect on a stack lasts 2 rounds longer or 2 rounds shorter: 3 rounds become 5 or 1.                          | Up to 9 rounds; at 0 it ends at once. Sleep, frost and a stack turned to the other side can only be shortened.   |
+| **Treacle**         | Clock 2      | Every enemy stack on a hex and the 6 around it moves 2 hexes less for 3 rounds.                                   | They are Slowed 2. Your own stacks are spared.                                                                   |
+| **Quick March**     | Clock 2      | All your stacks get +2 Speed for 2 rounds.                                                                        | They are Quickened 2.                                                                                            |
 | **Encore**          | Clock 3      | Your stack about to act takes an extra turn right after this one, then acts last for 2 rounds.                    | Afterwards it is Delayed.                                                                                        |
 | **Forced March**    | Clock 3      | All your stacks act first each round for 2 rounds.                                                                | They are Hastened.                                                                                               |
-| **Deadline**        | Clock 4      | In 2 rounds, one stack takes 105 damage.                                                                          | A Reckoning debt of 105: it falls due when the 2 rounds run out; ended early, it deals nothing.                  |
+| **Deadline**        | Clock 4      | In 2 rounds, one stack takes 210 damage.                                                                          | A Reckoning debt of 210: it falls due when the 2 rounds run out; ended early, it deals nothing.                  |
 | **Double Time**     | Clock 5      | Each of your stacks may take an extra turn this round.                                                            | They are Heartened for 1 round.                                                                                  |
 | **Hush Now**        | Hush 1       | One stack cannot shoot for 2 rounds.                                                                              | It is Hushed.                                                                                                    |
-| **On Credit**       | Hush 1       | Heals one stack for 37 HP now, but it takes 37 damage in 3 rounds.                                                | The heal revives. The payback is a Reckoning debt: ended early, it deals nothing.                                |
+| **On Credit**       | Hush 1       | Heals one stack for 44 HP now, bringing back its dead, but it takes 44 damage in 3 rounds.                        | The payback is a Reckoning debt: ended early, it deals nothing.                                                  |
 | **Bad Omen**        | Hush 1       | One stack takes 25% more damage from attacks and cannot strike back, for 3 rounds.                                | It is Jinxed 25.                                                                                                 |
-| **Pass On**         | Hush 2       | Moves a bane from one stack to a stack next to it.                                                                | Condition tool. If the new stack refuses it, it stays where it was.                                              |
-| **Lullaby**         | Hush 2       | Puts a stack of up to 100 HP to sleep for 2 rounds.                                                               | It is Asleep, a Hold: it cannot act or strike back, and any damage wakes it.                                     |
-| **Second Shift**    | Hush 2       | Raises 5 Shades from the remains of one of your fallen stacks.                                                    | Shades worth 45 HP, 8 HP each.                                                                                   |
-| **Leech Line**      | Hush 3       | For 3 rounds, an enemy stack loses 22 HP each turn and one of your stacks heals that much.                        | Pick the enemy first, then your stack (a Leeched link). The healing revives.                                     |
-| **Curtain Call**    | Hush 3       | Raises 60 HP worth of one of your fallen creatures from its remains.                                              | The remains must be of your side, on an empty hex.                                                               |
+| **Pass On**         | Hush 3       | Moves one harmful effect from a stack to a stack next to it: its -4 Defense becomes the other's.                  | If the other stack cannot take it, it stays where it was.                                                        |
+| **Lullaby**         | Hush 2       | Puts a stack of up to 140 HP to sleep for 2 rounds.                                                               | It is Asleep, a Hold: it cannot act or strike back, and any damage wakes it.                                     |
+| **Second Shift**    | Hush 2       | Raises 7 Shades from the remains of one of your fallen stacks.                                                    | Shades worth 60 HP, 8 HP each.                                                                                   |
+| **Leech Line**      | Hush 3       | For 3 rounds, an enemy stack loses 36 HP each turn and one of your stacks heals that much.                        | Pick the enemy first, then your stack (a Leeched link). The healing brings back its dead.                        |
+| **Curtain Call**    | Hush 3       | Raises 120 HP worth of one of your fallen creatures from its remains.                                             | The remains must be of your side, on an empty hex.                                                               |
 | **Pea Soup**        | Hush 4       | Mist covers a hex and every hex within 2 of it for 3 rounds: no shooting from it, half damage from shots into it. | -                                                                                                                |
-| **Everybody Up**    | Hush 5       | The remains of all your fallen stacks rise as Shades, 55 HP worth each.                                           | Until your side has ten stacks.                                                                                  |
+| **Everybody Up**    | Hush 5       | The remains of all your fallen stacks rise as Shades, 85 HP worth each.                                           | Until your side has ten stacks.                                                                                  |
 | **Jolt**            | Storm 1      | Deals 30 damage to one stack.                                                                                     | -                                                                                                                |
-| **Gust**            | Storm 1      | Deals 15 damage to one stack and pushes it 3 hexes toward the enemy's side.                                       | Fire and brambles it is pushed into hurt it.                                                                     |
+| **Gust**            | Storm 1      | Deals 22 damage to one stack and pushes it 3 hexes toward the enemy's side.                                       | Fire and brambles it is pushed into hurt it.                                                                     |
 | **Hothead**         | Storm 1      | Your stack gets +3 Attack for 3 rounds.                                                                           | It is Fired Up 3.                                                                                                |
-| **Set Off**         | Storm 2      | Ends a condition: its stack takes 12 damage for each round it had left, up to 3.                                  | Condition tool. A condition that never runs out counts as 3 rounds.                                              |
-| **Broadside**       | Storm 2      | Deals 27 damage to every stack on a hex and the 6 around it, friend or foe.                                       | -                                                                                                                |
-| **Cold Snap**       | Storm 2      | Freezes a stack of up to 100 HP for 2 rounds.                                                                     | It is Frozen, a Hold: it cannot act or strike back; the first attack on it deals double damage and thaws it.     |
-| **Downpour**        | Storm 3      | Every stack within 2 hexes of a hex takes 40% more damage from spells and fire for 3 rounds.                      | They are Drenched 40; fire there goes out.                                                                       |
-| **Wildfire**        | Storm 3      | Sets a hex and the 6 around it on fire for 3 rounds: 13 damage to any stack that enters or starts its turn there. | -                                                                                                                |
-| **Whiteout**        | Storm 4      | Deals 51 damage to every stack within 2 hexes of a hex, friend or foe, and slows each by 2 Speed for 2 rounds.    | They are Slowed 2.                                                                                               |
-| **The Sky Falls**   | Storm 5      | Deals 75 damage to every stack within 3 hexes of a hex, friend or foe.                                            | Warded stacks are spared. Remains there turn into fire (10 damage) for 3 rounds.                                 |
-| **Tidal Wave**      | Storm 4      | Deals 51 damage to every stack in one row, friend or foe, and pushes each 2 hexes away from your side.            | -                                                                                                                |
+| **Set Off**         | Storm 3      | Ends one effect on a stack: the stack takes 12 damage for each round the effect had left, up to 36.               | An effect that lasts the whole battle counts as 3 rounds.                                                        |
+| **Broadside**       | Storm 2      | Deals 36 damage to every stack on a hex and the 6 around it, friend or foe.                                       | -                                                                                                                |
+| **Cold Snap**       | Storm 2      | Freezes a stack of up to 140 HP for 2 rounds.                                                                     | It is Frozen, a Hold: it cannot act or strike back; the first attack on it deals double damage and thaws it.     |
+| **Downpour**        | Storm 3      | Every enemy stack within 2 hexes of a hex takes 40% more damage from spells and fire for 3 rounds.                | They are Drenched 40; your own stacks are spared. Fire there goes out.                                           |
+| **Wildfire**        | Storm 3      | Sets a hex and the 6 around it on fire for 3 rounds: 26 damage to any stack that enters or starts its turn there. | -                                                                                                                |
+| **Whiteout**        | Storm 4      | Deals 86 damage to every stack within 2 hexes of a hex, friend or foe, and slows each by 2 Speed for 2 rounds.    | They are Slowed 2.                                                                                               |
+| **The Sky Falls**   | Storm 5      | Deals 168 damage to every stack within 3 hexes of a hex, friend or foe.                                           | Remains there turn into fire for 3 rounds: 10 damage to any stack that enters it or starts its turn in it.       |
+| **Tidal Wave**      | Storm 4      | Deals 86 damage to every stack in one row, friend or foe, and pushes each 2 hexes away from your side.            | -                                                                                                                |
 | **Mend**            | Bloom 1      | Heals one stack for 30 HP and brings back dead creatures.                                                         | It revives: fallen creatures of the stack come back.                                                             |
-| **Thunderclap**     | Storm 1      | Deals 18 damage to every stack on a hex and the 6 around it, friend or foe.                                       | -                                                                                                                |
+| **Thunderclap**     | Storm 1      | Deals 22 damage to every stack on a hex and the 6 around it, friend or foe.                                       | -                                                                                                                |
 | **War Paint**       | Bloom 1      | Your stack deals 12% more damage for 3 rounds, growing by 10% each turn.                                          | The stack is Ripening 12.                                                                                        |
 | **Last Breath**     | Hush 1       | Deals 30 damage to one stack.                                                                                     | -                                                                                                                |
 | **Green Road**      | Bloom 2      | This hero can walk through forest today.                                                                          | Forest costs 200 movement a cell; a hero still in forest when the day ends goes back to its last clear cell.     |
 | **Second Helping**  | Bloom 3      | The dwelling this hero stands on gains creatures worth 140 fight value.                                           | The dwelling must fly your flag; each dwelling accepts it once a week.                                           |
 | **Parley**          | Accord 3     | A neutral stack within 2 cells, of fight value up to 450, lets you pass today.                                    | It has no zone of control against you until the day ends.                                                        |
-| **Read the Seal**   | Accord 1     | Shows what an enemy hero carries, or what a sealed site holds, within 7 cells.                                    | For a hero: its pages, scrolls, mana and backpack.                                                               |
+| **Read the Seal**   | Accord 1     | Shows what an enemy hero carries, or what is inside a Sealed Box or Mystery Bag, within 7 cells.                  | For a hero: its spells, scrolls, mana and artifacts.                                                             |
 | **Borrowed Day**    | Clock 3      | Gain 350 movement now and start tomorrow with that much less.                                                     | -                                                                                                                |
 | **Saved Hour**      | Clock 1      | Save up to 250 of today's movement for tomorrow.                                                                  | Tomorrow's movement is still capped at 3000.                                                                     |
 | **Ask the Dead**    | Hush 1       | Reveals the map 4 cells around an explored cell up to 15 cells away.                                              | -                                                                                                                |
@@ -808,3 +791,38 @@ Worth running when the user authorises one:
 - A guild-draw count over many seeds: how often a level-1 guild now
   offers each school's plain pages, and how often a rank-1 Accord hero
   still meets Scapegoat.
+
+## 9. Stronger high levels, plain words (bzc.306)
+
+The shared spells are now guests beside every faction's own book
+([MAGIC_V3.md](MAGIC_V3.md)). The high levels were weaker than their price
+(The Sky Falls dealt 117 at Power 3, Jolt 50), so most numbers of levels 2 to
+5 went up, and the weakest of level 1; sections 3 and 8.2 hold the new ones.
+
+What changed besides numbers:
+
+| Spell                             | Was                                             | Now                                                                | Why                                                                                                                                     |
+| --------------------------------- | ----------------------------------------------- | ------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------- |
+| **Poultice**                      | A heal that revived nobody; ended Venomed       | Brings back the dead; ends every bane                              | A heal that does not revive only fills the top creature                                                                                 |
+| **Treacle**, **Downpour**         | Friend and foe                                  | Enemy stacks only                                                  | A weakening that also hits one's own is a trap                                                                                          |
+| **Sanctuary Oath**                | Warded 30 on a stack and its neighbours         | Warded 40 on the whole army                                        | One rule, no aiming                                                                                                                     |
+| **The Long Table**                | Copied the boons of one stack to its neighbours | +5 Attack and +5 Defense for the whole army                        | A level 5 spell that did nothing without preparation. Combo 9 of section 5 is gone with it                                              |
+| **The Sky Falls**                 | Spared Warded stacks                            | Harms them too, less by their Warded                               | With Sanctuary Oath on the whole army it would have been a safe blast of 120 + 48 P; its sentence says "friend or foe" and now means it |
+| **Second Shift**, **Thunderclap** | One set of numbers                              | Heroes 40 + 20 P HP and 15 + 7 P; creatures 30 + 15 P and 12 + 6 P | The Gravecaller, the Sexton and the Boomshaman keep the numbers their price was set with; their cards say their own                     |
+
+- **The five tools** (Feed, Share, Wind, Pass On, Set Off) are in no guild's
+  offer any more. Shrines and scrolls still hand them out. Their sentences say
+  "effect". "Condition tool" left the glossary, as no text uses it.
+- **"Your stacks too"** stands in the target line of every spell that harms
+  friend and foe (Thunderclap, Broadside, Whiteout, Tidal Wave, The Sky Falls).
+- **Forecasts.** Appointment showed "No visible change"; it now says "−58 HP at
+  the start of round 2", in red on one's own stack, and the battle AI values
+  that damage as it does Deadline's (it gave it no value before). Bramble
+  Row is one line with its damage instead of three hex numbers.
+- **Read the Seal** opens a window: an enemy hero's mana, spells, scrolls and
+  artifacts by name, each with its card. It also reads an unopened Sealed Box
+  or Mystery Bag (its prize, and the guard that jumps out). Before, its result
+  was saved and never shown, and no site on any map could be read.
+- **The condition tables** of sections 2.1 to 2.3 were read again from the
+  code: the kinds of the faction books are in, and makers and users that are
+  gone are out.

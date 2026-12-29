@@ -87,7 +87,7 @@ export function dialogPicture(key: string): DialogPicture {
   return { key, scale };
 }
 
-function pictureView(p: DialogPicture): HTMLElement {
+export function pictureView(p: DialogPicture): HTMLElement {
   const a = assetByKey(p.key);
   const image = img(p.key, "gm-dialog-pic");
   image.width = Math.round(a.w * p.scale);

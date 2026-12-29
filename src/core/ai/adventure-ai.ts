@@ -3822,7 +3822,7 @@ export class AdventureAi implements PlayerController {
    * days per rival, with at least half its mana left. The AI's estimates
    * do not need the reading (they use the armies in sight); it is cast so
    * the spell is used as a player would, at no cost to the spells that
-   * matter. v0.2 maps have no sealed site (no object sets `sealed`).
+   * matter.
    */
   private scouting(turn: Turn): GameAction | null {
     const { state } = turn;

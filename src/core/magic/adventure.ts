@@ -85,7 +85,7 @@ export interface AdventureTarget {
   /** Ask the Dead: the centre cell. */
   readonly x?: number;
   readonly y?: number;
-  /** Read the Seal: the enemy hero (or `objectId` for a sealed site). */
+  /** Read the Seal: the enemy hero (or `objectId`, {@link sealedSites}). */
   readonly heroId?: string;
   readonly objectId?: string;
   /** Saved Hour: movement points to save. */
@@ -96,6 +96,23 @@ export interface AdventureTarget {
 
 function chebyshev(ax: number, ay: number, bx: number, by: number): number {
   return Math.max(Math.abs(ax - bx), Math.abs(ay - by));
+}
+
+/**
+ * What Read the Seal can look into besides heroes: the unopened Sealed Boxes
+ * and Mystery Bags the hero's player has seen, whose cards do not say what
+ * they hold.
+ */
+export function sealedSites(state: GameState, hero: HeroState): MapObject[] {
+  const explored = findPlayer(state, hero.owner)?.explored;
+  return state.map.objects.filter((o) => {
+    const t = objectTypeOf(o);
+    return (
+      (t === "sealed-box" || t === "mystery-bag") &&
+      !state.collected.includes(o.id) &&
+      explored?.[o.y * state.map.width + o.x] === true
+    );
+  });
 }
 
 /** Effective Power of an adventure page or scroll (2.8, 2.5). */
@@ -297,35 +314,23 @@ const EFFECTS: Readonly<Record<string, Effect>> = {
     store.parley = [...(store.parley ?? []), m.id];
     return null;
   },
-  "read-the-seal": (next, hero, p, t) => {
+  "read-the-seal": (next, hero, p, t, events) => {
     const range = 6 + p;
-    const player = String(hero.owner);
-    const lines: string[] = [];
     if (t.heroId) {
       const foe = findHero(next, t.heroId);
       if (!foe || !foe.alive || foe.owner === hero.owner)
         return "choose an enemy hero";
       if (chebyshev(foe.x, foe.y, hero.x, hero.y) > range)
         return `the hero is more than ${range} cells away`;
-      const fm = heroMagic(foe);
-      lines.push(
-        `${foe.name}: mana ${fm.mana}/${fm.maxMana}`,
-        `Pages: ${fm.knownSpells.map((id) => spellInfo(id).name).join(", ") || "none"}`,
-        `Scrolls: ${fm.scrolls.map((id) => spellInfo(id).name).join(", ") || "none"}`,
-        `Worn: ${foe.worn.filter((x) => x !== null).join(", ") || "nothing"}`,
-        `Backpack: ${foe.backpack.join(", ") || "empty"}`,
-      );
-    } else if (t.objectId) {
-      const obj = next.map.objects.find((o) => o.id === t.objectId);
-      if (!obj || obj.data.sealed !== true) return "choose a sealed site";
-      if (chebyshev(obj.x, obj.y, hero.x, hero.y) > range)
-        return `the site is more than ${range} cells away`;
-      lines.push(
-        `${obj.id}: ${JSON.stringify(obj.data.contents ?? "nothing")}`,
-      );
-    } else return "choose an enemy hero or a sealed site";
-    const m = next.magic ?? { heroes: {} };
-    next.magic = { ...m, readings: { ...(m.readings ?? {}), [player]: lines } };
+      events.push({ type: "seal-read", heroId: hero.id, foeId: foe.id });
+      return null;
+    }
+    const obj = sealedSites(next, hero).find((o) => o.id === t.objectId);
+    if (obj === undefined)
+      return "choose an enemy hero, a Sealed Box or a Mystery Bag";
+    if (chebyshev(obj.x, obj.y, hero.x, hero.y) > range)
+      return `it is more than ${range} cells away`;
+    events.push({ type: "seal-read", heroId: hero.id, objectId: obj.id });
     return null;
   },
   "borrowed-day": (_next, hero, p) => {

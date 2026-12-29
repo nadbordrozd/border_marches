@@ -141,6 +141,7 @@ import {
   siteDialogModel,
 } from "./dialog-kinds.ts";
 import { learnsNothingForNoSchool, noSchoolModel } from "./guild-learning.ts";
+import { showSealReadings } from "./seal-reading.ts";
 import { showLearnt } from "./town-guild.ts";
 import {
   areaCells,
@@ -1570,7 +1571,8 @@ class GameScreen {
         if (events !== null) {
           this.syncHeroes();
           for (const e of events) if (e.type === "ship-sunk") this.sinkSound(e);
-          toast(aim.spell === "ask-the-dead" ? "The dead answer." : "Cast.");
+          if (!events.some((e) => e.type === "seal-read"))
+            toast(aim.spell === "ask-the-dead" ? "The dead answer." : "Cast.");
           this.announceCast(events);
         }
       }
@@ -2749,14 +2751,16 @@ class GameScreen {
   }
 
   /**
-   * What a map cast says in the log: a called boat (bead bzc.159). A cast's
-   * other events speak for themselves on the map.
+   * What a map cast says: a called boat in the log (bead bzc.159), what Read
+   * the Seal read in a window (bead bzc.306). A cast's other events speak for
+   * themselves on the map.
    */
   private announceCast(events: readonly GameEvent[]): void {
     this.announce(
       events.filter((e) => e.type === "ship-called"),
       false,
     );
+    void showSealReadings(this.state, events);
   }
 
   /**

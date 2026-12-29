@@ -718,7 +718,8 @@ have schools and can be Echoed or burnt by a hero's cast.
 ### 2.7 The five condition tools
 
 Each school has one **tool**, a tier 3 battle spell (tier 2
-until bead bzc.303) with no size (so it cannot be Fuelled). They are in every game's spell pool. They work on
+until bead bzc.303) with no size (so it cannot be Fuelled). Shrines and
+scrolls hand them out; no guild offers them (bead bzc.306). They work on
 conditions of every school.
 
 | Tool    | School | Exact rule                                                                                                                                                      |
@@ -788,8 +789,8 @@ faction's spells by hero level, are in [MAGIC_V3.md](MAGIC_V3.md).
   4 per school; at least two schools above 0).
 - Guarantees: every own spell. Where a faction's book has no spell for a slot
   yet, a guest takes it, and level 1 then has at least one spell of the
-  faction's heaviest school. The condition tools are tier 3 guests like any
-  other (until bead bzc.303 every level 2 held one).
+  faction's heaviest school. No guild offers the condition tools
+  (bead bzc.306; until bead bzc.303 every level 2 held one).
 - A hero in a town of its own player learns, at once and free, every
   guild spell it is able to learn (on entering, when a level is built
   while it is there, and at the start of each day).

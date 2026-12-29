@@ -167,7 +167,7 @@ describe("the cast preview", () => {
         { hex: { col: 4, row: 5 } },
       ]),
     );
-    expect(p.summary).toContain("Seedling ×10 join the battle");
+    expect(p.summary).toContain("Seedling ×13 join the battle");
   });
 
   // Bead bzc.310: what the forecast of the strongest spells must not hide.
@@ -217,6 +217,22 @@ describe("the cast preview", () => {
       "The ground burns for 2 rounds: 27 damage a turn",
       "Pikeman: −252 HP, 25 killed",
       "Pikeman: −252 HP, 25 killed",
+    ]);
+  });
+
+  it("says when an Appointment falls due, and Bramble Row in one line (bzc.306)", () => {
+    const s = field();
+    const of = (id: string, t: ActTarget[], f?: BattleState) =>
+      castPreview(f ?? s, castAction(f ?? s, { id, source: "page" }, t))
+        .summary;
+    expect(of("appointment", [S("d0")])).toEqual([
+      "Pikeman: −58 HP at the start of round 2",
+    ]);
+    expect(of("appointment", [S("a0")])).toEqual([
+      "Your Leader: −58 HP at the start of round 2",
+    ]);
+    expect(of("bramble-row", [H(3, 8), H(4, 8), H(5, 8)])).toEqual([
+      "Brambles on 3 hexes for 3 rounds: 38 damage to a stack that steps in",
     ]);
   });
 

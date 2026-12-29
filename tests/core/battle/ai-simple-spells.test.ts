@@ -54,6 +54,12 @@ describe("battle AI and the simple level-1 pages (bzc.235)", () => {
     expect(enemies).toEqual(["d0"]);
   });
 
+  it("casts Appointment on the enemy: the Harm to come counts (bzc.306)", () => {
+    const a = heroAct(chooseAiAction(melee(["appointment"])));
+    expect(a.act).toBe("appointment");
+    expect(a.targets).toEqual([{ stack: "d0" }]);
+  });
+
   it("casts Hothead on the stack about to strike", () => {
     const a = heroAct(chooseAiAction(melee(["hothead"])));
     expect(a.act).toBe("hothead");

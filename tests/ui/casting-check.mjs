@@ -8,7 +8,7 @@
 //
 //   node tests/ui/casting-check.mjs [--out=<dir>] [--size=1280x800,1024x768t]
 //                                   [--only=damage,area,...]
-//                                   [--faction=humans]
+//                                   [--faction=humans|shared]
 //
 // Flows: damage (Jolt on an enemy), area (Broadside), ally (a buff on one
 // of yours), all (Orchard Day: no aiming), two (Scapegoat: two stacks),
@@ -21,6 +21,8 @@
 // and "guild", that faction's Magic Guild with all five levels built and a
 // level 1 hero who has just walked in (every spell's state, a spell that
 // needs a higher hero level pointed at, the hero's spellbook).
+// --faction=shared is the same battle with every shared spell (one flow each).
+// map-seal and map-box: Read the Seal on an enemy hero and on a Sealed Box.
 // Whatever confirmation the UI asks for (a Cast or Use button, a second
 // tap) is taken and counted.
 //
@@ -59,7 +61,7 @@ const CHROME =
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 const BATTLE = "?mute=1&view=battle&scenario=realm&steps=0";
-const OWN = `?mute=1&view=battle&armies=${flags.faction},undead&magic=${flags.faction}&seed=7&steps=0&active=a0&hurt=a0:40,a1:60,a2:999`;
+const OWN = `?mute=1&view=battle&armies=${flags.faction === "shared" ? "humans" : flags.faction},undead&magic=${flags.faction}&seed=7&steps=0&active=a0&hurt=a0:40,a1:60,a2:999`;
 let FLOWS = [
   { name: "damage", spell: "jolt", url: BATTLE, prefer: "enemy" },
   { name: "area", spell: "broadside", url: BATTLE, prefer: "enemy" },
@@ -87,6 +89,8 @@ let FLOWS = [
   },
   { name: "map-all", spell: "dowse", map: true },
   { name: "map-aim", spell: "ask-the-dead", map: true },
+  { name: "map-seal", spell: "read-the-seal", map: true, near: "hero" },
+  { name: "map-box", spell: "read-the-seal", map: true, near: "box" },
 ];
 
 let server = null;
@@ -634,6 +638,21 @@ async function mapFlow(f, size) {
     const h = g.state().heroes.find((x) => x.id === g.selectedHero());
     if (!h.pages.includes(${JSON.stringify(f.spell)})) h.pages.push(${JSON.stringify(f.spell)});
     if (!h.skills.some((k) => k.id === 'quietus')) h.skills.push({ id: 'quietus', rank: 3 });
+    if (!h.skills.some((k) => k.id === 'covenant')) h.skills.push({ id: 'covenant', rank: 1 });
+    // Something to read close by: a rival hero, or a trapped Sealed Box.
+    const near = ${JSON.stringify(f.near ?? null)};
+    const map = g.state().map;
+    const [nx, ny] = [h.x < map.width - 4 ? h.x + 3 : h.x - 3, h.y];
+    if (near === 'hero') {
+      const foe = g.state().heroes.find((x) => x.owner !== h.owner);
+      [foe.x, foe.y] = [nx, ny];
+      foe.pages = [...new Set([...foe.pages, 'jolt', 'treacle', 'sanctuary-oath'])];
+      foe.scrolls = ['lullaby'];
+      foe.backpack = ['lucky-penny'];
+    }
+    if (near === 'box')
+      map.objects.push({ id: 'check-box', kind: 'site', x: nx, y: ny, footprint: { w: 1, h: 1 }, blocked: [],
+        data: { type: 'sealed-box', prize: { gold: 5000, artifacts: ['lucky-penny'] }, guard: [{ creature: 'goblin', count: 12 }] } });
     h.mana = Math.max(h.mana, 40);
     window.__bmMana0 = h.mana;
     return true;
@@ -721,7 +740,7 @@ try {
   if (flags.faction) {
     await go("?mute=1&view=gallery");
     const book = await evaluate(
-      `import('/src/core/magic/index.ts').then((m) => m.factionSpells(${JSON.stringify(flags.faction)}).map((s) => [s.id, s.target]))`,
+      `import('/src/core/magic/index.ts').then((m) => (${JSON.stringify(flags.faction)} === 'shared' ? m.poolBattleSpells() : m.factionSpells(${JSON.stringify(flags.faction)})).map((s) => [s.id, s.target]))`,
     );
     FLOWS = book.map(([id, target]) => ({
       name: id,
@@ -729,7 +748,8 @@ try {
       url: OWN,
       prefer: target === "friendly" ? "friendly" : "enemy",
     }));
-    FLOWS.push({ name: "guild", spell: "guild", guild: true });
+    if (flags.faction !== "shared")
+      FLOWS.push({ name: "guild", spell: "guild", guild: true });
   }
   const only = flags.only ? flags.only.split(",") : null;
   for (const size of SIZES) {

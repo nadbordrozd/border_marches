@@ -431,8 +431,8 @@ headless Chrome with the human only ending its turns.
   Opening Salvo likewise stops 2 cells short of a stack it means to
   fight, casts, then attacks; Read the Seal on a
   rival hero in range every three days when at least half the mana is
-  left (the AI's estimates do not need the reading; no v0.2 object is
-  `sealed`); Second Helping on our own dwelling before hiring; Tow Line
+  left (the AI's estimates do not need the reading, and it never reads a box
+  or a bag); Second Helping on our own dwelling before hiring; Tow Line
   from a pylon to the marked pylon nearest the best target when it saves
   more than a day; Drills bought at a drill yard for the army's creatures
   when 4000 gold stays after the price (the last three from bead bzc.32).

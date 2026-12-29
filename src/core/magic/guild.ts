@@ -129,8 +129,9 @@ function heaviest(weights: SchoolWeights): School {
  * does not fill yet; then, and with no faction, level 1 keeps its guarantee
  * of a spell of the heaviest school, so a new hero finds something to learn.
  *
- * The pool holds battle and adventure spells; own spells and creature pages
- * are not in it, and the naval spells only when `naval` (NAVAL 7.5: filtered
+ * The pool holds battle and adventure spells; own spells, creature pages and
+ * the five tools that change another effect (Feed, Share, Wind, Pass On, Set
+ * Off; rule 4) are not in it, and the naval spells only when `naval` (NAVAL 7.5: filtered
  * before drawing, so a map that is not naval draws as if there were none).
  */
 export function guildSpells(
@@ -143,7 +144,7 @@ export function guildSpells(
   validate(weights);
   const rng = createRng(deriveSeed(seed, "magic-guild"));
   const pool = allSpells().filter(
-    (s) => s.pool && weights[s.school] > 0 && (naval || !s.naval),
+    (s) => s.pool && !s.tool && weights[s.school] > 0 && (naval || !s.naval),
   );
   const book = faction === undefined ? [] : factionSpells(faction);
   const levels: string[][] = [];

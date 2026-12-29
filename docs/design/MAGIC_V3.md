@@ -17,8 +17,9 @@ ok if they get more complicated later on."
   5 (the Restless).
 - Level 2 always held a condition tool (Feed, Share, Wind, Pass On, Set Off):
   bookkeeping on other effects, not a spell a new player understands.
-- High levels were weak: The Sky Falls (level 5) deals 117 at Power 3 while
-  Jolt (level 1) deals 50.
+- High levels were weak: The Sky Falls (level 5) dealt 117 at Power 3 while
+  Jolt (level 1) dealt 50 (264 since bead bzc.306; the changes to the shared
+  spells are in [CONTENT_SPELLS.md](CONTENT_SPELLS.md) section 9).
 - A might hero with no school skill could learn nothing, so half the heroes
   never used the guild.
 
@@ -34,8 +35,9 @@ ok if they get more complicated later on."
    shows 4, 3, 3, 2 and 2 spells. While a book is unfinished, a guest takes
    each empty own slot, and level 1 then still holds a spell of the faction's
    heaviest school.
-4. **Condition tools** are tier 3 guests and never guaranteed (8 mana, were
-   tier 2 for 7).
+4. **The five tools** that change another effect (Feed, Share, Wind, Pass On,
+   Set Off; tier 3, 8 mana) are in no guild's offer. Shrines and scrolls still
+   hand them out (bead bzc.306; before, they were guests).
 5. **Learning.** A hero learns its own faction's spells by hero level alone,
    with no skill:
 

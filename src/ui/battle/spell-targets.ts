@@ -91,16 +91,16 @@ export function targetKind(rule: TargetRule): TargetKind {
         label: AREA_LABEL[AREA_RADIUS[rule] ?? 1] ?? "An area",
       };
     case "condition":
-      return { icon: "condition", label: "A condition on any stack" };
+      return { icon: "condition", label: "One effect on any stack" };
     case "share":
-      return { icon: "condition", label: "A condition on a linked stack" };
+      return { icon: "condition", label: "One effect on a linked stack" };
     case "passOn":
       return {
         icon: "condition",
-        label: "A bane, then a stack beside its bearer",
+        label: "A harmful effect, then a stack next to it",
       };
     case "wind":
-      return { icon: "condition", label: "A condition with a clock" };
+      return { icon: "condition", label: "An effect that lasts some rounds" };
     case "remains":
       return { icon: "remains", label: "Remains of one of your stacks" };
     case "allFriendly":
@@ -164,13 +164,13 @@ export function noTargetReason(rule: TargetRule): string {
     case "area3":
       return "No hex it can be aimed at";
     case "condition":
-      return "No condition on the field it can take";
+      return "No effect on the field it can take";
     case "share":
-      return "No condition on a linked stack to share";
+      return "No effect on a linked stack to copy";
     case "passOn":
-      return "No bane with a stack beside its bearer";
+      return "No harmful effect with a stack next to it";
     case "wind":
-      return "No condition with a clock on the field";
+      return "No effect on the field that lasts some rounds";
     case "remains":
     case "allRemains":
       return "No remains of your stacks on the field";

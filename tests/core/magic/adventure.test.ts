@@ -85,6 +85,24 @@ function learn(
 
 const cast = castAdventureSpell;
 
+/** A one-cell site of the map's catalogue. */
+function site(
+  id: string,
+  x: number,
+  y: number,
+  data: Record<string, unknown>,
+): MapObject {
+  return {
+    id,
+    kind: "site",
+    x,
+    y,
+    footprint: { w: 1, h: 1 },
+    blocked: [],
+    data,
+  };
+}
+
 describe("the hero magic view", () => {
   it("reads Power, Lore, mana, pages and school ranks from the hero model", () => {
     const s = learn(gameOn(field(5, 5), []), ["jolt"], {
@@ -472,27 +490,44 @@ describe("Ask the Dead, Dowse, Read the Seal", () => {
     expect(s1.magic?.marks?.["0"]).toEqual([[5, 1]]);
   });
 
-  it("Read the Seal shows a sealed site's contents", () => {
+  it("Read the Seal reads an unopened Sealed Box or Mystery Bag in range", () => {
     const s0 = learn(
       gameOn(
-        field(9, 3),
+        field(12, 3),
         [
-          pickup("box", 4, 1, {
-            resource: "gold",
-            amount: 1,
-            sealed: true,
-            contents: "a Lucky Penny",
-          }),
+          site("box", 4, 1, { type: "sealed-box", prize: { gold: 2400 } }),
+          site("bag", 5, 1, { type: "mystery-bag" }),
+          site("fire", 3, 1, { type: "campfire" }),
+          site("far", 11, 1, { type: "sealed-box" }),
         ],
         0,
         1,
       ),
       ["read-the-seal"],
     );
-    const s1 = ok(
-      cast(s0, "hero-0", "read-the-seal", { objectId: "box" }),
-    ).state;
-    expect(s1.magic?.readings?.["0"]).toEqual(['box: "a Lucky Penny"']);
+    s0.players[0]!.explored.fill(true);
+    for (const id of ["box", "bag"])
+      expect(
+        ok(cast(s0, "hero-0", "read-the-seal", { objectId: id })).events,
+      ).toEqual([{ type: "seal-read", heroId: "hero-0", objectId: id }]);
+    expect(
+      cast(s0, "hero-0", "read-the-seal", { objectId: "far" }),
+    ).toMatchObject({ ok: false, message: "it is more than 7 cells away" });
+    const refused = { ok: false, message: expect.stringMatching(/^choose/) };
+    expect(
+      cast(s0, "hero-0", "read-the-seal", { objectId: "fire" }),
+    ).toMatchObject(refused);
+    // Not one the player has never seen, nor one already opened.
+    const dark = cloneState(s0);
+    dark.players[0]!.explored.fill(false);
+    expect(
+      cast(dark, "hero-0", "read-the-seal", { objectId: "box" }),
+    ).toMatchObject(refused);
+    const open = cloneState(s0);
+    open.collected.push("box");
+    expect(
+      cast(open, "hero-0", "read-the-seal", { objectId: "box" }),
+    ).toMatchObject(refused);
   });
 });
 

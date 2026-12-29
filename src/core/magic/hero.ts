@@ -95,8 +95,6 @@ export interface MagicGameState {
   heroes: Record<string, HeroMagicStore>;
   /** Dowse marks per player: cells of buried things. */
   marks?: Record<string, Array<[number, number]>>;
-  /** Read the Seal results per player (last reading). */
-  readings?: Record<string, string[]>;
 }
 
 /** The hero's magic as the rules see it. */

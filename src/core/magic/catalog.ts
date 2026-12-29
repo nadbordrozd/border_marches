@@ -14,7 +14,7 @@ export type AdventureTargetKind =
   | "nearbyMonster"
   /** An explored cell within 15 cells. */
   | "exploredCell"
-  /** An enemy hero or a sealed site within range. */
+  /** An enemy hero, a sealed box or a mystery bag within range. */
   | "sealed"
   /** A number of movement points. */
   | "amount"
@@ -105,8 +105,8 @@ export const ADVENTURE_SPELLS: readonly AdventureSpellDef[] = [
     target: "sealed",
     scale: { base: 6, per: 1 },
     text: (p) =>
-      `Shows what an enemy hero carries, or what a sealed site holds, within ${6 + p} cells.`,
-    more: () => "For a hero: its pages, scrolls, mana and backpack.",
+      `Shows what an enemy hero carries, or what is inside a Sealed Box or Mystery Bag, within ${6 + p} cells.`,
+    more: () => "For a hero: its spells, scrolls, mana and artifacts.",
   }),
   A({
     id: "borrowed-day",

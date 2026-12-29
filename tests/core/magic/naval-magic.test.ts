@@ -90,7 +90,7 @@ describe("Tidal Wave (NAVAL 7.2)", () => {
     const step = cast(s0, "tidal-wave", [H(7, 5)]);
     const p = powerOf(step);
     expect(p).toBeGreaterThan(0);
-    const harm = 36 + 15 * p;
+    const harm = 60 + 26 * p;
     const s1 = step.state;
     for (const id of ["a1", "d0", "d1"])
       expect(hpLost(s0, s1, id), id).toBe(harm);
@@ -136,7 +136,7 @@ describe("Tidal Wave (NAVAL 7.2)", () => {
     const fuelled = cast(s0, "tidal-wave", [H(9, 5)], {
       fuel: ref(s0, "d0", "shielded"),
     });
-    expect(hpLost(s0, fuelled.state, "d0")).toBe(2 * (36 + 15 * p));
+    expect(hpLost(s0, fuelled.state, "d0")).toBe(2 * (60 + 26 * p));
     expect(stack(fuelled.state, "d0").hex).toEqual(at(11, 5));
   });
 

@@ -647,7 +647,7 @@ needed.
 
 | Spell          | Tier | School | Mana | Target           | Effect                                                                                                                                                                | Fuel doubles | Kinds                         |
 | -------------- | ---- | ------ | ---- | ---------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ | ----------------------------- |
-| **Tidal Wave** | 4    | Storm  | 14   | One row of hexes | Every stack in the row, friend and foe, takes Harm 36 + 15 P and is pushed 2 hexes along the row away from the caster's edge of the field (hazards on the way apply). | The Harm     | uses fire, brambles (as Gust) |
+| **Tidal Wave** | 4    | Storm  | 14   | One row of hexes | Every stack in the row, friend and foe, takes Harm 60 + 26 P and is pushed 2 hexes along the row away from the caster's edge of the field (hazards on the way apply). | The Harm     | uses fire, brambles (as Gust) |
 
 A row is a straight hex line (odd rows offset, GAME_DESIGN 9.1). Stacks are
 resolved in timeline order (RULES_V2 1.10), so a pushed stack may stop

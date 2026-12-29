@@ -14,7 +14,8 @@
  *   magic=1        the hero brings a spellbook (pages of every school,
  *                  scrolls, 60 mana) and Shamans cast Mend and Thunderclap;
  *                  magic=humans (any faction) that faction's own eight
- *                  spells instead (MAGIC_V3.md)
+ *                  spells instead (MAGIC_V3.md), magic=shared every
+ *                  shared spell
  *   power=N        that hero's Power (3), before the school ranks add theirs
  *   hurt=a0:60,a1:999   those stacks start with that much damage taken (a
  *                  fallen one leaves its remains)
@@ -72,7 +73,11 @@ import type {
   MagicSetup,
 } from "../../core/battle/index.ts";
 import { casterOf, registerCreatureCaster } from "../../core/battle/index.ts";
-import { factionSpells, registerSpells } from "../../core/magic/index.ts";
+import {
+  factionSpells,
+  poolBattleSpells,
+  registerSpells,
+} from "../../core/magic/index.ts";
 import { ITEM_ACT_IDS } from "../../core/battle/hero-effects.ts";
 
 const CREATURE_STUB = {
@@ -578,7 +583,11 @@ export function startBattleDebug(route: Route): void {
           ...debugSiege(town, p.get("towers")),
         };
   if (p.has("armies") || naval !== null) registerSpells();
-  const own = factionSpells(p.get("magic") ?? "").map((s) => s.id);
+  const own = (
+    p.get("magic") === "shared"
+      ? poolBattleSpells()
+      : factionSpells(p.get("magic") ?? "")
+  ).map((s) => s.id);
   const magic = p.get("magic") === "1" || own.length > 0 || sc !== null;
   if (magic) {
     registerSpells();

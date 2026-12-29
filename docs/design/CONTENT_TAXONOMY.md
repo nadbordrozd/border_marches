@@ -239,7 +239,7 @@ v0.2 (RULES_V2 8.3).
 
 **Ours** (RULES_V2 2.9). Five levels with 4, 3, 3, 2 and 1 spells: **13 per
 town**, drawn by the seed with the faction's school weights and visible from
-day 1; level 2 always holds one condition tool. A faction may cap its guild
+day 1; no level offers a condition tool (bead bzc.306). A faction may cap its guild
 below 5. A hero starting the day in its own guild town has full mana. A spell
 a hero cannot learn gives nothing at a guild and a scroll at a shrine.
 

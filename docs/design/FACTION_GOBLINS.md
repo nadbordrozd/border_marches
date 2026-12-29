@@ -130,7 +130,8 @@ each, so the neutral stacks of them on the map have these numbers too.
   Harm 12 + 6 P to every stack on the chosen hex and adjacent to it (4
   Boomshamans, Power 3: 30 each). It hits friends: that is a rule of the
   spell. If the spell list names the tier 1 area page differently, the
-  Boomshaman lists that page.
+  Boomshaman lists that page. A hero's Thunderclap deals 15 + 7 P since bead
+  bzc.306; the Boomshamans keep their number.
 - Dirty Fighting is a creature ability, so Long Shadow stretches the friend's
   distance. A guest beside the target does not count, and the map's neutral
   Goblins never get it (they have no trait), so no guard denies a

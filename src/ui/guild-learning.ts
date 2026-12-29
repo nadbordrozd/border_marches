@@ -13,7 +13,6 @@ import { SCHOOLS } from "../core/battle/index.ts";
 import type { GameState, HeroState, TownState } from "../core/game/index.ts";
 import { isNavalMap } from "../core/game/index.ts";
 import {
-  OWN_SPELL_LEVEL,
   guildLevelOf,
   heroMagic,
   isSpell,
@@ -144,11 +143,9 @@ function listWords(parts: readonly string[]): string {
 export const RANK_RULE =
   "School rank 1 teaches tiers 1 and 2, rank 2 tiers 1 to 4, rank 3 all five.";
 
-/** The hero levels' rule in one sentence (OWN_SPELL_LEVEL). */
-export const LEVEL_RULE = `A hero learns its own faction's spells without any school: tiers 1 and 2 at once, tier 3 from hero level ${OWN_SPELL_LEVEL[3]}, tier 4 from level ${OWN_SPELL_LEVEL[4]}, tier 5 from level ${OWN_SPELL_LEVEL[5]}.`;
-
-/** Both rules, for a guild shown with nobody to learn there. */
-const LEARN_RULES = `${LEVEL_RULE} Other spells need a school skill. ${RANK_RULE}`;
+/** Which spells need no school, in one short sentence (rule 5). */
+export const LEVEL_RULE =
+  "A hero learns its own faction's spells by hero level.";
 
 /** The lowest hero level that opens one more own spell, or null. */
 function nextLevel(states: readonly GuildSpellState[]): number | null {
@@ -174,45 +171,48 @@ function needsASchool(
   );
 }
 
+/** "a, b or c". */
+function orWords(parts: readonly string[]): string {
+  if (parts.length <= 1) return parts.join("");
+  return `${parts.slice(0, -1).join(", ")} or ${parts[parts.length - 1]}`;
+}
+
 /**
- * How a hero gets the school ranks it lacks (null: it lacks none): the
- * school skills by name, a level-up offer (unless the hero's class is
- * never offered it) or a Tutor's Hut, and a hut the player has seen that
+ * How a hero gets the school ranks it lacks, in one sentence that starts
+ * with `who` ("Other spells"): the school skills by name, whether level-ups
+ * offer them to the hero's class, and a Tutor's Hut the player has seen that
  * teaches one. `schools` empty: every school (a hero with none).
  */
 export function rankHowTo(
   state: GameState,
   hero: HeroState | undefined,
   schools: readonly School[],
+  who = "Spells",
 ): string {
   const wanted = schools.length === 0 ? SCHOOLS : schools;
   const skills = wanted
     .map((s) => ({ school: s, skill: schoolSkill(s) }))
     .filter((x): x is { school: School; skill: SkillDef } => !!x.skill);
-  const names = listWords(
+  const names = orWords(
     skills.map((x) => `${x.skill.name} (${SCHOOL_NAMES[x.school]})`),
   );
-  const lines = [
-    `A school rank is a school skill: ${names}. Take one when a level-up offers it, or learn it at a Tutor's Hut that teaches it.`,
-  ];
+  let where = "offered at level-ups and Tutor's Huts";
+  let seen: string[] = [];
   if (hero !== undefined) {
     const weights = getHeroClass(hero.heroClass).weights;
-    const never = skills.filter((x) => (weights[x.skill.id] ?? 0) <= 0);
-    if (never.length > 0 && never.length === skills.length)
-      lines.push(
-        `Level-ups never offer ${listWords(never.map((x) => x.skill.name))} to a ${getHeroClass(hero.heroClass).name}.`,
-      );
-    const seen = seenTutors(
+    if (skills.every((x) => (weights[x.skill.id] ?? 0) <= 0))
+      where = "taught only at Tutor's Huts";
+    seen = seenTutors(
       state,
       hero.owner,
       skills.map((x) => x.skill.id),
     );
-    if (seen.length > 0)
-      lines.push(
-        `You have seen a Tutor's Hut that teaches ${listWords(seen.map((id) => SKILLS[id as keyof typeof SKILLS]?.name ?? id))}.`,
-      );
   }
-  return lines.join(" ");
+  const hut =
+    seen.length === 0
+      ? ""
+      : ` (you have seen one for ${orWords(seen.map((id) => SKILLS[id as keyof typeof SKILLS]?.name ?? id))})`;
+  return `${who} need the school skill: ${names}, ${where}${hut}.`;
 }
 
 /** Skills of `skills` that a Tutor's Hut the player has explored teaches. */
@@ -315,28 +315,43 @@ export function guildView(
   const builtSpells = levels.filter((l) => l.built).flatMap((l) => l.spells);
   const states = builtSpells.map((s) => s.state);
   const need = neededRanks(states);
+  // The schools of the guests, for a guild shown with nobody to learn there.
+  const guests = levels.flatMap((l) => l.spells).filter((s) => !s.owner);
+  const rules = `${LEVEL_RULE} ${rankHowTo(
+    state,
+    undefined,
+    SCHOOLS.filter((x) => guests.some((g) => g.school === x)),
+    "Other spells",
+  )}`;
   let summary: string;
   let howTo: string | null = null;
   if (built === 0) {
     summary =
       "No guild is built yet. Build Magic Guild 1, and a hero who visits learns its spells at once, free.";
-    howTo = LEARN_RULES;
+    howTo = rules;
   } else if (hero === undefined) {
     summary =
       "A hero who visits learns these spells at once and for free, as far as its level and schools allow.";
-    howTo = LEARN_RULES;
+    howTo = rules;
   } else {
     const learnt = states.filter((s) => s.kind === "learnt").length;
     const noSchool = needsASchool(hero, states);
     summary = noSchool
       ? `${hero.name} has no school of magic, so the guild cannot teach them anything yet.`
       : `${hero.name} has learnt ${learnt} of the ${builtSpells.length} spells built here.`;
+    // At most two short sentences; each spell says the level or rank it needs.
+    const own = heroMagic(hero).faction === town.faction;
     const lines: string[] = [];
-    if (nextLevel(states) !== null) lines.push(LEVEL_RULE);
+    if (nextLevel(states) !== null || (own && need.size > 0))
+      lines.push(LEVEL_RULE);
     if (need.size > 0 || noSchool)
       lines.push(
-        rankHowTo(state, hero, noSchool ? [] : [...need.keys()]),
-        RANK_RULE,
+        rankHowTo(
+          state,
+          hero,
+          [...need.keys()],
+          own ? "Other spells" : "Spells of this guild",
+        ),
       );
     if (lines.length > 0) howTo = lines.join(" ");
   }

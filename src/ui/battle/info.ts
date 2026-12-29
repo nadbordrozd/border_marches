@@ -339,7 +339,7 @@ export function stackInfo(state: BattleState, stack: BattleStack): StackInfo {
     .map((id) => ({
       id,
       name: spellDef(id).name,
-      text: spellDef(id).text(castPower ?? 0),
+      text: spellDef(id).text(castPower ?? 0, "creature"),
       spent: stack.abilitiesUsed.includes(`page:${id}`),
     }));
 

@@ -115,7 +115,9 @@ section 12; it was 42, and the Restless won 35-41% early).
 - **Second Shift** is the Hush tier 2 raise at the RULES_V2 2.4 summon
   budget: it consumes one remains and summons Shades worth 30 + 15 P HP on
   that hex (4 Gravecallers, Power 3: 75 HP, 9 Shades). If the spell list
-  names the raise differently, the Gravecaller lists that page.
+  names the raise differently, the Gravecaller lists that page. A hero's
+  Second Shift raises 40 + 20 P HP since bead bzc.306; the Gravecallers keep
+  their number.
 - Summoned stacks leave nothing and do not get up.
 
 ### 5.1 Drills

@@ -629,7 +629,9 @@ describe("Fuel and Echo with the faction's conditions", () => {
   });
 
   it("the Jinxed only once the friendly charges of the round have struck", () => {
-    const s = field("nettle", "bloom", 4, [JINXED]);
+    // Power 1, was 4: Nettle deals more since bead bzc.306, and this is about
+    // a page as strong as before (47 damage).
+    const s = field("nettle", "bloom", 1, [JINXED]);
     for (const mode of MODES) {
       // The Raptors still to charge: the page goes in unfuelled.
       const before = heroAct(chooseAiAction(s, { mode }));

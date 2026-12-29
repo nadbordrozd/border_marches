@@ -307,8 +307,8 @@ rule only that hero has (RULES_V2 3.7).
 | Auntie Fondant           | Confectioner | Five More Minutes | Knack: +200 movement points a day on land |
 | Granny Gingersnap        | Confectioner | Family Recipe     | Creature: Gingerbread Men                 |
 
-Treacle is the Clock tier 2 area page (Slowed 1, clock 3, on a hex and the
-six around it); CONTENT_HEROES 4 lets a faction name any tier 1 or 2 page.
+Treacle is the Clock tier 2 area page (Slowed 2, clock 3, on enemy stacks on
+a hex and the six around it); CONTENT_HEROES 4 lets a faction name any tier 1 or 2 page.
 
 ## 9. Town: the Confectionery
 

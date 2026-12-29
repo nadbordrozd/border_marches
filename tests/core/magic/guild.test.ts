@@ -14,6 +14,7 @@ import {
   FACTION_BOOKS,
   FACTION_SCHOOL_WEIGHTS,
   OWN_OFFERS,
+  allSpells,
   factionSpells,
   guildLevelOf,
   guildSpells,
@@ -28,7 +29,6 @@ import { buildingDef } from "../../../src/data/factions.ts";
 import { field, gameOn, ok, town } from "../game/helpers.ts";
 
 const humans = FACTION_SCHOOL_WEIGHTS.humans!;
-const undead = FACTION_SCHOOL_WEIGHTS.undead!;
 const goblins = FACTION_SCHOOL_WEIGHTS.goblins!;
 
 describe("guild offers", () => {
@@ -105,15 +105,14 @@ describe("guild offers", () => {
     }
   });
 
-  it("the condition tools are tier 3 guests and never guaranteed (rule 4)", () => {
-    let withTool = 0;
-    for (let seed = 0; seed < 60; seed++) {
-      const g = guildSpells(seed, undead.weights, 5, "undead");
-      expect([...g[0]!, ...g[1]!].some((id) => spellInfo(id).tool)).toBe(false);
-      if (g[2]!.some((id) => spellInfo(id).tool)) withTool++;
-    }
-    expect(withTool).toBeGreaterThan(0);
-    expect(withTool).toBeLessThan(60);
+  it("never offers the five tools; shrines and scrolls still do (rule 4)", () => {
+    const tools = allSpells().filter((s) => s.tool);
+    expect(tools).toHaveLength(5);
+    expect(tools.every((s) => s.pool)).toBe(true);
+    for (const f of playableFactions())
+      for (let seed = 0; seed < 60; seed++)
+        for (const id of townGuild(seed, { id: "t", faction: f.id }).flat())
+          expect(spellInfo(id).tool, id).toBe(false);
   });
 
   it("without a full own level 1, level 1 holds the heaviest school", () => {

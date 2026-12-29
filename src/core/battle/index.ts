@@ -260,6 +260,8 @@ export {
 } from "./registry.ts";
 export type { CastContext } from "./registry.ts";
 export type { MagicOutcome } from "./auto.ts";
+export type { AppointmentArgs } from "./appointment.ts";
+export { APPOINTMENT_EFFECT, appointmentOf } from "./appointment.ts";
 export {
   DECK_GUN_EFFECT,
   DECK_GUN_RULE,

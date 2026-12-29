@@ -6,7 +6,7 @@
  * game's own `castAdventureSpell`, so what glows is what may be cast.
  */
 
-import { inSight } from "../core/game/index.ts";
+import { inSight, objectName } from "../core/game/index.ts";
 import type { GameState, HeroState } from "../core/game/index.ts";
 import { getCreature } from "../data/creatures.ts";
 import {
@@ -18,6 +18,7 @@ import {
   castAdventureSpell,
   monstersInSpellRange,
   scuttleTargets,
+  sealedSites,
   towLineStops,
 } from "../core/magic/index.ts";
 import type {
@@ -56,7 +57,10 @@ export function adventureTargetKind(kind: AdventureTargetKind): TargetKind {
         label: `An explored cell within ${ASK_RANGE} cells`,
       };
     case "sealed":
-      return { icon: "enemy", label: "An enemy hero or a sealed site nearby" };
+      return {
+        icon: "enemy",
+        label: "An enemy hero, a Sealed Box or a Mystery Bag nearby",
+      };
     case "amount":
       return { icon: "self", label: "The hero's own movement (an amount)" };
     case "pylon":
@@ -125,16 +129,12 @@ export function adventureAims(
           label: h.name,
           target: { heroId: h.id },
         }));
-      const sites: AdventureAim[] = state.map.objects
-        .filter(
-          (o) =>
-            o.data.sealed === true &&
-            chebyshev(o.x, o.y, hero.x, hero.y) <= range,
-        )
+      const sites: AdventureAim[] = sealedSites(state, hero)
+        .filter((o) => chebyshev(o.x, o.y, hero.x, hero.y) <= range)
         .map((o) => ({
           x: o.x,
           y: o.y,
-          label: o.id,
+          label: objectName(state, o),
           target: { objectId: o.id },
         }));
       return [...heroes, ...sites];
@@ -217,7 +217,7 @@ function noAimReason(
       return why ? `No stack nearby it can take: ${why}` : "No valid target";
     }
     case "sealed":
-      return `No enemy hero or sealed site within ${6 + adventurePower(hero, spellId, scroll)} cells`;
+      return `No enemy hero, Sealed Box or Mystery Bag within ${6 + adventurePower(hero, spellId, scroll)} cells`;
     case "pylon":
       return "No other pylon your player has marked";
     case "exploredCell":
@@ -282,7 +282,7 @@ export function aimHint(spellId: string): string {
     s.target === "nearbyMonster"
       ? "a glowing neutral stack"
       : s.target === "sealed"
-        ? "a glowing enemy hero or sealed site"
+        ? "a glowing enemy hero, Sealed Box or Mystery Bag"
         : s.target === "exploredCell"
           ? `a glowing cell (explored, within ${ASK_RANGE} cells)`
           : s.target === "ship"

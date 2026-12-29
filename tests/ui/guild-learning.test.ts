@@ -126,7 +126,7 @@ describe("guild view", () => {
     expect(v.summary).toMatch(/no school of magic/);
     expect(v.howTo).toMatch(/level-up/);
     expect(v.howTo).toMatch(/Tutor's Hut/);
-    expect(v.howTo).toMatch(/Greencraft \(Bloom\)/);
+    expect(v.howTo).toMatch(/\w+ \((Bloom|Accord|Clock|Hush|Storm)\)/);
   });
 
   it("after entering with rank 1 everywhere: tiers 1-2 learnt", () => {
@@ -139,7 +139,9 @@ describe("guild view", () => {
     expect(kinds[1]!.every((k) => k === "learnt")).toBe(true);
     expect(kinds[2]!.every((k) => k === "needs-rank")).toBe(true);
     expect(v.summary).toMatch(/has learnt \d+ of the \d+ spells/);
-    expect(v.howTo).toMatch(/rank 2 tiers 1 to 4/);
+    expect(v.howTo).toMatch(
+      /^Spells of this guild need the school skill: [^.]*\.$/,
+    );
   });
 
   it("with nobody in town it says a visiting hero learns them", () => {
@@ -147,6 +149,9 @@ describe("guild view", () => {
     const v = guildView(s, s.towns.t!, undefined)!;
     expect(v.hero).toBeNull();
     expect(v.summary).toMatch(/hero who visits/);
+    expect(v.howTo).toMatch(
+      /^A hero learns its own faction's spells by hero level\. Other spells need the school skill: [^.]*, offered at level-ups and Tutor's Huts\.$/,
+    );
     expect(v.levels[0]!.spells.every((x) => x.state.kind === "no-hero")).toBe(
       true,
     );
@@ -174,7 +179,7 @@ describe("guild view", () => {
     s.map.objects.push(hut);
     s.players[0]!.explored[hut.y * s.map.width + hut.x] = true;
     expect(rankHowTo(s, s.heroes[0], ["storm"])).toMatch(
-      /seen a Tutor's Hut that teaches Stormcalling/,
+      /Tutor's Huts \(you have seen one for Stormcalling\)/,
     );
   });
 });
@@ -196,7 +201,10 @@ describe("a hero in its own faction's guild (MAGIC_V3 rule 5)", () => {
       ["Miracle at Dawn", "Realm", "Needs hero level 9"],
     ]);
     expect(v.summary).toMatch(/has learnt 0 of the 14 spells/);
-    expect(v.howTo).toMatch(/tier 3 from hero level 4/);
+    // Bead bzc.306: two short sentences at most under the guild.
+    expect(v.howTo).toMatch(
+      /^A hero learns its own faction's spells by hero level\. Other spells need the school skill: [^.]*\.$/,
+    );
   });
 
   it("a might hero with no school learns, and is told what is next", () => {

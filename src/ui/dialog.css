@@ -421,3 +421,56 @@ button.gm-result-icon:focus-visible {
 .gm-dialog-choice-pic .gm-inspect {
   cursor: help;
 }
+
+/* ---------------------------------------- Read the Seal (bead bzc.306) */
+
+.gm-modal.gm-seal-dialog {
+  width: min(640px, calc(100vw - 32px));
+}
+
+.gm-seal {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0 0 10px;
+  font-size: 13px;
+}
+
+.gm-seal-group {
+  padding: 6px 8px 8px;
+  background: rgb(10 8 5 / 45%);
+  box-shadow: var(--gm-inset-shadow);
+}
+
+.gm-seal-head {
+  margin: 0 0 4px;
+  color: var(--gm-gold);
+}
+
+.gm-seal-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 4px 8px;
+}
+
+.gm-seal-chip {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  min-height: 40px;
+  padding: 2px 4px;
+  font: inherit;
+  color: var(--gm-gold-dim);
+  text-align: left;
+  cursor: help;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 6px;
+}
+
+.gm-seal-chip:hover,
+.gm-seal-chip:focus-visible {
+  color: var(--gm-gold);
+  background: rgb(255 214 92 / 8%);
+  border-color: var(--gm-gold-dim);
+}

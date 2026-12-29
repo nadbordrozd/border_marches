@@ -75,6 +75,24 @@ export function inspectTile(icon: VisitIcon): HTMLElement {
   return setInspect(tile, () => inspectCard(icon), inspectKey(icon));
 }
 
+/**
+ * A small one for long lists (what a hero carries): the icon with its name
+ * beside it, the same card.
+ */
+export function inspectChip(icon: VisitIcon): HTMLElement {
+  const name = iconFor(icon.kind, icon.id).name;
+  const art = iconElement(icon.kind, icon.id);
+  art.removeAttribute("title");
+  const chip = el(
+    "button.gm-seal-chip.gm-inspect",
+    art,
+    el("span.gm-result-name", name),
+  );
+  chip.setAttribute("type", "button");
+  chip.setAttribute("aria-label", `${name}: details`);
+  return setInspect(chip, () => inspectCard(icon), inspectKey(icon));
+}
+
 /** A row of tiles, as result and learnt dialogs show what they gave. */
 export function inspectTiles(icons: readonly VisitIcon[]): HTMLElement {
   return el("div.gm-result-icons", ...icons.map(inspectTile));

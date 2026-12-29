@@ -12,6 +12,7 @@
  */
 
 import {
+  APPOINTMENT_EFFECT,
   conditionKind,
   getStack,
   groundAt,
@@ -27,6 +28,7 @@ import {
   stepHex,
 } from "../battle/index.ts";
 import type {
+  AppointmentArgs,
   ActTarget,
   BattleState,
   CastContext,
@@ -67,12 +69,17 @@ import {
   addSized,
   bears,
   dbl,
+  endBanes,
   endKind,
+  foesOn,
   holdGate,
   raise,
   scaled,
   summonBudget,
 } from "./helpers.ts";
+
+/** Who casts: a hero's page or scroll, or a creature's own page. */
+export type CastBy = CastContext["by"];
 
 /** One battle spell (RULES_V2 2.2). */
 export interface SpellDef {
@@ -106,15 +113,17 @@ export interface SpellDef {
   readonly scale?: { readonly base: number; readonly per: number };
   /**
    * The effect at Power `p` in one short plain sentence with its numbers
-   * (bead bzc.235): what every card and list shows.
+   * (bead bzc.235): what every card and list shows. `by` tells a creature's
+   * own page from a hero's, for the two spells whose numbers differ
+   * ({@link shadeHp}, {@link clapHarm}).
    */
-  text(p: number): string;
+  text(p: number, by?: CastBy): string;
   /**
    * The details behind {@link text}, for the full card: condition and
    * keyword names, riders, revives, gates. Absent when the sentence says
    * it all.
    */
-  more?(p: number): string;
+  more?(p: number, by?: CastBy): string;
   /** Requirements beyond the target rule (law 3). */
   check?(
     state: BattleState,
@@ -145,6 +154,22 @@ export { scaled } from "./helpers.ts";
 
 const n = scaled;
 
+/*
+ * The heroes' numbers grew with bead bzc.306. The creatures that cast these
+ * two (Necromancers and Sextons; Boomshamans) keep theirs: their price and
+ * fight value were set with them.
+ */
+
+/** HP of the Shades of one Second Shift. */
+function shadeHp(p: number, by?: CastBy): number {
+  return by === "creature" ? n(30, 15, p) : n(40, 20, p);
+}
+
+/** Damage of one Thunderclap. */
+function clapHarm(p: number, by?: CastBy): number {
+  return by === "creature" ? n(12, 6, p) : n(15, 7, p);
+}
+
 // ---------------------------------------------------------------------------
 // Bloom: healing, summoning, effects that grow
 
@@ -157,13 +182,13 @@ const BLOOM: SpellDef[] = [
     mana: 4,
     target: "stack",
     fuel: "The heal",
-    scale: { base: 20, per: 10 },
-    text: (p) => `Heals one stack for ${n(20, 10, p)} HP.`,
-    more: () => "Also cures Venomed. It does not revive dead creatures.",
+    scale: { base: 15, per: 8 },
+    text: (p) =>
+      `Heals one stack for ${n(15, 8, p)} HP, brings back its dead and ends every harmful effect on it.`,
     resolve(fx, _a, t, c) {
       const id = stackOf(t[0]);
-      fx.heal(id, dbl(n(20, 10, c.power), c));
-      endKind(fx, id, "venomed");
+      endBanes(fx, id);
+      fx.heal(id, dbl(n(15, 8, c.power), c), { revive: true });
     },
   },
   {
@@ -190,13 +215,13 @@ const BLOOM: SpellDef[] = [
     mana: 4,
     target: "stack",
     fuel: "The Harm",
-    scale: { base: 12, per: 6 },
+    scale: { base: 20, per: 9 },
     text: (p) =>
-      `Deals ${n(12, 6, p)} damage to one stack and lowers its Defense by 2 for 3 rounds.`,
+      `Deals ${n(20, 9, p)} damage to one stack and lowers its Defense by 2 for 3 rounds.`,
     more: () => "The Defense loss is Venomed 2.",
     resolve(fx, _a, t, c) {
       const id = stackOf(t[0]);
-      fx.harm(id, n(12, 6, c.power), { fuelled: c.fuelled });
+      fx.harm(id, n(20, 9, c.power), { fuelled: c.fuelled });
       if (fx.isAlive(id)) addSized(fx, id, "venomed", 2, 3);
     },
   },
@@ -209,9 +234,8 @@ const BLOOM: SpellDef[] = [
     target: "condition",
     fuel: null,
     tool: true,
-    text: () => "The number of one condition grows by half.",
-    more: () =>
-      "Condition tool: its size grows by half, rounded up, never past its maximum. Not Holds.",
+    text: () => "One effect on a stack grows by half: +4 Defense becomes +6.",
+    more: () => "Rounded up, up to the effect's limit. It must have a number.",
     check(state, _a, t) {
       const ref = conditionOf(t[0]);
       const c = findCondition(state, ref.stack, ref.uid);
@@ -231,12 +255,12 @@ const BLOOM: SpellDef[] = [
     mana: 8,
     target: "stack",
     fuel: "The heal",
-    scale: { base: 30, per: 15 },
+    scale: { base: 40, per: 18 },
     text: (p) =>
-      `Heals one stack for ${n(30, 15, p)} HP and brings back dead creatures.`,
+      `Heals one stack for ${n(40, 18, p)} HP and brings back dead creatures.`,
     more: () => "It revives: fallen creatures of the stack come back.",
     resolve(fx, _a, t, c) {
-      fx.heal(stackOf(t[0]), dbl(n(30, 15, c.power), c), { revive: true });
+      fx.heal(stackOf(t[0]), dbl(n(40, 18, c.power), c), { revive: true });
     },
   },
   {
@@ -247,12 +271,12 @@ const BLOOM: SpellDef[] = [
     mana: 7,
     target: "freeHex",
     fuel: "The summon budget",
-    scale: { base: 30, per: 15 },
+    scale: { base: 40, per: 20 },
     text: (p) =>
-      `Summons ${Math.max(1, Math.floor(n(30, 15, p) / SEEDLING.hp))} Seedlings on an empty hex to fight for you.`,
-    more: (p) => `Seedlings worth ${n(30, 15, p)} HP, ${SEEDLING.hp} HP each.`,
+      `Summons ${Math.max(1, Math.floor(n(40, 20, p) / SEEDLING.hp))} Seedlings on an empty hex to fight for you.`,
+    more: (p) => `Seedlings worth ${n(40, 20, p)} HP, ${SEEDLING.hp} HP each.`,
     resolve(fx, _a, t, c) {
-      const budget = dbl(n(30, 15, c.power), c);
+      const budget = dbl(n(40, 20, c.power), c);
       fx.summon(SEEDLING, summonBudget(SEEDLING, budget), hexOf(t[0]), {
         side: c.side,
       });
@@ -266,13 +290,13 @@ const BLOOM: SpellDef[] = [
     mana: 10,
     target: "line3",
     fuel: "The brambles' size",
-    scale: { base: 9, per: 4 },
+    scale: { base: 20, per: 9 },
     text: (p) =>
-      `Grows brambles on 3 hexes in a line for 3 rounds: ${n(9, 4, p)} damage to any stack that steps in.`,
+      `Grows brambles on 3 hexes in a line for 3 rounds: ${n(20, 9, p)} damage to any stack that steps in.`,
     more: () =>
       "A stack in the brambles also loses 1 Speed (Slowed 1), and is hurt again if it starts its turn there.",
     resolve(fx, _a, t, c) {
-      const size = dbl(n(9, 4, c.power), c);
+      const size = dbl(n(20, 9, c.power), c);
       for (const target of t)
         fx.addGround({ hex: hexOf(target), kind: "brambles", size, clock: 3 });
     },
@@ -286,10 +310,10 @@ const BLOOM: SpellDef[] = [
     target: "stack",
     fuel: "Ripening's size",
     text: () =>
-      "One stack deals 20% more damage for 3 rounds, growing by 10% each turn.",
-    more: () => "The stack is Ripening 20.",
+      "One stack deals 40% more damage for 3 rounds, growing by 10% each turn.",
+    more: () => "The stack is Ripening 40.",
     resolve(fx, _a, t, c) {
-      addSized(fx, stackOf(t[0]), "ripening", dbl(20, c), 3);
+      addSized(fx, stackOf(t[0]), "ripening", dbl(40, c), 3);
     },
   },
   {
@@ -300,12 +324,12 @@ const BLOOM: SpellDef[] = [
     mana: 14,
     target: "allFriendly",
     fuel: "Mending's size",
-    scale: { base: 10, per: 4 },
+    scale: { base: 20, per: 9 },
     text: (p) =>
-      `All your stacks heal ${n(10, 4, p)} HP at the start of each of their turns, for 3 rounds.`,
-    more: (p) => `Mending ${n(10, 4, p)}: the healing revives dead creatures.`,
+      `All your stacks heal ${n(20, 9, p)} HP at each of their turns for 3 rounds, bringing back their dead.`,
+    more: (p) => `Each stack has Mending ${n(20, 9, p)}.`,
     resolve(fx, _a, _t, c) {
-      const size = dbl(n(10, 4, c.power), c);
+      const size = dbl(n(20, 9, c.power), c);
       for (const id of sideStacks(fx.state, c.side))
         addSized(fx, id, "mending", size, 3);
     },
@@ -318,12 +342,12 @@ const BLOOM: SpellDef[] = [
     mana: 20,
     target: "allFriendly",
     fuel: "The heal",
-    scale: { base: 54, per: 21 },
+    scale: { base: 90, per: 36 },
     text: (p) =>
-      `All your stacks heal ${n(54, 21, p)} HP and bring back dead creatures.`,
+      `All your stacks heal ${n(90, 36, p)} HP and bring back dead creatures.`,
     more: () => "A stack with Mending heals twice as much.",
     resolve(fx, _a, _t, c) {
-      const x = dbl(n(54, 21, c.power), c);
+      const x = dbl(n(90, 36, c.power), c);
       for (const id of sideStacks(fx.state, c.side)) {
         fx.heal(id, bears(fx, id, "mending") ? 2 * x : x, { revive: true });
       }
@@ -428,8 +452,9 @@ const ACCORD: SpellDef[] = [
     fuel: null,
     tool: true,
     text: () =>
-      "Copies a condition from a linked stack onto every stack it is linked to.",
-    more: () => "Condition tool. Not Holds or links.",
+      "Copies one effect from a stack to every stack linked to it: +4 Defense on one becomes +4 on all.",
+    more: () =>
+      "Scapegoat and Leech Line link stacks. Not for the links themselves, sleep or frost.",
     resolve(fx, _a, t) {
       const ref = conditionOf(t[0]);
       for (const to of linkedStacks(fx.state, ref.stack))
@@ -463,19 +488,14 @@ const ACCORD: SpellDef[] = [
     school: "accord",
     tier: 3,
     mana: 10,
-    target: "stack",
-    fuel: "Warded's size",
+    target: "allFriendly",
+    fuel: "How much less (to 75%)",
     text: () =>
-      "One stack and your stacks next to it take 30% less damage from spells and fire for 3 rounds.",
-    more: () => "They are Warded 30: it cuts Harm, not attacks.",
-    touches(state, a, t) {
-      const id = stackOf(t[0]);
-      return [id, ...friendlyAdjacent(state, id, casterSide(state, a))];
-    },
-    resolve(fx, _a, t, c) {
-      const id = stackOf(t[0]);
-      const ids = [id, ...friendlyAdjacent(fx.state, id, c.side)];
-      for (const x of ids) addSized(fx, x, "warded", dbl(30, c), 3);
+      "All your stacks take 40% less damage from spells and fire for 3 rounds.",
+    more: () => "Each stack is Warded 40. Attacks are not reduced.",
+    resolve(fx, _a, _t, c) {
+      for (const id of sideStacks(fx.state, c.side))
+        addSized(fx, id, "warded", dbl(40, c), 3);
     },
   },
   {
@@ -502,16 +522,16 @@ const ACCORD: SpellDef[] = [
     mana: 14,
     target: "enemy",
     fuel: "The gate",
-    scale: { base: 150, per: 50 },
+    scale: { base: 200, per: 80 },
     text: (p) =>
-      `An enemy stack of up to ${n(150, 50, p)} HP fights for you for 2 rounds.`,
+      `An enemy stack of up to ${n(200, 80, p)} HP fights for you for 2 rounds.`,
     more: (p) =>
-      `It is Turned, a Hold; a bigger stack is not affected (gate ${n(150, 50, p)} HP).`,
+      `It is Turned, a Hold; a bigger stack is not affected (gate ${n(200, 80, p)} HP).`,
     resolve(fx, _a, t, c) {
       fx.addCondition(stackOf(t[0]), {
         kind: "turned",
         clock: 2,
-        gate: holdGate(n(150, 50, c.power), c),
+        gate: holdGate(n(200, 80, c.power), c),
       });
     },
   },
@@ -521,27 +541,14 @@ const ACCORD: SpellDef[] = [
     school: "accord",
     tier: 5,
     mana: 18,
-    target: "friendly",
-    fuel: null,
-    text: () =>
-      "Copies every boon on one of your stacks onto your stacks next to it.",
-    more: () => "Holds and links are not copied.",
-    touches(state, a, t) {
-      const id = stackOf(t[0]);
-      return [id, ...friendlyAdjacent(state, id, casterSide(state, a))];
-    },
-    resolve(fx, _a, t, c) {
-      const id = stackOf(t[0]);
-      const boons = fx
-        .stack(id)
-        .conditions.filter(
-          (x) => x.polarity === "boon" && !x.hold && x.link === null,
-        )
-        .map((x) => x.uid);
-      for (const to of friendlyAdjacent(fx.state, id, c.side)) {
-        for (const uid of boons) {
-          if (fx.isAlive(id)) fx.copyCondition(id, uid, to);
-        }
+    target: "allFriendly",
+    fuel: "The Attack and Defense",
+    text: () => "All your stacks get +5 Attack and +5 Defense for 3 rounds.",
+    more: () => "Each stack is Fired Up 5 and Shielded 5.",
+    resolve(fx, _a, _t, c) {
+      for (const id of sideStacks(fx.state, c.side)) {
+        addSized(fx, id, "fired-up", dbl(5, c), 3);
+        addSized(fx, id, "shielded", dbl(5, c), 3);
       }
     },
   },
@@ -591,19 +598,19 @@ const CLOCK: SpellDef[] = [
     mana: 5,
     target: "stack",
     fuel: "The Harm",
-    scale: { base: 24, per: 12 },
+    scale: { base: 30, per: 14 },
     text: (p) =>
-      `At the start of next round, one stack takes ${n(24, 12, p)} damage.`,
+      `At the start of next round, one stack takes ${n(30, 14, p)} damage.`,
     resolve(fx, _a, t, c) {
       fx.schedule({
         round: fx.round + 1,
         phase: "start",
         side: c.side,
         effect: {
-          id: "spell:appointment",
+          id: APPOINTMENT_EFFECT,
           args: {
             target: stackOf(t[0]),
-            x: n(24, 12, c.power),
+            x: n(30, 14, c.power),
             fuelled: c.fuelled,
           },
         },
@@ -619,9 +626,10 @@ const CLOCK: SpellDef[] = [
     target: "wind",
     fuel: null,
     tool: true,
-    text: () => "Makes a condition last 2 rounds longer or 2 rounds shorter.",
+    text: () =>
+      "One effect on a stack lasts 2 rounds longer or 2 rounds shorter: 3 rounds become 5 or 1.",
     more: () =>
-      "Condition tool: at most 9 rounds; at 0 it runs out at once. Holds can only be shortened.",
+      "Up to 9 rounds; at 0 it ends at once. Sleep, frost and a stack turned to the other side can only be shortened.",
     resolve(fx, _a, t) {
       const ref = conditionOf(t[0]);
       fx.windCondition(ref.stack, ref.uid, choiceOf(t[1]) === "+2" ? 2 : -2);
@@ -636,11 +644,13 @@ const CLOCK: SpellDef[] = [
     target: "area1",
     fuel: "Slowed's size",
     text: () =>
-      "Every stack on a hex and the 6 around it loses 1 Speed for 3 rounds, friend or foe.",
-    more: () => "They are Slowed 1.",
+      "Every enemy stack on a hex and the 6 around it moves 2 hexes less for 3 rounds.",
+    more: () => "They are Slowed 2. Your own stacks are spared.",
+    touches: (state, a, t) =>
+      foesOn(state, casterSide(state, a), discHexes(hexOf(t[0]), 1)),
     resolve(fx, _a, t, c) {
-      for (const id of stacksOn(fx.state, discHexes(hexOf(t[0]), 1)))
-        addSized(fx, id, "slowed", dbl(1, c), 3);
+      for (const id of foesOn(fx.state, c.side, discHexes(hexOf(t[0]), 1)))
+        addSized(fx, id, "slowed", dbl(2, c), 3);
     },
   },
   {
@@ -651,11 +661,11 @@ const CLOCK: SpellDef[] = [
     mana: 8,
     target: "allFriendly",
     fuel: "Quickened's size",
-    text: () => "All your stacks get +1 Speed for 2 rounds.",
-    more: () => "They are Quickened 1.",
+    text: () => "All your stacks get +2 Speed for 2 rounds.",
+    more: () => "They are Quickened 2.",
     resolve(fx, _a, _t, c) {
       for (const id of sideStacks(fx.state, c.side))
-        addSized(fx, id, "quickened", dbl(1, c), 2);
+        addSized(fx, id, "quickened", dbl(2, c), 2);
     },
   },
   {
@@ -697,12 +707,12 @@ const CLOCK: SpellDef[] = [
     mana: 14,
     target: "stack",
     fuel: "Reckoning's size",
-    scale: { base: 75, per: 30 },
-    text: (p) => `In 2 rounds, one stack takes ${n(75, 30, p)} damage.`,
+    scale: { base: 150, per: 60 },
+    text: (p) => `In 2 rounds, one stack takes ${n(150, 60, p)} damage.`,
     more: (p) =>
-      `A Reckoning debt of ${n(75, 30, p)}: it falls due when the 2 rounds run out; ended early, it deals nothing.`,
+      `A Reckoning debt of ${n(150, 60, p)}: it falls due when the 2 rounds run out; ended early, it deals nothing.`,
     resolve(fx, _a, t, c) {
-      addSized(fx, stackOf(t[0]), "reckoning", dbl(n(75, 30, c.power), c), 2);
+      addSized(fx, stackOf(t[0]), "reckoning", dbl(n(150, 60, c.power), c), 2);
     },
   },
   {
@@ -748,14 +758,14 @@ const HUSH: SpellDef[] = [
     mana: 4,
     target: "stack",
     fuel: "The heal (not the debt)",
-    scale: { base: 25, per: 12 },
+    scale: { base: 30, per: 14 },
     text: (p) =>
-      `Heals one stack for ${n(25, 12, p)} HP now, but it takes ${n(25, 12, p)} damage in 3 rounds.`,
+      `Heals one stack for ${n(30, 14, p)} HP now, bringing back its dead, but it takes ${n(30, 14, p)} damage in 3 rounds.`,
     more: () =>
-      "The heal revives. The payback is a Reckoning debt: ended early, it deals nothing.",
+      "The payback is a Reckoning debt: ended early, it deals nothing.",
     resolve(fx, _a, t, c) {
       const id = stackOf(t[0]);
-      const x = n(25, 12, c.power);
+      const x = n(30, 14, c.power);
       fx.heal(id, dbl(x, c), { revive: true });
       addSized(fx, id, "reckoning", x, 3);
     },
@@ -784,9 +794,9 @@ const HUSH: SpellDef[] = [
     target: "passOn",
     fuel: null,
     tool: true,
-    text: () => "Moves a bane from one stack to a stack next to it.",
-    more: () =>
-      "Condition tool. If the new stack refuses it, it stays where it was.",
+    text: () =>
+      "Moves one harmful effect from a stack to a stack next to it: its -4 Defense becomes the other's.",
+    more: () => "If the other stack cannot take it, it stays where it was.",
     resolve(fx, _a, t) {
       const ref = conditionOf(t[0]);
       fx.moveCondition(ref.stack, ref.uid, stackOf(t[1]));
@@ -800,16 +810,16 @@ const HUSH: SpellDef[] = [
     mana: 8,
     target: "stack",
     fuel: "The gate",
-    scale: { base: 75, per: 25 },
+    scale: { base: 100, per: 40 },
     text: (p) =>
-      `Puts a stack of up to ${n(75, 25, p)} HP to sleep for 2 rounds.`,
+      `Puts a stack of up to ${n(100, 40, p)} HP to sleep for 2 rounds.`,
     more: () =>
       "It is Asleep, a Hold: it cannot act or strike back, and any damage wakes it.",
     resolve(fx, _a, t, c) {
       fx.addCondition(stackOf(t[0]), {
         kind: "asleep",
         clock: 2,
-        gate: holdGate(n(75, 25, c.power), c),
+        gate: holdGate(n(100, 40, c.power), c),
       });
     },
   },
@@ -821,18 +831,18 @@ const HUSH: SpellDef[] = [
     mana: 7,
     target: "remains",
     fuel: "The summon budget",
-    scale: { base: 30, per: 15 },
-    text: (p) =>
-      `Raises ${Math.max(1, Math.floor(n(30, 15, p) / SHADE.hp))} Shades from the remains of one of your fallen stacks.`,
-    more: (p) => `Shades worth ${n(30, 15, p)} HP, ${SHADE.hp} HP each.`,
+    scale: { base: 40, per: 20 },
+    text: (p, by) =>
+      `Raises ${summonBudget(SHADE, shadeHp(p, by))} Shades from the remains of one of your fallen stacks.`,
+    more: (p, by) => `Shades worth ${shadeHp(p, by)} HP, ${SHADE.hp} HP each.`,
     check(state, _a, t) {
       return isFreeHex(state, hexOf(t[0])) ? null : "a stack stands on it";
     },
     resolve(fx, _a, t, c) {
-      const budget = dbl(n(30, 15, c.power), c);
+      const budget = dbl(shadeHp(c.power, c.by), c);
       raise(fx, hexOf(t[0]), c.side, () => ({
         creature: SHADE,
-        count: Math.max(1, Math.floor(budget / SHADE.hp)),
+        count: summonBudget(SHADE, budget),
       }));
     },
   },
@@ -844,15 +854,15 @@ const HUSH: SpellDef[] = [
     mana: 10,
     target: "enemyFriendly",
     fuel: "Leeched's size",
-    scale: { base: 15, per: 7 },
+    scale: { base: 25, per: 11 },
     text: (p) =>
-      `For 3 rounds, an enemy stack loses ${n(15, 7, p)} HP each turn and one of your stacks heals that much.`,
+      `For 3 rounds, an enemy stack loses ${n(25, 11, p)} HP each turn and one of your stacks heals that much.`,
     more: () =>
-      "Pick the enemy first, then your stack (a Leeched link). The healing revives.",
+      "Pick the enemy first, then your stack (a Leeched link). The healing brings back its dead.",
     resolve(fx, _a, t, c) {
       fx.link(stackOf(t[0]), stackOf(t[1]), {
         kind: "leeched",
-        size: dbl(n(15, 7, c.power), c),
+        size: dbl(n(25, 11, c.power), c),
         clock: 3,
       });
     },
@@ -865,15 +875,15 @@ const HUSH: SpellDef[] = [
     mana: 11,
     target: "remains",
     fuel: "The summon budget",
-    scale: { base: 40, per: 20 },
+    scale: { base: 80, per: 40 },
     text: (p) =>
-      `Raises ${n(40, 20, p)} HP worth of one of your fallen creatures from its remains.`,
+      `Raises ${n(80, 40, p)} HP worth of one of your fallen creatures from its remains.`,
     more: () => "The remains must be of your side, on an empty hex.",
     check(state, _a, t) {
       return isFreeHex(state, hexOf(t[0])) ? null : "a stack stands on it";
     },
     resolve(fx, _a, t, c) {
-      const budget = dbl(n(40, 20, c.power), c);
+      const budget = dbl(n(80, 40, c.power), c);
       raise(fx, hexOf(t[0]), c.side, (r) =>
         r
           ? { creature: r.creature, count: summonBudget(r.creature, budget) }
@@ -906,16 +916,16 @@ const HUSH: SpellDef[] = [
     mana: 20,
     target: "allRemains",
     fuel: "The summon budget (each)",
-    scale: { base: 40, per: 15 },
+    scale: { base: 60, per: 25 },
     text: (p) =>
-      `The remains of all your fallen stacks rise as Shades, ${n(40, 15, p)} HP worth each.`,
+      `The remains of all your fallen stacks rise as Shades, ${n(60, 25, p)} HP worth each.`,
     more: () => "Until your side has ten stacks.",
     resolve(fx, _a, _t, c) {
-      const budget = dbl(n(40, 15, c.power), c);
+      const budget = dbl(n(60, 25, c.power), c);
       for (const h of ownRemains(fx.state, c.side)) {
         raise(fx, h, c.side, () => ({
           creature: SHADE,
-          count: Math.max(1, Math.floor(budget / SHADE.hp)),
+          count: summonBudget(SHADE, budget),
         }));
       }
     },
@@ -956,14 +966,15 @@ const STORM: SpellDef[] = [
     tier: 1,
     mana: 4,
     target: "stack",
+    pushes: true,
     fuel: "The Harm",
-    scale: { base: 10, per: 5 },
+    scale: { base: 15, per: 7 },
     text: (p) =>
-      `Deals ${n(10, 5, p)} damage to one stack and pushes it 3 hexes toward the enemy's side.`,
+      `Deals ${n(15, 7, p)} damage to one stack and pushes it 3 hexes toward the enemy's side.`,
     more: () => "Fire and brambles it is pushed into hurt it.",
     resolve(fx, _a, t, c) {
       const id = stackOf(t[0]);
-      fx.harm(id, n(10, 5, c.power), { fuelled: c.fuelled });
+      fx.harm(id, n(15, 7, c.power), { fuelled: c.fuelled });
       if (fx.isAlive(id)) fx.push(id, behind(fx.stack(id).hex, c.side), 3);
     },
   },
@@ -995,9 +1006,8 @@ const STORM: SpellDef[] = [
     tool: true,
     scale: { base: 8, per: 4 },
     text: (p) =>
-      `Ends a condition: its stack takes ${n(8, 4, p)} damage for each round it had left, up to 3.`,
-    more: () =>
-      "Condition tool. A condition that never runs out counts as 3 rounds.",
+      `Ends one effect on a stack: the stack takes ${n(8, 4, p)} damage for each round the effect had left, up to ${3 * n(8, 4, p)}.`,
+    more: () => "An effect that lasts the whole battle counts as 3 rounds.",
     resolve(fx, _a, t, c) {
       const ref = conditionOf(t[0]);
       fx.setOffCondition(ref.stack, ref.uid, n(8, 4, c.power));
@@ -1010,14 +1020,15 @@ const STORM: SpellDef[] = [
     tier: 2,
     mana: 8,
     target: "area1",
+    hurtsOwn: true,
     fuel: "The Harm",
-    scale: { base: 18, per: 9 },
+    scale: { base: 25, per: 11 },
     text: (p) =>
-      `Deals ${n(18, 9, p)} damage to every stack on a hex and the 6 around it, friend or foe.`,
+      `Deals ${n(25, 11, p)} damage to every stack on a hex and the 6 around it, friend or foe.`,
     resolve(fx, _a, t, c) {
       // An area effect (FACTION_GOBLINS 3: Launched reads it).
       for (const id of stacksOn(fx.state, discHexes(hexOf(t[0]), 1)))
-        fx.harm(id, n(18, 9, c.power), {
+        fx.harm(id, n(25, 11, c.power), {
           fuelled: c.fuelled,
           area: { centre: hexOf(t[0]), side: c.side },
         });
@@ -1031,15 +1042,15 @@ const STORM: SpellDef[] = [
     mana: 8,
     target: "stack",
     fuel: "The gate",
-    scale: { base: 75, per: 25 },
-    text: (p) => `Freezes a stack of up to ${n(75, 25, p)} HP for 2 rounds.`,
+    scale: { base: 100, per: 40 },
+    text: (p) => `Freezes a stack of up to ${n(100, 40, p)} HP for 2 rounds.`,
     more: () =>
       "It is Frozen, a Hold: it cannot act or strike back; the first attack on it deals double damage and thaws it.",
     resolve(fx, _a, t, c) {
       fx.addCondition(stackOf(t[0]), {
         kind: "frozen",
         clock: 2,
-        gate: holdGate(n(75, 25, c.power), c),
+        gate: holdGate(n(100, 40, c.power), c),
       });
     },
   },
@@ -1052,11 +1063,14 @@ const STORM: SpellDef[] = [
     target: "area2",
     fuel: "Drenched's size",
     text: () =>
-      "Every stack within 2 hexes of a hex takes 40% more damage from spells and fire for 3 rounds.",
-    more: () => "They are Drenched 40; fire there goes out.",
+      "Every enemy stack within 2 hexes of a hex takes 40% more damage from spells and fire for 3 rounds.",
+    more: () =>
+      "They are Drenched 40; your own stacks are spared. Fire there goes out.",
+    touches: (state, a, t) =>
+      foesOn(state, casterSide(state, a), discHexes(hexOf(t[0]), 2)),
     resolve(fx, _a, t, c) {
       const hexes = discHexes(hexOf(t[0]), 2);
-      for (const id of stacksOn(fx.state, hexes))
+      for (const id of foesOn(fx.state, c.side, hexes))
         addSized(fx, id, "drenched", dbl(40, c), 3);
       for (const h of hexes) {
         if (groundAt(fx.state, h)?.kind === "fire") fx.endGround(h);
@@ -1071,15 +1085,15 @@ const STORM: SpellDef[] = [
     mana: 10,
     target: "area1",
     fuel: "The fire's size",
-    scale: { base: 9, per: 4 },
+    scale: { base: 18, per: 8 },
     text: (p) =>
-      `Sets a hex and the 6 around it on fire for 3 rounds: ${n(9, 4, p)} damage to any stack that enters or starts its turn there.`,
+      `Sets a hex and the 6 around it on fire for 3 rounds: ${n(18, 8, p)} damage to any stack that enters or starts its turn there.`,
     check(state, _a, t) {
       return isBlockingHex(state, hexOf(t[0])) ? "the hex is blocking" : null;
     },
     touches: () => [],
     resolve(fx, _a, t, c) {
-      const size = dbl(n(9, 4, c.power), c);
+      const size = dbl(n(18, 8, c.power), c);
       for (const h of discHexes(hexOf(t[0]), 1)) {
         if (!isBlockingHex(fx.state, h))
           fx.addGround({ hex: h, kind: "fire", size, clock: 3 });
@@ -1093,14 +1107,15 @@ const STORM: SpellDef[] = [
     tier: 4,
     mana: 14,
     target: "area2",
+    hurtsOwn: true,
     fuel: "The Harm",
-    scale: { base: 36, per: 15 },
+    scale: { base: 60, per: 26 },
     text: (p) =>
-      `Deals ${n(36, 15, p)} damage to every stack within 2 hexes of a hex, friend or foe, and slows each by 2 Speed for 2 rounds.`,
+      `Deals ${n(60, 26, p)} damage to every stack within 2 hexes of a hex, friend or foe, and slows each by 2 Speed for 2 rounds.`,
     more: () => "They are Slowed 2.",
     resolve(fx, _a, t, c) {
       for (const id of stacksOn(fx.state, discHexes(hexOf(t[0]), 2))) {
-        const h = fx.harm(id, n(36, 15, c.power), {
+        const h = fx.harm(id, n(60, 26, c.power), {
           fuelled: c.fuelled,
           area: { centre: hexOf(t[0]), side: c.side },
         });
@@ -1116,21 +1131,20 @@ const STORM: SpellDef[] = [
     tier: 5,
     mana: 20,
     target: "area3",
+    hurtsOwn: true,
     fuel: "The Harm",
-    scale: { base: 54, per: 21 },
+    scale: { base: 120, per: 48 },
     text: (p) =>
-      `Deals ${n(54, 21, p)} damage to every stack within 3 hexes of a hex, friend or foe.`,
+      `Deals ${n(120, 48, p)} damage to every stack within 3 hexes of a hex, friend or foe.`,
     more: () =>
-      "Warded stacks are spared. Remains there turn into fire (10 damage) for 3 rounds.",
+      "Remains there turn into fire for 3 rounds: 10 damage to any stack that enters it or starts its turn in it.",
     resolve(fx, _a, t, c) {
       const hexes = discHexes(hexOf(t[0]), 3);
-      for (const id of stacksOn(fx.state, hexes)) {
-        if (!bears(fx, id, "warded"))
-          fx.harm(id, n(54, 21, c.power), {
-            fuelled: c.fuelled,
-            area: { centre: hexOf(t[0]), side: c.side },
-          });
-      }
+      for (const id of stacksOn(fx.state, hexes))
+        fx.harm(id, n(120, 48, c.power), {
+          fuelled: c.fuelled,
+          area: { centre: hexOf(t[0]), side: c.side },
+        });
       for (const h of hexes) {
         if (groundAt(fx.state, h)?.class === "remains")
           fx.addGround({ hex: h, kind: "fire", size: 10, clock: 3 });
@@ -1147,14 +1161,16 @@ const STORM: SpellDef[] = [
     tier: 4,
     mana: 14,
     target: "row",
+    pushes: true,
+    hurtsOwn: true,
     fuel: "The Harm",
     naval: true,
-    scale: { base: 36, per: 15 },
+    scale: { base: 60, per: 26 },
     text: (p) =>
-      `Deals ${n(36, 15, p)} damage to every stack in one row, friend or foe, and pushes each 2 hexes away from your side.`,
+      `Deals ${n(60, 26, p)} damage to every stack in one row, friend or foe, and pushes each 2 hexes away from your side.`,
     resolve(fx, _a, t, c) {
       for (const id of stacksOn(fx.state, rowHexes(hexOf(t[0]).row))) {
-        fx.harm(id, n(36, 15, c.power), { fuelled: c.fuelled });
+        fx.harm(id, n(60, 26, c.power), { fuelled: c.fuelled });
         if (fx.isAlive(id)) fx.push(id, behind(fx.stack(id).hex, c.side), 2);
       }
     },
@@ -1173,14 +1189,15 @@ const CREATURE_PAGES: SpellDef[] = [
     tier: 1,
     mana: 4,
     target: "area1",
+    hurtsOwn: true,
     fuel: "The Harm",
     pool: false,
-    scale: { base: 12, per: 6 },
-    text: (p) =>
-      `Deals ${n(12, 6, p)} damage to every stack on a hex and the 6 around it, friend or foe.`,
+    scale: { base: 15, per: 7 },
+    text: (p, by) =>
+      `Deals ${clapHarm(p, by)} damage to every stack on a hex and the 6 around it, friend or foe.`,
     resolve(fx, _a, t, c) {
       for (const id of stacksOn(fx.state, discHexes(hexOf(t[0]), 1)))
-        fx.harm(id, n(12, 6, c.power), {
+        fx.harm(id, clapHarm(c.power, c.by), {
           fuelled: c.fuelled,
           area: { centre: hexOf(t[0]), side: c.side },
         });
@@ -1294,8 +1311,8 @@ export function registerSpells(): void {
   registerMagicKinds();
   registerConch();
   if (hasAct("jolt")) return;
-  registerEffect("spell:appointment", (fx, args) => {
-    const a = args as { target: string; x: number; fuelled: boolean };
+  registerEffect(APPOINTMENT_EFFECT, (fx, args) => {
+    const a = args as unknown as AppointmentArgs;
     if (fx.isAlive(a.target)) fx.harm(a.target, a.x, { fuelled: a.fuelled });
   });
   for (const book of FACTION_BOOKS) {

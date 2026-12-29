@@ -48,7 +48,7 @@ describe("the target type of a spell", () => {
     expect(spellTargetKind("jolt")?.icon).toBe("stack");
     expect(spellTargetKind("broadside")).toEqual({
       icon: "area",
-      label: "Area: a hex and the 6 around it",
+      label: "Area: a hex and the 6 around it, your stacks too",
     });
     expect(spellTargetKind("orchard-day")?.icon).toBe("all");
     expect(spellTargetKind("encore")?.icon).toBe("self");
@@ -151,7 +151,7 @@ describe("pages with nothing to aim at", () => {
     const book = withTargetStatus(s, heroBook(s, "attacker"));
     expect(entryOf(book, "feed")).toMatchObject({
       status: "target",
-      reason: "No condition on the field it can take",
+      reason: "No effect on the field it can take",
     });
     expect(entryOf(book, "second-shift")).toMatchObject({
       status: "target",

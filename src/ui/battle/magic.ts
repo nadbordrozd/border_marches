@@ -7,6 +7,7 @@
  */
 
 import {
+  appointmentOf,
   casterOf,
   conditionKind,
   creatureCastPower,
@@ -306,8 +307,8 @@ export function creatureBook(state: BattleState): BookEntry[] {
       tier: def.tier,
       mana: 0,
       power,
-      text: def.text(power),
-      more: def.more?.(power) ?? "",
+      text: def.text(power, "creature"),
+      more: def.more?.(power, "creature") ?? "",
       source: "creature",
       count: 1,
       status: ok ? "ready" : "spent",
@@ -689,6 +690,24 @@ export function castPreview(
       : [
           `The ground burns ${roundsChange(undefined, fire.clock)}: ${fire.size} damage a turn`,
         ];
+  // Brambles (Bramble Row) as one line, and what an Appointment will do.
+  const thorns = r.steps.flatMap((e) =>
+    e.type === "ground" && e.change === "added" && e.feature.kind === "brambles"
+      ? [e.feature]
+      : [],
+  );
+  if (thorns[0])
+    burning.push(
+      `Brambles on ${thorns.length} hexes ${roundsChange(undefined, thorns[0].clock)}: ${thorns[0].size} damage to a stack that steps in`,
+    );
+  for (const e of r.after.scheduled) {
+    const due = appointmentOf(e);
+    if (due === null || state.scheduled.some((x) => x.id === e.id)) continue;
+    const own = state.stacks.find((x) => x.id === due.stackId)?.side === mine;
+    (own ? losses : others).push(
+      `${own ? OWN_LOSS : ""}${nameOf(due.stackId)}: −${due.harm} HP at the start of round ${e.round}`,
+    );
+  }
   const summary = [
     ...losses,
     ...back.map(

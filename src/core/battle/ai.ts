@@ -126,6 +126,7 @@ import {
   manaCost,
   touchedStacks,
 } from "./magic.ts";
+import { appointmentOf } from "./appointment.ts";
 import { DECK_GUN_EFFECT } from "./naval-field.ts";
 import { crossesWalls, isMoat } from "./siege.ts";
 import {
@@ -2182,6 +2183,16 @@ function staticValue(
   v += extraTurnWorth(ctx, state, alive);
   if (state.scheduled.length > 0) v += deckGunsOn(ctx, state, alive);
   for (const e of state.scheduled) {
+    // An Appointment still to come: worth what a Reckoning of its Harm is.
+    const due = appointmentOf(e);
+    if (due !== null) {
+      const s = alive.find((x) => x.id === due.stackId);
+      if (s)
+        v +=
+          (s.owner === me ? -1 : 1) *
+          Math.min(due.harm * aiValuePerHp(s.creature), stackValue(s));
+      continue;
+    }
     if (e.effect.id !== GET_UP_EFFECT) continue;
     const args = e.effect.args as { readonly stackId?: unknown } | undefined;
     const id = typeof args?.stackId === "string" ? args.stackId : null;

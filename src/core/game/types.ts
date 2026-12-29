@@ -428,6 +428,11 @@ export type GameEvent =
       y: number;
     }
   /**
+   * Read the Seal (bead bzc.306): what the hero read, an enemy hero's
+   * belongings or the inside of a sealed box or mystery bag.
+   */
+  | { type: "seal-read"; heroId: string; foeId?: string; objectId?: string }
+  /**
    * Call the Boat (NAVAL 7.1, bead bzc.154): a moored ship of the hero's
    * player came to (x, y) beside it, or (`built`) a new one was built there.
    */

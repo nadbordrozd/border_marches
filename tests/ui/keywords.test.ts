@@ -208,9 +208,8 @@ describe("keyword registry", () => {
 
   it("finds the jargon of the rules texts", () => {
     const text =
-      "Condition tool. Pick a bane and a stack next to its bearer: the bane moves. Harm, a Hold with a gate, the far end of a link, its clock and Fuel.";
+      "Pick a bane and a stack next to its bearer: the bane moves. Harm, a Hold with a gate, the far end of a link, its clock and Fuel.";
     expect(keywordIds(text)).toEqual([
-      "condition-tool",
       "bane",
       "harm",
       "hold",
@@ -231,8 +230,8 @@ describe("keyword registry", () => {
     // "Fired Up" is a condition, not fire; "Hushed" is not the school.
     expect(keywordIds("Fired Up and Hushed")).toEqual(["fired-up", "hushed"]);
     // The longer keyword wins where two start at one place.
-    const m = findKeywords("a condition tool");
-    expect(m).toEqual([{ start: 2, end: 16, id: "condition-tool" }]);
+    const m = findKeywords("it is Fired Up");
+    expect(m).toEqual([{ start: 6, end: 14, id: "fired-up" }]);
   });
 
   it("passes over content names that only contain a keyword's word", () => {
